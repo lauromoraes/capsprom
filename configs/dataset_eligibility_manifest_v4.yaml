@@ -1,0 +1,480 @@
+manifest:
+  name: source-label-semantics-eligibility-v4
+  status: reviewed
+  approved_on: 2026-11-08
+  approved_by: project_owner
+  approval_log: R-108
+  research_log: R-107
+  supersedes: configs/dataset_eligibility_manifest_v3.yaml
+  supersedes_sha256: 9dd18eb8eec768cbadd099878e48ffc1e63a0966c578eda6eb96b783041b2c43
+  extends: configs/dataset_eligibility_manifest_v1.yaml
+  extends_sha256: 2663fe21d8cb8810ccf3da0bf5933a4a7669f2fc64e146c67134014e43de0e57
+  scope: The 13 prokaryotic 81-nt datasets of version 1 in their grouped-build-v3 identities, under configs/evaluation_protocol_v5.yaml.
+    The 5 eukaryotic datasets, the 8 GraphPro exclusions, and the development panel of version 3 are inherited unchanged
+    and not restated.
+  policy: Eligibility here admits a dataset to training and model selection under evaluation protocol v5, and to
+    confirmatory use once that protocol's gates open. Every decision rests on data audits; no model performance
+    or test outcome informed any of them. A declared limitation is reported with every result of its dataset and
+    does not by itself exclude it.
+  eligible_dataset_count: 13
+evidence:
+  build:
+    config: configs/grouped_domain_window_build_v3.yaml
+    config_sha256: 7b61ca03d8fefef57901b6b3a179aa4c27137d2e1eb6a38ca8932588e6669549
+    build_state_sha256: 266c5aebc0376087941211d187b417d1bfe37c4d5c6e781f4c709b9a23977b9e
+    log: R-105
+  independent_audit:
+    config: configs/grouped_build_v3_audit_v1.yaml
+    config_sha256: fdbaa83b8920e70e288274bdc5c341454e8056ff4d4a04042939eb9b2257cd8b
+    results_sha256: 8880a007d57dac4fbfe30ce3c508b54dff47b64e735acef9137202a1ee19a1fc
+    findings:
+    - F-156
+    - F-157
+    log: R-106
+  organism_and_anchor_audit:
+    config: configs/prokaryotic_eligibility_audit_v2.yaml
+    config_sha256: 45e01cc0ac3a33c58379fc26e428f15aab2fad0eabfcc4c26c7fd61a56838492
+    findings:
+    - F-153
+    - F-154
+    - F-155
+    logs:
+    - R-103
+    - R-104
+  mapping_v4:
+    config: configs/reference_coordinate_mapping_v4.yaml
+    config_sha256: b9c4140e09ee330751b4290796441ecf5d703da58bc7cbd3ba4100160c9cb48e
+    finding: F-152
+    log: R-102
+dependency:
+  manifest: configs/dataset_dependency_manifest_v4.yaml
+  manifest_sha256: e46826c6c5eb08acfa9acc1b3ac3b5665379fb781fe1ea34d306730178efcee0
+  successor_required: false
+  reason: Build v3 records equal the v3 records of every dataset (F-156), so the dataset-level clusters of manifest
+    v4 are unchanged.
+  clusters_in_scope:
+  - bacillus-cross-source
+  - cdbprom-anabaena
+  - cdbprom-chlamydophila
+  - cdbprom-corynebacterium
+  - cdbprom-helicobacter
+  - cdbprom-mycobacterium
+  - cdbprom-pseudomonas
+  - cdbprom-streptomyces
+  - cdbprom-synechocystis
+  - enteric-cross-source
+  cluster_count: 10
+  note: Ten clusters is exactly the minimum the statistical protocol requires for cross-dataset inference; losing
+    one cluster would block it.
+limitations_common:
+- Windows that span a contig origin were not searched. Every record has an exact locus elsewhere, but an extra origin-spanning
+  locus would be missed (R-083).
+- 'Partitions differ from builds v1 and v2: about 31-32% of records changed side against v3. Results on earlier
+  builds, including the 900 v4 inner folds and the E. coli pilot, are not comparable and stay exploratory.'
+- F-108 counts iPro-MP overlap on the v3 test sets. Released iPro-MP weights are not evaluated on these datasets;
+  any later use needs a recount on the build-v3 test partitions.
+- The overlap edge uses exact loci only; diverged paralogous copies are joined only through sequence edges.
+datasets:
+- dataset_id: cdbprom-prokaryotic-anabaena_sp
+  identity: cdbprom-anabaena-sp.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: e373ac9579b51a2a6ac517891f788da7adbd4fc96b587a8fbca5cdeb6b8015c7
+  records: 5025
+  test_records_by_label:
+    '0': 502
+    '1': 503
+  homology_groups: 4695
+  dependency_cluster: cdbprom-anabaena
+  organism:
+    source_designation: Anabaena sp. (CP034058.1)
+    verified_organism: Nostoc sp. PCC 7120 = FACHB-418
+    verified_assembly: GCF_000009705.1
+    designation_conflict:
+    - F-104
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster cdbprom-anabaena unchanged (records equal v3, F-156)
+    E12: iPro-MP neighbours of 503/503 positives of the v3 test set (F-108)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - Declared accession CP034058.1 (strain YBS01) conflicts with the mapped strain PCC 7120; corrected as metadata,
+    conflict kept (F-104, F-152).
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-bacillus_amyloliquefaciens
+  identity: cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 5d4f7f15d557298f4015be0060dfc0f06b56a0dc59ca11884b3426cb70dcfc51
+  records: 2115
+  test_records_by_label:
+    '0': 211
+    '1': 212
+  homology_groups: 1983
+  dependency_cluster: bacillus-cross-source
+  organism:
+    source_designation: Bacillus amyloliquefaciens XH7 (CP002927.1)
+    verified_organism: Bacillus amyloliquefaciens XH7
+    verified_assembly: GCF_000221645.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster bacillus-cross-source unchanged (records equal v3, F-156)
+    E12: no relevant iPro-MP or GUE overlap (F-108, F-109)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae
+  identity: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 182b435483b825719f1ea911aa87d71d2df3e37de96c9d2cd9532da29d2f6499
+  records: 808
+  test_records_by_label:
+    '0': 81
+    '1': 81
+  homology_groups: 742
+  dependency_cluster: cdbprom-chlamydophila
+  organism:
+    source_designation: Chlamydophila pneumoniae CWL029 (AE001363.1)
+    verified_organism: Chlamydia pneumoniae CWL029
+    verified_assembly: GCF_000008745.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: verified, 404 of 404 positives (F-154)
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster cdbprom-chlamydophila unchanged (records equal v3, F-156)
+    E12: no relevant iPro-MP or GUE overlap (F-108, F-109)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-corynebacterium_glutamicum
+  identity: cdbprom-corynebacterium-glutamicum.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 20cdb0a9cee3174187f9133de402dc2e68317791957a7e6f292d50d711d8bf32
+  records: 1132
+  test_records_by_label:
+    '0': 114
+    '1': 112
+  homology_groups: 1070
+  dependency_cluster: cdbprom-corynebacterium
+  organism:
+    source_designation: Corynebacterium glutamicum ATCC 13032 (BA000036.3)
+    verified_organism: Corynebacterium glutamicum ATCC 13032
+    verified_assembly: GCF_000196335.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster cdbprom-corynebacterium unchanged (records equal v3, F-156)
+    E12: iPro-MP neighbours of 112/112 positives of the v3 test set (F-108)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - Records map to an earlier sequence of the declared strain, not to the declared accession (F-096, F-097).
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-helicobacter_pylori
+  identity: cdbprom-helicobacter-pylori.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 4a2de86b1f585b9e08403a73e2229d514c54c22d71e82eccfc5ec2581064a213
+  records: 1413
+  test_records_by_label:
+    '0': 142
+    '1': 141
+  homology_groups: 1240
+  dependency_cluster: cdbprom-helicobacter
+  organism:
+    source_designation: Helicobacter pylori 26695 (CP003904.1)
+    verified_organism: Helicobacter pylori 26695
+    verified_assembly: GCF_000008525.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster cdbprom-helicobacter unchanged (records equal v3, F-156)
+    E12: iPro-MP neighbours of 119/141 positives of the v3 test set (F-108)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - The release matrix aligns at offset 421 for only 53 of 200 sampled positives, so a uniform TSS index is least
+    certain here (docs/dataset_reconstruction_sources.md).
+  - Records map to an earlier sequence of the declared strain, not to the declared accession (F-096, F-097).
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-klebisiella_pneumoniae
+  identity: cdbprom-klebisiella-pneumoniae.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 7377c35441da1050454404a2ca0d44972c55a341a98ae7ca211d69f1fe86bc97
+  records: 2655
+  test_records_by_label:
+    '0': 265
+    '1': 266
+  homology_groups: 2477
+  dependency_cluster: enteric-cross-source
+  organism:
+    source_designation: Klebsiella pneumoniae MGH 78578 (CP000647.1)
+    verified_organism: Klebsiella pneumoniae subsp. pneumoniae MGH 78578
+    verified_assembly: GCF_000016305.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster enteric-cross-source unchanged (records equal v3, F-156)
+    E12: iPro-MP neighbours of 41/266 positives of the v3 test set (F-108)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-mycrobacterium_tuberculosis
+  identity: cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 76a3a1028975dfb16e3ed366197c24cc817631b3e7c784b2b4c56df12bdfa6d9
+  records: 3529
+  test_records_by_label:
+    '0': 353
+    '1': 353
+  homology_groups: 3213
+  dependency_cluster: cdbprom-mycobacterium
+  organism:
+    source_designation: Mycobacterium tuberculosis H37Rv (CP110619.1)
+    verified_organism: Mycobacterium tuberculosis H37Rv
+    verified_assembly: GCF_000195955.2
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster cdbprom-mycobacterium unchanged (records equal v3, F-156)
+    E12: no relevant iPro-MP or GUE overlap (F-108, F-109)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - Records map to an earlier sequence of the declared strain, not to the declared accession (F-096, F-097).
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-pseudonomas_aeruginosa
+  identity: cdbprom-pseudonomas-aeruginosa.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 8657f4f4094497657945758963ebc545e8ff34ece0d5f0228ddde744bd44cc84
+  records: 4101
+  test_records_by_label:
+    '0': 410
+    '1': 410
+  homology_groups: 3821
+  dependency_cluster: cdbprom-pseudomonas
+  organism:
+    source_designation: Pseudomonas aeruginosa UCBPP-PA14 (CP034244.1)
+    verified_organism: Pseudomonas aeruginosa UCBPP-PA14
+    verified_assembly: GCF_000014625.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster cdbprom-pseudomonas unchanged (records equal v3, F-156)
+    E12: no relevant iPro-MP or GUE overlap (F-108, F-109)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - Records map to an earlier sequence of the declared strain, not to the declared accession (F-096, F-097).
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-salmonella_typhimurium
+  identity: cdbprom-salmonella-typhimurium.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 61feaa1cf47ac37ab8ccfefa2f58962025e5471fe41989aa4e0d0772e12127f2
+  records: 1955
+  test_records_by_label:
+    '0': 195
+    '1': 196
+  homology_groups: 1844
+  dependency_cluster: enteric-cross-source
+  organism:
+    source_designation: Salmonella enterica Typhimurium SL1344 (CP133487.1)
+    verified_organism: Salmonella enterica subsp. enterica serovar Typhimurium str. SL1344
+    verified_assembly: GCF_000210855.2
+    designation_conflict:
+    - F-104
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster enteric-cross-source unchanged (records equal v3, F-156)
+    E12: iPro-MP neighbours of 53/196 positives of the v3 test set (F-108)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - Declared accession CP133487.1 (strain 94) conflicts with the mapped strain SL1344; corrected as metadata, conflict
+    kept (F-104, F-152).
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-streptomyces_coelicolor
+  identity: cdbprom-streptomyces-coelicolor.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 08972250c6d4959d3936eb224f3df1c07a3c71c79f923a62003a0cf1b370372a
+  records: 5018
+  test_records_by_label:
+    '0': 521
+    '1': 483
+  homology_groups: 4605
+  dependency_cluster: cdbprom-streptomyces
+  organism:
+    source_designation: Streptomyces coelicolor A3(2) (AL939104.1)
+    verified_organism: Streptomyces coelicolor A3(2)
+    verified_assembly: GCF_000203835.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster cdbprom-streptomyces unchanged (records equal v3, F-156)
+    E12: no relevant iPro-MP or GUE overlap (F-108, F-109)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cdbprom-prokaryotic-synechocistis
+  identity: cdbprom-synechocistis.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 77d01ad2905c448217110fe2253c06d99213e7c931b106b63862da5fba013dbe
+  records: 3265
+  test_records_by_label:
+    '0': 326
+    '1': 327
+  homology_groups: 2936
+  dependency_cluster: cdbprom-synechocystis
+  organism:
+    source_designation: Synechocistis sp. PCC 6803 (AP012276.1)
+    verified_organism: Synechocystis sp. PCC 6803
+    verified_assembly: GCF_000009725.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: not verified; declared limitation
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster cdbprom-synechocystis unchanged (records equal v3, F-156)
+    E12: no relevant iPro-MP or GUE overlap (F-108, F-109)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol; at most qualified against the source study
+  limitations:
+  - Source spelling Synechocistis; NCBI Synechocystis sp. PCC 6803 (F-153, F-155).
+  - Records map to an earlier sequence of the declared strain, not to the declared accession (F-096, F-097).
+  - TSS index 500 is undocumented and not verified; comparability is qualified (F-018, E9).
+  - Mixed-label homology groups are frequent because negatives are sampled downstream of their promoters; they stay
+    in one partition (R-105).
+- dataset_id: cnnprom-prokaryotic-Bacillus
+  identity: cnnprom-bacillus-subtilis.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: a208cf105d5e42c024ff2538c199ad5f39c23b30d5646396fab86404b6d536a2
+  records: 1373
+  test_records_by_label:
+    '0': 200
+    '1': 75
+  homology_groups: 569
+  dependency_cluster: bacillus-cross-source
+  organism:
+    source_designation: Bacillus subtilis 168
+    verified_organism: Bacillus subtilis subsp. subtilis str. 168
+    verified_assembly: GCF_000009045.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: native window, TSS index 60
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster bacillus-cross-source unchanged (records equal v3, F-156)
+    E12: iPro-MP neighbours of 75/75 positives of the v3 test set (F-108)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol
+  limitations:
+  - Negatives are opposite-strand CDS windows, a coding-background condition (F-129).
+- dataset_id: cnnprom-prokaryotic-Ecoli
+  identity: cnnprom-ecoli-sigma70.orig-common-v1
+  decision: eligible
+  build_manifest_sha256: 9ca4b239cad0c553c15b992dc6a62cd932ef3ad50e86eebe4b42cfde0cd5cdac
+  records: 3839
+  test_records_by_label:
+    '0': 600
+    '1': 168
+  homology_groups: 1355
+  dependency_cluster: enteric-cross-source
+  organism:
+    source_designation: Escherichia coli K-12 MG1655
+    verified_organism: Escherichia coli str. K-12 substr. MG1655
+    verified_assembly: GCF_000005845.2
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-156)
+    E6: pass (inherited from manifest v1)
+    E7: pass (F-153, F-155)
+    E8: pass (length rule applied with ledger, F-156)
+    E9: native window, TSS index 60
+    E10: pass, 0 cross-partition edges of any source (F-156)
+    E11: cluster enteric-cross-source unchanged (records equal v3, F-156)
+    E12: iPro-MP neighbours of 168/168 positives of the v3 test set (F-108)
+    condition_ledger: pass (ledger.json, R-105)
+  comparability: not_comparable under the common protocol
+  limitations:
+  - Negatives are opposite-strand CDS windows, a coding-background condition (F-129).
+  - The 2,400 training native negatives form few homology groups relative to their count (F-143).
+execution_gates:
+  training_enabled: false
+  confirmatory_use_enabled: false

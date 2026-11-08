@@ -1,0 +1,58 @@
+{
+  "config_sha256": "b9c4140e09ee330751b4290796441ecf5d703da58bc7cbd3ba4100160c9cb48e",
+  "mapping": "reference-coordinate-mapping-v4",
+  "runs": [
+    {
+      "built": [
+        "cdbprom-anabaena-sp",
+        "cdbprom-salmonella-typhimurium"
+      ],
+      "code": {
+        "clean": false,
+        "commit": "7998b48526d028d7c48ef7bf74da78fa1d2288d2",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-08T18:00:39+00:00",
+      "shard_filter": null,
+      "skipped": [],
+      "started_utc": "2026-11-08T17:54:26+00:00",
+      "status": "completed"
+    }
+  ],
+  "shards": {
+    "cdbprom-anabaena-sp": {
+      "assembly": "GCF_000009705.1",
+      "inputs": {
+        "canonical_sha256": "7332fea17b24a98a3d633abb6749ed5d8635082af9e71c877ae0a16679e71204",
+        "config_sha256": "b9c4140e09ee330751b4290796441ecf5d703da58bc7cbd3ba4100160c9cb48e",
+        "reference_sha256": "afff1e4da3f0816a22c2510b0a82217ada02ae81148367abd327435b52657e12"
+      },
+      "loci": 5113,
+      "loci_sha256": "8da3b80cf9c53d68469fb02fcff905fecf33d3e42a4e4d795a973987e83d2f1e",
+      "records": 5034,
+      "records_sha256": "43b5c400db9cdc2ec2c7e7c3fd433ee336ae9b0bf8aba534c54cf9af973238cc",
+      "reference_file": "cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 22,
+        "verified": 5012
+      }
+    },
+    "cdbprom-salmonella-typhimurium": {
+      "assembly": "GCF_000210855.2",
+      "inputs": {
+        "canonical_sha256": "852672f1405241c91e01ab2a3404546cca99bf99c8cea0d603fa3a4b538c5a84",
+        "config_sha256": "b9c4140e09ee330751b4290796441ecf5d703da58bc7cbd3ba4100160c9cb48e",
+        "reference_sha256": "87c281d60099c40f014bb1a1e369f9676182f51618c414650c0d3cb223ac86ea"
+      },
+      "loci": 1962,
+      "loci_sha256": "a3fd24a485231be1e003f245e6aa8d61f0f44459ae54f494c224e222b610f670",
+      "records": 1962,
+      "records_sha256": "5586cafc34cec829eb8d2338e2a174e89959ea02f83176b654143f127cb5d5c4",
+      "reference_file": "cdbprom-salmonella-typhimurium/GCF_000210855.2_ASM21085v2_genomic.fna.gz",
+      "status_counts": {
+        "verified": 1962
+      }
+    }
+  }
+}

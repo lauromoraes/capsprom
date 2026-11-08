@@ -51,11 +51,21 @@ released one.
   confirmatory-use gates are closed.
 - **Bhandari:** not covered by the eligibility decision. Its promoter-only
   source and synthetic negatives are handled under separate specifications.
+- **Development tier:** eligibility manifest v3 adds one derived panel, the
+  CNNProm *E. coli* genomic-control pilot, for exploratory training only
+  (R-080). It is outside the confirmatory scope.
+- **Prokaryotic datasets in grouped build v3:** eligibility manifest v4,
+  approved on 2026-11-08 (R-108), lists the 13 prokaryotic 81-nt datasets as
+  eligible in their `<collection_id>.orig-common-v1` identities, with declared
+  limitations. Training and confirmatory use still need the gates of
+  `configs/evaluation_protocol_v5.yaml` and a training contract.
 
-**Gap.** The condition policy is a design: its condition labels and per-build
-ledgers have not yet been applied to any build. The 18 eligible datasets come
-from the earlier canonical build. In substance they are released data with
-filtering, but they are not yet formally labelled with that condition.
+**Gap.** Grouped build v3 (R-105) applies the condition label (`orig`,
+protocol `common`) and a per-record ledger to the 13 prokaryotic datasets, and
+its independent audit passed (F-156). The 5 eukaryotic datasets still come from
+grouped build v1 (R-055) without condition labels or ledgers. In substance they
+are released data with filtering, but they are not yet formally labelled with
+that condition.
 
 ## 2. Status of a dataset
 
@@ -88,10 +98,10 @@ run on the eligible build. **Pending** means the evidence does not exist yet.
 | **E5. No exact train/test overlap.** | An identical sequence in train and test measures memorization, not generalization. | **Done**: zero overlap in all 26 pairs. | A pair with overlap is `train_test_overlap` and cannot be used. |
 | **E6. Source label semantics.** For both classes, the source must document how the class was built, so that "positive" means promoter and "negative" means non-promoter. | Exact cleaning cannot show that a label has its intended biological meaning. | **Done.** CDBProm: the publication documents the curated promoter inputs and negatives sampled downstream of the promoters. CNNProm: the distributed documentation describes both classes. GraphPro fails (see the row below). | CDBProm and CNNProm are retained. GraphPro is **excluded**. |
 | GraphPro detail for E6 | — | Five bacterial sets: the class is perfectly determined by the FASTA strand symbol. *E. coli*: 1,345 records appear identically in both classes. *B. amyloliquefaciens*: 535 negatives are CDBProm promoter windows. Human and mouse: no independent evidence on how the negatives were built; all records carry EPD promoter identifiers. | All eight are **excluded** from confirmatory use and kept as exploratory provenance. |
-| **E7. Organism identity by accession.** The organism must be confirmed from accessions and record headers, not from file or folder names. | A wrong organism invalidates cross-dataset and cross-study comparisons. | **Done for GraphPro**: the `Cpne` folder was *C. pneumoniae*, previously mapped to *Clostridium phytofermentans*. **No recorded check** for the 18 eligible datasets. | GraphPro *C. pneumoniae*: corrected, but the dataset stays excluded (E6). Eligible datasets: open gap. |
-| **E8. Length matches the declared window.** A record whose length differs from its source's declared length is excluded, never cropped or padded. | Its anchor (the TSS for promoters, the sampling rule for negatives) is then unknown. | **Defined, not applied.** The eligible build kept the most common length instead. Known deviations include 51 CDBProm negatives of 99 nt. | A future build must apply the rule. Until then, this criterion is open for the eligible datasets. |
-| **E9. Documented crop anchor.** The crop index must come from the source or be verified against a reference. | An undocumented index may misplace the TSS in the window. | **Pending for CDBProm positives**: TSS index 500 is undocumented (F-018). CNNProm windows are native. | CDBProm stays eligible. Its comparability with published results is at most *qualified* until the index is verified. |
-| **E10. No near-duplicate dependence across partitions.** Records that align above a threshold must stay in the same partition. | Shifted windows and repeat copies leak across an exact-identity split: up to 67% of test negatives in CNNProm Human non-TATA (F-084). | **Defined, not applied.** The current split groups only exact sequences. | Results on the current split may be optimistic for affected datasets (F-084 to F-088). Binding only after the evaluation protocol adopts the grouping. |
+| **E7. Organism identity by accession.** The organism must be confirmed from accessions and record headers, not from file or folder names. | A wrong organism invalidates cross-dataset and cross-study comparisons. | **Done for GraphPro**: the `Cpne` folder was *C. pneumoniae*, previously mapped to *Clostridium phytofermentans*. **Done for the 13 prokaryotic datasets**: every strict-DNA record maps exactly to the assembly, and the assembly organism agrees with the designation at species and strain level (F-153, F-155). *Anabaena* and S. Typhimurium map to substitute strains, recorded as a metadata correction (F-104, F-152). No recorded check for the 5 eukaryotic datasets. | GraphPro *C. pneumoniae*: corrected, but the dataset stays excluded (E6). Prokaryotic datasets: passed. Eukaryotic datasets: open gap. |
+| **E8. Length matches the declared window.** A record whose length differs from its source's declared length is excluded, never cropped or padded. | Its anchor (the TSS for promoters, the sampling rule for negatives) is then unknown. | **Applied in grouped build v3** to the 13 prokaryotic datasets: the ledger excludes exactly the 51 CDBProm negatives of 99 nt (F-034, F-156). The regenerated-v3 build had already dropped them through `keep_most_common_length`, without a ledger (F-036), so no record set changed. | Passed for the 13 prokaryotic datasets. Grouped build v1 applied the rule to the eukaryotic rebuilds (R-055). |
+| **E9. Documented crop anchor.** The crop index must come from the source or be verified against a reference. | An undocumented index may misplace the TSS in the window. | **Partly done.** TSS index 500 is undocumented (F-018). For CDBProm *C. pneumoniae* it is verified against an independent primary TSS table for 404 of 404 positives (F-154). The other ten CDBProm datasets have no local TSS table, so their index stays unverified. CNNProm windows are native. | CDBProm stays eligible. Except for *C. pneumoniae*, its comparability with published results is at most *qualified*, and this is a declared limitation in eligibility manifest v4 (R-108). |
+| **E10. No near-duplicate dependence across partitions.** Records that align above a threshold must stay in the same partition. | Shifted windows and repeat copies leak across an exact-identity split: up to 67% of test negatives in CNNProm Human non-TATA (F-084). | **Applied, with a known residual.** Homology-grouped build v1 joined records by alignment and exact Hamming edges in all 18 datasets, with 0 groups split across partitions (R-055, F-126). It had no genomic-overlap edge, which left overlapping windows across partitions: CNNProm *E. coli* 1,192 pairs across train and test (F-142), fixed by build v2 except 9 multi-locus pairs (F-143, F-148); the 10 further audited prokaryotic datasets 896 across train and test and 1,414 across inner folds (F-145). CDBProm *Anabaena* and S. Typhimurium and the 5 eukaryotic datasets were not audited by coordinates. **Grouped build v3** regroups the 13 prokaryotic datasets with every-locus genomic-overlap edges (`configs/homology_grouping_v2.yaml`, R-093). An independent audit finds 0 overlap, Hamming, or alignment pairs across train-test or inner-fold boundaries in all 13 (F-156). The eukaryotic state stays unknown. | Results on build-v1 and build-v2 partitions may be optimistic and stay exploratory. For the 13 prokaryotic datasets the criterion is passed in build v3. It binds through `configs/evaluation_protocol_v5.yaml` once eligibility manifest v4 is approved and that protocol's gates open. |
 | **E11. Dependence between datasets.** Datasets sharing a source pool or many similar records form one dependency cluster. | Cross-dataset tests assume independent units. Dependent datasets counted twice inflate significance. | **Done**: exact overlap gives 14 clusters; alignment overlap gives 12 (F-114). | No records change. Results are aggregated per cluster before inference, and at least 10 clusters are required. The protocol in force still uses the exact-overlap clusters; the alignment rule is defined but not adopted. |
 | **E12. External training resources.** A released, pretrained baseline must not have seen the test set. | A model trained on test records measures recall, not prediction. | **Done** for iPro-MP and GUE: up to 100% of the test positives in five bacterial sets (F-108, F-109). | Dataset eligibility is unchanged. Released weights of those baselines are not evaluated on the affected test sets; the baselines are trained from scratch on our partitions. |
 
@@ -118,7 +128,7 @@ datasets so far.
 | --- | --- | --- |
 | Allowed changes | Removal of whole records by a declared rule; metadata corrections; deterministic transformations such as cropping. | New records from references, new labels, new negatives. |
 | Source of label validity | The source study's documentation (E6). | Independent evidence: TSS sources, genome coordinates, the negative rule (R1). |
-| Partition rule today | Exact-sequence groups. Similarity grouping is defined but not applied. | Similarity groups from the start (R6). |
+| Partition rule today | Homology groups (alignment and Hamming edges) in grouped build v1, plus genomic-overlap edges for CNNProm *E. coli* in build v2; the exact-sequence split of the regenerated-v3 build remains as a sensitivity. | Similarity groups from the start (R6). |
 | Comparability with published results | Possible with the study's own protocol, either direct or *qualified*. | Not comparable, by definition. |
 | Identity | The released collection identifier. | A new identifier. Never pooled with released data. |
 
@@ -149,9 +159,12 @@ Stages defined but not yet in the eligible build:
 - **Length exclusion (E8).** Placed after canonicalization, before cropping. It
   removes whole records whose length differs from the declared one and lists
   every excluded record with its reason.
-- **Similarity grouping (E10).** Placed between the strict-DNA filter and the
-  split. It removes nothing: it only forces similar records into the same
-  partition and the same inner fold.
+
+Similarity grouping (E10) is no longer only defined: grouped builds v1 and v2
+apply it between the strict-DNA filter and the split (R-055, R-077). It removes
+nothing; it only forces similar records into the same partition and inner fold.
+The table above describes the regenerated-v3 build, whose split groups only
+exact sequences.
 
 The reconstructed condition replaces stages 2 to 4 with re-extraction from
 references and a declared negative rule, and applies the similarity-safe split
@@ -161,10 +174,10 @@ references and a declared negative rule, and applies the similarity-safe split
 
 | Gap | Affects | What would close it |
 | --- | --- | --- |
-| Condition labels and ledgers not yet applied to any build | All datasets | A build that follows the condition policy. |
-| No recorded organism-by-accession check | 18 eligible datasets | An accession audit like the one done for GraphPro (E7). |
-| Length rule not applied | CDBProm negatives (99 nt), others listed in the integrity spec | A build with length exclusion (E8). |
-| CDBProm TSS index undocumented | 11 CDBProm datasets | Verification of the index against reference coordinates (E9). |
-| Near-duplicate dependence across partitions | Mainly CNNProm Human and Mouse | Adoption of similarity grouping by the evaluation protocol (E10). |
+| Condition labels and ledgers not yet applied to the eukaryotic datasets | 5 CNNProm eukaryotic datasets (the 13 prokaryotic ones have them in grouped build v3, R-105) | A eukaryotic build that follows the condition policy. |
+| No recorded organism-by-accession check | 5 eukaryotic datasets (the 13 prokaryotic ones passed, F-153, F-155) | An accession or assembly audit (E7). |
+| CDBProm TSS index unverified | 10 CDBProm datasets (*C. pneumoniae* verified, F-154) | Primary TSS tables for those organisms, or the authors' extraction code (E9). Until then, a declared limitation. |
+| Genomic overlap across partitions not audited | 5 eukaryotic datasets, whose assemblies are unresolved (the 13 prokaryotic ones have 0 crossings in build v3, F-156) | Resolution of the assemblies and a successor build (E10). |
+| Training and confirmatory use of the 13 eligible prokaryotic datasets | 13 prokaryotic datasets (eligible under manifest v4, R-108) | The gates of `configs/evaluation_protocol_v5.yaml` and a versioned training contract, each authorized by the owner. |
 | Reconstruction gates R1 and R7 | Six GraphPro candidates; GraphPro human and mouse | The pending audits in §3.2. |
 | Bhandari outside this decision | Bhandari collections | An eligibility decision under its own specifications. |

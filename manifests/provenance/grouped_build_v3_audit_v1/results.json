@@ -1,0 +1,746 @@
+{
+  "cdbprom-prokaryotic-anabaena_sp": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 38,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 2,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 4695,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.000796,
+      "ledger_length_removed": 6,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 1594,
+      "multi_locus_records": 30,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 332,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 5,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2001,
+        "1": 0.1999
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 5025
+  },
+  "cdbprom-prokaryotic-bacillus_amyloliquefaciens": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 18,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 2,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 1983,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.001418,
+      "ledger_length_removed": 3,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 680,
+      "multi_locus_records": 1,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 136,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 1,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.1998,
+        "1": 0.2002
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 2115
+  },
+  "cdbprom-prokaryotic-chlamydophila_pneumoniae": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 10,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 2,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 742,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.003713,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 244,
+      "multi_locus_records": 1,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 64,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2005,
+        "1": 0.2005
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 808
+  },
+  "cdbprom-prokaryotic-corynebacterium_glutamicum": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 10,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 3,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 1070,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.003534,
+      "ledger_length_removed": 3,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 370,
+      "multi_locus_records": 6,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 63,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.1993,
+        "1": 0.2
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 1132
+  },
+  "cdbprom-prokaryotic-helicobacter_pylori": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 39,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 3,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 1240,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 6,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.002831,
+      "ledger_length_removed": 4,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 472,
+      "multi_locus_records": 35,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 172,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 13,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 1,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2,
+        "1": 0.2006
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 1413
+  },
+  "cdbprom-prokaryotic-klebisiella_pneumoniae": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 27,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 2,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 2477,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.001507,
+      "ledger_length_removed": 3,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 858,
+      "multi_locus_records": 5,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 183,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.1998,
+        "1": 0.2002
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 2655
+  },
+  "cdbprom-prokaryotic-mycrobacterium_tuberculosis": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 50,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 2,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 3213,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 3,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.001417,
+      "ledger_length_removed": 5,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 1106,
+      "multi_locus_records": 27,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 316,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 4,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.1999,
+        "1": 0.2002
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 3529
+  },
+  "cdbprom-prokaryotic-pseudonomas_aeruginosa": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 26,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 2,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 3821,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.000975,
+      "ledger_length_removed": 6,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 1356,
+      "multi_locus_records": 15,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 280,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 5,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2001,
+        "1": 0.1998
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 4101
+  },
+  "cdbprom-prokaryotic-salmonella_typhimurium": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 7,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 2,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 1844,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.001535,
+      "ledger_length_removed": 7,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 640,
+      "multi_locus_records": 1,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 112,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2002,
+        "1": 0.1998
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 1955
+  },
+  "cdbprom-prokaryotic-streptomyces_coelicolor": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 62,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 2,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 4605,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 7,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.000797,
+      "ledger_length_removed": 5,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 1576,
+      "multi_locus_records": 12,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 410,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 2,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 2,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2001,
+        "1": 0.2001
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 5018
+  },
+  "cdbprom-prokaryotic-synechocistis": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 105,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 11,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 2936,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 34,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.003369,
+      "ledger_length_removed": 9,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 1050,
+      "multi_locus_records": 27,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 336,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 26,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 1,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2,
+        "1": 0.2
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 3265
+  },
+  "cnnprom-prokaryotic-Bacillus": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 332,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 6,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 569,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 2,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.013838,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 440,
+      "multi_locus_records": 0,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1518,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2,
+        "1": 0.2011
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 1373
+  },
+  "cnnprom-prokaryotic-Ecoli": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1006,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 5,
+      "equivalent_to_v3": true,
+      "forward_identities": 0,
+      "groups": 1355,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 7,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_group_fraction": 0.005731,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "moved_across_train_test_vs_v3": 1228,
+      "multi_locus_records": 28,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 4711,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 37,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "reverse_complement_identities": 1,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2,
+        "1": 0.2002
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 3839
+  },
+  "ecoli_build_v2_recount": {
+    "all_pairs": {
+      "different_group": 33,
+      "inner_fold": 20,
+      "pairs": 4711,
+      "train_test": 9
+    },
+    "multi_locus_pairs": {
+      "different_group": 33,
+      "inner_fold": 20,
+      "pairs": 37,
+      "train_test": 9
+    },
+    "multi_locus_records": 28,
+    "records": 3839
+  }
+}

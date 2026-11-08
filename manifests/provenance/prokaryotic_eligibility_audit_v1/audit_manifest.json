@@ -1,0 +1,14 @@
+{
+  "code_clean": false,
+  "code_commit": "7998b48526d028d7c48ef7bf74da78fa1d2288d2",
+  "config": "configs/prokaryotic_eligibility_audit_v1.yaml",
+  "config_sha256": "78dd90d0e8d74edc5bfd831280d39c0b6415974c31e9d16b0a5a69813bc659a5",
+  "e7_datasets": 13,
+  "e7_passed": 12,
+  "finished_utc": "2026-11-08T18:07:19+00:00",
+  "outputs": {
+    "e7.csv": "b571f3318fbead653e41e5ff55721012759d7c6093cff4593d79a0754ae29189",
+    "e9.json": "d8e1d19bd937e323ec5003f10861644f50723573f33d8e679ef97e701562e7b6"
+  },
+  "started_utc": "2026-11-08T18:07:17+00:00"
+}

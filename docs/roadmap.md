@@ -976,6 +976,20 @@ Current state:
 - Completed: run and verify the 40 CapsProm and CNNProm pilot final fits (R-099).
 - Next: decide on test evaluation under evaluation contract v2, and on the pilot folders
   left on bioserver03.
+- Design (2026-11-08, draft): record-level cross-dataset neighbour exclusion for a global
+  model over the 13 prokaryotic 81-nt datasets (`specs/cross_dataset_neighbor_exclusion.md`,
+  `configs/cross_dataset_neighbor_exclusion_v1.yaml`, R-100). It replaces the dependency
+  cluster as the leakage barrier only; the cluster stays the inference unit. Every gate is
+  false and nothing ran on real data.
+- Next: owner decisions of §10 of that spec, then a separately authorized pooled search
+  and exclusion ledger.
+- Design (2026-11-08, R-101): grouped build v3 for the 13 prokaryotic 81-nt datasets
+  (canonical rebuild with ledger, every-locus genomic-overlap edges, 0 cross-partition
+  edges), mapping v4 for *Anabaena* and S. Typhimurium, the E7/E9 audit, evaluation
+  protocol v5, and eligibility manifest v4 (draft). Every gate is false.
+- Done (R-102 to R-106): mapping v4, E7/E9 audit v2, build v3, and its independent audit (0 crossing pairs in all 13; F-152 to F-157).
+- Done (R-108): eligibility manifest v4 approved; the 13 prokaryotic datasets are eligible in grouped build v3.
+- Next: the gates of evaluation protocol v5 and a training contract, each authorized separately; the R-100 partition source.
 
 ## Phase 5: Interpretability and Thesis Artifacts
 

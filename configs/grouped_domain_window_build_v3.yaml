@@ -1,0 +1,487 @@
+build:
+  name: grouped-domain-window-v3
+  version: 3.0.0
+  status: execution_enabled
+  research_log: R-101
+  supersedes_for_datasets: [configs/grouped_domain_window_build_v1.yaml, configs/grouped_domain_window_build_v2.yaml]
+  scope: the 13 prokaryotic 81-nt datasets of dataset_eligibility_manifest_v1; the 5 eukaryotic datasets are out of scope
+  evaluation_protocol: configs/evaluation_protocol_v5.yaml
+  evaluation_protocol_sha256: f0e7b3439440e9668e20a1547c9f2c453f1df496d50ed4380b14eb6b62df72a6
+  condition: orig
+  protocol: common
+  comparability: not_comparable
+  comparability_reason: >-
+    Common project protocol with homology-grouped partitions, not the source
+    studies' splits (specs/dataset_condition_policy.md §3 and §5).
+  dataset_identity_pattern: <collection_id>.orig-common-v1
+  rationale: >-
+    Builds v1 and v2 left genomic-overlap edges across partitions in every
+    audited dataset (F-142, F-145, F-148), and v2 kept multi-locus records on
+    sequence edges only (F-143). This build applies the every-locus overlap
+    edge of homology grouping v2 (R-093) to all 13 prokaryotic datasets,
+    including CDBProm Anabaena and S. Typhimurium on their substitute
+    assemblies (F-104, mapping v4), and CNNProm E. coli is regrouped rather
+    than inherited, because inheriting v2 would keep 9 train-test and 20
+    inner-fold crossing pairs. Each dataset is rebuilt from its canonical
+    collection so that every row keeps its acquired record_id and every
+    removal is listed in a ledger. The rebuild must be sequence-equivalent to
+    the pooled regenerated-v3 records, so no record is added or removed with
+    respect to builds v1 and v2. Pilot and earlier runs keep their own builds.
+  sequence_access: >-
+    The build reads the pooled v3 records, including the files of the former
+    v3 test split, for sequence identity and coordinates only, as in R-055,
+    R-077, and R-083 (owner approval, R-101). No model output is read.
+
+inputs:
+  canonical_manifest: data/canonical/source_canonicalization_v1/canonical_manifest.json
+  canonical_manifest_sha256: 9fe13870fddbd8764c226505697b3c2a78ca443f5c760fccb4d9e6f16cdc737b
+  canonicalization_config: configs/source_canonicalization_v1.yaml
+  canonicalization_config_sha256: eb5460a0c3322f508576ea8b10d6a741296e36238ea75e0a1326363264f89991
+
+filters:
+  length_exclusion:
+    class: filtering
+    rule: drop records whose canonical length_matches_expected is false; never crop or pad
+    expected_length_source: configs/source_canonicalization_v1.yaml
+    criterion: E8
+    findings: [F-034, F-035, F-036]
+    expected_effect: 51 CDBProm negatives of 99 nt; the v3 builders already dropped them through keep_most_common_length without a ledger (F-036)
+  cross_label_collision:
+    class: filtering
+    rule: after the crop, remove every occurrence of a forward-exact sequence carried by both labels
+    criterion: E3
+  within_class_duplicate:
+    class: filtering
+    rule: after the crop, keep the first record per label and sequence in record_index order
+    criterion: E4
+  strict_dna:
+    class: filtering
+    rule: remove records whose cropped window contains a base other than A, C, G, T
+    criterion: E2
+
+crop_rules:
+  cdbprom_v3:
+    positive:
+      start: 440
+      end: 521
+      class: protocol_transformation
+      anchor: tss_index_500_of_the_1001_nt_record
+      anchor_evidence: undocumented_by_source_F-018
+      verification: E9 verified for C. pneumoniae, 404 of 404 positives (F-154, audit v2 F-155); the other ten CDBProm datasets stay comparability qualified
+    negative_downstream:
+      start: 0
+      end: 81
+      class: protocol_transformation
+      construction_rule: first 81 nt of the 100-nt downstream negative, as in the regenerated v3 builds
+      construction_evidence: project_defined
+  cnnprom_native_81:
+    positive: {start: 0, end: 81, class: protocol_transformation, anchor: native_tss_index_60}
+    negative_opposite_strand_cds: {start: 0, end: 81, class: protocol_transformation, construction_evidence: native_window}
+
+grouping:
+  protocol: configs/homology_grouping_v2.yaml
+  protocol_sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
+  edges: [alignment, hamming, genomic_overlap]
+  genomic_overlap_rule: every_exact_both_strand_locus_on_all_contigs_min_shared_1_nt
+  mmseqs2_binary_sha256: b7ef6e0e33df5dd4fa9cf988cbd8b4988c11a3a1255d2c377f13e1bb40c157fb
+  test_fraction: 0.2
+  assignment_seed: 42
+  inner_folds: 5
+  inner_fold_seed: 42
+  oversized_component_action: block_and_review
+  required_cross_partition_edges: 0
+  known_limits:
+    - Windows that span a contig origin are not searched (R-083).
+    - Records without any exact locus keep sequence edges only; none is expected (F-145).
+
+prerequisites_before_build_enabled:
+  - mapping v4 completed for Anabaena and S. Typhimurium with 0 unmapped strict-DNA records
+  - prokaryotic_eligibility_audit_v1 completed and its findings recorded
+  - organism.verified_organism of every dataset filled from the E7 audit
+  - owner authorization of this build
+
+output_root: data/processed/assembled_datasets/grouped_domain_window_v3
+outputs_per_dataset: [records.csv, loci.csv, ledger.json, build_manifest.json]
+resume: per-dataset staging directory renamed on completion; build_state.json rewritten atomically after each dataset
+
+execution_gates:
+  build_enabled: true
+  training_enabled: false
+  confirmatory_use_enabled: false
+
+datasets:
+- dataset_id: cdbprom-prokaryotic-anabaena_sp
+  collection_id: cdbprom-anabaena-sp
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-anabaena-sp.csv.gz
+    sha256: 7332fea17b24a98a3d633abb6749ed5d8635082af9e71c877ae0a16679e71204
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-anabaena_sp-p-2013-n-2007-train.csv
+      sha256: f27de454a145128eed742d408940e0a40f4a1e47ef89c71adf702193fb9d5a86
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-anabaena_sp-p-503-n-502-test.csv
+      sha256: 51863f15dc8f22cd164e80cabca1722961a1096909232bc7c204adfd949df9b0
+  assembly:
+    assembly: GCF_000009705.1
+    assembly_evidence: verified
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.fna.gz
+    genome_fasta_sha256: afff1e4da3f0816a22c2510b0a82217ada02ae81148367abd327435b52657e12
+    evidence:
+    - F-104
+    - F-105
+    - R-063
+    - F-152
+  organism:
+    source_designation: Anabaena sp. (CP034058.1)
+    verified_organism: "Nostoc sp. PCC 7120 = FACHB-418"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000009705.1
+    designation_conflict:
+    - F-104
+- dataset_id: cdbprom-prokaryotic-bacillus_amyloliquefaciens
+  collection_id: cdbprom-bacillus-amyloliquefaciens
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-bacillus-amyloliquefaciens.csv.gz
+    sha256: c1fc6569affe1aa8767d71ca273391b3106333c8b90e6dd92816852f13a133d2
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-bacillus_amyloliquefaciens-p-212-n-211-test.csv
+      sha256: 4eec5ee7d233cbab0d10675aa846ef96d6149a9aac1ebee3f946f0cdc8f0ce39
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-bacillus_amyloliquefaciens-p-847-n-845-train.csv
+      sha256: f194cf0beda613b37e77a261d76ad9b7f8c52cd549c936a8065ca4a2f93e8fdc
+  assembly:
+    assembly: GCF_000221645.1
+    assembly_evidence: declared
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-bacillus-amyloliquefaciens/GCF_000221645.1_ASM22164v1_genomic.fna.gz
+    genome_fasta_sha256: 39554a451cfbf2c2d7e9d415df185aba9abc903be47797cd0f89dfa159c28e91
+    evidence:
+    - F-145
+    - R-083
+    - F-102
+    - F-105
+  organism:
+    source_designation: Bacillus amyloliquefaciens XH7 (CP002927.1)
+    verified_organism: "Bacillus amyloliquefaciens XH7"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000221645.1
+    designation_conflict: none
+- dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae
+  collection_id: cdbprom-chlamydophila-pneumoniae
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-chlamydophila-pneumoniae.csv.gz
+    sha256: 56b202c39f30fef7ef103ec033979a9126a81bff59a86db051a99b292f71b2c5
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-chlamydophila_pneumoniae-p-323-n-323-train.csv
+      sha256: de104b9420fbf8f3a9c0897fd6aad62e99fc60906207ad0d09706bfdb2659366
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-chlamydophila_pneumoniae-p-81-n-81-test.csv
+      sha256: 4b6eb69686e62a8aadb152e783ff9fc80cf075728e729fb769c3e576bc22628e
+  assembly:
+    assembly: GCF_000008745.1
+    assembly_evidence: declared
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-chlamydophila-pneumoniae/GCF_000008745.1_ASM874v1_genomic.fna.gz
+    genome_fasta_sha256: 24eaad00c46a7eb87a60025dcc1f2f7d7da370c6ddd9348d0b8da7746419d432
+    evidence:
+    - F-145
+    - R-083
+    - F-102
+    - F-105
+  organism:
+    source_designation: Chlamydophila pneumoniae CWL029 (AE001363.1)
+    verified_organism: "Chlamydia pneumoniae CWL029"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000008745.1
+    designation_conflict: none
+- dataset_id: cdbprom-prokaryotic-corynebacterium_glutamicum
+  collection_id: cdbprom-corynebacterium-glutamicum
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-corynebacterium-glutamicum.csv.gz
+    sha256: d51298e879ba4175785991f9a875bcce128f0f37a299b863d0966d190d6056fd
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-corynebacterium_glutamicum-p-112-n-114-test.csv
+      sha256: 85d524fa106704f68e75f8da8501f154069ce5d37ea738b6d78f8bfaaf6a16f1
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-corynebacterium_glutamicum-p-448-n-458-train.csv
+      sha256: 7ff6e13f38fc8437aaadd789de8918f95b536706fee393306b0eebea049d09d2
+  assembly:
+    assembly: GCF_000196335.1
+    assembly_evidence: verified
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-corynebacterium-glutamicum-bielefeld/GCF_000196335.1_ASM19633v1_genomic.fna.gz
+    genome_fasta_sha256: 764a2da6ee95e744e7923a9822b6f5ecba31ab97b54e80b9bf278b25feaa9fa2
+    evidence:
+    - F-145
+    - R-083
+    - F-096
+    - F-101
+  organism:
+    source_designation: Corynebacterium glutamicum ATCC 13032 (BA000036.3)
+    verified_organism: "Corynebacterium glutamicum ATCC 13032"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000196335.1
+    designation_conflict: none
+- dataset_id: cdbprom-prokaryotic-helicobacter_pylori
+  collection_id: cdbprom-helicobacter-pylori
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-helicobacter-pylori.csv.gz
+    sha256: 427e2e842d702552f6b1a709ca17e8f0d00c14eb1e9f28dbe74fc13c5e20cad0
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-helicobacter_pylori-p-141-n-142-test.csv
+      sha256: 3c372c22161374c36efd7ea7c7e4682a1dab53a8b229f1cd96093da7c1e50320
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-helicobacter_pylori-p-562-n-568-train.csv
+      sha256: 24022284eb123f91beaa96a727e60673c63aa8f7149b64e00e3861c498015624
+  assembly:
+    assembly: GCF_000008525.1
+    assembly_evidence: verified
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-helicobacter-pylori-26695-1997/GCF_000008525.1_ASM852v1_genomic.fna.gz
+    genome_fasta_sha256: da612556546f9704dabaa8a394b6687bd75acbb2c631d2fb0bebbf489d537425
+    evidence:
+    - F-145
+    - R-083
+    - F-096
+    - F-101
+  organism:
+    source_designation: Helicobacter pylori 26695 (CP003904.1)
+    verified_organism: "Helicobacter pylori 26695"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000008525.1
+    designation_conflict: none
+- dataset_id: cdbprom-prokaryotic-klebisiella_pneumoniae
+  collection_id: cdbprom-klebisiella-pneumoniae
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-klebisiella-pneumoniae.csv.gz
+    sha256: 07163862f91c74ef6428c488620fbbd51a16ab4537c45d832a7a3882e2896c36
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-klebisiella_pneumoniae-p-1063-n-1061-train.csv
+      sha256: a4fc04f1ca8e1a9211aaa94b5c769638c001dac74272bfbc11cf490cf3a46d70
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-klebisiella_pneumoniae-p-266-n-265-test.csv
+      sha256: ebcb75d00387713bda7571d78701a014f71a3099c0b2fafdb01552d60c15dfc8
+  assembly:
+    assembly: GCF_000016305.1
+    assembly_evidence: declared
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-klebsiella-pneumoniae/GCF_000016305.1_ASM1630v1_genomic.fna.gz
+    genome_fasta_sha256: b7592666d5ee63aa83517c94885c25a57079496754a7504cb591086a7ac0e8ae
+    evidence:
+    - F-145
+    - R-083
+    - F-102
+    - F-105
+  organism:
+    source_designation: Klebsiella pneumoniae MGH 78578 (CP000647.1)
+    verified_organism: "Klebsiella pneumoniae subsp. pneumoniae MGH 78578"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000016305.1
+    designation_conflict: none
+- dataset_id: cdbprom-prokaryotic-mycrobacterium_tuberculosis
+  collection_id: cdbprom-mycrobacterium-tuberculosis
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-mycrobacterium-tuberculosis.csv.gz
+    sha256: ac901fc2cbc4724b50bc2c3d09e620fd5a67a51d1d43c35dfac0371553bb2fb0
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-mycrobacterium_tuberculosis-p-1410-n-1413-train.csv
+      sha256: 7fc38f3950b14607bdf845491c83b2c3282c7a1717225b467a39775f24147f8c
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-mycrobacterium_tuberculosis-p-353-n-353-test.csv
+      sha256: 085cf3ace6b157e71a26fe598f80d0948fb480a22c9f76027d2790c1b8889151
+  assembly:
+    assembly: GCF_000195955.2
+    assembly_evidence: verified
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-mycobacterium-tuberculosis-h37rv/GCF_000195955.2_ASM19595v2_genomic.fna.gz
+    genome_fasta_sha256: 35911742cea55cd556d54948f56e3efa757e40d44e18ebc8742cacc59b2a976e
+    evidence:
+    - F-145
+    - R-083
+    - F-096
+    - F-101
+  organism:
+    source_designation: Mycobacterium tuberculosis H37Rv (CP110619.1)
+    verified_organism: "Mycobacterium tuberculosis H37Rv"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000195955.2
+    designation_conflict: none
+- dataset_id: cdbprom-prokaryotic-pseudonomas_aeruginosa
+  collection_id: cdbprom-pseudonomas-aeruginosa
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-pseudonomas-aeruginosa.csv.gz
+    sha256: 0e52ef879ce0eef78f8c1b5f3fdd82b2010dbab7fedd51d91ac45609c3e82cb0
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-pseudonomas_aeruginosa-p-1642-n-1639-train.csv
+      sha256: 06839a9baa8b183c1b0f688596657e6aa47250ae1608acc97d3aa2c88b452335
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-pseudonomas_aeruginosa-p-410-n-410-test.csv
+      sha256: 288e177889c5a308ea56507f0cce9f8b4d9fa216d6ac0efabd9dd51447c26652
+  assembly:
+    assembly: GCF_000014625.1
+    assembly_evidence: verified
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-pseudomonas-aeruginosa-pa14-2006/GCF_000014625.1_ASM1462v1_genomic.fna.gz
+    genome_fasta_sha256: 1d17779cd3bf5cfb32240d2c9ee5a1842fbda13ea03e385b37adf197e79ab621
+    evidence:
+    - F-145
+    - R-083
+    - F-096
+    - F-101
+  organism:
+    source_designation: Pseudomonas aeruginosa UCBPP-PA14 (CP034244.1)
+    verified_organism: "Pseudomonas aeruginosa UCBPP-PA14"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000014625.1
+    designation_conflict: none
+- dataset_id: cdbprom-prokaryotic-salmonella_typhimurium
+  collection_id: cdbprom-salmonella-typhimurium
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-salmonella-typhimurium.csv.gz
+    sha256: 852672f1405241c91e01ab2a3404546cca99bf99c8cea0d603fa3a4b538c5a84
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-salmonella_typhimurium-p-196-n-195-test.csv
+      sha256: b5d393c3954fba093d3f059938117823a35abab24dd70f11660b0baa7c20437a
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-salmonella_typhimurium-p-785-n-779-train.csv
+      sha256: 939304a5939d471b2b6e6832ff28b34a9fb97b970b888b497d5382535ed7872a
+  assembly:
+    assembly: GCF_000210855.2
+    assembly_evidence: verified
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-salmonella-typhimurium/GCF_000210855.2_ASM21085v2_genomic.fna.gz
+    genome_fasta_sha256: 87c281d60099c40f014bb1a1e369f9676182f51618c414650c0d3cb223ac86ea
+    evidence:
+    - F-104
+    - F-105
+    - R-063
+    - F-152
+  organism:
+    source_designation: Salmonella enterica Typhimurium SL1344 (CP133487.1)
+    verified_organism: "Salmonella enterica subsp. enterica serovar Typhimurium str. SL1344"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000210855.2
+    designation_conflict:
+    - F-104
+- dataset_id: cdbprom-prokaryotic-streptomyces_coelicolor
+  collection_id: cdbprom-streptomyces-coelicolor
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-streptomyces-coelicolor.csv.gz
+    sha256: 452f36aa30ae990b30f5030e33aee6fac3512993c76ee25873a0437a5b4452e6
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-streptomyces_coelicolor-p-1931-n-2083-train.csv
+      sha256: 7ad52a4f675cc0d6b0a8c54edc7fa0188cbf73cb6fca5e77302fbb0c3f4f2240
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-streptomyces_coelicolor-p-483-n-521-test.csv
+      sha256: c1120dcfb83f5c528f47a6046cbac95980580366610bdc8c56cb814dba60059f
+  assembly:
+    assembly: GCF_000203835.1
+    assembly_evidence: declared
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-streptomyces-coelicolor/GCF_000203835.1_ASM20383v1_genomic.fna.gz
+    genome_fasta_sha256: a4fe6af87988f85040c3cda3695828b7bc6b306eada9f0177971c2a61540b97c
+    evidence:
+    - F-145
+    - R-083
+    - F-102
+    - F-105
+  organism:
+    source_designation: Streptomyces coelicolor A3(2) (AL939104.1)
+    verified_organism: "Streptomyces coelicolor A3(2)"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000203835.1
+    designation_conflict: none
+- dataset_id: cdbprom-prokaryotic-synechocistis
+  collection_id: cdbprom-synechocistis
+  window_nt: 81
+  crop_rule: cdbprom_v3
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cdbprom-synechocistis.csv.gz
+    sha256: 87bf519542233f0e6da8addde37148f8b972a802cbc40baebc62576bec392625
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-synechocistis-p-1308-n-1304-train.csv
+      sha256: 882018fbc6a89ea9fa0b16368611563749255e30c0ea89534f9368fca0069811
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cdbprom-prokaryotic-synechocistis-p-327-n-326-test.csv
+      sha256: 4db822594c0415798703f9e32d385a6e85871e2447cfff43765f418f560411ea
+  assembly:
+    assembly: GCF_000009725.1
+    assembly_evidence: verified
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-synechocystis-kazusa/GCF_000009725.1_ASM972v1_genomic.fna.gz
+    genome_fasta_sha256: cfaccf8f61d32314e91d1c6258ecc266f3d458d6dae21c15d2c9b736a0502577
+    evidence:
+    - F-145
+    - R-083
+    - F-096
+    - F-101
+  organism:
+    source_designation: Synechocistis sp. PCC 6803 (AP012276.1)
+    verified_organism: "Synechocystis sp. PCC 6803"
+    verified_organism_evidence: [F-153, F-155]
+    verified_assembly: GCF_000009725.1
+    designation_conflict: none
+- dataset_id: cnnprom-prokaryotic-Bacillus
+  collection_id: cnnprom-bacillus-subtilis
+  window_nt: 81
+  crop_rule: cnnprom_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cnnprom-bacillus-subtilis.csv.gz
+    sha256: 656d5e9ace9fee695595d7bda0f02694fd6449e61fb276c0d68068bde4f62d85
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cnnprom-prokaryotic-Bacillus-p-298-n-800-train.csv
+      sha256: e8f77c622796a046d6e8659ebb77e652a986f19690b00e55c9c8fa1951ea816f
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cnnprom-prokaryotic-Bacillus-p-75-n-200-test.csv
+      sha256: 8e59068152f2a3ae6039033c539728033ba29255c43207cef7a2a05a50e4e695
+  assembly:
+    assembly: GCF_000009045.1
+    assembly_evidence: declared
+    genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.fna.gz
+    genome_fasta_sha256: 1a9e4f66533db783e9ecb6727355993a16a00ef36fa512dcac2de39eff1ae8c5
+    evidence:
+    - F-145
+    - R-083
+    - F-128
+  organism:
+    source_designation: Bacillus subtilis 168
+    verified_organism: "Bacillus subtilis subsp. subtilis str. 168"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000009045.1
+    designation_conflict: none
+- dataset_id: cnnprom-prokaryotic-Ecoli
+  collection_id: cnnprom-ecoli-sigma70
+  window_nt: 81
+  crop_rule: cnnprom_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cnnprom-ecoli-sigma70.csv.gz
+    sha256: f58a080c9caf9f5b978e74092c93ecb5a9b904d671d5bbcc287b8566eee1f447
+  equivalence_reference:
+    files:
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cnnprom-prokaryotic-Ecoli-p-168-n-600-test.csv
+      sha256: 0f16af334f999bfd4700fef17ec83c0be0da3276aea69864d397479134281c1c
+    - path: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/cnnprom-prokaryotic-Ecoli-p-671-n-2400-train.csv
+      sha256: 11b197f4c5ff7003c2a250d144602d3d7ece101d9e3b82a2a9f606b77e2a3ae8
+  assembly:
+    assembly: GCF_000005845.2
+    assembly_evidence: verified
+    genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.fna.gz
+    genome_fasta_sha256: a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255
+    evidence:
+    - F-142
+  organism:
+    source_designation: Escherichia coli K-12 MG1655
+    verified_organism: "Escherichia coli str. K-12 substr. MG1655"
+    verified_organism_evidence: [F-153]
+    verified_assembly: GCF_000005845.2
+    designation_conflict: none

@@ -2078,3 +2078,283 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
   entry reports no performance.
 - **Open.** Test evaluation stays closed. Both pilot folders with their panels remain on
   bioserver03 pending the owner's decision.
+
+## R-100 · 2026-11-08 · Cross-dataset neighbour exclusion (design)
+
+- **Status.** Design draft requested by the owner. Nothing ran on real data: no search,
+  build, partition, or training, and no test file was opened. No existing contract changed.
+- **Question.** How can a global model be trained and selected on the pooled prokaryotic
+  datasets without cross-dataset leakage? Today the dependency cluster both bars leakage
+  and defines the inference unit. This design takes over only the first role.
+- **Design.** `specs/cross_dataset_neighbor_exclusion.md` and
+  `configs/cross_dataset_neighbor_exclusion_v1.yaml` (draft, every gate false, no state).
+  For each of the 13 prokaryotic 81-nt datasets D of the active eligibility scope, E(D)
+  collects the records of the other datasets linked to any record of D, train or test, by
+  exact or reverse-complement identity, Hamming ≤ ⌊0.20 × L⌋ on either strand, or an
+  MMseqs2 hit at identity and coverage ≥ 0.80 (`--cov-mode 0`, both strands), with the
+  parameters and binary of homology grouping v1, of any label. E(D) leaves training and
+  global selection when D is evaluated; test(D) is unchanged, and excluded records stay
+  valid for other evaluations. A dataset that shares a source pool with D is excluded
+  whole. Global inner folds group linked records across datasets.
+- **Predeclared sensitivities.** Identity 0.60 (a1) and coverage 0.50 (a2); exclusion of
+  the whole dependency cluster (b). The dependency cluster stays the primary inference
+  unit (10 clusters in scope) and the dataset is a sensitivity (13); any change of the
+  primary unit needs a residual dependence audit fixed before any test.
+- **Bias.** Exclusion removes the training records most similar to D, so estimates are
+  expected to be conservative, most for the enteric and *Bacillus* clusters. Reports state
+  the exclusion size by source, label, and edge type.
+- **Interface.** `src/capsprom/data/cross_dataset_exclusion.py` with fixture tests in
+  `tests/test_cross_dataset_exclusion.py`: edge classification across datasets, the
+  exclusion ledger, and the per-dataset training pool. Reuses the edge code of
+  `homology_grouping.py`; not run on real data.
+- **Open (owner).** Shared-source pairs (none declared), reading of rule (a), one pool per
+  evaluated dataset versus a single union pool, global fold construction, content of the
+  residual dependence audit, and the partition source (build v1 crossings, F-145).
+
+## R-101 · 2026-11-08 · Prokaryotic eligibility and leakage fixes (diagnosis and design)
+
+- **Scope.** The 13 prokaryotic 81-nt datasets (11 CDBProm, CNNProm *B. subtilis* and
+  *E. coli*); the 5 eukaryotic datasets are out of this step. Design only: no mapping,
+  audit, build, or training ran, no data file of a partition was opened, and no model
+  output or test outcome was read. No contract with state changed.
+- **Diagnosis (stage A).** Seven open items: overlap crossings in build v1 (F-145, F-148)
+  and the multi-locus residual of build v2 (F-143); *Anabaena* and S. Typhimurium
+  `conflicting` (F-104) and not audited; CDBProm TSS index 500 undocumented (F-018);
+  length rule E8 without a ledger, although `keep_most_common_length` in the v3 FASTA
+  builder already dropped the 51 negatives of 99 nt (F-034, F-036); no recorded E7 check;
+  no condition labels or ledgers on any build; and an outdated E10 row in
+  `docs/dataset_eligibility.md`, since R-055 applied homology grouping. Build v1 and v2
+  partitions, and runs on them, stay exploratory.
+- **Decisions (project owner, 2026-11-08).** (D1) The build may read the pooled v3
+  records, including the former v3 test files, for sequence identity and coordinates
+  only, as in R-055, R-077, and R-083. (D2) CNNProm *E. coli* is regrouped, not inherited
+  from build v2, which would keep 9 train-test and 20 inner-fold crossing pairs. (D3)
+  *Anabaena* and S. Typhimurium are resolved on their substitute assemblies as a metadata
+  correction. (D4) E9 is verified for *C. pneumoniae* only, where an independent primary
+  TSS table is already local (F-125); the other ten stay `qualified`, and no TSS table is
+  acquired. (D5) Each dataset is rebuilt from its canonical collection with a per-record
+  ledger and must be sequence-equivalent to the v3 records. (D6) An evaluation protocol
+  v5 is drafted. (D7) Identities follow `<collection_id>.orig-common-v1`. (D8) For CDBProm,
+  which has no record headers, exact sequence mapping to the declared or substitute
+  assembly is the E7 evidence.
+- **Contracts (all gates false, no state).**
+  `configs/reference_coordinate_mapping_v4.yaml` (`2cda139f…`; two collections, evidence
+  `verified`, conflict kept); `configs/prokaryotic_eligibility_audit_v1.yaml`
+  (`e22a0e69…`; E7 and E9); `configs/grouped_domain_window_build_v3.yaml` (`8d45dbda…`;
+  canonical rebuild, length exclusion, crop rules with their evidence, every-locus
+  overlap edges under homology grouping v2, ledger, 0 cross-partition edges required);
+  `configs/evaluation_protocol_v5.yaml` (`f0e7b343…`; prokaryotic scope, homology grouping
+  v2, build v3, eligibility manifest v4); `configs/dataset_eligibility_manifest_v4.yaml`
+  (`65826085…`; draft, every decision pending). No dependency-manifest successor: the
+  equivalence check keeps the record set of builds v1 and v2, so clusters cannot change;
+  a mismatch stops the build.
+- **Code.** `src/capsprom/data/prokaryotic_rebuild.py` (`896f6ddf…`; v3 stage order,
+  strict DNA on the cropped window, ledger entries, equivalence);
+  `every_locus_overlap_edges` in `genomic_overlap_audit.py` (`c5c8089d…`);
+  `scripts/build_grouped_domain_window_v3.py` (`be3fe7df…`; resumable per dataset,
+  atomic state); `scripts/map_coordinates.py` (`12fb8921…`) now honours
+  `execution_gates.mapping_enabled`. Fixture tests in `tests/test_prokaryotic_rebuild.py`.
+  Both new entry points refuse to run with their gates closed. Uncommitted on `7998b48`.
+- **Documentation.** `docs/dataset_eligibility.md` §1, §3.1 (E10), §3.3, §4, and §5 now
+  state that homology grouping is applied in builds v1 and v2 and name the
+  genomic-overlap residual.
+- **Open.** Stage C, each run separately authorized: mapping v4, the E7/E9 audit script
+  and run, build v3, and an independent audit of the build. Then stage D, the
+  eligibility manifest v4. The 19 versus 20 inner-fold pairs of F-143 and F-148 are to be
+  recounted by that audit.
+
+## R-102 · 2026-11-08 · Coordinate mapping v4 for *Anabaena* and S. Typhimurium
+
+- **Authorization.** The project owner authorized this run (stage C, first item of R-101).
+  Before the run, the gate `mapping_enabled` was set to true and the status to
+  `execution_enabled` in `configs/reference_coordinate_mapping_v4.yaml`, which had no
+  state yet. Config SHA-256 at run time `b9c4140e…`.
+- **Run.** `scripts/map_coordinates.py --config configs/reference_coordinate_mapping_v4.yaml`
+  in WSL, 2026-11-08T17:54:26Z to 18:00:39Z, both shards completed. The code is commit
+  `7998b48` plus the uncommitted changes of R-101 (`clean: false` in `runs[]`). Inputs are
+  the canonical tables `7332fea1…` and `852672f1…` and the references `afff1e4d…` and
+  `87c281d6…` of `ref-acq-v10`. Output in
+  `data/coordinates/reference_coordinate_mapping_v4/` (ignored). The manifest snapshot
+  `9875c396…` is in `manifests/provenance/reference_coordinate_mapping_v4/`; it holds
+  hashes and counts, no sequences.
+- **Verification.** A scratch comparison with mapping v3 found the same record counts,
+  identical decompressed locus tables, and status changes only from `inconsistent`
+  (`assembly_conflicting`) to `verified`. No record is unmapped, so the protocol's
+  promotion condition holds. Finding F-152.
+- **Scope.** No partition, build, or model output was read. The other eleven bacterial
+  collections keep their mapping-v3 results.
+- **Next.** The E7/E9 audit script and its run, after authorization.
+
+## R-103 · 2026-11-08 · E7 and E9 audit of the prokaryotic datasets
+
+- **Authorization.** The project owner authorized the audit (stage C, item 2 of R-101).
+  Before the run, `configs/prokaryotic_eligibility_audit_v1.yaml` gained the mapping
+  manifest pins, the v4 override, and the organism source (FASTA headers, since the
+  ref-acq-v11 strain sequences have no assembly report). Its gate was then set to true.
+  Config SHA-256 at run time `78dd90d0…`.
+- **Code.** `src/capsprom/data/eligibility_audit.py` and
+  `scripts/audit_prokaryotic_eligibility.py`, with fixture tests in
+  `tests/test_eligibility_audit.py`. Uncommitted on `7998b48`.
+- **Run.** 2026-11-08T18:07:17Z to 18:07:19Z in WSL. Inputs were hash-checked against the
+  build-v3 config (`8d45dbda…`), mapping manifests v3 (`545fcc7e…`) and v4 (`9875c396…`),
+  and the GraphPro v3 *C. pneumoniae* pair ledger (`17727d0f…`). Outputs are in
+  `outputs/reports/prokaryotic_eligibility_audit_v1/` (ignored), with a committed copy in
+  `manifests/provenance/prokaryotic_eligibility_audit_v1/` holding names, counts, and
+  hashes, no sequences.
+- **Result.** F-153 (E7: 12 of 13 pass; Synechocystis fails on a spelling variant the
+  config did not declare) and F-154 (E9: *C. pneumoniae* 404 of 404 verified). No
+  partition, build output, or model output was read.
+- **Not changed.** The audit config has state now, so the missing spelling variant is not
+  added to it. Whether to accept F-153's strain-level agreement for Synechocistis or to
+  run a successor audit config with the variant is an owner decision.
+- **Follow-up.** `organism.verified_organism` was filled in
+  `configs/grouped_domain_window_build_v3.yaml` (no state yet) for the 12 datasets that
+  passed E7, citing F-153. Synechocistis stays `pending_owner_decision_F-153`. The build
+  config SHA-256 moved from `8d45dbda…` to `f531901b…`, so re-running audit v1 now stops at
+  its pin. The audit's outputs remain the record of the pinned version.
+
+## R-104 · 2026-11-08 · E7 audit v2 with the Synechocistis spelling
+
+- **Decision (project owner).** Settle the Synechocistis result of F-153 with a successor
+  audit config, not by accepting it on strain agreement.
+- **Contract.** `configs/prokaryotic_eligibility_audit_v2.yaml` (`45e01cc0…`) supersedes
+  version 1 (`78dd90d0…`, unchanged). It adds one spelling variant, pins build-v3 config
+  `f531901b…`, and writes to its own output directory. The rule, inputs, and code are
+  those of R-103.
+- **Run.** 2026-11-08T18:18:34Z to 18:18:36Z in WSL; code `7998b48` plus uncommitted
+  changes. 13 of 13 datasets pass E7. Diffed against version 1, only the Synechocistis
+  row changed, and `e9.json` is identical (`d8e1d19b…`). Finding F-155. The committed
+  copy is in `manifests/provenance/prokaryotic_eligibility_audit_v2/`.
+- **Follow-up.** The Synechocistis `verified_organism` in
+  `configs/grouped_domain_window_build_v3.yaml` (no state yet) is now "Synechocystis sp.
+  PCC 6803" (F-153, F-155). Every dataset now has a verified organism. The build config
+  SHA-256 moved from `f531901b…` to the value recorded when the build is authorized, so
+  audit v2 is not re-runnable against the edited config; its outputs are the record.
+- **Next.** Grouped build v3, after authorization.
+- **Pre-build cleanup.** In the same config, the *Anabaena* and S. Typhimurium
+  `assembly_evidence` changed from `verified_pending_mapping_v4` to `verified`, with
+  F-152 added to their evidence. The CDBProm positive crop now cites F-154 and F-155 for
+  E9. No `pending` marker remains. Build-v3 config SHA-256 is now `4104dadd…`; the gate
+  stays false.
+
+## R-105 · 2026-11-08 · Grouped build v3 of the 13 prokaryotic datasets
+
+- **Authorization.** The project owner authorized the build (stage C, item 3 of R-101).
+  Before the run, `status` was set to `execution_enabled` and `build_enabled` to true;
+  `training_enabled` and `confirmatory_use_enabled` stay false. The config is
+  `configs/grouped_domain_window_build_v3.yaml`, SHA-256
+  `7b61ca03d8fefef57901b6b3a179aa4c27137d2e1eb6a38ca8932588e6669549`. It now has state
+  and is immutable.
+- **Run.** `scripts/build_grouped_domain_window_v3.py` in WSL with the pinned MMseqs2
+  binary (`b7ef6e0e…`), 2026-11-08T18:24:08Z to 18:36:49Z (12 min 41 s), exit 0. The code
+  is `7998b48` plus the uncommitted changes of R-101 and R-103. Outputs are in
+  `data/processed/assembled_datasets/grouped_domain_window_v3/` (ignored): per dataset
+  `records.csv`, `loci.csv`, `ledger.json`, and `build_manifest.json`, plus
+  `build_state.json` (`266c5aeb…`). The log is `outputs/logs/grouped_domain_window_v3_build.log`.
+- **Builder checks, all passed.**
+  - Every dataset is sequence-equivalent to its pooled v3 records, so the record counts
+    equal builds v1 and v2.
+  - Every record has at least one exact locus (coordinate coverage 1.0 in all 13).
+  - No group exceeds the 20% limit; the largest is 22 records, 1.38% of CNNProm
+    *B. subtilis*.
+  - 0 cross-partition edges of any source, for train-test and for inner folds.
+- **Ledger totals.** Length exclusion removed 51 records, matching F-034. Cross-label
+  collision removed 4, within-class duplicates 238, and strict DNA 3. These match the v3
+  builders' silent removals, as the equivalence check shows.
+
+| Dataset | Records | Groups | Largest | Multi-locus | Overlap edges | Mixed-label groups | Test neg/pos |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| *Anabaena* | 5,025 | 4,695 | 4 | 30 | 332 | 176 | 502/503 |
+| *B. amyloliquefaciens* | 2,115 | 1,983 | 3 | 1 | 136 | 63 | 211/212 |
+| *C. pneumoniae* | 808 | 742 | 3 | 1 | 64 | 23 | 81/81 |
+| *C. glutamicum* | 1,132 | 1,070 | 4 | 6 | 63 | 39 | 114/112 |
+| *H. pylori* | 1,413 | 1,240 | 4 | 35 | 172 | 50 | 142/141 |
+| *K. pneumoniae* | 2,655 | 2,477 | 4 | 5 | 183 | 75 | 265/266 |
+| *M. tuberculosis* | 3,529 | 3,213 | 5 | 27 | 316 | 155 | 353/353 |
+| *P. aeruginosa* | 4,101 | 3,821 | 4 | 15 | 280 | 127 | 410/410 |
+| S. Typhimurium | 1,955 | 1,844 | 3 | 1 | 112 | 62 | 195/196 |
+| *S. coelicolor* | 5,018 | 4,605 | 4 | 12 | 410 | 147 | 521/483 |
+| *Synechocystis* | 3,265 | 2,936 | 11 | 27 | 336 | 126 | 326/327 |
+| CNNProm *B. subtilis* | 1,373 | 569 | 19 | 0 | 1,518 | 3 | 200/75 |
+| CNNProm *E. coli* | 3,839 | 1,355 | 22 | 28 | 4,711 | 11 | 600/168 |
+
+- **Reading.** Mixed-label groups are frequent in CDBProm. Its negatives are drawn
+  downstream of their promoters, so a negative window can overlap its own promoter's
+  window; such pairs now stay in one partition. No test-partition content beyond these
+  counts was inspected.
+- **Next.** An independent audit of the build, with its own code path, before any
+  finding is registered.
+
+## R-106 · 2026-11-08 · Independent audit of grouped build v3
+
+- **Authorization.** The project owner authorized the audit (stage C, item 4 of R-101).
+- **Contract and code.** `configs/grouped_build_v3_audit_v1.yaml` (`fdbaa83b…`; pins
+  build config `7b61ca03…`, build state `266c5aeb…`, thresholds of homology grouping v2,
+  and the build-v2 *E. coli* records `786452c2…`). The code is
+  `src/capsprom/data/build_audit.py` and `scripts/audit_grouped_build_v3.py`, with
+  fixture tests in `tests/test_build_audit.py`; uncommitted on `7998b48`. The audit shares
+  no search, overlap, or distance code with the builder:
+  - exact loci come from a sorted index of 2-bit 32-mers, checked against a
+    regular-expression scan in the tests;
+  - overlaps come from a bisect search;
+  - Hamming distances come from a vectorized all-pairs comparison on both strands;
+  - alignment pairs are re-read from the stored MMseqs2 hit table, hash-checked
+    against the manifest.
+- **Trial.** A first run used the regular-expression locator directly. It passed
+  C. pneumoniae and the v2 recount but took 8.5 min for 808 records, so the locator was
+  replaced. That trial output was moved out of the report directory, and the reported
+  run is a single complete run with the index.
+- **Run.** 2026-11-08T19:05:05Z to 19:06:05Z in WSL; 13 of 13 datasets pass. Results
+  `8880a007…`, committed copy in `manifests/provenance/grouped_build_v3_audit_v1/`
+  (counts only, no sequences or record IDs of the test partition). Findings F-156 and
+  F-157. No model output was read.
+- **Next.** Stage D: the draft of eligibility manifest v4, for owner approval.
+
+## R-107 · 2026-11-08 · Eligibility manifest v4 (draft for owner approval)
+
+- **Status.** Draft only (stage D of R-101). `configs/dataset_eligibility_manifest_v4.yaml`
+  (`7ab7229e…`, generated from the build-v3 manifests and the dependency manifest) has
+  status `draft_pending_owner_approval`, no approver, and both gates false. Nothing is
+  approved, and no training is enabled.
+- **Content.** For each of the 13 datasets: the `orig-common-v1` identity, the build
+  manifest hash, records, test counts by label, homology groups, and dependency cluster.
+  It also records the organism block (designation, verified organism and assembly,
+  conflict), criteria E1 to E12 with their findings, comparability, and the limitations
+  specific to the dataset. Proposed decision: eligible for all 13.
+- **Remaining limitations.**
+  - E9 is unverified for 10 CDBProm datasets, so comparability is qualified; H. pylori
+    is the least certain.
+  - *Anabaena* and S. Typhimurium are on substitute strains, and five CDBProm datasets
+    are on earlier strain sequences.
+  - Both CNNProm panels use CDS negatives.
+  - Mixed-label groups in CDBProm.
+  - Contig-origin windows are not searched.
+  - iPro-MP overlap is counted only on the v3 test sets.
+  - Earlier builds' results are not comparable.
+  - The 10 dependency clusters in scope are exactly the minimum for cross-dataset
+    inference.
+- **No successor dependency manifest.** Records equal v3 (F-156), so the clusters of
+  dependency manifest v4 are unchanged.
+- **Documentation.** `docs/dataset_eligibility.md` §1, E7 to E10 in §3.1, and §5 now
+  state the results of R-102 to R-106 and the draft status.
+- **Open (owner).**
+  - Approve, amend, or reject the draft per dataset.
+  - Then, separately: open the gates of evaluation protocol v5 and authorize any
+    training, which needs its own contract.
+
+## R-108 · 2026-11-08 · Eligibility manifest v4 approved
+
+- **Decision (project owner, 2026-11-08).** Approve `configs/dataset_eligibility_manifest_v4.yaml`
+  as drafted in R-107. All 13 prokaryotic 81-nt datasets, in their grouped-build-v3
+  identities (`<collection_id>.orig-common-v1`), are eligible with the declared
+  limitations. No model performance or test outcome informed the decision.
+- **Change.** Status `reviewed`, `approved_on` 2026-11-08, `approved_by` project_owner,
+  and every dataset decision set from `proposed_eligible` to `eligible`; no criterion or
+  limitation changed. SHA-256 `273d1002…`. The manifest is now a contract, and any change
+  needs a version 5.
+- **Still closed.** The manifest's `training_enabled` and `confirmatory_use_enabled`, and
+  every gate of `configs/evaluation_protocol_v5.yaml`, stay false. Training needs that
+  protocol's gates and its own versioned training contract, each authorized separately.
+- **Unchanged.** The 5 eukaryotic datasets, the 8 GraphPro exclusions, and the
+  development panel of manifest v3. The R-100 design can now name grouped build v3 as its
+  partition source; that decision is still the owner's.

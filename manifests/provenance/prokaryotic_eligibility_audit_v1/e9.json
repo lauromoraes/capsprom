@@ -1,0 +1,75 @@
+{
+  "cdbprom-anabaena-sp": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cdbprom-bacillus-amyloliquefaciens": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cdbprom-chlamydophila-pneumoniae": {
+    "counts": {
+      "no_single_locus": 0,
+      "tss_not_in_table": 0,
+      "verified": 404,
+      "window_mismatch": 0
+    },
+    "ledger_tss_windows": 570,
+    "positives": 404,
+    "tss_source": "graphpro-reconstructed-v3 C. pneumoniae pair ledger (primary table PMID 21989159, TSS at window index 60)",
+    "unverified_record_ids": [],
+    "verified": true
+  },
+  "cdbprom-corynebacterium-glutamicum": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cdbprom-helicobacter-pylori": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cdbprom-klebisiella-pneumoniae": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cdbprom-mycrobacterium-tuberculosis": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cdbprom-pseudonomas-aeruginosa": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cdbprom-salmonella-typhimurium": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cdbprom-streptomyces-coelicolor": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cdbprom-synechocistis": {
+    "reason": "No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).",
+    "status": "not_verifiable",
+    "verified": false
+  },
+  "cnnprom-bacillus-subtilis": {
+    "evidence": "canonical tss_index and F-098 for E. coli",
+    "status": "native_window",
+    "verified": true
+  },
+  "cnnprom-ecoli-sigma70": {
+    "evidence": "canonical tss_index and F-098 for E. coli",
+    "status": "native_window",
+    "verified": true
+  }
+}

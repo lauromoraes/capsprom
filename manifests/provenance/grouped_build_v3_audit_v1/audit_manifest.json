@@ -1,0 +1,11 @@
+{
+  "code_clean": false,
+  "code_commit": "7998b48526d028d7c48ef7bf74da78fa1d2288d2",
+  "config": "configs/grouped_build_v3_audit_v1.yaml",
+  "config_sha256": "fdbaa83b8920e70e288274bdc5c341454e8056ff4d4a04042939eb9b2257cd8b",
+  "datasets_audited": 13,
+  "datasets_passed": 13,
+  "finished_utc": "2026-11-08T19:06:05+00:00",
+  "results_sha256": "8880a007d57dac4fbfe30ce3c508b54dff47b64e735acef9137202a1ee19a1fc",
+  "started_utc": "2026-11-08T19:05:05+00:00"
+}

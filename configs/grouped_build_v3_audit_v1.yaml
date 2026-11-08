@@ -1,0 +1,39 @@
+audit:
+  name: grouped-build-v3-audit-v1
+  version: 1.0.0
+  status: execution_enabled
+  research_log: R-106
+  purpose: >-
+    Independent audit of grouped build v3 (R-105) before any finding is
+    registered. It checks record provenance against the canonical tables and
+    the declared crops, the ledger's coverage of every canonical record,
+    equivalence with the v3 files, every exact locus, and pairs that cross
+    partitions or groups. The overlap, Hamming, and alignment pairs come from
+    code that shares nothing with the builder. Test-partition sequences are
+    read for identity and coordinates only, and only counts are reported. No
+    model output is read. Changes no dataset, contract, or gate.
+  build_config: configs/grouped_domain_window_build_v3.yaml
+  build_config_sha256: 7b61ca03d8fefef57901b6b3a179aa4c27137d2e1eb6a38ca8932588e6669549
+  build_state_sha256: 266c5aebc0376087941211d187b417d1bfe37c4d5c6e781f4c709b9a23977b9e
+  output_dir: outputs/reports/grouped_build_v3_audit_v1
+
+thresholds:
+  source: configs/homology_grouping_v2.yaml
+  source_sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
+  min_seq_id: 0.80
+  coverage: 0.80
+  hamming_fraction: 0.20
+  max_component_fraction: 0.20
+  max_seqs: 1000
+  inner_folds: 5
+
+ecoli_build_v2_recount:
+  purpose: >-
+    Recount the multi-locus crossing pairs of CNNProm E. coli build v2 at every
+    locus, to explain the 19 inner-fold pairs of F-143 against the 20 of F-148.
+  dataset_id: cnnprom-prokaryotic-Ecoli
+  records: data/processed/assembled_datasets/grouped_domain_window_v2/cnnprom-prokaryotic-Ecoli/records.csv
+  records_sha256: 786452c2d353c929f614a4be31f81ccf85132fc9ab48ff11a321ba1320e0a1ad
+
+execution_gates:
+  audit_enabled: true

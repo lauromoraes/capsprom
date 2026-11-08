@@ -1,0 +1,80 @@
+audit:
+  name: prokaryotic-eligibility-audit-v1
+  version: 1.0.0
+  status: execution_enabled
+  research_log: R-101
+  purpose: >-
+    Record criteria E7 (organism by accession) and E9 (documented crop anchor)
+    of docs/dataset_eligibility.md for the 13 prokaryotic 81-nt datasets
+    before grouped build v3 is enabled. Reads canonical tables, mapping record
+    and locus tables, assembly reports, and the GraphPro v3 C. pneumoniae pair
+    ledger. Reads no partition, no build, and no model output. Changes no
+    dataset, contract, or gate.
+  output_dir: outputs/reports/prokaryotic_eligibility_audit_v1
+  scope: all_canonical_records_of_the_13_collections_partition_blind
+
+e7:
+  rule: >-
+    A dataset passes when (1) every strict-DNA canonical record has status
+    verified or ambiguous in its mapping, none inconsistent, unmapped, or not
+    evaluated for a reason other than ambiguous_bases; and (2) the organism
+    name in the NCBI assembly report of the mapped assembly equals the source
+    designation at genus and species level, after the synonyms below. CDBProm
+    records carry no headers, so the evidence is the exact sequence mapping
+    to the accession the publication declares, or to the substitute of
+    F-096 or F-104; the substitution is reported, not hidden.
+  synonyms:
+    - {designation_genus: Anabaena, assembly_genus: Nostoc, evidence: "NCBI names PCC 7120 'Nostoc sp. PCC 7120 = FACHB-418'; the strain is historically Anabaena sp. PCC 7120"}
+    - {designation_genus: Chlamydophila, assembly_genus: Chlamydia, evidence: "Chlamydophila pneumoniae is a former name of Chlamydia pneumoniae"}
+  spelling_variants:
+    - {designation: klebisiella, standard: Klebsiella, evidence: upstream file name}
+    - {designation: mycrobacterium, standard: Mycobacterium, evidence: upstream file name}
+    - {designation: pseudonomas, standard: Pseudomonas, evidence: upstream file name}
+  mapping_sources:
+    default: {config: configs/reference_coordinate_mapping_v3.yaml, sha256: a10a4c20a804b321830c683a5627f179e02bc7d12af7a2fe73069dd5f79de5b9, output_dir: data/coordinates/reference_coordinate_mapping_v3, manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38}
+    override:
+      - {collections: [cdbprom-anabaena-sp, cdbprom-salmonella-typhimurium], config: configs/reference_coordinate_mapping_v4.yaml, sha256: b9c4140e09ee330751b4290796441ecf5d703da58bc7cbd3ba4100160c9cb48e, output_dir: data/coordinates/reference_coordinate_mapping_v4, manifest_sha256: 9875c396eb3474a4316a866265cb53a0e1d62ac1f4d97c8d4e50cce8e5a6ccba, evidence: F-152}
+  organism_source: >-
+    The first FASTA header of the genome that grouped build v3 pins for the
+    dataset; the ref-acq-v11 strain sequences carry no assembly report.
+  build_config: configs/grouped_domain_window_build_v3.yaml
+  build_config_sha256: 8d45dbdaebbb9d2ba3f06671d53b7cd940ca7fc5b98b168df579cc90b5bea14d
+
+e9:
+  crop_under_test: {source_class: positive, record_length: 1001, tss_index: 500, window: [440, 521]}
+  rule: >-
+    The index is verified for a CDBProm positive when its 1,001-nt record has
+    a single exact locus and the genomic base at index 500 equals, on the same
+    strand, a TSS of an independent primary TSS table on the same assembly.
+    The 81-nt crop must also equal the reconstructed positive window of that
+    TSS. A dataset is verified when every strict-DNA positive is; otherwise
+    the verified and unverified counts are reported and comparability stays
+    qualified. No index is tuned or changed by this audit.
+  references:
+    - collection_id: cdbprom-chlamydophila-pneumoniae
+      tss_source: graphpro-reconstructed-v3 C. pneumoniae pair ledger (primary table PMID 21989159, TSS at window index 60)
+      pair_ledger: data/interim/graphpro_reconstructed_v3/graphpro-reconstructed-v3-prokaryotic-chlamydophila_pneumoniae/pair_ledger.csv
+      pair_ledger_sha256: 17727d0f4c163d162d56bfbec619af70b20108e863559a9a784a915d5faf9d3a
+      contig: NC_000922.1
+      prior_evidence: F-125
+  not_verifiable:
+    reason: No primary TSS table is acquired for these organisms (F-130); acquisition was not authorized for this step (R-101).
+    collections:
+      - cdbprom-anabaena-sp
+      - cdbprom-bacillus-amyloliquefaciens
+      - cdbprom-corynebacterium-glutamicum
+      - cdbprom-helicobacter-pylori
+      - cdbprom-klebisiella-pneumoniae
+      - cdbprom-mycrobacterium-tuberculosis
+      - cdbprom-pseudonomas-aeruginosa
+      - cdbprom-salmonella-typhimurium
+      - cdbprom-streptomyces-coelicolor
+      - cdbprom-synechocistis
+    known_risk: >-
+      The CDBProm release matrix places the DDS window at offset 421 for only
+      53 of 200 sampled H. pylori positives (docs/dataset_reconstruction_sources.md),
+      so a uniform index is least certain there.
+  native_windows: {collections: [cnnprom-ecoli-sigma70, cnnprom-bacillus-subtilis], tss_index: 60, evidence: canonical tss_index and F-098 for E. coli}
+
+execution_gates:
+  audit_enabled: true

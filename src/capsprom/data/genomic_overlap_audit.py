@@ -123,6 +123,14 @@ def closest_pairs(loci: Mapping[str, Sequence[Locus]], reach: int) -> dict[tuple
     return pairs
 
 
+def every_locus_overlap_edges(loci: Mapping[str, Sequence[Locus]], min_shared: int = 1) -> set[tuple[str, str]]:
+    """Edges of ``configs/homology_grouping_v2.yaml``: any locus of one record shares ``min_shared`` bases with any locus of another."""
+
+    if min_shared < 1:
+        raise ValueError("min_shared must be at least one base")
+    return {pair for pair, overlap in closest_pairs(loci, 0).items() if overlap.shared >= min_shared}
+
+
 def shared_bin(shared: int) -> str:
     if shared <= 0:
         return "gap"

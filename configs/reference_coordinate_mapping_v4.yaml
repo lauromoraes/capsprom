@@ -1,0 +1,37 @@
+mapping:
+  name: reference-coordinate-mapping-v4
+  version: 1.0.0
+  status: execution_enabled
+  protocol: specs/reference_coordinate_mapping_protocol.md
+  research_log: R-101
+  base_config: configs/reference_coordinate_mapping_v3.yaml
+  base_config_sha256: a10a4c20a804b321830c683a5627f179e02bc7d12af7a2fe73069dd5f79de5b9
+  canonical_root: data/canonical/source_canonicalization_v1
+  canonical_manifest: data/canonical/source_canonicalization_v1/canonical_manifest.json
+  output_dir: data/coordinates/reference_coordinate_mapping_v4
+  frozen_on: 2026-11-08
+  methods: [exact_search]
+  policy: >-
+    Version 4 changes only the assembly evidence of the two collections that
+    mapping v3 left `conflicting` (F-104), and maps only those two. The
+    publication names strain SL1344 and only "Anabaena sp.", while its
+    accessions are strain 94 and strain YBS01. Every canonical record of both
+    collections maps exactly to S. Typhimurium SL1344 (GCF_000210855.2) and
+    Nostoc (Anabaena) sp. PCC 7120 (GCF_000009705.1) (R-011, F-104, F-105), and
+    the mapping-v3 manual sample confirmed the substitute assembly in all 8
+    sampled rows (R-063). Under the protocol's definition of `verified`
+    (sequences uniquely mapped to the reference), as already applied to five
+    CDBProm collections in version 2, their evidence becomes `verified` on the
+    substitute assembly. The declared accession is kept as
+    `declared_assembly`, and the conflict stays recorded as
+    `designation_conflict`. This is a metadata correction
+    (specs/dataset_condition_policy.md §2): no row, sequence, or label
+    changes. The promotion is void, and must be reported, if any strict-DNA
+    record of either collection is unmapped in this run. The other eleven
+    bacterial collections keep their mapping-v3 results.
+execution_gates:
+  mapping_enabled: true
+
+collections:
+  - {collection_id: cdbprom-anabaena-sp, acquisition: reference_acquisition_v10, source_id: cdbprom-anabaena-sp, assembly: GCF_000009705.1, assembly_evidence: verified, declared_assembly: CP034058.1, designation_conflict: F-104, note: "Publication accession CP034058.1 is strain YBS01; every record maps to PCC 7120"}
+  - {collection_id: cdbprom-salmonella-typhimurium, acquisition: reference_acquisition_v10, source_id: cdbprom-salmonella-typhimurium, assembly: GCF_000210855.2, assembly_evidence: verified, declared_assembly: CP133487.1, designation_conflict: F-104, note: "Publication names SL1344 but CP133487.1 is strain 94; every record maps to SL1344"}
