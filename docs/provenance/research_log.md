@@ -2358,3 +2358,87 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
 - **Unchanged.** The 5 eukaryotic datasets, the 8 GraphPro exclusions, and the
   development panel of manifest v3. The R-100 design can now name grouped build v3 as its
   partition source; that decision is still the owner's.
+
+## R-109 · 2026-11-08 · Eukaryotic datasets: diagnosis, plan, and mapping v5 (design)
+
+- **Diagnosis.** The 5 CNNProm eukaryotic datasets of 251 nt come from grouped build v1
+  (R-055) with alignment and Hamming edges only; the largest group is 5.9% of Human
+  non-TATA. Their gaps:
+  - no condition ledger (E1–E5, E8);
+  - no organism or assembly check (E7);
+  - no coordinate audit (E10), although the Human negatives are overlapping fragments
+    of 163 GenBank clones (F-086);
+  - binding through a successor of evaluation protocol v5, which build v3 pins and so
+    cannot be edited.
+  E9 is met: the headers declare the native −200..+50 window. Positives carry EPD `FP`
+  identifiers; negatives carry only GenBank entry descriptions. The 5 datasets form 2
+  dependency clusters, below the 10 required for cross-dataset inference, so they can
+  support only within-dataset inference (structural limitation).
+- **Decisions (project owner, 2026-11-08).**
+  - DE1: bring the 5 to the readiness of the prokaryotic datasets, accepting
+    within-dataset inference only.
+  - DE2: decide on any edge for records without an exact locus after a measurement.
+  - DE3: no download of EPDnew releases.
+  - DE4: owner authorized installing tools as needed. None was needed, because an
+    in-house scanner fits the 7 GB host.
+  - DE5: a successor evaluation protocol covering all 18 datasets, plus eligibility
+    manifest v5.
+  - DE6: this is finished before any test-set evaluation or training gate.
+  Each run needs its own authorization.
+- **Code.** `src/capsprom/data/genome_scan.py` decodes one twoBit contig at a time with
+  NumPy. It keeps only the queries' 32-mer prefixes, streams the contig in chunks, and
+  verifies every candidate over the full length. `scripts/map_genome_coordinates.py`
+  writes the protocol's record and locus tables, scans collections that share an
+  assembly together, and rewrites the manifest atomically per shard. Fixture tests in
+  `tests/test_genome_scan.py` check agreement with `exact_mapping.find_exact`, N blocks,
+  reverse copies, palindromes, and chunk boundaries. A synthetic benchmark ran at 11 s
+  per 50 Mb with peak memory 0.8 GB. `make check`: 366 passed, 1 skipped. Uncommitted on
+  `45669ce`.
+- **Contract.** `configs/reference_coordinate_mapping_v5.yaml` (draft, gate false). It
+  covers the 5 collections on hg38, mm10, and TAIR10 (GCF_000001735.4), all already
+  acquired, with assembly evidence `inferred`. IUPAC-compatible matches are not
+  searched.
+
+## R-110 · 2026-11-08 · Coordinate mapping v5 of the eukaryotic collections
+
+- **Authorization.** The project owner authorized the run. It was executed locally,
+  because a GPU host would not shorten an exact k-mer scan enough to repay the transfer
+  and the port. Before the run, the gate was set to true; config SHA-256 at run time
+  `8273c767…`.
+- **Run.** `scripts/map_genome_coordinates.py` in WSL, 2026-11-08T21:19:20Z to 21:40:47Z
+  (21 min 26 s, peak 1.6 GB), all 5 shards built. Code `45669ce` plus the uncommitted
+  R-109 changes. Output in `data/coordinates/reference_coordinate_mapping_v5/`
+  (ignored). The manifest snapshot `dbaf0f92…` is in
+  `manifests/provenance/reference_coordinate_mapping_v5/` and holds counts and hashes,
+  no sequences.
+- **Result.** F-158. Positives map at 99.5% to 100%; negatives fail to map exactly at
+  2% (*Arabidopsis*), 20–25% (Mouse), and 38% (Human). Mouse has 136 records with more
+  than 100 exact loci.
+- **Open.**
+  - Whether the unmapped negatives are divergent copies (old clone sequence errors,
+    polymorphism) or foreign sequence. This bears on E7 and E6.
+  - Whether the high-copy mouse records would chain homology groups under the
+    every-locus rule. No label, record, or partition changed.
+
+## R-111 · 2026-11-08 · Bowtie 2 installation and seed diagnosis of unmapped records
+
+- **Bowtie 2 (owner instruction: install on all servers).** The official release
+  `bowtie2-2.5.4-linux-x86_64.zip` (SHA-256 `32de7d93…`, from the BenLangmead/bowtie2
+  GitHub release v2.5.4) was downloaded on each host and checked against that hash. It
+  was unpacked to `~/tools/bowtie2-2.5.4-linux-x86_64/` on the local WSL, on bioserver03,
+  and on bioserver04. Nothing else changed on the servers, and no job was launched.
+  Bowtie 2 is reserved for protocol stage B3.
+- **Diagnosis.**
+  - Code: `src/capsprom/data/seed_diagnosis.py` and `scripts/diagnose_unmapped_seeds.py`,
+    with fixture tests in `tests/test_seed_diagnosis.py`. `ExactScanner` gained an
+    optional per-query hit cap; the default is unchanged.
+  - Config: `configs/unmapped_seed_diagnosis_v1.yaml` (`b8c7db4f…`; pins mapping v5
+    `8273c767…` and manifest `dbaf0f92…`; diagnostic only).
+  - Run: local, 2026-11-08T22:02:36Z to about 22:25:20Z (22 min 45 s), exit 0. The
+    summary copy is in `manifests/provenance/unmapped_seed_diagnosis_v1/` (counts only).
+- **Result.** F-159. The exact-mapping gap of F-158 is divergence from the reference,
+  not foreign sequence: 98% of the records place colinearly, and 1% have no seed hit.
+  This supports E7 for the eukaryotic negatives, pending the formal B3 classification.
+- **Open (owner).** Whether to run B3 on all records or only on the 179 records with no
+  seed hit and the single-seed records. Whether divergent loci should give
+  genomic-overlap edges (DE2, a homology grouping v3).

@@ -1,0 +1,33 @@
+diagnosis:
+  name: unmapped-seed-diagnosis-v1
+  version: 1.0.0
+  status: execution_enabled
+  research_log: R-111
+  purpose: >-
+    Explain why the records of mapping v5 without an exact locus (F-158) fail to
+    map: divergent copies of the searched genome, or sequence that does not come
+    from it. Each record is tiled by 32-nt seeds; the seeds' exact hits are
+    clustered by implied placement. Diagnostic only: no locus is assigned and no
+    status, record, label, or partition changes. Reads no model output.
+  mapping_config: configs/reference_coordinate_mapping_v5.yaml
+  mapping_config_sha256: 8273c7677c5968113aa81b86e53d981d90af09d29873974b2e7346ba8d6b6812
+  mapping_manifest_sha256: dbaf0f924f36ebaf8dcbb725183e885f39293e50d2ebbbfca18cdded6b23fa9d
+  scope: every record with status unmapped (strict DNA, no exact locus)
+  k: 32
+  seed_layout: non_overlapping_from_offset_0_plus_one_ending_at_the_last_base
+  max_hits_per_seed: 1000
+  repetitive_seed_rule: a seed reaching max_hits_per_seed is repetitive and is not used for placement
+  placement_tolerance_nt: 8
+  categories:
+    colinear_all_seeds: every usable seed hits at one placement (differences between seeds or indels)
+    colinear_partial: two or more seeds agree on one placement; probable divergent copy
+    single_seed: hits exist but no two seeds agree
+    repeat_seeds_only: only repetitive seeds hit
+    no_seed_hit: no exact 32-mer of the record occurs in the genome
+  output_dir: outputs/reports/unmapped_seed_diagnosis_v1
+  follow_up: >-
+    Protocol stage B3 (Bowtie 2 2.5.4, end-to-end) is the formal classification
+    of these records; this diagnosis only decides how much of it is needed.
+
+execution_gates:
+  diagnosis_enabled: true

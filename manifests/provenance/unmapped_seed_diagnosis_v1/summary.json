@@ -1,0 +1,148 @@
+{
+  "config_sha256": "b8c7db4f91847411c2abb63ac0da7566de1ad00ce65881c542c69bd70364309b",
+  "references": {
+    "ucsc-genark-tair10/GCF_000001735.4.2bit": {
+      "best_cluster_seeds": {
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|0": 7,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|1": 11,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|2": 19,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|3": 16,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|4": 18,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|5": 22,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|6": 43,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|7": 111,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|8": 5,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|0": 3,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|1": 2,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|2": 3,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|3": 3,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|4": 1,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|5": 7,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|6": 11,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|7": 38,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|8": 1
+      },
+      "categories": {
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|colinear_all_seeds": 5,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|colinear_partial": 229,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|no_seed_hit": 7,
+        "cnnprom-arabidopsis-non-tata|negative_post_first_exon|single_seed": 11,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|colinear_all_seeds": 1,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|colinear_partial": 63,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|no_seed_hit": 3,
+        "cnnprom-arabidopsis-tata|negative_post_first_exon|single_seed": 2
+      },
+      "collections": [
+        "cnnprom-arabidopsis-tata",
+        "cnnprom-arabidopsis-non-tata"
+      ],
+      "finished_utc": "2026-11-08T22:25:20+00:00",
+      "records": 321,
+      "reference_sha256": "7d11c57fc0ec8e37cdb165cec00da6bd3b46dd1f234b12517dfbea5a738f009e",
+      "repetitive_seed_sequences": 0,
+      "seeds": 2568,
+      "started_utc": "2026-11-08T22:24:57+00:00",
+      "table": "outputs/reports/unmapped_seed_diagnosis_v1/records_GCF_000001735.4.csv.gz",
+      "table_sha256": "8069ced78fe1e411dc7d56d7c54da5cd19a407a1f4adaced8201dba94b9509cf"
+    },
+    "ucsc-genomes/hg38.2bit": {
+      "best_cluster_seeds": {
+        "cnnprom-human-non-tata|negative_post_first_exon|0": 53,
+        "cnnprom-human-non-tata|negative_post_first_exon|1": 103,
+        "cnnprom-human-non-tata|negative_post_first_exon|2": 172,
+        "cnnprom-human-non-tata|negative_post_first_exon|3": 386,
+        "cnnprom-human-non-tata|negative_post_first_exon|4": 702,
+        "cnnprom-human-non-tata|negative_post_first_exon|5": 1313,
+        "cnnprom-human-non-tata|negative_post_first_exon|6": 2457,
+        "cnnprom-human-non-tata|negative_post_first_exon|7": 5015,
+        "cnnprom-human-non-tata|negative_post_first_exon|8": 256,
+        "cnnprom-human-non-tata|positive|4": 1,
+        "cnnprom-human-non-tata|positive|5": 8,
+        "cnnprom-human-non-tata|positive|6": 13,
+        "cnnprom-human-non-tata|positive|7": 82,
+        "cnnprom-human-non-tata|positive|8": 4
+      },
+      "categories": {
+        "cnnprom-human-non-tata|negative_post_first_exon|colinear_all_seeds": 353,
+        "cnnprom-human-non-tata|negative_post_first_exon|colinear_partial": 9948,
+        "cnnprom-human-non-tata|negative_post_first_exon|no_seed_hit": 53,
+        "cnnprom-human-non-tata|negative_post_first_exon|single_seed": 103,
+        "cnnprom-human-non-tata|positive|colinear_all_seeds": 4,
+        "cnnprom-human-non-tata|positive|colinear_partial": 104
+      },
+      "collections": [
+        "cnnprom-human-non-tata"
+      ],
+      "finished_utc": "2026-11-08T22:15:01+00:00",
+      "records": 10565,
+      "reference_sha256": "1f67aaa17a77b327738fe750ab37430a85dddf73c7d9189385ad1839259acec0",
+      "repetitive_seed_sequences": 1298,
+      "seeds": 84520,
+      "started_utc": "2026-11-08T22:02:53+00:00",
+      "table": "outputs/reports/unmapped_seed_diagnosis_v1/records_hg38.csv.gz",
+      "table_sha256": "422f3671b31cb205d92c47d367b416d66d75848a2feb573cb98f28cb486c64f3"
+    },
+    "ucsc-genomes/mm10.2bit": {
+      "best_cluster_seeds": {
+        "cnnprom-mouse-non-tata|negative_post_first_exon|0": 109,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|1": 151,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|2": 207,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|3": 389,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|4": 639,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|5": 866,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|6": 1352,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|7": 2315,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|8": 95,
+        "cnnprom-mouse-non-tata|positive|5": 1,
+        "cnnprom-mouse-non-tata|positive|6": 3,
+        "cnnprom-mouse-non-tata|positive|7": 3,
+        "cnnprom-mouse-tata|negative_post_first_exon|0": 11,
+        "cnnprom-mouse-tata|negative_post_first_exon|1": 18,
+        "cnnprom-mouse-tata|negative_post_first_exon|2": 36,
+        "cnnprom-mouse-tata|negative_post_first_exon|3": 46,
+        "cnnprom-mouse-tata|negative_post_first_exon|4": 43,
+        "cnnprom-mouse-tata|negative_post_first_exon|5": 95,
+        "cnnprom-mouse-tata|negative_post_first_exon|6": 150,
+        "cnnprom-mouse-tata|negative_post_first_exon|7": 295,
+        "cnnprom-mouse-tata|negative_post_first_exon|8": 17
+      },
+      "categories": {
+        "cnnprom-mouse-non-tata|negative_post_first_exon|colinear_all_seeds": 171,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|colinear_partial": 5692,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|no_seed_hit": 105,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|repeat_seeds_only": 4,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|single_seed": 151,
+        "cnnprom-mouse-non-tata|positive|colinear_partial": 7,
+        "cnnprom-mouse-tata|negative_post_first_exon|colinear_all_seeds": 25,
+        "cnnprom-mouse-tata|negative_post_first_exon|colinear_partial": 657,
+        "cnnprom-mouse-tata|negative_post_first_exon|no_seed_hit": 11,
+        "cnnprom-mouse-tata|negative_post_first_exon|single_seed": 18
+      },
+      "collections": [
+        "cnnprom-mouse-non-tata",
+        "cnnprom-mouse-tata"
+      ],
+      "finished_utc": "2026-11-08T22:24:56+00:00",
+      "records": 6841,
+      "reference_sha256": "4de06ca0bfca5417ae3782c09cf2caf7afc97c190172f60dc07b783f1bc6f39d",
+      "repetitive_seed_sequences": 1016,
+      "seeds": 54728,
+      "started_utc": "2026-11-08T22:15:04+00:00",
+      "table": "outputs/reports/unmapped_seed_diagnosis_v1/records_mm10.csv.gz",
+      "table_sha256": "e8d5c3f53782edb4a5da6b14890f0f3eb37fa851d2ec963ee8578deb116d06c7"
+    }
+  },
+  "runs": [
+    {
+      "code": {
+        "clean": false,
+        "commit": "45669cef073f58f18e15e432c187eea3625fdcfb",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1",
+        "seed_diagnosis_sha256": "2db4ac3102ac7f546ac6c7700667b54aee5192cf13f9ddbb53cd8e7a7c679105"
+      },
+      "finished_utc": "2026-11-08T22:25:20+00:00",
+      "started_utc": "2026-11-08T22:02:38+00:00"
+    }
+  ]
+}

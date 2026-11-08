@@ -1,0 +1,34 @@
+mapping:
+  name: reference-coordinate-mapping-v5
+  version: 1.0.0
+  status: execution_enabled
+  protocol: specs/reference_coordinate_mapping_protocol.md
+  research_log: R-109
+  canonical_root: data/canonical/source_canonicalization_v1
+  canonical_manifest: data/canonical/source_canonicalization_v1/canonical_manifest.json
+  output_dir: data/coordinates/reference_coordinate_mapping_v5
+  frozen_on: 2026-11-08
+  methods: [exact_search_twobit_acgt]
+  k: 32
+  policy: >-
+    Stage B2 exact both-strand search of every canonical record of the five
+    CNNProm eukaryotic collections that are eligible under manifest v1. Each
+    collection is searched against the one assembly already acquired for its
+    species, over all contigs, including alternate and unplaced ones.
+    CNNProm names EPDnew as the promoter source but declares no assembly, so
+    assembly evidence is `inferred`, and single-locus records are
+    `inconsistent` with reason `assembly_inferred` until a successor promotes
+    the evidence. Only A/C/G/T reference bases are matched: IUPAC-compatible
+    matches across N blocks are not searched (scripts/map_genome_coordinates.py,
+    src/capsprom/data/genome_scan.py). Stage B1 is not part of this version, and
+    neither the EPDnew release CNNProm used nor any other file is downloaded
+    (owner decision DE3, R-109). Mapping never changes a label or a record.
+execution_gates:
+  mapping_enabled: true
+
+collections:
+  - {collection_id: cnnprom-human-non-tata, acquisition: source_acquisition_v1, reference_file: ucsc-genomes/hg38.2bit, assembly: hg38, assembly_evidence: inferred, note: "EPD FP identifiers; window -200..+50 declared in the headers"}
+  - {collection_id: cnnprom-mouse-non-tata, acquisition: source_acquisition_v1, reference_file: ucsc-genomes/mm10.2bit, assembly: mm10, assembly_evidence: inferred}
+  - {collection_id: cnnprom-mouse-tata, acquisition: source_acquisition_v1, reference_file: ucsc-genomes/mm10.2bit, assembly: mm10, assembly_evidence: inferred, note: "headers carry a gt; prefix"}
+  - {collection_id: cnnprom-arabidopsis-tata, acquisition: reference_acquisition_v4, reference_file: ucsc-genark-tair10/GCF_000001735.4.2bit, assembly: GCF_000001735.4, assembly_evidence: inferred}
+  - {collection_id: cnnprom-arabidopsis-non-tata, acquisition: reference_acquisition_v4, reference_file: ucsc-genark-tair10/GCF_000001735.4.2bit, assembly: GCF_000001735.4, assembly_evidence: inferred}
