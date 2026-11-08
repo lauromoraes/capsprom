@@ -1,0 +1,68 @@
+protocol:
+  name: cnnprom-ecoli-pilot-capsprom-genomic-v2
+  status: execution_blocked_bounded_release_required
+  research_log: R-096
+  training_contract: configs/cnnprom_ecoli_pilot_training_v5.yaml
+  training_contract_sha256: 936e78b1f0905e20de6d5e614511160443e5e2aebb11e503e36c0b2942071b80
+  evaluation_protocol: configs/evaluation_protocol_v4.yaml
+  eligibility_manifest: configs/dataset_eligibility_manifest_v3.yaml
+  condition: genomic_gc_matched
+  dataset_root: data/interim/cnnprom_ecoli_pilot_training_v3/genomic_gc_matched
+  fold_manifest_root: data/interim/cnnprom_ecoli_pilot_training_v3/genomic_gc_matched
+  dataset_ids:
+    - cnnprom-ecoli-pilot-v3.genomic-gc-matched
+  mlflow_parent_tags:
+    contract_sha256: 936e78b1f0905e20de6d5e614511160443e5e2aebb11e503e36c0b2942071b80
+    eligibility_manifest_sha256: 9dd18eb8eec768cbadd099878e48ffc1e63a0966c578eda6eb96b783041b2c43
+    condition: genomic_gc_matched
+selection:
+  method: five_fold_then_full_refit
+  folds: 5
+  fold_seed: 42
+  epoch_rule: lower_median_fold_best_epoch
+replication:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+model:
+  name: capsprom_basic
+  input: {encoding: one_hot, k: 1, sequence_length: 81, channels: 4}
+  architecture:
+    convolution_filters: 256
+    convolution_kernel: 9
+    primary_channels: 32
+    primary_dim: 8
+    primary_kernel: 9
+    primary_stride: 2
+    output_capsules: 2
+    output_dim: 16
+    routing_iterations: 3
+    routing_mode: dynamic
+    routing_gradient_mode: final_iteration
+    decoder_mode: disabled
+training:
+  runner_contract_version: 7
+  device: cuda
+  batch_size: 64
+  optimizer: adam
+  learning_rate: 0.0001
+  learning_rate_schedule: fixed
+  maximum_epochs: 100
+  patience: 15
+  reconstruction_weight: 0.0
+prediction:
+  raw_scores: [capsule_0_length, capsule_1_length]
+  positive_score: capsule_1_length_over_length_sum
+  decision: raw_score_argmax
+  exact_tie_class: 0
+tracking:
+  backend: mlflow
+  tracking_uri: sqlite:///outputs/cnnprom_ecoli_pilot_v5/mlflow.db
+  experiment_name: capsprom-cnnprom-ecoli-pilot-v5
+  parent_child_runs: true
+execution_gates:
+  external_test_enabled: false
+  require_dataset_hashes: true
+  require_fold_manifest_hashes: true
+  require_fixture_validation: true
+  canonical_jobs_enabled: false
+  final_fits_enabled: false
+  embedding_jobs_enabled: false

@@ -1,0 +1,24 @@
+release:
+  name: cnnprom-ecoli-pilot-inner-release-classical-v1
+  version: 1.0.0
+  status: authorized_bounded_inner_folds
+  authorized_on: 2026-11-06
+  authorization_source: owner_ok_on_running_only_the_pilot_inner_folds
+  research_log: R-084
+
+scope:
+  execution_contract: configs/cnnprom_ecoli_pilot_classical_v1.yaml
+  execution_contract_sha256: 0c12c949c05dee5cdb4e0711ea992c4651b15fb6be401943dfdbc2c96872a0b7
+  host: local
+  jobs: 24 (2 conditions x (10 xgboost + 1 logistic + 1 gc_only))
+  fits: 120 (24 jobs x 5 folds)
+
+scientific_boundaries:
+  training_data_only: true
+  test_files_opened: false
+  results_used_for_selection: false
+
+execution_gates:
+  inner_folds_enabled: true
+  final_fits_enabled: false
+  test_evaluation_enabled: false

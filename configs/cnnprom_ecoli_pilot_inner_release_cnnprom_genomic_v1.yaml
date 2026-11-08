@@ -1,0 +1,30 @@
+release:
+  name: cnnprom-ecoli-pilot-inner-release-cnnprom-genomic-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: 2026-11-06
+  authorization_source: owner_chose_bioserver03_after_being_told_the_training_panels_must_be_resent
+  research_log: R-091
+  transfer_limit: code, contracts, training rows and fold manifests only; test files stay local (docs/regulondb_license_compliance.md, rule 3)
+
+scope:
+  execution_contract: configs/cnnprom_ecoli_pilot_cnnprom_genomic_v1.yaml
+  execution_contract_sha256: 13be07b7cc79e53b0db67b8376bcf95e56012781b9d56b29b300b6c733e895d3
+  dataset_id: cnnprom-ecoli-pilot-v3.genomic-gc-matched
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  folds: [0, 1, 2, 3, 4]
+  maximum_new_inner_fits: 50
+  output_dir: outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic
+  host: bioserver03
+  gpu_workers: 1
+
+scientific_boundaries:
+  training_data_only: true
+  model_outcomes_may_not_expand_tranche: true
+
+execution_gates:
+  authorized_inner_folds_enabled: true
+  additional_inner_folds_enabled: false
+  final_fits_enabled: false
+  external_test_enabled: false
+  embedding_jobs_enabled: false

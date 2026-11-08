@@ -1,0 +1,29 @@
+release:
+  name: cnnprom-ecoli-pilot-inner-release-capsprom-native-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: 2026-11-06
+  authorization_source: owner_chose_bioserver03_after_the_regulondb_tradeoff
+  research_log: R-085
+  transfer_limit: code, contracts, training rows and fold manifests only; test files stay local (docs/regulondb_license_compliance.md, rule 3)
+
+scope:
+  execution_contract: configs/cnnprom_ecoli_pilot_capsprom_native_v1.yaml
+  execution_contract_sha256: f0ba2a47401777d8f0f184f5b1654624438baf879563e36985c84ff9079f58a7
+  dataset_id: cnnprom-ecoli-pilot-v3.native
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  folds: [0, 1, 2, 3, 4]
+  maximum_new_inner_fits: 50
+  host: bioserver03
+  gpu_workers: 1
+
+scientific_boundaries:
+  training_data_only: true
+  model_outcomes_may_not_expand_tranche: true
+
+execution_gates:
+  authorized_inner_folds_enabled: true
+  additional_inner_folds_enabled: false
+  final_fits_enabled: false
+  external_test_enabled: false
+  embedding_jobs_enabled: false

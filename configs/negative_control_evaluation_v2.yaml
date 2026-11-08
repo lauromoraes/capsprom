@@ -1,0 +1,77 @@
+protocol:
+  name: capsprom-negative-control-evaluation-v2
+  version: 2.0.0
+  status: pilot_selected_training_behind_bounded_release
+  supersedes: configs/negative_control_evaluation_v1.yaml
+  supersedes_sha256: 61bfd5c72f801aa2e8bdea4786a5d8bd275da8ef12da827a9876576d0881d974
+  specification: specs/negative_control_protocol.md
+  research_log: R-084
+  modifies_active_confirmatory_scope: false
+
+hypothesis:
+  primary: models_stable_across_defensible_negative_definitions_are_less_dependent_on_negative_construction_shortcuts
+  higher_single_panel_mcc_alone_is_insufficient: true
+
+conditions:
+  native:
+    role: source_reproduction_condition
+    generated: false
+  genomic_gc_matched:
+    role: reconstructed_condition
+    one_control_per_positive: true
+    pair_is_indivisible: true
+    positive_unlabeled_uncertainty: true
+  multi_negative:
+    role: training_exposure_ablation
+    status: deferred_to_a_successor_contract_R-082
+  synthetic_shuffle:
+    status: not_in_this_pilot
+  cds_derived:
+    status: not_in_this_pilot
+
+pilot_selection:
+  dataset_count: 1
+  criteria_order: [independent_coordinate_provenance, exact_assembly_available, source_hashes_available, manageable_size]
+  model_outcomes_used: false
+  selected_dataset: cnnprom-prokaryotic-Ecoli
+  pilot_dataset_id: cnnprom-ecoli-sigma70.recon-genomic-v2
+  training_contract: configs/cnnprom_ecoli_pilot_training_v3.yaml
+  training_contract_sha256: bdb1c7916cae492af169aae8852f843b388b22df7223c224e504f4c3494b586e
+
+evaluation_matrix:
+  training_conditions: [native, genomic_gc_matched]
+  test_panels: [native, genomic_gc_matched]
+  optional_sensitivity_panels: []
+  concatenate_test_panels_for_one_mcc: false
+  freeze_common: [folds, seeds, representation, architecture, training_budget, selection_rule, threshold_rule]
+
+grouping:
+  global_across_conditions: true
+  links: [tss, positive_identity, genomic_overlap, control_pair, near_sequence_component]
+  test_outcomes_used_for_grouping: false
+
+statistics:
+  primary_metric: matthews_corrcoef_per_test_panel
+  within_panel_model_comparison: paired_prediction_level_with_group_bootstrap
+  across_panel_record_pairing_claimed: false
+  policy_effect_unit: seed_within_one_dataset
+  cross_dataset_inference: withheld_single_dataset
+  model_by_policy_interaction: exploratory
+
+waivers:
+  graphpro_manual_audit:
+    decided_by: project_owner
+    log: R-082
+    applies_to: this_pilot_only
+    still_required_for: [graphpro_human, graphpro_mouse]
+
+execution_gates:
+  graphpro_manual_audit_complete: false
+  graphpro_manual_audit_waived_for_this_pilot: true
+  statistical_aggregation_fixture_validated: true
+  coordinate_feasibility_inventory_complete: true
+  pilot_frozen: true
+  construction_enabled: true
+  split_generation_enabled: true
+  model_training_enabled: false
+  confirmatory_use_enabled: false

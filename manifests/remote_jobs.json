@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
-  "updated_at_utc": "2026-10-29T18:37:32Z",
+  "updated_at_utc": "2026-11-07T00:33:50Z",
   "jobs": [
     {
       "job_id": "capsprom-v4-cdbprom-chlamydophila-seed13-folds0-4",
@@ -342,6 +342,91 @@
       "backup": "/home/lauro/backups/capsprom/capsprom-v4-final-fit-release-v1 (written by the queue driver, which stops on failed backup verification)",
       "stop_policy": "driver stops at the first failed preflight, final fit, completion check, integrity check, manifest, or backup verification",
       "working_directory": "/home/lauro/workspace/capsprom"
+    },
+    {
+      "job_id": "capsprom-ecoli-pilot-v3-inner-folds",
+      "status": "completed",
+      "server": "bioserver03",
+      "launcher": "nohup_setsid_queue_driver",
+      "remote_process_id": 946281,
+      "command": "bash outputs/cnnprom_ecoli_pilot_v3/remote_jobs/inner_queue.sh",
+      "working_directory": "/home/lauro/workspace/capsprom_pilot_v3",
+      "configuration": "configs/cnnprom_ecoli_pilot_inner_release_capsprom_native_v1.yaml; configs/cnnprom_ecoli_pilot_inner_release_capsprom_genomic_v1.yaml",
+      "snapshot_manifest_sha256": "4f0192107776dcc0124fe1c83411f3089005f42689a284269ccf63935a8eeefe",
+      "log_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/inner_queue.log",
+      "result_paths": [
+        "outputs/cnnprom_ecoli_pilot_v3/capsprom_native/plan_state.json",
+        "outputs/cnnprom_ecoli_pilot_v3/capsprom_genomic/plan_state.json",
+        "outputs/cnnprom_ecoli_pilot_v3/mlflow.db"
+      ],
+      "checkpoint_paths": [
+        "outputs/cnnprom_ecoli_pilot_v3/capsprom_native/jobs",
+        "outputs/cnnprom_ecoli_pilot_v3/capsprom_genomic/jobs"
+      ],
+      "exit_code_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/native.exit; outputs/cnnprom_ecoli_pilot_v3/remote_jobs/genomic.exit",
+      "started_at_utc": "2026-11-06T21:40:45Z",
+      "last_checked_at_utc": "2026-11-06T22:20:00Z",
+      "finished_at_utc": "2026-11-06T22:14:10Z",
+      "exit_code": 0,
+      "integrity_status": "exit_0_both_tranches_sqlite_ok_100_inner_folds_completed_snapshot_unchanged_external_test_not_accessed_414_file_hash_manifest_written",
+      "fetched_to": "outputs/cnnprom_ecoli_pilot_v3/remote_bioserver03 (all outputs, best.pt, and mlruns, hash verified; best.latest.pt left out)",
+      "remote_copy": "removed by the owner on 2026-11-06; confirmed absent from the host, with no pilot panel file left under the home directory"
+    },
+    {
+      "job_id": "cnnprom-ecoli-pilot-v3-inner-folds",
+      "status": "completed",
+      "server": "bioserver03",
+      "launcher": "nohup_setsid_queue_driver",
+      "remote_process_id": 954046,
+      "command": "bash outputs/cnnprom_ecoli_pilot_v3/remote_jobs/inner_queue.sh",
+      "working_directory": "/home/lauro/workspace/capsprom_pilot_cnnprom_v1",
+      "configuration": "configs/cnnprom_ecoli_pilot_inner_release_cnnprom_native_v1.yaml; configs/cnnprom_ecoli_pilot_inner_release_cnnprom_genomic_v1.yaml",
+      "snapshot_manifest_sha256": "8d57e01bcd5dc78476c56e2eaf43ad34bf7a85db550ee631ff955a59f5b74b0a",
+      "log_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/inner_queue.log",
+      "result_paths": [
+        "outputs/cnnprom_ecoli_pilot_v3/cnnprom_native/plan_state.json",
+        "outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic/plan_state.json",
+        "outputs/cnnprom_ecoli_pilot_v3/mlflow.db"
+      ],
+      "checkpoint_paths": [
+        "outputs/cnnprom_ecoli_pilot_v3/cnnprom_native/jobs",
+        "outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic/jobs"
+      ],
+      "exit_code_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/cnnprom_native.exit; outputs/cnnprom_ecoli_pilot_v3/remote_jobs/cnnprom_genomic.exit",
+      "started_at_utc": "2026-11-06T22:57:48Z",
+      "last_checked_at_utc": "2026-11-06T23:42:52Z",
+      "exit_code": 0,
+      "integrity_status": "exit_0_both_tranches_sqlite_ok_100_inner_folds_completed_snapshot_unchanged_external_test_not_accessed_411_file_hash_manifest_verified",
+      "fetched_to": "outputs/cnnprom_ecoli_pilot_v3/remote_bioserver03_cnnprom (all outputs, best.pt, and mlruns, hash verified; best.latest.pt left out)",
+      "remote_copy": "kept on the host by owner decision for now (R-095); holds the two training panels"
+    },
+    {
+      "job_id": "cnnprom-ecoli-pilot-v3-final-fits",
+      "status": "completed",
+      "server": "bioserver03",
+      "launcher": "nohup_setsid_queue_driver",
+      "remote_process_id": 961670,
+      "command": "bash outputs/cnnprom_ecoli_pilot_v3/remote_jobs/final_queue.sh",
+      "working_directory": "/home/lauro/workspace/capsprom_pilot_cnnprom_v1; /home/lauro/workspace/capsprom_pilot_v3",
+      "configuration": "configs/cnnprom_ecoli_pilot_final_release_{capsprom,cnnprom}_{native,genomic}_v1.yaml",
+      "log_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/final_queue.log",
+      "result_paths": [
+        "/home/lauro/workspace/capsprom_pilot_v3/outputs/cnnprom_ecoli_pilot_v3/capsprom_native/plan_state.json",
+        "/home/lauro/workspace/capsprom_pilot_v3/outputs/cnnprom_ecoli_pilot_v3/capsprom_genomic/plan_state.json",
+        "/home/lauro/workspace/capsprom_pilot_cnnprom_v1/outputs/cnnprom_ecoli_pilot_v3/cnnprom_native/plan_state.json",
+        "/home/lauro/workspace/capsprom_pilot_cnnprom_v1/outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic/plan_state.json"
+      ],
+      "checkpoint_paths": [
+        "*/jobs/*/seed-*/final-fit/best.pt in both working directories"
+      ],
+      "exit_code_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/final_<model>_<condition>.exit in each working directory",
+      "started_at_utc": "2026-11-07T00:25:46Z",
+      "last_checked_at_utc": "2026-11-07T00:33:50Z",
+      "finished_at_utc": "2026-11-07T00:33:41Z",
+      "exit_code": 0,
+      "integrity_status": "exit_0_four_tranches_sqlite_ok_40_final_fits_completed_checkpoint_hashes_match_external_test_not_accessed",
+      "fetched_to": "outputs/cnnprom_ecoli_pilot_v3/final_fits_bioserver03 (hash verified; fold folders and resume files left out)",
+      "remote_copy": "both pilot folders still on the host, pending the owner decision"
     }
   ]
 }

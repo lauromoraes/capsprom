@@ -29,6 +29,7 @@ from .models.capsprom import (
     binary_capsule_predictions,
     capsprom_loss,
 )
+from .models.cnnprom import CnnProm, CnnPromConfig, cnnprom_log_probabilities, cnnprom_loss
 from .models.sequence_cnn import SequenceCnnControl
 from .state import write_json_atomic
 
@@ -61,11 +62,22 @@ class NeuralTrainingConfig:
     warmup_initial_learning_rate: float | None = None
     warmup_epochs: int = 0
     device: str = "cpu"
+    cnnprom: CnnPromConfig | None = None
 
     def __post_init__(self) -> None:
-        allowed = {"cnn_control", "capsprom_original_1c", "capsprom_2c", "capsprom_basic"}
+        allowed = {
+            "cnn_control",
+            "capsprom_original_1c",
+            "capsprom_2c",
+            "capsprom_basic",
+            "cnnprom_ecoli",
+        }
         if self.model_name not in allowed:
             raise ValueError(f"model_name must be one of {sorted(allowed)}")
+        if (self.model_name == "cnnprom_ecoli") != (self.cnnprom is not None):
+            raise ValueError("the cnnprom architecture belongs to model_name='cnnprom_ecoli' only")
+        if self.cnnprom is not None and self.cnnprom.sequence_length != self.capsule.sequence_length:
+            raise ValueError("cnnprom and encoding sequence lengths must match")
         if not 0.0 < self.validation_fraction < 0.5:
             raise ValueError("validation_fraction must be between 0 and 0.5")
         if min(self.batch_size, self.maximum_epochs, self.patience) < 1:
@@ -157,6 +169,8 @@ def build_neural_model(config: NeuralTrainingConfig) -> nn.Module:
             filters=config.capsule.convolution_filters,
             kernel_size=config.capsule.convolution_kernel,
         )
+    if config.cnnprom is not None:
+        return CnnProm(config.cnnprom)
     return CapsProm(config.capsule)
 
 
@@ -372,6 +386,30 @@ def predict_capsprom_checkpoint(
     )
 
 
+def predict_cnnprom_checkpoint(
+    sequences: Sequence[str], config: NeuralTrainingConfig
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return the normalized promoter score and the argmax decision."""
+
+    if not sequences:
+        raise ValueError("prediction requires at least one sequence")
+    if not config.checkpoint_path.is_file():
+        raise ValueError("prediction checkpoint is missing")
+    device = _resolve_device(config.device)
+    model = build_neural_model(config).to(device)
+    if not isinstance(model, CnnProm):
+        raise ValueError("this prediction path requires the CNNProm model")
+    checkpoint = torch.load(config.checkpoint_path, map_location=device, weights_only=False)
+    model.load_state_dict(checkpoint["model_state"])
+    features = encode_one_hot(sequences, config.capsule.sequence_length).to(device)
+    model.eval()
+    with torch.no_grad():
+        outputs = model(features)
+        scores = cnnprom_log_probabilities(outputs)[:, 1].exp()
+        predictions = outputs.argmax(dim=1)
+    return scores.cpu().numpy(), predictions.cpu().numpy()
+
+
 def _run_training_tensors(
     train_features: Tensor,
     train_targets: Tensor,
@@ -510,6 +548,8 @@ def _loss(model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrai
             config.reconstruction_weight,
             config.reconstruction_reduction,
         )
+    if isinstance(model, CnnProm):
+        return cnnprom_loss(model(features), labels)
     logits = model(features)
     return torch.nn.functional.binary_cross_entropy_with_logits(logits, labels.float())
 
@@ -524,6 +564,8 @@ def _validate(
         if isinstance(model, CapsProm):
             scores = model(features).scores
             predictions = (scores[:, 0] >= 0.5).long() if scores.shape[1] == 1 else scores.argmax(1)
+        elif isinstance(model, CnnProm):
+            predictions = model(features).argmax(1)
         else:
             predictions = (torch.sigmoid(model(features)) >= 0.5).long()
     true = labels.detach().cpu().numpy()
@@ -619,6 +661,9 @@ def _save_checkpoint_atomic(
 
 def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
     payload = asdict(config)
+    # Absent for every other model, so existing state hashes stay valid.
+    if config.cnnprom is None:
+        payload.pop("cnnprom")
     if config.contract_version == 2:
         payload.pop("contract_version")
         payload.pop("reconstruction_reduction")

@@ -21,6 +21,7 @@ from typing import Iterable, Mapping, Sequence
 
 import numpy as np
 
+from .exact_mapping import reverse_complement as reference_reverse_complement
 from .graphpro_reconstruction import reverse_complement
 from .near_duplicate_audit import hamming_distance
 from .similarity_groups import _blocks, _DisjointSet
@@ -206,7 +207,7 @@ def place_unique_windows(records: Sequence[GroupingRecord], contig: str, genome:
     sequence edges only.
     """
 
-    reverse = reverse_complement(genome)
+    reverse = reference_reverse_complement(genome)
     placed = []
     for record in records:
         length = len(record.sequence)

@@ -1,0 +1,28 @@
+release:
+  name: cnnprom-ecoli-pilot-final-release-cnnprom-genomic-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: 2026-11-06
+  authorization_source: owner_authorized_the_40_final_fits_after_the_epoch_ceiling_stayed_at_50
+  research_log: R-099
+  transfer_limit: code, contracts, training rows and fold manifests only; test files stay local (docs/regulondb_license_compliance.md, rule 3)
+
+scope:
+  execution_contract: configs/cnnprom_ecoli_pilot_cnnprom_genomic_v1.yaml
+  execution_contract_sha256: 13be07b7cc79e53b0db67b8376bcf95e56012781b9d56b29b300b6c733e895d3
+  dataset_ids:
+    - cnnprom-ecoli-pilot-v3.genomic-gc-matched
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_new_final_fits: 10
+  output_dir: outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic
+  host: bioserver03
+  gpu_workers: 1
+
+scientific_boundaries:
+  training_data_only: true
+  model_outcomes_may_not_expand_tranche: true
+
+execution_gates:
+  final_fits_enabled: true
+  external_test_enabled: false
+  embedding_jobs_enabled: false

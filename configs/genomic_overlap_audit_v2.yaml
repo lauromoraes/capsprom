@@ -1,0 +1,25 @@
+audit:
+  name: genomic-overlap-audit-v2
+  version: 2.0.0
+  purpose: >-
+    Measure, in coordinates only, the multi-locus residual left by audit v1 and the
+    shared length, shift, and strand of crossing pairs. A pair is evaluated at every
+    exact locus of both records and keeps its closest placement. Test sequences are
+    read for identity and coordinates only, and no model output is read. No dataset,
+    build, partition, contract, or gate changes.
+  base_config: configs/genomic_overlap_audit_v1.yaml
+  base_config_sha256: 356bb478d861c53a9061948f25ec52c14c76ca79110b26ecb2ca898047147131
+  output_dir: outputs/reports/genomic_overlap_audit_v2
+  gap_reach: one_window_length
+  component_thresholds_shared_nt: [1, 21, 41, 65]
+  max_component_fraction: 0.20
+controls:
+- name: f142_build_v1
+  build_root: data/processed/assembled_datasets/grouped_domain_window_v1
+  records_sha256: 36e0901afe3f3f52e892ff1c08c3abe560639c05775d34c314aecbe131e5daf1
+  expected_unique: {train_test: 1192, inner_fold: 1712}
+- name: f143_build_v2
+  build_root: data/processed/assembled_datasets/grouped_domain_window_v2
+  records_sha256: 786452c2d353c929f614a4be31f81ccf85132fc9ab48ff11a321ba1320e0a1ad
+  expected_unique: {train_test: 0, inner_fold: 0}
+  expected_multi_locus: {train_test: 9, inner_fold: 19}

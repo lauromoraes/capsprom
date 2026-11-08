@@ -1695,3 +1695,386 @@ SHA-256 of the module that ran, when the change was not yet committed.
   hashes, query text, aggregates, and CNNProm header fields stay tracked.
 - **Open.** The redacted values remain in the public branch history until it is
   rewritten. Written consent from CCG-UNAM is still to be requested by the owner.
+
+## R-082 · 2026-11-06 · Pilot training design decisions
+
+- **Decision (project owner).** Approve `configs/cnnprom_ecoli_pilot_training_v3.yaml`
+  (SHA-256 `bdb1c7916cae492af169aae8852f843b388b22df7223c224e504f4c3494b586e`). P1 approved as exploratory; P2 deferred to a successor; P4 waived
+  for this pilot only; P12 approved as a secondary report; P13 decided after the pilot;
+  P14 approved; P15 accepted for the pilot and revisited before definitive runs.
+- **Pin.** The contract now pins eligibility manifest v3 (`9dd18eb8…`). Version 2
+  stays unchanged because analysis v3 pins its hash.
+- **State.** P3 and P5 to P9 stay open. Materialization, training, final fit, and test
+  gates stay false, and no model ran.
+
+## R-083 · 2026-11-06 · Genomic-overlap audit of grouped build v1
+
+- **Question.** Does the flaw of F-142 reach the other datasets of grouped build v1?
+  Build v1 applied no genomic-overlap edge, and this audit counts what that left.
+- **Scope.** Counts only. Test sequences were read for identity and coordinates, no
+  statistic about their content is reported, and no model output was read. No
+  dataset, build, partition, contract, or gate changed.
+- **Inclusion.** `configs/genomic_overlap_audit_v1.yaml` (SHA-256 `356bb478…`) audits
+  a dataset when mapping v3 records its assembly evidence as `declared` or `verified`.
+  Ten datasets pass. *Anabaena* and S. Typhimurium are `conflicting` (F-104). The five
+  eukaryotic datasets have no mapping and their assembly stays unresolved. CNNProm
+  *E. coli* is fixed in build v2. No assembly was guessed for any of them.
+- **Method.** `scripts/audit_genomic_overlap.py` searches every contig on both strands
+  and places a record with `place_unique_windows` only when the assembly-wide match
+  is unique. Partitions come from each build's `records.csv`. An edge is at least one
+  shared base.
+- **Control.** The script reproduces F-142 on build v1 *E. coli* before it audits
+  anything: 3,811 of 3,839 placed, 28 multi-locus, 4,674 edges, 1,192 across train and
+  test (41 positive, 1,145 negative, 6 mixed), and 1,712 across inner folds.
+- **Code change.** `place_unique_windows` failed on a genome with IUPAC bases, so it
+  now uses the reverse complement of `exact_mapping`. Results for ACGT genomes are
+  unchanged, and an exact match still needs identical bases.
+- **Result.** F-145. Report in `outputs/reports/genomic_overlap_audit_v1/` (ignored),
+  counts SHA-256 `b570ee9d…`.
+
+| Dataset | Placed | Rate | Multi-locus | Edges | Train-test (pos/neg/mixed) | Inner folds (pos/neg/mixed) |
+| --- | --- | --- | --- | --- | --- | --- |
+| CNNProm *B. subtilis* | 1,373/1,373 | 100.00% | 0 | 1,518 | 366 (4/355/7) | 570 (10/559/1) |
+| *B. amyloliquefaciens* | 2,114/2,115 | 99.95% | 1 | 136 | 37 (15/0/22) | 62 (27/0/35) |
+| *C. pneumoniae* | 807/808 | 99.88% | 1 | 64 | 16 (7/2/7) | 31 (16/3/12) |
+| *C. glutamicum* | 1,126/1,132 | 99.47% | 6 | 63 | 18 (4/0/14) | 26 (2/7/17) |
+| *H. pylori* | 1,378/1,413 | 97.52% | 35 | 159 | 40 (24/1/15) | 65 (37/0/28) |
+| *K. pneumoniae* | 2,650/2,655 | 99.81% | 5 | 183 | 46 (23/1/22) | 79 (35/1/43) |
+| *M. tuberculosis* | 3,502/3,529 | 99.23% | 27 | 312 | 85 (38/3/44) | 142 (58/6/78) |
+| *P. aeruginosa* | 4,086/4,101 | 99.63% | 15 | 275 | 85 (40/2/43) | 121 (61/1/59) |
+| *S. coelicolor* | 5,006/5,018 | 99.76% | 12 | 408 | 120 (46/24/50) | 186 (63/48/75) |
+| *Synechocystis* | 3,238/3,265 | 99.17% | 27 | 310 | 83 (37/6/40) | 132 (70/1/61) |
+| **Total** | 25,280/25,409 | 99.49% | 129 | 3,428 | 896 (238/394/264) | 1,414 (379/626/409) |
+
+- **Reading.** Every audited dataset breaks the rule of 0 cross-partition edges once
+  the overlap edge applies, so all ten need regrouping before a definitive run. The
+  pattern differs from *E. coli*: outside *B. subtilis* the crossing pairs are mostly
+  positive or mixed, so positive windows themselves overlap.
+- **Limits.** Every audited record has at least one exact locus, so the 129 records
+  not placed are all multi-locus and keep sequence edges only. Windows that span a
+  contig origin are not searched, and shared length was not measured. The seven
+  datasets not audited are unknown, not clean.
+- **Open.** The owner decides on regrouping these ten datasets in a successor build,
+  on how to settle F-104, and on identifying the eukaryotic assemblies.
+
+## R-084 · 2026-11-06 · Pilot execution paths and classical inner folds
+
+- **Authorization.** The owner approved implementing P3 and P5 to P9 and running only
+  the pilot inner folds, pilot items first. Contract v3 (`bdb1c791…`) is unchanged; its
+  gates open through releases bound to exact contract hashes.
+- **P3.** `configs/negative_control_evaluation_v2.yaml` names the pilot and records the
+  P4 waiver for this pilot only.
+- **P5, P6.** `src/capsprom/pilot_classical.py` and
+  `configs/cnnprom_ecoli_pilot_classical_v1.yaml` fit logistic regression, XGBoost, and
+  the GC-only reference on inherited folds, with an atomic resumable plan. The GC-only
+  fit uses a near-zero penalty and balanced class weights. The contract named neither;
+  without balancing, the native imbalance could force one class.
+- **P7.** MLflow runs now carry device, driver, CUDA runtime, Python, library versions,
+  and git commit (`log_run_environment`). The driver reads `nvidia-smi` on the host, so
+  a CPU-only run may still show a driver.
+- **P8.** `src/capsprom/pilot_inference.py` and
+  `configs/cnnprom_ecoli_pilot_evaluation_v1.yaml` score each frozen fit on each panel
+  apart, and report recall, specificity, MCC at prevalence 0.5, the group-bootstrap
+  difference against GC-only, the H1 to H3 gaps, and the P12 stratum. Only fixtures
+  exercised this path. Its gate is closed.
+- **P9.** Conditions were materialized under
+  `configs/cnnprom_ecoli_pilot_materialization_release_v1.yaml`, with the counts of the
+  contract: native train 671 + 2,400 and test 168 + 600; genomic train 668 + 668 and
+  test 168 + 168. Train hashes are `565c8b89…` and `5ade330f…`. Every training group sits
+  in one fold and none in test. `configs/cnnprom_ecoli_pilot_capsprom_native_v1.yaml`
+  and its genomic twin are the runner contracts. Their inner-fold releases are drafted
+  with the gate closed, because the host is undecided (see Open).
+- **Run.** The released classical inner folds finished locally: 24 jobs, 120 fits, 0
+  failures, `external_test_accessed` false. See F-146. No output chose a contract,
+  control, or model.
+- **Open.** The contract requires CUDA and the local environment has CPU-only PyTorch.
+  Running on bioserver03 raises the question of whether panels selected with the
+  RegulonDB exclusion set may leave this machine, since control selection may count as
+  a derivative work (`docs/regulondb_license_compliance.md`). CapsProm folds, every
+  final fit, and test evaluation have not run. The note in contract v3 that P12 to P14
+  stay proposals is stale; `owner_decisions` governs.
+
+## R-085 · 2026-11-06 · CapsProm pilot inner folds launched on bioserver03
+
+- **Authorization.** After hearing that the panels may count as a derivative work under
+  RegulonDB clause 3.2, the owner chose bioserver03 for the 100 CapsProm inner folds.
+  The written question to CCG-UNAM stays on hold, so the license question is open, not
+  answered; this was the owner's decision, not a finding that the transfer is allowed.
+- **Transfer limit.** The training CSV and fold manifest of each condition, the two
+  runner contracts, the two releases, the `capsprom` package, and the tranche script.
+  Their columns are record id, sequence, label, group, and negative family. No RegulonDB
+  file, ledger, or test file left this machine, and none went to bioserver04.
+- **Isolation.** The shared remote checkout has local edits on another commit, so the
+  run uses its own directory, `/home/lauro/workspace/capsprom_pilot_v3`, with
+  `PYTHONPATH` on its `src`. Checksums were verified on arrival. That directory is not a
+  git checkout and the code was uncommitted, so `capsprom.git_commit` reads
+  `unavailable`; the snapshot manifest `4f019210…` identifies the code instead.
+- **Launch.** Train and fold hashes matched on the host, and both plans hold 60 jobs with
+  `external_test_accessed` false. The queue started at 2026-11-06T21:40:45Z, native
+  first, then genomic, on one worker of the RTX 3060. The job is
+  `capsprom-ecoli-pilot-v3-inner-folds` in `manifests/remote_jobs.json`. Final fits and
+  test evaluation stay closed.
+- **Hosts.** Inner folds use PyTorch 2.11.0+cu128 on bioserver03; the classical folds
+  ran locally. MLflow records the versions of each run.
+
+## R-086 · 2026-11-06 · CapsProm pilot inner folds verified
+
+- **Completion.** Both tranches exited 0 at 2026-11-06T22:14:10Z. All 100 inner folds
+  completed on the first attempt, the SQLite store passed `integrity_check`, the snapshot
+  was unchanged, no test file existed on the host, and `external_test_accessed` stayed
+  false. The two parent MLflow runs stay open by design until final fits.
+- **Retrieval.** Every output but the checkpoints came back to the ignored
+  `outputs/cnnprom_ecoli_pilot_v3/remote_bioserver03/`, verified against a 414-file hash
+  manifest. Panels and checkpoints remain on the host pending the owner's decision.
+- **Summary.** See F-147. It was computed read-only from fold histories. No model,
+  control, or hyperparameter changed, and readiness was not refreshed.
+
+## R-087 · 2026-11-06 · Pilot checkpoints retrieved from bioserver03
+
+- **Retrieval.** The 100 `best.pt` files (996 MiB) and the 200 `mlruns` artifacts came
+  back to `outputs/cnnprom_ecoli_pilot_v3/remote_bioserver03/`, verified by hash. The
+  code and training snapshot is kept as `capsprom_snapshot_v1.tgz` beside it. All are
+  ignored. The `best.latest.pt` resume files were not retrieved, as all jobs ended.
+- **Remote copy.** The owner removed the pilot folder from bioserver03. A read-only
+  check confirmed it is gone, no file named for the pilot panels remains under the home
+  directory, and the shared checkout is intact.
+
+## R-088 · 2026-11-06 · CNNProm baseline implemented for the pilot, execution blocked
+
+- **Authorization.** The owner asked for the architecture of Umarov and Solovyev (2017)
+  as a pilot baseline, and approved the choices D1 to D10 of
+  `specs/cnnprom_baseline_pilot.md`, with learning rate 0.001 for D5. It is the likely
+  original value, while 0.0001 was fixed for capsule saturation. No hypothesis decision
+  was taken, so the model stays descriptive and outside H1 to H3.
+- **Sources.** Article XML `ce252872…` and PDF `d50d24ab…`, preprint arXiv 1610.00121
+  `0ffb5320…`, and Keras tag 1.1.0, whose version is inferred from the article's date.
+  Table 2 gives `100,7,0 / 150,21,12` for *E. coli* in all three texts. No code was
+  found: the authors' repository has only data, and the Softberry page was not verified.
+- **Implementation.** `src/capsprom/models/cnnprom.py`, with 395,236 parameters.
+  `sequence_cnn.py` could not represent it. Uncommitted code; the working tree is on
+  branch `codex/estruturar-projeto-de-doutorado`.
+- **Contracts.** `configs/cnnprom_ecoli_pilot_cnnprom_native_v1.yaml` (`b1e4ca27…`) and
+  `configs/cnnprom_ecoli_pilot_cnnprom_genomic_v1.yaml` (`24cd6144…`) keep every job gate
+  closed. Their inner releases are unauthorized drafts with the host pending. Data, folds,
+  and contract v3 (`bdb1c791…`) are unchanged, and no state or MLflow run exists for them.
+- **Runner.** Three additions keep CapsProm behaviour. The state payload omits the new
+  field for other models, and a test pins it at `85f19170…`, measured before the edit.
+  The experiment name is new, because job keys name no model and a shared experiment
+  would reuse CapsProm runs. A closed fold contract now accepts `--release`, which must
+  open that fold and no other gate; the tranche script always passes it, and it is read
+  only when the contract's gate is closed.
+- **Inference.** `pilot_inference.py` accepts an optional `inputs.cnnprom` block, tested
+  on fixtures. Evaluation contract v1 is unchanged and does not score the model.
+- **Run.** No fold, final fit, or test evaluation ran, and no remote host was contacted.
+  No test file was opened.
+- **Limitation.** The authors chose Table 2 on data that contain the pilot's positives and
+  native negatives, test records included, so the native panel may favor this
+  architecture (`specs/cnnprom_baseline_pilot.md`).
+- **Open.** The owner decides on the inner folds and their host, and on any evaluation
+  contract or successor of v3 that would bring the model into scoring or H1 to H3.
+
+## R-089 · 2026-11-06 · CNNProm enters the pilot hypotheses as H1, H2, and H4
+
+- **Decision (project owner).** In a fork of this work the owner read the options and
+  answered, in Portuguese, to proceed with the suggestions: CNNProm enters H1 and H2, H3
+  keeps its wording, and a new H4 states that CapsProm has a smaller specificity gap than
+  CNNProm under the same training condition. This supersedes the descriptive status of
+  R-088. No test result existed or was read.
+- **Limit.** H4 does not attribute a difference to capsules. The models differ in stem,
+  parameters, loss, batch size, and learning rate; the matched CNN owns that question.
+- **Contracts.** `configs/cnnprom_ecoli_pilot_training_v4.yaml` (`71a018da…`) and
+  `configs/cnnprom_ecoli_pilot_evaluation_v2.yaml` (`7edccc82…`) are new, with
+  every gate closed. Contract v3 (`bdb1c791…`) and evaluation v1 (`bc0fd14b…`)
+  are unchanged, and the CapsProm and classical contracts keep pinning v3. The two CNNProm
+  runner contracts have no state, so they now pin v4: native
+  `ba454f1e…`, genomic
+  `13be07b7…`. These replace the
+  hashes in R-088, and their draft releases were repinned.
+- **Code.** `_gaps` reports CNNProm against CapsProm as H4 and keeps it out of H3.
+  Evaluation v2 has its own MLflow experiment, because panel job keys name no contract.
+- **Run.** No fold, final fit, or test evaluation ran, and no remote host was contacted.
+- **Open.** The owner decides on the 100 CNNProm inner folds and their host.
+
+## R-090 · 2026-11-06 · Multi-locus residual and overlap depth
+
+- **Why.** The owner asked that multi-locus records be evaluated at every locus, and
+  asked for evidence on a minimum overlap. R-083 and F-145 described the residual as
+  small without measuring it and did not cite F-143 or P15. This entry adds the
+  measurement. Neither earlier record is rewritten.
+- **Method.** `configs/genomic_overlap_audit_v2.yaml` (SHA-256 `e9f8fc20…`) and
+  `scripts/audit_genomic_overlap_depth.py` enumerate every exact locus, pair records
+  at any locus, and keep the closest placement. Scope is coordinates only, with no
+  model output read. No dataset, build, partition, contract, or gate changed.
+- **Controls.** Pairs between single-locus records reproduce F-142 (1,192 and 1,712)
+  and give 0 on build v2. The multi-locus count on build v2 is 9 across train and test,
+  equal to F-143, but 20 across inner folds, against 19 in F-143. That difference of
+  one pair is unexplained, and the script checks only the single-locus counts.
+- **Result.** F-148. Report in `outputs/reports/genomic_overlap_audit_v2/` (ignored):
+  crossing table `f09dca67…`, components `432d5218…`.
+
+Pairs crossing train and test in the 10 audited datasets, all loci:
+
+| Shared nt | Shift nt | Pairs |
+| --- | --- | --- |
+| 1-10 | 71-80 | 209 |
+| 11-20 | 61-70 | 205 |
+| 21-40 | 41-60 | 223 |
+| 41-64 | 17-40 | 273 |
+| 65+ | 0-16 | 0 |
+| No shared base, gap up to 81 | 81 or more | 1,690 |
+
+- **Open.** The owner decides on a minimum overlap, on an every-locus rule, and on
+  whether either enters a `homology_grouping` successor. Thresholds are chosen without
+  any test outcome, and the pilot model outputs of R-085 and later were not read here.
+
+## R-091 · 2026-11-06 · CNNProm pilot inner folds launched on bioserver03
+
+- **Authorization.** The owner chose bioserver03 for the 100 CNNProm inner folds. Told
+  that the pilot folder had been removed (R-087), that the panels would have to be
+  resent, and that local CPU was an alternative of at most about 3 h, the owner chose to
+  resend them. The written question to CCG-UNAM stays unanswered, so the license
+  question from R-085 is still open; this is the owner's decision, not a finding that the
+  transfer is allowed.
+- **Transfer limit.** The training CSV and fold manifest of each condition, the two
+  CNNProm contracts, the two releases, the `capsprom` package, and the tranche script.
+  A check on the host found no test or ledger file. No RegulonDB file left this machine,
+  and nothing went to bioserver04.
+- **Isolation.** The run uses its own directory,
+  `/home/lauro/workspace/capsprom_pilot_cnnprom_v1`. Checksums matched on arrival. That
+  directory is not a git checkout and the code is uncommitted, so `capsprom.git_commit`
+  reads `unavailable`; the snapshot manifest `8d57e01b…` identifies the code.
+- **Launch.** Plans hold 60 jobs each, 50 pending inner folds, with
+  `external_test_accessed` false, contracts `ba454f1e…` and `13be07b7…`, and training
+  files `565c8b89…` and `5ade330f…`. The queue started at 2026-11-06T22:57:48Z as process
+  954046, native first, then genomic, on one worker of the RTX 3060. Bounded releases
+  open each fold through `--release`, and contract gates stay false. The job is
+  `cnnprom-ecoli-pilot-v3-inner-folds` in `manifests/remote_jobs.json`.
+- **Open.** Fetching and verifying the folds, and removing the host copy afterwards if the
+  owner wishes. Final fits and test evaluation stay closed.
+
+## R-092 · 2026-11-06 · Minimum genomic overlap kept at 1 nt
+
+- **Decision (project owner).** A genomic-overlap edge stays at one or more shared
+  bases, as in `configs/homology_grouping_v1.yaml`. The evidence is F-148: no group
+  exceeds 1.4% of a dataset at this threshold. No test outcome informed the decision.
+- **State.** The threshold needs no contract change. The every-locus rule (P15), the
+  regrouping of the 10 datasets of F-145, and the seven datasets not audited stay open.
+
+## R-093 · 2026-11-06 · Every-locus overlap rule approved
+
+- **Decision (project owner).** Replace `sequence_edges_only`: a multi-locus record gets
+  a genomic-overlap edge when any of its exact loci shares at least one base with a
+  locus of another record. This settles P15 for definitive runs. Evidence is F-148, and
+  no test outcome informed the decision.
+- **Contract.** `configs/homology_grouping_v2.yaml` changes only this rule. Version 1
+  stays unchanged, and every existing build and the pilot keep pinning it.
+- **State.** Not implemented in a builder, and no build or partition changed. It binds
+  only through a successor build and a successor of `evaluation_protocol_v4`.
+
+## R-094 · 2026-11-06 · CNNProm pilot inner folds verified and retrieved
+
+- **Completion.** Both tranches exited 0. All 100 inner folds completed on the first
+  attempt, the SQLite store passed `integrity_check`, the snapshot was unchanged, no test
+  or ledger file existed on the host, and `external_test_accessed` stayed false. MLflow
+  has 100 finished children. The two parent runs stay open by design until final fits.
+- **Retrieval.** All outputs and `mlruns`, with the 100 `best.pt` files, came back to the
+  ignored `outputs/cnnprom_ecoli_pilot_v3/remote_bioserver03_cnnprom/`. The `best.latest.pt`
+  resume files were left out, as in R-087. All 411 data files match the manifest
+  `fetch.sha256` (`c317cd38…`). That manifest listed itself while being written, so its own
+  line cannot match and was excluded from the check.
+- **Summary.** See F-149. It was computed read-only from fold histories with the method of
+  F-147, and the same script reproduces F-147 exactly for CapsProm. No model, control, or
+  hyperparameter changed, and readiness was not refreshed.
+- **Remote copy.** The pilot folder and panels remain on bioserver03 pending the owner's
+  decision (R-091).
+- **Open.** Removal of the host copy, and the final fits, which stay closed.
+
+## R-095 · 2026-11-06 · CNNProm pilot copy kept on bioserver03 for now
+
+- **Decision (project owner).** Keep `/home/lauro/workspace/capsprom_pilot_cnnprom_v1`,
+  with its two training panels, on bioserver03 for now, against the recommendation to
+  remove it. No date was set. The license question of R-091 stays open.
+
+## R-096 · 2026-11-06 · Pilot neural epoch ceiling raised to 100
+
+- **Decision (project owner).** Raise the ceiling from 50 to 100 for CapsProm and CNNProm
+  in the pilot, with patience 15 unchanged. The canonical v4 campaign keeps 50, so the
+  decision of 2026-10-27 stands there.
+- **Evidence.** Inner-fold diagnostics on training rows only (F-147, F-149): CapsProm
+  reached the limit in 31 and 35 of 50 folds, though its best epoch was exactly 50 in only
+  2 folds per condition, and CNNProm reached it in 1 of 100. The change therefore follows
+  training results, which the protocol allows, and precedes any test result. No test
+  file was opened.
+- **Contracts.** New, with hashes pinned, leaving every earlier contract unchanged:
+  training v5 (`936e78b1…`), evaluation v3 (`7491d816…`), CapsProm
+  v2 native `12315639…` and genomic
+  `59da95ee…`, and CNNProm v2 native
+  `9aed174a…` and genomic `c42380ad…`.
+  The only scientific difference is `maximum_epochs`. State, tracking, and experiment
+  names move to `outputs/cnnprom_ecoli_pilot_v5/`. The classical fits are unaffected.
+- **Gates.** CapsProm v2 now also keeps `canonical_jobs_enabled` false, and all four
+  inner-fold releases are unauthorized drafts with the host pending.
+- **Reuse.** Nothing is reused. Earlier folds stay as records, and the 200 folds need a new
+  run under new contract hashes.
+- **Run.** No fold ran and no remote host was contacted.
+- **Open.** Authorization of the 200 folds and their host.
+
+## R-097 · 2026-11-06 · Pilot convergence and computing resources
+
+- **Scope.** Requested by the owner. `scripts/analyze_pilot_convergence.py` reads the
+  inner-fold histories and MLflow times of the 200 runs of R-086 and R-094. No test file
+  was opened, and no model, contract, or gate changed. The report is `outputs/reports/pilot_convergence_v1/convergence_report.json` (SHA-256 `6d1752a3…`), with
+  `fold_metrics.csv` (`6f1a8f64…`) and `learning_curves.png` beside it (ignored).
+- **Method.** Seeds are stability replicates, so results are paired seed medians with no
+  significance test. Time is measured in epochs, optimizer updates, and learning rate
+  times updates, because batch size and learning rate differ. The hypotheses were
+  written after the summaries, so they are exploratory.
+- **Result.** F-150 and F-151.
+- **Rejected.** A single exponential fits CapsProm badly, with an asymptote below observed
+  values. Refit from epoch 10, it projects genomic MCC near 0.60 at 100 epochs, which the
+  flat window means contradict. It follows the running maximum, so no projection is used.
+- **Correction to the R-096 evidence.** R-096 cited ceiling contact. Window means show
+  that contact mostly reflects patience on a noisy plateau, so that evidence for 100 epochs
+  was weaker than stated. The decision stands until the owner changes it.
+- **Not measured.** Peak GPU memory, power, and utilization were not recorded, and
+  measuring them needs a separately authorized host run.
+
+## R-098 · 2026-11-06 · Pilot epoch ceiling stays at 50
+
+- **Decision (project owner).** Keep the ceiling at 50 and reverse R-096, on the evidence
+  of F-150. No test result informed it. Inner-fold results on training rows did, and they
+  showed that ceiling contact mostly reflects patience on a noisy plateau.
+- **Active chain.** Training contract v4, evaluation v2, CapsProm and CNNProm execution
+  contracts v1, and the 200 completed folds of R-086 and R-094.
+- **Not adopted.** Training contract v5, evaluation v3, the v2 execution contracts, and their
+  draft releases stay in `configs/` as unused records. They have no state and no run, and
+  their gates stay closed.
+- **Open.** The owner decides on the final fits.
+
+## R-099 · 2026-11-06 · Pilot final fits of CapsProm and CNNProm
+
+- **Authorization.** After the ceiling stayed at 50 (R-098), the owner authorized the 40
+  final fits. Four releases, `configs/cnnprom_ecoli_pilot_final_release_*_v1.yaml`, each open
+  only `final_fits_enabled` for 10 seeds of one contract. The contracts stay unchanged.
+  The evaluation gate stays closed.
+- **Host state.** The CapsProm folder was recreated at
+  `/home/lauro/workspace/capsprom_pilot_v3` from the exact snapshot of R-085 (`4f019210…`),
+  which checked out unchanged, with its plans, MLflow store, and artifacts restored from
+  the local copy, so its fits join the original parent runs. Fold checkpoints were not
+  sent. The CNNProm folder of R-091 was reused. This put the training panels of R-085 back
+  in the CapsProm folder. No test or ledger file was on the host, and no RegulonDB file
+  left this machine. The license question stays open.
+- **Run.** Readiness marked all 40 units, with lower-median epochs of 28 to 49 and 13 to 46
+  for CapsProm and 5 to 13 and 4 to 9 for CNNProm. The queue started at
+  2026-11-07T00:25:46Z and ended by 00:33:41Z on one worker of the RTX 3060. All 40 exited
+  0 on the first attempt.
+- **Verification.** Every persisted checkpoint matches its plan hash, both SQLite stores
+  passed `integrity_check`, each store has 20 new finished runs, training rows are 3,071
+  and 1,336, and `external_test_accessed` stayed false.
+- **Retrieval.** Outputs, final checkpoints, and `mlruns`, without fold folders or resume
+  files, came back to the ignored `outputs/cnnprom_ecoli_pilot_v3/final_fits_bioserver03/`.
+  All files match `capsprom.sha256` (`4789d221…`) and `cnnprom.sha256` (`60e2d109…`).
+- **Results.** Final fits have no validation data, and no test panel was scored, so this
+  entry reports no performance.
+- **Open.** Test evaluation stays closed. Both pilot folders with their panels remain on
+  bioserver03 pending the owner's decision.

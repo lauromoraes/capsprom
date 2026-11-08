@@ -1,6 +1,10 @@
 """Tracking-store path resolution shared by experiment runners."""
 
+from importlib.metadata import version
 from pathlib import Path
+import platform
+import subprocess
+from typing import Any
 
 from .config import ExperimentConfig
 
@@ -19,3 +23,32 @@ def resolve_tracking_uri(config: ExperimentConfig) -> str:
         path = config.path.parent.parent / path
     path.mkdir(parents=True, exist_ok=True)
     return path.resolve().as_uri()
+
+
+def _first_line(command: list[str]) -> str:
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=10, check=True)
+    except (OSError, subprocess.SubprocessError):
+        return "unavailable"
+    return result.stdout.strip().splitlines()[0] if result.stdout.strip() else "unavailable"
+
+
+def log_run_environment(client: Any, run_id: str, device: str) -> None:
+    """Record where a run executed; a resumed job keeps the last host's values."""
+
+    import torch
+
+    libraries = ["torch", "numpy", "scikit-learn", "xgboost", "mlflow"]
+    gpu = torch.cuda.get_device_name(0) if device.startswith("cuda") and torch.cuda.is_available() else None
+    tags = {
+        "capsprom.device": gpu or device,
+        "capsprom.driver": _first_line(
+            ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"]
+        ),
+        "capsprom.cuda_runtime": str(torch.version.cuda),
+        "capsprom.python": platform.python_version(),
+        "capsprom.library_versions": " ".join(f"{name}=={version(name)}" for name in libraries),
+        "capsprom.git_commit": _first_line(["git", "rev-parse", "HEAD"]),
+    }
+    for name, value in tags.items():
+        client.set_tag(run_id, name, value)

@@ -17,6 +17,8 @@ from .canonical_neural import (
 )
 from .data.batch_audit import audit_dataset_directory
 from .experiment import audit_dataset_pair, run_experiment, validate_dataset
+from .pilot_classical import prepare_classical_plan, run_classical_stage
+from .pilot_inference import run_panel_inference
 from .project_status import collect_project_status, write_status_snapshot
 from .neural_experiment import load_neural_experiment_config, run_tracked_neural_training
 from .feasibility import run_feasibility_suite
@@ -50,6 +52,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     fold_parser.add_argument("dataset_id")
     fold_parser.add_argument("seed", type=int)
     fold_parser.add_argument("fold", type=int)
+    fold_parser.add_argument("--release", type=Path, help="Bounded inner-fold release")
     readiness_parser = subparsers.add_parser("refresh-neural-canonical-readiness")
     readiness_parser.add_argument("config", type=Path)
     readiness_parser.add_argument("output_dir", type=Path)
@@ -65,6 +68,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     external_parser.add_argument("dataset_id")
     external_parser.add_argument("seed", type=int)
     external_parser.add_argument("evaluation_csv", type=Path)
+    pilot_plan_parser = subparsers.add_parser("prepare-pilot-classical")
+    pilot_plan_parser.add_argument("config", type=Path)
+    pilot_plan_parser.add_argument("output_dir", type=Path)
+    pilot_stage_parser = subparsers.add_parser("run-pilot-classical")
+    pilot_stage_parser.add_argument("config", type=Path)
+    pilot_stage_parser.add_argument("output_dir", type=Path)
+    pilot_stage_parser.add_argument("stage", choices=["inner_fold", "final_fit"])
+    pilot_stage_parser.add_argument("--release", type=Path, help="Bounded release")
+    pilot_panel_parser = subparsers.add_parser("run-pilot-panel-inference")
+    pilot_panel_parser.add_argument("config", type=Path)
+    pilot_panel_parser.add_argument("output_dir", type=Path)
+    pilot_panel_parser.add_argument("--release", type=Path, help="Bounded release")
     feasibility_parser = subparsers.add_parser("measure-neural-feasibility")
     feasibility_parser.add_argument("config", type=Path)
     args = parser.parse_args(argv)
@@ -107,7 +122,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         if args.command == "run-neural-canonical-fold":
             report = run_canonical_inner_fold_job(
-                args.config, args.output_dir, args.dataset_id, args.seed, args.fold
+                args.config,
+                args.output_dir,
+                args.dataset_id,
+                args.seed,
+                args.fold,
+                release_path=args.release,
             )
             print(json.dumps(report, indent=2))
             return 0
@@ -135,6 +155,19 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.seed,
                 args.evaluation_csv,
             )
+            print(json.dumps(report, indent=2))
+            return 0
+        if args.command == "prepare-pilot-classical":
+            print(json.dumps(prepare_classical_plan(args.config, args.output_dir), indent=2))
+            return 0
+        if args.command == "run-pilot-classical":
+            report = run_classical_stage(
+                args.config, args.output_dir, args.stage, release_path=args.release
+            )
+            print(json.dumps(report, indent=2))
+            return 0
+        if args.command == "run-pilot-panel-inference":
+            report = run_panel_inference(args.config, args.output_dir, release_path=args.release)
             print(json.dumps(report, indent=2))
             return 0
         if args.command == "measure-neural-feasibility":

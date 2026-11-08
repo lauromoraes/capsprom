@@ -1,0 +1,121 @@
+audit:
+  name: genomic-overlap-audit-v1
+  version: 1.0.0
+  research_log: R-083
+  purpose: >-
+    Count overlapping genomic windows across the partitions of grouped build v1.
+    This audit is descriptive and changes no dataset, build, partition, contract,
+    or gate. Test sequences are read for identity and coordinates only, and no
+    statistic about their content is reported. No model output is read.
+  build_root: data/processed/assembled_datasets/grouped_domain_window_v1
+  output_dir: outputs/reports/genomic_overlap_audit_v1
+  protocol: specs/homology_grouping_protocol.md
+  placement_rule: unique_exact_both_strand_match_across_all_contigs
+  overlap_rule: at_least_one_shared_base_on_the_same_contig_on_either_strand
+  inclusion_rule: >-
+    A dataset is audited when reference_coordinate_mapping_v3 records its assembly
+    evidence as declared or verified, the two levels under which that mapping can
+    give records the status verified. Evidence conflicting or absent is named in
+    not_audited, and no assembly is guessed.
+method_control:
+  dataset_id: cnnprom-prokaryotic-Ecoli
+  finding: F-142
+  note: Reproduces F-142 before the audit and is left out of the counts table.
+  assembly: GCF_000005845.2
+  assembly_evidence: verified
+  records_sha256: 36e0901afe3f3f52e892ff1c08c3abe560639c05775d34c314aecbe131e5daf1
+  genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.fna.gz
+  genome_fasta_sha256: a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255
+  expected:
+    records: 3839
+    placed: 3811
+    multi_locus: 28
+    overlap_edges: 4674
+    train_test_total: 1192
+    train_test_positive: 41
+    train_test_negative: 1145
+    train_test_mixed: 6
+    inner_fold_total: 1712
+datasets:
+- dataset_id: cnnprom-prokaryotic-Bacillus
+  assembly: GCF_000009045.1
+  assembly_evidence: declared
+  records_sha256: 9b6ee85c7058e36d93c00e49d0c7fdac6420d7b0c500bd532c03f7480b929c1d
+  genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.fna.gz
+  genome_fasta_sha256: 1a9e4f66533db783e9ecb6727355993a16a00ef36fa512dcac2de39eff1ae8c5
+- dataset_id: cdbprom-prokaryotic-bacillus_amyloliquefaciens
+  assembly: GCF_000221645.1
+  assembly_evidence: declared
+  records_sha256: 17741519e33f73b32295482ee2c1bc3bda71965d98e162ee8aedb5dcabce19e9
+  genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-bacillus-amyloliquefaciens/GCF_000221645.1_ASM22164v1_genomic.fna.gz
+  genome_fasta_sha256: 39554a451cfbf2c2d7e9d415df185aba9abc903be47797cd0f89dfa159c28e91
+- dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae
+  assembly: GCF_000008745.1
+  assembly_evidence: declared
+  records_sha256: 19ec7c7203d1cfa52f98214c6257a7c0ab27e286b1c0447b2771af4a1676fd77
+  genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-chlamydophila-pneumoniae/GCF_000008745.1_ASM874v1_genomic.fna.gz
+  genome_fasta_sha256: 24eaad00c46a7eb87a60025dcc1f2f7d7da370c6ddd9348d0b8da7746419d432
+- dataset_id: cdbprom-prokaryotic-corynebacterium_glutamicum
+  assembly: GCF_000196335.1
+  assembly_evidence: verified
+  records_sha256: b29765405c878f39533629f0eda5030069d485f276a231ef86a37b07dee998f9
+  genome_fasta: data/acquired/reference_acquisition_v11/alt-corynebacterium-glutamicum-bielefeld/GCF_000196335.1_ASM19633v1_genomic.fna.gz
+  genome_fasta_sha256: 764a2da6ee95e744e7923a9822b6f5ecba31ab97b54e80b9bf278b25feaa9fa2
+- dataset_id: cdbprom-prokaryotic-helicobacter_pylori
+  assembly: GCF_000008525.1
+  assembly_evidence: verified
+  records_sha256: b542f5609c03667a910e8838806393258b39704e7e01f62c9de60907b49b5ad8
+  genome_fasta: data/acquired/reference_acquisition_v11/alt-helicobacter-pylori-26695-1997/GCF_000008525.1_ASM852v1_genomic.fna.gz
+  genome_fasta_sha256: da612556546f9704dabaa8a394b6687bd75acbb2c631d2fb0bebbf489d537425
+- dataset_id: cdbprom-prokaryotic-klebisiella_pneumoniae
+  assembly: GCF_000016305.1
+  assembly_evidence: declared
+  records_sha256: b91b537befbd4136dc3492241518d2ab05b8d42c197a17e62b3aa73ffdb2b5fd
+  genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-klebsiella-pneumoniae/GCF_000016305.1_ASM1630v1_genomic.fna.gz
+  genome_fasta_sha256: b7592666d5ee63aa83517c94885c25a57079496754a7504cb591086a7ac0e8ae
+- dataset_id: cdbprom-prokaryotic-mycrobacterium_tuberculosis
+  assembly: GCF_000195955.2
+  assembly_evidence: verified
+  records_sha256: 31dc7b2d2d200707e0d933e5f5e031aac932d0fba93b1ea5ba80e02faaa77e40
+  genome_fasta: data/acquired/reference_acquisition_v11/alt-mycobacterium-tuberculosis-h37rv/GCF_000195955.2_ASM19595v2_genomic.fna.gz
+  genome_fasta_sha256: 35911742cea55cd556d54948f56e3efa757e40d44e18ebc8742cacc59b2a976e
+- dataset_id: cdbprom-prokaryotic-pseudonomas_aeruginosa
+  assembly: GCF_000014625.1
+  assembly_evidence: verified
+  records_sha256: 256953579e95b327645de8fecf36ee9bab4fb8f63c6db192323fa13f3f6a472c
+  genome_fasta: data/acquired/reference_acquisition_v11/alt-pseudomonas-aeruginosa-pa14-2006/GCF_000014625.1_ASM1462v1_genomic.fna.gz
+  genome_fasta_sha256: 1d17779cd3bf5cfb32240d2c9ee5a1842fbda13ea03e385b37adf197e79ab621
+- dataset_id: cdbprom-prokaryotic-streptomyces_coelicolor
+  assembly: GCF_000203835.1
+  assembly_evidence: declared
+  records_sha256: e6d29a7f829cae6fba0c9f5866363c8b706e5d956c6cc4c1f9bef7c05554a937
+  genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-streptomyces-coelicolor/GCF_000203835.1_ASM20383v1_genomic.fna.gz
+  genome_fasta_sha256: a4fe6af87988f85040c3cda3695828b7bc6b306eada9f0177971c2a61540b97c
+- dataset_id: cdbprom-prokaryotic-synechocistis
+  assembly: GCF_000009725.1
+  assembly_evidence: verified
+  records_sha256: dfa0606d0a0bf698a9f95c553449cb0d67e3b32c2c5bff43af7e65b047a6f8ac
+  genome_fasta: data/acquired/reference_acquisition_v11/alt-synechocystis-kazusa/GCF_000009725.1_ASM972v1_genomic.fna.gz
+  genome_fasta_sha256: cfaccf8f61d32314e91d1c6258ecc266f3d458d6dae21c15d2c9b736a0502577
+not_audited:
+- dataset_id: cdbprom-prokaryotic-anabaena_sp
+  assembly_evidence: conflicting
+  reason: Strain name and accession conflict in the publication (F-104).
+- dataset_id: cdbprom-prokaryotic-salmonella_typhimurium
+  assembly_evidence: conflicting
+  reason: Strain name and accession conflict in the publication (F-104).
+- dataset_id: cnnprom-eukaryotic-Arabidopsis_non_tata
+  assembly_evidence: unknown
+  reason: No mapping covers the collection; its assembly and release stay unresolved.
+- dataset_id: cnnprom-eukaryotic-Arabidopsis_tata
+  assembly_evidence: unknown
+  reason: No mapping covers the collection; its assembly and release stay unresolved.
+- dataset_id: cnnprom-eukaryotic-Human_non_tata
+  assembly_evidence: unknown
+  reason: No mapping covers the collection; its assembly and release stay unresolved.
+- dataset_id: cnnprom-eukaryotic-Mouse_non_tata
+  assembly_evidence: unknown
+  reason: No mapping covers the collection; its assembly and release stay unresolved.
+- dataset_id: cnnprom-eukaryotic-Mouse_tata
+  assembly_evidence: unknown
+  reason: No mapping covers the collection; its assembly and release stay unresolved.

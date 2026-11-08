@@ -957,8 +957,25 @@ Current state:
 - Completed: review the RegulonDB license and redact row-level facts (R-081, F-144).
 - Next: ask CCG-UNAM for written consent before any publication that uses the
   controls (`docs/regulondb_license_compliance.md`).
-- Next: owner decision on the training contract v2, including open items P1 to P9
-  and proposals P12 to P15.
+- Completed: approve the pilot training design (R-082).
+- Completed: implement P3 and P5 to P9, materialize the pilot conditions, and run the
+  classical inner folds (R-084, F-146).
+- Completed: run and verify the 100 CapsProm inner folds on bioserver03 (R-085, R-086,
+  F-147).
+- Completed: implement the CNNProm *E. coli* baseline of Umarov and Solovyev (2017)
+  under `specs/cnnprom_baseline_pilot.md` (R-088). Both contracts and their draft
+  releases stay closed.
+- Decision (2026-11-06): CNNProm enters H1 and H2, H3 is unchanged, and H4 is new
+  (training contract v4, evaluation contract v2, R-089). Declared before any test result.
+- Completed: run and verify the 100 CNNProm inner folds on bioserver03 (R-091, R-094,
+  F-149).
+- Decision (2026-11-06): raise the pilot neural epoch ceiling to 100 (training contract
+  v5, evaluation v3, execution contracts v2, R-096). The 200 folds have not run.
+- Decision (2026-11-06): keep the ceiling at 50, reversing the previous decision after
+  F-150 (R-098). Contracts v5, evaluation v3, and execution v2 stay as unused records.
+- Completed: run and verify the 40 CapsProm and CNNProm pilot final fits (R-099).
+- Next: decide on test evaluation under evaluation contract v2, and on the pilot folders
+  left on bioserver03.
 
 ## Phase 5: Interpretability and Thesis Artifacts
 

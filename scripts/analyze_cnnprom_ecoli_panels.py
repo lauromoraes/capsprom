@@ -86,7 +86,7 @@ def main() -> None:
         }
         codes = {name: pa.encode(values) for name, values in sets.items()}
         genome = _read_genome(Path(inputs["genome_fasta"]), "NC_000913.3")
-        coding = _coding_masks(Path(inputs["annotation_gff"]), "NC_000913.3", len(genome))
+        coding = pa.coding_masks(Path(inputs["annotation_gff"]), "NC_000913.3", len(genome))
         intervals = _intervals(train_ledger, sets[NATIVE], genome)
         results = {"counts": counts, "train_group_sizes": {k: len(v) for k, v in sets.items()}}
         results["logos"] = _logos(sets, train_ledger, config, staging)
@@ -220,17 +220,6 @@ def _read_genome(path: Path, contig: str) -> str:
             elif keep:
                 sequence.append(line.strip().upper())
     return "".join(sequence)
-
-
-def _coding_masks(path: Path, contig: str, length: int) -> dict[str, np.ndarray]:
-    masks = {strand: np.zeros(length + 1, dtype=np.int32) for strand in "+-"}
-    with gzip.open(path, "rt", encoding="utf-8") as handle:
-        for line in handle:
-            parts = line.split("\t")
-            if len(parts) > 6 and parts[0] == contig and parts[2] == "CDS":
-                masks[parts[6]][int(parts[3]) - 1] += 1
-                masks[parts[6]][int(parts[4])] -= 1
-    return {strand: np.concatenate(([0], np.cumsum(np.cumsum(mask[:-1]) > 0))) for strand, mask in masks.items()}
 
 
 def _intervals(ledger, native_negatives, genome: str) -> dict[str, list[tuple[int, int, str]]]:
@@ -468,15 +457,7 @@ def _context(intervals, coding, genome, config, staging: Path) -> dict:
     for name in GROUPS:
         tally = Counter()
         for start, end, strand in intervals[name]:
-            other = "-" if strand == "+" else "+"
-            same_fraction = (coding[strand][end] - coding[strand][start]) / (end - start)
-            other_fraction = (coding[other][end] - coding[other][start]) / (end - start)
-            if max(same_fraction, other_fraction) < minimum:
-                tally["noncoding"] += 1
-            elif same_fraction >= other_fraction:
-                tally["same_strand_cds"] += 1
-            else:
-                tally["opposite_strand_cds"] += 1
+            tally[pa.coding_context(coding, start, end, strand, minimum)] += 1
         calls[name] = dict(tally)
         table.extend((name, key, value) for key, value in tally.items())
     _write_csv(staging / "tables" / "coding_context.csv", ["group", "context", "windows"], table)

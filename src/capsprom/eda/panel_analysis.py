@@ -5,7 +5,9 @@ Everything here is model-free. Callers pass training rows only.
 
 from __future__ import annotations
 
+import gzip
 from itertools import product
+from pathlib import Path
 from typing import Sequence
 
 import numpy as np
@@ -23,6 +25,30 @@ def encode(sequences: Sequence[str]) -> np.ndarray:
     """Return an equal-length integer matrix of A=0, C=1, G=2, T=3."""
 
     return np.array([[_CODE[base] for base in sequence] for sequence in sequences], dtype=np.int8)
+
+
+def coding_masks(path: Path, contig: str, length: int) -> dict[str, np.ndarray]:
+    """Cumulative CDS coverage per strand, so a window sum is one subtraction."""
+
+    masks = {strand: np.zeros(length + 1, dtype=np.int32) for strand in "+-"}
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        for line in handle:
+            parts = line.split("\t")
+            if len(parts) > 6 and parts[0] == contig and parts[2] == "CDS":
+                masks[parts[6]][int(parts[3]) - 1] += 1
+                masks[parts[6]][int(parts[4])] -= 1
+    return {strand: np.concatenate(([0], np.cumsum(np.cumsum(mask[:-1]) > 0))) for strand, mask in masks.items()}
+
+
+def coding_context(
+    coding: dict[str, np.ndarray], start: int, end: int, strand: str, minimum_overlap: float
+) -> str:
+    other = "-" if strand == "+" else "+"
+    same_fraction = (coding[strand][end] - coding[strand][start]) / (end - start)
+    other_fraction = (coding[other][end] - coding[other][start]) / (end - start)
+    if max(same_fraction, other_fraction) < minimum_overlap:
+        return "noncoding"
+    return "same_strand_cds" if same_fraction >= other_fraction else "opposite_strand_cds"
 
 
 def gc_fraction(codes: np.ndarray) -> np.ndarray:

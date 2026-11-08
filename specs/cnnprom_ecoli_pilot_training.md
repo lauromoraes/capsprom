@@ -2,15 +2,26 @@
 
 ## Status and scope
 
-Draft (2026-11-06, log R-079). The machine-readable contract is
-`configs/cnnprom_ecoli_pilot_training_v2.yaml`. Version 1 was drafted before the
-panel visual analysis. Version 2 changes only data pins, counts, partitions, and
-open items after the regrouping of F-142. It authorizes no materialization,
-training, final fit, or test access; every such gate is false.
+Design approved (2026-11-06, log R-082); execution proceeds only through bounded
+releases (log R-084). The machine-readable contract is
+`configs/cnnprom_ecoli_pilot_training_v3.yaml`. Version 1 was drafted
+before the panel visual analysis. Versions 2 and 3 change data pins, counts,
+partitions, open items, and owner decisions; hypotheses, models, budget, and
+criteria are unchanged. Its own gates stay false; a release bound to a contract hash
+opens one gate at a time. Materialization and the classical and CapsProm inner folds
+are released. Final fits and test evaluation are not.
 
 The pilot compares training and test negative definitions for one dataset,
 CNNProm *E. coli*, at 81 nt. Results are exploratory and never enter the
 confirmatory scope.
+
+Training contract v4 (`configs/cnnprom_ecoli_pilot_training_v4.yaml`, log R-089) adds
+CNNProm to H1 and H2 and adds H4, under `specs/cnnprom_baseline_pilot.md`. H1 to H3 keep
+their wording, and CapsProm and classical runner contracts keep pinning v3.
+
+Training contract v5 (`configs/cnnprom_ecoli_pilot_training_v5.yaml`, log R-096) was
+drafted to raise the neural epoch ceiling to 100 but was not adopted (log R-098). The
+ceiling stays at 50, and v4 stays the active contract.
 
 ## Panels
 
@@ -74,15 +85,18 @@ With one dataset, no across-dataset test applies. Random genomic controls also
 remain positive-unlabeled: absence from the TSS inventory does not prove
 biological inactivity.
 
+## Owner decisions
+
+The owner approved the design on 2026-11-06. The multi-negative condition is deferred
+to a successor contract. The GraphPro Human/Mouse audit is waived for this pilot only.
+Genomic-panel results are also reported by control coding context. Any successor
+control policy is decided after the pilot, and test results cannot choose it without
+a new evaluation set. The multi-locus residual is accepted for the pilot and revisited
+before definitive runs.
+
 ## Before training
 
-The contract's `open_items` list what must close first. Three items block by
-themselves.
-
-- `configs/negative_control_evaluation_v1.yaml` still records no selected
-  dataset and closed construction and training gates, so a successor is needed.
-- Step 1 of the protocol's execution order, the GraphPro Human/Mouse manual
-  source audit, has no recorded completion. The owner completes or waives it.
-- The classical, GC-only, and per-panel inference paths do not exist yet.
+P3 and P5 to P9 are implemented (log R-084). CapsProm inner folds run on bioserver03
+(log R-085). Per-panel inference is validated on fixtures only.
 
 Any change after approval creates a new contract version and state path.

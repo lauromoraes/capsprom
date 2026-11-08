@@ -1,0 +1,66 @@
+# CNNProm E. coli baseline. Sources, choices, and deviations: specs/cnnprom_baseline_pilot.md.
+# Table 2 of the article gives 100,7,0 / 150,21,12, so no pooling follows the first layer.
+protocol:
+  name: cnnprom-ecoli-pilot-cnnprom-genomic-v2
+  status: execution_blocked_bounded_release_required
+  research_log: R-096
+  specification: specs/cnnprom_baseline_pilot.md
+  training_contract: configs/cnnprom_ecoli_pilot_training_v5.yaml
+  training_contract_sha256: 936e78b1f0905e20de6d5e614511160443e5e2aebb11e503e36c0b2942071b80
+  evaluation_protocol: configs/evaluation_protocol_v4.yaml
+  eligibility_manifest: configs/dataset_eligibility_manifest_v3.yaml
+  condition: genomic_gc_matched
+  dataset_root: data/interim/cnnprom_ecoli_pilot_training_v3/genomic_gc_matched
+  fold_manifest_root: data/interim/cnnprom_ecoli_pilot_training_v3/genomic_gc_matched
+  dataset_ids:
+    - cnnprom-ecoli-pilot-v3.genomic-gc-matched
+  mlflow_parent_tags:
+    contract_sha256: 936e78b1f0905e20de6d5e614511160443e5e2aebb11e503e36c0b2942071b80
+    eligibility_manifest_sha256: 9dd18eb8eec768cbadd099878e48ffc1e63a0966c578eda6eb96b783041b2c43
+    condition: genomic_gc_matched
+selection:
+  method: five_fold_then_full_refit
+  folds: 5
+  fold_seed: 42
+  epoch_rule: lower_median_fold_best_epoch
+replication:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+model:
+  name: cnnprom_ecoli
+  input: {encoding: one_hot, k: 1, sequence_length: 81, channels: 4}
+  architecture:
+    first_filters: 100
+    first_kernel: 7
+    second_filters: 150
+    second_kernel: 21
+    second_pool: 12
+    dense_units: 128
+training:
+  runner_contract_version: 7
+  device: cuda
+  batch_size: 16
+  optimizer: adam
+  learning_rate: 0.001
+  learning_rate_schedule: fixed
+  maximum_epochs: 100
+  patience: 15
+  reconstruction_weight: 0.0
+prediction:
+  raw_scores: [non_promoter_output, promoter_output]
+  positive_score: promoter_sigmoid_over_sigmoid_sum
+  decision: raw_score_argmax
+  exact_tie_class: 0
+tracking:
+  backend: mlflow
+  tracking_uri: sqlite:///outputs/cnnprom_ecoli_pilot_v5/mlflow.db
+  # Job keys name no model, so sharing the CapsProm experiment would reuse its runs.
+  experiment_name: capsprom-cnnprom-ecoli-pilot-v5-cnnprom-baseline
+  parent_child_runs: true
+execution_gates:
+  external_test_enabled: false
+  require_dataset_hashes: true
+  require_fold_manifest_hashes: true
+  require_fixture_validation: true
+  canonical_jobs_enabled: false
+  final_fits_enabled: false
+  embedding_jobs_enabled: false

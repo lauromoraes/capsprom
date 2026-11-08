@@ -1,0 +1,30 @@
+release:
+  name: cnnprom-ecoli-pilot-inner-release-cnnprom-native-v2
+  version: 2.0.0
+  status: draft_not_authorized
+  authorized_on: null
+  authorization_source: null
+  research_log: R-096
+  transfer_limit: code, contracts, training rows and fold manifests only; test files stay local (docs/regulondb_license_compliance.md, rule 3)
+
+scope:
+  execution_contract: configs/cnnprom_ecoli_pilot_cnnprom_native_v2.yaml
+  execution_contract_sha256: 9aed174ac2cee8a587b8f0e85ef5569f33d42da8e1d9543431e1892a7e52ffbf
+  dataset_id: cnnprom-ecoli-pilot-v3.native
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  folds: [0, 1, 2, 3, 4]
+  maximum_new_inner_fits: 50
+  output_dir: outputs/cnnprom_ecoli_pilot_v5/cnnprom_native
+  host: pending_owner_decision
+  gpu_workers: 1
+
+scientific_boundaries:
+  training_data_only: true
+  model_outcomes_may_not_expand_tranche: true
+
+execution_gates:
+  authorized_inner_folds_enabled: false
+  additional_inner_folds_enabled: false
+  final_fits_enabled: false
+  external_test_enabled: false
+  embedding_jobs_enabled: false

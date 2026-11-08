@@ -1,0 +1,68 @@
+# Panels are scored separately, once, after every final fit is frozen.
+protocol:
+  name: cnnprom-ecoli-pilot-evaluation-v2
+  version: 2.0.0
+  supersedes: configs/cnnprom_ecoli_pilot_evaluation_v1.yaml
+  status: test_evaluation_blocked
+  research_log: R-089
+  training_contract: configs/cnnprom_ecoli_pilot_training_v4.yaml
+  training_contract_sha256: 71a018daf6ebc62155abfe1fac4ec6003682c1a3dcc1db2a56ce25eeacab75a2
+  mlflow_parent_tags:
+    contract_sha256: 71a018daf6ebc62155abfe1fac4ec6003682c1a3dcc1db2a56ce25eeacab75a2
+    eligibility_manifest_sha256: 9dd18eb8eec768cbadd099878e48ffc1e63a0966c578eda6eb96b783041b2c43
+    condition: native_and_genomic_gc_matched
+
+inputs:
+  capsprom:
+    native:
+      contract: configs/cnnprom_ecoli_pilot_capsprom_native_v1.yaml
+      output_dir: outputs/cnnprom_ecoli_pilot_v3/capsprom_native
+    genomic_gc_matched:
+      contract: configs/cnnprom_ecoli_pilot_capsprom_genomic_v1.yaml
+      output_dir: outputs/cnnprom_ecoli_pilot_v3/capsprom_genomic
+  cnnprom:
+    native:
+      contract: configs/cnnprom_ecoli_pilot_cnnprom_native_v1.yaml
+      output_dir: outputs/cnnprom_ecoli_pilot_v3/cnnprom_native
+    genomic_gc_matched:
+      contract: configs/cnnprom_ecoli_pilot_cnnprom_genomic_v1.yaml
+      output_dir: outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic
+  classical:
+    contract: configs/cnnprom_ecoli_pilot_classical_v1.yaml
+    output_dir: outputs/cnnprom_ecoli_pilot_v3/classical
+  panels:
+    native:
+      path: data/interim/cnnprom_ecoli_pilot_training_v3/native/cnnprom-ecoli-pilot-v3.native-p-168-n-600-test.csv
+      sha256: aa632e5d6355b45d0a28033527fd30ec214f10615b8c31c5a04b8326a920360f
+    genomic_gc_matched:
+      path: data/interim/cnnprom_ecoli_pilot_training_v3/genomic_gc_matched/cnnprom-ecoli-pilot-v3.genomic-gc-matched-p-168-n-168-test.csv
+      sha256: f41f1c1161ccbd1258f837bce2ea5ae92bb95d7bc0b22949245c7fbaa8e195a6
+  pair_ledger: data/interim/cnnprom_ecoli_genomic_pilot_v1/builds/cnnprom-ecoli-sigma70.recon-genomic-v2/pair_ledger.csv
+  pair_ledger_sha256: d59af431fbe18fdea8d3493b9e02af97d9d0a9ddf6721aef07a5b42663b546e5
+  annotation_gff: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.gff.gz
+  annotation_gff_sha256: afdf03dc1d06e423d874ee29d9e0df14f5d32baf893f4da9f93aa721eb5f495e
+  contig: NC_000913.3
+  contig_length: 4641652
+  coding_call_minimum_overlap: 0.5
+
+reference_model: gc_only_reference
+metrics: [matthews_corrcoef, roc_auc, average_precision, specificity, balanced_accuracy, accuracy, precision, recall, f1, brier_score, log_loss, expected_calibration_error]
+bootstrap: {resamples: 10000, seed: 20260715, confidence_level: 0.95, unit: homology_group}
+
+required_artifacts:
+  - configs/cnnprom_ecoli_pilot_training_v3.yaml
+  - configs/cnnprom_ecoli_pilot_training_v4.yaml
+  - configs/cnnprom_ecoli_pilot_evaluation_v2.yaml
+  - configs/dataset_eligibility_manifest_v3.yaml
+  - configs/dataset_dependency_manifest_v4.yaml
+  - outputs/reports/cnnprom_ecoli_genomic_pilot_audit_v2/audit_manifest.json
+  - data/interim/cnnprom_ecoli_genomic_pilot_v1/builds/cnnprom-ecoli-sigma70.recon-genomic-v2/build_manifest.json
+
+tracking:
+  backend: mlflow
+  tracking_uri: sqlite:///outputs/cnnprom_ecoli_pilot_v3/mlflow.db
+  # Panel job keys name no contract, so sharing the v1 experiment would reuse its runs.
+  experiment_name: capsprom-cnnprom-ecoli-pilot-v3-evaluation-v2
+
+execution_gates:
+  test_evaluation_enabled: false

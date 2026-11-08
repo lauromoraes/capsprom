@@ -132,9 +132,12 @@ CLI subcommands: `validate-config`, `validate-data`, `audit-data`, `run` (classi
 |---|---|
 | `models/capsprom.py` | Torch CapsProm: Conv2d(1,256,(4,9)) → primary caps (dim 8) → dynamic routing (dim 16); optional decoder; `capsprom_loss`, `binary_capsule_predictions` (relative score `len1/(len0+len1)`, uncalibrated) |
 | `models/sequence_cnn.py` | `SequenceCnnControl` CNN ablation control (BCE-with-logits) |
+| `models/cnnprom.py` | `CnnProm` *E. coli* baseline from Umarov and Solovyev (2017), Table 2; sigmoid outputs scaled to sum to one |
 | `neural_training.py` | Training engine (`NEURAL_RUNNER_VERSION = 7`): `run_training_only`, `run_training_with_validation`, `run_fixed_epoch_training`, `predict_capsprom_checkpoint`. Early stopping on validation MCC; `best.pt` + `best.latest.pt` + `state.json`; contract SHA-256 locks resume |
 | `neural_experiment.py` | Single-run YAML loader + MLflow wrapper (`train-neural`) |
 | `canonical_neural.py` | Gated campaign orchestration: plan → inner folds → readiness (`median_low` of fold best epochs) → final fit → external inference. `fcntl` locks, MLflow parent/child runs found by tags, failure events, `external_test_accessed` flag |
+| `pilot_classical.py` | Pilot classical and GC-only fits on inherited group folds; `open_gate` binds a release to one contract hash and one gate |
+| `pilot_inference.py` | Gated per-panel scoring of frozen pilot fits and the contract summaries; an optional `inputs.cnnprom` block adds CNNProm to H1, H2, and H4, never H3 |
 | `feasibility.py` | Synthetic compute/memory projection (uses `resource`, POSIX-only) |
 | `explainability.py` | First-conv max-activation windows → PFM/PPM/logo SVG + hashed manifest → MLflow |
 

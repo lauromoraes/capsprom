@@ -24,6 +24,10 @@ class PanelRecord:
     negative_family: str
 
 
+def genomic_control_id(native_record_id: str) -> str:
+    return f"{native_record_id}|genomic-control"
+
+
 def native_records(grouped_rows: Iterable[Mapping[str, str]]) -> list[PanelRecord]:
     return [
         PanelRecord(
@@ -58,7 +62,7 @@ def genomic_records(
         records.append(positive)
         records.append(
             PanelRecord(
-                f"{positive.record_id}|genomic-control",
+                genomic_control_id(positive.record_id),
                 row["negative_sequence"].upper(),
                 0,
                 positive.group,

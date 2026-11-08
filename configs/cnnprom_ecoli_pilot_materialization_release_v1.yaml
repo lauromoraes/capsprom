@@ -1,0 +1,21 @@
+release:
+  name: cnnprom-ecoli-pilot-materialization-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: 2026-11-06
+  authorization_source: owner_ok_on_implementing_P3_and_P5_to_P9
+  research_log: R-084
+
+scope:
+  execution_contract: configs/cnnprom_ecoli_pilot_training_v3.yaml
+  execution_contract_sha256: bdb1c7916cae492af169aae8852f843b388b22df7223c224e504f4c3494b586e
+
+scientific_boundaries:
+  test_rows_written_to_their_own_files_only: true
+  test_content_read_for_any_decision: false
+
+execution_gates:
+  panel_materialization_enabled: true
+  training_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

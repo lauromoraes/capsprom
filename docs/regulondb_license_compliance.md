@@ -45,7 +45,12 @@ the intended limit.
 1. Never commit a value read from the acquired RegulonDB files for a named record.
 2. Never put such a value in a log, finding, test, figure, or report that is tracked.
 3. Keep the acquired data off remote servers unless UNAM agrees, since clause 3.1
-   covers servers and networks.
+   covers servers and networks. Log R-085 records one owner decision: pilot training
+   panels, which hold no acquired file but used the exclusion set, went to bioserver03
+   for inner folds while owner action 2 is unanswered. The owner removed them after those
+   folds (R-087). Log R-091 records a second owner decision that resent the same training
+   panels for the CNNProm inner folds. Log R-099 restored them in the CapsProm folder for
+   the authorized final fits.
 4. `tests/test_regulondb_restricted.py` fails if a restricted file becomes tracked.
 
 ## Owner actions

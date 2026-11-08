@@ -50,7 +50,10 @@ label-blind.
    A third source, genomic overlap, joins two records whose windows overlap on
    the same assembly on either strand. It applies only to records with a
    unique, exact, both-strand genome match supported by a finding of status
-   Fact. Records that match at several loci keep only sequence edges. It is
+   Fact. Under `configs/homology_grouping_v1.yaml`, records that match at several
+   loci keep only sequence edges. Under `configs/homology_grouping_v2.yaml` (R-093)
+   every exact locus counts: two records are joined when any locus of one shares
+   at least one base with any locus of the other. It is
    required in the `recon` condition and enabled per dataset in `orig-common`
    where coordinates are verified. It adds edges and never replaces the
    sequence edges. Coordinates used this way are descriptive metadata, so an

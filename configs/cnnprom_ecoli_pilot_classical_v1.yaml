@@ -1,0 +1,58 @@
+# Fixed hyperparameters come from the training contract v3. Training rows and
+# inherited folds only; gates open through a bounded release.
+protocol:
+  name: cnnprom-ecoli-pilot-classical-v1
+  version: 1.0.0
+  status: execution_behind_bounded_release
+  research_log: R-084
+  training_contract: configs/cnnprom_ecoli_pilot_training_v3.yaml
+  training_contract_sha256: bdb1c7916cae492af169aae8852f843b388b22df7223c224e504f4c3494b586e
+  folds: 5
+  conditions:
+    native:
+      dataset_id: cnnprom-ecoli-pilot-v3.native
+      dataset_root: data/interim/cnnprom_ecoli_pilot_training_v3/native
+    genomic_gc_matched:
+      dataset_id: cnnprom-ecoli-pilot-v3.genomic-gc-matched
+      dataset_root: data/interim/cnnprom_ecoli_pilot_training_v3/genomic_gc_matched
+  mlflow_parent_tags:
+    contract_sha256: bdb1c7916cae492af169aae8852f843b388b22df7223c224e504f4c3494b586e
+    eligibility_manifest_sha256: 9dd18eb8eec768cbadd099878e48ffc1e63a0966c578eda6eb96b783041b2c43
+    condition: native_and_genomic_gc_matched
+
+models:
+  logistic_regression:
+    estimator: logistic_regression
+    seeds: [42]
+    hyperparameters: {solver: liblinear, max_iter: 500, class_weight: balanced}
+    features: &sequence_features
+      combination_mode: concatenate
+      blocks:
+        - {name: kmer_frequency_3, encoding: kmer_frequency, k: 3, normalize: true}
+        - {name: gc_content_skew, encoding: gc_content_skew, include_global: true, include_skew: true}
+  xgboost:
+    estimator: xgboost
+    seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+    hyperparameters: {n_estimators: 300, max_depth: 4, learning_rate: 0.05, subsample: 0.9, colsample_bytree: 0.9, tree_method: hist}
+    features: *sequence_features
+  # Near-zero penalty so the intercept and slope are the plain one-feature fit;
+  # balanced weights keep the native imbalance from forcing a single class.
+  gc_only_reference:
+    estimator: logistic_regression
+    seeds: [42]
+    hyperparameters: {solver: lbfgs, C: 1000000000000.0, max_iter: 500, class_weight: balanced}
+    features:
+      combination_mode: concatenate
+      blocks:
+        - {name: gc_fraction, encoding: gc_content_skew, include_global: true, include_skew: false}
+
+metrics: [matthews_corrcoef, roc_auc, average_precision, specificity, balanced_accuracy, accuracy, precision, recall, f1, brier_score, log_loss, expected_calibration_error]
+
+tracking:
+  backend: mlflow
+  tracking_uri: sqlite:///outputs/cnnprom_ecoli_pilot_v3/mlflow.db
+  experiment_name: capsprom-cnnprom-ecoli-pilot-v3
+
+execution_gates:
+  inner_folds_enabled: false
+  final_fits_enabled: false

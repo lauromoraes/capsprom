@@ -25,6 +25,7 @@ from .explainability import (
     write_activation_logo_artifacts,
 )
 from .models.capsprom import CapsPromConfig
+from .models.cnnprom import CnnPromConfig
 from .neural_training import (
     NeuralTrainingConfig,
     SimulatedFixedEpochInterruption,
@@ -35,6 +36,7 @@ from .neural_training import (
 from .runner import write_fold_manifest
 from .remote_operations import resolve_failure_event, write_failure_event
 from .state import write_json_atomic
+from .tracking import log_run_environment
 
 
 def prepare_canonical_neural_plan(config_path: Path, output_dir: Path) -> dict[str, Any]:
@@ -185,10 +187,14 @@ def run_canonical_inner_fold_job(
     seed: int,
     fold: int,
     *,
+    release_path: Path | None = None,
     interrupt_after_training: bool = False,
     fail_after_training: bool = False,
 ) -> dict[str, Any]:
-    """Execute or resume one manifest-defined fold and reconcile MLflow/state."""
+    """Execute or resume one manifest-defined fold and reconcile MLflow/state.
+
+    A release is read only when the contract's own gate is closed.
+    """
 
     output_dir = output_dir.resolve()
     lock_path = output_dir / ".locks" / f"{_job_key(dataset_id, seed, fold)}.lock"
@@ -199,6 +205,7 @@ def run_canonical_inner_fold_job(
             dataset_id,
             seed,
             fold,
+            release_path=release_path,
             interrupt_after_training=interrupt_after_training,
             fail_after_training=fail_after_training,
         )
@@ -309,6 +316,7 @@ def _run_canonical_inner_fold_job_locked(
     seed: int,
     fold: int,
     *,
+    release_path: Path | None,
     interrupt_after_training: bool,
     fail_after_training: bool,
 ) -> dict[str, Any]:
@@ -326,8 +334,13 @@ def _run_canonical_inner_fold_job_locked(
     if plan.get("protocol_sha256") != sha256_file(config_path):
         raise ValueError("canonical plan and protocol hashes differ")
     gates = _mapping(raw, "execution_gates")
+    release_sha256 = None
     if gates.get("canonical_jobs_enabled") is False:
-        raise ValueError("canonical fold execution is blocked by the versioned contract")
+        if release_path is None:
+            raise ValueError("canonical fold execution is blocked by the versioned contract")
+        release_sha256 = _check_inner_fold_release(
+            release_path, plan["protocol_sha256"], dataset_id, seed, fold
+        )
     key = _job_key(dataset_id, seed, fold)
     job = _find_job(plan, dataset_id, seed, fold)
     if job["status"] == "completed":
@@ -348,7 +361,7 @@ def _run_canonical_inner_fold_job_locked(
             run_name=f"{experiment_name}-parent",
             identity_tag="capsprom.protocol_sha256",
             identity_value=plan["protocol_sha256"],
-            extra_tags={"capsprom.run_role": "parent"},
+            extra_tags={"capsprom.run_role": "parent", **_parent_tags(raw)},
         )
         child_run_id = _get_or_create_mlflow_run(
             client,
@@ -361,6 +374,7 @@ def _run_canonical_inner_fold_job_locked(
                 "mlflow.parentRunId": parent_run_id,
             },
         )
+    log_run_environment(client, child_run_id, str(_mapping(raw, "training").get("device", "cpu")))
     job = _update_plan_job(
         plan_path,
         dataset_id,
@@ -424,15 +438,19 @@ def _run_canonical_inner_fold_job_locked(
             raise RuntimeError(f"simulated retryable failure for {key}")
         for name, value in {
             "dataset_id": dataset_id,
+            "condition": _mapping(raw, "protocol").get("condition", dataset_id),
+            "model": _mapping(raw, "model").get("name"),
             "seed": seed,
             "fold": fold,
             "protocol_sha256": plan["protocol_sha256"],
             "train_sha256": dataset["train_sha256"],
             "fold_manifest_sha256": dataset["fold_manifest_sha256"],
+            **({"release_sha256": release_sha256} if release_sha256 else {}),
         }.items():
             client.log_param(child_run_id, name, value)
         client.log_metric(child_run_id, "best_inner_validation_mcc", result.best_validation_mcc)
         client.log_metric(child_run_id, "best_epoch", float(result.best_epoch))
+        client.log_metric(child_run_id, "epochs_completed", float(result.epochs_completed))
         client.log_artifact(child_run_id, str(training_config.state_path), "provenance")
         client.log_artifact(child_run_id, str(manifest_path), "provenance")
         client.set_terminated(child_run_id, status="FINISHED")
@@ -475,6 +493,11 @@ def _run_canonical_inner_fold_job_locked(
         raise
 
 
+def _parent_tags(raw: Mapping[str, Any]) -> dict[str, str]:
+    tags = _mapping(raw, "protocol").get("mlflow_parent_tags", {})
+    return {f"capsprom.{name}": str(value) for name, value in tags.items()}
+
+
 def _canonical_training_config(
     raw: Mapping[str, Any], seed: int, job_dir: Path
 ) -> NeuralTrainingConfig:
@@ -482,6 +505,7 @@ def _canonical_training_config(
     architecture = _mapping(model, "architecture")
     training = _mapping(raw, "training")
     input_config = _mapping(model, "input")
+    is_cnnprom = model.get("name") == "cnnprom_ecoli"
     capsule = CapsPromConfig(
         sequence_length=int(input_config.get("sequence_length", 81)),
         input_channels=int(input_config.get("channels", 4)),
@@ -498,8 +522,15 @@ def _canonical_training_config(
         routing_gradient_mode=str(architecture.get("routing_gradient_mode", "final_iteration")),
         decoder_mode=str(architecture.get("decoder_mode", "disabled")),
     )
+    cnnprom = None
+    if is_cnnprom:
+        cnnprom = CnnPromConfig(
+            sequence_length=int(input_config.get("sequence_length", 81)),
+            input_channels=int(input_config.get("channels", 4)),
+            **architecture,
+        )
     return NeuralTrainingConfig(
-        model_name="capsprom_basic",
+        model_name="cnnprom_ecoli" if is_cnnprom else "capsprom_basic",
         random_seed=seed,
         validation_fraction=0.2,
         batch_size=int(training.get("batch_size", 64)),
@@ -514,6 +545,7 @@ def _canonical_training_config(
         contract_version=int(training.get("runner_contract_version", 6)),
         learning_rate_schedule=str(training.get("learning_rate_schedule", "fixed")),
         device=str(training.get("device", "cpu")),
+        cnnprom=cnnprom,
     )
 
 
@@ -601,7 +633,7 @@ def run_canonical_final_fit_job(
             run_name=f"{experiment_name}-parent",
             identity_tag="capsprom.protocol_sha256",
             identity_value=plan["protocol_sha256"],
-            extra_tags={"capsprom.run_role": "parent"},
+            extra_tags={"capsprom.run_role": "parent", **_parent_tags(raw)},
         )
         run_id = _get_or_create_mlflow_run(
             client,
@@ -614,6 +646,7 @@ def run_canonical_final_fit_job(
                 "mlflow.parentRunId": parent_run_id,
             },
         )
+    log_run_environment(client, run_id, str(_mapping(raw, "training").get("device", "cpu")))
     _update_final_job(
         plan_path,
         dataset_id,
@@ -1050,7 +1083,7 @@ def _run_fixture_final_fit_job_locked(
             run_name=f"{experiment_name}-parent",
             identity_tag="capsprom.protocol_sha256",
             identity_value=plan["protocol_sha256"],
-            extra_tags={"capsprom.run_role": "parent"},
+            extra_tags={"capsprom.run_role": "parent", **_parent_tags(raw)},
         )
         run_id = _get_or_create_mlflow_run(
             client,
@@ -1192,6 +1225,29 @@ def _find_final_job(
 
 def _job_key(dataset_id: str, seed: int, fold: int) -> str:
     return f"{dataset_id}--seed-{seed}--fold-{fold}"
+
+
+def _check_inner_fold_release(
+    release_path: Path, protocol_sha256: str, dataset_id: str, seed: int, fold: int
+) -> str:
+    """Return the release hash if it opens exactly this inner fold and nothing else."""
+
+    release = yaml.safe_load(release_path.read_text(encoding="utf-8"))
+    scope = _mapping(release, "scope")
+    gates = _mapping(release, "execution_gates")
+    if scope.get("execution_contract_sha256") != protocol_sha256:
+        raise ValueError("inner-fold release targets a different execution contract")
+    if gates.get("authorized_inner_folds_enabled") is not True:
+        raise ValueError("inner-fold release does not open the inner-fold gate")
+    if any(open_ for name, open_ in gates.items() if name != "authorized_inner_folds_enabled"):
+        raise ValueError("inner-fold release opens a gate outside its inner folds")
+    seeds = [int(item) for item in scope.get("seeds", [])]
+    folds = [int(item) for item in scope.get("folds", [])]
+    if scope.get("maximum_new_inner_fits") != len(seeds) * len(folds):
+        raise ValueError("released fold count differs from the bounded maximum")
+    if scope.get("dataset_id") != dataset_id or seed not in seeds or fold not in folds:
+        raise ValueError("inner fold is outside the release scope")
+    return sha256_file(release_path)
 
 
 def _check_final_fit_release(

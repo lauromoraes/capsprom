@@ -46,6 +46,8 @@ def main() -> int:
         "-m",
         "capsprom",
         "run-neural-canonical-fold",
+        "--release",
+        str(args.release),
         str(args.contract),
         str(args.output_dir),
         str(scope["dataset_id"]),
