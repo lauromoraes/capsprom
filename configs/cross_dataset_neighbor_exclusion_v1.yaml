@@ -1,0 +1,225 @@
+protocol:
+  name: capsprom-cross-dataset-neighbor-exclusion
+  version: 1.0.0
+  status: draft_execution_blocked
+  specification: specs/cross_dataset_neighbor_exclusion.md
+  research_log: R-100
+  modifies_active_confirmatory_scope: false
+  binding_requires: successor_of_evaluation_protocol_v4_with_global_model
+  role: >-
+    Replaces the dependency cluster as the cross-dataset leakage barrier for a
+    global model. The dependency cluster stays the unit of inference.
+  state_file: none
+
+inputs:
+  eligibility_manifest: configs/dataset_eligibility_manifest_v3.yaml
+  eligibility_manifest_sha256: 9dd18eb8eec768cbadd099878e48ffc1e63a0966c578eda6eb96b783041b2c43
+  dependency_manifest: configs/dataset_dependency_manifest_v4.yaml
+  dependency_manifest_sha256: e46826c6c5eb08acfa9acc1b3ac3b5665379fb781fe1ea34d306730178efcee0
+  homology_grouping: configs/homology_grouping_v1.yaml
+  homology_grouping_sha256: 3149853dc5cc563bd90846b844b354c8b6487c3f02f5eaa4213541d60fe46ebc
+  evaluation_protocol: configs/evaluation_protocol_v4.yaml
+  evaluation_protocol_sha256: cad1b4daea60834c1f1400844e5046834ebb0f5e15b5727f8efb59264a92fcb2
+  partition_source: pending_owner_decision
+  partition_source_candidates:
+    - {build: configs/grouped_domain_window_build_v1.yaml, sha256: 58581a27752308451e4d2964035e9fc8fe88286d6469bc37962b2f0704fb01c6, datasets: twelve_except_cnnprom_ecoli}
+    - {build: configs/grouped_domain_window_build_v2.yaml, sha256: 1ae9080fe6663c07b891c0ba700a2df1a5d2d54f6cc96cfe0632bafd200fa448, datasets: [cnnprom-prokaryotic-Ecoli]}
+  partition_note: >-
+    E(D) uses every record of every dataset, train and test, so it does not
+    depend on the partition. Partitions enter only the ledger's partition
+    columns and the training pools. Build v1 leaves genomic-overlap edges
+    across partitions (F-145, F-148); a successor build changes the pools,
+    not E(D).
+
+scope:
+  domain: prokaryota
+  window_nt: 81
+  sequence_source: domain_window_after_crop
+  record_id_namespace: <dataset_id>:<record_id>
+  dataset_count: 13
+  dependency_cluster_count: 10
+  datasets:
+    - {dataset_id: cdbprom-prokaryotic-anabaena_sp, dependency_cluster_id: cdbprom-anabaena}
+    - {dataset_id: cdbprom-prokaryotic-bacillus_amyloliquefaciens, dependency_cluster_id: bacillus-cross-source}
+    - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae, dependency_cluster_id: cdbprom-chlamydophila}
+    - {dataset_id: cdbprom-prokaryotic-corynebacterium_glutamicum, dependency_cluster_id: cdbprom-corynebacterium}
+    - {dataset_id: cdbprom-prokaryotic-helicobacter_pylori, dependency_cluster_id: cdbprom-helicobacter}
+    - {dataset_id: cdbprom-prokaryotic-klebisiella_pneumoniae, dependency_cluster_id: enteric-cross-source}
+    - {dataset_id: cdbprom-prokaryotic-mycrobacterium_tuberculosis, dependency_cluster_id: cdbprom-mycobacterium}
+    - {dataset_id: cdbprom-prokaryotic-pseudonomas_aeruginosa, dependency_cluster_id: cdbprom-pseudomonas}
+    - {dataset_id: cdbprom-prokaryotic-salmonella_typhimurium, dependency_cluster_id: enteric-cross-source}
+    - {dataset_id: cdbprom-prokaryotic-streptomyces_coelicolor, dependency_cluster_id: cdbprom-streptomyces}
+    - {dataset_id: cdbprom-prokaryotic-synechocistis, dependency_cluster_id: cdbprom-synechocystis}
+    - {dataset_id: cnnprom-prokaryotic-Bacillus, dependency_cluster_id: bacillus-cross-source}
+    - {dataset_id: cnnprom-prokaryotic-Ecoli, dependency_cluster_id: enteric-cross-source}
+  out_of_scope:
+    - five_cnnprom_eukaryotic_251_nt_datasets
+    - three_graphpro_reconstructed_v3_candidates
+    - development_panel_cnnprom-ecoli-sigma70.recon-genomic-v2
+  expected_record_count_approx: 36228
+  expected_record_count_basis: sum_of_v3_filtered_file_counts_in_grouped_build_v1_filenames
+
+tool:
+  name: mmseqs2
+  mode: easy-search
+  binary_sha256: b7ef6e0e33df5dd4fa9cf988cbd8b4988c11a3a1255d2c377f13e1bb40c157fb
+  binary_sha256_source: configs/grouped_domain_window_build_v2.yaml
+  all_versus_all: true
+  pooled_over_all_datasets: true
+  drop_self_hits: true
+  drop_same_dataset_hits: true
+  record_command_line: true
+  verify_binary_sha256_before_run: true
+
+search:
+  copied_from: configs/homology_grouping_v1.yaml
+  search_type: 3
+  strand: 2
+  min_seq_id: 0.80
+  coverage: 0.80
+  cov_mode: 0
+  kmer_size: 9
+  e_value: 0.001
+  max_seqs: 1000
+  fail_if_max_seqs_reached: true
+  split_memory_limit: 3G
+
+edges:
+  label_blind: true
+  include_neighbours_of_any_label: true
+  cross_dataset_only: true
+  types:
+    exact_forward: identical_sequence
+    exact_reverse_complement: sequence_equals_reverse_complement
+    hamming:
+      max_mismatch_fraction: 0.20
+      max_distance_rule: floor_fraction_times_window_length
+      max_distance_at_81_nt: 16
+      equal_length_only: true
+      strands: [forward, reverse_complement]
+      method: exact_pigeonhole_index
+    alignment:
+      rule: min_seq_id_and_coverage_of_both_sequences
+  genomic_overlap: not_used_in_v1
+
+exclusion:
+  evaluated_dataset_records: train_and_test
+  neighbour_set: records_of_other_datasets_joined_by_any_edge_to_any_record_of_the_evaluated_dataset
+  shared_source_pool:
+    rule: whole_dataset_excluded
+    source_rule: dataset_dependency_manifest_v4.cluster_rule.shared_source_pool
+    declared_pairs: []
+    declared_pairs_status: pending_owner_confirmation
+    note: >-
+      Manifest v4 does not record which joins come from shared pools. The two
+      multi-dataset clusters in scope were formed from observed overlap
+      (R-033, F-114), so this draft declares none.
+  evaluated_test_partition: unchanged
+  excluded_records_valid_for_other_evaluations: true
+  other_datasets_test_partitions_in_training: never
+  training_pool: evaluated_train_plus_other_train_minus_exclusion_set
+  pool_per_evaluated_dataset: true
+  single_union_pool_alternative: pending_owner_decision
+
+selection:
+  scope: global
+  test_used_for_selection: false
+  inner_folds: stratified_group_k_fold
+  folds: 5
+  fold_seed: 42
+  stratify_by: [dataset_id, label]
+  groups: connected_components_of_within_dataset_homology_groups_and_cross_dataset_edges_among_retained_training_records
+  required_cross_fold_edges: 0
+  construction_status: pending_owner_approval
+
+inference:
+  primary_unit: audited_dependency_cluster
+  primary_unit_count_in_scope: 10
+  sensitivity_unit: dataset
+  sensitivity_unit_count_in_scope: 13
+  unit_change_requires: residual_dependence_audit_before_any_test
+  residual_dependence_audit:
+    status: content_pending_owner_approval
+    reports:
+      - cross_dataset_test_to_test_edges_by_pair_type_and_label
+      - shared_training_pool_fraction_by_pair_of_evaluated_datasets
+    decision_rule: fixed_in_contract_before_audit_runs
+
+sensitivity:
+  predeclared_before_any_result: true
+  analyses:
+    - id: a1_identity_0.60
+      search: {min_seq_id: 0.60, coverage: 0.80}
+      hamming_max_mismatch_fraction: 0.40
+      hamming_max_distance_at_81_nt: 32
+      hamming_loosening_status: pending_owner_confirmation
+      report_alignment_recall_against_hamming: true
+    - id: a2_coverage_0.50
+      search: {min_seq_id: 0.80, coverage: 0.50}
+      hamming_max_mismatch_fraction: 0.20
+    - id: b_whole_cluster
+      rule: primary_neighbour_set_plus_every_record_of_every_other_dataset_in_the_evaluated_dataset_cluster
+  used_for_selection: false
+  reading_of_rule_a: two_variants_pending_owner_confirmation
+
+bias:
+  expected_direction: conservative
+  reason: exclusion removes the training records most similar to the evaluated dataset
+  report_per_evaluated_dataset:
+    - exclusion_size_by_source_dataset_label_and_edge_type
+    - retained_training_size_and_class_balance
+    - expected_bias_direction
+
+ledger:
+  format: csv
+  committed: false
+  contains_sequences: false
+  row_unit: one_row_per_evaluated_record_and_excluded_record_pair_plus_one_row_per_shared_source_record
+  sort_order: [evaluated_dataset, excluded_record_id, evaluated_record_id]
+  record_sha256: true
+  columns:
+    - {name: evaluated_dataset, type: string}
+    - {name: evaluated_record_id, type: string, note: empty_for_shared_source_pool_rows}
+    - {name: evaluated_partition, type: string, note: empty_for_shared_source_pool_rows}
+    - {name: evaluated_label, type: int, note: empty_for_shared_source_pool_rows}
+    - {name: excluded_record_id, type: string}
+    - {name: source_dataset, type: string}
+    - {name: source_partition, type: string}
+    - {name: excluded_label, type: int}
+    - {name: edge_types, type: string, note: pipe_joined_sorted_subset_of_exact_forward_exact_reverse_complement_hamming_alignment_shared_source_pool}
+    - {name: identity, type: float, note: best_alignment_fident_empty_without_alignment_edge}
+    - {name: coverage, type: float, note: min_of_query_and_target_coverage_of_that_hit}
+    - {name: hamming_distance, type: int, note: min_over_strands_empty_for_unequal_lengths}
+    - {name: same_label, type: bool}
+
+reports:
+  - exclusion_size_by_evaluated_dataset_source_dataset_label_and_edge_type
+  - edges_by_type_and_overlap_between_types
+  - retained_training_pool_size_and_balance
+  - saturated_queries_must_be_zero
+  - hit_table_sha256
+  - ledger_sha256
+  - training_pool_sha256_per_evaluated_dataset
+
+cost_estimate:
+  records: about_36000
+  candidate_pairs: about_6.6e8
+  primary_search: minutes_on_the_audit_workstation
+  hamming_primary: tens_of_minutes_in_pure_python
+  hamming_a1: near_all_pairs_needs_vectorized_kernel
+  global_training: 13_pools_per_configuration_and_seed_about_45_gpu_hours_per_capsprom_configuration_at_10_seeds
+  basis: specs/cross_dataset_neighbor_exclusion.md section 11
+
+gates:
+  design_approved: false
+  shared_source_pairs_confirmed: false
+  sensitivity_reading_confirmed: false
+  pool_strategy_decided: false
+  global_fold_construction_approved: false
+  residual_dependence_audit_defined: false
+  partition_source_decided: false
+  interface_fixture_validated: false
+  search_enabled: false
+  ledger_build_enabled: false
+  global_training_enabled: false
+  test_evaluation_enabled: false
