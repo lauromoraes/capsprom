@@ -2612,3 +2612,23 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
   - How to treat the provenance asymmetry for E6 and E7.
   - Whether to resolve the 64 ambiguous human names.
   - The E7 and DE2 decisions of R-113, and the host copies.
+
+## R-121 · 2026-11-09 · Failure handling and the cluster-count contingency
+
+- **Decision (project owner).** Two rules for the successor of
+  `configs/evaluation_protocol_v5.yaml`. Scope 1 of the ten pre-execution decisions (the
+  10 dependency clusters in scope are exactly the minimum for cross-dataset inference,
+  so one lost cluster would block it). No test outcome or model output informed them.
+- **Rule 1, failure types.**
+  - *Infrastructure failure* (host loss, I/O error, out of memory): the same seed may be
+    rerun with the same configuration, and the reason is recorded. This is not a
+    substitution.
+  - *Numerical failure* (NaN, divergence): `failed_seed_policy:
+    report_do_not_replace` applies unchanged.
+- **Rule 2, downgrade instead of changing the unit.** If fewer than 10 dependency
+  clusters remain, the cross-dataset comparison becomes descriptive: median paired
+  difference with its confidence interval and win/tie/loss counts, with no confirmatory
+  p-value. Switching the inference unit to the dataset (13 units) stays forbidden,
+  because it needs the residual dependence audit of R-100.
+- **State.** Recorded only. No contract changed; the rules bind once written into the
+  evaluation-protocol successor.
