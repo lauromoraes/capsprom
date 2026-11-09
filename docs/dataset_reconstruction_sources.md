@@ -258,8 +258,9 @@ species, GenBank accessions, and per-split counts. The article DOI is
 
 ### Local directory
 
-`repo/Dataset/{Train,Test}` is the upstream `Benchmark Dataset/` folder under a
-different name; three sampled files are identical. For all 23 species, the
+`data/raw/iPro-MP/repo/Dataset/{Train,Test}` (git-ignored; paths as in
+`configs/source_canonicalization_v1.yaml`) is the upstream
+`Benchmark Dataset/` folder under a different name; three sampled files are identical. For all 23 species, the
 local counts of positives, `CDS` negatives, and `Convergent` negatives in both
 splits match Table 3 exactly, and every sequence is 81 bp. Labels are encoded in
 the header suffix (`<species>--<n>`, `<species> CDS--<n>`,
