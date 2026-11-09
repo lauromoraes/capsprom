@@ -29,11 +29,19 @@ from .models.capsprom import (
     binary_capsule_predictions,
     capsprom_loss,
 )
-from .models.cnnprom import CnnProm, CnnPromConfig, cnnprom_log_probabilities, cnnprom_loss
+from .models.cnnprom import (
+    CnnProm,
+    CnnPromConfig,
+    CnnPromLayered,
+    CnnPromLayeredConfig,
+    cnnprom_log_probabilities,
+    cnnprom_loss,
+)
 from .models.sequence_cnn import SequenceCnnControl
 from .state import write_json_atomic
 
 NEURAL_RUNNER_VERSION = 7
+CNNPROM_MODELS = (CnnProm, CnnPromLayered)
 
 
 class SimulatedFixedEpochInterruption(RuntimeError):
@@ -63,6 +71,7 @@ class NeuralTrainingConfig:
     warmup_epochs: int = 0
     device: str = "cpu"
     cnnprom: CnnPromConfig | None = None
+    cnnprom_layered: CnnPromLayeredConfig | None = None
 
     def __post_init__(self) -> None:
         allowed = {
@@ -71,13 +80,17 @@ class NeuralTrainingConfig:
             "capsprom_2c",
             "capsprom_basic",
             "cnnprom_ecoli",
+            "cnnprom_layered",
         }
         if self.model_name not in allowed:
             raise ValueError(f"model_name must be one of {sorted(allowed)}")
         if (self.model_name == "cnnprom_ecoli") != (self.cnnprom is not None):
             raise ValueError("the cnnprom architecture belongs to model_name='cnnprom_ecoli' only")
-        if self.cnnprom is not None and self.cnnprom.sequence_length != self.capsule.sequence_length:
-            raise ValueError("cnnprom and encoding sequence lengths must match")
+        if (self.model_name == "cnnprom_layered") != (self.cnnprom_layered is not None):
+            raise ValueError("the layered architecture belongs to model_name='cnnprom_layered' only")
+        for architecture in (self.cnnprom, self.cnnprom_layered):
+            if architecture is not None and architecture.sequence_length != self.capsule.sequence_length:
+                raise ValueError("cnnprom and encoding sequence lengths must match")
         if not 0.0 < self.validation_fraction < 0.5:
             raise ValueError("validation_fraction must be between 0 and 0.5")
         if min(self.batch_size, self.maximum_epochs, self.patience) < 1:
@@ -171,6 +184,8 @@ def build_neural_model(config: NeuralTrainingConfig) -> nn.Module:
         )
     if config.cnnprom is not None:
         return CnnProm(config.cnnprom)
+    if config.cnnprom_layered is not None:
+        return CnnPromLayered(config.cnnprom_layered)
     return CapsProm(config.capsule)
 
 
@@ -397,7 +412,7 @@ def predict_cnnprom_checkpoint(
         raise ValueError("prediction checkpoint is missing")
     device = _resolve_device(config.device)
     model = build_neural_model(config).to(device)
-    if not isinstance(model, CnnProm):
+    if not isinstance(model, CNNPROM_MODELS):
         raise ValueError("this prediction path requires the CNNProm model")
     checkpoint = torch.load(config.checkpoint_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model_state"])
@@ -548,7 +563,7 @@ def _loss(model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrai
             config.reconstruction_weight,
             config.reconstruction_reduction,
         )
-    if isinstance(model, CnnProm):
+    if isinstance(model, CNNPROM_MODELS):
         return cnnprom_loss(model(features), labels)
     logits = model(features)
     return torch.nn.functional.binary_cross_entropy_with_logits(logits, labels.float())
@@ -564,7 +579,7 @@ def _validate(
         if isinstance(model, CapsProm):
             scores = model(features).scores
             predictions = (scores[:, 0] >= 0.5).long() if scores.shape[1] == 1 else scores.argmax(1)
-        elif isinstance(model, CnnProm):
+        elif isinstance(model, CNNPROM_MODELS):
             predictions = model(features).argmax(1)
         else:
             predictions = (torch.sigmoid(model(features)) >= 0.5).long()
@@ -664,6 +679,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
     # Absent for every other model, so existing state hashes stay valid.
     if config.cnnprom is None:
         payload.pop("cnnprom")
+    if config.cnnprom_layered is None:
+        payload.pop("cnnprom_layered")
     if config.contract_version == 2:
         payload.pop("contract_version")
         payload.pop("reconstruction_reduction")

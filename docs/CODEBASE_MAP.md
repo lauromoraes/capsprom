@@ -135,9 +135,9 @@ CLI subcommands: `validate-config`, `validate-data`, `audit-data`, `run` (classi
 | File | Purpose |
 |---|---|
 | `models/capsprom.py` | Torch CapsProm: Conv2d → primary caps (dim 8) → dynamic routing (dim 16); relative score `len1/(len0+len1)`, uncalibrated |
-| `models/cnnprom.py` | `CnnProm` E. coli baseline (Umarov and Solovyev 2017, Table 2): Conv(100,7) → Conv(150,21) → MaxPool(12) → Dense(128) → 2. Scores are sigmoid outputs normalized to sum to one (Keras 1.1 behaviour), not softmax |
+| `models/cnnprom.py` | `CnnProm` E. coli baseline (Umarov and Solovyev 2017, Table 2): Conv(100,7) → Conv(150,21) → MaxPool(12) → Dense(128) → 2. Scores are sigmoid outputs normalized to sum to one (Keras 1.1 behaviour), not softmax. `CnnPromLayered` (`cnnprom_layered`) takes any list of (filters, length, pool) layers for the other Table 2 rows and the usual architecture |
 | `models/sequence_cnn.py` | `SequenceCnnControl` CNN ablation control |
-| `neural_training.py` | Training engine: `run_training_with_validation`, `run_fixed_epoch_training`, `predict_capsprom_checkpoint`, `predict_cnnprom_checkpoint`. `model_name` ∈ {CapsProm, `cnnprom_ecoli`}; `_serializable_contract` drops `cnnprom=None` so old state hashes stay valid |
+| `neural_training.py` | Training engine: `run_training_with_validation`, `run_fixed_epoch_training`, `predict_capsprom_checkpoint`, `predict_cnnprom_checkpoint`. `model_name` ∈ {CapsProm, `cnnprom_ecoli`, `cnnprom_layered`}; `_serializable_contract` drops `cnnprom=None` and `cnnprom_layered=None` so old state hashes stay valid |
 | `neural_experiment.py` | Single-run YAML loader + MLflow wrapper (`train-neural`) |
 | `canonical_neural.py` | Gated campaign orchestration: plan → inner folds → readiness → final fit → external inference. Supports inherited folds (`protocol.fold_manifest_root`), release YAMLs, extra parent tags, CNNProm configs. `fcntl` locks |
 | `pilot_inference.py` | Gated (`test_evaluation_enabled`) per-panel scoring of frozen CapsProm, CNNProm and classical fits; hash checks; H1–H4 gap tables with shared group-bootstrap weights; coding-context stratum; `comparison_report.json` |

@@ -25,7 +25,7 @@ from .explainability import (
     write_activation_logo_artifacts,
 )
 from .models.capsprom import CapsPromConfig
-from .models.cnnprom import CnnPromConfig
+from .models.cnnprom import CnnPromConfig, CnnPromLayeredConfig
 from .neural_training import (
     NeuralTrainingConfig,
     SimulatedFixedEpochInterruption,
@@ -529,8 +529,19 @@ def _canonical_training_config(
             input_channels=int(input_config.get("channels", 4)),
             **architecture,
         )
+    cnnprom_layered = None
+    if model.get("name") == "cnnprom_layered":
+        cnnprom_layered = CnnPromLayeredConfig(
+            layers=tuple(tuple(layer) for layer in architecture["layers"]),
+            sequence_length=int(input_config.get("sequence_length", 81)),
+            input_channels=int(input_config.get("channels", 4)),
+            dense_units=int(architecture.get("dense_units", 128)),
+        )
+    model_name = "cnnprom_ecoli" if is_cnnprom else "capsprom_basic"
+    if cnnprom_layered is not None:
+        model_name = "cnnprom_layered"
     return NeuralTrainingConfig(
-        model_name="cnnprom_ecoli" if is_cnnprom else "capsprom_basic",
+        model_name=model_name,
         random_seed=seed,
         validation_fraction=0.2,
         batch_size=int(training.get("batch_size", 64)),
@@ -546,6 +557,7 @@ def _canonical_training_config(
         learning_rate_schedule=str(training.get("learning_rate_schedule", "fixed")),
         device=str(training.get("device", "cpu")),
         cnnprom=cnnprom,
+        cnnprom_layered=cnnprom_layered,
     )
 
 

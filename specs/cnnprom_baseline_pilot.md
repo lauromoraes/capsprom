@@ -17,6 +17,9 @@ The CNN matched to CapsProm in parameters and stem
 (`specs/substitution_sensitivity_protocol.md`) is a different model and is not
 implemented here.
 
+The use of the other Table 2 architectures beyond the pilot is in
+`specs/cnnprom_published_architecture_baseline.md`.
+
 ## Sources
 
 | Source | Identity |

@@ -2632,3 +2632,49 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
   because it needs the residual dependence audit of R-100.
 - **State.** Recorded only. No contract changed; the rules bind once written into the
   evaluation-protocol successor.
+
+## R-122 · 2026-11-09 · CNNProm published architectures as the baseline beyond the pilot
+
+- **Owner position.** The CNNProm baseline uses the architecture the article published
+  for each dataset, compared descriptively with this project's models, with the caveats
+  documented. The owner accepted the framing and asked for the rule in a spec.
+- **Design.** `specs/cnnprom_published_architecture_baseline.md` maps the seven Table 2 rows that have a local collection to their
+  251 nt or 81 nt windows, with shapes and parameter counts (64,286 to 2,961,386; the
+  *E. coli* row reproduces the implemented 395,236). Human TATA has no local data. A row
+  applies only to its own collection.
+- **Pending.** Coverage rule C1: collections without a row use the article's usual
+  architecture, 200,21,2 (`cnnprom_usual`); the alternative C2 gives them no CNNProm
+  baseline. Sensitivity S1 runs `cnnprom_usual` on the Table 2 collections too.
+- **Caveats fixed in the spec.** The selection procedure is not reported; selection used
+  other partitions, negatives, and criteria; only the architecture was published; Table
+  2 was chosen on data that contain this project's test records; CapsProm has no
+  per-dataset tuning; coverage is partial; across datasets CNNProm is a family.
+- **State.** Decided before any test result; the pilot has none either. No contract,
+  release, or code changed, and nothing ran.
+
+## R-123 · 2026-11-09 · Coverage rule C1 approved for the CNNProm baseline
+
+- **Decision (project owner).** Coverage rule C1 of
+  `specs/cnnprom_published_architecture_baseline.md` (R-122) is approved. A collection
+  without a Table 2 row uses the article's usual architecture, 200,21,2, labeled
+  `cnnprom_usual`. C2 (no CNNProm baseline there) is rejected.
+- **State.** Decided before any test result. No contract, release, or code changed, and
+  nothing ran. Each collection still needs its own versioned contract.
+
+## R-129 · 2026-11-09 · Layered CNNProm model for the published architectures
+
+- **Decision (project owner).** Option A: a new model, not a change to the pilot class.
+  `CnnPromLayered` and `CnnPromLayeredConfig` in `src/capsprom/models/cnnprom.py` take a
+  list of (filters, length, pooling) layers, pooling 0 meaning none, under model name
+  `cnnprom_layered`. `CnnProm` and `cnnprom_ecoli` are unchanged, so the E. coli fold
+  and final-fit states and checkpoint keys stay valid.
+- **Wiring.** `NeuralTrainingConfig.cnnprom_layered` is dropped from the serialized
+  contract when absent, so CapsProm and E. coli state hashes are unchanged; loss,
+  validation, and checkpoint prediction treat both CNNProm classes alike; canonical
+  contracts select it with `model.name: cnnprom_layered` and `architecture.layers`.
+  Runner version stays 7. `pilot_inference.py` is unchanged.
+- **Checks.** `tests/test_cnnprom_layered.py`: the shapes and parameter counts of
+  `specs/cnnprom_published_architecture_baseline.md` (64,286 to 2,961,386); with the same
+  weights the E. coli row gives outputs equal to `CnnProm`; existing payloads do not
+  gain the field.
+- **State.** No contract, release, or run. Per-collection contracts stay pending.
