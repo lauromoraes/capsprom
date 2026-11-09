@@ -31,9 +31,9 @@
 
 ## Codebase Overview
 
-CapsProm compares classical baselines (logistic regression, XGBoost) with capsule networks for binary promoter prediction on 81 bp DNA windows, under hash-locked versioned YAML contracts, resumable state and MLflow tracking.
+CapsProm compares classical baselines (logistic regression, XGBoost) and a CNNProm reimplementation with capsule networks for binary promoter prediction (81 nt prokaryotic, 251 nt eukaryotic windows), under hash-locked versioned YAML contracts, single-gate release files, a hash-chained data pipeline (acquisition → canonicalization → coordinate mapping → homology grouping → builds and audits), resumable state and MLflow tracking.
 
-**Stack**: Python 3.13, NumPy/pandas, scikit-learn, XGBoost, PyTorch, MLflow, pytest, ruff.
-**Structure**: `src/capsprom/` (`data/`, `features/`, `models/`, `eda/`, neural and classical runners), `scripts/` (thin wrappers), `configs/` (versioned contracts), `specs/`, `docs/`, `manifests/`.
+**Stack**: Python 3.13, NumPy/pandas, scikit-learn, XGBoost, PyTorch, MLflow, MMseqs2, Bowtie 2, pytest, ruff.
+**Structure**: `src/capsprom/` (`data/`, `features/`, `models/`, `eda/`, neural, classical and pilot runners), `scripts/` (entry points), `configs/` (versioned contracts), `specs/`, `docs/` (incl. `provenance/`), `manifests/` (incl. `provenance/`).
 
 For detailed architecture, see [docs/CODEBASE_MAP.md](docs/CODEBASE_MAP.md).
