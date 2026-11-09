@@ -1,0 +1,825 @@
+{
+  "mapping": "reference-coordinate-mapping-v6",
+  "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+  "shards": {
+    "ipro-mp-01-acinetobacter-baumannii-atcc-17978": {
+      "assembly": "GCF_000015425.1",
+      "inputs": {
+        "canonical_sha256": "4f2e5fcdbfe4c1f4d6d39e4dabb1e49c86119d6e48907f11085fdd13dd228243",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "ac7ff42fa7bd113b70de8ec91920168af66e21fcb8d9297995b74a5f54e352b2"
+      },
+      "loci": 3352,
+      "loci_sha256": "c0dedf9cae3b9c8948ec7ae1341b55548eeebb1eada81cc91a66fc8ea2beb402",
+      "records": 3333,
+      "records_sha256": "24f97e37b5e5b5e2aca1f55c9bdbfe5b93f4fa6dd4a3cee8c4bd92b7b9a25b70",
+      "reference_file": "ipro-mp-01-acinetobacter-baumannii-atcc-17978/GCF_000015425.1_ASM1542v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 8,
+        "unmapped": 1,
+        "verified": 3324
+      }
+    },
+    "ipro-mp-02-bradyrhizobium-japonicum-usda-110": {
+      "assembly": "GCF_000011365.1",
+      "inputs": {
+        "canonical_sha256": "122fcdef13bd4c9f2c4921d967263b57c84c21308b995101f9019bd27d68d114",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "b93409f681abf0d23988ae7fd73fc1676bd998e065ea6f403731aaa3f2832276"
+      },
+      "loci": 45310,
+      "loci_sha256": "504a10fbe2d470fd0ebc4e93f28b9fd9283d0d9faaebd4cdfd16153fa6ef1d9f",
+      "records": 44337,
+      "records_sha256": "1c62ad7964af2787b7486e922f1c1a74cdfd826033bf75f372a788130ac8d756",
+      "reference_file": "ipro-mp-02-bradyrhizobium-japonicum-usda-110/GCF_000011365.1_ASM1136v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 404,
+        "unmapped": 1,
+        "verified": 43932
+      }
+    },
+    "ipro-mp-03-burkholderia-cenocepacia-j2315": {
+      "assembly": "GCF_000009485.1",
+      "inputs": {
+        "canonical_sha256": "7f714a11f7b7fe46a3fed7071a2f7ecdeff929be31b59515adeecc791f2e4df6",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "c20be276e2c3d39f867ceb3146b10f4808743fe103f49afc6a975c43f897d523"
+      },
+      "loci": 30674,
+      "loci_sha256": "495436fe4003e4d8fed3406fa86be0b805f5a55ef4a3b2a55af1e1528c818655",
+      "records": 28989,
+      "records_sha256": "dd65a8edd952e97ad39ba2e495376da086368fad1a9c027bc05c3975ccf0fc16",
+      "reference_file": "ipro-mp-03-burkholderia-cenocepacia-j2315/GCF_000009485.1_ASM948v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 665,
+        "unmapped": 480,
+        "verified": 27844
+      }
+    },
+    "ipro-mp-04-campylobacter-jejuni-rm1221": {
+      "assembly": "GCF_000011865.1",
+      "inputs": {
+        "canonical_sha256": "68cc5104631dac93e1b6f66d6cca2dfbe1f6b39128087b230633721246f0468e",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "af5a19817a3cec9362faabfd94a73fce514ad2fd43b9bed9a9c29765d885f29c"
+      },
+      "loci": 6093,
+      "loci_sha256": "bd2778da0263c671568dba21345531a8ab69ab70743ad12994077f2c974093b3",
+      "records": 5985,
+      "records_sha256": "817a4d88e0b40f16b9fef932537f4932e5ee11aac6a30d222d84d66e3a06d447",
+      "reference_file": "ipro-mp-04-campylobacter-jejuni-rm1221/GCF_000011865.1_ASM1186v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 74,
+        "verified": 5911
+      }
+    },
+    "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": {
+      "assembly": "GCF_000017905.1",
+      "inputs": {
+        "canonical_sha256": "1e69739d1cf7ec7e57ea3c1447310b4d53999d5e9eb96b92e5b1bac9f073e26c",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "f8d4871c0ee5683032e5e4930281eecea7e8830f71d1e7d8227beb01fc557ba2"
+      },
+      "loci": 5466,
+      "loci_sha256": "6af49651e6659bef37298cf4ecae4ee0a959e632ff94ce176ce2f553a02e43d9",
+      "records": 5370,
+      "records_sha256": "de22fd10384c5396ea802eedc801f585829541009da129109a1b5472c0039081",
+      "reference_file": "ipro-mp-05-campylobacter-jejuni-81116/GCF_000017905.1_ASM1790v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 58,
+        "verified": 5312
+      }
+    },
+    "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": {
+      "assembly": "GCF_000015525.1",
+      "inputs": {
+        "canonical_sha256": "1e170f973ce8dbff7d3d1b70a23de7bb370cdca7803c41bad675d3619f973697",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "92bbc9065617b29e86dcea10a79cdb65fee8610d2c9777d96b332e26aef3d003"
+      },
+      "loci": 6056,
+      "loci_sha256": "14c211ab25e0df0972f24a90ae2dfe7cb1b1b65a638e387b8f65b8bb4ed575cc",
+      "records": 5832,
+      "records_sha256": "a8f920e324cd59377e01f449cb9dda3d1fe5dac90d934b9276b37c0755213e6f",
+      "reference_file": "ipro-mp-06-campylobacter-jejuni-81-176/GCF_000015525.1_ASM1552v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 183,
+        "verified": 5649
+      }
+    },
+    "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": {
+      "assembly": "GCF_000009085.1",
+      "inputs": {
+        "canonical_sha256": "ad8a0c6515113f4596c6a8c59d92f536aed7db978b506183c627ad1dff2ddc8a",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "1a0c7e733310de29a6c715cf5e6825727f9ba3c9718b504cd5f5af03591599d9"
+      },
+      "loci": 5331,
+      "loci_sha256": "ab26d48be3f4f88d3b206444a4fb949e17962b526703dfcf377cab7d566f1360",
+      "records": 5235,
+      "records_sha256": "4154dd9f2b7b686b4e025b86aad82597bc374d638a196003f40e9284a6a1097b",
+      "reference_file": "refseq-campylobacter-jejuni-nctc11168/GCF_000009085.1_ASM908v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 63,
+        "verified": 5172
+      }
+    },
+    "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": {
+      "assembly": "GCF_000195815.1",
+      "inputs": {
+        "canonical_sha256": "3efd549ea391e5f639cc70c1bafee532e3da9d212509fca3ab26fab0929133cd",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "6d365d6cb76ae2aa68856b233cd36e09eb7992e003d0aa55b11a612323c0b002"
+      },
+      "loci": 4729,
+      "loci_sha256": "6cbedb2e8b7f45792a5b0fc73699211b643b2d1187e7b43b09ffce8ebe56080f",
+      "records": 4554,
+      "records_sha256": "f5c4f821579ae9b82f908417204507ec4ab75846079bbca399da222bbbaa1e6f",
+      "reference_file": "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129/GCF_000195815.1_ASM19581v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 62,
+        "verified": 4492
+      }
+    },
+    "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": {
+      "assembly": "GCF_000196335.1",
+      "inputs": {
+        "canonical_sha256": "4373044feed4f39dc5246f7256e2edd278b041387e1047955ec27d20c7ac4388",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "764a2da6ee95e744e7923a9822b6f5ecba31ab97b54e80b9bf278b25feaa9fa2"
+      },
+      "loci": 9271,
+      "loci_sha256": "0dc7b4e0a1d674d0bc67b783bc1300df1fe6d5d30f574d60a0f722e18f90eaec",
+      "records": 9093,
+      "records_sha256": "041e3f67b91e0b7be4364c38e30bc7e5ac43a320f88eb61673de0d1beb832076",
+      "reference_file": "alt-corynebacterium-glutamicum-bielefeld/GCF_000196335.1_ASM19633v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 58,
+        "verified": 9035
+      }
+    },
+    "ipro-mp-10-escherichia-coli-k-12-mg1655": {
+      "assembly": "GCF_000005845.2",
+      "inputs": {
+        "canonical_sha256": "88309fc1bbea176703b62b3c69b5479cf716b207c0099308feeb8933793568af",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255"
+      },
+      "loci": 19273,
+      "loci_sha256": "a3401e5c7eee8bde725981e551232b1e9700d51a051dea0084542069285f78c8",
+      "records": 18690,
+      "records_sha256": "0c0b0afbade67ecc1e00bc6c515546db6469b6adffda2557edebddbf31f53cd6",
+      "reference_file": "cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 162,
+        "unmapped": 1,
+        "verified": 18527
+      }
+    },
+    "ipro-mp-11-haloferax-volcanii-ds2": {
+      "assembly": "GCF_000025685.1",
+      "inputs": {
+        "canonical_sha256": "6ff779b43d8ccbad1a895223a1ae3213ec8a7a1d8cfc71faa58c3b68a2534b05",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "7bb37b065dfeeea1802b24a08cdae400f08203d821a89896282dcb3adcb9ef91"
+      },
+      "loci": 13527,
+      "loci_sha256": "3a81fe19c20f969064ea57d8494c360bc14d83249c5e77d8e0ce0a1b718b2b11",
+      "records": 13182,
+      "records_sha256": "8524cc0d7113d14fd32e945c0c546c18755edbe1ea431b940d28e08bd0ddad39",
+      "reference_file": "ipro-mp-11-haloferax-volcanii-ds2/GCF_000025685.1_ASM2568v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 137,
+        "unmapped": 1,
+        "verified": 13044
+      }
+    },
+    "ipro-mp-12-helicobacter-pylori-26695": {
+      "assembly": "GCF_000008525.1",
+      "inputs": {
+        "canonical_sha256": "f68944a36868a61b49a55670de013088fa0f25d9d4e6bf6ca1c81a6ab484e12c",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "da612556546f9704dabaa8a394b6687bd75acbb2c631d2fb0bebbf489d537425"
+      },
+      "loci": 6367,
+      "loci_sha256": "e37c68cc3000883819d98a8dbf7abd668758042330054da167b592e693d31f73",
+      "records": 6186,
+      "records_sha256": "8a93c900821c46a0c9b3494232ec17414330c45d5f574e17698c0278f22c0ee6",
+      "reference_file": "alt-helicobacter-pylori-26695-1997/GCF_000008525.1_ASM852v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 165,
+        "not_evaluated": 8,
+        "verified": 6013
+      }
+    },
+    "ipro-mp-13-nostoc-sp-pcc-7120": {
+      "assembly": "GCF_000009705.1",
+      "inputs": {
+        "canonical_sha256": "b127f44cc22de87d5177e4c8e54c9a3154c957befa3866bf6e0d777c9f9d32f0",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "afff1e4da3f0816a22c2510b0a82217ada02ae81148367abd327435b52657e12"
+      },
+      "loci": 38694,
+      "loci_sha256": "a71bc9e44792533cb05059376e8653dbdc8052e2c3c10344c6cb7c38cbfb5a1c",
+      "records": 37680,
+      "records_sha256": "da1ffce695d3304a0dd397913ea939d3d6e1ec146f5d0402a7208670fedd5cd6",
+      "reference_file": "cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 271,
+        "verified": 37409
+      }
+    },
+    "ipro-mp-14-paenibacillus-riograndensis-sbr5": {
+      "assembly": "GCF_000981585.1",
+      "inputs": {
+        "canonical_sha256": "13d0c590cfa9bcee54808d9564363888b29580f32d955dca125a32917d5f1c9a",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "b7fb1fc670cbe40a16ba174a94d61382fef88d0ddfc5641758fe831ec318dbdf"
+      },
+      "loci": 7044,
+      "loci_sha256": "37c80fde01ee6847efea93e3ac7e9215c056d3ae8b6f95f2231fda90e08004f2",
+      "records": 6828,
+      "records_sha256": "ff004f3f7105ac39063df64c8020321b2655b9c97f6417ec17b2b82e7a5d65c6",
+      "reference_file": "ipro-mp-14-paenibacillus-riograndensis-sbr5/GCF_000981585.1_SBR5_T__genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 50,
+        "verified": 6778
+      }
+    },
+    "ipro-mp-15-pseudomonas-putida-kt2440": {
+      "assembly": "GCF_000007565.1",
+      "inputs": {
+        "canonical_sha256": "d7eae8fc0302ba22fae28a0ff6278d1f1287a8fa110a5513ae53705df4ad3d95",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "668dc1e806f6a6b6e00f3423219b4fdeaa5d826c9125051d80d2298f7b87c3e6"
+      },
+      "loci": 21894,
+      "loci_sha256": "097c7f5774c3607d35bf69e4efe8988ad1398b1955be4da79e61c8cce583f6f9",
+      "records": 20643,
+      "records_sha256": "ed7a96aa29efddde5641309f26bad2963dbb5e426a59170389f4c11f077401ff",
+      "reference_file": "ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 306,
+        "unmapped": 1,
+        "verified": 20336
+      }
+    },
+    "ipro-mp-16-shigella-flexneri-5a-m90t": {
+      "assembly": "GCF_004799585.1",
+      "inputs": {
+        "canonical_sha256": "26b46c289c9a456691a0ce50d1640f900f5c95dbaa421802d3a20376fb2b18c9",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "c13b849b410b5501d114185fa65eea92a4a142492bd7c7a91db9d923641ff1af"
+      },
+      "loci": 38077,
+      "loci_sha256": "1b59dd4372f3d2282da09c25aeb15d81ca56d4cd22bb0ea35be984655b5038d3",
+      "records": 29280,
+      "records_sha256": "638dab01663aaca7c3c6121ffeb4f660c871ab3b49605f34699bb4d3f6bfdf90",
+      "reference_file": "ipro-mp-16-shigella-flexneri-5a-m90t/GCF_004799585.1_ASM479958v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 912,
+        "unmapped": 1,
+        "verified": 28367
+      }
+    },
+    "ipro-mp-17-sinorhizobium-meliloti-1021": {
+      "assembly": "GCF_000006965.1",
+      "inputs": {
+        "canonical_sha256": "2d7bf7c765f5c2a9dd122ef1496295f8f54284876d0aca2fb081fb24941906ed",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "0b2923f6dd0f52f0641981b224c3d820613b80f40bd3084c30129fd5e56b0a71"
+      },
+      "loci": 46152,
+      "loci_sha256": "a56948f866f46e882b4099162c807b8db184c2c58aa565d4a9feaab2b6446db5",
+      "records": 43446,
+      "records_sha256": "0655f63c5607a07e32aee4303ef053ff56905beafe4214969f1b65699a91c9de",
+      "reference_file": "ipro-mp-17-sinorhizobium-meliloti-1021/GCF_000006965.1_ASM696v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 796,
+        "unmapped": 1,
+        "verified": 42649
+      }
+    },
+    "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": {
+      "assembly": "GCF_000011265.1",
+      "inputs": {
+        "canonical_sha256": "affd1dadd6d46d6d93200fd3ba4d579fe5cbb763f5954e580cc5d9a03960e2de",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "ae3ba9b8613873a0c91f2a9859d0b9abdf13cc3dc06429ab795ce6057d08836c"
+      },
+      "loci": 5961,
+      "loci_sha256": "120ec5113abc5e766e830e7fc23f1d09f51823c2f81c70d690063f76d37e3a65",
+      "records": 5907,
+      "records_sha256": "636e42b0bafb866cfd1b9b82de6c92a521a8c38b479a7601a728ee3e843682f7",
+      "reference_file": "ipro-mp-18-staphylococcus-aureus-mw2/GCF_000011265.1_ASM1126v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 16,
+        "verified": 5891
+      }
+    },
+    "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": {
+      "assembly": "GCF_000007645.1",
+      "inputs": {
+        "canonical_sha256": "0d88ada8b2fe900fa49035d011bac62e5fcfe629a93c91b41b5dde4b5b797180",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "c2c6c8f0264d419870899deaa6605c96512e99a971b4782b87e7285faadef96e"
+      },
+      "loci": 5118,
+      "loci_sha256": "b4d390fda89df4532e4641fcdcfbea53b26a495bc2bd0989169541c7e6dd2c46",
+      "records": 4941,
+      "records_sha256": "892b13bc34a9a830f76c9db98bfeba43bf101c555d365869999c32d78e9ba9f4",
+      "reference_file": "ipro-mp-19-staphylococcus-epidermidis-atcc-12228/GCF_000007645.1_ASM764v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 47,
+        "unmapped": 1,
+        "verified": 4893
+      }
+    },
+    "ipro-mp-20-synechococcus-elongatus-pcc-7942": {
+      "assembly": "GCF_000012525.1",
+      "inputs": {
+        "canonical_sha256": "927af74625a7e971e1fc3161597343f05129b919d7fd4741853561edf014b893",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "8d6304e54d3f6576b2d0b10e27a700f4f9442617de3cda47970b0c6fc6ed1615"
+      },
+      "loci": 4245,
+      "loci_sha256": "240f8af7f868a1465a6739f48f94f8951c856e4f21e21d97906dea569d2dfb21",
+      "records": 4230,
+      "records_sha256": "caf4bc55b3b7782c76577c848f2c25d5846e7681b4242c8977b498e2fd32853a",
+      "reference_file": "ipro-mp-20-synechococcus-elongatus-pcc-7942/GCF_000012525.1_ASM1252v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 16,
+        "unmapped": 1,
+        "verified": 4213
+      }
+    },
+    "ipro-mp-21-thermococcus-kodakarensis-kod1": {
+      "assembly": "GCF_000009965.1",
+      "inputs": {
+        "canonical_sha256": "4a3505c62b001c4a691250771d6aa112d0fc9267ed1e99060aee1714b242ae22",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "0786ff66a66b23545e6e183a5662c492cedc3c7adf075ff8dfa54665bf743eb6"
+      },
+      "loci": 7250,
+      "loci_sha256": "2cdd3afff5af05f3436c3be65a7aa9bbc75a801e6dc89f4a9df4fedaced6b4b2",
+      "records": 7239,
+      "records_sha256": "de690fdf05d28a4a0d2209c2bf8d630b4a3f03623bb1c07f2627733e81a31728",
+      "reference_file": "ipro-mp-21-thermococcus-kodakarensis-kod1/GCF_000009965.1_ASM996v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 11,
+        "verified": 7228
+      }
+    },
+    "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": {
+      "assembly": "GCF_000070605.1",
+      "inputs": {
+        "canonical_sha256": "7ea2ba778126d87ae26a45ffbec5f3fc1daffe95989c2409579872242b37529e",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "2624a4fbe4a14afc7af0c8dfefdf0722b8858d7ca33f287a7a615c32acb13f4d"
+      },
+      "loci": 9184,
+      "loci_sha256": "95351ce95babcd033bff1f4890433578b6f269f6f8d66d279d1ee8e94bdf0f1d",
+      "records": 8889,
+      "records_sha256": "600aa48f1cbdc82929c10424cc11d59bfca7ed619c9aa8089a4da8c5423f54d2",
+      "reference_file": "ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 85,
+        "verified": 8804
+      }
+    },
+    "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": {
+      "assembly": "GCF_000009045.1",
+      "inputs": {
+        "canonical_sha256": "22d43a15f542e8936686c54fb00cf17a7a48a5077ef21c1deddc11dc96e6d2d8",
+        "config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+        "reference_sha256": "1a9e4f66533db783e9ecb6727355993a16a00ef36fa512dcac2de39eff1ae8c5"
+      },
+      "loci": 2007,
+      "loci_sha256": "bf90bf87b3bc9a0e082fb0770e18403774190f7df2ada0768128198ae1fe5f9b",
+      "records": 1989,
+      "records_sha256": "46748c305223b3a10dc1a95b59b115f1f9ab24cefeff520a45d21690e3f5def9",
+      "reference_file": "cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.fna.gz",
+      "status_counts": {
+        "ambiguous": 4,
+        "verified": 1985
+      }
+    }
+  },
+  "runs": [
+    {
+      "built": [
+        "ipro-mp-01-acinetobacter-baumannii-atcc-17978"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:11:50+00:00",
+      "shard_filter": [
+        "ipro-mp-01-acinetobacter-baumannii-atcc-17978"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-02-bradyrhizobium-japonicum-usda-110"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:40:40+00:00",
+      "shard_filter": [
+        "ipro-mp-02-bradyrhizobium-japonicum-usda-110"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-03-burkholderia-cenocepacia-j2315"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:26:39+00:00",
+      "shard_filter": [
+        "ipro-mp-03-burkholderia-cenocepacia-j2315"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-04-campylobacter-jejuni-rm1221"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:05:08+00:00",
+      "shard_filter": [
+        "ipro-mp-04-campylobacter-jejuni-rm1221"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:06:12+00:00",
+      "shard_filter": [
+        "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:05:02+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:05:02+00:00",
+      "shard_filter": [
+        "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:06:16+00:00",
+      "shard_filter": [
+        "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:05:08+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:05:10+00:00",
+      "shard_filter": [
+        "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-09-corynebacterium-glutamicum-atcc-13032"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:07:13+00:00",
+      "shard_filter": [
+        "ipro-mp-09-corynebacterium-glutamicum-atcc-13032"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-10-escherichia-coli-k-12-mg1655"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:12:32+00:00",
+      "shard_filter": [
+        "ipro-mp-10-escherichia-coli-k-12-mg1655"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-11-haloferax-volcanii-ds2"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:09:40+00:00",
+      "shard_filter": [
+        "ipro-mp-11-haloferax-volcanii-ds2"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-12-helicobacter-pylori-26695"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:11:34+00:00",
+      "shard_filter": [
+        "ipro-mp-12-helicobacter-pylori-26695"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-13-nostoc-sp-pcc-7120"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:30:00+00:00",
+      "shard_filter": [
+        "ipro-mp-13-nostoc-sp-pcc-7120"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-14-paenibacillus-riograndensis-sbr5"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:30:47+00:00",
+      "shard_filter": [
+        "ipro-mp-14-paenibacillus-riograndensis-sbr5"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-15-pseudomonas-putida-kt2440"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:16:05+00:00",
+      "shard_filter": [
+        "ipro-mp-15-pseudomonas-putida-kt2440"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-16-shigella-flexneri-5a-m90t"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:17:40+00:00",
+      "shard_filter": [
+        "ipro-mp-16-shigella-flexneri-5a-m90t"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-17-sinorhizobium-meliloti-1021"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:53:15+00:00",
+      "shard_filter": [
+        "ipro-mp-17-sinorhizobium-meliloti-1021"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:05:52+00:00",
+      "shard_filter": [
+        "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:05:25+00:00",
+      "shard_filter": [
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-20-synechococcus-elongatus-pcc-7942"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:05:13+00:00",
+      "shard_filter": [
+        "ipro-mp-20-synechococcus-elongatus-pcc-7942"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-21-thermococcus-kodakarensis-kod1"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:05:38+00:00",
+      "shard_filter": [
+        "ipro-mp-21-thermococcus-kodakarensis-kod1"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:09:35+00:00",
+      "shard_filter": [
+        "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:03:47+00:00",
+      "status": "completed"
+    },
+    {
+      "built": [
+        "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168"
+      ],
+      "code": {
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T19:06:15+00:00",
+      "shard_filter": [
+        "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168"
+      ],
+      "skipped": [],
+      "started_utc": "2026-11-09T19:05:10+00:00",
+      "status": "completed"
+    }
+  ],
+  "merged_from_isolated_shards": true
+}

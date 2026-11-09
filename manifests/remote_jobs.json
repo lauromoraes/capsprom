@@ -508,6 +508,29 @@
       "started_at_utc": "2026-11-09T15:01:56Z",
       "status": "completed",
       "working_directory": "/home/lauro/workspace/capsprom_assembly_v1"
+    },
+    {
+      "job_id": "reference-coordinate-mapping-v6-ipro-mp",
+      "server": "bioserver03",
+      "working_directory": "/home/lauro/workspace/capsprom_mapping_v6",
+      "configuration": "configs/reference_coordinate_mapping_v6.yaml",
+      "configuration_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+      "command": "./run_mapping_v6.sh (23 shards, one isolated working directory each, xargs -P 20; scripts/map_coordinates.py --collection <id>)",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 983839,
+      "started_at_utc": "2026-11-09T19:03:47Z",
+      "log_path": "remote_jobs/<collection_id>.log",
+      "exit_code_path": "remote_jobs/all.exit",
+      "result_paths": [
+        "shards/<collection_id>/data/coordinates/reference_coordinate_mapping_v6/"
+      ],
+      "status": "completed",
+      "last_checked_at_utc": "2026-11-09T20:10:00Z",
+      "research_log": "R-131, R-132",
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-09T19:53:15Z",
+      "integrity_status": "23_shards_exit_0_merged_with_hash_checks_manifest_edd2e074",
+      "fetched_to": "data/coordinates/reference_coordinate_mapping_v6/"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

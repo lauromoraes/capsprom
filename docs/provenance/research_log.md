@@ -2613,6 +2613,142 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
   - Whether to resolve the 64 ambiguous human names.
   - The E7 and DE2 decisions of R-113, and the host copies.
 
+## R-118 · 2026-11-09 · iPro-MP datasets: diagnosis and design (stage A)
+
+- **Scope.** The 23 iPro-MP collections (Su et al., 2025) of
+  `source_canonicalization_v1` (config `eb5460a0…`, manifest `9fe13870…`). Read only:
+  the canonicalization config and manifest, the eligibility manifest v4, the dependency
+  manifest v4, and record identities and labels of the canonical tables. No mapping,
+  search, build, or training ran, no sequence content statistic was computed, and no
+  model output was read. No contract changed and none was created.
+- **Inventory.** All 23 collections are canonical and pass validation: 321,858 records,
+  81 nt, release counts equal Table 3. Per species, positives = CDS negatives =
+  convergent negatives, so the class ratio is 1:2; the source split is 4:1 in every
+  class. Accessions are those of Table 3 as transcribed in the canonicalization config.
+
+| # | Organism (Table 3 accession) | Pos. train/test | Records | In CDBProm/CNNProm | Proposed cluster |
+| ---: | --- | --- | ---: | --- | --- |
+| 1 | *Acinetobacter baumannii* ATCC 17978 (CP000521.1) | 889/222 | 3,333 | no | new |
+| 2 | *Bradyrhizobium japonicum* USDA 110 (NC_004463.1) | 11,823/2,956 | 44,337 | no | new (audit vs 17) |
+| 3 | *Burkholderia cenocepacia* J2315 (AM747720–22) | 7,730/1,933 | 28,989 | no | new |
+| 4–7 | *Campylobacter jejuni* RM1221, 81116, 81-176, NCTC 11168 (NC_003912.7, NC_009839.1, NC_008787.1, NC_002163.1) | 1,596/399; 1,432/358; 1,555/389; 1,396/349 | 22,422 | no (GraphPro candidate *C. jejuni*) | one new cluster for the four strains; joins `graphpro-v3-campylobacter` |
+| 8 | *Corynebacterium diphtheriae* NCTC 13129 (NC_002935.2) | 1,214/304 | 4,554 | no (same genus as CDBProm) | new (audit vs `cdbprom-corynebacterium`) |
+| 9 | *C. glutamicum* ATCC 13032 (BX927147.1) | 2,425/606 | 9,093 | CDBProm, same strain | `cdbprom-corynebacterium` |
+| 10 | *Escherichia coli* K-12 MG1655 (NC_000913.3) | 4,984/1,246 | 18,690 | CNNProm, same strain | `enteric-cross-source` |
+| 11 | *Haloferax volcanii* DS2 (NC_013967.1), archaeon | 3,515/879 | 13,182 | no | new |
+| 12 | *Helicobacter pylori* 26695 (NC_000915.1) | 1,650/412 | 6,186 | CDBProm, same strain | `cdbprom-helicobacter` |
+| 13 | *Nostoc* sp. PCC 7120 (NC_003272.1) | 10,048/2,512 | 37,680 | CDBProm *Anabaena*, same strain (F-152) | `cdbprom-anabaena` |
+| 14 | *Paenibacillus riograndensis* SBR5 (NZ_LN831776.1) | 1,821/455 | 6,828 | no | new (audit vs `bacillus-cross-source`) |
+| 15 | *Pseudomonas putida* KT2440 (NC_002947.3) | 5,505/1,376 | 20,643 | no (same genus as CDBProm) | new (audit vs `cdbprom-pseudomonas`) |
+| 16 | *Shigella flexneri* 5a M90T (NZ_CP037923.1) | 7,808/1,952 | 29,280 | no; source of S. Typhimurium and *K. pneumoniae* hits (F-108) | `enteric-cross-source` |
+| 17 | *Sinorhizobium meliloti* 1021 (NC_003047.1) | 11,586/2,896 | 43,446 | no | new (audit vs 2) |
+| 18 | *Staphylococcus aureus* MW2 (NC_003923.1) | 1,575/394 | 5,907 | no | new (audit vs 19) |
+| 19 | *S. epidermidis* ATCC 12228 (NC_004461.1) | 1,318/329 | 4,941 | no | new (audit vs 18) |
+| 20 | *Synechococcus elongatus* PCC 7942 (CP000100.1) | 1,128/282 | 4,230 | no (not *Synechocystis*) | new (audit vs cyanobacterial clusters) |
+| 21 | *Thermococcus kodakarensis* KOD1 (NC_006624.1), archaeon | 1,930/483 | 7,239 | no | new |
+| 22 | *Xanthomonas campestris* pv. campestris B100 (AM920689.1) | 2,370/593 | 8,889 | no | new |
+| 23 | *Bacillus subtilis* 168 (NC_000964.3) | 530/133 | 1,989 | CNNProm, same strain | `bacillus-cross-source` |
+
+- **Cluster rule.** A shared strain or species puts collections in one cluster a priori.
+  *Shigella* joins the enteric cluster because F-108 already links it to
+  S. Typhimurium and *K. pneumoniae*. Other links are left to the alignment audit under
+  the dependency-v4 rule (more than 10 records with a cross-dataset neighbour).
+- **Cluster count.** Six collections (9, 10, 12, 13, 16, 23) fall into existing clusters.
+  The other 17 form between 11 and 14 new clusters: 14 if no same-genus or same-order
+  pair is linked by the audit, 11 if *C. diphtheriae*, *P. putida*, and the two
+  staphylococci are linked. In-scope clusters would rise from 10 to 21–24.
+- **Caveat on independence.** All new clusters come from one construction procedure (PPD
+  positives, one negative rule, one group). They are independent at the record level,
+  but a source-level artefact would affect all of them. Reporting by source is proposed
+  as a sensitivity analysis.
+- **Class semantics (E6).** The publication documents both classes. Positives are PPD
+  promoters at −60..+20. Negatives come from CDS longer than 2,000 bp and from
+  convergent intergenic regions longer than 81 bp. Two risks:
+  - Exact cross-label collisions show that the negative sampling did not exclude known
+    promoter windows (F-163). E3 removes these collisions, but shifted overlaps remain.
+  - Convergent regions can hold unannotated antisense or sRNA promoters, and CDS can
+    hold internal promoters. How many is unknown (hypothesis). After mapping, two
+    counts can be made from coordinates only: negative windows that overlap a positive
+    window, and positives inside a CDS.
+
+  Proposed E6 status: pass, with the limitation "negatives not screened against
+  promoter loci", as for the CNNProm CDS negatives.
+- **E9.** The source states the window −60..+20 (TSS index 60), so the anchor is
+  documented, as for CNNProm. PPD is not local, and no TSS check against it is
+  proposed.
+- **Gaps.**
+  - PPD: the version and download date are not stated, and neither the TSS coordinates
+    nor their assembly version are released.
+  - Negatives: the sampling seed, the sliding-window step and strand, and the CD-HIT
+    parameters other than identity 0.8 are not released.
+  - Author split: random 4:1 per class, with no seed or grouping, and group safety is
+    not documented. CD-HIT does not join cross-class or partly overlapping windows.
+  - Headers carry species and class only, with no coordinates or strand.
+  - Table 3 lists only the chromosome for *S. meliloti*, without the pSymA and pSymB
+    megaplasmids, and three replicons for *B. cenocepacia*, without the plasmid.
+    Positives on unlisted replicons would not map, so mapping should use the full
+    assembly of each listed accession.
+  - *H. pylori* has 8 records that are not strict DNA.
+- **Contract numbering.** The eukaryotic work holds `reference_coordinate_mapping_v5`,
+  `grouped_domain_window_build_v4` and `homology_grouping_v3` (R-109, R-117). It will
+  also need successors of the eligibility manifest and the evaluation protocol. The
+  iPro-MP contracts take the next free numbers. Whether eligibility manifest v5 covers
+  both streams is an owner decision.
+- **Proposed decisions (stage B, owner).**
+  - (B1) Repartition with `homology_grouping_v2`. Keep the author split only for a
+    `pub` reproduction.
+  - (B2) The primary scope is the 17 collections outside existing clusters. The 6 in
+    existing clusters form a predeclared sensitivity analysis, so the approved clusters
+    keep their composition.
+  - (B3) Condition `orig` (released, filtered), with identity
+    `<collection_id>.orig-common-v1`. Both negative sources keep label 0 and their
+    `source_class`.
+  - (B4) A successor of the dependency manifest, with an alignment audit in both
+    directions: iPro-MP against the 13 eligible datasets, and among the 23 collections.
+    It uses the v4 rule.
+  - (B5) Run stage C as listed in the task brief, with each item authorized
+    separately.
+
+## R-120 · 2026-11-09 · iPro-MP: owner decisions and assembly acquisition v15 (design)
+
+- **Decisions (project owner, 2026-11-09).** B1 to B5 of R-118 are approved as proposed:
+  - (B1) repartition with `homology_grouping_v2`, keeping the author split only for a
+    `pub` reproduction;
+  - (B2) the primary scope is the 17 collections outside existing clusters, and the 6
+    inside existing clusters are a predeclared sensitivity;
+  - (B3) condition `orig`, identity `<collection_id>.orig-common-v1`, both negative
+    sources labelled 0, each keeping its `source_class`;
+  - (B4) a successor of the dependency manifest, based on an alignment audit in both
+    directions (iPro-MP against the 13 eligible datasets, and among the 23 collections)
+    under the v4 rule;
+  - (B5) stage C runs item by item, each item authorized separately.
+
+  No model output or test outcome informed these decisions. Whether eligibility
+  manifest v5 is shared with the eukaryotic stream is still open.
+- **Stage C1, canonicalization.** No new contract. The 23 collections are already
+  canonical in `source_canonicalization_v1` (config `eb5460a0…`, manifest `9fe13870…`),
+  with counts equal to Table 3 (R-118).
+- **Stage C1, acquisition (design).** `configs/reference_acquisition_v15.yaml`
+  (`baea9fe1…`, no state) covers the RefSeq genomic FASTA, GFF3, and assembly report of
+  the 17 assemblies not acquired before: 51 files, each with an expected MD5 from the NCBI
+  `md5checksums.txt` read on 2026-11-09T17:11Z. Each Table 3 accession was resolved to its
+  assembly by NCBI elink. The other six assemblies are already acquired: v10 for *E. coli*,
+  *B. subtilis*, and *Nostoc*; v11 for *H. pylori* and *C. glutamicum*; v12 for
+  *C. jejuni* NCTC 11168. A plan-only run of `scripts/acquire_sources.py` (no
+  `--execute`) listed 51 planned files and wrote nothing.
+- **Notes for later stages.** Whole assemblies are acquired, so records on replicons that
+  Table 3 does not list (*S. meliloti* pSymA and pSymB, the *B. cenocepacia* plasmid,
+  and any *Shigella* plasmid) can map.
+  - *P. putida*: NC_002947.3 has been replaced by NC_002947.4 (GCF_000007565.2). The
+    acquired GCF_000007565.1 holds the Table 3 version.
+  - *H. pylori*: NCBI reports NC_000915.1 as suppressed. GCF_000008525.1 (v11) still
+    holds it.
+  - Organism names differ from the designations in two cases: NCBI names
+    *B. japonicum* USDA 110 *Bradyrhizobium diazoefficiens* USDA 110, and names
+    *S. elongatus* "PCC 7942 = FACHB-805". The E7 audit config must declare these
+    variants beforehand (lesson of F-153).
+- **Next.** Run the acquisition with `--execute`, after authorization.
+
 ## R-121 · 2026-11-09 · Failure handling and the cluster-count contingency
 
 - **Decision (project owner).** Two rules for the successor of
@@ -2661,6 +2797,74 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
 - **State.** Decided before any test result. No contract, release, or code changed, and
   nothing ran. Each collection still needs its own versioned contract.
 
+## R-124 · 2026-11-09 · iPro-MP assembly acquisition v15 (run)
+
+- **Authorization.** The project owner authorized the download (stage C1 of R-118 and
+  R-120). Config `configs/reference_acquisition_v15.yaml`, SHA-256 `baea9fe1…`. The config
+  now has state and is immutable.
+- **Run.** `scripts/acquire_sources.py --config configs/reference_acquisition_v15.yaml
+  --execute` ran in WSL from 2026-11-09T17:40:30Z to 17:41:39Z. The code was commit
+  `cdd310f`, with uncommitted changes from other streams in the tree. All 51 files were
+  downloaded and recorded, and each matched its declared MD5. Output is in
+  `data/acquired/reference_acquisition_v15/` (ignored). A committed copy of the
+  manifest is in `manifests/provenance/reference_acquisition_v15/` (`3831aca8…`).
+- **Check (scratch script, not a contract).** All 51 MD5 digests were recomputed and
+  match. Every Table 3 accession appears in its assembly report with relationship `=`
+  between its GenBank and RefSeq sequences. *P. putida* GCF_000007565.1 holds
+  NC_002947.3, the version Table 3 cites.
+  - Organism names in the reports agree with the designations except for the two
+    variants noted in R-120: *Bradyrhizobium diazoefficiens* USDA 110, and
+    *S. elongatus* "PCC 7942 = FACHB-805".
+  - The *Paenibacillus* report has no infraspecific field; its organism name carries
+    "SBR5".
+  - Replicons per assembly are 1 to 7. *S. meliloti* has 3, including pSymA and pSymB.
+    *B. cenocepacia* has 4, *S. epidermidis* 7, *H. volcanii* 5, and *Shigella* 2.
+
+  This is an acquisition check, not the E7 audit, which comes later under its own config.
+- **Not done.** No record was mapped and no partition, build output, or model output was
+  read.
+- **Next.** Stage C2: a coordinate mapping successor (v6) for the 23 iPro-MP collections,
+  as a contract with a closed gate, for authorization.
+
+## R-126 · 2026-11-09 · iPro-MP coordinate mapping v6 (design)
+
+- **Scope.** Stage C2 of R-118 and R-120. Design only: no record was mapped. A
+  run of `scripts/map_coordinates.py` with the new config stopped at the closed gate and
+  wrote nothing.
+- **Contract.** `configs/reference_coordinate_mapping_v6.yaml` (`db60bb25…`; status
+  `design_draft_execution_blocked`, `mapping_enabled: false`, no state). It maps the 23
+  iPro-MP canonical collections with stage B2 exact both-strand search, the method of
+  mappings v3 and v4. Each collection is searched against the whole RefSeq assembly that
+  holds its Table 3 accession:
+  - 17 assemblies come from acquisition v15 (R-124);
+  - *E. coli*, *B. subtilis*, and *Nostoc* come from v10;
+  - *C. glutamicum* and *H. pylori* come from v11, the same files as the CDBProm
+    mapping;
+  - *C. jejuni* NCTC 11168 comes from v12.
+
+  Assembly evidence is `declared` for all 23: the publication states the accession, and
+  the assembly report lists it with relationship `=`. A single exact locus therefore
+  gives `verified`. The config pins the canonicalization config and the four acquisition
+  configs by hash.
+- **Rules stated in the policy.**
+  - Version 6 only adds collections. Mappings v3, v4, and v5 are unchanged.
+  - Headers have no coordinates, so there is no B1 check, and B3 alignment is not part
+    of this version.
+  - A locus on a replicon that Table 3 does not list is kept and reported by replicon,
+    not treated as a mismatch.
+  - Unmapped records are counted per class and become a later exclusion with a
+    reason, never a relabelling.
+  - Test records are read for sequence identity and coordinates only.
+- **Open points for the run.**
+  - Runtime is unknown. Mapping v4 took about 6 min for two collections, and v6 covers
+    321,858 records in 23 shards. The mapping is resumable per shard, with atomic
+    state.
+  - The v11 *C. glutamicum* and *H. pylori* entries have FASTA only, with no GFF.
+    The later coordinate diagnostics of E6 (positives inside CDS, negatives over
+    positive windows) will need their annotation, through a separate acquisition.
+- **Next.** Open the gate and run, after authorization. Before the run, `status` becomes
+  `execution_enabled` and `mapping_enabled` becomes true.
+
 ## R-129 · 2026-11-09 · Layered CNNProm model for the published architectures
 
 - **Decision (project owner).** Option A: a new model, not a change to the pilot class.
@@ -2678,3 +2882,118 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
   weights the E. coli row gives outputs equal to `CnnProm`; existing payloads do not
   gain the field.
 - **State.** No contract, release, or run. Per-collection contracts stay pending.
+
+## R-131 · 2026-11-09 · iPro-MP mapping v6: local run stopped, remote run launched
+
+- **Authorization.** The owner authorized mapping v6 (R-126). Before the run, `status`
+  was set to `execution_enabled` and `mapping_enabled` to true. Config SHA-256 at run
+  time is `314fc2c0…`. The config now has state and is immutable.
+- **Local run (stopped).** The run started in WSL at 2026-11-09T18:22:08Z and finished
+  only collection 01 (*A. baumannii*) in about 11 min. Exact search scans the genome
+  once per record, so the whole run would have taken about 26 h. At the owner's request
+  ("stop the local run and do it remote only"), the process was stopped at about
+  19:00Z. Its partial output was moved, unused, to
+  `data/coordinates/_aborted/reference_coordinate_mapping_v6_local_2026-11-09/`
+  (ignored). The log is `outputs/logs/reference_coordinate_mapping_v6.log`.
+- **Remote run (bioserver03, launched).** The host was idle: 20 cores, 62 GB.
+  - **Snapshot.** `~/workspace/capsprom_mapping_v6/base` holds 135 files: `src/capsprom`,
+    `scripts/map_coordinates.py`, the v6 config, the canonical manifest, the 23 iPro-MP
+    canonical tables, the 4 acquisition manifests, and the 23 genomic FASTA files. All
+    files were verified on the host against a SHA-256 list. No RegulonDB-acquired file
+    was sent. The mapper modules on the host are `coordinate_mapping.py` `9e31731b…` and
+    `exact_mapping.py` `f7b08c3a…`; both are identical in content to the committed
+    files.
+  - **Deviation from a single run.** `run_mapping_v6.sh` gives each collection its own
+    working directory, with symlinks to the shared snapshot and its own
+    `data/coordinates` output and mapping manifest. It runs the 23 collections with
+    `--collection` through `xargs -P 20`, largest first. The mapper rewrites its
+    manifest after every shard, so parallel shards must not share one. Code, config,
+    method, and inputs are unchanged.
+  - **Merge.** After the run, a merge step checks every shard's files against that
+    shard's manifest. It then copies them into one
+    `data/coordinates/reference_coordinate_mapping_v6/` and writes one manifest
+    holding the 23 shard entries and all 23 runs, marked
+    `merged_from_isolated_shards`.
+  - **Code state.** The snapshot is not a git checkout, so the `code.commit` field of
+    the runs is empty and `clean` is not meaningful. The code is identified by the
+    module hashes above, at local commit `e4317d5`.
+  - **Launch.** `nohup setsid`, PID 983839, started at 2026-11-09T19:03:47Z. Logs and
+    per-shard exit codes are in `remote_jobs/`, and the overall exit code is in
+    `remote_jobs/all.exit`. The job is registered as
+    `reference-coordinate-mapping-v6-ipro-mp` in `manifests/remote_jobs.json`. The
+    launcher SHA-256 is `bfcea007…`. Its comment cites R-127, the provisional number
+    this entry had before other streams took R-127 to R-130.
+  - **Early timing.** By 19:06Z seven small collections had finished with exit 0, at
+    about 1.3 min each and 45 MB peak memory. The largest collection,
+    *B. japonicum*, is estimated at about 50 min.
+- **Next.** Fetch the outputs, merge, verify the hashes, and report counts per
+  collection, class, status, and replicon. Then register the findings.
+
+## R-132 · 2026-11-09 · iPro-MP mapping v6: remote run completed, merged, and summarized
+
+- **Completion.** The bioserver03 job of R-131 ran from 2026-11-09T19:03:47Z to 19:53:15Z
+  (49.5 min) and exited 0. All 23 shards exited 0. The longest shard took 8 min 45 s,
+  and the peak memory of any shard was 186 MB.
+- **Fetch and merge.** The shard outputs and logs were packed on the host as
+  `fetch_v6.tgz` (`3d210128…`), and the hash matched after transfer.
+  `merge_shards.py` (scratch, not a contract) checked each shard. Every shard has its
+  config hash `314fc2c0…`, exactly its own shard, and one completed run, and its records
+  and loci files match its shard manifest before and after the copy. The merged output
+  is in `data/coordinates/reference_coordinate_mapping_v6/` (ignored), and its manifest
+  (`edd2e074…`) holds 23 shards and 23 runs, marked `merged_from_isolated_shards`. A
+  committed copy, together with the counts summary (`ca0f0d1a…`; counts and replicon
+  accessions only, no sequences or record IDs), is in
+  `manifests/provenance/reference_coordinate_mapping_v6/`. The job is marked completed
+  in `manifests/remote_jobs.json`. The host copy is kept pending the owner's decision.
+- **Result.** Findings F-172 to F-175.
+  - 316,808 records verified, 4,553 ambiguous, 8 not evaluated, and 489 unmapped
+    positives.
+  - Eight of the nine single unmapped positives span the origin of a circular replicon.
+  - The 480 *B. cenocepacia* positives form one contiguous block, placed between
+    chromosome 3 and the plasmid in the released order, and are absent from the
+    assembly.
+  - Many loci fall on replicons that Table 3 does not list, which confirms the
+    whole-assembly choice of R-120.
+- **Diagnostics.** These are identity and coordinate checks only, with no statistic of
+  sequence content: a search in the 160-nt junction of each replicon's end and start,
+  and the order of records in the released files against the replicon of their first
+  locus. No partition, build output, or model output was read.
+- **Open (owner).**
+  - (M1) The 9 unmapped singletons: exclude them with reason `no_exact_locus` in the
+    build, or place the 8 origin-spanning windows by a circular search in a successor
+    mapping.
+  - (M2) The *B. cenocepacia* block: exclude its 480 records with a reason, or diagnose
+    it first (F-175) by seeded alignment or another assembly.
+  - (M3) Whether to keep the host copy.
+- **Next.** After M1 and M2, stage C3, the E7/E9 audit config. It must declare the
+  organism variants of R-120.
+
+## R-134 · 2026-11-09 · iPro-MP unmapped records: owner decisions M1 and M2, and the block diagnosis
+
+- **Owner decisions (2026-11-09).** "Execute M1, M2": M1 as recommended in R-132
+  (exclude), and M2 as recommended (diagnose the block first).
+- **Diagnosis (M2).** Count-only script outside the source tree, kept with its summary
+  in `manifests/provenance/ipro_mp_unmapped_seed_diagnosis_v1/` (`seed_diag_v6.py`,
+  SHA-256 `b716ca0a…`; `summary.json`, `8cb9ae40…`). It checks the mapping v6 config
+  (`314fc2c0…`) and merged manifest (`edd2e074…`), tiles each of the 489 unmapped
+  records with 32-nt and 16-nt seeds, and scans its own assembly and the other 22
+  iPro-MP assemblies, each contig extended circularly by its first 80 nt. Run locally in
+  WSL in 42 s, peak 0.36 GB. It reads the records only for identity, and no partition,
+  build output, test outcome, or model output. Result: F-177.
+- **Decision.** All 489 records are excluded in the grouped build (stage C4) with a
+  per-record reason; no label changes and no record is relabelled:
+  - `origin_spanning_window` for the 8 windows of F-173 that place only across a
+    replicon origin (M1; a circular search in a successor mapping is not run);
+  - `no_exact_locus` for the *B. japonicum* record (M1);
+  - `not_in_declared_assembly` for the 480 *B. cenocepacia* records of F-174 and F-177
+    (M2), 387 from the released train file and 93 from the released test file. The
+    origin-spanning window inside the block keeps this block reason.
+  The exclusion criterion is genomic identity alone, set before any build or model
+  output, so it is not an outcome-based selection. After it, *B. cenocepacia* keeps
+  7,343 of 7,730 released train positives and 1,840 of 1,933 test positives. The
+  build ledger must count the exclusions per split and class.
+- **Open.** The origin of the block (another *B. cenocepacia* genome or an extraction
+  error, F-175) is not needed for the build. It can be tested later by an exact search
+  against other *B. cenocepacia* assemblies, which needs a new acquisition. M3 (the
+  bioserver03 host copy) stays open.
+- **Next.** Stage C3, the E7/E9 audit config.

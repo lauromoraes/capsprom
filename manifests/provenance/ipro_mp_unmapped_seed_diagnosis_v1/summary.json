@@ -1,0 +1,112 @@
+{
+  "mapping_config_sha256": "314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92",
+  "mapping_manifest_sha256": "edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6",
+  "script_sha256": "b716ca0a0dc80ea0e10fe031060f595d5b7f5ae11900d9d58e2b2c7c6b170d30",
+  "records": 489,
+  "k": {
+    "32": {
+      "seeds_per_record": 3,
+      "own_assembly_category": {
+        "ipro-mp-01-acinetobacter-baumannii-atcc-17978|positive|colinear_all_seeds": 1,
+        "ipro-mp-02-bradyrhizobium-japonicum-usda-110|positive|no_seed_hit": 1,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|colinear_all_seeds": 1,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|no_seed_hit": 479,
+        "ipro-mp-10-escherichia-coli-k-12-mg1655|positive|colinear_all_seeds": 1,
+        "ipro-mp-11-haloferax-volcanii-ds2|positive|colinear_all_seeds": 1,
+        "ipro-mp-15-pseudomonas-putida-kt2440|positive|colinear_all_seeds": 1,
+        "ipro-mp-16-shigella-flexneri-5a-m90t|positive|colinear_all_seeds": 1,
+        "ipro-mp-17-sinorhizobium-meliloti-1021|positive|colinear_all_seeds": 1,
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228|positive|colinear_all_seeds": 1,
+        "ipro-mp-20-synechococcus-elongatus-pcc-7942|positive|colinear_all_seeds": 1
+      },
+      "own_assembly_best_cluster": {
+        "ipro-mp-01-acinetobacter-baumannii-atcc-17978|positive|best_cluster_seeds=3": 1,
+        "ipro-mp-02-bradyrhizobium-japonicum-usda-110|positive|best_cluster_seeds=0": 1,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|best_cluster_seeds=0": 479,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|best_cluster_seeds=3": 1,
+        "ipro-mp-10-escherichia-coli-k-12-mg1655|positive|best_cluster_seeds=3": 1,
+        "ipro-mp-11-haloferax-volcanii-ds2|positive|best_cluster_seeds=3": 1,
+        "ipro-mp-15-pseudomonas-putida-kt2440|positive|best_cluster_seeds=3": 1,
+        "ipro-mp-16-shigella-flexneri-5a-m90t|positive|best_cluster_seeds=3": 1,
+        "ipro-mp-17-sinorhizobium-meliloti-1021|positive|best_cluster_seeds=3": 1,
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228|positive|best_cluster_seeds=3": 1,
+        "ipro-mp-20-synechococcus-elongatus-pcc-7942|positive|best_cluster_seeds=3": 1
+      },
+      "other_assembly_colinear_records": {
+        "ipro-mp-10-escherichia-coli-k-12-mg1655|positive|in:ipro-mp-16-shigella-flexneri-5a-m90t": 1
+      },
+      "other_assembly_single_seed_records": {},
+      "records_with_colinear_hit_elsewhere": 1
+    },
+    "16": {
+      "seeds_per_record": 6,
+      "own_assembly_category": {
+        "ipro-mp-01-acinetobacter-baumannii-atcc-17978|positive|colinear_all_seeds": 1,
+        "ipro-mp-02-bradyrhizobium-japonicum-usda-110|positive|no_seed_hit": 1,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|colinear_all_seeds": 1,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|colinear_partial": 24,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|no_seed_hit": 306,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|single_seed": 149,
+        "ipro-mp-10-escherichia-coli-k-12-mg1655|positive|colinear_all_seeds": 1,
+        "ipro-mp-11-haloferax-volcanii-ds2|positive|colinear_all_seeds": 1,
+        "ipro-mp-15-pseudomonas-putida-kt2440|positive|colinear_all_seeds": 1,
+        "ipro-mp-16-shigella-flexneri-5a-m90t|positive|colinear_all_seeds": 1,
+        "ipro-mp-17-sinorhizobium-meliloti-1021|positive|colinear_all_seeds": 1,
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228|positive|colinear_all_seeds": 1,
+        "ipro-mp-20-synechococcus-elongatus-pcc-7942|positive|colinear_all_seeds": 1
+      },
+      "own_assembly_best_cluster": {
+        "ipro-mp-01-acinetobacter-baumannii-atcc-17978|positive|best_cluster_seeds=6": 1,
+        "ipro-mp-02-bradyrhizobium-japonicum-usda-110|positive|best_cluster_seeds=0": 1,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|best_cluster_seeds=0": 306,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|best_cluster_seeds=1": 149,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|best_cluster_seeds=2": 24,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|best_cluster_seeds=6": 1,
+        "ipro-mp-10-escherichia-coli-k-12-mg1655|positive|best_cluster_seeds=6": 1,
+        "ipro-mp-11-haloferax-volcanii-ds2|positive|best_cluster_seeds=6": 1,
+        "ipro-mp-15-pseudomonas-putida-kt2440|positive|best_cluster_seeds=6": 1,
+        "ipro-mp-16-shigella-flexneri-5a-m90t|positive|best_cluster_seeds=6": 1,
+        "ipro-mp-17-sinorhizobium-meliloti-1021|positive|best_cluster_seeds=6": 1,
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228|positive|best_cluster_seeds=6": 1,
+        "ipro-mp-20-synechococcus-elongatus-pcc-7942|positive|best_cluster_seeds=6": 1
+      },
+      "other_assembly_colinear_records": {
+        "ipro-mp-02-bradyrhizobium-japonicum-usda-110|positive|in:ipro-mp-03-burkholderia-cenocepacia-j2315": 1,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-02-bradyrhizobium-japonicum-usda-110": 14,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 1,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-11-haloferax-volcanii-ds2": 5,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-14-paenibacillus-riograndensis-sbr5": 2,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-15-pseudomonas-putida-kt2440": 4,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-17-sinorhizobium-meliloti-1021": 5,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 8,
+        "ipro-mp-10-escherichia-coli-k-12-mg1655|positive|in:ipro-mp-16-shigella-flexneri-5a-m90t": 1
+      },
+      "other_assembly_single_seed_records": {
+        "ipro-mp-02-bradyrhizobium-japonicum-usda-110|positive|in:ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 1,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-02-bradyrhizobium-japonicum-usda-110": 119,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 10,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 7,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-10-escherichia-coli-k-12-mg1655": 15,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-11-haloferax-volcanii-ds2": 76,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-13-nostoc-sp-pcc-7120": 2,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-14-paenibacillus-riograndensis-sbr5": 30,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-15-pseudomonas-putida-kt2440": 39,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-16-shigella-flexneri-5a-m90t": 15,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-17-sinorhizobium-meliloti-1021": 83,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-20-synechococcus-elongatus-pcc-7942": 14,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-21-thermococcus-kodakarensis-kod1": 7,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 82,
+        "ipro-mp-03-burkholderia-cenocepacia-j2315|positive|in:ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": 10,
+        "ipro-mp-10-escherichia-coli-k-12-mg1655|positive|in:ipro-mp-13-nostoc-sp-pcc-7120": 1,
+        "ipro-mp-10-escherichia-coli-k-12-mg1655|positive|in:ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 1,
+        "ipro-mp-17-sinorhizobium-meliloti-1021|positive|in:ipro-mp-15-pseudomonas-putida-kt2440": 1,
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228|positive|in:ipro-mp-04-campylobacter-jejuni-rm1221": 1,
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228|positive|in:ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 1,
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228|positive|in:ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 1,
+        "ipro-mp-19-staphylococcus-epidermidis-atcc-12228|positive|in:ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 1,
+        "ipro-mp-20-synechococcus-elongatus-pcc-7942|positive|in:ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 1
+      },
+      "records_with_colinear_hit_elsewhere": 36
+    }
+  }
+}

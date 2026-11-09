@@ -1,0 +1,58 @@
+mapping:
+  name: reference-coordinate-mapping-v6
+  version: 1.0.0
+  status: execution_enabled
+  protocol: specs/reference_coordinate_mapping_protocol.md
+  research_log: R-126
+  canonical_root: data/canonical/source_canonicalization_v1
+  canonical_manifest: data/canonical/source_canonicalization_v1/canonical_manifest.json
+  canonical_manifest_config_sha256: eb5460a0c3322f508576ea8b10d6a741296e36238ea75e0a1326363264f89991
+  output_dir: data/coordinates/reference_coordinate_mapping_v6
+  frozen_on: 2026-11-09
+  methods: [exact_search]
+  policy: >-
+    Stage B2 exact both-strand search, as in mapping v3, of every canonical
+    record of the 23 iPro-MP collections (Su et al., 2025) against the whole
+    RefSeq assembly that holds each Table 3 accession (R-118, R-120, R-124).
+    Version 6 adds collections only; mappings v3, v4 and v5 are unchanged.
+    The accessions are declared by the publication and each is in its assembly
+    report with relationship `=`, so the assembly evidence is `declared`. The
+    headers carry no coordinates, so no B1 check applies, and B3 alignment is
+    not part of this version. The whole assembly is searched; a locus on a
+    replicon that Table 3 does not list is kept and reported by replicon, not
+    treated as a mismatch. Records without an exact locus stay `unmapped` and
+    are counted per class; they are a later exclusion with a reason, never a
+    relabelling. The mapping reads the test records only for sequence identity
+    and coordinates.
+  input_acquisitions:
+    reference_acquisition_v10: 5a6f929638ac28b8
+    reference_acquisition_v11: 1cd5ed86b6cca7e7
+    reference_acquisition_v12: 2417f194eac27110
+    reference_acquisition_v15: baea9fe165c7ac46
+execution_gates:
+  mapping_enabled: true
+
+collections:
+  - {collection_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978, acquisition: reference_acquisition_v15, source_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978, assembly: GCF_000015425.1, assembly_evidence: declared, declared_assembly: CP000521.1}
+  - {collection_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110, acquisition: reference_acquisition_v15, source_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110, assembly: GCF_000011365.1, assembly_evidence: declared, declared_assembly: NC_004463.1, note: NCBI organism name is Bradyrhizobium diazoefficiens USDA 110 (R-124)}
+  - {collection_id: ipro-mp-03-burkholderia-cenocepacia-j2315, acquisition: reference_acquisition_v15, source_id: ipro-mp-03-burkholderia-cenocepacia-j2315, assembly: GCF_000009485.1, assembly_evidence: declared, declared_assembly: 'AM747720.1,AM747721.1,AM747722.1', note: Table 3 lists three replicons; the assembly also holds the plasmid}
+  - {collection_id: ipro-mp-04-campylobacter-jejuni-rm1221, acquisition: reference_acquisition_v15, source_id: ipro-mp-04-campylobacter-jejuni-rm1221, assembly: GCF_000011865.1, assembly_evidence: declared, declared_assembly: NC_003912.7}
+  - {collection_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116, acquisition: reference_acquisition_v15, source_id: ipro-mp-05-campylobacter-jejuni-81116, assembly: GCF_000017905.1, assembly_evidence: declared, declared_assembly: NC_009839.1}
+  - {collection_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176, acquisition: reference_acquisition_v15, source_id: ipro-mp-06-campylobacter-jejuni-81-176, assembly: GCF_000015525.1, assembly_evidence: declared, declared_assembly: NC_008787.1}
+  - {collection_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168, acquisition: reference_acquisition_v12, source_id: refseq-campylobacter-jejuni-nctc11168, assembly: GCF_000009085.1, assembly_evidence: declared, declared_assembly: NC_002163.1}
+  - {collection_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129, acquisition: reference_acquisition_v15, source_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129, assembly: GCF_000195815.1, assembly_evidence: declared, declared_assembly: NC_002935.2}
+  - {collection_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032, acquisition: reference_acquisition_v11, source_id: alt-corynebacterium-glutamicum-bielefeld, assembly: GCF_000196335.1, assembly_evidence: declared, declared_assembly: BX927147.1}
+  - {collection_id: ipro-mp-10-escherichia-coli-k-12-mg1655, acquisition: reference_acquisition_v10, source_id: cnnprom-ecoli-k12, assembly: GCF_000005845.2, assembly_evidence: declared, declared_assembly: NC_000913.3}
+  - {collection_id: ipro-mp-11-haloferax-volcanii-ds2, acquisition: reference_acquisition_v15, source_id: ipro-mp-11-haloferax-volcanii-ds2, assembly: GCF_000025685.1, assembly_evidence: declared, declared_assembly: NC_013967.1}
+  - {collection_id: ipro-mp-12-helicobacter-pylori-26695, acquisition: reference_acquisition_v11, source_id: alt-helicobacter-pylori-26695-1997, assembly: GCF_000008525.1, assembly_evidence: declared, declared_assembly: NC_000915.1, note: NC_000915.1 is suppressed at NCBI; GCF_000008525.1 still holds it (R-120)}
+  - {collection_id: ipro-mp-13-nostoc-sp-pcc-7120, acquisition: reference_acquisition_v10, source_id: cdbprom-anabaena-sp, assembly: GCF_000009705.1, assembly_evidence: declared, declared_assembly: NC_003272.1}
+  - {collection_id: ipro-mp-14-paenibacillus-riograndensis-sbr5, acquisition: reference_acquisition_v15, source_id: ipro-mp-14-paenibacillus-riograndensis-sbr5, assembly: GCF_000981585.1, assembly_evidence: declared, declared_assembly: NZ_LN831776.1}
+  - {collection_id: ipro-mp-15-pseudomonas-putida-kt2440, acquisition: reference_acquisition_v15, source_id: ipro-mp-15-pseudomonas-putida-kt2440, assembly: GCF_000007565.1, assembly_evidence: declared, declared_assembly: NC_002947.3, note: NC_002947.3 is replaced by NC_002947.4; GCF_000007565.1 holds the Table 3 version}
+  - {collection_id: ipro-mp-16-shigella-flexneri-5a-m90t, acquisition: reference_acquisition_v15, source_id: ipro-mp-16-shigella-flexneri-5a-m90t, assembly: GCF_004799585.1, assembly_evidence: declared, declared_assembly: NZ_CP037923.1}
+  - {collection_id: ipro-mp-17-sinorhizobium-meliloti-1021, acquisition: reference_acquisition_v15, source_id: ipro-mp-17-sinorhizobium-meliloti-1021, assembly: GCF_000006965.1, assembly_evidence: declared, declared_assembly: NC_003047.1, note: Table 3 lists the chromosome only; the assembly also holds pSymA and pSymB}
+  - {collection_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2, acquisition: reference_acquisition_v15, source_id: ipro-mp-18-staphylococcus-aureus-mw2, assembly: GCF_000011265.1, assembly_evidence: declared, declared_assembly: NC_003923.1}
+  - {collection_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228, acquisition: reference_acquisition_v15, source_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228, assembly: GCF_000007645.1, assembly_evidence: declared, declared_assembly: NC_004461.1}
+  - {collection_id: ipro-mp-20-synechococcus-elongatus-pcc-7942, acquisition: reference_acquisition_v15, source_id: ipro-mp-20-synechococcus-elongatus-pcc-7942, assembly: GCF_000012525.1, assembly_evidence: declared, declared_assembly: CP000100.1, note: NCBI organism name is Synechococcus elongatus PCC 7942 = FACHB-805 (R-124)}
+  - {collection_id: ipro-mp-21-thermococcus-kodakarensis-kod1, acquisition: reference_acquisition_v15, source_id: ipro-mp-21-thermococcus-kodakarensis-kod1, assembly: GCF_000009965.1, assembly_evidence: declared, declared_assembly: NC_006624.1}
+  - {collection_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100, acquisition: reference_acquisition_v15, source_id: ipro-mp-22-xanthomonas-campestris-b100, assembly: GCF_000070605.1, assembly_evidence: declared, declared_assembly: AM920689.1}
+  - {collection_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168, acquisition: reference_acquisition_v10, source_id: cnnprom-bacillus-subtilis-168, assembly: GCF_000009045.1, assembly_evidence: declared, declared_assembly: NC_000964.3}

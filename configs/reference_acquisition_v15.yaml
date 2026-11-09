@@ -1,0 +1,331 @@
+acquisition:
+  name: reference-acquisition-v15
+  version: 1.0.0
+  protocol: specs/reference_coordinate_mapping_protocol.md
+  root: data/acquired/reference_acquisition_v15
+  frozen_on: 2026-11-09
+  research_log: R-120
+  policy: >-
+    RefSeq genomic FASTA, GFF3 annotation, and assembly report of the 17
+    assemblies that hold the Table 3 accessions of the iPro-MP collections
+    (Su et al., 2025) not covered by an earlier acquisition. The other six
+    are already acquired: C. glutamicum ATCC 13032 GCF_000196335.1 (v11),
+    E. coli K-12 MG1655 GCF_000005845.2 (v10), H. pylori 26695
+    GCF_000008525.1 (v11), Nostoc sp. PCC 7120 GCF_000009705.1 (v10),
+    B. subtilis 168 GCF_000009045.1 (v10), and C. jejuni NCTC 11168
+    GCF_000009085.1 (v12). Each assembly was found by NCBI elink from the
+    Table 3 accession on 2026-11-09; the whole assembly is acquired so that
+    records on replicons Table 3 does not list can still map. MD5 digests are
+    from each NCBI directory's md5checksums.txt, read on 2026-11-09T17:11Z.
+
+sources:
+  - source_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/425/GCF_000015425.1_ASM1542v1/
+    release: GCF_000015425.1
+    organism: Acinetobacter baumannii ATCC 17978 (CP000521.1)
+    collection_id_prefix: ipro-mp-01
+    files:
+      - path: GCF_000015425.1_ASM1542v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/425/GCF_000015425.1_ASM1542v1/GCF_000015425.1_ASM1542v1_genomic.fna.gz
+        expected: {md5: 1e4ff3b78d6d9d11d9032697d2cd3517}
+      - path: GCF_000015425.1_ASM1542v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/425/GCF_000015425.1_ASM1542v1/GCF_000015425.1_ASM1542v1_genomic.gff.gz
+        expected: {md5: 1f162198ab486a26ecb7e382cf7ddcab}
+      - path: GCF_000015425.1_ASM1542v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/425/GCF_000015425.1_ASM1542v1/GCF_000015425.1_ASM1542v1_assembly_report.txt
+        expected: {md5: 748a2090141083d0445aab407af1b753}
+
+  - source_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/
+    release: GCF_000011365.1
+    organism: Bradyrhizobium japonicum USDA 110 (NC_004463.1)
+    collection_id_prefix: ipro-mp-02
+    note: NCBI names the assembly organism Bradyrhizobium diazoefficiens USDA 110 (reclassification); the E7 audit must declare this synonym
+    files:
+      - path: GCF_000011365.1_ASM1136v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_genomic.fna.gz
+        expected: {md5: 7f7214c1aef7b672a5137da95284526c}
+      - path: GCF_000011365.1_ASM1136v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_genomic.gff.gz
+        expected: {md5: 0ebccc6cb0d456c132e591646d3b80d2}
+      - path: GCF_000011365.1_ASM1136v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_assembly_report.txt
+        expected: {md5: b9eeea5009c2fe800860b3e5b3cf990d}
+
+  - source_id: ipro-mp-03-burkholderia-cenocepacia-j2315
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/485/GCF_000009485.1_ASM948v1/
+    release: GCF_000009485.1
+    organism: Burkholderia cenocepacia J2315 (AM747720.1; AM747721.1; AM747722.1)
+    collection_id_prefix: ipro-mp-03
+    note: Table 3 lists three replicons; the assembly also holds the plasmid
+    files:
+      - path: GCF_000009485.1_ASM948v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/485/GCF_000009485.1_ASM948v1/GCF_000009485.1_ASM948v1_genomic.fna.gz
+        expected: {md5: 04df6b48ee3193c8f42a08ab4fbf4924}
+      - path: GCF_000009485.1_ASM948v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/485/GCF_000009485.1_ASM948v1/GCF_000009485.1_ASM948v1_genomic.gff.gz
+        expected: {md5: 1716bc4d527365a0dd47f6209fef79c4}
+      - path: GCF_000009485.1_ASM948v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/485/GCF_000009485.1_ASM948v1/GCF_000009485.1_ASM948v1_assembly_report.txt
+        expected: {md5: 01e646de600534ab6f96db4a973d6bfa}
+
+  - source_id: ipro-mp-04-campylobacter-jejuni-rm1221
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/865/GCF_000011865.1_ASM1186v1/
+    release: GCF_000011865.1
+    organism: Campylobacter jejuni RM1221 (NC_003912.7)
+    collection_id_prefix: ipro-mp-04
+    files:
+      - path: GCF_000011865.1_ASM1186v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/865/GCF_000011865.1_ASM1186v1/GCF_000011865.1_ASM1186v1_genomic.fna.gz
+        expected: {md5: 94e6becd462a3e5ea397dc1b77f4b67a}
+      - path: GCF_000011865.1_ASM1186v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/865/GCF_000011865.1_ASM1186v1/GCF_000011865.1_ASM1186v1_genomic.gff.gz
+        expected: {md5: 5e9233f8c6fd0ccff9c639f59646ed23}
+      - path: GCF_000011865.1_ASM1186v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/865/GCF_000011865.1_ASM1186v1/GCF_000011865.1_ASM1186v1_assembly_report.txt
+        expected: {md5: 57cc652c721a0cfdc9e03ab9d988efec}
+
+  - source_id: ipro-mp-05-campylobacter-jejuni-81116
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/017/905/GCF_000017905.1_ASM1790v1/
+    release: GCF_000017905.1
+    organism: Campylobacter jejuni subsp. jejuni 81116 (NC_009839.1)
+    collection_id_prefix: ipro-mp-05
+    files:
+      - path: GCF_000017905.1_ASM1790v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/017/905/GCF_000017905.1_ASM1790v1/GCF_000017905.1_ASM1790v1_genomic.fna.gz
+        expected: {md5: f5a334ecaff0b994be864e3e2d775dda}
+      - path: GCF_000017905.1_ASM1790v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/017/905/GCF_000017905.1_ASM1790v1/GCF_000017905.1_ASM1790v1_genomic.gff.gz
+        expected: {md5: df8a17cd6824826554ca8d59cb312120}
+      - path: GCF_000017905.1_ASM1790v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/017/905/GCF_000017905.1_ASM1790v1/GCF_000017905.1_ASM1790v1_assembly_report.txt
+        expected: {md5: e34f45a57b80c69dc50083bd18cc35fa}
+
+  - source_id: ipro-mp-06-campylobacter-jejuni-81-176
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/525/GCF_000015525.1_ASM1552v1/
+    release: GCF_000015525.1
+    organism: Campylobacter jejuni subsp. jejuni 81-176 (NC_008787.1)
+    collection_id_prefix: ipro-mp-06
+    files:
+      - path: GCF_000015525.1_ASM1552v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/525/GCF_000015525.1_ASM1552v1/GCF_000015525.1_ASM1552v1_genomic.fna.gz
+        expected: {md5: 3f1aaa3e594ea050840e468b226c1601}
+      - path: GCF_000015525.1_ASM1552v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/525/GCF_000015525.1_ASM1552v1/GCF_000015525.1_ASM1552v1_genomic.gff.gz
+        expected: {md5: 6858429ae24b1ed4855b84894d24e2d5}
+      - path: GCF_000015525.1_ASM1552v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/525/GCF_000015525.1_ASM1552v1/GCF_000015525.1_ASM1552v1_assembly_report.txt
+        expected: {md5: f394d5d41a0c8aa82785ced6809b3f21}
+
+  - source_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/815/GCF_000195815.1_ASM19581v1/
+    release: GCF_000195815.1
+    organism: Corynebacterium diphtheriae NCTC 13129 (NC_002935.2)
+    collection_id_prefix: ipro-mp-08
+    files:
+      - path: GCF_000195815.1_ASM19581v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/815/GCF_000195815.1_ASM19581v1/GCF_000195815.1_ASM19581v1_genomic.fna.gz
+        expected: {md5: e10528a67c5e3f533898271e63282812}
+      - path: GCF_000195815.1_ASM19581v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/815/GCF_000195815.1_ASM19581v1/GCF_000195815.1_ASM19581v1_genomic.gff.gz
+        expected: {md5: 7c8aef8af2c4ca6f498caa669696338f}
+      - path: GCF_000195815.1_ASM19581v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/815/GCF_000195815.1_ASM19581v1/GCF_000195815.1_ASM19581v1_assembly_report.txt
+        expected: {md5: 74041d23a701b4065ab0b0d963ad02f7}
+
+  - source_id: ipro-mp-11-haloferax-volcanii-ds2
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/025/685/GCF_000025685.1_ASM2568v1/
+    release: GCF_000025685.1
+    organism: Haloferax volcanii DS2 (NC_013967.1)
+    collection_id_prefix: ipro-mp-11
+    files:
+      - path: GCF_000025685.1_ASM2568v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/025/685/GCF_000025685.1_ASM2568v1/GCF_000025685.1_ASM2568v1_genomic.fna.gz
+        expected: {md5: 4197e319edfb2f801c2f1375b19392b8}
+      - path: GCF_000025685.1_ASM2568v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/025/685/GCF_000025685.1_ASM2568v1/GCF_000025685.1_ASM2568v1_genomic.gff.gz
+        expected: {md5: 476dedf9933844600d8f090a8b413e02}
+      - path: GCF_000025685.1_ASM2568v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/025/685/GCF_000025685.1_ASM2568v1/GCF_000025685.1_ASM2568v1_assembly_report.txt
+        expected: {md5: 66899173b988b0eb6d00aebde4d6cd7c}
+
+  - source_id: ipro-mp-14-paenibacillus-riograndensis-sbr5
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/981/585/GCF_000981585.1_SBR5_T_/
+    release: GCF_000981585.1
+    organism: Paenibacillus riograndensis SBR5 (NZ_LN831776.1)
+    collection_id_prefix: ipro-mp-14
+    files:
+      - path: GCF_000981585.1_SBR5_T__genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/981/585/GCF_000981585.1_SBR5_T_/GCF_000981585.1_SBR5_T__genomic.fna.gz
+        expected: {md5: bd7dd4e306fb6ebe1267d6dd9aacfdd5}
+      - path: GCF_000981585.1_SBR5_T__genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/981/585/GCF_000981585.1_SBR5_T_/GCF_000981585.1_SBR5_T__genomic.gff.gz
+        expected: {md5: e4881c8cd97cbf28a7d04c44950d27e6}
+      - path: GCF_000981585.1_SBR5_T__assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/981/585/GCF_000981585.1_SBR5_T_/GCF_000981585.1_SBR5_T__assembly_report.txt
+        expected: {md5: bce73a96f22cd636f69ae8de6c39920e}
+
+  - source_id: ipro-mp-15-pseudomonas-putida-kt2440
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/565/GCF_000007565.1_ASM756v1/
+    release: GCF_000007565.1
+    organism: Pseudomonas putida KT2440 (NC_002947.3)
+    collection_id_prefix: ipro-mp-15
+    note: NC_002947.3 is replaced by NC_002947.4 (GCF_000007565.2); version 1 of the assembly holds the Table 3 version and is the one acquired
+    files:
+      - path: GCF_000007565.1_ASM756v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/565/GCF_000007565.1_ASM756v1/GCF_000007565.1_ASM756v1_genomic.fna.gz
+        expected: {md5: 3a8213a96f976717ff076507d9195778}
+      - path: GCF_000007565.1_ASM756v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/565/GCF_000007565.1_ASM756v1/GCF_000007565.1_ASM756v1_genomic.gff.gz
+        expected: {md5: af99d8b1f708ad89974547b7efa39e43}
+      - path: GCF_000007565.1_ASM756v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/565/GCF_000007565.1_ASM756v1/GCF_000007565.1_ASM756v1_assembly_report.txt
+        expected: {md5: 83fc8497d9ed0bef32dfcbda02ea742c}
+
+  - source_id: ipro-mp-16-shigella-flexneri-5a-m90t
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/004/799/585/GCF_004799585.1_ASM479958v1/
+    release: GCF_004799585.1
+    organism: Shigella flexneri 5a M90T (NZ_CP037923.1)
+    collection_id_prefix: ipro-mp-16
+    files:
+      - path: GCF_004799585.1_ASM479958v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/004/799/585/GCF_004799585.1_ASM479958v1/GCF_004799585.1_ASM479958v1_genomic.fna.gz
+        expected: {md5: b81aa27e74acf03beb032cca0bba4391}
+      - path: GCF_004799585.1_ASM479958v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/004/799/585/GCF_004799585.1_ASM479958v1/GCF_004799585.1_ASM479958v1_genomic.gff.gz
+        expected: {md5: 90d775360c074637c4012fbd07476fdd}
+      - path: GCF_004799585.1_ASM479958v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/004/799/585/GCF_004799585.1_ASM479958v1/GCF_004799585.1_ASM479958v1_assembly_report.txt
+        expected: {md5: 4ef31d86e752ae2c4416aa5cf1f61c6c}
+
+  - source_id: ipro-mp-17-sinorhizobium-meliloti-1021
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/965/GCF_000006965.1_ASM696v1/
+    release: GCF_000006965.1
+    organism: Sinorhizobium meliloti 1021 (NC_003047.1)
+    collection_id_prefix: ipro-mp-17
+    note: Table 3 lists the chromosome only; the assembly also holds pSymA and pSymB
+    files:
+      - path: GCF_000006965.1_ASM696v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/965/GCF_000006965.1_ASM696v1/GCF_000006965.1_ASM696v1_genomic.fna.gz
+        expected: {md5: b8a067b301ef4c8f4f0fd5be2ed42f10}
+      - path: GCF_000006965.1_ASM696v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/965/GCF_000006965.1_ASM696v1/GCF_000006965.1_ASM696v1_genomic.gff.gz
+        expected: {md5: a646b9f6ee5d58957b92c186ae25c0ec}
+      - path: GCF_000006965.1_ASM696v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/965/GCF_000006965.1_ASM696v1/GCF_000006965.1_ASM696v1_assembly_report.txt
+        expected: {md5: 8e8e755f3f02613efdc43f056d3c45ea}
+
+  - source_id: ipro-mp-18-staphylococcus-aureus-mw2
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/265/GCF_000011265.1_ASM1126v1/
+    release: GCF_000011265.1
+    organism: Staphylococcus aureus subsp. aureus MW2 (NC_003923.1)
+    collection_id_prefix: ipro-mp-18
+    files:
+      - path: GCF_000011265.1_ASM1126v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/265/GCF_000011265.1_ASM1126v1/GCF_000011265.1_ASM1126v1_genomic.fna.gz
+        expected: {md5: 46b07d1c55ba79155200986fb498b0a8}
+      - path: GCF_000011265.1_ASM1126v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/265/GCF_000011265.1_ASM1126v1/GCF_000011265.1_ASM1126v1_genomic.gff.gz
+        expected: {md5: 5dbcb6d1b60e6a2a4e54291da97c9b4d}
+      - path: GCF_000011265.1_ASM1126v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/265/GCF_000011265.1_ASM1126v1/GCF_000011265.1_ASM1126v1_assembly_report.txt
+        expected: {md5: c287fcb0c13878b2f6bbb54cac62170a}
+
+  - source_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/645/GCF_000007645.1_ASM764v1/
+    release: GCF_000007645.1
+    organism: Staphylococcus epidermidis ATCC 12228 (NC_004461.1)
+    collection_id_prefix: ipro-mp-19
+    files:
+      - path: GCF_000007645.1_ASM764v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/645/GCF_000007645.1_ASM764v1/GCF_000007645.1_ASM764v1_genomic.fna.gz
+        expected: {md5: 2396731447b45863e8b6e05aa5a76aad}
+      - path: GCF_000007645.1_ASM764v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/645/GCF_000007645.1_ASM764v1/GCF_000007645.1_ASM764v1_genomic.gff.gz
+        expected: {md5: fb3cd302061fa25cb68e3b8adea50628}
+      - path: GCF_000007645.1_ASM764v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/645/GCF_000007645.1_ASM764v1/GCF_000007645.1_ASM764v1_assembly_report.txt
+        expected: {md5: 58a26212a4c8c5575309ccc1c409bd4e}
+
+  - source_id: ipro-mp-20-synechococcus-elongatus-pcc-7942
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/012/525/GCF_000012525.1_ASM1252v1/
+    release: GCF_000012525.1
+    organism: Synechococcus elongatus PCC 7942 (CP000100.1)
+    collection_id_prefix: ipro-mp-20
+    note: NCBI names the assembly organism Synechococcus elongatus PCC 7942 = FACHB-805
+    files:
+      - path: GCF_000012525.1_ASM1252v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/012/525/GCF_000012525.1_ASM1252v1/GCF_000012525.1_ASM1252v1_genomic.fna.gz
+        expected: {md5: b697174881296779a98a2fb2b17e0247}
+      - path: GCF_000012525.1_ASM1252v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/012/525/GCF_000012525.1_ASM1252v1/GCF_000012525.1_ASM1252v1_genomic.gff.gz
+        expected: {md5: c7072d2dda95b751e24769db2e35686c}
+      - path: GCF_000012525.1_ASM1252v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/012/525/GCF_000012525.1_ASM1252v1/GCF_000012525.1_ASM1252v1_assembly_report.txt
+        expected: {md5: d50ae853e8e37811064e66ed5fd0b0b5}
+
+  - source_id: ipro-mp-21-thermococcus-kodakarensis-kod1
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/965/GCF_000009965.1_ASM996v1/
+    release: GCF_000009965.1
+    organism: Thermococcus kodakarensis KOD1 (NC_006624.1)
+    collection_id_prefix: ipro-mp-21
+    files:
+      - path: GCF_000009965.1_ASM996v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/965/GCF_000009965.1_ASM996v1/GCF_000009965.1_ASM996v1_genomic.fna.gz
+        expected: {md5: 5f4bf073acf773216602aeb322e0c158}
+      - path: GCF_000009965.1_ASM996v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/965/GCF_000009965.1_ASM996v1/GCF_000009965.1_ASM996v1_genomic.gff.gz
+        expected: {md5: 2a64bbec0847eacc09b3477e4e5b7f33}
+      - path: GCF_000009965.1_ASM996v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/965/GCF_000009965.1_ASM996v1/GCF_000009965.1_ASM996v1_assembly_report.txt
+        expected: {md5: 1790f410357cdc133978307849ae00b4}
+
+  - source_id: ipro-mp-22-xanthomonas-campestris-b100
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/070/605/GCF_000070605.1_ASM7060v1/
+    release: GCF_000070605.1
+    organism: Xanthomonas campestris pv. campestris B100 (AM920689.1)
+    collection_id_prefix: ipro-mp-22
+    files:
+      - path: GCF_000070605.1_ASM7060v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/070/605/GCF_000070605.1_ASM7060v1/GCF_000070605.1_ASM7060v1_genomic.fna.gz
+        expected: {md5: ddb941b7e26f0b5361f7ccb6561e02e3}
+      - path: GCF_000070605.1_ASM7060v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/070/605/GCF_000070605.1_ASM7060v1/GCF_000070605.1_ASM7060v1_genomic.gff.gz
+        expected: {md5: df285633d1713cda6dfed28d9dc04c6f}
+      - path: GCF_000070605.1_ASM7060v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/070/605/GCF_000070605.1_ASM7060v1/GCF_000070605.1_ASM7060v1_assembly_report.txt
+        expected: {md5: 86502f336f4f36b4ccb9c7be43058faa}

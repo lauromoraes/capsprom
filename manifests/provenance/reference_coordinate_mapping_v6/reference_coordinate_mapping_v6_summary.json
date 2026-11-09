@@ -1,0 +1,814 @@
+{
+ "ipro-mp-01-acinetobacter-baumannii-atcc-17978": {
+  "records": 3333,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 4,
+    "verified": 1107
+   },
+   "negative_intergenic": {
+    "ambiguous": 4,
+    "verified": 1107
+   },
+   "positive": {
+    "unmapped": 1,
+    "verified": 1110
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 1111,
+   "negative_intergenic": 1111,
+   "positive": 1110
+  },
+  "without_locus_by_class": {
+   "positive": 1
+  },
+  "loci_by_replicon": {
+   "NC_009083.1": {
+    "positive": 7
+   },
+   "NC_009084.1": {
+    "positive": 7
+   },
+   "NC_009085.1": {
+    "negative_cds": 1127,
+    "negative_intergenic": 1115,
+    "positive": 1096
+   }
+  }
+ },
+ "ipro-mp-02-bradyrhizobium-japonicum-usda-110": {
+  "records": 44337,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 76,
+    "verified": 14703
+   },
+   "negative_intergenic": {
+    "ambiguous": 207,
+    "verified": 14572
+   },
+   "positive": {
+    "ambiguous": 121,
+    "unmapped": 1,
+    "verified": 14657
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 14779,
+   "negative_intergenic": 14779,
+   "positive": 14778
+  },
+  "without_locus_by_class": {
+   "positive": 1
+  },
+  "loci_by_replicon": {
+   "NC_004463.1": {
+    "negative_cds": 14873,
+    "negative_intergenic": 15282,
+    "positive": 15155
+   }
+  }
+ },
+ "ipro-mp-03-burkholderia-cenocepacia-j2315": {
+  "records": 28989,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 64,
+    "verified": 9599
+   },
+   "negative_intergenic": {
+    "ambiguous": 290,
+    "verified": 9373
+   },
+   "positive": {
+    "ambiguous": 311,
+    "unmapped": 480,
+    "verified": 8872
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 9663,
+   "negative_intergenic": 9663,
+   "positive": 9183
+  },
+  "without_locus_by_class": {
+   "positive": 480
+  },
+  "loci_by_replicon": {
+   "NC_011000.1": {
+    "negative_cds": 4979,
+    "negative_intergenic": 5359,
+    "positive": 6495
+   },
+   "NC_011001.1": {
+    "negative_cds": 3704,
+    "negative_intergenic": 4405,
+    "positive": 2908
+   },
+   "NC_011002.1": {
+    "negative_cds": 1045,
+    "negative_intergenic": 1198,
+    "positive": 440
+   },
+   "NC_011003.1": {
+    "negative_intergenic": 37,
+    "positive": 104
+   }
+  }
+ },
+ "ipro-mp-04-campylobacter-jejuni-rm1221": {
+  "records": 5985,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 24,
+    "verified": 1971
+   },
+   "negative_intergenic": {
+    "ambiguous": 32,
+    "verified": 1963
+   },
+   "positive": {
+    "ambiguous": 18,
+    "verified": 1977
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 1995,
+   "negative_intergenic": 1995,
+   "positive": 1995
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_003912.7": {
+    "negative_cds": 2041,
+    "negative_intergenic": 2029,
+    "positive": 2023
+   }
+  }
+ },
+ "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": {
+  "records": 5370,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 25,
+    "verified": 1765
+   },
+   "negative_intergenic": {
+    "ambiguous": 15,
+    "verified": 1775
+   },
+   "positive": {
+    "ambiguous": 18,
+    "verified": 1772
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 1790,
+   "negative_intergenic": 1790,
+   "positive": 1790
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_009839.1": {
+    "negative_cds": 1835,
+    "negative_intergenic": 1816,
+    "positive": 1815
+   }
+  }
+ },
+ "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": {
+  "records": 5832,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 22,
+    "verified": 1922
+   },
+   "negative_intergenic": {
+    "ambiguous": 139,
+    "verified": 1805
+   },
+   "positive": {
+    "ambiguous": 22,
+    "verified": 1922
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 1944,
+   "negative_intergenic": 1944,
+   "positive": 1944
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_008770.1": {
+    "positive": 62
+   },
+   "NC_008787.1": {
+    "negative_cds": 1987,
+    "negative_intergenic": 2094,
+    "positive": 1855
+   },
+   "NC_008790.1": {
+    "positive": 58
+   }
+  }
+ },
+ "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": {
+  "records": 5235,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 43,
+    "verified": 1702
+   },
+   "negative_intergenic": {
+    "ambiguous": 3,
+    "verified": 1742
+   },
+   "positive": {
+    "ambiguous": 17,
+    "verified": 1728
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 1745,
+   "negative_intergenic": 1745,
+   "positive": 1745
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_002163.1": {
+    "negative_cds": 1812,
+    "negative_intergenic": 1749,
+    "positive": 1770
+   }
+  }
+ },
+ "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": {
+  "records": 4554,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 18,
+    "verified": 1500
+   },
+   "negative_intergenic": {
+    "ambiguous": 41,
+    "verified": 1477
+   },
+   "positive": {
+    "ambiguous": 3,
+    "verified": 1515
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 1518,
+   "negative_intergenic": 1518,
+   "positive": 1518
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_002935.2": {
+    "negative_cds": 1590,
+    "negative_intergenic": 1611,
+    "positive": 1528
+   }
+  }
+ },
+ "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": {
+  "records": 9093,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 27,
+    "verified": 3004
+   },
+   "negative_intergenic": {
+    "ambiguous": 14,
+    "verified": 3017
+   },
+   "positive": {
+    "ambiguous": 17,
+    "verified": 3014
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 3031,
+   "negative_intergenic": 3031,
+   "positive": 3031
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_006958.1": {
+    "negative_cds": 3155,
+    "negative_intergenic": 3054,
+    "positive": 3062
+   }
+  }
+ },
+ "ipro-mp-10-escherichia-coli-k-12-mg1655": {
+  "records": 18690,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 45,
+    "verified": 6185
+   },
+   "negative_intergenic": {
+    "ambiguous": 85,
+    "verified": 6145
+   },
+   "positive": {
+    "ambiguous": 32,
+    "unmapped": 1,
+    "verified": 6197
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 6230,
+   "negative_intergenic": 6230,
+   "positive": 6229
+  },
+  "without_locus_by_class": {
+   "positive": 1
+  },
+  "loci_by_replicon": {
+   "NC_000913.3": {
+    "negative_cds": 6405,
+    "negative_intergenic": 6543,
+    "positive": 6325
+   }
+  }
+ },
+ "ipro-mp-11-haloferax-volcanii-ds2": {
+  "records": 13182,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 37,
+    "verified": 4357
+   },
+   "negative_intergenic": {
+    "ambiguous": 46,
+    "verified": 4348
+   },
+   "positive": {
+    "ambiguous": 54,
+    "unmapped": 1,
+    "verified": 4339
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 4394,
+   "negative_intergenic": 4394,
+   "positive": 4393
+  },
+  "without_locus_by_class": {
+   "positive": 1
+  },
+  "loci_by_replicon": {
+   "NC_013964.1": {
+    "negative_cds": 1,
+    "negative_intergenic": 14,
+    "positive": 479
+   },
+   "NC_013966.1": {
+    "negative_intergenic": 83,
+    "positive": 784
+   },
+   "NC_013967.1": {
+    "negative_cds": 4430,
+    "negative_intergenic": 4441,
+    "positive": 3138
+   },
+   "NC_013968.1": {
+    "negative_intergenic": 18,
+    "positive": 139
+   }
+  }
+ },
+ "ipro-mp-12-helicobacter-pylori-26695": {
+  "records": 6186,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 64,
+    "not_evaluated": 1,
+    "verified": 1997
+   },
+   "negative_intergenic": {
+    "ambiguous": 60,
+    "not_evaluated": 2,
+    "verified": 2000
+   },
+   "positive": {
+    "ambiguous": 41,
+    "not_evaluated": 5,
+    "verified": 2016
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 2061,
+   "negative_intergenic": 2060,
+   "positive": 2057
+  },
+  "without_locus_by_class": {
+   "negative_cds": 1,
+   "negative_intergenic": 2,
+   "positive": 5
+  },
+  "loci_by_replicon": {
+   "NC_000915.1": {
+    "negative_cds": 2126,
+    "negative_intergenic": 2139,
+    "positive": 2102
+   }
+  }
+ },
+ "ipro-mp-13-nostoc-sp-pcc-7120": {
+  "records": 37680,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 77,
+    "verified": 12483
+   },
+   "negative_intergenic": {
+    "ambiguous": 112,
+    "verified": 12448
+   },
+   "positive": {
+    "ambiguous": 82,
+    "verified": 12478
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 12560,
+   "negative_intergenic": 12560,
+   "positive": 12560
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_003240.1": {
+    "positive": 173
+   },
+   "NC_003241.1": {
+    "positive": 14
+   },
+   "NC_003267.1": {
+    "negative_intergenic": 52,
+    "positive": 84
+   },
+   "NC_003270.1": {
+    "positive": 25
+   },
+   "NC_003272.1": {
+    "negative_cds": 12843,
+    "negative_intergenic": 12821,
+    "positive": 12066
+   },
+   "NC_003273.1": {
+    "positive": 48
+   },
+   "NC_003276.1": {
+    "negative_intergenic": 15,
+    "positive": 553
+   }
+  }
+ },
+ "ipro-mp-14-paenibacillus-riograndensis-sbr5": {
+  "records": 6828,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 14,
+    "verified": 2262
+   },
+   "negative_intergenic": {
+    "ambiguous": 21,
+    "verified": 2255
+   },
+   "positive": {
+    "ambiguous": 15,
+    "verified": 2261
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 2276,
+   "negative_intergenic": 2276,
+   "positive": 2276
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NZ_LN831776.1": {
+    "negative_cds": 2339,
+    "negative_intergenic": 2334,
+    "positive": 2371
+   }
+  }
+ },
+ "ipro-mp-15-pseudomonas-putida-kt2440": {
+  "records": 20643,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 56,
+    "verified": 6825
+   },
+   "negative_intergenic": {
+    "ambiguous": 38,
+    "verified": 6843
+   },
+   "positive": {
+    "ambiguous": 212,
+    "unmapped": 1,
+    "verified": 6668
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 6881,
+   "negative_intergenic": 6881,
+   "positive": 6880
+  },
+  "without_locus_by_class": {
+   "positive": 1
+  },
+  "loci_by_replicon": {
+   "NC_002947.3": {
+    "negative_cds": 7034,
+    "negative_intergenic": 7069,
+    "positive": 7791
+   }
+  }
+ },
+ "ipro-mp-16-shigella-flexneri-5a-m90t": {
+  "records": 29280,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 122,
+    "verified": 9638
+   },
+   "negative_intergenic": {
+    "ambiguous": 417,
+    "verified": 9343
+   },
+   "positive": {
+    "ambiguous": 373,
+    "unmapped": 1,
+    "verified": 9386
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 9760,
+   "negative_intergenic": 9760,
+   "positive": 9759
+  },
+  "without_locus_by_class": {
+   "positive": 1
+  },
+  "loci_by_replicon": {
+   "NZ_CP037923.1": {
+    "negative_cds": 10139,
+    "negative_intergenic": 14237,
+    "positive": 11902
+   },
+   "NZ_CP037924.1": {
+    "negative_intergenic": 764,
+    "positive": 1035
+   }
+  }
+ },
+ "ipro-mp-17-sinorhizobium-meliloti-1021": {
+  "records": 43446,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 151,
+    "verified": 14331
+   },
+   "negative_intergenic": {
+    "ambiguous": 627,
+    "verified": 13855
+   },
+   "positive": {
+    "ambiguous": 18,
+    "unmapped": 1,
+    "verified": 14463
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 14482,
+   "negative_intergenic": 14482,
+   "positive": 14481
+  },
+  "without_locus_by_class": {
+   "positive": 1
+  },
+  "loci_by_replicon": {
+   "NC_003037.1": {
+    "negative_cds": 61,
+    "negative_intergenic": 486,
+    "positive": 2894
+   },
+   "NC_003047.1": {
+    "negative_cds": 14662,
+    "negative_intergenic": 16233,
+    "positive": 8473
+   },
+   "NC_003078.1": {
+    "negative_intergenic": 204,
+    "positive": 3139
+   }
+  }
+ },
+ "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": {
+  "records": 5907,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 8,
+    "verified": 1961
+   },
+   "negative_intergenic": {
+    "ambiguous": 8,
+    "verified": 1961
+   },
+   "positive": {
+    "verified": 1969
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 1969,
+   "negative_intergenic": 1969,
+   "positive": 1969
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_003923.1": {
+    "negative_cds": 2005,
+    "negative_intergenic": 1987,
+    "positive": 1969
+   }
+  }
+ },
+ "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": {
+  "records": 4941,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 22,
+    "verified": 1625
+   },
+   "negative_intergenic": {
+    "ambiguous": 25,
+    "verified": 1622
+   },
+   "positive": {
+    "unmapped": 1,
+    "verified": 1646
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 1647,
+   "negative_intergenic": 1647,
+   "positive": 1646
+  },
+  "without_locus_by_class": {
+   "positive": 1
+  },
+  "loci_by_replicon": {
+   "NC_004461.1": {
+    "negative_cds": 1716,
+    "negative_intergenic": 1756,
+    "positive": 1570
+   },
+   "NC_005003.1": {
+    "positive": 8
+   },
+   "NC_005004.1": {
+    "positive": 24
+   },
+   "NC_005005.1": {
+    "positive": 13
+   },
+   "NC_005006.1": {
+    "positive": 6
+   },
+   "NC_005007.1": {
+    "positive": 9
+   },
+   "NC_005008.1": {
+    "positive": 16
+   }
+  }
+ },
+ "ipro-mp-20-synechococcus-elongatus-pcc-7942": {
+  "records": 4230,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 13,
+    "verified": 1397
+   },
+   "negative_intergenic": {
+    "ambiguous": 2,
+    "verified": 1408
+   },
+   "positive": {
+    "ambiguous": 1,
+    "unmapped": 1,
+    "verified": 1408
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 1410,
+   "negative_intergenic": 1410,
+   "positive": 1409
+  },
+  "without_locus_by_class": {
+   "positive": 1
+  },
+  "loci_by_replicon": {
+   "NC_007604.1": {
+    "negative_cds": 1423,
+    "negative_intergenic": 1412,
+    "positive": 1410
+   }
+  }
+ },
+ "ipro-mp-21-thermococcus-kodakarensis-kod1": {
+  "records": 7239,
+  "status": {
+   "negative_cds": {
+    "verified": 2413
+   },
+   "negative_intergenic": {
+    "ambiguous": 5,
+    "verified": 2408
+   },
+   "positive": {
+    "ambiguous": 6,
+    "verified": 2407
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 2413,
+   "negative_intergenic": 2413,
+   "positive": 2413
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_006624.1": {
+    "negative_cds": 2413,
+    "negative_intergenic": 2418,
+    "positive": 2419
+   }
+  }
+ },
+ "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": {
+  "records": 8889,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 27,
+    "verified": 2936
+   },
+   "negative_intergenic": {
+    "ambiguous": 46,
+    "verified": 2917
+   },
+   "positive": {
+    "ambiguous": 12,
+    "verified": 2951
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 2963,
+   "negative_intergenic": 2963,
+   "positive": 2963
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_010688.1": {
+    "negative_cds": 2990,
+    "negative_intergenic": 3198,
+    "positive": 2996
+   }
+  }
+ },
+ "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": {
+  "records": 1989,
+  "status": {
+   "negative_cds": {
+    "ambiguous": 3,
+    "verified": 660
+   },
+   "negative_intergenic": {
+    "ambiguous": 1,
+    "verified": 662
+   },
+   "positive": {
+    "verified": 663
+   }
+  },
+  "with_locus_by_class": {
+   "negative_cds": 663,
+   "negative_intergenic": 663,
+   "positive": 663
+  },
+  "without_locus_by_class": {},
+  "loci_by_replicon": {
+   "NC_000964.3": {
+    "negative_cds": 680,
+    "negative_intergenic": 664,
+    "positive": 663
+   }
+  }
+ }
+}

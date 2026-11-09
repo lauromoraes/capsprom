@@ -993,6 +993,9 @@ Current state:
 - Done (R-102 to R-106): mapping v4, E7/E9 audit v2, build v3, and its independent audit (0 crossing pairs in all 13; F-152 to F-157).
 - Done (R-108): eligibility manifest v4 approved; the 13 prokaryotic datasets are eligible in grouped build v3.
 - Next: the gates of evaluation protocol v5 and a training contract, each authorized separately; the R-100 partition source.
+- iPro-MP extension (23 species, R-118, R-120): acquisition v15 and mapping v6 done (R-124, R-131, R-132; F-172 to F-175);
+  the 489 unmapped positives are excluded in the build with a reason (R-134, F-177). Next: stage C3, the E7/E9 audit,
+  then the grouped build, its audit, the dependency audit, and E12, each authorized separately.
 
 ## Phase 5: Interpretability and Thesis Artifacts
 

@@ -1,0 +1,1111 @@
+{
+  "acquisition": "reference-acquisition-v15",
+  "config_sha256": "baea9fe165c7ac461e81defad7fae62042797a64efac879326a5700ed3c47204",
+  "files": {
+    "ipro-mp-01-acinetobacter-baumannii-atcc-17978/GCF_000015425.1_ASM1542v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:40:38+00:00",
+      "expected": {
+        "md5": "748a2090141083d0445aab407af1b753"
+      },
+      "git_blob_sha1": "c6d2bf926dbe0ec573b5ea5ffd8b132614b12f46",
+      "md5": "748a2090141083d0445aab407af1b753",
+      "path": "GCF_000015425.1_ASM1542v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1437",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Fri, 31 May 2024 22:10:31 GMT"
+      },
+      "sha256": "094f03242d90eb0f7882d9b5bb59c9132ffda40fa0c510395181f97e3e10444c",
+      "size_bytes": 1437,
+      "source_id": "ipro-mp-01-acinetobacter-baumannii-atcc-17978",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/425/GCF_000015425.1_ASM1542v1/GCF_000015425.1_ASM1542v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-01-acinetobacter-baumannii-atcc-17978/GCF_000015425.1_ASM1542v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:40:34+00:00",
+      "expected": {
+        "md5": "1e4ff3b78d6d9d11d9032697d2cd3517"
+      },
+      "git_blob_sha1": "443df9938d09ed81f11fc3b1ea59156d957fc8ed",
+      "md5": "1e4ff3b78d6d9d11d9032697d2cd3517",
+      "path": "GCF_000015425.1_ASM1542v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "1186598",
+        "content-type": "application/x-gzip",
+        "last-modified": "Wed, 06 Aug 2014 17:55:36 GMT"
+      },
+      "sha256": "ac7ff42fa7bd113b70de8ec91920168af66e21fcb8d9297995b74a5f54e352b2",
+      "size_bytes": 1186598,
+      "source_id": "ipro-mp-01-acinetobacter-baumannii-atcc-17978",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/425/GCF_000015425.1_ASM1542v1/GCF_000015425.1_ASM1542v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-01-acinetobacter-baumannii-atcc-17978/GCF_000015425.1_ASM1542v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:40:37+00:00",
+      "expected": {
+        "md5": "1f162198ab486a26ecb7e382cf7ddcab"
+      },
+      "git_blob_sha1": "826f1d4f9a902e39099f1d392b5d1f6c2b2cd230",
+      "md5": "1f162198ab486a26ecb7e382cf7ddcab",
+      "path": "GCF_000015425.1_ASM1542v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "215907",
+        "content-type": "application/x-gzip",
+        "last-modified": "Wed, 10 Jun 2015 18:14:20 GMT"
+      },
+      "sha256": "e98c2b58722b251564cbafd2a93e0c4a0ddc6911e34a486c5203fba1680305b6",
+      "size_bytes": 215907,
+      "source_id": "ipro-mp-01-acinetobacter-baumannii-atcc-17978",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/425/GCF_000015425.1_ASM1542v1/GCF_000015425.1_ASM1542v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-02-bradyrhizobium-japonicum-usda-110/GCF_000011365.1_ASM1136v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:40:42+00:00",
+      "expected": {
+        "md5": "b9eeea5009c2fe800860b3e5b3cf990d"
+      },
+      "git_blob_sha1": "b4a285d9a16b9d907846a502cf52241771ba319e",
+      "md5": "b9eeea5009c2fe800860b3e5b3cf990d",
+      "path": "GCF_000011365.1_ASM1136v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1217",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Tue, 01 Apr 2025 02:10:40 GMT"
+      },
+      "sha256": "874d610cc75f55ce83942d1c39362122bc78d6330cdc8b6f0a0f85d6334a2968",
+      "size_bytes": 1217,
+      "source_id": "ipro-mp-02-bradyrhizobium-japonicum-usda-110",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-02-bradyrhizobium-japonicum-usda-110/GCF_000011365.1_ASM1136v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:40:40+00:00",
+      "expected": {
+        "md5": "7f7214c1aef7b672a5137da95284526c"
+      },
+      "git_blob_sha1": "f96b61ec18bccdc5cfc32d90b2e6336d118414f9",
+      "md5": "7f7214c1aef7b672a5137da95284526c",
+      "path": "GCF_000011365.1_ASM1136v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "2632167",
+        "content-type": "application/x-gzip",
+        "last-modified": "Fri, 18 Dec 2020 23:33:02 GMT"
+      },
+      "sha256": "b93409f681abf0d23988ae7fd73fc1676bd998e065ea6f403731aaa3f2832276",
+      "size_bytes": 2632167,
+      "source_id": "ipro-mp-02-bradyrhizobium-japonicum-usda-110",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-02-bradyrhizobium-japonicum-usda-110/GCF_000011365.1_ASM1136v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:40:41+00:00",
+      "expected": {
+        "md5": "0ebccc6cb0d456c132e591646d3b80d2"
+      },
+      "git_blob_sha1": "562d36db7a2ce95dd6dbd023ee7db4d4632c4254",
+      "md5": "0ebccc6cb0d456c132e591646d3b80d2",
+      "path": "GCF_000011365.1_ASM1136v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "682251",
+        "content-type": "application/x-gzip",
+        "last-modified": "Tue, 10 Jun 2025 21:13:50 GMT"
+      },
+      "sha256": "4da5aeb88705000cc6854398d7fb00e143ba647b9907b704ca28669d4bbbd257",
+      "size_bytes": 682251,
+      "source_id": "ipro-mp-02-bradyrhizobium-japonicum-usda-110",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-03-burkholderia-cenocepacia-j2315/GCF_000009485.1_ASM948v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:40:46+00:00",
+      "expected": {
+        "md5": "01e646de600534ab6f96db4a973d6bfa"
+      },
+      "git_blob_sha1": "9db33007c7a7c16ef69792da7ea9a9e2fa467150",
+      "md5": "01e646de600534ab6f96db4a973d6bfa",
+      "path": "GCF_000009485.1_ASM948v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1421",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Tue, 01 Apr 2025 02:10:33 GMT"
+      },
+      "sha256": "357ec039490d3ffe7cceb64b02d189df9247b14f8d43bcb9980684724ed3c28f",
+      "size_bytes": 1421,
+      "source_id": "ipro-mp-03-burkholderia-cenocepacia-j2315",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/485/GCF_000009485.1_ASM948v1/GCF_000009485.1_ASM948v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-03-burkholderia-cenocepacia-j2315/GCF_000009485.1_ASM948v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:40:44+00:00",
+      "expected": {
+        "md5": "04df6b48ee3193c8f42a08ab4fbf4924"
+      },
+      "git_blob_sha1": "c1728d3da4dd52a3af3ad985c78df9e5cdd61f2d",
+      "md5": "04df6b48ee3193c8f42a08ab4fbf4924",
+      "path": "GCF_000009485.1_ASM948v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "2272571",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sun, 09 Feb 2020 06:21:16 GMT"
+      },
+      "sha256": "c20be276e2c3d39f867ceb3146b10f4808743fe103f49afc6a975c43f897d523",
+      "size_bytes": 2272571,
+      "source_id": "ipro-mp-03-burkholderia-cenocepacia-j2315",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/485/GCF_000009485.1_ASM948v1/GCF_000009485.1_ASM948v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-03-burkholderia-cenocepacia-j2315/GCF_000009485.1_ASM948v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:40:45+00:00",
+      "expected": {
+        "md5": "1716bc4d527365a0dd47f6209fef79c4"
+      },
+      "git_blob_sha1": "75ed4cf4adea4fca54ceaeafedbe4ddefc4097ba",
+      "md5": "1716bc4d527365a0dd47f6209fef79c4",
+      "path": "GCF_000009485.1_ASM948v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "615889",
+        "content-type": "application/x-gzip",
+        "last-modified": "Thu, 12 Jun 2025 21:23:21 GMT"
+      },
+      "sha256": "8641ca83227977d28e456ebcb474278d3dd4b19f742732598b456d4b269e44cf",
+      "size_bytes": 615889,
+      "source_id": "ipro-mp-03-burkholderia-cenocepacia-j2315",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/485/GCF_000009485.1_ASM948v1/GCF_000009485.1_ASM948v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-04-campylobacter-jejuni-rm1221/GCF_000011865.1_ASM1186v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:40:49+00:00",
+      "expected": {
+        "md5": "57cc652c721a0cfdc9e03ab9d988efec"
+      },
+      "git_blob_sha1": "e2a8f1321048ca972e682bed9f2cb045d651ccbb",
+      "md5": "57cc652c721a0cfdc9e03ab9d988efec",
+      "path": "GCF_000011865.1_ASM1186v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1146",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Tue, 01 Apr 2025 02:11:08 GMT"
+      },
+      "sha256": "6442371ab8c8ccf17349378f9be2124a39a6182e0658f4c027fa84eeb483ef68",
+      "size_bytes": 1146,
+      "source_id": "ipro-mp-04-campylobacter-jejuni-rm1221",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/865/GCF_000011865.1_ASM1186v1/GCF_000011865.1_ASM1186v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-04-campylobacter-jejuni-rm1221/GCF_000011865.1_ASM1186v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:40:47+00:00",
+      "expected": {
+        "md5": "94e6becd462a3e5ea397dc1b77f4b67a"
+      },
+      "git_blob_sha1": "6465108d71c6e874aa2b3d4f2a77f852562e826c",
+      "md5": "94e6becd462a3e5ea397dc1b77f4b67a",
+      "path": "GCF_000011865.1_ASM1186v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "504168",
+        "content-type": "application/x-gzip",
+        "last-modified": "Thu, 03 Sep 2020 13:07:13 GMT"
+      },
+      "sha256": "af5a19817a3cec9362faabfd94a73fce514ad2fd43b9bed9a9c29765d885f29c",
+      "size_bytes": 504168,
+      "source_id": "ipro-mp-04-campylobacter-jejuni-rm1221",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/865/GCF_000011865.1_ASM1186v1/GCF_000011865.1_ASM1186v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-04-campylobacter-jejuni-rm1221/GCF_000011865.1_ASM1186v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:40:48+00:00",
+      "expected": {
+        "md5": "5e9233f8c6fd0ccff9c639f59646ed23"
+      },
+      "git_blob_sha1": "23eb991ee49aab66d215639620485f37da046beb",
+      "md5": "5e9233f8c6fd0ccff9c639f59646ed23",
+      "path": "GCF_000011865.1_ASM1186v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "168122",
+        "content-type": "application/x-gzip",
+        "last-modified": "Tue, 10 Jun 2025 21:12:54 GMT"
+      },
+      "sha256": "667bcee52fed5be277f8313a1fd82f3b18fbff9b4ac8a84de8664c3236093468",
+      "size_bytes": 168122,
+      "source_id": "ipro-mp-04-campylobacter-jejuni-rm1221",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/865/GCF_000011865.1_ASM1186v1/GCF_000011865.1_ASM1186v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-05-campylobacter-jejuni-81116/GCF_000017905.1_ASM1790v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:40:52+00:00",
+      "expected": {
+        "md5": "e34f45a57b80c69dc50083bd18cc35fa"
+      },
+      "git_blob_sha1": "61ab6ab21983abaf9631595f73a4dfd7fa6c300e",
+      "md5": "e34f45a57b80c69dc50083bd18cc35fa",
+      "path": "GCF_000017905.1_ASM1790v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1200",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Mon, 29 Aug 2022 20:09:39 GMT"
+      },
+      "sha256": "903835268cf927b480d6fe12b1ce2990e00e9c285286eeed0ec07af0e3685a3a",
+      "size_bytes": 1200,
+      "source_id": "ipro-mp-05-campylobacter-jejuni-81116",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/017/905/GCF_000017905.1_ASM1790v1/GCF_000017905.1_ASM1790v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-05-campylobacter-jejuni-81116/GCF_000017905.1_ASM1790v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:40:50+00:00",
+      "expected": {
+        "md5": "f5a334ecaff0b994be864e3e2d775dda"
+      },
+      "git_blob_sha1": "8811dbec3f2c63412108b0feb6c0a7127bca8b77",
+      "md5": "f5a334ecaff0b994be864e3e2d775dda",
+      "path": "GCF_000017905.1_ASM1790v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "462735",
+        "content-type": "application/x-gzip",
+        "last-modified": "Thu, 03 Sep 2020 13:20:09 GMT"
+      },
+      "sha256": "f8d4871c0ee5683032e5e4930281eecea7e8830f71d1e7d8227beb01fc557ba2",
+      "size_bytes": 462735,
+      "source_id": "ipro-mp-05-campylobacter-jejuni-81116",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/017/905/GCF_000017905.1_ASM1790v1/GCF_000017905.1_ASM1790v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-05-campylobacter-jejuni-81116/GCF_000017905.1_ASM1790v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:40:51+00:00",
+      "expected": {
+        "md5": "df8a17cd6824826554ca8d59cb312120"
+      },
+      "git_blob_sha1": "1aeb64178d1a70744465ed50e65b1e1fe70d8689",
+      "md5": "df8a17cd6824826554ca8d59cb312120",
+      "path": "GCF_000017905.1_ASM1790v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "154483",
+        "content-type": "application/x-gzip",
+        "last-modified": "Thu, 05 Jun 2025 21:12:42 GMT"
+      },
+      "sha256": "be1bb4268883128ee96a9ebef5b367bdb455ade09ad4f037388f4d7b11ef7d9f",
+      "size_bytes": 154483,
+      "source_id": "ipro-mp-05-campylobacter-jejuni-81116",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/017/905/GCF_000017905.1_ASM1790v1/GCF_000017905.1_ASM1790v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-06-campylobacter-jejuni-81-176/GCF_000015525.1_ASM1552v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:40:55+00:00",
+      "expected": {
+        "md5": "f394d5d41a0c8aa82785ced6809b3f21"
+      },
+      "git_blob_sha1": "9744fc6629a76934e3f546195d635f14039b0d63",
+      "md5": "f394d5d41a0c8aa82785ced6809b3f21",
+      "path": "GCF_000015525.1_ASM1552v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1340",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Mon, 29 Aug 2022 20:03:04 GMT"
+      },
+      "sha256": "5269f74495dcbf64833f2c6bf0f524666706989080c07c3062f521440ff71a3d",
+      "size_bytes": 1340,
+      "source_id": "ipro-mp-06-campylobacter-jejuni-81-176",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/525/GCF_000015525.1_ASM1552v1/GCF_000015525.1_ASM1552v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-06-campylobacter-jejuni-81-176/GCF_000015525.1_ASM1552v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:40:53+00:00",
+      "expected": {
+        "md5": "3f1aaa3e594ea050840e468b226c1601"
+      },
+      "git_blob_sha1": "07aef2c344178ae8dd5f7adf42f5a02180b3b233",
+      "md5": "3f1aaa3e594ea050840e468b226c1601",
+      "path": "GCF_000015525.1_ASM1552v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "482772",
+        "content-type": "application/x-gzip",
+        "last-modified": "Wed, 04 Mar 2020 19:49:53 GMT"
+      },
+      "sha256": "92bbc9065617b29e86dcea10a79cdb65fee8610d2c9777d96b332e26aef3d003",
+      "size_bytes": 482772,
+      "source_id": "ipro-mp-06-campylobacter-jejuni-81-176",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/525/GCF_000015525.1_ASM1552v1/GCF_000015525.1_ASM1552v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-06-campylobacter-jejuni-81-176/GCF_000015525.1_ASM1552v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:40:54+00:00",
+      "expected": {
+        "md5": "6858429ae24b1ed4855b84894d24e2d5"
+      },
+      "git_blob_sha1": "258bd65bddbd0f6c8cc14301b08fb68a0c86df1c",
+      "md5": "6858429ae24b1ed4855b84894d24e2d5",
+      "path": "GCF_000015525.1_ASM1552v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "160925",
+        "content-type": "application/x-gzip",
+        "last-modified": "Wed, 09 Jul 2025 21:11:29 GMT"
+      },
+      "sha256": "e44e8e7699195f4757db2250daf0ac446087d20bb619a7215547c5d474c3a462",
+      "size_bytes": 160925,
+      "source_id": "ipro-mp-06-campylobacter-jejuni-81-176",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/015/525/GCF_000015525.1_ASM1552v1/GCF_000015525.1_ASM1552v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129/GCF_000195815.1_ASM19581v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:40:59+00:00",
+      "expected": {
+        "md5": "74041d23a701b4065ab0b0d963ad02f7"
+      },
+      "git_blob_sha1": "80fb50bb85d9d027fd002d0f90300e41e6e5b140",
+      "md5": "74041d23a701b4065ab0b0d963ad02f7",
+      "path": "GCF_000195815.1_ASM19581v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1188",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Mon, 29 Aug 2022 21:04:13 GMT"
+      },
+      "sha256": "df7afb0dc31935ec80200c51d0d4a9a519849091853d31af4eaba707275e3e35",
+      "size_bytes": 1188,
+      "source_id": "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/815/GCF_000195815.1_ASM19581v1/GCF_000195815.1_ASM19581v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129/GCF_000195815.1_ASM19581v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:40:57+00:00",
+      "expected": {
+        "md5": "e10528a67c5e3f533898271e63282812"
+      },
+      "git_blob_sha1": "d79915dc210a9dda5da202547e65f14dfcbecbc4",
+      "md5": "e10528a67c5e3f533898271e63282812",
+      "path": "GCF_000195815.1_ASM19581v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "744619",
+        "content-type": "application/x-gzip",
+        "last-modified": "Tue, 22 Dec 2020 02:05:14 GMT"
+      },
+      "sha256": "6d365d6cb76ae2aa68856b233cd36e09eb7992e003d0aa55b11a612323c0b002",
+      "size_bytes": 744619,
+      "source_id": "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/815/GCF_000195815.1_ASM19581v1/GCF_000195815.1_ASM19581v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129/GCF_000195815.1_ASM19581v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:40:58+00:00",
+      "expected": {
+        "md5": "7c8aef8af2c4ca6f498caa669696338f"
+      },
+      "git_blob_sha1": "0f712aefa6343f8d8604788a54ce389a5149d9ab",
+      "md5": "7c8aef8af2c4ca6f498caa669696338f",
+      "path": "GCF_000195815.1_ASM19581v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "205739",
+        "content-type": "application/x-gzip",
+        "last-modified": "Mon, 16 Feb 2026 22:15:01 GMT"
+      },
+      "sha256": "a9423401010bb7798a1cbe3be67a43b30e1c6ed30beff5e2a0bd4d47822670b8",
+      "size_bytes": 205739,
+      "source_id": "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/815/GCF_000195815.1_ASM19581v1/GCF_000195815.1_ASM19581v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-11-haloferax-volcanii-ds2/GCF_000025685.1_ASM2568v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:02+00:00",
+      "expected": {
+        "md5": "66899173b988b0eb6d00aebde4d6cd7c"
+      },
+      "git_blob_sha1": "cd9857a1b2da51f249f1ebf7390d5fc17f7f7802",
+      "md5": "66899173b988b0eb6d00aebde4d6cd7c",
+      "path": "GCF_000025685.1_ASM2568v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1590",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Sat, 06 Dec 2025 06:14:58 GMT"
+      },
+      "sha256": "ad969fc5ce36b0f9785f92fa5ca7384901c99721f9eb07c8958d999173b9dfd4",
+      "size_bytes": 1590,
+      "source_id": "ipro-mp-11-haloferax-volcanii-ds2",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/025/685/GCF_000025685.1_ASM2568v1/GCF_000025685.1_ASM2568v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-11-haloferax-volcanii-ds2/GCF_000025685.1_ASM2568v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:00+00:00",
+      "expected": {
+        "md5": "4197e319edfb2f801c2f1375b19392b8"
+      },
+      "git_blob_sha1": "27c205384d897843ae8f2134aea39798040f4e74",
+      "md5": "4197e319edfb2f801c2f1375b19392b8",
+      "path": "GCF_000025685.1_ASM2568v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "1140929",
+        "content-type": "application/x-gzip",
+        "last-modified": "Fri, 27 Dec 2019 02:36:25 GMT"
+      },
+      "sha256": "7bb37b065dfeeea1802b24a08cdae400f08203d821a89896282dcb3adcb9ef91",
+      "size_bytes": 1140929,
+      "source_id": "ipro-mp-11-haloferax-volcanii-ds2",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/025/685/GCF_000025685.1_ASM2568v1/GCF_000025685.1_ASM2568v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-11-haloferax-volcanii-ds2/GCF_000025685.1_ASM2568v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:01+00:00",
+      "expected": {
+        "md5": "476dedf9933844600d8f090a8b413e02"
+      },
+      "git_blob_sha1": "eef73835709f1fb22fea3ad27382a2c849a156c6",
+      "md5": "476dedf9933844600d8f090a8b413e02",
+      "path": "GCF_000025685.1_ASM2568v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "341662",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sat, 06 Dec 2025 06:14:59 GMT"
+      },
+      "sha256": "c9f8b0fa5910361e0fe0bb045dd4a3e92358600800d14f5908546fb171ce5474",
+      "size_bytes": 341662,
+      "source_id": "ipro-mp-11-haloferax-volcanii-ds2",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/025/685/GCF_000025685.1_ASM2568v1/GCF_000025685.1_ASM2568v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-14-paenibacillus-riograndensis-sbr5/GCF_000981585.1_SBR5_T__assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:06+00:00",
+      "expected": {
+        "md5": "bce73a96f22cd636f69ae8de6c39920e"
+      },
+      "git_blob_sha1": "6ef59c75b8e8b355f0b01ae59579db5faae1ddb1",
+      "md5": "bce73a96f22cd636f69ae8de6c39920e",
+      "path": "GCF_000981585.1_SBR5_T__assembly_report.txt",
+      "response_headers": {
+        "content-length": "1320",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Thu, 10 Apr 2025 08:58:56 GMT"
+      },
+      "sha256": "fc544a784a01cbcc4a604dc2f75ab592bf560d6b07bb65abc95fb88d5fceabe1",
+      "size_bytes": 1320,
+      "source_id": "ipro-mp-14-paenibacillus-riograndensis-sbr5",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/981/585/GCF_000981585.1_SBR5_T_/GCF_000981585.1_SBR5_T__assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-14-paenibacillus-riograndensis-sbr5/GCF_000981585.1_SBR5_T__genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:04+00:00",
+      "expected": {
+        "md5": "bd7dd4e306fb6ebe1267d6dd9aacfdd5"
+      },
+      "git_blob_sha1": "d0d47913b7fc0cf3caac72b958568fb9317a3d2a",
+      "md5": "bd7dd4e306fb6ebe1267d6dd9aacfdd5",
+      "path": "GCF_000981585.1_SBR5_T__genomic.fna.gz",
+      "response_headers": {
+        "content-length": "2353210",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sat, 19 Dec 2020 00:06:55 GMT"
+      },
+      "sha256": "b7fb1fc670cbe40a16ba174a94d61382fef88d0ddfc5641758fe831ec318dbdf",
+      "size_bytes": 2353210,
+      "source_id": "ipro-mp-14-paenibacillus-riograndensis-sbr5",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/981/585/GCF_000981585.1_SBR5_T_/GCF_000981585.1_SBR5_T__genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-14-paenibacillus-riograndensis-sbr5/GCF_000981585.1_SBR5_T__genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:05+00:00",
+      "expected": {
+        "md5": "e4881c8cd97cbf28a7d04c44950d27e6"
+      },
+      "git_blob_sha1": "bb284097c64457184998fd833c79298fcc34879d",
+      "md5": "e4881c8cd97cbf28a7d04c44950d27e6",
+      "path": "GCF_000981585.1_SBR5_T__genomic.gff.gz",
+      "response_headers": {
+        "content-length": "554557",
+        "content-type": "application/x-gzip",
+        "last-modified": "Tue, 12 May 2026 00:26:43 GMT"
+      },
+      "sha256": "62dc6798f088834918c78d15ac98c7a3b1ae4a1091baaa1f6f292b141a9f89a4",
+      "size_bytes": 554557,
+      "source_id": "ipro-mp-14-paenibacillus-riograndensis-sbr5",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/981/585/GCF_000981585.1_SBR5_T_/GCF_000981585.1_SBR5_T__genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:12+00:00",
+      "expected": {
+        "md5": "83fc8497d9ed0bef32dfcbda02ea742c"
+      },
+      "git_blob_sha1": "bd9e6522bdf308d20e8b97a568be7167123204db",
+      "md5": "83fc8497d9ed0bef32dfcbda02ea742c",
+      "path": "GCF_000007565.1_ASM756v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1143",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Sun, 31 Mar 2024 07:27:32 GMT"
+      },
+      "sha256": "9a4fff7cd4581519b95740533fc9fbe54d0346c1533653513a94201df7ea7ceb",
+      "size_bytes": 1143,
+      "source_id": "ipro-mp-15-pseudomonas-putida-kt2440",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/565/GCF_000007565.1_ASM756v1/GCF_000007565.1_ASM756v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:08+00:00",
+      "expected": {
+        "md5": "3a8213a96f976717ff076507d9195778"
+      },
+      "git_blob_sha1": "df93b35a20a49e260a809760a7567ce4b96e5ac1",
+      "md5": "3a8213a96f976717ff076507d9195778",
+      "path": "GCF_000007565.1_ASM756v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "1802353",
+        "content-type": "application/x-gzip",
+        "last-modified": "Wed, 06 Aug 2014 17:13:29 GMT"
+      },
+      "sha256": "668dc1e806f6a6b6e00f3423219b4fdeaa5d826c9125051d80d2298f7b87c3e6",
+      "size_bytes": 1802353,
+      "source_id": "ipro-mp-15-pseudomonas-putida-kt2440",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/565/GCF_000007565.1_ASM756v1/GCF_000007565.1_ASM756v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:11+00:00",
+      "expected": {
+        "md5": "af99d8b1f708ad89974547b7efa39e43"
+      },
+      "git_blob_sha1": "efacd2749033877ff68537c05b4121c671d928d3",
+      "md5": "af99d8b1f708ad89974547b7efa39e43",
+      "path": "GCF_000007565.1_ASM756v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "420963",
+        "content-type": "application/x-gzip",
+        "last-modified": "Fri, 13 Nov 2015 12:55:58 GMT"
+      },
+      "sha256": "4e06a46c9866e1fa6bcc7472c40628d57b221a2c351a3820f8bb2f3b95a4aed3",
+      "size_bytes": 420963,
+      "source_id": "ipro-mp-15-pseudomonas-putida-kt2440",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/565/GCF_000007565.1_ASM756v1/GCF_000007565.1_ASM756v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-16-shigella-flexneri-5a-m90t/GCF_004799585.1_ASM479958v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:16+00:00",
+      "expected": {
+        "md5": "4ef31d86e752ae2c4416aa5cf1f61c6c"
+      },
+      "git_blob_sha1": "e807c1ae64f2a46875ef39855c042f5df4934d33",
+      "md5": "4ef31d86e752ae2c4416aa5cf1f61c6c",
+      "path": "GCF_004799585.1_ASM479958v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1406",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Fri, 27 Mar 2026 10:47:36 GMT"
+      },
+      "sha256": "cc7f7bad7d5fbb6b7a4413674eaff499f86c3b1502061bf8c055db89cfdf8260",
+      "size_bytes": 1406,
+      "source_id": "ipro-mp-16-shigella-flexneri-5a-m90t",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/004/799/585/GCF_004799585.1_ASM479958v1/GCF_004799585.1_ASM479958v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-16-shigella-flexneri-5a-m90t/GCF_004799585.1_ASM479958v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:14+00:00",
+      "expected": {
+        "md5": "b81aa27e74acf03beb032cca0bba4391"
+      },
+      "git_blob_sha1": "6deee052de79553671ba72e0be3b5f803070cd36",
+      "md5": "b81aa27e74acf03beb032cca0bba4391",
+      "path": "GCF_004799585.1_ASM479958v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "1424610",
+        "content-type": "application/x-gzip",
+        "last-modified": "Wed, 24 Apr 2019 21:47:15 GMT"
+      },
+      "sha256": "c13b849b410b5501d114185fa65eea92a4a142492bd7c7a91db9d923641ff1af",
+      "size_bytes": 1424610,
+      "source_id": "ipro-mp-16-shigella-flexneri-5a-m90t",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/004/799/585/GCF_004799585.1_ASM479958v1/GCF_004799585.1_ASM479958v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-16-shigella-flexneri-5a-m90t/GCF_004799585.1_ASM479958v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:15+00:00",
+      "expected": {
+        "md5": "90d775360c074637c4012fbd07476fdd"
+      },
+      "git_blob_sha1": "4c9dd9cee61a792c1ed62e66f31fe1759fc7fc7b",
+      "md5": "90d775360c074637c4012fbd07476fdd",
+      "path": "GCF_004799585.1_ASM479958v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "482168",
+        "content-type": "application/x-gzip",
+        "last-modified": "Fri, 23 May 2025 05:21:30 GMT"
+      },
+      "sha256": "3b333f78cfa69b24c43c879757c43e9afdc930824141076db0dcd701ae30c930",
+      "size_bytes": 482168,
+      "source_id": "ipro-mp-16-shigella-flexneri-5a-m90t",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/004/799/585/GCF_004799585.1_ASM479958v1/GCF_004799585.1_ASM479958v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-17-sinorhizobium-meliloti-1021/GCF_000006965.1_ASM696v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:20+00:00",
+      "expected": {
+        "md5": "8e8e755f3f02613efdc43f056d3c45ea"
+      },
+      "git_blob_sha1": "e0428f2f4d07cec1c39d4e2a24089a41cb679812",
+      "md5": "8e8e755f3f02613efdc43f056d3c45ea",
+      "path": "GCF_000006965.1_ASM696v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1235",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Fri, 23 Oct 2026 08:56:04 GMT"
+      },
+      "sha256": "b792eb3f12c2f8971fa908a8bfbd00f5ee51230d136ed2781c6ec7d82bcbe718",
+      "size_bytes": 1235,
+      "source_id": "ipro-mp-17-sinorhizobium-meliloti-1021",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/965/GCF_000006965.1_ASM696v1/GCF_000006965.1_ASM696v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-17-sinorhizobium-meliloti-1021/GCF_000006965.1_ASM696v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:18+00:00",
+      "expected": {
+        "md5": "b8a067b301ef4c8f4f0fd5be2ed42f10"
+      },
+      "git_blob_sha1": "780276bb734d32852ebbae243e9ce7d0274d0e8e",
+      "md5": "b8a067b301ef4c8f4f0fd5be2ed42f10",
+      "path": "GCF_000006965.1_ASM696v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "1956453",
+        "content-type": "application/x-gzip",
+        "last-modified": "Fri, 18 Dec 2020 23:26:08 GMT"
+      },
+      "sha256": "0b2923f6dd0f52f0641981b224c3d820613b80f40bd3084c30129fd5e56b0a71",
+      "size_bytes": 1956453,
+      "source_id": "ipro-mp-17-sinorhizobium-meliloti-1021",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/965/GCF_000006965.1_ASM696v1/GCF_000006965.1_ASM696v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-17-sinorhizobium-meliloti-1021/GCF_000006965.1_ASM696v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:19+00:00",
+      "expected": {
+        "md5": "a646b9f6ee5d58957b92c186ae25c0ec"
+      },
+      "git_blob_sha1": "d5be612bf1497ab40abc5e58662af755600f8c34",
+      "md5": "a646b9f6ee5d58957b92c186ae25c0ec",
+      "path": "GCF_000006965.1_ASM696v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "525949",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sun, 06 Apr 2025 21:12:01 GMT"
+      },
+      "sha256": "c7aa91ff6f1e2439dd4275c93b6cca4a655aad34b63cd5be08141d32f1020dbc",
+      "size_bytes": 525949,
+      "source_id": "ipro-mp-17-sinorhizobium-meliloti-1021",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/965/GCF_000006965.1_ASM696v1/GCF_000006965.1_ASM696v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-18-staphylococcus-aureus-mw2/GCF_000011265.1_ASM1126v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:24+00:00",
+      "expected": {
+        "md5": "c287fcb0c13878b2f6bbb54cac62170a"
+      },
+      "git_blob_sha1": "22122683ead4148f6db1076d2ec9a1ece806e81e",
+      "md5": "c287fcb0c13878b2f6bbb54cac62170a",
+      "path": "GCF_000011265.1_ASM1126v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1149",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Tue, 01 Apr 2025 02:10:36 GMT"
+      },
+      "sha256": "8468a733ba379ff3329a9d3d33684696fd8f1d0396d6273f438fd8c7e4074b80",
+      "size_bytes": 1149,
+      "source_id": "ipro-mp-18-staphylococcus-aureus-mw2",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/265/GCF_000011265.1_ASM1126v1/GCF_000011265.1_ASM1126v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-18-staphylococcus-aureus-mw2/GCF_000011265.1_ASM1126v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:22+00:00",
+      "expected": {
+        "md5": "46b07d1c55ba79155200986fb498b0a8"
+      },
+      "git_blob_sha1": "036ed3c837ddb9c575c2a0bb894c98b9dfcb0da1",
+      "md5": "46b07d1c55ba79155200986fb498b0a8",
+      "path": "GCF_000011265.1_ASM1126v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "819033",
+        "content-type": "application/x-gzip",
+        "last-modified": "Fri, 18 Dec 2020 23:29:28 GMT"
+      },
+      "sha256": "ae3ba9b8613873a0c91f2a9859d0b9abdf13cc3dc06429ab795ce6057d08836c",
+      "size_bytes": 819033,
+      "source_id": "ipro-mp-18-staphylococcus-aureus-mw2",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/265/GCF_000011265.1_ASM1126v1/GCF_000011265.1_ASM1126v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-18-staphylococcus-aureus-mw2/GCF_000011265.1_ASM1126v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:23+00:00",
+      "expected": {
+        "md5": "5dbcb6d1b60e6a2a4e54291da97c9b4d"
+      },
+      "git_blob_sha1": "3ce09b09559c761ecd7f5aa70e7ff755f5c82a30",
+      "md5": "5dbcb6d1b60e6a2a4e54291da97c9b4d",
+      "path": "GCF_000011265.1_ASM1126v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "248477",
+        "content-type": "application/x-gzip",
+        "last-modified": "Thu, 12 Jun 2025 21:22:44 GMT"
+      },
+      "sha256": "b495aa0eaeb8919aad1148c3bae971c7892a19b3c8f4b2cc51214c6c1dfd0ba5",
+      "size_bytes": 248477,
+      "source_id": "ipro-mp-18-staphylococcus-aureus-mw2",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/265/GCF_000011265.1_ASM1126v1/GCF_000011265.1_ASM1126v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-19-staphylococcus-epidermidis-atcc-12228/GCF_000007645.1_ASM764v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:28+00:00",
+      "expected": {
+        "md5": "58a26212a4c8c5575309ccc1c409bd4e"
+      },
+      "git_blob_sha1": "7942bd58ed7359a35f1148d5935379e4e9a4f105",
+      "md5": "58a26212a4c8c5575309ccc1c409bd4e",
+      "path": "GCF_000007645.1_ASM764v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1805",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Tue, 01 Apr 2025 02:55:51 GMT"
+      },
+      "sha256": "118bb14b0f69e0e63a519a073a5b4c10fe49563891417e30dd73dd90b648d8fe",
+      "size_bytes": 1805,
+      "source_id": "ipro-mp-19-staphylococcus-epidermidis-atcc-12228",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/645/GCF_000007645.1_ASM764v1/GCF_000007645.1_ASM764v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-19-staphylococcus-epidermidis-atcc-12228/GCF_000007645.1_ASM764v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:26+00:00",
+      "expected": {
+        "md5": "2396731447b45863e8b6e05aa5a76aad"
+      },
+      "git_blob_sha1": "a61584db459eea4f27ab5c46448f630b451e3aea",
+      "md5": "2396731447b45863e8b6e05aa5a76aad",
+      "path": "GCF_000007645.1_ASM764v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "746903",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sun, 08 Mar 2020 21:55:43 GMT"
+      },
+      "sha256": "c2c6c8f0264d419870899deaa6605c96512e99a971b4782b87e7285faadef96e",
+      "size_bytes": 746903,
+      "source_id": "ipro-mp-19-staphylococcus-epidermidis-atcc-12228",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/645/GCF_000007645.1_ASM764v1/GCF_000007645.1_ASM764v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-19-staphylococcus-epidermidis-atcc-12228/GCF_000007645.1_ASM764v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:27+00:00",
+      "expected": {
+        "md5": "fb3cd302061fa25cb68e3b8adea50628"
+      },
+      "git_blob_sha1": "23f02c7deb296f410a64275c500ee2310e07fefb",
+      "md5": "fb3cd302061fa25cb68e3b8adea50628",
+      "path": "GCF_000007645.1_ASM764v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "229370",
+        "content-type": "application/x-gzip",
+        "last-modified": "Tue, 10 Jun 2025 21:12:24 GMT"
+      },
+      "sha256": "19c9e969ccfe29cd091ff200ef9cd926bbe1e100b0d481c1b35777ac3b0c2562",
+      "size_bytes": 229370,
+      "source_id": "ipro-mp-19-staphylococcus-epidermidis-atcc-12228",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/007/645/GCF_000007645.1_ASM764v1/GCF_000007645.1_ASM764v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-20-synechococcus-elongatus-pcc-7942/GCF_000012525.1_ASM1252v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:31+00:00",
+      "expected": {
+        "md5": "d50ae853e8e37811064e66ed5fd0b0b5"
+      },
+      "git_blob_sha1": "3aa4e7209e2b8886f7b8b09d3d165085e37d5c0c",
+      "md5": "d50ae853e8e37811064e66ed5fd0b0b5",
+      "path": "GCF_000012525.1_ASM1252v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1267",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Tue, 01 Apr 2025 02:25:16 GMT"
+      },
+      "sha256": "ad765aa13107ff426701e9888ca9f5432e783c7e2c1b0d27b609d63333963509",
+      "size_bytes": 1267,
+      "source_id": "ipro-mp-20-synechococcus-elongatus-pcc-7942",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/012/525/GCF_000012525.1_ASM1252v1/GCF_000012525.1_ASM1252v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-20-synechococcus-elongatus-pcc-7942/GCF_000012525.1_ASM1252v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:29+00:00",
+      "expected": {
+        "md5": "b697174881296779a98a2fb2b17e0247"
+      },
+      "git_blob_sha1": "96dcf53929bd20b8813d537bad1edc4068f7d858",
+      "md5": "b697174881296779a98a2fb2b17e0247",
+      "path": "GCF_000012525.1_ASM1252v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "814760",
+        "content-type": "application/x-gzip",
+        "last-modified": "Fri, 18 Dec 2020 21:17:35 GMT"
+      },
+      "sha256": "8d6304e54d3f6576b2d0b10e27a700f4f9442617de3cda47970b0c6fc6ed1615",
+      "size_bytes": 814760,
+      "source_id": "ipro-mp-20-synechococcus-elongatus-pcc-7942",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/012/525/GCF_000012525.1_ASM1252v1/GCF_000012525.1_ASM1252v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-20-synechococcus-elongatus-pcc-7942/GCF_000012525.1_ASM1252v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:30+00:00",
+      "expected": {
+        "md5": "c7072d2dda95b751e24769db2e35686c"
+      },
+      "git_blob_sha1": "4c9955ef975f640315567e57b48be44b74f0496c",
+      "md5": "c7072d2dda95b751e24769db2e35686c",
+      "path": "GCF_000012525.1_ASM1252v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "238918",
+        "content-type": "application/x-gzip",
+        "last-modified": "Tue, 10 Jun 2025 21:13:13 GMT"
+      },
+      "sha256": "eb26d58bcd1f1448d16c5c2566e405edd559d198e79e33831fc945c559382c40",
+      "size_bytes": 238918,
+      "source_id": "ipro-mp-20-synechococcus-elongatus-pcc-7942",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/012/525/GCF_000012525.1_ASM1252v1/GCF_000012525.1_ASM1252v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-21-thermococcus-kodakarensis-kod1/GCF_000009965.1_ASM996v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:34+00:00",
+      "expected": {
+        "md5": "1790f410357cdc133978307849ae00b4"
+      },
+      "git_blob_sha1": "001bb6289d57fe325f357663db4b914cf3c9af43",
+      "md5": "1790f410357cdc133978307849ae00b4",
+      "path": "GCF_000009965.1_ASM996v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1259",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Tue, 01 Apr 2025 02:10:01 GMT"
+      },
+      "sha256": "b6accfbd84cad6a6295baa9397d9b0d61684c7c00a8d5ce7c6f57893e47bec6a",
+      "size_bytes": 1259,
+      "source_id": "ipro-mp-21-thermococcus-kodakarensis-kod1",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/965/GCF_000009965.1_ASM996v1/GCF_000009965.1_ASM996v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-21-thermococcus-kodakarensis-kod1/GCF_000009965.1_ASM996v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:32+00:00",
+      "expected": {
+        "md5": "5f4bf073acf773216602aeb322e0c158"
+      },
+      "git_blob_sha1": "ed19c6ae6973024997a71caab17bf4a5212052d0",
+      "md5": "5f4bf073acf773216602aeb322e0c158",
+      "path": "GCF_000009965.1_ASM996v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "622446",
+        "content-type": "application/x-gzip",
+        "last-modified": "Tue, 22 Dec 2020 02:01:57 GMT"
+      },
+      "sha256": "0786ff66a66b23545e6e183a5662c492cedc3c7adf075ff8dfa54665bf743eb6",
+      "size_bytes": 622446,
+      "source_id": "ipro-mp-21-thermococcus-kodakarensis-kod1",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/965/GCF_000009965.1_ASM996v1/GCF_000009965.1_ASM996v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-21-thermococcus-kodakarensis-kod1/GCF_000009965.1_ASM996v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:33+00:00",
+      "expected": {
+        "md5": "2a64bbec0847eacc09b3477e4e5b7f33"
+      },
+      "git_blob_sha1": "745a8b359bcd1306c529f3b2aaf99be0cdfac8db",
+      "md5": "2a64bbec0847eacc09b3477e4e5b7f33",
+      "path": "GCF_000009965.1_ASM996v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "187931",
+        "content-type": "application/x-gzip",
+        "last-modified": "Thu, 12 Jun 2025 21:22:28 GMT"
+      },
+      "sha256": "9ca014e96473316dcea1747c7a88a40bf81bf7d098104e780d1629ef8bc9ef6e",
+      "size_bytes": 187931,
+      "source_id": "ipro-mp-21-thermococcus-kodakarensis-kod1",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/965/GCF_000009965.1_ASM996v1/GCF_000009965.1_ASM996v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_assembly_report.txt": {
+      "acquired_at": "2026-11-09T17:41:38+00:00",
+      "expected": {
+        "md5": "86502f336f4f36b4ccb9c7be43058faa"
+      },
+      "git_blob_sha1": "2adb5dd2126e1215377d92bdcc05c0eb700eccb5",
+      "md5": "86502f336f4f36b4ccb9c7be43058faa",
+      "path": "GCF_000070605.1_ASM7060v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1154",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Sat, 16 May 2026 05:39:18 GMT"
+      },
+      "sha256": "657cbc9a5025d5755a78674ab602ffd0c8c1201c56015749a69471a59ec28d53",
+      "size_bytes": 1154,
+      "source_id": "ipro-mp-22-xanthomonas-campestris-b100",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/070/605/GCF_000070605.1_ASM7060v1/GCF_000070605.1_ASM7060v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-09T17:41:36+00:00",
+      "expected": {
+        "md5": "ddb941b7e26f0b5361f7ccb6561e02e3"
+      },
+      "git_blob_sha1": "93db34f48598c0cf1c96aeed9ac1e6a7ed3e7db7",
+      "md5": "ddb941b7e26f0b5361f7ccb6561e02e3",
+      "path": "GCF_000070605.1_ASM7060v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "1460855",
+        "content-type": "application/x-gzip",
+        "last-modified": "Tue, 22 Dec 2020 02:05:57 GMT"
+      },
+      "sha256": "2624a4fbe4a14afc7af0c8dfefdf0722b8858d7ca33f287a7a615c32acb13f4d",
+      "size_bytes": 1460855,
+      "source_id": "ipro-mp-22-xanthomonas-campestris-b100",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/070/605/GCF_000070605.1_ASM7060v1/GCF_000070605.1_ASM7060v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-09T17:41:37+00:00",
+      "expected": {
+        "md5": "df285633d1713cda6dfed28d9dc04c6f"
+      },
+      "git_blob_sha1": "a05e137864a842eca13df75ba1d0f163263e8933",
+      "md5": "df285633d1713cda6dfed28d9dc04c6f",
+      "path": "GCF_000070605.1_ASM7060v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "404949",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sat, 16 May 2026 05:39:19 GMT"
+      },
+      "sha256": "bf4a583f772172bdfbeb1b285e4557f1a53697e7b1023e50d4e80a7f4ed69294",
+      "size_bytes": 404949,
+      "source_id": "ipro-mp-22-xanthomonas-campestris-b100",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/070/605/GCF_000070605.1_ASM7060v1/GCF_000070605.1_ASM7060v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    }
+  },
+  "resolved_listings": {},
+  "runs": [
+    {
+      "command": [
+        "python",
+        "scripts/acquire_sources.py",
+        "--config",
+        "configs/reference_acquisition_v15.yaml",
+        "--execute"
+      ],
+      "finished_at": "2026-11-09T17:41:38+00:00",
+      "only_sources": null,
+      "started_at": "2026-11-09T17:40:30+00:00",
+      "status": "completed",
+      "summary": {
+        "declared_files": 51,
+        "downloaded": 51,
+        "planned": 51,
+        "recorded_files": 51,
+        "skipped_verified": 0
+      },
+      "tool": {
+        "code": {
+          "commit": "cdd310fa83bf6a658469d007954cee054d2486b3",
+          "worktree_clean": false
+        },
+        "module_sha256": "a8e71e40ff7889c369afaa583f7e94605216a0494e3f9cdd084a07525d4b27a4",
+        "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "python": "3.13.11",
+        "user_agent": "capsprom-source-acquisition/1"
+      }
+    }
+  ],
+  "schema_version": 1
+}
