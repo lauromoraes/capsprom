@@ -1,0 +1,57 @@
+diagnosis:
+  name: assembly-divergence-diagnosis-v1
+  version: 1.0.0
+  status: execution_enabled
+  research_log: R-114
+  frozen_on: 2026-11-09
+  purpose: >-
+    Test the hypothesis that the CNNProm human and mouse records without an
+    exact locus in hg38 or mm10 (F-158, F-160) follow from assembly changes
+    since hg19 and mm9, the assemblies EPDnew used when CNNProm was built.
+    Every strict-DNA record of the three mammalian collections is searched
+    exactly on both strands of the old assembly. Each record that is unmapped
+    in mapping v5 and exact at a single old locus is lifted to the current
+    assembly by the UCSC chain, base by base with the best chain, and compared
+    with its B3 alignments at that place. As a control of the lift, records
+    with a single exact locus in both assemblies must lift onto their mapping-v5
+    locus. Diagnostic only: no mapping status, record, label, or partition
+    changes. Reads no model output. Arabidopsis is out of scope: TAIR10 is
+    unchanged between the CNNProm era and the searched assembly.
+  mapping_config: configs/reference_coordinate_mapping_v5.yaml
+  b3_config: configs/reference_alignment_b3_v1.yaml
+  pins:
+    mapping_config_sha256: 8273c7677c5968113aa81b86e53d981d90af09d29873974b2e7346ba8d6b6812
+    mapping_manifest_sha256: dbaf0f924f36ebaf8dcbb725183e885f39293e50d2ebbbfca18cdded6b23fa9d
+    b3_config_sha256: 7fb099aa6a742481a7c70eaca251f0d70dcac17c7a57ce482a5c6cfe7d9c335f
+    b3_manifest_sha256: 18d044356c5f887a7cc65577bf22938132e4f7a51b16d57f5bf5a457eb362091
+  k: 32
+  placement_tolerance_nt: 8
+  output_dir: outputs/reports/assembly_divergence_diagnosis_v1
+  categories:
+    old_single_lifted_to_b3_locus: exact at one old locus that lifts fully onto a B3 alignment (the reference changed there)
+    old_single_lifted_without_b3_alignment: lifts fully, but B3 has no alignment within the tolerance at that place
+    old_single_lifted_partially: the old locus spans a chain gap (inserted or removed reference sequence)
+    old_single_lift_failed: no chain covers the old locus
+    old_multiple_loci: exact at two or more old loci
+    old_absent: no exact old locus either (not explained by the assembly change)
+  assemblies:
+    - old_assembly: hg19
+      current_assembly: hg38
+      collections: [cnnprom-human-non-tata]
+      acquisition_root: data/acquired/reference_acquisition_v13/ucsc-hg19
+      old_reference: hg19.2bit
+      old_reference_sha256: 797bdb4391cbe23bd30268d41d0d86676fd7b36b7f8e76797b1882d585766fa3
+      chain: hg19ToHg38.over.chain.gz
+      chain_sha256: 5c0598e500ceb5a78c73086929e8ef993aec309bcafb595139b53d440b125a1d
+      b3_shard: hg38
+    - old_assembly: mm9
+      current_assembly: mm10
+      collections: [cnnprom-mouse-non-tata, cnnprom-mouse-tata]
+      acquisition_root: data/acquired/reference_acquisition_v13/ucsc-mm9
+      old_reference: mm9.2bit
+      old_reference_sha256: 27c4d3d0f35b8c04ddf9a6e9c658dc4b0c5f2a9ac91188105f4aae5dbae34439
+      chain: mm9ToMm10.over.chain.gz
+      chain_sha256: 3368aa2ad89cfdb2c4afa3ef7e8fda9eaa15a385ae92b0516a9f6d60f40aeafc
+      b3_shard: mm10
+execution_gates:
+  diagnosis_enabled: true

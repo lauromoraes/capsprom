@@ -1,0 +1,104 @@
+{
+  "assemblies": {
+    "hg19": {
+      "b3_edit_at_lift": {
+        "cnnprom-human-non-tata|negative_post_first_exon|1": 185,
+        "cnnprom-human-non-tata|negative_post_first_exon|2": 41,
+        "cnnprom-human-non-tata|negative_post_first_exon|3": 1,
+        "cnnprom-human-non-tata|positive|1": 66,
+        "cnnprom-human-non-tata|positive|19": 1,
+        "cnnprom-human-non-tata|positive|2": 8,
+        "cnnprom-human-non-tata|positive|27": 1,
+        "cnnprom-human-non-tata|positive|37": 1
+      },
+      "collections": [
+        "cnnprom-human-non-tata"
+      ],
+      "finished_utc": "2026-11-09T14:40:28+00:00",
+      "lift_control_single_locus_both": {
+        "cnnprom-human-non-tata|negative_post_first_exon|agrees": 15490,
+        "cnnprom-human-non-tata|negative_post_first_exon|differs": 2,
+        "cnnprom-human-non-tata|positive|agrees": 18986,
+        "cnnprom-human-non-tata|positive|differs": 13
+      },
+      "old_loci_sha256": "fb93b99aacfd2a04a53e9e375302adc6b3b8027f6aefdc1ccc906af09ba32c6b",
+      "presence": {
+        "cnnprom-human-non-tata|negative_post_first_exon|both": 17221,
+        "cnnprom-human-non-tata|negative_post_first_exon|current_only": 53,
+        "cnnprom-human-non-tata|negative_post_first_exon|neither": 10186,
+        "cnnprom-human-non-tata|negative_post_first_exon|old_only": 271,
+        "cnnprom-human-non-tata|positive|both": 19702,
+        "cnnprom-human-non-tata|positive|old_only": 108
+      },
+      "records": 47541,
+      "started_utc": "2026-11-09T14:33:28+00:00",
+      "table": "outputs/reports/assembly_divergence_diagnosis_v1/records_hg19.csv.gz",
+      "table_sha256": "ccc2d1f71df6af72f45762744862985ba8bad34e89f514dec06128ce673f25e7",
+      "unmapped_categories": {
+        "cnnprom-human-non-tata|negative_post_first_exon|old_absent": 10186,
+        "cnnprom-human-non-tata|negative_post_first_exon|old_single_lifted_partially": 44,
+        "cnnprom-human-non-tata|negative_post_first_exon|old_single_lifted_to_b3_locus": 227,
+        "cnnprom-human-non-tata|positive|old_multiple_loci": 5,
+        "cnnprom-human-non-tata|positive|old_single_lifted_partially": 26,
+        "cnnprom-human-non-tata|positive|old_single_lifted_to_b3_locus": 77
+      }
+    },
+    "mm9": {
+      "b3_edit_at_lift": {
+        "cnnprom-mouse-non-tata|positive|1": 1
+      },
+      "collections": [
+        "cnnprom-mouse-non-tata",
+        "cnnprom-mouse-tata"
+      ],
+      "finished_utc": "2026-11-09T14:47:32+00:00",
+      "lift_control_single_locus_both": {
+        "cnnprom-mouse-non-tata|negative_post_first_exon|agrees": 18253,
+        "cnnprom-mouse-non-tata|positive|agrees": 16182,
+        "cnnprom-mouse-non-tata|positive|differs": 1,
+        "cnnprom-mouse-tata|negative_post_first_exon|agrees": 2780,
+        "cnnprom-mouse-tata|positive|agrees": 1242
+      },
+      "old_loci_sha256": "f95781a72f3c3f1e22eb8af4acdf25f4fe4049c4dd79fdc254f6ba4b1f90aacc",
+      "presence": {
+        "cnnprom-mouse-non-tata|negative_post_first_exon|both": 18691,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|current_only": 8,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|neither": 6122,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|old_only": 1,
+        "cnnprom-mouse-non-tata|positive|both": 16276,
+        "cnnprom-mouse-non-tata|positive|old_only": 7,
+        "cnnprom-mouse-tata|negative_post_first_exon|both": 2819,
+        "cnnprom-mouse-tata|negative_post_first_exon|neither": 711,
+        "cnnprom-mouse-tata|positive|both": 1255
+      },
+      "records": 45890,
+      "started_utc": "2026-11-09T14:40:30+00:00",
+      "table": "outputs/reports/assembly_divergence_diagnosis_v1/records_mm9.csv.gz",
+      "table_sha256": "899bc3c4a1089edab996644d7defc35cef76757afbcd481a0ea9186d574dc2c2",
+      "unmapped_categories": {
+        "cnnprom-mouse-non-tata|negative_post_first_exon|old_absent": 6122,
+        "cnnprom-mouse-non-tata|negative_post_first_exon|old_multiple_loci": 1,
+        "cnnprom-mouse-non-tata|positive|old_single_lifted_partially": 5,
+        "cnnprom-mouse-non-tata|positive|old_single_lifted_to_b3_locus": 1,
+        "cnnprom-mouse-non-tata|positive|old_single_lifted_without_b3_alignment": 1,
+        "cnnprom-mouse-tata|negative_post_first_exon|old_absent": 711
+      }
+    }
+  },
+  "config_sha256": "25358a5987582b2fd872c328cbc92e21f2cbe46f3299c060ec7599cf6a40011e",
+  "runs": [
+    {
+      "code": {
+        "assembly_divergence": "9740b4b48338d3263bc7f0c8ce00e9b024458657df52ba9abd6c3dfa4087a58d",
+        "chain_lift": "6157d3a1826a82535ca3641a8eac83f7d1ca9f6e9bf52d84a7a7acb8e2f35bbc",
+        "clean": true,
+        "commit": "",
+        "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+        "genome_scan": "1234b58cef4d64e6cc10d865976f78582b21fbd8afadf78ecd47e50c31e5b9b3",
+        "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+      },
+      "finished_utc": "2026-11-09T14:47:32+00:00",
+      "started_utc": "2026-11-09T14:33:26+00:00"
+    }
+  ]
+}

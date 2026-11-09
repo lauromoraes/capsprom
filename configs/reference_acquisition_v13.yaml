@@ -1,0 +1,48 @@
+acquisition:
+  name: reference-acquisition-v13
+  version: 1.0.0
+  protocol: specs/reference_coordinate_mapping_protocol.md
+  root: data/acquired/reference_acquisition_v13
+  frozen_on: 2026-11-09
+  research_log: R-114
+  policy: >-
+    UCSC hg19 and mm9, the human and mouse assemblies that EPDnew used when
+    CNNProm (2017) was built, plus the UCSC liftOver chains from each to the
+    assembly searched by mapping v5 (hg38, mm10). They test the hypothesis that
+    records without an exact locus in hg38 or mm10 (F-158, F-160) follow from
+    assembly changes. MD5 digests come from each UCSC directory's md5sum.txt,
+    read on 2026-11-09. The mm9 bigZips and liftOver md5sum.txt files do not
+    list mm9.2bit, mm9.chrom.sizes, or mm9ToMm10.over.chain.gz, so those three
+    are recorded by observed hash only. As an internal check, the mm9.2bit
+    contig sizes are compared with mm9.chrom.sizes. Executed on bioserver03 by
+    owner instruction. No EPDnew file is downloaded (DE3 still holds).
+
+sources:
+  - source_id: ucsc-hg19
+    kind: url_list
+    study: ucsc_goldenpath
+    landing_page: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/
+    release: hg19 (GRCh37)
+    files:
+      - path: hg19.2bit
+        url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.2bit
+        expected: {md5: bcdbfbe9da62f19bee88b74dabef8cd3}
+      - path: hg19.chrom.sizes
+        url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.chrom.sizes
+        expected: {md5: b3b0fcf79b5477ab0b3af02e81eac8dc}
+      - path: hg19ToHg38.over.chain.gz
+        url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz
+        expected: {md5: 35887f73fe5e2231656504d1f6430900}
+
+  - source_id: ucsc-mm9
+    kind: url_list
+    study: ucsc_goldenpath
+    landing_page: https://hgdownload.soe.ucsc.edu/goldenPath/mm9/bigZips/
+    release: mm9 (NCBI37)
+    files:
+      - path: mm9.2bit
+        url: https://hgdownload.soe.ucsc.edu/goldenPath/mm9/bigZips/mm9.2bit
+      - path: mm9.chrom.sizes
+        url: https://hgdownload.soe.ucsc.edu/goldenPath/mm9/bigZips/mm9.chrom.sizes
+      - path: mm9ToMm10.over.chain.gz
+        url: https://hgdownload.soe.ucsc.edu/goldenPath/mm9/liftOver/mm9ToMm10.over.chain.gz

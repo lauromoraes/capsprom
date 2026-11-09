@@ -1,0 +1,156 @@
+{
+  "acquisition": "reference-acquisition-v13",
+  "config_sha256": "423e76544c6c32a1afdf4085b35ad6030a75499e07862d51cb1b3febb6f1524c",
+  "files": {
+    "ucsc-hg19/hg19.2bit": {
+      "acquired_at": "2026-11-09T14:30:38+00:00",
+      "expected": {
+        "md5": "bcdbfbe9da62f19bee88b74dabef8cd3"
+      },
+      "git_blob_sha1": "2a6f43e3feda9966586f4676208ee00a4539b93e",
+      "md5": "bcdbfbe9da62f19bee88b74dabef8cd3",
+      "path": "hg19.2bit",
+      "response_headers": {
+        "content-length": "816241703",
+        "etag": "\"30a6dc27-464a30dfd6600\"",
+        "last-modified": "Sun, 08 Mar 2009 22:29:44 GMT"
+      },
+      "sha256": "797bdb4391cbe23bd30268d41d0d86676fd7b36b7f8e76797b1882d585766fa3",
+      "size_bytes": 816241703,
+      "source_id": "ucsc-hg19",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.2bit",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ucsc-hg19/hg19.chrom.sizes": {
+      "acquired_at": "2026-11-09T14:30:39+00:00",
+      "expected": {
+        "md5": "b3b0fcf79b5477ab0b3af02e81eac8dc"
+      },
+      "git_blob_sha1": "050d5c66c715dccfa85a0921d96ad4793e627da0",
+      "md5": "b3b0fcf79b5477ab0b3af02e81eac8dc",
+      "path": "hg19.chrom.sizes",
+      "response_headers": {
+        "content-length": "1971",
+        "etag": "\"7b3-464a295d3ae00\"",
+        "last-modified": "Sun, 08 Mar 2009 21:56:08 GMT"
+      },
+      "sha256": "b404927655a4aada254ea94ad4da0c8901ed0737e67a0dcabedf673354b1f505",
+      "size_bytes": 1971,
+      "source_id": "ucsc-hg19",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.chrom.sizes",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ucsc-hg19/hg19ToHg38.over.chain.gz": {
+      "acquired_at": "2026-11-09T14:30:40+00:00",
+      "expected": {
+        "md5": "35887f73fe5e2231656504d1f6430900"
+      },
+      "git_blob_sha1": "6da318c1a46bdd697567edd5fa3f4245bc9a4cf6",
+      "md5": "35887f73fe5e2231656504d1f6430900",
+      "path": "hg19ToHg38.over.chain.gz",
+      "response_headers": {
+        "content-length": "227698",
+        "content-type": "application/x-gzip",
+        "etag": "\"37972-4eee3590f3b80\"",
+        "last-modified": "Wed, 01 Jan 2014 07:08:46 GMT"
+      },
+      "sha256": "5c0598e500ceb5a78c73086929e8ef993aec309bcafb595139b53d440b125a1d",
+      "size_bytes": 227698,
+      "source_id": "ucsc-hg19",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "ucsc-mm9/mm9.2bit": {
+      "acquired_at": "2026-11-09T14:31:59+00:00",
+      "expected": {},
+      "git_blob_sha1": "2979c3553d399c5f3dba127a966c05f3f132111d",
+      "md5": "e47354d24b9d95e832c337d42b9f8f71",
+      "path": "mm9.2bit",
+      "response_headers": {
+        "content-length": "712923274",
+        "etag": "\"2a7e588a-435cbedcb4ec0\"",
+        "last-modified": "Sat, 21 Jul 2007 20:31:31 GMT"
+      },
+      "sha256": "27c4d3d0f35b8c04ddf9a6e9c658dc4b0c5f2a9ac91188105f4aae5dbae34439",
+      "size_bytes": 712923274,
+      "source_id": "ucsc-mm9",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/mm9/bigZips/mm9.2bit",
+      "verified_against": []
+    },
+    "ucsc-mm9/mm9.chrom.sizes": {
+      "acquired_at": "2026-11-09T14:31:59+00:00",
+      "expected": {},
+      "git_blob_sha1": "877c62db99f32fc7cb4757e15ffa8b716570625b",
+      "md5": "f65bc80cc5925e979e2a9d8c197104af",
+      "path": "mm9.chrom.sizes",
+      "response_headers": {
+        "content-length": "584",
+        "etag": "\"248-435a4e82cc740\"",
+        "last-modified": "Thu, 19 Jul 2007 21:58:13 GMT"
+      },
+      "sha256": "5737a0a2a5eb712bba0e33565e8d6f2c68c9b89bcfa992dc22da0c8def5e8dce",
+      "size_bytes": 584,
+      "source_id": "ucsc-mm9",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/mm9/bigZips/mm9.chrom.sizes",
+      "verified_against": []
+    },
+    "ucsc-mm9/mm9ToMm10.over.chain.gz": {
+      "acquired_at": "2026-11-09T14:32:01+00:00",
+      "expected": {},
+      "git_blob_sha1": "6dd3e9dcffd9407982bfc7cf1715c76733b5363a",
+      "md5": "7d5e52098f06420a5fb6c0ef9e08673c",
+      "path": "mm9ToMm10.over.chain.gz",
+      "response_headers": {
+        "content-length": "535855",
+        "content-type": "application/x-gzip",
+        "etag": "\"82d2f-4b88d906ffb00\"",
+        "last-modified": "Thu, 09 Feb 2012 20:07:40 GMT"
+      },
+      "sha256": "3368aa2ad89cfdb2c4afa3ef7e8fda9eaa15a385ae92b0516a9f6d60f40aeafc",
+      "size_bytes": 535855,
+      "source_id": "ucsc-mm9",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/mm9/liftOver/mm9ToMm10.over.chain.gz",
+      "verified_against": []
+    }
+  },
+  "resolved_listings": {},
+  "runs": [
+    {
+      "command": [
+        "python",
+        "scripts/acquire_sources.py",
+        "--config",
+        "configs/reference_acquisition_v13.yaml",
+        "--execute"
+      ],
+      "finished_at": "2026-11-09T14:32:01+00:00",
+      "only_sources": null,
+      "started_at": "2026-11-09T14:29:21+00:00",
+      "status": "completed",
+      "summary": {
+        "declared_files": 6,
+        "downloaded": 6,
+        "planned": 6,
+        "recorded_files": 6,
+        "skipped_verified": 0
+      },
+      "tool": {
+        "code": {
+          "commit": null,
+          "worktree_clean": null
+        },
+        "module_sha256": "a8e71e40ff7889c369afaa583f7e94605216a0494e3f9cdd084a07525d4b27a4",
+        "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+        "python": "3.13.16",
+        "user_agent": "capsprom-source-acquisition/1"
+      }
+    }
+  ],
+  "schema_version": 1
+}

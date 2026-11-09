@@ -1,0 +1,50 @@
+{
+  "categories": {
+    "cnnprom-human-non-tata|v5_located|divergent_from_cited_entry": 10,
+    "cnnprom-human-non-tata|v5_located|exact_in_cited_entry": 10168,
+    "cnnprom-human-non-tata|v5_located|not_in_cited_entry": 86,
+    "cnnprom-human-non-tata|v5_located|source_not_acquired": 7010,
+    "cnnprom-human-non-tata|v5_unmapped|divergent_from_cited_entry": 118,
+    "cnnprom-human-non-tata|v5_unmapped|exact_in_cited_entry": 6841,
+    "cnnprom-human-non-tata|v5_unmapped|not_in_cited_entry": 77,
+    "cnnprom-human-non-tata|v5_unmapped|source_not_acquired": 3421,
+    "cnnprom-mouse-non-tata|v5_located|closer_elsewhere": 5,
+    "cnnprom-mouse-non-tata|v5_located|exact_in_cited_entry": 18694,
+    "cnnprom-mouse-non-tata|v5_located|not_in_cited_entry": 5,
+    "cnnprom-mouse-non-tata|v5_unmapped|closer_elsewhere": 4,
+    "cnnprom-mouse-non-tata|v5_unmapped|divergent_from_cited_entry": 17,
+    "cnnprom-mouse-non-tata|v5_unmapped|exact_in_cited_entry": 6054,
+    "cnnprom-mouse-non-tata|v5_unmapped|not_in_cited_entry": 52,
+    "cnnprom-mouse-tata|v5_located|exact_in_cited_entry": 2819,
+    "cnnprom-mouse-tata|v5_unmapped|exact_in_cited_entry": 709,
+    "cnnprom-mouse-tata|v5_unmapped|not_in_cited_entry": 2
+  },
+  "code": {
+    "alignment_fallback_sha256": "34d69f2c27a3cc4a18919d28bac80f2f6c9bb4dd09645c83fe5495cf64dde51a",
+    "clean": true,
+    "commit": "",
+    "exact_mapping_sha256": "f7b08c3acd754124e0ce135de370cb2e3426e384edfb4a7ae74609bb1a83494c",
+    "genbank_sources_sha256": "c28e4d645ef4488c0e96dcaf25e5f53177732346373c8062dc624e456949d225",
+    "module_sha256": "9e31731ba85a75fa74f5248a6d4e50c3de92c282a491b60c1486be4646fc54c1"
+  },
+  "config_sha256": "4a751c03faa625c7fd1a1f6c3fc58df2fa574bb4adee80cda740d64c85338d1a",
+  "divergent_edit_distance": {
+    "cnnprom-human-non-tata|v5_located|1": 2,
+    "cnnprom-human-non-tata|v5_located|2": 7,
+    "cnnprom-human-non-tata|v5_located|3": 1,
+    "cnnprom-human-non-tata|v5_unmapped|1": 58,
+    "cnnprom-human-non-tata|v5_unmapped|2": 49,
+    "cnnprom-human-non-tata|v5_unmapped|3": 4,
+    "cnnprom-human-non-tata|v5_unmapped|5": 5,
+    "cnnprom-human-non-tata|v5_unmapped|6+": 2,
+    "cnnprom-mouse-non-tata|v5_unmapped|5": 2,
+    "cnnprom-mouse-non-tata|v5_unmapped|6+": 15
+  },
+  "entries_fasta_sha256": "b2430f7b5a373fe53b88d6ef0ad57cc14ecd76fb2c8b70f10e912e27e2bee69a",
+  "entries_fetched": 2903,
+  "finished_utc": "2026-11-09T15:04:03+00:00",
+  "records": 56083,
+  "sam_sha256": "795ef7e9a4acc0abe2fbea76f7ca67a52c85c948ed771ef442569d059d2ca361",
+  "started_utc": "2026-11-09T15:03:29+00:00",
+  "table_sha256": "4b9700277caa5c4ec4fd1d0bb40fc36e80b319e2b432c65d4c060a07bd442ace"
+}

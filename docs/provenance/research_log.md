@@ -2515,3 +2515,100 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
     them; another is to accept the seed evidence of F-159 as a declared deviation.
   - DE2: whether divergent loci give genomic-overlap edges.
   - Whether to keep or remove the host copy.
+
+## R-114 · 2026-11-09 · Old assemblies hg19 and mm9: acquisition and divergence diagnosis
+
+- **Owner request.** Test the hypothesis that the CNNProm human and mouse records
+  without an exact hg38 or mm10 locus (F-158, F-160) come from assembly changes since
+  hg19 and mm9, the assemblies EPDnew used for CNNProm (2017). The work runs on
+  bioserver03, on the owner's instruction.
+- **Acquisition v13.** `configs/reference_acquisition_v13.yaml` (`423e7654…`) covers UCSC
+  hg19.2bit (816 MB), mm9.2bit (713 MB), both chrom.sizes files, and the liftOver
+  chains hg19ToHg38 and mm9ToMm10.
+  - It was downloaded on bioserver03 into `~/workspace/capsprom_assembly_v1` on
+    2026-11-09 at about 14:30Z. The manifest copy is in
+    `manifests/provenance/reference_acquisition_v13/` (`67ce86df…`).
+  - The hg19 files match UCSC's published MD5. UCSC publishes no MD5 for the three
+    mm9 files, so they are recorded by observed hash only.
+  - Internal check: the contig sizes in each twoBit equal its chrom.sizes (hg19: 93
+    contigs; mm9: 35).
+  - No EPDnew file was downloaded (DE3).
+- **Diagnosis design.** `configs/assembly_divergence_diagnosis_v1.yaml` (`25358a59…`). It
+  pins mapping v5, B3 v1 and its manifest, and the old references and chains.
+  - Every strict-DNA record of the three mammalian collections is searched exactly on
+    both strands of the old assembly.
+  - Records that are unmapped in v5 and exact at a single old locus are lifted with
+    the chain and compared with their B3 alignments. The lift uses the in-house
+    `src/capsprom/data/chain_lift.py`: the best chain by mapped bases, base by base,
+    with tests.
+  - Control: records with one exact locus in both assemblies must lift onto their
+    mapping-v5 locus.
+  - Code: `src/capsprom/data/assembly_divergence.py`,
+    `scripts/diagnose_assembly_divergence.py`, and `tests/test_chain_lift.py`.
+  - Arabidopsis is out of scope, because TAIR10 did not change.
+- **Launch.** A `nohup setsid` wrapper, PID 975308, started at 2026-11-09T14:33Z. The 97
+  input files were verified by SHA-256 on the host. Registered as
+  `assembly-divergence-diagnosis-v1`.
+- **Completion.**
+  - The job finished at 14:47:32Z with exit 0: 14 min 6 s wall clock, peak 1.7 GB.
+  - Tables and summary were fetched to `outputs/reports/assembly_divergence_diagnosis_v1/`
+    (ignored). Their hashes match the summary, and the three module hashes run on the
+    host equal the local files.
+  - The summary copy is in `manifests/provenance/assembly_divergence_diagnosis_v1/` and
+    holds counts only.
+  - The job is marked completed in `manifests/remote_jobs.json`. The host keeps the
+    snapshot and the 1.5 GB of acquired files, pending the owner's decision.
+- **Result.** F-161. The hypothesis holds for positives and fails for negatives.
+  - Every positive, including the 115 without an exact current locus, is exact in hg19
+    or mm9. Their current divergence is a reference change.
+  - 97% of the human negatives without an exact locus, and all but one of the mouse
+    ones, are not exact in the old assembly either.
+  - The negative headers are GenBank entry descriptions from the 1990s, which points to
+    divergence of the source clones from the reference (sequencing error,
+    individual or strain polymorphism). This is untested.
+- **Open (owner).**
+  - Whether to test the GenBank-clone hypothesis by comparing a sample of the cited
+    entries with the records.
+  - Whether a successor mapping should record the old-assembly loci for positives.
+  - The E7 and DE2 decisions of R-113 still stand.
+
+## R-115 · 2026-11-09 · GenBank source test of the mammalian negatives
+
+- **Owner request.** Test whether the negatives come from the GenBank clones their
+  headers cite (F-161). The work ran on bioserver03, in
+  `~/workspace/capsprom_assembly_v1`.
+- **Resolution.** `scripts/resolve_genbank_sources.py` maps each human LOCUS name to an
+  nuccore entry by metadata only (length, Homo sapiens, genomic molecule, published on
+  or before the header date). NCBI does not index old LOCUS names.
+  - 99 of 163 names had exactly one candidate, and the entry titles agree with the
+    names (for example, HS14B7 is clone LL0XNC01-14B7). 18 names had no candidate and
+    46 had several; these were left out rather than resolved by a heuristic.
+  - Mouse headers list one or more accessions: 2,804 distinct.
+  - Resolution copy: `manifests/provenance/genbank_source_test_v1/resolution.json`
+    (`ba642f90…`).
+- **Acquisition v14.** `configs/reference_acquisition_v14.yaml` (`61322ac7…`) fetched 30
+  NCBI efetch batches of 100 accessions: the latest FASTA versions, 2,903 entries,
+  64 MB. NCBI publishes no digest, so the files are recorded by observed hash; the
+  manifest copy is `010422e4…`.
+- **Test.** `configs/genbank_source_test_v1.yaml` (`4a751c03…`), run with
+  `scripts/compare_genbank_sources.py`, `src/capsprom/data/genbank_sources.py`, and
+  `tests/test_genbank_sources.py`.
+  - One Bowtie 2 index covers all entries. 56,083 negatives were aligned end to end
+    with `-k 50` and classed by their best alignment to a cited entry.
+  - Job `genbank-source-test-v1` started at 15:01:56Z and finished at 15:04:03Z with
+    exit 0. The table hash matches the summary, and the module hashes match the local
+    files.
+- **Result.** F-162. 98.1% of the tested negatives without an exact current locus are
+  exact fragments of their cited GenBank entry. The located negatives behave the
+  same, which is the control.
+- **Interpretation.**
+  - The mammalian negatives come from 1990s clone sequences, so they carry clone
+    error and individual or strain variation relative to the reference.
+  - The positives come from the reference assembly that EPDnew used.
+  - This difference in provenance between the classes is a potential shortcut cue
+    for E6. It bears on whether the negatives should keep their sequence, be replaced
+    by their reference locus, or be excluded.
+- **Open (owner).**
+  - How to treat the provenance asymmetry for E6 and E7.
+  - Whether to resolve the 64 ambiguous human names.
+  - The E7 and DE2 decisions of R-113, and the host copies.

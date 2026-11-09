@@ -453,9 +453,64 @@
       "started_at_utc": "2026-11-09T12:16:59Z",
       "status": "completed",
       "working_directory": "/home/lauro/workspace/capsprom_b3_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/workspace/capsprom_assembly_v1/outputs/reports/assembly_divergence_diagnosis_v1/summary.json (per assembly)"
+      ],
+      "command": "bash run_assembly_divergence.sh (PYTHONPATH=src python scripts/diagnose_assembly_divergence.py --config configs/assembly_divergence_diagnosis_v1.yaml)",
+      "configuration": "configs/assembly_divergence_diagnosis_v1.yaml (sha256 25358a5987582b2fd872c328cbc92e21f2cbe46f3299c060ec7599cf6a40011e)",
+      "exit_code": 0,
+      "exit_code_path": "/home/lauro/workspace/capsprom_assembly_v1/remote_jobs/diagnosis.exit",
+      "fetched_to": "outputs/reports/assembly_divergence_diagnosis_v1 (hash verified)",
+      "finished_at_utc": "2026-11-09T14:47:32Z",
+      "input_snapshot": "97 files sent by rsync and sha256 verified on the host; reference_acquisition_v13 downloaded on the host (manifest sha256 67ce86df...)",
+      "integrity_status": "exit_0_two_assemblies_finished_tables_hashes_match_summary_module_hashes_match_local",
+      "job_id": "assembly-divergence-diagnosis-v1",
+      "last_checked_at_utc": "2026-11-09T14:48:00Z",
+      "launcher": "nohup_setsid_wrapper",
+      "log_path": "/home/lauro/workspace/capsprom_assembly_v1/remote_jobs/diagnosis.log",
+      "remote_copy": "snapshot with hg19 and mm9 acquisition (about 1.5 GB) kept on the host, pending the owner decision",
+      "remote_process_id": 975308,
+      "result_paths": [
+        "/home/lauro/workspace/capsprom_assembly_v1/outputs/reports/assembly_divergence_diagnosis_v1/summary.json",
+        "/home/lauro/workspace/capsprom_assembly_v1/outputs/reports/assembly_divergence_diagnosis_v1/records_*.csv.gz",
+        "/home/lauro/workspace/capsprom_assembly_v1/outputs/reports/assembly_divergence_diagnosis_v1/old_loci_*.csv.gz"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-09T14:33:26Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom_assembly_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/workspace/capsprom_assembly_v1/data/acquired/reference_acquisition_v14/acquisition_manifest.json (per file)"
+      ],
+      "command": "bash run_genbank_test.sh (acquire_sources.py reference_acquisition_v14 --execute, then compare_genbank_sources.py genbank_source_test_v1)",
+      "configuration": "configs/reference_acquisition_v14.yaml (61322ac7...); configs/genbank_source_test_v1.yaml (4a751c03...)",
+      "exit_code": 0,
+      "exit_code_path": "/home/lauro/workspace/capsprom_assembly_v1/remote_jobs/genbank.exit",
+      "fetched_to": "outputs/reports/genbank_source_test_v1 (summary and records table; index, entries FASTA, reads, SAM left on the host)",
+      "finished_at_utc": "2026-11-09T15:04:03Z",
+      "integrity_status": "exit_0_30_of_30_batches_acquired_table_hash_matches_summary_module_hashes_match_local",
+      "job_id": "genbank-source-test-v1",
+      "last_checked_at_utc": "2026-11-09T15:06:00Z",
+      "launcher": "nohup_setsid_wrapper",
+      "log_path": "/home/lauro/workspace/capsprom_assembly_v1/remote_jobs/genbank.log",
+      "remote_copy": "GenBank batches (64 MB) and test outputs kept on the host, pending the owner decision",
+      "remote_process_id": 976893,
+      "result_paths": [
+        "/home/lauro/workspace/capsprom_assembly_v1/outputs/reports/genbank_source_test_v1/summary.json",
+        "/home/lauro/workspace/capsprom_assembly_v1/outputs/reports/genbank_source_test_v1/records.csv.gz",
+        "/home/lauro/workspace/capsprom_assembly_v1/data/acquired/reference_acquisition_v14/acquisition_manifest.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-09T15:01:56Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom_assembly_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-09T14:10:00Z"
+  "updated_at_utc": "2026-11-09T15:06:00Z"
 }

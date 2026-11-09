@@ -1,0 +1,39 @@
+test:
+  name: genbank-source-test-v1
+  version: 1.0.0
+  status: execution_enabled
+  research_log: R-115
+  frozen_on: 2026-11-09
+  purpose: >-
+    Test whether the CNNProm human and mouse negatives are fragments of the
+    GenBank entries their headers cite, which would explain why most of them
+    have no exact locus in hg38, mm10, hg19, or mm9 (F-158, F-160, F-161).
+    Every strict-DNA negative whose cited entry was acquired (reference
+    acquisition v14) is aligned end to end by Bowtie 2 against an index of all
+    acquired entries, and classed by its best alignment to a cited entry:
+    exact, divergent (any edit distance), or not found there. Results are
+    crossed with the mapping-v5 status, so the located negatives act as a
+    control. The current entry versions are used; a version that differs from
+    the one CNNProm used can produce divergence. Diagnostic only: no record,
+    label, status, or partition changes. Reads no model output.
+  mapping_config: configs/reference_coordinate_mapping_v5.yaml
+  acquisition_config: configs/reference_acquisition_v14.yaml
+  resolution: manifests/provenance/genbank_source_test_v1/resolution.json
+  pins:
+    mapping_config_sha256: 8273c7677c5968113aa81b86e53d981d90af09d29873974b2e7346ba8d6b6812
+    mapping_manifest_sha256: dbaf0f924f36ebaf8dcbb725183e885f39293e50d2ebbbfca18cdded6b23fa9d
+    acquisition_config_sha256: 61322ac7026c8e42e06809d74e57500e3f59a2c90541a1f4a31e12a8f95019d7
+    resolution_sha256: ba642f90fa70d8fd7d68d636acee64ef1ef8658bfbf4f425fa70c15503080863
+  collections: [cnnprom-human-non-tata, cnnprom-mouse-non-tata, cnnprom-mouse-tata]
+  output_dir: outputs/reports/genbank_source_test_v1
+tool:
+  name: bowtie2
+  version: 2.5.4
+  directory: ~/tools/bowtie2-2.5.4-linux-x86_64
+  binary_sha256:
+    bowtie2-align-s: 2d1942ae0a06b5d08366d376c26147e42734af6bc6377e1f4240db22e41b1a7d
+    bowtie2-build-s: 38d1e5623380ac9e9e19f2ea7b10bae2cd2e82ff5ee8a9adc514a3339c8f50d2
+  build_arguments: [--threads, "10", --seed, "0", --quiet]
+  align_arguments: [--end-to-end, -k, "50", --reorder, --seed, "0", -p, "10", --no-unal]
+execution_gates:
+  test_enabled: true
