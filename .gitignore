@@ -224,6 +224,7 @@ __marimo__/
 /data/acquired/
 /data/coordinates/
 /data/canonical/
+/data/indexes/
 /data/*.ipynb
 /mlruns/
 /mlflow.db

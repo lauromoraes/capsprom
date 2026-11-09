@@ -1,0 +1,41 @@
+alignment:
+  name: reference-alignment-b3-v1
+  version: 1.0.0
+  status: execution_enabled
+  protocol: specs/reference_coordinate_mapping_protocol.md
+  stage: B3
+  research_log: R-112
+  frozen_on: 2026-11-09
+  mapping_config: configs/reference_coordinate_mapping_v5.yaml
+  mapping_config_sha256: 8273c7677c5968113aa81b86e53d981d90af09d29873974b2e7346ba8d6b6812
+  mapping_manifest_sha256: dbaf0f924f36ebaf8dcbb725183e885f39293e50d2ebbbfca18cdded6b23fa9d
+  scope: every record of mapping v5 with status unmapped (strict DNA, no exact locus)
+  index_dir: data/indexes/reference_alignment_b3_v1
+  output_dir: data/coordinates/reference_alignment_b3_v1
+  max_edit_fraction: 0.02
+  policy: >-
+    Protocol stage B3 for the five CNNProm eukaryotic collections. The Bowtie 2
+    index of each assembly is built from the same twoBit file that B2 searched
+    (upper case, N kept, all contigs), so B2 and B3 see one reference. Records
+    are aligned end to end with up to report_cap alignments each. The version-1
+    acceptance rule is applied as frozen in the protocol: exact,
+    iupac_compatible, divergent (1 <= NM <= max(1, floor(0.02 x 251)) = 5), and
+    a diagnostic above_threshold class that is never accepted. No --local run is
+    made. Assembly evidence stays `inferred` (mapping v5), so a single accepted
+    divergent locus gives `inconsistent` with `sequence_divergence`. Results do
+    not replace mapping v5; a successor mapping may merge them. No record,
+    label, or partition changes.
+tool:
+  name: bowtie2
+  version: 2.5.4
+  release_archive: bowtie2-2.5.4-linux-x86_64.zip
+  release_archive_sha256: 32de7d9363124452296d45d7cb7da48d41c60e9ebaeebd2feafe1cc0418ae00c
+  directory: ~/tools/bowtie2-2.5.4-linux-x86_64
+  binary_sha256:
+    bowtie2-align-s: 2d1942ae0a06b5d08366d376c26147e42734af6bc6377e1f4240db22e41b1a7d
+    bowtie2-build-s: 38d1e5623380ac9e9e19f2ea7b10bae2cd2e82ff5ee8a9adc514a3339c8f50d2
+  build_arguments: [--threads, "10", --seed, "0", --quiet]
+  report_cap: 100
+  align_arguments: [--end-to-end, -k, "100", --reorder, --seed, "0", -p, "10", --no-unal]
+execution_gates:
+  alignment_enabled: true

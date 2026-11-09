@@ -2442,3 +2442,76 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
 - **Open (owner).** Whether to run B3 on all records or only on the 179 records with no
   seed hit and the single-seed records. Whether divergent loci should give
   genomic-overlap edges (DE2, a homology grouping v3).
+
+## R-112 · 2026-11-09 · Stage B3 alignment of the unmapped eukaryotic records (design)
+
+- **Owner decision.** Run protocol stage B3 before measuring the eukaryotic overlaps
+  (step 3). The protocol applies B3 to every record that B2 leaves without a hit, so
+  the scope is all 17,727 strict-DNA unmapped records of mapping v5, not only the
+  no-seed subset of F-159. Any subset would still need a whole-genome index.
+- **Config.** `configs/reference_alignment_b3_v1.yaml` (gate false; it pins mapping
+  v5 `8273c767…` and manifest `dbaf0f92…`, the Bowtie 2 2.5.4 release archive
+  `32de7d93…`, and the `bowtie2-align-s` and `bowtie2-build-s` binary hashes).
+  - Each index is built from the same twoBit file that B2 searched: upper case, N
+    kept, all contigs.
+  - Alignment uses `--end-to-end -k 100 --reorder --seed 0`, with no `--local` run.
+  - Acceptance follows the protocol's version-1 rule: `divergent` when
+    `1 <= NM <= 5` for 251 nt. A diagnostic `above_threshold` class is never
+    accepted.
+  - Assembly evidence stays `inferred`. Results do not replace mapping v5.
+- **Code.**
+  - Classification: `src/capsprom/data/alignment_fallback.py`, with tests in
+    `tests/test_alignment_fallback.py`.
+  - Runner: `scripts/align_unmapped_records.py`. It is resumable, with three phases
+    per reference (index, alignment, classification) and an atomic manifest after
+    each phase.
+  - Smoke test with the real binary on a synthetic 200 kb genome: substitutions on
+    both strands, a 1-nt deletion, the above-threshold case, and a random read were
+    all classed as expected.
+- **Cost.** Index builds for hg38 and mm10 take hours each on the 7 GB, 12-core host.
+  This is not measured yet; peak memory is recorded per build. *Arabidopsis* takes
+  minutes. Disk use is about 7 GB per mammalian genome (FASTA plus index) in the
+  ignored `data/indexes/`.
+
+## R-113 · 2026-11-09 · Stage B3 run on bioserver03 (launched)
+
+- **Authorization.** The owner chose bioserver03 instead of the local 7 GB host for the
+  B3 index builds. The host was idle (20 cores, 62 GB RAM, GPU unused). The stale
+  shared checkout there was not touched. Before the run the gate was set to true;
+  config SHA-256 at run time is `7fb099aa…`.
+- **Inputs.** A minimal snapshot in `~/workspace/capsprom_b3_v1`:
+  - `src/capsprom`, the runner, both configs, the mapping-v5 manifest and records;
+  - the five eukaryotic CNNProm canonical files;
+  - the hg38, mm10, and TAIR10 twoBit files.
+
+  All 95 files were verified by SHA-256 on the host, and the Bowtie 2 binary hashes
+  match the config.
+- **Deviation.** A wide file pattern also sent three canonical files that the job does
+  not need: CNNProm *B. subtilis*, *E. coli* σ70, and Mouse TATA DBTSS. They were
+  deleted from the host before launch. They are CNNProm source data, not the RegulonDB
+  acquisition (`docs/regulondb_license_compliance.md`). No RegulonDB-acquired file
+  left this machine.
+- **Launch.** `nohup setsid` wrapper `run_b3.sh`, PID 973284, started at about
+  2026-11-09T12:17Z. The log is `remote_jobs/b3.log` and the exit code goes to
+  `remote_jobs/b3.exit`. Registered as `reference-alignment-b3-v1` in
+  `manifests/remote_jobs.json`.
+- **Completion (checked 2026-11-09T14:05Z).**
+  - The job finished at 13:00:29Z with exit 0: 43 min 30 s wall clock, peak 5.9 GB.
+  - Index builds took 22.7 min (hg38), 19.6 min (mm10), and 40 s (TAIR10). Each
+    alignment took under 15 s.
+  - Records, loci, SAM, and read files were fetched to
+    `data/coordinates/reference_alignment_b3_v1/` (ignored). All 12 hashes match the
+    manifest, and the `alignment_fallback.py` hash run on the host (`34d69f2c…`) equals
+    the local file.
+  - The manifest snapshot is in `manifests/provenance/reference_alignment_b3_v1/` and
+    holds no sequences. The job is marked completed in `manifests/remote_jobs.json`.
+  - The host copy (snapshot, about 14 GB of indexes, outputs) is kept pending the
+    owner's decision.
+- **Result.** F-160. 80% of the unmapped records are accepted as divergent copies.
+  786 records (4.4%) have no end-to-end alignment.
+- **Open (owner).**
+  - Whether a successor mapping should merge B2 and B3.
+  - What to do with the 3,496 still-unmapped records for E7. One option is to exclude
+    them; another is to accept the seed evidence of F-159 as a declared deviation.
+  - DE2: whether divergent loci give genomic-overlap edges.
+  - Whether to keep or remove the host copy.

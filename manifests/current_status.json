@@ -42,7 +42,7 @@
       "summary_available": true
     }
   },
-  "generated_at_utc": "2026-11-08T22:26:53.683600+00:00",
+  "generated_at_utc": "2026-11-09T14:14:29.887419+00:00",
   "graphpro_policy": "configs/graphpro_deferral_policy_v2.yaml",
   "next_action": "18 of 18 datasets trained (900 inner folds); decide on opening the 180 v4 final fits",
   "remote_jobs": {
@@ -50,6 +50,6 @@
     "jobs": [],
     "pending_count": 0,
     "registry": "manifests/remote_jobs.json",
-    "updated_at_utc": "2026-11-07T00:33:50Z"
+    "updated_at_utc": "2026-11-09T14:10:00Z"
   }
 }

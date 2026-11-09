@@ -1,266 +1,261 @@
 {
-  "schema_version": 1,
-  "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
-  "updated_at_utc": "2026-11-07T00:33:50Z",
   "jobs": [
     {
-      "job_id": "capsprom-v4-cdbprom-chlamydophila-seed13-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
-      "launcher": "nohup_setsidx1",
-      "remote_process_id": 530103,
+      "checkpoint_paths": [
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-chlamydophila_pneumoniae"
+      ],
       "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v3.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed13-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
       "configuration": "configs/capsprom_campaign_release_v3.yaml",
+      "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed13-folds0-4.exit",
+      "integrity_status": "sqlite_ok_and_55_file_hash_manifest_written",
+      "job_id": "capsprom-v4-cdbprom-chlamydophila-seed13-folds0-4",
+      "last_checked_at_utc": "2026-10-26T14:07:30Z",
+      "launcher": "nohup_setsidx1",
       "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed13-folds0-4.log",
+      "remote_process_id": 530103,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed13-folds0-4.sha256"
       ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-10-26T14:03:49Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
+    },
+    {
+      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-seed29 (checksum dry run 0 differences, 87 manifest files verified, SQLite ok)",
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-chlamydophila_pneumoniae"
       ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed13-folds0-4.exit",
-      "started_at_utc": "2026-10-26T14:03:49Z",
-      "last_checked_at_utc": "2026-10-26T14:07:30Z",
-      "exit_code": 0,
-      "integrity_status": "sqlite_ok_and_55_file_hash_manifest_written"
-    },
-    {
-      "job_id": "capsprom-v4-cdbprom-chlamydophila-seed29-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
-      "launcher": "nohup_setsidx1",
-      "remote_process_id": 538712,
       "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v4.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed29-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
       "configuration": "configs/capsprom_campaign_release_v4.yaml",
       "configuration_sha256": "4a618340c33f46da8ab46e059fea943ef7018fb24b3817d75c7863d974081a92",
+      "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed29-folds0-4.exit",
+      "integrity_status": "sqlite_ok_and_87_file_hash_manifest_written",
+      "job_id": "capsprom-v4-cdbprom-chlamydophila-seed29-folds0-4",
+      "last_checked_at_utc": "2026-10-27T11:40:00Z",
+      "launcher": "nohup_setsidx1",
       "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed29-folds0-4.log",
+      "remote_process_id": 538712,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed29-folds0-4.sha256"
       ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-10-27T11:27:04Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
+    },
+    {
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-chlamydophila_pneumoniae"
       ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed29-folds0-4.exit",
-      "started_at_utc": "2026-10-27T11:27:04Z",
-      "last_checked_at_utc": "2026-10-27T11:40:00Z",
-      "exit_code": 0,
-      "integrity_status": "sqlite_ok_and_87_file_hash_manifest_written",
-      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-seed29 (checksum dry run 0 differences, 87 manifest files verified, SQLite ok)"
-    },
-    {
-      "job_id": "capsprom-v4-cdbprom-chlamydophila-seed42-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
-      "launcher": "nohup_setsidx1",
-      "remote_process_id": 540158,
       "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v5.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed42-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
       "configuration": "configs/capsprom_campaign_release_v5.yaml",
       "configuration_sha256": "e3cbe2ff289734aa877360c10e6cc04e87b590f0072c09f9ca78201a86c42697",
+      "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed42-folds0-4.exit",
+      "integrity_status": "sqlite_ok_hashes_match_readiness_refreshed",
+      "job_id": "capsprom-v4-cdbprom-chlamydophila-seed42-folds0-4",
+      "last_checked_at_utc": "2026-10-27T11:57:47Z",
+      "launcher": "nohup_setsidx1",
       "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed42-folds0-4.log",
+      "remote_process_id": 540158,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db"
       ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-10-27T11:56:36Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
+    },
+    {
+      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-chlamydophila-10-seeds (checksum dry run 0 differences, 330 manifest files verified, SQLite ok with 50 finished children)",
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-chlamydophila_pneumoniae"
       ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seed42-folds0-4.exit",
-      "started_at_utc": "2026-10-27T11:56:36Z",
-      "last_checked_at_utc": "2026-10-27T11:57:47Z",
-      "exit_code": 0,
-      "integrity_status": "sqlite_ok_hashes_match_readiness_refreshed"
-    },
-    {
-      "job_id": "capsprom-v4-cdbprom-chlamydophila-seeds71-293-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
-      "launcher": "nohup_setsidx1",
-      "remote_process_id": 541071,
       "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v6.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seeds71-293-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
       "configuration": "configs/capsprom_campaign_release_v6.yaml",
       "configuration_sha256": "24899a9f911a52a31bf4edceea093320342d3d77663a5bcaca50945e3082d29b",
+      "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seeds71-293-folds0-4.exit",
+      "integrity_status": "sqlite_ok_and_330_file_hash_manifest_written",
+      "job_id": "capsprom-v4-cdbprom-chlamydophila-seeds71-293-folds0-4",
+      "last_checked_at_utc": "2026-10-27T12:10:00Z",
+      "launcher": "nohup_setsidx1",
       "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seeds71-293-folds0-4.log",
+      "remote_process_id": 541071,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/chlamydophila-seeds42-293.sha256"
       ],
-      "checkpoint_paths": [
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-chlamydophila_pneumoniae"
-      ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/seeds71-293-folds0-4.exit",
+      "server": "bioserver03",
       "started_at_utc": "2026-10-27T11:57:47Z",
-      "last_checked_at_utc": "2026-10-27T12:10:00Z",
-      "exit_code": 0,
-      "integrity_status": "sqlite_ok_and_330_file_hash_manifest_written",
-      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-chlamydophila-10-seeds (checksum dry run 0 differences, 330 manifest files verified, SQLite ok with 50 finished children)"
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
     },
     {
-      "job_id": "capsprom-v4-cdbprom-corynebacterium-seeds13-293-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
-      "launcher": "nohup_setsidx1",
-      "remote_process_id": 545810,
-      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v7.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/corynebacterium-seeds13-293-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
-      "configuration": "configs/capsprom_campaign_release_v7.yaml",
-      "configuration_sha256": "0e2be325ec628e5b1531782eae97e5562a2f3533c296e7d19d54952074f86000",
-      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/corynebacterium-seeds13-293-folds0-4.log",
-      "result_paths": [
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db"
-      ],
+      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-corynebacterium-10-seeds (checksum dry run 0 differences, 632 manifest files verified, SQLite ok with 100 finished children)",
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-corynebacterium_glutamicum"
       ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/corynebacterium-seeds13-293-folds0-4.exit",
-      "started_at_utc": "2026-10-27T12:15:38Z",
-      "last_checked_at_utc": "2026-10-27T12:30:00Z",
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v7.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/corynebacterium-seeds13-293-folds0-4.exit",
+      "configuration": "configs/capsprom_campaign_release_v7.yaml",
+      "configuration_sha256": "0e2be325ec628e5b1531782eae97e5562a2f3533c296e7d19d54952074f86000",
       "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/corynebacterium-seeds13-293-folds0-4.exit",
       "integrity_status": "sqlite_ok_and_632_file_hash_manifest_written",
-      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-corynebacterium-10-seeds (checksum dry run 0 differences, 632 manifest files verified, SQLite ok with 100 finished children)"
-    },
-    {
-      "job_id": "capsprom-v4-cnnprom-bacillus-seeds13-293-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
+      "job_id": "capsprom-v4-cdbprom-corynebacterium-seeds13-293-folds0-4",
+      "last_checked_at_utc": "2026-10-27T12:30:00Z",
       "launcher": "nohup_setsidx1",
-      "remote_process_id": 552466,
-      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v8.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/bacillus-seeds13-293-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
-      "configuration": "configs/capsprom_campaign_release_v8.yaml",
-      "configuration_sha256": "025d46783b37ce188c16fac9b826f9d6bcf2477756bab490d2a4ce6c6eba8747",
-      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/bacillus-seeds13-293-folds0-4.log",
+      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/corynebacterium-seeds13-293-folds0-4.log",
+      "remote_process_id": 545810,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db"
       ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-10-27T12:15:38Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
+    },
+    {
+      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-bacillus-10-seeds (checksum dry run 0 differences, 934 manifest files verified, SQLite ok with 150 finished children)",
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cnnprom-prokaryotic-Bacillus"
       ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/bacillus-seeds13-293-folds0-4.exit",
-      "started_at_utc": "2026-10-27T12:34:41Z",
-      "last_checked_at_utc": "2026-10-27T12:52:00Z",
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v8.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/bacillus-seeds13-293-folds0-4.exit",
+      "configuration": "configs/capsprom_campaign_release_v8.yaml",
+      "configuration_sha256": "025d46783b37ce188c16fac9b826f9d6bcf2477756bab490d2a4ce6c6eba8747",
       "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/bacillus-seeds13-293-folds0-4.exit",
       "integrity_status": "sqlite_ok_and_934_file_hash_manifest_written",
-      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-bacillus-10-seeds (checksum dry run 0 differences, 934 manifest files verified, SQLite ok with 150 finished children)"
-    },
-    {
-      "job_id": "capsprom-v4-cdbprom-helicobacter-seeds13-293-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
+      "job_id": "capsprom-v4-cnnprom-bacillus-seeds13-293-folds0-4",
+      "last_checked_at_utc": "2026-10-27T12:52:00Z",
       "launcher": "nohup_setsidx1",
-      "remote_process_id": 559730,
-      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v9.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/helicobacter-seeds13-293-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
-      "configuration": "configs/capsprom_campaign_release_v9.yaml",
-      "configuration_sha256": "55e6848d66d68ab881856d1b6c6ae8288849dca30c9caaac79bddd5b6ac9cf7d",
-      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/helicobacter-seeds13-293-folds0-4.log",
+      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/bacillus-seeds13-293-folds0-4.log",
+      "remote_process_id": 552466,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db"
       ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-10-27T12:34:41Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
+    },
+    {
+      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-helicobacter-10-seeds (checksum dry run 0 differences, 1236 manifest files verified, SQLite ok with 200 finished children)",
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-helicobacter_pylori"
       ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/helicobacter-seeds13-293-folds0-4.exit",
-      "started_at_utc": "2026-10-27T13:09:53Z",
-      "last_checked_at_utc": "2026-10-27T13:28:00Z",
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v9.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/helicobacter-seeds13-293-folds0-4.exit",
+      "configuration": "configs/capsprom_campaign_release_v9.yaml",
+      "configuration_sha256": "55e6848d66d68ab881856d1b6c6ae8288849dca30c9caaac79bddd5b6ac9cf7d",
       "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/helicobacter-seeds13-293-folds0-4.exit",
       "integrity_status": "sqlite_ok_and_1236_file_hash_manifest_written",
-      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-helicobacter-10-seeds (checksum dry run 0 differences, 1236 manifest files verified, SQLite ok with 200 finished children)"
-    },
-    {
-      "job_id": "capsprom-v4-cdbprom-salmonella-seeds13-293-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
+      "job_id": "capsprom-v4-cdbprom-helicobacter-seeds13-293-folds0-4",
+      "last_checked_at_utc": "2026-10-27T13:28:00Z",
       "launcher": "nohup_setsidx1",
-      "remote_process_id": 567254,
-      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v10.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/salmonella-seeds13-293-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
-      "configuration": "configs/capsprom_campaign_release_v10.yaml",
-      "configuration_sha256": "52cdfca25d578717addb4d40660adec02a577f625da92b2906150ccb14efce1f",
-      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/salmonella-seeds13-293-folds0-4.log",
+      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/helicobacter-seeds13-293-folds0-4.log",
+      "remote_process_id": 559730,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db"
       ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-10-27T13:09:53Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
+    },
+    {
+      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-salmonella-10-seeds (checksum dry run 0 differences, 1538 manifest files verified, SQLite ok with 250 finished children)",
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-salmonella_typhimurium"
       ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/salmonella-seeds13-293-folds0-4.exit",
-      "started_at_utc": "2026-10-27T13:30:51Z",
-      "last_checked_at_utc": "2026-10-27T13:50:00Z",
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v10.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/salmonella-seeds13-293-folds0-4.exit",
+      "configuration": "configs/capsprom_campaign_release_v10.yaml",
+      "configuration_sha256": "52cdfca25d578717addb4d40660adec02a577f625da92b2906150ccb14efce1f",
       "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/salmonella-seeds13-293-folds0-4.exit",
       "integrity_status": "sqlite_ok_and_1538_file_hash_manifest_written",
-      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-salmonella-10-seeds (checksum dry run 0 differences, 1538 manifest files verified, SQLite ok with 250 finished children)"
-    },
-    {
-      "job_id": "capsprom-v4-cdbprom-amyloliquefaciens-seeds13-293-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
+      "job_id": "capsprom-v4-cdbprom-salmonella-seeds13-293-folds0-4",
+      "last_checked_at_utc": "2026-10-27T13:50:00Z",
       "launcher": "nohup_setsidx1",
-      "remote_process_id": 575172,
-      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v11.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/amyloliquefaciens-seeds13-293-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
-      "configuration": "configs/capsprom_campaign_release_v11.yaml",
-      "configuration_sha256": "0a4684ab673170b88630535c94abf88e48d90bcd81bda103b90ecbd28ab76f48",
-      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/amyloliquefaciens-seeds13-293-folds0-4.log",
+      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/salmonella-seeds13-293-folds0-4.log",
+      "remote_process_id": 567254,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db"
       ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-10-27T13:30:51Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
+    },
+    {
+      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-amyloliquefaciens-10-seeds (rsync --link-dest to the Salmonella snapshot, 1011 MB new space; checksum dry run 0 differences, 1840 manifest files verified, SQLite ok with 300 finished children)",
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-bacillus_amyloliquefaciens"
       ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/amyloliquefaciens-seeds13-293-folds0-4.exit",
-      "started_at_utc": "2026-10-27T14:02:38Z",
-      "last_checked_at_utc": "2026-10-27T14:20:00Z",
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v11.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/amyloliquefaciens-seeds13-293-folds0-4.exit",
+      "configuration": "configs/capsprom_campaign_release_v11.yaml",
+      "configuration_sha256": "0a4684ab673170b88630535c94abf88e48d90bcd81bda103b90ecbd28ab76f48",
       "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/amyloliquefaciens-seeds13-293-folds0-4.exit",
       "integrity_status": "sqlite_ok_and_1840_file_hash_manifest_written",
-      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-amyloliquefaciens-10-seeds (rsync --link-dest to the Salmonella snapshot, 1011 MB new space; checksum dry run 0 differences, 1840 manifest files verified, SQLite ok with 300 finished children)"
-    },
-    {
-      "job_id": "capsprom-v4-cdbprom-klebsiella-seeds13-293-folds0-4",
-      "status": "completed",
-      "server": "bioserver03",
+      "job_id": "capsprom-v4-cdbprom-amyloliquefaciens-seeds13-293-folds0-4",
+      "last_checked_at_utc": "2026-10-27T14:20:00Z",
       "launcher": "nohup_setsidx1",
-      "remote_process_id": 582331,
-      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v12.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/klebsiella-seeds13-293-folds0-4.exit",
-      "working_directory": "/home/lauro/workspace/capsprom",
-      "configuration": "configs/capsprom_campaign_release_v12.yaml",
-      "configuration_sha256": "a5217a4b481da19a8dea87cf33bf10147f090dbf2c5f4ab6a4c82ae9cc81514b",
-      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/klebsiella-seeds13-293-folds0-4.log",
+      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/amyloliquefaciens-seeds13-293-folds0-4.log",
+      "remote_process_id": 575172,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db"
       ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-10-27T14:02:38Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
+    },
+    {
+      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-klebsiella-10-seeds (rsync --link-dest to the amyloliquefaciens snapshot, 1013 MB new space; checksum dry run 0 differences, 2142 manifest files verified, SQLite ok with 350 finished children)",
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs/cdbprom-prokaryotic-klebisiella_pneumoniae"
       ],
-      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/klebsiella-seeds13-293-folds0-4.exit",
-      "started_at_utc": "2026-10-27T14:26:19Z",
-      "last_checked_at_utc": "2026-10-27T14:48:00Z",
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_bounded_canonical_tranche.py --contract configs/capsprom_basic_canonical_gpu_execution_v4.yaml --release configs/capsprom_campaign_release_v12.yaml --output-dir outputs/capsprom_basic_canonical_gpu_execution_v4 --exit-code-path outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/klebsiella-seeds13-293-folds0-4.exit",
+      "configuration": "configs/capsprom_campaign_release_v12.yaml",
+      "configuration_sha256": "a5217a4b481da19a8dea87cf33bf10147f090dbf2c5f4ab6a4c82ae9cc81514b",
       "exit_code": 0,
+      "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/klebsiella-seeds13-293-folds0-4.exit",
       "integrity_status": "sqlite_ok_and_2142_file_hash_manifest_written",
-      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-klebsiella-10-seeds (rsync --link-dest to the amyloliquefaciens snapshot, 1013 MB new space; checksum dry run 0 differences, 2142 manifest files verified, SQLite ok with 350 finished children)"
+      "job_id": "capsprom-v4-cdbprom-klebsiella-seeds13-293-folds0-4",
+      "last_checked_at_utc": "2026-10-27T14:48:00Z",
+      "launcher": "nohup_setsidx1",
+      "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/klebsiella-seeds13-293-folds0-4.log",
+      "remote_process_id": 582331,
+      "result_paths": [
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-10-27T14:26:19Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom"
     },
     {
-      "job_id": "capsprom-v4-release-queue-v13-v23",
-      "status": "completed",
-      "server": "bioserver03",
-      "launcher": "nohup_setsidx1_queue_driver",
-      "remote_process_id": 590554,
+      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-release-v13 ... capsprom-v4-release-v23 (hardlinked; each checksum dry run 0 differences, own manifest verified, SQLite ok)",
+      "checkpoint_paths": [
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs"
+      ],
       "command": "bash tmp/queue.sh 13 23 /home/lauro/backups/capsprom/capsprom-v4-klebsiella-10-seeds",
-      "working_directory": "/home/lauro/workspace/capsprom",
       "configuration": [
         "configs/capsprom_campaign_release_v13.yaml",
         "configs/capsprom_campaign_release_v14.yaml",
@@ -274,7 +269,26 @@
         "configs/capsprom_campaign_release_v22.yaml",
         "configs/capsprom_campaign_release_v23.yaml"
       ],
+      "exit_code": 0,
+      "exit_code_path": [
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v13.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v14.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v15.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v16.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v17.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v18.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v19.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v20.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v21.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v22.exit",
+        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v23.exit"
+      ],
+      "integrity_status": "per_release_verify_ok_sqlite_ok_900_finished_children_and_5476_file_hash_manifest_written",
+      "job_id": "capsprom-v4-release-queue-v13-v23",
+      "last_checked_at_utc": "2026-10-27T20:30:00Z",
+      "launcher": "nohup_setsidx1_queue_driver",
       "log_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/queue-v13-v23.log",
+      "remote_process_id": 590554,
       "result_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/plan_state.json",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/mlflow.db",
@@ -290,37 +304,24 @@
         "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v22.sha256",
         "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v23.sha256"
       ],
-      "checkpoint_paths": [
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs"
-      ],
-      "exit_code_path": [
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v13.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v14.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v15.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v16.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v17.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v18.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v19.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v20.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v21.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v22.exit",
-        "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/release-v23.exit"
-      ],
+      "server": "bioserver03",
       "started_at_utc": "2026-10-27T15:01:40Z",
-      "last_checked_at_utc": "2026-10-27T20:30:00Z",
+      "status": "completed",
       "stop_policy": "driver stops at the first failed preflight, tranche, readiness refresh, integrity check, manifest, or backup verification",
-      "exit_code": 0,
-      "integrity_status": "per_release_verify_ok_sqlite_ok_900_finished_children_and_5476_file_hash_manifest_written",
-      "backup": "bioserver04:/home/lauro/backups/capsprom/capsprom-v4-release-v13 ... capsprom-v4-release-v23 (hardlinked; each checksum dry run 0 differences, own manifest verified, SQLite ok)"
+      "working_directory": "/home/lauro/workspace/capsprom"
     },
     {
+      "backup": "/home/lauro/backups/capsprom/capsprom-v4-final-fit-release-v1 (written by the queue driver, which stops on failed backup verification)",
       "checkpoint_paths": [
         "outputs/capsprom_basic_canonical_gpu_execution_v4/jobs"
       ],
       "command": "bash tmp/final_fit_queue.sh /home/lauro/backups/capsprom/capsprom-v4-release-v23",
       "configuration": "configs/capsprom_final_fit_release_v1.yaml",
       "configuration_sha256": "39944a267f56cd11609a6e073270d6449f5f1d51284ef416828b580c870c4016",
+      "exit_code": 0,
       "exit_code_path": "outputs/capsprom_basic_canonical_gpu_execution_v4/remote_jobs/final-fit-release-v1.exit",
+      "finished_at_utc": "2026-10-28T23:44:25Z",
+      "integrity_status": "verify_ok_sqlite_ok_18_datasets_1080_completed_jobs_180_final_fits_external_test_not_accessed_5301_file_hash_manifest_written",
       "job_id": "capsprom-v4-final-fit-release-v1",
       "last_checked_at_utc": "2026-10-29T18:37:32Z",
       "launcher": "nohup_setsidx1_queue_driver",
@@ -336,97 +337,125 @@
       "server": "bioserver03",
       "started_at_utc": "2026-10-28T22:45:59Z",
       "status": "completed",
-      "finished_at_utc": "2026-10-28T23:44:25Z",
-      "exit_code": 0,
-      "integrity_status": "verify_ok_sqlite_ok_18_datasets_1080_completed_jobs_180_final_fits_external_test_not_accessed_5301_file_hash_manifest_written",
-      "backup": "/home/lauro/backups/capsprom/capsprom-v4-final-fit-release-v1 (written by the queue driver, which stops on failed backup verification)",
       "stop_policy": "driver stops at the first failed preflight, final fit, completion check, integrity check, manifest, or backup verification",
       "working_directory": "/home/lauro/workspace/capsprom"
     },
     {
-      "job_id": "capsprom-ecoli-pilot-v3-inner-folds",
-      "status": "completed",
-      "server": "bioserver03",
-      "launcher": "nohup_setsid_queue_driver",
-      "remote_process_id": 946281,
+      "checkpoint_paths": [
+        "outputs/cnnprom_ecoli_pilot_v3/capsprom_native/jobs",
+        "outputs/cnnprom_ecoli_pilot_v3/capsprom_genomic/jobs"
+      ],
       "command": "bash outputs/cnnprom_ecoli_pilot_v3/remote_jobs/inner_queue.sh",
-      "working_directory": "/home/lauro/workspace/capsprom_pilot_v3",
       "configuration": "configs/cnnprom_ecoli_pilot_inner_release_capsprom_native_v1.yaml; configs/cnnprom_ecoli_pilot_inner_release_capsprom_genomic_v1.yaml",
-      "snapshot_manifest_sha256": "4f0192107776dcc0124fe1c83411f3089005f42689a284269ccf63935a8eeefe",
+      "exit_code": 0,
+      "exit_code_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/native.exit; outputs/cnnprom_ecoli_pilot_v3/remote_jobs/genomic.exit",
+      "fetched_to": "outputs/cnnprom_ecoli_pilot_v3/remote_bioserver03 (all outputs, best.pt, and mlruns, hash verified; best.latest.pt left out)",
+      "finished_at_utc": "2026-11-06T22:14:10Z",
+      "integrity_status": "exit_0_both_tranches_sqlite_ok_100_inner_folds_completed_snapshot_unchanged_external_test_not_accessed_414_file_hash_manifest_written",
+      "job_id": "capsprom-ecoli-pilot-v3-inner-folds",
+      "last_checked_at_utc": "2026-11-06T22:20:00Z",
+      "launcher": "nohup_setsid_queue_driver",
       "log_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/inner_queue.log",
+      "remote_copy": "removed by the owner on 2026-11-06; confirmed absent from the host, with no pilot panel file left under the home directory",
+      "remote_process_id": 946281,
       "result_paths": [
         "outputs/cnnprom_ecoli_pilot_v3/capsprom_native/plan_state.json",
         "outputs/cnnprom_ecoli_pilot_v3/capsprom_genomic/plan_state.json",
         "outputs/cnnprom_ecoli_pilot_v3/mlflow.db"
       ],
-      "checkpoint_paths": [
-        "outputs/cnnprom_ecoli_pilot_v3/capsprom_native/jobs",
-        "outputs/cnnprom_ecoli_pilot_v3/capsprom_genomic/jobs"
-      ],
-      "exit_code_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/native.exit; outputs/cnnprom_ecoli_pilot_v3/remote_jobs/genomic.exit",
+      "server": "bioserver03",
+      "snapshot_manifest_sha256": "4f0192107776dcc0124fe1c83411f3089005f42689a284269ccf63935a8eeefe",
       "started_at_utc": "2026-11-06T21:40:45Z",
-      "last_checked_at_utc": "2026-11-06T22:20:00Z",
-      "finished_at_utc": "2026-11-06T22:14:10Z",
-      "exit_code": 0,
-      "integrity_status": "exit_0_both_tranches_sqlite_ok_100_inner_folds_completed_snapshot_unchanged_external_test_not_accessed_414_file_hash_manifest_written",
-      "fetched_to": "outputs/cnnprom_ecoli_pilot_v3/remote_bioserver03 (all outputs, best.pt, and mlruns, hash verified; best.latest.pt left out)",
-      "remote_copy": "removed by the owner on 2026-11-06; confirmed absent from the host, with no pilot panel file left under the home directory"
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom_pilot_v3"
     },
     {
-      "job_id": "cnnprom-ecoli-pilot-v3-inner-folds",
-      "status": "completed",
-      "server": "bioserver03",
-      "launcher": "nohup_setsid_queue_driver",
-      "remote_process_id": 954046,
+      "checkpoint_paths": [
+        "outputs/cnnprom_ecoli_pilot_v3/cnnprom_native/jobs",
+        "outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic/jobs"
+      ],
       "command": "bash outputs/cnnprom_ecoli_pilot_v3/remote_jobs/inner_queue.sh",
-      "working_directory": "/home/lauro/workspace/capsprom_pilot_cnnprom_v1",
       "configuration": "configs/cnnprom_ecoli_pilot_inner_release_cnnprom_native_v1.yaml; configs/cnnprom_ecoli_pilot_inner_release_cnnprom_genomic_v1.yaml",
-      "snapshot_manifest_sha256": "8d57e01bcd5dc78476c56e2eaf43ad34bf7a85db550ee631ff955a59f5b74b0a",
+      "exit_code": 0,
+      "exit_code_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/cnnprom_native.exit; outputs/cnnprom_ecoli_pilot_v3/remote_jobs/cnnprom_genomic.exit",
+      "fetched_to": "outputs/cnnprom_ecoli_pilot_v3/remote_bioserver03_cnnprom (all outputs, best.pt, and mlruns, hash verified; best.latest.pt left out)",
+      "integrity_status": "exit_0_both_tranches_sqlite_ok_100_inner_folds_completed_snapshot_unchanged_external_test_not_accessed_411_file_hash_manifest_verified",
+      "job_id": "cnnprom-ecoli-pilot-v3-inner-folds",
+      "last_checked_at_utc": "2026-11-06T23:42:52Z",
+      "launcher": "nohup_setsid_queue_driver",
       "log_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/inner_queue.log",
+      "remote_copy": "kept on the host by owner decision for now (R-095); holds the two training panels",
+      "remote_process_id": 954046,
       "result_paths": [
         "outputs/cnnprom_ecoli_pilot_v3/cnnprom_native/plan_state.json",
         "outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic/plan_state.json",
         "outputs/cnnprom_ecoli_pilot_v3/mlflow.db"
       ],
-      "checkpoint_paths": [
-        "outputs/cnnprom_ecoli_pilot_v3/cnnprom_native/jobs",
-        "outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic/jobs"
-      ],
-      "exit_code_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/cnnprom_native.exit; outputs/cnnprom_ecoli_pilot_v3/remote_jobs/cnnprom_genomic.exit",
+      "server": "bioserver03",
+      "snapshot_manifest_sha256": "8d57e01bcd5dc78476c56e2eaf43ad34bf7a85db550ee631ff955a59f5b74b0a",
       "started_at_utc": "2026-11-06T22:57:48Z",
-      "last_checked_at_utc": "2026-11-06T23:42:52Z",
-      "exit_code": 0,
-      "integrity_status": "exit_0_both_tranches_sqlite_ok_100_inner_folds_completed_snapshot_unchanged_external_test_not_accessed_411_file_hash_manifest_verified",
-      "fetched_to": "outputs/cnnprom_ecoli_pilot_v3/remote_bioserver03_cnnprom (all outputs, best.pt, and mlruns, hash verified; best.latest.pt left out)",
-      "remote_copy": "kept on the host by owner decision for now (R-095); holds the two training panels"
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom_pilot_cnnprom_v1"
     },
     {
-      "job_id": "cnnprom-ecoli-pilot-v3-final-fits",
-      "status": "completed",
-      "server": "bioserver03",
-      "launcher": "nohup_setsid_queue_driver",
-      "remote_process_id": 961670,
+      "checkpoint_paths": [
+        "*/jobs/*/seed-*/final-fit/best.pt in both working directories"
+      ],
       "command": "bash outputs/cnnprom_ecoli_pilot_v3/remote_jobs/final_queue.sh",
-      "working_directory": "/home/lauro/workspace/capsprom_pilot_cnnprom_v1; /home/lauro/workspace/capsprom_pilot_v3",
       "configuration": "configs/cnnprom_ecoli_pilot_final_release_{capsprom,cnnprom}_{native,genomic}_v1.yaml",
+      "exit_code": 0,
+      "exit_code_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/final_<model>_<condition>.exit in each working directory",
+      "fetched_to": "outputs/cnnprom_ecoli_pilot_v3/final_fits_bioserver03 (hash verified; fold folders and resume files left out)",
+      "finished_at_utc": "2026-11-07T00:33:41Z",
+      "integrity_status": "exit_0_four_tranches_sqlite_ok_40_final_fits_completed_checkpoint_hashes_match_external_test_not_accessed",
+      "job_id": "cnnprom-ecoli-pilot-v3-final-fits",
+      "last_checked_at_utc": "2026-11-07T00:33:50Z",
+      "launcher": "nohup_setsid_queue_driver",
       "log_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/final_queue.log",
+      "remote_copy": "both pilot folders still on the host, pending the owner decision",
+      "remote_process_id": 961670,
       "result_paths": [
         "/home/lauro/workspace/capsprom_pilot_v3/outputs/cnnprom_ecoli_pilot_v3/capsprom_native/plan_state.json",
         "/home/lauro/workspace/capsprom_pilot_v3/outputs/cnnprom_ecoli_pilot_v3/capsprom_genomic/plan_state.json",
         "/home/lauro/workspace/capsprom_pilot_cnnprom_v1/outputs/cnnprom_ecoli_pilot_v3/cnnprom_native/plan_state.json",
         "/home/lauro/workspace/capsprom_pilot_cnnprom_v1/outputs/cnnprom_ecoli_pilot_v3/cnnprom_genomic/plan_state.json"
       ],
-      "checkpoint_paths": [
-        "*/jobs/*/seed-*/final-fit/best.pt in both working directories"
-      ],
-      "exit_code_path": "outputs/cnnprom_ecoli_pilot_v3/remote_jobs/final_<model>_<condition>.exit in each working directory",
+      "server": "bioserver03",
       "started_at_utc": "2026-11-07T00:25:46Z",
-      "last_checked_at_utc": "2026-11-07T00:33:50Z",
-      "finished_at_utc": "2026-11-07T00:33:41Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom_pilot_cnnprom_v1; /home/lauro/workspace/capsprom_pilot_v3"
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/workspace/capsprom_b3_v1/data/coordinates/reference_alignment_b3_v1/b3_manifest.json (per-shard phases)",
+        "/home/lauro/workspace/capsprom_b3_v1/data/indexes/reference_alignment_b3_v1/"
+      ],
+      "command": "bash run_b3.sh (PYTHONPATH=src python scripts/align_unmapped_records.py --config configs/reference_alignment_b3_v1.yaml)",
+      "configuration": "configs/reference_alignment_b3_v1.yaml (sha256 7fb099aa6a742481a7c70eaca251f0d70dcac17c7a57ce482a5c6cfe7d9c335f, gate true)",
       "exit_code": 0,
-      "integrity_status": "exit_0_four_tranches_sqlite_ok_40_final_fits_completed_checkpoint_hashes_match_external_test_not_accessed",
-      "fetched_to": "outputs/cnnprom_ecoli_pilot_v3/final_fits_bioserver03 (hash verified; fold folders and resume files left out)",
-      "remote_copy": "both pilot folders still on the host, pending the owner decision"
+      "exit_code_path": "/home/lauro/workspace/capsprom_b3_v1/remote_jobs/b3.exit",
+      "fetched_to": "data/coordinates/reference_alignment_b3_v1 (hash verified; indexes and reference FASTA left on the host)",
+      "finished_at_utc": "2026-11-09T13:00:29Z",
+      "input_snapshot": "95 files sent by rsync, sha256 verified on the host; three out-of-scope CNNProm canonical files sent by a wide glob were deleted at about 12:16Z before launch",
+      "integrity_status": "exit_0_three_shards_finished_records_loci_sam_reads_hashes_match_manifest_module_hash_matches_local",
+      "job_id": "reference-alignment-b3-v1",
+      "last_checked_at_utc": "2026-11-09T14:05:41Z",
+      "launcher": "nohup_setsid_wrapper",
+      "log_path": "/home/lauro/workspace/capsprom_b3_v1/remote_jobs/b3.log",
+      "remote_copy": "snapshot, indexes (about 14 GB) and outputs still on the host, pending the owner decision",
+      "remote_process_id": 973284,
+      "result_paths": [
+        "/home/lauro/workspace/capsprom_b3_v1/data/coordinates/reference_alignment_b3_v1/b3_manifest.json",
+        "/home/lauro/workspace/capsprom_b3_v1/data/coordinates/reference_alignment_b3_v1/records_*.csv.gz",
+        "/home/lauro/workspace/capsprom_b3_v1/data/coordinates/reference_alignment_b3_v1/loci_*.csv.gz"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-09T12:16:59Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom_b3_v1"
     }
-  ]
+  ],
+  "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
+  "schema_version": 1,
+  "updated_at_utc": "2026-11-09T14:10:00Z"
 }
