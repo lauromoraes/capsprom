@@ -2986,6 +2986,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
   gain the field.
 - **State.** No contract, release, or run. Per-collection contracts stay pending.
 
+## R-130 · 2026-11-09 · Draft protocol for model groups and inner-fold selection
+
+- **Design (draft).** `specs/model_group_selection_protocol.md` organizes the models by
+  question: G0 cheap references, G1 published CNNProm, G2a matched CNN, G2b searched
+  CNN, and G3 capsule networks. Each group explores configurations only inside the
+  inner folds of evaluation protocol v5, and one locked configuration per group reaches
+  the test partition.
+- **Fixed in the draft.** Selection criterion (mean inner MCC, parameter-count
+  tie-break), equal budget for G2b and G3, an exploratory screening stage that ends with
+  frozen search spaces, a selection ledger per group, and the contrasts: primary G3
+  against G2a and G3 against G2b; secondary G3 against G0 and G1.
+- **Open.** Owner decisions D1 to D7 of the spec (selection scope, G0 scope, G2a
+  matching, selection seed, pruning, K and spaces, G1 in the G2b space).
+- **State.** No contract, run, or gate change. Declared before any search or test result.
+
 ## R-131 · 2026-11-09 · iPro-MP mapping v6: local run stopped, remote run launched
 
 - **Authorization.** The owner authorized mapping v6 (R-126). Before the run, `status`

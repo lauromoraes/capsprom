@@ -997,6 +997,9 @@ Current state:
   the 489 unmapped positives are excluded in the build with a reason (R-134, F-177). Next: stage C3, the E7/E9 audit,
   then the grouped build, its audit, the dependency audit, and E12, each authorized separately.
 
+- Design (2026-11-09, draft, R-130): model groups G0 to G3 and inner-fold selection
+  (`specs/model_group_selection_protocol.md`). Next: owner decisions D1 to D7, then
+  screening and per-group contracts, each authorized separately.
 ## Phase 5: Interpretability and Thesis Artifacts
 
 Status: planned.
