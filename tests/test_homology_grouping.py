@@ -17,6 +17,7 @@ from capsprom.data.homology_grouping import (
     partition_groups,
     run_mmseqs_search,
     unit_edges,
+    write_fasta,
 )
 
 
@@ -87,6 +88,13 @@ def test_alignment_edges_fail_when_a_query_reaches_the_hit_cap(tmp_path: Path):
 
     with pytest.raises(RuntimeError, match="max_seqs"):
         alignment_edges(hits, SearchSettings(max_seqs=3))
+
+
+def test_write_fasta_rejects_ids_that_mmseqs_would_truncate(tmp_path: Path):
+    records = [GroupingRecord("src:Benchmark Dataset/1.txt:0", "ACGT", 1, "u")]
+
+    with pytest.raises(ValueError, match="whitespace"):
+        write_fasta(records, tmp_path / "records.fasta")
 
 
 def test_groups_union_sources_and_report_mixed_labels_and_oversize():

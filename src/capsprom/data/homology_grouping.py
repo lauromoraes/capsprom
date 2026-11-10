@@ -82,6 +82,9 @@ class Grouping:
 
 
 def write_fasta(records: Sequence[GroupingRecord], path: Path) -> None:
+    # MMseqs2 keeps a header only up to its first whitespace, so such ids would collapse in the hits.
+    if any(not record.record_id or any(c.isspace() for c in record.record_id) for record in records):
+        raise ValueError("record ids passed to MMseqs2 must be non-empty and contain no whitespace")
     with Path(path).open("w", encoding="ascii", newline="\n") as handle:
         for record in records:
             handle.write(f">{record.record_id}\n{record.sequence}\n")

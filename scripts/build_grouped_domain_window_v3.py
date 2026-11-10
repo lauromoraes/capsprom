@@ -1,7 +1,10 @@
-"""Build the ledgered, homology-grouped 81-nt prokaryotic datasets of grouped build v3.
+"""Build the ledgered, homology-grouped 81-nt prokaryotic datasets (grouped builds v3 and v6).
 
 Each dataset is rebuilt from its canonical collection, checked for sequence
-equivalence with the pooled regenerated-v3 records, placed at every exact locus
+equivalence with the pooled regenerated-v3 records when the config names them
+(build v3; the iPro-MP datasets of build v6 have none and keep their released
+split as ``source_split``), after the declared record exclusions when the
+config lists them (``filters.declared_exclusion``), placed at every exact locus
 of its assembly, grouped by alignment, Hamming, and every-locus genomic-overlap
 edges (``configs/homology_grouping_v2.yaml``), and partitioned. A dataset is
 written to a staging directory and renamed when complete; ``build_state.json``
@@ -83,6 +86,9 @@ def _check_pins(config: dict) -> None:
         (config["build"]["evaluation_protocol"], config["build"]["evaluation_protocol_sha256"]),
         (config["inputs"]["canonical_manifest"], config["inputs"]["canonical_manifest_sha256"]),
     ]
+    exclusion = config["filters"].get("declared_exclusion")
+    if exclusion:
+        pins.append((exclusion["list"]["path"], exclusion["list"]["sha256"]))
     for path, expected in pins:
         if sha256_file(Path(path)) != expected:
             raise SystemExit(f"hash mismatch: {path}")
@@ -100,13 +106,19 @@ def _build(dataset, config, protocol, settings, mmseqs, root, target, config_sha
         raise ValueError(f"canonical hash mismatch: {canonical}")
     with gzip.open(canonical, "rt", encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    kept, removals, counts = rebuild_rows(rows, _crops(config, dataset))
+    exclusion = config["filters"].get("declared_exclusion")
+    excluded = None
+    if exclusion:
+        with Path(exclusion["list"]["path"]).open(encoding="utf-8", newline="") as handle:
+            excluded = {r["record_id"]: r["reason"] for r in csv.DictReader(handle) if r["collection_id"] == dataset["collection_id"]}
+    kept, removals, counts = rebuild_rows(rows, _crops(config, dataset), excluded)
     if {len(record.sequence) for record in kept} != {dataset["window_nt"]}:
         raise ValueError(f"{dataset_id}: rebuilt records are not {dataset['window_nt']} nt")
 
     v3_rows: list[tuple[int, str]] = []
     v3_partition: dict[tuple[int, str], str] = {}
-    for entry in dataset["equivalence_reference"]["files"]:
+    reference = dataset.get("equivalence_reference")
+    for entry in (reference or {}).get("files", []):
         path = Path(entry["path"])
         if sha256_file(path) != entry["sha256"]:
             raise ValueError(f"v3 file hash mismatch: {path}")
@@ -116,9 +128,17 @@ def _build(dataset, config, protocol, settings, mmseqs, root, target, config_sha
                 key = (int(row["label"]), row["sequence"].strip().upper())
                 v3_rows.append(key)
                 v3_partition[key] = split
-    equivalence = sequence_equivalence(kept, v3_rows)
-    if not equivalence["equal"] or len(v3_partition) != len(v3_rows):
-        raise RuntimeError(f"{dataset_id}: rebuild is not sequence-equivalent to the v3 records: {equivalence}")
+    if reference is not None:
+        equivalence = sequence_equivalence(kept, v3_rows)
+        if not equivalence["equal"] or len(v3_partition) != len(v3_rows):
+            raise RuntimeError(f"{dataset_id}: rebuild is not sequence-equivalent to the v3 records: {equivalence}")
+        split_column = "v3_partition"
+        split_of = {record.record_id: v3_partition[(record.label, record.sequence)] for record in kept}
+    else:
+        equivalence = {"not_applicable": dataset["equivalence_not_applicable"]}
+        split_column = "source_split"
+        released = {row["record_id"]: row["source_split"] for row in rows}
+        split_of = {record.record_id: released[record.record_id] for record in kept}
 
     genome = Path(dataset["assembly"]["genome_fasta"])
     if sha256_file(genome) != dataset["assembly"]["genome_fasta_sha256"]:
@@ -128,12 +148,17 @@ def _build(dataset, config, protocol, settings, mmseqs, root, target, config_sha
 
     staging = Path(tempfile.mkdtemp(prefix=f".{dataset_id}-", dir=root))
     try:
-        search = run_mmseqs_search(records, staging / "mmseqs", mmseqs, settings)
+        # The search sees positional aliases (r<index in kept order>), since record ids may contain
+        # whitespace that MMseqs2 would truncate (the iPro-MP ids, R-142); its edges are mapped back.
+        alias = [GroupingRecord(f"r{index}", r.sequence, r.label, f"r{index}") for index, r in enumerate(records)]
+        real = {a.record_id: r.record_id for a, r in zip(alias, records, strict=True)}
+        search = run_mmseqs_search(alias, staging / "mmseqs", mmseqs, settings)
         shutil.rmtree(staging / "mmseqs" / "tmp", ignore_errors=True)
         if search["binary_sha256"] != config["grouping"]["mmseqs2_binary_sha256"]:
             raise ValueError("MMseqs2 binary differs from the pinned binary")
+        aligned = {tuple(sorted((real[a], real[b]))) for a, b in alignment_edges(Path(search["hits"]), settings)}
         edges = {
-            "alignment": alignment_edges(Path(search["hits"]), settings),
+            "alignment": aligned,
             "hamming": hamming_edges(records, protocol["grouping"]["hamming_edge"]["max_mismatch_fraction"]),
             "genomic_overlap": every_locus_overlap_edges(loci, protocol["grouping"]["genomic_overlap_edge"]["minimum_shared_bases"]),
         }
@@ -162,12 +187,12 @@ def _build(dataset, config, protocol, settings, mmseqs, root, target, config_sha
 
         with (staging / "records.csv").open("w", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle)
-            writer.writerow(["record_id", "record_index", "source_class", "label", "sequence", "group", "partition", "v3_partition", "n_loci"])
+            writer.writerow(["record_id", "record_index", "source_class", "label", "sequence", "group", "partition", split_column, "n_loci"])
             for record in kept:
                 writer.writerow([
                     record.record_id, record.record_index, record.source_class, record.label, record.sequence,
                     groups.group_of[record.record_id], assignment[record.record_id],
-                    v3_partition[(record.label, record.sequence)], len(loci[record.record_id]),
+                    split_of[record.record_id], len(loci[record.record_id]),
                 ])
         with (staging / "loci.csv").open("w", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle)
@@ -205,7 +230,7 @@ def _build(dataset, config, protocol, settings, mmseqs, root, target, config_sha
             "records": len(kept),
             "test_records_by_label": {str(label): sum(r.label == label for r in test) for label in (0, 1)},
             "grouping": {**report, "cross_partition_edges": crossing},
-            "mmseqs": {k: search[k] for k in ("binary_sha256", "version", "command_line", "hits_sha256")},
+            "mmseqs": {**{k: search[k] for k in ("binary_sha256", "version", "command_line", "hits_sha256")}, "query_ids": "r<index in records.csv order>"},
             "config_sha256": config_sha256,
             "outputs": {name: sha256_file(staging / name) for name in ("records.csv", "loci.csv", "ledger.json")},
         }

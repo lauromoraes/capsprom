@@ -1,0 +1,720 @@
+build:
+  name: grouped-domain-window-v6
+  version: 6.0.0
+  status: execution_enabled
+  research_log: R-141
+  scope: >-
+    The 23 iPro-MP 81-nt collections (Su et al., 2025; R-118, R-120). Builds v3
+    (13 prokaryotic datasets), v4 and v5 (eukaryotic stream) are unchanged.
+    Following B2 (R-120), each dataset carries `analysis_scope`: `primary` for
+    the 17 collections outside the approved dependency clusters, and
+    `sensitivity` for the 6 inside them (9, 10, 12, 13, 16, 23).
+  evaluation_protocol: configs/evaluation_protocol_v5.yaml
+  evaluation_protocol_sha256: f0e7b3439440e9668e20a1547c9f2c453f1df496d50ed4380b14eb6b62df72a6
+  condition: orig
+  protocol: common
+  comparability: not_comparable
+  comparability_reason: >-
+    Common project protocol with homology-grouped partitions, not the released
+    iPro-MP random 4:1 split (B1, R-120; specs/dataset_condition_policy.md §3
+    and §5). The released split is kept per record as `source_split` for a
+    later `pub` reproduction only.
+  dataset_identity_pattern: <collection_id>.orig-common-v1
+  rationale: >-
+    The released split is random per class with no grouping (R-118), so the
+    collections are regrouped with the every-locus overlap edge of homology
+    grouping v2, as build v3 did for the 13 prokaryotic datasets. Each dataset
+    is rebuilt from its canonical collection, so that every row keeps its
+    acquired record_id and every removal is listed in a ledger. There is no
+    earlier assembled build of these collections, so no sequence-equivalence
+    reference applies.
+  sequence_access: >-
+    The build reads the released train and test files, through the canonical
+    tables, for sequence identity and coordinates only; the released split is
+    not used for grouping or assignment. No model output is read.
+
+inputs:
+  canonical_manifest: data/canonical/source_canonicalization_v1/canonical_manifest.json
+  canonical_manifest_sha256: 9fe13870fddbd8764c226505697b3c2a78ca443f5c760fccb4d9e6f16cdc737b
+  canonicalization_config: configs/source_canonicalization_v1.yaml
+  canonicalization_config_sha256: eb5460a0c3322f508576ea8b10d6a741296e36238ea75e0a1326363264f89991
+  mapping: {config: configs/reference_coordinate_mapping_v6.yaml, sha256: 314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92, manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6}
+  eligibility_audit: {config: configs/prokaryotic_eligibility_audit_v3.yaml, sha256: b07b3fce471ec21ecbfc8c0a730efe42eabde0e80f4467dc83dbedd37bb5d0ff, e7_csv_sha256: 2df0e5e3bb2ad2bde958c50542319dfdfcaf8e96b9a5644fa70a9eeefb03ae4e}
+
+filters:
+  declared_exclusion:
+    class: filtering
+    rule: remove first every record on the pinned list, with its reason; never relabel
+    list:
+      path: manifests/provenance/ipro_mp_record_exclusions_v1/exclusions.csv
+      sha256: 5190b4437024f1ed96117228ed7a816028bae6c6658bb3a5788b242655dc17cd
+    criterion: E7
+    findings: [F-173, F-174, F-177, F-179]
+    decision: R-134
+    expected_effect: 489 positives (8 origin_spanning_window, 1 no_exact_locus, 480 not_in_declared_assembly)
+  length_exclusion:
+    class: filtering
+    rule: drop records whose canonical length_matches_expected is false; never crop or pad
+    expected_length_source: configs/source_canonicalization_v1.yaml
+    criterion: E8
+  cross_label_collision:
+    class: filtering
+    rule: after the crop, remove every occurrence of a forward-exact sequence carried by both labels
+    criterion: E3
+    expected_effect: the 342 records of the 171 cross-label sequences (F-163)
+  within_class_duplicate:
+    class: filtering
+    rule: >-
+      after the crop, keep the first record per label and sequence in
+      record_index order; record_index restarts in each released file, and ties
+      keep the canonical table order (train file before test file)
+    criterion: E4
+  strict_dna:
+    class: filtering
+    rule: remove records whose cropped window contains a base other than A, C, G, T
+    criterion: E2
+    expected_effect: the 8 H. pylori records with non-DNA symbols
+
+crop_rules:
+  ipro_mp_native_81:
+    positive: {start: 0, end: 81, class: protocol_transformation, anchor: native_tss_index_60, anchor_evidence: source_declared_window_F-179}
+    negative_cds: {start: 0, end: 81, class: protocol_transformation, construction_evidence: native_window}
+    negative_intergenic: {start: 0, end: 81, class: protocol_transformation, construction_evidence: native_window}
+
+grouping:
+  protocol: configs/homology_grouping_v2.yaml
+  protocol_sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
+  edges: [alignment, hamming, genomic_overlap]
+  genomic_overlap_rule: every_exact_both_strand_locus_on_all_contigs_min_shared_1_nt
+  mmseqs2_binary_sha256: b7ef6e0e33df5dd4fa9cf988cbd8b4988c11a3a1255d2c377f13e1bb40c157fb
+  test_fraction: 0.2
+  assignment_seed: 42
+  inner_folds: 5
+  inner_fold_seed: 42
+  oversized_component_action: block_and_review
+  required_cross_partition_edges: 0
+  known_limits:
+    - Windows that span a contig origin are not searched (R-083); the 8 such iPro-MP positives are excluded (R-134).
+    - The 1-nt overlap rule is under review for the eukaryotic builds (R-128, R-135); it is kept here as in build v3 for the prokaryotic datasets. If a dataset blocks on the 0.20 component limit, the build stops for an owner review of that dataset, and nothing is partitioned.
+
+prerequisites_before_build_enabled:
+  - mapping v6 completed and merged (R-132)
+  - declared exclusion list of R-134 written and pinned (R-139)
+  - prokaryotic_eligibility_audit_v3 completed, E7 23 of 23 (F-179), organism.verified_organism filled from it
+  - owner authorization of this build
+
+output_root: data/processed/assembled_datasets/grouped_domain_window_v6
+outputs_per_dataset: [records.csv, loci.csv, ledger.json, build_manifest.json]
+resume: per-dataset staging directory renamed on completion; build_state.json rewritten atomically after each dataset
+
+execution_gates:
+  build_enabled: true
+  training_enabled: false
+  confirmatory_use_enabled: false
+
+datasets:
+- dataset_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+  analysis_scope: primary
+  collection_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-01-acinetobacter-baumannii-atcc-17978.csv.gz
+    sha256: 4f2e5fcdbfe4c1f4d6d39e4dabb1e49c86119d6e48907f11085fdd13dd228243
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000015425.1
+    assembly_evidence: declared
+    declared_accession: CP000521.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-01-acinetobacter-baumannii-atcc-17978/GCF_000015425.1_ASM1542v1_genomic.fna.gz
+    genome_fasta_sha256: ac7ff42fa7bd113b70de8ec91920168af66e21fcb8d9297995b74a5f54e352b2
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Acinetobacter baumannii ATCC 17978 (CP000521.1)
+    verified_organism: Acinetobacter baumannii ATCC 17978 chromosome
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000015425.1
+    designation_conflict: none
+- dataset_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+  analysis_scope: primary
+  collection_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-02-bradyrhizobium-japonicum-usda-110.csv.gz
+    sha256: 122fcdef13bd4c9f2c4921d967263b57c84c21308b995101f9019bd27d68d114
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000011365.1
+    assembly_evidence: declared
+    declared_accession: NC_004463.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-02-bradyrhizobium-japonicum-usda-110/GCF_000011365.1_ASM1136v1_genomic.fna.gz
+    genome_fasta_sha256: b93409f681abf0d23988ae7fd73fc1676bd998e065ea6f403731aaa3f2832276
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+    - NCBI organism name is Bradyrhizobium diazoefficiens USDA 110 (R-124)
+  organism:
+    source_designation: Bradyrhizobium japonicum USDA 110 (NC_004463.1)
+    verified_organism: Bradyrhizobium diazoefficiens USDA 110
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000011365.1
+    designation_conflict: 'species name: NCBI names USDA 110 Bradyrhizobium diazoefficiens (R-124, F-179)'
+- dataset_id: ipro-mp-03-burkholderia-cenocepacia-j2315
+  analysis_scope: primary
+  collection_id: ipro-mp-03-burkholderia-cenocepacia-j2315
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-03-burkholderia-cenocepacia-j2315.csv.gz
+    sha256: 7f714a11f7b7fe46a3fed7071a2f7ecdeff929be31b59515adeecc791f2e4df6
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000009485.1
+    assembly_evidence: declared
+    declared_accession: AM747720.1,AM747721.1,AM747722.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-03-burkholderia-cenocepacia-j2315/GCF_000009485.1_ASM948v1_genomic.fna.gz
+    genome_fasta_sha256: c20be276e2c3d39f867ceb3146b10f4808743fe103f49afc6a975c43f897d523
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+    - Table 3 lists three replicons; the assembly also holds the plasmid
+  organism:
+    source_designation: Burkholderia cenocepacia J2315 (AM747720.1;AM747721.1;AM747722.1)
+    verified_organism: Burkholderia cenocepacia J2315 chromosome 1
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009485.1
+    designation_conflict: none
+- dataset_id: ipro-mp-04-campylobacter-jejuni-rm1221
+  analysis_scope: primary
+  collection_id: ipro-mp-04-campylobacter-jejuni-rm1221
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-04-campylobacter-jejuni-rm1221.csv.gz
+    sha256: 68cc5104631dac93e1b6f66d6cca2dfbe1f6b39128087b230633721246f0468e
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000011865.1
+    assembly_evidence: declared
+    declared_accession: NC_003912.7
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-04-campylobacter-jejuni-rm1221/GCF_000011865.1_ASM1186v1_genomic.fna.gz
+    genome_fasta_sha256: af5a19817a3cec9362faabfd94a73fce514ad2fd43b9bed9a9c29765d885f29c
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Campylobacter jejuni RM1221 (NC_003912.7)
+    verified_organism: Campylobacter jejuni RM1221
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000011865.1
+    designation_conflict: none
+- dataset_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116
+  analysis_scope: primary
+  collection_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.csv.gz
+    sha256: 1e69739d1cf7ec7e57ea3c1447310b4d53999d5e9eb96b92e5b1bac9f073e26c
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000017905.1
+    assembly_evidence: declared
+    declared_accession: NC_009839.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-05-campylobacter-jejuni-81116/GCF_000017905.1_ASM1790v1_genomic.fna.gz
+    genome_fasta_sha256: f8d4871c0ee5683032e5e4930281eecea7e8830f71d1e7d8227beb01fc557ba2
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Campylobacter jejuni subsp. jejuni 81116 (NC_009839.1)
+    verified_organism: Campylobacter jejuni subsp. jejuni 81116
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000017905.1
+    designation_conflict: none
+- dataset_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176
+  analysis_scope: primary
+  collection_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.csv.gz
+    sha256: 1e170f973ce8dbff7d3d1b70a23de7bb370cdca7803c41bad675d3619f973697
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000015525.1
+    assembly_evidence: declared
+    declared_accession: NC_008787.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-06-campylobacter-jejuni-81-176/GCF_000015525.1_ASM1552v1_genomic.fna.gz
+    genome_fasta_sha256: 92bbc9065617b29e86dcea10a79cdb65fee8610d2c9777d96b332e26aef3d003
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Campylobacter jejuni subsp. jejuni 81-176 (NC_008787.1)
+    verified_organism: Campylobacter jejuni subsp. jejuni 81-176
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000015525.1
+    designation_conflict: none
+- dataset_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168
+  analysis_scope: primary
+  collection_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.csv.gz
+    sha256: ad8a0c6515113f4596c6a8c59d92f536aed7db978b506183c627ad1dff2ddc8a
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000009085.1
+    assembly_evidence: declared
+    declared_accession: NC_002163.1
+    genome_fasta: data/acquired/reference_acquisition_v12/refseq-campylobacter-jejuni-nctc11168/GCF_000009085.1_ASM908v1_genomic.fna.gz
+    genome_fasta_sha256: 1a0c7e733310de29a6c715cf5e6825727f9ba3c9718b504cd5f5af03591599d9
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Campylobacter jejuni subsp. jejuni NCTC 11168 (NC_002163.1)
+    verified_organism: Campylobacter jejuni subsp. jejuni NCTC 11168 = ATCC 700819 chromosome
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009085.1
+    designation_conflict: none
+- dataset_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+  analysis_scope: primary
+  collection_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.csv.gz
+    sha256: 3efd549ea391e5f639cc70c1bafee532e3da9d212509fca3ab26fab0929133cd
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000195815.1
+    assembly_evidence: declared
+    declared_accession: NC_002935.2
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129/GCF_000195815.1_ASM19581v1_genomic.fna.gz
+    genome_fasta_sha256: 6d365d6cb76ae2aa68856b233cd36e09eb7992e003d0aa55b11a612323c0b002
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Corynebacterium diphtheriae NCTC 13129 (NC_002935.2)
+    verified_organism: Corynebacterium diphtheriae NCTC 13129
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000195815.1
+    designation_conflict: none
+- dataset_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032
+  analysis_scope: sensitivity
+  collection_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-09-corynebacterium-glutamicum-atcc-13032.csv.gz
+    sha256: 4373044feed4f39dc5246f7256e2edd278b041387e1047955ec27d20c7ac4388
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000196335.1
+    assembly_evidence: declared
+    declared_accession: BX927147.1
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-corynebacterium-glutamicum-bielefeld/GCF_000196335.1_ASM19633v1_genomic.fna.gz
+    genome_fasta_sha256: 764a2da6ee95e744e7923a9822b6f5ecba31ab97b54e80b9bf278b25feaa9fa2
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Corynebacterium glutamicum ATCC 13032 (BX927147.1)
+    verified_organism: Corynebacterium glutamicum ATCC 13032
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000196335.1
+    designation_conflict: none
+- dataset_id: ipro-mp-10-escherichia-coli-k-12-mg1655
+  analysis_scope: sensitivity
+  collection_id: ipro-mp-10-escherichia-coli-k-12-mg1655
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-10-escherichia-coli-k-12-mg1655.csv.gz
+    sha256: 88309fc1bbea176703b62b3c69b5479cf716b207c0099308feeb8933793568af
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000005845.2
+    assembly_evidence: declared
+    declared_accession: NC_000913.3
+    genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.fna.gz
+    genome_fasta_sha256: a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Escherichia coli K-12 MG1655 (NC_000913.3)
+    verified_organism: Escherichia coli str. K-12 substr. MG1655
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000005845.2
+    designation_conflict: none
+- dataset_id: ipro-mp-11-haloferax-volcanii-ds2
+  analysis_scope: primary
+  collection_id: ipro-mp-11-haloferax-volcanii-ds2
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-11-haloferax-volcanii-ds2.csv.gz
+    sha256: 6ff779b43d8ccbad1a895223a1ae3213ec8a7a1d8cfc71faa58c3b68a2534b05
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000025685.1
+    assembly_evidence: declared
+    declared_accession: NC_013967.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-11-haloferax-volcanii-ds2/GCF_000025685.1_ASM2568v1_genomic.fna.gz
+    genome_fasta_sha256: 7bb37b065dfeeea1802b24a08cdae400f08203d821a89896282dcb3adcb9ef91
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Haloferax volcanii DS2 (NC_013967.1)
+    verified_organism: Haloferax volcanii DS2
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000025685.1
+    designation_conflict: none
+- dataset_id: ipro-mp-12-helicobacter-pylori-26695
+  analysis_scope: sensitivity
+  collection_id: ipro-mp-12-helicobacter-pylori-26695
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-12-helicobacter-pylori-26695.csv.gz
+    sha256: f68944a36868a61b49a55670de013088fa0f25d9d4e6bf6ca1c81a6ab484e12c
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000008525.1
+    assembly_evidence: declared
+    declared_accession: NC_000915.1
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-helicobacter-pylori-26695-1997/GCF_000008525.1_ASM852v1_genomic.fna.gz
+    genome_fasta_sha256: da612556546f9704dabaa8a394b6687bd75acbb2c631d2fb0bebbf489d537425
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+    - NC_000915.1 is suppressed at NCBI; GCF_000008525.1 still holds it (R-120)
+  organism:
+    source_designation: Helicobacter pylori 26695 (NC_000915.1)
+    verified_organism: Helicobacter pylori 26695
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000008525.1
+    designation_conflict: none
+- dataset_id: ipro-mp-13-nostoc-sp-pcc-7120
+  analysis_scope: sensitivity
+  collection_id: ipro-mp-13-nostoc-sp-pcc-7120
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-13-nostoc-sp-pcc-7120.csv.gz
+    sha256: b127f44cc22de87d5177e4c8e54c9a3154c957befa3866bf6e0d777c9f9d32f0
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000009705.1
+    assembly_evidence: declared
+    declared_accession: NC_003272.1
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.fna.gz
+    genome_fasta_sha256: afff1e4da3f0816a22c2510b0a82217ada02ae81148367abd327435b52657e12
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Nostoc sp. PCC 7120 (NC_003272.1)
+    verified_organism: Nostoc sp. PCC 7120 = FACHB-418
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009705.1
+    designation_conflict: none
+- dataset_id: ipro-mp-14-paenibacillus-riograndensis-sbr5
+  analysis_scope: primary
+  collection_id: ipro-mp-14-paenibacillus-riograndensis-sbr5
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-14-paenibacillus-riograndensis-sbr5.csv.gz
+    sha256: 13d0c590cfa9bcee54808d9564363888b29580f32d955dca125a32917d5f1c9a
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000981585.1
+    assembly_evidence: declared
+    declared_accession: NZ_LN831776.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-14-paenibacillus-riograndensis-sbr5/GCF_000981585.1_SBR5_T__genomic.fna.gz
+    genome_fasta_sha256: b7fb1fc670cbe40a16ba174a94d61382fef88d0ddfc5641758fe831ec318dbdf
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Paenibacillus riograndensis SBR5 (NZ_LN831776.1)
+    verified_organism: Paenibacillus riograndensis SBR5 isolate SBR5(T) chromosome I
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000981585.1
+    designation_conflict: none
+- dataset_id: ipro-mp-15-pseudomonas-putida-kt2440
+  analysis_scope: primary
+  collection_id: ipro-mp-15-pseudomonas-putida-kt2440
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-15-pseudomonas-putida-kt2440.csv.gz
+    sha256: d7eae8fc0302ba22fae28a0ff6278d1f1287a8fa110a5513ae53705df4ad3d95
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000007565.1
+    assembly_evidence: declared
+    declared_accession: NC_002947.3
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_genomic.fna.gz
+    genome_fasta_sha256: 668dc1e806f6a6b6e00f3423219b4fdeaa5d826c9125051d80d2298f7b87c3e6
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+    - NC_002947.3 is replaced by NC_002947.4; GCF_000007565.1 holds the Table 3 version
+  organism:
+    source_designation: Pseudomonas putida KT2440 (NC_002947.3)
+    verified_organism: Pseudomonas putida KT2440 chromosome
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000007565.1
+    designation_conflict: none
+- dataset_id: ipro-mp-16-shigella-flexneri-5a-m90t
+  analysis_scope: sensitivity
+  collection_id: ipro-mp-16-shigella-flexneri-5a-m90t
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-16-shigella-flexneri-5a-m90t.csv.gz
+    sha256: 26b46c289c9a456691a0ce50d1640f900f5c95dbaa421802d3a20376fb2b18c9
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_004799585.1
+    assembly_evidence: declared
+    declared_accession: NZ_CP037923.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-16-shigella-flexneri-5a-m90t/GCF_004799585.1_ASM479958v1_genomic.fna.gz
+    genome_fasta_sha256: c13b849b410b5501d114185fa65eea92a4a142492bd7c7a91db9d923641ff1af
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Shigella flexneri 5a M90T (NZ_CP037923.1)
+    verified_organism: Shigella flexneri 5a str. M90T chromosome
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_004799585.1
+    designation_conflict: none
+- dataset_id: ipro-mp-17-sinorhizobium-meliloti-1021
+  analysis_scope: primary
+  collection_id: ipro-mp-17-sinorhizobium-meliloti-1021
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-17-sinorhizobium-meliloti-1021.csv.gz
+    sha256: 2d7bf7c765f5c2a9dd122ef1496295f8f54284876d0aca2fb081fb24941906ed
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000006965.1
+    assembly_evidence: declared
+    declared_accession: NC_003047.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-17-sinorhizobium-meliloti-1021/GCF_000006965.1_ASM696v1_genomic.fna.gz
+    genome_fasta_sha256: 0b2923f6dd0f52f0641981b224c3d820613b80f40bd3084c30129fd5e56b0a71
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+    - Table 3 lists the chromosome only; the assembly also holds pSymA and pSymB
+  organism:
+    source_designation: Sinorhizobium meliloti 1021 (NC_003047.1)
+    verified_organism: Sinorhizobium meliloti 1021
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000006965.1
+    designation_conflict: none
+- dataset_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+  analysis_scope: primary
+  collection_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.csv.gz
+    sha256: affd1dadd6d46d6d93200fd3ba4d579fe5cbb763f5954e580cc5d9a03960e2de
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000011265.1
+    assembly_evidence: declared
+    declared_accession: NC_003923.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-18-staphylococcus-aureus-mw2/GCF_000011265.1_ASM1126v1_genomic.fna.gz
+    genome_fasta_sha256: ae3ba9b8613873a0c91f2a9859d0b9abdf13cc3dc06429ab795ce6057d08836c
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Staphylococcus aureus subsp. aureus MW2 (NC_003923.1)
+    verified_organism: Staphylococcus aureus subsp. aureus MW2
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000011265.1
+    designation_conflict: none
+- dataset_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+  analysis_scope: primary
+  collection_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-19-staphylococcus-epidermidis-atcc-12228.csv.gz
+    sha256: 0d88ada8b2fe900fa49035d011bac62e5fcfe629a93c91b41b5dde4b5b797180
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000007645.1
+    assembly_evidence: declared
+    declared_accession: NC_004461.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-19-staphylococcus-epidermidis-atcc-12228/GCF_000007645.1_ASM764v1_genomic.fna.gz
+    genome_fasta_sha256: c2c6c8f0264d419870899deaa6605c96512e99a971b4782b87e7285faadef96e
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Staphylococcus epidermidis ATCC 12228 (NC_004461.1)
+    verified_organism: Staphylococcus epidermidis ATCC 12228
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000007645.1
+    designation_conflict: none
+- dataset_id: ipro-mp-20-synechococcus-elongatus-pcc-7942
+  analysis_scope: primary
+  collection_id: ipro-mp-20-synechococcus-elongatus-pcc-7942
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-20-synechococcus-elongatus-pcc-7942.csv.gz
+    sha256: 927af74625a7e971e1fc3161597343f05129b919d7fd4741853561edf014b893
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000012525.1
+    assembly_evidence: declared
+    declared_accession: CP000100.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-20-synechococcus-elongatus-pcc-7942/GCF_000012525.1_ASM1252v1_genomic.fna.gz
+    genome_fasta_sha256: 8d6304e54d3f6576b2d0b10e27a700f4f9442617de3cda47970b0c6fc6ed1615
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+    - NCBI organism name is Synechococcus elongatus PCC 7942 = FACHB-805 (R-124)
+  organism:
+    source_designation: Synechococcus elongatus PCC 7942 (CP000100.1)
+    verified_organism: Synechococcus elongatus PCC 7942 = FACHB-805
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000012525.1
+    designation_conflict: none
+- dataset_id: ipro-mp-21-thermococcus-kodakarensis-kod1
+  analysis_scope: primary
+  collection_id: ipro-mp-21-thermococcus-kodakarensis-kod1
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-21-thermococcus-kodakarensis-kod1.csv.gz
+    sha256: 4a3505c62b001c4a691250771d6aa112d0fc9267ed1e99060aee1714b242ae22
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000009965.1
+    assembly_evidence: declared
+    declared_accession: NC_006624.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-21-thermococcus-kodakarensis-kod1/GCF_000009965.1_ASM996v1_genomic.fna.gz
+    genome_fasta_sha256: 0786ff66a66b23545e6e183a5662c492cedc3c7adf075ff8dfa54665bf743eb6
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Thermococcus kodakarensis KOD1 (NC_006624.1)
+    verified_organism: Thermococcus kodakarensis KOD1
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009965.1
+    designation_conflict: none
+- dataset_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+  analysis_scope: primary
+  collection_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.csv.gz
+    sha256: 7ea2ba778126d87ae26a45ffbec5f3fc1daffe95989c2409579872242b37529e
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000070605.1
+    assembly_evidence: declared
+    declared_accession: AM920689.1
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_genomic.fna.gz
+    genome_fasta_sha256: 2624a4fbe4a14afc7af0c8dfefdf0722b8858d7ca33f287a7a615c32acb13f4d
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Xanthomonas campestris pv. campestris B100 (AM920689.1)
+    verified_organism: Xanthomonas campestris pv. campestris
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000070605.1
+    designation_conflict: header omits strain B100; the assembly GCF_000070605.1 is B100 (F-179)
+- dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+  analysis_scope: sensitivity
+  collection_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+  window_nt: 81
+  crop_rule: ipro_mp_native_81
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.csv.gz
+    sha256: 22d43a15f542e8936686c54fb00cf17a7a48a5077ef21c1deddc11dc96e6d2d8
+  equivalence_not_applicable: no earlier assembled build of this collection; the released iPro-MP split is kept as source_split
+  assembly:
+    assembly: GCF_000009045.1
+    assembly_evidence: declared
+    declared_accession: NC_000964.3
+    genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.fna.gz
+    genome_fasta_sha256: 1a9e4f66533db783e9ecb6727355993a16a00ef36fa512dcac2de39eff1ae8c5
+    evidence:
+    - R-120
+    - R-124
+    - F-172
+  organism:
+    source_designation: Bacillus subtilis subsp. subtilis 168 (NC_000964.3)
+    verified_organism: Bacillus subtilis subsp. subtilis str. 168
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009045.1
+    designation_conflict: none
+

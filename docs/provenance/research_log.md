@@ -3246,3 +3246,105 @@ positives come from the reference, negatives from 1990s GenBank clones.
   and *X. campestris* B100 rests on the assembly, not the header.
 - **Next.** Stage C4, the grouped build. It needs a design and the next free build
   version, and it reads the same exclusion list. It is authorized separately.
+
+## R-141 · 2026-11-10 · iPro-MP grouped build v6 (stage C4, design)
+
+- **Contract.** `configs/grouped_domain_window_build_v6.yaml` (SHA-256 `4bf57ca5…`; gate
+  `build_enabled: false`; training and confirmatory use false). Version 6 is the next
+  free build number; v4 and v5 belong to the eukaryotic stream. All 54 pins match:
+  - homology grouping v2 (`27209155…`) and evaluation protocol v5 (`f0e7b343…`);
+  - the canonical manifest (`9fe13870…`);
+  - mapping v6 (`314fc2c0…`, manifest `edd2e074…`);
+  - audit v3 (`b07b3fce…`, e7.csv `2df0e5e3…`);
+  - the exclusion list (`5190b443…`);
+  - 23 canonical tables and 23 assembly FASTA files.
+  With the gate false, the builder stops before reading any record.
+- **Design.**
+  - **Scope.** All 23 collections. Each carries `analysis_scope`: `primary` for the 17
+    collections outside approved clusters, and `sensitivity` for 9, 10, 12, 13, 16,
+    and 23 (B2).
+  - **Filters**, in order:
+    1. `declared_exclusion`: the 489 records of R-134, with their reasons;
+    2. length (E8);
+    3. cross-label collision (E3; expected to remove the 342 records of F-163);
+    4. within-class duplicate (E4);
+    5. strict DNA (E2; the 8 *H. pylori* records).
+    Within-class duplicates keep the first record in `record_index` order. Since
+    `record_index` restarts in each released file, ties keep the canonical order,
+    train before test.
+  - **Crop.** All three source classes are native 81-nt windows.
+  - **Grouping.** As in build v3: alignment, Hamming, and every-locus genomic overlap of
+    at least 1 nt; test fraction 0.2, seed 42, 5 inner folds; block-and-review above
+    0.20; zero crossing edges required.
+  - **Released split.** Kept per record as `source_split`, for a later `pub`
+    reproduction only (B1). There is no sequence-equivalence reference, since no earlier
+    build of these collections exists.
+  - **Organism.** `organism.verified_organism` is filled from F-179.
+- **Code.**
+  - `prokaryotic_rebuild.rebuild_rows` takes optional declared exclusions, run as a
+    first stage. An excluded ID missing from the rows is an error. The new stage is
+    ledgered with counts before and after.
+  - `scripts/build_grouped_domain_window_v3.py` takes an optional equivalence
+    reference, writes `source_split` when the reference is absent, and accepts the
+    pinned exclusion list. Build v3 behaviour is unchanged.
+  - There is a new fixture test in `tests/test_prokaryotic_rebuild.py`.
+- **Risk.** The 1-nt overlap rule made Human non-TATA block in build v4 (R-128). The
+  iPro-MP windows sit at dense PPD TSSs and sample CDS and intergenic regions of small
+  genomes, so a large overlap component is possible in the biggest collections
+  (*B. japonicum* 44k and *S. meliloti* 43k records). The build then stops on that
+  dataset by design and partitions nothing. Build v3's largest group was 1.38%.
+- **Execution proposal.** bioserver03, as for mapping v6: a pinned snapshot, the MMseqs2
+  binary already on the host (`~/tools/mmseqs-b7ef6e0e`), one process, and resume by
+  dataset. Estimated under 1 h. Build v3 took 13 min for 13 smaller datasets.
+- **Open (owner).** Authorization to enable the gate and run on bioserver03. M3 stays
+  open.
+
+## R-142 · 2026-11-10 · iPro-MP grouped build v6 executed (stage C4)
+
+- **Authorization.** The owner authorized the build on 2026-11-10. The config gate was
+  then set (`status: execution_enabled`, `build_enabled: true`; SHA-256 `50ffab68…`).
+  Nothing else in the config changed, and training and confirmatory use stay false.
+- **Execution.** bioserver03, `~/workspace/capsprom_build_v6`:
+  - src, the builder, the config, homology grouping v2, evaluation protocol v5, and the
+    exclusion list were sent from the workstation (87 files, SHA-256 checked);
+  - the 23 canonical tables, the canonical manifest, and the 23 genomes were copied
+    from the host copy of mapping v6;
+  - all 54 pins were checked on the host before launch;
+  - MMseqs2 `b7ef6e0e…`, 16 threads, one process per dataset in config order.
+- **First attempt stopped by the hit-cap guard.** At 11:18 UTC the first dataset
+  stopped after 30 s with "1 queries reached max_seqs", and so did the next nine, run
+  one at a time. Nothing was partitioned or written.
+  - **Cause.** The iPro-MP `record_id`s contain a space: the source path is
+    `ipro-mp/Benchmark Dataset/…`. MMseqs2 keeps a FASTA header only up to its first
+    whitespace, so every record of a dataset collapsed into one query ID in the hits.
+  - **Scope.** This was a defect in the build, not a property of the data. The guard
+    (`fail_if_max_seqs_reached`) caught it before any edge was used. No earlier build
+    is affected: no `record_id` in the local `records.csv` outputs of earlier builds
+    contains whitespace.
+  - **Fix.**
+    - The builder now runs the search on positional aliases (`r<index in records.csv
+      order>`) and maps the edges back to the record IDs. Grouping, partitioning, and
+      every output keep the real IDs, and the build manifest records
+      `mmseqs.query_ids`.
+    - `homology_grouping.write_fasta` now raises an error on an empty ID or one with
+      whitespace, for every stream.
+    - New test: `test_write_fasta_rejects_ids_that_mmseqs_would_truncate`. `make check`
+      passed (427 passed, 1 skipped).
+  - **Effect on results.** For IDs without whitespace, the alignment edges are the same
+    as before. The protocol, the config, and the thresholds are unchanged. The failed
+    attempt's log is kept on the host in `remote_jobs/failed_run_1/`.
+- **Second run.** 11:52 to 13:35 UTC, with the corrected code (hashes checked on the
+  host). All 23 datasets exited 0 and none blocked. Results are in F-180.
+- **Outputs.** `data/processed/assembled_datasets/grouped_domain_window_v6/` (not
+  committed):
+  - `build_state.json` is `e4941a37…`;
+  - each dataset has `records.csv`, `loci.csv`, `ledger.json`, and
+    `build_manifest.json`;
+  - the archive was fetched with SHA-256 `88f7eec4…`;
+  - the per-dataset MMseqs2 work directories (hits and FASTA) stay on the host, and
+    their hashes are in each build manifest;
+  - locally, every output hash, the state file, the config hash, the partition counts,
+    and zero crossing edges were verified.
+- **Next.** Stage C5, the independent audit of build v6, to be authorized separately.
+  It should look at the two largest components (*S. meliloti* 17.3%, *S. flexneri*
+  13.8%). M3 stays open; the host copy now also holds build v6.

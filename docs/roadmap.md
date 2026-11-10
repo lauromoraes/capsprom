@@ -994,8 +994,9 @@ Current state:
 - Done (R-108): eligibility manifest v4 approved; the 13 prokaryotic datasets are eligible in grouped build v3.
 - Next: the gates of evaluation protocol v5 and a training contract, each authorized separately; the R-100 partition source.
 - iPro-MP extension (23 species, R-118, R-120): acquisition v15 and mapping v6 done (R-124, R-131, R-132; F-172 to F-175);
-  the 489 unmapped positives are excluded in the build with a reason (R-134, F-177). Next: stage C3, the E7/E9 audit,
-  then the grouped build, its audit, the dependency audit, and E12, each authorized separately.
+  the 489 unmapped positives are excluded in the build with a reason (R-134, F-177). E7/E9 audit v3 passed
+  23 of 23 (R-140, F-179). Grouped build v6 done, none blocked (R-142, F-180). Next: the build audit (C5),
+  the dependency audit, and E12, each authorized separately.
 
 - Design (2026-11-09, draft, R-130): model groups G0 to G3 and inner-fold selection
   (`specs/model_group_selection_protocol.md`). Next: owner decisions D1 to D7, then

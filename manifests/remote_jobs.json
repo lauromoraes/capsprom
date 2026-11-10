@@ -581,6 +581,34 @@
       "started_at_utc": "2026-11-10T00:00:21Z",
       "status": "running",
       "working_directory": "/home/lauro/workspace/capsprom_build_v5"
+    },
+    {
+      "job_id": "grouped-domain-window-build-v6-ipro-mp",
+      "server": "bioserver03",
+      "working_directory": "/home/lauro/workspace/capsprom_build_v6",
+      "configuration": "configs/grouped_domain_window_build_v6.yaml",
+      "configuration_sha256": "50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0",
+      "command": "./run_build_v6_each.sh (scripts/build_grouped_domain_window_v3.py --config configs/grouped_domain_window_build_v6.yaml --dataset <id>, one process per dataset in config order; MMseqs2 b7ef6e0e, 16 threads)",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 1025753,
+      "started_at_utc": "2026-11-10T11:52:57Z",
+      "input_snapshot": "src, the builder script, the build config, homology_grouping_v2, evaluation_protocol_v5 and the exclusion list sent from the workstation (87 files, sha256 checked); the 23 canonical tables, canonical manifest and 23 genomes copied from the host copy of mapping v6 (capsprom_mapping_v6/base); all 54 config pins checked on the host before launch",
+      "log_path": "remote_jobs/each/<dataset_id>.log",
+      "exit_code_path": "remote_jobs/each/<dataset_id>.exit",
+      "checkpoint_paths": [
+        "data/processed/assembled_datasets/grouped_domain_window_v6/build_state.json"
+      ],
+      "result_paths": [
+        "data/processed/assembled_datasets/grouped_domain_window_v6/"
+      ],
+      "status": "completed",
+      "last_checked_at_utc": "2026-11-10T13:40:00Z",
+      "research_log": "R-141, R-142",
+      "finished_at_utc": "2026-11-10T13:35:00Z",
+      "exit_code": 0,
+      "earlier_attempt": "2026-11-10T11:18:04Z, stopped by the max_seqs guard: MMseqs2 truncated the whitespace-containing iPro-MP record ids; fixed by positional aliases (R-142); log in remote_jobs/failed_run_1/",
+      "integrity_status": "23_datasets_exit_0_output_hashes_state_and_zero_crossing_edges_verified_locally",
+      "fetched_to": "data/processed/assembled_datasets/grouped_domain_window_v6/ (archive 88f7eec4..., without the per-dataset mmseqs work directories)"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

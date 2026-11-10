@@ -82,3 +82,19 @@ def test_every_locus_overlap_joins_through_any_locus():
     }
     assert every_locus_overlap_edges(loci) == {("multi", "near_second")}
     assert every_locus_overlap_edges(loci, min_shared=2) == set()
+
+
+def test_declared_exclusion_runs_first_and_is_ledgered():
+    rows = [_row(1, "positive", 1, "nnTTTTnn"), _row(2, "positive", 1, "nnAAAAnn"), _row(3, "negative", 0, "CCCCAAAA")]
+    kept, removals, counts = rebuild_rows(rows, CROPS, {"r2": "no_exact_locus"})
+    assert [record.record_id for record in kept] == ["r1", "r3"]
+    assert list(counts)[:3] == ["input", "after_declared_exclusion", "after_length_exclusion"]
+    assert counts["after_declared_exclusion"] == {"0": 1, "1": 1}
+    entries = ledger_interventions(removals, counts, {"declared_exclusion": {"criterion": "E7"}, "length_exclusion": {}})
+    assert entries[0]["removed"] == [{"record_id": "r2", "label": 1, "detail": "no_exact_locus"}]
+    assert entries[0]["records_before"] == {"0": 1, "1": 2} and entries[1]["records_before"] == {"0": 1, "1": 1}
+    try:
+        rebuild_rows(rows, CROPS, {"absent": "no_exact_locus"})
+    except ValueError:
+        return
+    raise AssertionError("an exclusion missing from the rows must fail")

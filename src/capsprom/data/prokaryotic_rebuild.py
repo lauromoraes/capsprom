@@ -59,13 +59,33 @@ class Removal:
 
 
 def rebuild_rows(
-    rows: Iterable[Mapping[str, str]], crops: Mapping[str, CropRule]
+    rows: Iterable[Mapping[str, str]],
+    crops: Mapping[str, CropRule],
+    excluded: Mapping[str, str] | None = None,
 ) -> tuple[list[KeptRecord], list[Removal], dict[str, dict[str, int]]]:
-    """Return kept records, every removal, and per-label counts after each stage."""
+    """Return kept records, every removal, and per-label counts after each stage.
+
+    ``excluded`` maps record IDs to the reason of a declared exclusion (for
+    example a record without a genomic locus); when given, those records are
+    removed first, as stage ``declared_exclusion``, and every listed ID must
+    occur in ``rows``.
+    """
 
     ordered = sorted(rows, key=lambda row: int(row["record_index"]))
     removals: list[Removal] = []
     counts: dict[str, dict[str, int]] = {"input": _by_label(int(row["label"]) for row in ordered)}
+    if excluded is not None:
+        missing = set(excluded) - {row["record_id"] for row in ordered}
+        if missing:
+            raise ValueError(f"{len(missing)} declared exclusions are not in the input rows")
+        remaining = []
+        for row in ordered:
+            if row["record_id"] in excluded:
+                removals.append(Removal("declared_exclusion", row["record_id"], int(row["label"]), excluded[row["record_id"]]))
+            else:
+                remaining.append(row)
+        ordered = remaining
+        counts["after_declared_exclusion"] = _by_label(int(row["label"]) for row in ordered)
 
     staged = []
     for row in ordered:
@@ -135,8 +155,9 @@ def ledger_interventions(removals: Sequence[Removal], counts: Mapping[str, Mappi
     for rule_id, declaration in rules.items():
         removed = [removal for removal in removals if removal.rule == rule_id]
         entry = {"rule_id": rule_id, **declaration, "removed_by_label": _by_label(removal.label for removal in removed)}
-        if rule_id in ("length_exclusion", "cross_label_collision", "within_class_duplicate", "strict_dna"):
+        if rule_id in ("declared_exclusion", "length_exclusion", "cross_label_collision", "within_class_duplicate", "strict_dna"):
             stage = {
+                "declared_exclusion": "after_declared_exclusion",
                 "length_exclusion": "after_length_exclusion",
                 "cross_label_collision": "after_cross_label_collision",
                 "within_class_duplicate": "after_within_class_duplicate",
