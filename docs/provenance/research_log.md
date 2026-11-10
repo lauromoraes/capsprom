@@ -2613,6 +2613,90 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
   - Whether to resolve the 64 ambiguous human names.
   - The E7 and DE2 decisions of R-113, and the host copies.
 
+## R-116 · 2026-11-09 · Eukaryotic genomic (`recon`) condition: owner decisions
+
+The owner chose to keep the released eukaryotic datasets (`orig`) and add a genomic
+counterpart for all five CNNProm eukaryotic collections. Because its rows are
+re-extracted from an assembly, the counterpart is `recon` under
+`specs/dataset_condition_policy.md`. The difference between the two conditions on
+matched records measures how much a model uses the provenance asymmetry of F-162:
+positives come from the reference, negatives from 1990s GenBank clones.
+
+- **DG1, assembly.** Both classes are re-extracted from hg38, mm10, and TAIR10
+  (GCF_000001735.4), the assemblies of mapping v5 and B3 v1. The 115 positives that
+  differ from hg38 or mm10 by 1 or 2 bases (F-161) are also taken from the current
+  assembly, so every row has one provenance.
+- **DG2, admitted records.** The rule is applied before any build and counted in the
+  ledger per rule.
+  - Admitted: records with exact loci (B2). Multi-locus exact records are admitted,
+    since every copy has the same sequence.
+  - Admitted: records with a single accepted B3 locus (divergent, at most 5 edits in
+    251 nt). The sequence is the reference window at that locus, on that strand.
+  - Excluded: B3 records with several accepted loci or a truncated search, records
+    still unmapped after B3, and the 3 `not_evaluated` records (non-ACGT).
+- **DG3 (DE2), grouping edges.** Accepted B3 loci create genomic-overlap edges in both
+  conditions, with the same every-locus rule as exact loci. A divergent negative sits
+  at the same genomic place as its B3 locus.
+- **DG4, E7 in `orig`.** The 3,496 records still unmapped after B3 stay in `orig`.
+  Their species evidence is the cited GenBank clone (F-162) and the colinear seeds
+  (F-159), declared as a deviation from the mapping-based E7 evidence.
+- **Next.** A versioned config for the eukaryotic grouped build v4 covering both
+  conditions:
+  - the `orig` ledger;
+  - `recon` extraction from twoBit;
+  - the loci table from B2 and accepted B3 loci;
+  - homology grouping with every-locus edges;
+  - the group-safe split.
+
+  This config is followed by an independent audit and the eligibility manifest v5.
+  No build has run.
+
+## R-117 · 2026-11-09 · Eukaryotic grouped build v4 (`orig`) and reconstructed build v1 (`recon`), design
+
+- **Grouping protocol.** `configs/homology_grouping_v3.yaml` (`0977d5d2…`) is homology
+  grouping v2 plus one change (DG3). The genomic-overlap edge also uses every accepted
+  B3 locus, alongside every exact B2 locus. Its scope is the five eukaryotic datasets;
+  prokaryotic build v3 keeps version 2.
+- **Orig build.** `configs/grouped_domain_window_build_v4.yaml` (gate false, `b4c321f0…`),
+  run by `scripts/build_grouped_domain_window_v4.py`.
+  - Each dataset is rebuilt from its canonical collection with the build-v1 filters
+    and must be sequence-equivalent to the build-v1 records. This reads the build-v1
+    test rows for sequence and label only, as build v3 did (R-101).
+  - Loci: mapping-v5 exact loci and accepted B3 loci.
+  - Edges: alignment, Hamming, and every-locus overlap. Then the group-safe split,
+    with 0 crossing edges required.
+  - A dataset whose largest group exceeds 20% is blocked; its report is written.
+  - Identity: `<collection_id>.orig-common-v1`.
+- **Recon build.** `configs/cnnprom_eukaryotic_reconstructed_build_v1.yaml` (gate false,
+  `0797930d…`), run by `scripts/build_cnnprom_eukaryotic_reconstructed_v1.py` with
+  `src/capsprom/data/eukaryotic_build.py`. It starts from the build-v4 records and
+  applies DG2:
+  - an exact locus gives `identical`;
+  - a single accepted B3 locus with a 251-nt span gives `changed`, read from twoBit on
+    the locus strand;
+  - everything else is `excluded` by reason.
+
+  Then it re-applies the E3 and E4 filters and regroups with its own edges. Each record
+  keeps its build-v4 partition, and the build fails if any recon edge crosses one.
+  Identity: `<collection_id>-reconstructed-v1`. The config pins the orig config hash,
+  which must be re-pinned once the orig gate is opened.
+- **Refinement of DG2.** A single B3 locus whose reference span is not 251 nt (an indel)
+  is excluded rather than re-windowed, since no anchor fixes the window. This is to be
+  confirmed by the owner.
+- **Smoke test.** Arabidopsis TATA only, local, scratch output, not binding.
+  - Orig: 4,375 records, with 4,306 exact-B2, 56 accepted-B3, and 13 locus-free; the
+    largest group has 9 records and 0 edges cross.
+  - Recon: 4,343 records, with 4,306 identical and 37 changed negatives. Excluded: 13
+    unmapped, 7 B3 multi-locus, and 12 indel spans. 0 edges cross the inherited
+    partitions.
+  - The orig run took 79 s and the recon run 47 s.
+- **Tests and checks.** `tests/test_eukaryotic_build.py` was added, and `make check`
+  passed (398 tests).
+- **Next (owner).**
+  - Authorize both builds; the proposal is bioserver03 for the mammalian MMseqs2
+    searches.
+  - Confirm the indel refinement and the build-v1 equivalence read.
+
 ## R-118 · 2026-11-09 · iPro-MP datasets: diagnosis and design (stage A)
 
 - **Scope.** The 23 iPro-MP collections (Su et al., 2025) of
@@ -2865,6 +2949,25 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
 - **Next.** Open the gate and run, after authorization. Before the run, `status` becomes
   `execution_enabled` and `mapping_enabled` becomes true.
 
+## R-128 · 2026-11-09 · Eukaryotic build v4 blocked by an oversized Human group
+
+- **Run.** Job `eukaryotic-builds-v4-recon-v1` on bioserver03 (`grouped_domain_window_build_v4`,
+  run-time SHA-256 `a07ea4d1…`; recon v1 `4ec24519…`), started 16:23:27Z, exit 1 at
+  17:09:20Z after 45 min 53 s. The first dataset, `cnnprom-eukaryotic-Human_non_tata`, has a
+  largest homology group above the 0.20 review limit, so the builder stopped as designed
+  (`block_and_review`) with no partition and no recon build. Snapshot, blocked report, and
+  log stay on the host (`manifests/remote_jobs.json`).
+- **Diagnosis.** A local count-only script outside the repository (`diag_giant.py`, SHA-256
+  `886de855…`, 65 min) rebuilt the 46,854 Human records with the v1 MMseqs2 hits
+  (225,179 alignment edges, 165 Hamming edges) and the v4 loci (exact B2 plus accepted
+  B3), and compared the largest connected component under six overlap-edge variants
+  (F-171). No partition, no test outcome, no model output.
+- **Reading.** Neither multi-locus records nor non-primary contigs drive the component.
+  It is negatives tiled from the same and neighbouring GenBank clones (F-162): any two
+  windows overlapping by one base are joined, so tiled fragments chain into one group.
+- **Next.** Owner decision on a successor overlap rule (new versions of the homology
+  grouping and both build configs); the frozen v4 and recon v1 configs stay unchanged.
+
 ## R-129 · 2026-11-09 · Layered CNNProm model for the published architectures
 
 - **Decision (project owner).** Option A: a new model, not a change to the pilot class.
@@ -2968,6 +3071,18 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
 - **Next.** After M1 and M2, stage C3, the E7/E9 audit config. It must declare the
   organism variants of R-120.
 
+## R-133 · 2026-11-09 · Minimum genomic overlap: threshold diagnosis of the eukaryotic builds
+
+- **Procedure.** Count-only script outside the repository (`diag_threshold.py`, SHA-256
+  `cbb38c5f…`), run locally in WSL in 2 h 06 min, peak 0.76 GB. Same records, v1 MMseqs2
+  hits, Hamming edges, and v4 loci as R-128. For each of the five datasets, the closest
+  genomic overlap of every record pair was computed once, then genomic edges were kept
+  only when the pair shares at least 1, 26, 63, 126, 176, 201, 226, or 251 bases. No
+  partition, test outcome, or model output.
+- **Result.** F-176. Only Human non-TATA exceeds the 0.20 limit; the other four pass even
+  with the one-base rule.
+- **Next.** Owner decision on the successor overlap rule (R-128).
+
 ## R-134 · 2026-11-09 · iPro-MP unmapped records: owner decisions M1 and M2, and the block diagnosis
 
 - **Owner decisions (2026-11-09).** "Execute M1, M2": M1 as recommended in R-132
@@ -2997,6 +3112,65 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
   against other *B. cenocepacia* assemblies, which needs a new acquisition. M3 (the
   bioserver03 host copy) stays open.
 - **Next.** Stage C3, the E7/E9 audit config.
+
+## R-135 · 2026-11-09 · Pair-type overlap rule: diagnosis on Human non-TATA
+
+- **Procedure.** Count-only script outside the repository (`diag_pairtype.py`, SHA-256
+  `87867efe…`), run locally in WSL in 1 h 05 min, peak 0.65 GB, on
+  `cnnprom-eukaryotic-Human_non_tata` with the inputs of R-133. Candidate rule: a genomic
+  edge when a pair involving a positive shares at least 1 base, and when two negatives
+  share at least 126, 150, 176, or 201 bases. No partition, test outcome, or model output.
+- **Result.** F-178. With 176 nt between negatives, the largest group equals the
+  176-nt-for-all rule (5,110, 10.9%), and the rule keeps 697 positive-involving pairs
+  that share 1 to 175 nt and have no sequence edge.
+- **Bound for the other datasets.** Their edge sets under this rule lie between the
+  176-nt and one-base rules, so their largest group is at most the one-base value of
+  F-176 (1.2% or less).
+- **Next.** Owner decision on the successor rule and its negative-negative threshold.
+
+## R-137 · 2026-11-09 · Pair-type overlap rule: owner decision and successor configs (design)
+
+- **Owner decision.** Successor of homology grouping v3 for the five CNNProm eukaryotic
+  datasets, with three explicit minimum shared overlaps: positive-positive 1 nt,
+  positive-negative 1 nt, negative-negative 176 nt (0.70 of 251). Same rule in every
+  dataset and in both conditions. Basis: R-128, R-133, R-135 (F-171, F-176, F-178).
+- **Configs (gates closed, `design_locked`).**
+  - `configs/homology_grouping_v4.yaml` (`e15c1ae9…`): v3 plus
+    `minimum_shared_bases_by_pair_type`, the threshold-choice and residual statements,
+    and `label_blind: false_for_genomic_overlap_edge_only`.
+  - `configs/grouped_domain_window_build_v5.yaml` (`7289cea9…`): build v4 with grouping v4
+    and output root `grouped_domain_window_v5`; inputs, filters, crop rule, seeds, and
+    datasets unchanged.
+  - `configs/cnnprom_eukaryotic_reconstructed_build_v2.yaml` (`3ab704bc…`): recon v1 with
+    grouping v4, counterpart build v5 (pinned at its gate-closed hash; to be re-pinned
+    when the gates open), identity `<collection_id>-reconstructed-v2`. Recon v1 was never
+    built.
+- **Code.** `genomic_overlap_audit.pair_type_overlap_edges`, `overlap_edges_for_rule`
+  (v3 and v4 rules), and `residual_crossings`. Both builders read the rule from the
+  protocol; manifests add `below_threshold_overlap_pairs` and
+  `below_threshold_crossings` by boundary, pair type, and shared bin (1, 63, 126 nt).
+  The spec (`specs/homology_grouping_protocol.md` §3) states version 4. Two new tests.
+- **Smoke run.** Both builders on Arabidopsis TATA with gate-open copies of the configs
+  in a scratch directory outside the repository: largest group 4, zero crossing edges in
+  both conditions, 88 (orig) and 80 (recon) below-threshold pairs, all negative-negative.
+  Only counts were read. `make check`: 424 passed, 1 skipped.
+- **Next.** Owner review, then open both gates and run on bioserver03.
+
+## R-138 · 2026-11-10 · Eukaryotic grouped build v5 and reconstructed build v2 (launched)
+
+- **Authorization.** Owner approval to open both gates and run on bioserver03.
+- **Run-time hashes.** `configs/grouped_domain_window_build_v5.yaml` `fa93a366…`
+  (`execution_enabled`, `build_enabled: true`); `configs/cnnprom_eukaryotic_reconstructed_build_v2.yaml`
+  `b2f01101…`, re-pinned to the open build v5 hash; `configs/homology_grouping_v4.yaml`
+  `e15c1ae9…`. The three hashes were checked on the host after transfer.
+- **Host copy.** `~/workspace/capsprom_build_v5`, a host-side copy of the build v4 inputs
+  (canonical tables, mapping v5, B3 v1, build-v1 records, twoBit files) without the v4
+  outputs; current `src/`, the two builders, the three configs, and
+  `outputs/remote_jobs_b3/run_build_v5.sh` sent from the workstation. No RegulonDB data.
+- **Job.** `eukaryotic-builds-v5-recon-v2`, PID 986794, started 2026-11-10T00:00:21Z,
+  MMseqs2 `b7ef6e0e`, 16 threads; registered in `manifests/remote_jobs.json`. Build v4
+  took 46 min on Human non-TATA before blocking; the full run is expected to take
+  several hours. No automatic monitoring beyond this interaction.
 
 ## R-139 · 2026-11-09 · iPro-MP E7/E9 audit v3 (stage C3, design)
 

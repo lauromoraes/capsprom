@@ -510,6 +510,33 @@
       "working_directory": "/home/lauro/workspace/capsprom_assembly_v1"
     },
     {
+      "checkpoint_paths": [
+        "/home/lauro/workspace/capsprom_build_v4/data/processed/assembled_datasets/grouped_domain_window_v4/build_state.json",
+        "/home/lauro/workspace/capsprom_build_v4/data/processed/assembled_datasets/cnnprom_eukaryotic_reconstructed_v1/build_state.json"
+      ],
+      "command": "bash run_build_v4.sh (build_grouped_domain_window_v4.py, then build_cnnprom_eukaryotic_reconstructed_v1.py; MMseqs2 b7ef6e0e, 16 threads)",
+      "configuration": "configs/grouped_domain_window_build_v4.yaml (a07ea4d1...); configs/cnnprom_eukaryotic_reconstructed_build_v1.yaml (4ec24519...)",
+      "exit_code": 1,
+      "exit_code_path": "/home/lauro/workspace/capsprom_build_v4/remote_jobs/build.exit",
+      "finished_at_utc": "2026-11-09T17:09:20Z",
+      "input_snapshot": "120 files sha256 verified on the host (twoBit files copied on the host from capsprom_b3_v1); MMseqs2 binary copied to ~/tools/mmseqs-b7ef6e0e with matching hash",
+      "integrity_status": "build v4 stopped at its first dataset: cnnprom-eukaryotic-Human_non_tata largest group 18,141 of 46,854 records (0.387) exceeds the 0.20 review limit (oversized_component_action block_and_review); blocked report kept on the host; no dataset written; recon build not started",
+      "job_id": "eukaryotic-builds-v4-recon-v1",
+      "last_checked_at_utc": "2026-11-09T17:12:00Z",
+      "launcher": "nohup_setsid_wrapper",
+      "log_path": "/home/lauro/workspace/capsprom_build_v4/remote_jobs/build.log",
+      "remote_copy": "snapshot, blocked report, and log kept on the host",
+      "remote_process_id": 978082,
+      "result_paths": [
+        "/home/lauro/workspace/capsprom_build_v4/data/processed/assembled_datasets/grouped_domain_window_v4/",
+        "/home/lauro/workspace/capsprom_build_v4/data/processed/assembled_datasets/cnnprom_eukaryotic_reconstructed_v1/"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-09T16:23:27Z",
+      "status": "failed_blocked_by_design",
+      "working_directory": "/home/lauro/workspace/capsprom_build_v4"
+    },
+    {
       "job_id": "reference-coordinate-mapping-v6-ipro-mp",
       "server": "bioserver03",
       "working_directory": "/home/lauro/workspace/capsprom_mapping_v6",
@@ -531,9 +558,32 @@
       "finished_at_utc": "2026-11-09T19:53:15Z",
       "integrity_status": "23_shards_exit_0_merged_with_hash_checks_manifest_edd2e074",
       "fetched_to": "data/coordinates/reference_coordinate_mapping_v6/"
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/workspace/capsprom_build_v5/data/processed/assembled_datasets/grouped_domain_window_v5/build_state.json",
+        "/home/lauro/workspace/capsprom_build_v5/data/processed/assembled_datasets/cnnprom_eukaryotic_reconstructed_v2/build_state.json"
+      ],
+      "command": "bash run_build_v5.sh (build_grouped_domain_window_v4.py --config grouped_domain_window_build_v5.yaml, then build_cnnprom_eukaryotic_reconstructed_v1.py --config cnnprom_eukaryotic_reconstructed_build_v2.yaml; MMseqs2 b7ef6e0e, 16 threads)",
+      "configuration": "configs/grouped_domain_window_build_v5.yaml (fa93a366...); configs/cnnprom_eukaryotic_reconstructed_build_v2.yaml (b2f01101...); configs/homology_grouping_v4.yaml (e15c1ae9...)",
+      "exit_code_path": "/home/lauro/workspace/capsprom_build_v5/remote_jobs/build.exit",
+      "input_snapshot": "host-side copy of the capsprom_build_v4 inputs (canonical tables, mapping v5, B3 v1, build-v1 records, twoBit files) without its outputs; current src, the two builder scripts and the three configs sent from the workstation, hashes checked on the host",
+      "job_id": "eukaryotic-builds-v5-recon-v2",
+      "last_checked_at_utc": "2026-11-10T00:00:41Z",
+      "launcher": "nohup_setsid_wrapper",
+      "log_path": "/home/lauro/workspace/capsprom_build_v5/remote_jobs/build.log",
+      "remote_process_id": 986794,
+      "result_paths": [
+        "/home/lauro/workspace/capsprom_build_v5/data/processed/assembled_datasets/grouped_domain_window_v5/",
+        "/home/lauro/workspace/capsprom_build_v5/data/processed/assembled_datasets/cnnprom_eukaryotic_reconstructed_v2/"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-10T00:00:21Z",
+      "status": "running",
+      "working_directory": "/home/lauro/workspace/capsprom_build_v5"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-09T15:06:00Z"
+  "updated_at_utc": "2026-11-10T00:00:41Z"
 }

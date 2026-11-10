@@ -153,3 +153,62 @@ def crossing_depth_counts(
         strand = "same" if overlap.same_strand else "opposite"
         counts[(boundary, pair, scope, shared_bin(overlap.shared), strand)] += 1
     return counts
+
+
+PAIR_TYPES = ("positive_positive", "positive_negative", "negative_negative")
+
+
+def pair_type(left: int, right: int) -> str:
+    return PAIR_TYPES[2 - left - right]
+
+
+def pair_type_overlap_edges(
+    loci: Mapping[str, Sequence[Locus]], labels: Mapping[str, int], min_shared: Mapping[str, int]
+) -> tuple[set[tuple[str, str]], dict[tuple[str, str], PairOverlap]]:
+    """Edges of ``configs/homology_grouping_v4.yaml``: a pair is joined when its closest
+    placement shares at least the bases set for its label pair type.
+
+    Also returns the overlapping pairs left below their threshold, so a build can report
+    which of them end up in different partitions.
+    """
+
+    if set(min_shared) != set(PAIR_TYPES) or min(min_shared.values()) < 1:
+        raise ValueError(f"min_shared needs every pair type {PAIR_TYPES} with at least one base")
+    edges: set[tuple[str, str]] = set()
+    below: dict[tuple[str, str], PairOverlap] = {}
+    for pair, overlap in closest_pairs(loci, 0).items():
+        if overlap.shared < 1:
+            continue
+        if overlap.shared >= min_shared[pair_type(labels[pair[0]], labels[pair[1]])]:
+            edges.add(pair)
+        else:
+            below[pair] = overlap
+    return edges, below
+
+
+def overlap_edges_for_rule(
+    loci: Mapping[str, Sequence[Locus]], labels: Mapping[str, int], rule: Mapping
+) -> tuple[set[tuple[str, str]], dict[tuple[str, str], PairOverlap]]:
+    """Genomic-overlap edges of a homology grouping protocol (version 3 or 4)."""
+
+    if "minimum_shared_bases_by_pair_type" in rule:
+        return pair_type_overlap_edges(loci, labels, rule["minimum_shared_bases_by_pair_type"])
+    return every_locus_overlap_edges(loci, rule["minimum_shared_bases"]), {}
+
+
+def residual_crossings(
+    below: Mapping[tuple[str, str], PairOverlap], labels: Mapping[str, int], assignment: Mapping[str, str],
+    bins: Sequence[int],
+) -> dict[str, int]:
+    """Count below-threshold overlapping pairs in different partitions by boundary, pair type,
+    and shared-length bin; ``bins`` are ascending lower bounds starting at 1."""
+
+    counts: collections.Counter = collections.Counter()
+    for (left, right), overlap in below.items():
+        a, b = assignment[left], assignment[right]
+        if a == b:
+            continue
+        boundary = "train_test" if "test" in (a, b) else "inner_fold"
+        low = max(edge for edge in bins if overlap.shared >= edge)
+        counts[f"{boundary}|{pair_type(labels[left], labels[right])}|shared>={low}"] += 1
+    return dict(sorted(counts.items()))

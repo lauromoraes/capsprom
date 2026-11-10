@@ -1,0 +1,197 @@
+build:
+  name: grouped-domain-window-v5
+  version: 5.0.0
+  status: execution_enabled
+  research_log: R-137
+  scope: the five CNNProm eukaryotic 251-nt datasets; the 13 prokaryotic datasets keep build v3
+  supersedes_for_datasets: [configs/grouped_domain_window_build_v1.yaml, configs/grouped_domain_window_build_v4.yaml]
+  condition: orig
+  protocol: common
+  comparability: not_comparable
+  comparability_reason: >-
+    Common project protocol with homology-grouped partitions, not the source
+    study's split (specs/dataset_condition_policy.md §3 and §5).
+  dataset_identity_pattern: <collection_id>.orig-common-v1
+  counterpart: configs/cnnprom_eukaryotic_reconstructed_build_v2.yaml (condition recon, inherits these partitions)
+  rationale: >-
+    Build v1 grouped the eukaryotic datasets by sequence edges only, since no
+    verified coordinates existed (homology grouping v1). Mapping v5 and B3 v1
+    now place 99% of the records (F-158, F-160), so this build adds the
+    every-locus genomic-overlap edge of homology grouping v3, which counts
+    exact B2 loci and accepted B3 loci (owner decision DG3, R-116). Each
+    dataset is rebuilt from its canonical collection with the build-v1
+    filters and must be sequence-equivalent to the build-v1 records. Records
+    still unmapped after B3 stay in the dataset (DG4) with sequence edges only.
+  change_from_v4: >-
+    Build v4 stopped on Human non-TATA, whose largest group reached 38.7% of
+    the records under the one-base overlap rule (R-128, F-171); no dataset was
+    partitioned. Version 5 uses homology grouping v4, whose minimum shared
+    overlap depends on the label pair (one base for pairs with a positive,
+    176 nt between negatives; R-137, F-176, F-178), and reports the
+    below-threshold overlapping pairs that end up in different partitions.
+    Inputs, filters, crop rule, seeds, and datasets are unchanged.
+  sequence_access: >-
+    For the equivalence check the build reads the pooled build-v1 records,
+    including those of its test partition, for sequence identity and label
+    only, as build v3 did for the prokaryotic datasets (R-101). No model output
+    is read.
+
+inputs:
+  canonical_manifest: data/canonical/source_canonicalization_v1/canonical_manifest.json
+  canonical_manifest_sha256: 9fe13870fddbd8764c226505697b3c2a78ca443f5c760fccb4d9e6f16cdc737b
+  canonicalization_config: configs/source_canonicalization_v1.yaml
+  canonicalization_config_sha256: eb5460a0c3322f508576ea8b10d6a741296e36238ea75e0a1326363264f89991
+  mapping_manifest: data/coordinates/reference_coordinate_mapping_v5/mapping_manifest.json
+  mapping_manifest_sha256: dbaf0f924f36ebaf8dcbb725183e885f39293e50d2ebbbfca18cdded6b23fa9d
+  b3_manifest: data/coordinates/reference_alignment_b3_v1/b3_manifest.json
+  b3_manifest_sha256: 18d044356c5f887a7cc65577bf22938132e4f7a51b16d57f5bf5a457eb362091
+
+filters:
+  length_exclusion:
+    class: filtering
+    rule: drop records whose canonical length_matches_expected is false; never crop or pad
+    criterion: E8
+  cross_label_collision:
+    class: filtering
+    rule: remove every occurrence of a forward-exact sequence carried by both labels
+    criterion: E3
+  within_class_duplicate:
+    class: filtering
+    rule: keep the first record per label and sequence in record_index order
+    criterion: E4
+  strict_dna:
+    class: filtering
+    rule: remove records whose window contains a base other than A, C, G, T
+    criterion: E2
+
+crop_rules:
+  cnnprom_native_251:
+    positive: {start: 0, end: 251, class: protocol_transformation, anchor: native_tss_index_200}
+    negative_post_first_exon: {start: 0, end: 251, class: protocol_transformation, construction_evidence: native_window}
+
+grouping:
+  protocol: configs/homology_grouping_v4.yaml
+  protocol_sha256: e15c1ae96c8efa887f015e4b42b9e84f06d14fe788ee12b7ac653aa4dca95110
+  edges: [alignment, hamming, genomic_overlap]
+  genomic_overlap_rule: every_exact_b2_locus_and_every_accepted_b3_locus_min_shared_by_pair_type_1_1_176_nt
+  residual_report: below_threshold_crossings_by_boundary_pair_type_and_shared_bin
+  mmseqs2_binary_sha256: b7ef6e0e33df5dd4fa9cf988cbd8b4988c11a3a1255d2c377f13e1bb40c157fb
+  test_fraction: 0.2
+  assignment_seed: 42
+  inner_folds: 5
+  inner_fold_seed: 42
+  oversized_component_action: block_and_review
+  required_cross_partition_edges: 0
+  known_limits:
+    - Records still unmapped after B3 (F-160) keep sequence edges only.
+    - High-copy mouse records (up to 2,176 exact loci, F-158) may chain groups; the build blocks a dataset whose largest group exceeds 20% of its records.
+
+prerequisites_before_build_enabled:
+  - homology grouping v4 and both build configs reviewed by the owner
+  - owner authorization of this build
+
+output_root: data/processed/assembled_datasets/grouped_domain_window_v5
+outputs_per_dataset: [records.csv, loci.csv, ledger.json, build_manifest.json]
+resume: per-dataset staging directory renamed on completion; build_state.json rewritten atomically after each dataset
+
+execution_gates:
+  build_enabled: true
+  training_enabled: false
+  confirmatory_use_enabled: false
+
+datasets:
+- dataset_id: cnnprom-eukaryotic-Human_non_tata
+  collection_id: cnnprom-human-non-tata
+  window_nt: 251
+  crop_rule: cnnprom_native_251
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cnnprom-human-non-tata.csv.gz
+    sha256: e99190d77ce591ca21143ed07e14bd87cb98cba6f1a1fb01057385e20b74afea
+  equivalence_reference:
+    path: data/processed/assembled_datasets/grouped_domain_window_v1/cnnprom-eukaryotic-Human_non_tata/records.csv
+    sha256: 20b945fa1f44a1a0a27741e3aad021ac87ab910b72b814d8defc57738cd8a9a4
+  assembly:
+    assembly: hg38
+    reference_file: data/acquired/source_acquisition_v1/ucsc-genomes/hg38.2bit
+    reference_sha256: 1f67aaa17a77b327738fe750ab37430a85dddf73c7d9189385ad1839259acec0
+  organism:
+    source_designation: Human non-TATA (CNNProm)
+    verified_organism: Homo sapiens
+    verified_organism_evidence: [F-158, F-160, F-161, F-162]
+    designation_conflict: none
+- dataset_id: cnnprom-eukaryotic-Mouse_non_tata
+  collection_id: cnnprom-mouse-non-tata
+  window_nt: 251
+  crop_rule: cnnprom_native_251
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cnnprom-mouse-non-tata.csv.gz
+    sha256: 6f455bed4a445197167d9c20a3fb6d259fff9226b1dad5c613d4cd8958a57da3
+  equivalence_reference:
+    path: data/processed/assembled_datasets/grouped_domain_window_v1/cnnprom-eukaryotic-Mouse_non_tata/records.csv
+    sha256: 1a92bd3a2e13b76d308d3fb4ed8ced7a22bfaed727b5c4db8087ee4e40bb7586
+  assembly:
+    assembly: mm10
+    reference_file: data/acquired/source_acquisition_v1/ucsc-genomes/mm10.2bit
+    reference_sha256: 4de06ca0bfca5417ae3782c09cf2caf7afc97c190172f60dc07b783f1bc6f39d
+  organism:
+    source_designation: Mouse non-TATA (CNNProm)
+    verified_organism: Mus musculus
+    verified_organism_evidence: [F-158, F-160, F-161, F-162]
+    designation_conflict: none
+- dataset_id: cnnprom-eukaryotic-Mouse_tata
+  collection_id: cnnprom-mouse-tata
+  window_nt: 251
+  crop_rule: cnnprom_native_251
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cnnprom-mouse-tata.csv.gz
+    sha256: 970759b515dfc8f4dadef9c6a8c5c171d53f523d60f40cfb4dd6a0777fe0e9b0
+  equivalence_reference:
+    path: data/processed/assembled_datasets/grouped_domain_window_v1/cnnprom-eukaryotic-Mouse_tata/records.csv
+    sha256: ecd228d41f267d21780fda8b1902edb7d8af81b352b7fc55d2b91b4e8db10155
+  assembly:
+    assembly: mm10
+    reference_file: data/acquired/source_acquisition_v1/ucsc-genomes/mm10.2bit
+    reference_sha256: 4de06ca0bfca5417ae3782c09cf2caf7afc97c190172f60dc07b783f1bc6f39d
+  organism:
+    source_designation: Mouse TATA (CNNProm)
+    verified_organism: Mus musculus
+    verified_organism_evidence: [F-158, F-160, F-161, F-162]
+    designation_conflict: none
+- dataset_id: cnnprom-eukaryotic-Arabidopsis_tata
+  collection_id: cnnprom-arabidopsis-tata
+  window_nt: 251
+  crop_rule: cnnprom_native_251
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cnnprom-arabidopsis-tata.csv.gz
+    sha256: e76f75f4ba2912a8f33faf6a0f59034b66e37d7a1aba5697be56785e2985991f
+  equivalence_reference:
+    path: data/processed/assembled_datasets/grouped_domain_window_v1/cnnprom-eukaryotic-Arabidopsis_tata/records.csv
+    sha256: 2f25745e6690b17690155b66b0bc4aea39cf36f1b5d142c676663c9cdcab3a9b
+  assembly:
+    assembly: GCF_000001735.4
+    reference_file: data/acquired/reference_acquisition_v4/ucsc-genark-tair10/GCF_000001735.4.2bit
+    reference_sha256: 7d11c57fc0ec8e37cdb165cec00da6bd3b46dd1f234b12517dfbea5a738f009e
+  organism:
+    source_designation: Arabidopsis TATA (CNNProm)
+    verified_organism: Arabidopsis thaliana
+    verified_organism_evidence: [F-158, F-160]
+    designation_conflict: none
+- dataset_id: cnnprom-eukaryotic-Arabidopsis_non_tata
+  collection_id: cnnprom-arabidopsis-non-tata
+  window_nt: 251
+  crop_rule: cnnprom_native_251
+  canonical_table:
+    path: data/canonical/source_canonicalization_v1/cnnprom-arabidopsis-non-tata.csv.gz
+    sha256: 9931aa1521ccfa0625321af52092c3ee2b3d776ef1c0d5f47146947ea4eeb59f
+  equivalence_reference:
+    path: data/processed/assembled_datasets/grouped_domain_window_v1/cnnprom-eukaryotic-Arabidopsis_non_tata/records.csv
+    sha256: 36a45fc5205de497c5614f3e327a6e3104f6870478636f683b298d365a26b494
+  assembly:
+    assembly: GCF_000001735.4
+    reference_file: data/acquired/reference_acquisition_v4/ucsc-genark-tair10/GCF_000001735.4.2bit
+    reference_sha256: 7d11c57fc0ec8e37cdb165cec00da6bd3b46dd1f234b12517dfbea5a738f009e
+  organism:
+    source_designation: Arabidopsis non-TATA (CNNProm)
+    verified_organism: Arabidopsis thaliana
+    verified_organism_evidence: [F-158, F-160]
+    designation_conflict: none

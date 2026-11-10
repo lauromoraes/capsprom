@@ -53,7 +53,17 @@ label-blind.
    Fact. Under `configs/homology_grouping_v1.yaml`, records that match at several
    loci keep only sequence edges. Under `configs/homology_grouping_v2.yaml` (R-093)
    every exact locus counts: two records are joined when any locus of one shares
-   at least one base with any locus of the other. It is
+   at least one base with any locus of the other. Version 3 (R-117) adds every
+   accepted stage-B3 locus for the eukaryotic datasets. Version 4 (R-137), for
+   the same five datasets, sets the minimum shared overlap by label pair: one
+   base when either record is positive, 0.70 of the window (176 of 251 nt)
+   between two negatives. Under the one-base rule, tiled fragments of
+   neighbouring GenBank negative clones chained 38.7% of Human non-TATA into
+   one component (F-171). The threshold comes from component sizes, not from
+   any model output (F-176, F-178). Builds report the below-threshold
+   overlapping pairs that land in different partitions, by boundary, pair type,
+   and shared-length bin. This edge reads the label; the rest of the grouping
+   stays label-blind. It is
    required in the `recon` condition and enabled per dataset in `orig-common`
    where coordinates are verified. It adds edges and never replaces the
    sequence edges. Coordinates used this way are descriptive metadata, so an

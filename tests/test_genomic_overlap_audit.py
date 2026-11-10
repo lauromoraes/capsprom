@@ -111,3 +111,28 @@ def test_depth_counts_use_partition_scope_and_bin() -> None:
         ("train_test", "mixed", "multi_locus", "1-10", "opposite"): 1,
         ("inner_fold", "negative", "unique", "gap", "same"): 1,
     }
+
+
+def test_pair_type_overlap_edges_apply_threshold_by_label_pair():
+    from capsprom.data.genomic_overlap_audit import pair_type_overlap_edges, residual_crossings
+
+    loci = {"p1": [("c", 0, 10, "+")], "p2": [("c", 8, 18, "-")], "n1": [("c", 15, 25, "+")],
+            "n2": [("c", 20, 30, "+")], "n3": [("c", 21, 31, "+")], "far": [("c", 100, 110, "+")]}
+    labels = {"p1": 1, "p2": 1, "n1": 0, "n2": 0, "n3": 0, "far": 0}
+    thresholds = {"positive_positive": 1, "positive_negative": 1, "negative_negative": 8}
+    edges, below = pair_type_overlap_edges(loci, labels, thresholds)
+    assert edges == {("p1", "p2"), ("n1", "p2"), ("n2", "n3")}
+    assert set(below) == {("n1", "n2"), ("n1", "n3")}
+    assignment = {"n1": "test", "n2": "fold_1", "n3": "fold_1"}
+    assert residual_crossings(below, labels, assignment, [1, 3]) == {"train_test|negative_negative|shared>=3": 2}
+
+
+def test_pair_type_overlap_edges_requires_every_type():
+    import pytest
+
+    from capsprom.data.genomic_overlap_audit import pair_type_overlap_edges
+
+    with pytest.raises(ValueError):
+        pair_type_overlap_edges({}, {}, {"positive_positive": 1, "positive_negative": 1})
+    with pytest.raises(ValueError):
+        pair_type_overlap_edges({}, {}, {"positive_positive": 0, "positive_negative": 1, "negative_negative": 1})
