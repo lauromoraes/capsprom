@@ -1,0 +1,117 @@
+{
+  "ipro-mp-01-acinetobacter-baumannii-atcc-17978": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-02-bradyrhizobium-japonicum-usda-110": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-03-burkholderia-cenocepacia-j2315": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-04-campylobacter-jejuni-rm1221": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-10-escherichia-coli-k-12-mg1655": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-11-haloferax-volcanii-ds2": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-12-helicobacter-pylori-26695": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-13-nostoc-sp-pcc-7120": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-14-paenibacillus-riograndensis-sbr5": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-15-pseudomonas-putida-kt2440": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-16-shigella-flexneri-5a-m90t": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-17-sinorhizobium-meliloti-1021": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-20-synechococcus-elongatus-pcc-7942": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-21-thermococcus-kodakarensis-kod1": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  },
+  "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": {
+    "evidence": "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)",
+    "status": "native_window",
+    "verified": true
+  }
+}

@@ -17,15 +17,26 @@ ACCEPTED_STATUSES = frozenset({"verified", "ambiguous"})
 _ACCESSION = re.compile(r"\s*\([^)]*\)\s*$")
 
 
-def designation_tokens(designation: str, spellings: Mapping[str, str], synonyms: Mapping[str, str]) -> tuple[str, str]:
-    """Return ``(genus, species)`` of a source designation, normalized for comparison."""
+def designation_tokens(
+    designation: str,
+    spellings: Mapping[str, str],
+    synonyms: Mapping[str, str],
+    species_synonyms: Mapping[str, str] | None = None,
+) -> tuple[str, str]:
+    """Return ``(genus, species)`` of a source designation, normalized for comparison.
+
+    ``species_synonyms`` maps a lower-case "genus species" designation to the
+    "genus species" name the assembly uses (a reclassified species).
+    """
 
     words = _ACCESSION.sub("", designation).split()
     if len(words) < 2:
         raise ValueError(f"designation without genus and species: {designation!r}")
     genus = spellings.get(words[0].lower(), words[0])
     genus = synonyms.get(genus, genus)
-    return genus.lower(), words[1].lower()
+    pair = f"{genus.lower()} {words[1].lower()}"
+    renamed = (species_synonyms or {}).get(pair, pair).split()
+    return renamed[0], renamed[1]
 
 
 def header_organism(header: str) -> str:
@@ -50,10 +61,16 @@ def e7_check(
     status_counts: Mapping[tuple[str, str], int],
     spellings: Mapping[str, str],
     synonyms: Mapping[str, str],
+    species_synonyms: Mapping[str, str] | None = None,
+    excluded: Mapping[str, int] | None = None,
 ) -> dict:
-    """E7 result for one dataset; ``status_counts`` covers strict-DNA records only."""
+    """E7 result for one dataset.
 
-    expected = designation_tokens(designation, spellings, synonyms)
+    ``status_counts`` covers the strict-DNA records left after the declared
+    exclusions; ``excluded`` (reason -> records) is reported, never blocking.
+    """
+
+    expected = designation_tokens(designation, spellings, synonyms, species_synonyms)
     found = tuple(word.lower() for word in organism.split()[:2])
     blocking = {
         f"{status}:{reason}": count
@@ -61,7 +78,7 @@ def e7_check(
         if status not in ACCEPTED_STATUSES and not (status == "not_evaluated" and reason == "ambiguous_bases")
     }
     species_match = expected == found
-    return {
+    result = {
         "source_designation": designation,
         "assembly_organism": organism,
         "species_match": species_match,
@@ -70,6 +87,9 @@ def e7_check(
         "blocking_statuses": blocking,
         "passed": species_match and not blocking,
     }
+    if excluded is None:
+        return result
+    return {**result, "excluded_records": dict(sorted(excluded.items()))}
 
 
 def tss_index_position(start: int, end: int, strand: str, index: int) -> int:

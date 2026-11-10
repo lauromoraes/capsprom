@@ -1,7 +1,9 @@
-"""Record criteria E7 and E9 for the 13 prokaryotic datasets (configs/prokaryotic_eligibility_audit_v1.yaml).
+"""Record criteria E7 and E9 for prokaryotic datasets (configs/prokaryotic_eligibility_audit_v*.yaml).
 
 Reads canonical tables, mapping record and locus tables, genome FASTA headers,
-and one TSS pair ledger. Reads no partition, build output, or model output.
+TSS pair ledgers, and a declared record-exclusion list. Reads no partition,
+build output, or model output. The datasets come from a pinned build config or,
+before a build exists, from the audit config itself (``e7.datasets``).
 """
 
 from __future__ import annotations
@@ -32,18 +34,27 @@ def main() -> None:
         raise SystemExit("audit_enabled is false in the audit config")
     started = _now()
     e7 = config["e7"]
-    _pin(e7["build_config"], e7["build_config_sha256"])
-    build = yaml.safe_load(Path(e7["build_config"]).read_text(encoding="utf-8"))
+    if "datasets" in e7:
+        build = {"datasets": e7["datasets"]}
+    else:
+        _pin(e7["build_config"], e7["build_config_sha256"])
+        build = yaml.safe_load(Path(e7["build_config"]).read_text(encoding="utf-8"))
     sources = {"default": e7["mapping_sources"]["default"]}
     override = {}
-    for entry in e7["mapping_sources"]["override"]:
+    for entry in e7["mapping_sources"].get("override", []):
         for collection in entry["collections"]:
             override[collection] = entry
-    for entry in [sources["default"], *e7["mapping_sources"]["override"]]:
+    for entry in [sources["default"], *e7["mapping_sources"].get("override", [])]:
         _pin(entry["config"], entry["sha256"])
         _pin(Path(entry["output_dir"]) / "mapping_manifest.json", entry["manifest_sha256"])
     spellings = {item["designation"]: item["standard"] for item in e7["spelling_variants"]}
     synonyms = {item["designation_genus"]: item["assembly_genus"] for item in e7["synonyms"]}
+    species_synonyms = {item["designation"].lower(): item["assembly"].lower() for item in e7.get("species_synonyms", [])}
+    exclusions: dict[str, dict[str, dict[str, str]]] = collections.defaultdict(dict)
+    if "exclusions" in e7:
+        _pin(e7["exclusions"]["path"], e7["exclusions"]["sha256"])
+        for row in _plain_rows(Path(e7["exclusions"]["path"])):
+            exclusions[row["collection_id"]][row["record_id"]] = row
 
     e7_rows, strict_of, mapping_of = [], {}, {}
     for dataset in build["datasets"]:
@@ -57,14 +68,27 @@ def main() -> None:
         records_path = Path(mapping["output_dir"]) / "records" / f"{collection}.csv.gz"
         shard = json.loads((Path(mapping["output_dir"]) / "mapping_manifest.json").read_text(encoding="utf-8"))["shards"][collection]
         _pin(records_path, shard["records_sha256"])
-        counts = collections.Counter(
-            (row["status"], row["status_reason"]) for row in _rows(records_path) if strict_of[collection][row["record_id"]]
-        )
+        counts, excluded = collections.Counter(), collections.Counter()
+        declared = exclusions.get(collection, {})
+        for row in _rows(records_path):
+            if not strict_of[collection][row["record_id"]]:
+                continue
+            listed = declared.get(row["record_id"])
+            if listed is None:
+                counts[(row["status"], row["status_reason"])] += 1
+            elif listed["mapping_status"] == row["status"]:
+                excluded[listed["reason"]] += 1
+            else:
+                counts[("exclusion_status_mismatch", row["status"])] += 1
+        missing = len(set(declared) - set(strict_of[collection]))
+        if missing:
+            counts[("exclusion_record_not_found", "")] += missing
         genome = Path(dataset["assembly"]["genome_fasta"])
         _pin(genome, dataset["assembly"]["genome_fasta_sha256"])
         with gzip.open(genome, "rt") as handle:
             organism = header_organism(handle.readline())
-        result = e7_check(designation, organism, counts, spellings, synonyms)
+        result = e7_check(designation, organism, counts, spellings, synonyms, species_synonyms,
+                          dict(excluded) if "exclusions" in e7 else None)
         e7_rows.append({
             "dataset_id": dataset["dataset_id"],
             "collection_id": collection,

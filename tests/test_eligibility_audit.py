@@ -52,3 +52,24 @@ def test_e9_counts_each_outcome():
     assert result["counts"] == {"verified": 1, "no_single_locus": 1, "tss_not_in_table": 1, "window_mismatch": 1}
     assert not result["verified"] and result["unverified_record_ids"] == ["absent", "mismatch", "multi"]
     assert e9_check(records[:1], windows, 3, (3, 5))["verified"]
+
+
+def test_species_synonym_and_reported_exclusions():
+    species = {"bradyrhizobium japonicum": "bradyrhizobium diazoefficiens"}
+    assert designation_tokens("Bradyrhizobium japonicum USDA 110 (NC_004463.1)", SPELLINGS, SYNONYMS, species) == (
+        "bradyrhizobium",
+        "diazoefficiens",
+    )
+    result = e7_check(
+        "Bradyrhizobium japonicum USDA 110 (NC_004463.1)",
+        "Bradyrhizobium diazoefficiens USDA 110",
+        {("verified", ""): 5},
+        SPELLINGS,
+        SYNONYMS,
+        species,
+        {"no_exact_locus": 1},
+    )
+    assert result["passed"] and result["excluded_records"] == {"no_exact_locus": 1}
+    assert "excluded_records" not in e7_check("Bacillus subtilis 168", "Bacillus subtilis 168", {}, SPELLINGS, SYNONYMS)
+    mismatch = e7_check("Bacillus subtilis 168", "Bacillus subtilis 168", {("exclusion_status_mismatch", "verified"): 1}, SPELLINGS, SYNONYMS, None, {})
+    assert not mismatch["passed"]

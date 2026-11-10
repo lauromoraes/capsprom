@@ -2997,3 +2997,63 @@ Pairs crossing train and test in the 10 audited datasets, all loci:
   against other *B. cenocepacia* assemblies, which needs a new acquisition. M3 (the
   bioserver03 host copy) stays open.
 - **Next.** Stage C3, the E7/E9 audit config.
+
+## R-139 · 2026-11-09 · iPro-MP E7/E9 audit v3 (stage C3, design)
+
+- **Contract.** `configs/prokaryotic_eligibility_audit_v3.yaml` (SHA-256 `cf37ee2b…`;
+  gate `audit_enabled: false`). It is a new scope for the 23 iPro-MP collections;
+  versions 1 and 2 and their outputs are unchanged. All pins were checked: mapping v6
+  config `314fc2c0…` and merged manifest `edd2e074…`, the 23 canonical tables (hashes
+  from canonical manifest `9fe13870…`), the 23 assembly FASTA files, and the
+  exclusion list. With the gate false, the script stops before reading any record.
+- **Exclusion list.** `manifests/provenance/ipro_mp_record_exclusions_v1/exclusions.csv`
+  (`5190b443…`; 489 rows of record ID, collection, released split, class, mapping
+  status, reason, and evidence; no sequences), written by `make_exclusions.py` in the
+  same folder (`933727b1…`) from the mapping v6 records and the replicon junctions. The
+  counts equal R-134: 8 `origin_spanning_window`, 1 `no_exact_locus`, and 480
+  `not_in_declared_assembly` (387 train, 93 test). Grouped build C4 is to read the same
+  list.
+- **E7.** As in version 2, with two additions.
+  - Records on the exclusion list leave the status count and are reported by reason. A
+    listed record whose mapping status differs from the list, or that is missing from
+    the canonical table, blocks the dataset.
+  - A species-level synonym, *B. japonicum* to *B. diazoefficiens* (USDA 110, R-124).
+  The name variants that do not change genus and species are declared in advance for
+  the report: *S. elongatus* "= FACHB-805", and the *X. campestris* header without
+  B100. The *Paenibacillus* strain is in the header, although the assembly report has
+  no infraspecific field. Expected without the exclusion list: 10 datasets blocked by
+  `unmapped` (all on the list), and *H. pylori* passing with 8 `ambiguous_bases`.
+- **E9.** All 23 are source-declared native windows (−60..+20, TSS index 60, R-118).
+  PPD TSS coordinates are not released, and no primary TSS table is checked, so the
+  anchor is documented but not independently verified. This is a declared limitation,
+  as for the CDBProm datasets other than *C. pneumoniae*. An optional successor could
+  check the *E. coli* positives against RegulonDB, local only, without outputs leaving
+  the machine. It is not part of this version.
+- **Code.** `eligibility_audit.py`: `designation_tokens` and `e7_check` take optional
+  species synonyms and reported exclusions. Version 2 output is unchanged when these
+  are absent. `scripts/audit_prokaryotic_eligibility.py`: inline datasets when no build
+  exists, an optional override, and the pinned exclusion list. There is a new fixture
+  test in `tests/test_eligibility_audit.py`.
+- **Open (owner).** Authorization to enable the gate and run the audit locally (a few
+  seconds, counts only). M3 (the bioserver03 host copy) stays open.
+
+## R-140 · 2026-11-09 · iPro-MP E7/E9 audit v3 (stage C3, run)
+
+- **Authorization.** The owner authorized the audit ("Autorizar auditoria"). Before the
+  run, only `status` (to `execution_enabled`) and `audit_enabled` (to true) changed in
+  the R-139 config, which moved its SHA-256 from `cf37ee2b…` to `b07b3fce…`. The config
+  has state now.
+- **Run.** Local WSL, 2026-11-10T00:31:17Z to 00:31:27Z (13.6 s, peak 0.25 GB), exit 0, on
+  commit `4ff156a`. The tree was not clean: the R-139 audit code and the other streams'
+  changes were uncommitted. All pins matched. The outputs are in
+  `outputs/reports/prokaryotic_eligibility_audit_v3/` (ignored), with a committed copy
+  in `manifests/provenance/prokaryotic_eligibility_audit_v3/`: names, status counts,
+  and hashes, with no sequences or record IDs. The audit read no partition, build
+  output, test outcome, or model output.
+- **Result.** F-179. E7 passes for all 23. E9 is a declared limitation: the anchor is
+  source-declared, not independently verified.
+- **Consequence.** The 23 datasets can set `organism.verified_organism` in their grouped
+  build config, citing F-179. *B. japonicum* uses the NCBI name *B. diazoefficiens*,
+  and *X. campestris* B100 rests on the assembly, not the header.
+- **Next.** Stage C4, the grouped build. It needs a design and the next free build
+  version, and it reads the same exclusion list. It is authorized separately.

@@ -1,0 +1,119 @@
+audit:
+  name: prokaryotic-eligibility-audit-v3
+  version: 3.0.0
+  status: execution_enabled
+  research_log: R-139
+  scope_change_from_v2: >-
+    A new scope, not a revision: the 23 iPro-MP collections (Su et al., 2025;
+    R-118, R-120). Versions 1 and 2 and their outputs for the 13 prokaryotic
+    datasets are unchanged. No grouped build exists yet for these collections,
+    so the datasets are pinned here directly (e7.datasets).
+  purpose: >-
+    Record criteria E7 (organism by accession) and E9 (documented crop anchor)
+    of docs/dataset_eligibility.md for the 23 iPro-MP collections before their
+    grouped build is configured. Reads canonical tables, the mapping v6 record
+    tables, the first FASTA header of each pinned assembly, and the declared
+    exclusion list of R-134. Reads no partition, no build, and no model output,
+    and reads the released test records only for identity. Changes no dataset,
+    contract, or gate.
+  output_dir: outputs/reports/prokaryotic_eligibility_audit_v3
+  scope: all_canonical_records_of_the_23_ipro_mp_collections_partition_blind
+
+e7:
+  rule: >-
+    As in version 2, with one addition. A dataset passes when (1) every
+    strict-DNA canonical record not in the declared exclusion list has status
+    verified or ambiguous in mapping v6, none inconsistent, unmapped, or not
+    evaluated for a reason other than ambiguous_bases; every listed record
+    must have the mapping status the list declares, otherwise it blocks; and
+    (2) the organism name in the first FASTA header of the assembly equals the
+    source designation at genus and species level, after the synonyms below.
+    Excluded records are counted by reason and reported, never hidden. Strain
+    tokens are reported and do not block, as in version 2.
+  synonyms: []
+  species_synonyms:
+    - {designation: Bradyrhizobium japonicum, assembly: Bradyrhizobium diazoefficiens, evidence: "NCBI names USDA 110 'Bradyrhizobium diazoefficiens USDA 110' (reclassified from B. japonicum; R-124)"}
+  spelling_variants: []
+  declared_name_variants:
+    - {collection_id: ipro-mp-20-synechococcus-elongatus-pcc-7942, assembly_organism: "Synechococcus elongatus PCC 7942 = FACHB-805", evidence: "culture-collection equivalence in the NCBI name; species unchanged (R-124)"}
+    - {collection_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100, assembly_organism: "Xanthomonas campestris pv. campestris", evidence: "the NC_010688.1 header omits the strain B100; the assembly GCF_000070605.1 is strain B100 (R-124)"}
+    - {collection_id: ipro-mp-14-paenibacillus-riograndensis-sbr5, assembly_organism: "Paenibacillus riograndensis SBR5 isolate SBR5(T) chromosome I", evidence: "the assembly report has no infraspecific field; the strain is in the header"}
+  exclusions:
+    path: manifests/provenance/ipro_mp_record_exclusions_v1/exclusions.csv
+    sha256: 5190b4437024f1ed96117228ed7a816028bae6c6658bb3a5788b242655dc17cd
+    generator: manifests/provenance/ipro_mp_record_exclusions_v1/make_exclusions.py
+    generator_sha256: 933727b110d45048af970b9b1c170c7db2051f680396279171ff3d6e656aa14e
+    evidence: R-134, F-173, F-174, F-177
+    counts: {origin_spanning_window: 8, no_exact_locus: 1, not_in_declared_assembly: 480}
+  mapping_sources:
+    default: {config: configs/reference_coordinate_mapping_v6.yaml, sha256: 314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92, output_dir: data/coordinates/reference_coordinate_mapping_v6, manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6}
+    override: []
+  organism_source: >-
+    The first FASTA header of the pinned assembly genome, as in version 2;
+    the reference_acquisition_v11 entries carry no assembly report.
+  datasets:
+    - {dataset_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1, collection_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-01-acinetobacter-baumannii-atcc-17978.csv.gz, sha256: 4f2e5fcdbfe4c1f4d6d39e4dabb1e49c86119d6e48907f11085fdd13dd228243}, assembly: {assembly: GCF_000015425.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-01-acinetobacter-baumannii-atcc-17978/GCF_000015425.1_ASM1542v1_genomic.fna.gz, genome_fasta_sha256: ac7ff42fa7bd113b70de8ec91920168af66e21fcb8d9297995b74a5f54e352b2}}
+    - {dataset_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1, collection_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-02-bradyrhizobium-japonicum-usda-110.csv.gz, sha256: 122fcdef13bd4c9f2c4921d967263b57c84c21308b995101f9019bd27d68d114}, assembly: {assembly: GCF_000011365.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-02-bradyrhizobium-japonicum-usda-110/GCF_000011365.1_ASM1136v1_genomic.fna.gz, genome_fasta_sha256: b93409f681abf0d23988ae7fd73fc1676bd998e065ea6f403731aaa3f2832276}}
+    - {dataset_id: ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1, collection_id: ipro-mp-03-burkholderia-cenocepacia-j2315, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-03-burkholderia-cenocepacia-j2315.csv.gz, sha256: 7f714a11f7b7fe46a3fed7071a2f7ecdeff929be31b59515adeecc791f2e4df6}, assembly: {assembly: GCF_000009485.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-03-burkholderia-cenocepacia-j2315/GCF_000009485.1_ASM948v1_genomic.fna.gz, genome_fasta_sha256: c20be276e2c3d39f867ceb3146b10f4808743fe103f49afc6a975c43f897d523}}
+    - {dataset_id: ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1, collection_id: ipro-mp-04-campylobacter-jejuni-rm1221, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-04-campylobacter-jejuni-rm1221.csv.gz, sha256: 68cc5104631dac93e1b6f66d6cca2dfbe1f6b39128087b230633721246f0468e}, assembly: {assembly: GCF_000011865.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-04-campylobacter-jejuni-rm1221/GCF_000011865.1_ASM1186v1_genomic.fna.gz, genome_fasta_sha256: af5a19817a3cec9362faabfd94a73fce514ad2fd43b9bed9a9c29765d885f29c}}
+    - {dataset_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1, collection_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.csv.gz, sha256: 1e69739d1cf7ec7e57ea3c1447310b4d53999d5e9eb96b92e5b1bac9f073e26c}, assembly: {assembly: GCF_000017905.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-05-campylobacter-jejuni-81116/GCF_000017905.1_ASM1790v1_genomic.fna.gz, genome_fasta_sha256: f8d4871c0ee5683032e5e4930281eecea7e8830f71d1e7d8227beb01fc557ba2}}
+    - {dataset_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1, collection_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.csv.gz, sha256: 1e170f973ce8dbff7d3d1b70a23de7bb370cdca7803c41bad675d3619f973697}, assembly: {assembly: GCF_000015525.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-06-campylobacter-jejuni-81-176/GCF_000015525.1_ASM1552v1_genomic.fna.gz, genome_fasta_sha256: 92bbc9065617b29e86dcea10a79cdb65fee8610d2c9777d96b332e26aef3d003}}
+    - {dataset_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1, collection_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.csv.gz, sha256: ad8a0c6515113f4596c6a8c59d92f536aed7db978b506183c627ad1dff2ddc8a}, assembly: {assembly: GCF_000009085.1, genome_fasta: data/acquired/reference_acquisition_v12/refseq-campylobacter-jejuni-nctc11168/GCF_000009085.1_ASM908v1_genomic.fna.gz, genome_fasta_sha256: 1a0c7e733310de29a6c715cf5e6825727f9ba3c9718b504cd5f5af03591599d9}}
+    - {dataset_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1, collection_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.csv.gz, sha256: 3efd549ea391e5f639cc70c1bafee532e3da9d212509fca3ab26fab0929133cd}, assembly: {assembly: GCF_000195815.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129/GCF_000195815.1_ASM19581v1_genomic.fna.gz, genome_fasta_sha256: 6d365d6cb76ae2aa68856b233cd36e09eb7992e003d0aa55b11a612323c0b002}}
+    - {dataset_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1, collection_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-09-corynebacterium-glutamicum-atcc-13032.csv.gz, sha256: 4373044feed4f39dc5246f7256e2edd278b041387e1047955ec27d20c7ac4388}, assembly: {assembly: GCF_000196335.1, genome_fasta: data/acquired/reference_acquisition_v11/alt-corynebacterium-glutamicum-bielefeld/GCF_000196335.1_ASM19633v1_genomic.fna.gz, genome_fasta_sha256: 764a2da6ee95e744e7923a9822b6f5ecba31ab97b54e80b9bf278b25feaa9fa2}}
+    - {dataset_id: ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1, collection_id: ipro-mp-10-escherichia-coli-k-12-mg1655, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-10-escherichia-coli-k-12-mg1655.csv.gz, sha256: 88309fc1bbea176703b62b3c69b5479cf716b207c0099308feeb8933793568af}, assembly: {assembly: GCF_000005845.2, genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.fna.gz, genome_fasta_sha256: a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255}}
+    - {dataset_id: ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1, collection_id: ipro-mp-11-haloferax-volcanii-ds2, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-11-haloferax-volcanii-ds2.csv.gz, sha256: 6ff779b43d8ccbad1a895223a1ae3213ec8a7a1d8cfc71faa58c3b68a2534b05}, assembly: {assembly: GCF_000025685.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-11-haloferax-volcanii-ds2/GCF_000025685.1_ASM2568v1_genomic.fna.gz, genome_fasta_sha256: 7bb37b065dfeeea1802b24a08cdae400f08203d821a89896282dcb3adcb9ef91}}
+    - {dataset_id: ipro-mp-12-helicobacter-pylori-26695.orig-common-v1, collection_id: ipro-mp-12-helicobacter-pylori-26695, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-12-helicobacter-pylori-26695.csv.gz, sha256: f68944a36868a61b49a55670de013088fa0f25d9d4e6bf6ca1c81a6ab484e12c}, assembly: {assembly: GCF_000008525.1, genome_fasta: data/acquired/reference_acquisition_v11/alt-helicobacter-pylori-26695-1997/GCF_000008525.1_ASM852v1_genomic.fna.gz, genome_fasta_sha256: da612556546f9704dabaa8a394b6687bd75acbb2c631d2fb0bebbf489d537425}}
+    - {dataset_id: ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1, collection_id: ipro-mp-13-nostoc-sp-pcc-7120, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-13-nostoc-sp-pcc-7120.csv.gz, sha256: b127f44cc22de87d5177e4c8e54c9a3154c957befa3866bf6e0d777c9f9d32f0}, assembly: {assembly: GCF_000009705.1, genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.fna.gz, genome_fasta_sha256: afff1e4da3f0816a22c2510b0a82217ada02ae81148367abd327435b52657e12}}
+    - {dataset_id: ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1, collection_id: ipro-mp-14-paenibacillus-riograndensis-sbr5, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-14-paenibacillus-riograndensis-sbr5.csv.gz, sha256: 13d0c590cfa9bcee54808d9564363888b29580f32d955dca125a32917d5f1c9a}, assembly: {assembly: GCF_000981585.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-14-paenibacillus-riograndensis-sbr5/GCF_000981585.1_SBR5_T__genomic.fna.gz, genome_fasta_sha256: b7fb1fc670cbe40a16ba174a94d61382fef88d0ddfc5641758fe831ec318dbdf}}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, collection_id: ipro-mp-15-pseudomonas-putida-kt2440, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-15-pseudomonas-putida-kt2440.csv.gz, sha256: d7eae8fc0302ba22fae28a0ff6278d1f1287a8fa110a5513ae53705df4ad3d95}, assembly: {assembly: GCF_000007565.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_genomic.fna.gz, genome_fasta_sha256: 668dc1e806f6a6b6e00f3423219b4fdeaa5d826c9125051d80d2298f7b87c3e6}}
+    - {dataset_id: ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1, collection_id: ipro-mp-16-shigella-flexneri-5a-m90t, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-16-shigella-flexneri-5a-m90t.csv.gz, sha256: 26b46c289c9a456691a0ce50d1640f900f5c95dbaa421802d3a20376fb2b18c9}, assembly: {assembly: GCF_004799585.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-16-shigella-flexneri-5a-m90t/GCF_004799585.1_ASM479958v1_genomic.fna.gz, genome_fasta_sha256: c13b849b410b5501d114185fa65eea92a4a142492bd7c7a91db9d923641ff1af}}
+    - {dataset_id: ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1, collection_id: ipro-mp-17-sinorhizobium-meliloti-1021, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-17-sinorhizobium-meliloti-1021.csv.gz, sha256: 2d7bf7c765f5c2a9dd122ef1496295f8f54284876d0aca2fb081fb24941906ed}, assembly: {assembly: GCF_000006965.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-17-sinorhizobium-meliloti-1021/GCF_000006965.1_ASM696v1_genomic.fna.gz, genome_fasta_sha256: 0b2923f6dd0f52f0641981b224c3d820613b80f40bd3084c30129fd5e56b0a71}}
+    - {dataset_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1, collection_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.csv.gz, sha256: affd1dadd6d46d6d93200fd3ba4d579fe5cbb763f5954e580cc5d9a03960e2de}, assembly: {assembly: GCF_000011265.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-18-staphylococcus-aureus-mw2/GCF_000011265.1_ASM1126v1_genomic.fna.gz, genome_fasta_sha256: ae3ba9b8613873a0c91f2a9859d0b9abdf13cc3dc06429ab795ce6057d08836c}}
+    - {dataset_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1, collection_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-19-staphylococcus-epidermidis-atcc-12228.csv.gz, sha256: 0d88ada8b2fe900fa49035d011bac62e5fcfe629a93c91b41b5dde4b5b797180}, assembly: {assembly: GCF_000007645.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-19-staphylococcus-epidermidis-atcc-12228/GCF_000007645.1_ASM764v1_genomic.fna.gz, genome_fasta_sha256: c2c6c8f0264d419870899deaa6605c96512e99a971b4782b87e7285faadef96e}}
+    - {dataset_id: ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1, collection_id: ipro-mp-20-synechococcus-elongatus-pcc-7942, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-20-synechococcus-elongatus-pcc-7942.csv.gz, sha256: 927af74625a7e971e1fc3161597343f05129b919d7fd4741853561edf014b893}, assembly: {assembly: GCF_000012525.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-20-synechococcus-elongatus-pcc-7942/GCF_000012525.1_ASM1252v1_genomic.fna.gz, genome_fasta_sha256: 8d6304e54d3f6576b2d0b10e27a700f4f9442617de3cda47970b0c6fc6ed1615}}
+    - {dataset_id: ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1, collection_id: ipro-mp-21-thermococcus-kodakarensis-kod1, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-21-thermococcus-kodakarensis-kod1.csv.gz, sha256: 4a3505c62b001c4a691250771d6aa112d0fc9267ed1e99060aee1714b242ae22}, assembly: {assembly: GCF_000009965.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-21-thermococcus-kodakarensis-kod1/GCF_000009965.1_ASM996v1_genomic.fna.gz, genome_fasta_sha256: 0786ff66a66b23545e6e183a5662c492cedc3c7adf075ff8dfa54665bf743eb6}}
+    - {dataset_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1, collection_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.csv.gz, sha256: 7ea2ba778126d87ae26a45ffbec5f3fc1daffe95989c2409579872242b37529e}, assembly: {assembly: GCF_000070605.1, genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_genomic.fna.gz, genome_fasta_sha256: 2624a4fbe4a14afc7af0c8dfefdf0722b8858d7ca33f287a7a615c32acb13f4d}}
+    - {dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1, collection_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168, canonical_table: {path: data/canonical/source_canonicalization_v1/ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.csv.gz, sha256: 22d43a15f542e8936686c54fb00cf17a7a48a5077ef21c1deddc11dc96e6d2d8}, assembly: {assembly: GCF_000009045.1, genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.fna.gz, genome_fasta_sha256: 1a9e4f66533db783e9ecb6727355993a16a00ef36fa512dcac2de39eff1ae8c5}}
+
+e9:
+  crop_under_test: {source_class: positive, record_length: 81, tss_index: 60, window: [0, 81]}
+  rule: >-
+    The iPro-MP windows are native 81-nt windows; the source states the window
+    -60..+20 around the PPD TSS (TSS index 60), so the anchor is documented by
+    the source, as for the CNNProm windows (R-118). PPD TSS coordinates are
+    not released and no primary TSS table is checked in this version, so the
+    anchor is source-declared, not independently verified.
+  references: []
+  not_verifiable:
+    reason: none listed; every collection is a source-declared native window
+    collections: []
+  native_windows:
+    evidence: "Su et al. (2025), Methods: positives are -60..+20 around the PPD TSS; not independently verified (R-118, R-139)"
+    collections:
+      - ipro-mp-01-acinetobacter-baumannii-atcc-17978
+      - ipro-mp-02-bradyrhizobium-japonicum-usda-110
+      - ipro-mp-03-burkholderia-cenocepacia-j2315
+      - ipro-mp-04-campylobacter-jejuni-rm1221
+      - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116
+      - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176
+      - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168
+      - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+      - ipro-mp-09-corynebacterium-glutamicum-atcc-13032
+      - ipro-mp-10-escherichia-coli-k-12-mg1655
+      - ipro-mp-11-haloferax-volcanii-ds2
+      - ipro-mp-12-helicobacter-pylori-26695
+      - ipro-mp-13-nostoc-sp-pcc-7120
+      - ipro-mp-14-paenibacillus-riograndensis-sbr5
+      - ipro-mp-15-pseudomonas-putida-kt2440
+      - ipro-mp-16-shigella-flexneri-5a-m90t
+      - ipro-mp-17-sinorhizobium-meliloti-1021
+      - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+      - ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+      - ipro-mp-20-synechococcus-elongatus-pcc-7942
+      - ipro-mp-21-thermococcus-kodakarensis-kod1
+      - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+      - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+
+execution_gates:
+  audit_enabled: true
