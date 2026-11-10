@@ -1,0 +1,50 @@
+audit:
+  name: grouped-build-v6-audit-v1
+  version: 1.0.0
+  status: execution_enabled
+  research_log: R-143
+  purpose: >-
+    Independent audit of grouped build v6 (R-142, F-180), the 23 iPro-MP
+    collections, before eligibility. Same checks as the build v3 audit (R-106):
+    record provenance against the canonical tables and the declared crops, the
+    ledger's coverage of every canonical record, every exact locus, and pairs
+    that cross partitions or groups. The overlap, Hamming, and alignment pairs
+    come from code that shares nothing with the builder; alignment pairs are
+    re-read from the stored MMseqs2 hit tables, hash-checked against each build
+    manifest, with the positional aliases of R-142 mapped back by records.csv
+    order. In place of the v3 sequence equivalence it checks the released split
+    against the canonical tables and the declared exclusions against their
+    pinned list, with reasons. It also rebuilds the groups as connected
+    components of its own pairs, requires them to equal the build's groups, and
+    reports the largest component under each edge type alone, to explain the
+    large groups of S. meliloti (17.3%) and S. flexneri (13.8%). Test-partition
+    sequences are read for identity and coordinates only, and only counts are
+    reported. No model output is read. Changes no dataset, contract, or gate.
+  build_config: configs/grouped_domain_window_build_v6.yaml
+  build_config_sha256: 50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0
+  build_state_sha256: e4941a378b018971861fa0ae268764fbf7707a0ccab409fb5ae5b2029f57296d
+  require_components_match_groups: true
+  output_dir: outputs/reports/grouped_build_v6_audit_v1
+
+thresholds:
+  source: configs/homology_grouping_v2.yaml
+  source_sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
+  min_seq_id: 0.80
+  coverage: 0.80
+  hamming_fraction: 0.20
+  max_component_fraction: 0.20
+  max_seqs: 1000
+  inner_folds: 5
+
+execution:
+  host: bioserver03
+  working_directory: ~/workspace/capsprom_build_v6
+  reason: >-
+    The build outputs, the per-dataset MMseqs2 hit tables (22 MB), the canonical
+    tables, and the genomes are already on the host. The audit script, the audit
+    module, and this config are sent from the workstation with SHA-256 checks; the
+    audit manifest records their hashes (`code_sha256`), since the host directory
+    is not a git work tree.
+
+execution_gates:
+  audit_enabled: true

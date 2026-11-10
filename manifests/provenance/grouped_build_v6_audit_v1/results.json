@@ -1,0 +1,1817 @@
+{
+  "ipro-mp-01-acinetobacter-baumannii-atcc-17978": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 6,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 2,
+      "components_match_groups": true,
+      "declared_exclusions": 1,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2602,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 2,
+        "hamming": 1,
+        "overlap": 11
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 11
+        },
+        "by_source_class": {
+          "negative_intergenic": 11
+        },
+        "partitions": [
+          "train:2"
+        ],
+        "records": 11
+      },
+      "largest_group_fraction": 0.003303,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 8,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 853,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 3,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 666,
+      "released_test_records_in_test": 134,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.1999,
+        "1": 0.2002
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 3330
+  },
+  "ipro-mp-02-bradyrhizobium-japonicum-usda-110": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 3723,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 19,
+      "components_match_groups": true,
+      "declared_exclusions": 1,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 14163,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 38,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 171,
+        "hamming": 2,
+        "overlap": 193
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 3175,
+          "1": 528
+        },
+        "by_source_class": {
+          "negative_cds": 131,
+          "negative_intergenic": 3044,
+          "positive": 528
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 3703
+      },
+      "largest_group_fraction": 0.08365,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 404,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 64836,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1224,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 8857,
+      "released_test_records_in_test": 1738,
+      "reverse_complement_identities": 28,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2001,
+        "1": 0.2
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 44268
+  },
+  "ipro-mp-03-burkholderia-cenocepacia-j2315": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 842,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 5,
+      "components_match_groups": true,
+      "declared_exclusions": 480,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 11015,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 10,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 7,
+        "hamming": 2,
+        "overlap": 180
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 162,
+          "1": 18
+        },
+        "by_source_class": {
+          "negative_intergenic": 162,
+          "positive": 18
+        },
+        "partitions": [
+          "test"
+        ],
+        "records": 180
+      },
+      "largest_group_fraction": 0.006322,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 663,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 33940,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1311,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 5699,
+      "released_test_records_in_test": 1127,
+      "reverse_complement_identities": 10,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2001,
+        "1": 0.2
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 28474
+  },
+  "ipro-mp-04-campylobacter-jejuni-rm1221": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 164,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 3,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2475,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 2,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 6,
+        "hamming": 2,
+        "overlap": 192
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 188,
+          "1": 4
+        },
+        "by_source_class": {
+          "negative_intergenic": 188,
+          "positive": 4
+        },
+        "partitions": [
+          "test"
+        ],
+        "records": 192
+      },
+      "largest_group_fraction": 0.032091,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 74,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 8597,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 168,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1197,
+      "released_test_records_in_test": 236,
+      "reverse_complement_identities": 2,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2003,
+        "1": 0.2001
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 5983
+  },
+  "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1467,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 6,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2266,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 4,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 21,
+        "hamming": 2,
+        "overlap": 161
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 159,
+          "1": 2
+        },
+        "by_source_class": {
+          "negative_intergenic": 159,
+          "positive": 2
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 161
+      },
+      "largest_group_fraction": 0.030026,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 58,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 10651,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 119,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1073,
+      "released_test_records_in_test": 194,
+      "reverse_complement_identities": 1,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2002,
+        "1": 0.1999
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 5362
+  },
+  "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1668,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 5,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2407,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 30,
+        "hamming": 2,
+        "overlap": 141
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 139,
+          "1": 2
+        },
+        "by_source_class": {
+          "negative_intergenic": 139,
+          "positive": 2
+        },
+        "partitions": [
+          "train:3"
+        ],
+        "records": 141
+      },
+      "largest_group_fraction": 0.024194,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 181,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 10318,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 739,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1167,
+      "released_test_records_in_test": 227,
+      "reverse_complement_identities": 1,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.1999,
+        "1": 0.1998
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 5828
+  },
+  "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 136,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 3,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2262,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 5,
+        "hamming": 2,
+        "overlap": 155
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 153,
+          "1": 2
+        },
+        "by_source_class": {
+          "negative_cds": 1,
+          "negative_intergenic": 152,
+          "positive": 2
+        },
+        "partitions": [
+          "train:3"
+        ],
+        "records": 155
+      },
+      "largest_group_fraction": 0.029608,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 63,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 7706,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 48,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1047,
+      "released_test_records_in_test": 208,
+      "reverse_complement_identities": 1,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2,
+        "1": 0.2
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 5235
+  },
+  "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 41,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 4,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2756,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 2,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 5,
+        "hamming": 2,
+        "overlap": 21
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 24,
+          "1": 1
+        },
+        "by_source_class": {
+          "negative_intergenic": 24,
+          "positive": 1
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 25
+      },
+      "largest_group_fraction": 0.00549,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 62,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 2750,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 96,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 912,
+      "released_test_records_in_test": 178,
+      "reverse_complement_identities": 2,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.1999,
+        "1": 0.2003
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 4554
+  },
+  "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 126,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 4,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 4490,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 2,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 6,
+        "hamming": 2,
+        "overlap": 33
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 98,
+          "1": 1
+        },
+        "by_source_class": {
+          "negative_intergenic": 98,
+          "positive": 1
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 99
+      },
+      "largest_group_fraction": 0.01089,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 58,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 8207,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 76,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1817,
+      "released_test_records_in_test": 351,
+      "reverse_complement_identities": 2,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2,
+        "1": 0.2
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 9091
+  },
+  "ipro-mp-10-escherichia-coli-k-12-mg1655": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 710,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 19,
+      "components_match_groups": true,
+      "declared_exclusions": 1,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 6519,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 4,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 97,
+        "hamming": 2,
+        "overlap": 246
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 1190,
+          "1": 17
+        },
+        "by_source_class": {
+          "negative_cds": 24,
+          "negative_intergenic": 1166,
+          "positive": 17
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 1207
+      },
+      "largest_group_fraction": 0.064632,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 162,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 24185,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 436,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 3738,
+      "released_test_records_in_test": 718,
+      "reverse_complement_identities": 3,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.203,
+        "1": 0.1999
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 18675
+  },
+  "ipro-mp-11-haloferax-volcanii-ds2": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 252,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 4,
+      "components_match_groups": true,
+      "declared_exclusions": 1,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 4959,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 4,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 8,
+        "hamming": 2,
+        "overlap": 92
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 89,
+          "1": 3
+        },
+        "by_source_class": {
+          "negative_intergenic": 89,
+          "positive": 3
+        },
+        "partitions": [
+          "test"
+        ],
+        "records": 92
+      },
+      "largest_group_fraction": 0.006983,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 135,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 16180,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 254,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 2636,
+      "released_test_records_in_test": 544,
+      "reverse_complement_identities": 4,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2002,
+        "1": 0.2
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 13175
+  },
+  "ipro-mp-12-helicobacter-pylori-26695": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 157,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 3,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2720,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 3,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 5,
+        "hamming": 2,
+        "overlap": 62
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 83,
+          "1": 2
+        },
+        "by_source_class": {
+          "negative_intergenic": 83,
+          "positive": 2
+        },
+        "partitions": [
+          "train:3"
+        ],
+        "records": 85
+      },
+      "largest_group_fraction": 0.013772,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 163,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 6294,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 211,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1235,
+      "released_test_records_in_test": 258,
+      "reverse_complement_identities": 3,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2003,
+        "1": 0.203
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 6172
+  },
+  "ipro-mp-13-nostoc-sp-pcc-7120": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1607,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 17,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 13608,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 18,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 41,
+        "hamming": 2,
+        "overlap": 231
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 1040,
+          "1": 50
+        },
+        "by_source_class": {
+          "negative_cds": 2,
+          "negative_intergenic": 1038,
+          "positive": 50
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 1090
+      },
+      "largest_group_fraction": 0.028948,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 271,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 55847,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 798,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 7530,
+      "released_test_records_in_test": 1498,
+      "reverse_complement_identities": 16,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2001,
+        "1": 0.2
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 37654
+  },
+  "ipro-mp-14-paenibacillus-riograndensis-sbr5": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 63,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 5,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 5341,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 10,
+        "hamming": 1,
+        "overlap": 12
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 16
+        },
+        "by_source_class": {
+          "negative_intergenic": 16
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 16
+      },
+      "largest_group_fraction": 0.002343,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 50,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1789,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 23,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1365,
+      "released_test_records_in_test": 275,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.1999,
+        "1": 0.1999
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 6828
+  },
+  "ipro-mp-15-pseudomonas-putida-kt2440": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1006,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 17,
+      "components_match_groups": true,
+      "declared_exclusions": 1,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 8894,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 7,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 34,
+        "hamming": 2,
+        "overlap": 84
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 517,
+          "1": 65
+        },
+        "by_source_class": {
+          "negative_cds": 8,
+          "negative_intergenic": 509,
+          "positive": 65
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 582
+      },
+      "largest_group_fraction": 0.028255,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 302,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 22397,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 580,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 4122,
+      "released_test_records_in_test": 813,
+      "reverse_complement_identities": 5,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2001,
+        "1": 0.2001
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 20598
+  },
+  "ipro-mp-16-shigella-flexneri-5a-m90t": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 2326,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 18,
+      "components_match_groups": true,
+      "declared_exclusions": 1,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 6229,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 33,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 121,
+        "hamming": 2,
+        "overlap": 2551
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 3551,
+          "1": 496
+        },
+        "by_source_class": {
+          "negative_cds": 511,
+          "negative_intergenic": 3040,
+          "positive": 496
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 4047
+      },
+      "largest_group_fraction": 0.138463,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 910,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 52090,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 3035,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 5845,
+      "released_test_records_in_test": 1190,
+      "reverse_complement_identities": 30,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2,
+        "1": 0.2119
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 29228
+  },
+  "ipro-mp-17-sinorhizobium-meliloti-1021": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 39242,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 67,
+      "components_match_groups": true,
+      "declared_exclusions": 1,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 10118,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 180,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 5906,
+        "hamming": 10,
+        "overlap": 829
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 7312,
+          "1": 176
+        },
+        "by_source_class": {
+          "negative_cds": 879,
+          "negative_intergenic": 6433,
+          "positive": 176
+        },
+        "partitions": [
+          "train:4"
+        ],
+        "records": 7488
+      },
+      "largest_group_fraction": 0.172562,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 796,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 153890,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 7144,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 8677,
+      "released_test_records_in_test": 1725,
+      "reverse_complement_identities": 18,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2002,
+        "1": 0.2045
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 43393
+  },
+  "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 63,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 5,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 3407,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 6,
+        "hamming": 1,
+        "overlap": 27
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 25,
+          "1": 2
+        },
+        "by_source_class": {
+          "negative_intergenic": 25,
+          "positive": 2
+        },
+        "partitions": [
+          "test"
+        ],
+        "records": 27
+      },
+      "largest_group_fraction": 0.004575,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 16,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 3361,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 15,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1180,
+      "released_test_records_in_test": 233,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2,
+        "1": 0.1999
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 5901
+  },
+  "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 29,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 5,
+      "components_match_groups": true,
+      "declared_exclusions": 1,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2992,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 5,
+        "hamming": 1,
+        "overlap": 11
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 11
+        },
+        "by_source_class": {
+          "negative_intergenic": 11
+        },
+        "partitions": [
+          "test"
+        ],
+        "records": 11
+      },
+      "largest_group_fraction": 0.002227,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 47,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 2453,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 29,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 987,
+      "released_test_records_in_test": 195,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2001,
+        "1": 0.1999
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 4940
+  },
+  "ipro-mp-20-synechococcus-elongatus-pcc-7942": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 11,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 3,
+      "components_match_groups": true,
+      "declared_exclusions": 1,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2752,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 3,
+        "hamming": 1,
+        "overlap": 16
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 16
+        },
+        "by_source_class": {
+          "negative_intergenic": 16
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 16
+      },
+      "largest_group_fraction": 0.003783,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 16,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 1904,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 5,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 846,
+      "released_test_records_in_test": 171,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2007,
+        "1": 0.2001
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 4229
+  },
+  "ipro-mp-21-thermococcus-kodakarensis-kod1": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 314,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 6,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 2845,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 5,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 20,
+        "hamming": 2,
+        "overlap": 158
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 416,
+          "1": 39
+        },
+        "by_source_class": {
+          "negative_intergenic": 416,
+          "positive": 39
+        },
+        "partitions": [
+          "train:2"
+        ],
+        "records": 455
+      },
+      "largest_group_fraction": 0.062993,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 11,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 9667,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 39,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1446,
+      "released_test_records_in_test": 259,
+      "reverse_complement_identities": 4,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2001,
+        "1": 0.2037
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 7223
+  },
+  "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 101,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 13,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 5947,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 12,
+        "hamming": 1,
+        "overlap": 12
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 40,
+          "1": 1
+        },
+        "by_source_class": {
+          "negative_cds": 1,
+          "negative_intergenic": 39,
+          "positive": 1
+        },
+        "partitions": [
+          "train:0"
+        ],
+        "records": 41
+      },
+      "largest_group_fraction": 0.004613,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 85,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 3791,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 77,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 1779,
+      "released_test_records_in_test": 348,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.2,
+        "1": 0.1999
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 8887
+  },
+  "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": {
+    "checks": {
+      "alignment": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "alignment_max_hits_per_query": 1,
+      "components_match_groups": true,
+      "declared_exclusions": 0,
+      "declared_exclusions_match_list": true,
+      "forward_identities": 0,
+      "groups": 1672,
+      "groups_split": 0,
+      "hamming": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 0,
+        "train_test": 0
+      },
+      "hits_hash": true,
+      "inner_folds": 5,
+      "inner_folds_with_both_labels": 5,
+      "largest_component_by_edge": {
+        "alignment": 1,
+        "hamming": 1,
+        "overlap": 5
+      },
+      "largest_group": {
+        "by_label": {
+          "0": 5
+        },
+        "by_source_class": {
+          "negative_intergenic": 5
+        },
+        "partitions": [
+          "train:3"
+        ],
+        "records": 5
+      },
+      "largest_group_fraction": 0.002514,
+      "ledger_length_removed": 0,
+      "ledger_partition_of_canonical": true,
+      "length_rule_matches_canonical_flag": true,
+      "loci_match_build": true,
+      "multi_locus_records": 4,
+      "output_hashes": true,
+      "overlap": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 348,
+        "train_test": 0
+      },
+      "overlap_multi_locus": {
+        "different_group": 0,
+        "inner_fold": 0,
+        "pairs": 3,
+        "train_test": 0
+      },
+      "provenance_errors": 0,
+      "records_without_locus": 0,
+      "released_split_matches_canonical": true,
+      "released_test_records": 399,
+      "released_test_records_in_test": 82,
+      "reverse_complement_identities": 0,
+      "state_lists_manifest": true,
+      "test_fraction_by_label": {
+        "0": 0.1998,
+        "1": 0.2006
+      },
+      "unique_ids": true,
+      "window_and_alphabet": true
+    },
+    "passed": true,
+    "records": 1989
+  }
+}

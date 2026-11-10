@@ -180,3 +180,36 @@ def alignment_pairs(lines: Iterable[str], min_identity: float, min_coverage: flo
         if identity >= min_identity and coverage >= min_coverage:
             pairs.add((min(query, target), max(query, target)))
     return pairs, max(per_query.values(), default=0)
+
+
+def components(ids: Sequence[str], pairs: Iterable[tuple[str, str]]) -> dict[str, int]:
+    """Connected-component index of every id under ``pairs`` (union-find, numbered by first member)."""
+
+    parent = {i: i for i in ids}
+
+    def root(i: str) -> str:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for left, right in pairs:
+        a, b = root(left), root(right)
+        if a != b:
+            parent[max(a, b)] = min(a, b)
+    numbers: dict[str, int] = {}
+    return {i: numbers.setdefault(root(i), len(numbers)) for i in ids}
+
+
+def same_partition(first: Mapping[str, object], second: Mapping[str, object]) -> bool:
+    """True when two labelings of the same ids induce the same blocks, whatever the block names."""
+
+    if set(first) != set(second):
+        return False
+    forward: dict[object, object] = {}
+    backward: dict[object, object] = {}
+    for key, block in first.items():
+        other = second[key]
+        if forward.setdefault(block, other) != other or backward.setdefault(other, block) != block:
+            return False
+    return True

@@ -609,6 +609,30 @@
       "earlier_attempt": "2026-11-10T11:18:04Z, stopped by the max_seqs guard: MMseqs2 truncated the whitespace-containing iPro-MP record ids; fixed by positional aliases (R-142); log in remote_jobs/failed_run_1/",
       "integrity_status": "23_datasets_exit_0_output_hashes_state_and_zero_crossing_edges_verified_locally",
       "fetched_to": "data/processed/assembled_datasets/grouped_domain_window_v6/ (archive 88f7eec4..., without the per-dataset mmseqs work directories)"
+    },
+    {
+      "job_id": "grouped-build-v6-audit-v1",
+      "server": "bioserver03",
+      "working_directory": "/home/lauro/workspace/capsprom_build_v6",
+      "configuration": "configs/grouped_build_v6_audit_v1.yaml",
+      "configuration_sha256": "1241475b02c7efc24f3eaa6e9e6272d8924d96e1b94c05ebe115b022f86570f4",
+      "command": "./run_audit_v6.sh (scripts/audit_grouped_build_v3.py --config configs/grouped_build_v6_audit_v1.yaml)",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 1041864,
+      "input_snapshot": "audit config, scripts/audit_grouped_build_v3.py (3fee87d8...) and src/capsprom/data/build_audit.py (51da6736...) sent with sha256 checks; build v6 outputs, hit tables, canonical tables and genomes already on the host",
+      "started_at_utc": "2026-11-10T18:22:07Z",
+      "finished_at_utc": "2026-11-10T18:41:35Z",
+      "log_path": "remote_jobs/audit/audit.log",
+      "exit_code_path": "remote_jobs/audit/exit",
+      "exit_code": 0,
+      "result_paths": [
+        "outputs/reports/grouped_build_v6_audit_v1/"
+      ],
+      "status": "completed",
+      "last_checked_at_utc": "2026-11-10T19:30:00Z",
+      "integrity_status": "23_of_23_passed_results_83b67be3_fetched",
+      "fetched_to": "outputs/reports/grouped_build_v6_audit_v1/ (copy in manifests/provenance/grouped_build_v6_audit_v1/)",
+      "research_log": "R-143, R-144"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

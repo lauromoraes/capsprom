@@ -1,0 +1,15 @@
+{
+  "code_clean": null,
+  "code_commit": null,
+  "code_sha256": {
+    "scripts/audit_grouped_build_v3.py": "3fee87d8cedf16bc5ee847a7b3a253796448e900e20536469af76b2b4cb1c87e",
+    "src/capsprom/data/build_audit.py": "51da6736ad4a263c7c6e84fdffaea85ff9cf8add76f28d082db2e09b9b9cc0da"
+  },
+  "config": "configs/grouped_build_v6_audit_v1.yaml",
+  "config_sha256": "1241475b02c7efc24f3eaa6e9e6272d8924d96e1b94c05ebe115b022f86570f4",
+  "datasets_audited": 23,
+  "datasets_passed": 23,
+  "finished_utc": "2026-11-10T18:41:35+00:00",
+  "results_sha256": "83b67be31c98d3a1e0a1f7070998a7cb06f201cb4a9834f9c5b782b4e1f84e99",
+  "started_utc": "2026-11-10T18:22:07+00:00"
+}

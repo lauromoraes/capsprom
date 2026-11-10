@@ -2,10 +2,12 @@ from capsprom.data.build_audit import (
     LocusIndex,
     alignment_pairs,
     boundary,
+    components,
     crossing_counts,
     hamming_pairs,
     overlapping_pairs,
     reverse_complement,
+    same_partition,
     scan_loci,
 )
 
@@ -66,3 +68,12 @@ def test_alignment_pairs_thresholds():
     ]
     pairs, largest = alignment_pairs(lines, 0.8, 0.8)
     assert pairs == {("a", "b")} and largest == 3
+
+
+def test_components_and_same_partition():
+    ids = ["a", "b", "c", "d", "e"]
+    found = components(ids, [("b", "c"), ("d", "c")])
+    assert found["b"] == found["c"] == found["d"] and len({found["a"], found["b"], found["e"]}) == 3
+    assert same_partition(found, {"a": "g1", "b": "g2", "c": "g2", "d": "g2", "e": "g3"})
+    assert not same_partition(found, {"a": "g1", "b": "g2", "c": "g2", "d": "g3", "e": "g3"})
+    assert not same_partition(found, {"a": "g1", "b": "g1", "c": "g1", "d": "g1", "e": "g3"})

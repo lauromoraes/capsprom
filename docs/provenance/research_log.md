@@ -3348,3 +3348,72 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** Stage C5, the independent audit of build v6, to be authorized separately.
   It should look at the two largest components (*S. meliloti* 17.3%, *S. flexneri*
   13.8%). M3 stays open; the host copy now also holds build v6.
+
+## R-143 · 2026-11-10 · Independent audit of grouped build v6 (stage C5, design)
+
+- **Contract.** `configs/grouped_build_v6_audit_v1.yaml` (SHA-256 `14f39a6e…`; gate
+  `audit_enabled: false`). It pins the build config (`50ffab68…`), the build state
+  (`e4941a37…`), and the thresholds of homology grouping v2 (`27209155…`: identity and
+  coverage 0.80, Hamming 0.20, component limit 0.20, `max_seqs` 1000, 5 inner folds).
+  With the gate false, the script stops before reading any record.
+- **Checks.** The same as the build v3 audit (R-106), from code that shares no search,
+  overlap, or distance code with the builder:
+  - output, state, and hit-table hashes;
+  - provenance of every record (ID, label, source class, declared crop) against the
+    canonical table;
+  - the ledger covers every other canonical record once, and the length rule matches
+    the canonical flag;
+  - every exact locus from a separate k-mer index, compared with `loci.csv`;
+  - overlap, Hamming (both strands), and alignment pairs that cross train-test, an
+    inner fold, or two groups;
+  - groups unsplit, the 0.20 component limit, five inner folds with both classes.
+- **Changes for build v6.**
+  - **Released split.** In place of the v3 sequence equivalence, `source_split` must
+    equal the canonical table's.
+  - **Exclusions.** The declared exclusions must equal the pinned list of R-134,
+    reasons included.
+  - **Aliases.** The alignment pairs map the positional aliases of R-142 back by
+    `records.csv` order.
+  - **Groups.** New: the groups are rebuilt as connected components of the audit's own
+    pairs, and must equal the build's groups (`require_components_match_groups`).
+  - **Diagnostics.** New, counts only:
+    - the largest component under each edge type alone;
+    - the composition of the largest group by label and source class, and its
+      partition;
+    - how many released test records fall in the project test partition.
+- **Code.**
+  - `src/capsprom/data/build_audit.py` gains `components` (union-find) and
+    `same_partition`, with a new test in `tests/test_build_audit.py`.
+  - `scripts/audit_grouped_build_v3.py` takes the v6 branches above. The audit manifest
+    adds `code_sha256` of the script and module, and leaves the git fields null outside
+    a git work tree.
+  - **Regression.** The build v3 audit was re-run on CDBProm *Anabaena* into a
+    scratch directory. Every earlier check came out identical, and the groups equal
+    the audit components.
+- **Execution proposal.** bioserver03, in `~/workspace/capsprom_build_v6`, where the
+  outputs, the hit tables (22 MB), the canonical tables, and the genomes already are.
+  The script, the module, and the config are sent with SHA-256 checks. Results are
+  fetched and a counts-only copy goes to
+  `manifests/provenance/grouped_build_v6_audit_v1/`. The all-pairs Hamming search is
+  the slowest step for the 43k-record datasets; the whole audit is estimated under 1 h.
+- **Open (owner).** Authorization to enable the gate and run on bioserver03.
+
+## R-144 · 2026-11-10 · Independent audit of grouped build v6 executed (stage C5)
+
+- **Authorization.** The owner authorized the audit on 2026-11-10. The gate was then
+  set (`status: execution_enabled`, `audit_enabled: true`; SHA-256 `1241475b…`).
+  Nothing else changed.
+- **Execution.**
+  - bioserver03, in `~/workspace/capsprom_build_v6`, 18:22 to 18:41 UTC (19 min, peak
+    1.5 GB).
+  - The config, `scripts/audit_grouped_build_v3.py` (`3fee87d8…`), and
+    `src/capsprom/data/build_audit.py` (`51da6736…`) were sent with SHA-256 checks.
+  - The audit manifest records these code hashes. Its git fields are null, since the
+    host directory is not a work tree.
+  - Exit 0; 23 of 23 datasets audited and passed.
+- **Outputs.** `outputs/reports/grouped_build_v6_audit_v1/` holds `results.json`
+  (`83b67be3…`) and `audit_manifest.json` (`c1d47161…`). A committed copy is in
+  `manifests/provenance/grouped_build_v6_audit_v1/`. It holds counts only, with no
+  record IDs or sequences. Findings are F-181 and F-182. No model output was read.
+- **Next.** Stage C6: the dependency audit of the iPro-MP datasets and dependency
+  manifest v5, to be authorized separately. M3 stays open.
