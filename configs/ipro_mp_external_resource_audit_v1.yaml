@@ -1,0 +1,74 @@
+audit:
+  name: ipro-mp-external-resource-audit-v1
+  version: 1.0.0
+  status: execution_enabled
+  research_log: R-159
+  criterion: E12
+  purpose: 'Stage C7: E12 for the 23 iPro-MP datasets of grouped build v6. For each test partition, count the records
+    with a neighbour in the external training data of a released baseline: the released iPro-MP training split (data
+    behind its released weights) and the GUE promoter sets (DNABERT-2 and EDEN fine-tuning). Settings follow R-032
+    with the homology-grouping-v2 thresholds. Diagnostic only: as in eligibility manifest v4, dataset eligibility
+    does not change; released weights are not evaluated on an affected test set, and baselines are trained from
+    scratch on the project partitions. Test records are read for identity only; only counts per dataset and label
+    are written. No model output is read.'
+  output_dir: outputs/reports/ipro_mp_external_resource_audit_v1
+build_config: configs/grouped_domain_window_build_v6.yaml
+pins:
+- path: configs/grouped_domain_window_build_v6.yaml
+  sha256: 50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0
+- path: data/processed/assembled_datasets/grouped_domain_window_v6/build_state.json
+  sha256: e4941a378b018971861fa0ae268764fbf7707a0ccab409fb5ae5b2029f57296d
+- path: manifests/provenance/grouped_build_v6_audit_v1/results.json
+  sha256: 83b67be31c98d3a1e0a1f7070998a7cb06f201cb4a9834f9c5b782b4e1f84e99
+- path: configs/homology_grouping_v2.yaml
+  sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
+- path: data/canonical/source_canonicalization_v1/canonical_manifest.json
+  sha256: 9fe13870fddbd8764c226505697b3c2a78ca443f5c760fccb4d9e6f16cdc737b
+- path: data/acquired/gue_r032/GUE.zip
+  sha256: 581ba5a69843769f4cbc34470e2fe970f8ee371280914bd66574af01ee60cd79
+resources:
+  ipro_mp_released_train:
+    source: the canonical tables pinned in the build config, rows with source_split train and strict_dna true, all
+      23 collections
+    reference: Su et al. (2025), iPro-MP release (R-118)
+  gue:
+    archive: data/acquired/gue_r032/GUE.zip
+    archive_sha256: 581ba5a69843769f4cbc34470e2fe970f8ee371280914bd66574af01ee60cd79
+    members:
+    - GUE/prom/prom_300_all/train.csv
+    - GUE/prom/prom_300_all/dev.csv
+    - GUE/prom/prom_300_all/test.csv
+    - GUE/prom/prom_core_all/train.csv
+    - GUE/prom/prom_core_all/dev.csv
+    - GUE/prom/prom_core_all/test.csv
+    origin: official GUE archive from the DNABERT-2 README link, acquired in R-032 (same SHA-256)
+search:
+  protocol: configs/homology_grouping_v2.yaml
+  mmseqs2_binary_sha256: b7ef6e0e33df5dd4fa9cf988cbd8b4988c11a3a1255d2c377f13e1bb40c157fb
+  min_seq_id: 0.8
+  coverage: 0.8
+  kmer_size: 9
+  e_value: 0.001
+  max_seqs: 1000
+  coverage_mode: 'iPro-MP: both sequences (cov-mode 0, both 81 nt); GUE: the 81-nt query (cov-mode 2, GUE windows
+    are 300 and 70 nt), as R-032'
+  fail_if_max_seqs_reached: true
+reported_per_dataset_and_label:
+- records
+- is_released_train_record
+- exact_released_train_same_collection
+- exact_released_train_any_collection
+- neighbour_released_train_same_collection
+- neighbour_released_train_any_collection
+- neighbour_gue
+not_audited:
+- Unsupervised genome pretraining corpora (for example DNABERT-2 multi-species pretraining) carry no labels; they
+  are a declared limitation, not an E12 overlap.
+- The project feature encoder DNA_bert_6 was pretrained on the human genome only.
+execution:
+  host: bioserver03
+  working_directory: ~/workspace/capsprom_build_v6
+  reason: Build v6 outputs, canonical tables, and MMseqs2 are on the host; the script, the config, and the GUE archive
+    (public) are sent with SHA-256 checks.
+execution_gates:
+  audit_enabled: true

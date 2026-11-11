@@ -3763,3 +3763,77 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** E12 (stage C7), then the eligibility manifest v5 draft (stage D), each
   authorized separately. Extending the R-100 record-level exclusion to the iPro-MP
   datasets remains a later step.
+
+## R-159 · 2026-11-11 · E12 audit of the iPro-MP datasets (stage C7, design)
+
+- **Contract.** `configs/ipro_mp_external_resource_audit_v1.yaml` (SHA-256
+  `e1076c7d…`; gate `audit_enabled: false`). It pins:
+  - grouped build v6 (config `50ffab68…`, state `e4941a37…`) and its audit results
+    (`83b67be3…`);
+  - homology grouping v2 and the canonical manifest;
+  - the GUE archive (`581ba5a6…`, the R-032 download).
+  With the gate false, the script stops before reading any record.
+- **Question (E12).** Have the external training data of a released baseline seen
+  the test partitions of build v6? Two resources are checked:
+  - the released iPro-MP training split, the data behind its released weights: all
+    23 collections, strict DNA;
+  - the GUE promoter sets `prom_300_all` and `prom_core_all` (train, dev, and test),
+    used to fine-tune DNABERT-2 and EDEN.
+- **Counts.** For each dataset and label, the audit counts test records that:
+  - are released-train records;
+  - have an exact released-train identity on either strand, in the same collection
+    and in any collection;
+  - have an MMseqs2 neighbour in the released-train split, in the same collection and
+    in any collection;
+  - have a GUE neighbour.
+- **Settings.** As in R-032, with the homology-grouping-v2 thresholds (identity and
+  coverage 0.80, k 9, both strands, `max_seqs` 1000; the run fails if any query
+  reaches it). Coverage applies to both sequences for iPro-MP and to the 81-nt query
+  for GUE, whose windows are 300 and 70 nt.
+- **Expectation.** About 80% of each test partition (51,756 of 64,458; F-181) is
+  released-train data, so the iPro-MP released weights are expected to fail E12 on
+  every iPro-MP dataset by construction. GUE is human-only (F-109), so few neighbours
+  are expected.
+- **Consequence rule** (unchanged from eligibility manifest v4). E12 is diagnostic:
+  dataset eligibility does not change. A released weight is not evaluated on an
+  affected test set, and baselines are trained from scratch on the project
+  partitions.
+- **Not audited.** Unlabelled genome pretraining corpora are a declared limitation.
+  The project feature encoder `DNA_bert_6` was pretrained on the human genome only.
+- **Code.** `scripts/audit_ipro_mp_external_resources.py` has its own query-versus-
+  target MMseqs2 search with positional aliases. It was smoke-tested on bioserver03
+  with synthetic data and the pinned MMseqs2:
+  - released-train records were counted as record, exact match, and neighbour;
+  - a reverse complement inside a 300-nt GUE window was found;
+  - a 70-nt GUE copy with two mismatches was found.
+- **Execution proposal.** bioserver03, in `~/workspace/capsprom_build_v6`. The
+  script, the config, and the GUE archive (public, 298 MB) are sent with SHA-256
+  checks. Estimated a few minutes.
+- **Housekeeping.** The local copy of the GUE archive is at
+  `data/acquired/gue_r032/GUE.zip`, an ignored path.
+- **Open (owner).** Authorization to enable the gate and run.
+
+## R-160 · 2026-11-11 · E12 audit of the iPro-MP datasets executed (stage C7)
+
+- **Authorization.** The owner authorized the audit on 2026-11-11. The gate was then
+  set (`status: execution_enabled`, `audit_enabled: true`; SHA-256 `c477292d…`).
+  Nothing else changed.
+- **Execution.**
+  - bioserver03, in `~/workspace/capsprom_build_v6`, 16:25:25 to 16:25:51 UTC (26 s,
+    peak 0.3 GB).
+  - The config, the script (`4854cba3…`), and the GUE archive (`581ba5a6…`) were sent
+    with SHA-256 checks.
+  - MMseqs2 `b7ef6e0e…`, 16 threads. The largest hit count per query was 13, under the
+    cap.
+  - Exit 0.
+- **Outputs.** `outputs/reports/ipro_mp_external_resource_audit_v1/` holds
+  `results.json` (`f1ee2886…`) and `audit_manifest.json` (`8c3c206b…`). The copy in
+  `manifests/provenance/ipro_mp_external_resource_audit_v1/` holds counts per dataset
+  and label only. Finding F-185. No model output was read.
+- **Consequence** (rule of R-159).
+  - Every iPro-MP dataset stays as eligible as before; E12 changes no eligibility.
+  - The released iPro-MP weights must not be evaluated on any build-v6 test partition.
+  - A GUE-fine-tuned checkpoint shows no overlap with these partitions.
+  - Baselines are trained from scratch on the project partitions.
+- **Next.** Stage D: the draft of eligibility manifest v5 for owner approval, with its
+  protocol successor and the update of `docs/dataset_eligibility.md`.

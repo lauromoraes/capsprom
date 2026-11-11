@@ -998,7 +998,8 @@ Current state:
   the 489 unmapped positives are excluded in the build with a reason (R-134, F-177). E7/E9 audit v3 passed
   23 of 23 (R-140, F-179). Grouped build v6 done, none blocked (R-142, F-180); its independent audit passed
   23 of 23 (R-144, F-181, F-182). Dependency audit run (R-156, F-183, F-184); owner rule (c), species only;
-  dependency manifest v5 approved (R-157, R-158). Next: E12 (C7) and the eligibility v5 draft (D).
+  dependency manifest v5 approved (R-157, R-158). E12 audit done (R-160, F-185): released iPro-MP weights are
+  excluded on every build-v6 test set. Next: the eligibility manifest v5 draft (D).
 - Design (2026-11-09, draft, R-130; reformulated in R-149): best CapsProm against the published
   CNNProm, local (per dataset) and global (pooled model), with Optuna TPE and fold pruning
   for CapsProm; no CNN search (`specs/model_group_selection_protocol.md`). D3 deferred (R-148); D4 seed 42 (R-150); D6 K 50, S 10, axes and screening design (R-151). Screening ranges, Sobol seed, and host (R-152). Screening config drafted (R-153); reader and screening runner built (R-154). Training contract and screening config approved (R-155). Next: the materialization and screening releases, each authorized, and the screening analysis; then D8

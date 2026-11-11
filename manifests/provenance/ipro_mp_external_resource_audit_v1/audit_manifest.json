@@ -1,0 +1,12 @@
+{
+  "code_clean": null,
+  "code_commit": null,
+  "code_sha256": {
+    "scripts/audit_ipro_mp_external_resources.py": "4854cba3de5c20de81448bab3575788561c45f6f552116bc1a727ae5c8e529a6"
+  },
+  "config": "configs/ipro_mp_external_resource_audit_v1.yaml",
+  "config_sha256": "c477292d576410042c460fc7e465345dac610209ada25a7b6a69267546bd8d1c",
+  "finished_utc": "2026-11-11T16:25:51+00:00",
+  "results_sha256": "f1ee2886b3686296b45c4d8949d61a033f2e9e771c6d1e411a7dd03e094e5691",
+  "started_utc": "2026-11-11T16:25:26+00:00"
+}
