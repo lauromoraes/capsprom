@@ -81,6 +81,12 @@ CDS-derived control). The seed is recorded in the contract and in the
 provenance log (`specs/data_provenance_policy.md`). Two procedures never share
 a sampling seed, and a sampling seed never equals a run seed.
 
+The same rule covers procedures that sample model configurations, such as a
+Sobol screen or a hyperparameter sampler. When a second procedure is designed
+on a date whose seed is taken, its seed is the date followed by a two-digit
+suffix, starting at `02` (log R-152): the G3 sampler uses `20261110` and the
+G3 screening sample `2026111002`.
+
 A replay of a published procedure follows the published seed and seed count
 when they are known. When they are not, the replay contract states the seeds
 it uses and why.

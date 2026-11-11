@@ -89,7 +89,21 @@ transfer the article does not make.
 - The matched CNN of `specs/substitution_sensitivity_protocol.md` stays the only
   comparison that addresses the effect of capsules.
 - These comparisons are descriptive. A confirmatory role needs a versioned contract that
-  names it before any test result.
+  names it before any test result. `specs/model_group_selection_protocol.md` (R-149)
+  proposes G1 as the comparator of its two primary contrasts; the campaign contract would
+  carry that role.
+
+## Local and global settings
+
+R-149 defines two settings for the comparison with CapsProm:
+
+- **Local.** One model per dataset: `cnnprom_table2` where Table 2 has a row for the
+  collection, `cnnprom_usual` elsewhere (C1). On the 13 prokaryotic datasets this differs
+  from the usual architecture only on CNNProm *E. coli* and *B. subtilis*.
+- **Global.** One model trained on the pooled training data of all datasets and tested on
+  each. It uses `cnnprom_usual`, because Table 2 has no pooled row. The article trained one
+  model per organism, so this model follows the article in architecture only. It needs the
+  cross-dataset exclusion of `specs/cross_dataset_neighbor_exclusion.md` before it can run.
 
 ## Required caveats
 

@@ -304,6 +304,13 @@ external test only when gates open.
 - **Change an architecture**: `models/capsprom.py` or `models/cnnprom.py` and the matching spec.
 - **Add a feature encoding**: `features/` + `features/builder.py` + `specs/feature_architecture.md`.
 - **Add a CLI command**: `cli.py`; logic in a domain module, not `experiment.py`.
+- **Model groups on the 13 prokaryotic datasets**: `specs/model_group_selection_protocol.md`
+  (G0 to G3, draft), `specs/cnnprom_published_architecture_baseline.md` (G1),
+  `configs/prokaryotic_orig_common_training_v1.yaml` with
+  `specs/prokaryotic_orig_common_training.md` (shared training contract, draft, gates closed);
+  `configs/capsprom_g3_screening_v1.yaml` from `scripts/generate_g3_screening_sample.py`
+  (G3 screening sample, draft); `data/common_training.py` (records.csv reader and
+  materializer) and `g3_screening.py` with `scripts/run_g3_screening.py` (screening runner).
 - **Statistical comparison**: `statistical_comparison.py`, `evaluation_protocol_v5.yaml`,
   `specs/statistical_evaluation_protocol.md`.
 - **Remote jobs**: `docs/remote_job_operations.md`, `manifests/remote_jobs.json`,

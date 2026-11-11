@@ -50,7 +50,9 @@ the intended limit.
    for inner folds while owner action 2 is unanswered. The owner removed them after those
    folds (R-087). Log R-091 records a second owner decision that resent the same training
    panels for the CNNProm inner folds. Log R-099 restored them in the CapsProm folder for
-   the authorized final fits.
+   the authorized final fits. Log R-152 records the owner's choice to run the G3 screening
+   on bioserver03 with all 13 datasets, CNNProm *E. coli* training folds included; nothing
+   is sent before that run is authorized.
 4. `tests/test_regulondb_restricted.py` fails if a restricted file becomes tracked.
 
 ## Owner actions

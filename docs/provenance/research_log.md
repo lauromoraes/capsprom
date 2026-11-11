@@ -3143,6 +3143,30 @@ positives come from the reference, negatives from 1990s GenBank clones.
   F-176 (1.2% or less).
 - **Next.** Owner decision on the successor rule and its negative-negative threshold.
 
+## R-136 · 2026-11-09 · Draft training contract for the 13 prokaryotic datasets
+
+- **Request.** The owner asked for the training contract that the per-collection CNNProm
+  contracts must pin (R-123 left those contracts waiting for a build and a protocol).
+- **Design (draft).** `configs/prokaryotic_orig_common_training_v1.yaml` with
+  `specs/prokaryotic_orig_common_training.md`. Scope: the 13 datasets of grouped build v3
+  and eligibility manifest v4, condition `orig`, protocol `common`. It pins evaluation
+  protocol v5, build v3 with state and audit, eligibility v4, dependency v4, homology
+  grouping v2, and each `records.csv` by SHA-256. Partitions and inner folds come from the
+  build's `partition` column. Seeds, epoch rule, ceiling 50, and patience 15 follow
+  protocol v5.
+- **G1.** `cnnprom_table2` for CNNProm *E. coli* and *B. subtilis*, `cnnprom_usual` for
+  the 11 CDBProm datasets (C1) and for the two CNNProm datasets (S1): 15 pairs, 900 fits,
+  proposed as three execution contracts.
+- **Left open.** G0, G2a, G2b, and G3 wait for decisions D1 to D7 of the model-group
+  protocol (R-130). Also open: a `records.csv` reader for the existing writer, the gates of
+  protocol v5, R-121 in its successor, the R-100 partition source for pooled models, and
+  RegulonDB panels on remote hosts.
+- **Checks.** `tests/test_prokaryotic_training_contract.py`: gates closed, pinned hashes,
+  the 13 dataset IDs against eligibility v4 and build v3, protocol-v5 rules, and the G1
+  parameter counts.
+- **State.** No state file, materialization, or run. Every gate is false. Partition sizes
+  were counted; no test label or model output was read.
+
 ## R-137 · 2026-11-09 · Pair-type overlap rule: owner decision and successor configs (design)
 
 - **Owner decision.** Successor of homology grouping v3 for the five CNNProm eukaryotic
@@ -3417,3 +3441,194 @@ positives come from the reference, negatives from 1990s GenBank clones.
   record IDs or sequences. Findings are F-181 and F-182. No model output was read.
 - **Next.** Stage C6: the dependency audit of the iPro-MP datasets and dependency
   manifest v5, to be authorized separately. M3 stays open.
+
+## R-146 · 2026-11-10 · Decision D5: successive halving over inner folds
+
+- **Decision (project owner).** D5 of `specs/model_group_selection_protocol.md` (R-130):
+  G2b and G3 use the same synchronous successive halving, with inner folds as the
+  resource. Rungs at 2, 4, and 5 folds in fixed order, best half kept after each of the
+  first two rungs (rounded up), and the protocol criterion among the finalists. The owner
+  chose a first rung of two folds over one fold to lower noise.
+- **Why folds, not epochs.** Every fit still trains to the epoch rule, so finalists keep
+  the five-fold criterion and the lower-median epoch. A cut by epochs would favor fast
+  learners within each arm, and CapsProm converges more slowly per epoch than CNNProm
+  (F-150).
+- **Cost.** For K = 20 and 13 datasets: 845 inner fits instead of 1,300.
+- **State.** Decided before any search or test result. D1 to D4, D6, and D7 stay open.
+  No contract, run, or gate changed.
+
+## R-147 · 2026-11-10 · Decisions D1 and D2: selection scope
+
+- **Decision (project owner).** The recommendations of
+  `specs/model_group_selection_protocol.md` (R-130) for D1 and D2 are approved.
+- **D1, global selection for G2b and G3.** One configuration per group for all datasets,
+  chosen by the median across datasets of the per-dataset criterion. Reasons: lower cost,
+  less selection noise on small datasets, and the dataset is the inference unit. Per
+  dataset selection is not used.
+- **D2, per-dataset grids for G0.** Logistic regression and XGBoost select their
+  configuration on each dataset's inner folds. The search budget of each side is stated
+  next to every G0 contrast, because G0 is tuned per dataset while G2b and G3 are not.
+- **State.** Decided before any search or test result. D3, D4, D6, and D7 stay open. No
+  contract, run, or gate changed.
+
+## R-148 · 2026-11-10 · Decision D3 deferred: G2a parameter matching
+
+- **Decision (project owner).** D3 of `specs/model_group_selection_protocol.md` (how the
+  G2a CNN matches CapsProm in parameters: tolerance and where the parameters go) is
+  deferred.
+- **Effect.** None on the current steps. G2a is derived from the locked G3 configuration,
+  and its contract comes only after that lock, so screening, the G0, G2b, and G3
+  contracts, and the G1 contracts do not depend on D3. D3 must be decided before the
+  G2a contract and before any G3 test result.
+- **State.** No contract, run, or gate changed. D4, D6, and D7 stay open.
+
+## R-149 · 2026-11-10 · Research question reformulated: best CapsProm against the published CNNProm
+
+- **Decision (project owner).** The thesis does not ask "best capsule network against best
+  CNN" and no CNN is searched. It asks how the best CapsProm compares with CNNProm as
+  published by Umarov and Solovyev (2017), in two settings:
+  - *local*: one model per dataset; the published architecture for that dataset
+    (`cnnprom_table2`, else `cnnprom_usual` by C1) against CapsProm searched on that
+    dataset's inner folds;
+  - *global*: one model trained on the pooled training data of all datasets and tested on
+    each; `cnnprom_usual` against CapsProm searched on the pooled inner folds. The owner
+    chose this meaning of "global" over one configuration shared by per-dataset models.
+- **Search (owner choice).** CapsProm uses Optuna TPE, multivariate, seeded, sequential,
+  K trials per study (13 local studies, 1 global), with the pilot configuration enqueued
+  first. Pruning keeps folds as the resource and rungs at 2, 4, and 5 folds; a trial stops
+  at rungs 2 and 4 if below the median of earlier trials there, after S start-up trials.
+- **Effect on `specs/model_group_selection_protocol.md`.** G2b and D7 are removed. D1
+  becomes local plus global, superseding R-147 for G3. D5 becomes sequential median
+  pruning, superseding the synchronous form of R-146, which needs the full configuration
+  list in advance. Primary contrasts: local G3 against local G1, global G3 against global
+  G1 (Holm across the two). G2a stays as a secondary, derived control on the global lock,
+  because G3 against G1 cannot attribute a difference to capsules. New D8: the R-100
+  exclusion must be adopted before any global run.
+- **Aligned.** `specs/cnnprom_published_architecture_baseline.md` (local and global
+  settings) and the draft training contract `configs/prokaryotic_orig_common_training_v1.yaml`
+  (pooled `cnnprom_usual` entry, pending R-100; 960 planned G1 fits).
+- **Caveats recorded.** The primary contrasts compare a searched model with a fixed one,
+  and the budget asymmetry is reported; the global CNN follows the article in architecture
+  only, since the article trained one model per organism.
+- **State.** Decided before any search or test result. No contract state, run, or gate
+  changed. Open: D4, D6 (K, S, space), D8, and owner approval of the training contract.
+
+## R-150 · 2026-11-10 · Decision D4: selection seed 42
+
+- **Decision (project owner).** D4 of `specs/model_group_selection_protocol.md`: every
+  search trial of a searching group (G0 where stochastic, G3) trains with seed 42. The
+  locked configuration then runs the final fit with the ten predeclared seeds, which
+  include 42, so its final-fit result is not reported apart from the others.
+- **Not covered.** The Optuna sampler seed is a separate value, fixed in the G3 contract.
+- **Aligned.** The draft training contract `configs/prokaryotic_orig_common_training_v1.yaml`
+  moves the selection seed from pending to established; its spec and the roadmap follow.
+- **State.** Decided before any search or test result. No contract state, run, or gate
+  changed. Open: D6 (K, S, space, sampler seed) after screening, D8 (R-100), and owner
+  approval of the training contract.
+
+## R-151 · 2026-11-10 · Decision D6: search budget, axes, and screening design
+
+- **Decision (project owner),** for G3 in `specs/model_group_selection_protocol.md`:
+  - K = 50 trials per Optuna study (13 local, 1 global); S = 10 start-up trials, never
+    pruned and sampled at random before TPE models;
+  - sampler seed 20261110, a sampling seed under `specs/seed_policy.md`;
+  - candidate axes: stem convolution (filters, kernel), primary capsules (channels,
+    dimension, kernel, stride), routing (iterations, gradient mode; dynamic routing kept),
+    and training (learning rate, batch size). The decoder stays disabled;
+  - ranges come from screening: inner fold 0 of the 13 datasets, a scrambled Sobol sample
+    of 64 configurations, seed 42, full epoch rule (ceiling 50, patience 15), 832 fits.
+    Its output (narrowed ranges, and axes fixed where they show no effect) needs owner
+    approval before the G3 contract.
+- **Correction.** In the question on K, I first gave per-setting times of about 6 h local
+  and 9 h global for K = 50. The pilot timing gives about 13.5 h and 11 h before pruning
+  (3,250 fits of about 15 s; 250 pooled fits of about 160 s). The owner confirmed K = 50 on
+  the corrected figures.
+- **Caveats.** Ten axes leave TPE 40 guided trials per study, which is why screening may
+  fix axes. Screening reuses the inner folds of the later search; it is exploratory and
+  the space is frozen before any G3 trial. The Sobol seed is still to be set in the
+  screening config: under the seed policy it must differ from 20261110.
+- **State.** Decided before any search or test result. No config, run, or gate changed.
+
+## R-152 · 2026-11-10 · G3 screening: ranges, Sobol seed, and host
+
+- **Decision (project owner),** for the screening of `specs/model_group_selection_protocol.md`
+  (R-151):
+  - ranges: convolution filters 64-512 (log, multiples of 32), kernel 5-21 (odd); primary
+    channels 8-64 (log), dimension 4-16, kernel 5-15 (odd), stride 1-3; routing
+    iterations 1-5, gradient mode `final_iteration` or `full`; learning rate 1e-5 to 1e-3
+    (log); batch size 16, 32, 64, or 128;
+  - Sobol seed 2026111002. `specs/seed_policy.md` gains a same-day rule: a second
+    configuration-sampling procedure designed on a date already used takes the date plus
+    a two-digit suffix from `02`;
+  - host: bioserver03 with all 13 datasets, CNNProm *E. coli* included. The E. coli folds
+    derive from RegulonDB; `docs/regulondb_license_compliance.md` records the choice.
+    Nothing is sent before the run is authorized.
+- **Checks.** Every point of the box is a valid CapsProm (primary positions 16 to 73).
+  Corner models have about 37,000 and 9.4 million parameters against 869,888 in the
+  pilot, so the 3.5 h estimate is a lower bound.
+- **State.** Decided before any search or test result. No config, run, or gate changed.
+  Next: the screening config, then its authorized run.
+
+## R-153 · 2026-11-10 · G3 screening config drafted
+
+- **Request.** The owner asked for the screening config of R-151 and R-152.
+- **Design (draft).** `configs/capsprom_g3_screening_v1.yaml` pins the draft training
+  contract (`573bd28d…`) and lists the 64 configurations of a scrambled Sobol sample
+  (seed 2026111002, `scipy.stats.qmc.Sobol`, scipy 1.18.0), generated and mapped by
+  `scripts/generate_g3_screening_sample.py`. Each configuration trains on folds 1 to 4 and
+  is scored on fold 0 of each of the 13 datasets with seed 42, ceiling 50, and patience
+  15: 832 fits on bioserver03.
+- **Sample.** Parameters range from 78,920 to 3,563,232 (median 656,382; pilot 869,888).
+  Stride, routing iterations, gradient mode, and batch size are balanced within one
+  point per value.
+- **Checks.** `tests/test_g3_screening_config.py`: the listed configurations equal the
+  generator's output, gates are closed, test partitions are never read, the training
+  contract pin matches, seeds follow the policy, every point is a valid CapsProm inside
+  the ranges, and the mapping reaches both ends of each range.
+- **Pending.** Owner approval of this config and of the training contract; the
+  `records.csv` reader and materialization; a screening runner that reuses
+  `canonical_neural`; an authorized release for bioserver03.
+- **State.** Nothing materialized, sent, or run. Every gate is false.
+
+## R-154 · 2026-11-10 · Records reader and G3 screening runner
+
+- **Request.** The owner asked for the two missing pieces of R-153.
+- **Reader and materializer.** `src/capsprom/data/common_training.py` reads a grouped-build
+  `records.csv` after checking its pinned hash, stops on any partition other than `test`
+  and `train:0` to `train:4`, and writes each dataset with the pilot writer
+  (`write_condition`): one training file, one test file, and the fold manifest. It runs
+  only when the training contract opens `materialization_enabled` or an exact release
+  opens that gate alone.
+- **Screening runner.** `src/capsprom/g3_screening.py` pins the config, the training
+  contract, and every materialized training file and fold manifest in a plan; trains one
+  listed configuration on folds 1 to 4 and scores it on fold 0 with
+  `run_training_with_validation`; logs one MLflow child run per job; and rewrites the plan
+  atomically after each job. Completed and failed jobs are not rerun; an interrupted job
+  resumes from its checkpoint. It runs only when the config opens `screening_enabled` or
+  an exact release opens that gate alone. It never opens a test file.
+  `scripts/run_g3_screening.py` exposes `materialize`, `prepare`, and `run`.
+- **Contract updates.** The draft training contract records the reader and materializer
+  and drops the reader from its open items; its new hash is pinned in
+  `configs/capsprom_g3_screening_v1.yaml`, whose pending list now names the materialization
+  run and the screening analysis.
+- **Checks.** `tests/test_g3_screening_runner.py` on synthetic data in a temporary folder:
+  hash and partition checks, gate and release checks for both steps, the configuration
+  mapping, a full CPU materialize-prepare-run cycle with resume, and no test file in the
+  plan.
+- **State.** No real data materialized, nothing sent, nothing run. Every gate is false.
+
+## R-155 · 2026-11-10 · Training contract and G3 screening config approved
+
+- **Decision (project owner).** Approved:
+  - `configs/prokaryotic_orig_common_training_v1.yaml` (R-136, as amended in R-149 to
+    R-154), SHA-256 `dd0fe1ecf0b9872c0629a313e477c7ce6e77a46d9df566a9bbaf619712432ead`;
+  - `configs/capsprom_g3_screening_v1.yaml` (R-153, R-154), SHA-256 `84d9b6face169330e67ccaf465888bba1489b72d524217095f93ef25d52bf317`, which
+    pins the approved contract.
+- **Effect.** Only `owner_contract_approval` and `owner_config_approval` open. Every
+  execution gate stays false: materialization, screening, training, final fits, and test
+  evaluation each need a separate authorized release. Neither file has a state file yet;
+  once one exists, a change means a new version.
+- **Still open.** D8 (the R-100 exclusion, for the global setting only), RegulonDB on
+  remote hosts for the G1 runs, the gates of evaluation protocol v5, and the screening
+  analysis that proposes ranges from the 832 scores.
+- **State.** Decided before any search or test result. Nothing materialized, sent, or run.

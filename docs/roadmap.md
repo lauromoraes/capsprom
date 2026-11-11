@@ -978,7 +978,8 @@ Current state:
   left on bioserver03.
 - Design (2026-11-09, R-122): CNNProm published architectures as the baseline beyond the
   pilot (`specs/cnnprom_published_architecture_baseline.md`). Coverage rule C1 approved
-  (R-123). Layered model implemented (R-129). Next: per-collection contracts, each authorized.
+  (R-123). Layered model implemented (R-129). Draft training contract for the 13 prokaryotic
+  datasets (R-136). Next: owner approval, then the three G1 execution contracts.
 - Design (2026-11-08, draft): record-level cross-dataset neighbour exclusion for a global
   model over the 13 prokaryotic 81-nt datasets (`specs/cross_dataset_neighbor_exclusion.md`,
   `configs/cross_dataset_neighbor_exclusion_v1.yaml`, R-100). It replaces the dependency
@@ -997,10 +998,11 @@ Current state:
   the 489 unmapped positives are excluded in the build with a reason (R-134, F-177). E7/E9 audit v3 passed
   23 of 23 (R-140, F-179). Grouped build v6 done, none blocked (R-142, F-180); its independent audit passed
   23 of 23 (R-144, F-181, F-182). Next: the dependency audit (C6) and E12, each authorized separately.
+- Design (2026-11-09, draft, R-130; reformulated in R-149): best CapsProm against the published
+  CNNProm, local (per dataset) and global (pooled model), with Optuna TPE and fold pruning
+  for CapsProm; no CNN search (`specs/model_group_selection_protocol.md`). D3 deferred (R-148); D4 seed 42 (R-150); D6 K 50, S 10, axes and screening design (R-151). Screening ranges, Sobol seed, and host (R-152). Screening config drafted (R-153); reader and screening runner built (R-154). Training contract and screening config approved (R-155). Next: the materialization and screening releases, each authorized, and the screening analysis; then D8
+  (the R-100 exclusion for the global setting), then screening and the G3 contract.
 
-- Design (2026-11-09, draft, R-130): model groups G0 to G3 and inner-fold selection
-  (`specs/model_group_selection_protocol.md`). Next: owner decisions D1 to D7, then
-  screening and per-group contracts, each authorized separately.
 ## Phase 5: Interpretability and Thesis Artifacts
 
 Status: planned.
