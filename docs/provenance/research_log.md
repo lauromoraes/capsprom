@@ -3837,3 +3837,82 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - Baselines are trained from scratch on the project partitions.
 - **Next.** Stage D: the draft of eligibility manifest v5 for owner approval, with its
   protocol successor and the update of `docs/dataset_eligibility.md`.
+
+## R-161 · 2026-11-11 · Eligibility manifest v5 and evaluation protocol v6 (stage D, drafts)
+
+- **Status.** Drafts only. Nothing is approved, and no gate is open.
+- **Eligibility manifest v5.** `configs/dataset_eligibility_manifest_v5.yaml` (SHA-256
+  `406c0826…`; `status: draft_pending_owner_approval`; training and confirmatory-use
+  gates false).
+  - **Supersedes** v4 (`273d1002…`). It inherits the 13 prokaryotic datasets unchanged.
+    The 5 eukaryotic datasets, the GraphPro exclusions, and the development panel stay
+    as in v4.
+  - **Proposed.** All 23 iPro-MP datasets are eligible in their `orig-common-v1`
+    identities, 17 primary and 6 sensitivity (B2). That makes 36 proposed eligible
+    datasets.
+  - **Per dataset**, from the build v6 manifests and the C5 to C7 audits:
+    - build manifest hash, records, test counts by label, homology groups, and
+      largest-group fraction;
+    - dependency cluster (manifest v5);
+    - organism block (F-179);
+    - criteria E1 to E12 with their findings, E12 with its own counts (F-185);
+    - comparability and limitations: declared exclusions with reasons, a large group
+      above 5% (F-182), residual cross-cluster pairs, and the replaced or suppressed
+      RefSeq records.
+  - **Common new limitations.** One construction procedure, so results are also
+    reported by source. Negatives are not screened against promoter loci. Contig-origin
+    windows were not searched. Released iPro-MP weights are excluded (F-185). Residual
+    cross-cluster neighbours remain until the record-level exclusion. About 80% of each
+    test partition is released-train data.
+  - **Primary-scope clusters.** 24: the 10 of v4 and 14 new.
+- **Evaluation protocol v6.** `configs/evaluation_protocol_v6.yaml` (SHA-256
+  `569ab8cb…`; `design_draft_execution_blocked`). It is generated from v5
+  (`f0e7b343…`) by targeted edits. The changes:
+  - builds v3 and v6;
+  - eligibility manifest v5 and dependency manifest v5 (`ba8c68b4…`);
+  - analysis scopes: primary, sensitivity datasets added, and by source;
+  - the record-level cross-dataset exclusion required before confirmatory use
+    (R-157);
+  - released pretrained weights never evaluated on overlapping test partitions
+    (E12);
+  - the R-121 failure types and cluster-count contingency (at least 10 clusters,
+    otherwise descriptive, and never the dataset as unit);
+  - new gates for eligibility v5, build v6, and the record-level exclusion, all false.
+  Everything else is unchanged from v5.
+- **Documentation.** `docs/dataset_eligibility.md` now covers the iPro-MP state in §1,
+  E11 and E12 in §3.1, and three new gaps in §5.
+- **Test.** `tests/test_eligibility_manifest_v5.py` checks the hashes, counts, and
+  clusters of both drafts, and that every gate stays closed.
+- **Open (owner).**
+  - Approve, amend, or reject the eligibility draft per dataset, and the protocol
+    draft.
+  - Decide whether a shared successor covers the eukaryotic stream. The draft is
+    prokaryotic only, as v4 was.
+  - Later, each authorized separately: extend the R-100 exclusion to the iPro-MP
+    datasets, then open the gates and write a training contract.
+  - The other stream's training contract binds protocol v5 and the 13 datasets. The
+    v6 draft does not change it.
+
+## R-162 · 2026-11-11 · Eligibility manifest v5 and evaluation protocol v6 approved
+
+- **Decision (project owner, 2026-11-11).** Both drafts of R-161 are approved as written.
+  No model performance or test outcome informed the decision.
+- **Change.** `configs/dataset_eligibility_manifest_v5.yaml` now has status `reviewed`,
+  `approved_on` 2026-11-11, `approved_by` project_owner, and `approval_log` R-162 (SHA-256
+  `47dc35ff…`; the draft was `406c0826…`). `configs/evaluation_protocol_v6.yaml` now has
+  status `design_approved_execution_blocked` with the same approval fields and
+  `eligible_dataset_count: 36` (SHA-256 `20452007…`; the draft was `569ab8cb…`). No
+  criterion, limitation, scope, or rule changed. Both files are now contracts; any change
+  needs a new version.
+- **Eligible.** The 13 datasets of manifest v4 and the 23 iPro-MP datasets of build v6:
+  17 in the primary scope, 6 in the predeclared sensitivity. The primary analysis has
+  24 dependency clusters.
+- **Still closed.** The manifest's `training_enabled` and `confirmatory_use_enabled`, and
+  every gate of protocol v6, including `eligibility_manifest_v5_approved`, stay false, as
+  for v4 in R-108. Each gate is opened by a separate owner authorization.
+- **Unchanged.** The 5 eukaryotic datasets, the 8 GraphPro exclusions, and the development
+  panel stay as in manifest v4. Whether a shared successor covers the eukaryotic stream is
+  still open. The other stream's training contract still binds protocol v5 and the 13
+  datasets.
+- **Next, each authorized separately.** Extend the R-100 record-level exclusion to the
+  iPro-MP datasets, then open the protocol v6 gates and write a training contract.

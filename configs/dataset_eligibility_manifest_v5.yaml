@@ -1,0 +1,961 @@
+manifest:
+  name: eligible-v4-plus-ipro-mp-eligibility-v5
+  status: reviewed
+  approved_on: 2026-11-11
+  approved_by: project_owner
+  approval_log: R-162
+  research_log: R-161
+  supersedes: configs/dataset_eligibility_manifest_v4.yaml
+  supersedes_sha256: 273d10026b8c3f52db090ca68db7e78f7219c54a8104eaa50553a1a90307dcf7
+  scope: The 13 prokaryotic 81-nt datasets of manifest v4, inherited unchanged and not restated, and the 23 iPro-MP
+    81-nt datasets in their grouped-build-v6 identities, under the successor configs/evaluation_protocol_v6.yaml.
+    The 5 eukaryotic datasets, the 8 GraphPro exclusions, and the development panel stay as in manifest v4; whether
+    a shared successor covers the eukaryotic stream is an open owner decision.
+  policy: Eligibility here admits a dataset to training and model selection under evaluation protocol v6, and to
+    confirmatory use once that protocol's gates open. Every decision rests on data audits; no model performance
+    or test outcome informed any of them. A declared limitation is reported with every result of its dataset and
+    does not by itself exclude it.
+  inherited_dataset_count: 13
+  new_dataset_count: 23
+  proposed_eligible_dataset_count: 36
+  primary_scope_new: 17
+  sensitivity_scope_new: 6
+evidence:
+  inherited:
+    manifest: configs/dataset_eligibility_manifest_v4.yaml
+    manifest_sha256: 273d10026b8c3f52db090ca68db7e78f7219c54a8104eaa50553a1a90307dcf7
+    log: R-108
+  acquisition_and_mapping:
+    acquisition: configs/reference_acquisition_v15.yaml
+    mapping: configs/reference_coordinate_mapping_v6.yaml
+    mapping_sha256: 314fc2c07a7f63bbd7e4ce63677b7cd46dba7de901f6e94d8ef594923ced4e92
+    findings:
+    - F-172
+    - F-173
+    - F-174
+    - F-175
+    - F-177
+    logs:
+    - R-124
+    - R-131
+    - R-132
+    - R-134
+  organism_and_anchor_audit:
+    config: configs/prokaryotic_eligibility_audit_v3.yaml
+    config_sha256: b07b3fce471ec21ecbfc8c0a730efe42eabde0e80f4467dc83dbedd37bb5d0ff
+    findings:
+    - F-179
+    log: R-140
+  build:
+    config: configs/grouped_domain_window_build_v6.yaml
+    config_sha256: 50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0
+    build_state_sha256: e4941a378b018971861fa0ae268764fbf7707a0ccab409fb5ae5b2029f57296d
+    findings:
+    - F-180
+    log: R-142
+  independent_audit:
+    config: configs/grouped_build_v6_audit_v1.yaml
+    config_sha256: 1241475b02c7efc24f3eaa6e9e6272d8924d96e1b94c05ebe115b022f86570f4
+    results_sha256: 83b67be31c98d3a1e0a1f7070998a7cb06f201cb4a9834f9c5b782b4e1f84e99
+    findings:
+    - F-181
+    - F-182
+    log: R-144
+  dependency_audit:
+    config: configs/ipro_mp_dependency_audit_v1.yaml
+    config_sha256: 3f007d0a53b36628824462913a7520b3875e2db3186fd6b23ce5c1d8306cb3f6
+    findings:
+    - F-183
+    - F-184
+    log: R-156
+  external_resource_audit:
+    config: configs/ipro_mp_external_resource_audit_v1.yaml
+    config_sha256: c477292d576410042c460fc7e465345dac610209ada25a7b6a69267546bd8d1c
+    results_sha256: f1ee2886b3686296b45c4d8949d61a033f2e9e771c6d1e411a7dd03e094e5691
+    findings:
+    - F-185
+    log: R-160
+dependency:
+  manifest: configs/dataset_dependency_manifest_v5.yaml
+  manifest_sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15
+  clusters_primary:
+  - bacillus-cross-source
+  - cdbprom-anabaena
+  - cdbprom-chlamydophila
+  - cdbprom-corynebacterium
+  - cdbprom-helicobacter
+  - cdbprom-mycobacterium
+  - cdbprom-pseudomonas
+  - cdbprom-streptomyces
+  - cdbprom-synechocystis
+  - enteric-cross-source
+  - graphpro-v3-campylobacter
+  - ipro-mp-01-acinetobacter-baumannii-atcc-17978
+  - ipro-mp-02-bradyrhizobium-japonicum-usda-110
+  - ipro-mp-03-burkholderia-cenocepacia-j2315
+  - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+  - ipro-mp-11-haloferax-volcanii-ds2
+  - ipro-mp-14-paenibacillus-riograndensis-sbr5
+  - ipro-mp-15-pseudomonas-putida-kt2440
+  - ipro-mp-17-sinorhizobium-meliloti-1021
+  - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+  - ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+  - ipro-mp-20-synechococcus-elongatus-pcc-7942
+  - ipro-mp-21-thermococcus-kodakarensis-kod1
+  - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+  cluster_count_primary: 24
+  residual_dependence: Records with a cross-dataset neighbour in another cluster (F-183, the dependency audit) are
+    not resolved by clustering. They are to be handled at record level by the cross-dataset neighbour exclusion
+    of R-100 (specs/cross_dataset_neighbor_exclusion.md), extended to the iPro-MP datasets in a separately authorized
+    step before any confirmatory use.
+limitations_common_new:
+- All 23 iPro-MP collections come from one construction procedure (PPD positives, one negative rule, R-118); a source-level
+  artefact would affect all of them. Results are also reported by source (CDBProm and CNNProm against iPro-MP) as
+  a sensitivity analysis.
+- Negatives are CDS and convergent intergenic windows, not screened against promoter loci; exact cross-label collisions
+  were removed (F-163, F-180) but shifted overlaps remain (R-118).
+- Windows that span a contig origin were not searched; the 8 such positives are excluded (R-134).
+- Released iPro-MP weights have seen about 80% of every build-v6 test partition and are never evaluated on these
+  datasets (F-185).
+- Cross-genus record-level neighbours between clusters (F-183) are left to the record-level exclusion of R-100,
+  extended to these datasets before confirmatory use (R-157).
+- Partitions are homology-grouped and differ from the released random 4:1 split (B1); about 80% of each test partition
+  is released-train data (F-181, F-185).
+datasets:
+- dataset_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+  identity: ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: a9806df5cf51c02b1f42f43d1e6ebd7ed9c55325c7575a3ef808cee44c2341e2
+  records: 3330
+  test_records_by_label:
+    '0': 444
+    '1': 222
+  homology_groups: 2602
+  largest_group_fraction: 0.003303
+  dependency_cluster: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+  organism:
+    source_designation: Acinetobacter baumannii ATCC 17978 (CP000521.1)
+    verified_organism: Acinetobacter baumannii ATCC 17978 chromosome
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000015425.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-01-acinetobacter-baumannii-atcc-17978 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 176/222 test positives and 356/444 test negatives, and neighbours of
+      176/222 and 357/444; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 1 origin_spanning_window.'
+  - 2 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+  identity: ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: 7467f856a33597a5821724b40a8380a764fe2080d9215fb2ff414767fa6ab20a
+  records: 44268
+  test_records_by_label:
+    '0': 5908
+    '1': 2949
+  homology_groups: 14163
+  largest_group_fraction: 0.08365
+  dependency_cluster: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+  organism:
+    source_designation: Bradyrhizobium japonicum USDA 110 (NC_004463.1)
+    verified_organism: Bradyrhizobium diazoefficiens USDA 110
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000011365.1
+    designation_conflict: 'species name: NCBI names USDA 110 Bradyrhizobium diazoefficiens (R-124, F-179)'
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-02-bradyrhizobium-japonicum-usda-110 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 2361/2949 test positives and 4758/5908 test negatives, and neighbours
+      of 2411/2949 and 4876/5908; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 1 no_exact_locus.'
+  - The largest homology group holds 8.4% of the records (3703, of which 528 positive), inside one training partition
+    (F-182).
+  - 7 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-03-burkholderia-cenocepacia-j2315
+  identity: ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: 7a95167a4b42841ae199cc054cf0f1a1c8ad797ee31adf1d2b4b31b8facc160b
+  records: 28474
+  test_records_by_label:
+    '0': 3864
+    '1': 1833
+  homology_groups: 11015
+  largest_group_fraction: 0.006322
+  dependency_cluster: ipro-mp-03-burkholderia-cenocepacia-j2315
+  organism:
+    source_designation: Burkholderia cenocepacia J2315 (AM747720.1;AM747721.1;AM747722.1)
+    verified_organism: Burkholderia cenocepacia J2315 chromosome 1
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009485.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-03-burkholderia-cenocepacia-j2315 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 1470/1833 test positives and 3100/3864 test negatives, and neighbours
+      of 1500/1833 and 3147/3864; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 480 not_in_declared_assembly.'
+  - 9 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-04-campylobacter-jejuni-rm1221
+  identity: ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: d18a7332c937d32fcc7f6912bc60b15a2f4bed0c98edfbb9464ff379d6d0ffe4
+  records: 5983
+  test_records_by_label:
+    '0': 799
+    '1': 399
+  homology_groups: 2475
+  largest_group_fraction: 0.032091
+  dependency_cluster: graphpro-v3-campylobacter
+  organism:
+    source_designation: Campylobacter jejuni RM1221 (NC_003912.7)
+    verified_organism: Campylobacter jejuni RM1221
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000011865.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster graphpro-v3-campylobacter (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 324/399 test positives and 638/799 test negatives, and neighbours of
+      379/399 and 734/799; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 1 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116
+  identity: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: bca3e486e142edd79054633307fbb38b7c17b1d523aed8a8fa72841d98400807
+  records: 5362
+  test_records_by_label:
+    '0': 716
+    '1': 357
+  homology_groups: 2266
+  largest_group_fraction: 0.030026
+  dependency_cluster: graphpro-v3-campylobacter
+  organism:
+    source_designation: Campylobacter jejuni subsp. jejuni 81116 (NC_009839.1)
+    verified_organism: Campylobacter jejuni subsp. jejuni 81116
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000017905.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster graphpro-v3-campylobacter (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 304/357 test positives and 575/716 test negatives, and neighbours of
+      347/357 and 683/716; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 3 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176
+  identity: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: 1a5c1ba2ac969c6f24d82c2479fea40afe3bbc6461587cc9d1cf949984ac156a
+  records: 5828
+  test_records_by_label:
+    '0': 777
+    '1': 388
+  homology_groups: 2407
+  largest_group_fraction: 0.024194
+  dependency_cluster: graphpro-v3-campylobacter
+  organism:
+    source_designation: Campylobacter jejuni subsp. jejuni 81-176 (NC_008787.1)
+    verified_organism: Campylobacter jejuni subsp. jejuni 81-176
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000015525.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster graphpro-v3-campylobacter (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 313/388 test positives and 625/777 test negatives, and neighbours of
+      375/388 and 738/777; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 1 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168
+  identity: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: 079891194d76347280a3df93a2d99f7a85d0c0a5226ff7cf260076692bc767aa
+  records: 5235
+  test_records_by_label:
+    '0': 698
+    '1': 349
+  homology_groups: 2262
+  largest_group_fraction: 0.029608
+  dependency_cluster: graphpro-v3-campylobacter
+  organism:
+    source_designation: Campylobacter jejuni subsp. jejuni NCTC 11168 (NC_002163.1)
+    verified_organism: Campylobacter jejuni subsp. jejuni NCTC 11168 = ATCC 700819 chromosome
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009085.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster graphpro-v3-campylobacter (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 289/349 test positives and 550/698 test negatives, and neighbours of
+      340/349 and 653/698; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 3 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+  identity: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: c53d21219904103ba26cc1b4d184952a5c34e9c358b09a175509018bf15a925e
+  records: 4554
+  test_records_by_label:
+    '0': 607
+    '1': 304
+  homology_groups: 2756
+  largest_group_fraction: 0.00549
+  dependency_cluster: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+  organism:
+    source_designation: Corynebacterium diphtheriae NCTC 13129 (NC_002935.2)
+    verified_organism: Corynebacterium diphtheriae NCTC 13129
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000195815.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-08-corynebacterium-diphtheriae-nctc-13129 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 241/304 test positives and 492/607 test negatives, and neighbours of
+      243/304 and 498/607; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 1 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032
+  identity: ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+  decision: eligible
+  analysis_scope: sensitivity
+  build_manifest_sha256: 4c0a2de0a898eaf47f09a994e6f0ff219c68a8915b17c664ea4683200d4f21df
+  records: 9091
+  test_records_by_label:
+    '0': 1212
+    '1': 606
+  homology_groups: 4490
+  largest_group_fraction: 0.01089
+  dependency_cluster: cdbprom-corynebacterium
+  organism:
+    source_designation: Corynebacterium glutamicum ATCC 13032 (BX927147.1)
+    verified_organism: Corynebacterium glutamicum ATCC 13032
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000196335.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster cdbprom-corynebacterium (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 501/606 test positives and 966/1212 test negatives, and neighbours
+      of 501/606 and 975/1212; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 1 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+  - 'Predeclared sensitivity: shares an approved cluster with an eligible dataset (B2, R-120); it is not part of
+    the primary cross-dataset analysis.'
+- dataset_id: ipro-mp-10-escherichia-coli-k-12-mg1655
+  identity: ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+  decision: eligible
+  analysis_scope: sensitivity
+  build_manifest_sha256: 4e991c8727410230bb1e7b73500e377df17939a047859196105255babbe9d916
+  records: 18675
+  test_records_by_label:
+    '0': 2528
+    '1': 1244
+  homology_groups: 6519
+  largest_group_fraction: 0.064632
+  dependency_cluster: enteric-cross-source
+  organism:
+    source_designation: Escherichia coli K-12 MG1655 (NC_000913.3)
+    verified_organism: Escherichia coli str. K-12 substr. MG1655
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000005845.2
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster enteric-cross-source (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 1011/1244 test positives and 2043/2528 test negatives, and neighbours
+      of 1061/1244 and 2241/2528; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 1 origin_spanning_window.'
+  - The largest homology group holds 6.5% of the records (1207, of which 17 positive), inside one training partition
+    (F-182).
+  - 6 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+  - 'Predeclared sensitivity: shares an approved cluster with an eligible dataset (B2, R-120); it is not part of
+    the primary cross-dataset analysis.'
+- dataset_id: ipro-mp-11-haloferax-volcanii-ds2
+  identity: ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: abcb279742be25f8c0f1cd5c2444fd9743693e3c8561c5382f6053f63b64aa1e
+  records: 13175
+  test_records_by_label:
+    '0': 1759
+    '1': 878
+  homology_groups: 4959
+  largest_group_fraction: 0.006983
+  dependency_cluster: ipro-mp-11-haloferax-volcanii-ds2
+  organism:
+    source_designation: Haloferax volcanii DS2 (NC_013967.1)
+    verified_organism: Haloferax volcanii DS2
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000025685.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-11-haloferax-volcanii-ds2 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 702/878 test positives and 1391/1759 test negatives, and neighbours
+      of 710/878 and 1402/1759; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 1 origin_spanning_window.'
+  - 3 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-12-helicobacter-pylori-26695
+  identity: ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+  decision: eligible
+  analysis_scope: sensitivity
+  build_manifest_sha256: 460f97de2034b0ce88621acdffef753169e358c602b3913582ad84e6125057a5
+  records: 6172
+  test_records_by_label:
+    '0': 825
+    '1': 417
+  homology_groups: 2720
+  largest_group_fraction: 0.013772
+  dependency_cluster: cdbprom-helicobacter
+  organism:
+    source_designation: Helicobacter pylori 26695 (NC_000915.1)
+    verified_organism: Helicobacter pylori 26695
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000008525.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster cdbprom-helicobacter (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 338/417 test positives and 646/825 test negatives, and neighbours of
+      341/417 and 654/825; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 4 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+  - NCBI reports NC_000915.1 as suppressed; GCF_000008525.1 (acquisition v11) still holds it (R-120).
+  - 'Predeclared sensitivity: shares an approved cluster with an eligible dataset (B2, R-120); it is not part of
+    the primary cross-dataset analysis.'
+- dataset_id: ipro-mp-13-nostoc-sp-pcc-7120
+  identity: ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+  decision: eligible
+  analysis_scope: sensitivity
+  build_manifest_sha256: c656d7795cb7382373eb0a0eb5427ba3d4a24265f9026f06ea02103220bfec89
+  records: 37654
+  test_records_by_label:
+    '0': 5025
+    '1': 2509
+  homology_groups: 13608
+  largest_group_fraction: 0.028948
+  dependency_cluster: cdbprom-anabaena
+  organism:
+    source_designation: Nostoc sp. PCC 7120 (NC_003272.1)
+    verified_organism: Nostoc sp. PCC 7120 = FACHB-418
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009705.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster cdbprom-anabaena (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 2010/2509 test positives and 4026/5025 test negatives, and neighbours
+      of 2043/2509 and 4095/5025; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 3 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+  - 'Predeclared sensitivity: shares an approved cluster with an eligible dataset (B2, R-120); it is not part of
+    the primary cross-dataset analysis.'
+- dataset_id: ipro-mp-14-paenibacillus-riograndensis-sbr5
+  identity: ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: 7ea390c759d25cc1ecc396882f01aafc80ff6ee3ad8cd42297193bee2704c597
+  records: 6828
+  test_records_by_label:
+    '0': 910
+    '1': 455
+  homology_groups: 5341
+  largest_group_fraction: 0.002343
+  dependency_cluster: ipro-mp-14-paenibacillus-riograndensis-sbr5
+  organism:
+    source_designation: Paenibacillus riograndensis SBR5 (NZ_LN831776.1)
+    verified_organism: Paenibacillus riograndensis SBR5 isolate SBR5(T) chromosome I
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000981585.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-14-paenibacillus-riograndensis-sbr5 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 367/455 test positives and 723/910 test negatives, and neighbours of
+      368/455 and 724/910; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations: []
+- dataset_id: ipro-mp-15-pseudomonas-putida-kt2440
+  identity: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: 2276787472ad3354566110822f6dfce9b67a662bcf84b1c66911a24377e22d8b
+  records: 20598
+  test_records_by_label:
+    '0': 2749
+    '1': 1372
+  homology_groups: 8894
+  largest_group_fraction: 0.028255
+  dependency_cluster: ipro-mp-15-pseudomonas-putida-kt2440
+  organism:
+    source_designation: Pseudomonas putida KT2440 (NC_002947.3)
+    verified_organism: Pseudomonas putida KT2440 chromosome
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000007565.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-15-pseudomonas-putida-kt2440 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 1119/1372 test positives and 2189/2749 test negatives, and neighbours
+      of 1141/1372 and 2224/2749; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 1 origin_spanning_window.'
+  - 10 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+  - NC_002947.3 has been replaced by NC_002947.4; the acquired GCF_000007565.1 holds the Table 3 version (R-120).
+- dataset_id: ipro-mp-16-shigella-flexneri-5a-m90t
+  identity: ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+  decision: eligible
+  analysis_scope: sensitivity
+  build_manifest_sha256: f7a479c3986028cd23a430a4c3806e84552e398449df8a3b4f6ef353340b3e56
+  records: 29228
+  test_records_by_label:
+    '0': 3899
+    '1': 2063
+  homology_groups: 6229
+  largest_group_fraction: 0.138463
+  dependency_cluster: enteric-cross-source
+  organism:
+    source_designation: Shigella flexneri 5a M90T (NZ_CP037923.1)
+    verified_organism: Shigella flexneri 5a str. M90T chromosome
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_004799585.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster enteric-cross-source (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 1660/2063 test positives and 3112/3899 test negatives, and neighbours
+      of 1766/2063 and 3399/3899; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 1 origin_spanning_window.'
+  - The largest homology group holds 13.8% of the records (4047, of which 496 positive), inside one training partition
+    (F-182).
+  - 7 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+  - 'Predeclared sensitivity: shares an approved cluster with an eligible dataset (B2, R-120); it is not part of
+    the primary cross-dataset analysis.'
+- dataset_id: ipro-mp-17-sinorhizobium-meliloti-1021
+  identity: ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: 8a8060294c82efd900919f45c073ae26ce0137b1b02d87b2eda3a02766ae052f
+  records: 43393
+  test_records_by_label:
+    '0': 5792
+    '1': 2956
+  homology_groups: 10118
+  largest_group_fraction: 0.172562
+  dependency_cluster: ipro-mp-17-sinorhizobium-meliloti-1021
+  organism:
+    source_designation: Sinorhizobium meliloti 1021 (NC_003047.1)
+    verified_organism: Sinorhizobium meliloti 1021
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000006965.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-17-sinorhizobium-meliloti-1021 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 2360/2956 test positives and 4663/5792 test negatives, and neighbours
+      of 2391/2956 and 5154/5792; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 1 origin_spanning_window.'
+  - The largest homology group holds 17.3% of the records (7488, of which 176 positive), inside one training partition
+    (F-182).
+  - 10 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+  identity: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: 15e98328032f4b935e1b17c8ccf8eec51ca6d6205938bf434c9050828920061e
+  records: 5901
+  test_records_by_label:
+    '0': 787
+    '1': 393
+  homology_groups: 3407
+  largest_group_fraction: 0.004575
+  dependency_cluster: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+  organism:
+    source_designation: Staphylococcus aureus subsp. aureus MW2 (NC_003923.1)
+    verified_organism: Staphylococcus aureus subsp. aureus MW2
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000011265.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 307/393 test positives and 640/787 test negatives, and neighbours of
+      320/393 and 649/787; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 1 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+  identity: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: be3ea1463ee84d597dbda956d52e92ffd2998b4b5349924531ec284976558c2e
+  records: 4940
+  test_records_by_label:
+    '0': 659
+    '1': 329
+  homology_groups: 2992
+  largest_group_fraction: 0.002227
+  dependency_cluster: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+  organism:
+    source_designation: Staphylococcus epidermidis ATCC 12228 (NC_004461.1)
+    verified_organism: Staphylococcus epidermidis ATCC 12228
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000007645.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-19-staphylococcus-epidermidis-atcc-12228 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 264/329 test positives and 529/659 test negatives, and neighbours of
+      268/329 and 536/659; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 1 origin_spanning_window.'
+  - 2 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-20-synechococcus-elongatus-pcc-7942
+  identity: ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: afad16cd64ddd3c8def7adf673d67d6123cbf706b1b6a31189013fd70088e590
+  records: 4229
+  test_records_by_label:
+    '0': 566
+    '1': 282
+  homology_groups: 2752
+  largest_group_fraction: 0.003783
+  dependency_cluster: ipro-mp-20-synechococcus-elongatus-pcc-7942
+  organism:
+    source_designation: Synechococcus elongatus PCC 7942 (CP000100.1)
+    verified_organism: Synechococcus elongatus PCC 7942 = FACHB-805
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000012525.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-20-synechococcus-elongatus-pcc-7942 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 220/282 test positives and 457/566 test negatives, and neighbours of
+      220/282 and 457/566; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Positives excluded before grouping with a declared reason (R-134): 1 origin_spanning_window.'
+  - 1 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+  - NCBI names the strain 'PCC 7942 = FACHB-805' (R-120, F-179).
+- dataset_id: ipro-mp-21-thermococcus-kodakarensis-kod1
+  identity: ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: 7eb48d01edbd76ff247650dac1eadd44d80fcfa475ee6d5a1b813b9f2fac046a
+  records: 7223
+  test_records_by_label:
+    '0': 964
+    '1': 490
+  homology_groups: 2845
+  largest_group_fraction: 0.062993
+  dependency_cluster: ipro-mp-21-thermococcus-kodakarensis-kod1
+  organism:
+    source_designation: Thermococcus kodakarensis KOD1 (NC_006624.1)
+    verified_organism: Thermococcus kodakarensis KOD1
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009965.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-21-thermococcus-kodakarensis-kod1 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 402/490 test positives and 793/964 test negatives, and neighbours of
+      408/490 and 796/964; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - The largest homology group holds 6.3% of the records (455, of which 39 positive), inside one training partition
+    (F-182).
+- dataset_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+  identity: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+  decision: eligible
+  analysis_scope: primary
+  build_manifest_sha256: e83022ae8203a72a6991296b2ab753be75c4c223bdc80533e8a4c76b115c313c
+  records: 8887
+  test_records_by_label:
+    '0': 1185
+    '1': 592
+  homology_groups: 5947
+  largest_group_fraction: 0.004613
+  dependency_cluster: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+  organism:
+    source_designation: Xanthomonas campestris pv. campestris B100 (AM920689.1)
+    verified_organism: Xanthomonas campestris pv. campestris
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000070605.1
+    designation_conflict: header omits strain B100; the assembly GCF_000070605.1 is B100 (F-179)
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster ipro-mp-22-xanthomonas-campestris-pv-campestris-b100 (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 479/592 test positives and 950/1185 test negatives, and neighbours
+      of 482/592 and 957/1185; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 6 cross-cluster dataset pairs with more than 10 records with a neighbour (dependency manifest v5); to be resolved
+    by the record-level exclusion before confirmatory use (R-157).
+- dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+  identity: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  decision: eligible
+  analysis_scope: sensitivity
+  build_manifest_sha256: ddc5650637df41b0dfb7e00374da2fcdd08ec8cc7d5ff159d53c67baf55a81ee
+  records: 1989
+  test_records_by_label:
+    '0': 265
+    '1': 133
+  homology_groups: 1672
+  largest_group_fraction: 0.002514
+  dependency_cluster: bacillus-cross-source
+  organism:
+    source_designation: Bacillus subtilis subsp. subtilis 168 (NC_000964.3)
+    verified_organism: Bacillus subtilis subsp. subtilis str. 168
+    verified_organism_evidence:
+    - F-179
+    verified_assembly: GCF_000009045.1
+    designation_conflict: none
+  criteria:
+    E1_E5: pass (F-180, F-181)
+    E6: pass; negatives not screened against promoter loci (R-118)
+    E7: pass (F-179)
+    E8: pass (no length removal, F-180)
+    E9: source-declared native window, TSS index 60; not independently verified (F-179)
+    E10: pass, 0 cross-partition edges of any source; groups equal the audit components (F-181)
+    E11: cluster bacillus-cross-source (dependency manifest v5, R-157, R-158)
+    E12: released iPro-MP training data hold 98/133 test positives and 218/265 test negatives, and neighbours of
+      98/133 and 218/265; no GUE neighbour (F-185)
+    condition_ledger: pass (ledger.json, R-142)
+  comparability: not_comparable under the common protocol; the released random split is kept as source_split for
+    a later pub reproduction (B1)
+  limitations:
+  - 'Predeclared sensitivity: shares an approved cluster with an eligible dataset (B2, R-120); it is not part of
+    the primary cross-dataset analysis.'
+execution_gates:
+  training_enabled: false
+  confirmatory_use_enabled: false
