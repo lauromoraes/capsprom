@@ -3442,6 +3442,57 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** Stage C6: the dependency audit of the iPro-MP datasets and dependency
   manifest v5, to be authorized separately. M3 stays open.
 
+## R-145 · 2026-11-10 · Dependency audit of the iPro-MP datasets (stage C6, design)
+
+- **Contract.** `configs/ipro_mp_dependency_audit_v1.yaml` (SHA-256 `ae541615…`; gate
+  `audit_enabled: false`). It implements B4 of R-118 and R-120. It pins:
+  - dependency manifest v4 (`e46826c6…`) and eligibility manifest v4 (`273d1002…`);
+  - homology grouping v2 (`27209155…`);
+  - grouped build v3 (config `7b61ca03…`, state `266c5aeb…`) and its 13 `records.csv`
+    files;
+  - grouped build v6 (config `50ffab68…`, state `e4941a37…`) and its 23 `records.csv`
+    files;
+  - the build v6 audit results (`83b67be3…`).
+  With the gate false, the script stops before reading any record.
+- **Procedure.**
+  - **Search.** The 13 eligible prokaryotic datasets and the 23 iPro-MP datasets are
+    pooled, train and test together: 357,245 records (36,228 + 321,017). One MMseqs2 all-versus-all
+    search runs under the homology-grouping-v2 thresholds: both strands, identity and
+    coverage of both sequences at least 0.80. The R-033 procedure covers both
+    directions in one search. Same-dataset hits are dropped, and the run fails if any
+    query reaches `max_seqs`. Record IDs reach MMseqs2 as positional aliases (R-142).
+  - **Exact identities.** These are added on either strand.
+  - **Counts.** For each dataset pair, the audit counts the records of each side with a
+    neighbour on the other side, the exact subset, and the neighbour pairs by label
+    agreement.
+- **Rule** (dependency v4, B2, B4):
+  - **Links.** A pair is linked when either side has more than 10 records with a
+    neighbour.
+  - **A priori joins** (shared strain or species, R-118 table): collections 9, 10, 12,
+    13, 16, and 23 join their approved clusters. The four *C. jejuni* strains join the
+    candidate cluster `graphpro-v3-campylobacter`.
+  - **Approved clusters are fixed.** A link between two approved v4 clusters is not
+    applied and is reported. So is a primary-scope collection that lands in a cluster
+    holding an eligible dataset, and a sensitivity collection that does not. These
+    three cases go to the owner.
+  - **New clusters.** Each is named after its smallest dataset ID.
+- **Outputs.** `results.json` with counts only (no record IDs or sequences) and an audit
+  manifest with code hashes. Dataset dependency manifest v5 is drafted afterwards from
+  these results, for owner approval.
+- **Code.**
+  - `src/capsprom/data/dependency.py` gains `cross_dataset_pair_counts` and
+    `propose_clusters`, with a new test in `tests/test_dataset_dependency.py`.
+  - The runner is `scripts/audit_ipro_mp_dependency.py`.
+  - **Smoke test.** The runner was tested on bioserver03 with synthetic data and the
+    pinned MMseqs2. A 15-record set at 96% identity was linked and flagged as primary
+    scope in an approved cluster. A sensitivity set assigned to a candidate-only
+    cluster was flagged. An unrelated set formed a new cluster.
+- **Execution proposal.** bioserver03, in `~/workspace/capsprom_build_v6`. The 13
+  build-v3 `records.csv` files (CDBProm and CNNProm sources; no RegulonDB acquisition)
+  and the code are sent with SHA-256 checks. MMseqs2 `b7ef6e0e…`, 16 threads.
+  Estimated under 1 h.
+- **Open (owner).** Authorization to enable the gate and run.
+
 ## R-146 · 2026-11-10 · Decision D5: successive halving over inner folds
 
 - **Decision (project owner).** D5 of `specs/model_group_selection_protocol.md` (R-130):
@@ -3632,3 +3683,83 @@ positives come from the reference, negatives from 1990s GenBank clones.
   remote hosts for the G1 runs, the gates of evaluation protocol v5, and the screening
   analysis that proposes ranges from the 832 scores.
 - **State.** Decided before any search or test result. Nothing materialized, sent, or run.
+
+## R-156 · 2026-11-11 · Dependency audit of the iPro-MP datasets executed (stage C6)
+
+- **Authorization.** The owner authorized the audit on 2026-11-11. The gate was then
+  set (`status: execution_enabled`, `audit_enabled: true`; SHA-256 `3f007d0a…`).
+  Nothing else changed.
+- **Execution.**
+  - bioserver03, in `~/workspace/capsprom_build_v6`, 11:09 to 11:11 UTC (1 min 42 s,
+    peak 1.4 GB).
+  - The config, the code, the pinned manifests, the build v3 config and state, and the
+    13 build-v3 `records.csv` files were sent (21 files, SHA-256 checked).
+  - MMseqs2 `b7ef6e0e…`, 16 threads. No query reached `max_seqs`.
+  - Exit 0.
+- **Outputs.** `outputs/reports/ipro_mp_dependency_audit_v1/` holds `results.json`
+  (`fc3571af…`) and `audit_manifest.json` (`930493ac…`). The copy in
+  `manifests/provenance/ipro_mp_dependency_audit_v1/` holds dataset-level counts only.
+  The hit table (30 MB) stays on the host. Findings are F-183 and F-184. No model
+  output was read.
+- **Outcome.** The declared rule cannot be applied as written. F-184 lists 17 links
+  between approved clusters, which B2 forbids changing. The owner must choose the rule
+  before dependency manifest v5 is drafted. Options:
+  - (a) Keep the v4 rule. Approved clusters merge, and the cross-dataset comparison
+    becomes descriptive under R-121.
+  - (b) A new versioned rule with a proportional threshold: more than 1% of either
+    dataset's records with a cross-dataset neighbour. The 1% value is shown in F-184
+    as one example, not as a tuned choice.
+  - (c) Clusters from shared strain or species only, with residual cross-dataset
+    neighbours handled at record level by the R-100 exclusion.
+
+  No test outcome or model output is involved. The counts describe dataset structure.
+
+## R-157 · 2026-11-11 · Owner rule (c) and draft dependency manifest v5
+
+- **Decision (project owner, 2026-11-11).** Option (c) of R-156: clusters by shared
+  strain or species only. The v4 clusters stay fixed (B2). The a priori joins of R-118
+  apply, and observed alignment links do not join clusters. Residual cross-dataset
+  neighbours (F-183) are to be handled at record level by the cross-dataset neighbour
+  exclusion of R-100, extended to the iPro-MP datasets in a separately authorized
+  step before any confirmatory use. No model output or test outcome informed the
+  decision.
+- **Draft.** `configs/dataset_dependency_manifest_v5.yaml` (SHA-256 `80878fb4…`;
+  `status: draft_pending_owner_approval`). It supersedes v4 (`e46826c6…`) once
+  approved. It pins the audit config (`3f007d0a…`) and results (`fc3571af…`).
+  - **Datasets.** 44: the 21 of v4, unchanged, and the 23 iPro-MP collections as
+    candidates pending eligibility manifest v5, each with its `analysis_scope`.
+  - **Clusters.** 27:
+    - the 14 of v4;
+    - the 6 sensitivity collections in their approved clusters (*E. coli* and
+      *S. flexneri* in `enteric-cross-source`; *C. glutamicum*, *H. pylori*, *Nostoc*,
+      and *B. subtilis* in theirs);
+    - the four *C. jejuni* strains in the candidate cluster
+      `graphpro-v3-campylobacter`;
+    - the 13 other primary-scope collections, one cluster each.
+    The 17 primary-scope collections thus form 14 clusters, none of which holds an
+    eligible dataset.
+  - **Overlaps.** The manifest keeps the observed overlaps of the 22 within-cluster
+    pairs of the new joins. It also keeps the 42 cross-cluster pairs that pass the v4
+    count of 10 records, as input for the record-level exclusion (221 cross-cluster
+    pairs have at least one neighbour). The v4 overlap lists are carried over.
+- **Test.** `tests/test_dataset_dependency.py` checks the following: v4 clusters are
+  unchanged, the counts are as stated, primary-scope clusters hold no eligible
+  dataset, sensitivity collections sit in eligible clusters, and every residual pair
+  crosses clusters.
+- **Open (owner).** Approval of the draft. Then come E12 (stage C7) and stage D, the
+  eligibility manifest v5 draft. Extending the R-100 exclusion to the iPro-MP datasets
+  is a later, separately authorized step.
+
+## R-158 · 2026-11-11 · Dependency manifest v5 approved
+
+- **Decision (project owner, 2026-11-11).** The draft of R-157 is approved as written.
+  `configs/dataset_dependency_manifest_v5.yaml` now has `status: approved` (SHA-256
+  `ba8c68b4…`; the draft was `80878fb4…`). Nothing else changed. It has 44 datasets in
+  27 clusters. The 17 primary-scope iPro-MP collections form 14 clusters with no
+  eligible dataset, and every v4 cluster is unchanged.
+- **Binding.** v5 binds no protocol yet. Evaluation protocol v5 keeps v4 until its
+  successor names v5. The 23 iPro-MP datasets stay candidates until eligibility
+  manifest v5.
+- **Next.** E12 (stage C7), then the eligibility manifest v5 draft (stage D), each
+  authorized separately. Extending the R-100 record-level exclusion to the iPro-MP
+  datasets remains a later step.

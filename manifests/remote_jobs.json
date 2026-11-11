@@ -633,6 +633,30 @@
       "integrity_status": "23_of_23_passed_results_83b67be3_fetched",
       "fetched_to": "outputs/reports/grouped_build_v6_audit_v1/ (copy in manifests/provenance/grouped_build_v6_audit_v1/)",
       "research_log": "R-143, R-144"
+    },
+    {
+      "job_id": "ipro-mp-dependency-audit-v1",
+      "server": "bioserver03",
+      "working_directory": "/home/lauro/workspace/capsprom_build_v6",
+      "configuration": "configs/ipro_mp_dependency_audit_v1.yaml",
+      "configuration_sha256": "3f007d0a53b36628824462913a7520b3875e2db3186fd6b23ce5c1d8306cb3f6",
+      "command": "./run_dep_audit.sh (scripts/audit_ipro_mp_dependency.py --config configs/ipro_mp_dependency_audit_v1.yaml; MMseqs2 b7ef6e0e, 16 threads)",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 1047778,
+      "input_snapshot": "21 files sent with sha256 checks: the config, scripts/audit_ipro_mp_dependency.py, src/capsprom/data/dependency.py, dependency manifest v4, eligibility manifest v4, build v3 config and state, build v6 audit results, and the 13 build-v3 records.csv files; build v6 outputs already on the host",
+      "started_at_utc": "2026-11-11T11:09:09Z",
+      "finished_at_utc": "2026-11-11T11:10:51Z",
+      "log_path": "remote_jobs/dep/audit.log",
+      "exit_code_path": "remote_jobs/dep/exit",
+      "exit_code": 0,
+      "result_paths": [
+        "outputs/reports/ipro_mp_dependency_audit_v1/"
+      ],
+      "status": "completed",
+      "last_checked_at_utc": "2026-11-11T11:20:00Z",
+      "integrity_status": "exit_0_results_fc3571af_fetched",
+      "fetched_to": "outputs/reports/ipro_mp_dependency_audit_v1/ (copy in manifests/provenance/ipro_mp_dependency_audit_v1/)",
+      "research_log": "R-145, R-156"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

@@ -79,3 +79,78 @@ def audit_named_sequence_dependencies(
         "overlapping_pair_count": len(overlaps),
         "overlaps": overlaps,
     }
+
+
+def cross_dataset_pair_counts(
+    dataset_of: dict[str, str],
+    label_of: dict[str, int],
+    sequence_of: dict[str, str],
+    aligned_pairs: set[tuple[str, str]],
+) -> dict[tuple[str, str], dict[str, int]]:
+    """Counts per unordered dataset pair, for the dependency-v4 rule (R-033, R-053).
+
+    A record has a neighbour in the other dataset when it is identical to one of its
+    records on either strand, or when an alignment pair joins them. For each pair
+    (left < right) the result holds records of each side with such a neighbour, records
+    of each side with an exact neighbour, and neighbour pairs by label agreement.
+    Same-dataset pairs are ignored.
+    """
+
+    def canonical(sequence: str) -> str:
+        return min(sequence, reverse_complement(sequence))
+
+    by_sequence: dict[str, list[str]] = {}
+    for record_id, sequence in sequence_of.items():
+        by_sequence.setdefault(canonical(sequence), []).append(record_id)
+    exact = set()
+    for members in by_sequence.values():
+        for a, b in combinations(sorted(members), 2):
+            if dataset_of[a] != dataset_of[b]:
+                exact.add((a, b))
+    neighbours = {(min(a, b), max(a, b)) for a, b in aligned_pairs if dataset_of[a] != dataset_of[b]} | exact
+    counts: dict[tuple[str, str], dict[str, object]] = {}
+    for a, b in sorted(neighbours):
+        left, right = sorted((dataset_of[a], dataset_of[b]))
+        entry = counts.setdefault((left, right), {
+            "left_records": set(), "right_records": set(), "left_exact": set(), "right_exact": set(),
+            "same_label_pairs": 0, "opposite_label_pairs": 0,
+        })
+        for record_id in (a, b):
+            side = "left" if dataset_of[record_id] == left else "right"
+            entry[f"{side}_records"].add(record_id)
+            if (a, b) in exact:
+                entry[f"{side}_exact"].add(record_id)
+        entry["same_label_pairs" if label_of[a] == label_of[b] else "opposite_label_pairs"] += 1
+    return {
+        pair: {key: len(value) if isinstance(value, set) else value for key, value in entry.items()}
+        for pair, entry in counts.items()
+    }
+
+
+def propose_clusters(
+    base_cluster: dict[str, str],
+    new_datasets: list[str],
+    a_priori: dict[str, str],
+    links: list[tuple[str, str]],
+) -> dict[str, object]:
+    """Extend fixed dependency clusters with new datasets, a priori joins, and observed links.
+
+    ``base_cluster`` maps already-clustered datasets to their approved cluster, which is
+    never changed. Each new dataset starts in its ``a_priori`` cluster or alone; ``links``
+    then join clusters. A link that would join two approved clusters is not applied and is
+    reported in ``conflicts``. A new cluster is named after its smallest dataset id.
+    """
+
+    cluster = {**base_cluster, **{d: a_priori.get(d, d) for d in new_datasets}}
+    approved = set(base_cluster.values())
+    conflicts = []
+    for left, right in links:
+        a, b = cluster[left], cluster[right]
+        if a == b:
+            continue
+        if a in approved and b in approved:
+            conflicts.append({"left": left, "right": right, "left_cluster": a, "right_cluster": b})
+            continue
+        keep, drop = (a, b) if a in approved else (b, a) if b in approved else tuple(sorted((a, b)))
+        cluster = {d: keep if c == drop else c for d, c in cluster.items()}
+    return {"cluster_of": cluster, "conflicts": conflicts}

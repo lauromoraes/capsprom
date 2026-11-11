@@ -1,0 +1,14 @@
+{
+  "code_clean": null,
+  "code_commit": null,
+  "code_sha256": {
+    "scripts/audit_ipro_mp_dependency.py": "93a6d7ad35a96fe17b7331a5b5f180151b3f5407ded5902d9812aa852e5cec5f",
+    "src/capsprom/data/dependency.py": "85fb11d3191fec5f900933b74a9d26c3b0dfa0ce714f68593ace9b1e53e48a60",
+    "src/capsprom/data/homology_grouping.py": "d459d28e6d1708ec21baf999cd2575d55775620ed58ea399c9ce5bface0108f5"
+  },
+  "config": "configs/ipro_mp_dependency_audit_v1.yaml",
+  "config_sha256": "3f007d0a53b36628824462913a7520b3875e2db3186fd6b23ce5c1d8306cb3f6",
+  "finished_utc": "2026-11-11T11:10:50+00:00",
+  "results_sha256": "fc3571af4919921acef29ab0cecdbadf5df7fc3eea03ef8bfd3d661b9ecb833a",
+  "started_utc": "2026-11-11T11:09:09+00:00"
+}

@@ -95,3 +95,46 @@ def test_fifty_epoch_contract_is_new_and_fully_blocked() -> None:
     assert policy["scope"]["previous_30_epoch_folds_reusable"] is False
     assert policy["budget"]["restart_every_fold_from_epoch_one"] is True
     assert all(value is False for value in policy["execution_gates"].values())
+
+
+def test_cross_dataset_pair_counts_and_cluster_proposal():
+    from capsprom.data.dependency import cross_dataset_pair_counts, propose_clusters
+
+    dataset_of = {"a1": "A", "a2": "A", "b1": "B", "c1": "C"}
+    label_of = {"a1": 1, "a2": 0, "b1": 1, "c1": 1}
+    sequence_of = {"a1": "AACG", "a2": "TTTT", "b1": "CGTT", "c1": "GGGG"}  # b1 is the reverse complement of a1
+    counts = cross_dataset_pair_counts(dataset_of, label_of, sequence_of, {("a2", "c1"), ("a1", "a2")})
+    assert counts[("A", "B")] == {"left_records": 1, "right_records": 1, "left_exact": 1, "right_exact": 1,
+                                  "same_label_pairs": 1, "opposite_label_pairs": 0}
+    assert counts[("A", "C")]["opposite_label_pairs"] == 1 and counts[("A", "C")]["left_exact"] == 0
+    assert set(counts) == {("A", "B"), ("A", "C")}
+
+    proposal = propose_clusters({"E1": "old-1", "E2": "old-2"}, ["n1", "n2", "n3"], {"n1": "old-1"},
+                                [("n2", "n3"), ("n3", "E2"), ("n1", "E2")])
+    assert proposal["cluster_of"] == {"E1": "old-1", "E2": "old-2", "n1": "old-1", "n2": "old-2", "n3": "old-2"}
+    assert proposal["conflicts"] == [{"left": "n1", "right": "E2", "left_cluster": "old-1", "right_cluster": "old-2"}]
+
+
+def test_dependency_manifest_v5_keeps_v4_clusters_and_separates_primary_scope() -> None:
+    import hashlib
+
+    root = Path(__file__).resolve().parents[1]
+    v4 = yaml.safe_load((root / "configs/dataset_dependency_manifest_v4.yaml").read_text(encoding="utf-8"))
+    v5 = yaml.safe_load((root / "configs/dataset_dependency_manifest_v5.yaml").read_text(encoding="utf-8"))
+    meta = v5["manifest"]
+    old = {d["dataset_id"]: d["dependency_cluster_id"] for d in v4["datasets"]}
+    new = {d["dataset_id"]: d["dependency_cluster_id"] for d in v5["datasets"]}
+    eligible_clusters = {d["dependency_cluster_id"] for d in v4["datasets"] if d.get("status") != "candidate_pending_eligibility"}
+    ipro = [d for d in v5["datasets"] if d["dataset_id"].startswith("ipro-mp-")]
+
+    assert hashlib.sha256((root / meta["supersedes"]).read_bytes()).hexdigest() == meta["supersedes_sha256"]
+    assert {k: new[k] for k in old} == old
+    assert len(new) == meta["dataset_count"] == 44 and len(ipro) == 23
+    assert len(set(new.values())) == meta["dependency_cluster_count"] == 27
+    assert sum(d.get("status") == "candidate_pending_eligibility" for d in v5["datasets"]) == meta["candidate_dataset_count"] == 26
+    primary = {d["dependency_cluster_id"] for d in ipro if d["analysis_scope"] == "primary"}
+    sensitivity = {d["dependency_cluster_id"] for d in ipro if d["analysis_scope"] == "sensitivity"}
+    assert len(primary) == meta["ipro_mp_primary_scope_clusters"] == 14
+    assert not primary & eligible_clusters and sensitivity <= eligible_clusters
+    assert all(new[p["left"]] != new[p["right"]] for p in v5["residual_cross_cluster_overlaps_above_10_records"])
+    assert meta["status"] == "approved"
