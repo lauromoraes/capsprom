@@ -1,0 +1,95 @@
+build:
+  name: cnnprom-eukaryotic-reconstructed-v3
+  version: 3.0.0
+  status: execution_enabled
+  research_log: R-171
+  supersedes: configs/cnnprom_eukaryotic_reconstructed_build_v2.yaml (failed in Human non-TATA on 4 recon edges crossing inherited partitions, R-171)
+  condition: recon
+  protocol: common
+  comparability: not_comparable
+  comparability_reason: Reconstructed condition; never compared with published numbers (specs/dataset_condition_policy.md §3).
+  dataset_identity_pattern: <collection_id>-reconstructed-v3
+  counterpart: configs/grouped_domain_window_build_v5.yaml (condition orig)
+  counterpart_config_sha256: fa93a36617279c6ee6a122c09d4c270dfffa5b2c8391b467bacd4e3eb6729540
+  counterpart_hash_note: run-time hash of build v5 with its gate open (R-137, R-138)
+  purpose: >-
+    Genomic counterpart of the five CNNProm eukaryotic datasets (owner decision,
+    R-116). Every row of both classes is re-read from hg38, mm10, or TAIR10, so
+    positives and negatives share one provenance. The released negatives
+    reproduce 1990s GenBank clones and the positives the reference (F-162).
+    Comparing models on matched records of the two conditions measures how much
+    they use that provenance asymmetry.
+  reconstruction_rule:
+    source_records: the kept records of grouped build v5 for the same collection
+    exact_b2_locus: >-
+      a record with at least one exact mapping-v5 locus keeps its sequence; the
+      reference window equals it by definition (outcome identical)
+    single_accepted_b3_locus: >-
+      a record unmapped in v5 with exactly one accepted B3 locus takes the
+      reference window [start, end) of that locus, reverse-complemented on the
+      minus strand (outcome changed); the locus span must equal the 251-nt
+      window and the window must be A/C/G/T
+    excluded: >-
+      B3 ambiguous or truncated, unmapped after B3, locus span different from
+      251 nt, or a reference window with a non-ACGT base; each is counted by
+      reason in the ledger
+    window_anchor_note: >-
+      For a changed positive the TSS stays at index 200 only if the alignment
+      has no indel before it; the per-record difference count is recorded.
+  partitions: >-
+    Inherited per record from grouped build v5, so the two conditions are
+    compared on matched records. The recon rows are regrouped with their own
+    edges (homology grouping v4), and the build fails if any edge crosses an
+    inherited partition.
+
+inputs:
+  orig_build_root: data/processed/assembled_datasets/grouped_domain_window_v5
+  mapping_manifest: data/coordinates/reference_coordinate_mapping_v5/mapping_manifest.json
+  mapping_manifest_sha256: dbaf0f924f36ebaf8dcbb725183e885f39293e50d2ebbbfca18cdded6b23fa9d
+  b3_manifest: data/coordinates/reference_alignment_b3_v1/b3_manifest.json
+  b3_manifest_sha256: 18d044356c5f887a7cc65577bf22938132e4f7a51b16d57f5bf5a457eb362091
+
+filters:
+  reconstruction:
+    class: reconstruction
+    rule: reconstruction_rule above
+    decision: DG1 and DG2 (R-116)
+  cross_label_collision:
+    class: filtering
+    rule: after reconstruction, remove every occurrence of a forward-exact sequence carried by both labels
+    criterion: E3
+  within_class_duplicate:
+    class: filtering
+    rule: after reconstruction, keep the first record per label and sequence in record_index order
+    criterion: E4
+
+grouping:
+  protocol: configs/homology_grouping_v4.yaml
+  protocol_sha256: e15c1ae96c8efa887f015e4b42b9e84f06d14fe788ee12b7ac653aa4dca95110
+  edges: [alignment, hamming, genomic_overlap]
+  mmseqs2_binary_sha256: b7ef6e0e33df5dd4fa9cf988cbd8b4988c11a3a1255d2c377f13e1bb40c157fb
+  partition_source: inherited_from_orig_build_v5
+  required_cross_partition_edges: 0
+  crossing_policy: exclude_changed_endpoint
+  crossing_policy_rule: >-
+    After regrouping, every changed (B3-reconstructed) record on an edge whose
+    endpoints have different inherited partitions is excluded with reason
+    recon_edge_crosses_inherited_partition, and grouping is repeated until no
+    edge crosses. Identical records keep their v5 partition; a crossing edge
+    between two identical records still fails the build. Owner decision, R-171.
+
+output_root: data/processed/assembled_datasets/cnnprom_eukaryotic_reconstructed_v3
+outputs_per_dataset: [records.csv, loci.csv, ledger.json, build_manifest.json]
+resume: per-dataset staging directory renamed on completion; build_state.json rewritten atomically after each dataset
+
+execution_gates:
+  build_enabled: true
+  training_enabled: false
+  confirmatory_use_enabled: false
+
+datasets:
+- {dataset_id: cnnprom-human-non-tata-reconstructed-v3, collection_id: cnnprom-human-non-tata, orig_dataset_id: cnnprom-eukaryotic-Human_non_tata}
+- {dataset_id: cnnprom-mouse-non-tata-reconstructed-v3, collection_id: cnnprom-mouse-non-tata, orig_dataset_id: cnnprom-eukaryotic-Mouse_non_tata}
+- {dataset_id: cnnprom-mouse-tata-reconstructed-v3, collection_id: cnnprom-mouse-tata, orig_dataset_id: cnnprom-eukaryotic-Mouse_tata}
+- {dataset_id: cnnprom-arabidopsis-tata-reconstructed-v3, collection_id: cnnprom-arabidopsis-tata, orig_dataset_id: cnnprom-eukaryotic-Arabidopsis_tata}
+- {dataset_id: cnnprom-arabidopsis-non-tata-reconstructed-v3, collection_id: cnnprom-arabidopsis-non-tata, orig_dataset_id: cnnprom-eukaryotic-Arabidopsis_non_tata}

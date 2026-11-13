@@ -143,12 +143,30 @@ def _build(dataset, orig, config, protocol, settings, mmseqs, root, target, conf
         }
         labels = {r.record_id: r.label for r in kept}
         edges["genomic_overlap"], below = overlap_edges_for_rule(loci, labels, protocol["grouping"]["genomic_overlap_edge"])
-        groups = connected_groups(records, edges)
-        report = grouping_report(records, groups, protocol["grouping"]["max_component_fraction"])
         kept_assignment = {r.record_id: assignment[r.record_id] for r in kept}
-        crossing = cross_partition_edges(groups, kept_assignment)
-        if any(crossing.values()):
-            raise AssertionError(f"{dataset_id}: recon edges cross inherited partitions: {crossing}")
+        policy = config["grouping"].get("crossing_policy", "fail")
+        crossing_exclusions = []
+        while True:
+            groups = connected_groups(records, edges)
+            crossing = cross_partition_edges(groups, kept_assignment)
+            if not any(crossing.values()):
+                break
+            bad = {rid for left, right in groups.edges if kept_assignment[left] != kept_assignment[right]
+                   for rid in (left, right) if results[rid].outcome == "changed"}
+            if policy != "exclude_changed_endpoint" or not bad:
+                raise AssertionError(f"{dataset_id}: recon edges cross inherited partitions: {crossing}")
+            crossing_exclusions.extend(sorted(bad))
+            kept = [r for r in kept if r.record_id not in bad]
+            records = [r for r in records if r.record_id not in bad]
+            kept_assignment = {rid: p for rid, p in kept_assignment.items() if rid not in bad}
+            labels = {rid: v for rid, v in labels.items() if rid not in bad}
+            loci = {rid: v for rid, v in loci.items() if rid not in bad}
+            edges["alignment"] = {e for e in edges["alignment"] if not bad.intersection(e)}
+            edges["hamming"] = {e for e in edges["hamming"] if not bad.intersection(e)}
+            edges["genomic_overlap"], below = overlap_edges_for_rule(loci, labels, protocol["grouping"]["genomic_overlap_edge"])
+        if crossing_exclusions:
+            counts["after_crossing_exclusion"] = _by_label(r.label for r in kept)
+        report = grouping_report(records, groups, protocol["grouping"]["max_component_fraction"])
         residual = residual_crossings(below, labels, kept_assignment, (1, 63, 126))
         released = {r["record_id"]: r["sequence"] for r in orig_rows}
         with (staging / "records.csv").open("w", encoding="utf-8", newline="") as handle:
@@ -189,6 +207,9 @@ def _build(dataset, orig, config, protocol, settings, mmseqs, root, target, conf
             "partitions": partition_counts(kept, kept_assignment),
             "partition_source": config["grouping"].get("partition_source", "inherited_from_orig_build_v4"),
         }
+        if "crossing_policy" in config["grouping"]:
+            ledger["crossing_exclusion"] = {"policy": policy, "reason": "recon_edge_crosses_inherited_partition",
+                                            "excluded_record_ids": crossing_exclusions}
         write_json_atomic(staging / "ledger.json", ledger)
         test = [r for r in kept if kept_assignment[r.record_id] == "test"]
         manifest = {

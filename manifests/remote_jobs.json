@@ -569,7 +569,7 @@
       "exit_code_path": "/home/lauro/workspace/capsprom_build_v5/remote_jobs/build.exit",
       "input_snapshot": "host-side copy of the capsprom_build_v4 inputs (canonical tables, mapping v5, B3 v1, build-v1 records, twoBit files) without its outputs; current src, the two builder scripts and the three configs sent from the workstation, hashes checked on the host",
       "job_id": "eukaryotic-builds-v5-recon-v2",
-      "last_checked_at_utc": "2026-11-10T00:00:41Z",
+      "last_checked_at_utc": "2026-11-13T14:01:26Z",
       "launcher": "nohup_setsid_wrapper",
       "log_path": "/home/lauro/workspace/capsprom_build_v5/remote_jobs/build.log",
       "remote_process_id": 986794,
@@ -579,8 +579,11 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-11-10T00:00:21Z",
-      "status": "running",
-      "working_directory": "/home/lauro/workspace/capsprom_build_v5"
+      "status": "failed",
+      "working_directory": "/home/lauro/workspace/capsprom_build_v5",
+      "exit_code": 1,
+      "research_log": "R-137, R-138, R-171",
+      "outcome": "build v5 complete (5 datasets); recon v2 AssertionError on Human non-TATA: 4 recon edges cross inherited partitions; no recon v2 output"
     },
     {
       "job_id": "grouped-domain-window-build-v6-ipro-mp",
@@ -681,6 +684,29 @@
       "integrity_status": "exit_0_results_f1ee2886_fetched",
       "fetched_to": "outputs/reports/ipro_mp_external_resource_audit_v1/ (copy in manifests/provenance/ipro_mp_external_resource_audit_v1/)",
       "research_log": "R-159, R-160"
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/workspace/capsprom_build_v5/data/processed/assembled_datasets/cnnprom_eukaryotic_reconstructed_v3/build_state.json"
+      ],
+      "command": "build_cnnprom_eukaryotic_reconstructed_v1.py --config configs/cnnprom_eukaryotic_reconstructed_build_v3.yaml (MMseqs2 b7ef6e0e, 16 threads)",
+      "configuration": "configs/cnnprom_eukaryotic_reconstructed_build_v3.yaml (d2887ba7...); configs/homology_grouping_v4.yaml (e15c1ae9...)",
+      "exit_code_path": "/home/lauro/workspace/capsprom_build_v5/remote_jobs/recon_v3.exit",
+      "input_snapshot": "build v5 outputs on the host; builder and v3 config sent from the workstation, hashes checked on the host",
+      "job_id": "eukaryotic-recon-v3",
+      "last_checked_at_utc": "2026-11-13T17:33:55Z",
+      "launcher": "nohup_setsid_wrapper",
+      "log_path": "/home/lauro/workspace/capsprom_build_v5/remote_jobs/recon_v3.log",
+      "result_paths": [
+        "/home/lauro/workspace/capsprom_build_v5/data/processed/assembled_datasets/cnnprom_eukaryotic_reconstructed_v3/"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-13T14:01:23Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom_build_v5",
+      "research_log": "R-171",
+      "exit_code": 0,
+      "outcome": "5 datasets complete, 0 cross-partition edges each; crossing exclusions: human 4, mouse non-TATA 2, arabidopsis non-TATA 1, others 0; outputs remain on bioserver03"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

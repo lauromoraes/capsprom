@@ -4238,3 +4238,31 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `docs/roadmap.md`, and an outcome section in `docs/tss_primary_map_inventory.md`. No label or
   eligibility change; eligibility manifest v5 is not edited and needs no successor.
 - **Nothing committed.**
+
+## R-171 · 2026-11-13 · Builds v5 and recon v2 outcome; recon build v3
+
+- **Build v5 (bioserver03).** All five eukaryotic datasets of `grouped_domain_window_v5`
+  completed under config `fa93a366…` (Human non-TATA manifest `96b452a1…`).
+- **Recon v2 failed.** Job `eukaryotic-builds-v5-recon-v2` exited 1 after 33 min on its first
+  dataset: `cnnprom-human-non-tata-reconstructed-v2: recon edges cross inherited partitions:
+  {'train_test': 1, 'inner_fold': 3}`. No recon v2 dataset was written.
+- **Diagnosis.** A patched copy of the builder (outside the repo, run only on bioserver03) listed
+  the four crossing edges. All are alignment edges, and each has one endpoint that the B3 rule
+  changed (`single_accepted_b3_locus`, 1 to 3 differences, negatives from v5 group 3):
+  `nonprom_big:0002638`, `0002838`, `0002692` (train:0) each align with the identical positive
+  `human_non_tata:0010322` (train:1), and `nonprom_big:0022029` (train:0) aligns with the
+  identical negative `nonprom_big:0026471` (test). Per-record inheritance cannot absorb edges that
+  the reconstruction itself creates.
+- **Decision (owner).** Exclude the changed endpoint of every crossing edge, with reason
+  `recon_edge_crosses_inherited_partition`, and regroup until no edge crosses; identical records
+  keep their v5 partition, and a crossing edge between two identical records still fails.
+- **Recon build v3.** `configs/cnnprom_eukaryotic_reconstructed_build_v3.yaml` (SHA `d2887ba7…`,
+  gate opened 2026-11-13 by the owner) adds `crossing_policy: exclude_changed_endpoint`; the builder records the
+  exclusions in `ledger.json` (`crossing_exclusion`) and the stage `after_crossing_exclusion`.
+  Without `crossing_policy`, v2 behaviour is unchanged. Run authorized by the owner on 2026-11-13.
+- **Recon v3 outcome (2026-11-13, bioserver03).** All five datasets completed (exit 0) with zero
+  cross-partition edges. Records, crossing exclusions, and largest group: Human non-TATA 40,085,
+  4 (the four diagnosed records), 3,047; Mouse non-TATA 37,425, 2, 272; Mouse TATA 4,362, 0, 7;
+  Arabidopsis TATA 4,343, 0, 4; Arabidopsis non-TATA 17,225, 1, 9. Changed records are almost all
+  negatives (Human 3,556 of 0 vs 52 of 1; Mouse non-TATA 2,475 vs 3; the others 290, 37, 121
+  negatives and no positives). Outputs remain on bioserver03.
