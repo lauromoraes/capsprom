@@ -1002,6 +1002,11 @@ Current state:
   excluded on every build-v6 test set. Eligibility manifest v5 and evaluation protocol v6 drafted (R-161)
   and approved (R-162); all gates closed. Next: the record-level exclusion, then the gates and a training
   contract, each authorized separately.
+- E9 v4 TSS verification of the 36 prokaryotic 81-nt datasets (R-164 to R-169; F-186 to F-192): config
+  `configs/prokaryotic_eligibility_audit_v4.yaml`, maps acquired open access only (tss_map_acquisition v1, v2).
+  26 datasets have a map; 25 reach at least 50% verified positives and enter the R-163 sensitivity (8 with
+  independent verification for the secondary analysis); 10 are `no_map`. No label or eligibility change, so no
+  successor to eligibility manifest v5. Next: use the per-record statuses when the R-163 sensitivity is run.
 - Design (2026-11-09, draft, R-130; reformulated in R-149): best CapsProm against the published
   CNNProm, local (per dataset) and global (pooled model), with Optuna TPE and fold pruning
   for CapsProm; no CNN search (`specs/model_group_selection_protocol.md`). D3 deferred (R-148); D4 seed 42 (R-150); D6 K 50, S 10, axes and screening design (R-151). Screening ranges, Sobol seed, and host (R-152). Screening config drafted (R-153); reader and screening runner built (R-154). Training contract and screening config approved (R-155). Next: the materialization and screening releases, each authorized, and the screening analysis; then D8

@@ -1,0 +1,1069 @@
+audit:
+  name: prokaryotic-eligibility-audit-v4
+  version: 4.0.0
+  status: design_approved
+  research_log: R-164
+  scope_change_from_v3: >-
+    A new scope, not a revision: criterion E9 only, for all 36 eligible
+    prokaryotic 81-nt datasets (11 CDBProm, 2 CNNProm, 23 iPro-MP), checked
+    against published primary TSS maps (docs/tss_primary_map_inventory.md).
+    Versions 1 to 3 and their outputs are unchanged. E7 is not repeated.
+  purpose: >-
+    Assign each positive record one E9 status by comparing its TSS index
+    (CDBProm index 500 of the 1,001-nt record; iPro-MP and CNNProm index 60 of
+    the native 81-nt window) with the TSSs of a primary map on the same
+    strand. Reads canonical tables, mapping record tables, pinned assemblies,
+    and the acquired TSS tables. Uses only identity and coordinates of test
+    records. Reads no partition, no build, and no model output. Changes no
+    label, dataset, contract, or gate. Feeds the "verified positives only"
+    sensitivity of R-163; the primary analysis keeps the declared anchor.
+  code_reuse: >-
+    capsprom.data.eligibility_audit.tss_index_position and e9_check, as used
+    for F-154 (prokaryotic_eligibility_audit_v1), extended with a position
+    tolerance and the statuses below.
+  output_dir: outputs/reports/prokaryotic_eligibility_audit_v4
+  scope: positive_records_of_the_36_eligible_prokaryotic_datasets_partition_blind
+
+e9:
+  record_statuses:
+    independently_verified: TSS index within tolerance of a TSS in a map from a study other than the dataset's source.
+    extraction_verified: TSS index within tolerance of a TSS in the dataset's own source study (iPro-MP via PPD).
+    no_tss_in_tolerance: single locus, but no map TSS on the same strand within tolerance.
+    ambiguous_locus: no single exact locus, or the locus cannot be carried to the map assembly.
+    no_map: no map acquired for the organism.
+  record_status_precedence: [independently_verified, extraction_verified, no_tss_in_tolerance, ambiguous_locus, no_map]
+  decisions: {approved_by: owner, date: 2026-11-12, scope: D-T2-1 to D-T2-4}
+  position_tolerance_nt: 1               # D-T2-1; the signed offset (-1, 0, +1) is reported per record
+  assembly_policy:                       # D-T2-2
+    same_accession_other_version: coordinate offset between versions, confirmed by sequence
+    other_accession: carry a +-50 nt window around each map TSS to the record assembly by exact unique match
+    not_carried_uniquely: ambiguous_locus
+    suppressed_assembly: keep the pinned assembly (H. pylori GCF_000008525.1, R-120)
+  sensitivity_use:                       # D-T2-4, fixed before any result
+    filter: positives only; negatives unchanged; no label changes
+    primary_sensitivity_statuses: [independently_verified, extraction_verified]
+    secondary_sensitivity_statuses: [independently_verified]
+    secondary_only_where_available: true
+    min_verified_fraction_per_dataset: 0.5
+    below_threshold: report the dataset and leave it out of the sensitivity with a declared reason
+  crops_under_test:
+    cdbprom: {source_class: positive, record_length: 1001, tss_index: 500}
+    ipro_mp: {source_class: positive, record_length: 81, tss_index: 60}
+    cnnprom: {source_class: positive, record_length: 81, tss_index: 60}
+  known_risks:
+    - CDBProm H. pylori: the release matrix offset is not uniform (53 of 200 at 421); report the offset distribution of verified records.
+    - CDBProm references 24-28 are genome papers; no CDBProm TSS source is named, so independence from the unknown source cannot be proven.
+    - iPro-MP source studies are inferred from the PPD reference list by organism and strain, not declared per record.
+    - E. coli MG1655 uses RegulonDB locally only (docs/regulondb_license_compliance.md); no RegulonDB-derived file leaves this machine.
+  maps:
+  - map_id: prados2016-abaumannii
+    study: Prados et al. 2016, PMID 27806702 (PPD [134])
+    role: source
+    kind: table
+    tables:
+    - member: 12864_2016_3211_MOESM3_ESM.xlsx
+      sheet: A. baumannii ATCC 17978
+      header:
+      - seqname
+      - position
+      - strand
+      - nuc
+      position: position
+      strand: strand
+      contig: seqname
+      contig_map:
+        CP000521: NC_009085.1
+        CP000522: NC_009083.1
+        CP000523: NC_009084.1
+      base_column: nuc
+    bundle: data/acquired/tss_map_acquisition_v1/d01-prados2016/d01-prados2016/PMC5094136_supplementaryFiles.zip
+    bundle_sha256: 04e6b3726d619cadc105a4c8be2a0e230a0d9397b02da4160e037938d0d8c95e
+  - map_id: prados2016-saureus
+    study: Prados et al. 2016, PMID 27806702 (PPD [134])
+    role: source
+    kind: table
+    tables:
+    - member: 12864_2016_3211_MOESM3_ESM.xlsx
+      sheet: S. aureus, all conditions
+      header:
+      - seqname
+      - position
+      - strand
+      - nuc
+      position: position
+      strand: strand
+      contig: seqname
+      contig_map:
+        NC_003923: NC_003923.1
+      base_column: nuc
+    bundle: data/acquired/tss_map_acquisition_v1/d01-prados2016/d01-prados2016/PMC5094136_supplementaryFiles.zip
+    bundle_sha256: 04e6b3726d619cadc105a4c8be2a0e230a0d9397b02da4160e037938d0d8c95e
+  - map_id: prados2016-sepidermidis
+    study: Prados et al. 2016, PMID 27806702 (PPD [134])
+    role: source
+    kind: table
+    tables:
+    - member: 12864_2016_3211_MOESM3_ESM.xlsx
+      sheet: S. epidermidis
+      header:
+      - seqname
+      - position
+      - strand
+      - nuc
+      position: position
+      strand: strand
+      contig: seqname
+      contig_map:
+        NC_004461: NC_004461.1
+        NC_005003: NC_005003.1
+        NC_005004: NC_005004.1
+        NC_005005: NC_005005.1
+        NC_005006: NC_005006.1
+        NC_005007: NC_005007.1
+        NC_005008: NC_005008.1
+      base_column: nuc
+    bundle: data/acquired/tss_map_acquisition_v1/d01-prados2016/d01-prados2016/PMC5094136_supplementaryFiles.zip
+    bundle_sha256: 04e6b3726d619cadc105a4c8be2a0e230a0d9397b02da4160e037938d0d8c95e
+  - map_id: cuklina2016-bjaponicum
+    study: Cuklina et al. 2016, PMID 27107716 (PPD [141])
+    role: source
+    kind: table                          # Table S3 (one coordinate per TSS); the GFF 2-nt features put minus-strand TSS at start+1 (R-169)
+    tables:
+    - member: 12864_2016_2602_MOESM3_ESM.xlsx
+      sheet: Table S3
+      header:
+      - tss_loc_tag
+      - coord
+      - strand
+      position: coord
+      strand: strand
+      contig_value: NC_004463.1
+    bundle: data/acquired/tss_map_acquisition_v1/d03-cuklina2016/d03-cuklina2016/PMC4842269_supplementaryFiles.zip
+    bundle_sha256: 4b2124886cc8d6a754c989f03ae602789f55fef221237209cd458bdb80b6d62b
+  - map_id: sass2015-bcenocepacia
+    study: Sass et al. 2015, PMID 26462475 (PPD [140])
+    role: source
+    kind: table
+    tables:
+    - member: 12864_2015_1993_MOESM2_ESM.xlsx
+      sheet: Replicon 1
+      header:
+      - Position start
+      - Strand
+      - Attributes
+      position: Position start
+      strand: Strand
+      contig_value: NC_011000.1
+    - member: 12864_2015_1993_MOESM2_ESM.xlsx
+      sheet: Replicon 2
+      header:
+      - Position start
+      - Strand
+      - Attributes
+      position: Position start
+      strand: Strand
+      contig_value: NC_011001.1
+    - member: 12864_2015_1993_MOESM2_ESM.xlsx
+      sheet: Replicon 3
+      header:
+      - Position start
+      - Strand
+      - Attributes
+      position: Position start
+      strand: Strand
+      contig_value: NC_011002.1
+    - member: 12864_2015_1993_MOESM2_ESM.xlsx
+      sheet: Plasmid
+      header:
+      - Position start
+      - Strand
+      - Attributes
+      position: Position start
+      strand: Strand
+      contig_value: NC_011003.1
+    bundle: data/acquired/tss_map_acquisition_v1/d04-sass2015/d04-sass2015/PMC4603805_supplementaryFiles.zip
+    bundle_sha256: cf9dc971bf0bbb90c44d2164960e55dd6eb209cf0832ca30462bea6a8462ef91
+  - map_id: dugar2013-rm1221
+    study: Dugar et al. 2013, PMID 23696746 (PPD [137])
+    role: source
+    kind: table
+    tables:
+    - member: pgen.1003495.s004.xlsx
+      sheet: RM1221
+      header:
+      - Pos
+      - Strand
+      - detected
+      position: Pos
+      strand: Strand
+      contig_value: NC_003912.7
+    bundle: data/acquired/tss_map_acquisition_v1/d05-dugar2013/d05-dugar2013/PMC3656092_supplementaryFiles.zip
+    bundle_sha256: 766b75b35a997dc9ce9b82c54bf6ba95d80135aeb6ddf73a16701238de51fece
+  - map_id: dugar2013-81116
+    study: Dugar et al. 2013, PMID 23696746 (PPD [137])
+    role: source
+    kind: table
+    tables:
+    - member: pgen.1003495.s004.xlsx
+      sheet: '81116'
+      header:
+      - Pos
+      - Strand
+      - detected
+      position: Pos
+      strand: Strand
+      contig_value: NC_009839.1
+    bundle: data/acquired/tss_map_acquisition_v1/d05-dugar2013/d05-dugar2013/PMC3656092_supplementaryFiles.zip
+    bundle_sha256: 766b75b35a997dc9ce9b82c54bf6ba95d80135aeb6ddf73a16701238de51fece
+  - map_id: dugar2013-81176
+    study: Dugar et al. 2013, PMID 23696746 (PPD [137])
+    role: source
+    kind: table
+    tables:
+    - member: pgen.1003495.s004.xlsx
+      sheet: 81-176
+      header:
+      - Pos
+      - Strand
+      - detected
+      position: Pos
+      strand: Strand
+      contig_value: NC_008787.1
+    - member: pgen.1003495.s005.xls
+      sheet: pVir
+      header:
+      - Pos
+      - Strand
+      - stepHeight
+      position: Pos
+      strand: Strand
+      contig_value: NC_008770.1
+    - member: pgen.1003495.s005.xls
+      sheet: pTet
+      header:
+      - Pos
+      - Strand
+      - stepHeight
+      position: Pos
+      strand: Strand
+      contig_value: NC_008790.1
+    bundle: data/acquired/tss_map_acquisition_v1/d05-dugar2013/d05-dugar2013/PMC3656092_supplementaryFiles.zip
+    bundle_sha256: 766b75b35a997dc9ce9b82c54bf6ba95d80135aeb6ddf73a16701238de51fece
+  - map_id: dugar2013-nctc11168
+    study: Dugar et al. 2013, PMID 23696746 (PPD [137])
+    role: source
+    kind: table
+    tables:
+    - member: pgen.1003495.s004.xlsx
+      sheet: NCTC11168
+      header:
+      - Pos
+      - Strand
+      - detected
+      position: Pos
+      strand: Strand
+      contig_value: NC_002163.1
+    bundle: data/acquired/tss_map_acquisition_v1/d05-dugar2013/d05-dugar2013/PMC3656092_supplementaryFiles.zip
+    bundle_sha256: 766b75b35a997dc9ce9b82c54bf6ba95d80135aeb6ddf73a16701238de51fece
+  - map_id: wittchen2018-cdiphtheriae
+    study: Wittchen et al. 2018, PMID 29370758 (PPD [135])
+    role: source
+    kind: table
+    tables:
+    - member: 12864_2018_4481_MOESM4_ESM.xlsx
+      sheet: Tabelle1
+      header:
+      - TSS
+      - Strand
+      - TSS Type
+      position: TSS
+      strand: Strand
+      contig_value: NC_002935.2
+    bundle: data/acquired/tss_map_acquisition_v1/d06-wittchen2018/d06-wittchen2018/PMC5784534_supplementaryFiles.zip
+    bundle_sha256: 319899f54abec1ce6b3b3085af3fe3bb24a58acbed3acf245c129972ced5a0ec
+  - map_id: pfeifersancar2013-cglutamicum
+    study: Pfeifer-Sancar et al. 2013, PMID 24341750 (PPD [152]); Table S1 lists the TSSs with a sigma-A promoter motif only
+    role: source
+    kind: table
+    tables:
+    - member: 1471-2164-14-888-S1.zip!Table_S1.xlsx
+      sheet: Table S1
+      header:
+      - TSS
+      - Strand
+      - Gene
+      position: TSS
+      strand: Strand
+      contig_value: NC_006958.1
+      base_column: 6 bases upstream of the TSS (-59 to +1) with -10  and -35 regions in upper case letters
+      base_at: last
+    bundle: data/acquired/tss_map_acquisition_v1/d07-pfeifersancar2013/d07-pfeifersancar2013/PMC3890552_supplementaryFiles.zip
+    bundle_sha256: 1f583ccb2328cf84ee84d576102d0382b79517784ba466bc5a8406c8a0838fc5
+  - map_id: pfeifersancar2013-cglutamicum-independent
+    study: Pfeifer-Sancar et al. 2013, PMID 24341750; independent of the unnamed CDBProm source (F-186)
+    role: independent
+    same_as: pfeifersancar2013-cglutamicum
+  - map_id: babski2016-hvolcanii
+    study: Babski et al. 2016, PMID 27519343 (PPD [144])
+    role: source
+    kind: table
+    tables:
+    - member: 12864_2016_2920_MOESM2_ESM.xlsx
+      sheet: Suppl. Table S1
+      header:
+      - Replicon
+      - 5´-end (Position)
+      - Strand
+      position: 5´-end (Position)
+      strand: Strand
+      contig: Replicon
+      contig_map:
+        CHR: NC_013967.1
+        chr: NC_013967.1
+        pHV1: NC_013968.1
+        pHV2: NC_013965.1
+        pHV3: NC_013964.1
+        pHV4: NC_013966.1
+    bundle: data/acquired/tss_map_acquisition_v1/d09-babski2016/d09-babski2016/PMC4983044_supplementaryFiles.zip
+    bundle_sha256: 3f9a345fcf85c152ebe933ed52e6fe0650b9c2b8fa549c25d57fc9ff3780a972
+  - map_id: brito2017-priograndensis
+    study: Brito et al. 2017, PMID 29100491 (PPD [150])
+    role: source
+    kind: table
+    tables:
+    - member: 12864_2017_4235_MOESM3_ESM.xlsx
+      sheet: Table S3
+      header:
+      - Position of TSS
+      - Strand
+      position: Position of TSS
+      strand: Strand
+      contig_value: NZ_LN831776.1
+    bundle: data/acquired/tss_map_acquisition_v1/d12-brito2017/d12-brito2017/PMC5670726_supplementaryFiles.zip
+    bundle_sha256: 576f9c02755a2708ac301e4f376ee4e78a581a04f3e39c910330b3cf5047a2eb
+  - map_id: cervantesrivera2020-sflexneri
+    study: Cervantes-Rivera et al. 2020, PMID 32252626 (PPD [153])
+    role: source
+    kind: table
+    tables:
+    - member: 12864_2020_6565_MOESM3_ESM.xlsx
+      sheet: Chromosome
+      header:
+      - Position
+      - Strand
+      - TSS Type
+      position: Position
+      strand: Strand
+      contig_value: NZ_CP037923.1
+    - member: 12864_2020_6565_MOESM4_ESM.xlsx
+      sheet: pWR100
+      header:
+      - Position
+      - Strand
+      - TSS Type
+      position: Position
+      strand: Strand
+      contig_value: NZ_CP037924.1
+    bundle: data/acquired/tss_map_acquisition_v1/d14-cervantesrivera2020/d14-cervantesrivera2020/PMC7132871_supplementaryFiles.zip
+    bundle_sha256: 2637d7862dac5c02695c8324578fbacc0a78198f1d77896306874f9fa3dac301
+  - map_id: schluter2013-smeliloti
+    study: Schlüter et al. 2013, PMID 23497287 (PPD [139])
+    role: source
+    kind: table
+    tables:
+    - member: 1471-2164-14-156-S2.xlsx
+      sheet: S2 TSS
+      header:
+      - TSS_id
+      - Position
+      - Strand
+      - Replicon
+      position: Position
+      position_minus: ''
+      strand: Strand
+      contig: Replicon
+      contig_map:
+        NC_003047: NC_003047.1
+        NC_003037: NC_003037.1
+        NC_003078: NC_003078.1
+      base_column: First 3 nt
+    bundle: data/acquired/tss_map_acquisition_v1/d15-schluter2013/d15-schluter2013/PMC3616915_supplementaryFiles.zip
+    bundle_sha256: f0b87e090362143ccf809f470d4ee487bd7ecef4ff4d5fa858966a986fb304f0
+  - map_id: vijayan2011-selongatus
+    study: Vijayan et al. 2011, PMID 21612627 (PPD [138]); transcript 5' ends, strand 1 = plus
+    role: source
+    kind: table
+    tables:
+    - member: gb-2011-12-5-r47-S1.XLSX
+      sheet: Table S1
+      header:
+      - Transcript ID
+      - Strand
+      - 5' TSS
+      position: 5' TSS
+      strand: Strand
+      strand_map:
+        '1': +
+        '0': '-'
+      contig_value: NC_007604.1
+    bundle: data/acquired/tss_map_acquisition_v1/d16-vijayan2011/d16-vijayan2011/PMC3219970_supplementaryFiles.zip
+    bundle_sha256: 1efd7c2665a7532dd9679eba83d1b743d27e00d830c558e8a9b681bbfa99bc37
+  - map_id: jager2014-tkodakarensis
+    study: Jäger et al. 2014, PMID 25127548 (PPD [136])
+    role: source
+    kind: table
+    tables:
+    - member: 12864_2014_6679_MOESM2_ESM.xlsx
+      sheet: Tabelle1
+      header:
+      - TSS ID
+      - TSS position
+      - TSS strand
+      position: TSS position
+      strand: TSS strand
+      contig_value: NC_006624.1
+    bundle: data/acquired/tss_map_acquisition_v1/d17-jager2014/d17-jager2014/PMC4247193_supplementaryFiles.zip
+    bundle_sha256: a99ff8cc286ae16947e8daf6293f771e55b30cd26a23866decac252f19dae036
+  - map_id: cortes2013-mtuberculosis
+    study: Cortes et al. 2013, PMID 24268774 (Table S1C, primary and alternative TSSs)
+    role: independent
+    kind: table
+    tables:
+    - member: mmc2.xlsx
+      sheet: 1C
+      header:
+      - RvNumber
+      - Strand
+      - Genome position
+      position: Genome position
+      strand: Strand
+      contig_value: NC_000962.3
+    - member: mmc2.xlsx
+      sheet: 1C
+      header:
+      - RvNumber
+      - Strand
+      - Genome position
+      position: Genome position
+      position_occurrence: 1
+      strand: Strand
+      contig_value: NC_000962.3
+    - member: mmc2.xlsx
+      sheet: 1C
+      header:
+      - RvNumber
+      - Strand
+      - Genome position
+      position: Genome position
+      position_occurrence: 2
+      strand: Strand
+      contig_value: NC_000962.3
+    bundle: data/acquired/tss_map_acquisition_v1/d20-cortes2013/d20-cortes2013/PMC3898074_supplementaryFiles.zip
+    bundle_sha256: c1b213afdc1bf4ac86762036469c85fb0a77747fa49abe7ef304cb675d17b1fe
+  - map_id: wurtzel2012-paeruginosa
+    study: Wurtzel et al. 2012, PMID 23028334 (TSS of transcription units)
+    role: independent
+    kind: table
+    tables:
+    - member: ppat.1002945.s007.xlsx
+      sheet: Sheet1
+      header:
+      - TU id
+      - TSS of TU
+      - Strand
+      position: TSS of TU
+      strand: Strand
+      contig_value: NC_008463.1
+    bundle: data/acquired/tss_map_acquisition_v1/d21-wurtzel2012/d21-wurtzel2012/PMC3460626_supplementaryFiles.zip
+    bundle_sha256: 6d5fe9458ce1754ab3960552eb11af08794b96203f967849e4b1e84d03abbdf0
+  - map_id: jeong2016-scoelicolor
+    study: Jeong et al. 2016, PMID 27251447 (positions on AL645882, the source of NC_003888.3)
+    role: independent
+    kind: table
+    tables:
+    - member: ncomms11605-s2.xlsx
+      sheet: Sheet1
+      header:
+      - TSS ID
+      - TSS position
+      - Strand
+      position: TSS position
+      strand: Strand
+      contig_value: NC_003888.3
+    bundle: data/acquired/tss_map_acquisition_v1/d23-jeong2016/d23-jeong2016/PMC4895711_supplementaryFiles.zip
+    bundle_sha256: 5c9e0dd92829628eb464c8a7a3b07ca0b58d72c802be63886423d49d3295350e
+  - map_id: kopf2014-synechocystis
+    study: Kopf et al. 2014, PMID 24935866 (TU start = TSS)
+    role: independent
+    kind: table
+    tables:
+    - member: supp_dsu018_dsu018supp.xlsx
+      sheet: S1 - All TUs
+      header:
+      - location
+      - TU ID
+      - TU start
+      - Strand
+      position: TU start
+      strand: Strand
+      contig: location
+      contig_map:
+        Chr: NC_000911.1
+        pSYSA: NC_005230.1
+        pSYSG: NC_005231.1
+        pSYSM: NC_005229.1
+        pSYSX: NC_005232.1
+    bundle: data/acquired/tss_map_acquisition_v1/d24-kopf2014/d24-kopf2014/PMC4195498_supplementaryFiles.zip
+    bundle_sha256: 72051d7668fd61b4a45d8b937cc026ff3ad777002cb03bc98c0b77a1f6ee1785
+  - map_id: kim2012-kpneumoniae
+    study: Kim et al. 2012, PMID 22912590 (MGH 78578)
+    role: independent
+    kind: table
+    tables:
+    - member: pgen.1002867.s007.xlsx
+      sheet: K. pneumoniae TSS
+      header:
+      - Chromosome
+      - TSS position
+      - Strand
+      position: TSS position
+      strand: Strand
+      contig: Chromosome
+      contig_map:
+        NC_009648: NC_009648.1
+        NC_009649: NC_009649.1
+        NC_009650: NC_009650.1
+        NC_009651: NC_009651.1
+        NC_009652: NC_009652.1
+        NC_009653: NC_009653.1
+      base_column: Sequence -50 nt upstream + TSS (51 nt)
+      base_at: last
+    bundle: data/acquired/tss_map_acquisition_v1/d25-kim2012/d25-kim2012/PMC3415461_supplementaryFiles.zip
+    bundle_sha256: 5012bdfcff9d962dc192d0cc7e77f04664f470f0b5fae11ef5ec71818f153bc4
+  - map_id: regulondb-ecoli
+    study: RegulonDB HT TSS union and PromoterSet (PPD [7] for iPro-MP; local use only)
+    role: source
+    kind: regulondb
+    root: data/acquired/regulondb_tss_acquisition_v1
+    contig: NC_000913.3
+    datasets:
+    - RHTECOLITSD00556
+    - RHTECOLITSD00557
+    - RHTECOLITSD00558
+    - RHTECOLITSD00559
+    - RHTECOLITSD00560
+    - RHTECOLITSD00561
+    - RHTECOLITSD00562
+    - RHTECOLITSD00563
+    - RHTECOLITSD00564
+    - RHTECOLITSD00565
+    - RHTECOLITSD00566
+    - RHTECOLITSD00567
+    - RHTECOLITSD00568
+    - RHTECOLITSD00569
+    - RHTECOLITSD00570
+    - RHTECOLITSD00571
+    manifest: manifests/provenance/regulondb_tss_acquisition_v1/acquisition_manifest.json
+    manifest_sha256: 447810ea30f011a873f5baf362e03f1c0c8f3acfd4d5a7385e1393c9379fb56e
+  - map_id: graphpro-cpneumoniae
+    study: primary table behind GraphPro v3, PMID 21989159 (F-154); independent of the unnamed CDBProm source
+    role: independent
+    kind: ledger
+    path: data/interim/graphpro_reconstructed_v3/graphpro-reconstructed-v3-prokaryotic-chlamydophila_pneumoniae/pair_ledger.csv
+    sha256: 17727d0f4c163d162d56bfbec619af70b20108e863559a9a784a915d5faf9d3a
+  - map_id: kroger2018-abaumannii
+    study: Kroger et al. 2018, PMID 29986115 (dRNA-seq, ATCC 17978-mff)
+    role: independent
+    kind: table
+    tables:
+    - member: gky603_supplemental_files.zip!Kroger (2017) Table S2.xlsx
+      sheet: List of TSS
+      header:
+      - TSS coordinate
+      - Strand
+      position: TSS coordinate
+      strand: Strand
+      contig_value: CP012004.1
+    bundle: data/acquired/tss_map_acquisition_v1/d02-kroger2018/d02-kroger2018/PMC6182133_supplementaryFiles.zip
+    bundle_sha256: 417ad4569a4de4413938edcf7ca09bd87aca3d11b12b930927611a20e1637007
+    carry:
+      map_genome: data/acquired/tss_map_acquisition_v2/abaumannii-17978-mff/GCA_001077675.1_ASM107767v1_genomic.fna.gz
+      map_genome_sha256: e721fb4849168331ce5a79200d99c411f1a7a4b6cd4907201beb968ef57feb25
+      flank: 50
+  - map_id: regulondb-ecoli-nc000913-2
+    same_as: regulondb-ecoli
+    study: RegulonDB as regulondb-ecoli, carried from NC_000913.3 to NC_000913.2 (records of mapping v3; same accession, other version)
+    role: source
+    carry:
+      map_genome: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.fna.gz
+      map_genome_sha256: a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255
+      flank: 50
+  datasets:
+  - collection_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-01-acinetobacter-baumannii-atcc-17978.csv.gz
+      sha256: 4f2e5fcdbfe4c1f4d6d39e4dabb1e49c86119d6e48907f11085fdd13dd228243
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-01-acinetobacter-baumannii-atcc-17978/GCF_000015425.1_ASM1542v1_genomic.fna.gz
+    genome_fasta_sha256: ac7ff42fa7bd113b70de8ec91920168af66e21fcb8d9297995b74a5f54e352b2
+    maps:
+    - prados2016-abaumannii
+    - kroger2018-abaumannii
+  - collection_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-02-bradyrhizobium-japonicum-usda-110.csv.gz
+      sha256: 122fcdef13bd4c9f2c4921d967263b57c84c21308b995101f9019bd27d68d114
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-02-bradyrhizobium-japonicum-usda-110/GCF_000011365.1_ASM1136v1_genomic.fna.gz
+    genome_fasta_sha256: b93409f681abf0d23988ae7fd73fc1676bd998e065ea6f403731aaa3f2832276
+    maps:
+    - cuklina2016-bjaponicum
+  - collection_id: ipro-mp-03-burkholderia-cenocepacia-j2315
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-03-burkholderia-cenocepacia-j2315.csv.gz
+      sha256: 7f714a11f7b7fe46a3fed7071a2f7ecdeff929be31b59515adeecc791f2e4df6
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-03-burkholderia-cenocepacia-j2315/GCF_000009485.1_ASM948v1_genomic.fna.gz
+    genome_fasta_sha256: c20be276e2c3d39f867ceb3146b10f4808743fe103f49afc6a975c43f897d523
+    maps:
+    - sass2015-bcenocepacia
+  - collection_id: ipro-mp-04-campylobacter-jejuni-rm1221
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-04-campylobacter-jejuni-rm1221.csv.gz
+      sha256: 68cc5104631dac93e1b6f66d6cca2dfbe1f6b39128087b230633721246f0468e
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-04-campylobacter-jejuni-rm1221/GCF_000011865.1_ASM1186v1_genomic.fna.gz
+    genome_fasta_sha256: af5a19817a3cec9362faabfd94a73fce514ad2fd43b9bed9a9c29765d885f29c
+    maps:
+    - dugar2013-rm1221
+  - collection_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.csv.gz
+      sha256: 1e69739d1cf7ec7e57ea3c1447310b4d53999d5e9eb96b92e5b1bac9f073e26c
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-05-campylobacter-jejuni-81116/GCF_000017905.1_ASM1790v1_genomic.fna.gz
+    genome_fasta_sha256: f8d4871c0ee5683032e5e4930281eecea7e8830f71d1e7d8227beb01fc557ba2
+    maps:
+    - dugar2013-81116
+  - collection_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.csv.gz
+      sha256: 1e170f973ce8dbff7d3d1b70a23de7bb370cdca7803c41bad675d3619f973697
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-06-campylobacter-jejuni-81-176/GCF_000015525.1_ASM1552v1_genomic.fna.gz
+    genome_fasta_sha256: 92bbc9065617b29e86dcea10a79cdb65fee8610d2c9777d96b332e26aef3d003
+    maps:
+    - dugar2013-81176
+  - collection_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.csv.gz
+      sha256: ad8a0c6515113f4596c6a8c59d92f536aed7db978b506183c627ad1dff2ddc8a
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v12/refseq-campylobacter-jejuni-nctc11168/GCF_000009085.1_ASM908v1_genomic.fna.gz
+    genome_fasta_sha256: 1a0c7e733310de29a6c715cf5e6825727f9ba3c9718b504cd5f5af03591599d9
+    maps:
+    - dugar2013-nctc11168
+  - collection_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.csv.gz
+      sha256: 3efd549ea391e5f639cc70c1bafee532e3da9d212509fca3ab26fab0929133cd
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129/GCF_000195815.1_ASM19581v1_genomic.fna.gz
+    genome_fasta_sha256: 6d365d6cb76ae2aa68856b233cd36e09eb7992e003d0aa55b11a612323c0b002
+    maps:
+    - wittchen2018-cdiphtheriae
+  - collection_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-09-corynebacterium-glutamicum-atcc-13032.csv.gz
+      sha256: 4373044feed4f39dc5246f7256e2edd278b041387e1047955ec27d20c7ac4388
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-corynebacterium-glutamicum-bielefeld/GCF_000196335.1_ASM19633v1_genomic.fna.gz
+    genome_fasta_sha256: 764a2da6ee95e744e7923a9822b6f5ecba31ab97b54e80b9bf278b25feaa9fa2
+    maps:
+    - pfeifersancar2013-cglutamicum
+  - collection_id: ipro-mp-10-escherichia-coli-k-12-mg1655
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-10-escherichia-coli-k-12-mg1655.csv.gz
+      sha256: 88309fc1bbea176703b62b3c69b5479cf716b207c0099308feeb8933793568af
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.fna.gz
+    genome_fasta_sha256: a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255
+    maps:
+    - regulondb-ecoli
+  - collection_id: ipro-mp-11-haloferax-volcanii-ds2
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-11-haloferax-volcanii-ds2.csv.gz
+      sha256: 6ff779b43d8ccbad1a895223a1ae3213ec8a7a1d8cfc71faa58c3b68a2534b05
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-11-haloferax-volcanii-ds2/GCF_000025685.1_ASM2568v1_genomic.fna.gz
+    genome_fasta_sha256: 7bb37b065dfeeea1802b24a08cdae400f08203d821a89896282dcb3adcb9ef91
+    maps:
+    - babski2016-hvolcanii
+  - collection_id: ipro-mp-12-helicobacter-pylori-26695
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-12-helicobacter-pylori-26695.csv.gz
+      sha256: f68944a36868a61b49a55670de013088fa0f25d9d4e6bf6ca1c81a6ab484e12c
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-helicobacter-pylori-26695-1997/GCF_000008525.1_ASM852v1_genomic.fna.gz
+    genome_fasta_sha256: da612556546f9704dabaa8a394b6687bd75acbb2c631d2fb0bebbf489d537425
+    maps: []
+  - collection_id: ipro-mp-13-nostoc-sp-pcc-7120
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-13-nostoc-sp-pcc-7120.csv.gz
+      sha256: b127f44cc22de87d5177e4c8e54c9a3154c957befa3866bf6e0d777c9f9d32f0
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.fna.gz
+    genome_fasta_sha256: afff1e4da3f0816a22c2510b0a82217ada02ae81148367abd327435b52657e12
+    maps: []
+  - collection_id: ipro-mp-14-paenibacillus-riograndensis-sbr5
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-14-paenibacillus-riograndensis-sbr5.csv.gz
+      sha256: 13d0c590cfa9bcee54808d9564363888b29580f32d955dca125a32917d5f1c9a
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-14-paenibacillus-riograndensis-sbr5/GCF_000981585.1_SBR5_T__genomic.fna.gz
+    genome_fasta_sha256: b7fb1fc670cbe40a16ba174a94d61382fef88d0ddfc5641758fe831ec318dbdf
+    maps:
+    - brito2017-priograndensis
+  - collection_id: ipro-mp-15-pseudomonas-putida-kt2440
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-15-pseudomonas-putida-kt2440.csv.gz
+      sha256: d7eae8fc0302ba22fae28a0ff6278d1f1287a8fa110a5513ae53705df4ad3d95
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_genomic.fna.gz
+    genome_fasta_sha256: 668dc1e806f6a6b6e00f3423219b4fdeaa5d826c9125051d80d2298f7b87c3e6
+    maps: []
+  - collection_id: ipro-mp-16-shigella-flexneri-5a-m90t
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-16-shigella-flexneri-5a-m90t.csv.gz
+      sha256: 26b46c289c9a456691a0ce50d1640f900f5c95dbaa421802d3a20376fb2b18c9
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-16-shigella-flexneri-5a-m90t/GCF_004799585.1_ASM479958v1_genomic.fna.gz
+    genome_fasta_sha256: c13b849b410b5501d114185fa65eea92a4a142492bd7c7a91db9d923641ff1af
+    maps:
+    - cervantesrivera2020-sflexneri
+  - collection_id: ipro-mp-17-sinorhizobium-meliloti-1021
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-17-sinorhizobium-meliloti-1021.csv.gz
+      sha256: 2d7bf7c765f5c2a9dd122ef1496295f8f54284876d0aca2fb081fb24941906ed
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-17-sinorhizobium-meliloti-1021/GCF_000006965.1_ASM696v1_genomic.fna.gz
+    genome_fasta_sha256: 0b2923f6dd0f52f0641981b224c3d820613b80f40bd3084c30129fd5e56b0a71
+    maps:
+    - schluter2013-smeliloti
+  - collection_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.csv.gz
+      sha256: affd1dadd6d46d6d93200fd3ba4d579fe5cbb763f5954e580cc5d9a03960e2de
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-18-staphylococcus-aureus-mw2/GCF_000011265.1_ASM1126v1_genomic.fna.gz
+    genome_fasta_sha256: ae3ba9b8613873a0c91f2a9859d0b9abdf13cc3dc06429ab795ce6057d08836c
+    maps:
+    - prados2016-saureus
+  - collection_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-19-staphylococcus-epidermidis-atcc-12228.csv.gz
+      sha256: 0d88ada8b2fe900fa49035d011bac62e5fcfe629a93c91b41b5dde4b5b797180
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-19-staphylococcus-epidermidis-atcc-12228/GCF_000007645.1_ASM764v1_genomic.fna.gz
+    genome_fasta_sha256: c2c6c8f0264d419870899deaa6605c96512e99a971b4782b87e7285faadef96e
+    maps:
+    - prados2016-sepidermidis
+  - collection_id: ipro-mp-20-synechococcus-elongatus-pcc-7942
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-20-synechococcus-elongatus-pcc-7942.csv.gz
+      sha256: 927af74625a7e971e1fc3161597343f05129b919d7fd4741853561edf014b893
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-20-synechococcus-elongatus-pcc-7942/GCF_000012525.1_ASM1252v1_genomic.fna.gz
+    genome_fasta_sha256: 8d6304e54d3f6576b2d0b10e27a700f4f9442617de3cda47970b0c6fc6ed1615
+    maps:
+    - vijayan2011-selongatus
+  - collection_id: ipro-mp-21-thermococcus-kodakarensis-kod1
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-21-thermococcus-kodakarensis-kod1.csv.gz
+      sha256: 4a3505c62b001c4a691250771d6aa112d0fc9267ed1e99060aee1714b242ae22
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-21-thermococcus-kodakarensis-kod1/GCF_000009965.1_ASM996v1_genomic.fna.gz
+    genome_fasta_sha256: 0786ff66a66b23545e6e183a5662c492cedc3c7adf075ff8dfa54665bf743eb6
+    maps:
+    - jager2014-tkodakarensis
+  - collection_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.csv.gz
+      sha256: 7ea2ba778126d87ae26a45ffbec5f3fc1daffe95989c2409579872242b37529e
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_genomic.fna.gz
+    genome_fasta_sha256: 2624a4fbe4a14afc7af0c8dfefdf0722b8858d7ca33f287a7a615c32acb13f4d
+    maps: []
+  - collection_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.csv.gz
+      sha256: 22d43a15f542e8936686c54fb00cf17a7a48a5077ef21c1deddc11dc96e6d2d8
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.fna.gz
+    genome_fasta_sha256: 1a9e4f66533db783e9ecb6727355993a16a00ef36fa512dcac2de39eff1ae8c5
+    maps: []
+  - collection_id: cdbprom-anabaena-sp
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-anabaena-sp.csv.gz
+      sha256: 7332fea17b24a98a3d633abb6749ed5d8635082af9e71c877ae0a16679e71204
+    mapping:
+      config: configs/reference_coordinate_mapping_v4.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v4
+      manifest_sha256: 9875c396eb3474a4316a866265cb53a0e1d62ac1f4d97c8d4e50cce8e5a6ccba
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.fna.gz
+    genome_fasta_sha256: afff1e4da3f0816a22c2510b0a82217ada02ae81148367abd327435b52657e12
+    maps: []
+  - collection_id: cdbprom-bacillus-amyloliquefaciens
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-bacillus-amyloliquefaciens.csv.gz
+      sha256: c1fc6569affe1aa8767d71ca273391b3106333c8b90e6dd92816852f13a133d2
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-bacillus-amyloliquefaciens/GCF_000221645.1_ASM22164v1_genomic.fna.gz
+    genome_fasta_sha256: 39554a451cfbf2c2d7e9d415df185aba9abc903be47797cd0f89dfa159c28e91
+    maps: []
+  - collection_id: cdbprom-chlamydophila-pneumoniae
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-chlamydophila-pneumoniae.csv.gz
+      sha256: 56b202c39f30fef7ef103ec033979a9126a81bff59a86db051a99b292f71b2c5
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-chlamydophila-pneumoniae/GCF_000008745.1_ASM874v1_genomic.fna.gz
+    genome_fasta_sha256: 24eaad00c46a7eb87a60025dcc1f2f7d7da370c6ddd9348d0b8da7746419d432
+    maps:
+    - graphpro-cpneumoniae
+  - collection_id: cdbprom-corynebacterium-glutamicum
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-corynebacterium-glutamicum.csv.gz
+      sha256: d51298e879ba4175785991f9a875bcce128f0f37a299b863d0966d190d6056fd
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-corynebacterium-glutamicum-bielefeld/GCF_000196335.1_ASM19633v1_genomic.fna.gz
+    genome_fasta_sha256: 764a2da6ee95e744e7923a9822b6f5ecba31ab97b54e80b9bf278b25feaa9fa2
+    maps:
+    - pfeifersancar2013-cglutamicum-independent
+  - collection_id: cdbprom-helicobacter-pylori
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-helicobacter-pylori.csv.gz
+      sha256: 427e2e842d702552f6b1a709ca17e8f0d00c14eb1e9f28dbe74fc13c5e20cad0
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-helicobacter-pylori-26695-1997/GCF_000008525.1_ASM852v1_genomic.fna.gz
+    genome_fasta_sha256: da612556546f9704dabaa8a394b6687bd75acbb2c631d2fb0bebbf489d537425
+    maps: []
+  - collection_id: cdbprom-klebisiella-pneumoniae
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-klebisiella-pneumoniae.csv.gz
+      sha256: 07163862f91c74ef6428c488620fbbd51a16ab4537c45d832a7a3882e2896c36
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-klebsiella-pneumoniae/GCF_000016305.1_ASM1630v1_genomic.fna.gz
+    genome_fasta_sha256: b7592666d5ee63aa83517c94885c25a57079496754a7504cb591086a7ac0e8ae
+    maps:
+    - kim2012-kpneumoniae
+  - collection_id: cdbprom-mycrobacterium-tuberculosis
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-mycrobacterium-tuberculosis.csv.gz
+      sha256: ac901fc2cbc4724b50bc2c3d09e620fd5a67a51d1d43c35dfac0371553bb2fb0
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-mycobacterium-tuberculosis-h37rv/GCF_000195955.2_ASM19595v2_genomic.fna.gz
+    genome_fasta_sha256: 35911742cea55cd556d54948f56e3efa757e40d44e18ebc8742cacc59b2a976e
+    maps:
+    - cortes2013-mtuberculosis
+  - collection_id: cdbprom-pseudonomas-aeruginosa
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-pseudonomas-aeruginosa.csv.gz
+      sha256: 0e52ef879ce0eef78f8c1b5f3fdd82b2010dbab7fedd51d91ac45609c3e82cb0
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-pseudomonas-aeruginosa-pa14-2006/GCF_000014625.1_ASM1462v1_genomic.fna.gz
+    genome_fasta_sha256: 1d17779cd3bf5cfb32240d2c9ee5a1842fbda13ea03e385b37adf197e79ab621
+    maps:
+    - wurtzel2012-paeruginosa
+  - collection_id: cdbprom-salmonella-typhimurium
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-salmonella-typhimurium.csv.gz
+      sha256: 852672f1405241c91e01ab2a3404546cca99bf99c8cea0d603fa3a4b538c5a84
+    mapping:
+      config: configs/reference_coordinate_mapping_v4.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v4
+      manifest_sha256: 9875c396eb3474a4316a866265cb53a0e1d62ac1f4d97c8d4e50cce8e5a6ccba
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-salmonella-typhimurium/GCF_000210855.2_ASM21085v2_genomic.fna.gz
+    genome_fasta_sha256: 87c281d60099c40f014bb1a1e369f9676182f51618c414650c0d3cb223ac86ea
+    maps: []
+  - collection_id: cdbprom-streptomyces-coelicolor
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-streptomyces-coelicolor.csv.gz
+      sha256: 452f36aa30ae990b30f5030e33aee6fac3512993c76ee25873a0437a5b4452e6
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-streptomyces-coelicolor/GCF_000203835.1_ASM20383v1_genomic.fna.gz
+    genome_fasta_sha256: a4fe6af87988f85040c3cda3695828b7bc6b306eada9f0177971c2a61540b97c
+    maps:
+    - jeong2016-scoelicolor
+  - collection_id: cdbprom-synechocistis
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-synechocistis.csv.gz
+      sha256: 87bf519542233f0e6da8addde37148f8b972a802cbc40baebc62576bec392625
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-synechocystis-kazusa/GCF_000009725.1_ASM972v1_genomic.fna.gz
+    genome_fasta_sha256: cfaccf8f61d32314e91d1c6258ecc266f3d458d6dae21c15d2c9b736a0502577
+    maps:
+    - kopf2014-synechocystis
+  - collection_id: cnnprom-bacillus-subtilis
+    crop: cnnprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cnnprom-bacillus-subtilis.csv.gz
+      sha256: 656d5e9ace9fee695595d7bda0f02694fd6449e61fb276c0d68068bde4f62d85
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.fna.gz
+    genome_fasta_sha256: 1a9e4f66533db783e9ecb6727355993a16a00ef36fa512dcac2de39eff1ae8c5
+    maps: []
+  - collection_id: cnnprom-ecoli-sigma70
+    crop: cnnprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cnnprom-ecoli-sigma70.csv.gz
+      sha256: f58a080c9caf9f5b978e74092c93ecb5a9b904d671d5bbcc287b8566eee1f447
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v11/ncbi-ecoli-k12-nc000913-2/NC_000913.2.fasta
+    genome_fasta_sha256: 2a8e2f78bc145fa82fa325acf7d34dc944612795cee74f793045dc64d782176c
+    maps:
+    - regulondb-ecoli-nc000913-2
+  prior_results:
+    - {collection_id: cdbprom-chlamydophila-pneumoniae, evidence: F-154, status: independently_verified_candidate}
+
+execution_gates:
+  map_check_enabled: true               # reads maps and assemblies only, no record
+  audit_enabled: true                   # owner authorization 2026-11-12 (T4)
+  acquisition_enabled: false
+  remote_execution_enabled: true        # bioserver03, non-RegulonDB datasets only
+  regulondb_local_run_enabled: true     # E. coli datasets, this machine only

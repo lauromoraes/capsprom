@@ -1,0 +1,220 @@
+acquisition:
+  name: tss-map-acquisition-v1
+  version: 1.0.0
+  protocol: specs/source_acquisition_protocol.md
+  audit: docs/tss_primary_map_inventory.md
+  root: data/acquired/tss_map_acquisition_v1
+  frozen_on: 2026-11-12
+  research_log: R-164
+  policy: >-
+    Primary TSS maps for the E9 v4 audit (configs/prokaryotic_eligibility_audit_v4.yaml).
+    Owner authorization 2026-11-12: open-access items only, i.e. articles that
+    Europe PMC lists as open access with a Creative Commons licence. Each file
+    is the Europe PMC supplementary-files bundle of the article
+    (https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/supplementaryFiles).
+    Europe PMC publishes no digests, so integrity is trust on first use; the
+    SHA-256 recorded at first acquisition is verified thereafter. Not acquired
+    here: free-to-read but unlicensed PMC articles (Thomason 2015, Mitschke
+    2011a and 2011b, Kroeger 2012) and paywalled articles (Bischler 2015,
+    Sharma 2010, D'Arrigo 2016, Alkhateeb 2016, Nicolas 2012, PMID 26133043).
+    E. coli uses the local RegulonDB acquisition (regulondb_tss_acquisition_v1).
+
+sources:
+  - source_id: d01-prados2016
+    kind: url_list
+    study: prados2016tssemote
+    pmid: "27806702"
+    licence: CC-BY
+    use: "ipro-mp-01,18,19"
+    landing_page: https://europepmc.org/article/PMC/PMC5094136
+    files:
+      - path: d01-prados2016/PMC5094136_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5094136/supplementaryFiles
+
+  - source_id: d02-kroger2018
+    kind: url_list
+    study: kroger2018abaumannii
+    pmid: "29986115"
+    licence: CC-BY-NC
+    use: "ipro-mp-01-independent"
+    landing_page: https://europepmc.org/article/PMC/PMC6182133
+    files:
+      - path: d02-kroger2018/PMC6182133_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6182133/supplementaryFiles
+
+  - source_id: d03-cuklina2016
+    kind: url_list
+    study: cuklina2016bjaponicum
+    pmid: "27107716"
+    licence: CC-BY
+    use: "ipro-mp-02"
+    landing_page: https://europepmc.org/article/PMC/PMC4842269
+    files:
+      - path: d03-cuklina2016/PMC4842269_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4842269/supplementaryFiles
+
+  - source_id: d04-sass2015
+    kind: url_list
+    study: sass2015bcenocepacia
+    pmid: "26462475"
+    licence: CC-BY
+    use: "ipro-mp-03"
+    landing_page: https://europepmc.org/article/PMC/PMC4603805
+    files:
+      - path: d04-sass2015/PMC4603805_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4603805/supplementaryFiles
+
+  - source_id: d05-dugar2013
+    kind: url_list
+    study: dugar2013cjejuni
+    pmid: "23696746"
+    licence: CC-BY
+    use: "ipro-mp-04..07"
+    landing_page: https://europepmc.org/article/PMC/PMC3656092
+    files:
+      - path: d05-dugar2013/PMC3656092_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3656092/supplementaryFiles
+
+  - source_id: d06-wittchen2018
+    kind: url_list
+    study: wittchen2018cdiphtheriae
+    pmid: "29370758"
+    licence: CC-BY
+    use: "ipro-mp-08"
+    landing_page: https://europepmc.org/article/PMC/PMC5784534
+    files:
+      - path: d06-wittchen2018/PMC5784534_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5784534/supplementaryFiles
+
+  - source_id: d07-pfeifersancar2013
+    kind: url_list
+    study: pfeifersancar2013cglutamicum
+    pmid: "24341750"
+    licence: CC-BY
+    use: "ipro-mp-09,cdbprom-corynebacterium-glutamicum"
+    landing_page: https://europepmc.org/article/PMC/PMC3890552
+    files:
+      - path: d07-pfeifersancar2013/PMC3890552_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3890552/supplementaryFiles
+
+  - source_id: d09-babski2016
+    kind: url_list
+    study: babski2016hvolcanii
+    pmid: "27519343"
+    licence: CC-BY
+    use: "ipro-mp-11"
+    landing_page: https://europepmc.org/article/PMC/PMC4983044
+    files:
+      - path: d09-babski2016/PMC4983044_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4983044/supplementaryFiles
+
+  - source_id: d12-brito2017
+    kind: url_list
+    study: brito2017priograndensis
+    pmid: "29100491"
+    licence: CC-BY
+    use: "ipro-mp-14"
+    landing_page: https://europepmc.org/article/PMC/PMC5670726
+    files:
+      - path: d12-brito2017/PMC5670726_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5670726/supplementaryFiles
+
+  - source_id: d14-cervantesrivera2020
+    kind: url_list
+    study: cervantesrivera2020sflexneri
+    pmid: "32252626"
+    licence: CC-BY
+    use: "ipro-mp-16"
+    landing_page: https://europepmc.org/article/PMC/PMC7132871
+    files:
+      - path: d14-cervantesrivera2020/PMC7132871_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7132871/supplementaryFiles
+
+  - source_id: d15-schluter2013
+    kind: url_list
+    study: schluter2013smeliloti
+    pmid: "23497287"
+    licence: CC-BY
+    use: "ipro-mp-17"
+    landing_page: https://europepmc.org/article/PMC/PMC3616915
+    files:
+      - path: d15-schluter2013/PMC3616915_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3616915/supplementaryFiles
+
+  - source_id: d16-vijayan2011
+    kind: url_list
+    study: vijayan2011selongatus
+    pmid: "21612627"
+    licence: CC-BY
+    use: "ipro-mp-20"
+    landing_page: https://europepmc.org/article/PMC/PMC3219970
+    files:
+      - path: d16-vijayan2011/PMC3219970_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3219970/supplementaryFiles
+
+  - source_id: d17-jager2014
+    kind: url_list
+    study: jager2014tkodakarensis
+    pmid: "25127548"
+    licence: CC-BY
+    use: "ipro-mp-21"
+    landing_page: https://europepmc.org/article/PMC/PMC4247193
+    files:
+      - path: d17-jager2014/PMC4247193_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4247193/supplementaryFiles
+
+  - source_id: d20-cortes2013
+    kind: url_list
+    study: cortes2013mtuberculosis
+    pmid: "24268774"
+    licence: CC-BY
+    use: "cdbprom-mycrobacterium-tuberculosis"
+    landing_page: https://europepmc.org/article/PMC/PMC3898074
+    files:
+      - path: d20-cortes2013/PMC3898074_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3898074/supplementaryFiles
+
+  - source_id: d21-wurtzel2012
+    kind: url_list
+    study: wurtzel2012paeruginosa
+    pmid: "23028334"
+    licence: CC-BY
+    use: "cdbprom-pseudonomas-aeruginosa"
+    landing_page: https://europepmc.org/article/PMC/PMC3460626
+    files:
+      - path: d21-wurtzel2012/PMC3460626_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3460626/supplementaryFiles
+
+  - source_id: d23-jeong2016
+    kind: url_list
+    study: jeong2016scoelicolor
+    pmid: "27251447"
+    licence: CC-BY
+    use: "cdbprom-streptomyces-coelicolor"
+    landing_page: https://europepmc.org/article/PMC/PMC4895711
+    files:
+      - path: d23-jeong2016/PMC4895711_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4895711/supplementaryFiles
+
+  - source_id: d24-kopf2014
+    kind: url_list
+    study: kopf2014synechocystis
+    pmid: "24935866"
+    licence: CC-BY-NC
+    use: "cdbprom-synechocistis"
+    landing_page: https://europepmc.org/article/PMC/PMC4195498
+    files:
+      - path: d24-kopf2014/PMC4195498_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4195498/supplementaryFiles
+
+  - source_id: d25-kim2012
+    kind: url_list
+    study: kim2012kpneumoniae
+    pmid: "22912590"
+    licence: CC-BY
+    use: "cdbprom-klebisiella-pneumoniae"
+    landing_page: https://europepmc.org/article/PMC/PMC3415461
+    files:
+      - path: d25-kim2012/PMC3415461_supplementaryFiles.zip
+        url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3415461/supplementaryFiles
+

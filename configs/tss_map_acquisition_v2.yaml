@@ -1,0 +1,33 @@
+acquisition:
+  name: tss-map-acquisition-v2
+  version: 1.0.0
+  protocol: specs/source_acquisition_protocol.md
+  audit: docs/tss_primary_map_inventory.md
+  root: data/acquired/tss_map_acquisition_v2
+  frozen_on: 2026-11-12
+  research_log: R-167
+  policy: >-
+    Map genome for the Kroeger 2018 TSS map (tss_map_acquisition_v1, d02),
+    whose Table S2 gives TSS on A. baumannii ATCC 17978-mff, GenBank
+    CP012004.1 (assembly GCA_001077675.1). The E9 v4 audit carries those TSS
+    to the pinned assembly GCF_000015425.1 by an exact unique +/-50 nt window
+    match (owner decision 2026-11-12, other-accession rule). The assembly was
+    found by NCBI esearch on CP012004.1 on 2026-11-12; MD5 digests are from
+    the NCBI directory's md5checksums.txt read the same day. Owner
+    authorization 2026-11-12 ("Add Kroeger first").
+
+sources:
+  - source_id: abaumannii-17978-mff
+    kind: url_list
+    study: ncbi_genbank_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/001/077/675/GCA_001077675.1_ASM107767v1/
+    release: GCA_001077675.1
+    organism: Acinetobacter baumannii ATCC 17978-mff (CP012004.1)
+    use: "kroger2018 map genome for ipro-mp-01"
+    files:
+      - path: GCA_001077675.1_ASM107767v1_genomic.fna.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/001/077/675/GCA_001077675.1_ASM107767v1/GCA_001077675.1_ASM107767v1_genomic.fna.gz
+        expected: {md5: 8cc68cda89bd9ef66e93e56dc981a7da}
+      - path: GCA_001077675.1_ASM107767v1_assembly_report.txt
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/001/077/675/GCA_001077675.1_ASM107767v1/GCA_001077675.1_ASM107767v1_assembly_report.txt
+        expected: {md5: 1b60a4af692a0db3064713414acaf685}

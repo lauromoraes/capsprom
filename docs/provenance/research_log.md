@@ -3916,3 +3916,148 @@ positives come from the reference, negatives from 1990s GenBank clones.
   datasets.
 - **Next, each authorized separately.** Extend the R-100 record-level exclusion to the
   iPro-MP datasets, then open the protocol v6 gates and write a training contract.
+
+## R-164 · 2026-11-12 · E9 v4 TSS verification: source inventory (stage T1)
+
+- **Request (project owner).** Verify the TSS index of the positives of the 36 eligible
+  prokaryotic datasets against published primary TSS maps. The verification does not
+  block R-163: the primary analysis keeps the declared anchor, and verification feeds a
+  predeclared "verified positives only" sensitivity.
+- **Clarification.** `specs/sequence_window_policy.md` accepts a declared or verified
+  index. The iPro-MP and CNNProm native windows therefore meet the rule. The real gap is
+  the undocumented index 500 of the 10 unverified CDBProm datasets (F-018, F-154).
+- **Inventory.** `docs/tss_primary_map_inventory.md`, from a literature search only.
+  Nothing was downloaded and no record was read. Candidate maps exist for all 11 CDBProm
+  organisms and for most iPro-MP organisms. None was found yet for *P. putida* KT2440,
+  *C. diphtheriae*, or *X. campestris* B100. Strains and assembly versions are still to be
+  confirmed for many rows.
+- **Circularity.** iPro-MP positives come from PPD, which compiles these maps. A check
+  against the same study is labelled `extraction_verified`, and only a check against
+  another study is `independently_verified`.
+- **Constraints.** *E. coli* through RegulonDB runs locally only. Each download needs
+  owner authorization.
+- **Next.** Confirm the `to_confirm` rows, then the design (T2) and the proposed downloads
+  (T3), each authorized separately.
+
+## R-165 · 2026-11-12 · E9 v4: confirmation (T1b), design (T2), and acquisition (T3)
+
+- **T1b, confirmation (no download).** `docs/tss_primary_map_inventory.md` updated. CDBProm
+  references 24–28 are genome papers, so no CDBProm TSS source is named (F-186). PMID
+  27748404 is an *E. coli* O104:H4 plasmid study, not a K-12 map (F-187). The PPD source
+  study of 22 iPro-MP collections was read from the archived PPD reference list (F-188);
+  the three organisms without a map in T1 have one (the PPD source studies).
+- **T2, design (owner approval 2026-11-12).** `configs/prokaryotic_eligibility_audit_v4.yaml`
+  (SHA-256 `6c08d9437855ec4d2fd96a8c2fada8f8a1d0f8dd5eb2a5d34d3cc63bf2c1a3b8`, all gates false). Decisions: tolerance ±1 nt with the signed offset
+  reported; same-accession versions by coordinate offset confirmed by sequence, other
+  accessions by exact unique carry of a ±50 nt window, otherwise `ambiguous_locus`, the
+  pinned *H. pylori* assembly kept (R-120); five record statuses with precedence
+  independently_verified > extraction_verified > no_tss_in_tolerance > ambiguous_locus >
+  no_map; R-163 sensitivity filters positives only (verified by either route; secondary
+  analysis independently_verified only where available), and a dataset with less than 50%
+  verified positives is reported and left out of the sensitivity with a declared reason.
+- **T3, acquisition (owner authorization 2026-11-12: open-access items only).** Config
+  `configs/tss_map_acquisition_v1.yaml` (SHA-256
+  `e9ebf65ae84b94fc40001e884f7de1218d6b0281b6882123925809e1cd05cbe2`), 18 Europe PMC
+  supplementary bundles (16 CC BY, 2 CC BY-NC), 18/18 downloaded and hashed; manifest copy
+  `manifests/provenance/tss_map_acquisition_v1/acquisition_manifest.json` (SHA-256
+  `f9b0d07de08425c922d17b86528636f0f21826484b3fc62e3c8b92228f6a9dbc`). Not acquired: four free-to-read but unlicensed PMC articles (Thomason 2015,
+  Mitschke 2011a and 2011b, Kröger 2012) and five paywalled ones (Bischler 2015, Sharma
+  2010, D'Arrigo 2016, Alkhateeb 2016, Nicolas 2012, PMID 26133043). *E. coli* uses the
+  existing local RegulonDB acquisition (`regulondb_tss_acquisition_v1`).
+- **Code.** Uncommitted; base commit d57954e. No code changed.
+- **Next.** T4 needs code (tolerance, statuses, carry of map TSSs) and a per-bundle table
+  choice; both are brought to the owner before execution.
+
+## R-166 · 2026-11-12 · E9 v4: audit code and map check (T4 preparation)
+
+- **Owner decision.** Proceed without the nine maps that were not acquired (R-165).
+- **Code (uncommitted).** `src/capsprom/data/tss_maps.py` (standard-library xlsx reader,
+  table and GFF parsers, declared-base check, ±50 nt carry, record classification) and
+  `scripts/audit_tss_verification.py` (`--maps-only`, per-dataset atomic state, resumable),
+  tests `tests/test_tss_maps.py`; `make check` passes (455 passed, 1 skipped).
+- **Config.** `configs/prokaryotic_eligibility_audit_v4.yaml` (SHA-256 `98bd1dc2…`) now lists
+  36 datasets and 25 map specifications; 26 datasets have a map, 10 are `no_map`. Gate
+  `map_check_enabled` true (reads maps and assemblies only); `audit_enabled` false.
+- **Map check (no record read).** `outputs/reports/prokaryotic_eligibility_audit_v4/map_check.json`
+  (SHA-256 `0f747d32…`): every parsed TSS falls on a contig of the pinned assembly. Where the
+  table declares the TSS base, it agrees with the assembly: Prados 2016 7,696/7,696, Kim 2012
+  3,143/3,143, Pfeifer-Sancar 2013 2,590/2,591, Schlüter 2013 16,992/17,001 (which also fixes
+  the minus-strand column). RegulonDB was read locally only.
+- **Open.** Kröger 2018 (independent map for iPro-MP 01) is on strain 17978-mff and needs the
+  CP012004.1 genome to be carried; not included. The GFF TSS of Čuklina 2016 are 2-nt features;
+  the 5' end is used, within the ±1 nt tolerance.
+
+## R-167 · 2026-11-12 · E9 v4: Kröger 2018 added as independent map for iPro-MP 01
+
+- **Owner decision.** Add Kröger 2018 before T4 execution.
+- **Acquisition.** `configs/tss_map_acquisition_v2.yaml` (SHA-256 `230308e3…`): GenBank assembly
+  GCA_001077675.1 (A. baumannii ATCC 17978-mff, CP012004.1 and plasmid CP012005.1), found by
+  NCBI esearch on CP012004.1; NCBI MD5 verified. Genomic FASTA SHA-256 `e721fb48…`; manifest
+  copy in `manifests/provenance/tss_map_acquisition_v2/`.
+- **Map.** Table S2 of the existing d02 bundle (3,734 rows, TSS coordinate and strand on
+  CP012004.1), role `independent`, carried to GCF_000015425.1 by exact unique ±50 nt match:
+  3,660 carried, 58 not found, 13 not unique (3,659 distinct TSS after carry).
+- **Convention check (maps only).** Of 1,540 Prados 2016 TSS, 631 have a carried Kröger TSS at
+  offset 0, 122 at −1 and 119 at +1, with no shift bias; the 1-based reading is consistent.
+- **Config.** `configs/prokaryotic_eligibility_audit_v4.yaml` now SHA-256 `5fcee600…` (26 map
+  specifications); `map_check.json` regenerated, SHA-256 `78ffe56e…`. `audit_enabled` still
+  false. `make check` passes (455 passed, 1 skipped). Nothing committed.
+
+## R-168 · 2026-11-12 · E9 v4: first T4 pass and two coordinate-convention issues
+
+- **Owner decision.** T4 authorized; gates `audit_enabled`, `remote_execution_enabled` and
+  `regulondb_local_run_enabled` set true. 34 datasets ran on bioserver03
+  (`~/workspace/capsprom_e9_v4`, tar with SHA256SUMS, no RegulonDB file shipped; `xlrd==2.0.2`
+  from the project lock installed in the remote env); the two E. coli datasets ran locally.
+- **Issue 1, CNNProm E. coli.** Its records map to NC_000913.2 (mapping v3), RegulonDB to
+  NC_000913.3, so the first pass found no map contig (837 `no_tss_in_tolerance`). Fixed under
+  D-T2-2 (same accession, other version, confirmed by sequence): the RegulonDB union is carried
+  to NC_000913.2 by exact unique ±50 nt match (34,397 carried, 388 not unique, 13 not found,
+  2 edge). Code: `same_as` aliases may carry; the RegulonDB map honours `carry`.
+- **Issue 2, Čuklina 2016 GFF (iPro-MP 02).** TSS are 2-nt features. With the 5' end, every
+  minus-strand record sits exactly 2 nt from the map TSS (7,557 of 7,559 uniquely mapped minus
+  records at −2; plus strand 7,086 at 0). This is a strand-specific feature convention, not
+  biology. Correcting it from record coordinates would be circular; held for the owner.
+- **Status.** The config changed, so the first-pass results are superseded and every dataset
+  reruns under the final config SHA. Nothing committed.
+
+## R-169 · 2026-11-12 · E9 v4: T4 executed under the final config
+
+- **Owner decision.** Fix the Čuklina 2016 minus-strand shift from the authors' own convention.
+- **Evidence (no record used).** Additional file 3, Table S3 gives one coordinate per TSS. Against
+  the GFF 2-nt features, all 15,923 TSS agree as: plus strand = GFF start, minus strand = GFF
+  start − 1. The map now reads Table S3 (`kind: table`) instead of the GFF.
+- **Config.** `configs/prokaryotic_eligibility_audit_v4.yaml` final SHA-256 `21200884…`;
+  `map_check.json` SHA-256 `fca27532…`. All 36 dataset results under this SHA in
+  `outputs/reports/prokaryotic_eligibility_audit_v4/datasets/` (34 on bioserver03, digests
+  verified on return; the two E. coli datasets locally only).
+- **Result (positives verified, independent + extraction, within ±1 nt).**
+  - CDBProm with a map (7): 99.9–100% `independently_verified`, all at offset 0.
+  - iPro-MP 01: 651 independent (Kröger) + 459 extraction of 1,111 (99.9%).
+  - iPro-MP 02–07, 10, 11, 14, 16–21: 91.8–100% `extraction_verified`.
+  - iPro-MP 08 (Wittchen 2018): 25.8%; iPro-MP 09 (Pfeifer-Sancar 2013, σA-motif TSS only):
+    72.9%.
+  - CNNProm E. coli: 834 of 839 (99.4%), after the NC_000913.2 carry (R-168).
+  - `no_map` (10): iPro-MP 12, 13, 15, 22, 23; CNNProm B. subtilis; CDBProm H. pylori,
+    Anabaena, S. Typhimurium, B. amyloliquefaciens.
+- **Offsets.** Offset 0 dominates, except iPro-MP 16 (S. flexneri): all 9,386 at +1, a uniform
+  1-nt convention difference between the Cervantes-Rivera 2020 table and the PPD windows, inside
+  the approved tolerance. iPro-MP 10 has 1,617 at +1 against the RegulonDB union.
+- **Under D-T2-4.** iPro-MP 08 (<50%) is reported and left out of the sensitivity; the ten
+  `no_map` datasets have no verification. Model results were not read.
+- **Next.** T5 (findings, `docs/dataset_eligibility.md` E9 row and §5, roadmap). Nothing committed.
+
+## R-170 · 2026-11-12 · E9 v4: records and documents (T5)
+
+- **Owner decision.** Start T5.
+- **Findings.** F-189 (E9 v4 result), F-190 (Čuklina GFF convention), F-191 (CNNProm E. coli
+  against RegulonDB on NC_000913.2), F-192 (uniform 1-nt offsets).
+- **R-163 sensitivity (D-T2-4, fixed before results).** Primary: positives with
+  `independently_verified` or `extraction_verified`, in the 25 datasets with a map and at least
+  50% verified. Secondary: `independently_verified` only, in the 8 datasets where it reaches 50%
+  (CDBProm 7 with a map, iPro-MP 01). Left out with reason: iPro-MP 08 (25.8%) and the ten
+  `no_map` datasets. Per-record statuses are the `*.records.csv` files of the audit output.
+- **Documents.** `docs/dataset_eligibility.md` E9 row and §5, the E9 v4 bullet of
+  `docs/roadmap.md`, and an outcome section in `docs/tss_primary_map_inventory.md`. No label or
+  eligibility change; eligibility manifest v5 is not edited and needs no successor.
+- **Nothing committed.**

@@ -1,0 +1,82 @@
+{
+  "acquisition": "tss-map-acquisition-v2",
+  "config_sha256": "230308e307a1074c5cbfb2e34b2c7c01abf891dbf57e7d6869256410e91b4482",
+  "files": {
+    "abaumannii-17978-mff/GCA_001077675.1_ASM107767v1_assembly_report.txt": {
+      "acquired_at": "2026-11-12T23:04:25+00:00",
+      "expected": {
+        "md5": "1b60a4af692a0db3064713414acaf685"
+      },
+      "git_blob_sha1": "26099e262844bf603e6416b48a3d51d30c12f992",
+      "md5": "1b60a4af692a0db3064713414acaf685",
+      "path": "GCA_001077675.1_ASM107767v1_assembly_report.txt",
+      "response_headers": {
+        "content-length": "1397",
+        "content-type": "text/plain; charset=utf-8",
+        "last-modified": "Tue, 30 Aug 2022 01:26:19 GMT"
+      },
+      "sha256": "24877bcfec6e72b9ac91683c8c0bf732faae5ebe9142a3d7b1a1775e9c26d6bb",
+      "size_bytes": 1397,
+      "source_id": "abaumannii-17978-mff",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/001/077/675/GCA_001077675.1_ASM107767v1/GCA_001077675.1_ASM107767v1_assembly_report.txt",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "abaumannii-17978-mff/GCA_001077675.1_ASM107767v1_genomic.fna.gz": {
+      "acquired_at": "2026-11-12T23:04:24+00:00",
+      "expected": {
+        "md5": "8cc68cda89bd9ef66e93e56dc981a7da"
+      },
+      "git_blob_sha1": "3099c1fcab315b66fb3b3e3b592a616462f7082a",
+      "md5": "8cc68cda89bd9ef66e93e56dc981a7da",
+      "path": "GCA_001077675.1_ASM107767v1_genomic.fna.gz",
+      "response_headers": {
+        "content-length": "1188401",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sun, 22 May 2016 15:49:04 GMT"
+      },
+      "sha256": "e721fb4849168331ce5a79200d99c411f1a7a4b6cd4907201beb968ef57feb25",
+      "size_bytes": 1188401,
+      "source_id": "abaumannii-17978-mff",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/001/077/675/GCA_001077675.1_ASM107767v1/GCA_001077675.1_ASM107767v1_genomic.fna.gz",
+      "verified_against": [
+        "md5"
+      ]
+    }
+  },
+  "resolved_listings": {},
+  "runs": [
+    {
+      "command": [
+        "python",
+        "scripts/acquire_sources.py",
+        "--config",
+        "configs/tss_map_acquisition_v2.yaml",
+        "--execute"
+      ],
+      "finished_at": "2026-11-12T23:04:25+00:00",
+      "only_sources": null,
+      "started_at": "2026-11-12T23:04:21+00:00",
+      "status": "completed",
+      "summary": {
+        "declared_files": 2,
+        "downloaded": 2,
+        "planned": 2,
+        "recorded_files": 2,
+        "skipped_verified": 0
+      },
+      "tool": {
+        "code": {
+          "commit": "d57954e51f5785eb73e4a6a7faab4f23a8cb4bb7",
+          "worktree_clean": false
+        },
+        "module_sha256": "a8e71e40ff7889c369afaa583f7e94605216a0494e3f9cdd084a07525d4b27a4",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "python": "3.13.11",
+        "user_agent": "capsprom-source-acquisition/1"
+      }
+    }
+  ],
+  "schema_version": 1
+}

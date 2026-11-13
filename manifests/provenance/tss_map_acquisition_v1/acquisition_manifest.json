@@ -1,0 +1,310 @@
+{
+  "acquisition": "tss-map-acquisition-v1",
+  "config_sha256": "e9ebf65ae84b94fc40001e884f7de1218d6b0281b6882123925809e1cd05cbe2",
+  "files": {
+    "d01-prados2016/d01-prados2016/PMC5094136_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:51:02+00:00",
+      "expected": {},
+      "git_blob_sha1": "1a62eda3a6b0bdeb63325990517591b27d69049a",
+      "md5": "9dead6d5a130b3f36582005476d8ef5a",
+      "path": "d01-prados2016/PMC5094136_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "04e6b3726d619cadc105a4c8be2a0e230a0d9397b02da4160e037938d0d8c95e",
+      "size_bytes": 17986206,
+      "source_id": "d01-prados2016",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5094136/supplementaryFiles",
+      "verified_against": []
+    },
+    "d02-kroger2018/d02-kroger2018/PMC6182133_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:51:09+00:00",
+      "expected": {},
+      "git_blob_sha1": "805210e48057a8b2a5e3c82709e5d0dc483e457e",
+      "md5": "475d67e977b130d8c17316688799db44",
+      "path": "d02-kroger2018/PMC6182133_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "417ad4569a4de4413938edcf7ca09bd87aca3d11b12b930927611a20e1637007",
+      "size_bytes": 2848264,
+      "source_id": "d02-kroger2018",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6182133/supplementaryFiles",
+      "verified_against": []
+    },
+    "d03-cuklina2016/d03-cuklina2016/PMC4842269_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:51:21+00:00",
+      "expected": {},
+      "git_blob_sha1": "73bd5da4614565da0afc9431eb5efa89325077e9",
+      "md5": "56a16a865fd9ce74206b7bb9b84a67ac",
+      "path": "d03-cuklina2016/PMC4842269_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "4b2124886cc8d6a754c989f03ae602789f55fef221237209cd458bdb80b6d62b",
+      "size_bytes": 17669758,
+      "source_id": "d03-cuklina2016",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4842269/supplementaryFiles",
+      "verified_against": []
+    },
+    "d04-sass2015/d04-sass2015/PMC4603805_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:51:36+00:00",
+      "expected": {},
+      "git_blob_sha1": "df8ef9f1e670148a4fd1fa71bcd4dfac507bde74",
+      "md5": "b6d80bbfa866f9477c01335a604d2a2d",
+      "path": "d04-sass2015/PMC4603805_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "cf9dc971bf0bbb90c44d2164960e55dd6eb209cf0832ca30462bea6a8462ef91",
+      "size_bytes": 4477834,
+      "source_id": "d04-sass2015",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4603805/supplementaryFiles",
+      "verified_against": []
+    },
+    "d05-dugar2013/d05-dugar2013/PMC3656092_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:51:44+00:00",
+      "expected": {},
+      "git_blob_sha1": "391693d38f0e8f142d9b7ed8e1b4163169576320",
+      "md5": "77c60a3f60f55817d1591588d4f82362",
+      "path": "d05-dugar2013/PMC3656092_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "766b75b35a997dc9ce9b82c54bf6ba95d80135aeb6ddf73a16701238de51fece",
+      "size_bytes": 9534673,
+      "source_id": "d05-dugar2013",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3656092/supplementaryFiles",
+      "verified_against": []
+    },
+    "d06-wittchen2018/d06-wittchen2018/PMC5784534_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:51:49+00:00",
+      "expected": {},
+      "git_blob_sha1": "6627e83ff63267458d0bd10b196de5bffc117ca3",
+      "md5": "822c80bbaf094a79440a8a672f7bfbd5",
+      "path": "d06-wittchen2018/PMC5784534_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "319899f54abec1ce6b3b3085af3fe3bb24a58acbed3acf245c129972ced5a0ec",
+      "size_bytes": 2320458,
+      "source_id": "d06-wittchen2018",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5784534/supplementaryFiles",
+      "verified_against": []
+    },
+    "d07-pfeifersancar2013/d07-pfeifersancar2013/PMC3890552_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:52:02+00:00",
+      "expected": {},
+      "git_blob_sha1": "7005c5caa4bd059761936909f904de06c4b367dd",
+      "md5": "c1faf09ed778d234c4257ccbdcd6d7da",
+      "path": "d07-pfeifersancar2013/PMC3890552_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "1f583ccb2328cf84ee84d576102d0382b79517784ba466bc5a8406c8a0838fc5",
+      "size_bytes": 1354440,
+      "source_id": "d07-pfeifersancar2013",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3890552/supplementaryFiles",
+      "verified_against": []
+    },
+    "d09-babski2016/d09-babski2016/PMC4983044_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:52:07+00:00",
+      "expected": {},
+      "git_blob_sha1": "ab40754a8e8fc6dae7550e31667e591c837f3a04",
+      "md5": "96e8fba325109b02166a9c1672ead124",
+      "path": "d09-babski2016/PMC4983044_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "3f9a345fcf85c152ebe933ed52e6fe0650b9c2b8fa549c25d57fc9ff3780a972",
+      "size_bytes": 1423518,
+      "source_id": "d09-babski2016",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4983044/supplementaryFiles",
+      "verified_against": []
+    },
+    "d12-brito2017/d12-brito2017/PMC5670726_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:52:17+00:00",
+      "expected": {},
+      "git_blob_sha1": "0623c906c0d217ce1c9be445b5411cbeb54f9608",
+      "md5": "9816d0daca29fbbc4c5ff6f7cecb8632",
+      "path": "d12-brito2017/PMC5670726_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "576f9c02755a2708ac301e4f376ee4e78a581a04f3e39c910330b3cf5047a2eb",
+      "size_bytes": 645927,
+      "source_id": "d12-brito2017",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5670726/supplementaryFiles",
+      "verified_against": []
+    },
+    "d14-cervantesrivera2020/d14-cervantesrivera2020/PMC7132871_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:52:32+00:00",
+      "expected": {},
+      "git_blob_sha1": "7b77e130c57a55891d210677858690f9ca790116",
+      "md5": "e7e723420c0b081348b8aef50368a08a",
+      "path": "d14-cervantesrivera2020/PMC7132871_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "2637d7862dac5c02695c8324578fbacc0a78198f1d77896306874f9fa3dac301",
+      "size_bytes": 7854682,
+      "source_id": "d14-cervantesrivera2020",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7132871/supplementaryFiles",
+      "verified_against": []
+    },
+    "d15-schluter2013/d15-schluter2013/PMC3616915_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:52:48+00:00",
+      "expected": {},
+      "git_blob_sha1": "c17fa365d705d653dd04f93247763a033cb08506",
+      "md5": "68e470d9af76200aa92baacf3b4a80cb",
+      "path": "d15-schluter2013/PMC3616915_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "f0b87e090362143ccf809f470d4ee487bd7ecef4ff4d5fa858966a986fb304f0",
+      "size_bytes": 6098542,
+      "source_id": "d15-schluter2013",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3616915/supplementaryFiles",
+      "verified_against": []
+    },
+    "d16-vijayan2011/d16-vijayan2011/PMC3219970_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:52:55+00:00",
+      "expected": {},
+      "git_blob_sha1": "970841ab250b3162c45ff00a3e24eb7522d57b3f",
+      "md5": "a6f6fb49307cc40031ebcc1cb1987979",
+      "path": "d16-vijayan2011/PMC3219970_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "1efd7c2665a7532dd9679eba83d1b743d27e00d830c558e8a9b681bbfa99bc37",
+      "size_bytes": 6812669,
+      "source_id": "d16-vijayan2011",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3219970/supplementaryFiles",
+      "verified_against": []
+    },
+    "d17-jager2014/d17-jager2014/PMC4247193_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:53:03+00:00",
+      "expected": {},
+      "git_blob_sha1": "c247f4a5aa714c82d69325b4ea7fb9fca564919f",
+      "md5": "60192cd62747f84166fb87014fe3641a",
+      "path": "d17-jager2014/PMC4247193_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "a99ff8cc286ae16947e8daf6293f771e55b30cd26a23866decac252f19dae036",
+      "size_bytes": 3221502,
+      "source_id": "d17-jager2014",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4247193/supplementaryFiles",
+      "verified_against": []
+    },
+    "d20-cortes2013/d20-cortes2013/PMC3898074_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:53:25+00:00",
+      "expected": {},
+      "git_blob_sha1": "a2894efc8bd17ba8539ec16bc913df0ffc00177c",
+      "md5": "dc4bf396472ff11a8491e3ab70a777ca",
+      "path": "d20-cortes2013/PMC3898074_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "c1b213afdc1bf4ac86762036469c85fb0a77747fa49abe7ef304cb675d17b1fe",
+      "size_bytes": 7408869,
+      "source_id": "d20-cortes2013",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3898074/supplementaryFiles",
+      "verified_against": []
+    },
+    "d21-wurtzel2012/d21-wurtzel2012/PMC3460626_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:53:32+00:00",
+      "expected": {},
+      "git_blob_sha1": "04de2ff92c19035b8003019548712292e97ba32d",
+      "md5": "2f2b118f7b535995f3211c8d5b6641b3",
+      "path": "d21-wurtzel2012/PMC3460626_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "6d5fe9458ce1754ab3960552eb11af08794b96203f967849e4b1e84d03abbdf0",
+      "size_bytes": 5687049,
+      "source_id": "d21-wurtzel2012",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3460626/supplementaryFiles",
+      "verified_against": []
+    },
+    "d23-jeong2016/d23-jeong2016/PMC4895711_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:53:40+00:00",
+      "expected": {},
+      "git_blob_sha1": "134e58572b1d3f6f6ebd6d51f5fd6ae589d8bb4b",
+      "md5": "8c64fc0efdc3ba1aacd5f7c965dd42ee",
+      "path": "d23-jeong2016/PMC4895711_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "5c9e0dd92829628eb464c8a7a3b07ca0b58d72c802be63886423d49d3295350e",
+      "size_bytes": 5308639,
+      "source_id": "d23-jeong2016",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4895711/supplementaryFiles",
+      "verified_against": []
+    },
+    "d24-kopf2014/d24-kopf2014/PMC4195498_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:53:57+00:00",
+      "expected": {},
+      "git_blob_sha1": "500755e9ed06e1c9df5659a3db7fd31a8b1a3505",
+      "md5": "db5046ccae23a3dfc8f0d79f02e42859",
+      "path": "d24-kopf2014/PMC4195498_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "72051d7668fd61b4a45d8b937cc026ff3ad777002cb03bc98c0b77a1f6ee1785",
+      "size_bytes": 2373621,
+      "source_id": "d24-kopf2014",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4195498/supplementaryFiles",
+      "verified_against": []
+    },
+    "d25-kim2012/d25-kim2012/PMC3415461_supplementaryFiles.zip": {
+      "acquired_at": "2026-11-12T20:54:04+00:00",
+      "expected": {},
+      "git_blob_sha1": "a5d8588659d53ded79a63b99d42a591f108e3431",
+      "md5": "c8e7150828e8707e3e38cc7865920a4e",
+      "path": "d25-kim2012/PMC3415461_supplementaryFiles.zip",
+      "response_headers": {
+        "content-type": "application/zip"
+      },
+      "sha256": "5012bdfcff9d962dc192d0cc7e77f04664f470f0b5fae11ef5ec71818f153bc4",
+      "size_bytes": 5503182,
+      "source_id": "d25-kim2012",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3415461/supplementaryFiles",
+      "verified_against": []
+    }
+  },
+  "resolved_listings": {},
+  "runs": [
+    {
+      "command": [
+        "python",
+        "scripts/acquire_sources.py",
+        "--config",
+        "configs/tss_map_acquisition_v1.yaml",
+        "--execute"
+      ],
+      "finished_at": "2026-11-12T20:54:04+00:00",
+      "only_sources": null,
+      "started_at": "2026-11-12T20:50:37+00:00",
+      "status": "completed",
+      "summary": {
+        "declared_files": 18,
+        "downloaded": 18,
+        "planned": 18,
+        "recorded_files": 18,
+        "skipped_verified": 0
+      },
+      "tool": {
+        "code": {
+          "commit": "d57954e51f5785eb73e4a6a7faab4f23a8cb4bb7",
+          "worktree_clean": false
+        },
+        "module_sha256": "a8e71e40ff7889c369afaa583f7e94605216a0494e3f9cdd084a07525d4b27a4",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "python": "3.13.11",
+        "user_agent": "capsprom-source-acquisition/1"
+      }
+    }
+  ],
+  "schema_version": 1
+}
