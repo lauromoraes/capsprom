@@ -2793,6 +2793,37 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - (B5) Run stage C as listed in the task brief, with each item authorized
     separately.
 
+## R-119 · 2026-11-09 · Bhandari reconstructed condition: diagnosis (stage A)
+
+- **Owner request.** Take the Bhandari collections to an eligibility decision as a
+  reconstructed (`recon`) condition with genomic controls, for a secondary family
+  outside the confirmatory family, in stages A to F with an owner decision after each.
+- **Scope of this step.** Diagnosis only. Read: `docs/dataset_eligibility.md`, the
+  condition, negative-control, CDS, GraphPro reconstruction, homology grouping, and
+  window specs, `docs/bhandari_nominal_plant_assessment.md`, logs R-018 to R-026, R-036,
+  R-060, R-064, R-066, R-101 to R-118, and the Bhandari, eligibility, evaluation, and
+  mapping configs. No mapping, build, audit, or training ran; no partition exists for
+  these datasets; no model output was read; no contract was created or changed.
+- **Counts.** A read-only script outside the repository (`bhandari_inventory.py`,
+  SHA-256 `13670507…`) counted records, lengths, strict DNA, unique sequences, unique
+  251-nt crops, header assemblies, contig classes, strands, accession prefixes, and mean
+  GC over the seven Bhandari canonical tables (`can-v1` manifest `9fe13870…`,
+  `bh-can-v1` manifest `34b75ea4…`), on commit `4a5a23d`; it wrote nothing. One `awk`
+  count over the sacCer3 `ncbiRefSeq` table gave F-164. Inputs and hashes are in
+  `docs/bhandari_reconstruction_diagnosis.md` §6.
+- **Results.** F-164 (Yeast windows are ATG-anchored), F-165 (5,596 Human records on
+  hg38 `_alt` contigs), F-166 (Human positives are development-exposed). Per-criterion
+  gaps (E1 to E12, R1 to R7) are in the diagnosis document §3. Main points:
+  - Human, Mouse, and *A. thaliana* have organism evidence and a verified TSS anchor
+    for 95.6%, 44.0%, and 99.7% of records; unique placement is not measured.
+  - No Bhandari collection has negatives; every `recon` dataset needs project-built
+    controls. `bhandari-human-random-genomic` (593, no coordinates, GC 40.8%) cannot
+    serve.
+  - CDS controls are outside version 1 of the CDS protocol for eukaryotes.
+  - Generic contract numbers are taken by the CNNProm eukaryotic and iPro-MP streams.
+- **Proposed decisions.** BA-1 to BA-15 in the diagnosis document §4, pending the
+  owner.
+
 ## R-120 · 2026-11-09 · iPro-MP: owner decisions and assembly acquisition v15 (design)
 
 - **Decisions (project owner, 2026-11-09).** B1 to B5 of R-118 are approved as proposed:
@@ -2910,6 +2941,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** Stage C2: a coordinate mapping successor (v6) for the 23 iPro-MP collections,
   as a contract with a closed gate, for authorization.
 
+## R-125 · 2026-11-09 · Non-coding control capacity of Bhandari Yeast
+
+- **Owner request.** Measure the non-coding control capacity of yeast before deciding on
+  re-anchoring it on an independent TSS map (BA-2 of R-119).
+- **Procedure.** Read-only scratch script outside the repository (`yeast_capacity.py`,
+  SHA-256 `ed8a1d87…`), WSL with the project environment, using
+  `capsprom.data.twobit` and `genome_scan.contig_codes`; it wrote nothing. Four scenarios:
+  TSS proxy at the ATG or extended 200 nt upstream, and coding sequence forbidden or
+  allowed. No download, no partition, no model output.
+- **Result.** F-167. Non-coding capacity is below one disjoint window per positive and
+  pairs 66% to 85% of positives; allowing coding sequence gives about 5 windows per
+  positive. A yeast "genomic" panel would therefore be mostly coding background, unlike
+  the mammalian panels.
+- **Not measured.** Unannotated transcription (CUTs, SUTs) and missing ncRNA genes, which
+  would lower the non-coding count further; flexible window placement, which could raise
+  the GC-matched share somewhat.
+
 ## R-126 · 2026-11-09 · iPro-MP coordinate mapping v6 (design)
 
 - **Scope.** Stage C2 of R-118 and R-120. Design only: no record was mapped. A
@@ -2948,6 +2996,33 @@ positives come from the reference, negatives from 1990s GenBank clones.
     positive windows) will need their annotation, through a separate acquisition.
 - **Next.** Open the gate and run, after authorization. Before the run, `status` becomes
   `execution_enabled` and `mapping_enabled` becomes true.
+
+## R-127 · 2026-11-09 · Eukaryotic control capacity: coding-exon and genomic panels
+
+- **Owner request.** More evidence before deciding how eukaryotes enter the final study,
+  starting from the CDS v1 exclusion of eukaryotes (`specs/cds_negative_control_protocol.md`).
+- **Procedure.** Two read-only scripts outside the repository, run in WSL with the project
+  environment (`capsprom.data.twobit`, `genome_scan.contig_codes`), on commit `4a5a23d`
+  plus uncommitted documentation. Annotations already acquired: hg38 `ncbiRefSeqCurated`
+  and mm10 and sacCer3 `ncbiRefSeq` (`ref-acq-v1`), TAIR10.1 RefSeq GTF (`ref-acq-v6`);
+  genomes `hg38`, `mm10`, `sacCer3` (`acq-v1`) and GCF_000001735.4 (`ref-acq-v6`).
+  Positives are the unique strict-DNA 251-nt crops (idx 500..750) of the 1,000-nt records
+  of `bhandari-human`, `bhandari-nominal-plant`, `bhandari-history-arabidopsis`, and
+  `bhandari-yeast`, before the BA-4 and BA-5 admission rules, so demand is overstated.
+  - `cds_capacity.py` (`13ed830b…`): coding segments, 60-nt margins, antisense exons and
+    r = 250 removed, disjoint tiling, one-to-one G/C matching at ±4, ±12, ±25. 4 min 55 s,
+    peak 1.0 GB.
+  - `genomic_capacity.py` (`e48f0857…`): disjoint tiles outside r = 250 of every
+    annotated 5' end, G/C and CpG counts, one-to-one matching. 2 min 42 s, peak 5.3 GB.
+  - Count-only summaries in `manifests/provenance/bhandari_control_capacity_v1/`. No
+    download, partition, mapping, build, or model output.
+- **Results.** F-168 (coding panel infeasible 1:1 for mouse, short for human, GC-biased
+  for *A. thaliana*), F-169 (genomic panel feasible in all four, with a residual CpG gap
+  at equal GC), F-170 (hypothesis: high-GC mammalian controls are the most
+  positive-unlabeled). Consistent with the yeast non-coding count of F-167.
+- **Simplifications.** Tiling counts are upper bounds for a random sampler. Same-strand
+  overlap with other genes is merged rather than excluded; only one annotation defines
+  TSS zones; repeat (soft-mask) content was not measured.
 
 ## R-128 · 2026-11-09 · Eukaryotic build v4 blocked by an oversized Human group
 
