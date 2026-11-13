@@ -3992,6 +3992,108 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next, each authorized separately.** Extend the R-100 record-level exclusion to the
   iPro-MP datasets, then open the protocol v6 gates and write a training contract.
 
+## R-163 · 2026-11-11 · Global setting reformulated as cluster-out pretraining and fine-tuning (design draft)
+
+- **Status.** Design draft, pending owner approval. Nothing ran. No contract, spec, state,
+  or gate changed. It came out of the discussion of how to extend the R-100 exclusion to
+  the 36 eligible datasets (R-162).
+- **Problem.** The global setting of R-149 is one model trained on the pooled training data
+  and tested on each dataset. With 36 datasets, each way of building the pool answers a
+  different question:
+  - **One pool per evaluated dataset** (R-100 §3.5): 36 training pools.
+  - **A single union pool:** it removes most same-species records. For example, 51% to 58%
+    of each *C. jejuni* strain has a neighbour in another strain (F-183).
+  - **Biology:** the promoter grammars differ across taxa (σ factors; an archaeon in scope),
+    so a single pooled model mixes them.
+- **Proposal (owner, in discussion).** Replace the pooled global model with transfer from
+  the other datasets. For each dependency cluster C of the primary scope and each dataset D
+  in C:
+  1. *Pretraining.* Train on the training partitions of every dataset outside C, minus the
+     records linked to any record of C, train or test (E(C), with the R-100 edges and
+     thresholds). Test partitions never enter. Model and epoch selection use inner folds of
+     the pretraining pool only; no record of C is seen.
+  2. *Fine-tuning.* Start from the pretrained weights. Train on train(D) and select on D's
+     inner folds, exactly as the local setting does.
+  3. *Test.* Open test(D) once, after the lock, under the gates of protocol v6.
+  - **Why D's training records count in E(C).** D's inner validation folds select the
+    fine-tuning, so their neighbours must not be in the pretraining pool.
+  - **Why the cluster is left out, not only D.** Leaving out the whole cluster keeps
+    same-species sister datasets (the four *C. jejuni* strains, *E. coli* and
+    *S. flexneri*) out of pretraining. It matches the inference unit and needs 24
+    pretrainings for the primary scope instead of 36.
+- **Questions answered.**
+  - *Primary:* does knowledge of other organisms help predict D beyond D's own data? This
+    is measured by fine-tuned against local, as a paired effect per dataset, aggregated per
+    cluster.
+  - *Secondary:* zero-shot evaluation of the pretrained model on test(D), as cross-organism
+    generalization to an unseen cluster. This replaces the pooled global model as the
+    answer to "one model for all".
+- **Symmetry.** CapsProm and CNNProm get the same pretraining and fine-tuning procedure.
+  The article trained one model per organism, so transfer is a declared deviation for the
+  published CNN, as the pooled entry already was (R-149).
+- **To fix before any run** (owner decisions):
+  1. Approval of the reformulation. It supersedes the global meaning of R-149 (D1), changes
+     the primary contrast "global G3 against global G1" to "transfer G3 against transfer
+     G1", and changes the anchor of G2a, which is derived from the global G3 lock.
+  2. How the pretraining architecture and hyperparameters are chosen. The proposal is to
+     reuse the locked local configuration, so no search runs per pretraining pool.
+  3. The fine-tuning protocol: which layers are trained, learning rate, epoch budget, and
+     selection on D's inner folds.
+  4. Pretraining scope: all 36 datasets, or the primary scope only, with the 6
+     sensitivity datasets included or excluded.
+  5. The role of R-100 v2. It becomes the exclusion for pretraining pools (E(C)). The
+     residual test-set dependence between clusters (R-157) remains a separate audit with a
+     decision rule fixed before it runs (R-100 §6).
+  6. Predeclared sensitivities: leave-one-dataset-out pretraining for a few datasets, and
+     the looser thresholds (a1, a2) of R-100. Also bacterial pretraining without
+     *H. volcanii*, with the archaeon's results read separately, because archaeal
+     transcription (TBP, TFB, a TATA-like box) is closer to the eukaryotic machinery than to
+     the bacterial σ factors.
+- **Domains kept apart (owner, 2026-11-12).** Pretraining and fine-tuning stay within one
+  domain. The prokaryotic stream (81 nt) goes ahead under protocol v6. The eukaryotic
+  datasets (251 nt) get the same design in their own protocol once their assemblies are
+  resolved; with 5 datasets they stay below the 10-cluster minimum and are descriptive only
+  (R-121). The reasons are different promoter grammars (σ factors against the RNA Pol II
+  core promoter), input lengths that the architectures do not share, and data that have not
+  gone through the same pipeline. Transfer across domains is outside the confirmatory scope
+  and at most a later exploratory analysis.
+- **Negatives for pretraining (owner, 2026-11-12).** The pretraining pools use only the
+  project's own negative control, the `genomic_gc_matched` condition of
+  `specs/negative_control_protocol.md`: one genomic control per positive TSS, from the same
+  assembly, same window length and strand policy, outside the TSS margin, within the GC
+  caliper, with each promoter-control pair kept in one partition. Source negatives never
+  enter pretraining.
+  - **Why.** Source negatives differ by construction: iPro-MP uses unscreened CDS and
+    convergent intergenic windows (R-118), and CDBProm and CNNProm use their own rules. In a
+    pooled pool the label then correlates with the construction rule, and a model can learn
+    the source's background (codon periodicity, composition) instead of promoter structure.
+    iPro-MP would supply about 85% of each pretraining pool and would carry its shortcut to
+    every dataset.
+  - **Consequences.** Every dataset in a pretraining pool needs a new `recon` identity with
+    its own control generation, homology-grouped build, ledger, and audits, each authorized
+    separately. E(C) of R-100 v2 is computed on these records. Fine-tuning and the local
+    setting keep the `orig-common-v1` identities and their source negatives, so the
+    contrast with the published CNNProm is unchanged.
+  - **Open (owner).**
+    7. *TSS anchor.* The protocol asks for an independently verified TSS per positive. Only
+       CDBProm *C. pneumoniae* is verified (F-154); iPro-MP indices are source-declared
+       (F-179) and CNNProm windows are native. Proposal: anchor on the mapped coordinate
+       and the declared index, with the lack of verification declared as a limitation,
+       rather than restrict pretraining to verified datasets.
+    8. *Zero-shot test negatives.* Proposal: report zero-shot on test(D) with
+       `genomic_gc_matched` controls (a reconstructed test identity per dataset, the
+       secondary result) and on test(D) with source negatives (a sensitivity measuring
+       the negative-definition shift), separately.
+  - **Limitations.** Without a full TSS inventory per organism, the margin excludes only
+    known TSSs, so controls can fall on unannotated promoters (positive-unlabeled, already
+    declared in the protocol); this is larger in poorly annotated organisms.
+- **Affected documents, once approved.** `specs/model_group_selection_protocol.md` (D1, D8,
+  contrasts, G2a), `specs/cnnprom_published_architecture_baseline.md` (global entry),
+  `specs/cross_dataset_neighbor_exclusion.md` (successor v2), `specs/negative_control_protocol.md`
+  (pretraining use and the TSS anchor), and a successor of the
+  training contract `configs/prokaryotic_orig_common_training_v1.yaml`, which belongs to the
+  other stream. Each change gets its own version and log entry.
+
 ## R-164 · 2026-11-12 · E9 v4 TSS verification: source inventory (stage T1)
 
 - **Request (project owner).** Verify the TSS index of the positives of the 36 eligible

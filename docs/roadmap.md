@@ -1000,8 +1000,9 @@ Current state:
   23 of 23 (R-144, F-181, F-182). Dependency audit run (R-156, F-183, F-184); owner rule (c), species only;
   dependency manifest v5 approved (R-157, R-158). E12 audit done (R-160, F-185): released iPro-MP weights are
   excluded on every build-v6 test set. Eligibility manifest v5 and evaluation protocol v6 drafted (R-161)
-  and approved (R-162); all gates closed. Next: the record-level exclusion, then the gates and a training
-  contract, each authorized separately.
+  and approved (R-162); all gates closed. Design draft (R-163): the pooled global setting becomes cluster-out
+  pretraining with fine-tuning on D, and zero-shot as a secondary result. Next: owner decisions on R-163, then
+  the exclusion v2 for pretraining pools, the gates, and a training contract, each authorized separately.
 - E9 v4 TSS verification of the 36 prokaryotic 81-nt datasets (R-164 to R-169; F-186 to F-192): config
   `configs/prokaryotic_eligibility_audit_v4.yaml`, maps acquired open access only (tss_map_acquisition v1, v2).
   26 datasets have a map; 25 reach at least 50% verified positives and enter the R-163 sensitivity (8 with
