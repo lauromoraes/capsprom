@@ -4348,3 +4348,200 @@ positives come from the reference, negatives from 1990s GenBank clones.
   exploratory and selects only the final-fit rule.
 - **Next.** A release that opens `training_enabled` for config `88452dd3…`, then the
   transfer to bioserver03 and the run, each authorized by the owner.
+
+## R-180 · 2026-11-14 · R-163 point 1 approved: cluster-out transfer replaces the pooled global setting
+
+- **Decision (project owner, 2026-11-14).** Point 1 of R-163 is approved. The global setting
+  of R-149 (one model trained on the pooled training data and tested on each dataset) is
+  superseded by cluster-out transfer: for each primary-scope dependency cluster C and each
+  dataset D in C, pretraining on the training partitions outside C minus E(C), fine-tuning
+  on train(D) with selection on D's inner folds, and one opening of test(D) after the lock.
+  Zero-shot evaluation of the pretrained model on test(D) is a secondary result. No model
+  output or test outcome informed the decision.
+- **Contrasts.** The primary contrasts are local G3 against local G1 and transfer G3
+  against transfer G1, with Holm across the two. Transfer of G1 is the declared deviation
+  of R-173.
+- **Notes recorded with the approval.**
+  - *G2a anchor.* G2a, derived until now from the global G3 lock, is derived from the
+    local G3 lock and stays out of the transfer setting.
+  - *Pretraining without iPro-MP.* A predeclared sensitivity pretrains on the 13 datasets
+    of eligibility manifest v4 only (minus E(C)), because about 85% of the pretraining
+    positives come from one source procedure (PPD, R-118). It is added to the list of
+    point 6 and fixed before any run.
+- **Still open in R-163.** Points 2 to 8; R-173 adds the pretraining architecture for
+  clusters that mix `cnnprom_table2` and `cnnprom_usual` datasets (point 2). Points 2 and 3
+  are to be decided after the final-fit strategy pilot (R-174 to R-179), so that local
+  training and fine-tuning use the same final-fit rule.
+- **State.** No contract, spec, state, run, or gate changed. The documents listed in R-163
+  (model group selection protocol, CNNProm baseline spec, exclusion v2, negative control
+  protocol, training-contract successor) are updated when R-163 is complete, each with its
+  own version and log entry.
+
+## R-181 · 2026-11-14 · R-163 point 4: pretraining donors and targets
+
+- **Decision (project owner, 2026-11-14).** All 36 eligible datasets of eligibility
+  manifest v5 are pretraining donors. When cluster C is evaluated, the pretraining pool is
+  the training partitions of every eligible dataset outside C, minus E(C). Test partitions
+  never enter. No model output or test outcome informed the decision.
+- **Targets.** In the primary analysis the fine-tuning and test targets are the 30
+  primary-scope datasets (the 13 of manifest v4 and the 17 primary iPro-MP collections),
+  in 24 clusters. The 6 sensitivity collections are targets only in the predeclared
+  sensitivity (B2, R-120).
+- **Why.** The 6 left the primary analysis because each shares a cluster with a v4
+  dataset, a question of the inference unit, not of data quality. As donors they add no
+  leakage: when their own cluster is evaluated they leave with it, and otherwise E(C)
+  removes their neighbours of C. As targets they need no extra pretraining, because their
+  clusters are among the 24 and they reuse that cluster's pretrained model.
+- **Scope note.** Donors still enter in their `recon` identities with `genomic_gc_matched`
+  negatives (R-163, negatives for pretraining). The sensitivity of R-180 (pretraining on the
+  13 v4 datasets only) restricts the donors, not the targets.
+- **State.** No contract, spec, state, run, or gate changed. R-163 points 2, 3, 5, 6, 7,
+  and 8 remain open.
+
+## R-182 · 2026-11-14 · R-163 point 5: exclusion v2 for pretraining pools and the residual test-dependence audit
+
+- **Decision (project owner, 2026-11-14).** Both parts of point 5 are adopted as proposed.
+  No model output or test outcome informed the decision.
+- **5a. Exclusion E(C) (leakage barrier).** The successor of the R-100 exclusion (v2)
+  defines the pretraining pools. E(C) is every donor record, of either label, linked to any
+  record of cluster C, train or test, in both identities of C: `orig-common-v1` (fine-tuning
+  and the main test) and `recon` (zero-shot, if point 8 is approved). Edges and thresholds
+  stay those of R-100: exact and reverse-complement identity, Hamming ≤ ⌊0.20 × L⌋ on either
+  strand, and MMseqs2 identity and coverage ≥ 0.80 on both strands. The pooled search covers
+  the donors' `recon` records and both identities of every target.
+- **5b. Residual test dependence (inference unit).** A separate audit, fixed before it runs
+  and before any test result (R-100 §6), measures:
+  - cross-cluster neighbour pairs between test(D) and test(D′) for every pair of datasets in
+    different clusters, by edge type and label;
+  - the overlap between the pretraining pools of every pair of evaluated clusters.
+  Decision rule (ii): the primary analysis is unchanged. A predeclared sensitivity
+  recomputes the test metrics of each dataset without its test records that have a
+  neighbour in the test partition of another cluster, and repeats the cross-cluster
+  aggregation. No model is retrained; only test records are filtered. Rule (c) of R-157 is
+  supported if the conclusion does not change; any change is reported, not used to select.
+- **Rejected.** A descriptive-only audit (independence would stay an assumption) and
+  merging clusters above a threshold (it reopens rule (c), and F-184 shows it chains most
+  datasets into one cluster).
+- **State.** No contract, spec, state, run, or gate changed. The v2 spec and contract are
+  written when R-163 is complete. Points 2, 3, 6, 7, and 8 remain open.
+
+## R-183 · 2026-11-14 · R-163 point 6: predeclared sensitivities in two tiers
+
+- **Decision (project owner, 2026-11-14).** The sensitivities of the transfer design are
+  fixed in two tiers, with paired seeds and a robustness criterion written before any run.
+  No model output or test outcome informed the decision.
+- **Tier 1 (threats to validity): 24 clusters, all 10 seeds, G3 and G1, transfer setting.**
+  - Pretraining without iPro-MP: donors are the 13 datasets of eligibility manifest v4
+    only, minus E(C) (R-180).
+  - Pretraining and fine-tuning on positives with a verified TSS, in the datasets and
+    statuses fixed in R-170.
+  - Test records with a neighbour in the test partition of another cluster removed
+    (R-182, rule ii); no retraining.
+- **Tier 2 (parameter and taxonomy checks): 24 clusters, seeds 42 to 44, G3 and G1,
+  transfer setting.**
+  - Looser exclusion thresholds (a1) and (a2) of R-100.
+  - Pretraining without *H. volcanii*; the archaeon's own results are read separately.
+  - Leaving out only D instead of its cluster, in the clusters with more than one dataset.
+  - *Pool-change rule.* Before any training, the change of each pretraining pool is
+    computed. A cluster is retrained only if its pool changes by more than 1% of its
+    records; otherwise the primary result is reused and the change is reported. The
+    change is reported for every cluster, retrained or not.
+- **Removed.** Whole-cluster exclusion (b) of R-100, which the cluster-out design already
+  is.
+- **Seeds.** Tier 2 uses seeds 42 to 44 of the primary analysis, so each sensitivity is
+  compared with the primary seed by seed. Each seed runs the whole pipeline (pretraining and
+  fine-tuning), so pretraining variance enters the seed-to-seed variation (also binding for
+  point 2). The seed count of a tier is fixed here and does not depend on any result;
+  escalating seeds after a result was considered and rejected as adaptive.
+- **Robustness criterion.** A primary conclusion is robust to a sensitivity when (1) the
+  median over clusters of the paired difference keeps its sign and (2) the primary point
+  estimate lies within the sensitivity's 95% cluster bootstrap interval. It applies to
+  local G3 against local G1, transfer G3 against transfer G1, and transfer against local.
+- **Inference.** Sensitivities have no confirmatory p-value, do not enter the Holm family,
+  and select nothing. They are reported beside the primary results.
+- **Cost note.** Tier 1 adds about 1.1 times the primary transfer cost (the iPro-MP-free
+  pools are about a tenth of the full pools); tier 2 is bounded by 3 seeds and the
+  pool-change rule.
+- **State.** No contract, spec, state, run, or gate changed. Points 2, 3, 7, and 8 remain
+  open; points 2 and 3 wait for the final-fit strategy pilot (R-174 to R-179).
+
+## R-184 · 2026-11-14 · R-163 point 7: TSS anchor on the declared index, no re-centring
+
+- **Decision (project owner, 2026-11-14).** Every window, in the `orig-common-v1` and in the
+  `recon` identities, is anchored on the mapped coordinate and the declared TSS index of its
+  source. Windows are not re-centred on a map TSS. No model output or test outcome informed
+  the decision.
+- **Correction to R-163.** Point 7 of R-163 says the protocol asks for an independently
+  verified TSS per positive. It does not: `specs/sequence_window_policy.md` accepts a native
+  window or a crop around a `declared` or `verified` index and forbids only an undocumented
+  index. R-163 is not edited; this entry records the correction.
+- **Evidence (E9 v4, F-189).** The 7 CDBProm datasets with a map are 99.9–100% verified at
+  offset 0, so index 500 is the TSS there; iPro-MP 01 is 99.9% verified; iPro-MP 02–07, 10,
+  11, 14, 16–21 and CNNProm *E. coli* are 91.8–100% verified against the PPD source study or
+  RegulonDB; iPro-MP 09 reaches 72.9% and iPro-MP 08 25.8%; 10 datasets have no map and stay
+  `declared`.
+- **Why no re-centring.** Fine-tuning and the main test use the `orig-common-v1` windows at
+  the declared index; re-centring only the pretraining windows would add a systematic 1-nt
+  mismatch in some datasets. The uniform offsets of F-192 (all *S. flexneri* positives at +1,
+  about a quarter of iPro-MP *E. coli*) lie within the ±1 nt tolerance and most likely
+  reflect a map coordinate convention, as in F-190. The TSS margin of the
+  `genomic_gc_matched` controls is computed from the declared coordinate; a 1-nt offset does
+  not change it in practice.
+- **Reporting.** Per-record E9 statuses stay as evidence, and the offset distribution is
+  reported per dataset. iPro-MP 08 and the 10 datasets without a map stay in the primary
+  analysis with a declared anchor and leave only the verified-TSS sensitivity (R-170, tier 1
+  of R-183). No label changes.
+- **State.** No contract, spec, state, run, or gate changed. Points 2, 3, and 8 remain open.
+
+## R-185 · 2026-11-14 · R-163 point 8: zero-shot test negatives
+
+- **Decision (project owner, 2026-11-14).** Zero-shot evaluation of the pretrained model is
+  reported on two test sets of each target D, separately. No model output or test outcome
+  informed the decision.
+  - *Secondary result:* test(D) in the `recon` identity, with `genomic_gc_matched` controls,
+    the negative definition of pretraining (cross-organism generalization).
+  - *Sensitivity:* test(D) in the `orig-common-v1` identity, with the source negatives (shift
+    of the negative definition).
+- **Shared positives.** The `recon` test(D) holds exactly the positives of the
+  `orig-common-v1` test(D): `recon` builds inherit the partition of each positive, and each
+  control sits in its positive's partition. If a control is homology-linked to a record of
+  another partition, it is replaced by the next candidate of its own candidate set (same
+  assembly and strand policy, outside the TSS margin, within the GC caliper), in a seeded
+  deterministic order, subject to the same check; the replacement is recorded in the ledger.
+  If no candidate passes, the pair leaves the `recon` test with reason
+  `no_partition_safe_control`. The comparison between the two zero-shot evaluations uses
+  only positives with a valid pair in both, and the excluded positives are reported per
+  dataset. No label changes; the main `orig-common-v1` test(D) is unchanged.
+- **Metric.** `recon` tests are 1:1 by construction and source tests are not (about 1:2 in
+  iPro-MP), so MCC mixes the negative definition with class balance. AUROC is reported
+  beside MCC in every comparison across identities.
+- **State.** No contract, spec, state, run, or gate changed. Points 2 and 3 remain open and
+  wait for the final-fit strategy pilot (R-174 to R-179).
+
+## R-186 · 2026-11-14 · R-163 point 2a: pretraining architecture follows each target's lock
+
+- **Decision (project owner, 2026-11-14).** Pretraining runs once per target dataset D,
+  with the architecture and hyperparameters of D's locked local configuration: the local
+  G3 lock of D for CapsProm, and D's published CNNProm entry for G1 (`cnnprom_table2` where
+  the article gives one, otherwise `cnnprom_usual`, by C1). The pretraining pool is still
+  the training partitions outside D's cluster C, minus E(C) (R-181, R-182). No model output
+  or test outcome informed the decision.
+- **Why.** Fine-tuning starts from the pretrained weights, so the pretraining architecture
+  must equal D's. Local locks are per dataset and may differ inside a cluster, so one
+  pretraining per cluster cannot serve every target.
+- **Deduplication.** Targets of one cluster whose locked configurations have the same hash
+  share one pretraining per seed.
+- **R-173 closed.** In clusters that mix `cnnprom_table2` and `cnnprom_usual` datasets
+  (`enteric-cross-source`, `bacillus-cross-source`), each G1 target is pretrained with its
+  own published architecture; no extra rule is needed.
+- **Cost.** At most 30 pretrainings per seed and model group in the primary analysis
+  instead of 24, and at most 6 more for the sensitivity targets.
+- **Rejected.** One architecture per cluster (an arbitrary rule over which lock wins, and a
+  mismatch with some targets' local locks) and a separate search per pretraining pool (24
+  times the search cost and an asymmetry with G1, which is not searched).
+- **Limitation.** The local lock is selected on train(D), and a pretraining pool is about
+  ten times larger, so the configuration may underfit the pool. It applies to G3 and to the
+  fixed G1 alike and is declared.
+- **Still open.** Point 2b (epoch selection and final-fit rule for pretraining) and point 3
+  (fine-tuning protocol), after the final-fit strategy pilot (R-174 to R-179).
+- **State.** No contract, spec, state, run, or gate changed.
