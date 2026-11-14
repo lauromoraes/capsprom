@@ -4746,3 +4746,57 @@ positives come from the reference, negatives from 1990s GenBank clones.
   so their builds are local unless the owner decides otherwise.
 - **Open (owner).** Approval of the protocol, the seed, and the identity name; the RegulonDB
   decision.
+
+## R-192 · 2026-11-14 · Recon capacity inventory (protocol v2, gate 2)
+
+- **Authorization (owner, 2026-11-14).** "Proceed to the capacity inventory, together with
+  the RegulonDB decision; cheap, and without generating any control."
+- **Run.** `configs/recon_capacity_inventory_v1.yaml` with `scripts/inventory_recon_capacity.py`
+  and `src/capsprom/data/recon_capacity.py` (fixture tests in `tests/test_recon_capacity.py`).
+  Per-dataset inputs come from the E9 v4 config (`21200884…`): canonical tables, mapping
+  loci, pinned assemblies, and TSS maps. It ran on this machine for all 36 datasets,
+  because two need the RegulonDB union and the run is cheap. It read no build, partition,
+  or model output and generated no control. Outputs: 36 JSON files (concatenated
+  `50b896e4…`), code at `187cf81` plus the new uncommitted files.
+- **Result (F-195).** Capacity does not block any dataset. 122,259 single-locus positives
+  can be served, 1 *H. volcanii* positive has no window within the caliper, and 1,880
+  positives leave `recon` by rule (1,391 multi-locus, 489 without a locus). Five iPro-MP
+  datasets have fewer than 5 disjoint slots per positive, so competition will raise GC
+  distances there; the builder counts real failures.
+- **Multi-locus positives.** iPro-MP records carry no source coordinate, so the pilot's
+  resolution rule cannot single out a locus; all 1,391 leave `recon` with reason
+  `multiple_loci_unresolved` and stay in their native identity.
+- **RegulonDB, options for the owner.**
+  - (a) Build CNNProm *E. coli* and iPro-MP 10 on this machine, then send their `recon`
+    panels (genome windows of the NCBI assembly, no acquired file) to bioserver03 as
+    training and test panels, as R-085, R-152, and R-172 did for panels that used the
+    exclusion set. Proposed.
+  - (b) Build them on this machine and keep their panels local; pretraining that uses them
+    as donors would then run here.
+  - (c) Send the exclusion intervals to the host: rejected, because the intervals encode
+    the RegulonDB TSS coordinates (rule 3 of `docs/regulondb_license_compliance.md`).
+- **State.** No control, build, contract state, or gate changed beyond the inventory gate.
+
+## R-193 · 2026-11-14 · Recon genomic build v1: config draft and fixture-tested builder
+
+- **Request (owner, 2026-11-14).** "The prokaryotic recon build configuration, with fixture
+  tests." Nothing ran on real data and no control was generated.
+- **Builder.** `src/capsprom/data/recon_build.py` (`build_pairs`, `pair_rows`), fixture
+  tests in `tests/test_recon_build.py`. Each single-locus positive whose locus window equals
+  its `orig-common-v1` record gets one control from its replicon and strand, nearest GC
+  first within the caliper, outside the margin and the blocked intervals, with seeded tie
+  order. The control inherits the positive's group and partition. Cross-partition edges,
+  from an edge function the caller supplies, ban that control start for its positive, and
+  selection repeats until no edge crosses (R-185). A positive left without a candidate
+  leaves with `no_admissible_control` or `no_partition_safe_control`. Labels never change.
+  `select_nearest_gc_controls` in `ecoli_genomic_pilot.py` gains an optional `banned`
+  argument; its behaviour without it is unchanged.
+- **Config.** `configs/recon_genomic_build_v1.yaml` (`draft_execution_blocked`,
+  `construction_enabled: false`). It pins protocol v3 config, the E9 v4 per-dataset
+  sources, the inventory config, builds v3 and v6, and homology grouping v2, lists the 36
+  datasets with their `recon-genomic-v3` identity and host class, and names what is still
+  to implement before any run: the real-data entry point (input pinning, edge composition
+  from homology grouping v2, outputs, per-dataset atomic state) and the independent audit.
+  Test `tests/test_recon_genomic_build_config.py`.
+- **Open (owner).** Approval of protocol v2 (seed `20261114`, identity name), the RegulonDB
+  option of R-192, and the inventory review; then the entry point and a run authorization.

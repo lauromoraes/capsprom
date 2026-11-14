@@ -1,0 +1,48 @@
+inventory:
+  name: recon-capacity-inventory-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: 2026-11-14
+  authorization_source: "owner instruction 'proceed to the capacity inventory, together with the RegulonDB decision; cheap, and without generating any control' (R-192)"
+  research_log: R-192
+  protocol: configs/negative_control_evaluation_v3.yaml
+  specification: specs/negative_control_protocol_v2.md
+  purpose: >-
+    Gate 2 of negative-control protocol v2. For each of the 36 prokaryotic datasets,
+    count positives by locus status and, for single-locus positives, the admissible
+    control windows and disjoint slots on their replicon under the protocol's
+    exclusion set and GC caliper. No control is generated or selected.
+  partition_blind: true
+  reads: [canonical_tables, mapping_loci, pinned_assemblies, e9_v4_tss_maps, regulondb_union_local_only]
+  reads_no: [builds, partitions, model_outputs]
+  output_dir: outputs/reports/recon_capacity_inventory_v1
+
+sources:
+  e9_config: configs/prokaryotic_eligibility_audit_v4.yaml
+  e9_config_sha256: 212008844b470ae67500dd4950fd60a5e0a82c56a6f0561a30a991bbf3f3f746
+  e9_config_note: per-dataset canonical table, mapping, assembly, and map list are read from this config
+
+rules:
+  tss_anchor: declared_index_on_the_mapped_locus (crops_under_test of the E9 v4 config)
+  exclusion_radius_nt: 100
+  exclusion_set:
+    - every_locus_of_every_positive_of_every_dataset_on_the_same_assembly
+    - every_tss_of_the_e9_v4_maps_of_the_dataset
+  blocked_intervals: mapped_interval_of_every_native_negative_of_every_dataset_on_the_same_assembly
+  blocked_note: >-
+    The full mapped interval of a native negative (100 nt for CDBProm, 81 nt elsewhere)
+    is blocked, a superset of its 81-nt domain window.
+  same_assembly_key: genome_fasta_sha256
+  maximum_gc_count_difference: 4
+  window_nt: 81
+  identity_check: not_in_inventory_checked_at_construction
+
+hosts:
+  default: local
+  reason: >-
+    The inventory is cheap and two datasets need the RegulonDB union, which stays on
+    this machine; running all 36 locally avoids a transfer.
+
+execution_gates:
+  inventory_enabled: true
+  control_generation_enabled: false

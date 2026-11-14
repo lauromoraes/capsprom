@@ -392,6 +392,7 @@ def select_nearest_gc_controls(
     forbidden_sequences: Iterable[str] = (),
     upstream: int = 60,
     downstream: int = 20,
+    banned: Mapping[str, set[int]] | None = None,
 ) -> tuple[list[ControlSelection], list[TssLocus]]:
     """One same-strand control per positive, nearest GC count first.
 
@@ -401,6 +402,9 @@ def select_nearest_gc_controls(
     accepted unless it overlaps an already selected control or its
     strand-invariant identity equals a positive, a forbidden sequence, or a
     selected control.  A positive with no acceptable window is a failure.
+    ``banned`` maps a positive identifier to window starts it may not use (the
+    replacement rule of negative-control protocol v2); skipped starts keep the
+    seeded order of the others.
     """
 
     sequence = sequence.upper()
@@ -423,12 +427,15 @@ def select_nearest_gc_controls(
         target = positive.count("G") + positive.count("C")
         rng = np.random.default_rng(_pair_seed(seed, locus))
         rejected = {"control_overlap": 0, "sequence_identity": 0}
+        skip = banned.get(locus.identifier, set()) if banned else set()
         examined, found = 0, None
         for distance in range(maximum_gc_count_difference + 1):
             values = sorted({target - distance, target + distance})
             candidates = np.sort(np.concatenate([windows.starts_by_gc.get(v, empty) for v in values]))
             for index in rng.permutation(len(candidates)):
                 start = int(candidates[index])
+                if start in skip:
+                    continue
                 examined += 1
                 if _overlaps(selected, start, start + length):
                     rejected["control_overlap"] += 1
