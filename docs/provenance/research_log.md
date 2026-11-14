@@ -4629,3 +4629,38 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next, each authorized separately.** R-163 point 2b and point 3 after the final-fit pilot;
   the successor of `specs/negative_control_protocol.md` (declared TSS anchor, R-184); the 36
   `recon` builds; the cluster-level interface in `src/capsprom/data/cross_dataset_exclusion.py`.
+
+## R-189 · 2026-11-14 · Final-fit pilot outcome: A primary, C as a predeclared sensitivity
+
+- **Results.** The pilot finished on bioserver03 (90 units, 720 jobs, no error). Only
+  `plan_state.json` and the 90 `block_scores.csv` files came back, checksum-verified, to
+  `outputs/remote_snapshots/final_fit_strategy_pilot_v1/` (ignored path, not committed).
+  `scripts/run_final_fit_pilot.py decide` gives **A** (F-193). A descriptive group bootstrap
+  and per-seed reading are in F-194. No test row was read.
+- **Decision (project owner, 2026-11-14).** The predeclared rule stands.
+  - *Primary final fit:* A, the refit on all training rows for the lower-median inner-fold
+    best epoch, as in the current contract (`fixed_selected_epoch_on_all_training_rows`).
+    It applies alike to the local setting and to fine-tuning (R-180, symmetry).
+  - *Predeclared sensitivity:* C, the mean positive score of the inner-fold best
+    checkpoints, reported beside A wherever a model is fitted on D (local and fine-tuning),
+    and for zero-shot from the pretraining inner-fold checkpoints. It needs no extra
+    training. It is read with the robustness criterion of R-183, has no confirmatory
+    p-value, does not enter the Holm family, and selects nothing.
+  - *Rejected:* B (never superior); an ensemble of A with the fold models (a new strategy
+    the pilot did not test; choosing it after these data would be post-hoc selection); any
+    estimator that combines A and C (averaging or picking the better), because A and C share
+    data and fold models and are strongly correlated; co-primary A and C, which would double
+    the Holm family for little new information; adopting C as a deviation; a second pilot
+    to retest the SD clause.
+- **Why not C despite F-194.** The rule was fixed before execution, and C fails it. The
+  interval reading agrees for CNNProm *E. coli*, so the outcome does not rest on the SD
+  clause alone. C's stability where A is fragile is kept as a sensitivity instead.
+- **Effect.** The final-fit part of R-163 points 2b and 3 is set to A, with C as
+  sensitivity. The remaining parts stay open: the pretraining epoch budget, and for
+  fine-tuning the trained layers, learning rate, and epoch budget. The successor training
+  contract under protocol v6 carries A and the C sensitivity.
+- **Retention.** Checkpoints stay on bioserver03. The host copy of the train-only records
+  is removed after the pilot unless the owner decides otherwise (R-178); not yet done.
+- **State.** No contract, spec, gate, or run changed. The pilot release
+  (`configs/final_fit_strategy_pilot_release_v1.yaml`) and R-178 and R-179 belong to the
+  pilot stream and are still uncommitted.

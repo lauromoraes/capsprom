@@ -1003,8 +1003,8 @@ Current state:
   excluded on every build-v6 test set. Eligibility manifest v5 and evaluation protocol v6 drafted (R-161)
   and approved (R-162); all gates closed. R-163: the pooled global setting becomes cluster-out
   pretraining with fine-tuning on D, and zero-shot as a secondary result (points 1, 2a, and 4 to 8 approved, R-180
-  to R-186). Exclusion v2 drafted and approved (R-187, R-188). Next: owner decisions on R-163 points 2b
-  and 3 after the final-fit pilot, then the negative-control protocol successor, the recon
+  to R-186). Exclusion v2 drafted and approved (R-187, R-188). Final-fit pilot: A primary, C as sensitivity (R-189,
+  F-193, F-194). Next: the remaining parts of R-163 points 2b and 3, then the negative-control protocol successor, the recon
   builds, the gates, and a training contract, each authorized separately.
 - E9 v4 TSS verification of the 36 prokaryotic 81-nt datasets (R-164 to R-169; F-186 to F-192): config
   `configs/prokaryotic_eligibility_audit_v4.yaml`, maps acquired open access only (tss_map_acquisition v1, v2).
