@@ -4577,3 +4577,55 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Still open.** Point 2b (epoch selection and final-fit rule for pretraining) and point 3
   (fine-tuning protocol), after the final-fit strategy pilot (R-174 to R-179).
 - **State.** No contract, spec, state, run, or gate changed.
+
+## R-187 · 2026-11-14 · Cross-dataset neighbour exclusion v2 (design draft)
+
+- **Status.** Design draft, requested by the owner. Nothing ran: no search, build, ledger,
+  or training, and no test file was opened. No existing contract changed; v1 (R-100) stays
+  as written and is superseded once v2 is approved.
+- **Files.** `specs/cross_dataset_neighbor_exclusion_v2.md` and
+  `configs/cross_dataset_neighbor_exclusion_v2.yaml` (SHA-256 `d3766e20…`;
+  `draft_execution_blocked`, every gate false, no state). Test
+  `tests/test_cross_dataset_exclusion_v2_contract.py` checks the input hashes, the 36
+  datasets and their v5 clusters, the 30 primary targets in 24 clusters, and closed gates.
+- **Content.** It applies R-180 to R-186:
+  - the unit left out is the target's dependency cluster C;
+  - E(C) holds the records of datasets outside C linked to any record of C, train or test,
+    in both identities (`orig-common-v1`, `recon`), with the v1 edges and thresholds;
+  - pool(C) is the `recon` train partitions of the 36 donors outside C minus E(C), with
+    `genomic_gc_matched` negatives only, and is shared by every target of C;
+  - shared source pools are subsumed by leaving the cluster out, with no cross-cluster
+    pair declared;
+  - pretraining selects on inner folds of pool(C) only;
+  - the residual test-dependence audit uses rule (ii);
+  - the two sensitivity tiers of R-183, with the pool-change rule and the robustness
+    criterion; sensitivity (b) of v1 is removed, since it is the primary design.
+- **Dependencies found.** The 36 `recon` builds do not exist yet. `specs/negative_control_protocol.md`
+  still asks for one control per independently verified TSS, which R-184 replaced by the
+  declared index; it needs a successor before any `recon` build. The interface of
+  `src/capsprom/data/cross_dataset_exclusion.py` is per dataset and one identity; it needs
+  a cluster-level exclusion set, identity namespacing, and the residual audit tables,
+  after approval.
+- **Open (owner).** Approval of the design; no shared-source pair across clusters; the
+  pretraining inner-fold construction; R-163 point 2b after the final-fit pilot; the
+  negative-control protocol successor and the `recon` builds; and the search, ledger, and
+  audit runs, each authorized separately.
+
+## R-188 · 2026-11-14 · Cross-dataset neighbour exclusion v2 approved
+
+- **Decision (project owner, 2026-11-14).** The design of R-187 is approved as written. No
+  model output or test outcome informed the decision.
+- **Change.** `configs/cross_dataset_neighbor_exclusion_v2.yaml` now has status
+  `design_approved_execution_blocked`, `approved_on` 2026-11-14, `approved_by` project_owner,
+  `approval_log` R-188, and gate `design_approved: true` (SHA-256 `18475055…`; the draft was
+  `d3766e20…`). The gate records the approval only and enables nothing. The spec status
+  line now names this approval. No rule, threshold, scope, or sensitivity changed. v2 now
+  supersedes v1 (R-100), which stays unchanged.
+- **Still closed.** Every other gate: shared-source pairs, pretraining fold construction,
+  epoch and final-fit rule, negative-control protocol successor, `recon` builds, interface
+  fixture, search, ledger, residual audit, pretraining, and test evaluation. Each needs its
+  own owner authorization. The contract has no state, so a change before execution still
+  needs a new log entry and, once it has state, a new version.
+- **Next, each authorized separately.** R-163 point 2b and point 3 after the final-fit pilot;
+  the successor of `specs/negative_control_protocol.md` (declared TSS anchor, R-184); the 36
+  `recon` builds; the cluster-level interface in `src/capsprom/data/cross_dataset_exclusion.py`.
