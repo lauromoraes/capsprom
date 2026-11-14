@@ -4267,6 +4267,38 @@ positives come from the reference, negatives from 1990s GenBank clones.
   negatives (Human 3,556 of 0 vs 52 of 1; Mouse non-TATA 2,475 vs 3; the others 290, 37, 121
   negatives and no positives). Outputs remain on bioserver03.
 
+## R-172 · 2026-11-14 · Host for the CNNProm *E. coli* G1 runs
+
+- **Decision (project owner).** The G1 CNNProm runs on CNNProm *E. coli*
+  (`cnnprom_table2` and the S1 `cnnprom_usual`) may run on bioserver03, as the G3 screening
+  may (R-152). This closes the open item `training.pending.regulondb_on_remote_hosts` of
+  `configs/prokaryotic_orig_common_training_v1.yaml` and must be carried into its successor.
+  The contract is not edited, because `configs/capsprom_g3_screening_v1.yaml` pins its hash.
+- **Limits.** Only training and test panels go to the host, never an acquired RegulonDB
+  file. Nothing is sent before the run is authorized. The CCG-UNAM question stays open.
+- **G1 waits for protocol v6 (owner decision).** The prokaryotic stream goes ahead under
+  protocol v6 with 36 datasets (R-162, R-163), while the approved training contract binds
+  protocol v5 and 13 datasets. No G1 execution contract is drafted on that contract. G1 is
+  specified once, for the 36 datasets, in the v6 training contract: `cnnprom_table2` on
+  CNNProm *E. coli* and *B. subtilis*, `cnnprom_usual` elsewhere by C1, S1 on the two CNNProm
+  datasets, and the transfer form of G1 once the R-163 decisions are made.
+- **Deferred.** The pilot test evaluation; the pilot folders on bioserver03 stay (R-095).
+- **State.** No contract, run, or transfer.
+
+## R-173 · 2026-11-14 · R-163: transfer of the published CNNProm is a declared deviation
+
+- **Decision (project owner, 2026-11-14).** Under the cluster-out design of R-163, G1 (the
+  published CNNProm) gets the same pretraining and fine-tuning procedure as CapsProm. This is
+  a declared deviation from Umarov and Solovyev (2017): the article trained one model per
+  organism from scratch. The architecture follows the article; the training procedure does
+  not. Only the local setting reproduces the article's procedure. The reason is symmetry:
+  transfer G3 against local G1 would confound the capsule architecture with transfer.
+- **Open.** The architecture used in pretraining when a cluster mixes `cnnprom_table2` and
+  `cnnprom_usual` datasets (`enteric-cross-source` with CNNProm *E. coli*,
+  `bacillus-cross-source` with CNNProm *B. subtilis*), to be decided with R-163 point 2.
+- **State.** R-163 stays a draft pending approval of point 1. No contract, spec, run, or gate
+  changed.
+
 ## R-174 · 2026-11-14 · Final-fit strategy pilot (design)
 
 - **Status.** Design draft requested by the owner, pending approval. Nothing ran, and no
