@@ -1,0 +1,50 @@
+release:
+  name: final-fit-strategy-pilot-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: 2026-11-14
+  authorization_source: explicit_owner_instruction_authorize_and_run (R-179)
+  drafted_on: 2026-11-14
+  research_log: R-178
+  # This release opens only the pilot's training gate. The pilot config keeps
+  # training_enabled false, and its hash pins the design.
+
+scope:
+  pilot_config: configs/final_fit_strategy_pilot_v1.yaml
+  pilot_config_sha256: 88452dd3a5b73ec0b916fc70a364ba45582c6a38feddee15315c3fd5c4e4a8b2
+  host: bioserver03
+  device: cuda
+  units: 90 (3 datasets x 2 models x 3 seeds x 5 rotations)
+  maximum_fits: 630 (per unit 4 inner jobs, 1 refit A, 2 holdout fits B)
+  run_order: smallest dataset first, then by plan order
+  output: outputs/final_fit_strategy_pilot_v1 on the host
+
+transfer:
+  rule: >-
+    Only training rows go to the host. For each dataset, a train-only copy of the
+    grouped-build records.csv is written locally (rows with partition test removed,
+    columns and order unchanged) at the same relative path, hashed, and sent with a
+    SHA256SUMS file over ssh. The plan is prepared on the host and pins those copies.
+    No test row, no acquired RegulonDB file, and no other data file is sent.
+  sources:
+    - dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae
+      records: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-chlamydophila_pneumoniae/records.csv
+      records_sha256: 97e7d9ab99505767352a5dc34f0ac42f5ae856c8251a5600905d2387356d4050
+    - dataset_id: cnnprom-prokaryotic-Ecoli
+      records: data/processed/assembled_datasets/grouped_domain_window_v3/cnnprom-prokaryotic-Ecoli/records.csv
+      records_sha256: 5b565b9f76b771ad503f8e95db316531b30305d212c0fb12555f0879e2489b5d
+      regulondb_derived: true
+      regulondb_limit: training-partition rows only (R-152, R-172, R-175)
+    - dataset_id: ipro-mp-15-pseudomonas-putida-kt2440
+      records: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-15-pseudomonas-putida-kt2440/records.csv
+      records_sha256: 5af0831f8ad68450b8beb381615956a886a0328641c359f68a874fcc3940a9a2
+  train_only_copy_sha256: recorded_at_transfer_in_the_log
+  code: the committed tree at b587683 or a later commit named in the log, sent as a tar with SHA256SUMS
+
+retention:
+  host_outputs: plan_state.json, per-job state and checkpoints, block_scores.csv
+  returned_to_workstation: plan_state.json and block_scores.csv only; checkpoints stay on the host
+  host_copy_of_training_rows: removed after the pilot unless the owner decides otherwise
+
+execution_gates:
+  training_enabled: true

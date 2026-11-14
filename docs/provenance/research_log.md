@@ -4381,6 +4381,42 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** A release that opens `training_enabled` for config `88452dd3…`, then the
   transfer to bioserver03 and the run, each authorized by the owner.
 
+## R-178 · 2026-11-14 · Final-fit pilot release (draft)
+
+- **Status.** Draft, pending owner authorization. Nothing was sent or run.
+- **Release.** `configs/final_fit_strategy_pilot_release_v1.yaml`. It targets pilot config
+  `88452dd3…` and, once authorized, opens only `training_enabled`. The scope is 90 units
+  and at most 630 fits on bioserver03 (cuda), smallest dataset first.
+- **Transfer rule.** Each `records.csv` holds test rows, so it is never sent as is. A
+  train-only copy (test rows removed, columns unchanged) is written locally, hashed, and
+  sent over ssh with SHA256SUMS. The plan is prepared on the host and pins those copies.
+  For CNNProm *E. coli*, this keeps the R-175 limit: training-partition rows only, and no
+  acquired RegulonDB file.
+- **Retention.** Checkpoints stay on the host. Only `plan_state.json` and the
+  block-score files come back. The host copy of the training rows is removed after the
+  pilot unless the owner decides otherwise.
+- **To authorize.** Set `training_enabled: true` and `status: authorized`, record the
+  date, then make the transfer and start the run, each step logged.
+
+## R-179 · 2026-11-14 · Final-fit pilot authorized, transferred, and started
+
+- **Decision (project owner).** "Authorize and run." `configs/final_fit_strategy_pilot_release_v1.yaml`
+  now has status `authorized` and `training_enabled: true` (SHA-256 `ca74c072…`). The
+  pilot config `88452dd3…` is unchanged.
+- **Transfer.** The bundle went to bioserver03 over ssh `cat`, as `pilot.tar` (SHA-256
+  `2d09f209…`), and was checked there with SHA256SUMS. Its contents are `src`, `scripts`,
+  `configs`, and `pyproject.toml` from commit `b587683`, the release, and three train-only
+  copies of the records (test rows removed, partitions train:0 to train:4 only):
+  - CDBProm *C. pneumoniae*: 646 rows, `dde9d56e…` (162 test rows not sent);
+  - CNNProm *E. coli*: 3,071 rows, `053e0ba9…` (768 not sent). These are training rows
+    only; no acquired RegulonDB file was sent;
+  - iPro-MP 15 *P. putida*: 16,477 rows, `6e0a9c6a…` (4,121 not sent).
+- **Run.** On the host, in `~/workspace/capsprom_final_fit_pilot_v1`, `prepare` wrote 90
+  units. `run --release` was started with `nohup setsid` on the RTX 3060 (pid 1073208),
+  with its log at `logs/run.log`. The first units completed within a minute.
+- **Next.** When the run ends, bring back `plan_state.json` and the block-score files,
+  apply `decide`, and log the outcome as F and R entries.
+
 ## R-180 · 2026-11-14 · R-163 point 1 approved: cluster-out transfer replaces the pooled global setting
 
 - **Decision (project owner, 2026-11-14).** Point 1 of R-163 is approved. The global setting
