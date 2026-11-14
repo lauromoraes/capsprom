@@ -4715,3 +4715,34 @@ positives come from the reference, negatives from 1990s GenBank clones.
   as R-178 states. The code copy and the release stay too. The pilot cannot be resumed on
   the host without a new transfer, which it does not need.
 - **State.** No contract, run, or gate changed.
+
+## R-191 · 2026-11-14 · Negative-control protocol v2 for the 36 prokaryotic datasets (design draft)
+
+- **Status.** Design draft, requested by the owner. Nothing ran and no control was generated.
+  No existing contract changed; version 1 stays in force outside this scope.
+- **Files.** `specs/negative_control_protocol_v2.md` and `configs/negative_control_evaluation_v3.yaml`
+  (SHA-256 `2872da3a…`; `draft_execution_blocked`, every gate false, no state). Test
+  `tests/test_negative_control_evaluation_v3.py`.
+- **Scope.** The `genomic_gc_matched` condition for the 36 prokaryotic 81-nt datasets of
+  eligibility manifest v5, for the pretraining pools (R-163) and the zero-shot test panel
+  (R-185) only. Local training, fine-tuning, and the main test keep the source negatives.
+- **Changes from version 1.**
+  - Every positive with a usable mapped locus gets a control, anchored on the declared TSS
+    index (R-184); independent verification is no longer required, and the E9 v4 status is
+    recorded per record for the R-170 sensitivity.
+  - Construction rules are those of the *E. coli* pilot (R-064 to R-067): same assembly and
+    replicon, same strand, 100-nt margin on both strands around every positive locus on the
+    assembly and every TSS of the E9 v4 maps (the RegulonDB union for *E. coli*), no overlap
+    with native negatives or other controls, no identity with any active 81-nt positive,
+    nearest GC first within 4 bases. Proposed sampling seed `20261114` and identity
+    `<dataset_id>.recon-genomic-v3`.
+  - Partitions are inherited from the `orig-common-v1` positive; a control linked across
+    partitions is replaced from its own candidate set (R-185) instead of dropping the pair
+    as the pilot did; zero cross-partition edges are required.
+  - The execution gates are rewritten for this scope: approval, a capacity inventory without
+    generation, the RegulonDB decision, a fixture-tested builder, the authorized build, an
+    independent audit, and an eligibility manifest successor for the `recon` identities.
+- **RegulonDB.** CNNProm *E. coli* and iPro-MP 10 need the RegulonDB union for their margin,
+  so their builds are local unless the owner decides otherwise.
+- **Open (owner).** Approval of the protocol, the seed, and the identity name; the RegulonDB
+  decision.

@@ -1,0 +1,320 @@
+protocol:
+  name: capsprom-negative-control-evaluation-v3
+  version: 3.0.0
+  status: draft_execution_blocked
+  supersedes: configs/negative_control_evaluation_v2.yaml
+  supersedes_sha256: a563828c8e9734343b36cf2dd3b33f61b06f46c4962d4f7087dd15aa3de96147
+  supersedes_scope: genomic_gc_matched_condition_for_the_36_prokaryotic_datasets_only
+  specification: specs/negative_control_protocol_v2.md
+  specification_v1_still_in_force_for:
+  - native
+  - synthetic_shuffle
+  - cds_derived
+  - multi_negative
+  - eukaryotic_datasets
+  - graphpro
+  - ecoli_pilot_v2
+  research_log: R-191
+  decisions:
+  - R-163
+  - R-170
+  - R-184
+  - R-185
+  - R-187
+  - R-188
+  modifies_active_confirmatory_scope: false
+  state_file: none
+inputs:
+  eligibility_manifest: configs/dataset_eligibility_manifest_v5.yaml
+  eligibility_manifest_sha256: 47dc35ffa6a4f5e3b64d4a029b6b5a845ff013fc5aa1c7967f18d1aa52244073
+  dependency_manifest: configs/dataset_dependency_manifest_v5.yaml
+  dependency_manifest_sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15
+  exclusion_contract: configs/cross_dataset_neighbor_exclusion_v2.yaml
+  exclusion_contract_sha256: 18475055bdbc19bca667328a991a3ecb2449857f68eeb147ffd98ce47d7b663e
+  orig_builds:
+  - build: configs/grouped_domain_window_build_v3.yaml
+    sha256: 7b61ca03d8fefef57901b6b3a179aa4c27137d2e1eb6a38ca8932588e6669549
+  - build: configs/grouped_domain_window_build_v6.yaml
+    sha256: 50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0
+  rules_precedent: configs/cnnprom_ecoli_genomic_control_pilot_v2.public.yaml
+  rules_precedent_sha256: a484e1b40fe34677ce6277d7a272771be27f924a708e5fd802911b60759f813c
+  rules_precedent_note: public redacted copy; the local original is pinned by the pilot itself
+  tss_audit: configs/prokaryotic_eligibility_audit_v4.yaml
+  tss_audit_sha256: 212008844b470ae67500dd4950fd60a5e0a82c56a6f0561a30a991bbf3f3f746
+  homology_grouping: configs/homology_grouping_v2.yaml
+  homology_grouping_sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
+scope:
+  condition: genomic_gc_matched
+  domain: prokaryota
+  window_nt: 81
+  dataset_count: 36
+  uses:
+  - pretraining_pools_R-163
+  - zero_shot_test_panel_R-185
+  not_used_for:
+  - local_setting
+  - fine_tuning
+  - main_test
+  datasets:
+  - dataset_id: cdbprom-prokaryotic-anabaena_sp
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-anabaena_sp.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-bacillus_amyloliquefaciens
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-bacillus_amyloliquefaciens.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-corynebacterium_glutamicum
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-corynebacterium_glutamicum.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-helicobacter_pylori
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-klebisiella_pneumoniae
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-klebisiella_pneumoniae.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-mycrobacterium_tuberculosis
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-mycrobacterium_tuberculosis.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-pseudonomas_aeruginosa
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-pseudonomas_aeruginosa.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-salmonella_typhimurium
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-streptomyces_coelicolor
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-streptomyces_coelicolor.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cdbprom-prokaryotic-synechocistis
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cdbprom-prokaryotic-synechocistis.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cnnprom-prokaryotic-Bacillus
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cnnprom-prokaryotic-Bacillus.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: cnnprom-prokaryotic-Ecoli
+    orig_build: configs/grouped_domain_window_build_v3.yaml
+    recon_identity: cnnprom-prokaryotic-Ecoli.recon-genomic-v3
+    host: local_only_regulondb
+  - dataset_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-03-burkholderia-cenocepacia-j2315
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-03-burkholderia-cenocepacia-j2315.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-04-campylobacter-jejuni-rm1221
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-04-campylobacter-jejuni-rm1221.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-09-corynebacterium-glutamicum-atcc-13032.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-10-escherichia-coli-k-12-mg1655
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3
+    host: local_only_regulondb
+  - dataset_id: ipro-mp-11-haloferax-volcanii-ds2
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-12-helicobacter-pylori-26695
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-12-helicobacter-pylori-26695.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-13-nostoc-sp-pcc-7120
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-13-nostoc-sp-pcc-7120.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-14-paenibacillus-riograndensis-sbr5
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-14-paenibacillus-riograndensis-sbr5.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-15-pseudomonas-putida-kt2440
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-16-shigella-flexneri-5a-m90t
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-16-shigella-flexneri-5a-m90t.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-17-sinorhizobium-meliloti-1021
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-17-sinorhizobium-meliloti-1021.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-20-synechococcus-elongatus-pcc-7942
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-21-thermococcus-kodakarensis-kod1
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-21-thermococcus-kodakarensis-kod1.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.recon-genomic-v3
+    host: bioserver03_allowed
+  - dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+    orig_build: configs/grouped_domain_window_build_v6.yaml
+    recon_identity: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.recon-genomic-v3
+    host: bioserver03_allowed
+positives:
+  source: orig-common-v1_records_of_builds_v3_and_v6
+  label_change: never
+  window_recropping: never
+  locus: active_coordinate_mapping_v4_or_v6_on_the_declared_assembly
+  single_locus_status: verified
+  multiple_loci:
+    rule: resolve_only_when_a_source_declared_coordinate_or_name_singles_out_one_locus_within_2_nt
+    unresolved_action: exclude_from_recon_reason_multiple_loci_unresolved
+    unresolved_loci_enter_exclusion_set: true
+  unmapped_and_R-134_exclusions: never_enter_recon
+  tss_anchor: declared_index_60_on_the_mapped_locus_no_recentring (R-184)
+  independent_tss_verification_required: false
+  e9_status_recorded_per_record: true
+controls:
+  controls_per_positive: 1
+  assembly: same_as_positive
+  replicon: same_contig_as_positive
+  length_nt: 81
+  strand: same_as_positive
+  pair_is_indivisible: true
+  exclusion_radius_nt: 100
+  exclusion_radius_rule: r_equals_upstream_60_plus_margin_40_log_R-036
+  exclusion_strands: both
+  exclusion_set:
+  - every_locus_of_every_positive_of_every_eligible_dataset_on_the_same_assembly
+  - every_tss_of_the_e9_v4_primary_maps_for_the_organism
+  - regulondb_union_for_escherichia_coli_local_only
+  native_negative_overlap: reject_any_dataset_on_the_same_assembly
+  selected_control_overlap: reject
+  strict_dna_only: true
+  contig_origin_spanning_windows: reject (R-134)
+  identity_with_positive_or_control: reject_forward_and_reverse_complement
+  identity_with_any_active_81_nt_positive: reject_forward_and_reverse_complement_over_the_36_datasets
+  selection:
+    rule: nearest_gc_first
+    maximum_gc_count_difference: 4
+    tie_order: permutation_seeded_by_sampling_seed_and_positive_locus
+    positive_order: stable_source_order
+    implementation_basis: capsprom.data.ecoli_genomic_pilot.select_nearest_gc_controls
+    log: R-066
+  sampling_seed: 20261114
+  sampling_seed_status: proposed_pending_owner_confirmation
+  failure_policy: exclude_positive_from_recon_after_exhaustive_scan_reason_no_admissible_control
+  rejection_counters_per_positive: true
+  static_capacity_check:
+    when: every_run_before_any_control_is_generated
+    reports:
+    - admissible_window_counts
+    - positives_by_nearest_available_gc_distance
+    - admissible_windows_equal_to_an_active_positive
+  residual_gc_gap: diagnostic_not_construction_input (R-066)
+  gc_only_reference: reported_beside_every_model (R-052)
+grouping_and_partitions:
+  protocol: configs/homology_grouping_v2.yaml
+  assignment_rule: positive_keeps_orig-common-v1_group_and_partition_control_inherits_both
+  native_split_recomputed: false
+  edge_records: every_native_record_of_the_dataset_plus_every_control
+  edges:
+  - alignment
+  - hamming
+  - genomic_overlap_every_locus
+  cross_partition_rule:
+    action: replace_control_with_next_admissible_candidate_of_its_own_set_same_check
+    order: seeded_order_of_selection
+    record: replacement_in_ledger
+    if_none_passes: pair_leaves_recon_panel_reason_no_partition_safe_control
+    log: R-185
+    differs_from_pilot: pilot_dropped_the_pair
+  required_cross_partition_edges: 0
+  cross_dataset_links: handled_by_exclusion_v2 (R-187, R-188)
+outputs:
+  identity_pattern: <dataset_id>.recon-genomic-v3
+  identity_status: proposed_pending_owner_confirmation
+  committed: false
+  per_dataset:
+  - records.csv
+  - pair_and_exclusion_ledger
+  - control_failures.csv
+  - replacement_log
+  - build_manifest
+  records_columns:
+  - record_id
+  - sequence
+  - label
+  - group
+  - partition
+  - pair_id
+  - e9_status
+evaluation_use:
+  pretraining_condition: genomic_gc_matched_only
+  source_negatives_in_pretraining: never
+  zero_shot_panels:
+    secondary_result: recon_test
+    sensitivity: orig-common-v1_test
+    comparison: positives_with_a_valid_pair_in_both
+  mcc_per_panel: true
+  concatenate_panels_for_one_mcc: false
+  auroc_beside_mcc_across_identities: true
+regulondb:
+  affected_datasets:
+  - cnnprom-prokaryotic-Ecoli
+  - ipro-mp-10-escherichia-coli-k-12-mg1655
+  row_level_data_leave_machine: false
+  build_host: local_unless_owner_decides_otherwise_after_compliance_check
+  outputs_to_host: pending_owner_decision
+  compliance_document: docs/regulondb_license_compliance.md
+execution_gates:
+  protocol_approved: false
+  seed_and_identity_confirmed: false
+  inventory_complete: false
+  regulondb_decision_made: false
+  builder_fixture_tested: false
+  construction_enabled: false
+  independent_audit_complete: false
+  eligibility_manifest_successor_approved: false
+  pretraining_use_enabled: false
+  zero_shot_use_enabled: false
