@@ -4700,3 +4700,18 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **State.** No contract, spec, gate, or run changed. The pilot release
   (`configs/final_fit_strategy_pilot_release_v1.yaml`) and R-178 and R-179 belong to the
   pilot stream and are still uncommitted.
+
+## R-190 · 2026-11-14 · Final-fit pilot: host copy of the training rows removed
+
+- **Decision (project owner, 2026-11-14).** Remove the host copy of the pilot's training
+  rows, as R-178 planned.
+- **Removed on bioserver03** (`~/workspace/capsprom_final_fit_pilot_v1`): the three
+  train-only `records.csv` copies, whose hashes matched R-179 before removal (CDBProm
+  *C. pneumoniae* `dde9d56e…`, CNNProm *E. coli* `053e0ba9…`, iPro-MP 15 *P. putida*
+  `6e0a9c6a…`), and the transfer bundle `pilot.tar` (`2d09f209…`), which also held them.
+  No `records.csv` or tar file is left outside `outputs/`.
+- **Kept on the host.** `outputs/final_fit_strategy_pilot_v1/` (about 11 GB): the plan, the
+  checkpoints, and the block scores (record ids, groups, labels, and scores, no sequences),
+  as R-178 states. The code copy and the release stay too. The pilot cannot be resumed on
+  the host without a new transfer, which it does not need.
+- **State.** No contract, run, or gate changed.
