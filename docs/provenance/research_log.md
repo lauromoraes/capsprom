@@ -4266,3 +4266,85 @@ positives come from the reference, negatives from 1990s GenBank clones.
   Arabidopsis TATA 4,343, 0, 4; Arabidopsis non-TATA 17,225, 1, 9. Changed records are almost all
   negatives (Human 3,556 of 0 vs 52 of 1; Mouse non-TATA 2,475 vs 3; the others 290, 37, 121
   negatives and no positives). Outputs remain on bioserver03.
+
+## R-174 · 2026-11-14 · Final-fit strategy pilot (design)
+
+- **Status.** Design draft requested by the owner, pending approval. Nothing ran, and no
+  contract, state, or gate changed.
+- **Question.** After inner-fold selection, how should the evaluated model be produced?
+  The three strategies are A, the current refit for the lower-median fold best epoch;
+  B, a refit early-stopped on a grouped holdout; and C, an ensemble of the inner-fold
+  best checkpoints. C costs only inference, because every fold job already saves its best
+  checkpoint.
+- **Design.** `specs/final_fit_strategy_pilot.md` and
+  `configs/final_fit_strategy_pilot_v1.yaml` (draft, gates false). No test partition is
+  read. Each of the 5 existing inner folds of train(D) serves in turn as the pilot block,
+  with 4-fold selection on the rest. A, B, and C are scored on the block with MCC as the
+  primary measure, plus AUPRC, Brier, calibration, seed stability, and GPU time. The
+  decision rule is fixed before execution: C if it is non-inferior to A within 0.01 MCC
+  in every dataset; B only if it beats A by more than 0.01; otherwise A.
+- **Proposed.** Three datasets of different sizes (a small CDBProm dataset, CNNProm
+  *E. coli* run locally because of RegulonDB, and a large iPro-MP dataset), CapsProm and
+  CNNProm, seeds 42 to 44, and h ∈ {0.10, 0.20}, about 630 fits in total.
+- **Open (owner).** Datasets, seeds, h, δ, and approval. The outcome only feeds a
+  successor of the `final_fit` rule (training contract, R-163 point 3).
+
+## R-175 · 2026-11-14 · Final-fit strategy pilot approved; host bioserver03
+
+- **Decision (project owner).** The design of R-174 is approved as proposed, including
+  the datasets by size class, CapsProm and CNNProm, seeds 42 to 44, h ∈ {0.10, 0.20}, and
+  δ = 0.01. Every run is on bioserver03, on the GPU.
+- **RegulonDB.** As in R-152 and R-172, only CNNProm *E. coli* training-partition panels go
+  to the host, never an acquired RegulonDB file. No test partition is sent or read.
+- **Change.** `configs/final_fit_strategy_pilot_v1.yaml` now has status
+  `design_approved_execution_blocked` with the approval fields, host bioserver03 on cuda,
+  and `owner_design_approval: true`. `training_enabled` stays false. The spec states the
+  approval and the host.
+- **Next.** Name the three concrete datasets and the CapsProm configuration, write the
+  pilot runner, and test it on fixtures. The release (materialization, transfer, and
+  training) needs its own authorization.
+
+## R-176 · 2026-11-14 · Final-fit pilot: datasets and models
+
+- **Decision (project owner).** The three pilot datasets are CDBProm *C. pneumoniae*
+  (small, 808 records), CNNProm *E. coli* (medium, 3,839), and iPro-MP 15 *P. putida*
+  KT2440 (large, 20,598; primary scope, largest homology group 2.8%). *B. japonicum* was
+  set aside because its largest group holds 8.4% of its records and would unbalance the
+  rotations. The choice rests on size and fold balance only, not on any model result.
+- **Models.** CapsProm uses the pilot reference
+  `configs/capsprom_basic_canonical_gpu_execution_v4.yaml`. CNNProm uses `cnnprom_table2`
+  on *E. coli* and `cnnprom_usual` on the other two, by rule C1.
+- **Change.** `configs/final_fit_strategy_pilot_v1.yaml` (SHA-256 `88452dd3…`). The other
+  approved settings are unchanged, and `training_enabled` stays false.
+- **Next.** The pilot runner, with fixture tests, then a separately authorized release.
+
+## R-177 · 2026-11-14 · Final-fit pilot runner
+
+- **Code.** `src/capsprom/final_fit_pilot.py` and `scripts/run_final_fit_pilot.py`
+  (`prepare`, `run`, `decide`).
+  - **Records.** The runner reads each pilot dataset's grouped-build `records.csv`, with
+    the hash pinned in the plan. Test rows are skipped while the file is read and are
+    never kept, scored, or written.
+  - **Units.** One unit is a (dataset, model, seed, rotation k). It runs 4 inner jobs
+    (`run_training_with_validation`), A (`run_fixed_epoch_training` at the lower-median
+    best epoch), and B at each h with a grouped, label-stratified holdout of whole
+    homology groups (seed `seed + 1000·k`). It then scores A, B, and C (the mean positive
+    score of the 4 inner best checkpoints) on pilot block k.
+  - **Scores and metrics.** Block scores are written per record. The metrics are MCC at
+    a positive score above 0.5 (exact ties go to class 0, as in `raw_score_argmax`),
+    AUPRC, Brier, and calibration slope. For CapsProm, the positive score is the relative
+    capsule length, which is not a calibrated probability.
+  - **Decision.** `decide` applies the rule of R-174.
+  - **Resumability.** The plan is rewritten atomically after each job, and completed
+    jobs are skipped.
+  - **Gate.** Training is blocked unless the config gate is open, or a release opens
+    `training_enabled` only.
+  - **CNNProm.** It uses the layered model, with `cnnprom_table2_ecoli` on *E. coli* and
+    `cnnprom_usual` elsewhere, and the G1 training settings.
+- **Tests.** `tests/test_final_fit_pilot.py` uses fixtures on CPU with 2 epochs. It covers
+  test-row exclusion, the grouped holdout, the tie rule, the gate and release checks, a
+  full unit with resume, and the decision.
+- **Declared choice.** The pilot logs to its plan and output files, not to MLflow. It is
+  exploratory and selects only the final-fit rule.
+- **Next.** A release that opens `training_enabled` for config `88452dd3…`, then the
+  transfer to bioserver03 and the run, each authorized by the owner.

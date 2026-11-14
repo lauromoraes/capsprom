@@ -1,0 +1,64 @@
+contract:
+  name: final-fit-strategy-pilot-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: 2026-11-14
+  approved_by: project_owner
+  approval_log: R-175
+  research_log: R-174
+  specification: specs/final_fit_strategy_pilot.md
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: exploratory comparison of the final-fit rule; output is a recommendation for a successor training contract
+
+inputs:
+  training_contract: configs/prokaryotic_orig_common_training_v1.yaml
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  eligibility_manifest: configs/dataset_eligibility_manifest_v5.yaml
+  partitions: existing inner folds of train(D) in the grouped builds; test partitions never read
+
+strategies:
+  A_refit_fixed_epoch: refit on pilot training rows for the lower-median fold best epoch (current rule)
+  B_refit_holdout: early-stopped fit on pilot training rows minus a grouped, label-stratified holdout of fraction h; best checkpoint by MCC
+  C_fold_ensemble: mean predicted probability of the best checkpoint of each inner fold job
+
+design:
+  pilot_block: rotation k over the 5 existing inner folds; fold k scored, the other 4 used for training
+  inner_selection_within_rotation: 4-fold cross-validation over the remaining folds
+  training_rules: inherited from training_contract.training.established (MCC, patience 15, maximum 50 epochs)
+  holdout_seed: seed + 1000 * k
+  threshold: 0.5 on probability
+  datasets:
+    - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae, size_class: small, records: 808, build: configs/grouped_domain_window_build_v3.yaml}
+    - {dataset_id: cnnprom-prokaryotic-Ecoli, size_class: medium, records: 3839, build: configs/grouped_domain_window_build_v3.yaml}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440, size_class: large, records: 20598, build: configs/grouped_domain_window_build_v6.yaml}
+  datasets_log: R-176
+  models:
+    capsprom: {configuration: configs/capsprom_basic_canonical_gpu_execution_v4.yaml, sha256: e2c244d8b1d2559e11c35f4eb01778439fbdb54630af912f99c3ba4b87a8cdc2}
+    cnnprom: {cnnprom-prokaryotic-Ecoli: cnnprom_table2, others: cnnprom_usual (C1)}
+  proposed:
+    seeds: [42, 43, 44]
+    holdout_fractions: [0.10, 0.20]
+  host:
+    all_datasets: bioserver03
+    device: cuda
+    regulondb_limit: only CNNProm E. coli training-partition panels go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
+
+measures:
+  primary: pilot_block_mcc
+  secondary: [auprc, brier, calibration_slope, between_seed_sd_mcc, gpu_seconds]
+  pairing: (dataset, model, seed, rotation)
+  aggregation: rotations and seeds within dataset, then median across datasets with a homology-group bootstrap interval
+
+decision:
+  proposed:
+    delta_mcc: 0.01
+    adopt_C: median C-A >= -delta in every dataset and model, and between-seed SD not larger than A
+    adopt_B: median B-A > +delta across datasets and >= 0 in every dataset
+    otherwise: keep A
+    tie_order: [C, A, B]
+  fixed_before_execution: true
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false
