@@ -1,8 +1,26 @@
+import csv
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 
-from capsprom.data.recon_build import ReconPositive, build_pairs, control_id, pair_rows, resolve_loci
-from capsprom.data.recon_capacity import window_sequence
+from capsprom.data.homology_grouping import GroupingRecord
+from capsprom.data.recon_build import (
+    OUTPUT_FILES,
+    ReconPositive,
+    build_dataset,
+    build_pairs,
+    control_edges,
+    control_id,
+    pair_rows,
+    resolve_loci,
+)
+from capsprom.data.recon_capacity import domain_window, window_sequence
 
 
 def test_resolve_loci_picks_one_copy_only_within_a_replicon() -> None:
@@ -89,3 +107,98 @@ def test_inputs_that_do_not_match_the_locus_are_excluded() -> None:
 def test_round_limit_stops_a_non_converging_edge_function() -> None:
     with pytest.raises(RuntimeError):
         _build(lambda pairs: [(control_id("p1"), "n2")], max_rounds=3)
+
+
+def _orig_rows() -> list[dict]:
+    rows = [{"record_id": p.record_id, "sequence": p.sequence, "label": "1", "group": p.group, "partition": p.partition}
+            for p in POSITIVES]
+    rows.append({"record_id": "multi", "sequence": "A" * 81, "label": "1", "group": "g-m", "partition": "test"})
+    rows.append({"record_id": "none", "sequence": "C" * 81, "label": "1", "group": "g-x", "partition": "train:0"})
+    rows.append({"record_id": "n1", "sequence": CONTIG[14_000:14_081], "label": "0", "group": "g-n1", "partition": "test"})
+    rows.append({"record_id": "n2", "sequence": CONTIG[16_000:16_081], "label": "0", "group": "g-n2", "partition": "train:0"})
+    return rows
+
+
+def _loci() -> dict:
+    loci = {p.record_id: [("c", *domain_window(p.tss, p.strand), p.strand)] for p in POSITIVES}
+    loci["multi"] = [("c", 100, 181, "+"), ("plasmid", 100, 181, "+")]
+    return loci
+
+
+def _dataset(out: Path, alignment_fn, withhold: bool = False) -> dict:
+    return build_dataset(
+        out, genome=GENOME, orig_rows=_orig_rows(), loci_of=_loci(),
+        native_loci={"n1": [("c", 14_000, 14_081, "+")], "n2": [("c", 16_000, 16_081, "+")]},
+        e9_status={"p1": "independently_verified"}, tss_index=60, exclusion_tss=EXCLUSION,
+        blocked={"c": [(14_000, 14_081), (16_000, 16_081)]}, forbidden_sequences=[], alignment_fn=alignment_fn,
+        rules={"seed": 20261114, "radius": 100, "max_gc": 4, "max_rounds": 100, "hamming_fraction": 0.2, "min_shared": 1},
+        withhold_e9_status=withhold, provenance={"config_sha256": "x"},
+    )
+
+
+def test_build_dataset_writes_every_output_once_with_reasons_and_hashes(tmp_path) -> None:
+    calls = []
+
+    def align(records, round_number):
+        calls.append(round_number)
+        ids = {r.record_id for r in records}
+        assert {"n1", "n2", control_id("p1")} <= ids  # natives plus controls
+        # Round 1 links p1's control to a train record; the native-native edge is ignored.
+        return {(control_id("p1"), "n2"), ("n1", "n2")} if round_number == 1 else {("n1", "n2")}
+
+    out = tmp_path / "ds.recon-genomic-v3"
+    manifest = _dataset(out, align)
+    assert calls == [1, 2] and manifest["rounds"] == 2 and manifest["replacements"] == 1
+    assert manifest["pairs"] == 3 and manifest["positives"] == 5
+    assert manifest["excluded_by_reason"] == {"multiple_loci_cross_replicon": 1, "no_locus": 1}
+    assert manifest["edges_touching_controls_by_round"][0]["alignment"] == 1
+    assert manifest["edges_touching_controls_by_round"][1]["alignment"] == 0
+    assert sorted(p.name for p in out.iterdir()) == sorted([*OUTPUT_FILES, "build_manifest.json"])
+    assert not (tmp_path / ".staging-ds.recon-genomic-v3").exists()
+    for name in OUTPUT_FILES:
+        assert manifest["outputs"][name] == hashlib.sha256((out / name).read_bytes()).hexdigest()
+    with (out / "records.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert [r["label"] for r in rows] == ["1", "0"] * 3
+    assert {r["e9_status"] for r in rows if r["pair_id"] == "p1"} == {"independently_verified"}
+    with (out / "replacement_log.csv").open(encoding="utf-8", newline="") as handle:
+        log = list(csv.DictReader(handle))
+    assert [(r["round"], r["positive_id"], r["linked_partitions"]) for r in log] == [("1", "p1", "train:0")]
+    assert json.loads((out / "build_manifest.json").read_text(encoding="utf-8"))["pairs"] == 3
+    with pytest.raises(FileExistsError):
+        _dataset(out, align)
+
+
+def test_regulondb_datasets_withhold_the_e9_status_from_records(tmp_path) -> None:
+    out = tmp_path / "ecoli.recon-genomic-v3"
+    manifest = _dataset(out, lambda records, round_number: set(), withhold=True)
+    with (out / "records.csv").open(encoding="utf-8", newline="") as handle:
+        assert {r["e9_status"] for r in csv.DictReader(handle)} == {"withheld_local"}
+    with (out / "pair_ledger.csv").open(encoding="utf-8", newline="") as handle:
+        assert "independently_verified" in {r["e9_status"] for r in csv.DictReader(handle)}
+    assert manifest["transferable_files"] == ["records.csv"]
+
+
+def test_control_edges_keep_only_edges_that_touch_a_control() -> None:
+    pairs = _build(lambda pairs: []).pairs
+    control = pairs[0]
+    natives = [GroupingRecord("twin", control.control_sequence, 0, "twin"),
+               GroupingRecord("a", "A" * 81, 0, "a"), GroupingRecord("b", "A" * 81, 0, "b")]
+    native_loci = {"near": [(control.positive.contig, control.control_start + 80, control.control_start + 161, "-")],
+                   "a": [("c", 0, 81, "+")], "b": [("c", 40, 121, "+")]}
+    edges = control_edges(natives, native_loci, pairs, lambda records, r: {("a", "b")}, 1,
+                          hamming_fraction=0.2, min_shared=1)
+    assert edges["alignment"] == set()
+    assert ("twin", control.control_id) in {tuple(sorted(e)) for e in edges["hamming"]} or \
+        (control.control_id, "twin") in edges["hamming"]
+    assert all("a" not in e or "b" not in e for e in edges["hamming"])
+    assert {tuple(sorted(e)) for e in edges["genomic_overlap"]} == {tuple(sorted((control.control_id, "near")))}
+
+
+def test_entry_point_refuses_to_run_while_gates_are_closed() -> None:
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run([sys.executable, "scripts/build_recon_genomic_v1.py", "--mmseqs", "missing"],
+                            cwd=root, capture_output=True, text=True, check=False,
+                            env={**os.environ, "PYTHONPATH": str(root / "src")})
+    assert result.returncode != 0 and "execution gates closed" in result.stderr
+    assert "construction_enabled" in result.stderr

@@ -6,7 +6,8 @@ build:
   protocol: configs/negative_control_evaluation_v3.yaml
   protocol_sha256: ab701bc799aeddea3b805c93594762cb21fee5cfb75184ab974ce5175635fdef
   specification: specs/negative_control_protocol_v2.md
-  builder: capsprom.data.recon_build.build_pairs
+  builder: capsprom.data.recon_build.build_dataset
+  entry_point: scripts/build_recon_genomic_v1.py
   state_file: none
   resumable_per_dataset: true
   output_root: data/processed/assembled_datasets/recon_genomic_v3
@@ -24,6 +25,8 @@ inputs:
     sha256: 50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0
   homology_grouping: configs/homology_grouping_v2.yaml
   homology_grouping_sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
+  mmseqs2_binary_sha256: b7ef6e0e33df5dd4fa9cf988cbd8b4988c11a3a1255d2c377f13e1bb40c157fb  # as builds v3 and v6
+  e9_record_statuses: per_dataset_sources audit output_dir, each records.csv pinned by its summary JSON
 rules:
   copied_from: configs/negative_control_evaluation_v3.yaml
   positives: orig-common-v1_label_1_records_with_a_single_or_same_replicon_resolved_locus_whose_window_equals_the_record
@@ -39,7 +42,7 @@ rules:
   maximum_gc_count_difference: 4
   selection: nearest_gc_first_seeded_tie_order
   sampling_seed: 20261114
-  sampling_seed_status: proposed_pending_owner_confirmation
+  sampling_seed_status: confirmed_by_owner (R-199)
   forbidden_identity: every_81_nt_positive_of_the_36_datasets_forward_and_reverse_complement
   partition: inherit_orig-common-v1_group_and_partition
   cross_partition: replace_from_own_candidates_until_zero_edges (R-185)
@@ -252,13 +255,11 @@ hosts:
   regulondb_option: a_build_local_send_recon_panels  # R-198
   local_build_panels_to_bioserver03: after_run_authorization_without_regulondb_derived_ledger
 to_implement_before_any_run:
-- 'entry point scripts/build_recon_genomic_v1.py: input pinning, edge composition from homology grouping v2, outputs,
-  atomic per-dataset state'
 - independent audit of the outputs (gate 6 of the protocol)
 execution_gates:
   protocol_approved: true
   inventory_reviewed: false
   regulondb_decision_made: true
   builder_fixture_tested: true
-  entry_point_fixture_tested: false
+  entry_point_fixture_tested: true
   construction_enabled: false

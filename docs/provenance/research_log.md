@@ -4916,3 +4916,46 @@ positives come from the reference, negatives from 1990s GenBank clones.
   pretraining, and zero-shot gates. Next: the real-data entry point
   `scripts/build_recon_genomic_v1.py` and the independent audit.
 - **State.** No control, build, transfer, or run.
+
+## R-200 · 2026-11-15 · Recon build entry point (protocol v2, gate 4)
+
+- **Request (owner, 2026-11-15).** "Write entry point."
+- **Code.** `scripts/build_recon_genomic_v1.py` and three additions to
+  `src/capsprom/data/recon_build.py`:
+  - `resolve_positives`: the locus of each `orig-common-v1` positive (R-194);
+  - `control_edges`: the homology grouping v2 edges (alignment, Hamming, and every-locus
+    genomic overlap) among every native record and every control, keeping the edges that
+    touch a control;
+  - `build_dataset`: one dataset's outputs (`records.csv`, `pair_ledger.csv`,
+    `exclusions.csv`, `replacement_log.csv`, `build_manifest.json`), written to a staging
+    folder and moved by one rename, manifest last, never over an existing folder.
+
+  `build_pairs` now also keeps the rejection counters per pair and a replacement log.
+- **Inputs pinned per dataset.** The protocol, the E9 v4 config and per-record statuses
+  (each `records.csv` against its summary JSON), the inventory config, homology grouping v2,
+  the MMseqs2 binary (`b7ef6e0e…`, as builds v3 and v6), and the `orig-common-v1`
+  `records.csv` and `loci.csv` against their build manifest. The exclusion set and blocked
+  intervals are recomputed exactly as in the inventory (R-192). Forbidden identities are
+  every positive of the 36 datasets.
+- **RegulonDB (R-198).** The two E. coli datasets withhold the E9 status from
+  `records.csv` (`withheld_local`) and list only `records.csv` as transferable;
+  `--skip-regulondb` leaves them out on a remote host.
+- **Checks.** Fixture tests in `tests/test_recon_build.py`:
+  - every output written once, with its hash;
+  - replacement over two rounds;
+  - the exclusion reasons;
+  - withheld status;
+  - edge filtering;
+  - refusal while gates are closed.
+
+  A pin check over the 36 real datasets, which built nothing, found every input present
+  and matching. E9 statuses cover every positive except 6 in CDBProm *H. pylori* and 1 in
+  CDBProm *P. aeruginosa*, which get an empty status.
+- **Config.** `configs/recon_genomic_build_v1.yaml` (SHA-256 `f96b523b…`, no state):
+  - it names the entry point and the MMseqs2 pin;
+  - the seed is confirmed (R-199);
+  - gate `entry_point_fixture_tested` is set true.
+
+  Still closed: `inventory_reviewed` and `construction_enabled`. The independent audit
+  (gate 6) remains to be written.
+- **State.** No control, build, or run.

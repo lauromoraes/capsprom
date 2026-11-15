@@ -8,17 +8,28 @@ partition is replaced by the next admissible candidate of its own positive (R-18
 positive left without one leaves the panel with a reason. Labels never change.
 
 Edges are supplied by the caller (``edge_fn``), so fixtures can test the rule without
-MMseqs2; the real builder composes the homology grouping v2 edges.
+MMseqs2; ``control_edges`` composes the homology grouping v2 edges from an alignment
+function, and ``build_dataset`` writes one dataset's outputs atomically
+(``scripts/build_recon_genomic_v1.py``).
 """
 
 from __future__ import annotations
 
+import csv
+import hashlib
+import json
+import os
+import shutil
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from .ecoli_genomic_pilot import admissible_windows, cross_partition_links, select_nearest_gc_controls
+from .genomic_overlap_audit import every_locus_overlap_edges
 from .graphpro_reconstruction import TssLocus
-from .recon_capacity import WINDOW, window_sequence
+from .homology_grouping import GroupingRecord, hamming_edges
+from .recon_capacity import WINDOW, anchor_tss, window_sequence
 
 
 @dataclass(frozen=True)
@@ -41,6 +52,9 @@ class ReconPair:
     control_start: int
     gc_distance: int
     replacements: int
+    attempts: int = 0
+    rejected_control_overlap: int = 0
+    rejected_sequence_identity: int = 0
 
 
 @dataclass
@@ -49,6 +63,7 @@ class ReconBuild:
     excluded: dict[str, str] = field(default_factory=dict)  # positive id -> reason
     rounds: int = 0
     replacements: int = 0
+    replacement_log: list[dict] = field(default_factory=list)
 
 
 EdgeFn = Callable[[Sequence[ReconPair]], Iterable[tuple[str, str]]]
@@ -119,7 +134,8 @@ def build_pairs(
             for c in chosen:
                 pid = c.pair.positive_locus.identifier
                 pairs.append(ReconPair(by_id[pid], control_id(pid), c.pair.negative.sequence, c.pair.negative_start,
-                                       c.gc_distance, len(banned.get(pid, ()))))
+                                       c.gc_distance, len(banned.get(pid, ())), c.pair.sampling_attempts,
+                                       c.pair.rejected_control_overlap, c.pair.rejected_sequence_identity))
         for pid in failures:
             build.excluded[pid] = "no_partition_safe_control" if banned.get(pid) else "no_admissible_control"
         partition = dict(native_partition)
@@ -134,6 +150,9 @@ def build_pairs(
         for pair in pairs:
             if pair.control_id in links:
                 banned.setdefault(pair.positive.record_id, set()).add(pair.control_start)
+                build.replacement_log.append({"round": build.rounds, "positive_id": pair.positive.record_id,
+                                              "replaced_start": pair.control_start,
+                                              "linked_partitions": ";".join(links[pair.control_id])})
 
 
 def pair_rows(build: ReconBuild) -> list[dict]:
@@ -146,3 +165,169 @@ def pair_rows(build: ReconBuild) -> list[dict]:
         rows.append({"record_id": p.record_id, "sequence": p.sequence.upper(), "label": 1, **common})
         rows.append({"record_id": pair.control_id, "sequence": pair.control_sequence, "label": 0, **common})
     return rows
+
+
+def resolve_positives(
+    rows: Iterable[Mapping[str, str]],
+    loci_of: Mapping[str, Sequence[tuple[str, int, int, str]]],
+    tss_index: int,
+    e9_status: Mapping[str, str],
+) -> tuple[list[ReconPositive], dict[str, str], dict[str, str]]:
+    """Positives of an ``orig-common-v1`` table with their locus (protocol v2 §2, R-194).
+
+    Returns the positives that can receive a control, the excluded ones with a reason, and
+    the locus status of every positive. ``loci_of`` holds the mapping loci of each source
+    record; the TSS sits at ``tss_index`` of that record in transcription order.
+    """
+
+    positives, excluded, status = [], {}, {}
+    for row in rows:
+        if int(row["label"]) != 1:
+            continue
+        rid = row["record_id"]
+        status[rid], locus = resolve_loci(loci_of.get(rid, []))
+        if locus is None:
+            excluded[rid] = status[rid]
+            continue
+        contig, start, end, strand = locus
+        positives.append(ReconPositive(rid, row["sequence"], contig, anchor_tss(start, end, strand, tss_index), strand,
+                                       row["group"], row["partition"], e9_status.get(rid, "")))
+    return positives, excluded, status
+
+
+AlignmentFn = Callable[[Sequence[GroupingRecord], int], set[tuple[str, str]]]
+
+
+def control_edges(
+    natives: Sequence[GroupingRecord],
+    native_loci: Mapping[str, Sequence[tuple[str, int, int, str]]],
+    pairs: Sequence[ReconPair],
+    alignment_fn: AlignmentFn,
+    round_number: int,
+    *,
+    hamming_fraction: float,
+    min_shared: int,
+) -> dict[str, set[tuple[str, str]]]:
+    """Homology grouping v2 edges that touch a control, by source.
+
+    The edge records are every native record of the dataset plus every control
+    (protocol v2 §4): alignment, strand-invariant Hamming, and every-locus genomic overlap.
+    Native-to-native edges are left out, because the native split already holds them.
+    """
+
+    controls = [GroupingRecord(p.control_id, p.control_sequence, 0, p.positive.record_id) for p in pairs]
+    ids = {c.record_id for c in controls}
+    records = [*natives, *controls]
+    loci = dict(native_loci)
+    loci.update({p.control_id: [(p.positive.contig, p.control_start, p.control_start + WINDOW, p.positive.strand)]
+                 for p in pairs})
+    edges = {
+        "alignment": alignment_fn(records, round_number),
+        "hamming": hamming_edges(records, hamming_fraction),
+        "genomic_overlap": every_locus_overlap_edges(loci, min_shared),
+    }
+    return {name: {e for e in found if (e[0] in ids or e[1] in ids) and e[0] != e[1]} for name, found in edges.items()}
+
+
+RECORD_FIELDS = ["record_id", "sequence", "label", "group", "partition", "pair_id", "e9_status"]
+LEDGER_FIELDS = ["positive_id", "control_id", "contig", "tss", "strand", "locus_status", "control_start", "control_end",
+                 "gc_distance", "replacements", "attempts", "rejected_control_overlap", "rejected_sequence_identity",
+                 "group", "partition", "e9_status"]
+OUTPUT_FILES = ("records.csv", "pair_ledger.csv", "exclusions.csv", "replacement_log.csv")
+
+
+def build_dataset(
+    out_dir: Path,
+    *,
+    genome: Mapping[str, str],
+    orig_rows: Sequence[Mapping[str, str]],
+    loci_of: Mapping[str, Sequence[tuple[str, int, int, str]]],
+    native_loci: Mapping[str, Sequence[tuple[str, int, int, str]]],
+    e9_status: Mapping[str, str],
+    tss_index: int,
+    exclusion_tss: Mapping[str, Iterable[int]],
+    blocked: Mapping[str, Iterable[tuple[int, int]]],
+    forbidden_sequences: Iterable[str],
+    alignment_fn: AlignmentFn,
+    rules: Mapping[str, object],
+    withhold_e9_status: bool,
+    provenance: Mapping[str, object],
+) -> dict:
+    """Build one dataset's ``recon`` panel and write it atomically to ``out_dir``.
+
+    Files go to a staging folder beside ``out_dir``, ``build_manifest.json`` last, and the
+    folder is moved in one rename; an existing ``out_dir`` is never overwritten.
+    ``withhold_e9_status`` keeps a RegulonDB-derived status out of ``records.csv`` (R-198);
+    the local ledger keeps it.
+    """
+
+    out_dir = Path(out_dir)
+    if out_dir.exists():
+        raise FileExistsError(f"{out_dir} exists; outputs are immutable")
+    staging = out_dir.parent / f".staging-{out_dir.name}"
+    shutil.rmtree(staging, ignore_errors=True)
+    staging.mkdir(parents=True)
+    positives, excluded, locus_status = resolve_positives(orig_rows, loci_of, tss_index, e9_status)
+    natives = [GroupingRecord(r["record_id"], r["sequence"].upper(), int(r["label"]), r["record_id"]) for r in orig_rows]
+    partition = {r["record_id"]: r["partition"] for r in orig_rows}
+    edge_log: list[dict[str, int]] = []
+
+    def edge_fn(pairs: Sequence[ReconPair]) -> set[tuple[str, str]]:
+        by_source = control_edges(natives, native_loci, pairs, alignment_fn, len(edge_log) + 1,
+                                  hamming_fraction=float(rules["hamming_fraction"]), min_shared=int(rules["min_shared"]))
+        edge_log.append({name: len(found) for name, found in by_source.items()})
+        return set().union(*by_source.values())
+
+    build = build_pairs(genome, positives, exclusion_tss, blocked, partition, edge_fn,
+                        seed=int(rules["seed"]), radius=int(rules["radius"]), max_gc=int(rules["max_gc"]),
+                        forbidden_sequences=forbidden_sequences, max_rounds=int(rules["max_rounds"]))
+    excluded.update(build.excluded)
+
+    rows = pair_rows(build)
+    if withhold_e9_status:
+        rows = [{**r, "e9_status": "withheld_local"} for r in rows]
+    _write_csv(staging / "records.csv", rows, RECORD_FIELDS)
+    _write_csv(staging / "pair_ledger.csv", [{
+        "positive_id": p.positive.record_id, "control_id": p.control_id, "contig": p.positive.contig,
+        "tss": p.positive.tss, "strand": p.positive.strand, "locus_status": locus_status[p.positive.record_id],
+        "control_start": p.control_start, "control_end": p.control_start + WINDOW, "gc_distance": p.gc_distance,
+        "replacements": p.replacements, "attempts": p.attempts, "rejected_control_overlap": p.rejected_control_overlap,
+        "rejected_sequence_identity": p.rejected_sequence_identity, "group": p.positive.group,
+        "partition": p.positive.partition, "e9_status": p.positive.e9_status,
+    } for p in build.pairs], LEDGER_FIELDS)
+    _write_csv(staging / "exclusions.csv", [{"positive_id": k, "reason": v} for k, v in sorted(excluded.items())],
+               ["positive_id", "reason"])
+    _write_csv(staging / "replacement_log.csv", build.replacement_log,
+               ["round", "positive_id", "replaced_start", "linked_partitions"])
+    positives_total = len(locus_status)
+    if len(build.pairs) + len(excluded) != positives_total:
+        raise RuntimeError("every positive must end paired or excluded with a reason")
+    manifest = {
+        **provenance,
+        "positives": positives_total,
+        "pairs": len(build.pairs),
+        "pairs_by_partition": dict(sorted(Counter(p.positive.partition for p in build.pairs).items())),
+        "excluded_by_reason": dict(sorted(Counter(excluded.values()).items())),
+        "locus_status": dict(sorted(Counter(locus_status.values()).items())),
+        "gc_distance": {str(k): v for k, v in sorted(Counter(p.gc_distance for p in build.pairs).items())},
+        "rounds": build.rounds,
+        "replacements": build.replacements,
+        "edges_touching_controls_by_round": edge_log,
+        "e9_status_in_records": "withheld_local" if withhold_e9_status else "copied",
+        "transferable_files": ["records.csv"] if withhold_e9_status else [*OUTPUT_FILES, "build_manifest.json"],
+        "outputs": {name: _sha256(staging / name) for name in OUTPUT_FILES},
+    }
+    (staging / "build_manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(staging, out_dir)
+    return manifest
+
+
+def _write_csv(path: Path, rows: Sequence[Mapping[str, object]], fields: Sequence[str]) -> None:
+    with Path(path).open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(fields), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
