@@ -5107,3 +5107,37 @@ positives come from the reference, negatives from 1990s GenBank clones.
   match. A mismatch stops the run for review.
 - **State.** Config and gates unchanged (`configs/recon_genomic_build_v1.yaml`
   `c183004d…`).
+
+## R-205 · 2026-11-15 · Modeling methodology draft and the parsimony rule for G3
+
+- **Draft.** `specs/modeling_methodology.md` (design draft, modeling stream). It
+  consolidates the model roster and roles, the input and architecture matrix, the
+  hyperparameter-optimization rules, and the prioritized comparisons, and it lists open
+  decisions M-1 to M-17. Dataset lists, identities, and partitions are inputs from the
+  data stream and are not redefined. Only M-17 is decided; the rest of the draft awaits
+  owner review.
+- **Decision (project owner, 2026-11-15), M-17.** The capsule models should be as lean as
+  possible. Two rules apply it, with one tolerance δ = 0.01 inner MCC (the margin of
+  R-174):
+  - *Rule A, screening analysis.* A configuration's score is the median across datasets of
+    its fold-0 best inner MCC. The equivalent set holds the configurations within δ of the
+    best score; the lean set is its half with the fewest parameters (at least 8
+    configurations, or all if fewer). The proposed frozen space takes the range of the
+    lean set on the size axes (`convolution_filters`, `primary_channels`, `primary_dim`,
+    `primary_kernel`, `primary_stride`) and the range of the equivalent set on the other
+    axes. The owner still approves the space (R-151).
+  - *Rule B, the lock.* The locked configuration of a study is the completed five-fold
+    trial with the fewest trainable parameters among those within δ of the study's best
+    criterion; equal counts go to the lower trial number. This supersedes the tie rule of
+    `specs/model_group_selection_protocol.md` (within 0.005 MCC).
+- **Not changed.** The approved screening sample of 64 configurations
+  (`configs/capsprom_g3_screening_v1.yaml`, `84d9b6fa…`) and its ranges; no parameter cap.
+- **Declared consequences.** "Best CapsProm" (R-149) now means the smallest CapsProm
+  within 0.01 inner MCC of the best found. Median pruning cuts by score alone, so a lean
+  trial below the median at a rung cannot be locked. If the reference configuration falls
+  outside the frozen space it is not enqueued as trial 0 and stays a descriptive arm.
+  Whether the rule holds for the larger iPro-MP datasets is part of M-11. Every G3 against
+  G1 contrast reports both parameter counts.
+- **State.** Decided before any screening score, search, or test result. No model output
+  informed the decision. No config, contract, state, run, or gate changed. The selection
+  protocol spec is updated with its other pending changes (R-180), under its own entry.
