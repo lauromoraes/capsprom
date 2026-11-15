@@ -93,17 +93,7 @@ def prepare_canonical_neural_plan(config_path: Path, output_dir: Path) -> dict[s
         if len(matches) != 1:
             raise ValueError(f"{dataset_id} must resolve to exactly one training file")
         train_path = matches[0]
-        data_config = DataConfig(
-            train_csv=train_path,
-            test_csv=train_path,
-            sequence_column="sequence",
-            label_column="label",
-            sequence_length=81,
-            alphabet=("A", "C", "G", "T"),
-            max_train_samples=None,
-            max_test_samples=None,
-            random_seed=fold_seed,
-        )
+        data_config = _data_config(train_path, raw, random_seed=fold_seed)
         split = read_dataset(train_path, data_config, max_samples=None)
         manifest_path = output_dir / "fold_manifests" / f"{dataset_id}.csv"
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -159,6 +149,23 @@ def prepare_canonical_neural_plan(config_path: Path, output_dir: Path) -> dict[s
     }
     write_json_atomic(state_path, state)
     return state
+
+
+def _data_config(path: Path, raw: Mapping[str, Any], random_seed: int = 42) -> DataConfig:
+    """Reader settings for one model-ready file; the window length is the contract's."""
+
+    model_input = _mapping(_mapping(raw, "model"), "input")
+    return DataConfig(
+        train_csv=path,
+        test_csv=path,
+        sequence_column="sequence",
+        label_column="label",
+        sequence_length=int(model_input.get("sequence_length", 81)),
+        alphabet=("A", "C", "G", "T"),
+        max_train_samples=None,
+        max_test_samples=None,
+        random_seed=random_seed,
+    )
 
 
 def _mapping(raw: Mapping[str, Any], key: str) -> Mapping[str, Any]:
@@ -400,17 +407,7 @@ def _run_canonical_inner_fold_job_locked(
         raise ValueError("canonical training dataset hash changed")
     if sha256_file(manifest_path) != dataset["fold_manifest_sha256"]:
         raise ValueError("canonical fold manifest hash changed")
-    data_config = DataConfig(
-        train_csv=train_path,
-        test_csv=train_path,
-        sequence_column="sequence",
-        label_column="label",
-        sequence_length=81,
-        alphabet=("A", "C", "G", "T"),
-        max_train_samples=None,
-        max_test_samples=None,
-        random_seed=42,
-    )
+    data_config = _data_config(train_path, raw)
     split = read_dataset(train_path, data_config, max_samples=None)
     assignments = _read_fold_assignments(manifest_path)
     validation_mask = [assignments[row_id] == fold for row_id in split.row_ids]
@@ -615,17 +612,7 @@ def run_canonical_final_fit_job(
     train_path = root / dataset["train_path"]
     if sha256_file(train_path) != dataset["train_sha256"]:
         raise ValueError("canonical training dataset hash changed")
-    data_config = DataConfig(
-        train_csv=train_path,
-        test_csv=train_path,
-        sequence_column="sequence",
-        label_column="label",
-        sequence_length=81,
-        alphabet=("A", "C", "G", "T"),
-        max_train_samples=None,
-        max_test_samples=None,
-        random_seed=42,
-    )
+    data_config = _data_config(train_path, raw)
     training = read_dataset(train_path, data_config, max_samples=None)
     job_dir = output_dir / "jobs" / dataset_id / f"seed-{seed}" / "final-fit"
     training_config = _canonical_training_config(raw, seed, job_dir)
@@ -769,17 +756,7 @@ def run_canonical_external_inference_job(
     if sha256_file(training_config.state_path) != job.get("training_state_sha256"):
         raise ValueError("persisted final training-state hash changed")
 
-    data_config = DataConfig(
-        train_csv=evaluation_csv,
-        test_csv=evaluation_csv,
-        sequence_column="sequence",
-        label_column="label",
-        sequence_length=81,
-        alphabet=("A", "C", "G", "T"),
-        max_train_samples=None,
-        max_test_samples=None,
-        random_seed=42,
-    )
+    data_config = _data_config(evaluation_csv, raw)
     evaluation_sha256 = sha256_file(evaluation_csv)
     evaluation = read_dataset(evaluation_csv, data_config, max_samples=None)
     prediction = predict_capsprom_checkpoint(evaluation.sequences, training_config)
@@ -960,17 +937,7 @@ def _run_fixture_final_fit_job_locked(
     train_path = root / dataset["train_path"]
     if sha256_file(train_path) != dataset["train_sha256"]:
         raise ValueError("canonical training dataset hash changed")
-    data_config = DataConfig(
-        train_csv=train_path,
-        test_csv=evaluation_csv,
-        sequence_column="sequence",
-        label_column="label",
-        sequence_length=81,
-        alphabet=("A", "C", "G", "T"),
-        max_train_samples=None,
-        max_test_samples=None,
-        random_seed=42,
-    )
+    data_config = _data_config(train_path, raw)
     training = read_dataset(train_path, data_config, max_samples=None)
     job_dir = output_dir / "jobs" / dataset_id / f"seed-{seed}" / "final-fit-fixture"
     training_config = _canonical_training_config(raw, seed, job_dir)

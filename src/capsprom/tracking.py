@@ -1,5 +1,6 @@
 """Tracking-store path resolution shared by experiment runners."""
 
+from functools import cache
 from importlib.metadata import version
 from pathlib import Path
 import platform
@@ -25,7 +26,10 @@ def resolve_tracking_uri(config: ExperimentConfig) -> str:
     return path.resolve().as_uri()
 
 
-def _first_line(command: list[str]) -> str:
+@cache
+def _first_line(command: tuple[str, ...]) -> str:
+    """First output line of a command, read once per process."""
+
     try:
         result = subprocess.run(command, capture_output=True, text=True, timeout=10, check=True)
     except (OSError, subprocess.SubprocessError):
@@ -43,12 +47,12 @@ def log_run_environment(client: Any, run_id: str, device: str) -> None:
     tags = {
         "capsprom.device": gpu or device,
         "capsprom.driver": _first_line(
-            ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"]
+            ("nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader")
         ),
         "capsprom.cuda_runtime": str(torch.version.cuda),
         "capsprom.python": platform.python_version(),
         "capsprom.library_versions": " ".join(f"{name}=={version(name)}" for name in libraries),
-        "capsprom.git_commit": _first_line(["git", "rev-parse", "HEAD"]),
+        "capsprom.git_commit": _first_line(("git", "rev-parse", "HEAD")),
     }
     for name, value in tags.items():
         client.set_tag(run_id, name, value)

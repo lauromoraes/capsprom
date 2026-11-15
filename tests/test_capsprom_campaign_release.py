@@ -147,6 +147,48 @@ def test_tranche_runner_expands_seed_list_in_order(tmp_path, monkeypatch) -> Non
     assert (tmp_path / "job.exit").read_text() == "0\n"
 
 
+def test_tranche_runner_in_process_runs_the_same_jobs_and_stops_on_failure(
+    tmp_path, monkeypatch
+) -> None:
+    pytest.importorskip("torch")
+    import capsprom.canonical_neural as canonical
+    import scripts.run_bounded_canonical_tranche as runner
+
+    root = Path(__file__).resolve().parents[1]
+    release = root / "configs/capsprom_campaign_release_v6.yaml"
+    calls = []
+
+    def job(contract, output_dir, dataset_id, seed, fold, *, release_path):
+        calls.append((seed, fold, release_path))
+        if (seed, fold) == (101, 1):
+            raise ValueError("simulated job failure")
+        return {"seed": seed, "fold": fold}
+
+    monkeypatch.setattr(canonical, "run_canonical_inner_fold_job", job)
+    monkeypatch.setattr(
+        runner.subprocess, "run", lambda *args, **kwargs: pytest.fail("spawned a process")
+    )
+    monkeypatch.setattr(
+        runner.sys,
+        "argv",
+        [
+            "runner",
+            "--contract", "contract.yaml",
+            "--release", str(release),
+            "--output-dir", str(tmp_path),
+            "--exit-code-path", str(tmp_path / "job.exit"),
+            "--in-process",
+        ],
+    )
+
+    assert runner.main() == 2
+    assert calls == [(71, fold, release) for fold in range(5)] + [
+        (101, 0, release),
+        (101, 1, release),
+    ]
+    assert (tmp_path / "job.exit").read_text() == "2\n"
+
+
 def test_final_fit_release_v1_opens_only_the_180_v4_final_fits() -> None:
     from capsprom.data.loading import sha256_file
 

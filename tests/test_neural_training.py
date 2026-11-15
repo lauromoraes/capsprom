@@ -7,9 +7,13 @@ torch = pytest.importorskip("torch")
 
 from capsprom.models.capsprom import CapsPromConfig  # noqa: E402
 from capsprom.neural_training import (  # noqa: E402
+    MODEL_ADAPTERS,
+    ModelAdapter,
     NeuralTrainingConfig,
     SimulatedFixedEpochInterruption,
+    _shuffled_batches,
     encode_one_hot,
+    register_model,
     run_fixed_epoch_training,
     run_training_only,
     run_training_with_validation,
@@ -270,3 +274,104 @@ def test_fixed_epoch_training_resume_is_exact(tmp_path: Path) -> None:
         torch.equal(continuous_model[name], resumed_model[name])
         for name in continuous_model
     )
+
+
+def test_vectorized_one_hot_matches_the_per_symbol_reference() -> None:
+    sequences = ["ACGTTGCA", " acgtacgt\n", "TTTTAAAA"]
+    reference = torch.stack(
+        [
+            torch.nn.functional.one_hot(
+                torch.tensor(["ACGT".index(symbol) for symbol in sequence.strip().upper()]), 4
+            ).float()
+            for sequence in sequences
+        ]
+    )
+    encoded = encode_one_hot(sequences, 8)
+    assert encoded.dtype == torch.float32
+    assert torch.equal(encoded, reference)
+    with pytest.raises(ValueError, match="sequence 1 contains a non-ACGT symbol"):
+        encode_one_hot(["ACGT", "ACNT"], 4)
+    with pytest.raises(ValueError, match="sequence 0 contains a non-ACGT symbol"):
+        encode_one_hot(["ACGÃ"], 4)
+    with pytest.raises(ValueError, match="sequence 1 has length 3"):
+        encode_one_hot(["ACGT", "ACG"], 4)
+
+
+def test_shuffled_batches_repeat_the_default_loader_sequence() -> None:
+    """The indexed loader must not change which rows form each batch, in any epoch."""
+
+    from torch.utils.data import DataLoader, TensorDataset
+
+    features = torch.arange(23 * 3, dtype=torch.float32).reshape(23, 3)
+    targets = torch.arange(23)
+    default_generator = torch.Generator().manual_seed(13)
+    default = DataLoader(
+        TensorDataset(features, targets), batch_size=4, shuffle=True, generator=default_generator
+    )
+    indexed_generator = torch.Generator().manual_seed(13)
+    indexed = _shuffled_batches(features, targets, 4, indexed_generator, torch.device("cpu"))
+    for _ in range(3):
+        expected = list(default)
+        observed = list(indexed)
+        assert len(expected) == len(observed) == 6
+        for (expected_x, expected_y), (observed_x, observed_y) in zip(expected, observed):
+            assert torch.equal(expected_x, observed_x)
+            assert torch.equal(expected_y, observed_y)
+        # Resume restores this state, so both loaders must also consume it identically.
+        assert torch.equal(default_generator.get_state(), indexed_generator.get_state())
+
+
+def test_registered_model_trains_without_engine_changes(tmp_path: Path) -> None:
+    """Minimal example of `docs/extension_guide.md`: one adapter, no engine edit."""
+
+    class MeanPoolClassifier(torch.nn.Module):
+        def __init__(self, channels: int) -> None:
+            super().__init__()
+            self.linear = torch.nn.Linear(channels, 2)
+
+        def forward(self, one_hot):
+            return self.linear(one_hot.mean(dim=1))
+
+    def loss(model, features, labels, config):
+        logits = model(features)
+        return torch.nn.functional.cross_entropy(logits, labels), logits
+
+    register_model(
+        "example_mean_pool",
+        ModelAdapter(
+            build=lambda config: MeanPoolClassifier(config.capsule.input_channels),
+            loss=loss,
+            decide=lambda logits: logits.argmax(1),
+        ),
+    )
+    try:
+        with pytest.raises(ValueError, match="already registered"):
+            register_model("example_mean_pool", MODEL_ADAPTERS["example_mean_pool"])
+        config = NeuralTrainingConfig(
+            model_name="example_mean_pool",
+            random_seed=7,
+            validation_fraction=0.2,
+            batch_size=4,
+            learning_rate=0.05,
+            maximum_epochs=3,
+            patience=3,
+            checkpoint_path=tmp_path / "best.pt",
+            state_path=tmp_path / "state.json",
+            capsule=CapsPromConfig(sequence_length=28, decoder_mode="disabled"),
+            reconstruction_weight=0.0,
+        )
+        result = run_training_with_validation(
+            ["A" * 28] * 8 + ["C" * 28] * 8,
+            [0] * 8 + [1] * 8,
+            ["A" * 28, "C" * 28] * 2,
+            [0, 1] * 2,
+            config,
+            "example-manifest",
+            0,
+        )
+        state = json.loads(config.state_path.read_text(encoding="utf-8"))
+        assert result.epochs_completed == 3
+        assert state["contract"]["model_name"] == "example_mean_pool"
+        assert "validation_mcc" in state["history"][0]
+    finally:
+        del MODEL_ADAPTERS["example_mean_pool"]

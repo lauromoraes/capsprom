@@ -302,6 +302,9 @@ external test only when gates open.
 - **Change neural training**: `neural_training.py` (keep `_serializable_contract` stable), new
   config, `tests/test_neural_training.py` / `test_canonical_neural.py` / `test_cnnprom_baseline.py`.
 - **Change an architecture**: `models/capsprom.py` or `models/cnnprom.py` and the matching spec.
+- **Add a model, representation, or strategy**: `docs/extension_guide.md` (neural models
+  register a `ModelAdapter` in `neural_training.py`). Benchmark and equivalence probe:
+  `scripts/benchmark_neural_training.py`; audit in `docs/experiment_infrastructure_audit.md`.
 - **Add a feature encoding**: `features/` + `features/builder.py` + `specs/feature_architecture.md`.
 - **Add a CLI command**: `cli.py`; logic in a domain module, not `experiment.py`.
 - **Model groups on the 13 prokaryotic datasets**: `specs/model_group_selection_protocol.md`

@@ -1016,6 +1016,17 @@ Current state:
   CNNProm, local (per dataset) and global (pooled model), with Optuna TPE and fold pruning
   for CapsProm; no CNN search (`specs/model_group_selection_protocol.md`). D3 deferred (R-148); D4 seed 42 (R-150); D6 K 50, S 10, axes and screening design (R-151). Screening ranges, Sobol seed, and host (R-152). Screening config drafted (R-153); reader and screening runner built (R-154). Training contract and screening config approved (R-155). Next: the materialization and screening releases, each authorized, and the screening analysis; then D8
   (the R-100 exclusion for the global setting), then screening and the G3 contract.
+- Completed (2026-11-15): audit of the training infrastructure
+  (`docs/experiment_infrastructure_audit.md`). Result-preserving changes: vectorized
+  one-hot encoding, indexed on-device batches, one validation forward pass, a model
+  adapter registry (`docs/extension_guide.md`), and `--in-process` tranche drivers (a
+  synthetic five-fold tranche fell from 104-124 s to 64 s on the local CPU). Engine
+  outputs are bit-identical; fold jobs match within `1.2e-7` with equal selection. No
+  contract, state, gate, or dataset changed. The authorized synthetic benchmark on
+  the `bioserver03` RTX 3060 gave bit-identical results, 1.05 to 1.3 times faster
+  epochs, and a five-fold tranche in 6.9 s instead of 24.8 s with `--in-process`; the
+  CUDA resume-equivalence harness passed with zero differences.
+- Next: use `--in-process` in the next released tranche and record its wall time.
 
 ## Phase 5: Interpretability and Thesis Artifacts
 

@@ -9,7 +9,7 @@ import hashlib
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Callable, Sequence
 
 import numpy as np
 import torch
@@ -21,7 +21,7 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import train_test_split
 from torch import Tensor, nn
-from torch.utils.data import DataLoader, TensorDataset
+from torch.utils.data import BatchSampler, DataLoader, RandomSampler, TensorDataset
 
 from .models.capsprom import (
     CapsProm,
@@ -46,6 +46,32 @@ CNNPROM_MODELS = (CnnProm, CnnPromLayered)
 
 class SimulatedFixedEpochInterruption(RuntimeError):
     """Test-only interruption after an atomic fixed-epoch checkpoint."""
+
+
+@dataclass(frozen=True)
+class ModelAdapter:
+    """What the training engine needs from one model family.
+
+    `loss` returns the scalar loss and the raw forward output, so validation reuses one
+    forward pass; `decide` maps that output to class decisions. See
+    `docs/extension_guide.md` for how to add a model.
+    """
+
+    build: Callable[["NeuralTrainingConfig"], nn.Module]
+    loss: Callable[[nn.Module, Tensor, Tensor, "NeuralTrainingConfig"], tuple[Tensor, Any]]
+    decide: Callable[[Any], Tensor]
+    validation_extras: Callable[[Any, Tensor, Tensor], dict[str, float]] | None = None
+
+
+MODEL_ADAPTERS: dict[str, ModelAdapter] = {}
+
+
+def register_model(name: str, adapter: ModelAdapter) -> None:
+    """Make `model_name=name` trainable by every runner built on this engine."""
+
+    if name in MODEL_ADAPTERS:
+        raise ValueError(f"model {name!r} is already registered")
+    MODEL_ADAPTERS[name] = adapter
 
 
 @dataclass(frozen=True)
@@ -74,16 +100,8 @@ class NeuralTrainingConfig:
     cnnprom_layered: CnnPromLayeredConfig | None = None
 
     def __post_init__(self) -> None:
-        allowed = {
-            "cnn_control",
-            "capsprom_original_1c",
-            "capsprom_2c",
-            "capsprom_basic",
-            "cnnprom_ecoli",
-            "cnnprom_layered",
-        }
-        if self.model_name not in allowed:
-            raise ValueError(f"model_name must be one of {sorted(allowed)}")
+        if self.model_name not in MODEL_ADAPTERS:
+            raise ValueError(f"model_name must be one of {sorted(MODEL_ADAPTERS)}")
         if (self.model_name == "cnnprom_ecoli") != (self.cnnprom is not None):
             raise ValueError("the cnnprom architecture belongs to model_name='cnnprom_ecoli' only")
         if (self.model_name == "cnnprom_layered") != (self.cnnprom_layered is not None):
@@ -160,33 +178,27 @@ class NeuralPredictionResult:
 def encode_one_hot(sequences: Sequence[str], sequence_length: int) -> Tensor:
     """Encode strict ACGT sequences in the canonical A,C,G,T channel order."""
 
-    alphabet = {symbol: index for index, symbol in enumerate("ACGT")}
-    encoded = torch.zeros((len(sequences), sequence_length, 4), dtype=torch.float32)
+    cleaned = []
     for row, raw in enumerate(sequences):
         sequence = raw.strip().upper()
         if len(sequence) != sequence_length:
             raise ValueError(f"sequence {row} has length {len(sequence)}; expected {sequence_length}")
-        try:
-            indices = torch.tensor([alphabet[symbol] for symbol in sequence], dtype=torch.long)
-        except KeyError as exc:
-            raise ValueError(f"sequence {row} contains a non-ACGT symbol") from exc
-        encoded[row] = torch.nn.functional.one_hot(indices, num_classes=4).float()
-    return encoded
+        cleaned.append(sequence)
+    # One byte per symbol; anything outside ASCII becomes "?" and fails the alphabet check.
+    symbols = np.frombuffer(
+        "".join(cleaned).encode("ascii", "replace"), dtype=np.uint8
+    ).reshape(len(cleaned), sequence_length)
+    codes = np.full(256, -1, dtype=np.int64)
+    codes[np.frombuffer(b"ACGT", dtype=np.uint8)] = np.arange(4)
+    indices = codes[symbols]
+    invalid = (indices < 0).any(axis=1)
+    if invalid.any():
+        raise ValueError(f"sequence {int(invalid.argmax())} contains a non-ACGT symbol")
+    return torch.from_numpy((indices[..., None] == np.arange(4)).astype(np.float32))
 
 
 def build_neural_model(config: NeuralTrainingConfig) -> nn.Module:
-    if config.model_name == "cnn_control":
-        return SequenceCnnControl(
-            sequence_length=config.capsule.sequence_length,
-            input_channels=config.capsule.input_channels,
-            filters=config.capsule.convolution_filters,
-            kernel_size=config.capsule.convolution_kernel,
-        )
-    if config.cnnprom is not None:
-        return CnnProm(config.cnnprom)
-    if config.cnnprom_layered is not None:
-        return CnnPromLayered(config.cnnprom_layered)
-    return CapsProm(config.capsule)
+    return MODEL_ADAPTERS[config.model_name].build(config)
 
 
 def run_training_only(
@@ -303,12 +315,8 @@ def run_fixed_epoch_training(
     features = encode_one_hot(sequences, config.capsule.sequence_length)
     targets = torch.as_tensor(labels, dtype=torch.long)
     generator = torch.Generator().manual_seed(config.random_seed)
-    loader = DataLoader(
-        TensorDataset(features, targets),
-        batch_size=config.batch_size,
-        shuffle=True,
-        generator=generator,
-    )
+    loader = _shuffled_batches(features, targets, config.batch_size, generator, device)
+    adapter = MODEL_ADAPTERS[config.model_name]
     model = build_neural_model(config).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=config.learning_rate)
     scheduler = _build_learning_rate_scheduler(optimizer, config)
@@ -330,16 +338,7 @@ def run_fixed_epoch_training(
         start_epoch = int(latest["epoch"]) + 1
 
     for epoch in range(start_epoch, epochs + 1):
-        model.train()
-        total_loss = 0.0
-        for batch_features, batch_labels in loader:
-            batch_features = batch_features.to(device)
-            batch_labels = batch_labels.to(device)
-            optimizer.zero_grad(set_to_none=True)
-            loss = _loss(model, batch_features, batch_labels, config)
-            loss.backward()
-            optimizer.step()
-            total_loss += float(loss.detach()) * len(batch_labels)
+        total_loss = _train_epoch(model, adapter, loader, optimizer, config)
         history.append({"epoch": epoch, "training_loss": total_loss / len(targets)})
         if scheduler is not None:
             scheduler.step()
@@ -444,13 +443,11 @@ def _run_training_tensors(
             )
     device = _resolve_device(config.device)
     generator = torch.Generator().manual_seed(config.random_seed)
-    train_loader = DataLoader(
-        TensorDataset(train_features, train_targets),
-        batch_size=config.batch_size,
-        shuffle=True,
-        generator=generator,
+    train_loader = _shuffled_batches(
+        train_features, train_targets, config.batch_size, generator, device
     )
     validation = (validation_features.to(device), validation_targets.to(device))
+    adapter = MODEL_ADAPTERS[config.model_name]
     model = build_neural_model(config).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=config.learning_rate)
     scheduler = _build_learning_rate_scheduler(optimizer, config)
@@ -481,16 +478,7 @@ def _run_training_tensors(
 
     for epoch in range(start_epoch, config.maximum_epochs + 1):
         epoch_learning_rate = float(optimizer.param_groups[0]["lr"])
-        model.train()
-        training_loss = 0.0
-        for batch_features, batch_labels in train_loader:
-            batch_features = batch_features.to(device)
-            batch_labels = batch_labels.to(device)
-            optimizer.zero_grad(set_to_none=True)
-            loss = _loss(model, batch_features, batch_labels, config)
-            loss.backward()
-            optimizer.step()
-            training_loss += float(loss.detach()) * len(batch_labels)
+        training_loss = _train_epoch(model, adapter, train_loader, optimizer, config)
         validation_metrics = _validate(model, validation, config)
         validation_mcc = validation_metrics["validation_mcc"]
         history.append(
@@ -554,35 +542,134 @@ def _build_learning_rate_scheduler(
     return None
 
 
-def _loss(model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrainingConfig) -> Tensor:
-    if isinstance(model, CapsProm):
-        return capsprom_loss(
-            model(features, labels=labels),
-            labels,
-            features,
-            config.reconstruction_weight,
-            config.reconstruction_reduction,
-        )
-    if isinstance(model, CNNPROM_MODELS):
-        return cnnprom_loss(model(features), labels)
+def _shuffled_batches(
+    features: Tensor,
+    targets: Tensor,
+    batch_size: int,
+    generator: torch.Generator,
+    device: torch.device,
+) -> DataLoader:
+    """Shuffled batches in the index order of `DataLoader(shuffle=True, generator=...)`.
+
+    The tensors go to the device once and each batch is one indexed read, instead of
+    one read per row, a stack, and a host-to-device copy. The sampler and the generator
+    draws are those of the default loader, so the batch sequence is unchanged.
+    """
+
+    dataset = TensorDataset(features.to(device), targets.to(device))
+    sampler = BatchSampler(
+        RandomSampler(dataset, generator=generator), batch_size, drop_last=False
+    )
+    return DataLoader(dataset, sampler=sampler, batch_size=None, generator=generator)
+
+
+def _train_epoch(
+    model: nn.Module,
+    adapter: ModelAdapter,
+    loader: DataLoader,
+    optimizer: torch.optim.Optimizer,
+    config: NeuralTrainingConfig,
+) -> float:
+    """Run one epoch and return the sum of per-batch mean losses weighted by batch size."""
+
+    model.train()
+    losses: list[tuple[Tensor, int]] = []
+    for batch_features, batch_labels in loader:
+        optimizer.zero_grad(set_to_none=True)
+        loss, _ = adapter.loss(model, batch_features, batch_labels, config)
+        loss.backward()
+        optimizer.step()
+        losses.append((loss.detach(), len(batch_labels)))
+    # Read the losses after the epoch so an accelerator is not synchronized every step.
+    total = 0.0
+    for loss, size in losses:
+        total += float(loss) * size
+    return total
+
+
+def _capsule_loss(
+    model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrainingConfig
+) -> tuple[Tensor, Any]:
+    output = model(features, labels=labels)
+    loss = capsprom_loss(
+        output, labels, features, config.reconstruction_weight, config.reconstruction_reduction
+    )
+    return loss, output
+
+
+def _capsule_decide(output: Any) -> Tensor:
+    scores = output.scores
+    return (scores[:, 0] >= 0.5).long() if scores.shape[1] == 1 else scores.argmax(1)
+
+
+def _capsule_extras(output: Any, labels: Tensor, predictions: Tensor) -> dict[str, float]:
+    if output.scores.shape[1] != 2:
+        return {}
+    return _capsule_score_metrics(output.scores, labels, predictions)
+
+
+def _cnnprom_loss(
+    model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrainingConfig
+) -> tuple[Tensor, Any]:
+    outputs = model(features)
+    return cnnprom_loss(outputs, labels), outputs
+
+
+def _logit_loss(
+    model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrainingConfig
+) -> tuple[Tensor, Any]:
     logits = model(features)
-    return torch.nn.functional.binary_cross_entropy_with_logits(logits, labels.float())
+    return torch.nn.functional.binary_cross_entropy_with_logits(logits, labels.float()), logits
+
+
+_CAPSULE_ADAPTER = ModelAdapter(
+    build=lambda config: CapsProm(config.capsule),
+    loss=_capsule_loss,
+    decide=_capsule_decide,
+    validation_extras=_capsule_extras,
+)
+for _name in ("capsprom_original_1c", "capsprom_2c", "capsprom_basic"):
+    register_model(_name, _CAPSULE_ADAPTER)
+register_model(
+    "cnn_control",
+    ModelAdapter(
+        build=lambda config: SequenceCnnControl(
+            sequence_length=config.capsule.sequence_length,
+            input_channels=config.capsule.input_channels,
+            filters=config.capsule.convolution_filters,
+            kernel_size=config.capsule.convolution_kernel,
+        ),
+        loss=_logit_loss,
+        decide=lambda logits: (torch.sigmoid(logits) >= 0.5).long(),
+    ),
+)
+register_model(
+    "cnnprom_ecoli",
+    ModelAdapter(
+        build=lambda config: CnnProm(config.cnnprom),
+        loss=_cnnprom_loss,
+        decide=lambda outputs: outputs.argmax(1),
+    ),
+)
+register_model(
+    "cnnprom_layered",
+    ModelAdapter(
+        build=lambda config: CnnPromLayered(config.cnnprom_layered),
+        loss=_cnnprom_loss,
+        decide=lambda outputs: outputs.argmax(1),
+    ),
+)
 
 
 def _validate(
     model: nn.Module, validation: tuple[Tensor, Tensor], config: NeuralTrainingConfig
 ) -> dict[str, float | int]:
     features, labels = validation
+    adapter = MODEL_ADAPTERS[config.model_name]
     model.eval()
     with torch.no_grad():
-        loss = _loss(model, features, labels, config)
-        if isinstance(model, CapsProm):
-            scores = model(features).scores
-            predictions = (scores[:, 0] >= 0.5).long() if scores.shape[1] == 1 else scores.argmax(1)
-        elif isinstance(model, CNNPROM_MODELS):
-            predictions = model(features).argmax(1)
-        else:
-            predictions = (torch.sigmoid(model(features)) >= 0.5).long()
+        loss, output = adapter.loss(model, features, labels, config)
+        predictions = adapter.decide(output)
     true = labels.detach().cpu().numpy()
     predicted = predictions.detach().cpu().numpy()
     tn, fp, fn, tp = confusion_matrix(true, predicted, labels=[0, 1]).ravel()
@@ -596,8 +683,8 @@ def _validate(
         "validation_false_negative": int(fn),
         "validation_true_positive": int(tp),
     }
-    if isinstance(model, CapsProm) and scores.shape[1] == 2:
-        metrics.update(_capsule_score_metrics(scores, labels, predictions))
+    if adapter.validation_extras is not None:
+        metrics.update(adapter.validation_extras(output, labels, predictions))
     return metrics
 
 
