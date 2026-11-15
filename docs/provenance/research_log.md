@@ -4800,3 +4800,62 @@ positives come from the reference, negatives from 1990s GenBank clones.
   Test `tests/test_recon_genomic_build_config.py`.
 - **Open (owner).** Approval of protocol v2 (seed `20261114`, identity name), the RegulonDB
   option of R-192, and the inventory review; then the entry point and a run authorization.
+
+
+## R-195 · 2026-11-14 · TSS map convention check before any positive-window correction
+
+- **Request (owner, 2026-11-14).** Check whether the E9 offsets of the positives are real
+  before deciding whether to correct the window of `recon` positives. Nothing was built and
+  no record was read; only maps and assemblies.
+- **Method.** `scripts/check_tss_map_convention.py` reads every E9 v4 map on its pinned
+  assembly and reports the purine fraction at offsets -3..+3 of each map TSS on its strand;
+  run on this machine (two RegulonDB maps, aggregates only).
+- **Result (F-197).** 25 of 27 maps carry the TSS signature at their own coordinate, so
+  where they give offset 0 the windows sit on the TSS. The *S. flexneri* map does not mark
+  the TSS base under any one-base convention, and the *B. japonicum* map is
+  strand-dependent.
+- **Consequence for the correction.** No dataset has evidence of a real shift of its
+  windows: the only uniform offset (*S. flexneri*, F-192) is measured against a map whose
+  convention is unresolved. Re-centring there would move the windows to a position that is
+  not shown to be the TSS. R-184 (no re-centring) stands; no correction is proposed.
+- **Open.** Whether the *S. flexneri* and *B. japonicum* E9 statuses keep their meaning
+  (their `extraction_verified` records agree with a map of unresolved convention) is an
+  owner decision for the R-170 sensitivity. The window-side check (purine at index 60 of
+  training positives only) would test the windows directly; not run, pending the owner.
+
+## R-196 · 2026-11-14 · Window-side TSS check on training positives
+
+- **Request (owner, 2026-11-14).** "Run the check." Purine fraction at offsets -10..+10 of
+  index 60 in the training positives of builds v3 and v6 (partitions train:0 to train:4);
+  no test row, no model output. Aggregates in `outputs/reports/tss_window_convention_train_v1.json`.
+- **Result (F-198).** The declared anchor holds in 31 of 36 datasets. CNNProm *B. subtilis*
+  has a uniform +1 shift. Four datasets (CDBProm *B. amyloliquefaciens*, iPro-MP 02, 15,
+  16) carry no TSS signature near index 60, so their anchor is not shown to be a TSS within
+  a few bases. iPro-MP 10 looks mixed.
+- **Reading.** A correction is supported for CNNProm *B. subtilis* only. For the four
+  datasets without a signature, re-centring has no target. R-184 is unchanged until the
+  owner decides.
+- **Options for the owner.** (1) Keep R-184 and add the five datasets to the reported
+  anchor limitations and to the offset stratification. (2) A `recon` sensitivity that
+  re-extracts CNNProm *B. subtilis* windows at index 61. (3) Exclude the four
+  no-signature datasets from the R-170 verified-TSS sensitivity, whatever their E9 status.
+
+## R-197 · 2026-11-14 · Anchor findings: options 1 and 3 of R-196
+
+- **Decision (owner, 2026-11-14).** "Prossiga com 1 e 3, como sugerido." Option 2 (a
+  re-extracted CNNProm *B. subtilis* sensitivity) is not adopted: it would correct one small
+  dataset and break its match with the fine-tuning windows.
+- **Option 1.** R-184 stands: no window is re-centred. Five datasets are reported as anchor
+  limitations and enter the offset stratification as their own class:
+  - CNNProm *B. subtilis*: uniform +1 shift (F-198);
+  - CDBProm *B. amyloliquefaciens*, iPro-MP 02, iPro-MP 15, iPro-MP 16: no TSS signature
+    near index 60 (F-198).
+- **Option 3.** The four no-signature datasets are excluded from the R-170 verified-TSS
+  sensitivity, whatever their E9 v4 status. Their records keep the status in the ledger;
+  only the sensitivity filter changes. Labels, partitions, and builds are unchanged.
+- **Supporting view.** Sequence logos of the training positives of the four datasets
+  (`outputs/reports/tss_nosignal_logos_train_v1.png`, not committed) show no index-60 promoter;
+  iPro-MP 16 carries a strong downstream motif at +1..+10, noted as a possible shortcut
+  signal in its limitation.
+- **Pending.** The text of the limitations and the R-170 filter enter the next version of
+  the protocol and evaluation contract that read them; no contract with state is edited.
