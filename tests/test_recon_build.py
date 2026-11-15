@@ -20,7 +20,9 @@ from capsprom.data.recon_build import (
     control_edges,
     control_hamming_edges,
     control_id,
+    KmerIndex,
     pair_rows,
+    replacement_targets,
     resolve_loci,
 )
 from capsprom.data.recon_capacity import domain_window, window_sequence
@@ -249,3 +251,81 @@ def test_entry_point_refuses_to_run_while_gates_are_closed(tmp_path) -> None:
                             env={**os.environ, "PYTHONPATH": str(root / "src")})
     assert result.returncode != 0 and "execution gates closed" in result.stderr
     assert "construction_enabled" in result.stderr
+
+
+# ---- build config v2 options (F-199, R-206) ----
+
+def test_replacement_targets_take_one_side_of_a_control_edge_blind_to_partition() -> None:
+    a, b, c = control_id("p1"), control_id("p2"), control_id("p3")
+    partition = {a: "test", b: "train:0", c: "train:1", "n": "train:0", "m": "test"}
+    targets = replacement_targets(partition, [a, b, c], [(a, b), (c, "n"), ("n", "m")], seed=20261114)
+    assert c in targets  # an edge to a native always replaces the control
+    assert len(targets & {a, b}) == 1  # one side of the control-control edge
+    swapped = {**partition, a: "train:0", b: "test"}
+    assert replacement_targets(swapped, [a, b, c], [(a, b), (c, "n")], seed=20261114) == targets
+    assert replacement_targets({a: "test", b: "test"}, [a, b], [(a, b)], seed=1) == set()  # same partition
+
+
+def test_kmer_family_starts_match_a_brute_force_search_on_both_strands() -> None:
+    rng = np.random.default_rng(5)
+    unit = "".join(rng.choice(list("ACGT"), 120))
+    left, mid, right = ("".join(rng.choice(list("ACGT"), n)) for n in (700, 900, 600))
+    contig = left + unit + mid + reverse_complement(unit) + right
+    k, w = 21, 81
+    index = KmerIndex(contig, k)
+    start = 700 + 10  # a window inside the first copy
+
+    def canon(s):
+        return min(s, reverse_complement(s))
+
+    own = {canon(contig[start + i:start + i + k]) for i in range(w - k + 1)}
+    brute = {s for s in range(len(contig) - w + 1)
+             if own & {canon(contig[s + i:s + i + k]) for i in range(w - k + 1)}}
+    found = index.family_starts(start, w)
+    assert found == brute
+    second = 700 + 120 + 900
+    assert any(second - w < s < second + 120 for s in found)  # the reverse-complement copy is banned
+    assert all(abs(s - start) < 200 or second - w < s < second + 120 for s in found)
+
+
+def test_one_side_rule_replaces_a_single_control_of_a_linked_pair() -> None:
+    first = {p.positive.record_id: p.control_start for p in _build(lambda pairs: []).pairs}
+
+    def edges(pairs):
+        now = {p.positive.record_id: p.control_start for p in pairs}
+        both = now["p1"] == first["p1"] and now["p2"] == first["p2"]
+        return [(control_id("p1"), control_id("p2"))] if both else []
+
+    two = _build(edges)
+    one = _build(edges, one_side=True)
+    assert two.replacements == 2 and one.replacements == 1 and one.rounds == 2
+    moved = [p.positive.record_id for p in one.pairs if p.control_start != first[p.positive.record_id]]
+    assert len(moved) == 1 and moved[0] in {"p1", "p2"}
+
+
+def test_family_ban_moves_the_next_control_to_another_family() -> None:
+    first = {p.positive.record_id: p for p in _build(lambda pairs: []).pairs}
+    replaced = first["p1"].control_start
+
+    def edges(pairs):
+        return [(control_id("p1"), "n2")] if any(
+            p.positive.record_id == "p1" and p.control_start == replaced for p in pairs) else []
+
+    build = _build(edges, one_side=True, family_kmer=21, max_replacements=50)
+    new = {p.positive.record_id: p for p in build.pairs}["p1"]
+    k = 21
+
+    def kmers(s):
+        return {min(s[i:i + k], reverse_complement(s[i:i + k])) for i in range(len(s) - k + 1)}
+
+    old_window = CONTIG[replaced:replaced + 81]
+    assert new.control_start != replaced and not kmers(old_window) & kmers(CONTIG[new.control_start:new.control_start + 81])
+    assert build.replacement_log[0]["family_banned_starts"] >= 1 and new.replacements == 1
+
+
+def test_replacement_cap_excludes_a_positive_that_stays_linked() -> None:
+    build = _build(lambda pairs: [(control_id("p1"), "n2")] if any(p.positive.record_id == "p1" for p in pairs) else [],
+                   one_side=True, family_kmer=21, max_replacements=2)
+    assert build.excluded == {"p1": "replacement_cap_reached"}
+    assert {p.positive.record_id for p in build.pairs} == {"p2", "p3"}
+    assert build.rounds == 4 and build.replacements == 2

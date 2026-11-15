@@ -154,6 +154,20 @@ It ignores competition between positives, so real failures are counted at constr
 
   If no candidate passes, the pair leaves the `recon` test or train panel with reason
   `no_partition_safe_control`. The positive stays in its native identity.
+- **Amendment (R-206, build config v2).** In repeat-rich genomes the rule above did not
+  converge (F-199): a replaced control landed in another copy of the same repeat family and
+  linked again. Build config v2 keeps the rule and adds three refinements:
+  - **One side per control-control edge.** When two controls of different partitions are
+    linked, only one is replaced: the one with the smaller SHA-256 of `<seed>:<control id>`.
+    The choice never looks at the partition. A control linked to a native record is always
+    replaced.
+  - **Family ban.** A replaced start also bans, for that positive, every window that shares
+    a canonical (strand-invariant) 21-mer with the replaced window, so the next candidate
+    comes from another family. Repeats are not masked globally: a control inside a repeat
+    stays allowed unless it links partitions.
+  - **Cap.** A positive replaced 50 times and linked again leaves the panel with reason
+    `replacement_cap_reached`, counted with the other exclusions against the limitation
+    threshold. The cap was fixed before the v2 build.
 - **Requirement.** Zero edges across partitions after construction.
 - **Cross-dataset links.** These are not resolved here. They are the job of the exclusion
   v2 search (R-187, R-188), which covers both identities.

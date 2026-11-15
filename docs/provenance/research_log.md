@@ -5141,3 +5141,57 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **State.** Decided before any screening score, search, or test result. No model output
   informed the decision. No config, contract, state, run, or gate changed. The selection
   protocol spec is updated with its other pending changes (R-180), under its own entry.
+
+## R-206 · 2026-11-15 · Build config v2: one-side replacement, family ban, and a cap
+
+- **Trigger.** Under build config v1 (`c183004d…`, commit `20b091a`) the cross-partition
+  replacement did not converge in four iPro-MP datasets (F-199). Host lane 0 was stopped at
+  16:55 UTC on owner instruction; unfinished staging folders were removed. 19 datasets had
+  finished under v1, and the 14 also built under `fa2f9f9` matched it byte for byte (R-204).
+- **Owner decision (2026-11-15).** Options B, C, and the family ban ("B + C + family ban").
+  Alternatives considered and not taken:
+  - raising the round limit alone (unbounded cost, same exclusions in the end);
+  - masking repeats globally, which would make repeats a positive-only feature and so a
+    shortcut for the model.
+- **Rule (spec §4 amendment).**
+  - **One side.** One control per control-control edge is replaced, the smaller SHA-256 of
+    `<seed>:<control id>`, blind to partition. A control linked to a native record is always
+    replaced.
+  - **Family ban.** A replaced start bans, for that positive, every window that shares a
+    canonical 21-mer with it.
+  - **Cap.** After 50 replacements a positive leaves with reason `replacement_cap_reached`.
+  - **Safeguard.** The round limit is raised to 300.
+  - **Fixed before the v2 build.** The cap and k were fixed before any v2 output existed.
+- **Code.** `recon_build.build_pairs` gains `one_side`, `family_kmer`, and
+  `max_replacements`. Their defaults reproduce v1. The new pieces are
+  `replacement_targets` and `KmerIndex`, and `replacement_log.csv` gains
+  `family_banned_starts`. The entry point reads the v2 rules and requires every gate the
+  config lists. Five fixture tests cover:
+  - partition-blind side choice;
+  - family starts against a brute-force search on both strands;
+  - one-side replacement;
+  - the move to another family;
+  - the cap.
+- **Config.** `configs/recon_genomic_build_v2.yaml` supersedes v1. It has a new state path,
+  `recon_genomic_v3_build_v2`; inputs, datasets, hosts, and the inventory review are
+  unchanged.
+- **Validation (scratch, no outputs kept).** On iPro-MP 11, v2 converged in 27 rounds
+  (21 min, CPU).
+  - **Pairs.** 4,342 of 4,390 positives paired.
+  - **Exclusions.** 19 `multiple_loci_cross_replicon`, 28 `no_admissible_control`, 1
+    `no_partition_safe_control`, and 0 `replacement_cap_reached`. That is a 1.1% loss, under
+    the 5% threshold.
+  - **Replacements.** 429 replacements over 322 positives, at most 5 for one positive.
+  - **GC match.** GC distance was 0 for 4,271 pairs.
+- **Authorization (owner, 2026-11-15, "Commit and authorize").** Build config v2 status
+  `authorized_execution`, every gate true, SHA-256 `8c71f266…`. The rebuild of all 36
+  datasets runs as in R-204: 34 on bioserver03 in four lanes, and the two *E. coli*
+  datasets locally (R-198).
+- **Audit.** `configs/recon_genomic_audit_v1.yaml` is re-pinned to build config v2;
+  `audit_enabled` stays false.
+- **Superseded outputs.** The v1 outputs (`recon_genomic_v3/`, host and local) are
+  superseded and are not used downstream. They are deleted once v2 completes.
+- **Downstream demand.** The modeling stream records DEP-8 (R-207): a training contract on
+  the recon builds. The recon `records.csv` already carries the inherited `test` and
+  `train:0` to `train:4` partitions, with zero edges across all six. That contract can
+  read the folds instead of re-materializing them.

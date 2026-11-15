@@ -1,6 +1,6 @@
 """Gate 5 of negative-control protocol v2: build the ``recon-genomic-v3`` panels.
 
-Config: ``configs/recon_genomic_build_v1.yaml``. For each dataset it pins every input
+Config: ``configs/recon_genomic_build_v2.yaml`` (v1 still runs with ``--config``). For each dataset it pins every input
 (protocol, E9 v4 sources, inventory, the ``orig-common-v1`` build and its loci, homology
 grouping v2, the MMseqs2 binary), recomputes the exclusion set of the capacity inventory,
 and calls ``capsprom.data.recon_build.build_dataset``. Each dataset's folder is written by
@@ -40,7 +40,7 @@ REQUIRED_GATES = ("protocol_approved", "inventory_reviewed", "regulondb_decision
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=Path("configs/recon_genomic_build_v1.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("configs/recon_genomic_build_v2.yaml"))
     parser.add_argument("--dataset", action="append", help="restrict to these dataset ids (repeatable)")
     parser.add_argument("--mmseqs", type=Path, required=True, help="MMseqs2 binary pinned by the config")
     parser.add_argument("--threads", type=int)
@@ -122,6 +122,7 @@ def main() -> None:
                 "max_rounds": rules["max_replacement_rounds"],
                 "hamming_fraction": grouping["grouping"]["hamming_edge"]["max_mismatch_fraction"],
                 "min_shared": grouping["grouping"]["genomic_overlap_edge"]["minimum_shared_bases"],
+                **v2_rules(rules),
             },
             withhold_e9_status=entry["host"] == LOCAL_ONLY,
             provenance={
@@ -182,9 +183,20 @@ def forbidden_positives(orig: dict) -> list[str]:
     return sorted({r["sequence"].upper() for rows, _, _ in orig.values() for r in rows if r["label"] == "1"})
 
 
+def v2_rules(rules: dict) -> dict:
+    """Replacement options of build config v2 (R-206); absent in v1, which keeps the old rule."""
+
+    if "replacement_side" not in rules:
+        return {}
+    if not rules["replacement_side"].startswith("one_side_"):
+        raise SystemExit(f"unknown replacement_side {rules['replacement_side']}")
+    return {"one_side": True, "family_kmer": int(rules["family_ban_kmer"]),
+            "max_replacements": int(rules["max_replacements_per_positive"])}
+
+
 def check_gates(config: dict) -> None:
     gates = config["execution_gates"]
-    closed = [gate for gate in REQUIRED_GATES if gates.get(gate) is not True]
+    closed = [gate for gate in dict.fromkeys([*REQUIRED_GATES, *gates]) if gates.get(gate) is not True]
     if closed:
         raise SystemExit(f"execution gates closed: {', '.join(closed)}")
 

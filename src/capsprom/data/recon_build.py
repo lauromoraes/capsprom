@@ -104,8 +104,19 @@ def build_pairs(
     max_gc: int,
     forbidden_sequences: Iterable[str] = (),
     max_rounds: int = 100,
+    one_side: bool = False,
+    family_kmer: int | None = None,
+    max_replacements: int | None = None,
 ) -> ReconBuild:
-    """Select, check partitions, and replace until no control crosses a partition."""
+    """Select, check partitions, and replace until no control crosses a partition.
+
+    The defaults are the rule of build config v1. Build config v2 adds three options (F-199, R-206):
+    ``one_side`` replaces one control of a control-control edge, chosen by a seeded hash of the
+    control id and blind to partition, instead of both; ``family_kmer`` bans, with a replaced
+    start, every candidate window sharing a canonical k-mer with it, so the next candidate comes
+    from another repeat family; ``max_replacements`` excludes a positive with reason
+    ``replacement_cap_reached`` once it has been replaced that often and is linked again.
+    """
 
     build = ReconBuild()
     usable: dict[str, list[ReconPositive]] = {}
@@ -122,6 +133,8 @@ def build_pairs(
         for contig in usable
     }
     banned: dict[str, set[int]] = {}
+    count: Counter[str] = Counter()  # replacements per positive (equals len(banned[pid]) without a family ban)
+    kmer_index: dict[str, KmerIndex] = {}
     while True:
         build.rounds += 1
         pairs, failures = [], []
@@ -136,25 +149,120 @@ def build_pairs(
             for c in chosen:
                 pid = c.pair.positive_locus.identifier
                 pairs.append(ReconPair(by_id[pid], control_id(pid), c.pair.negative.sequence, c.pair.negative_start,
-                                       c.gc_distance, len(banned.get(pid, ())), c.pair.sampling_attempts,
+                                       c.gc_distance, count[pid], c.pair.sampling_attempts,
                                        c.pair.rejected_control_overlap, c.pair.rejected_sequence_identity))
         for pid in failures:
             build.excluded[pid] = "no_partition_safe_control" if banned.get(pid) else "no_admissible_control"
         partition = dict(native_partition)
         partition.update({pair.control_id: pair.positive.partition for pair in pairs})
-        links = cross_partition_links(partition, [p.control_id for p in pairs], edge_fn(pairs))
+        controls = [p.control_id for p in pairs]
+        edges = set(edge_fn(pairs))
+        links = cross_partition_links(partition, controls, edges)
         if not links:
             build.pairs = pairs
-            build.replacements = sum(len(v) for v in banned.values())
+            build.replacements = sum(count.values())
             return build
         if build.rounds >= max_rounds:
             raise RuntimeError(f"cross-partition controls remain after {max_rounds} rounds")
+        targets = replacement_targets(partition, controls, edges, seed) if one_side else set(links)
         for pair in pairs:
-            if pair.control_id in links:
-                banned.setdefault(pair.positive.record_id, set()).add(pair.control_start)
-                build.replacement_log.append({"round": build.rounds, "positive_id": pair.positive.record_id,
-                                              "replaced_start": pair.control_start,
-                                              "linked_partitions": ";".join(links[pair.control_id])})
+            if pair.control_id not in targets:
+                continue
+            pid = pair.positive.record_id
+            if max_replacements is not None and count[pid] >= max_replacements:
+                build.excluded[pid] = "replacement_cap_reached"
+                continue
+            count[pid] += 1
+            starts = {pair.control_start}
+            if family_kmer:
+                contig = pair.positive.contig
+                if contig not in kmer_index:
+                    kmer_index[contig] = KmerIndex(genome[contig], family_kmer)
+                starts |= kmer_index[contig].family_starts(pair.control_start, WINDOW)
+            row = {"round": build.rounds, "positive_id": pid, "replaced_start": pair.control_start,
+                   "linked_partitions": ";".join(links[pair.control_id])}
+            if family_kmer:
+                row["family_banned_starts"] = len(starts - banned.get(pid, set()))
+            banned.setdefault(pid, set()).update(starts)
+            build.replacement_log.append(row)
+
+
+def replacement_targets(partition: Mapping[str, str], controls: Sequence[str], edges: Iterable[tuple[str, str]],
+                        seed: int) -> set[str]:
+    """Controls to replace so that no edge crosses a partition, one side per control-control edge.
+
+    A control with a cross-partition edge to a native record is always replaced. For an edge
+    between two controls of different partitions, when neither side is already replaced, the
+    side with the smaller seeded hash of its control id is replaced. The choice never looks at
+    the partition, so neither the test nor the training side is favoured.
+    """
+
+    cset = set(controls)
+    chosen: set[str] = set()
+    between: list[tuple[str, str]] = []
+    for x, y in sorted(tuple(sorted(e)) for e in edges):
+        if x == y or partition[x] == partition[y]:
+            continue
+        if x in cset and y in cset:
+            between.append((x, y))
+        elif x in cset:
+            chosen.add(x)
+        elif y in cset:
+            chosen.add(y)
+    for x, y in between:
+        if x not in chosen and y not in chosen:
+            chosen.add(min((x, y), key=lambda c: _tie_hash(seed, c)))
+    return chosen
+
+
+def _tie_hash(seed: int, control: str) -> str:
+    return hashlib.sha256(f"{seed}:{control}".encode()).hexdigest()
+
+
+class KmerIndex:
+    """Positions of every canonical (strand-invariant) k-mer of one contig."""
+
+    def __init__(self, sequence: str, k: int) -> None:
+        self.k = k
+        self.length = len(sequence)
+        self.code, self.valid = canonical_kmers(sequence, k)
+        positions = np.flatnonzero(self.valid)
+        self.positions = positions[np.argsort(self.code[positions], kind="stable")]
+        self.sorted_codes = self.code[self.positions]
+
+    def family_starts(self, start: int, window: int) -> set[int]:
+        """Starts of every window sharing a canonical k-mer with the window at ``start``."""
+
+        span = slice(start, start + window - self.k + 1)
+        last = self.length - window
+        starts: set[int] = set()
+        for code in np.unique(self.code[span][self.valid[span]]):
+            lo, hi = np.searchsorted(self.sorted_codes, code, "left"), np.searchsorted(self.sorted_codes, code, "right")
+            for p in self.positions[lo:hi].tolist():
+                starts.update(range(max(0, p + self.k - window), min(last, p) + 1))
+        return starts
+
+
+def canonical_kmers(sequence: str, k: int) -> tuple[np.ndarray, np.ndarray]:
+    """Canonical 2-bit code of the k-mer at each position, and whether it holds only A, C, G, T."""
+
+    table = np.full(256, 4, dtype=np.int64)
+    for i, base in enumerate(b"ACGT"):
+        table[base] = i
+    a = table[np.frombuffer(sequence.upper().encode("ascii"), dtype=np.uint8)]
+    n = len(a) - k + 1
+    if n <= 0:
+        return np.empty(0, dtype=np.int64), np.empty(0, dtype=bool)
+    forward = np.zeros(n, dtype=np.int64)
+    reverse = np.zeros(n, dtype=np.int64)
+    bad = np.zeros(n, dtype=bool)
+    for j in range(k):
+        x = a[j:j + n]
+        bad |= x == 4
+        x = np.where(x == 4, 0, x)
+        forward = forward * 4 + x
+        reverse = reverse + (3 - x) * 4**j
+    return np.minimum(forward, reverse), ~bad
 
 
 def pair_rows(build: ReconBuild) -> list[dict]:
@@ -327,7 +435,9 @@ def build_dataset(
 
     build = build_pairs(genome, positives, exclusion_tss, blocked, partition, edge_fn,
                         seed=int(rules["seed"]), radius=int(rules["radius"]), max_gc=int(rules["max_gc"]),
-                        forbidden_sequences=forbidden_sequences, max_rounds=int(rules["max_rounds"]))
+                        forbidden_sequences=forbidden_sequences, max_rounds=int(rules["max_rounds"]),
+                        one_side=bool(rules.get("one_side", False)), family_kmer=rules.get("family_kmer"),
+                        max_replacements=rules.get("max_replacements"))
     excluded.update(build.excluded)
 
     rows = pair_rows(build)
@@ -345,7 +455,8 @@ def build_dataset(
     _write_csv(staging / "exclusions.csv", [{"positive_id": k, "reason": v} for k, v in sorted(excluded.items())],
                ["positive_id", "reason"])
     _write_csv(staging / "replacement_log.csv", build.replacement_log,
-               ["round", "positive_id", "replaced_start", "linked_partitions"])
+               ["round", "positive_id", "replaced_start", "linked_partitions",
+                *(["family_banned_starts"] if rules.get("family_kmer") else [])])
     positives_total = len(locus_status)
     if len(build.pairs) + len(excluded) != positives_total:
         raise RuntimeError("every positive must end paired or excluded with a reason")
