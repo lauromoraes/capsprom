@@ -65,20 +65,9 @@ def main() -> None:
     e9_by_collection = {d["collection_id"]: d for d in e9["datasets"]}
     e9_out = Path(e9_config["audit"]["output_dir"]) / "datasets"
 
-    # Exclusion anchors and native-negative intervals of every dataset, keyed by assembly (as the inventory).
-    anchors, by_assembly = {}, collections.defaultdict(list)
-    for dataset in e9["datasets"]:
-        crop = e9["crops_under_test"][dataset["crop"]]
-        positives, negatives = _records(dataset, crop)
-        anchors[dataset["collection_id"]] = {
-            "loci": dict(positives),
-            "exclusion": classify_positives(positives, crop["tss_index"])["exclusion"],
-            "negatives": negatives,
-        }
-        by_assembly[dataset["genome_fasta_sha256"]].append(dataset["collection_id"])
-
+    anchors, by_assembly = load_anchors(e9)
     orig = {d["dataset_id"]: _orig(d, orig_configs) for d in config["datasets"]}
-    forbidden = sorted({r["sequence"].upper() for rows, _, _ in orig.values() for r in rows if r["label"] == "1"})
+    forbidden = forbidden_positives(orig)
 
     root = Path(build["output_root"])
     selected = [d for d in config["datasets"] if not args.dataset or d["dataset_id"] in args.dataset]
@@ -96,15 +85,7 @@ def main() -> None:
         crop = e9["crops_under_test"][dataset["crop"]]
         genome = _genome(dataset)
         siblings = by_assembly[dataset["genome_fasta_sha256"]]
-        exclusion = collections.defaultdict(list)
-        for contig, tss, _ in [a for s in siblings for a in anchors[s]["exclusion"]]:
-            exclusion[contig].append(tss)
-        for map_id in dataset.get("maps", []):
-            for contig, tss, _ in _load_map(e9, map_id, genome)[0]:
-                exclusion[contig].append(tss)
-        blocked = collections.defaultdict(list)
-        for contig, start, end in [b for s in siblings for b in anchors[s]["negatives"]]:
-            blocked[contig].append((start, end))
+        exclusion, blocked = exclusion_inputs(e9, dataset, genome, anchors, siblings)
         rows, native_loci, orig_hashes = orig[entry["dataset_id"]]
         e9_status, e9_sha = _e9_status(e9_out, entry["collection_id"], inputs["per_dataset_sources_sha256"])
         mmseqs_runs: list[dict] = []
@@ -162,6 +143,40 @@ def main() -> None:
         )
         shutil.rmtree(work, ignore_errors=True)
         print(entry["dataset_id"], manifest["pairs"], manifest["excluded_by_reason"], manifest["rounds"], flush=True)
+
+
+def load_anchors(e9: dict) -> tuple[dict, dict[str, list[str]]]:
+    """Positive loci, exclusion anchors, and native-negative intervals of every dataset, by assembly (as the inventory)."""
+
+    anchors, by_assembly = {}, collections.defaultdict(list)
+    for dataset in e9["datasets"]:
+        crop = e9["crops_under_test"][dataset["crop"]]
+        positives, negatives = _records(dataset, crop)
+        anchors[dataset["collection_id"]] = {
+            "loci": dict(positives),
+            "exclusion": classify_positives(positives, crop["tss_index"])["exclusion"],
+            "negatives": negatives,
+        }
+        by_assembly[dataset["genome_fasta_sha256"]].append(dataset["collection_id"])
+    return anchors, by_assembly
+
+
+def exclusion_inputs(e9: dict, dataset: dict, genome: dict, anchors: dict, siblings: list[str]) -> tuple[dict, dict]:
+    """TSS anchors (positives of same-assembly datasets and E9 v4 maps) and blocked native-negative intervals."""
+
+    exclusion, blocked = collections.defaultdict(list), collections.defaultdict(list)
+    for contig, tss, _ in [a for s in siblings for a in anchors[s]["exclusion"]]:
+        exclusion[contig].append(tss)
+    for map_id in dataset.get("maps", []):
+        for contig, tss, _ in _load_map(e9, map_id, genome)[0]:
+            exclusion[contig].append(tss)
+    for contig, start, end in [b for s in siblings for b in anchors[s]["negatives"]]:
+        blocked[contig].append((start, end))
+    return dict(exclusion), dict(blocked)
+
+
+def forbidden_positives(orig: dict) -> list[str]:
+    return sorted({r["sequence"].upper() for rows, _, _ in orig.values() for r in rows if r["label"] == "1"})
 
 
 def check_gates(config: dict) -> None:

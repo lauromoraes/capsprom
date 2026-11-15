@@ -1,0 +1,61 @@
+audit:
+  name: recon-genomic-audit-v1
+  version: 1.0.0
+  status: draft_execution_blocked
+  research_log: R-201
+  gate: negative_control_evaluation_v3.independent_audit_complete
+  specification: specs/negative_control_protocol_v2.md
+  script: scripts/audit_recon_genomic_v1.py
+  checks: capsprom.data.recon_audit.audit_dataset
+  build_config: configs/recon_genomic_build_v1.yaml
+  # Re-pinned, before audit_enabled opens, to the build config hash the builds ran under
+  # (each build manifest records it).
+  build_config_sha256: d3ef0b5925b2d4020e24c8bac8f0d28caccbacf13e9a5cd0093093bef39d12fe
+  output_dir: outputs/reports/recon_genomic_audit_v1
+  committed_outputs: false
+  model_training_enabled: false
+checks:
+  rule_checks_every_pair:
+  - output_hash_mismatch
+  - positive_not_accounted
+  - positive_twice_or_unknown
+  - undeclared_exclusion_reason
+  - records_not_two_per_pair
+  - positive_row_changed
+  - control_not_inheriting
+  - control_contig_not_in_assembly
+  - positive_window_mismatch
+  - control_not_genome_window
+  - control_not_strict_dna
+  - gc_distance_mismatch
+  - gc_caliper_exceeded
+  - tss_margin_violation
+  - blocked_overlap
+  - identity_with_a_positive
+  - identity_between_controls
+  - control_overlap
+  - e9_status_not_withheld
+  - cross_partition_edges
+  - replacement_count_mismatch
+  - manifest_count_mismatch
+  pass_rule: every_violation_count_zero
+  cross_partition_edges: fresh_homology_grouping_v2_run_alignment_hamming_every_locus_overlap
+  inputs: the pinned inputs of the build config, recomputed by the same loaders
+distributions:
+  scope: training_pairs_only
+  test_pairs: rule_checks_only_no_content_statistic
+  reported:
+  - gc_fraction_mean_positive_and_control
+  - gc_distance_histogram
+  - per_position_base_composition_max_difference
+  - control_to_positive_distance_quantiles
+  interpretation: descriptive_not_model_selection
+hosts:
+  local_only_regulondb:
+  - cnnprom-prokaryotic-Ecoli
+  - ipro-mp-10-escherichia-coli-k-12-mg1655
+  other_datasets: bioserver03_allowed_after_authorization
+execution_gates:
+  checks_fixture_tested: true
+  build_config_repinned: false
+  audit_enabled: false

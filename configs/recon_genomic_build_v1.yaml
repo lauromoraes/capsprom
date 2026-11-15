@@ -254,8 +254,8 @@ hosts:
   other_datasets: bioserver03_allowed_after_authorization
   regulondb_option: a_build_local_send_recon_panels  # R-198
   local_build_panels_to_bioserver03: after_run_authorization_without_regulondb_derived_ledger
-to_implement_before_any_run:
-- independent audit of the outputs (gate 6 of the protocol)
+audit:
+  config: configs/recon_genomic_audit_v1.yaml  # gate 6 of the protocol (R-201)
 execution_gates:
   protocol_approved: true
   inventory_reviewed: false

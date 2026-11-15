@@ -4959,3 +4959,53 @@ positives come from the reference, negatives from 1990s GenBank clones.
   Still closed: `inventory_reviewed` and `construction_enabled`. The independent audit
   (gate 6) remains to be written.
 - **State.** No control, build, or run.
+
+## R-201 · 2026-11-15 · Recon independent audit (protocol v2, gate 6)
+
+- **Request (owner, 2026-11-15).** "Write the audit."
+- **Code.**
+  - `src/capsprom/data/recon_audit.py` (`audit_dataset`) re-derives every rule from the
+    inputs rather than trusting the builder. It counts violations of 22 checks:
+    - output hashes;
+    - accounting of every positive;
+    - declared reasons;
+    - unchanged positive rows;
+    - inherited group and partition;
+    - control equal to the genome window at its coordinates, in strict DNA;
+    - GC distance and caliper;
+    - TSS margin;
+    - blocked intervals;
+    - overlap between controls;
+    - identity with any positive of the 36 datasets and between controls;
+    - withheld E9 status for E. coli;
+    - manifest counts.
+
+    It counts the cross-partition edges from a fresh homology grouping v2 run (MMseqs2,
+    Hamming, every-locus overlap). A panel passes when every count is zero.
+  - `scripts/audit_recon_genomic_v1.py` writes one JSON per dataset atomically, under
+    `outputs/reports/recon_genomic_audit_v1/` (not committed).
+  - `scripts/build_recon_genomic_v1.py` now exposes `load_anchors`, `exclusion_inputs`, and
+    `forbidden_positives`, so the builder and the audit read the same pinned inputs.
+- **Test records.** Distributions are computed on training pairs only:
+  - mean GC;
+  - GC-distance histogram;
+  - per-position base composition;
+  - distance from each control to its positive.
+
+  Test pairs are checked by rule only, as pass/fail counts, so no test content enters a
+  statistic.
+- **Checks.** `tests/test_recon_audit.py`:
+  - a correct fixture build passes;
+  - a tampered control fails the hash and genome checks;
+  - a margin, identity, and cross-partition violation are each caught;
+  - the withheld status is checked;
+  - the script refuses while `audit_enabled` is false.
+- **Configs.**
+  - `configs/recon_genomic_audit_v1.yaml` (`3a2e6508…`, `draft_execution_blocked`, no
+    state). Gates: `checks_fixture_tested` is true; `build_config_repinned` and
+    `audit_enabled` are false. The build config's hash changes when its gates open, so the
+    audit is re-pinned to the hash the builds ran under before it is enabled.
+  - `configs/recon_genomic_build_v1.yaml` (`d3ef0b59…`) now points to the audit config.
+- **Next.** The owner's review of the inventory (F-195, gate `inventory_reviewed`), then
+  authorization of the build (`construction_enabled`).
+- **State.** No control, build, or run.
