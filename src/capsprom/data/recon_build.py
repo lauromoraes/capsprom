@@ -198,6 +198,20 @@ def resolve_positives(
 AlignmentFn = Callable[[Sequence[GroupingRecord], int], set[tuple[str, str]]]
 
 
+def aliased_alignment_edges(
+    records: Sequence[GroupingRecord], search: Callable[[Sequence[GroupingRecord]], set[tuple[str, str]]]
+) -> set[tuple[str, str]]:
+    """Run ``search`` on positional aliases and map its edges back to record ids.
+
+    MMseqs2 keeps a FASTA header only up to its first whitespace, and iPro-MP ids contain
+    spaces (R-142), so the search sees ``r<index>`` instead.
+    """
+
+    alias = [GroupingRecord(f"r{i}", r.sequence, r.label, f"r{i}") for i, r in enumerate(records)]
+    real = {a.record_id: r.record_id for a, r in zip(alias, records, strict=True)}
+    return {tuple(sorted((real[a], real[b]))) for a, b in search(alias)}
+
+
 def control_edges(
     natives: Sequence[GroupingRecord],
     native_loci: Mapping[str, Sequence[tuple[str, int, int, str]]],

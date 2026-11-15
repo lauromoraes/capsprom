@@ -19,6 +19,7 @@ import csv
 import dataclasses
 import datetime as dt
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -29,7 +30,7 @@ from inventory_recon_capacity import _records  # same directory
 
 from capsprom.data.homology_grouping import SearchSettings, alignment_edges, run_mmseqs_search
 from capsprom.data.loading import sha256_file
-from capsprom.data.recon_build import build_dataset
+from capsprom.data.recon_build import aliased_alignment_edges, build_dataset
 from capsprom.data.recon_capacity import classify_positives
 
 LOCAL_ONLY = "local_only_regulondb"
@@ -92,9 +93,12 @@ def main() -> None:
         work = root / f".mmseqs-{entry['recon_identity']}"
 
         def align(records, round_number, work=work, runs=mmseqs_runs):
-            search = run_mmseqs_search(records, work / f"round-{round_number}", args.mmseqs, settings)
-            edges = alignment_edges(Path(search["hits"]), settings)
-            runs.append({"round": round_number, **{k: search[k] for k in ("version", "command_line", "hits_sha256")}})
+            def search(alias):
+                result = run_mmseqs_search(alias, work / f"round-{round_number}", args.mmseqs, settings)
+                runs.append({"round": round_number, **{k: result[k] for k in ("version", "command_line", "hits_sha256")}})
+                return alignment_edges(Path(result["hits"]), settings)
+
+            edges = aliased_alignment_edges(records, search)
             shutil.rmtree(work / f"round-{round_number}", ignore_errors=True)
             return edges
 
@@ -136,8 +140,7 @@ def main() -> None:
                 "forbidden_sequences": len(forbidden),
                 "mmseqs_binary_sha256": inputs["mmseqs2_binary_sha256"],
                 "mmseqs_runs": mmseqs_runs,
-                "code_commit": _git("rev-parse", "HEAD"),
-                "code_clean": _git("status", "--porcelain") == "",
+                **code_provenance(),
                 "started_utc": started,
             },
         )
@@ -217,6 +220,17 @@ def _e9_status(out: Path, collection: str, e9_sha: str) -> tuple[dict[str, str],
 
 def _now() -> str:
     return dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def code_provenance() -> dict:
+    """Commit and cleanliness from git; outside a checkout (a host copy), the commit the copy was
+    verified against comes from ``CAPSPROM_CODE_COMMIT`` and cleanliness is not claimed."""
+
+    commit = _git("rev-parse", "HEAD")
+    if commit:
+        return {"code_commit": commit, "code_clean": _git("status", "--porcelain") == ""}
+    return {"code_commit": os.environ.get("CAPSPROM_CODE_COMMIT", ""), "code_clean": None,
+            "code_source": "host copy verified by SHA-256 against the commit"}
 
 
 def _git(*args: str) -> str:

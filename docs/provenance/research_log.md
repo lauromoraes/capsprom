@@ -5009,3 +5009,65 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** The owner's review of the inventory (F-195, gate `inventory_reviewed`), then
   authorization of the build (`construction_enabled`).
 - **State.** No control, build, or run.
+
+## R-202 · 2026-11-15 · Recon capacity inventory reviewed
+
+- **Owner decision (2026-11-15).** "Approve review", on the review of F-195 with the
+  suggestions below.
+- **Review.**
+  - Capacity blocks no dataset: one *H. volcanii* positive has no window within the
+    caliper, and 7 positives have no window at GC distance 0.
+  - Five iPro-MP datasets are tight, with fewer than 5 disjoint slots per positive: 10, 16,
+    17, 13, and 02. The *S. epidermidis* plasmid is tighter still (1.38).
+  - The static count overstates the load, because it counted source positives rather than
+    the filtered `orig-common-v1` positives.
+  - The 1,099 same-replicon multi-locus positives of R-194 add under 3% to the load.
+  - The 480 *B. cenocepacia* positives outside the declared assembly leave `recon`.
+  - The 10 datasets without a map keep the F-189 limitation.
+- **Rules fixed before any control exists.**
+  - The caliper (4), the margin (100 nt), and the seed (`20261114`) are not relaxed after
+    the build's failures are seen.
+  - The build reports failures, replacements, and the GC-distance histogram separately for
+    a watch list: the five tight datasets, *S. epidermidis*, and *H. volcanii*.
+  - A dataset whose `recon` panel loses more than 5% of its positives (failures plus rule
+    exclusions) is reported as a limitation of its zero-shot reading, not excluded. The
+    comparison across identities already uses only positives paired in both (R-185).
+- **Config.** `configs/recon_genomic_build_v1.yaml` (SHA-256 `29d1dc0b…`, no state). It gains
+  the `inventory_review` block and opens gate `inventory_reviewed`.
+  `configs/recon_genomic_audit_v1.yaml` is re-pinned to that hash.
+- **Still closed.** `construction_enabled`, which needs the owner's authorization of the
+  build.
+- **State.** No control, build, or run.
+
+## R-203 · 2026-11-15 · Recon build authorized (protocol v2, gate 5)
+
+- **Owner decision (2026-11-15).** "Authorize build."
+- **Fix before the run.** The alignment step now uses positional aliases
+  (`recon_build.aliased_alignment_edges`), in both the builder and the audit. iPro-MP
+  `record_id`s contain spaces, which MMseqs2 truncates, as in R-142. Checks:
+  - a unit test;
+  - a smoke run of the real binary on ids with spaces.
+- **Provenance outside git.** A host copy is not a git checkout, so `git status` would
+  print nothing and falsely mark the code clean. Outside git, the manifest now records
+  the commit the copy was SHA-256-verified against (`CAPSPROM_CODE_COMMIT`), with
+  `code_clean: null`.
+- **Pre-flight, which built nothing.**
+  - In all 36 datasets, every resolvable positive reproduces its anchored window
+    exactly; no mismatch.
+  - 7 positives have no locus (6 CDBProm *H. pylori*, 1 *P. aeruginosa*).
+  - 290 positives have cross-replicon loci: *S. flexneri* 127, *B. cenocepacia* 117,
+    *H. volcanii* 19, *Nostoc* 18, *S. meliloti* 9.
+- **Config.**
+  - `configs/recon_genomic_build_v1.yaml` (SHA-256 `c183004d…`): status
+    `authorized_execution`, gate `construction_enabled` true.
+  - `configs/recon_genomic_audit_v1.yaml`: re-pinned to that hash, gate
+    `build_config_repinned` true. `audit_enabled` stays false until the builds finish.
+- **Hosts (R-198).**
+  - CNNProm *E. coli* and iPro-MP 10 build on this machine.
+  - The other 34 build on bioserver03 in a new folder, `~/workspace/capsprom_recon_v3`,
+    with `--skip-regulondb`.
+  - The host copy holds 403 files (321 MB, SHA-256 checked on arrival): code, configs,
+    canonical tables, mapping loci, genomes and maps of the 34, their E9 v4 results, and
+    the 36 `orig-common-v1` builds.
+  - No RegulonDB file, E. coli E9 result, or E. coli genome goes to the host.
+- **State.** Runs start after this entry is committed; outputs are not committed.

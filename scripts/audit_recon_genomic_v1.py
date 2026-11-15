@@ -17,11 +17,20 @@ from pathlib import Path
 
 import yaml
 from audit_tss_verification import _genome, _pin  # same directory
-from build_recon_genomic_v1 import LOCAL_ONLY, _git, _now, _orig, exclusion_inputs, forbidden_positives, load_anchors
+from build_recon_genomic_v1 import (
+    LOCAL_ONLY,
+    _now,
+    _orig,
+    code_provenance,
+    exclusion_inputs,
+    forbidden_positives,
+    load_anchors,
+)
 
 from capsprom.data.homology_grouping import SearchSettings, alignment_edges, run_mmseqs_search
 from capsprom.data.loading import sha256_file
 from capsprom.data.recon_audit import audit_dataset
+from capsprom.data.recon_build import aliased_alignment_edges
 from capsprom.state import write_json_atomic
 
 
@@ -79,9 +88,12 @@ def main() -> None:
         runs: list[dict] = []
 
         def align(records, round_number, work=work, runs=runs):
-            search = run_mmseqs_search(records, work, args.mmseqs, settings)
-            runs.append({k: search[k] for k in ("version", "command_line", "hits_sha256")})
-            return alignment_edges(Path(search["hits"]), settings)
+            def search(alias):
+                result = run_mmseqs_search(alias, work, args.mmseqs, settings)
+                runs.append({k: result[k] for k in ("version", "command_line", "hits_sha256")})
+                return alignment_edges(Path(result["hits"]), settings)
+
+            return aliased_alignment_edges(records, search)
 
         started = _now()
         result = audit_dataset(
@@ -96,7 +108,7 @@ def main() -> None:
         write_json_atomic(target, {
             **result, "audit_config_sha256": audit_sha, "dataset_id": entry["dataset_id"],
             "build_manifest_sha256": sha256_file(manifest_path), "mmseqs_runs": runs,
-            "code_commit": _git("rev-parse", "HEAD"), "code_clean": _git("status", "--porcelain") == "",
+            **code_provenance(),
             "started_utc": started, "finished_utc": _now(),
         })
         print(entry["dataset_id"], "passed" if result["passed"] else

@@ -1,7 +1,7 @@
 build:
   name: recon-genomic-build-v1
   version: 1.0.0
-  status: draft_execution_blocked
+  status: authorized_execution  # R-203
   research_log: R-193
   protocol: configs/negative_control_evaluation_v3.yaml
   protocol_sha256: ab701bc799aeddea3b805c93594762cb21fee5cfb75184ab974ce5175635fdef
@@ -256,10 +256,23 @@ hosts:
   local_build_panels_to_bioserver03: after_run_authorization_without_regulondb_derived_ledger
 audit:
   config: configs/recon_genomic_audit_v1.yaml  # gate 6 of the protocol (R-201)
+inventory_review:  # R-202, F-195; fixed before any control exists
+  rules_fixed_after_failures: true  # caliper 4, margin 100 nt, seed 20261114 never relaxed after seeing the build
+  watch_list:
+  - ipro-mp-10-escherichia-coli-k-12-mg1655
+  - ipro-mp-16-shigella-flexneri-5a-m90t
+  - ipro-mp-17-sinorhizobium-meliloti-1021
+  - ipro-mp-13-nostoc-sp-pcc-7120
+  - ipro-mp-02-bradyrhizobium-japonicum-usda-110
+  - ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+  - ipro-mp-11-haloferax-volcanii-ds2
+  watch_list_reports: [failures, replacements, gc_distance_histogram]
+  limitation_threshold: recon_loses_more_than_0.05_of_positives_failures_plus_rule_exclusions
+  above_threshold: reported_as_zero_shot_limitation_not_excluded
 execution_gates:
   protocol_approved: true
-  inventory_reviewed: false
+  inventory_reviewed: true
   regulondb_decision_made: true
   builder_fixture_tested: true
   entry_point_fixture_tested: true
-  construction_enabled: false
+  construction_enabled: true

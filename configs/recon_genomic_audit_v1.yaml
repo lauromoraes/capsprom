@@ -10,7 +10,7 @@ audit:
   build_config: configs/recon_genomic_build_v1.yaml
   # Re-pinned, before audit_enabled opens, to the build config hash the builds ran under
   # (each build manifest records it).
-  build_config_sha256: d3ef0b5925b2d4020e24c8bac8f0d28caccbacf13e9a5cd0093093bef39d12fe
+  build_config_sha256: c183004d6b836907a1148773a77e42c855e9af5d691edce13edc56a47f5749ae
   output_dir: outputs/reports/recon_genomic_audit_v1
   committed_outputs: false
   model_training_enabled: false
@@ -57,5 +57,5 @@ hosts:
   other_datasets: bioserver03_allowed_after_authorization
 execution_gates:
   checks_fixture_tested: true
-  build_config_repinned: false
+  build_config_repinned: true
   audit_enabled: false

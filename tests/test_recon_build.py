@@ -13,6 +13,7 @@ from capsprom.data.homology_grouping import GroupingRecord
 from capsprom.data.recon_build import (
     OUTPUT_FILES,
     ReconPositive,
+    aliased_alignment_edges,
     build_dataset,
     build_pairs,
     control_edges,
@@ -195,9 +196,24 @@ def test_control_edges_keep_only_edges_that_touch_a_control() -> None:
     assert {tuple(sorted(e)) for e in edges["genomic_overlap"]} == {tuple(sorted((control.control_id, "near")))}
 
 
-def test_entry_point_refuses_to_run_while_gates_are_closed() -> None:
+def test_alignment_runs_on_aliases_and_maps_edges_back() -> None:
+    records = [GroupingRecord("ipro-mp/Benchmark Dataset/a 1", "A" * 81, 1, "x"),
+               GroupingRecord("ipro-mp/Benchmark Dataset/b 2", "C" * 81, 0, "y")]
+
+    def search(alias):
+        assert [a.record_id for a in alias] == ["r0", "r1"]
+        return {("r1", "r0")}
+
+    assert aliased_alignment_edges(records, search) == {("ipro-mp/Benchmark Dataset/a 1", "ipro-mp/Benchmark Dataset/b 2")}
+
+
+def test_entry_point_refuses_to_run_while_gates_are_closed(tmp_path) -> None:
     root = Path(__file__).resolve().parents[1]
-    result = subprocess.run([sys.executable, "scripts/build_recon_genomic_v1.py", "--mmseqs", "missing"],
+    text = (root / "configs/recon_genomic_build_v1.yaml").read_text(encoding="utf-8")
+    closed = tmp_path / "closed.yaml"
+    closed.write_text(text.replace("construction_enabled: true", "construction_enabled: false"), encoding="utf-8")
+    result = subprocess.run([sys.executable, "scripts/build_recon_genomic_v1.py", "--mmseqs", "missing",
+                             "--config", str(closed)],
                             cwd=root, capture_output=True, text=True, check=False,
                             env={**os.environ, "PYTHONPATH": str(root / "src")})
     assert result.returncode != 0 and "execution gates closed" in result.stderr
