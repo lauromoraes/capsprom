@@ -329,3 +329,33 @@ def test_replacement_cap_excludes_a_positive_that_stays_linked() -> None:
     assert build.excluded == {"p1": "replacement_cap_reached"}
     assert {p.positive.record_id for p in build.pairs} == {"p2", "p3"}
     assert build.rounds == 4 and build.replacements == 2
+
+
+def test_dataset_identity_forbids_a_control_already_chosen_on_another_contig() -> None:
+    # Two identical replicons whose only admissible window is the same sequence (F-201).
+    window = CONTIG[:81]
+    swap = window.replace("A", "T", 1)  # same GC count, not a positive
+    contig = window + CONTIG[81:300] + swap
+    genome = {"a": contig, "b": contig}
+    positives = [ReconPositive(f"p{c}", window_sequence(genome, c, 60, "+"), c, 60, "+", f"g{c}", "train:0", "declared_only")
+                 for c in ("a", "b")]
+    partition = {p.record_id: p.partition for p in positives}
+    common = dict(seed=20261114, radius=100, max_gc=4, one_side=True, family_kmer=21, max_replacements=50)
+    blocked = {"a": [(150, 300)], "b": [(150, 300)]}
+    exclusion = {"a": [60], "b": [60]}
+    contig_only = build_pairs(genome, positives, exclusion, blocked, partition, lambda pairs: [], **common)
+    assert [p.control_sequence for p in contig_only.pairs] == [swap, swap]  # build config v2 behaviour
+    dataset = build_pairs(genome, positives, exclusion, blocked, partition, lambda pairs: [], dataset_identity=True, **common)
+    assert [p.positive.record_id for p in dataset.pairs] == ["pa"]
+    assert dataset.excluded == {"pb": "no_admissible_control"}
+
+
+def test_entry_point_maps_the_control_identity_scope() -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from build_recon_genomic_v1 import v2_rules
+
+    base = {"replacement_side": "one_side_x", "family_ban_kmer": 21, "max_replacements_per_positive": 50}
+    assert v2_rules(base)["dataset_identity"] is False
+    assert v2_rules({**base, "control_identity_scope": "dataset"})["dataset_identity"] is True
+    with pytest.raises(SystemExit):
+        v2_rules({**base, "control_identity_scope": "genome"})

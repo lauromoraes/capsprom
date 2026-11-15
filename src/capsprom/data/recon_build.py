@@ -107,6 +107,7 @@ def build_pairs(
     one_side: bool = False,
     family_kmer: int | None = None,
     max_replacements: int | None = None,
+    dataset_identity: bool = False,
 ) -> ReconBuild:
     """Select, check partitions, and replace until no control crosses a partition.
 
@@ -116,6 +117,9 @@ def build_pairs(
     start, every candidate window sharing a canonical k-mer with it, so the next candidate comes
     from another repeat family; ``max_replacements`` excludes a positive with reason
     ``replacement_cap_reached`` once it has been replaced that often and is linked again.
+    Build config v3 adds ``dataset_identity`` (R-209): the controls chosen on earlier contigs of a
+    round are forbidden on later ones, so no two controls of a dataset are identical in either
+    orientation. Selection is per contig, so without it the check stops at the contig.
     """
 
     build = ReconBuild()
@@ -138,13 +142,16 @@ def build_pairs(
     while True:
         build.rounds += 1
         pairs, failures = [], []
+        chosen_elsewhere: list[str] = []  # controls of earlier contigs this round (dataset_identity)
         for contig, members in usable.items():
             by_id = {p.record_id: p for p in members}
             loci = [TssLocus(p.record_id, contig, p.tss, p.strand) for p in members if p.record_id not in build.excluded]
             chosen, failed = select_nearest_gc_controls(
                 genome[contig], loci, windows[contig], seed=seed, maximum_gc_count_difference=max_gc,
-                forbidden_sequences=forbidden, banned=banned,
+                forbidden_sequences=[*forbidden, *chosen_elsewhere] if dataset_identity else forbidden, banned=banned,
             )
+            if dataset_identity:
+                chosen_elsewhere.extend(c.pair.negative.sequence for c in chosen)
             failures.extend(f.identifier for f in failed)
             for c in chosen:
                 pid = c.pair.positive_locus.identifier
@@ -437,7 +444,8 @@ def build_dataset(
                         seed=int(rules["seed"]), radius=int(rules["radius"]), max_gc=int(rules["max_gc"]),
                         forbidden_sequences=forbidden_sequences, max_rounds=int(rules["max_rounds"]),
                         one_side=bool(rules.get("one_side", False)), family_kmer=rules.get("family_kmer"),
-                        max_replacements=rules.get("max_replacements"))
+                        max_replacements=rules.get("max_replacements"),
+                        dataset_identity=bool(rules.get("dataset_identity", False)))
     excluded.update(build.excluded)
 
     rows = pair_rows(build)

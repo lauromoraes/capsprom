@@ -5216,3 +5216,31 @@ positives come from the reference, negatives from 1990s GenBank clones.
   Distributions are computed on training pairs only; test pairs are checked by rule only.
 - **Pass rule.** Every violation count is zero. A failing dataset is reported to the owner
   before any rebuild.
+
+## R-209 · 2026-11-15 · Build config v3: control identity across contigs; audit config v2
+
+- **Trigger.** Audit v1 passed 35 of 36 panels; iPro-MP 17 had two identical controls on
+  different replicons (F-201). The protocol rule (§3, identity with another control) was
+  right; the builder enforced it per contig only.
+- **Owner decision (2026-11-15, "Sim, config v3").** Fix the builder in a new build config
+  and rebuild all 36 datasets, then audit again. Alternatives not taken:
+  - excluding one of the two positives by hand, outside the protocol;
+  - accepting the violation as a limitation, against the audit pass rule.
+- **Code.** `build_pairs` gains `dataset_identity` (default off, which reproduces v2). When
+  on, the controls chosen on earlier contigs of a round are forbidden on later ones. The
+  entry point maps `control_identity_scope: dataset` to it. Fixture tests cover:
+  - two identical replicons, where v2 picks the same window twice and v3 excludes the
+    second positive with `no_admissible_control`;
+  - the rule mapping, which rejects an unknown scope.
+- **Configs.**
+  - `configs/recon_genomic_build_v3.yaml` supersedes v2. The only rule change is
+    `control_identity_scope: dataset`. The new state path is `recon_genomic_v3_build_v3`.
+  - `configs/recon_genomic_audit_v2.yaml` supersedes audit v1, which now has state. It has
+    the same checks, is pinned to build v3, and writes to `recon_genomic_audit_v2`.
+  - Identities stay `<id>.recon-genomic-v3`.
+- **Expected effect.** Single-contig datasets select exactly as under v2; multi-contig
+  datasets change only where a cross-contig duplicate arose in some round. The pair
+  ledgers and records of v3 are compared with v2 per dataset, and every difference is
+  reported.
+- **Superseded outputs.** The v2 build outputs and the audit v1 reports are superseded and
+  are not used downstream. They are kept until v3 is audited.

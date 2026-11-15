@@ -1,6 +1,6 @@
 """Gate 6 of negative-control protocol v2: independent audit of the ``recon-genomic-v3`` panels.
 
-Config: ``configs/recon_genomic_audit_v1.yaml``. For each built dataset it re-reads the pinned
+Config: ``configs/recon_genomic_audit_v2.yaml`` (v1 audited build config v2). For each built dataset it re-reads the pinned
 inputs of the build config, checks the panel with ``capsprom.data.recon_audit.audit_dataset``
 (fresh MMseqs2 run for the cross-partition edges), and writes one JSON per dataset
 atomically, so a stopped audit resumes. Distributions are computed on training pairs only.
@@ -36,7 +36,7 @@ from capsprom.state import write_json_atomic
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=Path("configs/recon_genomic_audit_v1.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("configs/recon_genomic_audit_v2.yaml"))
     parser.add_argument("--dataset", action="append", help="restrict to these dataset ids (repeatable)")
     parser.add_argument("--mmseqs", type=Path, required=True)
     parser.add_argument("--threads", type=int)

@@ -45,3 +45,21 @@ def test_recon_build_v2_amends_only_the_replacement_rule_and_is_authorized() -> 
     assert v2["rules"]["exclusion_reasons"] == [*v1["rules"]["exclusion_reasons"], "replacement_cap_reached"]
     gates = v2["execution_gates"]
     assert all(gates.values()) and v2["build"]["status"].startswith("authorized_execution")  # R-206
+
+
+def test_recon_build_v3_amends_only_the_control_identity_scope_and_is_audited_by_v2() -> None:
+    v2 = yaml.safe_load((ROOT / "configs/recon_genomic_build_v2.yaml").read_text(encoding="utf-8"))
+    v3 = yaml.safe_load((ROOT / "configs/recon_genomic_build_v3.yaml").read_text(encoding="utf-8"))
+    assert v3["build"]["supersedes_sha256"] == _sha("configs/recon_genomic_build_v2.yaml")
+    assert v3["build"]["output_root"] != v2["build"]["output_root"]  # new state path
+    for key in ("inputs", "datasets", "inventory_review", "hosts"):
+        assert v3[key] == v2[key]
+    changed = {k for k in {*v2["rules"], *v3["rules"]} if v2["rules"].get(k) != v3["rules"].get(k)}
+    assert changed == {"control_identity_scope"} and v3["rules"]["control_identity_scope"] == "dataset"
+    assert all(v3["execution_gates"].values()) and v3["build"]["status"].startswith("authorized_execution")  # R-209
+    audit = yaml.safe_load((ROOT / v3["audit"]["config"]).read_text(encoding="utf-8"))
+    audit_v1 = yaml.safe_load((ROOT / "configs/recon_genomic_audit_v1.yaml").read_text(encoding="utf-8"))
+    assert audit["audit"]["build_config_sha256"] == _sha("configs/recon_genomic_build_v3.yaml")
+    assert audit["audit"]["supersedes_sha256"] == _sha("configs/recon_genomic_audit_v1.yaml")
+    assert audit["audit"]["output_dir"] != audit_v1["audit"]["output_dir"]  # new state path
+    assert audit["checks"] == audit_v1["checks"] and audit["execution_gates"]["audit_enabled"] is True
