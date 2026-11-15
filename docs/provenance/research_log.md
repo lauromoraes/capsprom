@@ -4801,6 +4801,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Open (owner).** Approval of protocol v2 (seed `20261114`, identity name), the RegulonDB
   option of R-192, and the inventory review; then the entry point and a run authorization.
 
+## R-194 · 2026-11-14 · Protocol v2: multi-locus positives resolved within a replicon
+
+- **Decision (project owner, 2026-11-14).** Amend the draft of negative-control protocol v2
+  before approval (F-196). A multi-locus positive whose copies all lie on one replicon is
+  resolved to the lowest start, then the + strand (`multiple_resolved_same_replicon`) and is
+  left out of positional analyses; one whose copies span replicons leaves `recon` with
+  `multiple_loci_cross_replicon`. High-copy records (5 or more loci) are kept, because
+  homology grouping joins identical copies. Every locus stays in the exclusion set. No
+  model output or test outcome informed the decision.
+- **Effect.** 1,099 of the 1,391 multi-locus positives enter `recon` instead of leaving it;
+  292 still leave.
+- **Changes.** `specs/negative_control_protocol_v2.md` §2; `configs/negative_control_evaluation_v3.yaml`
+  (now `7e7d6d00…`, was `2872da3a…`); `configs/recon_genomic_build_v1.yaml` (repinned, now
+  `7f3c254f…`); `resolve_loci` in `src/capsprom/data/recon_build.py` with a fixture test. Both
+  configs stay drafts with every gate closed.
 
 ## R-195 · 2026-11-14 · TSS map convention check before any positive-window correction
 
@@ -4859,3 +4874,45 @@ positives come from the reference, negatives from 1990s GenBank clones.
   signal in its limitation.
 - **Pending.** The text of the limitations and the R-170 filter enter the next version of
   the protocol and evaluation contract that read them; no contract with state is edited.
+
+## R-198 · 2026-11-15 · RegulonDB option for the recon builds: option (a)
+
+- **Owner decision (2026-11-15).** "Option (a)", answering the options of R-192.
+- **Rule.** CNNProm *E. coli* and iPro-MP 10 are built on this machine, where the RegulonDB
+  union enters the TSS margin. The exclusion intervals and every acquired file stay here
+  (option (c) stays rejected). Their `recon` panels, genome windows of the NCBI assembly
+  with no acquired file, may go to bioserver03 as training and test panels, extending
+  R-085, R-152, and R-172. The pair and exclusion ledger stays local when it names a
+  RegulonDB-derived reason or interval. Nothing is sent before the run that uses the
+  panels is authorized.
+- **Changes.** `specs/negative_control_protocol_v2.md` §7,
+  `configs/negative_control_evaluation_v3.yaml` and `configs/recon_genomic_build_v1.yaml`
+  (both drafts without state; gate `regulondb_decision_made` set true), and rule 3 of
+  `docs/regulondb_license_compliance.md`.
+- **Open.** Owner action 2 of the compliance document (derivative-work use of the
+  controls) remains unanswered; this decision does not settle it.
+- **State.** No build, control, transfer, or other gate changed.
+
+## R-199 · 2026-11-15 · Negative-control protocol v2 approved
+
+- **Owner decision (2026-11-15).** "Approve protocol v2." It covers the protocol as
+  drafted in R-191 with:
+  - the sampling seed `20261114`;
+  - the identity name `<dataset_id>.recon-genomic-v3`;
+  - the multi-locus rule of R-194;
+  - the RegulonDB option of R-198;
+  - the anchor rules of R-197, added here: the five anchor-limitation datasets form their
+    own offset-stratification class, and the four without a TSS signature leave the R-170
+    verified-TSS sensitivity.
+- **Changes.** `specs/negative_control_protocol_v2.md` (status, §2 anchor classes and
+  filter, §8 limitation, references). `configs/negative_control_evaluation_v3.yaml`
+  (status `approved_execution_blocked`; `anchor_limitation_class` and
+  `verified_tss_sensitivity_excludes`; gates `protocol_approved`,
+  `seed_and_identity_confirmed`, `inventory_complete` (R-192) and `builder_fixture_tested`
+  (R-193) set true; SHA-256 `ab701bc7…`). `configs/recon_genomic_build_v1.yaml` (gate
+  `protocol_approved` true; protocol hash updated). Neither contract has a state file.
+- **Still closed.** The build config's `inventory_reviewed`, `entry_point_fixture_tested`,
+  and `construction_enabled`; the contract's construction, audit, eligibility successor,
+  pretraining, and zero-shot gates. Next: the real-data entry point
+  `scripts/build_recon_genomic_v1.py` and the independent audit.
+- **State.** No control, build, transfer, or run.

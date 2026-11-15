@@ -53,7 +53,9 @@ the intended limit.
    the authorized final fits. Log R-152 records the owner's choice to run the G3 screening
    on bioserver03 with all 13 datasets, CNNProm *E. coli* training folds included; nothing
    is sent before that run is authorized.
-   Log R-172 extends the same choice to the G1 CNNProm *E. coli* runs.
+   Log R-172 extends the same choice to the G1 CNNProm *E. coli* runs. Log R-198 extends
+   it to the `recon` training and test panels of CNNProm *E. coli* and iPro-MP 10, built
+   on this machine; the exclusion intervals stay here.
 4. `tests/test_regulondb_restricted.py` fails if a restricted file becomes tracked.
 
 ## Owner actions

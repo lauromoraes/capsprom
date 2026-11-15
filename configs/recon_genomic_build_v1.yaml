@@ -4,7 +4,7 @@ build:
   status: draft_execution_blocked
   research_log: R-193
   protocol: configs/negative_control_evaluation_v3.yaml
-  protocol_sha256: 2872da3a515432717828716f6e3790c36769e1ab5e3b5757dd6d49527b988ccb
+  protocol_sha256: ab701bc799aeddea3b805c93594762cb21fee5cfb75184ab974ce5175635fdef
   specification: specs/negative_control_protocol_v2.md
   builder: capsprom.data.recon_build.build_pairs
   state_file: none
@@ -26,7 +26,7 @@ inputs:
   homology_grouping_sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
 rules:
   copied_from: configs/negative_control_evaluation_v3.yaml
-  positives: orig-common-v1_label_1_records_with_a_single_mapped_locus_whose_window_equals_the_record
+  positives: orig-common-v1_label_1_records_with_a_single_or_same_replicon_resolved_locus_whose_window_equals_the_record
   tss_anchor: declared_index_on_the_mapped_locus
   exclusion_radius_nt: 100
   exclusion_set:
@@ -50,7 +50,7 @@ rules:
   edge_records: every_native_record_of_the_dataset_plus_every_control
   max_replacement_rounds: 100
   exclusion_reasons:
-  - multiple_loci_unresolved
+  - multiple_loci_cross_replicon
   - no_locus
   - contig_not_in_assembly
   - sequence_differs_from_locus
@@ -249,14 +249,16 @@ hosts:
   - cnnprom-prokaryotic-Ecoli
   - ipro-mp-10-escherichia-coli-k-12-mg1655
   other_datasets: bioserver03_allowed_after_authorization
+  regulondb_option: a_build_local_send_recon_panels  # R-198
+  local_build_panels_to_bioserver03: after_run_authorization_without_regulondb_derived_ledger
 to_implement_before_any_run:
 - 'entry point scripts/build_recon_genomic_v1.py: input pinning, edge composition from homology grouping v2, outputs,
   atomic per-dataset state'
 - independent audit of the outputs (gate 6 of the protocol)
 execution_gates:
-  protocol_approved: false
+  protocol_approved: true
   inventory_reviewed: false
-  regulondb_decision_made: false
+  regulondb_decision_made: true
   builder_fixture_tested: true
   entry_point_fixture_tested: false
   construction_enabled: false

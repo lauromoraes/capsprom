@@ -54,6 +54,22 @@ class ReconBuild:
 EdgeFn = Callable[[Sequence[ReconPair]], Iterable[tuple[str, str]]]
 
 
+def resolve_loci(loci: Sequence[tuple[str, int, int, str]]) -> tuple[str, tuple[str, int, int, str] | None]:
+    """Locus status and chosen locus of one positive (protocol v2, R-194).
+
+    One locus is used as is. Several loci on one replicon resolve to the lowest start,
+    then the + strand; loci on several replicons, or none, are not resolved.
+    """
+
+    if not loci:
+        return "no_locus", None
+    if len(loci) == 1:
+        return "single", loci[0]
+    if len({locus[0] for locus in loci}) > 1:
+        return "multiple_loci_cross_replicon", None
+    return "multiple_resolved_same_replicon", min(loci, key=lambda x: (x[1], x[3] != "+"))
+
+
 def control_id(positive_id: str) -> str:
     return f"{positive_id}|genomic-control"
 

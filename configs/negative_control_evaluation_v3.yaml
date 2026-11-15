@@ -1,7 +1,7 @@
 protocol:
   name: capsprom-negative-control-evaluation-v3
   version: 3.0.0
-  status: draft_execution_blocked
+  status: approved_execution_blocked
   supersedes: configs/negative_control_evaluation_v2.yaml
   supersedes_sha256: a563828c8e9734343b36cf2dd3b33f61b06f46c4962d4f7087dd15aa3de96147
   supersedes_scope: genomic_gc_matched_condition_for_the_36_prokaryotic_datasets_only
@@ -207,13 +207,24 @@ positives:
   locus: active_coordinate_mapping_v4_or_v6_on_the_declared_assembly
   single_locus_status: verified
   multiple_loci:
-    rule: resolve_only_when_a_source_declared_coordinate_or_name_singles_out_one_locus_within_2_nt
-    unresolved_action: exclude_from_recon_reason_multiple_loci_unresolved
-    unresolved_loci_enter_exclusion_set: true
+    rule_order:
+    - source_declared_coordinate_or_name_within_2_nt (status multiple_resolved)
+    - same_replicon_lowest_start_then_plus_strand (status multiple_resolved_same_replicon, R-194)
+    cross_replicon_action: exclude_from_recon_reason_multiple_loci_cross_replicon
+    same_replicon_in_positional_analyses: false
+    high_copy_records: kept
+    all_loci_enter_exclusion_set: true
   unmapped_and_R-134_exclusions: never_enter_recon
   tss_anchor: declared_index_60_on_the_mapped_locus_no_recentring (R-184)
   independent_tss_verification_required: false
   e9_status_recorded_per_record: true
+  anchor_limitation_class:  # R-197, F-198; own offset-stratification class
+    cnnprom-prokaryotic-Bacillus: uniform_plus_1_shift
+    cdbprom-prokaryotic-bacillus_amyloliquefaciens: no_tss_signature
+    ipro-mp-02-bradyrhizobium-japonicum-usda-110: no_tss_signature
+    ipro-mp-15-pseudomonas-putida-kt2440: no_tss_signature
+    ipro-mp-16-shigella-flexneri-5a-m90t: no_tss_signature
+  verified_tss_sensitivity_excludes: no_tss_signature  # R-197, R-170
 controls:
   controls_per_positive: 1
   assembly: same_as_positive
@@ -304,15 +315,17 @@ regulondb:
   - cnnprom-prokaryotic-Ecoli
   - ipro-mp-10-escherichia-coli-k-12-mg1655
   row_level_data_leave_machine: false
-  build_host: local_unless_owner_decides_otherwise_after_compliance_check
-  outputs_to_host: pending_owner_decision
+  decision: R-198
+  build_host: local
+  exclusion_intervals_to_host: false
+  outputs_to_host: recon_panels_to_bioserver03_after_run_authorization_without_regulondb_derived_ledger
   compliance_document: docs/regulondb_license_compliance.md
 execution_gates:
-  protocol_approved: false
-  seed_and_identity_confirmed: false
-  inventory_complete: false
-  regulondb_decision_made: false
-  builder_fixture_tested: false
+  protocol_approved: true
+  seed_and_identity_confirmed: true
+  inventory_complete: true
+  regulondb_decision_made: true
+  builder_fixture_tested: true
   construction_enabled: false
   independent_audit_complete: false
   eligibility_manifest_successor_approved: false

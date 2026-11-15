@@ -1,8 +1,16 @@
 import numpy as np
 import pytest
 
-from capsprom.data.recon_build import ReconPositive, build_pairs, control_id, pair_rows
+from capsprom.data.recon_build import ReconPositive, build_pairs, control_id, pair_rows, resolve_loci
 from capsprom.data.recon_capacity import window_sequence
+
+
+def test_resolve_loci_picks_one_copy_only_within_a_replicon() -> None:
+    assert resolve_loci([]) == ("no_locus", None)
+    assert resolve_loci([("c", 5, 86, "-")]) == ("single", ("c", 5, 86, "-"))
+    same = [("c", 900, 981, "+"), ("c", 100, 181, "-"), ("c", 100, 181, "+")]
+    assert resolve_loci(same) == ("multiple_resolved_same_replicon", ("c", 100, 181, "+"))
+    assert resolve_loci([("c", 1, 82, "+"), ("p", 1, 82, "+")]) == ("multiple_loci_cross_replicon", None)
 
 RNG = np.random.default_rng(7)
 CONTIG = "".join(RNG.choice(list("ACGT"), 30_000))

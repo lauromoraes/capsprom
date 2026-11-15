@@ -2,9 +2,10 @@
 
 ## Status and scope
 
-This is a design draft, dated 2026-11-14 and logged as R-191. Its machine-readable contract
-is `configs/negative_control_evaluation_v3.yaml`, with every gate false and no state file.
-Nothing in it has run.
+This protocol was drafted on 2026-11-14 (R-191) and approved by the owner on 2026-11-15
+(R-199), with the seed and identity name of §3.3 and §5. Its machine-readable contract is
+`configs/negative_control_evaluation_v3.yaml`, with no state file. Construction stays
+closed until the gates of §9 open in order. Nothing in it has run.
 
 This version is a successor of `specs/negative_control_protocol.md` (version 1) for one
 condition and one scope:
@@ -54,16 +55,34 @@ datasets to the exclusion set.
 - **Locus.** The positive's locus comes from the active coordinate mapping (v4 or v6) on the
   declared assembly. Records with status `verified` use their single locus.
 - **Multi-locus records.** These are records whose sequence has more than one exact locus.
-  They follow the pilot rule:
-  - a record is resolved only when a source-declared coordinate or name singles out one
-    locus within ±2 nt;
-  - otherwise it leaves the `recon` panel, with reason `multiple_loci_unresolved`, and all
-    its loci enter the exclusion set.
+  All their loci enter the exclusion set in every case. They are resolved in this order
+  (R-194):
+  - by the pilot rule, when a source-declared coordinate or name singles out one locus
+    within ±2 nt (status `multiple_resolved`);
+  - otherwise, when every locus lies on one replicon, by the lowest start coordinate, then
+    the + strand (status `multiple_resolved_same_replicon`). The window is identical at
+    every copy, so the choice fixes only the strand and position recorded; these
+    positives are left out of positional analyses;
+  - otherwise, when the loci span replicons, the record leaves the `recon` panel with
+    reason `multiple_loci_cross_replicon`, because the choice would set the composition
+    the control is drawn from.
+
+  High-copy records (5 or more loci) are kept: homology grouping joins identical copies
+  into one group. The inventory counts 1,099 same-replicon and 292 cross-replicon records
+  among the 1,391 multi-locus positives (R-194).
 - **Records without a locus.** Unmapped records and the R-134 exclusions never enter `recon`.
 - **Anchor.** The TSS is the declared index (60 for an 81-nt window) on the mapped locus. No
   window is re-centred on a map TSS. The E9 v4 status (`independently_verified`,
   `extraction_verified`, `declared_only`, `no_map`) is copied into the ledger, so that the
   verified-TSS sensitivity (R-170, R-183) can be read from the records.
+- **Anchor classes (R-197).** Five datasets enter the offset stratification as their own
+  class and are reported as anchor limitations (§8):
+  - CNNProm *B. subtilis*, with a uniform +1 shift (F-198);
+  - CDBProm *B. amyloliquefaciens*, iPro-MP 02, iPro-MP 15, and iPro-MP 16, with no TSS
+    signature near index 60 (F-198).
+- **Verified-TSS filter (R-197).** The four datasets without a signature are left out of the
+  R-170 verified-TSS sensitivity, whatever their E9 v4 status. Their records keep the
+  status in the ledger.
 
 ## 3. Controls
 
@@ -173,9 +192,15 @@ The *E. coli* margin needs the RegulonDB union. Two datasets are affected:
 - iPro-MP 10.
 
 RegulonDB row-level data stay on this machine (`docs/regulondb_license_compliance.md`).
-The *E. coli* builds therefore run locally, unless the owner decides otherwise after a
-compliance check. Their outputs are genome windows of the NCBI assembly and need their own
-check before they go to a host.
+The owner chose option (a) of R-192 (R-198):
+
+- **Build.** The two *E. coli* builds run on this machine, where the RegulonDB union is
+  read. The exclusion intervals and every acquired file stay here.
+- **Panels.** Their `recon` panels are genome windows of the NCBI assembly and hold no
+  acquired file. They may go to bioserver03 as training and test panels, as in R-085,
+  R-152, and R-172. Nothing is sent before the run that uses them is authorized.
+- **Check before sending.** The transfer holds only the `recon` panel records. The pair and
+  exclusion ledger stays local when it names a RegulonDB-derived reason or interval.
 
 The other 34 datasets do not use RegulonDB and may run on bioserver03.
 
@@ -185,7 +210,11 @@ The other 34 datasets do not use RegulonDB and may run on bioserver03.
   TSS inventory does not prove inactivity. The uncertainty is larger in the 10 datasets
   without a primary map (F-189), where the margin holds only the dataset's own positives.
 - **Unverified anchors.** A declared anchor that is wrong by more than the margin would put
-  the margin in the wrong place. E9 v4 bounds this where maps exist.
+  the margin in the wrong place. E9 v4 bounds this where maps exist. Five datasets carry a
+  known anchor limitation (R-197, F-198): CNNProm *B. subtilis* is shifted by +1, which the
+  100-nt margin absorbs, and four datasets show no TSS signature near index 60, so their
+  margin rests on an anchor that the sequences do not support. iPro-MP 16 also carries a
+  strong motif at +1 to +10, a possible shortcut signal.
 - **Different selection rule.** Nearest-GC selection differs from the first-accepted rule of
   the GraphPro v3 panels, so their GC gaps are not compared as one rule.
 - **Composition across replicons.** Controls stay on their positive's replicon, so plasmid
@@ -217,6 +246,6 @@ The other 34 datasets do not use RegulonDB and may run on bioserver03.
 - `specs/sequence_window_policy.md`
 - `specs/seed_policy.md`
 - `specs/cross_dataset_neighbor_exclusion_v2.md`
-- Decisions R-036, R-052, R-064 to R-067, R-134, R-163, R-170, R-184, R-185, and R-187 to
-  R-188
+- Decisions R-036, R-052, R-064 to R-067, R-134, R-163, R-170, R-184, R-185, R-187 to
+  R-188, R-192, R-194, R-197, R-198, and R-199
 - Finding F-189
