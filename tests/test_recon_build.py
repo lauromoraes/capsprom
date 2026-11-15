@@ -9,7 +9,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from capsprom.data.homology_grouping import GroupingRecord
+from capsprom.data.exact_mapping import reverse_complement
+from capsprom.data.homology_grouping import GroupingRecord, hamming_edges
 from capsprom.data.recon_build import (
     OUTPUT_FILES,
     ReconPositive,
@@ -17,6 +18,7 @@ from capsprom.data.recon_build import (
     build_dataset,
     build_pairs,
     control_edges,
+    control_hamming_edges,
     control_id,
     pair_rows,
     resolve_loci,
@@ -194,6 +196,35 @@ def test_control_edges_keep_only_edges_that_touch_a_control() -> None:
         (control.control_id, "twin") in edges["hamming"]
     assert all("a" not in e or "b" not in e for e in edges["hamming"])
     assert {tuple(sorted(e)) for e in edges["genomic_overlap"]} == {tuple(sorted((control.control_id, "near")))}
+
+
+def test_control_hamming_edges_equal_the_reference_restricted_to_controls() -> None:
+    rng = np.random.default_rng(11)
+
+    def rand():
+        return "".join(rng.choice(list("ACGT"), 81))
+
+    def mutate(seq, k):
+        s = list(seq)
+        for i in rng.choice(81, k, replace=False):
+            s[i] = next(b for b in "ACGT" if b != s[i])
+        return "".join(s)
+
+    controls = [GroupingRecord(f"c{i}", rand(), 0, f"c{i}") for i in range(40)]
+    natives = [GroupingRecord(f"n{i}", rand(), i % 2, f"n{i}") for i in range(200)]
+    for i, c in enumerate(controls[:20]):  # planted neighbours at the threshold and just above, both strands
+        k = (16, 17, 5, 0)[i % 4]
+        seq = mutate(c.sequence, k)
+        natives.append(GroupingRecord(f"m{i}", reverse_complement(seq) if i % 3 else seq, 1, f"m{i}"))
+    natives.append(GroupingRecord("twin", controls[30].sequence, 0, "twin"))
+    natives.append(GroupingRecord("cc", mutate(controls[31].sequence, 3), 0, "cc"))
+    natives += [GroupingRecord("x1", "A" * 81, 0, "x1"), GroupingRecord("x2", "A" * 80 + "C", 0, "x2")]  # native pair
+    controls.append(GroupingRecord("c-dup", mutate(controls[0].sequence, 2), 0, "c-dup"))  # control-control pair
+    ids = {c.record_id for c in controls}
+    reference = {e for e in hamming_edges([*natives, *controls], 0.2) if e[0] in ids or e[1] in ids}
+    fast = control_hamming_edges(controls, natives, 0.2, device="cpu")
+    assert fast == reference
+    assert len(reference) >= 15 and tuple(sorted(("x1", "x2"))) not in fast
 
 
 def test_alignment_runs_on_aliases_and_maps_edges_back() -> None:

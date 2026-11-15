@@ -5071,3 +5071,39 @@ positives come from the reference, negatives from 1990s GenBank clones.
     the 36 `orig-common-v1` builds.
   - No RegulonDB file, E. coli E9 result, or E. coli genome goes to the host.
 - **State.** Runs start after this entry is committed; outputs are not committed.
+
+## R-204 · 2026-11-15 · Recon build restarted with matrix Hamming and parallel datasets
+
+- **Owner decision (2026-11-15).** Speed up the build with the GPU and several cores, on
+  bioserver03 only ("Only bioserver03"; bioserver04 not used).
+- **First run stopped.** The R-203 run (code `fa2f9f9`) was stopped at about 14:45 UTC.
+  - **Done by then:** 13 of the 34 host datasets, all 11 CDBProm plus CNNProm
+    *B. subtilis* and iPro-MP 01, and CNNProm *E. coli* locally.
+  - **Stopped mid-dataset:** iPro-MP 02 on the host and iPro-MP 10 locally. Their staging
+    folders were deleted.
+  - **Cause of the slowness.** The Hamming step compared every record with every other in
+    Python on one core, every round. Timed on iPro-MP 02 sequences, it took 2.5 s for
+    2,666 records and 8.0 s for 5,333 (quadratic), about 17 min a round at 59k records.
+  - **Finished outputs.** They were moved to `recon_genomic_v3_prev_fa2f9f9/` (host and
+    local, not committed) for the comparison below.
+- **Change.** `recon_build.control_hamming_edges` gives the same Hamming edges as
+  `homology_grouping.hamming_edges`, restricted to pairs that touch a control, the only
+  edges the build uses.
+  - It computes them exactly as one-hot matrix products (`gpu_hamming`): integer match
+    counts, both strands, threshold 16 of 81.
+  - Controls are the query rows, so native-to-native pairs are never computed.
+  - It runs on a GPU when present, else on every CPU core.
+  - **Equivalence.** A fixture test compares it with the reference: planted neighbours at
+    16 and 17 mismatches on both strands, a control-control pair, and an excluded
+    native-native pair.
+  - **Speed.** 25.5 s on this machine's CPU for 15,000 controls against 59,268 records.
+- **Run.** All 36 datasets are rebuilt under one commit:
+  - the 34 on bioserver03, in 4 parallel processes with disjoint dataset lists, the GPU,
+    and MMseqs2 at 5 threads each;
+  - the two E. coli datasets here, on the CPU path.
+- **Check of equivalence on real data.** The 14 datasets built under `fa2f9f9` are
+  compared by output hash with their rebuilds. Hamming edges are identical by
+  construction, and selection, alignment, and overlap are unchanged, so the hashes should
+  match. A mismatch stops the run for review.
+- **State.** Config and gates unchanged (`configs/recon_genomic_build_v1.yaml`
+  `c183004d…`).

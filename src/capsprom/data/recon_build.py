@@ -25,10 +25,12 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import numpy as np
+
 from .ecoli_genomic_pilot import admissible_windows, cross_partition_links, select_nearest_gc_controls
 from .genomic_overlap_audit import every_locus_overlap_edges
 from .graphpro_reconstruction import TssLocus
-from .homology_grouping import GroupingRecord, hamming_edges
+from .homology_grouping import GroupingRecord
 from .recon_capacity import WINDOW, anchor_tss, window_sequence
 
 
@@ -237,10 +239,41 @@ def control_edges(
                  for p in pairs})
     edges = {
         "alignment": alignment_fn(records, round_number),
-        "hamming": hamming_edges(records, hamming_fraction),
+        "hamming": control_hamming_edges(controls, natives, hamming_fraction),
         "genomic_overlap": every_locus_overlap_edges(loci, min_shared),
     }
     return {name: {e for e in found if (e[0] in ids or e[1] in ids) and e[0] != e[1]} for name, found in edges.items()}
+
+
+def control_hamming_edges(
+    controls: Sequence[GroupingRecord],
+    natives: Sequence[GroupingRecord],
+    max_fraction: float,
+    *,
+    device: str | None = None,
+) -> set[tuple[str, str]]:
+    """Strand-invariant Hamming edges with a control on at least one side.
+
+    The same edges as ``homology_grouping.hamming_edges`` restricted to pairs that touch a
+    control (equal-length records, at most ``floor(max_fraction * L)`` mismatches on either
+    strand), computed exactly as one-hot matrix products (``gpu_hamming``) on a GPU when
+    present, else on all CPU cores. Controls are the query rows, so native-to-native pairs
+    are never computed.
+    """
+
+    from .gpu_hamming import cross_group_hamming_pairs
+
+    if not controls:
+        return set()
+    length = len(controls[0].sequence)
+    records = [*controls, *(n for n in natives if len(n.sequence) == length)]
+    threshold = int(np.floor(max_fraction * length + 1e-9))
+    ids = [r.record_id for r in records]
+    edges = set()
+    for _, _, _, found in cross_group_hamming_pairs([r.sequence for r in records], list(range(len(records))), threshold,
+                                                    row_stop=len(controls), device=device):
+        edges.update(tuple(sorted((ids[i], ids[j]))) for i, j, _ in found.tolist())
+    return edges
 
 
 RECORD_FIELDS = ["record_id", "sequence", "label", "group", "partition", "pair_id", "e9_status"]
