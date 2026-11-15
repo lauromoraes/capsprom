@@ -1,7 +1,7 @@
 audit:
   name: recon-genomic-audit-v1
   version: 1.0.0
-  status: draft_execution_blocked
+  status: authorized_execution  # R-208, owner 2026-11-15
   research_log: R-201
   gate: negative_control_evaluation_v3.independent_audit_complete
   specification: specs/negative_control_protocol_v2.md
@@ -37,6 +37,7 @@ checks:
   - e9_status_not_withheld
   - cross_partition_edges
   - replacement_count_mismatch
+  - replacement_cap_exceeded  # build config v2 cap (R-206)
   - manifest_count_mismatch
   pass_rule: every_violation_count_zero
   cross_partition_edges: fresh_homology_grouping_v2_run_alignment_hamming_every_locus_overlap
@@ -58,4 +59,4 @@ hosts:
 execution_gates:
   checks_fixture_tested: true
   build_config_repinned: true
-  audit_enabled: false
+  audit_enabled: true

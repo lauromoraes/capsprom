@@ -5195,3 +5195,24 @@ positives come from the reference, negatives from 1990s GenBank clones.
   the recon builds. The recon `records.csv` already carries the inherited `test` and
   `train:0` to `train:4` partitions, with zero edges across all six. That contract can
   read the folds instead of re-materializing them.
+
+## R-208 · 2026-11-15 · Recon build v2 complete; the independent audit is enabled
+
+- **Build result (F-200).** All 36 datasets were built under build config v2, all under
+  one config hash and one commit. Only iPro-MP 10 is above the 5% loss threshold (8.3%).
+  Under R-202 it stays in the study and is reported as a zero-shot limitation.
+- **Owner decision (2026-11-15, "Ligar auditoria").** `configs/recon_genomic_audit_v1.yaml`
+  status `authorized_execution`, `audit_enabled` true. No audit output existed before
+  this change.
+- **Audit amended to the v2 rules before its first run.**
+  - The reason `replacement_cap_reached` is now a declared exclusion reason.
+  - A new check, `replacement_cap_exceeded`, re-counts the replacement log per positive.
+    No positive may exceed the cap of the build config, and every capped exclusion must
+    sit exactly at the cap.
+  - `control_contig_not_in_assembly` is now reported even when it is zero, so the report
+    lists every check in the config. A test pins that list to the config.
+- **Execution.** The 34 host datasets are audited on bioserver03 and the two *E. coli*
+  datasets locally (R-198). The cross-partition edges come from a fresh MMseqs2 run.
+  Distributions are computed on training pairs only; test pairs are checked by rule only.
+- **Pass rule.** Every violation count is zero. A failing dataset is reported to the owner
+  before any rebuild.

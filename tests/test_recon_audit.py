@@ -69,12 +69,26 @@ def test_withheld_status_is_checked_for_regulondb_datasets(tmp_path) -> None:
     assert _audit(_built(tmp_path), withhold=True)["violations"]["e9_status_not_withheld"] == 1
 
 
-def test_audit_config_stays_blocked_and_the_script_refuses() -> None:
+def test_replacement_cap_is_rechecked(tmp_path) -> None:
+    build = _built(tmp_path)
+    log = build / "replacement_log.csv"
+    log.write_text("round,positive_id,replaced_start,linked_partitions\n" + "1,p1,0,train:0\n" * 3, encoding="utf-8")
+    rules = {**RULES, "max_replacements": 2}
+    result = audit_dataset(build, genome=GENOME, orig_rows=_orig_rows(), native_loci=NATIVE_LOCI,
+                           exclusion_tss=EXCLUSION, blocked=BLOCKED, forbidden_sequences=(),
+                           alignment_fn=lambda records, r: set(), rules=rules, withhold_e9_status=False)
+    assert result["violations"]["replacement_cap_exceeded"] == 1
+    assert _audit(_built(tmp_path / "clean"))["violations"]["replacement_cap_exceeded"] == 0
+
+
+def test_audit_config_is_authorized_and_lists_every_reported_check(tmp_path) -> None:
     config = yaml.safe_load((ROOT / "configs/recon_genomic_audit_v1.yaml").read_text(encoding="utf-8"))
-    assert config["audit"]["status"] == "draft_execution_blocked"
-    assert config["execution_gates"]["audit_enabled"] is False
+    assert config["audit"]["status"] == "authorized_execution"  # R-208
+    assert config["execution_gates"]["audit_enabled"] is True
     assert config["distributions"]["scope"] == "training_pairs_only"
+    reported = set(_audit(_built(tmp_path))["violations"])
+    assert reported == set(config["checks"]["rule_checks_every_pair"])
     result = subprocess.run([sys.executable, "scripts/audit_recon_genomic_v1.py", "--mmseqs", "missing"],
                             cwd=ROOT, capture_output=True, text=True, check=False,
                             env={**os.environ, "PYTHONPATH": str(ROOT / "src")})
-    assert result.returncode != 0 and "audit_enabled" in result.stderr
+    assert result.returncode != 0  # the pinned MMseqs2 binary is required

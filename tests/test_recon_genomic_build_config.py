@@ -23,7 +23,7 @@ def test_recon_build_config_pins_its_inputs_and_is_authorized() -> None:
     assert all(gates.values())  # R-203
     audit = yaml.safe_load((ROOT / cfg["audit"]["config"]).read_text(encoding="utf-8"))
     assert audit["audit"]["build_config_sha256"] == _sha("configs/recon_genomic_build_v2.yaml")  # R-206
-    assert audit["execution_gates"]["audit_enabled"] is False
+    assert audit["execution_gates"]["audit_enabled"] is True  # R-208
     protocol = yaml.safe_load((ROOT / build["protocol"]).read_text(encoding="utf-8"))
     assert [d["dataset_id"] for d in cfg["datasets"]] == [d["dataset_id"] for d in protocol["scope"]["datasets"]]
     assert cfg["rules"]["sampling_seed"] == protocol["controls"]["sampling_seed"]

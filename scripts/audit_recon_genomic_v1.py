@@ -101,7 +101,8 @@ def main() -> None:
             blocked=blocked, forbidden_sequences=forbidden, alignment_fn=align,
             rules={"radius": rules["exclusion_radius_nt"], "max_gc": rules["maximum_gc_count_difference"],
                    "hamming_fraction": grouping["grouping"]["hamming_edge"]["max_mismatch_fraction"],
-                   "min_shared": grouping["grouping"]["genomic_overlap_edge"]["minimum_shared_bases"]},
+                   "min_shared": grouping["grouping"]["genomic_overlap_edge"]["minimum_shared_bases"],
+                   "max_replacements": rules.get("max_replacements_per_positive")},
             withhold_e9_status=entry["host"] == LOCAL_ONLY,
         )
         shutil.rmtree(work, ignore_errors=True)

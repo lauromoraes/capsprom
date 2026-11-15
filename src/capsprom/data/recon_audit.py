@@ -11,7 +11,8 @@ The audit re-derives every rule from the inputs instead of trusting the builder:
 - no control equals, in either orientation, a positive of the 36 datasets or another control;
 - zero edges between a control and a record of another partition, from a fresh run of the
   homology grouping v2 edges;
-- replacement and failure counts agree with the manifest.
+- replacement and failure counts agree with the manifest, and no positive exceeds the
+  replacement cap of build config v2 (R-206).
 
 Distributions (GC and per-position composition) are descriptive and computed on training
 pairs only, so no test content enters a statistic; test pairs are checked only by rule.
@@ -35,7 +36,7 @@ from .recon_build import OUTPUT_FILES, AlignmentFn, ReconPair, ReconPositive, co
 from .recon_capacity import WINDOW, window_sequence
 
 REASONS = {"multiple_loci_cross_replicon", "no_locus", "contig_not_in_assembly", "sequence_differs_from_locus",
-           "no_admissible_control", "no_partition_safe_control"}
+           "no_admissible_control", "no_partition_safe_control", "replacement_cap_reached"}
 
 
 def audit_dataset(
@@ -82,6 +83,7 @@ def audit_dataset(
     spans = {c: sorted(b) for c, b in blocked.items()}
     longest = {c: max((b - a for a, b in s), default=0) for c, s in spans.items()}
     pairs: list[ReconPair] = []
+    v["control_contig_not_in_assembly"] = 0  # reported even when no pair reaches it
     for row in ledger:
         pid, contig, strand, start = row["positive_id"], row["contig"], row["strand"], int(row["control_start"])
         rows = {int(r["label"]): r for r in by_pair.get(pid, [])}
@@ -123,6 +125,10 @@ def audit_dataset(
 
     v["replacement_count_mismatch"] = (len(replacements) != manifest["replacements"]) + (
         sum(int(r["replacements"]) for r in ledger) > len(replacements))
+    cap = rules.get("max_replacements")
+    per_positive = Counter(r["positive_id"] for r in replacements)
+    v["replacement_cap_exceeded"] = 0 if cap is None else sum(n > int(cap) for n in per_positive.values()) + sum(
+        per_positive[pid] != int(cap) for pid, reason in excluded.items() if reason == "replacement_cap_reached")
     v["manifest_count_mismatch"] = (manifest["pairs"] != len(ledger)) + (
         manifest["excluded_by_reason"] != dict(sorted(Counter(excluded.values()).items())))
 
