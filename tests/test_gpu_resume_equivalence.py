@@ -3,7 +3,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 
+
+@pytest.mark.slow
 def test_equivalence_harness_detects_exact_cpu_resume(tmp_path: Path) -> None:
     root = Path(__file__).parents[1]
     output = tmp_path / "equivalence"

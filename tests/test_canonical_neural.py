@@ -126,6 +126,7 @@ def test_prepare_plan_rejects_protocol_change_after_state(tmp_path: Path) -> Non
         prepare_canonical_neural_plan(config, output)
 
 
+@pytest.mark.slow
 def test_fold_job_resume_reuses_mlflow_run_and_matches_continuous(tmp_path: Path) -> None:
     from mlflow import MlflowClient
 
@@ -210,6 +211,7 @@ def test_fold_job_resume_reuses_mlflow_run_and_matches_continuous(tmp_path: Path
     assert run_counts == [2, 2, 2]
 
 
+@pytest.mark.slow
 def test_fixture_final_fit_is_gated_resumable_and_logs_row_artifacts(tmp_path: Path) -> None:
     from mlflow import MlflowClient
 
@@ -371,6 +373,7 @@ def test_gpu_execution_candidate_changes_only_authorized_execution_fields() -> N
     ).exists()
 
 
+@pytest.mark.slow
 def test_mlflow_experiment_artifact_location_is_immutable(tmp_path: Path) -> None:
     from mlflow import MlflowClient
 
@@ -446,6 +449,7 @@ def test_external_inference_gate_is_checked_before_evaluation_input(tmp_path: Pa
     assert prepare_canonical_neural_plan(config, output)["external_test_accessed"] is False
 
 
+@pytest.mark.slow
 def test_readiness_refresh_selects_epoch_without_evaluation_access(
     tmp_path: Path,
 ) -> None:
@@ -482,6 +486,7 @@ def test_readiness_refresh_selects_epoch_without_evaluation_access(
     )
 
 
+@pytest.mark.slow
 def test_final_fit_training_is_gated_and_resume_reuses_mlflow_run(
     tmp_path: Path,
 ) -> None:
@@ -567,6 +572,7 @@ def test_final_fit_training_is_gated_and_resume_reuses_mlflow_run(
     assert observed[0]["history"] == observed[1]["history"]
 
 
+@pytest.mark.slow
 def test_final_fit_release_opens_only_its_scope_without_changing_the_contract(
     tmp_path: Path,
 ) -> None:
@@ -640,6 +646,7 @@ def test_final_fit_release_opens_only_its_scope_without_changing_the_contract(
     assert prepare_canonical_neural_plan(config, output)["external_test_accessed"] is False
 
 
+@pytest.mark.slow
 def test_bounded_dispatch_uses_one_parent_and_distinct_mlflow_children(
     tmp_path: Path,
 ) -> None:

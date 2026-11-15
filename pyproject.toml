@@ -16,6 +16,9 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "slow: end-to-end training or tracking test; skipped by `make check-fast`",
+]
 
 [tool.ruff]
 target-version = "py313"

@@ -91,6 +91,7 @@ def _release(path: Path, contract: Path, **gates: bool) -> Path:
     return path
 
 
+@pytest.mark.slow
 def test_classical_folds_stay_gated_and_resume(tmp_path: Path) -> None:
     config = _contract(tmp_path)
     output = tmp_path / "out"
@@ -113,6 +114,7 @@ def test_classical_folds_stay_gated_and_resume(tmp_path: Path) -> None:
         run_classical_stage(config, output, "final_fit", release_path=release)
 
 
+@pytest.mark.slow
 def test_panel_inference_is_gated_and_scores_each_panel_apart(tmp_path: Path) -> None:
     config = _contract(tmp_path)
     output = tmp_path / "out"

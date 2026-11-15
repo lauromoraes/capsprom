@@ -105,6 +105,7 @@ def _clustered_panel():
     return labels, {13: a}, {13: b}, groups
 
 
+@pytest.mark.slow
 def test_group_bootstrap_widens_the_interval_when_errors_cluster() -> None:
     labels, a, b, groups = _clustered_panel()
 

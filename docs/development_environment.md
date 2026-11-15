@@ -17,6 +17,34 @@ installation (base interpreter `~/miniconda3/bin/python3.13`):
 ```
 
 
+## Native-Filesystem Environment for Validation
+
+The checkout lives on a Windows drive mounted in WSL (`/mnt/d`), where Python
+imports are several times slower than on the Linux filesystem (for example,
+`import torch` takes about 17 s from `.venv/` and about 3 s from ext4). The
+Makefile therefore prefers `~/.venvs/capsprom/bin/python` when it exists and
+falls back to `.venv/bin/python`. Create it from the lock file:
+
+```bash
+/home/lauro/miniconda3/bin/python3.13 -m venv ~/.venvs/capsprom
+~/.venvs/capsprom/bin/pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple -r requirements/lock-py313.txt
+~/.venvs/capsprom/bin/pip install --no-deps --no-build-isolation -e .
+```
+
+Override the interpreter with `make check PYTHON=...` when needed.
+
+## Test Commands
+
+- `make check` runs ruff and the complete suite in parallel through
+  `pytest-xdist` (`PYTEST_WORKERS=auto` by default; the parallel flag is omitted
+  when `pytest-xdist` is not installed).
+- `make check-fast` skips tests marked `slow` (end-to-end training and tracking
+  fixtures) for quick iteration. The complete `make check` is still required
+  before committing.
+- `tests/conftest.py` migrates one MLflow SQLite schema per test session and
+  copies it into each new test tracking database instead of rerunning every
+  Alembic migration. It affects tests only.
+
 ## Install Project Dependencies
 
 Install the core stack for EDA, feature engineering, plotting, classical

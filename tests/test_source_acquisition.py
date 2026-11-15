@@ -123,6 +123,7 @@ def _write_url_config(path: Path, expected: dict | None = None) -> None:
     )
 
 
+@pytest.mark.slow
 def test_acquisition_is_resumable_and_records_digests(tmp_path: Path) -> None:
     config = tmp_path / "config.yaml"
     _write_url_config(config, {"md5": hashlib.md5(b"ACGT\n").hexdigest()})

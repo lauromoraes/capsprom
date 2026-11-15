@@ -253,7 +253,7 @@ external test only when gates open.
 ## Gotchas
 
 - **POSIX-only**: `canonical_neural` (`fcntl`), `feasibility` (`resource`), the Makefile
-  (`.venv/bin/python`) and Bowtie 2 (`~/tools/bowtie2-2.5.4-linux-x86_64`). The Windows checkout
+  (`~/.venvs/capsprom/bin/python` when present, else `.venv/bin/python`) and Bowtie 2 (`~/tools/bowtie2-2.5.4-linux-x86_64`). The Windows checkout
   has no usable Python; run via WSL or the remote host (`bioserver03`, conda env `capsprom-py313`).
 - **Private-helper coupling**: `pilot_classical` and `pilot_inference` import underscore helpers
   (`_exclusive_file_lock`, `_get_or_create_mlflow_run`, `_check_inherited_folds`, …) from

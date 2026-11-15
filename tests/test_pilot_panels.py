@@ -162,6 +162,7 @@ def test_condition_files_keep_test_apart_and_are_immutable(tmp_path: Path) -> No
         write_condition(native, tmp_path / "native", "pilot.native")
 
 
+@pytest.mark.slow
 def test_runner_uses_inherited_group_folds_and_runs_one_fold(tmp_path: Path) -> None:
     native = native_records(_grouped())
     root = tmp_path / "data" / "fixture"

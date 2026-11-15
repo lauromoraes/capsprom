@@ -230,6 +230,7 @@ def test_closed_contract_blocks_training_final_fit_and_needs_an_exact_release(tm
     assert plan["completed_jobs"] == 0 and plan["external_test_accessed"] is False
 
 
+@pytest.mark.slow
 def test_fold_resumes_then_final_fit_needs_its_own_release(tmp_path: Path) -> None:
     config = _protocol(tmp_path)
     output = tmp_path / "out"

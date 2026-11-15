@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from capsprom.explainability import (
     ActivationWindow,
@@ -60,6 +61,7 @@ def test_activation_maxima_map_to_original_sequence_coordinates() -> None:
     assert windows == [ActivationWindow("a", "ACG", 1, 0, 1, 0.9)]
 
 
+@pytest.mark.slow
 def test_explainability_directory_is_attached_to_existing_mlflow_run(tmp_path: Path) -> None:
     from mlflow import MlflowClient
 

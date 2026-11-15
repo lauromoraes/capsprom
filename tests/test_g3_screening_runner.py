@@ -143,6 +143,7 @@ def test_point_contract_builds_the_listed_capsprom(tmp_path):
     assert (training.batch_size, training.learning_rate, training.contract_version) == (16, 0.001, 7)
 
 
+@pytest.mark.slow
 def test_screening_runs_only_under_an_exact_release_and_resumes(tmp_path, monkeypatch):
     contract_path, config_path, output = _workspace(tmp_path)
     materialize_common_training(contract_path, tmp_path)
