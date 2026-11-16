@@ -5384,3 +5384,55 @@ positives come from the reference, negatives from 1990s GenBank clones.
   2. The search itself.
   3. The ledger.
   4. The residual audit.
+
+## R-215 · 2026-11-16 · Pooled neighbour search runner (exclusion contract v3)
+
+- **Owner request (2026-11-16, "Sim, escrever").** Write the runner of the pooled search,
+  code and tests only, without running it.
+- **Code.**
+  - **`capsprom.data.neighbor_search`.** `run_pooled_search` runs or resumes three steps
+    and persists its state atomically after each:
+    1. one MMseqs2 search on positional aliases, with the hit table hashed;
+    2. the GPU Hamming kernel, one hashed file per row block;
+    3. the cross-dataset edge table, which holds identifiers and measurements only.
+
+    The state is bound to the SHA-256 of the ordered record identifiers and sequences.
+    `read_edges` reads the table back for the ledger step.
+  - **`scripts/run_cross_dataset_neighbor_search.py`.** It refuses to run while
+    `search_enabled` is false. It checks each build manifest against its eligibility
+    manifest entry (v6 for recon; v5 and v4 for orig-common-v1) and each `records.csv`
+    against its build manifest. It also checks the pinned MMseqs2 binary.
+- **Contract v3.** A `runner` section is added: script, module, output directory,
+  resumable steps, and the R-198 rule for the two *E. coli* recon panels. It was added
+  before any state existed; no design section changes.
+- **Tests (`tests/test_neighbor_search.py`).**
+  - The pooled run equals the direct edge computation.
+  - Resuming after a stop in the Hamming step gives the same edge table with no new
+    alignment.
+  - The state refuses another record set or a changed hit table, and records are read only
+    when their hash matches.
+  - All 36 datasets have pinned build manifests in both identities, and the script refuses
+    while the gate is closed.
+- **Local preflight (no search).** The 36 orig-common-v1 inputs match their pins: 357,245
+  records, as in F-183, all 81 nt and strict DNA. The two local *E. coli* recon inputs also
+  match. bioserver03 holds builds v3, v6, and the recon build v3, and an RTX 3060 with
+  12 GB.
+- **Gates.** `search_enabled`, `ledger_build_enabled`, and `residual_audit_enabled` stay
+  false. Running the search needs the owner's authorization, which would also allow the
+  two *E. coli* recon `records.csv` to go to bioserver03 (R-198).
+
+## R-216 · 2026-11-16 · Pooled neighbour search authorized
+
+- **Owner decision (2026-11-16, "Commitar e autorizar").** The pooled search of exclusion
+  contract v3 is authorized: `search_enabled` is true.
+  - **Still closed.** The ledger, residual audit, pretraining, and test gates.
+  - **Still open.** The epoch and final-fit rule (R-163 point 2b).
+- **R-198 transfer.** Under this authorization the two *E. coli* recon `records.csv` files
+  go to bioserver03, and nothing else from their build folders. Their E9 status is already
+  withheld. The build manifests, pair ledgers, exclusions, and replacement logs stay local.
+  The contract pins these two `records.csv` by SHA-256 (`runner.local_only_recon_records_sha256`),
+  and the runner checks them against those pins on the host. A test checks the pins against
+  the local build manifests.
+- **Host.** bioserver03: MMseqs2 `b7ef6e0e…` on the CPU cores, and the Hamming kernel on the
+  RTX 3060. The code is copied from the commit and verified file by file by SHA-256, as in
+  R-204.

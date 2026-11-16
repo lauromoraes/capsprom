@@ -33,7 +33,8 @@ def test_exclusion_v3_repins_the_inputs_and_opens_only_the_preparation_gates() -
     assert {d["dataset_id"] for d in eligibility["datasets"]} == {d["dataset_id"] for d in v3["scope"]["datasets"]}
 
     opened = {"design_approved", "shared_source_pairs_confirmed", "pretraining_fold_construction_approved",
-              "negative_control_protocol_successor_approved", "recon_builds_complete", "interface_fixture_validated"}
+              "negative_control_protocol_successor_approved", "recon_builds_complete", "interface_fixture_validated",
+              "search_enabled"}  # R-216
     assert {gate for gate, value in v3["gates"].items() if value} == opened
     assert set(v3["gates"]) == set(v2["gates"])
 

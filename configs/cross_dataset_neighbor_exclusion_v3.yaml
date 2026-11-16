@@ -481,6 +481,25 @@ ledger:
     note: min_over_strands_empty_for_unequal_lengths
   - name: same_label
     type: bool
+runner:  # R-215; added before any state existed
+  search_script: scripts/run_cross_dataset_neighbor_search.py
+  module: capsprom.data.neighbor_search
+  output_dir: outputs/reports/cross_dataset_neighbor_exclusion_v3/search
+  state_file: search_state.json
+  steps:
+  - alignment  # one pooled MMseqs2 run on positional aliases, hit table hashed
+  - hamming  # GPU one-hot kernel, one file per row block, each hashed
+  - edges  # cross-dataset edges, identifiers and measurements only
+  resumable: true
+  state_bound_to: sha256_of_ordered_record_ids_and_sequences
+  input_checks:
+  - each build manifest against its eligibility manifest entry (v6 for recon, v4 and v5 for orig-common-v1)
+  - each records.csv against its build manifest
+  committed_outputs: false
+  regulondb: the two E. coli recon records.csv reach a host only after this search is authorized (R-198)
+  local_only_recon_records_sha256:  # their build manifests stay local; records.csv is pinned here instead (R-216)
+    cnnprom-prokaryotic-Ecoli: 677c073a39c0aceb866416f142506b62de88c2e646bbf8cbbbdc5dface238f5d
+    ipro-mp-10-escherichia-coli-k-12-mg1655: df73f697344968481c948c60721352a5fcc5cde4c438ca4723bb79520360f9b9
 reports:
 - exclusion_size_by_cluster_source_dataset_label_edge_type_and_identity
 - edges_by_type_and_overlap_between_types
@@ -499,7 +518,7 @@ gates:
   negative_control_protocol_successor_approved: true  # protocol v2 (R-199)
   recon_builds_complete: true  # build v3, audit v2, eligibility manifest v6 (R-210, R-213)
   interface_fixture_validated: true  # cluster_exclusion_ledger and pretraining_pool (R-214)
-  search_enabled: false
+  search_enabled: true  # owner, 2026-11-16 (R-216)
   ledger_build_enabled: false
   residual_audit_enabled: false
   pretraining_enabled: false
