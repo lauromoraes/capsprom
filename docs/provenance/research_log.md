@@ -5298,3 +5298,50 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Contracts.** No build, audit, or state changes. `negative_control_evaluation_v3.yaml` is
   pinned by the builds and stays unchanged; the recon training and evaluation contract
   (DEP-8) carries the reference when it is written.
+
+## R-212 · 2026-11-16 · Eligibility manifest v6 drafted (protocol v2, gate 7)
+
+- **Trigger.** The owner asked to proceed to gate 7 after the audit (R-210) and the
+  descriptive reviews (R-211).
+- **Draft.** `configs/dataset_eligibility_manifest_v6.yaml` supersedes v5 and keeps every v5
+  identity unchanged. It adds the 36 `recon-genomic-v3` identities of build config v3 with
+  decision `admitted_pretraining_and_zero_shot_only`.
+  - **Permitted uses.** Pretraining in the `genomic_gc_matched` condition, and the zero-shot
+    recon test panel as the secondary result of R-185.
+  - **Not permitted.** Confirmatory primary analysis, replacing the source identity,
+    selection on any test partition, and label changes.
+  - **Reporting rules.**
+    - MCC per panel, with AUROC beside it.
+    - The orig-common-v1 comparison only on shared positives.
+    - The GC-only and CDS-only references, with CDS strata.
+    - The weak-contrast datasets reported apart.
+    - The per-dataset limitations.
+  - **Evidence pinned by hash.** Protocol contract, capacity inventory, build config v3 and
+    its commit, audit config v2, and the digest of the 36 audit results.
+  - **Per entry.** Each dataset records its build manifest and audit result hashes, its
+    counts, whether a primary TSS map exists, and its limitations. Those are iPro-MP 10
+    loss, weak contrast (F-203), the anchor cases (F-198, R-197), no primary map (F-189),
+    and the RegulonDB host rule (R-198).
+- **Gates.** `pretraining_enabled` and `zero_shot_use_enabled` stay false. Each use needs its
+  own authorized contract (DEP-8). Drafted as `draft_pending_owner_approval`; approved in
+  R-213.
+- **Tests.** `tests/test_eligibility_manifest_v6.py` checks:
+  - the pinned hashes and the dataset order against build config v3;
+  - the source identities against v4 and v5, and the count arithmetic;
+  - the loss-threshold limitation and the audit digest;
+  - the local build and audit hashes where this machine holds them.
+
+## R-213 · 2026-11-16 · Eligibility manifest v6 approved
+
+- **Owner decision (2026-11-16, "Aprovar e commitar").** Manifest v6 (R-212) is approved as
+  drafted: status `reviewed`, SHA-256 `d432ca78…`. Gate 7 of negative-control protocol v2 is
+  met.
+- **Scope of the approval.** The approval admits the 36 `recon-genomic-v3` identities for
+  pretraining and the zero-shot recon test panel only, under the reporting rules and
+  limitations the manifest lists.
+  - **Still closed.** `pretraining_enabled` and `zero_shot_use_enabled` stay false.
+  - **Nothing else changes.** No contract, state, partition, or label changes, and no
+    training or evaluation run is authorized.
+- **Next.** The recon training and evaluation contract (DEP-8, R-207) belongs to the modeling
+  stream and needs its own authorization. It must carry the CDS-only reference (R-211) and
+  the manifest's reporting rules.

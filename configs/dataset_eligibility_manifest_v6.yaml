@@ -1,0 +1,870 @@
+manifest:
+  name: recon-genomic-v3-eligibility-v6
+  status: reviewed
+  approved_on: 2026-11-16
+  approved_by: project_owner
+  approval_log: R-213
+  research_log: R-212
+  supersedes: configs/dataset_eligibility_manifest_v5.yaml
+  supersedes_sha256: 47dc35ffa6a4f5e3b64d4a029b6b5a845ff013fc5aa1c7967f18d1aa52244073
+  scope: Every identity of manifest v5, inherited unchanged and not restated (the 36 prokaryotic 81-nt datasets in
+    their orig-common-v1 identities, and what v5 inherits from v4), plus the 36 recon-genomic-v3 identities of build
+    config v3, admitted with restricted use. Gate 7 of specs/negative_control_protocol_v2.md.
+  policy: A recon-genomic-v3 identity is admitted for pretraining in the genomic_gc_matched condition and for the
+    zero-shot recon test panel, the secondary result of R-185, and for nothing else. It does not replace its source
+    identity and does not enter the confirmatory analysis of evaluation protocol v6. Each use needs its own
+    authorized training or evaluation contract (DEP-8), which carries the reporting rules below. Every decision rests
+    on construction and audit records; no model performance or test outcome informed any of them.
+  inherited_identity_count: 36
+  new_identity_count: 36
+evidence:
+  protocol:
+    specification: specs/negative_control_protocol_v2.md
+    contract: configs/negative_control_evaluation_v3.yaml
+    contract_sha256: ab701bc799aeddea3b805c93594762cb21fee5cfb75184ab974ce5175635fdef
+    logs: [R-184, R-185, R-199]
+  inventory:
+    config: configs/recon_capacity_inventory_v1.yaml
+    config_sha256: 9fb9cc06ffa2f98edf6d750701a9e2b9be2e67b2f5046666c7987575857d5dae
+    findings: [F-195, F-196]
+    logs: [R-194, R-202]
+  build:
+    config: configs/recon_genomic_build_v3.yaml
+    config_sha256: f0f2ce4339de583b07aef2522f857fa1a98125a7aec16fe9f7959ea1e0d9e39e
+    code_commit: 5ddc61fcf47e3e0bd0286ca26e1aae7c8b9a2285
+    findings: [F-199, F-200, F-201, F-202]
+    logs: [R-203, R-206, R-209, R-210]
+  independent_audit:
+    config: configs/recon_genomic_audit_v2.yaml
+    config_sha256: 68254a17f1facbe0140d53e64a5095406ec9e9ceb10d3c7865712e0ea976906b
+    results_sha256: 28740a02c47c7fc95dcc937adde6df94a0d1725a9bd4d007f9392562188f9db4  # SHA-256 of the sorted per-dataset audit JSON digests
+    passed: 36
+    findings: [F-202]
+    logs: [R-209, R-210]
+  descriptive_review:
+    findings: [F-203, F-204, F-205]
+    annotation_acquisitions: [configs/reference_acquisition_v16.yaml, configs/reference_acquisition_v17.yaml]
+    logs: [R-211]
+permitted_uses:
+- pretraining_genomic_gc_matched  # source negatives never enter it (R-163)
+- zero_shot_test_panel_secondary  # recon test panel; orig-common-v1 test panel is the sensitivity (R-185)
+not_permitted:
+- confirmatory_primary_analysis
+- replacing_the_source_identity
+- selection_on_any_test_partition
+- label_change
+reporting_requirements:
+- MCC per panel, never on concatenated panels; AUROC beside MCC in every comparison across identities.
+- The recon and orig-common-v1 test panels are compared only on positives with a valid pair in both (R-185).
+- The GC-only reference beside every model (R-052).
+- The CDS-only reference beside every model, with MCC and AUROC on the coding and non-coding strata (R-211, F-204).
+- Datasets with a weak composition contrast (F-203) are reported apart from the others.
+- Every dataset limitation below is reported with each result of that dataset.
+limitations_common:
+- Controls carry positive-unlabeled uncertainty; absence from the TSS inventory does not prove inactivity.
+- Controls follow the genome's coding fraction and positives do not, so coding status separates the classes in
+  every dataset, most in the CDBProm and CNNProm sets (F-204); CDS-matched controls do not fit in most dense iPro-MP
+  datasets (F-205).
+- Nearest-GC selection is sequential, so a positive late in the file has fewer free candidates.
+- Controls stay on their positive's replicon, so plasmid positives get plasmid controls.
+- The nearest-GC rule differs from the first-accepted rule of the GraphPro v3 panels; their GC gaps are not compared
+  as one rule.
+- Partitions are inherited from orig-common-v1 with zero cross-partition edges after the controls are added; the
+  cross-dataset record-level exclusion of R-100 is not yet applied to these identities.
+datasets:
+- dataset_id: cdbprom-prokaryotic-anabaena_sp
+  identity: cdbprom-prokaryotic-anabaena_sp.recon-genomic-v3
+  source_identity: cdbprom-anabaena-sp.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 95389882c5c9b96fbcd590a9b742afdc39868c25acb4dc2e27b3b0b0c2a4a1e9
+  audit_result_sha256: 74ebfbfc36d0a6c66fb7a054c80dab1bd8d7b0441f84f43adeead103d287b2d1
+  positives: 2516
+  pairs: 2516
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 503
+    train:0: 403
+    train:1: 403
+    train:2: 403
+    train:3: 402
+    train:4: 402
+  primary_tss_map: false
+  limitations:
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+- dataset_id: cdbprom-prokaryotic-bacillus_amyloliquefaciens
+  identity: cdbprom-prokaryotic-bacillus_amyloliquefaciens.recon-genomic-v3
+  source_identity: cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 7f697c118efbc4841e49e52df5964ba818dc1cf6616a71b1452f6e9dca730469
+  audit_result_sha256: 5e17b085bce3608abf248dbcb24c166128036a0c3e022d72a4563773a7207748
+  positives: 1059
+  pairs: 1059
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 212
+    train:0: 169
+    train:1: 170
+    train:2: 170
+    train:3: 169
+    train:4: 169
+  primary_tss_map: false
+  limitations:
+  - Weak positive-control composition contrast, largest per-position difference at most 0.19 at 0 to +2 (F-203); report
+    its results apart from the strong-signal datasets.
+  - No TSS signature at index 60 in training positives (F-198); the 100-nt margin rests on an anchor the sequences do not
+    support (R-197).
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+- dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae
+  identity: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3
+  source_identity: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 4485e000a7e6c60bc7cbedb98df8fd3c9cf0727d75597ced19d0bd3336dc556d
+  audit_result_sha256: 16299698eb92a1827b59ae57e75369847c425071339f0208381eb14b3ad77005
+  positives: 404
+  pairs: 402
+  loss_fraction: 0.005
+  excluded_by_reason:
+    no_admissible_control: 2
+  pairs_by_partition:
+    test: 81
+    train:0: 65
+    train:1: 64
+    train:2: 63
+    train:3: 64
+    train:4: 65
+  primary_tss_map: true
+  limitations: []
+- dataset_id: cdbprom-prokaryotic-corynebacterium_glutamicum
+  identity: cdbprom-prokaryotic-corynebacterium_glutamicum.recon-genomic-v3
+  source_identity: cdbprom-corynebacterium-glutamicum.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 5f5ee651d57f6a80e6715f3569051ef6ea807a3dd1ef7c04628c1a14033378ba
+  audit_result_sha256: b5713c097af43d2f686872e0cd6afbbcfd4bb67aee2869ad90bad0c085bc4b54
+  positives: 560
+  pairs: 560
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 112
+    train:0: 89
+    train:1: 89
+    train:2: 91
+    train:3: 89
+    train:4: 90
+  primary_tss_map: true
+  limitations: []
+- dataset_id: cdbprom-prokaryotic-helicobacter_pylori
+  identity: cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3
+  source_identity: cdbprom-helicobacter-pylori.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 8e8f1fe36e475aa0c07c4589cbb1a9b470a3d4c3b46078c28c915e0282143f52
+  audit_result_sha256: 504c19a1c19806704a8ba465758f6c2c396c925275db12a54d9354ff63ca6b26
+  positives: 703
+  pairs: 691
+  loss_fraction: 0.0171
+  excluded_by_reason:
+    no_admissible_control: 6
+    no_locus: 6
+  pairs_by_partition:
+    test: 141
+    train:0: 109
+    train:1: 110
+    train:2: 112
+    train:3: 110
+    train:4: 109
+  primary_tss_map: false
+  limitations:
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+- dataset_id: cdbprom-prokaryotic-klebisiella_pneumoniae
+  identity: cdbprom-prokaryotic-klebisiella_pneumoniae.recon-genomic-v3
+  source_identity: cdbprom-klebisiella-pneumoniae.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: f8777e2736a37c75ad900869e6fd3989a72a9128bffd0f610d5b35444a5d2265
+  audit_result_sha256: 81d68d3b12776976b34b3a16893707dea54d9ff823bc6715889b1b148bbae2b2
+  positives: 1329
+  pairs: 1329
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 266
+    train:0: 213
+    train:1: 212
+    train:2: 213
+    train:3: 213
+    train:4: 212
+  primary_tss_map: true
+  limitations: []
+- dataset_id: cdbprom-prokaryotic-mycrobacterium_tuberculosis
+  identity: cdbprom-prokaryotic-mycrobacterium_tuberculosis.recon-genomic-v3
+  source_identity: cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 1cc3c0955bcc5846cf068f15063441c1c6768ef657343bdc8be63401d433338f
+  audit_result_sha256: 8841a6bfae70880fc1ec4a89f1bc5e53479d9a44880875ac83dba7a0e627957e
+  positives: 1763
+  pairs: 1763
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 353
+    train:0: 282
+    train:1: 282
+    train:2: 282
+    train:3: 281
+    train:4: 283
+  primary_tss_map: true
+  limitations: []
+- dataset_id: cdbprom-prokaryotic-pseudonomas_aeruginosa
+  identity: cdbprom-prokaryotic-pseudonomas_aeruginosa.recon-genomic-v3
+  source_identity: cdbprom-pseudonomas-aeruginosa.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: ccc9ce7990e44d25fc14acee0791dffe35a2694a61287d97c2998f3eca8acca5
+  audit_result_sha256: 38d1fbfc49c913a4ee8e8ebca053ebf84e76abad6079bce8cb2524131726975e
+  positives: 2052
+  pairs: 2051
+  loss_fraction: 0.0005
+  excluded_by_reason:
+    no_locus: 1
+  pairs_by_partition:
+    test: 410
+    train:0: 328
+    train:1: 328
+    train:2: 329
+    train:3: 328
+    train:4: 328
+  primary_tss_map: true
+  limitations: []
+- dataset_id: cdbprom-prokaryotic-salmonella_typhimurium
+  identity: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3
+  source_identity: cdbprom-salmonella-typhimurium.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: de378a7cc6a1e84eb424454d9bcd25c1518d09e2ff347f9e49c9140cd29ea65d
+  audit_result_sha256: b95f0911cbd412e25f845ff8255b863da0232b2d2562a33c0d283c9d8a1f785d
+  positives: 981
+  pairs: 981
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 196
+    train:0: 157
+    train:1: 157
+    train:2: 157
+    train:3: 157
+    train:4: 157
+  primary_tss_map: false
+  limitations:
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+- dataset_id: cdbprom-prokaryotic-streptomyces_coelicolor
+  identity: cdbprom-prokaryotic-streptomyces_coelicolor.recon-genomic-v3
+  source_identity: cdbprom-streptomyces-coelicolor.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 77ba4d22a938bb9a37e617f18860da1021ccceb3586de79295aa666ef4f1045d
+  audit_result_sha256: a0352fd327cd18f59cc0306cd1ed77040e0d45383b8b18e928e4bed14a5fdb0a
+  positives: 2414
+  pairs: 2414
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 483
+    train:0: 387
+    train:1: 386
+    train:2: 386
+    train:3: 386
+    train:4: 386
+  primary_tss_map: true
+  limitations: []
+- dataset_id: cdbprom-prokaryotic-synechocistis
+  identity: cdbprom-prokaryotic-synechocistis.recon-genomic-v3
+  source_identity: cdbprom-synechocistis.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 816365a70e2d7809079bdaf4fe4aced5fe11a3d6bae869f00cab1da6b5b0b219
+  audit_result_sha256: 169679308191b24365dcc633fbf5600747804316a381901b0e7a46e3b7fb3b78
+  positives: 1635
+  pairs: 1635
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 327
+    train:0: 261
+    train:1: 261
+    train:2: 263
+    train:3: 261
+    train:4: 262
+  primary_tss_map: true
+  limitations: []
+- dataset_id: cnnprom-prokaryotic-Bacillus
+  identity: cnnprom-prokaryotic-Bacillus.recon-genomic-v3
+  source_identity: cnnprom-bacillus-subtilis.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: f6673ec1f381c5f77755891442fad44feabc68b6365876ddb108518d9a474b1d
+  audit_result_sha256: b8c84ca6ba90550a2b2326fec96440e2f536dac07894497d8851cc2d22eece50
+  positives: 373
+  pairs: 373
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 75
+    train:0: 60
+    train:1: 60
+    train:2: 60
+    train:3: 59
+    train:4: 59
+  primary_tss_map: false
+  limitations:
+  - Windows shifted by +1 nt (F-198); the 100-nt margin absorbs the shift (R-197).
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+- dataset_id: cnnprom-prokaryotic-Ecoli
+  identity: cnnprom-prokaryotic-Ecoli.recon-genomic-v3
+  source_identity: cnnprom-ecoli-sigma70.orig-common-v1
+  source_analysis_scope: inherited_v4
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 03397e9aa8b8149c3571d30ed4eac3f1b0fe8b073d4b14bff695383d0b82409b
+  audit_result_sha256: a7cd4bf7986625fb4a9d6108870d61f409ab17d90fe2e5bd8b6303e66fce25c0
+  positives: 839
+  pairs: 839
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 168
+    train:0: 134
+    train:1: 134
+    train:2: 134
+    train:3: 134
+    train:4: 135
+  primary_tss_map: true
+  limitations:
+  - 'RegulonDB union in the margin: built and audited on the local machine only; only records.csv may go to bioserver03,
+    after the run that uses it is authorized (R-198).'
+- dataset_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+  identity: ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3
+  source_identity: ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 167c9d5239be635bcc21b9c796783f540bd44d1ad4ad19117b5fb7727c9ecfdc
+  audit_result_sha256: e650b9dbf33c5314ebec297286a8504293c74df1e01ea4d5ad4723493b87961a
+  positives: 1109
+  pairs: 1109
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 222
+    train:0: 177
+    train:1: 178
+    train:2: 178
+    train:3: 177
+    train:4: 177
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+  identity: ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3
+  source_identity: ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: bfa8895cc07732f8a7a349089a7fdb67f2e319438a4d63bdae59d3c8dbf27f54
+  audit_result_sha256: 6ecde834dccb90b83d14f2507cd3fdd9d47d1e04a95f42143990178e398d2080
+  positives: 14744
+  pairs: 14625
+  loss_fraction: 0.0081
+  excluded_by_reason:
+    no_admissible_control: 114
+    no_partition_safe_control: 5
+  pairs_by_partition:
+    test: 2927
+    train:0: 2340
+    train:1: 2345
+    train:2: 2340
+    train:3: 2339
+    train:4: 2334
+  primary_tss_map: true
+  limitations:
+  - Weak positive-control composition contrast, largest per-position difference at most 0.19 at 0 to +2 (F-203); report
+    its results apart from the strong-signal datasets.
+  - No TSS signature at index 60 in training positives (F-198); the 100-nt margin rests on an anchor the sequences do not
+    support (R-197).
+- dataset_id: ipro-mp-03-burkholderia-cenocepacia-j2315
+  identity: ipro-mp-03-burkholderia-cenocepacia-j2315.recon-genomic-v3
+  source_identity: ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: bdad23f6854b0b82b159d7407584449ec66f73052872ae427e03e37f955853b0
+  audit_result_sha256: 78eb2cb49ea36787171c9fb34f9dbc04b8859a9ed773e53aa9b8d2d657cdf355
+  positives: 9166
+  pairs: 8906
+  loss_fraction: 0.0284
+  excluded_by_reason:
+    multiple_loci_cross_replicon: 117
+    no_admissible_control: 142
+    no_partition_safe_control: 1
+  pairs_by_partition:
+    test: 1763
+    train:0: 1428
+    train:1: 1426
+    train:2: 1441
+    train:3: 1416
+    train:4: 1432
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-04-campylobacter-jejuni-rm1221
+  identity: ipro-mp-04-campylobacter-jejuni-rm1221.recon-genomic-v3
+  source_identity: ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: d9d2cd8bcd2c00afe8618774dcf3db54597e448da9f3be423a3236a0e4aac6d4
+  audit_result_sha256: 6e5296d0359f04f613e656cecb8c631e2d1cbcda5ee326bbca171489775fba12
+  positives: 1994
+  pairs: 1982
+  loss_fraction: 0.006
+  excluded_by_reason:
+    no_admissible_control: 12
+  pairs_by_partition:
+    test: 397
+    train:0: 320
+    train:1: 316
+    train:2: 319
+    train:3: 318
+    train:4: 312
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116
+  identity: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.recon-genomic-v3
+  source_identity: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 87061d0879a4c6b5eeea82845794b2fade0c2ca288e6e21350af2e5c1937987c
+  audit_result_sha256: 102cda0e076e1c558aab74b69a8858885272aa64a348ddaaf8b4fcdb69303ebf
+  positives: 1786
+  pairs: 1772
+  loss_fraction: 0.0078
+  excluded_by_reason:
+    no_admissible_control: 13
+    no_partition_safe_control: 1
+  pairs_by_partition:
+    test: 354
+    train:0: 285
+    train:1: 283
+    train:2: 282
+    train:3: 285
+    train:4: 283
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176
+  identity: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.recon-genomic-v3
+  source_identity: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 058e93b24a3ae99ac6fbdf99d1553f411483496e032c4e025aa22b5c9adb8196
+  audit_result_sha256: 78b3285cf4245107abcb26e8ccda450fe9db5cdebac304837ab6b4a4e22f314b
+  positives: 1942
+  pairs: 1922
+  loss_fraction: 0.0103
+  excluded_by_reason:
+    no_admissible_control: 20
+  pairs_by_partition:
+    test: 384
+    train:0: 306
+    train:1: 307
+    train:2: 307
+    train:3: 308
+    train:4: 310
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168
+  identity: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.recon-genomic-v3
+  source_identity: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 6fc619c58d03e68c03f45759fb29714c86eff5f29465de4a1ca7436a74ba1f97
+  audit_result_sha256: 05ddc92cea1175e882a0d17b507fe8cefbd4bb01ae18e99217bb810c53c8f1a8
+  positives: 1745
+  pairs: 1733
+  loss_fraction: 0.0069
+  excluded_by_reason:
+    no_admissible_control: 12
+  pairs_by_partition:
+    test: 346
+    train:0: 280
+    train:1: 276
+    train:2: 277
+    train:3: 276
+    train:4: 278
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+  identity: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.recon-genomic-v3
+  source_identity: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: f3a3967966fa2629d41d6ff784bb5b6748952b99b398803d77b2d0166f42ba98
+  audit_result_sha256: 86ca599a285cb0fe75abdb0e9517b20109fdeac10997818cbf5db7074baf783d
+  positives: 1518
+  pairs: 1518
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 304
+    train:0: 242
+    train:1: 243
+    train:2: 243
+    train:3: 243
+    train:4: 243
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032
+  identity: ipro-mp-09-corynebacterium-glutamicum-atcc-13032.recon-genomic-v3
+  source_identity: ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+  source_analysis_scope: sensitivity
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 26620304e4cc5dc7e68d6ad36ab62d28a6882d64e967bd753bff28c08e4eb886
+  audit_result_sha256: ae63b9fce66c69f28634adfb109261a065546e1026d612b672cf31c16a206433
+  positives: 3030
+  pairs: 3030
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 606
+    train:0: 485
+    train:1: 485
+    train:2: 485
+    train:3: 484
+    train:4: 485
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-10-escherichia-coli-k-12-mg1655
+  identity: ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3
+  source_identity: ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+  source_analysis_scope: sensitivity
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: e273662d13386716948d632fdf1348f0f7a27735f5a1aa1969d6137a0265e40b
+  audit_result_sha256: 65aa3a1b3f6c2990d02a464f06befdf88e2c3f64ca40c0d3c6f49db80efeb3e4
+  positives: 6222
+  pairs: 5708
+  loss_fraction: 0.0826
+  excluded_by_reason:
+    no_admissible_control: 514
+  pairs_by_partition:
+    test: 1159
+    train:0: 922
+    train:1: 909
+    train:2: 912
+    train:3: 899
+    train:4: 907
+  primary_tss_map: true
+  limitations:
+  - Loss 8.3% of positives, above the 5% threshold, all candidate exhaustion (F-195, F-200); kept and reported as a zero-shot
+    limitation (R-202); sequential nearest-GC selection fails more often late in the file.
+  - Weak positive-control composition contrast, largest per-position difference at most 0.19 at 0 to +2 (F-203); report
+    its results apart from the strong-signal datasets.
+  - 'RegulonDB union in the margin: built and audited on the local machine only; only records.csv may go to bioserver03,
+    after the run that uses it is authorized (R-198).'
+- dataset_id: ipro-mp-11-haloferax-volcanii-ds2
+  identity: ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3
+  source_identity: ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 53eb53e0433f038601e3ddfe9b0c6dba17b2277d88613c76812c2c7f1ef6ea2f
+  audit_result_sha256: db82c646082f5adf82c4aa232a7ec0b6dccad23f507e111bc9ef94c014ffb902
+  positives: 4390
+  pairs: 4342
+  loss_fraction: 0.0109
+  excluded_by_reason:
+    multiple_loci_cross_replicon: 19
+    no_admissible_control: 28
+    no_partition_safe_control: 1
+  pairs_by_partition:
+    test: 869
+    train:0: 694
+    train:1: 694
+    train:2: 696
+    train:3: 696
+    train:4: 693
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-12-helicobacter-pylori-26695
+  identity: ipro-mp-12-helicobacter-pylori-26695.recon-genomic-v3
+  source_identity: ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+  source_analysis_scope: sensitivity
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 3970e8dd74ec2952132684f662e7a1230b081211373312bb1f60e385c78d8fec
+  audit_result_sha256: 518608cb58c25eb5e66a39550506e1955e3289180d5c65ce37fad2e05976861d
+  positives: 2054
+  pairs: 2043
+  loss_fraction: 0.0054
+  excluded_by_reason:
+    no_admissible_control: 11
+  pairs_by_partition:
+    test: 412
+    train:0: 327
+    train:1: 328
+    train:2: 326
+    train:3: 325
+    train:4: 325
+  primary_tss_map: false
+  limitations:
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+- dataset_id: ipro-mp-13-nostoc-sp-pcc-7120
+  identity: ipro-mp-13-nostoc-sp-pcc-7120.recon-genomic-v3
+  source_identity: ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+  source_analysis_scope: sensitivity
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 6e71003e3de3412d04c6a2164dba440b97f724e2d347ee7926bad82c4fea7909
+  audit_result_sha256: 51f68ef38fc89c3b93dd20f4b98f960eb0e52d7e9c90d93edd00134b60aa4a56
+  positives: 12547
+  pairs: 12529
+  loss_fraction: 0.0014
+  excluded_by_reason:
+    multiple_loci_cross_replicon: 18
+  pairs_by_partition:
+    test: 2506
+    train:0: 2008
+    train:1: 2005
+    train:2: 2001
+    train:3: 2004
+    train:4: 2005
+  primary_tss_map: false
+  limitations:
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+- dataset_id: ipro-mp-14-paenibacillus-riograndensis-sbr5
+  identity: ipro-mp-14-paenibacillus-riograndensis-sbr5.recon-genomic-v3
+  source_identity: ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 110b932803666622d32e63079a0aac1ecdd7a2f345ea25f2969bc1403f04fe61
+  audit_result_sha256: 8c2b86513336e36a0d0c1593de20cb1449b3105dea0272c9a7efe116c9e68120
+  positives: 2276
+  pairs: 2276
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 455
+    train:0: 365
+    train:1: 364
+    train:2: 364
+    train:3: 364
+    train:4: 364
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-15-pseudomonas-putida-kt2440
+  identity: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3
+  source_identity: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: e2e4778dda583bd9cf5ac674445ecd76ae337cb68cbea11ebbb70f7d3cdfb815
+  audit_result_sha256: fac4b9ba6ae74583a9d93c9b0c625bed977d8871a8c0fe799bd13d55bb3f5f18
+  positives: 6858
+  pairs: 6858
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 1372
+    train:0: 1097
+    train:1: 1098
+    train:2: 1097
+    train:3: 1097
+    train:4: 1097
+  primary_tss_map: false
+  limitations:
+  - Weak positive-control composition contrast, largest per-position difference at most 0.19 at 0 to +2 (F-203); report
+    its results apart from the strong-signal datasets.
+  - No TSS signature at index 60 in training positives (F-198); the 100-nt margin rests on an anchor the sequences do not
+    support (R-197).
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+- dataset_id: ipro-mp-16-shigella-flexneri-5a-m90t
+  identity: ipro-mp-16-shigella-flexneri-5a-m90t.recon-genomic-v3
+  source_identity: ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+  source_analysis_scope: sensitivity
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: f13e56c55e125d653202ea34878ff80bf537371a294cc8f158046c99e04f24bf
+  audit_result_sha256: 7aa2f6b5764e286fdb9ee8ac9d943403e00fa5a7cb192b7b9d3bd9c23dce1636
+  positives: 9734
+  pairs: 9601
+  loss_fraction: 0.0137
+  excluded_by_reason:
+    multiple_loci_cross_replicon: 127
+    no_admissible_control: 6
+  pairs_by_partition:
+    test: 2047
+    train:0: 1464
+    train:1: 1530
+    train:2: 1531
+    train:3: 1513
+    train:4: 1516
+  primary_tss_map: true
+  limitations:
+  - No TSS signature at index 60 in training positives (F-198); the 100-nt margin rests on an anchor the sequences do not
+    support (R-197).
+  - Strong motif at +1 to +10, a possible shortcut signal (R-197, F-203).
+- dataset_id: ipro-mp-17-sinorhizobium-meliloti-1021
+  identity: ipro-mp-17-sinorhizobium-meliloti-1021.recon-genomic-v3
+  source_identity: ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 60fd1ea8c104509e5db9f9f406c89ea43afa7d90ce71eee4367b2e179e0003a4
+  audit_result_sha256: 9add3dd8a2ea35e273b069907b64ef56ae6298345ab30fc7490a97bd64b08eda
+  positives: 14455
+  pairs: 14004
+  loss_fraction: 0.0312
+  excluded_by_reason:
+    multiple_loci_cross_replicon: 9
+    no_admissible_control: 440
+    no_partition_safe_control: 2
+  pairs_by_partition:
+    test: 2855
+    train:0: 2230
+    train:1: 2219
+    train:2: 2240
+    train:3: 2219
+    train:4: 2241
+  primary_tss_map: true
+  limitations:
+  - Weak positive-control composition contrast, largest per-position difference at most 0.19 at 0 to +2 (F-203); report
+    its results apart from the strong-signal datasets.
+- dataset_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+  identity: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.recon-genomic-v3
+  source_identity: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 82ae10099efb527971c8bacd3c0a1bc863774685c09e7986b694c36a1f370165
+  audit_result_sha256: 009e5a90628ea8513892d1faae0ccd8218c46b6d4fb4c72b6aa85ce581384aba
+  positives: 1966
+  pairs: 1966
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 393
+    train:0: 315
+    train:1: 315
+    train:2: 315
+    train:3: 314
+    train:4: 314
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+  identity: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3
+  source_identity: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: e61d7d80f2452b84936660c7053b184f0a5bf5f7f3d9c5c9c68956eff8f51838
+  audit_result_sha256: beb7d78efe3c9c33555f71e70f67b25e04d0bd285a681af01c82a7defe8c876b
+  positives: 1646
+  pairs: 1644
+  loss_fraction: 0.0012
+  excluded_by_reason:
+    no_admissible_control: 2
+  pairs_by_partition:
+    test: 329
+    train:0: 263
+    train:1: 263
+    train:2: 263
+    train:3: 263
+    train:4: 263
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-20-synechococcus-elongatus-pcc-7942
+  identity: ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3
+  source_identity: ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: e12327c8a93811e393bbaf16a2b23b388eb7999a4b0018b13d95c3689743d746
+  audit_result_sha256: a0e11f645040fe81e3ceb78266e33a6bf348124bd5d977fc6acee584403bf972
+  positives: 1409
+  pairs: 1409
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 282
+    train:0: 225
+    train:1: 226
+    train:2: 226
+    train:3: 225
+    train:4: 225
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-21-thermococcus-kodakarensis-kod1
+  identity: ipro-mp-21-thermococcus-kodakarensis-kod1.recon-genomic-v3
+  source_identity: ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 4bbb7b7dfa37d2f52eaba608d3e4e6e1584228b8face244a0cae83bf588b31b1
+  audit_result_sha256: 98772416b10c116ccf16c8652d2808d52b44cab75eba25d1e285772b77f4c461
+  positives: 2405
+  pairs: 2343
+  loss_fraction: 0.0258
+  excluded_by_reason:
+    no_admissible_control: 62
+  pairs_by_partition:
+    test: 479
+    train:0: 373
+    train:1: 370
+    train:2: 370
+    train:3: 380
+    train:4: 371
+  primary_tss_map: true
+  limitations: []
+- dataset_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+  identity: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.recon-genomic-v3
+  source_identity: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+  source_analysis_scope: primary
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 54f58d548f712b88c97e0a709aa756a2c016a7b496e480769fb415249a2cda8c
+  audit_result_sha256: 572fc083ef7da0cfd5f8f73c2104ab6fde497d9199b4738a3cc60cb56514784d
+  positives: 2962
+  pairs: 2962
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 592
+    train:0: 474
+    train:1: 474
+    train:2: 474
+    train:3: 474
+    train:4: 474
+  primary_tss_map: false
+  limitations:
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+- dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+  identity: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.recon-genomic-v3
+  source_identity: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  source_analysis_scope: sensitivity
+  decision: admitted_pretraining_and_zero_shot_only
+  build_manifest_sha256: 5f8fa278fb4a17678ea6a83e4decef5d23e82fc25382fadcd23b6cd47b54cd8e
+  audit_result_sha256: ded20eecf064091cc2a3537b63062635cd550484b794e3745672a68e2c6eb283
+  positives: 663
+  pairs: 663
+  loss_fraction: 0.0
+  excluded_by_reason: {}
+  pairs_by_partition:
+    test: 133
+    train:0: 106
+    train:1: 106
+    train:2: 106
+    train:3: 106
+    train:4: 106
+  primary_tss_map: false
+  limitations:
+  - 'No primary TSS map: the margin holds only the positives of the same-assembly datasets, so positive-unlabeled uncertainty
+    of controls is larger (F-189).'
+execution_gates:
+  pretraining_enabled: false
+  zero_shot_use_enabled: false
