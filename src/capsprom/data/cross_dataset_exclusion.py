@@ -7,6 +7,12 @@ reverse-complement identity, an exact Hamming distance of at most
 coverage thresholds, plus every record of a dataset that shares a source pool
 with D.  Edges are label-blind.  Nothing here runs a search; the MMseqs2 hit
 table comes from ``homology_grouping.run_mmseqs_search`` on the pooled records.
+
+Version 2 (``specs/cross_dataset_neighbor_exclusion_v2.md``) leaves out the dependency
+cluster C of a target: ``ClusterRecord`` carries both identities of each dataset,
+``cluster_exclusion_ledger`` builds E(C) from every record of C, ``pretraining_pool`` gives
+pool(C), and ``residual_test_neighbours`` feeds the rule (ii) audit. The v1 functions stay as
+the record of the first design.
 """
 
 from __future__ import annotations
@@ -82,11 +88,16 @@ def alignment_hit_metrics(hits: Path, settings: SearchSettings) -> dict[tuple[st
 
 
 def cross_dataset_edges(
-    records: Sequence[DatasetRecord],
+    records: Sequence[DatasetRecord | ClusterRecord],
     alignment: Mapping[tuple[str, str], tuple[float, float]],
     hamming_fraction: float = 0.20,
+    hamming_pairs: Iterable[tuple[str, str]] | None = None,
 ) -> dict[tuple[str, str], CrossDatasetEdge]:
-    """Union exact, Hamming, and alignment edges between records of different datasets."""
+    """Union exact, Hamming, and alignment edges between records of different datasets.
+
+    ``hamming_pairs`` takes precomputed Hamming edges (for example from the GPU kernel of
+    ``gpu_hamming``) instead of the CPU index; pairs within one dataset are dropped either way.
+    """
 
     by_id = {record.global_id: record for record in records}
     if len(by_id) != len(records):
@@ -104,9 +115,11 @@ def cross_dataset_edges(
             if other != record.global_id:
                 types[_edge(record.global_id, other)].add("exact_reverse_complement")
 
-    grouping_records = [GroupingRecord(r.global_id, r.sequence, r.label, r.global_id) for r in records]
-    for pair in hamming_edges(grouping_records, hamming_fraction):
-        types[pair].add("hamming")
+    if hamming_pairs is None:
+        grouping_records = [GroupingRecord(r.global_id, r.sequence, r.label, r.global_id) for r in records]
+        hamming_pairs = hamming_edges(grouping_records, hamming_fraction)
+    for left, right in hamming_pairs:
+        types[_edge(left, right)].add("hamming")
     for pair in alignment:
         types[pair].add("alignment")
 
@@ -178,6 +191,141 @@ def write_ledger(rows: Sequence[Mapping[str, object]], path: Path) -> str:
     writer = csv.DictWriter(buffer, fieldnames=LEDGER_COLUMNS, lineterminator="\n")
     writer.writeheader()
     writer.writerows({key: "" if row[key] is None else row[key] for key in LEDGER_COLUMNS} for row in rows)
+    data = buffer.getvalue().encode("ascii")
+    Path(path).write_bytes(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+# --- Version 2 (specs/cross_dataset_neighbor_exclusion_v2.md, R-188): cluster-out pretraining pools ---
+
+RECON_IDENTITY = "recon"
+LEDGER_COLUMNS_V2 = (
+    "evaluated_cluster", "evaluated_dataset", "evaluated_identity", "excluded_identity",
+    "evaluated_record_id", "evaluated_partition", "evaluated_label",
+    "excluded_record_id", "source_dataset", "source_partition", "excluded_label",
+    "edge_types", "identity", "coverage", "hamming_distance", "same_label",
+)
+
+
+@dataclass(frozen=True)
+class ClusterRecord:
+    """One record of one identity of one dataset, with the dataset's dependency cluster.
+
+    ``global_id`` follows the v2 namespace ``<dataset_id>.<identity>:<record_id>``, so the two
+    identities of a dataset never collide.
+    """
+
+    dataset_id: str
+    identity_name: str
+    record_id: str
+    sequence: str
+    label: int
+    partition: str
+    cluster_id: str
+
+    @property
+    def global_id(self) -> str:
+        return f"{self.dataset_id}.{self.identity_name}:{self.record_id}"
+
+
+def cluster_exclusion_ledger(
+    records: Sequence[ClusterRecord],
+    edges: Mapping[tuple[str, str], CrossDatasetEdge],
+    evaluated_clusters: Iterable[str],
+) -> list[dict[str, object]]:
+    """One row per (record of C, linked record outside C) pair, for each evaluated cluster C.
+
+    ``edges`` come from ``cross_dataset_edges`` on the pooled records of both identities, which
+    already drops pairs within one dataset. Edges between two datasets of the same cluster are not
+    exclusions: both leave with C. E(C) uses every record of C, train and test, in both identities.
+    """
+
+    by_id = {record.global_id: record for record in records}
+    rows = []
+    for cluster in sorted(set(evaluated_clusters)):
+        for edge in edges.values():
+            left, right = by_id[edge.left], by_id[edge.right]
+            if (left.cluster_id == cluster) == (right.cluster_id == cluster):
+                continue
+            inside, outside = (left, right) if left.cluster_id == cluster else (right, left)
+            row = _edge_row(inside.dataset_id, inside, outside, edge)
+            row.update(evaluated_cluster=cluster, evaluated_identity=inside.identity_name,
+                       excluded_identity=outside.identity_name)
+            rows.append(row)
+    rows.sort(key=lambda row: (row["evaluated_cluster"], row["excluded_record_id"], row["evaluated_record_id"]))
+    return rows
+
+
+def cluster_exclusion_set(ledger: Iterable[Mapping[str, object]], cluster: str) -> set[str]:
+    return {str(row["excluded_record_id"]) for row in ledger if row["evaluated_cluster"] == cluster}
+
+
+def pretraining_pool(
+    records: Sequence[ClusterRecord],
+    ledger: Iterable[Mapping[str, object]],
+    cluster: str,
+    donor_datasets: Iterable[str],
+) -> list[str]:
+    """pool(C): recon train records of the donor datasets outside C, minus E(C), sorted.
+
+    Source negatives (the ``orig-common-v1`` identity), every test partition, and every record
+    of C stay out by construction.
+    """
+
+    excluded = cluster_exclusion_set(ledger, cluster)
+    by_id = {record.global_id: record for record in records}
+    if any(by_id[record_id].cluster_id == cluster for record_id in excluded if record_id in by_id):
+        raise RuntimeError(f"exclusion set of {cluster} contains its own records")
+    donors = set(donor_datasets)
+    return sorted(
+        record.global_id
+        for record in records
+        if record.identity_name == RECON_IDENTITY
+        and record.partition != TEST_PARTITION
+        and record.cluster_id != cluster
+        and record.dataset_id in donors
+        and record.global_id not in excluded
+    )
+
+
+def pool_sha256(pool: Sequence[str]) -> str:
+    """SHA-256 of a pool's sorted identifiers, one per line, recorded with every pretraining run."""
+
+    return hashlib.sha256("".join(f"{record_id}\n" for record_id in sorted(pool)).encode("utf-8")).hexdigest()
+
+
+def residual_test_neighbours(
+    records: Sequence[ClusterRecord],
+    edges: Mapping[tuple[str, str], CrossDatasetEdge],
+    identity_name: str,
+) -> dict[str, set[str]]:
+    """Per dataset, its test records of ``identity_name`` linked to a test record of another cluster.
+
+    These are the records the rule (ii) sensitivity drops from each test set (spec §6); nothing is
+    retrained and nothing is selected with them.
+    """
+
+    by_id = {record.global_id: record for record in records}
+    out: dict[str, set[str]] = collections.defaultdict(set)
+    for edge in edges.values():
+        left, right = by_id[edge.left], by_id[edge.right]
+        if left.cluster_id == right.cluster_id:
+            continue
+        if left.identity_name != identity_name or right.identity_name != identity_name:
+            continue
+        if left.partition == TEST_PARTITION and right.partition == TEST_PARTITION:
+            out[left.dataset_id].add(left.global_id)
+            out[right.dataset_id].add(right.global_id)
+    return dict(out)
+
+
+def write_cluster_ledger(rows: Sequence[Mapping[str, object]], path: Path) -> str:
+    """Write the v2 ledger as CSV with LF line ends and return its SHA-256."""
+
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=LEDGER_COLUMNS_V2, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows({key: "" if row[key] is None else row[key] for key in LEDGER_COLUMNS_V2} for row in rows)
     data = buffer.getvalue().encode("ascii")
     Path(path).write_bytes(data)
     return hashlib.sha256(data).hexdigest()

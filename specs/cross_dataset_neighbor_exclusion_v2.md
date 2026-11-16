@@ -7,6 +7,13 @@ This design was drafted on 2026-11-14 (R-187) and approved by the owner the same
 `configs/cross_dataset_neighbor_exclusion_v2.yaml`, is false. Nothing in it has run on
 real data.
 
+**Contract v3 (R-214).** `configs/cross_dataset_neighbor_exclusion_v3.yaml` keeps this design and
+re-pins its inputs to eligibility manifest v6 and the `recon` build v3 with audit v2. It
+records the owner confirmations of §3.4 (F-206) and §3.5, and the fixture-tested interface in
+`capsprom.data.cross_dataset_exclusion`. The search, ledger, residual audit, pretraining,
+and test gates stay closed. The epoch and final-fit rule (R-163 point 2b) is still open and
+blocks pretraining only.
+
 It supersedes `specs/cross_dataset_neighbor_exclusion.md` (v1, R-100). V1 has no state
 file and stays unchanged as the record of the first design. This version
 applies the owner decisions on R-163:

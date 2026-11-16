@@ -5345,3 +5345,42 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** The recon training and evaluation contract (DEP-8, R-207) belongs to the modeling
   stream and needs its own authorization. It must carry the CDS-only reference (R-211) and
   the manifest's reporting rules.
+
+## R-214 · 2026-11-16 · Cross-dataset neighbour exclusion: v2 interface, owner confirmations, contract v3
+
+- **Interface.** `capsprom.data.cross_dataset_exclusion` gains the v2 cluster-out pieces:
+  - `ClusterRecord`, with the namespace `<dataset_id>.<identity>:<record_id>`;
+  - `cluster_exclusion_ledger`, which builds E(C) from every record of C, train and test,
+    in both identities; edges inside one cluster are not exclusions;
+  - `pretraining_pool`, which gives pool(C): recon train records of donors outside C,
+    minus E(C), and refuses a ledger that excludes records of C;
+  - `pool_sha256`, `residual_test_neighbours` (rule ii), and `write_cluster_ledger` with
+    the contract columns.
+  - `cross_dataset_edges` accepts precomputed Hamming pairs from the GPU kernel. The v1
+    functions are unchanged.
+  - Six fixture tests in `tests/test_cross_dataset_exclusion_v2.py` cover the interface.
+- **Shared sources (§3.4, F-206).** No assembly or species crosses clusters. Three
+  same-genus pairs of different species cross clusters: *S. aureus* and *S. epidermidis*,
+  *P. aeruginosa* and *P. putida*, *C. glutamicum* and *C. diphtheriae*.
+- **Owner decision (2026-11-16, "Confirmar ambos").**
+  - **§3.4.** Confirmed with no cluster merged. The cluster rule (c) was declared before the
+    link counts (R-157). The record-level exclusion removes those neighbours from each pool,
+    and the rule (ii) audit measures what remains between test sets.
+  - **§3.5.** The pretraining inner-fold construction is approved: 5 folds, seed 42,
+    stratified by dataset and label, grouped with zero cross-fold edges.
+- **Contract v3.** `configs/cross_dataset_neighbor_exclusion_v3.yaml` keeps the v2 design.
+  - **Re-pinned inputs.** Eligibility manifest v6, and the recon build v3 with audit v2.
+  - **Gates opened.** `shared_source_pairs_confirmed`,
+    `pretraining_fold_construction_approved`, `negative_control_protocol_successor_approved`
+    (R-199), `recon_builds_complete` (R-210, R-213), and `interface_fixture_validated`.
+  - **Still closed.** `epoch_and_final_fit_rule_decided` (R-163 point 2b, modeling stream;
+    it blocks pretraining only), and `search_enabled`, `ledger_build_enabled`,
+    `residual_audit_enabled`, `pretraining_enabled`, and `test_evaluation_enabled`.
+  - **Test.** `tests/test_cross_dataset_exclusion_v3_contract.py` checks the pins, the gate
+    set, and that the design sections equal v2.
+- **Next, each authorized separately.**
+  1. A runner for the pooled search over both identities of the 36 datasets: MMseqs2 plus
+     the GPU Hamming kernel, on bioserver03.
+  2. The search itself.
+  3. The ledger.
+  4. The residual audit.

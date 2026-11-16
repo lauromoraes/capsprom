@@ -1,0 +1,506 @@
+protocol:
+  name: capsprom-cross-dataset-neighbor-exclusion
+  version: 3.0.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-11-16'
+  approved_by: project_owner
+  approval_log: R-214
+  specification: specs/cross_dataset_neighbor_exclusion_v2.md
+  research_log: R-214
+  supersedes: configs/cross_dataset_neighbor_exclusion_v2.yaml
+  supersedes_sha256: 18475055bdbc19bca667328a991a3ecb2449857f68eeb147ffd98ce47d7b663e
+  supersedes_reason: same design; pins eligibility manifest v6 and the recon build v3 and audit v2, and records the
+    owner confirmations of spec sections 3.4 and 3.5 and the fixture-tested v2 interface
+  decisions:
+  - R-180
+  - R-181
+  - R-182
+  - R-183
+  - R-184
+  - R-185
+  - R-186
+  role: Leakage barrier for the pretraining pools of cluster-out transfer (R-163, R-180). The dependency cluster
+    stays the unit left out and the primary inference unit.
+  binding_requires: successor_training_contract_under_evaluation_protocol_v6
+  opens_protocol_gate: record_level_cross_dataset_exclusion_complete
+  state_file: none
+inputs:
+  eligibility_manifest: configs/dataset_eligibility_manifest_v6.yaml  # inherits v5, admits the recon identities (R-213)
+  eligibility_manifest_sha256: d432ca783b2561bf10c99b21d19c43cbc085f3fa47937601dbef82964f97136f
+  dependency_manifest: configs/dataset_dependency_manifest_v5.yaml
+  dependency_manifest_sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  evaluation_protocol_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  orig_builds:
+  - build: configs/grouped_domain_window_build_v3.yaml
+    sha256: 7b61ca03d8fefef57901b6b3a179aa4c27137d2e1eb6a38ca8932588e6669549
+    datasets: 13
+  - build: configs/grouped_domain_window_build_v6.yaml
+    sha256: 50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0
+    datasets: 23
+  recon_builds:
+    build: configs/recon_genomic_build_v3.yaml
+    sha256: f0f2ce4339de583b07aef2522f857fa1a98125a7aec16fe9f7959ea1e0d9e39e
+    audit: configs/recon_genomic_audit_v2.yaml
+    audit_sha256: 68254a17f1facbe0140d53e64a5095406ec9e9ceb10d3c7865712e0ea976906b
+    datasets: 36
+    protocol: specs/negative_control_protocol_v2.md  # approved R-199
+  homology_grouping: configs/homology_grouping_v2.yaml
+  homology_grouping_sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
+  tss_audit_statuses: outputs/reports/prokaryotic_eligibility_audit_v4/ (config 21200884..., R-169, R-170)
+scope:
+  domain: prokaryota
+  window_nt: 81
+  tss_anchor: declared_index_no_recentring (R-184)
+  identities:
+  - orig-common-v1
+  - recon
+  record_id_namespace: <dataset_id>.<identity>:<record_id>
+  dataset_count: 36
+  donors: all_36 (R-181)
+  primary_targets: 30
+  sensitivity_targets: 6
+  primary_cluster_count: 24
+  primary_clusters:
+  - bacillus-cross-source
+  - cdbprom-anabaena
+  - cdbprom-chlamydophila
+  - cdbprom-corynebacterium
+  - cdbprom-helicobacter
+  - cdbprom-mycobacterium
+  - cdbprom-pseudomonas
+  - cdbprom-streptomyces
+  - cdbprom-synechocystis
+  - enteric-cross-source
+  - graphpro-v3-campylobacter
+  - ipro-mp-01-acinetobacter-baumannii-atcc-17978
+  - ipro-mp-02-bradyrhizobium-japonicum-usda-110
+  - ipro-mp-03-burkholderia-cenocepacia-j2315
+  - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+  - ipro-mp-11-haloferax-volcanii-ds2
+  - ipro-mp-14-paenibacillus-riograndensis-sbr5
+  - ipro-mp-15-pseudomonas-putida-kt2440
+  - ipro-mp-17-sinorhizobium-meliloti-1021
+  - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+  - ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+  - ipro-mp-20-synechococcus-elongatus-pcc-7942
+  - ipro-mp-21-thermococcus-kodakarensis-kod1
+  - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+  multi_dataset_primary_clusters: &id001
+  - bacillus-cross-source
+  - cdbprom-anabaena
+  - cdbprom-corynebacterium
+  - cdbprom-helicobacter
+  - enteric-cross-source
+  - graphpro-v3-campylobacter
+  datasets:
+  - dataset_id: cdbprom-prokaryotic-anabaena_sp
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: cdbprom-anabaena
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-bacillus_amyloliquefaciens
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: bacillus-cross-source
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: cdbprom-chlamydophila
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-corynebacterium_glutamicum
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: cdbprom-corynebacterium
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-helicobacter_pylori
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: cdbprom-helicobacter
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-klebisiella_pneumoniae
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: enteric-cross-source
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-mycrobacterium_tuberculosis
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: cdbprom-mycobacterium
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-pseudonomas_aeruginosa
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: cdbprom-pseudomonas
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-salmonella_typhimurium
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: enteric-cross-source
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-streptomyces_coelicolor
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: cdbprom-streptomyces
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cdbprom-prokaryotic-synechocistis
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: cdbprom-synechocystis
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cnnprom-prokaryotic-Bacillus
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: bacillus-cross-source
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: cnnprom-prokaryotic-Ecoli
+    build: configs/grouped_domain_window_build_v3.yaml
+    dependency_cluster_id: enteric-cross-source
+    analysis_scope: primary
+    source_family: cdbprom_cnnprom
+  - dataset_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-03-burkholderia-cenocepacia-j2315
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-03-burkholderia-cenocepacia-j2315
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-04-campylobacter-jejuni-rm1221
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: graphpro-v3-campylobacter
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: graphpro-v3-campylobacter
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: graphpro-v3-campylobacter
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: graphpro-v3-campylobacter
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: cdbprom-corynebacterium
+    analysis_scope: sensitivity
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-10-escherichia-coli-k-12-mg1655
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: enteric-cross-source
+    analysis_scope: sensitivity
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-11-haloferax-volcanii-ds2
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-11-haloferax-volcanii-ds2
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-12-helicobacter-pylori-26695
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: cdbprom-helicobacter
+    analysis_scope: sensitivity
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-13-nostoc-sp-pcc-7120
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: cdbprom-anabaena
+    analysis_scope: sensitivity
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-14-paenibacillus-riograndensis-sbr5
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-14-paenibacillus-riograndensis-sbr5
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-15-pseudomonas-putida-kt2440
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-15-pseudomonas-putida-kt2440
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-16-shigella-flexneri-5a-m90t
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: enteric-cross-source
+    analysis_scope: sensitivity
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-17-sinorhizobium-meliloti-1021
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-17-sinorhizobium-meliloti-1021
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-20-synechococcus-elongatus-pcc-7942
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-20-synechococcus-elongatus-pcc-7942
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-21-thermococcus-kodakarensis-kod1
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-21-thermococcus-kodakarensis-kod1
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+    analysis_scope: primary
+    source_family: ipro_mp
+  - dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+    build: configs/grouped_domain_window_build_v6.yaml
+    dependency_cluster_id: bacillus-cross-source
+    analysis_scope: sensitivity
+    source_family: ipro_mp
+  out_of_scope:
+  - eukaryotic_251_nt_datasets (own protocol, R-163)
+  - graphpro_candidates_and_development_panels
+  expected_record_count_approx: 600000
+  expected_record_count_basis: 357245 orig-common-v1 records (F-183) plus about 0.25 million recon records
+tool:
+  name: mmseqs2
+  mode: easy-search
+  binary_sha256: b7ef6e0e33df5dd4fa9cf988cbd8b4988c11a3a1255d2c377f13e1bb40c157fb
+  binary_sha256_source: configs/grouped_domain_window_build_v6.yaml
+  all_versus_all: true
+  pooled_over_all_datasets: true
+  drop_self_hits: true
+  drop_same_dataset_hits: true
+  record_command_line: true
+  verify_binary_sha256_before_run: true
+search:
+  copied_from: configs/cross_dataset_neighbor_exclusion_v1.yaml
+  search_type: 3
+  strand: 2
+  min_seq_id: 0.8
+  coverage: 0.8
+  cov_mode: 0
+  kmer_size: 9
+  e_value: 0.001
+  max_seqs: 1000
+  fail_if_max_seqs_reached: true
+  split_memory_limit: 3G
+edges:
+  label_blind: true
+  include_neighbours_of_any_label: true
+  cross_dataset_only: true
+  same_dataset_rule: drop_hits_between_records_of_one_dataset_in_either_identity
+  types:
+    exact_forward: identical_sequence
+    exact_reverse_complement: sequence_equals_reverse_complement
+    hamming:
+      max_mismatch_fraction: 0.2
+      max_distance_rule: floor_fraction_times_window_length
+      max_distance_at_81_nt: 16
+      equal_length_only: true
+      strands:
+      - forward
+      - reverse_complement
+      method: exact_pigeonhole_index
+      implementation: src/capsprom/data/gpu_hamming.py
+    alignment:
+      rule: min_seq_id_and_coverage_of_both_sequences
+  genomic_overlap: not_used
+exclusion:
+  unit_left_out: dependency_cluster_of_the_target
+  cluster_records: every_record_of_every_dataset_in_C_train_and_test_both_identities
+  neighbour_set: records_of_datasets_outside_C_joined_by_any_edge_to_any_record_of_C
+  pool: recon_train_partitions_of_every_eligible_dataset_outside_C_minus_E_of_C
+  pool_shared_by_targets_of_one_cluster: true
+  pool_negatives: genomic_gc_matched_only
+  source_negatives_in_pool: never
+  test_partitions_in_pool: never
+  target_train_in_pool: never
+  excluded_records_valid_for_other_clusters: true
+  shared_source_pool:
+    rule: subsumed_by_cluster_out
+    declared_cross_cluster_pairs: []
+    declared_pairs_status: confirmed_by_owner_none_cross_clusters (R-214, F-206)
+pretraining_selection:
+  test_used_for_selection: false
+  records_of_C_seen: false
+  inner_folds: stratified_group_k_fold
+  folds: 5
+  fold_seed: 42
+  stratify_by:
+  - dataset_id
+  - label
+  groups: connected_components_of_within_dataset_homology_groups_and_cross_dataset_edges_among_retained_records
+  required_cross_fold_edges: 0
+  construction_status: approved_by_owner (R-214)
+  epoch_and_final_fit_rule: pending_R-163_point_2b_after_final_fit_pilot
+  architecture: locked_local_configuration_of_each_target (R-186)
+residual_dependence_audit:
+  decision: R-182
+  fixed_before_run: true
+  reports:
+  - cross_cluster_test_to_test_neighbour_pairs_by_dataset_pair_edge_type_label_and_identity
+  - pool_overlap_by_pair_of_evaluated_clusters
+  decision_rule: ii_primary_unchanged_sensitivity_removes_test_records_with_a_neighbour_in_another_cluster_test
+  retraining: false
+  used_for_selection: false
+sensitivity:
+  predeclared_before_any_result: true
+  decision: R-183
+  setting: transfer
+  model_groups:
+  - G3
+  - G1
+  clusters: all_24_primary
+  confirmatory_p_value: false
+  in_holm_family: false
+  used_for_selection: false
+  robustness_criterion:
+    contrasts:
+    - local_G3_vs_local_G1
+    - transfer_G3_vs_transfer_G1
+    - transfer_vs_local
+    conditions:
+    - median_over_clusters_of_paired_difference_keeps_sign
+    - primary_point_estimate_within_sensitivity_95_percent_cluster_bootstrap_interval
+  seed_escalation_after_results: rejected_as_adaptive
+  tier_1:
+    seeds: all_10_of_the_primary_analysis
+    analyses:
+    - id: no_ipro_mp_donors
+      pool: recon_train_of_the_13_manifest_v4_datasets_outside_C_minus_E_of_C
+      log: R-180
+    - id: verified_tss_only
+      rule: donor_and_target_positives_and_datasets_fixed_in_R-170_with_their_paired_controls
+      log: R-170
+    - id: residual_test_dependence_rule_ii
+      retraining: false
+      log: R-182
+  tier_2:
+    seeds:
+    - 42
+    - 43
+    - 44
+    seeds_paired_with_primary: true
+    whole_pipeline_per_seed: true
+    pool_change_rule:
+      retrain_if_pool_change_fraction_above: 0.01
+      otherwise: reuse_primary_result
+      report_change_for_every_cluster: true
+      computed_before_any_training: true
+    analyses:
+    - id: a1_identity_0.60
+      search:
+        min_seq_id: 0.6
+        coverage: 0.8
+      hamming_max_mismatch_fraction: 0.4
+      hamming_max_distance_at_81_nt: 32
+    - id: a2_coverage_0.50
+      search:
+        min_seq_id: 0.8
+        coverage: 0.5
+      hamming_max_mismatch_fraction: 0.2
+    - id: no_archaeon_donor
+      removed_donor: ipro-mp-11-haloferax-volcanii-ds2
+      archaeon_results: read_separately
+    - id: leave_only_D_out
+      pool: recon_train_outside_D_minus_E_of_D
+      clusters: *id001
+  removed_from_v1: b_whole_cluster (it is the primary design)
+bias:
+  expected_direction: conservative
+  report_per_cluster_and_target:
+  - exclusion_size_by_source_dataset_label_edge_type_and_identity
+  - pool_size_and_class_balance
+  - ipro_mp_share_of_pool
+  - expected_bias_direction
+ledger:
+  format: csv
+  committed: false
+  contains_sequences: false
+  row_unit: one_row_per_record_of_C_and_excluded_record_pair
+  sort_order:
+  - evaluated_cluster
+  - excluded_record_id
+  - evaluated_record_id
+  record_sha256: true
+  columns:
+  - name: evaluated_cluster
+    type: string
+  - name: evaluated_dataset
+    type: string
+  - name: evaluated_identity
+    type: string
+  - name: excluded_identity
+    type: string
+  - name: evaluated_record_id
+    type: string
+    note: empty_for_shared_source_pool_rows
+  - name: evaluated_partition
+    type: string
+    note: empty_for_shared_source_pool_rows
+  - name: evaluated_label
+    type: int
+    note: empty_for_shared_source_pool_rows
+  - name: excluded_record_id
+    type: string
+  - name: source_dataset
+    type: string
+  - name: source_partition
+    type: string
+  - name: excluded_label
+    type: int
+  - name: edge_types
+    type: string
+    note: pipe_joined_sorted_subset_of_exact_forward_exact_reverse_complement_hamming_alignment_shared_source_pool
+  - name: identity
+    type: float
+    note: best_alignment_fident_empty_without_alignment_edge
+  - name: coverage
+    type: float
+    note: min_of_query_and_target_coverage_of_that_hit
+  - name: hamming_distance
+    type: int
+    note: min_over_strands_empty_for_unequal_lengths
+  - name: same_label
+    type: bool
+reports:
+- exclusion_size_by_cluster_source_dataset_label_edge_type_and_identity
+- edges_by_type_and_overlap_between_types
+- pool_size_balance_and_ipro_mp_share_per_cluster
+- saturated_queries_must_be_zero
+- hit_table_sha256
+- ledger_sha256
+- pool_sha256_per_cluster
+- residual_dependence_audit_tables
+- tier_2_pool_change_per_cluster
+gates:
+  design_approved: true
+  shared_source_pairs_confirmed: true  # owner, 2026-11-16 (R-214, F-206)
+  pretraining_fold_construction_approved: true  # owner, 2026-11-16 (R-214)
+  epoch_and_final_fit_rule_decided: false  # R-163 point 2b, modeling stream; blocks pretraining only
+  negative_control_protocol_successor_approved: true  # protocol v2 (R-199)
+  recon_builds_complete: true  # build v3, audit v2, eligibility manifest v6 (R-210, R-213)
+  interface_fixture_validated: true  # cluster_exclusion_ledger and pretraining_pool (R-214)
+  search_enabled: false
+  ledger_build_enabled: false
+  residual_audit_enabled: false
+  pretraining_enabled: false
+  test_evaluation_enabled: false
