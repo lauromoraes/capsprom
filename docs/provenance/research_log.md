@@ -5436,3 +5436,30 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Host.** bioserver03: MMseqs2 `b7ef6e0e…` on the CPU cores, and the Hamming kernel on the
   RTX 3060. The code is copied from the commit and verified file by file by SHA-256, as in
   R-204.
+
+## R-217 · 2026-11-16 · Pooled neighbour search executed (exclusion contract v3)
+
+- **Run.** bioserver03, `~/workspace/capsprom_recon_v3`, 20:03:55 to 20:09:02 UTC, exit 0.
+  - The code was copied from commit `49eed22` and verified file by file by SHA-256 (467
+    files).
+  - The two *E. coli* recon `records.csv` files were sent alone (R-216) and checked by the
+    runner against their contract pins.
+  - Every build manifest and `records.csv` passed its pin.
+  - Resources: MMseqs2 with 16 threads and Hamming on the RTX 3060; peak memory 3.5 GB.
+- **Result (F-207).**
+  - **Scale.** 600,361 records and 110,038 cross-dataset edges.
+  - **Across clusters.** 7,471 edges, touching 5,278 orig-common-v1 and 2,118 recon
+    records.
+  - **Within a cluster.** The rest; those records leave with their cluster.
+- **Outputs.**
+  - **On the host, not committed.** The edge table, the hit table, and the Hamming blocks,
+    under `outputs/reports/cross_dataset_neighbor_exclusion_v3/search/`.
+  - **Committed state copy.** In `manifests/provenance/cross_dataset_neighbor_exclusion_v3_search/`.
+    Its MMseqs2 binary path is replaced by a marker; the original host file is
+    `4dc3f2ec…`.
+- **Provenance gap and fix.** The host copy is not a git checkout, so the state recorded
+  `code_commit: null`. The run log and `CODE_COMMIT` on the host name `49eed22`. The runner
+  now falls back to `CAPSPROM_CODE_COMMIT`, as the recon builder does.
+- **Next, authorized separately.**
+  - The ledger (`ledger_build_enabled`): E(C) for the 24 primary clusters and pool(C).
+  - The residual test-dependence audit (`residual_audit_enabled`).

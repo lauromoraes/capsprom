@@ -19,6 +19,7 @@ import dataclasses
 import hashlib
 import json
 import math
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -65,7 +66,8 @@ def main() -> None:
         records, out, align=align, hamming=hamming, settings=settings,
         max_distance=math.floor(fraction * window),
         provenance={"config": str(args.config), "config_sha256": _sha(args.config), "records": len(records),
-                    "code_commit": _git("rev-parse", "HEAD") or None},
+                    # outside a checkout (a host copy) the commit the copy was verified against
+                    "code_commit": _git("rev-parse", "HEAD") or os.environ.get("CAPSPROM_CODE_COMMIT") or None},
     )
     print(json.dumps({"records": len(records), **state["edges"]}, indent=1))
 
