@@ -5244,3 +5244,20 @@ positives come from the reference, negatives from 1990s GenBank clones.
   reported.
 - **Superseded outputs.** The v2 build outputs and the audit v1 reports are superseded and
   are not used downstream. They are kept until v3 is audited.
+
+## R-210 · 2026-11-16 · Recon build v3 complete; audit v2 passes all 36 panels
+
+- **Result (F-202).** All 36 `recon-genomic-v3` panels of build config v3 pass audit v2.
+  The gate `negative_control_evaluation_v3.independent_audit_complete` is met for build
+  config v3 (`f0f2ce43…`).
+- **Change against v2.** 33 panels are byte-identical; iPro-MP 03, 11, and 17 changed,
+  as R-209 expected for multi-replicon genomes. Pair counts and losses are unchanged.
+- **Limitation carried forward.** iPro-MP 10 (*E. coli* K-12) loses 8.3% of its positives
+  to candidate exhaustion (F-195, F-200). Under R-202 it stays and is reported as a
+  zero-shot limitation, with the order effect of sequential nearest-GC selection.
+- **Execution.** Code was copied to bioserver03 and verified file by file by SHA-256
+  against commit `5ddc61f`; the *E. coli* builds and audits ran locally only (R-198).
+- **Superseded outputs.** Build v1 and v2 outputs and the audit v1 reports are not used
+  downstream; their deletion waits for the owner's confirmation.
+- **Downstream.** No training or evaluation gate opens here. A recon training contract
+  (DEP-8, R-207) needs its own authorization.
