@@ -1,0 +1,55 @@
+{
+  "acquisition": "reference-acquisition-v17",
+  "config_sha256": "cabe833fb195c2e22d779ae9ff874b1486e0d1d66746dbeb9b2e3002f9cec0ea",
+  "files": {
+    "ncbi-ecoli-k12-nc000913-2-genbank-with-parts/NC_000913.2.gbwithparts.gb": {
+      "acquired_at": "2026-11-16T17:44:58+00:00",
+      "expected": {},
+      "git_blob_sha1": "5aae1d12d0e94c391c2de7749b02056068518360",
+      "md5": "10d6097044401f84c6adbbfd3d7e0b1d",
+      "path": "NC_000913.2.gbwithparts.gb",
+      "response_headers": {
+        "content-type": "text/plain"
+      },
+      "sha256": "8eef83796ea371e09b6f689a478398c4040a23a8d5525c518ccc01cec80aa841",
+      "size_bytes": 12845180,
+      "source_id": "ncbi-ecoli-k12-nc000913-2-genbank-with-parts",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000913.2&rettype=gbwithparts&retmode=text",
+      "verified_against": []
+    }
+  },
+  "resolved_listings": {},
+  "runs": [
+    {
+      "command": [
+        "python",
+        "scripts/acquire_sources.py",
+        "--config",
+        "configs/reference_acquisition_v17.yaml",
+        "--execute"
+      ],
+      "finished_at": "2026-11-16T17:44:58+00:00",
+      "only_sources": null,
+      "started_at": "2026-11-16T17:44:45+00:00",
+      "status": "completed",
+      "summary": {
+        "declared_files": 1,
+        "downloaded": 1,
+        "planned": 1,
+        "recorded_files": 1,
+        "skipped_verified": 0
+      },
+      "tool": {
+        "code": {
+          "commit": "f4aa3dc3b2d5d4eb7041d1a8e3e2ddad7b1c2ee3",
+          "worktree_clean": false
+        },
+        "module_sha256": "a8e71e40ff7889c369afaa583f7e94605216a0494e3f9cdd084a07525d4b27a4",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "python": "3.13.11",
+        "user_agent": "capsprom-source-acquisition/1"
+      }
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,28 @@
+acquisition:
+  name: reference-acquisition-v17
+  version: 1.0.0
+  protocol: specs/reference_coordinate_mapping_protocol.md
+  root: data/acquired/reference_acquisition_v17
+  frozen_on: 2026-11-16
+  research_log: R-211
+  policy: >-
+    CDS annotation of NC_000913.2 (CNNProm E. coli) for the CDS-only
+    reference of negative-control protocol v2 (R-211). Reference acquisition
+    v16 fetched this record with rettype=gb, which for this CON record
+    returns the header and a CONTIG line only, with no feature; that file
+    stays recorded in v16 and is not used. This acquisition fetches the
+    record with rettype=gbwithparts, which expands the features and the
+    sequence. A scratch fetch on 2026-11-16 held 4,321 CDS features and a
+    sequence identical to the v11 FASTA of NC_000913.2. No published digest
+    exists; the manifest records the computed hashes.
+
+sources:
+  - source_id: ncbi-ecoli-k12-nc000913-2-genbank-with-parts
+    kind: url_list
+    study: ncbi_nuccore
+    landing_page: https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.2
+    release: NC_000913.2
+    organism: Escherichia coli K-12 MG1655 (earlier sequence version; CNNProm E. coli)
+    files:
+      - path: NC_000913.2.gbwithparts.gb
+        url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000913.2&rettype=gbwithparts&retmode=text

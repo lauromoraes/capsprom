@@ -197,6 +197,21 @@ It ignores competition between positives, so real failures are counted at constr
   beside MCC in every comparison across identities.
 - **References.** The GC-only reference is reported beside every model (R-052). The residual
   GC gap is a diagnostic, not a construction input (R-066).
+- **CDS-only reference (R-211).** Controls fall in coding sequence at the genome rate and
+  positives far less (F-204), and controls matched on CDS class do not fit in most dense
+  iPro-MP datasets (F-205). The panels therefore stay GC-matched only, and coding status is
+  handled at evaluation:
+  - **Covariate.** Each window gets its number of bases inside a CDS on either strand,
+    from the RefSeq annotation of its exact assembly. A window is coding when at least 41
+    of its 81 bases are.
+  - **Reference.** A one-feature logistic regression on the CDS base fraction, fitted on
+    training only, like the GC-only reference. Its MCC and AUROC are reported beside every
+    model on every `recon` panel, with a paired bootstrap on shared test indices.
+  - **Stratified view.** MCC and AUROC are also reported on the coding and non-coding
+    strata of each panel.
+  - **Interpretation.** A model is read as learning promoter signal beyond coding status
+    only by its margin over the CDS-only reference. The reference is descriptive and never
+    used for selection.
 
 ## 7. RegulonDB
 

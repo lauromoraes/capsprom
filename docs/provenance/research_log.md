@@ -5261,3 +5261,40 @@ positives come from the reference, negatives from 1990s GenBank clones.
   downstream; their deletion waits for the owner's confirmation.
 - **Downstream.** No training or evaluation gate opens here. A recon training contract
   (DEP-8, R-207) needs its own authorization.
+
+## R-211 · 2026-11-16 · CDS-only reference for the recon panels
+
+- **Trigger.** Three descriptive reviews of the training pairs:
+  - F-203: GC is matched and composition differs only on promoter elements.
+  - F-204: controls fall in coding sequence at the genome rate and positives far less, a
+    gap of 16 to 74 points.
+  - F-205: matching controls on CDS class does not fit in most dense iPro-MP datasets,
+    with fewer than one disjoint intergenic window per intergenic positive in seven of
+    them.
+- **Owner decision (2026-11-16, "Referência CDS-only").** Keep the build v3 panels
+  GC-matched only and handle coding status at evaluation (spec §6 amendment):
+  - a CDS covariate per window;
+  - a one-feature CDS logistic reference fitted on training only, reported beside every
+    model with MCC and AUROC;
+  - metrics on the coding and non-coding strata.
+- **Alternatives not taken.**
+  - **A CDS-matched rebuild of all 36 datasets** would drop many intergenic positives in
+    dense iPro-MP sets and change their positive composition.
+  - **A CDS-matched sensitivity build on the nine datasets with room** stays possible
+    later.
+- **Annotation.** `configs/reference_acquisition_v16.yaml` declares the six missing
+  annotations: five RefSeq GFF3 files with published MD5 digests, and the GenBank record
+  of NC_000913.2, which has no assembly GFF3.
+- **Acquisition (owner permission, 2026-11-16, "Sim, baixar").**
+  - **v16.** The five GFF3 files match their published MD5 digests, and their replicons
+    and lengths match each assembly FASTA.
+  - **NC_000913.2.** Fetched with `rettype=gb`, it came back as a CON record with no
+    feature. It stays recorded in v16 and is unused.
+  - **v17** (`configs/reference_acquisition_v17.yaml`) fetches it with
+    `rettype=gbwithparts`. That gives 4,321 CDS, and its sequence is identical to the v11
+    FASTA used by the builds.
+  - **Manifests** are copied to `manifests/provenance/reference_acquisition_v16/` and
+    `v17/`. All 36 datasets now have an exact annotation, and F-204 covers all of them.
+- **Contracts.** No build, audit, or state changes. `negative_control_evaluation_v3.yaml` is
+  pinned by the builds and stays unchanged; the recon training and evaluation contract
+  (DEP-8) carries the reference when it is written.

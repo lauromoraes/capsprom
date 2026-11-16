@@ -1,0 +1,160 @@
+{
+  "acquisition": "reference-acquisition-v16",
+  "config_sha256": "9c3f9f725c2469935b949a5265ea2f6fce3b68a16e3e5bce6a729ab96f7ded08",
+  "files": {
+    "ncbi-ecoli-k12-nc000913-2-genbank/NC_000913.2.gb": {
+      "acquired_at": "2026-11-16T17:43:52+00:00",
+      "expected": {},
+      "git_blob_sha1": "f40f4e4c011668bf2a14e817114f3c5a72d22f2d",
+      "md5": "119ba414e5af304965bcc5027b08d71d",
+      "path": "NC_000913.2.gb",
+      "response_headers": {
+        "content-type": "text/plain"
+      },
+      "sha256": "552181e10e4310fd9fbe726b2fe732c7e86e4f4eb1a22db03cd658ff98ab96ef",
+      "size_bytes": 6482,
+      "source_id": "ncbi-ecoli-k12-nc000913-2-genbank",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000913.2&rettype=gb&retmode=text",
+      "verified_against": []
+    },
+    "refseq-corynebacterium-glutamicum-atcc-13032-gff/GCF_000196335.1_ASM19633v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-16T17:43:50+00:00",
+      "expected": {
+        "md5": "f85be592d51ad36278bb4a75031228fb"
+      },
+      "git_blob_sha1": "04ded74777281f733af14723c4a8adcd767b79ba",
+      "md5": "f85be592d51ad36278bb4a75031228fb",
+      "path": "GCF_000196335.1_ASM19633v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "257527",
+        "content-type": "application/x-gzip",
+        "last-modified": "Mon, 16 Feb 2026 22:15:11 GMT"
+      },
+      "sha256": "028d438ff7a156e201a6a5e2547504824dbf47bc946f9abbcc57ef6897d4f870",
+      "size_bytes": 257527,
+      "source_id": "refseq-corynebacterium-glutamicum-atcc-13032-gff",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/196/335/GCF_000196335.1_ASM19633v1/GCF_000196335.1_ASM19633v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "refseq-helicobacter-pylori-26695-gff/GCF_000008525.1_ASM852v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-16T17:43:47+00:00",
+      "expected": {
+        "md5": "378d4e00520f976a938d7778c9cd023d"
+      },
+      "git_blob_sha1": "24b83c3f0f75604c38e38c2f38216b4dc4d2408b",
+      "md5": "378d4e00520f976a938d7778c9cd023d",
+      "path": "GCF_000008525.1_ASM852v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "149072",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sun, 28 Jan 2024 17:21:31 GMT"
+      },
+      "sha256": "6541a3aa5e4636fa58c31f339fbc603e2719620d24918f24881568c8adc0036b",
+      "size_bytes": 149072,
+      "source_id": "refseq-helicobacter-pylori-26695-gff",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/008/525/GCF_000008525.1_ASM852v1/GCF_000008525.1_ASM852v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "refseq-mycobacterium-tuberculosis-h37rv-gff/GCF_000195955.2_ASM19595v2_genomic.gff.gz": {
+      "acquired_at": "2026-11-16T17:43:48+00:00",
+      "expected": {
+        "md5": "4d53755c7968f2509d772b12ba2c4136"
+      },
+      "git_blob_sha1": "3a7c0716f58fcb87ff4eed280aa76960e8fee8a1",
+      "md5": "4d53755c7968f2509d772b12ba2c4136",
+      "path": "GCF_000195955.2_ASM19595v2_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "317642",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sun, 18 Jun 2023 12:38:45 GMT"
+      },
+      "sha256": "fbd1a13d212e1d042059de7e44dfe5d7dbd96bcc71a53f2e5040ea0e50a4a2ed",
+      "size_bytes": 317642,
+      "source_id": "refseq-mycobacterium-tuberculosis-h37rv-gff",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/955/GCF_000195955.2_ASM19595v2/GCF_000195955.2_ASM19595v2_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "refseq-pseudomonas-aeruginosa-pa14-gff/GCF_000014625.1_ASM1462v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-16T17:43:46+00:00",
+      "expected": {
+        "md5": "967250328e4a17228396fde8683664b1"
+      },
+      "git_blob_sha1": "f0a218b4e2eac4dffe8e57d6bc8ea8f6586ae0ee",
+      "md5": "967250328e4a17228396fde8683664b1",
+      "path": "GCF_000014625.1_ASM1462v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "508971",
+        "content-type": "application/x-gzip",
+        "last-modified": "Sun, 23 Feb 2025 14:07:39 GMT"
+      },
+      "sha256": "a6ebd37c2e047cc80d5787b64972546ec8794e4842cd023a3e837718013e6dc3",
+      "size_bytes": 508971,
+      "source_id": "refseq-pseudomonas-aeruginosa-pa14-gff",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/014/625/GCF_000014625.1_ASM1462v1/GCF_000014625.1_ASM1462v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    },
+    "refseq-synechocystis-pcc-6803-gff/GCF_000009725.1_ASM972v1_genomic.gff.gz": {
+      "acquired_at": "2026-11-16T17:43:51+00:00",
+      "expected": {
+        "md5": "ad01676b3acdb372a4ae972b714d0acf"
+      },
+      "git_blob_sha1": "e3f3d5958fb2b388b4e7ba5874d202d9806d0506",
+      "md5": "ad01676b3acdb372a4ae972b714d0acf",
+      "path": "GCF_000009725.1_ASM972v1_genomic.gff.gz",
+      "response_headers": {
+        "content-length": "310851",
+        "content-type": "application/x-gzip",
+        "last-modified": "Wed, 02 Jul 2025 05:12:36 GMT"
+      },
+      "sha256": "8e220cc9a09d679470dc8036ed8004c4e51903a676316e8fb67a7fc2cb909687",
+      "size_bytes": 310851,
+      "source_id": "refseq-synechocystis-pcc-6803-gff",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/725/GCF_000009725.1_ASM972v1/GCF_000009725.1_ASM972v1_genomic.gff.gz",
+      "verified_against": [
+        "md5"
+      ]
+    }
+  },
+  "resolved_listings": {},
+  "runs": [
+    {
+      "command": [
+        "python",
+        "scripts/acquire_sources.py",
+        "--config",
+        "configs/reference_acquisition_v16.yaml",
+        "--execute"
+      ],
+      "finished_at": "2026-11-16T17:43:53+00:00",
+      "only_sources": null,
+      "started_at": "2026-11-16T17:43:24+00:00",
+      "status": "completed",
+      "summary": {
+        "declared_files": 6,
+        "downloaded": 6,
+        "planned": 6,
+        "recorded_files": 6,
+        "skipped_verified": 0
+      },
+      "tool": {
+        "code": {
+          "commit": "f4aa3dc3b2d5d4eb7041d1a8e3e2ddad7b1c2ee3",
+          "worktree_clean": false
+        },
+        "module_sha256": "a8e71e40ff7889c369afaa583f7e94605216a0494e3f9cdd084a07525d4b27a4",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "python": "3.13.11",
+        "user_agent": "capsprom-source-acquisition/1"
+      }
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,85 @@
+acquisition:
+  name: reference-acquisition-v16
+  version: 1.0.0
+  protocol: specs/reference_coordinate_mapping_protocol.md
+  root: data/acquired/reference_acquisition_v16
+  frozen_on: 2026-11-16
+  research_log: R-211
+  policy: >-
+    CDS annotation of the six recon-genomic-v3 assemblies whose exact
+    annotation no earlier acquisition holds (F-204), for the CDS-only
+    reference and the CDS covariate of negative-control protocol v2 (R-211).
+    Five are the RefSeq GFF3 of the assemblies whose FASTA reference
+    acquisition v11 holds; MD5 digests are from each NCBI directory's
+    md5checksums.txt, read on 2026-11-16. NC_000913.2 (CNNProm E. coli) is a
+    replaced sequence version with no assembly GFF3 (GCF_000005845.1 holds
+    reports only), so its GenBank flat file with features is fetched by
+    efetch, as its FASTA was in v11; it has no published digest and is
+    recorded by the hashes the manifest computes. Annotation only: no
+    sequence of these files enters a dataset.
+
+sources:
+  - source_id: refseq-pseudomonas-aeruginosa-pa14-gff
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/014/625/GCF_000014625.1_ASM1462v1/
+    release: GCF_000014625.1
+    organism: Pseudomonas aeruginosa UCBPP-PA14 (CDBProm P. aeruginosa)
+    files:
+      - path: GCF_000014625.1_ASM1462v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/014/625/GCF_000014625.1_ASM1462v1/GCF_000014625.1_ASM1462v1_genomic.gff.gz
+        expected: {md5: 967250328e4a17228396fde8683664b1}
+
+  - source_id: refseq-helicobacter-pylori-26695-gff
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/008/525/GCF_000008525.1_ASM852v1/
+    release: GCF_000008525.1
+    organism: Helicobacter pylori 26695 (iPro-MP 12, CDBProm H. pylori)
+    files:
+      - path: GCF_000008525.1_ASM852v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/008/525/GCF_000008525.1_ASM852v1/GCF_000008525.1_ASM852v1_genomic.gff.gz
+        expected: {md5: 378d4e00520f976a938d7778c9cd023d}
+
+  - source_id: refseq-mycobacterium-tuberculosis-h37rv-gff
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/955/GCF_000195955.2_ASM19595v2/
+    release: GCF_000195955.2
+    organism: Mycobacterium tuberculosis H37Rv (CDBProm M. tuberculosis)
+    files:
+      - path: GCF_000195955.2_ASM19595v2_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/195/955/GCF_000195955.2_ASM19595v2/GCF_000195955.2_ASM19595v2_genomic.gff.gz
+        expected: {md5: 4d53755c7968f2509d772b12ba2c4136}
+
+  - source_id: refseq-corynebacterium-glutamicum-atcc-13032-gff
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/196/335/GCF_000196335.1_ASM19633v1/
+    release: GCF_000196335.1
+    organism: Corynebacterium glutamicum ATCC 13032 (iPro-MP 09, CDBProm C. glutamicum)
+    files:
+      - path: GCF_000196335.1_ASM19633v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/196/335/GCF_000196335.1_ASM19633v1/GCF_000196335.1_ASM19633v1_genomic.gff.gz
+        expected: {md5: f85be592d51ad36278bb4a75031228fb}
+
+  - source_id: refseq-synechocystis-pcc-6803-gff
+    kind: url_list
+    study: ncbi_refseq_assembly
+    landing_page: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/725/GCF_000009725.1_ASM972v1/
+    release: GCF_000009725.1
+    organism: Synechocystis sp. PCC 6803 (CDBProm Synechocystis)
+    files:
+      - path: GCF_000009725.1_ASM972v1_genomic.gff.gz
+        url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/725/GCF_000009725.1_ASM972v1/GCF_000009725.1_ASM972v1_genomic.gff.gz
+        expected: {md5: ad01676b3acdb372a4ae972b714d0acf}
+
+  - source_id: ncbi-ecoli-k12-nc000913-2-genbank
+    kind: url_list
+    study: ncbi_nuccore
+    landing_page: https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.2
+    release: NC_000913.2
+    organism: Escherichia coli K-12 MG1655 (earlier sequence version; CNNProm E. coli)
+    files:
+      - path: NC_000913.2.gb
+        url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000913.2&rettype=gb&retmode=text
