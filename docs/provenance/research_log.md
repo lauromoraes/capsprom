@@ -5580,3 +5580,40 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Still closed.**
   - Pretraining, which also waits on R-163 point 2b.
   - Test evaluation.
+
+## R-222 · 2026-11-17 · Opposite-label cross-cluster test pairs described (F-209 follow-up)
+
+- **Request (project owner, 2026-11-17).** Describe the 54 cross-cluster test-to-test
+  neighbour pairs of F-209 whose labels disagree.
+- **Procedure.** Descriptive only. It reads record identity, partition, label, source class,
+  and coordinates, and no model output exists.
+  - **Step 1, on bioserver03 (code `f6b430f`).** A one-off script selected the pairs from the
+    pinned edge table and records, and wrote `pairs.csv`. It took the source class and
+    coordinates from the `orig-common-v1` builds and the control coordinates from the recon
+    pair ledgers.
+  - **Step 2, local.** Each window was matched to the registered annotation of its exact
+    assembly, as for F-204: GFF or `gbwithparts`, with CDS, rRNA, tRNA, ncRNA, and repeat
+    features.
+  - **Recon ledgers.** The pair ledgers of five non-E. coli recon datasets were copied to a
+    temporary local folder for this step and deleted afterwards.
+  - **E. coli.** Rows that touch an E. coli recon panel used the local ledgers and are
+    reported only in aggregate (R-198).
+  - **Scripts.** They live in the session scratchpad and are not committed.
+- **Outputs.** `outputs/reports/cross_dataset_neighbor_exclusion_v3/label_conflicts/`
+  (`pairs.csv` `85d84a94…`, `pairs_features.csv` `c9469629…`), local and on the host. Not
+  committed, because they hold record ids.
+- **Result (F-210).** The pairs come from conserved housekeeping genes. A TSS inside a gene in
+  one species aligns to the orthologous coding window of another species, where that window
+  is a negative.
+- **Reading.**
+  - **Not label noise.** These are not windows with contradictory labels. The two windows
+    share coding sequence and differ in TSS evidence. Labels stay as they are.
+  - **Ties to the CDS confound.** It is a cross-species face of the confound in F-204 and
+    R-211. In dense iPro-MP sets, positives inside conserved genes resemble coding windows
+    that are negatives elsewhere.
+  - **Effect on the audit.** Rule (ii) already drops these test records in its sensitivity.
+    The effect is at most 54 pairs.
+- **Suggestion, not adopted.** A descriptive stratum by whether a positive window lies inside
+  a gene would make this visible in the transfer results. It would be fixed before any test
+  result, under the CDS-only reference strata of R-211.
+- **State.** No contract, config, gate, state, dataset, or label changed.
