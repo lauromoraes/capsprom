@@ -2,9 +2,11 @@
 
 ## Status and scope
 
-Draft for owner review (2026-11-15, log R-205). Only M-17 is decided.
-This document authorizes nothing: no configuration, contract, state file, run, or gate
-changes, and no dataset or partition is touched.
+Draft for owner review (2026-11-15, log R-205; state updated 2026-11-17, log R-230).
+Decided so far: M-4 (F-212), M-10, M-15 (R-226), M-17 (R-205), and M-18, M-19, and
+M-19a in outline (R-207). The rest awaits owner review. This document authorizes
+nothing: no configuration, contract, state file, run, or gate changes, and no dataset or
+partition is touched. Pilot P runs under its own contract and release (R-227, R-228).
 
 It organizes the modeling side of the thesis in one place: which models exist and what
 each is for, which inputs and architectures are combined, how hyperparameters are
@@ -15,7 +17,7 @@ decided. Every statement carries one of three labels:
 - **Decided**: approved by the owner, with the log entry or spec named.
 - **Implemented**: code and tests exist; "executed" is stated separately.
 - **Proposed** or **Open**: new in this document, or still awaiting an owner decision.
-  Open items are collected under "Open decisions" as M-1 to M-17.
+  Open items are collected under "Open decisions" as M-1 to M-19.
 
 Where this document and an approved spec disagree, the approved spec and the research
 log win. Known lags between approved specs and later log decisions are listed under
@@ -27,14 +29,15 @@ Dataset preparation runs in another work stream. The final list of eligible data
 their identities (`orig-common-v1`, `recon`), partitions, inner folds, dependency
 clusters, and exclusion ledgers are **inputs** here. This document never redefines them.
 
-| Id | Input from the data stream | State on 2026-11-15 | Blocks |
+| Id | Input from the data stream | State on 2026-11-17 | Blocks |
 | --- | --- | --- | --- |
 | DEP-1 | Training contract under evaluation protocol v6 for the 36 prokaryotic datasets (successor of `configs/prokaryotic_orig_common_training_v1.yaml`, which covers 13) | Not written | Every confirmatory fit on the 23 iPro-MP datasets; E3, E5 at full scope |
-| DEP-2 | The 36 `recon` builds with `genomic_gc_matched` controls (negative-control protocol v2, R-199 to R-204) | Build authorized and running (R-203, R-204) | Pretraining pools, zero-shot tests (E6, E7) |
-| DEP-3 | Exclusion v2 ledger E(C) and the residual test-dependence audit (R-188) | Design approved, not run | E6, E7, E12 |
+| DEP-2 | The 36 `recon` builds with `genomic_gc_matched` controls (negative-control protocol v2) | **Delivered.** Build config v3 (`f0f2ce43…`); audit v2 passes all 36 panels (R-210, F-202). Eligibility manifest v6 (`d432ca78…`, R-213) admits the 36 `recon-genomic-v3` identities for pretraining and the zero-shot test panel only; `pretraining_enabled` and `zero_shot_use_enabled` stay false. Limitation: iPro-MP 10 loses 8.3% of its positives (F-200) | Pretraining pools, zero-shot tests (E6, E7); E15, E16 through DEP-8 |
+| DEP-3 | Cluster-out exclusion ledger E(C) and the residual test-dependence audit | **Delivered** under exclusion contract v3 (R-214 to R-221): 110,038 cross-dataset edges, 7,471 across clusters (F-207); each pool(C) loses at most 0.23% of its records, and iPro-MP records are 84 to 88% of every pool (F-208); rule (ii) would drop 0.41% of the `orig-common-v1` and 0.14% of the `recon` test records, median pool Jaccard 0.93 (F-209). Still closed: `epoch_and_final_fit_rule_decided` (M-8, this stream), pretraining, and test evaluation | E6, E7 (also M-8); E12 |
 | DEP-4 | Materialization of the 13 datasets under the approved training contract | Gate closed | E2 (screening), E1 |
 | DEP-5 | Eukaryotic 251-nt builds and their protocol | Unresolved (builds v5 and recon v3, R-171) | E13 |
 | DEP-6 | Execution gates of evaluation protocol v6 | All false | Any test evaluation |
+| DEP-8 | For the global configuration on `recon` (M-18): a training contract for the `recon` builds, with each dataset's train and test partition and its five homology-grouped inner folds | Inputs ready; contract not written. The `recon` `records.csv` of build config v3 inherits `group` and `partition` (test, train:0 to train:4) from `orig-common-v1`, the column the `orig-common` training contract already reads, and the build enforces zero edges across all six partitions, controls included. Each fold is 1:1 (one control per paired positive, `specs/negative_control_protocol_v2.md` §3.1) and slightly smaller than its `orig` fold. The audit passes (R-210) and manifest v6 admits the identities (R-213). Missing: the `recon` training and evaluation contract that pins these records, owned by this stream and authorized separately. It must carry the reporting rules of manifest v6, the CDS-only reference (R-211), and the intragenic and intergenic strata (R-223). The two *E. coli* `recon` datasets are local-only and need run authorization to move to a host (R-198). Cross-dataset links can reach a test partition only through the choice of the shared configuration, which is declared, not removed | E15, E16 |
 | DEP-7 | RegulonDB consent for publication of results that use the *E. coli* controls | Pending (`docs/regulondb_license_compliance.md`) | Publication only |
 
 Training rows per scope (counted from the `partition` column of grouped builds v3 and v6;
@@ -174,13 +177,17 @@ linear algebra, not from any run:
    as a convolution on a one-hot dinucleotide input, and any difference from R2b is
    again parameterization and prior geometry. A named subset with rank below 16 is a
    real constraint. R3b (64 trinucleotides, 12 properties, rank at most 12) always is.
-   The rank of each table and of each chosen subset must be computed and recorded before
-   the ablation is frozen (M-4).
+   **Computed (M-4, F-212):** `normalized-dinuc.tsv` (`6aa11cc3…`) has rank 12, with a
+   small 12th singular value (0.027) and 14 distinct rows (AC and GT, GA and TC are
+   reverse-complement pairs with equal properties). R3a with all 38 properties is
+   therefore a real constraint on the dinucleotide geometry, not a reparameterization of
+   R2b. The rank of any other subset is recorded before that subset is used.
 
 ### Model by representation matrix
 
 `E` executed (exploratory), `I` implemented, `P1` to `P3` proposed priority (P1 enters
-the pilot), `L` later, `–` not applicable or not planned.
+the pilot), `L` later, `–` not applicable or not planned. The P1 cells are implemented
+and running in pilot P (R-227 to R-229).
 
 | Model | R1 one-hot | R2a emb k=1 | R2b emb k=2 | R3a physchem | R3c initialized | R4 global vectors | R5a DNA-BERT vector |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -198,6 +205,19 @@ check whether the effect is specific to capsules.
 ### Priority combinations: processing and fusion
 
 Notation: `B` batch, `L'` positions after the stem, `N` primary capsules.
+
+The values marked "proposed" below were fixed by the owner for pilot P (R-226) and are
+implemented as separately named models in `src/capsprom/models/capsprom_variants.py`
+(R-227): `capsprom_embed_k1` (A1), `capsprom_embed_k2` (A2), `capsprom_physchem_dinuc`
+(A3), `capsprom_branch_capsule` (A4), `capsprom_branch_decision` (A5), and
+`capsprom_branch_capsule_permuted` (A6). The `CapsProm` class is unchanged. Details fixed
+in R-226: both embedding tables are bias-free with the PyTorch default initialization;
+the vector branch takes the G0 blocks `kmer_frequency_3` and `gc_content_skew`,
+standardized with mean and SD of the fold's training rows, then dense 64 with ReLU, then
+dense to 8 capsules of dimension 8; A5 concatenates the 32 class-capsule values with the
+64 hidden vector units before a linear layer to 2 outputs; A6 uses one fixed permutation
+per fold job, seeded by seed and fold, separate for training and validation rows and
+equal in every epoch.
 
 **A0. CapsProm on R1 (reference, single-input).** `[B, 81, 4]` → unpadded convolution
 and ReLU → primary-capsule convolution, reshaped to `N` vectors of dimension 8 and
@@ -418,6 +438,105 @@ pretraining epoch budget and its selection on the pool's inner folds, and for
 fine-tuning the trained layers, learning rate, and epoch budget. No hyperparameter is
 searched in the transfer setting.
 
+### Global configuration on `recon` (owner direction 2026-11-15, M-18)
+
+**Direction (project owner, 2026-11-15).** The claim "one CapsProm architecture serves
+every organism" is evaluated with a global CapsProm configuration obtained by
+optimization on all datasets, weighted so that the unequal number of rows per dataset
+does not decide the result. The counterpart is one CNNProm architecture for every
+organism. These evaluations use `recon` datasets only. "Global" means one configuration
+(architecture and training hyperparameters) shared by all datasets; one model is still
+trained per dataset. No pooled model is trained.
+
+| Element | Design |
+| --- | --- |
+| Data | Training, selection, and test of every model on that dataset's own `recon` build (DEP-2, DEP-8). No `orig` partition enters this setting |
+| CapsProm side | One study for all datasets. A trial is one configuration trained on the inner folds of every dataset; TPE, the frozen space, and the reference as trial 0 as in the local search. The locked configuration is then fitted on each dataset's training data with the ten seeds and final-fit rule A |
+| CNNProm side | `cnnprom_usual` (200,21,2) on every dataset, including the two with a Table 2 row, with the same folds, seeds, and epoch rule. No search: it is the authors' default |
+| Objective and weights | A trial's score is the weighted mean of the per-dataset inner MCC at 0.5 (each the mean of that dataset's five folds), with equal weight per unit (M-18a). Row counts do not enter: a dataset of 646 rows counts as much as one of 16,477. A pooled MCC or a row-weighted mean is not used |
+| Lock | Rule B of M-17 on the global score: the smallest configuration within δ = 0.01 of the best |
+| Test | Each dataset's `recon` test, once, after the lock. Per-dataset MCC; dataset effect and cluster unit as in protocol v6 |
+| Relation to earlier decisions | This is the single-configuration selection of R-147, which R-149 replaced by per-dataset search for the primary contrast. It returns as a separate setting and does not change the primary contrasts (R-149, R-180). Proposed as secondary |
+
+Each model is trained and tested inside one dataset, so the test independence is that
+of the dataset's own homology-grouped partition. No cross-dataset exclusion ledger is
+needed.
+
+Points that the direction leaves open, each with a proposal:
+
+- **M-18a, weighting unit.** Equal weight per dataset, or per dependency cluster and
+  then per dataset inside it. The 30 primary targets fall in 24 clusters, so equal
+  dataset weights count an organism with several datasets more than once. Proposal:
+  cluster first, which also matches the inference unit.
+- **M-18b, scale of the scores.** A mean of raw MCC is dominated by the datasets where
+  configurations differ most, not by the largest ones. Options: raw mean; mean of the
+  per-dataset regret (best MCC seen on that dataset minus the trial's); mean rank.
+  Regret and rank depend on the other trials, which complicates a sequential sampler.
+  Proposal: raw mean for the sampler and the lock; regret reported beside it.
+- **M-18c, pruning.** The fold rungs of the local search (2, 4, 5) apply to one
+  dataset. Proposal: a rung is a fold completed on every dataset, with the same median
+  rule on the weighted score, so that no dataset is dropped from a pruned trial.
+- **M-18d, budget and space.** One trial costs one fit per fold on every dataset, so
+  K = 50 is of the order of the full local search of M-11 (about 133 h before pruning on
+  the `orig` row counts). Proposal: decide K after the screening analysis. The approved
+  screening runs on `orig` data of 13 datasets; whether its frozen space is accepted for
+  a `recon`-only setting is part of this point.
+- **M-18e, status and added comparisons.** Secondary with its own Holm family entry, or
+  descriptive. The study ledger also gives, at no cost, the best trial of each dataset
+  taken alone; the gap between it and the global lock (inner MCC only, never test)
+  describes what a single configuration costs. A test comparison against per-dataset
+  locks would need local searches on `recon`, which no decision provides.
+- **M-18f, scope of "recon only".** Read here as applying to this setting. The local
+  and transfer settings keep `orig-common-v1` for training and their decided test
+  panels (R-185) unless the owner says otherwise.
+
+No multi-dataset search runner or `recon` training contract exists. None is authorized
+by this section.
+
+### Optimized global CNN on `recon` (owner direction 2026-11-15, M-19)
+
+**Direction (project owner, 2026-11-15).** The CNN side of the global setting is also
+optimized: the project finds its own "CNNProm optimized for all datasets". The CNN
+architectures already evaluated before capsules are added (the matched CNN used to
+measure the gain from capsules) may be reused to start that optimization.
+
+This restores the searched CNN group G2b of R-146 and R-147 (one configuration per group
+for all datasets, equal budget with G3), which lapsed with R-149. It is restored for the
+global setting on `recon` only.
+
+| Element | Design |
+| --- | --- |
+| Identity | A new group, a searched CNN in the CNNProm family (convolution, pooling, dense head, softmax). It is the project's model, not the published one: the label must not be `cnnprom_*`, and G1 stays the literature baseline (R-149). Proposed name: G2b, "optimized CNN" |
+| Protocol | The global study of M-18 with the same datasets, folds, objective weights, selection seed, pruning, K, and lock rule as the CapsProm study. Equal budget for both groups (R-147) |
+| Starting trials | Enqueued before the sampler runs, in a fixed order: `cnnprom_usual` (200,21,2); the two prokaryotic Table 2 architectures; the matched CNN of the reference CapsProm configuration. Each must lie inside the frozen CNN space |
+| Final fits and test | The locked CNN configuration on each dataset's `recon` training data, ten seeds, final-fit rule A, `recon` test once |
+| Roles of the three CNNs | `cnnprom_usual`: what the literature default reaches. Optimized CNN: what a CNN reaches under equal search effort. Matched CNN (G2a): what the capsule part adds over the same stem. They answer different questions and are not interchangeable |
+
+Points that the direction leaves open, each with a proposal:
+
+- **M-19a, which matched CNN seeds the study. Decided (project owner, 2026-11-15):**
+  the matched CNN of the reference CapsProm configuration, which is known before any
+  search. The two studies therefore stay independent and can run in either order; no
+  result of the capsule study enters the CNN study. The matched CNN of the global
+  CapsProm lock is not a starting trial; it remains the attribution control (G2a). The
+  matching rule D3 (M-7) must be decided before the CNN study contract.
+- **M-19b, the CNN space.** Number of convolution layers (1 or 2), filters, kernel
+  length, pooling, dense units, dropout, learning rate, batch size. It must contain the
+  published architectures and the stem range of the CapsProm space, or the starting
+  trials cannot be enqueued (the lapsed D7). No screening exists for it. Proposal: a
+  Sobol screening on the pattern of E2 before the space is frozen.
+- **M-19c, parsimony.** M-17 was decided for capsule models. Proposal: apply rule B to
+  the CNN study as well, with the same δ, so that neither lock is favored by the rule.
+- **M-19d, comparator of E15.** Proposal: global CapsProm against the optimized CNN as
+  the main contrast of the setting, with `cnnprom_usual` kept as the literature anchor
+  and the matched CNN of the global CapsProm lock as the attribution control.
+- **M-19e, scope.** Read here as the global setting on `recon` only. The primary
+  contrasts keep the published CNNProm as comparator (R-149, R-173); an optimized CNN
+  per dataset is not introduced.
+
+No CNN search space, configurable CNN class, or contract exists for this group. None is
+authorized by this section.
+
 ## Part 4: Comparisons and order of execution
 
 ### What is held constant
@@ -440,6 +559,7 @@ searched in the transfer setting.
 | Intra-dataset | The local setting: one model per dataset, homology-grouped test partition | Decided (R-149) |
 | Multiple sources | Cluster-out pretraining on the other clusters, fine-tuning on the target | Decided (R-180 to R-188); it supersedes the pooled global model |
 | Between organisms | Zero-shot evaluation of the cluster-out pretrained model on the target's `recon` test, with the `orig` test as sensitivity | Decided, secondary (R-185) |
+| One architecture for every organism | One CapsProm configuration searched on all datasets with an equal-weight objective, one model per dataset, against `cnnprom_usual`; `recon` data only | Owner direction 2026-11-15; details open (M-18); needs DEP-2 and DEP-8 |
 | Between studies (same organism, different source) | Proposed: inference only. The local final fit of dataset D scores the test partition of a same-cluster dataset D′ from another source, after removing the test records of D′ linked to any training record of D by the exclusion-v2 edges. No training. Descriptive, per pair | Open (M-9); needs DEP-3 |
 | Between domains | Out of confirmatory scope (R-163, owner 2026-11-12) | Decided |
 | Eukaryotic 251 nt | Same design in its own protocol; descriptive only, below the 10-cluster minimum | Decided; blocked by DEP-5 and by a 251-nt CapsProm contract |
@@ -456,7 +576,7 @@ several times longer. Every experiment also depends on its own contract and rele
 | E0 | Does the pipeline reproduce the E. coli pilot hypotheses H1 to H4 on test? | CapsProm reference, `cnnprom_table2`, G0 fixed, GC-only | R1; R4 for G0 | Reference | Pilot contract v4, evaluation v2 | None | MCC per panel | Inference only | Owner decision on the pilot test gate |
 | E1 | What is the cheap floor, and at what cost? | Logistic regression, XGBoost, GC-only | R4a `k=3`, R4b | Current fixed values | Protocol v6 common factors | G0 grid (M-6) | MCC | CPU, under 1 day | DEP-1, DEP-4; G0 contract |
 | E2 | Which G3 axes matter, and in which ranges? | 64 Sobol configurations | R1 | Reference in the sample space | Seed 42, fold 0, full epoch rule | None (range finding) | Inner MCC, fold 0 | 832 fits, at least 3.5 h | DEP-4; screening release |
-| P | Does any representation or fusion variant deserve a place in the matrix? | A0 to A6 | R1, R2a, R2b, R3a, R4a + R4b | Reference (no lock exists yet) | 3 datasets, seeds 42 to 44, 5 inner folds, epoch rule, training rows only | None | Paired inner MCC against A0 | 315 fits, about 4 to 7 h | Variant code and tests (M-10); pilot contract and release; train-only copies as in R-178 |
+| P | Does any representation or fusion variant deserve a place in the matrix? | A0 to A6 | R1, R2a, R2b, R3a, R4a + R4b | Reference (no lock exists yet) | 3 datasets, seeds 42 to 44, 5 inner folds, epoch rule, training rows only | None | Paired inner MCC against A0 | 315 fits, about 4 to 7 h | Met: variant code and tests (R-227), contract and release (R-228), transfer (R-229). Running since 2026-11-17 |
 | E3 | Local: how does the best CapsProm compare with the published CNNProm? (primary) | G3 lock against local G1 | R1 | Reference as trial 0 | Protocol v6 common factors | G3 frozen space, K = 50 per dataset | MCC, paired by seed, per cluster | G3: about 13.5 h for the 13 datasets; about 120 h more for the 23 iPro-MP datasets at the same K (M-11). G1: 6 fits per dataset, architecture, and seed | E2; DEP-1; search runner; G1 execution contracts; DEP-6 for test |
 | E4 | Do capsules add anything beyond their stem? (secondary) | G3 lock against G2a | R1 | G3 lock | As E3, plus stem and parameter count | None | MCC | As the G3 final fits: 60 fits per dataset | E3 locks; D3 (M-7) |
 | E5 | What does the search buy over the reference, and what does CapsProm gain over the floor? (secondary and descriptive) | G3 lock against the reference; G3 lock against the best G0 member | R1; R4 | Reference | As E3 | None beyond E1, E3 | MCC | Reference final fits: 60 fits per dataset | E1, E3; M-12 for the reference arm |
@@ -469,6 +589,8 @@ several times longer. Every experiment also depends on its own contract and rele
 | E12 | Does a model trained on one study hold on another study of the same organism? | Local final fits, cross-scored | R1 | Lock | Test records filtered by exclusion-v2 edges | None | MCC with AUROC | Inference only | E3; DEP-3; M-9 |
 | E13 | Do the conclusions hold at 251 nt? (descriptive) | 251-nt CapsProm, `cnnprom_table2` | R1 | A new 251-nt reference | Its own protocol | To be defined | MCC | Not estimated | DEP-5; a 251-nt model contract (M-13) |
 | E14 | How do contextual and later models compare? | Fine-tuned DNA-BERT, R5a branch, SparseCapsProm, A-CapsProm | R5, others | – | – | – | – | Not estimated | M-2, M-14 |
+| E16 | What does a CNN reach for every organism under the same search effort? (proposed, feeds E15) | Optimized global CNN (M-19); `cnnprom_usual` and the matched CNN as starting trials | R1 | `cnnprom_usual` as trial 0 | As E15 | A CNN space to be screened and frozen (M-19b), same K as E15 | Per-dataset MCC on `recon` test, per cluster | A second study of the order of E15, with cheaper fits, plus 60 final fits per dataset | As E15; a configurable CNN class; D3 (M-7); M-19 |
+| E15 | Does one architecture serve every organism? (proposed secondary) | Global CapsProm configuration against the optimized global CNN (M-19) and `cnnprom_usual`, one model per dataset | R1 | Reference as trial 0 if inside the frozen space | `recon` builds, folds, seeds, epoch rule, objective weights | G3 frozen space, one study over all datasets, K open (M-18d) | Per-dataset MCC on `recon` test, per cluster | Of the order of the full local search (about 133 h before pruning at K = 50), plus 60 final fits per dataset and model | DEP-2, DEP-8; E2; multi-dataset search runner; M-18 |
 
 Inference follows protocol v6 and is not redefined here: the dataset effect is the
 median of seed-paired MCC differences, the unit is the dependency cluster, the test is a
@@ -477,23 +599,55 @@ two-sided Wilcoxon signed-rank test, and Holm applies across the two primary con
 sensitivities are read with the robustness criterion of R-183 and carry no confirmatory
 p-value.
 
+### Reporting obligations from the data stream
+
+Every 81-nt test report of every model group, in both identities and all settings,
+carries these descriptive reports beside the primary metric. None enters Holm or selects
+anything.
+
+- **GC-only and CDS-only references.** One-feature logistic references fitted on
+  training rows only, with MCC and AUROC (R-052, R-211).
+- **Coding and non-coding strata** of the R-211 coding rule, and the positive-side split
+  into intragenic and intergenic positives, each against all negatives, with AUROC and
+  recall; a record whose loci disagree goes to a `mixed` stratum; a stratum with fewer
+  than 30 records per class gets counts only (R-223,
+  `specs/negative_control_protocol_v2.md` §6).
+- **`recon` panels.** The reporting rules of eligibility manifest v6: MCC with AUROC
+  beside it, comparison with `orig-common-v1` only on shared positives, the weak-contrast
+  datasets apart, and the per-dataset limitations (R-212, R-213).
+- **Rule (ii) sensitivity.** Test metrics recomputed without the test records that have a
+  neighbour in another cluster's test partition (R-182, F-209).
+- **251-nt windows.** The transcript-fraction and GC/CpG references and the genic and
+  non-genic positive split of `specs/eukaryotic_annotation_covariates.md` (R-225).
+
 ### Order of execution
+
+Pilot P runs first (R-226), as a declared deviation from the list below: it needs only
+the reference configuration and training rows, so it depends on none of E0 to E2.
 
 1. E0 decision, E1 contract and run, and the G1 local execution contracts. None of them
    waits for the search.
 2. E2: materialization, screening, the analysis by axis, and the owner approval of the
    frozen space.
-3. Variant code (Embedding-CapsProm, the vector branch, both fusion points) with shape,
-   gradient, and resume tests, then pilot P.
+3. Done for pilot P: variant code with shape, gradient, and resume tests (R-227). Next:
+   the pilot outcome under its promotion rule.
 4. The G3 contract and search runner, then E3 searches, locks, and final fits.
 5. E4, E5, E8, and the promoted arms of E9 and E10, all after the locks and before any
    test gate opens for them.
-6. E6 and E7 once the data stream delivers DEP-2 and DEP-3 and R-163 is complete.
+6. E6 and E7: DEP-2 and DEP-3 are delivered; they wait for M-8 (R-163 points 2b and 3)
+   and the E3 locks.
 7. Test evaluation of the predeclared contrasts, then E11 and E12.
 8. E13 and E14 as later stages.
 
-### Modeling pilot P (proposed)
+### Modeling pilot P (approved, running)
 
+- **State.** Approved as written (M-15, R-226). Contract
+  `configs/modeling_pilot_p_v1.yaml` (`8baf02fc…`) and release
+  `configs/modeling_pilot_p_release_v1.yaml`, which opens only the training gate
+  (R-227, R-228). Started on bioserver03 on 2026-11-17 at 11:49 UTC from commit
+  `86b640d`, with 63 units and 315 fold jobs on train-only copies (R-229). Only
+  `plan_state.json` comes back; `decide` applies the promotion rule and the outcome gets
+  its own log entry. No result exists yet.
 - **Purpose.** Decide which variants of Part 2 are worth the cost of the full matrix,
   before the matrix grows. It selects nothing for the primary contrasts.
 - **Data.** The three datasets of the final-fit pilot, chosen there by size and fold
@@ -502,10 +656,12 @@ p-value.
   folds, no test row read or sent.
 - **Arms.** A0 to A6, all on the reference configuration, because no lock exists yet.
 - **Replication.** Seeds 42 to 44, five folds: 7 × 3 × 3 × 5 = 315 fits.
-- **Score.** For each arm and dataset, the median over seeds of the paired difference in
-  mean inner-validation MCC against A0 (against A6 for the information reading of A4,
-  against A4 for A5). Parameter count, token count, and training time are reported per
-  arm.
+- **Score.** Each fold contributes its validation MCC at its best epoch under the
+  reference epoch rule (ceiling 50, patience 15); the five folds are averaged; for each
+  arm and dataset the score is the median over seeds of the paired difference against A0
+  (against A6 for the information reading of A4, against A4 for A5). A difference equal
+  to δ within 1e-12 counts as reaching it (R-226, R-227). Parameter count, token count,
+  and training time are reported per arm.
 - **Promotion rule, fixed before execution.** An arm is promoted to E9 or E10 if its
   paired difference is at least +0.01 MCC in two of the three datasets and not below
   −0.01 in the third. A1 is promoted only as a control beside A2. A4 is promoted only if
@@ -559,20 +715,22 @@ these or needs a design that does not exist.
 | M-1 | CNNProm `orig-pub` replay | Add one for the two prokaryotic Table 2 datasets, labeled not comparable with common-protocol results |
 | M-2 | Fine-tuned DNA-BERT, iPro-MP, EDEN | Defer DNA-BERT to a named later stage; decide whether iPro-MP is retrained; drop EDEN unless a design is written |
 | M-3 | Vocabulary | "Multi-branch" in text; `multi_head` only as the existing key |
-| M-4 | Rank of the physicochemical tables and subsets | Compute and record before freezing A3; choose all 38 properties for the pilot |
+| M-4 | Rank of the physicochemical tables and subsets | **Decided (R-226), computed (F-212):** all 38 properties; rank 12, so A3 is a real constraint |
 | M-5 | Auxiliary output heads | None |
 | M-6 | G0 grid | The grid of Part 3, features fixed |
 | M-7 | G2a matching (D3 of the selection protocol) | Decide before any G3 test result; the anchor is the local lock (R-180) |
 | M-8 | R-163 points 2b and 3 | Pretraining epoch budget; fine-tuning layers, learning rate, epochs |
 | M-9 | Between-studies scenario | Inference only, descriptive (E12) |
-| M-10 | Variant implementation | A separately named model per variant; the basic CapsProm class and its contracts unchanged |
+| M-10 | Variant implementation | **Decided (R-226), implemented (R-227):** a separately named model per variant in `capsprom_variants.py`; `CapsProm` and its contracts unchanged |
 | M-11 | G3 search scope under protocol v6 | Whether all 36 datasets get a K = 50 study (about 133 h before pruning, if time scales with training rows), and whether the screening on 13 datasets fixes the space for the 23 iPro-MP datasets |
 | M-12 | Reference-configuration arm in the campaign | Keep it as a descriptive arm (E5), since the earlier v4 campaign used other partitions |
 | M-13 | 251-nt CapsProm reference | A new versioned model contract when the eukaryotic builds exist |
 | M-14 | SparseCapsProm and A-CapsProm | A spec each before any code |
-| M-15 | Pilot P | Arms, datasets, seeds, δ, and the promotion rule as written; host as in R-175 |
+| M-15 | Pilot P | **Decided (R-226), authorized (R-228), running (R-229):** arms, datasets, seeds, δ, and the promotion rule as written; host bioserver03 |
 | M-16 | Where the Holm families end | Confirm that E8 to E10 stay outside both families, including when a variant is promoted to a candidate |
 | M-17 | Parsimony preference for G3 | **Decided (R-205):** rules A and B of Part 3 with δ = 0.01; no parameter cap |
+| M-18 | Global configuration on `recon` | **Decided in outline (R-207):** one CapsProm configuration searched on all datasets with an equal-weight objective, one model per dataset, against `cnnprom_usual`, `recon` only. Points M-18a to M-18f of Part 3 are open |
+| M-19 | Optimized global CNN on `recon` | **Decided in outline (R-207):** a searched CNN (the lapsed G2b) under the M-18 protocol with equal budget, started from `cnnprom_usual`, the Table 2 architectures, and the matched CNN of the reference configuration (M-19a, decided). Points M-19b to M-19e of Part 3 are open |
 
 ## Documents that lag behind the log
 
@@ -599,8 +757,9 @@ its own versioned change.
 
 ## Log entry
 
-R-205 records this draft and the M-17 decision. Later decisions on M-1 to M-16 each get
-their own entry.
+R-205 records this draft and the M-17 decision; R-207 records M-18, M-19, and M-19a;
+R-226 to R-229 record M-4, M-10, M-15, and pilot P; R-230 records the state update of
+2026-11-17. Later decisions on the remaining M items each get their own entry.
 
 ## What this document does not authorize
 

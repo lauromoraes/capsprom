@@ -5196,6 +5196,38 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `train:0` to `train:4` partitions, with zero edges across all six. That contract can
   read the folds instead of re-materializing them.
 
+## R-207 · 2026-11-15 · Global configuration setting on recon: searched CapsProm and searched CNN
+
+- **Decision (project owner, 2026-11-15), M-18.** The claim "one CapsProm architecture
+  serves every organism" is evaluated with a global CapsProm configuration obtained by
+  optimization on all datasets. "Global" means one configuration (architecture and
+  training hyperparameters) shared by all datasets, with one model trained per dataset;
+  no pooled model is trained. The search objective weights the datasets so that their
+  unequal row counts do not decide the result. These evaluations use `recon` datasets
+  only.
+- **Decision (project owner, 2026-11-15), M-19.** The CNN side of that setting is also
+  optimized: the project searches its own CNN configuration for all datasets, under the
+  same protocol and budget. This restores the searched CNN group G2b of R-146 and R-147,
+  which lapsed with R-149, for the global setting on `recon` only. It is the project's
+  model and does not carry a `cnnprom_*` label; G1 stays the literature baseline.
+- **Decision (project owner, 2026-11-15), M-19a.** The CNN study starts from enqueued
+  trials that include the matched CNN of the reference CapsProm configuration, not the
+  matched CNN of the global CapsProm lock. The two studies stay independent and no result
+  of the capsule study enters the CNN study.
+- **Design recorded.** `specs/modeling_methodology.md`, Part 3, sections "Global
+  configuration on `recon`" and "Optimized global CNN on `recon`"; experiments E15 and
+  E16; dependency DEP-8 (a training contract for the `recon` builds with partitions and
+  inner folds per dataset), not yet requested from the data stream.
+- **Still open.** M-18a to M-18f (weighting unit, score scale, pruning, budget and space,
+  status and added comparisons, scope of "recon only") and M-19b to M-19e (CNN space,
+  parsimony, comparator of E15, scope). The proposals in the spec are not decisions. The
+  matching rule D3 (M-7) must be decided before the CNN study contract.
+- **Not changed.** The primary contrasts and their comparator (R-149, R-173, R-180), the
+  local and transfer settings, and the approved screening config.
+- **State.** Decided before any screening score, search, or test result. No model output
+  informed the decisions. No config, contract, state, run, dataset, partition, or gate
+  changed.
+
 ## R-208 · 2026-11-15 · Recon build v2 complete; the independent audit is enabled
 
 - **Build result (F-200).** All 36 datasets were built under build config v2, all under
@@ -5829,3 +5861,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
   on the RTX 3060, smallest dataset first. The log is `logs/run.log` on the host.
 - **Next.** When the run ends, only `plan_state.json` comes back, checksum-verified. Then
   `decide` applies the promotion rule of R-226, and the result is logged.
+
+## R-230 · 2026-11-17 · Modeling methodology brought up to date
+
+- **Request (project owner, 2026-11-17, "Sim, atualizar").** Bring
+  `specs/modeling_methodology.md` up to the state of R-208 to R-229, and commit it with
+  R-207.
+- **Changes to the spec (state only, no new decision).**
+  - **Status.** It lists the decided items: M-4, M-10, M-15, M-17, and M-18, M-19, and
+    M-19a in outline.
+  - **Dependencies.** DEP-2 is delivered (recon build v3, audit v2, manifest v6; R-210,
+    R-213). DEP-3 is delivered (exclusion contract v3 search, ledger, and residual audit;
+    R-217 to R-221). DEP-8 has its inputs ready and its contract unwritten.
+  - **Part 2.** The rank of the dinucleotide table (12, F-212) replaces the open rank note,
+    and the variant details fixed in R-226 and the model names of R-227 are recorded.
+  - **Part 4.** A section collects the reporting obligations of the data stream: the GC-only
+    and CDS-only references (R-211), the coding and intragenic strata (R-223), the manifest
+    v6 rules, the rule (ii) sensitivity (R-182), and the 251-nt covariates (R-225). Pilot P
+    is marked approved and running, with the order deviation of R-226.
+- **Not changed.** No decision, contract, config, gate, state, dataset, partition, or label.
+  Pilot P has no result yet.
