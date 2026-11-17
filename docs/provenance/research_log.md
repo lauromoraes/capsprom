@@ -5646,3 +5646,59 @@ positives come from the reference, negatives from 1990s GenBank clones.
     next to R-211.
   - MCC on the positive-side split. It would need an arbitrary negative subset.
 - **State.** No contract, config, gate, state, dataset, or label changed.
+
+## R-224 · 2026-11-17 · Training-only covariates of the 251 nt eukaryotic windows measured
+
+- **Request (project owner, 2026-11-17, "Sim, medir no treino").** Before fixing a covariate
+  for the eukaryotic item opened beside R-223, measure the candidates on training partitions
+  only.
+- **Procedure.** Descriptive.
+  - **Where.** bioserver03, `~/workspace/capsprom_build_v5`, with the reader
+    `capsprom.data.twobit` from code `f6b430f`.
+  - **Records.** Orig build v5 (`grouped_domain_window_v5`) and recon build v3
+    (`cnnprom_eukaryotic_reconstructed_v3`), records with a partition other than test only.
+    No test record was read beyond its partition field, and no model output exists.
+  - **Covariates.**
+    - E1: the fraction of the window inside any annotated transcript span (either strand),
+      and the exon fraction.
+    - E2: GC content and CpG observed/expected, from the sequence.
+    - E3: the soft-masked fraction, from the reference twoBit at the locus.
+  - **Annotations.** hg38 `ncbiRefSeqCurated` (`67090326…`) and mm10 `ncbiRefSeq`
+    (`8f3aace6…`) from reference acquisition v1, and the TAIR10 RefSeq GTF (`f51fe7d4…`)
+    from v6. They were copied to `~/workspace/euk_covariates/annotations/` on the host, and
+    the copies match by SHA-256.
+  - **Scripts and outputs.** The script (`eab2eca8…`) and the result JSON (`1e031d31…`) are
+    in the session scratchpad, not committed.
+- **Result (F-211).**
+  - **Transcript span.** It separates the classes strongly, by construction of the
+    negatives. A non-genic stratum would hold almost no negatives (4 in Human), so
+    genic/non-genic strata cannot follow the R-223 pattern.
+  - **Sequence.** GC and CpG o/e separate the classes in mammals. In *Arabidopsis*, CpG o/e
+    separates them and positives are AT-richer.
+  - **Repeat masking.** In *Arabidopsis*, positives are more soft-masked than negatives.
+    That probably reflects low-complexity masking of AT-rich promoters. It is unexplained
+    and is reported, not used.
+- **State.** No contract, config, gate, state, dataset, or label changed. The covariate is
+  proposed separately and fixed only on owner approval, before any test result.
+
+## R-225 · 2026-11-17 · Covariates for the 251 nt eukaryotic windows fixed
+
+- **Decision (project owner, 2026-11-17, "Fixar proposta").** The revised proposal that
+  followed F-211 is adopted. It was fixed before any test result exists, and no model output
+  informed it.
+- **Content.** New spec `specs/eukaryotic_annotation_covariates.md`:
+  - **References.** Two, each fitted on training only and reported beside every model on
+    every 251 nt test panel:
+    - a transcript-fraction reference (E1);
+    - a sequence-only reference on GC and CpG observed/expected (E2).
+  - **Positive-side split.** Genic positives and non-genic positives, each against all
+    negatives.
+  - **Descriptive only.** The repeat fraction (E3) and the exon fraction.
+  - **Strata.** `unlocated` and `mixed` strata, and a minimum of 30 per class.
+- **Change from the first proposal.** The genic and non-genic window strata are dropped.
+  Almost every negative is genic by construction (F-211), so the non-genic stratum would be
+  empty.
+- **Placement.** No eukaryotic protocol exists yet (R-163, DEP-5). The spec stands alone, and
+  the future protocol and its contracts carry it. Prokaryotic windows stay under
+  `specs/negative_control_protocol_v2.md` §6.
+- **State.** No contract, config, gate, state, dataset, or label changed.
