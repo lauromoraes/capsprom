@@ -5929,3 +5929,37 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Changes.** `specs/modeling_methodology.md` (Transfer setting, E2, E3, E6, order of
   execution, open decisions). No config, contract, gate, state, dataset, partition, or
   label changed.
+
+## R-233 · 2026-11-17 · G3 screening v2 for the 23 iPro-MP datasets (draft)
+
+- **Request (project owner, 2026-11-17, "Sim, rascunhar").** Draft the screening v2 that
+  M-11 requires (R-232).
+- **Draft.** `configs/capsprom_g3_screening_v2.yaml`, status `draft_pending_owner_approval`,
+  every gate false, including `owner_config_approval`.
+  - **Same as screening v1.** The 64 configurations (byte-for-byte list), the Sobol seed
+    2026111002, seed 42, runner contract 7, ceiling 50, patience 15, training on folds 1 to 4
+    and scoring on fold 0, and the failure rule. v1 (`84d9b6fa…`) is pinned and unchanged.
+  - **Data.** The 23 iPro-MP datasets of eligibility manifest v5 (`47dc35ff…`), primary and
+    sensitivity scope, in their grouped-build-v6 `orig-common-v1` identities. Each entry pins
+    its `records.csv` and build manifest by SHA-256 and states its training and fold-0 rows:
+    256,559 training rows, 205,477 in folds 1 to 4. The sensitivity datasets are screened
+    because each is a transfer target with its own local lock (R-181, R-186).
+  - **Fits and cost.** 1,472 fits (64 × 23), about 31 h on the RTX 3060, a rough figure
+    scaled by training rows.
+  - **Host.** bioserver03, train-only copies as in R-178. The `orig-common-v1` iPro-MP records
+    hold no RegulonDB file or interval; R-198 concerns the recon panels, which are not used.
+  - **Separate identities.** Output root, MLflow store, and experiment name differ from v1.
+  - **Analysis.** One joint analysis of the 832 v1 fits and these 1,472: rule A of M-17 with
+    the median over all 36 datasets, and inner MCC by axis, by source, and by scope. The scope
+    reading is reported only and chooses nothing.
+- **Dependency.** The screening runner materializes and pins datasets through a training
+  contract, and the 23 iPro-MP datasets have none yet. The config names
+  `training_contract: pending_DEP-1`; the successor training contract under evaluation
+  protocol v6 is pinned before approval, and its dataset list and records hashes must equal
+  this config's. No runner change was made.
+- **Tests.** `tests/test_g3_screening_v2_config.py`: configurations and training settings
+  equal v1; separate tracking identities; closed gates and no test read; every input pin; the
+  23 datasets, their build manifests, and scopes against manifest v5 and the row arithmetic;
+  and the local `records.csv` hashes, where this machine holds them.
+- **State.** Nothing materialized, sent, or run. No other config, contract, gate, dataset, or
+  partition changed.

@@ -648,7 +648,8 @@ the reference configuration and training rows, so it depends on none of E0 to E2
    waits for the search.
 2. E2: materialization, screening v1 (13 datasets) and screening v2 (23 iPro-MP
    datasets, M-11), the analysis by axis over all 36, and the owner approval of the frozen
-   space. Screening v2 needs DEP-1 or an equivalent materialization of the 23 datasets.
+   space. Screening v2 is drafted as `configs/capsprom_g3_screening_v2.yaml` (R-233) and
+   needs DEP-1 for the materialization of the 23 datasets.
 3. Done for pilot P: variant code with shape, gradient, and resume tests (R-227). Next:
    the pilot outcome under its promotion rule.
 4. The G3 contract and search runner, then E3 searches, locks, and final fits.
