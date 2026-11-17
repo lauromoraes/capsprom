@@ -5,9 +5,11 @@
 release:
   name: prokaryotic-orig-common-training-v2-materialization-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-11-17'
+  authorization_source: explicit_owner_instruction_authorize_and_run (R-237)
   drafted_on: '2026-11-17'
-  research_log: R-236
+  research_log: R-236, R-237
 
 scope:
   training_contract: configs/prokaryotic_orig_common_training_v2.yaml
@@ -42,7 +44,7 @@ procedure:
     v1 keeps its own contract-v1 materialization.
 
 execution_gates:
-  materialization_enabled: false
+  materialization_enabled: true
   training_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false
