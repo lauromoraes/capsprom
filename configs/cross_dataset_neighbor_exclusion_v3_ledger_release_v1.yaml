@@ -1,0 +1,39 @@
+release:
+  name: capsprom-cross-dataset-neighbor-exclusion-ledger
+  version: 1.0.0
+  status: approved
+  approved_on: '2026-11-16'
+  approved_by: project_owner
+  approval_log: R-218
+  role: Opens the single gate ledger_build_enabled of exclusion contract v3 without editing the contract, whose
+    search state already exists (R-217). The ledger rules are the contract's; this file adds none.
+contract: configs/cross_dataset_neighbor_exclusion_v3.yaml
+contract_sha256: bde9d1a558a003a900f4a1ebc5b065a515df7db12724fde811a6d6228c08283e
+search:
+  log: R-217
+  finding: F-207
+  state: outputs/reports/cross_dataset_neighbor_exclusion_v3/search/search_state.json
+  state_sha256: 4dc3f2ec978cf8c9ec23820110fd328d8c2dec5ac88fa4f17e8cff49d9e966e8
+  state_copy: manifests/provenance/cross_dataset_neighbor_exclusion_v3_search/search_state.json  # redacted path
+  records_sha256: da86ffcccc801cd11e38c0426a9fbb6c916308a7002d7828ff74cb0a4729921f
+  edges: outputs/reports/cross_dataset_neighbor_exclusion_v3/search/edges.csv
+  edges_sha256: 27ff50ec3d39991a496bfae66bc5fc5b439533d2fdd37757da6235d003970562
+ledger:
+  script: scripts/build_cross_dataset_exclusion_ledger.py
+  function: capsprom.data.neighbor_search.build_cluster_ledger
+  evaluated_clusters: contract_scope_primary_clusters  # 24
+  donors: every_dataset_in_contract_scope  # all 36 (R-181)
+  output_dir: outputs/reports/cross_dataset_neighbor_exclusion_v3/ledger
+  outputs:
+  - ledger.csv  # contract ledger columns, sorted as the contract fixes
+  - pools/<cluster>.txt  # pool(C), sorted record ids; its hash is pool_sha256
+  - ledger_state.json  # hashes and counts per cluster, written last and atomically
+  committed_outputs: false  # the ledger and the pools hold record ids
+  committed_copy: ledger_state.json, under manifests/provenance/cross_dataset_neighbor_exclusion_v3_ledger/
+  reported_not_acted_on:
+  - orig_positive_excluded_recon_twin_pooled
+gates:
+  ledger_build_enabled: true  # owner, 2026-11-16 (R-218)
+  residual_audit_enabled: false  # contract v3 gate; a later release
+  pretraining_enabled: false
+  test_evaluation_enabled: false

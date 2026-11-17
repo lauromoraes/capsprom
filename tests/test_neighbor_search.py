@@ -108,9 +108,9 @@ def test_records_are_read_only_after_their_hash_matches(tmp_path):
 
 
 def test_every_scope_dataset_has_pinned_build_manifests_in_both_identities():
-    sys.path.insert(0, str(ROOT / "scripts"))
     os.chdir(ROOT)
-    from run_cross_dataset_neighbor_search import _load, _supersedes_chain
+    from capsprom.data.neighbor_search import _load_yaml as _load
+    from capsprom.data.neighbor_search import _supersedes_chain
 
     config = _load("configs/cross_dataset_neighbor_exclusion_v3.yaml")
     eligibility = _load(config["inputs"]["eligibility_manifest"])

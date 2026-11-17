@@ -5463,3 +5463,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next, authorized separately.**
   - The ledger (`ledger_build_enabled`): E(C) for the 24 primary clusters and pool(C).
   - The residual test-dependence audit (`residual_audit_enabled`).
+
+## R-218 · 2026-11-16 · Ledger step of exclusion contract v3 added and authorized
+
+- **Decision (project owner, 2026-11-16).** The ledger step runs: E(C) and pool(C) for the 24
+  primary clusters, with all 36 datasets as donors (R-181). The residual audit, pretraining,
+  and test evaluation stay closed.
+- **Release, not a contract edit.** Contract v3 already has a search state bound to its hash
+  `bde9d1a5…` (R-217). The single gate opens in
+  `configs/cross_dataset_neighbor_exclusion_v3_ledger_release_v1.yaml`, which pins the
+  contract, the search state (`4dc3f2ec…`), the edge table (`27ff50ec…`), and the records
+  digest (`da86ffcc…`). It adds no rule.
+- **Code.** `capsprom.data.neighbor_search.build_cluster_ledger` and
+  `scripts/build_cross_dataset_exclusion_ledger.py`. The record loader moved from the search
+  script to the module without change, so both steps read records with the same code. The
+  script refuses to run unless the records match the search digest.
+- **Outputs.** `ledger.csv`, `pools/<cluster>.txt`, and `ledger_state.json` (hashes and counts),
+  on the host. Only a copy of the state is committed.
+- **Diagnostic, reported not acted on.** Per cluster, the excluded `orig-common-v1` positives
+  whose `recon` copy stays in the pool (`orig_positive_excluded_recon_twin_pooled`). The rule
+  is the contract's; a twin-exclusion sensitivity would be declared before any training.
