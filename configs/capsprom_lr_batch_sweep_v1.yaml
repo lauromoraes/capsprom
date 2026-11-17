@@ -1,0 +1,69 @@
+contract:
+  name: capsprom-lr-batch-sweep-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-11-17'
+  approved_by: project_owner
+  approval_log: R-231
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory description of how the inner-validation MCC of the CapsProm reference
+    varies with learning rate and batch size; selects nothing, and its scores are never
+    reported as performance
+  order: runs after pilot P has finished on bioserver03 (single GPU)
+
+inputs:
+  training_contract: configs/prokaryotic_orig_common_training_v1.yaml
+  partitions: existing inner folds of train(D) in the grouped builds; test partitions never read
+
+design:
+  runner: capsprom.lr_batch_sweep
+  job: train on four inner folds, select the epoch on the fifth (validation MCC, reference epoch rule)
+  training_rules: inherited from training_contract.training.established (MCC, patience 15, maximum 50 epochs)
+  maximum_epochs: 50
+  datasets:
+    - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae, size_class: small, build: configs/grouped_domain_window_build_v3.yaml}
+    - {dataset_id: cnnprom-prokaryotic-Ecoli, size_class: medium, build: configs/grouped_domain_window_build_v3.yaml}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440, size_class: large, build: configs/grouped_domain_window_build_v6.yaml}
+  datasets_log: R-176
+  models:
+    capsprom: {configuration: configs/capsprom_basic_canonical_gpu_execution_v4.yaml, sha256: e2c244d8b1d2559e11c35f4eb01778439fbdb54630af912f99c3ba4b87a8cdc2}
+  varied: [learning_rate, batch_size]
+  fixed: every other field of the reference configuration (architecture, fixed schedule, Adam, disabled decoder)
+  grid:
+    learning_rates: [3.0e-05, 1.0e-04, 3.0e-04, 1.0e-03]
+    batch_sizes: [16, 32, 64, 128]
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  fits: 720
+  new_fits_if_reference_cell_imported: 675
+  host:
+    all_datasets: bioserver03
+    device: cuda
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
+
+reuse:
+  cell: {learning_rate: 1.0e-04, batch_size: 64}
+  source: arm A0 of modeling pilot P
+  pilot_config: configs/modeling_pilot_p_v1.yaml
+  pilot_config_sha256: 8baf02fcc11f0248eb60b987b8652fbffa44be98e2d75c70f3bccf1f9a352f5e
+  pilot_arm: A0
+  pilot_output: outputs/modeling_pilot_p_v1
+  equivalence_rule: >-
+    a pilot job is imported only if the pilot plan pins the pilot config above, the job is
+    completed, its stored training contract equals the sweep job's contract except for the
+    checkpoint and state paths (model, architecture, learning rate, batch size, epoch rule,
+    seed, records hash, and validation fold), and its stored best epoch and MCC equal the
+    pilot plan's; otherwise the job is trained here
+  recorded_per_job: source (trained or imported_from_pilot_p), pilot unit, pilot state SHA-256
+
+measures:
+  per_cell: [seed mean of the five fold best validation MCC, median and SD over seeds, collapsed folds (best MCC 0), folds whose best epoch is at the ceiling, median best epoch, median training time]
+  reading: descriptive only; no promotion rule, no selection, no p-value
+  scores_reported_as_performance: never
+  later_use: may be read beside the G3 screening analysis (E2); never imported into a G3 study unless the G3 contract declares it before any trial
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false

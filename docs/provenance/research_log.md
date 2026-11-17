@@ -5882,6 +5882,42 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Not changed.** No decision, contract, config, gate, state, dataset, partition, or label.
   Pilot P has no result yet.
 
+## R-231 · 2026-11-17 · CapsProm learning-rate by batch-size sweep (design, code, closed release)
+
+- **Request and decisions (project owner, 2026-11-17).** See how the results of the CapsProm
+  reference vary with learning rate and batch size on three datasets. The owner chose:
+  - the 4 × 4 grid: learning rate 3e-5, 1e-4, 3e-4, 1e-3 × batch size 16, 32, 64, 128;
+  - seeds 42 to 44, to see the variance between seeds;
+  - the run on bioserver03 only after pilot P has finished;
+  - reuse of the data already generated where it is equivalent.
+- **Design.** `configs/capsprom_lr_batch_sweep_v1.yaml` (`be921b31…`), status
+  `design_approved_execution_blocked`:
+  - the CapsProm reference of pilot P with only the learning rate and the batch size changed;
+  - the three pilot P datasets (R-176), the five inherited inner folds, and the reference epoch
+    rule (ceiling 50, patience 15);
+  - 3 × 16 × 3 × 5 = 720 fold jobs, training rows only, no test row read.
+- **Reuse.** The cell (1e-4, 64) is arm A0 of pilot P. Its 45 jobs are imported from the pilot
+  P outputs on the host only if the stored training contract of each pilot job equals the
+  sweep job's contract except for the checkpoint and state paths, and its stored best epoch and
+  MCC equal the pilot plan's. Any other case trains the job here. Each job records its source
+  and the pilot state hash. With full reuse the sweep trains 675 new jobs.
+- **Reading, fixed before any run.** Descriptive only: per cell and dataset, the seed means of
+  the fold best validation MCC, their median and SD, collapsed folds, folds at the epoch
+  ceiling, median best epoch, and training time. There is no promotion rule, no selection, and
+  no p-value. The scores are never reported as performance. They may be read beside the G3
+  screening analysis (E2); they enter a G3 study only if its contract declares that before any
+  trial. The inner folds are the ones the later search reuses.
+- **Code.** `src/capsprom/lr_batch_sweep.py` and `scripts/run_lr_batch_sweep.py` (`prepare`,
+  `run`, `summarize`). `tests/test_lr_batch_sweep.py` checks the closed gates and the grid, that
+  each cell changes only the learning rate and batch size, that the reference cell's contract
+  equals pilot A0's, the training gate, an import that trains nothing, and a pilot job with a
+  different contract that is trained instead of imported.
+- **Release.** `configs/capsprom_lr_batch_sweep_release_v1.yaml` is drafted with its training
+  gate closed. It reuses the pilot P train-only copies on the host after a hash check against
+  R-229. Authorization is a separate owner step, after pilot P ends.
+- **Cost.** Rough estimate: about 10 to 15 GPU hours; batch 16 and iPro-MP 15 dominate.
+- **State.** No gate opened, nothing sent, and no fit run.
+
 ## R-232 · 2026-11-17 · Decisions M-8 and M-11: transfer training rules and the G3 search scope
 
 - **Decision (project owner, 2026-11-17, menu of `specs/modeling_methodology.md`).** Each
@@ -6134,3 +6170,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
   (`configs/capsprom_lr_batch_sweep_release_v1.yaml`, R-231), which stays a separate owner step.
   The sweep's code and configs are still uncommitted from the session that drafted them.
 - **State.** Nothing sent or run. No contract, config pin, gate, dataset, or partition changed.
+
+## R-241 · 2026-11-17 · Learning-rate by batch-size sweep authorized
+
+- **Decision (project owner, 2026-11-17, "Autorizar e rodar").** The sweep release
+  `configs/capsprom_lr_batch_sweep_release_v1.yaml` of R-231 is authorized: status `authorized`,
+  `training_enabled` true. It opens only the training gate of `configs/capsprom_lr_batch_sweep_v1.yaml`
+  (`be921b31…`), whose own gate stays false. It runs before screening v2 (R-240).
+- **Commit.** The sweep's config, release, runner, script, and tests, drafted in a side session
+  (R-231), are committed with this entry and with R-231, so the run binds to a commit.
+- **Host check before transfer.** On bioserver03 the pilot P train-only copies match R-229
+  (`dde9d56e…`, `053e0ba9…`, `6e0a9c6a…`), and the pilot outputs are in place for the A0 import.
+  The host disk has 43 GB free (90% used); the sweep's checkpoints are expected to take on the
+  order of 15 GB.
+- **Execution.** A new host folder with the committed code as an LF git archive verified file by
+  file; the pilot P data and outputs are linked read-only at their relative paths, not copied. A
+  disconnect-safe launcher writes its exit code, and the job is registered in
+  `manifests/remote_jobs.json`. Transfer hashes and the start are logged in the next entry.
+- **Unchanged.** The sweep is descriptive, selects nothing, and reads no test row.

@@ -1,0 +1,38 @@
+release:
+  name: capsprom-lr-batch-sweep-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-11-17'
+  authorization_source: explicit_owner_instruction_authorize_and_run (R-241)
+  drafted_on: '2026-11-17'
+  research_log: R-231, R-241
+  # This release opens only the sweep's training gate. The sweep config keeps
+  # training_enabled false, and its hash pins the design. It is authorized only after
+  # pilot P has finished on bioserver03.
+
+scope:
+  # Key name shared with the pilot release check (final_fit_pilot.check_pilot_release).
+  pilot_config_sha256: be921b31d2550b798a14c40981a4a8dcd8c67c82fe753c10ad3885ba9d8b73d2
+  config: configs/capsprom_lr_batch_sweep_v1.yaml
+  host: bioserver03
+  device: cuda
+  units: 144 (3 datasets x 16 cells x 3 seeds)
+  maximum_fits: 720 (5 fold jobs per unit; the 45 jobs of the reference cell are imported from pilot P when equivalent)
+  run_order: smallest dataset first, then by plan order
+  output: outputs/capsprom_lr_batch_sweep_v1 on the host
+  pilot_p_output_on_host: outputs/modeling_pilot_p_v1 (read only, for the reference-cell import)
+
+transfer:
+  rule: >-
+    The train-only copies of pilot P (R-229) are reused on the host after their SHA-256 is
+    checked against R-229; if they were removed, they are recreated and sent as in R-178.
+    No test row, no acquired RegulonDB file, and no other data file is sent.
+  code: the committed tree that authorizes this release, or a later commit named in the log, sent as an LF git archive with SHA256SUMS
+
+retention:
+  host_outputs: plan_state.json, per-job state and checkpoints
+  returned_to_workstation: plan_state.json only; checkpoints stay on the host
+  host_copy_of_training_rows: removed after the sweep unless the owner decides otherwise
+
+execution_gates:
+  training_enabled: true
