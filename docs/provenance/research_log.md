@@ -5617,3 +5617,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
   a gene would make this visible in the transfer results. It would be fixed before any test
   result, under the CDS-only reference strata of R-211.
 - **State.** No contract, config, gate, state, dataset, or label changed.
+
+## R-223 · 2026-11-17 · Intragenic and intergenic positive stratum fixed (81 nt windows)
+
+- **Decision (project owner, 2026-11-17, "Aprovar proposta").** The stratum suggested in R-222
+  is adopted as proposed (D1 to D6). It was fixed before any test result exists, and no
+  model output informed it.
+- **Content.** `specs/negative_control_protocol_v2.md` §6, bullet "Intragenic and intergenic
+  positives (R-223)":
+  - **D1, definition.** The R-211 coding rule is used unchanged.
+  - **D2, scope.** The R-211 coding and non-coding strata extend to every 81 nt test panel:
+    both identities, both settings, and every model group.
+  - **D3, positive-side split.** AUROC and recall are reported for intragenic positives
+    and for intergenic positives, each against all negatives.
+  - **D4, several loci.** A record is coding only if coding at every locus; a record whose
+    loci disagree goes to a `mixed` stratum. This concerns 283 of the 24,847
+    `orig-common-v1` test positives.
+  - **D5, status.** Descriptive: outside Holm, and never used for selection. A stratum with
+    fewer than 30 positives or 30 negatives gets counts only.
+  - **D6, placement.** A spec amendment only; DEP-8 and the transfer evaluation contracts
+    carry the reports when they are written.
+- **Scope caveat (owner, relayed from a side session, 2026-11-17).** Only the 81 nt
+  prokaryotic windows are covered. The 251 nt eukaryotic windows follow their own protocol
+  (R-163). A separate descriptive item will propose their covariate, after checking how
+  their negatives are built and which exact annotations exist.
+- **Alternatives not taken.**
+  - A gene definition that adds tRNA and rRNA. It would create a second coding definition
+    next to R-211.
+  - MCC on the positive-side split. It would need an arbitrary negative subset.
+- **State.** No contract, config, gate, state, dataset, or label changed.

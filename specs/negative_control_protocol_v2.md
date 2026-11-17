@@ -212,6 +212,35 @@ It ignores competition between positives, so real failures are counted at constr
   - **Interpretation.** A model is read as learning promoter signal beyond coding status
     only by its margin over the CDS-only reference. The reference is descriptive and never
     used for selection.
+- **Intragenic and intergenic positives (R-223).** F-210 shows that cross-species neighbours
+  with opposite labels come from TSSs inside conserved genes. This was fixed before any test
+  result. It applies to the 81 nt prokaryotic windows only. The 251 nt eukaryotic windows
+  follow their own protocol (R-163), where coding fraction is not the relevant covariate, and
+  get a separate item.
+  - **Definition.** The coding rule above is used unchanged: at least 41 of 81 bases in a CDS
+    on either strand, from the annotation of the exact assembly. A TSS in a tRNA or rRNA
+    counts as non-coding.
+  - **Scope.** The coding and non-coding strata above extend to every 81 nt test panel:
+    `orig-common-v1` and `recon`, the local and transfer settings, and every model group.
+    Source negatives get the covariate from their own coordinates.
+  - **Positive-side split.** On each panel, AUROC and recall at the model's chosen threshold
+    are reported for two subsets:
+    - intragenic positives against all negatives;
+    - intergenic positives against all negatives.
+
+    The fraction of intragenic positives is reported for each panel. MCC is not computed on
+    this split, because it would need a negative subset that this split does not define.
+  - **Several loci.** A record is coding only if it is coding at every locus. If its loci
+    disagree, it goes to a separate `mixed` stratum, reported apart.
+  - **Small strata.** A stratum or subset with fewer than 30 positives or 30 negatives in a
+    panel is reported as counts only, without metrics.
+  - **Status.** Descriptive. These results are outside the Holm family, carry no
+    confirmatory p-value, and are never used to select a model, a threshold, or anything
+    else.
+  - **Where it is computed.** Computing the covariate reads only identity and coordinates of
+    test records. The recon training and evaluation contract (DEP-8) and the evaluation
+    contracts of the transfer setting carry these reports when they are written. No
+    existing contract with a state changes.
 
 ## 7. RegulonDB
 
