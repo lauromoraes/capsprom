@@ -3,8 +3,8 @@
 ## Status and scope
 
 Draft for owner review (2026-11-15, log R-205; state updated 2026-11-17, log R-230).
-Decided so far: M-4 (F-212), M-10, M-15 (R-226), M-17 (R-205), and M-18, M-19, and
-M-19a in outline (R-207). The rest awaits owner review. This document authorizes
+Decided so far: M-4 (F-212), M-8 and M-11 (R-232), M-10, M-15 (R-226), M-17 (R-205),
+and M-18, M-19, and M-19a in outline (R-207). The rest awaits owner review. This document authorizes
 nothing: no configuration, contract, state file, run, or gate changes, and no dataset or
 partition is touched. Pilot P runs under its own contract and release (R-227, R-228).
 
@@ -370,7 +370,8 @@ Consequences to declare:
 - If the reference configuration falls outside the frozen space, it is not enqueued as
   trial 0; it stays as the descriptive reference arm (E5, M-12).
 - The rule was written for the 13 screened datasets. Whether it holds for the larger
-  iPro-MP datasets is part of M-11.
+  iPro-MP datasets is part of M-11: decided in R-232, rule A reads the screening scores of
+  all 36 datasets (screening v1 on the 13, screening v2 on the 23).
 - Every G3 against G1 contrast reports the parameter counts of both sides.
 
 Not proposed: a hard parameter cap or smaller upper ranges in the screening sample.
@@ -433,10 +434,28 @@ Consequences that the contracts must state:
 ### Transfer setting
 
 Decided: pretraining uses each target's locked local configuration (R-186), and the
-final-fit rule is A with C as sensitivity (R-189). Open (R-163 points 2b and 3; M-8): the
-pretraining epoch budget and its selection on the pool's inner folds, and for
-fine-tuning the trained layers, learning rate, and epoch budget. No hyperparameter is
-searched in the transfer setting.
+final-fit rule is A with C as sensitivity (R-189). R-163 points 2b and 3 are decided
+(M-8, R-232):
+
+- **Pretraining epoch selection (M-8a).** One fit per pretraining: train on folds 1 to 4
+  of pool(C) (the folds approved in R-214), validate on fold 0, and keep the checkpoint
+  with the best fold-0 MCC; ties go to the lower validation loss, then the earlier epoch.
+  No refit. The validation records belong to the pool, never to the target cluster. This
+  is a declared deviation from rule A, chosen for cost: rule A on the pool would take
+  about 3,600 fits against about 600.
+- **Pretraining budget (M-8b).** Ceiling 20 epochs, patience 5, fixed before any run. A
+  pool epoch has about 3,000 updates at batch 64, against tens in a small dataset.
+  Reaching the ceiling is recorded as a monitoring statistic only, as in R-098.
+- **Fine-tuning (M-8c).** Every layer is trained, with the learning rate, batch size,
+  and optimizer of the target's lock; only the initialization differs from the local
+  setting. The optimizer state starts fresh. Epochs follow rule A on D's inner folds
+  (ceiling 50, patience 15, lower-median epoch, refit from the pretrained weights), and
+  each inner fold and the refit start from the same pretrained weights of that seed.
+- **Consequence for the C sensitivity.** Zero-shot has a single pretrained checkpoint per
+  seed, so the zero-shot form of sensitivity C (R-189) lapses. C stays for the local and
+  fine-tuned models.
+
+No hyperparameter is searched in the transfer setting.
 
 ### Global configuration on `recon` (owner direction 2026-11-15, M-18)
 
@@ -577,10 +596,10 @@ several times longer. Every experiment also depends on its own contract and rele
 | E1 | What is the cheap floor, and at what cost? | Logistic regression, XGBoost, GC-only | R4a `k=3`, R4b | Current fixed values | Protocol v6 common factors | G0 grid (M-6) | MCC | CPU, under 1 day | DEP-1, DEP-4; G0 contract |
 | E2 | Which G3 axes matter, and in which ranges? | 64 Sobol configurations | R1 | Reference in the sample space | Seed 42, fold 0, full epoch rule | None (range finding) | Inner MCC, fold 0 | 832 fits, at least 3.5 h | DEP-4; screening release |
 | P | Does any representation or fusion variant deserve a place in the matrix? | A0 to A6 | R1, R2a, R2b, R3a, R4a + R4b | Reference (no lock exists yet) | 3 datasets, seeds 42 to 44, 5 inner folds, epoch rule, training rows only | None | Paired inner MCC against A0 | 315 fits, about 4 to 7 h | Met: variant code and tests (R-227), contract and release (R-228), transfer (R-229). Running since 2026-11-17 |
-| E3 | Local: how does the best CapsProm compare with the published CNNProm? (primary) | G3 lock against local G1 | R1 | Reference as trial 0 | Protocol v6 common factors | G3 frozen space, K = 50 per dataset | MCC, paired by seed, per cluster | G3: about 13.5 h for the 13 datasets; about 120 h more for the 23 iPro-MP datasets at the same K (M-11). G1: 6 fits per dataset, architecture, and seed | E2; DEP-1; search runner; G1 execution contracts; DEP-6 for test |
+| E3 | Local: how does the best CapsProm compare with the published CNNProm? (primary) | G3 lock against local G1 | R1 | Reference as trial 0 | Protocol v6 common factors | G3 frozen space, K = 50 per dataset | MCC, paired by seed, per cluster | G3: about 13.5 h for the 13 datasets and about 120 h for the 23 iPro-MP datasets at the same K, plus about 31 h of screening v2 (M-11, R-232). G1: 6 fits per dataset, architecture, and seed | E2; DEP-1; search runner; G1 execution contracts; DEP-6 for test |
 | E4 | Do capsules add anything beyond their stem? (secondary) | G3 lock against G2a | R1 | G3 lock | As E3, plus stem and parameter count | None | MCC | As the G3 final fits: 60 fits per dataset | E3 locks; D3 (M-7) |
 | E5 | What does the search buy over the reference, and what does CapsProm gain over the floor? (secondary and descriptive) | G3 lock against the reference; G3 lock against the best G0 member | R1; R4 | Reference | As E3 | None beyond E1, E3 | MCC | Reference final fits: 60 fits per dataset | E1, E3; M-12 for the reference arm |
-| E6 | Does data from other organisms help beyond the target's own data? (primary for G3 against G1 in the transfer setting; descriptive for transfer against local) | Transfer G3 against transfer G1; each against its local form | R1 | Local lock per target | Pool(C), E(C), fine-tuning on `orig-common-v1`, final-fit A | None | MCC, paired by seed, per cluster | Up to 30 pretrainings per seed and group on pools of about 250,000 rows, plus fine-tuning; the largest item of the campaign, not yet estimated | DEP-2, DEP-3; E3 locks; R-163 points 2b and 3 (M-8) |
+| E6 | Does data from other organisms help beyond the target's own data? (primary for G3 against G1 in the transfer setting; descriptive for transfer against local) | Transfer G3 against transfer G1; each against its local form | R1 | Local lock per target | Pool(C), E(C), fine-tuning on `orig-common-v1`, final-fit A | None | MCC, paired by seed, per cluster | Up to 30 pretrainings per seed and group, one fit each on pools of about 200,000 rows with ceiling 20: roughly 600 fits and of the order of 100 to 220 h, plus fine-tuning at the local cost; the largest item of the campaign | DEP-2, DEP-3 (delivered); E3 locks; M-8 (decided, R-232); a successor of exclusion contract v3 or a release that records `epoch_and_final_fit_rule_decided` |
 | E7 | Does one model generalize to an unseen cluster? (secondary) | Pretrained G3 and G1, zero-shot | R1 | Local lock per target | `recon` test, shared positives; `orig` test as sensitivity | None | MCC with AUROC beside it | Inference only | E6 |
 | E8 | Is routing by agreement doing work? | Dynamic against uniform at the lock; routing iterations and gradient mode read from the trial ledger | R1 | G3 lock | Everything but routing | None | MCC | 60 fits per dataset; ledger part free | E3 locks |
 | E9 | Does a learned or physicochemical token representation change performance? | A1, A2, A3 (and R3c if promoted) against the lock | R2a, R2b, R3a | G3 lock | Trunk and training settings of the lock | None (ablation at the lock) | MCC | 60 fits per dataset and arm | P outcome; E3 locks; M-4 |
@@ -627,15 +646,16 @@ the reference configuration and training rows, so it depends on none of E0 to E2
 
 1. E0 decision, E1 contract and run, and the G1 local execution contracts. None of them
    waits for the search.
-2. E2: materialization, screening, the analysis by axis, and the owner approval of the
-   frozen space.
+2. E2: materialization, screening v1 (13 datasets) and screening v2 (23 iPro-MP
+   datasets, M-11), the analysis by axis over all 36, and the owner approval of the frozen
+   space. Screening v2 needs DEP-1 or an equivalent materialization of the 23 datasets.
 3. Done for pilot P: variant code with shape, gradient, and resume tests (R-227). Next:
    the pilot outcome under its promotion rule.
 4. The G3 contract and search runner, then E3 searches, locks, and final fits.
 5. E4, E5, E8, and the promoted arms of E9 and E10, all after the locks and before any
    test gate opens for them.
-6. E6 and E7: DEP-2 and DEP-3 are delivered; they wait for M-8 (R-163 points 2b and 3)
-   and the E3 locks.
+6. E6 and E7: DEP-2 and DEP-3 are delivered and M-8 is decided (R-232); they wait for
+   the E3 locks and the pretraining contract.
 7. Test evaluation of the predeclared contrasts, then E11 and E12.
 8. E13 and E14 as later stages.
 
@@ -719,10 +739,10 @@ these or needs a design that does not exist.
 | M-5 | Auxiliary output heads | None |
 | M-6 | G0 grid | The grid of Part 3, features fixed |
 | M-7 | G2a matching (D3 of the selection protocol) | Decide before any G3 test result; the anchor is the local lock (R-180) |
-| M-8 | R-163 points 2b and 3 | Pretraining epoch budget; fine-tuning layers, learning rate, epochs |
+| M-8 | R-163 points 2b and 3 | **Decided (R-232):** pretraining on pool folds 1 to 4 with best-MCC checkpoint on fold 0, no refit, ceiling 20, patience 5; fine-tuning of every layer at the lock's learning rate under rule A on D. The zero-shot C sensitivity lapses |
 | M-9 | Between-studies scenario | Inference only, descriptive (E12) |
 | M-10 | Variant implementation | **Decided (R-226), implemented (R-227):** a separately named model per variant in `capsprom_variants.py`; `CapsProm` and its contracts unchanged |
-| M-11 | G3 search scope under protocol v6 | Whether all 36 datasets get a K = 50 study (about 133 h before pruning, if time scales with training rows), and whether the screening on 13 datasets fixes the space for the 23 iPro-MP datasets |
+| M-11 | G3 search scope under protocol v6 | **Decided (R-232):** all 36 datasets get a K = 50 study (about 133 h before pruning); before the space is frozen, a screening v2 runs the same 64 configurations on fold 0 of the 23 iPro-MP datasets (about 31 h), and rule A of M-17 reads all 36 |
 | M-12 | Reference-configuration arm in the campaign | Keep it as a descriptive arm (E5), since the earlier v4 campaign used other partitions |
 | M-13 | 251-nt CapsProm reference | A new versioned model contract when the eukaryotic builds exist |
 | M-14 | SparseCapsProm and A-CapsProm | A spec each before any code |
@@ -759,7 +779,7 @@ its own versioned change.
 
 R-205 records this draft and the M-17 decision; R-207 records M-18, M-19, and M-19a;
 R-226 to R-229 record M-4, M-10, M-15, and pilot P; R-230 records the state update of
-2026-11-17. Later decisions on the remaining M items each get their own entry.
+2026-11-17; R-232 records M-8 and M-11. Later decisions on the remaining M items each get their own entry.
 
 ## What this document does not authorize
 

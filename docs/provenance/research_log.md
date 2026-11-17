@@ -5881,3 +5881,51 @@ positives come from the reference, negatives from 1990s GenBank clones.
     is marked approved and running, with the order deviation of R-226.
 - **Not changed.** No decision, contract, config, gate, state, dataset, partition, or label.
   Pilot P has no result yet.
+
+## R-232 · 2026-11-17 · Decisions M-8 and M-11: transfer training rules and the G3 search scope
+
+- **Decision (project owner, 2026-11-17, menu of `specs/modeling_methodology.md`).** Each
+  choice was the recommended option. All were made before any pilot P result, screening
+  score, search, pretraining, or test result; no model output informed them.
+- **M-8a, pretraining epoch selection (R-163 point 2b).** One fit per pretraining: train on
+  folds 1 to 4 of pool(C) (folds of R-214) and keep the best fold-0 MCC checkpoint, with the
+  runner's tie rule (validation loss, then earlier epoch). No refit.
+  - *Why.* Rule A on the pool would take about 3,600 fits (about 1,300 h on one RTX 3060)
+    against about 600; a fold-0 validation of about 40,000 records estimates the epoch well.
+  - *Declared deviation.* Pretraining differs from rule A, which stays for the local and
+    fine-tuned models (R-189).
+  - *Consequence.* The zero-shot form of sensitivity C (R-189) lapses, because each seed has
+    one pretrained checkpoint. C stays for the local and fine-tuned models.
+  - *Not taken.* Rule A on the pool (cost); a fixed epoch count (no evidence for the count,
+    and CapsProm and CNNProm converge at different rates, F-149, F-150).
+- **M-8b, pretraining budget.** Ceiling 20 epochs, patience 5. A pool epoch has about 3,000
+  updates at batch 64; CapsProm reached 90% of its best fold MCC in about 460 updates
+  (F-150). Ceiling contact is recorded only, as in R-098. *Not taken:* 50 and 15 as in the
+  local setting (2 to 3 times the cost); a budget in updates (a new runner rule for little
+  gain, since pool sizes differ by at most 0.23%).
+- **M-8c, fine-tuning (R-163 point 3).** Every layer is trained with the learning rate, batch
+  size, and optimizer of the target's lock, and a fresh optimizer state; only the
+  initialization differs from the local setting. Epochs follow rule A on D's inner folds
+  (ceiling 50, patience 15, lower-median epoch); each inner fold and the refit start from the
+  same pretrained weights of that seed. *Not taken:* learning rate divided by 10 (confounds
+  initialization with the rate; CapsProm would train at 1e-5); a frozen stem (not equivalent
+  between CapsProm and the layered CNNProm).
+- **M-11, G3 search scope.** All 36 datasets get a local study with K = 50 (about 133 h
+  before pruning). Before the space is frozen, a screening v2 runs the 64 configurations of
+  screening v1 on fold 0 of the 23 iPro-MP datasets (about 31 h), and rule A of M-17 reads
+  the scores of all 36. *Why:* the transfer setting needs a local lock per target (R-186),
+  and a space read from datasets 4 to 50 times smaller could make the parsimony rule
+  choose models too small for iPro-MP. *Not taken:* screening on the 13 only; K = 25 on
+  iPro-MP (unequal budgets); search on the 13 only (no lock for 23 targets).
+- **Effect on R-163.** Points 2b and 3 are decided, so R-163 is complete. The documents it
+  names (selection protocol, CNNProm baseline spec, training-contract successor) can now get
+  their versioned updates, each under its own entry.
+- **Next, each authorized separately.**
+  - The exclusion contract v3 gate `epoch_and_final_fit_rule_decided` needs a successor or a
+    release that records this entry; the contract has state, so it is not edited.
+  - A screening v2 config for the 23 iPro-MP datasets, pinned to their materialized
+    training folds (DEP-1 or an equivalent materialization).
+  - The pretraining and fine-tuning contract, after the E3 locks.
+- **Changes.** `specs/modeling_methodology.md` (Transfer setting, E2, E3, E6, order of
+  execution, open decisions). No config, contract, gate, state, dataset, partition, or
+  label changed.
