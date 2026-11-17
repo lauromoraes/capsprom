@@ -6038,3 +6038,26 @@ positives come from the reference, negatives from 1990s GenBank clones.
   current contract hash, that `check_materialization_release` refuses the draft, and that the
   same release with only the materialization gate open passes.
 - **State.** Nothing materialized. No contract, config, gate, dataset, or partition changed.
+
+## R-237 · 2026-11-17 · Training contract v2 materialized (36 datasets, local)
+
+- **Decision (project owner, 2026-11-17, "Autorizar e rodar").** The materialization release of
+  R-236 is authorized: status `authorized`, `materialization_enabled` true, SHA-256 `01d01b9f…`
+  (commit `925e8c1`). It opens only that gate of contract v2 (`a40f7634…`).
+- **Run.** This workstation (WSL), commit `925e8c1`, 18:00:09 to 18:00:43 UTC, through
+  `scripts/run_g3_screening.py materialize --contract configs/prokaryotic_orig_common_training_v2.yaml
+  --release <release>`. Every `records.csv` passed its contract hash before any write. Nothing
+  was sent to a host.
+- **Result.** 36 folders under `data/interim/prokaryotic_orig_common_training_v2` (ignored by git),
+  each with a training file, a test file, and a fold manifest.
+  - **Counts.** Every training file and fold manifest has the rows of `train:0` to `train:4` of its
+    records, and every test file the rows of `test`: 285,540 training and 71,705 test rows in
+    total, with zero mismatches.
+  - **Hashes.** The three file hashes and row counts per dataset are in
+    `manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json`
+    (`40fc34b8…`).
+- **Boundaries.** Test rows were written to their own files and read only to count lines; no label
+  or partition changed.
+- **Next, authorized separately.** A screening v2 release for bioserver03 with train-only copies of
+  the 23 iPro-MP training files, scheduled after pilot P and the R-231 sweep if they share the GPU.
+- **State.** Training, final fits, and test evaluation stay closed. No other contract or gate changed.
