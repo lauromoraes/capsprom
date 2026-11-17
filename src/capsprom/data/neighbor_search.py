@@ -366,7 +366,7 @@ def read_pools(ledger_dir: Path, ledger_state: dict) -> dict[str, list[str]]:
 
     pools = {}
     for cluster, info in ledger_state["clusters"].items():
-        pool = (Path(ledger_dir) / "pools" / f"{cluster}.txt").read_text(encoding="ascii").split()
+        pool = (Path(ledger_dir) / "pools" / f"{cluster}.txt").read_text(encoding="ascii").splitlines()  # record ids may hold spaces
         if pool_sha256(pool) != info["pool"]["sha256"]:
             raise SystemExit(f"pool of {cluster} differs from the ledger state")
         pools[cluster] = pool

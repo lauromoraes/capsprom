@@ -98,3 +98,11 @@ def test_script_refuses_a_closed_gate(tmp_path):
     result = subprocess.run([sys.executable, str(ROOT / "scripts/run_cross_dataset_residual_audit.py"),
                              "--release", str(path)], cwd=ROOT, env=env, capture_output=True, text=True)
     assert result.returncode != 0 and "residual_audit_enabled" in result.stderr
+
+
+def test_pools_round_trip_record_ids_with_spaces(tmp_path):
+    records = [r if r.record_id != "B2" else ClusterRecord("B", "recon", "B 2 x", r.sequence, r.label, r.partition, "K2")
+               for r in _records()]
+    ledger = build_cluster_ledger(records, {}, ["K1"], ["A", "B", "C"], tmp_path, {})
+    pools = read_pools(tmp_path, ledger)
+    assert "B.recon:B 2 x" in pools["K1"] and len(pools["K1"]) == ledger["clusters"]["K1"]["pool"]["records"]
