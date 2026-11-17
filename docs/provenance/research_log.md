@@ -5515,3 +5515,35 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The residual test-dependence audit.
   - Pretraining, which also waits on R-163 point 2b.
   - Test evaluation.
+
+## R-220 · 2026-11-16 · Residual test-dependence audit added and authorized (exclusion contract v3)
+
+- **Decision (project owner, 2026-11-16).** The residual audit of spec section 6 runs, with
+  decision rule (ii) as fixed in R-182, before any test result exists. Pretraining and test
+  evaluation stay closed.
+- **Release.** `configs/cross_dataset_neighbor_exclusion_v3_residual_audit_release_v1.yaml`
+  opens the single gate `residual_audit_enabled`. It pins the contract, the search state,
+  the edge table, the records digest, and the ledger state (`79764d3c…`, R-219). It adds no
+  rule.
+- **Code.** `capsprom.data.neighbor_search.residual_dependence_audit` and `read_pools`, and
+  `scripts/run_cross_dataset_residual_audit.py`. Every pool file is checked against its hash
+  in the ledger state.
+- **Reports.**
+  - `test_pairs.csv`: cross-cluster test-to-test neighbour pairs by dataset pair, identity,
+    edge types, and the two labels.
+  - `test_removal.csv`: test records, and those that rule (ii) drops, by dataset, identity,
+    and label.
+  - `pool_overlap.csv`: pool overlap for the 276 pairs of the 24 clusters.
+- **Identities.** `orig-common-v1` (the main test) and `recon` (zero-shot).
+- **What it reads.** Identifiers, partitions, labels, and edges. No prediction or test metric
+  exists, and nothing is used for selection.
+- **Outputs.**
+  - The removal lists hold record ids and stay on the host.
+  - The count tables and the state are committed as copies.
+- **Reading fixed before the run.**
+  - **Pool overlap.** It is expected to be high by construction, since every pool takes all
+    donors outside its cluster. It reports dependence between the cluster estimates on the
+    pretraining side, which the cluster bootstrap accounts for. It does not show a fault of
+    the exclusion.
+  - **Removal by label.** It is reported because a label-skewed removal changes the test
+    class balance, which affects AP more than AUROC.

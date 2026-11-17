@@ -39,6 +39,7 @@ from .cross_dataset_exclusion import (
     cross_dataset_edges,
     pool_sha256,
     pretraining_pool,
+    residual_test_neighbours,
     write_cluster_ledger,
 )
 from .homology_grouping import GroupingRecord, SearchSettings
@@ -353,3 +354,109 @@ def _pool_summary(records: Sequence[ClusterRecord], pool: Sequence[str], rows: S
             "ipro_mp_share": round(ipro / len(pool), 6) if pool else None,
             "eligible_before_exclusion": eligible, "removed_by_exclusion": eligible - len(pool),
             "orig_positive_excluded_recon_twin_pooled": twins}
+
+
+# --- Residual test-dependence audit (spec section 6, R-182 rule ii) ---
+
+AUDIT_IDENTITIES = ("orig-common-v1", RECON_IDENTITY)  # main test, and zero-shot
+
+
+def read_pools(ledger_dir: Path, ledger_state: dict) -> dict[str, list[str]]:
+    """pool(C) of every cluster of the ledger state, each checked against its recorded hash."""
+
+    pools = {}
+    for cluster, info in ledger_state["clusters"].items():
+        pool = (Path(ledger_dir) / "pools" / f"{cluster}.txt").read_text(encoding="ascii").split()
+        if pool_sha256(pool) != info["pool"]["sha256"]:
+            raise SystemExit(f"pool of {cluster} differs from the ledger state")
+        pools[cluster] = pool
+    return pools
+
+
+def residual_dependence_audit(
+    records: Sequence[ClusterRecord],
+    edges: dict[tuple[str, str], CrossDatasetEdge],
+    pools: dict[str, list[str]],
+    out_dir: Path,
+    provenance: dict,
+) -> dict:
+    """Write the two audit reports, the rule (ii) removal lists, and ``audit_state.json``.
+
+    Reports with counts only: ``test_pairs.csv`` (cross-cluster test-to-test neighbour pairs by
+    dataset pair, identity, edge types and the two labels), ``test_removal.csv`` (per dataset and
+    identity, test records and those rule (ii) drops, by label) and ``pool_overlap.csv``. The
+    removal lists ``removed/<identity>.txt`` hold record ids and stay with the outputs. Labels and
+    partitions are read; no prediction or test metric exists at this step.
+    """
+
+    out_dir = Path(out_dir)
+    (out_dir / "removed").mkdir(parents=True, exist_ok=True)
+    by_id = {record.global_id: record for record in records}
+    missing = {i for pair in edges for i in pair} - by_id.keys()
+    if missing:
+        raise SystemExit(f"{len(missing)} edge endpoints are not among the records")
+
+    pairs: Counter = Counter()
+    for edge in edges.values():
+        left, right = by_id[edge.left], by_id[edge.right]
+        if left.cluster_id == right.cluster_id or left.identity_name != right.identity_name:
+            continue
+        if left.partition != "test" or right.partition != "test":
+            continue
+        a, b = sorted((left, right), key=lambda r: (r.dataset_id, r.global_id))
+        pairs[(a.dataset_id, b.dataset_id, a.identity_name, "|".join(sorted(edge.edge_types)), a.label, b.label)] += 1
+    state = {**provenance, "records_sha256": records_digest(records), "reports": {}, "removed": {}}
+    state["reports"]["test_pairs.csv"] = _write_table(
+        out_dir / "test_pairs.csv",
+        ("dataset", "other_dataset", "identity", "edge_types", "label", "other_label", "pairs"),
+        [(*key, n) for key, n in sorted(pairs.items())])
+
+    tests: Counter = Counter()
+    for record in records:
+        if record.partition == "test":
+            tests[(record.dataset_id, record.identity_name, record.label)] += 1
+    removal_rows = []
+    for identity in AUDIT_IDENTITIES:
+        removed = residual_test_neighbours(records, edges, identity)
+        ids = sorted(i for dataset_ids in removed.values() for i in dataset_ids)
+        path = out_dir / "removed" / f"{identity}.txt"
+        data = "".join(f"{i}\n" for i in ids).encode("ascii")
+        path.write_bytes(data)
+        state["removed"][identity] = {"records": len(ids), "sha256": hashlib.sha256(data).hexdigest()}
+        dropped = Counter((by_id[i].dataset_id, by_id[i].label) for i in ids)
+        for dataset in dict.fromkeys(r.dataset_id for r in records):
+            row = [dataset, identity]
+            for label in (1, 0):
+                row += [tests[(dataset, identity, label)], dropped[(dataset, label)]]
+            removal_rows.append(row)
+    state["reports"]["test_removal.csv"] = _write_table(
+        out_dir / "test_removal.csv",
+        ("dataset", "identity", "test_positives", "removed_positives", "test_negatives", "removed_negatives"),
+        removal_rows)
+
+    sets = {cluster: set(pool) for cluster, pool in pools.items()}
+    overlap_rows = []
+    clusters = sorted(sets)
+    for i, a in enumerate(clusters):
+        for b in clusters[i + 1:]:
+            shared = len(sets[a] & sets[b])
+            union = len(sets[a] | sets[b])
+            overlap_rows.append((a, b, len(sets[a]), len(sets[b]), shared, round(shared / union, 6) if union else ""))
+    state["reports"]["pool_overlap.csv"] = _write_table(
+        out_dir / "pool_overlap.csv", ("cluster", "other_cluster", "pool", "other_pool", "shared", "jaccard"),
+        overlap_rows)
+    write_json_atomic(out_dir / "audit_state.json", state)
+    return state
+
+
+def _write_table(path: Path, header: Sequence[str], rows: Iterable[Sequence[object]]) -> dict:
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(header)
+    count = 0
+    for row in rows:
+        writer.writerow(row)
+        count += 1
+    data = buffer.getvalue().encode("utf-8")
+    Path(path).write_bytes(data)
+    return {"rows": count, "sha256": hashlib.sha256(data).hexdigest()}
