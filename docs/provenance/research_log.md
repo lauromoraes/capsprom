@@ -5702,3 +5702,108 @@ positives come from the reference, negatives from 1990s GenBank clones.
   the future protocol and its contracts carry it. Prokaryotic windows stay under
   `specs/negative_control_protocol_v2.md` §6.
 - **State.** No contract, config, gate, state, dataset, or label changed.
+
+## R-226 · 2026-11-17 · Modeling pilot P approved with its implementation details
+
+- **Decision (project owner, 2026-11-17, "Aprovar todas").** These were approved before any
+  pilot P fit exists:
+  - **M-15.** Pilot P runs as written in `specs/modeling_methodology.md`:
+    - arms A0 to A6 on the CapsProm reference configuration;
+    - the three datasets of the final-fit pilot (R-176);
+    - seeds 42 to 44 and the five inherited inner folds, 315 fits on training rows only;
+    - the promotion rule as written (paired median difference against A0 of at least
+      +0.01 MCC in two datasets and not below −0.01 in the third; A1 only as a control
+      of A2; A4 also against A6);
+    - host bioserver03, as in R-175.
+  - **M-10.** Each variant is a separately named model in a new module. The `CapsProm` class
+    and its contracts stay unchanged.
+  - **M-4.** The rank of the 16 × 38 dinucleotide table is computed and recorded before A3
+    is frozen, with all 38 properties.
+- **Details the spec left open, fixed now.**
+  1. **Embeddings.** A1 has `d = 4` and A2 has `d = 16`. Both are bias-free tables with the
+     PyTorch default initialization.
+  2. **Vector branch of A4 to A6.**
+     - Input: 3-mer frequencies (64 values) plus GC and skew, from the G0 feature builder
+       blocks `kmer_frequency_3` and `gc_content_skew`.
+     - Standardization: mean and SD fitted on the training rows of each fold.
+     - Layers: dense 64 with ReLU, then dense to 8 capsules of dimension 8, squashed.
+  3. **A5.** The 32 class-capsule values are concatenated with the 64 hidden vector
+     units, then pass through a linear layer to 2 outputs, with softmax and cross-entropy.
+     The score is the softmax positive probability and the prediction is the argmax.
+  4. **A6.** Each fold job gets one fixed permutation of the vector rows, seeded by seed
+     and fold. Training and validation rows are permuted separately, and the permutation
+     is the same in every epoch.
+  5. **Pilot score.**
+     - Each fold uses its validation MCC at its best epoch, under the reference epoch
+       rule (ceiling 50, patience 15).
+     - The fold values are averaged over the 5 folds.
+     - The pilot takes the median over seeds of the paired difference against A0. A4 is
+       also compared with A6, and A5 with A4.
+  6. **Order.** P runs before E0 to E2. This is a declared deviation from the proposed
+     order of execution: P needs only the reference configuration and training rows, so
+     it depends on none of them.
+- **Next.** The variant code with shape, gradient, and resume tests; the M-4 rank; then the
+  pilot contract and a release with its training gate closed until the owner authorizes
+  it.
+- **State.** No contract, config, gate, state, dataset, or label changed. The modeling spec
+  is not edited here, because it carries uncommitted work of another stream (R-207).
+
+## R-227 · 2026-11-17 · Modeling pilot P implemented; contract and release drafted
+
+- **Code (M-10).**
+  - **Variants.** `src/capsprom/models/capsprom_variants.py` adds six separately named
+    models:
+    - `capsprom_embed_k1` (A1), `capsprom_embed_k2` (A2), and `capsprom_physchem_dinuc`
+      (A3), which use tokens;
+    - `capsprom_branch_capsule` (A4), `capsprom_branch_decision` (A5), and
+      `capsprom_branch_capsule_permuted` (A6), which add the vector branch.
+
+    `CapsProm` is unchanged.
+  - **Engine.** `neural_training.py` gains three things:
+    - an optional `capsprom_variant` block, dropped from the contract when absent, so
+      earlier state hashes stay valid;
+    - an optional per-fold `encode` hook on `ModelAdapter`, used only by
+      `run_training_with_validation`; the other entry points refuse models that use it;
+    - the six registrations.
+  - **Runner.** `src/capsprom/modeling_pilot.py` and `scripts/run_modeling_pilot.py`, with
+    the promotion rule of R-226. A difference that equals δ within 1e-12 counts as reaching
+    it.
+- **Tests.** Forward shapes, gradients, and parameter counts:
+  - A1 has 16 parameters more than A0;
+  - A6 has as many parameters as A4.
+
+  Also tested:
+  - the frozen A3 table;
+  - vector standardization on training rows only;
+  - the A6 permutation;
+  - training through the engine for every arm, and exact resume after an interruption;
+  - the promotion rule.
+
+  `make check` passes.
+- **M-4 (F-212).** The 16 × 38 dinucleotide table, `normalized-dinuc.tsv` (`6aa11cc3…`), has
+  rank 12, so A3 is a real constraint and not a reparameterization of A2. The 12th singular
+  value is small (0.027). The table has 14 distinct rows; AC and GT, and GA and TC, are
+  reverse-complement pairs with equal properties.
+- **Contract and release.**
+  - `configs/modeling_pilot_p_v1.yaml` (`8baf02fc…`) is approved in design and has its
+    training gate closed.
+  - `configs/modeling_pilot_p_release_v1.yaml` is drafted with its training gate closed.
+    It covers 63 units and 315 fits on bioserver03, with train-only copies as in R-178.
+- **State.** No gate opened and no fit run.
+
+## R-228 · 2026-11-17 · Modeling pilot P authorized
+
+- **Decision (project owner, 2026-11-17, "Commitar e autorizar").** The pilot P release
+  `configs/modeling_pilot_p_release_v1.yaml` is authorized. It opens only the training
+  gate of `configs/modeling_pilot_p_v1.yaml` (`8baf02fc…`). The pilot config keeps
+  `training_enabled: false`.
+- **Execution.** The run uses bioserver03 with CUDA.
+  - Train-only copies of the three records files are made as in R-178. The CNNProm
+    *E. coli* copy holds training-partition rows only, and no acquired RegulonDB file is
+    sent.
+  - The dinucleotide property table is sent with its hash.
+  - The code is the commit that adds this entry, sent as an LF git archive and verified
+    file by file.
+  - Transfer hashes, the start, and the outcome are logged in the next entries.
+- **Unchanged.** The pilot scores are exploratory and never reported as performance. No
+  test row is read.

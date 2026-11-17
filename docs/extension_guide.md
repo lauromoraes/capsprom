@@ -88,11 +88,12 @@ Neural inputs: the engine builds one tensor, the one-hot encoding
 tensor inside `forward` (a trainable k-mer embedding indexed from it, a
 reverse-complement branch) needs no engine change. An input that cannot be derived
 from it (precomputed DNA-BERT embeddings, physicochemical tracks) needs an input hook
-on the adapter. That hook is not built: no approved model uses it, and
-`docs/roadmap.md` records embedding and multi-head variants as separate future models.
-When the first such model is approved, add an optional `encode` field to
-`ModelAdapter` that defaults to `encode_one_hot`, and cache fixed encodings by dataset
-SHA-256 and encoder config hash.
+on the adapter. `ModelAdapter.encode` (R-227) is that hook: it maps the training and
+validation one-hot tensors of one fold to the tensors the model reads, so a fitted step
+(the vector standardization of the pilot P branch models) sees training rows only. Only
+`run_training_with_validation` supports it; `run_training_only` and
+`run_fixed_epoch_training` refuse such models until a runner needs them. Fixed encodings
+are not cached yet.
 
 ## Multi-branch architectures
 

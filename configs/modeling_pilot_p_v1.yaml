@@ -1,0 +1,82 @@
+contract:
+  name: modeling-pilot-p-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-11-17'
+  approved_by: project_owner
+  approval_log: R-226
+  specification: specs/modeling_methodology.md (Part 2, Part 4 "Modeling pilot P"; decisions M-4, M-10, M-15)
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: exploratory screen of representation and fusion variants before the matrix grows; selects nothing for the primary contrasts
+  order_deviation: runs before E0 to E2, which it does not depend on (R-226, point 6)
+
+inputs:
+  training_contract: configs/prokaryotic_orig_common_training_v1.yaml
+  partitions: existing inner folds of train(D) in the grouped builds; test partitions never read
+  property_table: data/raw/references/normalized-dinuc.tsv
+  property_table_sha256: 6aa11cc3f01b8487410752d02435745ad39fe47561d26d74b9f4faff33b7a5fa
+  property_table_rank: 12 of 16 rows, all 38 properties (M-4, F-212)
+
+design:
+  runner: capsprom.modeling_pilot
+  job: train on four inner folds, select the epoch on the fifth (validation MCC, reference epoch rule)
+  training_rules: inherited from training_contract.training.established (MCC, patience 15, maximum 50 epochs)
+  datasets:
+    - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae, size_class: small, build: configs/grouped_domain_window_build_v3.yaml}
+    - {dataset_id: cnnprom-prokaryotic-Ecoli, size_class: medium, build: configs/grouped_domain_window_build_v3.yaml}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440, size_class: large, build: configs/grouped_domain_window_build_v6.yaml}
+  datasets_log: R-176
+  models:
+    capsprom: {configuration: configs/capsprom_basic_canonical_gpu_execution_v4.yaml, sha256: e2c244d8b1d2559e11c35f4eb01778439fbdb54630af912f99c3ba4b87a8cdc2}
+  arms: [A0, A1, A2, A3, A4, A5, A6]
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  fits: 315
+  host:
+    all_datasets: bioserver03
+    device: cuda
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
+
+arms:
+  A0: {model_name: capsprom_basic, role: reference}
+  A1: {model_name: capsprom_embed_k1, embedding_dim: 4, role: parameterization control}
+  A2: {model_name: capsprom_embed_k2, embedding_dim: 16}
+  A3: {model_name: capsprom_physchem_dinuc, table: property_table, frozen: true}
+  A4: {model_name: capsprom_branch_capsule, fusion: capsule_set}
+  A5: {model_name: capsprom_branch_decision, fusion: decision_level, loss: cross_entropy, score: softmax_positive}
+  A6: {model_name: capsprom_branch_capsule_permuted, fusion: capsule_set, permutation: one per fold job, seed 1000 * seed + fold, train and validation separately}
+
+branch:
+  vector: G0 blocks kmer_frequency_3 (normalized, 64) and gc_content_skew (GC fraction and skew), 66 values
+  standardization: mean and SD of the training rows of each fold; zero SD becomes 1
+  hidden: 64
+  capsules: 8
+  capsule_dim: 8
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  reported: [parameter_count, token_count, best_epoch, epochs_completed, training_time]
+  pairing: (dataset, seed)
+
+promotion:
+  delta_mcc: 0.01
+  datasets_at_or_above_delta: 2
+  rule: median over seeds of the paired difference at least +delta in two datasets and not below -delta in the third
+  comparisons:
+    A1: [A0]
+    A2: [A0]
+    A3: [A0]
+    A4: [A0, A6]
+    A5: [A4]
+  A1_condition: promoted only as a control beside a promoted A2
+  readings_only:
+    - [A6, A0]
+    - [A3, A2]
+  failed_arms: reported as exploratory nulls and not expanded
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false

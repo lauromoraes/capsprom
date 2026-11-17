@@ -37,6 +37,16 @@ from .models.cnnprom import (
     cnnprom_log_probabilities,
     cnnprom_loss,
 )
+from .models.capsprom_variants import (
+    BRANCH_MODELS,
+    TOKEN_MODELS,
+    VARIANT_MODELS,
+    CapsPromVariantConfig,
+    build_variant,
+    check_variant,
+    decision_loss,
+    pack_branch_inputs,
+)
 from .models.sequence_cnn import SequenceCnnControl
 from .state import write_json_atomic
 
@@ -61,6 +71,9 @@ class ModelAdapter:
     loss: Callable[[nn.Module, Tensor, Tensor, "NeuralTrainingConfig"], tuple[Tensor, Any]]
     decide: Callable[[Any], Tensor]
     validation_extras: Callable[[Any, Tensor, Tensor], dict[str, float]] | None = None
+    # Optional per-fold input builder: (train one-hot, validation one-hot, config) to the
+    # tensors the model reads. Only `run_training_with_validation` supports it.
+    encode: Callable[[Tensor, Tensor, "NeuralTrainingConfig"], tuple[Tensor, Tensor]] | None = None
 
 
 MODEL_ADAPTERS: dict[str, ModelAdapter] = {}
@@ -98,10 +111,12 @@ class NeuralTrainingConfig:
     device: str = "cpu"
     cnnprom: CnnPromConfig | None = None
     cnnprom_layered: CnnPromLayeredConfig | None = None
+    capsprom_variant: CapsPromVariantConfig | None = None
 
     def __post_init__(self) -> None:
         if self.model_name not in MODEL_ADAPTERS:
             raise ValueError(f"model_name must be one of {sorted(MODEL_ADAPTERS)}")
+        check_variant(self.model_name, self.capsprom_variant, self.capsule)
         if (self.model_name == "cnnprom_ecoli") != (self.cnnprom is not None):
             raise ValueError("the cnnprom architecture belongs to model_name='cnnprom_ecoli' only")
         if (self.model_name == "cnnprom_layered") != (self.cnnprom_layered is not None):
@@ -218,6 +233,7 @@ def run_training_only(
             raise ValueError(
                 "neural training contract changed after state creation; use new state and checkpoint paths"
             )
+    _require_one_hot_input(config)
     _seed_everything(config.random_seed)
     features = encode_one_hot(sequences, config.capsule.sequence_length)
     targets = torch.as_tensor(labels, dtype=torch.long)
@@ -259,10 +275,15 @@ def run_training_with_validation(
     contract["selection_manifest_sha256"] = selection_manifest_sha256
     contract["validation_fold"] = validation_fold
     _seed_everything(config.random_seed)
+    train_features = encode_one_hot(train_sequences, config.capsule.sequence_length)
+    validation_features = encode_one_hot(validation_sequences, config.capsule.sequence_length)
+    encode = MODEL_ADAPTERS[config.model_name].encode
+    if encode is not None:
+        train_features, validation_features = encode(train_features, validation_features, config)
     return _run_training_tensors(
-        encode_one_hot(train_sequences, config.capsule.sequence_length),
+        train_features,
         torch.as_tensor(train_labels, dtype=torch.long),
-        encode_one_hot(validation_sequences, config.capsule.sequence_length),
+        validation_features,
         torch.as_tensor(validation_labels, dtype=torch.long),
         config,
         contract,
@@ -310,6 +331,7 @@ def run_fixed_epoch_training(
                 raise ValueError("completed final-fit state has no checkpoint")
             return config.checkpoint_path
 
+    _require_one_hot_input(config)
     _seed_everything(config.random_seed)
     device = _resolve_device(config.device)
     features = encode_one_hot(sequences, config.capsule.sequence_length)
@@ -661,6 +683,51 @@ register_model(
 )
 
 
+def _variant_build(config: NeuralTrainingConfig) -> nn.Module:
+    assert config.capsprom_variant is not None
+    return build_variant(config.model_name, config.capsule, config.capsprom_variant)
+
+
+def _decision_loss(
+    model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrainingConfig
+) -> tuple[Tensor, Any]:
+    output = model(features)
+    return decision_loss(output, labels), output
+
+
+def _branch_encode(
+    train: Tensor, validation: Tensor, config: NeuralTrainingConfig
+) -> tuple[Tensor, Tensor]:
+    assert config.capsprom_variant is not None
+    return pack_branch_inputs(train, validation, permutation_seed=config.capsprom_variant.permutation_seed)
+
+
+def _require_one_hot_input(config: NeuralTrainingConfig) -> None:
+    if MODEL_ADAPTERS[config.model_name].encode is not None:
+        raise ValueError(f"{config.model_name} trains only through run_training_with_validation")
+
+
+for _name in TOKEN_MODELS:
+    register_model(
+        _name,
+        ModelAdapter(build=_variant_build, loss=_capsule_loss, decide=_capsule_decide,
+                     validation_extras=_capsule_extras),
+    )
+for _name in BRANCH_MODELS:
+    _decision = _name == "capsprom_branch_decision"
+    register_model(
+        _name,
+        ModelAdapter(
+            build=_variant_build,
+            loss=_decision_loss if _decision else _capsule_loss,
+            decide=(lambda output: output.logits.argmax(1)) if _decision else _capsule_decide,
+            validation_extras=None if _decision else _capsule_extras,
+            encode=_branch_encode,
+        ),
+    )
+assert set(VARIANT_MODELS) <= set(MODEL_ADAPTERS)
+
+
 def _validate(
     model: nn.Module, validation: tuple[Tensor, Tensor], config: NeuralTrainingConfig
 ) -> dict[str, float | int]:
@@ -768,6 +835,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
         payload.pop("cnnprom")
     if config.cnnprom_layered is None:
         payload.pop("cnnprom_layered")
+    if config.capsprom_variant is None:
+        payload.pop("capsprom_variant")
     if config.contract_version == 2:
         payload.pop("contract_version")
         payload.pop("reconstruction_reduction")
