@@ -5807,3 +5807,25 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - Transfer hashes, the start, and the outcome are logged in the next entries.
 - **Unchanged.** The pilot scores are exploratory and never reported as performance. No
   test row is read.
+
+## R-229 · 2026-11-17 · Modeling pilot P transferred and started
+
+- **Transfer (R-228).** Host bioserver03, `~/workspace/capsprom_modeling_pilot_p_v1`, a new
+  folder.
+  - **Code.** Commit `86b640d`, sent as an LF `git archive` and verified file by file by
+    SHA-256 (867 files, no CR).
+  - **Train-only copies.** Test rows were removed and the columns and order are unchanged:
+    - CDBProm *C. pneumoniae*: 646 rows, 162 test rows dropped, `dde9d56e…`;
+    - CNNProm *E. coli*: 3,071 rows, 768 dropped, `053e0ba9…`;
+    - iPro-MP 15: 16,477 rows, 4,121 dropped, `6e0a9c6a…`.
+
+    Every row is in `train:0` to `train:4`, and the counts match R-176.
+  - **Property table.** `normalized-dinuc.tsv` (`6aa11cc3…`).
+  - **Check.** The host verified every file against its SHA256SUMS. No acquired RegulonDB
+    file was sent.
+- **Plan.** `prepare` wrote 63 units with 5 fold jobs each (`plan_state.json`
+  `101168cf…`). It pins the config `8baf02fc…` and the three train-only copies.
+- **Start.** 11:49:00 UTC. The run is `run --release configs/modeling_pilot_p_release_v1.yaml`
+  on the RTX 3060, smallest dataset first. The log is `logs/run.log` on the host.
+- **Next.** When the run ends, only `plan_state.json` comes back, checksum-verified. Then
+  `decide` applies the promotion rule of R-226, and the result is logged.
