@@ -6061,3 +6061,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next, authorized separately.** A screening v2 release for bioserver03 with train-only copies of
   the 23 iPro-MP training files, scheduled after pilot P and the R-231 sweep if they share the GPU.
 - **State.** Training, final fits, and test evaluation stay closed. No other contract or gate changed.
+
+## R-238 · 2026-11-17 · G3 screening v2 release (draft)
+
+- **Request (project owner, 2026-11-17, "Sim, rascunhar").**
+- **Draft.** `configs/capsprom_g3_screening_v2_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, with its only gate `screening_enabled` false. Once
+  authorized it opens that gate of screening v2 (`2f30c4cc…`), which pins contract v2
+  (`a40f7634…`) and the materialization record of R-237 (`40fc34b8…`).
+- **Scope.** The 23 iPro-MP datasets, 1,472 fits on bioserver03 (CUDA), about 31 GPU hours.
+  It starts only after pilot P has finished and returned, and when no other authorized job
+  holds the RTX 3060; the order against the R-231 sweep is the owner's choice.
+- **Transfer.** Only the 23 materialized training files and fold manifests, each checked against
+  the materialization record, with SHA256SUMS; no test file, `records.csv`, or acquired file. The
+  code goes as an LF git archive verified file by file. `prepare` runs on the host.
+- **Operations.** Remote usage policy v3: a disconnect-safe launcher that writes its exit code, a
+  `manifests/remote_jobs.json` entry at start, and completion checked by exit code, the 1,472 job
+  statuses, and the returned plan hash. `plan_state.json` and the MLflow store come back;
+  checkpoints stay on the host; the host copy of the training rows is removed after the analysis
+  unless the owner decides otherwise.
+- **Finding while drafting.** Screening v2 declares `training.schedule:
+  smallest_dataset_first`, but the runner runs the plan configuration by configuration, with
+  datasets in contract order. The release states the real order. The scores do not depend on
+  the order, since each job is independent with seed 42; it matters only for how far a stopped
+  run has reached. The approved config is not edited here.
+- **Tests.** `tests/test_g3_screening_v2_config.py` checks the release pins (config, contract,
+  materialization record), that `check_screening_release` refuses the draft and accepts the same
+  release with only its gate open, and that the record's training and fold rows equal the
+  config's per-dataset training rows.
+- **State.** Nothing sent or run. No contract, config, or gate changed.

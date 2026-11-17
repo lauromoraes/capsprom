@@ -105,3 +105,34 @@ def test_local_records_match_their_pins():
         pytest.skip("grouped build v6 records are not on this machine")
     for item, path in zip(pinned, paths):
         assert _sha256(path) == item["records_sha256"]
+
+
+def test_screening_release_targets_this_config_and_is_closed(tmp_path):
+    from capsprom.g3_screening import check_screening_release
+
+    path = ROOT / "configs" / "capsprom_g3_screening_v2_release_v1.yaml"
+    release = _load(path)
+    scope = release["scope"]
+    assert scope["screening_config_sha256"] == _sha256(CONFIG)
+    assert scope["training_contract_sha256"] == _load(CONFIG)["inherits"]["training_contract_sha256"]
+    assert _sha256(ROOT / scope["materialization_record"]) == scope["materialization_record_sha256"]
+    assert list(release["execution_gates"]) == ["screening_enabled"]
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert release["execution_gates"]["screening_enabled"] is False
+        with pytest.raises(ValueError, match="does not open"):
+            check_screening_release(path, _sha256(CONFIG))
+        release["execution_gates"]["screening_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        check_screening_release(opened, _sha256(CONFIG))
+    else:
+        check_screening_release(path, _sha256(CONFIG))
+
+
+def test_materialization_record_covers_the_screened_datasets():
+    config = _load(CONFIG)
+    record = _load(ROOT / "manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json")
+    for item in config["data"]["datasets_pinned"]:
+        files = record["datasets"][f"{item['dataset_id']}.orig-common-v1"]
+        assert files["train"]["rows"] == item["training_rows"]
+        assert files["fold_manifest"]["rows"] == item["training_rows"]

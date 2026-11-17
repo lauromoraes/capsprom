@@ -1,0 +1,58 @@
+# Screening release for configs/capsprom_g3_screening_v2.yaml (log R-238). Once
+# authorized it opens only screening_enabled of that config, through
+# scripts/run_g3_screening.py run --config configs/capsprom_g3_screening_v2.yaml
+# --output outputs/capsprom_g3_screening_v2 --release <this file>.
+# g3_screening.check_screening_release refuses it while the gate below is false.
+release:
+  name: capsprom-g3-screening-v2-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-11-17'
+  research_log: R-238
+
+scope:
+  screening_config: configs/capsprom_g3_screening_v2.yaml
+  screening_config_sha256: 2f30c4cc9e0f97f3c89a2cb3f17d38aaf29f5b9e3e2f7dee71976438d3be6e44
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  datasets: the 23 iPro-MP datasets of data.datasets_pinned
+  maximum_fits: 1472 (64 configurations x 23 datasets x fold 0)
+  host: bioserver03
+  device: cuda
+  run_order: >-
+    plan order, which the runner fixes as configuration by configuration and, within one
+    configuration, contract order of the datasets. The config's training.schedule key
+    (smallest_dataset_first) is not implemented by the runner; see R-238.
+  start_condition: >-
+    pilot P (R-229) has finished and its plan_state.json is back, and no other
+    authorized job holds the RTX 3060 (the R-231 sweep, if authorized, runs first or
+    after, by owner choice); nothing is sent before authorization
+  estimated_gpu_hours: about 31, rough
+  output: outputs/capsprom_g3_screening_v2 on the host
+
+transfer:
+  rule: >-
+    Only training rows go to the host. For each of the 23 datasets, the materialized
+    training file and fold manifest of contract v2 are sent at their relative paths
+    under data/interim/prokaryotic_orig_common_training_v2, with a SHA256SUMS file over
+    ssh; each hash must equal the materialization record. No test file, no records.csv,
+    and no acquired file is sent. The host also gets the screening config, the training
+    contract, and this release.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+  prepare: scripts/run_g3_screening.py prepare --config configs/capsprom_g3_screening_v2.yaml --output outputs/capsprom_g3_screening_v2, on the host, before run
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml
+  launcher: disconnect-safe, writing its exit code to logs/exit_code
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: process stopped, exit code zero, plan_state.json with 1,472 jobs completed or failed, and its hash checked on return
+
+retention:
+  host_outputs: plan_state.json, per-job state, checkpoints, and the MLflow store
+  returned_to_workstation: plan_state.json and the MLflow store, checksum-verified; checkpoints stay on the host
+  host_copy_of_training_rows: removed after the screening analysis unless the owner decides otherwise
+
+execution_gates:
+  screening_enabled: false
