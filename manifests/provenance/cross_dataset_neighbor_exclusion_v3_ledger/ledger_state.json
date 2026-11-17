@@ -1,0 +1,1188 @@
+{
+  "clusters": {
+    "bacillus-cross-source": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 24,
+          "recon": 4
+        },
+        "by_label": {
+          "0": 22,
+          "1": 6
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 1,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 1,
+          "cnnprom-prokaryotic-Ecoli": 2,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 1,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 1,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 1,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 2,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 1,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 4,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 1,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 1,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 3,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 2,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 2,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 4,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 1
+        },
+        "excluded_records": 28,
+        "ledger_rows": 29,
+        "records_by_edge_type": {
+          "alignment": 28
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 190740,
+        "ipro_mp_share": 0.872694,
+        "negatives": 95369,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95369,
+        "records": 190738,
+        "removed_by_exclusion": 2,
+        "sha256": "8a1d5222a703ed15285b90edaf6c062638ee724d4c95fcca0d4127105143d75a"
+      }
+    },
+    "cdbprom-anabaena": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 141,
+          "recon": 61
+        },
+        "by_label": {
+          "0": 145,
+          "1": 57
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 1,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 4,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 3,
+          "cdbprom-prokaryotic-synechocistis": 18,
+          "cnnprom-prokaryotic-Ecoli": 1,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 2,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 9,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 13,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 2,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 6,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 6,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 4,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 1,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 4,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 12,
+          "ipro-mp-12-helicobacter-pylori-26695": 3,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 4,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 36,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 22,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 11,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 1,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 3,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 32,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 4
+        },
+        "excluded_records": 202,
+        "ledger_rows": 228,
+        "records_by_edge_type": {
+          "alignment": 202,
+          "hamming": 2
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 170018,
+        "ipro_mp_share": 0.86742,
+        "negatives": 84982,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 84983,
+        "records": 169965,
+        "removed_by_exclusion": 53,
+        "sha256": "134098d34c5e613dffbd86d8f13ad8c142e8e391427e22fbc962d9afde356259"
+      }
+    },
+    "cdbprom-chlamydophila": {
+      "exclusion": {
+        "by_identity": {},
+        "by_label": {},
+        "by_source_dataset": {},
+        "excluded_records": 0,
+        "ledger_rows": 0,
+        "records_by_edge_type": {}
+      },
+      "pool": {
+        "eligible_before_exclusion": 193448,
+        "ipro_mp_share": 0.865959,
+        "negatives": 96724,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 96724,
+        "records": 193448,
+        "removed_by_exclusion": 0,
+        "sha256": "5aea19c7c1af76a899e06b7616a2857336d728f35edbc864bff517074a4bd926"
+      }
+    },
+    "cdbprom-corynebacterium": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 118,
+          "recon": 58
+        },
+        "by_label": {
+          "0": 133,
+          "1": 43
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-bacillus_amyloliquefaciens": 1,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 5,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 2,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 16,
+          "cnnprom-prokaryotic-Ecoli": 1,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 6,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 9,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 1,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 2,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 5,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 1,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 75,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 7,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 4,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 3,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 8,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 7,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 16,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 1,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 1,
+          "ipro-mp-21-thermococcus-kodakarensis-kod1": 2,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 3
+        },
+        "excluded_records": 176,
+        "ledger_rows": 197,
+        "records_by_edge_type": {
+          "alignment": 176,
+          "hamming": 10
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 188346,
+        "ipro_mp_share": 0.863743,
+        "negatives": 94140,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 94158,
+        "records": 188298,
+        "removed_by_exclusion": 48,
+        "sha256": "6facb1ec58182fe8321f4d96a1f6b41f3423e2d8040db5ae7022218b59231d23"
+      }
+    },
+    "cdbprom-helicobacter": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 116,
+          "recon": 27
+        },
+        "by_label": {
+          "0": 116,
+          "1": 27
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 1,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 2,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 3,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 5,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 13,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 23,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 32,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 24,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 1,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 2,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 3,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 14,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 8,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 7,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 1,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 2,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 1,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 1
+        },
+        "excluded_records": 143,
+        "ledger_rows": 171,
+        "records_by_edge_type": {
+          "alignment": 143,
+          "hamming": 3
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 189728,
+        "ipro_mp_share": 0.865737,
+        "negatives": 94850,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 94853,
+        "records": 189703,
+        "removed_by_exclusion": 25,
+        "sha256": "73729f91285298e48c5d7e46786ffe7333a1032a3e75385c65746ee506227ccf"
+      }
+    },
+    "cdbprom-mycobacterium": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 22,
+          "recon": 10
+        },
+        "by_label": {
+          "0": 22,
+          "1": 10
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 3,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 6,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 4,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 4,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 2,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 5,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 2,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 1,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 2,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 2,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 1
+        },
+        "excluded_records": 32,
+        "ledger_rows": 37,
+        "records_by_edge_type": {
+          "alignment": 32
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 191270,
+        "ipro_mp_share": 0.875837,
+        "negatives": 95632,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95632,
+        "records": 191264,
+        "removed_by_exclusion": 6,
+        "sha256": "a985a04680c05036fb7766f454d0becb06d10798d1b457d75844026408114369"
+      }
+    },
+    "cdbprom-pseudomonas": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 226,
+          "recon": 182
+        },
+        "by_label": {
+          "0": 217,
+          "1": 191
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 6,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 2,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 6,
+          "cnnprom-prokaryotic-Bacillus": 1,
+          "cnnprom-prokaryotic-Ecoli": 4,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 3,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 24,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 54,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 5,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 2,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 3,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 4,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 3,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 2,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 15,
+          "ipro-mp-12-helicobacter-pylori-26695": 1,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 5,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 193,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 33,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 28,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 1,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 13
+        },
+        "excluded_records": 408,
+        "ledger_rows": 445,
+        "records_by_edge_type": {
+          "alignment": 408,
+          "hamming": 10
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 190808,
+        "ipro_mp_share": 0.877897,
+        "negatives": 95326,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95325,
+        "records": 190651,
+        "removed_by_exclusion": 157,
+        "sha256": "54040ec906a44fb72bc209d9aeceec6cd576e4a20dc81de1a2c1d46b25ffad16"
+      }
+    },
+    "cdbprom-streptomyces": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 118,
+          "recon": 62
+        },
+        "by_label": {
+          "0": 117,
+          "1": 63
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-corynebacterium_glutamicum": 2,
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 2,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 5,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 6,
+          "cnnprom-prokaryotic-Bacillus": 2,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 15,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 21,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 4,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 4,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 5,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 4,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 7,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 13,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 5,
+          "ipro-mp-12-helicobacter-pylori-26695": 2,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 4,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 3,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 35,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 12,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 19,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 2,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 1,
+          "ipro-mp-21-thermococcus-kodakarensis-kod1": 1,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 6
+        },
+        "excluded_records": 180,
+        "ledger_rows": 195,
+        "records_by_edge_type": {
+          "alignment": 180
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 190228,
+        "ipro_mp_share": 0.880624,
+        "negatives": 95087,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95086,
+        "records": 190173,
+        "removed_by_exclusion": 55,
+        "sha256": "da7dd9c6322b407641e40db9c2e49377f811aa87378ccf2bb5f875b4da9e669f"
+      }
+    },
+    "cdbprom-synechocystis": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 12,
+          "recon": 13
+        },
+        "by_label": {
+          "0": 15,
+          "1": 10
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-anabaena_sp": 4,
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 1,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 19,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 1
+        },
+        "excluded_records": 25,
+        "ledger_rows": 25,
+        "records_by_edge_type": {
+          "alignment": 25
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 191474,
+        "ipro_mp_share": 0.874884,
+        "negatives": 95729,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95733,
+        "records": 191462,
+        "removed_by_exclusion": 12,
+        "sha256": "f4f1defebd58da4b2831fa355a8c8f78cfcb2c3f226b16a896cffb2cb0e813be"
+      }
+    },
+    "enteric-cross-source": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 813,
+          "recon": 287
+        },
+        "by_label": {
+          "0": 761,
+          "1": 339
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-bacillus_amyloliquefaciens": 2,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 2,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 34,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 12,
+          "cdbprom-prokaryotic-synechocistis": 1,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 19,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 106,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 241,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 7,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 12,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 12,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 7,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 7,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 10,
+          "ipro-mp-11-haloferax-volcanii-ds2": 1,
+          "ipro-mp-12-helicobacter-pylori-26695": 6,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 26,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 8,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 349,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 164,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 7,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 7,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 9,
+          "ipro-mp-21-thermococcus-kodakarensis-kod1": 2,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 48,
+          "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": 1
+        },
+        "excluded_records": 1100,
+        "ledger_rows": 1940,
+        "records_by_edge_type": {
+          "alignment": 1099,
+          "hamming": 73
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 164846,
+        "ipro_mp_share": 0.869363,
+        "negatives": 82323,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 82278,
+        "records": 164601,
+        "removed_by_exclusion": 245,
+        "sha256": "9f73638d61179802fe3d434b92322fc14241941d311422e8ad3e026ddcb1e74a"
+      }
+    },
+    "graphpro-v3-campylobacter": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 197,
+          "recon": 90
+        },
+        "by_label": {
+          "0": 205,
+          "1": 82
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-bacillus_amyloliquefaciens": 2,
+          "cdbprom-prokaryotic-helicobacter_pylori": 4,
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 1,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 9,
+          "cdbprom-prokaryotic-salmonella_typhimurium": 1,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 12,
+          "cnnprom-prokaryotic-Ecoli": 2,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 2,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 11,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 31,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 3,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 4,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 11,
+          "ipro-mp-12-helicobacter-pylori-26695": 43,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 13,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 6,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 45,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 33,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 30,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 6,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 7,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 4,
+          "ipro-mp-21-thermococcus-kodakarensis-kod1": 2,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 5
+        },
+        "excluded_records": 287,
+        "ledger_rows": 539,
+        "records_by_edge_type": {
+          "alignment": 287,
+          "hamming": 13
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 182234,
+        "ipro_mp_share": 0.854233,
+        "negatives": 91077,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 91083,
+        "records": 182160,
+        "removed_by_exclusion": 74,
+        "sha256": "fa21be3d471f21c16e233f5fbba62f4e1beb2f4d0716e7edd5264909b3730ef0"
+      }
+    },
+    "ipro-mp-01-acinetobacter-baumannii-atcc-17978": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 65,
+          "recon": 19
+        },
+        "by_label": {
+          "0": 59,
+          "1": 25
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 2,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 3,
+          "cnnprom-prokaryotic-Ecoli": 1,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 1,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 6,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 1,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 3,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 1,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 1,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 1,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 20,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 2,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 14,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 14,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 9,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 2,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 1,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 1,
+          "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": 1
+        },
+        "excluded_records": 84,
+        "ledger_rows": 84,
+        "records_by_edge_type": {
+          "alignment": 84,
+          "hamming": 4
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 192316,
+        "ipro_mp_share": 0.861844,
+        "negatives": 96151,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 96146,
+        "records": 192297,
+        "removed_by_exclusion": 19,
+        "sha256": "0cc3d394d3dfea7c3fc90a01684945a3ac55db82e282eed437baa642e406415f"
+      }
+    },
+    "ipro-mp-02-bradyrhizobium-japonicum-usda-110": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 1318,
+          "recon": 372
+        },
+        "by_label": {
+          "0": 1268,
+          "1": 422
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 4,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 5,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 22,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 11,
+          "cnnprom-prokaryotic-Ecoli": 3,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 1,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 256,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 2,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 4,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 8,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 4,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 3,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 5,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 50,
+          "ipro-mp-11-haloferax-volcanii-ds2": 28,
+          "ipro-mp-12-helicobacter-pylori-26695": 3,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 7,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 4,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 151,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 84,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 974,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 4,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 5,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 4,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 48
+        },
+        "excluded_records": 1690,
+        "ledger_rows": 2121,
+        "records_by_edge_type": {
+          "alignment": 1689,
+          "hamming": 86
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 170694,
+        "ipro_mp_share": 0.844224,
+        "negatives": 85213,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 85192,
+        "records": 170405,
+        "removed_by_exclusion": 289,
+        "sha256": "f988e810981e158625e228cdacd9639b67a8c28f910a77d11e0e93bbef971603"
+      }
+    },
+    "ipro-mp-03-burkholderia-cenocepacia-j2315": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 1013,
+          "recon": 372
+        },
+        "by_label": {
+          "0": 1020,
+          "1": 365
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-bacillus_amyloliquefaciens": 1,
+          "cdbprom-prokaryotic-corynebacterium_glutamicum": 1,
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 14,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 4,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 35,
+          "cdbprom-prokaryotic-salmonella_typhimurium": 5,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 16,
+          "cnnprom-prokaryotic-Ecoli": 20,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 5,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 239,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 7,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 9,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 12,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 10,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 6,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 7,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 95,
+          "ipro-mp-11-haloferax-volcanii-ds2": 17,
+          "ipro-mp-12-helicobacter-pylori-26695": 6,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 9,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 10,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 289,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 171,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 299,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 2,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 4,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 9,
+          "ipro-mp-21-thermococcus-kodakarensis-kod1": 2,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 81
+        },
+        "excluded_records": 1385,
+        "ledger_rows": 1868,
+        "records_by_edge_type": {
+          "alignment": 1384,
+          "hamming": 51
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 179804,
+        "ipro_mp_share": 0.852225,
+        "negatives": 89752,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 89751,
+        "records": 179503,
+        "removed_by_exclusion": 301,
+        "sha256": "9467b3e48d26d21b9352355bfd63aa1e7922a7d153a718abcd72adc4233c7eac"
+      }
+    },
+    "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 114,
+          "recon": 46
+        },
+        "by_label": {
+          "0": 121,
+          "1": 39
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-corynebacterium_glutamicum": 3,
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 1,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 2,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 3,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 8,
+          "cnnprom-prokaryotic-Ecoli": 4,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 1,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 7,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 10,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 2,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 1,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 1,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 73,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 2,
+          "ipro-mp-12-helicobacter-pylori-26695": 1,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 1,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 2,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 12,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 7,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 10,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 2,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 2,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 5
+        },
+        "excluded_records": 160,
+        "ledger_rows": 173,
+        "records_by_edge_type": {
+          "alignment": 160,
+          "hamming": 12
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 191662,
+        "ipro_mp_share": 0.861392,
+        "negatives": 95807,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95813,
+        "records": 191620,
+        "removed_by_exclusion": 42,
+        "sha256": "40e17e613007f26a16479c209655c7bbcdd703bdaaebb1e71a06bb59bc88bd83"
+      }
+    },
+    "ipro-mp-11-haloferax-volcanii-ds2": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 80,
+          "recon": 16
+        },
+        "by_label": {
+          "0": 70,
+          "1": 26
+        },
+        "by_source_dataset": {
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 32,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 24,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 6,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 1,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 23,
+          "ipro-mp-21-thermococcus-kodakarensis-kod1": 6,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 4
+        },
+        "excluded_records": 96,
+        "ledger_rows": 108,
+        "records_by_edge_type": {
+          "alignment": 96,
+          "hamming": 3
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 187144,
+        "ipro_mp_share": 0.858005,
+        "negatives": 93570,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 93564,
+        "records": 187134,
+        "removed_by_exclusion": 10,
+        "sha256": "896ae36de55682eafdd0154fcb943e8125cdfbdb69ed2869e0261e73954b9675"
+      }
+    },
+    "ipro-mp-14-paenibacillus-riograndensis-sbr5": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 61,
+          "recon": 18
+        },
+        "by_label": {
+          "0": 56,
+          "1": 23
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 2,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 9,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 12,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 1,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 4,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 3,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 2,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 2,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 2,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 3,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 11,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 9,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 8,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 2,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 4,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 2,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 2,
+          "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": 1
+        },
+        "excluded_records": 79,
+        "ledger_rows": 99,
+        "records_by_edge_type": {
+          "alignment": 79,
+          "hamming": 2
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 190448,
+        "ipro_mp_share": 0.860474,
+        "negatives": 95216,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95214,
+        "records": 190430,
+        "removed_by_exclusion": 18,
+        "sha256": "a7aa28b245595bfa7c8231fcdf58644f28db52f619473e83ee0ad7b707b51d87"
+      }
+    },
+    "ipro-mp-15-pseudomonas-putida-kt2440": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 916,
+          "recon": 386
+        },
+        "by_label": {
+          "0": 971,
+          "1": 331
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-bacillus_amyloliquefaciens": 1,
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 18,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 1,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 135,
+          "cdbprom-prokaryotic-salmonella_typhimurium": 5,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 17,
+          "cnnprom-prokaryotic-Ecoli": 25,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 5,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 144,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 275,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 7,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 11,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 13,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 11,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 5,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 5,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 131,
+          "ipro-mp-11-haloferax-volcanii-ds2": 5,
+          "ipro-mp-12-helicobacter-pylori-26695": 8,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 18,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 8,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 219,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 137,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 7,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 2,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 9,
+          "ipro-mp-21-thermococcus-kodakarensis-kod1": 1,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 79
+        },
+        "excluded_records": 1302,
+        "ledger_rows": 2020,
+        "records_by_edge_type": {
+          "alignment": 1302,
+          "hamming": 55
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 183118,
+        "ipro_mp_share": 0.85513,
+        "negatives": 91381,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 91431,
+        "records": 182812,
+        "removed_by_exclusion": 306,
+        "sha256": "1ea56c8f0d2eaf286fad4450b4685e2c650631de9347adaf5b3bdd47d4276489"
+      }
+    },
+    "ipro-mp-17-sinorhizobium-meliloti-1021": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 1324,
+          "recon": 483
+        },
+        "by_label": {
+          "0": 1260,
+          "1": 547
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-bacillus_amyloliquefaciens": 1,
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 5,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 2,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 21,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 18,
+          "cnnprom-prokaryotic-Ecoli": 6,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 7,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 893,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 286,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 10,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 13,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 9,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 10,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 8,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 13,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 76,
+          "ipro-mp-11-haloferax-volcanii-ds2": 21,
+          "ipro-mp-12-helicobacter-pylori-26695": 4,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 9,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 11,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 173,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 129,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 5,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 8,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 11,
+          "ipro-mp-21-thermococcus-kodakarensis-kod1": 1,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 56,
+          "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": 1
+        },
+        "excluded_records": 1807,
+        "ledger_rows": 2411,
+        "records_by_edge_type": {
+          "alignment": 1804,
+          "hamming": 86
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 171792,
+        "ipro_mp_share": 0.845162,
+        "negatives": 85732,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 85667,
+        "records": 171399,
+        "removed_by_exclusion": 393,
+        "sha256": "2887469dae933429d6abab5ee75875a33656d2e91d939eed720290ae2d33aaa4"
+      }
+    },
+    "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 327,
+          "recon": 180
+        },
+        "by_label": {
+          "0": 210,
+          "1": 297
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 2,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 2,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 2,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 4,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 4,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 3,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 2,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 4,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 2,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 1,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 6,
+          "ipro-mp-12-helicobacter-pylori-26695": 1,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 1,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 2,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 12,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 6,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 6,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 444,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 1,
+          "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": 2
+        },
+        "excluded_records": 507,
+        "ledger_rows": 804,
+        "records_by_edge_type": {
+          "alignment": 499,
+          "exact_forward": 3,
+          "hamming": 167
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 190944,
+        "ipro_mp_share": 0.860746,
+        "negatives": 95444,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95351,
+        "records": 190795,
+        "removed_by_exclusion": 149,
+        "sha256": "4ad0af08362e42cc1a00ede3d30daf53762873bfeb716767cfca42544dd1f97f"
+      }
+    },
+    "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 351,
+          "recon": 172
+        },
+        "by_label": {
+          "0": 211,
+          "1": 312
+        },
+        "by_source_dataset": {
+          "cnnprom-prokaryotic-Bacillus": 1,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 5,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 4,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 3,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 3,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 4,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 2,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 3,
+          "ipro-mp-12-helicobacter-pylori-26695": 2,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 3,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 5,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 4,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 11,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 11,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 457,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 1,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 2,
+          "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168": 2
+        },
+        "excluded_records": 523,
+        "ledger_rows": 806,
+        "records_by_edge_type": {
+          "alignment": 515,
+          "exact_forward": 3,
+          "hamming": 168
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 191460,
+        "ipro_mp_share": 0.861115,
+        "negatives": 95717,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95607,
+        "records": 191324,
+        "removed_by_exclusion": 136,
+        "sha256": "3cad2c413d5a06a9fee8a345903d5b1e9932558736bfbc08a4c6d0af21cc2a8a"
+      }
+    },
+    "ipro-mp-20-synechococcus-elongatus-pcc-7942": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 78,
+          "recon": 34
+        },
+        "by_label": {
+          "0": 77,
+          "1": 35
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-anabaena_sp": 2,
+          "cdbprom-prokaryotic-mycrobacterium_tuberculosis": 2,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 1,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 1,
+          "cdbprom-prokaryotic-synechocistis": 1,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 1,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 5,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 11,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 1,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 2,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 3,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 2,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 1,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 5,
+          "ipro-mp-12-helicobacter-pylori-26695": 1,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 36,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 3,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 14,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 6,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 12,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 1,
+          "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": 1
+        },
+        "excluded_records": 112,
+        "ledger_rows": 121,
+        "records_by_edge_type": {
+          "alignment": 112,
+          "hamming": 5
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 191836,
+        "ipro_mp_share": 0.861486,
+        "negatives": 95907,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95901,
+        "records": 191808,
+        "removed_by_exclusion": 28,
+        "sha256": "e97cf93b41aaf389e938548a18a5a0531068c769993a13dae0a6be3aa9770f65"
+      }
+    },
+    "ipro-mp-21-thermococcus-kodakarensis-kod1": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 15,
+          "recon": 6
+        },
+        "by_label": {
+          "0": 15,
+          "1": 6
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 1,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 1,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 3,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 1,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 2,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 1,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 2,
+          "ipro-mp-11-haloferax-volcanii-ds2": 7,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 1,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 1,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 1
+        },
+        "excluded_records": 21,
+        "ledger_rows": 21,
+        "records_by_edge_type": {
+          "alignment": 21
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 190362,
+        "ipro_mp_share": 0.860419,
+        "negatives": 95178,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 95178,
+        "records": 190356,
+        "removed_by_exclusion": 6,
+        "sha256": "61d8d39808737aa0f6dfe0d8bd32f66e9ff4ac295e18c7333fa11f750c9fbd82"
+      }
+    },
+    "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100": {
+      "exclusion": {
+        "by_identity": {
+          "orig-common-v1": 347,
+          "recon": 128
+        },
+        "by_label": {
+          "0": 344,
+          "1": 131
+        },
+        "by_source_dataset": {
+          "cdbprom-prokaryotic-bacillus_amyloliquefaciens": 1,
+          "cdbprom-prokaryotic-klebisiella_pneumoniae": 5,
+          "cdbprom-prokaryotic-pseudonomas_aeruginosa": 11,
+          "cdbprom-prokaryotic-salmonella_typhimurium": 2,
+          "cdbprom-prokaryotic-streptomyces_coelicolor": 7,
+          "cnnprom-prokaryotic-Ecoli": 6,
+          "ipro-mp-01-acinetobacter-baumannii-atcc-17978": 1,
+          "ipro-mp-02-bradyrhizobium-japonicum-usda-110": 61,
+          "ipro-mp-03-burkholderia-cenocepacia-j2315": 105,
+          "ipro-mp-04-campylobacter-jejuni-rm1221": 1,
+          "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116": 2,
+          "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176": 1,
+          "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168": 3,
+          "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129": 5,
+          "ipro-mp-09-corynebacterium-glutamicum-atcc-13032": 2,
+          "ipro-mp-10-escherichia-coli-k-12-mg1655": 34,
+          "ipro-mp-11-haloferax-volcanii-ds2": 5,
+          "ipro-mp-12-helicobacter-pylori-26695": 1,
+          "ipro-mp-13-nostoc-sp-pcc-7120": 3,
+          "ipro-mp-14-paenibacillus-riograndensis-sbr5": 3,
+          "ipro-mp-15-pseudomonas-putida-kt2440": 99,
+          "ipro-mp-16-shigella-flexneri-5a-m90t": 47,
+          "ipro-mp-17-sinorhizobium-meliloti-1021": 66,
+          "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2": 1,
+          "ipro-mp-19-staphylococcus-epidermidis-atcc-12228": 2,
+          "ipro-mp-20-synechococcus-elongatus-pcc-7942": 1
+        },
+        "excluded_records": 475,
+        "ledger_rows": 500,
+        "records_by_edge_type": {
+          "alignment": 475,
+          "hamming": 21
+        }
+      },
+      "pool": {
+        "eligible_before_exclusion": 189350,
+        "ipro_mp_share": 0.859694,
+        "negatives": 94619,
+        "orig_positive_excluded_recon_twin_pooled": 0,
+        "positives": 94618,
+        "records": 189237,
+        "removed_by_exclusion": 113,
+        "sha256": "9dbd07dbbe50ca17caeb402ef3b59152241e9472be3d883cb7be37ddc4e2dee2"
+      }
+    }
+  },
+  "code_commit": "e029465",
+  "contract_sha256": "bde9d1a558a003a900f4a1ebc5b065a515df7db12724fde811a6d6228c08283e",
+  "edges_sha256": "27ff50ec3d39991a496bfae66bc5fc5b439533d2fdd37757da6235d003970562",
+  "ledger": {
+    "path": "outputs/reports/cross_dataset_neighbor_exclusion_v3/ledger/ledger.csv",
+    "rows": 14942,
+    "sha256": "0cba905372fafba0077cfa4942c2e16b836cf66e0cc7cd1e06d74102a128eb48"
+  },
+  "records": 600361,
+  "records_sha256": "da86ffcccc801cd11e38c0426a9fbb6c916308a7002d7828ff74cb0a4729921f",
+  "release": "configs/cross_dataset_neighbor_exclusion_v3_ledger_release_v1.yaml",
+  "release_sha256": "c845917c67c701d628f6f45aa510783e236f140d56d9ba7ffc8518a1f3b3a393"
+}

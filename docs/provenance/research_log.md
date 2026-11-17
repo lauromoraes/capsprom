@@ -5483,3 +5483,35 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Diagnostic, reported not acted on.** Per cluster, the excluded `orig-common-v1` positives
   whose `recon` copy stays in the pool (`orig_positive_excluded_recon_twin_pooled`). The rule
   is the contract's; a twin-exclusion sensitivity would be declared before any training.
+
+## R-219 · 2026-11-16 · Exclusion ledger built (contract v3, release v1)
+
+- **Run.** bioserver03, `~/workspace/capsprom_recon_v3`, 00:59:55 to 01:00:13 UTC on
+  2026-11-17, exit 0, 18 s, peak memory 0.8 GB.
+  - Code from commit `e029465`, copied as a `git archive` and verified file by file by
+    SHA-256 (851 files).
+  - The records matched the search digest `da86ffcc…`, and the edge table and search state
+    matched their release pins.
+- **First attempt refused (00:59:10 UTC).** The first archive was written with CRLF line ends
+  (`core.autocrlf`), so the contract hash differed and the script stopped at the pin check
+  before reading any record. The archive was rebuilt with `core.autocrlf=false`, and no file
+  on the host keeps a CR.
+- **Result (F-208).**
+  - **Ledger.** 14,942 rows (`0cba9053…`).
+  - **Pools.** Each pool(C) loses at most 0.23% of its eligible records.
+  - **Composition.** iPro-MP records are 84 to 88% of every pool.
+  - **Twin diagnostic.** 0 in every cluster.
+- **Outputs.**
+  - **On the host, not committed.** `ledger.csv` and `pools/<cluster>.txt`, under
+    `outputs/reports/cross_dataset_neighbor_exclusion_v3/ledger/`.
+  - **Committed state copy.** `ledger_state.json` (`79764d3c…`) in
+    `manifests/provenance/cross_dataset_neighbor_exclusion_v3_ledger/`.
+- **Reading.**
+  - **Leakage barrier.** The barrier removes little because cross-cluster links are rare
+    (F-207). The expected bias stays conservative.
+  - **Pool composition.** iPro-MP dominates every pool. The predeclared tier-1 sensitivity
+    `no_ipro_mp_donors` (R-180) is the check on that composition.
+- **Still closed.**
+  - The residual test-dependence audit.
+  - Pretraining, which also waits on R-163 point 2b.
+  - Test evaluation.
