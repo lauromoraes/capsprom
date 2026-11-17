@@ -40,7 +40,19 @@ def test_gates_are_closed_and_test_is_never_read():
     assert not any(config["execution_gates"].values())
     assert config["screening"]["confirmatory_use_enabled"] is False
     assert config["data"]["test_partitions_read"] is False
-    assert config["inherits"]["training_contract"] == "pending_DEP-1"
+
+
+
+def test_pinned_datasets_are_in_the_training_contract():
+    from capsprom.g3_screening import screened_entries
+
+    config = _load(CONFIG)
+    contract = _load(ROOT / config["inherits"]["training_contract"])
+    entries = screened_entries(config, contract)
+    assert [entry["dataset_id"] for entry in entries] == [
+        item["dataset_id"] for item in config["data"]["datasets_pinned"]
+    ]
+    assert all(entry["build"] == "v6" for entry in entries)
 
 
 @pytest.mark.parametrize(
@@ -50,6 +62,7 @@ def test_gates_are_closed_and_test_is_never_read():
         ("evaluation_protocol", "evaluation_protocol_sha256"),
         ("eligibility_manifest", "eligibility_manifest_sha256"),
         ("dataset_build", "dataset_build_sha256"),
+        ("training_contract", "training_contract_sha256"),
     ],
 )
 def test_config_pins_match(path_key, sha_key):

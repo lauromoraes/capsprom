@@ -179,3 +179,51 @@ def test_real_screening_config_pins_the_current_contract():
     contract = yaml.safe_load((ROOT / config["inherits"]["training_contract"]).read_text())
     assert contract["data"]["proposed"]["materialized_dataset_id"] == "<collection_id>.orig-common-v1"
     assert point_contract(config, config["configurations"][0])["model"]["architecture"]["decoder_mode"] == "disabled"
+
+
+def _two_build_contract(tmp_path: Path) -> tuple[dict, Path, Path]:
+    first = tmp_path / "build_a" / "toy-a" / "records.csv"
+    second = tmp_path / "build_b" / "toy-b" / "records.csv"
+    _write_records(first)
+    _write_records(second)
+    contract = {
+        "data": {
+            "established": {
+                "datasets": [
+                    {"dataset_id": "toy-a", "collection_id": "toy-a", "build": "a", "records_sha256": _sha(first)},
+                    {"dataset_id": "toy-b", "collection_id": "toy-b", "build": "b", "records_sha256": _sha(second)},
+                ],
+                "records_path_patterns": {
+                    "a": "build_a/<dataset_id>/records.csv",
+                    "b": "build_b/<dataset_id>/records.csv",
+                },
+            },
+            "proposed": {"materialized_dataset_id": "<collection_id>.orig-common-v1", "materialized_root": "interim/v2"},
+        },
+        "execution_gates": {"materialization_enabled": True},
+    }
+    contract_path = tmp_path / "configs" / "training_v2.yaml"
+    contract_path.parent.mkdir(parents=True, exist_ok=True)
+    contract_path.write_text(yaml.safe_dump(contract), encoding="utf-8")
+    return contract, contract_path, second
+
+
+def test_materializer_reads_each_entry_from_its_build(tmp_path):
+    _, contract_path, _ = _two_build_contract(tmp_path)
+    result = materialize_common_training(contract_path, tmp_path)
+    assert set(result["datasets"]) == {"toy-a.orig-common-v1", "toy-b.orig-common-v1"}
+
+
+def test_screened_entries_follow_the_pinned_subset(tmp_path):
+    from capsprom.g3_screening import screened_entries
+
+    contract, _, second = _two_build_contract(tmp_path)
+    assert len(screened_entries({"data": {}}, contract)) == 2
+    pinned = {"data": {"datasets_pinned": [{"dataset_id": "toy-b", "records_sha256": _sha(second)}]}}
+    assert [entry["dataset_id"] for entry in screened_entries(pinned, contract)] == ["toy-b"]
+    wrong = {"data": {"datasets_pinned": [{"dataset_id": "toy-b", "records_sha256": "0" * 64}]}}
+    with pytest.raises(ValueError, match="differs"):
+        screened_entries(wrong, contract)
+    missing = {"data": {"datasets_pinned": [{"dataset_id": "toy-c", "records_sha256": "0" * 64}]}}
+    with pytest.raises(ValueError, match="not in the training contract"):
+        screened_entries(missing, contract)

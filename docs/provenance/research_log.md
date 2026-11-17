@@ -5963,3 +5963,39 @@ positives come from the reference, negatives from 1990s GenBank clones.
   and the local `records.csv` hashes, where this machine holds them.
 - **State.** Nothing materialized, sent, or run. No other config, contract, gate, dataset, or
   partition changed.
+
+## R-234 · 2026-11-17 · Training contract v2 for the 36 prokaryotic datasets (draft, DEP-1)
+
+- **Request (project owner, 2026-11-17, "Sim, aqui").** Draft DEP-1 in the modeling stream.
+- **Draft.** `configs/prokaryotic_orig_common_training_v2.yaml` (`76a43a22…`), status
+  `draft_pending_owner_approval`, every gate false. It supersedes v1 once approved; v1
+  (`dd0fe1ec…`) stays unchanged because screening v1 pins it.
+  - **Scope.** 36 datasets: the 13 of build v3 with the v1 records hashes and the 23 iPro-MP
+    datasets of build v6, each with its build and analysis scope (30 primary, 6 sensitivity).
+    It pins evaluation protocol v6, eligibility manifests v5 and v4, dependency manifest v5,
+    homology grouping v2, and both builds with their states and audits. Manifest v6 is not
+    pinned: protocol v6 accepts no successor, and v6 adds only `recon` identities.
+  - **Rules.** Protocol v6 epochs (50, 15, lower-median epoch), its failure types (R-121),
+    final-fit A with C as sensitivity (R-189), run seeds, selection seed 42.
+  - **G1.** `cnnprom_table2` on the two CNNProm datasets, `cnnprom_usual` on the other 34 by
+    C1, and S1: 38 pairs and 2,280 fits. The pooled global entry of v1 is removed (R-180); the
+    transfer form gets its own contract after the E3 locks.
+  - **Host and reports.** RegulonDB on bioserver03 as in R-172; the GC-only and CDS-only
+    references, coding and intragenic strata, and rule (ii) sensitivity on every test panel.
+- **Code (no change of behaviour for v1 contracts).**
+  - `common_training.records_path_pattern`: an entry with a `build` key reads through
+    `records_path_patterns[build]`; entries without it use the shared v1 pattern.
+  - `g3_screening.screened_entries`: a screening config with `data.datasets_pinned` covers
+    only those datasets and fails when a pin is absent from the contract or its records hash
+    differs. Screening v1 has no such key and covers its whole contract as before.
+- **Screening v2.** `configs/capsprom_g3_screening_v2.yaml` now pins this contract in place of
+  `pending_DEP-1`; both are drafts without state.
+- **Tests.** `tests/test_prokaryotic_training_contract_v2.py` (pins, the 36 datasets against
+  manifests v4 and v5, scopes, v1 equality of the 13 entries, local records hashes, protocol v6
+  rules, G1 coverage and fit count); two fixture tests in `tests/test_g3_screening_runner.py`
+  (per-build reading, pinned subsets); the screening v2 test checks the contract pin and that
+  its 23 datasets resolve in the contract.
+- **Spec.** `specs/prokaryotic_orig_common_training.md`, section "Version 2";
+  `specs/modeling_methodology.md`, DEP-1 and the order of execution.
+- **State.** Nothing materialized, sent, or run. No approved contract, gate, dataset, or
+  partition changed.

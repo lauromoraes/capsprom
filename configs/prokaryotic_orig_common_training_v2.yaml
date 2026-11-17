@@ -1,0 +1,272 @@
+# Shared training contract for the 36 prokaryotic 81-nt datasets under evaluation
+# protocol v6 (DEP-1 of specs/modeling_methodology.md). Successor of
+# configs/prokaryotic_orig_common_training_v1.yaml, which stays unchanged because
+# configs/capsprom_g3_screening_v1.yaml pins it. Rationale: specs/prokaryotic_orig_common_training.md,
+# section "Version 2". Log R-234.
+contract:
+  name: prokaryotic-orig-common-training-v2
+  version: 2.0.0
+  status: draft_pending_owner_approval
+  research_log: R-234
+  specification: specs/prokaryotic_orig_common_training.md
+  supersedes: configs/prokaryotic_orig_common_training_v1.yaml
+  supersedes_sha256: dd0fe1ecf0b9872c0629a313e477c7ce6e77a46d9df566a9bbaf619712432ead
+  confirmatory_use_enabled: false
+  decision_labels:
+    established: fixed by an approved contract, spec, or log entry; cited in source
+    proposed: drafted here; binding only after owner approval
+    pending: unresolved or not implemented; blocks execution until closed
+  changes_from_v1:
+    - scope extends from the 13 datasets of grouped build v3 to the 36 of eligibility manifest v5 (13 of build v3 and 23 iPro-MP of build v6), R-162
+    - evaluation protocol v6 replaces v5; failure types of R-121 apply (protocol v6 replication.failure_types)
+    - the pooled global G1 entry is removed; the global setting is cluster-out transfer (R-180), with its own contract after the E3 locks
+    - G1 by coverage rule C1 extends to the 23 iPro-MP datasets (cnnprom_usual)
+    - the final-fit rule names strategy A as primary and C as a predeclared sensitivity (R-189)
+    - RegulonDB on bioserver03 for the CNNProm E. coli panels is established (R-172)
+    - reporting obligations of the data stream are carried (R-211, R-223, R-182)
+    - records are read per build; screening configs may restrict themselves to a pinned subset
+
+inherits:
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  evaluation_protocol_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  eligibility_manifest: configs/dataset_eligibility_manifest_v5.yaml
+  eligibility_manifest_sha256: 47dc35ffa6a4f5e3b64d4a029b6b5a845ff013fc5aa1c7967f18d1aa52244073
+  eligibility_manifest_note: protocol v6 names manifest v5 and accepts no successor; manifest v6 adds only recon identities, which this contract does not use
+  inherited_eligibility_manifest: configs/dataset_eligibility_manifest_v4.yaml
+  inherited_eligibility_manifest_sha256: 273d10026b8c3f52db090ca68db7e78f7219c54a8104eaa50553a1a90307dcf7
+  dependency_manifest: configs/dataset_dependency_manifest_v5.yaml
+  dependency_manifest_sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15
+  homology_grouping: configs/homology_grouping_v2.yaml
+  homology_grouping_sha256: 27209155266231afc75aca296fb5dcad4f824a49513cce2962289865854ea68c
+  builds:
+    v3:
+      dataset_build: configs/grouped_domain_window_build_v3.yaml
+      dataset_build_sha256: 7b61ca03d8fefef57901b6b3a179aa4c27137d2e1eb6a38ca8932588e6669549
+      build_state: data/processed/assembled_datasets/grouped_domain_window_v3/build_state.json
+      build_state_sha256: 266c5aebc0376087941211d187b417d1bfe37c4d5c6e781f4c709b9a23977b9e
+      build_audit: configs/grouped_build_v3_audit_v1.yaml
+      build_audit_sha256: fdbaa83b8920e70e288274bdc5c341454e8056ff4d4a04042939eb9b2257cd8b
+    v6:
+      dataset_build: configs/grouped_domain_window_build_v6.yaml
+      dataset_build_sha256: 50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0
+      build_state: data/processed/assembled_datasets/grouped_domain_window_v6/build_state.json
+      build_state_sha256: e4941a378b018971861fa0ae268764fbf7707a0ccab409fb5ae5b2029f57296d
+      build_audit: configs/grouped_build_v6_audit_v1.yaml
+      build_audit_sha256: 1241475b02c7efc24f3eaa6e9e6272d8924d96e1b94c05ebe115b022f86570f4
+  seed_policy: specs/seed_policy.md
+  model_groups: specs/model_group_selection_protocol.md
+  modeling_methodology: specs/modeling_methodology.md
+  cnnprom_baseline: specs/cnnprom_published_architecture_baseline.md
+
+science:
+  established:
+    question: >-
+      How do the model groups of the thesis compare on the 36 prokaryotic 81-nt
+      datasets under the common protocol, with homology-grouped partitions and the
+      source negatives, in the local setting?
+    inference_rules: configs/evaluation_protocol_v6.yaml
+    analysis_scopes: primary 30 datasets in 24 clusters; 6 sensitivity datasets added in a predeclared sensitivity (protocol v6, B2 of R-120)
+    comparability: not_comparable_with_the_source_studies_specs/dataset_condition_policy.md
+  proposed:
+    contrasts: as_fixed_by_specs/model_group_selection_protocol.md_and_specs/modeling_methodology.md_once_approved
+    g1_role: comparator_of_the_local_primary_contrast; the transfer form of G1 belongs to the transfer contract
+
+data:
+  established:
+    condition: orig
+    protocol: common
+    dataset_identity_pattern: <collection_id>.orig-common-v1
+    window: {length_nt: 81, upstream: 60, downstream: 20, tss_index: 60}
+    negatives: source_negatives_as_built_no_generated_controls
+    test_panel: the_test_partition_of_each_build_one_panel_per_dataset
+    records_path_patterns:
+      v3: data/processed/assembled_datasets/grouped_domain_window_v3/<dataset_id>/records.csv
+      v6: data/processed/assembled_datasets/grouped_domain_window_v6/<dataset_id>/records.csv
+    labels_changed: false
+    datasets:
+      - {dataset_id: cdbprom-prokaryotic-anabaena_sp, collection_id: cdbprom-anabaena-sp, build: v3, analysis_scope: primary, records_sha256: 49565c248c9a4355afe3b0478ddbe16fcff7f1a3f524ec70ecfb43943a168e58}
+      - {dataset_id: cdbprom-prokaryotic-bacillus_amyloliquefaciens, collection_id: cdbprom-bacillus-amyloliquefaciens, build: v3, analysis_scope: primary, records_sha256: 7be26d1f0d2de2061cef302eb3ba0c06384aa65ccd00622a9e10ac7a0fc0eae8}
+      - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae, collection_id: cdbprom-chlamydophila-pneumoniae, build: v3, analysis_scope: primary, records_sha256: 97e7d9ab99505767352a5dc34f0ac42f5ae856c8251a5600905d2387356d4050}
+      - {dataset_id: cdbprom-prokaryotic-corynebacterium_glutamicum, collection_id: cdbprom-corynebacterium-glutamicum, build: v3, analysis_scope: primary, records_sha256: ad1cf4c69523ebc84b64e335ec97f24e9aee86e64f8e9f9eefba9733e2bc8c59}
+      - {dataset_id: cdbprom-prokaryotic-helicobacter_pylori, collection_id: cdbprom-helicobacter-pylori, build: v3, analysis_scope: primary, records_sha256: 4c40d344dd7aed4b26993dc581bddbdc43a70275161eaa1fd31daba66a08efde}
+      - {dataset_id: cdbprom-prokaryotic-klebisiella_pneumoniae, collection_id: cdbprom-klebisiella-pneumoniae, build: v3, analysis_scope: primary, records_sha256: a9bbc6985fa876fc797661d3d4f1b7e940842fe230a3a7e363aeae3b9477495a}
+      - {dataset_id: cdbprom-prokaryotic-mycrobacterium_tuberculosis, collection_id: cdbprom-mycrobacterium-tuberculosis, build: v3, analysis_scope: primary, records_sha256: 0c03381a28fa4def24c589b027635cbb23a1cf6ee34e2cd8d2dbd9db8d09edd7}
+      - {dataset_id: cdbprom-prokaryotic-pseudonomas_aeruginosa, collection_id: cdbprom-pseudonomas-aeruginosa, build: v3, analysis_scope: primary, records_sha256: bc01f67dd6169c3a9ac579d5a837b25cb0446bcedaeb8909439fffe460f5a471}
+      - {dataset_id: cdbprom-prokaryotic-salmonella_typhimurium, collection_id: cdbprom-salmonella-typhimurium, build: v3, analysis_scope: primary, records_sha256: 2dbb34f899c9b344413d2f47f6384fd0c8a3ca7b876e47e5d38e8bd5f69cbd7a}
+      - {dataset_id: cdbprom-prokaryotic-streptomyces_coelicolor, collection_id: cdbprom-streptomyces-coelicolor, build: v3, analysis_scope: primary, records_sha256: d52ae0dd72adb73eab35ce8e60104992a9723d856b86ad8252821fdfa092c58b}
+      - {dataset_id: cdbprom-prokaryotic-synechocistis, collection_id: cdbprom-synechocistis, build: v3, analysis_scope: primary, records_sha256: 7ee6a232c76dc2f33162ba63a6f561c23236a014504c8bc9ed34f97d5375805b}
+      - {dataset_id: cnnprom-prokaryotic-Bacillus, collection_id: cnnprom-bacillus-subtilis, build: v3, analysis_scope: primary, records_sha256: 27bef4df80363afc8d1becaddfc5d2af2cb04ef1b3139cafae5a0501a5359580}
+      - {dataset_id: cnnprom-prokaryotic-Ecoli, collection_id: cnnprom-ecoli-sigma70, build: v3, analysis_scope: primary, records_sha256: 5b565b9f76b771ad503f8e95db316531b30305d212c0fb12555f0879e2489b5d}
+      - {dataset_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978, collection_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978, build: v6, analysis_scope: primary, records_sha256: c394971410dacc6638fd455d00f59f0c9ce42aae23a2c5b3056f28e826eb5ab5}
+      - {dataset_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110, collection_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110, build: v6, analysis_scope: primary, records_sha256: 07d81492dacb0d6159f9e549b4193bc825c31dfc41b80d7cac396a8b496e0141}
+      - {dataset_id: ipro-mp-03-burkholderia-cenocepacia-j2315, collection_id: ipro-mp-03-burkholderia-cenocepacia-j2315, build: v6, analysis_scope: primary, records_sha256: 85d3a18be62b61a1196ffd5a7ed4f53d0e533c41366a1ed70694473f3f447861}
+      - {dataset_id: ipro-mp-04-campylobacter-jejuni-rm1221, collection_id: ipro-mp-04-campylobacter-jejuni-rm1221, build: v6, analysis_scope: primary, records_sha256: afc97d8e60e079c4a8ba2bf93c5a0f82f8d4a255df534bdf44489c168f7caeb9}
+      - {dataset_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116, collection_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116, build: v6, analysis_scope: primary, records_sha256: 776c527b47752d400143074a4971f21d173f584555ff945b203f944ca2862143}
+      - {dataset_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176, collection_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176, build: v6, analysis_scope: primary, records_sha256: 79d83640e813c6e9b5cf625c29134abaa7bda8a4a743a4b25d3d48e2bd0dc588}
+      - {dataset_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168, collection_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168, build: v6, analysis_scope: primary, records_sha256: 18b6da0a402bcc7492e19984f0973dcf6e9cd40dbc84cf194a79d77196c7094f}
+      - {dataset_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129, collection_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129, build: v6, analysis_scope: primary, records_sha256: a91179cf6476820adcb65fcf3f44a8157b08451ebcb08a82f54913bd24347c8c}
+      - {dataset_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032, collection_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032, build: v6, analysis_scope: sensitivity, records_sha256: ed62976d64852a77c215b0c47842eb8acf861df55326d99b325cfa9d6b0c69fb}
+      - {dataset_id: ipro-mp-10-escherichia-coli-k-12-mg1655, collection_id: ipro-mp-10-escherichia-coli-k-12-mg1655, build: v6, analysis_scope: sensitivity, records_sha256: d3e82eabca40ebf7dd0722a460e12722eb4f17916a515cfce614bfc672ea9400}
+      - {dataset_id: ipro-mp-11-haloferax-volcanii-ds2, collection_id: ipro-mp-11-haloferax-volcanii-ds2, build: v6, analysis_scope: primary, records_sha256: 41f35649eb4aa2310f964bf04fe47ff2ee52303f1f3e17aca22fe44cdd79d593}
+      - {dataset_id: ipro-mp-12-helicobacter-pylori-26695, collection_id: ipro-mp-12-helicobacter-pylori-26695, build: v6, analysis_scope: sensitivity, records_sha256: 7d6ec6211acdcc7edcb9128704daaea1963d8cb00f28cf37f90735a85fcb6dff}
+      - {dataset_id: ipro-mp-13-nostoc-sp-pcc-7120, collection_id: ipro-mp-13-nostoc-sp-pcc-7120, build: v6, analysis_scope: sensitivity, records_sha256: 24c1676553d5086511f674ef997e338f7f0e9b4b9299d4622a74769142f43f94}
+      - {dataset_id: ipro-mp-14-paenibacillus-riograndensis-sbr5, collection_id: ipro-mp-14-paenibacillus-riograndensis-sbr5, build: v6, analysis_scope: primary, records_sha256: 54d3ed46c38a532728aa312d01279d29a295ec2305fc6dcd77b108009e24fcaf}
+      - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440, collection_id: ipro-mp-15-pseudomonas-putida-kt2440, build: v6, analysis_scope: primary, records_sha256: 5af0831f8ad68450b8beb381615956a886a0328641c359f68a874fcc3940a9a2}
+      - {dataset_id: ipro-mp-16-shigella-flexneri-5a-m90t, collection_id: ipro-mp-16-shigella-flexneri-5a-m90t, build: v6, analysis_scope: sensitivity, records_sha256: 740649657dfc7501bb95547f7c881c042f9fc9daf98b1191878424e4756fa159}
+      - {dataset_id: ipro-mp-17-sinorhizobium-meliloti-1021, collection_id: ipro-mp-17-sinorhizobium-meliloti-1021, build: v6, analysis_scope: primary, records_sha256: ef21c70e4f05319c3fb3fe349edfd30dd3107a3a036c4749a793435225125bb2}
+      - {dataset_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2, collection_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2, build: v6, analysis_scope: primary, records_sha256: b8a98452b6408120c02b34df689f678cd8599fe2f6a41c6e8e13098b9e27fe8b}
+      - {dataset_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228, collection_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228, build: v6, analysis_scope: primary, records_sha256: 54ad2e0543af11761370bea4ac2a52862e418f003e60189356e66f38e715be2f}
+      - {dataset_id: ipro-mp-20-synechococcus-elongatus-pcc-7942, collection_id: ipro-mp-20-synechococcus-elongatus-pcc-7942, build: v6, analysis_scope: primary, records_sha256: 94d380cd7221bb685ceb71d0ef64e09dceb0fc3be465b8205ba69a8f53999e6f}
+      - {dataset_id: ipro-mp-21-thermococcus-kodakarensis-kod1, collection_id: ipro-mp-21-thermococcus-kodakarensis-kod1, build: v6, analysis_scope: primary, records_sha256: b595926f73d69a3bcb078cf2ad31b3b2209b3ff878b8c4625c5cbbc79a1f9964}
+      - {dataset_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100, collection_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100, build: v6, analysis_scope: primary, records_sha256: cd6a52cf176333198c295f064408fdffd60c5d46b25dffb23e35274a547e381a}
+      - {dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168, collection_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168, build: v6, analysis_scope: sensitivity, records_sha256: 52fddbf24ed5715a3957b27fe6479f596986208dd174b2481236afaad5d2dc4b}
+  proposed:
+    materialized_dataset_id: <collection_id>.orig-common-v1
+    materialized_root: data/interim/prokaryotic_orig_common_training_v2
+    writer: src/capsprom/data/pilot_panels.py:write_condition
+    negative_family: source_class_column_of_records_csv
+    reader: src/capsprom/data/common_training.py:read_build_records; checks the pinned records hash and stops on any partition other than test and train:0 to train:4
+    materializer: src/capsprom/data/common_training.py:materialize_common_training; reads each entry through records_path_patterns[entry.build]; blocked unless materialization_enabled is true or an exact release opens only that gate
+    subsets: a screening or execution config may name a pinned subset of these datasets; each named entry must carry this contract's records hash
+
+partitioning:
+  established:
+    method: stratified_group_k_fold_over_homology_groups
+    groups_stay_together: homology_group_of_the_dataset_build
+    partitions_inherited_from: records.partition
+    test_fraction: 0.2
+    assignment_seed: 42
+    inner_folds: 5
+    inner_fold_seed: 42
+    cross_partition_edges: 0
+    cross_partition_audit: [F-156, F-181]
+    test_used_for_selection: false
+  proposed:
+    fold_manifest_source: fold_column_of_the_materialized_dataset
+    runner_key: protocol.fold_manifest_root
+    rationale: runner.write_fold_manifest ignores homology groups, so it is not used here
+
+seeds:
+  established:
+    run_seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+    partition_seed: 42
+    bootstrap_seed: 20260715
+    failed_seed_policy: report_do_not_replace
+    failure_types: protocol v6 replication.failure_types (R-121 rule 1); an infrastructure failure may rerun the same seed and configuration with the reason recorded
+    deterministic_models_run_once: true
+    reserve_block_activated: false
+    selection_seed: 42 for every trial of a searching group, decision D4 (R-150)
+
+models:
+  established:
+    g1_cnnprom:
+      model_name: cnnprom_layered
+      specification: specs/cnnprom_published_architecture_baseline.md
+      decisions: [R-122, R-123, R-129, R-149, R-172]
+      input: {encoding: one_hot, k: 1, sequence_length: 81, channels: 4}
+      dense_units: 128
+      search: none
+      configurations:
+        - label: cnnprom_table2
+          role: table2_row_on_its_own_collection
+          dataset_layers:
+            cnnprom-prokaryotic-Ecoli: [[100, 7, 0], [150, 21, 12]]
+            cnnprom-prokaryotic-Bacillus: [[100, 15, 2], [250, 17, 2]]
+        - label: cnnprom_usual
+          role: coverage_rule_c1
+          layers: [[200, 21, 2]]
+          datasets: the_11_cdbprom_datasets_and_the_23_ipro_mp_datasets
+        - label: cnnprom_usual
+          role: sensitivity_s1
+          layers: [[200, 21, 2]]
+          datasets: [cnnprom-prokaryotic-Ecoli, cnnprom-prokaryotic-Bacillus]
+      parameters: {cnnprom_table2_ecoli: 395236, cnnprom_table2_bacillus: 687736, cnnprom_usual: 785386}
+      decision: raw_score_argmax
+      exact_tie_class: 0
+    capsprom_reference:
+      contract: configs/capsprom_basic_canonical_gpu_execution_v4.yaml
+      role: starting trial of every G3 study and descriptive arm (M-12, specs/modeling_methodology.md)
+  pending:
+    g0_g2a_g3: >-
+      Defined by their group contracts under specs/model_group_selection_protocol.md and
+      specs/modeling_methodology.md. This contract fixes only what they share. The G3
+      space is frozen after screenings v1 and v2 (M-11, R-232).
+    transfer: >-
+      Cluster-out pretraining and fine-tuning (R-180 to R-188, R-232) get their own
+      contract after the E3 locks. It pins this contract for the fine-tuning data and
+      exclusion contract v3 for the pools.
+
+training:
+  established:
+    selection_metric: inner_validation_mcc
+    epoch_rule: lower_median_fold_best_epoch
+    epoch_rule_scope: dataset_model_configuration_seed
+    maximum_epochs: 50
+    patience: 15
+    final_fit: fixed_selected_epoch_on_all_training_rows
+    final_fit_strategy: A primary; C (mean positive score of the five inner-fold best checkpoints) as a predeclared sensitivity with no confirmatory p-value (R-189)
+    checkpoints: best_and_latest_per_job_written_atomically
+    resume: plan_state_json_with_file_lock_updated_after_each_job
+    new_state_path_on_any_contract_change: true
+    g1_cnnprom:
+      runner: src/capsprom/canonical_neural.py
+      runner_contract_version: 7
+      device: cuda
+      batch_size: 16
+      optimizer: adam
+      learning_rate: 0.001
+      learning_rate_schedule: fixed
+      reconstruction_weight: 0.0
+      choices: D1_to_D10_of_specs/cnnprom_baseline_pilot.md
+    remote_host:
+      host: bioserver03
+      regulondb: CNNProm E. coli training and test panels may go to bioserver03, never an acquired RegulonDB file (R-152, R-172); nothing is sent before the run is authorized
+      policy: configs/capsprom_remote_usage_policy_v3.yaml
+  proposed:
+    g1_planned_fits: 2280 (38 dataset-configuration pairs, x 10 seeds x (5 folds + 1 final))
+    g1_execution_contracts:
+      - one per Table 2 dataset with label cnnprom_table2 (2 contracts)
+      - one with label cnnprom_usual over all 36 datasets, covering C1 and S1
+    g1_execution_contract_reason: the runner takes one architecture per contract, and job keys name no model
+    execution: bounded_release_under_configs/capsprom_remote_usage_policy_v3.yaml
+
+evaluation:
+  established:
+    rules: configs/evaluation_protocol_v6.yaml
+    primary_metric: matthews_corrcoef
+    primary_threshold: 0.5
+    bootstrap_unit: homology_group
+    cross_dataset_unit: audited_dependency_cluster
+    persist_row_predictions: true
+    selection_use_of_test_results: forbidden
+    descriptive_reports_on_every_test_panel:
+      - GC-only and CDS-only one-feature references fitted on training rows only, MCC and AUROC (R-052, R-211)
+      - coding and non-coding strata, and intragenic and intergenic positives against all negatives, with a mixed stratum and a 30-per-class minimum (R-223, specs/negative_control_protocol_v2.md section 6)
+      - the rule (ii) sensitivity without test records that have a neighbour in another cluster's test partition (R-182, F-209)
+      - the sensitivity-scope datasets and the per-source reading of protocol v6, beside the primary analysis
+  proposed:
+    g1_reporting: labels cnnprom_table2 and cnnprom_usual reported as separate strata; S1 reported beside the Table 2 rows
+
+tracking:
+  established:
+    backend: mlflow
+    parent_child_runs: true
+  proposed:
+    tracking_uri: sqlite:///outputs/prokaryotic_orig_common_v2/mlflow.db
+    experiment_name_pattern: capsprom-prokaryotic-orig-common-v2-<configuration_label>
+    reason: job keys name the dataset, seed, and fold but not the model
+    parent_tags: [contract_sha256, training_contract_sha256, eligibility_manifest_sha256, git_commit]
+    child_params: [dataset_id, model, configuration_label, seed, fold, train_sha256, fold_manifest_sha256]
+
+open_items:
+  - owner approval of this contract
+  - the G3 space after screenings v1 and v2 (M-11, M-17), and the G0 grid (M-6), for their group contracts
+  - the execution gates of evaluation protocol v6
+  - the transfer contract, after the E3 locks
+
+execution_gates:
+  owner_contract_approval: false
+  materialization_enabled: false
+  training_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

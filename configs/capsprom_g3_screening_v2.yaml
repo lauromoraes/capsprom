@@ -33,13 +33,14 @@ inherits:
   dataset_build_sha256: 50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0
   build_state: data/processed/assembled_datasets/grouped_domain_window_v6/build_state.json
   build_state_sha256: e4941a378b018971861fa0ae268764fbf7707a0ccab409fb5ae5b2029f57296d
-  training_contract: pending_DEP-1
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: 76a43a22bbbbd893d3a44fcede6ed788c0590256591d3a38e8a37a71f712c3ef
   training_contract_note: >-
-    The screening runner materializes and pins datasets through a training contract.
-    The 23 iPro-MP datasets have none yet: the successor of
-    configs/prokaryotic_orig_common_training_v1.yaml under evaluation protocol v6
-    (DEP-1). Its path and hash are pinned here before owner approval, and its dataset
-    list and records hashes must equal the data block below.
+    DEP-1, pinned in R-234 while both files are drafts. The contract covers the 36
+    datasets; this screening covers the 23 iPro-MP datasets of data.datasets_pinned,
+    and the runner checks each pin against the contract's records hash
+    (g3_screening.screened_entries). Materialization under the contract writes all 36;
+    the 13 of screening v1 stay pinned to contract v1.
   protocol: specs/model_group_selection_protocol.md
   seed_policy: specs/seed_policy.md
 
@@ -124,7 +125,7 @@ execution:
 
 pending:
   - owner approval of this config
-  - the DEP-1 training contract for the 23 iPro-MP datasets, its pin here, and its materialization
+  - owner approval of the training contract v2 (DEP-1) and an authorized materialization under it
   - an authorized bounded release for bioserver03
   - the joint screening analysis of v1 and v2 under rule A of M-17
 

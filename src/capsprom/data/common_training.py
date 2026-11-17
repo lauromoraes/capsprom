@@ -46,6 +46,14 @@ def read_build_records(path: Path, expected_sha256: str) -> list[PanelRecord]:
     return records
 
 
+def records_path_pattern(data: Mapping[str, Any], entry: Mapping[str, Any]) -> str:
+    """Return the records path pattern of one entry: per build (v2 contracts) or shared (v1)."""
+
+    if "build" in entry:
+        return data["records_path_patterns"][entry["build"]]
+    return data["records_path_pattern"]
+
+
 def materialized_dataset_id(contract: Mapping[str, Any], entry: Mapping[str, Any]) -> str:
     pattern = contract["data"]["proposed"]["materialized_dataset_id"]
     return pattern.replace("<collection_id>", entry["collection_id"])
@@ -83,7 +91,7 @@ def materialize_common_training(
     output_root = root / contract["data"]["proposed"]["materialized_root"]
     written = {}
     for entry in data["datasets"]:
-        records_path = root / data["records_path_pattern"].replace("<dataset_id>", entry["dataset_id"])
+        records_path = root / records_path_pattern(data, entry).replace("<dataset_id>", entry["dataset_id"])
         records = read_build_records(records_path, entry["records_sha256"])
         dataset_id = materialized_dataset_id(contract, entry)
         written[dataset_id] = write_condition(records, output_root / dataset_id, dataset_id)

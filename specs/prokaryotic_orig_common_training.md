@@ -73,3 +73,33 @@ Job keys name no model, so each label gets its own MLflow experiment.
 3. The execution gates of evaluation protocol v5.
 4. RegulonDB: the CNNProm *E. coli* panels derive from RegulonDB, so running them on a
    remote host needs the owner's decision under `docs/regulondb_license_compliance.md`.
+
+## Version 2 (draft, log R-234)
+
+`configs/prokaryotic_orig_common_training_v2.yaml` is the successor for the 36 prokaryotic
+datasets under evaluation protocol v6 (DEP-1 of `specs/modeling_methodology.md`). It is a
+draft pending owner approval, with every gate closed. Version 1 stays unchanged and
+approved, because `configs/capsprom_g3_screening_v1.yaml` pins it.
+
+What changes from version 1:
+
+- **Scope.** The 13 datasets of grouped build v3 (eligibility manifest v4, same records
+  hashes as version 1) and the 23 iPro-MP datasets of grouped build v6 (eligibility
+  manifest v5), each entry with its build and analysis scope: 30 primary datasets in 24
+  clusters and 6 sensitivity datasets. Protocol v6 names manifest v5 and accepts no
+  successor; manifest v6 adds only `recon` identities, which this contract does not use.
+- **Rules.** Evaluation protocol v6, with its failure types (R-121). The final fit is
+  strategy A, with C as a predeclared sensitivity (R-189).
+- **G1.** `cnnprom_table2` on CNNProm *E. coli* and *B. subtilis*, `cnnprom_usual` on the
+  other 34 datasets by C1, and S1 on the two CNNProm datasets: 38 dataset-configuration
+  pairs and 2,280 fits. The pooled global entry is removed, because cluster-out transfer
+  replaced the pooled setting (R-180); transfer gets its own contract after the E3 locks.
+- **Host.** CNNProm *E. coli* panels may go to bioserver03, never an acquired RegulonDB
+  file (R-172).
+- **Reports.** Every test panel carries the GC-only and CDS-only references, the coding and
+  intragenic strata, and the rule (ii) sensitivity (R-211, R-223, R-182).
+- **Reading and subsets.** Each entry is read through the records path of its build
+  (`common_training.records_path_pattern`). A screening config may name a pinned subset;
+  `g3_screening.screened_entries` checks each pin against the contract's records hash.
+  Screening v2 (`configs/capsprom_g3_screening_v2.yaml`) pins this contract and screens the
+  23 iPro-MP datasets.

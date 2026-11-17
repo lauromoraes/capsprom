@@ -78,6 +78,31 @@ def point_contract(config: Mapping[str, Any], point: Mapping[str, Any]) -> dict[
     }
 
 
+def screened_entries(
+    config: Mapping[str, Any], contract: Mapping[str, Any]
+) -> list[Mapping[str, Any]]:
+    """Return the contract entries this screening covers, in contract order.
+
+    Without `data.datasets_pinned` the screening covers every dataset of the contract
+    (screening v1). With it, only the named datasets, and each pin must carry the
+    contract's records hash.
+    """
+
+    entries = list(contract["data"]["established"]["datasets"])
+    pinned = config["data"].get("datasets_pinned")
+    if pinned is None:
+        return entries
+    by_id = {entry["dataset_id"]: entry for entry in entries}
+    for item in pinned:
+        entry = by_id.get(item["dataset_id"])
+        if entry is None:
+            raise ValueError(f"{item['dataset_id']} is not in the training contract")
+        if entry["records_sha256"] != item["records_sha256"]:
+            raise ValueError(f"records hash of {item['dataset_id']} differs from the training contract")
+    names = {item["dataset_id"] for item in pinned}
+    return [entry for entry in entries if entry["dataset_id"] in names]
+
+
 def prepare_screening_plan(config_path: Path, root: Path, output_dir: Path) -> dict[str, Any]:
     """Pin the config, training contract, and materialized training files in a plan."""
 
@@ -88,7 +113,7 @@ def prepare_screening_plan(config_path: Path, root: Path, output_dir: Path) -> d
     contract = _load(contract_path)
     materialized_root = root / contract["data"]["proposed"]["materialized_root"]
     datasets = []
-    for entry in contract["data"]["established"]["datasets"]:
+    for entry in screened_entries(config, contract):
         dataset_id = materialized_dataset_id(contract, entry)
         folder = materialized_root / dataset_id
         train = sorted(folder.glob(f"{dataset_id}-p-*-train.csv"))
