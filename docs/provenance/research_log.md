@@ -6188,3 +6188,25 @@ positives come from the reference, negatives from 1990s GenBank clones.
   disconnect-safe launcher writes its exit code, and the job is registered in
   `manifests/remote_jobs.json`. Transfer hashes and the start are logged in the next entry.
 - **Unchanged.** The sweep is descriptive, selects nothing, and reads no test row.
+
+## R-242 · 2026-11-17 · Learning-rate by batch-size sweep transferred and started
+
+- **Transfer (R-241).** Host bioserver03, `~/workspace/capsprom_lr_batch_sweep_v1`, a new folder.
+  - **Code.** Commit `3cce3c4`, sent as an LF `git archive` (`fc632f31…`) and verified file by
+    file by SHA-256 (879 files). The archive has no CR in `configs/`, `src/`, or `scripts/`; a
+    few documentation and requirements files are stored with CRLF in git itself and are not
+    read by the run.
+  - **Data.** No data file was sent. The three pilot P train-only `records.csv` copies and the
+    pilot P outputs are symlinked from `~/workspace/capsprom_modeling_pilot_p_v1`; the copies
+    match R-229 (`dde9d56e…`, `053e0ba9…`, `6e0a9c6a…`). No test row and no acquired RegulonDB
+    file is on the host.
+- **Plan.** `prepare` wrote 144 units of 5 fold jobs (`plan_state.json` `bc1ea5a3…`), pinning
+  config `be921b31…` and the three records files.
+- **Start.** 23:26:31 UTC, `run_sweep.sh` under `nohup setsid` (python pid 1204128) on the RTX
+  3060, log `logs/run.log`, exit code to `logs/exit_code`. Registered in
+  `manifests/remote_jobs.json` as `capsprom-lr-batch-sweep-v1`. At 23:28:08 UTC, 7 of 720 jobs
+  were completed. The A0 import from pilot P happens when the run reaches the reference cell
+  and is checked in the outcome entry.
+- **Next.** When the run ends: bring back `plan_state.json` checksum-verified, run `summarize`,
+  log the result, and then the screening v2 release (R-238, R-240) can be authorized. Host disk
+  had 43 GB free at start.
