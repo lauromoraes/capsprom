@@ -5547,3 +5547,36 @@ positives come from the reference, negatives from 1990s GenBank clones.
     the exclusion.
   - **Removal by label.** It is reported because a label-skewed removal changes the test
     class balance, which affects AP more than AUROC.
+
+## R-221 · 2026-11-16 · Residual test-dependence audit executed (exclusion contract v3)
+
+- **Run.** bioserver03, 01:15:44 to 01:16:07 UTC on 2026-11-17, exit 0, 23 s.
+  - Code from commit `f6b430f`, copied as an LF `git archive` and verified file by file (855
+    files).
+  - Every pin matched: the records digest, the edge table, the search state, the ledger
+    state, and each pool file against its ledger hash.
+- **First attempt refused (01:11:17 UTC).** Some record ids hold spaces. `read_pools` split
+  pool files on whitespace, so the pool hash check failed before any report was written. The
+  pool files were intact: their file hashes match the ledger state. Commit `f6b430f` reads
+  them by line and adds a regression test.
+- **Result (F-209).**
+  - **Removal.** Rule (ii) would drop 0.41% of the `orig-common-v1` test records and 0.14%
+    of the `recon` test records, at most 1.1% of any one dataset.
+  - **Pool overlap.** Median Jaccard 0.93.
+- **Outputs.**
+  - **On the host, not committed.** The removal lists (`removed/<identity>.txt`, `4ad483a1…`
+    and `a2061755…`).
+  - **Committed copies.** The state (`15023ada…`) and the three count tables.
+- **Reading, under the rules fixed in R-182 and R-220.**
+  - **Primary analysis.** Unchanged.
+  - **Rule (ii) sensitivity.** It will filter few records, so it can change little. The
+    removed `orig-common-v1` records are mostly negatives (244 of 293), which shifts test
+    class balance by at most a few tenths of a point.
+  - **Pool overlap.** High, as expected by construction. The cluster bootstrap accounts for
+    it.
+  - **Positive-negative pairs.** 54 pairs join a positive in one cluster's test set to a
+    negative in another's. This is a label disagreement across sources for near-identical
+    windows. It is reported here and not acted on; it does not change any label.
+- **Still closed.**
+  - Pretraining, which also waits on R-163 point 2b.
+  - Test evaluation.

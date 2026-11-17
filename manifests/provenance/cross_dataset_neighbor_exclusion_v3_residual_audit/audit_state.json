@@ -1,0 +1,33 @@
+{
+  "code_commit": "f6b430f",
+  "contract_sha256": "bde9d1a558a003a900f4a1ebc5b065a515df7db12724fde811a6d6228c08283e",
+  "edges_sha256": "27ff50ec3d39991a496bfae66bc5fc5b439533d2fdd37757da6235d003970562",
+  "ledger_state_sha256": "79764d3c623cbaf9bbcd8ead7fb0069efbc2f3fc555f9d5c4210dd4cfcbc1c5d",
+  "records_sha256": "da86ffcccc801cd11e38c0426a9fbb6c916308a7002d7828ff74cb0a4729921f",
+  "release": "configs/cross_dataset_neighbor_exclusion_v3_residual_audit_release_v1.yaml",
+  "release_sha256": "14224b50f7b2a576ef14a7334ac1d79ee4e083d0add50e4d04b3ad1f10279373",
+  "removed": {
+    "orig-common-v1": {
+      "records": 293,
+      "sha256": "4ad483a168b64a3a9dd026d60f85c64c636f286239d25009cbe0fb53cfcf913b"
+    },
+    "recon": {
+      "records": 69,
+      "sha256": "a2061755835b458134079ae0071dd1a1b0b9c904d048d1b5e3b8ec960c4bbf54"
+    }
+  },
+  "reports": {
+    "pool_overlap.csv": {
+      "rows": 276,
+      "sha256": "71f73604ae2ce30b5c3502f8f2a99256f3f866d1aba9a0d87fbc665648b7b176"
+    },
+    "test_pairs.csv": {
+      "rows": 96,
+      "sha256": "521ca300baaf4b7568143cc39c60a474ad84ccc359e36f7f60dc98c3acfbfef6"
+    },
+    "test_removal.csv": {
+      "rows": 72,
+      "sha256": "089bf35ec47074f18352e4dc07c13f5e6f73ea6db63b6538430fd9d7789bcd8e"
+    }
+  }
+}
