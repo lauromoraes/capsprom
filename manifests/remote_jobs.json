@@ -707,9 +707,31 @@
       "research_log": "R-171",
       "exit_code": 0,
       "outcome": "5 datasets complete, 0 cross-partition edges each; crossing exclusions: human 4, mouse non-TATA 2, arabidopsis non-TATA 1, others 0; outputs remain on bioserver03"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/modeling_pilot_p_v1"
+      ],
+      "command": "bash ./run_pilot.sh (PYTHONPATH=src /usr/bin/time -v ~/.conda/envs/capsprom-py313/bin/python scripts/run_modeling_pilot.py run --release configs/modeling_pilot_p_release_v1.yaml)",
+      "configuration": "configs/modeling_pilot_p_release_v1.yaml",
+      "job_id": "modeling-pilot-p-v1",
+      "exit_code_path": "logs/run.log (final exit= line)",
+      "finished_at_utc": "2026-11-17T14:49:31Z",
+      "last_checked_at_utc": "2026-11-17T23:12:59Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "Registered after start (R-229 omitted it). At last check 245 of 315 fold jobs completed, 70 pending. The launcher writes no exit-code file; its exit status is the final 'exit=' line of logs/run.log. Checked 2026-11-17T23:12:59Z (R-239): process gone, exit=0 at 14:49:31Z, 315 of 315 fold jobs completed; plan_state.json (5f164ef1...) copied back and hash-matched. Host outputs and train-only copies are kept for the R-231 sweep, which reuses them.",
+      "remote_process_id": 1201111,
+      "result_paths": [
+        "outputs/modeling_pilot_p_v1/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-17T11:49:00Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/capsprom_modeling_pilot_p_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-10T00:00:41Z"
+  "updated_at_utc": "2026-11-17T23:12:59Z"
 }

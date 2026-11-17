@@ -660,15 +660,16 @@ the reference configuration and training rows, so it depends on none of E0 to E2
 7. Test evaluation of the predeclared contrasts, then E11 and E12.
 8. E13 and E14 as later stages.
 
-### Modeling pilot P (approved, running)
+### Modeling pilot P (approved, completed)
 
 - **State.** Approved as written (M-15, R-226). Contract
   `configs/modeling_pilot_p_v1.yaml` (`8baf02fc…`) and release
   `configs/modeling_pilot_p_release_v1.yaml`, which opens only the training gate
   (R-227, R-228). Started on bioserver03 on 2026-11-17 at 11:49 UTC from commit
   `86b640d`, with 63 units and 315 fold jobs on train-only copies (R-229). Only
-  `plan_state.json` comes back; `decide` applies the promotion rule and the outcome gets
-  its own log entry. No result exists yet.
+  `plan_state.json` came back hash-matched; all 315 jobs completed. Outcome (R-239,
+  F-213): **A4 promoted** to E10, with A6 as its information control; A1, A2, A3, and
+  A5 not promoted, so E9 has no promoted arm.
 - **Purpose.** Decide which variants of Part 2 are worth the cost of the full matrix,
   before the matrix grows. It selects nothing for the primary contrasts.
 - **Data.** The three datasets of the final-fit pilot, chosen there by size and fold

@@ -6090,3 +6090,34 @@ positives come from the reference, negatives from 1990s GenBank clones.
   release with only its gate open, and that the record's training and fold rows equal the
   config's per-dataset training rows.
 - **State.** Nothing sent or run. No contract, config, or gate changed.
+
+## R-239 · 2026-11-17 · Modeling pilot P outcome: A4 promoted
+
+- **Request (project owner, 2026-11-17, "Verifique").** Check the registered pilot P job.
+- **Check.** bioserver03 at 23:12:59 UTC: process 1201111 gone; `logs/run.log` ends with exit
+  status 0 at 14:49:31 UTC; GPU idle. `plan_state.json` (`5f164ef1…`) was copied to
+  `outputs/remote_snapshots/modeling_pilot_p_v1/` (ignored path) and matched the host hash. It
+  pins config `8baf02fc…`; all 63 units and 315 fold jobs are `completed`, none failed. No test
+  row was read.
+- **Decision rule applied.** `scripts/run_modeling_pilot.py decide` with the rule of R-226
+  (`decision.json` `596634e8…`). Values in F-213.
+  - **Promoted:** A4, the multi-branch CapsProm with one-hot and the 3-mer and GC vector
+    branch fused at the capsule set. A4 − A0 is +0.010, +0.030, and +0.026, and A4 − A6 is
+    −0.006, +0.042, and +0.031, so both readings meet the rule (two datasets at or above
+    δ = 0.01, none below −δ).
+  - **Not promoted:** A1 and A2 (embeddings), A3 (frozen physicochemical table), A5 (decision-level
+    fusion; A5 − A4 is negative in all three datasets).
+- **Reading, descriptive only.** A1 adds no capacity over A0 and still moves by −0.014 to −0.031,
+  so differences near δ are within reparameterization noise at three seeds. A4 against A6 in
+  *C. pneumoniae* is −0.006, so the information gain of the second input rests on the two larger
+  datasets. A3 − A2 is positive in all three (+0.021, +0.031, +0.001), but A3 does not beat A0 by
+  the rule. Nothing here is reported as performance.
+- **Effect.** A4 enters E10 as an ablation at each G3 lock, with A6 as its information control
+  (specs/modeling_methodology.md, Part 2 and Part 4). E9 has no promoted arm; R3c and trinucleotide
+  tokens stay deferred, as the recommendation of that spec conditioned them on A2 or A3 moving.
+  Whether A4 becomes a candidate variant with its own study is a separate owner decision.
+- **Registry.** The `modeling-pilot-p-v1` entry of `manifests/remote_jobs.json` is now
+  `completed` with its finish time and check.
+- **Retention.** Checkpoints and the train-only copies stay on the host, because the R-231 sweep
+  reuses the A0 jobs and copies. Their removal follows that sweep or an owner decision.
+- **State.** No contract, config, gate, dataset, or partition changed.
