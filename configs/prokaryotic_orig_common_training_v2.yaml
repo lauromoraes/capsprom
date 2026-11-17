@@ -6,7 +6,10 @@
 contract:
   name: prokaryotic-orig-common-training-v2
   version: 2.0.0
-  status: draft_pending_owner_approval
+  status: design_approved_execution_blocked
+  approved_on: 2026-11-17
+  approved_by: project_owner
+  approval_log: R-235
   research_log: R-234
   specification: specs/prokaryotic_orig_common_training.md
   supersedes: configs/prokaryotic_orig_common_training_v1.yaml
@@ -259,13 +262,13 @@ tracking:
     child_params: [dataset_id, model, configuration_label, seed, fold, train_sha256, fold_manifest_sha256]
 
 open_items:
-  - owner approval of this contract
+  - materialization, training, final fits, and test evaluation, each through its own authorized release
   - the G3 space after screenings v1 and v2 (M-11, M-17), and the G0 grid (M-6), for their group contracts
   - the execution gates of evaluation protocol v6
   - the transfer contract, after the E3 locks
 
 execution_gates:
-  owner_contract_approval: false
+  owner_contract_approval: true
   materialization_enabled: false
   training_enabled: false
   final_fits_enabled: false

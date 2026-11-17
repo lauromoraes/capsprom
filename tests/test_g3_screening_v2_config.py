@@ -37,7 +37,10 @@ def test_tracking_and_outputs_are_separate_from_v1():
 
 def test_gates_are_closed_and_test_is_never_read():
     config = _load(CONFIG)
-    assert not any(config["execution_gates"].values())
+    gates = dict(config["execution_gates"])
+    assert gates.pop("owner_config_approval") is True
+    assert config["screening"]["status"] == "design_approved_execution_blocked"
+    assert gates and not any(gates.values())
     assert config["screening"]["confirmatory_use_enabled"] is False
     assert config["data"]["test_partitions_read"] is False
 

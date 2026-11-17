@@ -74,11 +74,11 @@ Job keys name no model, so each label gets its own MLflow experiment.
 4. RegulonDB: the CNNProm *E. coli* panels derive from RegulonDB, so running them on a
    remote host needs the owner's decision under `docs/regulondb_license_compliance.md`.
 
-## Version 2 (draft, log R-234)
+## Version 2 (approved, logs R-234 and R-235)
 
 `configs/prokaryotic_orig_common_training_v2.yaml` is the successor for the 36 prokaryotic
-datasets under evaluation protocol v6 (DEP-1 of `specs/modeling_methodology.md`). It is a
-draft pending owner approval, with every gate closed. Version 1 stays unchanged and
+datasets under evaluation protocol v6 (DEP-1 of `specs/modeling_methodology.md`). It is
+approved in design (R-235), with every execution gate closed. Version 1 stays unchanged and
 approved, because `configs/capsprom_g3_screening_v1.yaml` pins it.
 
 What changes from version 1:

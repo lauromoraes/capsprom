@@ -5999,3 +5999,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `specs/modeling_methodology.md`, DEP-1 and the order of execution.
 - **State.** Nothing materialized, sent, or run. No approved contract, gate, dataset, or
   partition changed.
+
+## R-235 · 2026-11-17 · Training contract v2 and G3 screening v2 approved
+
+- **Decision (project owner, 2026-11-17, "Aprovar ambos").** Approved as drafted in R-233 and
+  R-234, before any screening score, search, or test result:
+  - `configs/prokaryotic_orig_common_training_v2.yaml`, SHA-256 `a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94`;
+  - `configs/capsprom_g3_screening_v2.yaml`, SHA-256 `2f30c4cc9e0f97f3c89a2cb3f17d38aaf29f5b9e3e2f7dee71976438d3be6e44`, which pins that contract.
+- **Changes.** Both files have status `design_approved_execution_blocked`, `approved_on`
+  2026-11-17, `approved_by` project_owner, and `approval_log` R-235. Only
+  `owner_contract_approval` and `owner_config_approval` open. The screening re-pins the
+  contract hash, which changed with the approval fields; no rule, dataset, pin, or count
+  changed. DEP-1 is met in design.
+- **Still closed.** Materialization, training, final fits, and test evaluation under the
+  contract; materialization and screening under the screening config. Each needs its own
+  authorized release, and once either file has state a change means a new version.
+- **Next, each authorized separately.** A materialization release for contract v2 (36
+  datasets, local), then a screening v2 release for bioserver03 with train-only copies, after
+  pilot P and the R-231 sweep if the GPU is shared.

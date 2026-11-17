@@ -27,10 +27,13 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def test_draft_with_every_gate_closed():
+def test_approved_with_every_execution_gate_closed():
     contract = _load(CONTRACT)
-    assert contract["contract"]["status"] == "draft_pending_owner_approval"
-    assert not any(contract["execution_gates"].values())
+    assert contract["contract"]["status"] == "design_approved_execution_blocked"
+    assert contract["contract"]["approval_log"] == "R-235"
+    gates = dict(contract["execution_gates"])
+    assert gates.pop("owner_contract_approval") is True
+    assert gates and not any(gates.values())
     assert contract["contract"]["confirmatory_use_enabled"] is False
     assert _sha256(V1) == contract["contract"]["supersedes_sha256"]
 

@@ -8,7 +8,10 @@
 screening:
   name: capsprom-g3-screening-v2
   version: 2.0.0
-  status: draft_pending_owner_approval
+  status: design_approved_execution_blocked
+  approved_on: 2026-11-17
+  approved_by: project_owner
+  approval_log: R-235
   research_log: R-233
   decision_log: R-232
   role: exploratory_range_finding_only
@@ -34,9 +37,9 @@ inherits:
   build_state: data/processed/assembled_datasets/grouped_domain_window_v6/build_state.json
   build_state_sha256: e4941a378b018971861fa0ae268764fbf7707a0ccab409fb5ae5b2029f57296d
   training_contract: configs/prokaryotic_orig_common_training_v2.yaml
-  training_contract_sha256: 76a43a22bbbbd893d3a44fcede6ed788c0590256591d3a38e8a37a71f712c3ef
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
   training_contract_note: >-
-    DEP-1, pinned in R-234 while both files are drafts. The contract covers the 36
+    DEP-1, pinned in R-234 and approved with this config in R-235. The contract covers the 36
     datasets; this screening covers the 23 iPro-MP datasets of data.datasets_pinned,
     and the runner checks each pin against the contract's records hash
     (g3_screening.screened_entries). Materialization under the contract writes all 36;
@@ -124,13 +127,12 @@ execution:
   experiment_name: capsprom-g3-screening-v2
 
 pending:
-  - owner approval of this config
-  - owner approval of the training contract v2 (DEP-1) and an authorized materialization under it
+  - an authorized materialization under training contract v2 (DEP-1)
   - an authorized bounded release for bioserver03
   - the joint screening analysis of v1 and v2 under rule A of M-17
 
 execution_gates:
-  owner_config_approval: false
+  owner_config_approval: true
   materialization_enabled: false
   screening_enabled: false
 

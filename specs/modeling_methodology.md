@@ -31,7 +31,7 @@ clusters, and exclusion ledgers are **inputs** here. This document never redefin
 
 | Id | Input from the data stream | State on 2026-11-17 | Blocks |
 | --- | --- | --- | --- |
-| DEP-1 | Training contract under evaluation protocol v6 for the 36 prokaryotic datasets (successor of `configs/prokaryotic_orig_common_training_v1.yaml`, which covers 13) | Drafted in this stream as `configs/prokaryotic_orig_common_training_v2.yaml` (R-234), pending owner approval; every gate closed | Every confirmatory fit on the 23 iPro-MP datasets; E3, E5 at full scope |
+| DEP-1 | Training contract under evaluation protocol v6 for the 36 prokaryotic datasets (successor of `configs/prokaryotic_orig_common_training_v1.yaml`, which covers 13) | Approved in design as `configs/prokaryotic_orig_common_training_v2.yaml` (R-234, R-235); execution gates closed | Every confirmatory fit on the 23 iPro-MP datasets; E3, E5 at full scope |
 | DEP-2 | The 36 `recon` builds with `genomic_gc_matched` controls (negative-control protocol v2) | **Delivered.** Build config v3 (`f0f2ce43…`); audit v2 passes all 36 panels (R-210, F-202). Eligibility manifest v6 (`d432ca78…`, R-213) admits the 36 `recon-genomic-v3` identities for pretraining and the zero-shot test panel only; `pretraining_enabled` and `zero_shot_use_enabled` stay false. Limitation: iPro-MP 10 loses 8.3% of its positives (F-200) | Pretraining pools, zero-shot tests (E6, E7); E15, E16 through DEP-8 |
 | DEP-3 | Cluster-out exclusion ledger E(C) and the residual test-dependence audit | **Delivered** under exclusion contract v3 (R-214 to R-221): 110,038 cross-dataset edges, 7,471 across clusters (F-207); each pool(C) loses at most 0.23% of its records, and iPro-MP records are 84 to 88% of every pool (F-208); rule (ii) would drop 0.41% of the `orig-common-v1` and 0.14% of the `recon` test records, median pool Jaccard 0.93 (F-209). Still closed: `epoch_and_final_fit_rule_decided` (M-8, this stream), pretraining, and test evaluation | E6, E7 (also M-8); E12 |
 | DEP-4 | Materialization of the 13 datasets under the approved training contract | Gate closed | E2 (screening), E1 |
@@ -649,7 +649,7 @@ the reference configuration and training rows, so it depends on none of E0 to E2
 2. E2: materialization, screening v1 (13 datasets) and screening v2 (23 iPro-MP
    datasets, M-11), the analysis by axis over all 36, and the owner approval of the frozen
    space. Screening v2 is drafted as `configs/capsprom_g3_screening_v2.yaml` (R-233) and
-   pins the draft training contract v2 (DEP-1, R-234).
+   pins training contract v2 (DEP-1); both approved in design (R-235).
 3. Done for pilot P: variant code with shape, gradient, and resume tests (R-227). Next:
    the pilot outcome under its promotion rule.
 4. The G3 contract and search runner, then E3 searches, locks, and final fits.
