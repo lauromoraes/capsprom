@@ -26,9 +26,9 @@ scope:
     configuration, contract order of the datasets. The config's training.schedule key
     (smallest_dataset_first) is not implemented by the runner; see R-238.
   start_condition: >-
-    pilot P (R-229) has finished and its plan_state.json is back, and no other
-    authorized job holds the RTX 3060 (the R-231 sweep, if authorized, runs first or
-    after, by owner choice); nothing is sent before authorization
+    pilot P has finished and its plan_state.json is back (met, R-239), and the R-231
+    sweep has finished or was not authorized: the owner chose to run the sweep first
+    (R-240); nothing is sent before authorization
   estimated_gpu_hours: about 31, rough
   output: outputs/capsprom_g3_screening_v2 on the host
 

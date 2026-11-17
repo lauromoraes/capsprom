@@ -6121,3 +6121,16 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Retention.** Checkpoints and the train-only copies stay on the host, because the R-231 sweep
   reuses the A0 jobs and copies. Their removal follows that sweep or an owner decision.
 - **State.** No contract, config, gate, dataset, or partition changed.
+
+## R-240 · 2026-11-17 · GPU order on bioserver03: the R-231 sweep before screening v2
+
+- **Decision (project owner, 2026-11-17, "Varredura R-231 antes").** With pilot P finished
+  (R-239), the learning-rate by batch-size sweep of R-231 runs on the RTX 3060 before the G3
+  screening v2 of R-238.
+- **Change.** The start condition of the draft release
+  `configs/capsprom_g3_screening_v2_release_v1.yaml` now names this order. The release has no
+  state and its gate stays false.
+- **Not decided here.** The authorization of the sweep release
+  (`configs/capsprom_lr_batch_sweep_release_v1.yaml`, R-231), which stays a separate owner step.
+  The sweep's code and configs are still uncommitted from the session that drafted them.
+- **State.** Nothing sent or run. No contract, config pin, gate, dataset, or partition changed.
