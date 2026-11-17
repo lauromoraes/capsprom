@@ -6017,3 +6017,24 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next, each authorized separately.** A materialization release for contract v2 (36
   datasets, local), then a screening v2 release for bioserver03 with train-only copies, after
   pilot P and the R-231 sweep if the GPU is shared.
+
+## R-236 · 2026-11-17 · Materialization release for training contract v2 (draft)
+
+- **Request (project owner, 2026-11-17, "Sim, rascunhar").**
+- **Draft.** `configs/prokaryotic_orig_common_training_v2_materialization_release_v1.yaml`,
+  status `draft_pending_owner_authorization`, every gate false. Once authorized it opens only
+  `materialization_enabled` of contract v2 (`a40f7634…`).
+- **Scope.** All 36 datasets, on this workstation only, into
+  `data/interim/prokaryotic_orig_common_training_v2` (ignored by git). Each `records.csv` is
+  checked against its contract hash before any write; each dataset gets a training file, a
+  test file, and a fold manifest from `pilot_panels.write_condition`. Test rows go to their
+  own files and are read for no decision. No label or partition changes.
+- **Failure rule.** Folders are written whole through staging and never overwritten. The
+  materializer has no resume, so a stopped run is reported to the owner before any folder is
+  removed or any code changes.
+- **Record.** The run's log entry lists, per dataset, the three file hashes and the row
+  counts against the contract records.
+- **Test.** `tests/test_prokaryotic_training_contract_v2.py` checks that the release pins the
+  current contract hash, that `check_materialization_release` refuses the draft, and that the
+  same release with only the materialization gate open passes.
+- **State.** Nothing materialized. No contract, config, gate, dataset, or partition changed.

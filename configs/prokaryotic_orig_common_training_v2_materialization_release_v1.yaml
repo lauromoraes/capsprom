@@ -1,0 +1,48 @@
+# Materialization release for training contract v2 (log R-236). It opens only the
+# contract's materialization gate, through scripts/run_g3_screening.py materialize
+# --contract configs/prokaryotic_orig_common_training_v2.yaml --release <this file>.
+# common_training.check_materialization_release refuses it while the gate below is false.
+release:
+  name: prokaryotic-orig-common-training-v2-materialization-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-11-17'
+  research_log: R-236
+
+scope:
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  datasets: all 36 of the contract (13 from grouped build v3, 23 from grouped build v6)
+  host: local workstation only
+  output_root: data/interim/prokaryotic_orig_common_training_v2 (ignored by git, never committed)
+  outputs_per_dataset: one training file, one test file, and one fold manifest, from pilot_panels.write_condition
+  inputs_checked: each records.csv against its contract hash before any write
+
+scientific_boundaries:
+  test_rows_written_to_their_own_files_only: true
+  test_content_read_for_any_decision: false
+  labels_changed: false
+  partitions_changed: false
+
+procedure:
+  code: the committed tree that adds this release, or a later commit named in the log
+  failure_rule: >-
+    Each dataset folder is written through a staging folder and renamed whole, and an
+    existing folder is never overwritten. The materializer has no resume: a rerun stops
+    at the first existing folder. If a run stops part way, the state is reported to the
+    owner before any folder is removed or any code changes.
+  record: >-
+    The log entry of the run lists, per dataset, the hashes of the training file, the
+    test file, and the fold manifest, and their row counts against the contract's
+    records.
+  downstream: >-
+    Screening v2 prepares its plan from the 23 iPro-MP folders; the train-only copies
+    for bioserver03 are made from the training files under its own release. The 13
+    folders of build v3 serve the G1 and later contracts under contract v2; screening
+    v1 keeps its own contract-v1 materialization.
+
+execution_gates:
+  materialization_enabled: false
+  training_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

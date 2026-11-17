@@ -112,3 +112,24 @@ def test_g1_covers_every_dataset_and_counts_fits():
     usual = CnnPromLayered(CnnPromLayeredConfig(layers=((200, 21, 2),), sequence_length=81))
     assert sum(p.numel() for p in usual.parameters()) == g1["parameters"]["cnnprom_usual"]
     assert "g1_cnnprom_global" not in contract["models"]["established"]
+
+
+def test_materialization_release_targets_this_contract_and_is_closed(tmp_path):
+    from capsprom.data.common_training import check_materialization_release
+
+    path = ROOT / "configs" / "prokaryotic_orig_common_training_v2_materialization_release_v1.yaml"
+    release = _load(path)
+    assert release["scope"]["training_contract_sha256"] == _sha256(CONTRACT)
+    gates = dict(release["execution_gates"])
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert not any(gates.values())
+        with pytest.raises(ValueError, match="does not open"):
+            check_materialization_release(path, _sha256(CONTRACT))
+        release["execution_gates"]["materialization_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        check_materialization_release(opened, _sha256(CONTRACT))
+    else:
+        assert gates.pop("materialization_enabled") is True
+        assert not any(gates.values())
+        check_materialization_release(path, _sha256(CONTRACT))
