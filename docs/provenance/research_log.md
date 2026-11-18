@@ -6301,3 +6301,17 @@ positives come from the reference, negatives from 1990s GenBank clones.
   checks it equals the contract from v1.
 - **Restart.** The host code is replaced by the commit that adds this entry, verified file by file;
   data, plan, and MLflow store stay. The restart is logged in the next entry.
+
+## R-247 · 2026-11-18 · Screening v2 restarted
+
+- **Code.** Commit `9f4ebe3` (R-246), sent as an LF `git archive` (`5ee32fbf…`) and extracted over the
+  code of the run folder; all 879 code files verified by SHA-256, and the 46 data files re-verified
+  against the transfer sums. The attempt-1 log and exit code are kept as `logs/run_attempt1.log` and
+  `logs/exit_code_attempt1`.
+- **Start.** 10:37:46 UTC in `/mnt/nupeb/dprom/capsprom_g3_screening_v2`, `run_screening.sh` under
+  `nohup setsid` (python pid 1208472), exit code to `logs/exit_code`. The job left `running` by
+  attempt 1 completed first. At 10:38:46 UTC: 1 of 1,472 jobs completed, GPU at 97%.
+- **Registry.** `capsprom-g3-screening-v2` in `manifests/remote_jobs.json`, with the persistent run
+  folder.
+- **Next.** When the run ends: return `plan_state.json` and the MLflow store checksum-verified, then
+  the joint analysis with screening v1, which still needs its own materialization and release.
