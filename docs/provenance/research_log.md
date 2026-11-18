@@ -6262,3 +6262,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
   file, and the 23 materialized training files and fold manifests of contract v2, each checked
   against the R-237 record (`40fc34b8…`). No test file, `records.csv`, or acquired file is sent.
   Transfer hashes and the start are logged in the next entry.
+
+## R-245 · 2026-11-18 · Durable storage on bioserver03 moves to /mnt/nupeb/dprom
+
+- **Decision (project owner, 2026-11-18).** From now on, durable project storage on bioserver03 is
+  `/mnt/nupeb/dprom`. `~/workspace` may still be used to speed up running jobs, but data and
+  outputs persist on the data partition.
+- **Check.** `/mnt/nupeb/dprom` exists, is owned by the project user and writable, and sits on
+  `/dev/mapper/vg0-Users` (ext4, 7.3 TB, 4.4 TB free). The root filesystem holding `~/workspace`
+  had reached 94% before R-244.
+- **Changes.** `docs/remote_job_operations.md` gains a storage section. Remote usage policy v3 is
+  not edited; its successor carries the rule when the policy is next versioned.
+- **Effect on screening v2 (R-244).** Its run folder is `/mnt/nupeb/dprom/capsprom_g3_screening_v2`,
+  so its training copies, plan, checkpoints, and MLflow store persist there from the start. The
+  release fixes outputs relative to the run folder, so it is unchanged.
+- **Earlier folders.** `capsprom_final_fit_pilot_v1`, `capsprom_modeling_pilot_p_v1`,
+  `capsprom_lr_batch_sweep_v1`, and the data-stream folders stay in `~/workspace` until the owner
+  decides to move or remove them.
+- **State.** No contract, config, gate, dataset, or partition changed.

@@ -40,3 +40,17 @@ is present. On failure, preserve logs and resumable state, diagnose the cause,
 and reuse the same scientifically equivalent job identity and checkpoints when
 the runner supports recovery. Never erase failure evidence or duplicate work
 merely because the SSH connection ended.
+
+## Storage on bioserver03 (from 2026-11-18, log R-245)
+
+Durable project storage on bioserver03 is `/mnt/nupeb/dprom`, on the data
+partition (`/dev/mapper/vg0-Users`, ext4, 4.4 TB free on 2026-11-18). Every
+output that must persist (plans, per-job states, kept checkpoints, MLflow stores,
+logs, and transferred training copies) lives there, one folder per run, named as
+in `manifests/remote_jobs.json`.
+
+`~/workspace` is on the root filesystem, which reached 94% use. It may be used as
+fast scratch while a job runs; the job's results are then moved to
+`/mnt/nupeb/dprom/<run folder>` and the registry and log record the persistent
+path. Run folders created under `~/workspace` before this date stay there until
+the owner decides to move or remove them.
