@@ -6210,3 +6210,33 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** When the run ends: bring back `plan_state.json` checksum-verified, run `summarize`,
   log the result, and then the screening v2 release (R-238, R-240) can be authorized. Host disk
   had 43 GB free at start.
+
+## R-243 · 2026-11-18 · Learning-rate by batch-size sweep outcome
+
+- **Check (project owner, 2026-11-18, "Status em bioserver03", then "Sim, trazer").** At 09:43:49
+  UTC the run had ended: `exit=0` at 03:47:23 UTC after 4 h 20 min 51 s (about a third of the
+  R-231 estimate), peak resident memory 1.8 GB, GPU idle. `logs/exit_code` holds 0.
+- **Return.** `plan_state.json` (`21aa3b96…`) was copied to
+  `outputs/remote_snapshots/capsprom_lr_batch_sweep_v1/` (ignored path) and matched the host hash.
+  All 720 fold jobs are `completed`: 675 trained and 45 imported from pilot P A0, so every
+  reference-cell job passed the equivalence rule of R-231.
+- **Summary.** `scripts/run_lr_batch_sweep.py summarize` (`summary.json` `d9c6ed9a…`). Values in
+  F-214. Descriptive reading, fixed in R-231 as selecting nothing:
+  - The best learning rate depends on the dataset. At 1e-3 the small *C. pneumoniae* set collapses
+    in 20 of 60 folds, while *E. coli* has its best cells there (0.802 to 0.821).
+  - *P. putida* is nearly flat (0.376 to 0.396) and peaks at 3e-5; at higher rates its best epoch
+    falls to 2 to 6.
+  - The reference cell (1e-4, 64) is within 0.01 of the best cell in two datasets and 0.033 below
+    in *E. coli*.
+  - Larger batches need larger learning rates to reach the same epoch count, as expected from the
+    number of updates per epoch (F-150).
+- **Use.** The scores may be read beside the G3 screening analysis (E2). They enter a G3 study
+  only if its contract declares it before any trial (R-231). The screening ranges of R-152
+  (learning rate 1e-5 to 1e-3, batch 16 to 128) already cover the grid; the collapse at 1e-3 on a
+  small dataset is expected to appear in screening points too and is reported, not filtered.
+- **Registry.** `capsprom-lr-batch-sweep-v1` in `manifests/remote_jobs.json` is now `completed`.
+- **Host.** Outputs and checkpoints stay in `~/workspace/capsprom_lr_batch_sweep_v1`; the pilot P
+  data are links and were not copied. Host disk has 30 GB free (94% used). Removal of the pilot P
+  and sweep checkpoints and of the train-only copies is an owner decision.
+- **Next.** The screening v2 release (R-238) can be authorized: its start condition (R-240) is met.
+- **State.** No contract, config, gate, dataset, or partition changed.

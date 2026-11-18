@@ -738,21 +738,22 @@
       "configuration": "configs/capsprom_lr_batch_sweep_release_v1.yaml",
       "exit_code_path": "logs/exit_code",
       "job_id": "capsprom-lr-batch-sweep-v1",
-      "last_checked_at_utc": "2026-11-17T23:28:08Z",
+      "finished_at_utc": "2026-11-18T03:47:23Z",
+      "last_checked_at_utc": "2026-11-18T09:43:49Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run.log",
-      "notes": "R-242. Code commit 3cce3c4 (879 files verified). Data and pilot P outputs are symlinks to ~/workspace/capsprom_modeling_pilot_p_v1 (read only). At last check 7 of 720 fold jobs completed. Screening v2 waits for this job (R-240).",
+      "notes": "R-242. Code commit 3cce3c4 (879 files verified). Data and pilot P outputs are symlinks to ~/workspace/capsprom_modeling_pilot_p_v1 (read only). Checked 2026-11-18T09:43:49Z (R-243): exit_code 0, 720 of 720 fold jobs completed (675 trained, 45 imported from pilot P); plan_state.json (21aa3b96...) copied back and hash-matched.",
       "remote_process_id": 1204128,
       "result_paths": [
         "outputs/capsprom_lr_batch_sweep_v1/plan_state.json"
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-11-17T23:26:31Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/home/lauro/workspace/capsprom_lr_batch_sweep_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-17T23:28:08Z"
+  "updated_at_utc": "2026-11-18T09:43:49Z"
 }
