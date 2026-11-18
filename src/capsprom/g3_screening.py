@@ -44,6 +44,25 @@ def _load(path: Path) -> dict[str, Any]:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
+def resolved_config(config_path: Path, root: Path) -> dict[str, Any]:
+    """Load a screening config and resolve `sample.same_as: screening_v1` (R-246).
+
+    Screening v2 declares its sample identical to screening v1 instead of restating the
+    fixed axes. They are read from the pinned v1 config after its hash is checked; the
+    v2 file itself is never rewritten.
+    """
+
+    config = _load(config_path)
+    sample = config["sample"]
+    if "fixed_axes" not in sample and sample.get("same_as") == "screening_v1":
+        inherits = config["inherits"]
+        v1_path = root / inherits["screening_v1"]
+        if sha256_file(v1_path) != inherits["screening_v1_sha256"]:
+            raise ValueError("screening v1 hash differs from the pin of the inheriting config")
+        sample["fixed_axes"] = _load(v1_path)["sample"]["fixed_axes"]
+    return config
+
+
 def job_key(point_id: str, dataset_id: str) -> str:
     return f"{point_id}--{dataset_id}"
 
@@ -186,7 +205,7 @@ def run_screening_job(
     import mlflow
     from mlflow import MlflowClient
 
-    config = _load(config_path)
+    config = resolved_config(config_path, root)
     config_sha256 = sha256_file(config_path)
     plan_path = output_dir / "plan_state.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))

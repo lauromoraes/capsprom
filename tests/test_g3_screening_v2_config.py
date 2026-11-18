@@ -136,3 +136,16 @@ def test_materialization_record_covers_the_screened_datasets():
         files = record["datasets"][f"{item['dataset_id']}.orig-common-v1"]
         assert files["train"]["rows"] == item["training_rows"]
         assert files["fold_manifest"]["rows"] == item["training_rows"]
+
+
+def test_runner_resolves_the_v1_sample_and_builds_every_point():
+    from capsprom.canonical_neural import _canonical_training_config
+    from capsprom.g3_screening import point_contract, resolved_config
+
+    config = resolved_config(CONFIG, ROOT)
+    v1 = _load(V1)
+    assert config["sample"]["fixed_axes"] == v1["sample"]["fixed_axes"]
+    for point in config["configurations"]:
+        contract = point_contract(config, point)
+        assert contract == point_contract(v1, point)
+        _canonical_training_config(contract, 42, ROOT / "unused")

@@ -6280,3 +6280,24 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `capsprom_lr_batch_sweep_v1`, and the data-stream folders stay in `~/workspace` until the owner
   decides to move or remove them.
 - **State.** No contract, config, gate, dataset, or partition changed.
+
+## R-246 · 2026-11-18 · Screening v2 first start failed before training; runner fix
+
+- **Transfer (R-244, R-245).** Run folder `/mnt/nupeb/dprom/capsprom_g3_screening_v2` on bioserver03.
+  One bundle (`799bc9d3…`) held the LF `git archive` of commit `452c5b8` and the 23 training files
+  and 23 fold manifests of contract v2. Each data file was checked locally against the R-237 record
+  before bundling, and all 925 files were verified on the host by SHA-256. No test file is on the
+  host.
+- **Plan.** `prepare` wrote 1,472 jobs for 23 datasets (`plan_state.json` `a0b56bad…`).
+- **Failed start.** Launched at 10:33:37 UTC; exited 1 at 10:34:20 UTC on the first job with
+  `KeyError: 'fixed_axes'`. Screening v2 declares `sample.same_as: screening_v1` and lists no fixed
+  axes, but `point_contract` read them from the config itself. No model was built or trained; the
+  first job stays `running` in the plan and is retried by the queue. This is an infrastructure
+  failure under R-121 rule 1 (same configuration, reason recorded). The config tests had not built
+  a v2 point contract, so the gap was not caught before transfer.
+- **Fix.** `g3_screening.resolved_config` resolves `same_as: screening_v1` by reading the fixed axes
+  from the pinned v1 config after checking its hash (`84d9b6fa…`); the approved v2 config, its hash,
+  and the release are unchanged. A new test builds the point contract of all 64 points from v2 and
+  checks it equals the contract from v1.
+- **Restart.** The host code is replaced by the commit that adds this entry, verified file by file;
+  data, plan, and MLflow store stay. The restart is logged in the next entry.
