@@ -6240,3 +6240,25 @@ positives come from the reference, negatives from 1990s GenBank clones.
   and sweep checkpoints and of the train-only copies is an owner decision.
 - **Next.** The screening v2 release (R-238) can be authorized: its start condition (R-240) is met.
 - **State.** No contract, config, gate, dataset, or partition changed.
+
+## R-244 · 2026-11-18 · Host disk freed and G3 screening v2 authorized
+
+- **Host disk (owner decision, 2026-11-18, "Remover as três").** bioserver03 had 30 GB free and
+  screening v2 needs about 30 GB of checkpoints (about 20 MB per fit, measured on the sweep). The
+  checkpoint files (`*.pt`) of three finished runs were deleted, after each host
+  `plan_state.json` matched its local copy:
+  - final-fit pilot (`4ec4f550…`, R-189): 1,260 files, 11.5 GB;
+  - modeling pilot P (`5f164ef1…`, R-239): 630 files, 6.7 GB;
+  - learning-rate by batch-size sweep (`21aa3b96…`, R-243): 1,350 files, 14.1 GB.
+
+  Plans, per-job states, block scores, and logs stay; the pilot P train-only copies stay. None of
+  these checkpoints feeds a later step: E10 and the C sensitivity retrain or use the checkpoints
+  of their own runs. The disk then had 60 GB free (86% used).
+- **Decision (project owner, 2026-11-18, "Autorizar e rodar").** The screening v2 release
+  `configs/capsprom_g3_screening_v2_release_v1.yaml` (R-238) is authorized: status `authorized`,
+  `screening_enabled` true. It opens only that gate of screening v2 (`2f30c4cc…`). Its start
+  condition (R-240) is met: pilot P and the sweep have finished.
+- **Execution.** A new host folder with the committed code as an LF git archive verified file by
+  file, and the 23 materialized training files and fold manifests of contract v2, each checked
+  against the R-237 record (`40fc34b8…`). No test file, `records.csv`, or acquired file is sent.
+  Transfer hashes and the start are logged in the next entry.

@@ -6,9 +6,11 @@
 release:
   name: capsprom-g3-screening-v2-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-11-18'
+  authorization_source: explicit_owner_instruction_authorize_and_run (R-244)
   drafted_on: '2026-11-17'
-  research_log: R-238
+  research_log: R-238, R-244
 
 scope:
   screening_config: configs/capsprom_g3_screening_v2.yaml
@@ -55,4 +57,4 @@ retention:
   host_copy_of_training_rows: removed after the screening analysis unless the owner decides otherwise
 
 execution_gates:
-  screening_enabled: false
+  screening_enabled: true
