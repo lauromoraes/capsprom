@@ -6489,7 +6489,7 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **State.** No contract, config, gate, run, or dataset changed. The benchmarks used synthetic
   tensors only.
 
-## R-256 · 2026-11-23 · Screening v1 interrupted by a host reboot and resumed
+## R-257 · 2026-11-23 · Screening v1 interrupted by a host reboot and resumed
 
 - **What happened.** bioserver03 restarted at 13:32 UTC (`uptime -s`); the screening process was gone,
   with no exit code. The plan was last written at 13:31:04 UTC with 58 of 832 jobs completed and 1

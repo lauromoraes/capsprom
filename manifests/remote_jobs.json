@@ -786,7 +786,7 @@
       "last_checked_at_utc": "2026-11-23T13:37:29Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run.log",
-      "notes": "R-254, R-255. Persistent run folder on the data partition (R-245). Code commit 3b5247b. At last check 0 of 832 jobs completed, 1 running. Host rebooted at 13:32Z (R-256); resumed at 13:36:29Z with pid 2299; attempt-1 log logs/run_attempt1.log. Job s04 on CDBProm M. tuberculosis failed on resume with a corrupted checkpoint and is rerun after the queue ends.",
+      "notes": "R-254, R-255. Persistent run folder on the data partition (R-245). Code commit 3b5247b. At last check 0 of 832 jobs completed, 1 running. Host rebooted at 13:32Z (R-257); resumed at 13:36:29Z with pid 2299; attempt-1 log logs/run_attempt1.log. Job s04 on CDBProm M. tuberculosis failed on resume with a corrupted checkpoint and is rerun after the queue ends.",
       "remote_process_id": 2299,
       "result_paths": [
         "outputs/capsprom_g3_screening_v1/plan_state.json",
