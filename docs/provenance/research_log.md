@@ -6441,3 +6441,16 @@ positives come from the reference, negatives from 1990s GenBank clones.
   the rerun, its finish time, and the new result hashes.
 - **Next.** The joint analysis with screening v1 (rule A of M-17) uses the 1,472-fit plan.
 - **State.** No contract, config, gate, dataset, or partition changed.
+
+## R-254 · 2026-11-23 · Screening v1 authorized
+
+- **Decision (project owner, 2026-11-23).** "If the other job has finished and the GPU is free, I
+  authorize." Checked on bioserver03 at 13:07:13 UTC: the out-of-memory rerun of R-250 ended with
+  `exit=0` at 12:51:56 UTC, all 1,472 screening v2 jobs are completed (R-253), and the GPU had no
+  process (0%, 1 MiB).
+- **Release.** `configs/capsprom_g3_screening_v1_release_v1.yaml` (R-249) is now `authorized`, with
+  `screening_enabled` true. It opens only that gate of screening v1 (`84d9b6fa…`).
+- **Execution.** Run folder `/mnt/nupeb/dprom/capsprom_g3_screening_v1` (R-245); the committed code as
+  an LF git archive and the 13 training files and fold manifests of contract v1, each checked against
+  the R-252 record (`ec543d6c…`), verified on the host by SHA-256. Transfer hashes and the start are
+  logged in the next entry.

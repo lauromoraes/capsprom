@@ -6,9 +6,11 @@
 release:
   name: capsprom-g3-screening-v1-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-11-23'
+  authorization_source: explicit_owner_instruction_authorize_once_the_gpu_is_free (R-254)
   drafted_on: '2026-11-23'
-  research_log: R-249
+  research_log: R-249, R-254
 
 scope:
   screening_config: configs/capsprom_g3_screening_v1.yaml
@@ -52,4 +54,4 @@ analysis_after_return: >-
   for owner approval.
 
 execution_gates:
-  screening_enabled: false
+  screening_enabled: true
