@@ -6413,3 +6413,31 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** The screening v1 release (R-249) waits for its authorization and for the GPU, which the
   rerun of R-250 holds.
 - **State.** Training, final fits, and test evaluation stay closed. No other contract or gate changed.
+
+## R-253 · 2026-11-23 · Screening v2 out-of-memory rerun outcome
+
+- **Run (R-250).** It ended at 12:51:56 UTC with exit 0, 17 min 43 s after its start at
+  12:34:13 UTC, and the GPU is idle. All four jobs completed and none failed again:
+  - s40 on iPro-MP 02 resumed from its epoch-1 state;
+  - the other three trained from the start.
+
+  `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` was enough, so chunked validation was
+  not needed.
+- **Return.** `plan_state.json` (`a5bbe463…`) and `mlflow.db` (`75748e35…`) were copied to
+  `outputs/remote_snapshots/capsprom_g3_screening_v2/` (ignored path) and matched the host
+  hashes. The 1,468-fit copies of R-248 moved to `attempt2/` in the same folder. The plan
+  holds 1,472 of 1,472 jobs `completed`, and each rerun job keeps its earlier error in
+  `previous_failures`.
+- **Summary (F-216).** `scripts/summarize_g3_screening.py` (new, committed) gives the
+  descriptive summary of F-215, recomputed on all 1,472 fits.
+  - **Reproducibility.** F-215 has no recorded procedure. On the 1,468-fit plan, the script
+    reproduces F-215's counts, ranges, quartiles, and learning-rate correlation (+0.71). The
+    other axis correlations differ by up to 0.03.
+  - **What changes.** Only the medians of s40 and s49 (−0.004 each) and the axis
+    correlations, by at most 0.02. The reading of F-215 holds: learning rate is the axis
+    most associated with the configuration median, and the others are weak.
+  - **F-215.** It stays as written for the 1,468-fit state.
+- **Registry.** The `capsprom-g3-screening-v2` entry of `manifests/remote_jobs.json` records
+  the rerun, its finish time, and the new result hashes.
+- **Next.** The joint analysis with screening v1 (rule A of M-17) uses the 1,472-fit plan.
+- **State.** No contract, config, gate, dataset, or partition changed.

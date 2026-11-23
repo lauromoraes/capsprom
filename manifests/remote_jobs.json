@@ -759,12 +759,12 @@
       "command": "./run_screening.sh (PYTHONPATH=src /usr/bin/time -v ~/.conda/envs/capsprom-py313/bin/python scripts/run_g3_screening.py run --config configs/capsprom_g3_screening_v2.yaml --output outputs/capsprom_g3_screening_v2 --release configs/capsprom_g3_screening_v2_release_v1.yaml)",
       "configuration": "configs/capsprom_g3_screening_v2_release_v1.yaml",
       "exit_code_path": "logs/exit_code",
-      "finished_at_utc": "2026-11-19T09:43:19Z",
+      "finished_at_utc": "2026-11-23T12:51:56Z",
       "job_id": "capsprom-g3-screening-v2",
-      "last_checked_at_utc": "2026-11-23T12:28:41Z",
+      "last_checked_at_utc": "2026-11-23T12:55:09Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run.log",
-      "notes": "R-246, R-247. Persistent run folder on the data partition (R-245). Attempt 1 at 10:33:37Z failed before training (KeyError fixed_axes; logs/run_attempt1.log); restarted at 10:37:46Z with commit 9f4ebe3. At last check 1 of 1,472 jobs completed. Checked 2026-11-23T12:28:41Z (R-248): exit_code 0; 1,468 completed and 4 failed (CUDA out of memory); plan_state.json (ac6b3ab6...) and mlflow.db (731f7cd5...) copied back and hash-matched.",
+      "notes": "R-246, R-247. Persistent run folder on the data partition (R-245). Attempt 1 at 10:33:37Z failed before training (KeyError fixed_axes; logs/run_attempt1.log); restarted at 10:37:46Z with commit 9f4ebe3. At last check 1 of 1,472 jobs completed. Checked 2026-11-23T12:28:41Z (R-248): exit_code 0; 1,468 completed and 4 failed (CUDA out of memory); plan_state.json (ac6b3ab6...) and mlflow.db (731f7cd5...) copied back and hash-matched. Rerun of the four out-of-memory jobs (R-250) from 2026-11-23T12:34:13Z with PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True via run_oom_rerun.sh; exit 0 at 12:51:56Z; 1,472 of 1,472 completed (R-253). plan_state.json (a5bbe463...) and mlflow.db (75748e35...) copied back and hash-matched; the 1,468-fit copies are kept in attempt2/.",
       "remote_process_id": 1208472,
       "result_paths": [
         "outputs/capsprom_g3_screening_v2/plan_state.json",
@@ -778,5 +778,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-23T12:28:41Z"
+  "updated_at_utc": "2026-11-23T12:55:09Z"
 }
