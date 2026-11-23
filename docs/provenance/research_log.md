@@ -6315,3 +6315,22 @@ positives come from the reference, negatives from 1990s GenBank clones.
   folder.
 - **Next.** When the run ends: return `plan_state.json` and the MLflow store checksum-verified, then
   the joint analysis with screening v1, which still needs its own materialization and release.
+
+## R-248 · 2026-11-23 · Screening v2 outcome
+
+- **Check (project owner, 2026-11-23, "status atual", then "Sim, trazer").** At 12:28:41 UTC the run
+  had ended: `exit=0` at 2026-11-19 09:43:19 UTC after 23 h 5 min 33 s, peak resident memory 2.3 GB;
+  `logs/exit_code` holds 0. The run folder holds 31 GB on `/mnt/nupeb/dprom`.
+- **Return.** `plan_state.json` (`ac6b3ab6…`) and `mlflow.db` (`731f7cd5…`) were copied to
+  `outputs/remote_snapshots/capsprom_g3_screening_v2/` (ignored path) and matched the host hashes.
+- **Jobs.** 1,468 completed and 4 failed with CUDA out of memory (s40 on iPro-MP 02, 13, 17; s49 on
+  iPro-MP 02). They are kept and not rerun (screening failure rule; out of memory is not rerun
+  under the same configuration, since it would fail again on the same GPU). s40 and s49 enter the
+  joint analysis with 20 and 22 of 23 iPro-MP scores, and this is reported.
+- **Result.** F-215, descriptive. The learning rate is the axis most associated with the
+  per-configuration median (rank correlation +0.71), in line with the sweep (F-214); the other axes
+  show weak associations.
+- **Next.** The joint analysis that applies rule A of M-17 needs screening v1 on the 13 datasets,
+  which still needs its materialization under contract v1 and its own authorized release.
+- **Registry.** `capsprom-g3-screening-v2` in `manifests/remote_jobs.json` is now `completed`.
+- **State.** No contract, config, gate, dataset, or partition changed.
