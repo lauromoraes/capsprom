@@ -6488,3 +6488,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Tests and checks.** The variant tests and `make check` pass.
 - **State.** No contract, config, gate, run, or dataset changed. The benchmarks used synthetic
   tensors only.
+
+## R-256 · 2026-11-23 · Screening v1 interrupted by a host reboot and resumed
+
+- **What happened.** bioserver03 restarted at 13:32 UTC (`uptime -s`); the screening process was gone,
+  with no exit code. The plan was last written at 13:31:04 UTC with 58 of 832 jobs completed and 1
+  running. The previous boot's journal ends at 13:20:51 UTC with no shutdown sequence, and
+  unattended-upgrades had nothing to install that day, so the cause looks like an abrupt stop (power
+  or hardware), not an update; it is not confirmed. SSH from this workstation failed once with
+  "No route to host" while the host was down.
+- **Resume.** After the reboot the GPU driver (580.178.04) and CUDA in the run environment were
+  available, and the code and data files re-verified against the transfer sums. The plan
+  (`2920f524…` at resume) was left unchanged, and `run_screening.sh` was relaunched at 13:36:29 UTC
+  (python pid 2299); the attempt-1 log is `logs/run_attempt1.log`.
+- **One corrupted checkpoint.** The job that was running at the reboot (s04 on CDBProm
+  *M. tuberculosis*) failed on resume with "PytorchStreamReader failed reading zip archive: failed
+  finding central directory": its checkpoint file was cut off by the stop. This is an infrastructure
+  failure under R-121 rule 1. Once the queue ends, that one job is reset to `pending` with its error
+  kept, the corrupted checkpoint is moved to `logs/` as evidence, and the job is rerun from epoch 1
+  with the same configuration and seed, as in R-250. Nothing is changed while the queue runs.
+- **Registry.** `capsprom-g3-screening-v1` keeps status `running` with the new pid and a note.
