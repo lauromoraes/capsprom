@@ -1,0 +1,232 @@
+{
+  "code_commit": "bd7adad4f8dbefd0f6527521c9d798e65bfe170e",
+  "datasets": {
+    "cdbprom-anabaena-sp.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-anabaena-sp.orig-common-v1.folds.csv",
+        "rows": 4020,
+        "sha256": "55d5eeb4feef16153ccb67e46315d7179b27b6d0d9def58ec4aa0ded34caeae3"
+      },
+      "test": {
+        "file": "cdbprom-anabaena-sp.orig-common-v1-p-503-n-502-test.csv",
+        "rows": 1005,
+        "sha256": "d9a85109ed5a7235d7f536e883a0a0388058b6f72599c9758c060a71cfd87d10"
+      },
+      "train": {
+        "file": "cdbprom-anabaena-sp.orig-common-v1-p-2013-n-2007-train.csv",
+        "rows": 4020,
+        "sha256": "54a4ef0c82bb760dc77968102710b0be44a8578dc948e9b228ab64d632e5c36b"
+      }
+    },
+    "cdbprom-bacillus-amyloliquefaciens.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1.folds.csv",
+        "rows": 1692,
+        "sha256": "559de2f7066f85bce920f34f72c4016b9e84c160d29ecc8b955e221c0a3be42f"
+      },
+      "test": {
+        "file": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1-p-212-n-211-test.csv",
+        "rows": 423,
+        "sha256": "65970db04e315dea7874a3b8d27e6c13f23032a5bc80879ec596f5dc5e9402b2"
+      },
+      "train": {
+        "file": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1-p-847-n-845-train.csv",
+        "rows": 1692,
+        "sha256": "4c70b736c48ca7e3be86832a9d7ab318149f909187e8ab9e1fb307f718c8f4fc"
+      }
+    },
+    "cdbprom-chlamydophila-pneumoniae.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-chlamydophila-pneumoniae.orig-common-v1.folds.csv",
+        "rows": 646,
+        "sha256": "8a48f2a231c7acf428f22e85a8bc68538ca69510f34cce10bbfc3774e2b7eed8"
+      },
+      "test": {
+        "file": "cdbprom-chlamydophila-pneumoniae.orig-common-v1-p-81-n-81-test.csv",
+        "rows": 162,
+        "sha256": "228eb67732852de37fc5ac2231133c1fa76215c80461f17b7fba4f87a329de97"
+      },
+      "train": {
+        "file": "cdbprom-chlamydophila-pneumoniae.orig-common-v1-p-323-n-323-train.csv",
+        "rows": 646,
+        "sha256": "4d53b89f0263f22c1a5cd5b77481e57e63f4701ad8d9d916bdb896acbd55c737"
+      }
+    },
+    "cdbprom-corynebacterium-glutamicum.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-corynebacterium-glutamicum.orig-common-v1.folds.csv",
+        "rows": 906,
+        "sha256": "c12566a0b94f8e34d419db1d0996516a65dab816d5c9a38590bc81b7d108c120"
+      },
+      "test": {
+        "file": "cdbprom-corynebacterium-glutamicum.orig-common-v1-p-112-n-114-test.csv",
+        "rows": 226,
+        "sha256": "72279669a18c8253fece6cc48cd36cddad2921bfd2ac613dfc722f1c231bde9b"
+      },
+      "train": {
+        "file": "cdbprom-corynebacterium-glutamicum.orig-common-v1-p-448-n-458-train.csv",
+        "rows": 906,
+        "sha256": "f728bf77e7d87123fa6cc81ec49a3e0b3e6336aaed5cb020a1dde03c6595cf1f"
+      }
+    },
+    "cdbprom-helicobacter-pylori.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-helicobacter-pylori.orig-common-v1.folds.csv",
+        "rows": 1130,
+        "sha256": "f95e262633c26d23e549ea61035dad213a504959b519bf6d806206d25643a1dc"
+      },
+      "test": {
+        "file": "cdbprom-helicobacter-pylori.orig-common-v1-p-141-n-142-test.csv",
+        "rows": 283,
+        "sha256": "1782022cd6c86c44c1ce5c7883d40ee914b0737a2fdfc8250fd4fe57aa41e886"
+      },
+      "train": {
+        "file": "cdbprom-helicobacter-pylori.orig-common-v1-p-562-n-568-train.csv",
+        "rows": 1130,
+        "sha256": "3483feeb6a5eea3fcb434b27b9b5414e39ab4c30ab6f6d50a40eb658662bba58"
+      }
+    },
+    "cdbprom-klebisiella-pneumoniae.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-klebisiella-pneumoniae.orig-common-v1.folds.csv",
+        "rows": 2124,
+        "sha256": "0183a8e6892642eddd2dd7c6c1e5f3f3f2a8daef01ed282172d3abc256f11978"
+      },
+      "test": {
+        "file": "cdbprom-klebisiella-pneumoniae.orig-common-v1-p-266-n-265-test.csv",
+        "rows": 531,
+        "sha256": "0d49b07a9f9e692a3ccf20a1ae0fea7763533e91fb07f7f590a916efabcc8d4b"
+      },
+      "train": {
+        "file": "cdbprom-klebisiella-pneumoniae.orig-common-v1-p-1063-n-1061-train.csv",
+        "rows": 2124,
+        "sha256": "338948641922e22a641bc55a43c32a9bb9f65cc51462e76b1bfc7c59839d2de6"
+      }
+    },
+    "cdbprom-mycrobacterium-tuberculosis.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-mycrobacterium-tuberculosis.orig-common-v1.folds.csv",
+        "rows": 2823,
+        "sha256": "6b7ab1e2687b28878f3f203601b7a568221e249e92435c3fa596c6de7c5dd385"
+      },
+      "test": {
+        "file": "cdbprom-mycrobacterium-tuberculosis.orig-common-v1-p-353-n-353-test.csv",
+        "rows": 706,
+        "sha256": "e453fe540af1f2062a2bdcdf90d74797bc9f7922e78582542bc609ec85d5a9f2"
+      },
+      "train": {
+        "file": "cdbprom-mycrobacterium-tuberculosis.orig-common-v1-p-1410-n-1413-train.csv",
+        "rows": 2823,
+        "sha256": "d35bee25b306daa746797689b2835f4b99484febc8f9ee441f7c1abc094a8e8b"
+      }
+    },
+    "cdbprom-pseudonomas-aeruginosa.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-pseudonomas-aeruginosa.orig-common-v1.folds.csv",
+        "rows": 3281,
+        "sha256": "4ae5970b2666f52f3bbbdc8b0066fee2d4284fdd3db0b0909c949a8c099d08a6"
+      },
+      "test": {
+        "file": "cdbprom-pseudonomas-aeruginosa.orig-common-v1-p-410-n-410-test.csv",
+        "rows": 820,
+        "sha256": "8091654d8d055ca5b6c655a6b7a18964a130e4e0c77bd65581145d5a724ffadb"
+      },
+      "train": {
+        "file": "cdbprom-pseudonomas-aeruginosa.orig-common-v1-p-1642-n-1639-train.csv",
+        "rows": 3281,
+        "sha256": "c21ee6e0ceb4318d8fa5cdac4273335ab74095ed0e920d752d7cfd5f71fc8466"
+      }
+    },
+    "cdbprom-salmonella-typhimurium.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-salmonella-typhimurium.orig-common-v1.folds.csv",
+        "rows": 1564,
+        "sha256": "a4aacb17054882dedb3bb7309fc6379ab6f4bfbf41562d9e4056e5a1fa62973f"
+      },
+      "test": {
+        "file": "cdbprom-salmonella-typhimurium.orig-common-v1-p-196-n-195-test.csv",
+        "rows": 391,
+        "sha256": "e1dd9656215565e49950824e0f598efc8242fac31ffc00ef5fbe4a2d9cd96189"
+      },
+      "train": {
+        "file": "cdbprom-salmonella-typhimurium.orig-common-v1-p-785-n-779-train.csv",
+        "rows": 1564,
+        "sha256": "27deb4a2cba97eea1f87b78178b7aedcdc3e6ffebc09f7e0c8f46b2c6485e18f"
+      }
+    },
+    "cdbprom-streptomyces-coelicolor.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-streptomyces-coelicolor.orig-common-v1.folds.csv",
+        "rows": 4014,
+        "sha256": "62e1d41181c5a0dfe7ea8a7c488e06b9e7e52cd058b3c9158eb43f1dda3a5044"
+      },
+      "test": {
+        "file": "cdbprom-streptomyces-coelicolor.orig-common-v1-p-483-n-521-test.csv",
+        "rows": 1004,
+        "sha256": "dc8b4689180e81539421fd52bf16444ed551917ff932a4d1cd809cdf046658ce"
+      },
+      "train": {
+        "file": "cdbprom-streptomyces-coelicolor.orig-common-v1-p-1931-n-2083-train.csv",
+        "rows": 4014,
+        "sha256": "4cc9d70e70a9335e1108aff7166ed230891290827e493edc0cc95e3cbaf35d0b"
+      }
+    },
+    "cdbprom-synechocistis.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cdbprom-synechocistis.orig-common-v1.folds.csv",
+        "rows": 2612,
+        "sha256": "e5d696962da2c2396076864936fe5f1571b3dff8cc56e9d581fb7234ca691880"
+      },
+      "test": {
+        "file": "cdbprom-synechocistis.orig-common-v1-p-327-n-326-test.csv",
+        "rows": 653,
+        "sha256": "4e2e247eeb717a87774d0d7965f06e65bce3f7c94b7a8757ae4a8d04dfc980ad"
+      },
+      "train": {
+        "file": "cdbprom-synechocistis.orig-common-v1-p-1308-n-1304-train.csv",
+        "rows": 2612,
+        "sha256": "18dda9f0e066d53c5c9c58c37c4bbba3d72ef998d86a13c33c68266463ee60ab"
+      }
+    },
+    "cnnprom-bacillus-subtilis.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cnnprom-bacillus-subtilis.orig-common-v1.folds.csv",
+        "rows": 1098,
+        "sha256": "5d4bb4af5682ff5d458fb8c343cb2afa9c0fb27f5d1a6ee38542da6a09ba294a"
+      },
+      "test": {
+        "file": "cnnprom-bacillus-subtilis.orig-common-v1-p-75-n-200-test.csv",
+        "rows": 275,
+        "sha256": "1ba190dff483c56706b75bfbbba335d17b5ab70b83f5b74233a3bb9de3facfa2"
+      },
+      "train": {
+        "file": "cnnprom-bacillus-subtilis.orig-common-v1-p-298-n-800-train.csv",
+        "rows": 1098,
+        "sha256": "7fa8175202ab6ffa164dac1a25e1657e25ccecfda69da5ad687030c7ba44cb29"
+      }
+    },
+    "cnnprom-ecoli-sigma70.orig-common-v1": {
+      "fold_manifest": {
+        "file": "cnnprom-ecoli-sigma70.orig-common-v1.folds.csv",
+        "rows": 3071,
+        "sha256": "2b4781833bcc6f70ea3e5df477094dcff44d0cae6e73612f02b7a566d2f48342"
+      },
+      "test": {
+        "file": "cnnprom-ecoli-sigma70.orig-common-v1-p-168-n-600-test.csv",
+        "rows": 768,
+        "sha256": "8be5499e2185ba060889a5072f9586584cfad34caf99c73abd05634ef9cc1155"
+      },
+      "train": {
+        "file": "cnnprom-ecoli-sigma70.orig-common-v1-p-671-n-2400-train.csv",
+        "rows": 3071,
+        "sha256": "06f7a0891a0e5286d5d081ecb0ef56f7fb854a016092ec8f9c37323c467a3cef"
+      }
+    }
+  },
+  "finished_utc": "2026-11-23T12:57:17Z",
+  "output_root": "data/interim/prokaryotic_orig_common_training_v1",
+  "release": "configs/prokaryotic_orig_common_training_v1_materialization_release_v1.yaml",
+  "release_sha256": "927068992535cfe20c63f157d0ef318f3f4bcbb08dba737b56fba608b1e82ee3",
+  "started_utc": "2026-11-23T12:57:06Z",
+  "training_contract_sha256": "dd0fe1ecf0b9872c0629a313e477c7ce6e77a46d9df566a9bbaf619712432ead"
+}

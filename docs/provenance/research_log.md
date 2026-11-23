@@ -6398,3 +6398,18 @@ positives come from the reference, negatives from 1990s GenBank clones.
   next entry.
 - **Not affected.** The screening v1 release stays closed. The GPU on bioserver03 is held by the
   rerun of R-250, which this local step does not touch.
+
+## R-252 · 2026-11-23 · Contract v1 materialized (13 datasets, local)
+
+- **Run.** This workstation (WSL), commit `bd7adad`, 12:57:06 to 12:57:17 UTC, through
+  `scripts/run_g3_screening.py materialize --contract configs/prokaryotic_orig_common_training_v1.yaml
+  --release <release of R-251>`. Every `records.csv` passed its contract hash before any write.
+  Nothing was sent to a host.
+- **Result.** 13 folders under `data/interim/prokaryotic_orig_common_training_v1` (ignored by git):
+  28,981 training and 7,247 test rows. All 39 files (training, test, fold manifest) are byte-equal to
+  their contract-v2 counterparts of R-237, as R-249 expected. The hash record is
+  `manifests/provenance/prokaryotic_orig_common_training_v1_materialization/materialization.json`
+  (`ec543d6c…`).
+- **Next.** The screening v1 release (R-249) waits for its authorization and for the GPU, which the
+  rerun of R-250 holds.
+- **State.** Training, final fits, and test evaluation stay closed. No other contract or gate changed.
