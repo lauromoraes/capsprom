@@ -774,9 +774,31 @@
       "started_at_utc": "2026-11-18T10:37:46Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_screening_v2"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_g3_screening_v1"
+      ],
+      "command": "./run_screening.sh (PYTHONPATH=src /usr/bin/time -v ~/.conda/envs/capsprom-py313/bin/python scripts/run_g3_screening.py run --config configs/capsprom_g3_screening_v1.yaml --output outputs/capsprom_g3_screening_v1 --release configs/capsprom_g3_screening_v1_release_v1.yaml)",
+      "configuration": "configs/capsprom_g3_screening_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "capsprom-g3-screening-v1",
+      "last_checked_at_utc": "2026-11-23T13:09:02Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "R-254, R-255. Persistent run folder on the data partition (R-245). Code commit 3b5247b. At last check 0 of 832 jobs completed, 1 running.",
+      "remote_process_id": 1252098,
+      "result_paths": [
+        "outputs/capsprom_g3_screening_v1/plan_state.json",
+        "outputs/capsprom_g3_screening_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-23T13:08:17Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_screening_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-23T12:55:09Z"
+  "updated_at_utc": "2026-11-23T13:09:02Z"
 }

@@ -6454,3 +6454,17 @@ positives come from the reference, negatives from 1990s GenBank clones.
   an LF git archive and the 13 training files and fold manifests of contract v1, each checked against
   the R-252 record (`ec543d6c…`), verified on the host by SHA-256. Transfer hashes and the start are
   logged in the next entry.
+
+## R-255 · 2026-11-23 · Screening v1 transferred and started
+
+- **Transfer (R-254).** Run folder `/mnt/nupeb/dprom/capsprom_g3_screening_v1` on bioserver03. One
+  bundle (`2ed973d8…`) held the LF `git archive` of commit `3b5247b` and the 13 training files and
+  13 fold manifests of contract v1, each checked locally against the R-252 record before bundling.
+  All 909 files were verified on the host by SHA-256. No test file is on the host; the CNNProm
+  *E. coli* file holds training-partition rows only (R-152, R-172).
+- **Plan.** `prepare` wrote 832 jobs for 13 datasets (`plan_state.json` `b573be25…`).
+- **Start.** 13:08:17 UTC, `run_screening.sh` under `nohup setsid` (python pid 1252098), exit code to
+  `logs/exit_code`. At 13:09:02 UTC the first job was running and the GPU was at 95%. Registered as
+  `capsprom-g3-screening-v1` in `manifests/remote_jobs.json`.
+- **Next.** When the run ends: return `plan_state.json` and the MLflow store checksum-verified, then
+  the joint analysis of screenings v1 and v2 under rule A of M-17 over all 36 datasets.
