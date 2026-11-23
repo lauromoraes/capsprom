@@ -25,7 +25,7 @@ TABLE = tuple(tuple(float(i * 3 + j) / 50 for j in range(3)) for i in range(16))
 def _variant(name: str, **extra) -> CapsPromVariantConfig:
     if name == "capsprom_embed_k1":
         return CapsPromVariantConfig(embedding_dim=4)
-    if name == "capsprom_embed_k2":
+    if name in ("capsprom_embed_k2", "capsprom_embed_k2_fast"):
         return CapsPromVariantConfig(embedding_dim=16)
     if name == "capsprom_physchem_dinuc":
         return CapsPromVariantConfig(property_table=TABLE)
@@ -174,3 +174,22 @@ def test_variant_block_is_required_and_exclusive(tmp_path):
             model_name="capsprom_embed_k1", random_seed=1, validation_fraction=0.2, batch_size=4, learning_rate=0.001,
             maximum_epochs=1, patience=1, checkpoint_path=tmp_path / "b.pt", state_path=tmp_path / "s.json",
             capsule=SMALL, reconstruction_weight=0.0, capsprom_variant=CapsPromVariantConfig())
+
+
+def test_fast_k2_equals_k2():
+    """Same parameters as A2; outputs and gradients equal up to summation order."""
+
+    one_hot = encode_one_hot(_sequences(16, 8), 81)
+    models = {}
+    for name in ("capsprom_embed_k2", "capsprom_embed_k2_fast"):
+        torch.manual_seed(3)
+        models[name] = build_variant(name, SMALL, _variant(name))
+    sparse, dense = models["capsprom_embed_k2"], models["capsprom_embed_k2_fast"]
+    a, b = sparse.state_dict(), dense.state_dict()
+    assert a.keys() == b.keys() and all(torch.equal(a[k], b[k]) for k in a)
+    out_a, out_b = sparse(one_hot).scores, dense(one_hot).scores
+    assert torch.allclose(out_a, out_b, rtol=1e-5, atol=1e-7)  # convolution algorithms differ in summation order
+    out_a.sum().backward()
+    out_b.sum().backward()
+    for (name, pa), pb in zip(sparse.named_parameters(), dense.parameters()):
+        assert torch.allclose(pa.grad, pb.grad, rtol=1e-5, atol=1e-7), name

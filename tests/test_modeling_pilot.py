@@ -19,7 +19,7 @@ def test_contract_is_closed_and_matches_the_design():
     assert config["execution_gates"]["training_enabled"] is False
     assert tuple(config["design"]["arms"]) == ARMS
     assert config["design"]["seeds"] == [42, 43, 44] and config["design"]["fits"] == 7 * 3 * 3 * 5
-    assert {spec["model_name"] for arm, spec in config["arms"].items() if arm != "A0"} == set(VARIANT_MODELS)
+    assert {spec["model_name"] for arm, spec in config["arms"].items() if arm != "A0"} == set(VARIANT_MODELS) - {"capsprom_embed_k2_fast"}
 
 
 @pytest.mark.parametrize("arm", ARMS)

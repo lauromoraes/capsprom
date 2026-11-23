@@ -6468,3 +6468,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `capsprom-g3-screening-v1` in `manifests/remote_jobs.json`.
 - **Next.** When the run ends: return `plan_state.json` and the MLflow store checksum-verified, then
   the joint analysis of screenings v1 and v2 under rule A of M-17 over all 36 datasets.
+
+## R-256 · 2026-11-23 · Faster A2: the stem as a 1D convolution
+
+- **Request (project owner, 2026-11-23, "Gere uma nova implementação como sugerido").** Write a
+  faster implementation of A2 than the one pilot P ran.
+- **Cause (F-217).** The cause is the input gradient of the 2D stem convolution with a
+  height-16 kernel under deterministic cuDNN. The `nn.Embedding` backward, suspected in
+  R-227, is not the cause: a dense one-hot product was tried first and was just as slow.
+- **Code.** `capsprom_embed_k2_fast` in `src/capsprom/models/capsprom_variants.py`.
+  - It computes the stem as `conv1d` over the 16 embedding channels with the trunk's own
+    weights. `Conv2d(1, F, (C, k))` on `[B, 1, C, L]` is the same function.
+  - Its parameters and initialization are identical to A2. Outputs and gradients agree up to
+    the summation order of the convolution algorithms (tests, about 1e-6).
+- **Why a new name.** `capsprom_embed_k2` is unchanged, so pilot P (R-227, F-213) stays
+  reproducible. The new name is not in the pilot P contract.
+- **Use.** For any later arm with trainable layers before the stem: A2 in E9, R3c, and
+  trinucleotide tokens.
+- **Tests and checks.** The variant tests and `make check` pass.
+- **State.** No contract, config, gate, run, or dataset changed. The benchmarks used synthetic
+  tensors only.

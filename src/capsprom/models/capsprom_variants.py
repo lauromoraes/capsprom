@@ -4,6 +4,11 @@ Each arm is a separately named model (M-10); `CapsProm` and its contracts are un
 
 - A1 `capsprom_embed_k1`: base tokens, embedding `4 x d`, the A0 trunk on 81 positions.
 - A2 `capsprom_embed_k2`: overlapping dinucleotide tokens, embedding `16 x d`, 80 positions.
+- A2 fast `capsprom_embed_k2_fast`: A2 with its first convolution computed as a 1D convolution
+  over the 16 embedding channels, which is the same function. Same parameters and initialization
+  as A2; outputs and gradients agree up to the summation order of the convolution algorithms. Under deterministic cuDNN the input gradient of the 2D convolution with a
+  kernel of height 16 is about 100 times slower per step; A2 is the only arm that needs that gradient.
+  A separate name, because pilot P ran A2 (R-227).
 - A3 `capsprom_physchem_dinuc`: dinucleotide tokens through a frozen `16 x P` property table.
 - A4 `capsprom_branch_capsule`: A0 primary capsules plus vector-branch capsules, routed together.
 - A5 `capsprom_branch_decision`: A0 class capsules and the vector branch fused before a linear head.
@@ -25,7 +30,7 @@ from torch import Tensor, nn
 
 from .capsprom import CapsProm, CapsPromConfig, CapsPromOutput, DynamicRoutingCapsules, squash
 
-TOKEN_MODELS = ("capsprom_embed_k1", "capsprom_embed_k2", "capsprom_physchem_dinuc")
+TOKEN_MODELS = ("capsprom_embed_k1", "capsprom_embed_k2", "capsprom_physchem_dinuc", "capsprom_embed_k2_fast")
 BRANCH_MODELS = ("capsprom_branch_capsule", "capsprom_branch_decision", "capsprom_branch_capsule_permuted")
 VARIANT_MODELS = TOKEN_MODELS + BRANCH_MODELS
 VECTOR_BLOCKS = (
@@ -64,7 +69,7 @@ def check_variant(model_name: str, variant: CapsPromVariantConfig | None, capsul
         return
     if capsule.decoder_mode != "disabled":
         raise ValueError("pilot P variants train without the decoder")
-    if model_name in ("capsprom_embed_k1", "capsprom_embed_k2") and variant.embedding_dim is None:
+    if model_name in ("capsprom_embed_k1", "capsprom_embed_k2", "capsprom_embed_k2_fast") and variant.embedding_dim is None:
         raise ValueError(f"{model_name} requires embedding_dim")
     if model_name == "capsprom_physchem_dinuc" and variant.property_table is None:
         raise ValueError("capsprom_physchem_dinuc requires property_table")
@@ -113,7 +118,26 @@ class TokenCapsProm(nn.Module):
         else:
             tokens = dinucleotide_tokens(one_hot)
             inputs = self.embedding(tokens) if self.embedding is not None else self.table[tokens]
+        if self.model_name == "capsprom_embed_k2_fast":
+            return _trunk_with_conv1d_stem(self.trunk, inputs)
         return self.trunk(inputs, labels=labels)
+
+
+def _trunk_with_conv1d_stem(trunk: CapsProm, inputs: Tensor) -> CapsPromOutput:
+    """The CapsProm trunk on `[B, L, C]` with its stem as `conv1d`; the trunk's own weights are used.
+
+    `Conv2d(1, F, (C, k))` on `[B, 1, C, L]` equals `conv1d` with `C` input channels on `[B, C, L]`.
+    """
+
+    cfg = trunk.config
+    weight = trunk.convolution.weight[:, 0]  # [F, C, k]
+    features = F.relu(F.conv1d(inputs.transpose(1, 2), weight, trunk.convolution.bias)).unsqueeze(2)
+    primary = trunk.primary_convolution(features)
+    batch = primary.shape[0]
+    primary = primary.reshape(batch, cfg.primary_channels, cfg.primary_dim, cfg.primary_positions)
+    primary = squash(primary.permute(0, 1, 3, 2).reshape(batch, cfg.primary_capsules, cfg.primary_dim))
+    capsules = trunk.digit_capsules(primary)
+    return CapsPromOutput(torch.linalg.vector_norm(capsules, dim=-1), None, capsules)
 
 
 class DecisionOutput(NamedTuple):
