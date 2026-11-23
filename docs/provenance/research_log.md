@@ -6859,3 +6859,12 @@ positives come from the reference, negatives from 1990s GenBank clones.
   host (needed for stage 2 only), and the E16 successor with its sample.
 - **State.** Training, final fits, and test evaluation stay closed. No other contract or gate
   changed.
+
+## R-271 · 2026-11-23 · Optuna installed on bioserver03
+
+- **Owner instruction.** "Pode instalar".
+- **Change.** `optuna==5.1.0` and `colorlog==6.12.0`, the versions of the py313 lock (R-266),
+  were installed with pip into `~/.conda/envs/capsprom-py313` on bioserver03. No other package
+  was installed or upgraded. The import works, and `pip check` reports no broken requirements.
+- **State.** This environment change is all; no run, contract, or gate changed. The G3
+  screening v1 run on the host was not touched.
