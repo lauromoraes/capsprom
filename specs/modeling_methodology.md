@@ -751,7 +751,7 @@ these or needs a design that does not exist.
 | M-15 | Pilot P | **Decided (R-226), authorized (R-228), running (R-229):** arms, datasets, seeds, δ, and the promotion rule as written; host bioserver03 |
 | M-16 | Where the Holm families end | Confirm that E8 to E10 stay outside both families, including when a variant is promoted to a candidate |
 | M-17 | Parsimony preference for G3 | **Decided (R-205):** rules A and B of Part 3 with δ = 0.01; no parameter cap |
-| M-18 | Global configuration on `recon` | **Decided in outline (R-207):** one CapsProm configuration searched on all datasets with an equal-weight objective, one model per dataset, against `cnnprom_usual`, `recon` only. Points M-18a to M-18f of Part 3 are open |
+| M-18 | Global configuration on `recon` | **Decided in outline (R-207):** one CapsProm configuration searched on all datasets with an equal-weight objective, one model per dataset, against `cnnprom_usual`, `recon` only. Points M-18a to M-18f decided in the session of 2026-11-23 and approved in `configs/capsprom_global_recon_study_v1.yaml` (R-261, R-262): cluster-then-dataset weights over the 30 primary datasets, raw weighted mean, local pruning rule with all-dataset rungs, its own screening on `recon`, K = 50, secondary with its own Holm family of three contrasts, `recon` only in this setting |
 | M-19 | Optimized global CNN on `recon` | **Decided in outline (R-207):** a searched CNN (the lapsed G2b) under the M-18 protocol with equal budget, started from `cnnprom_usual`, the Table 2 architectures, and the matched CNN of the reference configuration (M-19a, decided). Points M-19b to M-19e of Part 3 are open |
 
 ## Documents that lag behind the log

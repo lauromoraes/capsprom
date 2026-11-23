@@ -1,0 +1,144 @@
+# Study contract for E15: one CapsProm configuration for every organism, searched on the
+# recon builds (M-18 of specs/modeling_methodology.md). Stage 1 is a range-finding screening
+# on recon; stage 2 is one TPE study over all primary datasets; stage 3 fits the lock per
+# dataset and tests it once. Data, folds, seeds, and training rules come from the recon
+# training contract (DEP-8). Log R-261.
+study:
+  name: capsprom-global-recon-study-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: 2026-11-23
+  approved_by: project_owner
+  approval_log: R-262
+  drafted_on: 2026-11-23
+  research_log: R-261
+  experiment: E15
+  setting: global_configuration_recon_secondary
+  specification: specs/modeling_methodology.md, section "Global configuration on recon" (M-18)
+  confirmatory_use_enabled: false
+  owner_decisions_2026_11_23:
+    M-18a: equal weight per dependency cluster, then equal weight per dataset inside the cluster
+    objective_scope: the 30 primary datasets only; the 6 sensitivity datasets get the lock and are reported apart
+    M-18b: the sampler and the lock use the weighted mean of raw inner MCC; per-dataset regret is reported beside it
+    M-18c: fold rungs 2, 4, and 5 as in the local search; a rung closes only when that fold is done on all 30 datasets; median rule on the weighted score; the first 10 trials are never pruned
+    M-18d_space: a screening on recon on the pattern of E2 fixes a global frozen space; the local G3 space is not reused
+    M-18d_budget: K = 50
+    M-18e: secondary, with its own Holm family
+    M-18f: recon only applies to the global setting; the local and transfer settings keep their approved data
+    M-19d: three contrasts in the Holm family (optimized CNN, cnnprom_usual, matched CNN G2a)
+
+inherits:
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  eligibility_manifest: configs/dataset_eligibility_manifest_v7.yaml
+  eligibility_manifest_sha256: 4cbb6425436843e3b73504a13e6d8f9a1f66cb38bc72b7974ab8b2b10831a070
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  evaluation_protocol_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  dependency_manifest: configs/dataset_dependency_manifest_v5.yaml
+  dependency_manifest_sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15
+  screening_sample: configs/capsprom_g3_screening_v1.yaml
+  screening_sample_role: the 64 Sobol configurations and their mapping are reused unchanged; nothing else of that config applies
+  model_group_protocol: specs/model_group_selection_protocol.md
+  parsimony_rules: M-17 of specs/modeling_methodology.md (rules A and B, delta 0.01)
+
+objective:
+  datasets: the 30 entries with analysis_scope primary in the training contract
+  clusters: the audited dependency clusters of dataset_dependency_manifest_v5 (24 for the 30 primary datasets)
+  dataset_score: mean inner MCC at threshold 0.5 over the folds evaluated so far
+  weights: each cluster 1/24; inside a cluster, its datasets share the cluster weight equally
+  trial_score: weighted mean of the dataset scores
+  pooled_mcc_or_row_weights: not_used
+  reported_beside: per-dataset regret (best dataset score seen in the study minus the trial's), never used by the sampler or the lock
+  failed_dataset_in_a_trial: the trial has no score and cannot be locked; it is reported, not rerun, unless the failure is an infrastructure failure (R-121 rule 1)
+
+stage_1_screening:
+  role: exploratory_range_finding_only
+  configurations: the 64 configurations s00 to s63 of configs/capsprom_g3_screening_v1.yaml
+  fixed_axes: as in that config (output_capsules 2, output_dim 16, dynamic routing, decoder disabled)
+  datasets: the 30 primary recon datasets
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seed: 42
+  epoch_rule: full; maximum 50 epochs, patience 15; score is the best fold-0 inner MCC
+  planned_fits: 1920 (64 configurations x 30 datasets x fold 0)
+  cost_estimate: of the order of 30 to 40 h on one RTX 3060; to be refined from the screening v1 and v2 timings
+  analysis: >-
+    Rule A of M-17 with one change: the score of a configuration is the weighted trial
+    score of the objective block on fold 0, not the median across datasets. A configuration
+    that failed on any of the 30 datasets has no score. The owner approves the frozen space
+    from the report, as R-151 requires.
+  output: a frozen global space in a versioned successor of this contract, before stage 2
+
+stage_2_search:
+  sampler: optuna_tpe
+  selection_seed: 42
+  trials_k: 50
+  startup_trials_s: 10  # random start-up, never pruned
+  workers: 1  # sequential; parallel workers make TPE depend on timing
+  trial_0: the reference CapsProm configuration (configs/capsprom_basic_canonical_gpu_execution_v4.yaml) if it lies inside the frozen global space; otherwise it stays a descriptive arm (M-17)
+  trial_unit: one configuration trained on folds 0 to 4 of every primary dataset, seed 42, full epoch rule
+  pruning:
+    resource: folds, in the fixed order 0 to 4; epochs are never pruned (F-150)
+    rungs: [2, 4, 5]
+    rung_closes_when: the fold is complete on all 30 datasets
+    rule: at rungs 2 and 4, stop the trial if its trial score is below the median trial score of earlier trials at that rung
+    effect: no dataset is dropped from a pruned trial
+  lock: rule B of M-17 on the trial score; the completed five-fold trial with the fewest trainable parameters within 0.01 of the best; ties to the lower trial number
+  lock_record: selected trial, its rank, best trial score and size, per-dataset regret, and whether any axis of the lock sits on a boundary of the frozen space
+  described_at_no_cost: >-
+    The best trial of each dataset taken alone (inner MCC only) and its gap to the global
+    lock, as the cost of one configuration. Never compared on test.
+  planned_inner_fits_before_pruning: 7500 (50 trials x 30 datasets x 5 folds)
+
+stage_3_final_fits_and_test:
+  datasets: all 36 of the training contract (30 primary, 6 sensitivity reported apart)
+  seeds: the ten run seeds of the training contract
+  fits_per_dataset_and_seed: 5 inner folds for the epoch rule, then 1 final fit (rule A; C as a sensitivity)
+  planned_fits: 2160 (36 datasets x 10 seeds x 6)
+  test: each dataset's recon test partition, once, after the lock
+  sensitivities: as the training contract (orig-common-v1 test on shared positives, rule (ii), weak-contrast datasets apart)
+
+inference:
+  status: secondary
+  holm_family: E15 only, separate from the primary and the other secondary families of protocol v6
+  contrasts:
+    - id: E15-1
+      role: main
+      comparison: global CapsProm lock against the optimized global CNN lock (E16, M-19)
+    - id: E15-2
+      role: literature anchor
+      comparison: global CapsProm lock against cnnprom_usual (200,21,2)
+    - id: E15-3
+      role: attribution control
+      comparison: global CapsProm lock against its matched CNN G2a
+      requires: the matching rule D3 (M-7), decided before this study's execution release
+  dataset_effect: median of seed-paired MCC differences on the recon test (protocol v6)
+  unit: audited dependency cluster, over the 24 primary clusters
+  test: two-sided Wilcoxon signed-rank, Holm over E15-1 to E15-3, alpha 0.05
+  reported_beside: AUROC, cluster-bootstrap CIs, the sensitivity datasets, and the reports of the training contract
+  test_used_for_selection: false
+
+execution:
+  host: bioserver03
+  policy: configs/capsprom_remote_usage_policy_v3.yaml
+  output_root: outputs/capsprom_global_recon_study_v1
+  tracking_uri: sqlite:///outputs/capsprom_global_recon_study_v1/mlflow.db
+  resume: plan_state_json_updated_atomically_after_each_fit; the study state is persisted after each trial
+  runner: pending; a multi-dataset search runner does not exist yet
+
+pending:
+  - a multi-dataset search runner and a screening runner over the recon materialization
+  - materialization of the 36 recon datasets under the training contract
+  - the stage-1 screening release, its analysis, and the frozen global space (owner approval)
+  - the E16 study contract (M-19b, M-19c), whose lock E15-1 needs
+  - D3 (M-7) for E15-3
+  - the execution gates of evaluation protocol v6 that apply to secondary families
+
+execution_gates:
+  owner_study_approval: true
+  materialization_enabled: false
+  screening_enabled: false
+  search_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

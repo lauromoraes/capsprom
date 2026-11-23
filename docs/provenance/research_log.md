@@ -6581,3 +6581,50 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - the E15 and E16 study contracts;
   - for E13: the eukaryotic manifests, the exclusion contract, the 251-nt control build, the M-13
     reference, and the 251-nt screening.
+
+## R-261 · 2026-11-23 · E15 study contract drafted (M-18a to M-18f, M-19d)
+
+- **Owner decisions (project owner, 2026-11-23, interactive session).** No `recon` model has been
+  trained and no test result exists.
+  - **M-18a, weights.** Equal weight per dependency cluster, then per dataset inside the cluster.
+    The 30 primary datasets fall in 24 clusters. Clusters with several datasets share one weight:
+    `graphpro-v3-campylobacter` has 4 datasets, `enteric-cross-source` 3, and
+    `bacillus-cross-source` 2.
+  - **Objective scope.** Only the 30 primary datasets enter the objective. The 6 sensitivity
+    datasets get the lock and are reported apart.
+  - **M-18b, scale.** The sampler and the lock use the weighted mean of raw inner MCC. Per-dataset
+    regret is reported beside it.
+  - **M-18c, pruning.** The local rule (D5, R-149) applies: fold rungs 2, 4, and 5, median of
+    earlier trials, and the first 10 trials never pruned. A rung closes only when its fold is
+    done on all 30 datasets, and the rule reads the weighted score.
+  - **M-18d, space.** The owner asked how the space is fixed. The G3 screenings run on `orig` data,
+    whose source negatives differ from the `recon` controls, so the owner chose a screening of its
+    own on `recon`. It reuses the 64 Sobol configurations of screening v1 on fold 0 of the 30
+    primary datasets (1,920 fits, training rows only). Rule A of M-17 then reads the weighted
+    score instead of the median across datasets. The local G3 space is not reused.
+  - **M-18d, budget.** K = 50.
+  - **M-18e, status.** Secondary, with its own Holm family.
+  - **M-18f, scope.** The owner asked what the two readings change, and chose the narrow one:
+    "recon only" applies to the global setting alone. The local, transfer, and zero-shot settings
+    keep their approved data.
+  - **M-19d, contrasts.** Three contrasts enter the E15 Holm family: against the optimized CNN
+    (E16), against `cnnprom_usual`, and against the matched CNN G2a. The third needs D3 (M-7)
+    before the execution release.
+- **File.** `configs/capsprom_global_recon_study_v1.yaml`, `draft_pending_owner_approval`. It pins
+  the `recon` training contract (`0d8d3e19…`) and manifest v7. Stage 1 is the screening, stage 2
+  the TPE study, and stage 3 the final fits with a single test scoring per panel. The frozen
+  global space goes into a successor of this contract, after the screening analysis.
+- **Proposal carried forward.** E16 also screens on `recon`, so that both groups get equal budget
+  (R-147).
+- **State.** No run, materialization, state, or gate changed.
+
+## R-262 · 2026-11-23 · E15 study contract approved
+
+- **Decision (project owner, 2026-11-23, "Aprovar e commitar").** The draft of R-261 is approved
+  as written. `configs/capsprom_global_recon_study_v1.yaml` (SHA `73ae6aa1…`) is now
+  `design_approved_execution_blocked`, with `owner_study_approval` true.
+- **State.** Every other gate stays false. No run, materialization, or state exists.
+- **Next, each authorized separately.**
+  - a multi-dataset search runner, and the materialization of the 36 `recon` datasets;
+  - the stage-1 screening release, its analysis, and the frozen global space;
+  - the E16 study contract (M-19b, M-19c), and D3 (M-7) for contrast E15-3.
