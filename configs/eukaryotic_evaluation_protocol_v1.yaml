@@ -1,0 +1,117 @@
+# Evaluation protocol for the five CNNProm eukaryotic 251-nt datasets (DEP-5 of
+# specs/modeling_methodology.md). Rationale: specs/eukaryotic_protocol.md. Log R-259.
+# It takes the eukaryotic datasets out of evaluation protocol v4 once approved.
+protocol:
+  name: eukaryotic-evaluation-protocol-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: 2026-11-23
+  approved_by: project_owner
+  approval_log: R-260
+  drafted_on: 2026-11-23
+  research_log: R-259
+  specification: specs/eukaryotic_protocol.md
+  replaces_for_eukaryotic_datasets: configs/evaluation_protocol_v4.yaml
+  replaces_sha256: cad1b4daea60834c1f1400844e5046834ebb0f5e15b5727f8efb59264a92fcb2
+  decisions: [R-163, R-171, R-225, R-259]
+  owner_decisions_2026_11_23:
+    - the reconstructed v3 identity is the primary reading; orig v5 beside it on matched records
+    - settings are local and cluster-out transfer
+    - G3 is searched per dataset in a frozen 251-nt space fixed by its own screening; K after the screening
+    - model groups G3, G1 cnnprom_table2, G1 S1 cnnprom_usual, G0, and the R-225 references
+    - three dependency clusters by organism, with a eukaryotic exclusion ledger for the pools
+    - primary pool negatives are the reconstructed v3 records; genomic GC-matched 251-nt controls form a predeclared sensitivity
+    - the genomic controls also form a descriptive local test panel
+
+scope:
+  domain: eukaryota_251_nt
+  window: {length_nt: 251, upstream: 200, downstream: 50, tss_index: 200}
+  datasets:
+    - {dataset_id: cnnprom-eukaryotic-Human_non_tata, collection_id: cnnprom-human-non-tata, cluster: human}
+    - {dataset_id: cnnprom-eukaryotic-Mouse_non_tata, collection_id: cnnprom-mouse-non-tata, cluster: mouse}
+    - {dataset_id: cnnprom-eukaryotic-Mouse_tata, collection_id: cnnprom-mouse-tata, cluster: mouse}
+    - {dataset_id: cnnprom-eukaryotic-Arabidopsis_tata, collection_id: cnnprom-arabidopsis-tata, cluster: arabidopsis}
+    - {dataset_id: cnnprom-eukaryotic-Arabidopsis_non_tata, collection_id: cnnprom-arabidopsis-non-tata, cluster: arabidopsis}
+  dependency_clusters: 3
+  status_of_results: descriptive_only  # below the 10-cluster minimum of R-121
+  holm_families: none
+  confirmatory_p_values: none
+  cross_domain_use: forbidden  # R-163
+
+identities:
+  primary:
+    pattern: <collection_id>-reconstructed-v3
+    build: configs/cnnprom_eukaryotic_reconstructed_build_v3.yaml
+    build_sha256: d2887ba7124991f567569a83fbb9366ceab25caa058fe659fa1565f621e2120c
+  matched_reference:
+    pattern: <collection_id>.orig-common-v1
+    build: configs/grouped_domain_window_build_v5.yaml
+    build_sha256: fa93a36617279c6ee6a122c09d4c270dfffa5b2c8391b467bacd4e3eb6729540
+    comparison: matched_records_only
+  genomic_controls:
+    pattern: <collection_id>.genomic-gc-matched-251-v1
+    build: pending  # a new control build adapted from specs/negative_control_protocol_v2.md
+    uses: [transfer_pool_negatives_sensitivity, local_test_panel_descriptive]
+    comparison: shared_positives_only
+  partitions: inherited_per_record_from_build_v5_zero_cross_partition_edges
+  homology_grouping: configs/homology_grouping_v4.yaml
+  homology_grouping_sha256: e15c1ae96c8efa887f015e4b42b9e84f06d14fe788ee12b7ac653aa4dca95110
+
+settings:
+  local: one_model_per_dataset_inner_fold_selection_one_test_scoring
+  transfer:
+    design: cluster_out_pretraining_and_fine_tuning_as_R-180_to_R-189_and_R-232
+    pool: training rows of the datasets in the other two clusters, after the eukaryotic exclusion ledger
+    pool_limitation: two organisms per pool, reported with every transfer result
+    primary_pool_negatives: reconstructed_v3_records_as_built
+    sensitivity_pool_negatives: genomic_gc_matched_251_controls
+    architecture: each_target_local_lock (R-186)
+    zero_shot: descriptive_inference_on_the_reconstructed_v3_test_partition (R-185 pattern)
+  cross_dataset_exclusion: a eukaryotic exclusion contract and residual audit before any pretraining
+
+model_groups:
+  g3_capsprom_251:
+    search: per_dataset_tpe_in_a_frozen_251_nt_space
+    space: fixed after a 251-nt Sobol screening on reconstructed v3 training partitions, seed 42, fold 0
+    trial_0: the 251-nt CapsProm reference (M-13)
+    budget_k: fixed after the screening from measured cost, before any test result
+    lock: rule_B_of_M-17_delta_0.01
+  g1_cnnprom_table2: {search: none, rows: specs/cnnprom_published_architecture_baseline.md}
+  g1_cnnprom_usual_s1: {search: none, layers: [[200, 21, 2]]}
+  g0_classical: {models: [logistic_regression, xgboost], search: g0_grid_M-6_on_inner_folds}
+  references: specs/eukaryotic_annotation_covariates.md
+
+training:
+  run_seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  selection_seed: 42
+  bootstrap_seed: 20260715
+  failed_seed_policy: report_do_not_replace
+  epoch_rule: lower_median_fold_best_epoch
+  maximum_epochs: 50
+  patience: 15
+  final_fit_strategy: A primary; C as a sensitivity with no p-value (R-189)
+
+evaluation:
+  primary_metric: matthews_corrcoef
+  primary_threshold: 0.5
+  auroc_beside_mcc: true
+  per_panel_only: true
+  bootstrap_unit: homology_group
+  model_differences: seed_paired_median_with_bootstrap_ci
+  test_used_for_selection: false
+  required_reports: specs/eukaryotic_protocol.md section 8
+  covariates_spec: specs/eukaryotic_annotation_covariates.md
+  covariates_spec_sha256: 40f343cb047ac0704bad5e5ef2b7fd2e2f3f4d1ac170058830e073e0878ec84d
+
+open_items:
+  - eukaryotic eligibility manifest for the reconstructed v3 and orig v5 identities
+  - eukaryotic dependency manifest and exclusion contract with residual audit
+  - the 251-nt genomic GC-matched control build, its audit, and its admission
+  - the 251-nt CapsProm reference contract (M-13)
+  - the 251-nt screening contract and release, then the frozen space and K
+  - the eukaryotic local training contract, then the transfer contract
+
+execution_gates:
+  owner_protocol_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false

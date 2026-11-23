@@ -6508,3 +6508,76 @@ positives come from the reference, negatives from 1990s GenBank clones.
   kept, the corrupted checkpoint is moved to `logs/` as evidence, and the job is rerun from epoch 1
   with the same configuration and seed, as in R-250. Nothing is changed while the queue runs.
 - **Registry.** `capsprom-g3-screening-v1` keeps status `running` with the new pid and a note.
+
+## R-258 · 2026-11-23 · Recon training contract (DEP-8) and eligibility manifest v7 drafted
+
+- **Owner decisions (project owner, 2026-11-23, interactive session).** They were taken before any
+  model was trained on a `recon` build and before any test result exists.
+  - **Eligibility.** Manifest v6 admits the 36 `recon-genomic-v3` identities for pretraining and the
+    zero-shot panel only. A new manifest v7 adds the use `global_configuration_recon_secondary`
+    and changes nothing else.
+  - **Scope of the contract.** Data and training only: records, partitions, folds, seeds, the epoch
+    and final-fit rules, and reports. M-18a to M-18f and M-19b to M-19e stay with the E15 and E16
+    study contracts.
+  - **Datasets.** All 36, with the primary (30) and sensitivity (6) scopes of protocol v6.
+  - **E. coli host.** The two local-only *E. coli* `recon` panels may go to bioserver03 under the
+    limits of R-172: training and test panels only, never an acquired RegulonDB file, and only
+    after the run is authorized.
+  - **Sensitivities.** Each final fit also scores the `orig-common-v1` test partition of its own
+    dataset, compared only on shared positives (R-185); descriptive. The rule (ii) sensitivity is
+    reported (R-182, F-209).
+- **Files.** `configs/dataset_eligibility_manifest_v7.yaml` and
+  `configs/prokaryotic_recon_training_v1.yaml`, both `draft_pending_owner_approval`. The contract
+  pins each identity by the `build_manifest_sha256` of manifest v6; each build manifest pins its
+  `records.csv`. It takes seeds, epoch rule, final-fit rule, and G1 settings from
+  `configs/prokaryotic_orig_common_training_v2.yaml`. The contract records the manifest-v7 hash
+  only after approval.
+- **State.** No build, dataset, state, run, or gate changed. Every execution gate is false.
+
+## R-259 · 2026-11-23 · Eukaryotic 251-nt protocol (DEP-5) drafted
+
+- **Owner decisions (project owner, 2026-11-23, interactive session).** They were taken before any
+  eukaryotic model was trained on builds v5 or reconstructed v3 and before any test result exists.
+  - **Primary reading.** The reconstructed v3 identity is the primary reading. The orig v5
+    identity is reported beside it on matched records, to measure the provenance asymmetry of
+    F-162.
+  - **Settings.** Local and cluster-out transfer, both descriptive: three organisms give three
+    clusters, below the minimum of R-121.
+  - **Search.** G3 is searched per dataset in a frozen 251-nt space. A 251-nt Sobol screening fixes
+    the space first, and K is fixed after that screening from measured cost.
+  - **Model groups.** G3, G1 `cnnprom_table2`, G1 S1 `cnnprom_usual`, and G0, beside the R-225
+    references.
+  - **Clusters.** Human, mouse, and *Arabidopsis*. A eukaryotic exclusion ledger is required for the
+    pools, because orthologous human and mouse promoters can align.
+  - **Pool negatives.** The primary pools use the reconstructed v3 records. A single source with a
+    single construction rule removes the reason for the prokaryotic ban (R-163). Asked whether both
+    kinds of negatives could be built and compared, the owner chose genomic GC-matched 251-nt
+    controls from a new build as a predeclared sensitivity. Those controls also form a descriptive
+    local test panel.
+- **Files.** `specs/eukaryotic_protocol.md` and `configs/eukaryotic_evaluation_protocol_v1.yaml`,
+  both `draft_pending_owner_approval`. Once approved, the protocol replaces protocol v4 for the five
+  eukaryotic datasets. The protocol carries `specs/eukaryotic_annotation_covariates.md` (R-225).
+- **Still needed, each authorized separately.**
+  - the eukaryotic eligibility and dependency manifests;
+  - the exclusion contract and its residual audit;
+  - the 251-nt control build and its audit;
+  - the 251-nt CapsProm reference (M-13);
+  - the 251-nt screening;
+  - the local and transfer training contracts.
+- **State.** No build, dataset, state, run, or gate changed.
+
+## R-260 · 2026-11-23 · DEP-8 and DEP-5 drafts approved
+
+- **Decision (project owner, 2026-11-23, "Aprovar os dois").** The drafts of R-258 and R-259 are
+  approved as written. No model output or test result informed them.
+  - `configs/dataset_eligibility_manifest_v7.yaml`: status `reviewed`, SHA `4cbb6425…`.
+  - `configs/prokaryotic_recon_training_v1.yaml`: `design_approved_execution_blocked`. It now pins
+    manifest v7 by hash, and `owner_contract_approval` is true.
+  - `configs/eukaryotic_evaluation_protocol_v1.yaml` and `specs/eukaryotic_protocol.md`:
+    `design_approved_execution_blocked`, with `owner_protocol_approval` true. They replace
+    evaluation protocol v4 for the five eukaryotic datasets.
+- **State.** Every execution gate stays false. No build, dataset, state, or run changed.
+- **Next, each authorized separately.**
+  - the E15 and E16 study contracts;
+  - for E13: the eukaryotic manifests, the exclusion contract, the 251-nt control build, the M-13
+    reference, and the 251-nt screening.

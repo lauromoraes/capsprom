@@ -1027,6 +1027,12 @@ Current state:
   epochs, and a five-fold tranche in 6.9 s instead of 24.8 s with `--in-process`; the
   CUDA resume-equivalence harness passed with zero differences.
 - Next: use `--in-process` in the next released tranche and record its wall time.
+- Approved (2026-11-23, R-260): the `recon` training contract (DEP-8, R-258;
+  `configs/prokaryotic_recon_training_v1.yaml` with eligibility manifest v7) and the eukaryotic
+  251-nt protocol (DEP-5, R-259; `specs/eukaryotic_protocol.md`,
+  `configs/eukaryotic_evaluation_protocol_v1.yaml`). Every gate is closed. Next:
+  the E15 and E16 study contracts, and the eukaryotic manifests, exclusion contract, 251-nt
+  control build, M-13 reference, and 251-nt screening, each authorized separately.
 
 ## Phase 5: Interpretability and Thesis Artifacts
 

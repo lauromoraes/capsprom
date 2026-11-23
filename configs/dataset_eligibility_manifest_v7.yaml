@@ -1,0 +1,77 @@
+# Eligibility manifest v7: extends the permitted uses of the 36 recon-genomic-v3 identities of
+# manifest v6 to the global-configuration setting on recon (M-18, M-19; experiments E15 and E16).
+# Everything else of manifest v6 is inherited unchanged and not restated. Log R-258.
+manifest:
+  name: recon-genomic-v3-eligibility-v7
+  status: reviewed
+  approved_on: 2026-11-23
+  approved_by: project_owner
+  approval_log: R-260
+  drafted_on: 2026-11-23
+  research_log: R-258
+  supersedes: configs/dataset_eligibility_manifest_v6.yaml
+  supersedes_sha256: d432ca783b2561bf10c99b21d19c43cbc085f3fa47937601dbef82964f97136f
+  scope: Every identity, evidence block, reporting requirement, limitation, and per-dataset entry of manifest v6,
+    inherited unchanged. The only change is one added permitted use for the same 36 recon-genomic-v3 identities.
+  policy: A recon-genomic-v3 identity may also be trained, selected on its own inner folds, and tested on its own
+    recon test partition, one model per dataset, in the global-configuration setting on recon (M-18, M-19). That
+    setting is secondary and never enters the confirmatory analysis of evaluation protocol v6. Each use still needs
+    its authorized training contract (configs/prokaryotic_recon_training_v1.yaml, DEP-8). The decision rests on
+    the owner direction of 2026-11-15 (R-207); no model performance or test outcome informed it.
+  inherited_identity_count: 72
+  new_identity_count: 0
+change_from_v6:
+  added_permitted_use: global_configuration_recon_secondary
+  reason: Manifest v6 admits the recon identities for pretraining and the zero-shot panel and for nothing else, while
+    E15 and E16 train and test one model per dataset on its recon build (R-207, DEP-8).
+  unchanged: [evidence, not_permitted, reporting_requirements, limitations_common, per-dataset entries, execution_gates]
+permitted_uses:
+- pretraining_genomic_gc_matched  # inherited from v6
+- zero_shot_test_panel_secondary  # inherited from v6
+- global_configuration_recon_secondary  # new: local training, inner-fold selection, and recon test per dataset (M-18, M-19)
+not_permitted:  # inherited from v6
+- confirmatory_primary_analysis
+- replacing_the_source_identity
+- selection_on_any_test_partition
+- label_change
+datasets:  # the 36 identities of manifest v6, same order; decision admitted_pretraining_zero_shot_and_global_configuration
+- {dataset_id: cdbprom-prokaryotic-anabaena_sp, identity: cdbprom-prokaryotic-anabaena_sp.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-bacillus_amyloliquefaciens, identity: cdbprom-prokaryotic-bacillus_amyloliquefaciens.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae, identity: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-corynebacterium_glutamicum, identity: cdbprom-prokaryotic-corynebacterium_glutamicum.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-helicobacter_pylori, identity: cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-klebisiella_pneumoniae, identity: cdbprom-prokaryotic-klebisiella_pneumoniae.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-mycrobacterium_tuberculosis, identity: cdbprom-prokaryotic-mycrobacterium_tuberculosis.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-pseudonomas_aeruginosa, identity: cdbprom-prokaryotic-pseudonomas_aeruginosa.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-salmonella_typhimurium, identity: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-streptomyces_coelicolor, identity: cdbprom-prokaryotic-streptomyces_coelicolor.recon-genomic-v3}
+- {dataset_id: cdbprom-prokaryotic-synechocistis, identity: cdbprom-prokaryotic-synechocistis.recon-genomic-v3}
+- {dataset_id: cnnprom-prokaryotic-Bacillus, identity: cnnprom-prokaryotic-Bacillus.recon-genomic-v3}
+- {dataset_id: cnnprom-prokaryotic-Ecoli, identity: cnnprom-prokaryotic-Ecoli.recon-genomic-v3}
+- {dataset_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978, identity: ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3}
+- {dataset_id: ipro-mp-02-bradyrhizobium-japonicum-usda-110, identity: ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3}
+- {dataset_id: ipro-mp-03-burkholderia-cenocepacia-j2315, identity: ipro-mp-03-burkholderia-cenocepacia-j2315.recon-genomic-v3}
+- {dataset_id: ipro-mp-04-campylobacter-jejuni-rm1221, identity: ipro-mp-04-campylobacter-jejuni-rm1221.recon-genomic-v3}
+- {dataset_id: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116, identity: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.recon-genomic-v3}
+- {dataset_id: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176, identity: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.recon-genomic-v3}
+- {dataset_id: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168, identity: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.recon-genomic-v3}
+- {dataset_id: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129, identity: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.recon-genomic-v3}
+- {dataset_id: ipro-mp-09-corynebacterium-glutamicum-atcc-13032, identity: ipro-mp-09-corynebacterium-glutamicum-atcc-13032.recon-genomic-v3}
+- {dataset_id: ipro-mp-10-escherichia-coli-k-12-mg1655, identity: ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3}
+- {dataset_id: ipro-mp-11-haloferax-volcanii-ds2, identity: ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3}
+- {dataset_id: ipro-mp-12-helicobacter-pylori-26695, identity: ipro-mp-12-helicobacter-pylori-26695.recon-genomic-v3}
+- {dataset_id: ipro-mp-13-nostoc-sp-pcc-7120, identity: ipro-mp-13-nostoc-sp-pcc-7120.recon-genomic-v3}
+- {dataset_id: ipro-mp-14-paenibacillus-riograndensis-sbr5, identity: ipro-mp-14-paenibacillus-riograndensis-sbr5.recon-genomic-v3}
+- {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440, identity: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3}
+- {dataset_id: ipro-mp-16-shigella-flexneri-5a-m90t, identity: ipro-mp-16-shigella-flexneri-5a-m90t.recon-genomic-v3}
+- {dataset_id: ipro-mp-17-sinorhizobium-meliloti-1021, identity: ipro-mp-17-sinorhizobium-meliloti-1021.recon-genomic-v3}
+- {dataset_id: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2, identity: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.recon-genomic-v3}
+- {dataset_id: ipro-mp-19-staphylococcus-epidermidis-atcc-12228, identity: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3}
+- {dataset_id: ipro-mp-20-synechococcus-elongatus-pcc-7942, identity: ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3}
+- {dataset_id: ipro-mp-21-thermococcus-kodakarensis-kod1, identity: ipro-mp-21-thermococcus-kodakarensis-kod1.recon-genomic-v3}
+- {dataset_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100, identity: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.recon-genomic-v3}
+- {dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168, identity: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.recon-genomic-v3}
+execution_gates:
+  pretraining_enabled: false
+  zero_shot_use_enabled: false
+  global_configuration_use_enabled: false
