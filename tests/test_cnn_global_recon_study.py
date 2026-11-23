@@ -56,9 +56,9 @@ def test_starting_trials_lie_inside_the_space(trial: dict) -> None:
     assert 1e-5 <= trial["learning_rate"] <= 1e-3
 
 
-def test_parameter_formula_matches_the_layered_class_at_stride_one() -> None:
-    for trial in _load(STUDY)["starting_trials"]["trials"][:3]:
-        config = CnnPromLayeredConfig(layers=tuple(tuple(layer[:3]) for layer in trial["layers"]), dense_units=trial["dense_units"])
+def test_parameter_formula_matches_the_layered_class() -> None:
+    for trial in _load(STUDY)["starting_trials"]["trials"]:
+        config = CnnPromLayeredConfig(layers=tuple(tuple(layer) for layer in trial["layers"]), dense_units=trial["dense_units"])
         expected = sum(p.numel() for p in CnnPromLayered(config).parameters())
         assert _parameters(trial["layers"], trial["dense_units"]) == expected
 

@@ -112,3 +112,22 @@ def test_canonical_contract_builds_the_layered_model(tmp_path):
     loss = cnnprom_loss(model(features), torch.tensor([0, 1, 0, 1]))
     loss.backward()
     assert torch.isfinite(loss)
+
+
+def test_stride_one_layers_keep_the_three_value_form():
+    config = CnnPromLayeredConfig(layers=((200, 21, 2, 1),))
+    assert config.layers == ((200, 21, 2),)
+    assert config == CnnPromLayeredConfig(layers=((200, 21, 2),))
+
+
+def test_strided_layer_matches_the_matched_reference_cnn():
+    config = CnnPromLayeredConfig(layers=((256, 9, 0), (256, 9, 0, 2)), dense_units=32)
+    model = CnnPromLayered(config)
+    assert config.output_positions == 33
+    assert sum(p.numel() for p in model.parameters()) == 869_986
+    assert model(torch.zeros(2, 81, 4)).shape == (2, 2)
+
+
+def test_invalid_stride_is_rejected():
+    with pytest.raises(ValueError):
+        CnnPromLayeredConfig(layers=((100, 7, 0, 0),))

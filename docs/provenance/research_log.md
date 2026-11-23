@@ -6681,3 +6681,22 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - the CNN Sobol sample generator;
   - the shared multi-dataset search runner;
   - the materialization of the 36 `recon` datasets and the two screening releases.
+
+## R-265 · 2026-11-23 · Stride in the layered CNN and the conditional E16 sample mapping
+
+- **Code.** `CnnPromLayeredConfig` accepts a fourth layer value, the stride, with default 1. A
+  stride-1 layer is stored in the three-value form, so earlier state hashes and checkpoint keys are
+  unchanged. The output length is ⌊(L − k)/s⌋ + 1 before pooling. The matched CNN of the reference
+  (R-263) builds with 869,986 parameters.
+- **Finding.** `scripts/generate_cnn_global_screening_sample.py` first mapped each Sobol dimension
+  independently. With that mapping, 22 of the 64 points, all two-layer, had no output at 81 nt,
+  because large pools and strides consume the window. That would leave 10 usable two-layer points.
+- **Decision (project owner, 2026-11-23).** Conditional mapping. The axes and ranges of the
+  approved space are unchanged; only combinations without output are excluded.
+  - When a second layer follows, layer 1 must leave at least 5 positions, the smallest kernel.
+  - Kernel, stride, and pool are then drawn, in that order, from the values valid for the length
+    left.
+  - The same rule constrains the TPE sampler of stage 2.
+- **Sample.** All 64 points are valid, 32 with one layer and 32 with two (seed 2026112301). The
+  configurations enter the successor contract with the stage-1 release.
+- **State.** No contract, state, run, or gate changed.

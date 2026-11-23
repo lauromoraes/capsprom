@@ -74,11 +74,13 @@ def cnnprom_loss(outputs: Tensor, labels: Tensor) -> Tensor:
 class CnnPromLayeredConfig:
     """Any Table 2 row or the usual architecture (`specs/cnnprom_published_architecture_baseline.md`).
 
-    Each layer is (filters, kernel, pool); pool 0 means no pooling. Kept apart from
+    Each layer is (filters, kernel, pool) or (filters, kernel, pool, stride); pool 0 means
+    no pooling and stride defaults to 1. A stride-1 layer is stored in the three-value form,
+    so earlier state hashes and checkpoint keys stay unchanged. Kept apart from
     `CnnPromConfig` so the E. coli state hashes and checkpoint keys stay unchanged.
     """
 
-    layers: tuple[tuple[int, int, int], ...]
+    layers: tuple[tuple[int, ...], ...]
     sequence_length: int = 81
     input_channels: int = 4
     dense_units: int = 128
@@ -86,20 +88,28 @@ class CnnPromLayeredConfig:
     def __post_init__(self) -> None:
         if not self.layers:
             raise ValueError("at least one convolutional layer is required")
-        object.__setattr__(self, "layers", tuple(tuple(int(v) for v in layer) for layer in self.layers))
+        normalized = []
         for layer in self.layers:
-            if len(layer) != 3 or min(layer[:2]) < 1 or layer[2] < 0:
-                raise ValueError("each layer must be (filters >= 1, kernel >= 1, pool >= 0)")
+            values = tuple(int(v) for v in layer)
+            if len(values) not in (3, 4) or min(values[:2]) < 1 or values[2] < 0 or (len(values) == 4 and values[3] < 1):
+                raise ValueError("each layer must be (filters >= 1, kernel >= 1, pool >= 0[, stride >= 1])")
+            normalized.append(values[:3] if len(values) == 4 and values[3] == 1 else values)
+        object.__setattr__(self, "layers", tuple(normalized))
         if self.output_positions < 1:
             raise ValueError("sequence_length is too short for the configured layers")
+
+    @staticmethod
+    def stride_of(layer: tuple[int, ...]) -> int:
+        return layer[3] if len(layer) == 4 else 1
 
     @property
     def output_positions(self) -> int:
         positions = self.sequence_length
-        for _, kernel, pool in self.layers:
-            positions -= kernel - 1
-            if positions < 1:
+        for layer in self.layers:
+            kernel, pool = layer[1], layer[2]
+            if positions < kernel:
                 return 0
+            positions = (positions - kernel) // self.stride_of(layer) + 1
             if pool:
                 positions //= pool
         return positions
@@ -117,8 +127,9 @@ class CnnPromLayered(nn.Module):
         self.config = config
         blocks: list[nn.Module] = []
         channels = config.input_channels
-        for filters, kernel, pool in config.layers:
-            blocks += [nn.Conv1d(channels, filters, kernel), nn.ReLU()]
+        for layer in config.layers:
+            filters, kernel, pool = layer[:3]
+            blocks += [nn.Conv1d(channels, filters, kernel, stride=config.stride_of(layer)), nn.ReLU()]
             if pool:
                 blocks.append(nn.MaxPool1d(pool))
             channels = filters
