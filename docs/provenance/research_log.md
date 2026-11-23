@@ -6628,3 +6628,56 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - a multi-dataset search runner, and the materialization of the 36 `recon` datasets;
   - the stage-1 screening release, its analysis, and the frozen global space;
   - the E16 study contract (M-19b, M-19c), and D3 (M-7) for contrast E15-3.
+
+## R-263 · 2026-11-23 · E16 study contract and decision D3 drafted (M-19b to M-19e, M-7)
+
+- **Owner decisions (project owner, 2026-11-23, interactive session).** No G3 or CNN test result
+  exists.
+  - **D3 (M-7), G2a form.** The matched CNN of a CapsProm configuration keeps the stem and the
+    primary-capsule convolution as a plain convolution. Only routing and the output capsules are
+    replaced, by the CNNProm dense head, so the difference measures the capsule mechanism.
+  - **D3, matching.** The owner's own wording sets three parts:
+    - the primary reading matches parameters within 5% through the dense width;
+    - a dense-128 variant is a predeclared sensitivity;
+    - an overfitting diagnostic (train against inner-validation MCC gap and selected epoch) is
+      reported for both.
+
+    "Capsules help" holds only if it holds against both CNNs. For the reference configuration the
+    matched CNN has 869,986 parameters against 869,888 (dense 32). The dense-128 variant has about
+    1.68 million.
+  - **M-19b, space.** 1 or 2 layers; per layer, filters 32 to 512, odd kernels 5 to 21, pool in
+    {0, 2, 4, 8, 12}, and stride in {1, 2, 3}; dense 16 to 256; learning rate 1e-5 to 1e-3; batch
+    in {16, 32, 64, 128}; no dropout. The space contains `cnnprom_usual`, both prokaryotic Table 2
+    architectures, and the matched CNN of the reference.
+  - **Screening.** As E15 stage 1: a new 64-point Sobol sample (seed 2026112301) on fold 0 of the 30
+    primary `recon` datasets.
+  - **Starting trials.** If a starting trial falls outside the rule-A ranges, the frozen space is
+    extended to include it, as M-19 requires.
+  - **M-19c.** Rules A and B of M-17 with δ = 0.01.
+  - **M-19e.** Read as the global setting on `recon` only (M-18f).
+  - **Comparison with `cnnprom_usual`.** E16's own comparison against `cnnprom_usual` is
+    descriptive. Its lock enters the E15 Holm family as the comparator of E15-1.
+- **File.** `configs/cnn_global_recon_study_v1.yaml`, `draft_pending_owner_approval`. It pins the
+  E15 contract (`73ae6aa1…`) and the `recon` training contract.
+- **Pending.**
+  - a stride extension of `CnnPromLayered`, which is identical at stride 1;
+  - the sample generator;
+  - the shared multi-dataset search runner;
+  - the screening release.
+- **State.** No run, state, or gate changed.
+
+## R-264 · 2026-11-23 · E16 study contract and decision D3 approved
+
+- **Decision (project owner, 2026-11-23, "Aprovar e commitar").** The draft of R-263 is approved as
+  written. `configs/cnn_global_recon_study_v1.yaml` (SHA `300f8562…`) is now
+  `design_approved_execution_blocked`, with `owner_study_approval` true. D3 (M-7) is decided as
+  its `matched_cnn_rule_d3` block, for E15-3 and E4.
+- **Side-session relay.** Before the approval, a side session sent a D3 proposal that the owner had
+  approved for relay. It matches the draft on form, matching, the dense-128 sensitivity, and the
+  training-only diagnostic. The draft's diagnostic also covers the dense-128 CNN.
+- **State.** Every other gate stays false. No run or state exists.
+- **Next, each authorized separately.**
+  - the stride extension of `CnnPromLayered`;
+  - the CNN Sobol sample generator;
+  - the shared multi-dataset search runner;
+  - the materialization of the 36 `recon` datasets and the two screening releases.

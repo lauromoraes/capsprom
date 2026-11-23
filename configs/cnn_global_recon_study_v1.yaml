@@ -1,0 +1,127 @@
+# Study contract for E16: one optimized CNN configuration for every organism, searched on
+# the recon builds under the protocol of E15 (M-19 of specs/modeling_methodology.md). Its
+# lock is the comparator of contrast E15-1. Also records decision D3 (M-7), the G2a
+# matching rule, which fixes the matched CNN used as a starting trial. Log R-263.
+study:
+  name: cnn-global-recon-study-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: 2026-11-23
+  approved_by: project_owner
+  approval_log: R-264
+  drafted_on: 2026-11-23
+  research_log: R-263
+  experiment: E16
+  group: G2b  # optimized CNN; the project's model, never labelled cnnprom_*
+  label: cnn_global_optimized
+  setting: global_configuration_recon_secondary
+  specification: specs/modeling_methodology.md, section "Optimized global CNN on recon" (M-19)
+  confirmatory_use_enabled: false
+  owner_decisions_2026_11_23:
+    D3: the matched CNN keeps the stem and the primary-capsule convolution as a plain convolution; only routing and output capsules become a CNNProm dense head
+    D3_matching: dense units only, within 5% of the CapsProm parameter count (primary reading); dense 128 as a predeclared sensitivity; an overfitting diagnostic for both
+    M-19b: the CNN space below
+    screening: as E15 stage 1, with a new Sobol sample of 64 points
+    starting_trials_outside_the_frozen_space: the frozen ranges are extended to include them
+    M-19c: rules A and B of M-17 with delta 0.01
+
+inherits:
+  e15_study: configs/capsprom_global_recon_study_v1.yaml
+  e15_study_sha256: 73ae6aa1cbb6d69526312485bdaa960d19875ee83f55e41e362fcb44f0344d6d
+  e15_role: objective, weights, datasets, folds, selection seed, sampler, K, S, pruning, lock rule, final fits, and test are those of E15; only the model and the space differ
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  cnn_baseline: specs/cnnprom_published_architecture_baseline.md
+  parsimony_rules: M-17 of specs/modeling_methodology.md (rules A and B, delta 0.01)
+
+model:
+  family: CNNProm-style stacked convolutions with ReLU, optional max pooling, a ReLU dense layer, and a two-way output (src/capsprom/models/cnnprom.py:CnnPromLayered)
+  required_extension: a per-layer convolution stride; stride 1 reproduces the current class exactly
+  input: {encoding: one_hot, sequence_length: 81, channels: 4}
+  dropout: none
+  optimizer: adam
+  learning_rate_schedule: fixed
+  decision: raw_score_argmax
+
+space:
+  layers: [1, 2]
+  per_layer:
+    filters: integer log-uniform 32 to 512
+    kernel: odd 5 to 21
+    pool: [0, 2, 4, 8, 12]  # 0 means no pooling
+    stride: [1, 2, 3]
+  dense_units: integer log-uniform 16 to 256
+  learning_rate: log-uniform 1e-5 to 1e-3
+  batch_size: [16, 32, 64, 128]
+  invalid_configuration: a configuration whose output length falls below 1 has no score and is reported
+  size_axes: [layers, filters, pool, stride, dense_units]  # rule A lean set
+  other_axes: [kernel, learning_rate, batch_size]
+
+starting_trials:
+  trials:  # enqueued in this order before the sampler; each counts toward K
+    - {id: cnnprom_usual, layers: [[200, 21, 2, 1]], dense_units: 128, learning_rate: 0.001, batch_size: 16}
+    - {id: table2_ecoli, layers: [[100, 7, 0, 1], [150, 21, 12, 1]], dense_units: 128, learning_rate: 0.001, batch_size: 16}
+    - {id: table2_bacillus, layers: [[100, 15, 2, 1], [250, 17, 2, 1]], dense_units: 128, learning_rate: 0.001, batch_size: 16}
+    - {id: matched_reference, layers: [[256, 9, 0, 1], [256, 9, 0, 2]], dense_units: 32, learning_rate: 0.0001, batch_size: 64}
+  layer_tuple: [filters, kernel, pool, stride]
+  matched_reference_note: D3 applied to configs/capsprom_basic_canonical_gpu_execution_v4.yaml (869,888 parameters); 869,986 parameters with dense 32 (+0.01%)
+  frozen_space_rule: the frozen ranges are those of rule A extended to include every value of these four trials
+
+stage_1_screening:
+  role: exploratory_range_finding_only
+  sample: {method: scrambled_sobol, library: scipy.stats.qmc.Sobol, points: 64, dimensions: 12, seed: 2026112301}
+  sample_generation: pending; a generator script writes the 64 configurations into the successor of this contract, and a test checks them
+  conditional_dimensions: the four second-layer dimensions apply only when layers is 2
+  datasets: the 30 primary recon datasets
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seed: 42
+  epoch_rule: full; maximum 50 epochs, patience 15
+  planned_fits: 1920 (64 configurations x 30 datasets x fold 0)
+  analysis: rule A of M-17 on the weighted trial score of E15, with the size and other axes above; then the starting-trial extension
+  output: the frozen CNN space in a successor of this contract, approved by the owner
+
+stage_2_search:
+  as: E15 stage 2
+  trials_k: 50
+  startup_trials_s: 10
+  trial_order: the four starting trials, then the sampler
+  lock: rule B of M-17 on the trial score, delta 0.01
+  planned_inner_fits_before_pruning: 7500 (50 trials x 30 datasets x 5 folds)
+
+stage_3_final_fits_and_test:
+  as: E15 stage 3
+  planned_fits: 2160 (36 datasets x 10 seeds x 6)
+
+inference:
+  status: secondary; its lock is the comparator of E15-1 in the E15 Holm family
+  own_comparisons: optimized CNN against cnnprom_usual, descriptive (seed-paired effects with cluster-bootstrap CIs, no p-value)
+  test_used_for_selection: false
+
+matched_cnn_rule_d3:  # G2a of any CapsProm configuration X; applies to E15-3 and E4
+  architecture: >-
+    Layer 1 is X's stem (convolution_filters, convolution_kernel, stride 1, no pooling).
+    Layer 2 is X's primary-capsule convolution as a plain ReLU convolution with
+    primary_channels x primary_dim filters, primary_kernel, and primary_stride, no
+    pooling. Routing and the output capsules are replaced by the CNNProm head: one ReLU
+    dense layer and a two-way output.
+  training: X's learning rate, batch size, epoch rule, seeds, and data
+  primary_matching: the integer dense width whose total trainable parameters are closest to X's; within 5% of X, otherwise the pair is reported as unmatched and E15-3 or E4 for it is descriptive
+  sensitivity: the same architecture with dense 128 (the CNNProm default), predeclared, no p-value
+  overfitting_diagnostic: for both CNNs and X, per fold, the gap between training and inner-validation MCC at the selected epoch, and the selected epoch
+  conclusion_rule: capsules are read as helping only if X beats both the matched CNN and the dense-128 CNN
+
+pending:
+  - the stride extension of CnnPromLayered and a configurable CNN adapter for the search runner
+  - the Sobol sample generator and its 64 configurations
+  - the multi-dataset search runner shared with E15
+  - the stage-1 screening release, its analysis, and the frozen CNN space
+  - M-19e is read as the global setting on recon only (M-18f); no per-dataset optimized CNN is introduced
+
+execution_gates:
+  owner_study_approval: true
+  screening_enabled: false
+  search_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

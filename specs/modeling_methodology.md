@@ -740,7 +740,7 @@ these or needs a design that does not exist.
 | M-4 | Rank of the physicochemical tables and subsets | **Decided (R-226), computed (F-212):** all 38 properties; rank 12, so A3 is a real constraint |
 | M-5 | Auxiliary output heads | None |
 | M-6 | G0 grid | The grid of Part 3, features fixed |
-| M-7 | G2a matching (D3 of the selection protocol) | Decide before any G3 test result; the anchor is the local lock (R-180) |
+| M-7 | G2a matching (D3 of the selection protocol) | **Decided (R-263, R-264):** stem and primary convolution kept, dense head matched within 5%, dense 128 as sensitivity, overfitting diagnostic; in `configs/cnn_global_recon_study_v1.yaml`. Decide before any G3 test result; the anchor is the local lock (R-180) |
 | M-8 | R-163 points 2b and 3 | **Decided (R-232):** pretraining on pool folds 1 to 4 with best-MCC checkpoint on fold 0, no refit, ceiling 20, patience 5; fine-tuning of every layer at the lock's learning rate under rule A on D. The zero-shot C sensitivity lapses |
 | M-9 | Between-studies scenario | Inference only, descriptive (E12) |
 | M-10 | Variant implementation | **Decided (R-226), implemented (R-227):** a separately named model per variant in `capsprom_variants.py`; `CapsProm` and its contracts unchanged |
@@ -752,7 +752,7 @@ these or needs a design that does not exist.
 | M-16 | Where the Holm families end | Confirm that E8 to E10 stay outside both families, including when a variant is promoted to a candidate |
 | M-17 | Parsimony preference for G3 | **Decided (R-205):** rules A and B of Part 3 with δ = 0.01; no parameter cap |
 | M-18 | Global configuration on `recon` | **Decided in outline (R-207):** one CapsProm configuration searched on all datasets with an equal-weight objective, one model per dataset, against `cnnprom_usual`, `recon` only. Points M-18a to M-18f decided in the session of 2026-11-23 and approved in `configs/capsprom_global_recon_study_v1.yaml` (R-261, R-262): cluster-then-dataset weights over the 30 primary datasets, raw weighted mean, local pruning rule with all-dataset rungs, its own screening on `recon`, K = 50, secondary with its own Holm family of three contrasts, `recon` only in this setting |
-| M-19 | Optimized global CNN on `recon` | **Decided in outline (R-207):** a searched CNN (the lapsed G2b) under the M-18 protocol with equal budget, started from `cnnprom_usual`, the Table 2 architectures, and the matched CNN of the reference configuration (M-19a, decided). Points M-19b to M-19e of Part 3 are open |
+| M-19 | Optimized global CNN on `recon` | **Decided in outline (R-207):** a searched CNN (the lapsed G2b) under the M-18 protocol with equal budget, started from `cnnprom_usual`, the Table 2 architectures, and the matched CNN of the reference configuration (M-19a, decided). Points M-19b to M-19e approved in `configs/cnn_global_recon_study_v1.yaml` (R-263, R-264): a 12-dimension CNN space screened on `recon` like E15, starting trials kept by extending the frozen ranges, rules A and B of M-17, `recon` only |
 
 ## Documents that lag behind the log
 

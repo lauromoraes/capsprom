@@ -252,7 +252,7 @@ mean that capsules beat convolutions. That question belongs to G2a.
   G2b.
 - **D2, G0 scope.** Decided (R-147): per-dataset grids, with the budget stated next to
   every G0 contrast.
-- **D3, G2a matching.** Deferred (R-148); to be decided before the G2a contract and
+- **D3, G2a matching.** Decided (R-263, R-264): the matched CNN keeps the stem and the primary-capsule convolution as a plain convolution, replaces routing and output capsules by the CNNProm dense head, and matches parameters within 5% through the dense width; dense 128 is a predeclared sensitivity, with an overfitting diagnostic for both (`configs/cnn_global_recon_study_v1.yaml`, `matched_cnn_rule_d3`). Deferred earlier (R-148); to be decided before the G2a contract and
   before any G3 test result.
 - **D4, selection seed.** Decided (R-150): 42 for every trial, then the ten predeclared
   seeds in the final fit.
