@@ -1,0 +1,55 @@
+# Screening release for configs/capsprom_g3_screening_v1.yaml (log R-249). Once authorized
+# it opens only screening_enabled of that config, through
+# scripts/run_g3_screening.py run --config configs/capsprom_g3_screening_v1.yaml
+# --output outputs/capsprom_g3_screening_v1 --release <this file>.
+# g3_screening.check_screening_release refuses it while the gate below is false.
+release:
+  name: capsprom-g3-screening-v1-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-11-23'
+  research_log: R-249
+
+scope:
+  screening_config: configs/capsprom_g3_screening_v1.yaml
+  screening_config_sha256: 84d9b6face169330e67ccaf465888bba1489b72d524217095f93ef25d52bf317
+  training_contract: configs/prokaryotic_orig_common_training_v1.yaml
+  training_contract_sha256: dd0fe1ecf0b9872c0629a313e477c7ce6e77a46d9df566a9bbaf619712432ead
+  materialization_release: configs/prokaryotic_orig_common_training_v1_materialization_release_v1.yaml
+  datasets: the 13 datasets of contract v1 (11 CDBProm, CNNProm E. coli and B. subtilis)
+  maximum_fits: 832 (64 configurations x 13 datasets x fold 0)
+  host: bioserver03
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_screening_v1 (durable storage, R-245)
+  run_order: plan order, configuration by configuration, datasets in contract order
+  start_condition: the contract-v1 materialization is done and recorded, and no other job holds the RTX 3060
+  estimated_gpu_hours: about 3 to 5, scaled by training rows from screening v2 (28,981 against 256,559 rows in 23 h), rough
+  output: outputs/capsprom_g3_screening_v1 inside the run folder
+
+transfer:
+  rule: >-
+    Only training rows go to the host: the 13 materialized training files and fold
+    manifests of contract v1, each checked against its materialization record, with
+    SHA256SUMS over ssh. No test file, no records.csv, and no acquired file is sent. The
+    CNNProm E. coli training file holds training-partition rows only (R-152, R-172).
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+  prepare: scripts/run_g3_screening.py prepare --config configs/capsprom_g3_screening_v1.yaml --output outputs/capsprom_g3_screening_v1, on the host, before run
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe, writing its exit code to logs/exit_code
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: process stopped, exit code zero, plan_state.json with 832 jobs completed or failed, and its hash checked on return
+
+retention:
+  host_outputs: plan_state.json, per-job state, checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json and the MLflow store, checksum-verified; checkpoints stay on the host
+  host_copy_of_training_rows: kept with the run folder unless the owner decides otherwise
+
+analysis_after_return: >-
+  The joint analysis of screenings v1 and v2 under rule A of M-17 (R-205) over all 36
+  datasets, with the 4 failed v2 fits reported (F-215); it proposes the frozen G3 space
+  for owner approval.
+
+execution_gates:
+  screening_enabled: false

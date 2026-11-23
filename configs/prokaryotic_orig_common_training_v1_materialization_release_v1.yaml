@@ -1,0 +1,47 @@
+# Materialization release for training contract v1 (log R-249), for G3 screening v1.
+# It opens only the contract's materialization gate, through
+# scripts/run_g3_screening.py materialize --contract configs/prokaryotic_orig_common_training_v1.yaml
+# --release <this file>. common_training.check_materialization_release refuses it while the
+# gate below is false.
+release:
+  name: prokaryotic-orig-common-training-v1-materialization-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-11-23'
+  research_log: R-249
+
+scope:
+  training_contract: configs/prokaryotic_orig_common_training_v1.yaml
+  training_contract_sha256: dd0fe1ecf0b9872c0629a313e477c7ce6e77a46d9df566a9bbaf619712432ead
+  datasets: all 13 of the contract (grouped build v3)
+  host: local workstation only
+  output_root: data/interim/prokaryotic_orig_common_training_v1 (ignored by git, never committed)
+  outputs_per_dataset: one training file, one test file, and one fold manifest, from pilot_panels.write_condition
+  inputs_checked: each records.csv against its contract hash before any write
+  expected_equality: >-
+    The 13 records hashes, collection ids, and writer are those of contract v2, so each
+    output file is expected to equal the contract-v2 file of the same name (R-237 record);
+    the run's log entry reports the comparison.
+
+scientific_boundaries:
+  test_rows_written_to_their_own_files_only: true
+  test_content_read_for_any_decision: false
+  labels_changed: false
+  partitions_changed: false
+
+procedure:
+  code: the committed tree that authorizes this release, or a later commit named in the log
+  failure_rule: >-
+    Each dataset folder is written through a staging folder and renamed whole, and an
+    existing folder is never overwritten. The materializer has no resume: a rerun stops
+    at the first existing folder. If a run stops part way, the state is reported to the
+    owner before any folder is removed or any code changes.
+  record: >-
+    A hash record like R-237's, under
+    manifests/provenance/prokaryotic_orig_common_training_v1_materialization/.
+
+execution_gates:
+  materialization_enabled: false
+  training_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

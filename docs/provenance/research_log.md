@@ -6334,3 +6334,55 @@ positives come from the reference, negatives from 1990s GenBank clones.
   which still needs its materialization under contract v1 and its own authorized release.
 - **Registry.** `capsprom-g3-screening-v2` in `manifests/remote_jobs.json` is now `completed`.
 - **State.** No contract, config, gate, dataset, or partition changed.
+
+## R-249 · 2026-11-23 · Screening v1 releases (drafts)
+
+- **Request (project owner, 2026-11-23, "Sim, rascunhar").** Draft what screening v1 needs to run,
+  so that the joint analysis under rule A of M-17 can cover all 36 datasets.
+- **Materialization release.** `configs/prokaryotic_orig_common_training_v1_materialization_release_v1.yaml`,
+  every gate false. Once authorized it opens only `materialization_enabled` of contract v1
+  (`dd0fe1ec…`): the 13 datasets, locally, into `data/interim/prokaryotic_orig_common_training_v1`.
+  The records, collection ids, and writer equal those of contract v2, so each file is expected to
+  equal its R-237 counterpart; the run reports the comparison and keeps a hash record.
+- **Screening release.** `configs/capsprom_g3_screening_v1_release_v1.yaml`, gate false. Once
+  authorized it opens only `screening_enabled` of screening v1 (`84d9b6fa…`): 832 fold-0 fits on
+  bioserver03 in `/mnt/nupeb/dprom/capsprom_g3_screening_v1` (R-245), about 3 to 5 GPU hours scaled
+  from screening v2. Only the 13 training files and fold manifests go to the host, checked against
+  the materialization record; the CNNProm *E. coli* file holds training rows only (R-152, R-172).
+  Operations, registry, and retention follow screening v2.
+- **Tests.** `tests/test_g3_screening_config.py` checks that both releases pin contract v1, that the
+  screening release pins screening v1, and that each checker refuses its draft and accepts the same
+  release with only its gate open.
+- **State.** Nothing materialized, sent, or run. No contract, config, gate, dataset, or partition
+  changed.
+
+## R-249 · 2026-11-23 · Screening v2: the four out-of-memory jobs rerun
+
+- **Decision (project owner, 2026-11-23, "Rodar de novo os 4").** This replaces the "kept and
+  not rerun" point of R-248. The four jobs that failed with CUDA out of memory are rerun with the
+  same code and configuration. Under R-121 rule 1, out of memory is an infrastructure failure, and
+  the reason is recorded.
+- **Diagnosis.**
+  - **Points.** s40 and s49 have the largest primary-capsule sets of the sample. s40, for
+    example, has stride 1, kernel 5, and 63 channels of dimension 13, about 4,100 primary
+    capsules, with 5 routing iterations and full routing gradients.
+  - **Where it failed.** Validation passes the whole fold in one forward pass. Each failed job
+    completed and saved epoch 1, and failed in epoch 2.
+  - **Fragmentation.** Every message shows 2.8 to 3.7 GB reserved by PyTorch and unallocated,
+    against requests of 2.9 to 3.5 GB. That is fragmentation of free memory, not a model that
+    cannot fit.
+  - **Bias if left failed.** The losses fall on the largest datasets and the highest-capacity
+    configurations, so they are not missing at random.
+- **Rerun.**
+  - **Plan.** In the run folder on bioserver03, the four jobs were reset from `failed` to
+    `pending`. Each keeps its error in `previous_failures`. The previous plan (`ac6b3ab6…`) is
+    kept as `logs/plan_state_before_oom_rerun.json`, and the reset plan is `cd67fe9c…`.
+  - **Code.** The host code still matches commit `9f4ebe3`.
+  - **Change.** The only difference is the allocator setting
+    `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, which changes memory layout and no
+    arithmetic.
+  - **Resume.** Each job resumes from its saved epoch-1 state through the engine's exact resume.
+  - **Run.** Started at 12:34:13 UTC through `run_oom_rerun.sh`. The attempt-2 log and exit code
+    are kept as `logs/run_attempt2.log` and `logs/exit_code_attempt2`.
+- **Fallback.** If a job fails again, validation would be evaluated in chunks. That is a code
+  change and would come only after a numerical-equivalence test and owner approval.

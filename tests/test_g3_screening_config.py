@@ -1,6 +1,7 @@
 import hashlib
 from pathlib import Path
 
+import pytest
 import yaml
 
 from capsprom.models.capsprom import CapsPromConfig
@@ -60,3 +61,31 @@ def test_mapping_reaches_both_ends():
     assert (low["primary_channels"], high["primary_channels"]) == (8, 64)
     assert (low["routing_iterations"], high["routing_iterations"]) == (1, 5)
     assert (low["batch_size"], high["batch_size"]) == (16, 128)
+
+
+def test_v1_releases_pin_the_config_and_contract_and_are_closed(tmp_path):
+    from capsprom.data.common_training import check_materialization_release
+    from capsprom.g3_screening import check_screening_release
+
+    config_sha = hashlib.sha256(CONFIG.read_bytes()).hexdigest()
+    contract_path = ROOT / _load()["inherits"]["training_contract"]
+    contract_sha = hashlib.sha256(contract_path.read_bytes()).hexdigest()
+    cases = [
+        ("capsprom_g3_screening_v1_release_v1.yaml", "screening_enabled", check_screening_release, config_sha),
+        ("prokaryotic_orig_common_training_v1_materialization_release_v1.yaml", "materialization_enabled",
+         check_materialization_release, contract_sha),
+    ]
+    for name, gate, check, digest in cases:
+        path = ROOT / "configs" / name
+        release = yaml.safe_load(path.read_text(encoding="utf-8"))
+        assert release["scope"]["training_contract_sha256"] == contract_sha
+        if release["release"]["status"] == "draft_pending_owner_authorization":
+            assert not any(release["execution_gates"].values())
+            with pytest.raises(ValueError, match="does not open"):
+                check(path, digest)
+            release["execution_gates"][gate] = True
+            opened = tmp_path / name
+            opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+            check(opened, digest)
+        else:
+            check(path, digest)
