@@ -6388,3 +6388,13 @@ positives come from the reference, negatives from 1990s GenBank clones.
     are kept as `logs/run_attempt2.log` and `logs/exit_code_attempt2`.
 - **Fallback.** If a job fails again, validation would be evaluated in chunks. That is a code
   change and would come only after a numerical-equivalence test and owner approval.
+
+## R-251 · 2026-11-23 · Contract-v1 materialization authorized
+
+- **Decision (project owner, 2026-11-23, "Autorizar e rodar").** The release
+  `configs/prokaryotic_orig_common_training_v1_materialization_release_v1.yaml` (R-249) is authorized:
+  status `authorized`, `materialization_enabled` true. It opens only that gate of contract v1
+  (`dd0fe1ec…`), locally. The run, its hash record, and the comparison with R-237 are logged in the
+  next entry.
+- **Not affected.** The screening v1 release stays closed. The GPU on bioserver03 is held by the
+  rerun of R-250, which this local step does not touch.
