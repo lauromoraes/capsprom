@@ -6356,7 +6356,7 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **State.** Nothing materialized, sent, or run. No contract, config, gate, dataset, or partition
   changed.
 
-## R-249 · 2026-11-23 · Screening v2: the four out-of-memory jobs rerun
+## R-250 · 2026-11-23 · Screening v2: the four out-of-memory jobs rerun
 
 - **Decision (project owner, 2026-11-23, "Rodar de novo os 4").** This replaces the "kept and
   not rerun" point of R-248. The four jobs that failed with CUDA out of memory are rerun with the
@@ -6366,8 +6366,9 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - **Points.** s40 and s49 have the largest primary-capsule sets of the sample. s40, for
     example, has stride 1, kernel 5, and 63 channels of dimension 13, about 4,100 primary
     capsules, with 5 routing iterations and full routing gradients.
-  - **Where it failed.** Validation passes the whole fold in one forward pass. Each failed job
-    completed and saved epoch 1, and failed in epoch 2.
+  - **Where it failed.** Validation passes the whole fold in one forward pass. s40 on iPro-MP
+    02 completed and saved epoch 1, then failed in epoch 2. The other three failed during
+    epoch 1, before any state was written.
   - **Fragmentation.** Every message shows 2.8 to 3.7 GB reserved by PyTorch and unallocated,
     against requests of 2.9 to 3.5 GB. That is fragmentation of free memory, not a model that
     cannot fit.
@@ -6381,7 +6382,8 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - **Change.** The only difference is the allocator setting
     `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, which changes memory layout and no
     arithmetic.
-  - **Resume.** Each job resumes from its saved epoch-1 state through the engine's exact resume.
+  - **Resume.** s40 on iPro-MP 02 resumes from its saved epoch-1 state through the engine's
+    exact resume. The other three start from the beginning.
   - **Run.** Started at 12:34:13 UTC through `run_oom_rerun.sh`. The attempt-2 log and exit code
     are kept as `logs/run_attempt2.log` and `logs/exit_code_attempt2`.
 - **Fallback.** If a job fails again, validation would be evaluated in chunks. That is a code
