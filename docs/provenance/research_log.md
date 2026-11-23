@@ -6737,3 +6737,55 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - Real CPU fits drive the screening and the search on a synthetic recon build.
   - `make check` passes (644 tests).
 - **State.** No contract, materialization, run, or gate changed. No `recon` data was materialized.
+
+## R-267 · 2026-11-23 · Command-line layer of the global recon studies
+
+- **Scope.** `scripts/run_global_recon_study.py` drives E15 and E16 from their study contracts
+  with four subcommands: `materialize`, `screen`, `search`, and `report`. The project owner
+  asked for it in this session ("Commit e CLI"). No release was written and no gate changed.
+- **Gates.** Each training step opens only through its gate or an exact release. The release
+  must name the contract hash and open that one gate alone:
+  - `materialize` uses `materialization_enabled` of the training contract;
+  - `screen` uses `screening_enabled` of the study contract (`scope.study_contract_sha256`);
+  - `search` uses `search_enabled` of the study contract.
+
+  This follows the G3 screening, where the study gate alone opens its fits. `report` reads the
+  state files and trains nothing.
+- **What the study loader checks and derives** (`recon_global.load_study`).
+  - It checks the hashes of the training contract, the dependency manifest v5, and, for E16, the
+    E15 contract.
+  - It refuses a study and an E15 contract that pin different training contracts.
+  - Datasets are the 30 primary identities, weighted by cluster (24 clusters).
+  - The model comes from `study.experiment`: E15 is CapsProm and E16 is the layered CNN.
+  - Seed 42, `selection_seed`, the rungs, K, and S come from E15. E16 reads its own `trials_k`,
+    its own `startup_trials_s`, and its four starting trials. Training settings are maximum
+    epochs 50, patience 15, runner version 7 as in the G3 screening, and device `cuda` by
+    default.
+  - E15 screens the 64 configurations of `capsprom_g3_screening_v1`.
+  - E16 needs `stage_1_screening.configurations`, and both studies need
+    `stage_2_search.frozen_space` (the field values of the space). These blocks belong to the
+    successor contracts, so the CLI refuses the current v1 contracts for those steps.
+  - E15 reads optional trial-0 points from `stage_2_search.starting_configurations` of its
+    successor.
+- **Outputs and tracking.**
+  - Outputs go to `outputs/<study file stem>/{screening,search}`; the loader refuses an
+    `execution.output_root` that differs.
+  - Each fit has one MLflow run in `outputs/<study file stem>/mlflow.db`, which matches
+    E15's `tracking_uri`. The run is keyed by configuration, identity, and fold, so a resumed
+    fit reuses it.
+  - Each run is tagged with the study, training contract, and release hashes. Its run id is
+    written beside the fit result.
+- **Verification.**
+  - Both approved contracts load: 30 datasets, weights 1/24, 1/48, 1/72, and 1/96, E15's 64
+    screening points, and E16's four starting trials.
+  - On a synthetic study, a closed gate and a release that opens two gates are both refused.
+  - A released screening resumes after one fit.
+  - A gated search reaches a lock with regret on both primary datasets.
+  - A changed inherited contract is refused.
+  - `make check` passes.
+- **Pending.**
+  - The releases, the materialization of the 36 recon datasets, and the Optuna install on
+    bioserver03.
+  - The E16 successor holding the 64-point sample.
+  - The frozen spaces after the screening reports, which need owner approval.
+  - Final fits and test evaluation, which have no CLI yet.

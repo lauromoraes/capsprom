@@ -19,7 +19,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -207,6 +207,9 @@ class ReconFit:
     datasets: Mapping[str, Mapping[str, str]]  # identity -> materialized_files(...)
     training: Mapping[str, Any]  # runner_contract_version, device, maximum_epochs, patience
     seed: int = 42
+    tracking_uri: str | None = None  # one MLflow run per fit when set
+    experiment_name: str = "capsprom-global-recon"
+    tags: Mapping[str, str] = field(default_factory=dict)  # contract and release hashes
 
     def __call__(self, config: Mapping[str, Any], identity: str, fold: int) -> float:
         from .canonical_neural import _canonical_training_config, _read_fold_assignments
@@ -234,20 +237,74 @@ class ReconFit:
         held_out = [assignments[row_id] == fold for row_id in split.row_ids]
         train = [(x, y) for x, y, out in zip(split.sequences, split.labels, held_out) if not out]
         valid = [(x, y) for x, y, out in zip(split.sequences, split.labels, held_out) if out]
-        job_dir = self.output_dir / "jobs" / config_key(config) / identity / f"fold-{fold}"
+        key = f"{config_key(config)}/{identity}/fold-{fold}"
+        job_dir = self.output_dir / "jobs" / key
         training_config = _canonical_training_config(
             model_contract(self.model, config, self.training), self.seed, job_dir
         )
-        result = run_training_with_validation(
-            [x for x, _ in train], [y for _, y in train], [x for x, _ in valid], [y for _, y in valid],
-            training_config, files["fold_manifest_sha256"], fold,
-        )  # fmt: skip
+        client, run_id = self._start_run(key, config, identity, fold, files)
+        try:
+            result = run_training_with_validation(
+                [x for x, _ in train], [y for _, y in train], [x for x, _ in valid], [y for _, y in valid],
+                training_config, files["fold_manifest_sha256"], fold,
+            )  # fmt: skip
+        except Exception as exc:
+            if client is not None:
+                client.set_tag(run_id, "capsprom.failure", f"{type(exc).__name__}: {exc}")
+                client.set_terminated(run_id, status="FAILED")
+            raise
+        metrics = {
+            "best_validation_mcc": result.best_validation_mcc,
+            "best_epoch": result.best_epoch,
+            "epochs_completed": result.epochs_completed,
+        }
+        if client is not None:
+            for name, value in metrics.items():
+                client.log_metric(run_id, name, float(value))
+            client.set_terminated(run_id, status="FINISHED")
         write_json_atomic(
-            job_dir / "result.json",
-            {"best_validation_mcc": result.best_validation_mcc, "best_epoch": result.best_epoch,
-             "epochs_completed": result.epochs_completed, "config": dict(config)},
-        )  # fmt: skip
+            job_dir / "result.json", {**metrics, "config": dict(config), "mlflow_run_id": run_id}
+        )
         return float(result.best_validation_mcc)
+
+    def _start_run(
+        self,
+        key: str,
+        config: Mapping[str, Any],
+        identity: str,
+        fold: int,
+        files: Mapping[str, str],
+    ) -> tuple[Any, str | None]:
+        """Get or create the MLflow run of one fit; a resumed fit reuses its run."""
+
+        if self.tracking_uri is None:
+            return None, None
+        import mlflow
+        from mlflow import MlflowClient
+
+        from .canonical_neural import _get_or_create_experiment, _get_or_create_mlflow_run
+        from .tracking import log_run_environment
+
+        mlflow.set_tracking_uri(self.tracking_uri)
+        client = MlflowClient()
+        experiment_id = _get_or_create_experiment(client, self.experiment_name, None)
+        run_id = _get_or_create_mlflow_run(
+            client, experiment_id, run_name=key, identity_tag="capsprom.fit_key",
+            identity_value=key, extra_tags={"capsprom.model": self.model, **self.tags},
+        )  # fmt: skip
+        log_run_environment(client, run_id, str(self.training["device"]))
+        params = {
+            "identity": identity,
+            "fold": fold,
+            "seed": self.seed,
+            "config": json.dumps(dict(config), sort_keys=True),
+            **files,
+        }
+        logged = client.get_run(run_id).data.params
+        for name, value in params.items():
+            if name not in logged:
+                client.log_param(run_id, name, value)
+        return client, run_id
 
 
 def run_recon_screening(
@@ -322,3 +379,157 @@ def screening_scores(
         else:
             scores[point] = sum(weights[d] * jobs[d]["best_validation_mcc"] for d in weights)
     return scores
+
+
+# --- Study contracts (E15, E16) -------------------------------------------------------
+
+RUNNER_CONTRACT_VERSION = 7  # the neural runner version of the G3 screening
+MODELS = {"E15": "capsprom", "E16": "cnn"}
+
+
+def _checked(root: Path, path: str, sha256: str) -> dict[str, Any]:
+    if sha256_file(root / path) != sha256:
+        raise ValueError(f"inherited file hash differs from the study contract: {path}")
+    return _load(root / path)
+
+
+def _tuples(value: Any) -> Any:
+    return tuple(_tuples(item) for item in value) if isinstance(value, list) else value
+
+
+@dataclass(frozen=True)
+class ReconStudy:
+    """What the drivers need from one E15 or E16 study contract, its hashes checked."""
+
+    path: Path
+    sha256: str
+    contract: Mapping[str, Any]
+    e15: Mapping[str, Any]  # the E15 contract itself for E15
+    training_contract_path: Path
+    training_contract: Mapping[str, Any]
+    model: str
+    identities: tuple[str, ...]  # the primary recon identities, in contract order
+    weights: Mapping[str, float]
+    output_root: Path
+
+    def gate(self, gate: str, release_path: Path | None) -> str | None:
+        return _gate(self.contract, gate, release_path, "study_contract_sha256", self.sha256)
+
+    def tags(self, release_sha256: str | None) -> dict[str, str]:
+        tags = {
+            "capsprom.study_contract_sha256": self.sha256,
+            "capsprom.training_contract_sha256": sha256_file(self.training_contract_path),
+        }
+        return {**tags, **({"capsprom.release_sha256": release_sha256} if release_sha256 else {})}
+
+    def fit(
+        self, root: Path, stage: str, *, device: str = "cuda", release_sha256: str | None = None
+    ) -> ReconFit:
+        training = self.training_contract["training"]["established"]
+        files = {
+            identity: materialized_files(self.training_contract, root, identity)
+            for identity in self.identities
+        }
+        return ReconFit(
+            model=self.model,
+            root=root,
+            output_dir=self.output_root / stage,
+            datasets=files,
+            training={
+                "runner_contract_version": RUNNER_CONTRACT_VERSION,
+                "device": device,
+                "maximum_epochs": training["maximum_epochs"],
+                "patience": training["patience"],
+            },
+            seed=int(self.e15["stage_1_screening"]["seed"]),
+            tracking_uri=f"sqlite:///{(self.output_root / 'mlflow.db').as_posix()}",
+            experiment_name=f"{self.contract['study']['name']}-{stage}",
+            tags=self.tags(release_sha256),
+        )
+
+    def screening_configurations(self, root: Path) -> list[dict[str, Any]]:
+        stage = self.contract["stage_1_screening"]
+        if self.model == "capsprom":
+            sample = _load(root / self.contract["inherits"]["screening_sample"])["configurations"]
+            return [dict(item) for item in sample]
+        if "configurations" not in stage:
+            raise ValueError("the screening sample is not in this study contract yet")
+        return [dict(item) for item in stage["configurations"]]
+
+    def search_space(self) -> Any:
+        from .search_spaces import CapsPromSearchSpace, CnnSearchSpace
+
+        frozen = self.contract["stage_2_search"].get("frozen_space")
+        if frozen is None:
+            raise ValueError("the frozen space is not in this study contract yet")
+        space = CapsPromSearchSpace if self.model == "capsprom" else CnnSearchSpace
+        return space(**{name: _tuples(value) for name, value in frozen.items()})
+
+    def search_settings(self) -> Any:
+        from .search import SearchSettings
+
+        stage, e15_stage = self.contract["stage_2_search"], self.e15["stage_2_search"]
+        if self.model == "cnn":
+            starting = self.contract["starting_trials"]["trials"]
+        else:
+            starting = stage.get("starting_configurations", [])
+        return SearchSettings(
+            datasets=self.identities,
+            weights=self.weights,
+            trials=int(stage["trials_k"]),
+            startup_trials=int(stage["startup_trials_s"]),
+            sampler_seed=int(e15_stage["selection_seed"]),
+            folds=5,
+            rungs=tuple(e15_stage["pruning"]["rungs"]),
+            lock_delta=0.01,  # rule B of M-17
+            starting_configs=tuple(
+                {key: value for key, value in item.items() if key != "id"} for item in starting
+            ),
+        )
+
+
+def load_study(study_path: Path, root: Path) -> ReconStudy:
+    """Load an E15 or E16 study contract and check every inherited hash it relies on."""
+
+    contract = _load(study_path)
+    model = MODELS[contract["study"]["experiment"]]
+    inherits = contract["inherits"]
+    if model == "cnn":
+        e15 = _checked(root, inherits["e15_study"], inherits["e15_study_sha256"])
+    else:
+        e15 = contract
+    if inherits["training_contract_sha256"] != e15["inherits"]["training_contract_sha256"]:
+        raise ValueError("the study and E15 pin different training contracts")
+    training_path = root / inherits["training_contract"]
+    training = _checked(root, inherits["training_contract"], inherits["training_contract_sha256"])
+    dependency = _checked(
+        root, e15["inherits"]["dependency_manifest"], e15["inherits"]["dependency_manifest_sha256"]
+    )
+    clusters = {e["dataset_id"]: e["dependency_cluster_id"] for e in dependency["datasets"]}
+    primary = [
+        entry
+        for entry in training["data"]["established"]["datasets"]
+        if entry["analysis_scope"] == "primary"
+    ]
+    identities = tuple(entry["identity"] for entry in primary)
+    from .search import cluster_weights
+
+    weights = cluster_weights(
+        identities, {entry["identity"]: clusters[entry["dataset_id"]] for entry in primary}
+    )
+    output_root = root / "outputs" / study_path.stem
+    declared = contract.get("execution", {}).get("output_root")
+    if declared is not None and root / declared != output_root:
+        raise ValueError("execution.output_root must be outputs/<study file stem>")
+    return ReconStudy(
+        path=study_path,
+        sha256=sha256_file(study_path),
+        contract=contract,
+        e15=e15,
+        training_contract_path=training_path,
+        training_contract=training,
+        model=model,
+        identities=identities,
+        weights=weights,
+        output_root=output_root,
+    )
