@@ -6826,3 +6826,36 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The other 34 identities keep the two-step check.
 - **Test files.** The test files are written on the host, where the recon builds and their
   test rows already are. They are read only by stage 3.
+
+## R-270 · 2026-11-23 · Recon training contract v1 materialized (36 datasets, bioserver03)
+
+- **Run.**
+  - **Host and code.** bioserver03, in `/mnt/nupeb/dprom/capsprom_global_recon_v1`. The code is
+    an LF `git archive` of commit `4883384` (`57864317…`); its 902 files were verified on the host
+    by SHA-256.
+  - **Inputs.** The 36 build folders were copied on the host from `~/workspace/capsprom_recon_v3`,
+    and their 172 files were verified after the copy. The two *E. coli* folders hold only
+    `records.csv` (R-198). No file went from the workstation to the host except the code.
+  - **Precheck.** A read-only pass over all 36 identities ran before any write: 34 build-manifest
+    and records hashes, and the two release-pinned *E. coli* records hashes. Every check passed.
+  - **Materialization.** `scripts/run_global_recon_study.py materialize --release <release>`
+    (release `a51ee0b2…`, contract `0d8d3e19…`) ran at 23:40 UTC and exited with 0.
+- **Result.** 36 folders under `data/interim/prokaryotic_recon_training_v1` of the run folder,
+  each with a training file, a test file, and a fold manifest (108 files).
+  - **Counts.** Each training file and fold manifest has the rows of `train:0` to `train:4` of
+    its records, and each test file the rows of `test`. In total that is 194,090 training and
+    49,026 test rows, with zero mismatches.
+  - **Hashes.** The file names, hashes, and row counts per dataset are in
+    `manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json`
+    (`10056b10…`).
+  - **Registry.** The run is `prokaryotic-recon-training-v1-materialization` in
+    `manifests/remote_jobs.json`.
+- **Boundaries.**
+  - Test rows were written to their own files and read only to count lines.
+  - No label or partition changed.
+  - No RegulonDB file and no *E. coli* build manifest or ledger is on the host.
+  - The G3 screening v1 run on the same host was not touched.
+- **Next.** The E15 stage-1 screening release, the Optuna install in `capsprom-py313` on the
+  host (needed for stage 2 only), and the E16 successor with its sample.
+- **State.** Training, final fits, and test evaluation stay closed. No other contract or gate
+  changed.

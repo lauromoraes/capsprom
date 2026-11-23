@@ -1,0 +1,627 @@
+{
+  "release": "configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml",
+  "release_sha256": "a51ee0b2b53e8e1cf746ab404604fd4f33cde050620e8701a89bda0dc2a08a42",
+  "training_contract_sha256": "0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1",
+  "code_commit": "4883384",
+  "host": "bioserver03",
+  "output_root": "/mnt/nupeb/dprom/capsprom_global_recon_v1/data/interim/prokaryotic_recon_training_v1",
+  "materialize_result_sha256": "4ac9b06efb74ae36686a350c1c7a9df5cfe06253aadd20f9420ed53d532dc708",
+  "totals": {
+    "train": 194090,
+    "test": 49026
+  },
+  "datasets": {
+    "cdbprom-prokaryotic-anabaena_sp.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-anabaena_sp.recon-genomic-v3-p-2013-n-2013-train.csv",
+        "sha256": "94d2082fff20779c8baedafe82210caf4cecbb718b566912ace044342fed548c",
+        "rows": 4026
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-anabaena_sp.recon-genomic-v3-p-503-n-503-test.csv",
+        "sha256": "e0429fc11c5cf60e282eea0922cb2e7bba86b19059d97553bf3a6be0055239cc",
+        "rows": 1006
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-anabaena_sp.recon-genomic-v3.folds.csv",
+        "sha256": "38de6b27903347b604ef67af1ed7a2523e5b03a0799f8dd84d4e43d193784141",
+        "rows": 4026
+      }
+    },
+    "cdbprom-prokaryotic-bacillus_amyloliquefaciens.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-bacillus_amyloliquefaciens.recon-genomic-v3-p-847-n-847-train.csv",
+        "sha256": "8ebaa5737a6ece90509fdb0cc48985faa305597cca5b08ed367b129cb719c6db",
+        "rows": 1694
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-bacillus_amyloliquefaciens.recon-genomic-v3-p-212-n-212-test.csv",
+        "sha256": "3f08f2199e4a1b3cf86923ac59a49450155a4bb13cf8239556bb56091963645e",
+        "rows": 424
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-bacillus_amyloliquefaciens.recon-genomic-v3.folds.csv",
+        "sha256": "6bfa8fb280c5c44e0f256594dec5a03e462f49e6a700f6137a7a1ba7a9aa5d9a",
+        "rows": 1694
+      }
+    },
+    "cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3-p-321-n-321-train.csv",
+        "sha256": "78d2bb65b698325e0c9e255f7931197687a59effbc90fdc274ddc2cebbf53cf3",
+        "rows": 642
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3-p-81-n-81-test.csv",
+        "sha256": "1419b5e1330d1bd70edd0eada996a4528cb5b4a7dcbfede9baed70e82a20af6c",
+        "rows": 162
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3.folds.csv",
+        "sha256": "5609b48c4ba9123ba3c74be11706beeff0ec5e7b71a5c9bffbf68fe4b479df55",
+        "rows": 642
+      }
+    },
+    "cdbprom-prokaryotic-corynebacterium_glutamicum.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-corynebacterium_glutamicum.recon-genomic-v3-p-448-n-448-train.csv",
+        "sha256": "923c705469703f643ac384a52100e357364a033763633b3390fe6ad1391611de",
+        "rows": 896
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-corynebacterium_glutamicum.recon-genomic-v3-p-112-n-112-test.csv",
+        "sha256": "6e6ea3c05ee60072c82a7d61e4c36dabf4306c0d38d6548bafd1c29f450197ef",
+        "rows": 224
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-corynebacterium_glutamicum.recon-genomic-v3.folds.csv",
+        "sha256": "83f27bee5602c28354fcd762afe0e8109bcb0d14b48b3e1e479a6be9b61e45b9",
+        "rows": 896
+      }
+    },
+    "cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3-p-550-n-550-train.csv",
+        "sha256": "7d39427a4da530ae646917083e0bbb2605883a93aaab6cdd4b4811d1f4f56275",
+        "rows": 1100
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3-p-141-n-141-test.csv",
+        "sha256": "5e2270570dbd40d97db2c740bc20493042519bf55be62440a20f49cb45464aec",
+        "rows": 282
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3.folds.csv",
+        "sha256": "feb1eb396d25edff74188925e4d073ad932d74832a1dcae71100959fd892d3cf",
+        "rows": 1100
+      }
+    },
+    "cdbprom-prokaryotic-klebisiella_pneumoniae.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-klebisiella_pneumoniae.recon-genomic-v3-p-1063-n-1063-train.csv",
+        "sha256": "fc1c8ab4464708894985fda57b6d994f194002989ef8e1b52d1bcfb59acdf92c",
+        "rows": 2126
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-klebisiella_pneumoniae.recon-genomic-v3-p-266-n-266-test.csv",
+        "sha256": "2411e6349545287542f9139e88801d89061793bb80e0f95d5202e15b49062ef1",
+        "rows": 532
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-klebisiella_pneumoniae.recon-genomic-v3.folds.csv",
+        "sha256": "035409638689ed61283778e900bc28365dfd81017b2482fa26571ae6ac40736f",
+        "rows": 2126
+      }
+    },
+    "cdbprom-prokaryotic-mycrobacterium_tuberculosis.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-mycrobacterium_tuberculosis.recon-genomic-v3-p-1410-n-1410-train.csv",
+        "sha256": "b34310ebe4710ba85276f7bda0a0b792f9e01065e63388f2bad19d7e517d9b4d",
+        "rows": 2820
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-mycrobacterium_tuberculosis.recon-genomic-v3-p-353-n-353-test.csv",
+        "sha256": "0bcb9372b03a77243921ff318dfaa338b7dc161df18f2989c7cbf85e11eff5fd",
+        "rows": 706
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-mycrobacterium_tuberculosis.recon-genomic-v3.folds.csv",
+        "sha256": "bf821fd32b04c611e3137747c9bd5a9a87b1da201ac1773ee89daa6efab8af38",
+        "rows": 2820
+      }
+    },
+    "cdbprom-prokaryotic-pseudonomas_aeruginosa.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-pseudonomas_aeruginosa.recon-genomic-v3-p-1641-n-1641-train.csv",
+        "sha256": "64791f1eaff067309051140ae4c05843465b4714a3896b252149beb9bf2e6481",
+        "rows": 3282
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-pseudonomas_aeruginosa.recon-genomic-v3-p-410-n-410-test.csv",
+        "sha256": "a6f5f3e375643ebcb265305bff5a68bb6f0cfc37e7c4c9e6c3b3c065c79212ba",
+        "rows": 820
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-pseudonomas_aeruginosa.recon-genomic-v3.folds.csv",
+        "sha256": "defa2c32188eb1855562c2150ad2d315433f59811577140c3cf0814a0603a67a",
+        "rows": 3282
+      }
+    },
+    "cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3-p-785-n-785-train.csv",
+        "sha256": "89b2b3177239917415cf9b4779a6d5f3f6dc3b869d8db2362a3a49ef24265d9f",
+        "rows": 1570
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3-p-196-n-196-test.csv",
+        "sha256": "d9d45021fe6abcf2d1d9991b1a737146dbf5d0a8c6c883d8a9e96e47e3a83750",
+        "rows": 392
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3.folds.csv",
+        "sha256": "0cb44deb69bd3757a1224cdf01f8cf871e7dade71544594a86c89dcd7466fe3c",
+        "rows": 1570
+      }
+    },
+    "cdbprom-prokaryotic-streptomyces_coelicolor.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-streptomyces_coelicolor.recon-genomic-v3-p-1931-n-1931-train.csv",
+        "sha256": "a68effb133e568147e1ad3d6e3aa24f6a1832864124f30e5c11bc2738a4599ba",
+        "rows": 3862
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-streptomyces_coelicolor.recon-genomic-v3-p-483-n-483-test.csv",
+        "sha256": "351fc6c5de4eff472eba461a7f46e1aff8dcf7c62164d7bc5262f75eabb00fa4",
+        "rows": 966
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-streptomyces_coelicolor.recon-genomic-v3.folds.csv",
+        "sha256": "e7558ca707271e49b79055f45f2e78adbece758a8d6daa364fb90b9d8023cb6e",
+        "rows": 3862
+      }
+    },
+    "cdbprom-prokaryotic-synechocistis.recon-genomic-v3": {
+      "train": {
+        "file": "cdbprom-prokaryotic-synechocistis.recon-genomic-v3-p-1308-n-1308-train.csv",
+        "sha256": "338634b43c597813d93af07d639b18aef3ae9dcc6ca8051ff586ad69d256c10f",
+        "rows": 2616
+      },
+      "test": {
+        "file": "cdbprom-prokaryotic-synechocistis.recon-genomic-v3-p-327-n-327-test.csv",
+        "sha256": "5d16f90fcaa5d699beebff0ec9e63db8908f75ace4ade2740320a8fdfbe32799",
+        "rows": 654
+      },
+      "fold_manifest": {
+        "file": "cdbprom-prokaryotic-synechocistis.recon-genomic-v3.folds.csv",
+        "sha256": "cdc450c576dc9ee6f78475f8b8e6685af291a5d6c054d32375fe4fb7e3366620",
+        "rows": 2616
+      }
+    },
+    "cnnprom-prokaryotic-Bacillus.recon-genomic-v3": {
+      "train": {
+        "file": "cnnprom-prokaryotic-Bacillus.recon-genomic-v3-p-298-n-298-train.csv",
+        "sha256": "90e94d0ef6cf63fe3de32010d14f4713e2c27152cf1a5afe9c4806675a481cd9",
+        "rows": 596
+      },
+      "test": {
+        "file": "cnnprom-prokaryotic-Bacillus.recon-genomic-v3-p-75-n-75-test.csv",
+        "sha256": "c89741a0ee8f1494b988e7405a7dd55444950a21df2ec4d202fdc5b50633d8e2",
+        "rows": 150
+      },
+      "fold_manifest": {
+        "file": "cnnprom-prokaryotic-Bacillus.recon-genomic-v3.folds.csv",
+        "sha256": "cd8fb301c990542aa8651854c859bd40778633167093bd026c23068846ce196b",
+        "rows": 596
+      }
+    },
+    "cnnprom-prokaryotic-Ecoli.recon-genomic-v3": {
+      "train": {
+        "file": "cnnprom-prokaryotic-Ecoli.recon-genomic-v3-p-671-n-671-train.csv",
+        "sha256": "53a321af452ccabeb63f42402d3a4b8564ebe982312aa7894f966aad0b0898f7",
+        "rows": 1342
+      },
+      "test": {
+        "file": "cnnprom-prokaryotic-Ecoli.recon-genomic-v3-p-168-n-168-test.csv",
+        "sha256": "c85abe89b52113cc2c6258c2faec27c5d70cbd232c376e69184b17efbb38918d",
+        "rows": 336
+      },
+      "fold_manifest": {
+        "file": "cnnprom-prokaryotic-Ecoli.recon-genomic-v3.folds.csv",
+        "sha256": "cf5e0144c5c7d3888aad89028ae95037748fb9518d70b2bffc056927957a4614",
+        "rows": 1342
+      }
+    },
+    "ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3-p-887-n-887-train.csv",
+        "sha256": "90828b8b018411925ac6ebde86bf6575350c9de0e99f10b0e1590fb574961a52",
+        "rows": 1774
+      },
+      "test": {
+        "file": "ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3-p-222-n-222-test.csv",
+        "sha256": "218613e69cb02665704711c20c39b5bb0ca72411b0d7a2e9570e34abd933d9e1",
+        "rows": 444
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3.folds.csv",
+        "sha256": "f7fd84f160ee7c4e6a1237079940e8c9c25bcdb8f4397fe269c48deb7ef88b9c",
+        "rows": 1774
+      }
+    },
+    "ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3-p-11698-n-11698-train.csv",
+        "sha256": "2fdcc162aea1e8f62828b35253d62281feca5a98a45e46a8d79153425af4ef35",
+        "rows": 23396
+      },
+      "test": {
+        "file": "ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3-p-2927-n-2927-test.csv",
+        "sha256": "21ba30feda6e95280a5cafee7a57d6cb02108bf21df8c051fe54e3f2f65dd197",
+        "rows": 5854
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3.folds.csv",
+        "sha256": "956ea26086644619d7c56e0480a08cdb316b47222c094573368cdc6cd9ff2db9",
+        "rows": 23396
+      }
+    },
+    "ipro-mp-03-burkholderia-cenocepacia-j2315.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-03-burkholderia-cenocepacia-j2315.recon-genomic-v3-p-7143-n-7143-train.csv",
+        "sha256": "690da2aa76145185f852cfd680da8fe2a65cc0f851e044042dd2581984e9fcc4",
+        "rows": 14286
+      },
+      "test": {
+        "file": "ipro-mp-03-burkholderia-cenocepacia-j2315.recon-genomic-v3-p-1763-n-1763-test.csv",
+        "sha256": "b39193598b92b6600312e4a970671358e471f80a26a123ea8d0fd3cb70b399bf",
+        "rows": 3526
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-03-burkholderia-cenocepacia-j2315.recon-genomic-v3.folds.csv",
+        "sha256": "eabcc4ff8dcfc549f2662380c6ee73c05452e22ea5eb5484da66fad65c5d9b3f",
+        "rows": 14286
+      }
+    },
+    "ipro-mp-04-campylobacter-jejuni-rm1221.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-04-campylobacter-jejuni-rm1221.recon-genomic-v3-p-1585-n-1585-train.csv",
+        "sha256": "6f9eced27f3010b40c9c0c205429aa0d5e1fb01736beb944634833ce1a28f829",
+        "rows": 3170
+      },
+      "test": {
+        "file": "ipro-mp-04-campylobacter-jejuni-rm1221.recon-genomic-v3-p-397-n-397-test.csv",
+        "sha256": "2b5689f7f1748e81303421e9c10ceefb85fbe80604db10f5332829232a700785",
+        "rows": 794
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-04-campylobacter-jejuni-rm1221.recon-genomic-v3.folds.csv",
+        "sha256": "39b26da8f8cd7caed1590c5b64eaeb27dc59dc3c0bfcee5b6ed914061eac447d",
+        "rows": 3170
+      }
+    },
+    "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.recon-genomic-v3-p-1418-n-1418-train.csv",
+        "sha256": "31a454a872f0a8631194f9010d688c247c699e56c50e989cb95854b4598ca512",
+        "rows": 2836
+      },
+      "test": {
+        "file": "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.recon-genomic-v3-p-354-n-354-test.csv",
+        "sha256": "6df15e02b26b80e55071460ce412d8d5ad2115efff4bd61b0bcf22d4c308a8e2",
+        "rows": 708
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.recon-genomic-v3.folds.csv",
+        "sha256": "085612999557e37717e72c8041f67011c11dccf7db4bc9510eb70494a357debd",
+        "rows": 2836
+      }
+    },
+    "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.recon-genomic-v3-p-1538-n-1538-train.csv",
+        "sha256": "75082a5cbb16d403caa699a2bbf9cacd470b35eb96796548fb2076b6d06200cf",
+        "rows": 3076
+      },
+      "test": {
+        "file": "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.recon-genomic-v3-p-384-n-384-test.csv",
+        "sha256": "b534023f118bbf0b4e508175549769d39fe1d12a70daf79d823f06beccad15b4",
+        "rows": 768
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.recon-genomic-v3.folds.csv",
+        "sha256": "bda14012cea4a989100fc728827b29a581076ddd3fe741284236ba7a7a63e3af",
+        "rows": 3076
+      }
+    },
+    "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.recon-genomic-v3-p-1387-n-1387-train.csv",
+        "sha256": "414198fccc438c130ba4ef068a8076f4704b60a15863585e7bdd3eb16f20a3e6",
+        "rows": 2774
+      },
+      "test": {
+        "file": "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.recon-genomic-v3-p-346-n-346-test.csv",
+        "sha256": "0c92e076d1e2927693402298ad6d790e19aa9c4ccc8085d07ade496be6c079e7",
+        "rows": 692
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.recon-genomic-v3.folds.csv",
+        "sha256": "3dd693626417618df7bf06074f129f3768b516a34acfa84e9b56a49407264bf3",
+        "rows": 2774
+      }
+    },
+    "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.recon-genomic-v3-p-1214-n-1214-train.csv",
+        "sha256": "a8669f6372b1864b4a2a738009853de2a97166fe8fa5909245716eb46c743fd0",
+        "rows": 2428
+      },
+      "test": {
+        "file": "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.recon-genomic-v3-p-304-n-304-test.csv",
+        "sha256": "e3eb16f9a8ca280eb7fa353a4c4d199cb1e72c109c327078ef6acf227845d85d",
+        "rows": 608
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.recon-genomic-v3.folds.csv",
+        "sha256": "6e80b69b992b7a7c631721c0d9f9ec6a66a91241c07f1b4ab6e73383175b7726",
+        "rows": 2428
+      }
+    },
+    "ipro-mp-09-corynebacterium-glutamicum-atcc-13032.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-09-corynebacterium-glutamicum-atcc-13032.recon-genomic-v3-p-2424-n-2424-train.csv",
+        "sha256": "df265c9b254068333b251f57581cbe95e9af39be00be85859451c56fe59c353e",
+        "rows": 4848
+      },
+      "test": {
+        "file": "ipro-mp-09-corynebacterium-glutamicum-atcc-13032.recon-genomic-v3-p-606-n-606-test.csv",
+        "sha256": "33f223c26a9d23392b5da7eab15190373df0ea922374db616f26daa35b6142cd",
+        "rows": 1212
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-09-corynebacterium-glutamicum-atcc-13032.recon-genomic-v3.folds.csv",
+        "sha256": "5fb10ee4e541baa32c28f9136650e37f42c9d1de8c57d89fc36b9134607a6b94",
+        "rows": 4848
+      }
+    },
+    "ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3-p-4549-n-4549-train.csv",
+        "sha256": "b86f7c814dec8194a6d43eccfadc31c9dc2006d9093b8741e428146ff4a387e8",
+        "rows": 9098
+      },
+      "test": {
+        "file": "ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3-p-1159-n-1159-test.csv",
+        "sha256": "2bc397b14197edb23cba50edc0a075ced0b565476ace1fabd79afc4ec2f65853",
+        "rows": 2318
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3.folds.csv",
+        "sha256": "6afba925686fca632eefc1b431af7667e8cb111c008d0cd5394fc4288f743c13",
+        "rows": 9098
+      }
+    },
+    "ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3-p-3473-n-3473-train.csv",
+        "sha256": "b4b393fbc9560333ab86c2cbae62153f4e661b93d9d5bc374cb8dcf030b134a6",
+        "rows": 6946
+      },
+      "test": {
+        "file": "ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3-p-869-n-869-test.csv",
+        "sha256": "50f69b7fd7eba852a49385c06ef9730aa78357f4fa2d8fb8d89431a682673e55",
+        "rows": 1738
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3.folds.csv",
+        "sha256": "75c1bd83bad74f3ec97238fccde069d9dbcaa86fc0be94e8be0e03f297e8041f",
+        "rows": 6946
+      }
+    },
+    "ipro-mp-12-helicobacter-pylori-26695.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-12-helicobacter-pylori-26695.recon-genomic-v3-p-1631-n-1631-train.csv",
+        "sha256": "63b0a10268deffdb6bc0f1f3dce44aa6b1f0e4b9dd07e5c99748e2b78d0b41cb",
+        "rows": 3262
+      },
+      "test": {
+        "file": "ipro-mp-12-helicobacter-pylori-26695.recon-genomic-v3-p-412-n-412-test.csv",
+        "sha256": "decb974f08c609a199e0bf2a4c57ffcb6b9b1e9d20b17ad073b66a1d1eeaa16f",
+        "rows": 824
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-12-helicobacter-pylori-26695.recon-genomic-v3.folds.csv",
+        "sha256": "c7151f83fe65adb6bf5262f620936692f8a6e2cb5fc1e97a6c4867639fd09bc2",
+        "rows": 3262
+      }
+    },
+    "ipro-mp-13-nostoc-sp-pcc-7120.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-13-nostoc-sp-pcc-7120.recon-genomic-v3-p-10023-n-10023-train.csv",
+        "sha256": "a51a2780790ef3c0ac00ba85c7cdb1663655c22c3ca40a5420d6064f3ad0800c",
+        "rows": 20046
+      },
+      "test": {
+        "file": "ipro-mp-13-nostoc-sp-pcc-7120.recon-genomic-v3-p-2506-n-2506-test.csv",
+        "sha256": "b290ace23d89719a0fce0d6737ea680a1172ad311b969a2208948f8b7c514d21",
+        "rows": 5012
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-13-nostoc-sp-pcc-7120.recon-genomic-v3.folds.csv",
+        "sha256": "d20d3e558d9dd099157f284cd402153129f4842586efb0aa2638c4bac8b6cbcf",
+        "rows": 20046
+      }
+    },
+    "ipro-mp-14-paenibacillus-riograndensis-sbr5.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-14-paenibacillus-riograndensis-sbr5.recon-genomic-v3-p-1821-n-1821-train.csv",
+        "sha256": "d3614c31c7ef6a503c221e0dbf6dc54c7fb5edea19890abc812cd205d2391545",
+        "rows": 3642
+      },
+      "test": {
+        "file": "ipro-mp-14-paenibacillus-riograndensis-sbr5.recon-genomic-v3-p-455-n-455-test.csv",
+        "sha256": "39f762135924c6e4e065a85d68762c8f1a7aa48ba064c341b1bf59a2a9836772",
+        "rows": 910
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-14-paenibacillus-riograndensis-sbr5.recon-genomic-v3.folds.csv",
+        "sha256": "6289fd17823bd80996207e4ddbdaeff30348ff2d63620e605eeff2c984f26ecd",
+        "rows": 3642
+      }
+    },
+    "ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3-p-5486-n-5486-train.csv",
+        "sha256": "23b7298a220dd66c19f1bcea1376667e1d253bb5a3833db5c8af5e4ef91e2c30",
+        "rows": 10972
+      },
+      "test": {
+        "file": "ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3-p-1372-n-1372-test.csv",
+        "sha256": "63de1307ca88e41307a4b4ccd1b7389d6c60d2ed614c44b83d47bf7d84d573b3",
+        "rows": 2744
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3.folds.csv",
+        "sha256": "0d8308c8bf53df08839f945625df71e099c81ba83f26f5fd9e9b9c4bbe679c4d",
+        "rows": 10972
+      }
+    },
+    "ipro-mp-16-shigella-flexneri-5a-m90t.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-16-shigella-flexneri-5a-m90t.recon-genomic-v3-p-7554-n-7554-train.csv",
+        "sha256": "c3688621f54e026e026dc5d0e5f9c754e187b388404b6cbb652ac18d843306e6",
+        "rows": 15108
+      },
+      "test": {
+        "file": "ipro-mp-16-shigella-flexneri-5a-m90t.recon-genomic-v3-p-2047-n-2047-test.csv",
+        "sha256": "e397ba3ffa126a9dd411c5985b929daa9f1d018337d1e45611ed1767a18d8f49",
+        "rows": 4094
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-16-shigella-flexneri-5a-m90t.recon-genomic-v3.folds.csv",
+        "sha256": "db641f9fe927a96bab980999205b0e40c00d0447fe98f7f887ca9d36eded58f3",
+        "rows": 15108
+      }
+    },
+    "ipro-mp-17-sinorhizobium-meliloti-1021.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-17-sinorhizobium-meliloti-1021.recon-genomic-v3-p-11149-n-11149-train.csv",
+        "sha256": "102ed046a572b1812c7f47fd696ef331de23d65354590bb970b1647eca857ceb",
+        "rows": 22298
+      },
+      "test": {
+        "file": "ipro-mp-17-sinorhizobium-meliloti-1021.recon-genomic-v3-p-2855-n-2855-test.csv",
+        "sha256": "ea91d43bf9fb7faf106b0f19c7686cf46eed63f25483fba769a83062b6b87815",
+        "rows": 5710
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-17-sinorhizobium-meliloti-1021.recon-genomic-v3.folds.csv",
+        "sha256": "4fa8aec498f697d705f021dbabda3abe3722674e2a3d48371a387402c4e453a6",
+        "rows": 22298
+      }
+    },
+    "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.recon-genomic-v3-p-1573-n-1573-train.csv",
+        "sha256": "0d157ef4c22ead2ed59af67b1d8d59eb3220516a84e9e52c712746ef8bc9c3ab",
+        "rows": 3146
+      },
+      "test": {
+        "file": "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.recon-genomic-v3-p-393-n-393-test.csv",
+        "sha256": "5224c9a0f440b81263927acfd904c1404d5e86c60d0e6f9ec14e000115bfb7a8",
+        "rows": 786
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.recon-genomic-v3.folds.csv",
+        "sha256": "3814f1e04bf4f747715a2f38a430bbe5959926cd793b9b8b92492d5aa74cd92d",
+        "rows": 3146
+      }
+    },
+    "ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3-p-1315-n-1315-train.csv",
+        "sha256": "795284b3ad4618dbb61a5235b4c6b5902ec79185c1c707658f0b6a4ba0516ce4",
+        "rows": 2630
+      },
+      "test": {
+        "file": "ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3-p-329-n-329-test.csv",
+        "sha256": "a155ed2b113d43f1c29ecdb0b6b78360c0d11fffc3bb758e86d34736b28e2dcc",
+        "rows": 658
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3.folds.csv",
+        "sha256": "6390d4a1d1781442770faa744a0fbecba0ea641d6101f441fe31f6dfe62cab19",
+        "rows": 2630
+      }
+    },
+    "ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3-p-1127-n-1127-train.csv",
+        "sha256": "a8aa25ae8aa2e8246c0a0a0324f5a993b21bb3d9b9faae275fde349e152ec39a",
+        "rows": 2254
+      },
+      "test": {
+        "file": "ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3-p-282-n-282-test.csv",
+        "sha256": "e3eea4772b6f37b3cde4e0f01408d28a4dbb4a7ae2acea9a6e23057158dbd629",
+        "rows": 564
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3.folds.csv",
+        "sha256": "da576b63c4f956a3f724dcedd408e811a872257b8b669301cd1532581e0fcef7",
+        "rows": 2254
+      }
+    },
+    "ipro-mp-21-thermococcus-kodakarensis-kod1.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-21-thermococcus-kodakarensis-kod1.recon-genomic-v3-p-1864-n-1864-train.csv",
+        "sha256": "4cb6ecbdf70662c40ee48e8e5c348994ee4a4d628fd9a9f7eb6564f0f8c425ea",
+        "rows": 3728
+      },
+      "test": {
+        "file": "ipro-mp-21-thermococcus-kodakarensis-kod1.recon-genomic-v3-p-479-n-479-test.csv",
+        "sha256": "0613db7e0a2ea02532b7a3d74b8febaf3b2ae955a8006ed15ffef21af93b74a1",
+        "rows": 958
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-21-thermococcus-kodakarensis-kod1.recon-genomic-v3.folds.csv",
+        "sha256": "4df9724f71c363dba786f51876f7d0f1463ca1f9e730c16b2e375b19b7f05e01",
+        "rows": 3728
+      }
+    },
+    "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.recon-genomic-v3-p-2370-n-2370-train.csv",
+        "sha256": "dee215b9601b0b5ebd167a8c3963128850bc01c4c14f5c9c92dee138fd237cd5",
+        "rows": 4740
+      },
+      "test": {
+        "file": "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.recon-genomic-v3-p-592-n-592-test.csv",
+        "sha256": "fba9e95fbb40cd1f121eab447073f9b2f79c078dcd794f71db25e5e0bfaa03df",
+        "rows": 1184
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.recon-genomic-v3.folds.csv",
+        "sha256": "4ec8e0a8a6e5deaefb84bce8f42484cdca316e434f521756bc962f2266f486c3",
+        "rows": 4740
+      }
+    },
+    "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.recon-genomic-v3": {
+      "train": {
+        "file": "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.recon-genomic-v3-p-530-n-530-train.csv",
+        "sha256": "d43d00c70146c533b8f8673cbf4b9dd8efa14e6f84c129cabd267807eb30ded1",
+        "rows": 1060
+      },
+      "test": {
+        "file": "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.recon-genomic-v3-p-133-n-133-test.csv",
+        "sha256": "a39446cea9dd16204891a3b97b2f94f70d3f273a56363f74a0fa51ce5b7870d5",
+        "rows": 266
+      },
+      "fold_manifest": {
+        "file": "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.recon-genomic-v3.folds.csv",
+        "sha256": "90ef8be6c0656108dd9dcec2994f518833db5edf5e297b58b75a68c563e07c3a",
+        "rows": 1060
+      }
+    }
+  }
+}

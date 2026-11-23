@@ -796,9 +796,30 @@
       "started_at_utc": "2026-11-23T13:08:17Z",
       "status": "running",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_screening_v1"
+    },
+    {
+      "checkpoint_paths": [],
+      "command": "PYTHONPATH=src:. ~/.conda/envs/capsprom-py313/bin/python scripts/run_global_recon_study.py materialize --release configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml (after a read-only precheck of all 36 identities, logs/precheck.log)",
+      "configuration": "configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml (a51ee0b2...)",
+      "exit_code_path": "none; foreground run, exit 0",
+      "job_id": "prokaryotic-recon-training-v1-materialization",
+      "last_checked_at_utc": "2026-11-23T23:45:00Z",
+      "launcher": "ssh_foreground",
+      "log_path": "logs/materialize.err",
+      "notes": "R-269, R-270. Code commit 4883384 (902 files verified). Builds copied on the host from ~/workspace/capsprom_recon_v3 (172 files verified). 36 folders, 108 files; record in manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json.",
+      "remote_process_id": null,
+      "result_paths": [
+        "logs/materialize.json",
+        "logs/materialized.sha256",
+        "data/interim/prokaryotic_recon_training_v1"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-23T23:40:15Z",
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_global_recon_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-23T13:37:29Z"
+  "updated_at_utc": "2026-11-23T23:45:00Z"
 }
