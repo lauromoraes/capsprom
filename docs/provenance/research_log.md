@@ -6700,3 +6700,40 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Sample.** All 64 points are valid, 32 with one layer and 32 with two (seed 2026112301). The
   configurations enter the successor contract with the stage-1 release.
 - **State.** No contract, state, run, or gate changed.
+
+## R-266 · 2026-11-23 · Search runner core and recon materialization
+
+- **Design choices (project owner, 2026-11-23, interactive session).**
+  - **Sampler.** Optuna, added as a dependency: `optuna==5.1.0` and `colorlog==6.12.0` in the
+    py313 lock and `optuna>=5.1` in `requirements/base.txt`. bioserver03 needs the same install
+    before the first search release.
+  - **State.** A JSON ledger, rewritten atomically after each fit, is the source of truth. On
+    resume the study is rebuilt and the ledger is replayed, and a divergent `ask` stops the run.
+  - **Parametrization.** TPE samples the unit cube, decoded by the same mapping as the screening
+    samples. Starting trials enter at the centre of their bins.
+  - **Scope.** The search core and the recon materialization. The command-line layer and the
+    releases come later.
+- **Code.**
+  - `src/capsprom/search_spaces.py`: CapsProm and CNN spaces on the cube. The CapsProm decoder
+    equals the screening v1 mapping. The CNN generator now uses `CnnSearchSpace` and its output
+    is unchanged, byte for byte.
+  - `src/capsprom/search.py`: one sequential study over one or several datasets, with these rules:
+    - cluster weights (M-18a);
+    - rungs 2, 4, and 5 that close only when the fold is done on every dataset;
+    - median pruning after the S start-up trials;
+    - failed fits recorded and not retried;
+    - lock rule B and per-dataset regret.
+
+    With one dataset of weight 1 it is also the local search of E3.
+  - `src/capsprom/recon_global.py`:
+    - recon materialization pinned by the build-manifest hash and then the records hash, behind
+      the materialization gate or an exact release;
+    - `ReconFit` for real inner fits, CapsProm or CNN;
+    - the fold-0 screening plan and its weighted scores.
+- **Verification.**
+  - A study interrupted every 7 fits ends with the same ledger as an uninterrupted one.
+  - The reference CapsProm has 869,888 parameters and the matched CNN 869,986; both are
+    reachable in their spaces.
+  - Real CPU fits drive the screening and the search on a synthetic recon build.
+  - `make check` passes (644 tests).
+- **State.** No contract, materialization, run, or gate changed. No `recon` data was materialized.

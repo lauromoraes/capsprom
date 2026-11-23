@@ -314,6 +314,12 @@ external test only when gates open.
   `configs/capsprom_g3_screening_v1.yaml` from `scripts/generate_g3_screening_sample.py`
   (G3 screening sample, draft); `data/common_training.py` (records.csv reader and
   materializer) and `g3_screening.py` with `scripts/run_g3_screening.py` (screening runner).
+- **Global studies on `recon` (E15, E16)**: `search_spaces.py` (CapsProm and CNN spaces on
+  the unit cube, conditional CNN mapping), `search.py` (sequential Optuna TPE over one or
+  several datasets, fold rungs, median pruning, JSON ledger with deterministic replay, lock
+  rule B), and `recon_global.py` (recon materialization through the build-manifest hash,
+  `ReconFit` inner fits, fold-0 screening). Contracts: `configs/prokaryotic_recon_training_v1.yaml`,
+  `configs/capsprom_global_recon_study_v1.yaml`, `configs/cnn_global_recon_study_v1.yaml`.
 - **Statistical comparison**: `statistical_comparison.py`, `evaluation_protocol_v5.yaml`,
   `specs/statistical_evaluation_protocol.md`.
 - **Remote jobs**: `docs/remote_job_operations.md`, `manifests/remote_jobs.json`,
