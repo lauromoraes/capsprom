@@ -65,13 +65,28 @@ def _gate(
     return check_release(release_path, contract_key, digest, gate)
 
 
-def read_recon_records(records_dir: Path, build_manifest_sha256: str) -> list[PanelRecord]:
-    """Read one recon `records.csv` through its pinned build manifest."""
+def read_recon_records(
+    records_dir: Path, build_manifest_sha256: str, records_sha256: str | None = None
+) -> list[PanelRecord]:
+    """Read one recon `records.csv` through its pinned build manifest.
+
+    `records_sha256` comes from a release for a build whose manifest stays on another host
+    (the E. coli builds, R-198). If the manifest is present it must still agree.
+    """
 
     manifest_path = records_dir / "build_manifest.json"
-    if sha256_file(manifest_path) != build_manifest_sha256:
-        raise ValueError(f"build manifest hash differs from the training contract: {manifest_path}")
-    expected = json.loads(manifest_path.read_text(encoding="utf-8"))["outputs"]["records.csv"]
+    expected = records_sha256
+    if records_sha256 is None or manifest_path.exists():
+        if sha256_file(manifest_path) != build_manifest_sha256:
+            raise ValueError(
+                f"build manifest hash differs from the training contract: {manifest_path}"
+            )
+        pinned = json.loads(manifest_path.read_text(encoding="utf-8"))["outputs"]["records.csv"]
+        if expected is not None and expected != pinned:
+            raise ValueError(
+                f"release records hash differs from the build manifest: {manifest_path}"
+            )
+        expected = pinned
     path = records_dir / "records.csv"
     if sha256_file(path) != expected:
         raise ValueError(f"records hash differs from its build manifest: {path}")
@@ -112,6 +127,12 @@ def materialize_recon_training(
         contract, "materialization_enabled", release_path, "training_contract_sha256", digest
     )
     data = contract["data"]["established"]
+    local_only = set(data.get("host_class", {}).get("local_only_regulondb", []))
+    pinned = {}
+    if release_path is not None:
+        pinned = _load(release_path)["scope"].get("records_sha256_manifest_kept_local") or {}
+        if not set(pinned) <= local_only:
+            raise ValueError("only local-only builds may be read without their build manifest")
     output_root = root / contract["data"]["proposed"]["materialized_root"]
     entries = [e for e in data["datasets"] if identities is None or e["identity"] in identities]
     if identities is not None and len(entries) != len(set(identities)):
@@ -122,7 +143,9 @@ def materialize_recon_training(
             root
             / Path(data["records_path_pattern"].replace("<identity>", entry["identity"])).parent
         )
-        records = read_recon_records(records_dir, entry["build_manifest_sha256"])
+        records = read_recon_records(
+            records_dir, entry["build_manifest_sha256"], pinned.get(entry["identity"])
+        )
         written[entry["identity"]] = write_condition(
             records, output_root / entry["identity"], entry["identity"]
         )

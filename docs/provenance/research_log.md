@@ -6789,3 +6789,40 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The E16 successor holding the 64-point sample.
   - The frozen spaces after the screening reports, which need owner approval.
   - Final fits and test evaluation, which have no CLI yet.
+
+## R-268 · 2026-11-23 · Recon materialization release drafted
+
+- **Trigger.** After R-267 the project owner asked for the recon materialization release
+  ("Yes, the release").
+- **Draft.** `configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, with every gate false. It targets the training contract
+  `0d8d3e19…`. It would open only `materialization_enabled`, for all 36 identities, on the local
+  workstation, through `scripts/run_global_recon_study.py materialize --release <file>`.
+- **Input check (read-only, 2026-11-23).**
+  - Locally only the two *E. coli* builds exist. Both build manifests match the contract.
+  - On bioserver03 the 36 build folders are under
+    `~/workspace/capsprom_recon_v3/data/processed/assembled_datasets/recon_genomic_v3_build_v3/`
+    (105 MB). The 34 non-*E. coli* build manifests match the contract hashes one by one.
+  - The two *E. coli* folders on the host hold only `records.csv`, byte-identical to the local
+    files. These are the transfers of R-198 and R-216, not an anomaly.
+- **Host choice.** The 34 folders are fetched whole to the local tree and hashed again. All 36
+  are then materialized locally, as in the contract-v2 release (R-236). The *E. coli* build
+  manifests never leave the workstation. bioserver03 later receives only training files and
+  fold manifests, under a screening release.
+- **State.** Nothing was fetched, materialized, or opened.
+
+## R-269 · 2026-11-23 · Recon materialization moved to bioserver03 and authorized
+
+- **Owner decision.** "Quero que rode tudo em bioserver03", in answer to the R-268 draft.
+  The release becomes `authorized` and opens `materialization_enabled` alone. The run folder
+  is `/mnt/nupeb/dprom/capsprom_global_recon_v1` (R-245), the shared root of the E15 and E16
+  runs.
+- **E. coli under R-198.** The two *E. coli* build manifests hold RegulonDB exclusion counts
+  and stay on the workstation. Their `records.csv` are already on the host (R-198, R-216).
+  - The release pins those two records hashes, read from the local build manifests that the
+    contract pins.
+  - `recon_global.read_recon_records` accepts such a hash only from a release and only for a
+    `local_only_regulondb` identity. A manifest that is present must still agree.
+  - The other 34 identities keep the two-step check.
+- **Test files.** The test files are written on the host, where the recon builds and their
+  test rows already are. They are read only by stage 3.

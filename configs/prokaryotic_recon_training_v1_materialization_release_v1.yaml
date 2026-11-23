@@ -1,0 +1,63 @@
+# Materialization release for the recon training contract v1 (logs R-268, R-269). It opens
+# only the contract's materialization gate, through scripts/run_global_recon_study.py
+# materialize --release <this file>, on bioserver03.
+release:
+  name: prokaryotic-recon-training-v1-materialization-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-11-23'
+  authorization_source: explicit_owner_instruction "Quero que rode tudo em bioserver03" (R-269)
+  drafted_on: '2026-11-23'
+  research_log: R-268, R-269
+
+scope:
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  datasets: all 36 identities of the contract (30 primary, 6 sensitivity)
+  host: bioserver03
+  run_folder: /mnt/nupeb/dprom/capsprom_global_recon_v1 (R-245); the shared root of the E15 and E16 runs
+  output_root: data/interim/prokaryotic_recon_training_v1 under the run folder (never committed)
+  outputs_per_dataset: one training file, one test file, and one fold manifest, from pilot_panels.write_condition
+  inputs_checked: each build_manifest.json against the contract hash, then each records.csv against its build manifest, before any write
+  records_sha256_manifest_kept_local:
+    # The E. coli build manifests carry RegulonDB exclusion counts and stay on the
+    # workstation (R-198). Their records.csv went to bioserver03 under R-198 and R-216;
+    # these are the hashes pinned by the local build manifests, checked on 2026-11-23.
+    cnnprom-prokaryotic-Ecoli.recon-genomic-v3: 677c073a39c0aceb866416f142506b62de88c2e646bbf8cbbbdc5dface238f5d
+    ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3: df73f697344968481c948c60721352a5fcc5cde4c438ca4723bb79520360f9b9
+
+inputs:
+  source_on_host: >-
+    ~/workspace/capsprom_recon_v3/data/processed/assembled_datasets/recon_genomic_v3_build_v3/
+    (105 MB), copied on the host to the same relative path in the run folder. The 34
+    non-E. coli folders are copied whole; their build manifests matched the contract on
+    2026-11-23. The two E. coli folders hold only records.csv.
+  transfer_check: the copied files are hashed again in the run folder; a mismatch stops the release with nothing written
+  code: an LF git archive of the commit that adds this release, verified on the host by SHA-256
+
+scientific_boundaries:
+  test_rows_written_to_their_own_files_only: true
+  test_content_read_for_any_decision: false
+  labels_changed: false
+  partitions_changed: false
+  negatives: genomic_gc_matched controls only, as the builds hold them
+  regulondb: no acquired RegulonDB file and no E. coli build manifest or ledger goes to the host (R-198)
+
+procedure:
+  failure_rule: >-
+    Each dataset folder is written through a staging folder and renamed whole, and an
+    existing folder is never overwritten. The materializer has no resume: a rerun stops
+    at the first existing folder. If a run stops part way, the state is reported to the
+    owner before any folder is removed or any code changes.
+  record: >-
+    The log entry of the run lists, per dataset, the hashes of the training file, the
+    test file, and the fold manifest, and their row counts.
+  downstream: >-
+    The E15 and E16 screenings read the training files and fold manifests in the same
+    run folder, each under its own release. Test files are read only by stage 3.
+
+execution_gates:
+  materialization_enabled: true
+  training_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

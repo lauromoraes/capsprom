@@ -1,4 +1,5 @@
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -90,3 +91,32 @@ def test_eukaryotic_protocol_pins_its_inputs_with_closed_gates() -> None:
     gates = dict(protocol["execution_gates"])
     assert gates.pop("owner_protocol_approval") is True
     assert gates and not any(gates.values())
+
+
+def test_recon_materialization_release_targets_the_contract_and_one_gate(tmp_path) -> None:
+    from capsprom.recon_global import check_release
+
+    path = "configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml"
+    release = _load(path)
+    assert release["scope"]["training_contract_sha256"] == _sha(RECON)
+    assert release["scope"]["host"] == "bioserver03"
+    contract = _load(RECON)["data"]["established"]
+    pinned = release["scope"]["records_sha256_manifest_kept_local"]
+    assert set(pinned) == set(contract["host_class"]["local_only_regulondb"])
+    for identity, records_sha256 in pinned.items():
+        manifest = ROOT / contract["records_path_pattern"].replace("<identity>", identity).replace("records.csv", "build_manifest.json")
+        if manifest.exists():  # local data only; never committed
+            assert json.loads(manifest.read_text(encoding="utf-8"))["outputs"]["records.csv"] == records_sha256
+    gates = dict(release["execution_gates"])
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert not any(gates.values())
+        with pytest.raises(ValueError, match="does not open"):
+            check_release(ROOT / path, "training_contract_sha256", _sha(RECON), "materialization_enabled")
+        release["execution_gates"]["materialization_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        check_release(opened, "training_contract_sha256", _sha(RECON), "materialization_enabled")
+    else:
+        assert release["release"]["status"] == "authorized"
+        assert gates.pop("materialization_enabled") is True and not any(gates.values())
+        check_release(ROOT / path, "training_contract_sha256", _sha(RECON), "materialization_enabled")

@@ -109,3 +109,35 @@ def test_real_fits_drive_the_screening_and_the_search(tmp_path):
     settings = SearchSettings(datasets=tuple(files), weights={"d1.recon": 0.5, "d2.recon": 0.5}, trials=1, startup_trials=1, starting_configs=(small,))
     ledger = run_search(settings, space, tmp_path / "search.json", fit, max_fits=3)
     assert ledger["fits_completed"] == 3 and ledger["trials"][0]["config"] == small
+
+
+def _local_only(tmp_path):
+    contract_path = _contract(tmp_path)
+    contract = yaml.safe_load(contract_path.read_text())
+    contract["data"]["established"]["host_class"] = {"local_only_regulondb": ["d1.recon"]}
+    contract_path.write_text(yaml.safe_dump(contract))
+    records = tmp_path / "builds" / "d1.recon" / "records.csv"
+    pinned = _sha(records)
+    (records.parent / "build_manifest.json").unlink()  # the manifest stays on the other host
+    return contract_path, pinned
+
+
+def _pinning_release(tmp_path, contract_path, pinned):
+    path = tmp_path / "release.yaml"
+    path.write_text(yaml.safe_dump({
+        "scope": {"training_contract_sha256": _sha(contract_path), "records_sha256_manifest_kept_local": pinned},
+        "execution_gates": {"materialization_enabled": True},
+    }))  # fmt: skip
+    return path
+
+
+def test_a_local_only_build_is_read_through_the_release_hash(tmp_path):
+    contract_path, pinned = _local_only(tmp_path)
+    with pytest.raises(FileNotFoundError):
+        materialize_recon_training(contract_path, tmp_path, release_path=_pinning_release(tmp_path, contract_path, {}))
+    with pytest.raises(ValueError, match="records hash"):
+        materialize_recon_training(contract_path, tmp_path, release_path=_pinning_release(tmp_path, contract_path, {"d1.recon": "0" * 64}))
+    with pytest.raises(ValueError, match="only local-only builds"):
+        materialize_recon_training(contract_path, tmp_path, release_path=_pinning_release(tmp_path, contract_path, {"d2.recon": pinned}))
+    result = materialize_recon_training(contract_path, tmp_path, release_path=_pinning_release(tmp_path, contract_path, {"d1.recon": pinned}))
+    assert set(result["datasets"]) == {"d1.recon", "d2.recon"}
