@@ -7021,3 +7021,33 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `running`.
 - **After return.** The readout fixed in the v3 config sets the stride values of the frozen
   G3 space for owner approval.
+
+## R-278 · 2026-11-24 · Screening v3 outcome: stride readout
+
+- **Run.** `run_screening.sh` ended at 16:09:55 UTC with exit 0 after 2 h 49 min 42 s of
+  wall clock. All 324 jobs completed; none failed. The GPU was idle at 16:18 UTC.
+- **Return.** The project owner asked to fetch and read ("Yes, fetch and read").
+  `plan_state.json` (`33d8a770…`) and `mlflow.db` (`2b62357f…`) were copied to
+  `outputs/remote_snapshots/capsprom_g3_screening_v3/`, and their hashes match the host. The
+  plan's config hash is the approved v3 hash (`e8b4deb2…`). Checkpoints stay on the host
+  (8.7 GB).
+- **Readout.** Applied as fixed in `configs/capsprom_g3_screening_v3.yaml`, by the new
+  script `scripts/analyze_g3_screening_v3_stride.py`.
+  - **Controls.** The 108 stride-1 controls equal their screening v1 or v2 scores exactly,
+    so the v3 controls and the earlier scores are the same numbers.
+  - **Stride 2.** The median paired difference over 108 pairs is −0.0064, at least −0.01,
+    so stride 2 joins.
+  - **Stride 3.** The median is −0.0121, so stride 3 does not join.
+  - **Result.** The frozen stride values are {1, 2}, searched as a categorical axis.
+- **Reported, not used to choose (F-221).** Stride 2 is below stride 1 in 75 of 108 pairs
+  (sign test p 2.3e-5), and stride 3 in 80 of 108 (p 5.6e-7). The deficit is larger in the
+  CDBProm and CNNProm datasets (stride 2: −0.0104) than in iPro-MP (−0.0046). The readout
+  rule admits stride 2 because its median deficit is within δ, not because it equals
+  stride 1.
+- **Proposed frozen G3 space, for owner approval.** The rule A ranges of R-274 with stride
+  {1, 2}: convolution filters 224 to 480, primary channels 12 to 43, primary dimension 8 to
+  11, primary kernel 7 to 15, primary stride 1 or 2, convolution kernel 9 to 13, routing
+  iterations 2 to 4, both routing gradient modes, learning rate 5.345e-4 to 7.654e-4, batch
+  size 32 or 64. No config is written until the owner approves.
+- **Registry.** `capsprom-g3-screening-v3` is marked `completed`. The GPU is free for the
+  E15 screening of R-272.
