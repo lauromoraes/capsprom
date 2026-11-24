@@ -6,9 +6,11 @@
 release:
   name: capsprom-g3-screening-v3-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-11-24'
+  authorization_source: explicit_owner_instruction_authorize_and_run (R-277)
   drafted_on: '2026-11-24'
-  research_log: R-276
+  research_log: R-276, R-277
 
 scope:
   screening_config: configs/capsprom_g3_screening_v3.yaml
@@ -61,4 +63,4 @@ analysis_after_return: >-
   which goes to the owner for approval with the rule A ranges of R-274.
 
 execution_gates:
-  screening_enabled: false
+  screening_enabled: true
