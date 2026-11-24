@@ -1,0 +1,232 @@
+# Stride screening of the G3 CapsProm space (log R-275). Rule A of M-17 on screenings v1
+# and v2 (R-274, F-219) gives an equivalent set of three configurations, all with primary
+# stride 1, so the proposed frozen space fixes the stride. The project owner asked to test
+# the stride before the space is frozen. This config runs those three configurations with
+# stride 2 and 3, every other axis unchanged, on fold 0 of all 36 datasets of training
+# contract v2. The three stride-1 originals are rerun as controls. The readout rule below is
+# fixed before any v3 score exists.
+# tests/test_g3_screening_v3_config.py checks this file against screening v1 and the pins.
+screening:
+  name: capsprom-g3-screening-v3
+  version: 3.0.0
+  status: draft_pending_owner_approval
+  drafted_on: '2026-11-24'
+  research_log: R-275
+  decision_log: R-275
+  role: exploratory_range_finding_only
+  confirmatory_use_enabled: false
+  trigger: >-
+    owner decision after the rule A proposal (R-274) was seen: "Desejo avaliar o efeito do
+    stride também", then the option "Triagem de stride agora". The decision to test stride
+    is therefore taken with the v1 and v2 scores known; the readout rule is fixed here before
+    any v3 score exists.
+  output_for_owner_approval: >-
+    the stride range of the frozen G3 space, by the readout rule below; every other axis
+    keeps the rule A range of R-274
+
+inherits:
+  screening_v1: configs/capsprom_g3_screening_v1.yaml
+  screening_v1_sha256: 84d9b6face169330e67ccaf465888bba1489b72d524217095f93ef25d52bf317
+  screening_v2: configs/capsprom_g3_screening_v2.yaml
+  screening_v2_sha256: 2f30c4cc9e0f97f3c89a2cb3f17d38aaf29f5b9e3e2f7dee71976438d3be6e44
+  unchanged_from_v1: [fixed axes, training, fold roles, failure rule]
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  evaluation_protocol_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  eligibility_manifest: configs/dataset_eligibility_manifest_v5.yaml
+  eligibility_manifest_sha256: 47dc35ffa6a4f5e3b64d4a029b6b5a845ff013fc5aa1c7967f18d1aa52244073
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  training_contract_note: >-
+    All 36 datasets of contract v2 are screened, so data.datasets_pinned is absent. For the
+    13 datasets of screening v1, the training files and fold manifests materialized under
+    contract v2 are byte-identical to those of contract v1 (13 of 13 hashes equal in the two
+    materialization records, R-275), so the stride-1 scores of v1 and v3 are comparable.
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  rule_a_analysis: scripts/analyze_g3_screening_rule_a.py (R-274)
+  protocol: specs/model_group_selection_protocol.md
+  seed_policy: specs/seed_policy.md
+
+data:
+  datasets: all_36_of_training_contract_v2
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  analysis_scope_used_for_selection: false
+
+sample:
+  method: stride_variants_of_the_rule_a_equivalent_set
+  base_configurations: [s20, s35, s47]
+  varied_axis: primary_stride
+  values: [1, 2, 3]
+  note: >-
+    every configuration below equals its base configuration of screening v1 except for
+    primary_stride; the stride-1 entries are the base configurations themselves
+  fixed_axes:
+    output_capsules: 2
+    output_dim: 16
+    routing_mode: dynamic
+    decoder_mode: disabled
+    reconstruction_weight: 0.0
+  trainable_parameters:
+    s20: {1: 713664, 2: 624576, 3: 593856}
+    s35: {1: 2312856, 2: 1993624, 3: 1883544}
+    s47: {1: 1116052, 2: 810516, 3: 702100}
+
+training:
+  same_as: screening_v1
+  runner_contract_version: 7
+  device: cuda
+  seed: 42
+  optimizer: adam
+  learning_rate_schedule: fixed
+  maximum_epochs: 50
+  patience: 15
+  selection_metric: inner_validation_mcc
+  score_reported: best_validation_mcc_on_fold_0_and_its_epoch
+  failures: report_and_keep; an infrastructure failure may be rerun under R-121 rule 1
+  planned_fits: 324 (9 configurations x 36 datasets x fold 0)
+  cost_estimate: >-
+    about 4 to 6 h on one RTX 3060, rough, from the v1 and v2 run times; the stride-1
+    controls are the largest models and cost the most
+
+readout:
+  fixed_before_any_v3_score: true
+  controls: >-
+    Each stride-1 control is compared with its score in screening v1 or v2 for the same
+    dataset. If any of the 108 pairs differs, the difference is reported and the v3 control
+    scores are used for the paired contrasts below, so that every contrast is within one run.
+  contrast: >-
+    For stride s in {2, 3}, the paired difference d = MCC(base, stride s) - MCC(base,
+    stride 1) on fold 0, for each of the 3 base configurations and 36 datasets (108 pairs
+    per stride).
+  rule: >-
+    Stride s joins the frozen range if the median of its 108 paired differences is at least
+    -0.01 (delta of M-17). The frozen stride values are {1} plus every stride that joins,
+    searched as a categorical axis; if none joins, the stride stays fixed at 1.
+  reported_not_used_to_choose: >-
+    per base configuration and per source (CDBProm and CNNProm against iPro-MP) medians,
+    the count of datasets with d > 0, parameter counts, and a sign test per stride
+  other_axes: the rule A ranges of R-274 stand; this screening does not reopen them
+
+execution:
+  host: bioserver03
+  host_note: >-
+    The 13 datasets of contract v1 include the CNNProm E. coli folds derived from
+    RegulonDB, which ran on bioserver03 in screening v1 (R-172); only train-only copies are
+    sent, hashed, as in R-178.
+  output_root: outputs/capsprom_g3_screening_v3
+  runner: src/capsprom/g3_screening.py through scripts/run_g3_screening.py (R-154)
+  resume: plan_state_json_updated_atomically_after_each_fit
+  tracking_uri: sqlite:///outputs/capsprom_g3_screening_v3/mlflow.db
+  experiment_name: capsprom-g3-screening-v3
+  gpu_sharing: never with another run, including the E15 screening (R-272)
+
+pending:
+  - owner approval of this config
+  - an authorized bounded release for bioserver03
+
+execution_gates:
+  owner_config_approval: false
+  screening_enabled: false
+
+configurations:
+- id: s20
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 1
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.0005345
+  batch_size: 32
+- id: s20-stride2
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 2
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.0005345
+  batch_size: 32
+- id: s20-stride3
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 3
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.0005345
+  batch_size: 32
+- id: s35
+  convolution_filters: 320
+  convolution_kernel: 9
+  primary_channels: 43
+  primary_dim: 8
+  primary_kernel: 15
+  primary_stride: 1
+  routing_iterations: 3
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007276
+  batch_size: 64
+- id: s35-stride2
+  convolution_filters: 320
+  convolution_kernel: 9
+  primary_channels: 43
+  primary_dim: 8
+  primary_kernel: 15
+  primary_stride: 2
+  routing_iterations: 3
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007276
+  batch_size: 64
+- id: s35-stride3
+  convolution_filters: 320
+  convolution_kernel: 9
+  primary_channels: 43
+  primary_dim: 8
+  primary_kernel: 15
+  primary_stride: 3
+  routing_iterations: 3
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007276
+  batch_size: 64
+- id: s47
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 1
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007654
+  batch_size: 32
+- id: s47-stride2
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 2
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007654
+  batch_size: 32
+- id: s47-stride3
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 3
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007654
+  batch_size: 32

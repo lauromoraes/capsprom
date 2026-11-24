@@ -6936,3 +6936,42 @@ positives come from the reference, negatives from 1990s GenBank clones.
   would be a change of rule A after the scores are known, and the log must state that.
 - **State.** Nothing was run, sent, or opened; no contract, config, gate, dataset, or partition
   changed.
+
+## R-275 · 2026-11-24 · Stride effect: descriptive reading and screening v3 drafted
+
+- **Decision (project owner, 2026-11-24).** After the rule A proposal of R-274, the owner
+  asked to evaluate the stride effect too ("Desejo avaliar o efeito do stride também"). From
+  three options (an ablation after the lock, a stride screening now, or stride left free in
+  the space), the owner chose the stride screening now. The decision was taken with the v1
+  and v2 scores known; that is stated in the config.
+- **Correction to R-274.** R-274 said the screen shows no clear stride effect, from the
+  pooled stride medians alone. A closer reading (F-220) does not support that wording: stride 1
+  has the highest per-dataset median in 33 of 36 datasets, and an adjusted linear fit puts
+  stride 3 about 0.018 MCC below stride 1. The rest of R-274 stands.
+- **Descriptive reading (F-220).** The reading used the 64 configuration scores of R-274 and
+  the per-dataset fold-0 scores. It is an ad hoc analysis, not a committed script, and nothing
+  in it chooses a value.
+  - The stride sets are not independent across datasets: the same 21 or 22 configurations
+    enter every dataset.
+  - Stride is confounded with size: stride 1 gives more primary capsules (median 1,311
+    against 814 and 452) and more parameters.
+- **Screening v3 (draft).** `configs/capsprom_g3_screening_v3.yaml`, status
+  `draft_pending_owner_approval`, every gate false; `tests/test_g3_screening_v3_config.py`.
+  - **Configurations.** s20, s35, and s47 with primary stride 1, 2, and 3, every other axis
+    unchanged: 9 configurations on fold 0 of all 36 datasets of contract v2, 324 fits, about
+    4 to 6 GPU hours, rough. The stride-1 entries are reruns that serve as controls.
+  - **Data.** For the 13 datasets of screening v1, the training files and fold manifests of
+    the contract-v1 and contract-v2 materializations are byte-identical (13 of 13 hash pairs
+    equal), so the v1 scores are comparable.
+  - **Readout, fixed before any v3 score.** For stride s in {2, 3}, the paired difference
+    MCC(stride s) - MCC(stride 1) over 3 base configurations x 36 datasets. Stride s joins
+    the frozen space if the median of its 108 differences is at least -0.01 (δ of M-17). The
+    frozen stride values are {1} plus the strides that join, searched as a categorical
+    axis. The other axes keep the rule A ranges of R-274.
+  - **Controls.** Each stride-1 rerun is compared with its v1 or v2 score. If any of the 108
+    pairs differs, the difference is reported, and the contrasts use the v3 controls only.
+  - **GPU.** The run never shares the GPU, including with the E15 screening of R-272.
+- **Next.** Owner approval of the config, then a bounded release for bioserver03. The host
+  needs the 13 contract-v1 datasets under the contract-v2 path, copied from the screening-v1
+  folder and checked against the materialization record.
+- **State.** Nothing was run, sent, or opened; no contract, dataset, or partition changed.
