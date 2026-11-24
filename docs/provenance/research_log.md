@@ -6898,3 +6898,41 @@ positives come from the reference, negatives from 1990s GenBank clones.
   M-17, proposing the frozen G3 space for owner approval. The E15 screening release of R-272
   needs the GPU free; it now is.
 - **State.** No contract, config, gate, dataset, or partition changed.
+
+## R-274 · 2026-11-24 · Rule A of M-17 on screenings v1 and v2: frozen G3 space proposed
+
+- **Trigger.** The project owner asked for the joint analysis ("Yes, start analysis") after
+  screening v1 completed (R-273).
+- **Procedure.** `scripts/analyze_g3_screening_rule_a.py` (new, committed, tested in
+  `tests/test_g3_screening_rule_a.py`) reads the returned plans of screening v1
+  (`9625c49a…`, 13 datasets, 832 fits) and v2 (`a5bbe463…`, 23 datasets, 1,472 fits). It checks
+  that both configs hold the same 64 configurations, counts trainable parameters with
+  `CapsPromSearchSpace.parameter_count`, and applies rule A exactly as written in
+  `specs/modeling_methodology.md` (Part 3), δ = 0.01. No configuration failed, so all 64 have a
+  score (median over the 36 datasets of the fold-0 best inner MCC). No test partition was read.
+- **Result (F-219).**
+  - Best: s47, 0.846. The equivalent set `E` has 3 members: s20 (0.843, 713,664 parameters),
+    s47 (0.846, 1,116,052), s35 (0.844, 2,312,856). With fewer than 8 members, `E_lean` is all
+    of `E` (step 3).
+  - **Proposed frozen space** (step 4): convolution filters 224 to 480; primary channels 12 to
+    43; primary dimension 8 to 11; primary kernel 7 to 15; primary stride fixed at 1;
+    convolution kernel 9 to 13; routing iterations 2 to 4; routing gradient mode both values;
+    learning rate 5.345e-4 to 7.654e-4; batch size 32 or 64.
+  - The reference configuration (stride 2, learning rate 1e-4) is outside this space, so under
+    M-17 it is not enqueued as trial 0 and stays the descriptive reference arm (E5, M-12).
+- **Points for the owner's review** (descriptive; none changes the rule):
+  - **Few points.** The space is spanned by 3 of 64 Sobol points. Stride is fixed only because
+    all three have stride 1; across the 64, the stride medians are 0.811 / 0.798 / 0.804, so
+    the screen shows no clear stride effect.
+  - **Margin.** s07 (0.834, the best of screening v2 alone) misses `E` by 0.0018. The v1-only
+    best is s20 and the v2-only best is s07, so the order at the top differs by screening.
+  - **Sensitivity to δ** (not a proposal: δ was fixed before any score existed, and choosing
+    it now would use the scores). δ = 0.015 gives 5 members and no fixed axis (learning rate
+    1.983e-4 to 9.055e-4, stride 1 to 3); δ = 0.02 gives 6; δ = 0.03 gives 14.
+  - **Weighting.** The median runs over 36 datasets, 23 of them iPro-MP, so v2 carries more
+    weight; this is what M-11 decided (R-232).
+- **Decision needed.** Under R-151 the owner approves the space. Approval would be recorded in a
+  new versioned config of the frozen space before any G3 study is written. A different space
+  would be a change of rule A after the scores are known, and the log must state that.
+- **State.** Nothing was run, sent, or opened; no contract, config, gate, dataset, or partition
+  changed.
