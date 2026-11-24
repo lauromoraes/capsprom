@@ -818,9 +818,31 @@
       "started_at_utc": "2026-11-23T23:40:15Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_global_recon_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_g3_screening_v3"
+      ],
+      "command": "./run_screening.sh (PYTHONPATH=src /usr/bin/time -v ~/.conda/envs/capsprom-py313/bin/python scripts/run_g3_screening.py run --config configs/capsprom_g3_screening_v3.yaml --output outputs/capsprom_g3_screening_v3 --release configs/capsprom_g3_screening_v3_release_v1.yaml)",
+      "configuration": "configs/capsprom_g3_screening_v3_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "capsprom-g3-screening-v3",
+      "last_checked_at_utc": "2026-11-24T13:21:05Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "R-276, R-277. Persistent run folder on the data partition (R-245). Code commit 8c3bd30 (908 files verified). 72 training files and fold manifests copied on the host from the v1 and v2 run folders and verified against the contract-v2 materialization record (DATA_SHA256SUMS); no data sent from the workstation. Plan 76d97629... (324 jobs). At last check 0 of 324 completed, 1 running, GPU at 75%. Must not share the GPU with the E15 screening (R-272).",
+      "remote_process_id": 7087,
+      "result_paths": [
+        "outputs/capsprom_g3_screening_v3/plan_state.json",
+        "outputs/capsprom_g3_screening_v3/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-24T13:20:13Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_screening_v3"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-23T23:45:00Z"
+  "updated_at_utc": "2026-11-24T13:21:05Z"
 }

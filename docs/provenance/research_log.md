@@ -6995,3 +6995,29 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Tests.** `tests/test_g3_screening_v3_config.py` now checks the approval state and the
   release pins.
 - **State.** Nothing was sent, run, or opened.
+
+## R-277 · 2026-11-24 · Screening v3 authorized, staged, and started
+
+- **Authorization (project owner, 2026-11-24, "Authorize and run").** In
+  `configs/capsprom_g3_screening_v3_release_v1.yaml`, `screening_enabled` is now true. The
+  authorizing commit is `8c3bd30`.
+- **Pre-checks.** At 13:17 UTC the RTX 3060 was idle, with no compute process. No screening
+  or recon process was running, so the E15 screening of R-272 was not running.
+- **Staging in `/mnt/nupeb/dprom/capsprom_g3_screening_v3`.**
+  - **Code.** The LF git archive of `8c3bd30` was sent; 908 files were verified by SHA-256.
+    No CR was found in `configs/`, `src/`, or `scripts/`.
+  - **Data.** No data file was sent from the workstation. On the host, the 72 training files
+    and fold manifests were copied to their contract-v2 paths: the 23 iPro-MP pairs from the
+    screening-v2 run folder and the 13 contract-v1 pairs from the screening-v1 run folder.
+    All 72 match the contract-v2 materialization record (`DATA_SHA256SUMS`). The run folder
+    holds no test file.
+- **Start.**
+  - The environment reported mlflow 3.17.1, torch 2.11.0+cu128, and CUDA available.
+  - `prepare` wrote the plan `76d97629…`: 324 jobs on 36 datasets.
+  - `run_screening.sh` started at 13:20:13 UTC (python pid 7087), disconnect-safe, with its
+    exit code to `logs/exit_code`.
+  - At 13:21:05 UTC, 1 job was running and the GPU was at 75%.
+- **Registry.** `capsprom-g3-screening-v3` was added to `manifests/remote_jobs.json` as
+  `running`.
+- **After return.** The readout fixed in the v3 config sets the stride values of the frozen
+  G3 space for owner approval.
