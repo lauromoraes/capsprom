@@ -65,8 +65,8 @@ criterion do not (`specs/cnnprom_published_architecture_baseline.md`, caveats 1 
 
 | Model | Role | Kind | Decided | Implemented | Executed |
 | --- | --- | --- | --- | --- | --- |
-| **CapsProm, reference configuration** (below) | Starting point of every G3 study; the fixed CapsProm of the pilots | Common protocol | R-151 (enqueued as trial 0), R-176 | `models/capsprom.py`, runner contract 7 | 900 inner folds and 180 final fits on the earlier 18-dataset v4 campaign; E. coli pilot; final-fit pilot. All exploratory |
-| **CapsProm, locked G3** | "Best CapsProm" per dataset; the proposed model of the primary contrasts | Common protocol | R-149 to R-151 | Screening runner only (`g3_screening.py`); no search runner | Nothing |
+| **CapsProm, reference configuration** (below) | The fixed CapsProm of the pilots and the descriptive reference arm; not a starting trial of the local G3 studies, which start with none (R-280) | Common protocol | R-151 (enqueued as trial 0, withdrawn for local G3 by R-280), R-176 | `models/capsprom.py`, runner contract 7 | 900 inner folds and 180 final fits on the earlier 18-dataset v4 campaign; E. coli pilot; final-fit pilot. All exploratory |
+| **CapsProm, locked G3** | "Best CapsProm" per dataset; the proposed model of the primary contrasts | Common protocol | R-149 to R-151; frozen space R-279; no starting trial R-280 | Screenings (`g3_screening.py`); search core `search.py` (R-261 to R-266); no local G3 driver yet; contract drafted (`configs/capsprom_g3_local_study_v1.yaml`, R-280) | Screenings v1 to v3 (exploratory); no search |
 | CNNProm `cnnprom_table2`, `cnnprom_usual` (**G1**) | Literature baseline; comparator of both primary contrasts | Common protocol | R-122, R-123, R-149, R-173 | `CnnProm`, `CnnPromLayered` | E. coli pilot folds and final fits; final-fit pilot |
 | Logistic regression and XGBoost on k-mer features (**G0**) | Cheap floor, with cost | Common protocol | R-147 (per-dataset grids) | Classical runners | Fixed-hyperparameter runs only; no grid contract |
 | GC-only reference | Composition floor for each panel | Diagnostic | R-052, pilot contract | `pilot_classical.py` | E. coli pilot folds |
@@ -318,7 +318,7 @@ Decided unless marked.
 | G0 | Proposed grid: logistic regression `C ∈ {0.01, 0.1, 1, 10}`; XGBoost `max_depth ∈ {3, 4, 6}` × `n_estimators ∈ {300, 600}` × `learning_rate ∈ {0.05, 0.1}`; features fixed at R4a `k = 3` plus R4b | Exhaustive grid per dataset, mean inner MCC | 4 + 12 configurations × 5 folds per dataset, CPU | Scope decided (R-147); grid open (M-6) |
 | G1 | Nothing | – | – | Decided (R-149) |
 | G2a | Nothing; derived from the local G3 lock | – | – | Matching rule open (D3, R-148; M-7) |
-| G3 | Stem filters and kernel; primary channels, dimension, kernel, stride; routing iterations and gradient mode; learning rate; batch size | Screening (scrambled Sobol, 64 points, fold 0) to freeze the space, then Optuna TPE, multivariate, sequential, with fold pruning | K = 50 trials per study, S = 10 unpruned start-up trials, one study per dataset | Decided (R-151, R-152, R-155); screening not run; search runner not written; Optuna is not yet a declared dependency |
+| G3 | Stem filters and kernel; primary channels, dimension, kernel, stride; routing iterations and gradient mode; learning rate; batch size | Screening (scrambled Sobol, 64 points, fold 0) to freeze the space, then Optuna TPE, multivariate, sequential, with fold pruning | K = 50 trials per study, S = 10 unpruned start-up trials, one study per dataset | Decided (R-151, R-152, R-155); screenings v1 to v3 run and space frozen (`configs/capsprom_g3_frozen_space_v1.yaml`, R-279); no starting trial (R-280); search core written (`search.py`), local driver not written; Optuna is not yet a declared dependency |
 | Ablations and variants of Part 2 | Nothing by default (next section) | – | – | Proposed |
 
 Screening ranges, the Sobol and sampler seeds, pruning rungs (2, 4, and 5 folds), the
@@ -368,7 +368,10 @@ Consequences to declare:
 - Median pruning cuts by score alone, so a lean trial slightly below the median at a
   rung is pruned and cannot be locked. This is accepted, not corrected.
 - If the reference configuration falls outside the frozen space, it is not enqueued as
-  trial 0; it stays as the descriptive reference arm (E5, M-12).
+  trial 0; it stays as the descriptive reference arm (E5, M-12). For the local G3
+  studies the reference lies outside the frozen space by its learning rate alone, and the
+  owner chose to enqueue no other configuration in its place (R-280): every local study
+  starts with no enqueued trial, and its first S trials are the random start-up trials.
 - The rule was written for the 13 screened datasets. Whether it holds for the larger
   iPro-MP datasets is part of M-11: decided in R-232, rule A reads the screening scores of
   all 36 datasets (screening v1 on the 13, screening v2 on the 23).
@@ -596,7 +599,7 @@ several times longer. Every experiment also depends on its own contract and rele
 | E1 | What is the cheap floor, and at what cost? | Logistic regression, XGBoost, GC-only | R4a `k=3`, R4b | Current fixed values | Protocol v6 common factors | G0 grid (M-6) | MCC | CPU, under 1 day | DEP-1, DEP-4; G0 contract |
 | E2 | Which G3 axes matter, and in which ranges? | 64 Sobol configurations | R1 | Reference in the sample space | Seed 42, fold 0, full epoch rule | None (range finding) | Inner MCC, fold 0 | 832 fits, at least 3.5 h | DEP-4; screening release |
 | P | Does any representation or fusion variant deserve a place in the matrix? | A0 to A6 | R1, R2a, R2b, R3a, R4a + R4b | Reference (no lock exists yet) | 3 datasets, seeds 42 to 44, 5 inner folds, epoch rule, training rows only | None | Paired inner MCC against A0 | 315 fits, about 4 to 7 h | Met: variant code and tests (R-227), contract and release (R-228), transfer (R-229). Running since 2026-11-17 |
-| E3 | Local: how does the best CapsProm compare with the published CNNProm? (primary) | G3 lock against local G1 | R1 | Reference as trial 0 | Protocol v6 common factors | G3 frozen space, K = 50 per dataset | MCC, paired by seed, per cluster | G3: about 13.5 h for the 13 datasets and about 120 h for the 23 iPro-MP datasets at the same K, plus about 31 h of screening v2 (M-11, R-232). G1: 6 fits per dataset, architecture, and seed | E2; DEP-1; search runner; G1 execution contracts; DEP-6 for test |
+| E3 | Local: how does the best CapsProm compare with the published CNNProm? (primary) | G3 lock against local G1 | R1 | No starting trial (R-280); the reference lies outside the frozen space | Protocol v6 common factors | G3 frozen space v1 (R-279), K = 50 per dataset | MCC, paired by seed, per cluster | G3: about 13.5 h for the 13 datasets and about 120 h for the 23 iPro-MP datasets at the same K, plus about 31 h of screening v2 (M-11, R-232). G1: 6 fits per dataset, architecture, and seed | E2; DEP-1; search runner; G1 execution contracts; DEP-6 for test |
 | E4 | Do capsules add anything beyond their stem? (secondary) | G3 lock against G2a | R1 | G3 lock | As E3, plus stem and parameter count | None | MCC | As the G3 final fits: 60 fits per dataset | E3 locks; D3 (M-7) |
 | E5 | What does the search buy over the reference, and what does CapsProm gain over the floor? (secondary and descriptive) | G3 lock against the reference; G3 lock against the best G0 member | R1; R4 | Reference | As E3 | None beyond E1, E3 | MCC | Reference final fits: 60 fits per dataset | E1, E3; M-12 for the reference arm |
 | E6 | Does data from other organisms help beyond the target's own data? (primary for G3 against G1 in the transfer setting; descriptive for transfer against local) | Transfer G3 against transfer G1; each against its local form | R1 | Local lock per target | Pool(C), E(C), fine-tuning on `orig-common-v1`, final-fit A | None | MCC, paired by seed, per cluster | Up to 30 pretrainings per seed and group, one fit each on pools of about 200,000 rows with ceiling 20: roughly 600 fits and of the order of 100 to 220 h, plus fine-tuning at the local cost; the largest item of the campaign | DEP-2, DEP-3 (delivered); E3 locks; M-8 (decided, R-232); a successor of exclusion contract v3 or a release that records `epoch_and_final_fit_rule_decided` |
@@ -652,7 +655,8 @@ the reference configuration and training rows, so it depends on none of E0 to E2
    pins training contract v2 (DEP-1); both approved in design (R-235).
 3. Done for pilot P: variant code with shape, gradient, and resume tests (R-227). Next:
    the pilot outcome under its promotion rule.
-4. The G3 contract and search runner, then E3 searches, locks, and final fits.
+4. The G3 contract (drafted, R-280) and the local search driver, then E3 searches, locks,
+   and final fits.
 5. E4, E5, E8, and the promoted arms of E9 and E10, all after the locks and before any
    test gate opens for them.
 6. E6 and E7: DEP-2 and DEP-3 are delivered and M-8 is decided (R-232); they wait for

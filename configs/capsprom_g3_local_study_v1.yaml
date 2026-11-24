@@ -1,0 +1,120 @@
+# Study contract for the local G3 CapsProm search of E3 (specs/model_group_selection_protocol.md,
+# "Search" and "Repository mapping"; specs/modeling_methodology.md, M-17). One TPE study per
+# dataset over the frozen G3 space, then the lock by rule B and the final fits with the ten
+# run seeds. Data, folds, seeds, epoch rule, and final-fit rule come from training contract
+# v2 (DEP-1). Draft for owner approval; every gate is closed. Log R-280.
+# tests/test_g3_local_study_v1.py checks the pins and the settings.
+study:
+  name: capsprom-g3-local-study-v1
+  version: 1.0.0
+  status: draft_pending_owner_approval
+  drafted_on: '2026-11-24'
+  research_log: R-280
+  experiment: E3
+  setting: local
+  group: G3
+  specification: specs/model_group_selection_protocol.md; specs/modeling_methodology.md (G3 row, M-11, M-17)
+  confirmatory_use_enabled: false
+  owner_decisions:
+    D4: seed 42 for every trial, then the ten run seeds in the final fit (R-150)
+    D5: sequential median pruning over folds at rungs 2 and 4, after S unpruned start-up trials (R-149)
+    D6: K = 50, S = 10, sampler seed 20261110 (R-151)
+    D9: no starting trial in any local study (R-280); the reference lies outside the frozen space by its learning rate alone
+    M-11: every dataset of the training contract gets a K = 50 study (R-232)
+    M-17: rule B lock, delta 0.01
+
+inherits:
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  training_contract_note: >-
+    The contract names the reference configuration as the starting trial of every G3 study
+    (models.established.capsprom_reference.role). Owner decision D9 (R-280) withdraws that
+    role for these studies; the contract stays unchanged and the reference stays the
+    descriptive arm.
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  evaluation_protocol_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  reference_configuration: configs/capsprom_basic_canonical_gpu_execution_v4.yaml
+  reference_configuration_sha256: e2c244d8b1d2559e11c35f4eb01778439fbdb54630af912f99c3ba4b87a8cdc2
+  seed_policy: specs/seed_policy.md
+
+data:
+  datasets: all 36 of the training contract, one study each (30 primary, 6 sensitivity reported apart)
+  inner_folds: [0, 1, 2, 3, 4]
+  test_partitions_read_by_the_search: false
+
+search:
+  space: frozen_space of configs/capsprom_g3_frozen_space_v1.yaml, built as CapsPromSearchSpace(**frozen_space)
+  sampler: optuna_tpe
+  multivariate: true
+  sampler_seed: 20261110
+  workers: 1  # sequential; parallel workers make TPE depend on timing
+  trials_k: 50
+  startup_trials_s: 10  # random TPE start-up, never pruned
+  starting_trials: []  # D9, R-280
+  trial_unit: one configuration trained on inner folds 0 to 4 of one dataset, seed 42, full epoch rule
+  criterion: mean inner-validation MCC at threshold 0.5 over the folds evaluated so far
+  pruning:
+    resource: folds, in the fixed order 0 to 4; epochs are never pruned (F-150)
+    rungs: [2, 4, 5]
+    rule: at rungs 2 and 4, a trial numbered S or later stops if its criterion is below the median criterion of the earlier trials of the same study at that rung
+  failed_trial: reported and kept in the ledger, not rerun under the same number; an infrastructure failure may be rerun under R-121 rule 1
+  core: src/capsprom/search.py (SearchSettings with one dataset of weight 1, no starting configs)
+
+training:
+  from: training contract v2 (neural block)
+  selection_seed: 42
+  maximum_epochs: 50
+  patience: 15
+  epoch_rule: lower_median_fold_best_epoch
+  fixed_axes: as in the frozen space (output_capsules 2, output_dim 16, dynamic routing, decoder disabled, reconstruction weight 0)
+
+lock:
+  rule: rule B of M-17; the completed five-fold trial with the fewest trainable parameters within 0.01 of the study's best criterion; ties to the lower trial number
+  record: selected trial, its rank, best trial score and size, ledger and Optuna storage hashes, and whether any axis of the lock sits on a boundary of the frozen space
+  test_used_for_selection: false
+
+final_fits:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # the run seeds of the training contract
+  per_dataset_and_seed: 5 inner folds for the epoch rule, then 1 final fit on all training rows
+  strategy: A primary; C as a predeclared sensitivity (R-189)
+  selection_seed_note: seed 42 stays among the ten and is not reported apart
+
+inference:
+  contrast: E3, the G3 lock against local G1 (cnnprom_table2 on the two CNNProm datasets, cnnprom_usual elsewhere)
+  rules: evaluation protocol v6, primary family; MCC paired by seed, per cluster
+  budget_disclosure: K, S, and the fits actually run are reported next to every G3 against G1 contrast; G1 has no search
+
+cost_estimate:
+  inner_fits_before_pruning: 9000 (36 datasets x 50 trials x 5 folds)
+  final_fits: 2160 (36 datasets x 10 seeds x 6)
+  hours: >-
+    about 80 h of search before pruning and about 20 h of final fits on one RTX 3060,
+    rough, from the mean fit time of screening v3 (31 s over 324 fits of frozen-space-like
+    configurations). It replaces the E3 estimate of 13.5 h plus 120 h, which assumed the
+    reference as trial 0 and the slower configurations of the full screening range.
+
+execution:
+  host: bioserver03
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  output_root: outputs/capsprom_g3_local_study_v1
+  tracking_uri: sqlite:///outputs/capsprom_g3_local_study_v1/mlflow.db
+  resume: the search ledger is rewritten atomically after each fit (search.py)
+  gpu_sharing: never with another run
+
+pending:
+  - owner approval of this contract
+  - a local G3 driver that wires search.py to canonical per-fold training under training contract v2
+  - Optuna as a declared project dependency
+  - G1 local execution contracts, for the E3 contrast
+  - DEP-6, before any test evaluation
+  - an authorized bounded release for each execution gate
+
+execution_gates:
+  owner_study_approval: false
+  search_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

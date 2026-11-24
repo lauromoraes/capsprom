@@ -7085,3 +7085,56 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - that the reference is outside only by learning rate.
 - **Still open.** No G3 study contract exists yet. It needs the search runner and the
   remaining E3 dependencies (DEP-1 is met; G1 execution contracts and DEP-6 are not).
+
+## R-280 · 2026-11-24 · No starting trial in the local G3 studies; G3 study contract drafted
+
+- **Context.** A side session of this conversation discussed the local G3 study contract
+  of E3 with the owner and brought the topic back here. The reference configuration lies
+  outside the frozen space (R-279) by its learning rate alone (1e-4). The owner was offered
+  the alternative of enqueuing a screened configuration (s47) as the starting trial.
+- **Decision (project owner, 2026-11-24).** In the side session: "Desejo rodar sem trial
+  inicial." The owner confirmed it here: "Sim, confirmo: registrar e escrever o rascunho".
+  - The local G3 studies start with no enqueued trial.
+  - Each study's first S = 10 trials are the random TPE start-up trials, and K = 50 counts
+    from them.
+  - The reference stays the descriptive arm (M-12).
+  - This is decision D9 of `specs/model_group_selection_protocol.md`. For the local G3
+    studies it supersedes the "Starting trials" rule of that spec and the
+    starting-trial role that training contract v2 gives the reference. The training
+    contract itself is not edited.
+  - E15 and E16 keep their own contracts.
+- **Contract draft.** `configs/capsprom_g3_local_study_v1.yaml`, status
+  `draft_pending_owner_approval`, every gate false.
+  - **Pins.** The frozen space v1 (`b53dea8c…`), training contract v2, its materialization
+    record, evaluation protocol v6, and the reference.
+  - **Search.** Optuna TPE, multivariate, sequential, with sampler seed 20261110. K = 50
+    and S = 10, with `starting_trials: []`. There is one study for each of the 36 datasets
+    (M-11).
+  - **Pruning and lock.** Fold pruning uses rungs at 2, 4, and 5, with the median rule at
+    2 and 4. The lock follows rule B of M-17.
+  - **Training.** Seed 42 for every trial, a ceiling of 50 epochs, patience 15, and
+    `lower_median_fold_best_epoch`.
+  - **Final fits.** The ten run seeds, with strategy A primary and C as a sensitivity.
+  - **Inference.** The E3 contrast against local G1 under protocol v6.
+  - **Tests.** `tests/test_g3_local_study_v1.py`.
+- **Cost, recomputed.** Before pruning, the search has 9,000 inner fits (36 × 50 × 5),
+  about 80 h. The final fits are 2,160, about 20 h. Both are rough figures, from the
+  31 s mean fit time of screening v3. They replace the E3 estimate of 13.5 h plus 120 h,
+  which assumed the reference as trial 0 and the slower configurations of the full
+  screening range.
+- **Specs brought up to date.** In `specs/modeling_methodology.md`:
+  - the rows for the reference and the locked G3 model;
+  - the G3 search row, which said the screening had not run and the search runner was not
+    written;
+  - the M-17 consequence for the reference;
+  - the E3 row and the order of execution.
+  The spec now states that the search core `src/capsprom/search.py` exists (R-261 to
+  R-266) and that the local driver does not.
+- **Still pending.**
+  - owner approval of the contract;
+  - a local G3 driver that wires `search.py` to canonical per-fold training;
+  - Optuna as a declared dependency, since `search.py` imports it but `pyproject.toml` does
+    not list it;
+  - the G1 local execution contracts;
+  - DEP-6 before any test evaluation;
+  - a bounded release for each gate.

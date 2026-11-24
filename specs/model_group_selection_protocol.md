@@ -127,7 +127,8 @@ G3 uses adaptive search (owner choice, R-149) instead of an enumerated list.
   on timing and are not used. One study per dataset in the local setting (13 studies) and
   one study in the global setting.
 - **Starting trials.** The CapsProm configuration of the E. coli pilot is enqueued as the
-  first trial of every study. It counts toward K.
+  first trial of every study. It counts toward K. Superseded for the local G3 studies by
+  D9 (R-280): they start with no enqueued trial.
 - **Pruning (decision D5, revised in R-149).** Folds stay the pruned resource; epochs never
   are, because a cut by epochs favors fast learners (F-150). Every fit trains fully under
   the epoch rule.
@@ -263,6 +264,11 @@ mean that capsules beat convolutions. That question belongs to G2a.
   the ten candidate axes above, decoder disabled, and the screening design above. The
   ranges, and any axis fixed at one value, come from screening and need owner approval.
 - **D7.** Lapsed with G2b (R-149).
+- **D9, starting trials of the local G3 studies.** Decided (R-280): none. The reference
+  configuration lies outside the frozen space (`configs/capsprom_g3_frozen_space_v1.yaml`)
+  by its learning rate alone, and enqueuing a screened configuration such as s47 instead
+  was offered and not chosen. Each study's first S = 10 trials are the random TPE
+  start-up trials. The reference stays the descriptive arm (M-12).
 - **D8, R-100 for the global setting.** The owner decisions of §10 of
   `specs/cross_dataset_neighbor_exclusion.md` must be made before any global run.
 
