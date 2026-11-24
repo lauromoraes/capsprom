@@ -7201,3 +7201,31 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The G1 local execution contracts.
   - DEP-6.
   - A bounded search release for bioserver03, with its host staging.
+
+## R-283 · 2026-11-24 · Search release of the local G3 study drafted
+
+- **Request (project owner, 2026-11-24, "Draft the release").** The release is a draft
+  only. Nothing was sent or started.
+- **Release.** `configs/capsprom_g3_local_study_v1_search_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, with `search_enabled: false`. Once authorized it
+  opens only `search_enabled` of the study contract (`e174c721…`), through
+  `scripts/run_g3_local_study.py search --release`.
+- **Scope.**
+  - Stage 2 only: no final fit and no test evaluation.
+  - 36 studies, one per dataset, in contract order, with at most 9,000 fits before
+    pruning, about 80 h (rough).
+  - Host: bioserver03, in `/mnt/nupeb/dprom/capsprom_g3_local_study_v1`.
+- **Data.** No file is sent from the workstation. The 72 contract-v2 training files and
+  fold manifests already verified on the host in the screening-v3 run folder (R-277) are
+  copied into the run folder and checked against the materialization record. The driver
+  checks them again before the first fit.
+- **Code.** The code is sent as an LF git archive of the authorizing commit, verified file
+  by file.
+- **Start condition.** The GPU is free. The E15 screening of R-272 and this search never
+  run at the same time, and the owner sets their order.
+- **Return.** The 36 ledgers, the report, and the MLflow store are returned with checksums.
+  Checkpoints stay on the host. The rule-B locks are logged per dataset and feed the final
+  fits, which need their own step and release.
+- **Tests.** `tests/test_g3_local_study_v1.py` checks that the release targets the contract
+  hash and its pins. It also checks that the release opens only `search_enabled` and that
+  it is refused while in draft.

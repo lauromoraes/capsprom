@@ -57,3 +57,27 @@ def test_every_gate_is_closed_and_test_is_not_read():
     assert gates and not any(gates.values())
     assert config["data"]["test_partitions_read_by_the_search"] is False
     assert config["lock"]["test_used_for_selection"] is False
+
+
+def test_search_release_targets_this_contract(tmp_path):
+    from capsprom.recon_global import check_release
+
+    path = ROOT / "configs" / "capsprom_g3_local_study_v1_search_release_v1.yaml"
+    release = _load(path)
+    scope = release["scope"]
+    config = _load(CONFIG)
+    digest = hashlib.sha256(CONFIG.read_bytes()).hexdigest()
+    assert scope["study_contract_sha256"] == digest
+    for key in ("frozen_space", "training_contract", "materialization_record"):
+        assert scope[f"{key}_sha256"] == config["inherits"][f"{key}_sha256"]
+    assert list(release["execution_gates"]) == ["search_enabled"]
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert release["execution_gates"]["search_enabled"] is False
+        with pytest.raises(ValueError, match="does not open"):
+            check_release(path, "study_contract_sha256", digest, "search_enabled")
+        release["execution_gates"]["search_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        check_release(opened, "study_contract_sha256", digest, "search_enabled")
+    else:
+        check_release(path, "study_contract_sha256", digest, "search_enabled")
