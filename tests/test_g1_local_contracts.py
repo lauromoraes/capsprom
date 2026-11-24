@@ -197,3 +197,57 @@ def test_tranche_runner_walks_datasets_then_seeds_then_folds(tmp_path: Path, mon
     assert runner.main() == 0
     datasets = release["scope"]["dataset_ids"]
     assert calls == [[d, str(s), str(f)] for d in datasets for s in (13, 29) for f in range(5)]
+
+
+FINAL_RELEASES = {name: Path(str(path).replace("_v1.yaml", "_v1_final_release_v1.yaml")) for name, path in CONTRACTS.items()}
+
+
+@pytest.mark.parametrize("name", sorted(CONTRACTS))
+def test_final_fit_release_targets_its_contract_and_opens_at_most_final_fits(name: str) -> None:
+    contract = _load(CONTRACTS[name])
+    release = _load(FINAL_RELEASES[name])
+    scope = release["scope"]
+    gates = release["execution_gates"]
+    if name == "usual":
+        assert release["release"]["status"] == "draft_pending_owner_authorization"
+        assert not any(gates.values())
+    else:  # final releases 1 and 2, authorized in R-295
+        assert release["release"]["status"] == "authorized"
+        assert "R-295" in release["release"]["authorization_source"]
+        assert [gate for gate, open_ in gates.items() if open_] == ["final_fits_enabled"]
+    assert scope["execution_contract"] == CONTRACTS[name].as_posix()
+    assert scope["execution_contract_sha256"] == sha256_file(CONTRACTS[name])
+    assert scope["inner_fold_release"] == RELEASES[name].as_posix()
+    assert scope["dataset_ids"] == contract["protocol"]["dataset_ids"]
+    assert scope["seeds"] == contract["replication"]["seeds"]
+    assert scope["maximum_new_final_fits"] == len(scope["dataset_ids"]) * len(scope["seeds"])
+    assert scope["output_dir"] == _load(RELEASES[name])["scope"]["output_dir"]
+    assert set(gates) == {"final_fits_enabled", "external_test_enabled", "embedding_jobs_enabled"}
+
+
+def test_final_fit_releases_sum_to_the_planned_final_fits() -> None:
+    assert sum(_load(path)["scope"]["maximum_new_final_fits"] for path in FINAL_RELEASES.values()) == 380
+
+
+def test_final_fit_release_check_opens_only_listed_fits_once_authorized(tmp_path: Path) -> None:
+    from capsprom.canonical_neural import _check_final_fit_release
+
+    release = _load(FINAL_RELEASES["ecoli"])
+    contract_sha256 = release["scope"]["execution_contract_sha256"]
+    dataset = release["scope"]["dataset_ids"][0]
+    release["execution_gates"]["final_fits_enabled"] = False
+    draft = tmp_path / "draft.yaml"
+    draft.write_text(yaml.safe_dump(release), encoding="utf-8")
+    with pytest.raises(ValueError, match="does not open the final-fit gate"):
+        _check_final_fit_release(draft, contract_sha256, dataset, 13)
+    release["execution_gates"]["final_fits_enabled"] = True
+    opened = tmp_path / "opened.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert _check_final_fit_release(opened, contract_sha256, dataset, 13) == sha256_file(opened)
+    with pytest.raises(ValueError, match="outside the release scope"):
+        _check_final_fit_release(opened, contract_sha256, dataset, 7)
+    release["execution_gates"]["external_test_enabled"] = True
+    both = tmp_path / "both.yaml"
+    both.write_text(yaml.safe_dump(release), encoding="utf-8")
+    with pytest.raises(ValueError, match="outside final fits"):
+        _check_final_fit_release(both, contract_sha256, dataset, 13)

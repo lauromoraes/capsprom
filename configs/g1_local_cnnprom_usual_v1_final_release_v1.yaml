@@ -1,0 +1,104 @@
+# Final-fit release 3 of 3 for the G1 local execution contracts (log R-294).
+# Once authorized it opens only the final fits of configs/g1_local_cnnprom_usual_v1.yaml, through
+# scripts/run_bounded_final_fit_tranche.py; canonical_neural._check_final_fit_release
+# refuses every fit while the gate below is false, and any release that opens another
+# gate. No test file is read: test evaluation needs its own contract gate and release.
+release:
+  name: g1-local-cnnprom-usual-v1-final-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  authorized_on: null
+  authorization_source: null
+  drafted_on: '2026-11-24'
+  research_log: R-294
+  order: 3
+  start_condition_inner_folds: after the inner folds of release 3 (R-291) have returned complete
+  transfer_limit: code, contracts, training rows and fold manifests only; no test file, records.csv, or acquired file (docs/regulondb_license_compliance.md, rule 3; R-152, R-172)
+
+scope:
+  execution_contract: configs/g1_local_cnnprom_usual_v1.yaml
+  execution_contract_sha256: c78f03dc30f4348486ef806eacfcc2e816fa58ca93dc206e67c77b80fb320891
+  inner_fold_release: configs/g1_local_cnnprom_usual_v1_inner_release_v1.yaml
+  configuration_label: cnnprom_usual
+  dataset_ids:
+    - cdbprom-anabaena-sp.orig-common-v1
+    - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cdbprom-corynebacterium-glutamicum.orig-common-v1
+    - cdbprom-helicobacter-pylori.orig-common-v1
+    - cdbprom-klebisiella-pneumoniae.orig-common-v1
+    - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+    - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+    - cdbprom-salmonella-typhimurium.orig-common-v1
+    - cdbprom-streptomyces-coelicolor.orig-common-v1
+    - cdbprom-synechocistis.orig-common-v1
+    - cnnprom-bacillus-subtilis.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+    - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+    - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+    - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+    - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+    - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+    - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+    - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+    - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+    - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+    - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+    - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+    - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+    - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+    - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+    - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+    - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+    - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+    - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+    - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+    - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+    - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_new_final_fits: 360
+  final_fit_strategy: A (fixed selected epoch on all training rows), the primary of training contract v2
+  strategy_c: >-
+    Strategy C (mean positive score of the five inner-fold best checkpoints, a sensitivity
+    with no confirmatory p-value, R-189) trains nothing; it is computed at test evaluation
+    from the inner-fold checkpoints, which therefore stay on the host.
+  epoch_source: >-
+    refresh-neural-canonical-readiness sets selected_epoch per dataset and seed as
+    lower_median_fold_best_epoch of its five completed inner folds; a final fit refuses a
+    job that is not ready_for_final_fit.
+  output_dir: outputs/g1_local_v1/usual
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/g1_local_v1 (the run folder of the inner folds, R-245)
+  start_condition: >-
+    no other job holds the RTX 3060; in particular neither G1 inner-fold release 3, the
+    local G3 search (R-283), nor the E15 screening (R-272) is running. The owner sets the order.
+
+scientific_boundaries:
+  training_data_only: true
+  test_content_read_for_any_decision: false
+  model_outcomes_may_not_expand_tranche: true
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+  data_check: the staged training files and fold manifests match the contract-v2 materialization record again before the start
+  readiness: python -m capsprom refresh-neural-canonical-readiness configs/g1_local_cnnprom_usual_v1.yaml outputs/g1_local_v1/usual
+  launcher: disconnect-safe, writing its exit code to logs/
+  command: scripts/run_bounded_final_fit_tranche.py --contract configs/g1_local_cnnprom_usual_v1.yaml --release configs/g1_local_cnnprom_usual_v1_final_release_v1.yaml --output-dir outputs/g1_local_v1/usual --exit-code-path logs/exit_code_final_usual --in-process
+  resume: a rerun of the same command skips completed final fits (plan_state.json, updated after each fit)
+  failure_rule: the runner stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (protocol v6 failure types, R-121)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero and all 360 final fits completed in plan_state.json
+
+retention:
+  host_outputs: final models, inner-fold checkpoints (for strategy C), plan state, and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json and the MLflow store, checksum-verified; models and checkpoints stay on the host
+
+execution_gates:
+  final_fits_enabled: false
+  external_test_enabled: false
+  embedding_jobs_enabled: false

@@ -7517,3 +7517,67 @@ positives come from the reference, negatives from 1990s GenBank clones.
   dependencies are the G1 final-fit releases (after release 3 returns), the local G3
   search and its final-fit step, and the test decision.
 - **Spec.** The DEP-6 row of `specs/modeling_methodology.md` says "approved".
+
+## R-294 · 2026-11-24 · G1 final-fit releases drafted
+
+- **Request (project owner, 2026-11-24, "Rascunhar as releases de fits finais do G1").**
+  The releases are drafts only. Nothing was sent, run, or opened on a host.
+- **Releases.** There is one release per G1 local contract. Each has status
+  `draft_pending_owner_authorization`, and its three gates (`final_fits_enabled`,
+  `external_test_enabled`, `embedding_jobs_enabled`) are false. Once authorized, each
+  opens only `final_fits_enabled`, through `scripts/run_bounded_final_fit_tranche.py`.
+  - `configs/g1_local_cnnprom_table2_ecoli_v1_final_release_v1.yaml` (`ffd6c41b…`):
+    10 final fits. Its inner folds completed in R-289.
+  - `configs/g1_local_cnnprom_table2_bacillus_v1_final_release_v1.yaml` (`f8e5d309…`):
+    10 final fits. Its inner folds completed in R-289.
+  - `configs/g1_local_cnnprom_usual_v1_final_release_v1.yaml` (`69d4ff33…`): 360 final
+    fits. It starts only after the inner folds of release 3 (R-291) have returned
+    complete.
+  - Together they hold the 380 final fits of the 2,280 that contract v2 plans.
+- **Procedure.**
+  - Strategy A is primary: each fit trains on all training rows for the selected epoch.
+  - `refresh-neural-canonical-readiness` sets the epoch per dataset and seed as the lower
+    median of its five fold best epochs. The runner refuses a fit that is not
+    `ready_for_final_fit`.
+  - Strategy C is a sensitivity (R-189). It trains nothing: it is computed at test
+    evaluation from the inner-fold checkpoints, so those stay on the host.
+  - Host: bioserver03, in the inner-fold run folder. The code is the LF archive of the
+    authorizing commit. The staged files are rechecked against the materialization
+    record before the start.
+  - Never at the same time as release 3, the local G3 search, or the E15 screening.
+  - Plan state and MLflow store come back hash-checked; models and checkpoints stay on
+    the host.
+- **Dry check.** On scratch copies of the two returned plan states (R-289),
+  `refresh_canonical_final_fit_readiness` marked all 10 fits of each dataset ready. The
+  selected epochs equal the readout of R-289:
+  - *E. coli*: 3, 14, 6, 22, 12, 10, 16, 11, 7, 7;
+  - *B. subtilis*: 8, 8, 8, 8, 6, 10, 7, 9, 7, 6.
+  The copies are not a run record.
+- **Tests.** `tests/test_g1_local_contracts.py` checks:
+  - the contract hash and the inner-fold release each release names;
+  - the dataset and seed scope and the bounded maximum;
+  - the 380 fits in total;
+  - the closed gates;
+  - that the check opens a listed fit only once the gate is true, and refuses an
+    unlisted seed or a release that also opens external test.
+- **Still pending.** Owner authorization of each release. Test evaluation stays closed
+  (`test_evaluation_enabled` false, R-293).
+
+## R-295 · 2026-11-24 · G1 final-fit releases 1 and 2 authorized
+
+- **Authorization (project owner, 2026-11-24, "Autorizar 1 e 2").** The owner authorized
+  the two Table 2 final-fit releases drafted in R-294. Each now has status `authorized`
+  and `final_fits_enabled` true; `external_test_enabled` and `embedding_jobs_enabled`
+  stay false, and no other field changed.
+  - `configs/g1_local_cnnprom_table2_ecoli_v1_final_release_v1.yaml` (`a426976e…`):
+    10 final fits on CNNProm *E. coli*.
+  - `configs/g1_local_cnnprom_table2_bacillus_v1_final_release_v1.yaml` (`cde082fd…`):
+    10 final fits on CNNProm *B. subtilis*.
+- **Not authorized.** Final release 3 (`cnnprom_usual`, 360 fits) stays a draft until the
+  inner folds of release 3 have returned complete.
+- **Start condition.** The GPU is held by inner-fold release 3 (R-291), and the releases
+  forbid sharing it, so these 20 fits start only after release 3 has ended. Before the
+  start: the authorizing commit, the LF code archive verified on the host, the recheck
+  of the staged files against the materialization record, readiness refreshed on the
+  host plans, and the registry entry.
+- **State.** Nothing was sent or started. No test evaluation.

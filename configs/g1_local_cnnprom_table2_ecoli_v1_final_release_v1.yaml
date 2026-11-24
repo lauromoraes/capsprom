@@ -1,0 +1,69 @@
+# Final-fit release 1 of 3 for the G1 local execution contracts (log R-294).
+# Once authorized it opens only the final fits of configs/g1_local_cnnprom_table2_ecoli_v1.yaml, through
+# scripts/run_bounded_final_fit_tranche.py; canonical_neural._check_final_fit_release
+# refuses every fit while the gate below is false, and any release that opens another
+# gate. No test file is read: test evaluation needs its own contract gate and release.
+release:
+  name: g1-local-cnnprom-table2-ecoli-v1-final-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-11-24'
+  authorization_source: explicit_owner_instruction_authorize_final_releases_1_and_2 (R-295)
+  drafted_on: '2026-11-24'
+  research_log: R-294, R-295
+  order: 1
+  start_condition_inner_folds: inner folds completed in R-289
+  transfer_limit: code, contracts, training rows and fold manifests only; no test file, records.csv, or acquired file (docs/regulondb_license_compliance.md, rule 3; R-152, R-172)
+
+scope:
+  execution_contract: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
+  execution_contract_sha256: 13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953
+  inner_fold_release: configs/g1_local_cnnprom_table2_ecoli_v1_inner_release_v1.yaml
+  configuration_label: cnnprom_table2
+  dataset_ids:
+    - cnnprom-ecoli-sigma70.orig-common-v1
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_new_final_fits: 10
+  final_fit_strategy: A (fixed selected epoch on all training rows), the primary of training contract v2
+  strategy_c: >-
+    Strategy C (mean positive score of the five inner-fold best checkpoints, a sensitivity
+    with no confirmatory p-value, R-189) trains nothing; it is computed at test evaluation
+    from the inner-fold checkpoints, which therefore stay on the host.
+  epoch_source: >-
+    refresh-neural-canonical-readiness sets selected_epoch per dataset and seed as
+    lower_median_fold_best_epoch of its five completed inner folds; a final fit refuses a
+    job that is not ready_for_final_fit.
+  output_dir: outputs/g1_local_v1/table2_ecoli
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/g1_local_v1 (the run folder of the inner folds, R-245)
+  start_condition: >-
+    no other job holds the RTX 3060; in particular neither G1 inner-fold release 3, the
+    local G3 search (R-283), nor the E15 screening (R-272) is running. The owner sets the order.
+
+scientific_boundaries:
+  training_data_only: true
+  test_content_read_for_any_decision: false
+  model_outcomes_may_not_expand_tranche: true
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+  data_check: the staged training files and fold manifests match the contract-v2 materialization record again before the start
+  readiness: python -m capsprom refresh-neural-canonical-readiness configs/g1_local_cnnprom_table2_ecoli_v1.yaml outputs/g1_local_v1/table2_ecoli
+  launcher: disconnect-safe, writing its exit code to logs/
+  command: scripts/run_bounded_final_fit_tranche.py --contract configs/g1_local_cnnprom_table2_ecoli_v1.yaml --release configs/g1_local_cnnprom_table2_ecoli_v1_final_release_v1.yaml --output-dir outputs/g1_local_v1/table2_ecoli --exit-code-path logs/exit_code_final_table2_ecoli --in-process
+  resume: a rerun of the same command skips completed final fits (plan_state.json, updated after each fit)
+  failure_rule: the runner stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (protocol v6 failure types, R-121)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero and all 10 final fits completed in plan_state.json
+
+retention:
+  host_outputs: final models, inner-fold checkpoints (for strategy C), plan state, and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json and the MLflow store, checksum-verified; models and checkpoints stay on the host
+
+execution_gates:
+  final_fits_enabled: true
+  external_test_enabled: false
+  embedding_jobs_enabled: false
