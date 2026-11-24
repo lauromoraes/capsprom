@@ -1,0 +1,77 @@
+# Frozen search space of the local G3 CapsProm study (E3), approved by the project owner
+# (log R-279). Rule A of M-17 on screenings v1 and v2 gives every axis but the primary
+# stride (R-274, F-219); the stride screening v3 gives the stride values (R-278, F-221).
+# A G3 study contract pins this file by hash and builds its space with
+# CapsPromSearchSpace(**frozen_space). Under specs/model_group_selection_protocol.md
+# (Screening, item 4) it does not change once a G3 study has a state file; a change is a
+# new version. It does not apply to E15, whose global space is screened on recon (M-18d).
+# tests/test_g3_frozen_space_v1.py checks it against the screenings and the pins.
+frozen_space_contract:
+  name: capsprom-g3-frozen-space-v1
+  version: 1.0.0
+  status: approved
+  approved_on: '2026-11-24'
+  approved_by: project_owner
+  approval_source: explicit_owner_instruction_approve_write_config (R-279)
+  research_log: R-274, R-278, R-279
+  findings: F-219, F-221
+  role: search_space_for_the_local_g3_study
+  test_partitions_read: false
+
+inherits:
+  screening_v1: configs/capsprom_g3_screening_v1.yaml
+  screening_v1_sha256: 84d9b6face169330e67ccaf465888bba1489b72d524217095f93ef25d52bf317
+  screening_v2: configs/capsprom_g3_screening_v2.yaml
+  screening_v2_sha256: 2f30c4cc9e0f97f3c89a2cb3f17d38aaf29f5b9e3e2f7dee71976438d3be6e44
+  screening_v3: configs/capsprom_g3_screening_v3.yaml
+  screening_v3_sha256: e8b4deb28e8ba6161003d0a264f5a9db8921864b706d7e46f843d69c797ce348
+  reference_configuration: configs/capsprom_basic_canonical_gpu_execution_v4.yaml
+  reference_configuration_sha256: e2c244d8b1d2559e11c35f4eb01778439fbdb54630af912f99c3ba4b87a8cdc2
+  rule: specs/modeling_methodology.md, Part 3, rule A of M-17 (delta 0.01)
+  analyses:
+    - scripts/analyze_g3_screening_rule_a.py (R-274)
+    - scripts/analyze_g3_screening_v3_stride.py (R-278)
+
+derivation:
+  rule_a: >-
+    Score = median over the 36 datasets of contract v2 of the fold-0 best inner MCC of
+    screenings v1 and v2 (64 configurations, none failed). Best s47 0.846; the equivalent
+    set within 0.01 is s20 (0.843), s35 (0.844), s47 (0.846), which is also the lean set.
+    Size axes take the range of the lean set, the other axes that of the equivalent set.
+  stride: >-
+    Rule A alone fixes the stride at 1. Screening v3 reran the three configurations at
+    stride 1, 2, 3; median paired difference against stride 1 over 108 pairs: -0.0064 for
+    stride 2 (joins), -0.0121 for stride 3 (does not join). Stride 2 is below stride 1 in
+    75 of 108 pairs; it is admitted because its median deficit is within delta.
+  reference_configuration: >-
+    Outside the space only through its learning rate (1e-4, below 5.345e-4); every other
+    axis, including stride 2, lies inside. By M-17 it is therefore not enqueued as trial 0
+    and stays the descriptive reference arm (E5, M-12).
+
+# Field names and value forms of capsprom.search_spaces.CapsPromSearchSpace. Two-element
+# lists of the continuous axes are [low, high] with the screening mappings (filters
+# log-uniform in multiples of 32, channels log-uniform integers, learning rate
+# log-uniform); the other lists are the allowed values.
+frozen_space:
+  convolution_filters: [224, 480]
+  convolution_kernels: [9, 11, 13]
+  primary_channels: [12, 43]
+  primary_dims: [8, 9, 10, 11]
+  primary_kernels: [7, 9, 11, 13, 15]
+  primary_strides: [1, 2]
+  routing_iterations: [2, 3, 4]
+  routing_gradient_modes: [final_iteration, full]
+  learning_rate: [0.0005345, 0.0007654]
+  batch_sizes: [32, 64]
+
+fixed_axes:
+  output_capsules: 2
+  output_dim: 16
+  routing_mode: dynamic
+  decoder_mode: disabled
+  reconstruction_weight: 0.0
+
+parameter_range_of_the_screened_members:
+  note: trainable parameters of the screened configurations inside this space, for reference only
+  minimum: 624576 (s20-stride2)
+  maximum: 2312856 (s35)

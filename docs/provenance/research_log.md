@@ -7051,3 +7051,37 @@ positives come from the reference, negatives from 1990s GenBank clones.
   size 32 or 64. No config is written until the owner approves.
 - **Registry.** `capsprom-g3-screening-v3` is marked `completed`. The GPU is free for the
   E15 screening of R-272.
+
+## R-279 · 2026-11-24 · Frozen G3 space approved and written
+
+- **Approval (project owner, 2026-11-24, "Approve, write config").** The owner approved the
+  frozen G3 space proposed in R-278: the rule A ranges of R-274 with primary stride 1 or 2.
+- **Config.** `configs/capsprom_g3_frozen_space_v1.yaml`, status `approved`. It pins
+  screenings v1, v2, and v3 and the reference configuration by hash. `frozen_space` uses the
+  field names of `CapsPromSearchSpace`, so a G3 study contract can pin the file and build
+  its space directly:
+  - convolution filters 224 to 480;
+  - convolution kernel 9, 11, 13;
+  - primary channels 12 to 43;
+  - primary dimension 8 to 11;
+  - primary kernel 7 to 15 (odd);
+  - primary stride 1 or 2;
+  - routing iterations 2 to 4;
+  - both routing gradient modes;
+  - learning rate 5.345e-4 to 7.654e-4;
+  - batch size 32 or 64.
+- **Fixed axes.** These are unchanged from the screenings.
+- **Reference configuration.** It lies outside the space only through its learning rate
+  (1e-4). Under M-17 it is not enqueued as trial 0 and stays the descriptive reference arm.
+- **Scope.** The space is for the local G3 study (E3). E15 screens its own global space on
+  `recon` (M-18d), so this file does not apply to it.
+- **Tests.** `tests/test_g3_frozen_space_v1.py` checks the following:
+  - the pins;
+  - that the space builds and decodes inside itself;
+  - that each axis equals the span of s20, s35, and s47, with stride {1, 2};
+  - that the six stride-1 and stride-2 screened points are inside and the three stride-3
+    points are outside;
+  - that the fixed axes match the screening;
+  - that the reference is outside only by learning rate.
+- **Still open.** No G3 study contract exists yet. It needs the search runner and the
+  remaining E3 dependencies (DEP-1 is met; G1 execution contracts and DEP-6 are not).
