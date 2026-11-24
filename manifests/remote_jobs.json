@@ -840,9 +840,33 @@
       "started_at_utc": "2026-11-24T13:20:13Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_screening_v3"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/g1_local_v1/table2_ecoli/jobs",
+        "outputs/g1_local_v1/table2_bacillus/jobs"
+      ],
+      "command": "./run_g1.sh (for table2_ecoli then table2_bacillus: PYTHONPATH=src python -m capsprom prepare-neural-canonical <contract> outputs/g1_local_v1/<slug>; /usr/bin/time -v python scripts/run_bounded_canonical_tranche.py --contract <contract> --release <release> --output-dir outputs/g1_local_v1/<slug> --exit-code-path logs/exit_code_<slug> --in-process)",
+      "configuration": "configs/g1_local_cnnprom_table2_ecoli_v1_inner_release_v1.yaml; configs/g1_local_cnnprom_table2_bacillus_v1_inner_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "g1-local-table2-inner-v1",
+      "last_checked_at_utc": "2026-11-24T19:05:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "R-286, R-287, R-288. Persistent run folder on the data partition (R-245). Code commit a9f3c475 (925 files verified by SHA-256, no CR in configs, src, scripts). The 2 training files and 2 fold manifests of the CNNProm E. coli and B. subtilis datasets copied on the host from the screening-v3 run folder and matched to the contract-v2 materialization record (DATA_SHA256SUMS); no data sent from the workstation, no test file in the run folder. 100 inner fits (50 per release). Must not share the GPU with the local G3 search (R-283) or the E15 screening (R-272). Ended 2026-11-24T18:56:48Z with exit 0 (16 min 21 s for release 1, 10 min 52 s for release 2); 100 of 100 inner fits completed, none retried. plan_state.json (c72e1127... E. coli, 7ebab28c... B. subtilis) and mlflow.db (0f78309d...) copied to outputs/remote_snapshots/g1_local_v1/ and hash-matched (R-289).",
+      "remote_process_id": 9089,
+      "result_paths": [
+        "outputs/g1_local_v1/table2_ecoli/plan_state.json",
+        "outputs/g1_local_v1/table2_bacillus/plan_state.json",
+        "outputs/prokaryotic_orig_common_v2/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-24T18:29:31Z",
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-24T16:18:44Z"
+  "updated_at_utc": "2026-11-24T19:05:00Z"
 }

@@ -131,13 +131,10 @@ def test_inner_fold_release_targets_its_contract_and_opens_at_most_its_inner_fol
     release = _load(RELEASES[name])
     scope = release["scope"]
     gates = release["execution_gates"]
-    if name == "usual":
-        assert release["release"]["status"] == "draft_pending_owner_authorization"
-        assert not any(gates.values())
-    else:  # releases 1 and 2, authorized in R-287
-        assert release["release"]["status"] == "authorized"
-        assert "R-287" in release["release"]["authorization_source"]
-        assert [gate for gate, open_ in gates.items() if open_] == ["authorized_inner_folds_enabled"]
+    # releases 1 and 2 authorized in R-287, release 3 in R-290
+    assert release["release"]["status"] == "authorized"
+    assert ("R-290" if name == "usual" else "R-287") in release["release"]["authorization_source"]
+    assert [gate for gate, open_ in gates.items() if open_] == ["authorized_inner_folds_enabled"]
     assert scope["execution_contract"] == CONTRACTS[name].as_posix()
     assert scope["execution_contract_sha256"] == sha256_file(CONTRACTS[name])
     for key in ("training_contract", "materialization_record"):
@@ -159,6 +156,7 @@ def test_release_check_accepts_a_dataset_list_and_refuses_outside_it(tmp_path: P
 
     release = _load(RELEASES["usual"])
     contract_sha256 = release["scope"]["execution_contract_sha256"]
+    release["execution_gates"]["authorized_inner_folds_enabled"] = False
     draft = tmp_path / "draft.yaml"
     draft.write_text(yaml.safe_dump(release), encoding="utf-8")
     first = release["scope"]["dataset_ids"][0]

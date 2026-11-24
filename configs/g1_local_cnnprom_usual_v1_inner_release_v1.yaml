@@ -6,11 +6,11 @@
 release:
   name: g1-local-cnnprom-usual-v1-inner-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
-  authorized_on: null
-  authorization_source: null
+  status: authorized
+  authorized_on: '2026-11-24'
+  authorization_source: explicit_owner_instruction_authorize_release_3 (R-290)
   drafted_on: '2026-11-24'
-  research_log: R-286
+  research_log: R-286, R-290
   order: 3 (third, after the two Table 2 releases have returned)
   transfer_limit: code, contracts, training rows and fold manifests only; no test file, records.csv, or acquired file (docs/regulondb_license_compliance.md, rule 3; R-152, R-172)
 
@@ -71,7 +71,7 @@ scope:
     no other job holds the RTX 3060; in particular neither the local G3 search (R-283) nor
     the E15 screening (R-272) is running, and none starts while this release runs. The
     owner sets the order.
-  estimated_gpu_hours: not estimated; releases 1 and 2 time G1 before release 3 is authorized
+  estimated_gpu_hours: about 25, rough range 15 to 35, scaled from releases 1 and 2 (R-289)
 
 scientific_boundaries:
   training_data_only: true
@@ -103,7 +103,7 @@ retention:
   returned_to_workstation: plan_state.json, per-job results, and the MLflow store, checksum-verified; checkpoints stay on the host
 
 execution_gates:
-  authorized_inner_folds_enabled: false
+  authorized_inner_folds_enabled: true
   additional_inner_folds_enabled: false
   final_fits_enabled: false
   external_test_enabled: false

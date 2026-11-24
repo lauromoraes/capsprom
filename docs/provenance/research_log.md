@@ -7355,3 +7355,78 @@ positives come from the reference, negatives from 1990s GenBank clones.
   materialization record, a free GPU (no local G3 search or E15 screening running), and
   the `manifests/remote_jobs.json` entry, as the releases state.
 - **State.** Nothing was sent or started.
+
+## R-288 · 2026-11-24 · G1 inner-fold releases 1 and 2 staged and started
+
+- **Instruction (project owner, 2026-11-24, "Sim, preparar e iniciar").** The authorizing
+  commit is `a9f3c47` (R-284 to R-287).
+- **Pre-checks.** At 18:28 UTC the RTX 3060 was idle (0%, 1 MiB, no compute process). No
+  screening, recon, or G3 search process was running.
+- **Staging in `/mnt/nupeb/dprom/g1_local_v1`.**
+  - **Code.** The LF git archive of `a9f3c47` was sent and kept in `logs/`; 925 files
+    were verified by SHA-256 (`SHA256SUMS`), and no CR was found in `configs/`, `src/`,
+    or `scripts/`. `CODE_COMMIT` holds the full hash.
+  - **Data.** No data file was sent from the workstation. On the host, the training files
+    and fold manifests of `cnnprom-ecoli-sigma70.orig-common-v1` and
+    `cnnprom-bacillus-subtilis.orig-common-v1` were copied from the screening-v3 run folder
+    to their contract-v2 paths. All four match the contract-v2 materialization record
+    (`DATA_SHA256SUMS`). The run folder holds no test file.
+- **Start.**
+  - The environment reported torch 2.11.0+cu128, mlflow 3.17.1, and CUDA available.
+  - `run_g1.sh` started at 18:29:31 UTC (pid 9089), disconnect-safe through `setsid
+    nohup`. For release 1 and then release 2, it prepares the plan with
+    `prepare-neural-canonical` and runs `run_bounded_canonical_tranche.py --in-process`.
+    It stops at the first failure and writes its exit code to `logs/exit_code`.
+  - The release-1 plan has 60 jobs (50 inner folds and 10 final fits blocked), with
+    `external_test_accessed` false.
+  - At 18:31:41 UTC, 4 inner fits had completed and the GPU was at 55%, about 30 s per fit.
+- **Registry.** `g1-local-table2-inner-v1` was added to `manifests/remote_jobs.json` as
+  `running`.
+- **After return.** The plan states and the MLflow store are copied back hash-checked.
+  The fit times decide the authorization of release 3 (`cnnprom_usual`, 1,800 fits).
+  The selected epochs per seed feed the G1 final-fit releases.
+
+## R-289 · 2026-11-24 · G1 inner-fold releases 1 and 2: outcome and timing
+
+- **Run.** `run_g1.sh` ended at 18:56:48 UTC with exit 0. Release 1 (*E. coli*) took
+  16 min 21 s of wall clock and release 2 (*B. subtilis*) 10 min 52 s. All 100 inner fits
+  completed, none was retried, and `external_test_accessed` stayed false in both plans.
+  The GPU was idle afterwards.
+- **Return (owner instruction "Sim, buscar ao terminar").** Copied to
+  `outputs/remote_snapshots/g1_local_v1/` and hash-matched with the host:
+  `table2_ecoli/plan_state.json` (`c72e1127…`), `table2_bacillus/plan_state.json`
+  (`7ebab28c…`), and `mlflow.db` (`0f78309d…`), with `run.log`. The registry entry is
+  `completed`.
+- **Readout (inner validation only; nothing here is a test result or a performance
+  claim).**
+
+  | Dataset | Training rows | Fit time, mean (median; range) | Epochs run, median (max) | Best epoch, median (range) | Selected epoch per seed (13, 29, 42, 71, 101, 137, 173, 211, 251, 293) | Inner MCC per seed, median (range) |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | CNNProm *E. coli*, `cnnprom_table2` | 3,071 | 18.7 s (15.8; 9.3 to 43.8) | 24 (50; one fit reached the ceiling) | 9 (2 to 42) | 3, 14, 6, 22, 12, 10, 16, 11, 7, 7 | 0.791 (0.767 to 0.805) |
+  | CNNProm *B. subtilis*, `cnnprom_table2` | 1,098 | 12.7 s (12.5; 9.2 to 21.7) | 23 (39) | 8 (2 to 24) | 8, 8, 8, 8, 6, 10, 7, 9, 7, 6 | 0.820 (0.810 to 0.838) |
+
+  The selected epoch is the lower median of the five fold best epochs per seed
+  (`lower_median_fold_best_epoch`), read from the plan states; the runner fixes it when
+  final-fit readiness is refreshed under a final-fit release.
+- **Cost of release 3, rough.** Release 1 ran about 6.4 ms of wall clock per training row
+  and inner fit, overhead included. Release 3 has 285,540 training rows × 50 inner fits,
+  so about 25 h at that rate. The `cnnprom_usual` model is larger (785,386 parameters
+  against 395,236), and the fixed overhead weighs less on large datasets, so the range is
+  about 15 to 35 h. This is below the local G3 search (about 80 h, R-283), and the two
+  never share the GPU.
+- **State.** Release 3 stays a draft. No final fit and no test evaluation.
+
+## R-290 · 2026-11-24 · G1 inner-fold release 3 authorized
+
+- **Authorization (project owner, 2026-11-24, "Autorizar release 3").** After the timing
+  of R-289, the owner authorized `configs/g1_local_cnnprom_usual_v1_inner_release_v1.yaml`
+  (now `3cd368ea…`): status `authorized` and `authorized_inner_folds_enabled` true. No
+  other gate opened. `estimated_gpu_hours` now holds the R-289 estimate (about 25 h,
+  rough range 15 to 35 h) instead of "not estimated"; no scope field changed.
+- **Scope.** 1,800 inner fits of `cnnprom_usual` on the 36 datasets (C1 on 34, S1 on the
+  two CNNProm datasets), bioserver03, run folder `/mnt/nupeb/dprom/g1_local_v1`.
+- **Before the start.** The authorizing commit, the LF code archive verified on the host,
+  the staging of the remaining 34 training files and fold manifests checked against the
+  materialization record, a free GPU (no local G3 search or E15 screening), and the
+  registry entry.
+- **State.** Nothing was sent or started. No final fit and no test evaluation.
