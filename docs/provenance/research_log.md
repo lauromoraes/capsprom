@@ -7138,3 +7138,20 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - the G1 local execution contracts;
   - DEP-6 before any test evaluation;
   - a bounded release for each gate.
+
+## R-281 · 2026-11-24 · Local G3 study contract approved in design
+
+- **Approval (project owner, 2026-11-24, "Approve contract").** The owner approved
+  `configs/capsprom_g3_local_study_v1.yaml`, drafted in R-280. Its status is now
+  `design_approved_execution_blocked` and `owner_study_approval` is true. The approval
+  entry was removed from `pending`. No other field changed.
+- **Gates.** `search_enabled`, `final_fits_enabled`, and `test_evaluation_enabled` stay
+  false. Each needs its own bounded release.
+- **Spec.** In `specs/modeling_methodology.md`, the locked-G3 row and the order of
+  execution now say "approved in design".
+- **Still pending before any search.** The pending list of R-280, without the approval:
+  - the local G3 driver;
+  - Optuna as a declared dependency;
+  - the G1 local execution contracts;
+  - DEP-6;
+  - the releases.

@@ -51,7 +51,9 @@ def test_space_builds_and_reference_is_outside():
 
 def test_every_gate_is_closed_and_test_is_not_read():
     config = _load(CONFIG)
-    assert config["study"]["status"] == "draft_pending_owner_approval"
-    assert not any(config["execution_gates"].values())
+    assert config["study"]["status"] == "design_approved_execution_blocked"
+    gates = dict(config["execution_gates"])
+    assert gates.pop("owner_study_approval") is True
+    assert gates and not any(gates.values())
     assert config["data"]["test_partitions_read_by_the_search"] is False
     assert config["lock"]["test_used_for_selection"] is False

@@ -66,7 +66,7 @@ criterion do not (`specs/cnnprom_published_architecture_baseline.md`, caveats 1 
 | Model | Role | Kind | Decided | Implemented | Executed |
 | --- | --- | --- | --- | --- | --- |
 | **CapsProm, reference configuration** (below) | The fixed CapsProm of the pilots and the descriptive reference arm; not a starting trial of the local G3 studies, which start with none (R-280) | Common protocol | R-151 (enqueued as trial 0, withdrawn for local G3 by R-280), R-176 | `models/capsprom.py`, runner contract 7 | 900 inner folds and 180 final fits on the earlier 18-dataset v4 campaign; E. coli pilot; final-fit pilot. All exploratory |
-| **CapsProm, locked G3** | "Best CapsProm" per dataset; the proposed model of the primary contrasts | Common protocol | R-149 to R-151; frozen space R-279; no starting trial R-280 | Screenings (`g3_screening.py`); search core `search.py` (R-261 to R-266); no local G3 driver yet; contract drafted (`configs/capsprom_g3_local_study_v1.yaml`, R-280) | Screenings v1 to v3 (exploratory); no search |
+| **CapsProm, locked G3** | "Best CapsProm" per dataset; the proposed model of the primary contrasts | Common protocol | R-149 to R-151; frozen space R-279; no starting trial R-280 | Screenings (`g3_screening.py`); search core `search.py` (R-261 to R-266); no local G3 driver yet; contract approved in design (`configs/capsprom_g3_local_study_v1.yaml`, R-280, R-281) | Screenings v1 to v3 (exploratory); no search |
 | CNNProm `cnnprom_table2`, `cnnprom_usual` (**G1**) | Literature baseline; comparator of both primary contrasts | Common protocol | R-122, R-123, R-149, R-173 | `CnnProm`, `CnnPromLayered` | E. coli pilot folds and final fits; final-fit pilot |
 | Logistic regression and XGBoost on k-mer features (**G0**) | Cheap floor, with cost | Common protocol | R-147 (per-dataset grids) | Classical runners | Fixed-hyperparameter runs only; no grid contract |
 | GC-only reference | Composition floor for each panel | Diagnostic | R-052, pilot contract | `pilot_classical.py` | E. coli pilot folds |
@@ -655,7 +655,7 @@ the reference configuration and training rows, so it depends on none of E0 to E2
    pins training contract v2 (DEP-1); both approved in design (R-235).
 3. Done for pilot P: variant code with shape, gradient, and resume tests (R-227). Next:
    the pilot outcome under its promotion rule.
-4. The G3 contract (drafted, R-280) and the local search driver, then E3 searches, locks,
+4. The G3 contract (approved in design, R-281) and the local search driver, then E3 searches, locks,
    and final fits.
 5. E4, E5, E8, and the promoted arms of E9 and E10, all after the locks and before any
    test gate opens for them.

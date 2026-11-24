@@ -2,13 +2,17 @@
 # "Search" and "Repository mapping"; specs/modeling_methodology.md, M-17). One TPE study per
 # dataset over the frozen G3 space, then the lock by rule B and the final fits with the ten
 # run seeds. Data, folds, seeds, epoch rule, and final-fit rule come from training contract
-# v2 (DEP-1). Draft for owner approval; every gate is closed. Log R-280.
+# v2 (DEP-1). Drafted in R-280, approved in design by the owner in R-281; every execution
+# gate is closed.
 # tests/test_g3_local_study_v1.py checks the pins and the settings.
 study:
   name: capsprom-g3-local-study-v1
   version: 1.0.0
-  status: draft_pending_owner_approval
+  status: design_approved_execution_blocked
   drafted_on: '2026-11-24'
+  approved_on: '2026-11-24'
+  approved_by: project_owner
+  approval_log: R-281
   research_log: R-280
   experiment: E3
   setting: local
@@ -106,7 +110,6 @@ execution:
   gpu_sharing: never with another run
 
 pending:
-  - owner approval of this contract
   - a local G3 driver that wires search.py to canonical per-fold training under training contract v2
   - Optuna as a declared project dependency
   - G1 local execution contracts, for the E3 contrast
@@ -114,7 +117,7 @@ pending:
   - an authorized bounded release for each execution gate
 
 execution_gates:
-  owner_study_approval: false
+  owner_study_approval: true
   search_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false
