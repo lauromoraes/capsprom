@@ -35,7 +35,16 @@ def main() -> int:
     seeds = [int(seed) for seed in scope.get("seeds", [scope.get("seed")])]
     if len(set(seeds)) != len(seeds):
         raise ValueError("release repeats a seed")
-    if scope["maximum_new_inner_fits"] != len(folds) * len(seeds):
+    # One dataset_id, or a dataset_ids list run in its order (both only when they agree);
+    # each job rechecks the release through canonical_neural.released_inner_fold_datasets.
+    if "dataset_ids" not in scope and "dataset_id" not in scope:
+        raise ValueError("release must name dataset_id or dataset_ids")
+    dataset_ids = [str(item) for item in scope.get("dataset_ids", [scope.get("dataset_id")])]
+    if not dataset_ids or len(set(dataset_ids)) != len(dataset_ids):
+        raise ValueError("release repeats a dataset")
+    if "dataset_id" in scope and [str(scope["dataset_id"])] != dataset_ids:
+        raise ValueError("release names dataset_id and dataset_ids inconsistently")
+    if scope["maximum_new_inner_fits"] != len(dataset_ids) * len(folds) * len(seeds):
         raise ValueError("released fold count differs from the bounded maximum")
     if not gates["authorized_inner_folds_enabled"]:
         raise ValueError("bounded inner-fold execution is disabled")
@@ -59,26 +68,28 @@ def main() -> int:
         str(args.release),
         str(args.contract),
         str(args.output_dir),
-        str(scope["dataset_id"]),
     ]
     exit_code = 0
     try:
-        for seed in seeds:
-            for fold in folds:
-                if args.in_process:
-                    from capsprom.canonical_neural import run_canonical_inner_fold_job
+        for dataset_id in dataset_ids:
+            for seed in seeds:
+                for fold in folds:
+                    if args.in_process:
+                        from capsprom.canonical_neural import run_canonical_inner_fold_job
 
-                    report = run_canonical_inner_fold_job(
-                        args.contract,
-                        args.output_dir,
-                        str(scope["dataset_id"]),
-                        seed,
-                        fold,
-                        release_path=args.release,
-                    )
-                    print(json.dumps(report, indent=2), flush=True)
-                else:
-                    subprocess.run([*command_prefix, str(seed), str(fold)], check=True)
+                        report = run_canonical_inner_fold_job(
+                            args.contract,
+                            args.output_dir,
+                            dataset_id,
+                            seed,
+                            fold,
+                            release_path=args.release,
+                        )
+                        print(json.dumps(report, indent=2), flush=True)
+                    else:
+                        subprocess.run(
+                            [*command_prefix, dataset_id, str(seed), str(fold)], check=True
+                        )
     except subprocess.CalledProcessError as exc:
         exit_code = int(exc.returncode)
     except Exception as exc:  # in-process job failure: same exit codes as the CLI

@@ -1,0 +1,85 @@
+# G1 local execution contract 2 of 3, for the published CNNProm in the local
+# setting of E3. Content follows models.g1_cnnprom and training.g1_cnnprom of
+# configs/prokaryotic_orig_common_training_v2.yaml; its training.proposed.g1_execution_contracts
+# asks for three contracts because the runner takes one architecture per contract and job
+# keys name no model. Rationale: specs/cnnprom_published_architecture_baseline.md.
+# Drafted in R-284, approved in design in R-285. Execution needs a bounded release per gate.
+protocol:
+  name: g1-local-cnnprom-table2-bacillus-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-11-24'
+  approved_by: project_owner
+  approval_log: R-285
+  research_log: R-284
+  specification: specs/cnnprom_published_architecture_baseline.md
+  configuration_label: cnnprom_table2
+  configuration_role: table2_row_on_its_own_collection
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  evaluation_protocol_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  eligibility_manifest: configs/dataset_eligibility_manifest_v5.yaml
+  eligibility_manifest_sha256: 47dc35ffa6a4f5e3b64d4a029b6b5a845ff013fc5aa1c7967f18d1aa52244073
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  condition: orig
+  dataset_layout: folder_per_dataset
+  dataset_root: data/interim/prokaryotic_orig_common_training_v2
+  fold_manifest_root: data/interim/prokaryotic_orig_common_training_v2
+  dataset_ids:
+    - cnnprom-bacillus-subtilis.orig-common-v1
+  planned_fits: 60 (1 dataset x 10 seeds x (5 folds + 1 final))
+  parameters: 687736
+  mlflow_parent_tags:
+    contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+    training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+    eligibility_manifest_sha256: 47dc35ffa6a4f5e3b64d4a029b6b5a845ff013fc5aa1c7967f18d1aa52244073
+    condition: orig
+    configuration_label: cnnprom_table2
+selection:
+  method: five_fold_then_full_refit
+  folds: 5
+  fold_seed: 42
+  epoch_rule: lower_median_fold_best_epoch
+  epoch_rule_scope: dataset_model_configuration_seed
+  final_fit: fixed_selected_epoch_on_all_training_rows
+  final_fit_strategy: A primary; C as a predeclared sensitivity with no confirmatory p-value (R-189)
+replication:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+model:
+  name: cnnprom_layered
+  input: {encoding: one_hot, k: 1, sequence_length: 81, channels: 4}
+  architecture:
+    layers: [[100, 15, 2], [250, 17, 2]]
+    dense_units: 128
+training:
+  runner_contract_version: 7
+  device: cuda
+  batch_size: 16
+  optimizer: adam
+  learning_rate: 0.001
+  learning_rate_schedule: fixed
+  maximum_epochs: 50
+  patience: 15
+  reconstruction_weight: 0.0
+prediction:
+  raw_scores: [non_promoter_output, promoter_output]
+  positive_score: promoter_sigmoid_over_sigmoid_sum
+  decision: raw_score_argmax
+  exact_tie_class: 0
+tracking:
+  backend: mlflow
+  tracking_uri: sqlite:///outputs/prokaryotic_orig_common_v2/mlflow.db
+  # Job keys name no model, so each configuration label has its own experiment.
+  experiment_name: capsprom-prokaryotic-orig-common-v2-cnnprom_table2
+  parent_child_runs: true
+execution_gates:
+  owner_contract_approval: true
+  external_test_enabled: false
+  require_dataset_hashes: true
+  require_fold_manifest_hashes: true
+  require_fixture_validation: true
+  canonical_jobs_enabled: false
+  final_fits_enabled: false
+  embedding_jobs_enabled: false

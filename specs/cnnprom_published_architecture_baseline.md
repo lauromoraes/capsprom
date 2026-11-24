@@ -2,9 +2,11 @@
 
 ## Status and scope
 
-Design approved; model implemented, no contract (logs R-122, R-123, R-129). The project owner accepted the
-framing and approved coverage rule C1 on 2026-11-09. No contract, release, or code
-exists for any dataset other than CNNProm *E. coli*, and no gate is open.
+Design approved; model implemented (logs R-122, R-123, R-129). The project owner accepted the
+framing and approved coverage rule C1 on 2026-11-09. The 36 prokaryotic datasets are
+covered by training contract v2 (R-234, R-235) and by three G1 local execution
+contracts, `configs/g1_local_cnnprom_{table2_ecoli,table2_bacillus,usual}_v1.yaml`
+(R-284; approved in design, R-285). No release exists and no gate is open.
 
 This spec extends `specs/cnnprom_baseline_pilot.md` from the *E. coli* pilot to the other
 collections. Everything that spec fixes (sources, D2 to D10, deviations, and what the

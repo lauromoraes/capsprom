@@ -1,0 +1,110 @@
+# Inner-fold release 3 of 3 for the G1 local execution contracts (log R-286).
+# Once authorized it opens only the inner folds of configs/g1_local_cnnprom_usual_v1.yaml, through
+# scripts/run_bounded_canonical_tranche.py; canonical_neural._check_inner_fold_release
+# refuses every job while the gate below is false, and any release that opens another gate.
+# Final fits need their own release after the epoch rule has its folds.
+release:
+  name: g1-local-cnnprom-usual-v1-inner-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  authorized_on: null
+  authorization_source: null
+  drafted_on: '2026-11-24'
+  research_log: R-286
+  order: 3 (third, after the two Table 2 releases have returned)
+  transfer_limit: code, contracts, training rows and fold manifests only; no test file, records.csv, or acquired file (docs/regulondb_license_compliance.md, rule 3; R-152, R-172)
+
+scope:
+  execution_contract: configs/g1_local_cnnprom_usual_v1.yaml
+  execution_contract_sha256: c78f03dc30f4348486ef806eacfcc2e816fa58ca93dc206e67c77b80fb320891
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  configuration_label: cnnprom_usual
+  dataset_ids:
+    - cdbprom-anabaena-sp.orig-common-v1
+    - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cdbprom-corynebacterium-glutamicum.orig-common-v1
+    - cdbprom-helicobacter-pylori.orig-common-v1
+    - cdbprom-klebisiella-pneumoniae.orig-common-v1
+    - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+    - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+    - cdbprom-salmonella-typhimurium.orig-common-v1
+    - cdbprom-streptomyces-coelicolor.orig-common-v1
+    - cdbprom-synechocistis.orig-common-v1
+    - cnnprom-bacillus-subtilis.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+    - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+    - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+    - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+    - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+    - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+    - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+    - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+    - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+    - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+    - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+    - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+    - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+    - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+    - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+    - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+    - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+    - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+    - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+    - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+    - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+    - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  folds: [0, 1, 2, 3, 4]
+  maximum_new_inner_fits: 1800
+  output_dir: outputs/g1_local_v1/usual
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/g1_local_v1 (durable storage, R-245)
+  start_condition: >-
+    no other job holds the RTX 3060; in particular neither the local G3 search (R-283) nor
+    the E15 screening (R-272) is running, and none starts while this release runs. The
+    owner sets the order.
+  estimated_gpu_hours: not estimated; releases 1 and 2 time G1 before release 3 is authorized
+
+scientific_boundaries:
+  training_data_only: true
+  test_content_read_for_any_decision: false
+  model_outcomes_may_not_expand_tranche: true
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. The contract-v2 training files and fold
+    manifests already on the host in /mnt/nupeb/dprom/capsprom_g3_screening_v3 (verified in
+    R-277) are copied into the run folder at data/interim/prokaryotic_orig_common_training_v2/<dataset_id>/,
+    and each copy must match the materialization record before the plan is prepared.
+    prepare-neural-canonical reads training files only and records their hashes; every
+    job checks them again.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  prepare: python -m capsprom prepare-neural-canonical configs/g1_local_cnnprom_usual_v1.yaml outputs/g1_local_v1/usual
+  launcher: disconnect-safe, writing its exit code to logs/exit_code
+  command: scripts/run_bounded_canonical_tranche.py --contract configs/g1_local_cnnprom_usual_v1.yaml --release configs/g1_local_cnnprom_usual_v1_inner_release_v1.yaml --output-dir outputs/g1_local_v1/usual --exit-code-path logs/exit_code --in-process
+  resume: a rerun of the same command skips completed jobs (plan_state.json, updated after each job)
+  failure_rule: the runner stops at the first failed job; an infrastructure failure may rerun the same job with the reason logged (protocol v6 failure types, R-121)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero and all 1800 inner-fold jobs completed in plan_state.json
+
+retention:
+  host_outputs: plan state, fold manifests, per-job checkpoints and results, and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json, per-job results, and the MLflow store, checksum-verified; checkpoints stay on the host
+
+execution_gates:
+  authorized_inner_folds_enabled: false
+  additional_inner_folds_enabled: false
+  final_fits_enabled: false
+  external_test_enabled: false
+  embedding_jobs_enabled: false

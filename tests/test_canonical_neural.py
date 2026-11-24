@@ -111,6 +111,39 @@ def test_prepare_plan_uses_training_only_and_is_resumable(tmp_path: Path) -> Non
     assert all(job["stage"] != "external_test" for job in state["jobs"])
 
 
+def test_prepare_plan_reads_one_folder_per_dataset_with_inherited_folds(tmp_path: Path) -> None:
+    project = tmp_path / "project"
+    config = project / "configs" / "canonical.yaml"
+    data = project / "data"
+    config.parent.mkdir(parents=True)
+    folder = data / "fixture-source-organism"
+    _write_training_file(folder / "fixture-source-organism-p-5-n-5-train.csv")
+    with (folder / "fixture-source-organism.folds.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["row_id", "label", "fold"])
+        for index in range(10):
+            writer.writerow([f"row-{index + 1:09d}", index % 2, index // 2])
+    _write_protocol(config, data)
+    relative = data.relative_to(project).as_posix()
+    text = config.read_text(encoding="utf-8").replace(
+        f"  dataset_root: {relative}\n",
+        f"  dataset_root: {relative}\n  dataset_layout: folder_per_dataset\n  fold_manifest_root: {relative}\n",
+    )
+    config.write_text(text, encoding="utf-8")
+
+    state = prepare_canonical_neural_plan(config, project / "outputs" / "canonical")
+
+    assert state["datasets"][0]["train_path"] == (
+        "data/fixture-source-organism/fixture-source-organism-p-5-n-5-train.csv"
+    )
+    copied = project / "outputs" / "canonical" / state["datasets"][0]["fold_manifest"]
+    assert copied.read_bytes() == (folder / "fixture-source-organism.folds.csv").read_bytes()
+
+    config.write_text(text.replace("folder_per_dataset", "nested"), encoding="utf-8")
+    with pytest.raises(ValueError, match="dataset_layout"):
+        prepare_canonical_neural_plan(config, project / "outputs" / "other")
+
+
 def test_prepare_plan_rejects_protocol_change_after_state(tmp_path: Path) -> None:
     project = tmp_path / "project"
     config = project / "configs" / "canonical.yaml"

@@ -75,6 +75,11 @@ def prepare_canonical_neural_plan(config_path: Path, output_dir: Path) -> dict[s
 
     root = config_path.parent.parent
     dataset_root = root / str(protocol.get("dataset_root"))
+    # "folder_per_dataset" reads <root>/<dataset_id>/, the layout of the common-training
+    # materialization (pilot_panels.write_condition per dataset); "flat" is the pilot layout.
+    layout = protocol.get("dataset_layout", "flat")
+    if layout not in ("flat", "folder_per_dataset"):
+        raise ValueError("protocol.dataset_layout must be flat or folder_per_dataset")
     output_dir = output_dir.resolve()
     state_path = output_dir / "plan_state.json"
     protocol_sha256 = sha256_file(config_path)
@@ -89,7 +94,8 @@ def prepare_canonical_neural_plan(config_path: Path, output_dir: Path) -> dict[s
     for dataset_id in dataset_ids:
         if not isinstance(dataset_id, str) or not dataset_id:
             raise ValueError("every canonical dataset id must be a non-empty string")
-        matches = sorted(dataset_root.glob(f"{dataset_id}-p-*-n-*-train.csv"))
+        subfolder = dataset_id if layout == "folder_per_dataset" else ""
+        matches = sorted((dataset_root / subfolder).glob(f"{dataset_id}-p-*-n-*-train.csv"))
         if len(matches) != 1:
             raise ValueError(f"{dataset_id} must resolve to exactly one training file")
         train_path = matches[0]
@@ -101,7 +107,7 @@ def prepare_canonical_neural_plan(config_path: Path, output_dir: Path) -> dict[s
         if inherited_root is None:
             write_fold_manifest(manifest_path, split.row_ids, split.labels, folds=folds, seed=fold_seed)
         else:
-            inherited = root / str(inherited_root) / f"{dataset_id}.folds.csv"
+            inherited = root / str(inherited_root) / subfolder / f"{dataset_id}.folds.csv"
             _check_inherited_folds(inherited, split.row_ids, split.labels, folds)
             shutil.copyfile(inherited, manifest_path)
         datasets.append(
@@ -1222,11 +1228,28 @@ def _check_inner_fold_release(
         raise ValueError("inner-fold release opens a gate outside its inner folds")
     seeds = [int(item) for item in scope.get("seeds", [])]
     folds = [int(item) for item in scope.get("folds", [])]
-    if scope.get("maximum_new_inner_fits") != len(seeds) * len(folds):
+    dataset_ids = released_inner_fold_datasets(scope)
+    if scope.get("maximum_new_inner_fits") != len(dataset_ids) * len(seeds) * len(folds):
         raise ValueError("released fold count differs from the bounded maximum")
-    if scope.get("dataset_id") != dataset_id or seed not in seeds or fold not in folds:
+    if dataset_id not in dataset_ids or seed not in seeds or fold not in folds:
         raise ValueError("inner fold is outside the release scope")
     return sha256_file(release_path)
+
+
+def released_inner_fold_datasets(scope: Mapping[str, Any]) -> list[str]:
+    """Datasets an inner-fold release opens: one `dataset_id`, a unique `dataset_ids` list,
+    or both when they agree (a release shared with final fits names both)."""
+
+    if "dataset_ids" not in scope:
+        if "dataset_id" not in scope:
+            raise ValueError("inner-fold release must name dataset_id or dataset_ids")
+        return [str(scope["dataset_id"])]
+    dataset_ids = [str(item) for item in scope["dataset_ids"]]
+    if not dataset_ids or len(set(dataset_ids)) != len(dataset_ids):
+        raise ValueError("inner-fold release dataset_ids must be a non-empty unique list")
+    if "dataset_id" in scope and [str(scope["dataset_id"])] != dataset_ids:
+        raise ValueError("inner-fold release must name dataset_id or dataset_ids consistently")
+    return dataset_ids
 
 
 def _check_final_fit_release(

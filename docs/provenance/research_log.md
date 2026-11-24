@@ -7229,3 +7229,129 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Tests.** `tests/test_g3_local_study_v1.py` checks that the release targets the contract
   hash and its pins. It also checks that the release opens only `search_enabled` and that
   it is refused while in draft.
+
+## R-284 · 2026-11-24 · G1 local execution contracts drafted
+
+- **Request (project owner, 2026-11-24, "Sim, G1 primeiro").** Draft the G1 local
+  execution contracts, one of the open E3 dependencies (R-280 to R-282). Nothing was
+  trained, sent, or opened.
+- **Contracts.** There are three, as `training.proposed.g1_execution_contracts` of training
+  contract v2 asks, because the canonical runner takes one architecture per contract and
+  its job keys name no model. Each has status `draft_pending_owner_approval`, and every
+  execution gate is false, `owner_contract_approval` included.
+  - `configs/g1_local_cnnprom_table2_ecoli_v1.yaml` (`e4796881…`): `cnnprom_table2`,
+    100,7,0 / 150,21,12, on `cnnprom-ecoli-sigma70.orig-common-v1`; 395,236 parameters;
+    60 fits.
+  - `configs/g1_local_cnnprom_table2_bacillus_v1.yaml` (`1279fab9…`): `cnnprom_table2`,
+    100,15,2 / 250,17,2, on `cnnprom-bacillus-subtilis.orig-common-v1`; 687,736 parameters;
+    60 fits.
+  - `configs/g1_local_cnnprom_usual_v1.yaml` (`e203147c…`): `cnnprom_usual`, 200,21,2, on
+    all 36 identities, which is C1 on the 11 CDBProm and 23 iPro-MP datasets and S1 on the
+    two CNNProm datasets; 785,386 parameters; 2,160 fits.
+  - The total is 2,280 fits, as contract v2 plans.
+- **Content.** Nothing new is decided. The contracts carry models.g1_cnnprom and
+  training.g1_cnnprom of training contract v2 (`a40f7634…`): runner contract 7, CUDA,
+  batch 16, Adam at 1e-3 with a fixed rate, no reconstruction loss, ceiling 50, patience
+  15, `lower_median_fold_best_epoch` per dataset, configuration, and seed, final fit by
+  strategy A with C as a sensitivity, the ten run seeds, and `raw_score_argmax` with
+  exact ties to class 0. They pin training contract v2, evaluation protocol v6,
+  eligibility manifest v5, and the materialization record of R-237 (`40fc34b8…`). They
+  read the contract-v2 training files and inherited fold manifests. MLflow goes to the
+  contract-v2 tracking URI with one experiment per configuration label.
+- **Runner change.** The contract-v2 materialization writes one folder per dataset, while
+  `prepare_canonical_neural_plan` read a flat folder. The contract key
+  `protocol.dataset_layout: folder_per_dataset` now resolves the training file and the
+  inherited fold manifest inside `<root>/<dataset_id>/`. Absent, it means `flat`, so every
+  earlier contract and plan state is unchanged. Any other value is refused.
+- **Tests.**
+  - `tests/test_g1_local_contracts.py` checks the pins by hash, the training choices
+    against contract v2, the layers and parameter counts by building each model, the
+    dataset coverage, the 2,280 fits, and the closed gates.
+  - `tests/test_canonical_neural.py` adds the folder layout with inherited folds and the
+    refusal of an unknown layout.
+- **Plan check on this workstation.** The three plans were prepared into a scratch folder
+  from the materialized training files only, with no test file opened: 60, 60, and 2,160
+  jobs, and 285,540 training rows over the 36 datasets, equal to the count of
+  `specs/modeling_methodology.md`. The scratch plans are not a run record.
+- **Still pending.** Owner approval of the three contracts; bounded inner-fold and
+  final-fit releases, host, and staging; the local G3 final-fit step; DEP-6 before any
+  test evaluation.
+
+## R-285 · 2026-11-24 · G1 local execution contracts approved in design
+
+- **Approval (project owner, 2026-11-24, "Aprovar contratos").** The owner approved the three
+  G1 local execution contracts drafted in R-284. Each now has status
+  `design_approved_execution_blocked`, `approved_on`, `approved_by`, and `approval_log`
+  R-285, and `owner_contract_approval` true. No other field changed.
+- **Hashes after approval.** `configs/g1_local_cnnprom_table2_ecoli_v1.yaml` (`13c7efb3…`),
+  `configs/g1_local_cnnprom_table2_bacillus_v1.yaml` (`a3a73578…`), and
+  `configs/g1_local_cnnprom_usual_v1.yaml` (`c78f03dc…`).
+- **Numbering.** The draft entry was first written as a second R-283 while another session
+  logged the G3 search release as R-283; it is renumbered R-284 before any commit.
+- **Gates.** `canonical_jobs_enabled`, `final_fits_enabled`, `external_test_enabled`, and
+  `embedding_jobs_enabled` stay false. Inner folds and final fits each need a bounded
+  release (`authorized_inner_folds_enabled` per dataset, then final fits) with host and
+  staging; test evaluation also needs DEP-6.
+- **Spec.** `specs/cnnprom_published_architecture_baseline.md` and `docs/roadmap.md` now say
+  "approved in design".
+- **Still pending for E3.** The G1 releases; the local G3 final-fit step; DEP-6.
+
+## R-286 · 2026-11-24 · G1 inner-fold releases drafted
+
+- **Request (project owner, 2026-11-24, "Rascunhar releases G1").** The releases are
+  drafts only. Nothing was sent, prepared on a host, or started.
+- **Releases.** There is one release per G1 local contract (R-285). Each has status
+  `draft_pending_owner_authorization`, with every gate false. Once authorized, each opens
+  only `authorized_inner_folds_enabled` of its contract. Final fits need their own
+  release once the epoch rule has its folds.
+  - `configs/g1_local_cnnprom_table2_ecoli_v1_inner_release_v1.yaml` (`8c3c48a2…`):
+    50 inner fits, order 1.
+  - `configs/g1_local_cnnprom_table2_bacillus_v1_inner_release_v1.yaml` (`2d46deef…`):
+    50 inner fits, order 2.
+  - `configs/g1_local_cnnprom_usual_v1_inner_release_v1.yaml` (`45c5db21…`): 1,800 inner
+    fits over the 36 datasets, order 3, after releases 1 and 2 have returned.
+  - Together they hold 1,900 inner fits. The 380 final fits come later.
+- **Scope.**
+  - Host: bioserver03, run folder `/mnt/nupeb/dprom/g1_local_v1` (R-245), one GPU worker.
+  - Never at the same time as the local G3 search (R-283) or the E15 screening (R-272);
+    the owner sets the order.
+  - Cost is not estimated. Releases 1 and 2 time G1 before release 3 is authorized.
+- **Data.** No data file leaves the workstation. The contract-v2 training files and fold
+  manifests verified on the host in R-277 are copied into the run folder and checked
+  against the materialization record. `prepare-neural-canonical` reads training files
+  only, and every job checks their hashes again. The E. coli training rows may go to the
+  host (R-172).
+- **Code change.** An inner-fold release could name only one dataset, which would have
+  needed 38 files.
+  - `canonical_neural.released_inner_fold_datasets` now accepts a `dataset_ids` list.
+    Both keys may appear only when they agree, which keeps the earlier releases valid.
+  - The bounded maximum is datasets × seeds × folds.
+  - `scripts/run_bounded_canonical_tranche.py` walks datasets, then seeds, then folds,
+    and stops at the first failure. A rerun skips completed jobs.
+- **Tests.** `tests/test_g1_local_contracts.py` checks:
+  - that each release targets its contract hash and pins;
+  - the dataset, seed, and fold scope and the bounded maximum;
+  - the closed gates;
+  - that the check accepts a listed dataset only once the gate is open, and refuses an
+    unlisted dataset or inconsistent keys;
+  - the order of the runner's jobs.
+- **Still pending.** Owner authorization of each release and the host staging; the G1
+  final-fit releases; the local G3 final-fit step; DEP-6.
+
+## R-287 · 2026-11-24 · G1 inner-fold releases 1 and 2 authorized
+
+- **Authorization (project owner, 2026-11-24, "Autorizar 1 e 2").** The owner authorized
+  the two Table 2 inner-fold releases drafted in R-286. Each now has status `authorized`
+  and `authorized_inner_folds_enabled` true; no other gate opened and no other field
+  changed.
+  - `configs/g1_local_cnnprom_table2_ecoli_v1_inner_release_v1.yaml` (`b9ceb674…`):
+    50 inner fits on CNNProm *E. coli*.
+  - `configs/g1_local_cnnprom_table2_bacillus_v1_inner_release_v1.yaml` (`7bc5a6df…`):
+    50 inner fits on CNNProm *B. subtilis*.
+- **Not authorized.** Release 3 (`cnnprom_usual`, 1,800 fits) stays a draft until
+  releases 1 and 2 have returned and timed G1. No final fit and no test evaluation.
+- **Before the start.** The authorizing commit, the LF code archive verified on the host,
+  the staging of the training files and fold manifests checked against the
+  materialization record, a free GPU (no local G3 search or E15 screening running), and
+  the `manifests/remote_jobs.json` entry, as the releases state.
+- **State.** Nothing was sent or started.

@@ -981,6 +981,7 @@ Current state:
   (R-123). Layered model implemented (R-129). Draft training contract for the 13 prokaryotic
   datasets (R-136), approved (R-155). G1 execution contracts wait for the protocol v6
   training contract over the 36 datasets (R-172); E. coli G1 may run on bioserver03.
+  The three G1 local execution contracts over the 36 datasets are approved in design (R-284, R-285); no release yet.
 - Design (2026-11-08, draft): record-level cross-dataset neighbour exclusion for a global
   model over the 13 prokaryotic 81-nt datasets (`specs/cross_dataset_neighbor_exclusion.md`,
   `configs/cross_dataset_neighbor_exclusion_v1.yaml`, R-100). It replaces the dependency

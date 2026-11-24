@@ -1,0 +1,75 @@
+# Inner-fold release 1 of 3 for the G1 local execution contracts (log R-286).
+# Once authorized it opens only the inner folds of configs/g1_local_cnnprom_table2_ecoli_v1.yaml, through
+# scripts/run_bounded_canonical_tranche.py; canonical_neural._check_inner_fold_release
+# refuses every job while the gate below is false, and any release that opens another gate.
+# Final fits need their own release after the epoch rule has its folds.
+release:
+  name: g1-local-cnnprom-table2-ecoli-v1-inner-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-11-24'
+  authorization_source: explicit_owner_instruction_authorize_releases_1_and_2 (R-287)
+  drafted_on: '2026-11-24'
+  research_log: R-286, R-287
+  order: 1 (first; with the B. subtilis release it times G1 before the cnnprom_usual release)
+  transfer_limit: code, contracts, training rows and fold manifests only; no test file, records.csv, or acquired file (docs/regulondb_license_compliance.md, rule 3; R-152, R-172)
+
+scope:
+  execution_contract: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
+  execution_contract_sha256: 13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  configuration_label: cnnprom_table2
+  dataset_ids:
+    - cnnprom-ecoli-sigma70.orig-common-v1
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  folds: [0, 1, 2, 3, 4]
+  maximum_new_inner_fits: 50
+  output_dir: outputs/g1_local_v1/table2_ecoli
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/g1_local_v1 (durable storage, R-245)
+  start_condition: >-
+    no other job holds the RTX 3060; in particular neither the local G3 search (R-283) nor
+    the E15 screening (R-272) is running, and none starts while this release runs. The
+    owner sets the order.
+  estimated_gpu_hours: not estimated; releases 1 and 2 time G1 before release 3 is authorized
+
+scientific_boundaries:
+  training_data_only: true
+  test_content_read_for_any_decision: false
+  model_outcomes_may_not_expand_tranche: true
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. The contract-v2 training files and fold
+    manifests already on the host in /mnt/nupeb/dprom/capsprom_g3_screening_v3 (verified in
+    R-277) are copied into the run folder at data/interim/prokaryotic_orig_common_training_v2/<dataset_id>/,
+    and each copy must match the materialization record before the plan is prepared.
+    prepare-neural-canonical reads training files only and records their hashes; every
+    job checks them again.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  prepare: python -m capsprom prepare-neural-canonical configs/g1_local_cnnprom_table2_ecoli_v1.yaml outputs/g1_local_v1/table2_ecoli
+  launcher: disconnect-safe, writing its exit code to logs/exit_code
+  command: scripts/run_bounded_canonical_tranche.py --contract configs/g1_local_cnnprom_table2_ecoli_v1.yaml --release configs/g1_local_cnnprom_table2_ecoli_v1_inner_release_v1.yaml --output-dir outputs/g1_local_v1/table2_ecoli --exit-code-path logs/exit_code --in-process
+  resume: a rerun of the same command skips completed jobs (plan_state.json, updated after each job)
+  failure_rule: the runner stops at the first failed job; an infrastructure failure may rerun the same job with the reason logged (protocol v6 failure types, R-121)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero and all 50 inner-fold jobs completed in plan_state.json
+
+retention:
+  host_outputs: plan state, fold manifests, per-job checkpoints and results, and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json, per-job results, and the MLflow store, checksum-verified; checkpoints stay on the host
+
+execution_gates:
+  authorized_inner_folds_enabled: true
+  additional_inner_folds_enabled: false
+  final_fits_enabled: false
+  external_test_enabled: false
+  embedding_jobs_enabled: false
