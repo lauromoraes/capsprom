@@ -7155,3 +7155,49 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - the G1 local execution contracts;
   - DEP-6;
   - the releases.
+
+## R-282 · 2026-11-24 · Local G3 search driver written
+
+- **Request (project owner, 2026-11-24, "Yes, write the driver").** Code only. Nothing was
+  trained, and no gate or release changed.
+- **Module `src/capsprom/g3_local.py`.**
+  - `load_local_study` checks the five pins of `configs/capsprom_g3_local_study_v1.yaml`
+    (`e174c721…`). It also checks that the materialization record belongs to training
+    contract v2 and covers its 36 datasets. The output root is
+    `outputs/capsprom_g3_local_study_v1`.
+  - `LocalStudy.settings(dataset)` builds the `search.py` settings: one dataset of weight 1,
+    K = 50, S = 10, sampler seed 20261110, and rungs 2, 4, and 5. It refuses any starting
+    trial (D9).
+  - `space()` builds `CapsPromSearchSpace` from the frozen space v1.
+  - `fit()` is `ReconFit`, which is generic over materialized files. It uses seed 42, the
+    50-epoch ceiling, patience 15, runner contract 7, and one MLflow run per fit tagged with
+    the study and training contract hashes.
+  - `check_materialized` compares each training file and fold manifest with the
+    materialization record before the first fit.
+  - `study_report` gives the rule-B lock of a finished study, with its boundary axes and
+    the ledger hash. The Optuna study has no separate storage: `search.py` rebuilds it from
+    the ledger, so the ledger hash is the state hash the contract's lock record asks for.
+- **Script `scripts/run_g3_local_study.py`.**
+  - `search` needs `search_enabled` of the contract or a release that opens that gate
+    alone. It runs the studies one after another in contract order, or a single
+    `--dataset`. Each study resumes from its ledger at
+    `outputs/capsprom_g3_local_study_v1/search/<dataset>/ledger.json`. `--max-fits` bounds
+    one call.
+  - `report` trains nothing.
+- **Tests (`tests/test_g3_local.py`).**
+  - The approved contract loads with 36 studies and no starting trial.
+  - `search` is refused while the gate is closed, and refused for a release that opens
+    another gate too.
+  - With an injected scoring function and no training, one released study stops after 7
+    fits, resumes, and runs to 50 sampler trials with pruning and a rule-B lock.
+  - The boundary axes are reported.
+  - The 72 contract-v2 files on this workstation match the materialization record.
+- **Correction to R-280.** Optuna is already a declared dependency: `optuna>=5.1` in
+  `requirements/base.txt`, and 5.1.0 in `requirements/lock-py313.txt`. The pending item of
+  R-280 and of the contract was wrong. The approved contract is not edited.
+  `specs/modeling_methodology.md` now says this and names the driver.
+- **Still pending.**
+  - A final-fit step for the locks (ten seeds, strategy A, with C as a sensitivity).
+  - The G1 local execution contracts.
+  - DEP-6.
+  - A bounded search release for bioserver03, with its host staging.
