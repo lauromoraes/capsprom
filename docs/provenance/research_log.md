@@ -6975,3 +6975,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
   needs the 13 contract-v1 datasets under the contract-v2 path, copied from the screening-v1
   folder and checked against the materialization record.
 - **State.** Nothing was run, sent, or opened; no contract, dataset, or partition changed.
+
+## R-276 · 2026-11-24 · Screening v3 approved; its release drafted
+
+- **Approval (project owner, 2026-11-24, "Approve and draft").** `configs/capsprom_g3_screening_v3.yaml`
+  becomes `design_approved_execution_blocked` with `owner_config_approval: true`. The
+  approved file hashes to `e8b4deb2…`. The readout rule of R-275 is part of the approved
+  file and is fixed from here on.
+- **Release (draft).** `configs/capsprom_g3_screening_v3_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, gate false. It would open only `screening_enabled` of
+  that config: 324 fits on bioserver03 in `/mnt/nupeb/dprom/capsprom_g3_screening_v3`.
+  - **No data transfer.** The 72 training files and fold manifests are copied on the host:
+    the 23 iPro-MP pairs come from the screening-v2 run folder, and the 13 contract-v1 pairs
+    from the screening-v1 run folder. They go to their contract-v2 paths. Each copy must
+    match the contract-v2 materialization record before `prepare` runs.
+  - **Code.** It is sent as an LF git archive of the authorizing commit.
+  - **Start condition.** The GPU is free, and neither this run nor the E15 screening of
+    R-272 starts while the other runs.
+- **Tests.** `tests/test_g3_screening_v3_config.py` now checks the approval state and the
+  release pins.
+- **State.** Nothing was sent, run, or opened.

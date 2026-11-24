@@ -9,8 +9,11 @@
 screening:
   name: capsprom-g3-screening-v3
   version: 3.0.0
-  status: draft_pending_owner_approval
+  status: design_approved_execution_blocked
   drafted_on: '2026-11-24'
+  approved_on: '2026-11-24'
+  approved_by: project_owner
+  approval_log: R-276
   research_log: R-275
   decision_log: R-275
   role: exploratory_range_finding_only
@@ -123,11 +126,10 @@ execution:
   gpu_sharing: never with another run, including the E15 screening (R-272)
 
 pending:
-  - owner approval of this config
   - an authorized bounded release for bioserver03
 
 execution_gates:
-  owner_config_approval: false
+  owner_config_approval: true
   screening_enabled: false
 
 configurations:

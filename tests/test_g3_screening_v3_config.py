@@ -57,8 +57,10 @@ def test_parameter_counts_are_declared_correctly():
 
 def test_gates_are_closed_and_test_is_never_read():
     config = _load(CONFIG)
-    assert config["screening"]["status"] == "draft_pending_owner_approval"
-    assert not any(config["execution_gates"].values())
+    gates = dict(config["execution_gates"])
+    assert gates.pop("owner_config_approval") is True
+    assert config["screening"]["status"] == "design_approved_execution_blocked"
+    assert gates and not any(gates.values())
     assert config["screening"]["confirmatory_use_enabled"] is False
     assert config["data"]["test_partitions_read"] is False
     assert "datasets_pinned" not in config["data"]
@@ -111,3 +113,27 @@ def test_every_point_builds_a_training_config():
     config = resolved_config(CONFIG, ROOT)
     for point in config["configurations"]:
         _canonical_training_config(point_contract(config, point), 42, ROOT / "unused")
+
+
+def test_screening_release_targets_this_config(tmp_path):
+    from capsprom.g3_screening import check_screening_release
+
+    path = ROOT / "configs" / "capsprom_g3_screening_v3_release_v1.yaml"
+    release = _load(path)
+    scope = release["scope"]
+    config = _load(CONFIG)
+    assert scope["screening_config_sha256"] == _sha256(CONFIG)
+    assert scope["training_contract_sha256"] == config["inherits"]["training_contract_sha256"]
+    assert scope["materialization_record_sha256"] == config["inherits"]["materialization_record_sha256"]
+    assert _sha256(ROOT / scope["materialization_record"]) == scope["materialization_record_sha256"]
+    assert list(release["execution_gates"]) == ["screening_enabled"]
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert release["execution_gates"]["screening_enabled"] is False
+        with pytest.raises(ValueError, match="does not open"):
+            check_screening_release(path, _sha256(CONFIG))
+        release["execution_gates"]["screening_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        check_screening_release(opened, _sha256(CONFIG))
+    else:
+        check_screening_release(path, _sha256(CONFIG))

@@ -1,0 +1,64 @@
+# Screening release for configs/capsprom_g3_screening_v3.yaml (log R-276). Once authorized
+# it opens only screening_enabled of that config, through
+# scripts/run_g3_screening.py run --config configs/capsprom_g3_screening_v3.yaml
+# --output outputs/capsprom_g3_screening_v3 --release <this file>.
+# g3_screening.check_screening_release refuses it while the gate below is false.
+release:
+  name: capsprom-g3-screening-v3-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-11-24'
+  research_log: R-276
+
+scope:
+  screening_config: configs/capsprom_g3_screening_v3.yaml
+  screening_config_sha256: e8b4deb28e8ba6161003d0a264f5a9db8921864b706d7e46f843d69c797ce348
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  datasets: all 36 datasets of contract v2 (13 of build v3, 23 iPro-MP of build v6)
+  maximum_fits: 324 (9 configurations x 36 datasets x fold 0)
+  host: bioserver03
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_screening_v3 (durable storage, R-245)
+  run_order: plan order, configuration by configuration, datasets in contract order
+  start_condition: >-
+    no other job holds the RTX 3060; in particular the E15 screening of R-272 is not
+    running, and neither starts while the other runs
+  estimated_gpu_hours: about 4 to 6, rough
+  output: outputs/capsprom_g3_screening_v3 inside the run folder
+
+transfer:
+  rule: >-
+    Only training rows are used, and no data file leaves this workstation. The 72 training
+    files and fold manifests already on the host are copied into the run folder at their
+    contract-v2 relative paths under data/interim/prokaryotic_orig_common_training_v2: the
+    23 iPro-MP pairs from /mnt/nupeb/dprom/capsprom_g3_screening_v2, and the 13 pairs of
+    contract v1 from /mnt/nupeb/dprom/capsprom_g3_screening_v1, whose bytes equal the
+    contract-v2 materialization (R-275). Each of the 72 copies must match the
+    materialization record before prepare runs. No test file, no records.csv, and no
+    acquired file is used. The CNNProm E. coli training file holds training-partition rows
+    only (R-152, R-172).
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+  prepare: scripts/run_g3_screening.py prepare --config configs/capsprom_g3_screening_v3.yaml --output outputs/capsprom_g3_screening_v3, on the host, before run
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe, writing its exit code to logs/exit_code
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: process stopped, exit code zero, plan_state.json with 324 jobs completed or failed, and its hash checked on return
+
+retention:
+  host_outputs: plan_state.json, per-job state, checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json and the MLflow store, checksum-verified; checkpoints stay on the host
+  host_copy_of_training_rows: kept with the run folder unless the owner decides otherwise
+
+analysis_after_return: >-
+  The readout of configs/capsprom_g3_screening_v3.yaml, fixed before any v3 score: the
+  control comparison with screenings v1 and v2, then the 108 paired stride differences per
+  stride against the -0.01 threshold. It sets the stride values of the frozen G3 space,
+  which goes to the owner for approval with the rule A ranges of R-274.
+
+execution_gates:
+  screening_enabled: false
