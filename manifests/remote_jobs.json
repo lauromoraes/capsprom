@@ -782,19 +782,20 @@
       "command": "./run_screening.sh (PYTHONPATH=src /usr/bin/time -v ~/.conda/envs/capsprom-py313/bin/python scripts/run_g3_screening.py run --config configs/capsprom_g3_screening_v1.yaml --output outputs/capsprom_g3_screening_v1 --release configs/capsprom_g3_screening_v1_release_v1.yaml)",
       "configuration": "configs/capsprom_g3_screening_v1_release_v1.yaml",
       "exit_code_path": "logs/exit_code",
+      "finished_at_utc": "2026-11-24T11:29:55Z",
       "job_id": "capsprom-g3-screening-v1",
-      "last_checked_at_utc": "2026-11-23T13:37:29Z",
+      "last_checked_at_utc": "2026-11-24T11:31:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run.log",
-      "notes": "R-254, R-255. Persistent run folder on the data partition (R-245). Code commit 3b5247b. At last check 0 of 832 jobs completed, 1 running. Host rebooted at 13:32Z (R-257); resumed at 13:36:29Z with pid 2299; attempt-1 log logs/run_attempt1.log. Job s04 on CDBProm M. tuberculosis failed on resume with a corrupted checkpoint and is rerun after the queue ends.",
-      "remote_process_id": 2299,
+      "notes": "R-254, R-255. Persistent run folder on the data partition (R-245). Code commit 3b5247b. At last check 0 of 832 jobs completed, 1 running. Host rebooted at 13:32Z (R-257); resumed at 13:36:29Z with pid 2299; attempt-1 log logs/run_attempt1.log. Job s04 on CDBProm M. tuberculosis failed on resume with a corrupted checkpoint and is rerun after the queue ends. Attempt 2 ended 2026-11-23T19:27:15Z with exit 0 (831 completed, 1 failed; logs/run_attempt2.log, logs/exit_code_attempt2). Rerun of s04 on M. tuberculosis (R-273): corrupted job folder moved to logs/s04_mtb_corrupted_checkpoint/, pre-reset plan logs/plan_state_before_s04_rerun.json (0a3c7807...); relaunched 2026-11-24T11:29:00Z (pid 5619), exit 0 at 11:29:55Z; 832 of 832 completed. plan_state.json (9625c49a...) and mlflow.db (90446123...) copied to outputs/remote_snapshots/capsprom_g3_screening_v1/ and hash-matched.",
+      "remote_process_id": 5619,
       "result_paths": [
         "outputs/capsprom_g3_screening_v1/plan_state.json",
         "outputs/capsprom_g3_screening_v1/mlflow.db"
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-11-23T13:08:17Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_screening_v1"
     },
     {

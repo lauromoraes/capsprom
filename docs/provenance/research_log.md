@@ -6868,3 +6868,33 @@ positives come from the reference, negatives from 1990s GenBank clones.
   was installed or upgraded. The import works, and `pip check` reports no broken requirements.
 - **State.** This environment change is all; no run, contract, or gate changed. The G3
   screening v1 run on the host was not touched.
+
+## R-273 · 2026-11-24 · Screening v1 outcome and the s04 rerun
+
+- **Run.** Attempt 2 (resumed after the reboot of R-257) ended at 2026-11-23 19:27:15 UTC with
+  exit 0, 5 h 51 min after 13:36:29 UTC. The plan held 831 completed jobs and 1 failed: s04 on
+  CDBProm *M. tuberculosis*, the corrupted checkpoint of R-257.
+- **Rerun (decision: project owner, 2026-11-24, "Yes, rerun and fetch").** Under R-121 rule 1 and
+  as R-257 planned, with the GPU idle and no other runner on the host:
+  - the code and data files re-verified against `SHA256SUMS`;
+  - the job folder (`best.pt`, `best.latest.pt`, `state.json`, a leftover `state.json` temp
+    file) moved to `logs/s04_mtb_corrupted_checkpoint/` with its own `SHA256SUMS`;
+  - the plan before the reset (`0a3c7807…`) is kept as `logs/plan_state_before_s04_rerun.json`;
+    the job went from `failed` to `pending`, its error kept in `previous_failures`;
+  - the attempt-2 log and exit code are kept as `logs/run_attempt2.log` and
+    `logs/exit_code_attempt2`;
+  - `run_screening.sh` was relaunched unchanged at 11:29:00 UTC (commit `3b5247b`) and ended at
+    11:29:55 UTC with exit 0. The job trained from epoch 1 for 50 epochs.
+- **Determinism check.** The 34 epochs saved by the interrupted fit and the first 34 epochs of
+  the rerun are identical in every logged field (losses, MCC, confusion counts, capsule norms).
+  The rerun is therefore the fit the first attempt would have produced.
+- **Return.** `plan_state.json` (`9625c49a…`), `mlflow.db` (`90446123…`) and the pre-reset plan
+  were copied to `outputs/remote_snapshots/capsprom_g3_screening_v1/` (ignored path) and matched
+  the host hashes. The plan holds 832 of 832 jobs `completed`.
+- **Summary (F-218).** `scripts/summarize_g3_screening.py` on the 832-fit plan with the v1
+  config. Range finding only; nothing is selected here.
+- **Registry.** `capsprom-g3-screening-v1` in `manifests/remote_jobs.json` is `completed`.
+- **Next.** Joint analysis of screenings v1 (13 datasets) and v2 (23 datasets) under rule A of
+  M-17, proposing the frozen G3 space for owner approval. The E15 screening release of R-272
+  needs the GPU free; it now is.
+- **State.** No contract, config, gate, dataset, or partition changed.
