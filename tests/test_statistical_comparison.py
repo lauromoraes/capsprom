@@ -138,3 +138,64 @@ def test_group_bootstrap_with_singleton_groups_is_reproducible_and_valid() -> No
 def test_group_bootstrap_rejects_mismatched_group_vector() -> None:
     with pytest.raises(ValueError, match="one identifier per record"):
         paired_stratified_bootstrap_mcc([0, 1], {13: [0, 1]}, {13: [0, 1]}, resamples=5, random_seed=1, groups=["g"])
+
+
+def _v6() -> dict:
+    import yaml
+    from pathlib import Path
+
+    return yaml.safe_load(Path("configs/evaluation_protocol_v6.yaml").read_text(encoding="utf-8"))
+
+
+def _clusters(effects: list[float]):
+    from capsprom.statistical_comparison import ClusterPairedEffect
+
+    return [ClusterPairedEffect(f"c{i}", ((f"d{i}", e),), e) for i, e in enumerate(effects)]
+
+
+def test_v6_minimum_gates_wilcoxon_and_below_it_reports_a_cluster_interval() -> None:
+    from capsprom.statistical_comparison import cluster_median_bootstrap_interval
+
+    v6 = _v6()
+    across = v6["comparison"]["across_datasets"]
+    minimum = across["minimum_clusters_for_inference"]
+    assert minimum == 10 and across["dataset_as_unit_forbidden"] is True
+    uncertainty = v6["uncertainty"]
+
+    few = _clusters([0.05, 0.10, -0.02, 0.08, 0.00, 0.12])
+    summary = summarize_cluster_effects(few, minimum_clusters=minimum)
+    assert summary["wilcoxon_performed"] is False and summary["wilcoxon_two_sided_p"] is None
+    assert (summary["wins"], summary["ties"], summary["losses"]) == (4, 1, 1)
+    kwargs = dict(
+        confidence=uncertainty["confidence_level"],
+        resamples=uncertainty["bootstrap_resamples"],
+        seed=uncertainty["resampling_seed"],
+    )
+    first = cluster_median_bootstrap_interval(few, **kwargs)
+    assert first == cluster_median_bootstrap_interval(few, **kwargs)
+    assert first["median_effect"] == pytest.approx(summary["median_effect"])
+    low, high = first["interval"]
+    assert min(e.median_effect for e in few) <= low <= first["median_effect"] <= high
+    assert high <= max(e.median_effect for e in few)
+    assert (first["resamples"], first["seed"]) == (10_000, 20260715)
+
+    many = _clusters([0.05 + 0.01 * i for i in range(minimum)])
+    assert summarize_cluster_effects(many, minimum_clusters=minimum)["wilcoxon_performed"] is True
+
+
+def test_cluster_interval_counts_clusters_not_datasets() -> None:
+    from capsprom.statistical_comparison import cluster_median_bootstrap_interval
+
+    one_big = aggregate_dependency_clusters(
+        aggregate_paired_seed_mcc(
+            sum((_records(f"d{i}", "shared", 0.2) for i in range(8)), []) + _records("x", "other", -0.2),
+            SEEDS,
+        )
+    )
+    result = cluster_median_bootstrap_interval(one_big, resamples=2000, seed=1)
+    assert result["cluster_count"] == 2
+    assert result["interval"] == [pytest.approx(-0.2), pytest.approx(0.2)]
+    with pytest.raises(ValueError, match="non-empty"):
+        cluster_median_bootstrap_interval([])
+    with pytest.raises(ValueError, match="confidence"):
+        cluster_median_bootstrap_interval(one_big, confidence=1.0)

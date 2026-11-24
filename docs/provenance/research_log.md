@@ -7430,3 +7430,90 @@ positives come from the reference, negatives from 1990s GenBank clones.
   materialization record, a free GPU (no local G3 search or E15 screening), and the
   registry entry.
 - **State.** Nothing was sent or started. No final fit and no test evaluation.
+
+## R-291 · 2026-11-24 · G1 inner-fold release 3 staged and started
+
+- **Instruction (project owner, 2026-11-24, "Commitar e iniciar").** The authorizing commit
+  is `8d4fc7f` (R-288 to R-290); it holds only G1 files, and the uncommitted work of
+  other sessions stayed out.
+- **Pre-checks.** At 19:14 UTC the RTX 3060 was idle (0%, 1 MiB, no compute process), no
+  capsprom process was running, and releases 1 and 2 had ended with exit 0.
+- **Staging in `/mnt/nupeb/dprom/g1_local_v1`.**
+  - **Code.** The LF git archive of `8d4fc7f` was extracted over the `a9f3c47` tree, which
+    differs only in four tracked files; 925 files were verified by SHA-256 and
+    `CODE_COMMIT` holds the full hash (the earlier one is kept in `logs/`). Only `.pyc`
+    files built on the host contain CR.
+  - **Data.** No data file was sent from the workstation. The 68 remaining training files
+    and fold manifests were copied from the screening-v3 run folder. All 72 match the
+    contract-v2 materialization record (`logs/EXPECTED_DATA_SHA256SUMS`). The run folder
+    holds no test file.
+- **Start.** `run_g1_usual.sh` started at 19:14:54 UTC (pid 10339), disconnect-safe
+  through `setsid nohup`, with its exit code to `logs/exit_code_usual`. The plan
+  (contract `c78f03dc…`) has 2,160 jobs on 36 datasets: 1,800 inner folds released and 360
+  final fits blocked, with `external_test_accessed` false.
+- **Registry.** `g1-local-usual-inner-v1` was added to `manifests/remote_jobs.json` as
+  `running`.
+- **After return.** The plan state and the MLflow store are copied back hash-checked. The
+  selected epochs per dataset and seed feed the G1 final-fit releases.
+
+## R-292 · 2026-11-24 · Execution successor of evaluation protocol v6 drafted (DEP-6)
+
+- **Request (project owner, 2026-11-24, "Sim, rascunhar").** Close the gap in the
+  statistical fixture and draft the execution successor of protocol v6. Nothing was run
+  on real data, and no test partition was read.
+- **Gap.** Protocol v6 added one aggregation rule to v3: below ten dependency clusters
+  the cross-dataset reading is descriptive, a median paired difference "with interval"
+  and win/tie/loss, with no p-value. `summarize_cluster_effects` gave the median and
+  win/tie/loss but no interval.
+- **Code.** `capsprom.statistical_comparison.cluster_median_bootstrap_interval` is a
+  percentile bootstrap over dependency clusters of the median cluster effect. It uses the
+  confidence, resample count, and seed of v6 `uncertainty` (0.95, 10,000, 20260715).
+  Clusters are resampled, never datasets or seeds. Nothing else in the module changed.
+- **Fixtures (`tests/test_statistical_comparison.py`).**
+  - The minimum of 10 and `dataset_as_unit_forbidden` are read from v6.
+  - Six clusters give no Wilcoxon, win/tie/loss 4/1/1, and a reproducible interval that
+    contains the median within the observed range; ten clusters run Wilcoxon.
+  - Eight datasets in one cluster and one in another count as two clusters.
+  - Empty input and an invalid confidence are refused.
+- **Successor.** `configs/evaluation_protocol_v6_execution_v1.yaml` (`47ec75ff…`), status
+  `draft_pending_owner_approval`, pins v6 (`20452007…`) and changes no inference rule. It
+  records the evidence for each v6 gate and proposes eight of them as true:
+  - eligibility manifest v5 approved (R-162);
+  - dependency manifest v5 complete (R-158), with a cluster for each of the 36 datasets;
+  - grouped builds v3 (R-105, R-106) and v6 (R-142, R-144) complete;
+  - record-level cross-dataset exclusion complete under exclusion contract v3 (R-214 to
+    R-221);
+  - source label semantics reviewed: the audit for the 13 datasets of manifest v4, and
+    E6 pass for the 23 iPro-MP datasets (R-118);
+  - group bootstrap fixture validated (R-056);
+  - statistical aggregation fixture validated: the v3 report plus the v6 additions above.
+  `confirmatory_ranking_enabled` is proposed false, and the successor adds
+  `test_evaluation_enabled: false`. Every gate in the file stays false while it is a
+  draft.
+- **Tests.** `tests/test_evaluation_protocol_v6_execution.py` checks the v6 pin, that
+  every v6 gate has evidence, the evidence hashes, the cluster and E6 coverage of the 36
+  datasets, and the closed draft.
+- **Spec.** The DEP-6 row of `specs/modeling_methodology.md` names the draft.
+- **Still pending.** Owner approval of the successor. After it, test evaluation still
+  needs the E3 locks, the final fits, and the test gate of each contract with its
+  release.
+
+## R-293 · 2026-11-24 · Execution successor of evaluation protocol v6 approved
+
+- **Approval (project owner, 2026-11-24, "Aprovar sucessor").** The owner approved
+  `configs/evaluation_protocol_v6_execution_v1.yaml`, drafted in R-292 (now `85f13174…`).
+  Its status is `approved_execution_gates_set`, with `approved_on`, `approved_by`, and
+  `approval_log` R-293, and `owner_approval` true.
+- **Gates set true.** The eight evidenced gates of protocol v6:
+  `eligibility_manifest_v5_approved`, `dependency_manifest_complete`,
+  `grouped_domain_window_build_v3_complete`, `grouped_domain_window_build_v6_complete`,
+  `record_level_cross_dataset_exclusion_complete`,
+  `source_label_semantics_review_complete`, `group_bootstrap_fixture_validated`, and
+  `statistical_aggregation_fixture_validated`. Protocol v6 itself is unchanged.
+- **Still false.** `confirmatory_ranking_enabled` and `test_evaluation_enabled`. They
+  open only after the E3 locks and final fits, by a separate owner decision. Each test
+  evaluation also needs the test gate of its contract and its own release.
+- **Effect on E3.** DEP-6 is met except for the test gate itself. The remaining E3
+  dependencies are the G1 final-fit releases (after release 3 returns), the local G3
+  search and its final-fit step, and the test decision.
+- **Spec.** The DEP-6 row of `specs/modeling_methodology.md` says "approved".

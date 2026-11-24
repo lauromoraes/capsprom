@@ -864,9 +864,31 @@
       "started_at_utc": "2026-11-24T18:29:31Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/g1_local_v1/usual/jobs"
+      ],
+      "command": "./run_g1_usual.sh (PYTHONPATH=src python -m capsprom prepare-neural-canonical configs/g1_local_cnnprom_usual_v1.yaml outputs/g1_local_v1/usual; /usr/bin/time -v python scripts/run_bounded_canonical_tranche.py --contract configs/g1_local_cnnprom_usual_v1.yaml --release configs/g1_local_cnnprom_usual_v1_inner_release_v1.yaml --output-dir outputs/g1_local_v1/usual --exit-code-path logs/exit_code_usual_tranche --in-process)",
+      "configuration": "configs/g1_local_cnnprom_usual_v1_inner_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_usual",
+      "job_id": "g1-local-usual-inner-v1",
+      "last_checked_at_utc": "2026-11-24T19:14:59Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_usual.log",
+      "notes": "R-290, R-291. Same run folder as g1-local-table2-inner-v1 (R-245). Code commit 8d4fc7fc (925 files verified by SHA-256; no CR in configs, src, scripts outside host-built .pyc). 68 more training files and fold manifests copied on the host from the screening-v3 run folder; all 72 match the contract-v2 materialization record; no data sent from the workstation, no test file in the run folder. Plan protocol c78f03dc..., 2,160 jobs (1,800 inner folds released, 360 final fits blocked). Estimated 15 to 35 h (R-289). Must not share the GPU with the local G3 search (R-283) or the E15 screening (R-272).",
+      "remote_process_id": 10339,
+      "result_paths": [
+        "outputs/g1_local_v1/usual/plan_state.json",
+        "outputs/prokaryotic_orig_common_v2/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-24T19:14:54Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-24T19:05:00Z"
+  "updated_at_utc": "2026-11-24T19:14:59Z"
 }

@@ -164,6 +164,40 @@ def summarize_cluster_effects(
     return result
 
 
+def cluster_median_bootstrap_interval(
+    cluster_effects: Sequence[ClusterPairedEffect],
+    *,
+    confidence: float = 0.95,
+    resamples: int = 10_000,
+    seed: int = 20260715,
+) -> dict[str, float | int | list[float]]:
+    """Percentile bootstrap over clusters of the median cluster effect.
+
+    The descriptive interval of protocol v6 below its cluster minimum
+    (`comparison.across_datasets.below_minimum`); clusters are resampled with
+    replacement, so datasets and seeds never count as independent units.
+    """
+
+    values = np.asarray([effect.median_effect for effect in cluster_effects], dtype=float)
+    if values.size == 0 or not np.all(np.isfinite(values)):
+        raise ValueError("cluster effects must be non-empty and finite")
+    if not 0.0 < confidence < 1.0 or resamples < 1:
+        raise ValueError("confidence must lie in (0, 1) and resamples must be positive")
+    rng = np.random.default_rng(seed)
+    indices = rng.integers(0, values.size, size=(resamples, values.size))
+    medians = np.median(values[indices], axis=1)
+    alpha = 1.0 - confidence
+    low, high = np.quantile(medians, [alpha / 2.0, 1.0 - alpha / 2.0])
+    return {
+        "cluster_count": int(values.size),
+        "median_effect": float(np.median(values)),
+        "interval": [float(low), float(high)],
+        "confidence": float(confidence),
+        "resamples": int(resamples),
+        "seed": int(seed),
+    }
+
+
 def holm_adjust(p_values: Mapping[str, float]) -> dict[str, float]:
     """Return Holm-adjusted p-values while preserving hypothesis identifiers."""
 
