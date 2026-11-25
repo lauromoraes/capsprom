@@ -7597,3 +7597,61 @@ positives come from the reference, negatives from 1990s GenBank clones.
   host, the copy and recheck of the staged files against the materialization record, and
   the registry entry.
 - **State.** Nothing was sent or started. No test evaluation.
+
+## R-297 · 2026-11-25 · G1 inner-fold release 3: outcome and timing
+
+- **Run.** `run_g1_usual.sh` (code `8d4fc7fc`) ran from 2026-11-24T19:14:54Z to
+  2026-11-25T05:43:29Z, 10 h 29 min of wall clock, and ended with exit 0. All 1,800 inner
+  fits of the 36 datasets completed and none was retried. `external_test_accessed` stayed
+  false. The 360 final fits stay `blocked_pending_epoch_selection`. The GPU was idle
+  afterwards. The sum of fit times is 10.3 h, below the 15 to 35 h estimated in R-289.
+- **Return.** Copied to `outputs/remote_snapshots/g1_local_v1/` and hash-matched with the
+  host: `usual/plan_state.json` (`ca6f2417…`), `mlflow.db` (`a3eb5a1b…`, the shared store,
+  which now also holds releases 1 and 2), and `run_usual.log` (`e7c8fa07…`). The registry
+  entry `g1-local-usual-inner-v1` is `completed`. The watcher on the workstation stopped
+  with a local error before the end; the outcome was read on the host instead.
+- **Readout (inner validation only; nothing here is a test result or a performance
+  claim).** Per dataset, over 10 seeds × 5 folds:
+  - Mean fit time ranges from 10.2 s (646 rows) to 51.8 s (30,120 rows).
+  - The median fold best epoch ranges from 2 to 10. Fits that reached the 50-epoch
+    ceiling: 0 to 3 per dataset, 39 in all.
+  - The selected epoch per seed (`lower_median_fold_best_epoch`) is 1 to 3 on all seeds of
+    the eight iPro-MP datasets with more than 14,000 training rows (02, 03, 10, 13, 15, 16,
+    17, and on 22, 7,110 rows). Their median inner MCC per seed is 0.37 to 0.86; on 15
+    (*P. putida*), 17 (*S. meliloti*), 10 (*E. coli* K-12), and 02 (*B. japonicum*) it is
+    below 0.55. On the other 28 datasets the selected epochs range from 1 to 23.
+  - Median inner MCC per seed (mean over folds) ranges from 0.367 (iPro-MP 15) to 0.901
+    (iPro-MP 11).
+  - The per-dataset table is produced by the scratch readout over the plan state and the
+    MLflow store; the plan state holds every fold's best epoch and validation MCC.
+- **What this decides.** Nothing yet. The early best epoch on the large iPro-MP sets is
+  the published architecture under the fixed contract; no hyperparameter or rule changes.
+  Final release 3 (360 fits) stays a draft until the owner authorizes it.
+- **Next.** The 20 final fits of final releases 1 and 2 (R-295) are chained now that the
+  GPU is free (owner instruction "Sim, commitar e encadear").
+
+## R-298 · 2026-11-25 · G1 final-fit releases 1 and 2 staged and started
+
+- **Instruction (project owner, 2026-11-24, "Sim, commitar e encadear").** Start the 20
+  final fits once inner-fold release 3 has ended. The authorizing commit is `0dc64ee`
+  (R-294, R-295).
+- **Pre-checks.** Release 3 had ended with exit 0 (R-297). At 10:10 UTC the RTX 3060 was
+  idle (0%, 1 MiB) and no capsprom process was running.
+- **Staging in `/mnt/nupeb/dprom/g1_local_v1`.**
+  - **Code.** The LF git archive of `0dc64ee` was extracted over the `8d4fc7f` tree; 930
+    files were verified by SHA-256, and `CODE_COMMIT` holds the full hash (the earlier one
+    is kept in `logs/`). No CR in `configs`, `src`, or `scripts`.
+  - **Data.** No data file was sent. The 72 staged training files and fold manifests match
+    the contract-v2 materialization record again (`logs/EXPECTED_DATA_SHA256SUMS`).
+  - **Readiness.** `refresh-neural-canonical-readiness` was run on the host plans of both
+    Table 2 contracts; their plan states before the refresh are kept in `logs/`. All 10
+    final fits of each are `ready_for_final_fit`, with the selected epochs of R-289:
+    *E. coli* 3, 14, 6, 22, 12, 10, 16, 11, 7, 7 and *B. subtilis* 8, 8, 8, 8, 6, 10, 7,
+    9, 7, 6 (seeds 13 to 293). `external_test_accessed` is false in both.
+- **Start.** `run_g1_final.sh` started at 10:12:34 UTC (pid 18158), disconnect-safe through
+  `setsid nohup`. It runs the *E. coli* tranche, then the *B. subtilis* tranche, stops at
+  the first failure, and writes its exit code to `logs/exit_code_final`.
+- **Registry.** `g1-local-table2-final-v1` was added to `manifests/remote_jobs.json` as
+  `running`.
+- **After return.** The plan states and the MLflow store are copied back hash-checked. The
+  final models stay on the host; no test evaluation is enabled.
