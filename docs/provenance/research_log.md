@@ -7715,3 +7715,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `running`.
 - **After return.** The plan state and the MLflow store are copied back hash-checked; the
   final models stay on the host. No test evaluation is enabled.
+
+## R-302 · 2026-11-25 · G1 final-fit release 3: outcome; G1 local training complete
+
+- **Run.** `run_g1_final_usual.sh` (code `3a3102a8`) ended at 11:10:25 UTC with exit 0,
+  45 min of wall clock; peak memory was about 1.8 GB. The GPU was idle afterwards and no
+  capsprom process was left.
+- **Plan.** All 360 final fits are `completed_final_fit_training`, each on the first
+  attempt, at the selected epochs of R-301, with 360 distinct checkpoint hashes, the
+  release hash (`2f66df4e…`), and their MLflow runs. `external_test_accessed` stayed false.
+- **Return.** Copied to `outputs/remote_snapshots/g1_local_v1/final/` and hash-matched with
+  the host: `usual/plan_state.json` (`7547d91d…`), `mlflow.db` (`216e0774…`, the shared
+  store, now with every G1 run), and `run_final_usual.log`. The final models and the
+  inner-fold checkpoints (for strategy C) stay on the host. The registry entry
+  `g1-local-usual-final-v1` is `completed`.
+- **G1 state.** The three local execution contracts have completed both stages: 1,900
+  inner fits and 380 final fits. What remains for G1 is test evaluation, which needs its
+  own contract gate and release, and `confirmatory_ranking_enabled` and
+  `test_evaluation_enabled` of the v6 execution successor stay false.
