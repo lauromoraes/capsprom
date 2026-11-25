@@ -932,9 +932,32 @@
       "started_at_utc": "2026-11-25T10:25:25Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_g3_local_study_v1/search"
+      ],
+      "command": "./run_g3_search.sh (PYTHONPATH=src /usr/bin/time -v python scripts/run_g3_local_study.py search --release configs/capsprom_g3_local_study_v1_search_release_v1.yaml --device cuda > logs/search_report.json)",
+      "configuration": "configs/capsprom_g3_local_study_v1_search_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "capsprom-g3-local-study-v1-search",
+      "last_checked_at_utc": "2026-11-25T12:44:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "R-283, R-296, R-303. Durable run folder (R-245). Code commit a863ad11 (930 files verified by SHA-256; no CR in configs, src, scripts). The 72 training files and fold manifests of contract v2 copied on the host from the screening-v3 run folder; all match the materialization record, and check_materialized accepted them with the release; no data sent from the workstation, no test file in the run folder. 36 TPE studies x 50 trials, at most 9,000 fits, about 80 h before pruning. Resumable: rerunning the same command continues from the ledgers. Must not share the GPU with the E15 screening (R-272) or any G1 job.",
+      "remote_process_id": 23689,
+      "result_paths": [
+        "outputs/capsprom_g3_local_study_v1/search",
+        "logs/search_report.json",
+        "outputs/capsprom_g3_local_study_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-25T12:42:29Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_study_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-25T11:15:00Z"
+  "updated_at_utc": "2026-11-25T12:44:00Z"
 }

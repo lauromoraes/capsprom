@@ -7733,3 +7733,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
   inner fits and 380 final fits. What remains for G1 is test evaluation, which needs its
   own contract gate and release, and `confirmatory_ranking_enabled` and
   `test_evaluation_enabled` of the v6 execution successor stay false.
+
+## R-303 · 2026-11-25 · Local G3 search staged and started
+
+- **Instruction (project owner, 2026-11-25, "Start the G3 search").** The authorizing commit
+  is `a863ad1` (R-296).
+- **Pre-checks.** G1 final-fit release 3 had ended (R-302). The RTX 3060 was idle (0%,
+  1 MiB) and no capsprom, recon, or screening process was running, so the E15 screening of
+  R-272 was not running.
+- **Staging in `/mnt/nupeb/dprom/capsprom_g3_local_study_v1`** (new run folder, durable
+  storage, R-245).
+  - **Code.** The LF git archive of `a863ad1` was sent; 930 files were verified by SHA-256,
+    and `CODE_COMMIT` holds the full hash. No CR in `configs`, `src`, or `scripts`.
+  - **Data.** No data file was sent from the workstation. The 72 training files and fold
+    manifests of contract v2 were copied on the host from the screening-v3 run folder to
+    their contract-v2 paths. All 72 match the materialization record, and on the host
+    `check_materialized` accepted them and `gate("search_enabled")` accepted the release
+    (study `e174c721…`, 36 datasets). The run folder holds no test file.
+  - **Environment.** torch 2.11.0+cu128 with CUDA available, mlflow 3.17.1.
+- **Start.** `run_g3_search.sh` started at 12:42:29 UTC (pid 23689), disconnect-safe through
+  `setsid nohup`. It runs
+  `scripts/run_g3_local_study.py search --release configs/capsprom_g3_local_study_v1_search_release_v1.yaml --device cuda`,
+  writes the final report to `logs/search_report.json`, and writes its exit code to
+  `logs/exit_code`. One minute later the GPU was at 92% and the first ledger
+  (`cdbprom-anabaena-sp.orig-common-v1`) existed.
+- **Registry.** `capsprom-g3-local-study-v1-search` was added to
+  `manifests/remote_jobs.json` as `running`.
+- **Duration.** About 80 h before pruning (R-283). The GPU stays reserved for the search;
+  the E15 screening and any G1 job wait until it ends. Progress is read with
+  `scripts/run_g3_local_study.py report` on the host, on owner request.
