@@ -7581,3 +7581,19 @@ positives come from the reference, negatives from 1990s GenBank clones.
   of the staged files against the materialization record, readiness refreshed on the
   host plans, and the registry entry.
 - **State.** Nothing was sent or started. No test evaluation.
+
+## R-296 · 2026-11-24 · Search release of the local G3 study authorized
+
+- **Authorization (project owner, 2026-11-24, "Authorize the release").** The owner
+  authorized the search release drafted in R-283.
+  `configs/capsprom_g3_local_study_v1_search_release_v1.yaml` (`5bd28ed1…`) now has
+  status `authorized` and `search_enabled` true; it opens no other gate, and no other
+  field changed. Its pins still match: study contract `e174c721…`, frozen space
+  `b53dea8c…`, training contract v2 `a40f7634…`, materialization record `40fc34b8…`.
+- **Start condition.** The RTX 3060 is held by G1 inner-fold release 3 (R-291), and the
+  20 G1 final fits (R-295) are chained after it. The search starts only when no other job
+  holds the GPU, and never at the same time as the E15 screening (R-272); the owner sets
+  the order. Before the start: the authorizing commit, the LF code archive verified on the
+  host, the copy and recheck of the staged files against the materialization record, and
+  the registry entry.
+- **State.** Nothing was sent or started. No test evaluation.

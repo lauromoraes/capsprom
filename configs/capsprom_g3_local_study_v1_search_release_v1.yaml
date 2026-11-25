@@ -6,9 +6,11 @@
 release:
   name: capsprom-g3-local-study-v1-search-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-11-24'
+  authorization_source: explicit_owner_instruction_authorize_the_release (R-296)
   drafted_on: '2026-11-24'
-  research_log: R-283
+  research_log: R-283, R-296
 
 scope:
   study_contract: configs/capsprom_g3_local_study_v1.yaml
@@ -65,4 +67,4 @@ analysis_after_return: >-
   their own step and release; nothing here reads a test partition.
 
 execution_gates:
-  search_enabled: false
+  search_enabled: true
