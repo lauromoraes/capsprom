@@ -896,10 +896,10 @@
       "configuration": "configs/g1_local_cnnprom_table2_ecoli_v1_final_release_v1.yaml; configs/g1_local_cnnprom_table2_bacillus_v1_final_release_v1.yaml",
       "exit_code_path": "logs/exit_code_final",
       "job_id": "g1-local-table2-final-v1",
-      "last_checked_at_utc": "2026-11-25T10:13:00Z",
+      "last_checked_at_utc": "2026-11-25T10:20:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_final.log",
-      "notes": "R-295, R-298. Same run folder as the G1 inner folds (R-245). Code commit 0dc64ee2 (930 files verified by SHA-256; no CR in configs, src, scripts). All 72 staged training files and fold manifests rechecked against the contract-v2 materialization record (logs/EXPECTED_DATA_SHA256SUMS); no data sent from the workstation. Readiness refreshed on the host: 10 final fits ready per dataset, selected epochs as in R-289; plan states before the refresh kept in logs/. 20 final fits (strategy A), no test file read. Must not share the GPU with the local G3 search (R-283, R-296) or the E15 screening (R-272).",
+      "notes": "R-295, R-298. Same run folder as the G1 inner folds (R-245). Code commit 0dc64ee2 (930 files verified by SHA-256; no CR in configs, src, scripts). All 72 staged training files and fold manifests rechecked against the contract-v2 materialization record (logs/EXPECTED_DATA_SHA256SUMS); no data sent from the workstation. Readiness refreshed on the host: 10 final fits ready per dataset, selected epochs as in R-289; plan states before the refresh kept in logs/. 20 final fits (strategy A), no test file read. Must not share the GPU with the local G3 search (R-283, R-296) or the E15 screening (R-272). Ended 2026-11-25T10:15:37Z with exit 0; 20 of 20 final fits completed, none retried. plan_state.json (74144121... E. coli, 309f2bb9... B. subtilis), mlflow.db (e3ab0b1c...) and run_final.log copied to outputs/remote_snapshots/g1_local_v1/final/ and hash-matched (R-299).",
       "remote_process_id": 18158,
       "result_paths": [
         "outputs/g1_local_v1/table2_ecoli/plan_state.json",
@@ -908,11 +908,11 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-11-25T10:12:34Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-25T10:13:00Z"
+  "updated_at_utc": "2026-11-25T10:20:00Z"
 }

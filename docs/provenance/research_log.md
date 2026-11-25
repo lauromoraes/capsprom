@@ -7655,3 +7655,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `running`.
 - **After return.** The plan states and the MLflow store are copied back hash-checked. The
   final models stay on the host; no test evaluation is enabled.
+
+## R-299 · 2026-11-25 · G1 final-fit releases 1 and 2: outcome
+
+- **Run.** `run_g1_final.sh` (code `0dc64ee2`) ended at 10:15:37 UTC with exit 0, 3 min
+  3 s after its start. The *E. coli* tranche took 1 min 45 s and the *B. subtilis* tranche
+  1 min 18 s; peak memory was about 1.8 GB.
+- **Plans.** All 10 final fits of each dataset are `completed_final_fit_training`, each on
+  the first attempt, at the selected epochs of R-298, on all training rows (3,071 and
+  1,098). Each holds its checkpoint hash, the release hash (`a426976e…` and `cde082fd…`),
+  and its MLflow run. `external_test_accessed` stayed false.
+- **Return.** Copied to `outputs/remote_snapshots/g1_local_v1/final/` and hash-matched with
+  the host: `table2_ecoli/plan_state.json` (`74144121…`),
+  `table2_bacillus/plan_state.json` (`309f2bb9…`), `mlflow.db` (`e3ab0b1c…`), and
+  `run_final.log`. The final models and the inner-fold checkpoints (for strategy C) stay
+  on the host. The registry entry `g1-local-table2-final-v1` is `completed`.
+- **State.** The GPU is idle. Final release 3 (`cnnprom_usual`, 360 fits) stays a draft
+  until the owner authorizes it. No test evaluation: it needs its own contract gate and
+  release.
