@@ -7673,3 +7673,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **State.** The GPU is idle. Final release 3 (`cnnprom_usual`, 360 fits) stays a draft
   until the owner authorizes it. No test evaluation: it needs its own contract gate and
   release.
+
+## R-300 · 2026-11-25 · G1 final-fit release 3 authorized
+
+- **Authorization (project owner, 2026-11-25, "Authorize final release 3").** The owner
+  authorized the `cnnprom_usual` final-fit release drafted in R-294, now that its inner
+  folds have returned complete (R-297).
+  `configs/g1_local_cnnprom_usual_v1_final_release_v1.yaml` (`2f66df4e…`) now has status
+  `authorized` and `final_fits_enabled` true; `external_test_enabled` and
+  `embedding_jobs_enabled` stay false. Its start condition now names R-297, and no other
+  field changed. The contract pin (`c78f03dc…`) still matches.
+- **Scope.** 360 final fits (36 datasets × 10 seeds), strategy A, each at the epoch that
+  `refresh-neural-canonical-readiness` selects from its five inner folds. Rough cost from
+  the inner-fold epoch times: about 35 min of fitting, plus overhead.
+- **Start condition.** The RTX 3060 is idle. The release and the local G3 search (R-296)
+  never share it, and neither runs with the E15 screening (R-272); the owner sets the order.
+  Before the start: the authorizing commit, the LF code archive verified on the host, the
+  data recheck, readiness refreshed on the host plan, and the registry entry.
+- **Tests.** `tests/test_g1_local_contracts.py` now expects all three final-fit releases
+  authorized, each opening only `final_fits_enabled`.
+- **State.** Nothing was sent or started. No test evaluation.

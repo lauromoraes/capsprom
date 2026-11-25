@@ -6,13 +6,13 @@
 release:
   name: g1-local-cnnprom-usual-v1-final-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
-  authorized_on: null
-  authorization_source: null
+  status: authorized
+  authorized_on: '2026-11-25'
+  authorization_source: explicit_owner_instruction_authorize_final_release_3 (R-300)
   drafted_on: '2026-11-24'
-  research_log: R-294
+  research_log: R-294, R-300
   order: 3
-  start_condition_inner_folds: after the inner folds of release 3 (R-291) have returned complete
+  start_condition_inner_folds: inner folds completed in R-297
   transfer_limit: code, contracts, training rows and fold manifests only; no test file, records.csv, or acquired file (docs/regulondb_license_compliance.md, rule 3; R-152, R-172)
 
 scope:
@@ -99,6 +99,6 @@ retention:
   returned_to_workstation: plan_state.json and the MLflow store, checksum-verified; models and checkpoints stay on the host
 
 execution_gates:
-  final_fits_enabled: false
+  final_fits_enabled: true
   external_test_enabled: false
   embedding_jobs_enabled: false

@@ -208,13 +208,9 @@ def test_final_fit_release_targets_its_contract_and_opens_at_most_final_fits(nam
     release = _load(FINAL_RELEASES[name])
     scope = release["scope"]
     gates = release["execution_gates"]
-    if name == "usual":
-        assert release["release"]["status"] == "draft_pending_owner_authorization"
-        assert not any(gates.values())
-    else:  # final releases 1 and 2, authorized in R-295
-        assert release["release"]["status"] == "authorized"
-        assert "R-295" in release["release"]["authorization_source"]
-        assert [gate for gate, open_ in gates.items() if open_] == ["final_fits_enabled"]
+    assert release["release"]["status"] == "authorized"
+    assert ("R-300" if name == "usual" else "R-295") in release["release"]["authorization_source"]
+    assert [gate for gate, open_ in gates.items() if open_] == ["final_fits_enabled"]
     assert scope["execution_contract"] == CONTRACTS[name].as_posix()
     assert scope["execution_contract_sha256"] == sha256_file(CONTRACTS[name])
     assert scope["inner_fold_release"] == RELEASES[name].as_posix()
