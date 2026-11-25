@@ -7693,3 +7693,25 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Tests.** `tests/test_g1_local_contracts.py` now expects all three final-fit releases
   authorized, each opening only `final_fits_enabled`.
 - **State.** Nothing was sent or started. No test evaluation.
+
+## R-301 · 2026-11-25 · G1 final-fit release 3 staged and started
+
+- **Instruction (project owner, 2026-11-25, "Commit and start").** The authorizing commit
+  is `3a3102a` (R-300); it holds only G1 files.
+- **Pre-checks.** The RTX 3060 was idle (0%, 1 MiB) and no capsprom process was running.
+- **Staging in `/mnt/nupeb/dprom/g1_local_v1`.**
+  - **Code.** The LF git archive of `3a3102a` was extracted over the `0dc64ee` tree; 930
+    files were verified by SHA-256, and `CODE_COMMIT` holds the full hash (the earlier one
+    is kept in `logs/`).
+  - **Data.** No data file was sent. The 72 staged training files and fold manifests match
+    the contract-v2 materialization record again.
+  - **Readiness.** `refresh-neural-canonical-readiness` on the host plan (contract
+    `c78f03dc…`) set all 360 final fits to `ready_for_final_fit`; every selected epoch
+    equals the lower median of its five fold best epochs in the plan. The plan state
+    before the refresh is kept in `logs/`. `external_test_accessed` is false.
+- **Start.** `run_g1_final_usual.sh` started at 10:25:25 UTC (pid 19147), disconnect-safe
+  through `setsid nohup`, with its exit code to `logs/exit_code_final_usual`.
+- **Registry.** `g1-local-usual-final-v1` was added to `manifests/remote_jobs.json` as
+  `running`.
+- **After return.** The plan state and the MLflow store are copied back hash-checked; the
+  final models stay on the host. No test evaluation is enabled.
