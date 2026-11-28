@@ -978,9 +978,32 @@
       "started_at_utc": "2026-11-28T18:34:44Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_study_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_g3_local_final_v1/epochs"
+      ],
+      "command": "./run_g3_epochs.sh (PYTHONPATH=src /usr/bin/time -v python scripts/run_g3_local_study.py final --stage epochs --release configs/capsprom_g3_local_final_v1_epochs_release_v1.yaml --device cuda > logs/epochs_report.json)",
+      "configuration": "configs/capsprom_g3_local_final_v1_epochs_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_epochs",
+      "job_id": "capsprom-g3-local-final-v1-epochs",
+      "last_checked_at_utc": "2026-11-28T20:07:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_epochs.log",
+      "notes": "R-308, R-309, R-310. Search run folder (R-245, R-303). Code commit ac23fe84 (935 files verified by SHA-256; no CR in configs, src, scripts). The 72 staged training files and fold manifests match the materialization record; the 36 search ledgers match the lock record (50df756e...); the release was accepted on the host. 1,800 inner folds of the 36 rule-B locks over the 10 run seeds; no final fit, no test file read. About 12 h. Must not share the GPU with the E15 screening (R-272).",
+      "remote_process_id": 178042,
+      "result_paths": [
+        "outputs/capsprom_g3_local_final_v1/plan_state.json",
+        "logs/epochs_report.json",
+        "outputs/capsprom_g3_local_final_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-28T20:05:04Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_study_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-28T18:45:00Z"
+  "updated_at_utc": "2026-11-28T20:07:00Z"
 }

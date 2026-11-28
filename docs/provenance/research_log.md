@@ -8003,3 +8003,27 @@ positives come from the reference, negatives from 1990s GenBank clones.
   verified on the host, the data recheck, the ledger check against the lock record, and
   the registry entry.
 - **State.** Nothing was sent or started. No test evaluation.
+
+## R-310 · 2026-11-28 · G3 epoch selection staged and started
+
+- **Instruction (project owner, 2026-11-28, "Commit and start").** The authorizing commit
+  is `ac23fe8` (R-308, R-309).
+- **Pre-checks.** The RTX 3060 was idle (0%, 1 MiB) and no capsprom process was running,
+  so the E15 screening of R-272 was not running.
+- **Staging in `/mnt/nupeb/dprom/capsprom_g3_local_study_v1`.**
+  - **Code.** The LF git archive of `ac23fe8` was extracted over the `7d2bffb` tree; 935
+    files were verified by SHA-256, and `CODE_COMMIT` holds the full hash (the earlier one
+    is kept in `logs/`).
+  - **Data and locks.** No data file was sent. The 72 staged training files and fold
+    manifests match the materialization record again. On the host, `load_final_stage`
+    accepted the stage-3 contract (`4b5a88f9…`) with all 36 search ledgers matching the
+    lock record. The release (`71881cc0…`) was accepted for `epoch_selection_enabled`,
+    and `prepare` found the materialized files unchanged. There was no earlier stage-3
+    output.
+- **Start.** `run_g3_epochs.sh` started at 20:05:04 UTC (pid 178042), disconnect-safe
+  through `setsid nohup`, with its exit code to `logs/exit_code_epochs`. After 90 s the
+  plan held 2,160 jobs: 1 inner fold completed, 1,799 pending, and 360 final fits blocked
+  pending epoch selection.
+- **Registry.** `capsprom-g3-local-final-v1-epochs` was added to
+  `manifests/remote_jobs.json` as `running`.
+- **Duration.** About 12 h. The GPU stays reserved for this run.
