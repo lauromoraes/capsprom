@@ -7903,3 +7903,19 @@ positives come from the reference, negatives from 1990s GenBank clones.
     inside the frozen space, with consistent boundary axes, and that the plan matches the
     study contract and the draft gates are closed.
 - **State.** No test partition was read. The GPU is idle.
+
+## R-306 · 2026-11-28 · G3 stage-3 contract approved in design
+
+- **Approval (project owner, 2026-11-28, "Aprove").** The owner approved the contract drafted
+  in R-305 as written. `configs/capsprom_g3_local_final_v1.yaml` (`4b5a88f9…`) now has
+  status `design_approved_execution_blocked` and `owner_contract_approval` true. The
+  owner-approval item is removed from `pending`. No other field changed, and its pins
+  still match (study contract `e174c721…`, lock record `50df756e…`).
+- **Gates.** `epoch_selection_enabled`, `final_fits_enabled`, and `test_evaluation_enabled`
+  stay false.
+- **Next.** The final-stage driver (`run_g3_local_study.py final`, with its plan state and
+  tests), then a bounded release for epoch selection, and one for the final fits after
+  the selected epochs have returned.
+- **Tests.** `tests/test_g3_local_final_v1.py` now expects the approved status and the
+  closed execution gates.
+- **State.** Nothing was sent or started. No test partition was read.

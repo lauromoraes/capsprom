@@ -59,8 +59,11 @@ def test_plan_matches_the_study_contract() -> None:
     assert contract["plan"]["total_fits"].startswith("2160")
 
 
-def test_draft_keeps_every_gate_closed() -> None:
+def test_design_approval_keeps_every_execution_gate_closed() -> None:
     contract = _load(CONTRACT)
-    assert contract["contract"]["status"] == "draft_pending_owner_approval"
-    assert not any(contract["execution_gates"].values())
+    assert contract["contract"]["status"] == "design_approved_execution_blocked"
+    assert (contract["contract"]["approved_by"], contract["contract"]["approval_log"]) == ("project_owner", "R-306")
+    gates = contract["execution_gates"]
+    assert gates.pop("owner_contract_approval") is True
+    assert not any(gates.values())
     assert contract["data"]["test_partitions_read"] is False

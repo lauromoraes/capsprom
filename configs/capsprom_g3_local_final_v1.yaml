@@ -2,13 +2,17 @@
 # selection and the final fits of the 36 rule-B locks (log R-305). The study contract is
 # hash-locked, so its final_fits block is executed here, as protocol v6 is executed by its
 # successor (R-292); nothing it fixes changes. The locks come from the committed lock
-# record below. Every gate is closed; each needs an authorized bounded release.
+# record below. Approved in design (R-306); every execution gate is closed, and each needs
+# an authorized bounded release.
 # tests/test_g3_local_final_v1.py checks the pins, the lock record, and the gates.
 contract:
   name: capsprom-g3-local-final-v1
   version: 1.0.0
-  status: draft_pending_owner_approval
+  status: design_approved_execution_blocked
   drafted_on: '2026-11-28'
+  approved_on: '2026-11-28'
+  approved_by: project_owner
+  approval_log: R-306
   research_log: R-305
   experiment: E3
   setting: local
@@ -90,12 +94,11 @@ inference:
   scope: none here; test evaluation of the E3 contrast (the G3 lock against local G1) needs its own contract step, gate, and release, and the test_evaluation_enabled gate of the v6 execution successor (R-293)
 
 pending:
-  - owner approval of this contract in design
   - a final-stage driver (scripts/run_g3_local_study.py final, with its plan state) over ReconFit and run_fixed_epoch_training, with tests
   - an authorized bounded release for each gate below
 
 execution_gates:
-  owner_contract_approval: false
+  owner_contract_approval: true
   epoch_selection_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false
