@@ -7762,3 +7762,82 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Duration.** About 80 h before pruning (R-283). The GPU stays reserved for the search;
   the E15 screening and any G1 job wait until it ends. Progress is read with
   `scripts/run_g3_local_study.py report` on the host, on owner request.
+
+## R-304 · 2026-11-28 · Local G3 search: outcome and rule-B locks
+
+- **Run.** `run_g3_search.sh` (code `a863ad11`) ran from 2026-11-25T12:42:29Z to
+  2026-11-27T23:43:47Z, 59 h 01 min of wall clock, and ended with exit 0. Peak memory was
+  2.2 GB. All 36 studies finished with 50 trials each, none running. Across the studies,
+  7,146 fits ran out of a maximum of 9,000, and pruning stopped the rest. The estimate was
+  about 80 h (R-283). The GPU was idle afterwards and no capsprom process was left.
+- **Return (release R-283, owner instruction "Log and commit").** The 36 ledgers, the
+  MLflow store (`440cf2b9…`), `logs/search_report.json` (`6ae53ca8…`), and `run.log` were
+  copied to `outputs/remote_snapshots/capsprom_g3_local_study_v1/`. All 39 files match the
+  host checksum list `logs/RETURN_SHA256SUMS`. The per-fit results and checkpoints, 214 GB,
+  stay in the host run folder. The registry entry `capsprom-g3-local-study-v1-search` is
+  `completed`.
+- **Rule-B locks (inner validation only; nothing here is a test result or a performance
+  claim).** The value of a selected trial is optimistic, since it is a maximum over the
+  trials of its own study on the same five folds (specs/modeling_methodology.md, the
+  stage table). Each lock is the rule-B choice from the report: the smallest eligible
+  trial within delta of the best.
+
+  | Dataset | Completed / pruned | Fits | Lock trial | Lock inner MCC | Best inner MCC | Parameters, lock (best) | Lock configuration (filters, kernel, primary channels, dim, kernel, stride, routing, gradient, learning rate, batch) | Ledger |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | `cdbprom-anabaena-sp` | 24 / 26 | 188 | 23 | 0.856 | 0.860 | 382,671 (485,039) | 224, 13, 13, 11, 7, 2, 3, full, 0.0007451, 32 | `14569b5d…` |
+  | `cdbprom-bacillus-amyloliquefaciens` | 31 / 19 | 203 | 35 | 0.724 | 0.731 | 669,744 (778,000) | 288, 13, 18, 8, 9, 1, 2, final, 0.0006747, 64 | `bf1abaa8…` |
+  | `cdbprom-chlamydophila-pneumoniae` | 30 / 20 | 204 | 34 | 0.808 | 0.818 | 818,479 (942,405) | 288, 11, 13, 11, 13, 1, 3, final, 0.0007023, 32 | `0f26552a…` |
+  | `cdbprom-corynebacterium-glutamicum` | 31 / 19 | 203 | 27 | 0.900 | 0.908 | 666,757 (738,138) | 224, 13, 15, 11, 9, 1, 4, full, 0.0007561, 32 | `392811e8…` |
+  | `cdbprom-helicobacter-pylori` | 22 / 28 | 174 | 7 | 0.949 | 0.956 | 691,158 (1,608,822) | 384, 9, 15, 10, 9, 2, 4, final, 0.0006685, 64 | `5c4d0b6f…` |
+  | `cdbprom-klebisiella-pneumoniae` | 36 / 14 | 220 | 12 | 0.867 | 0.875 | 635,704 (1,209,024) | 288, 11, 19, 8, 7, 1, 4, final, 0.0005371, 32 | `0e218f27…` |
+  | `cdbprom-mycrobacterium-tuberculosis` | 19 / 31 | 171 | 4 | 0.900 | 0.905 | 735,596 (1,706,955) | 352, 13, 14, 10, 9, 1, 3, final, 0.0006628, 64 | `e6486e88…` |
+  | `cdbprom-pseudonomas-aeruginosa` | 27 / 23 | 197 | 4 | 0.822 | 0.828 | 735,596 (883,930) | 352, 13, 14, 10, 9, 1, 3, final, 0.0006628, 64 | `39e7da72…` |
+  | `cdbprom-salmonella-typhimurium` | 23 / 27 | 179 | 39 | 0.885 | 0.893 | 484,680 (542,933) | 352, 13, 13, 8, 7, 1, 3, final, 0.000742, 64 | `15841759…` |
+  | `cdbprom-streptomyces-coelicolor` | 24 / 26 | 180 | 4 | 0.881 | 0.890 | 735,596 (1,134,400) | 352, 13, 14, 10, 9, 1, 3, final, 0.0006628, 64 | `08b7e672…` |
+  | `cdbprom-synechocistis` | 33 / 17 | 205 | 17 | 0.900 | 0.904 | 693,580 (1,612,332) | 320, 13, 14, 10, 9, 1, 2, final, 0.0006627, 32 | `c00c75bf…` |
+  | `cnnprom-bacillus-subtilis` | 30 / 20 | 202 | 31 | 0.848 | 0.857 | 865,179 (1,418,378) | 288, 13, 17, 11, 9, 1, 4, final, 0.0007227, 32 | `a912e7db…` |
+  | `cnnprom-ecoli-sigma70` | 34 / 16 | 216 | 33 | 0.818 | 0.827 | 1,172,096 (1,296,536) | 288, 9, 28, 8, 11, 1, 3, full, 0.0006512, 64 | `99061e40…` |
+  | `ipro-mp-01-acinetobacter-baumannii-atcc-17978` | 23 / 27 | 181 | 4 | 0.839 | 0.846 | 735,596 (1,838,188) | 352, 13, 14, 10, 9, 1, 3, final, 0.0006628, 64 | `294622e6…` |
+  | `ipro-mp-02-bradyrhizobium-japonicum-usda-110` | 31 / 19 | 205 | 4 | 0.549 | 0.559 | 735,596 (1,834,410) | 352, 13, 14, 10, 9, 1, 3, final, 0.0006628, 64 | `b4ed2091…` |
+  | `ipro-mp-03-burkholderia-cenocepacia-j2315` | 33 / 17 | 209 | 7 | 0.771 | 0.778 | 691,158 (1,041,624) | 384, 9, 15, 10, 9, 2, 4, final, 0.0006685, 64 | `a3b6ab9b…` |
+  | `ipro-mp-04-campylobacter-jejuni-rm1221` | 28 / 22 | 202 | 3 | 0.835 | 0.841 | 1,209,024 (1,902,714) | 288, 9, 36, 8, 7, 1, 4, final, 0.0005821, 32 | `ee5589f0…` |
+  | `ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116` | 32 / 18 | 204 | 47 | 0.819 | 0.828 | 558,255 (873,766) | 256, 13, 13, 11, 7, 1, 3, final, 0.0007496, 32 | `2880cd15…` |
+  | `ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176` | 33 / 17 | 213 | 15 | 0.826 | 0.835 | 864,532 (1,199,795) | 224, 13, 18, 10, 13, 1, 4, full, 0.0007628, 32 | `6e5076d3…` |
+  | `ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168` | 28 / 22 | 194 | 4 | 0.832 | 0.842 | 735,596 (1,597,266) | 352, 13, 14, 10, 9, 1, 3, final, 0.0006628, 64 | `5c97bbdf…` |
+  | `ipro-mp-08-corynebacterium-diphtheriae-nctc-13129` | 23 / 27 | 185 | 49 | 0.895 | 0.903 | 1,130,392 (1,268,032) | 224, 13, 39, 8, 7, 1, 3, final, 0.0007075, 32 | `2a2459b3…` |
+  | `ipro-mp-09-corynebacterium-glutamicum-atcc-13032` | 32 / 18 | 206 | 7 | 0.910 | 0.918 | 691,158 (1,728,216) | 384, 9, 15, 10, 9, 2, 4, final, 0.0006685, 64 | `9998b5c7…` |
+  | `ipro-mp-10-escherichia-coli-k-12-mg1655` | 34 / 16 | 210 | 21 | 0.549 | 0.556 | 1,141,522 (1,601,227) | 288, 9, 22, 11, 9, 1, 2, full, 0.0005517, 64 | `1f1d0358…` |
+  | `ipro-mp-11-haloferax-volcanii-ds2` | 37 / 13 | 219 | 32 | 0.914 | 0.915 | 571,712 (666,040) | 352, 13, 12, 8, 11, 1, 2, final, 0.0005474, 64 | `2445c18b…` |
+  | `ipro-mp-12-helicobacter-pylori-26695` | 27 / 23 | 197 | 4 | 0.882 | 0.889 | 735,596 (943,964) | 352, 13, 14, 10, 9, 1, 3, final, 0.0006628, 64 | `48eed30a…` |
+  | `ipro-mp-13-nostoc-sp-pcc-7120` | 26 / 24 | 192 | 7 | 0.868 | 0.874 | 691,158 (735,596) | 384, 9, 15, 10, 9, 2, 4, final, 0.0006685, 64 | `4c7a383e…` |
+  | `ipro-mp-14-paenibacillus-riograndensis-sbr5` | 29 / 21 | 197 | 42 | 0.620 | 0.628 | 853,760 (959,000) | 320, 9, 24, 8, 7, 1, 2, final, 0.0005946, 32 | `172d9e85…` |
+  | `ipro-mp-15-pseudomonas-putida-kt2440` | 32 / 18 | 206 | 28 | 0.411 | 0.411 | 1,294,456 (1,294,456) | 448, 9, 23, 8, 11, 1, 2, final, 0.0006009, 64 | `a380d43b…` |
+  | `ipro-mp-16-shigella-flexneri-5a-m90t` | 24 / 26 | 182 | 7 | 0.721 | 0.727 | 691,158 (1,839,050) | 384, 9, 15, 10, 9, 2, 4, final, 0.0006685, 64 | `e9311704…` |
+  | `ipro-mp-17-sinorhizobium-meliloti-1021` | 36 / 11 | 216 | 41 | 0.494 | 0.497 | 1,077,395 (1,165,274) | 320, 9, 27, 9, 7, 1, 4, full, 0.0005611, 64 | `6211b55e…` |
+  | `ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2` | 30 / 20 | 200 | 24 | 0.895 | 0.903 | 930,730 (1,423,378) | 256, 9, 26, 9, 7, 1, 2, final, 0.0005446, 32 | `a506333e…` |
+  | `ipro-mp-19-staphylococcus-epidermidis-atcc-12228` | 25 / 25 | 181 | 30 | 0.893 | 0.898 | 585,472 (735,596) | 224, 13, 16, 10, 7, 1, 3, final, 0.0005861, 64 | `8782968c…` |
+  | `ipro-mp-20-synechococcus-elongatus-pcc-7942` | 24 / 26 | 182 | 9 | 0.640 | 0.647 | 873,766 (3,194,147) | 224, 13, 18, 11, 11, 1, 4, final, 0.000764, 32 | `7f14ae2b…` |
+  | `ipro-mp-21-thermococcus-kodakarensis-kod1` | 32 / 18 | 206 | 46 | 0.886 | 0.891 | 612,940 (709,450) | 320, 13, 14, 10, 7, 1, 3, final, 0.0006595, 32 | `e5f7faaf…` |
+  | `ipro-mp-22-xanthomonas-campestris-pv-campestris-b100` | 31 / 19 | 203 | 26 | 0.856 | 0.858 | 876,144 (1,104,138) | 288, 9, 26, 8, 7, 1, 4, final, 0.0005533, 32 | `2ff336d3…` |
+  | `ipro-mp-23-bacillus-subtilis-subsp-subtilis-168` | 34 / 16 | 214 | 35 | 0.831 | 0.835 | 745,946 (1,113,159) | 256, 11, 14, 11, 11, 1, 3, final, 0.0007538, 32 | `93092de9…` |
+
+- **Reading.**
+  - In every study the lock lies within 0.01 MCC of the best trial (median gap 0.007,
+    largest 0.0099). It is often much smaller than the best trial, for example 735,596
+    against 1,838,188 parameters on iPro-MP 01.
+  - Lock inner MCC ranges from 0.411 (iPro-MP 15, *P. putida*) to 0.949 (CDBProm
+    *H. pylori*). It is below 0.56 on iPro-MP 02, 10, 15, and 17, the datasets where the G1
+    inner MCC was also low (R-297).
+  - The 10 unpruned start-up trials have the same configuration in all 36 studies: their
+    ledgers hold one configuration per trial number from 0 to 9, and 8 or more from trial
+    10 on. Fourteen locks are start-up trials: trial 4 on 7 studies, trial 7 on 5, and
+    trials 3 and 9 on one each. The other 22 locks are distinct TPE trials.
+  - Boundary axes. `primary_stride` and `batch_size` have two values each in the frozen
+    space, so every lock lies on their boundary by construction. Of the axes with more than
+    two values, the lock is on the boundary of `convolution_kernel` (9 or 13 of 9, 11, 13)
+    in 33 studies, `routing_iterations` in 20, `primary_dim` in 18, `primary_kernel` in 12,
+    `convolution_filters` in 6, and `primary_channels` in 1. The space is fixed by its
+    contract (R-279); nothing here changes it.
+- **What this decides.** The 36 locks are fixed by the rule-B record, each with its
+  ledger hash. They feed the G3 epoch selection and final fits, which need their own
+  contract step and release. No test partition was read.
