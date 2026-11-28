@@ -7841,3 +7841,65 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **What this decides.** The 36 locks are fixed by the rule-B record, each with its
   ledger hash. They feed the G3 epoch selection and final fits, which need their own
   contract step and release. No test partition was read.
+
+## R-305 · 2026-11-28 · G3 search: correction, R-121 reruns on iPro-MP 17, lock record, and the stage-3 contract drafted
+
+- **Correction to R-304.** R-304 left out three failed trials. On iPro-MP 17
+  (*S. meliloti*), trials 11, 12, and 25 failed on fold 4 with `CUDA out of memory`. The
+  search process then held about 8.6 GB of the 11.6 GB GPU. The study had 36 completed,
+  11 pruned, and 3 failed trials, not 36 and 11 alone. The other 35 studies had no failed
+  trial. On folds 0 to 3 the three trials scored 0.508 to 0.513, above the best completed
+  trial (0.497), so they could have changed the lock.
+- **Reruns (owner instruction, 2026-11-28, "Rode novamente os trials").** An out-of-memory
+  failure is an infrastructure failure under R-121 rule 1 (protocol v6
+  `failure_types.infrastructure`): the same configuration and seed may be rerun, with the
+  reason recorded.
+  - **Code.** `search.rerun_infrastructure_failure` and `run_g3_local_study.py rerun-failed`
+    (commit `7d2bffb`) fit only the missing folds of one failed trial. They record the
+    earlier error and the reason in `infrastructure_reruns`. The trial keeps
+    `sampler_state: failed`, so a resumed study replays as the sampler ran. Tests cover
+    the rerun, the replay, a second failure, and the refusals.
+  - **Run.** In the search run folder, with the code verified (930 files) and the data
+    rechecked, `run_g3_rerun.sh` ran from 18:34:44 to 18:39:30 UTC with exit 0. Each trial
+    ran in a fresh process on an idle GPU, with
+    `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, which allocates memory differently
+    but computes the same thing. The ledger before the reruns is kept on the host
+    (`6211b55e…`).
+  - **Outcome.** All three completed. Fold 4 scored 0.428 to 0.437, so their five-fold means
+    are 0.4954, 0.4960, and 0.4930. These are within delta of the best (trial 43, 0.4975)
+    but larger than the lock (1.85 to 2.07 million parameters against 1,077,395). The
+    rule-B lock of iPro-MP 17 stays trial 41 (0.4942). It now has 39 completed and 11
+    pruned trials, 219 fits, ledger `3bff99d4…`. The other 35 studies are unchanged.
+  - **Return.** The ledger, the MLflow store (`74aba84f…`), the three rerun reports, and the
+    run log are in `outputs/remote_snapshots/capsprom_g3_local_study_v1/`, hash-matched
+    with the host. The copies from before the reruns are kept under `rerun_r305/`. The
+    registry entry is `capsprom-g3-local-study-v1-rerun-r121`, `completed`.
+- **Lock record.** `manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json`
+  (`50df756e…`) is the hashed record of the 36 locks, which specs/modeling_methodology.md
+  ("One opening") asks for before any test opening. It is built from the report written
+  after the last rerun. Each lock entry carries its ledger hash, checked against the
+  returned ledger. The record also holds the hashes of the search report, of the report
+  before the reruns, and of the MLflow store, and the rerun record.
+- **Stage-3 contract drafted (owner instruction, 2026-11-28, "Rascunhar o contrato dos fits
+  finais do G3").** `configs/capsprom_g3_local_final_v1.yaml`, status
+  `draft_pending_owner_approval`, with every gate closed. The study contract is
+  hash-locked, so this contract executes its `final_fits` block, as the v6 execution
+  successor does for protocol v6 (R-292). It pins the study contract, the lock record,
+  the frozen space, training contract v2, and the materialization record.
+  - **Epoch selection.** For each dataset and each of the ten run seeds: five inner folds
+    with the training path of the search (`ReconFit`), at most 50 epochs, patience 15, then
+    `lower_median_fold_best_epoch`. Fold checkpoints are kept for sensitivity C. Seed 42
+    is rerun, not reused, and its comparison with the search fits is logged.
+  - **Final fits.** Strategy A: all training rows for the selected epoch count, keeping
+    the last-epoch weights (`run_fixed_epoch_training`).
+  - **Plan.** 1,800 inner fits and 360 final fits, 2,160 in all, as the study contract
+    plans. Rough cost 13 to 15 h, from the lock fits in the search store.
+  - **Gates.** `epoch_selection_enabled` and `final_fits_enabled` are separate, as for G1.
+    `test_evaluation_enabled` stays closed and needs its own step.
+  - **Pending.** Owner approval in design, the final-stage driver with tests, and a
+    release per gate.
+  - **Tests.** `tests/test_g3_local_final_v1.py` checks the pins against the study
+    contract. It also checks one rule-B lock per dataset, in training-contract order,
+    inside the frozen space, with consistent boundary axes, and that the plan matches the
+    study contract and the draft gates are closed.
+- **State.** No test partition was read. The GPU is idle.

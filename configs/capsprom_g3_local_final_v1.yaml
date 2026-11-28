@@ -1,0 +1,101 @@
+# Execution contract for stage 3 of configs/capsprom_g3_local_study_v1.yaml: per-seed epoch
+# selection and the final fits of the 36 rule-B locks (log R-305). The study contract is
+# hash-locked, so its final_fits block is executed here, as protocol v6 is executed by its
+# successor (R-292); nothing it fixes changes. The locks come from the committed lock
+# record below. Every gate is closed; each needs an authorized bounded release.
+# tests/test_g3_local_final_v1.py checks the pins, the lock record, and the gates.
+contract:
+  name: capsprom-g3-local-final-v1
+  version: 1.0.0
+  status: draft_pending_owner_approval
+  drafted_on: '2026-11-28'
+  research_log: R-305
+  experiment: E3
+  setting: local
+  group: G3
+  executes: configs/capsprom_g3_local_study_v1.yaml (final_fits block)
+  confirmatory_use_enabled: false
+
+inherits:
+  study_contract: configs/capsprom_g3_local_study_v1.yaml
+  study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+
+locks:
+  source: the 36 dataset entries of the lock record (rule B of M-17, delta 0.01, R-304)
+  configuration_per_dataset: the lock config of its entry, built through recon_global.model_contract("capsprom", config, training); the fixed axes of the frozen space apply
+  learning_rate_and_batch_size: from the lock config, as in the search
+  infrastructure_reruns: on iPro-MP 17, trials 11, 12, and 25 failed on fold 4 with CUDA out of memory and were rerun under R-121 rule 1 (R-305); all three completed and the lock (trial 41) is unchanged
+  changes_allowed: none; a different lock needs a new lock record and a new version of this contract
+
+data:
+  datasets: all 36 of the training contract, in its order (30 primary, 6 sensitivity reported apart)
+  inner_folds: [0, 1, 2, 3, 4]
+  training_rows: the materialized contract-v2 training file of each dataset, checked against the materialization record before the first fit
+  test_partitions_read: false
+
+epoch_selection:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # run seeds of the study and training contracts
+  unit: one dataset, its lock, one seed
+  fits: 5 inner folds, each training on the other four folds and validating on its own, with the training path of the search (recon_global.ReconFit, runner contract version as in the search)
+  maximum_epochs: 50
+  patience: 15
+  rule: lower_median_fold_best_epoch of the five folds (the epoch rule of the study and training contracts)
+  checkpoints: each fold's best-MCC checkpoint is kept, for sensitivity C
+  seed_42: >-
+    Seed 42 is rerun like the others, not reused from the search. Its fold best epochs and
+    MCC are compared with the locked trial's search fits and the comparison is logged; a
+    difference (GPU nondeterminism) is reported, not a failure, and the rerun is the one used.
+
+final_fits:
+  unit: one dataset, its lock, one seed
+  strategy: A, primary; the lock trained on all training rows for the selected epoch count, keeping the weights of the last epoch (neural_training.run_fixed_epoch_training)
+  sensitivity_c: >-
+    The mean positive score of the five fold checkpoints of the same seed (R-189). It
+    trains nothing here; it is computed at test evaluation from the kept checkpoints.
+  validation_data: none
+
+plan:
+  inner_fits: 1800 (36 datasets x 10 seeds x 5 folds)
+  final_fits: 360 (36 datasets x 10 seeds)
+  total_fits: 2160, the final_fits count of the study contract
+  order: dataset order of the training contract, then seed, then fold; the final fit of a dataset and seed follows its five folds only once its release is open
+  resume: a plan state rewritten atomically after each fit; a rerun skips completed fits
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (protocol v6 failure types, R-121)
+
+cost_estimate:
+  inner_fits: >-
+    about 12 h on one RTX 3060: the mean fit time of each lock in its own search fits
+    (MLflow store of R-304) sums to 864 s over the 36 datasets, times 5 folds and 10 seeds
+  final_fits: about 1 to 2 h; each trains on all rows for the selected epoch count only
+  total: about 13 to 15 h, rough
+
+execution:
+  host: bioserver03
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_local_study_v1 (the search run folder, R-245; its staged training files and the search checkpoints stay)
+  output_root: outputs/capsprom_g3_local_final_v1
+  tracking_uri: sqlite:///outputs/capsprom_g3_local_final_v1/mlflow.db
+  policy: configs/capsprom_remote_usage_policy_v3.yaml
+  gpu_sharing: never with another run
+  returned_to_workstation: the plan state and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+
+inference:
+  scope: none here; test evaluation of the E3 contrast (the G3 lock against local G1) needs its own contract step, gate, and release, and the test_evaluation_enabled gate of the v6 execution successor (R-293)
+
+pending:
+  - owner approval of this contract in design
+  - a final-stage driver (scripts/run_g3_local_study.py final, with its plan state) over ReconFit and run_fixed_epoch_training, with tests
+  - an authorized bounded release for each gate below
+
+execution_gates:
+  owner_contract_approval: false
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

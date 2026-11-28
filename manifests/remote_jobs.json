@@ -955,9 +955,32 @@
       "started_at_utc": "2026-11-25T12:42:29Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_study_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_g3_local_study_v1/search"
+      ],
+      "command": "./run_g3_rerun.sh (for trials 11, 12, 25 of ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1: PYTHONPATH=src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/run_g3_local_study.py rerun-failed --release configs/capsprom_g3_local_study_v1_search_release_v1.yaml --dataset <dataset> --trial <n> --reason <R-121 rule 1>)",
+      "configuration": "configs/capsprom_g3_local_study_v1_search_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_rerun",
+      "job_id": "capsprom-g3-local-study-v1-rerun-r121",
+      "last_checked_at_utc": "2026-11-28T18:45:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_rerun.log",
+      "notes": "R-305. Same run folder as the search. Code commit 7d2bffb4 (930 files verified by SHA-256); data rechecked against the materialization record; ledger before the reruns kept in logs/ (6211b55e...). Three R-121 rule 1 reruns of fold 4 after CUDA out of memory in the search process. Ended 2026-11-28T18:39:30Z with exit 0; all three trials completed. Ledger (3bff99d4...), mlflow.db (74aba84f...) and the rerun reports copied to outputs/remote_snapshots/capsprom_g3_local_study_v1/ and hash-matched.",
+      "remote_process_id": 176626,
+      "result_paths": [
+        "outputs/capsprom_g3_local_study_v1/search/ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1/ledger.json",
+        "logs/rerun_report_25.json",
+        "outputs/capsprom_g3_local_study_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-28T18:34:44Z",
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_study_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-28T17:30:00Z"
+  "updated_at_utc": "2026-11-28T18:45:00Z"
 }
