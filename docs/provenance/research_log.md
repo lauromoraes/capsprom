@@ -7961,3 +7961,45 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - **`make check`.** 737 passed.
 - **State.** Not run on the host. Both gates stay closed; each stage needs a bounded
   release.
+
+## R-308 · 2026-11-28 · G3 epoch-selection release drafted
+
+- **Request (project owner, 2026-11-28, "Draft the release").** The release is a draft
+  only. Nothing was sent or started.
+- **Release.** `configs/capsprom_g3_local_final_v1_epochs_release_v1.yaml` (`7b9f8680…`),
+  status `draft_pending_owner_authorization`, with every gate false. Once authorized it
+  opens only `epoch_selection_enabled` of the stage-3 contract (`4b5a88f9…`), through
+  `scripts/run_g3_local_study.py final --stage epochs --release`. It also pins the lock
+  record (`50df756e…`).
+- **Scope.**
+  - The 1,800 inner folds of the 36 locks over the ten run seeds. Each final-fit job
+    becomes `ready_for_final_fit`; no final fit and no test evaluation.
+  - About 12 h, rough, on bioserver03, in the search run folder, with output under
+    `outputs/capsprom_g3_local_final_v1`.
+- **Data and code.** No file is sent from the workstation. The training files already in
+  the run folder (R-303) are rechecked against the materialization record, and the
+  driver refuses to start if a search ledger differs from the lock record. The code is
+  an LF git archive of the authorizing commit, verified file by file.
+- **Start condition.** The GPU is free, and the E15 screening of R-272 does not run at
+  the same time. The owner sets the order.
+- **Return.** The plan state, the stage report with the seed-42 comparison, and the MLflow
+  store, with checksums. The fold checkpoints stay on the host. The selected epochs are
+  logged and feed the final-fit release.
+- **Tests.** `tests/test_g3_local_final_v1.py` checks that the release targets the
+  contract hash, the lock record, and the seeds, and that it is refused while in draft. A
+  copy with only `epoch_selection_enabled` open is accepted for that gate and refused for
+  the final fits.
+
+## R-309 · 2026-11-28 · G3 epoch-selection release authorized
+
+- **Authorization (project owner, 2026-11-28, "Authorize it").** The owner authorized the
+  release drafted in R-308.
+  `configs/capsprom_g3_local_final_v1_epochs_release_v1.yaml` (`71881cc0…`) now has status
+  `authorized` and `epoch_selection_enabled` true. `final_fits_enabled` and
+  `test_evaluation_enabled` stay false, and no other field changed. Its pins still match:
+  stage-3 contract `4b5a88f9…` and lock record `50df756e…`.
+- **Start condition.** The RTX 3060 is idle. The run never shares it with the E15
+  screening (R-272). Before the start come the authorizing commit, the LF code archive
+  verified on the host, the data recheck, the ledger check against the lock record, and
+  the registry entry.
+- **State.** Nothing was sent or started. No test evaluation.
