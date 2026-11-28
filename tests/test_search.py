@@ -145,3 +145,54 @@ def test_reference_capsprom_is_reachable_and_counted():
     }  # fmt: skip
     assert space.decode(space.encode(reference)) == reference
     assert space.parameter_count(reference) == 869_888
+
+
+def test_infrastructure_rerun_completes_a_failed_trial_and_replays(tmp_path):
+    from capsprom.search import rerun_infrastructure_failure
+
+    def flaky(config, dataset, fold):
+        if config == MATCHED and dataset == "b" and fold == 4:
+            raise RuntimeError("CUDA out of memory")
+        return _fit(config, dataset, fold)
+
+    path = tmp_path / "l.json"
+    settings = _settings(trials=6)
+    before = run_search(settings, CNN, path, flaky)
+    assert before["trials"][1]["state"] == "failed"
+    with pytest.raises(ValueError, match="needs its reason"):
+        rerun_infrastructure_failure(settings, CNN, path, _fit, 1, " ")
+    with pytest.raises(ValueError, match="not a failed trial"):
+        rerun_infrastructure_failure(settings, CNN, path, _fit, 0, "out of memory")
+    calls = []
+
+    def counted(config, dataset, fold):
+        calls.append((dataset, fold))
+        return _fit(config, dataset, fold)
+
+    after = rerun_infrastructure_failure(settings, CNN, path, counted, 1, "out of memory, R-121 rule 1")
+    trial = after["trials"][1]
+    assert calls == [("b", 4), ("c", 4)]
+    assert (trial["state"], trial["sampler_state"], trial["error"]) == ("completed", "failed", None)
+    assert "out of memory" in trial["infrastructure_reruns"][0]["error"]
+    assert trial["value"] == trial["rung_scores"]["5"]
+    assert after["fits_completed"] == before["fits_completed"] + 2
+    assert [t["point"] for t in after["trials"]] == [t["point"] for t in before["trials"]]
+    assert run_search(settings, CNN, path, _fit) == after  # the resumed study still replays
+    assert select_lock(after, 1.0)["eligible_trials"].count(1) == 1
+
+
+def test_infrastructure_rerun_that_fails_again_stays_failed(tmp_path):
+    from capsprom.search import rerun_infrastructure_failure
+
+    def broken(config, dataset, fold):
+        if config == MATCHED and dataset == "b":
+            raise RuntimeError("CUDA out of memory")
+        return _fit(config, dataset, fold)
+
+    path = tmp_path / "l.json"
+    settings = _settings(trials=3)
+    run_search(settings, CNN, path, broken)
+    ledger = rerun_infrastructure_failure(settings, CNN, path, broken, 1, "out of memory")
+    trial = ledger["trials"][1]
+    assert trial["state"] == "failed" and "out of memory" in trial["error"]
+    assert len(trial["infrastructure_reruns"]) == 1

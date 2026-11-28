@@ -171,8 +171,8 @@ def _replay(study, space: UnitCubeSpace, ledger: Mapping[str, Any]):
             trial.report(score, int(rung))
         if record["state"] == "running":
             open_trial = trial
-        else:
-            _finish(study, trial, record)
+        else:  # the sampler saw a rerun infrastructure failure as failed (R-121 rule 1)
+            _finish(study, trial, {**record, "state": record.get("sampler_state", record["state"])})
     return open_trial
 
 
@@ -282,6 +282,66 @@ def run_search(
                         _finish(study, trial, record)
                         break
             trial = None
+
+
+def rerun_infrastructure_failure(
+    settings: SearchSettings,
+    space: UnitCubeSpace,
+    ledger_path: Path,
+    fit: Fit,
+    number: int,
+    reason: str,
+) -> dict[str, Any]:
+    """Rerun the missing fits of one failed trial with its configuration (R-121 rule 1).
+
+    An infrastructure failure (out of memory, I/O, host loss) may be rerun with the same
+    configuration and seed, with the reason recorded; it is not a substitution. Only the
+    folds the trial lacks are fitted, and rungs and pruning follow the search rules. The
+    trial keeps `sampler_state: failed`, so a resumed study replays as the sampler ran.
+    A second failure leaves the trial failed with both errors recorded.
+    """
+
+    if not reason.strip():
+        raise ValueError("an infrastructure rerun needs its reason")
+    with _claimed(ledger_path.with_suffix(".lock")):
+        ledger = load_or_create_ledger(ledger_path, settings, space)
+        if not 0 <= number < len(ledger["trials"]) or ledger["trials"][number]["state"] != "failed":
+            raise ValueError(f"trial {number} is not a failed trial of this ledger")
+        record = ledger["trials"][number]
+        record.setdefault("infrastructure_reruns", []).append({"error": record["error"], "reason": reason})
+        record["sampler_state"] = "failed"
+        write_json_atomic(ledger_path, ledger)
+        state = "running"
+        for fold in range(settings.folds):
+            for dataset in settings.datasets:
+                if str(fold) in record["fold_scores"].get(dataset, {}):
+                    continue
+                try:
+                    score = float(fit(record["config"], dataset, fold))
+                except Exception as exc:
+                    record["error"] = f"{dataset} fold {fold}: {type(exc).__name__}: {exc}"
+                    write_json_atomic(ledger_path, ledger)
+                    return ledger
+                record["fold_scores"].setdefault(dataset, {})[str(fold)] = score
+                ledger["fits_completed"] += 1
+                write_json_atomic(ledger_path, ledger)
+            rung = fold + 1
+            if rung in settings.rungs and _fold_done(record, settings, fold):
+                if str(rung) not in record["rung_scores"]:
+                    record["rung_scores"][str(rung)] = trial_score(record, settings, rung)
+                if rung == settings.folds:
+                    state = "completed"
+                elif _should_prune(ledger, record, rung, settings):
+                    state = "pruned"
+                if state != "running":
+                    break
+        record.update(
+            state=state,
+            value=record["rung_scores"][str(settings.folds)] if state == "completed" else None,
+            error=None,
+        )
+        write_json_atomic(ledger_path, ledger)
+        return ledger
 
 
 def select_lock(ledger: Mapping[str, Any], delta: float) -> dict[str, Any]:
