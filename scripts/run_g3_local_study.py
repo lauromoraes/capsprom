@@ -6,6 +6,10 @@
           the fits of this call across datasets.
   rerun-failed: R-121 rule 1; refits the missing folds of one failed trial of one dataset
           with its configuration and records the reason (search_enabled, as for search).
+  final:  stage 3 under configs/capsprom_g3_local_final_v1.yaml (R-305, R-306):
+          --stage epochs runs the per-seed inner folds (epoch_selection_enabled),
+          --stage final the ready final fits (final_fits_enabled), --stage report trains
+          nothing and adds the seed-42 comparison with the search fits.
   report: per-dataset trial counts and, for a finished study, the rule-B lock; trains nothing.
 
 Only materialized training files of training contract v2 are read, checked against its
@@ -23,6 +27,7 @@ from capsprom.search import rerun_infrastructure_failure, run_search
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = Path("configs/capsprom_g3_local_study_v1.yaml")
+FINAL = Path("configs/capsprom_g3_local_final_v1.yaml")
 
 
 def report(study_path: Path, root: Path) -> dict[str, object]:
@@ -66,6 +71,25 @@ def rerun_failed(args: argparse.Namespace, root: Path) -> None:
     )  # fmt: skip
 
 
+def final(args: argparse.Namespace, root: Path) -> dict[str, object]:
+    from capsprom import g3_final
+
+    stage = g3_final.load_final_stage(root / args.contract, root)
+    if args.stage == "report":
+        plan = g3_final.load_or_create_plan(stage)
+        return {**g3_final.plan_report(plan), "seed_42": g3_final.seed_42_comparison(stage, plan)}
+    gate = "epoch_selection_enabled" if args.stage == "epochs" else "final_fits_enabled"
+    release = stage.gate(gate, args.release)
+    g3_final.prepare(stage, root)
+    if args.stage == "epochs":
+        fit = g3_final.recon_inner_fit(stage, root, device=args.device, release_sha256=release)
+        plan = g3_final.run_epoch_selection(stage, fit, release_sha256=release, max_fits=args.max_fits)
+    else:
+        fit = g3_final.recon_final_fit(stage, root, device=args.device, release_sha256=release)
+        plan = g3_final.run_final_fits(stage, fit, release_sha256=release, max_fits=args.max_fits)
+    return g3_final.plan_report(plan)
+
+
 def main(argv: list[str] | None = None, root: Path = ROOT) -> dict[str, object]:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -82,8 +106,18 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> dict[str, object]:
     rerun.add_argument("--trial", type=int, required=True)
     rerun.add_argument("--reason", required=True)
     rerun.add_argument("--device", default="cuda")
+    stage3 = commands.add_parser("final")
+    stage3.add_argument("--contract", type=Path, default=FINAL)
+    stage3.add_argument("--stage", choices=("epochs", "final", "report"), required=True)
+    stage3.add_argument("--release", type=Path)
+    stage3.add_argument("--max-fits", type=int)
+    stage3.add_argument("--device", default="cuda")
     commands.add_parser("report").add_argument("--study", type=Path, default=STUDY)
     args = parser.parse_args(argv)
+    if args.command == "final":
+        result = final(args, root)
+        print(json.dumps(result, indent=2, default=str))
+        return result
     if args.command == "search":
         search(args, root)
     elif args.command == "rerun-failed":

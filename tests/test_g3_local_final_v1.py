@@ -67,3 +67,113 @@ def test_design_approval_keeps_every_execution_gate_closed() -> None:
     assert gates.pop("owner_contract_approval") is True
     assert not any(gates.values())
     assert contract["data"]["test_partitions_read"] is False
+
+
+# The stage-3 driver (capsprom.g3_final) with stand-in fits; no model is trained here.
+
+import dataclasses  # noqa: E402
+import statistics  # noqa: E402
+
+import pytest  # noqa: E402
+
+from capsprom import g3_final  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _stage(tmp_path: Path, datasets: int = 2) -> g3_final.FinalStage:
+    stage = g3_final.load_final_stage(ROOT / CONTRACT, ROOT, check_ledgers=False)
+    study = dataclasses.replace(stage.study, datasets=stage.study.datasets[:datasets])
+    return dataclasses.replace(stage, study=study, output_root=tmp_path / "out")
+
+
+def _inner(config, dataset, seed, fold):
+    return {"best_validation_mcc": 0.5 + 0.01 * fold, "best_epoch": 1 + (seed + 3 * fold) % 7,
+            "epochs_completed": 20, "checkpoint_sha256": f"{dataset}-{seed}-{fold}", "run_id": "r"}  # fmt: skip
+
+
+def _final(config, dataset, seed, epochs, provenance):
+    assert provenance["rule"] == "lower_median_fold_best_epoch"
+    return {"checkpoint_sha256": f"{dataset}-{seed}-{epochs}", "training_state_sha256": "s",
+            "training_rows": 10, "run_id": "f"}  # fmt: skip
+
+
+def test_stage_loads_the_36_locks_and_the_run_seeds() -> None:
+    stage = g3_final.load_final_stage(ROOT / CONTRACT, ROOT, check_ledgers=False)
+    assert len(stage.locks) == 36 and list(stage.locks) == list(stage.study.datasets)
+    assert stage.seeds == (13, 29, 42, 71, 101, 137, 173, 211, 251, 293)
+    assert stage.output_root == ROOT / "outputs" / "capsprom_g3_local_final_v1"
+
+
+def test_stage_refuses_a_changed_pin_and_a_missing_or_changed_ledger(tmp_path: Path) -> None:
+    contract = _load(CONTRACT)
+    contract["inherits"]["lock_record_sha256"] = "0" * 64
+    changed = tmp_path / CONTRACT.name
+    changed.write_text(yaml.safe_dump(contract), encoding="utf-8")
+    with pytest.raises(ValueError, match="pinned file hash"):
+        g3_final.load_final_stage(changed, ROOT, check_ledgers=False)
+    stage = g3_final.load_final_stage(ROOT / CONTRACT, ROOT, check_ledgers=False)
+    if not stage.study.ledger_path(stage.study.datasets[0]).exists():
+        with pytest.raises(FileNotFoundError):
+            g3_final.load_final_stage(ROOT / CONTRACT, ROOT)
+
+
+def test_gates_are_closed_and_open_only_through_a_release_of_one_gate(tmp_path: Path) -> None:
+    stage = _stage(tmp_path)
+    for gate in ("epoch_selection_enabled", "final_fits_enabled"):
+        with pytest.raises(ValueError, match="no release"):
+            stage.gate(gate, None)
+    release = {"scope": {"final_contract_sha256": stage.sha256},
+               "execution_gates": {"epoch_selection_enabled": True, "final_fits_enabled": False}}  # fmt: skip
+    path = tmp_path / "release.yaml"
+    path.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert stage.gate("epoch_selection_enabled", path) == sha256_file(path)
+    with pytest.raises(ValueError, match="does not open"):
+        stage.gate("final_fits_enabled", path)
+    release["execution_gates"]["final_fits_enabled"] = True
+    path.write_text(yaml.safe_dump(release), encoding="utf-8")
+    with pytest.raises(ValueError, match="another gate"):
+        stage.gate("epoch_selection_enabled", path)
+
+
+def test_plan_runs_in_order_resumes_and_selects_the_lower_median_epoch(tmp_path: Path) -> None:
+    whole = g3_final.run_epoch_selection(_stage(tmp_path / "a"), _inner)
+    stage = _stage(tmp_path / "b")
+    for _ in range(30):
+        plan = g3_final.run_epoch_selection(stage, _inner, max_fits=7)
+    assert plan["jobs"] == whole["jobs"]
+    assert len(plan["jobs"]) == 2 * 10 * 6 and plan["test_partitions_read"] is False
+    finals = [job for job in plan["jobs"] if job["stage"] == "final_fit"]
+    assert {job["status"] for job in finals} == {"ready_for_final_fit"}
+    for job in finals:
+        folds = [j for j in plan["jobs"] if j["stage"] == "inner_fold" and (j["dataset"], j["seed"]) == (job["dataset"], job["seed"])]
+        assert job["fold_best_epochs"] == [j["best_epoch"] for j in folds]
+        assert job["selected_epoch"] == statistics.median_low(job["fold_best_epochs"])
+    done = g3_final.run_final_fits(stage, _final)
+    assert {job["status"] for job in done["jobs"] if job["stage"] == "final_fit"} == {"completed_final_fit_training"}
+    report = g3_final.plan_report(done)
+    assert report["counts"] == {"inner_fold:completed": 100, "final_fit:completed_final_fit_training": 20}
+
+
+def test_final_fits_wait_for_their_folds_and_a_failure_stops_and_resumes(tmp_path: Path) -> None:
+    stage = _stage(tmp_path, datasets=1)
+    g3_final.run_epoch_selection(stage, _inner, max_fits=4)
+    assert g3_final.run_final_fits(stage, _final)["jobs"][5]["status"] == "blocked_pending_epoch_selection"
+
+    def broken(config, dataset, seed, fold):
+        raise RuntimeError("CUDA out of memory")
+
+    with pytest.raises(RuntimeError):
+        g3_final.run_epoch_selection(stage, broken)
+    plan = json.loads(stage.plan_path.read_text(encoding="utf-8"))
+    assert plan["jobs"][4]["error"].startswith("RuntimeError") and plan["jobs"][4]["attempts"] == 1
+    plan = g3_final.run_epoch_selection(stage, _inner, max_fits=1)
+    assert plan["jobs"][4]["status"] == "completed" and plan["jobs"][4]["attempts"] == 2
+    assert plan["jobs"][5]["status"] == "ready_for_final_fit"
+
+
+def test_plan_of_another_contract_is_refused(tmp_path: Path) -> None:
+    stage = _stage(tmp_path, datasets=1)
+    g3_final.run_epoch_selection(stage, _inner, max_fits=1)
+    with pytest.raises(ValueError, match="another stage-3 contract"):
+        g3_final.run_epoch_selection(dataclasses.replace(stage, sha256="0" * 64), _inner)

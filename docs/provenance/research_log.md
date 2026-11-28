@@ -7919,3 +7919,45 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Tests.** `tests/test_g3_local_final_v1.py` now expects the approved status and the
   closed execution gates.
 - **State.** Nothing was sent or started. No test partition was read.
+
+## R-307 · 2026-11-28 · G3 stage-3 driver
+
+- **Request (project owner, 2026-11-28, "Siga com o driver").** The driver for the stage-3
+  contract (`configs/capsprom_g3_local_final_v1.yaml`, approved in design in R-306).
+- **Code.**
+  - **Module `src/capsprom/g3_final.py`.**
+    - `load_final_stage` checks the five pins and the lock record: the study hash, the 36
+      datasets in contract order, and each search ledger hash. The ledger check is on by
+      default.
+    - The plan state (`outputs/capsprom_g3_local_final_v1/plan_state.json`) holds 2,160
+      jobs: per dataset and seed, five inner folds and one final fit. It is rewritten
+      atomically after every fit. A rerun skips completed fits, and the run stops at the
+      first failure with the error recorded.
+    - `run_epoch_selection` trains the inner folds through `ReconFit`, the training path
+      of the search, with the run seed, and a job folder and MLflow experiment per seed.
+      When the five folds of a dataset and seed are done, the final job becomes
+      `ready_for_final_fit` with `lower_median_fold_best_epoch`.
+    - `run_final_fits` trains only ready jobs, with `run_fixed_epoch_training` on all
+      training rows and no validation data (strategy A). It records the checkpoint and
+      state hashes.
+    - `seed_42_comparison` sets the seed-42 folds against the locked trial's search fits,
+      for the log.
+  - **Subcommand `run_g3_local_study.py final --stage epochs|final|report`.** `epochs`
+    needs `epoch_selection_enabled` and `final` needs `final_fits_enabled`, each from the
+    contract or from a release that opens it alone. `report` trains nothing. No test file
+    is read.
+- **Checks.**
+  - **Tests.** Six new tests in `tests/test_g3_local_final_v1.py`, with stand-in fits,
+    cover:
+    - loading the locks, and refusing a changed pin;
+    - the gates;
+    - the order, and chunked resumes that equal an uninterrupted run;
+    - the epoch rule;
+    - final fits waiting for their folds, and failure and resume;
+    - refusing a plan from another contract.
+  - **CPU smoke run.** A run of the real wrappers in a scratch folder (one fold and one
+    final fit, 2 epochs, *C. pneumoniae*) went through `ReconFit`,
+    `run_fixed_epoch_training`, and MLflow without error. It is not a result.
+  - **`make check`.** 737 passed.
+- **State.** Not run on the host. Both gates stay closed; each stage needs a bounded
+  release.
