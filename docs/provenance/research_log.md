@@ -8144,3 +8144,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
   change these strategy-A fits.
 - **Tests.** `tests/test_g3_local_final_v1.py` now checks the authorized release opening
   only `final_fits_enabled`.
+
+## R-314 · 2026-11-29 · G3 final fits staged and started
+
+- **Instruction (project owner, 2026-11-29, "Autorizo rodar a estratégia A").** The
+  authorizing commit is `4b4515b` (R-312, R-313).
+- **Pre-checks.** The RTX 3060 was idle (0%, 1 MiB) and no capsprom process was running.
+- **Staging in `/mnt/nupeb/dprom/capsprom_g3_local_study_v1`.**
+  - **Code.** The LF git archive of `4b4515b` was extracted over the `ac23fe8` tree; 936
+    files were verified by SHA-256, and `CODE_COMMIT` holds the full hash.
+  - **Checks.** No data file was sent.
+    - The training files match the materialization record.
+    - The 36 search ledgers match the lock record.
+    - The plan state matches the copy returned in R-311 (`3e768cd6…`); a copy of it from
+      before the run is kept in `logs/`.
+    - The release (`3ea8d3bc…`) was accepted for `final_fits_enabled`.
+- **Start.** `run_g3_final.sh` started at 22:56:01 UTC (pid 182807), disconnect-safe
+  through `setsid nohup`, with its exit code to `logs/exit_code_final`. After 60 s,
+  5 of the 360 final fits had completed.
+- **Registry.** `capsprom-g3-local-final-v1-final` was added to
+  `manifests/remote_jobs.json` as `running`.
