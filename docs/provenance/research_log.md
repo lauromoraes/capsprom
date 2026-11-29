@@ -8027,3 +8027,76 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Registry.** `capsprom-g3-local-final-v1-epochs` was added to
   `manifests/remote_jobs.json` as `running`.
 - **Duration.** About 12 h. The GPU stays reserved for this run.
+
+## R-311 · 2026-11-29 · G3 epoch selection: outcome
+
+- **Run.** `run_g3_epochs.sh` (code `ac23fe8`) ran from 2026-11-28T20:05:04Z to
+  2026-11-29T08:14:16Z, 12 h 09 min of wall clock, and ended with exit 0. The estimate was
+  about 12 h (R-305). Peak memory was 2.0 GB. All 1,800 inner folds completed on the first
+  attempt with no error, and 15 of them reached the 50-epoch ceiling. All 360 final-fit
+  jobs are `ready_for_final_fit`. `test_partitions_read` stayed false. The GPU was idle
+  afterwards.
+- **Return (owner instruction "Log and commit").** The stage report
+  (`logs/epochs_stage_report.json`, written on the host with `final --stage report`,
+  which trains nothing) and the other results were copied to
+  `outputs/remote_snapshots/capsprom_g3_local_final_v1/`: `plan_state.json`
+  (`3e768cd6…`), `mlflow.db` (`14130c6a…`), `logs/epochs_report.json`, and `run_epochs.log`.
+  All match the host list `logs/EPOCHS_RETURN_SHA256SUMS`. The fold checkpoints, 32 GB,
+  stay on the host. The registry entry `capsprom-g3-local-final-v1-epochs` is `completed`.
+- **Seed 42 against the search.** All 180 seed-42 folds reproduce the locked trial's
+  search fits exactly: same best epoch and identical MCC in every fold. This training
+  path is deterministic on this host.
+- **Selected epochs (inner validation only; nothing here is a test result or a
+  performance claim).**
+
+  | Dataset | Selected epoch per seed (13, 29, 42, 71, 101, 137, 173, 211, 251, 293) | Median | Inner MCC per seed, median (range) | Folds with MCC below 0.2 |
+  | --- | --- | --- | --- | --- |
+  | `cdbprom-anabaena-sp` | 6, 6, 6, 8, 9, 9, 5, 7, 6, 12 | 6.5 | 0.853 (0.848 to 0.856) | 0 |
+  | `cdbprom-bacillus-amyloliquefaciens` | 14, 13, 13, 13, 15, 12, 12, 12, 12, 14 | 13 | 0.715 (0.580 to 0.726) | 2 |
+  | `cdbprom-chlamydophila-pneumoniae` | 10, 22, 17, 20, 12, 19, 17, 18, 17, 17 | 17 | 0.791 (0.720 to 0.808) | 0 |
+  | `cdbprom-corynebacterium-glutamicum` | 12, 16, 15, 20, 15, 14, 14, 18, 13, 14 | 14.5 | 0.874 (0.717 to 0.908) | 1 |
+  | `cdbprom-helicobacter-pylori` | 22, 16, 21, 17, 25, 26, 22, 21, 18, 22 | 21.5 | 0.946 (0.939 to 0.949) | 0 |
+  | `cdbprom-klebisiella-pneumoniae` | 9, 10, 9, 9, 11, 9, 13, 12, 9, 10 | 9.5 | 0.863 (0.858 to 0.871) | 0 |
+  | `cdbprom-mycrobacterium-tuberculosis` | 8, 6, 9, 8, 8, 9, 10, 8, 10, 9 | 8.5 | 0.896 (0.724 to 0.900) | 1 |
+  | `cdbprom-pseudonomas-aeruginosa` | 10, 12, 15, 10, 13, 11, 11, 13, 9, 10 | 11 | 0.822 (0.817 to 0.829) | 0 |
+  | `cdbprom-salmonella-typhimurium` | 15, 18, 17, 19, 26, 16, 15, 18, 14, 20 | 17.5 | 0.880 (0.870 to 0.888) | 0 |
+  | `cdbprom-streptomyces-coelicolor` | 6, 6, 7, 8, 8, 5, 8, 7, 8, 8 | 7.5 | 0.880 (0.876 to 0.882) | 0 |
+  | `cdbprom-synechocistis` | 7, 9, 7, 12, 7, 6, 9, 8, 6, 7 | 7 | 0.897 (0.727 to 0.903) | 1 |
+  | `cnnprom-bacillus-subtilis` | 15, 10, 10, 18, 13, 15, 13, 15, 13, 12 | 13 | 0.850 (0.832 to 0.872) | 0 |
+  | `cnnprom-ecoli-sigma70` | 14, 9, 10, 9, 12, 21, 16, 19, 12, 9 | 12 | 0.802 (0.789 to 0.818) | 0 |
+  | `ipro-mp-01-acinetobacter-baumannii-atcc-17978` | 10, 9, 8, 11, 8, 8, 10, 8, 10, 9 | 9 | 0.829 (0.822 to 0.839) | 0 |
+  | `ipro-mp-02-bradyrhizobium-japonicum-usda-110` | 2, 3, 3, 3, 3, 3, 3, 3, 3, 4 | 3 | 0.548 (0.539 to 0.553) | 0 |
+  | `ipro-mp-03-burkholderia-cenocepacia-j2315` | 5, 4, 5, 4, 6, 4, 5, 4, 4, 4 | 4 | 0.769 (0.767 to 0.772) | 0 |
+  | `ipro-mp-04-campylobacter-jejuni-rm1221` | 7, 6, 5, 7, 5, 6, 8, 5, 7, 5 | 6 | 0.834 (0.827 to 0.840) | 0 |
+  | `ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116` | 5, 3, 5, 4, 5, 7, 5, 5, 4, 4 | 5 | 0.820 (0.804 to 0.825) | 0 |
+  | `ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176` | 4, 6, 5, 9, 5, 6, 7, 9, 10, 4 | 6 | 0.823 (0.665 to 0.831) | 1 |
+  | `ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168` | 8, 10, 10, 8, 7, 12, 8, 8, 8, 8 | 8 | 0.829 (0.824 to 0.832) | 0 |
+  | `ipro-mp-08-corynebacterium-diphtheriae-nctc-13129` | 5, 7, 11, 6, 7, 5, 5, 12, 4, 6 | 6 | 0.887 (0.881 to 0.895) | 0 |
+  | `ipro-mp-09-corynebacterium-glutamicum-atcc-13032` | 6, 9, 6, 7, 7, 13, 10, 9, 8, 8 | 8 | 0.910 (0.909 to 0.913) | 0 |
+  | `ipro-mp-10-escherichia-coli-k-12-mg1655` | 4, 3, 4, 4, 4, 5, 5, 5, 5, 4 | 4 | 0.547 (0.537 to 0.551) | 0 |
+  | `ipro-mp-11-haloferax-volcanii-ds2` | 8, 7, 9, 10, 6, 6, 7, 7, 7, 7 | 7 | 0.912 (0.909 to 0.915) | 0 |
+  | `ipro-mp-12-helicobacter-pylori-26695` | 7, 6, 8, 10, 8, 13, 9, 8, 9, 8 | 8 | 0.880 (0.876 to 0.883) | 0 |
+  | `ipro-mp-13-nostoc-sp-pcc-7120` | 5, 5, 4, 3, 6, 5, 4, 6, 4, 5 | 5 | 0.867 (0.865 to 0.869) | 0 |
+  | `ipro-mp-14-paenibacillus-riograndensis-sbr5` | 4, 4, 5, 5, 5, 5, 5, 4, 4, 3 | 4.5 | 0.620 (0.611 to 0.628) | 0 |
+  | `ipro-mp-15-pseudomonas-putida-kt2440` | 4, 3, 8, 4, 5, 4, 4, 4, 4, 3 | 4 | 0.399 (0.312 to 0.411) | 3 |
+  | `ipro-mp-16-shigella-flexneri-5a-m90t` | 4, 4, 4, 6, 4, 4, 4, 3, 5, 3 | 4 | 0.725 (0.719 to 0.727) | 0 |
+  | `ipro-mp-17-sinorhizobium-meliloti-1021` | 4, 2, 3, 3, 3, 2, 2, 3, 2, 3 | 3 | 0.495 (0.489 to 0.497) | 0 |
+  | `ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2` | 6, 8, 8, 7, 7, 6, 7, 11, 5, 6 | 7 | 0.894 (0.890 to 0.900) | 0 |
+  | `ipro-mp-19-staphylococcus-epidermidis-atcc-12228` | 11, 15, 17, 12, 9, 10, 12, 12, 12, 13 | 12 | 0.889 (0.884 to 0.893) | 0 |
+  | `ipro-mp-20-synechococcus-elongatus-pcc-7942` | 5, 4, 5, 4, 5, 5, 4, 6, 6, 4 | 5 | 0.636 (0.535 to 0.641) | 1 |
+  | `ipro-mp-21-thermococcus-kodakarensis-kod1` | 5, 6, 5, 5, 5, 4, 4, 4, 5, 6 | 5 | 0.885 (0.882 to 0.888) | 0 |
+  | `ipro-mp-22-xanthomonas-campestris-pv-campestris-b100` | 8, 6, 6, 6, 4, 13, 6, 7, 6, 6 | 6 | 0.849 (0.846 to 0.856) | 0 |
+  | `ipro-mp-23-bacillus-subtilis-subsp-subtilis-168` | 11, 8, 8, 8, 6, 7, 11, 7, 8, 6 | 8 | 0.811 (0.648 to 0.831) | 2 |
+
+- **Reading.**
+  - Selected epochs range from 2 to 26, median 7. They are 3 to 5 on the large iPro-MP
+    datasets (02, 03, 10, 13, 15, 16, 17), as in G1 (R-297).
+  - Twelve of the 1,800 folds ended with an inner MCC below 0.2, 0 or close to it: the
+    model predicted one class, though training completed with no error or NaN. Under
+    protocol v6 this is neither an infrastructure nor a numerical failure, so the folds
+    stand as recorded, and their best epochs enter the lower median of their seed. They
+    are on CDBProm *B. amyloliquefaciens* (2), *C. glutamicum*, *M. tuberculosis*, and
+    *Synechocistis* (1 each), and on iPro-MP 06 (1), 15 (3), 20 (1), and 23 (2). They
+    explain the low minima of the inner MCC per seed in the table.
+- **What this decides.** Nothing yet. The selected epochs feed the final-fit release.
+  Nothing here reads a test partition.

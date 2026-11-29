@@ -987,10 +987,10 @@
       "configuration": "configs/capsprom_g3_local_final_v1_epochs_release_v1.yaml",
       "exit_code_path": "logs/exit_code_epochs",
       "job_id": "capsprom-g3-local-final-v1-epochs",
-      "last_checked_at_utc": "2026-11-28T20:07:00Z",
+      "last_checked_at_utc": "2026-11-29T22:10:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_epochs.log",
-      "notes": "R-308, R-309, R-310. Search run folder (R-245, R-303). Code commit ac23fe84 (935 files verified by SHA-256; no CR in configs, src, scripts). The 72 staged training files and fold manifests match the materialization record; the 36 search ledgers match the lock record (50df756e...); the release was accepted on the host. 1,800 inner folds of the 36 rule-B locks over the 10 run seeds; no final fit, no test file read. About 12 h. Must not share the GPU with the E15 screening (R-272).",
+      "notes": "R-308, R-309, R-310. Search run folder (R-245, R-303). Code commit ac23fe84 (935 files verified by SHA-256; no CR in configs, src, scripts). The 72 staged training files and fold manifests match the materialization record; the 36 search ledgers match the lock record (50df756e...); the release was accepted on the host. 1,800 inner folds of the 36 rule-B locks over the 10 run seeds; no final fit, no test file read. About 12 h. Must not share the GPU with the E15 screening (R-272). Ended 2026-11-29T08:14:16Z with exit 0 (12 h 09 min); 1,800 of 1,800 inner folds completed, none retried; 360 final fits ready. plan_state.json (3e768cd6...), mlflow.db (14130c6a...), the stage reports and run_epochs.log copied to outputs/remote_snapshots/capsprom_g3_local_final_v1/ and hash-matched (R-311); fold checkpoints (32 GB) stay on the host.",
       "remote_process_id": 178042,
       "result_paths": [
         "outputs/capsprom_g3_local_final_v1/plan_state.json",
@@ -999,11 +999,11 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-11-28T20:05:04Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_study_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-28T20:07:00Z"
+  "updated_at_utc": "2026-11-29T22:10:00Z"
 }
