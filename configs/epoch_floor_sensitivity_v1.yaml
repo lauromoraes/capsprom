@@ -1,0 +1,218 @@
+# Contract for the epoch-floor sensitivity of the local G1 and G3 final fits (log R-315).
+# Owner decisions of 2026-11-29 (R-313, R-315): strategy A stays the primary; this
+# sensitivity trains each final fit for max(selected epoch, K) epochs, with K set per
+# unit and dataset by the tolerated loss on the inner validation curves, and has no
+# confirmatory p-value (as sensitivity C, R-189). K is fixed here from inner folds only,
+# before any test partition is read. Every gate is closed; each needs a bounded release.
+# Code: src/capsprom/epoch_floor.py and scripts/run_epoch_floor_sensitivity.py.
+# tests/test_epoch_floor_sensitivity_v1.py checks the pins, the rule, and the gates.
+contract:
+  name: epoch-floor-sensitivity-v1
+  version: 1.0.0
+  status: draft_pending_owner_approval
+  drafted_on: '2026-11-29'
+  research_log: R-315
+  experiment: E3
+  setting: local
+  role: predeclared sensitivity of the G1 and G3 final fits; no confirmatory p-value
+  confirmatory_use_enabled: false
+
+inherits:
+  - path: configs/capsprom_g3_local_final_v1.yaml
+    sha256: 4b5a88f9df183f13bf8523a4ca02219eef2d784b254badb3144cd6967a85d075
+  - path: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+    sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  - path: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
+    sha256: 13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953
+  - path: configs/g1_local_cnnprom_table2_bacillus_v1.yaml
+    sha256: a3a7357849a05a5142f0ca57de6cb4404e851193905d5433a58c29433e02f3a5
+  - path: configs/g1_local_cnnprom_usual_v1.yaml
+    sha256: c78f03dc30f4348486ef806eacfcc2e816fa58ca93dc206e67c77b80fb320891
+  - path: configs/evaluation_protocol_v6_execution_v1.yaml
+    sha256: 85f1317475791949872593544a7b0fb5aa8d4c63c2b3b1ff83d79a4e7209776b
+
+rule:
+  primary_unchanged: strategy A, lower_median_fold_best_epoch, stays the primary of every unit
+  floor_epochs: max(selected epoch of the strategy-A final fit, K of its unit and dataset)
+  k_definition: >-
+    For each inner fold, loss_k = MCC(best epoch) - MCC(epoch max(best epoch, k)) on its
+    own inner validation curve, where the best epoch is the one recorded by the
+    strategy-A inner fold. K is the largest k such that the median of loss_k over the
+    dataset's 50 inner folds is at most the tolerance for every k from 1 to K. K is at
+    most the maximum epoch count.
+  tolerance: 0.01
+  maximum_epochs: 50
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  unit: one execution contract and one dataset (the decision "per dataset", R-315); protocol v6 computes seed and dataset effects per dataset and the cluster only aggregates dataset effects
+  implementation: capsprom.epoch_floor.floor_k
+  test_used_for_selection: false
+
+measurement:
+  horizon: >-
+    The strategy-A inner folds stopped at best epoch + patience (15), so a curve may end
+    before the epoch that the rule needs. The rule is evaluated only while every fold of
+    the dataset covers it; when it would continue past that horizon, the dataset is
+    `needs_extension`.
+  provisional_k: >-
+    One record per unit from the stored curves (state.json of each inner fold, read on the
+    host with `collect`), committed under manifests/provenance/epoch_floor_sensitivity_v1/
+    before any rerun. It lists the datasets that need extension; nothing else decides them.
+  reruns: >-
+    The 50 inner folds of each such dataset are rerun with early stopping off (patience =
+    maximum_epochs), up to 50 epochs, on the unit's own training path: G3 through
+    recon_global.ReconFit (rows shuffled by the run seed, as in the stage-3 epoch
+    selection); G1 through the canonical runner's data configuration and training
+    configuration (rows shuffled by seed 42, as in the G1 inner folds).
+  equivalence_check: >-
+    Training is deterministic on bioserver03 (R-311: all 180 seed-42 folds reproduced the
+    search). Each rerun curve must equal the stored curve on every epoch they share; a
+    difference stops the use of that dataset's reruns until the owner decides. The best
+    epoch of the rule stays the stored strategy-A best epoch.
+  final_k: one record per unit from the stored curves and, for the extended datasets, the rerun curves; committed before any floor fit
+
+floor_fits:
+  unit_of_fit: one unit, dataset, and seed
+  epochs: the floor epochs of the final K record
+  reuse: >-
+    When the floor equals the selected epoch, the strategy-A final fit is the floor fit:
+    same configuration, seed, rows, and epoch count on a deterministic path. It is reused
+    by its checkpoint hash and not trained again.
+  training: >-
+    The unit's own strategy-A final-fit path with the floor epochs: G3 through
+    g3_final.recon_final_fit, G1 through the canonical training configuration and
+    neural_training.run_fixed_epoch_training on all training rows; the weights of the last
+    epoch, no validation data.
+  requires: every strategy-A final fit of the unit completed
+
+units:
+  g3:
+    group: G3
+    execution_contract: configs/capsprom_g3_local_final_v1.yaml
+    execution_contract_sha256: 4b5a88f9df183f13bf8523a4ca02219eef2d784b254badb3144cd6967a85d075
+    strategy_a_plan: outputs/capsprom_g3_local_final_v1/plan_state.json
+    run_folder: /mnt/nupeb/dprom/capsprom_g3_local_study_v1
+    datasets:
+      - cdbprom-anabaena-sp.orig-common-v1
+      - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+      - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      - cdbprom-corynebacterium-glutamicum.orig-common-v1
+      - cdbprom-helicobacter-pylori.orig-common-v1
+      - cdbprom-klebisiella-pneumoniae.orig-common-v1
+      - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+      - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+      - cdbprom-salmonella-typhimurium.orig-common-v1
+      - cdbprom-streptomyces-coelicolor.orig-common-v1
+      - cdbprom-synechocistis.orig-common-v1
+      - cnnprom-bacillus-subtilis.orig-common-v1
+      - cnnprom-ecoli-sigma70.orig-common-v1
+      - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+      - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+      - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+      - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+      - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+      - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+      - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+      - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+      - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+      - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+      - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+      - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+      - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+      - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+      - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+      - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+      - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+      - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+      - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+      - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+      - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+      - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  g1_table2_ecoli:
+    group: G1
+    execution_contract: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
+    execution_contract_sha256: 13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953
+    strategy_a_plan: outputs/g1_local_v1/table2_ecoli/plan_state.json
+    run_folder: /mnt/nupeb/dprom/g1_local_v1
+    datasets:
+      - cnnprom-ecoli-sigma70.orig-common-v1
+  g1_table2_bacillus:
+    group: G1
+    execution_contract: configs/g1_local_cnnprom_table2_bacillus_v1.yaml
+    execution_contract_sha256: a3a7357849a05a5142f0ca57de6cb4404e851193905d5433a58c29433e02f3a5
+    strategy_a_plan: outputs/g1_local_v1/table2_bacillus/plan_state.json
+    run_folder: /mnt/nupeb/dprom/g1_local_v1
+    datasets:
+      - cnnprom-bacillus-subtilis.orig-common-v1
+  g1_usual:
+    group: G1
+    execution_contract: configs/g1_local_cnnprom_usual_v1.yaml
+    execution_contract_sha256: c78f03dc30f4348486ef806eacfcc2e816fa58ca93dc206e67c77b80fb320891
+    strategy_a_plan: outputs/g1_local_v1/usual/plan_state.json
+    run_folder: /mnt/nupeb/dprom/g1_local_v1
+    datasets:
+      - cdbprom-anabaena-sp.orig-common-v1
+      - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+      - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      - cdbprom-corynebacterium-glutamicum.orig-common-v1
+      - cdbprom-helicobacter-pylori.orig-common-v1
+      - cdbprom-klebisiella-pneumoniae.orig-common-v1
+      - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+      - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+      - cdbprom-salmonella-typhimurium.orig-common-v1
+      - cdbprom-streptomyces-coelicolor.orig-common-v1
+      - cdbprom-synechocistis.orig-common-v1
+      - cnnprom-bacillus-subtilis.orig-common-v1
+      - cnnprom-ecoli-sigma70.orig-common-v1
+      - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+      - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+      - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+      - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+      - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+      - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+      - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+      - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+      - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+      - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+      - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+      - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+      - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+      - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+      - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+      - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+      - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+      - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+      - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+      - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+      - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+      - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+cost_estimate:
+  reruns: >-
+    from the side-session reading of the stored curves (R-315), about 1.8 h for 5 G3
+    datasets and about 8.3 h for 17 G1 cnnprom_usual datasets on one RTX 3060, rough; the
+    provisional K records fix the actual list, and the G1 Table 2 units are not yet read
+  floor_fits: of the order of 1 to 3 h for the changed fits, rough; fixed once the final K records exist
+
+execution:
+  host: bioserver03
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  output_root: outputs/epoch_floor_sensitivity_v1/<unit> inside each unit's run folder
+  tracking_uri: sqlite:///outputs/epoch_floor_sensitivity_v1/<unit>/mlflow.db
+  gpu_sharing: never with another run, including the strategy-A G3 final fits (R-314) and the E15 screening (R-272)
+  returned_to_workstation: the curves records, the measurement plans, and the MLflow stores, checksum-verified; checkpoints stay on the host
+
+inference:
+  scope: none here; the floor fits are evaluated with the strategy-A fits only at test evaluation, which needs its own contract step, gate, and release
+  reporting: beside strategy A and sensitivity C, per unit and dataset, with K and the changed fit count; no confirmatory p-value
+
+pending:
+  - owner approval of this contract in design
+  - the provisional K records (collect on the host, read only), then a measurement release
+  - the final K records, then a floor-fit release
+
+execution_gates:
+  owner_contract_approval: false
+  measurement_enabled: false
+  floor_fits_enabled: false
+  test_evaluation_enabled: false

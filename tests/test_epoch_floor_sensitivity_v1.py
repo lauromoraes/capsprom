@@ -1,0 +1,132 @@
+"""The epoch-floor sensitivity contract and its rule (R-315); stand-in curves and fits only."""
+
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from capsprom import epoch_floor
+from capsprom.data.loading import sha256_file
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTRACT = Path("configs/epoch_floor_sensitivity_v1.yaml")
+
+
+def _load(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def _curve(best: int, values: list[float]) -> dict:
+    return {"best_epoch": best, "validation_mcc": values}
+
+
+def test_pins_units_and_draft_gates() -> None:
+    contract = _load(CONTRACT)
+    sensitivity = epoch_floor.load_sensitivity(ROOT / CONTRACT, ROOT)
+    for name, spec in contract["units"].items():
+        assert sha256_file(ROOT / spec["execution_contract"]) == spec["execution_contract_sha256"], name
+    locks = json.loads((ROOT / "manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json").read_text())
+    assert list(sensitivity.units["g3"].datasets) == list(locks["datasets"])
+    for slug in ("table2_ecoli", "table2_bacillus", "usual"):
+        ids = _load(ROOT / f"configs/g1_local_cnnprom_{slug}_v1.yaml")["protocol"]["dataset_ids"]
+        assert list(sensitivity.units[f"g1_{slug}"].datasets) == ids
+    assert sensitivity.tolerance == 0.01
+    changed = dict(contract, contract={**contract["contract"], "status": "approved"})
+    copy = ROOT / "outputs" / "pytest_epoch_floor_contract.yaml"
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    copy.write_text(yaml.safe_dump(changed), encoding="utf-8")
+    try:  # a status edit keeps the records valid; only the rule blocks enter rule_sha256
+        assert epoch_floor.load_sensitivity(copy, ROOT).rule_sha256 == sensitivity.rule_sha256
+    finally:
+        copy.unlink()
+    assert contract["rule"]["seeds"] == _load(ROOT / "configs/capsprom_g3_local_final_v1.yaml")["epoch_selection"]["seeds"]
+    assert contract["contract"]["status"] == "draft_pending_owner_approval"
+    assert not any(contract["execution_gates"].values())
+
+
+def test_rule_takes_the_largest_k_whose_median_loss_stays_within_tolerance() -> None:
+    flat = [_curve(2, [0.5, 0.8, 0.8, 0.795, 0.7, 0.7])] * 3
+    assert epoch_floor.floor_k(flat, 0.01, 6)["k"] == 4  # loss 0, 0, 0.005, then 0.1
+    assert epoch_floor.floor_k(flat, 0.01, 6)["status"] == "determined"
+    # a loss above tolerance at k = 3 stops the rule even if it recovers later
+    dip = [_curve(2, [0.5, 0.8, 0.7, 0.8, 0.8])] * 3
+    assert epoch_floor.floor_k(dip, 0.01, 5)["k"] == 2
+    # late best epochs carry no loss below them
+    late = [_curve(5, [0.1, 0.2, 0.3, 0.4, 0.9])] * 3
+    assert epoch_floor.floor_k(late, 0.01, 5) == {"k": 5, "status": "determined", "first_failing_k": None,
+                                                  "median_loss_at_failure": None}  # fmt: skip
+
+
+def test_rule_marks_a_dataset_whose_curves_end_before_the_rule_does() -> None:
+    curves = [_curve(2, [0.5, 0.8, 0.8]), _curve(1, [0.8, 0.8, 0.8, 0.8]), _curve(3, [0.1, 0.2, 0.8])]
+    result = epoch_floor.floor_k(curves, 0.01, 50)
+    assert result == {"k": 3, "status": "needs_extension", "horizon": 4}
+    assert epoch_floor.floor_epochs(7, 3) == 7 and epoch_floor.floor_epochs(2, 3) == 3
+    assert epoch_floor.curves_agree([0.1, 0.2], [0.1, 0.2, 0.3])
+    assert not epoch_floor.curves_agree([0.1, 0.2], [0.1, 0.25, 0.3])
+    assert not epoch_floor.curves_agree([0.1, 0.2], [0.1])
+
+
+def _records(sensitivity, unit="g1_table2_ecoli"):
+    dataset = sensitivity.units[unit].datasets[0]
+    seeds = sensitivity.units[unit].seeds
+    short = [{"seed": s, "fold": f, "best_epoch": 2, "validation_mcc": [0.5, 0.8, 0.8, 0.8]} for s in seeds for f in range(5)]
+    curves = {"schema_version": 1, "unit": unit, "rule_sha256": sensitivity.rule_sha256,
+              "execution_contract_sha256": "x", "selected_epochs": {dataset: {str(s): 2 + (s == 13) * 4 for s in seeds}},
+              "curves": {dataset: short}}  # fmt: skip
+    return dataset, curves
+
+
+def test_measurement_extends_the_curves_and_floor_fits_reuse_unchanged_epochs(tmp_path: Path) -> None:
+    sensitivity = epoch_floor.load_sensitivity(ROOT / CONTRACT, ROOT)
+    unit = "g1_table2_ecoli"
+    dataset, curves = _records(sensitivity, unit)
+    provisional = epoch_floor.k_record(sensitivity, unit, curves, curves_sha256="c")
+    assert provisional["needs_extension"] == [dataset] and provisional["datasets"][dataset]["k"] == 4
+    plan = epoch_floor.load_or_create_plan(sensitivity, unit, tmp_path, provisional)
+    assert len(plan["jobs"]) == 50
+
+    def rerun(ds, seed, fold):
+        return _curve(2, [0.5, 0.8, 0.8, 0.8] + [0.8] * 5 + [0.75] * 41)
+
+    plan = epoch_floor.run_measurement(sensitivity, unit, tmp_path, plan, curves, rerun, max_fits=20)
+    assert sum(job["status"] == "completed" for job in plan["jobs"]) == 20
+    with pytest.raises(ValueError, match="not complete"):
+        epoch_floor.extended_curves(plan, curves)
+    plan = epoch_floor.run_measurement(sensitivity, unit, tmp_path, plan, curves, rerun)
+    extended = epoch_floor.extended_curves(plan, curves)
+    final = epoch_floor.k_record(sensitivity, unit, curves, curves_sha256="c", extended=extended, measurement_sha256="m")
+    item = final["datasets"][dataset]
+    assert (item["k"], item["status"], item["source"]) == (9, "determined", "rerun_without_early_stopping")
+    assert item["floor_epochs"]["13"] == 9 and item["changed_final_fits"] == 10
+
+    a = [{"dataset": dataset, "seed": s, "selected_epoch": 2 + (s == 13) * 4, "status": "completed_final_fit_training",
+          "checkpoint_sha256": f"a{s}"} for s in sensitivity.units[unit].seeds]  # fmt: skip
+    final["datasets"][dataset]["floor_epochs"]["29"] = 2  # an unchanged seed is reused, not retrained
+    plan = epoch_floor.add_final_jobs(sensitivity, unit, tmp_path, plan, final, "k", a)
+    floor = [job for job in plan["jobs"] if job["stage"] == "floor_fit"]
+    assert [job["status"] for job in floor if job["seed"] == 29] == ["reused_strategy_a"]
+    calls = []
+
+    def fit(ds, seed, epochs, provenance):
+        calls.append((seed, epochs))
+        assert provenance["final_k_sha256"] == "k"
+        return {"checkpoint_sha256": f"f{seed}", "training_state_sha256": "s", "training_rows": 1, "run_id": "r"}
+
+    plan = epoch_floor.run_floor_fits(sensitivity, unit, tmp_path, plan, fit)
+    assert len(calls) == 9 and (13, 9) in calls and all(seed != 29 for seed, _ in calls)
+    with pytest.raises(ValueError, match="another K record"):
+        epoch_floor.add_final_jobs(sensitivity, unit, tmp_path, plan, final, "other", a)
+
+
+def test_a_rerun_that_differs_from_the_stored_curve_blocks_the_final_record(tmp_path: Path) -> None:
+    sensitivity = epoch_floor.load_sensitivity(ROOT / CONTRACT, ROOT)
+    unit = "g1_table2_ecoli"
+    dataset, curves = _records(sensitivity, unit)
+    provisional = epoch_floor.k_record(sensitivity, unit, curves, curves_sha256="c")
+    plan = epoch_floor.load_or_create_plan(sensitivity, unit, tmp_path, provisional)
+    plan = epoch_floor.run_measurement(sensitivity, unit, tmp_path, plan, curves,
+                                       lambda ds, s, f: _curve(2, [0.5, 0.81] + [0.8] * 48))  # fmt: skip
+    with pytest.raises(ValueError, match="differs from the stored one"):
+        epoch_floor.extended_curves(plan, curves)
