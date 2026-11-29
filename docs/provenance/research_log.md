@@ -8164,3 +8164,75 @@ positives come from the reference, negatives from 1990s GenBank clones.
   5 of the 360 final fits had completed.
 - **Registry.** `capsprom-g3-local-final-v1-final` was added to
   `manifests/remote_jobs.json` as `running`.
+
+## R-315 · 2026-11-29 · Epoch-floor sensitivity: contract, driver, provisional K, and measurement release drafted
+
+- **Owner decisions (2026-11-29, made in a side session and relayed here; see R-313).**
+  Strategy A stays the primary. The owner's words, in a side session (PT-BR), were "É para
+  usar o máximo (piso)" and "Vamos utilizar a nova estratégia como sensibilidade". A
+  sensitivity trains each final fit for max(selected epoch, K), with no confirmatory
+  p-value. K is the largest value whose median, over a dataset's 50 inner folds, of
+  MCC(best epoch) - MCC(epoch max(best, K)) stays at most 0.01 for that K and every
+  smaller one. It is set per group and dataset, to match how protocol v6 computes
+  effects. Where the stored curves end too early, the owner asked to measure the true K
+  by rerunning the inner folds without early stopping up to 50 epochs ("Quero medir").
+  The instruction here was "Avance na sensibilidade até deixar tudo pronto para ser
+  executado".
+- **Contract.** `configs/epoch_floor_sensitivity_v1.yaml` (`cdc88b11…`), status
+  `draft_pending_owner_approval`, every gate closed.
+  - **Units.** Each unit is an execution contract and dataset: G3 stage 3, and the three
+    G1 contracts (Table 2 *E. coli*, Table 2 *B. subtilis*, `cnnprom_usual`).
+  - **Pins.** It pins those contracts, the G3 lock record, and the v6 execution successor.
+  - **Records.** They are keyed by a hash of the rule, measurement, and units blocks
+    (`5949b9b7…`), so a status edit does not invalidate them.
+  - **Reruns.** Each reruns on its unit's own training path. G3 uses `ReconFit`, with
+    rows shuffled by the run seed. G1 uses the canonical data and training configuration,
+    with rows shuffled by seed 42. Each rerun must reproduce the stored curve on every
+    shared epoch.
+  - **Floor fits.** A floor fit equal to the selected epoch reuses the strategy-A fit by
+    its hash.
+- **Code (commit `4cc9720` and this commit).**
+  - **`src/capsprom/epoch_floor.py`.** It holds the rule (`floor_k`, which marks
+    `needs_extension` when a curve ends before the rule does), the collection of stored
+    curves, the K records, the measurement plan, the floor-fit plan with reuse, and the G1
+    and G3 training paths. Its gates also require `owner_contract_approval`.
+  - **`scripts/run_epoch_floor_sensitivity.py`.** Subcommands `collect`, `k`,
+    `measure`, `floor`, and `report`.
+  - **Tests.** `tests/test_epoch_floor_sensitivity_v1.py`, 6 tests. A CPU smoke run of
+    the real G1 and G3 rerun and floor-fit paths in a scratch root completed (shortened
+    patience); it is not a result.
+- **Curves collected (read only, on bioserver03).** The code (`4cc9720`) was extracted into
+  the G1 run folder (the `3a3102a` commit is kept in `logs/`) and into a separate code
+  folder for G3, so as not to touch the running G3 final fits. The curves records:
+  - G3 `6605bc00…` (1,800 folds);
+  - G1 Table 2 *E. coli* `d9e71b28…`;
+  - G1 Table 2 *B. subtilis* `d862dbc4…`;
+  - G1 usual `9900962d…` (1,800 folds).
+
+  They are in `outputs/remote_snapshots/epoch_floor_sensitivity_v1/`, hash-matched.
+- **Provisional K (inner validation only; no test partition read).** Committed under
+  `manifests/provenance/epoch_floor_sensitivity_v1/`.
+  - **G3.** K is determined for 34 datasets (3 to 21), and 252 of their final fits change.
+    Two datasets need extension: CDBProm *C. pneumoniae* (K at least 19) and
+    *H. pylori* (K at least 27).
+  - **G1 Table 2 *B. subtilis*.** K is 10, and 9 of its 10 fits change. This record is
+    final.
+  - **G1 Table 2 *E. coli*.** It needs extension (K at least 17).
+  - **G1 `cnnprom_usual`.** K is determined for 20 datasets (2 to 16), and 98 fits change.
+    16 datasets need extension, at K at least 16 to 18.
+  - **Difference from the side session.** That session capped every curve at epoch 16.
+    Here each fold's own horizon is used, so the list of datasets that need extension
+    differs from the side session's (2 G3 and 16 G1 usual, against 5 and 17).
+- **Measurement release drafted.** `configs/epoch_floor_sensitivity_v1_measurement_release_v1.yaml`
+  (`b7eebce9…`), status `draft_pending_owner_authorization`, with every gate false. It pins
+  the three provisional records that need reruns and lists their datasets. That is 950
+  inner folds, about 9 h: G3 0.6 h, G1 Table 2 0.5 h, G1 usual 7.9 h. It starts only after
+  the strategy-A G3 final fits (R-314), which were still running at 23:16 UTC (156 of 360
+  done).
+- **To run.** The steps are:
+  1. The owner approves the contract in design. The release then gets the new contract
+     hash.
+  2. The owner authorizes the measurement release.
+  3. The reruns run.
+  4. The final K records are committed.
+  5. A floor-fit release follows.

@@ -89,7 +89,7 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
     elif args.command == "floor":
         release = sensitivity.gate("floor_fits_enabled", args.release)
         final_k, digest = _release_record(args.release, args.unit, "final_k", root)
-        plan = json.loads((out_root / "plan_state.json").read_text(encoding="utf-8"))
+        plan = epoch_floor.load_or_create_plan(sensitivity, args.unit, root, final_k)  # no reruns: an empty measurement
         _, strategy_a = epoch_floor._strategy_a_jobs(sensitivity.units[args.unit], root)
         plan = epoch_floor.add_final_jobs(sensitivity, args.unit, root, plan, final_k, digest, strategy_a)
         _, fit = paths(sensitivity, args.unit, root, device=args.device, release_sha256=release)

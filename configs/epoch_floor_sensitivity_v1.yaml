@@ -189,9 +189,10 @@ units:
       - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
 cost_estimate:
   reruns: >-
-    from the side-session reading of the stored curves (R-315), about 1.8 h for 5 G3
-    datasets and about 8.3 h for 17 G1 cnnprom_usual datasets on one RTX 3060, rough; the
-    provisional K records fix the actual list, and the G1 Table 2 units are not yet read
+    the provisional K records (R-315) mark 2 G3 datasets, the G1 Table 2 E. coli dataset,
+    and 16 G1 cnnprom_usual datasets: 950 inner folds of 50 epochs, about 9 h on one RTX
+    3060 (G3 0.6 h, G1 Table 2 0.5 h, G1 usual 7.9 h), from the per-epoch time of the
+    strategy-A inner folds, rough
   floor_fits: of the order of 1 to 3 h for the changed fits, rough; fixed once the final K records exist
 
 execution:

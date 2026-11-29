@@ -1,0 +1,45 @@
+{
+  "curves_sha256": "d9e71b289e6add9bb613df95b7d2e46eac68441bbff01158fd88e6e11214560b",
+  "datasets": {
+    "cnnprom-ecoli-sigma70.orig-common-v1": {
+      "changed_final_fits": 9,
+      "floor_epochs": {
+        "101": 17,
+        "13": 17,
+        "137": 17,
+        "173": 17,
+        "211": 17,
+        "251": 17,
+        "29": 17,
+        "293": 17,
+        "42": 17,
+        "71": 22
+      },
+      "horizon": 18,
+      "k": 17,
+      "selected_epochs": {
+        "101": 12,
+        "13": 3,
+        "137": 10,
+        "173": 16,
+        "211": 11,
+        "251": 7,
+        "29": 14,
+        "293": 7,
+        "42": 6,
+        "71": 22
+      },
+      "source": "strategy_a_inner_folds",
+      "status": "needs_extension"
+    }
+  },
+  "execution_contract_sha256": "13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953",
+  "maximum_epochs": 50,
+  "needs_extension": [
+    "cnnprom-ecoli-sigma70.orig-common-v1"
+  ],
+  "rule_sha256": "5949b9b7f29967579298f3833f9af36e91c4adb290c1bd2e95feb593d76fb1da",
+  "schema_version": 1,
+  "tolerance": 0.01,
+  "unit": "g1_table2_ecoli"
+}

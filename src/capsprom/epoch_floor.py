@@ -107,6 +107,8 @@ class Sensitivity:
     def gate(self, gate: str, release_path: Path | None) -> str | None:
         from .recon_global import _gate
 
+        if self.contract["execution_gates"].get("owner_contract_approval") is not True:
+            raise ValueError("the sensitivity contract is not approved in design")
         return _gate(self.contract, gate, release_path, "sensitivity_contract_sha256", self.sha256)
 
     def output_root(self, root: Path, unit: str) -> Path:

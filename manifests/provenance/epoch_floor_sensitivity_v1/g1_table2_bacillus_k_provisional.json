@@ -1,0 +1,44 @@
+{
+  "curves_sha256": "d862dbc40ff581f82764d3566868b9056cbeb3e340faac052acaab349427d606",
+  "datasets": {
+    "cnnprom-bacillus-subtilis.orig-common-v1": {
+      "changed_final_fits": 9,
+      "first_failing_k": 11,
+      "floor_epochs": {
+        "101": 10,
+        "13": 10,
+        "137": 10,
+        "173": 10,
+        "211": 10,
+        "251": 10,
+        "29": 10,
+        "293": 10,
+        "42": 10,
+        "71": 10
+      },
+      "k": 10,
+      "median_loss_at_failure": 0.011341409614965936,
+      "selected_epochs": {
+        "101": 6,
+        "13": 8,
+        "137": 10,
+        "173": 7,
+        "211": 9,
+        "251": 7,
+        "29": 8,
+        "293": 6,
+        "42": 8,
+        "71": 8
+      },
+      "source": "strategy_a_inner_folds",
+      "status": "determined"
+    }
+  },
+  "execution_contract_sha256": "a3a7357849a05a5142f0ca57de6cb4404e851193905d5433a58c29433e02f3a5",
+  "maximum_epochs": 50,
+  "needs_extension": [],
+  "rule_sha256": "5949b9b7f29967579298f3833f9af36e91c4adb290c1bd2e95feb593d76fb1da",
+  "schema_version": 1,
+  "tolerance": 0.01,
+  "unit": "g1_table2_bacillus"
+}

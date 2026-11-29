@@ -130,3 +130,44 @@ def test_a_rerun_that_differs_from_the_stored_curve_blocks_the_final_record(tmp_
                                        lambda ds, s, f: _curve(2, [0.5, 0.81] + [0.8] * 48))  # fmt: skip
     with pytest.raises(ValueError, match="differs from the stored one"):
         epoch_floor.extended_curves(plan, curves)
+
+
+MEASUREMENT = Path("configs/epoch_floor_sensitivity_v1_measurement_release_v1.yaml")
+
+
+def test_measurement_release_pins_the_provisional_records_and_their_reruns(tmp_path: Path) -> None:
+    import dataclasses
+
+    release = _load(MEASUREMENT)
+    scope = release["scope"]
+    assert scope["sensitivity_contract_sha256"] == sha256_file(ROOT / CONTRACT)
+    sensitivity = epoch_floor.load_sensitivity(ROOT / CONTRACT, ROOT)
+    total = 0
+    for unit in sensitivity.units:
+        record = json.loads((ROOT / f"manifests/provenance/epoch_floor_sensitivity_v1/{unit}_k_provisional.json").read_text())
+        assert record["rule_sha256"] == sensitivity.rule_sha256 and record["unit"] == unit
+        assert all(item["status"] in {"determined", "needs_extension"} for item in record["datasets"].values())
+        if not record["needs_extension"]:
+            assert unit not in scope["provisional_k"]
+            continue
+        entry = scope["provisional_k"][unit]
+        assert sha256_file(ROOT / entry["path"]) == entry["sha256"]
+        assert entry["maximum_fits"] == 50 * len(record["needs_extension"])
+        if isinstance(entry["datasets"], list):
+            assert entry["datasets"] == record["needs_extension"]
+        total += entry["maximum_fits"]
+    assert scope["maximum_fits"].startswith(str(total))
+    assert set(release["execution_gates"]) == {"measurement_enabled", "floor_fits_enabled", "test_evaluation_enabled"}
+    with pytest.raises(ValueError, match="not approved"):
+        sensitivity.gate("measurement_enabled", ROOT / MEASUREMENT)
+    approved = dataclasses.replace(sensitivity, contract={**sensitivity.contract, "execution_gates": {
+        **sensitivity.contract["execution_gates"], "owner_contract_approval": True}})  # fmt: skip
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        with pytest.raises(ValueError, match="does not open"):
+            approved.gate("measurement_enabled", ROOT / MEASUREMENT)
+        release["execution_gates"]["measurement_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        approved.gate("measurement_enabled", opened)
+        with pytest.raises(ValueError, match="does not open"):
+            approved.gate("floor_fits_enabled", opened)

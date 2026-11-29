@@ -1,0 +1,73 @@
+# Measurement release for configs/epoch_floor_sensitivity_v1.yaml (log R-315). Once
+# authorized it opens only measurement_enabled of that contract, through
+# scripts/run_epoch_floor_sensitivity.py measure --unit <unit> --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well. It reruns, with early stopping off, only the
+# inner folds of the datasets that the provisional K records mark needs_extension.
+release:
+  name: epoch-floor-sensitivity-v1-measurement-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-11-29'
+  research_log: R-315
+
+scope:
+  sensitivity_contract: configs/epoch_floor_sensitivity_v1.yaml
+  sensitivity_contract_sha256: cdc88b11e37f2b6f8701d321ccd96e591b77974d5ef9725792c43421603e76a1
+  stage: measurement only (inner folds without early stopping, up to 50 epochs); no floor fit, no test evaluation
+  provisional_k:
+    g3:
+      path: manifests/provenance/epoch_floor_sensitivity_v1/g3_k_provisional.json
+      sha256: bc4c7c9a12a174f1616cac6ec4976eb5f063541d5ad60b0e9ec9362727a7c9e8
+      datasets: [cdbprom-chlamydophila-pneumoniae.orig-common-v1, cdbprom-helicobacter-pylori.orig-common-v1]
+      run_folder: /mnt/nupeb/dprom/capsprom_g3_local_study_v1
+      maximum_fits: 100
+    g1_table2_ecoli:
+      path: manifests/provenance/epoch_floor_sensitivity_v1/g1_table2_ecoli_k_provisional.json
+      sha256: 02d1d6b787c120a640b86d6dd45c7a1cedc24c0857ab4a18c5372bf1c0941be2
+      datasets: [cnnprom-ecoli-sigma70.orig-common-v1]
+      run_folder: /mnt/nupeb/dprom/g1_local_v1
+      maximum_fits: 50
+    g1_usual:
+      path: manifests/provenance/epoch_floor_sensitivity_v1/g1_usual_k_provisional.json
+      sha256: 8537dc0b7971baf6f23ba380073cbd2bd67f4224e63f1cfe546f8ff388b7cf9e
+      datasets: the 16 needs_extension datasets of the record
+      run_folder: /mnt/nupeb/dprom/g1_local_v1
+      maximum_fits: 800
+  not_in_scope: g1_table2_bacillus (no dataset needs extension; its provisional record is final)
+  maximum_fits: 950 (50 inner folds per listed dataset)
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  order: g3, then g1_table2_ecoli, then g1_usual, one unit at a time
+  start_condition: >-
+    no other job holds the RTX 3060; in particular the strategy-A G3 final fits (R-314)
+    have ended and the E15 screening of R-272 is not running. The owner sets the order.
+  estimated_gpu_hours: about 9, rough (R-315)
+  checkpoints: the run may be stopped and resumed at any fit; each plan state is rewritten atomically after every fit
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. The training files and fold manifests already in
+    each run folder are checked against their recorded hashes before each fit. The curves
+    record on the host must hash to the curves_sha256 of its provisional K record. No test
+    file, records.csv, or acquired file is used.
+  code: the committed tree that authorizes this release, sent as an LF git archive to both run folders and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe, one unit after another, writing its exit code to logs/exit_code_floor_measure in each run folder
+  command: scripts/run_epoch_floor_sensitivity.py measure --unit <unit> --release configs/epoch_floor_sensitivity_v1_measurement_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121 rule 1)
+  equivalence: a rerun curve that differs from the stored curve on a shared epoch is reported by the driver and blocks the final K record of its unit until the owner decides
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero and every measure job completed in each unit's plan state
+
+retention:
+  host_outputs: plan states, rerun checkpoints, and MLflow stores under outputs/epoch_floor_sensitivity_v1/<unit>
+  returned_to_workstation: the plan states and MLflow stores, checksum-verified; the final K records are then computed and committed before any floor-fit release
+
+execution_gates:
+  measurement_enabled: false
+  floor_fits_enabled: false
+  test_evaluation_enabled: false
