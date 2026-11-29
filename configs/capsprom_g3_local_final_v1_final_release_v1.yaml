@@ -1,0 +1,69 @@
+# Final-fit release for configs/capsprom_g3_local_final_v1.yaml (log R-312). Once authorized
+# it opens only final_fits_enabled of that contract, through
+# scripts/run_g3_local_study.py final --stage final --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well. No test file is read: test evaluation needs
+# its own contract step, gate, and release.
+release:
+  name: capsprom-g3-local-final-v1-final-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-11-29'
+  authorization_source: explicit_owner_instruction_autorizo_rodar_a_estrategia_a (R-313)
+  drafted_on: '2026-11-29'
+  research_log: R-312, R-313
+
+scope:
+  final_contract: configs/capsprom_g3_local_final_v1.yaml
+  final_contract_sha256: 4b5a88f9df183f13bf8523a4ca02219eef2d784b254badb3144cd6967a85d075
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  epoch_selection_release: configs/capsprom_g3_local_final_v1_epochs_release_v1.yaml
+  epoch_selection_release_sha256: 71881cc049cffc921298fb46d358f75e407fb92a39d19a676b7812ee54c53e6e
+  epoch_selection_plan_sha256: 3e768cd688426e303519419d385dbe4210d28dfce17b30e3820a288c34e2a2ca  # plan_state.json returned in R-311
+  stage: final fits only; no test evaluation
+  datasets: all 36 of training contract v2, in contract order, each with its rule-B lock
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_final_fits: 360 (36 datasets x 10 seeds)
+  strategy: A (the lock on all training rows for the selected epoch count, the weights of the last epoch), the primary of the study contract
+  strategy_c: >-
+    Sensitivity C (the mean positive score of the five fold checkpoints of a seed, R-189)
+    trains nothing; it is computed at test evaluation from the fold checkpoints, which
+    therefore stay on the host.
+  epoch_source: the selected_epoch of each ready final-fit job in the plan state, lower_median_fold_best_epoch of its five folds (R-311); the driver refuses a job whose provenance is inconsistent
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_local_study_v1 (the search run folder, R-245, R-303)
+  output: outputs/capsprom_g3_local_final_v1 inside the run folder (final/, plan_state.json, MLflow store mlflow.db)
+  start_condition: >-
+    no other job holds the RTX 3060; in particular the E15 screening of R-272 is not
+    running, and neither starts while the other runs. The owner sets the order. The plan
+    state on the host must still hash to epoch_selection_plan_sha256 before the start.
+  estimated_gpu_hours: about 1, rough (per-epoch time of the inner folds x 1.25 for all rows x the selected epochs, summed over the 360 fits)
+  checkpoints: the run may be stopped and resumed at any fit; the plan state is rewritten atomically after every fit
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. The 72 contract-v2 training files and fold
+    manifests already in the run folder must match the materialization record again
+    before the start, and the driver checks them before the first fit. The search
+    ledgers must match the lock record. No test file, records.csv, or acquired file is used.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe, writing its exit code to logs/exit_code_final
+  command: scripts/run_g3_local_study.py final --stage final --release configs/capsprom_g3_local_final_v1_final_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure (for example out of memory) may rerun the same fit with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero and 360 final-fit jobs completed_final_fit_training in plan_state.json
+
+retention:
+  host_outputs: final models, fold checkpoints (for sensitivity C), plan state, and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json and the MLflow store, checksum-verified; models and checkpoints stay on the host
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: true
+  test_evaluation_enabled: false

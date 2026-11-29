@@ -205,3 +205,32 @@ def test_epoch_release_targets_this_contract_and_opens_only_epoch_selection(tmp_
     else:
         assert [gate for gate, open_ in release["execution_gates"].items() if open_] == ["epoch_selection_enabled"]
         stage.gate("epoch_selection_enabled", ROOT / EPOCHS_RELEASE)
+
+
+FINAL_RELEASE = Path("configs/capsprom_g3_local_final_v1_final_release_v1.yaml")
+
+
+def test_final_release_targets_this_contract_and_opens_only_final_fits(tmp_path: Path) -> None:
+    release = _load(FINAL_RELEASE)
+    scope = release["scope"]
+    contract = _load(CONTRACT)
+    assert scope["final_contract_sha256"] == sha256_file(CONTRACT)
+    assert scope["lock_record_sha256"] == contract["inherits"]["lock_record_sha256"]
+    assert scope["epoch_selection_release_sha256"] == sha256_file(EPOCHS_RELEASE)
+    assert scope["seeds"] == contract["epoch_selection"]["seeds"]
+    assert scope["maximum_final_fits"].startswith("360")
+    assert set(release["execution_gates"]) == {"epoch_selection_enabled", "final_fits_enabled", "test_evaluation_enabled"}
+    stage = _stage(tmp_path)
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert not any(release["execution_gates"].values())
+        with pytest.raises(ValueError, match="does not open"):
+            stage.gate("final_fits_enabled", ROOT / FINAL_RELEASE)
+        release["execution_gates"]["final_fits_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        stage.gate("final_fits_enabled", opened)
+        with pytest.raises(ValueError, match="does not open"):
+            stage.gate("epoch_selection_enabled", opened)
+    else:
+        assert [gate for gate, open_ in release["execution_gates"].items() if open_] == ["final_fits_enabled"]
+        stage.gate("final_fits_enabled", ROOT / FINAL_RELEASE)

@@ -8100,3 +8100,47 @@ positives come from the reference, negatives from 1990s GenBank clones.
     explain the low minima of the inner MCC per seed in the table.
 - **What this decides.** Nothing yet. The selected epochs feed the final-fit release.
   Nothing here reads a test partition.
+
+## R-312 · 2026-11-29 · G3 final-fit release drafted
+
+- **Request (project owner, 2026-11-29, "Draft the release").** The release is a draft
+  only. Nothing was sent or started.
+- **Release.** `configs/capsprom_g3_local_final_v1_final_release_v1.yaml` (`367e3877…`),
+  status `draft_pending_owner_authorization`, with every gate false. Once authorized it
+  opens only `final_fits_enabled` of the stage-3 contract (`4b5a88f9…`), through
+  `scripts/run_g3_local_study.py final --stage final --release`. It pins three things:
+  the lock record (`50df756e…`), the epoch-selection release (`71881cc0…`), and the
+  returned plan state (`3e768cd6…`), which must still match on the host before the start.
+- **Scope.**
+  - 360 final fits, strategy A: each lock on all training rows for its selected epoch
+    count (R-311), keeping the last-epoch weights. Strategy C trains nothing; its fold
+    checkpoints stay on the host.
+  - About 1 h, rough. This is the inner-fold time per epoch, times 1.25 for all rows,
+    times the selected epochs, summed over the 360 fits.
+  - Bioserver03, in the search run folder. No test evaluation.
+- **Data and code.** As for the epoch selection (R-308): no file sent, data and ledgers
+  rechecked, and the LF code archive of the authorizing commit verified file by file.
+- **Start condition.** The GPU is free, and the E15 screening of R-272 does not run at
+  the same time.
+- **Return.** The plan state and the MLflow store, with checksums. The final models and
+  the checkpoints stay on the host.
+- **Tests.** `tests/test_g3_local_final_v1.py` checks that the release targets the
+  contract hash, the lock record, the epoch-selection release, and the seeds. It also
+  checks that it is refused while in draft, and that a copy with only
+  `final_fits_enabled` open is accepted for that gate and refused for epoch selection.
+
+## R-313 · 2026-11-29 · G3 final-fit release authorized
+
+- **Authorization (project owner, 2026-11-29, "Autorizo rodar a estratégia A").** The owner
+  authorized the release drafted in R-312 and asked to run it.
+  `configs/capsprom_g3_local_final_v1_final_release_v1.yaml` (`3ea8d3bc…`) now has status
+  `authorized` and `final_fits_enabled` true. `epoch_selection_enabled` and
+  `test_evaluation_enabled` stay false, and no other field changed.
+- **Epoch-floor sensitivity (owner decisions relayed from a side session, 2026-11-29).**
+  Strategy A stays the primary. The owner decided to add a sensitivity whose final fits
+  train for max(selected epoch, K) epochs. K is set per group and dataset by the tolerated
+  loss on the inner validation curves. It has no confirmatory p-value, as for C (R-189).
+  It needs its own versioned contract, code, and release before any run. It does not
+  change these strategy-A fits.
+- **Tests.** `tests/test_g3_local_final_v1.py` now checks the authorized release opening
+  only `final_fits_enabled`.
