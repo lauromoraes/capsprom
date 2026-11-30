@@ -9759,7 +9759,7 @@ positives come from the reference, negatives from 1990s GenBank clones.
   training files of R-355 are reused); a grid release, then a final-fit release for v2.
   Nothing was fitted.
 
-## R-368 · 2026-11-30 · E15 screening analysis written (rule A, weighted score)
+## R-369 · 2026-11-30 · E15 screening analysis written (rule A, weighted score)
 
 - **Request (project owner, "Yes, the analysis").** The analysis of the E15 stage-1 screening is
   written while the screening runs, so that the returned plan can be read as soon as it ends.

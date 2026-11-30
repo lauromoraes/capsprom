@@ -1,4 +1,4 @@
-"""Rule A of M-17 on the E15 stage-1 screening on recon (R-261, R-368).
+"""Rule A of M-17 on the E15 stage-1 screening on recon (R-261, R-369).
 
 Rule A as written in specs/modeling_methodology.md (Part 3), with the one change the E15
 study contract makes in stage_1_screening.analysis: the score of a configuration is the
