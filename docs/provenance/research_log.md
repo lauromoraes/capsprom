@@ -9873,3 +9873,15 @@ positives come from the reference, negatives from 1990s GenBank clones.
   v3. If the owner extends it to E16, the same pattern applies after the E16 screening, so
   this Sobol sample does not depend on that decision.
 - **State.** Nothing was sent or run. No gate opened.
+
+## R-373 · 2026-11-30 · E16 study contract v2 approved
+
+- **Decision (project owner, 2026-11-30, "Approve E16 v2").** `configs/cnn_global_recon_study_v2.yaml`
+  (R-372) is approved in design. It now has status `design_approved_execution_blocked`,
+  approval log R-373, and `owner_study_approval` true. The screening, search, final-fit, and
+  test gates stay closed.
+- **Effect.** v2 replaces v1 as the E16 study contract. v1 stays in the repository as the
+  approved design that v2 supersedes and pins. The E16 stage-1 screening can now get a
+  release that pins the v2 hash. It needs the GPU, so it waits until the E15 screening
+  ends.
+- **State.** Nothing was sent or run.
