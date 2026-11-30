@@ -9309,3 +9309,16 @@ positives come from the reference, negatives from 1990s GenBank clones.
   is still a draft, so no state exists.
 - **Not covered.** The eukaryotic domain (inputs pending, DEP-5) and test scoring of G0,
   which belongs with the G1 and G3 test step.
+
+## R-350 · 2026-11-30 · Owner approval of the G0 grid contract
+
+- **Decision (project owner, 2026-11-30).** "Approve the contract": `configs/g0_local_grid_v1.yaml`
+  (R-345, runner R-349) is approved in design. Status `design_approved_execution_blocked`;
+  `owner_study_approval` is true and every execution gate stays closed.
+- **Contract hash after approval.** `07d7501bcb6b561b2f1237b8d194a2530331c610b2b16e3805d63a2ec79d4dba`. No state file exists, so the approval edit
+  is the last change to v1; any later change of grid, data, seeds, or host needs v2.
+- **Specs.** `specs/modeling_methodology.md` (G0 rows, M-6) and
+  `specs/model_group_selection_protocol.md` (D2) now say approved.
+- **Next, each with the owner's confirmation.** The conda env `capsprom-py313` on bioserver04;
+  the copy of the training files and fold manifests to `/mnt/data/dprom`; a bounded release
+  that opens `prokaryotic_grid_enabled` alone. Nothing was fitted or copied.

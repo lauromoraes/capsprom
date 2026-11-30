@@ -2,13 +2,17 @@
 # (specs/model_group_selection_protocol.md, G0 row and "Repository mapping";
 # specs/modeling_methodology.md, M-6). Logistic regression and XGBoost on fixed k-mer and GC
 # features, with an exhaustive grid per dataset on the inner folds of training contract v2.
-# Drafted in R-345 from the owner's decisions on M-6; every execution gate is closed.
+# Drafted in R-345 from the owner's decisions on M-6, approved by the owner in R-350; every
+# execution gate is closed.
 # tests/test_g0_local_grid_v1.py checks the pins, the grid, and the gates.
 study:
   name: g0-local-grid-v1
   version: 1.0.0
-  status: draft_execution_blocked
+  status: design_approved_execution_blocked
   drafted_on: '2026-11-30'
+  approved_on: '2026-11-30'
+  approved_by: project_owner
+  approval_log: R-350
   research_log: R-345
   experiment: E1
   setting: local
@@ -121,12 +125,11 @@ execution:
 
 pending:
   - the bioserver04 environment and the transfer of the training files, each with the owner's confirmation
-  - owner approval of this contract
   - a bounded release for each execution gate
   - the eukaryotic successor contract, after DEP-5
 
 execution_gates:
-  owner_study_approval: false
+  owner_study_approval: true
   prokaryotic_grid_enabled: false
   eukaryotic_grid_enabled: false
   final_fits_enabled: false

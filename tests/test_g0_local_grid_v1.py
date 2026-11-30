@@ -1,4 +1,4 @@
-"""Pins, grid, and closed gates of the G0 group contract draft (R-345)."""
+"""Pins, grid, approval, and closed gates of the G0 group contract (R-345, R-350)."""
 
 import hashlib
 from pathlib import Path
@@ -23,8 +23,10 @@ def test_grid_is_the_approved_one():
     assert models["configurations_per_dataset"] == 4 + 3 * 2 * 2
 
 
-def test_every_gate_is_closed_and_the_test_is_not_read():
-    assert not any(CONTRACT["execution_gates"].values())
+def test_approved_with_every_execution_gate_closed_and_the_test_not_read():
+    gates = dict(CONTRACT["execution_gates"])
+    assert gates.pop("owner_study_approval") is True and CONTRACT["study"]["approval_log"] == "R-350"
+    assert not any(gates.values())
     assert CONTRACT["domains"]["test_partitions_read_by_the_grid"] is False
     assert CONTRACT["selection"]["test_used_for_selection"] is False
     assert CONTRACT["domains"]["eukaryotic"]["inputs_pinned"] is False
