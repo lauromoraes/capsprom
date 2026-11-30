@@ -336,7 +336,7 @@ atomic plan lock. The SQLite file is not shared over a network filesystem.
 summaries, or report generation; it has zero canonical training workers and
 must use an independent store or a real tracking server rather than directly
 opening the GPU host's SQLite database. The CPU-only G0 grid
-(`configs/g0_local_grid_v1.yaml`, R-345) is the one exception: it runs there under
+(`configs/g0_local_grid_v1.yaml`, R-345, and its successor v2, R-367) is the one exception: it runs there under
 `/mnt/data/dprom` with its own SQLite store; no neural training runs there.
 
 The coordination fixture deliberately stressed the implementation with two

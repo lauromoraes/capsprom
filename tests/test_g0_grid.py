@@ -70,18 +70,54 @@ def test_logistic_regression_is_standardized_inside_each_fit():
 
 
 def test_family_lock_prefers_the_cheapest_within_tolerance():
-    configs = {c.key: c for c in g0_grid.grid_configurations(
+    configs = g0_grid.grid_configurations(
         {"logistic_regression": {"grid": {"C": [0.01, 1]}},
-         "xgboost": {"grid": {"max_depth": [3, 6], "n_estimators": [300], "learning_rate": [0.05, 0.1]}}})}  # fmt: skip
-    keys = list(configs)
-    lr = [{"config": keys[0], "params": {}, "criterion": 0.700}, {"config": keys[1], "params": {}, "criterion": 0.704}]
-    assert g0_grid.family_lock(lr, configs)["config"] == keys[0]
-    xgb = [{"config": k, "params": {}, "criterion": v} for k, v in zip(keys[2:], [0.80, 0.81, 0.82, 0.85])]
-    assert g0_grid.family_lock(xgb, configs)["config"] == keys[5]  # alone at the top
+         "xgboost": {"grid": {"max_depth": [3, 6], "n_estimators": [300], "learning_rate": [0.05, 0.1]}}})  # fmt: skip
+    keys = [c.key for c in configs]
+
+    def trials(chosen, values):
+        return [{"config": c.key, "family": c.family, "params": dict(c.params), "index": c.index, "criterion": v}
+                for c, v in zip(chosen, values)]  # fmt: skip
+
+    lr = trials(configs[:2], [0.700, 0.704])
+    assert g0_grid.family_lock(lr)["config"] == keys[0]
+    assert g0_grid.family_lock(lr, tolerance=0)["config"] == keys[1]  # v2 rule: the highest criterion
+    lr[1]["criterion"] = 0.700
+    assert g0_grid.family_lock(lr, tolerance=0)["config"] == keys[0]  # exact tie: the smaller C
+    xgb = trials(configs[2:], [0.80, 0.81, 0.82, 0.85])
+    assert g0_grid.family_lock(xgb)["config"] == keys[5]  # alone at the top
     xgb[2]["criterion"] = 0.848  # depth 6 rate 0.05 ties depth 6 rate 0.1: the higher rate wins
-    assert g0_grid.family_lock(xgb, configs)["config"] == keys[5]
+    assert g0_grid.family_lock(xgb)["config"] == keys[5]
     xgb[0]["criterion"] = 0.846  # depth 3 ties too: fewer trees x depth wins
-    assert g0_grid.family_lock(xgb, configs)["config"] == keys[2]
+    assert g0_grid.family_lock(xgb)["config"] == keys[2]
+
+
+def test_v2_refits_logistic_regression_and_takes_xgboost_from_the_reference(tmp_path):
+    v1 = _grid(tmp_path)
+    g0_grid.run_grid(v1)
+    models = {"logistic_regression": {"grid": {"C": [0.01, 0.1, 1]}}}
+    v2 = dataclasses.replace(
+        v1, contract_sha256="e" * 64, configs=tuple(g0_grid.grid_configurations(models)), output_root=tmp_path / "v2",
+        lock_tolerance={"logistic_regression": 0.0, "xgboost": 0.005}, reference_ledger=v1.ledger_path,
+        reference_ledger_sha256=_sha(v1.ledger_path), reference_contract_sha256=v1.contract_sha256, _cache={},
+    )  # fmt: skip
+    ledger = g0_grid.run_grid(v2)
+    assert ledger["fits_completed"] == 2 * 3 * 5 and {t["family"] for t in ledger["trials"]} == {"logistic_regression"}
+    reference = g0_grid.reference_ledger(v2)
+    assert g0_grid.check_reference(ledger, reference) == 2 * 2  # C 0.1 and 1 reproduced exactly
+    lock = g0_grid.locks(v2, ledger)["d1"]["families"]
+    assert lock["logistic_regression"]["source"] == "this grid" and lock["logistic_regression"]["tolerance"] == 0.0
+    v1_lock = g0_grid.locks(v1, reference)["d1"]["families"]["xgboost"]
+    assert lock["xgboost"]["source"] == "reference ledger" and lock["xgboost"]["config"] == v1_lock["config"]
+    plan = g0_grid.run_final_fits(v2)
+    assert plan["reference_ledger_sha256"] == v2.reference_ledger_sha256 and len(plan["jobs"]) == 2 * (1 + 3)
+    trial = next(t for t in ledger["trials"] if t["params"] == {"C": 1})
+    trial["folds"]["0"]["mcc"] += 0.01
+    with pytest.raises(ValueError, match="does not reproduce"):
+        g0_grid.check_reference(ledger, reference)
+    v1.ledger_path.write_text(v1.ledger_path.read_text() + " ")
+    with pytest.raises(ValueError, match="reference G0 ledger differs"):
+        g0_grid.locks(v2, ledger)
 
 
 def test_grid_resumes_locks_and_final_fits(tmp_path):

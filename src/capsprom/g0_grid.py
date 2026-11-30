@@ -1,4 +1,4 @@
-"""G0 grid of `configs/g0_local_grid_v1.yaml` (M-6, R-345; runner R-349).
+"""G0 grid of `configs/g0_local_grid_v1.yaml` and `v2` (M-6, R-345; runner R-349; v2 R-367).
 
 Stages, each behind its own gate and a release that opens it alone:
 
@@ -8,6 +8,10 @@ Stages, each behind its own gate and a release that opens it alone:
 - **locks**: computed from a complete ledger. Within each family the configurations within
   0.005 of the family's best mean inner MCC tie; the cheapest wins, then the grid order. The
   best member is the family lock with the higher criterion, logistic regression within 0.005.
+  A contract may set a family's `lock_tolerance` (v2: 0 for logistic regression, so the
+  highest criterion wins and only an exact tie goes to the smaller C) and may take a family's
+  trials from a pinned reference ledger instead of fitting them (v2: XGBoost from v1). Trials
+  that this grid shares with the reference must reproduce its fold MCCs exactly.
 - **final** (`final_fits_enabled`): both family locks of every dataset refitted on all
   training rows; logistic regression once with seed 42, XGBoost with the ten run seeds.
 
@@ -63,13 +67,15 @@ class GridConfig:
 def grid_configurations(models: Mapping[str, Any]) -> list[GridConfig]:
     """The grid in its declared order: logistic regression by C, then XGBoost by depth, trees, rate."""
 
-    configs = [{"C": c} for c in sorted(models["logistic_regression"]["grid"]["C"])]
-    xgb = models["xgboost"]["grid"]
-    rows = [{"max_depth": d, "n_estimators": n, "learning_rate": r}
-            for d, n, r in itertools.product(sorted(xgb["max_depth"]), sorted(xgb["n_estimators"]),
-                                             sorted(xgb["learning_rate"]))]  # fmt: skip
-    families = ["logistic_regression"] * len(configs) + ["xgboost"] * len(rows)
-    return [GridConfig(f, p, i) for i, (f, p) in enumerate(zip(families, configs + rows))]
+    rows: list[tuple[str, dict[str, Any]]] = []
+    if "grid" in models.get("logistic_regression", {}):
+        rows += [("logistic_regression", {"C": c}) for c in sorted(models["logistic_regression"]["grid"]["C"])]
+    if "grid" in models.get("xgboost", {}):
+        xgb = models["xgboost"]["grid"]
+        rows += [("xgboost", {"max_depth": d, "n_estimators": n, "learning_rate": r})
+                 for d, n, r in itertools.product(sorted(xgb["max_depth"]), sorted(xgb["n_estimators"]),
+                                                  sorted(xgb["learning_rate"]))]  # fmt: skip
+    return [GridConfig(f, p, i) for i, (f, p) in enumerate(rows)]
 
 
 @dataclass(frozen=True)
@@ -86,6 +92,10 @@ class G0Grid:
     sequence_length: int = 81
     tracking_uri: str | None = None
     experiment_name: str = "g0-local-grid-v1"
+    lock_tolerance: Mapping[str, float] = field(default_factory=lambda: dict.fromkeys(FAMILIES, TOLERANCE))
+    reference_ledger: Path | None = None  # trials of the families this grid does not fit
+    reference_ledger_sha256: str | None = None
+    reference_contract_sha256: str | None = None
     _cache: dict = field(default_factory=dict, compare=False, repr=False)
 
     @property
@@ -128,6 +138,9 @@ def load_g0_grid(contract_path: Path, root: Path, *, output_root: Path | None = 
         datasets[identity] = files
     models = contract["models"]
     execution = contract["execution"]
+    reference = inherits.get("g0_reference")
+    if reference is not None and sha256_file(root / reference["contract"]) != reference["contract_sha256"]:
+        raise ValueError("the reference G0 contract differs from its pinned hash")
     return G0Grid(
         contract_sha256=sha256_file(contract_path),
         datasets=datasets,
@@ -140,6 +153,10 @@ def load_g0_grid(contract_path: Path, root: Path, *, output_root: Path | None = 
         root=root,
         tracking_uri=tracking_uri or execution["tracking_uri"],
         experiment_name=contract["study"]["name"],
+        lock_tolerance={f: float(models[f].get("lock_tolerance", TOLERANCE)) for f in FAMILIES},
+        reference_ledger=None if reference is None else Path(execution["reference_ledger"]),
+        reference_ledger_sha256=None if reference is None else reference["ledger_sha256"],
+        reference_contract_sha256=None if reference is None else reference["contract_sha256"],
     )
 
 
@@ -286,24 +303,69 @@ def run_grid(grid: G0Grid, *, release_sha256: str | None = None, max_fits: int |
     return ledger
 
 
-def family_lock(trials: list[Mapping[str, Any]], configs: Mapping[str, GridConfig]) -> dict[str, Any]:
+def family_lock(trials: list[Mapping[str, Any]], tolerance: float = TOLERANCE) -> dict[str, Any]:
+    """Among the trials within `tolerance` of the best criterion, the cheapest, then grid order."""
+
     best = max(t["criterion"] for t in trials)
-    tied = [t for t in trials if t["criterion"] >= best - TOLERANCE]
-    chosen = min(tied, key=lambda t: (configs[t["config"]].cost(), configs[t["config"]].index))
+    tied = [t for t in trials if t["criterion"] >= best - tolerance]
+    chosen = min(tied, key=lambda t: (GridConfig(t["family"], t["params"], t["index"]).cost(), t["index"]))
     return {"config": chosen["config"], "params": chosen["params"], "criterion": chosen["criterion"],
-            "best_criterion": best, "tied": len(tied)}  # fmt: skip
+            "best_criterion": best, "tied": len(tied), "tolerance": tolerance}  # fmt: skip
+
+
+def reference_ledger(grid: G0Grid) -> dict[str, Any] | None:
+    """The pinned ledger of the reference grid, or None when the contract names none."""
+
+    if grid.reference_ledger is None:
+        return None
+    if sha256_file(grid.reference_ledger) != grid.reference_ledger_sha256:
+        raise ValueError("the reference G0 ledger differs from its pinned hash")
+    reference = json.loads(grid.reference_ledger.read_text(encoding="utf-8"))
+    if reference["contract_sha256"] != grid.reference_contract_sha256:
+        raise ValueError("the reference G0 ledger belongs to another contract")
+    if reference["datasets"] != {d: dict(files) for d, files in grid.datasets.items()}:
+        raise ValueError("the reference G0 ledger was written for other training files")
+    return reference
+
+
+def check_reference(ledger: Mapping[str, Any], reference: Mapping[str, Any]) -> int:
+    """Trials shared with the reference must reproduce its fold MCCs exactly; returns their count."""
+
+    def key(t: Mapping[str, Any]) -> tuple:
+        return t["dataset"], t["family"], json.dumps(t["params"], sort_keys=True)
+
+    known = {key(t): t for t in reference["trials"]}
+    shared = 0
+    for trial in ledger["trials"]:
+        match = known.get(key(trial))
+        if match is None or trial["status"] != "completed":
+            continue
+        if {k: v["mcc"] for k, v in trial["folds"].items()} != {k: v["mcc"] for k, v in match["folds"].items()}:
+            raise ValueError(f"{trial['dataset']} {trial['config']} does not reproduce the reference fold MCCs")
+        shared += 1
+    return shared
 
 
 def locks(grid: G0Grid, ledger: Mapping[str, Any]) -> dict[str, Any]:
     """Family locks and the best member per dataset; needs every trial of the dataset complete."""
 
-    configs = {c.key: c for c in grid.configs}
+    reference = reference_ledger(grid)
+    if reference is not None:
+        check_reference(ledger, reference)
+    fitted = {c.family for c in grid.configs}
     result = {}
     for dataset in grid.datasets:
         trials = [t for t in ledger["trials"] if t["dataset"] == dataset]
         if any(t["status"] != "completed" for t in trials):
             raise ValueError(f"the grid of {dataset} is not complete")
-        family = {f: family_lock([t for t in trials if t["family"] == f], configs) for f in FAMILIES}
+        family = {}
+        for f in FAMILIES:
+            source = ledger if f in fitted else reference
+            if source is None:
+                raise ValueError(f"{f} is neither fitted by this grid nor taken from a reference ledger")
+            pool = [t for t in source["trials"] if t["dataset"] == dataset and t["family"] == f]
+            family[f] = {**family_lock(pool, grid.lock_tolerance[f]),
+                         "source": "this grid" if f in fitted else "reference ledger"}  # fmt: skip
         lr, xgb = family["logistic_regression"]["criterion"], family["xgboost"]["criterion"]
         result[dataset] = {
             "analysis_scope": grid.scopes[dataset],
@@ -331,6 +393,7 @@ def run_final_fits(grid: G0Grid, *, release_sha256: str | None = None, max_fits:
         return {"contract_sha256": grid.contract_sha256, "release_sha256": release_sha256,
                 "datasets": {d: dict(files) for d, files in grid.datasets.items()},
                 "grid_ledger_sha256": sha256_file(grid.ledger_path), "locks": lock,
+                "reference_ledger_sha256": grid.reference_ledger_sha256,
                 "test_partitions_read": False, "jobs": jobs}  # fmt: skip
 
     plan = _open_ledger(grid.final_path, grid, create)

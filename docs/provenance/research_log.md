@@ -9723,3 +9723,38 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Registry.** `last_checked_at_utc` of `capsprom-global-recon-study-v1-screening` was
   updated.
 - **State.** No gate, contract, or run changed.
+
+## R-367 · 2026-11-30 · G0 v2: C extended downwards, v2 primary (draft)
+
+- **Request (project owner, 2026-11-30).** After the discussion of F-224: "Desejo robustez com
+  a v2". Choices put to the owner with a recommendation:
+  - logistic regression lock in v2: the highest mean inner MCC, no tolerance; an exact tie to
+    the smaller C (recommended and chosen), because the v1 rule would push the lock to any new
+    lower edge where the curve is flat;
+  - scope: logistic regression refitted over C ∈ {0.0001, 0.001, 0.01, 0.1, 1, 10}, the four
+    v1 values serving as an exact equivalence check; XGBoost not refitted, its lock taken from
+    the v1 ledger (recommended and chosen);
+  - use: **v2 replaces v1 as the primary G0** (owner's choice; the recommendation was a
+    side-by-side sensitivity). The extension was chosen after inspecting v1 inner-fold results
+    only, with no test result anywhere in G0, so the contract declares it an adaptive step and
+    the budget disclosed next to every G0 contrast becomes 18 configurations per dataset.
+- **Draft contract.** `configs/g0_local_grid_v2.yaml` (status `draft_execution_blocked`, every
+  gate closed). It pins the same training contract, materialization record, and protocol as
+  v1, plus `g0_reference`: the v1 contract (`07d7501b…`), its grid release (`fc7d0ef8…`), and
+  the complete v1 ledger (`9727dc22…`, read on the host from
+  `/mnt/data/dprom/g0_local_grid_v1/outputs/grid/ledger.json`). Final fits under v2: the v2
+  logistic regression lock (seed 42) and the v1 XGBoost lock (ten run seeds), 396 fits.
+- **Code.** `g0_grid.py` gains a per-family `lock_tolerance`, a pinned reference ledger for
+  families the grid does not fit, and `check_reference`, which refuses locks unless every
+  trial shared with the reference reproduces its fold MCCs exactly. `grid_configurations`
+  accepts a family without a grid. v1 behaviour is unchanged: with the real returned v1
+  ledger the new lock code gives the same 36 XGBoost locks as the v1 report.
+- **Tests.** `tests/test_g0_grid.py` (lock rule with tolerance 0, a synthetic v2 run against a
+  v1 reference, tampered reference and non-reproduced MCCs refused) and
+  `tests/test_g0_local_grid_v2.py` (pins, grid, gates, and the returned v1 ledger).
+- **v1 final-fit release superseded.** The draft `configs/g0_local_grid_v1_final_release_v1.yaml`
+  (R-365, written in parallel by another session) refits the v1 locks. With v2 primary it must
+  not be authorized; it is left unchanged as a draft. v1's `final_fits_enabled` stays closed.
+- **Pending.** Owner approval of v2; the code of the approving commit on bioserver04 (the
+  training files of R-355 are reused); a grid release, then a final-fit release for v2.
+  Nothing was fitted.

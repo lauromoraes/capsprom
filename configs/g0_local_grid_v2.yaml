@@ -1,0 +1,140 @@
+# Group contract v2 for G0, successor of configs/g0_local_grid_v1.yaml (decision R-367, after
+# F-224). v1 locked logistic regression at C = 0.01, the lower edge of its grid, on 28 of 36
+# datasets. v2 refits logistic regression over a grid extended downwards, locks it at the
+# highest inner criterion, and takes the XGBoost lock unchanged from the completed v1 ledger.
+# v2 replaces v1 as the primary G0 for final fits and every later use; v1's final-fit gate is
+# never opened. The extension was chosen after seeing inner-fold results only (no test result
+# exists), so it is declared as an adaptive step of the G0 search.
+# tests/test_g0_local_grid_v2.py checks the pins, the grid, the reference, and the gates.
+study:
+  name: g0-local-grid-v2
+  version: 2.0.0
+  status: draft_execution_blocked
+  drafted_on: '2026-11-30'
+  research_log: R-367
+  supersedes: configs/g0_local_grid_v1.yaml (for the lock, final fits, and every later use)
+  experiment: E1
+  setting: local
+  group: G0
+  specification: specs/model_group_selection_protocol.md; specs/modeling_methodology.md (G0 row, M-6)
+  confirmatory_use_enabled: false
+  owner_decisions:
+    D2: per-dataset grids, with the search budget stated next to every G0 contrast (R-147)
+    D4: seed 42 for every grid trial, then the ten run seeds in the final fit (R-150)
+    M-6: the grid, preprocessing, fixed values, best member, cost, scope, and host of v1 (R-345)
+    R-367: C extended to 0.0001 and 0.001; logistic regression locked at the highest criterion; v2 primary
+
+inherits:
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  evaluation_protocol_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  seed_policy: specs/seed_policy.md
+  g0_reference:
+    contract: configs/g0_local_grid_v1.yaml
+    contract_sha256: 07d7501bcb6b561b2f1237b8d194a2530331c610b2b16e3805d63a2ec79d4dba
+    ledger_sha256: 9727dc2286362af7d8935c435b3496ae4c1183173c80cd3834078d34eba00c85  # the complete v1 grid (R-364)
+    release_sha256: fc7d0ef81e73be20f22b9e26cde0336da3ff769c58e1d7c2d69c5f95e35f014e
+    use: the XGBoost trials and lock; the logistic regression trials only as the equivalence check
+
+domains:
+  prokaryotic:
+    datasets: all 36 of the training contract (30 primary, 6 sensitivity reported apart)
+    inner_folds: [0, 1, 2, 3, 4]  # the fold column of the materialized dataset; homology-grouped
+    gate: prokaryotic_grid_enabled
+  eukaryotic:
+    # As in v1: the 251-nt inputs do not exist yet (DEP-5); a successor pins them with this grid.
+    datasets: pending; the eukaryotic training contract of specs/eukaryotic_protocol.md
+    inputs_pinned: false
+    gate: eukaryotic_grid_enabled
+  test_partitions_read_by_the_grid: false
+
+features:
+  # Unchanged from v1: R4a k = 3 plus R4b.
+  combination_mode: concatenate
+  blocks:
+    - {name: kmer_frequency_3, encoding: kmer_frequency, k: 3, normalize: true}
+    - {name: gc_content_skew, encoding: gc_content_skew, include_global: true, include_skew: true}
+
+models:
+  logistic_regression:
+    estimator: logistic_regression
+    preprocessing: standard_scaler fitted on the training rows of each fit only
+    fixed: {solver: liblinear, max_iter: 500, class_weight: balanced, random_state: 42}
+    grid:
+      C: [0.0001, 0.001, 0.01, 0.1, 1, 10]  # v1's four values refitted, plus two below the old edge
+    lock_tolerance: 0.0  # the highest mean inner MCC; an exact tie goes to the smaller C
+    equivalence: >-
+      the four v1 values must reproduce the v1 fold MCCs exactly on every dataset (same code
+      path, data, seed, and environment; liblinear is deterministic), or no lock is computed
+  xgboost:
+    estimator: xgboost
+    preprocessing: none
+    fixed: {subsample: 0.9, colsample_bytree: 0.9, tree_method: hist, n_jobs: 8}  # as v1
+    lock: taken from the v1 ledger by the v1 rule (within 0.005, cheapest first); not refitted in the grid
+    lock_tolerance: 0.005
+  configurations_fitted_per_dataset: 6  # logistic regression only
+  configurations_per_dataset_in_all: 18  # 6 logistic regression (v2) + 12 XGBoost (v1)
+
+selection:
+  trial_unit: one configuration fitted on inner folds 0 to 4 of one dataset, seed 42
+  criterion: mean inner-validation MCC at threshold 0.5 over the five folds
+  decision: positive class probability above 0.5; an exact tie goes to class 0
+  logistic_regression_lock: the highest criterion over the six values of C; an exact tie to the smaller C
+  xgboost_lock: the v1 lock (within 0.005 of the family best, the cheapest, then the grid order)
+  best_member: >-
+    per dataset, the family lock with the higher criterion; within 0.005 the logistic
+    regression wins as the cheaper family (unchanged from v1). Both family locks are also
+    reported apart, and the v1 logistic regression lock is reported beside the v2 one
+  adaptive_step: >-
+    declared: the extension of C and the change of the logistic regression lock rule follow
+    F-224, an inspection of v1 inner-fold results; no test partition was read before it
+  test_used_for_selection: false
+
+final_fits:
+  rows: all training rows of the dataset, no early stopping
+  logistic_regression: the v2 lock, one fit, seed 42 (deterministic)
+  xgboost: the v1 lock, the ten run seeds [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  fitted: both family locks of every dataset; v1's final_fits_enabled is never opened
+  strategy: A only
+
+cost:
+  primary: number of fits, per dataset and in all
+  descriptive: wall time and CPU time per fit, the thread count, and the host, recorded per job
+  disclosure: >-
+    next to every G0 contrast: 18 configurations per dataset, 80 fold fits in v1 plus 30 in
+    v2 (110 in all, 20 of them repeats for the equivalence check), and the adaptive step
+  estimate: 1,080 inner fits (36 x 6 x 5), about 2 min of CPU from v1's 55 s for 720; 396 final fits (36 x (1 + 10))
+
+inference:
+  roles: E1 (descriptive floor and cost); the secondary E5 contrast, the local G3 lock against the best G0 member
+  rules: evaluation protocol v6; MCC per dataset; G0 has no seed variance for logistic regression
+  reference_not_in_g0: the GC-only reference stays under R-225 and evaluation protocol v6
+
+execution:
+  host: bioserver04, CPU only (16 threads, 30 GB); no training job of any other group shares it
+  storage: /mnt/data/dprom/g0_local_grid_v2 persists outputs; ~/workspace is scratch only
+  environment: the prefix env /mnt/data/dprom/envs/capsprom-py313 of R-354, unchanged
+  code: git archive (LF, core.autocrlf false) of the commit named in the release; its hash is recorded in the state
+  data: the training and fold files of the materialization record, checked by hash before the first fit; test panels only under a test release
+  reference_ledger: /mnt/data/dprom/g0_local_grid_v1/outputs/grid/ledger.json  # pinned above; read, never written
+  workers: one job at a time; xgboost uses the 8 threads above, logistic regression one
+  tracking_uri: sqlite:////mnt/data/dprom/g0_local_grid_v2/mlflow.db  # its own store
+  output_root: /mnt/data/dprom/g0_local_grid_v2/outputs
+  resume: the grid ledger is rewritten atomically after each fit
+  runner: src/capsprom/g0_grid.py and scripts/run_g0_grid.py --contract configs/g0_local_grid_v2.yaml; release scope key g0_contract_sha256
+
+pending:
+  - owner approval of this contract
+  - the code of the approving commit on bioserver04 (the training files of R-355 are reused)
+  - a bounded release for each execution gate
+  - the eukaryotic successor contract, after DEP-5
+
+execution_gates:
+  owner_study_approval: false
+  prokaryotic_grid_enabled: false
+  eukaryotic_grid_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false
