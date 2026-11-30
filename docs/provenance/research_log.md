@@ -9356,3 +9356,24 @@ positives come from the reference, negatives from 1990s GenBank clones.
   approval.
 - **Next.** One bounded release per gate, drafted only after the G1 and G3 test evaluations
   (R-343). Nothing was split or trained.
+
+## R-354 · 2026-11-30 · G0 environment on bioserver04
+
+- **Request (project owner, 2026-11-30).** "Yes, set up the env", after the G0 contract
+  approval (R-350), for the host and storage of M-6 (R-345).
+- **Install.** `/opt/miniconda/bin/conda create -p /mnt/data/dprom/envs/capsprom-py313
+  -c conda-forge --override-channels python=3.13.11 pip` (conda 25.11.1; the workstation's
+  Python version, where the lock was made). Then `pip install -r requirements/lock-py313.txt
+  --extra-index-url https://download.pytorch.org/whl/cpu`. The lock was copied to
+  `/mnt/data/dprom/install/g0-env/` (SHA-256 `3684de8754c06b57…`, equal to the repository
+  file); the conda and pip logs and the freeze are kept there.
+- **Checks.** `pip check` clean; the sorted `pip freeze` is identical to the lock; imports of
+  numpy 2.5.1, scikit-learn 1.9.0, xgboost 3.3.0, mlflow 3.14.0, and torch 2.13.0+cpu. The
+  env takes 2.6 GB on the data disk.
+- **Placement.** The env is a prefix env on the data disk, as on bioserver03 (R-344), not a
+  named env under `/opt/miniconda`; the contract's `execution.environment` names its origin,
+  and this entry gives its path. `/mnt/data/dprom` was created for this; `/mnt/data/prom` and
+  the old `~/workspace/capsprom` were not touched.
+- **Not done.** No code archive and no data on bioserver04 yet; no fit. Next: the code by
+  `git archive` of a pinned commit and the training files with their hashes, each with the
+  owner's confirmation, then a release for `prokaryotic_grid_enabled`.
