@@ -8871,3 +8871,12 @@ positives come from the reference, negatives from 1990s GenBank clones.
   Q4 through `adjust` on a synthetic materialized build.
 - **State.** No dataset, partition, contract with a state, gate, or run changed. No training
   ran and no test partition was read.
+
+## R-334 · 2026-11-30 · Pilot Q keeps the promotion rule of pilot P
+
+- **Decision (project owner, 2026-11-30, "Mantenha a regra do piloto P").** Pilot Q promotes an
+  arm only by the rule of pilot P: a median paired difference against Q0 of at least +0.01 MCC
+  in two of the three datasets and not below −0.01 in the third. A parsimony reading (promotion
+  of a smaller arm that is only not worse than Q0 by more than δ) was raised in chat and is not
+  adopted. `configs/modeling_pilot_q_v1.yaml` already states this rule and does not change.
+- **State.** No file other than this log changed; no run, gate, dataset, or partition changed.
