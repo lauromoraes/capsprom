@@ -1,0 +1,143 @@
+# Ablation E8 at the local G3 lock: is routing by agreement doing work?
+# (specs/modeling_methodology.md, E8 in the experiment matrix; the uniform-routing ablation kept by R-151; R-339).
+# The U arm is each dataset's G3 lock with routing_mode uniform. Everything else stays as in
+# the lock and in stage 3: stem, capsule sizes, trainable parameters, learning rate, batch
+# size, seeds, folds, epoch rule, and final-fit strategy A.
+# The D arm is not retrained: it is stage 3 of configs/capsprom_g3_local_final_v1.yaml, after
+# the equivalence check below.
+# Design approved by the owner (R-339). No driver, no test, no release; training and test gates closed.
+contract:
+  name: capsprom-g3-routing-ablation-v1
+  version: 0.1.0
+  status: draft_design_approved_execution_blocked
+  drafted_on: '2026-11-30'
+  design_approved_on: '2026-11-30'
+  approved_by: project_owner
+  approval_log: R-339
+  research_log: R-339
+  specification: specs/modeling_methodology.md (E8; Model inventory row "Uniform-routing CapsProm")
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: ablation at the lock; it selects nothing and changes no lock, contrast, or Holm family
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  g3_final_contract: configs/capsprom_g3_local_final_v1.yaml
+  g3_final_contract_sha256: 4b5a88f9df183f13bf8523a4ca02219eef2d784b254badb3144cd6967a85d075
+  g3_final_plan_state: outputs/remote_snapshots/capsprom_g3_local_final_v1/final_fits/plan_state.json
+  g3_final_plan_state_sha256: 2a2c588c29feb8e2fc13ca277c36438a084748cd0c32d5cc1418005b8471c28f
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  partitions: existing inner folds of train(D) under training contract v2; test partitions are read only by the separate test step below
+
+arms:
+  D:  # dynamic
+    role: reference (the G3 lock, dynamic routing with the lock's iterations and gradient mode)
+    source: stage-3 inner folds and strategy-A final fits of the G3 final contract, reused after the equivalence check
+  U:  # uniform
+    role: ablation
+    change: capsule routing_mode dynamic -> uniform, through ReconFit.adjust (the mechanism of pilot Q)
+    effect: >-
+      one pass with zero routing logits, so every coupling coefficient is 1/2 (softmax over the two
+      class capsules) and v_j = squash(sum_i u_j|i / 2); routing_iterations and routing_gradient_mode
+      are not read (models/capsprom.py, DynamicRoutingCapsules.forward)
+    parameters: identical to the lock (the transformation matrices W_ij are kept)
+    code: existing; the driver is pending
+
+lock_routing_settings:  # from the lock record, for the report
+  iterations_2: 7
+  iterations_3: 16
+  iterations_4: 13
+  gradient_final_iteration: 30
+  gradient_full: 6
+
+design:
+  datasets: all 36 of the training contract, in its order (30 primary, 6 sensitivity reported apart)
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # the stage-3 run seeds; fixed here, not escalated after a result
+  inner_folds: [0, 1, 2, 3, 4]
+  epoch_rule: lower_median_fold_best_epoch of the U arm's own five folds (the arm selects its own epoch count, as D did)
+  final_fit: strategy A, all training rows, the U epoch count; sensitivity C from the U fold checkpoints
+  fits:
+    r1_inner: 1800 (36 x 10 x 5)
+    r1_final: 360 (36 x 10)
+    r0_equivalence_check: 3
+    total: 2163  # E8 "60 fits per dataset", plus the check
+  training_path: recon_global.ReconFit (runner contract version as in stage 3), with adjust setting routing_mode uniform
+  output_root: outputs/capsprom_g3_routing_ablation_v1
+  tracking_uri: sqlite:///outputs/capsprom_g3_routing_ablation_v1/mlflow.db
+  resume: plan state rewritten atomically after each fit; a rerun skips completed fits
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121)
+
+r0_reuse:
+  rule: AGENTS.md "verify scientific equivalence before reusing an earlier run"
+  same_by_construction: training contract, materialized files, fold manifests, locks, seeds, epoch rule, runner contract, ReconFit path, host, and device type
+  equivalence_check: >-
+    before any U fit, rerun D (no adjust) on fold 0, seed 13 of the three pilot datasets
+    (cdbprom-chlamydophila-pneumoniae, cnnprom-ecoli-sigma70, ipro-mp-15-pseudomonas-putida-kt2440)
+    and compare best epoch and best validation MCC with the stage-3 plan state. A difference
+    from GPU nondeterminism is reported, not a failure, as for seed 42 in stage 3; a difference in
+    the code path (a changed config key, parameter count, or engine setting) stops the ablation.
+
+measures:
+  inner:
+    per_seed: mean over the five folds of the best validation MCC
+    per_dataset: median over seeds of the paired difference D - U
+    reported: [parameter_count, best_epoch, selected_epoch_count, epochs_completed, fit_time]
+  test: per protocol v6 (the dataset effect is the median of seed-paired MCC differences, the unit is the dependency cluster, with a 95% cluster bootstrap interval), strategies A and C
+
+readout:
+  fixed_before_execution: true
+  inner_reading:  # descriptive; uses no test data and gates nothing
+    delta_mcc: 0.01
+    population: the 30 primary datasets; the 6 sensitivity datasets reported apart
+    statistic: median over datasets of the per-dataset D - U difference
+    labels:
+      routing_helps: median > +delta
+      equivalent: -delta <= median <= +delta
+      routing_hurts: median < -delta
+    also_reported: [count of positive differences, per source (CDBProm and CNNProm against iPro-MP), per dependency cluster, cost per arm]
+  test_reading:
+    gate: its own step and release, after the E3 test gate is open, and the test_evaluation_enabled gate of the protocol v6 execution successor
+    inference: no confirmatory p-value and outside the Holm families (ablations E8 to E10)
+    robustness: >-
+      the R-183 criterion applied to E3: the E3 conclusion (G3 lock against local G1) is robust to
+      the ablation when U in place of D keeps the sign of the median over clusters and the E3
+      point estimate lies within the U cluster bootstrap interval
+  bias_note: >-
+    the locks were selected with dynamic routing (2 to 4 iterations), so every other axis was
+    tuned for it and U inherits that tuning. The comparison favors D: equivalence or an U win
+    is a strong reading, while an D win may partly reflect tuning. Separating the two would need
+    a search with routing fixed at uniform, about 60 GPU h (F-222); that is not part of this contract.
+
+conditional_followups:  # not authorized here; each needs a new contract
+  - U2, learned input-independent coupling, and U3, uniform routing without squash, only if the inner reading is "equivalent"; both need new model code
+  - coupling-coefficient entropy and vote agreement of D from the kept checkpoints (inference only, training rows)
+
+cost_estimate:
+  r1: >-
+    at most about 13 to 14 GPU h (stage 3 took about 11.9 h inner and 0.8 h final with dynamic routing;
+    one uniform pass is cheaper than 2 to 4 routing iterations); rough
+  check: minutes
+
+execution:
+  host: bioserver03
+  device: cuda
+  storage: /mnt/nupeb/dprom (R-245); ~/workspace only as scratch
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1
+  policy: configs/capsprom_remote_usage_policy_v3.yaml
+  gpu_sharing: never with another run; not before the E15 screening releases the GPU; order against pilot Q set by the owner
+  regulondb_limit: only CNNProm E. coli training-partition rows go to the host (R-152, R-172, R-175)
+  returned_to_workstation: the plan state and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+
+pending:
+  - a driver (U through ReconFit.adjust over the stage-3 plan, with the equivalence check) and its tests
+  - an authorized bounded release for training; the test reading needs its own release
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false
+  changes_allowed: none after approval; a different lock, seed set, or readout needs a new version

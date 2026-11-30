@@ -225,8 +225,12 @@ def seed_42_comparison(stage: FinalStage, plan: Mapping[str, Any]) -> dict[str, 
     return comparison
 
 
-def recon_inner_fit(stage: FinalStage, root: Path, *, device: str, release_sha256: str | None) -> InnerFit:
-    """Inner folds through `ReconFit`, the training path of the search, one run seed at a time."""
+def recon_inner_fit(stage: FinalStage, root: Path, *, device: str, release_sha256: str | None,
+                    adjust: Callable[[Any], Any] | None = None) -> InnerFit:  # fmt: skip
+    """Inner folds through `ReconFit`, the training path of the search, one run seed at a time.
+
+    `adjust` changes the engine config after it is built (ablation E8, R-339).
+    """
 
     base = stage.study.fit(root, device=device, release_sha256=release_sha256)
     name = stage.contract["contract"]["name"]
@@ -239,6 +243,7 @@ def recon_inner_fit(stage: FinalStage, root: Path, *, device: str, release_sha25
             tracking_uri=f"sqlite:///{(stage.output_root / 'mlflow.db').as_posix()}",
             experiment_name=f"{name}-epochs-seed-{seed}",
             tags={**base.tags, "capsprom.final_contract_sha256": stage.sha256},
+            adjust=adjust,
         )
         seeded(config, dataset, fold)
         job_dir = seeded.output_dir / "jobs" / config_key(config) / dataset / f"fold-{fold}"
@@ -254,7 +259,8 @@ def recon_inner_fit(stage: FinalStage, root: Path, *, device: str, release_sha25
     return fit
 
 
-def recon_final_fit(stage: FinalStage, root: Path, *, device: str, release_sha256: str | None) -> FinalFit:
+def recon_final_fit(stage: FinalStage, root: Path, *, device: str, release_sha256: str | None,
+                    adjust: Callable[[Any], Any] | None = None) -> FinalFit:  # fmt: skip
     """Strategy A: the lock on all training rows for the selected epochs; no validation data."""
 
     import mlflow
@@ -285,6 +291,8 @@ def recon_final_fit(stage: FinalStage, root: Path, *, device: str, release_sha25
         rows = read_dataset(train_path, data_config, max_samples=None)
         job_dir = stage.output_root / "final" / dataset / f"seed-{seed}"
         training_config = _canonical_training_config(model_contract("capsprom", config, base.training), seed, job_dir)
+        if adjust is not None:
+            training_config = adjust(training_config)
         key = f"{dataset}/seed-{seed}/final-fit"
         mlflow.set_tracking_uri(f"sqlite:///{(stage.output_root / 'mlflow.db').as_posix()}")
         client = MlflowClient()

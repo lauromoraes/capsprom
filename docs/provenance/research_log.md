@@ -9001,3 +9001,48 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Open for the owner.** Approval of the design, and whether a smaller arm that is not worse
   than R0 by more than δ should be promoted (pilot Q kept the P rule, R-334).
 - **State.** No run, contract in force, dataset, or partition changed.
+
+## R-339 · 2026-11-30 · Draft contract of ablation E8 (uniform routing at the G3 lock)
+
+- **Request (project owner, 2026-11-30, "Desenvolva esta ideia"; "Prossiga"; "Yes, write the
+  draft").** After a chat discussion of capsule variants, the owner asked to develop the
+  no-routing ablation. It is E8 of `specs/modeling_methodology.md` and the uniform-routing
+  ablation kept by R-151, never run at a lock. Nothing was trained and no gate opened.
+- **Code reading.** `routing_mode: uniform` already exists in `DynamicRoutingCapsules`: one
+  pass with zero logits, so each coupling coefficient is 1/2 (softmax over the two class
+  capsules) and the parameter count equals the lock's. The 36 locks use 2 (7), 3 (16), or
+  4 (13) routing iterations, with the gradient on the final iteration only in 30. Pilot Q's
+  `ReconFit.adjust` hook can swap the routing mode without new model code.
+- **Draft.** `configs/capsprom_g3_routing_ablation_v1.yaml`:
+  - arm U (uniform) against arm D (the lock, dynamic) on all 36 datasets, the 10 stage-3
+    seeds, five inner folds, U's own epoch selection, and strategy-A final fits (2,160 fits,
+    E8's 60 per dataset);
+  - D reuses stage 3 after a three-fit equivalence check;
+  - the inner reading, fixed before execution, is descriptive (median over the 30 primary
+    datasets of D − U against ±0.01). The test reading follows protocol v6 and the R-183
+    robustness criterion under its own release, with no p-value and outside Holm;
+  - it records that the locks were tuned with dynamic routing, which favors D;
+  - estimated cost: at most about 13 to 14 GPU h.
+- **Open.** Owner design approval, a driver with tests, and a release. The order against
+  pilot Q and the E15 screening is the owner's.
+- **State.** No run, gate, lock, dataset, or partition changed; the draft has no state file.
+- **Design approval (project owner, 2026-11-30, "Approve the design").** The design of
+  `configs/capsprom_g3_routing_ablation_v1.yaml` is approved as drafted; the contract now records
+  `owner_design_approval: true`. Training and test gates stay closed until a driver with tests
+  and an authorized release exist.
+- **Driver (owner, 2026-11-30, "Yes, write the driver").**
+  - `src/capsprom/g3_routing_ablation.py` and `scripts/run_g3_routing_ablation.py`, with the
+    commands `check`, `epochs`, `final`, and `report`.
+  - Arm U reuses the stage-3 plan, `ReconFit`, and the epoch rule of `capsprom.g3_final`, with
+    its own plan state and output root. `uniform_routing` is the `adjust` hook, and changes only
+    `capsule.routing_mode`.
+  - `recon_inner_fit` and `recon_final_fit` gained an optional `adjust` argument; when it is
+    omitted, nothing changes.
+  - `check` reruns arm D on fold 0, seed 13 of the three pilot datasets, compares it with the
+    pinned stage-3 plan state, and records the result; arm U refuses to start without it.
+  - `report` gives the descriptive inner reading of the contract, with a label only once all 30
+    primary datasets have all ten seeds.
+  - Tests: `tests/test_g3_routing_ablation.py`. They cover the uniform layer (half the vote sum,
+    the same parameters), the hook, the resumable check gating arm U, the reading on synthetic
+    plans, and the closed gate of the real contract. `make check`: 833 passed, 1 skipped.
+  - Nothing ran, and no gate or contract changed. A training release is still pending.
