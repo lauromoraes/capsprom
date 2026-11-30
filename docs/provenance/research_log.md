@@ -9444,3 +9444,25 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Not done.** No fit. The output root `/mnt/data/dprom/g0_local_grid_v1/outputs` and the
   MLflow store do not exist yet. Next: a bounded release that opens
   `prokaryotic_grid_enabled` alone, naming this commit.
+
+## R-356 · 2026-11-30 · Primary-capsule redundancy of the G3 locks (OrthCaps diagnostic)
+
+- **Request (project owner, 2026-11-30, "Faça isso"; "Yes, register it").** Descriptive
+  diagnostic before any OrthCaps-style arm (Geng et al., CVPR 2024, arXiv 2403.13351; code
+  github.com/ornamentt/Orthogonal-Capsnet). It trains nothing and chooses nothing; no
+  contract, gate, lock, dataset, or partition changed.
+- **Run.** `scripts/diagnose_g3_primary_redundancy.py` on bioserver03, CPU only
+  (`CUDA_VISIBLE_DEVICES` empty, E15 untouched), in
+  `/mnt/nupeb/dprom/capsprom_g3_local_study_v1` (code commit `4c5d34d7…`), over the 360
+  strategy-A final checkpoints (36 locks × 10 seeds) and 256 training rows per dataset
+  (shuffled with seed 0); no test row read. Output `result.json` (`21b32de0…`) and `run.log`
+  in `/mnt/nupeb/dprom/capsprom_g3_redundancy_diag/`; not in the repository.
+- **Measures.** Weight level: maximum |cosine| between flattened primary filters of capsule
+  types. Activation level: a capsule is redundant at τ when a larger-norm capsule of the same
+  sample has cosine > τ with it (upper bound of the greedy OrthCaps pruning); inactive when
+  its norm is below 0.1. Effect: prediction agreement after zeroing redundant (τ 0.95) and
+  inactive capsules before routing, without retraining.
+- **Result.** Finding F-223.
+- **Caveats.** Rows were seen by the final fits, so this describes model structure, not
+  performance. Zeroing without retraining changes the vote mass of the routing and is the
+  harshest form of pruning.
