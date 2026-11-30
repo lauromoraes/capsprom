@@ -9097,3 +9097,36 @@ positives come from the reference, negatives from 1990s GenBank clones.
   negatives) and Part 4 "Modeling pilot R (design approved, execution blocked)" (question, arms,
   replication, promotion, diagnostic, and the step after the pilot). The pending item for the
   spec leaves `configs/modeling_pilot_r_v1.yaml`, whose design is unchanged. Nothing trained.
+
+## R-343 · 2026-11-30 · Decision M-1: CNNProm orig-pub replay on the two prokaryotic Table 2 datasets
+
+- **Request (project owner, 2026-11-30).** "Replicar o CNNProm nas condições do artigo original
+  (orig-pub). Fazer essa réplica só para os dois datasets procariotos da Tabela 2, marcada como
+  não comparável com os resultados do protocolo comum." The owner asked to record the decision
+  and draft the contract.
+- **Decision M-1.** A CNNProm `orig-pub` replay on `cnnprom-ecoli-sigma70` and
+  `cnnprom-bacillus-subtilis`, each with its Table 2 architecture. Its only purpose is to check
+  that the reimplemented CNNProm reaches the published numbers. It is labeled not comparable
+  with the common-protocol results and feeds no choice of the project.
+- **Owner choices (2026-11-30).**
+  - Timing: the replay runs only after the G1 and G3 test evaluations. Its test split is a
+    random split of the same released records, so it overlaps the orig-common test panels of
+    both datasets; running after keeps a defect it might expose from shaping G1 or G3 before
+    their test.
+  - Split: a new 70/10/20 split per seed, stratified by class, so the 10-seed range also
+    covers split variance (the article's split was not released).
+  - Epochs: maximum 50, patience 15, the checkpoint of best validation accuracy, trained on
+    the 70% only with no refit, as in the article.
+- **Fixed by precedent.** Files as released with no deduplication, homology grouping, or recon
+  negatives; ten run seeds; D1 to D10 of `specs/cnnprom_baseline_pilot.md` except D9, which the
+  epoch choice above replaces; the R-026 criterion (a published value is reproduced when it lies
+  within the 10-seed range).
+- **Draft contract.** `configs/cnnprom_orig_pub_replay_v1.yaml` (status
+  `draft_execution_blocked`, every gate closed). It pins the four released files by SHA-256.
+  The *B. subtilis* Sn and CC of Table 2 are left null until transcribed from the article
+  (Sp 0.95 is already recorded in `docs/cnnprom_overlap_leakage_finding.md`).
+- **Spec.** `specs/modeling_methodology.md`: Reproductions and the M-1 row now record the
+  decision.
+- **Pending.** The Table 2 values; a split materialization step with hashed manifests; a driver
+  that reuses the G1 training path with this partition source, with tests; approval; a bounded
+  release after the G1 and G3 test evaluations. Nothing was split or trained.

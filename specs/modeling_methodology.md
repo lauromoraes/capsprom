@@ -106,10 +106,13 @@ configuration" wherever both appear.
 
 - Decided: `bhandari-history-arabidopsis.orig-pub-v1` replay (R-026), and the legacy
   CapsProm-1C as a historical reproduction.
-- Open (M-1): whether CNNProm gets an `orig-pub` replay (the article's random 70/10/20
-  partitions and Sn/Sp on the released files). Without it the thesis has no check that
-  the reimplemented CNNProm reaches the published numbers; with it, the replay must be
-  labeled as not comparable with the common-protocol results.
+- Decided (M-1, R-343): a CNNProm `orig-pub` replay on the two prokaryotic Table 2
+  datasets (*E. coli* σ70 and *B. subtilis*): the released files as published, a new
+  stratified random 70/10/20 split per seed, ten seeds, the epoch of best validation
+  accuracy with no refit, and Sn, Sp, and CC on the 20% test split. It checks that the
+  reimplemented CNNProm reaches the published numbers, is labeled not comparable with the
+  common-protocol results, feeds no choice, and runs only after the G1 and G3 test
+  evaluations. Draft contract: `configs/cnnprom_orig_pub_replay_v1.yaml`.
 
 ### Baselines listed in the project spec without a design
 
@@ -846,7 +849,7 @@ these or needs a design that does not exist.
 
 | Id | Decision | Proposal |
 | --- | --- | --- |
-| M-1 | CNNProm `orig-pub` replay | Add one for the two prokaryotic Table 2 datasets, labeled not comparable with common-protocol results |
+| M-1 | CNNProm `orig-pub` replay | **Decided (R-343):** one for the two prokaryotic Table 2 datasets, labeled not comparable with common-protocol results, run after the G1 and G3 test evaluations; contract drafted |
 | M-2 | Fine-tuned DNA-BERT, iPro-MP, EDEN | Defer DNA-BERT to a named later stage; decide whether iPro-MP is retrained; drop EDEN unless a design is written |
 | M-3 | Vocabulary | **Decided (R-329):** "multi-branch" in text; `multi_head` only as the existing configuration key; "multi-head" is kept only for attention |
 | M-4 | Rank of the physicochemical tables and subsets | **Decided (R-226), computed (F-212):** all 38 properties; rank 12, so A3 is a real constraint |

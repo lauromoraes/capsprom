@@ -1,0 +1,124 @@
+# CNNProm orig-pub replay (decision M-1, R-343). DRAFT: not approved, every gate closed.
+# Replays the conditions of Umarov and Solovyev (2017) on the two prokaryotic Table 2 rows:
+# the released files as published, the article's random 70/10/20 split, and Sn/Sp/CC on that
+# split. Its only purpose is to check that the reimplemented CNNProm reaches the published
+# numbers. Results are NOT comparable with any common-protocol (orig-common) result and feed
+# no choice of the project. Rationale: specs/cnnprom_published_architecture_baseline.md,
+# specs/cnnprom_baseline_pilot.md (D1 to D10), specs/modeling_methodology.md (Reproductions).
+protocol:
+  name: cnnprom-orig-pub-replay-v1
+  version: 0.1.0
+  status: draft_execution_blocked
+  research_log: R-343
+  decision: M-1
+  setting: orig-pub
+  comparability: not_comparable_with_common_protocol
+  configuration_label: cnnprom_table2
+  precedent: bhandari-history-arabidopsis.orig-pub-v1 (R-026)
+  timing:
+    # Owner decision (R-343): the replay runs only after the common-protocol test
+    # evaluation, so a defect it might expose cannot shape G1 or G3 before their test.
+    runs_after:
+      - G1 local test evaluation (configs/g1_local_cnnprom_table2_{ecoli,bacillus}_v1.yaml)
+      - G3 local test evaluation (configs/capsprom_g3_local_final_v1.yaml, R-328)
+    feeds_no_choice: true
+datasets:
+  cnnprom-ecoli-sigma70.orig-pub-v1:
+    collection_id: cnnprom-ecoli-sigma70
+    table2_row: E. coli sigma70
+    files:
+      positive: {path: data/raw/CNNProm/Ecoli_pos.fa, sha256: bb6546c5f222463d2b079eabf4c2d7fb622d806ff47a8aebcc98a1b605106c51, records: 839}
+      negative: {path: data/raw/CNNProm/Ecoli_neg.fa, sha256: 40af90101b30b577f33b3f9977d1b56a994eb7b01476186cfbb72b0c1b3869db, records: 3000}
+    architecture:
+      layers: [[100, 7, 0], [150, 21, 12]]
+      parameters: 395236
+    published:  # Table 2, test split of the article
+      sensitivity: 0.90
+      specificity: 0.96
+      correlation_coefficient: 0.84
+  cnnprom-bacillus-subtilis.orig-pub-v1:
+    collection_id: cnnprom-bacillus-subtilis
+    table2_row: B. subtilis
+    files:
+      positive: {path: data/raw/CNNProm/Bacillus_pos.fa, sha256: f29bf6fea28b6922e014d471394eb99386b0b126c2716f13da3fcf7a2c00c72d, records: 373}
+      negative: {path: data/raw/CNNProm/Bacillus_neg.fa, sha256: 1a513783d5a322e4cfd013cad3328308d02a562fc0224bb5bc5846b338a37a08, records: 1000}
+    architecture:
+      layers: [[100, 15, 2], [250, 17, 2]]
+      parameters: 687736
+    published:  # Table 2; Sn and CC to be transcribed from the article before approval
+      sensitivity: null
+      specificity: 0.95
+      correlation_coefficient: null
+data:
+  # As released: every record of both files, in file order, uppercase, no deduplication, no
+  # homology grouping, no recon or genomic negatives, no mapping step. Duplicates and
+  # near-duplicates across the split are kept on purpose (F-085, F-086): they are part of the
+  # published condition.
+  deduplication: none
+  homology_grouping: none
+  negatives: source_negatives_only
+  window: 81 nt, -60 to +20
+split:
+  # Owner decision (R-343): a new split per seed, so the 10-seed range covers split variance,
+  # since the article's split was not released.
+  scheme: random_stratified_by_class
+  fractions: {train: 0.7, validation: 0.1, test: 0.2}
+  seed_source: replication seed
+  rule: >-
+    per class, numpy.random.default_rng(seed).permutation of the file-order indices;
+    n_test = round(0.2 n), n_validation = round(0.1 n), train = the rest; the first n_test
+    permuted indices go to test, the next n_validation to validation
+  materialized_by: pending (split materialization step, hashed manifest per dataset and seed)
+replication:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  planned_fits: 20 (2 datasets x 10 seeds; no folds, no refit)
+model:
+  name: cnnprom_layered
+  input: {encoding: one_hot, k: 1, sequence_length: 81, channels: 4}
+  dense_units: 128
+  convolution_activation: relu  # D3
+  initialization: pytorch_default  # D7
+training:
+  device: cuda
+  batch_size: 16
+  optimizer: adam
+  learning_rate: 0.001  # D5
+  learning_rate_schedule: fixed
+  class_weighting: none  # D8
+  maximum_epochs: 50
+  patience: 15
+  # Owner decision (R-343): the article chose epochs on validation data and shows accuracy.
+  epoch_rule: best_validation_accuracy
+  epoch_tie: earliest_epoch
+  final_model: best_validation_checkpoint_trained_on_train_split_only
+prediction:
+  raw_scores: [non_promoter_output, promoter_output]
+  positive_score: promoter_sigmoid_over_sigmoid_sum
+  decision: raw_score_argmax
+  exact_tie_class: 0
+evaluation:
+  split: test (20% of the seed's split)
+  metrics: [sensitivity, specificity, matthews_correlation_coefficient, accuracy]
+  # R-026 addendum: a value is reproduced when it lies within the 10-seed range.
+  reproduction_criterion: published value within the min-max range over the 10 seeds, per metric
+  report: per seed, and min, median, max over seeds; no interval, no test across models
+tracking:
+  backend: mlflow
+  tracking_uri: sqlite:///outputs/cnnprom_orig_pub_replay_v1/mlflow.db
+  experiment_name: capsprom-cnnprom-orig-pub-replay-v1
+  tags: {setting: orig-pub, comparability: not_comparable_with_common_protocol}
+storage:
+  host: bioserver03
+  persistent_root: /mnt/nupeb/dprom
+pending:
+  - Transcribe the B. subtilis Sn and CC of Table 2 from the article.
+  - Split materialization step with a hashed manifest per dataset and seed.
+  - Driver reusing the G1 training path with this partition source, with tests.
+  - Owner approval, then a bounded release after the G1 and G3 test evaluations.
+execution_gates:
+  owner_contract_approval: false
+  require_file_hashes: true
+  require_split_manifest_hashes: true
+  split_materialization_enabled: false
+  training_enabled: false
+  test_evaluation_enabled: false
