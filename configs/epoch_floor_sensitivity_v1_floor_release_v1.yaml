@@ -1,0 +1,85 @@
+# Floor-fit release for configs/epoch_floor_sensitivity_v1.yaml (log R-320). Once authorized
+# it opens only floor_fits_enabled of that contract, through
+# scripts/run_epoch_floor_sensitivity.py floor --unit <unit> --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well. No test file is read: test evaluation needs
+# its own contract step, gate, and release.
+release:
+  name: epoch-floor-sensitivity-v1-floor-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-11-30'
+  authorization_source: explicit_owner_instruction_authorize_it (R-321)
+  drafted_on: '2026-11-30'
+  research_log: R-320, R-321
+
+scope:
+  sensitivity_contract: configs/epoch_floor_sensitivity_v1.yaml
+  sensitivity_contract_sha256: 39a9a1b7967926d2e5c68593b6bdc447c1fd762d2acf92b64e37724ed6c94069
+  measurement_release: configs/epoch_floor_sensitivity_v1_measurement_release_v1.yaml
+  measurement_release_sha256: 5741196feae2a521e42ff4f2738bb11e2f64942be5533c893891085d1a30ac57
+  stage: floor fits only (max(selected epoch, K) epochs on all training rows); no test evaluation
+  final_k:
+    g3:
+      path: manifests/provenance/epoch_floor_sensitivity_v1/g3_k_final.json
+      sha256: c90cb569bea6f72de77bd9396cf34504731f5cc3947424f965fa70f5e60986e3
+      run_folder: /mnt/nupeb/dprom/capsprom_g3_local_study_v1
+      new_fits: 269
+      reused_strategy_a_fits: 91
+    g1_table2_ecoli:
+      path: manifests/provenance/epoch_floor_sensitivity_v1/g1_table2_ecoli_k_final.json
+      sha256: 21f41af8e81337d24d1855399a096aa2160f913e8182295e73e1a92b0dbd70b8
+      run_folder: /mnt/nupeb/dprom/g1_local_v1
+      new_fits: 10
+      reused_strategy_a_fits: 0
+    g1_table2_bacillus:
+      path: manifests/provenance/epoch_floor_sensitivity_v1/g1_table2_bacillus_k_provisional.json
+      sha256: e896fb9dcf68a1bd4765e29e7b9bf9b8f87f129c697e8d2fc524e39f07c0071b
+      note: no dataset needed extension, so the provisional record is final (R-315, R-319)
+      run_folder: /mnt/nupeb/dprom/g1_local_v1
+      new_fits: 9
+      reused_strategy_a_fits: 1
+    g1_usual:
+      path: manifests/provenance/epoch_floor_sensitivity_v1/g1_usual_k_final.json
+      sha256: 1cbaa92a70766fdea9e7556480bb9afd6afb0e531e8acb6c34fbdf18b7b6080a
+      run_folder: /mnt/nupeb/dprom/g1_local_v1
+      new_fits: 256
+      reused_strategy_a_fits: 104
+  maximum_new_fits: 544 (269 + 10 + 9 + 256); the 196 floor fits equal to their strategy-A fit are reused by checkpoint hash
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  order: g3, then g1_table2_ecoli, g1_table2_bacillus, and g1_usual, one unit at a time
+  start_condition: >-
+    no other job holds the RTX 3060; the measurement ended in R-319, and the E15 screening
+    of R-272 is not running. The owner sets the order.
+  estimated_gpu_hours: >-
+    about 3, rough: the per-epoch time of the strategy-A inner folds x 1.25 for all rows x
+    the floor epochs, summed over the new fits (G3 0.9 h, G1 Table 2 0.1 h, G1 usual
+    1.9 h); 11,038 epochs in all, 7,603 of them on G1 usual
+  checkpoints: the run may be stopped and resumed at any fit; each plan state is rewritten atomically after every fit
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. The training files and fold manifests already in
+    each run folder are checked against their recorded hashes before each fit; the G3 path
+    also checks the search ledgers against the lock record. No test file, records.csv, or
+    acquired file is used.
+  code: the committed tree that authorizes this release, sent as an LF git archive to both run folders and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe, one unit after another, writing its exit code to logs/exit_code_floor_fits in the G1 run folder
+  command: scripts/run_epoch_floor_sensitivity.py floor --unit <unit> --release configs/epoch_floor_sensitivity_v1_floor_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero and, in each unit's plan state, every floor job completed_floor_fit or reused_strategy_a
+
+retention:
+  host_outputs: floor models, plan states, and MLflow stores under outputs/epoch_floor_sensitivity_v1/<unit>
+  returned_to_workstation: the plan states and MLflow stores, checksum-verified; models stay on the host
+
+execution_gates:
+  measurement_enabled: false
+  floor_fits_enabled: true
+  test_evaluation_enabled: false

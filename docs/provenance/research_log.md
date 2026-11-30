@@ -8348,3 +8348,51 @@ positives come from the reference, negatives from 1990s GenBank clones.
   max(selected, K).
 - **Next.** A floor-fit release that pins the four final records, with its cost from these
   floor epochs.
+
+## R-320 · 2026-11-30 · Epoch-floor floor-fit release drafted
+
+- **Request (project owner, 2026-11-30, "Draft the release").** The release is a draft
+  only. Nothing was sent or started.
+- **Release.** `configs/epoch_floor_sensitivity_v1_floor_release_v1.yaml` (`e13f7b21…`),
+  status `draft_pending_owner_authorization`, with every gate false. Once authorized it
+  opens only `floor_fits_enabled` of the approved sensitivity contract (`39a9a1b7…`),
+  through `scripts/run_epoch_floor_sensitivity.py floor --unit <unit> --release`. It pins
+  the measurement release and the four final K records: g3 `c90cb569…`, g1_table2_ecoli
+  `21f41af8…`, g1_table2_bacillus `e896fb9d…` (the provisional record, which is final),
+  and g1_usual `1cbaa92a…`.
+- **Scope.** 544 new floor fits on all training rows, with the weights of the last epoch.
+  The other 196 floor fits equal their strategy-A fit and are reused by checkpoint hash.
+
+  | Unit | New floor fits | Reused | Epochs trained |
+  | --- | --- | --- | --- |
+  | g3 | 269 | 91 | 3,045 |
+  | g1_table2_ecoli | 10 | 0 | 300 |
+  | g1_table2_bacillus | 9 | 1 | 90 |
+  | g1_usual | 256 | 104 | 7,603 |
+
+  The units run one at a time, in this order. Rough cost: about 3 h (G3 0.9 h, G1 Table
+  2 0.1 h, G1 usual 1.9 h). It is the per-epoch time of the strategy-A inner folds, times
+  1.25 for all rows, times the floor epochs. No test evaluation.
+- **Data and code.** No file is sent. The training files, fold manifests, and (for G3)
+  search ledgers are rechecked. The code is an LF archive of the authorizing commit,
+  verified in both run folders.
+- **Start condition.** The GPU is free. The measurement ended in R-319, and the E15
+  screening of R-272 does not run at the same time.
+- **Tests.** `tests/test_epoch_floor_sensitivity_v1.py` checks that the release pins the
+  contract, the measurement release, and every final record. It checks the new and
+  reused fit counts against each record, and that the release is refused while in draft.
+  A copy with only `floor_fits_enabled` open is accepted for that gate and refused for
+  the measurement.
+
+## R-321 · 2026-11-30 · Epoch-floor floor-fit release authorized
+
+- **Authorization (project owner, 2026-11-30, "Authorize it").** The owner authorized the
+  release drafted in R-320. `configs/epoch_floor_sensitivity_v1_floor_release_v1.yaml` (`e0600060…`) now
+  has status `authorized` and `floor_fits_enabled` true. `measurement_enabled` and
+  `test_evaluation_enabled` stay false in it, and no other field changed. Its pins still
+  match: contract `39a9a1b7…`, measurement release `5741196f…`, and the four final K
+  records.
+- **Start condition.** The RTX 3060 is idle. The run never shares it with the E15
+  screening (R-272). Before the start come the authorizing commit, the LF code archive
+  verified in both run folders, and the registry entry.
+- **State.** Nothing was sent or started. No test evaluation.

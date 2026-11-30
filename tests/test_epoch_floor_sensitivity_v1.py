@@ -201,3 +201,38 @@ def test_final_k_records_determine_every_dataset_from_agreeing_reruns() -> None:
             assert all(item["floor_epochs"][s] == max(item["selected_epochs"][s], item["k"]) for s in item["floor_epochs"])
         if provisional["needs_extension"]:
             assert "measurement_plan_sha256" in record
+
+
+FLOOR = Path("configs/epoch_floor_sensitivity_v1_floor_release_v1.yaml")
+
+
+def test_floor_release_pins_the_final_records_and_counts_their_fits(tmp_path: Path) -> None:
+    release = _load(FLOOR)
+    scope = release["scope"]
+    assert scope["sensitivity_contract_sha256"] == sha256_file(ROOT / CONTRACT)
+    assert scope["measurement_release_sha256"] == sha256_file(ROOT / MEASUREMENT)
+    sensitivity = epoch_floor.load_sensitivity(ROOT / CONTRACT, ROOT)
+    assert set(scope["final_k"]) == set(sensitivity.units)
+    new = 0
+    for unit, entry in scope["final_k"].items():
+        assert sha256_file(ROOT / entry["path"]) == entry["sha256"]
+        record = json.loads((ROOT / entry["path"]).read_text())
+        assert record["needs_extension"] == [] and record["rule_sha256"] == sensitivity.rule_sha256
+        changed = sum(item["changed_final_fits"] for item in record["datasets"].values())
+        assert (entry["new_fits"], entry["reused_strategy_a_fits"]) == (changed, 10 * len(record["datasets"]) - changed)
+        new += changed
+    assert scope["maximum_new_fits"].startswith(str(new))
+    assert set(release["execution_gates"]) == {"measurement_enabled", "floor_fits_enabled", "test_evaluation_enabled"}
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert not any(release["execution_gates"].values())
+        with pytest.raises(ValueError, match="does not open"):
+            sensitivity.gate("floor_fits_enabled", ROOT / FLOOR)
+        release["execution_gates"]["floor_fits_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        sensitivity.gate("floor_fits_enabled", opened)
+        with pytest.raises(ValueError, match="does not open"):
+            sensitivity.gate("measurement_enabled", opened)
+    else:
+        assert [gate for gate, open_ in release["execution_gates"].items() if open_] == ["floor_fits_enabled"]
+        sensitivity.gate("floor_fits_enabled", ROOT / FLOOR)
