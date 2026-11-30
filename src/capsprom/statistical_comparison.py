@@ -293,3 +293,87 @@ def paired_stratified_bootstrap_mcc(
         "bootstrap_interval": [float(interval[0]), float(interval[1])],
         "bootstrap_unit": "record_within_class" if groups is None else "group",
     }
+
+
+def _mcc_from_counts(tp: np.ndarray, fp: np.ndarray, fn: np.ndarray, tn: np.ndarray) -> np.ndarray:
+    numerator = tp * tn - fp * fn
+    denominator = np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
+    return np.divide(numerator, denominator, out=np.zeros_like(numerator, dtype=float), where=denominator > 0)
+
+
+def group_bootstrap_mcc_intervals(
+    labels: Sequence[int],
+    groups: Sequence[object],
+    predictions: Mapping[str, Sequence[int]],
+    *,
+    resamples: int,
+    random_seed: int,
+    confidence_level: float = 0.95,
+    summaries: Mapping[str, Sequence[str]] | None = None,
+) -> dict[str, dict[str, float | list[float]]]:
+    """Homology-group bootstrap of the MCC of each prediction vector on one test panel.
+
+    Whole groups are drawn with replacement, as many as there are groups, in the order and
+    with the redraw rule of `paired_stratified_bootstrap_mcc` (a draw lacking either class
+    is redrawn), so the same seed gives the same resamples. Every vector is scored on the
+    same resamples. `summaries` names sets of keys whose median MCC (for example the median
+    over seeds) is also bootstrapped on those resamples. MCC is 0 when undefined, as in
+    scikit-learn.
+    """
+
+    y_true = np.asarray(labels, dtype=int)
+    if y_true.size == 0 or set(np.unique(y_true)) != {0, 1}:
+        raise ValueError("labels must be non-empty and contain both binary classes")
+    if len(groups) != y_true.size:
+        raise ValueError("groups must give one identifier per record")
+    if resamples < 1 or not 0.0 < confidence_level < 1.0:
+        raise ValueError("resamples and confidence_level are invalid")
+    keys = list(predictions)
+    if not keys:
+        raise ValueError("at least one prediction vector is required")
+    by_group: dict[object, list[int]] = defaultdict(list)
+    for position, group in enumerate(groups):
+        by_group[group].append(position)
+    ordered = sorted(by_group.items(), key=lambda item: item[1][0])
+    group_of = np.empty(y_true.size, dtype=int)
+    for index, (_, positions) in enumerate(ordered):
+        group_of[positions] = index
+    count = len(ordered)
+    columns = []
+    for key in keys:
+        values = np.asarray(predictions[key], dtype=int)
+        if values.shape != y_true.shape or not set(np.unique(values)).issubset({0, 1}):
+            raise ValueError("every prediction vector must be binary and match labels")
+        for truth, decided in ((1, 1), (0, 1), (1, 0), (0, 0)):  # tp, fp, fn, tn
+            columns.append(np.bincount(group_of, weights=(y_true == truth) & (values == decided), minlength=count))
+    per_group = np.stack(columns, axis=1)  # groups x (4 * keys)
+    positives = np.bincount(group_of, weights=y_true == 1, minlength=count)
+    negatives = np.bincount(group_of, weights=y_true == 0, minlength=count)
+
+    rng = np.random.default_rng(random_seed)
+    weights = np.empty((resamples, count), dtype=float)
+    for index in range(resamples):
+        while True:
+            drawn = np.bincount(rng.integers(0, count, size=count), minlength=count)
+            if drawn @ positives > 0 and drawn @ negatives > 0:
+                break
+        weights[index] = drawn
+
+    def mcc(weight_rows: np.ndarray) -> np.ndarray:
+        totals = (weight_rows @ per_group).reshape(weight_rows.shape[0], len(keys), 4)
+        return _mcc_from_counts(totals[..., 0], totals[..., 1], totals[..., 2], totals[..., 3])
+
+    point = mcc(np.ones((1, count)))[0]
+    samples = mcc(weights)
+    alpha = 1.0 - confidence_level
+    quantiles = [alpha / 2.0, 1.0 - alpha / 2.0]
+
+    def entry(values: np.ndarray, estimate: float) -> dict[str, float | list[float]]:
+        low, high = np.quantile(values, quantiles)
+        return {"mcc": float(estimate), "interval": [float(low), float(high)]}
+
+    result = {key: entry(samples[:, i], point[i]) for i, key in enumerate(keys)}
+    for name, members in (summaries or {}).items():
+        idx = [keys.index(member) for member in members]
+        result[name] = entry(np.median(samples[:, idx], axis=1), float(np.median(point[idx])))
+    return result

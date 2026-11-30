@@ -8628,3 +8628,58 @@ positives come from the reference, negatives from 1990s GenBank clones.
     In E3 they took about 7 h and 2.4 h. A CNN comparator may need K near the ceiling,
     as `cnnprom_usual` did in R-319.
 - **Spec.** The M-18 row of `specs/modeling_methodology.md` now names this decision.
+
+## R-328 · 2026-11-30 · G3 test stage written (code only)
+
+- **Request (project owner, 2026-11-30).** "Sim, escreva a etapa de teste". The owner first
+  asked whether this opens the test set for final evaluation. The answer was no: the code
+  is written and tested on synthetic data only. Opening needs three things: the R-324
+  release authorized, `test_evaluation_enabled` of the v6 execution successor, and the
+  owner's decision on timing.
+- **Module `src/capsprom/g3_test.py`.**
+  - **Loading.** `load_test_stage` always needs the release. The stage-3 contract alone
+    never opens it. The release must open only `test_evaluation_enabled` of the
+    stage-3 contract.
+  - **Release pins.** The lock record and materialization record pins must equal the
+    contract's. The execution successor must match its pin and have
+    `test_evaluation_enabled` true. Protocol v6 must match the hash the successor pins,
+    and its uncertainty block supplies the confidence level, resamples, seed, and
+    homology-group unit. The final-fit plan state must hash to `final_fit_plan_sha256`.
+  - **Plan.** One job per dataset, seed, and strategy: A, the final model, and C, the mean
+    positive score of the five fold checkpoints (R-189). That makes 720 jobs, with the plan
+    state rewritten atomically after each job.
+  - **Checks before reading.** Every checkpoint is checked against its hash in the
+    final-fit plan. Every test panel is checked against the materialization record before
+    it is read.
+  - **Scoring.** The decision is relative score > 0.5, which is the capsule argmax with
+    exact ties to class 0. Row predictions are written per job. `test_partitions_read`
+    becomes true only in this plan state. The run stops at the first failure.
+  - **Report.** When every job is done, `test_report.json` gives the MCC of each model and
+    the seed median per strategy. Each value has its homology-group bootstrap interval,
+    and all models of a dataset share the same resamples.
+  - **Predictor.** `checkpoint_predictor` loads a checkpoint once and scores in batches.
+- **Statistics.** `statistical_comparison.group_bootstrap_mcc_intervals`, a vectorized
+  single-model form of `paired_stratified_bootstrap_mcc`, with the same draw order and
+  redraw rule, so the same seed gives the same resamples. A test checks it against that
+  function and against scikit-learn.
+- **Script.** `scripts/run_g3_local_study.py final --stage test --release …`.
+- **Tests (`tests/test_g3_test.py`, synthetic panels and checkpoints only).**
+  - A run resumes after a bounded call and writes its predictions and report.
+  - A changed checkpoint or panel stops the run before any score.
+  - Exact ties go to class 0.
+  - The batched predictor equals `predict_capsprom_checkpoint` on a CapsProm model with
+    random weights.
+  - The real stage is refused without a release, with the draft release, and with an
+    opened copy while the protocol gate is closed.
+- **Disclosure.** To learn the panel columns, the header and the first data row of one
+  local test file (`cdbprom-anabaena-sp.orig-common-v1`, contract v2) were printed once
+  with `head -2`. No model scored it, nothing was computed from it, and no choice depends
+  on it. The column order was then checked on the training file, which has the same
+  header.
+- **Not done, for the authorization step.**
+  - The R-324 draft lists outputs this stage does not write yet: an MLflow store, and the
+    descriptive reports of training contract v2 (GC-only and CDS-only references,
+    coding strata, rule (ii), the sensitivity-scope reading).
+  - The draft's first blocker, the missing test stage, is now met, but the draft is not
+    edited here. Its blockers and outputs are to be updated when it is authorized.
+  - The protocol gate and the owner decision on timing remain open.

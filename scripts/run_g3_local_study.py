@@ -9,11 +9,14 @@
   final:  stage 3 under configs/capsprom_g3_local_final_v1.yaml (R-305, R-306):
           --stage epochs runs the per-seed inner folds (epoch_selection_enabled),
           --stage final the ready final fits (final_fits_enabled), --stage report trains
-          nothing and adds the seed-42 comparison with the search fits.
+          nothing and adds the seed-42 comparison with the search fits; --stage test
+          scores the final models on the test panels (capsprom.g3_test, R-328) and needs
+          its release (test_evaluation_enabled, plus the gate of the protocol v6 execution
+          successor); --max-fits then bounds the scored jobs.
   report: per-dataset trial counts and, for a finished study, the rule-B lock; trains nothing.
 
-Only materialized training files of training contract v2 are read, checked against its
-materialization record before the first fit. Final fits and test evaluation are not here.
+Every stage except `final --stage test` reads only the materialized training files of
+training contract v2, checked against its materialization record before the first fit.
 """
 
 from __future__ import annotations
@@ -78,6 +81,17 @@ def final(args: argparse.Namespace, root: Path) -> dict[str, object]:
     if args.stage == "report":
         plan = g3_final.load_or_create_plan(stage)
         return {**g3_final.plan_report(plan), "seed_42": g3_final.seed_42_comparison(stage, plan)}
+    if args.stage == "test":
+        from capsprom import g3_test
+
+        test_stage = g3_test.load_test_stage(stage, root, args.release)
+        g3_final.prepare(stage, root)
+        predict = g3_test.checkpoint_predictor(g3_test.training_settings(stage, args.device), device=args.device)
+        plan = g3_test.run_test_scoring(test_stage, predict, max_jobs=args.max_fits)
+        counts: dict[str, int] = {}
+        for job in plan["jobs"]:
+            counts[job["status"]] = counts.get(job["status"], 0) + 1
+        return {"test_jobs": counts, "test_partitions_read": plan["test_partitions_read"]}
     gate = "epoch_selection_enabled" if args.stage == "epochs" else "final_fits_enabled"
     release = stage.gate(gate, args.release)
     g3_final.prepare(stage, root)
@@ -108,7 +122,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> dict[str, object]:
     rerun.add_argument("--device", default="cuda")
     stage3 = commands.add_parser("final")
     stage3.add_argument("--contract", type=Path, default=FINAL)
-    stage3.add_argument("--stage", choices=("epochs", "final", "report"), required=True)
+    stage3.add_argument("--stage", choices=("epochs", "final", "report", "test"), required=True)
     stage3.add_argument("--release", type=Path)
     stage3.add_argument("--max-fits", type=int)
     stage3.add_argument("--device", default="cuda")
