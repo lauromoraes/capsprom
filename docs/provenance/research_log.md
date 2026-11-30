@@ -8419,3 +8419,51 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Registry.** `epoch-floor-sensitivity-v1-floor-fits` was added to
   `manifests/remote_jobs.json` as `running`.
 - **Duration.** About 3 h. The GPU stays reserved for this run.
+
+## R-323 · 2026-11-30 · Epoch-floor floor fits: outcome
+
+- **Run.** `run_floor_fits.sh` (code `4c5d34d`) ran from 2026-11-30T10:34:21Z to
+  12:57:10Z, 2 h 23 min of wall clock, and ended with exit 0. The estimate was about 3 h
+  (R-320). By unit:
+  - G3: 269 floor fits in 54 min;
+  - G1 Table 2 *E. coli*: 10 in 4 min;
+  - G1 Table 2 *B. subtilis*: 9 in 1.5 min;
+  - G1 `cnnprom_usual`: 256 in 1 h 23 min.
+
+  All 544 new fits ended on their first attempt with no error. Each of the 196 floor jobs
+  whose floor equals the selected epoch reuses the strategy-A checkpoint by hash. The GPU
+  was idle afterwards.
+- **Return (owner instruction "Commit and start", R-322).** The four plans and MLflow
+  stores were copied to `outputs/remote_snapshots/epoch_floor_sensitivity_v1/floor_fits/`,
+  each hash-matched with the host. The G3 floor fits log to `g3/floor/mlflow.db`, which
+  came too.
+
+  | Unit | Plan | MLflow store | Floor-fit runs in MLflow |
+  |---|---|---|---|
+  | g3 | `97eb17c8…` | `9b7e398a…` (measurement) and `floor/` `e9d5b043…` | 269 |
+  | g1_table2_ecoli | `5864d6de…` | `16ea5b0b…` | 10 (plus 50 measurement) |
+  | g1_table2_bacillus | `bf642ee6…` | `214459d3…` | 9 |
+  | g1_usual | `7717c9f2…` | `286d82e4…` | 256 (plus 800 measurement) |
+
+  The run log and the per-unit counts came with them; the checkpoints stay on the host.
+  The registry entry `epoch-floor-sensitivity-v1-floor-fits` is `completed`.
+- **Checks (local, on the returned plans).** Every plan pins its unit's final K record
+  by hash, and reads no test partition. For each of the 740 floor jobs:
+  - K equals the record's K for its dataset;
+  - the epochs equal max(selected, K);
+  - the job reuses strategy A exactly when its floor equals the selected epoch;
+  - the job has a checkpoint hash and no error.
+- **Training added (epochs summed over the ten seeds and all datasets of the unit).**
+  - G3: 3,973 against 3,047 for strategy A (+30%). The median floor fit adds 2 epochs
+    (range 1 to 33).
+  - G1 Table 2 *E. coli*: 300 against 108. The median adds 19.5 (range 8 to 27).
+  - G1 Table 2 *B. subtilis*: 100 against 77. The median adds 2 (range 1 to 4).
+  - G1 `cnnprom_usual`: 8,119 against 2,153. The median adds 29 (range 1 to 47), as the
+    near-ceiling K values of R-319 lead to expect.
+
+  These are training budgets, not performance results. No floor fit has been evaluated
+  on any partition.
+- **Status.** Strategy A remains the primary final fit. The floor fits are a sensitivity
+  with no confirmatory p-value (R-315, R-317). Their test evaluation stays closed
+  (`test_evaluation_enabled: false`) and needs its own release, which goes with the
+  owner's still-open decision on when G1 test evaluation opens.
