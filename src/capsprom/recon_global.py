@@ -440,6 +440,8 @@ class ReconStudy:
     output_root: Path
 
     def gate(self, gate: str, release_path: Path | None) -> str | None:
+        if self.contract["execution_gates"].get("owner_study_approval") is not True:
+            raise ValueError("the study contract is not approved by the owner")
         return _gate(self.contract, gate, release_path, "study_contract_sha256", self.sha256)
 
     def tags(self, release_sha256: str | None) -> dict[str, str]:
@@ -479,9 +481,10 @@ class ReconStudy:
         if self.model == "capsprom":
             sample = _load(root / self.contract["inherits"]["screening_sample"])["configurations"]
             return [dict(item) for item in sample]
-        if "configurations" not in stage:
+        sample = stage.get("configurations", self.contract.get("configurations"))
+        if sample is None:
             raise ValueError("the screening sample is not in this study contract yet")
-        return [dict(item) for item in stage["configurations"]]
+        return [dict(item) for item in sample]
 
     def search_space(self) -> Any:
         from .search_spaces import CapsPromSearchSpace, CnnSearchSpace

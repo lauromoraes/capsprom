@@ -322,7 +322,8 @@ external test only when gates open.
   contracts), driven by `scripts/run_global_recon_study.py` (materialize, screen, search,
   report; gates or exact releases) and `scripts/analyze_e15_screening_rule_a.py` (rule A on
   the weighted fold-0 score). Contracts: `configs/prokaryotic_recon_training_v1.yaml`,
-  `configs/capsprom_global_recon_study_v1.yaml`, `configs/cnn_global_recon_study_v1.yaml`.
+  `configs/capsprom_global_recon_study_v1.yaml`, `configs/cnn_global_recon_study_v1.yaml`
+  and its successor `configs/cnn_global_recon_study_v2.yaml` (stage-1 sample).
 - **Statistical comparison**: `statistical_comparison.py`, `evaluation_protocol_v5.yaml`,
   `specs/statistical_evaluation_protocol.md`.
 - **Remote jobs**: `docs/remote_job_operations.md`, `manifests/remote_jobs.json`,

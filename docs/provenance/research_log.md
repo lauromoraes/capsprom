@@ -9837,3 +9837,39 @@ positives come from the reference, negatives from 1990s GenBank clones.
   session renumbered it R-369 (`3f2fadf`).
 - **Next (owner).** Authorize the release; then copy it to the host, check its hash, register
   the job, and start the grid. Nothing was fitted.
+
+## R-372 · 2026-11-30 · E16 study contract v2 drafted with the stage-1 sample
+
+- **Request (project owner, "Yes, E16 successor").** The successor of the E16 contract that
+  carries the 64-point screening sample, which v1 left to a successor (R-263, R-265).
+- **Draft.** `configs/cnn_global_recon_study_v2.yaml`, status `draft_pending_owner_approval`,
+  with every gate false, `owner_study_approval` included.
+  - **Pin.** It supersedes v1 (`300f8562…`) and pins that hash.
+  - **What changes.** The sample is written as the top-level `configurations` block, c00 to
+    c63. It is the exact output of `scripts/generate_cnn_global_screening_sample.py` (seed
+    2026112301, conditional mapping of R-265), and a test compares the two. The
+    `stage_1_screening.sample_generation` line now names the generator.
+  - **Execution block.** Host bioserver03, the shared run folder of R-270,
+    `outputs/cnn_global_recon_study_v2`, and its own MLflow store. It never runs at the same
+    time as an E15 run or any other GPU run.
+  - **Pending list.** Brought up to date: the screening release and its analysis, the frozen
+    space, and a stage-3 contract with the epoch-floor sensitivity (R-327).
+  - **Everything else.** Unchanged from v1, which the tests check: model, space, starting
+    trials, stages 2 and 3, inference, and D3.
+- **Code.**
+  - `ReconStudy.screening_configurations` also reads a top-level `configurations` block, as the
+    G3 screening configs do.
+  - `ReconStudy.gate` now refuses a study contract whose `owner_study_approval` is not true,
+    so a release cannot open a draft. The E15 contract is approved and is not affected. The
+    running E15 screening uses the code of `570e904` and is not affected either.
+- **Tests.**
+  - `tests/test_cnn_global_recon_study_v2.py` (3 tests): only the sample blocks change from
+    v1; the sample equals the generator output and every point round-trips in
+    `CnnSearchSpace`; the runner reads v2, refuses it while it is a draft, and has no frozen
+    space yet.
+  - `tests/test_run_global_recon_study.py` adds a test of the approval check.
+- **Related proposal (R-371, another session).** The residual-stem proposal would add its
+  axis to E15 through a targeted screening of the stage-1 lean set, patterned on screening
+  v3. If the owner extends it to E16, the same pattern applies after the E16 screening, so
+  this Sobol sample does not depend on that decision.
+- **State.** Nothing was sent or run. No gate opened.

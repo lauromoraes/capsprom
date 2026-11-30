@@ -65,7 +65,7 @@ def _studies(root, *, e16_gates=None):
         "stage_1_screening": {"seed": 42},
         "stage_2_search": {"selection_seed": 42, "trials_k": 2, "startup_trials_s": 1, "pruning": {"rungs": [2, 4, 5]}},
         "execution": {"output_root": "outputs/e15"},
-        "execution_gates": {"screening_enabled": False, "search_enabled": False},
+        "execution_gates": {"owner_study_approval": True, "screening_enabled": False, "search_enabled": False},
     })  # fmt: skip
     _dump(root / "e16.yaml", {
         "study": {"name": "e16", "experiment": "E16"},
@@ -74,7 +74,7 @@ def _studies(root, *, e16_gates=None):
         "starting_trials": {"trials": [{"id": "small", **SMALL}]},
         "stage_1_screening": {"configurations": [{"id": "c00", **SMALL}]},
         "stage_2_search": {"trials_k": 1, "startup_trials_s": 1, "frozen_space": {"filters": [16, 32], "dense_units": [16, 32]}},
-        "execution_gates": e16_gates or {"screening_enabled": False, "search_enabled": False},
+        "execution_gates": {"owner_study_approval": True, **(e16_gates or {"screening_enabled": False, "search_enabled": False})},
     })  # fmt: skip
 
 
@@ -136,3 +136,9 @@ def test_a_changed_inherited_contract_is_refused(tmp_path):
         handle.write("# edited\n")
     with pytest.raises(ValueError, match="inherited file hash"):
         load_study(tmp_path / "e16.yaml", tmp_path)
+
+
+def test_a_study_without_owner_approval_is_refused(tmp_path):
+    _studies(tmp_path, e16_gates={"owner_study_approval": False, "screening_enabled": True})
+    with pytest.raises(ValueError, match="not approved"):
+        load_study(tmp_path / "e16.yaml", tmp_path).gate("screening_enabled", None)
