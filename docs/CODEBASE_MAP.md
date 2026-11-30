@@ -320,7 +320,8 @@ external test only when gates open.
   rule B), and `recon_global.py` (recon materialization through the build-manifest hash,
   `ReconFit` inner fits with one MLflow run each, fold-0 screening, `load_study` for the study
   contracts), driven by `scripts/run_global_recon_study.py` (materialize, screen, search,
-  report; gates or exact releases). Contracts: `configs/prokaryotic_recon_training_v1.yaml`,
+  report; gates or exact releases) and `scripts/analyze_e15_screening_rule_a.py` (rule A on
+  the weighted fold-0 score). Contracts: `configs/prokaryotic_recon_training_v1.yaml`,
   `configs/capsprom_global_recon_study_v1.yaml`, `configs/cnn_global_recon_study_v1.yaml`.
 - **Statistical comparison**: `statistical_comparison.py`, `evaluation_protocol_v5.yaml`,
   `specs/statistical_evaluation_protocol.md`.

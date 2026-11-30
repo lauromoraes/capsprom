@@ -9759,6 +9759,43 @@ positives come from the reference, negatives from 1990s GenBank clones.
   training files of R-355 are reused); a grid release, then a final-fit release for v2.
   Nothing was fitted.
 
+## R-368 · 2026-11-30 · E15 screening analysis written (rule A, weighted score)
+
+- **Request (project owner, "Yes, the analysis").** The analysis of the E15 stage-1 screening is
+  written while the screening runs, so that the returned plan can be read as soon as it ends.
+- **Script.** `scripts/analyze_e15_screening_rule_a.py`.
+  - **Score.** Rule A of M-17 (specs/modeling_methodology.md, Part 3) with the one change in
+    the study contract's `stage_1_screening.analysis`. A configuration's score is the
+    cluster-weighted fold-0 trial score over the 30 primary recon datasets
+    (`recon_global.screening_scores`). A configuration that failed on any dataset has no score.
+  - **Steps 2 to 4.** The equivalent set, the lean set, and the per-axis ranges reuse `rule_a`
+    of `scripts/analyze_g3_screening_rule_a.py` unchanged.
+  - **Plan check.** The script refuses a plan whose identity is not that of this study's
+    screening: the 64 configurations, the 30 identities, and fold 0.
+  - **Running plans.** It refuses a plan with pending jobs unless `--allow-incomplete` is
+    given. Such a report is marked provisional and proposes no space.
+- **Report contents** (descriptive, for the owner's approval under R-151):
+  - the proposed space in the field form of `CapsPromSearchSpace`, which is the form of
+    `stage_2_search.frozen_space` in the successor contract;
+  - the axes on which the reference configuration lies outside that space. The reference is
+    E15's trial 0 only if it lies inside (study contract, M-17);
+  - the median score by value of each discrete axis, including the primary stride
+    (see F-221);
+  - each dataset's best fold-0 configuration, and the table of all scored configurations.
+- **Tests.** `tests/test_analyze_e15_screening_rule_a.py`, 5 tests:
+  - a synthetic finished plan gives a space that `CapsPromSearchSpace` accepts, and every
+    lean member lies inside it;
+  - the weighted score, not the median, drives the ranking;
+  - failed configurations are left unscored, and incomplete plans are provisional;
+  - a plan of another screening is refused;
+  - on the returned G3 plans (local data), the field conversion reproduces the approved
+    frozen G3 space of R-279 exactly, except the stride that came from screening v3.
+- **Check on the live plan.** A copy of the running plan, taken at about 23:20 UTC and then
+  deleted, matched the study identity (`d4ac2d31…`). It had 955 of 1,920 jobs completed, 31
+  configurations fully scored, and none failed. Only those counts were read. No ranking or
+  provisional space was looked at, so nothing is chosen before the screening ends.
+- **State.** No contract, run, or gate changed.
+
 ## R-368 · 2026-11-30 · Owner approval of the G0 v2 contract
 
 - **Decision (project owner, 2026-11-30).** "Approve v2": `configs/g0_local_grid_v2.yaml`
