@@ -9495,3 +9495,37 @@ positives come from the reference, negatives from 1990s GenBank clones.
   coordinator, and give a bounded release; on `bioserver03` the GPU stays with E15 until its
   stage-1 screening ends.
 - **State.** No run, gate, dataset, or partition changed.
+
+## R-358 · 2026-11-30 · Pilot Q v2 plan prepared and registered, paused
+
+- **Request (project owner, 2026-11-30, "Preparar e registrar").**
+- **Snapshot.** `/mnt/nupeb/dprom/modeling_pilot_q_v2/snapshot` (11 MB) is the worker
+  snapshot and the campaign root:
+  - `src`, `configs`, `manifests`, `scripts`, and `pyproject.toml` at commit `7697d68`
+    (`SNAPSHOT_COMMIT`);
+  - for each of the three datasets, only the contract-v2 materialized training file and
+    fold manifest, copied from `/mnt/nupeb/dprom/capsprom_g3_local_study_v1`. No test file is
+    in it.
+- **Pitfall.** The first archive was exported with this machine's `core.autocrlf=true`,
+  which turned LF into CRLF. `load_pilot` then refused the G3 study pin. The code was
+  re-exported with `git -c core.autocrlf=false archive`; the pins and the v2 hash
+  (`5aea466f…`) match, and no file has a carriage return. Snapshots must always be exported
+  that way.
+- **Plan.** `prepare_plan` (cu126 environment, CPU only, the E15 GPU untouched) wrote
+  `/mnt/nupeb/dprom/modeling_pilot_q_v2/out/plan_state.json` (`1df5d1ad…`): 54 units, 270
+  fold jobs, 9 blocks, with `config_sha256` of v2. Each dataset's files were checked against
+  the G3 materialization record.
+- **Registration.** Campaign `modeling-pilot-q-v2` under `/mnt/nupeb/dprom/coordinator`
+  (`register.json` beside the plan):
+  - pool `bioserver03` and `homegpu01`, environment `capsprom-py313-torch2130-cu126`;
+  - runner `modeling_pilot_q`, device `cuda`;
+  - lease 30 min, block release 12 h;
+  - planned release `configs/modeling_pilot_q_v2_release_v1.yaml`, which does not exist yet.
+
+  The campaign was set to `paused` right away. A claim from `homegpu01` through the gate
+  answered "campaign is paused", and no lease was created.
+- **To start.** The owner approves a release. It is committed and copied to
+  `snapshot/configs/`. Then `set-status modeling-pilot-q-v2 open`, and a worker loop on each
+  host is launched as a registered persistent job. On `bioserver03`, only after the E15
+  stage-1 screening frees the GPU.
+- **State.** No run, gate, dataset, or partition changed; nothing was trained.
