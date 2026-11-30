@@ -98,27 +98,11 @@ def load_test_stage(stage: FinalStage, root: Path, release_path: Path | None) ->
     for key in ("lock_record", "materialization_record"):
         if scope[f"{key}_sha256"] != inherits[f"{key}_sha256"]:
             raise ValueError(f"the release pins another {key}")
-    successor_path = root / scope["evaluation_protocol_execution"]
-    if sha256_file(successor_path) != scope["evaluation_protocol_execution_sha256"]:
-        raise ValueError("the protocol execution successor differs from the release pin")
-    successor = _load(successor_path)
-    if successor["execution_gates"].get(GATE) is not True:
-        raise ValueError(f"{GATE} of the protocol execution successor is closed")
+    uncertainty = open_protocol(root, scope)
     if not stage.plan_path.exists() or sha256_file(stage.plan_path) != scope["final_fit_plan_sha256"]:
         raise ValueError("the final-fit plan state differs from the one the release pins")
     if [int(seed) for seed in scope["seeds"]] != list(stage.seeds):
         raise ValueError("the release seeds differ from the stage-3 contract")
-    protocol_path = root / successor["protocol"]["executes"]
-    if sha256_file(protocol_path) != successor["protocol"]["executes_sha256"]:
-        raise ValueError("protocol v6 differs from the hash its execution successor pins")
-    rules = _load(protocol_path)["uncertainty"]
-    if rules["bootstrap_unit"] != "homology_group":
-        raise ValueError("the protocol bootstrap unit is not the homology group")
-    uncertainty = {
-        "confidence_level": float(rules["confidence_level"]),
-        "bootstrap_resamples": int(rules["bootstrap_resamples"]),
-        "resampling_seed": int(rules["resampling_seed"]),
-    }
     study = stage.study
     record = json.loads((root / inherits["materialization_record"]).read_text(encoding="utf-8"))
     folder = root / study.training_contract["data"]["proposed"]["materialized_root"]
@@ -147,6 +131,28 @@ def load_test_stage(stage: FinalStage, root: Path, release_path: Path | None) ->
         tracking_uri=None if tracking is None else tracking.replace(
             "sqlite:///outputs/", f"sqlite:///{(root / 'outputs').as_posix()}/"),
     )
+
+
+def open_protocol(root: Path, scope: Mapping[str, Any]) -> dict[str, Any]:
+    """The bootstrap settings of protocol v6, once its pinned execution successor opens the test gate."""
+
+    successor_path = root / scope["evaluation_protocol_execution"]
+    if sha256_file(successor_path) != scope["evaluation_protocol_execution_sha256"]:
+        raise ValueError("the protocol execution successor differs from the release pin")
+    successor = _load(successor_path)
+    if successor["execution_gates"].get(GATE) is not True:
+        raise ValueError(f"{GATE} of the protocol execution successor is closed")
+    protocol_path = root / successor["protocol"]["executes"]
+    if sha256_file(protocol_path) != successor["protocol"]["executes_sha256"]:
+        raise ValueError("protocol v6 differs from the hash its execution successor pins")
+    rules = _load(protocol_path)["uncertainty"]
+    if rules["bootstrap_unit"] != "homology_group":
+        raise ValueError("the protocol bootstrap unit is not the homology group")
+    return {
+        "confidence_level": float(rules["confidence_level"]),
+        "bootstrap_resamples": int(rules["bootstrap_resamples"]),
+        "resampling_seed": int(rules["resampling_seed"]),
+    }
 
 
 def load_rule_ii(root: Path, scope: Mapping[str, Any], dataset_ids: Mapping[str, str]

@@ -53,7 +53,8 @@ scope:
     one-feature references fitted on training rows (R-052, R-211), the coding, non-coding,
     and mixed strata with intragenic and intergenic positives (R-223), and the per-source
     reading of protocol v6 - are not in this release. They read the row predictions it
-    returns and need no GPU; they go to a second test release with its own code.
+    returns and need no GPU; they go to the second test release
+    configs/capsprom_g3_local_final_v1_test_descriptive_release_v1.yaml (R-331).
   maximum_scored_models: 2160 (360 final models + 1,800 fold checkpoints)
   host: bioserver03
   device: cuda

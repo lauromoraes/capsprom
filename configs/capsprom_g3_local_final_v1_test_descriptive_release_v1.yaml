@@ -1,0 +1,106 @@
+# Second test release for configs/capsprom_g3_local_final_v1.yaml (log R-331). DRAFT: every
+# gate is closed. Once authorized it opens only test_evaluation_enabled of that contract,
+# through scripts/run_g3_local_study.py final --stage test-descriptive --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well.
+# Scope: the descriptive reports of training contract v2 that the first test release
+# (configs/capsprom_g3_local_final_v1_test_release_v1.yaml, R-330) leaves out. It scores no
+# checkpoint and needs no GPU: it reads the row predictions that release returns.
+# Authorizing this release does not start anything while a blocker below is open.
+release:
+  name: capsprom-g3-local-final-v1-test-descriptive-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-11-30'
+  research_log: R-331
+
+scope:
+  final_contract: configs/capsprom_g3_local_final_v1.yaml
+  final_contract_sha256: 4b5a88f9df183f13bf8523a4ca02219eef2d784b254badb3144cd6967a85d075
+  first_test_release: configs/capsprom_g3_local_final_v1_test_release_v1.yaml
+  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v1.yaml
+  evaluation_protocol_execution_sha256: 85f1317475791949872593544a7b0fb5aa8d4c63c2b3b1ff83d79a4e7209776b
+  test_plan_state_sha256: null  # set at authorization to the plan_state.json returned by the first test release (all 720 jobs completed)
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  stage: descriptive test reports only; nothing is trained or scored
+  datasets: all 36 of training contract v2, in contract order (30 primary, 6 sensitivity reported apart)
+  inputs:
+    - the row predictions of the first test release, each checked against its hash in the pinned test plan state
+    - records.csv of each build, checked against the hash of training contract v2 (sequence, partition, label, group)
+    - loci.csv of each build, checked against the hash in the build manifest whose records hash is the pinned one
+    - the RefSeq GFF3 annotations below, one per assembly, each checked by SHA-256; every build contig must fall in exactly one
+  covariates: >-
+    Per locus, the bases of the 81 nt window inside a CDS on either strand (merged CDS
+    features of the annotation). A locus is coding at 41 or more bases (R-211). A record is
+    coding when every locus is, non-coding when none is, and mixed otherwise (R-223 D4). The
+    CDS-only feature is the mean CDS base fraction over the record's loci; the GC-only
+    feature is the GC fraction of its sequence.
+  references: >-
+    One-feature logistic regressions with intercept and no penalty (GC-only, R-052;
+    CDS-only, R-211), fitted on the train:0 to train:4 partitions of the build only, decided
+    as the models are (positive only above 0.5). They are reported beside every model with
+    MCC, AUROC, and the paired difference of each strategy's seed median from each reference
+    on the same homology-group resamples.
+  outputs:
+    - per dataset, on the whole test panel and on the coding, non-coding, and mixed strata - MCC with the homology-group interval of protocol v6 and AUROC for strategy A, sensitivity C, and both references, per seed and seed median
+    - per dataset, intragenic and intergenic positives each against all negatives - AUROC and recall at the 0.5 decision, no MCC (R-223 D3), and the intragenic fraction of positives
+    - a stratum or subset with fewer than 30 positives or 30 negatives is reported as counts only (R-223 D5)
+    - the per-source reading of protocol v6 - CDBProm and CNNProm against iPro-MP, within each analysis scope, as medians over datasets
+    - a covariate table per dataset (record id, partition, label, loci, features, stratum), kept local with the outputs
+  status_of_results: descriptive; outside the Holm family; no confirmatory p-value; never used for selection
+  annotations:
+    - {path: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.gff.gz, sha256: 5d5d75fbc31935446356c3118983ed51045ff1d0b9eaa0e3ee5647cc05d3d3ef}
+    - {path: data/acquired/reference_acquisition_v10/cdbprom-bacillus-amyloliquefaciens/GCF_000221645.1_ASM22164v1_genomic.gff.gz, sha256: 27fcbd4d6f2aaff0cc1acfb9aa5600357cd2fb05edeec023aca5a4feed88044a}
+    - {path: data/acquired/reference_acquisition_v10/cdbprom-chlamydophila-pneumoniae/GCF_000008745.1_ASM874v1_genomic.gff.gz, sha256: d884b9156585fb6f9cce68cc2855fa4d12ee4e0b13a4fdb65cfccb67e943d9d3}
+    - {path: data/acquired/reference_acquisition_v10/cdbprom-klebsiella-pneumoniae/GCF_000016305.1_ASM1630v1_genomic.gff.gz, sha256: d2b4bf27bc40e6451b23d85bff907064a9d20afb7b9cc7accfa4c18b84b62a12}
+    - {path: data/acquired/reference_acquisition_v10/cdbprom-salmonella-typhimurium/GCF_000210855.2_ASM21085v2_genomic.gff.gz, sha256: 1862317305c4a4cdf529b22ff1c86a6fd4b7c8e6416f4f110a56189e81975c89}
+    - {path: data/acquired/reference_acquisition_v10/cdbprom-streptomyces-coelicolor/GCF_000203835.1_ASM20383v1_genomic.gff.gz, sha256: 6d8404c3612106385c1d51728ba38abc4bbee622ffb2671b26590f1cf85b9035}
+    - {path: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.gff.gz, sha256: a3e6d29c34ac0d4b7581e17902f9efc1d7737726ec3d5c1896d8ed40eaa0a881}
+    - {path: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.gff.gz, sha256: afdf03dc1d06e423d874ee29d9e0df14f5d32baf893f4da9f93aa721eb5f495e}
+    - {path: data/acquired/reference_acquisition_v12/refseq-campylobacter-jejuni-nctc11168/GCF_000009085.1_ASM908v1_genomic.gff.gz, sha256: 592fae15135b0ca61d29b40c06f21fcc0f16bb1e37dbb85da78ecb6760b8a7e1}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-01-acinetobacter-baumannii-atcc-17978/GCF_000015425.1_ASM1542v1_genomic.gff.gz, sha256: e98c2b58722b251564cbafd2a93e0c4a0ddc6911e34a486c5203fba1680305b6}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-02-bradyrhizobium-japonicum-usda-110/GCF_000011365.1_ASM1136v1_genomic.gff.gz, sha256: 4da5aeb88705000cc6854398d7fb00e143ba647b9907b704ca28669d4bbbd257}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-03-burkholderia-cenocepacia-j2315/GCF_000009485.1_ASM948v1_genomic.gff.gz, sha256: 8641ca83227977d28e456ebcb474278d3dd4b19f742732598b456d4b269e44cf}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-04-campylobacter-jejuni-rm1221/GCF_000011865.1_ASM1186v1_genomic.gff.gz, sha256: 667bcee52fed5be277f8313a1fd82f3b18fbff9b4ac8a84de8664c3236093468}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-05-campylobacter-jejuni-81116/GCF_000017905.1_ASM1790v1_genomic.gff.gz, sha256: be1bb4268883128ee96a9ebef5b367bdb455ade09ad4f037388f4d7b11ef7d9f}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-06-campylobacter-jejuni-81-176/GCF_000015525.1_ASM1552v1_genomic.gff.gz, sha256: e44e8e7699195f4757db2250daf0ac446087d20bb619a7215547c5d474c3a462}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129/GCF_000195815.1_ASM19581v1_genomic.gff.gz, sha256: a9423401010bb7798a1cbe3be67a43b30e1c6ed30beff5e2a0bd4d47822670b8}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-11-haloferax-volcanii-ds2/GCF_000025685.1_ASM2568v1_genomic.gff.gz, sha256: c9f8b0fa5910361e0fe0bb045dd4a3e92358600800d14f5908546fb171ce5474}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-14-paenibacillus-riograndensis-sbr5/GCF_000981585.1_SBR5_T__genomic.gff.gz, sha256: 62dc6798f088834918c78d15ac98c7a3b1ae4a1091baaa1f6f292b141a9f89a4}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_genomic.gff.gz, sha256: 4e06a46c9866e1fa6bcc7472c40628d57b221a2c351a3820f8bb2f3b95a4aed3}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-16-shigella-flexneri-5a-m90t/GCF_004799585.1_ASM479958v1_genomic.gff.gz, sha256: 3b333f78cfa69b24c43c879757c43e9afdc930824141076db0dcd701ae30c930}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-17-sinorhizobium-meliloti-1021/GCF_000006965.1_ASM696v1_genomic.gff.gz, sha256: c7aa91ff6f1e2439dd4275c93b6cca4a655aad34b63cd5be08141d32f1020dbc}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-18-staphylococcus-aureus-mw2/GCF_000011265.1_ASM1126v1_genomic.gff.gz, sha256: b495aa0eaeb8919aad1148c3bae971c7892a19b3c8f4b2cc51214c6c1dfd0ba5}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-19-staphylococcus-epidermidis-atcc-12228/GCF_000007645.1_ASM764v1_genomic.gff.gz, sha256: 19c9e969ccfe29cd091ff200ef9cd926bbe1e100b0d481c1b35777ac3b0c2562}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-20-synechococcus-elongatus-pcc-7942/GCF_000012525.1_ASM1252v1_genomic.gff.gz, sha256: eb26d58bcd1f1448d16c5c2566e405edd559d198e79e33831fc945c559382c40}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-21-thermococcus-kodakarensis-kod1/GCF_000009965.1_ASM996v1_genomic.gff.gz, sha256: 9ca014e96473316dcea1747c7a88a40bf81bf7d098104e780d1629ef8bc9ef6e}
+    - {path: data/acquired/reference_acquisition_v15/ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_genomic.gff.gz, sha256: bf4a583f772172bdfbeb1b285e4557f1a53697e7b1023e50d4e80a7f4ed69294}
+    - {path: data/acquired/reference_acquisition_v16/refseq-corynebacterium-glutamicum-atcc-13032-gff/GCF_000196335.1_ASM19633v1_genomic.gff.gz, sha256: 028d438ff7a156e201a6a5e2547504824dbf47bc946f9abbcc57ef6897d4f870}
+    - {path: data/acquired/reference_acquisition_v16/refseq-helicobacter-pylori-26695-gff/GCF_000008525.1_ASM852v1_genomic.gff.gz, sha256: 6541a3aa5e4636fa58c31f339fbc603e2719620d24918f24881568c8adc0036b}
+    - {path: data/acquired/reference_acquisition_v16/refseq-mycobacterium-tuberculosis-h37rv-gff/GCF_000195955.2_ASM19595v2_genomic.gff.gz, sha256: fbd1a13d212e1d042059de7e44dfe5d7dbd96bcc71a53f2e5040ea0e50a4a2ed}
+    - {path: data/acquired/reference_acquisition_v16/refseq-pseudomonas-aeruginosa-pa14-gff/GCF_000014625.1_ASM1462v1_genomic.gff.gz, sha256: a6ebd37c2e047cc80d5787b64972546ec8794e4842cd023a3e837718013e6dc3}
+    - {path: data/acquired/reference_acquisition_v16/refseq-synechocystis-pcc-6803-gff/GCF_000009725.1_ASM972v1_genomic.gff.gz, sha256: 8e220cc9a09d679470dc8036ed8004c4e51903a676316e8fb67a7fc2cb909687}
+  host: workstation (the acquired annotations and builds stay here; no file is sent)
+  device: cpu
+  output: outputs/capsprom_g3_local_final_v1/test/descriptive (descriptive_report.json, covariates/)
+
+not_in_scope:
+  e3_contrast: the G3 against local G1 contrast stays with confirmatory_ranking_enabled of the v6 execution successor
+  eukaryotic_windows: the 251 nt windows follow their own covariate item (R-223 scope caveat, R-224)
+  recon_panels: the recon identity has its own evaluation contract (DEP-8)
+  selection: no model, lock, epoch, threshold, or feature is chosen or changed from these results
+
+blockers:
+  - the first test release has run and returned its predictions and plan state, and test_plan_state_sha256 above is set to that plan state
+  - test_evaluation_enabled of configs/evaluation_protocol_v6_execution_v1.yaml is false; it opens only by owner decision (R-293)
+  - the owner decision on the timing of test evaluation, shared with G1 (R-323)
+
+operations:
+  command: scripts/run_g3_local_study.py final --stage test-descriptive --release configs/capsprom_g3_local_final_v1_test_descriptive_release_v1.yaml
+  failure_rule: the driver stops at the first failed check; nothing is partially reported
+  completion: descriptive_report.json written with all 36 datasets
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

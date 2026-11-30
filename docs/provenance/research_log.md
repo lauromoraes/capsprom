@@ -8740,3 +8740,48 @@ positives come from the reference, negatives from 1990s GenBank clones.
     `orig-common-v1` records carry usable coordinates is still to be checked;
   - the two training-only logistic references;
   - the R-223 strata.
+
+## R-331 · 2026-11-30 · Second G3 test release drafted with its descriptive stage
+
+- **Request (project owner, 2026-11-30, "Pode escrever").** Write the code of the second test
+  release split off in R-330.
+- **Coordinates checked first.** Descriptive, reading only identity, partition, and
+  coordinates; no model output exists.
+  - Every record of the 36 builds has at least one locus in `loci.csv` (`none` is 0 in each
+    build manifest).
+  - The loci are zero-based and end-exclusive, 81 nt. Checked on 200 training records of
+    *Anabaena*: each locus slice of the assembly FASTA equals the record sequence.
+  - Every build contig falls in exactly one RefSeq GFF3 of acquisitions v10, v12, v15, and
+    v16: 31 distinct files. The `orig` *E. coli* builds use NC_000913.3, so the v17 GenBank
+    record of NC_000913.2 is not needed. The five v10 files of other assemblies, replaced by
+    v16 in R-211, hold none of the build contigs.
+- **Code.**
+  - `src/capsprom/g3_test_descriptive.py` and `final --stage test-descriptive` in
+    `scripts/run_g3_local_study.py`. The stage scores nothing. On the workstation it reads
+    the row predictions returned by the first release, each checked against the pinned test
+    plan state, plus the hash-checked records, loci, and annotations.
+  - **Covariates.** The R-211 rule (41 of 81 bases in a CDS on either strand) is applied per
+    locus. R-223 D4 assigns the coding, non-coding, and mixed strata. The CDS-only feature
+    is the mean CDS base fraction over loci; GC-only uses the sequence.
+  - **References.** One-feature logistic regressions with intercept and no penalty, fitted
+    on the training partitions only, with the 0.5 decision of the models. MCC with the
+    homology-group interval, AUROC, and the paired difference of each strategy's seed median
+    from each reference.
+  - **Strata and split.** The same metrics on each stratum. Intragenic and intergenic
+    positives against all negatives get AUROC and recall only. A cell with fewer than 30 per
+    class gets counts only.
+  - **Per source.** CDBProm and CNNProm against iPro-MP within each scope, as medians over
+    datasets.
+  - `group_bootstrap_mcc_intervals` gains `differences`, paired on the same resamples. The
+    protocol-gate check of `g3_test` moved to `open_protocol`, shared by both releases.
+- **Release.** `configs/capsprom_g3_local_final_v1_test_descriptive_release_v1.yaml`, a draft
+  with every gate false. It pins the 31 annotations by SHA-256. `test_plan_state_sha256` is
+  null until the first release has run.
+  - **Blockers.** The first release's results, the protocol gate (R-293), and the timing
+    decision (R-323).
+  - **Link.** The first release now names this file in its `second_release` field.
+- **Tests.** `tests/test_g3_test_descriptive.py` (6 tests). All use synthetic builds and
+  predictions, except one that checks the real contigs against the pinned annotations.
+  `make check`: 762 passed, 1 skipped.
+- **State.** No dataset, partition, contract with a state, gate, or run changed. No test
+  outcome was read.

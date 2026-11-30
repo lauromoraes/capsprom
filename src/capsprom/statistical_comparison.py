@@ -310,6 +310,7 @@ def group_bootstrap_mcc_intervals(
     random_seed: int,
     confidence_level: float = 0.95,
     summaries: Mapping[str, Sequence[str]] | None = None,
+    differences: Mapping[str, tuple[str, str]] | None = None,
 ) -> dict[str, dict[str, float | list[float]]]:
     """Homology-group bootstrap of the MCC of each prediction vector on one test panel.
 
@@ -317,7 +318,8 @@ def group_bootstrap_mcc_intervals(
     with the redraw rule of `paired_stratified_bootstrap_mcc` (a draw lacking either class
     is redrawn), so the same seed gives the same resamples. Every vector is scored on the
     same resamples. `summaries` names sets of keys whose median MCC (for example the median
-    over seeds) is also bootstrapped on those resamples. MCC is 0 when undefined, as in
+    over seeds) is also bootstrapped on those resamples. `differences` maps a name to two
+    keys or summary names (first minus second), paired on the same resamples. MCC is 0 when undefined, as in
     scikit-learn.
     """
 
@@ -372,8 +374,10 @@ def group_bootstrap_mcc_intervals(
         low, high = np.quantile(values, quantiles)
         return {"mcc": float(estimate), "interval": [float(low), float(high)]}
 
-    result = {key: entry(samples[:, i], point[i]) for i, key in enumerate(keys)}
+    drawn = {key: (samples[:, i], float(point[i])) for i, key in enumerate(keys)}
     for name, members in (summaries or {}).items():
         idx = [keys.index(member) for member in members]
-        result[name] = entry(np.median(samples[:, idx], axis=1), float(np.median(point[idx])))
-    return result
+        drawn[name] = (np.median(samples[:, idx], axis=1), float(np.median(point[idx])))
+    for name, (first, second) in (differences or {}).items():
+        drawn[name] = (drawn[first][0] - drawn[second][0], drawn[first][1] - drawn[second][1])
+    return {name: entry(values, estimate) for name, (values, estimate) in drawn.items()}
