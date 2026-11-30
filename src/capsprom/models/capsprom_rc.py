@@ -138,3 +138,22 @@ class CapsPromRC(nn.Module):
             handle.remove()
         return captured["x"].reshape(one_hot.shape[0], 2, cfg.primary_channels // 2, cfg.primary_positions,
                                      cfg.primary_dim)  # fmt: skip
+
+
+class RCAugmented(nn.Module):
+    """Wraps a model so that each training row is read in RC orientation with probability 0.5.
+
+    The draw uses the CPU torch generator, which the engine seeds with the unit seed and saves in
+    every checkpoint, so a resumed fit continues the same draws. Evaluation mode reads rows as
+    given; the wrapped model's weights are those of the unaugmented arm.
+    """
+
+    def __init__(self, model: nn.Module, probability: float = 0.5) -> None:
+        super().__init__()
+        self.model, self.probability = model, probability
+
+    def forward(self, one_hot: Tensor, labels: Tensor | None = None) -> CapsPromOutput:
+        if self.training:
+            flip = (torch.rand(one_hot.shape[0]) < self.probability).to(one_hot.device).view(-1, 1, 1)
+            one_hot = torch.where(flip, reverse_complement_one_hot(one_hot), one_hot)
+        return self.model(one_hot, labels=labels)

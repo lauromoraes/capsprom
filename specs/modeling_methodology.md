@@ -311,6 +311,40 @@ median 0.48 of the lock's parameters and Q4 0.07; Q3m needs 21 to 61 primary cha
 32.5). The primary reading is unmatched, with counts reported (M-17); Q4 is not matched, since
 that would need a stem of about 2,500 filters.
 
+### Reverse-complement equivariant arms (pilot R, R-338)
+
+Drafted on 2026-11-30 (R-338) and approved by the owner the same day (R-340), under the
+DNA-specific extension boundary of `specs/capsprom_reproduction.md`: a strand mechanism enters
+only as a separately versioned ablation, and TSS-oriented windows are not made strand-invariant
+without a dataset-specific justification. The model is `CapsPromRC` in
+`src/capsprom/models/capsprom_rc.py` (M-10). One-hot input is in A, C, G, T order, so the reverse
+complement (RC) of a window reverses its position and channel axes.
+
+- **Weight sharing.** The stem has `convolution_filters / 2` filters, each also applied as its RC
+  (channels and kernel reversed); the primary convolution, with `primary_channels / 2` capsule
+  types, is also applied as its RC (stem halves swapped, kernel reversed). An RC of the input
+  then permutes the primary capsules, `(+, c, t) <-> (-, c, T-1-t)`, and leaves each pose vector
+  unchanged; squash and the agreement of dynamic routing preserve this.
+- **Heads.** `capsprom_rc` routes over all primary capsules with ordinary weights, so its score
+  depends on orientation, as TSS-oriented windows require. `capsprom_rc_invariant` ties the
+  routing weights across the permutation, so a window and its RC get the same score; it is a
+  diagnostic of strand signal, never promoted.
+- **Conditions.** Exact equivariance needs an RC-symmetric position grid,
+  `(81 - convolution_kernel + 1 - primary_kernel)` divisible by `primary_stride`, which all 36 G3
+  locks meet, and even widths; an odd `primary_channels` (15 of 36 locks) is rounded up (R-340).
+  The decoder is not supported. `tests/test_capsprom_rc.py` checks the permutation and the
+  invariance on random weights.
+- **Augmentation control.** `capsprom_basic_rcaug` is the locked CapsProm reading each training
+  row in RC orientation with probability 0.5 (CPU generator seeded by the unit seed and saved in
+  every checkpoint); validation rows are read as given.
+- **Size.** At the lock's widths the stem and primary convolution have half the weights: over the
+  36 locks the oriented arm has a median 0.71 of the lock's parameters (0.65 to 0.82); doubling
+  `convolution_filters` restores about the lock's size (1.00 to 1.08). The primary reading is
+  unmatched, with counts reported (M-17).
+- **Strand signal in the negatives.** Every CNNProm *E. coli* and *B. subtilis* negative is an
+  opposite-strand CDS window (F-129), so the RC of a negative is a sense-strand CDS window. An
+  oriented model may use that signal; the invariant one cannot, and the pilot reports the gap.
+
 ### Multi-output heads
 
 None is proposed. The reconstruction decoder is the only auxiliary output the project
@@ -747,6 +781,30 @@ the reference configuration and training rows, so it depends on none of E0 to E2
   Q3 and Q3 against Q1 and Q2 are readings only. Six arms: 270 fits.
 - **After the pilot.** A promoted arm enters an ablation at the lock on all 36 datasets (the E8
   form, outside both Holm families). A candidate-variant study needs a separate owner decision.
+
+### Modeling pilot R (design approved, execution blocked)
+
+- **State.** Design approved by the owner on 2026-11-30 (R-340). Contract
+  `configs/modeling_pilot_r_v1.yaml`; training and test gates closed. Runner
+  `capsprom.modeling_pilot_r` with `scripts/run_modeling_pilot_r.py` (`prepare`, `run`,
+  `decide`, `diagnose`; R-341) on the pilot Q machinery; no release yet. It runs after pilot Q
+  and the E15 screening, never sharing the GPU.
+- **Question.** Does sharing weights between the two strands help CapsProm at the G3 lock, beyond
+  what showing the model both orientations of each training row gives?
+- **Arms.** R0, the lock (anchor); R1, the lock with RC augmentation of training rows (data
+  control); R2, `capsprom_rc` at the lock's widths (the variant); R3, R2 with doubled stem
+  filters (capacity control); R4, `capsprom_rc_invariant` (strand-signal diagnostic, never
+  promoted). Architecture in Part 2, "Reverse-complement equivariant arms".
+- **Data, replication, score, promotion.** As pilot Q: the three pilot-P datasets under their
+  training contract v2 identities, seeds 42 to 44, five inner folds, the G3 training rules, the
+  mean over folds of the best validation MCC, and the pilot P rule with δ = 0.01. R2 and R3 are
+  compared with R0; R1 against R0, R2 against R1, R3 against R2, and R4 against R2 are readings
+  only. Five arms: 225 fits. The owner kept the P rule (R-340): a smaller arm that is only not
+  worse than R0 by more than δ is reported, not promoted.
+- **Diagnostic.** For R0 and R2, the score of each validation row against that of its RC, from
+  the best checkpoint of each fold (validation folds of `train(D)` only); reported by class.
+- **After the pilot.** As pilot Q: a promoted arm enters an ablation at the lock on all 36
+  datasets; a candidate-variant study needs a separate owner decision.
 
 ### Recommendation
 

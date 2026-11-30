@@ -48,6 +48,7 @@ from .models.capsprom_variants import (
     pack_branch_inputs,
 )
 from .models.capsprom_efficient import EFFICIENT_MODELS, build_efficient, check_efficient
+from .models.capsprom_rc import CapsPromRC, CapsPromRCConfig, RCAugmented
 from .models.sequence_cnn import SequenceCnnControl
 from .state import write_json_atomic
 
@@ -891,3 +892,17 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
 
 def _latest_checkpoint_path(best_path: Path) -> Path:
     return best_path.with_name(f"{best_path.stem}.latest{best_path.suffix}")
+
+# Pilot R: RC-equivariant CapsProm and RC augmentation of the locked CapsProm (capsprom_rc.py).
+RC_MODELS = {"capsprom_rc": "oriented", "capsprom_rc_invariant": "invariant"}
+for _name, _head in RC_MODELS.items():
+    register_model(
+        _name,
+        ModelAdapter(build=lambda config, head=_head: CapsPromRC(CapsPromRCConfig(**asdict(config.capsule), head=head)),
+                     loss=_capsule_loss, decide=_capsule_decide, validation_extras=_capsule_extras),
+    )
+register_model(
+    "capsprom_basic_rcaug",
+    ModelAdapter(build=lambda config: RCAugmented(MODEL_ADAPTERS["capsprom_basic"].build(config)),
+                 loss=_capsule_loss, decide=_capsule_decide, validation_extras=_capsule_extras),
+)

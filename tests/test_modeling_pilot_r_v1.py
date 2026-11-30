@@ -19,13 +19,13 @@ def _count(module) -> int:
 
 def test_pins_match_the_files():
     inputs = CONTRACT["inputs"]
-    for key in ("g3_study_contract", "g3_lock_record", "training_contract"):
+    for key in ("g3_study_contract", "g3_lock_record", "training_contract", "precedent"):
         assert hashlib.sha256((ROOT / inputs[key]).read_bytes()).hexdigest() == inputs[f"{key}_sha256"]
 
 
 def test_gates_are_closed_and_nothing_reads_test():
     assert CONTRACT["execution_gates"] == {
-        "owner_design_approval": False, "training_enabled": False, "test_evaluation_enabled": False}
+        "owner_design_approval": True, "training_enabled": False, "test_evaluation_enabled": False}
     assert CONTRACT["contract"]["confirmatory_use_enabled"] is False
 
 

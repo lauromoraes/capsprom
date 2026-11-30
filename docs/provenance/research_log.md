@@ -9046,3 +9046,54 @@ positives come from the reference, negatives from 1990s GenBank clones.
     the same parameters), the hook, the resumable check gating arm U, the reading on synthetic
     plans, and the closed gate of the real contract. `make check`: 833 passed, 1 skipped.
   - Nothing ran, and no gate or contract changed. A training release is still pending.
+
+## R-340 · 2026-11-30 · Owner approval of the pilot R design
+
+- **Decisions (project owner, 2026-11-30, in chat).** (1) The design of
+  `configs/modeling_pilot_r_v1.yaml` is approved as drafted in R-338: arms R0 to R4, the three
+  pilot-P datasets, seeds 42 to 44, five inner folds, 225 fits. (2) The promotion rule of pilot P
+  is kept, as for pilot Q (R-334): a smaller arm that is only not worse than R0 by more than δ is
+  reported, not promoted. (3) Odd `primary_channels` of a lock are rounded up to the next even
+  number.
+- **Contract.** Status `draft_design_approved_execution_blocked`, `owner_design_approval` true,
+  the pilot Q precedent pinned (`3ae45700…`); `training_enabled` and `test_evaluation_enabled`
+  stay false. Still pending: the runner, a section in `specs/modeling_methodology.md`, and a
+  bounded release after pilot Q and the E15 screening.
+- **State.** Nothing trained; no dataset or partition changed.
+
+## R-341 · 2026-11-30 · Pilot R runner
+
+- **Request (project owner, 2026-11-30, "Write the runner").** Nothing was trained; the training
+  and test gates of `configs/modeling_pilot_r_v1.yaml` stay false.
+- **Models.** `src/capsprom/neural_training.py` registers `capsprom_rc` (oriented head),
+  `capsprom_rc_invariant`, and `capsprom_basic_rcaug` (the locked CapsProm wrapped by
+  `RCAugmented`, which reads each training row in RC orientation with probability 0.5 from the
+  CPU torch generator; the engine seeds it with the unit seed and saves it in every checkpoint;
+  evaluation reads rows as given).
+- **Runner.** `src/capsprom/modeling_pilot_r.py` and `scripts/run_modeling_pilot_r.py`
+  (`prepare`, `run`, `decide`, `diagnose`) reuse the pilot Q plan, queue, and fit
+  (`modeling_pilot_q.run_unit`, `make_fit`) and the promotion rule (`modeling_pilot.decide`);
+  the arm's `adjust` sets the model, rounds odd `primary_channels` up, and doubles
+  `convolution_filters` for R3. `load_pilot` checks the pins, the arms, the locks, and the listed
+  sizes. `diagnose` rescores the validation rows of each completed R0 and R2 unit from the best
+  checkpoints, as given and as their RC.
+- **Contract edits before any state file** (`configs/modeling_pilot_r_v1.yaml`): R1 and R4 now
+  name their registered models (`capsprom_basic_rcaug`, `capsprom_rc_invariant`); the runner
+  and the augmentation wording describe the code; `parameter_matching.tolerance: 0.05` is added
+  because the shared pilot Q fit reads it (pilot R matches nothing by it). Design, arms, sizes,
+  and promotion rule are unchanged.
+- **Tests.** `tests/test_modeling_pilot_r.py`: each arm is the lock with only its change and has
+  the listed size; RC augmentation flips training rows only; the plan runs all 225 jobs with a
+  fake fit and decides; real two-epoch fits of R1, R2, and R4 on the synthetic recon dataset;
+  the diagnostic on real checkpoints. `make check`: 845 passed.
+- **Pending.** A section in `specs/modeling_methodology.md`; a bounded release on bioserver03
+  after pilot Q and the E15 screening.
+
+## R-342 · 2026-11-30 · Pilot R in the modeling methodology
+
+- **Request (project owner, 2026-11-30, "Write the spec").** `specs/modeling_methodology.md`
+  gains Part 2 "Reverse-complement equivariant arms (pilot R, R-338)" (weight sharing, heads,
+  grid and width conditions, augmentation control, sizes, and the strand signal of the CNNProm
+  negatives) and Part 4 "Modeling pilot R (design approved, execution blocked)" (question, arms,
+  replication, promotion, diagnostic, and the step after the pilot). The pending item for the
+  spec leaves `configs/modeling_pilot_r_v1.yaml`, whose design is unchanged. Nothing trained.
