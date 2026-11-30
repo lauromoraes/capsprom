@@ -9276,3 +9276,31 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Numbering.** R-344 and R-345 were taken by other sessions while this was written.
 - **Pending.** The *B. subtilis* Sn and CC of Table 2; approval; a bounded release after the G1
   and G3 test evaluations. Nothing was split or trained.
+
+## R-348 · 2026-11-30 · Split step and runner of the CNNProm orig-pub replay
+
+- **Request (project owner, 2026-11-30, "Yes, write them").** The split materialization step
+  and the driver of `configs/cnnprom_orig_pub_replay_v1.yaml` (M-1, R-343).
+- **Code.** `src/capsprom/cnnprom_orig_pub.py` and `scripts/run_cnnprom_orig_pub_replay.py`
+  (`split`, `train`, `test`, `report`), each stage behind its own gate or a release that opens
+  it alone (`recon_global.check_release`, contract key `replay_contract_sha256`).
+  - `split` checks the four released files by SHA-256 and record count, applies the contract
+    rule (per class, `numpy.random.default_rng(seed)` permutation; test, then validation, then
+    train) and writes one index manifest per dataset and seed, pinned in `plan.json`.
+  - `train` reuses the G1 path (`_canonical_training_config`, `run_training_with_validation`)
+    on the train and validation rows only; test rows are never passed.
+  - `test` checks each split manifest and checkpoint hash, scores the test rows, logs one MLflow
+    run per job, and writes `report.json`: min, median, and max over seeds of Sn, Sp, and CC, and
+    whether each published value lies in the range (null while a Table 2 value is missing).
+- **Training loop.** `NeuralTrainingConfig.selection_metric` (default `validation_mcc`) adds
+  `validation_accuracy`, where the earliest epoch wins a tie. The field leaves the serialized
+  contract at its default, so existing state hashes are unchanged.
+- **Contract edits before any state file.** `research_log` and `runner` name this entry; the
+  split and driver items leave `pending`. Design unchanged.
+- **Tests.** `tests/test_cnnprom_orig_pub.py` (synthetic FASTA only): the split rule; the real
+  contract stays closed; stages resume and report; a changed raw file, split, or checkpoint
+  stops the run; a real two-dataset CPU fit selects the earliest epoch of best validation
+  accuracy; the default metric leaves contract hashes. `make check`: 866 passed.
+- **Numbering.** R-344 to R-347 were taken by other sessions while this was written.
+- **Pending.** The *B. subtilis* Sn and CC of Table 2; approval; a bounded release after the G1
+  and G3 test evaluations. Nothing was split or trained.

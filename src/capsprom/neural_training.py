@@ -114,10 +114,15 @@ class NeuralTrainingConfig:
     cnnprom: CnnPromConfig | None = None
     cnnprom_layered: CnnPromLayeredConfig | None = None
     capsprom_variant: CapsPromVariantConfig | None = None
+    # Epoch selection: validation MCC with a loss tie-break (default), or validation accuracy
+    # with the earliest epoch winning a tie (the CNNProm orig-pub replay, R-348).
+    selection_metric: str = "validation_mcc"
 
     def __post_init__(self) -> None:
         if self.model_name not in MODEL_ADAPTERS:
             raise ValueError(f"model_name must be one of {sorted(MODEL_ADAPTERS)}")
+        if self.selection_metric not in {"validation_mcc", "validation_accuracy"}:
+            raise ValueError("selection_metric must be 'validation_mcc' or 'validation_accuracy'")
         check_variant(self.model_name, self.capsprom_variant, self.capsule)
         if self.model_name in EFFICIENT_MODELS:
             check_efficient(self.model_name, self.capsule)
@@ -478,6 +483,7 @@ def _run_training_tensors(
     optimizer = torch.optim.Adam(model.parameters(), lr=config.learning_rate)
     scheduler = _build_learning_rate_scheduler(optimizer, config)
     best_mcc = -1.0
+    best_accuracy = -1.0
     best_validation_loss = float("inf")
     best_epoch = 0
     stale_epochs = 0
@@ -488,6 +494,7 @@ def _run_training_tensors(
         state = json.loads(config.state_path.read_text(encoding="utf-8"))
         history = list(state.get("history", []))
         best_mcc = float(state.get("best_validation_mcc", -1.0))
+        best_accuracy = float(state.get("best_validation_accuracy", -1.0))
         best_validation_loss = float(state.get("best_validation_loss", float("inf")))
         best_epoch = int(state.get("best_epoch", 0))
         stale_epochs = int(state.get("stale_epochs", 0))
@@ -516,11 +523,16 @@ def _run_training_tensors(
             }
         )
         validation_loss = float(validation_metrics["validation_loss"])
-        improved = validation_mcc > best_mcc or (
-            validation_mcc == best_mcc and validation_loss < best_validation_loss
-        )
+        validation_accuracy = float(validation_metrics["validation_accuracy"])
+        if config.selection_metric == "validation_accuracy":
+            improved = validation_accuracy > best_accuracy  # the earliest epoch wins a tie
+        else:
+            improved = validation_mcc > best_mcc or (
+                validation_mcc == best_mcc and validation_loss < best_validation_loss
+            )
         if improved:
             best_mcc = validation_mcc
+            best_accuracy = validation_accuracy
             best_validation_loss = validation_loss
             best_epoch = epoch
             stale_epochs = 0
@@ -543,6 +555,8 @@ def _run_training_tensors(
                 "epochs_completed": epoch,
                 "stale_epochs": stale_epochs,
                 "history": history,
+                **({"best_validation_accuracy": best_accuracy}
+                   if config.selection_metric == "validation_accuracy" else {}),
             },
         )
         if stale_epochs >= config.patience:
@@ -849,6 +863,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
         payload.pop("cnnprom_layered")
     if config.capsprom_variant is None:
         payload.pop("capsprom_variant")
+    if config.selection_metric == "validation_mcc":
+        payload.pop("selection_metric")
     if config.contract_version == 2:
         payload.pop("contract_version")
         payload.pop("reconstruction_reduction")

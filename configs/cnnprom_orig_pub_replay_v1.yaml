@@ -9,7 +9,8 @@ protocol:
   name: cnnprom-orig-pub-replay-v1
   version: 0.1.0
   status: draft_execution_blocked
-  research_log: R-343
+  research_log: R-343, R-348
+  runner: scripts/run_cnnprom_orig_pub_replay.py (src/capsprom/cnnprom_orig_pub.py, R-348)
   decision: M-1
   setting: orig-pub
   comparability: not_comparable_with_common_protocol
@@ -68,7 +69,7 @@ split:
     per class, numpy.random.default_rng(seed).permutation of the file-order indices;
     n_test = round(0.2 n), n_validation = round(0.1 n), train = the rest; the first n_test
     permuted indices go to test, the next n_validation to validation
-  materialized_by: pending (split materialization step, hashed manifest per dataset and seed)
+  materialized_by: cnnprom_orig_pub.materialize_splits (one index manifest per dataset and seed, SHA-256 pinned in plan.json)
 replication:
   seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
   planned_fits: 20 (2 datasets x 10 seeds; no folds, no refit)
@@ -112,8 +113,6 @@ storage:
   persistent_root: /mnt/nupeb/dprom
 pending:
   - Transcribe the B. subtilis Sn and CC of Table 2 from the article.
-  - Split materialization step with a hashed manifest per dataset and seed.
-  - Driver reusing the G1 training path with this partition source, with tests.
   - Owner approval, then a bounded release after the G1 and G3 test evaluations.
 execution_gates:
   owner_contract_approval: false
