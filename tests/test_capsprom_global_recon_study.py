@@ -2,6 +2,7 @@ import hashlib
 from collections import Counter
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,3 +49,31 @@ def test_screening_reuses_the_64_configurations_of_screening_v1() -> None:
     assert study["stage_1_screening"]["configurations"].startswith("the 64 configurations s00 to s63")
     assert [c["id"] for c in sample["configurations"]][::63] == ["s00", "s63"]
     assert len(study["inference"]["contrasts"]) == 3
+
+
+def test_screening_release_targets_the_study_and_opens_one_gate(tmp_path):
+    from capsprom.recon_global import load_study
+
+    root = Path(__file__).resolve().parents[1]
+    path = root / "configs/capsprom_global_recon_study_v1_screening_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    study = load_study(root / "configs/capsprom_global_recon_study_v1.yaml", root)
+    scope = release["scope"]
+    assert scope["study_contract_sha256"] == study.sha256
+    assert scope["training_contract_sha256"] == study.contract["inherits"]["training_contract_sha256"]
+    sample = root / study.contract["inherits"]["screening_sample"]
+    assert scope["screening_sample_sha256"] == hashlib.sha256(sample.read_bytes()).hexdigest()
+    assert scope["maximum_fits"].startswith(str(len(study.screening_configurations(root)) * len(study.identities)))
+    gates = dict(release["execution_gates"])
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert not any(gates.values())
+        with pytest.raises(ValueError, match="does not open"):
+            study.gate("screening_enabled", path)
+        release["execution_gates"]["screening_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        assert study.gate("screening_enabled", opened)
+    else:
+        assert release["release"]["status"] == "authorized"
+        assert gates.pop("screening_enabled") is True and not any(gates.values())
+        assert study.gate("screening_enabled", path)

@@ -6869,6 +6869,33 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **State.** This environment change is all; no run, contract, or gate changed. The G3
   screening v1 run on the host was not touched.
 
+## R-272 · 2026-11-24 · E15 stage-1 screening release (draft)
+
+- **Trigger.** After the materialization (R-270) and the Optuna install (R-271), the project
+  owner asked for the E15 screening release ("Yes, E15 screening").
+- **Draft.** The release is `configs/capsprom_global_recon_study_v1_screening_release_v1.yaml`,
+  status `draft_pending_owner_authorization`, with every gate false. It targets the study
+  contract `73ae6aa1…` and would open only `screening_enabled`.
+  - **Fits.** 64 configurations (s00 to s63 of `capsprom_g3_screening_v1`, `84d9b6fa…`) on the
+    30 primary recon identities, which makes 1,920 fits. Each fit trains on inner folds 1 to 4
+    and scores fold 0, with seed 42, at most 50 epochs, and patience 15.
+  - **Host.** bioserver03, in the run folder of R-270, with no new data transfer. Code is
+    sent as an LF git archive of the authorizing commit.
+  - **Precheck.** Before the start, every training file and fold manifest is hashed against
+    the materialization record.
+- **Host state (2026-11-24 00:13 UTC).**
+  - G3 screening v1 has ended: 831 jobs completed and 1 failed, s04 on CDBProm
+    *M. tuberculosis*. That job had the corrupted checkpoint of R-257, and its rerun belongs
+    to that screening.
+  - The RTX 3060 was idle.
+  - The release requires that the two runs never share the GPU.
+- **Cost.** About 13 GPU hours, scaled by training rows from screening v2 (140,668 primary rows
+  against 256,559 rows in 23 h). This is likely an underestimate; the study contract's 30 to
+  40 h stays the upper bound.
+- **After return.** Rule A of M-17 on the weighted fold-0 score proposes the frozen global
+  space, which the owner approves in a successor of the study contract.
+- **State.** Nothing was sent, run, or opened.
+
 ## R-273 · 2026-11-24 · Screening v1 outcome and the s04 rerun
 
 - **Run.** Attempt 2 (resumed after the reboot of R-257) ended at 2026-11-23 19:27:15 UTC with
@@ -8467,3 +8494,18 @@ positives come from the reference, negatives from 1990s GenBank clones.
   with no confirmatory p-value (R-315, R-317). Their test evaluation stays closed
   (`test_evaluation_enabled: false`) and needs its own release, which goes with the
   owner's still-open decision on when G1 test evaluation opens.
+
+## R-325 · 2026-11-30 · E15 stage-1 screening authorized
+
+- **Decision (project owner, 2026-11-30, "Authorize and run").** The release of R-272 is
+  authorized: status `authorized`, with `screening_enabled` true and every other gate false.
+  It opens only the stage-1 screening of the E15 study contract (`73ae6aa1…`).
+- **Start condition checked (14:30 UTC).**
+  - The RTX 3060 was idle, with no compute process.
+  - No capsprom or recon process was running on the host.
+  - The G3 screening v1 plan had 832 jobs completed after the s04 rerun (R-273).
+  - The release still requires that no other GPU run starts while this one holds the GPU,
+    including the G3 test evaluation drafted in R-324.
+- **Run folder.** The run uses the R-270 folder. Files there dated 2026-11-23 23:38 under
+  `outputs/eda`, `outputs/remote_jobs_b3`, and `tmp` are tracked files of the commit-`4883384`
+  archive, not the output of another run.
