@@ -1,6 +1,7 @@
 import hashlib
 from pathlib import Path
 
+import pytest
 import yaml
 
 from capsprom.distributed.unit import RUNNERS
@@ -56,3 +57,22 @@ def test_v2_loads_through_the_pilot_q_runner() -> None:
 
     assert pilot.sha256 == _sha256(V2)
     assert set(pilot.locks) == {d["dataset_id"] for d in _load(V2)["design"]["datasets"]}
+
+
+def test_the_release_targets_v2_and_opens_nothing_else() -> None:
+    from capsprom.final_fit_pilot import check_pilot_release
+
+    path = ROOT / "configs" / "modeling_pilot_q_v2_release_v1.yaml"
+    release = _load(path)
+    contract = _load(V2)
+
+    assert release["scope"]["pilot_config_sha256"] == _sha256(V2)
+    assert release["scope"]["hosts"] == contract["execution"]["pool"]
+    assert release["scope"]["environment_id"] == contract["execution"]["environment_id"]
+    assert set(release["execution_gates"]) == {"training_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert check_pilot_release(path, _sha256(V2)) == _sha256(path)
+    else:
+        assert release["execution_gates"]["training_enabled"] is False
+        with pytest.raises(ValueError, match="does not open training"):
+            check_pilot_release(path, _sha256(V2))

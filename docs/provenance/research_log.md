@@ -9529,3 +9529,28 @@ positives come from the reference, negatives from 1990s GenBank clones.
   host is launched as a registered persistent job. On `bioserver03`, only after the E15
   stage-1 screening frees the GPU.
 - **State.** No run, gate, dataset, or partition changed; nothing was trained.
+
+## R-359 · 2026-11-30 · Draft release of pilot Q v2
+
+- **Request (project owner, 2026-11-30, "Redigir o release").** A draft for approval; it opens
+  nothing yet.
+- **Draft.** `configs/modeling_pilot_q_v2_release_v1.yaml` targets pilot Q v2 (`5aea466f…`)
+  and the registered plan (`1df5d1ad…`): 54 units, at most 270 fold jobs, hosts
+  `bioserver03` and `homegpu01`, environment `capsprom-py313-torch2130-cu126`, device `cuda`.
+  - **Start.** `homegpu01` when the owner opens the campaign; `bioserver03` only after the E15
+    stage-1 screening frees the GPU.
+  - **Stop.** The owner may pause at any time.
+  - **Transfer.** Only the gate snapshot goes to the workers: code, configs, manifests, this
+    release, and the training file and fold manifest of each dataset. The *E. coli* rows go
+    under R-152, R-172, and R-357.
+  - **Retention.** Only `plan_state.json` returns to the workstation. The `homegpu01` copies
+    are removed after the pilot unless the owner decides otherwise.
+
+  Only `training_enabled` is listed, and it stays `false` until approval.
+- **Test.** `tests/test_modeling_pilot_q_v2.py` checks that the release targets v2, names its
+  pool and environment, and lists only the training gate. A draft must fail
+  `check_pilot_release`, and an authorized release must pass it.
+- **Approval steps.** Set `training_enabled: true` and `status: authorized` with the date and
+  the owner's words, then commit. Copy the file to `snapshot/configs/`, open the campaign,
+  and launch the worker loops as registered persistent jobs.
+- **State.** No gate opened; nothing ran.

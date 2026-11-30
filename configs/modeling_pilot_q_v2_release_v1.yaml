@@ -1,0 +1,56 @@
+release:
+  name: modeling-pilot-q-v2-release-v1
+  version: 0.1.0
+  status: draft_awaiting_owner_approval
+  drafted_on: '2026-11-30'
+  research_log: R-359
+  # Draft: training_enabled stays false until the owner approves. Approval sets it to true,
+  # sets status to authorized with the date and the owner's words, and is committed; the
+  # committed file is then copied to the campaign snapshot. This release opens only the
+  # pilot's training gate. The pilot config keeps training_enabled false, and its hash pins
+  # the design.
+
+scope:
+  pilot_config: configs/modeling_pilot_q_v2.yaml
+  pilot_config_sha256: 5aea466f06d8ab04e34062a41bffe7bde0ad56d0e568cc171f1449537ba888ce
+  campaign: modeling-pilot-q-v2 (coordinator bioserver03, /mnt/nupeb/dprom/coordinator)
+  plan: /mnt/nupeb/dprom/modeling_pilot_q_v2/out/plan_state.json
+  plan_sha256_at_registration: 1df5d1ad7d2a05fee03954cafc0b385edd76a688f167e3437fa9a772dc1d4b2b
+  hosts: [bioserver03, homegpu01]
+  environment_id: capsprom-py313-torch2130-cu126
+  device: cuda
+  units: 54 (3 datasets x 6 arms x 3 seeds), in 9 paired blocks (dataset, seed)
+  maximum_fits: 270 (5 fold jobs per unit)
+  run_order: plan order; each block stays on the host of its first lease
+  start:
+    homegpu01: when the owner opens the campaign after approval
+    bioserver03: only after the E15 stage-1 screening has ended and the GPU is free
+  stop: the owner may pause the campaign at any time (set-status paused); running jobs finish and are returned
+  output: /mnt/nupeb/dprom/modeling_pilot_q_v2/out on the coordinator
+
+transfer:
+  rule: >-
+    Workers receive the campaign snapshot through the coordinator gate, verified file by
+    file against a SHA-256 manifest. It holds the code at the commit in
+    snapshot/SNAPSHOT_COMMIT (exported with core.autocrlf=false), the configs and
+    manifests, this release, and, for each dataset, only the contract-v2 materialized
+    training file and fold manifest. No test row, no acquired RegulonDB file, and no other
+    data file is sent.
+  sources:
+    - dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      files: training file and fold manifest, hashes in the plan and in the G3 materialization record
+    - dataset_id: cnnprom-ecoli-sigma70.orig-common-v1
+      files: training file and fold manifest, hashes in the plan and in the G3 materialization record
+      regulondb_derived: true
+      regulondb_limit: training-partition rows only, on bioserver03 (R-152, R-172) and homegpu01 (R-357)
+    - dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      files: training file and fold manifest, hashes in the plan and in the G3 materialization record
+  code: the commit that authorizes this release, or a later commit named in the log
+
+retention:
+  coordinator_outputs: plan_state.json, returned job folders, one MLflow store per lease
+  returned_to_workstation: plan_state.json only; checkpoints and stores stay on the coordinator
+  worker_copies: the snapshot and output folder on homegpu01 (training rows and checkpoints) are removed after the pilot unless the owner decides otherwise
+
+execution_gates:
+  training_enabled: false
