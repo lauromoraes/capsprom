@@ -3,7 +3,8 @@
 # contract, through scripts/run_g3_local_study.py final --stage test --release <this file>.
 # capsprom.recon_global.check_release refuses it while the gate below is false, and refuses
 # any release that opens another gate as well.
-# Scope: G3 scores on the 36 test panels, strategy A and sensitivity C. The E3 contrast
+# Scope: G3 scores on the 36 test panels, strategy A and sensitivity C, with the rule (ii)
+# sensitivity (first of two test releases, R-330). The E3 contrast
 # against local G1 and any confirmatory reading are not opened here (see `not_in_scope`).
 # Authorizing this release does not start anything while a blocker below is open.
 release:
@@ -11,7 +12,7 @@ release:
   version: 1.0.0
   status: draft_pending_owner_authorization
   drafted_on: '2026-11-30'
-  research_log: R-324
+  research_log: R-324, R-330
 
 scope:
   final_contract: configs/capsprom_g3_local_final_v1.yaml
@@ -25,6 +26,9 @@ scope:
   materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
   evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v1.yaml
   evaluation_protocol_execution_sha256: 85f1317475791949872593544a7b0fb5aa8d4c63c2b3b1ff83d79a4e7209776b
+  rule_ii_audit_state: manifests/provenance/cross_dataset_neighbor_exclusion_v3_residual_audit/audit_state.json
+  rule_ii_audit_state_sha256: 15023ada47ba469cefac5fd67b91602a7b734564df0e4050df60b6024c1c2907
+  rule_ii_removed_list: outputs/rule_ii/removed_orig-common-v1.txt  # staged in the run folder from the residual-audit host folder (removed/orig-common-v1.txt, R-221); must hash to the audit state's removed[orig-common-v1] digest (4ad483a1...)
   stage: test scoring only; nothing is trained
   datasets: all 36 of training contract v2, in contract order (30 primary, 6 sensitivity reported apart)
   test_panels: the test file of each dataset in the materialization record, one panel per dataset, checked by SHA-256 before the first score
@@ -41,7 +45,15 @@ scope:
   outputs:
     - row predictions of every model on every test row (persist_row_predictions of training contract v2)
     - MCC per dataset and seed, with the homology-group bootstrap interval of protocol v6
-    - the descriptive reports of training contract v2 on every test panel (GC-only and CDS-only references fitted on training rows, coding and non-coding strata, the rule (ii) sensitivity, the sensitivity-scope datasets)
+    - the rule (ii) sensitivity (R-182, F-209) - the same models without the 293 removed orig-common-v1 test records, with intervals; each dataset's removed positives and negatives must equal test_removal.csv
+    - the analysis scope of each dataset (primary or sensitivity) in the report
+    - one MLflow run per scored job (experiment capsprom-g3-local-final-v1-test, the stage-3 tracking store)
+  second_release: >-
+    The other descriptive reports of training contract v2 - the GC-only and CDS-only
+    one-feature references fitted on training rows (R-052, R-211), the coding, non-coding,
+    and mixed strata with intragenic and intergenic positives (R-223), and the per-source
+    reading of protocol v6 - are not in this release. They read the row predictions it
+    returns and need no GPU; they go to a second test release with its own code.
   maximum_scored_models: 2160 (360 final models + 1,800 fold checkpoints)
   host: bioserver03
   device: cuda
@@ -64,7 +76,7 @@ not_in_scope:
   selection: no model, lock, epoch, threshold, or feature is chosen or changed from these scores (selection_use_of_test_results forbidden)
 
 blockers:
-  - a test stage in the driver (scripts/run_g3_local_study.py final --stage test) and its tests, with a resumable plan state and row predictions; it does not exist yet
+  - met (R-328, R-330) - the test stage in the driver (scripts/run_g3_local_study.py final --stage test), with a resumable plan state, row predictions, the rule (ii) sensitivity, MLflow runs, and tests
   - test_evaluation_enabled of configs/evaluation_protocol_v6_execution_v1.yaml is false; it opens only by owner decision (R-293), through a new version of that successor or its own release
   - the owner decision on the timing of test evaluation, shared with G1 (R-323)
 
@@ -74,7 +86,8 @@ transfer:
     authorization and verified there by SHA-256; the CNNProm E. coli test panel may go to
     bioserver03, never an acquired RegulonDB file (R-152, R-172). No records.csv or
     acquired file is sent. The training files already in the run folder must match the
-    materialization record again.
+    materialization record again. The rule (ii) removal list is copied on the host from the
+    residual-audit folder into outputs/rule_ii/ and checked against the audit state.
   code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
 
 operations:

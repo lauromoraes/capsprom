@@ -8697,3 +8697,46 @@ positives come from the reference, negatives from 1990s GenBank clones.
   docs. It is left unchanged in "multi-head attention", in the vocabulary paragraph that
   explains the literature meaning, and in the research log and findings register, which
   keep their history. The M-3 row and the vocabulary paragraph now record the decision.
+
+## R-330 · 2026-11-30 · First G3 test release: rule (ii) and MLflow added; scope split
+
+- **Request (project owner, 2026-11-30).** The owner first asked for the release outputs
+  to be checked against their sources (R-182, R-211, R-223, and the
+  `descriptive_reports_on_every_test_panel` block of training contract v2), then said
+  "Prossiga com a primeira".
+  - The first test release covers the scores, the row predictions, the intervals, the
+    rule (ii) sensitivity, and MLflow.
+  - The GC-only and CDS-only references, the coding strata, and the per-source reading go
+    to a second release.
+  - Code and draft only. No gate changed, and no real test file was read.
+- **Test stage (`src/capsprom/g3_test.py`).**
+  - **Rule (ii) sensitivity (R-182, F-209).** The release now names three inputs:
+    - the committed residual-audit state (`15023ada…`);
+    - its `test_removal.csv`, which is checked against the state's report digest;
+    - the removal list staged on the host, which must hash to the state's
+      `removed["orig-common-v1"]` digest (`4ad483a1…`) and hold its 293 records.
+  - **Rule (ii) in the report.** Each dataset gets the same models without the removed
+    test rows, with homology-group intervals.
+  - **Rule (ii) checks.** The removed positives and negatives of each dataset must equal
+    `test_removal.csv`, and the total matched must equal the list size. Otherwise the
+    report stops.
+  - **MLflow.** Each scored job gets one MLflow run, with the test MCC, the panel and
+    prediction hashes, and the contract and release tags. It goes in the stage-3 tracking
+    store (experiment `capsprom-g3-local-final-v1-test`) and is reused on resume.
+- **Release draft (`configs/capsprom_g3_local_final_v1_test_release_v1.yaml`, still
+  `draft_pending_owner_authorization`).**
+  - It adds the rule (ii) keys and moves the other descriptive reports to
+    `second_release`.
+  - Its first blocker, the test stage, is marked met.
+  - Two blockers remain: `test_evaluation_enabled` of the v6 execution successor, and the
+    owner's decision on timing.
+- **Tests (`tests/test_g3_test.py`, synthetic).**
+  - The rule (ii) counts and intervals, with an unchanged dataset.
+  - A count mismatch against the audit stops the report.
+  - Eight MLflow runs with their test MCC.
+- **Second release, not written.** It reads the returned row predictions and needs no GPU.
+  It still needs:
+  - per-window GC and CDS covariates from the v16 and v17 annotations, and whether the
+    `orig-common-v1` records carry usable coordinates is still to be checked;
+  - the two training-only logistic references;
+  - the R-223 strata.

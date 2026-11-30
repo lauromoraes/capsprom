@@ -48,7 +48,7 @@ def _panel(path: Path, rows: int, seed: int) -> None:
             label = i % 2
             motif = "TATAAT" if label else "GCGCGC"
             sequence = "".join(rng.choice("ACGT") for _ in range(40)) + motif + "".join(rng.choice("ACGT") for _ in range(35))
-            writer.writerow([f"r{i}", sequence, label, f"g{i // 4}", "positive" if label else "source"])
+            writer.writerow([f"{path.stem}-r{i}", sequence, label, f"g{i // 4}", "positive" if label else "source"])
 
 
 def _stage(tmp_path: Path) -> g3_test.TestStage:
@@ -107,7 +107,7 @@ def test_scoring_resumes_writes_predictions_and_reports(tmp_path):
     assert entry["strategies"]["C"]["seed_median"]["mcc"] == 1.0
     assert set(entry["strategies"]["A"]["seeds"]) == {"13", "42"}
     rows = list(csv.DictReader((stage.output_dir / "predictions/d1/seed-13-C.csv").open()))
-    assert rows[0]["record_id"] == "r0" and rows[1]["y_pred"] == "1"
+    assert rows[0]["record_id"] == "d1-test-r0" and rows[1]["y_pred"] == "1"
 
 
 def test_a_changed_checkpoint_or_panel_stops_the_run(tmp_path):
@@ -163,3 +163,32 @@ def test_batched_predictor_matches_the_reference_prediction(tmp_path):
     reference = predict_capsprom_checkpoint(sequences, settings)
     assert scores == pytest.approx(reference.positive_scores, abs=1e-6)
     assert g3_test.decide(scores).tolist() == reference.predictions.tolist()
+
+
+def test_rule_ii_and_mlflow(tmp_path):
+    import dataclasses
+
+    from mlflow import MlflowClient
+
+    base = _stage(tmp_path)
+    removed = frozenset({"d1-test-r1", "d1-test-r2", "d1-test-r5"})  # d1: positives r1, r5; negative r2
+    uri = f"sqlite:///{(tmp_path / 'mlflow.db').as_posix()}"
+    stage = dataclasses.replace(base, rule_ii_removed=removed, rule_ii_expected={"d1": (2, 1)}, tracking_uri=uri)
+    plan = g3_test.run_test_scoring(stage, _predict)
+    report = json.loads((stage.output_dir / "test_report.json").read_text())
+    d1, d2 = report["datasets"]["d1"]["rule_ii"], report["datasets"]["d2"]["rule_ii"]
+    assert (d1["removed_positives"], d1["removed_negatives"]) == (2, 1) and d2 == {
+        "removed_rows": 0, "removed_positives": 0, "removed_negatives": 0, "unchanged": True}
+    assert d1["strategies"]["A"]["seed_median"]["mcc"] == 1.0
+    assert all(job["run_id"] for job in plan["jobs"])
+    client = MlflowClient(tracking_uri=uri)
+    runs = client.search_runs([client.get_experiment_by_name("capsprom-g3-local-final-v1-test").experiment_id])
+    assert len(runs) == 8 and {r.data.metrics["test_mcc"] for r in runs} == {1.0}
+
+
+def test_rule_ii_counts_must_match_the_audit(tmp_path):
+    import dataclasses
+
+    stage = dataclasses.replace(_stage(tmp_path), rule_ii_removed=frozenset({"d1-test-r1"}), rule_ii_expected={"d1": (0, 1)})
+    with pytest.raises(ValueError, match=r"rule \(ii\) removes"):
+        g3_test.run_test_scoring(stage, _predict)

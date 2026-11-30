@@ -19,7 +19,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
@@ -56,6 +56,11 @@ class TestStage:
     final_root: Path  # output root of the stage-3 contract
     panels: Mapping[str, tuple[Path, str]]  # dataset -> test panel path and SHA-256
     uncertainty: Mapping[str, Any]  # confidence_level, bootstrap_resamples, resampling_seed
+    # rule (ii) sensitivity (R-182, F-209): removed test record ids for the whole identity and
+    # the expected removed (positives, negatives) per dataset from test_removal.csv
+    rule_ii_removed: frozenset[str] = frozenset()
+    rule_ii_expected: Mapping[str, tuple[int, int]] = field(default_factory=dict)
+    tracking_uri: str | None = None  # one MLflow run per scored job when set
 
     @property
     def output_dir(self) -> Path:
@@ -121,8 +126,11 @@ def load_test_stage(stage: FinalStage, root: Path, release_path: Path | None) ->
               for d in study.datasets}  # fmt: skip
     from .data.common_training import materialized_dataset_id
 
-    scopes = {materialized_dataset_id(study.training_contract, entry): entry["analysis_scope"]
-              for entry in study.training_contract["data"]["established"]["datasets"]}  # fmt: skip
+    entries = study.training_contract["data"]["established"]["datasets"]
+    scopes = {materialized_dataset_id(study.training_contract, e): e["analysis_scope"] for e in entries}
+    removed, expected = load_rule_ii(root, scope, {e["dataset_id"]: materialized_dataset_id(study.training_contract, e)
+                                                   for e in entries})  # fmt: skip
+    tracking = stage.contract.get("execution", {}).get("tracking_uri")
     return TestStage(
         contract_sha256=stage.sha256,
         release_sha256=release_sha256,
@@ -134,7 +142,42 @@ def load_test_stage(stage: FinalStage, root: Path, release_path: Path | None) ->
         final_root=stage.output_root,
         panels=panels,
         uncertainty=uncertainty,
+        rule_ii_removed=removed,
+        rule_ii_expected=expected,
+        tracking_uri=None if tracking is None else tracking.replace(
+            "sqlite:///outputs/", f"sqlite:///{(root / 'outputs').as_posix()}/"),
     )
+
+
+def load_rule_ii(root: Path, scope: Mapping[str, Any], dataset_ids: Mapping[str, str]
+                 ) -> tuple[frozenset[str], dict[str, tuple[int, int]]]:  # fmt: skip
+    """The rule (ii) removal list of the orig-common-v1 identity, checked against the residual audit state.
+
+    The release names the committed audit state (pinned by hash), the committed
+    test_removal.csv, and the removal list staged on the host; the list must hash to the
+    audit state's `removed["orig-common-v1"]` digest and test_removal.csv to its report digest.
+    """
+
+    state_path = root / scope["rule_ii_audit_state"]
+    if sha256_file(state_path) != scope["rule_ii_audit_state_sha256"]:
+        raise ValueError("the residual audit state differs from the release pin")
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    removal_path = state_path.parent / "test_removal.csv"
+    if sha256_file(removal_path) != state["reports"]["test_removal.csv"]["sha256"]:
+        raise ValueError("test_removal.csv differs from the residual audit state")
+    listed = state["removed"]["orig-common-v1"]
+    list_path = root / scope["rule_ii_removed_list"]
+    if sha256_file(list_path) != listed["sha256"]:
+        raise ValueError("the rule (ii) removal list differs from the residual audit state")
+    removed = frozenset(line for line in list_path.read_text(encoding="utf-8").splitlines() if line)
+    if len(removed) != int(listed["records"]):
+        raise ValueError("the rule (ii) removal list does not hold the audited record count")
+    expected = {}
+    with removal_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row["identity"] == "orig-common-v1":
+                expected[dataset_ids[row["dataset"]]] = (int(row["removed_positives"]), int(row["removed_negatives"]))
+    return removed, expected
 
 
 def load_or_create_plan(stage: TestStage) -> dict[str, Any]:
@@ -244,6 +287,9 @@ def run_test_scoring(stage: TestStage, predict: Predict, *, max_jobs: int | None
                    mcc=float(matthews_corrcoef(panel["label"], decisions)),
                    predictions_sha256=predictions_sha256, release_sha256=stage.release_sha256,
                    checkpoint_sha256=[sha for _, sha in checkpoints])  # fmt: skip
+        run_id = _log_mlflow(stage, job)
+        if run_id is not None:
+            job["run_id"] = run_id
         write_json_atomic(stage.plan_path, plan)
         done += 1
     if all(job["status"] == "completed" for job in plan["jobs"]):
@@ -256,6 +302,64 @@ def _read_predictions(path: Path) -> dict[str, list]:
         rows = list(csv.DictReader(handle))
     return {"label": [int(r["label"]) for r in rows], "group": [r["group"] for r in rows],
             "record_id": [r["record_id"] for r in rows], "y_pred": [int(r["y_pred"]) for r in rows]}  # fmt: skip
+
+
+def _rule_ii(stage: TestStage, dataset: str, reference: Mapping[str, list], vectors: Mapping[str, list],
+             summaries: Mapping[str, list]) -> dict[str, Any]:  # fmt: skip
+    """The rule (ii) sensitivity: the same models without the removed test rows (R-182, F-209)."""
+
+    keep = [record not in stage.rule_ii_removed for record in reference["record_id"]]
+    removed_labels = [y for y, k in zip(reference["label"], keep) if not k]
+    counts = (sum(removed_labels), len(removed_labels) - sum(removed_labels))
+    expected = stage.rule_ii_expected.get(dataset, (0, 0))
+    if stage.rule_ii_removed and counts != expected:
+        raise ValueError(f"rule (ii) removes {counts} (positives, negatives) of {dataset}, the audit says {expected}")
+    entry: dict[str, Any] = {"removed_rows": len(removed_labels), "removed_positives": counts[0],
+                             "removed_negatives": counts[1]}  # fmt: skip
+    if not removed_labels:
+        entry["unchanged"] = True
+        return entry
+    subset = lambda values: [v for v, k in zip(values, keep) if k]  # noqa: E731
+    intervals = group_bootstrap_mcc_intervals(
+        subset(reference["label"]), subset(reference["group"]), {key: subset(v) for key, v in vectors.items()},
+        resamples=stage.uncertainty["bootstrap_resamples"], random_seed=stage.uncertainty["resampling_seed"],
+        confidence_level=stage.uncertainty["confidence_level"], summaries=summaries,
+    )  # fmt: skip
+    entry["strategies"] = {k: {"seed_median": intervals[f"{k}:seed_median"],
+                               "seeds": {str(s): intervals[f"{k}:{s}"] for s in stage.seeds}}
+                           for k in STRATEGIES}  # fmt: skip
+    return entry
+
+
+def _log_mlflow(stage: TestStage, job: Mapping[str, Any]) -> str | None:
+    """One MLflow run per scored job, reused on resume through its identity tag."""
+
+    if stage.tracking_uri is None:
+        return None
+    import mlflow
+    from mlflow import MlflowClient
+
+    from .canonical_neural import _get_or_create_experiment, _get_or_create_mlflow_run
+
+    mlflow.set_tracking_uri(stage.tracking_uri)
+    client = MlflowClient()
+    experiment_id = _get_or_create_experiment(client, "capsprom-g3-local-final-v1-test", None)
+    key = f"{job['dataset']}/seed-{job['seed']}/{job['strategy']}/test"
+    run_id = _get_or_create_mlflow_run(
+        client, experiment_id, run_name=key, identity_tag="capsprom.fit_key", identity_value=key,
+        extra_tags={"capsprom.model": "capsprom", "capsprom.run_role": "test_scoring",
+                    "capsprom.final_contract_sha256": stage.contract_sha256,
+                    "capsprom.release_sha256": stage.release_sha256},
+    )  # fmt: skip
+    logged = client.get_run(run_id).data.params
+    params = {"dataset": job["dataset"], "seed": job["seed"], "strategy": job["strategy"],
+              "test_sha256": stage.panels[job["dataset"]][1], "predictions_sha256": job["predictions_sha256"]}  # fmt: skip
+    for name, value in params.items():
+        if name not in logged:
+            client.log_param(run_id, name, value)
+    client.log_metric(run_id, "test_mcc", float(job["mcc"]))
+    client.set_terminated(run_id, status="FINISHED")
+    return run_id
 
 
 def test_report(stage: TestStage, plan: Mapping[str, Any]) -> dict[str, Any]:
@@ -291,7 +395,11 @@ def test_report(stage: TestStage, plan: Mapping[str, Any]) -> dict[str, Any]:
             "strategies": {k: {"seed_median": intervals[f"{k}:seed_median"],
                                "seeds": {str(s): intervals[f"{k}:{s}"] for s in stage.seeds}}
                            for k in STRATEGIES},  # fmt: skip
+            "rule_ii": _rule_ii(stage, dataset, reference, vectors, summaries),
         }
+    matched = sum(entry["rule_ii"]["removed_rows"] for entry in datasets.values())
+    if stage.rule_ii_removed and matched != len(stage.rule_ii_removed):
+        raise ValueError(f"rule (ii) matched {matched} test rows, the list holds {len(stage.rule_ii_removed)}")
     return {
         "contract_sha256": stage.contract_sha256,
         "release_sha256": stage.release_sha256,
