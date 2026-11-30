@@ -8509,3 +8509,57 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Run folder.** The run uses the R-270 folder. Files there dated 2026-11-23 23:38 under
   `outputs/eda`, `outputs/remote_jobs_b3`, and `tmp` are tracked files of the commit-`4883384`
   archive, not the output of another run.
+
+## R-326 · 2026-11-30 · E15 stage-1 screening staged and started
+
+- **Review before the start (owner request, "Verifique se houver mais alterações que
+  podem influenciar ou que possam acrescentar algo aos jobs desta sessão").** The entries
+  R-273 to R-324 and the code changed since `4883384` were read.
+  - **Code.** `search.py` gained `rerun_infrastructure_failure` and a replay rule for
+    rerun trials. `canonical_neural.py` gained a folder-per-dataset layout and
+    multi-dataset inner-fold releases. `recon_global.py` (`ReconFit`, the screening plan)
+    is unchanged. G3 stage 3 and the epoch-floor reruns used `ReconFit` on real data.
+  - **Out of memory.** The same 64 points include s40 and s49, which failed with
+    fragmentation on large datasets in screening v2 (R-250). The same failure hit the local
+    G3 search on iPro-MP 17 (R-305). In both cases a rerun with
+    `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` completed, and that setting changes
+    no arithmetic. This run sets it from the start. iPro-MP 02, 03, 13, 15, and 17 have
+    11,000 to 23,400 recon training rows.
+  - **Applied here.** Only the allocator setting. Everything else is noted for later steps
+    (see below).
+- **Staging.**
+  - **Code.** An LF git archive of `570e904` (`91066b12…`) was extracted over the run folder
+    of R-270. No file was deleted between the two commits, and all 950 files were verified.
+  - **Precheck.** The training files and fold manifests of the 30 primary identities match
+    the materialization record. `ReconStudy.gate` accepts the release (`23453a66…`) and
+    loads 64 configurations.
+- **Start.** `run_e15_screening.sh` was started at 14:33:09 UTC under `nohup setsid` (python
+  pid 193749), with its exit code to `logs/screening_exit_code`.
+  - At 14:34:25 UTC the first fit (s00 on CDBProm *Anabaena*) had completed in about
+    70 s, and the plan held 1,920 jobs.
+  - The run is registered as `capsprom-global-recon-study-v1-screening` in
+    `manifests/remote_jobs.json`.
+- **Cost, revised.** Screening v1 took 5 h 51 min for 64 × 28,981 rows, and screening v2
+  took 23 h for 64 × 256,559 rows. Scaled by rows, this run (64 × 140,668) takes 13 to
+  28 h.
+- **Noted for later steps, not applied.**
+  - **Screening failures.** `run_recon_screening` keeps a failed job and has no
+    infrastructure-rerun path like `search.rerun_infrastructure_failure`. A fit that fails
+    again would need a reset recorded as in R-250, or a small tested rerun function.
+  - **Analysis.** `scripts/analyze_g3_screening_rule_a.py` scores a configuration by the
+    median over datasets. E15 uses the cluster-weighted fold-0 score
+    (`recon_global.screening_scores`), so the rule A analysis needs that score.
+  - **Stride.** In G3 screening v3, stride 2 and stride 3 were below stride 1 (F-221). If
+    rule A on E15 fixes or drops a stride value, the owner decides whether a stride
+    readout like screening v3 is needed before the frozen space.
+  - **Starting trials.** The local G3 studies start with no enqueued trial (D9, R-280).
+    E15 keeps the reference as a conditional trial 0, and E16 keeps its four starting
+    trials. Both rules are in their contracts, so the successors keep them unless the owner
+    decides otherwise.
+  - **Epoch floor.** The floor sensitivity of R-315 to R-323 covers G3 and G1 final fits.
+    The E15 and E16 stage-3 contracts do not exist yet, so whether they carry it is an
+    open owner decision.
+  - **GPU.** The G3 test-evaluation release drafted in R-324 must not run while this
+    screening holds the GPU.
+- **State.** No gate other than `screening_enabled` of E15 is open. No test partition was
+  read.
