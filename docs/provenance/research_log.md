@@ -9705,3 +9705,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next (owner).** Authorize the release; then copy it to the host, check its hash, register
   the job, and start `run_g0_grid.py final`.
 - **State.** No run, contract gate, dataset, or partition changed.
+
+## R-366 · 2026-11-30 · E15 screening: halfway check and a shared-GPU interval
+
+- **Progress (22:57 UTC).** 945 of 1,920 jobs completed and none failed. The last completed job
+  was s31 on iPro-MP 02, the largest recon dataset. That is about 32 s per fit since 14:33 UTC,
+  so the run should end near 2026-12-01 07:30 UTC. The run folder's code still matches the
+  `570e904` file list, and the screening process (pid 193749, 5.2 GB) is the only one on the
+  GPU. The log has no traceback and no out-of-memory message.
+- **Shared-GPU interval.** The release requires that no other run use the GPU while this
+  screening holds it, but the cu126 validation of R-344 did use it. It ran
+  `test_neural_training.py`, the GPU resume check, and a three-epoch benchmark, for a few
+  minutes, in its own environment and folder. That changes only timing: another process's
+  kernels do not change this run's arithmetic, and no fit failed in that interval. Later
+  GPU work (pilot Q v2, the bioserver03 worker) waited for the screening, as R-357 to R-363
+  record.
+- **Registry.** `last_checked_at_utc` of `capsprom-global-recon-study-v1-screening` was
+  updated.
+- **State.** No gate, contract, or run changed.

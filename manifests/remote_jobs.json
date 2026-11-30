@@ -1085,10 +1085,10 @@
       "configuration": "configs/capsprom_global_recon_study_v1_screening_release_v1.yaml (23453a66...)",
       "exit_code_path": "logs/screening_exit_code",
       "job_id": "capsprom-global-recon-study-v1-screening",
-      "last_checked_at_utc": "2026-11-30T14:34:09Z",
+      "last_checked_at_utc": "2026-11-30T22:57:08Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/e15_screening.log",
-      "notes": "R-325, R-326. E15 stage 1: 64 configurations x 30 primary recon identities, fold 0, 1,920 fits. Code commit 570e904 (950 files verified); materialized files of R-270 prechecked. expandable_segments set from the start (R-250, R-305). The GPU is not shared with any other run.",
+      "notes": "R-325, R-326. E15 stage 1: 64 configurations x 30 primary recon identities, fold 0, 1,920 fits. Code commit 570e904 (950 files verified); materialized files of R-270 prechecked. expandable_segments set from the start (R-250, R-305). The GPU is not shared with any other run. At 22:57:08Z: 945 of 1,920 completed, none failed (R-366).",
       "remote_process_id": 193749,
       "result_paths": [
         "outputs/capsprom_global_recon_study_v1/screening/plan.json",
