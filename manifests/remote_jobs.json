@@ -1010,10 +1010,10 @@
       "configuration": "configs/capsprom_g3_local_final_v1_final_release_v1.yaml",
       "exit_code_path": "logs/exit_code_final",
       "job_id": "capsprom-g3-local-final-v1-final",
-      "last_checked_at_utc": "2026-11-29T22:58:00Z",
+      "last_checked_at_utc": "2026-11-29T23:55:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_final.log",
-      "notes": "R-312, R-313, R-314. Search run folder (R-245, R-303). Code commit 4b4515b2 (936 files verified by SHA-256; no CR in configs, src, scripts). Data match the materialization record; the 36 ledgers match the lock record; the plan state matched R-311 (3e768cd6...) and its copy before the run is in logs/; the release was accepted on the host. 360 strategy-A final fits; no test file read. About 1 h. Must not share the GPU with the E15 screening (R-272) or the epoch-floor reruns.",
+      "notes": "R-312, R-313, R-314. Search run folder (R-245, R-303). Code commit 4b4515b2 (936 files verified by SHA-256; no CR in configs, src, scripts). Data match the materialization record; the 36 ledgers match the lock record; the plan state matched R-311 (3e768cd6...) and its copy before the run is in logs/; the release was accepted on the host. 360 strategy-A final fits; no test file read. About 1 h. Must not share the GPU with the E15 screening (R-272) or the epoch-floor reruns. Ended 2026-11-29T23:49:05Z with exit 0 (53 min); 360 of 360 final fits completed, none retried. plan_state.json (2a2c588c...), mlflow.db (7719aff8...), final_report.json and run_final.log copied to outputs/remote_snapshots/capsprom_g3_local_final_v1/final_fits/ and hash-matched (R-316); final models (6.4 GB) stay on the host.",
       "remote_process_id": 182807,
       "result_paths": [
         "outputs/capsprom_g3_local_final_v1/plan_state.json",
@@ -1022,11 +1022,11 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-11-29T22:56:01Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_study_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-29T22:58:00Z"
+  "updated_at_utc": "2026-11-29T23:55:00Z"
 }

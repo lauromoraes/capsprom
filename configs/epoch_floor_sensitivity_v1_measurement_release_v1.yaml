@@ -7,13 +7,15 @@
 release:
   name: epoch-floor-sensitivity-v1-measurement-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-11-29'
+  authorization_source: explicit_owner_instruction_log_approve_authorize (R-317)
   drafted_on: '2026-11-29'
-  research_log: R-315
+  research_log: R-315, R-317
 
 scope:
   sensitivity_contract: configs/epoch_floor_sensitivity_v1.yaml
-  sensitivity_contract_sha256: cdc88b11e37f2b6f8701d321ccd96e591b77974d5ef9725792c43421603e76a1
+  sensitivity_contract_sha256: 39a9a1b7967926d2e5c68593b6bdc447c1fd762d2acf92b64e37724ed6c94069
   stage: measurement only (inner folds without early stopping, up to 50 epochs); no floor fit, no test evaluation
   provisional_k:
     g3:
@@ -41,8 +43,8 @@ scope:
   gpu_workers: 1
   order: g3, then g1_table2_ecoli, then g1_usual, one unit at a time
   start_condition: >-
-    no other job holds the RTX 3060; in particular the strategy-A G3 final fits (R-314)
-    have ended and the E15 screening of R-272 is not running. The owner sets the order.
+    no other job holds the RTX 3060; the strategy-A G3 final fits ended in R-316, and the
+    E15 screening of R-272 is not running. The owner sets the order.
   estimated_gpu_hours: about 9, rough (R-315)
   checkpoints: the run may be stopped and resumed at any fit; each plan state is rewritten atomically after every fit
 
@@ -68,6 +70,6 @@ retention:
   returned_to_workstation: the plan states and MLflow stores, checksum-verified; the final K records are then computed and committed before any floor-fit release
 
 execution_gates:
-  measurement_enabled: false
+  measurement_enabled: true
   floor_fits_enabled: false
   test_evaluation_enabled: false

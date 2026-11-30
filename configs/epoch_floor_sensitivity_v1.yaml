@@ -3,14 +3,18 @@
 # sensitivity trains each final fit for max(selected epoch, K) epochs, with K set per
 # unit and dataset by the tolerated loss on the inner validation curves, and has no
 # confirmatory p-value (as sensitivity C, R-189). K is fixed here from inner folds only,
-# before any test partition is read. Every gate is closed; each needs a bounded release.
+# before any test partition is read. Approved in design (R-317); every execution gate is
+# closed, and each needs a bounded release.
 # Code: src/capsprom/epoch_floor.py and scripts/run_epoch_floor_sensitivity.py.
 # tests/test_epoch_floor_sensitivity_v1.py checks the pins, the rule, and the gates.
 contract:
   name: epoch-floor-sensitivity-v1
   version: 1.0.0
-  status: draft_pending_owner_approval
+  status: design_approved_execution_blocked
   drafted_on: '2026-11-29'
+  approved_on: '2026-11-29'
+  approved_by: project_owner
+  approval_log: R-317
   research_log: R-315
   experiment: E3
   setting: local
@@ -208,12 +212,11 @@ inference:
   reporting: beside strategy A and sensitivity C, per unit and dataset, with K and the changed fit count; no confirmatory p-value
 
 pending:
-  - owner approval of this contract in design
-  - the provisional K records (collect on the host, read only), then a measurement release
+  - the measurement run under its release (R-315, R-317)
   - the final K records, then a floor-fit release
 
 execution_gates:
-  owner_contract_approval: false
+  owner_contract_approval: true
   measurement_enabled: false
   floor_fits_enabled: false
   test_evaluation_enabled: false

@@ -41,8 +41,11 @@ def test_pins_units_and_draft_gates() -> None:
     finally:
         copy.unlink()
     assert contract["rule"]["seeds"] == _load(ROOT / "configs/capsprom_g3_local_final_v1.yaml")["epoch_selection"]["seeds"]
-    assert contract["contract"]["status"] == "draft_pending_owner_approval"
-    assert not any(contract["execution_gates"].values())
+    assert contract["contract"]["status"] == "design_approved_execution_blocked"
+    assert (contract["contract"]["approved_by"], contract["contract"]["approval_log"]) == ("project_owner", "R-317")
+    gates = dict(contract["execution_gates"])
+    assert gates.pop("owner_contract_approval") is True
+    assert not any(gates.values())
 
 
 def test_rule_takes_the_largest_k_whose_median_loss_stays_within_tolerance() -> None:
@@ -158,10 +161,11 @@ def test_measurement_release_pins_the_provisional_records_and_their_reruns(tmp_p
         total += entry["maximum_fits"]
     assert scope["maximum_fits"].startswith(str(total))
     assert set(release["execution_gates"]) == {"measurement_enabled", "floor_fits_enabled", "test_evaluation_enabled"}
+    unapproved = dataclasses.replace(sensitivity, contract={**sensitivity.contract, "execution_gates": {
+        **sensitivity.contract["execution_gates"], "owner_contract_approval": False}})  # fmt: skip
     with pytest.raises(ValueError, match="not approved"):
-        sensitivity.gate("measurement_enabled", ROOT / MEASUREMENT)
-    approved = dataclasses.replace(sensitivity, contract={**sensitivity.contract, "execution_gates": {
-        **sensitivity.contract["execution_gates"], "owner_contract_approval": True}})  # fmt: skip
+        unapproved.gate("measurement_enabled", ROOT / MEASUREMENT)
+    approved = sensitivity
     if release["release"]["status"] == "draft_pending_owner_authorization":
         with pytest.raises(ValueError, match="does not open"):
             approved.gate("measurement_enabled", ROOT / MEASUREMENT)
@@ -171,3 +175,8 @@ def test_measurement_release_pins_the_provisional_records_and_their_reruns(tmp_p
         approved.gate("measurement_enabled", opened)
         with pytest.raises(ValueError, match="does not open"):
             approved.gate("floor_fits_enabled", opened)
+    else:
+        assert [gate for gate, open_ in release["execution_gates"].items() if open_] == ["measurement_enabled"]
+        assert approved.gate("measurement_enabled", ROOT / MEASUREMENT) == sha256_file(ROOT / MEASUREMENT)
+        with pytest.raises(ValueError, match="does not open"):
+            approved.gate("floor_fits_enabled", ROOT / MEASUREMENT)

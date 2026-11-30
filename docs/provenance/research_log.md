@@ -8236,3 +8236,48 @@ positives come from the reference, negatives from 1990s GenBank clones.
   3. The reruns run.
   4. The final K records are committed.
   5. A floor-fit release follows.
+
+## R-316 · 2026-11-29 · G3 final fits: outcome; local G3 training complete
+
+- **Run.** `run_g3_final.sh` (code `4b4515b`) ran from 22:56:01 to 23:49:05 UTC, 53 min of
+  wall clock, and ended with exit 0. The estimate was about 1 h (R-312). Peak memory was
+  2.0 GB. The GPU was idle afterwards.
+- **Plan.** All 360 final fits are `completed_final_fit_training`, each on the first
+  attempt, with 360 distinct checkpoint hashes. Each was trained at its selected epoch on
+  all training rows, with the release hash (`3ea8d3bc…`) and its MLflow run.
+  `test_partitions_read` stayed false.
+- **Return (owner instruction "Log, approve, authorize").** Copied to
+  `outputs/remote_snapshots/capsprom_g3_local_final_v1/final_fits/` and hash-matched
+  against the host list `logs/FINAL_RETURN_SHA256SUMS`: `plan_state.json` (`2a2c588c…`),
+  `mlflow.db` (`7719aff8…`), `final_report.json`, and `run_final.log`. The final models,
+  6.4 GB, and the fold checkpoints for sensitivity C stay on the host. The registry entry
+  `capsprom-g3-local-final-v1-final` is `completed`.
+- **State.** Strategy A of the local G3 study is complete: 36 locks, 1,800 inner folds,
+  and 360 final fits. G1 has been complete since R-302. What remains for E3 is the
+  epoch-floor sensitivity (R-315) and the test evaluation, which needs its own contract
+  step, gate, and release.
+
+## R-317 · 2026-11-29 · Epoch-floor sensitivity approved in design; measurement release authorized
+
+- **Decision (project owner, 2026-11-29, "Log, approve, authorize").**
+  - **Contract.** `configs/epoch_floor_sensitivity_v1.yaml` (`39a9a1b7…`) now has status
+    `design_approved_execution_blocked` and `owner_contract_approval` true. The pending
+    list is updated, and no rule, measurement, or unit field changed. The rule hash stays
+    `5949b9b7…`, so the four provisional K records of R-315 remain valid.
+  - **Release.** `configs/epoch_floor_sensitivity_v1_measurement_release_v1.yaml`
+    (`5741196f…`) now pins the approved contract hash. It has status `authorized` and
+    `measurement_enabled` true; `floor_fits_enabled` and `test_evaluation_enabled` stay
+    false. Its start condition now records that the G3 final fits ended (R-316).
+- **Scope.** 950 inner folds without early stopping, up to 50 epochs, about 9 h, in this
+  order:
+  1. G3, 2 datasets;
+  2. G1 Table 2 *E. coli*, 1 dataset;
+  3. G1 `cnnprom_usual`, 16 datasets.
+- **Start condition.** The RTX 3060 is idle. The run never shares it with the E15
+  screening (R-272). Before the start come the authorizing commit, the LF code archive
+  verified in both run folders, the curves-record check against the provisional records,
+  and the registry entry.
+- **Tests.** `tests/test_epoch_floor_sensitivity_v1.py` now checks the approved contract
+  and the authorized release, which opens only `measurement_enabled`. An unapproved
+  contract is refused.
+- **State.** Nothing was sent or started. No test partition was read.
