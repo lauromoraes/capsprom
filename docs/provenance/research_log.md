@@ -9276,3 +9276,36 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Numbering.** R-344 to R-347 were taken by other sessions while this was written.
 - **Pending.** The *B. subtilis* Sn and CC of Table 2; approval; a bounded release after the G1
   and G3 test evaluations. Nothing was split or trained.
+
+## R-349 · 2026-11-30 · G0 grid runner
+
+- **Request (project owner, 2026-11-30).** "Yes, write the runner", after the M-6 draft (R-345).
+- **Code.** `src/capsprom/g0_grid.py` and `scripts/run_g0_grid.py` (`grid`, `final`, `report`).
+  - Loading checks the three pins of `configs/g0_local_grid_v1.yaml`, then every training file
+    and fold manifest of the 36 datasets against the materialization record. The fold column
+    of the manifest gives the inner folds; test panels are never opened.
+  - `grid` (gate `prokaryotic_grid_enabled`): each of the 16 configurations on folds 0 to 4 of
+    every dataset, seed 42. The ledger is rewritten atomically after each fold fit; a rerun
+    resumes at the next fold and refuses a ledger of another contract or other files.
+  - Locks: within a family, ties within 0.005 of the best go to the cheapest (C ascending;
+    trees × depth, then the higher learning rate), then the grid order. The best member is
+    the family lock with the higher criterion, logistic regression within 0.005.
+  - `final` (gate `final_fits_enabled`): needs a complete grid; pins the ledger hash in its
+    plan, refits both family locks on all training rows (logistic regression seed 42, XGBoost
+    the ten run seeds), and saves each model with its hash.
+  - Logistic regression is a `StandardScaler` plus `LogisticRegression` pipeline, so the
+    scaler is fitted on each fit's training rows. Decision: positive above 0.5, exact ties to
+    class 0.
+  - Cost per fit: wall and CPU time, threads, host, and library versions. MLflow gets one run
+    per grid trial and per final fit in the contract's own store; the store path, like the
+    output root, can be overridden for tests and staging.
+  - Releases use the scope key `g0_contract_sha256` and must open their gate alone.
+- **Tests.** `tests/test_g0_grid.py`: grid order and size of the contract, the in-fit
+  scaler and the tie decision, the lock rule, resume plus locks plus final fits, changed
+  inputs, MLflow records, and the real contract refused without a release (all synthetic).
+  The real contract was loaded on the workstation (36 datasets, hashes matching); no model
+  was fitted on real data.
+- **Contract.** The draft's pending list drops the runner and names it under `execution`; it
+  is still a draft, so no state exists.
+- **Not covered.** The eukaryotic domain (inputs pending, DEP-5) and test scoring of G0,
+  which belongs with the G1 and G3 test step.

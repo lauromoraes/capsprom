@@ -117,9 +117,9 @@ execution:
   tracking_uri: sqlite:////mnt/data/dprom/g0_local_grid_v1/mlflow.db  # its own store; never the bioserver03 database
   output_root: /mnt/data/dprom/g0_local_grid_v1/outputs
   resume: the grid ledger is rewritten atomically after each fit
+  runner: src/capsprom/g0_grid.py and scripts/run_g0_grid.py (R-349); the release scope key is g0_contract_sha256
 
 pending:
-  - a grid runner over the materialized files of training contract v2 (ledger, family and best-member locks, final fits, cost records)
   - the bioserver04 environment and the transfer of the training files, each with the owner's confirmation
   - owner approval of this contract
   - a bounded release for each execution gate
