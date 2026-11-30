@@ -189,7 +189,10 @@ def claim(root: Path, campaign_id: str, worker: str, environment_id: str, now: f
             return {"lease": None, "reason": f"campaign is {config['status']}"}
         live = {lease["unit_key"] for lease in leases if _alive(lease, now)}
         blocks = _read(campaign.dir / "blocks.json", {})
-        for unit in plan["units"]:
+        # A worker finishes the blocks it holds before it takes a new one, so blocks are not
+        # all taken by whichever worker starts first.
+        mine = [u for u in plan["units"] if blocks.get(block_of(u), {}).get("worker") == worker]
+        for unit in mine + [u for u in plan["units"] if u not in mine]:
             if not unit_pending(unit) or unit["key"] in live:
                 continue
             block = block_of(unit)

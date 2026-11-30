@@ -8,6 +8,7 @@ import pytest
 pytest.importorskip("fcntl")
 
 from capsprom.distributed import coordinator as c  # noqa: E402
+from capsprom.state import write_json_atomic  # noqa: E402
 from capsprom.distributed.worker import build_return, main as worker_main, masked_plan  # noqa: E402
 
 ENV = "capsprom-py313-torch2130-cu126"
@@ -66,6 +67,29 @@ def test_claims_follow_plan_order_and_keep_each_block_on_one_worker(camp: dict[s
     assert first["run"]["runner"] == "synthetic" and "units" not in first["plan_header"]
 
 
+def test_a_worker_finishes_its_blocks_before_taking_a_new_one(tmp_path: Path) -> None:
+    output = tmp_path / "out"
+    units = [  # plan order puts every seed of arm A first, as pilot plans do
+        {"key": f"d1--{arm}--s{seed}", "dataset_id": "d1", "arm": arm, "seed": seed,
+         "jobs": {"fold0": {"status": "pending"}}}
+        for arm in ("A", "B") for seed in (1, 2)
+    ]
+    output.mkdir()
+    (output / "plan_state.json").write_text(json.dumps({"config_sha256": "cfg", "datasets": [], "units": units}))
+    root = tmp_path / "coord"
+    c.register(root, "camp", plan_path=output / "plan_state.json", output_dir=output, files_root=tmp_path,
+               worker_files=[], pool=["w1", "w2"], environment_id=ENV, coordinator_host="w1",
+               run={"runner": "synthetic", "config": "x"}, now=T0)
+    first = c.claim(root, "camp", "w1", ENV, now=T0)["lease"]
+    _return(root, first["lease_id"], "d1--A--s1", "fold0", {"a.json": b"1"}, tmp_path)
+    c.end_lease(root, "camp", "w1", first["lease_id"], "closed", now=T0 + 20)
+
+    second = c.claim(root, "camp", "w1", ENV, now=T0 + 30)["lease"]
+
+    assert second["unit_key"] == "d1--B--s1"  # not d1--A--s2, which would take a second block
+    assert c.claim(root, "camp", "w2", ENV, now=T0 + 40)["lease"]["unit_key"] == "d1--A--s2"
+
+
 def test_pool_environment_and_pause_are_enforced(camp: dict[str, Path]) -> None:
     root = camp["root"]
     with pytest.raises(c.ProtocolError, match="pool"):
@@ -99,15 +123,25 @@ def test_an_idle_block_without_results_moves_and_one_with_results_never_does(cam
 def test_an_idle_unstarted_block_is_reassigned_after_the_release_window(camp: dict[str, Path]) -> None:
     root = camp["root"]
     c.claim(root, "camp", "w1", ENV, now=T0)  # d1 block, never returned, lease expires at T0+600
-    c.claim(root, "camp", "w2", ENV, now=T0 + 700)  # w2 takes the d2 block
-    blocks = c.status(root, "camp", now=T0 + 700)["blocks"]
-    assert blocks["d1|s1"]["worker"] == "w1" and blocks["d2|s1"]["worker"] == "w2"
 
-    lease_w2 = c.status(root, "camp", now=T0 + 700)["live_leases"][0]["lease_id"]
-    c.end_lease(root, "camp", "w2", lease_w2, "released", now=T0 + 710)
-    grant = c.claim(root, "camp", "w2", ENV, now=T0 + 2 * 3600)
-    assert grant["lease"]["unit_key"] == "d1--A--s1"
-    assert c.status(root, "camp", now=T0 + 2 * 3600)["blocks"]["d1|s1"]["worker"] == "w2"
+    # Lease dead but the block idle for less than the window: w2 must leave d1 alone.
+    early = c.claim(root, "camp", "w2", ENV, now=T0 + 700)["lease"]
+    assert early["unit_key"] == "d2--A--s1"
+    c.end_lease(root, "camp", "w2", early["lease_id"], "released", now=T0 + 710)
+    assert c.status(root, "camp", now=T0 + 710)["blocks"]["d1|s1"]["worker"] == "w1"
+
+    # After the window, a worker that holds no other started block takes d1 over.
+    c.set_status(root, "camp", "open")
+    late = T0 + 2 * 3600
+    grant = c.claim(root, "camp", "w2", ENV, now=late)["lease"]
+    assert grant["unit_key"] == "d2--A--s1"  # its own block first
+    c.end_lease(root, "camp", "w2", grant["lease_id"], "released", now=late + 1)
+    blocks = c.status(root, "camp", now=late)["blocks"]
+    blocks["d2|s1"]["worker"] = "w9"  # hand d2 away so w2 holds no block
+    write_json_atomic(root / "campaigns/camp/blocks.json", blocks)
+    grant = c.claim(root, "camp", "w2", ENV, now=late + 2)["lease"]
+    assert grant["unit_key"] == "d1--A--s1"
+    assert c.status(root, "camp", now=late + 2)["blocks"]["d1|s1"]["worker"] == "w2"
 
 
 def test_return_merges_files_and_records_host_and_lease(camp: dict[str, Path]) -> None:

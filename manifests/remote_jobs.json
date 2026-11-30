@@ -1120,6 +1120,29 @@
       "started_at_utc": "2026-11-30T22:25:41Z",
       "last_checked_at_utc": "2026-11-30T22:27:30Z",
       "notes": "R-360, R-361. G0 prokaryotic grid: 36 datasets x 16 configurations x 5 folds, at most 2,880 fits, CPU only. Code 9b96688 archive (R-355). 426 fits done at the first check."
+    },
+    {
+      "job_id": "modeling-pilot-q-v2-worker-homegpu01-1",
+      "status": "running",
+      "server": "homegpu01",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 3841,
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python -m capsprom.distributed.worker --campaign modeling-pilot-q-v2 --name homegpu01 --environment capsprom-py313-torch2130-cu126 --coordinator ssh:bioserver03 --workdir /home/lauro/capsprom_worker",
+      "working_directory": "/home/lauro/capsprom_worker",
+      "configuration": "configs/modeling_pilot_q_v2_release_v1.yaml",
+      "configuration_sha256": "6bc190f0536d80f8e5046eb79fd39a11a5390d17ba54109d4d064b2439e46df1",
+      "log_path": "/home/lauro/capsprom_worker/jobs/modeling-pilot-q-v2.log",
+      "result_paths": [
+        "bioserver03:/mnt/nupeb/dprom/modeling_pilot_q_v2/out/plan_state.json",
+        "bioserver03:/mnt/nupeb/dprom/coordinator/campaigns/modeling-pilot-q-v2/mlflow/homegpu01"
+      ],
+      "checkpoint_paths": [
+        "/home/lauro/capsprom_worker/modeling-pilot-q-v2/out"
+      ],
+      "exit_code_path": "/home/lauro/capsprom_worker/jobs/modeling-pilot-q-v2.exit",
+      "started_at_utc": "2026-11-30T22:25:25Z",
+      "last_checked_at_utc": "2026-11-30T22:31:52Z",
+      "progress": "18 of 270 fold jobs completed campaign-wide at the last check"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

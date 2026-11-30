@@ -9596,7 +9596,11 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `test_partitions_read: false`; 426 fold fits were done at 22:27 UTC.
 - **State.** No other gate, dataset, or partition changed; final fits need their own release.
 
-## R-361 · 2026-11-30 · Pilot Q v2 release authorized; homegpu01 worker launched
+## R-362 · 2026-11-30 · Pilot Q v2 release authorized; homegpu01 worker launched
+
+- **Number.** Committed first as R-361, which a concurrent G0 entry already had. The release
+  file and commit `ac6add0` cite R-361 for this entry; the release is not edited, since its
+  hash is pinned in the snapshot and the job registry.
 
 - **Approval (project owner, 2026-11-30, "Aprovar o release").**
   `configs/modeling_pilot_q_v2_release_v1.yaml` was set to authorized with
@@ -9616,3 +9620,27 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **bioserver03 worker.** Not launched: the E15 screening (PID 193749) still holds the GPU.
 - **Pending.** A registry entry in `manifests/remote_jobs.json` for the worker loop.
 - **State.** Training of pilot Q v2 has started on `homegpu01`; no test partition is read.
+
+## R-363 · 2026-11-30 · Pilot Q v2: workers finish their blocks first; worker registered
+
+- **Problem.** Pilot plans list every seed of an arm before the next arm. The coordinator
+  took the first claimable unit in plan order, so the first worker to start took a new
+  block with each Q0 unit. At the 22:31 UTC check, `homegpu01` held all three Chlamydophila
+  blocks (s42, s43, s44) after 18 jobs. Alone, it would have taken all nine blocks before
+  `bioserver03` joined, leaving `bioserver03` nothing to claim.
+- **Fix.** `claim` now offers a worker the units of the blocks it already holds first, in
+  plan order, and only then the units that would assign a new block. Affinity, expiry, and
+  the release window are unchanged. This is a scheduling change only; no result or job
+  identity changes.
+  - New test: `test_a_worker_finishes_its_blocks_before_taking_a_new_one`.
+  - The reassignment test was adapted: a worker takes over an idle block only when it holds
+    no started block of its own.
+- **Deployment.** On `bioserver03`, only `code/src/capsprom/distributed/coordinator.py` was
+  replaced, by one atomic rename (SHA-256 `a2a67d81…`). The earlier file is kept as
+  `coordinator.py.before-block-preference`. The running `homegpu01` worker was not touched
+  and kept its lease. After the change it holds the three Chlamydophila blocks and will
+  finish them (18 units) before it takes another block.
+- **Registry.** `manifests/remote_jobs.json` gained
+  `modeling-pilot-q-v2-worker-homegpu01-1` (PID 3841, log, atomic exit-code file, release
+  hash, and result and checkpoint paths).
+- **E15.** Still running on the `bioserver03` GPU, so the `bioserver03` worker stays off.
