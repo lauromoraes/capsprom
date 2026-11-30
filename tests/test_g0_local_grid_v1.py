@@ -30,3 +30,26 @@ def test_approved_with_every_execution_gate_closed_and_the_test_not_read():
     assert CONTRACT["domains"]["test_partitions_read_by_the_grid"] is False
     assert CONTRACT["selection"]["test_used_for_selection"] is False
     assert CONTRACT["domains"]["eukaryotic"]["inputs_pinned"] is False
+
+
+def test_grid_release_pins_the_contract_and_opens_only_the_grid(tmp_path):
+    import pytest
+
+    from capsprom import g0_grid
+
+    path = ROOT / "configs/g0_local_grid_v1_grid_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    for key in ("g0_contract", "training_contract", "materialization_record"):
+        assert hashlib.sha256((ROOT / scope[key]).read_bytes()).hexdigest() == scope[f"{key}_sha256"], key
+    assert list(release["execution_gates"]) == ["prokaryotic_grid_enabled"]
+    contract = ROOT / "configs/g0_local_grid_v1.yaml"
+    if release["release"]["status"] == "draft":
+        with pytest.raises(ValueError, match="does not open"):
+            g0_grid.gate(contract, "prokaryotic_grid_enabled", path)
+    release["execution_gates"]["prokaryotic_grid_enabled"] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert g0_grid.gate(contract, "prokaryotic_grid_enabled", opened)
+    with pytest.raises(ValueError, match="does not open"):
+        g0_grid.gate(contract, "final_fits_enabled", opened)

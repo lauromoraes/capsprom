@@ -1,0 +1,70 @@
+# Grid release for configs/g0_local_grid_v1.yaml (log R-360). Once authorized it opens only
+# prokaryotic_grid_enabled of that contract, through
+# scripts/run_g0_grid.py grid --release <this file>.
+# capsprom.g0_grid.gate (recon_global.check_release) refuses it while the gate below is false,
+# and refuses any release that opens another gate as well.
+release:
+  name: g0-local-grid-v1-grid-release-v1
+  version: 1.0.0
+  status: draft
+  drafted_on: '2026-11-30'
+  research_log: R-360
+
+scope:
+  g0_contract: configs/g0_local_grid_v1.yaml
+  g0_contract_sha256: 07d7501bcb6b561b2f1237b8d194a2530331c610b2b16e3805d63a2ec79d4dba
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  stage: grid only, prokaryotic domain; no final fit, no eukaryotic dataset, no test evaluation
+  datasets: all 36 of training contract v2, in contract order
+  configurations_per_dataset: 16 (4 logistic regression, 12 XGBoost), seed 42
+  maximum_fits: 2880 (36 datasets x 16 configurations x 5 inner folds; the grid is exhaustive)
+  host: bioserver04, CPU only
+  code: >-
+    commit 9b96688307ab553f10ad8cc54d32d7861cafd4d2, already on the host as an LF git archive
+    in /mnt/data/dprom/g0_local_grid_v1/repo-9b96688 (R-355). The contract, the runner
+    (src/capsprom/g0_grid.py, scripts/run_g0_grid.py), recon_global, the pins, and the
+    requirements lock are byte-identical between that commit and the one that drafts this
+    release; this file is copied next to it, and its hash is checked on the host before start.
+  environment: /mnt/data/dprom/envs/capsprom-py313 (R-354)
+  data: the 36 training files and 36 fold manifests already in that tree, checked against the materialization record by load_g0_grid before the first fit (R-355); no test file is on the host
+  output_root: /mnt/data/dprom/g0_local_grid_v1/outputs (the contract default)
+  tracking_uri: sqlite:////mnt/data/dprom/g0_local_grid_v1/mlflow.db (the contract default; never the bioserver03 store)
+  workers: one job at a time, as in the contract; XGBoost 8 threads, logistic regression 1
+  start_condition: >-
+    no other training job runs on bioserver04. The host has no GPU and shares nothing with
+    the E15 screening or the pilots on bioserver03, so neither waits for the other.
+  estimated_cpu_time: a few hours at most, not yet measured (contract cost.estimate); the per-fit wall and CPU time are recorded
+  checkpoints: the grid may be stopped and resumed at any fold fit; the ledger is rewritten atomically after each one
+
+operations:
+  policy: >-
+    configs/capsprom_remote_usage_policy_v4.yaml, and the storage rule for bioserver04
+    (/mnt/data/dprom persists; ~/workspace is scratch). The policy gives bioserver04 the role
+    heavy_cpu_auxiliary_and_remote_backup with no canonical training worker; the G0 contract,
+    approved after it (R-350), names this host for the CPU-only G0 grid, which is not a
+    campaign worker of the distributed protocol.
+  launcher: disconnect-safe (nohup or tmux), writing its exit code to logs/exit_code in /mnt/data/dprom/g0_local_grid_v1
+  command: >-
+    cd /mnt/data/dprom/g0_local_grid_v1/repo-9b96688 &&
+    /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_g0_grid.py grid
+    --release configs/g0_local_grid_v1_grid_release_v1.yaml
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  progress: scripts/run_g0_grid.py report on the host, on owner request
+  completion: process stopped, exit code zero, 2,880 fold fits in the ledger with none pending, and the hashes of the returned files checked
+
+retention:
+  host_outputs: the grid ledger and the MLflow store, in /mnt/data/dprom/g0_local_grid_v1
+  returned_to_workstation: the ledger, the report, and the MLflow store, checksum-verified, under outputs/remote_snapshots/g0_local_grid_v1/
+  host_copy_of_training_rows: kept with the run folder unless the owner decides otherwise
+
+analysis_after_return: >-
+  The family locks and the best member of each dataset from the report (criterion, cost
+  order, tie rule of the contract), logged per dataset with the ledger hash. The locks feed
+  the final fits, which need their own release for final_fits_enabled; nothing here reads a
+  test partition.
+
+execution_gates:
+  prokaryotic_grid_enabled: false

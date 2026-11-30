@@ -9554,3 +9554,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
   the owner's words, then commit. Copy the file to `snapshot/configs/`, open the campaign,
   and launch the worker loops as registered persistent jobs.
 - **State.** No gate opened; nothing ran.
+
+## R-360 · 2026-11-30 · Draft release for the G0 grid on bioserver04
+
+- **Request (project owner, 2026-11-30, "Sim, redija a release").** After R-355, which left a
+  bounded release for `prokaryotic_grid_enabled` as the next step.
+- **Draft.** `configs/g0_local_grid_v1_grid_release_v1.yaml`, status `draft`, gate
+  `prokaryotic_grid_enabled: false`; it names no other gate. Scope: the prokaryotic grid of
+  `configs/g0_local_grid_v1.yaml` (`07d7501b…`) on its 36 datasets, 16 configurations, seed
+  42, at most 2,880 fold fits, CPU only on bioserver04; no final fit, no eukaryotic dataset,
+  and no test evaluation.
+- **Code on the host.** The release runs the archive of `9b96688` already on bioserver04
+  (R-355). `git diff 9b96688 HEAD` is empty for the contract, `g0_grid.py`,
+  `run_g0_grid.py`, `recon_global.py`, and `requirements/`, so no new archive is needed;
+  only this release file is copied next to it and its hash checked there before start.
+- **Host state (read only, 2026-11-30 22:19 UTC).** bioserver04: load 0.00, 27 of 30 GB
+  free; no training job; only an idle Jupyter kernel of another project. The output root
+  and MLflow store do not exist yet.
+- **Policy note.** `configs/capsprom_remote_usage_policy_v4.yaml` gives bioserver04 the role
+  `heavy_cpu_auxiliary_and_remote_backup` with `canonical_training_workers: 0`; the release
+  records that the G0 contract, approved after it (R-350), names this host for the CPU-only
+  grid, which is not a worker of the distributed protocol. The owner's authorization of the
+  release settles this; the policy itself is unchanged.
+- **Tests.** `tests/test_g0_local_grid_v1.py` checks the release pins, that it names only the
+  grid gate, that the draft is refused, and that an opened copy passes the grid gate and not
+  `final_fits_enabled`. `make check`: 913 passed, 1 skipped.
+- **Next (owner).** Authorize the release (status `authorized`, gate true, `authorized_on`,
+  `authorization_source`), then copy it to the host, register the job in
+  `manifests/remote_jobs.json`, and start the grid.
+- **State.** No run, gate of the contract, dataset, or partition changed.
