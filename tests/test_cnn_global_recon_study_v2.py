@@ -55,3 +55,27 @@ def test_the_runner_reads_v2_and_keeps_its_gates():
             study.gate("screening_enabled", None)
     with pytest.raises(ValueError, match="frozen space"):
         study.search_space()
+
+
+def test_screening_release_targets_v2_and_opens_one_gate(tmp_path):
+    path = ROOT / "configs/cnn_global_recon_study_v2_screening_release_v1.yaml"
+    release = _load(path)
+    study = load_study(V2, ROOT)
+    scope = release["scope"]
+    assert scope["study_contract_sha256"] == study.sha256
+    assert scope["e15_study_contract_sha256"] == _load(V2)["inherits"]["e15_study_sha256"]
+    assert scope["training_contract_sha256"] == _load(V2)["inherits"]["training_contract_sha256"]
+    assert scope["maximum_fits"].startswith(str(len(study.screening_configurations(ROOT)) * len(study.identities)))
+    gates = dict(release["execution_gates"])
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert not any(gates.values())
+        with pytest.raises(ValueError, match="does not open"):
+            study.gate("screening_enabled", path)
+        release["execution_gates"]["screening_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        assert study.gate("screening_enabled", opened)
+    else:
+        assert release["release"]["status"] == "authorized"
+        assert gates.pop("screening_enabled") is True and not any(gates.values())
+        assert study.gate("screening_enabled", path)

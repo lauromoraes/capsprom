@@ -9954,3 +9954,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next.** The v2 final-fit release (`final_fits_enabled`): the v2 logistic regression lock
   (seed 42) and the v1 XGBoost lock (ten run seeds), 396 fits, with the owner's
   authorization. Nothing was refitted and no test file was read.
+
+## R-375 · 2026-11-30 · E16 stage-1 screening release drafted
+
+- **Request (project owner, "Yes, draft it").** The screening release of E16 is drafted now,
+  so it can start once the E15 screening ends.
+- **Draft.** `configs/cnn_global_recon_study_v2_screening_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, with every gate false. It pins the E16 contract v2
+  (`c1e7dc5e…`, approved in R-373), the E15 contract, and the training contract. It would open
+  only `screening_enabled`.
+  - **Fits.** c00 to c63 of the v2 sample on the 30 primary recon identities, which makes
+    1,920 fits. Each trains on inner folds 1 to 4 and scores fold 0, with seed 42, at most
+    50 epochs, and patience 15.
+  - **Host.** bioserver03, in the shared run folder of R-270, with
+    `expandable_segments` set from the start, as for E15.
+  - **Start condition.** The E15 screening has ended and been returned, and no other job
+    holds the GPU. The order against the pilot Q v2 worker queued for bioserver03 (R-362)
+    is the owner's.
+  - **Code.** The authorizing commit is sent only after the E15 process has ended, because
+    E15 runs from the same folder with the code of `570e904`. That commit holds the R-372
+    loader, which reads the v2 sample and refuses unapproved contracts.
+- **Cost.** About 6 to 12 GPU hours, rough. E15 runs at about 32 s per fit, and the layered
+  CNN is about 2 to 3 times faster per epoch (R-344, a shared-GPU benchmark).
+- **Still missing for the analysis.** A rule A script for the CNN space: its size axes
+  (layers, filters, pool, stride, dense units), the two-layer conditional axes, and the
+  extension of the frozen ranges to the four starting trials. The E15 script covers only the
+  CapsProm space.
+- **Test.** `tests/test_cnn_global_recon_study_v2.py` checks the pins and the fit count, and
+  that the release opens only its gate.
+- **State.** Nothing was sent or run.
