@@ -162,6 +162,32 @@ execution, final fits, or external-test access.
 host only under the current policy; it does not open the `bioserver03` SQLite
 tracking database and has no canonical training worker allocation.
 
+`homegpu01` (added 2026-11-30, R-336) is the owner's home desktop, reached as
+`ssh homegpu01` (address `10.0.0.60`, user `lauro`, project-specific
+`~/.ssh/capsprom_gpuhost` key). It is WSL2 Ubuntu 26.04.1 on Windows, with an
+i7-6700K (4 cores / 8 threads), 16 GB RAM of which WSL sees 7.6 GB, a GTX 1080
+with 8 GB VRAM (Pascal, compute capability 6.1, driver 582.66), and 955 GB free
+on the WSL disk. It is **not available around the clock**: when the desktop
+sleeps or shuts down, or the WSL instance stops, every remote process ends.
+
+- Conda environment: `/home/lauro/.conda/envs/capsprom-py313` (Miniforge in
+  `~/miniforge3`), Python 3.13.18, `requirements/lock-py313.txt` with
+  `torch==2.13.0+cu126` instead of the CPU build and `nvidia-nccl-cu12==2.29.3`
+  (pinned by that torch build). The CUDA 12.8 and 13 builds do not ship Pascal
+  kernels; the cu126 build runs the card through its `sm_60` kernels. The wheels
+  are kept in `~/install/wheels` and `~/install/freeze.txt` is the frozen list.
+- Remote checkout: `/home/lauro/workspace/capsprom`, a `git archive` snapshot of
+  the commit named in the research log, installed with `pip install -e .`.
+- Validation (synthetic data only): `tests/test_neural_training.py` passed (9),
+  `scripts/validate_gpu_resume_equivalence.py --device cuda` passed, and
+  `scripts/benchmark_neural_training.py --rows 8000 --epochs 3 --in-process`
+  measured 1.98 s per epoch for CapsProm and 0.54 s for CNNProm, about 3 and 2
+  times slower than the RTX 3060 of `bioserver03`.
+- Install pitfalls: `/tmp` is a 3.9 GB tmpfs, so set `TMPDIR` to a disk path for
+  large wheels; `pip` buffers multi-GB wheels in RAM, and a direct install of
+  the torch wheels made the 7.6 GB WSL instance restart twice. Download wheels
+  first (`pip download -d`) and install from them with `--no-index`.
+
 ## Remote usage policy
 
 Development is local-first. Code editing, configuration drafting,
@@ -173,7 +199,8 @@ Use `bioserver03` only for an explicitly authorized workload with many repeated
 fits, a material GPU requirement, excessive projected local runtime or memory,
 or a remote-specific accelerator check. Use `bioserver04` only for explicitly
 authorized heavy CPU work or backup and restore verification belonging to an
-authorized remote campaign. A practical planning signal is at least 20 fits,
+authorized remote campaign. `homegpu01` is a worker that takes units of
+`bioserver03` campaigns under `specs/distributed_execution.md`. A practical planning signal is at least 20 fits,
 more than two projected local hours, or less than 25 percent local memory
 headroom; these are guidance thresholds rather than automatic authorization.
 
@@ -182,5 +209,6 @@ snapshot needed to reproduce that campaign. A small remote pilot is acceptable
 only when explicitly authorized as a gate for a larger heavy campaign. During
 ordinary development, remote hosts should not be contacted for status polling,
 routine tests, documentation checks, or repository mirroring. The active
-versioned contract is `configs/capsprom_remote_usage_policy_v3.yaml`; version 2
-is retained as historical policy provenance.
+versioned contract is `configs/capsprom_remote_usage_policy_v4.yaml`, which adds
+`homegpu01` and changes nothing else; versions 2 and 3 are retained as
+historical policy provenance.

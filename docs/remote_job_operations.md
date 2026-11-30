@@ -3,7 +3,7 @@
 Long or expensive remote commands must run through a persistent asynchronous
 launcher that survives SSH disconnection. This rule does not grant remote
 access and does not open any scientific execution gate. The active contract is
-`configs/capsprom_remote_usage_policy_v3.yaml`.
+`configs/capsprom_remote_usage_policy_v4.yaml`.
 
 ## Before launch
 
@@ -54,3 +54,31 @@ fast scratch while a job runs; the job's results are then moved to
 `/mnt/nupeb/dprom/<run folder>` and the registry and log record the persistent
 path. Run folders created under `~/workspace` before this date stay there until
 the owner decides to move or remove them.
+
+## Intermittent GPU host homegpu01 (from 2026-11-30, log R-336)
+
+`homegpu01` is the owner's home desktop (WSL2 on Windows, GTX 1080 8 GB). It may
+be off, asleep, or have its WSL instance stopped at any time, and every remote
+process ends when that happens. Use it to add GPU throughput, never as the only
+place a campaign can run.
+
+- **What runs there.** Units of `bioserver03` campaigns, reserved through the lease
+  protocol of `specs/distributed_execution.md` once it is implemented. Until then, only
+  synthetic benchmarks and accelerator checks.
+- **Launch.** As on the other hosts: `setsid nohup`, a declared log, an exit-code
+  file written by atomic replacement, and a registry entry with
+  `"server": "homegpu01"`. The working directory is
+  `/home/lauro/workspace/capsprom` and outputs go to
+  `/home/lauro/workspace/capsprom/outputs/<run folder>` on the WSL disk.
+- **Host unreachable.** An unreachable host or a missing process without an
+  exit-code file is an interruption, not a failure: record the check time, keep
+  the job `running` until the host returns, then relaunch the same job identity
+  from its state. Diagnose only a non-zero exit code or a broken state.
+- **Results.** Each completed fold returns to the coordinator with a hash manifest
+  before the next fold counts; the WSL disk is never the only copy of a result.
+- **Mixing hosts.** Paired-block affinity keeps every arm of one (dataset, seed) on one
+  host, and a shared campaign pins one environment, `capsprom-py313-torch2130-cu126`
+  (`configs/compute_pool_v1.yaml`).
+- **Memory.** WSL sees 7.6 GB of the 16 GB RAM. Before memory-heavy work, raise
+  the limit in the owner's `.wslconfig` (`[wsl2]`, `memory=12GB`) and restart WSL;
+  this is a change on the owner's machine and is the owner's to make.

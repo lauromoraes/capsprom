@@ -8909,3 +8909,67 @@ positives come from the reference, negatives from 1990s GenBank clones.
   clock; repeated configurations share a fit key).
 - **State.** No run, gate, contract, dataset, or partition changed; the JSON output stays out
   of the repository (`--output`).
+
+## R-336 · 2026-11-30 · Intermittent GPU host homegpu01
+
+- **Request (project owner, 2026-11-30, "Desejo acrescentar um novo host para executar tarefas
+  remotamente"; "Pode instalar").** Add the owner's home desktop with a GPU as a remote host.
+  It is not available around the clock.
+- **Access.** `ssh homegpu01` (`10.0.0.60`, user `lauro`) with the project-specific key
+  `~/.ssh/capsprom_gpuhost`, generated on the local machine and installed by the owner;
+  credentials stay out of the repository.
+- **Host.** WSL2 Ubuntu 26.04.1 on Windows (WSL 3.0.5), i7-6700K 4 cores / 8 threads, 16 GB
+  RAM with 7.6 GB visible to WSL, GTX 1080 8 GB (compute capability 6.1, driver 582.66,
+  CUDA 13.0), 955 GB free on the WSL disk, no `sudo` without a password.
+- **Environment.** Miniforge in `~/miniforge3`; `~/.conda/envs/capsprom-py313` with Python
+  3.13.18 and `requirements/lock-py313.txt`, except `torch==2.13.0+cu126` for the CPU build
+  and `nvidia-nccl-cu12==2.29.3` for 2.30.7 (pinned by that torch build); `pip check` clean.
+  The cu128 and cu13 builds have no Pascal kernels; cu126 lists `sm_60`, which runs the
+  card. Two direct installs ended with a restart of the WSL instance while pip held the
+  multi-GB wheels in memory; the wheels were then downloaded first and installed with
+  `--no-index`.
+- **Validation (synthetic data, code snapshot `dc4ee8b`).** `tests/test_neural_training.py`
+  9 passed; `scripts/validate_gpu_resume_equivalence.py --device cuda` passed;
+  `scripts/benchmark_neural_training.py --rows 8000 --epochs 3 --device cuda --in-process`:
+  CapsProm 1.98 s per epoch (peak 0.89 GB reserved), CNNProm 0.54 s (1.32 GB), five-fold
+  tranche 25.3 s. That is about 3 and 2 times slower than the RTX 3060 of `bioserver03`
+  (measures of `docs/experiment_infrastructure_audit.md`).
+- **Policy.** `configs/capsprom_remote_usage_policy_v4.yaml` supersedes v3 and adds
+  `homegpu01` as an intermittent GPU worker; an unreachable host is an interruption rather
+  than a failure. Its worker role is defined in R-337. Operations are in
+  `docs/remote_job_operations.md`.
+- **State.** No dataset, partition, contract with a state, gate, or run changed; no project
+  data was copied to the host.
+
+## R-337 · 2026-11-30 · Distributed execution: bioserver03 coordinates, workers pull units
+
+- **Request (project owner, 2026-11-30, "A ideia é que homegpu01 ajude os jobs de
+  bioserver03. Os jobs devem estar definidos em bioserver03 e homegpu01 busca lotes para
+  acelerar a finalização destes. Este mecanismo deve ser expansível").**
+- **Decisions (project owner, 2026-11-30).**
+  - Cross-host comparability: "Bloco pareado". Every arm of one (dataset, seed) runs on one
+    host, so paired differences stay within a host.
+  - Batch: "Unidade, 5 folds". A lease covers one unit (dataset, arm, seed) with all its
+    folds; folds return one by one.
+  - MLflow: "Store local por lote". Each lease has its own store, which is returned to the
+    coordinator and referenced by its jobs.
+  - Software: "Alinhar em cu126". After the impacts and risks were laid out in chat, new
+    shared campaigns use `torch 2.13.0+cu126` on every host. The existing `bioserver03`
+    environment (`2.11.0+cu128`) stays for the campaigns that already use it. The cu126
+    build excludes GPUs newer than its toolkit (for example Blackwell); such a host joins
+    only campaigns that pin another environment.
+- **Protocol.** `specs/distributed_execution.md` (draft): `bioserver03` keeps each campaign
+  and is the only writer of `plan_state.json`. Workers, including `bioserver03`, claim units
+  through leases under a coordinator lock, with heartbeats and expiry. Each campaign pins one
+  `environment_id` and a host pool. A block is assigned to the host of its first lease. A
+  fold counts only after its verified return. The pilot P, pilot Q, learning-rate sweep, and
+  final-fit pilot runners already share `run_unit` over a per-fold plan state, which
+  justifies one adapter.
+- **Network.** `homegpu01` reaches the SSH port of `bioserver03`, so workers can pull
+  directly.
+- **Configuration.** `configs/compute_pool_v1.yaml` lists the environment and the hosts;
+  `configs/capsprom_remote_usage_policy_v4.yaml` adds the coordinator and worker roles.
+- **Open.** Install and validate the cu126 environment on `bioserver03`; give `homegpu01` a
+  key to `bioserver03`, restricted to the coordinator commands; implement the coordinator
+  and worker with fixture tests.
+- **State.** No campaign, contract with a state, gate, dataset, or run changed.

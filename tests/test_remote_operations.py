@@ -129,3 +129,25 @@ def test_remote_usage_policy_is_local_first_campaign_bounded_and_persistent() ->
     assert policy["execution_gates"]["final_fits_enabled"] is False
     assert policy["execution_gates"]["external_test_enabled"] is False
     assert policy["execution_gates"]["embedding_jobs_enabled"] is False
+
+
+def test_remote_usage_policy_v4_adds_the_worker_host_and_keeps_v3_rules() -> None:
+    root = Path(__file__).parents[1]
+    v3 = yaml.safe_load((root / "configs/capsprom_remote_usage_policy_v3.yaml").read_text())
+    v4 = yaml.safe_load((root / "configs/capsprom_remote_usage_policy_v4.yaml").read_text())
+
+    assert v4["policy"]["supersedes"] == "configs/capsprom_remote_usage_policy_v3.yaml"
+    for section in ("default_work_location", "remote_access", "synchronization", "execution_gates"):
+        assert v4[section] == v3[section]
+    for name, host in v3["hosts"].items():
+        assert {k: v for k, v in v4["hosts"][name].items() if k != "distributed_role"} == host
+    assert v4["hosts"]["bioserver03"]["distributed_role"] == "campaign_coordinator_and_worker"
+    worker = v4["hosts"]["homegpu01"]
+    assert worker["distributed_role"] == "worker"
+    assert worker["routine_development_enabled"] is False
+    assert worker["unreachable_host_is_a_job_failure"] is False
+    distributed = v4["distributed_execution"]
+    assert distributed["coordinator"] == "bioserver03"
+    assert distributed["affinity"] == "paired_block_dataset_seed"
+    assert distributed["campaign_pins_one_environment"] is True
+    assert (root / distributed["protocol"]).is_file()
