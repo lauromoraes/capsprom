@@ -8836,3 +8836,38 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `tests/test_modeling_pilot_q_v1.py` (pins, gates, design, arm sizes).
 - **State.** No dataset, partition, contract with a state, gate, or run changed. No training
   ran and no test partition was read.
+
+## R-333 · 2026-11-30 · Pilot Q driver
+
+- **Request (project owner, 2026-11-30, "Sim, escreva o driver").** Write the driver of pilot Q
+  (R-332); no training.
+- **Fold job.** Each fold job is a G3 trial fit: `ReconFit` over the training contract v2
+  materialized training file and fold manifest, the same path that produced the locks
+  (`g3_local.LocalStudy.fit`). The lock's configuration gives the stem, learning rate, batch
+  size, and the G3 rules (50 epochs, patience 15); the unit's seed replaces seed 42. A new
+  optional field `ReconFit.adjust` changes the engine config after it is built: the arm's model
+  name and, for Q3m, `matched_primary_channels`. With `adjust` unset, `ReconFit` is unchanged,
+  so E15, E16, and the G3 study keep their behaviour.
+- **Code.**
+  - `src/capsprom/modeling_pilot_q.py`: `load_pilot` checks the four pins, that the lock record
+    belongs to the pinned G3 study contract, each listed lock trial, and every arm size the
+    contract lists; `materialized_inputs` checks the three datasets' files against the G3
+    materialization record; `prepare_plan` pins the contract, locks, and files and refuses to
+    rebuild; `run_unit` and `run_queue` open only through `training_enabled` or a release that
+    opens that gate alone for the contract hash, and rewrite `plan_state.json` atomically after
+    each fold job. Arm and seed enter the job config, so every job has its own folder and
+    MLflow run. The promotion rule is `modeling_pilot.decide`, unchanged.
+  - `scripts/run_modeling_pilot_q.py`: `prepare`, `run` (`--release`, `--limit`, `--device`),
+    `decide`.
+  - **Q0.** Rerun at seeds 42 to 44, not read from the G3 ledger, so every arm shares one code
+    path and one host (as A0 in pilot P).
+- **Contract.** `configs/modeling_pilot_q_v1.yaml` names the runner, the fold job, the output
+  root, and the tracking URI; still a draft with every gate closed, so its hash changed with no
+  state file.
+- **Tests.** `tests/test_modeling_pilot_q.py` (15): each arm on each pilot lock builds the model
+  whose size the contract lists with the lock's learning rate and batch size; unique job keys;
+  the release check; plan, interruption, and resume with a fake fit (only the interrupted job
+  reruns); the promotion rule; a refused foreign plan; and real `ReconFit` fits of Q0, Q3m, and
+  Q4 through `adjust` on a synthetic materialized build.
+- **State.** No dataset, partition, contract with a state, gate, or run changed. No training
+  ran and no test partition was read.

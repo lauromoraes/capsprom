@@ -733,8 +733,9 @@ the reference configuration and training rows, so it depends on none of E0 to E2
 ### Modeling pilot Q (design approved, execution blocked)
 
 - **State.** Design approved by the owner on 2026-11-30 (R-332). Draft contract
-  `configs/modeling_pilot_q_v1.yaml`, every gate closed; no runner and no release yet. It waits
-  for the end of the E15 stage-1 screening on the GPU.
+  `configs/modeling_pilot_q_v1.yaml`, every gate closed. Runner `capsprom.modeling_pilot_q`
+  (R-333): each fold job is a G3 trial fit with the arm's model; no release yet. It waits for
+  the end of the E15 stage-1 screening on the GPU.
 - **Why a pilot.** Efficient-CapsNet changes the primary capsules, the routing, and the squash,
   so it is not one named component and cannot enter as a single ablation at the lock. A candidate
   variant is reached only through a pilot (Part 3, "Ablation against candidate variant").

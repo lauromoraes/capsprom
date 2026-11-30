@@ -1,8 +1,8 @@
 # Modeling pilot Q: Efficient-CapsNet arms (Mazzia et al. 2021) at the local G3 locks of the
-# three pilot-P datasets (specs/modeling_methodology.md, Part 2 and Part 4; R-332). The owner
+# three pilot-P datasets (specs/modeling_methodology.md, Part 2 and Part 4; R-332, R-333). The owner
 # approved the design on 2026-11-30: a pilot first, then an ablation at the lock on all 36
 # datasets for a promoted arm, and a candidate-variant study only by a later owner decision.
-# Draft: no runner, no release, every gate closed. Nothing is re-tuned: each arm takes the
+# Draft: runner written (R-333), no release, every gate closed. Nothing is re-tuned: each arm takes the
 # lock's stem, learning rate, batch size, and the G3 training rules.
 # tests/test_modeling_pilot_q_v1.py checks the pins, the arm sizes, and the gates.
 contract:
@@ -31,7 +31,12 @@ inputs:
   partitions: existing inner folds of train(D) under training contract v2; test partitions never read
 
 design:
-  runner: pending  # a pilot Q driver over the canonical per-fold training of the G3 study
+  runner: capsprom.modeling_pilot_q (scripts/run_modeling_pilot_q.py prepare, run, decide)
+  fold_job: a G3 trial fit (ReconFit over the contract-v2 materialized training file and fold manifest, checked against the G3 materialization record), with the lock's configuration, the arm's model through ReconFit.adjust, and the unit's seed
+  q0_rerun: Q0 is rerun at seeds 42 to 44 rather than read from the G3 ledger, so every arm shares one code path and one host
+  output_root: outputs/modeling_pilot_q_v1
+  tracking_uri: sqlite:///outputs/modeling_pilot_q_v1/mlflow.db
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
   job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
   training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
   hyperparameters: learning_rate and batch_size of each dataset's lock; no arm is tuned
@@ -105,7 +110,6 @@ promotion:
   scores_reported_as_performance: never
 
 pending:
-  - a pilot Q driver that builds each arm from the lock record and runs the G3 fold jobs, with resumable state
   - an owner-authorized bounded release on bioserver03 after the E15 stage-1 screening ends
 
 execution_gates:

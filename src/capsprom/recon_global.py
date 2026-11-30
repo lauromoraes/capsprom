@@ -21,7 +21,7 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 import yaml
 
@@ -233,6 +233,8 @@ class ReconFit:
     tracking_uri: str | None = None  # one MLflow run per fit when set
     experiment_name: str = "capsprom-global-recon"
     tags: Mapping[str, str] = field(default_factory=dict)  # contract and release hashes
+    # Optional change of the engine config after it is built from `config` (pilot Q arms).
+    adjust: Callable[[Any], Any] | None = None
 
     def __call__(self, config: Mapping[str, Any], identity: str, fold: int) -> float:
         from .canonical_neural import _canonical_training_config, _read_fold_assignments
@@ -265,6 +267,8 @@ class ReconFit:
         training_config = _canonical_training_config(
             model_contract(self.model, config, self.training), self.seed, job_dir
         )
+        if self.adjust is not None:
+            training_config = self.adjust(training_config)
         client, run_id = self._start_run(key, config, identity, fold, files)
         try:
             result = run_training_with_validation(
