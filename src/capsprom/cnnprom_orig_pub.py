@@ -61,6 +61,8 @@ class Replay:
         return self.output_root / "plan.json"
 
     def gate(self, gate: str, release_path: Path | None) -> str | None:
+        if self.contract["execution_gates"].get("owner_contract_approval") is not True:
+            raise ValueError("the replay contract is not approved by the owner")
         return _gate(self.contract, gate, release_path, CONTRACT_KEY, self.sha256)
 
     def split_path(self, dataset: str, seed: int) -> Path:

@@ -161,3 +161,12 @@ def test_script_reports_without_reading_test_rows(tmp_path):
     spec.loader.exec_module(module)
     result = module.main(["split", "--contract", "configs/replay.yaml"], root=tmp_path)
     assert result["jobs"] == {"split": 4} and result["replay_contract_sha256"] == replay.sha256
+
+
+def test_an_unapproved_contract_opens_no_gate(tmp_path):
+    import dataclasses
+
+    replay = _synthetic(tmp_path)
+    contract = {**replay.contract, "execution_gates": {**replay.contract["execution_gates"], "owner_contract_approval": False}}
+    with pytest.raises(ValueError, match="not approved"):
+        replay_module.materialize_splits(dataclasses.replace(replay, contract=contract))

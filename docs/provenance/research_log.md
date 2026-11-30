@@ -9342,3 +9342,17 @@ positives come from the reference, negatives from 1990s GenBank clones.
   The full suite passed (907 passed, 1 skipped).
 - **Numbering.** R-350 and R-351 were taken by other sessions while this was written.
 - **Pending.** Owner approval; a bounded release after the G1 and G3 test evaluations.
+
+## R-353 · 2026-11-30 · Owner approval of the CNNProm orig-pub replay contract
+
+- **Approval (project owner, 2026-11-30).** "Aprovo o contrato da réplica orig-pub."
+- **Contract.** `configs/cnnprom_orig_pub_replay_v1.yaml` becomes version 1.0.0, status
+  `design_approved_execution_blocked`, `owner_contract_approval: true`. SHA-256 after approval
+  (LF): `f1444ce9b4dcc7d462413b380ce8abf43728ddad29896aa903d741f82f8d1b08`. Design unchanged
+  from R-343, R-348, and R-352. Split, training, and test gates stay closed.
+- **Runner.** `Replay.gate` now refuses any stage while `owner_contract_approval` is not true;
+  a test covers it. `make check`: 908 passed, 1 skipped.
+- **Spec.** `specs/modeling_methodology.md` (Reproductions and the M-1 row) records the
+  approval.
+- **Next.** One bounded release per gate, drafted only after the G1 and G3 test evaluations
+  (R-343). Nothing was split or trained.

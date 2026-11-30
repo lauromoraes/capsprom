@@ -1,4 +1,5 @@
-# CNNProm orig-pub replay (decision M-1, R-343). DRAFT: not approved, every gate closed.
+# CNNProm orig-pub replay (decision M-1, R-343). Approved by the owner (R-353); every
+# execution gate stays closed until a bounded release opens one, after the G1 and G3 tests.
 # Replays the conditions of Umarov and Solovyev (2017) on the two prokaryotic Table 2 rows:
 # the released files as published, the article's random 70/10/20 split, and Sn/Sp/CC on that
 # split. Its only purpose is to check that the reimplemented CNNProm reaches the published
@@ -7,9 +8,12 @@
 # specs/cnnprom_baseline_pilot.md (D1 to D10), specs/modeling_methodology.md (Reproductions).
 protocol:
   name: cnnprom-orig-pub-replay-v1
-  version: 0.1.0
-  status: draft_execution_blocked
-  research_log: R-343, R-348, R-352
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-11-30'
+  approved_by: project_owner
+  approval_log: R-353
+  research_log: R-343, R-348, R-352, R-353
   runner: scripts/run_cnnprom_orig_pub_replay.py (src/capsprom/cnnprom_orig_pub.py, R-348)
   decision: M-1
   setting: orig-pub
@@ -115,9 +119,9 @@ storage:
   host: bioserver03
   persistent_root: /mnt/nupeb/dprom
 pending:
-  - Owner approval, then a bounded release after the G1 and G3 test evaluations.
+  - A bounded release per gate, after the G1 and G3 test evaluations.
 execution_gates:
-  owner_contract_approval: false
+  owner_contract_approval: true
   require_file_hashes: true
   require_split_manifest_hashes: true
   split_materialization_enabled: false
