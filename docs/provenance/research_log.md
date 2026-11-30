@@ -9583,3 +9583,15 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `authorization_source`), then copy it to the host, register the job in
   `manifests/remote_jobs.json`, and start the grid.
 - **State.** No run, gate of the contract, dataset, or partition changed.
+
+## R-361 · 2026-11-30 · G0 grid release authorized and started on bioserver04
+
+- **Authorization (project owner, 2026-11-30, "Autorizo, pode iniciar").** The release of
+  R-360 is now `authorized` with `prokaryotic_grid_enabled: true` and no other gate
+  (SHA-256 `fc7d0ef8…`). It was copied into `/mnt/data/dprom/g0_local_grid_v1/repo-9b96688`
+  and its hash, and the contract's (`07d7501b…`), matched on the host.
+- **Start.** 2026-11-30 22:25:41 UTC, `setsid nohup`, PID 41528, log `logs/grid.log`, exit
+  code to `logs/exit_code`; registered as `g0-local-grid-v1-grid` in
+  `manifests/remote_jobs.json`. The ledger records the contract and release hashes and
+  `test_partitions_read: false`; 426 fold fits were done at 22:27 UTC.
+- **State.** No other gate, dataset, or partition changed; final fits need their own release.
