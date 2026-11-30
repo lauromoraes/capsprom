@@ -9809,3 +9809,31 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next, each with the owner's confirmation.** The code of the approving commit on
   bioserver04 (LF archive), next to the training files of R-355; a bounded release that opens
   `prokaryotic_grid_enabled` of v2 alone; then the v2 final-fit release. Nothing was fitted.
+
+## R-370 · 2026-11-30 · G0 v2 code on bioserver04 and draft grid release
+
+- **Request (project owner, 2026-11-30).** "Yes, both": send the v2 code to bioserver04 and
+  draft its grid release, after the v2 approval (R-368).
+- **Code.** `git -c core.autocrlf=false archive` of commit
+  `1ce426f58adff7923003f278529332c0ac10fc74` (tar SHA-256 `59182c9a4622300799314c3eef3a3b29d2a594ceb479031d48c387dbb32ed162`,
+  checked on the host), extracted to `/mnt/data/dprom/g0_local_grid_v2/repo-1ce426f/`.
+- **Data.** The 36 training files and 36 fold manifests of R-355 were copied on the host from
+  the v1 tree (`cp -a --parents`); no file crossed the network and no test file is there.
+- **Checks on bioserver04.** `load_g0_grid` with the v2 contract passed (pins and the
+  training and fold hashes of all 36 datasets); the grid is C ∈ {0.0001, …, 10} with
+  tolerance 0 for logistic regression and 0.005 for XGBoost; `reference_ledger` read the v1
+  ledger with its pinned hash and contract (2,880 fits); `report` gives "not started". The
+  G0 tests passed there (16, with the returned-ledger test skipped because that copy is on the
+  workstation only).
+- **Draft release.** `configs/g0_local_grid_v2_grid_release_v1.yaml` (status `draft`,
+  SHA-256 `96a0b4d2064b98a171cd3664490c6cbba80abaa37f0f3f33741d5ed2cb9704ff`), opening only `prokaryotic_grid_enabled` of v2: logistic regression only,
+  1,080 fold fits, about 2 min of CPU, output in `/mnt/data/dprom/g0_local_grid_v2`. The
+  contract, runner, `recon_global`, pins, and lock are byte-identical between `1ce426f` and
+  this commit. Completion requires the equivalence check (the 4 × 36 trials shared with v1
+  reproduce the v1 fold MCCs exactly) before any final fit.
+- **Tests.** `tests/test_g0_local_grid_v2.py`: the release pins, its single gate, refusal while
+  draft, and refusal for the v1 contract.
+- **Numbering.** An uncommitted E15 entry briefly shared R-368 with the v2 approval; its
+  session renumbered it R-369 (`3f2fadf`).
+- **Next (owner).** Authorize the release; then copy it to the host, check its hash, register
+  the job, and start the grid. Nothing was fitted.
