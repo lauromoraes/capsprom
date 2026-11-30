@@ -1,4 +1,4 @@
-"""Synthetic spacing benchmark of the spacing-capsule prototype (R-336); CPU, no project data.
+"""Synthetic spacing benchmark of the spacing-capsule prototype (R-346); CPU, no project data.
 
 Both classes carry TTGACA and TATAAT; only the spacer length separates them (15-19 nt
 positive). Compares SpacingCapsules, its ablation without position, and a pooled CNN over

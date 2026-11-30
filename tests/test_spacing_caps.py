@@ -1,4 +1,4 @@
-"""Spacing-capsule prototype (R-336) on synthetic sequences only."""
+"""Spacing-capsule prototype (R-346) on synthetic sequences only."""
 
 import numpy as np
 import torch

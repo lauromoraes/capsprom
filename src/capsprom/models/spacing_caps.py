@@ -58,7 +58,7 @@ class SpacingCapsules(nn.Module):
     """Part capsules at every position vote for parent positions t + delta_jk; a parent fires
     where all its part votes coincide (geometric mean of the parts' vote maps).
 
-    Stabilized start (R-336): part 0 votes at offset 0 and the other parts start on a regular
+    Stabilized start (R-346): part 0 votes at offset 0 and the other parts start on a regular
     grid of relative offsets over [-delta_range, delta_range], one grid point per parent, so
     some parent starts within reach of any spacing. Sigma stays in [sigma_min, sigma_max].
     """

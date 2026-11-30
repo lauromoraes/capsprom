@@ -9198,7 +9198,7 @@ positives come from the reference, negatives from 1990s GenBank clones.
   environment and file transfer; owner approval; a bounded release per gate; the eukaryotic
   successor. Nothing was fitted, and no file was copied to bioserver04.
 
-## R-343 · 2026-11-30 · Spacing-capsule prototype on a synthetic spacing benchmark
+## R-346 · 2026-11-30 · Spacing-capsule prototype on a synthetic spacing benchmark
 
 - **Request (project owner, 2026-11-30, "Prossiga"; "Yes, stabilize").** Exploratory
   prototype, not a contract arm: capsules whose pose carries sequence position, so routing
