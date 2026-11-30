@@ -8973,3 +8973,31 @@ positives come from the reference, negatives from 1990s GenBank clones.
   key to `bioserver03`, restricted to the coordinator commands; implement the coordinator
   and worker with fixture tests.
 - **State.** No campaign, contract with a state, gate, dataset, or run changed.
+
+## R-338 · 2026-11-30 · RC-equivariant CapsProm and the draft of pilot R
+
+- **Request (project owner, 2026-11-30, "Siga com as propostas"; "Draft the pilot").** After a
+  chat discussion of capsule variants, the owner asked to pursue reverse-complement (RC)
+  equivariance. Nothing was trained and no gate opened.
+- **Negatives.** Every CNNProm *E. coli* and *B. subtilis* negative is an opposite-strand CDS
+  window (F-129), so the RC of such a negative is a sense-strand CDS window. The design
+  therefore keeps the class head oriented by default, as the DNA-specific extension boundary of
+  `specs/capsprom_reproduction.md` requires for TSS-oriented windows.
+- **Model.** `src/capsprom/models/capsprom_rc.py` (`CapsPromRC`, not registered in the runner):
+  RC parameter sharing in the stem and the primary capsules, so an RC of the input permutes the
+  primary capsules; an `oriented` head (ordinary dynamic routing) or an `invariant` head
+  (routing weights tied across the permutation). The config refuses an RC-asymmetric position
+  grid, odd widths, and the decoder. `tests/test_capsprom_rc.py` checks the permutation of the
+  primary capsules (strides 1 and 2), exact invariance of the `invariant` head, the orientation
+  dependence of the `oriented` head, and the parameter halving.
+- **Locks.** All 36 G3 locks meet the grid condition; 15 have an odd `primary_channels`, which the
+  draft rounds up to the next even number.
+- **Draft.** `configs/modeling_pilot_r_v1.yaml` (status `draft_design_pending_owner_approval`,
+  every gate false): arms R0 (lock), R1 (lock with RC augmentation of training rows), R2 (RC
+  oriented, median 0.71 of the lock's parameters), R3 (R2 with doubled stem filters, about the
+  lock's size), R4 (RC invariant, a strand-signal diagnostic, never promoted); the three pilot-P
+  datasets, seeds 42 to 44, five inner folds, 225 fits; the promotion rule of pilots P and Q.
+  `tests/test_modeling_pilot_r_v1.py` checks the pins, the arm sizes, and the closed gates.
+- **Open for the owner.** Approval of the design, and whether a smaller arm that is not worse
+  than R0 by more than δ should be promoted (pilot Q kept the P rule, R-334).
+- **State.** No run, contract in force, dataset, or partition changed.

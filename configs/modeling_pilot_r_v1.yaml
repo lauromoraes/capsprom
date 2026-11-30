@@ -1,0 +1,133 @@
+# Modeling pilot R: reverse-complement (RC) equivariant CapsProm arms at the local G3 locks of the
+# three pilot-P datasets (R-338). Draft for owner review: design not approved, no runner, no
+# release, every gate closed. Built on the form of configs/modeling_pilot_q_v1.yaml; nothing is
+# re-tuned: each arm takes the lock's widths, kernels, routing, learning rate, and batch size.
+# tests/test_modeling_pilot_r_v1.py checks the pins, the arm sizes, and the gates.
+contract:
+  name: modeling-pilot-r-v1
+  version: 0.1.0
+  status: draft_design_pending_owner_approval
+  drafted_on: '2026-11-30'
+  design_approved_on: null
+  approved_by: null
+  approval_log: R-338
+  specification: >-
+    specs/capsprom_reproduction.md (DNA-specific extension boundary: strand mechanisms enter only
+    as a separately versioned ablation; oriented windows are not made strand-invariant without a
+    dataset-specific justification); specs/modeling_methodology.md (M-10, M-17)
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: exploratory screen of RC weight sharing in CapsProm at the G3 lock; selects nothing for the primary contrasts
+  architecture_source: >-
+    RC parameter sharing (Shrikumar, Greenside, Kundaje 2017, bioRxiv 103663); RC-equivariant
+    networks (Mallet and Vert 2021, NeurIPS); dynamic routing (Sabour, Frosst, Hinton 2017).
+    The combination with capsules is this project's design.
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  precedent: configs/modeling_pilot_q_v1.yaml
+  precedent_sha256: null  # pinned when the design is approved
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: not written; planned as capsprom.modeling_pilot_r on the pilot Q runner (a G3 trial fit with the arm's model through ReconFit.adjust)
+  output_root: outputs/modeling_pilot_r_v1
+  tracking_uri: sqlite:///outputs/modeling_pilot_r_v1/mlflow.db
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  hyperparameters: learning_rate and batch_size of each dataset's lock; no arm is tuned
+  r0_rerun: R0 is rerun at seeds 42 to 44, so every arm shares one code path and one host
+  datasets:
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial: 34}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 33}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 28}
+  datasets_note: >-
+    the three datasets of pilots P and Q. Every CNNProm E. coli negative is an opposite-strand CDS
+    window (F-129), so the RC of a negative is a sense-strand CDS window; that dataset carries a
+    strand signal that an oriented model may use and a strand-invariant model cannot.
+  arms: [R0, R1, R2, R3, R4]
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  fits: 225
+  cost_estimate: about 3 to 6 h on one RTX 3060, scaled from pilot Q (270 fits); rough
+  host:
+    all_datasets: bioserver03
+    device: cuda
+    storage: /mnt/nupeb/dprom
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
+    gpu_sharing: never with another run; not while the E15 screening or pilot Q holds the GPU
+
+arms:
+  R0: {model_name: capsprom_basic, capsule: lock, role: anchor (the G3 lock)}
+  R1: {model_name: capsprom_basic, capsule: lock, changes: RC augmentation of the training rows only, role: data control}
+  R2: {model_name: capsprom_rc, head: oriented, capsule: lock with even primary_channels, changes: RC weight sharing in stem and primary capsules, role: the variant}
+  R3: {model_name: capsprom_rc, head: oriented, capsule: R2 with convolution_filters doubled, role: capacity control}
+  R4: {model_name: capsprom_rc, head: invariant, capsule: R2, role: strand-signal diagnostic, never promoted}
+
+architecture:
+  code: src/capsprom/models/capsprom_rc.py (tests/test_capsprom_rc.py checks equivariance)
+  common: unpadded stem convolution and ReLU, no batch normalization; 2 class capsules of dimension 16; margin loss 0.9, 0.1, 0.5; decoder disabled; reconstruction weight 0; score a_1 / (a_0 + a_1), argmax decision
+  rc_definition: one-hot in A, C, G, T order; RC(x) reverses the position axis and the channel axis
+  stem: convolution_filters / 2 filters W, each applied as W and RC(W) (channels and kernel reversed), shared bias
+  primary: primary_channels / 2 capsule types from one convolution V over both stem halves, applied as V and RC(V) (input halves swapped, kernel reversed), shared bias; an RC of the input permutes the primary capsules (+, c, t) <-> (-, c, T-1-t)
+  heads:
+    oriented: ordinary dynamic routing over all primary capsules; the score depends on orientation
+    invariant: routing weights tied across the RC permutation; a sequence and its RC get the same score
+  grid_condition: (81 - convolution_kernel + 1 - primary_kernel) divisible by primary_stride; met by all 36 G3 locks
+  odd_primary_channels: rounded up to the next even number (15 of 36 locks, including C. pneumoniae 13 -> 14 and iPro-MP 15 23 -> 24)
+  augmentation_r1: in every training epoch each training row is used once, in RC orientation with probability 0.5 from a generator seeded by the unit seed; validation rows are never augmented
+
+parameter_matching:
+  primary_reading: unmatched; counts reported (M-17 parsimony; a smaller arm within delta is a win, not a confound)
+  capacity_control: R3 doubles convolution_filters, which restores the lock's stem and primary weights; within 5% of the lock where primary_channels is even, up to about 8% above where it was rounded up
+  counts:  # trainable parameters at seed-independent shapes
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: {R0: 818479, R1: 818479, R2: 585597, R3: 880365, R4: 440221}
+    cnnprom-ecoli-sigma70.orig-common-v1: {R0: 1172096, R1: 1172096, R2: 811840, R3: 1171984, R4: 586048}
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {R0: 1294456, R1: 1294456, R2: 868544, R3: 1349920, R4: 675008}
+  all_36_locks: R2 median 0.71 of the lock (0.65 to 0.82); R3 median 1.00 (1.00 to 1.08)
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  reported: [parameter_count, best_epoch, epochs_completed, training_time]
+  diagnostic: >-
+    for R0 and R2, the mean validation-fold score of each row against that of its RC (validation
+    folds of train(D) only); a large gap marks a strand signal in the labels or negatives
+  pairing: (dataset, seed)
+
+promotion:
+  delta_mcc: 0.01
+  datasets_at_or_above_delta: 2
+  rule: as pilots P and Q; median over seeds of the paired difference at least +delta in two datasets and not below -delta in the third; a difference equal to delta within 1e-12 reaches it
+  parsimony_note: >-
+    R2 is smaller than R0; under the P rule it is promoted only by a gain. Whether a smaller arm
+    that is not worse than R0 by more than delta should count is an owner decision, as it was
+    for pilot Q (R-334 kept the P rule there).
+  comparisons:
+    R2: [R0]
+    R3: [R0]
+  readings_only:
+    - [R1, R0]
+    - [R2, R1]
+    - [R3, R2]
+    - [R4, R2]
+  promoted_arm: enters an ablation at the lock on all 36 datasets (E8 form, outside both Holm families); a candidate-variant study needs a separate owner decision
+  failed_arms: reported as exploratory nulls and not expanded
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+pending:
+  - owner approval of the design, including the promotion rule for a smaller arm
+  - the runner (model registration, RC augmentation for R1, the RC diagnostic) and its tests
+  - a section in specs/modeling_methodology.md
+  - an owner-authorized bounded release on bioserver03 after pilot Q and the E15 screening
+
+execution_gates:
+  owner_design_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false
