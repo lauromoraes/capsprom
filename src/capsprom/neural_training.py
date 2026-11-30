@@ -47,6 +47,7 @@ from .models.capsprom_variants import (
     decision_loss,
     pack_branch_inputs,
 )
+from .models.capsprom_efficient import EFFICIENT_MODELS, build_efficient, check_efficient
 from .models.sequence_cnn import SequenceCnnControl
 from .state import write_json_atomic
 
@@ -117,6 +118,8 @@ class NeuralTrainingConfig:
         if self.model_name not in MODEL_ADAPTERS:
             raise ValueError(f"model_name must be one of {sorted(MODEL_ADAPTERS)}")
         check_variant(self.model_name, self.capsprom_variant, self.capsule)
+        if self.model_name in EFFICIENT_MODELS:
+            check_efficient(self.model_name, self.capsule)
         if (self.model_name == "cnnprom_ecoli") != (self.cnnprom is not None):
             raise ValueError("the cnnprom architecture belongs to model_name='cnnprom_ecoli' only")
         if (self.model_name == "cnnprom_layered") != (self.cnnprom_layered is not None):
@@ -726,6 +729,14 @@ for _name in BRANCH_MODELS:
         ),
     )
 assert set(VARIANT_MODELS) <= set(MODEL_ADAPTERS)
+
+# Pilot Q: Efficient-CapsNet arms on the stem of a G3 lock (capsprom_efficient.py).
+for _name in EFFICIENT_MODELS:
+    register_model(
+        _name,
+        ModelAdapter(build=lambda config: build_efficient(config.model_name, config.capsule),
+                     loss=_capsule_loss, decide=_capsule_decide, validation_extras=_capsule_extras),
+    )
 
 
 def _validate(

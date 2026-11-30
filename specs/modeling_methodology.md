@@ -77,6 +77,7 @@ criterion do not (`specs/cnnprom_published_architecture_baseline.md`, caveats 1 
 | Embedding-CapsProm (`k=1`, `k=2`) | Learned token representation in place of one-hot | Ablation, possibly a candidate variant | Boundary and naming (`specs/capsprom_canonical_experiment.md`) | No | No |
 | Physicochemical-table CapsProm (frozen, initialized) | Biological prior on the token representation | Ablation | Three-arm design (same spec) | Encoder only | No |
 | Multi-branch CapsProm | A second input beside the sequence | Ablation, possibly a candidate variant | Interface requirement (`specs/feature_architecture.md`) | Feature builder only | No |
+| Efficient-CapsNet arms Q1 to Q4 and Q3m | Depthwise-separable primary capsules and self-attention routing (Mazzia et al. 2021) at the G3 lock | Pilot arm; ablation at the lock if promoted | R-332 (pilot first, owner 2026-11-30) | `capsprom_efficient.py`; contract draft `configs/modeling_pilot_q_v1.yaml` | No |
 | SparseCapsProm, A-CapsProm | Proposed extensions | Not defined | Listed in `specs/project_spec.md` and the roadmap | No | No |
 | Fine-tuned DNA-BERT | Baseline classifier | Common protocol | Listed; role boundary in `specs/feature_architecture.md` | Feature encoder only | No |
 | iPro-MP | Baseline | Common protocol | Released weights excluded on every build-v6 test set (E12, R-160) | No | No |
@@ -278,6 +279,37 @@ Other fusion points, not in the pilot:
   concatenated along channels before the primary capsules.
 - *Attention fusion*: learned weights over branches or positions; belongs with A-CapsProm
   and has no design.
+
+### Efficient-CapsNet arms (pilot Q, R-332)
+
+Decided by the owner on 2026-11-30 (R-332) and implemented as separately named models in
+`src/capsprom/models/capsprom_efficient.py` (M-10). The architecture follows Mazzia et al.
+(2021) as written in the reference code (EscVM/Efficient-CapsNet): the primary capsules are a
+depthwise convolution only, with a kernel spanning the whole feature map, and the routing is one
+non-iterative self-attention pass. Every arm takes the stem, learning rate, and batch size of a
+dataset's G3 lock and keeps 2 class capsules of dimension 16, the margin loss, the disabled
+decoder, and the capsule-length score. Nothing is re-tuned.
+
+- **Q0.** The G3 lock (anchor).
+- **Q1 `capsprom_effcaps_routing`.** Self-attention routing in place of dynamic routing:
+  votes `u[j,i] = W[i,j] x[i]`, agreement `u[j,i] . sum_k u[j,k] / sqrt(16)`, softmax over
+  classes plus a learned bias initialized at zero, one weighted sum. One component; 2 parameters
+  per primary capsule are added.
+- **Q2 `capsprom_effcaps_primary`.** Depthwise-separable primary capsules: a depthwise convolution
+  with the lock's primary kernel and stride, then a pointwise convolution to the lock's
+  `primary_channels x primary_dim`; dynamic routing kept.
+- **Q3 `capsprom_effcaps`.** Q1 and Q2 together; the variant proper.
+- **Q4 `capsprom_effcaps_faithful`.** The reference-code form on the lock stem: whole-map depthwise
+  kernel, `F / 8` capsules of dimension 8, the exponential squash on both capsule layers, and the
+  Keras `he_normal` routing weights.
+- **Q3m.** Q3 with `primary_channels` widened to within 5% of the lock (the D3 tolerance), as the
+  capacity control.
+
+Q1 to Q3 keep the Hinton squash and the lock's weight initialization, so that each changes one
+component. The lock stem has no batch normalization and keeps none. Over the 36 locks, Q3 has a
+median 0.48 of the lock's parameters and Q4 0.07; Q3m needs 21 to 61 primary channels (median
+32.5). The primary reading is unmatched, with counts reported (M-17); Q4 is not matched, since
+that would need a stem of about 2,500 filters.
 
 ### Multi-output heads
 
@@ -697,6 +729,23 @@ the reference configuration and training rows, so it depends on none of E0 to E2
   reference configuration is not the lock; a null in the pilot is not evidence of a null
   at the lock. The pilot folds are reused by the later search, so the pilot is
   exploratory and its scores are never reported as performance.
+
+### Modeling pilot Q (design approved, execution blocked)
+
+- **State.** Design approved by the owner on 2026-11-30 (R-332). Draft contract
+  `configs/modeling_pilot_q_v1.yaml`, every gate closed; no runner and no release yet. It waits
+  for the end of the E15 stage-1 screening on the GPU.
+- **Why a pilot.** Efficient-CapsNet changes the primary capsules, the routing, and the squash,
+  so it is not one named component and cannot enter as a single ablation at the lock. A candidate
+  variant is reached only through a pilot (Part 3, "Ablation against candidate variant").
+- **Anchor.** Unlike pilot P, the arms sit at each dataset's G3 lock, not at the reference
+  configuration, which removes the main limitation of P.
+- **Data, replication, score, promotion.** As pilot P: its three datasets under their training
+  contract v2 identities, seeds 42 to 44, five inner folds, the G3 training rules, the mean over
+  folds of the best validation MCC, and the promotion rule with δ = 0.01 against Q0. Q3m against
+  Q3 and Q3 against Q1 and Q2 are readings only. Six arms: 270 fits.
+- **After the pilot.** A promoted arm enters an ablation at the lock on all 36 datasets (the E8
+  form, outside both Holm families). A candidate-variant study needs a separate owner decision.
 
 ### Recommendation
 

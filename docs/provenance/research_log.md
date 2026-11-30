@@ -8785,3 +8785,54 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `make check`: 762 passed, 1 skipped.
 - **State.** No dataset, partition, contract with a state, gate, or run changed. No test
   outcome was read.
+
+## R-332 · 2026-11-30 · Efficient-CapsNet arms and the draft of pilot Q
+
+- **Request (project owner, 2026-11-30).** Model Efficient-CapsNet (Mazzia et al. 2021:
+  depthwise-separable primary capsules and non-iterative self-attention routing) for binary
+  promoter prediction; design first, no training.
+- **Decision (project owner, 2026-11-30, "Aprovo como proposto").** The design proposed in chat:
+  - **Entry.** A pilot first (pilot Q), not an ablation at the lock and not a candidate study.
+    Efficient-CapsNet changes three components (primary capsules, routing, squash), so it is not
+    one named ablation, and a candidate is reached only through a pilot (M-17 Part 3 rule).
+  - **Anchor.** Each dataset's G3 lock (`capsprom_g3_local_study_v1_locks/locks.json`), not the
+    reference configuration. Nothing is re-tuned: stem, learning rate, batch size, and the G3
+    training rules come from the lock.
+  - **Arms.** Q0 the lock; Q1 self-attention routing; Q2 depthwise-separable primary capsules;
+    Q3 both; Q4 the reference-code form (whole-map depthwise kernel, `F / 8` capsules of
+    dimension 8, exponential squash, Keras `he_normal` routing weights); Q3m Q3 widened to within
+    5% of the lock's parameters.
+  - **Matching.** Unmatched primary reading with counts reported (M-17); Q3m is the capacity
+    control at the D3 tolerance of 5%; Q4 is not matched.
+  - **Pilot.** The three pilot-P datasets, seeds 42 to 44, five inner folds, the promotion rule
+    of P with δ = 0.01; 270 fits. A promoted arm goes to an ablation at the lock on all 36
+    datasets; a candidate study needs a separate owner decision.
+- **Reference code checked.** EscVM/Efficient-CapsNet `utils/layers.py`: the primary capsules
+  are one grouped convolution (`groups=F`, linear, kernel equal to the map) with no pointwise
+  step, although the article calls them depthwise separable; `FCCaps` computes
+  `u[j,i] . sum_k u[j,k] / sqrt(D)`, a softmax over the classes, then adds a zero-initialized
+  bias `b[j,i]`; the squash is `(1 - 1/(exp(n) + 1e-20)) s / (n + 1e-20)`.
+- **Code.**
+  - `src/capsprom/models/capsprom_efficient.py`: `capsprom_effcaps_routing`,
+    `capsprom_effcaps_primary`, `capsprom_effcaps`, `capsprom_effcaps_faithful`, the parameter
+    formulas `lock_parameter_count` and `efficient_parameter_count`, and
+    `matched_primary_channels` for Q3m. `CapsProm` and its contracts are unchanged (M-10).
+  - `src/capsprom/neural_training.py`: the four names are registered adapters with the capsule
+    loss, decision, and validation extras; `NeuralTrainingConfig` rejects an enabled decoder
+    and, for Q4, stem filters not divisible by 8.
+- **Sizes.** The lock formula reproduces the `parameters` of all 36 locks. Median over the 36:
+  lock 735,596; Q1 737,304; Q2 344,876; Q3 346,584 (0.48 of the lock); Q4 45,840 (0.07); Q3m
+  needs 21 to 61 primary channels (median 32.5).
+- **Contract.** `configs/modeling_pilot_q_v1.yaml`, a draft with `training_enabled` and
+  `test_evaluation_enabled` false. It pins the G3 study contract, the lock record, training
+  contract v2, and pilot P, and lists the arm sizes of the three datasets. Pending: a pilot Q
+  driver with resumable state and an owner-authorized bounded release on bioserver03 after the
+  E15 stage-1 screening ends.
+- **Spec.** `specs/modeling_methodology.md`: roster row, Part 2 "Efficient-CapsNet arms", and
+  Part 4 "Modeling pilot Q".
+- **Tests.** `tests/test_capsprom_efficient.py` (shapes and gradients at stride 1 and 2,
+  parameter formulas, the routing against a loop over the reference formula, the squash, the
+  faithful grouping, matching on the 36 locks, training through the engine, exact resume) and
+  `tests/test_modeling_pilot_q_v1.py` (pins, gates, design, arm sizes).
+- **State.** No dataset, partition, contract with a state, gate, or run changed. No training
+  ran and no test partition was read.
