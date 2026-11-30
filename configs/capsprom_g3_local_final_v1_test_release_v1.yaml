@@ -1,0 +1,95 @@
+# Test-evaluation release for configs/capsprom_g3_local_final_v1.yaml (log R-324). DRAFT:
+# every gate is closed. Once authorized it opens only test_evaluation_enabled of that
+# contract, through scripts/run_g3_local_study.py final --stage test --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well.
+# Scope: G3 scores on the 36 test panels, strategy A and sensitivity C. The E3 contrast
+# against local G1 and any confirmatory reading are not opened here (see `not_in_scope`).
+# Authorizing this release does not start anything while a blocker below is open.
+release:
+  name: capsprom-g3-local-final-v1-test-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-11-30'
+  research_log: R-324
+
+scope:
+  final_contract: configs/capsprom_g3_local_final_v1.yaml
+  final_contract_sha256: 4b5a88f9df183f13bf8523a4ca02219eef2d784b254badb3144cd6967a85d075
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  final_fit_release: configs/capsprom_g3_local_final_v1_final_release_v1.yaml
+  final_fit_release_sha256: 3ea8d3bc86e5669fc1e25cde147d70dbdba77c74eebc1ee1f495d1bdf8ace478
+  final_fit_plan_sha256: 2a2c588c29feb8e2fc13ca277c36438a084748cd0c32d5cc1418005b8471c28f  # plan_state.json returned in R-316
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v1.yaml
+  evaluation_protocol_execution_sha256: 85f1317475791949872593544a7b0fb5aa8d4c63c2b3b1ff83d79a4e7209776b
+  stage: test scoring only; nothing is trained
+  datasets: all 36 of training contract v2, in contract order (30 primary, 6 sensitivity reported apart)
+  test_panels: the test file of each dataset in the materialization record, one panel per dataset, checked by SHA-256 before the first score
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  primary: >-
+    Strategy A. The 360 final models of the final-fit plan (36 datasets x 10 seeds), each
+    checked against its checkpoint hash in that plan, score every row of their dataset's
+    test panel once.
+  sensitivity_c: >-
+    The mean positive score of the five fold checkpoints of the same seed (R-189), from
+    the 1,800 kept fold checkpoints of the epoch-selection plan; reported beside strategy A,
+    with no confirmatory reading.
+  prediction: the prediction block of the stage-3 training path (positive score, raw-score argmax decision, exact ties to class 0); primary threshold 0.5 as in training contract v2
+  outputs:
+    - row predictions of every model on every test row (persist_row_predictions of training contract v2)
+    - MCC per dataset and seed, with the homology-group bootstrap interval of protocol v6
+    - the descriptive reports of training contract v2 on every test panel (GC-only and CDS-only references fitted on training rows, coding and non-coding strata, the rule (ii) sensitivity, the sensitivity-scope datasets)
+  maximum_scored_models: 2160 (360 final models + 1,800 fold checkpoints)
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_local_study_v1 (the search run folder, R-245, R-303)
+  output: outputs/capsprom_g3_local_final_v1/test inside the run folder (predictions, test_report.json, plan state, MLflow store)
+  start_condition: >-
+    no other job holds the RTX 3060; the owner sets the order against the E15 screening
+    of R-272. The final-fit plan state on the host must still hash to
+    final_fit_plan_sha256 before the start.
+  estimated_gpu_hours: well under 1, rough (inference only)
+
+not_in_scope:
+  e3_contrast: >-
+    The G3 against local G1 contrast (MCC paired by seed, per dependency cluster, the
+    primary family of protocol v6) needs the G1 test scores under the G1 contracts' own
+    test releases, and confirmatory_ranking_enabled of the v6 execution successor. It is a
+    later step that reads the scores this release returns.
+  epoch_floor_fits: the 360 floor fits are scored only under the test gate of configs/epoch_floor_sensitivity_v1.yaml, with its own release
+  selection: no model, lock, epoch, threshold, or feature is chosen or changed from these scores (selection_use_of_test_results forbidden)
+
+blockers:
+  - a test stage in the driver (scripts/run_g3_local_study.py final --stage test) and its tests, with a resumable plan state and row predictions; it does not exist yet
+  - test_evaluation_enabled of configs/evaluation_protocol_v6_execution_v1.yaml is false; it opens only by owner decision (R-293), through a new version of that successor or its own release
+  - the owner decision on the timing of test evaluation, shared with G1 (R-323)
+
+transfer:
+  rule: >-
+    The 36 test files of the materialization record are sent to the run folder only after
+    authorization and verified there by SHA-256; the CNNProm E. coli test panel may go to
+    bioserver03, never an acquired RegulonDB file (R-152, R-172). No records.csv or
+    acquired file is sent. The training files already in the run folder must match the
+    materialization record again.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe, writing its exit code to logs/exit_code_test
+  command: scripts/run_g3_local_study.py final --stage test --release configs/capsprom_g3_local_final_v1_test_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed score; an infrastructure failure may rerun the same score with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero, 360 strategy-A and 360 sensitivity-C score jobs completed, and test_partitions_read true only in this stage's plan state
+
+retention:
+  host_outputs: row predictions, plan state, and the MLflow store in the run folder
+  returned_to_workstation: the row predictions, test_report.json, plan state, and the MLflow store, checksum-verified
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

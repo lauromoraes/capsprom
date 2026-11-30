@@ -8495,6 +8495,36 @@ positives come from the reference, negatives from 1990s GenBank clones.
   (`test_evaluation_enabled: false`) and needs its own release, which goes with the
   owner's still-open decision on when G1 test evaluation opens.
 
+## R-324 · 2026-11-30 · G3 test-evaluation release drafted
+
+- **Request (project owner, 2026-11-30, "Rascunhe").** Draft the test-evaluation release
+  of the local G3 stage-3 contract. Nothing was sent or started, and no test file was read.
+- **Draft.** `configs/capsprom_g3_local_final_v1_test_release_v1.yaml` (`8406984f…`), status
+  `draft_pending_owner_authorization`, every gate false. Once authorized it opens only
+  `test_evaluation_enabled` of `capsprom_g3_local_final_v1.yaml` (`4b5a88f9…`).
+  - **Pins.** The stage-3 contract, the lock record (`50df756e…`), the final-fit release
+    (`3ea8d3bc…`) and its returned plan (`2a2c588c…`, R-316), the contract-v2
+    materialization record (`40fc34b8…`), and the v6 execution successor (`85f13174…`).
+  - **Scope.** G3 scores only, nothing trained: the 360 strategy-A final models
+    (primary) and sensitivity C from the 1,800 kept fold checkpoints, on the 36 test
+    panels of the materialization record. It returns row predictions, MCC per dataset and
+    seed with the homology-group bootstrap interval of protocol v6, and the descriptive
+    reports of training contract v2.
+  - **Not in scope.** The E3 contrast against local G1, which needs the G1 test scores
+    under their own releases and `confirmatory_ranking_enabled` of the v6 successor; the
+    floor fits, which have their own test gate (R-315); any selection from test scores.
+  - **Transfer.** The 36 test files go to the run folder only after authorization,
+    verified by SHA-256; the CNNProm *E. coli* test panel may go to bioserver03, never an
+    acquired RegulonDB file (R-152, R-172).
+- **Blockers named in the draft.** Authorization alone starts nothing while these are open:
+  - the driver has no test stage yet (`run_g3_local_study.py final --stage test`, with a
+    resumable plan state, row predictions, and tests);
+  - `test_evaluation_enabled` of the v6 execution successor is false (R-293);
+  - the owner decision on the timing of test evaluation, shared with G1.
+- **Tests.** `tests/test_g3_local_final_v1.py` checks the pins, the 36 test entries of the
+  materialization record, the closed gates, and that an opened copy opens only
+  `test_evaluation_enabled`.
+
 ## R-325 · 2026-11-30 · E15 stage-1 screening authorized
 
 - **Decision (project owner, 2026-11-30, "Authorize and run").** The release of R-272 is

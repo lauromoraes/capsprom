@@ -234,3 +234,32 @@ def test_final_release_targets_this_contract_and_opens_only_final_fits(tmp_path:
     else:
         assert [gate for gate, open_ in release["execution_gates"].items() if open_] == ["final_fits_enabled"]
         stage.gate("final_fits_enabled", ROOT / FINAL_RELEASE)
+
+
+TEST_RELEASE = Path("configs/capsprom_g3_local_final_v1_test_release_v1.yaml")
+
+
+def test_test_release_draft_pins_the_final_fits_and_keeps_every_gate_closed(tmp_path: Path) -> None:
+    release = _load(TEST_RELEASE)
+    scope = release["scope"]
+    contract = _load(CONTRACT)
+    assert scope["final_contract_sha256"] == sha256_file(CONTRACT)
+    assert scope["lock_record_sha256"] == contract["inherits"]["lock_record_sha256"]
+    assert scope["final_fit_release_sha256"] == sha256_file(FINAL_RELEASE)
+    assert scope["materialization_record_sha256"] == sha256_file(ROOT / scope["materialization_record"])
+    assert scope["evaluation_protocol_execution_sha256"] == sha256_file(ROOT / scope["evaluation_protocol_execution"])
+    assert scope["seeds"] == contract["epoch_selection"]["seeds"]
+    record = json.loads((ROOT / scope["materialization_record"]).read_text(encoding="utf-8"))
+    assert len(record["datasets"]) == 36 and all("test" in entry for entry in record["datasets"].values())
+    assert set(release["execution_gates"]) == {"epoch_selection_enabled", "final_fits_enabled", "test_evaluation_enabled"}
+    assert release["release"]["status"] == "draft_pending_owner_authorization"
+    assert not any(release["execution_gates"].values())
+    stage = _stage(tmp_path)
+    with pytest.raises(ValueError, match="does not open"):
+        stage.gate("test_evaluation_enabled", ROOT / TEST_RELEASE)
+    release["execution_gates"]["test_evaluation_enabled"] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    stage.gate("test_evaluation_enabled", opened)
+    with pytest.raises(ValueError, match="does not open"):
+        stage.gate("final_fits_enabled", opened)
