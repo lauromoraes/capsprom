@@ -1,4 +1,4 @@
-"""Pins, grid, reference, and closed gates of the G0 v2 contract draft (R-367)."""
+"""Pins, grid, reference, and closed gates of the G0 v2 contract (R-367, approved R-368)."""
 
 import dataclasses
 import hashlib
@@ -41,8 +41,10 @@ def test_grid_extends_c_downwards_and_keeps_xgboost_from_v1():
     assert "grid" not in models["xgboost"] and models["xgboost"]["fixed"] == V1["models"]["xgboost"]["fixed"]
 
 
-def test_every_execution_gate_is_closed_and_the_test_is_not_read():
-    assert not any(CONTRACT["execution_gates"].values())
+def test_approved_with_every_execution_gate_closed_and_the_test_not_read():
+    gates = dict(CONTRACT["execution_gates"])
+    assert gates.pop("owner_study_approval") is True and CONTRACT["study"]["approval_log"] == "R-368"
+    assert not any(gates.values())
     assert CONTRACT["domains"]["test_partitions_read_by_the_grid"] is False
     assert CONTRACT["selection"]["test_used_for_selection"] is False
 

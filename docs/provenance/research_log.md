@@ -9758,3 +9758,17 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Pending.** Owner approval of v2; the code of the approving commit on bioserver04 (the
   training files of R-355 are reused); a grid release, then a final-fit release for v2.
   Nothing was fitted.
+
+## R-368 · 2026-11-30 · Owner approval of the G0 v2 contract
+
+- **Decision (project owner, 2026-11-30).** "Approve v2": `configs/g0_local_grid_v2.yaml`
+  (R-367) is approved in design and is the primary G0. Status
+  `design_approved_execution_blocked`; `owner_study_approval` is true and every execution
+  gate stays closed.
+- **Contract hash after approval.** `065b95c629f3e9ff756b9db55b16c39e81d68f68f95d2e855b028ab3e53eb6c9`.
+  No v2 state exists, so this is the last change to v2.
+- **v1.** Its grid ledger stays the pinned reference for XGBoost; its final-fit release draft
+  (R-365) stays unauthorized and its `final_fits_enabled` closed.
+- **Next, each with the owner's confirmation.** The code of the approving commit on
+  bioserver04 (LF archive), next to the training files of R-355; a bounded release that opens
+  `prokaryotic_grid_enabled` of v2 alone; then the v2 final-fit release. Nothing was fitted.

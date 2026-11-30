@@ -5,12 +5,16 @@
 # v2 replaces v1 as the primary G0 for final fits and every later use; v1's final-fit gate is
 # never opened. The extension was chosen after seeing inner-fold results only (no test result
 # exists), so it is declared as an adaptive step of the G0 search.
+# Approved by the owner in R-368.
 # tests/test_g0_local_grid_v2.py checks the pins, the grid, the reference, and the gates.
 study:
   name: g0-local-grid-v2
   version: 2.0.0
-  status: draft_execution_blocked
+  status: design_approved_execution_blocked
   drafted_on: '2026-11-30'
+  approved_on: '2026-11-30'
+  approved_by: project_owner
+  approval_log: R-368
   research_log: R-367
   supersedes: configs/g0_local_grid_v1.yaml (for the lock, final fits, and every later use)
   experiment: E1
@@ -127,13 +131,12 @@ execution:
   runner: src/capsprom/g0_grid.py and scripts/run_g0_grid.py --contract configs/g0_local_grid_v2.yaml; release scope key g0_contract_sha256
 
 pending:
-  - owner approval of this contract
   - the code of the approving commit on bioserver04 (the training files of R-355 are reused)
   - a bounded release for each execution gate
   - the eukaryotic successor contract, after DEP-5
 
 execution_gates:
-  owner_study_approval: false
+  owner_study_approval: true
   prokaryotic_grid_enabled: false
   eukaryotic_grid_enabled: false
   final_fits_enabled: false
