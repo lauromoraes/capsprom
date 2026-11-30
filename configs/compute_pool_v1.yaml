@@ -17,7 +17,10 @@ hosts:
     gpu: {name: NVIDIA GeForce RTX 3060, vram_gb: 12, compute_capability: "8.6"}
     availability: continuous
     max_concurrent_leases: 1
-    environments: {}  # capsprom-py313-torch2130-cu126 pending installation and validation
+    environments:
+      capsprom-py313-torch2130-cu126:
+        interpreter: /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+        validated_in: R-338
   homegpu01:
     ssh_alias: homegpu01
     gpu: {name: NVIDIA GeForce GTX 1080, vram_gb: 8, compute_capability: "6.1"}

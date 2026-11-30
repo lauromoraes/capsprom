@@ -9098,6 +9098,34 @@ positives come from the reference, negatives from 1990s GenBank clones.
   replication, promotion, diagnostic, and the step after the pilot). The pending item for the
   spec leaves `configs/modeling_pilot_r_v1.yaml`, whose design is unchanged. Nothing trained.
 
+## R-338 · 2026-11-30 · cu126 environment validated on bioserver03
+
+- **Request (project owner, 2026-11-30, "Pode instalar o ambiente cu126 no bioserver03").**
+  Second step of R-337: the environment `capsprom-py313-torch2130-cu126` on the coordinator.
+- **Install.** `/opt/anaconda3/bin/conda create -p
+  /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126 python=3.13.18` (conda-forge only). It
+  is on the data disk because the root volume is at 86% (60 GB free). The pip requirement was
+  the frozen list of `homegpu01` (145 packages, `torch==2.13.0+cu126`). Wheels were downloaded
+  to `/mnt/nupeb/dprom/install/cu126/wheels` and installed with `--no-index`; `pip check` was
+  clean, and the installed freeze is identical to the `homegpu01` list. The original
+  `~/.conda/envs/capsprom-py313` (`2.11.0+cu128`) and the main checkout were not touched.
+- **Concurrent work.** The E15 screening (`run_global_recon_study.py screen`, PID 193749) was
+  running on the GPU throughout and kept running. The install ran under `nice -n 10`.
+- **Validation (synthetic data, code snapshot `dc4ee8b` in
+  `/mnt/nupeb/dprom/env_validation/cu126_dc4ee8b`).** `tests/test_neural_training.py` 9
+  passed; `scripts/validate_gpu_resume_equivalence.py --device cuda` passed;
+  `scripts/benchmark_neural_training.py --rows 8000 --epochs 3 --device cuda --in-process`:
+  CapsProm 1.14 s per epoch, CNNProm 0.40 s, five-fold tranche 15.0 s. The GPU was shared
+  with E15, so these times are not a clean measure.
+- **Cross-host fixture (same code, seeds, and package list as `homegpu01`, R-336).** History
+  hashes differ, as expected across GPU architectures. CapsProm: best epoch 2 on both hosts,
+  best validation MCC 0.786290 on both. CNNProm: best epoch 3 on both, MCC 0.778502 here
+  against 0.781446 on `homegpu01`. The paired-block rule of R-337 keeps such differences out
+  of the paired comparisons.
+- **Configuration.** `configs/compute_pool_v1.yaml` lists the environment as validated on
+  `bioserver03`.
+- **State.** No campaign, contract with a state, gate, dataset, or run changed.
+
 ## R-343 · 2026-11-30 · Decision M-1: CNNProm orig-pub replay on the two prokaryotic Table 2 datasets
 
 - **Request (project owner, 2026-11-30).** "Replicar o CNNProm nas condições do artigo original
