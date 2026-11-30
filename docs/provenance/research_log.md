@@ -9377,3 +9377,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Not done.** No code archive and no data on bioserver04 yet; no fit. Next: the code by
   `git archive` of a pinned commit and the training files with their hashes, each with the
   owner's confirmation, then a release for `prokaryotic_grid_enabled`.
+
+## R-355 · 2026-11-30 · G0 code and training files on bioserver04
+
+- **Request (project owner, 2026-11-30).** "Yes, copy them", after the G0 environment (R-354).
+- **Code.** `git -c core.autocrlf=false archive` of commit `9b96688307ab553f10ad8cc54d32d7861cafd4d2`
+  (tar SHA-256 `fce1f9946d2da709…`), extracted to
+  `/mnt/data/dprom/g0_local_grid_v1/repo-9b96688/`. A first archive made with the
+  workstation's `core.autocrlf=true` carried CRLF line endings, so every pinned hash
+  differed and `load_g0_grid` refused it; that copy, minutes old, was deleted and replaced.
+  Future archives for remote hosts must disable the conversion.
+- **Data.** Only the 36 training files and 36 fold manifests of
+  `data/interim/prokaryotic_orig_common_training_v2/` (72 files, 60 MB), streamed by tar into
+  the same tree. No test file was copied (0 files matching `test` under `data/`).
+- **Checks on bioserver04.** With the env of R-354, `load_g0_grid` passed: the three pins of
+  `configs/g0_local_grid_v1.yaml` and the training and fold hashes of all 36 datasets match
+  the materialization record. `report` gives "not started". `tests/test_g0_grid.py` and
+  `tests/test_g0_local_grid_v1.py` passed there (10 tests, synthetic).
+- **Not done.** No fit. The output root `/mnt/data/dprom/g0_local_grid_v1/outputs` and the
+  MLflow store do not exist yet. Next: a bounded release that opens
+  `prokaryotic_grid_enabled` alone, naming this commit.
