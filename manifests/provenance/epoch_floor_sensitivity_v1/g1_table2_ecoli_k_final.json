@@ -1,0 +1,45 @@
+{
+  "curves_sha256": "d9e71b289e6add9bb613df95b7d2e46eac68441bbff01158fd88e6e11214560b",
+  "datasets": {
+    "cnnprom-ecoli-sigma70.orig-common-v1": {
+      "changed_final_fits": 10,
+      "first_failing_k": 31,
+      "floor_epochs": {
+        "101": 30,
+        "13": 30,
+        "137": 30,
+        "173": 30,
+        "211": 30,
+        "251": 30,
+        "29": 30,
+        "293": 30,
+        "42": 30,
+        "71": 30
+      },
+      "k": 30,
+      "median_loss_at_failure": 0.010340048346435482,
+      "selected_epochs": {
+        "101": 12,
+        "13": 3,
+        "137": 10,
+        "173": 16,
+        "211": 11,
+        "251": 7,
+        "29": 14,
+        "293": 7,
+        "42": 6,
+        "71": 22
+      },
+      "source": "rerun_without_early_stopping",
+      "status": "determined"
+    }
+  },
+  "execution_contract_sha256": "13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953",
+  "maximum_epochs": 50,
+  "measurement_plan_sha256": "40fed38dc4aeb2e6ae09795170fc8a870c02a54be2a45d21a3a18c6854b24b52",
+  "needs_extension": [],
+  "rule_sha256": "5949b9b7f29967579298f3833f9af36e91c4adb290c1bd2e95feb593d76fb1da",
+  "schema_version": 1,
+  "tolerance": 0.01,
+  "unit": "g1_table2_ecoli"
+}

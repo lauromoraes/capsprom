@@ -180,3 +180,24 @@ def test_measurement_release_pins_the_provisional_records_and_their_reruns(tmp_p
         assert approved.gate("measurement_enabled", ROOT / MEASUREMENT) == sha256_file(ROOT / MEASUREMENT)
         with pytest.raises(ValueError, match="does not open"):
             approved.gate("floor_fits_enabled", ROOT / MEASUREMENT)
+
+
+def test_final_k_records_determine_every_dataset_from_agreeing_reruns() -> None:
+    sensitivity = epoch_floor.load_sensitivity(ROOT / CONTRACT, ROOT)
+    records = ROOT / "manifests/provenance/epoch_floor_sensitivity_v1"
+    for unit, spec in sensitivity.units.items():
+        final = records / f"{unit}_k_final.json"
+        record = json.loads((final if final.exists() else records / f"{unit}_k_provisional.json").read_text())
+        provisional = json.loads((records / f"{unit}_k_provisional.json").read_text())
+        assert record["rule_sha256"] == sensitivity.rule_sha256 and record["needs_extension"] == []
+        assert list(record["datasets"]) == list(spec.datasets)
+        assert record["curves_sha256"] == provisional["curves_sha256"]
+        for dataset, item in record["datasets"].items():
+            assert item["status"] == "determined" and 1 <= item["k"] <= spec.maximum_epochs
+            extended = dataset in provisional["needs_extension"]
+            assert item["source"] == ("rerun_without_early_stopping" if extended else "strategy_a_inner_folds")
+            if not extended:
+                assert item["k"] == provisional["datasets"][dataset]["k"]
+            assert all(item["floor_epochs"][s] == max(item["selected_epochs"][s], item["k"]) for s in item["floor_epochs"])
+        if provisional["needs_extension"]:
+            assert "measurement_plan_sha256" in record

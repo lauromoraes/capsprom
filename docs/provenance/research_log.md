@@ -8305,3 +8305,46 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Registry.** `epoch-floor-sensitivity-v1-measurement` was added to
   `manifests/remote_jobs.json` as `running`.
 - **Duration.** About 9 h. The GPU stays reserved for this run.
+
+## R-319 · 2026-11-30 · Epoch-floor measurement: outcome and final K
+
+- **Run.** `run_floor_measure.sh` (code `5f4dabb`) ran from 2026-11-30T01:02:33Z to
+  08:04:13Z, 7 h 02 min of wall clock, and ended with exit 0. The estimate was about 9 h
+  (R-315). By unit:
+  - G3: 100 reruns in 31 min;
+  - G1 Table 2 *E. coli*: 50 in 22 min;
+  - G1 `cnnprom_usual`: 800 in 6 h 09 min.
+
+  All 950 reruns ran to 50 epochs with no error. Each one equals its stored curve on
+  every shared epoch, as the contract's equivalence check requires. The GPU was idle
+  afterwards.
+- **Return (owner instruction "Log and commit").** The three measurement plans and MLflow
+  stores were copied to `outputs/remote_snapshots/epoch_floor_sensitivity_v1/<unit>/`,
+  each hash-matched with the host: plans g3 `c12dd6fc…`, g1_table2_ecoli `40fed38d…`, and
+  g1_usual `4fc7eb4c…`. The run log came with them. The rerun checkpoints stay on the
+  host. The registry entry `epoch-floor-sensitivity-v1-measurement` is `completed`.
+- **Final K records (inner validation only; no test partition read).** Computed with
+  `run_epoch_floor_sensitivity.py k --measurement` and committed under
+  `manifests/provenance/epoch_floor_sensitivity_v1/`. The stored best epoch is kept, and
+  the rerun curves are used only for the extended datasets. Every dataset of every unit is
+  now `determined`.
+  - **G3** (`c90cb569…`). K is 3 to 49, median 10; 269 of 360 final fits change.
+    CDBProm *C. pneumoniae* has K 19 and CDBProm *H. pylori* has K 49.
+  - **G1 Table 2 *E. coli*** (`21f41af8…`). K is 30; all 10 fits change.
+  - **G1 Table 2 *B. subtilis*.** The provisional record (`e896fb9d…`) is final: K is 10,
+    and 9 of 10 fits change.
+  - **G1 `cnnprom_usual`** (`1cbaa92a…`). K is 2 to 50, median 11; 256 of 360 fits change.
+    Of the 16 extended datasets, 12 reach K 47 to 50: CDBProm *Anabaena*, *H. pylori*,
+    *P. aeruginosa*, and *Synechocistis*, and iPro-MP 01, 04, 06, 07, 08, 09, 11, 18,
+    and 19. The others are *S. typhimurium* 19, iPro-MP 05 17, and iPro-MP 12 18.
+- **Reading.** On many `cnnprom_usual` datasets the inner validation MCC stays within 0.01
+  of its best value up to epoch 50. The rule then sets the floor at or near the ceiling,
+  so the floor fits there train for up to 50 epochs on all rows. This is an observation
+  on the validation curves. It changes nothing in strategy A and is not a performance
+  claim.
+- **Tests.** `tests/test_epoch_floor_sensitivity_v1.py` checks that each final record has
+  the rule hash and lists every dataset as determined. It also checks that it keeps the
+  provisional K for datasets that were not extended, and that its floor epochs equal
+  max(selected, K).
+- **Next.** A floor-fit release that pins the four final records, with its cost from these
+  floor epochs.
