@@ -9595,3 +9595,24 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `manifests/remote_jobs.json`. The ledger records the contract and release hashes and
   `test_partitions_read: false`; 426 fold fits were done at 22:27 UTC.
 - **State.** No other gate, dataset, or partition changed; final fits need their own release.
+
+## R-361 · 2026-11-30 · Pilot Q v2 release authorized; homegpu01 worker launched
+
+- **Approval (project owner, 2026-11-30, "Aprovar o release").**
+  `configs/modeling_pilot_q_v2_release_v1.yaml` was set to authorized with
+  `training_enabled: true` in commit `ac6add0` (SHA-256 `6bc190f0…`).
+- **Snapshot.** The committed release was copied to `snapshot/configs/` (same hash), and
+  `SNAPSHOT_COMMIT` now also names `ac6add0`. The snapshot code stays at `7697d68`: `src`,
+  `scripts`, and `manifests` have no change between `7697d68` and `ac6add0`. `PilotQ.gate`
+  accepted the release on the snapshot.
+- **Opened.** `set-status modeling-pilot-q-v2 open` was run at about 22:25 UTC.
+- **homegpu01 worker.** Launched with `setsid nohup` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`:
+  - log: `~/capsprom_worker/jobs/modeling-pilot-q-v2.log`;
+  - exit-code file: `~/capsprom_worker/jobs/modeling-pilot-q-v2.exit` (atomic);
+  - PID: 3841.
+
+  It took lease `9fdc2e98…` on unit `cdbprom-chlamydophila-pneumoniae.orig-common-v1--Q0--s42`,
+  and fold 0 was accepted by the coordinator at 22:26:31 UTC (4 files).
+- **bioserver03 worker.** Not launched: the E15 screening (PID 193749) still holds the GPU.
+- **Pending.** A registry entry in `manifests/remote_jobs.json` for the worker loop.
+- **State.** Training of pilot Q v2 has started on `homegpu01`; no test partition is read.
