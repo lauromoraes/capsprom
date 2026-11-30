@@ -8396,3 +8396,26 @@ positives come from the reference, negatives from 1990s GenBank clones.
   screening (R-272). Before the start come the authorizing commit, the LF code archive
   verified in both run folders, and the registry entry.
 - **State.** Nothing was sent or started. No test evaluation.
+
+## R-322 · 2026-11-30 · Epoch-floor floor fits staged and started
+
+- **Instruction (project owner, 2026-11-30, "Commit and start").** The authorizing commit
+  is `4c5d34d` (R-320, R-321).
+- **Pre-checks.** The RTX 3060 was idle (0%, 1 MiB) and no capsprom process was running.
+- **Staging.**
+  - **Code.** The LF archive of `4c5d34d` was extracted into both run folders. In each,
+    949 files were verified, and `CODE_COMMIT` holds the full hash (the earlier one is
+    kept in `logs/`).
+  - **Data.** No data file was sent. The data match the materialization record in both
+    folders.
+  - **Per unit.** The release (`e0600060…`) was accepted for g3, g1_table2_ecoli,
+    g1_table2_bacillus, and g1_usual. Each unit's final K record matches its pin, and
+    every strategy-A final fit of each unit is complete. No floor job existed yet.
+- **Start.** `run_floor_fits.sh`, in the G1 run folder, started at 10:34:21 UTC
+  (pid 189706), disconnect-safe through `setsid nohup`. It runs g3, then g1_table2_ecoli,
+  g1_table2_bacillus, and g1_usual, and stops at the first failed unit. Its exit code goes
+  to `logs/exit_code_floor_fits`. After 90 s the G3 plan held 91 floor jobs reused from
+  strategy A, 4 completed floor fits, and 265 pending.
+- **Registry.** `epoch-floor-sensitivity-v1-floor-fits` was added to
+  `manifests/remote_jobs.json` as `running`.
+- **Duration.** About 3 h. The GPU stays reserved for this run.

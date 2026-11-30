@@ -1049,9 +1049,36 @@
       "started_at_utc": "2026-11-30T01:02:33Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/epoch_floor_sensitivity_v1/g3/floor",
+        "outputs/epoch_floor_sensitivity_v1/g1_table2_ecoli/floor",
+        "outputs/epoch_floor_sensitivity_v1/g1_table2_bacillus/floor",
+        "outputs/epoch_floor_sensitivity_v1/g1_usual/floor"
+      ],
+      "command": "./run_floor_fits.sh (for g3 in the G3 run folder, then g1_table2_ecoli, g1_table2_bacillus and g1_usual here: PYTHONPATH=src /usr/bin/time -v python scripts/run_epoch_floor_sensitivity.py floor --unit <unit> --release configs/epoch_floor_sensitivity_v1_floor_release_v1.yaml --device cuda)",
+      "configuration": "configs/epoch_floor_sensitivity_v1_floor_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_floor_fits",
+      "job_id": "epoch-floor-sensitivity-v1-floor-fits",
+      "last_checked_at_utc": "2026-11-30T10:37:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_floor_fits.log",
+      "notes": "R-320, R-321, R-322. Two run folders: g3 in /mnt/nupeb/dprom/capsprom_g3_local_study_v1, the G1 units here. Code commit 4c5d34d7 verified in both (949 files); data match the materialization record in both; the release was accepted and the final K record matched for each unit; strategy A complete in each unit. 544 new floor fits, 196 reused by checkpoint hash; no test file read. About 3 h. Must not share the GPU with any other run.",
+      "remote_process_id": 189706,
+      "result_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/epoch_floor_sensitivity_v1/g3/plan_state.json",
+        "outputs/epoch_floor_sensitivity_v1/g1_table2_ecoli/plan_state.json",
+        "outputs/epoch_floor_sensitivity_v1/g1_table2_bacillus/plan_state.json",
+        "outputs/epoch_floor_sensitivity_v1/g1_usual/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-30T10:34:21Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T10:30:00Z"
+  "updated_at_utc": "2026-11-30T10:37:00Z"
 }
