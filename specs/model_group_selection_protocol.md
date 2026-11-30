@@ -16,6 +16,13 @@ and selection.
 All runs so far are exploratory. They may inform the search spaces below, but they are not
 confirmatory evidence.
 
+**Later decisions not yet carried through the body (R-371).** The global setting described
+below is the pooled setting of R-149. R-180 superseded it with cluster-out transfer, and
+M-18 (R-261) reintroduced a global setting on `recon` as a secondary study (E15). M-19
+restored a searched CNN, G2b, for that setting only (E16). Where this text conflicts with
+those decisions or with `specs/modeling_methodology.md`, the decisions govern. The G2a
+anchor below is already updated.
+
 ## Research question
 
 Log R-149 reformulated the question. The thesis asks how the best capsule network found
@@ -48,7 +55,7 @@ the search.
 |---|---|---|---|
 | G0, cheap references | Logistic regression and XGBoost on k-mer features; other low-cost methods only if named in the G0 contract | What is the performance floor, and at what cost? | Small grid, per dataset (decision D2) |
 | G1, published CNN | CNNProm under `specs/cnnprom_published_architecture_baseline.md`, local and global | Where does this project stand against the literature? | None: architectures as published |
-| G2a, matched CNN | For the locked global G3 configuration, the CNN with the same convolutional stem, without capsules, at a matched parameter count | Does the capsule part add anything beyond its stem? | None: derived from the G3 lock |
+| G2a, matched CNN | For each locked local G3 configuration (R-180; experiment E4), and for the global CapsProm lock of the `recon` study (contrast E15-3, M-19d), the CNN built from it by rule D3: same stem and primary convolution, no capsules, matched parameter count | Does the capsule part add anything beyond its stem? | None: derived from the G3 lock |
 | G3, capsule networks | CapsProm variants from a frozen space (stem, primary capsules, output dimension, routing iterations and mode, decoder mode, learning rate) | What is the best a capsule network reaches under this protocol, locally and globally? | Adaptive search (TPE), local and global |
 
 G2a is a derived control, not a tuned CNN. It stays because the attribution question of
@@ -205,7 +212,7 @@ Fixed here, before any search:
 |---|---|---|
 | Primary | Local G3 against local G1 | Best capsule network per dataset against the CNN published for that dataset |
 | Primary | Global G3 against global G1 | Best pooled capsule network against the published CNN trained on the same pooled data |
-| Secondary | Global G3 against G2a | Effect of capsules over the same stem |
+| Secondary | Local G3 against its G2a (E4; anchor moved from the global lock by R-180) | Effect of capsules over the same stem |
 | Secondary | Local G3 against the best G0 member, chosen by inner MCC | Gain over the cheap floor, with cost reported |
 | Descriptive | Global G3 against local G3, and global G1 against local G1 | What pooling changes for each family |
 | Descriptive | Inner-fold scores of every G3 trial | Sensitivity of CapsProm to its hyperparameters |
@@ -235,8 +242,9 @@ mean that capsules beat convolutions. That question belongs to G2a.
   and its seed, K, S, the pruning rule, both settings, the epoch ceiling, seeds, and
   closed gates.
 - G1 has no search. Its execution contracts follow the common training contract.
-- G2a gets its contract only after the global G3 lock, because its architecture is
-  derived from it.
+- G2a gets its contract only after the G3 lock it is derived from, because its
+  architecture is derived from it: the local locks (E3) for E4, and the global `recon`
+  lock (E15 stage 2) for E15-3.
 - One campaign contract names the group contracts, the datasets, and the contrasts above,
   and pins evaluation protocol v5 or its successor.
 - Inputs, partitions, run seeds, and the neural epoch rule shared by all groups live in

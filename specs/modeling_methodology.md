@@ -70,7 +70,7 @@ criterion do not (`specs/cnnprom_published_architecture_baseline.md`, caveats 1 
 | CNNProm `cnnprom_table2`, `cnnprom_usual` (**G1**) | Literature baseline; comparator of both primary contrasts | Common protocol | R-122, R-123, R-149, R-173 | `CnnProm`, `CnnPromLayered` | E. coli pilot folds and final fits; final-fit pilot |
 | Logistic regression and XGBoost on k-mer features (**G0**) | Cheap floor, with cost | Common protocol | R-147 (per-dataset grids); M-6 (R-345) | Classical runners | Fixed-hyperparameter runs only; grid contract approved (`configs/g0_local_grid_v1.yaml`, R-345, R-350); grid runner `g0_grid.py` (R-349), not run |
 | GC-only reference | Composition floor for each panel | Diagnostic | R-052, pilot contract | `pilot_classical.py` | E. coli pilot folds |
-| Matched CNN (**G2a**) | Same stem as the locked G3, no capsules, matched parameters: attributes a difference to the capsule part | Ablation | R-149; anchor moved to the local lock (R-180); matching rule deferred (R-148) | No | No |
+| Matched CNN (**G2a**) | Same stem as the locked G3, no capsules, matched parameters: attributes a difference to the capsule part | Ablation | R-149; anchor moved to the local lock (R-180, E4); a second instance on the global `recon` lock (E15-3, M-19d); matching rule D3 decided (R-263, R-264) | No | No |
 | Uniform-routing CapsProm | Routing-by-agreement against equal coupling | Ablation | Kept as an ablation (R-151) | `routing_mode: uniform` | Development diagnostics only |
 | `cnn_control` | Minimal CNN of the learnability diagnostics | Diagnostic | Development only | Yes | Learnability runs |
 | Legacy CapsProm-1C | The original one-output-capsule model | Reproduction (historical) | Roadmap decision; `specs/capsprom_reproduction.md` | Yes | Smoke runs |
@@ -386,7 +386,7 @@ Decided unless marked.
 | --- | --- | --- | --- | --- |
 | G0 | Proposed grid: logistic regression `C ∈ {0.01, 0.1, 1, 10}`; XGBoost `max_depth ∈ {3, 4, 6}` × `n_estimators ∈ {300, 600}` × `learning_rate ∈ {0.05, 0.1}`; features fixed at R4a `k = 3` plus R4b | Exhaustive grid per dataset, mean inner MCC; logistic regression standardized within each fit; family lock within 0.005, cheapest first; best member by inner MCC | 4 + 12 configurations × 5 folds per dataset, CPU on bioserver04 | Scope decided (R-147); grid decided (M-6, R-345); contract approved (`configs/g0_local_grid_v1.yaml`, R-350); runner written (R-349); no release; v1 grid run (R-364); v2 primary approved (`configs/g0_local_grid_v2.yaml`, R-367, R-368) |
 | G1 | Nothing | – | – | Decided (R-149) |
-| G2a | Nothing; derived from the local G3 lock | – | – | Matching rule open (D3, R-148; M-7) |
+| G2a | Nothing; derived from the local G3 lock (E4) and from the global `recon` lock (E15-3) | – | – | Matching rule decided (D3, R-263, R-264; M-7) |
 | G3 | Stem filters and kernel; primary channels, dimension, kernel, stride; routing iterations and gradient mode; learning rate; batch size | Screening (scrambled Sobol, 64 points, fold 0) to freeze the space, then Optuna TPE, multivariate, sequential, with fold pruning | K = 50 trials per study, S = 10 unpruned start-up trials, one study per dataset | Decided (R-151, R-152, R-155); screenings v1 to v3 run and space frozen (`configs/capsprom_g3_frozen_space_v1.yaml`, R-279); no starting trial (R-280); search core `search.py` and local driver `g3_local.py` written (R-282); Optuna declared in `requirements/base.txt` |
 | Ablations and variants of Part 2 | Nothing by default (next section) | – | – | Proposed |
 

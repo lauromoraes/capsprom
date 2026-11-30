@@ -9838,6 +9838,46 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next (owner).** Authorize the release; then copy it to the host, check its hash, register
   the job, and start the grid. Nothing was fitted.
 
+## R-371 · 2026-11-30 · Residual stem axis for the global G3 search (proposal)
+
+- **Request (project owner, 2026-11-30).** After a discussion of whether ResNets suit the
+  project: "rascunhe a opção 2 como proposta de eixo do G3". A ResNet as its own comparator
+  group was set aside, because it is a tuned modern CNN outside the R-149 question and it
+  would add test contrasts.
+- **Draft.** `specs/g3_residual_stem_axis_proposal.md`.
+  - **Architecture.** `stem_residual_blocks` B ∈ {0, 1, 2}: basic blocks of width F, kernel
+    3, padding 1, no normalization, between the stem convolution and the primary capsules.
+    B = 0 is exactly the current CapsProm.
+  - **Scope.** E15 only, through a targeted residual screening of the E15 stage-1 lean set,
+    patterned on the stride screening v3 (F-221). The admission rule is the median paired
+    difference against B = 0 being at least −0.01. E3 is out of scope because its space is
+    frozen and has been run.
+  - **Consequences.** D3 must carry the blocks into G2a. Equal effort suggests the same axis
+    in the E16 CNN space; that is an owner decision.
+  - **Inconsistency found.** `specs/model_group_selection_protocol.md` anchors G2a on the
+    global G3 lock; `specs/modeling_methodology.md` (R-180) anchors it on the local lock.
+- **G2a anchor reconciled (project owner, "sim, resolva a âncora do G2a").** The specs do not
+  disagree on a decision. The group protocol was never updated after R-149. The decisions in
+  force:
+  - R-180 moved the anchor of the primary-setting G2a to the local G3 locks (experiment E4);
+  - M-19d (R-261) added a second instance, the matched CNN of the global `recon` CapsProm lock
+    (contrast E15-3);
+  - D3 (R-263, R-264) is the matching rule for both (`matched_cnn_rule_d3`, "applies to E15-3
+    and E4").
+
+  Editorial changes only, with no new decision:
+  - `specs/model_group_selection_protocol.md`: G2a row, the secondary G2a contrast, and the
+    G2a contract timing. A status note says that R-180, M-18, and M-19 are not yet carried
+    through the rest of the body and govern where it conflicts.
+  - `specs/modeling_methodology.md`: the roster and tuned-family rows of G2a name both
+    instances and mark D3 as decided.
+  - The proposal: an E15-only residual axis reaches E15-3 but not E4.
+- **Follow-up.** The body of the group protocol still describes the pooled global setting of
+  R-149 and says there is no searched CNN group. A full revision against R-180, M-18, and M-19
+  is pending.
+- **State.** No contract, code, run, or gate changed. The E15 stage-1 screening is untouched.
+  No test partition was read.
+
 ## R-372 · 2026-11-30 · E16 study contract v2 drafted with the stage-1 sample
 
 - **Request (project owner, "Yes, E16 successor").** The successor of the E16 contract that
