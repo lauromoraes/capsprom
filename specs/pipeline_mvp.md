@@ -47,7 +47,7 @@ The first implementation should support:
 Out of scope for the first implementation:
 
 - DNA-BERT embeddings.
-- Full multi-head deep learning training, beyond defining the input contract.
+- Full multi-branch deep learning training, beyond defining the input contract.
 - Capsule networks.
 - Sparse routing.
 - Full hyperparameter optimization.

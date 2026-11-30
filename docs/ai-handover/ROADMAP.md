@@ -19,7 +19,7 @@
 1. Expand basic CapsProm training-only folds/seeds/datasets through bounded releases while preserving predeclared rules.
 2. Complete the frozen final-refit/test implementation and fixtures, but keep execution disabled until the design and campaign are ready.
 3. Predeclare the basic-CapsProm versus classical comparison using dependency clusters and multiplicity controls.
-4. Design, version, and independently review embedding/multi-head comparisons; do not retrofit them into the one-hot baseline.
+4. Design, version, and independently review embedding/multi-branch comparisons; do not retrofit them into the one-hot baseline.
 5. Produce thesis-ready results only after evidence classification and provenance review.
 
 Each P2 item completes only with versioned contracts, passing tests, hash-linked state/MLflow artifacts, and a report that distinguishes exploratory from confirmatory evidence.

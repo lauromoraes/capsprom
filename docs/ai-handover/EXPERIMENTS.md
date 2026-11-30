@@ -15,7 +15,7 @@
 | GPU v4 bounded tranche | Five folds completed for Chlamydophila seed 13 | `configs/capsprom_basic_canonical_gpu_execution_v4.yaml`, `configs/capsprom_campaign_release_v3.yaml`, `docs/capsprom_v4_seed13_training_report.md`, remote registry | Review readiness; a new release is required for more work |
 | Full 18-dataset CapsProm campaign | Planned and blocked | evaluation/canonical contracts and plan state | Do not execute without bounded release |
 | Final refits/external tests | Not released | gates remain closed | Keep structurally unavailable |
-| Embedding/multi-head ablations | Not implemented/executed | status documented in `docs/capsprom_embedding_ablation_status.md` | Predeclare only after baseline boundary is stable |
+| Embedding/multi-branch ablations | Not implemented/executed | status documented in `docs/capsprom_embedding_ablation_status.md` | Predeclare only after baseline boundary is stable |
 | GraphPro reconstruction/training | Deferred | `configs/graphpro_deferral_policy_v1.yaml` | No work without explicit decision |
 
 ## Consolidated classical result

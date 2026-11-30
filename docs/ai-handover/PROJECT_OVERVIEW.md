@@ -22,7 +22,7 @@ The eight GraphPro identities are excluded and deferred by `configs/graphpro_def
 
 - Test outcomes must not select features, models, epochs, thresholds, or execution policy.
 - Exact-sequence cleanliness does not prove biological label validity.
-- One-hot basic CapsProm is the current canonical architecture boundary. Learned embeddings and multi-head variants require new identities and contracts.
+- One-hot basic CapsProm is the current canonical architecture boundary. Learned embeddings and multi-branch variants require new identities and contracts.
 - No final-fit or external-test CapsProm evaluation is released.
 - Confirmatory ranking remains disabled in `configs/evaluation_protocol_v3.yaml`.
 - GraphPro work cannot resume without a new explicit project decision.

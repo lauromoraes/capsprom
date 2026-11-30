@@ -136,7 +136,7 @@ never the bare word:
 | **Multi-output heads** | One trunk with two or more outputs trained jointly (for example classification plus reconstruction, or plus an auxiliary task) | The decoder was the only case; it is disabled (roadmap). None proposed |
 | **Multi-head attention** | An attention layer with several heads, inside a branch or as a fusion mechanism | Not designed; A-CapsProm is undefined |
 
-M-3 asks whether thesis text adopts "multi-branch" and keeps `multi_head` only as the
+M-3 is decided (R-329): thesis and repository text use "multi-branch", and `multi_head` stays only as the
 existing configuration key. Frozen contracts are not edited either way.
 
 The two class capsules of CapsProm are one output head with one capsule per class, not
@@ -740,7 +740,7 @@ these or needs a design that does not exist.
 | --- | --- | --- |
 | M-1 | CNNProm `orig-pub` replay | Add one for the two prokaryotic Table 2 datasets, labeled not comparable with common-protocol results |
 | M-2 | Fine-tuned DNA-BERT, iPro-MP, EDEN | Defer DNA-BERT to a named later stage; decide whether iPro-MP is retrained; drop EDEN unless a design is written |
-| M-3 | Vocabulary | "Multi-branch" in text; `multi_head` only as the existing key |
+| M-3 | Vocabulary | **Decided (R-329):** "multi-branch" in text; `multi_head` only as the existing configuration key; "multi-head" is kept only for attention |
 | M-4 | Rank of the physicochemical tables and subsets | **Decided (R-226), computed (F-212):** all 38 properties; rank 12, so A3 is a real constraint |
 | M-5 | Auxiliary output heads | None |
 | M-6 | G0 grid | The grid of Part 3, features fixed |

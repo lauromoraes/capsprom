@@ -65,7 +65,7 @@ Current state:
   files containing 1,828,924 sequences.
 - K-mer frequency, one-hot, physicochemical, GC/skew, PseKNC, and DNA-BERT
   feature interfaces are implemented.
-- Concatenated classical inputs and named multi-head inputs are supported.
+- Concatenated classical inputs and named multi-branch inputs are supported.
 - Feature and EDA tests are in place; broader data-pipeline regression tests
   remain to be added.
 
@@ -297,8 +297,8 @@ Current state:
   The resulting campaign requires 1,560 fits before retries; external-test
   execution remains disabled.
 - Completed: specify the architecture boundary for learned embeddings and
-  multi-head inputs. The current basic CapsProm accepts only one-hot tensors;
-  embedding and multi-head variants are separate future models and cannot
+  multi-branch inputs. The current basic CapsProm accepts only one-hot tensors;
+  embedding and multi-branch variants are separate future models and cannot
   silently redefine the baseline.
 - Next: implement and fixture-test per-dataset fold-manifest generation plus
   resumable dataset/seed/fold orchestration while keeping the final test stage
@@ -353,7 +353,7 @@ Current state:
   123.5 CPU hours before validation and orchestration overhead, so individual
   fits are feasible but campaign scheduling remains a separate decision.
 - Completed: define a fold-safe explainability protocol for classical,
-  convolutional/capsule, embedding, multi-head, and contextual models. Add and
+  convolutional/capsule, embedding, multi-branch, and contextual models. Add and
   fixture-test auditable convolution-activation windows, PFM/PPM matrices, SVG
   sequence logos, coordinate mapping, artifact hashes, and MLflow child-run
   association. These fixtures validate infrastructure, not biology.

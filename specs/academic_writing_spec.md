@@ -111,7 +111,7 @@ text should include one or more explanatory diagrams. This is especially
 recommended for encodings whose mechanism is not immediately visible from the
 sequence string alone, such as k-mer tokenization, physicochemical lookup
 matrices, PseKNC sequence-order correlations, DNA-BERT tokenization/embedding,
-and multi-head feature fusion.
+and multi-branch feature fusion.
 
 Feature diagrams may be original schematic diagrams inspired by the method
 described in the source literature, but they must not reproduce copyrighted

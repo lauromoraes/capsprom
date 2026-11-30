@@ -8683,3 +8683,17 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The draft's first blocker, the missing test stage, is now met, but the draft is not
     edited here. Its blockers and outputs are to be updated when it is authorized.
   - The protocol gate and the owner decision on timing remain open.
+
+## R-329 · 2026-11-30 · M-3 decided: "multi-branch" in text
+
+- **Decision (project owner, 2026-11-30, "Aplique").** Point M-3 of
+  `specs/modeling_methodology.md` is adopted as proposed.
+  - Prose in specs and docs says "multi-branch" (multi-input) for a model with several
+    named representations, each with its own branch before a named fusion point.
+  - `multi_head` stays only as the existing configuration key (`input_mode: multi_head`,
+    `combination_mode: multi_head`). No key, code path, or frozen contract changes.
+  - "Multi-head" is kept only for attention with several heads.
+- **Applied.** The bare "multi-head" or "Multi-head" in prose was replaced in specs and
+  docs. It is left unchanged in "multi-head attention", in the vocabulary paragraph that
+  explains the literature meaning, and in the research log and findings register, which
+  keep their history. The M-3 row and the vocabulary paragraph now record the decision.

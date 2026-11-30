@@ -176,7 +176,7 @@ flowchart TD
         FIT -- "no" --> CMB
         FT1 --> CMB{"Model family"}
         CMB -- "classical: logistic, XGBoost" --> O1["combination_mode: concatenate; flattened vector"]:::out
-        CMB -- "neural multi-head" --> O2["input_mode: multi_head; named blocks, explicit fusion"]:::out
+        CMB -- "neural multi-branch" --> O2["input_mode: multi_head; named blocks, explicit fusion"]:::out
         CMB -- "basic CapsProm baseline" --> O3["one_hot k=1 only: tensor batch x 81 x 4"]:::out
     end
 
@@ -207,7 +207,7 @@ one; green nodes are model-ready outputs.*
 | Pair classification | eligible / four non-eligible classes | only eligible pairs are admitted |
 | Encoding | six families | k constraints from the feature architecture |
 | DNA-BERT mode | frozen / trainable | cached by hash / fitted inside each fold |
-| Model family | classical / multi-head / basic CapsProm | concatenate / named blocks / `81 x 4` one-hot |
+| Model family | classical / multi-branch / basic CapsProm | concatenate / named blocks / `81 x 4` one-hot |
 
 ## Sources
 

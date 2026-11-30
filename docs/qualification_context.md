@@ -115,7 +115,7 @@ project should preserve at least the following feature directions:
 - Selectable subsets of physicochemical properties, rather than forcing every
   property into every experiment.
 - Feature combination strategies, including flat concatenation for classical
-  models and multi-head inputs for deep neural architectures.
+  models and multi-branch inputs for deep neural architectures.
 
 This is directly consistent with the current feature architecture implemented in
 `src/capsprom/features/`.

@@ -20,7 +20,7 @@ MLflow runs whose names begin with `capsprom-`. The MLflow database contains no
 run name matching an embedding CapsProm experiment.
 
 The generic feature layer implements one-hot k-mer matrices, including a tested
-`k=2` encoder, named multi-head mappings, and a DNA-BERT feature encoder. These
+`k=2` encoder, named multi-branch mappings, and a DNA-BERT feature encoder. These
 capabilities do not create a trainable token embedding and are not connected to
 the current CapsProm input. `configs/example_experiment.yaml` is an example of
 feature configuration, not evidence of execution.

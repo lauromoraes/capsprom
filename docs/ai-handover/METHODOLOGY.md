@@ -21,7 +21,7 @@ The active protocol is `configs/evaluation_protocol_v3.yaml`, backed by `specs/s
 
 Training-only controls selected a stability-first setting: learning rate 0.0001, maximum 30 epochs, patience 15, decoder disabled, and the compatible runner contract. The five-epoch warm-up and tested exponential decay were rejected; 60 epochs did not improve the 30-epoch checkpoints. This is a development decision based on inner-training stability, not external-test performance.
 
-The canonical model currently accepts one-hot k=1 tensors. Trainable embeddings, physicochemical initialization, multi-head variants, attention, and SparseCapsProm are separate future model identities. They cannot silently replace the baseline.
+The canonical model currently accepts one-hot k=1 tensors. Trainable embeddings, physicochemical initialization, multi-branch variants, attention, and SparseCapsProm are separate future model identities. They cannot silently replace the baseline.
 
 ## Tracking and reproducibility
 

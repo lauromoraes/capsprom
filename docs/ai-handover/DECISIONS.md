@@ -9,7 +9,7 @@ This is a concise index; detailed rationale remains in versioned specs and `docs
 - **GraphPro:** exclude all eight identities, preserve artifacts without relabeling, and defer the entire line until a new explicit decision.
 - **Statistical design:** MCC primary; five-fold training-only selection; ten predeclared stochastic seeds; dependency clusters are the across-dataset units; never treat folds or seeds as independent datasets.
 - **Basic CapsProm stability:** freeze fixed learning rate 0.0001, 30 epochs, patience 15, and decoder disabled for the current baseline. Reject tested warm-up and decay schedules.
-- **Architecture boundary:** one-hot k=1 basic CapsProm is distinct from future embedding, multi-head, attention, or sparse variants.
+- **Architecture boundary:** one-hot k=1 basic CapsProm is distinct from future embedding, multi-branch, attention, or sparse variants.
 - **Campaign safety:** deterministic manifests, atomic state, resumable checkpoints, filesystem locks, explicit releases, and structurally closed final-test gates.
 - **Remote policy:** local-first; use remote hosts only for explicitly authorized campaign-scale work and synchronize minimal immutable snapshots.
 - **Current release:** only Chlamydophila seed 13 folds 0-4 were released under v4/release v3. Completion does not release another seed, final refit, or external test.

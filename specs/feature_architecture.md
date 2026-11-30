@@ -49,7 +49,7 @@ Recommended diagram candidates for the current project are:
 - PseKNC construction from k-mer frequencies and $\theta_{i,d}^{(k)}$ to
   $Q_i^{(k,\lambda,w)}$.
 - DNA-BERT tokenization, transformer encoding, and pooling to $B_i$.
-- Multi-head fusion from named feature blocks to a classifier input.
+- Multi-branch fusion from named feature blocks to a classifier input.
 
 ## Canonical Physicochemical References
 
@@ -167,7 +167,7 @@ Deep neural networks:
 DNA-BERT can be used in two distinct roles in this project:
 
 - As a feature encoder, where `zhihan1996/DNA_bert_6` produces sequence-level
-  embeddings consumed by classical classifiers or multi-head neural models.
+  embeddings consumed by classical classifiers or multi-branch neural models.
 - As a classifier baseline, where DNA-BERT is fine-tuned with a promoter versus
   non-promoter classification head during the model-development phase.
 
@@ -182,7 +182,7 @@ BERT-hybrid variants must allow more than one feature source. At minimum, the
 architecture interface should support:
 
 - Single-input mode for one feature block.
-- Multi-head mode for two or more feature blocks.
+- Multi-branch mode for two or more feature blocks.
 - Named input mapping from configuration to model branch.
 - Explicit fusion strategy.
 - MLflow logging of all active feature blocks, reference files, and pretrained embedding model identifiers.
@@ -200,4 +200,4 @@ encoding dinucleotide/trinucleotide property matrices, k-mer frequency vectors,
 one-hot matrices, GC content/skew descriptors, PseKNC descriptors for PseDNC and
 PseTNC experiments, optional DNA-BERT embeddings, strict DNA sequence
 validation, feature-block construction from configuration mappings, flattened
-vector outputs, and named multi-head input mappings.
+vector outputs, and named multi-branch input mappings.

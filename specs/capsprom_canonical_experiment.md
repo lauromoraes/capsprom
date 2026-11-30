@@ -18,8 +18,8 @@ selects checkpoints by inner-validation MCC, using validation loss only to
 break exact MCC ties.
 
 The baseline input interface is intentionally narrow. Although the feature
-pipeline can produce named multi-head mappings, the current `CapsProm.forward`
-method accepts only a tensor with shape `[batch, 81, 4]`. Multi-head features
+pipeline can produce named multi-branch mappings, the current `CapsProm.forward`
+method accepts only a tensor with shape `[batch, 81, 4]`. Multi-branch features
 and trainable embeddings are therefore separate model families rather than
 silent changes to basic CapsProm.
 
@@ -111,7 +111,7 @@ small predeclared embedding dimension. It is named `Embedding-CapsProm`, not
 basic CapsProm, and must be compared against the frozen one-hot baseline under
 the same datasets, seeds, selection rule, and training budget.
 
-Multi-head CapsProm variants require explicit branches and fusion:
+Multi-branch CapsProm variants require explicit branches and fusion:
 
 - Sequence-aligned matrices, such as physicochemical profiles, may use an
   independent convolutional or capsule branch before late fusion.
@@ -122,7 +122,7 @@ Multi-head CapsProm variants require explicit branches and fusion:
   head is the minimal control; attention or routing-based fusion is a later
   architectural hypothesis.
 
-No embedding or multi-head result may redefine the basic CapsProm baseline.
+No embedding or multi-branch result may redefine the basic CapsProm baseline.
 These variants are evaluated only after the canonical one-hot execution is
 operational and its contracts are frozen.
 
@@ -141,7 +141,7 @@ values, which measures the additional value of task-specific adjustment. Both
 must be compared with a randomly initialized trainable embedding of identical
 dimension and architecture. Possible integration points are replacement of the
 one-hot input before the first convolution, a separate sequence-aligned branch
-in a multi-head model, or initialization of primary token projections. The
+in a multi-branch model, or initialization of primary token projections. The
 reference TSV hash, property order, normalization, token vocabulary, trainable
 flag, and fold-local training provenance must be recorded. This ablation is
 planned only; no implementation, configuration, MLflow run, or result currently
@@ -223,7 +223,7 @@ new computational bottleneck of this campaign. It is not a retrospective
 benchmark of logistic regression or XGBoost, whose complete canonical runs
 already provide measured runtime evidence. The CNN control should use the same
 measurement harness if promoted beyond development diagnostics. Embedding,
-multi-head, and contextual variants require separate feasibility contracts only
+multi-branch, and contextual variants require separate feasibility contracts only
 after their architectures exist; this checkpoint does not authorize their jobs.
 
 Version 1 uses reproducible balanced synthetic strict-DNA sequences with the

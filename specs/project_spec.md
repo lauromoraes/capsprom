@@ -124,7 +124,7 @@ The implementation should expose encoders through a common interface so that
 models and experiments can switch encodings through YAML configuration.
 Experiments must also support feature combinations. Classical models may
 receive flattened concatenated feature vectors, while deep neural networks must
-be able to receive named feature blocks as independent inputs for multi-head or
+be able to receive named feature blocks as independent inputs for multi-branch or
 multi-branch architectures before feature fusion.
 
 ## Model Requirements
