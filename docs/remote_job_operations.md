@@ -62,12 +62,13 @@ be off, asleep, or have its WSL instance stopped at any time, and every remote
 process ends when that happens. Use it to add GPU throughput, never as the only
 place a campaign can run.
 
-- **What runs there.** Units of `bioserver03` campaigns, reserved through the lease
-  protocol of `specs/distributed_execution.md` once it is implemented. Until then, only
-  synthetic benchmarks and accelerator checks.
+- **What runs there.** Units of `bioserver03` campaigns registered for sharing, reserved
+  through the lease protocol of `specs/distributed_execution.md`.
 - **Access to the coordinator.** `ssh bioserver03` from `homegpu01` uses the worker key
   `~/.ssh/capsprom_bioserver03_worker`, which can only run the commands of
-  `scripts/coordinator_ssh_gate.sh` (today only `ping`); see `specs/distributed_execution.md`.
+  `scripts/coordinator_ssh_gate.sh` (the seven worker commands of
+  `specs/distributed_execution.md`). A worker loop is started with
+  `python -m capsprom.distributed.worker --coordinator ssh:bioserver03 ...` as a persistent job.
 - **Launch.** As on the other hosts: `setsid nohup`, a declared log, an exit-code
   file written by atomic replacement, and a registry entry with
   `"server": "homegpu01"`. The working directory is

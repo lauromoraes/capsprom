@@ -2,9 +2,10 @@
 
 ## Status and scope
 
-Draft (log R-337). The owner fixed the design decisions on 2026-11-30. No coordinator or
-worker code exists yet, and no campaign uses this protocol. Nothing here changes a frozen
-contract, a gate, or a running campaign.
+Draft (logs R-337, R-347, R-351). The owner fixed the design decisions on 2026-11-30. The
+coordinator and the worker are implemented and were checked with a synthetic campaign
+between `bioserver03` and `homegpu01`; no research campaign uses them yet. Nothing here
+changes a frozen contract, a gate, or a running campaign.
 
 This protocol lets several hosts share the work of one campaign. `bioserver03` defines and
 keeps every campaign. Worker hosts reserve batches of its pending work, run them, and return
@@ -84,44 +85,70 @@ The analysis compares arms paired by (dataset, seed). So every unit of a block
 host and one environment.
 
 - The first lease of any unit of a block assigns the block to that host. The assignment is
-  stored in `<campaign>/blocks.json`.
+  stored in `blocks.json`.
 - Only that host may lease the other units of the block.
-- A block whose host has completed no fold of it may be released back to the pool after
-  the host has held no live lease on it for the contract's `block_release_hours`.
-- A block with at least one completed fold stays with its host. Moving it means rerunning
+- A block with no completed job may be released back to the pool after its host has held
+  no live lease on it for the campaign's `block_release_hours`.
+- A block with at least one completed job stays with its host. Moving it means rerunning
   the whole block on another host. That needs an owner decision recorded in the log, and
   the superseded results are kept, not deleted.
 
-Every fold result records `host`, `environment_id`, GPU name, and driver. The analysis can
-then show the host of each block.
+Every job result records `host`, `environment_id`, and the worker's Python, PyTorch, and
+GPU. The analysis can then show the host of each block.
 
 ## Lease protocol
 
-All coordinator state changes take an exclusive `flock` on `<campaign>/coordinator.lock`
-and use atomic replacement.
+Code: `src/capsprom/distributed/coordinator.py`. The coordinator root is
+`/mnt/nupeb/dprom/coordinator`. Every state change takes an exclusive `flock` on
+`campaigns/<id>/coordinator.lock` and writes by atomic replacement.
 
-1. **Claim.** The worker calls the coordinator over SSH. The coordinator picks the first
-   pending unit in plan order that (a) has no live lease, and (b) belongs to a block that is
-   unassigned or assigned to this host. It then writes
-   `<campaign>/leases/<unit_key>.json` with the lease id, host, `environment_id`, contract
-   and release hashes, `issued_at`, and `expires_at`, and returns the unit key and the list
-   of completed folds.
-2. **Heartbeat.** The worker renews `expires_at` every 5 minutes. The default time to live
-   is 30 minutes.
-3. **Fold return.** After each fold, the worker sends the fold's job folder and a SHA-256
-   manifest to `<campaign>/inbox/<lease_id>/`. Under the lock, the coordinator checks the
-   contract hash, the release hash, the unit key, and the manifest. It then copies the job
-   folder into the campaign tree and marks the fold `completed` in `plan_state.json`, with
-   `host`, `environment_id`, `lease_id`, `mlflow_store`, and `mlflow_run_id`.
-4. **Close.** After the last fold, the worker returns the batch's MLflow store, which the
-   coordinator keeps as `<campaign>/mlflow/<host>/<lease_id>.db`, and the lease is closed.
-5. **Expiry.** A lease past `expires_at` is dead. Its completed and returned folds stay
-   completed. The unit becomes claimable again, by the same host only (affinity), and
-   resumes at the first fold not completed. A fold that finished on the worker but was not
-   returned is rerun. The worker discards it when it sees that its lease is dead.
+0. **Register (owner, on the coordinator).** `register <id> --spec <json>` names:
+   - the plan and the output folder;
+   - the files a worker needs (`files_root`, `worker_files`);
+   - the pool and the `environment_id`;
+   - the runner (`run`: runner, config, release, device);
+   - the lease time to live (default 30 min) and the block release window (default 12 h).
+
+   A block that already has completed jobs is assigned to the job's `host`, or to the
+   coordinator for jobs run before sharing. `set-status <id> paused|open` stops or resumes
+   claims. `status <id>` reports completion by host, live leases, and blocks.
+1. **Claim.** If the worker already holds a live lease, the coordinator returns it.
+   Otherwise it picks the first unit in plan order that:
+   - has a pending job;
+   - has no live lease;
+   - belongs to a block that is unassigned, assigned to this worker, or releasable.
+
+   It writes `leases/<lease_id>.json` and returns the unit entry, the plan header, and the
+   `run` block. A worker outside the pool, or with another `environment_id`, is refused.
+2. **Heartbeat.** The worker renews `expires_at` every 5 minutes while a job runs. A refused
+   heartbeat means the lease is dead, and the worker stops the job.
+3. **Return.** After each job, the worker sends a tar on standard input. It holds:
+   - a manifest: lease, unit, job, contract hash, the job's plan entry, and the SHA-256 of
+     every file;
+   - the files the job created or changed;
+   - a copy of the lease's MLflow store.
+
+   Under the lock, the coordinator checks that:
+   - the lease is alive and belongs to this worker;
+   - the unit, the job, and the contract hash match;
+   - every hash matches.
+
+   It refuses absolute or `..` paths (the tar is unpacked with the `data` filter), and it
+   refuses to overwrite a file that another unit returned. It then:
+   - copies the files into the output folder;
+   - stores the MLflow copy as `mlflow/<worker>/<lease_id>.db`;
+   - marks the job completed in `plan_state.json`, with `host`, `environment_id`,
+     `lease_id`, `mlflow_store`, `files_sha256`, the worker's Python, PyTorch, and GPU, and
+     `returned_at`.
+
+   A repeated identical return is a no-op.
+4. **Close or release.** `close` ends a lease whose unit has no pending job. `release`
+   hands an unfinished unit back (used by `DRAIN`). The block keeps its host in both cases.
+5. **Expiry.** A lease past `expires_at` is dead. Returned jobs stay completed. A job that
+   finished on the worker but was not returned is rerun when the unit is claimed again.
 
 An unreachable worker therefore never blocks the coordinator. The coordinator never waits
-on a worker, and the worker never holds the only copy of a completed fold for longer than
+on a worker, and the worker never holds the only copy of a completed job for longer than
 one return.
 
 ## Worker access
@@ -134,44 +161,79 @@ installed with `restrict` and a forced command:
 restrict,command="/mnt/nupeb/dprom/coordinator/bin/coordinator_ssh_gate.sh <worker>" ssh-ed25519 ...
 ```
 
-So the key gets no shell, no terminal, no port forwarding, and no `scp` or `sftp`. It can run
-only the commands that `scripts/coordinator_ssh_gate.sh` lists, and every request, allowed or
-refused, is logged to `/mnt/nupeb/dprom/coordinator/gate.log`. The deployed gate must match
-the repository file by SHA-256. A new worker host gets its own key and an entry naming it.
+So the key gets no shell, no terminal, no port forwarding, and no `scp` or `sftp`.
+
+- **Accepted commands:** `ping`, `snapshot`, `claim`, `heartbeat`, `release`, `close`, and
+  `return`, each with its exact number of words.
+- **Word format:** every word must match `[A-Za-z0-9][A-Za-z0-9._-]*`.
+- **Execution:** the gate runs the coordinator with a fixed interpreter, code folder
+  (`/mnt/nupeb/dprom/coordinator/code/src`), root, and worker name. Owner commands are
+  never reachable through it.
+- **Log:** every request, allowed or refused, goes to
+  `/mnt/nupeb/dprom/coordinator/gate.log`.
+
+The deployed gate must match the repository file by SHA-256. A new worker host gets its own
+key and an entry naming it.
 
 ## Worker execution
 
-- The worker keeps a campaign snapshot: the code at the commit named by the contract, the
-  contract and release, and the materialized inputs, verified against the plan's hashes
-  before the first lease.
-- For each lease, it builds a local output folder holding a read-only copy of the unit's
-  plan entry. It calls the campaign runner's `run_unit` for that key with
-  `device: cuda`, its own MLflow store, and the release. The runner's own gate and
-  per-fold atomic state apply unchanged.
-- The worker loop stops when no claimable unit is left, on a `drain` file, or when the host
-  shuts down. It never polls a campaign whose release is not open.
+Code: `src/capsprom/distributed/worker.py` and `unit.py`.
 
-## Runner interface
+```
+python -m capsprom.distributed.worker --campaign <id> --name <worker> \
+    --environment capsprom-py313-torch2130-cu126 --coordinator ssh:bioserver03 \
+    --workdir ~/capsprom_worker
+```
 
-The pilot P, pilot Q, learning-rate sweep, and final-fit pilot runners already expose
-`run_unit(..., key)` over a `plan_state.json` with per-fold status. That is more than three
-workflows, so one adapter is justified. A runner joins the protocol by giving:
+On the coordinator itself, `--coordinator local:/mnt/nupeb/dprom/coordinator` calls the
+same commands without SSH.
 
-- `unit_keys(plan)`: units in plan order, with their pending folds;
-- `block_of(unit)`: the paired-block key (dataset, seed);
-- `run_unit(key, output_dir, device, tracking_uri, release)`;
-- `fold_job_dir(unit, fold)`: the folder returned per fold.
+- **Snapshot.** Before the first claim, the worker fetches `worker_files` as a tar with a
+  hash manifest, verifies every file, and keeps it as `<workdir>/<id>/root`. When the
+  snapshot has `src/`, jobs run with that code (`PYTHONPATH`). The code is then the one the
+  campaign pins, not the worker's own checkout.
+- **One job per process.** For each pending job, the worker writes a local
+  `plan_state.json`:
+  - earlier jobs carry their accepted entries;
+  - the target job is pending;
+  - later jobs are masked as completed.
+
+  It then runs `python -m capsprom.distributed.unit`, which calls the runner's `run_unit`.
+  The runner therefore runs exactly that job, with its own gate, release check, and atomic
+  state.
+- **Output folder.** `<workdir>/<id>/out` persists across leases, so a resumed unit finds
+  its earlier files. Jobs run with this folder as working directory. Before a new lease, an
+  earlier lease's `mlflow.db` moves to `mlflow_archive/`, so each lease has its own store.
+- **Stop.**
+  - The loop ends when nothing is claimable for this worker.
+  - It also ends between jobs when `<workdir>/DRAIN` exists; the unit is then released.
+  - A failed job stops the worker, with its log in `<workdir>/<id>/logs/`, and the lease is
+    left to expire: a failure is diagnosed before any retry.
+
+## Runners
+
+`src/capsprom/distributed/unit.py` maps a runner name to its `run_unit`:
+- `modeling_pilot_q` (pilot Q, with `device`);
+- `modeling_pilot` (pilot P);
+- `final_fit_pilot`.
+
+These runners share the plan shape the coordinator relies on: `units`, each with `key`,
+`dataset_id`, `seed`, and `jobs` whose entries carry `status`. A new runner joins by adding
+one entry. `synthetic` writes one small file per job, without data or training; it exists
+to check the protocol between hosts.
 
 ## Rules carried over
 
 - Gates, releases, and test-partition rules are unchanged. A worker can take only what the
   release opens.
-- Remote jobs still follow `docs/remote_job_operations.md`: a `setsid nohup` launch, a
-  declared log, an exit-code file, and a registry entry per worker loop.
+- Each worker loop is a long remote command, so it follows `docs/remote_job_operations.md`:
+  a `setsid nohup` launch, a declared log, an exit-code file, and a registry entry.
 - No result counts until it is in the coordinator's tree with a verified manifest.
 
 ## Open items
 
-- Add each coordinator command to `scripts/coordinator_ssh_gate.sh` as it is implemented.
-- Implement the coordinator commands (claim, heartbeat, return, close) and the worker loop,
-  with fixture tests for claim races, expiry, affinity, and duplicate returns.
+- Shared campaigns are new contracts: each names the `environment_id`, the pool, and the
+  runner. None exists yet.
+- The coordinator code on `bioserver03` is a copy of `src/capsprom/distributed`, plus the
+  two modules it imports, at the commit named in the log. It is redeployed only by owner
+  decision.

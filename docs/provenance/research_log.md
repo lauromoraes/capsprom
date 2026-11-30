@@ -9323,6 +9323,53 @@ positives come from the reference, negatives from 1990s GenBank clones.
   the copy of the training files and fold manifests to `/mnt/data/dprom`; a bounded release
   that opens `prokaryotic_grid_enabled` alone. Nothing was fitted or copied.
 
+## R-351 · 2026-11-30 · Coordinator and worker of the distributed execution protocol
+
+- **Request (project owner, 2026-11-30, "Implementar").** Fourth step of R-337.
+- **Code.**
+  - `src/capsprom/distributed/coordinator.py`: owner commands (`register`, `set-status`,
+    `status`) and worker commands (`ping`, `snapshot`, `claim`, `heartbeat`, `return`,
+    `release`, `close`).
+    - Every state change runs under a `flock`, and the coordinator alone writes
+      `plan_state.json`.
+    - Paired-block affinity follows R-337.
+    - A return is accepted only on a live lease. The coordinator verifies its contract
+      hash, unit, job, and file hashes, refuses unsafe paths and overwrites across units,
+      and records `host`, `environment_id`, `lease_id`, and the MLflow copy in the job
+      entry.
+  - `src/capsprom/distributed/worker.py`: snapshot with hash check, claim loop, one process
+    per job with heartbeats, per-job return with the new files and a copy of the lease's
+    MLflow store, `DRAIN`, and stop on failure.
+  - `src/capsprom/distributed/unit.py`: runner map (`modeling_pilot_q`, `modeling_pilot`,
+    `final_fit_pilot`, and `synthetic` for protocol checks). The worker masks later jobs as
+    completed in a local plan, so `run_unit` runs exactly one job.
+  - `scripts/coordinator_ssh_gate.sh` now dispatches the seven worker commands, with exact
+    word counts and a strict word pattern (no leading `-`), to a fixed interpreter, code
+    folder, and root. Owner commands stay unreachable.
+- **Tests.** `tests/test_distributed_execution.py` (15) covers:
+  - claim order and affinity, pool, environment, and pause checks;
+  - release of an idle unstarted block, and a block with results never moving;
+  - merging a return, and refusing bad returns (hash, path, contract, dead lease, other
+    worker);
+  - overwrites across units, close and release;
+  - registration over earlier results, plan masking;
+  - a whole campaign run by a worker through the local coordinator.
+
+  `tests/test_coordinator_ssh_gate.py` (26) covers the gate.
+- **Deployment on `bioserver03`.** `/mnt/nupeb/dprom/coordinator/code/src` holds
+  `capsprom/__init__.py`, `state.py`, and `distributed/` from this change. The gate in
+  `bin/` equals the repository file (SHA-256 `218d05d4…`). `homegpu01` got the same
+  `distributed/` package in its checkout.
+- **Live check (synthetic, no data or training).**
+  - Campaign `synthetic-check-1` under `/mnt/nupeb/dprom/coordinator/selftest/`: 3
+    datasets × 2 arms × 1 seed × 3 jobs, with pool `bioserver03` and `homegpu01`.
+  - Two workers ran at once: `bioserver03` locally, and `homegpu01` through
+    `ssh:bioserver03` and the gate. All 18 jobs completed.
+  - Blocks: `syn1` and `syn3` went to `bioserver03` (12 jobs), `syn2` to `homegpu01` (6
+    jobs); each block stayed on one host.
+- **State.** No research campaign, contract with a state, gate, dataset, or run changed; the
+  E15 screening kept running.
+
 ## R-352 · 2026-11-30 · Table 2 values of B. subtilis for the orig-pub replay
 
 - **Request (project owner, 2026-11-30, "Yes, look them up").** Transcribe the *B. subtilis*
