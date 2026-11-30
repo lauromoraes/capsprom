@@ -42,7 +42,7 @@ is validated may take its units. The first environment is:
 | Python | 3.13 |
 | PyTorch | `2.13.0+cu126` |
 | Other packages | `requirements/lock-py313.txt`, with `nvidia-nccl-cu12==2.29.3` |
-| Validated on | `homegpu01` (R-336); `bioserver03` (R-338), in a separate Conda environment |
+| Validated on | `homegpu01` (R-336); `bioserver03` (R-344), in a separate Conda environment |
 
 The existing `bioserver03` environment (`2.11.0+cu128`) stays unchanged for campaigns that
 already use it. The cu126 build has no kernels for GPUs newer than the cu126 toolkit (for

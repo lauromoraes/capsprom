@@ -19,7 +19,7 @@ make status
 
 ## Remote environments
 
-- `bioserver03`: `/home/lauro/workspace/capsprom`; Conda environment `/home/lauro/.conda/envs/capsprom-py313`; reported Python 3.13.16, PyTorch 2.11.0+cu128, driver 580.178.04, RTX 3060 12 GB. Deterministic CUDA sets `CUBLAS_WORKSPACE_CONFIG=:4096:8`. A second environment for shared campaigns, `capsprom-py313-torch2130-cu126` (R-338), is `/mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126`, with the same frozen package list as `homegpu01`.
+- `bioserver03`: `/home/lauro/workspace/capsprom`; Conda environment `/home/lauro/.conda/envs/capsprom-py313`; reported Python 3.13.16, PyTorch 2.11.0+cu128, driver 580.178.04, RTX 3060 12 GB. Deterministic CUDA sets `CUBLAS_WORKSPACE_CONFIG=:4096:8`. A second environment for shared campaigns, `capsprom-py313-torch2130-cu126` (R-344), is `/mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126`, with the same frozen package list as `homegpu01`.
 - `bioserver04`: auxiliary CPU host; reported Python 3.12.3, 16 logical CPUs, 32.95 GB RAM, no NVIDIA GPU. It must not open the live bioserver03 SQLite database.
 - `homegpu01` (R-336): the owner's home desktop, intermittent (not 24 h); `ssh homegpu01`; WSL2 Ubuntu 26.04.1, GTX 1080 8 GB (sm_61), WSL RAM 7.6 GB; `/home/lauro/workspace/capsprom`; Conda environment `/home/lauro/.conda/envs/capsprom-py313` with Python 3.13.18 and PyTorch 2.13.0+cu126 (cu128 and later have no Pascal kernels). Resumable short tranches only; see `docs/remote_job_operations.md`.
 

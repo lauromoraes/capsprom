@@ -157,7 +157,7 @@ enforces the false canonical-job gate. Plan presence does not authorize fold
 execution, final fits, or external-test access.
 
 For campaigns shared under `specs/distributed_execution.md`, `bioserver03` has a
-second environment, `capsprom-py313-torch2130-cu126` (R-338), at
+second environment, `capsprom-py313-torch2130-cu126` (R-344), at
 `/mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126`, on the data disk because
 the root volume is at 86%. Its package list is the frozen list of `homegpu01`
 (`/mnt/nupeb/dprom/install/cu126/freeze_cu126.txt`), installed from downloaded

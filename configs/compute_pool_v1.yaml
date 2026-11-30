@@ -20,7 +20,7 @@ hosts:
     environments:
       capsprom-py313-torch2130-cu126:
         interpreter: /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
-        validated_in: R-338
+        validated_in: R-344
   homegpu01:
     ssh_alias: homegpu01
     gpu: {name: NVIDIA GeForce GTX 1080, vram_gb: 8, compute_capability: "6.1"}

@@ -9098,34 +9098,6 @@ positives come from the reference, negatives from 1990s GenBank clones.
   replication, promotion, diagnostic, and the step after the pilot). The pending item for the
   spec leaves `configs/modeling_pilot_r_v1.yaml`, whose design is unchanged. Nothing trained.
 
-## R-338 · 2026-11-30 · cu126 environment validated on bioserver03
-
-- **Request (project owner, 2026-11-30, "Pode instalar o ambiente cu126 no bioserver03").**
-  Second step of R-337: the environment `capsprom-py313-torch2130-cu126` on the coordinator.
-- **Install.** `/opt/anaconda3/bin/conda create -p
-  /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126 python=3.13.18` (conda-forge only). It
-  is on the data disk because the root volume is at 86% (60 GB free). The pip requirement was
-  the frozen list of `homegpu01` (145 packages, `torch==2.13.0+cu126`). Wheels were downloaded
-  to `/mnt/nupeb/dprom/install/cu126/wheels` and installed with `--no-index`; `pip check` was
-  clean, and the installed freeze is identical to the `homegpu01` list. The original
-  `~/.conda/envs/capsprom-py313` (`2.11.0+cu128`) and the main checkout were not touched.
-- **Concurrent work.** The E15 screening (`run_global_recon_study.py screen`, PID 193749) was
-  running on the GPU throughout and kept running. The install ran under `nice -n 10`.
-- **Validation (synthetic data, code snapshot `dc4ee8b` in
-  `/mnt/nupeb/dprom/env_validation/cu126_dc4ee8b`).** `tests/test_neural_training.py` 9
-  passed; `scripts/validate_gpu_resume_equivalence.py --device cuda` passed;
-  `scripts/benchmark_neural_training.py --rows 8000 --epochs 3 --device cuda --in-process`:
-  CapsProm 1.14 s per epoch, CNNProm 0.40 s, five-fold tranche 15.0 s. The GPU was shared
-  with E15, so these times are not a clean measure.
-- **Cross-host fixture (same code, seeds, and package list as `homegpu01`, R-336).** History
-  hashes differ, as expected across GPU architectures. CapsProm: best epoch 2 on both hosts,
-  best validation MCC 0.786290 on both. CNNProm: best epoch 3 on both, MCC 0.778502 here
-  against 0.781446 on `homegpu01`. The paired-block rule of R-337 keeps such differences out
-  of the paired comparisons.
-- **Configuration.** `configs/compute_pool_v1.yaml` lists the environment as validated on
-  `bioserver03`.
-- **State.** No campaign, contract with a state, gate, dataset, or run changed.
-
 ## R-343 · 2026-11-30 · Decision M-1: CNNProm orig-pub replay on the two prokaryotic Table 2 datasets
 
 - **Request (project owner, 2026-11-30).** "Replicar o CNNProm nas condições do artigo original
@@ -9158,3 +9130,70 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Pending.** The Table 2 values; a split materialization step with hashed manifests; a driver
   that reuses the G1 training path with this partition source, with tests; approval; a bounded
   release after the G1 and G3 test evaluations. Nothing was split or trained.
+
+## R-344 · 2026-11-30 · cu126 environment validated on bioserver03
+
+- **Request (project owner, 2026-11-30, "Pode instalar o ambiente cu126 no bioserver03").**
+  Second step of R-337: the environment `capsprom-py313-torch2130-cu126` on the coordinator.
+  First committed as R-338, a number another entry already had; renumbered here.
+- **Install.** `/opt/anaconda3/bin/conda create -p
+  /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126 python=3.13.18` (conda-forge only). It
+  is on the data disk because the root volume is at 86% (60 GB free). The pip requirement was
+  the frozen list of `homegpu01` (145 packages, `torch==2.13.0+cu126`). Wheels were downloaded
+  to `/mnt/nupeb/dprom/install/cu126/wheels` and installed with `--no-index`; `pip check` was
+  clean, and the installed freeze is identical to the `homegpu01` list. The original
+  `~/.conda/envs/capsprom-py313` (`2.11.0+cu128`) and the main checkout were not touched.
+- **Concurrent work.** The E15 screening (`run_global_recon_study.py screen`, PID 193749) was
+  running on the GPU throughout and kept running. The install ran under `nice -n 10`.
+- **Validation (synthetic data, code snapshot `dc4ee8b` in
+  `/mnt/nupeb/dprom/env_validation/cu126_dc4ee8b`).** `tests/test_neural_training.py` 9
+  passed; `scripts/validate_gpu_resume_equivalence.py --device cuda` passed;
+  `scripts/benchmark_neural_training.py --rows 8000 --epochs 3 --device cuda --in-process`:
+  CapsProm 1.14 s per epoch, CNNProm 0.40 s, five-fold tranche 15.0 s. The GPU was shared
+  with E15, so these times are not a clean measure.
+- **Cross-host fixture (same code, seeds, and package list as `homegpu01`, R-336).** History
+  hashes differ, as expected across GPU architectures. CapsProm: best epoch 2 on both hosts,
+  best validation MCC 0.786290 on both. CNNProm: best epoch 3 on both, MCC 0.778502 here
+  against 0.781446 on `homegpu01`. The paired-block rule of R-337 keeps such differences out
+  of the paired comparisons.
+- **Configuration.** `configs/compute_pool_v1.yaml` lists the environment as validated on
+  `bioserver03`.
+- **State.** No campaign, contract with a state, gate, dataset, or run changed.
+
+## R-344 · 2026-11-30 · Decision M-6: the G0 grid, and its draft contract
+
+- **Request (project owner, 2026-11-30).** "Desejo executar em bioserver04. Vamos prosseguir
+  interativamente com as decisões." Each point below was put to the owner with a
+  recommendation and chosen in chat; then "Yes, write the draft".
+- **Decision M-6.**
+  - Grid as proposed in `specs/modeling_methodology.md`: logistic regression
+    `C ∈ {0.01, 0.1, 1, 10}`; XGBoost `max_depth ∈ {3, 4, 6}` × `n_estimators ∈ {300, 600}`
+    × `learning_rate ∈ {0.05, 0.1}`; 16 configurations × 5 inner folds per dataset; mean
+    inner MCC; features fixed at R4a `k = 3` plus R4b.
+  - Logistic regression is standardized, with the scaler fitted on the training rows of each
+    fit only, so one C weighs the k-mer and GC blocks alike. The pilot had no scaling, so
+    its logistic regression numbers are not comparable with G0.
+  - Fixed values from the pilot (liblinear, `max_iter` 500, balanced class weights for
+    logistic regression; subsample and colsample 0.9, `hist` for XGBoost, no class weights),
+    with the XGBoost thread count fixed at 8.
+  - Per-family lock: within 0.005 of the family's best, the cheapest configuration, then the
+    grid order. Final fits: XGBoost with the ten run seeds; logistic regression once
+    (deterministic). Strategy A only.
+  - Best member per dataset: the family lock with the higher inner MCC, logistic regression
+    within 0.005. Both family locks are also reported apart, descriptively.
+  - The GC-only reference stays under R-225; it is not a G0 member.
+  - Cost: number of fits as the primary measure; wall and CPU time, threads, and host as
+    descriptive records.
+  - Scope: prokaryotic and eukaryotic domains under separate gates. The eukaryotic inputs do
+    not exist yet (DEP-5), so a successor contract pins them with the same grid.
+  - Host: bioserver04, CPU only, persisting under `/mnt/data/dprom`; a conda env
+    `capsprom-py313` from `/opt/miniconda` and the lock file; code by `git archive` of a
+    pinned commit. Environment setup and data transfer each need the owner's confirmation.
+- **Draft contract.** `configs/g0_local_grid_v1.yaml` (status `draft_execution_blocked`, every
+  gate closed), pinning training contract v2, its materialization record, and evaluation
+  protocol v6; `tests/test_g0_local_grid_v1.py` checks the pins, the grid, and the gates.
+- **Specs.** `specs/modeling_methodology.md` (G0 rows, M-6), `specs/model_group_selection_protocol.md`
+  (D2), and `specs/capsprom_canonical_experiment.md` (bioserver04 now runs the G0 grid).
+- **Pending.** A grid runner over the materialized files, with tests; the bioserver04
+  environment and file transfer; owner approval; a bounded release per gate; the eukaryotic
+  successor. Nothing was fitted, and no file was copied to bioserver04.
