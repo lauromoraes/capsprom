@@ -124,6 +124,21 @@ An unreachable worker therefore never blocks the coordinator. The coordinator ne
 on a worker, and the worker never holds the only copy of a completed fold for longer than
 one return.
 
+## Worker access
+
+Each worker has its own SSH key to the coordinator (on `homegpu01`:
+`~/.ssh/capsprom_bioserver03_worker`, alias `bioserver03`). On the coordinator, the key is
+installed with `restrict` and a forced command:
+
+```
+restrict,command="/mnt/nupeb/dprom/coordinator/bin/coordinator_ssh_gate.sh <worker>" ssh-ed25519 ...
+```
+
+So the key gets no shell, no terminal, no port forwarding, and no `scp` or `sftp`. It can run
+only the commands that `scripts/coordinator_ssh_gate.sh` lists, and every request, allowed or
+refused, is logged to `/mnt/nupeb/dprom/coordinator/gate.log`. The deployed gate must match
+the repository file by SHA-256. A new worker host gets its own key and an entry naming it.
+
 ## Worker execution
 
 - The worker keeps a campaign snapshot: the code at the commit named by the contract, the
@@ -157,6 +172,6 @@ workflows, so one adapter is justified. A runner joins the protocol by giving:
 
 ## Open items
 
-- Give `homegpu01` its own key to `bioserver03`, restricted to the coordinator commands.
+- Add each coordinator command to `scripts/coordinator_ssh_gate.sh` as it is implemented.
 - Implement the coordinator commands (claim, heartbeat, return, close) and the worker loop,
   with fixture tests for claim races, expiry, affinity, and duplicate returns.
