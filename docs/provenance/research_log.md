@@ -9160,7 +9160,7 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `bioserver03`.
 - **State.** No campaign, contract with a state, gate, dataset, or run changed.
 
-## R-344 · 2026-11-30 · Decision M-6: the G0 grid, and its draft contract
+## R-345 · 2026-11-30 · Decision M-6: the G0 grid, and its draft contract
 
 - **Request (project owner, 2026-11-30).** "Desejo executar em bioserver04. Vamos prosseguir
   interativamente com as decisões." Each point below was put to the owner with a
@@ -9197,6 +9197,8 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Pending.** A grid runner over the materialized files, with tests; the bioserver04
   environment and file transfer; owner approval; a bounded release per gate; the eukaryotic
   successor. Nothing was fitted, and no file was copied to bioserver04.
+- **Number.** First appended as a second R-344 and swept into commit `6184a09` by a
+  parallel session; renumbered R-345.
 
 ## R-346 · 2026-11-30 · Spacing-capsule prototype on a synthetic spacing benchmark
 

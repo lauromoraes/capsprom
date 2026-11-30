@@ -335,7 +335,9 @@ atomic plan lock. The SQLite file is not shared over a network filesystem.
 `bioserver04` is reserved for future CPU-only audits, bootstrap calculations,
 summaries, or report generation; it has zero canonical training workers and
 must use an independent store or a real tracking server rather than directly
-opening the GPU host's SQLite database.
+opening the GPU host's SQLite database. The CPU-only G0 grid
+(`configs/g0_local_grid_v1.yaml`, R-345) is the one exception: it runs there under
+`/mnt/data/dprom` with its own SQLite store; no neural training runs there.
 
 The coordination fixture deliberately stressed the implementation with two
 simultaneous CPU workers and two distinct folds. On `bioserver03` it completed

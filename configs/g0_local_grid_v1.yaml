@@ -1,0 +1,133 @@
+# Group contract for G0, the cheap references of E1 and of the secondary E5 contrast
+# (specs/model_group_selection_protocol.md, G0 row and "Repository mapping";
+# specs/modeling_methodology.md, M-6). Logistic regression and XGBoost on fixed k-mer and GC
+# features, with an exhaustive grid per dataset on the inner folds of training contract v2.
+# Drafted in R-345 from the owner's decisions on M-6; every execution gate is closed.
+# tests/test_g0_local_grid_v1.py checks the pins, the grid, and the gates.
+study:
+  name: g0-local-grid-v1
+  version: 1.0.0
+  status: draft_execution_blocked
+  drafted_on: '2026-11-30'
+  research_log: R-345
+  experiment: E1
+  setting: local
+  group: G0
+  specification: specs/model_group_selection_protocol.md; specs/modeling_methodology.md (G0 row, M-6)
+  confirmatory_use_enabled: false
+  owner_decisions:
+    D2: per-dataset grids, with the search budget stated next to every G0 contrast (R-147)
+    D4: seed 42 for every grid trial, then the ten run seeds in the final fit (R-150)
+    M-6: the grid, preprocessing, fixed values, tie rule, best member, cost, scope, and host below (R-345)
+
+inherits:
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  evaluation_protocol_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  seed_policy: specs/seed_policy.md
+
+domains:
+  prokaryotic:
+    datasets: all 36 of the training contract, one grid each (30 primary, 6 sensitivity reported apart)
+    training_rows: 646 to 35,411 per dataset, 285,540 in all (materialization record)
+    inner_folds: [0, 1, 2, 3, 4]  # the fold column of the materialized dataset; homology-grouped
+    gate: prokaryotic_grid_enabled
+  eukaryotic:
+    # The 251-nt builds have no training contract, manifests, or hashes yet (DEP-5). The grid,
+    # features, and rules of this contract apply unchanged; a successor contract pins the
+    # eukaryotic inputs when they exist and opens nothing for the prokaryotic domain.
+    datasets: pending; the eukaryotic training contract of specs/eukaryotic_protocol.md
+    inputs_pinned: false
+    gate: eukaryotic_grid_enabled
+  test_partitions_read_by_the_grid: false
+
+features:
+  # R4a k = 3 plus R4b, as in the pilot; fixed, never searched.
+  combination_mode: concatenate
+  blocks:
+    - {name: kmer_frequency_3, encoding: kmer_frequency, k: 3, normalize: true}
+    - {name: gc_content_skew, encoding: gc_content_skew, include_global: true, include_skew: true}
+
+models:
+  logistic_regression:
+    estimator: logistic_regression
+    preprocessing: standard_scaler fitted on the training rows of each fit only  # M-6; the pilot had none
+    fixed: {solver: liblinear, max_iter: 500, class_weight: balanced, random_state: 42}
+    grid:
+      C: [0.01, 0.1, 1, 10]
+    cost_order: [C]  # smaller C is cheaper (stronger penalty)
+    deterministic: true
+  xgboost:
+    estimator: xgboost
+    preprocessing: none
+    fixed: {subsample: 0.9, colsample_bytree: 0.9, tree_method: hist, n_jobs: 8}  # the pilot's values; threads fixed (M-6)
+    grid:
+      max_depth: [3, 4, 6]
+      n_estimators: [300, 600]
+      learning_rate: [0.05, 0.1]
+    cost_order: [n_estimators x max_depth, then learning_rate descending]
+    deterministic: false
+  grid_order: logistic_regression by C ascending, then xgboost by max_depth, n_estimators, learning_rate ascending
+  configurations_per_dataset: 16  # 4 + 12
+
+selection:
+  trial_unit: one configuration fitted on inner folds 0 to 4 of one dataset, seed 42
+  criterion: mean inner-validation MCC at threshold 0.5 over the five folds
+  decision: positive class probability above 0.5; an exact tie goes to class 0
+  per_family_lock: >-
+    within each family, the configurations within 0.005 of the family's best criterion tie;
+    among them the cheapest by cost_order wins, then the earlier one in grid_order
+  best_member: >-
+    per dataset, the family lock with the higher criterion; within 0.005 the logistic
+    regression wins as the cheaper family. Both family locks are also reported apart, as
+    descriptive results
+  pruning: none; the grid is exhaustive
+  test_used_for_selection: false
+
+final_fits:
+  rows: all training rows of the dataset, no early stopping
+  logistic_regression: one fit, seed 42; it is deterministic, and the report repeats its result for the ten seeds
+  xgboost: the ten run seeds [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  fitted: both family locks of every dataset, so the best member and the descriptive results come from the same fits
+  strategy: A only; strategy C of the neural groups (fold-checkpoint averaging) is not used for G0
+
+cost:
+  primary: number of fits, per dataset and in all
+  descriptive: wall time and CPU time per fit, the thread count, and the host, recorded per job
+  disclosure: the 16 configurations and 80 inner fits per dataset are reported next to every G0 contrast (D2)
+  estimate: >-
+    2,880 inner fits (36 x 16 x 5) and 396 final fits (36 x (1 + 10)) for the prokaryotic
+    domain; a few hours of CPU at most, not yet measured
+
+inference:
+  roles: E1 (descriptive floor and cost); the secondary E5 contrast, the local G3 lock against the best G0 member
+  rules: evaluation protocol v6; MCC per dataset; G0 has no seed variance for logistic regression
+  reference_not_in_g0: the GC-only reference stays under R-225 and evaluation protocol v6
+
+execution:
+  host: bioserver04, CPU only (16 threads, 30 GB); no training job of any other group shares it
+  storage: /mnt/data/dprom/g0_local_grid_v1 persists data and outputs; ~/workspace is scratch only
+  environment: conda env capsprom-py313 created with /opt/miniconda, installed from requirements/lock-py313.txt
+  code: git archive of the commit named in the release; its hash is recorded in the state
+  data: only the training and fold files of the materialization record, checked by hash before the first fit; test panels only under a test release
+  workers: one job at a time; xgboost uses the 8 threads above, logistic regression one
+  tracking_uri: sqlite:////mnt/data/dprom/g0_local_grid_v1/mlflow.db  # its own store; never the bioserver03 database
+  output_root: /mnt/data/dprom/g0_local_grid_v1/outputs
+  resume: the grid ledger is rewritten atomically after each fit
+
+pending:
+  - a grid runner over the materialized files of training contract v2 (ledger, family and best-member locks, final fits, cost records)
+  - the bioserver04 environment and the transfer of the training files, each with the owner's confirmation
+  - owner approval of this contract
+  - a bounded release for each execution gate
+  - the eukaryotic successor contract, after DEP-5
+
+execution_gates:
+  owner_study_approval: false
+  prokaryotic_grid_enabled: false
+  eukaryotic_grid_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false
