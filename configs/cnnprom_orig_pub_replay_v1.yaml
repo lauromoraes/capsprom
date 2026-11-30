@@ -9,7 +9,7 @@ protocol:
   name: cnnprom-orig-pub-replay-v1
   version: 0.1.0
   status: draft_execution_blocked
-  research_log: R-343, R-348
+  research_log: R-343, R-348, R-352
   runner: scripts/run_cnnprom_orig_pub_replay.py (src/capsprom/cnnprom_orig_pub.py, R-348)
   decision: M-1
   setting: orig-pub
@@ -46,10 +46,13 @@ datasets:
     architecture:
       layers: [[100, 15, 2], [250, 17, 2]]
       parameters: 687736
-    published:  # Table 2; Sn and CC to be transcribed from the article before approval
-      sensitivity: null
+    # Table 2 (article XML, R-352). Table 1 reports 746 promoters and 2,000 non-promoters,
+    # twice the released counts (docs/dataset_reconstruction_sources.md); the replay uses the
+    # released files, so the published values were measured on a set reported as twice as large.
+    published:
+      sensitivity: 0.91
       specificity: 0.95
-      correlation_coefficient: null
+      correlation_coefficient: 0.86
 data:
   # As released: every record of both files, in file order, uppercase, no deduplication, no
   # homology grouping, no recon or genomic negatives, no mapping step. Duplicates and
@@ -112,7 +115,6 @@ storage:
   host: bioserver03
   persistent_root: /mnt/nupeb/dprom
 pending:
-  - Transcribe the B. subtilis Sn and CC of Table 2 from the article.
   - Owner approval, then a bounded release after the G1 and G3 test evaluations.
 execution_gates:
   owner_contract_approval: false

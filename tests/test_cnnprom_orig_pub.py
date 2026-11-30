@@ -96,7 +96,7 @@ def test_stages_resume_and_report(tmp_path):
     ecoli = report["datasets"]["cnnprom-ecoli-sigma70.orig-pub-v1"]["metrics"]
     assert ecoli["sensitivity"]["max"] == 1.0 and ecoli["sensitivity"]["reproduced"] is False
     bacillus = report["datasets"]["cnnprom-bacillus-subtilis.orig-pub-v1"]["metrics"]
-    assert bacillus["sensitivity"]["reproduced"] is None  # Table 2 value not transcribed yet
+    assert bacillus["matthews_correlation_coefficient"]["published"] == 0.86
     assert report["comparability"] == "not_comparable_with_common_protocol"
     plan = json.loads(replay.plan_path.read_text())
     assert all(job["status"] == "tested" and job["run_id"] for job in plan["jobs"])

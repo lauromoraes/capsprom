@@ -9322,3 +9322,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Next, each with the owner's confirmation.** The conda env `capsprom-py313` on bioserver04;
   the copy of the training files and fold manifests to `/mnt/data/dprom`; a bounded release
   that opens `prokaryotic_grid_enabled` alone. Nothing was fitted or copied.
+
+## R-352 · 2026-11-30 · Table 2 values of B. subtilis for the orig-pub replay
+
+- **Request (project owner, 2026-11-30, "Yes, look them up").** Transcribe the *B. subtilis*
+  Sn and CC that R-343 left null in `configs/cnnprom_orig_pub_replay_v1.yaml`.
+- **Source.** The article XML of Umarov and Solovyev (2017), PLOS ONE, DOI
+  10.1371/journal.pone.0171410, read through PLOS's file service. Table 2 ("The accuracy and
+  parameters of CNN models"; columns Organism, Sn, Sp, CC, CNN architecture): *B. subtilis*
+  0.91, 0.95, 0.86, `100,15, 2 / 250, 17, 2`; *E. coli* σ70 0.90, 0.96, 0.84,
+  `100,7, 0 / 150, 21, 12`. Both architectures equal the contract's, and the *E. coli* values
+  equal those already recorded. The abstract gives the same *B. subtilis* values.
+- **Contract edit before any state file.** *B. subtilis* `published` is now 0.91, 0.95, 0.86,
+  with a note that Table 1 reports 746 promoters and 2,000 non-promoters, twice the released
+  counts (`docs/dataset_reconstruction_sources.md`), so the published values come from a set
+  reported as twice the size of the released files the replay uses. The transcription item
+  leaves `pending`.
+- **Tests.** `tests/test_cnnprom_orig_pub.py` checks the transcribed CC instead of a null.
+  The full suite passed (907 passed, 1 skipped).
+- **Numbering.** R-350 and R-351 were taken by other sessions while this was written.
+- **Pending.** Owner approval; a bounded release after the G1 and G3 test evaluations.
