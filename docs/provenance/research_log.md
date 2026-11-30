@@ -9925,3 +9925,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
   release that pins the v2 hash. It needs the GPU, so it waits until the E15 screening
   ends.
 - **State.** Nothing was sent or run.
+
+## R-374 · 2026-11-30 · G0 v2 grid authorized, run, and returned
+
+- **Authorization (project owner, 2026-11-30, "Authorize and start").** The release of R-370
+  is `authorized` with `prokaryotic_grid_enabled: true` and no other gate (SHA-256
+  `1832da7a7734e7b000bdd780e89f8098ae1991f0c5a5922dbed900192aaa7d29`). Its
+  `authorization_source` cites R-372, the next free number when it was written; R-372 and
+  R-373 were then taken by the E16 contract, so this entry is R-374. The release is pinned in
+  the ledger and is not changed.
+- **Start.** The release was copied into `/mnt/data/dprom/g0_local_grid_v2/repo-1ce426f`; its
+  hash and the contract's (`065b95c6…`) matched on the host, and no ledger existed. Started
+  2026-11-30T23:22:37Z with `setsid nohup`, PID 42872, log `logs/grid.log`, exit code to
+  `logs/exit_code`; registered as `g0-local-grid-v2-grid`.
+- **Completion.** Exit code 0; ledger last written 2026-11-30T23:24:28Z. 1,080 fold fits,
+  `test_partitions_read: false`; the MLflow store passes `PRAGMA integrity_check` with 216
+  runs. **Equivalence check passed:** `check_reference` found the 144 trials shared with v1
+  (C = 0.01, 0.1, 1, 10 on 36 datasets) reproducing the v1 fold MCCs exactly, so `report`
+  computed the locks.
+- **Return.** Ledger (`a377224a…`), report (`1c36695e…`), `mlflow.db` (`b24b6646…`), log, and
+  exit code hashed on the host into `outputs/grid/return.sha256`, copied to
+  `outputs/remote_snapshots/g0_local_grid_v2/`, and all five checked OK. Registry entry
+  `completed`.
+- **Result (F-225).** The v2 logistic regression locks spread over C; only 2 sit at the new
+  edge 0.0001. Gain over the v1 lock: median +0.0011, at most +0.0129, never negative. Best
+  member: logistic regression 28, XGBoost 8; it changes on 3 datasets. The XGBoost locks equal
+  v1's. F-224's edge was mostly the tolerance rule on a flat curve.
+- **Next.** The v2 final-fit release (`final_fits_enabled`): the v2 logistic regression lock
+  (seed 42) and the v1 XGBoost lock (ten run seeds), 396 fits, with the owner's
+  authorization. Nothing was refitted and no test file was read.

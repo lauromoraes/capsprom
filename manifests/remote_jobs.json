@@ -1146,6 +1146,32 @@
       "started_at_utc": "2026-11-30T22:25:25Z",
       "last_checked_at_utc": "2026-11-30T22:31:52Z",
       "progress": "18 of 270 fold jobs completed campaign-wide at the last check"
+    },
+    {
+      "job_id": "g0-local-grid-v2-grid",
+      "status": "completed",
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-30T23:24:28Z",
+      "integrity_status": "sqlite_ok_216_runs; 144 shared trials reproduce v1 exactly; 5 files returned to outputs/remote_snapshots/g0_local_grid_v2 and checked against outputs/grid/return.sha256",
+      "server": "bioserver04",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 42872,
+      "command": "PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_g0_grid.py grid --contract configs/g0_local_grid_v2.yaml --release configs/g0_local_grid_v2_grid_release_v1.yaml",
+      "working_directory": "/mnt/data/dprom/g0_local_grid_v2/repo-1ce426f",
+      "configuration": "configs/g0_local_grid_v2_grid_release_v1.yaml",
+      "configuration_sha256": "1832da7a7734e7b000bdd780e89f8098ae1991f0c5a5922dbed900192aaa7d29",
+      "log_path": "/mnt/data/dprom/g0_local_grid_v2/logs/grid.log",
+      "result_paths": [
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/grid/ledger.json",
+        "/mnt/data/dprom/g0_local_grid_v2/mlflow.db"
+      ],
+      "checkpoint_paths": [
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/grid/ledger.json"
+      ],
+      "exit_code_path": "/mnt/data/dprom/g0_local_grid_v2/logs/exit_code",
+      "started_at_utc": "2026-11-30T23:22:37Z",
+      "last_checked_at_utc": "2026-11-30T23:30:00Z",
+      "notes": "R-370, R-374 (the release cites R-372, see R-374). G0 v2 grid: logistic regression only, 36 datasets x 6 values of C x 5 folds, 1,080 fits, CPU only. Code 1ce426f archive; reference v1 ledger 9727dc22..."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

@@ -6,9 +6,11 @@
 release:
   name: g0-local-grid-v2-grid-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
+  authorized_on: '2026-11-30'
+  authorization_source: explicit_owner_instruction_authorize_and_start (R-372)
   drafted_on: '2026-11-30'
-  research_log: R-370
+  research_log: R-370, R-372
 
 scope:
   g0_contract: configs/g0_local_grid_v2.yaml
@@ -72,4 +74,4 @@ analysis_after_return: >-
   nothing here reads a test partition.
 
 execution_gates:
-  prokaryotic_grid_enabled: false
+  prokaryotic_grid_enabled: true
