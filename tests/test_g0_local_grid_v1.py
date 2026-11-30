@@ -53,3 +53,26 @@ def test_grid_release_pins_the_contract_and_opens_only_the_grid(tmp_path):
     assert g0_grid.gate(contract, "prokaryotic_grid_enabled", opened)
     with pytest.raises(ValueError, match="does not open"):
         g0_grid.gate(contract, "final_fits_enabled", opened)
+
+
+def test_final_release_pins_the_contract_and_opens_only_the_final_fits(tmp_path):
+    import pytest
+
+    from capsprom import g0_grid
+
+    path = ROOT / "configs/g0_local_grid_v1_final_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    for key in ("g0_contract", "training_contract", "materialization_record", "grid_release"):
+        assert hashlib.sha256((ROOT / scope[key]).read_bytes()).hexdigest() == scope[f"{key}_sha256"], key
+    assert list(release["execution_gates"]) == ["final_fits_enabled"]
+    contract = ROOT / "configs/g0_local_grid_v1.yaml"
+    if release["release"]["status"] == "draft":
+        with pytest.raises(ValueError, match="does not open"):
+            g0_grid.gate(contract, "final_fits_enabled", path)
+    release["execution_gates"]["final_fits_enabled"] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert g0_grid.gate(contract, "final_fits_enabled", opened)
+    with pytest.raises(ValueError, match="does not open"):
+        g0_grid.gate(contract, "prokaryotic_grid_enabled", opened)

@@ -9682,3 +9682,26 @@ positives come from the reference, negatives from 1990s GenBank clones.
   pilot Q v2 (`174d5de`). The authorized release `fc7d0ef8…`, pinned in the ledger, cites
   R-361 for the G0 entry, so neither heading is renumbered; G0 references to R-361 mean the
   G0 entry.
+
+## R-365 · 2026-11-30 · Draft release for the G0 final fits
+
+- **Request (project owner, 2026-11-30, "Redija a release dos fits finais do G0").** After
+  the complete grid (R-364).
+- **Draft.** `configs/g0_local_grid_v1_final_release_v1.yaml`, status `draft`, gate
+  `final_fits_enabled: false`; it names no other gate. Scope: both family locks of the 36
+  datasets refitted on all training rows, logistic regression with seed 42 and XGBoost with
+  the ten run seeds, 396 fits, CPU only on bioserver04; no grid trial, no eukaryotic
+  dataset, and no test evaluation. It pins the contract (`07d7501b…`), the grid release
+  (`fc7d0ef8…`), and the complete grid ledger (`9727dc22…`), which the runner also pins in
+  its final plan.
+- **Code.** The archive of `9b96688` already on the host; `git diff 9b96688 HEAD` is still
+  empty for the contract, the G0 runner, `recon_global.py`, and `requirements/`.
+- **Caveat recorded in the release.** F-224 (logistic regression lock at C = 0.01 on 28 of 36
+  datasets): these fits use the v1 locks; a wider grid would be a v2 contract with its own
+  grid and final fits.
+- **Tests.** `tests/test_g0_local_grid_v1.py` checks the pins, the single gate, that the
+  draft is refused, and that an opened copy passes `final_fits_enabled` and not the grid
+  gate. `make check`: 915 passed, 1 skipped.
+- **Next (owner).** Authorize the release; then copy it to the host, check its hash, register
+  the job, and start `run_g0_grid.py final`.
+- **State.** No run, contract gate, dataset, or partition changed.
