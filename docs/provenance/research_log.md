@@ -8593,3 +8593,38 @@ positives come from the reference, negatives from 1990s GenBank clones.
     screening holds the GPU.
 - **State.** No gate other than `screening_enabled` of E15 is open. No test partition was
   read.
+
+## R-327 · 2026-11-30 · Epoch-floor sensitivity carried into the E15 and E16 stage-3 contracts
+
+- **Decision (project owner, 2026-11-30, side session of this conversation).** The
+  question came from the open items listed after R-326: whether the E15 and E16 stage-3
+  contracts carry the epoch-floor sensitivity of R-315 to R-323. The owner answered (PT-BR):
+  "Pode registrar esta decisão de usar a mesma regra da E3 agora."
+- **Rule carried over unchanged.**
+  - **Primary fit.** Strategy A stays the primary final fit.
+  - **Sensitivity fit.** The sensitivity trains each final fit for max(selected epoch, K),
+    with no confirmatory p-value.
+  - **K.** K is set per dataset within each study. It is the largest value whose median,
+    over the dataset's 50 inner folds (10 seeds × 5 folds), of
+    MCC(best epoch) − MCC(epoch max(best, K)) stays at most 0.01, for that K and every
+    smaller one.
+  - **Extension.** Where the stored curves end before the rule is settled, the inner folds
+    are rerun without early stopping up to the 50-epoch ceiling. Each rerun must reproduce
+    the stored curve on every shared epoch.
+  - **Reuse.** A floor fit whose floor equals the selected epoch reuses the strategy-A fit
+    by its hash.
+- **Scope.**
+  - **Both sides of each contrast.** In E15 the sensitivity applies to the global CapsProm
+    lock and to every comparator in the E15 family: the E16 lock, `cnnprom_usual`, and the
+    matched CNN (G2a). In E16 it applies to the CNN lock.
+  - **Records.** K comes from each study's own `recon` inner-fold curves. Records are kept
+    per study and dataset, as in `configs/epoch_floor_sensitivity_v1.yaml`.
+  - **Test.** The test evaluation of the floor fits has its own gate, as in E3.
+- **Effect now.** Nothing changes in an existing contract, and nothing runs.
+  - **Who carries it.** The rule goes into the stage-3 contracts of E15 and E16 when they
+    are drafted. They extend `configs/epoch_floor_sensitivity_v1.yaml` or its successor
+    with `recon` units.
+  - **Cost.** Each stage-3 cost estimate must include the measurement and the floor fits.
+    In E3 they took about 7 h and 2.4 h. A CNN comparator may need K near the ceiling,
+    as `cnnprom_usual` did in R-319.
+- **Spec.** The M-18 row of `specs/modeling_methodology.md` now names this decision.
