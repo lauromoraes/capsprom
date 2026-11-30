@@ -1,12 +1,13 @@
 release:
   name: modeling-pilot-q-v2-release-v1
-  version: 0.1.0
-  status: draft_awaiting_owner_approval
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-11-30'
+  authorization_source: explicit_owner_instruction "Aprovar o release" (R-361)
   drafted_on: '2026-11-30'
-  research_log: R-359
-  # Draft: training_enabled stays false until the owner approves. Approval sets it to true,
-  # sets status to authorized with the date and the owner's words, and is committed; the
-  # committed file is then copied to the campaign snapshot. This release opens only the
+  research_log: R-359, R-361
+  # Authorized by the owner on 2026-11-30. The committed file is copied to the campaign
+  # snapshot before the campaign opens. This release opens only the
   # pilot's training gate. The pilot config keeps training_enabled false, and its hash pins
   # the design.
 
@@ -53,4 +54,4 @@ retention:
   worker_copies: the snapshot and output folder on homegpu01 (training rows and checkpoints) are removed after the pilot unless the owner decides otherwise
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
