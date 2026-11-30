@@ -56,6 +56,8 @@ the intended limit.
    Log R-172 extends the same choice to the G1 CNNProm *E. coli* runs. Log R-198 extends
    it to the `recon` training and test panels of CNNProm *E. coli* and iPro-MP 10, built
    on this machine; the exclusion intervals stay here.
+   Log R-357 extends the same choice to `homegpu01`, the owner's home GPU worker, for the
+   CNNProm *E. coli* training rows of pilot Q v2; no acquired file goes there.
 4. `tests/test_regulondb_restricted.py` fails if a restricted file becomes tracked.
 
 ## Owner actions

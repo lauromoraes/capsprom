@@ -1,0 +1,139 @@
+# Modeling pilot Q, shared execution: the design of configs/modeling_pilot_q_v1.yaml (approved
+# on 2026-11-30, R-332, R-334), run as the first campaign shared between bioserver03 and
+# homegpu01 under specs/distributed_execution.md (R-337, R-351, R-357). Only the execution
+# changes: hosts, environment, output location, and tracking. Inputs, datasets, arms, seeds,
+# folds, training rules, parameter matching, measures, and the promotion rule are those of v1.
+# Draft: no release, every gate closed. tests/test_modeling_pilot_q_v2.py checks that the
+# science equals v1 and that the execution block matches the compute pool.
+contract:
+  name: modeling-pilot-q-v2
+  version: 0.1.0
+  status: draft_design_approved_execution_blocked
+  drafted_on: '2026-11-30'
+  design_approved_on: '2026-11-30'
+  approved_by: project_owner
+  approval_log: R-332
+  shared_execution_log: R-357
+  supersedes: configs/modeling_pilot_q_v1.yaml
+  supersedes_sha256: 3ae457007c67b8ca79f56994817132e45e228b173130d984b8ccb7c0cd0d80f8
+  change_from_v1: execution only (two hosts, one environment, paired-block affinity); the scientific design is unchanged
+  specification: specs/modeling_methodology.md (Part 2 "Efficient-CapsNet arms", Part 4 "Modeling pilot Q"; M-10, M-17)
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: exploratory screen of Efficient-CapsNet components at the G3 lock; selects nothing for the primary contrasts
+  architecture_source: Mazzia, Salvetti, Chiaberge (2021), Efficient-CapsNet, Scientific Reports 11:14634; reference code EscVM/Efficient-CapsNet utils/layers.py (PrimaryCaps, FCCaps, Squash)
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  precedent: configs/modeling_pilot_p_v1.yaml
+  precedent_sha256: 8baf02fcc11f0248eb60b987b8652fbffa44be98e2d75c70f3bccf1f9a352f5e
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: capsprom.modeling_pilot_q (scripts/run_modeling_pilot_q.py prepare, decide); units run through capsprom.distributed (runner modeling_pilot_q)
+  fold_job: a G3 trial fit (ReconFit over the contract-v2 materialized training file and fold manifest, checked against the G3 materialization record), with the lock's configuration, the arm's model through ReconFit.adjust, and the unit's seed
+  q0_rerun: Q0 is rerun at seeds 42 to 44 rather than read from the G3 ledger, so every arm shares one code path and one environment, and every arm of a (dataset, seed) block runs on one host
+  output_root: /mnt/nupeb/dprom/modeling_pilot_q_v2
+  tracking: one MLflow store per lease, kept by the coordinator as mlflow/<worker>/<lease_id>.db; each fold job's plan entry names its store and run
+  resume: each fold job is returned to the coordinator and recorded in plan_state.json by atomic replacement; an interrupted job reruns from the first fold not returned
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  hyperparameters: learning_rate and batch_size of each dataset's lock; no arm is tuned
+  datasets:
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial: 34}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 33}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 28}
+  datasets_note: the three datasets of pilot P (R-176), under their training contract v2 identities
+  arms: [Q0, Q1, Q2, Q3, Q4, Q3m]
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  fits: 270
+  cost_estimate: about 4 to 7 h on one RTX 3060, scaled from pilot P (315 fits); the GTX 1080 is about 2 to 3 times slower per epoch (R-336); rough
+  host:
+    device: cuda
+    hosts: see execution
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the pool hosts, never an acquired RegulonDB file (R-152, R-172, R-175; homegpu01 by R-357)
+    gpu_sharing: never with another run on the same GPU; on bioserver03 not before the E15 stage-1 screening releases the GPU
+
+execution:
+  protocol: specs/distributed_execution.md
+  policy: configs/capsprom_remote_usage_policy_v4.yaml
+  policy_sha256: c46c7a6adea6c48e930814c0c4a8f99412ec13b84bed29e2dd470bc8f5374aec
+  compute_pool: configs/compute_pool_v1.yaml
+  compute_pool_sha256: c39974927f7dc428cd803badeea38a67d5e188c9457252d96ed39ef5925b3ec9
+  coordinator: bioserver03
+  environment_id: capsprom-py313-torch2130-cu126
+  pool: [bioserver03, homegpu01]
+  affinity: paired_block  # (dataset_id, seed): 9 blocks of 6 arms
+  lease_unit: unit  # (dataset_id, arm, seed), five fold jobs
+  runner: modeling_pilot_q
+  lease_ttl_seconds: 1800
+  block_release_hours: 12
+  code: the repository commit named by the release, copied as the worker snapshot's src/
+  host_reading: every reading reports the host of each block; paired differences are computed within a block, so within one host
+
+arms:
+  Q0: {model_name: capsprom_basic, capsule: lock, role: anchor (the G3 lock)}
+  Q1: {model_name: capsprom_effcaps_routing, capsule: lock, changes: routing (self-attention in place of dynamic)}
+  Q2: {model_name: capsprom_effcaps_primary, capsule: lock, changes: primary capsules (depthwise-separable)}
+  Q3: {model_name: capsprom_effcaps, capsule: lock, changes: Q1 and Q2 together, role: the variant}
+  Q4: {model_name: capsprom_effcaps_faithful, capsule: lock stem only, changes: reference-code form, role: faithful form}
+  Q3m: {model_name: capsprom_effcaps, capsule: lock with primary_channels from matched_primary_channels, role: capacity control}
+
+architecture:
+  common: lock stem (unpadded convolution and ReLU, no batch normalization); 2 class capsules of dimension 16; margin loss 0.9, 0.1, 0.5; decoder disabled; reconstruction weight 0; score a_1 / (a_0 + a_1), argmax decision
+  self_attention_routing: votes u[j,i] = W[i,j] x[i]; a[j,i] = u[j,i] . sum_k u[j,k] / sqrt(16); softmax over classes j; plus a bias b[j,i] initialized at zero; s[j] = sum_i c[j,i] u[j,i]; one pass
+  separable_primary: depthwise convolution with the lock's primary kernel and stride, then pointwise convolution to primary_channels x primary_dim, both with bias, no activation between
+  faithful_primary: depthwise convolution with a kernel spanning the whole stem map; consecutive groups of 8 channels form F / 8 capsules of dimension 8
+  squash: Hinton squash in Q1 to Q3 (one component per arm); exponential squash (1 - 1 / (exp(n) + 1e-20)) s / (n + 1e-20) on both capsule layers of Q4
+  routing_weight_init: xavier_uniform as in the lock for Q1 to Q3; Keras he_normal (truncated) for Q4
+  not_read: routing_iterations, routing_mode, routing_gradient_mode in Q1, Q3, Q4; primary_channels, primary_dim, primary_kernel, primary_stride in Q4
+  code: src/capsprom/models/capsprom_efficient.py
+
+parameter_matching:
+  primary_reading: unmatched; counts reported (M-17 parsimony; a smaller arm within delta is a win, not a confound)
+  capacity_control: Q3m, the smallest primary_channels at or above the lock's that brings Q3 to at least 95% of the lock, and not above 105%
+  tolerance: 0.05  # as D3 / M-7
+  faithful_arm: not matched; matching it would need a stem of about 2,500 filters
+  counts:  # trainable parameters, computed by efficient_parameter_count and lock_parameter_count
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: {Q0: 818479, Q1: 820013, Q2: 328303, Q3: 329837, Q4: 42984, Q3m: 787072, Q3m_primary_channels: 32}
+    cnnprom-ecoli-sigma70.orig-common-v1: {Q0: 1172096, Q1: 1175624, Q2: 530432, Q3: 533960, Q4: 41256, Q3m: 1128072, Q3m_primary_channels: 60}
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {Q0: 1294456, Q1: 1297354, Q2: 475512, Q3: 478410, Q4: 64176, Q3m: 1232558, Q3m_primary_channels: 61}
+  all_36_locks: Q3 median 0.48 of the lock, Q4 median 0.07; Q3m primary_channels median 32.5, range 21 to 61
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  reported: [parameter_count, best_epoch, epochs_completed, training_time, host]
+  pairing: (dataset, seed)
+
+promotion:
+  delta_mcc: 0.01
+  datasets_at_or_above_delta: 2
+  rule: median over seeds of the paired difference at least +delta in two datasets and not below -delta in the third; a difference equal to delta within 1e-12 reaches it
+  comparisons:
+    Q1: [Q0]
+    Q2: [Q0]
+    Q3: [Q0]
+    Q4: [Q0]
+  readings_only:
+    - [Q3m, Q3]
+    - [Q3, Q1]
+    - [Q3, Q2]
+  promoted_arm: enters an ablation at the lock on all 36 datasets (E8 form, outside both Holm families); a candidate-variant study needs a separate owner decision
+  failed_arms: reported as exploratory nulls and not expanded
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+pending:
+  - prepare the plan on bioserver03 and register the campaign with the coordinator (owner commands)
+  - an owner-authorized bounded release; on bioserver03 only after the E15 stage-1 screening ends
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false

@@ -9466,3 +9466,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Caveats.** Rows were seen by the final fits, so this describes model structure, not
   performance. Zeroing without retraining changes the vote mass of the routing and is the
   harshest form of pruning.
+
+## R-357 · 2026-11-30 · Pilot Q v2: the first shared campaign
+
+- **Request (project owner, 2026-11-30, "Crie o contrato da primeira campanha
+  compartilhada").** The owner chose pilot Q ("Pilot Q (Recomendado)") over pilot R, whose
+  runner has no worker adapter yet.
+- **RegulonDB decision (project owner, 2026-11-30, "Autorizar homegpu01").** The choice of
+  R-152 and R-172 extends to `homegpu01`: the CNNProm *E. coli* training-partition rows of
+  pilot Q may go to the owner's home GPU worker. No acquired RegulonDB file goes there.
+  Recorded in `docs/regulondb_license_compliance.md`, rule 3.
+- **Contract.** `configs/modeling_pilot_q_v2.yaml` supersedes v1 (`3ae45700…`), still a draft
+  with every gate closed and no state file. The science is v1's: inputs, datasets, arms,
+  seeds, folds, training rules, parameter matching, primary measure, pairing, and promotion
+  rule. Only the execution changes:
+  - two hosts, `bioserver03` (coordinator and worker) and `homegpu01`;
+  - one environment, `capsprom-py313-torch2130-cu126`;
+  - paired-block affinity: 9 blocks (dataset, seed) of 6 arms;
+  - units of five fold jobs, leases of 30 min, blocks releasable after 12 h idle;
+  - output on `/mnt/nupeb/dprom/modeling_pilot_q_v2`, one MLflow store per lease;
+  - the host of each block is reported.
+  It pins the remote usage policy v4 and the compute pool v1 by hash.
+- **Tests.** `tests/test_modeling_pilot_q_v2.py` checks that v2 equals v1 outside the
+  execution, that the execution block matches the policy and the compute pool (every pool
+  host has the environment, and the runner exists in `capsprom.distributed.unit`), and that
+  `load_pilot` accepts v2.
+- **Pending (owner).** Prepare the plan on `bioserver03`, register the campaign with the
+  coordinator, and give a bounded release; on `bioserver03` the GPU stays with E15 until its
+  stage-1 screening ends.
+- **State.** No run, gate, dataset, or partition changed.
