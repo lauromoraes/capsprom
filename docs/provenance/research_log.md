@@ -8880,3 +8880,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
   of a smaller arm that is only not worse than Q0 by more than δ) was raised in chat and is not
   adopted. `configs/modeling_pilot_q_v1.yaml` already states this rule and does not change.
 - **State.** No file other than this log changed; no run, gate, dataset, or partition changed.
+
+## R-335 · 2026-11-30 · GPU cost of the G3 TPE search against its random start-up
+
+- **Request (project owner, 2026-11-30, "Desejo analisar os tempos sem e com o TPE"; "Pode
+  realizar a análise").** Descriptive and post hoc; it chooses nothing and changes no
+  contract, gate, lock, dataset, or partition. Script `scripts/analyze_g3_tpe_cost.py`, test
+  `tests/test_analyze_g3_tpe_cost.py`.
+- **Inputs (returned snapshots, training rows only, no test row read).** The 36 ledgers and
+  the MLflow store (`74aba84f…`) of `outputs/remote_snapshots/capsprom_g3_local_study_v1/`,
+  the stage-3 `plan_state.json` (`2a2c588c…`) and MLflow store (`7719aff8…`) of
+  `capsprom_g3_local_final_v1/final_fits/`, and the locks of
+  `manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json` (`50df756e…`).
+- **Method.** Fit time is MLflow `end_time − start_time`, joined by the `capsprom.fit_key`
+  tag. Three iPro-MP 17 runs over 1 h (wall time of the R-305 reruns, not fit time) are
+  imputed with that study's mean fit time. The counterfactual "start-up only" scenario applies
+  rule B (M-17, δ 0.01) to trials 0–9 of each ledger, which are the S = 10 random, unpruned
+  TPE start-up trials; its time is their fits. Pruning saving is the missing fits times the
+  study's mean fit time. Stage 3 is inner folds plus strategy-A final fits; the epoch-floor
+  sensitivity is left out.
+- **Result.** Finding F-222.
+- **Caveats.** Every score is inner-validation MCC. The maximum over 50 trials is more
+  optimistic than over 10 on the same folds, so the gain of TPE in inner MCC is an upper
+  bound; its benefit on held-out data is unknown until the test stage. Because the sampler
+  seed and space are shared, the ten start-up configurations are the same in all 36 studies,
+  so the start-up scenario is in effect one small fixed grid, not 36 independent random
+  searches. Times are approximate (MLflow sums 60.4 h of search against about 59 h of wall
+  clock; repeated configurations share a fit key).
+- **State.** No run, gate, contract, dataset, or partition changed; the JSON output stays out
+  of the repository (`--output`).
