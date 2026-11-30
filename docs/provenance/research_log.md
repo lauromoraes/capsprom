@@ -9197,3 +9197,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Pending.** A grid runner over the materialized files, with tests; the bioserver04
   environment and file transfer; owner approval; a bounded release per gate; the eukaryotic
   successor. Nothing was fitted, and no file was copied to bioserver04.
+
+## R-343 · 2026-11-30 · Spacing-capsule prototype on a synthetic spacing benchmark
+
+- **Request (project owner, 2026-11-30, "Prossiga"; "Yes, stabilize").** Exploratory
+  prototype, not a contract arm: capsules whose pose carries sequence position, so routing
+  agreement tests motif spacing. Code `src/capsprom/models/spacing_caps.py`, benchmark
+  `scripts/run_spacing_benchmark.py`, tests `tests/test_spacing_caps.py`. No project dataset,
+  partition, contract, or gate is read or changed; CPU only.
+- **Model.** A convolution gives each part capsule a presence at every position; part j at
+  position t votes for a parent at t + δ_jk (δ learned, in nt); a parent fires where the vote
+  maps of all its parts coincide (Gaussian kernel of width σ_k, geometric mean over parts,
+  maximum over positions). Stabilized start: part 0 at offset 0 and the other parts on a grid
+  of relative offsets over [−30, 30] nt, one point per parent (8 parents); σ bounded to
+  [1, 15] nt. A first version with soft-argmax positions stayed at chance, and the unbounded
+  random start varied from 0.50 to 0.97 across seeds.
+- **Benchmark.** 3,000 training and 1,000 validation synthetic 81-nt sequences; every
+  sequence carries TTGACA and TATAAT at a random offset, and only the spacer separates the
+  classes (15–19 nt positive; 10–13 or 22–26 nt negative). 60 epochs, seeds 0–4.
+- **Result.** Validation accuracy, spacing capsules: 0.942, 0.988, 0.923, 0.804, 0.957
+  (median 0.942); ablation without position: median 0.500; convolution with global max
+  pooling: median 0.506. The parent with the largest head weight learned a relative offset of
+  21.9, 23.9, 27.0, 13.8, and 22.9 nt (planted start-to-start distance 21–25 nt) with σ 1.2–1.5
+  nt; seed 3, the weakest run, settled on an offset outside the planted range. A hand-set
+  model (hexamer detectors, offset 23 nt, σ 1) separates the classes perfectly in the tests,
+  and its ablation cannot.
+- **Reading.** The mechanism recovers a planted spacing from labels alone, which a pooled
+  convolution cannot. This is a synthetic benchmark; it says nothing yet about real promoter
+  windows, which are aligned near the TSS. Any use on project data needs its own versioned
+  design (pilot arm, inner folds only).

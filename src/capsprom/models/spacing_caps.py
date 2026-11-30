@@ -14,8 +14,6 @@ capsules can. No project dataset is read.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 import numpy as np
 import torch
 from torch import nn
@@ -58,18 +56,31 @@ def one_hot(sequences: list[str]) -> torch.Tensor:
 
 class SpacingCapsules(nn.Module):
     """Part capsules at every position vote for parent positions t + delta_jk; a parent fires
-    where all its part votes coincide (geometric mean of the parts' vote maps)."""
+    where all its part votes coincide (geometric mean of the parts' vote maps).
 
-    def __init__(self, parts: int = 2, parents: int = 2, kernel: int = 6, use_position: bool = True,
-                 sigma: float = 8.0, delta_range: float = 30.0):  # fmt: skip
+    Stabilized start (R-336): part 0 votes at offset 0 and the other parts start on a regular
+    grid of relative offsets over [-delta_range, delta_range], one grid point per parent, so
+    some parent starts within reach of any spacing. Sigma stays in [sigma_min, sigma_max].
+    """
+
+    def __init__(self, parts: int = 2, parents: int = 8, kernel: int = 6, use_position: bool = True,
+                 sigma: float = 6.0, delta_range: float = 30.0, sigma_min: float = 1.0,
+                 sigma_max: float = 15.0):  # fmt: skip
         super().__init__()
         self.detect = nn.Conv1d(4, parts, kernel)
-        self.delta = nn.Parameter(
-            torch.empty(parts, parents).uniform_(-delta_range, delta_range)
-        )  # nt
-        self.log_sigma = nn.Parameter(torch.full((parents,), float(np.log(sigma))))
+        grid = torch.linspace(-delta_range, delta_range, parents)
+        delta = torch.zeros(parts, parents)
+        delta[1:] = grid
+        self.delta = nn.Parameter(delta)  # nt
+        self.sigma_min, self.sigma_max = sigma_min, sigma_max
+        start = min(max((sigma - sigma_min) / (sigma_max - sigma_min), 1e-3), 1 - 1e-3)
+        self.sigma_raw = nn.Parameter(torch.full((parents,), float(np.log(start / (1 - start)))))
         self.head = nn.Linear(parents, 1)
         self.use_position = use_position
+
+    @property
+    def sigma(self) -> torch.Tensor:
+        return self.sigma_min + (self.sigma_max - self.sigma_min) * torch.sigmoid(self.sigma_raw)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         presence = torch.sigmoid(self.detect(x))  # (B, P, L')
@@ -80,7 +91,7 @@ class SpacingCapsules(nn.Module):
         t = torch.arange(length, dtype=x.dtype, device=x.device)
         # kernel[j, k, u, t] = agreement of a part j at t voting t + delta_jk for a parent at u
         gap = t.view(1, 1, 1, -1) + self.delta.view(*self.delta.shape, 1, 1) - t.view(1, 1, -1, 1)
-        kernel = torch.exp(-(gap**2) / (2 * self.log_sigma.exp().view(1, -1, 1, 1) ** 2))
+        kernel = torch.exp(-(gap**2) / (2 * self.sigma.view(1, -1, 1, 1) ** 2))
         vote_maps = (presence.unsqueeze(2).unsqueeze(2) * kernel).amax(-1)  # (B, P, K, U)
         parent_maps = vote_maps.clamp_min(1e-6).log().mean(1).exp()  # (B, K, U): AND over parts
         return self.head(parent_maps.amax(-1)).squeeze(-1)
@@ -95,13 +106,6 @@ class PooledCNN(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.head(torch.relu(self.conv(x)).amax(-1)).squeeze(-1)
-
-
-@dataclass
-class BenchmarkResult:
-    model: str
-    accuracy: float
-    learned_offsets: list[float] | None = None
 
 
 def train_and_score(model: nn.Module, train, valid, *, epochs: int = 40, seed: int = 0, lr: float = 0.05,
