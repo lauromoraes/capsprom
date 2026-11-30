@@ -1024,9 +1024,34 @@
       "started_at_utc": "2026-11-29T22:56:01Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_study_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/epoch_floor_sensitivity_v1/g3/measure",
+        "outputs/epoch_floor_sensitivity_v1/g1_table2_ecoli/measure",
+        "outputs/epoch_floor_sensitivity_v1/g1_usual/measure"
+      ],
+      "command": "./run_floor_measure.sh (for g3 in the G3 run folder, then g1_table2_ecoli and g1_usual here: PYTHONPATH=src /usr/bin/time -v python scripts/run_epoch_floor_sensitivity.py measure --unit <unit> --release configs/epoch_floor_sensitivity_v1_measurement_release_v1.yaml --device cuda)",
+      "configuration": "configs/epoch_floor_sensitivity_v1_measurement_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_floor_measure",
+      "job_id": "epoch-floor-sensitivity-v1-measurement",
+      "last_checked_at_utc": "2026-11-30T01:05:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_floor_measure.log",
+      "notes": "R-315, R-317, R-318. Runs in two run folders: g3 in /mnt/nupeb/dprom/capsprom_g3_local_study_v1, the G1 units here. Code commit 5f4dabb8 extracted and verified in both (945 files). Data match the materialization record in both; each unit curves record matches its provisional K record; the release was accepted for each unit. 950 inner folds without early stopping, up to 50 epochs; no test file read. About 9 h. After 120 s the first 4 G3 reruns had 50 epochs and agreed with their stored curves. Must not share the GPU with any other run.",
+      "remote_process_id": 187118,
+      "result_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/epoch_floor_sensitivity_v1/g3/plan_state.json",
+        "outputs/epoch_floor_sensitivity_v1/g1_table2_ecoli/plan_state.json",
+        "outputs/epoch_floor_sensitivity_v1/g1_usual/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-11-30T01:02:33Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-29T23:55:00Z"
+  "updated_at_utc": "2026-11-30T01:05:00Z"
 }

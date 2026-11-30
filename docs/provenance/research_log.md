@@ -8281,3 +8281,27 @@ positives come from the reference, negatives from 1990s GenBank clones.
   and the authorized release, which opens only `measurement_enabled`. An unapproved
   contract is refused.
 - **State.** Nothing was sent or started. No test partition was read.
+
+## R-318 · 2026-11-30 · Epoch-floor measurement staged and started
+
+- **Instruction (project owner, 2026-11-29, "Start the reruns").** The authorizing commit
+  is `5f4dabb` (R-316, R-317).
+- **Pre-checks.** The RTX 3060 was idle (0%, 1 MiB) and no capsprom process was running.
+- **Staging.**
+  - **Code.** The LF git archive of `5f4dabb` was extracted into both run folders,
+    `/mnt/nupeb/dprom/capsprom_g3_local_study_v1` and `/mnt/nupeb/dprom/g1_local_v1`. In
+    each, 945 files were verified by SHA-256 and `CODE_COMMIT` holds the full hash (the
+    earlier one is kept in `logs/`).
+  - **Data.** No data file was sent. The training files and fold manifests in both folders
+    match the materialization record.
+  - **Per unit.** The release (`5741196f…`) was accepted for g3, g1_table2_ecoli, and
+    g1_usual. Each unit's curves record on the host hashes to the `curves_sha256` of its
+    provisional K record, and no earlier sensitivity plan existed.
+- **Start.** `run_floor_measure.sh`, in the G1 run folder, started at 01:02:33 UTC
+  (pid 187118), disconnect-safe through `setsid nohup`. It runs g3 (100 reruns), then
+  g1_table2_ecoli (50), then g1_usual (800). It stops at the first failed unit and writes
+  its exit code to `logs/exit_code_floor_measure`. After 120 s, 4 G3 reruns had
+  completed with 50 epochs each, all equal to their stored curves on every shared epoch.
+- **Registry.** `epoch-floor-sensitivity-v1-measurement` was added to
+  `manifests/remote_jobs.json` as `running`.
+- **Duration.** About 9 h. The GPU stays reserved for this run.
