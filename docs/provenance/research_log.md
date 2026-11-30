@@ -9644,3 +9644,41 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `modeling-pilot-q-v2-worker-homegpu01-1` (PID 3841, log, atomic exit-code file, release
   hash, and result and checkpoint paths).
 - **E15.** Still running on the `bioserver03` GPU, so the `bioserver03` worker stays off.
+
+## R-364 · 2026-11-30 · G0 grid complete; results returned
+
+- **Request (project owner, 2026-11-30).** "Do it here": record the end of the grid started in
+  R-361 and bring its results back.
+- **Completion.** The process ended with exit code 0; the ledger was last written at
+  2026-11-30T22:34:57Z, about 9 minutes after the start. 2,880 fold fits, 576 of 576 trials
+  complete, `test_partitions_read: false`; the ledger names contract `07d7501b…` and release
+  `fc7d0ef8…`. The MLflow store passes `PRAGMA integrity_check` and holds 576 runs.
+- **Return.** `run_g0_grid.py report` was written on the host as `outputs/grid/report.json`.
+  Ledger (`9727dc22…`), report (`caf9a31f…`), `mlflow.db` (`c591f3e6…`), `grid.log`, and
+  `exit_code` were hashed into `outputs/grid/return.sha256` on the host, copied to
+  `outputs/g0_local_grid_v1/` here, and all five checked OK. The registry entry
+  `g0-local-grid-v1-grid` is `completed`. The host copies stay in place.
+- **Cost.** 0.11 h wall and 0.81 h CPU in all; logistic regression 720 fits in 55 s, XGBoost
+  2,160 fits in 358 s (8 threads), at most 1.0 s per fit. The budget disclosed next to every
+  G0 contrast is 16 configurations and 80 fold fits per dataset.
+- **Locks (inner folds only).** Best member: logistic regression on 25 datasets (19 primary,
+  6 sensitivity), XGBoost on 11 (all primary). XGBoost minus logistic regression family lock,
+  median −0.010 (−0.063 to +0.028). Best mean inner MCC per dataset: median 0.459 (0.230 for
+  `ipro-mp-15-pseudomonas-putida-kt2440` to 0.714). XGBoost locks are mostly the cheapest
+  corner (depth 3, 300 trees on 23 datasets); 5 sit at depth 6.
+- **Finding F-224: the logistic regression lock sits on the lower edge of C.** C = 0.01 is the
+  lock on 28 of 36 datasets and the strict best on 17; the criterion falls with C on 9. The
+  margins are small (C = 0.01 minus the best larger C: median −0.0005, at most +0.0175), so
+  stronger regularization than the grid allows may help logistic regression a little. The
+  grid is fixed in v1, whose state now exists; widening it needs a v2 contract and an owner
+  decision, and it must be decided on inner folds before any G0 test result.
+- **Next.** The final-fit release (`final_fits_enabled`) for both family locks of every
+  dataset, needing the owner's authorization. Nothing was refitted and no test file was read.
+- **Cross-check.** The session that started the grid read the same ledger independently and
+  got the same best members, C-edge count, and median, with its own checksum-verified copy in
+  `outputs/remote_snapshots/g0_local_grid_v1`. It adds, descriptively: G3 lock minus G0 best,
+  primary inner MCC, median +0.336 (minimum +0.046), positive on 30 of 30.
+- **Numbering.** The log has two R-361 headings: the G0 release authorization (`ae24bca`) and
+  pilot Q v2 (`174d5de`). The authorized release `fc7d0ef8…`, pinned in the ledger, cites
+  R-361 for the G0 entry, so neither heading is renumbered; G0 references to R-361 mean the
+  G0 entry.

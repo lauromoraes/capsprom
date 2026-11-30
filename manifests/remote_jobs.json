@@ -1101,7 +1101,10 @@
     },
     {
       "job_id": "g0-local-grid-v1-grid",
-      "status": "running",
+      "status": "completed",
+      "exit_code": 0,
+      "finished_at_utc": "2026-11-30T22:34:57Z",
+      "integrity_status": "sqlite_ok_576_runs; 5 files returned to outputs/g0_local_grid_v1 and checked against outputs/grid/return.sha256",
       "server": "bioserver04",
       "launcher": "nohup_setsid",
       "remote_process_id": 41528,
@@ -1118,8 +1121,8 @@
       ],
       "exit_code_path": "/mnt/data/dprom/g0_local_grid_v1/logs/exit_code",
       "started_at_utc": "2026-11-30T22:25:41Z",
-      "last_checked_at_utc": "2026-11-30T22:27:30Z",
-      "notes": "R-360, R-361. G0 prokaryotic grid: 36 datasets x 16 configurations x 5 folds, at most 2,880 fits, CPU only. Code 9b96688 archive (R-355). 426 fits done at the first check."
+      "last_checked_at_utc": "2026-11-30T22:55:00Z",
+      "notes": "R-360, R-361, R-364. G0 prokaryotic grid: 36 datasets x 16 configurations x 5 folds, 2,880 fits, CPU only. Code 9b96688 archive (R-355). Complete: 576 trials, test_partitions_read false; ledger 9727dc22..., report caf9a31f..., mlflow.db c591f3e6..."
     },
     {
       "job_id": "modeling-pilot-q-v2-worker-homegpu01-1",
