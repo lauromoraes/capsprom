@@ -10143,3 +10143,41 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Registry.** The entry `modeling-pilot-r-v1` was added to `manifests/remote_jobs.json`.
 - **State.** Training of pilot R has started. Only validation folds of train(D) are scored,
   and no test partition is read. The pilot Q v2 bioserver03 worker waits for pilot R to end.
+
+## R-382 · 2026-12-01 · Rule A analysis script for the E16 CNN screening
+
+- **What.** `scripts/analyze_e16_screening_rule_a.py` reads the returned plan of the E16
+  stage-1 screening (R-375, not yet run) and proposes the frozen CNN space, as
+  `stage_1_screening.analysis` of `configs/cnn_global_recon_study_v2.yaml` asks. It reads no
+  test partition and refuses a plan whose identity is not that screening's.
+- **Score, E and E_lean.** As for E15 (R-369): the cluster-weighted fold-0 score of the 30
+  primary datasets, with no score for a configuration that failed anywhere. Steps 2 and 3 are
+  now one function, `lean_sets`, in `scripts/analyze_g3_screening_rule_a.py`, and G3's
+  `rule_a` calls it. Its arithmetic is unchanged, and the G3 and E15 tests pass as before.
+- **Step 4 on the CNN space.** The size axes (`layers`, `filters`, `pool`, `stride`,
+  `dense_units`) are read from E_lean, and the other axes (`kernel`, `learning_rate`,
+  `batch_size`) from E, as in `space.size_axes` and `space.other_axes` of the contract.
+  - Per-layer axes are shared by both layers in `CnnSearchSpace`, so a range pools every
+    layer of every member.
+  - Filters, dense units, and learning rate become [low, high]. Kernel becomes the odd grid
+    values between the lowest and highest used.
+  - Layers, pool, stride, and batch size become the set of values used. Pool 0 means no
+    pooling, so pool is not read as an ordered range.
+
+  These are reading choices made in this script, not written in M-17 or M-19c; the owner
+  sees them with the proposed space.
+- **Starting-trial extension.** Every field is then widened to include every value of the
+  four starting trials (`starting_trials.frozen_space_rule`). The proposed space is the
+  extended one, in the field form of `CnnSearchSpace`. The report also gives:
+  - the rule-A space before the extension;
+  - which starting trials lie outside it, and on which axes;
+  - the fields the extension widened.
+- **Checks in the report.** Every lean member and every starting trial must round-trip
+  through the proposed space. A decode check maps 4,096 scrambled Sobol points (seed
+  2026120101) through the conditional mapping and counts failures, because narrowed kernel,
+  pool, or stride sets can leave a two-layer configuration with no valid option. The report
+  also adds the median score by axis value and each dataset's best fold-0 configuration.
+- **Tests.** `tests/test_analyze_e16_screening_rule_a.py` (5 tests); `make check` passes
+  (938 passed, 1 skipped).
+- **State.** The E15 plan has returned (R-381), and its readout (R-369 script) has not run.
+  The E16 screening release is still a draft, and the GPU is held by pilot R (R-381).

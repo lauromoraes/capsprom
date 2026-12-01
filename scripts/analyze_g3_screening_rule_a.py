@@ -46,13 +46,19 @@ def axis_range(points: list[dict], axis: str) -> list:
     return [values[0], values[-1]]
 
 
-def rule_a(points: dict[str, dict], score: dict[str, float], parameters: dict[str, int]) -> dict:
+def lean_sets(score: dict[str, float], parameters: dict[str, int]) -> tuple[float, list[str], float, list[str]]:
+    """Steps 2 and 3 of rule A: the best score, E (smallest first), E's median size, and E_lean."""
     best = max(score.values())
     equivalent = sorted((p for p in score if best - score[p] <= DELTA), key=lambda p: (parameters[p], p))
     median_size = statistics.median(parameters[p] for p in equivalent)
     lean = [p for p in equivalent if parameters[p] <= median_size]
     if len(lean) < LEAN_MINIMUM:
         lean = equivalent[:LEAN_MINIMUM]
+    return best, equivalent, median_size, lean
+
+
+def rule_a(points: dict[str, dict], score: dict[str, float], parameters: dict[str, int]) -> dict:
+    best, equivalent, median_size, lean = lean_sets(score, parameters)
     space = {axis: axis_range([points[p] for p in lean], axis) for axis in SIZE_AXES}
     space |= {axis: axis_range([points[p] for p in equivalent], axis) for axis in OTHER_AXES}
     return {
