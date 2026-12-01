@@ -1275,7 +1275,7 @@
       "exit_code_path": "logs/e15_stride_screening_exit_code",
       "started_at_utc": "2026-12-01T10:34:08Z",
       "last_checked_at_utc": "2026-12-01T11:49:00Z",
-      "notes": "R-386, R-387, R-389, R-394. E15 targeted stride screening: s20 and s47 x stride 1, 2, 3 x 30 primary recon identities, fold 0, 180 fits. Code d1d1a9c LF archive (1,025 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. Started after pilot R ended with exit code 0 and an empty GPU (owner order, R-392). The exit code is written atomically. Ended 2026-12-01T11:46Z with exit code 0 (wall clock 1:12:26), 180 of 180 completed; plan.json 6dd3aa56... and mlflow.db 3badea19... returned and hash-checked (R-404)."
+      "notes": "R-386, R-387, R-389, R-394. E15 targeted stride screening: s20 and s47 x stride 1, 2, 3 x 30 primary recon identities, fold 0, 180 fits. Code d1d1a9c LF archive (1,025 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. Started after pilot R ended with exit code 0 and an empty GPU (owner order, R-392). The exit code is written atomically. Ended 2026-12-01T11:46Z with exit code 0 (wall clock 1:12:26), 180 of 180 completed; plan.json 6dd3aa56... and mlflow.db 3badea19... returned and hash-checked (R-405)."
     },
     {
       "job_id": "capsprom-g3-routing-ablation-v1",

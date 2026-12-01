@@ -10718,7 +10718,10 @@ positives come from the reference, negatives from 1990s GenBank clones.
   the training gate, and that the draft fails `check_pilot_release`.
 - **State.** Nothing trained or sent to a worker; no gate opened. `make check`: 987 passed, 1 skipped.
 
-## R-404 · 2026-12-01 · E15 stride screening returned and read out
+## R-405 · 2026-12-01 · E15 stride screening returned and read out
+
+- **Numbering.** This entry was committed first as R-404 (`8335ed5`). Another session's
+  authorized pilot S v2 release cites R-404, so this entry moved to R-405.
 
 - **End.** The run of R-394 ended at 11:46Z with exit code 0. The wall clock was 1:12:26, and
   all 180 jobs completed with no failure and no traceback in the log.
