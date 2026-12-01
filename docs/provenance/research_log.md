@@ -11542,3 +11542,34 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - that v3 supersedes v2 by hash and changes only the allowed blocks;
   - that D3 differs from v2 only in its architecture text, which names the blocks;
   - that the draft keeps the v2 sample, has no frozen space, and opens nothing.
+
+## R-433 · 2026-12-01 · Worker fix deployed; homegpu01 SSH at logon; pilot Q v2 checkpoint placed
+
+- **Request (project owner, 2026-12-01).** "Resolva os itens 1 e 2", then "Item 3: Coloque no
+  lugar correto. item 4: Investigar mais".
+- **Worker fix deployed (item 1).** `src/capsprom/distributed/worker.py` at commit `1593676`
+  (R-393; SHA-256 `806815ff…`) replaced the earlier file (`e4dc9996…`, commit `7697d68`)
+  by atomic rename on both hosts: the coordinator code copy
+  `/mnt/nupeb/dprom/coordinator/code/src` on bioserver03 and the editable checkout
+  `/home/lauro/workspace/capsprom/src` on homegpu01. Hashes checked on both; the import of
+  `returned_files` works in each host's interpreter. Only `worker.py` changed; the
+  coordinator, gate, and unit modules are unchanged. The running Efficient CapsProm search
+  on homegpu01 (PID 23215, R-425) does not import the worker module.
+- **homegpu01 SSH at logon (item 2).** Windows forwards `10.0.0.60:22` to the WSL port
+  2222; `ssh.socket` (systemd) is not enabled and `sudo` needs a password. A Windows user
+  task `CapsProm WSL SSH` (trigger at logon of the desktop user; no time limit; one
+  instance) runs `wsl.exe -d Ubuntu -u root --exec systemctl start ssh.socket` and then
+  `wsl.exe -d Ubuntu --exec sleep infinity` in a hidden PowerShell. Started once by hand:
+  the task is running, `sleep infinity` is alive, `ssh.socket` is active. Not tested across
+  a reboot; the host is reachable only after the Windows user logs on. Documented in
+  `docs/development_environment.md`.
+- **Checkpoint placed (item 3).** The archived `best.pt` of P. putida Q2 seed 44 fold 4
+  (R-391, `c2cd67f2…`) was copied, under the campaign lock, into its folder in
+  `/mnt/nupeb/dprom/modeling_pilot_q_v2/out/units/…/fold-4/` and recorded in
+  `file_owners.json` for that unit (1,080 entries). Its epoch (6) equals the fold's
+  `best_epoch` in `result.json`. The archive copy is kept.
+- **Q1 (item 4).** Already investigated by another session: R-397 found that Q1 fails through
+  the unbounded vote sum over 767 to 1,764 primary capsules, which saturates class capsule 0,
+  and that the attention does no routing in Q3; pilots S, S v2, and S v3 (R-398 to R-418)
+  corrected both faults without promotion, and the Efficient CapsProm local search (R-422,
+  R-425) is running. No new analysis was made here.
