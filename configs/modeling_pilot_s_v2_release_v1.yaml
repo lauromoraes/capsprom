@@ -1,14 +1,15 @@
 release:
   name: modeling-pilot-s-v2-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-01'
+  authorization_source: explicit_owner_instruction "Autorizar o release" (R-404)
   drafted_on: '2026-12-01'
-  research_log: R-403
-  # Draft for the owner's approval; it opens nothing yet. On approval: training_enabled true,
-  # status authorized with the date and the owner's words, commit, copy this file to
-  # snapshot/configs/, register the campaign from register.json, open it, and launch the
-  # homegpu01 worker loop as a registered persistent job. The pilot config keeps
-  # training_enabled false, and its hash pins the design.
+  research_log: R-403, R-404
+  # Authorized by the owner on 2026-12-01. The committed file is copied to the campaign
+  # snapshot before the campaign is registered and opened. This release opens only the
+  # pilot's training gate. The pilot config keeps training_enabled false, and its hash pins
+  # the design.
 
 scope:
   pilot_config: configs/modeling_pilot_s_v2.yaml
@@ -65,4 +66,4 @@ retention:
   worker_copies: the snapshot and output folder on homegpu01 (training rows and checkpoints) are removed after the pilot unless the owner decides otherwise
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
