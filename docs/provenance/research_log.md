@@ -10965,3 +10965,38 @@ positives come from the reference, negatives from 1990s GenBank clones.
   unreliable directions and were not separated by norm. This shows the attention could act,
   not that it would raise MCC: R-408 places the gap to the lock outside the routing on these
   datasets. Any new arm would be chosen after reading these three datasets (forking paths).
+
+## R-412 · 2026-12-01 · Pilot S v3 (cosine-logit pooling) approved and drafted
+
+- **Approval (project owner, 2026-12-01, "Aprovo o braço de cosseno com temperatura
+  aprendida").** One new arm after R-411: the S2g pooling with a scale-free logit.
+- **Arm S2c `capsprom_effcaps_pool_cos`.** Logits
+  `tau[j] cos(u[j,i], mean_k u[j,k]) + b[j,i]`, softmax over inputs, the learned gain of S2g
+  kept. `tau[j] = exp(t[j])` per class, trained with the other weights at the lock's
+  learning rate, no clamp. Two parameters more than S2g (Chlamydophila 329,841; E. coli
+  533,964; P. putida 478,414).
+- **Initial temperature 10.** At `tau = 1` the S2g votes give `H / log N` of 0.97 to 0.98
+  (R-411), and Adam steps change `t` by at most about the learning rate (6.0e-4 to 7.0e-4 at
+  the locks), so leaving 1 would take over 3,000 steps, the slow-scale failure of pilot S v1
+  (R-401). 10 is the initial logit scale of the scaled cosine attention of Swin Transformer V2
+  (Liu et al. 2022); on the S2g votes it gives `H / log N` of about 0.8 to 0.9 (R-411, tau 5
+  and 20).
+- **Contract.** `configs/modeling_pilot_s_v3.yaml` (`adaa68ed…`), draft, every gate closed.
+  As v2 except the arm: the three pilot-P datasets, seeds 42 to 44, five inner folds, the G3
+  training rules, the Q0 anchor from the pilot Q v2 plan, and the promotion rule against Q0;
+  45 fits on homegpu01. S2c - S2g (pilot S v2 plan `c8ded70a…`) and S2c - Q3 are read
+  descriptively; pooling concentration at initialization, best, and last epoch is a
+  descriptive diagnostic.
+- **Code.** `SelfAttentionRoutingCapsules` takes `cosine=True` (pool aggregation only);
+  `EfficientCapsProm` and `efficient_parameter_count` handle the new model;
+  `capsprom.modeling_pilot_q` adds arm S2c and the arm list `("S2c",)`. Earlier arms are
+  unchanged.
+- **Tests.** The cosine logit matches its formula, its pooling weights do not change with the
+  vote scale, and the temperature receives a gradient; the arm shares the S2g primary
+  capsules and has two more parameters; v3 differs from v2 only in its arm.
+- **Forking paths.** The arm was chosen after reading pilot S v2 and its checkpoints on the
+  same three datasets (inner folds only), so a promotion would be weak evidence and needs the
+  36-dataset ablation at the lock. R-408 places the gap to the lock outside the routing; an
+  active pooling may not raise MCC.
+- **Pending.** Prepare the plan on bioserver03 and draft the release with the
+  anchor-equivalence diff; both need the owner.

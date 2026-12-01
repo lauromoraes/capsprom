@@ -45,6 +45,16 @@ ratio, and training can lower it if the sum saturates.
 
 - S1g `capsprom_effcaps_mean_gain`: S1 with the gain.
 - S2g `capsprom_effcaps_pool_gain`: S2 with the gain.
+
+Pilot S v3 arm (R-411, R-412). In S2g the pooling stays uniform: with vote norms near 0.005 the
+dot-product logit is near 1e-5, while the votes' directions do vary with the window (R-411).
+
+- S2c `capsprom_effcaps_pool_cos`: S2g with the scale-free logit
+  `tau[j] * cos(u[j, i], mean_k u[j, k]) + b[j, i]`, `tau[j] = exp(t[j])` learned per class
+  with `t[j]` initialized at `log(10)`, the initial logit scale of the scaled cosine attention
+  of Swin Transformer V2 (Liu et al. 2022). At `tau = 1` the weights stay near uniform (R-411),
+  and moving `t` from 0 to `log(10)` at the locks' learning rates (about 6e-4 to 7e-4) takes
+  over 3,000 Adam steps, more than a fit reaches its best epoch in (R-408).
 """
 
 from __future__ import annotations
@@ -67,6 +77,7 @@ EFFICIENT_MODELS = (
     "capsprom_effcaps_routing_pool",
     "capsprom_effcaps_mean_gain",
     "capsprom_effcaps_pool_gain",
+    "capsprom_effcaps_pool_cos",
 )
 SELF_ATTENTION_MODELS = (
     "capsprom_effcaps_routing",
@@ -77,6 +88,7 @@ SELF_ATTENTION_MODELS = (
     "capsprom_effcaps_routing_pool",
     "capsprom_effcaps_mean_gain",
     "capsprom_effcaps_pool_gain",
+    "capsprom_effcaps_pool_cos",
 )
 SEPARABLE_MODELS = (
     "capsprom_effcaps_primary",
@@ -85,6 +97,7 @@ SEPARABLE_MODELS = (
     "capsprom_effcaps_pool",
     "capsprom_effcaps_mean_gain",
     "capsprom_effcaps_pool_gain",
+    "capsprom_effcaps_pool_cos",
 )
 AGGREGATIONS = {
     "capsprom_effcaps_mean": "mean",
@@ -92,8 +105,11 @@ AGGREGATIONS = {
     "capsprom_effcaps_routing_pool": "pool",
     "capsprom_effcaps_mean_gain": "mean",
     "capsprom_effcaps_pool_gain": "pool",
+    "capsprom_effcaps_pool_cos": "pool",
 }
-GAIN_MODELS = ("capsprom_effcaps_mean_gain", "capsprom_effcaps_pool_gain")
+GAIN_MODELS = ("capsprom_effcaps_mean_gain", "capsprom_effcaps_pool_gain", "capsprom_effcaps_pool_cos")
+COSINE_MODELS = ("capsprom_effcaps_pool_cos",)
+COSINE_INITIAL_TEMPERATURE = 10.0  # Swin Transformer V2 initial logit scale
 FAITHFUL_CAPSULE_DIM = 8
 EXP_SQUASH_EPSILON = 1e-20  # `eps=10e-21` of the reference code
 
@@ -131,6 +147,7 @@ class SelfAttentionRoutingCapsules(nn.Module):
         faithful: bool = False,
         aggregation: str = "reference",
         gain: bool = False,
+        cosine: bool = False,
     ) -> None:
         super().__init__()
         if min(input_capsules, input_dim, output_capsules, output_dim) < 1:
@@ -139,6 +156,8 @@ class SelfAttentionRoutingCapsules(nn.Module):
             raise ValueError("aggregation must be 'reference', 'mean', or 'pool'")
         if gain and aggregation == "reference":
             raise ValueError("the learned gain belongs to the 'mean' and 'pool' aggregations")
+        if cosine and aggregation != "pool":
+            raise ValueError("the cosine logit belongs to the 'pool' aggregation")
         self.output_dim = output_dim
         self.aggregation = aggregation
         self.squash = exp_squash if faithful else squash
@@ -152,13 +171,21 @@ class SelfAttentionRoutingCapsules(nn.Module):
         self.log_gain = (
             nn.Parameter(torch.full((output_capsules,), math.log(input_capsules / output_capsules))) if gain else None
         )
+        self.log_temperature = (
+            nn.Parameter(torch.full((output_capsules,), math.log(COSINE_INITIAL_TEMPERATURE))) if cosine else None
+        )
 
     def forward(self, inputs: Tensor) -> Tensor:
         if inputs.ndim != 3:
             raise ValueError("capsule inputs must have shape [batch, capsules, dimensions]")
         votes = torch.einsum("bid,ijdo->bjio", inputs, self.weight)  # [B, out, in, out_dim]
         if self.aggregation == "pool":
-            logits = (votes * votes.mean(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim) + self.bias
+            if self.log_temperature is None:
+                logits = (votes * votes.mean(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim)
+            else:
+                cosine = F.cosine_similarity(votes, votes.mean(dim=2, keepdim=True), dim=-1)
+                logits = cosine * self.log_temperature.exp().view(1, -1, 1)
+            logits = logits + self.bias
             total = (logits.softmax(dim=2).unsqueeze(-1) * votes).sum(dim=2)
         else:
             agreement = (votes * votes.sum(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim)
@@ -224,6 +251,7 @@ class EfficientCapsProm(nn.Module):
                 faithful=self.faithful,
                 aggregation=AGGREGATIONS.get(model_name, "reference"),
                 gain=model_name in GAIN_MODELS,
+                cosine=model_name in COSINE_MODELS,
             )
         else:
             self.digit_capsules = DynamicRoutingCapsules(
@@ -290,6 +318,8 @@ def efficient_parameter_count(model_name: str, capsule: CapsPromConfig) -> int:
     if model_name in SELF_ATTENTION_MODELS:
         routing += capsules * cfg.output_capsules
     if model_name in GAIN_MODELS:
+        routing += cfg.output_capsules
+    if model_name in COSINE_MODELS:
         routing += cfg.output_capsules
     return stem + primary + routing
 

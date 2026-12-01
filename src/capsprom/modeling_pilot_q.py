@@ -11,7 +11,8 @@ of pilot P (`modeling_pilot.decide`).
 Pilot S (configs/modeling_pilot_s_v1.yaml; R-397, R-398) runs its arms S1, S2, and S2L through the
 same driver. It does not rerun Q0: `with_anchor` adds the Q0 units of the pinned pilot Q v2 plan
 before `decide`, after checking that they carry the same datasets, locks, seeds, and folds.
-Pilot S v2 (configs/modeling_pilot_s_v2.yaml; R-401, R-402) runs S1g and S2g the same way.
+Pilot S v2 (configs/modeling_pilot_s_v2.yaml; R-401, R-402) runs S1g and S2g the same way, and
+pilot S v3 (configs/modeling_pilot_s_v3.yaml; R-411, R-412) runs S2c.
 """
 
 from __future__ import annotations
@@ -45,8 +46,9 @@ ARM_MODELS = {
     "S2L": "capsprom_effcaps_routing_pool",
     "S1g": "capsprom_effcaps_mean_gain",
     "S2g": "capsprom_effcaps_pool_gain",
+    "S2c": "capsprom_effcaps_pool_cos",
 }
-PILOT_ARMS = (ARMS, ("S1", "S2", "S2L"), ("S1g", "S2g"))  # the arm lists a contract may name
+PILOT_ARMS = (ARMS, ("S1", "S2", "S2L"), ("S1g", "S2g"), ("S2c",))  # the arm lists a contract may name
 PINS = ("g3_study_contract", "g3_lock_record", "training_contract", "precedent")
 LOCK_KEYS = ("convolution_filters", "convolution_kernel", "primary_channels", "primary_dim", "primary_kernel",
              "primary_stride", "routing_iterations", "routing_gradient_mode", "learning_rate", "batch_size")

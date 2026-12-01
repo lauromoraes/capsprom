@@ -301,3 +301,42 @@ def test_gain_arms_extend_s1_and_s2_by_one_parameter_per_class():
         assert torch.allclose(arm.primary_capsules(one_hot), reference.primary_capsules(one_hot))
         assert efficient_parameter_count(name, STRIDED) == efficient_parameter_count(base, STRIDED) + 2
         assert torch.allclose(arm.digit_capsules.log_gain.exp(), torch.full((2,), STRIDED.primary_capsules / 2))
+
+
+def test_cosine_pool_matches_its_formula_and_ignores_the_vote_scale():
+    torch.manual_seed(6)
+    layer = SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="pool", gain=True, cosine=True)
+    with torch.no_grad():
+        layer.log_temperature.copy_(torch.tensor([0.5, 2.0]))
+        layer.bias.normal_()
+    assert torch.allclose(SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="pool", gain=True,
+                                                       cosine=True).log_temperature.exp(), torch.full((2,), 10.0))
+    inputs = torch.randn(3, 5, 3)
+    votes = torch.einsum("bid,ijdo->bjio", inputs, layer.weight)
+    mean = votes.mean(dim=2, keepdim=True)
+    cosine = (votes * mean).sum(-1) / (votes.norm(dim=-1) * mean.norm(dim=-1))
+    logits = cosine * torch.tensor([0.5, 2.0]).exp().view(1, 2, 1) + layer.bias
+    total = (logits.softmax(dim=2).unsqueeze(-1) * votes).sum(2) * layer.log_gain.exp().view(1, 2, 1)
+    assert torch.allclose(layer(inputs), squash(total), atol=1e-6)
+    # Unlike the dot-product logit, a smaller vote scale leaves the pooling weights unchanged.
+    small = 1e-3 * inputs
+    expected = (logits.softmax(dim=2).unsqueeze(-1) * 1e-3 * votes).sum(2) * layer.log_gain.exp().view(1, 2, 1)
+    assert torch.allclose(layer(small), squash(expected), atol=1e-7)
+    layer(inputs).norm(dim=-1).sum().backward()
+    assert layer.log_temperature.grad is not None and layer.log_temperature.grad.abs().sum() > 0
+
+
+def test_cosine_needs_the_pool_aggregation():
+    with pytest.raises(ValueError, match="cosine"):
+        SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="mean", cosine=True)
+
+
+def test_cosine_arm_extends_s2g_by_one_temperature_per_class():
+    one_hot = encode_one_hot(_sequences(3, 8), 81)
+    torch.manual_seed(9)
+    arm = build_efficient("capsprom_effcaps_pool_cos", STRIDED)
+    torch.manual_seed(9)
+    reference = build_efficient("capsprom_effcaps_pool_gain", STRIDED)
+    assert torch.allclose(arm.primary_capsules(one_hot), reference.primary_capsules(one_hot))
+    assert efficient_parameter_count("capsprom_effcaps_pool_cos", STRIDED) == \
+        efficient_parameter_count("capsprom_effcaps_pool_gain", STRIDED) + 2 == _count(arm)

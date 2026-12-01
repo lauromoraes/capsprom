@@ -80,6 +80,7 @@ criterion do not (`specs/cnnprom_published_architecture_baseline.md`, caveats 1 
 | Efficient-CapsNet arms Q1 to Q4 and Q3m | Depthwise-separable primary capsules and self-attention routing (Mazzia et al. 2021) at the G3 lock | Pilot arm; ablation at the lock if promoted | R-332 (pilot first, owner 2026-11-30) | `capsprom_efficient.py`; contract draft `configs/modeling_pilot_q_v1.yaml` | No |
 | Corrected Efficient-CapsNet arms S1, S2, S2L | Bounded vote sum and attention pooling over input capsules at the G3 lock | Pilot arm; paused after 20 of 135 jobs (R-401) | R-397, R-398 (owner 2026-12-01) | `capsprom_efficient.py`; `configs/modeling_pilot_s_v1.yaml` | No |
 | Corrected Efficient-CapsNet arms with learned gain S1g, S2g | S1 and S2 with a learned per-class gain on the class-capsule input | Pilot arm; ablation at the lock if promoted | R-401, R-402 (owner 2026-12-01) | `capsprom_efficient.py`; contract draft `configs/modeling_pilot_s_v2.yaml` | No |
+| Cosine-logit attention pooling S2c | S2g with the logit `tau[j] cos(u[j,i], mean_k u[j,k])`, `tau` learned per class from 10 | Pilot arm; ablation at the lock if promoted | R-411, R-412 (owner 2026-12-01) | `capsprom_efficient.py`; contract draft `configs/modeling_pilot_s_v3.yaml` | No |
 | SparseCapsProm, A-CapsProm | Proposed extensions | Not defined | Listed in `specs/project_spec.md` and the roadmap | No | No |
 | Fine-tuned DNA-BERT | Baseline classifier | Common protocol | Listed; role boundary in `specs/feature_architecture.md` | Feature encoder only | No |
 | iPro-MP | Baseline | Common protocol | Released weights excluded on every build-v6 test set (E12, R-160) | No | No |
@@ -349,6 +350,19 @@ training loss 0.11 to 0.19 against about 0.016 for Q3 on Chlamydophila). Approve
   At initialization S1g equals Q3 exactly and S2g equals Q3 under uniform couplings; the log form
   lets Adam change the gain by a ratio, and training can lower it if the sum saturates. Two
   parameters more than Q3. S2L is not carried over.
+
+Pilot S v2 promoted nothing (R-408), and its S2g pooling stayed uniform at initialization, best,
+and last epoch (R-409, R-410): with vote norms near 0.005 the dot-product logit is near 1e-5,
+although the directions of the votes vary with the window (R-411). Approved by the owner on
+2026-12-01 (R-412):
+
+- **S2c `capsprom_effcaps_pool_cos`.** S2g with the logit
+  `tau[j] cos(u[j,i], mean_k u[j,k]) + b[j,i]`, which does not depend on the vote scale, and
+  `tau[j] = exp(t[j])` learned per class with `t[j]` initialized at `log(10)`, the initial logit
+  scale of the scaled cosine attention of Swin Transformer V2 (Liu et al. 2022). At `tau = 1`
+  the pooling stays near uniform on the S2g votes, and Adam needs over 3,000 steps at the locks'
+  learning rates to move `t` from 0 to `log(10)`. The gain of S2g is kept. Two parameters more
+  than S2g; with non-uniform weights at initialization, S2c does not start equal to Q3.
 
 ### Reverse-complement equivariant arms (pilot R, R-338)
 
@@ -852,6 +866,10 @@ the reference configuration and training rows, so it depends on none of E0 to E2
   rules, and the promotion rule, and replaces the arms by S1g and S2g: 90 fits. Its design also
   follows a reading of 20 v1 jobs, which weakens a promotion further; the v1 jobs are reported
   descriptively and never pooled with v2.
+- **v3 drafted.** v3 (`configs/modeling_pilot_s_v3.yaml`, R-412) keeps datasets, seeds, folds,
+  anchor, training rules, and the promotion rule, and runs one arm, S2c: 45 fits. S2c - S2g and
+  S2c - Q3 are read descriptively from the v2 and pilot Q v2 plans. Its design follows the
+  reading of pilot S v2 and its checkpoints, which weakens a promotion further.
 
 ### Modeling pilot R (design approved, execution blocked)
 
