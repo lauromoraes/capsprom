@@ -1,0 +1,120 @@
+# Study contract for the local Efficient CapsProm search (specs/efficient_capsprom_local_study_proposal.md;
+# R-421, R-422). One TPE study per dataset for model S2g, with the search protocol of the local
+# G3 study, over the G3 frozen ranges with the learning rate widened to 1e-4 to 1e-3. The three
+# pilot-P datasets, as a screen. The refit with seeds 42 to 44 and the readout against the Q0
+# jobs of the pilot Q v2 plan are a later stage under their own contract. Every execution gate
+# is closed. tests/test_efficient_local_study_v1.py checks the pins and the parity with G3.
+study:
+  name: efficient-capsprom-local-study-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-01'
+  approved_on: '2026-12-01'
+  approved_by: project_owner
+  approval_log: R-422
+  research_log: R-421, R-422
+  specification: specs/efficient_capsprom_local_study_proposal.md
+  setting: local
+  confirmatory_use_enabled: false
+  purpose: exploratory screen; does an Efficient CapsProm searched with the G3 budget reach the G3 lock on inner-fold validation MCC, and with how many parameters
+  owner_decisions:
+    D1: model S2g, capsprom_effcaps_pool_gain
+    D2: the G3 frozen ranges, learning rate 1e-4 to 1e-3 on a log scale, no new axis
+    D3: the three pilot-P datasets
+    D4: homegpu01, the host of the anchor Q0 jobs
+  forking_paths_note: model, space, and datasets were chosen after reading pilots Q v2 and S v1 to v3 on these three datasets (inner folds only); a positive screen supports only a successor study on the 36 datasets
+
+inherits:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+
+model:
+  name: capsprom_effcaps_pool_gain
+  arm: S2g (pilot S v2, R-402)
+  code: src/capsprom/models/capsprom_efficient.py
+  reason: at the lock it equals Q3 (R-409); its gain, initialized at log(N / J), keeps the class-capsule input on a stable scale as the search changes the number of primary capsules N, where Q3 sums N votes unnormalized (R-397)
+  fixed: lock stem form (unpadded convolution and ReLU), separable primary capsules, 2 class capsules of dimension 16, margin loss, decoder disabled, reconstruction weight 0
+
+data:
+  datasets:
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  inner_folds: [0, 1, 2, 3, 4]
+  test_partitions_read_by_the_search: false
+  regulondb_limit: only CNNProm E. coli training-partition rows go to homegpu01 (R-357), never an acquired RegulonDB file
+
+search:
+  space:  # CapsPromSearchSpace fields; the routing axes are fixed (not read by S2g)
+    convolution_filters: [224, 480]
+    convolution_kernels: [9, 11, 13]
+    primary_channels: [12, 43]
+    primary_dims: [8, 9, 10, 11]
+    primary_kernels: [7, 9, 11, 13, 15]
+    primary_strides: [1, 2]
+    routing_iterations: [3]
+    routing_gradient_modes: [final_iteration]
+    learning_rate: [0.0001, 0.001]
+    batch_sizes: [32, 64]
+  space_note: the G3 frozen ranges except the learning rate, widened from 5.345e-4 to 7.654e-4 (cut by screenings for CapsProm with dynamic routing, R-274) to 1e-4 (the published reference value) to 1e-3; the G3 space was narrowed by three screenings and this one was not, which leans the comparison slightly toward the lock (proposal, section 6)
+  sampler: optuna_tpe
+  multivariate: true
+  sampler_seed: 20261110
+  workers: 1
+  trials_k: 50
+  startup_trials_s: 10
+  starting_trials: []
+  trial_unit: one configuration trained on inner folds 0 to 4 of one dataset, seed 42, full epoch rule
+  criterion: mean inner-validation MCC at threshold 0.5 over the folds evaluated so far
+  pruning:
+    resource: folds, in the fixed order 0 to 4; epochs are never pruned (F-150)
+    rungs: [2, 4, 5]
+    rule: at rungs 2 and 4, a trial numbered S or later stops if its criterion is below the median criterion of the earlier trials of the same study at that rung
+  failed_trial: reported and kept in the ledger, not rerun under the same number; an infrastructure failure may be rerun under R-121 rule 1
+  core: src/capsprom/search.py through src/capsprom/efficient_local.py
+
+training:
+  from: training contract v2 (neural block), as the G3 local study
+  selection_seed: 42
+  maximum_epochs: 50
+  patience: 15
+
+lock:
+  rule: rule B of M-17; the completed five-fold trial with the fewest trainable parameters (of the S2g model) within 0.01 of the study's best criterion; ties to the lower trial number
+  record: selected trial, its rank, best trial score and size, ledger hash, and whether any axis of the lock sits on a boundary of the space
+  test_used_for_selection: false
+
+readout:  # a later stage with its own contract, written before its run
+  refit: the lock of each dataset with seeds 42, 43, 44 on the five inner folds, on homegpu01 in capsprom-py313-torch2130-cu126
+  anchor: the 45 Q0 fold jobs of the pilot Q v2 plan (85a1e788cefef3b91472395075a334a64b199830e79677c9f050bbefcf03bd8f), through capsprom.modeling_pilot_q.with_anchor
+  primary: median over seeds of the paired difference (Efficient lock - G3 lock) of the mean best validation MCC over five folds; at least +0.01 in two datasets and not below -0.01 in the third
+  parsimony_reading: datasets with a difference of at least -0.01, with the parameter ratio of the two locks; predeclared, not a promotion
+  sensitivity: seeds 43 and 44 only (both locks were chosen at seed 42)
+  descriptive: lock configuration and boundary axes; search ledger; learning curves, class-capsule norms, and the learned gain as in R-418
+  test_evaluation: never in this study
+
+cost_estimate:
+  inner_fits_before_pruning: 750 (3 datasets x 50 trials x 5 folds)
+  hours: about 8 to 19 h before pruning on the GTX 1080 of homegpu01, rough (40 to 90 s per fit assumed; pilot S v3 fold jobs took about 36 s at the locks' sizes, R-418)
+
+execution:
+  host: homegpu01
+  output_root: outputs/efficient_capsprom_local_study_v1
+  tracking_uri: sqlite:///outputs/efficient_capsprom_local_study_v1/mlflow.db
+  resume: the search ledger is rewritten atomically after each fit (search.py)
+  gpu_sharing: never with another run
+
+pending:
+  - an authorized bounded release for the search gate, naming the commit and the homegpu01 snapshot
+  - the readout contract (refit and comparison) before the refit runs
+
+execution_gates:
+  owner_study_approval: true
+  search_enabled: false
+  test_evaluation_enabled: false

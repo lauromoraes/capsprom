@@ -11239,3 +11239,52 @@ positives come from the reference, negatives from 1990s GenBank clones.
   C. pneumoniae best epoch 8, MCC 0.8047; E. coli σ70 8, 0.7612; P. putida KT2440 6, 0.4195.
   The stage-3 reuse as arm D therefore holds. `epochs` started at 11:48:17Z; at 15:44Z, 780 of
   1,800 U inner folds were complete and 156 final fits ready.
+
+## R-421 · 2026-12-01 · Efficient CapsProm local search study proposed (not approved)
+
+- **Request (project owner, 2026-12-01).** Whether a network whose own stem and training
+  settings are optimized from the start could do better than the Efficient arms at the lock,
+  then "Sim, redija a proposta do estudo".
+- **Proposal.** `specs/efficient_capsprom_local_study_proposal.md`: a TPE search for an
+  Efficient CapsProm with the G3 local protocol (K = 50, S = 10, fold pruning, seed 42, rule B
+  lock), then a refit with seeds 42 to 44 against the reused Q0 jobs of the pilot Q v2 plan
+  under the pilot rule (δ = 0.01), with a predeclared parsimony reading and a seeds-43-44
+  sensitivity.
+- **Recommended answers to the open decisions.** Model S2g (stable with the number of
+  primary capsules, R-397, R-409); the G3 frozen ranges with the learning rate widened to
+  1e-4 to 1e-3, log scale, and no new axes (parity with G3; the residual stem axis stays out
+  of the local setting, R-416); the three pilot-P datasets as a screen; homegpu01, the host
+  of the anchor jobs. Rough cost 8 to 19 h before pruning.
+- **Limits recorded.** Forking paths (the choice follows pilots Q and S on the same
+  datasets), the narrower screening history of the G3 space, and the P. putida ceiling
+  (R-418).
+- **State.** No contract, code, release, or run.
+- **Equivalence check (2026-12-01).** E15 ended with exit 0 at 11:46Z (180 of 180 fits), and
+  `check` ran from 11:46:53Z to 11:48:17Z with exit 0. Arm D, rerun on fold 0, seed 13,
+  reproduced the pinned stage-3 plan state exactly (`identical: true`, MCC difference 0.0):
+  C. pneumoniae best epoch 8, MCC 0.8047; E. coli σ70 8, 0.7612; P. putida KT2440 6, 0.4195.
+  The stage-3 reuse as arm D therefore holds. `epochs` started at 11:48:17Z; at 15:44Z, 780 of
+  1,800 U inner folds were complete and 156 final fits ready.
+
+## R-422 · 2026-12-01 · Efficient CapsProm local search approved; study contract and driver written
+
+- **Approval (project owner, 2026-12-01, "Aprovar recomendadas").** The recommended answer to
+  every open decision of R-421: D1 model S2g (`capsprom_effcaps_pool_gain`); D2 the G3 frozen
+  ranges with the learning rate widened to 1e-4 to 1e-3, log scale, no new axis; D3 the three
+  pilot-P datasets; D4 homegpu01.
+- **Contract.** `configs/efficient_capsprom_local_study_v1.yaml` (`89b91d08…`), search gate
+  closed. The search protocol and training rules are those of the local G3 study (K = 50,
+  S = 10, sampler seed 20261110, fold pruning at rungs 2 and 4, seed 42, 50 epochs, patience
+  15, rule B lock); the routing axes are fixed at one value because S2g does not read them.
+  The refit with seeds 42 to 44 and the readout against the pilot Q v2 Q0 jobs are written
+  into the contract as the plan of a later stage with its own contract.
+- **Code.** `capsprom.efficient_local`: `EfficientSearchSpace` (the CapsProm space with the
+  trainable-parameter count of the Efficient model, so rule B ranks S2g sizes) and
+  `EfficientStudy` (the G3 `LocalStudy` with the model swapped through `ReconFit.adjust`);
+  `scripts/run_efficient_local_study.py` (`search`, `report`) on `search.py`. The G3
+  driver and the CapsProm space are unchanged.
+- **Tests.** `tests/test_efficient_local_study_v1.py`: the protocol equals the G3 local
+  study's; the space differs from the G3 frozen space only in the learning rate and the fixed
+  routing axes; at both corners of the space (the largest N included) the counted parameters
+  equal the built model's and the model gives finite scores; the fit swaps only the model.
+- **State.** No release, snapshot, or run. The proposal records the approval.
