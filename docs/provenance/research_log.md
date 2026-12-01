@@ -11900,3 +11900,144 @@ positives come from the reference, negatives from 1990s GenBank clones.
   through epoch selection, in three fits. The G3 final models can go to the test step as
   they are, unless the collapse investigation changes the training rule.
 - **State.** No contract, gate, run, or result changed.
+
+## R-441 · 2026-12-01 · Stem ReLU of the G3 locks: no dead filters; collapsed folds have an inflated stem (diagnostic, no training)
+
+- **Request (project owner, 2026-12-01).** Find whether the stem ReLU contributes to the
+  collapse (R-434, R-436), the inactive primary capsules (F-223, R-356), and the inactive
+  routing (R-397). This adds the stem's role to the investigation in
+  `specs/capsule_collapse_investigation_proposal.md` and does not repeat it.
+- **Run (read only, bioserver03, CPU, `CUDA_VISIBLE_DEVICES` empty).**
+  - Script: `scripts/diagnose_g3_stem_relu.py`. It reuses the checkpoint loading of
+    `scripts/diagnose_g3_primary_redundancy.py`.
+  - Folder: `/mnt/nupeb/dprom/capsprom_g3_stem_relu_diag/`. Its `src`, `data`, and `outputs`
+    are links into `capsprom_g3_local_study_v1` (code `4c5d34d7…`), run with
+    `PYTHONDONTWRITEBYTECODE=1`. Nothing was written in the study folder.
+  - Inputs: `locks.json` (`50df756e…`, copied from the R-356 folder) and the R-436 inventory
+    (`158c304b…`).
+  - Outputs: `result.json` (`24108831…`), `run.log` (`162e0a25…`), and `analysis.py`
+    (`4d32f7af…`, the summary below). The script ran as `3e560bbc…`, which differs from the
+    committed file only in the R number of its docstring.
+  - Checkpoints:
+    - the 360 strategy-A final checkpoints;
+    - all 5 inner-fold `best.pt` of the 11 dataset-seed pairs that hold a collapsed inner
+      fold (55 checkpoints: 11 collapsed, 44 siblings).
+  - Rows: all rows of each contract-v2 training file. No test file was read, and nothing
+    was trained.
+- **Measures.**
+  - Stem filters:
+    - dead: the ReLU output is 0 on every row and position;
+    - rare: active on under 1% of row-positions.
+  - Stem activations: the zero share and the mean per-position norm over the filters.
+  - Primary capsules: the mean pre- and post-squash norm, and the inactive share
+    (post-squash norm below 0.1, as in F-223).
+  - Routing, final iteration: the median class pre-squash norm `||s_j||` and the mean
+    `|c - 1/2|`.
+
+### Observed: the 360 final checkpoints
+
+Values are medians, with quartiles and range.
+
+- **Q1, dead filters.** There are practically none.
+  - 0% (range 0 to 1.1%). Only 7 of 360 checkpoints have any dead filter, at most 5 of 448
+    (iPro-MP 15).
+  - Rare filters appear in 57 checkpoints, mostly at 0.3% to 5%. The highest values are in
+    iPro-MP 15 (up to 34%), iPro-MP 06 (25%), CNNProm B. subtilis (14%), and iPro-MP 08
+    (12.5%).
+  - The stem is sparse but alive. The zero share is 0.78 (0.71 to 0.82; range 0.53 to
+    0.97).
+- **Q2, scale.**
+  - Stem mean norm: 1.66 (1.39 to 2.00). Per filter (RMS): 0.095.
+  - Primary pre-squash norm: 0.61 (0.45 to 0.84); post-squash norm: 0.26.
+  - Class `||s_j||`: 2.2 (1.3 to 3.3). No final model is saturated.
+  - Coupling deviation from 1/2: 0.004 (at most 0.013). Routing is inactive in every final
+    model, as R-397 found for pilot Q.
+  - Spearman correlations over the 360 checkpoints:
+    - The stem RMS does not depend on the stem width (rho −0.02 with the filters).
+    - The inactive share grows with the number of primary capsules (rho 0.78) and falls
+      with the stem norm (rho −0.57). It rises with the stem zero share (0.50).
+    - The pre-squash primary norm and the inactive share are nearly the same measure (rho
+      −0.95).
+- **Q3, link with F-223.**
+  - The inactive share reproduces F-223 on all rows: median 0.12 in both, rho 1.00 with the
+    256-row values.
+  - The locks with the most inactive capsules (iPro-MP 17, 08, 04, 22; 0.52 to 0.70) have
+    many primary capsules (1,742 to 2,457) and an ordinary stem (zero share 0.73 to 0.84, no
+    dead filters).
+  - Within a lock, across seeds, the median Spearman of the inactive share is 0.41 with the
+    zero share and −0.38 with the stem norm.
+
+### Observed: the collapsed inner folds
+
+- **Q3, collapsed folds against their siblings.** Medians, collapsed (11) against siblings
+  (44):
+  - stem norm: 3.50 against 1.37. It is higher in 11 of 11 pairs, by a factor of 1.7 to 4.1.
+  - stem zero share: 0.61 against 0.82. It is lower in 10 of 11; M. tuberculosis s251 is
+    0.81 against 0.78.
+  - primary pre-squash norm: 6.7 against 0.60.
+  - inactive primary capsules: 0 against 0.12. This holds in all 11.
+  - class `||s_j||`: 31 against 1.7. All 11 are at 12 or more, so the squash output is at
+    least 0.993; all 44 siblings are at 2.9 or less.
+  - coupling deviation: 0.015 against 0.002.
+  - dead filters: 0 in 10 of 11; one filter in iPro-MP 15 s251 fold 0. Rare filters: 1.4%
+    against 0%.
+
+  At the lock level (36 locks), the inner-fold collapse count does not track any stem
+  measure (|rho| ≤ 0.34, 7 locks with a collapse).
+- **Q4, the residual block (code and synthetic input).**
+  - `StemResidualBlock` computes `ReLU(h + conv_b(ReLU(conv_a(h))))`: the ReLU comes after
+    the sum, with no normalization.
+  - The G3 locks have `stem_residual_blocks = 0`, so the block is absent from every
+    checkpoint above.
+  - Synthetic check (local HEAD, `synthetic_growth.json` `98600f95…`, also in the host
+    folder). It uses default initialization, 256 filters, kernel 9, 256 random windows, 10
+    seeds, and 4 blocks. Median norm relative to the block input after blocks 1 to 4:
+    - as implemented: 1.02, 1.05, 1.08, 1.10;
+    - pre-activation, `h + conv_b(ReLU(conv_a(ReLU(h))))`: 1.03, 1.06, 1.10, 1.12;
+    - no final ReLU: 1.03, 1.06, 1.10, 1.13.
+
+    The scale grows slowly with the unnormalized residual sum. The ReLU after the sum
+    slightly reduces that growth rather than causing it. Trained block weights were not
+    measured, because no E16 checkpoint exists.
+
+### Reading (hypothesis, not tested)
+
+- **Dead filters are not the mechanism.** The stem ReLU does not kill filters in the G3
+  locks. The sparsity of the ReLU tracks the inactive primary capsules only moderately. Those
+  capsules follow the number of primary capsules more closely (F-223), and they are harmless
+  for the collapse: the collapsed folds have none.
+- **The collapse sits at the opposite end of the scale.**
+  - In every collapsed fold, the stem is about 2.5 times larger and less sparse. The
+    primary pre-squash norms are about 10 times larger, and the class capsules are deep in
+    squash saturation.
+  - This supports hypotheses 1 and 3 of the proposal: an unnormalized scale feeding an
+    unbounded vote sum.
+  - It does not show the direction. The inflated stem may be a cause, or a consequence of
+    training after saturation. Only the best-epoch checkpoints were read.
+- **Routing stays inactive** where the votes are weak (all final models) and is barely
+  active where they saturate.
+
+### Possible changes (proposals only)
+
+Each would need a new versioned contract and the owner's approval. Nothing is proposed for
+the G3 locks as they are.
+
+- **Normalization or scale control in the stem.** For example, a per-channel normalization
+  after the first convolution, or a fixed scale on the primary input. This is the change
+  that matches the observed collapse signature, so it would be the first candidate. It
+  complements F1 (a bounded vote sum) rather than replacing it.
+- **LeakyReLU or GELU in the stem.** This would only address the sparsity and the rare
+  filters. With no dead filters and no link between dead filters and collapse, it has low
+  priority.
+- **A pre-activation residual block** (E16, R-416). The synthetic check shows no less
+  growth than the current block. If E16 goes on, a normalized variant matters more than
+  moving the ReLU.
+
+### Limits and state
+
+- **Limits.**
+  - The rows were seen in training, so this describes model structure, not performance.
+  - There are 11 collapsed folds over 7 datasets.
+  - The fold checkpoints are the stored best epoch.
+  - The synthetic check uses default initialization only.
+- **State.** No contract, gate, dataset, or result changed. Nothing was trained.
