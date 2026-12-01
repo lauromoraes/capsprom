@@ -10243,3 +10243,45 @@ positives come from the reference, negatives from 1990s GenBank clones.
   the host for the test step.
 - **Next.** G0 test scoring belongs with the G1 and G3 test step under its own
   `test_evaluation_enabled` release. No test file was read.
+
+## R-386 · 2026-12-01 · E15 targeted stride screening drafted
+
+- **Decision (project owner, 2026-12-01, "B: targeted screening").** The owner saw the rule A
+  readout (R-383) and four routes:
+  - A: approve the space as written;
+  - B: a targeted screening of the lean set, on the pattern of G3 screening v3;
+  - C: adopt the approved G3 space;
+  - D: change δ or the size rule.
+
+  The owner chose B. The decision is taken with the E15 stage-1 scores known. The readout
+  rule is fixed in the contract before any score of the new screening exists.
+- **Contract.** `configs/capsprom_global_recon_stride_screening_v1.yaml`, status
+  `draft_pending_owner_approval`, with every gate false.
+  - **Configurations.** s20 and s47 with primary stride 1, 2, and 3, every other axis
+    unchanged. That gives 6 configurations on fold 0 of the 30 primary recon datasets, 180
+    fits, about 2 h of GPU (rough).
+  - **Controls.** The stride-1 entries are reruns, compared with the pinned E15 stage-1 plan
+    (`bb1aa87e…`).
+  - **Readout rule.** Stride s joins if the cluster-weighted median of its 60 paired
+    differences against stride 1 is at least −0.01. Each pair is weighted by its dataset's E15
+    weight divided by 2.
+  - **Difference from G3 v3.** G3 v3 used the unweighted median, because the G3 score was a
+    median. The weighting here follows the E15 objective. The unweighted median and the
+    per-member change in trial score are reported but not used to choose.
+  - **Other axes.** They keep the rule A ranges of R-383.
+- **Scope.** The residual stem axis (R-371) is not included. It needs its own owner
+  decisions and new model code, and it remains an open proposal.
+- **Code.** `ReconStudy.screening_configurations` now reads a contract's own top-level
+  `configurations` block first, for any model. Without that block, E15 still reads its
+  inherited sample, and E16 v2 is unchanged. Fit arithmetic is unchanged, so the runner
+  contract version stays 7.
+- **Tests.** `tests/test_capsprom_global_recon_stride_screening_v1.py` checks:
+  - the pins, with the stage-1 plan skipped when it is absent;
+  - that each configuration is its base with only the stride changed, with the parameter
+    counts;
+  - that the contract loads as E15 with the same datasets and weights;
+  - that the gate refuses it while it is unapproved.
+
+  `make check` passes (941 passed, 1 skipped).
+- **State.** Nothing was run or sent. The GPU queue on bioserver03 is pilot R (running), then
+  the pilot Q v2 worker, the E16 screening, and this screening; the owner sets the order.

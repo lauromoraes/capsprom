@@ -478,6 +478,8 @@ class ReconStudy:
 
     def screening_configurations(self, root: Path) -> list[dict[str, Any]]:
         stage = self.contract["stage_1_screening"]
+        if "configurations" in self.contract:  # a contract's own sample (E16 v2, targeted screenings)
+            return [dict(item) for item in self.contract["configurations"]]
         if self.model == "capsprom":
             sample = _load(root / self.contract["inherits"]["screening_sample"])["configurations"]
             return [dict(item) for item in sample]
