@@ -10694,3 +10694,26 @@ positives come from the reference, negatives from 1990s GenBank clones.
   parameter counts against S1 and S2; the parametrized tests cover both names) and
   `tests/test_modeling_pilot_s_v2.py` (only the arms change from v1; the contract loads).
 - **State.** Nothing trained or sent. `make check`: 986 passed, 1 skipped. Pending: snapshot, plan, and release for v2.
+
+## R-403 · 2026-12-01 · Pilot S v2 plan prepared; release drafted
+
+- **Request (project owner, 2026-12-01, "Sim, preparar").**
+- **Snapshot.** `/mnt/nupeb/dprom/modeling_pilot_s_v2/snapshot` (11 MB) on bioserver03: code at
+  commit `f809656` (`SNAPSHOT_COMMIT`), exported with `git -c core.autocrlf=false archive` (no
+  carriage return); the six contract-v2 training files and fold manifests copied from the pilot
+  Q v2 snapshot. No test file is in it.
+- **Plan.** `prepare_plan` in the cu126 environment, CPU only, wrote
+  `/mnt/nupeb/dprom/modeling_pilot_s_v2/out/plan_state.json` (`78391226…`): 18 units (S1g, S2g),
+  90 fold jobs, `config_sha256` `2575e02a…`. Datasets, locks, and file hashes equal those of the
+  anchor plan (`85a1e788…`).
+- **Anchor equivalence.** `git diff 7697d68 f809656 -- src/ pyproject.toml` adds only the S v2
+  arms and the learned gain to the R-399 list; `models/capsprom.py`, `neural_training.py`,
+  `ReconFit`, and `pyproject.toml` are unchanged.
+- **Registration spec, not registered.** `/mnt/nupeb/dprom/modeling_pilot_s_v2/register.json`
+  (`9cc0b43e…`): as v1 with the v2 paths, config, and release; pool `homegpu01` only.
+- **Release draft.** `configs/modeling_pilot_s_v2_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, `training_enabled` false: 18 units, at most 90 fits on
+  homegpu01; the pilot S v1 campaign stays paused. `tests/test_modeling_pilot_s_v2.py` checks
+  that it pins the v2 contract and the anchor, names a pool host with the environment, lists only
+  the training gate, and that the draft fails `check_pilot_release`.
+- **State.** Nothing trained or sent to a worker; no gate opened. `make check`: 987 passed, 1 skipped.

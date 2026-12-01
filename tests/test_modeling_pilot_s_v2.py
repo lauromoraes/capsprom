@@ -41,3 +41,26 @@ def test_v2_loads_with_the_gain_arms() -> None:
     for arm in pilot.arms:
         assert pilot.config["arms"][arm]["model_name"] == ARM_MODELS[arm]
     assert set(pilot.config["promotion"]["comparisons"]) == set(pilot.arms)
+
+
+def test_the_release_targets_v2_and_opens_nothing_else() -> None:
+    import pytest
+
+    from capsprom.final_fit_pilot import check_pilot_release
+
+    path = ROOT / "configs" / "modeling_pilot_s_v2_release_v1.yaml"
+    release = _load(path)
+    digest = hashlib.sha256(V2.read_bytes()).hexdigest()
+    pool = _load(ROOT / "configs" / "compute_pool_v1.yaml")
+
+    assert release["scope"]["pilot_config_sha256"] == digest
+    assert release["anchor_equivalence"]["anchor_plan_sha256"] == _load(V2)["anchor"]["plan_state_sha256"]
+    for host in release["scope"]["hosts"]:
+        assert release["scope"]["environment_id"] in pool["hosts"][host]["environments"], host
+    assert set(release["execution_gates"]) == {"training_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert check_pilot_release(path, digest) == hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        assert release["execution_gates"]["training_enabled"] is False
+        with pytest.raises(ValueError, match="does not open training"):
+            check_pilot_release(path, digest)
