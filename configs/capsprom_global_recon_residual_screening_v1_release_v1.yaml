@@ -1,0 +1,81 @@
+# Screening release for configs/capsprom_global_recon_residual_screening_v1.yaml (E15
+# targeted residual stem screening, logs R-419, R-420, R-426). Once authorized it opens only
+# screening_enabled of that contract, through scripts/run_global_recon_study.py screen
+# --study configs/capsprom_global_recon_residual_screening_v1.yaml --release <this file>.
+# Authorized in R-427.
+release:
+  name: capsprom-global-recon-residual-screening-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-01'
+  authorization_source: explicit_owner_instruction "Authorize it" (R-427)
+  drafted_on: '2026-12-01'
+  research_log: R-426, R-427
+
+scope:
+  study_contract: configs/capsprom_global_recon_residual_screening_v1.yaml
+  study_contract_sha256: d5313805c89497fcb4124a4a2be2f2febe096cdcb46faa348c1abbfeea36f6bf
+  e15_study_contract_sha256: b9daf22469b60e31fe65845c5e3a3e8e8b78e62eb9b561e7be84fc7ab74109a2
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_release: configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json (R-270)
+  configurations: s20 and s47 with 0, 1, and 2 residual stem blocks, from the contract's configurations block
+  datasets: the 30 primary recon identities; the 6 sensitivity identities are not screened
+  folds: train on inner folds 1 to 4, score inner fold 0; no test file is opened
+  seed: 42
+  epoch_rule: maximum 50 epochs, patience 15; the score is the best fold-0 inner MCC
+  maximum_fits: 180 (6 configurations x 30 datasets)
+  host: bioserver03
+  device: cuda
+  allocator: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True from the start, as for E15 (R-250, R-326); it changes no arithmetic
+  run_folder: /mnt/nupeb/dprom/capsprom_global_recon_v1 (R-270), shared with E15 and E16
+  run_order: plan order, configuration by configuration, datasets in contract order
+  start_condition: >-
+    No other job holds the RTX 3060 and no process runs from the run folder. On 2026-12-01
+    the E8 routing ablation (R-396) holds the GPU and the E16 stage-1 screening (R-407)
+    waits behind it in the same run folder; this screening starts after both, unless the
+    owner sets another order.
+  estimated_gpu_hours: >-
+    About 2 to 3 h, rough: the stride screening took 1 h 12 min for 180 fits, and two
+    blocks at F = 480 add about twice the stem-and-primary compute of s20. The 60 B = 0
+    controls cost as in the stride screening; the 2-block arms of s20 cost the most.
+  memory: >-
+    The largest arm, s20 with two blocks (3,480,384 parameters, batch 32), is checked by a
+    one-batch forward and backward on the host GPU before the launch; if it does not fit in
+    the RTX 3060, the run is not started and the owner is told.
+  output: outputs/capsprom_global_recon_residual_screening_v1/screening inside the run folder, with the MLflow store outputs/capsprom_global_recon_residual_screening_v1/mlflow.db
+
+transfer:
+  data: none; the materialized files are already in the run folder (R-270), and each fit checks its training file and fold manifest against the hashes read when the run starts
+  code: >-
+    The committed tree that authorizes this release, sent as an LF git archive and verified
+    file by file by SHA-256 into the run folder, only while no process runs from that
+    folder. That tree must hold the residual stem code of R-417 (b9d3bc2 or later); the code
+    of 11175e8 in the folder (E16 launch, R-407) lacks it.
+  precheck: before the start, every training file and fold manifest of the 30 identities is hashed on the host against the materialization record, and the release is checked by ReconStudy.gate
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe (nohup setsid), writing its exit code to logs/e15_residual_screening_exit_code
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  resume: the plan is rewritten atomically after each fit; a stopped run is resumed with the same command, and completed or failed jobs are never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, plan.json with 180 jobs completed or failed, and its hash checked on return
+
+retention:
+  host_outputs: plan.json, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: plan.json and the MLflow store, checksum-verified; checkpoints stay on the host
+
+analysis_after_return: >-
+  The readout of the contract, fixed before any score: the 60 B = 0 controls against the
+  pinned E15 stage-1 plan, then for B = 1 and 2 the cluster-weighted median of the 60
+  paired differences against B = 0, admitted at -0.01 or above. The readout script is still
+  to be written. The admitted values then go to the E15 study contract v3 for owner
+  approval, before any stage-2 search release.
+
+execution_gates:
+  screening_enabled: true
+  search_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

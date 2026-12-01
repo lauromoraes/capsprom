@@ -11359,3 +11359,55 @@ positives come from the reference, negatives from 1990s GenBank clones.
   parameters) ran as `capsprom_effcaps_pool_gain` (model name in each fold's state). Fits run
   in seconds on this dataset, faster than the release estimate; the larger datasets will take
   longer.
+
+## R-426 · 2026-12-01 · E15 residual stem screening release drafted
+
+- **Request.** The owner asked for a draft of the release for the E15 targeted residual
+  screening (contract approved in R-420).
+- **Release.** `configs/capsprom_global_recon_residual_screening_v1_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, every gate false. It follows the stride screening
+  release (R-389, R-393).
+  - **Scope.** It pins the contract (`d5313805…`), E15 v2 (`b9daf224…`), and the training
+    contract.
+  - **Run.** 180 fits on bioserver03, CUDA, with the same allocator, folds, seed, and epoch
+    rule. The estimate is 2 to 3 h, rough.
+  - **Start condition.** The GPU is free, and no process runs from the run folder. On
+    2026-12-01 the E8 routing ablation holds the GPU, and the E16 screening launcher waits
+    in the same folder. This release starts after both, unless the owner sets another order.
+  - **Code.** The release needs a tree at or after R-417 (`b9d3bc2`). The folder holds
+    `11175e8`, which lacks the residual code. The new tree can only be sent once the folder
+    is idle.
+  - **New check.** Before the launch, the largest arm (s20 with two blocks, 3.48 M
+    parameters) gets a one-batch forward and backward on the host GPU. If it does not fit in
+    memory, the run does not start.
+- **Tests.** One test added to `tests/test_capsprom_global_recon_residual_screening_v1.py`,
+  on the stride release pattern. It checks:
+  - that the release pins this contract and E15 v2;
+  - that its fit count is 180;
+  - that a draft opens nothing;
+  - that the release would open only the screening gate.
+- **Pending.**
+  - Owner authorization.
+  - The readout script, needed after the return.
+  - The E15 contract v3.
+
+## R-427 · 2026-12-01 · E15 residual stem screening release authorized (not launched)
+
+- **Authorization (project owner, 2026-12-01, "Authorize it").** The owner authorized the
+  release drafted in R-426:
+  - file `configs/capsprom_global_recon_residual_screening_v1_release_v1.yaml`
+    (`99c41da6…`, LF), status `authorized`;
+  - it opens only `screening_enabled` of the residual screening contract (`d5313805…`): 180
+    fits on bioserver03.
+- **Not launched.** The start condition of the release does not hold yet:
+  - the E8 routing ablation (R-396) holds the GPU;
+  - the E16 stage-1 screening launcher (R-407) waits in the same run folder.
+
+  The launch needs the folder idle, a code tree at or after `b9d3bc2` sent as a verified
+  LF archive, the data precheck, and the one-batch memory check of the largest arm.
+- **Tests.** The release test takes its authorized branch: only the screening gate is open,
+  and `ReconStudy.gate` accepts the release.
+- **Pending.**
+  - The launch, once E8 and the E16 screening have ended.
+  - The readout script.
+  - The E15 contract v3.
