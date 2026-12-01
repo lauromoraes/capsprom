@@ -11,7 +11,6 @@ from pathlib import Path
 import shutil
 import statistics
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Mapping
 
 import yaml
@@ -222,32 +221,6 @@ def run_canonical_inner_fold_job(
             interrupt_after_training=interrupt_after_training,
             fail_after_training=fail_after_training,
         )
-
-
-def run_canonical_inner_fold_jobs(
-    config_path: Path,
-    output_dir: Path,
-    jobs: list[tuple[str, int, int]],
-    *,
-    maximum_workers: int,
-) -> list[dict[str, Any]]:
-    """Dispatch an explicit bounded batch of canonical inner-fold jobs."""
-
-    if not jobs:
-        raise ValueError("at least one canonical fold job is required")
-    if not 1 <= maximum_workers <= 8:
-        raise ValueError("maximum_workers must be between 1 and 8")
-    if len(set(jobs)) != len(jobs):
-        raise ValueError("a dispatch batch cannot contain duplicate fold identities")
-
-    def execute(identity: tuple[str, int, int]) -> dict[str, Any]:
-        dataset_id, seed, fold = identity
-        return run_canonical_inner_fold_job(
-            config_path, output_dir, dataset_id, seed, fold
-        )
-
-    with ThreadPoolExecutor(max_workers=maximum_workers) as executor:
-        return list(executor.map(execute, jobs))
 
 
 def refresh_canonical_final_fit_readiness(

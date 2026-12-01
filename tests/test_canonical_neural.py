@@ -2,6 +2,7 @@ import csv
 import copy
 import json
 import statistics
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -17,7 +18,6 @@ from capsprom.canonical_neural import (
     run_canonical_external_inference_job,
     run_canonical_final_fit_job,
     run_canonical_inner_fold_job,
-    run_canonical_inner_fold_jobs,
     run_fixture_final_fit_job,
 )
 
@@ -680,7 +680,7 @@ def test_final_fit_release_opens_only_its_scope_without_changing_the_contract(
 
 
 @pytest.mark.slow
-def test_bounded_dispatch_uses_one_parent_and_distinct_mlflow_children(
+def test_concurrent_fold_jobs_use_one_parent_and_distinct_mlflow_children(
     tmp_path: Path,
 ) -> None:
     from mlflow import MlflowClient
@@ -695,15 +695,17 @@ def test_bounded_dispatch_uses_one_parent_and_distinct_mlflow_children(
     output = project / "outputs" / "canonical"
     prepare_canonical_neural_plan(config, output)
 
-    results = run_canonical_inner_fold_jobs(
-        config,
-        output,
-        [
-            ("fixture-source-organism", 13, 0),
-            ("fixture-source-organism", 13, 1),
-        ],
-        maximum_workers=2,
-    )
+    # Threads only exercise the plan lock and the MLflow parent lookup under concurrency;
+    # they share the PyTorch generator, so real multi-worker runs use separate processes.
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        results = list(
+            executor.map(
+                lambda fold: run_canonical_inner_fold_job(
+                    config, output, "fixture-source-organism", 13, fold
+                ),
+                [0, 1],
+            )
+        )
 
     assert [result["fold"] for result in results] == [0, 1]
     assert all(result["status"] == "completed" for result in results)

@@ -193,8 +193,7 @@ Status on 2026-12-01 in brackets; details in section 8.
 - R5. Add the adapter `encode` hook and a fixed-encoding cache when the first model with
   a non-one-hot input is approved. [Hook done in R-227; cache not built.]
 - R6. Replace the thread dispatch of F10 with process dispatch, or remove it, when
-  multi-worker execution is designed. [Open: multi-worker execution now exists and does
-  not use it, so the function can be removed.]
+  multi-worker execution is designed. [Done 2026-12-01: function removed, concurrency test kept.]
 - R7. Give `bioserver01`, `bioserver02`, and `bionas01` a project key if they are meant
   to be used; they were not reachable. [Open; not rechecked.]
 
@@ -230,8 +229,12 @@ Findings and items that changed:
   and does not change earlier contracts.
 - F10, R6, M5. Multi-worker execution is now a lease protocol between processes on
   different hosts (`src/capsprom/distributed/`, `specs/distributed_execution.md`,
-  R-337). The thread dispatch `run_canonical_inner_fold_jobs` is still in
-  `canonical_neural.py` and is still called only by one fixture test.
+  R-337). The thread dispatch `run_canonical_inner_fold_jobs` was removed on
+  2026-12-01; no script, CLI command, or config called it. Its fixture test stays as
+  `test_concurrent_fold_jobs_use_one_parent_and_distinct_mlflow_children`, which starts
+  the two fold jobs on threads itself: it is the only test that runs two canonical jobs
+  at once on one plan and one MLflow store, and the distributed tests do not cover that
+  (one worker at a time, no MLflow).
 - F11, R4. The pressure on the root volume of `bioserver03` was confirmed in practice:
   it reached 94% and 32 GB of checkpoints were deleted, with authorization, before the
   G3 screening v2; R-245 then moved durable storage. The per-epoch checkpoint writes
@@ -254,6 +257,5 @@ Still open, in order of expected value:
 1. Decide M2 (checkpoint every N epochs) with a measurement on `/mnt/nupeb/dprom`
    against the root SSD. Checkpoint I/O is the largest unaddressed cost found here.
 2. Move the shared helpers of `canonical_neural` to a public module (F15).
-3. Remove `run_canonical_inner_fold_jobs` and its fixture test (R6).
-4. Build the fixed-encoding cache only when a frozen-embedding model is approved (R5).
-5. M1, M3, and M4 are undecided and no contract uses them.
+3. Build the fixed-encoding cache only when a frozen-embedding model is approved (R5).
+4. M1, M3, and M4 are undecided and no contract uses them.
