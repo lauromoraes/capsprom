@@ -11663,3 +11663,32 @@ positives come from the reference, negatives from 1990s GenBank clones.
      channels (Mallet and Vert 2021), could keep RC sharing in the stem and still let the
      head read orientation. Exploratory only; R2 already shows no gain at this size.
 - **State.** No contract, gate, run, or result changed.
+
+## R-435 · 2026-12-01 · Readout script for the E16 residual stem screening
+
+- **Request.** The owner asked for the readout script of the E16 residual screening (draft
+  contract R-423).
+- **Script.** `scripts/analyze_e16_residual_screening.py`, the E16 twin of the E15 readout
+  (R-428). It reuses `readout`, `variant`, and `fit_costs` from the E15 script, so the
+  admission rule is the same code.
+  - **Contract check.** It refuses the contract until it is completed. A completed contract
+    has a configurations block and `inherits.e16_stage_1_plan_sha256`.
+  - **Plan checks.** It checks the pinned E16 stage-1 plan and the plan identity.
+  - **Members.** It reruns rule A (`scripts/analyze_e16_screening_rule_a.py`) on the stage-1
+    plan. The contract's configurations must then be exactly the lean set with B = 0, 1, 2.
+  - **Admission.** It compares the B = 0 controls with stage 1. For B = 1 and 2 it takes the
+    weighted median of the paired differences, with each dataset's cluster weight divided by
+    the number of members. A value joins at −0.01 or above.
+  - **Proposed space.** The rule A space with the starting-trial extension, with
+    `stem_residual_blocks` added only if a value joins.
+  - **Parameters.** It computes the parameter counts per member and B from the CNN space.
+  - **`--mlflow`.** As for E15.
+  - **`configurations(lean, sample)`** writes the configurations block that completes the
+    contract.
+- **Tests.** `tests/test_analyze_e16_residual_screening.py` (3 tests). They run on a
+  synthetic E16 stage-1 plan in which `c05` and `c10` lead, so the lean set is those two, and
+  on a completed copy of the contract written to a temporary folder. They check:
+  - that the draft is refused;
+  - admission (B = 1 joins, B = 2 does not), the proposed space, and 6F² + 2F per block;
+  - the refusal of a wrong member list or a wrong stage-1 plan.
+- **State.** Neither E16 screening has run. No test partition is read.
