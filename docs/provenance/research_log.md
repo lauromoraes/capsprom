@@ -12078,3 +12078,20 @@ the G3 locks as they are.
   candidate fix F5.
 - **State.** Nothing was approved, versioned, implemented, or run. No contract or gate
   changed. The test step stays closed (R-442).
+
+## R-444 · 2026-12-01 · Stem normalization: N0 chosen, stress setting accepted
+
+- **Decision (project owner, 2026-12-01, "Use N0 e aceite a taxa de estresse").** This
+  settles the first two open questions of `specs/capsule_stem_normalization_proposal.md`
+  (R-443).
+  - The arm is N0: `BatchNorm` after the first stem convolution, before the ReLU, with no
+    learnable scale or shift.
+  - The pilot's stress setting, at twice the lock learning rate, is accepted as its main
+    source of power.
+- **Spec.** It is updated to match.
+  - The arms are R0, N0, F1, and N0 + F1.
+  - The config field values are `none` and `batch_fixed`.
+  - A new secondary measure is the per-channel running variance of the stem convolution.
+- **Still open.** Whether the pilot carries F2 or F3, and its decision rule.
+- **State.** Nothing was versioned, implemented, or run. No contract or gate changed. The
+  test step stays closed (R-442).

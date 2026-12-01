@@ -1,9 +1,11 @@
 # CapsProm stem normalization against fold collapse (proposal, R-443)
 
-Status: proposal. Nothing here is approved, versioned, implemented, or run. It adds a fifth
-candidate fix (F5) to `specs/capsule_collapse_investigation_proposal.md` and changes no
-approved contract. Any arm built from it needs an owner decision and a new versioned
-contract. The test step stays closed until a collapse fix is chosen (R-442).
+Status: proposal. The owner decided two of its open questions on 2026-12-01 (R-444): the arm
+is N0, a fixed-scale normalization, and the stress setting is accepted. Nothing is versioned,
+implemented, or run. It adds a fifth candidate fix (F5) to
+`specs/capsule_collapse_investigation_proposal.md` and changes no approved contract. The pilot
+needs its own versioned contract and the owner's approval. The test step stays closed until a
+collapse fix is chosen (R-442).
 
 ## 1. Evidence (R-441)
 
@@ -36,24 +38,24 @@ Today (`src/capsprom/models/capsprom.py`, `CapsProm.forward`):
 h0 = ReLU(Conv(4 -> F, kernel k))
 ```
 
-Proposed (arm N):
+Chosen (arm N0, owner decision R-444):
 
 ```
-h0 = ReLU(BatchNorm(Conv(4 -> F, kernel k)))       # per-channel, before the ReLU
+h0 = ReLU(BatchNorm(Conv(4 -> F, kernel k)))       # per-channel, no scale or shift, before the ReLU
 ```
 
 - **Norm.** `BatchNorm` over the F stem channels, with statistics taken over the batch and
-  the positions, a learnable scale and shift, and running statistics at evaluation.
-  - It is the usual choice for a convolutional stem, and capsule networks with deeper stems
-    use it.
-  - It bounds the scale of the stem output to the learned per-channel scale, so growth has
-    to go through F explicit parameters that can be read from each checkpoint.
-  - The convolution bias becomes redundant. It is kept, so the parameter layout stays
-    simple.
-- **Alternative (arm N0, if the owner prefers a fixed scale).** The same `BatchNorm` without
-  the learnable scale and shift. Then the stem cannot grow at all, and only the primary
-  convolution weights can.
+  the positions. It has no learnable scale or shift, and it uses running statistics at
+  evaluation.
+  - Each channel enters the ReLU with zero mean and unit variance. So the stem output
+    cannot grow during training, and only the primary convolution weights can.
+  - The convolution bias is cancelled by the mean subtraction. It is kept, so the parameter
+    layout stays simple.
+  - The running mean and variance record how large the convolution output becomes, so the
+    growth that the normalization absorbs stays readable from each checkpoint.
 - **Not chosen.**
+  - N, the same `BatchNorm` with a learnable scale and shift. It lets the stem grow again,
+    through F parameters.
   - LayerNorm over channels per position: it removes the per-position magnitude that marks
     a motif match, so it changes what the primary capsules see more than needed.
   - GroupNorm: no evidence that it is needed over `BatchNorm` at these batch sizes.
@@ -62,17 +64,17 @@ h0 = ReLU(BatchNorm(Conv(4 -> F, kernel k)))       # per-channel, before the ReL
   normalization, its blocks would need their own normalized variant. That is a separate
   arm, not part of this proposal.
 
-## 3. Implementation outline (after approval only)
+## 3. Implementation outline (after approval of the pilot contract only)
 
-- A `stem_normalization` field on `CapsPromConfig`, with the values `none` (default),
-  `batch`, and `batch_fixed`.
+- A `stem_normalization` field on `CapsPromConfig`, with the values `none` (default) and
+  `batch_fixed`.
   - Under `none` the model is the original one, bit for bit: the layer is built only when
     the field is set, as for `stem_residual_blocks`.
   - The efficient, variant, and RC models build their own stems, so each gets the same
     field before any arm uses it there.
 - One test for each of these properties:
   - `none` keeps the state dict and the outputs of today's model;
-  - `batch` adds exactly one normalization layer;
+  - `batch_fixed` adds exactly one normalization layer, with buffers and no parameters;
   - the evaluation output does not depend on the batch.
 - `BatchNorm` makes training depend on the composition of each batch. The training seed
   already fixes the batch order, so a fit stays reproducible on the same host. Hypothesis 4
@@ -80,8 +82,8 @@ h0 = ReLU(BatchNorm(Conv(4 -> F, kernel k)))       # per-channel, before the ReL
 
 ## 4. Pilot (to be versioned as its own contract)
 
-- **Arms (2 x 2).** R0, the lock as is; N, the stem normalization; F1, the bounded vote sum
-  of the collapse proposal; and N + F1. The factorial design shows whether the two fixes act
+- **Arms (2 x 2).** R0, the lock as is; N0, the stem normalization; F1, the bounded vote sum
+  of the collapse proposal; and N0 + F1. The factorial design shows whether the two fixes act
   on the same mechanism or add up.
 - **Datasets.** Those with the most collapses:
   - iPro-MP 15 (P. putida), 3 of 50 G3 inner folds;
@@ -89,11 +91,11 @@ h0 = ReLU(BatchNorm(Conv(4 -> F, kernel k)))       # per-channel, before the ReL
   - iPro-MP 23 (B. subtilis 168), 2;
   - C. pneumoniae, 20 in the learning-rate by batch sweep.
 - **Configuration.** Each dataset's G3 lock, unchanged except for the arm. The learning rate
-  is not retuned for N, which favours R0.
-- **Stress setting.** The G3 collapse rate is low (11 of 1,800 inner folds), so a pilot at
-  the lock learning rate would see few events. A second setting at twice the lock learning
-  rate raises it (hypothesis 3) and gives the comparison power. It is a stress test, not a
-  candidate configuration.
+  is not retuned for N0, which favours R0.
+- **Stress setting (accepted, R-444).** The G3 collapse rate is low (11 of 1,800 inner
+  folds), so a pilot at the lock learning rate would see few events. A second setting at
+  twice the lock learning rate raises it (hypothesis 3) and is the main source of power for
+  the comparison. It is a stress test, not a candidate configuration.
 - **Seeds and folds.** 10 seeds x 5 inner folds of the training rows. That makes 4 arms x 4
   datasets x 2 learning rates x 50 = 1,600 fits. The fit count and the time are estimates,
   to be fixed in the contract.
@@ -104,25 +106,26 @@ h0 = ReLU(BatchNorm(Conv(4 -> F, kernel k)))       # per-channel, before the ReL
   - The R-441 measures at epoch 1 and at the best epoch: stem norm, primary pre-squash norm,
     class pre-squash norm, and coupling deviation. Reading them at epoch 1 settles the
     direction left open by R-441.
-  - For N, the per-channel `BatchNorm` scale.
+  - For N0, the per-channel running variance of the stem convolution.
 - **Data.** Validation folds of the training rows only. No test file is read.
 
 ## 5. Decision rule (proposed, for the owner to set before the run)
 
-- **Adopt N** if both hold:
+- **Adopt N0** if both hold:
   - it lowers the collapse rate against R0 in both settings;
   - the median MCC of non-collapsed folds does not fall by more than 0.01 on any dataset.
-- **Prefer F1 or N + F1** if N alone leaves collapses that F1 removes.
-- **Drop N** if it does not lower the rate at twice the learning rate.
+- **Prefer F1 or N0 + F1** if N0 alone leaves collapses that F1 removes.
+- **Drop N0** if it does not lower the rate at twice the learning rate.
 - **If an arm is adopted, it changes the G3 model.**
   - The locks were tuned without it. The owner decides between refitting at the locks
     under a new contract and running a new search.
   - Either way, the test step stays closed until those fits exist (R-442).
 
-## 6. Open questions for the owner
+## 6. Owner decisions and open questions
 
-1. N (learnable scale) or N0 (fixed scale) as the arm.
-2. Whether the stress setting at twice the learning rate is acceptable as the main power
-   source.
-3. Whether the pilot should also carry F2 (restart) or F3 (patience from the first nonzero
-   MCC). These fix the training rule, not the scale, and could share the R0 fits.
+1. Decided (R-444): N0, the fixed scale, not N.
+2. Decided (R-444): the stress setting at twice the lock learning rate is accepted as the
+   main source of power.
+3. Open: whether the pilot should also carry F2 (restart) or F3 (patience from the first
+   nonzero MCC). These fix the training rule, not the scale, and could share the R0 fits.
+4. Open: the decision rule of section 5.
