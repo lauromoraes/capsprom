@@ -201,8 +201,9 @@ Status on 2026-12-01 in brackets; details in section 8.
 
 Sources: the repository at commit `0377afa`, `docs/provenance/research_log.md`, and a
 read-only query of `bioserver03` and `bioserver04` on 2026-12-01 at 13:56 UTC (`df`,
-`du`, `nvidia-smi`, `uptime`). Nothing was run or written on a remote host for this
-update, and no benchmark was repeated.
+`du`, `nvidia-smi`, `uptime`). Nothing was run or written on a remote host for that
+query, and no benchmark was repeated. The later `make check-remote` work, described
+below, is the exception: it writes its scratch copy to `bioserver04`.
 
 Infrastructure:
 
@@ -251,6 +252,37 @@ Findings and items that changed:
   environments. With 8,000 rows and 3 epochs, `homegpu01` took 1.98 s per epoch for
   CapsProm and 0.54 s for CNNProm (R-336); the `bioserver03` figures of R-344 were taken
   with the GPU shared and are not a clean measure.
+
+Validation offload (`make check-remote`, added 2026-12-01, commits `abffe61` and
+`fe3404c`). The complete `make check` is required before every commit and was a
+recurring load on the workstation, which finding F14 already described as slow.
+
+- `scripts/check_remote.sh` sends the working tree to `bioserver04` with `rsync` and
+  runs the same ruff and pytest commands there; the workstation runs only `rsync` and
+  `ssh`. Usage and variables are in `docs/development_environment.md`.
+- What is sent: tracked files, untracked files that git does not ignore (outside
+  `outputs/` and `data/`), `.git`, and four local data folders that tests read (about
+  360 MB, incremental after the first run; the remote copy is 406 MB and private to the
+  user). The six RegulonDB-derived local files go to `bioserver04` only, by owner
+  decision R-415; no other host receives them.
+- When the host is unreachable, refuses the copy, or drops the connection, the script
+  runs `make check` on the workstation with 4 workers at low priority. Only the
+  unreachable case was exercised.
+- The default of `PYTEST_WORKERS` changed from `auto` to 4 for local runs.
+
+| Command (one run each, 2026-12-01) | Wall time | Workstation CPU time | Result |
+|---|---|---|---|
+| `make check`, 12 workers (`auto`) | 175 s | 393 s | 1001 passed, 1 skipped |
+| `make check`, 4 workers (now the default) | 122 s | 196 s | 1001 passed, 1 skipped |
+| `make check-remote` | 98 s (191 s on the first run) | about 1 s | 989 passed, 13 skipped |
+
+- Limit: the suite is not self-contained. Twelve tests skip on the remote host because
+  they read returned plans and builds that exist only on the workstation, so a change
+  that touches those still needs the local `make check`. The software versions were
+  equal on both hosts (PyTorch `2.13.0+cpu`, pytest 9.1.1, xdist 3.8.0, MLflow 3.14.0,
+  ruff 0.15.22).
+- The CI workflow (`.github/workflows/ci.yml`) also runs ruff and the suite on each
+  push, without the local data; whether its recent runs pass was not checked.
 
 Still open, in order of expected value:
 
