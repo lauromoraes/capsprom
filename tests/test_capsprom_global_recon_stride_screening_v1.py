@@ -56,3 +56,27 @@ def test_it_loads_as_an_e15_contract_with_its_own_sample_and_stays_closed():
     assert CONTRACT["execution_gates"] == {"owner_study_approval": True, "screening_enabled": False, "search_enabled": False}
     with pytest.raises(ValueError, match="closed"):  # approved in design, still needs a release
         study.gate("screening_enabled", None)
+
+
+def test_release_targets_this_contract_and_opens_one_gate(tmp_path):
+    path = ROOT / "configs/capsprom_global_recon_stride_screening_v1_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    study = load_study(PATH, ROOT)
+    scope = release["scope"]
+    assert scope["study_contract_sha256"] == study.sha256
+    assert scope["e15_study_contract_sha256"] == CONTRACT["inherits"]["e15_study_sha256"]
+    assert scope["training_contract_sha256"] == CONTRACT["inherits"]["training_contract_sha256"]
+    assert scope["maximum_fits"].startswith(f"{len(CONTRACT['configurations']) * len(study.identities)} ")
+    gates = dict(release["execution_gates"])
+    if release["release"]["status"] == "draft_pending_owner_authorization":
+        assert not any(gates.values())
+        with pytest.raises(ValueError, match="does not open"):
+            study.gate("screening_enabled", path)
+        release["execution_gates"]["screening_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        assert study.gate("screening_enabled", opened)
+    else:
+        assert release["release"]["status"] == "authorized"
+        assert gates.pop("screening_enabled") is True and not any(gates.values())
+        assert study.gate("screening_enabled", path)

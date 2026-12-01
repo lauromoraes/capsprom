@@ -1,0 +1,73 @@
+# Screening release for configs/capsprom_global_recon_stride_screening_v1.yaml (E15
+# targeted stride screening, logs R-386, R-387, R-389). Once authorized it opens only
+# screening_enabled of that contract, through scripts/run_global_recon_study.py screen
+# --study configs/capsprom_global_recon_stride_screening_v1.yaml --release <this file>.
+# recon_global.ReconStudy.gate refuses it while the gate below is false.
+release:
+  name: capsprom-global-recon-stride-screening-v1-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-01'
+  research_log: R-389
+
+scope:
+  study_contract: configs/capsprom_global_recon_stride_screening_v1.yaml
+  study_contract_sha256: ebd92c93ae2d2fdb738c6bd8826a05172022aad924813dd14d117e1e1615864f
+  e15_study_contract_sha256: 73ae6aa1cbb6d69526312485bdaa960d19875ee83f55e41e362fcb44f0344d6d
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_release: configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json (R-270)
+  configurations: s20 and s47 with primary stride 1, 2, and 3, from the contract's configurations block
+  datasets: the 30 primary recon identities; the 6 sensitivity identities are not screened
+  folds: train on inner folds 1 to 4, score inner fold 0; no test file is opened
+  seed: 42
+  epoch_rule: maximum 50 epochs, patience 15; the score is the best fold-0 inner MCC
+  maximum_fits: 180 (6 configurations x 30 datasets)
+  host: bioserver03
+  device: cuda
+  allocator: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True from the start, as for E15 (R-250, R-326); it changes no arithmetic
+  run_folder: /mnt/nupeb/dprom/capsprom_global_recon_v1 (R-270), shared with E15 and E16
+  run_order: plan order, configuration by configuration, datasets in contract order
+  start_condition: >-
+    No other job holds the RTX 3060: pilot R (R-381) has ended, and neither the pilot Q v2
+    worker nor the E16 screening (R-375) is running. The order among this screening, the
+    pilot Q v2 worker, and the E16 screening is the owner's.
+  estimated_gpu_hours: >-
+    About 2 h, rough, from the E15 stage-1 rate of about 32 s per fit; the stride-1
+    controls are the largest configurations and cost the most.
+  output: outputs/capsprom_global_recon_stride_screening_v1/screening inside the run folder, with the MLflow store outputs/capsprom_global_recon_stride_screening_v1/mlflow.db
+
+transfer:
+  data: none; the materialized files are already in the run folder (R-270), and each fit checks its training file and fold manifest against the hashes read when the run starts
+  code: >-
+    The committed tree that authorizes this release, sent as an LF git archive and verified
+    file by file by SHA-256 into the run folder, only while no process runs from that
+    folder. That tree holds the loader that reads a contract's own configurations block
+    (R-386); the E15 code of 570e904 in the folder lacks it.
+  precheck: before the start, every training file and fold manifest of the 30 identities is hashed on the host against the materialization record, and the release is checked by ReconStudy.gate
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe (nohup setsid), writing its exit code to logs/e15_stride_screening_exit_code
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  resume: the plan is rewritten atomically after each fit; a stopped run is resumed with the same command, and completed or failed jobs are never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, plan.json with 180 jobs completed or failed, and its hash checked on return
+
+retention:
+  host_outputs: plan.json, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: plan.json and the MLflow store, checksum-verified; checkpoints stay on the host
+
+analysis_after_return: >-
+  The readout of the contract, fixed before any score: the 60 stride-1 controls against
+  the pinned E15 stage-1 plan, then for stride 2 and 3 the cluster-weighted median of the
+  60 paired differences against stride 1, admitted at -0.01 or above. The readout script is
+  still to be written. The frozen E15 space then goes to a successor of the study contract
+  for owner approval, before any search release.
+
+execution_gates:
+  screening_enabled: false
+  search_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

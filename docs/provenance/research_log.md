@@ -10299,3 +10299,24 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **State.** Nothing was run or sent. Still pending:
   - a bounded release for bioserver03, with the GPU order decided by the owner;
   - the readout script.
+
+## R-389 · 2026-12-01 · E15 stride screening release drafted
+
+- **Request (project owner, 2026-12-01, "Yes, draft it").**
+- **Release.** `configs/capsprom_global_recon_stride_screening_v1_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, every gate false. Once authorized, it opens only
+  `screening_enabled` of the approved contract (`ebd92c93…`, R-387).
+  - **Scope.** 180 fits: s20 and s47 at stride 1, 2, and 3, on the 30 primary `recon`
+    datasets. Each fit trains on inner folds 1 to 4 and scores fold 0, with seed 42 and the
+    full epoch rule. No test file is opened.
+  - **Where.** bioserver03, in the shared run folder of R-270, with `expandable_segments`
+    set from the start.
+  - **Code.** The authorizing tree goes to the run folder only while no process runs from
+    that folder. The E15 code of `570e904` there lacks the loader change of R-386.
+  - **Start condition.** The GPU must be free. The order against the E16 screening (R-375) is
+    the owner's. The bioserver03 pilot Q v2 worker is no longer needed: pilot Q v2 finished on
+    homegpu01 (R-388). Pilot R (R-381) still holds the GPU.
+  - **Estimate.** About 2 h, rough.
+- **Tests.** A test checks that the release pins the contract hash and opens one gate, and
+  that the gate refuses the draft. `make check` passes (942 passed, 1 skipped).
+- **State.** Nothing was run or sent. The readout script is still to be written.
