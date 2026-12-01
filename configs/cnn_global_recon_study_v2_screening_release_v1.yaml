@@ -1,13 +1,15 @@
 # Screening release for stage 1 of configs/cnn_global_recon_study_v2.yaml (E16, log
 # R-375). Once authorized it opens only screening_enabled of that study contract, through
 # scripts/run_global_recon_study.py screen --study configs/cnn_global_recon_study_v2.yaml
-# --release <this file>. recon_global.ReconStudy.gate refuses it while the gate below is false.
+# --release <this file>. Authorized in R-407.
 release:
   name: cnn-global-recon-study-v2-screening-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-01'
+  authorization_source: explicit_owner_instruction "Pode autorizar." (R-407)
   drafted_on: '2026-11-30'
-  research_log: R-375
+  research_log: R-375, R-407
 
 scope:
   study_contract: configs/cnn_global_recon_study_v2.yaml
@@ -70,7 +72,7 @@ analysis_after_return: >-
   approval in a successor of the study contract, before any search release.
 
 execution_gates:
-  screening_enabled: false
+  screening_enabled: true
   search_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false

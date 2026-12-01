@@ -10829,3 +10829,20 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `make check` passes (990 passed, 1 skipped).
 - **State.** No release or run. The search (stage 2) needs its own release. The E16 screening
   (R-375) is next on the bioserver03 GPU (R-392), and its release is still a draft.
+
+## R-407 · 2026-12-01 · E16 screening release authorized; queued behind E8
+
+- **Authorization (project owner, 2026-12-01, "Pode autorizar.").** The owner authorized the
+  E16 stage-1 screening release drafted in R-375
+  (`configs/cnn_global_recon_study_v2_screening_release_v1.yaml`). Its status is `authorized`,
+  and it opens only `screening_enabled` of `configs/cnn_global_recon_study_v2.yaml`
+  (`c1e7dc5e…`): 64 configurations x 30 primary identities, fold 0, at most 1,920 fits.
+- **Order.** R-392 placed the E16 screening after the E15 stride screening. When the stride
+  screening ended (R-405), the GPU went to the E8 routing ablation (R-396), launched by
+  another session with a launcher that waited for the stride screening. E8 is not stopped.
+  The E16 launcher waits for E8's exit code and an empty GPU, then starts.
+- **E8 at 13:13Z** (read-only check): epochs phase, 330 of 1,800 inner fits completed after
+  85 min. At that rate, the remaining inner and 360 final fits end about 21:00 to 22:00Z,
+  rough.
+- **State.** The release is authorized. The code transfer, the precheck, and the waiting
+  launch follow, and they are recorded in `manifests/remote_jobs.json`.
