@@ -11574,6 +11574,40 @@ positives come from the reference, negatives from 1990s GenBank clones.
   corrected both faults without promotion, and the Efficient CapsProm local search (R-422,
   R-425) is running. No new analysis was made here.
 
+## R-432 · 2026-12-01 · D3 matched-CNN builder with residual stem blocks
+
+- **Request.** The owner asked for the D3 builder with residual blocks (rule D3 as updated in
+  the E16 v3 draft, R-431).
+- **Code.** `src/capsprom/models/matched_cnn.py`.
+  - **`d3_config(X, dense)`** builds two layers:
+    - layer 1 is X's stem (filters, kernel, stride 1, no pooling) with X's
+      `stem_residual_blocks`;
+    - layer 2 is X's primary convolution as a plain ReLU convolution with
+      `primary_channels × primary_dim` filters, `primary_kernel`, and `primary_stride`, no
+      pooling.
+
+    The head is the CNNProm head.
+  - **`matched_cnn(X)`** is the primary D3 reading. It takes the integer dense width whose
+    total trainable parameters are closest to X's, with ties going to the smaller width. The
+    count is linear in the width, so the width is solved directly and its neighbours are
+    checked. `matched` says whether the total is within 5% of X; if not, E15-3 or E4 for that
+    pair is descriptive.
+  - **`sensitivity_cnn(X)`** is the same architecture with dense 128.
+  - **Not covered.** Training settings come from X and are not built here.
+- **Check.** On the reference X (`configs/capsprom_basic_canonical_gpu_execution_v4.yaml`),
+  the builder reproduces E16's `matched_reference` trial: dense 32, 869,986 parameters against
+  X's 869,888.
+- **Tests.** `tests/test_matched_cnn.py` (4 tests) checks:
+  - the reference;
+  - that with B = 1 and 2 the blocks are carried, and that the width is the closest one
+    among its neighbours;
+  - the matched flag and the dense-128 sensitivity.
+- **Updated.**
+  - Section 7 of `specs/g3_residual_stem_axis_proposal.md`.
+  - The pending list of the E16 v3 draft (`configs/cnn_global_recon_study_v3.yaml`), which
+    has no state file and no approval.
+- **Not done.** No runner path for the matched CNN yet; the stage-3 contract uses the builder.
+
 ## R-434 · 2026-12-01 · Pilot R: fold collapses drive the arm differences (diagnostic, no training)
 
 - **Request (project owner, 2026-12-01).** Investigate the pilot R results (R-430) further and

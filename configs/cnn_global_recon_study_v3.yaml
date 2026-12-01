@@ -153,7 +153,7 @@ pending:
   - the stage-1 screening run (release authorized, R-407), its return, and the rule A readout with the starting-trial extension
   - the E16 residual screening (R-423), completed from that readout, approved, released, run, and read
   - the frozen CNN space and its source written above from both readouts, then owner approval of this contract
-  - a D3 builder in code that copies stem_residual_blocks from X (none exists yet, R-417)
+  - the D3 builder exists (src/capsprom/models/matched_cnn.py, R-432) and copies stem_residual_blocks from X; the stage-3 contract uses it
   - the stage-3 contract, which carries the epoch-floor sensitivity (R-327)
   - M-19e is read as the global setting on recon only (M-18f); no per-dataset optimized CNN is introduced
 

@@ -160,10 +160,11 @@ All of it is additive, and B = 0 keeps the current behavior:
   out, so earlier state hashes stay valid. A targeted screening needs no new runner: like
   the stride screening, its contract lists its configurations, now with
   `stem_residual_blocks`.
-- **Not written yet.** The targeted-screening contracts for E15 and E16 and their readout
-  script (the stride readout `scripts/analyze_e15_stride_screening.py` is the pattern). There is
-  no D3 builder in code yet. When it is written, it copies `stem_residual_blocks` from the
-  lock.
+- **Written later.** The targeted-screening contracts for E15 (R-419, R-420) and E16 (R-423),
+  and the E15 readout `scripts/analyze_e15_residual_screening.py` (R-428).
+- **D3 builder.** `src/capsprom/models/matched_cnn.py` (R-432) builds the matched CNN of a lock.
+  It copies `stem_residual_blocks` from the lock and matches the dense width to the lock's
+  parameter count.
 
 ## 8. Owner decisions (2026-12-01, R-416)
 
