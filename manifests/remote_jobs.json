@@ -1276,9 +1276,32 @@
       "started_at_utc": "2026-12-01T10:34:08Z",
       "last_checked_at_utc": "2026-12-01T10:35:16Z",
       "notes": "R-386, R-387, R-389, R-394. E15 targeted stride screening: s20 and s47 x stride 1, 2, 3 x 30 primary recon identities, fold 0, 180 fits. Code d1d1a9c LF archive (1,025 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. Started after pilot R ended with exit code 0 and an empty GPU (owner order, R-392). The exit code is written atomically."
+    },
+    {
+      "job_id": "capsprom-g3-routing-ablation-v1",
+      "status": "running",
+      "server": "bioserver03",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 239270,
+      "command": "./run_e8.sh (waits for the E15 stride screening exit 0 and an idle GPU, then PYTHONPATH=src ~/.conda/envs/capsprom-py313/bin/python scripts/run_g3_routing_ablation.py check|epochs|final --release configs/capsprom_g3_routing_ablation_v1_release_v1.yaml --device cuda)",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1",
+      "configuration": "configs/capsprom_g3_routing_ablation_v1_release_v1.yaml",
+      "configuration_sha256": "53dd9a8292f463dcfe3aa9242210670e13a6540b792d7be94b2a414b141afa7d",
+      "log_path": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1/logs/run.log",
+      "result_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1/outputs/capsprom_g3_routing_ablation_v1/plan_state.json",
+        "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1/outputs/capsprom_g3_routing_ablation_v1/mlflow.db"
+      ],
+      "checkpoint_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1/outputs/capsprom_g3_routing_ablation_v1"
+      ],
+      "exit_code_path": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1/logs/exit_code",
+      "started_at_utc": "2026-12-01T11:05:53Z",
+      "last_checked_at_utc": "2026-12-01T11:10:00Z",
+      "notes": "R-339, R-396. Ablation E8: equivalence check (3 D fits), 1,800 U inner folds, 360 U final fits; at most 2,163 fits, about 13 to 14 GPU h. Code 0bf489c LF archive, 1,028 files verified by SHA-256. The 72 contract-v2 training files and fold manifests, the 36 search ledgers, and the stage-3 plan state (2a2c588c...) copied on the host from the G3 search run folder and verified; report accepted them with ledgers checked. No test file. Same conda env as stage 3. Launcher started waiting for E15; exit code written atomically; 90 means E15 failed and E8 did not start."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T08:52:00Z"
+  "updated_at_utc": "2026-12-01T11:10:00Z"
 }
