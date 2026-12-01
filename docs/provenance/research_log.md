@@ -10513,3 +10513,15 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Release approval (project owner, 2026-12-01, "Aprovar o release").** The release is
   authorized as drafted: status `authorized`, `training_enabled` true, `test_evaluation_enabled`
   false. It starts on bioserver03 after the E15 stride screening ends.
+- **Staging and launch (2026-12-01, owner: "Esperar o bioserver03").** Run folder
+  `/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1` (R-245).
+  - Code `0bf489c`, LF git archive, 1,028 files verified by SHA-256.
+  - The 72 contract-v2 training files and fold manifests, the 36 search ledgers, and the
+    stage-3 plan state (`2a2c588c…`) were copied on the host from the G3 search run folder and
+    verified. `report` on the host accepted them, with the ledgers checked against the lock
+    record. No test file and no data from the workstation.
+  - `run_e8.sh` (`a1a70f2e…`), detached at 11:05:53Z, PID 239270. It waits for the E15
+    screening exit code to be 0 and for the GPU to be idle, then runs `check`, `epochs`, and
+    `final` in the stage-3 conda env, stopping at the first nonzero exit. It writes
+    `logs/exit_code` atomically; 90 means E15 failed and E8 did not start.
+  - Registered in `manifests/remote_jobs.json` as `capsprom-g3-routing-ablation-v1`.
