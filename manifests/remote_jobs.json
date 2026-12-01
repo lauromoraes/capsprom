@@ -1085,10 +1085,10 @@
       "configuration": "configs/capsprom_global_recon_study_v1_screening_release_v1.yaml (23453a66...)",
       "exit_code_path": "logs/screening_exit_code",
       "job_id": "capsprom-global-recon-study-v1-screening",
-      "last_checked_at_utc": "2026-11-30T22:57:08Z",
+      "last_checked_at_utc": "2026-12-01T08:47:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/e15_screening.log",
-      "notes": "R-325, R-326. E15 stage 1: 64 configurations x 30 primary recon identities, fold 0, 1,920 fits. Code commit 570e904 (950 files verified); materialized files of R-270 prechecked. expandable_segments set from the start (R-250, R-305). The GPU is not shared with any other run. At 22:57:08Z: 945 of 1,920 completed, none failed (R-366).",
+      "notes": "R-325, R-326. E15 stage 1: 64 configurations x 30 primary recon identities, fold 0, 1,920 fits. Code commit 570e904 (950 files verified); materialized files of R-270 prechecked. expandable_segments set from the start (R-250, R-305). The GPU is not shared with any other run. At 22:57:08Z: 945 of 1,920 completed, none failed (R-366). Ended 2026-12-01T08:04:32Z with exit code 0; returned in R-381.",
       "remote_process_id": 193749,
       "result_paths": [
         "outputs/capsprom_global_recon_study_v1/screening/plan.json",
@@ -1096,8 +1096,11 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-11-30T14:33:09Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/capsprom_global_recon_v1"
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_global_recon_v1",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-01T08:04:32Z",
+      "integrity_status": "1920 of 1920 jobs completed; plan.json bb1aa87e... and mlflow.db c643335e... (sqlite ok, 1920 runs) returned to outputs/remote_snapshots/capsprom_global_recon_study_v1 and hash-matched (R-381)"
     },
     {
       "job_id": "g0-local-grid-v1-grid",
@@ -1172,9 +1175,32 @@
       "started_at_utc": "2026-11-30T23:22:37Z",
       "last_checked_at_utc": "2026-11-30T23:30:00Z",
       "notes": "R-370, R-374 (the release cites R-372, see R-374). G0 v2 grid: logistic regression only, 36 datasets x 6 values of C x 5 folds, 1,080 fits, CPU only. Code 1ce426f archive; reference v1 ledger 9727dc22..."
+    },
+    {
+      "job_id": "modeling-pilot-r-v1",
+      "status": "running",
+      "server": "bioserver03",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 231609,
+      "command": "PYTHONPATH=src CUBLAS_WORKSPACE_CONFIG=:4096:8 /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_modeling_pilot_r.py run --release configs/modeling_pilot_r_v1_release_v1.yaml --device cuda",
+      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b",
+      "configuration": "configs/modeling_pilot_r_v1_release_v1.yaml",
+      "configuration_sha256": "d9b945d2dab345c74afd0da89a45fc5825232c04d671491a5e54b5bd06abbf39",
+      "log_path": "/mnt/nupeb/dprom/modeling_pilot_r_v1/logs/run.log",
+      "result_paths": [
+        "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/plan_state.json",
+        "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/mlflow.db"
+      ],
+      "checkpoint_paths": [
+        "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/units"
+      ],
+      "exit_code_path": "/mnt/nupeb/dprom/modeling_pilot_r_v1/logs/exit_code",
+      "started_at_utc": "2026-12-01T08:50:32Z",
+      "last_checked_at_utc": "2026-12-01T08:51:40Z",
+      "notes": "R-378, R-381. Pilot R: 45 units, 225 fold fits on the bioserver03 GPU, plan_state.json 956ce3dd... at prepare. Code 999aa5b LF archive with the three contract-v2 training files, 1026 files checked against SHA256SUMS. run.sh writes the exit code atomically. Runs before the queued pilot Q v2 bioserver03 worker (owner order, R-381)."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T22:27:30Z"
+  "updated_at_utc": "2026-12-01T08:52:00Z"
 }

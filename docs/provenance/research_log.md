@@ -10112,3 +10112,34 @@ positives come from the reference, negatives from 1990s GenBank clones.
   return are recorded in the next G0 entry and in `manifests/remote_jobs.json`
   (`g0-local-grid-v2-final`).
 - **State.** The v1 final-fit release (R-365) stays a draft. No test file is on the host or read.
+
+## R-381 · 2026-12-01 · E15 screening returned; pilot R launched on bioserver03
+
+- **Order (project owner, 2026-12-01, "Piloto R primeiro").** Pilot R takes the bioserver03
+  GPU before the queued pilot Q v2 worker (R-362). The E16 screening release (R-375) is
+  still a draft.
+- **E15 end.** The screening process (pid 193749) ended at 2026-12-01T08:04:32Z with exit
+  code 0, and the plan shows 1,920 of 1,920 jobs completed. Following its release, `plan.json`
+  (`bb1aa87e…`) and `mlflow.db` (`c643335e…`) were copied to
+  `outputs/remote_snapshots/capsprom_global_recon_study_v1/`. Both hashes match the host;
+  the store passes `PRAGMA integrity_check` and holds 1,920 runs. Checkpoints stay on the
+  host. The registry entry is now `completed`. The rule A readout (R-369) has not run yet.
+- **Pilot R transfer.** An LF `git archive` of `999aa5b` (the commit that authorizes the
+  release), plus the three contract-v2 training files and fold manifests, went to
+  `/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b`. All 1,026 files were checked against
+  `SHA256SUMS` on the host. On the host, the release hashes to `d9b945d2…` and the contract to
+  `cf67759f…`. No test file and no acquired RegulonDB file was sent.
+- **Prepare.** `run_modeling_pilot_r.py prepare` checked the pins, the lock trials, the arm
+  sizes, and the materialized files. It wrote a plan of 45 units (`plan_state.json`
+  `956ce3dd…`). `check_pilot_release` accepted the release.
+- **Launch.** At 08:50:32Z, with the GPU empty, the run started through `setsid nohup`:
+  - launcher `run.sh`, PID 231609;
+  - environment `capsprom-py313-torch2130-cu126`, with `CUBLAS_WORKSPACE_CONFIG=:4096:8`;
+  - log `logs/run.log`;
+  - an atomic exit-code file, `logs/exit_code`.
+
+  At 08:52Z, the first unit (C. pneumoniae, R0, s42) had 5 of 5 folds completed, and the
+  log had no error.
+- **Registry.** The entry `modeling-pilot-r-v1` was added to `manifests/remote_jobs.json`.
+- **State.** Training of pilot R has started. Only validation folds of train(D) are scored,
+  and no test partition is read. The pilot Q v2 bioserver03 worker waits for pilot R to end.
