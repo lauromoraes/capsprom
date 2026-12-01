@@ -2,13 +2,15 @@
 # targeted stride screening, logs R-386, R-387, R-389). Once authorized it opens only
 # screening_enabled of that contract, through scripts/run_global_recon_study.py screen
 # --study configs/capsprom_global_recon_stride_screening_v1.yaml --release <this file>.
-# recon_global.ReconStudy.gate refuses it while the gate below is false.
+# Authorized in R-393.
 release:
   name: capsprom-global-recon-stride-screening-v1-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-01'
+  authorization_source: explicit_owner_instruction "Authorize and run" (R-393)
   drafted_on: '2026-12-01'
-  research_log: R-389
+  research_log: R-389, R-393
 
 scope:
   study_contract: configs/capsprom_global_recon_stride_screening_v1.yaml
@@ -67,7 +69,7 @@ analysis_after_return: >-
   for owner approval, before any search release.
 
 execution_gates:
-  screening_enabled: false
+  screening_enabled: true
   search_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false
