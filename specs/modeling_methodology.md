@@ -464,7 +464,8 @@ A variant of Part 2 can enter the thesis in two ways, fixed before it runs:
 - **Candidate variant.** The variant gets its own study with the same sampler, K, S,
   pruning, criterion, and seed as G3, with the new axes added to the frozen space. It
   then has its own lock and its own contrast against G3, declared in the campaign
-  contract before any test result. This costs as much as G3.
+  contract before any test result. This costs as much as G3. That contrast stays outside
+  every Holm family (M-16, R-379).
 
 Re-tuning only the variant, or tuning it with a different budget, is not allowed: the
 variant would be favoured by search alone. A variant becomes a candidate only through
@@ -686,10 +687,19 @@ several times longer. Every experiment also depends on its own contract and rele
 
 Inference follows protocol v6 and is not redefined here: the dataset effect is the
 median of seed-paired MCC differences, the unit is the dependency cluster, the test is a
-two-sided Wilcoxon signed-rank test, and Holm applies across the two primary contrasts
-(E3 and E6) and separately across the secondary ones. Ablations (E8 to E10) and
-sensitivities are read with the robustness criterion of R-183 and carry no confirmatory
-p-value.
+two-sided Wilcoxon signed-rank test. There are three Holm families (M-16, R-379):
+
+- primary: E3 and E6;
+- secondary: E4, E5 (G3 against the best G0 member only), and E7;
+- E15: E15-1 to E15-3.
+
+Some comparisons stay outside every family. They are read with the robustness criterion of
+R-183 and carry no confirmatory p-value:
+
+- the G3-against-reference part of E5;
+- the ablations E8 to E10, including a promoted candidate variant's contrast against G3;
+- every sensitivity;
+- the descriptive experiments.
 
 ### Reporting obligations from the data stream
 
@@ -865,7 +875,7 @@ these or needs a design that does not exist.
 | M-13 | 251-nt CapsProm reference | A new versioned model contract when the eukaryotic builds exist |
 | M-14 | SparseCapsProm and A-CapsProm | A spec each before any code |
 | M-15 | Pilot P | **Decided (R-226), authorized (R-228), running (R-229):** arms, datasets, seeds, δ, and the promotion rule as written; host bioserver03 |
-| M-16 | Where the Holm families end | Confirm that E8 to E10 stay outside both families, including when a variant is promoted to a candidate |
+| M-16 | Where the Holm families end | **Decided (R-379):** three families at α = 0.05: primary E3 and E6; secondary E4, E5 (G3 against the best G0 member), and E7; E15-1 to E15-3. Outside every family, read with the R-183 robustness criterion and no p-value: E8 to E10, including a promoted candidate variant against G3; the G3-against-reference part of E5; sensitivities and descriptive experiments |
 | M-17 | Parsimony preference for G3 | **Decided (R-205):** rules A and B of Part 3 with δ = 0.01; no parameter cap |
 | M-18 | Global configuration on `recon` | **Decided in outline (R-207):** one CapsProm configuration searched on all datasets with an equal-weight objective, one model per dataset, against `cnnprom_usual`, `recon` only. Points M-18a to M-18f decided in the session of 2026-11-23 and approved in `configs/capsprom_global_recon_study_v1.yaml` (R-261, R-262): cluster-then-dataset weights over the 30 primary datasets, raw weighted mean, local pruning rule with all-dataset rungs, its own screening on `recon`, K = 50, secondary with its own Holm family of three contrasts, `recon` only in this setting. The stage-3 contracts of E15 and E16 carry the epoch-floor sensitivity of E3 with the same rule, on both sides of every contrast (R-327) |
 | M-19 | Optimized global CNN on `recon` | **Decided in outline (R-207):** a searched CNN (the lapsed G2b) under the M-18 protocol with equal budget, started from `cnnprom_usual`, the Table 2 architectures, and the matched CNN of the reference configuration (M-19a, decided). Points M-19b to M-19e approved in `configs/cnn_global_recon_study_v1.yaml` (R-263, R-264): a 12-dimension CNN space screened on `recon` like E15, starting trials kept by extending the frozen ranges, rules A and B of M-17, `recon` only |

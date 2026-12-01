@@ -10018,3 +10018,36 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Left open.** M-16, where the Holm families end, is still unconfirmed. v2 states it as
   pending.
 - **State.** No contract, code, run, or gate changed.
+
+## R-379 · 2026-12-01 · Decision M-16: where the Holm families end
+
+- **Decision (project owner, 2026-12-01).** Two questions, each answered with the recommended
+  option. No test result exists for any contrast below, and no model output informed the
+  choice.
+  - **Ablations and candidates.** "Outside, always." E8, E9, and E10 stay outside every Holm
+    family. So does the contrast of a promoted candidate variant against G3, even though the
+    candidate gets its own G3-sized study. Each is reported as an effect with its
+    cluster-bootstrap CI and read with the robustness criterion of R-183. None carries a
+    confirmatory p-value. This matches the promotion rule of pilots Q and R.
+  - **Members of the secondary family.** "E4, E5-G0, E7":
+    - E4: local G3 against its G2a;
+    - E5: local G3 against the best G0 member;
+    - E7: zero-shot G3 against zero-shot G1 on the `recon` test.
+
+    The G3-against-reference part of E5 stays descriptive, because the reference is a
+    descriptive arm (M-12).
+- **Families in force.** Each at α = 0.05:
+  - primary: E3 and E6;
+  - secondary: E4, E5-G0, and E7;
+  - E15: E15-1 to E15-3, set by the E15 contract (M-18e).
+
+  No contrast enters a family after any test result exists.
+- **Options not taken.** A promoted candidate joining the secondary family, which would make
+  the family size depend on the pilot outcome; a one-contrast family of its own, which would
+  amount to one more uncorrected test; E7 as descriptive; G3 against the reference as
+  confirmatory.
+- **Changes.**
+  - `specs/modeling_methodology.md`: the M-16 row, the candidate-variant rule, and the
+    inference paragraph of Part 4.
+  - `specs/model_group_selection_protocol_v2.md`: the contrasts table and the Holm rules.
+- **State.** No contract, code, run, or gate changed.

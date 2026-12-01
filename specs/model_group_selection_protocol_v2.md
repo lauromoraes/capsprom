@@ -268,21 +268,31 @@ median of seed-paired MCC differences.
 | Primary | E3 | Local G3 against local G1 | Best capsule network per dataset against the CNN published for it |
 | Primary | E6 | Transfer G3 against transfer G1 | The same, with cluster-out pretraining for both |
 | Secondary | E4 | Local G3 against its G2a | Effect of capsules over the same stem |
-| Secondary | E5 | Local G3 against the best G0 member, chosen by inner MCC; local G3 against the reference configuration | Gain over the cheap floor (with cost), and what the search buys |
-| Secondary | E7 | Zero-shot G3 and G1 on `recon` test | Generalization to an unseen cluster |
+| Secondary | E5 | Local G3 against the best G0 member, chosen by inner MCC | Gain over the cheap floor, with cost |
+| Secondary | E7 | Zero-shot G3 against zero-shot G1 on `recon` test | Generalization to an unseen cluster |
 | E15 | E15-1 | Global G3 against the G2b lock | Main contrast of the global setting |
 | E15 | E15-2 | Global G3 against `cnnprom_usual` | Literature anchor |
 | E15 | E15-3 | Global G3 against its G2a | Attribution to capsules |
+| Descriptive | E5 | Local G3 against the reference configuration (M-12) | What the search buys |
 | Descriptive | E6 | Transfer against local, per family | What other organisms add |
+| Descriptive | E8 to E10 | Ablations at the lock, and any promoted candidate variant against G3 | Effect of one component |
 | Descriptive | E16 | G2b against `cnnprom_usual` | What the CNN search buys |
 | Descriptive | – | Inner-fold scores of every trial; per-dataset regret of the global studies | Sensitivity to hyperparameters; cost of one configuration |
 
-- **Holm.**
-  - Across the two primary contrasts (E3, E6).
-  - Separately across the secondary ones.
-  - Separately across E15-1 to E15-3 (M-18e).
-- **Outside every Holm family (M-16, still to be confirmed).** Ablations (E8 to E10) and
-  sensitivities. They are read with the robustness criterion of R-183.
+- **Holm families (M-16, R-379).** There are three, each at α = 0.05:
+  - primary: E3 and E6;
+  - secondary: E4, E5 (G3 against the best G0 member), and E7;
+  - E15: E15-1 to E15-3 (M-18e).
+
+  No contrast enters a family after any test result exists.
+- **Outside every Holm family (M-16, R-379).** These are all reported as an effect with its
+  cluster-bootstrap CI and read with the robustness criterion of R-183. None carries a
+  confirmatory p-value:
+  - the ablations E8 to E10;
+  - a promoted candidate variant's contrast against G3 (Part 3 of the methodology), even
+    though the candidate gets its own G3-sized study;
+  - every sensitivity;
+  - every descriptive row above.
 - **Best G0 member.** It is chosen on inner folds only, never on test results.
 - **What a positive primary result means.** The primary contrasts compare a searched model
   with a fixed one. A positive result means that CapsProm, searched under this protocol,
