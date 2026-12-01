@@ -12163,3 +12163,52 @@ the G3 locks as they are.
   - A dry run on the host found both launchers running and started nothing.
   - A fake job in scratch was relaunched once, and its log was kept. On the second pass its exit code was found and it was not restarted. The fake job was then removed.
 - **State.** No contract, release, gate, dataset or split changed. No real job was restarted.
+
+## R-450 · 2026-12-01 · Efficient CapsProm local search finished; rule-B locks
+
+- **Run.** `efficient-capsprom-local-study-v1-search` (R-425) on homegpu01, PID 23215, from
+  16:02Z to 21:42:46Z. `logs/exit_code` is 0, `logs/search.log` has no traceback, and the
+  GPU was free at 23:25Z. All 150 trials ended and none is running.
+- **Return (23:39Z).** The 3 ledgers, the MLflow store and the report were copied to
+  `outputs/efficient_capsprom_local_study_v1/` on the workstation. The report came from
+  `scripts/run_efficient_local_study.py report` on the host. Every SHA-256 matches the host
+  copy:
+  - report.json `601163c4…`;
+  - mlflow.db `9f01998c…`;
+  - the *C. pneumoniae* ledger `aee6e07e…`, the E. coli ledger `fce25738…` and the
+    *P. putida* ledger `29ce6bb2…`.
+  - Checkpoints and the host copy of the training rows stay in the run folder until the
+    readout ends.
+- **Trials.**
+
+  | Dataset | Fits | Completed | Pruned |
+  |---|---|---|---|
+  | *C. pneumoniae* | 190 | 26 | 24 |
+  | E. coli σ70 | 200 | 30 | 20 |
+  | *P. putida* | 213 | 35 | 15 |
+
+  That is 603 fits in total, against the bound of 750.
+- **Rule-B locks.** Values are the mean inner-validation MCC at seed 42, which is the search
+  criterion. The best value is the highest criterion of the study, with its parameter
+  count. Every lock uses batch size 64, convolution kernel 9 and primary stride 2.
+
+  | Dataset | Lock trial (rank) | Criterion | Parameters | Best trial | Best value | Best parameters | Filters / kernel | Primary channels / dim / kernel | Learning rate | Boundary axes |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | *C. pneumoniae* | 10 (13) | 0.7819 | 559,228 | 11 | 0.7907 | 1,163,355 | 384 / 9 | 34 / 11 / 9 | 2.753e-4 | convolution kernel, primary dim, primary stride, batch size |
+  | E. coli σ70 | 23 (4) | 0.7907 | 305,964 | 48 | 0.7988 | 489,314 | 416 / 9 | 19 / 10 / 7 | 6.961e-4 | convolution kernel, primary kernel, primary stride, batch size |
+  | *P. putida* | 7 (31) | 0.3836 | 235,190 | 23 | 0.3935 | 1,048,654 | 384 / 9 | 15 / 10 / 9 | 4.197e-4 | convolution kernel, primary stride, batch size |
+
+- **Observations (descriptive).**
+  - The lock learning rate is below the G3 range (5.345e-4 to 7.654e-4) in two datasets and
+    inside it for E. coli.
+  - Convolution kernel 9, primary stride 2 and batch size 64 sit on a boundary of the space
+    in all three locks.
+  - These are search criteria with selection bias. They are not compared with Q0 here. That
+    comparison is the readout, which needs its own contract (seeds 42 to 44 refit, against
+    the Q0 anchor) before any refit runs.
+- **State.** No test partition was read. No contract, release, gate, dataset or split
+  changed. `manifests/remote_jobs.json` marks the job `completed`.
+
+## R-451 — 2026-12-01: Residual stem feasibility pilot approved
+
+The owner approved `configs/capsprom_global_recon_residual_pilot_v1.yaml` (R-449) in chat; status `design_approved_execution_blocked`, `owner_study_approval: true`. No execution gate is open. Next: a bounded homegpu01 release covering the hash-verified transfer of the trio (C. pneumoniae, S. typhimurium, P. putida; no RegulonDB-derived data) from the bioserver03 run folder and a one-batch memory check. The pilot is descriptive only; the E15 screening stays paused (R-445).
