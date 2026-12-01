@@ -10181,3 +10181,38 @@ positives come from the reference, negatives from 1990s GenBank clones.
   (938 passed, 1 skipped).
 - **State.** The E15 plan has returned (R-381), and its readout (R-369 script) has not run.
   The E16 screening release is still a draft, and the GPU is held by pilot R (R-381).
+
+## R-383 · 2026-12-01 · E15 stage-1 rule A readout
+
+- **Input.** The returned plan `outputs/remote_snapshots/capsprom_global_recon_study_v1/screening/plan.json`
+  (`bb1aa87e…`, as in R-381), plan identity `d4ac2d3113a0187e`, study contract `73ae6aa1…`.
+  All 1,920 jobs completed; no configuration failed; all 64 have a score.
+- **Run.** `python -m scripts.analyze_e15_screening_rule_a` (R-369), unchanged. The report is
+  `outputs/e15_rule_a_readout/report.json` (`35b417c4…`), local and not committed.
+- **Scores.** The score is the cluster-weighted fold-0 inner MCC.
+  - Best: `s47`, 0.7428 (1,116,052 parameters).
+  - Median of the 64: 0.7104. Lowest: `s35`, 0.5279.
+  - Gaps to the best: `s20` 0.0024; `s23` 0.01009; `s19` 0.01214; `s31` 0.0125; `s13` 0.01347.
+- **Rule A as written.**
+  - E holds `s20` and `s47`. `s23` misses δ = 0.01 by 0.00009.
+  - E has fewer than 8 members, so E_lean is all of E (step 3).
+  - Proposed frozen space (field form):
+    - convolution filters [224, 480]; convolution kernel [13];
+    - primary channels [12, 28]; primary dims 8 to 11; primary kernels [7, 9, 11];
+    - primary stride [1];
+    - routing iterations [2, 4]; routing gradient modes both;
+    - learning rate [5.345e-4, 7.654e-4]; batch size [32].
+  - Fixed axes: batch size, convolution kernel, primary stride.
+- **Reference.** `configs/capsprom_basic_canonical_gpu_execution_v4.yaml` lies outside on six
+  axes (convolution kernel, primary channels, primary stride, routing iterations, learning
+  rate, batch size), so it is not trial 0 (R-369 rule).
+- **Observations for the owner, descriptive only.**
+  - The space is spanned by two points, so most axes are fixed or narrow. Rule A did not
+    foresee an E this small; the minimum of 8 applies to E_lean, not to E.
+  - The lean member `s20` (713,664) is smaller than the reference (869,888).
+  - Per-dataset winners are spread over 15 configurations. `s35`, last on the weighted
+    score, is the best fold-0 configuration on 5 of 30 datasets.
+  - These are single-seed fold-0 scores.
+- **Not done.** No successor contract is written. Step 5 of rule A says the owner approves the
+  space. The residual stem-axis proposal of R-371 (another session) is still open, and it
+  bears on the same space.
