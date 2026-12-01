@@ -275,7 +275,8 @@ external test only when gates open.
   are exploratory and never enter confirmatory scope.
 - `project_status.py` hard-codes the next action and counts; update it with each release.
 - `test_capsprom_campaign_release` globs all release YAMLs; adding releases can break it.
-- CI does not install torch, so neural tests skip there.
+- CI installs `requirements/lock-py313.txt` (torch included) but has no local data, so
+  tests that need it skip there.
 - `pilot_inference` loads checkpoints with `torch.load(weights_only=False)`.
 
 ## Navigation Guide

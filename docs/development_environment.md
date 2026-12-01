@@ -62,6 +62,14 @@ Override the interpreter with `make check PYTHON=...` when needed.
   local fallback with 4 workers, one run each. The remote run skips 12 more tests
   than the local one, because they need returned plans and builds that exist only on
   the workstation; run `make check` locally when a change touches those.
+- GitHub CI (`.github/workflows/ci.yml`) runs the same ruff and pytest commands on
+  each push and pull request. It installs `requirements/lock-py313.txt` with the
+  PyTorch CPU index, as in the native environment above, so it uses the versions that
+  `make check` uses; installing from `requirements/dev.txt` resolved a newer ruff
+  that reported errors the pinned one does not, and brought no torch. The runner has no
+  local data, so tests that need it skip: 1006 passed and 29 skipped on 2026-12-01,
+  against 1038 passed and 1 skipped on the workstation. A green CI run therefore does
+  not replace the local `make check`. Update the lock file to change a CI version.
 - `tests/conftest.py` migrates one MLflow SQLite schema per test session and
   copies it into each new test tracking database instead of rerunning every
   Alembic migration. It affects tests only.

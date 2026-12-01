@@ -282,7 +282,11 @@ recurring load on the workstation, which finding F14 already described as slow.
   equal on both hosts (PyTorch `2.13.0+cpu`, pytest 9.1.1, xdist 3.8.0, MLflow 3.14.0,
   ruff 0.15.22).
 - The CI workflow (`.github/workflows/ci.yml`) also runs ruff and the suite on each
-  push, without the local data; whether its recent runs pass was not checked.
+  push, without the local data. Every run failed at the install step until 2026-12-01:
+  the runner had no setuptools, and `requirements/dev.txt` resolved ruff 0.17.6 (323
+  errors that the pinned 0.15.22 does not report) and no torch. It now installs
+  `requirements/lock-py313.txt`, and twelve tests skip when their local data is
+  absent; the first passing run had 1006 passed and 29 skipped.
 
 Still open, in order of expected value:
 
