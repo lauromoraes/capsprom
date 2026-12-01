@@ -12041,3 +12041,17 @@ the G3 locks as they are.
   - The fold checkpoints are the stored best epoch.
   - The synthetic check uses default initialization only.
 - **State.** No contract, gate, dataset, or result changed. Nothing was trained.
+
+## R-442 · 2026-12-01 · Test step waits for the collapse fix
+
+- **Decision (project owner, 2026-12-01, "Espere a correção do colapso antes do teste").** No
+  test release is drafted until the CapsProm collapse investigation
+  (`specs/capsule_collapse_investigation_proposal.md`, R-434, R-436, R-441) has chosen a fix
+  and its effect on the training rule is known. This holds for the local setting (G0, G1, G3)
+  too, although it does not depend on the global studies.
+- **Reason.** The G3 final models are sound as they are: none predicts a single class
+  (R-440). But a fix that changes the training rule or the epoch selection (R-438: 3 of 360
+  epochs) would call for new G3 final fits before any test.
+- **Consequence.** `test_evaluation_enabled` stays closed for every group. The G0 v2 final
+  models (R-385) and the G3 final models stay on their hosts.
+- **State.** No contract, gate, run, or result changed.
