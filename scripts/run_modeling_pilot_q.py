@@ -1,4 +1,4 @@
-"""Prepare, run, and decide modeling pilot Q (R-332, R-333).
+"""Prepare, run, and decide modeling pilot Q (R-332, R-333) or pilot S (R-398, with --config).
 
 Training is blocked by the pilot config's training_enabled gate unless an exact release is
 given with --release. Every fold job reads only the contract-v2 materialized training file;
@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 from capsprom.modeling_pilot import decide
-from capsprom.modeling_pilot_q import load_pilot, materialized_inputs, prepare_plan, run_queue
+from capsprom.modeling_pilot_q import load_pilot, materialized_inputs, prepare_plan, run_queue, with_anchor
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = Path("configs/modeling_pilot_q_v1.yaml")
@@ -35,7 +35,7 @@ def main() -> None:
         result = {"ran": run_queue(pilot, ROOT, output, release_path=args.release, limit=args.limit,
                                    device=args.device)}
     else:
-        plan = json.loads((output / "plan_state.json").read_text(encoding="utf-8"))
+        plan = with_anchor(json.loads((output / "plan_state.json").read_text(encoding="utf-8")), pilot, ROOT)
         result = {**decide(plan, pilot.config), "parameter_counts": pilot.config["parameter_matching"]["counts"]}
     print(json.dumps(result, indent=2))
 

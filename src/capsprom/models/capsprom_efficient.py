@@ -24,6 +24,17 @@ Self-attention routing, as in `FCCaps` of the reference code (EscVM/Efficient-Ca
 utils/layers.py): votes `u[j, i] = W[i, j] x[i]`; agreement `a[j, i] = u[j, i] . sum_k u[j, k]`
 divided by `sqrt(output_dim)`; coupling `softmax over classes j` plus a learned bias `b[j, i]`
 initialized at zero; `s[j] = sum_i c[j, i] u[j, i]`; one pass.
+
+Pilot S arms (R-397, R-398) correct the two faults that R-397 found at the lock's scale of
+hundreds to thousands of primary capsules: the unnormalized vote sum, which saturates the squash,
+and couplings that stay at 1/2 because the agreement never moves them.
+
+- S1 `capsprom_effcaps_mean`: Q3 with the sum scaled by `output_capsules / input_capsules`, so
+  uniform couplings give the mean vote. The coupling is that of the reference.
+- S2 `capsprom_effcaps_pool`: Q3 with attention pooling over the inputs: logits
+  `u[j, i] . mean_k u[j, k] / sqrt(output_dim) + b[j, i]`, softmax over inputs `i`, so
+  `s[j]` is a convex combination of the votes of class `j`.
+- S2L `capsprom_effcaps_routing_pool`: the pooling of S2 on the lock's primary capsules (Q1 form).
 """
 
 from __future__ import annotations
@@ -41,9 +52,20 @@ EFFICIENT_MODELS = (
     "capsprom_effcaps_primary",
     "capsprom_effcaps",
     "capsprom_effcaps_faithful",
+    "capsprom_effcaps_mean",
+    "capsprom_effcaps_pool",
+    "capsprom_effcaps_routing_pool",
 )
-SELF_ATTENTION_MODELS = ("capsprom_effcaps_routing", "capsprom_effcaps", "capsprom_effcaps_faithful")
-SEPARABLE_MODELS = ("capsprom_effcaps_primary", "capsprom_effcaps")
+SELF_ATTENTION_MODELS = (
+    "capsprom_effcaps_routing",
+    "capsprom_effcaps",
+    "capsprom_effcaps_faithful",
+    "capsprom_effcaps_mean",
+    "capsprom_effcaps_pool",
+    "capsprom_effcaps_routing_pool",
+)
+SEPARABLE_MODELS = ("capsprom_effcaps_primary", "capsprom_effcaps", "capsprom_effcaps_mean", "capsprom_effcaps_pool")
+AGGREGATIONS = {"capsprom_effcaps_mean": "mean", "capsprom_effcaps_pool": "pool", "capsprom_effcaps_routing_pool": "pool"}
 FAITHFUL_CAPSULE_DIM = 8
 EXP_SQUASH_EPSILON = 1e-20  # `eps=10e-21` of the reference code
 
@@ -79,11 +101,15 @@ class SelfAttentionRoutingCapsules(nn.Module):
         output_dim: int,
         *,
         faithful: bool = False,
+        aggregation: str = "reference",
     ) -> None:
         super().__init__()
         if min(input_capsules, input_dim, output_capsules, output_dim) < 1:
             raise ValueError("capsule dimensions must be positive")
+        if aggregation not in ("reference", "mean", "pool"):
+            raise ValueError("aggregation must be 'reference', 'mean', or 'pool'")
         self.output_dim = output_dim
+        self.aggregation = aggregation
         self.squash = exp_squash if faithful else squash
         # The layout and, unless faithful, the initialization of DynamicRoutingCapsules.
         self.weight = nn.Parameter(torch.empty(input_capsules, output_capsules, input_dim, output_dim))
@@ -97,9 +123,15 @@ class SelfAttentionRoutingCapsules(nn.Module):
         if inputs.ndim != 3:
             raise ValueError("capsule inputs must have shape [batch, capsules, dimensions]")
         votes = torch.einsum("bid,ijdo->bjio", inputs, self.weight)  # [B, out, in, out_dim]
+        if self.aggregation == "pool":
+            logits = (votes * votes.mean(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim) + self.bias
+            return self.squash((logits.softmax(dim=2).unsqueeze(-1) * votes).sum(dim=2))
         agreement = (votes * votes.sum(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim)
         coupling = agreement.softmax(dim=1) + self.bias
-        return self.squash((coupling.unsqueeze(-1) * votes).sum(dim=2))
+        total = (coupling.unsqueeze(-1) * votes).sum(dim=2)
+        if self.aggregation == "mean":
+            total = total * (votes.shape[1] / votes.shape[2])
+        return self.squash(total)
 
 
 def check_efficient(model_name: str, capsule: CapsPromConfig) -> None:
@@ -148,7 +180,12 @@ class EfficientCapsProm(nn.Module):
             input_capsules, input_dim = cfg.primary_capsules, cfg.primary_dim
         if model_name in SELF_ATTENTION_MODELS:
             self.digit_capsules: nn.Module = SelfAttentionRoutingCapsules(
-                input_capsules, input_dim, cfg.output_capsules, cfg.output_dim, faithful=self.faithful
+                input_capsules,
+                input_dim,
+                cfg.output_capsules,
+                cfg.output_dim,
+                faithful=self.faithful,
+                aggregation=AGGREGATIONS.get(model_name, "reference"),
             )
         else:
             self.digit_capsules = DynamicRoutingCapsules(
@@ -195,7 +232,7 @@ def lock_parameter_count(capsule: CapsPromConfig) -> int:
 
 
 def efficient_parameter_count(model_name: str, capsule: CapsPromConfig) -> int:
-    """Trainable parameters of one pilot Q arm, without building it."""
+    """Trainable parameters of one pilot Q or pilot S arm, without building it."""
 
     check_efficient(model_name, capsule)
     cfg = capsule

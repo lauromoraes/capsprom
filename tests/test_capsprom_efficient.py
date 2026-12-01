@@ -204,3 +204,56 @@ def test_training_config_rejects_what_the_arms_cannot_read(tmp_path):
     with pytest.raises(ValueError, match="divisible by 8"):
         _config("capsprom_effcaps_faithful", tmp_path,
                 capsule=CapsPromConfig(convolution_filters=12, primary_channels=4, decoder_mode="disabled"))
+
+
+def test_mean_routing_scales_the_reference_sum_by_classes_over_inputs():
+    torch.manual_seed(2)
+    reference = SelfAttentionRoutingCapsules(5, 3, 2, 4)
+    mean = SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="mean")
+    mean.load_state_dict(reference.state_dict())
+    inputs = torch.randn(3, 5, 3)
+    votes = torch.einsum("bid,ijdo->bjio", inputs, reference.weight)
+    agreement = (votes * votes.sum(dim=2, keepdim=True)).sum(-1) / 2.0
+    total = ((agreement.softmax(dim=1) + reference.bias).unsqueeze(-1) * votes).sum(2)
+    assert torch.allclose(mean(inputs), squash(total * 2 / 5), atol=1e-6)
+
+
+def test_pooled_routing_matches_its_formula_and_stays_bounded():
+    torch.manual_seed(3)
+    layer = SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="pool")
+    with torch.no_grad():
+        layer.bias.normal_()
+    inputs = torch.randn(2, 5, 3)
+    expected = torch.empty(2, 2, 4)
+    for b in range(2):
+        for j in range(2):
+            votes = torch.stack([inputs[b, i] @ layer.weight[i, j] for i in range(5)])
+            logits = votes @ votes.mean(0) / 2.0 + layer.bias[j]
+            expected[b, j] = (logits.softmax(0).unsqueeze(-1) * votes).sum(0)
+    assert torch.allclose(layer(inputs), squash(expected), atol=1e-5)
+    # A convex combination: the pre-squash norm never exceeds the largest vote, whatever N is.
+    wide = SelfAttentionRoutingCapsules(1500, 3, 2, 4, aggregation="pool")
+    with torch.no_grad():
+        wide.weight.mul_(100)
+    x = torch.randn(2, 1500, 3)
+    votes = torch.einsum("bid,ijdo->bjio", x, wide.weight)
+    logits = (votes * votes.mean(dim=2, keepdim=True)).sum(-1) / 2.0 + wide.bias
+    s = (logits.softmax(dim=2).unsqueeze(-1) * votes).sum(2)
+    assert torch.all(s.norm(dim=-1) <= votes.norm(dim=-1).amax(dim=2) + 1e-3)
+
+
+def test_pilot_s_arms_reuse_the_primary_capsules_of_q1_and_q3():
+    one_hot = encode_one_hot(_sequences(3, 6), 81)
+    for name, base in (("capsprom_effcaps_mean", "capsprom_effcaps"), ("capsprom_effcaps_pool", "capsprom_effcaps"),
+                       ("capsprom_effcaps_routing_pool", "capsprom_effcaps_routing")):
+        torch.manual_seed(7)
+        arm = build_efficient(name, STRIDED)
+        torch.manual_seed(7)
+        reference = build_efficient(base, STRIDED)
+        assert torch.allclose(arm.primary_capsules(one_hot), reference.primary_capsules(one_hot))
+        assert efficient_parameter_count(name, STRIDED) == efficient_parameter_count(base, STRIDED)
+
+
+def test_unknown_aggregation_is_refused():
+    with pytest.raises(ValueError, match="aggregation"):
+        SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="sum")

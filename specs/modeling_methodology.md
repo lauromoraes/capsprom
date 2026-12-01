@@ -78,6 +78,7 @@ criterion do not (`specs/cnnprom_published_architecture_baseline.md`, caveats 1 
 | Physicochemical-table CapsProm (frozen, initialized) | Biological prior on the token representation | Ablation | Three-arm design (same spec) | Encoder only | No |
 | Multi-branch CapsProm | A second input beside the sequence | Ablation, possibly a candidate variant | Interface requirement (`specs/feature_architecture.md`) | Feature builder only | No |
 | Efficient-CapsNet arms Q1 to Q4 and Q3m | Depthwise-separable primary capsules and self-attention routing (Mazzia et al. 2021) at the G3 lock | Pilot arm; ablation at the lock if promoted | R-332 (pilot first, owner 2026-11-30) | `capsprom_efficient.py`; contract draft `configs/modeling_pilot_q_v1.yaml` | No |
+| Corrected Efficient-CapsNet arms S1, S2, S2L | Bounded vote sum and attention pooling over input capsules at the G3 lock | Pilot arm; ablation at the lock if promoted | R-397, R-398 (owner 2026-12-01) | `capsprom_efficient.py`; contract draft `configs/modeling_pilot_s_v1.yaml` | No |
 | SparseCapsProm, A-CapsProm | Proposed extensions | Not defined | Listed in `specs/project_spec.md` and the roadmap | No | No |
 | Fine-tuned DNA-BERT | Baseline classifier | Common protocol | Listed; role boundary in `specs/feature_architecture.md` | Feature encoder only | No |
 | iPro-MP | Baseline | Common protocol | Released weights excluded on every build-v6 test set (E12, R-160) | No | No |
@@ -313,6 +314,28 @@ component. The lock stem has no batch normalization and keeps none. Over the 36 
 median 0.48 of the lock's parameters and Q4 0.07; Q3m needs 21 to 61 primary channels (median
 32.5). The primary reading is unmatched, with counts reported (M-17); Q4 is not matched, since
 that would need a stem of about 2,500 filters.
+
+### Corrected Efficient-CapsNet routing (pilot S, R-397, R-398)
+
+The R-397 diagnostic of pilot Q v2 found two faults of self-attention routing at the lock's
+scale of 416 to 2,457 primary capsules (about 16 in the reference MNIST model). In Q1 the votes
+grew during training and the unnormalized sum `s[j] = sum_i c[j,i] u[j,i]` saturated the squash
+(median pre-squash norm 140 on P. putida), so the class capsules stopped learning. In Q3 the
+agreement stayed near zero, so every coupling stayed at 1/2 and the routing acted as uniform
+routing. Approved by the owner on 2026-12-01 (R-398) and implemented in
+`src/capsprom/models/capsprom_efficient.py` as separately named models (M-10); Q1 to Q4 are
+unchanged.
+
+- **S1 `capsprom_effcaps_mean`.** Q3 with the sum scaled by `J / N` (two classes, `N` primary
+  capsules), so uniform couplings give the mean vote. Corrects the saturation only.
+- **S2 `capsprom_effcaps_pool`.** Q3 with attention pooling: logits
+  `u[j,i] . mean_k u[j,k] / sqrt(16) + b[j,i]`, softmax over inputs `i`, so `s[j]` is a convex
+  combination of the votes of class `j`. The sum is bounded by construction, the logit scale does
+  not grow with `N`, and the couplings can select positions.
+- **S2L `capsprom_effcaps_routing_pool`.** The pooling of S2 on the lock's primary capsules (Q1
+  form); tests whether the correction recovers Q1.
+
+S1 and S2 have the parameters of Q3, S2L those of Q1.
 
 ### Reverse-complement equivariant arms (pilot R, R-338)
 
@@ -795,6 +818,22 @@ the reference configuration and training rows, so it depends on none of E0 to E2
   Q3 and Q3 against Q1 and Q2 are readings only. Six arms: 270 fits.
 - **After the pilot.** A promoted arm enters an ablation at the lock on all 36 datasets (the E8
   form, outside both Holm families). A candidate-variant study needs a separate owner decision.
+
+### Modeling pilot S (design approved, execution blocked)
+
+- **State.** Design approved by the owner on 2026-12-01 (R-398), after the R-397 diagnostic of
+  pilot Q v2. Draft contract `configs/modeling_pilot_s_v1.yaml`, every gate closed. Runner
+  `capsprom.modeling_pilot_q` with that config; no release yet.
+- **Data, replication, score, promotion.** As pilot Q v2: the three pilot-P datasets (owner
+  choice, R-398), seeds 42 to 44, five inner folds, the G3 training rules, and the promotion rule
+  with δ = 0.01 against Q0. Three arms: 135 fits.
+- **Anchor reuse.** Q0 is not rerun. `with_anchor` reads the 45 Q0 fold jobs of the pilot Q v2
+  plan (`85a1e788…`) and checks datasets, locks, training files, seeds, and folds. The S arms run
+  on homegpu01 in the Q0 environment, and the release records that the `capsprom_basic` and
+  `ReconFit` code path is unchanged since the pilot Q v2 snapshot.
+- **Limits.** The corrections were chosen after reading pilot Q v2 on the same datasets (inner
+  folds only), so a promotion here is weaker evidence than one in pilot Q; it is confirmed only
+  by the 36-dataset ablation at the lock.
 
 ### Modeling pilot R (design approved, execution blocked)
 

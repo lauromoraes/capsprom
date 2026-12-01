@@ -7,6 +7,10 @@ configuration and the given seed; `ReconFit.adjust` then swaps the model of the 
 widens the primary channels. The plan is rewritten atomically after each job; completed jobs are
 never rerun, and an interrupted fit resumes from its own state file. The promotion rule is the one
 of pilot P (`modeling_pilot.decide`).
+
+Pilot S (configs/modeling_pilot_s_v1.yaml; R-397, R-398) runs its arms S1, S2, and S2L through the
+same driver. It does not rerun Q0: `with_anchor` adds the Q0 units of the pinned pilot Q v2 plan
+before `decide`, after checking that they carry the same datasets, locks, seeds, and folds.
 """
 
 from __future__ import annotations
@@ -35,7 +39,11 @@ ARM_MODELS = {
     "Q3": "capsprom_effcaps",
     "Q4": "capsprom_effcaps_faithful",
     "Q3m": "capsprom_effcaps",
+    "S1": "capsprom_effcaps_mean",
+    "S2": "capsprom_effcaps_pool",
+    "S2L": "capsprom_effcaps_routing_pool",
 }
+PILOT_ARMS = (ARMS, ("S1", "S2", "S2L"))  # the arm lists a contract may name
 PINS = ("g3_study_contract", "g3_lock_record", "training_contract", "precedent")
 LOCK_KEYS = ("convolution_filters", "convolution_kernel", "primary_channels", "primary_dim", "primary_kernel",
              "primary_stride", "routing_iterations", "routing_gradient_mode", "learning_rate", "batch_size")
@@ -54,6 +62,10 @@ class PilotQ:
     output_root: Path
 
     @property
+    def arms(self) -> tuple[str, ...]:
+        return tuple(self.config["design"]["arms"])
+
+    @property
     def tolerance(self) -> float:
         return float(self.config["parameter_matching"]["tolerance"])
 
@@ -70,12 +82,14 @@ def lock_capsule(lock: Mapping[str, Any]) -> CapsPromConfig:
     return CapsPromConfig(**{key: lock[key] for key in keys}, decoder_mode="disabled")
 
 
-def arm_parameter_counts(lock: Mapping[str, Any], tolerance: float) -> dict[str, int]:
-    """Trainable parameters of every arm on one lock, and the Q3m primary channels."""
+def arm_parameter_counts(lock: Mapping[str, Any], tolerance: float, arms: tuple[str, ...] = ARMS) -> dict[str, int]:
+    """Trainable parameters of the lock (Q0) and of every arm on one lock, and the Q3m primary channels."""
 
     capsule = lock_capsule(lock)
     counts = {"Q0": lock_parameter_count(capsule)}
-    counts.update({arm: efficient_parameter_count(ARM_MODELS[arm], capsule) for arm in ("Q1", "Q2", "Q3", "Q4")})
+    counts.update({arm: efficient_parameter_count(ARM_MODELS[arm], capsule) for arm in arms if arm not in ("Q0", "Q3m")})
+    if "Q3m" not in arms:
+        return counts
     channels = matched_primary_channels(capsule, tolerance)
     widened = dataclasses.replace(capsule, primary_channels=channels)
     counts.update(Q3m=efficient_parameter_count("capsprom_effcaps", widened), Q3m_primary_channels=channels)
@@ -93,9 +107,10 @@ def load_pilot(config_path: Path, root: Path) -> PilotQ:
     record = json.loads((root / inputs["g3_lock_record"]).read_text(encoding="utf-8"))
     if record["study_contract_sha256"] != inputs["g3_study_contract_sha256"]:
         raise ValueError("the lock record belongs to another G3 study contract")
-    if config["design"]["arms"] != list(ARMS):
-        raise ValueError(f"pilot Q arms must be {ARMS}")
-    for arm in ARMS:
+    arms = tuple(config["design"]["arms"])
+    if arms not in PILOT_ARMS:
+        raise ValueError(f"pilot arms must be one of {PILOT_ARMS}")
+    for arm in arms:
         if config["arms"][arm]["model_name"] != ARM_MODELS[arm]:
             raise ValueError(f"arm {arm} must use {ARM_MODELS[arm]}")
     locks = {}
@@ -105,7 +120,7 @@ def load_pilot(config_path: Path, root: Path) -> PilotQ:
         lock = record["datasets"][dataset]
         if lock["trial"] != entry["lock_trial"]:
             raise ValueError(f"lock trial of {dataset} differs from the lock record")
-        counts = arm_parameter_counts(lock["config"], tolerance)
+        counts = arm_parameter_counts(lock["config"], tolerance, arms)
         if counts["Q0"] != lock["parameters"] or counts != config["parameter_matching"]["counts"][dataset]:
             raise ValueError(f"arm sizes of {dataset} differ from the pilot contract")
         locks[dataset] = {key: lock["config"][key] for key in LOCK_KEYS}
@@ -147,7 +162,7 @@ def prepare_plan(pilot: PilotQ, files: Mapping[str, Mapping[str, str]], output_d
     units = [
         {"key": unit_key(d["dataset_id"], arm, seed), "dataset_id": d["dataset_id"], "arm": arm, "seed": seed,
          "jobs": {f"fold{k}": {"status": "pending"} for k in FOLDS}}
-        for d in datasets for arm in ARMS for seed in pilot.config["design"]["seeds"]
+        for d in datasets for arm in pilot.arms for seed in pilot.config["design"]["seeds"]
     ]
     plan = {"config_sha256": pilot.sha256, "datasets": datasets, "units": units}
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -248,3 +263,28 @@ def run_queue(pilot: PilotQ, root: Path, output_dir: Path, *, release_path: Path
     for key in pending[:limit]:
         run_unit(pilot, root, output_dir, key, release_path=release_path, fit_factory=fit_factory, device=device)
     return pending[:limit]
+
+
+def with_anchor(plan: Mapping[str, Any], pilot: PilotQ, root: Path) -> dict[str, Any]:
+    """The plan with the Q0 units of the anchor plan the contract pins (pilot S); unchanged without one."""
+
+    anchor = pilot.config.get("anchor")
+    if anchor is None:
+        return dict(plan)
+    path = root / anchor["plan_state"]
+    if sha256_file(path) != anchor["plan_state_sha256"]:
+        raise ValueError("anchor plan hash differs from the pilot contract")
+    source = json.loads(path.read_text(encoding="utf-8"))
+    def same(p: Mapping[str, Any]) -> list[tuple[Any, ...]]:
+        return [(d["dataset_id"], d["lock"], d["files"]) for d in p["datasets"]]
+
+    if same(source) != same(plan):
+        raise ValueError("anchor plan datasets, locks, or training files differ from the pilot plan")
+    seeds = set(pilot.config["design"]["seeds"])
+    units = [u for u in source["units"] if u["arm"] == anchor["arm"] and u["seed"] in seeds]
+    if len(units) != len(plan["datasets"]) * len(seeds) or any(
+        set(u["jobs"]) != {f"fold{k}" for k in FOLDS} or any(j["status"] != "completed" for j in u["jobs"].values())
+        for u in units
+    ):
+        raise ValueError("anchor plan lacks a completed unit for some dataset and seed")
+    return {**plan, "units": [*units, *plan["units"]]}

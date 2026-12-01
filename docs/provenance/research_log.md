@@ -10525,3 +10525,75 @@ positives come from the reference, negatives from 1990s GenBank clones.
     `final` in the stage-3 conda env, stopping at the first nonzero exit. It writes
     `logs/exit_code` atomically; 90 means E15 failed and E8 did not start.
   - Registered in `manifests/remote_jobs.json` as `capsprom-g3-routing-ablation-v1`.
+
+## R-397 · 2026-12-01 · Pilot Q v2: why Q1 fails (diagnostic, no training)
+
+- **Request (project owner, 2026-12-01, "A, depois B").** Option A: find why Q1 failed before
+  any new pilot; option B (a corrected-routing pilot) follows.
+- **Sources (read only).** The 270 fold `state.json` files under
+  `/mnt/nupeb/dprom/modeling_pilot_q_v2/out/units` on bioserver03 (per-epoch validation capsule
+  norms and training loss); six fold-0 `best.pt` files (P. putida Q1/Q3 s42, E. coli Q1/Q3 s42,
+  Chlamydophila Q1 s42/s43) copied to a local scratch folder and run on 256 random one-hot
+  windows only. No training row, validation row, or test file was read; nothing was trained.
+- **Primary capsules.** N = positions x `primary_channels` at the lock: Chlamydophila 767,
+  E. coli 1,764, P. putida 1,449; 416 to 2,457 (median 854) over the 36 locks. Q4 has 36 to 56.
+  The reference code was written for about 16 (MNIST).
+- **Fold histories (medians of 15 folds).** In P. putida Q1, the mean norm of class capsule 0 is
+  0.9999 at epoch 1 and at the best epoch, MCC 0, and the last training loss 0.138 (Q3 0.043,
+  Q0 0.005). In E. coli Q1 the last training loss is 0.089 (Q3 0.003). Q1 underfits the
+  training rows: an optimization failure, not a capacity limit.
+- **Initialization.** On random windows every arm starts with class norms near 0.001 and
+  couplings of exactly 1/2, so the saturation develops during training.
+- **Trained checkpoints.** P. putida Q1: mean vote norm 0.060 (Q3 0.006), median pre-squash
+  norm `||s_0||` 140.6 (Q3 1.9), class-0 norm 0.9999 for every window. The squash gradient falls
+  as `1/||s||^2`, so capsule 0 cannot leave saturation. `s_j = sum_i c_ji u_j|i` sums about
+  1,450 votes with no normalization, so a tenfold growth of the votes is enough.
+- **Routing is inactive.** In every checkpoint except P. putida Q1 the median logit difference
+  between the two classes is 0.00 to 0.03 and no coupling exceeds 0.99: the agreement
+  `u . sum_k u / 4` stays near zero with vote norms near 0.006, so self-attention routing acts as
+  uniform routing (1/2 per class). This agrees with Q3 - Q2 near 0 (R-390).
+- **Reading, descriptive only.** Q1 fails through an unbounded vote sum over many primary
+  capsules, not through the attention itself; in Q3 the attention does no routing. Limits: one
+  fold per unit, synthetic input, six checkpoints.
+- **Consequence.** A corrected pilot must bound the sum (scale by N) and give the attention a
+  logit scale that can move the couplings; E8 (R-339, R-396) gives the matching reading for
+  uniform routing at the lock. No contract, gate, or result changed.
+- **Staging and launch (2026-12-01, owner: "Esperar o bioserver03").** Run folder
+  `/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1` (R-245).
+  - Code `0bf489c`, LF git archive, 1,028 files verified by SHA-256.
+  - The 72 contract-v2 training files and fold manifests, the 36 search ledgers, and the
+    stage-3 plan state (`2a2c588c…`) were copied on the host from the G3 search run folder and
+    verified. `report` on the host accepted them, with the ledgers checked against the lock
+    record. No test file and no data from the workstation.
+  - `run_e8.sh` (`a1a70f2e…`), detached at 11:05:53Z, PID 239270. It waits for the E15
+    screening exit code to be 0 and for the GPU to be idle, then runs `check`, `epochs`, and
+    `final` in the stage-3 conda env, stopping at the first nonzero exit. It writes
+    `logs/exit_code` atomically; 90 means E15 failed and E8 did not start.
+  - Registered in `manifests/remote_jobs.json` as `capsprom-g3-routing-ablation-v1`.
+
+## R-398 · 2026-12-01 · Pilot S (corrected Efficient-CapsNet routing) approved and drafted
+
+- **Decision (project owner, 2026-12-01, "Aprovo, datasets do P").** The design proposed in chat
+  after R-397: three arms at the G3 lock on the three pilot-P datasets, Q0 read from pilot Q v2
+  rather than rerun, and the promotion rule of pilot Q.
+  - **S1** `capsprom_effcaps_mean`: Q3 with the vote sum scaled by `J / N`.
+  - **S2** `capsprom_effcaps_pool`: Q3 with attention pooling (softmax over input capsules).
+  - **S2L** `capsprom_effcaps_routing_pool`: the pooling of S2 on the lock's primary capsules.
+- **Code.** `src/capsprom/models/capsprom_efficient.py`: `SelfAttentionRoutingCapsules` takes an
+  `aggregation` (`reference`, `mean`, `pool`); Q1 to Q4 keep `reference`. The three names join
+  `EFFICIENT_MODELS`, so the engine registers them. `src/capsprom/modeling_pilot_q.py`: arms S1,
+  S2, S2L; a contract names either the pilot Q arms or the pilot S arms; `with_anchor` adds the Q0
+  units of the pinned anchor plan after checking datasets, locks, training files, seeds, and
+  folds. `scripts/run_modeling_pilot_q.py decide` applies it.
+- **Contract.** `configs/modeling_pilot_s_v1.yaml`, status
+  `draft_design_approved_execution_blocked`, every gate false; precedent pilot Q v2
+  (`5aea466f…`); anchor plan `outputs/remote_snapshots/modeling_pilot_q_v2/plan_state.json`
+  (`85a1e788…`); 135 fits; homegpu01 only, as the Q0 jobs.
+- **Spec.** `specs/modeling_methodology.md`: roster row, Part 2 "Corrected Efficient-CapsNet
+  routing", Part 4 "Modeling pilot S".
+- **Tests.** `tests/test_capsprom_efficient.py` (the mean and pooled formulas, the bound of the
+  pooled sum at N = 1,500, primary capsules shared with Q1 and Q3; the parametrized tests now
+  cover the new names) and `tests/test_modeling_pilot_s_v1.py` (science shared with pilot Q v2,
+  arm models, anchor merge and refusals). `make check`: 969 passed, 1 skipped.
+- **State.** Nothing trained or sent. Pending: the plan and campaign on bioserver03 and an
+  owner-authorized release that records the anchor-equivalence diff.
