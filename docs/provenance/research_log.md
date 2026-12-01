@@ -11215,3 +11215,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The readout script.
   - The E15 contract v3.
   - The E16 residual screening.
+
+## R-420 · 2026-12-01 · E15 targeted residual stem screening approved
+
+- **Approval (project owner, 2026-12-01, "Approve it").** The owner approved the contract
+  drafted in R-419 as written.
+- **Contract.** `configs/capsprom_global_recon_residual_screening_v1.yaml` (`d5313805…`, LF)
+  is now `design_approved_execution_blocked`.
+  - `owner_study_approval` is true; `screening_enabled` and `search_enabled` stay false.
+  - Only the header, the pending list, and that gate changed. The configurations, pins, and
+    readout rule are those of R-419.
+- **Tests.** The contract test now checks the approved gates and that the screening gate
+  stays closed without a release.
+- **Pending.**
+  - A bounded release for bioserver03, with the GPU order after the E8 routing ablation and
+    the E16 screening (R-407), unless the owner decides otherwise.
+  - The readout script.
+  - The E15 contract v3.
+  - The E16 residual screening.

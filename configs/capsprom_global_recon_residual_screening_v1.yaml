@@ -1,0 +1,209 @@
+# Targeted residual stem screening of the E15 global CapsProm space on recon (log R-419).
+# The owner adopted the residual stem axis (R-371, R-416; specs/g3_residual_stem_axis_proposal.md).
+# On the pattern of the stride screening (configs/capsprom_global_recon_stride_screening_v1.yaml,
+# R-386, R-405), this contract runs the rule A equivalent set of R-383, s20 and s47, each with
+# 0, 1, and 2 residual stem blocks, every other axis unchanged, on fold 0 of the 30 primary
+# recon datasets. The B = 0 entries are the base configurations themselves, rerun as
+# controls. The readout rule below is fixed before any score of this screening exists. It
+# loads through recon_global.load_study as an E15 contract with its own configurations
+# block; tests/test_capsprom_global_recon_residual_screening_v1.py checks it.
+study:
+  name: capsprom-global-recon-residual-screening-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-01'
+  approved_by: project_owner
+  approval_log: R-420
+  drafted_on: '2026-12-01'
+  research_log: R-419
+  experiment: E15
+  role: exploratory_range_finding_only
+  confirmatory_use_enabled: false
+  trigger: >-
+    Owner decision R-416 to adopt the residual stem axis of R-371, with B in {0, 1, 2}, the
+    block design of section 2 of the proposal, and its admission rule. The axis was proposed
+    and adopted with the E15 stage-1 scores (R-383) and the stride screening scores (R-405)
+    known; the readout rule is fixed here before any score of this screening exists.
+  output_for_owner_approval: >-
+    the residual stem values of the frozen E15 space, by the readout rule below, carried by
+    a study contract v3 that succeeds configs/capsprom_global_recon_study_v2.yaml; every
+    other axis keeps the frozen range of v2
+
+inherits:
+  e15_study: configs/capsprom_global_recon_study_v2.yaml
+  e15_study_sha256: b9daf22469b60e31fe65845c5e3a3e8e8b78e62eb9b561e7be84fc7ab74109a2
+  e15_role: objective, weights, datasets, folds, seed, and epoch rule of E15 stage 1, unchanged
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  dependency_manifest: configs/dataset_dependency_manifest_v5.yaml
+  dependency_manifest_sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15
+  screening_sample: configs/capsprom_g3_screening_v1.yaml
+  screening_sample_sha256: 84d9b6face169330e67ccaf465888bba1489b72d524217095f93ef25d52bf317
+  stage_1_plan: outputs/remote_snapshots/capsprom_global_recon_study_v1/screening/plan.json
+  stage_1_plan_sha256: bb1aa87e70d365fa8715861cac547903bed3eb5e0b1af19f1e6a24c048ccb414
+  stride_screening: configs/capsprom_global_recon_stride_screening_v1.yaml
+  stride_screening_sha256: ebd92c93ae2d2fdb738c6bd8826a05172022aad924813dd14d117e1e1615864f
+  stride_screening_plan: outputs/remote_snapshots/capsprom_global_recon_stride_screening_v1/screening/plan.json
+  stride_screening_plan_sha256: 6dd3aa564fcc86cd391fa59ca0c8cb79ce54b61a9e948db8ab953a3dc76780e9
+  rule_a_readout: R-383 (scripts/analyze_e15_screening_rule_a.py at commit 78cb882)
+  axis_proposal: specs/g3_residual_stem_axis_proposal.md (R-371, R-416; code R-417)
+  precedent: configs/capsprom_global_recon_stride_screening_v1.yaml (R-386, R-405)
+  parsimony_rules: M-17 of specs/modeling_methodology.md (delta 0.01)
+
+stage_1_screening:
+  role: targeted_residual_stem_variants_of_the_rule_a_equivalent_set
+  base_configurations: [s20, s47]
+  varied_axis: stem_residual_blocks
+  values: [0, 1, 2]
+  block: >-
+    h -> ReLU(h + Conv_b(ReLU(Conv_a(h)))), Conv_a and Conv_b F -> F, kernel 3, stride 1,
+    padding 1, with bias, no normalization, between the stem convolution and the primary
+    capsules (src/capsprom/models/residual.py); B = 0 is the stage-1 model bit for bit
+  note: >-
+    every configuration below equals its base configuration of the E15 sample except for
+    stem_residual_blocks; the B = 0 entries are the base configurations themselves, at
+    primary stride 1 as in stage 1
+  fixed_axes: as in the E15 sample (output_capsules 2, output_dim 16, dynamic routing, decoder disabled)
+  trainable_parameters:
+    s20: {0: 713664, 1: 2097024, 2: 3480384}
+    s47: {0: 1116052, 1: 1417556, 2: 1719060}
+  datasets: the 30 primary recon datasets
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seed: 42
+  epoch_rule: full; maximum 50 epochs, patience 15; score is the best fold-0 inner MCC
+  learning_rate: each base keeps its own; a deeper stem that needs another rate is under-rated, a bias against the axis (proposal, section 6)
+  planned_fits: 180 (6 configurations x 30 datasets x fold 0)
+  cost_estimate: >-
+    about 2 to 3 h on one RTX 3060, rough; the stride screening took 1 h 12 min for 180
+    fits, and two blocks at F = 480 add about twice the stem-and-primary compute of s20
+  why_b0_is_rerun: >-
+    The stride screening reproduced all 60 stage-1 scores exactly (R-405), but with code
+    before R-417. Rerunning B = 0 under the code that carries the axis checks on the GPU
+    that B = 0 is still the stage-1 model, and keeps every contrast within one run.
+
+readout:
+  fixed_before_any_score: true
+  controls: >-
+    Each B = 0 control is compared with its E15 stage-1 score for the same dataset (the
+    pinned plan). If any of the 60 pairs differs, the difference is reported and the
+    control scores of this screening are used for the contrasts below, so that every
+    contrast is within one run.
+  contrast: >-
+    For B in {1, 2}, the paired difference d = MCC(base, B) - MCC(base, B = 0) on fold 0,
+    for each of the 2 base configurations and 30 datasets (60 pairs per value).
+  weights: >-
+    Each pair carries its dataset's cluster weight of the E15 objective divided by 2 (the
+    number of base configurations), so the weights of each value sum to 1 and the contrast
+    reads the data as the E15 trial score does.
+  rule: >-
+    B joins the frozen range if the weighted median of its 60 paired differences (the
+    smallest d at which the cumulative weight of the sorted differences reaches 0.5) is at
+    least -0.01 (delta of M-17). Each value is judged on its own. The frozen values are {0}
+    plus every value that joins, searched as a categorical axis; if none joins, the axis
+    stays fixed at 0 and the v3 contract is not needed for this axis.
+  reported_not_used_to_choose: >-
+    the unweighted median, the weighted mean of d per base configuration (the change in
+    trial score), the count of pairs with d > 0, the parameter ratio against B = 0, the
+    epoch of the best fold-0 score, the wall time per fit, and a sign test per value
+  not_tested: >-
+    the interaction with primary stride 2 and 3 (admitted in R-405) and with the other
+    frozen ranges; the stage-2 search explores them if the axis joins
+  other_axes: the frozen ranges of configs/capsprom_global_recon_study_v2.yaml stand; this screening does not reopen them
+
+execution:
+  host: bioserver03
+  policy: configs/capsprom_remote_usage_policy_v3.yaml
+  run_folder: /mnt/nupeb/dprom/capsprom_global_recon_v1 (R-270)
+  code: a commit at or after R-417 (b9d3bc2), which carries the axis
+  output_root: outputs/capsprom_global_recon_residual_screening_v1
+  tracking_uri: sqlite:///outputs/capsprom_global_recon_residual_screening_v1/mlflow.db
+  runner: scripts/run_global_recon_study.py screen --study <this file> --release <release>
+  resume: plan.json rewritten atomically after each fit
+  gpu: never at the same time as another GPU run on the host (the E8 routing ablation of R-396, the E16 screening of R-407)
+
+pending:
+  - an authorized bounded release for bioserver03, with the GPU order decided by the owner
+  - the readout script, on the pattern of scripts/analyze_e15_stride_screening.py
+  - the E15 study contract v3 with the admitted values, before any stage-2 release
+  - the E16 residual screening (symmetry, R-416), in its own contract
+
+execution_gates:
+  owner_study_approval: true
+  screening_enabled: false
+  search_enabled: false
+
+configurations:
+- id: s20
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 1
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.0005345
+  batch_size: 32
+  stem_residual_blocks: 0
+- id: s20-res1
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 1
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.0005345
+  batch_size: 32
+  stem_residual_blocks: 1
+- id: s20-res2
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 1
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.0005345
+  batch_size: 32
+  stem_residual_blocks: 2
+- id: s47
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 1
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007654
+  batch_size: 32
+  stem_residual_blocks: 0
+- id: s47-res1
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 1
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007654
+  batch_size: 32
+  stem_residual_blocks: 1
+- id: s47-res2
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 1
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007654
+  batch_size: 32
+  stem_residual_blocks: 2
