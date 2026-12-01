@@ -1,0 +1,1228 @@
+{
+ "threshold": 0.05,
+ "sources": [
+  {
+   "file": "capsprom_g3_local_final_v1/final_fits/plan_state.json",
+   "sha256": "2a2c588c29feb8e2fc13ca277c36438a084748cd0c32d5cc1418005b8471c28f",
+   "fits": 1800,
+   "below_threshold": 11,
+   "fits_below": [
+    {
+     "path": "/jobs[62]",
+     "dataset": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1",
+     "seed": 13,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "f43a3f25b9dd4af69598eee161dca723",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 6,
+     "epochs_completed": 21
+    },
+    {
+     "path": "/jobs[68]",
+     "dataset": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1",
+     "seed": 29,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "0070f649a57a4d95a62c436063d8d804",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 12,
+     "epochs_completed": 27
+    },
+    {
+     "path": "/jobs[213]",
+     "dataset": "cdbprom-corynebacterium-glutamicum.orig-common-v1",
+     "seed": 137,
+     "fold": 3,
+     "stage": "inner_fold",
+     "run_id": "a73f196a732b475983a868c9c811617d",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 11,
+     "epochs_completed": 26
+    },
+    {
+     "path": "/jobs[410]",
+     "dataset": "cdbprom-mycrobacterium-tuberculosis.orig-common-v1",
+     "seed": 251,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "455996e1e49b4189ba25929d7634fcee",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 13,
+     "epochs_completed": 28
+    },
+    {
+     "path": "/jobs[620]",
+     "dataset": "cdbprom-synechocistis.orig-common-v1",
+     "seed": 71,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "049bafa4593f4b01833f702d1292354b",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[1088]",
+     "dataset": "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1",
+     "seed": 29,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "e6edc1d888944e69b1e0f0c13f47a3fd",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    },
+    {
+     "path": "/jobs[1640]",
+     "dataset": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "seed": 71,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "7128612ffbd647cd8077b24f69c506de",
+     "best_validation_mcc": 0.04140450016232649,
+     "best_epoch": 19,
+     "epochs_completed": 34
+    },
+    {
+     "path": "/jobs[1653]",
+     "dataset": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "seed": 137,
+     "fold": 3,
+     "stage": "inner_fold",
+     "run_id": "96c5067fe5334aaf9a6561d5d99f7a21",
+     "best_validation_mcc": 0.01100543204230476,
+     "best_epoch": 11,
+     "epochs_completed": 26
+    },
+    {
+     "path": "/jobs[1668]",
+     "dataset": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "seed": 251,
+     "fold": 0,
+     "stage": "inner_fold",
+     "run_id": "73866bde1a4440df80e9c9b8fa961778",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 15,
+     "epochs_completed": 30
+    },
+    {
+     "path": "/jobs[2119]",
+     "dataset": "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1",
+     "seed": 71,
+     "fold": 1,
+     "stage": "inner_fold",
+     "run_id": "65e8545ccb744cb49c34c18d420e3f25",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 8,
+     "epochs_completed": 23
+    },
+    {
+     "path": "/jobs[2131]",
+     "dataset": "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1",
+     "seed": 137,
+     "fold": 1,
+     "stage": "inner_fold",
+     "run_id": "848582c3a5b140dab28867d0eea72e64",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    }
+   ]
+  },
+  {
+   "file": "capsprom_g3_local_final_v1/plan_state.json",
+   "sha256": "3e768cd688426e303519419d385dbe4210d28dfce17b30e3820a288c34e2a2ca",
+   "fits": 1800,
+   "below_threshold": 11,
+   "fits_below": [
+    {
+     "path": "/jobs[62]",
+     "dataset": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1",
+     "seed": 13,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "f43a3f25b9dd4af69598eee161dca723",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 6,
+     "epochs_completed": 21
+    },
+    {
+     "path": "/jobs[68]",
+     "dataset": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1",
+     "seed": 29,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "0070f649a57a4d95a62c436063d8d804",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 12,
+     "epochs_completed": 27
+    },
+    {
+     "path": "/jobs[213]",
+     "dataset": "cdbprom-corynebacterium-glutamicum.orig-common-v1",
+     "seed": 137,
+     "fold": 3,
+     "stage": "inner_fold",
+     "run_id": "a73f196a732b475983a868c9c811617d",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 11,
+     "epochs_completed": 26
+    },
+    {
+     "path": "/jobs[410]",
+     "dataset": "cdbprom-mycrobacterium-tuberculosis.orig-common-v1",
+     "seed": 251,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "455996e1e49b4189ba25929d7634fcee",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 13,
+     "epochs_completed": 28
+    },
+    {
+     "path": "/jobs[620]",
+     "dataset": "cdbprom-synechocistis.orig-common-v1",
+     "seed": 71,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "049bafa4593f4b01833f702d1292354b",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[1088]",
+     "dataset": "ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1",
+     "seed": 29,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "e6edc1d888944e69b1e0f0c13f47a3fd",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    },
+    {
+     "path": "/jobs[1640]",
+     "dataset": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "seed": 71,
+     "fold": 2,
+     "stage": "inner_fold",
+     "run_id": "7128612ffbd647cd8077b24f69c506de",
+     "best_validation_mcc": 0.04140450016232649,
+     "best_epoch": 19,
+     "epochs_completed": 34
+    },
+    {
+     "path": "/jobs[1653]",
+     "dataset": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "seed": 137,
+     "fold": 3,
+     "stage": "inner_fold",
+     "run_id": "96c5067fe5334aaf9a6561d5d99f7a21",
+     "best_validation_mcc": 0.01100543204230476,
+     "best_epoch": 11,
+     "epochs_completed": 26
+    },
+    {
+     "path": "/jobs[1668]",
+     "dataset": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "seed": 251,
+     "fold": 0,
+     "stage": "inner_fold",
+     "run_id": "73866bde1a4440df80e9c9b8fa961778",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 15,
+     "epochs_completed": 30
+    },
+    {
+     "path": "/jobs[2119]",
+     "dataset": "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1",
+     "seed": 71,
+     "fold": 1,
+     "stage": "inner_fold",
+     "run_id": "65e8545ccb744cb49c34c18d420e3f25",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 8,
+     "epochs_completed": 23
+    },
+    {
+     "path": "/jobs[2131]",
+     "dataset": "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1",
+     "seed": 137,
+     "fold": 1,
+     "stage": "inner_fold",
+     "run_id": "848582c3a5b140dab28867d0eea72e64",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    }
+   ]
+  },
+  {
+   "file": "capsprom_g3_screening_v1/plan_state.json",
+   "sha256": "9625c49a1cb98718acc1bcc60fdf9136d0ce87bf1282c456e3ee7a29298fbfbc",
+   "fits": 832,
+   "below_threshold": 8,
+   "fits_below": [
+    {
+     "path": "/jobs[97]",
+     "dataset_id": "cdbprom-mycrobacterium-tuberculosis.orig-common-v1",
+     "run_id": "fc883d1e427642ccb100d5afd2bd0842",
+     "best_validation_mcc": 0.03471754720297403,
+     "best_epoch": 3,
+     "epochs_completed": 18
+    },
+    {
+     "path": "/jobs[145]",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "run_id": "1e1db61d7f514368a716feaa5bae582b",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 20,
+     "epochs_completed": 35
+    },
+    {
+     "path": "/jobs[146]",
+     "dataset_id": "cdbprom-corynebacterium-glutamicum.orig-common-v1",
+     "run_id": "afd6b98c7091463f948fce213ba17b0c",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 9,
+     "epochs_completed": 24
+    },
+    {
+     "path": "/jobs[154]",
+     "dataset_id": "cnnprom-bacillus-subtilis.orig-common-v1",
+     "run_id": "8da4bc97575648dca16d9ae1ef649803",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 11,
+     "epochs_completed": 26
+    },
+    {
+     "path": "/jobs[398]",
+     "dataset_id": "cdbprom-salmonella-typhimurium.orig-common-v1",
+     "run_id": "50fefbba6a5d4a49a2ea2c42dfcc00c2",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 11,
+     "epochs_completed": 26
+    },
+    {
+     "path": "/jobs[440]",
+     "dataset_id": "cnnprom-bacillus-subtilis.orig-common-v1",
+     "run_id": "16af8257ad85433c8ceafca8669abb89",
+     "best_validation_mcc": 0.01600051202457731,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[456]",
+     "dataset_id": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1",
+     "run_id": "a4c24076df444f669be8bcf974c619ad",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[457]",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "run_id": "8f3a155bc2db4d5f9b90aad20c36bde7",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    }
+   ]
+  },
+  {
+   "file": "capsprom_g3_screening_v1/plan_state_before_s04_rerun.json",
+   "sha256": "0a3c7807efb9faec665a71266a42f6f83776de703602f6256c6290174915d481",
+   "fits": 831,
+   "below_threshold": 8,
+   "fits_below": [
+    {
+     "path": "/jobs[97]",
+     "dataset_id": "cdbprom-mycrobacterium-tuberculosis.orig-common-v1",
+     "run_id": "fc883d1e427642ccb100d5afd2bd0842",
+     "best_validation_mcc": 0.03471754720297403,
+     "best_epoch": 3,
+     "epochs_completed": 18
+    },
+    {
+     "path": "/jobs[145]",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "run_id": "1e1db61d7f514368a716feaa5bae582b",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 20,
+     "epochs_completed": 35
+    },
+    {
+     "path": "/jobs[146]",
+     "dataset_id": "cdbprom-corynebacterium-glutamicum.orig-common-v1",
+     "run_id": "afd6b98c7091463f948fce213ba17b0c",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 9,
+     "epochs_completed": 24
+    },
+    {
+     "path": "/jobs[154]",
+     "dataset_id": "cnnprom-bacillus-subtilis.orig-common-v1",
+     "run_id": "8da4bc97575648dca16d9ae1ef649803",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 11,
+     "epochs_completed": 26
+    },
+    {
+     "path": "/jobs[398]",
+     "dataset_id": "cdbprom-salmonella-typhimurium.orig-common-v1",
+     "run_id": "50fefbba6a5d4a49a2ea2c42dfcc00c2",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 11,
+     "epochs_completed": 26
+    },
+    {
+     "path": "/jobs[440]",
+     "dataset_id": "cnnprom-bacillus-subtilis.orig-common-v1",
+     "run_id": "16af8257ad85433c8ceafca8669abb89",
+     "best_validation_mcc": 0.01600051202457731,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[456]",
+     "dataset_id": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1",
+     "run_id": "a4c24076df444f669be8bcf974c619ad",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[457]",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "run_id": "8f3a155bc2db4d5f9b90aad20c36bde7",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    }
+   ]
+  },
+  {
+   "file": "capsprom_g3_screening_v2/attempt2/plan_state.json",
+   "sha256": "ac6b3ab6d4c3ebc929e534dc8e39cb2bc3a02817d31b782d02b2ee45f949d483",
+   "fits": 1468,
+   "below_threshold": 3,
+   "fits_below": [
+    {
+     "path": "/jobs[134]",
+     "dataset_id": "ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1",
+     "run_id": "0890303b3efe4b18a29ac084a837bd51",
+     "best_validation_mcc": 0.041959067914834454,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[528]",
+     "dataset_id": "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1",
+     "run_id": "da203b7dacc343c695d61aaabb6696b8",
+     "best_validation_mcc": 0.04902903378454601,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[808]",
+     "dataset_id": "ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1",
+     "run_id": "ea4857a34a704c68afdb09361cdd0ce3",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 5,
+     "epochs_completed": 20
+    }
+   ]
+  },
+  {
+   "file": "capsprom_g3_screening_v2/plan_state.json",
+   "sha256": "a5bbe463628259283901c7d6875d38079ebe75280bd09211fb304f204d48cced",
+   "fits": 1472,
+   "below_threshold": 3,
+   "fits_below": [
+    {
+     "path": "/jobs[134]",
+     "dataset_id": "ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1",
+     "run_id": "0890303b3efe4b18a29ac084a837bd51",
+     "best_validation_mcc": 0.041959067914834454,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[528]",
+     "dataset_id": "ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1",
+     "run_id": "da203b7dacc343c695d61aaabb6696b8",
+     "best_validation_mcc": 0.04902903378454601,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[808]",
+     "dataset_id": "ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1",
+     "run_id": "ea4857a34a704c68afdb09361cdd0ce3",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 5,
+     "epochs_completed": 20
+    }
+   ]
+  },
+  {
+   "file": "capsprom_g3_screening_v3/plan_state.json",
+   "sha256": "33d8a7701b97f2ae7ba5d78f55ca4795786d4a9180193e6d984dcf504ec8be08",
+   "fits": 324,
+   "below_threshold": 9,
+   "fits_below": [
+    {
+     "path": "/jobs[109]",
+     "dataset_id": "cdbprom-bacillus-amyloliquefaciens.orig-common-v1",
+     "run_id": "c068492fec754996b04d1bac16dbd320",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[110]",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "run_id": "7e34754a41494825943a676b861eacd9",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    },
+    {
+     "path": "/jobs[124]",
+     "dataset_id": "ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1",
+     "run_id": "ef099d91927c4f66bbf4b65327ead196",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 5,
+     "epochs_completed": 20
+    },
+    {
+     "path": "/jobs[146]",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "run_id": "936e235bc242440abb67efa7e579be3f",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 6,
+     "epochs_completed": 21
+    },
+    {
+     "path": "/jobs[147]",
+     "dataset_id": "cdbprom-corynebacterium-glutamicum.orig-common-v1",
+     "run_id": "f995bafaf50a4035bc1b07a0b2a69fb8",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 14,
+     "epochs_completed": 29
+    },
+    {
+     "path": "/jobs[148]",
+     "dataset_id": "cdbprom-helicobacter-pylori.orig-common-v1",
+     "run_id": "7788226b4881441c9f3b54eca9c4d1f4",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 15,
+     "epochs_completed": 30
+    },
+    {
+     "path": "/jobs[152]",
+     "dataset_id": "cdbprom-salmonella-typhimurium.orig-common-v1",
+     "run_id": "ea93fac490c24f8e918a4c8280394bf2",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 6,
+     "epochs_completed": 21
+    },
+    {
+     "path": "/jobs[153]",
+     "dataset_id": "cdbprom-streptomyces-coelicolor.orig-common-v1",
+     "run_id": "f463cc82619d46c59bfe6b7514e1bfa9",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/jobs[176]",
+     "dataset_id": "ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1",
+     "run_id": "d56f987a03b24254a3b1812c358bf1cb",
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    }
+   ]
+  },
+  {
+   "file": "capsprom_global_recon_stride_screening_v1/screening/plan.json",
+   "sha256": "6dd3aa564fcc86cd391fa59ca0c8cb79ce54b61a9e948db8ab953a3dc76780e9",
+   "fits": 180,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "capsprom_global_recon_study_v1/screening/plan.json",
+   "sha256": "bb1aa87e70d365fa8715861cac547903bed3eb5e0b1af19f1e6a24c048ccb414",
+   "fits": 1920,
+   "below_threshold": 8,
+   "fits_below": [
+    {
+     "path": "/jobs[224]",
+     "dataset_id": "ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3",
+     "best_validation_mcc": 0.0
+    },
+    {
+     "path": "/jobs[1052]",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3",
+     "best_validation_mcc": 0.0
+    },
+    {
+     "path": "/jobs[1054]",
+     "dataset_id": "cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3",
+     "best_validation_mcc": 0.0
+    },
+    {
+     "path": "/jobs[1058]",
+     "dataset_id": "cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3",
+     "best_validation_mcc": 0.0
+    },
+    {
+     "path": "/jobs[1063]",
+     "dataset_id": "ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3",
+     "best_validation_mcc": 0.0
+    },
+    {
+     "path": "/jobs[1071]",
+     "dataset_id": "ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3",
+     "best_validation_mcc": 0.0
+    },
+    {
+     "path": "/jobs[1076]",
+     "dataset_id": "ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3",
+     "best_validation_mcc": 0.0
+    },
+    {
+     "path": "/jobs[1077]",
+     "dataset_id": "ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3",
+     "best_validation_mcc": 0.0
+    }
+   ]
+  },
+  {
+   "file": "capsprom_lr_batch_sweep_v1/plan_state.json",
+   "sha256": "21aa3b96ad7d39cff3bbcaf259a5ced35056752e4681e986d2d5b55666d70cea",
+   "fits": 720,
+   "below_threshold": 22,
+   "fits_below": [
+    {
+     "path": "/units[36]/jobs/fold0",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b16--s42",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[36]/jobs/fold3",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b16--s42",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[37]/jobs/fold2",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b16--s43",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 27,
+     "epochs_completed": 42
+    },
+    {
+     "path": "/units[38]/jobs/fold0",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b16--s44",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[38]/jobs/fold1",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b16--s44",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 4,
+     "epochs_completed": 19
+    },
+    {
+     "path": "/units[39]/jobs/fold3",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b32--s42",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[40]/jobs/fold0",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b32--s43",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    },
+    {
+     "path": "/units[40]/jobs/fold1",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b32--s43",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[40]/jobs/fold3",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b32--s43",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 13,
+     "epochs_completed": 28
+    },
+    {
+     "path": "/units[41]/jobs/fold2",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b32--s44",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 10,
+     "epochs_completed": 25
+    },
+    {
+     "path": "/units[41]/jobs/fold3",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b32--s44",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 4,
+     "epochs_completed": 19
+    },
+    {
+     "path": "/units[42]/jobs/fold1",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b64--s42",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[42]/jobs/fold3",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b64--s42",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    },
+    {
+     "path": "/units[43]/jobs/fold3",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b64--s43",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    },
+    {
+     "path": "/units[44]/jobs/fold3",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b64--s44",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[44]/jobs/fold4",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b64--s44",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    },
+    {
+     "path": "/units[45]/jobs/fold0",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b128--s42",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[47]/jobs/fold0",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b128--s44",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[47]/jobs/fold2",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b128--s44",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[47]/jobs/fold3",
+     "key": "cdbprom-prokaryotic-chlamydophila_pneumoniae--lr0.001-b128--s44",
+     "dataset_id": "cdbprom-prokaryotic-chlamydophila_pneumoniae",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 3,
+     "epochs_completed": 18
+    },
+    {
+     "path": "/units[93]/jobs/fold0",
+     "key": "cnnprom-prokaryotic-Ecoli--lr0.001-b128--s42",
+     "dataset_id": "cnnprom-prokaryotic-Ecoli",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 13,
+     "epochs_completed": 28
+    },
+    {
+     "path": "/units[138]/jobs/fold1",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440--lr0.001-b64--s42",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 8,
+     "epochs_completed": 23
+    }
+   ]
+  },
+  {
+   "file": "final_fit_strategy_pilot_v1/plan_state.json",
+   "sha256": "4ec4f5504dc1380fc73d79eb852a2055fe275962a880a1fb176e24b40c424df3",
+   "fits": 540,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "g1_local_v1/final/table2_bacillus/plan_state.json",
+   "sha256": "309f2bb908dc7cac98a0d6915aa3c41015aee7f26064dcf2503c4bb018bd03a0",
+   "fits": 50,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "g1_local_v1/final/table2_ecoli/plan_state.json",
+   "sha256": "741441218cd6b6d5cbfe392727ecb78a0bfe66bba6ea7077a3de69ee1031a349",
+   "fits": 50,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "g1_local_v1/final/usual/plan_state.json",
+   "sha256": "7547d91df0a5a35cae674243efc9bd06380ecc8a872c11a48ecd47bc8bfe269a",
+   "fits": 1800,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "g1_local_v1/table2_bacillus/plan_state.json",
+   "sha256": "7ebab28cd0c74a3eb692cb51e853b8c990daaa6b62534c6a3abce504fdfa274d",
+   "fits": 50,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "g1_local_v1/table2_ecoli/plan_state.json",
+   "sha256": "c72e11276aa50ff9e01751cd0d957a19dd3749466f1d0fbf3021f68f7dbf10f7",
+   "fits": 50,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "g1_local_v1/usual/plan_state.json",
+   "sha256": "ca6f241741d1c529bc2c735d40ad2f26528457585b175eb4bbf772d09b15f559",
+   "fits": 1800,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "modeling_pilot_p_v1/plan_state.json",
+   "sha256": "5f164ef1a2aa749c2d7322ad6a47a39c1f6f1c47d20e0fca129d79b8a7abb7ff",
+   "fits": 315,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "modeling_pilot_q_v2/plan_state.json",
+   "sha256": "85a1e788cefef3b91472395075a334a64b199830e79677c9f050bbefcf03bd8f",
+   "fits": 270,
+   "below_threshold": 21,
+   "fits_below": [
+    {
+     "path": "/units[0]/jobs/fold3",
+     "key": "cdbprom-chlamydophila-pneumoniae.orig-common-v1--Q0--s42",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "arm": "Q0",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[21]/jobs/fold1",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--Q1--s42",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "Q1",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 12,
+     "epochs_completed": 27
+    },
+    {
+     "path": "/units[21]/jobs/fold3",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--Q1--s42",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "Q1",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 9,
+     "epochs_completed": 24
+    },
+    {
+     "path": "/units[21]/jobs/fold4",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--Q1--s42",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "Q1",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 13,
+     "epochs_completed": 28
+    },
+    {
+     "path": "/units[22]/jobs/fold3",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--Q1--s43",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "Q1",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 10,
+     "epochs_completed": 25
+    },
+    {
+     "path": "/units[22]/jobs/fold4",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--Q1--s43",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "Q1",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 15,
+     "epochs_completed": 30
+    },
+    {
+     "path": "/units[23]/jobs/fold2",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--Q1--s44",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "Q1",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 9,
+     "epochs_completed": 24
+    },
+    {
+     "path": "/units[23]/jobs/fold3",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--Q1--s44",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "Q1",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 12,
+     "epochs_completed": 27
+    },
+    {
+     "path": "/units[39]/jobs/fold0",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s42",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 5,
+     "epochs_completed": 20
+    },
+    {
+     "path": "/units[39]/jobs/fold1",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s42",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 3,
+     "epochs_completed": 18
+    },
+    {
+     "path": "/units[39]/jobs/fold2",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s42",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 4,
+     "epochs_completed": 19
+    },
+    {
+     "path": "/units[39]/jobs/fold3",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s42",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 5,
+     "epochs_completed": 20
+    },
+    {
+     "path": "/units[39]/jobs/fold4",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s42",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 4,
+     "epochs_completed": 19
+    },
+    {
+     "path": "/units[40]/jobs/fold0",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s43",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 4,
+     "epochs_completed": 19
+    },
+    {
+     "path": "/units[40]/jobs/fold1",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s43",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 4,
+     "epochs_completed": 19
+    },
+    {
+     "path": "/units[40]/jobs/fold3",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s43",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 3,
+     "epochs_completed": 18
+    },
+    {
+     "path": "/units[40]/jobs/fold4",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s43",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 3,
+     "epochs_completed": 18
+    },
+    {
+     "path": "/units[41]/jobs/fold0",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s44",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 3,
+     "epochs_completed": 18
+    },
+    {
+     "path": "/units[41]/jobs/fold1",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s44",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 3,
+     "epochs_completed": 18
+    },
+    {
+     "path": "/units[41]/jobs/fold3",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s44",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 4,
+     "epochs_completed": 19
+    },
+    {
+     "path": "/units[41]/jobs/fold4",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q1--s44",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "Q1",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 8,
+     "epochs_completed": 23
+    }
+   ]
+  },
+  {
+   "file": "modeling_pilot_r_v1/plan_state.json",
+   "sha256": "233ea3caf8e3e201b12b1dc2d36c7b2c076198d874f2edf2c90264bed05e0e37",
+   "fits": 225,
+   "below_threshold": 12,
+   "fits_below": [
+    {
+     "path": "/units[1]/jobs/fold3",
+     "key": "cdbprom-chlamydophila-pneumoniae.orig-common-v1--R0--s43",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "arm": "R0",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 8,
+     "epochs_completed": 23
+    },
+    {
+     "path": "/units[11]/jobs/fold2",
+     "key": "cdbprom-chlamydophila-pneumoniae.orig-common-v1--R3--s44",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "arm": "R3",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 10,
+     "epochs_completed": 25
+    },
+    {
+     "path": "/units[12]/jobs/fold4",
+     "key": "cdbprom-chlamydophila-pneumoniae.orig-common-v1--R4--s42",
+     "dataset_id": "cdbprom-chlamydophila-pneumoniae.orig-common-v1",
+     "arm": "R4",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 2,
+     "epochs_completed": 17
+    },
+    {
+     "path": "/units[24]/jobs/fold2",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--R3--s42",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "R3",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 16,
+     "epochs_completed": 31
+    },
+    {
+     "path": "/units[25]/jobs/fold3",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--R3--s43",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "R3",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 20,
+     "epochs_completed": 35
+    },
+    {
+     "path": "/units[29]/jobs/fold3",
+     "key": "cnnprom-ecoli-sigma70.orig-common-v1--R4--s44",
+     "dataset_id": "cnnprom-ecoli-sigma70.orig-common-v1",
+     "arm": "R4",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 18,
+     "epochs_completed": 33
+    },
+    {
+     "path": "/units[36]/jobs/fold0",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--R2--s42",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "R2",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 6,
+     "epochs_completed": 21
+    },
+    {
+     "path": "/units[36]/jobs/fold3",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--R2--s42",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "R2",
+     "seed": 42,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 9,
+     "epochs_completed": 24
+    },
+    {
+     "path": "/units[40]/jobs/fold3",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--R3--s43",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "R3",
+     "seed": 43,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 6,
+     "epochs_completed": 21
+    },
+    {
+     "path": "/units[40]/jobs/fold4",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--R3--s43",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "R3",
+     "seed": 43,
+     "best_validation_mcc": 0.008592506840618522,
+     "best_epoch": 7,
+     "epochs_completed": 22
+    },
+    {
+     "path": "/units[41]/jobs/fold1",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--R3--s44",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "R3",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 1,
+     "epochs_completed": 16
+    },
+    {
+     "path": "/units[41]/jobs/fold4",
+     "key": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--R3--s44",
+     "dataset_id": "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1",
+     "arm": "R3",
+     "seed": 44,
+     "best_validation_mcc": 0.0,
+     "best_epoch": 11,
+     "epochs_completed": 26
+    }
+   ]
+  },
+  {
+   "file": "modeling_pilot_s_v2/plan_state.json",
+   "sha256": "c8ded70a871a998898d5b07e4b527346dfbead1cb875955e52bcc387d78cfa38",
+   "fits": 90,
+   "below_threshold": 0,
+   "fits_below": []
+  },
+  {
+   "file": "modeling_pilot_s_v3/plan_state.json",
+   "sha256": "4e270a655136ae64b7d1cbdfb966077009e666e92a02fcb754347a83cebe5566",
+   "fits": 45,
+   "below_threshold": 0,
+   "fits_below": []
+  }
+ ]
+}

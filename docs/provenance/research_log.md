@@ -11692,3 +11692,44 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - admission (B = 1 joins, B = 2 does not), the proposed space, and 6F² + 2F per block;
   - the refusal of a wrong member list or a wrong stage-1 plan.
 - **State.** Neither E16 screening has run. No test partition is read.
+
+## R-436 · 2026-12-01 · CapsProm fold collapse: inventory and investigation proposal
+
+- **Request (project owner, 2026-12-01).** Move toward a fix for the MCC-0 folds of R-434, and
+  leave records for investigating their causes.
+- **Inventory.** `scripts/inventory_mcc0_fits.py` lists every fit with best validation MCC below
+  0.05 in the returned plans under `outputs/remote_snapshots`. The record
+  `manifests/provenance/capsule_mcc0_inventory_v1/inventory.json` (`158c304b…`) gives, for each
+  fit, its source file hash, path, and identifiers. Counts:
+  - LR x batch sweep: 22 of 720;
+  - G3 screenings v1, v2, v3: 8, 3, and 9;
+  - G3 local final: 11 of 1,800, all on inner folds (the lock search history), on 7 datasets;
+  - E15 stage-1 screening: 8 of 1,920;
+  - pilot Q v2: 21 of 270;
+  - pilot R: 12 of 225;
+  - zero in G1 (CNNProm), pilots P, S v2, and S v3, the stride screening, and the final-fit
+    strategy pilot.
+
+  Every collapsed fit of the G3 final, the sweep, and pilot R stopped at best epoch + 15.
+- **Code read.**
+  - `DynamicRoutingCapsules` sums the coupled votes of all primary capsules without
+    normalization before the squash.
+  - While MCC ties at 0, the `improved` rule of `neural_training` counts only a lower
+    validation loss, so a plateau at 0 uses up the patience.
+- **Proposal.** `specs/capsule_collapse_investigation_proposal.md` sets out four hypotheses:
+  - squash saturation;
+  - patience spent on the plateau at 0;
+  - learning rate and stem scale;
+  - hardware order of floating-point sums.
+
+  It also lists four read-only checks (A to D) and four candidate fixes:
+  - F1: a bounded vote sum;
+  - F2: a seeded restart;
+  - F3: patience counted from the first nonzero MCC;
+  - F4: learning-rate warm-up.
+
+  A first pilot would take the collapse rate as its primary measure.
+- **Test.** `tests/test_inventory_mcc0_fits.py`.
+- **State.** Nothing was trained, and no contract, gate, or result changed. Each fix needs an
+  owner decision and new versioned contracts.
+
