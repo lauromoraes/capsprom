@@ -11800,3 +11800,103 @@ positives come from the reference, negatives from 1990s GenBank clones.
   from each final checkpoint and confirm that neither class is predicted for every row. That
   needs no release (training rows only, CPU) but loads 6.4 GB of models; not done here.
 - **State.** No contract, gate, run, or result changed.
+
+## R-439 · 2026-12-01 · Literature review: Mallet and Vert 2021 against pilot R
+
+- **Request (project owner, 2026-12-01).** Read the paper behind improvement option 4 of
+  R-434 (an oriented equivariant variant), including its appendices and code. Record what
+  carries over to pilot R.
+- **Sources (read only).**
+  - V. Mallet and J.-P. Vert, "Reverse-Complement Equivariant Networks for DNA Sequences",
+    NeurIPS 2021: the proceedings PDF and bioRxiv 10.1101/2021.06.03.446953 v2 (appendices
+    A.1 to A.6).
+  - The code at github.com/Vincentx15/Equi-RC, commit `556b60ff` (2022-02-24):
+    `pytorch_rclayers.py` and `pytorch_example.py`, read only and never run.
+  - Nothing was written to the repository beyond this entry.
+- **Theory.**
+  - Every RC representation decomposes into `a` channels of type "+1" (invariant up to the
+    position flip) and `b` channels of type "−1" (sign flip). The RCPS of pilot R arms R2 and
+    R3 is the regular representation, one "+1" and one "−1" channel per pair in another basis.
+  - Every equivariant linear layer is a convolution with
+    κ(−x) = ρ_out(−1) κ(x) ρ_in(−1). In the irrep basis, the +1→+1 and −1→−1 blocks are even
+    in x and the cross blocks are odd (Theorem 2). A.4 gives the reg↔irrep forms.
+  - Pointwise nonlinearities (Theorem 3, proof in A.5): regular and "+1" channels allow any
+    function. "−1" channels allow only odd functions. A bias is allowed only where the rows of
+    ρ(−1) sum to 1, so "−1" channels carry none. An even function turns a "−1" channel into a
+    "+1" channel.
+  - Irrep batch norm forces zero mean on "−1" channels.
+- **Experiments.**
+  - The tasks are three binary TF ChIP-seq sets (Max, Ctcf, Spi1; GM12878) and four BPNet
+    profile sets, all treated as RC-invariant by assumption.
+  - The fraction of "+1" channels was tuned on validation over {0, ¼, ½, ¾, 1}: ¾ was best and
+    0 was poor. k-mers were tuned over 1 to 4, and k = 3 was best.
+  - Binary task. The validation-selected "best equivariant" beat RCPS by about the margin RCPS
+    holds over the augmented standard CNN. Against the standard CNN that is about 0.3 % AUROC
+    on full data and about 1 % with 1,000 training sequences. The selection mixes irreps with
+    k-mer input, so the irrep share of the gain is not isolated.
+  - Profile task. Irrep fell below RCPS on full data and was above it in the reduced setting.
+  - An ensemble of two irrep models beat everything, including post hoc strand averaging.
+  - A.6.1: RC augmentation helped their non-equivariant models. A.6.2: learning curves showed
+    no faster convergence for the equivariant models.
+- **Code.**
+  - The convolutions have no bias.
+  - Activation is ReLU on "+1" channels and tanh on "−1" channels.
+  - The example uses 24 "+1" and 8 "−1" filters per layer.
+  - The binary head (`IrrepConcatLayer`) symmetrizes the "+1" channels and antisymmetrizes the
+    "−1" channels over positions before pooling and the dense layer. The output is therefore
+    strand-invariant by construction.
+- **Relevance to pilot R (reading, nothing adopted).**
+  - The paper and the code target invariant prediction. Every gain they report is on tasks
+    assumed RC-invariant, while pilot R's windows are oriented (F-226: R1 augmentation and the
+    R4 invariant head lose 0.02 to 0.12). Their head and their best ratio, ¾ "+1", both push
+    toward invariance. The literature prior for a gain on oriented promoter windows is weak.
+  - Capsules fit the theory well. Squash depends only on the norm, so squash(Ds) = D·squash(s)
+    for any signed diagonal or orthogonal ρ: it is equivariant for any mix of "+1" and "−1"
+    components. Theorem 3 does not restrict it, because it is not pointwise. Routing agreement
+    u·v is invariant when both vectors carry the same orthogonal ρ. The constraint sits in the
+    ReLU stem: "−1" channels there need an odd activation and no bias, or the stem stays
+    regular as in R2.
+  - A design that would fit the oriented labels, this project's construction and not from the
+    paper: read the class logit as c(x) + g(x), with c of type "+1" and g of type "−1". Then
+    logit(x) − logit(RC x) = 2g(x), which splits the strand-free evidence from the oriented
+    evidence that the R-430 diagnostic measures. Its value would be interpretive. The
+    published effect sizes (≤ 1 % AUROC) are below pilot R's C. pneumoniae seed SD of 0.038
+    MCC (R-434).
+  - If a variant were tested, the paper's own controls suggest isolating the representation
+    from the input encoding (no k-mers) and fixing the a/(a+b) ratio before the run.
+- **Order.** Unchanged from R-434. The capsule collapse (R-434, R-436, R-438) comes first; an
+  oriented irrep arm, if any, is a later small pilot under its own contract.
+- **State.** No contract, gate, run, or result changed.
+
+## R-440 · 2026-12-01 · G3 local final fits predict both classes on their training rows (check, no training)
+
+- **Request (project owner, 2026-12-01, "Faça a checagem").** The direct check left open in
+  R-438: score the training rows with each final model, on the host.
+- **Run.** `scripts/check_g3_final_training_predictions.py` (test
+  `tests/test_check_g3_final_training_predictions.py`) ran on bioserver03 in
+  `/mnt/nupeb/dprom/capsprom_g3_local_study_v1`, from about 17:50Z:
+  - CPU only (`CUDA_VISIBLE_DEVICES` empty, `nice 10`), so the E8 GPU run was untouched;
+  - environment `capsprom-py313-torch2130-cu126`;
+  - lock record `50df756e…`.
+
+  It loaded the 360 strategy-A final checkpoints and scored every row of each dataset's
+  contract-v2 training file. The host copy of the script (`63e8215e…`) differs from the
+  committed file only in its docstring's log number. No test file was opened, and nothing was
+  trained.
+- **Return.** `result.json` (`c8fa753f…`), `run.log`, and `exit_code` (0) were copied to
+  `outputs/remote_snapshots/capsprom_g3_final_training_check/` and checked against the host's
+  `return.sha256`. The output folder is `/mnt/nupeb/dprom/capsprom_g3_final_training_check`.
+- **Result.** None of the 360 final models predicts a single class.
+  - The median training MCC is 0.969.
+  - The lowest are the six iPro-MP 15 seeds, at 0.39 to 0.54: s71 0.391, s251 0.503,
+    s293 0.507, s13 0.522, s211 0.528, s29 0.543. They predict 0.19 to 0.30 of rows
+    positive, against a prevalence of 0.33.
+  - Next come iPro-MP 17 s251 at 0.558 and s137 at 0.562.
+  - These are the datasets with selected epochs of 2 to 4, so they are short fits, not
+    collapses. iPro-MP 15 s71 is the fit whose epoch rose from 3 to 4 because of a
+    collapsed inner fold (R-438).
+- **Reading.** These rows were seen in training, so the MCC describes fit, never performance.
+  This confirms R-438: the collapses of R-434 and R-436 reach the G3 final models only
+  through epoch selection, in three fits. The G3 final models can go to the test step as
+  they are, unless the collapse investigation changes the training rule.
+- **State.** No contract, gate, run, or result changed.
