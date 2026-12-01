@@ -3,15 +3,13 @@
 Copy the prompt below into a new AI session opened at the repository root.
 
 ```text
-You are resuming the CapsProm doctoral research project at ~/workspace/capsprom (WSL) without access to the preceding conversation.
+You are resuming the CapsProm doctoral research project without access to the preceding conversations. Chat with the owner in Brazilian Portuguese (Brasília time); write every repository artifact in English (UTC).
 
-First read AGENTS.md and every file in docs/ai-handover/, beginning with README.md and AI_CONTEXT.md. Then read specs/project_spec.md, specs/statistical_evaluation_protocol.md, specs/capsprom_canonical_experiment.md, docs/roadmap.md, manifests/current_status.json, and manifests/remote_jobs.json. Treat specs, used versioned YAML contracts, state hashes, and MLflow identifiers as authoritative.
+Read AGENTS.md and docs/ai-handover/ (README.md, AI_CONTEXT.md, CURRENT_STATE.md first). Then read the last 20 entries of docs/provenance/research_log.md, specs/modeling_methodology.md, specs/model_group_selection_protocol_v2.md, and manifests/remote_jobs.json. Specs, used versioned YAML contracts, state hashes, and MLflow identifiers are authoritative; the handover is a summary dated 2026-12-01.
 
-Before changing anything, run read-only checks: git status --short, git rev-parse HEAD, make status, and inspect the relevant config/state paths. Compare the result with the 2026-10-26 handover and report any drift. Do not assume a planned item is completed. Label facts as verified, confirmed decisions, untested hypotheses, or unrecovered.
+Before changing anything run git status --short and git log --oneline -15; other sessions may be editing the same branch. Report any drift from the handover. Do not assume a planned item is completed.
 
-Preserve the active 18-dataset CDBProm/CNNProm scope, 14 dependency clusters, GraphPro deferral, Bhandari shuffle-control identity, locked statistical protocol, and one-hot basic-CapsProm architecture boundary. Never use test outcomes for model/feature/epoch selection. Do not edit a used YAML contract or reuse its state path after any scientific or execution change.
+Preserve the protocol v6 scope (36 prokaryotic datasets, 30 primary in 24 clusters), the orig-common and recon conditions, the model groups G0 to G3, the Holm families of M-16, and the rule that every run so far is exploratory. Never use test outcomes for selection, never edit a used contract or reuse its state path, and open one gate per release, only with the owner's explicit authorization. Do not contact hosts or launch work unless the owner asks. Before a log entry, check that its R-number is free in HEAD and the working copy, and commit only your own files.
 
-First verify that commit 315f5cc and the commit containing docs/ai-handover/ are present and that the working tree is clean. The versioning checkpoint already passed lint and 160 tests. The immediate scientific task is to review the completed v4 tranche before predeclaring any next bounded seed. Do not launch remote work, contact servers, resume XGBoost v1, run final fits/tests, start embeddings, or resume GraphPro unless explicitly authorized. If a next bounded training-only tranche is requested, require a new immutable release and verify hashes, locks, MLflow/state identity, backup, and external_test_accessed=false.
-
-Use docs/ai-handover/ROADMAP.md for priorities and update the handover documents if verified state changes. Keep all repository documentation, code, comments, configs, and experiment notes in English.
+Use docs/ai-handover/ROADMAP.md for priorities and update the handover when verified state changes.
 ```

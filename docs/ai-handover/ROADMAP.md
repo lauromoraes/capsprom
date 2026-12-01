@@ -1,32 +1,32 @@
 # Continuation Roadmap
 
-## P0 — Critical
+Each item needs the owner's explicit authorization; "next" is not permission. `docs/roadmap.md` holds the long phase history; `specs/modeling_methodology.md` holds the dependency table and open decisions.
 
-1. **Completed — preserve the audited implementation state.** The coherent campaign/consolidation changes are in `315f5cc`; the handover is committed separately. No datasets, MLflow databases, models, predictions, or generated experiment outputs were committed.
-2. **Keep scientific gates closed.** Dependency: none. Completion: no external-test, final-fit, GraphPro, or embedding execution occurs without a successor contract/release. Artifact: unchanged gate assertions/tests.
-3. **Completed — resolve status/document contradictions.** `make status` names the post-v4 action, environment docs point to policy v3, and XGBoost v2 status exposes the exact `ten_seed_summary.json` path without changing the completed result.
+## P0 — Keep the research safe
 
-## P1 — High priority
+1. **Keep test gates closed** until the owner opens them by release, one gate per release.
+2. **Keep runs exploratory** until every protocol is set (owner rule); do not present inner-fold numbers as results.
+3. **Coordinate with parallel sessions**: check free R-numbers in HEAD and the working copy, commit only your own files, and read the registry before using a host.
 
-1. **Apply Ponytail to every refactoring slice.** Map callers, tests, fixtures, configs, and persisted contracts first; choose the smallest complete change; reuse existing code and dependencies; add no speculative abstraction. Never remove validation, atomic state, error handling, gates, provenance, or necessary tests to reduce code. See `PROJECT_INDEX.md`.
-2. **Completed at the versioning checkpoint — validate readiness implementation.** The full suite passed with 160 tests, lint passed, and `make status-snapshot` was refreshed before `315f5cc`. Revalidate after future code changes.
-3. **Predeclare the next bounded training-only release.** Dependencies: v4 tranche review, resource/integrity checks, explicit authorization. Completion: new immutable release YAML names only intended folds/seed; no final/test jobs. Artifact: release contract and review note.
-4. **Execute and verify that tranche only if authorized.** Dependencies: remote parity, backup plan, release. Completion: released jobs finish or are safely resumable; SQLite, hashes, MLflow identities, state, and `external_test_accessed: false` verify. Artifacts: registry entry, report, checksums.
-5. **Define the stop/continue rule for campaign expansion before observing more outcomes.** Completion: objective stability/resource/integrity criteria are versioned. Artifact: policy/config update with tests.
+## P1 — Close the local primary contrast (E3, with E1 and E5)
 
-## P2 — Intermediate
+1. Review and, on the owner's word, authorize the G3 test releases (R-324, R-330, R-331), scoring G3, G1, and G0 on the test partitions together.
+2. Read E3 by protocol v6 (seed-paired MCC, cluster unit, Holm per M-16); E5 and the G0 contrast follow from the same scores.
 
-1. Expand basic CapsProm training-only folds/seeds/datasets through bounded releases while preserving predeclared rules.
-2. Complete the frozen final-refit/test implementation and fixtures, but keep execution disabled until the design and campaign are ready.
-3. Predeclare the basic-CapsProm versus classical comparison using dependency clusters and multiplicity controls.
-4. Design, version, and independently review embedding/multi-branch comparisons; do not retrofit them into the one-hot baseline.
-5. Produce thesis-ready results only after evidence classification and provenance review.
+## P1 — Finish the running studies
 
-Each P2 item completes only with versioned contracts, passing tests, hash-linked state/MLflow artifacts, and a report that distinguishes exploratory from confirmatory evidence.
+1. Read out E16 stage 1 (script of R-382), E8, pilot R, and the Efficient CapsProm local search when they return.
+2. E15: launch and read the residual stem screening (R-427, R-428), then the global search.
 
-## P3 — Future
+## P2
 
-- SparseCapsProm, attention, conformal prediction, DNA-BERT fine-tuning, and broader baselines.
-- Performance optimization and reusable abstractions only after three concrete workflows justify them.
-- Revisit GraphPro only through a new explicit decision and new dataset identities.
-- Improve automated handover/status generation while keeping scientific interpretation human-reviewable.
+1. G2a contract (rule D3) and E4.
+2. Transfer contract (E6, E7) after the E3 locks.
+3. E9 and E10 after pilot P and the E3 locks.
+4. Eukaryotic 251-nt builds and grids (DEP-5, E13).
+5. RegulonDB consent before publication (DEP-7).
+6. Refresh `manifests/current_status.json` and `make status` to the protocol v6 scope.
+
+## P3
+
+SparseCapsProm, DNA-BERT (E14), interpretability (E11, Phase 5), and GraphPro only by a new explicit decision.

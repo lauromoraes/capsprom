@@ -1,33 +1,32 @@
 # Datasets
 
-## Active confirmatory inventory
+## Active prokaryotic inventory
 
-**Verified:** the active root `data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/` contains train/test CSV pairs for 26 identities (52 files). Eligibility is narrower: 11 CDBProm and 7 CNNProm identities are active; 8 GraphPro identities are excluded. Do not derive active scope by listing the directory—always apply `configs/dataset_eligibility_manifest_v1.yaml`.
+**Confirmed:** 36 prokaryotic 81-nt datasets, listed with record hashes in `configs/prokaryotic_orig_common_training_v2.yaml`:
 
-CSV semantics are `sequence` (81 bp, uppercase A/C/G/T) and binary `label` (0 non-promoter, 1 promoter). Filenames encode study, organism, counts, and partition. Dataset and filtering hashes are recorded by the builders/manifests rather than duplicated here.
+- 13 CDBProm/CNNProm datasets (grouped build v3, eligibility manifest v4) and 23 iPro-MP species (grouped build v6, eligibility manifest v5);
+- 30 primary datasets in 24 dependency clusters, plus 6 iPro-MP sensitivity datasets inside their clusters (protocol v6, dependency manifest v5);
+- homology-grouped train and test partitions with five inner folds, materialized with a hash record in `manifests/provenance/prokaryotic_orig_common_training_v2_materialization/`.
 
-## Provenance and treatments
+Always take the scope from the contract and manifests, never from a directory listing.
 
-- `data/processed/assembled_datasets/intra/`: original processed audit source; not active.
-- `.../intra_strict_dna/`: legacy strict-DNA derivative; not active.
-- regenerated v1/v2: retained historical correction stages; not active.
-- `.../intra_regenerated_v3_strict_dna/`: canonical v3 active build.
-- `data/processed/leakage_controlled/bhandari_human_shuffle_v1/`: group-safe synthetic-shuffle development control.
+## Conditions
 
-Canonical v3 order is: crop to 81 bp; remove every post-crop cross-label collision from both classes; deduplicate within each class; enforce strict DNA; split deterministic unique-sequence groups. The build removed 1,348 conflicting sequences from each class (2,696 rows total), then 301 positive and 759 negative duplicate rows. All 26 pairs pass exact-identity checks, but biological semantics independently exclude GraphPro.
+- `orig-common-v1`: released source data, declared filtering only; the primary condition.
+- `recon-genomic-v3`: the same 36 datasets rebuilt with genomic GC-matched controls (negative-control protocol v2, build config v3, audit v2); eligibility manifest v6 and v7 admit them for pretraining, zero-shot, and the global configuration (`configs/prokaryotic_recon_training_v1.yaml`).
+- `orig-pub`: per-study replays of published results (for example the CNNProm replay, M-1).
 
-## Eligibility and dependency
+## Provenance
 
-The 18 eligible datasets form 14 audited dependency clusters in `configs/dataset_dependency_manifest_v2.yaml`. Shared source pools and exact overlap prevent treating all dataset identities as independent. Exact overlap absence is not proof of biological independence.
+Source acquisition v1 holds 210 pinned upstream files in `data/acquired/` and 64 canonical collections in `data/canonical/`; mapping, homology grouping, builds, and audits form a hash chain. Procedures and findings are in `docs/provenance/`; records in `manifests/provenance/`.
 
-GraphPro exclusions include strand/class confounding in five bacterial folders, 1,345 duplicated raw E. coli records across classes, 535 Bacillus negatives matching CDBProm positive windows, unverified eukaryotic negative lineage, and the incorrect legacy `Cpne` organism mapping. The Promotech E. coli BED is a pAA plasmid supplement whose coordinates were incorrectly applied to MG1655; descendants of that mapping are invalidated. See `docs/source_label_semantics_audit.md`, `docs/dataset_dependency_audit.md`, and GraphPro reports.
+## Other data
 
-## Positive and negative definitions
+- Eukaryotic 251 nt: protocol approved (DEP-5); builds v5 and reconstructed v3 exist (R-171), but the training inputs of the protocol are not built.
+- GraphPro: excluded and deferred (`configs/graphpro_deferral_policy_v1.yaml`).
+- Bhandari: development control; the nominal "Plant" file is mouse `mm10` (F-058 to F-074).
+- The October canonical-v3 18-dataset root (`data/processed/assembled_datasets/intra_regenerated_v3_strict_dna/`) is the legacy line.
 
-CDBProm and CNNProm retain source-provided promoter/non-promoter definitions documented by their sources. GraphPro labels are not eligible. Bhandari generates one deterministic shuffled negative per deduplicated positive and is explicitly synthetic. Source-native, GC-matched genomic, synthetic-shuffle, CDS-derived, and multi-negative conditions must retain separate identities under `specs/negative_control_protocol.md`.
+## Restrictions
 
-## Validation and gaps
-
-Canonical v3 has exact-collision, duplicate, overlap, strict-DNA, and near-duplicate audit support. Source-level semantics remain the limiting criterion. Do not use the older `docs/processed_dataset_validation_summary.md` counts as active-v3 counts; that report explicitly audits older `intra/` and legacy strict-DNA directories.
-
-Reproducibility references: `specs/project_spec.md`, `specs/dataset_integrity_audit.md`, `docs/dataset_processing.md`, `docs/real_negative_dataset_regeneration_report.md`, `docs/label_collision_filtering_report.md`, and `docs/intra_source_data_scope.md`.
+RegulonDB-derived controls: row-level facts are redacted and publication needs CCG-UNAM consent (DEP-7, `docs/regulondb_license_compliance.md`); six derived files may go to bioserver04 only (R-415). Datasets are never committed.

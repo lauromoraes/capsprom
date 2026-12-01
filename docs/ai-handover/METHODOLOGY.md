@@ -2,31 +2,28 @@
 
 ## Confirmed protocol
 
-The active protocol is `configs/evaluation_protocol_v3.yaml`, backed by `specs/statistical_evaluation_protocol.md`. Its status is `design_locked_execution_blocked`; confirmatory ranking is disabled.
+The active protocol is `configs/evaluation_protocol_v6.yaml` with its execution successor `configs/evaluation_protocol_v6_execution_v1.yaml` (eight evidenced gates true; `confirmatory_ranking_enabled` and `test_evaluation_enabled` false). Specifications: `specs/statistical_evaluation_protocol.md`, `specs/modeling_methodology.md`, `specs/model_group_selection_protocol_v2.md`, `specs/seed_policy.md`.
 
-- Primary metric: Matthews correlation coefficient (MCC).
-- Secondary metrics: ROC-AUC, average precision, specificity, balanced accuracy, accuracy, precision, recall, and F1.
-- Selection: deterministic stratified five-fold training-only selection, fold seed 42.
-- Neural epoch rule: lower median fold-best epoch per dataset/model/configuration/seed.
-- Stochastic seeds: 13, 29, 42, 71, 101, 137, 173, 211, 251, 293.
-- Failed seeds are reported, not replaced.
-- Primary threshold is 0.5; any training-selected threshold is secondary.
-- Predictions require stable row identifiers and persistent row-level output.
-- Calibration is fit only from out-of-fold training predictions.
-- Within-dataset effects are paired; folds and seeds are not independent test observations.
-- Across-dataset inference uses the 14 audited dependency clusters, cluster-median effects, Wilcoxon/Friedman procedures, and Holm correction for predeclared primary families.
-- Test outcomes cannot drive selection.
+- Primary metric: MCC at threshold 0.5; secondary metrics are reported beside it.
+- Selection: five homology-grouped inner folds of the training partition; never the test.
+- Run seeds: 13, 29, 42, 71, 101, 137, 173, 211, 251, 293; grid and search trials use seed 42 (D4).
+- Final fits on all training rows, strategy A primary and C as sensitivity.
+- Dataset effect: median of seed-paired MCC differences; unit: dependency cluster (dependency manifest v5); test: two-sided Wilcoxon signed-rank; Holm families per M-16.
+- Every 81-nt test report carries the GC-only and CDS-only references descriptively.
+- Failed seeds are reported, not replaced; folds and seeds are not independent observations.
 
-## Basic CapsProm development decision
+## Model groups
 
-Training-only controls selected a stability-first setting: learning rate 0.0001, maximum 30 epochs, patience 15, decoder disabled, and the compatible runner contract. The five-epoch warm-up and tested exponential decay were rejected; 60 epochs did not improve the 30-epoch checkpoints. This is a development decision based on inner-training stability, not external-test performance.
+G0 (logistic regression and XGBoost on k-mer 3 plus GC and skew, per-dataset grid), G1 (published CNNProm), G2a (matched CNN: CapsProm stem with the CNNProm head), G2b (global CNN, E16), G3 (CapsProm searched in a frozen space, K = 50 per dataset with Optuna TPE). Each group contract pins its training contract and adds only its space, budget, and selection rule.
 
-The canonical model currently accepts one-hot k=1 tensors. Trainable embeddings, physicochemical initialization, multi-branch variants, attention, and SparseCapsProm are separate future model identities. They cannot silently replace the baseline.
+## Comparison kinds
+
+Reproduction (`orig-pub`), common-protocol comparison (`orig-common`), and ablation answer different questions and are reported under their own names (`specs/modeling_methodology.md`, Part 1).
 
 ## Tracking and reproducibility
 
-Each run must preserve config and dataset hashes, fold manifests, model/implementation versions, feature blocks, seeds, hardware, metrics, predictions, artifacts, and MLflow run IDs. Neural campaigns use deterministic parent/child identities, atomic state, per-fold locks, resumable checkpoints, and a failure/retry policy. Scientific or statistical changes require a new YAML version and state root.
+Each run keeps contract, release, data, and fold hashes, the code commit, environment, threads and host, seeds, metrics, and MLflow run IDs in its own SQLite store per study and host. Ledgers and plans are rewritten atomically after each fit. Code reaches hosts as an LF `git archive` of a pinned commit.
 
 ## Interpretation rule
 
-Use these categories in reports: development/feasibility, exploratory, or confirmatory. Infrastructure fixtures establish implementation behavior, not biological evidence. Inner-validation results cannot be reported as external effectiveness.
+Label results as development, exploratory, or confirmatory. Inner-fold results are never external performance, and every run so far is exploratory.
