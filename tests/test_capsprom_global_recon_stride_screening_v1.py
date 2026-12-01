@@ -53,6 +53,6 @@ def test_it_loads_as_an_e15_contract_with_its_own_sample_and_stays_closed():
     assert len(e15.screening_configurations(ROOT)) == 64
     assert study.output_root == ROOT / CONTRACT["execution"]["output_root"]
     assert int(study.e15["stage_1_screening"]["seed"]) == int(e15.e15["stage_1_screening"]["seed"])
-    with pytest.raises(ValueError, match="not approved"):
+    assert CONTRACT["execution_gates"] == {"owner_study_approval": True, "screening_enabled": False, "search_enabled": False}
+    with pytest.raises(ValueError, match="closed"):  # approved in design, still needs a release
         study.gate("screening_enabled", None)
-    assert not any(value for key, value in CONTRACT["execution_gates"].items())

@@ -10,7 +10,10 @@
 study:
   name: capsprom-global-recon-stride-screening-v1
   version: 1.0.0
-  status: draft_pending_owner_approval
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-01'
+  approved_by: project_owner
+  approval_log: R-387
   drafted_on: '2026-12-01'
   research_log: R-386
   experiment: E15
@@ -101,13 +104,12 @@ execution:
   gpu: never at the same time as another GPU run on the host (pilot R of R-381, the pilot Q v2 worker, the E16 screening)
 
 pending:
-  - owner approval of this contract
   - an authorized bounded release for bioserver03, with the GPU order decided by the owner
   - the readout script, then the frozen E15 space in a successor of the study contract
   - the residual stem axis of R-371 is not part of this screening; it stays an open proposal
 
 execution_gates:
-  owner_study_approval: false
+  owner_study_approval: true
   screening_enabled: false
   search_enabled: false
 

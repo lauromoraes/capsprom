@@ -10285,3 +10285,17 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `make check` passes (941 passed, 1 skipped).
 - **State.** Nothing was run or sent. The GPU queue on bioserver03 is pilot R (running), then
   the pilot Q v2 worker, the E16 screening, and this screening; the owner sets the order.
+
+## R-387 · 2026-12-01 · E15 targeted stride screening approved
+
+- **Approval (project owner, 2026-12-01, "Approve it").** The owner approved the contract
+  drafted in R-386 as written, including the cluster-weighted median readout.
+- **Contract.** `configs/capsprom_global_recon_stride_screening_v1.yaml` now has status
+  `design_approved_execution_blocked`, `owner_study_approval: true`, and sha256
+  `ebd92c93…` (LF). Nothing else changed: the configurations, the readout rule, and the
+  pins are unchanged. The screening and search gates stay false.
+- **Tests.** The contract test now checks that the gate is closed without a release.
+  `make check` passes (941 passed, 1 skipped).
+- **State.** Nothing was run or sent. Still pending:
+  - a bounded release for bioserver03, with the GPU order decided by the owner;
+  - the readout script.
