@@ -338,7 +338,8 @@ budget, and selection rule. Release files open one gate each.
 - **D2, G0 scope.** Per-dataset grids, with the budget stated next to every G0 contrast
   (R-147).
   - The grid and its rules: M-6 (R-345); v1 approved in R-350.
-  - v2 extends C downwards and is primary (R-367, R-368).
+  - v2 extends C downwards and is primary (R-367, R-368); grid complete (R-374, F-225),
+    final fits complete (R-385).
 - **D3, G2a matching (M-7, R-263, R-264).**
   - The stem and the primary-capsule convolution are kept, the latter as a plain
     convolution.
