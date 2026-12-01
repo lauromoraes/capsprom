@@ -12149,3 +12149,17 @@ the G3 locks as they are.
 - **Decision (project owner, 2026-12-01).** Relaunch both, unchanged.
 - **Action (19:16Z).** Attempt-1 logs and the plan state at reboot copied to `logs/attempt1_reboot_20261201/` in the E8 run folder. The same `run_e8.sh` and `run_e16_screening.sh` relaunched with `setsid nohup` (launcher PIDs 9033 and 9034). The check resumed as complete (no refit, exit 0) and the epochs stage resumed from the plan state on the GPU. No contract, release, gate, dataset or split changed.
 - **Also checked.** The Efficient CapsProm local search on homegpu01 (R-425) is alive (PID 23215): 124 of 150 trials recorded.
+
+## R-448 · 2026-12-01 · bioserver03 boot-time resume of authorized jobs
+
+- **Decision (project owner, 2026-12-01).** After the 17:24Z reboot (R-447), add a routine that resumes the running jobs if bioserver03 reboots again.
+- **Routine.** `scripts/bioserver03_resume_on_boot.sh`, installed as `/mnt/nupeb/dprom/ops/resume_on_boot.sh` (sha256 `39909f15…`) and run by an `@reboot` line in lauro's crontab. It waits for the data mount and for `nvidia-smi`. Then, for each row of `/mnt/nupeb/dprom/ops/resume_jobs.tsv`:
+  - it skips the row if the job's exit-code file exists, since any exit code, including a failure, is never restarted;
+  - it skips the row if the launcher is already running;
+  - otherwise it copies the row's logs to `<workdir>/logs/resume_<UTC>/` and starts the same launcher with `setsid nohup`.
+  - Every action is logged in `/mnt/nupeb/dprom/ops/resume.log`.
+- **Scope.** The rows are the jobs the owner has already authorized: E8 (`run_e8.sh`) and the E16 stage-1 screening launcher (`run_e16_screening.sh`). Both stages are resumable from their plan state and write their exit code atomically. A new job enters the table only when its launch is authorized, and leaves it once it ends. The routine never starts a job the owner has not authorized. homegpu01 is not covered: it is a WSL host without boot-time cron.
+- **Checks.**
+  - A dry run on the host found both launchers running and started nothing.
+  - A fake job in scratch was relaunched once, and its log was kept. On the second pass its exit code was found and it was not restarted. The fake job was then removed.
+- **State.** No contract, release, gate, dataset or split changed. No real job was restarted.
