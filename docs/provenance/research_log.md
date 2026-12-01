@@ -10844,5 +10844,10 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **E8 at 13:13Z** (read-only check): epochs phase, 330 of 1,800 inner fits completed after
   85 min. At that rate, the remaining inner and 360 final fits end about 21:00 to 22:00Z,
   rough.
-- **State.** The release is authorized. The code transfer, the precheck, and the waiting
-  launch follow, and they are recorded in `manifests/remote_jobs.json`.
+- **Launch (13:16Z).** Code 11175e8 went to the R-270 run folder as an LF git archive, 1,049
+  files verified by SHA-256. The precheck matched the 30 training files and fold manifests
+  to the materialization record, and `ReconStudy.gate` accepted the release (`0aad6f0e…`).
+  The launcher `run_e16_screening.sh` (PID 253388, `nohup setsid`) polls every 2 min for
+  E8's exit code and an empty GPU, writes `logs/e16_screening_start`, runs the screening,
+  and writes `logs/e16_screening_exit_code` atomically. Registered in
+  `manifests/remote_jobs.json` as `cnn-global-recon-study-v2-screening`.

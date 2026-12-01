@@ -1347,9 +1347,32 @@
       "server": "homegpu01",
       "started_at_utc": "2026-12-01T11:49:09Z",
       "status": "running"
+    },
+    {
+      "job_id": "cnn-global-recon-study-v2-screening",
+      "status": "running",
+      "server": "bioserver03",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 253388,
+      "command": "./run_e16_screening.sh (waits for the E8 exit code and an empty GPU, then PYTHONPATH=src:. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True /usr/bin/time -v ~/.conda/envs/capsprom-py313/bin/python scripts/run_global_recon_study.py screen --study configs/cnn_global_recon_study_v2.yaml --release configs/cnn_global_recon_study_v2_screening_release_v1.yaml --device cuda)",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_global_recon_v1",
+      "configuration": "configs/cnn_global_recon_study_v2_screening_release_v1.yaml",
+      "configuration_sha256": "0aad6f0eacce28565aa7d9a33f0983a871e93482007212acc1ca0306ac1c37ee",
+      "log_path": "logs/e16_screening.log",
+      "result_paths": [
+        "outputs/cnn_global_recon_study_v2/screening/plan.json",
+        "outputs/cnn_global_recon_study_v2/mlflow.db"
+      ],
+      "checkpoint_paths": [
+        "outputs/cnn_global_recon_study_v2/screening/jobs"
+      ],
+      "exit_code_path": "logs/e16_screening_exit_code",
+      "started_at_utc": "2026-12-01T13:16:22Z",
+      "last_checked_at_utc": "2026-12-01T13:16:27Z",
+      "notes": "R-375, R-407. E16 stage-1 screening: 64 CNN configurations x 30 primary recon identities, fold 0, 1,920 fits. Code 11175e8 LF archive (1,049 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. The launcher waits for the E8 routing ablation exit code and an empty GPU, writes logs/e16_screening_start when it starts, and writes the exit code atomically."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T11:10:00Z"
+  "updated_at_utc": "2026-12-01T13:16:27Z"
 }
