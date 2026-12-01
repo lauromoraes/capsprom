@@ -1198,6 +1198,33 @@
       "started_at_utc": "2026-12-01T08:50:32Z",
       "last_checked_at_utc": "2026-12-01T08:51:40Z",
       "notes": "R-378, R-381. Pilot R: 45 units, 225 fold fits on the bioserver03 GPU, plan_state.json 956ce3dd... at prepare. Code 999aa5b LF archive with the three contract-v2 training files, 1026 files checked against SHA256SUMS. run.sh writes the exit code atomically. Runs before the queued pilot Q v2 bioserver03 worker (owner order, R-381)."
+    },
+    {
+      "job_id": "g0-local-grid-v2-final",
+      "status": "completed",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-01T08:50:39Z",
+      "integrity_status": "396 of 396 jobs completed in plan.json, each with a model hash; no traceback in the log; sqlite_ok_612_runs (216 grid + 396 final); 4 files returned to outputs/remote_snapshots/g0_local_grid_v2 and checked against outputs/final/return.sha256",
+      "server": "bioserver04",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 44250,
+      "command": "PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_g0_grid.py final --contract configs/g0_local_grid_v2.yaml --release configs/g0_local_grid_v2_final_release_v1.yaml",
+      "working_directory": "/mnt/data/dprom/g0_local_grid_v2/repo-1ce426f",
+      "configuration": "configs/g0_local_grid_v2_final_release_v1.yaml",
+      "configuration_sha256": "84114924f3e0bdb5428c01b34ab1566dbb153f9c0372e7d5d91c2abb4d150b11",
+      "log_path": "/mnt/data/dprom/g0_local_grid_v2/logs/final.log",
+      "result_paths": [
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/final/plan.json",
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/final",
+        "/mnt/data/dprom/g0_local_grid_v2/mlflow.db"
+      ],
+      "checkpoint_paths": [
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/final/plan.json"
+      ],
+      "exit_code_path": "/mnt/data/dprom/g0_local_grid_v2/logs/final_exit_code",
+      "started_at_utc": "2026-12-01T08:49:10Z",
+      "last_checked_at_utc": "2026-12-01T09:27:50Z",
+      "notes": "R-377, R-380, R-385. G0 v2 final fits: 36 x (1 logistic regression seed 42 + 10 XGBoost run seeds) = 396 fits, CPU only, code 1ce426f archive. The launcher expanded $? locally, so final_exit_code reads 0 regardless; completion was judged by plan.json, the log, and the stopped process."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

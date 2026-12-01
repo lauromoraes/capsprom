@@ -10216,3 +10216,30 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Not done.** No successor contract is written. Step 5 of rule A says the owner approves the
   space. The residual stem-axis proposal of R-371 (another session) is still open, and it
   bears on the same space.
+
+## R-385 · 2026-12-01 · G0 v2 final fits run and returned
+
+- **Start.** The authorized release of R-380 (`84114924…`) was copied into
+  `/mnt/data/dprom/g0_local_grid_v2/repo-1ce426f`; on the host its hash, the contract's
+  (`065b95c6…`), the v2 grid ledger's (`a377224a…`), and the v1 reference ledger's
+  (`9727dc22…`) matched, no final plan existed, and no other training job ran. Started
+  2026-12-01T08:49:10Z with `setsid nohup`, PID 44250, log `logs/final.log`; registered as
+  `g0-local-grid-v2-final`.
+- **Completion.** The process stopped; `final/plan.json` was last written 08:50:39Z with
+  396 of 396 jobs completed, each with its own model hash, `test_partitions_read: false`, and
+  both ledger hashes pinned. The log has no traceback. The MLflow store passes
+  `PRAGMA integrity_check` with 612 runs (216 grid, 396 final).
+- **Launcher defect.** The wrapper's `$?` was expanded by the local shell, so
+  `logs/final_exit_code` reads 0 whatever the exit; completion was judged by the plan, the log,
+  and the stopped process instead. Later launches quote the exit status for the remote shell.
+- **Cost.** Fit wall time 2.9 s for the 36 logistic regression fits and 40.5 s for the 360
+  XGBoost fits (320.6 s CPU at 8 threads); about 90 s in all.
+- **Locks used.** As in F-225: logistic regression C = 0.0001: 2, 0.001: 5, 0.01: 10, 0.1: 8,
+  1: 5, 10: 6; XGBoost from v1; best member logistic regression 28, XGBoost 8.
+- **Return.** Plan (`103c3bba…`), `mlflow.db` (`12cf57a1…`), log, and exit-code file hashed on
+  the host into `outputs/final/return.sha256`, copied to
+  `outputs/remote_snapshots/g0_local_grid_v2/`, and all four checked OK. The returned
+  `mlflow.db` replaces the grid copy of R-374, whose runs it contains. The 396 models stay on
+  the host for the test step.
+- **Next.** G0 test scoring belongs with the G1 and G3 test step under its own
+  `test_evaluation_enabled` release. No test file was read.
