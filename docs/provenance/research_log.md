@@ -11288,3 +11288,24 @@ positives come from the reference, negatives from 1990s GenBank clones.
   routing axes; at both corners of the space (the largest N included) the counted parameters
   equal the built model's and the model gives finite scores; the fit swaps only the model.
 - **State.** No release, snapshot, or run. The proposal records the approval.
+
+## R-424 · 2026-12-01 · Efficient CapsProm search: homegpu01 run folder prepared; release drafted
+
+- **Request (project owner, 2026-12-01, "Prepare o release do estudo Efficient").**
+- **Run folder.** `/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1` on homegpu01
+  (11 MB): code at commit `0de0f42` (`SNAPSHOT_COMMIT`), exported as an LF git archive (no
+  carriage return); the six contract-v2 training files and fold manifests of the three
+  datasets copied from the workstation, SHA-256 equal to the materialization record. No test
+  file is in it.
+- **Dry check on the host, no training.** The study loaded (contract `89b91d08…`, 3 datasets,
+  10 search dimensions), `check_materialized` passed, the space decoded, the search gate
+  refused to open without a release, and `report` listed 0 trials per study. Environment
+  capsprom-py313-torch2130-cu126 with Optuna 5.1.0, the Optuna version of the G3 search
+  environment on bioserver03; the GPU was idle.
+- **Release draft.** `configs/efficient_capsprom_local_study_v1_search_release_v1.yaml`,
+  status `draft_pending_owner_authorization`, `search_enabled` false: search only, at most
+  750 fits, homegpu01, launched with `setsid nohup` and an atomic exit-code file, resumable
+  from the ledgers if the intermittent host stops. A test checks that it pins the study
+  contract and its inherited files, lists only the search gate, and that the draft fails
+  `check_release`.
+- **State.** Nothing trained; no gate opened.

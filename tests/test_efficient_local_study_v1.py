@@ -90,3 +90,26 @@ def test_the_fit_swaps_the_model_and_keeps_everything_else(tmp_path: Path) -> No
     assert fit.seed == 42 and set(fit.datasets) == set(study.datasets)
     with pytest.raises(ValueError, match="CapsProm engine config"):
         fit.adjust(adjusted)
+
+
+def test_the_search_release_targets_the_study_and_opens_only_the_search() -> None:
+    import hashlib
+
+    from capsprom.recon_global import check_release
+
+    path = ROOT / "configs" / "efficient_capsprom_local_study_v1_search_release_v1.yaml"
+    release = _load(path)
+    digest = hashlib.sha256(STUDY.read_bytes()).hexdigest()
+    study = _load(STUDY)
+
+    assert release["scope"]["study_contract_sha256"] == digest
+    for key in ("frozen_space", "training_contract", "materialization_record"):
+        assert release["scope"][f"{key}_sha256"] == study["inherits"][f"{key}_sha256"], key
+    assert set(release["execution_gates"]) == {"search_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert check_release(path, "study_contract_sha256", digest, "search_enabled") == \
+            hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        assert release["execution_gates"]["search_enabled"] is False
+        with pytest.raises(ValueError, match="does not open search_enabled"):
+            check_release(path, "study_contract_sha256", digest, "search_enabled")

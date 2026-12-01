@@ -1,0 +1,66 @@
+# Search release for configs/efficient_capsprom_local_study_v1.yaml (log R-424). Once
+# authorized it opens only search_enabled of that contract, through
+# scripts/run_efficient_local_study.py search --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well.
+release:
+  name: efficient-capsprom-local-study-v1-search-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-01'
+  research_log: R-424
+
+scope:
+  study_contract: configs/efficient_capsprom_local_study_v1.yaml
+  study_contract_sha256: 89b91d08a4931f2bb583cb782e7e9959ebfaaeba2e7e8eeb9fef91e1d56d6930
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  stage: search only; no refit, no readout, no test evaluation
+  model: capsprom_effcaps_pool_gain (S2g)
+  datasets: cdbprom-chlamydophila-pneumoniae, cnnprom-ecoli-sigma70, ipro-mp-15-pseudomonas-putida-kt2440 (orig-common-v1), one TPE study each, in contract order
+  trials_per_study: 50, no starting trial, 10 unpruned start-up trials
+  maximum_fits: 750 (3 studies x 50 trials x 5 folds; pruning makes the actual count lower)
+  host: homegpu01 (GTX 1080), environment capsprom-py313-torch2130-cu126 (torch 2.13.0+cu126, Optuna 5.1.0, the Optuna version of the G3 search environment on bioserver03)
+  device: cuda
+  run_folder: /home/lauro/capsprom_runs/efficient_capsprom_local_study_v1
+  output: outputs/efficient_capsprom_local_study_v1 inside the run folder (ledgers under search/, MLflow store mlflow.db)
+  start_condition: no other job holds the homegpu01 GPU (pilot campaigns paused or finished)
+  host_availability: intermittent (configs/compute_pool_v1.yaml); a stop loses at most the running fit, and the search resumes from the ledgers with the same command
+  estimated_gpu_hours: about 8 to 19 before pruning, rough; pruning lowers it
+  hardware_note: the G3 search ran on the RTX 3060 of bioserver03; the readout compares the Efficient lock with the Q0 refits of pilot Q v2, which ran on this host and environment
+
+transfer:
+  rule: >-
+    Only training rows are used. The six contract-v2 training files and fold manifests of the
+    three datasets were copied from this workstation to the run folder at their contract-v2
+    paths under data/interim/prokaryotic_orig_common_training_v2; their SHA-256 values match
+    the materialization record, and the driver checks them again before the first fit
+    (check_materialized). No test file, no records.csv, and no acquired file is sent. The
+    CNNProm E. coli training file holds training-partition rows only (R-152, R-172; homegpu01
+    by R-357).
+  code: commit 0de0f42, sent as an LF git archive (core.autocrlf=false; SNAPSHOT_COMMIT in the run folder), with this release added once authorized
+  dry_check: on the host, without training, the study loaded (contract 89b91d08…), the six files passed check_materialized, the space decoded, and the search gate refused to open without a release
+
+operations:
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_efficient_local_study.py search --release configs/efficient_capsprom_local_study_v1_search_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  progress: scripts/run_efficient_local_study.py report on the host, on owner request
+  completion: process stopped, exit code zero, 3 ledgers with 50 trials each and none running, and their hashes checked on return
+
+retention:
+  host_outputs: ledgers, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: the 3 ledgers, the report, and the MLflow store, checksum-verified; checkpoints stay on the host
+  host_copy_of_training_rows: kept with the run folder until the readout ends, then removed unless the owner decides otherwise
+
+analysis_after_return: >-
+  The rule-B lock of each study from the report (selected trial, rank, best score and size,
+  boundary axes, ledger hash), logged per dataset. The locks feed the refit and readout,
+  which need their own contract and release; nothing here reads a test partition.
+
+execution_gates:
+  search_enabled: false
