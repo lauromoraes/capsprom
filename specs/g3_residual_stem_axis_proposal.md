@@ -2,9 +2,16 @@
 
 ## Status
 
-Proposal only, drafted 2026-11-30 (log R-371). Nothing here is approved. No contract,
-code, screening, or run exists for it, and no approved contract changes because of it.
-Every decision below is the project owner's.
+Drafted 2026-11-30 (log R-371). **Approved by the project owner on 2026-12-01 (R-416)**,
+with the decisions recorded in section 8. No contract, code, screening, or run exists for
+it yet. No approved contract changes because of it: each setting gets it through a
+successor contract.
+
+**State on 2026-12-01.** The E15 global space is now frozen without this axis
+(`configs/capsprom_global_recon_study_v2.yaml`, R-406), and its pending list says that
+adding the axis needs a successor. The E15 stage-2 search has no release yet. So the axis
+can still enter E15, but only through a study contract v3 written before that release. Once
+the stage-2 search runs on v2, the axis is out of E15.
 
 ## 1. Question
 
@@ -70,8 +77,8 @@ no new rule.
 | Setting | State | Proposal |
 | --- | --- | --- |
 | Local G3 (E3) | Frozen space v1 approved (R-279) and run | **Out of scope.** Adding the axis would need a frozen space v2 and a rerun of E3 |
-| Global G3 (E15) | Stage-1 screening running; stage 2 not started; no frozen global space yet | **In scope.** The axis enters before the global space is frozen |
-| Eukaryotic 251 nt G3 | Screening not run | Possible later, under the same rule; not proposed here |
+| Global G3 (E15) | Stage 1 and the stride screening done; space frozen without the axis (v2, R-406); stage-2 search not released | **In scope.** The axis enters through a contract v3, before the stage-2 release |
+| Eukaryotic 251 nt G3 | Screening not run | **In scope (R-416).** Under the same rule, before its space is frozen |
 
 ## 4. How the axis enters E15
 
@@ -82,14 +89,17 @@ rule-A analysis:
 
 1. **Members.** The lean set that rule A gives on the E15 stage-1 screening
    (`scripts/analyze_e15_screening_rule_a.py`), at the values each member had in
-   stage 1.
+   stage 1. The readout (R-383) gives two members, `s20` and `s47`, both at primary
+   stride 1.
 2. **Arms.** B ∈ {0, 1, 2} for each member. B = 0 is refitted, not reused from stage 1,
    unless scientific equivalence with the stage-1 fits is verified first (AGENTS.md).
 3. **Data.** The 30 primary recon datasets, training folds 1 to 4, validation fold 0, seed
    42, full epoch rule (as E15 stage 1). No test partition is read.
-4. **Size.** With a lean set of three members: 3 × 3 × 30 = 270 fits, or 180 if B = 0 is
-   reused. At the stage-1 rate (about 1,920 fits in 30 to 40 h) that is roughly 4 to 6 h,
+4. **Size.** With the two members of R-383: 2 × 3 × 30 = 180 fits, or 120 if B = 0 is
+   reused. At the stage-1 rate (about 1,920 fits in 30 to 40 h) that is roughly 3 to 4 h,
    plus the extra cost of the deeper stem.
+   - As with the stride screening (R-406, `frozen_space_source`), this screening would be
+     chosen with the stage-1 scores known. That must be disclosed the same way.
 5. **Admission rule, fixed now.** As for the stride: a value B > 0 joins the frozen global
    space if the median paired difference of its cluster-weighted fold-0 score against
    B = 0, over the member × dataset pairs, is at least −δ (δ = 0.01). Otherwise the axis
@@ -107,12 +117,12 @@ rule-A analysis:
   of D3 must say so explicitly. That contract is approved, so the change is a new version.
 - **G2b, optimized CNN (E16, M-19).** Equal search effort (R-147) suggests that the CNN
   space should offer the same residual axis. Otherwise the capsule model gets a degree of
-  freedom the CNN lacks, and E15-1 is tilted. The E16 study contract v2 is approved
-  (R-373), but its screening has not run. A targeted residual screening after the E16
+  freedom the CNN lacks, and E15-1 is tilted. The E16 stage-1 screening release is
+  authorized and queued on bioserver03 behind the E8 routing ablation (R-407); it has not
+  run. Its stage-2 search has no release. A targeted residual screening after the E16
   stage-1 screening, as in section 4, can therefore still add the axis through a successor
-  contract. **Owner
-  decision: symmetric axis in E16 (recommended) or capsule side only, with the asymmetry
-  disclosed.**
+  contract. **Owner decision (R-416): symmetric. The E16 CNN space gets the same axis,
+  with the same block design, values, and admission rule.**
 - **G1 and G0.** Unaffected.
 - **Explainability and substitution sensitivity.** Unaffected in method. A deeper stem only
   changes the model being probed.
@@ -143,10 +153,14 @@ All of it is additive and defaults to the current behavior:
 - The matched-CNN builder of D3 carries the blocks; the E16 CNN space gains the axis if the
   owner chooses symmetry.
 
-## 8. Decisions requested from the owner
+## 8. Owner decisions (2026-12-01, R-416)
 
-1. Whether to adopt the axis at all.
-2. Scope: E15 only (proposed), or also the 251 nt G3.
-3. Values of B ({0, 1, 2} proposed) and the fixed block design of section 2.
-4. The admission rule of section 4, item 5, fixed before the targeted screening runs.
-5. Symmetry with E16 (section 5).
+1. **Adopt:** yes.
+2. **Scope:** E15 and the 251 nt G3. The local G3 (E3) stays out.
+3. **Values and design:** B ∈ {0, 1, 2}, with the fixed block design of section 2.
+4. **Admission rule:** as written in section 4, item 5 (median paired difference against
+   B = 0 at least −δ, δ = 0.01), fixed before any targeted screening runs.
+5. **Symmetry:** the E16 CNN space gets the same axis (section 5). The same holds at 251 nt: any optimized CNN search space compared with the 251 nt G3 gets the same axis, design, and admission rule (owner, 2026-12-01).
+
+Order this sets: the E15 stage-2 release waits for the E15 contract v3, and the E16 lock
+waits for the E16 residual screening and its successor contract.

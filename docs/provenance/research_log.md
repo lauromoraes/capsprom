@@ -11064,3 +11064,26 @@ positives come from the reference, negatives from 1990s GenBank clones.
   and the public copies. The release keeps the remote copy equal to the working tree.
 - **State.** No model, contract, state, dataset, partition, or gate changed. Owner actions 1 to
   3 of the compliance document remain open.
+
+## R-416 · 2026-12-01 · Residual stem axis approved for E15, E16, and the 251 nt G3
+
+- **Decision (project owner, 2026-12-01).** The owner approved the residual stem-axis proposal
+  of R-371 (`specs/g3_residual_stem_axis_proposal.md`), with the recommended answers except
+  for scope:
+  - adopt the axis `stem_residual_blocks`, B ∈ {0, 1, 2}, with the block design of section 2;
+  - scope: E15 and the 251 nt G3; the local G3 (E3) stays out;
+  - admission rule as written: B > 0 joins a frozen space if the median paired fold-0
+    difference against B = 0 is at least −0.01;
+  - symmetric: the E16 CNN space gets the same axis, design, and admission rule. The
+    same holds at 251 nt: any optimized CNN search space compared with the 251 nt G3 gets
+    the axis too (owner, follow-up the same day).
+- **Before the decision.** The proposal was brought up to date with R-383, R-406, and R-407:
+  the E15 space v2 is frozen without the axis, the rule A lean set is `s20` and `s47`
+  (180 targeted fits), and the E16 stage-1 screening is queued behind E8.
+- **Consequences.** The E15 stage-2 release waits for an E15 study contract v3 carrying the
+  admitted values. The E16 lock waits for a targeted residual screening after the E16 stage-1
+  screening and an E16 successor contract. The targeted screenings are chosen with the
+  stage-1 scores known, and their contracts must say so, as for the stride (R-406).
+- **Not done.** No code, contract, release, or run. The code of section 7 (B = 0
+  bit-identical, the axis appended last in the search spaces, the targeted runner, D3
+  carrying the blocks) comes first.
