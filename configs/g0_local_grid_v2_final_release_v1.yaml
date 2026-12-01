@@ -7,9 +7,11 @@
 release:
   name: g0-local-grid-v2-final-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
+  authorized_on: '2026-12-01'
+  authorization_source: explicit_owner_instruction_authorize_and_start (R-380)
   drafted_on: '2026-12-01'
-  research_log: R-377
+  research_log: R-377, R-380
 
 scope:
   g0_contract: configs/g0_local_grid_v2.yaml
@@ -77,4 +79,4 @@ analysis_after_return: >-
   a test partition.
 
 execution_gates:
-  final_fits_enabled: false
+  final_fits_enabled: true

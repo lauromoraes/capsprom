@@ -10101,3 +10101,14 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **GPU at 08:36 UTC.** The E15 process (pid 193749) has ended, and the bioserver03 GPU is
   idle. The order of pilot R and the queued pilot Q v2 worker is still the owner's.
 - **State.** Nothing was sent or run; no test partition was read.
+
+## R-380 · 2026-12-01 · G0 v2 final-fit release authorized
+
+- **Authorization (project owner, 2026-12-01, "Authorize and start").** The release of R-377,
+  `configs/g0_local_grid_v2_final_release_v1.yaml`, is `authorized` with
+  `final_fits_enabled: true` and no other gate (SHA-256
+  `84114924f3e0bdb5428c01b34ab1566dbb153f9c0372e7d5d91c2abb4d150b11`).
+- **Run.** 396 final fits on bioserver04 from the `1ce426f` archive; the start, completion, and
+  return are recorded in the next G0 entry and in `manifests/remote_jobs.json`
+  (`g0-local-grid-v2-final`).
+- **State.** The v1 final-fit release (R-365) stays a draft. No test file is on the host or read.
