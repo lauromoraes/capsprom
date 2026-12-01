@@ -6,9 +6,11 @@
 release:
   name: efficient-capsprom-local-study-v1-search-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-01'
+  authorization_source: explicit_owner_instruction "Autorizar o release" (R-425)
   drafted_on: '2026-12-01'
-  research_log: R-424
+  research_log: R-424, R-425
 
 scope:
   study_contract: configs/efficient_capsprom_local_study_v1.yaml
@@ -63,4 +65,4 @@ analysis_after_return: >-
   which need their own contract and release; nothing here reads a test partition.
 
 execution_gates:
-  search_enabled: false
+  search_enabled: true
