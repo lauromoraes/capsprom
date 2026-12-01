@@ -11118,3 +11118,100 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The E15 study contract v3.
   - A D3 builder in code.
   No release and no run.
+
+## R-418 · 2026-12-01 · Pilot S v3: paused, decided, and read with learning curves
+
+- **Request (project owner, 2026-12-01, "Sim, fazer leitura"; "Analise também as épocas de
+  treino e como a rede aprendeu").**
+- **Completion.** All 45 fold jobs of `modeling-pilot-s-v3` (R-414) were accepted by
+  15:12:23 UTC on homegpu01; the worker exited with code 0 (about 27 min). Registry entry set
+  to stopped. `set-status modeling-pilot-s-v3 paused` at 15:21 UTC.
+- **Plan.** `plan_state.json` copied to `outputs/remote_snapshots/modeling_pilot_s_v3/`
+  (local, not committed); SHA-256 `4e270a65…` matches the coordinator copy.
+- **Decide.** As R-408, with `configs/modeling_pilot_s_v3.yaml` (`adaa68ed…`) and the Q0
+  anchor of the pilot Q v2 plan. Report `outputs/modeling_pilot_s_v3_decide/report.json`
+  (`289b5a49…`), local.
+- **Promotion.** S2c not promoted. Median paired difference against Q0 (Chlamydophila,
+  E. coli, P. putida): −0.0373, −0.0365, −0.0133.
+- **Readings from earlier plans.** S2c − S2g: +0.0028, −0.0090, −0.0064. S2c − Q3: −0.0013,
+  −0.0077, −0.0059.
+- **Pooling, descriptive** (45 fold jobs, each on its own inner validation fold, as R-410;
+  median over 15 fold jobs). The attention is active from initialization:
+  - `H / log N` at init, best, last: Chlamydophila 0.70, 0.60, 0.56; E. coli 0.73, 0.61,
+    0.58; P. putida 0.72, 0.71, 0.43 (S2g: 0.9996 or more, R-410).
+  - Mass of the top 1% of inputs: init 0.32 to 0.35; best 0.44, 0.54, 0.33; last 0.53,
+    0.61, 0.79. Largest weight times N at the best epoch: 84, 148, 68.
+  - Learned temperature at the best epoch 9.5 to 15.8 (median 10.3, 10.9, 9.8); in P. putida
+    it rises after the best epoch to 17.5 to 21.7. Learned gain stays near N/J (within 6%
+    at the best epoch).
+  - No class capsule dies in any epoch (45 folds); class-capsule norms at the best epoch
+    0.27 to 0.77.
+- **Learning curves, descriptive** (median over 15 fold jobs per dataset and arm; Q0 and Q3
+  from the pilot Q v2 plan, S2g from the pilot S v2 plan; same seeds, folds, host):
+  - S2c fits the training rows much faster. First epoch with training loss below 0.01:
+    Chlamydophila 10 (15 of 15 folds) against Q3 and S2g 26 (3 to 4 of 15) and Q0 17.5;
+    E. coli 9 against 24 and 15; P. putida 21 (5 of 15) against never for Q3 and S2g and 14
+    for Q0. Last training loss about 0.0000 on Chlamydophila and E. coli.
+  - Validation does not follow. The best epoch moves earlier (E. coli 11 against 17 for
+    Q3 and S2g), the validation-loss minimum comes earlier (E. coli epoch 7 against 18), and
+    validation loss at the best epoch is equal or higher (E. coli 0.065 against 0.060 to
+    0.062; P. putida 0.165 against 0.162). The validation margin between the correct and
+    the wrong class capsule grows (Chlamydophila 0.56 against 0.43 at epoch 16), so the
+    model is more confident on validation rows without being more accurate.
+  - S2c starts faster: E. coli validation MCC 0.33 at epoch 1 against 0 for Q3, S2g, and
+    Q0.
+  - Q0 learns more slowly at the start (validation MCC 0 until epochs 5 to 8 on
+    Chlamydophila and E. coli) and ends higher; on P. putida every arm peaks at epochs 3 to
+    6 and then overfits, near 0.38 to 0.39.
+  - S2g and Q3 curves agree to two or three decimals at every epoch read (R-409).
+- **Reading, descriptive only.** A scale-free logit makes the self-attention select a small
+  share of the primary capsules, and this mainly speeds up fitting of the training rows; it
+  does not improve validation MCC or loss on these three datasets. With R-408, the gap of the
+  Efficient-CapsNet arms to the lock does not come from routing. Under the contract, S2c is an
+  exploratory null and is not expanded.
+- **Pending.** The owner's decision on removing the homegpu01 worker copies of S v1, S v2,
+  and S v3.
+
+## R-419 · 2026-12-01 · E15 targeted residual stem screening drafted
+
+- **Request.** The owner asked for a draft of the E15 residual screening contract, following
+  the adoption in R-416 and the code in R-417.
+- **Contract.** `configs/capsprom_global_recon_residual_screening_v1.yaml`, status
+  `draft_pending_owner_approval`, every gate false. It follows the stride screening
+  (R-386, R-405):
+  - **Configurations.** The rule A set of R-383, `s20` and `s47`, each with
+    B ∈ {0, 1, 2} residual stem blocks. Every other axis is as in stage 1, including primary
+    stride 1.
+  - **Size.** 6 configurations on fold 0 of the 30 primary recon datasets, 180 fits, about
+    2 to 3 h, rough.
+  - **Parameters.** `s20` has 713,664 / 2,097,024 / 3,480,384 and `s47` has
+    1,116,052 / 1,417,556 / 1,719,060, for B = 0, 1, 2.
+  - **B = 0 is rerun.** The stride screening reproduced stage 1 exactly, but with code
+    before R-417. The rerun checks on the GPU that B = 0 is still the stage-1 model, and it
+    keeps every contrast within one run.
+  - **Readout rule, fixed before any score.**
+    - For each B > 0, take the cluster-weighted median of the 60 paired fold-0 differences
+      against B = 0.
+    - B joins if that median is at least −0.01 (δ of M-17).
+    - The frozen values are {0} plus every value that joins.
+    - Other statistics are reported but not used to choose.
+  - **Disclosure.** The axis was proposed and adopted with the stage-1 and stride scores
+    known.
+  - **Not tested.** The interaction with stride 2 and 3 is not tested.
+- **Pins.**
+  - E15 study v2 (`b9daf224…`);
+  - the training contract, the dependency manifest, and the screening sample;
+  - the stage-1 plan (`bb1aa87e…`);
+  - the stride screening contract (`ebd92c93…`) and its plan (`6dd3aa56…`).
+- **Tests.** `tests/test_capsprom_global_recon_residual_screening_v1.py` (4 tests) checks:
+  - the pins;
+  - that the configurations are the bases with only the blocks changed, and that each block
+    adds 6F² + 2F;
+  - that the runner passes the blocks;
+  - that the contract loads as an E15 contract and opens no gate.
+- **Pending.**
+  - Owner approval.
+  - A release, and the GPU order behind E8 and E16.
+  - The readout script.
+  - The E15 contract v3.
+  - The E16 residual screening.

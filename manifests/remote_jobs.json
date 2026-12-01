@@ -1359,11 +1359,11 @@
       "configuration_sha256": "09f519db41f31c47a91149ad8e7572de9e1fdbfc892d64415f43d092113bf244",
       "exit_code_path": "/home/lauro/capsprom_worker/jobs/modeling-pilot-s-v3.exit",
       "job_id": "modeling-pilot-s-v3-worker-homegpu01-1",
-      "last_checked_at_utc": "2026-12-01T14:46:30Z",
+      "last_checked_at_utc": "2026-12-01T15:21:31Z",
       "launcher": "nohup_setsid",
       "log_path": "/home/lauro/capsprom_worker/jobs/modeling-pilot-s-v3.log",
       "notes": "R-414. Worker module from the homegpu01 checkout (worker.py e4dc9996..., as for pilot Q v2 and pilot S v1, v2); jobs run with the snapshot code at d4d710a.",
-      "progress": "started; fold 0 of cdbprom-chlamydophila-pneumoniae S2c s42 accepted at 14:45:35Z; 1 of 45 fold jobs completed",
+      "progress": "45 of 45 fold jobs completed; campaign paused after completion (R-418); plan_state.json 4e270a65...",
       "remote_process_id": 21020,
       "result_paths": [
         "bioserver03:/mnt/nupeb/dprom/modeling_pilot_s_v3/out/plan_state.json",
@@ -1371,7 +1371,9 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-01T14:45:05Z",
-      "status": "running"
+      "status": "stopped",
+      "exit_code": 0,
+      "stopped_at_utc": "2026-12-01T15:12:24Z"
     },
     {
       "job_id": "cnn-global-recon-study-v2-screening",
