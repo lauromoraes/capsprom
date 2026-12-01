@@ -11755,3 +11755,48 @@ positives come from the reference, negatives from 1990s GenBank clones.
   checks the pins against the contract and, while the contract is a draft, that the release
   is PENDING and opens nothing. Even with its gate opened, the release is refused, both
   because the contract is not approved and because it targets a different contract hash.
+
+## R-438 · 2026-12-01 · G3 local final fits: no final model sits at the constant predictor (check, no training)
+
+- **Request (project owner, 2026-12-01, "Verifique a perda de treino dos fits finais do G3").**
+  The 360 strategy-A final fits of `configs/capsprom_g3_local_final_v1.yaml` train on all
+  training rows with no validation, so a collapse like those of R-434 and R-436 would show
+  only at test. This check looks for one before any test step.
+- **Sources (read only, bioserver03).**
+  - The 360 final `state.json` files under
+    `/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/capsprom_g3_local_final_v1/final`.
+    They hold the per-epoch training loss only.
+  - The 1,800 inner-fold `state.json` files of the epochs stage, which add per-epoch
+    validation MCC.
+  - The returned `plan_state.json` (`2a2c588c…`).
+
+  No test file was read, and nothing was trained or loaded on a GPU.
+- **Method.** Each final fit trains for its selected epoch E, the lower median of the
+  same-seed fold best epochs. At epoch E, the inner folds of the same dataset and seed are
+  split into learning folds (validation MCC above 0.05 at E) and stuck folds (at most 0.05).
+  The final fit's last training loss is then compared with each group's median at E, and
+  with its own first-epoch loss.
+- **Result.** No final fit is at the constant-predictor plateau.
+  - The last loss over the median learning-fold loss at E has a median of 0.93.
+  - Stuck folds sit at 0.09 to 0.40, the plateau. Every final fit is far below the stuck
+    loss of its own dataset and seed.
+  - The last loss over the epoch-1 loss has a median of 0.10.
+  - The two largest ratios, 0.82 (iPro-MP 17, seeds 29 and 173), have E = 2 and match their
+    learning folds (0.1316 against 0.1318).
+  - In 31 final fits, at least one same-seed inner fold was still stuck at E, with 2 of 5 at
+    most. Each of these final fits trained like the learning folds.
+  - Five fits were flagged for a closer look. All are far below the plateau:
+    - C. glutamicum s71: 0.0015, against learning folds at 0.0002 and stuck at 0.392;
+    - CNNProm B. subtilis s13 and s101: 0.017 and 0.009, with the loss down 95% or more;
+    - iPro-MP 17 s29 and s173: as above.
+- **Epoch selection.** The fold best epochs of the 11 collapsed inner folds (R-436) enter
+  the lower-median rule. Without them, 3 of the 360 selected epochs would change:
+  - M. tuberculosis s251: 10 → 8;
+  - iPro-MP 15 s71: 4 → 3;
+  - iPro-MP 23 s71: 8 → 6.
+
+  The other 8 stay. This is noted for the collapse investigation; nothing is rerun.
+- **Limit.** Training loss is indirect evidence. A direct check would score the training rows
+  from each final checkpoint and confirm that neither class is predicted for every row. That
+  needs no release (training rows only, CPU) but loads 6.4 GB of models; not done here.
+- **State.** No contract, gate, run, or result changed.
