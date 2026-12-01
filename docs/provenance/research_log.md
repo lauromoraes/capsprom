@@ -11512,3 +11512,33 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Retention.** The host copy of the three training files stays in the run tree until the
   owner decides otherwise (release retention rule).
 - **State.** No test partition was read; no gate changed.
+
+## R-431 · 2026-12-01 · E16 study contract v3 drafted with D3 updated (pending the E16 readouts)
+
+- **Request.** The owner asked for a draft of the successor of the E16 contract with an
+  updated D3.
+- **Contract.** `configs/cnn_global_recon_study_v3.yaml`, status `draft_pending_e16_readouts`,
+  every gate false. It is a copy of v2 (`c1e7dc5e…`) with three changes.
+  - **D3 (G2a).** Layer 1 is X's stem, followed by X's `stem_residual_blocks` residual stem
+    blocks, the same block as in X. Because layer 1 has no pooling, the blocks sit where they
+    sit in X, so the matched CNN differs from X only in the routing and the head. The other
+    fields of D3 are unchanged. For E4, where no local lock has blocks, nothing changes.
+  - **Space.** It gains the residual stem axis, B ∈ {0, 1, 2}, after the first layer's ReLU
+    and before its pooling (R-416, R-417). It is screened by the targeted residual screening
+    (R-423), not by the stage-1 sample.
+  - **Stage 2.** There is a place for the frozen CNN space, with two PENDING sources: the
+    rule A readout of the E16 stage-1 screening (with the starting-trial extension) and the
+    residual readout.
+- **Unchanged.** The outputs go under `outputs/cnn_global_recon_study_v3`, and the v2 stage 1
+  is not rerun. The stage-1 sample, K, S, the lock, stage 3, and inference are v2's.
+- **Why it cannot be approved yet.** Neither the E16 stage-1 screening (queued, R-407) nor
+  the E16 residual screening has run.
+- **Choice made here.** D3, the axis, and the frozen space are in one successor rather than
+  two. This avoids a v4 that would only add the space. If the owner wants D3 approved before
+  the readouts, it can be split off.
+- **New pending item.** There is no D3 builder in code yet. When one is written, it copies
+  `stem_residual_blocks` from X.
+- **Tests.** `tests/test_cnn_global_recon_study_v3.py` (2 tests) checks:
+  - that v3 supersedes v2 by hash and changes only the allowed blocks;
+  - that D3 differs from v2 only in its architecture text, which names the blocks;
+  - that the draft keeps the v2 sample, has no frozen space, and opens nothing.

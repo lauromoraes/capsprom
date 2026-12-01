@@ -1,0 +1,586 @@
+# Study contract for E16, version 3 (DRAFT): the successor of configs/cnn_global_recon_study_v2.yaml.
+# It carries three changes. Rule D3 (G2a) now says that the matched CNN of a CapsProm lock
+# with residual stem blocks carries the same blocks (R-371 section 5, R-416). The CNN space
+# gains the residual stem axis, for symmetry with E15 (R-416). And stage_2_search has a place
+# for the frozen CNN space. The frozen ranges come from the rule A readout of the E16 stage-1
+# screening (scripts/analyze_e16_screening_rule_a.py) and the residual values from the E16
+# targeted residual screening (configs/cnn_global_recon_residual_screening_v1.yaml); neither
+# has run, so this draft cannot be approved yet. Every other block is v2's;
+# tests/test_cnn_global_recon_study_v3.py checks that. Logs R-263, R-372, R-431.
+study:
+  name: cnn-global-recon-study-v3
+  version: 3.0.0
+  status: draft_pending_e16_readouts
+  drafted_on: 2026-12-01
+  research_log: R-263, R-372, R-416, R-431
+  supersedes: configs/cnn_global_recon_study_v2.yaml
+  supersedes_sha256: c1e7dc5efbfd3f52d82e125a5a818c173e9b4b64ffe9a12c6b3f21b654983ac2
+  v2_approval_log: R-373
+  change_from_v2: >-
+    matched_cnn_rule_d3 carries the residual stem blocks of X; the space gains the residual
+    stem axis; stage_2_search gains the frozen CNN space and its source (pending the E16
+    readouts); new output paths; the pending list is brought up to date. The stage-1 sample,
+    its screening, and every other block are v2's
+  experiment: E16
+  group: G2b  # optimized CNN; the project's model, never labelled cnnprom_*
+  label: cnn_global_optimized
+  setting: global_configuration_recon_secondary
+  specification: specs/modeling_methodology.md, section "Optimized global CNN on recon" (M-19)
+  confirmatory_use_enabled: false
+  owner_decisions_2026_11_23:
+    D3: the matched CNN keeps the stem and the primary-capsule convolution as a plain convolution; only routing and output capsules become a CNNProm dense head
+    D3_matching: dense units only, within 5% of the CapsProm parameter count (primary reading); dense 128 as a predeclared sensitivity; an overfitting diagnostic for both
+    M-19b: the CNN space below
+    screening: as E15 stage 1, with a new Sobol sample of 64 points
+    starting_trials_outside_the_frozen_space: the frozen ranges are extended to include them
+    M-19c: rules A and B of M-17 with delta 0.01
+
+inherits:
+  e15_study: configs/capsprom_global_recon_study_v1.yaml
+  e15_study_sha256: 73ae6aa1cbb6d69526312485bdaa960d19875ee83f55e41e362fcb44f0344d6d
+  e15_role: objective, weights, datasets, folds, selection seed, sampler, K, S, pruning, lock rule, final fits, and test are those of E15; only the model and the space differ
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  cnn_baseline: specs/cnnprom_published_architecture_baseline.md
+  parsimony_rules: M-17 of specs/modeling_methodology.md (rules A and B, delta 0.01)
+
+model:
+  family: CNNProm-style stacked convolutions with ReLU, optional max pooling, a ReLU dense layer, and a two-way output (src/capsprom/models/cnnprom.py:CnnPromLayered)
+  required_extension: a per-layer convolution stride; stride 1 reproduces the current class exactly
+  input: {encoding: one_hot, sequence_length: 81, channels: 4}
+  dropout: none
+  optimizer: adam
+  learning_rate_schedule: fixed
+  decision: raw_score_argmax
+
+space:
+  layers: [1, 2]
+  per_layer:
+    filters: integer log-uniform 32 to 512
+    kernel: odd 5 to 21
+    pool: [0, 2, 4, 8, 12]  # 0 means no pooling
+    stride: [1, 2, 3]
+  dense_units: integer log-uniform 16 to 256
+  learning_rate: log-uniform 1e-5 to 1e-3
+  batch_size: [16, 32, 64, 128]
+  invalid_configuration: a configuration whose output length falls below 1 has no score and is reported
+  stem_residual_blocks: >-
+    [0, 1, 2] residual stem blocks after the first layer's ReLU and before its pooling, F
+    the first layer's filters (R-416, R-417); screened by the targeted residual screening,
+    not by the stage-1 sample; only the admitted values enter the frozen space
+  size_axes: [layers, filters, pool, stride, dense_units]  # rule A lean set
+  other_axes: [kernel, learning_rate, batch_size]
+
+starting_trials:
+  trials:  # enqueued in this order before the sampler; each counts toward K
+    - {id: cnnprom_usual, layers: [[200, 21, 2, 1]], dense_units: 128, learning_rate: 0.001, batch_size: 16}
+    - {id: table2_ecoli, layers: [[100, 7, 0, 1], [150, 21, 12, 1]], dense_units: 128, learning_rate: 0.001, batch_size: 16}
+    - {id: table2_bacillus, layers: [[100, 15, 2, 1], [250, 17, 2, 1]], dense_units: 128, learning_rate: 0.001, batch_size: 16}
+    - {id: matched_reference, layers: [[256, 9, 0, 1], [256, 9, 0, 2]], dense_units: 32, learning_rate: 0.0001, batch_size: 64}
+  layer_tuple: [filters, kernel, pool, stride]
+  matched_reference_note: D3 applied to configs/capsprom_basic_canonical_gpu_execution_v4.yaml (869,888 parameters); 869,986 parameters with dense 32 (+0.01%)
+  frozen_space_rule: the frozen ranges are those of rule A extended to include every value of these four trials
+
+stage_1_screening:
+  role: exploratory_range_finding_only
+  sample: {method: scrambled_sobol, library: scipy.stats.qmc.Sobol, points: 64, dimensions: 12, seed: 2026112301}
+  sample_generation: scripts/generate_cnn_global_screening_sample.py with the conditional mapping of R-265 (capsprom.search_spaces.CnnSearchSpace); its output is the configurations block below, c00 to c63, checked by a test
+  conditional_dimensions: the four second-layer dimensions apply only when layers is 2
+  datasets: the 30 primary recon datasets
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seed: 42
+  epoch_rule: full; maximum 50 epochs, patience 15
+  planned_fits: 1920 (64 configurations x 30 datasets x fold 0)
+  analysis: rule A of M-17 on the weighted trial score of E15, with the size and other axes above; then the starting-trial extension
+  output: the frozen CNN space in a successor of this contract, approved by the owner
+
+stage_2_search:
+  as: E15 stage 2
+  # frozen_space: written here, in the field form of capsprom.search_spaces.CnnSearchSpace, from the two readouts below
+  frozen_space_source:
+    rule_a: >-
+      PENDING. Rule A of M-17 on the weighted fold-0 score of the E16 stage-1 plan
+      (outputs/cnn_global_recon_study_v2/screening, release 0aad6f0e..., R-407), by
+      scripts/analyze_e16_screening_rule_a.py (R-382), then the starting-trial extension
+    residual: >-
+      PENDING. Targeted residual screening of the E16 lean set
+      (configs/cnn_global_recon_residual_screening_v1.yaml, R-423): B in {1, 2} joins if
+      the cluster-weighted median paired fold-0 difference against B = 0 is at least -0.01;
+      absent, the axis stays at 0
+  trials_k: 50
+  startup_trials_s: 10
+  trial_order: the four starting trials, then the sampler
+  lock: rule B of M-17 on the trial score, delta 0.01
+  planned_inner_fits_before_pruning: 7500 (50 trials x 30 datasets x 5 folds)
+
+stage_3_final_fits_and_test:
+  as: E15 stage 3
+  planned_fits: 2160 (36 datasets x 10 seeds x 6)
+
+inference:
+  status: secondary; its lock is the comparator of E15-1 in the E15 Holm family
+  own_comparisons: optimized CNN against cnnprom_usual, descriptive (seed-paired effects with cluster-bootstrap CIs, no p-value)
+  test_used_for_selection: false
+
+matched_cnn_rule_d3:  # G2a of any CapsProm configuration X; applies to E15-3 and E4
+  architecture: >-
+    Layer 1 is X's stem (convolution_filters, convolution_kernel, stride 1, no pooling),
+    followed by X's stem_residual_blocks residual stem blocks, the same block as in X
+    (src/capsprom/models/residual.py; CnnPromLayered places them after layer 1's ReLU, and
+    layer 1 has no pooling, so they sit where they sit in X). Layer 2 is X's primary-capsule convolution as a plain ReLU convolution with
+    primary_channels x primary_dim filters, primary_kernel, and primary_stride, no
+    pooling. Routing and the output capsules are replaced by the CNNProm head: one ReLU
+    dense layer and a two-way output.
+  training: X's learning rate, batch size, epoch rule, seeds, and data
+  primary_matching: the integer dense width whose total trainable parameters are closest to X's; within 5% of X, otherwise the pair is reported as unmatched and E15-3 or E4 for it is descriptive
+  sensitivity: the same architecture with dense 128 (the CNNProm default), predeclared, no p-value
+  overfitting_diagnostic: for both CNNs and X, per fold, the gap between training and inner-validation MCC at the selected epoch, and the selected epoch
+  conclusion_rule: capsules are read as helping only if X beats both the matched CNN and the dense-128 CNN
+
+execution:
+  host: bioserver03
+  policy: configs/capsprom_remote_usage_policy_v3.yaml
+  run_folder: /mnt/nupeb/dprom/capsprom_global_recon_v1 (R-270), shared with E15
+  output_root: outputs/cnn_global_recon_study_v3
+  tracking_uri: sqlite:///outputs/cnn_global_recon_study_v3/mlflow.db
+  stage_1_outputs: the stage-1 screening of v2 (outputs/cnn_global_recon_study_v2) is not rerun
+  runner: scripts/run_global_recon_study.py (screen, search, report; R-267)
+  gpu: never at the same time as the E15 screening or search, or any other GPU run on the host
+
+pending:
+  - the stage-1 screening run (release authorized, R-407), its return, and the rule A readout with the starting-trial extension
+  - the E16 residual screening (R-423), completed from that readout, approved, released, run, and read
+  - the frozen CNN space and its source written above from both readouts, then owner approval of this contract
+  - a D3 builder in code that copies stem_residual_blocks from X (none exists yet, R-417)
+  - the stage-3 contract, which carries the epoch-floor sensitivity (R-327)
+  - M-19e is read as the global setting on recon only (M-18f); no per-dataset optimized CNN is introduced
+
+execution_gates:
+  owner_study_approval: false
+  screening_enabled: false
+  search_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false
+
+# Stage-1 sample: the exact output of scripts/generate_cnn_global_screening_sample.py
+# (seed 2026112301, 64 scrambled Sobol points, conditional mapping of R-265). Layers are
+# [filters, kernel, pool, stride].
+configurations:
+- id: c00
+  layers:
+  - [213, 11, 2, 1]
+  - [59, 13, 8, 3]
+  dense_units: 36
+  learning_rate: 1.571e-05
+  batch_size: 32
+- id: c01
+  layers:
+  - [40, 15, 4, 3]
+  dense_units: 151
+  learning_rate: 0.0007329
+  batch_size: 128
+- id: c02
+  layers:
+  - [416, 7, 0, 2]
+  dense_units: 68
+  learning_rate: 0.0001068
+  batch_size: 64
+- id: c03
+  layers:
+  - [76, 19, 8, 1]
+  - [66, 7, 0, 3]
+  dense_units: 16
+  learning_rate: 8.06e-05
+  batch_size: 16
+- id: c04
+  layers:
+  - [330, 15, 12, 1]
+  - [40, 5, 0, 2]
+  dense_units: 212
+  learning_rate: 0.0002535
+  batch_size: 16
+- id: c05
+  layers:
+  - [103, 9, 0, 2]
+  dense_units: 52
+  learning_rate: 3.405e-05
+  batch_size: 64
+- id: c06
+  layers:
+  - [160, 21, 8, 3]
+  dense_units: 23
+  learning_rate: 2.091e-05
+  batch_size: 128
+- id: c07
+  layers:
+  - [49, 7, 2, 2]
+  - [105, 15, 0, 1]
+  dense_units: 96
+  learning_rate: 0.0005489
+  batch_size: 32
+- id: c08
+  layers:
+  - [470, 21, 0, 3]
+  - [81, 7, 2, 2]
+  dense_units: 20
+  learning_rate: 0.0003256
+  batch_size: 32
+- id: c09
+  layers:
+  - [67, 5, 12, 2]
+  dense_units: 77
+  learning_rate: 2.653e-05
+  batch_size: 128
+- id: c10
+  layers:
+  - [245, 17, 4, 1]
+  dense_units: 172
+  learning_rate: 5.153e-05
+  batch_size: 64
+- id: c11
+  layers:
+  - [35, 9, 4, 3]
+  - [52, 5, 0, 1]
+  dense_units: 44
+  learning_rate: 0.0002227
+  batch_size: 16
+- id: c12
+  layers:
+  - [128, 7, 2, 2]
+  - [121, 11, 2, 3]
+  dense_units: 109
+  learning_rate: 6.883e-05
+  batch_size: 16
+- id: c13
+  layers:
+  - [62, 17, 2, 1]
+  dense_units: 29
+  learning_rate: 0.0001673
+  batch_size: 64
+- id: c14
+  layers:
+  - [266, 13, 12, 2]
+  dense_units: 63
+  learning_rate: 0.0007705
+  batch_size: 128
+- id: c15
+  layers:
+  - [127, 15, 0, 3]
+  - [32, 21, 0, 3]
+  dense_units: 244
+  learning_rate: 1.117e-05
+  batch_size: 32
+- id: c16
+  layers:
+  - [293, 5, 8, 1]
+  - [417, 7, 0, 2]
+  dense_units: 49
+  learning_rate: 1.303e-05
+  batch_size: 16
+- id: c17
+  layers:
+  - [108, 21, 4, 2]
+  dense_units: 189
+  learning_rate: 0.0008835
+  batch_size: 64
+- id: c18
+  layers:
+  - [151, 11, 12, 3]
+  dense_units: 99
+  learning_rate: 0.0001433
+  batch_size: 128
+- id: c19
+  layers:
+  - [56, 17, 0, 1]
+  - [165, 5, 0, 3]
+  dense_units: 26
+  learning_rate: 6.005e-05
+  batch_size: 32
+- id: c20
+  layers:
+  - [225, 19, 0, 2]
+  - [260, 19, 8, 1]
+  dense_units: 133
+  learning_rate: 0.0001915
+  batch_size: 32
+- id: c21
+  layers:
+  - [35, 7, 8, 3]
+  dense_units: 34
+  learning_rate: 4.509e-05
+  batch_size: 128
+- id: c22
+  layers:
+  - [469, 15, 2, 2]
+  dense_units: 19
+  learning_rate: 3.087e-05
+  batch_size: 64
+- id: c23
+  layers:
+  - [72, 13, 4, 1]
+  - [243, 9, 2, 2]
+  dense_units: 70
+  learning_rate: 0.0003719
+  batch_size: 16
+- id: c24
+  layers:
+  - [172, 13, 4, 3]
+  - [133, 5, 0, 1]
+  dense_units: 30
+  learning_rate: 0.0004717
+  batch_size: 16
+- id: c25
+  layers:
+  - [49, 11, 0, 1]
+  dense_units: 125
+  learning_rate: 1.831e-05
+  batch_size: 64
+- id: c26
+  layers:
+  - [335, 19, 8, 1]
+  dense_units: 230
+  learning_rate: 3.96e-05
+  batch_size: 128
+- id: c27
+  layers:
+  - [95, 7, 0, 3]
+  - [476, 9, 4, 1]
+  dense_units: 56
+  learning_rate: 0.0002898
+  batch_size: 32
+- id: c28
+  layers:
+  - [374, 9, 2, 3]
+  - [214, 9, 0, 2]
+  dense_units: 89
+  learning_rate: 9.41e-05
+  batch_size: 32
+- id: c29
+  layers:
+  - [90, 17, 8, 2]
+  dense_units: 21
+  learning_rate: 0.0001224
+  batch_size: 128
+- id: c30
+  layers:
+  - [183, 5, 2, 1]
+  dense_units: 39
+  learning_rate: 0.000628
+  batch_size: 64
+- id: c31
+  layers:
+  - [43, 21, 4, 2]
+  - [322, 5, 0, 3]
+  dense_units: 163
+  learning_rate: 1.37e-05
+  batch_size: 16
+- id: c32
+  layers:
+  - [403, 17, 2, 2]
+  - [491, 15, 0, 2]
+  dense_units: 32
+  learning_rate: 3.332e-05
+  batch_size: 64
+- id: c33
+  layers:
+  - [82, 11, 2, 3]
+  dense_units: 136
+  learning_rate: 0.0002607
+  batch_size: 16
+- id: c34
+  layers:
+  - [201, 21, 8, 2]
+  dense_units: 75
+  learning_rate: 0.0004902
+  batch_size: 32
+- id: c35
+  layers:
+  - [40, 5, 0, 1]
+  - [137, 13, 2, 1]
+  dense_units: 18
+  learning_rate: 2.37e-05
+  batch_size: 128
+- id: c36
+  layers:
+  - [156, 13, 0, 1]
+  - [306, 17, 8, 3]
+  dense_units: 193
+  learning_rate: 0.0006524
+  batch_size: 128
+- id: c37
+  layers:
+  - [53, 15, 12, 2]
+  dense_units: 46
+  learning_rate: 1.775e-05
+  batch_size: 32
+- id: c38
+  layers:
+  - [310, 7, 4, 3]
+  dense_units: 26
+  learning_rate: 7.911e-05
+  batch_size: 16
+- id: c39
+  layers:
+  - [105, 19, 8, 1]
+  - [202, 5, 2, 2]
+  dense_units: 106
+  learning_rate: 0.0001101
+  batch_size: 64
+- id: c40
+  layers:
+  - [248, 7, 4, 3]
+  - [156, 5, 0, 3]
+  dense_units: 22
+  learning_rate: 0.0001608
+  batch_size: 64
+- id: c41
+  layers:
+  - [33, 19, 2, 2]
+  dense_units: 87
+  learning_rate: 7.202e-05
+  batch_size: 16
+- id: c42
+  layers:
+  - [506, 11, 8, 1]
+  dense_units: 153
+  learning_rate: 1.016e-05
+  batch_size: 32
+- id: c43
+  layers:
+  - [65, 13, 2, 2]
+  - [397, 7, 4, 3]
+  dense_units: 40
+  learning_rate: 0.0008579
+  batch_size: 128
+- id: c44
+  layers:
+  - [271, 21, 2, 3]
+  - [252, 9, 0, 2]
+  dense_units: 122
+  learning_rate: 2.404e-05
+  batch_size: 128
+- id: c45
+  layers:
+  - [120, 5, 8, 1]
+  dense_units: 32
+  learning_rate: 0.0003612
+  batch_size: 32
+- id: c46
+  layers:
+  - [137, 15, 0, 2]
+  dense_units: 57
+  learning_rate: 0.0002147
+  batch_size: 16
+- id: c47
+  layers:
+  - [60, 9, 4, 3]
+  - [267, 5, 0, 1]
+  dense_units: 216
+  learning_rate: 5.412e-05
+  batch_size: 64
+- id: c48
+  layers:
+  - [142, 19, 2, 1]
+  - [50, 5, 4, 1]
+  dense_units: 53
+  learning_rate: 4.635e-05
+  batch_size: 128
+- id: c49
+  layers:
+  - [57, 9, 8, 2]
+  dense_units: 199
+  learning_rate: 0.0001874
+  batch_size: 32
+- id: c50
+  layers:
+  - [287, 13, 0, 3]
+  dense_units: 94
+  learning_rate: 0.0004215
+  batch_size: 16
+- id: c51
+  layers:
+  - [115, 11, 4, 2]
+  - [79, 7, 2, 1]
+  dense_units: 24
+  learning_rate: 2.756e-05
+  batch_size: 64
+- id: c52
+  layers:
+  - [436, 5, 12, 1]
+  - [34, 5, 0, 2]
+  dense_units: 141
+  learning_rate: 0.0009983
+  batch_size: 64
+- id: c53
+  layers:
+  - [74, 21, 0, 3]
+  dense_units: 37
+  learning_rate: 1.16e-05
+  batch_size: 16
+- id: c54
+  layers:
+  - [222, 9, 4, 3]
+  dense_units: 17
+  learning_rate: 6.193e-05
+  batch_size: 32
+- id: c55
+  layers:
+  - [37, 17, 2, 1]
+  - [127, 19, 0, 3]
+  dense_units: 66
+  learning_rate: 0.0001407
+  batch_size: 128
+- id: c56
+  layers:
+  - [356, 11, 0, 2]
+  - [69, 9, 0, 2]
+  dense_units: 28
+  learning_rate: 0.0001281
+  batch_size: 128
+- id: c57
+  layers:
+  - [93, 17, 12, 1]
+  dense_units: 116
+  learning_rate: 9.041e-05
+  batch_size: 32
+- id: c58
+  layers:
+  - [176, 5, 2, 2]
+  dense_units: 249
+  learning_rate: 1.526e-05
+  batch_size: 16
+- id: c59
+  layers:
+  - [46, 19, 2, 3]
+  - [62, 9, 0, 3]
+  dense_units: 59
+  learning_rate: 0.0005712
+  batch_size: 64
+- id: c60
+  layers:
+  - [193, 15, 4, 3]
+  - [102, 5, 0, 1]
+  dense_units: 82
+  learning_rate: 2.031e-05
+  batch_size: 64
+- id: c61
+  layers:
+  - [43, 11, 4, 1]
+  dense_units: 20
+  learning_rate: 0.0004275
+  batch_size: 16
+- id: c62
+  layers:
+  - [386, 19, 12, 1]
+  dense_units: 42
+  learning_rate: 0.0003043
+  batch_size: 32
+- id: c63
+  layers:
+  - [84, 7, 0, 3]
+  - [39, 13, 4, 2]
+  dense_units: 176
+  learning_rate: 3.818e-05
+  batch_size: 128
