@@ -82,3 +82,24 @@ def test_with_anchor_refuses_a_changed_or_incomplete_anchor(pilot, tmp_path) -> 
     short = _plan(pilot, ("Q0",), seeds=(42, 43))
     with pytest.raises(ValueError, match="lacks"):
         with_anchor(plan, _anchored(pilot, tmp_path, short), tmp_path)
+
+
+def test_the_release_targets_pilot_s_and_opens_nothing_else() -> None:
+    from capsprom.final_fit_pilot import check_pilot_release
+
+    path = ROOT / "configs" / "modeling_pilot_s_v1_release_v1.yaml"
+    release = _load(path)
+    digest = hashlib.sha256(S1.read_bytes()).hexdigest()
+    pool = _load(ROOT / "configs" / "compute_pool_v1.yaml")
+
+    assert release["scope"]["pilot_config_sha256"] == digest
+    assert release["anchor_equivalence"]["anchor_plan_sha256"] == _load(S1)["anchor"]["plan_state_sha256"]
+    for host in release["scope"]["hosts"]:
+        assert release["scope"]["environment_id"] in pool["hosts"][host]["environments"], host
+    assert set(release["execution_gates"]) == {"training_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert check_pilot_release(path, digest) == hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        assert release["execution_gates"]["training_enabled"] is False
+        with pytest.raises(ValueError, match="does not open training"):
+            check_pilot_release(path, digest)

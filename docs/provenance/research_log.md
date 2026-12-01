@@ -10597,3 +10597,35 @@ positives come from the reference, negatives from 1990s GenBank clones.
   arm models, anchor merge and refusals). `make check`: 969 passed, 1 skipped.
 - **State.** Nothing trained or sent. Pending: the plan and campaign on bioserver03 and an
   owner-authorized release that records the anchor-equivalence diff.
+
+## R-399 · 2026-12-01 · Pilot S plan prepared; release drafted
+
+- **Request (project owner, 2026-12-01, "Prepare o plano e redija o release do piloto S").**
+- **Snapshot.** `/mnt/nupeb/dprom/modeling_pilot_s_v1/snapshot` (11 MB) on bioserver03:
+  `src`, `configs`, `manifests`, `scripts`, and `pyproject.toml` at commit `5eb0195`
+  (`SNAPSHOT_COMMIT`), exported with `git -c core.autocrlf=false archive` (no carriage return);
+  the six contract-v2 training files and fold manifests copied from the pilot Q v2 snapshot. No
+  test file is in it.
+- **Plan.** `prepare_plan` in the cu126 environment, CPU only, wrote
+  `/mnt/nupeb/dprom/modeling_pilot_s_v1/out/plan_state.json` (`8bfbdb1e…`): 27 units (S1, S2,
+  S2L), 135 fold jobs, `config_sha256` `c101425b…`. Each dataset's files were checked against the
+  G3 materialization record; datasets, locks, and file hashes equal those of the anchor plan
+  (`85a1e788…`).
+- **Anchor equivalence.** `git diff 7697d68 5eb0195 -- src/ pyproject.toml` (7697d68 is the pilot
+  Q v2 snapshot) leaves `models/capsprom.py`, `neural_training.py`, `ReconFit`, and
+  `pyproject.toml` unchanged; `recon_global.py` changed only in `ReconStudy`, and
+  `modeling_pilot_q.py` keeps `adjust_for`. The Q0 training path is the anchor's.
+- **Registration spec, not registered.** `/mnt/nupeb/dprom/modeling_pilot_s_v1/register.json`
+  (`32b88ac2…`): pool `homegpu01` only, environment `capsprom-py313-torch2130-cu126`, runner
+  `modeling_pilot_q`, device `cuda`, lease 30 min, block release 12 h. The campaign is not
+  registered with the coordinator.
+- **Release draft.** `configs/modeling_pilot_s_v1_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, `training_enabled` false: 27 units, at most 135 fits on
+  homegpu01; it records the anchor-equivalence diff, transfer, and retention (as pilot Q v2).
+  `tests/test_modeling_pilot_s_v1.py` checks that it pins the pilot S contract and the anchor,
+  names a pool host with the environment, lists only the training gate, and that the draft fails
+  `check_pilot_release`.
+- **To start.** The owner authorizes the release; it is committed and copied to
+  `snapshot/configs/`; the campaign is registered from `register.json` and opened; a worker loop
+  on homegpu01 is launched as a registered persistent job.
+- **State.** Nothing trained or sent to a worker; no gate opened.

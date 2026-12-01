@@ -1,0 +1,68 @@
+release:
+  name: modeling-pilot-s-v1-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-01'
+  research_log: R-399
+  # Draft for the owner's approval; it opens nothing yet. On approval: training_enabled true,
+  # status authorized with the date and the owner's words, commit, copy this file to
+  # snapshot/configs/, register the campaign from register.json, open it, and launch the
+  # homegpu01 worker loop as a registered persistent job. The pilot config keeps
+  # training_enabled false, and its hash pins the design.
+
+scope:
+  pilot_config: configs/modeling_pilot_s_v1.yaml
+  pilot_config_sha256: c101425bba515f0f5ca07fd4caf4de1a8a313e48ea78990f22606be5ffbf2ced
+  campaign: modeling-pilot-s-v1 (coordinator bioserver03, /mnt/nupeb/dprom/coordinator); not registered yet, spec /mnt/nupeb/dprom/modeling_pilot_s_v1/register.json (32b88ac2…)
+  plan: /mnt/nupeb/dprom/modeling_pilot_s_v1/out/plan_state.json
+  plan_sha256_at_preparation: 8bfbdb1e791187118192bbede06f637135f10fcc7f08fbdae44aa470c86dbecf
+  hosts: [homegpu01]
+  environment_id: capsprom-py313-torch2130-cu126
+  device: cuda
+  units: 27 (3 datasets x 3 arms x 3 seeds), in 9 paired blocks (dataset, seed)
+  maximum_fits: 135 (5 fold jobs per unit)
+  run_order: plan order, one worker on homegpu01
+  start: when the owner opens the campaign after approval; homegpu01 GPU not shared with another run
+  stop: the owner may pause the campaign at any time (set-status paused); running jobs finish and are returned
+  output: /mnt/nupeb/dprom/modeling_pilot_s_v1/out on the coordinator
+
+anchor_equivalence:
+  anchor_plan_sha256: 85a1e788cefef3b91472395075a334a64b199830e79677c9f050bbefcf03bd8f
+  anchor_snapshot_commit: 7697d68
+  snapshot_commit: 5eb0195
+  host_and_environment: homegpu01 (GTX 1080), capsprom-py313-torch2130-cu126, as every Q0 fold job of the anchor
+  diff: >-
+    git diff --stat 7697d68 5eb0195 -- src/ pyproject.toml touches distributed/coordinator.py,
+    distributed/worker.py (files returned), g0_grid.py, modeling_pilot_q.py (S arms, with_anchor;
+    adjust_for unchanged), models/capsprom_efficient.py (S aggregations; Q arms unchanged), and
+    recon_global.py (ReconStudy only: approval check and screening configurations). models/capsprom.py,
+    neural_training.py, ReconFit, and pyproject.toml are unchanged, so the Q0 training path is the
+    one of the anchor.
+  plan_check: datasets, locks, and training-file hashes of the prepared plan equal those of the anchor plan (checked at preparation; with_anchor checks them again at decide)
+
+transfer:
+  rule: >-
+    The worker receives the campaign snapshot through the coordinator gate, verified file by
+    file against a SHA-256 manifest. It holds the code at the commit in
+    snapshot/SNAPSHOT_COMMIT (exported with core.autocrlf=false), the configs and manifests,
+    this release, and, for each dataset, only the contract-v2 materialized training file and
+    fold manifest, copied from the pilot Q v2 snapshot (same hashes). No test row, no acquired
+    RegulonDB file, and no other data file is sent.
+  sources:
+    - dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      files: training file and fold manifest, hashes in the plan and in the G3 materialization record
+    - dataset_id: cnnprom-ecoli-sigma70.orig-common-v1
+      files: training file and fold manifest, hashes in the plan and in the G3 materialization record
+      regulondb_derived: true
+      regulondb_limit: training-partition rows only, on bioserver03 (R-152, R-172) and homegpu01 (R-357)
+    - dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      files: training file and fold manifest, hashes in the plan and in the G3 materialization record
+  code: commit 5eb0195 (snapshot), with this release added once authorized
+
+retention:
+  coordinator_outputs: plan_state.json, returned job folders, one MLflow store per lease
+  returned_to_workstation: plan_state.json only; checkpoints and stores stay on the coordinator
+  worker_copies: the snapshot and output folder on homegpu01 (training rows and checkpoints) are removed after the pilot unless the owner decides otherwise
+
+execution_gates:
+  training_enabled: false
