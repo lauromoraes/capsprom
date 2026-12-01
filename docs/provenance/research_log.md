@@ -10911,3 +10911,33 @@ positives come from the reference, negatives from 1990s GenBank clones.
   computes the mean vote times the learned gain. With the gain near N/J (R-408), this is the
   uniform routing of Q3 (R-397), which explains S1g ≈ S2g ≈ Q3. Neither corrected form
   activates the self-attention at the lock on these datasets.
+
+## R-410 · 2026-12-01 · Pilot S v2: S2g pooling weights at initialization, best, and last epoch
+
+- **Request (project owner, 2026-12-01, "Verifique").** Follow the S2g pooling weights over
+  training (limit of R-409, which read only the best epoch).
+- **Available points.** Each fold job keeps `best.pt` (best epoch) and `best.latest.pt`
+  (last epoch); intermediate epochs are not stored, and recording them would need a new,
+  released run. The initialization was rebuilt with the unit's seed; its bias is exactly
+  zero, so its uniform weights do not depend on that reconstruction.
+- **Method.** As in R-409 (bioserver03 CPU, snapshot `f809656`, the pilot's own model path,
+  validation rows of each fold's own inner fold, nothing trained), for the 45 S2g fold jobs
+  at the three points.
+- **Result (median over the 15 fold jobs; Chlamydophila, E. coli, P. putida).**
+  - Epoch: init 0; best 8, 17, 6; last 23, 32, 21.
+  - Normalized entropy `H / log N`: init 1.00000; best 0.99999, 0.99994, 0.99989; last
+    0.99995, 0.99987, 0.99961 (lowest fold 0.99959).
+  - Largest weight times N: init 1.00; best 1.05, 1.12, 1.15; last 1.08, 1.16, 1.28 (worst
+    window over all folds 1.4).
+  - Relative distance between pooled and mean vote: best 0.006, 0.030, 0.026; last 0.013,
+    0.047, 0.065.
+  - Spread of the agreement logits: at most 0.00001 at every point. Spread of the learned
+    bias: 0 at init; best 0.014, 0.028, 0.037; last 0.023, 0.043, 0.074.
+  - Median vote norm: init 0.001 to 0.002; best 0.004 to 0.006; last 0.007 to 0.017.
+  - Learned gain (mean of the two classes): init N/J; best within 3%; last 391, 948, 876
+    (+2%, +7%, +21%).
+- **Reading, descriptive only.** The weights drift monotonically away from uniform, but
+  stay within 1.4 times the uniform weight for every window. The drift comes from the
+  position bias `b`, not from vote agreement, which stays near zero throughout. It grows
+  mostly after the best epoch, during the patience epochs, together with the gain in
+  P. putida. The self-attention never becomes active; R-409's reading holds over training.
