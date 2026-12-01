@@ -11443,3 +11443,43 @@ positives come from the reference, negatives from 1990s GenBank clones.
 
   The plan tests skip without the local stage-1 plan.
 - **State.** The screening has not run. No test partition is read.
+
+## R-430 · 2026-12-01 · Pilot R complete, returned, and decided (F-226)
+
+- **End.** The run started in R-381 wrote exit code 0 at 2026-12-01T10:33:39Z. The plan shows
+  225 of 225 fold jobs completed, and the log has no traceback. Wall time was 1 h 43 min.
+- **Decide and diagnose.** Both ran on the host at about 16:45Z (`diagnose` on CPU, so the
+  GPU held by E8 was not shared). Copied to `outputs/remote_snapshots/modeling_pilot_r_v1/`
+  and checked against the host's `logs/return.sha256`:
+  - `plan_state.json` `233ea3ca…`;
+  - `decide.json` `b89e69ad…`;
+  - `diagnose.json` `2f5a53c0…`;
+  - `run.log` and `exit_code`.
+
+  Checkpoints stay on the host.
+- **Result (F-226).** No arm is promoted. Values are median paired differences over seeds of
+  the 5-fold mean validation MCC, listed as C. pneumoniae / E. coli / P. putida:
+  - R2 − R0: −0.015 / −0.013 / +0.008. R2 has 0.71 of R0's parameters.
+  - R3 − R0: −0.011 / −0.175 / −0.153.
+- **Readings only.**
+  - R1 (RC augmentation) − R0: −0.056 / −0.045 / −0.121.
+  - R2 − R1: +0.034 / +0.024 / +0.124.
+  - R3 − R2: +0.003 / −0.154 / −0.163. R3 has the lock's capacity, but two of three seeds
+    fall to about 0.64 on E. coli and to 0.24 to 0.33 on P. putida. At the lock's learning
+    rate and batch size the doubled stem trains poorly; nothing was re-tuned, as the contract
+    says.
+  - R4 (invariant head) − R2: −0.023 / −0.040 / −0.119.
+- **RC diagnostic (R0 / R2).** Mean |score(x) − score(RC(x))| on validation rows:
+  0.227 / 0.228, 0.162 / 0.163, 0.173 / 0.151. Positives score higher as given than as their
+  RC (+0.26, +0.22, +0.12 for R0), and negatives are near zero. The labels carry orientation:
+  promoters are scored as oriented windows. That fits R1 and R4 losing, since both remove
+  orientation.
+- **Reading.** RC weight sharing keeps MCC within about 0.015 of the lock with 29% fewer
+  parameters, but by the P rule kept for this pilot (R-340) a smaller arm that is not worse
+  is reported, not promoted. Pilot R is an exploratory null. Per the contract it is not
+  expanded, and no E8-form ablation follows from it. These are inner-validation MCCs, never
+  reported as performance.
+- **Registry.** `modeling-pilot-r-v1` is now `completed`.
+- **Retention.** The host copy of the three training files stays in the run tree until the
+  owner decides otherwise (release retention rule).
+- **State.** No test partition was read; no gate changed.
