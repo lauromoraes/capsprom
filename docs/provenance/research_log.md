@@ -10461,3 +10461,31 @@ positives come from the reference, negatives from 1990s GenBank clones.
   changed.
 - **State.** Only fold 0 of the inner folds is scored, and no test partition is read. The
   E16 screening (R-375) waits for this run to end. The readout script is still to be written.
+
+## R-395 · 2026-12-01 · Readout script for the E15 stride screening
+
+- **What.** `scripts/analyze_e15_stride_screening.py` applies the readout that
+  `configs/capsprom_global_recon_stride_screening_v1.yaml` fixed before any of its scores
+  existed (R-386, R-387). The screening is running (R-394), and the script has not read its
+  plan.
+- **Checks.**
+  - The stage-1 plan must hash to the contract pin (`bb1aa87e…`).
+  - The stride plan identity must be that of the contract's 6 configurations on the 30
+    primary datasets, fold 0.
+  - A job without a score stops the readout, as in G3 v3.
+- **Readout.**
+  - The 60 stride-1 controls are compared with stage 1. The contrasts use this run's
+    controls.
+  - For stride 2 and 3, it computes the weighted median of the 60 paired differences.
+    Each pair weighs its dataset's E15 cluster weight divided by 2. The weighted median is
+    the smallest d at which the cumulative weight reaches 0.5.
+  - A stride joins at −0.01 or above.
+  - The unweighted median, the change in trial score per base, the counts, and a sign test
+    are reported but not used to choose.
+- **Proposed space.** The R-383 rule A space, recomputed from the stage-1 plan, with
+  `primary_strides` set by the readout. The report also checks the reference configuration
+  against that space.
+- **Reuse.** `mcc_table` and `sign_test` come from the G3 v3 readout, and `inside` and the
+  rule A readout from the E15 script (R-369), all unchanged.
+- **Tests.** `tests/test_analyze_e15_stride_screening.py` (3 tests; the two that use data
+  skip when the local stage-1 plan is absent). `make check` passes (946 passed, 1 skipped).
