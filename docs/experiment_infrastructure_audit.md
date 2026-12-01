@@ -4,7 +4,9 @@ Scope: the training and evaluation infrastructure (engine, orchestration, driver
 tracking, hardware). Dataset preparation was out of scope and no dataset, partition,
 contract, state file, or gate was changed. No real training job ran; every measurement
 uses seeded synthetic data from `scripts/benchmark_neural_training.py`, on the local
-CPU and, after authorization, on the `bioserver03` GPU. How to add components is in `docs/extension_guide.md`.
+CPU and, after authorization, on the `bioserver03` GPU. How to add components is in
+`docs/extension_guide.md`. Sections 1 to 7 are the record of 2026-11-15; section 8 gives
+the state on 2026-12-01 and marks what has changed since.
 
 ## 1. Infrastructure confirmed
 
@@ -45,10 +47,10 @@ Priority: P1 acted on now, P2 planned, P3 recorded.
 | F15 | Private helpers of `canonical_neural` are imported by four runners | `_exclusive_file_lock`, `_get_or_create_mlflow_run`, `_canonical_training_config`, `_read_fold_assignments` | Renames break the pilot and screening runners | P3, keep names stable; move to a public module only with the next runner |
 | F16 | No dependency was found to cause a concrete failure | `make check` passes on the locked stack | none | P3 |
 
-No learned transformation exists in the current pipelines: every feature encoder is a
-fixed function of one sequence, and the neural input is one-hot. Fold leakage through
-a fitted transform is therefore not possible today; the rule for future ones is in
-`docs/extension_guide.md`.
+On 2026-11-15 no learned transformation existed in the pipelines: every feature encoder
+was a fixed function of one sequence, and the neural input was one-hot. Since R-227 the
+branch models of pilot P fit a vector standardization, per fold and on training rows
+only, through `ModelAdapter.encode` (section 8).
 
 ## 3. Implemented changes
 
@@ -132,7 +134,7 @@ Estimated, not measured:
 
 - For the completed v4 campaign (900 inner folds, 5 h 15 min; 180 final fits, 58 min),
   the measured 4.4 s per avoided process on `bioserver03` extrapolates to about 1.3 h.
-  No real tranche has run with `--in-process` yet (R2).
+  On 2026-11-15 no real tranche had run with `--in-process`; see section 8.
 - GPU utilization during small-dataset folds was not sampled; the 222 MB reserved of
   12 GB only shows that memory is not the limit for M5.
 
@@ -143,7 +145,7 @@ Estimated, not measured:
 | Model-ready file, fold manifest | dataset version | every model, seed, fold | file SHA-256 in the plan |
 | Plan (`plan_state.json`) | contract | every job | contract SHA-256 |
 | Fixed encodings (one-hot, k-mer, physicochemical, future frozen embeddings) | dataset version and encoder config | every seed and fold | dataset SHA-256 plus encoder config hash; one-hot is now cheap enough to recompute |
-| Learned transforms (none today) | fold | that fold only | dataset, config, and fold |
+| Learned transforms (since R-227: the branch-input standardization of pilot P) | fold | that fold only | dataset, config, and fold |
 | Inner fold | dataset, model config, seed, fold | readiness | job key; one MLflow child |
 | Epoch selection (readiness) | dataset, model config, seed | final fit | plan entry |
 | Final fit | dataset, model config, seed | inference | job key; checkpoint SHA-256 |
@@ -178,16 +180,80 @@ Each needs its own decision and a new versioned contract.
 
 ## 7. Remaining plan
 
-- R1. Done on 2026-11-15 (section 4, GPU measurement). Still open: time one real
-  release, which R2 covers.
+Status on 2026-12-01 in brackets; details in section 8.
+
+- R1. Measure on GPU. [Done 2026-11-15, section 4.]
 - R2. Use `--in-process` in the next authorized release and record the wall time
-  against a comparable earlier tranche.
-- R3. If R1 shows idle GPU capacity on small datasets, propose M5.
+  against a comparable earlier tranche. [In use since R-288; no paired timing exists.]
+- R3. If R1 shows idle GPU capacity on small datasets, propose M5. [Superseded by the
+  distributed execution of R-337.]
 - R4. Apply the existing retention rule to `latest` checkpoints of completed, backed-up
-  folds on `bioserver03` (root volume at 89%); deletion needs explicit authorization.
+  folds on `bioserver03`; deletion needs explicit authorization. [Storage moved by
+  R-245; the root volume is still at 86%.]
 - R5. Add the adapter `encode` hook and a fixed-encoding cache when the first model with
-  a non-one-hot input is approved.
+  a non-one-hot input is approved. [Hook done in R-227; cache not built.]
 - R6. Replace the thread dispatch of F10 with process dispatch, or remove it, when
-  multi-worker execution is designed.
+  multi-worker execution is designed. [Open: multi-worker execution now exists and does
+  not use it, so the function can be removed.]
 - R7. Give `bioserver01`, `bioserver02`, and `bionas01` a project key if they are meant
-  to be used; they were not reachable.
+  to be used; they were not reachable. [Open; not rechecked.]
+
+## 8. State on 2026-12-01
+
+Sources: the repository at commit `0377afa`, `docs/provenance/research_log.md`, and a
+read-only query of `bioserver03` and `bioserver04` on 2026-12-01 at 13:56 UTC (`df`,
+`du`, `nvidia-smi`, `uptime`). Nothing was run or written on a remote host for this
+update, and no benchmark was repeated.
+
+Infrastructure:
+
+| Host | Change since 2026-11-15 | State on 2026-12-01 |
+|---|---|---|
+| `bioserver03` | Durable storage is `/mnt/nupeb/dprom` (R-245); `~/workspace` is scratch. A second environment with PyTorch `2.13.0+cu126` was validated (R-344). The host coordinates distributed campaigns (R-337) | Root volume 86% used (60 GB free); `/mnt` 42% used (4.1 TB free); `/mnt/nupeb/dprom` 446 GB; `~/workspace` 37 GB; GPU at 0% with 861 MiB in use; load average 2.8 |
+| `bioserver04` | Durable storage is `/mnt/data/dprom`, with the CPU environment there; G0 runs on this host | Root 44% used; `/mnt/data` 30% used (4.6 TB free); `/mnt/data/dprom` 3.0 GB; idle |
+| `homegpu01` | New intermittent GPU worker, GTX 1080 (R-336, usage policy v4) | Not queried; the log records its pilot S v2 worker as stopped (R-408) |
+| `bioserver01`, `bioserver02`, `bionas01` | none | Not rechecked |
+
+Findings and items that changed:
+
+- F1, R2. `--in-process` is the driver mode of the G1 local releases (R-288). Releases 1
+  and 2 ran 100 inner fits in 16 min 21 s and 10 min 52 s (R-289), and release 3 ran
+  1,800 in 10 h 29 min (R-297). No process-per-fold run of the same releases exists, so
+  the gain on real data is still the extrapolation of section 4. The driver now also
+  accepts a `dataset_ids` list in one release.
+- F8, R5. The registry is the entry point of every model added since: the token and
+  branch variants of pilot P, the Efficient-CapsNet arms, and the reverse-complement
+  CapsProm. `ModelAdapter.encode` exists (R-227) and is supported only by
+  `run_training_with_validation`. Fixed encodings are still not cached.
+- New engine option: `selection_metric` selects the epoch by validation MCC (default)
+  or by validation accuracy (CNNProm orig-pub replay, R-348). It is a contract field
+  and does not change earlier contracts.
+- F10, R6, M5. Multi-worker execution is now a lease protocol between processes on
+  different hosts (`src/capsprom/distributed/`, `specs/distributed_execution.md`,
+  R-337). The thread dispatch `run_canonical_inner_fold_jobs` is still in
+  `canonical_neural.py` and is still called only by one fixture test.
+- F11, R4. The pressure on the root volume of `bioserver03` was confirmed in practice:
+  it reached 94% and 32 GB of checkpoints were deleted, with authorization, before the
+  G3 screening v2; R-245 then moved durable storage. The per-epoch checkpoint writes
+  are unchanged, and M2 is not decided.
+- F13. Cross-host check (R-344): the same code and seeds on the RTX 3060 and the GTX
+  1080 give different history hashes, the same best epoch, and a CNNProm validation MCC
+  of 0.778502 against 0.781446. Bit equality holds within one host and build, not
+  across GPU architectures; the paired-block rule of R-337 keeps both arms of a
+  comparison on one host.
+- F15. `canonical_neural` is now imported by 13 modules, against four runners on
+  2026-11-15. Its private helpers are a shared interface in practice; moving them to a
+  public module is no longer premature under the three-workflow rule.
+- Benchmark reuse: `scripts/benchmark_neural_training.py` validated the cu126
+  environments. With 8,000 rows and 3 epochs, `homegpu01` took 1.98 s per epoch for
+  CapsProm and 0.54 s for CNNProm (R-336); the `bioserver03` figures of R-344 were taken
+  with the GPU shared and are not a clean measure.
+
+Still open, in order of expected value:
+
+1. Decide M2 (checkpoint every N epochs) with a measurement on `/mnt/nupeb/dprom`
+   against the root SSD. Checkpoint I/O is the largest unaddressed cost found here.
+2. Move the shared helpers of `canonical_neural` to a public module (F15).
+3. Remove `run_canonical_inner_fold_jobs` and its fixture test (R6).
+4. Build the fixed-encoding cache only when a frozen-embedding model is approved (R5).
+5. M1, M3, and M4 are undecided and no contract uses them.
