@@ -1,0 +1,80 @@
+# Final-fit release for configs/g0_local_grid_v2.yaml (log R-377). Once authorized it opens
+# only final_fits_enabled of that contract, through
+# scripts/run_g0_grid.py final --contract configs/g0_local_grid_v2.yaml --release <this file>.
+# capsprom.g0_grid.gate (recon_global.check_release) refuses it while the gate below is false,
+# and refuses any release that opens another gate as well. It replaces the v1 final-fit draft
+# (configs/g0_local_grid_v1_final_release_v1.yaml, R-365), which is superseded and never run.
+release:
+  name: g0-local-grid-v2-final-release-v1
+  version: 1.0.0
+  status: draft
+  drafted_on: '2026-12-01'
+  research_log: R-377
+
+scope:
+  g0_contract: configs/g0_local_grid_v2.yaml
+  g0_contract_sha256: 065b95c629f3e9ff756b9db55b16c39e81d68f68f95d2e855b028ab3e53eb6c9
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  grid_release: configs/g0_local_grid_v2_grid_release_v1.yaml
+  grid_release_sha256: 1832da7a7734e7b000bdd780e89f8098ae1991f0c5a5922dbed900192aaa7d29
+  grid_ledger: /mnt/data/dprom/g0_local_grid_v2/outputs/grid/ledger.json (complete, R-374)
+  grid_ledger_sha256: a377224aef8c5306815f7ca78205b7ed0835a07c50b5ccdb2c9fae50bfcdab9a
+  reference_ledger: /mnt/data/dprom/g0_local_grid_v1/outputs/grid/ledger.json (read only)
+  reference_ledger_sha256: 9727dc2286362af7d8935c435b3496ae4c1183173c80cd3834078d34eba00c85
+  stage: final fits only, prokaryotic domain; no grid trial, no eukaryotic dataset, no test evaluation
+  datasets: all 36 of training contract v2, in contract order
+  fits: >-
+    both family locks of every dataset, as the runner derives them: the v2 logistic regression
+    lock from the v2 grid ledger, once with seed 42 (deterministic), and the v1 XGBoost lock
+    from the reference ledger, with the ten run seeds [13, 29, 42, 71, 101, 137, 173, 211, 251,
+    293]; 36 x (1 + 10) = 396 fits on all training rows, no early stopping, strategy A only.
+    The runner recomputes the locks only after the 144 trials shared with v1 reproduce the v1
+    fold MCCs exactly (check_reference), as they did in R-374
+  host: bioserver04, CPU only
+  code: >-
+    commit 1ce426f58adff7923003f278529332c0ac10fc74, the LF archive on the host in
+    /mnt/data/dprom/g0_local_grid_v2/repo-1ce426f that ran the grid (R-370, R-374). The
+    contract, src/capsprom/g0_grid.py, scripts/run_g0_grid.py, the pins, and the requirements
+    lock are byte-identical between that commit and the one that drafts this release;
+    recon_global differs only in ReconStudy (R-372), not in check_release, which the G0 gate
+    uses. This file is copied next to the archive and its hash is checked on the host first.
+  environment: /mnt/data/dprom/envs/capsprom-py313 (R-354)
+  data: the 36 training files and fold manifests in the v2 tree, checked against the materialization record by load_g0_grid before the first fit; no test file is on the host
+  output_root: /mnt/data/dprom/g0_local_grid_v2/outputs (models under final/<dataset>/<family>/seed-<s>.joblib, plan final/plan.json)
+  tracking_uri: sqlite:////mnt/data/dprom/g0_local_grid_v2/mlflow.db (the grid's store; final fits are logged as their own runs)
+  workers: one job at a time, as in the contract; XGBoost 8 threads, logistic regression 1
+  start_condition: >-
+    the v2 grid ledger and the v1 reference ledger on the host still have the hashes above
+    (the runner pins both in the final plan and stops if the grid ledger changes), no other
+    training job runs on bioserver04, and the v1 final-fit release (R-365) is not run
+  estimated_cpu_time: minutes (the v1 grid of 2,880 fold fits took 0.11 h wall, R-364); per-fit wall and CPU time are recorded
+  checkpoints: the final plan is rewritten atomically after each fit; a stopped run resumes at the next pending job
+
+operations:
+  policy: >-
+    configs/capsprom_remote_usage_policy_v4.yaml and the bioserver04 storage rule
+    (/mnt/data/dprom persists; ~/workspace is scratch), as for the grid releases (R-360, R-374)
+  launcher: disconnect-safe (setsid nohup), writing its exit code to logs/final_exit_code in /mnt/data/dprom/g0_local_grid_v2
+  command: >-
+    cd /mnt/data/dprom/g0_local_grid_v2/repo-1ce426f &&
+    PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_g0_grid.py final
+    --contract configs/g0_local_grid_v2.yaml --release configs/g0_local_grid_v2_final_release_v1.yaml
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: process stopped, exit code zero, 396 of 396 jobs completed in final/plan.json, each with a model hash, and the hashes of the returned files checked
+
+retention:
+  host_outputs: the final plan, the 396 models, and the MLflow store, in /mnt/data/dprom/g0_local_grid_v2
+  returned_to_workstation: the final plan and the MLflow store, checksum-verified, under outputs/remote_snapshots/g0_local_grid_v2/; the models stay on the host for the test step
+  host_copy_of_training_rows: kept with the run folder unless the owner decides otherwise
+
+analysis_after_return: >-
+  Per-dataset cost of the final fits next to the grid budget (18 configurations per dataset,
+  the adaptive step disclosed). The models feed the G0 test scoring, which belongs with the G1
+  and G3 test step and needs its own release under test_evaluation_enabled; nothing here reads
+  a test partition.
+
+execution_gates:
+  final_fits_enabled: false

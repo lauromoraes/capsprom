@@ -10051,3 +10051,22 @@ positives come from the reference, negatives from 1990s GenBank clones.
     inference paragraph of Part 4.
   - `specs/model_group_selection_protocol_v2.md`: the contrasts table and the Holm rules.
 - **State.** No contract, code, run, or gate changed.
+
+## R-377 · 2026-12-01 · Draft release for the G0 v2 final fits
+
+- **Request (project owner, 2026-12-01, "Draft the release").** Drafted
+  `configs/g0_local_grid_v2_final_release_v1.yaml`, `status: draft`, opening only
+  `final_fits_enabled` of the G0 v2 contract (`065b95c6…`).
+- **Scope.** Both family locks of all 36 prokaryotic datasets on all training rows: the v2
+  logistic regression lock once with seed 42, and the v1 XGBoost lock with the ten run seeds;
+  396 fits, strategy A only, no test file. It pins the grid release (`1832da7a…`), the
+  returned v2 grid ledger (`a377224a…`), and the v1 reference ledger (`9727dc22…`); the runner
+  pins both ledgers in the final plan.
+- **Code.** The archive of `1ce426f` already on bioserver04 runs it. Since that commit only
+  `recon_global.ReconStudy` changed (R-372); `check_release`, the runner, the contract, and
+  the lock are byte-identical, so no new archive is needed.
+- **Supersedes.** The v1 final-fit draft (R-365) stays a draft and is never authorized.
+- **Test.** `tests/test_g0_local_grid_v2.py` checks the pins, the returned ledger hash when
+  present, and that the release opens `final_fits_enabled` alone.
+- **State.** No gate opened; nothing was fitted and no test file was read. The run needs the
+  owner's authorization.
