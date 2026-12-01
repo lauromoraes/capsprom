@@ -10617,7 +10617,7 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **To start.** The owner authorizes the release; it is committed and copied to
   `snapshot/configs/`; the campaign is registered from `register.json` and opened; a worker loop
   on homegpu01 is launched as a registered persistent job.
-- **State.** Nothing trained or sent to a worker; no gate opened. `make check`: 1001 passed, 1 skipped.
+- **State.** Nothing trained or sent to a worker; no gate opened.
 
 ## R-400 · 2026-12-01 · Pilot S release authorized; campaign opened; homegpu01 worker launched
 
