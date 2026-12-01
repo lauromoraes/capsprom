@@ -1,0 +1,87 @@
+# Screening release for configs/cnn_global_recon_residual_screening_v1.yaml (E16 targeted
+# residual stem screening, logs R-423, R-437). Once authorized it opens only
+# screening_enabled of that contract, through scripts/run_global_recon_study.py screen
+# --study configs/cnn_global_recon_residual_screening_v1.yaml --release <this file>.
+# DRAFT ON A DRAFT: the contract has no configurations block yet (it is completed from the
+# E16 rule A readout) and is not approved, so its hash, the member list, and the fit count
+# below are PENDING. recon_global.ReconStudy.gate refuses this release until the contract
+# is approved and the hash below is the completed contract's.
+release:
+  name: cnn-global-recon-residual-screening-v1-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-01'
+  research_log: R-437
+
+scope:
+  study_contract: configs/cnn_global_recon_residual_screening_v1.yaml
+  study_contract_sha256: PENDING, the hash of the completed and approved contract
+  e16_study_contract_sha256: c1e7dc5efbfd3f52d82e125a5a818c173e9b4b64ffe9a12c6b3f21b654983ac2
+  e15_study_contract_sha256: 73ae6aa1cbb6d69526312485bdaa960d19875ee83f55e41e362fcb44f0344d6d
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_release: configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json (R-270)
+  model: cnnprom_layered with stem_residual_blocks (src/capsprom/models/cnnprom.py:CnnPromLayered, R-417)
+  configurations: >-
+    PENDING, the contract's configurations block: each member of the E16 rule A lean set
+    with 0, 1, and 2 residual stem blocks (scripts/analyze_e16_residual_screening.py,
+    configurations)
+  datasets: the 30 primary recon identities; the 6 sensitivity identities are not screened
+  folds: train on inner folds 1 to 4, score inner fold 0; no test file is opened
+  seed: 42
+  epoch_rule: maximum 50 epochs, patience 15; the score is the best fold-0 inner MCC
+  maximum_fits: PENDING, 90 per member of the lean set (3 values x 30 datasets); at least 720 if the lean set has 8 members; no cap (R-423)
+  host: bioserver03
+  device: cuda
+  allocator: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True from the start, as for E15 (R-250, R-326); it changes no arithmetic
+  run_folder: /mnt/nupeb/dprom/capsprom_global_recon_v1 (R-270), shared with E15
+  run_order: plan order, configuration by configuration, datasets in contract order
+  start_condition: >-
+    The E16 stage-1 screening (R-407) has ended and been returned and read by rule A; the
+    contract is completed from that readout and approved; no other job holds the RTX 3060
+    and no process runs from the run folder. The E15 residual screening (R-427) is queued
+    before it; the order between the two is the owner's.
+  estimated_gpu_hours: >-
+    PENDING, from the E16 stage-1 rate once measured: 90 fits per member, with the
+    two-block arms of wide first layers (up to 512 filters, 1.57 M parameters per block)
+    costing the most.
+  memory: >-
+    The largest arm (the member with the widest first layer, two blocks) is checked by a
+    one-batch forward and backward on the host GPU at its batch size before the launch; if
+    it does not fit in the RTX 3060, the run is not started and the owner is told.
+  output: outputs/cnn_global_recon_residual_screening_v1/screening inside the run folder, with the MLflow store outputs/cnn_global_recon_residual_screening_v1/mlflow.db
+
+transfer:
+  data: none; the materialized files are already in the run folder (R-270), and each fit checks its training file and fold manifest against the hashes read when the run starts
+  code: >-
+    The committed tree that authorizes this release, sent as an LF git archive and verified
+    file by file by SHA-256 into the run folder, only while no process runs from that
+    folder. That tree must hold the residual stem code of R-417 (b9d3bc2 or later) and the
+    completed contract.
+  precheck: before the start, every training file and fold manifest of the 30 identities is hashed on the host against the materialization record, and the release is checked by ReconStudy.gate
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe (nohup setsid), writing its exit code to logs/e16_residual_screening_exit_code
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  resume: the plan is rewritten atomically after each fit; a stopped run is resumed with the same command, and completed or failed jobs are never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, plan.json with every job completed or failed, and its hash checked on return
+
+retention:
+  host_outputs: plan.json, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: plan.json and the MLflow store, checksum-verified; checkpoints stay on the host
+
+analysis_after_return: >-
+  scripts/analyze_e16_residual_screening.py (R-435) with the readout fixed in the contract:
+  the B = 0 controls against the pinned E16 stage-1 plan, then for B = 1 and 2 the
+  cluster-weighted median of the paired differences against B = 0, admitted at -0.01 or
+  above. The admitted values and the rule A space then go to the E16 study contract v3
+  (R-431) for owner approval, before any E16 search release.
+
+execution_gates:
+  screening_enabled: false
+  search_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

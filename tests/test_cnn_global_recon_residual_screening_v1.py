@@ -47,3 +47,27 @@ def test_it_loads_as_an_e16_draft_without_configurations_and_opens_nothing():
     assert not any(CONTRACT["execution_gates"].values())
     with pytest.raises(ValueError, match="not approved"):
         study.gate("screening_enabled", None)
+
+
+def test_release_draft_waits_for_the_completed_contract(tmp_path):
+    path = ROOT / "configs/cnn_global_recon_residual_screening_v1_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    assert scope["study_contract"] == "configs/cnn_global_recon_residual_screening_v1.yaml"
+    assert scope["e16_study_contract_sha256"] == CONTRACT["inherits"]["e16_study_sha256"]
+    assert scope["e15_study_contract_sha256"] == CONTRACT["inherits"]["e15_study_sha256"]
+    assert scope["training_contract_sha256"] == CONTRACT["inherits"]["training_contract_sha256"]
+    if "configurations" not in CONTRACT:  # the contract is still a draft
+        assert release["release"]["status"] == "draft_pending_owner_authorization"
+        assert scope["study_contract_sha256"].startswith("PENDING") and scope["maximum_fits"].startswith("PENDING")
+        assert not any(release["execution_gates"].values())
+        release["execution_gates"]["screening_enabled"] = True
+        opened = tmp_path / "release.yaml"
+        opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+        study = load_study(PATH, ROOT)
+        with pytest.raises(ValueError, match="not approved"):
+            study.gate("screening_enabled", opened)
+        from capsprom.recon_global import check_release
+
+        with pytest.raises(ValueError, match="different contract"):
+            check_release(opened, "study_contract_sha256", study.sha256, "screening_enabled")

@@ -11733,3 +11733,25 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **State.** Nothing was trained, and no contract, gate, or result changed. Each fix needs an
   owner decision and new versioned contracts.
 
+## R-437 · 2026-12-01 · E16 residual stem screening release drafted (on a draft contract)
+
+- **Request.** The owner asked for a draft of the release for the E16 residual screening.
+- **Release.** `configs/cnn_global_recon_residual_screening_v1_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, every gate false. It follows the E15 residual release
+  (R-426, R-427).
+  - **Pins.** E16 v2 (`c1e7dc5e…`), E15 v1, and the training contract.
+  - **Launch checks.** As for E15: the CUDA allocator, the code tree at or after `b9d3bc2`,
+    the data precheck, and the one-batch memory check. Here the memory check is for the
+    member with the widest first layer at two blocks.
+  - **Readout.** `scripts/analyze_e16_residual_screening.py` (R-435).
+- **Draft on a draft.** The contract (R-423) has no configurations yet and is not approved.
+  The contract hash, the configurations, the fit count (90 per lean member, at least 720
+  with 8 members, no cap), and the time estimate are PENDING. They are filled in once the
+  contract is completed from the E16 rule A readout and approved.
+- **Start condition.** The E16 stage-1 screening is returned and read, the contract is
+  completed and approved, and the GPU and the run folder are free. The E15 residual
+  screening is queued before it; the order between them is the owner's.
+- **Tests.** One test was added to `tests/test_cnn_global_recon_residual_screening_v1.py`. It
+  checks the pins against the contract and, while the contract is a draft, that the release
+  is PENDING and opens nothing. Even with its gate opened, the release is refused, both
+  because the contract is not approved and because it targets a different contract hash.
