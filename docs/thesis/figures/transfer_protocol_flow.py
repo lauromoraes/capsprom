@@ -144,10 +144,13 @@ def padlock(x, y, color=RED):
     rect(x, y + 5, 12, 8.5, fill=color, stroke=color, sw=1, rx=1.5)
 
 
-def folds(x, y, prefix, color, fill):
+def folds(x, y, prefix, color, fill, hollow=None):
+    """Five inner folds numbered from 0, as in the specs; fold `hollow` is drawn dashed."""
     for i in range(5):
-        rect(x + i * 25, y, 22, 14, fill=fill, stroke=color, sw=0.9, rx=2)
-        text(x + i * 25 + 11, y + 10.6, f"{prefix}{i + 1}", size=BODY, anchor="middle", color=color,
+        dash = "2 1.5" if i == hollow else None
+        rect(x + i * 25, y, 22, 14, fill="#FFFFFF" if i == hollow else fill, stroke=color, sw=0.9, rx=2,
+             dash=dash)
+        text(x + i * 25 + 11, y + 10.6, f"{prefix}{i}", size=BODY, anchor="middle", color=color,
              weight="bold")
 
 
@@ -181,10 +184,8 @@ text(232, 24, "Transferência de pesos")
 config_flow([(366, 20), (396, 20)])
 text(402, 24, "Configuração ou regra de exclusão")
 
-rect(14, 33, 30, 14, fill="#FFFFFF", stroke=GRAY, dash="1.5 2.5", sw=1.1, rx=2)
-text(50, 44, "Decisão em aberto")
-barrier(196, 35, 30, 10)
-text(232, 44, "Barreira (exclusão ou abertura do teste)")
+barrier(14, 35, 30, 10)
+text(50, 44, "Barreira (exclusão ou abertura do teste)")
 text(452, 44, "G3 e G1: mesmo protocolo")
 
 text(14, 66, "**D** = dataset-alvo · **C** = cluster de dependência de D · **G3** = CapsProm · "
@@ -218,14 +219,14 @@ lines(198, 240, ["vizinhança com C: só", "critério de exclusão"], color=PURP
 data_flow([(318, 155), (332, 155)])
 rect(332, 116, 158, 124, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
 text(411, 132, "Pré-treino (G3 ou G1)", size=HEAD, weight="bold", anchor="middle")
-text(411, 148, "5 folds internos do pool", anchor="middle", color=GRAY)
-folds(349, 155, "P", TEAL, L_TEAL)
-text(411, 186, "época escolhida só no pool", anchor="middle", color=GRAY)
-box(340, 194, 142, 38, None, ["**M-8** · em aberto: regra de", "época e orçamento de épocas"],
-    fill="#FFFFFF", stroke=GRAY, dash="1.5 2.5", sw=1.1, row_color=INK)
+text(411, 148, "folds do pool: treino em P1–P4", anchor="middle", color=GRAY)
+folds(349, 155, "P", TEAL, L_TEAL, hollow=0)
+lines(411, 186, ["validação em P0: melhor MCC", "um ajuste, sem refit", "teto 20 épocas, paciência 5", "desvio declarado da regra A"],
+      anchor="middle", color=GRAY)
 
 data_flow([(490, 177), (504, 177)])
-box(504, 146, 86, 62, "Checkpoint", ["θ_{0}(D, s, g)", "um por alvo ×", "semente × grupo"], fill=L_ORANGE, stroke=ORANGE)
+box(504, 146, 86, 62, "Checkpoint", ["θ_{0}(D, s, g)", "um por alvo ×", "semente × grupo"],
+    fill=L_ORANGE, stroke=ORANGE)
 
 box(262, 270, 214, 74, "Arquitetura por alvo e grupo",
     ["G3: fixada pela busca interna em D", "G1: publicada, aplicável a D",
@@ -234,7 +235,7 @@ config_flow([(411, 270), (411, 242)])
 text(404, 260, "só configuração", color=PURPLE, style="italic", anchor="end")
 text(369, 340, "nenhuma amostra nem peso de D", color=PURPLE, style="italic", anchor="middle")
 
-lines(500, 228, ["Cada uma das 10", "sementes repete o", "fluxo completo,", "inclusive o", "pré-treino."],
+lines(500, 228, ["Cada uma das 10", "sementes repete o", "fluxo completo,", "inclusive o", "pré-treino. Alvos", "de C com lock igual", "compartilham θ_{0}."],
       color=MUTED, style="italic")
 
 # ---------------------------------------------------------------- panel B
@@ -247,8 +248,8 @@ data_flow([(74, 510), (74, 529), (138, 529)])
 
 box(140, 396, 160, 54, "Fine-tuning", ["inicialização: θ_{0}(D, s, g)", "mesmo alvo, semente e grupo"],
     fill=L_ORANGE, stroke=ORANGE)
-box(140, 456, 160, 44, None, ["**M-8c** · em aberto: camadas a", "ajustar e taxa de aprendizado"],
-    stroke=GRAY, dash="1.5 2.5", sw=1.1, row_color=INK)
+box(140, 456, 160, 44, None, ["todas as camadas; taxa, lote e", "otimizador do lock, estado novo"],
+    fill=L_ORANGE, stroke=ORANGE)
 box(140, 508, 160, 42, "Local", ["inicialização aleatória"], fill=L_GRAY)
 
 data_flow([(300, 423), (316, 423)])
@@ -312,11 +313,11 @@ add(f'<line x1="18" y1="{TY}" x2="390" y2="{TY}" stroke="{BOX_LINE}" stroke-widt
 text(22, TY - 6, "Contraste", weight="bold")
 text(176, TY - 6, "Pergunta científica", weight="bold")
 rows = [
-    (1, INK, ["Fine-tuning × local,", "dentro de cada grupo"],
+    (1, INK, ["**Descritivo:** fine-tuning", "× local, em cada grupo"],
      ["O pré-treino com dados de outros", "organismos acrescenta valor ao", "treino no alvo?"]),
     (2, NAVY, ["**Primário:** G3 × G1,", "ambos com fine-tuning"],
      ["O CapsProm supera o CNNProm", "sob o mesmo protocolo de", "transferência?"]),
-    (3, TEAL, ["**Secundário:** zero-shot", "em `recon` de D"],
+    (3, TEAL, ["**Secundário:** G3 × G1", "zero-shot, `recon` de D"],
      ["Até que ponto os pesos pré-treinados", "generalizam para o alvo sem", "ajuste local?"]),
 ]
 y = TY + 16
@@ -329,7 +330,7 @@ text(398, 820, "Nenhuma seta volta do teste para", color=MUTED, style="italic")
 text(398, 833.5, "decisões de treino ou de seleção.", color=MUTED, style="italic")
 lines(398, 856, ["Regras: simetria R-173; doadores R-181;", "controles R-163; exclusão v3 R-219;",
                  "folds do pool R-214; arquitetura R-186;", "sementes R-183; refit A/C R-189;",
-                 "zero-shot R-185."], lead=13, color=MUTED)
+                 "zero-shot R-185; M-8 R-232;", "famílias de Holm R-379."], lead=13, color=MUTED)
 
 # ---------------------------------------------------------------- cross-panel routes, drawn last
 # Checkpoint -> right lane -> fine-tuning init (B) and zero-shot test (C).
