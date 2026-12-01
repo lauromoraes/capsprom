@@ -78,7 +78,8 @@ criterion do not (`specs/cnnprom_published_architecture_baseline.md`, caveats 1 
 | Physicochemical-table CapsProm (frozen, initialized) | Biological prior on the token representation | Ablation | Three-arm design (same spec) | Encoder only | No |
 | Multi-branch CapsProm | A second input beside the sequence | Ablation, possibly a candidate variant | Interface requirement (`specs/feature_architecture.md`) | Feature builder only | No |
 | Efficient-CapsNet arms Q1 to Q4 and Q3m | Depthwise-separable primary capsules and self-attention routing (Mazzia et al. 2021) at the G3 lock | Pilot arm; ablation at the lock if promoted | R-332 (pilot first, owner 2026-11-30) | `capsprom_efficient.py`; contract draft `configs/modeling_pilot_q_v1.yaml` | No |
-| Corrected Efficient-CapsNet arms S1, S2, S2L | Bounded vote sum and attention pooling over input capsules at the G3 lock | Pilot arm; ablation at the lock if promoted | R-397, R-398 (owner 2026-12-01) | `capsprom_efficient.py`; contract draft `configs/modeling_pilot_s_v1.yaml` | No |
+| Corrected Efficient-CapsNet arms S1, S2, S2L | Bounded vote sum and attention pooling over input capsules at the G3 lock | Pilot arm; paused after 20 of 135 jobs (R-401) | R-397, R-398 (owner 2026-12-01) | `capsprom_efficient.py`; `configs/modeling_pilot_s_v1.yaml` | No |
+| Corrected Efficient-CapsNet arms with learned gain S1g, S2g | S1 and S2 with a learned per-class gain on the class-capsule input | Pilot arm; ablation at the lock if promoted | R-401, R-402 (owner 2026-12-01) | `capsprom_efficient.py`; contract draft `configs/modeling_pilot_s_v2.yaml` | No |
 | SparseCapsProm, A-CapsProm | Proposed extensions | Not defined | Listed in `specs/project_spec.md` and the roadmap | No | No |
 | Fine-tuned DNA-BERT | Baseline classifier | Common protocol | Listed; role boundary in `specs/feature_architecture.md` | Feature encoder only | No |
 | iPro-MP | Baseline | Common protocol | Released weights excluded on every build-v6 test set (E12, R-160) | No | No |
@@ -336,6 +337,18 @@ unchanged.
   form); tests whether the correction recovers Q1.
 
 S1 and S2 have the parameters of Q3, S2L those of Q1.
+
+Pilot S v1 was paused after 20 of 135 fold jobs (R-401). Both corrections put `s[j]` on the scale
+of one vote; Adam's step does not depend on the gradient scale, so at the lock's learning rate the
+class capsules moved about `N / J` times more slowly than in Q3, and the arms underfit (last
+training loss 0.11 to 0.19 against about 0.016 for Q3 on Chlamydophila). Approved by the owner on
+2026-12-01 (R-402):
+
+- **S1g `capsprom_effcaps_mean_gain`, S2g `capsprom_effcaps_pool_gain`.** S1 and S2 with `s[j]`
+  multiplied by a learned gain `exp(g[j])` before the squash, `g[j]` initialized at `log(N / J)`.
+  At initialization S1g equals Q3 exactly and S2g equals Q3 under uniform couplings; the log form
+  lets Adam change the gain by a ratio, and training can lower it if the sum saturates. Two
+  parameters more than Q3. S2L is not carried over.
 
 ### Reverse-complement equivariant arms (pilot R, R-338)
 
@@ -834,6 +847,11 @@ the reference configuration and training rows, so it depends on none of E0 to E2
 - **Limits.** The corrections were chosen after reading pilot Q v2 on the same datasets (inner
   folds only), so a promotion here is weaker evidence than one in pilot Q; it is confirmed only
   by the 36-dataset ablation at the lock.
+- **v1 paused, v2 drafted.** v1 ran 20 of 135 fold jobs and was paused by the owner (R-401).
+  v2 (`configs/modeling_pilot_s_v2.yaml`, R-402) keeps datasets, seeds, folds, anchor, training
+  rules, and the promotion rule, and replaces the arms by S1g and S2g: 90 fits. Its design also
+  follows a reading of 20 v1 jobs, which weakens a promotion further; the v1 jobs are reported
+  descriptively and never pooled with v2.
 
 ### Modeling pilot R (design approved, execution blocked)
 

@@ -10669,3 +10669,28 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Status.** Campaign paused, not closed. Any revision is a new contract version designed after
   reading these 20 jobs, on the same datasets (forking paths; R-398 note applies with more force).
 - **Registry.** `modeling-pilot-s-v1-worker-homegpu01-1` set to `stopped`, exit code 0.
+
+## R-402 · 2026-12-01 · Pilot S v2 (learned gain) approved and drafted
+
+- **Decision (project owner, 2026-12-01, "Ganho aprendido (S v2)").** Of the options proposed in
+  chat after R-401 (learned gain, fixed `J / sqrt(N)` scale, close pilot S as a null, a tuned
+  learning rate), the learned gain, as a new contract version.
+- **Arms.** S1g `capsprom_effcaps_mean_gain` and S2g `capsprom_effcaps_pool_gain`: S1 and S2 with
+  `s[j]` multiplied by `exp(g[j])` before the squash, `g[j]` a trainable scalar per class
+  initialized at `log(N / J)`. S1g equals Q3 at initialization; S2g equals Q3 under uniform
+  couplings. S2L is not carried over (the proposal named S1 and S2).
+- **Code.** `src/capsprom/models/capsprom_efficient.py`: `SelfAttentionRoutingCapsules` takes
+  `gain` (refused with the reference aggregation); `GAIN_MODELS`; the parameter formula adds one
+  per class. S1, S2, S2L and Q1 to Q4 are unchanged. `src/capsprom/modeling_pilot_q.py`: arms
+  S1g and S2g as a third arm list.
+- **Contract.** `configs/modeling_pilot_s_v2.yaml`, status
+  `draft_design_approved_execution_blocked`, every gate false; supersedes v1 (`c101425b…`);
+  same datasets, seeds, folds, anchor (pilot Q v2 Q0, `85a1e788…`), training rules, and promotion
+  rule; 90 fits on homegpu01. The v1 campaign stays paused; its 20 jobs are reported
+  descriptively and never pooled with v2.
+- **Spec.** `specs/modeling_methodology.md`: roster rows, Part 2 and Part 4 pilot S sections.
+- **Tests.** `tests/test_capsprom_efficient.py` (S1g starts as the reference sum and its gain gets
+  a gradient; S2g formula; gain refused without a bounded aggregation; primary capsules and
+  parameter counts against S1 and S2; the parametrized tests cover both names) and
+  `tests/test_modeling_pilot_s_v2.py` (only the arms change from v1; the contract loads).
+- **State.** Nothing trained or sent. `make check`: 986 passed, 1 skipped. Pending: snapshot, plan, and release for v2.

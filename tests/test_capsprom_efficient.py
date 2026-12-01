@@ -257,3 +257,47 @@ def test_pilot_s_arms_reuse_the_primary_capsules_of_q1_and_q3():
 def test_unknown_aggregation_is_refused():
     with pytest.raises(ValueError, match="aggregation"):
         SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="sum")
+
+
+def test_mean_gain_starts_as_the_reference_sum_and_learns_its_scale():
+    torch.manual_seed(4)
+    reference = SelfAttentionRoutingCapsules(5, 3, 2, 4)
+    gained = SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="mean", gain=True)
+    gained.load_state_dict({**reference.state_dict(), "log_gain": gained.log_gain.detach().clone()})
+    assert torch.allclose(gained.log_gain, torch.full((2,), math.log(5 / 2)))
+    inputs = torch.randn(3, 5, 3)
+    assert torch.allclose(gained(inputs), reference(inputs), atol=1e-6)
+    gained(inputs).norm(dim=-1).sum().backward()
+    assert gained.log_gain.grad is not None and gained.log_gain.grad.abs().sum() > 0
+
+
+def test_pool_gain_scales_the_pooled_vote_by_exp_of_the_gain():
+    torch.manual_seed(5)
+    pool = SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="pool")
+    gained = SelfAttentionRoutingCapsules(5, 3, 2, 4, aggregation="pool", gain=True)
+    with torch.no_grad():
+        gained.weight.copy_(pool.weight)
+        gained.log_gain.copy_(torch.tensor([0.3, -1.2]))
+    inputs = torch.randn(3, 5, 3)
+    votes = torch.einsum("bid,ijdo->bjio", inputs, pool.weight)
+    logits = (votes * votes.mean(dim=2, keepdim=True)).sum(-1) / 2.0
+    total = (logits.softmax(dim=2).unsqueeze(-1) * votes).sum(2) * torch.tensor([0.3, -1.2]).exp().view(1, 2, 1)
+    assert torch.allclose(gained(inputs), squash(total), atol=1e-6)
+
+
+def test_gain_needs_a_bounded_aggregation():
+    with pytest.raises(ValueError, match="gain"):
+        SelfAttentionRoutingCapsules(5, 3, 2, 4, gain=True)
+
+
+def test_gain_arms_extend_s1_and_s2_by_one_parameter_per_class():
+    one_hot = encode_one_hot(_sequences(3, 8), 81)
+    for name, base in (("capsprom_effcaps_mean_gain", "capsprom_effcaps_mean"),
+                       ("capsprom_effcaps_pool_gain", "capsprom_effcaps_pool")):
+        torch.manual_seed(9)
+        arm = build_efficient(name, STRIDED)
+        torch.manual_seed(9)
+        reference = build_efficient(base, STRIDED)
+        assert torch.allclose(arm.primary_capsules(one_hot), reference.primary_capsules(one_hot))
+        assert efficient_parameter_count(name, STRIDED) == efficient_parameter_count(base, STRIDED) + 2
+        assert torch.allclose(arm.digit_capsules.log_gain.exp(), torch.full((2,), STRIDED.primary_capsules / 2))

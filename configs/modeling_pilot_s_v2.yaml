@@ -1,0 +1,121 @@
+# Modeling pilot S v2: corrected Efficient-CapsNet routing with a learned gain, at the local G3
+# locks of the three pilot-P datasets (specs/modeling_methodology.md, Part 2 "Corrected
+# Efficient-CapsNet routing" and Part 4 "Modeling pilot S"; R-401, R-402). Pilot S v1 bounded the
+# vote sum (S1: mean; S2: attention pooling) and was paused after 20 of 135 fold jobs (R-401): the
+# bound put s[j] on the scale of one vote, so with Adam at the lock's learning rate the class
+# capsules learned about N / J times more slowly than in Q3 and underfit. S1g and S2g multiply s[j]
+# by a learned gain exp(g[j]), g[j] initialized at log(N / J), so each arm starts as Q3. The owner
+# approved the design on 2026-12-01. Draft: no release, every gate closed.
+# tests/test_modeling_pilot_s_v2.py checks the shared science against pilot S v1.
+contract:
+  name: modeling-pilot-s-v2
+  version: 0.1.0
+  status: draft_design_approved_execution_blocked
+  drafted_on: '2026-12-01'
+  design_approved_on: '2026-12-01'
+  approved_by: project_owner
+  approval_log: R-402
+  diagnostic_log: R-397, R-401
+  supersedes: configs/modeling_pilot_s_v1.yaml
+  supersedes_sha256: c101425bba515f0f5ca07fd4caf4de1a8a313e48ea78990f22606be5ffbf2ced
+  change_from_v1: arms only (S1g and S2g, the S1 and S2 aggregations with a learned per-class gain); S2L is not carried over; datasets, seeds, folds, anchor, training rules, and the promotion rule are those of v1
+  specification: specs/modeling_methodology.md (Part 2 "Corrected Efficient-CapsNet routing", Part 4 "Modeling pilot S"; M-10, M-17)
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: exploratory screen of corrected self-attention routing at the G3 lock; selects nothing for the primary contrasts
+  architecture_source: Mazzia, Salvetti, Chiaberge (2021), Efficient-CapsNet, Scientific Reports 11:14634, with the corrections of R-397 and R-401
+  forking_paths_note: the corrections were chosen after reading pilot Q v2 and 20 fold jobs of pilot S v1 on these three datasets (inner folds only); a promoted arm is confirmed only by the 36-dataset ablation at the lock
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  precedent: configs/modeling_pilot_s_v1.yaml
+  precedent_sha256: c101425bba515f0f5ca07fd4caf4de1a8a313e48ea78990f22606be5ffbf2ced
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+anchor:
+  arm: Q0
+  plan_state: outputs/remote_snapshots/modeling_pilot_q_v2/plan_state.json
+  plan_state_sha256: 85a1e788cefef3b91472395075a334a64b199830e79677c9f050bbefcf03bd8f
+  reason: Q0 is not rerun; the 45 completed Q0 fold jobs of pilot Q v2 (R-388, R-390) are read by capsprom.modeling_pilot_q.with_anchor, which checks datasets, locks, training files, seeds, and folds
+  equivalence: the S arms run on the host and environment of the Q0 jobs (homegpu01, capsprom-py313-torch2130-cu126); before the release, the code path of capsprom_basic and of ReconFit must be unchanged between the pilot Q v2 snapshot commit and the release commit (git diff recorded in the release)
+
+design:
+  runner: capsprom.modeling_pilot_q (scripts/run_modeling_pilot_q.py --config configs/modeling_pilot_s_v2.yaml prepare, decide); units run through capsprom.distributed (runner modeling_pilot_q)
+  fold_job: a G3 trial fit (ReconFit over the contract-v2 materialized training file and fold manifest, checked against the G3 materialization record), with the lock's configuration, the arm's model through ReconFit.adjust, and the unit's seed
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  hyperparameters: learning_rate and batch_size of each dataset's lock; no arm is tuned
+  datasets:
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial: 34}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 33}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 28}
+  datasets_note: the three datasets of pilot P (R-176) and pilot Q, under their training contract v2 identities (owner, R-398)
+  arms: [S1g, S2g]
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  fits: 90
+  cost_estimate: about a third of pilot Q v2 (270 fits on homegpu01, R-388); rough
+  host:
+    device: cuda
+    hosts: homegpu01 only, as the anchor's Q0 jobs
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the pool hosts, never an acquired RegulonDB file (R-152, R-172, R-175; homegpu01 by R-357)
+    gpu_sharing: never with another run on the same GPU
+
+arms:
+  Q0: {model_name: capsprom_basic, capsule: lock, role: anchor (the G3 lock), source: pilot Q v2 plan, not rerun}
+  S1g: {model_name: capsprom_effcaps_mean_gain, capsule: lock, changes: S1 of v1 with a learned per-class gain}
+  S2g: {model_name: capsprom_effcaps_pool_gain, capsule: lock, changes: S2 of v1 with a learned per-class gain, role: the corrected variant}
+
+architecture:
+  common: lock stem (unpadded convolution and ReLU, no batch normalization); 2 class capsules of dimension 16; margin loss 0.9, 0.1, 0.5; decoder disabled; reconstruction weight 0; score a_1 / (a_0 + a_1), argmax decision; Hinton squash; xavier_uniform routing weights
+  separable_primary: S1g and S2g, as Q2 and Q3 of pilot Q (depthwise convolution with the lock's primary kernel and stride, then pointwise convolution to primary_channels x primary_dim)
+  mean_routing: S1g; votes u[j,i] = W[i,j] x[i]; a[j,i] = u[j,i] . sum_k u[j,k] / sqrt(16); c = softmax over classes j plus a bias b[j,i] initialized at zero; s[j] = (J / N) sum_i c[j,i] u[j,i], with J = 2 classes and N primary capsules
+  pooled_routing: S2g; logits l[j,i] = u[j,i] . mean_k u[j,k] / sqrt(16) + b[j,i], b initialized at zero; c = softmax over inputs i; s[j] = sum_i c[j,i] u[j,i], a convex combination of the votes of class j
+  learned_gain: s[j] is multiplied by exp(g[j]) before the squash; g[j] is a trainable scalar per class initialized at log(N / J), so at initialization S1g equals Q3 exactly and S2g equals Q3 when couplings are uniform; trained with the other weights at the lock's learning rate
+  not_read: routing_iterations, routing_mode, routing_gradient_mode
+  code: src/capsprom/models/capsprom_efficient.py
+
+parameter_matching:
+  primary_reading: unmatched; counts reported (M-17 parsimony)
+  tolerance: 0.05  # read by the driver; no matched arm in this pilot
+  note: S1g and S2g have the parameters of Q3 plus one gain per class (2)
+  counts:  # trainable parameters, computed by efficient_parameter_count and lock_parameter_count
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: {Q0: 818479, S1g: 329839, S2g: 329839}
+    cnnprom-ecoli-sigma70.orig-common-v1: {Q0: 1172096, S1g: 533962, S2g: 533962}
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {Q0: 1294456, S1g: 478412, S2g: 478412}
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  reported: [parameter_count, best_epoch, epochs_completed, training_time, host, class_capsule_norms, learned_gain]
+  pairing: (dataset, seed)
+  diagnostic: per-epoch validation class-capsule norms from each fold's state.json, read as in R-397 (descriptive)
+
+promotion:
+  delta_mcc: 0.01
+  datasets_at_or_above_delta: 2
+  rule: median over seeds of the paired difference at least +delta in two datasets and not below -delta in the third; a difference equal to delta within 1e-12 reaches it
+  comparisons:
+    S1g: [Q0]
+    S2g: [Q0]
+  readings_only:
+    - [S2g, S1g]
+  readings_from_pilot_q: Q3 of pilot Q v2 shares seeds, folds, host, and environment; S1g - Q3 and S2g - Q3 are read descriptively from the two plans
+  pilot_s_v1: its 20 completed fold jobs are reported descriptively and never pooled with v2
+  promoted_arm: enters an ablation at the lock on all 36 datasets (E8 form, outside both Holm families); a candidate-variant study needs a separate owner decision
+  failed_arms: reported as exploratory nulls and not expanded
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+pending:
+  - prepare the plan on bioserver03 and register the campaign with the coordinator (owner commands)
+  - an owner-authorized bounded release naming the commit and the anchor-equivalence diff
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false

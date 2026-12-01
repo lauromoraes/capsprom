@@ -35,6 +35,16 @@ and couplings that stay at 1/2 because the agreement never moves them.
   `u[j, i] . mean_k u[j, k] / sqrt(output_dim) + b[j, i]`, softmax over inputs `i`, so
   `s[j]` is a convex combination of the votes of class `j`.
 - S2L `capsprom_effcaps_routing_pool`: the pooling of S2 on the lock's primary capsules (Q1 form).
+
+Pilot S v2 arms (R-401, R-402) keep that bound but restore the scale: S1 and S2 put `s[j]` on
+the scale of one vote, so with Adam at the lock's learning rate the class capsules moved about
+`N / J` times more slowly than in Q3 and underfit (R-401). Each adds a learned gain per class,
+`exp(g[j])` with `g[j]` initialized at `log(N / J)`, on `s[j]` before the squash. At
+initialization each arm equals Q3; the gain is in log form so that Adam steps change it by a
+ratio, and training can lower it if the sum saturates.
+
+- S1g `capsprom_effcaps_mean_gain`: S1 with the gain.
+- S2g `capsprom_effcaps_pool_gain`: S2 with the gain.
 """
 
 from __future__ import annotations
@@ -55,6 +65,8 @@ EFFICIENT_MODELS = (
     "capsprom_effcaps_mean",
     "capsprom_effcaps_pool",
     "capsprom_effcaps_routing_pool",
+    "capsprom_effcaps_mean_gain",
+    "capsprom_effcaps_pool_gain",
 )
 SELF_ATTENTION_MODELS = (
     "capsprom_effcaps_routing",
@@ -63,9 +75,25 @@ SELF_ATTENTION_MODELS = (
     "capsprom_effcaps_mean",
     "capsprom_effcaps_pool",
     "capsprom_effcaps_routing_pool",
+    "capsprom_effcaps_mean_gain",
+    "capsprom_effcaps_pool_gain",
 )
-SEPARABLE_MODELS = ("capsprom_effcaps_primary", "capsprom_effcaps", "capsprom_effcaps_mean", "capsprom_effcaps_pool")
-AGGREGATIONS = {"capsprom_effcaps_mean": "mean", "capsprom_effcaps_pool": "pool", "capsprom_effcaps_routing_pool": "pool"}
+SEPARABLE_MODELS = (
+    "capsprom_effcaps_primary",
+    "capsprom_effcaps",
+    "capsprom_effcaps_mean",
+    "capsprom_effcaps_pool",
+    "capsprom_effcaps_mean_gain",
+    "capsprom_effcaps_pool_gain",
+)
+AGGREGATIONS = {
+    "capsprom_effcaps_mean": "mean",
+    "capsprom_effcaps_pool": "pool",
+    "capsprom_effcaps_routing_pool": "pool",
+    "capsprom_effcaps_mean_gain": "mean",
+    "capsprom_effcaps_pool_gain": "pool",
+}
+GAIN_MODELS = ("capsprom_effcaps_mean_gain", "capsprom_effcaps_pool_gain")
 FAITHFUL_CAPSULE_DIM = 8
 EXP_SQUASH_EPSILON = 1e-20  # `eps=10e-21` of the reference code
 
@@ -102,12 +130,15 @@ class SelfAttentionRoutingCapsules(nn.Module):
         *,
         faithful: bool = False,
         aggregation: str = "reference",
+        gain: bool = False,
     ) -> None:
         super().__init__()
         if min(input_capsules, input_dim, output_capsules, output_dim) < 1:
             raise ValueError("capsule dimensions must be positive")
         if aggregation not in ("reference", "mean", "pool"):
             raise ValueError("aggregation must be 'reference', 'mean', or 'pool'")
+        if gain and aggregation == "reference":
+            raise ValueError("the learned gain belongs to the 'mean' and 'pool' aggregations")
         self.output_dim = output_dim
         self.aggregation = aggregation
         self.squash = exp_squash if faithful else squash
@@ -118,6 +149,9 @@ class SelfAttentionRoutingCapsules(nn.Module):
         else:
             nn.init.xavier_uniform_(self.weight)
         self.bias = nn.Parameter(torch.zeros(output_capsules, input_capsules))
+        self.log_gain = (
+            nn.Parameter(torch.full((output_capsules,), math.log(input_capsules / output_capsules))) if gain else None
+        )
 
     def forward(self, inputs: Tensor) -> Tensor:
         if inputs.ndim != 3:
@@ -125,12 +159,15 @@ class SelfAttentionRoutingCapsules(nn.Module):
         votes = torch.einsum("bid,ijdo->bjio", inputs, self.weight)  # [B, out, in, out_dim]
         if self.aggregation == "pool":
             logits = (votes * votes.mean(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim) + self.bias
-            return self.squash((logits.softmax(dim=2).unsqueeze(-1) * votes).sum(dim=2))
-        agreement = (votes * votes.sum(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim)
-        coupling = agreement.softmax(dim=1) + self.bias
-        total = (coupling.unsqueeze(-1) * votes).sum(dim=2)
-        if self.aggregation == "mean":
-            total = total * (votes.shape[1] / votes.shape[2])
+            total = (logits.softmax(dim=2).unsqueeze(-1) * votes).sum(dim=2)
+        else:
+            agreement = (votes * votes.sum(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim)
+            coupling = agreement.softmax(dim=1) + self.bias
+            total = (coupling.unsqueeze(-1) * votes).sum(dim=2)
+            if self.aggregation == "mean":
+                total = total * (votes.shape[1] / votes.shape[2])
+        if self.log_gain is not None:
+            total = total * self.log_gain.exp().unsqueeze(-1)
         return self.squash(total)
 
 
@@ -186,6 +223,7 @@ class EfficientCapsProm(nn.Module):
                 cfg.output_dim,
                 faithful=self.faithful,
                 aggregation=AGGREGATIONS.get(model_name, "reference"),
+                gain=model_name in GAIN_MODELS,
             )
         else:
             self.digit_capsules = DynamicRoutingCapsules(
@@ -251,6 +289,8 @@ def efficient_parameter_count(model_name: str, capsule: CapsPromConfig) -> int:
     routing = capsules * cfg.output_capsules * cfg.primary_dim * cfg.output_dim
     if model_name in SELF_ATTENTION_MODELS:
         routing += capsules * cfg.output_capsules
+    if model_name in GAIN_MODELS:
+        routing += cfg.output_capsules
     return stem + primary + routing
 
 
