@@ -9,7 +9,7 @@ pytest.importorskip("fcntl")
 
 from capsprom.distributed import coordinator as c  # noqa: E402
 from capsprom.state import write_json_atomic  # noqa: E402
-from capsprom.distributed.worker import build_return, main as worker_main, masked_plan  # noqa: E402
+from capsprom.distributed.worker import build_return, main as worker_main, masked_plan, returned_files  # noqa: E402
 
 ENV = "capsprom-py313-torch2130-cu126"
 T0 = 1_000_000.0
@@ -216,6 +216,12 @@ def test_register_gives_blocks_with_earlier_results_to_the_coordinator(tmp_path:
     }
 
 
+def test_a_rerun_returns_the_unchanged_files_left_in_its_job_folder() -> None:
+    # The interrupted attempt wrote best.pt; the resumed rerun did not improve on it (R-391).
+    before = {"u/fold-4/best.pt": [1, 1, "a"], "u/fold-4/state.json": [1, 1, "b"], "u/fold-3/best.pt": [1, 1, "c"]}
+    after = {**before, "u/fold-4/state.json": [2, 2, "d"], "u/fold-4/result.json": [1, 2, "e"]}
+
+    assert returned_files(before, after) == ["u/fold-4/best.pt", "u/fold-4/result.json", "u/fold-4/state.json"]
 def test_masked_plan_leaves_only_the_target_job_pending() -> None:
     unit = {"key": "u", "jobs": {"fold0": {"status": "completed", "best_epoch": 2},
                                  "fold1": {"status": "failed"}, "fold2": {"status": "pending"}}}

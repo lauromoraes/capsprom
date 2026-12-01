@@ -6,7 +6,7 @@
 
 The worker fetches the campaign snapshot once, then claims units until none is left for
 it. Each job runs in its own process (`capsprom.distributed.unit`); while it runs the worker
-renews the lease, and when it ends the worker returns the new files, the job's plan entry,
+renews the lease, and when it ends the worker returns the files of the job's folders, the job's plan entry,
 and a copy of the lease's MLflow store. Touching `<workdir>/DRAIN` stops the loop between
 jobs and hands the unit back.
 """
@@ -132,6 +132,18 @@ def environment_record(python: str) -> dict[str, Any]:
     return json.loads(result.stdout) if result.returncode == 0 else {}
 
 
+def returned_files(before: dict[str, Any], after: dict[str, Any]) -> list[str]:
+    """Files the job changed, plus every other file in the folders it wrote to.
+
+    A rerun of an interrupted job resumes from the earlier attempt's files and may leave some
+    of them unchanged (a best checkpoint not improved on); they belong to the job too (R-391).
+    """
+
+    changed = {n for n, v in after.items() if before.get(n) is None or before[n][2] != v[2]}
+    folders = {Path(n).parent for n in changed}
+    return sorted(n for n in after if n in changed or Path(n).parent in folders)
+
+
 def build_return(path: Path, manifest: dict[str, Any], out: Path, files: list[str], store: Path | None) -> None:
     with tarfile.open(path, "w") as archive:
         if store is not None:
@@ -249,7 +261,7 @@ class Worker:
             raise SystemExit(f"job {unit['key']} {name} failed with exit code {process.returncode}; see {log_path}")
         entry = json.loads(plan_path.read_text(encoding="utf-8"))["units"][0]["jobs"][name]
         after = scan(self.out, before)
-        changed = sorted(n for n, v in after.items() if before.get(n) is None or before[n][2] != v[2])
+        changed = returned_files(before, after)
         with tempfile.TemporaryDirectory(dir=self.base) as temporary:
             store = backup_store(self.out / "mlflow.db", Path(temporary) / "store.db")
             manifest = {

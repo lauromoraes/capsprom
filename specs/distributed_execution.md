@@ -125,7 +125,9 @@ Code: `src/capsprom/distributed/coordinator.py`. The coordinator root is
 3. **Return.** After each job, the worker sends a tar on standard input. It holds:
    - a manifest: lease, unit, job, contract hash, the job's plan entry, and the SHA-256 of
      every file;
-   - the files the job created or changed;
+   - the files the job created or changed, and every other file in the folders it wrote to
+     (a rerun resumes from an interrupted attempt's files and may leave some unchanged,
+     R-391);
    - a copy of the lease's MLflow store.
 
    Under the lock, the coordinator checks that:
