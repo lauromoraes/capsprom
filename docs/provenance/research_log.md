@@ -10717,3 +10717,50 @@ positives come from the reference, negatives from 1990s GenBank clones.
   that it pins the v2 contract and the anchor, names a pool host with the environment, lists only
   the training gate, and that the draft fails `check_pilot_release`.
 - **State.** Nothing trained or sent to a worker; no gate opened. `make check`: 987 passed, 1 skipped.
+
+## R-400 · 2026-12-01 · E15 stride screening returned and read out
+
+- **End.** The run of R-394 ended at 11:46Z with exit code 0. The wall clock was 1:12:26, and
+  all 180 jobs completed with no failure and no traceback in the log.
+- **Return.**
+  - `plan.json` (`6dd3aa56…`) and `mlflow.db` (`3badea19…`, `PRAGMA integrity_check` ok, 180
+    runs) were copied to
+    `outputs/remote_snapshots/capsprom_global_recon_stride_screening_v1/`.
+  - Both hashes match the host.
+  - Checkpoints (3.1 GB) stay on the host.
+  - The registry entry is now `completed`.
+- **Readout.** `scripts/analyze_e15_stride_screening.py` (R-395) ran unchanged. The report is
+  `outputs/e15_stride_readout/report.json` (`f2adf435…`), kept local. Plan identity
+  `e2ef2615cfef5e53`.
+  - **Controls.** All 60 stride-1 controls equal their E15 stage-1 scores exactly.
+  - **Stride 2.** The weighted median difference is −0.00014, so stride 2 joins.
+  - **Stride 3.** The weighted median difference is −0.00857, at least −0.01, so stride 3
+    joins.
+  - **Frozen stride values:** 1, 2, 3, searched as a categorical axis.
+- **Reported, not used to choose.**
+
+  | | Stride 2 | Stride 3 |
+  | --- | --- | --- |
+  | Unweighted median | −0.0002 | −0.0097 |
+  | Pairs with d > 0 | 27 of 60 | 12 of 60 (1 tie) |
+  | Sign test p | 0.52 | 5.1e-6 |
+  | Change in trial score, s20 | −0.0072 | −0.0121 |
+  | Change in trial score, s47 | −0.0012 | −0.0164 |
+
+  Stride 3 joins because its median deficit is within δ, not because it equals stride 1.
+  Its deficit is consistent across pairs, and both bases lose more than δ in trial score.
+  G3 v3 (R-278) had admitted only stride 2, with a stride-3 median of −0.0121.
+- **Proposed frozen E15 space, for owner approval.** The rule A ranges of R-383, with stride
+  {1, 2, 3}:
+  - convolution filters 224 to 480; convolution kernel 13;
+  - primary channels 12 to 28; primary dimension 8 to 11; primary kernel 7, 9, 11;
+    primary stride 1, 2, 3;
+  - routing iterations 2 or 4; both routing gradient modes;
+  - learning rate 5.345e-4 to 7.654e-4; batch size 32.
+
+  The reference configuration lies outside it on five axes (convolution kernel, primary
+  channels, routing iterations, learning rate, batch size), so it is not trial 0.
+- **Host.** When the run ended, the GPU was taken by a G3 routing ablation check from another
+  session (PID 244794, started at about 11:48Z). There was no overlap with this run.
+- **State.** No successor contract is written. The E16 screening (R-375) is next in the owner
+  order of R-392, and its release is still a draft. No test partition was read.
