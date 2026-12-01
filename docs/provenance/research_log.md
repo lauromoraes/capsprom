@@ -11025,3 +11025,25 @@ positives come from the reference, negatives from 1990s GenBank clones.
   anchor, names a pool host with the environment, lists only the training gate, and that the
   draft fails `check_pilot_release`.
 - **State.** Nothing trained or sent to a worker; no gate opened. `make check`: 1001 passed, 1 skipped.
+
+## R-414 · 2026-12-01 · Pilot S v3 release authorized; campaign opened; homegpu01 worker launched
+
+- **Authorization (project owner, 2026-12-01, "Autorizar o release").**
+  `configs/modeling_pilot_s_v3_release_v1.yaml` set to `authorized` with `training_enabled: true`
+  in commit `7b51fec` (SHA-256 `09f519db…`).
+- **Snapshot.** The committed release was copied to `snapshot/configs/` (same hash);
+  `SNAPSHOT_COMMIT` reads `d4d710a` and `release 7b51fec`; the snapshot code stays at `d4d710a`.
+  `PilotQ.gate` accepted the release on the snapshot (returned `09f519db…`).
+- **Campaign.** `register modeling-pilot-s-v3` at 14:44:57 UTC from `register.json` (plan
+  `dc330faf…`, pool `homegpu01`), set `paused`, then `open`.
+- **homegpu01 GPU.** Before the start the GTX 1080 showed 0 % use and 623 MiB, with no compute
+  process and no other registered job on the host.
+- **homegpu01 worker.** Launched at 14:45:05 UTC with `setsid nohup` and
+  `CUBLAS_WORKSPACE_CONFIG=:4096:8`, the command of pilot S v2 with campaign
+  `modeling-pilot-s-v3`; PID 21020; log `~/capsprom_worker/jobs/modeling-pilot-s-v3.log`; atomic
+  exit-code file `jobs/modeling-pilot-s-v3.exit`. Worker module from the homegpu01 checkout
+  (`e4dc9996…`), as before; fold jobs run with the snapshot code at `d4d710a`.
+- **Registry.** `modeling-pilot-s-v3-worker-homegpu01-1` in `manifests/remote_jobs.json`.
+- **First return.** Lease `b0bb3652…` on `cdbprom-chlamydophila-pneumoniae.orig-common-v1--S2c--s42`;
+  fold 0 accepted by the coordinator at 14:45:35 UTC (4 files), 24 epochs, best epoch 9.
+  Descriptive: learned temperature at the best epoch 10.4 and 10.3 (classes 0 and 1).
