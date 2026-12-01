@@ -11338,3 +11338,24 @@ positives come from the reference, negatives from 1990s GenBank clones.
   contract and its inherited files, lists only the search gate, and that the draft fails
   `check_release`.
 - **State.** Nothing trained; no gate opened.
+
+## R-425 · 2026-12-01 · Efficient CapsProm search release authorized; search launched on homegpu01
+
+- **Authorization (project owner, 2026-12-01, "Autorizar o release").**
+  `configs/efficient_capsprom_local_study_v1_search_release_v1.yaml` set to `authorized` with
+  `search_enabled: true` in commit `ee37624` (SHA-256 `5a8d8322…`).
+- **Run folder.** The committed release was copied to `configs/` of
+  `/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1` (same hash);
+  `SNAPSHOT_COMMIT` reads `0de0f42` and `release ee37624`. `EfficientStudy.gate` accepted the
+  release on the host (returned `5a8d8322…`).
+- **GPU.** Before the start the GTX 1080 showed 0 % use and 623 MiB, with no compute process
+  and no CapsProm process on the host.
+- **Launch.** 16:02:00 UTC, `logs/run_search.sh` under `setsid nohup`
+  (`CUBLAS_WORKSPACE_CONFIG=:4096:8`; the command of the release), PID 23215; log
+  `logs/search.log`; atomic exit-code file `logs/exit_code`. Registered in
+  `manifests/remote_jobs.json` as `efficient-capsprom-local-study-v1-search`.
+- **First fits.** Trial 0 of Chlamydophila (filters 320, kernel 9, 36 primary channels of
+  dimension 9, primary kernel 7 and stride 2, learning rate 6.215e-4, batch 64; 473,366
+  parameters) ran as `capsprom_effcaps_pool_gain` (model name in each fold's state). Fits run
+  in seconds on this dataset, faster than the release estimate; the larger datasets will take
+  longer.

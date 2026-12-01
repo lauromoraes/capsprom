@@ -1397,6 +1397,30 @@
       "started_at_utc": "2026-12-01T13:16:22Z",
       "last_checked_at_utc": "2026-12-01T13:16:27Z",
       "notes": "R-375, R-407. E16 stage-1 screening: 64 CNN configurations x 30 primary recon identities, fold 0, 1,920 fits. Code 11175e8 LF archive (1,049 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. The launcher waits for the E8 routing ablation exit code and an empty GPU, writes logs/e16_screening_start when it starts, and writes the exit code atomically."
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/outputs/efficient_capsprom_local_study_v1/search"
+      ],
+      "command": "logs/run_search.sh (CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_efficient_local_study.py search --release configs/efficient_capsprom_local_study_v1_search_release_v1.yaml --device cuda > logs/search.log)",
+      "configuration": "configs/efficient_capsprom_local_study_v1_search_release_v1.yaml",
+      "configuration_sha256": "5a8d8322bf2e61de15de6cf6a1d6cc660b846dbc30c995688719cee5b378271e",
+      "exit_code_path": "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/logs/exit_code",
+      "job_id": "efficient-capsprom-local-study-v1-search",
+      "last_checked_at_utc": "2026-12-01T16:02:18Z",
+      "launcher": "nohup_setsid",
+      "log_path": "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/logs/search.log",
+      "notes": "R-424, R-425. Code commit 0de0f42 (LF git archive), release ee37624 copied to configs/ (same hash). The six contract-v2 training files and fold manifests of the three pilot-P datasets sent from the workstation, SHA-256 equal to the materialization record; no test file. 3 TPE studies x 50 trials, model S2g, at most 750 fits. Resumable: rerunning logs/run_search.sh continues from the ledgers. Must not share the homegpu01 GPU with a pilot campaign.",
+      "progress": "started; trial 0 of cdbprom-chlamydophila-pneumoniae running, 2 fits completed at 16:02:18Z",
+      "remote_process_id": 23215,
+      "result_paths": [
+        "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/outputs/efficient_capsprom_local_study_v1/search",
+        "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/outputs/efficient_capsprom_local_study_v1/mlflow.db"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-01T16:02:00Z",
+      "status": "running",
+      "working_directory": "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
