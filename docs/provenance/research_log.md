@@ -10790,3 +10790,42 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Registry.** `modeling-pilot-s-v2-worker-homegpu01-1` in `manifests/remote_jobs.json`.
 - **First return.** Lease `628bda67…` on `cdbprom-chlamydophila-pneumoniae.orig-common-v1--S1g--s42`;
   fold 0 accepted by the coordinator at 11:49:36 UTC (4 files).
+
+## R-406 · 2026-12-01 · Frozen E15 global space approved; study contract v2 written
+
+- **Approval (project owner, 2026-12-01, "Approve, write it").** The owner approved the frozen
+  E15 space proposed in R-405. The space keeps the rule A ranges of R-383 and adds primary
+  stride {1, 2, 3}, admitted by the targeted stride screening.
+- **Contract.** `configs/capsprom_global_recon_study_v2.yaml` (`b9daf224…`, LF) has status
+  `design_approved_execution_blocked` and `owner_study_approval: true`. Every other gate is
+  false. It supersedes v1 (`73ae6aa1…`).
+  - **`stage_2_search.frozen_space`** is in the field form of `CapsPromSearchSpace`:
+    - convolution filters 224 to 480, convolution kernel 13;
+    - primary channels 12 to 28, primary dimension 8 to 11, primary kernel 7, 9, 11, and
+      primary stride 1, 2, 3;
+    - routing iterations 2 or 4, both gradient modes;
+    - learning rate 5.345e-4 to 7.654e-4, batch size 32.
+  - **`frozen_space_source`** records where the space came from. It also notes that the
+    stride screening was chosen with the stage-1 scores known, and that stride 3 joined on a
+    median deficit within δ, despite a consistent loss (reported, not used).
+  - **`trial_0_resolved`.** The reference lies outside on five axes, so it is not enqueued and
+    stays a descriptive arm. No starting configuration is enqueued.
+  - **Execution.** Outputs go to `outputs/capsprom_global_recon_study_v2`, in the R-270 run
+    folder, and the runner is named. Stage 1 is not rerun.
+  - **Pending list.** Updated: the search release, the E16 lock, the stage-3 contract, and the
+    residual axis of R-371 kept out of this space.
+- **Unchanged.** The objective, weights, datasets, folds, selection seed, K = 50, S = 10,
+  pruning, lock rule B, stage 3, and inference are those of v1. E16 v2 still pins E15 v1 for
+  these shared settings, and they are equal in both versions.
+- **Tests.** `tests/test_capsprom_global_recon_study_v2.py` (3 tests) checks:
+  - that only the header, the stage-2 space, the execution paths, and the pending list
+    changed;
+  - that the space builds through `load_study(...).search_space()`;
+  - that the six stride-screening points are inside and round-trip;
+  - that the reference is outside on exactly the five axes;
+  - that the space equals the rule A readout with strides 1 to 3, a test skipped without the
+    local plan.
+
+  `make check` passes (990 passed, 1 skipped).
+- **State.** No release or run. The search (stage 2) needs its own release. The E16 screening
+  (R-375) is next on the bioserver03 GPU (R-392), and its release is still a draft.
