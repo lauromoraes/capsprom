@@ -11233,3 +11233,9 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The readout script.
   - The E15 contract v3.
   - The E16 residual screening.
+- **Equivalence check (2026-12-01).** E15 ended with exit 0 at 11:46Z (180 of 180 fits), and
+  `check` ran from 11:46:53Z to 11:48:17Z with exit 0. Arm D, rerun on fold 0, seed 13,
+  reproduced the pinned stage-3 plan state exactly (`identical: true`, MCC difference 0.0):
+  C. pneumoniae best epoch 8, MCC 0.8047; E. coli σ70 8, 0.7612; P. putida KT2440 6, 0.4195.
+  The stage-3 reuse as arm D therefore holds. `epochs` started at 11:48:17Z; at 15:44Z, 780 of
+  1,800 U inner folds were complete and 156 final fits ready.
