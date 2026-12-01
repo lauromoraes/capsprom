@@ -1285,7 +1285,7 @@
       "status": "running",
       "server": "bioserver03",
       "launcher": "nohup_setsid",
-      "remote_process_id": 239270,
+      "remote_process_id": 9033,
       "command": "./run_e8.sh (waits for the E15 stride screening exit 0 and an idle GPU, then PYTHONPATH=src ~/.conda/envs/capsprom-py313/bin/python scripts/run_g3_routing_ablation.py check|epochs|final --release configs/capsprom_g3_routing_ablation_v1_release_v1.yaml --device cuda)",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1",
       "configuration": "configs/capsprom_g3_routing_ablation_v1_release_v1.yaml",
@@ -1300,8 +1300,8 @@
       ],
       "exit_code_path": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1/logs/exit_code",
       "started_at_utc": "2026-12-01T11:05:53Z",
-      "last_checked_at_utc": "2026-12-01T11:10:00Z",
-      "notes": "R-339, R-396. Ablation E8: equivalence check (3 D fits), 1,800 U inner folds, 360 U final fits; at most 2,163 fits, about 13 to 14 GPU h. Code 0bf489c LF archive, 1,028 files verified by SHA-256. The 72 contract-v2 training files and fold manifests, the 36 search ledgers, and the stage-3 plan state (2a2c588c...) copied on the host from the G3 search run folder and verified; report accepted them with ledgers checked. No test file. Same conda env as stage 3. Launcher started waiting for E15; exit code written atomically; 90 means E15 failed and E8 did not start."
+      "last_checked_at_utc": "2026-12-01T19:17:00Z",
+      "notes": "R-339, R-396. Ablation E8: equivalence check (3 D fits), 1,800 U inner folds, 360 U final fits; at most 2,163 fits, about 13 to 14 GPU h. Code 0bf489c LF archive, 1,028 files verified by SHA-256. The 72 contract-v2 training files and fold manifests, the 36 search ledgers, and the stage-3 plan state (2a2c588c...) copied on the host from the G3 search run folder and verified; report accepted them with ledgers checked. No test file. Same conda env as stage 3. Launcher started waiting for E15; exit code written atomically; 90 means E15 failed and E8 did not start. Interrupted by a bioserver03 reboot at 2026-12-01T17:24Z (PID 239270 gone, no exit code): check complete (exit 0), epochs had 1,033 of 2,160 jobs completed. Relaunched the same run_e8.sh at 19:16Z with owner authorization (R-447); check resumed complete, epochs resumed from plan_state.json (launcher PID 9033). Attempt-1 logs and the plan state at reboot kept in logs/attempt1_reboot_20261201/."
     },
     {
       "checkpoint_paths": [
@@ -1383,7 +1383,7 @@
       "status": "running",
       "server": "bioserver03",
       "launcher": "nohup_setsid",
-      "remote_process_id": 253388,
+      "remote_process_id": 9034,
       "command": "./run_e16_screening.sh (waits for the E8 exit code and an empty GPU, then PYTHONPATH=src:. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True /usr/bin/time -v ~/.conda/envs/capsprom-py313/bin/python scripts/run_global_recon_study.py screen --study configs/cnn_global_recon_study_v2.yaml --release configs/cnn_global_recon_study_v2_screening_release_v1.yaml --device cuda)",
       "working_directory": "/mnt/nupeb/dprom/capsprom_global_recon_v1",
       "configuration": "configs/cnn_global_recon_study_v2_screening_release_v1.yaml",
@@ -1397,9 +1397,9 @@
         "outputs/cnn_global_recon_study_v2/screening/jobs"
       ],
       "exit_code_path": "logs/e16_screening_exit_code",
-      "started_at_utc": "2026-12-01T13:16:22Z",
-      "last_checked_at_utc": "2026-12-01T13:16:27Z",
-      "notes": "R-375, R-407. E16 stage-1 screening: 64 CNN configurations x 30 primary recon identities, fold 0, 1,920 fits. Code 11175e8 LF archive (1,049 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. The launcher waits for the E8 routing ablation exit code and an empty GPU, writes logs/e16_screening_start when it starts, and writes the exit code atomically."
+      "started_at_utc": "2026-12-01T19:16:03Z",
+      "last_checked_at_utc": "2026-12-01T19:17:00Z",
+      "notes": "R-375, R-407. E16 stage-1 screening: 64 CNN configurations x 30 primary recon identities, fold 0, 1,920 fits. Code 11175e8 LF archive (1,049 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. The launcher waits for the E8 routing ablation exit code and an empty GPU, writes logs/e16_screening_start when it starts, and writes the exit code atomically. The first launcher (PID 253388, 13:16Z) died in the bioserver03 reboot at 17:24Z before E16 started; relaunched unchanged at 19:16Z with owner authorization (R-447), launcher PID 9034, output in logs/e16_launcher.out."
     },
     {
       "checkpoint_paths": [
@@ -1410,11 +1410,11 @@
       "configuration_sha256": "5a8d8322bf2e61de15de6cf6a1d6cc660b846dbc30c995688719cee5b378271e",
       "exit_code_path": "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/logs/exit_code",
       "job_id": "efficient-capsprom-local-study-v1-search",
-      "last_checked_at_utc": "2026-12-01T16:02:18Z",
+      "last_checked_at_utc": "2026-12-01T19:15:05Z",
       "launcher": "nohup_setsid",
       "log_path": "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/logs/search.log",
       "notes": "R-424, R-425. Code commit 0de0f42 (LF git archive), release ee37624 copied to configs/ (same hash). The six contract-v2 training files and fold manifests of the three pilot-P datasets sent from the workstation, SHA-256 equal to the materialization record; no test file. 3 TPE studies x 50 trials, model S2g, at most 750 fits. Resumable: rerunning logs/run_search.sh continues from the ledgers. Must not share the homegpu01 GPU with a pilot campaign.",
-      "progress": "started; trial 0 of cdbprom-chlamydophila-pneumoniae running, 2 fits completed at 16:02:18Z",
+      "progress": "at 19:15Z (R-447): C. pneumoniae 50 of 50 trials (26 completed, 24 pruned), E. coli 50 of 50 (30, 20), P. putida 24 of 50 (20 completed, 3 pruned, 1 running); PID 23215 alive, GPU 82%",
       "remote_process_id": 23215,
       "result_paths": [
         "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/outputs/efficient_capsprom_local_study_v1/search",

@@ -12140,3 +12140,12 @@ the G3 locks as they are.
   A later owner decision removes them.
 - **Registry.** The `modeling-pilot-r-v1` entry of `manifests/remote_jobs.json` notes the
   removal.
+
+## R-447 · 2026-12-01 · bioserver03 reboot: E8 and the E16 launcher relaunched
+
+- **Finding (live host check, 19:14Z).** bioserver03 rebooted at 17:24Z (same kernel). Two registered jobs died:
+  - **E8 routing ablation (R-339, R-396).** Launcher PID 239270 gone, no exit code. The equivalence check had ended with exit 0 at 11:48Z. The epochs stage had 1,033 of 2,160 jobs completed, 206 ready for final fit, 154 waiting for epoch selection and 767 pending in `plan_state.json` (last write 17:23Z).
+  - **E16 stage-1 screening launcher (R-407).** PID 253388 gone. It was still waiting for the E8 exit code, so E16 never started.
+- **Decision (project owner, 2026-12-01).** Relaunch both, unchanged.
+- **Action (19:16Z).** Attempt-1 logs and the plan state at reboot copied to `logs/attempt1_reboot_20261201/` in the E8 run folder. The same `run_e8.sh` and `run_e16_screening.sh` relaunched with `setsid nohup` (launcher PIDs 9033 and 9034). The check resumed as complete (no refit, exit 0) and the epochs stage resumed from the plan state on the GPU. No contract, release, gate, dataset or split changed.
+- **Also checked.** The Efficient CapsProm local search on homegpu01 (R-425) is alive (PID 23215): 124 of 150 trials recorded.
