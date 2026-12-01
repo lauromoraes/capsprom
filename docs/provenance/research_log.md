@@ -10217,6 +10217,23 @@ positives come from the reference, negatives from 1990s GenBank clones.
   space. The residual stem-axis proposal of R-371 (another session) is still open, and it
   bears on the same space.
 
+## R-384 · 2026-12-01 · Pilot Q v2: homegpu01 went down; worker restarted
+
+- **Stop.** homegpu01 went down after 01:08:23 UTC, during fold 4 of
+  `ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q2--s44`. The worker left no
+  exit-code file. The coordinator kept running; the lease expired after its 30-minute TTL.
+- **State at the stop.** 254 of 270 fold jobs completed (Chlamydophila 90, E. coli 90,
+  P. putida 74), no failed job. The 16 pending jobs are all in the block (P. putida, seed 44).
+  That block has completed jobs, so by the paired-block rule it stays on homegpu01 and does
+  not move to bioserver03.
+- **E15.** The E15 stage-1 screening ended with exit code 0 before the restart; the
+  bioserver03 GPU was idle. No bioserver03 worker was started: no claimable unit remains for it.
+- **Restart.** After the owner turned the host on and opened WSL, the worker was relaunched
+  at 09:15 UTC with the same command (`modeling-pilot-q-v2-worker-homegpu01-2`, PID 1124,
+  log `jobs/modeling-pilot-q-v2-2.log`). Lease `10f4c571…` reruns fold 4 of Q2 s44.
+- **Operations note.** The WSL sshd does not start with Windows; WSL must be opened on
+  homegpu01 before the coordinator gate or SSH can reach it.
+
 ## R-385 · 2026-12-01 · G0 v2 final fits run and returned
 
 - **Start.** The authorized release of R-380 (`84114924…`) was copied into
@@ -10300,6 +10317,19 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - a bounded release for bioserver03, with the GPU order decided by the owner;
   - the readout script.
 
+## R-388 · 2026-12-01 · Pilot Q v2: all 270 fold jobs returned
+
+- **Completion.** The last unit, `ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1--Q3m--s44`,
+  closed at 09:34:23 UTC. All 270 fold jobs are completed (90 per dataset); none failed.
+- **Worker.** `modeling-pilot-q-v2-worker-homegpu01-2` (R-384) found no claimable unit and
+  exited with code 0. All 9 paired blocks ran on homegpu01; the bioserver03 worker was never
+  started.
+- **State.** `plan_state.json` on the coordinator: SHA-256 `85a1e788cefef3b91472395075a334a64b199830e79677c9f050bbefcf03bd8f`.
+  The campaign status is still `open`.
+- **Next.** Close the campaign, copy `plan_state.json` to the workstation (release retention
+  rule), run the pilot `decide` step, and remove the homegpu01 worker copies unless the owner
+  decides otherwise.
+
 ## R-389 · 2026-12-01 · E15 stride screening release drafted
 
 - **Request (project owner, 2026-12-01, "Yes, draft it").**
@@ -10321,6 +10351,57 @@ positives come from the reference, negatives from 1990s GenBank clones.
   that the gate refuses the draft. `make check` passes (942 passed, 1 skipped).
 - **State.** Nothing was run or sent. The readout script is still to be written.
 
+## R-390 · 2026-12-01 · Pilot Q v2: campaign paused, plan returned, decide run
+
+- **Campaign.** `set-status modeling-pilot-q-v2 paused` on the coordinator (the protocol has
+  no closed status; paused stops new claims). Nothing was pending.
+- **Plan.** `plan_state.json` copied to `outputs/remote_snapshots/modeling_pilot_q_v2/`
+  (local, not committed); SHA-256 `85a1e788…` matches the coordinator copy (R-388). All 270
+  fold jobs ran on homegpu01 (GTX 1080, torch 2.13.0+cu126).
+- **Decide.** `capsprom.modeling_pilot.decide` with `configs/modeling_pilot_q_v2.yaml`
+  (`5aea466f…`), unchanged rule (delta 0.01, two datasets at or above, none below −delta).
+  Report `outputs/modeling_pilot_q_v2_decide/report.json` (`0bdae8c1…`), local.
+- **Promotion.** No arm promoted. Median paired difference against Q0 (Chlamydophila,
+  E. coli, P. putida):
+  - Q1: −0.0074, −0.3661, −0.3200.
+  - Q2: −0.0439, −0.0246, −0.0056.
+  - Q3: −0.0343, −0.0268, −0.0074.
+  - Q4: −0.0367, −0.0582, −0.0079.
+- **Readings only.** Q3m − Q3: −0.0147, −0.0005, −0.0092. Q3 − Q1: −0.0171, +0.3339,
+  +0.3126. Q3 − Q2: 0.0000, −0.0021, +0.0006.
+- **Observations, descriptive only.**
+  - Q1 (self-attention routing over the lock primary capsules) nearly fails to learn on
+    E. coli (seed means 0.31 to 0.47) and P. putida (0.00 to 0.08); Q3, which adds the
+    separable primary capsules, does not show this.
+  - On Chlamydophila the arm means of Q2, Q3, and Q4 exceed Q0, but Q0 seed 42 is low
+    (0.641), so the paired medians are negative.
+  - Q2 and Q3 reach the lock within 0.01 to 0.04 MCC with about 40 to 45% of its parameters
+    (M-17 parsimony is not a promotion criterion in this rule).
+- **Consequence.** Under the contract, failed arms are reported as exploratory nulls and not
+  expanded. The homegpu01 worker copies (snapshot and output) are still in place, pending
+  the owner's decision on removal (release retention rule).
+
+## R-391 · 2026-12-01 · Pilot Q v2: homegpu01 worker copies archived and removed
+
+- **Owner decision.** Remove the homegpu01 worker copies and keep what is needed on
+  bioserver03 or bioserver04. bioserver03 was used: it already holds the campaign and is
+  authorized for the E. coli training rows (R-152, R-172); bioserver04 is not.
+- **Comparison.** The 1,080 files under the worker's `out/units` were compared by SHA-256
+  with the coordinator's `out/units` (1,079 files): no hash differs, and one file exists only
+  on homegpu01, `best.pt` of P. putida Q2 seed 44 fold 4. It was written by the attempt
+  interrupted at 01:08 UTC (R-384); the rerun left it in place, and the worker returns only
+  files that changed during the lease, so it never reached the coordinator.
+- **Archive.** To `/mnt/nupeb/dprom/modeling_pilot_q_v2/homegpu01_worker_archive/` on
+  bioserver03: that `best.pt` (`c2cd67f2…`), the worker's local `mlflow.db` (`9a0f72e2…`) and
+  masked `plan_state.json` (`0867fb68…`), and the two worker logs and the exit-code file.
+  All six SHA-256 values match the source.
+- **Removal.** `~/capsprom_worker/modeling-pilot-q-v2` (snapshot with training rows, outputs,
+  checkpoints; 4.3 GB) was deleted from homegpu01. Kept there: `jobs/` (logs only) and the
+  self-test `synthetic-check-1`.
+- **Protocol finding (open).** A file left by an interrupted lease and not rewritten by the
+  rerun is not returned. A later fix could return every file of a job's folder, not only
+  the changed ones.
+
 ## R-392 · 2026-12-01 · bioserver03 GPU order after pilot R
 
 - **Order (project owner, 2026-12-01, "Stride screening first").** After pilot R (R-381),
@@ -10331,6 +10412,21 @@ positives come from the reference, negatives from 1990s GenBank clones.
   exit code yet; 174 of 225 fold jobs completed, 51 pending; GPU at 96 %.
 - **State.** Neither release is authorized. Each needs the owner's authorization, and code is
   sent to the run folder only once pilot R has ended and the GPU is free.
+
+## R-393 · 2026-12-01 · Distributed worker returns every file of the folders a job wrote
+
+- **Cause (R-391).** The trainer resumes an interrupted fold from its `state.json` and latest
+  checkpoint; `best.pt` is rewritten only when validation improves. The rerun of P. putida
+  Q2 seed 44 fold 4 did not improve on the interrupted attempt's best epoch, so its
+  `best.pt` was the job's real best checkpoint but was unchanged, and the worker returned
+  only changed files.
+- **Fix.** `capsprom.distributed.worker.returned_files` returns the changed files plus every
+  other file in the folders the job wrote to. Test
+  `test_a_rerun_returns_the_unchanged_files_left_in_its_job_folder`;
+  `specs/distributed_execution.md` step 3 updated. `make check`: 943 passed, 1 skipped.
+- **Not changed.** The pilot Q v2 results: that `best.pt` is kept in the bioserver03
+  archive (R-391), not copied into the coordinator output. The fix reaches the coordinator
+  and workers with the next campaign snapshot.
 
 ## R-394 · 2026-12-01 · E15 stride screening authorized and launched on bioserver03
 
