@@ -12116,3 +12116,27 @@ the G3 locks as they are.
 - **Cost.** None now. The E8 routing ablation and the E16 stage-1 screening hold the
   bioserver03 GPU.
 - **State.** No contract, release, or gate changed. Nothing was launched.
+
+## R-446 · 2026-12-01 · Pilot R training rows removed from bioserver03
+
+- **Decision (project owner, 2026-12-01).** Remove only the training rows of pilot R from the
+  host. This is the default retention rule of
+  `configs/modeling_pilot_r_v1_release_v1.yaml`: rows are kept until the readout is logged.
+  The readout is R-430 and R-434.
+- **Removed.** Six files under
+  `/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/data/interim/prokaryotic_orig_common_training_v2/`:
+  the contract-v2 training file and fold manifest of each of the three pilot datasets,
+  including the RegulonDB-derived E. coli sigma70 file (R-152, R-172, R-175).
+  - Their SHA-256 values were computed on the host just before removal. All six matched the
+    `sources` block of the release.
+  - No process of the pilot was running. After removal, `data/` holds only `README.md`.
+  - The rows outside it under `docs/provenance` and `manifests/provenance` in the archive are
+    tracked provenance files and were not touched.
+- **Kept on the host.**
+  - The 225 `best.pt` checkpoints under `units/` (4.7 GB): the collapse investigation is
+    open (R-434, R-436), and 12 of these folds collapsed.
+  - `mlflow.db`, `plan_state.json`, and `logs/`.
+
+  A later owner decision removes them.
+- **Registry.** The `modeling-pilot-r-v1` entry of `manifests/remote_jobs.json` notes the
+  removal.

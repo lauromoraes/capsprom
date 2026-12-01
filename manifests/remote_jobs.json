@@ -1251,8 +1251,8 @@
       ],
       "exit_code_path": "/mnt/nupeb/dprom/modeling_pilot_r_v1/logs/exit_code",
       "started_at_utc": "2026-12-01T08:50:32Z",
-      "last_checked_at_utc": "2026-12-01T16:45:00Z",
-      "notes": "R-378, R-381. Pilot R: 45 units, 225 fold fits on the bioserver03 GPU, plan_state.json 956ce3dd... at prepare. Code 999aa5b LF archive with the three contract-v2 training files, 1026 files checked against SHA256SUMS. run.sh writes the exit code atomically. Runs before the queued pilot Q v2 bioserver03 worker (owner order, R-381). Ended 10:33:39Z with exit code 0; decided and returned in R-430 (no arm promoted, F-226).",
+      "last_checked_at_utc": "2026-12-01T19:15:29Z",
+      "notes": "R-378, R-381. Pilot R: 45 units, 225 fold fits on the bioserver03 GPU, plan_state.json 956ce3dd... at prepare. Code 999aa5b LF archive with the three contract-v2 training files, 1026 files checked against SHA256SUMS. run.sh writes the exit code atomically. Runs before the queued pilot Q v2 bioserver03 worker (owner order, R-381). Ended 10:33:39Z with exit code 0; decided and returned in R-430 (no arm promoted, F-226). Training rows removed from the host in R-446 (6 files, hashes matched the release); checkpoints, MLflow store, and plan_state kept while the collapse investigation is open.",
       "exit_code": 0,
       "finished_at_utc": "2026-12-01T10:33:39Z",
       "integrity_status": "225 of 225 fold jobs completed; plan_state.json 233ea3ca..., decide.json, diagnose.json, run.log, exit_code returned to outputs/remote_snapshots/modeling_pilot_r_v1 and checked against logs/return.sha256 (R-430)"
