@@ -10941,3 +10941,27 @@ positives come from the reference, negatives from 1990s GenBank clones.
   position bias `b`, not from vote agreement, which stays near zero throughout. It grows
   mostly after the best epoch, during the patience epochs, together with the gain in
   P. putida. The self-attention never becomes active; R-409's reading holds over training.
+
+## R-411 · 2026-12-01 · Pilot S v2: S2g votes carry an agreement signal hidden by scale (diagnostic, no training)
+
+- **Request (project owner, 2026-12-01, "Sim").** Before any new arm, check whether the S2g
+  votes hold a directional agreement signal that the vote scale hides (R-409, R-410).
+- **Method.** As in R-409 (bioserver03 CPU, snapshot `f809656`, the pilot's own model path,
+  the 45 S2g `best.pt` files on the validation rows of each fold's own inner fold, nothing
+  trained). For each window and class, `cos(u[j,i], mean_k u[j,k])` over the N inputs; the
+  window-specific part is the spread left after subtracting each input's mean over windows.
+  The concentration of `softmax_i(tau * cos)` was computed for tau = 1, 5, 20.
+- **Result (median over the 15 fold jobs; Chlamydophila, E. coli, P. putida).**
+  - Median cosine: 0.70, 0.31, 0.26; spread over inputs 0.69, 0.74, 0.53; range 1.99, 1.99,
+    1.93; fraction below zero 0.31, 0.42, 0.37.
+  - Window-specific spread: 0.55, 0.67, 0.49 (spread over windows 0.60, 0.65, 0.51).
+  - `H / log N` at tau = 1, 5, 20: 0.98 / 0.91 / 0.84; 0.97 / 0.89 / 0.80; 0.98 / 0.89 /
+    0.69 (R-410: 0.9996 or more at every point).
+- **Reading, descriptive only.** The votes are not parallel, and most of the spread changes
+  with the window, so a content-dependent agreement signal exists; the dot-product logit
+  hides it because the vote norms are about 0.005. A scale-free logit (cosine with a learned
+  temperature) could make the pooling concentrate.
+- **Limits.** The votes were trained without active attention; near-zero votes have
+  unreliable directions and were not separated by norm. This shows the attention could act,
+  not that it would raise MCC: R-408 places the gap to the lock outside the routing on these
+  datasets. Any new arm would be chosen after reading these three datasets (forking paths).
