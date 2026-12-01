@@ -10019,39 +10019,6 @@ positives come from the reference, negatives from 1990s GenBank clones.
   pending.
 - **State.** No contract, code, run, or gate changed.
 
-## R-379 · 2026-12-01 · Decision M-16: where the Holm families end
-
-- **Decision (project owner, 2026-12-01).** Two questions, each answered with the recommended
-  option. No test result exists for any contrast below, and no model output informed the
-  choice.
-  - **Ablations and candidates.** "Outside, always." E8, E9, and E10 stay outside every Holm
-    family. So does the contrast of a promoted candidate variant against G3, even though the
-    candidate gets its own G3-sized study. Each is reported as an effect with its
-    cluster-bootstrap CI and read with the robustness criterion of R-183. None carries a
-    confirmatory p-value. This matches the promotion rule of pilots Q and R.
-  - **Members of the secondary family.** "E4, E5-G0, E7":
-    - E4: local G3 against its G2a;
-    - E5: local G3 against the best G0 member;
-    - E7: zero-shot G3 against zero-shot G1 on the `recon` test.
-
-    The G3-against-reference part of E5 stays descriptive, because the reference is a
-    descriptive arm (M-12).
-- **Families in force.** Each at α = 0.05:
-  - primary: E3 and E6;
-  - secondary: E4, E5-G0, and E7;
-  - E15: E15-1 to E15-3, set by the E15 contract (M-18e).
-
-  No contrast enters a family after any test result exists.
-- **Options not taken.** A promoted candidate joining the secondary family, which would make
-  the family size depend on the pilot outcome; a one-contrast family of its own, which would
-  amount to one more uncorrected test; E7 as descriptive; G3 against the reference as
-  confirmatory.
-- **Changes.**
-  - `specs/modeling_methodology.md`: the M-16 row, the candidate-variant rule, and the
-    inference paragraph of Part 4.
-  - `specs/model_group_selection_protocol_v2.md`: the contrasts table and the Holm rules.
-- **State.** No contract, code, run, or gate changed.
-
 ## R-377 · 2026-12-01 · Draft release for the G0 v2 final fits
 
 - **Request (project owner, 2026-12-01, "Draft the release").** Drafted
@@ -10101,6 +10068,39 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **GPU at 08:36 UTC.** The E15 process (pid 193749) has ended, and the bioserver03 GPU is
   idle. The order of pilot R and the queued pilot Q v2 worker is still the owner's.
 - **State.** Nothing was sent or run; no test partition was read.
+
+## R-379 · 2026-12-01 · Decision M-16: where the Holm families end
+
+- **Decision (project owner, 2026-12-01).** Two questions, each answered with the recommended
+  option. No test result exists for any contrast below, and no model output informed the
+  choice.
+  - **Ablations and candidates.** "Outside, always." E8, E9, and E10 stay outside every Holm
+    family. So does the contrast of a promoted candidate variant against G3, even though the
+    candidate gets its own G3-sized study. Each is reported as an effect with its
+    cluster-bootstrap CI and read with the robustness criterion of R-183. None carries a
+    confirmatory p-value. This matches the promotion rule of pilots Q and R.
+  - **Members of the secondary family.** "E4, E5-G0, E7":
+    - E4: local G3 against its G2a;
+    - E5: local G3 against the best G0 member;
+    - E7: zero-shot G3 against zero-shot G1 on the `recon` test.
+
+    The G3-against-reference part of E5 stays descriptive, because the reference is a
+    descriptive arm (M-12).
+- **Families in force.** Each at α = 0.05:
+  - primary: E3 and E6;
+  - secondary: E4, E5-G0, and E7;
+  - E15: E15-1 to E15-3, set by the E15 contract (M-18e).
+
+  No contrast enters a family after any test result exists.
+- **Options not taken.** A promoted candidate joining the secondary family, which would make
+  the family size depend on the pilot outcome; a one-contrast family of its own, which would
+  amount to one more uncorrected test; E7 as descriptive; G3 against the reference as
+  confirmatory.
+- **Changes.**
+  - `specs/modeling_methodology.md`: the M-16 row, the candidate-variant rule, and the
+    inference paragraph of Part 4.
+  - `specs/model_group_selection_protocol_v2.md`: the contrasts table and the Holm rules.
+- **State.** No contract, code, run, or gate changed.
 
 ## R-380 · 2026-12-01 · G0 v2 final-fit release authorized
 
@@ -10489,6 +10489,7 @@ positives come from the reference, negatives from 1990s GenBank clones.
   rule A readout from the E15 script (R-369), all unchanged.
 - **Tests.** `tests/test_analyze_e15_stride_screening.py` (3 tests; the two that use data
   skip when the local stage-1 plan is absent). `make check` passes (946 passed, 1 skipped).
+
 ## R-396 · 2026-12-01 · E8 driver rechecked and its training release drafted
 
 - **Request (project owner, 2026-12-01, "Avance com E8").** Motivation from the owner: in pilot Q,
@@ -10513,18 +10514,6 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Release approval (project owner, 2026-12-01, "Aprovar o release").** The release is
   authorized as drafted: status `authorized`, `training_enabled` true, `test_evaluation_enabled`
   false. It starts on bioserver03 after the E15 stride screening ends.
-- **Staging and launch (2026-12-01, owner: "Esperar o bioserver03").** Run folder
-  `/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1` (R-245).
-  - Code `0bf489c`, LF git archive, 1,028 files verified by SHA-256.
-  - The 72 contract-v2 training files and fold manifests, the 36 search ledgers, and the
-    stage-3 plan state (`2a2c588c…`) were copied on the host from the G3 search run folder and
-    verified. `report` on the host accepted them, with the ledgers checked against the lock
-    record. No test file and no data from the workstation.
-  - `run_e8.sh` (`a1a70f2e…`), detached at 11:05:53Z, PID 239270. It waits for the E15
-    screening exit code to be 0 and for the GPU to be idle, then runs `check`, `epochs`, and
-    `final` in the stage-3 conda env, stopping at the first nonzero exit. It writes
-    `logs/exit_code` atomically; 90 means E15 failed and E8 did not start.
-  - Registered in `manifests/remote_jobs.json` as `capsprom-g3-routing-ablation-v1`.
 
 ## R-397 · 2026-12-01 · Pilot Q v2: why Q1 fails (diagnostic, no training)
 
@@ -10629,3 +10618,54 @@ positives come from the reference, negatives from 1990s GenBank clones.
   `snapshot/configs/`; the campaign is registered from `register.json` and opened; a worker loop
   on homegpu01 is launched as a registered persistent job.
 - **State.** Nothing trained or sent to a worker; no gate opened.
+
+## R-400 · 2026-12-01 · Pilot S release authorized; campaign opened; homegpu01 worker launched
+
+- **Authorization (project owner, 2026-12-01, "Autorizar o release").**
+  `configs/modeling_pilot_s_v1_release_v1.yaml` set to `authorized` with `training_enabled: true`
+  in commit `0f5986f` (SHA-256 `c7bb792d…`).
+- **Snapshot.** The committed release was copied to `snapshot/configs/` (same hash);
+  `SNAPSHOT_COMMIT` now reads `5eb0195` and `release 0f5986f`. The snapshot code stays at
+  `5eb0195`: commit `0f5986f` changes only the release. `PilotQ.gate` accepted the release on the
+  snapshot (returned `c7bb792d…`).
+- **Campaign.** `register modeling-pilot-s-v1 --spec register.json` at 11:23:31 UTC (plan
+  `8bfbdb1e…`, pool `homegpu01`, runner `modeling_pilot_q`, device `cuda`), set `paused`, then
+  `open`. The deployed coordinator (`a2a67d81…`) equals the repository file.
+- **homegpu01 worker.** GTX 1080 idle before the start (0 %, 575 MiB). Launched at 11:23:48 UTC
+  with `setsid nohup` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`, the command of pilot Q v2 with
+  campaign `modeling-pilot-s-v1`; PID 14415; log `~/capsprom_worker/jobs/modeling-pilot-s-v1.log`;
+  atomic exit-code file `jobs/modeling-pilot-s-v1.exit`. It took lease `09ad0be6…` on
+  `cdbprom-chlamydophila-pneumoniae.orig-common-v1--S1--s42`.
+- **Worker code.** The worker module runs from the homegpu01 checkout (`worker.py` `e4dc9996…`),
+  as for pilot Q v2; it lacks the R-393 return fix, which matters only when a job is interrupted
+  and rerun. Fold jobs run with the snapshot code at `5eb0195`.
+- **Registry.** `modeling-pilot-s-v1-worker-homegpu01-1` in `manifests/remote_jobs.json`.
+- **First returns.** Folds 0 and 1 of `--S1--s42` were accepted by 11:24 UTC. Both show the
+  opposite of the Q1 fault: with the sum scaled by `J / N` (2/767), one class capsule stays near
+  norm 0 for many epochs (fold 1: class 1 at 1e-5 to 4e-5 from epoch 4 to 16; training loss
+  0.51), where the squash gradient vanishes. Fold 0 left that state at epoch 22 (best MCC 0.587,
+  epoch 26); fold 1 stopped by patience at epoch 16 (best MCC 0.121, epoch 1). Descriptive only;
+  the pilot runs as registered.
+- **Decision (project owner, 2026-12-01, "Manter rodando").** The pilot continues as registered; S1 is read as an exploratory null if it fails the rule.
+
+## R-401 · 2026-12-01 · Pilot S paused to revise S1
+
+- **Decision (project owner, 2026-12-01, "Mudei de ideia. Pausar para revisar o S1").** This
+  replaces "Manter rodando" (R-400).
+- **Pause.** `set-status modeling-pilot-s-v1 paused` at 11:30 UTC. The live lease
+  (`--S1--s43`) returned its fold 4 and closed at 11:30:18 UTC; the worker found nothing to claim
+  and exited with code 0 (PID 14415). 20 of 135 fold jobs are completed, all Chlamydophila:
+  S1 s42, S2 s42, S2L s42, S1 s43. `plan_state.json` `a1fc5cd4…`; no live lease.
+- **Reading, descriptive only (inner validation folds, Chlamydophila).** Fold-mean best MCC:
+  S1 s42 0.527, S2 s42 0.584, S2L s42 0.614, against Q3 0.774 and Q0 0.641/0.805 (s42/s43) in
+  pilot Q v2. Most S folds reach the 50-epoch cap with the best epoch near the end and a last
+  training loss of 0.11 to 0.19 (Q3 about 0.016): the arms underfit. In S1, one class capsule
+  sits below norm 0.01 for 21 to 24 epochs in every fold.
+- **Mechanism.** Both corrections put `s[j]` on the scale of one vote (S1: the mean; S2, S2L: a
+  convex combination). Adam's step does not depend on the gradient scale, so the class-capsule
+  pre-activations move about `N / J` times more slowly than in Q3 at the lock's learning rate; at
+  init the class norms are near zero, where the squash gradient also vanishes. The R-397 fix
+  bounded the sum but removed the scale the lock's learning rate was tuned for.
+- **Status.** Campaign paused, not closed. Any revision is a new contract version designed after
+  reading these 20 jobs, on the same datasets (forking paths; R-398 note applies with more force).
+- **Registry.** `modeling-pilot-s-v1-worker-homegpu01-1` set to `stopped`, exit code 0.

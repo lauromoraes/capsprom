@@ -1205,29 +1205,6 @@
       "notes": "R-370, R-374 (the release cites R-372, see R-374). G0 v2 grid: logistic regression only, 36 datasets x 6 values of C x 5 folds, 1,080 fits, CPU only. Code 1ce426f archive; reference v1 ledger 9727dc22..."
     },
     {
-      "job_id": "modeling-pilot-r-v1",
-      "status": "running",
-      "server": "bioserver03",
-      "launcher": "nohup_setsid",
-      "remote_process_id": 231609,
-      "command": "PYTHONPATH=src CUBLAS_WORKSPACE_CONFIG=:4096:8 /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_modeling_pilot_r.py run --release configs/modeling_pilot_r_v1_release_v1.yaml --device cuda",
-      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b",
-      "configuration": "configs/modeling_pilot_r_v1_release_v1.yaml",
-      "configuration_sha256": "d9b945d2dab345c74afd0da89a45fc5825232c04d671491a5e54b5bd06abbf39",
-      "log_path": "/mnt/nupeb/dprom/modeling_pilot_r_v1/logs/run.log",
-      "result_paths": [
-        "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/plan_state.json",
-        "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/mlflow.db"
-      ],
-      "checkpoint_paths": [
-        "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/units"
-      ],
-      "exit_code_path": "/mnt/nupeb/dprom/modeling_pilot_r_v1/logs/exit_code",
-      "started_at_utc": "2026-12-01T08:50:32Z",
-      "last_checked_at_utc": "2026-12-01T08:51:40Z",
-      "notes": "R-378, R-381. Pilot R: 45 units, 225 fold fits on the bioserver03 GPU, plan_state.json 956ce3dd... at prepare. Code 999aa5b LF archive with the three contract-v2 training files, 1026 files checked against SHA256SUMS. run.sh writes the exit code atomically. Runs before the queued pilot Q v2 bioserver03 worker (owner order, R-381)."
-    },
-    {
       "job_id": "g0-local-grid-v2-final",
       "status": "completed",
       "exit_code": 0,
@@ -1253,6 +1230,29 @@
       "started_at_utc": "2026-12-01T08:49:10Z",
       "last_checked_at_utc": "2026-12-01T09:27:50Z",
       "notes": "R-377, R-380, R-385. G0 v2 final fits: 36 x (1 logistic regression seed 42 + 10 XGBoost run seeds) = 396 fits, CPU only, code 1ce426f archive. The launcher expanded $? locally, so final_exit_code reads 0 regardless; completion was judged by plan.json, the log, and the stopped process."
+    },
+    {
+      "job_id": "modeling-pilot-r-v1",
+      "status": "running",
+      "server": "bioserver03",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 231609,
+      "command": "PYTHONPATH=src CUBLAS_WORKSPACE_CONFIG=:4096:8 /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_modeling_pilot_r.py run --release configs/modeling_pilot_r_v1_release_v1.yaml --device cuda",
+      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b",
+      "configuration": "configs/modeling_pilot_r_v1_release_v1.yaml",
+      "configuration_sha256": "d9b945d2dab345c74afd0da89a45fc5825232c04d671491a5e54b5bd06abbf39",
+      "log_path": "/mnt/nupeb/dprom/modeling_pilot_r_v1/logs/run.log",
+      "result_paths": [
+        "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/plan_state.json",
+        "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/mlflow.db"
+      ],
+      "checkpoint_paths": [
+        "/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/units"
+      ],
+      "exit_code_path": "/mnt/nupeb/dprom/modeling_pilot_r_v1/logs/exit_code",
+      "started_at_utc": "2026-12-01T08:50:32Z",
+      "last_checked_at_utc": "2026-12-01T08:51:40Z",
+      "notes": "R-378, R-381. Pilot R: 45 units, 225 fold fits on the bioserver03 GPU, plan_state.json 956ce3dd... at prepare. Code 999aa5b LF archive with the three contract-v2 training files, 1026 files checked against SHA256SUMS. run.sh writes the exit code atomically. Runs before the queued pilot Q v2 bioserver03 worker (owner order, R-381)."
     },
     {
       "job_id": "capsprom-global-recon-stride-screening-v1",
@@ -1299,6 +1299,31 @@
       "started_at_utc": "2026-12-01T11:05:53Z",
       "last_checked_at_utc": "2026-12-01T11:10:00Z",
       "notes": "R-339, R-396. Ablation E8: equivalence check (3 D fits), 1,800 U inner folds, 360 U final fits; at most 2,163 fits, about 13 to 14 GPU h. Code 0bf489c LF archive, 1,028 files verified by SHA-256. The 72 contract-v2 training files and fold manifests, the 36 search ledgers, and the stage-3 plan state (2a2c588c...) copied on the host from the G3 search run folder and verified; report accepted them with ledgers checked. No test file. Same conda env as stage 3. Launcher started waiting for E15; exit code written atomically; 90 means E15 failed and E8 did not start."
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/capsprom_worker/modeling-pilot-s-v1/out"
+      ],
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python -m capsprom.distributed.worker --campaign modeling-pilot-s-v1 --name homegpu01 --environment capsprom-py313-torch2130-cu126 --coordinator ssh:bioserver03 --workdir /home/lauro/capsprom_worker",
+      "configuration": "configs/modeling_pilot_s_v1_release_v1.yaml",
+      "configuration_sha256": "c7bb792d19de0e9d060074a48e2ef9a191c291471bd913d361c2bb01b4a8d0cd",
+      "exit_code_path": "/home/lauro/capsprom_worker/jobs/modeling-pilot-s-v1.exit",
+      "job_id": "modeling-pilot-s-v1-worker-homegpu01-1",
+      "last_checked_at_utc": "2026-12-01T11:33:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "/home/lauro/capsprom_worker/jobs/modeling-pilot-s-v1.log",
+      "notes": "R-400. Worker module from the homegpu01 checkout (worker.py e4dc9996..., as for pilot Q v2, without the R-393 return fix); jobs run with the snapshot code at 5eb0195.",
+      "progress": "20 of 135 fold jobs completed (S1 s42, S2 s42, S2L s42, S1 s43); campaign paused by the owner to revise S1 (R-401); plan_state.json a1fc5cd4...",
+      "remote_process_id": 14415,
+      "result_paths": [
+        "bioserver03:/mnt/nupeb/dprom/modeling_pilot_s_v1/out/plan_state.json",
+        "bioserver03:/mnt/nupeb/dprom/coordinator/campaigns/modeling-pilot-s-v1/mlflow/homegpu01"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-01T11:23:48Z",
+      "status": "stopped",
+      "exit_code": 0,
+      "stopped_at_utc": "2026-12-01T11:30:19Z"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
