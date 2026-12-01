@@ -10888,3 +10888,26 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Pending.** The homegpu01 worker copies of S v1 and S v2 (snapshots with training rows,
   outputs, checkpoints) remain in place until the owner decides on removal (release
   retention rule).
+
+## R-409 · 2026-12-01 · Pilot S v2: S2g pooling weights are uniform (diagnostic, no training)
+
+- **Request (project owner, 2026-12-01, "Faça isso").** Measure whether the S2g pooling
+  softmax moved away from uniform weights (open point of R-408).
+- **Method.** On bioserver03, CPU only, with the S v2 snapshot code (`f809656`): each of the
+  45 S2g `best.pt` files was loaded into the model built by the pilot's own path
+  (`make_fit`, `fit_config`, `adjust_for`) and run on the validation rows of its own inner
+  fold (training partition; no test file read; nothing trained). The pooling weights
+  `c[j,i] = softmax_i(u[j,i] . mean_k u[j,k] / 4 + b[j,i])` were recomputed from the inputs
+  of the class-capsule layer.
+- **Result (median over windows, then over the 15 fold jobs of each dataset).**
+  - Normalized entropy `H / log N`: 0.9999 to 1.0000 (range over folds 0.9998 to 1.0000).
+  - Largest weight times N: 1.0 to 1.2; mass of the top 1% of inputs: 0.009 to 0.011.
+  - Relative distance between the pooled and the plain mean vote: 0.006 (Chlamydophila),
+    0.030 (E. coli), 0.026 (P. putida).
+  - Spread of the agreement logits over inputs: below 0.0005; spread of the learned bias:
+    0.014 to 0.037.
+- **Reading, descriptive only.** The S2g attention does no pooling: with vote norms this
+  small, the agreement term is near zero and the bias stays near its zero start, so S2g
+  computes the mean vote times the learned gain. With the gain near N/J (R-408), this is the
+  uniform routing of Q3 (R-397), which explains S1g ≈ S2g ≈ Q3. Neither corrected form
+  activates the self-attention at the lock on these datasets.
