@@ -2,7 +2,7 @@
 # /mnt mount are several times slower. See docs/development_environment.md.
 NATIVE_VENV := $(HOME)/.venvs/capsprom/bin/python
 PYTHON ?= $(if $(wildcard $(NATIVE_VENV)),$(NATIVE_VENV),.venv/bin/python)
-PYTEST_WORKERS ?= auto
+PYTEST_WORKERS ?= 4
 # Run tests in parallel only where pytest-xdist is installed.
 PYTEST_PARALLEL = $(shell $(PYTHON) -c "import xdist" 2>/dev/null && echo "-n $(PYTEST_WORKERS)")
 

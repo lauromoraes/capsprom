@@ -36,7 +36,8 @@ Override the interpreter with `make check PYTHON=...` when needed.
 ## Test Commands
 
 - `make check` runs ruff and the complete suite in parallel through
-  `pytest-xdist` (`PYTEST_WORKERS=auto` by default; the parallel flag is omitted
+  `pytest-xdist` (`PYTEST_WORKERS=4` by default: on the 12-thread workstation, 4 workers took 122 s
+  against 175 s with `auto`, at half the CPU time; the parallel flag is omitted
   when `pytest-xdist` is not installed).
 - `make check-fast` skips tests marked `slow` (end-to-end training and tracking
   fixtures) for quick iteration. The complete `make check` is still required
