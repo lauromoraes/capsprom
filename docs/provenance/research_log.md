@@ -10851,3 +10851,40 @@ positives come from the reference, negatives from 1990s GenBank clones.
   E8's exit code and an empty GPU, writes `logs/e16_screening_start`, runs the screening,
   and writes `logs/e16_screening_exit_code` atomically. Registered in
   `manifests/remote_jobs.json` as `cnn-global-recon-study-v2-screening`.
+
+## R-408 · 2026-12-01 · Pilot S v2: campaign paused, plan returned, decide run
+
+- **Completion.** All 90 fold jobs of `modeling-pilot-s-v2` (R-404) were accepted on the
+  coordinator by 12:37:45 UTC, all on homegpu01. The worker found no claimable unit and
+  exited with code 0. Registry entry `modeling-pilot-s-v2-worker-homegpu01-1` set to
+  stopped.
+- **Campaign.** `set-status modeling-pilot-s-v2 paused` at 13:46 UTC; no live lease.
+- **Plan.** `plan_state.json` copied to `outputs/remote_snapshots/modeling_pilot_s_v2/`
+  (local, not committed); SHA-256 `c8ded70a…` matches the coordinator copy.
+- **Decide.** `capsprom.modeling_pilot.decide` over the S v2 plan merged by `with_anchor`
+  with the 45 Q0 fold jobs of the pilot Q v2 plan (`85a1e788…`; datasets, locks, training
+  files, seeds, and folds checked), config `configs/modeling_pilot_s_v2.yaml`
+  (`2575e02a…`), unchanged rule (delta 0.01, two datasets at or above, none below −delta).
+  Report `outputs/modeling_pilot_s_v2_decide/report.json` (`56e7f6c1…`), local.
+- **Promotion.** No arm promoted. Median paired difference against Q0 (Chlamydophila,
+  E. coli, P. putida):
+  - S1g: −0.0351, −0.0278, −0.0077.
+  - S2g: −0.0439, −0.0255, −0.0069.
+- **Readings only.** S2g − S1g: −0.0066, +0.0023, +0.0003. Against pilot Q v2 (same seeds,
+  folds, host, and environment): S1g − Q3: 0.0000, −0.0030, −0.0002; S2g − Q3: −0.0037,
+  −0.0015, +0.0005; S2g − Q1: −0.0207, +0.3307, +0.3131.
+- **Diagnostic, descriptive only** (median over the 15 fold jobs of each dataset and arm).
+  - Learned gain at the best epoch stays within about 3% of its initial value N/J
+    (Chlamydophila 383.5 → 385; E. coli 882 → 900 to 906; P. putida 724.5 → 725 to 727;
+    range over folds and classes 718 to 940). The optimizer keeps the Q3 scale.
+  - Class-capsule norms at the best epoch are not saturated (0.31 to 0.75), and no class
+    capsule dies; final training losses are 0.003 to 0.041; best epochs 6 to 17.
+- **Interpretation.** With the gain free, both corrected aggregations return to the scale
+  of Q3 and match its validation MCC within 0.004. The pilot S v1 underfitting (R-401) came
+  from the reduced scale, not from the aggregation form. The gap to the lock is that of Q3
+  (R-390), so on these three datasets the routing aggregation is not what limits the
+  Efficient-CapsNet arms. Under the contract, S1g and S2g are reported as exploratory nulls
+  and not expanded. The 20 completed fold jobs of pilot S v1 stay descriptive only.
+- **Pending.** The homegpu01 worker copies of S v1 and S v2 (snapshots with training rows,
+  outputs, checkpoints) remain in place until the owner decides on removal (release
+  retention rule).
