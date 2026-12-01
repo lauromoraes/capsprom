@@ -307,8 +307,8 @@ external test only when gates open.
   `scripts/benchmark_neural_training.py`; audit in `docs/experiment_infrastructure_audit.md`.
 - **Add a feature encoding**: `features/` + `features/builder.py` + `specs/feature_architecture.md`.
 - **Add a CLI command**: `cli.py`; logic in a domain module, not `experiment.py`.
-- **Model groups on the 13 prokaryotic datasets**: `specs/model_group_selection_protocol.md`
-  (G0 to G3, draft), `specs/cnnprom_published_architecture_baseline.md` (G1),
+- **Model groups (prokaryotic 81 nt)**: `specs/model_group_selection_protocol_v2.md`
+  (G0, G1, G2a, G2b, G3; local, transfer, zero-shot, global `recon`; v1 superseded), `specs/cnnprom_published_architecture_baseline.md` (G1),
   `configs/prokaryotic_orig_common_training_v1.yaml` with
   `specs/prokaryotic_orig_common_training.md` (shared training contract, draft, gates closed);
   `configs/capsprom_g3_screening_v1.yaml` from `scripts/generate_g3_screening_sample.py`

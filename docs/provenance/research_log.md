@@ -9983,3 +9983,38 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Test.** `tests/test_cnn_global_recon_study_v2.py` checks the pins and the fit count, and
   that the release opens only its gate.
 - **State.** Nothing was sent or run.
+
+## R-376 · 2026-11-30 · Model group selection protocol v2
+
+- **Request (project owner, "revise o protocolo de grupos contra R-180, M-18 e M-19").** The
+  group protocol still described the pooled global setting of R-149, the 13 datasets, and
+  protocol v5. `specs/modeling_methodology.md` listed it under "Documents that lag behind the
+  log". R-232 had already noted that R-163 was complete and that the update could be made.
+- **File.** `specs/model_group_selection_protocol_v2.md`.
+  - v1 stays in place, because approved contracts cite it by path (G3 screenings, the local
+    G3 study, E15, G0, the training contracts). It gains only a pointer to v2.
+  - v2 records no new decision. Where it and a log entry disagree, the log entry governs.
+- **What v2 carries.**
+  - **Settings.**
+    - local on 36 datasets (M-11), with inference on the 30 primary datasets in 24 clusters
+      (R-181);
+    - cluster-out transfer with the local lock reused, no search, and the M-8 training rules
+      (R-180 to R-189, R-232);
+    - zero-shot (R-185);
+    - the global configuration on `recon` (M-18).
+  - **Groups.** G2b restored for the global `recon` setting only (M-19). G2a with two
+    instances (E4, E15-3).
+  - **Selection.** Rule B of M-17 replaces the tie rule. Final-fit A with C as sensitivity
+    (R-189). Global pruning rungs span all datasets (M-18c).
+  - **Screenings.** Local v1 to v3 with rule A over 36 datasets (R-279); E15 and E16 each
+    screen on `recon`.
+  - **Contrasts by family.** Primary E3 and E6; secondary E4, E5, and E7; the E15 family
+    E15-1 to E15-3; descriptive items apart.
+  - **Mapping.** The current contracts. D1, D7, and D8 restated as revised or restored by
+    R-180, M-18, and M-19b.
+- **Other changes.**
+  - `specs/modeling_methodology.md`: the protocol leaves the lag list, and Part 3 points to v2.
+  - `docs/CODEBASE_MAP.md`: the model-group pointer.
+- **Left open.** M-16, where the Holm families end, is still unconfirmed. v2 states it as
+  pending.
+- **State.** No contract, code, run, or gate changed.

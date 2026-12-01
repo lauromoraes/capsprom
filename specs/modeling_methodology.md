@@ -391,8 +391,9 @@ Decided unless marked.
 | Ablations and variants of Part 2 | Nothing by default (next section) | – | – | Proposed |
 
 Screening ranges, the Sobol and sampler seeds, pruning rungs (2, 4, and 5 folds), the
-criterion, and the tie rule (within 0.005 MCC, fewer parameters, then lower trial number)
-are those of `specs/model_group_selection_protocol.md` and are not repeated here.
+criterion, and the lock rule are those of `specs/model_group_selection_protocol_v2.md`
+(R-376) and are not repeated here. v1 of that protocol held a tie rule (within 0.005 MCC,
+fewer parameters, then lower trial number), which rule B of M-17 replaced.
 
 ### Parsimony preference for G3 (decided, M-17, R-205)
 
@@ -875,11 +876,6 @@ These approved documents still describe a state that later log entries changed. 
 listed so that this document is not read as contradicting them; each update belongs to
 its own versioned change.
 
-- `specs/model_group_selection_protocol.md` still describes the pooled global setting,
-  the 13 datasets, and protocol v5. R-180 replaced the pooled setting with cluster-out
-  transfer and moved the G2a anchor to the local lock; R-162 extended the scope to 36
-  datasets under protocol v6. R-180 defers the spec update until R-163 is complete. Its
-  tie rule (within 0.005 MCC) is superseded by rule B of M-17 (R-205).
 - `specs/cnnprom_published_architecture_baseline.md` and
   `specs/prokaryotic_orig_common_training.md` still carry the pooled `cnnprom_usual`
   entry.

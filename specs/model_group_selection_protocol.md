@@ -16,12 +16,11 @@ and selection.
 All runs so far are exploratory. They may inform the search spaces below, but they are not
 confirmatory evidence.
 
-**Later decisions not yet carried through the body (R-371).** The global setting described
-below is the pooled setting of R-149. R-180 superseded it with cluster-out transfer, and
-M-18 (R-261) reintroduced a global setting on `recon` as a secondary study (E15). M-19
-restored a searched CNN, G2b, for that setting only (E16). Where this text conflicts with
-those decisions or with `specs/modeling_methodology.md`, the decisions govern. The G2a
-anchor below is already updated.
+**Superseded by `specs/model_group_selection_protocol_v2.md` (R-376).** This version is
+kept unchanged because approved contracts cite it. It describes the pooled global setting of
+R-149, which R-180 replaced with cluster-out transfer. It predates the global `recon`
+setting (M-18, E15) and the optimized CNN G2b (M-19, E16). Read v2 for the protocol in force.
+Only the G2a anchor below was updated (R-371).
 
 ## Research question
 
