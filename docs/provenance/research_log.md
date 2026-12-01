@@ -11087,3 +11087,34 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Not done.** No code, contract, release, or run. The code of section 7 (B = 0
   bit-identical, the axis appended last in the search spaces, the targeted runner, D3
   carrying the blocks) comes first.
+
+## R-417 · 2026-12-01 · Residual stem axis implemented (no contract, no run)
+
+- **Scope.** The code of section 7 of `specs/g3_residual_stem_axis_proposal.md`, approved in
+  R-416.
+- **Model.** `StemResidualBlock` (`src/capsprom/models/residual.py`) is the block of section 2.
+  - `CapsPromConfig.stem_residual_blocks` and `CnnPromLayeredConfig.stem_residual_blocks`
+    both default to 0.
+  - In CapsProm, the blocks sit between the stem and the primary capsules. In the layered
+    CNN, they sit after the first layer's ReLU and before its pooling. This CNN placement is
+    an implementation choice and is recorded in the proposal.
+  - The pilot P variants, the pilot Q arms, and the RC-equivariant model refuse B > 0.
+- **Spaces.** The axis is the last coordinate of `CapsPromSearchSpace` and `CnnSearchSpace`.
+  It exists only when its values differ from the default `(0,)`. Existing spaces keep their
+  dimensions, decodes, and plan identities.
+- **Runner.** `model_contract` and `_canonical_training_config` carry the axis. The state
+  payload omits B = 0, so earlier state hashes are unchanged; the pinned hash in
+  `tests/test_cnnprom_baseline.py` still holds.
+- **Tests.** `tests/test_residual_stem_axis.py` (9 tests):
+  - B = 0 has the same modules and the same random stream;
+  - each block adds 6F² + 2F parameters;
+  - the axis is last and absent by default, and it round-trips;
+  - identities and state payloads leave out the default;
+  - the runner path carries the blocks for both models.
+
+  `make check` in WSL: 1,010 passed, 1 skipped.
+- **Not done.**
+  - The targeted residual-screening contracts for E15 and E16 and their readout script.
+  - The E15 study contract v3.
+  - A D3 builder in code.
+  No release and no run.

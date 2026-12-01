@@ -5,6 +5,10 @@ a point that decodes to it (`encode`). Screening samples and the TPE sampler of 
 draw on the cube, so both use one mapping, and starting trials enter as encoded points.
 Choices are equal bins; log-scaled integers are rounded. The CNN space uses the
 conditional mapping of R-265: a layer only takes values that leave room for the next.
+
+Both spaces may carry the residual stem axis of R-416 (`stem_residual_blocks`). It is the
+last axis and exists only when its values differ from the default (0,), so a space without
+it has the same dimensions and decodes the same configurations as before.
 """
 
 from __future__ import annotations
@@ -44,6 +48,13 @@ def three_significant(value: float) -> float:
     return float(f"{value:.3e}")
 
 
+RESIDUAL_AXIS = "stem_residual_blocks"
+
+
+def _residual_axes(values: tuple[int, ...]) -> tuple[str, ...]:
+    return () if values == (0,) else (RESIDUAL_AXIS,)
+
+
 def check_round_trip(space: Any, config: dict[str, Any]) -> list[float]:
     point = space.encode(config)
     if space.decode(point) != config:
@@ -64,13 +75,18 @@ class CnnSearchSpace:
     learning_rate: tuple[float, float] = (1e-5, 1e-3)
     batch_sizes: tuple[int, ...] = (16, 32, 64, 128)
     sequence_length: int = 81
+    stem_residual_blocks: tuple[int, ...] = (0,)
 
-    axes = (
+    base_axes = (
         "layers",
         "filters_1", "kernel_1", "pool_1", "stride_1",
         "filters_2", "kernel_2", "pool_2", "stride_2",
         "dense_units", "learning_rate", "batch_size",
     )  # fmt: skip
+
+    @property
+    def axes(self) -> tuple[str, ...]:
+        return self.base_axes + _residual_axes(self.stem_residual_blocks)
 
     @property
     def dimensions(self) -> int:
@@ -103,12 +119,15 @@ class CnnSearchSpace:
             pool = choice(u[3 + 4 * i], pools(kernel, stride))
             layers.append([log_integer(u[1 + 4 * i], *self.filters), kernel, pool, stride])
             positions = self.after(positions, kernel, stride, pool)
-        return {
+        config = {
             "layers": layers,
             "dense_units": log_integer(u[9], *self.dense_units),
             "learning_rate": three_significant(log_uniform(u[10], *self.learning_rate)),
             "batch_size": choice(u[11], self.batch_sizes),
         }
+        if len(self.axes) > 12:
+            config[RESIDUAL_AXIS] = choice(u[12], self.stem_residual_blocks)
+        return config
 
     def encode(self, config: dict[str, Any]) -> list[float]:
         layers = config["layers"]
@@ -126,6 +145,8 @@ class CnnSearchSpace:
         point[9] = log_point(config["dense_units"], *self.dense_units)
         point[10] = log_point(config["learning_rate"], *self.learning_rate)
         point[11] = choice_point(config["batch_size"], self.batch_sizes)
+        if len(self.axes) > 12:
+            point[12] = choice_point(config[RESIDUAL_AXIS], self.stem_residual_blocks)
         return point
 
     def parameter_count(self, config: dict[str, Any]) -> int:
@@ -136,6 +157,7 @@ class CnnSearchSpace:
                 layers=tuple(tuple(layer) for layer in config["layers"]),
                 sequence_length=self.sequence_length,
                 dense_units=config["dense_units"],
+                stem_residual_blocks=config.get(RESIDUAL_AXIS, 0),
             )
         )
         return sum(p.numel() for p in model.parameters() if p.requires_grad)
@@ -162,12 +184,17 @@ class CapsPromSearchSpace:
         ("decoder_mode", "disabled"),
     )
     sequence_length: int = 81
+    stem_residual_blocks: tuple[int, ...] = (0,)
 
-    axes = (
+    base_axes = (
         "convolution_filters", "convolution_kernel", "primary_channels", "primary_dim",
         "primary_kernel", "primary_stride", "routing_iterations", "routing_gradient_mode",
         "learning_rate", "batch_size",
     )  # fmt: skip
+
+    @property
+    def axes(self) -> tuple[str, ...]:
+        return self.base_axes + _residual_axes(self.stem_residual_blocks)
 
     @property
     def dimensions(self) -> int:
@@ -176,7 +203,7 @@ class CapsPromSearchSpace:
     def decode(self, u: Sequence[float]) -> dict[str, Any]:
         low, high = self.convolution_filters
         filters = 32 * round(log_uniform(u[0], low, high) / 32)
-        return {
+        config = {
             "convolution_filters": min(max(filters, low), high),
             "convolution_kernel": choice(u[1], self.convolution_kernels),
             "primary_channels": log_integer(u[2], *self.primary_channels),
@@ -188,9 +215,12 @@ class CapsPromSearchSpace:
             "learning_rate": three_significant(log_uniform(u[8], *self.learning_rate)),
             "batch_size": choice(u[9], self.batch_sizes),
         }
+        if len(self.axes) > 10:
+            config[RESIDUAL_AXIS] = choice(u[10], self.stem_residual_blocks)
+        return config
 
     def encode(self, config: dict[str, Any]) -> list[float]:
-        return [
+        point = [
             log_point(config["convolution_filters"], *self.convolution_filters),
             choice_point(config["convolution_kernel"], self.convolution_kernels),
             log_point(config["primary_channels"], *self.primary_channels),
@@ -202,12 +232,15 @@ class CapsPromSearchSpace:
             log_point(config["learning_rate"], *self.learning_rate),
             choice_point(config["batch_size"], self.batch_sizes),
         ]
+        if len(self.axes) > 10:
+            point.append(choice_point(config[RESIDUAL_AXIS], self.stem_residual_blocks))
+        return point
 
     def parameter_count(self, config: dict[str, Any]) -> int:
         from .models.capsprom import CapsProm, CapsPromConfig
 
         fixed = dict(self.fixed_axes)
-        architecture = {axis: config[axis] for axis in self.axes[:8]}
+        architecture = {axis: config[axis] for axis in self.base_axes[:8]}
         model = CapsProm(
             CapsPromConfig(
                 sequence_length=self.sequence_length,
@@ -215,6 +248,7 @@ class CapsPromSearchSpace:
                 output_dim=fixed["output_dim"],
                 routing_mode=fixed["routing_mode"],
                 decoder_mode=fixed["decoder_mode"],
+                stem_residual_blocks=config.get(RESIDUAL_AXIS, 0),
                 **architecture,
             )
         )

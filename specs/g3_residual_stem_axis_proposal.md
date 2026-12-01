@@ -137,21 +137,33 @@ rule-A analysis:
   targeted screening holds each member's learning rate. A deeper stem that needs a
   different rate would be under-rated, which biases against the axis (conservative).
 
-## 7. Code needed if approved
+## 7. Code (written 2026-12-01, R-417)
 
-All of it is additive and defaults to the current behavior:
+All of it is additive, and B = 0 keeps the current behavior:
 
-- `CapsPromConfig.stem_residual_blocks: int = 0` and the block module in
-  `src/capsprom/models/capsprom.py`. Test: for B = 0 the `state_dict`, the parameter count,
-  and the outputs for a fixed seed equal today's.
-- `CapsPromSearchSpace` in `src/capsprom/search_spaces.py`: the new axis appended **last**,
-  with default `(0,)`, so that every existing space decodes the same configurations from
-  the same Sobol or TPE points. Test: the screening v1, v2, v3 and frozen v1 decodes are
-  unchanged.
-- A runner for the targeted residual screening, reusing the stride-screening path, and its
-  rule-A analysis.
-- The matched-CNN builder of D3 carries the blocks; the E16 CNN space gains the axis if the
-  owner chooses symmetry.
+- **Block.** `StemResidualBlock` in `src/capsprom/models/residual.py`, the block of section 2.
+- **CapsProm.** `CapsPromConfig.stem_residual_blocks: int = 0`. The blocks are built only when
+  B > 0, so a B = 0 model has the same modules, `state_dict` keys, parameter count, and
+  random-number stream as before.
+- **CNN (E16, D3).** `CnnPromLayeredConfig.stem_residual_blocks: int = 0`. The blocks sit
+  after the first layer's ReLU and before its pooling, the CNN position closest to "between
+  the stem and the next layer". This placement is an implementation choice, not an owner
+  decision.
+- **Models that run the stem themselves** (pilot P variants, pilot Q arms, the RC-equivariant
+  model) refuse B > 0.
+- **Search spaces.** `CapsPromSearchSpace` and `CnnSearchSpace` have a field
+  `stem_residual_blocks` with default `(0,)`. The axis exists only when its values differ from
+  `(0,)`, and it is the last coordinate. A space without it keeps its dimensions, decodes, and
+  plan identity (`SearchSettings.identity` leaves the default out).
+- **Runner.** `recon_global.model_contract` passes the axis when a configuration has it, and
+  `_canonical_training_config` builds both models with it. The state payload leaves B = 0
+  out, so earlier state hashes stay valid. A targeted screening needs no new runner: like
+  the stride screening, its contract lists its configurations, now with
+  `stem_residual_blocks`.
+- **Not written yet.** The targeted-screening contracts for E15 and E16 and their readout
+  script (the stride readout `scripts/analyze_e15_stride_screening.py` is the pattern). There is
+  no D3 builder in code yet. When it is written, it copies `stem_residual_blocks` from the
+  lock.
 
 ## 8. Owner decisions (2026-12-01, R-416)
 

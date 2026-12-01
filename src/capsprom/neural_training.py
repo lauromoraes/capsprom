@@ -863,6 +863,10 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
         payload.pop("cnnprom_layered")
     if config.capsprom_variant is None:
         payload.pop("capsprom_variant")
+    # The residual stem axis (R-416) is absent at B = 0, so earlier state hashes stay valid.
+    for block in ("capsule", "cnnprom_layered"):
+        if isinstance(payload.get(block), dict) and payload[block]["stem_residual_blocks"] == 0:
+            payload[block].pop("stem_residual_blocks")
     if config.selection_metric == "validation_mcc":
         payload.pop("selection_metric")
     if config.contract_version == 2:

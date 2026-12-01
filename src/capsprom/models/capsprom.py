@@ -14,6 +14,8 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
+from .residual import StemResidualBlock
+
 
 def squash(vectors: Tensor, dim: int = -1, epsilon: float = 1e-8) -> Tensor:
     """Capsule squash nonlinearity with a finite zero-vector result."""
@@ -87,6 +89,7 @@ class CapsPromConfig:
     routing_gradient_mode: str = "final_iteration"
     decoder_mode: str = "masked_flatten"
     decoder_hidden: tuple[int, int] = (512, 1024)
+    stem_residual_blocks: int = 0  # R-416; 0 is the original model, bit for bit
 
     def __post_init__(self) -> None:
         positive = (
@@ -104,6 +107,8 @@ class CapsPromConfig:
         )
         if min(positive) < 1:
             raise ValueError("all CapsProm dimensions must be positive")
+        if self.stem_residual_blocks < 0:
+            raise ValueError("stem_residual_blocks must be non-negative")
         if self.routing_mode not in {"dynamic", "uniform"}:
             raise ValueError("routing_mode must be 'dynamic' or 'uniform'")
         if self.routing_gradient_mode not in {"full", "final_iteration"}:
@@ -164,6 +169,11 @@ class CapsProm(nn.Module):
             cfg.convolution_filters,
             kernel_size=(cfg.input_channels, cfg.convolution_kernel),
         )
+        # Built only when B > 0, so a B = 0 model draws the same random stream as before.
+        if cfg.stem_residual_blocks:
+            self.stem_blocks = nn.Sequential(
+                *(StemResidualBlock(cfg.convolution_filters) for _ in range(cfg.stem_residual_blocks))
+            )
         self.primary_convolution = nn.Conv2d(
             cfg.convolution_filters,
             cfg.primary_channels * cfg.primary_dim,
@@ -199,6 +209,8 @@ class CapsProm(nn.Module):
     def forward(self, one_hot: Tensor, labels: Tensor | None = None) -> CapsPromOutput:
         x = self._channels_first(one_hot)
         features = F.relu(self.convolution(x))
+        if self.config.stem_residual_blocks:
+            features = self.stem_blocks(features.squeeze(2)).unsqueeze(2)
         primary = self.primary_convolution(features)
         batch = primary.shape[0]
         primary = primary.reshape(

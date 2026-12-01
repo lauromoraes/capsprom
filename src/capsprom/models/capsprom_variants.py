@@ -67,6 +67,8 @@ def check_variant(model_name: str, variant: CapsPromVariantConfig | None, capsul
         raise ValueError("capsprom_variant belongs to the pilot P variant models only")
     if variant is None:
         return
+    if capsule.stem_residual_blocks:
+        raise ValueError("the pilot P variants have no residual stem blocks")
     if capsule.decoder_mode != "disabled":
         raise ValueError("pilot P variants train without the decoder")
     if model_name in ("capsprom_embed_k1", "capsprom_embed_k2", "capsprom_embed_k2_fast") and variant.embedding_dim is None:

@@ -57,6 +57,8 @@ class CapsPromRCConfig(CapsPromConfig):
             raise ValueError("the RC-equivariant CapsProm reads 4-channel A, C, G, T one-hot input")
         if self.convolution_filters % 2 or self.primary_channels % 2:
             raise ValueError("convolution_filters and primary_channels must be even (one half per strand)")
+        if self.stem_residual_blocks:
+            raise ValueError("the RC-equivariant CapsProm has no residual stem blocks")
         if self.head not in RC_HEADS:
             raise ValueError(f"head must be one of {RC_HEADS}")
         stem_length = self.sequence_length - self.convolution_kernel + 1

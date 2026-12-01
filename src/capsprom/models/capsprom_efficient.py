@@ -207,6 +207,8 @@ def check_efficient(model_name: str, capsule: CapsPromConfig) -> None:
         raise ValueError("pilot Q arms read 81 nt one-hot input")
     if capsule.output_capsules != 2:
         raise ValueError("pilot Q arms have two class capsules")
+    if capsule.stem_residual_blocks:
+        raise ValueError("pilot Q arms have no residual stem blocks")
     if model_name == "capsprom_effcaps_faithful" and capsule.convolution_filters % FAITHFUL_CAPSULE_DIM:
         raise ValueError(f"the faithful arm needs convolution_filters divisible by {FAITHFUL_CAPSULE_DIM}")
 

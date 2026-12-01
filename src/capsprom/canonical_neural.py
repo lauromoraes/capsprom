@@ -497,6 +497,10 @@ def _canonical_training_config(
         routing_mode=str(architecture.get("routing_mode", "dynamic")),
         routing_gradient_mode=str(architecture.get("routing_gradient_mode", "final_iteration")),
         decoder_mode=str(architecture.get("decoder_mode", "disabled")),
+        # The layered CNN carries its own blocks; its unused capsule block stays at 0.
+        stem_residual_blocks=0
+        if model.get("name") == "cnnprom_layered"
+        else int(architecture.get("stem_residual_blocks", 0)),
     )
     cnnprom = None
     if is_cnnprom:
@@ -512,6 +516,7 @@ def _canonical_training_config(
             sequence_length=int(input_config.get("sequence_length", 81)),
             input_channels=int(input_config.get("channels", 4)),
             dense_units=int(architecture.get("dense_units", 128)),
+            stem_residual_blocks=int(architecture.get("stem_residual_blocks", 0)),
         )
     model_name = "cnnprom_ecoli" if is_cnnprom else "capsprom_basic"
     if cnnprom_layered is not None:

@@ -86,6 +86,9 @@ class SearchSettings:
             "settings": {**asdict(self), "weights": dict(sorted(self.weights.items()))},
             "space": {"class": type(space).__name__, **asdict(space)},  # type: ignore[call-overload]
         }
+        # Absent without the residual stem axis (R-416), so earlier plan identities stay valid.
+        if payload["space"].get("stem_residual_blocks") == (0,):
+            payload["space"].pop("stem_residual_blocks")
         return hashlib.sha256(
             json.dumps(payload, sort_keys=True, default=list).encode()
         ).hexdigest()
