@@ -11411,3 +11411,35 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The launch, once E8 and the E16 screening have ended.
   - The readout script.
   - The E15 contract v3.
+
+## R-428 · 2026-12-01 · Readout script for the E15 residual stem screening
+
+- **Request.** The owner asked for the readout script of the E15 residual screening (contract
+  R-419, R-420; release R-427).
+- **Script.** `scripts/analyze_e15_residual_screening.py` applies the readout fixed in the
+  contract, unchanged. It reuses `weighted_median` and δ from the stride readout (R-395) and
+  `mcc_table` and `sign_test` from the G3 v3 analysis.
+  - It checks the pinned stage-1 plan, the plan identity, and the E15 v2 hash, and refuses a
+    plan with any job that did not complete.
+  - **Controls.** It compares the 60 B = 0 controls with their stage-1 scores.
+  - **Admission.** For B = 1 and 2 it takes the cluster-weighted median of the 60 paired
+    differences against B = 0. A value joins at −0.01 or above, and each value is judged on
+    its own.
+  - **Reported, not used to choose.** The unweighted median, the change in trial score per
+    base, the count of positive and zero pairs, the sign test, and the parameter ratio.
+  - **Proposed space.** The approved v2 frozen space, with `stem_residual_blocks` added only
+    if a value joins. `e15_v3_needed` says whether a contract v3 is needed.
+  - **`--mlflow`.** With this option it reads the returned MLflow store read-only and adds the
+    median best epoch and the median wall time per configuration. Only finished runs are
+    read.
+- **Check on real data.** `fit_costs` ran on the returned stride-screening store (R-405) and
+  read 30 finished fits per configuration; for example, `s20` had a median best epoch of 6.5
+  and a median of 24.4 s per fit.
+- **Tests.** `tests/test_analyze_e15_residual_screening.py` (4 tests) checks:
+  - admission on a synthetic plan built from the stage-1 scores;
+  - the case where no value joins;
+  - the refusals;
+  - `fit_costs` on a small store with one failed run.
+
+  The plan tests skip without the local stage-1 plan.
+- **State.** The screening has not run. No test partition is read.
