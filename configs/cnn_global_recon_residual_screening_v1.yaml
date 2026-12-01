@@ -1,0 +1,131 @@
+# Targeted residual stem screening of the E16 global CNN space on recon (log R-423).
+# The owner adopted the residual stem axis with symmetry between E15 and E16 (R-371, R-416;
+# specs/g3_residual_stem_axis_proposal.md). This contract is the E16 twin of
+# configs/capsprom_global_recon_residual_screening_v1.yaml (R-419, R-420): the rule A lean
+# set of the E16 stage-1 screening, each member with 0, 1, and 2 residual stem blocks,
+# every other axis unchanged, on fold 0 of the 30 primary recon datasets. The E16 stage-1
+# screening has not run (R-407), so the members are not known yet: this draft fixes how
+# they are chosen and how the result is read, before any E16 score exists. The
+# configurations block is written from the E16 rule A readout, and the owner approves the
+# completed contract. It loads through recon_global.load_study as an E16 contract;
+# tests/test_cnn_global_recon_residual_screening_v1.py checks it.
+study:
+  name: cnn-global-recon-residual-screening-v1
+  version: 1.0.0
+  status: draft_pending_owner_approval
+  drafted_on: '2026-12-01'
+  research_log: R-423
+  experiment: E16
+  group: G2b
+  role: exploratory_range_finding_only
+  confirmatory_use_enabled: false
+  trigger: >-
+    Owner decision R-416: the E16 CNN space gets the residual stem axis of E15, with the
+    same values, block design, and admission rule, so that contrast E15-1 compares searches
+    with the same freedom. Unlike E15, the members and the rule here are fixed before any
+    E16 stage-1 score exists.
+  output_for_owner_approval: >-
+    the residual stem values of the frozen E16 space, by the readout rule below, carried by
+    the successor of configs/cnn_global_recon_study_v2.yaml that writes the frozen CNN space
+
+inherits:
+  e16_study: configs/cnn_global_recon_study_v2.yaml
+  e16_study_sha256: c1e7dc5efbfd3f52d82e125a5a818c173e9b4b64ffe9a12c6b3f21b654983ac2
+  e16_screening_release: configs/cnn_global_recon_study_v2_screening_release_v1.yaml
+  e16_screening_release_sha256: 0aad6f0eacce28565aa7d9a33f0983a871e93482007212acc1ca0306ac1c37ee
+  e16_stage_1_plan: outputs/remote_snapshots/cnn_global_recon_study_v2/screening/plan.json (not returned yet; its hash is pinned when the configurations are written)
+  e15_study: configs/capsprom_global_recon_study_v1.yaml
+  e15_study_sha256: 73ae6aa1cbb6d69526312485bdaa960d19875ee83f55e41e362fcb44f0344d6d
+  e15_role: objective, weights, datasets, folds, seed, and epoch rule, as pinned by E16 v2
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  rule_a_analysis: scripts/analyze_e16_screening_rule_a.py (R-382)
+  axis_proposal: specs/g3_residual_stem_axis_proposal.md (R-371, R-416; code R-417)
+  e15_twin: configs/capsprom_global_recon_residual_screening_v1.yaml (R-419, R-420)
+  parsimony_rules: M-17 of specs/modeling_methodology.md (delta 0.01)
+
+stage_1_screening:
+  role: targeted_residual_stem_variants_of_the_rule_a_lean_set
+  base_configurations: >-
+    the lean set E_lean that scripts/analyze_e16_screening_rule_a.py reports on the
+    completed E16 stage-1 plan, every member at its stage-1 values; the four starting trials
+    of E16 are not members unless they are in E_lean (they are not in the stage-1 sample)
+  varied_axis: stem_residual_blocks
+  values: [0, 1, 2]
+  block: >-
+    h -> ReLU(h + Conv_b(ReLU(Conv_a(h)))), Conv_a and Conv_b F -> F with F the first
+    layer's filters, kernel 3, stride 1, padding 1, with bias, no normalization, after the
+    first layer's ReLU and before its pooling (src/capsprom/models/residual.py,
+    CnnPromLayered); B = 0 is the stage-1 model bit for bit
+  configuration_form: >-
+    for each member m and each B, one entry with id m (B = 0) or m-res1, m-res2, the
+    member's layers, dense_units, learning_rate, and batch_size unchanged, and
+    stem_residual_blocks B
+  datasets: the 30 primary recon datasets
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seed: 42
+  epoch_rule: full; maximum 50 epochs, patience 15; score is the best fold-0 inner MCC
+  learning_rate: each member keeps its own; a deeper stem that needs another rate is under-rated, a bias against the axis (as in E15)
+  planned_fits: 90 per member of E_lean (3 values x 30 datasets x fold 0), written with the configurations
+  member_cap: none; every member of E_lean is screened, as in E15 (owner, 2026-12-01, R-423)
+  why_b0_is_rerun: >-
+    as in E15: it checks on the GPU that B = 0 under the code of R-417 is the stage-1
+    model, and it keeps every contrast within one run
+
+readout:
+  fixed_before_any_score: true
+  controls: >-
+    Each B = 0 control is compared with its E16 stage-1 score for the same dataset (the
+    pinned plan). If any pair differs, the difference is reported and the control scores
+    of this screening are used for the contrasts below, so that every contrast is within
+    one run.
+  contrast: >-
+    For B in {1, 2}, the paired difference d = MCC(member, B) - MCC(member, B = 0) on fold
+    0, for each member of E_lean and each of the 30 datasets.
+  weights: >-
+    Each pair carries its dataset's cluster weight of the E15 objective divided by the
+    number of members, so the weights of each value sum to 1 and the contrast reads the
+    data as the trial score does.
+  rule: >-
+    B joins the frozen range if the weighted median of its paired differences (the
+    smallest d at which the cumulative weight of the sorted differences reaches 0.5) is at
+    least -0.01 (delta of M-17). Each value is judged on its own. The frozen values are {0}
+    plus every value that joins, searched as a categorical axis; if none joins, the axis
+    stays fixed at 0.
+  independence_from_e15: >-
+    the E16 result is read by this rule alone; it does not depend on which values joined
+    in E15, and E15 does not depend on it
+  reported_not_used_to_choose: >-
+    the unweighted median, the weighted mean of d per member (the change in trial score),
+    the count of pairs with d > 0, the parameter ratio against B = 0, the epoch of the best
+    fold-0 score, the wall time per fit, and a sign test per value
+  not_tested: >-
+    the interaction with the other frozen ranges, and with the starting trials; the stage-2
+    search explores them if the axis joins
+  other_axes: the frozen CNN ranges of rule A and the starting-trial extension stand; this screening does not reopen them
+
+execution:
+  host: bioserver03
+  policy: configs/capsprom_remote_usage_policy_v3.yaml
+  run_folder: /mnt/nupeb/dprom/capsprom_global_recon_v1 (R-270)
+  code: a commit at or after R-417 (b9d3bc2), which carries the axis
+  output_root: outputs/cnn_global_recon_residual_screening_v1
+  tracking_uri: sqlite:///outputs/cnn_global_recon_residual_screening_v1/mlflow.db
+  runner: scripts/run_global_recon_study.py screen --study <this file> --release <release>
+  resume: plan.json rewritten atomically after each fit
+  gpu: never at the same time as another GPU run on the host
+
+pending:
+  - the E16 stage-1 screening (R-407), its return, and the rule A readout
+  - the configurations block, the stage-1 plan hash, the parameter counts, and the fit count, written from that readout
+  - owner approval of the completed contract
+  - an authorized bounded release for bioserver03
+  - the readout script, shared with the E15 twin if possible
+  - the successor of the E16 study contract with the frozen CNN space and the admitted values
+
+execution_gates:
+  owner_study_approval: false
+  screening_enabled: false
+  search_enabled: false

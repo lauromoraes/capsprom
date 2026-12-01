@@ -1,0 +1,49 @@
+import hashlib
+from pathlib import Path
+
+import pytest
+import yaml
+
+from capsprom.recon_global import load_study
+
+ROOT = Path(__file__).resolve().parents[1]
+PATH = ROOT / "configs/cnn_global_recon_residual_screening_v1.yaml"
+CONTRACT = yaml.safe_load(PATH.read_text(encoding="utf-8"))
+TWIN = yaml.safe_load((ROOT / CONTRACT["inherits"]["e15_twin"].split()[0]).read_text(encoding="utf-8"))
+
+
+def _sha(relative):
+    return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+
+
+def test_pins_match_their_files():
+    inherits = CONTRACT["inherits"]
+    for key in ("e16_study", "e16_screening_release", "e15_study", "training_contract"):
+        assert _sha(inherits[key]) == inherits[f"{key}_sha256"]
+    e16 = yaml.safe_load((ROOT / inherits["e16_study"]).read_text(encoding="utf-8"))["inherits"]
+    for key in ("e15_study", "e15_study_sha256", "training_contract", "training_contract_sha256"):
+        assert inherits[key] == e16[key]
+
+
+def test_values_and_rule_are_those_of_the_e15_twin():
+    stage, twin = CONTRACT["stage_1_screening"], TWIN["stage_1_screening"]
+    assert stage["varied_axis"] == twin["varied_axis"] == "stem_residual_blocks"
+    assert stage["values"] == twin["values"] == [0, 1, 2]
+    for key in ("training_folds", "validation_fold", "test_partitions_read", "seed", "epoch_rule"):
+        assert stage[key] == twin[key]
+    assert CONTRACT["readout"]["fixed_before_any_score"] is True
+    assert "-0.01" in CONTRACT["readout"]["rule"] and "-0.01" in TWIN["readout"]["rule"]
+
+
+def test_it_loads_as_an_e16_draft_without_configurations_and_opens_nothing():
+    study = load_study(PATH, ROOT)
+    e16 = load_study(ROOT / CONTRACT["inherits"]["e16_study"], ROOT)
+    assert study.model == "cnn" and study.identities == e16.identities and study.weights == e16.weights
+    assert study.output_root == ROOT / CONTRACT["execution"]["output_root"]
+    assert "configurations" not in CONTRACT  # written from the E16 rule A readout
+    with pytest.raises(ValueError, match="not in this study contract yet"):
+        study.screening_configurations(ROOT)
+    assert CONTRACT["study"]["status"] == "draft_pending_owner_approval"
+    assert not any(CONTRACT["execution_gates"].values())
+    with pytest.raises(ValueError, match="not approved"):
+        study.gate("screening_enabled", None)

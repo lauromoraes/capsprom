@@ -11233,12 +11233,6 @@ positives come from the reference, negatives from 1990s GenBank clones.
   - The readout script.
   - The E15 contract v3.
   - The E16 residual screening.
-- **Equivalence check (2026-12-01).** E15 ended with exit 0 at 11:46Z (180 of 180 fits), and
-  `check` ran from 11:46:53Z to 11:48:17Z with exit 0. Arm D, rerun on fold 0, seed 13,
-  reproduced the pinned stage-3 plan state exactly (`identical: true`, MCC difference 0.0):
-  C. pneumoniae best epoch 8, MCC 0.8047; E. coli σ70 8, 0.7612; P. putida KT2440 6, 0.4195.
-  The stage-3 reuse as arm D therefore holds. `epochs` started at 11:48:17Z; at 15:44Z, 780 of
-  1,800 U inner folds were complete and 156 final fits ready.
 
 ## R-421 · 2026-12-01 · Efficient CapsProm local search study proposed (not approved)
 
@@ -11288,6 +11282,41 @@ positives come from the reference, negatives from 1990s GenBank clones.
   routing axes; at both corners of the space (the largest N included) the counted parameters
   equal the built model's and the model gives finite scores; the fit swaps only the model.
 - **State.** No release, snapshot, or run. The proposal records the approval.
+
+## R-423 · 2026-12-01 · E16 targeted residual stem screening drafted (design only)
+
+- **Request.** The owner asked for a draft of the E16 residual screening contract, the twin
+  of the E15 contract required by the symmetry decision of R-416.
+- **Contract.** `configs/cnn_global_recon_residual_screening_v1.yaml`, status
+  `draft_pending_owner_approval`, every gate false.
+  - **Twin of E15.** Values, block, folds, seed, epoch rule, control rerun, and readout rule
+    are those of the E15 twin (R-419, R-420). B joins if the cluster-weighted median paired
+    fold-0 difference against B = 0 is at least −0.01. The weights are divided by the number
+    of members.
+  - **Members.** The lean set E_lean that `scripts/analyze_e16_screening_rule_a.py` reports
+    on the completed E16 stage-1 plan, each member at its stage-1 values.
+  - **CNN blocks.** Width is the first layer's filters. The blocks sit after the first
+    layer's ReLU and before its pooling (R-417).
+  - **Size.** 90 fits per member.
+- **Difference from E15.** The E16 stage-1 screening has not run (R-407). The members and the
+  rule are therefore fixed before any E16 score exists. The contract has no configurations
+  block yet.
+- **Completion.** Once the readout exists, these are written from it:
+  - the configurations;
+  - the stage-1 plan hash;
+  - the parameter counts;
+  - the fit count.
+
+  The owner approves the completed contract.
+- **Independence.** The E16 result is read by its own rule. It does not depend on which
+  values joined in E15.
+- **Tests.** `tests/test_cnn_global_recon_residual_screening_v1.py` (3 tests) checks:
+  - the pins, which agree with E16 v2;
+  - that values and rule equal the E15 twin;
+  - that the contract loads as an E16 contract without configurations and opens nothing.
+- **Size (owner decision, 2026-12-01, "No cap").** Every member of E_lean is screened, as in
+  E15. E_lean has at least the 8 smallest members of E, or all of E if E is smaller. With 8
+  members the screening is 720 fits, about four times the E15 screening; it can be more.
 
 ## R-424 · 2026-12-01 · Efficient CapsProm search: homegpu01 run folder prepared; release drafted
 
