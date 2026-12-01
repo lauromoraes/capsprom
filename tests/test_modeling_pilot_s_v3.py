@@ -43,3 +43,26 @@ def test_v3_loads_with_the_cosine_arm() -> None:
     counts_v2 = _load(V2)["parameter_matching"]["counts"]
     for dataset, counts in pilot.config["parameter_matching"]["counts"].items():
         assert counts["S2c"] == counts_v2[dataset]["S2g"] + 2, dataset
+
+
+def test_the_release_targets_v3_and_opens_nothing_else() -> None:
+    import pytest
+
+    from capsprom.final_fit_pilot import check_pilot_release
+
+    path = ROOT / "configs" / "modeling_pilot_s_v3_release_v1.yaml"
+    release = _load(path)
+    digest = hashlib.sha256(V3.read_bytes()).hexdigest()
+    pool = _load(ROOT / "configs" / "compute_pool_v1.yaml")
+
+    assert release["scope"]["pilot_config_sha256"] == digest
+    assert release["anchor_equivalence"]["anchor_plan_sha256"] == _load(V3)["anchor"]["plan_state_sha256"]
+    for host in release["scope"]["hosts"]:
+        assert release["scope"]["environment_id"] in pool["hosts"][host]["environments"], host
+    assert set(release["execution_gates"]) == {"training_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert check_pilot_release(path, digest) == hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        assert release["execution_gates"]["training_enabled"] is False
+        with pytest.raises(ValueError, match="does not open training"):
+            check_pilot_release(path, digest)

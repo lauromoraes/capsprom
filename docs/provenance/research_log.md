@@ -10617,7 +10617,7 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **To start.** The owner authorizes the release; it is committed and copied to
   `snapshot/configs/`; the campaign is registered from `register.json` and opened; a worker loop
   on homegpu01 is launched as a registered persistent job.
-- **State.** Nothing trained or sent to a worker; no gate opened.
+- **State.** Nothing trained or sent to a worker; no gate opened. `make check`: 1001 passed, 1 skipped.
 
 ## R-400 · 2026-12-01 · Pilot S release authorized; campaign opened; homegpu01 worker launched
 
@@ -11000,3 +11000,28 @@ positives come from the reference, negatives from 1990s GenBank clones.
   active pooling may not raise MCC.
 - **Pending.** Prepare the plan on bioserver03 and draft the release with the
   anchor-equivalence diff; both need the owner.
+
+## R-413 · 2026-12-01 · Pilot S v3 plan prepared; release drafted
+
+- **Request (project owner, 2026-12-01, "Sim, preparar").**
+- **Snapshot.** `/mnt/nupeb/dprom/modeling_pilot_s_v3/snapshot` (11 MB) on bioserver03: code at
+  commit `d4d710a` (`SNAPSHOT_COMMIT`), exported with `git -c core.autocrlf=false archive`; the
+  six contract-v2 training files and fold manifests copied from the pilot S v2 snapshot. No
+  test file is in it.
+- **Plan.** `prepare_plan` in the cu126 environment, CPU only, wrote
+  `/mnt/nupeb/dprom/modeling_pilot_s_v3/out/plan_state.json` (`dc330faf…`): 9 units (S2c),
+  45 fold jobs, `config_sha256` `adaa68ed…`. Datasets, locks, and file hashes equal those of
+  the anchor plan (`85a1e788…`).
+- **Anchor equivalence.** `git diff 7697d68 d4d710a -- src/ pyproject.toml` adds to the R-403
+  list the cosine logit, arm S2c, and the removal of the unused
+  `run_canonical_inner_fold_jobs` from `canonical_neural.py` (`0d16bba`; the functions
+  `ReconFit` calls there are unchanged). `models/capsprom.py`, `neural_training.py`,
+  `ReconFit`, and `pyproject.toml` are unchanged.
+- **Registration spec, not registered.** `/mnt/nupeb/dprom/modeling_pilot_s_v3/register.json`
+  (`c5fd099f…`): as v2 with the v3 paths, config, and release; pool `homegpu01` only.
+- **Release draft.** `configs/modeling_pilot_s_v3_release_v1.yaml`, status
+  `draft_pending_owner_authorization`, `training_enabled` false: 9 units, at most 45 fits on
+  homegpu01. `tests/test_modeling_pilot_s_v3.py` checks that it pins the v3 contract and the
+  anchor, names a pool host with the environment, lists only the training gate, and that the
+  draft fails `check_pilot_release`.
+- **State.** Nothing trained or sent to a worker; no gate opened. `make check`: 1001 passed, 1 skipped.
