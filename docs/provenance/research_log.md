@@ -10320,3 +10320,14 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **Tests.** A test checks that the release pins the contract hash and opens one gate, and
   that the gate refuses the draft. `make check` passes (942 passed, 1 skipped).
 - **State.** Nothing was run or sent. The readout script is still to be written.
+
+## R-392 · 2026-12-01 · bioserver03 GPU order after pilot R
+
+- **Order (project owner, 2026-12-01, "Stride screening first").** After pilot R (R-381),
+  the bioserver03 RTX 3060 runs the E15 targeted stride screening (release draft R-389)
+  first, then the E16 stage-1 screening (release draft R-375). The pilot Q v2 bioserver03
+  worker is no longer in the queue: pilot Q v2 finished on homegpu01 (R-388).
+- **Pilot R at 09:54Z** (read-only check): launcher PID 231609 alive after 1 h 03 min; no
+  exit code yet; 174 of 225 fold jobs completed, 51 pending; GPU at 96 %.
+- **State.** Neither release is authorized. Each needs the owner's authorization, and code is
+  sent to the run folder only once pilot R has ended and the GPU is free.
