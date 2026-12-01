@@ -12095,3 +12095,24 @@ the G3 locks as they are.
 - **Still open.** Whether the pilot carries F2 or F3, and its decision rule.
 - **State.** Nothing was versioned, implemented, or run. No contract or gate changed. The
   test step stays closed (R-442).
+
+## R-445 · 2026-12-01 · E15 and E16 residual stem screenings wait for the collapse fix
+
+- **Decision (project owner, 2026-12-01).** Both residual stem screenings wait for the choice
+  of the collapse fix (R-436, R-443, R-444), as the test step does (R-442).
+  - **E15 (R-427).** The release `configs/capsprom_global_recon_residual_screening_v1_release_v1.yaml`
+    (`99c41da6…`) stays authorized but is not launched until the fix is chosen.
+    - Reason: the residual block has no normalization and adds to the stem scale. R-441 ties
+      an inflated stem to the collapsed folds. A stem change such as F5 or N0 would change the
+      block design, and the screening would no longer describe the corrected model.
+    - The direct risk to the readout was small: 8 of 1,920 E15 stage-1 fits collapsed, none in
+      the stride screening, and the rule uses a weighted median.
+    - If the fix changes the stem or the training rule, a new versioned contract and release
+      replace this pair. The authorized release is not edited.
+  - **E16 (R-437).** The draft release also waits, for symmetry with E15 (R-416). The CNN
+    fits had no collapse (R-436). The concern is that a stem normalization adopted for
+    CapsProm may also apply to the CNN stem. Its own conditions still hold: the E16 stage-1
+    readout, a completed and approved contract, and owner authorization.
+- **Cost.** None now. The E8 routing ablation and the E16 stage-1 screening hold the
+  bioserver03 GPU.
+- **State.** No contract, release, or gate changed. Nothing was launched.
