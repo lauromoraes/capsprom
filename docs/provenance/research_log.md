@@ -11573,3 +11573,59 @@ positives come from the reference, negatives from 1990s GenBank clones.
   and that the attention does no routing in Q3; pilots S, S v2, and S v3 (R-398 to R-418)
   corrected both faults without promotion, and the Efficient CapsProm local search (R-422,
   R-425) is running. No new analysis was made here.
+
+## R-434 · 2026-12-01 · Pilot R: fold collapses drive the arm differences (diagnostic, no training)
+
+- **Request (project owner, 2026-12-01).** Investigate the pilot R results (R-430) further and
+  find possible improvements to the strategy.
+- **Sources (read only).** The returned `plan_state.json` (`233ea3ca…`) and `decide.json`; the
+  225 fold `state.json` files on bioserver03 under
+  `/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1/units`
+  (per-epoch validation MCC, class-capsule norms, training loss); the pilot Q v2 decide report
+  (R-390). No training row and no test file was read, and nothing was trained. Post hoc and
+  descriptive: the promotion decision of R-430 stands.
+- **Collapsed folds.** 12 of 225 folds end with best validation MCC 0. The constant
+  predictor's training loss never falls: about 0.37 to 0.40 on C. pneumoniae and P. putida,
+  and 0.089 on E. coli. By arm: R0 1, R1 0, R2 2, R3 7, R4 2. R3 also has one partial fold
+  at 0.10. Every collapse is a run that never left the constant predictor; none is a model
+  that learned and then degraded.
+- **Saturation at epoch 1.** In 106 of 225 folds a class capsule has a mean validation norm
+  above 0.99 after epoch 1. Of those, 96 recover: MCC first exceeds 0.05 at epoch 2 to 30
+  (median about 6). The other 10 stop at the patience limit still at MCC 0. This is the
+  squash saturation that R-397 found for pilot Q's Q1: an unnormalized sum of about 770 to
+  1,760 votes per class capsule. It appears in every arm, the anchor included.
+- **Arm differences without collapses.** These are paired fold differences, keeping only folds
+  where neither arm collapsed, as the median over seeds (C. pneumoniae / E. coli /
+  P. putida):
+  - R2 − R0: −0.021 / −0.013 / +0.008, almost unchanged from R-430;
+  - R3 − R0: −0.011 / −0.007 / +0.000, against −0.011 / −0.175 / −0.153 with collapses;
+  - R1 − R0: −0.065 / −0.045 / −0.121;
+  - R4 − R0: −0.053 / −0.046 / −0.121.
+
+  R3's loss in R-430 is entirely collapses. A capacity-matched RC network ties the lock. RC
+  weight sharing gains nothing, but it costs little: R2 runs at 0.71 of the parameters.
+- **Noise floor.** On R0's non-collapsed folds, the median SD across seeds is 0.038 on
+  C. pneumoniae, 0.007 on E. coli, and 0.010 on P. putida. On C. pneumoniae, three seeds
+  cannot resolve δ = 0.01.
+- **Reproducibility across pilots.** R0 and pilot Q v2's Q0 share the lock, seeds, folds, and
+  environment, but ran on different GPUs (RTX 3060 against GTX 1080). The C. pneumoniae seed
+  means swap: Q0 0.641 / 0.805 / 0.807 against R0 0.808 / 0.642 / 0.800. A collapse fell on
+  seed 42 in Q and on seed 43 in R. Whether a fold collapses is not fixed by the seed across
+  hardware, and one collapse moves a seed mean by about 0.16.
+- **Orientation.** R1 and R4 lose with or without collapses, and the RC diagnostic of R-430
+  shows oriented positives. The labels reward orientation, so invariance and RC augmentation
+  are the wrong prior for these windows.
+- **Improvement options (none adopted; each needs an owner decision and, for a run, a new
+  versioned contract).**
+  1. Fix the shared failure first: bound the vote sum (scale by the number of primary
+     capsules), or add a deterministic restart when validation MCC is still 0 after k
+     epochs. This also concerns the G3 locks, since R0 collapses too.
+  2. Make pilot comparisons robust to it: report the collapse rate as its own measure, use
+     more seeds on small datasets, or compare on paired non-collapsed folds as a prespecified
+     secondary reading.
+  3. Retest R3 only after (1), or with a learning rate scaled to the doubled stem. As run, it
+     confounds capacity with instability.
+  4. An oriented equivariant variant, with mixed regular and irreducible (sign-flipping) RC
+     channels (Mallet and Vert 2021), could keep RC sharing in the stem and still let the
+     head read orientation. Exploratory only; R2 already shows no gain at this size.
+- **State.** No contract, gate, run, or result changed.
