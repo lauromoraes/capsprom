@@ -11444,6 +11444,35 @@ positives come from the reference, negatives from 1990s GenBank clones.
   The plan tests skip without the local stage-1 plan.
 - **State.** The screening has not run. No test partition is read.
 
+## R-429 · 2026-12-01 · E15 study contract v3 drafted (pending the residual readout)
+
+- **Request.** The owner asked for a draft of the E15 study contract v3, which adds the
+  residual stem axis (R-416) to the frozen global space.
+- **Contract.** `configs/capsprom_global_recon_study_v3.yaml`, status
+  `draft_pending_residual_readout`, every gate false.
+  - **Source.** A copy of v2 (`b9daf224…`).
+  - **Changes from v2:**
+    - the header;
+    - a marked place for `stem_residual_blocks` in `stage_2_search.frozen_space`;
+    - a `residual` entry and an owner note in `frozen_space_source`;
+    - output paths under `outputs/capsprom_global_recon_study_v3`;
+    - the pending list.
+  - **Unchanged.** Every other frozen range, trial 0 (the reference stays outside), K, S,
+    pruning, lock, stage 3, and inference are those of v2.
+- **Why it cannot be approved yet.** The admitted values come from the residual screening
+  readout (R-427, R-428), which has not run. Until then, the stage-2 space in the draft is
+  v2's.
+- **Completion.** The readout fills in the values and their source (plan hash and medians).
+  - If no value joins, v3 is not needed and stage 2 runs on v2.
+- **New pending items.**
+  - An E15-3 lock with blocks needs a matched CNN with the same blocks. The D3 text of the
+    E16 successor must say so.
+  - The E16 lock now also waits for the E16 residual screening (R-423).
+- **Tests.** `tests/test_capsprom_global_recon_study_v3.py` (2 tests) checks:
+  - that v3 supersedes v2 by hash and changes only the allowed blocks;
+  - that any residual values are a subset of {0, 1, 2} starting at 0;
+  - that the draft loads with a valid space and opens nothing.
+
 ## R-430 · 2026-12-01 · Pilot R complete, returned, and decided (F-226)
 
 - **End.** The run started in R-381 wrote exit code 0 at 2026-12-01T10:33:39Z. The plan shows
