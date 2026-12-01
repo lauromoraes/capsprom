@@ -33,7 +33,10 @@ class FeatureEDATests(unittest.TestCase):
         self.assertEqual(sampled, records[:4])
 
     def test_iter_dataset_files_ignores_cleaning_manifest(self):
-        paths = [path.name for path in iter_dataset_files(Path("data/processed/assembled_datasets/intra_strict_dna"))]
+        input_dir = Path("data/processed/assembled_datasets/intra_strict_dna")
+        if not input_dir.exists():
+            self.skipTest("assembled datasets are local data, not in git")
+        paths = [path.name for path in iter_dataset_files(input_dir)]
 
         self.assertEqual(len(paths), 58)
         self.assertNotIn("cleaning_manifest.csv", paths)

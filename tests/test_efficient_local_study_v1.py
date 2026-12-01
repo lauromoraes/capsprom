@@ -77,6 +77,8 @@ def test_the_space_counts_differ_from_capsprom() -> None:
 
 
 def test_the_fit_swaps_the_model_and_keeps_everything_else(tmp_path: Path) -> None:
+    if not (ROOT / "data/interim/prokaryotic_orig_common_training_v2").exists():
+        pytest.skip("materialized training files are local data, not in git")
     study = load_efficient_study(STUDY, ROOT)
     fit = study.fit(ROOT, device="cpu")
     base = NeuralTrainingConfig(model_name="capsprom_basic", random_seed=42, validation_fraction=0.2, batch_size=32,

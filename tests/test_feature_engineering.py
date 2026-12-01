@@ -20,6 +20,9 @@ from capsprom.features import (
 ROOT = Path(__file__).resolve().parents[1]
 DINUC = ROOT / "data/raw/references/normalized-dinuc.tsv"
 TRINUC = ROOT / "data/raw/references/normalized-trinuc.tsv"
+needs_references = unittest.skipUnless(
+    DINUC.exists() and TRINUC.exists(), "reference property tables are local data, not in git"
+)
 
 
 class FakeDnaBertBackend:
@@ -49,6 +52,7 @@ class FeatureEngineeringTests(unittest.TestCase):
         self.assertEqual(block.metadata["encoding"], "one_hot")
         self.assertEqual(block.metadata["k"], 2)
 
+    @needs_references
     def test_physicochemical_property_subset_preserves_order(self):
         encoder = PhysicochemicalEncoder.from_tsv(
             DINUC,
@@ -60,6 +64,7 @@ class FeatureEngineeringTests(unittest.TestCase):
         self.assertEqual(block.shape, (3, 2))
         self.assertEqual(block.metadata["property_names"], "B-DNA twist|Base stacking")
 
+    @needs_references
     def test_invalid_property_fails_fast(self):
         with self.assertRaisesRegex(ValueError, "unknown physicochemical properties"):
             PhysicochemicalEncoder.from_tsv(DINUC, properties=["not a property"])
@@ -68,6 +73,7 @@ class FeatureEngineeringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid DNA symbols"):
             validate_dna_sequence("ACNT")
 
+    @needs_references
     def test_build_feature_set_from_mapping_and_encode_vectors(self):
         config = {
             "combination_mode": "concatenate",
@@ -82,6 +88,7 @@ class FeatureEngineeringTests(unittest.TestCase):
         self.assertEqual(len(matrix), 2)
         self.assertEqual(len(matrix[0]), 16 + 3)
 
+    @needs_references
     def test_encode_multi_head_preserves_named_blocks(self):
         config = {
             "combination_mode": "multi_head",
@@ -113,6 +120,7 @@ class FeatureEngineeringTests(unittest.TestCase):
         self.assertEqual(block.shape, (4,))
         self.assertEqual(block.values, [1.0, 0.0, 0.0, 0.0])
 
+    @needs_references
     def test_pseknc_uses_physicochemical_property_subset(self):
         encoder = PseKNCEncoder.from_tsv(
             DINUC,
@@ -130,10 +138,12 @@ class FeatureEngineeringTests(unittest.TestCase):
         self.assertEqual(block.metadata["composition_count"], 16)
         self.assertEqual(block.metadata["correlation_count"], 2)
 
+    @needs_references
     def test_pseknc_rejects_invalid_lambda(self):
         with self.assertRaisesRegex(ValueError, "lambda_value must be >= 1"):
             PseKNCEncoder.from_tsv(DINUC, lambda_value=0)
 
+    @needs_references
     def test_build_feature_set_supports_gc_and_pseknc_blocks(self):
         config = {
             "combination_mode": "concatenate",

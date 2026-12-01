@@ -2,6 +2,7 @@ import csv
 import re
 from pathlib import Path
 
+import pytest
 import yaml
 
 from capsprom.data.dependency import (
@@ -55,6 +56,8 @@ def test_named_dependency_audit_is_reverse_complement_invariant() -> None:
 
 def test_dependency_manifest_covers_the_canonical_contract() -> None:
     root = Path(__file__).parents[1]
+    if not (root / "data/processed/assembled_datasets/intra_regenerated_v3_strict_dna").exists():
+        pytest.skip("assembled datasets are local data, not in git")
     manifest = yaml.safe_load(
         (root / "configs/dataset_dependency_manifest_v1.yaml").read_text()
     )

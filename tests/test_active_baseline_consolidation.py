@@ -1,6 +1,7 @@
 import hashlib
 from pathlib import Path
 
+import pytest
 import yaml
 
 from scripts.consolidate_active_baselines import consolidate
@@ -10,6 +11,8 @@ def test_active_baseline_consolidation_excludes_graphpro() -> None:
     root = Path(__file__).resolve().parents[1]
     config_path = root / "configs/active_baseline_consolidation_v1.yaml"
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    if not (root / config["inputs"]["completed_summary"]).exists():
+        pytest.skip("the replication summary is a local report, not in git")
 
     for section, path_key, hash_key in (
         ("scope", "eligibility_manifest", "eligibility_manifest_sha256"),

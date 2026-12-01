@@ -24,6 +24,8 @@ def test_contract_is_closed_and_matches_the_design():
 
 @pytest.mark.parametrize("arm", ARMS)
 def test_every_arm_builds_on_the_reference(arm, tmp_path):
+    if arm == "A3" and not (ROOT / "data/raw/references/normalized-dinuc.tsv").exists():
+        pytest.skip("reference property tables are local data, not in git")
     config = _config()
     job = arm_config(config, ROOT, arm, 42, 3, tmp_path, "cpu")
     reference = arm_config(config, ROOT, "A0", 42, 3, tmp_path, "cpu")
