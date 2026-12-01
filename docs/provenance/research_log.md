@@ -10489,3 +10489,27 @@ positives come from the reference, negatives from 1990s GenBank clones.
   rule A readout from the E15 script (R-369), all unchanged.
 - **Tests.** `tests/test_analyze_e15_stride_screening.py` (3 tests; the two that use data
   skip when the local stage-1 plan is absent). `make check` passes (946 passed, 1 skipped).
+## R-396 · 2026-12-01 · E8 driver rechecked and its training release drafted
+
+- **Request (project owner, 2026-12-01, "Avance com E8").** Motivation from the owner: in pilot Q,
+  Q1 (self-attention routing over the lock's primary capsules) barely learned on E. coli and
+  P. putida, which points at routing as the most sensitive part of the capsule block. E8 measures
+  how much dynamic routing contributes at the lock.
+- **Contract text.** The header and `pending` block of `configs/capsprom_g3_routing_ablation_v1.yaml`
+  still say "no driver, no test", although R-339 records both. The contract is immutable after
+  approval, so the text stays as it is; this entry and R-339 are the record.
+- **Driver recheck.** `tests/test_g3_routing_ablation.py` passes on the current tree (10 passed).
+  The contract pins (study, lock record, stage-3 contract and plan state `2a2c588c…`, training
+  contract) all match; the contract hashes to `da1df524…`. Locally the driver needs the search
+  ledgers, which stay on the host, so `report` runs there.
+- **Release draft.** `configs/capsprom_g3_routing_ablation_v1_release_v1.yaml`: opens only
+  `training_enabled` for `check`, `epochs`, and `final` (at most 2,163 fits) on bioserver03, run
+  folder `/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1`, data, ledgers, and the stage-3 plan
+  state copied on the host from the G3 search run folder. Status `draft_awaiting_owner_approval`,
+  gate false. `check_release` refuses the draft and accepts a copy with the gate set to true.
+- **GPU.** At 11:01Z the E15 stride screening (R-394) held the bioserver03 GPU with 54 of 180 fits
+  completed; E8 starts only after it ends.
+- **State.** Nothing trained; no gate, lock, dataset, or partition changed.
+- **Release approval (project owner, 2026-12-01, "Aprovar o release").** The release is
+  authorized as drafted: status `authorized`, `training_enabled` true, `test_evaluation_enabled`
+  false. It starts on bioserver03 after the E15 stride screening ends.

@@ -1,0 +1,71 @@
+# Training release for configs/capsprom_g3_routing_ablation_v1.yaml (ablation E8, R-339, R-396).
+# Once authorized it opens only training_enabled of that contract, through
+# scripts/run_g3_routing_ablation.py check|epochs|final --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well. The test reading needs its own release.
+release:
+  name: capsprom-g3-routing-ablation-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-01'
+  authorization_source: explicit_owner_instruction "Aprovar o release" (R-396)
+  drafted_on: '2026-12-01'
+  research_log: R-339, R-396
+  # Authorized by the owner on 2026-12-01. It opens only the ablation's training gate; the
+  # contract keeps training_enabled false, and its hash pins the design.
+
+scope:
+  ablation_contract: configs/capsprom_g3_routing_ablation_v1.yaml
+  ablation_contract_sha256: da1df5242779539a5d8fe6636fa27e2af1eefafa8910d21baf8f6495759e76ea
+  g3_final_plan_state_sha256: 2a2c588c29feb8e2fc13ca277c36438a084748cd0c32d5cc1418005b8471c28f
+  stages:
+    - check: arm D (no adjust) on fold 0, seed 13 of the three pilot datasets, 3 fits
+    - epochs: arm U inner folds, 36 datasets x 10 seeds x 5 folds, 1800 fits, only after the check is recorded
+    - final: arm U strategy-A final fits, 360 fits, only once ready in the U plan state
+  maximum_fits: 2163
+  test_evaluation: none; no test file is read
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1 (R-245)
+  output: outputs/capsprom_g3_routing_ablation_v1 inside the run folder (plan_state.json, equivalence check, MLflow store)
+  start_condition: >-
+    no other job holds the bioserver03 GPU; in particular the E15 stride screening (R-394)
+    has ended with exit code 0. Never shares the GPU. Order against later jobs set by the owner.
+  estimated_gpu_hours: at most about 13 to 14, rough (R-339)
+  checkpoints: the run may be stopped and resumed at any fit; the plan state is rewritten atomically after every fit
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. On the host, the 72 contract-v2 training files and
+    fold manifests and the 36 search ledgers are copied into the run folder from
+    /mnt/nupeb/dprom/capsprom_g3_local_study_v1 and must match the materialization record and
+    the lock record (50df756e...); the driver refuses to start otherwise. The pinned stage-3
+    plan state is copied from the same folder to
+    outputs/remote_snapshots/capsprom_g3_local_final_v1/final_fits/plan_state.json and must hash
+    to 2a2c588c.... No test file, records.csv, or acquired RegulonDB file is used; the CNNProm
+    E. coli rows are training-partition rows only (R-152, R-172, R-175).
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe, one script running check, epochs, final in order, stopping at the first nonzero exit, writing its exit code atomically to logs/exit_code
+  commands:
+    - scripts/run_g3_routing_ablation.py check --release configs/capsprom_g3_routing_ablation_v1_release_v1.yaml --device cuda
+    - scripts/run_g3_routing_ablation.py epochs --release configs/capsprom_g3_routing_ablation_v1_release_v1.yaml --device cuda
+    - scripts/run_g3_routing_ablation.py final --release configs/capsprom_g3_routing_ablation_v1_release_v1.yaml --device cuda
+  check_outcome: >-
+    a difference from GPU nondeterminism is reported and the run goes on; a difference in the
+    code path stops the ablation (contract r0_reuse)
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  progress: scripts/run_g3_routing_ablation.py report on the host, on owner request
+  completion: exit code zero, the check recorded, 1800 U inner folds and 360 U final fits completed
+
+retention:
+  host_outputs: plan state, fold checkpoints (for sensitivity C), final models, and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json, the equivalence check, the report, and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false
