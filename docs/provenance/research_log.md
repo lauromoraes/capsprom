@@ -10070,3 +10070,34 @@ positives come from the reference, negatives from 1990s GenBank clones.
   present, and that the release opens `final_fits_enabled` alone.
 - **State.** No gate opened; nothing was fitted and no test file was read. The run needs the
   owner's authorization.
+
+## R-378 · 2026-12-01 · Pilot R release drafted and authorized
+
+- **Request (project owner, "Redija a release do piloto R").** The training release of pilot R
+  is drafted now, so it can start once the bioserver03 GPU is free.
+- **Draft.** `configs/modeling_pilot_r_v1_release_v1.yaml`, status `draft`, with
+  `training_enabled: false`. It pins the pilot R contract (`cf67759f…`, design approved in
+  R-338 and R-340) and would open only its training gate, which `check_pilot_release`
+  checks.
+  - **Fits.** 45 units (3 datasets x 5 arms x 3 seeds), 225 inner-fold fits, in plan order,
+    one at a time.
+  - **Host.** bioserver03 on CUDA, in `/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-<commit>`,
+    with the `capsprom-py313-torch2130-cu126` environment of pilot Q v2 and
+    `CUBLAS_WORKSPACE_CONFIG=:4096:8`. The output and the MLflow store stay in the run tree.
+  - **Data.** Only the contract-v2 training file and fold manifest of each of the three
+    datasets, with the hashes of the materialization record (`materialized_inputs` checks
+    them before the plan is written). For CNNProm E. coli, training-partition rows only.
+  - **Start condition.** E15 has ended and been returned, and no other job holds the GPU.
+    The bioserver03 worker of pilot Q v2 (R-362) and the E16 screening (R-375, draft) wait
+    for the same GPU. The contract forbids sharing it with pilot Q, so the owner sets the
+    order of the three when authorizing.
+- **Cost.** About 3 to 6 GPU hours, rough (contract estimate).
+- **After return.** `decide` applies the fixed promotion rule, and `diagnose` rescores the
+  R0 and R2 validation rows as given and as their RC. Both read only validation folds.
+- **Test.** `tests/test_modeling_pilot_r_v1.py` checks the contract hash, the host, the fit
+  count, the dataset order, and that the release opens only `training_enabled`.
+- **Authorization (project owner, 2026-12-01, "Autorizo a release do piloto R").** The
+  release was set to `authorized` with `training_enabled: true` before its first commit.
+- **GPU at 08:36 UTC.** The E15 process (pid 193749) has ended, and the bioserver03 GPU is
+  idle. The order of pilot R and the queued pilot Q v2 worker is still the owner's.
+- **State.** Nothing was sent or run; no test partition was read.

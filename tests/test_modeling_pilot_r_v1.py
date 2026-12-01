@@ -47,3 +47,25 @@ def test_arm_sizes_match_the_models():
         }
         expected["R1"] = expected["R0"]
         assert CONTRACT["parameter_matching"]["counts"][entry["dataset_id"]] == expected
+
+
+def test_the_release_targets_the_contract_and_opens_only_training():
+    import pytest
+
+    from capsprom.final_fit_pilot import check_pilot_release
+
+    path = ROOT / "configs/modeling_pilot_r_v1_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    config_sha256 = hashlib.sha256((ROOT / "configs/modeling_pilot_r_v1.yaml").read_bytes()).hexdigest()
+    assert release["scope"]["pilot_config_sha256"] == config_sha256
+    assert release["scope"]["host"] == CONTRACT["design"]["host"]["all_datasets"]
+    assert int(release["scope"]["maximum_fits"].split()[0]) == CONTRACT["design"]["fits"]
+    assert [s["dataset_id"] for s in release["transfer"]["sources"]] == [
+        d["dataset_id"] for d in CONTRACT["design"]["datasets"]]  # fmt: skip
+    assert set(release["execution_gates"]) == {"training_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert check_pilot_release(path, config_sha256) == hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        assert release["execution_gates"]["training_enabled"] is False
+        with pytest.raises(ValueError, match="does not open training"):
+            check_pilot_release(path, config_sha256)

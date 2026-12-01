@@ -1,0 +1,99 @@
+# Training release for configs/modeling_pilot_r_v1.yaml (log R-378). Once authorized it opens
+# only the pilot's training gate, through
+# scripts/run_modeling_pilot_r.py run --release <this file>.
+# capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and
+# refuses any release that opens another gate as well. The pilot config keeps
+# training_enabled false, and its hash pins the design.
+release:
+  name: modeling-pilot-r-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-01'
+  authorization_source: explicit_owner_instruction "Autorizo a release do piloto R" (R-378)
+  drafted_on: '2026-12-01'
+  research_log: R-378
+
+scope:
+  pilot_config: configs/modeling_pilot_r_v1.yaml
+  pilot_config_sha256: cf67759fd3bdf233777f04e133389811c8e16dad3d41e34ba3272795b917b97c
+  stage: inner-fold fits of the five arms only; no final fit, no other dataset, no test evaluation
+  host: bioserver03
+  device: cuda
+  units: 45 (3 datasets x 5 arms x 3 seeds), each with its five inner folds
+  maximum_fits: 225 (5 fold jobs per unit)
+  run_order: plan order (dataset by dataset as the contract lists them, then arm, then seed); one job at a time
+  estimated_gpu_time: about 3 to 6 h on the RTX 3060 (contract cost estimate, scaled from pilot Q); rough, per-fit time is recorded
+  code: >-
+    the commit that authorizes this release, or a later commit named in the log, sent as an LF
+    git archive (core.autocrlf=false) with SHA256SUMS into
+    /mnt/nupeb/dprom/modeling_pilot_r_v1/repo-<commit>; this file is copied with it and its hash
+    is checked on the host before start. src/capsprom/modeling_pilot_r.py,
+    src/capsprom/models/capsprom_rc.py, and scripts/run_modeling_pilot_r.py run as committed;
+    load_pilot checks the contract pins, the lock trials, and every arm size before the plan
+    is written.
+  environment: /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126 (R-337), the environment of pilot Q v2
+  output_root: /mnt/nupeb/dprom/modeling_pilot_r_v1/repo-<commit>/outputs/modeling_pilot_r_v1 (the contract default under the run tree)
+  tracking_uri: sqlite:///outputs/modeling_pilot_r_v1/mlflow.db (the contract default; never the E15 or pilot Q store)
+  start_condition: >-
+    the E15 stage-1 screening (pid 193749) has ended and been returned, and no other job holds
+    the bioserver03 GPU. Two other jobs wait for the same GPU: the bioserver03 worker of pilot
+    Q v2 (R-362) and the E16 stage-1 screening (R-375, draft). The contract forbids sharing the
+    GPU with pilot Q, so the owner sets the order of the three when authorizing; this release
+    does not start while either of the others holds the GPU.
+  checkpoints: plan_state.json is rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  stop: the owner may stop the run at any time; a stopped run resumes at the next pending fold job
+
+transfer:
+  rule: >-
+    Only the contract-v2 materialized training file and fold manifest of each pilot dataset
+    go to the host, inside the run tree at the paths below, checked against the
+    materialization record by materialized_inputs before the plan is written. No test row, no
+    acquired RegulonDB file, and no other data file is sent.
+  sources:
+    - dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      train: data/interim/prokaryotic_orig_common_training_v2/cdbprom-chlamydophila-pneumoniae.orig-common-v1/cdbprom-chlamydophila-pneumoniae.orig-common-v1-p-323-n-323-train.csv
+      train_sha256: 4d53b89f0263f22c1a5cd5b77481e57e63f4701ad8d9d916bdb896acbd55c737
+      fold_manifest: data/interim/prokaryotic_orig_common_training_v2/cdbprom-chlamydophila-pneumoniae.orig-common-v1/cdbprom-chlamydophila-pneumoniae.orig-common-v1.folds.csv
+      fold_manifest_sha256: 8a48f2a231c7acf428f22e85a8bc68538ca69510f34cce10bbfc3774e2b7eed8
+    - dataset_id: cnnprom-ecoli-sigma70.orig-common-v1
+      train: data/interim/prokaryotic_orig_common_training_v2/cnnprom-ecoli-sigma70.orig-common-v1/cnnprom-ecoli-sigma70.orig-common-v1-p-671-n-2400-train.csv
+      train_sha256: 06f7a0891a0e5286d5d081ecb0ef56f7fb854a016092ec8f9c37323c467a3cef
+      fold_manifest: data/interim/prokaryotic_orig_common_training_v2/cnnprom-ecoli-sigma70.orig-common-v1/cnnprom-ecoli-sigma70.orig-common-v1.folds.csv
+      fold_manifest_sha256: 2b4781833bcc6f70ea3e5df477094dcff44d0cae6e73612f02b7a566d2f48342
+      regulondb_derived: true
+      regulondb_limit: training-partition rows only, on bioserver03 (R-152, R-172, R-175)
+    - dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      train: data/interim/prokaryotic_orig_common_training_v2/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1-p-5486-n-10991-train.csv
+      train_sha256: 216c2f7eacbb61ce829dbcaeaa38448e1d51b552aeb8529f9d16e0657f738009
+      fold_manifest: data/interim/prokaryotic_orig_common_training_v2/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1.folds.csv
+      fold_manifest_sha256: 89c0d44d306da261f4a6fd3712e9807f0c9976ea4abc1bc690e3eab8430ba9f7
+
+operations:
+  policy: >-
+    configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule
+    (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  launcher: disconnect-safe (setsid nohup), with CUBLAS_WORKSPACE_CONFIG=:4096:8 as for pilot Q v2, writing its exit code atomically to logs/exit_code in /mnt/nupeb/dprom/modeling_pilot_r_v1
+  command: >-
+    cd /mnt/nupeb/dprom/modeling_pilot_r_v1/repo-<commit> &&
+    PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_modeling_pilot_r.py prepare &&
+    PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_modeling_pilot_r.py run --release configs/modeling_pilot_r_v1_release_v1.yaml --device cuda
+  resume: prepare runs once (it refuses an existing plan); a resumed run repeats only the run command
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: process stopped, exit code zero, 225 of 225 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, per-job state, best checkpoints, and the MLflow store, in the run tree
+  returned_to_workstation: plan_state.json and the decide and diagnose outputs, checksum-verified, under outputs/remote_snapshots/modeling_pilot_r_v1/; checkpoints stay on the host for the RC diagnostic
+  host_copy_of_training_rows: kept with the run tree until the readout is logged, then removed unless the owner decides otherwise
+
+analysis_after_return: >-
+  scripts/run_modeling_pilot_r.py decide applies the fixed promotion rule of the contract (R2 and
+  R3 against R0; delta 0.01 in two datasets, not below -delta in the third), with the parameter
+  counts; diagnose rescores the validation rows of R0 and R2 as given and as their RC, from the
+  best checkpoints, and trains nothing. Both run on the host and read only validation folds of
+  train(D); nothing here reads a test partition, and no score is reported as performance.
+
+execution_gates:
+  training_enabled: true
