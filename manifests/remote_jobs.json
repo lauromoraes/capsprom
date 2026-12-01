@@ -1225,6 +1225,29 @@
       "started_at_utc": "2026-12-01T08:49:10Z",
       "last_checked_at_utc": "2026-12-01T09:27:50Z",
       "notes": "R-377, R-380, R-385. G0 v2 final fits: 36 x (1 logistic regression seed 42 + 10 XGBoost run seeds) = 396 fits, CPU only, code 1ce426f archive. The launcher expanded $? locally, so final_exit_code reads 0 regardless; completion was judged by plan.json, the log, and the stopped process."
+    },
+    {
+      "job_id": "capsprom-global-recon-stride-screening-v1",
+      "status": "running",
+      "server": "bioserver03",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 236468,
+      "command": "./run_e15_stride_screening.sh (PYTHONPATH=src:. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True /usr/bin/time -v ~/.conda/envs/capsprom-py313/bin/python scripts/run_global_recon_study.py screen --study configs/capsprom_global_recon_stride_screening_v1.yaml --release configs/capsprom_global_recon_stride_screening_v1_release_v1.yaml --device cuda)",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_global_recon_v1",
+      "configuration": "configs/capsprom_global_recon_stride_screening_v1_release_v1.yaml",
+      "configuration_sha256": "1ffd00770d0705f8a6852f05cb2aab228f3f38161673ff4bf0a7fb1f6168c78e",
+      "log_path": "logs/e15_stride_screening.log",
+      "result_paths": [
+        "outputs/capsprom_global_recon_stride_screening_v1/screening/plan.json",
+        "outputs/capsprom_global_recon_stride_screening_v1/mlflow.db"
+      ],
+      "checkpoint_paths": [
+        "outputs/capsprom_global_recon_stride_screening_v1/screening/jobs"
+      ],
+      "exit_code_path": "logs/e15_stride_screening_exit_code",
+      "started_at_utc": "2026-12-01T10:34:08Z",
+      "last_checked_at_utc": "2026-12-01T10:35:16Z",
+      "notes": "R-386, R-387, R-389, R-393. E15 targeted stride screening: s20 and s47 x stride 1, 2, 3 x 30 primary recon identities, fold 0, 180 fits. Code d1d1a9c LF archive (1,025 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. Started after pilot R ended with exit code 0 and an empty GPU (owner order, R-392). The exit code is written atomically."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

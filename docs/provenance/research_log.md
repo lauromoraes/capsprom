@@ -10331,3 +10331,33 @@ positives come from the reference, negatives from 1990s GenBank clones.
   exit code yet; 174 of 225 fold jobs completed, 51 pending; GPU at 96 %.
 - **State.** Neither release is authorized. Each needs the owner's authorization, and code is
   sent to the run folder only once pilot R has ended and the GPU is free.
+
+## R-393 · 2026-12-01 · E15 stride screening authorized and launched on bioserver03
+
+- **Authorization (project owner, 2026-12-01, "Authorize and run").** The release
+  `configs/capsprom_global_recon_stride_screening_v1_release_v1.yaml` is `authorized`, with
+  `screening_enabled: true` and every other gate false. It was committed as `d1d1a9c`; the
+  release sha256 is `1ffd0077…` (LF), and the contract it opens is `ebd92c93…` (R-387).
+- **Start condition.** Pilot R (R-381) wrote exit code 0, and at 10:33:49Z no process held the
+  GPU. This follows the owner order of R-392.
+- **Transfer.** An LF `git archive` of `d1d1a9c` (tar `10d10a48…`) went to
+  `/mnt/nupeb/dprom/capsprom_global_recon_v1`. All 1,025 files were verified by SHA-256 after
+  extraction, and the list is kept in `logs/code_d1d1a9c.sha256`. No data was sent.
+- **Precheck.** On the host:
+  - every training file and fold manifest of the 30 primary identities matched the
+    materialization record (R-270);
+  - the contract and release hashes matched;
+  - `ReconStudy.gate` accepted the release;
+  - 6 configurations were read from the contract.
+- **Launch.** About 10:34Z, through `nohup setsid ./run_e15_stride_screening.sh`:
+  - launcher PID 236468;
+  - `expandable_segments` set;
+  - log `logs/e15_stride_screening.log`;
+  - an atomic exit-code file, `logs/e15_stride_screening_exit_code`.
+
+  At 10:35:16Z, 1 of 180 fits had completed, the log held no error, and the GPU was at 46 %.
+- **Registry.** The entry `capsprom-global-recon-stride-screening-v1` (running) was added to
+  `manifests/remote_jobs.json`. The pilot R entry belongs to its own session and was not
+  changed.
+- **State.** Only fold 0 of the inner folds is scored, and no test partition is read. The
+  E16 screening (R-375) waits for this run to end. The readout script is still to be written.
