@@ -1410,11 +1410,11 @@
       "configuration_sha256": "5a8d8322bf2e61de15de6cf6a1d6cc660b846dbc30c995688719cee5b378271e",
       "exit_code_path": "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/logs/exit_code",
       "job_id": "efficient-capsprom-local-study-v1-search",
-      "last_checked_at_utc": "2026-12-01T19:15:05Z",
+      "last_checked_at_utc": "2026-12-01T19:26:26Z",
       "launcher": "nohup_setsid",
       "log_path": "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/logs/search.log",
       "notes": "R-424, R-425. Code commit 0de0f42 (LF git archive), release ee37624 copied to configs/ (same hash). The six contract-v2 training files and fold manifests of the three pilot-P datasets sent from the workstation, SHA-256 equal to the materialization record; no test file. 3 TPE studies x 50 trials, model S2g, at most 750 fits. Resumable: rerunning logs/run_search.sh continues from the ledgers. Must not share the homegpu01 GPU with a pilot campaign.",
-      "progress": "at 19:15Z (R-447): C. pneumoniae 50 of 50 trials (26 completed, 24 pruned), E. coli 50 of 50 (30, 20), P. putida 24 of 50 (20 completed, 3 pruned, 1 running); PID 23215 alive, GPU 82%",
+      "progress": "at 19:26Z: C. pneumoniae 50 of 50 trials (26 completed, 24 pruned), E. coli 50 of 50 (30, 20), P. putida 26 of 50 (22 completed, 3 pruned, 1 running); 126 of 150 trials; PID 23215 alive, GPU 100%; about 5 min per P. putida trial, search end expected near 21:30Z",
       "remote_process_id": 23215,
       "result_paths": [
         "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/outputs/efficient_capsprom_local_study_v1/search",
