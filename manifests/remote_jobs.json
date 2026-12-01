@@ -1324,6 +1324,29 @@
       "status": "stopped",
       "exit_code": 0,
       "stopped_at_utc": "2026-12-01T11:30:19Z"
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/capsprom_worker/modeling-pilot-s-v2/out"
+      ],
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python -m capsprom.distributed.worker --campaign modeling-pilot-s-v2 --name homegpu01 --environment capsprom-py313-torch2130-cu126 --coordinator ssh:bioserver03 --workdir /home/lauro/capsprom_worker",
+      "configuration": "configs/modeling_pilot_s_v2_release_v1.yaml",
+      "configuration_sha256": "a61533378bed04a0df4bdbced7a72c14db8a770ef9b122c177dbe509d97aeff0",
+      "exit_code_path": "/home/lauro/capsprom_worker/jobs/modeling-pilot-s-v2.exit",
+      "job_id": "modeling-pilot-s-v2-worker-homegpu01-1",
+      "last_checked_at_utc": "2026-12-01T11:49:30Z",
+      "launcher": "nohup_setsid",
+      "log_path": "/home/lauro/capsprom_worker/jobs/modeling-pilot-s-v2.log",
+      "notes": "R-404. Worker module from the homegpu01 checkout (worker.py e4dc9996..., as for pilot Q v2 and pilot S v1); jobs run with the snapshot code at f809656.",
+      "progress": "started; 0 of 90 fold jobs completed",
+      "remote_process_id": 16787,
+      "result_paths": [
+        "bioserver03:/mnt/nupeb/dprom/modeling_pilot_s_v2/out/plan_state.json",
+        "bioserver03:/mnt/nupeb/dprom/coordinator/campaigns/modeling-pilot-s-v2/mlflow/homegpu01"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-01T11:49:09Z",
+      "status": "running"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

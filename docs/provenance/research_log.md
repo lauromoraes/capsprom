@@ -10764,3 +10764,26 @@ positives come from the reference, negatives from 1990s GenBank clones.
   session (PID 244794, started at about 11:48Z). There was no overlap with this run.
 - **State.** No successor contract is written. The E16 screening (R-375) is next in the owner
   order of R-392, and its release is still a draft. No test partition was read.
+
+## R-404 · 2026-12-01 · Pilot S v2 release authorized; campaign opened; homegpu01 worker launched
+
+- **Authorization (project owner, 2026-12-01, "Autorizar o release").**
+  `configs/modeling_pilot_s_v2_release_v1.yaml` set to `authorized` with `training_enabled: true`
+  in commit `bcea6df` (SHA-256 `a6153337…`).
+- **Snapshot.** The committed release was copied to `snapshot/configs/` (same hash);
+  `SNAPSHOT_COMMIT` reads `f809656` and `release bcea6df`; the snapshot code stays at `f809656`.
+  `PilotQ.gate` accepted the release on the snapshot (returned `a6153337…`).
+- **Campaign.** `register modeling-pilot-s-v2` at 11:48:44 UTC from `register.json` (plan
+  `78391226…`, pool `homegpu01`), set `paused`, then `open`. The pilot S v1 campaign stays
+  `paused`.
+- **homegpu01 GPU.** Before the start the GTX 1080 showed a steady 31 to 33 % use and 787 MiB
+  with no compute process in WSL: Windows-side use, not another run. The worker was launched; this
+  can lengthen run times but does not change the fits.
+- **homegpu01 worker.** Launched at 11:49:09 UTC with `setsid nohup` and
+  `CUBLAS_WORKSPACE_CONFIG=:4096:8`, the command of pilot S v1 with campaign
+  `modeling-pilot-s-v2`; PID 16787; log `~/capsprom_worker/jobs/modeling-pilot-s-v2.log`; atomic
+  exit-code file `jobs/modeling-pilot-s-v2.exit`. Worker module from the homegpu01 checkout
+  (`e4dc9996…`), as before; fold jobs run with the snapshot code at `f809656`.
+- **Registry.** `modeling-pilot-s-v2-worker-homegpu01-1` in `manifests/remote_jobs.json`.
+- **First return.** Lease `628bda67…` on `cdbprom-chlamydophila-pneumoniae.orig-common-v1--S1g--s42`;
+  fold 0 accepted by the coordinator at 11:49:36 UTC (4 files).
