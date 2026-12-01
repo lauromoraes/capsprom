@@ -71,6 +71,10 @@ Each check reads only training-row validation folds and existing artifacts.
 - F4. **Warm-up of the learning rate** over the first epochs, so the first updates do not drive
   the class capsules into saturation.
 
+- F5. **Stem normalization.** A per-channel normalization after the first convolution, before
+  the ReLU. R-441 found an inflated stem in every collapsed fold and no dead ReLU filters; see
+  `specs/capsule_stem_normalization_proposal.md` (R-443).
+
 F2 and F3 keep the architecture and the locks; F1 and F4 change what is trained. A first
 pilot could compare R0 (the lock as is), F1, and F2 on the datasets with the most collapses
 (C. pneumoniae, P. putida, B. amyloliquefaciens), with more seeds than three, and with the

@@ -12055,3 +12055,26 @@ the G3 locks as they are.
 - **Consequence.** `test_evaluation_enabled` stays closed for every group. The G0 v2 final
   models (R-385) and the G3 final models stay on their hosts.
 - **State.** No contract, gate, run, or result changed.
+
+## R-443 · 2026-12-01 · Stem normalization proposal against fold collapse (spec, no run)
+
+- **Request (project owner, 2026-12-01, "Escreva a proposta de normalização no stem como
+  spec").** This turns the first proposal of R-441 into a specification.
+- **Spec.** `specs/capsule_stem_normalization_proposal.md`.
+  - **Change.** Per-channel `BatchNorm` after the first stem convolution, before the ReLU
+    (arm N). A fixed-scale variant (N0) is offered as an alternative. The rest of the model
+    and the training rule stay the same.
+  - **Evidence.** R-441: no dead ReLU filters, and an inflated stem and saturated class
+    capsules in all 11 collapsed G3 inner folds.
+  - **Pilot.** A 2 x 2 design: R0, N, F1, and N + F1.
+    - Datasets: the 4 with the most collapses.
+    - Learning rate: the lock's, plus a stress setting at twice the lock rate.
+    - 10 seeds x 5 inner folds, about 1,600 fits.
+    - Primary measure: the collapse rate. Secondary: MCC among the folds that did not
+      collapse, and the R-441 scale measures at epoch 1.
+  - **Open questions.** It also proposes a decision rule and lists three open questions for
+    the owner.
+- **Collapse proposal.** `specs/capsule_collapse_investigation_proposal.md` lists this as
+  candidate fix F5.
+- **State.** Nothing was approved, versioned, implemented, or run. No contract or gate
+  changed. The test step stays closed (R-442).
