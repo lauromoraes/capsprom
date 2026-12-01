@@ -1247,7 +1247,7 @@
       "exit_code_path": "logs/e15_stride_screening_exit_code",
       "started_at_utc": "2026-12-01T10:34:08Z",
       "last_checked_at_utc": "2026-12-01T10:35:16Z",
-      "notes": "R-386, R-387, R-389, R-393. E15 targeted stride screening: s20 and s47 x stride 1, 2, 3 x 30 primary recon identities, fold 0, 180 fits. Code d1d1a9c LF archive (1,025 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. Started after pilot R ended with exit code 0 and an empty GPU (owner order, R-392). The exit code is written atomically."
+      "notes": "R-386, R-387, R-389, R-394. E15 targeted stride screening: s20 and s47 x stride 1, 2, 3 x 30 primary recon identities, fold 0, 180 fits. Code d1d1a9c LF archive (1,025 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. Started after pilot R ended with exit code 0 and an empty GPU (owner order, R-392). The exit code is written atomically."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

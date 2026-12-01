@@ -10332,7 +10332,11 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **State.** Neither release is authorized. Each needs the owner's authorization, and code is
   sent to the run folder only once pilot R has ended and the GPU is free.
 
-## R-393 · 2026-12-01 · E15 stride screening authorized and launched on bioserver03
+## R-394 · 2026-12-01 · E15 stride screening authorized and launched on bioserver03
+
+- **Numbering.** The release and commit `d1d1a9c` cite R-393, the next free number when they
+  were written; another session took R-393 at the same time. The release is authorized and on
+  the host, so it is not edited; this entry is its authorization record.
 
 - **Authorization (project owner, 2026-12-01, "Authorize and run").** The release
   `configs/capsprom_global_recon_stride_screening_v1_release_v1.yaml` is `authorized`, with
