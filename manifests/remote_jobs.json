@@ -1300,8 +1300,8 @@
       ],
       "exit_code_path": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v1/logs/exit_code",
       "started_at_utc": "2026-12-01T11:05:53Z",
-      "last_checked_at_utc": "2026-12-01T19:25:49Z",
-      "notes": "R-339, R-396. Ablation E8: equivalence check (3 D fits), 1,800 U inner folds, 360 U final fits; at most 2,163 fits, about 13 to 14 GPU h. Code 0bf489c LF archive, 1,028 files verified by SHA-256. The 72 contract-v2 training files and fold manifests, the 36 search ledgers, and the stage-3 plan state (2a2c588c...) copied on the host from the G3 search run folder and verified; report accepted them with ledgers checked. No test file. Same conda env as stage 3. Launcher started waiting for E15; exit code written atomically; 90 means E15 failed and E8 did not start. Interrupted by a bioserver03 reboot at 2026-12-01T17:24Z (PID 239270 gone, no exit code): check complete (exit 0), epochs had 1,033 of 2,160 jobs completed. Relaunched the same run_e8.sh at 19:16Z with owner authorization (R-447); check resumed complete, epochs resumed from plan_state.json (launcher PID 9033). Attempt-1 logs and the plan state at reboot kept in logs/attempt1_reboot_20261201/. Row E8 in /mnt/nupeb/dprom/ops/resume_jobs.tsv: relaunched at boot while no exit code exists (R-448). Progress at 19:25Z: epochs stage running (PID 9048), 1,058 completed, 211 ready for final fit, 149 waiting for epoch selection, 742 pending of 2,160; about 2.5 to 3 fits per minute."
+      "last_checked_at_utc": "2026-12-01T19:41:33Z",
+      "notes": "R-339, R-396. Ablation E8: equivalence check (3 D fits), 1,800 U inner folds, 360 U final fits; at most 2,163 fits, about 13 to 14 GPU h. Code 0bf489c LF archive, 1,028 files verified by SHA-256. The 72 contract-v2 training files and fold manifests, the 36 search ledgers, and the stage-3 plan state (2a2c588c...) copied on the host from the G3 search run folder and verified; report accepted them with ledgers checked. No test file. Same conda env as stage 3. Launcher started waiting for E15; exit code written atomically; 90 means E15 failed and E8 did not start. Interrupted by a bioserver03 reboot at 2026-12-01T17:24Z (PID 239270 gone, no exit code): check complete (exit 0), epochs had 1,033 of 2,160 jobs completed. Relaunched the same run_e8.sh at 19:16Z with owner authorization (R-447); check resumed complete, epochs resumed from plan_state.json (launcher PID 9033). Attempt-1 logs and the plan state at reboot kept in logs/attempt1_reboot_20261201/. Row E8 in /mnt/nupeb/dprom/ops/resume_jobs.tsv: relaunched at boot while no exit code exists (R-448). Progress at 19:41Z: epochs stage running (PID 9048), 1,097 completed, 219 ready for final fit, 141 waiting for epoch selection, 703 pending of 2,160; about 2.5 fits per minute since the relaunch (3.1 before the reboot); 703 inner and 360 final fits left, end about 01:30 to 03:00Z on 2026-12-02, rough."
     },
     {
       "checkpoint_paths": [
@@ -1398,8 +1398,8 @@
       ],
       "exit_code_path": "logs/e16_screening_exit_code",
       "started_at_utc": "2026-12-01T19:16:03Z",
-      "last_checked_at_utc": "2026-12-01T19:17:00Z",
-      "notes": "R-375, R-407. E16 stage-1 screening: 64 CNN configurations x 30 primary recon identities, fold 0, 1,920 fits. Code 11175e8 LF archive (1,049 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. The launcher waits for the E8 routing ablation exit code and an empty GPU, writes logs/e16_screening_start when it starts, and writes the exit code atomically. The first launcher (PID 253388, 13:16Z) died in the bioserver03 reboot at 17:24Z before E16 started; relaunched unchanged at 19:16Z with owner authorization (R-447), launcher PID 9034, output in logs/e16_launcher.out. Row E16 in /mnt/nupeb/dprom/ops/resume_jobs.tsv: relaunched at boot while no exit code exists (R-448)."
+      "last_checked_at_utc": "2026-12-01T19:41:40Z",
+      "notes": "R-375, R-407. E16 stage-1 screening: 64 CNN configurations x 30 primary recon identities, fold 0, 1,920 fits. Code 11175e8 LF archive (1,049 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. The launcher waits for the E8 routing ablation exit code and an empty GPU, writes logs/e16_screening_start when it starts, and writes the exit code atomically. The first launcher (PID 253388, 13:16Z) died in the bioserver03 reboot at 17:24Z before E16 started; relaunched unchanged at 19:16Z with owner authorization (R-447), launcher PID 9034, output in logs/e16_launcher.out. Row E16 in /mnt/nupeb/dprom/ops/resume_jobs.tsv: relaunched at boot while no exit code exists (R-448). Progress at 19:41Z: launcher PID 9034 alive and waiting for the E8 exit code; E16 not started. Expected start about 01:30 to 03:00Z and end about 08:00 to 15:00Z on 2026-12-02 (6 to 12 h), rough."
     },
     {
       "checkpoint_paths": [
@@ -1410,10 +1410,10 @@
       "configuration_sha256": "5a8d8322bf2e61de15de6cf6a1d6cc660b846dbc30c995688719cee5b378271e",
       "exit_code_path": "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/logs/exit_code",
       "job_id": "efficient-capsprom-local-study-v1-search",
-      "last_checked_at_utc": "2026-12-01T19:26:26Z",
+      "last_checked_at_utc": "2026-12-01T19:42:35Z",
       "launcher": "nohup_setsid",
       "log_path": "/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1/logs/search.log",
-      "notes": "R-424, R-425. Code commit 0de0f42 (LF git archive), release ee37624 copied to configs/ (same hash). The six contract-v2 training files and fold manifests of the three pilot-P datasets sent from the workstation, SHA-256 equal to the materialization record; no test file. 3 TPE studies x 50 trials, model S2g, at most 750 fits. Resumable: rerunning logs/run_search.sh continues from the ledgers. Must not share the homegpu01 GPU with a pilot campaign.",
+      "notes": "R-424, R-425. Code commit 0de0f42 (LF git archive), release ee37624 copied to configs/ (same hash). The six contract-v2 training files and fold manifests of the three pilot-P datasets sent from the workstation, SHA-256 equal to the materialization record; no test file. 3 TPE studies x 50 trials, model S2g, at most 750 fits. Resumable: rerunning logs/run_search.sh continues from the ledgers. Must not share the homegpu01 GPU with a pilot campaign. Progress at 19:42Z: PID 23215 alive, no exit code; 125 of 150 trials finished (chlamydophila 50, ecoli 50, putida 25 plus trial 26 running); putida ran about 5.7 min per trial since 17:14Z, end about 22:00 to 23:00Z, rough.",
       "progress": "at 19:26Z: C. pneumoniae 50 of 50 trials (26 completed, 24 pruned), E. coli 50 of 50 (30, 20), P. putida 26 of 50 (22 completed, 3 pruned, 1 running); 126 of 150 trials; PID 23215 alive, GPU 100%; about 5 min per P. putida trial, search end expected near 21:30Z",
       "remote_process_id": 23215,
       "result_paths": [
@@ -1428,5 +1428,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T16:50:00Z"
+  "updated_at_utc": "2026-12-01T19:42:35Z"
 }
