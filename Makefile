@@ -6,7 +6,7 @@ PYTEST_WORKERS ?= auto
 # Run tests in parallel only where pytest-xdist is installed.
 PYTEST_PARALLEL = $(shell $(PYTHON) -c "import xdist" 2>/dev/null && echo "-n $(PYTEST_WORKERS)")
 
-.PHONY: install-dev lint test test-fast check check-fast status status-snapshot replication-plan replication-resume replication-summary baseline-consolidation
+.PHONY: install-dev lint test test-fast check check-fast check-remote status status-snapshot replication-plan replication-resume replication-summary baseline-consolidation
 
 install-dev:
 	$(PYTHON) -m pip install -r requirements/dev.txt -r requirements/models-classical.txt
@@ -24,6 +24,10 @@ test-fast:
 check: lint test
 
 check-fast: lint test-fast
+
+# Same checks on a remote host (default bioserver04) against the local working tree.
+check-remote:
+	bash scripts/check_remote.sh
 
 status:
 	$(PYTHON) -m capsprom status

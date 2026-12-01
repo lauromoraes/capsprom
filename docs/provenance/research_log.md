@@ -11047,3 +11047,20 @@ positives come from the reference, negatives from 1990s GenBank clones.
 - **First return.** Lease `b0bb3652…` on `cdbprom-chlamydophila-pneumoniae.orig-common-v1--S2c--s42`;
   fold 0 accepted by the coordinator at 14:45:35 UTC (4 files), 24 epochs, best epoch 9.
   Descriptive: learned temperature at the best epoch 10.4 and 10.3 (classes 0 and 1).
+
+## R-415 · 2026-12-01 · Six RegulonDB-derived files released to bioserver04 for remote checks
+
+- **Decision (project owner, 2026-12-01, "Libere só os 6 derivados para bioserver04").** The
+  six git-ignored files that `docs/regulondb_license_compliance.md` lists as kept local may be
+  copied to `bioserver04`: the pilot contracts v1 and v2, the manual review configuration, the
+  two placement summaries, and the filled review sheet.
+- **Scope.** `bioserver04` only, in the scratch folder `~/workspace/capsprom-check` that
+  `make check-remote` synchronizes (`scripts/check_remote.sh`). The script sends them only when
+  the host is `bioserver04`.
+- **Not released.** Acquired RegulonDB files, the TSS union, placement and pair ledgers,
+  exclusion intervals, and `outputs/cnnprom_ecoli_pilot_v3/` stay on the workstation. Rule 3 of
+  the compliance document still applies to them.
+- **Use.** No test reads the six files; `tests/test_regulondb_restricted.py` needs only `.git`
+  and the public copies. The release keeps the remote copy equal to the working tree.
+- **State.** No model, contract, state, dataset, partition, or gate changed. Owner actions 1 to
+  3 of the compliance document remain open.

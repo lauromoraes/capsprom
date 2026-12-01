@@ -58,6 +58,10 @@ the intended limit.
    on this machine; the exclusion intervals stay here.
    Log R-357 extends the same choice to `homegpu01`, the owner's home GPU worker, for the
    CNNProm *E. coli* training rows of pilot Q v2; no acquired file goes there.
+   Log R-415 records the owner's release of the six files kept local (listed above) to
+   `bioserver04` only, in the scratch copy that `make check-remote` keeps there. They
+   hold row-level facts derived from the acquisition; no acquired file, placement
+   ledger, or exclusion interval goes there, and no other host receives them.
 4. `tests/test_regulondb_restricted.py` fails if a restricted file becomes tracked.
 
 ## Owner actions

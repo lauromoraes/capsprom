@@ -41,6 +41,26 @@ Override the interpreter with `make check PYTHON=...` when needed.
 - `make check-fast` skips tests marked `slow` (end-to-end training and tracking
   fixtures) for quick iteration. The complete `make check` is still required
   before committing.
+- `make check-remote` runs the same ruff and pytest commands on a remote host
+  (`scripts/check_remote.sh`, default `bioserver04`), so the workstation only runs
+  `rsync` and `ssh`. It sends the working tree as it is: tracked files, untracked files
+  that git does not ignore (outside `outputs/` and `data/`), `.git`, and the local data
+  folders listed in the script (about 360 MB, incremental after the first run).
+  Other git-ignored files are not sent. The six RegulonDB-derived files kept local go
+  to `bioserver04` only, by owner decision (R-415); no other host receives them. The remote
+  copy is the scratch folder `~/workspace/capsprom-check`, and files deleted locally
+  are deleted there. Override with `CHECK_REMOTE_HOST`, `CHECK_REMOTE_DIR`,
+  `CHECK_REMOTE_PYTHON`, `CHECK_REMOTE_DATA`, and `PYTEST_WORKERS`.
+  When the host does not answer within 10 s, refuses the copy, or drops the
+  connection, the script says so and runs `make check` on the workstation at low
+  priority with `CHECK_LOCAL_WORKERS` workers (default 4), so the command never fails
+  because of the network.
+  Measured on 2026-12-01: 175 s and 393 CPU-seconds on the workstation for
+  `make check`; 98 s and about 1 CPU-second on the workstation for `make check-remote`
+  (191 s on the first run, which copies the data); 122 s and 196 CPU-seconds for the
+  local fallback with 4 workers, one run each. The remote run skips 12 more tests
+  than the local one, because they need returned plans and builds that exist only on
+  the workstation; run `make check` locally when a change touches those.
 - `tests/conftest.py` migrates one MLflow SQLite schema per test session and
   copies it into each new test tracking database instead of rerunning every
   Alembic migration. It affects tests only.
