@@ -1,0 +1,94 @@
+# Readout of the local Efficient CapsProm study (configs/efficient_capsprom_local_study_v1.yaml,
+# readout block; specs/efficient_capsprom_local_study_proposal.md; R-450, R-453). The rule-B lock
+# of each pilot-P dataset (manifests/provenance/efficient_capsprom_local_study_v1_locks/locks.json)
+# is refit with seeds 42 to 44 on the five inner folds and compared, paired by (dataset, seed),
+# with the 45 Q0 fold jobs of the pilot Q v2 plan (the G3 lock). Every rule below was fixed by the
+# study contract before its search ran; this file adds only the run mechanics. Draft: no
+# release; the owner approved the design (R-455), training and test gates closed.
+# tests/test_efficient_capsprom_readout_v1.py checks the pins.
+contract:
+  name: efficient-capsprom-readout-v1
+  version: 0.1.0
+  status: draft_design_approved_execution_blocked
+  drafted_on: '2026-12-01'
+  design_approved_on: '2026-12-02'
+  approved_by: project_owner
+  approval_log: R-455
+  research_log: R-453, R-455
+  specification: specs/efficient_capsprom_local_study_proposal.md; the readout block of the study contract
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: exploratory screen; does the Efficient lock reach the G3 lock on inner-fold validation MCC, and with how many parameters
+  forking_paths_note: the study, its space, and its datasets were chosen after reading pilots Q v2 and S v1 to v3 on these datasets (inner folds only); a positive screen supports only a successor study on the 36 datasets
+
+inputs:
+  study_contract: configs/efficient_capsprom_local_study_v1.yaml
+  study_contract_sha256: 89b91d08a4931f2bb583cb782e7e9959ebfaaeba2e7e8eeb9fef91e1d56d6930
+  lock_record: manifests/provenance/efficient_capsprom_local_study_v1_locks/locks.json
+  lock_record_sha256: 761773a25d79a3e9bf052974f3167af9f384347d9d0871a450465afcd4e8a68c
+  search_release: configs/efficient_capsprom_local_study_v1_search_release_v1.yaml
+  search_release_sha256: 5a8d8322bf2e61de15de6cf6a1d6cc660b846dbc30c995688719cee5b378271e
+  partitions: existing inner folds of train(D) under training contract v2, the files of the search; test partitions never read
+
+anchor:
+  arm: Q0
+  plan_state: outputs/remote_snapshots/modeling_pilot_q_v2/plan_state.json
+  plan_state_sha256: 85a1e788cefef3b91472395075a334a64b199830e79677c9f050bbefcf03bd8f
+  reason: Q0 is not rerun; capsprom.efficient_readout.with_anchor adds the 45 completed Q0 fold jobs of pilot Q v2 (R-388, R-390) after checking the plan hash, that each dataset's training file and fold manifest are the readout's, and that every seed has five completed folds. The locks differ by design (G3 lock against Efficient lock)
+  equivalence: the refit runs on the host and environment of the Q0 jobs (homegpu01, capsprom-py313-torch2130-cu126); before the release, the code path of ReconFit and of the training engine must be unchanged between the pilot Q v2 snapshot commit and the release commit, and the S2g model code unchanged since the search snapshot 0de0f42 (git diffs recorded in the release)
+
+design:
+  runner: capsprom.efficient_readout (scripts/run_efficient_readout.py prepare, run, decide); units run one after another on one host, by the run_queue of capsprom.modeling_pilot_q
+  fold_job: the search's fit (EfficientStudy.fit, a G3 ReconFit over the contract-v2 materialized training file with the S2g model swapped in), with the lock configuration and the unit's seed
+  training_rules: from the study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  hyperparameters: every axis, the learning rate and the batch size included, from each dataset's Efficient lock
+  arm: E  # the Efficient lock, model capsprom_effcaps_pool_gain
+  datasets:
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial: 10}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 23}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 7}
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  fits: 45
+  seed_42_note: seed 42 repeats the lock trial of the search (same configuration, seed, folds, files, and host). It is rerun rather than read from the ledger so that every seed shares one code path and one run; the largest absolute difference from the ledger's fold scores is reported as a reproduction check and changes nothing
+  cost_estimate: about 45 to 60 min on the GTX 1080 of homegpu01, rough (the search ran 603 fits in 5.7 h)
+  host:
+    device: cuda
+    hosts: homegpu01 only, as the anchor's Q0 jobs and the search
+    run_folder: the search run folder, whose training files already passed check_materialized
+    regulondb_limit: only CNNProm E. coli training-partition rows go to homegpu01 (R-357), never an acquired RegulonDB file
+    gpu_sharing: never with another run on the same GPU
+
+parameter_counts:  # trainable parameters; E from EfficientSearchSpace.parameter_count, Q0 from the pilot Q v2 contract
+  cdbprom-chlamydophila-pneumoniae.orig-common-v1: {Q0: 818479, E: 559228}
+  cnnprom-ecoli-sigma70.orig-common-v1: {Q0: 1172096, E: 305964}
+  ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {Q0: 1294456, E: 235190}
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  pairing: (dataset, seed)
+  reported: [parameter_count, best_epoch, epochs_completed, seed_42_reproduction]
+  descriptive: lock configuration and boundary axes (lock record); learning curves, class-capsule norms, and the learned gain from each fold's state and checkpoint, read as in R-418
+
+promotion:  # read by capsprom.modeling_pilot.decide
+  delta_mcc: 0.01
+  datasets_at_or_above_delta: 2
+  rule: median over seeds of the paired difference (E - Q0) at least +delta in two datasets and not below -delta in the third; a difference equal to delta within 1e-12 reaches it
+  comparisons:
+    E: [Q0]
+  readings_only: []
+  sensitivity: the same rule on seeds 43 and 44 only, since both locks were selected at seed 42
+  parsimony_reading: datasets whose median difference is at least -delta, with the parameter ratio E / Q0; predeclared, not a promotion
+  positive_screen: supports only a successor study on the 36 datasets, which needs its own contract
+  failed_screen: reported as an exploratory null and not expanded
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+pending:
+  - prepare the plan on homegpu01 in the search run folder
+  - an owner-authorized bounded release naming the commit and the two equivalence diffs
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false

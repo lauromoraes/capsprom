@@ -12274,3 +12274,62 @@ At the owner's request (relayed from the fork that drafted R-449 and R-451: this
 ## R-456 — 2026-12-01: Residual stem feasibility pilot release authorized
 
 After the draft was committed (87c316f), the owner authorized `configs/capsprom_global_recon_residual_pilot_v1_release_v1.yaml` in chat ("Commit, then authorize"). Status `authorized`; it opens `screening_enabled` alone for the pilot contract `de9dadc2…`. Not launched. Before the launch: the hash-checked transfer of the trio's training files and fold manifests, the code archive, the dry check, and the one-batch memory check on homegpu01, then the registry entry and a launch entry here.
+
+## R-453 · 2026-12-01 · Efficient CapsProm readout contract drafted
+
+- **Request.** The owner asked for the readout contract of the Efficient CapsProm study
+  (R-450) before any refit runs.
+- **Lock record.** `manifests/provenance/efficient_capsprom_local_study_v1_locks/locks.json`
+  (sha256 `761773a2…`) holds the rule-B locks from the returned `report.json`:
+  - each ledger hash is checked against the returned ledger;
+  - it records the five fold scores of each lock trial;
+  - it records the hashes of the report and the MLflow store.
+- **Contract.** `configs/efficient_capsprom_readout_v1.yaml`, status
+  `draft_pending_owner_approval`, every gate false. It adds only run mechanics to the readout
+  block that the study contract fixed before the search.
+  - **Refit.** 45 fold jobs on homegpu01: the Efficient lock of each dataset, seeds 42 to 44,
+    folds 0 to 4. Each job is the search's own fit, with the unit's seed.
+  - **Anchor.** The 45 Q0 fold jobs of the pilot Q v2 plan (`85a1e788…`), not rerun.
+  - **Primary rule.** The median over seeds of the paired difference E − Q0 must be at least
+    +0.01 in two datasets and not below −0.01 in the third.
+  - **Other readings.**
+    - Sensitivity: the same rule on seeds 43 and 44 only.
+    - Parsimony: the parameter ratio E / Q0 for every dataset at −0.01 or better, against
+      Q0 counts of 818,479, 1,172,096 and 1,294,456.
+    - Reproduction: seed 42 repeats the lock trial of the search. The largest absolute
+      difference from the ledger's fold scores is reported and changes nothing.
+  - **Equivalence for the release.** Two git diffs: the ReconFit and training-engine path
+    between the pilot Q v2 snapshot and the release commit, and the S2g model since the
+    search snapshot `0de0f42`.
+- **Code.**
+  - `src/capsprom/efficient_readout.py` provides the loader (pins, locks and counts), the fit,
+    `with_anchor` and `readout`. `with_anchor` checks the datasets and training files; the
+    locks differ by design.
+  - The plan and the serial queue are reused from `capsprom.modeling_pilot_q`.
+  - `scripts/run_efficient_readout.py` runs `prepare`, `run` and `decide`.
+- **Tests.** `tests/test_efficient_capsprom_readout_v1.py` has 5 tests:
+  - the rules match the study contract;
+  - the locks and sizes load;
+  - the rule, the sensitivity, the parsimony reading and the reproduction check on a
+    synthetic plan;
+  - the anchor;
+  - the fit uses the unit's seed.
+- **State.** No fit ran and no test partition was read.
+- **Pending.** Owner approval, then a homegpu01 release.
+
+## R-455 · 2026-12-02 · Efficient CapsProm readout contract approved
+
+- **Decision (project owner, 2026-12-02 UTC).** The owner approved the readout contract
+  drafted in R-453 as written ("Aprovar contrato").
+- **Contract.** `configs/efficient_capsprom_readout_v1.yaml` changed only in its approval
+  fields:
+  - the status is now `draft_design_approved_execution_blocked`;
+  - `owner_design_approval` is true;
+  - `training_enabled` and `test_evaluation_enabled` stay false.
+  - The design, rules, pins and counts of R-453 are unchanged.
+- **Pending.**
+  - Prepare the plan in the search run folder on homegpu01.
+  - An owner-authorized bounded release naming the commit and the two equivalence diffs:
+    - the ReconFit and training-engine path, from the pilot Q v2 snapshot to the release
+      commit;
+    - the S2g model, since `0de0f42`.
