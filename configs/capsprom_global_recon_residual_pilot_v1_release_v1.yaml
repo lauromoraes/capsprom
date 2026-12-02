@@ -1,5 +1,5 @@
 # Screening release for configs/capsprom_global_recon_residual_pilot_v1.yaml (residual stem
-# feasibility pilot, logs R-449, R-451, R-452). Once authorized it opens only
+# feasibility pilot, logs R-449, R-451, R-452, R-456). Once authorized it opens only
 # screening_enabled of that contract, through scripts/run_global_recon_study.py screen
 # --study configs/capsprom_global_recon_residual_pilot_v1.yaml --release <this file>.
 # recon_global.ReconStudy.gate refuses it while the gate below is false, and refuses any
@@ -7,9 +7,11 @@
 release:
   name: capsprom-global-recon-residual-pilot-v1-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-01'
+  authorization_source: explicit_owner_instruction "Commit, then authorize" (R-456)
   drafted_on: '2026-12-01'
-  research_log: R-452
+  research_log: R-452, R-456
 
 scope:
   study_contract: configs/capsprom_global_recon_residual_pilot_v1.yaml
@@ -85,5 +87,5 @@ analysis_after_return: >-
   (R-427) is launched; nothing here changes its readout rule or reads a test partition.
 
 execution_gates:
-  screening_enabled: false
+  screening_enabled: true
   search_enabled: false

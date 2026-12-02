@@ -12271,3 +12271,6 @@ At the owner's request (relayed from the fork that drafted R-449 and R-451: this
 - **Test.** `tests/test_capsprom_global_recon_residual_pilot_v1.py` checks the pins, the fit count, and that the draft opens nothing while an opened copy passes `ReconStudy.gate`.
 - **Next.** Owner authorization, then transfer, dry check, memory check, and launch. The E15 residual screening stays paused (R-445); the pilot selects nothing.
 
+## R-456 — 2026-12-01: Residual stem feasibility pilot release authorized
+
+After the draft was committed (87c316f), the owner authorized `configs/capsprom_global_recon_residual_pilot_v1_release_v1.yaml` in chat ("Commit, then authorize"). Status `authorized`; it opens `screening_enabled` alone for the pilot contract `de9dadc2…`. Not launched. Before the launch: the hash-checked transfer of the trio's training files and fold manifests, the code archive, the dry check, and the one-batch memory check on homegpu01, then the registry entry and a launch entry here.
