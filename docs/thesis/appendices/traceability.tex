@@ -1,0 +1,90 @@
+\section{Traceability of Experiments and Data}\label{app:traceability}
+
+The main text names experiments, models, and data products by what they
+measure or contain. The project repository identifies the same objects by
+short internal codes, versioned contract files, content hashes, and tracking
+identifiers. This appendix is the only place where the two vocabularies meet:
+Table~\ref{tab:appendix-traceability-experiments} maps each experiment to its
+internal code and contract family, and
+Table~\ref{tab:appendix-traceability-data} does the same for the data products
+those experiments read. A contract family is the common prefix of a versioned
+configuration file in the repository directory \texttt{configs/}; the exact
+version, its SHA-256 hash, the code commit, and the tracking run identifiers of
+the reported runs are recorded in the final columns once those runs complete.
+The repository glossary (\texttt{docs/glossary.md}) defines every internal code.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}p{0.12\linewidth}@{}}
+\caption{Experiments reported in this thesis, their internal codes, and the
+contract families that fix their design. ``Record'' gives the contract
+version, hash, commit, and run identifiers of the reported runs; ``pending''
+marks experiments whose definitive runs have not yet been executed.}
+\label{tab:appendix-traceability-experiments}\\
+\toprule
+Experiment (thesis name) & Code & Contract family & Record \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\tablename\ \thetable\ continued from the previous page}\\
+\toprule
+Experiment (thesis name) & Code & Contract family & Record \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Classical floor & E1 & \texttt{g0\_local\_grid} & pending \\
+CapsProm screening & E2 & \texttt{capsprom\_g3\_screening}, \texttt{capsprom\_g3\_frozen\_space} & pending \\
+Tuned CapsProm against published CNNProm (primary) & E3 & \texttt{capsprom\_g3\_local\_study}, \texttt{capsprom\_g3\_local\_final}, \texttt{g1\_local\_cnnprom\_*} & pending \\
+Capsules beyond the stem & E4 & not yet contracted & pending \\
+Search gain and floor gain & E5 & as E1 and E3 & pending \\
+Cross-organism transfer (primary) & E6 & \texttt{cross\_dataset\_neighbor\_exclusion}; transfer contract not yet written & pending \\
+Zero-shot generalization & E7 & as E6 & pending \\
+Routing ablation & E8 & \texttt{capsprom\_g3\_routing\_ablation} & pending \\
+Token representation & E9 & not yet contracted & pending \\
+Second input and fusion & E10 & not yet contracted & pending \\
+Substitution sensitivity & E11 & \texttt{substitution\_sensitivity} & pending \\
+Cross-study scoring & E12 & not yet contracted & pending \\
+251-nt eukaryotic windows & E13 & \texttt{eukaryotic\_evaluation\_protocol} & pending \\
+Global CapsProm & E15 & \texttt{capsprom\_global\_recon\_study} & pending \\
+Global CNN & E16 & \texttt{cnn\_global\_recon\_study} & pending \\
+Representation and fusion pilot & Pilot P & \texttt{modeling\_pilot\_p} & pending \\
+Efficient-CapsNet routing pilot & Pilot Q & \texttt{modeling\_pilot\_q} & pending \\
+Reverse-complement equivariance pilot & Pilot R & \texttt{modeling\_pilot\_r} & pending \\
+Corrected Efficient-CapsNet routing pilot & Pilot S & \texttt{modeling\_pilot\_s} & pending \\
+Stem normalization pilot & N0, F1 & \texttt{capsprom\_stem\_norm\_pilot} & pending \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}p{0.12\linewidth}@{}}
+\caption{Data products read by the experiments, in pipeline order, and the
+contract families that produce them. Each stage records the hash of its input,
+so the chain from source acquisition to model-ready partitions is verifiable.}
+\label{tab:appendix-traceability-data}\\
+\toprule
+Data product (thesis name) & Contract family & Record \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\tablename\ \thetable\ continued from the previous page}\\
+\toprule
+Data product (thesis name) & Contract family & Record \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Source acquisition & \texttt{source\_acquisition} & pending \\
+Source canonicalization & \texttt{source\_canonicalization} & pending \\
+Reference genome acquisition & \texttt{reference\_acquisition} & pending \\
+Coordinate mapping & \texttt{reference\_coordinate\_mapping} & pending \\
+Homology grouping & \texttt{homology\_grouping} & pending \\
+Reconstructed datasets with genomic GC-matched negatives & \texttt{recon\_genomic\_build}, \texttt{recon\_genomic\_audit} & pending \\
+Original published datasets, common scope & \texttt{prokaryotic\_orig\_common\_training} & pending \\
+Training partitions of the reconstructed datasets & \texttt{prokaryotic\_recon\_training} & pending \\
+Dataset eligibility & \texttt{dataset\_eligibility\_manifest} & pending \\
+Cross-dataset exclusion ledger & \texttt{cross\_dataset\_neighbor\_exclusion} & pending \\
+Evaluation protocol & \texttt{evaluation\_protocol} & pending \\
+\end{longtable}
+\endgroup
