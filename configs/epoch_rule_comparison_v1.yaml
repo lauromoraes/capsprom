@@ -1,0 +1,229 @@
+# Contract for the comparison of the median and max epoch rules (log R-471).
+# Owner decisions of 2026-12-02 (R-471): the neural epoch rule of the protocol is chosen
+# between the lower median of the five fold best epochs (rule A, R-098) and their maximum,
+# by the gain in inner-validation MCC, before any test gate opens. One rule then holds for
+# every group and both sides of every contrast; the other is reported as a sensitivity with
+# no confirmatory p-value. This comparison replaces the epoch-floor sensitivity
+# (configs/epoch_floor_sensitivity_v1.yaml, R-315 to R-327) as the epoch sensitivity.
+# Approved in design (R-472); every execution gate is closed, and each needs a bounded release.
+# Code: src/capsprom/epoch_rule_comparison.py and scripts/run_epoch_rule_comparison.py.
+# tests/test_epoch_rule_comparison_v1.py checks the pins, the rule, and the gates.
+contract:
+  name: epoch-rule-comparison-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-02'
+  approved_on: '2026-12-02'
+  approved_by: project_owner
+  approval_log: R-472
+  research_log: R-471
+  experiment: E3
+  setting: local
+  role: choice of the primary neural epoch rule from inner folds only; the losing rule is a sensitivity with no confirmatory p-value
+  confirmatory_use_enabled: false
+
+inherits:
+  - path: configs/epoch_floor_sensitivity_v1.yaml
+    sha256: 39a9a1b7967926d2e5c68593b6bdc447c1fd762d2acf92b64e37724ed6c94069
+  - path: configs/capsprom_g3_local_final_v1.yaml
+    sha256: 4b5a88f9df183f13bf8523a4ca02219eef2d784b254badb3144cd6967a85d075
+  - path: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+    sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  - path: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
+    sha256: 13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953
+  - path: configs/g1_local_cnnprom_table2_bacillus_v1.yaml
+    sha256: a3a7357849a05a5142f0ca57de6cb4404e851193905d5433a58c29433e02f3a5
+  - path: configs/g1_local_cnnprom_usual_v1.yaml
+    sha256: c78f03dc30f4348486ef806eacfcc2e816fa58ca93dc206e67c77b80fb320891
+  - path: configs/evaluation_protocol_v6_execution_v1.yaml
+    sha256: 85f1317475791949872593544a7b0fb5aa8d4c63c2b3b1ff83d79a4e7209776b
+
+rule:
+  candidates:
+    lower_median_fold_best_epoch: rule A (R-098), the current primary
+    max_fold_best_epoch: the largest of the fold best epochs
+  scope_of_each_rule: dataset x configuration x seed, as rule A
+  measurement: >-
+    Leave one fold out on the inner validation curves of the strategy-A inner folds. For
+    each inner fold f of a seed, each rule picks its epoch from the best epochs of the
+    other four folds of that seed (the lower median of four is the second smallest), and
+    the validation MCC of fold f is read at both epochs. The paired difference is
+    MCC(max epoch) - MCC(median epoch).
+  dataset_summary: the median of the paired difference over the 50 inner folds of the dataset (10 seeds x 5 folds), per unit
+  criterion: the median, over every unit and dataset (74 cells), of the dataset summaries
+  decision: >-
+    The max becomes the primary rule if the criterion is at least delta (equal within
+    1e-12 counts, R-226); otherwise, a tie included, the lower median stays. The other
+    rule is reported as a sensitivity with no confirmatory p-value.
+  tolerance: 0.01  # delta; capsprom.epoch_floor.load_sensitivity reads it as `tolerance`
+  maximum_epochs: 50
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  applies_to: every group and both sides of every contrast (G1, G2a, G3, E15, E16, transfer fine-tuning), after this decision
+  implementation: capsprom.epoch_rule_comparison.compare_unit and decide
+  test_used_for_selection: false
+
+measurement:
+  inputs: >-
+    The curves records of the epoch-floor sensitivity (state.json of each strategy-A inner
+    fold) and its three completed measurement plans (950 folds rerun to 50 epochs, each
+    equal to its stored curve, R-319). They sit in each run folder under
+    outputs/epoch_floor_sensitivity_v1/<unit>/ and are pinned under `inputs`.
+  extension: >-
+    A fold whose available curve ends before the max epoch of the other four folds is
+    rerun with early stopping off (patience = maximum_epochs), up to 50 epochs, on the
+    epoch-floor training path of its unit (capsprom.epoch_floor.g3_paths or g1_paths).
+    Only the listed folds are rerun.
+  equivalence_check: >-
+    Each rerun curve must equal the stored curve on every shared epoch; a difference stops
+    the use of the reruns of that unit until the owner decides. The stored best epochs stay
+    the fold best epochs of both rules.
+  provisional_record: one per unit from the pinned inputs, committed under manifests/provenance/epoch_rule_comparison_v1/ before any rerun; it lists the folds that need extension
+  final_record: one per unit with every fold, then one decision record over the four units, committed before any refit
+
+inputs:
+  g3:
+    curves: {path: outputs/epoch_floor_sensitivity_v1/g3/curves.json, sha256: 6605bc00493c9351475e01961983bcfa68171fb69bd31657741929300f8a4e21}
+    floor_measurement: {path: outputs/epoch_floor_sensitivity_v1/g3/plan_state.json, sha256: c12dd6fcfd60ba6f973451770ee54eb9abf092b91a7eb35a123eb44bc2164a8c}
+  g1_table2_ecoli:
+    curves: {path: outputs/epoch_floor_sensitivity_v1/g1_table2_ecoli/curves.json, sha256: d9e71b289e6add9bb613df95b7d2e46eac68441bbff01158fd88e6e11214560b}
+    floor_measurement: {path: outputs/epoch_floor_sensitivity_v1/g1_table2_ecoli/plan_state.json, sha256: 40fed38dc4aeb2e6ae09795170fc8a870c02a54be2a45d21a3a18c6854b24b52}
+  g1_table2_bacillus:
+    curves: {path: outputs/epoch_floor_sensitivity_v1/g1_table2_bacillus/curves.json, sha256: d862dbc40ff581f82764d3566868b9056cbeb3e340faac052acaab349427d606}
+    floor_measurement: null
+  g1_usual:
+    curves: {path: outputs/epoch_floor_sensitivity_v1/g1_usual/curves.json, sha256: 9900962d5657fcd186e5ec221941aa05ce65e80290905488c598745632673f2b}
+    floor_measurement: {path: outputs/epoch_floor_sensitivity_v1/g1_usual/plan_state.json, sha256: 4fc7eb4c9d9365fcce76d0e6c458d070323143b2d5b5f14c1a47f66ffb2ca526}
+
+units:
+  g3:
+    group: G3
+    execution_contract: configs/capsprom_g3_local_final_v1.yaml
+    execution_contract_sha256: 4b5a88f9df183f13bf8523a4ca02219eef2d784b254badb3144cd6967a85d075
+    strategy_a_plan: outputs/capsprom_g3_local_final_v1/plan_state.json
+    run_folder: /mnt/nupeb/dprom/capsprom_g3_local_study_v1
+    datasets:
+      - cdbprom-anabaena-sp.orig-common-v1
+      - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+      - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      - cdbprom-corynebacterium-glutamicum.orig-common-v1
+      - cdbprom-helicobacter-pylori.orig-common-v1
+      - cdbprom-klebisiella-pneumoniae.orig-common-v1
+      - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+      - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+      - cdbprom-salmonella-typhimurium.orig-common-v1
+      - cdbprom-streptomyces-coelicolor.orig-common-v1
+      - cdbprom-synechocistis.orig-common-v1
+      - cnnprom-bacillus-subtilis.orig-common-v1
+      - cnnprom-ecoli-sigma70.orig-common-v1
+      - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+      - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+      - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+      - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+      - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+      - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+      - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+      - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+      - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+      - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+      - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+      - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+      - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+      - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+      - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+      - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+      - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+      - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+      - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+      - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+      - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+      - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  g1_table2_ecoli:
+    group: G1
+    execution_contract: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
+    execution_contract_sha256: 13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953
+    strategy_a_plan: outputs/g1_local_v1/table2_ecoli/plan_state.json
+    run_folder: /mnt/nupeb/dprom/g1_local_v1
+    datasets:
+      - cnnprom-ecoli-sigma70.orig-common-v1
+  g1_table2_bacillus:
+    group: G1
+    execution_contract: configs/g1_local_cnnprom_table2_bacillus_v1.yaml
+    execution_contract_sha256: a3a7357849a05a5142f0ca57de6cb4404e851193905d5433a58c29433e02f3a5
+    strategy_a_plan: outputs/g1_local_v1/table2_bacillus/plan_state.json
+    run_folder: /mnt/nupeb/dprom/g1_local_v1
+    datasets:
+      - cnnprom-bacillus-subtilis.orig-common-v1
+  g1_usual:
+    group: G1
+    execution_contract: configs/g1_local_cnnprom_usual_v1.yaml
+    execution_contract_sha256: c78f03dc30f4348486ef806eacfcc2e816fa58ca93dc206e67c77b80fb320891
+    strategy_a_plan: outputs/g1_local_v1/usual/plan_state.json
+    run_folder: /mnt/nupeb/dprom/g1_local_v1
+    datasets:
+      - cdbprom-anabaena-sp.orig-common-v1
+      - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+      - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      - cdbprom-corynebacterium-glutamicum.orig-common-v1
+      - cdbprom-helicobacter-pylori.orig-common-v1
+      - cdbprom-klebisiella-pneumoniae.orig-common-v1
+      - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+      - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+      - cdbprom-salmonella-typhimurium.orig-common-v1
+      - cdbprom-streptomyces-coelicolor.orig-common-v1
+      - cdbprom-synechocistis.orig-common-v1
+      - cnnprom-bacillus-subtilis.orig-common-v1
+      - cnnprom-ecoli-sigma70.orig-common-v1
+      - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+      - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+      - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+      - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+      - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+      - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+      - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+      - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+      - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+      - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+      - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+      - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+      - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+      - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+      - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+      - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+      - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+      - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+      - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+      - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+      - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+      - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+
+cost_estimate:
+  reruns: >-
+    a coverage count on the pinned inputs (R-471) finds 310 folds whose curve ends before
+    the max epoch: G3 183 (24 datasets), G1 Table 2 B. subtilis 4, G1 cnnprom_usual 123
+    (13 datasets), G1 Table 2 E. coli none; about 2 h on one RTX 3060 from the per-fold
+    times of R-319, rough. The provisional records fix the list.
+
+execution:
+  host: bioserver03
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  output_root: outputs/epoch_rule_comparison_v1/<unit> inside each run folder
+  tracking_uri: sqlite:///outputs/epoch_rule_comparison_v1/<unit>/mlflow.db
+  gpu_sharing: never with another run
+  returned_to_workstation: the measurement plans and MLflow stores, checksum-verified; checkpoints stay on the host
+
+consequences:
+  median_stays: the strategy-A final fits (R-316) and the G1 final fits stay the primary fits; the max is refit only as the sensitivity, under its own release
+  max_wins: a new versioned execution contract and state path for every unit; every final fit is refit for the max epoch; the median fits become the sensitivity
+  epoch_floor: the epoch-floor sensitivity (R-315 to R-327) is replaced; its fits and records stay as history and are not reported as a sensitivity
+
+pending:
+  - the measurement run under its release (R-472)
+  - the final records and the decision record
+
+execution_gates:
+  owner_contract_approval: true
+  measurement_enabled: false
+  refit_enabled: false
+  test_evaluation_enabled: false

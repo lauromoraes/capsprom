@@ -55,6 +55,7 @@ Thesis numbering (Table `tab:protocol-experiments`, chapter 7): E1 → Experimen
 | Residual stem feasibility pilot | Residual stem blocks B = 0, 1, 2 on s20 and s47, plus two learning-rate arms (`-lr0.5`, `-lr2`), on the recon pilot trio | `configs/capsprom_global_recon_residual_pilot_v1.yaml` |
 | Residual block pilot (proposed) | Block variants: `post_add` (current block), `identity_start` (zero-start block), `bottleneck` (F/4 bottleneck with dilation 1 then 2; splitting it into a bottleneck and a `dilated` variant is open question 2) | `specs/residual_stem_block_v2_proposal.md` |
 | Stem normalization pilot | Arms R0 (lock as is), N0 (fixed-scale stem normalization), F1 (vote sum over the square root of the primary-capsule count), N0F1 (both), each also at twice the lock learning rate (`-lr2`, the stress setting); a fold collapses when its best validation MCC is below 0.05. Campaign `capsprom-stem-norm-pilot-v1` | `specs/capsule_stem_normalization_proposal.md`; `configs/capsprom_stem_norm_pilot_v1.yaml` |
+| Epoch-rule comparison | Lower median (rule A) against the max of the five fold-best epochs, read leave one fold out on the inner validation curves; the max becomes primary only if it gains at least 0.01 MCC (R-471). Replaces the epoch-floor sensitivity, max(selected epoch, K) | `configs/epoch_rule_comparison_v1.yaml` |
 | F1 to F5 | Candidate fixes for capsule collapse | `specs/capsule_collapse_investigation_proposal.md` |
 
 ## Inputs (`specs/modeling_methodology.md`, representations)

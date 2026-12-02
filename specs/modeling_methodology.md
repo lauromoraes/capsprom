@@ -420,7 +420,12 @@ Decided unless marked.
 - Selection data: the five inherited homology-grouped inner folds. Test partitions are
   never read before the lock.
 - Neural epoch rule: ceiling 50, patience 15, best inner-validation MCC per fold, the
-  lower median of the five fold-best epochs (R-098, protocol v6).
+  lower median of the five fold-best epochs (R-098, protocol v6). Under comparison with
+  the max of the five fold-best epochs (R-471, `configs/epoch_rule_comparison_v1.yaml`):
+  leave one fold out on the inner curves, the max becomes the primary rule for every group
+  and both sides of every contrast only if the median over units and datasets of the
+  per-dataset median MCC gain is at least 0.01; the losing rule is a sensitivity with no
+  p-value. This replaces the epoch-floor sensitivity (R-315 to R-327).
 - Final fit: strategy A, refit on all training rows for the lower-median epoch; strategy
   C (mean score of the inner-fold best checkpoints) as a predeclared sensitivity (R-189).
 - Decision threshold: 0.5 on the positive score, `argmax` for capsule lengths. A

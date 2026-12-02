@@ -134,7 +134,8 @@ protocol fixes its outline. The build config fixes the exact values with a state
 - **Seeds.** The ten run seeds of the seed policy; selection seed 42; bootstrap seed
   20260715; failed seeds reported, not replaced (R-121 rule 1).
 - **Epoch and final-fit rule.** As in `configs/prokaryotic_orig_common_training_v2.yaml`:
-  - lower median of the fold best epochs;
+  - lower median of the fold best epochs, or their max if the epoch-rule comparison
+    (R-471) selects it;
   - maximum 50 epochs, patience 15;
   - final-fit strategy A primary, C as a sensitivity with no p-value.
 - **Primary metric.** MCC at threshold 0.5, per panel, never on concatenated panels.

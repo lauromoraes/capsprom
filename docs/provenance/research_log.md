@@ -12653,6 +12653,56 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** No gate opens. The contract still needs the residual readout and then the owner's
   approval of the whole contract; the search needs its own release.
 
+## R-471 · 2026-12-02 · Median against max epoch rule: decision, contract draft, and provisional records
+
+- **Decision (project owner, 2026-12-02, forked side session relayed to the main session).**
+  The neural epoch rule is chosen between the lower median of the five fold best epochs
+  (rule A, R-098) and their maximum. The owner first weighed the max and a trimmed rule
+  (second largest), then kept only these two, and required that "Ao final, a metodologia
+  principal deverá utilizar apenas a que garante maior ganho em MCC". The owner confirmed
+  the design ("Confirmo") and, asked in the main session, that it replaces the epoch-floor
+  sensitivity ("Sim, substitui").
+- **Design, fixed before any measurement.**
+  - Candidates and scope: lower median against max of the fold best epochs, per dataset ×
+    configuration × seed, as rule A.
+  - No test data: inner folds only, decided before any test gate opens.
+  - Measurement, leave one fold out: for each inner fold f of a seed, each rule picks its
+    epoch from the best epochs of the other four folds (the lower median of four is the
+    second smallest), and fold f's validation MCC is read at both epochs. The paired
+    difference MCC(max) − MCC(median) is summarized per unit and dataset by its median over
+    the 50 folds (10 seeds × 5 folds).
+  - Criterion: the median of those dataset medians over every unit and dataset (74 cells:
+    G3 36, G1 `cnnprom_usual` 36, G1 Table 2 *E. coli* 1, G1 Table 2 *B. subtilis* 1). The
+    max becomes the primary rule only if the gain is at least δ = 0.01 (equal within 1e-12
+    counts, R-226); otherwise, a tie included, the median stays.
+  - One global rule for the protocol, applied to every group and to both sides of every
+    contrast (G1, G2a, G3, E15, E16, transfer fine-tuning). The losing rule is a
+    sensitivity with no confirmatory p-value.
+  - Curve extension: a fold whose curve ends before the max epoch of the other four is
+    rerun without early stopping up to 50 epochs, with the stored-curve reproduction check
+    of R-315.
+- **Epoch-floor sensitivity replaced.** max(selected, K) (R-315 to R-327) is no longer a
+  sensitivity of the protocol, and its R-327 extension to E15 and E16 lapses. Its contract,
+  K records, reruns, and floor fits (R-319, R-323) stay as history. Its 950 rerun curves
+  are inputs of this comparison.
+- **Contract.** `configs/epoch_rule_comparison_v1.yaml`, status
+  `draft_pending_owner_approval`, every gate closed. It reuses the epoch-floor units, and
+  pins the four curves records and the three floor measurement plans by hash (equal to the
+  returned snapshots of R-319).
+- **Code.** `src/capsprom/epoch_rule_comparison.py` (`rule_epochs`, `compare_unit`,
+  `decide`, `create_plan`) and `scripts/run_epoch_rule_comparison.py` (`compare`, `measure`,
+  `decide`, `report`). The loader, measurement loop, equivalence check, and G1/G3 training
+  paths come from `capsprom.epoch_floor`. Tests: `tests/test_epoch_rule_comparison_v1.py`.
+- **Provisional records** (`manifests/provenance/epoch_rule_comparison_v1/`, inner
+  validation only). Folds that need extension: G3 183 (24 datasets), G1 Table 2 *E. coli*
+  0 (its record is final), G1 Table 2 *B. subtilis* 4, G1 `cnnprom_usual` 123 (13
+  datasets). That is 310 reruns, about 2 h on the RTX 3060 by the per-fold times of R-319.
+- **Disclosure.** While sizing the reruns, the coverage count also printed medians of the
+  paired difference over the folds already covered. Those medians leave out exactly the
+  folds whose max epoch lies late, so they are biased. They were not used, and the rule
+  above was fixed before they were seen.
+- **Next.** Owner approval of the contract, then a measurement release for the 310 reruns.
+
 ## R-472 · 2026-12-02 · Global CNN residual stem screening contract completed with c61 and c10
 
 - **Request.** The owner asked to complete the residual stem screening contract of the
@@ -12671,3 +12721,33 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Still pending.** The choice of the collapse fix (R-445): if it changes the stem block or
   the training rule, a new versioned contract replaces this one. Then owner approval, and the
   release draft (R-437) completed with this contract's hash and 180 fits.
+
+## R-472 · 2026-12-02 · Epoch-rule comparison approved in design; measurement release drafted
+
+- **Approval (project owner, 2026-12-02, "Aprovo o contrato").** The owner approved
+  `configs/epoch_rule_comparison_v1.yaml` as drafted in R-471, with the criterion over the
+  74 unit × dataset cells. Status `design_approved_execution_blocked`;
+  `owner_contract_approval` true; file hash `87168f42…`. The approval leaves the rule,
+  measurement, and units blocks untouched, so the provisional records keep their rule hash.
+- **Release.** `configs/epoch_rule_comparison_v1_measurement_release_v1.yaml`, status
+  `draft_pending_owner_authorization`. It pins the three provisional records that list
+  folds (G3 183, G1 Table 2 *B. subtilis* 4, G1 `cnnprom_usual` 123; 310 fits, about 2 h)
+  on bioserver03, one unit at a time. Every gate stays closed until the owner authorizes it.
+- **Tests.** `tests/test_epoch_rule_comparison_v1.py` checks the approval, the pinned records,
+  the 310-fit total, and the closed gates.
+- **Next.** Authorization of the release, then commit, staging, and the run.
+
+## R-473 · 2026-12-02 · Epoch-rule measurement release authorized
+
+- **Decision (project owner, 2026-12-02, "Autorizo o release").**
+  `configs/epoch_rule_comparison_v1_measurement_release_v1.yaml` (`fee133e2…`) now has
+  status `authorized` and `measurement_enabled` true; `refit_enabled` and
+  `test_evaluation_enabled` stay false. It pins the approved contract (`87168f42…`) and
+  the three provisional records of R-471: 310 reruns on bioserver03, one unit at a time
+  (g3, g1_table2_bacillus, g1_usual).
+- **Start condition.** The RTX 3060 of bioserver03 is not shared. At authorization it was
+  held by the stem normalization pilot worker (N0, F1; R-469), so the start waits until
+  that worker leaves the GPU or the owner orders otherwise.
+- **Tests.** `tests/test_epoch_rule_comparison_v1.py` checks that the contract accepts the
+  release for `measurement_enabled` and that no other gate opens.
+- **State.** Nothing was sent or started. No test partition was read.

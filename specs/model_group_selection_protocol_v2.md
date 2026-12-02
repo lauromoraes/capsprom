@@ -161,8 +161,10 @@ These apply to every searched study (G3 local, G3 global, G2b) unless stated.
 4. **Epochs.** The rule of evaluation protocol v6: ceiling 50, patience 15, best
    inner-validation MCC per fold, then the lower median of the five fold-best epochs.
 5. **Final fit (R-189).** Strategy A (refit on all training rows for the lower-median epoch)
-   is primary. Strategy C is a predeclared sensitivity with no p-value. The epoch-floor
-   sensitivity of E3 applies to both sides of every E15 contrast (R-327).
+   is primary. Strategy C is a predeclared sensitivity with no p-value. The epoch rule of
+   item 4 is under comparison with the max of the fold-best epochs (R-471); the rule chosen
+   there holds for both sides of every E15 and E16 contrast, and the other rule is their
+   epoch sensitivity. It replaces the epoch-floor sensitivity of R-327.
 6. **Seeds (D4, R-150).** Each trial trains with selection seed 42. The lock is fitted with
    the ten run seeds of `specs/seed_policy.md`, and seed 42 stays among them.
 7. **No test access.** Test predictions are never produced for an unlocked configuration. The

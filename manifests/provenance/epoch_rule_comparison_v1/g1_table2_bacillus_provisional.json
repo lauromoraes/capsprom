@@ -1,0 +1,453 @@
+{
+  "curves_sha256": "d862dbc40ff581f82764d3566868b9056cbeb3e340faac052acaab349427d606",
+  "datasets": {
+    "cnnprom-bacillus-subtilis.orig-common-v1": {
+      "folds": [
+        {
+          "difference": 0.005288180371092688,
+          "fold": 2,
+          "max_epoch": 24,
+          "mcc_max": 0.8240554958966418,
+          "mcc_median": 0.8187673155255492,
+          "median_epoch": 7,
+          "seed": 13
+        },
+        {
+          "difference": 0.0365426842684512,
+          "fold": 3,
+          "max_epoch": 9,
+          "mcc_max": 0.846565717950537,
+          "mcc_median": 0.8100230336820858,
+          "median_epoch": 7,
+          "seed": 13
+        },
+        {
+          "difference": 0.010631182326778954,
+          "fold": 0,
+          "max_epoch": 11,
+          "mcc_max": 0.8625,
+          "mcc_median": 0.8518688176732211,
+          "median_epoch": 8,
+          "seed": 29
+        },
+        {
+          "difference": 0.0,
+          "fold": 1,
+          "max_epoch": 11,
+          "mcc_max": 0.8491951824723227,
+          "mcc_median": 0.8491951824723227,
+          "median_epoch": 8,
+          "seed": 29
+        },
+        {
+          "difference": 0.04045061247809212,
+          "fold": 2,
+          "max_epoch": 8,
+          "mcc_max": 0.8518688176732211,
+          "mcc_median": 0.811418205195129,
+          "median_epoch": 6,
+          "seed": 29
+        },
+        {
+          "difference": 0.04618743078934673,
+          "fold": 3,
+          "max_epoch": 11,
+          "mcc_max": 0.8226865458445134,
+          "mcc_median": 0.7764991150551667,
+          "median_epoch": 6,
+          "seed": 29
+        },
+        {
+          "difference": 0.05869812203786795,
+          "fold": 4,
+          "max_epoch": 11,
+          "mcc_max": 0.6602135440636828,
+          "mcc_median": 0.6015154220258149,
+          "median_epoch": 6,
+          "seed": 29
+        },
+        {
+          "difference": 0.011957904095760585,
+          "fold": 0,
+          "max_epoch": 11,
+          "mcc_max": 0.8844477175087206,
+          "mcc_median": 0.8724898134129601,
+          "median_epoch": 7,
+          "seed": 42
+        },
+        {
+          "difference": 0.0,
+          "fold": 1,
+          "max_epoch": 14,
+          "mcc_max": 0.812802078309132,
+          "mcc_median": 0.812802078309132,
+          "median_epoch": 8,
+          "seed": 42
+        },
+        {
+          "difference": 0.017403440046389163,
+          "fold": 2,
+          "max_epoch": 14,
+          "mcc_max": 0.8588570036091702,
+          "mcc_median": 0.841453563562781,
+          "median_epoch": 7,
+          "seed": 42
+        },
+        {
+          "difference": 0.0,
+          "fold": 3,
+          "max_epoch": 14,
+          "mcc_max": 0.8343804739165673,
+          "mcc_median": 0.8343804739165673,
+          "median_epoch": 8,
+          "seed": 42
+        },
+        {
+          "difference": 0.03870230956553555,
+          "fold": 4,
+          "max_epoch": 14,
+          "mcc_max": 0.6759500629543616,
+          "mcc_median": 0.637247753388826,
+          "median_epoch": 7,
+          "seed": 42
+        },
+        {
+          "difference": 0.013384615797145671,
+          "fold": 0,
+          "max_epoch": 9,
+          "mcc_max": 0.8746682264187331,
+          "mcc_median": 0.8612836106215874,
+          "median_epoch": 6,
+          "seed": 71
+        },
+        {
+          "difference": 0.02586902904588273,
+          "fold": 1,
+          "max_epoch": 9,
+          "mcc_max": 0.8149553968473212,
+          "mcc_median": 0.7890863678014385,
+          "median_epoch": 8,
+          "seed": 71
+        },
+        {
+          "difference": 0.0,
+          "fold": 2,
+          "max_epoch": 9,
+          "mcc_max": 0.8017837257372732,
+          "mcc_median": 0.8017837257372732,
+          "median_epoch": 8,
+          "seed": 71
+        },
+        {
+          "difference": -0.010904441072573046,
+          "fold": 3,
+          "max_epoch": 9,
+          "mcc_max": 0.8112609222000712,
+          "mcc_median": 0.8221653632726442,
+          "median_epoch": 6,
+          "seed": 71
+        },
+        {
+          "difference": 0.041349782835619964,
+          "fold": 4,
+          "max_epoch": 9,
+          "mcc_max": 0.6737799093539959,
+          "mcc_median": 0.6324301265183759,
+          "median_epoch": 6,
+          "seed": 71
+        },
+        {
+          "difference": -0.01107567873786841,
+          "fold": 0,
+          "max_epoch": 21,
+          "mcc_max": 0.8381195037344543,
+          "mcc_median": 0.8491951824723227,
+          "median_epoch": 6,
+          "seed": 101
+        },
+        {
+          "difference": -0.012256314088441078,
+          "fold": 1,
+          "max_epoch": 21,
+          "mcc_max": 0.860233499324519,
+          "mcc_median": 0.8724898134129601,
+          "median_epoch": 6,
+          "seed": 101
+        },
+        {
+          "difference": -0.002501358800742537,
+          "fold": 2,
+          "max_epoch": 7,
+          "mcc_max": 0.8062700001821971,
+          "mcc_median": 0.8087713589829396,
+          "median_epoch": 6,
+          "seed": 101
+        },
+        {
+          "difference": 0.025706709365797664,
+          "fold": 3,
+          "max_epoch": 21,
+          "mcc_max": 0.7737919876553238,
+          "mcc_median": 0.7480852782895261,
+          "median_epoch": 6,
+          "seed": 101
+        },
+        {
+          "difference": 0.0,
+          "fold": 0,
+          "max_epoch": 12,
+          "mcc_max": 0.841453563562781,
+          "mcc_median": 0.841453563562781,
+          "median_epoch": 10,
+          "seed": 137
+        },
+        {
+          "difference": 0.04791156618875203,
+          "fold": 1,
+          "max_epoch": 12,
+          "mcc_max": 0.8485281374238569,
+          "mcc_median": 0.8006165712351049,
+          "median_epoch": 6,
+          "seed": 137
+        },
+        {
+          "difference": 0.012706292934776653,
+          "fold": 2,
+          "max_epoch": 12,
+          "mcc_max": 0.8272091789866658,
+          "mcc_median": 0.8145028860518891,
+          "median_epoch": 10,
+          "seed": 137
+        },
+        {
+          "difference": 0.01154241582934945,
+          "fold": 3,
+          "max_epoch": 12,
+          "mcc_max": 0.8103497895678392,
+          "mcc_median": 0.7988073737384898,
+          "median_epoch": 6,
+          "seed": 137
+        },
+        {
+          "difference": 0.03343626468671579,
+          "fold": 4,
+          "max_epoch": 12,
+          "mcc_max": 0.7093863276410773,
+          "mcc_median": 0.6759500629543616,
+          "median_epoch": 6,
+          "seed": 137
+        },
+        {
+          "difference": 0.011091351386304238,
+          "fold": 0,
+          "max_epoch": 12,
+          "mcc_max": 0.8844477175087206,
+          "mcc_median": 0.8733563661224164,
+          "median_epoch": 7,
+          "seed": 173
+        },
+        {
+          "difference": -0.001789397852518415,
+          "fold": 1,
+          "max_epoch": 12,
+          "mcc_max": 0.8272800110751907,
+          "mcc_median": 0.8290694089277091,
+          "median_epoch": 7,
+          "seed": 173
+        },
+        {
+          "difference": -0.05439533108019612,
+          "fold": 2,
+          "max_epoch": 8,
+          "mcc_max": 0.7822846137503335,
+          "mcc_median": 0.8366799448305297,
+          "median_epoch": 7,
+          "seed": 173
+        },
+        {
+          "difference": -0.0121852440339697,
+          "fold": 3,
+          "max_epoch": 12,
+          "mcc_max": 0.8343804739165673,
+          "mcc_median": 0.846565717950537,
+          "median_epoch": 7,
+          "seed": 173
+        },
+        {
+          "difference": -0.008534967066916588,
+          "fold": 4,
+          "max_epoch": 12,
+          "mcc_max": 0.6652449422870793,
+          "mcc_median": 0.6737799093539959,
+          "median_epoch": 7,
+          "seed": 173
+        },
+        {
+          "difference": 0.0,
+          "fold": 0,
+          "max_epoch": 11,
+          "mcc_max": 0.8259005515316855,
+          "mcc_median": 0.8259005515316855,
+          "median_epoch": 9,
+          "seed": 211
+        },
+        {
+          "difference": -0.013230427972985237,
+          "fold": 1,
+          "max_epoch": 10,
+          "mcc_max": 0.8370877606258182,
+          "mcc_median": 0.8503181885988035,
+          "median_epoch": 9,
+          "seed": 211
+        },
+        {
+          "difference": -0.010513924405624264,
+          "fold": 2,
+          "max_epoch": 11,
+          "mcc_max": 0.8290694089277091,
+          "mcc_median": 0.8395833333333333,
+          "median_epoch": 9,
+          "seed": 211
+        },
+        {
+          "difference": -0.012033731791265323,
+          "fold": 3,
+          "max_epoch": 11,
+          "mcc_max": 0.8584111582652953,
+          "mcc_median": 0.8704448900565607,
+          "median_epoch": 9,
+          "seed": 211
+        },
+        {
+          "difference": 0.0,
+          "fold": 4,
+          "max_epoch": 11,
+          "mcc_max": 0.6652449422870793,
+          "mcc_median": 0.6652449422870793,
+          "median_epoch": 9,
+          "seed": 211
+        },
+        {
+          "difference": 0.0010501112970684456,
+          "fold": 0,
+          "max_epoch": 9,
+          "mcc_max": 0.8612836106215874,
+          "mcc_median": 0.860233499324519,
+          "median_epoch": 7,
+          "seed": 251
+        },
+        {
+          "difference": -0.018750044991423853,
+          "fold": 1,
+          "max_epoch": 11,
+          "mcc_max": 0.8249579113843054,
+          "mcc_median": 0.8437079563757293,
+          "median_epoch": 7,
+          "seed": 251
+        },
+        {
+          "difference": 0.0,
+          "fold": 2,
+          "max_epoch": 11,
+          "mcc_max": 0.8337881306516363,
+          "mcc_median": 0.8337881306516363,
+          "median_epoch": 7,
+          "seed": 251
+        },
+        {
+          "difference": 0.011551582760388146,
+          "fold": 3,
+          "max_epoch": 11,
+          "mcc_max": 0.8342749822095525,
+          "mcc_median": 0.8227233994491644,
+          "median_epoch": 7,
+          "seed": 251
+        },
+        {
+          "difference": -0.013624084490360122,
+          "fold": 4,
+          "max_epoch": 11,
+          "mcc_max": 0.6824576619329054,
+          "mcc_median": 0.6960817464232655,
+          "median_epoch": 7,
+          "seed": 251
+        },
+        {
+          "difference": 0.010302093402159929,
+          "fold": 0,
+          "max_epoch": 10,
+          "mcc_max": 0.8290694089277091,
+          "mcc_median": 0.8187673155255492,
+          "median_epoch": 6,
+          "seed": 293
+        },
+        {
+          "difference": 0.036045870778596,
+          "fold": 1,
+          "max_epoch": 8,
+          "mcc_max": 0.8724898134129601,
+          "mcc_median": 0.8364439426343641,
+          "median_epoch": 5,
+          "seed": 293
+        },
+        {
+          "difference": 0.047150205594219674,
+          "fold": 2,
+          "max_epoch": 10,
+          "mcc_max": 0.7960810674883173,
+          "mcc_median": 0.7489308618940976,
+          "median_epoch": 5,
+          "seed": 293
+        },
+        {
+          "difference": 0.0372529846182591,
+          "fold": 3,
+          "max_epoch": 10,
+          "mcc_max": 0.8472760183003449,
+          "mcc_median": 0.8100230336820858,
+          "median_epoch": 5,
+          "seed": 293
+        },
+        {
+          "difference": -0.02832615901205371,
+          "fold": 4,
+          "max_epoch": 10,
+          "mcc_max": 0.6568474384164128,
+          "mcc_median": 0.6851735974284665,
+          "median_epoch": 6,
+          "seed": 293
+        }
+      ],
+      "median_difference": null
+    }
+  },
+  "needs_extension": [
+    {
+      "dataset": "cnnprom-bacillus-subtilis.orig-common-v1",
+      "fold": 0,
+      "max_epoch": 24,
+      "seed": 13
+    },
+    {
+      "dataset": "cnnprom-bacillus-subtilis.orig-common-v1",
+      "fold": 1,
+      "max_epoch": 24,
+      "seed": 13
+    },
+    {
+      "dataset": "cnnprom-bacillus-subtilis.orig-common-v1",
+      "fold": 4,
+      "max_epoch": 24,
+      "seed": 13
+    },
+    {
+      "dataset": "cnnprom-bacillus-subtilis.orig-common-v1",
+      "fold": 4,
+      "max_epoch": 21,
+      "seed": 101
+    }
+  ],
+  "rule_sha256": "ea8f286429c90a0a8c275a25ef601e65e4eb5bba259caf1ef245cb5176803a4a",
+  "schema_version": 1,
+  "unit": "g1_table2_bacillus"
+}

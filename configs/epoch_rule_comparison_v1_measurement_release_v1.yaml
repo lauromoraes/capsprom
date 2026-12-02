@@ -1,0 +1,70 @@
+# Measurement release for configs/epoch_rule_comparison_v1.yaml (log R-472, R-473). Authorized:
+# it opens only measurement_enabled of that contract, through
+# scripts/run_epoch_rule_comparison.py measure --unit <unit> --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well. It reruns, with early stopping off, only the
+# inner folds that the provisional records list in needs_extension.
+release:
+  name: epoch-rule-comparison-v1-measurement-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-02'
+  authorization_source: explicit_owner_instruction_autorizo_o_release (R-473)
+  drafted_on: '2026-12-02'
+  research_log: R-472, R-473
+
+scope:
+  sensitivity_contract: configs/epoch_rule_comparison_v1.yaml
+  sensitivity_contract_sha256: 87168f428172904a76f1c22c342e8786caec5d26563cf06d6f9c454cd5b307c8
+  stage: measurement only (listed inner folds without early stopping, up to 50 epochs); no refit, no test evaluation
+  provisional:
+    g3:
+      path: manifests/provenance/epoch_rule_comparison_v1/g3_provisional.json
+      sha256: da2b55891f3872692322c436bcba2ae36fb638cbe473cd91f424de5e10d07442
+      run_folder: /mnt/nupeb/dprom/capsprom_g3_local_study_v1
+      maximum_fits: 183
+    g1_table2_bacillus:
+      path: manifests/provenance/epoch_rule_comparison_v1/g1_table2_bacillus_provisional.json
+      sha256: b5740e227f5609f10750e14b8959758105d76dd3cbf41d0068d4643b5d202863
+      run_folder: /mnt/nupeb/dprom/g1_local_v1
+      maximum_fits: 4
+    g1_usual:
+      path: manifests/provenance/epoch_rule_comparison_v1/g1_usual_provisional.json
+      sha256: d3da5883df7266d8e8a0e3592661a87186c853e43f0ba0a1070b714e76f50d58
+      run_folder: /mnt/nupeb/dprom/g1_local_v1
+      maximum_fits: 123
+  not_in_scope: g1_table2_ecoli (no fold needs extension; its provisional record is final)
+  maximum_fits: 310
+  host: bioserver03
+  device: cuda
+  gpu_workers: 1
+  order: g3, then g1_table2_bacillus, then g1_usual, one unit at a time
+  start_condition: no other job holds the RTX 3060; the owner sets the start
+  estimated_gpu_hours: about 2, rough (R-471)
+  checkpoints: the run may be stopped and resumed at any fit; each plan state is rewritten atomically after every fit
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. The training files and fold manifests already in
+    each run folder are checked against their recorded hashes before each fit. The curves
+    record on the host must hash to the one pinned in the contract. No test file,
+    records.csv, or acquired file is used.
+  code: the committed tree that authorizes this release, sent as an LF git archive to both run folders and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245
+  launcher: disconnect-safe, one unit after another, writing its exit code to logs/exit_code_epoch_rule_measure in each run folder
+  command: scripts/run_epoch_rule_comparison.py measure --unit <unit> --release configs/epoch_rule_comparison_v1_measurement_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121 rule 1)
+  equivalence: a rerun curve that differs from the stored curve on a shared epoch is reported by the driver and blocks the final record of its unit until the owner decides
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero and every measure job completed in each unit's plan state
+
+retention:
+  host_outputs: plan states, rerun checkpoints, and MLflow stores under outputs/epoch_rule_comparison_v1/<unit>
+  returned_to_workstation: the plan states and MLflow stores, checksum-verified; the final records and the decision record are then computed and committed
+
+execution_gates:
+  measurement_enabled: true
+  refit_enabled: false
+  test_evaluation_enabled: false
