@@ -383,7 +383,7 @@ genomic non-promoters.
 
 \begin{table}[htbp]
   \centering
-  \caption{Fixed-seed development results on the deduplicated Bhandari human shuffle-control dataset. XGBoost improves all reported effectiveness and calibration measures relative to logistic regression, but the synthetic negative class limits the conclusion to this controlled task.}
+  \caption{Exploratory fixed-seed results on the deduplicated Bhandari human shuffle-control dataset. XGBoost improves all reported effectiveness and calibration measures relative to logistic regression, but the synthetic negative class limits the conclusion to this controlled task.}
   \label{tab:results-bhandari-shuffle-baselines}
   \begin{tabular}{lrr}
     \toprule
@@ -408,11 +408,10 @@ The observed MCC difference is 0.0597 in favor of XGBoost. Because these are
 single-seed development runs and no paired interval or randomization test has
 yet been executed, the difference is descriptive rather than confirmatory.
 
-\subsection{Exploratory biological-negative smoke test}
+\subsection{Exploratory integration test on source-provided negatives}
 
-The harmonized integration was verified on the legacy GraphPro
-\texttt{Cpne} pair, then incorrectly identified as \textit{C.
-phytofermentans}, using the same 66-dimensional representation.
+The harmonized integration was verified on the GraphPro
+\texttt{Cpne} dataset (\textit{C. pneumoniae}), using the same 66-dimensional representation.
 This test exercised YAML loading, fold-manifest generation, MLflow tracking,
 row-level predictions, effectiveness metrics, and calibration metrics. Because
 the test outcomes have been observed, Table~\ref{tab:results-real-negative-smoke}
@@ -420,7 +419,7 @@ is an exploratory pipeline check and is excluded from confirmatory inference.
 
 \begin{table}[htbp]
   \centering
-  \caption{Exploratory fixed-seed smoke-test results on the legacy GraphPro \texttt{Cpne} pair, which was historically misidentified as \textit{C. phytofermentans}. These values validate pipeline integration and must not be used for confirmatory model selection.}
+  \caption{Historical exploratory fixed-seed integration-test results on the GraphPro \texttt{Cpne} dataset (\textit{C. pneumoniae}). These values validate pipeline integration and must not be used for confirmatory model selection.}
   \label{tab:results-real-negative-smoke}
   \begin{tabular}{lrr}
     \toprule
@@ -450,7 +449,7 @@ confirmatory inference.
 
 \begin{table}[htbp]
   \centering
-  \caption{Cross-dataset fixed-seed MCC summary for logistic regression and XGBoost on 25 harmonized source-negative datasets. The effect is defined as XGBoost minus logistic regression and remains preliminary pending ten-seed XGBoost replication.}
+  \caption{Historical exploratory cross-dataset fixed-seed MCC summary for logistic regression and XGBoost on 25 harmonized source-negative datasets. The effect is defined as XGBoost minus logistic regression and remains preliminary pending ten-seed XGBoost replication.}
   \label{tab:results-real-negative-fixed-seed}
   \begin{tabular}{lr}
     \toprule

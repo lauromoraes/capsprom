@@ -30,17 +30,16 @@ GraphPro; historical results are always exploratory and are reported for
 transparency only.
 
 The
-deduplicated Bhandari human shuffle-control split is the initial development
+deduplicated Bhandari human shuffle-control split is an exploratory reference
 benchmark. Its negative examples are deterministic mononucleotide shuffles and
 therefore test discrimination of promoter sequence order under controlled base
 composition, not discrimination from genomic non-promoters. Because its test
-results have already been observed during pipeline development, they are
-reported as fixed-split reference results rather than as blind confirmatory
-evidence. The contaminated legacy Bhandari partition is retained only for
-provenance and historical comparability. Confirmatory comparisons use the 18
+results have already been observed, they are reported as exploratory
+fixed-split results. The contaminated released Bhandari partition is retained
+only for provenance. Confirmatory comparisons use the 18
 eligible strict-DNA CDBProm and CNNProm datasets whose positive and negative
 class construction passed source-semantic review, with model specifications and search spaces
-frozen before test predictions are generated. Their legacy fixed partitions do
+frozen before test predictions are generated. Their released fixed partitions do
 not satisfy the integrity criteria and are replaced by deduplicated group-safe
 partitions before confirmatory use. Dataset-level results are the
 primary units of cross-dataset inference, preventing the largest sources from
@@ -60,8 +59,7 @@ entering, removed from, and remaining after cropping, collision removal,
 within-class deduplication, strict-DNA filtering, and partitioning. Fixed
 benchmark partitions are retained for comparability when
 they pass the declared integrity criteria. A contaminated partition is retained
-only as a labeled legacy analysis and is replaced by a group-safe split for the
-primary development workflow, as in the Bhandari human correction. When
+only as a labeled historical analysis and is replaced by a group-safe split, as in the Bhandari human correction. When
 biological or source groups are available, resampling preserves those groups.
 
 Eligibility is evaluated after all declared filters. A confirmatory pair must
