@@ -12703,7 +12703,7 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
   above was fixed before they were seen.
 - **Next.** Owner approval of the contract, then a measurement release for the 310 reruns.
 
-## R-472 · 2026-12-02 · Global CNN residual stem screening contract completed with c61 and c10
+## R-476 · 2026-12-02 · Global CNN residual stem screening contract completed with c61 and c10
 
 - **Request.** The owner asked to complete the residual stem screening contract of the
   global CNN (E16, R-423) with the lean set of the rule A readout (R-468).
@@ -12713,7 +12713,7 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
   each member with 0, 1 and 2 residual stem blocks, six configurations. The trainable
   parameters are 16,617, 27,797 and 38,977 for c61, and 691,663, 1,052,303 and 1,412,943 for
   c10. Planned fits: 180 (6 configurations × 30 datasets × fold 0). The readout rule is
-  unchanged. File hash `a4f286bd…`; the status stays `draft_pending_owner_approval`, and every
+  unchanged. File hash `6a5ceee5…`; the status stays `draft_pending_owner_approval`, and every
   gate is closed.
 - **Check.** Against the returned stage-1 plan, the readout script accepts the pin and the
   lean set and refuses only the missing screening plan. Tests updated; `make check`: 1,113
@@ -12757,18 +12757,18 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Request.** The owner asked to complete the release draft of the global CNN residual stem
   screening (E16, R-437) with the contract hash and 180 fits.
 - **Written.** `configs/cnn_global_recon_residual_screening_v1_release_v1.yaml` now lists the
-  six configurations (c61 and c10 with 0, 1 and 2 blocks, R-472) and caps the run at
+  six configurations (c61 and c10 with 0, 1 and 2 blocks, R-476) and caps the run at
   180 fits. The GPU estimate is about 1 to 2 h, from the stage-1 rate of about 20 s per fit
   (R-468). The memory check names c10-res2 (245 filters, two blocks, batch 64). File hash
-  `395ea72b…`; status `draft_pending_owner_authorization`, every gate closed.
+  `a8d885a7…`; status `draft_pending_owner_authorization`, every gate closed.
 - **Hash not written.** The release must pin the hash of the approved contract, and the
   approval rewrites the contract (status and `owner_study_approval`). The field stays PENDING
   until the owner approves the contract. Pinning it then also requires the choice of the
   collapse fix (R-445).
 - **Test.** `tests/test_cnn_global_recon_residual_screening_v1.py` checks the fit count and
   the configuration list against the contract. `make check`: 1,118 passed, 1 skipped.
-- **Note.** R-472 is used twice in the log: here for the contract completion (commit
-  `c839872`) and by another session for the epoch-rule comparison.
+- **Note.** The contract completion was first logged as a second R-472 (commit
+  `c839872`), beside the epoch-rule approval; it is renumbered R-476 (owner instruction, 2026-12-02).
 
 ## R-475 · 2026-12-02 · Epoch-rule measurement staged; start waits for the stem normalization pilot
 

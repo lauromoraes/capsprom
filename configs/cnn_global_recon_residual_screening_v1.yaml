@@ -7,7 +7,7 @@
 # how the members are chosen and how the result is read before any E16 score existed
 # (R-423). It is now completed from the E16 rule A readout (R-468): the lean set is c61 and
 # c10, written in the configurations block at the end with B = 0, 1, 2 by
-# scripts/analyze_e16_residual_screening.py:configurations (R-472). The owner approves the
+# scripts/analyze_e16_residual_screening.py:configurations (R-476). The owner approves the
 # completed contract. It loads through recon_global.load_study as an E16 contract;
 # tests/test_cnn_global_recon_residual_screening_v1.py checks it.
 study:
@@ -15,7 +15,7 @@ study:
   version: 1.0.0
   status: draft_pending_owner_approval
   drafted_on: '2026-12-01'
-  research_log: R-423, R-468, R-472
+  research_log: R-423, R-468, R-476
   completed_on: '2026-12-02'
   experiment: E16
   group: G2b

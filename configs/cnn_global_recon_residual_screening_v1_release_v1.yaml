@@ -3,7 +3,7 @@
 # screening_enabled of that contract, through scripts/run_global_recon_study.py screen
 # --study configs/cnn_global_recon_residual_screening_v1.yaml --release <this file>.
 # DRAFT ON A DRAFT: the contract is completed from the E16 rule A readout (c61 and c10,
-# R-472), and the members and the fit count below are written from it (R-474). The contract
+# R-476), and the members and the fit count below are written from it (R-474). The contract
 # is not approved yet, and its approval changes the file, so its hash below stays PENDING
 # until then. recon_global.ReconStudy.gate refuses this release until the contract is
 # approved and the hash below is the approved contract's.
