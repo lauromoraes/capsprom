@@ -12751,3 +12751,21 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Tests.** `tests/test_epoch_rule_comparison_v1.py` checks that the contract accepts the
   release for `measurement_enabled` and that no other gate opens.
 - **State.** Nothing was sent or started. No test partition was read.
+
+## R-474 · 2026-12-02 · Global CNN residual stem screening release completed except for the contract hash
+
+- **Request.** The owner asked to complete the release draft of the global CNN residual stem
+  screening (E16, R-437) with the contract hash and 180 fits.
+- **Written.** `configs/cnn_global_recon_residual_screening_v1_release_v1.yaml` now lists the
+  six configurations (c61 and c10 with 0, 1 and 2 blocks, R-472) and caps the run at
+  180 fits. The GPU estimate is about 1 to 2 h, from the stage-1 rate of about 20 s per fit
+  (R-468). The memory check names c10-res2 (245 filters, two blocks, batch 64). File hash
+  `395ea72b…`; status `draft_pending_owner_authorization`, every gate closed.
+- **Hash not written.** The release must pin the hash of the approved contract, and the
+  approval rewrites the contract (status and `owner_study_approval`). The field stays PENDING
+  until the owner approves the contract. Pinning it then also requires the choice of the
+  collapse fix (R-445).
+- **Test.** `tests/test_cnn_global_recon_residual_screening_v1.py` checks the fit count and
+  the configuration list against the contract. `make check`: 1,118 passed, 1 skipped.
+- **Note.** R-472 is used twice in the log: here for the contract completion (commit
+  `c839872`) and by another session for the epoch-rule comparison.
