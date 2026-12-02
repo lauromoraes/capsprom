@@ -36,12 +36,13 @@ therefore test discrimination of promoter sequence order under controlled base
 composition, not discrimination from genomic non-promoters. Because its test
 results have already been observed, they are reported as exploratory
 fixed-split results. The contaminated released Bhandari partition is retained
-only for provenance. Confirmatory comparisons use the 18
-eligible ACGT-only CDBProm and CNNProm datasets whose positive and negative
-class construction passed source-semantic review, with model specifications and search spaces
-frozen before test predictions are generated. Their released fixed partitions do
-not satisfy the integrity criteria and are replaced by deduplicated, homology-partitioned
-splits before confirmatory use. Dataset-level results are the
+only for provenance. Confirmatory comparisons use the 30 primary prokaryotic
+datasets of CNNProm, CDBProm, and iPro-MP, in 24 dependency clusters
+(Section~\ref{sec:methods-dataset-scope}), whose positive and negative class
+construction passed source-semantic review, with model specifications and
+search spaces fixed before test predictions are generated. Their published
+partitions do not satisfy the integrity criteria and are replaced by grouped
+splits from homology partitioning before confirmatory use. Dataset-level results are the
 primary units of cross-dataset inference, preventing the largest sources from
 dominating the overall conclusion.
 
@@ -106,6 +107,22 @@ No. & Question & Comparison & Label \\
 \end{longtable}
 \endgroup
 
+Experiments~9 and~10 share the cross-organism transfer protocol of
+Figure~\ref{fig:transfer-protocol-flow}. For each target dataset, the tuned
+CapsProm and CNNProm are pre-trained on the reconstructed datasets of every
+other dependency cluster, after the records that resemble the target cluster
+are removed (panel~A). Only the architecture, never a sample or weight from the
+target, passes into pre-training. Fine-tuning and local training then follow
+one recipe on the target's training partition (panel~B), so that
+Experiment~9 isolates the contribution of the other organisms' data. The same
+pretrained checkpoint, scored without any fitting on the target, gives the
+leave-one-cluster-out evaluation of Experiment~10 (panel~C). Because the
+architecture of the tuned CapsProm was selected on the target's inner folds,
+Experiment~10 measures transfer of weights, not an architecture chosen
+independently of the target.
+
+\input{figures/transfer_protocol_flow}
+
 \section{Data Integrity and Model Selection}\label{sec:protocol-integrity}
 
 Each dataset is audited for ACGT-only sequences, class counts, exact
@@ -117,11 +134,14 @@ same-label identities are collapsed to one row, ACGT-only filtering is applied,
 and unique exact-sequence groups are assigned deterministically to train or
 test. A filtering manifest records, for each dataset, the number of rows
 entering, removed from, and remaining after cropping, collision removal,
-within-class deduplication, ACGT-only filtering, and partitioning. Fixed
-benchmark partitions are retained for comparability when
-they pass the declared integrity criteria. A contaminated partition is retained
-only as a labeled historical analysis and is replaced by a grouped split, as in the Bhandari human correction. When
-biological or source groups are available, resampling preserves those groups.
+within-class deduplication, ACGT-only filtering, and partitioning. The
+partitions of the published datasets are not reused: every confirmatory dataset
+is split by homology partitioning, with whole homology groups assigned to the
+test partition (20\% of the groups) and to five inner folds
+(Figure~\ref{fig:dataset-construction-flow}B). A published partition survives
+only in historical analyses and in reproductions of the source study, as in the
+Bhandari human correction. When biological or source groups are available,
+resampling preserves those groups.
 
 Eligibility is evaluated after all declared filters. A confirmatory dataset must
 contain both classes in both partitions, no same-label exact duplicate rows, no
@@ -146,47 +166,37 @@ windows, negatives, partitions, and results for that candidate; it is not treate
 as a removable duplicate or corrected by renaming an already extracted file.
 
 All data-dependent preprocessing and feature selection are fitted only on the
-training partition. Hyperparameters are selected using one fixed five-fold
-stratified training manifest generated with seed 42. Models in a comparison
-receive an explicitly comparable search budget. Test outcomes are not used for
-feature selection, early stopping, threshold selection, calibration, or
-hyperparameter optimization.
+training partition. Hyperparameters are selected on the five inner folds
+grouped by homology, generated with seed 42, which every model of a dataset
+shares. Models in a comparison receive an explicitly comparable search budget.
+Test outcomes are not used for feature selection, early stopping, threshold
+selection, calibration, or hyperparameter optimization.
 
-Figure~\ref{fig:protocol-pipeline-overview} summarizes this workflow for a
-neural classifier. Sequence preparation and the fixed benchmark train--test
-split precede any model fitting. Optimization and model selection use only the
-five-fold stratified folds of the training partition, after which the selected
-configuration is refitted on the full training set. The independent test set
-bypasses every development step and is used once, with the fixed 0.5 decision
-threshold, for final evaluation.
+Figure~\ref{fig:model-construction-flow} shows how each model of the local
+setting is built and evaluated on one dataset. Panel~A separates the models by
+how their configuration is chosen: a two-stage search for the tuned CapsProm, an
+exhaustive grid for the classical baselines, and no search for CNNProm, whose
+published architecture is used as is. The parameter-matched CNN and the
+ablations inherit the selected configuration of the tuned CapsProm, which keeps
+Experiments~3 and~5 to~7 tied to the model they dissect. Every score marked as
+not reported serves a decision only. Panel~B fixes the final refit, and
+panel~C shows that the test partition is opened once, after selection, and that
+the effects are aggregated by dataset and then by dependency cluster before any
+test (Section~\ref{sec:protocol-statistics}).
 
-\begin{sidewaysfigure}
-\centering
-\includegraphics[width=\textheight]{figures/promoter_dl_pipeline.pdf}
-\caption{Schematic overview of the promoter classification workflow.
-(A)~Labeled promoter and non-promoter DNA windows. (B)~Quality control,
-window standardization, redundancy checks, and the fixed benchmark train--test
-split. (C)~One-hot encoding into a $4\times L$ numerical matrix. (D)~Generic
-modular deep learning classifier. (E)~Gradient-based training with model
-selection by five-fold stratified cross-validation within the training set,
-followed by a full-training refit. (F)~Prediction and single final evaluation
-on the isolated test set. The dashed path marks held-out test data, which take
-no part in optimization or selection. The sequences, split proportions, and
-curves are illustrative and do not represent experimental results.}
-\label{fig:protocol-pipeline-overview}
-\end{sidewaysfigure}
+\input{figures/model_construction_flow}
 
 \section{Data Conditions and Comparability}\label{sec:protocol-data-conditions}
 
 Two data conditions are distinguished, because they answer different
-questions. In the \emph{released} condition, a dataset is derived from the files
+questions. A \emph{published dataset} is derived from the files
 distributed by a source study, whose sequences and labels are kept unchanged;
-it answers what the published benchmark supports. In the \emph{reconstructed}
-condition, the examples are rebuilt from independently verified references,
+it answers what the published benchmark supports. In a \emph{reconstructed
+dataset}, the examples are rebuilt from independently verified references,
 such as a genome assembly and a dated transcription start site annotation; it
 answers what holds when the biological identity of each example has been
 established without relying on the released files. Results of the two
-conditions are reported separately and never pooled.
+kinds of dataset are reported separately and never pooled.
 
 Every change between an acquired file and an experimental dataset is assigned
 to one of three classes, tested in a fixed order. A change is a
@@ -197,12 +207,12 @@ descriptive fields, such as the organism or the assembly, change, the rows,
 sequences, and labels remain identical, and the correction rests on a verified
 finding; the value declared by the source is kept beside the corrected one. It
 is a \emph{filtering} step when whole records are removed by a rule declared
-before the dataset is built. A dataset is labelled as released only if every
+before the dataset is built. A dataset is labelled as published only if every
 row can be traced to an acquired record through filtering or a protocol
 transformation applied to all records alike; otherwise it is reconstructed.
 A modified dataset is therefore never presented as an original one by default.
 
-Within the released condition, two protocols are separated. The
+For the published datasets, two protocols are separated. The
 \emph{published} protocol repeats the split, window, negative generation,
 subsampling, and metrics of the source study as far as they are documented,
 and is used only to reproduce its reported baselines. The \emph{common}
@@ -213,7 +223,7 @@ filters the publication itself describes; qualified, when undocumented
 parameters had to be fixed or additional filters applied; and not comparable,
 when the data or the protocol differ in a way that invalidates the published
 value as a reference, for example a different organism or split design. Results
-of the common protocol and of the reconstructed condition are not comparable
+of the common protocol and of the reconstructed datasets are not comparable
 with published values by construction. Section~\ref{sec:methods-data-acquisition}
 describes a case in which this distinction decides how a released collection
 may be used.

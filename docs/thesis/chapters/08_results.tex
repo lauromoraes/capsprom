@@ -70,8 +70,8 @@ the two \textit{B. amyloliquefaciens} sets share 535 sequences with opposing
 labels, and CDBProm \textit{C. pneumoniae} shares 195 positive sequences with
 the legacy GraphPro \texttt{Cpne} identity. Header review established that this
 folder is also \textit{C. pneumoniae}, not \textit{C. phytofermentans}. The
-reviewed confirmatory clusters therefore exclude GraphPro and are frozen over
-the 18 eligible CDBProm and CNNProm identities.
+dependency clusters used for inference therefore exclude GraphPro
+(Figure~\ref{fig:dependency-cluster-scheme}).
 
 \begin{table}[htbp]
   \centering
@@ -176,11 +176,11 @@ start for a window from 60 bp upstream to 20 bp downstream of the CDBProm TSS at
 position 500. Thus, the 535 opposite-label identities pre-exist as a raw
 containment relation; cropping only reveals their exact equality.
 
-The finalized confirmatory dataset scope consequently retains 18 datasets:
-11 from CDBProm and seven from CNNProm. They form 14 dependency clusters after
-shared source pools and exact cross-dataset overlaps are accounted for. All
-eight GraphPro datasets remain available for exploratory reproduction and data
-quality analysis, but do not contribute to confirmatory model ranking.
+GraphPro therefore stays outside the confirmatory scope, which uses the 30
+primary prokaryotic datasets of CNNProm, CDBProm, and iPro-MP in 24 dependency
+clusters (Figure~\ref{fig:dependency-cluster-scheme}). All eight GraphPro
+datasets remain available for exploratory reproduction and data quality
+analysis, but do not contribute to confirmatory model ranking.
 
 Independent reconstruction was evaluated for six nominal bacterial
 organisms. The official Promotech resource contains BED6 TSS tables and
@@ -321,7 +321,8 @@ retain an identity labeled positive in the active external comparison scope,
 only that GraphPro negative was removed; CNNProm was neither modified nor
 relabeled. Mouse therefore contains 1,843 positives and 1,804 negatives, while
 Human remained at 2,330/2,261. Repeated auditing found no remaining
-opposite-label dependency with the 18 confirmatory datasets, although the
+opposite-label dependency with the 18 CDBProm and CNNProm datasets audited at
+that stage, although the
 same-label Human--Mouse positive dependency remains. Both historical downstream
 conditions remain exploratory because their residual GC structure precludes
 their use as the primary negative set. Neither candidate received a

@@ -186,6 +186,8 @@ planned together and change together.
   "(continued on the next page)", and the full caption follows in a second
   float with `\ContinuedFloat` and an empty short caption (caption package),
   so the number and the list-of-figures entry stay single. A continued float
+  is placed `[tbp]`, even after a `[p]` figure: a caption-only `[p]` float
+  rarely fills a float page and holds back every later float. It also
   sets `\captionsetup{singlelinecheck=false}` (a very long caption overflows
   the caption package's one-line width test), and a caption longer than one
   page splits at a panel boundary into further continued floats.
@@ -309,7 +311,7 @@ the thesis:
 | Figure | Change needed |
 |---|---|
 | transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, figure nomenclature, and float files with continued captions done (compiled in a test document, not yet inserted in a chapter); set variables and Greek letters in italic as in the text (now upright); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
-| `promoter_dl_pipeline` (chapter 7) | rebuild on `schematic_svg.py`; prints at about 3.5 pt today |
+| `promoter_dl_pipeline` | removed from chapter 7, where the model construction figure replaces it (it showed stratified folds and the fixed benchmark split, and printed at about 3.5 pt); rebuild on `schematic_svg.py` only if a generic overview is wanted again |
 | five TikZ diagrams in chapter 5 | remove `scale`/`transform shape` (text prints at 4.6–6.1 pt with overlaps) and use the shared styles |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
 

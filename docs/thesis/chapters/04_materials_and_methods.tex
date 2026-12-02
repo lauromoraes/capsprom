@@ -12,14 +12,45 @@ The experimental protocol separates data validation, feature construction, model
 
 \section{Dataset Scope and Provenance}\label{sec:methods-dataset-scope}
 
-The audited inventory contains source-defined datasets derived from Bhandari et
-al., CDBProm, CNNProm, and GraphPro. The active confirmatory scope is restricted
-to the 18 eligible CDBProm and CNNProm identities; GraphPro is retained for
-exploratory provenance pending independent validation of its labels. Source provenance is reported
-separately from feature reference tables to avoid mixing dataset origin with
-encoding resources. CDBProm and CNNProm provide documented promoter and
-non-promoter examples. Bhandari provides promoter sequences only and is treated
-as a separate dataset with synthetic (shuffled) negatives rather than as evidence of performance
-against genomic non-promoters.
+The audited inventory contains published datasets from Bhandari et al., CDBProm,
+CNNProm, GraphPro, and iPro-MP~\citep{su2025ipro}. The confirmatory scope uses
+the datasets whose promoter and non-promoter classes are both documented and
+audited: 36 prokaryotic datasets of 81-bp windows (2 from CNNProm, 11 from
+CDBProm, and 23 from iPro-MP) and 5 eukaryotic CNNProm datasets of 251-bp
+windows. GraphPro is retained for exploratory provenance pending independent
+validation of its labels. Bhandari provides promoter sequences only and is
+treated as an exploratory reference with shuffled negatives rather than as
+evidence of performance against genomic non-promoters. Source provenance is
+reported separately from feature reference tables to avoid mixing dataset
+origin with encoding resources.
+
+Figure~\ref{fig:dataset-construction-flow} shows how every dataset in this
+scope is built. Acquisition and harmonization keep the published files
+traceable (panel~A); cleaning removes records but never crops or pads them; and
+mapping to the reference assembly verifies the TSS anchor of each record. Each
+dataset is then split by homology partitioning~\citep{teufel2023graphpart}
+(panel~B), so that no near-identical sequence crosses the test partition or the
+inner folds. Two variants of each prokaryotic dataset follow from the same
+groups: the published datasets keep the source-provided negatives, and the
+reconstructed datasets pair each positive with a genomic GC-matched negative.
+The two variants answer different questions
+(Section~\ref{sec:protocol-data-conditions}) and are never pooled.
+
+\input{figures/dataset_construction_flow}
+
+Datasets from the same strain or species are not independent observations.
+Figure~\ref{fig:dependency-cluster-scheme} shows the dependency clusters that
+serve as the units of cross-dataset inference
+(Section~\ref{sec:protocol-statistics}). A rule fixed before any overlap was
+counted groups the 36 prokaryotic datasets into 24 clusters (panel~A). Thirty
+datasets are primary targets; the six iPro-MP collections of organisms already
+represented by another source enter only sensitivity analyses (panel~B,
+hollow markers). Cross-dataset links that this rule leaves between clusters are
+removed record by record from every pre-training pool rather than by merging
+clusters. The five eukaryotic datasets form three clusters (panel~C), fewer
+than the ten that cluster-level tests require, so their results are
+descriptive.
+
+\input{figures/dependency_cluster_scheme}
 
 \input{data_acquisition_provenance}
