@@ -12769,3 +12769,29 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
   the configuration list against the contract. `make check`: 1,118 passed, 1 skipped.
 - **Note.** R-472 is used twice in the log: here for the contract completion (commit
   `c839872`) and by another session for the epoch-rule comparison.
+
+## R-475 · 2026-12-02 · Epoch-rule measurement staged; start waits for the stem normalization pilot
+
+- **Instruction (project owner, 2026-12-02, "Esperar o piloto").** The release of R-473
+  forbids sharing the RTX 3060. The stem normalization pilot worker (N0, F1; R-469, pid
+  31832) holds it, so the start waits for that worker. bioserver04 was offered by the owner
+  but is not used: it has no GPU, and a CPU rerun could not reproduce the stored GPU curves
+  bit for bit, which the equivalence check requires.
+- **Staging.** The LF git archive of the authorizing commit `bebe19b` (it holds the
+  contract `87168f42…` and the release `fee133e2…`) was extracted into
+  `/mnt/nupeb/dprom/capsprom_g3_local_study_v1` and `/mnt/nupeb/dprom/g1_local_v1`. In
+  each, 1,127 files were verified by SHA-256, and `CODE_COMMIT` holds the full hash (the
+  earlier one, `4c5d34d`, is kept in `logs/`). Per unit (g3, g1_table2_bacillus,
+  g1_usual), on the host: the release was accepted, the curves record and the provisional
+  record match their pins, and no plan existed.
+- **Waiter.** `wait_then_run_epoch_rule_measure.sh` (pid 68223, `setsid nohup`, from
+  16:44:31Z) polls every 120 s until pid 31832 ends. It then requires three checks 60 s
+  apart with GPU memory under 100 MiB and no capsprom Python process, and only then runs
+  `run_epoch_rule_measure.sh`. That launcher runs g3 (183 reruns), then
+  g1_table2_bacillus (4), then g1_usual (123), stops at the first failed unit, and writes
+  `logs/exit_code_epoch_rule_measure` atomically. The waiter log is
+  `logs/wait_epoch_rule_measure.log`.
+- **Registry.** `epoch-rule-comparison-v1-measurement` was added to
+  `manifests/remote_jobs.json` as `waiting_for_gpu`. A row in the boot-resume table
+  (R-448) is added once the launcher is running.
+- **State.** Nothing trains yet. No test partition was read.

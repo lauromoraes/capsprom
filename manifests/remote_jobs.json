@@ -1521,9 +1521,34 @@
       "server": "bioserver03",
       "started_at_utc": "2026-12-02T13:00:28Z",
       "status": "running"
+    },
+    {
+      "checkpoint_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/epoch_rule_comparison_v1/g3/measure",
+        "outputs/epoch_rule_comparison_v1/g1_table2_bacillus/measure",
+        "outputs/epoch_rule_comparison_v1/g1_usual/measure"
+      ],
+      "command": "./wait_then_run_epoch_rule_measure.sh, which waits for the stem normalization pilot worker (pid 31832) to end and the GPU to be free, then runs ./run_epoch_rule_measure.sh (g3 in the G3 run folder, then g1_table2_bacillus and g1_usual here: PYTHONPATH=src /usr/bin/time -v python scripts/run_epoch_rule_comparison.py measure --unit <unit> --release configs/epoch_rule_comparison_v1_measurement_release_v1.yaml --device cuda)",
+      "configuration": "configs/epoch_rule_comparison_v1_measurement_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_epoch_rule_measure",
+      "job_id": "epoch-rule-comparison-v1-measurement",
+      "last_checked_at_utc": "2026-12-02T16:45:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_epoch_rule_measure.log (waiter: logs/wait_epoch_rule_measure.log)",
+      "notes": "R-471 to R-475. Code commit bebe19b extracted and verified in both run folders (1,127 files); curves records, provisional records, and the release (fee133e2...) accepted per unit on the host; no earlier plan. 310 listed inner folds without early stopping, up to 50 epochs; no test file read. About 2 h once started. Waits for the stem normalization pilot worker (owner instruction); never shares the GPU.",
+      "remote_process_id": 68223,
+      "result_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/epoch_rule_comparison_v1/g3/plan_state.json",
+        "outputs/epoch_rule_comparison_v1/g1_table2_bacillus/plan_state.json",
+        "outputs/epoch_rule_comparison_v1/g1_usual/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-02T16:44:31Z",
+      "status": "waiting_for_gpu",
+      "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-02T13:05:00Z"
+  "updated_at_utc": "2026-12-02T16:45:00Z"
 }
