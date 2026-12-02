@@ -318,11 +318,11 @@ not validation of either class or criteria selected from model performance.
 The strand-invariant dependency audit found one positive identity shared by
 the treated Human and Mouse candidates. It also found that the Mouse control
 \texttt{FP002834|Gm50063\_1} is the reverse complement of a CNNProm Mouse
-non-TATA positive. A second treatment pass applied the predeclared rule that a genomic control
-cannot retain an identity labeled positive in the active external comparison
-scope. Only that GraphPro control was removed; CNNProm was neither modified nor
-relabeled. Mouse therefore changed from 1,843/1,805 to 1,843/1,804, while Human
-remained byte-identical at 2,330/2,261. Repeated auditing found no remaining
+non-TATA positive. Under the predeclared rule that a genomic control cannot
+retain an identity labeled positive in the active external comparison scope,
+only that GraphPro control was removed; CNNProm was neither modified nor
+relabeled. Mouse therefore contains 1,843 positives and 1,804 controls, while
+Human remained at 2,330/2,261. Repeated auditing found no remaining
 opposite-label dependency with the 18 confirmatory datasets, although the
 same-label Human--Mouse positive dependency remains. Both historical downstream
 conditions remain exploratory because their residual GC structure precludes
