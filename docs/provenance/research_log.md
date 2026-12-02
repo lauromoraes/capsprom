@@ -12391,3 +12391,16 @@ After the draft was committed (87c316f), the owner authorized `configs/capsprom_
   3. **No gradient through routing in most locks.** 30 of the 36 locks use the final-iteration gradient, so the routing logits come from detached votes and learning passes through the same final weighted sum as U.
 - **Pending.** Hypothesis 1 can be confirmed by measuring the coupling-coefficient entropy and the distance from 1/2 in D's kept checkpoints, by inference on training rows only. The E8 contract lists this as a conditional follow-up that needs its own contract, so it was not run.
 - **State.** No contract, release, gate, dataset or split changed. Nothing was trained.
+
+## R-460 — 2026-12-02: Residual stem feasibility pilot launched on homegpu01
+
+On the owner's "Yes, launch it", under the release authorized in R-456 (`4514a364…`):
+
+- **Data.** The training file and fold manifest of C. pneumoniae, S. typhimurium, and P. putida were hash-checked in the bioserver03 run folder, copied through the workstation (scratch, deleted), and placed at `data/interim/prokaryotic_recon_training_v1/<identity>/` in `/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v1`. All six SHA-256 values equal the materialization record at every hop. No test file and no RegulonDB-derived data were sent.
+- **Code.** Commit `6b3057a` as an LF git archive; 1,091 files SHA-256-checked on the host; `SNAPSHOT_COMMIT` written.
+- **Dry check.** The study loaded (contract `de9dadc2…`), the screening gate refused without the release and opened with it, and the six files matched the record.
+- **Memory check.** s20-res2 (3,480,384 parameters, decoder disabled as in the runner), batch 32, one forward and backward pass: peak 71.5 MiB allocated, 88 MiB reserved of 8 GB.
+- **Launch.** `logs/run_screen.sh` through `setsid nohup`, started 09:50:55Z, PID 1367, with exit code written atomically to `logs/exit_code`. A first attempt at 09:49Z ran nothing: the backgrounded ssh chain left the launcher script empty, so no fit started and no exit code was written; the script was resent (SHA-256 `5e9a1bb1…`) and launched separately.
+- **Registry.** `capsprom-global-recon-residual-pilot-v1-screening` in `manifests/remote_jobs.json`, status running.
+
+The pilot selects nothing. The E15 residual screening stays paused (R-445) until the readout is reviewed.
