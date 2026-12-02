@@ -95,8 +95,7 @@ def adjust_for(arm: str) -> Callable[[NeuralTrainingConfig], NeuralTrainingConfi
 
 def make_arm_fit(pilot: PilotQ, root: Path, plan: Mapping[str, Any], unit: Mapping[str, Any], output_dir: Path,
                  **options: Any) -> ReconFit:  # fmt: skip
-    fit = make_fit(pilot, root, plan, unit, output_dir, **options)
-    return dataclasses.replace(fit, adjust=adjust_for(unit["arm"]))
+    return make_fit(pilot, root, plan, unit, output_dir, adjust=adjust_for(unit["arm"]), **options)
 
 
 def mcnemar_one_sided(better: int, worse: int) -> float:

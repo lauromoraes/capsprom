@@ -198,7 +198,8 @@ def fit_config(lock: Mapping[str, Any], arm: str, seed: int) -> dict[str, Any]:
 
 
 def make_fit(pilot: PilotQ, root: Path, plan: Mapping[str, Any], unit: Mapping[str, Any], output_dir: Path, *,
-             release_sha256: str | None = None, device: str | None = None) -> ReconFit:
+             release_sha256: str | None = None, device: str | None = None,
+             adjust: Callable[[NeuralTrainingConfig], NeuralTrainingConfig] | None = None) -> ReconFit:
     dataset = next(d for d in plan["datasets"] if d["dataset_id"] == unit["dataset_id"])
     rules = _load(root / pilot.config["inputs"]["g3_study_contract"])["training"]
     tags = {
@@ -222,7 +223,7 @@ def make_fit(pilot: PilotQ, root: Path, plan: Mapping[str, Any], unit: Mapping[s
         tracking_uri=f"sqlite:///{(output_dir / 'mlflow.db').as_posix()}",
         experiment_name=str(pilot.config["contract"]["name"]),
         tags=tags,
-        adjust=adjust_for(unit["arm"], pilot.tolerance),
+        adjust=adjust or adjust_for(unit["arm"], pilot.tolerance),  # a pilot without parameter matching passes its own
     )
 
 

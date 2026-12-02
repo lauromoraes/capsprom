@@ -113,3 +113,14 @@ def test_the_release_targets_the_contract_and_opens_only_training():
     assert release["scope"]["pilot_config_sha256"] == sha256
     assert release["release"]["status"] == "authorized"
     assert check_pilot_release(path, sha256) == hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_the_arm_fit_builds_from_the_contract(tmp_path):
+    from capsprom.stem_norm_pilot import make_arm_fit
+
+    pilot = load_pilot(PATH, ROOT)
+    dataset = next(iter(pilot.locks))
+    plan = {"datasets": [{"dataset_id": dataset, "lock": dict(pilot.locks[dataset]), "files": {}}]}
+    unit = {"key": "k", "dataset_id": dataset, "arm": "N0-lr2", "seed": 42}
+    fit = make_arm_fit(pilot, ROOT, plan, unit, tmp_path, release_sha256="r", device="cpu")
+    assert fit.training["device"] == "cpu" and fit.tags["capsprom.pilot_arm"] == "N0-lr2"
