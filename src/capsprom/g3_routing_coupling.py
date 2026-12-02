@@ -19,7 +19,7 @@ import yaml
 from sklearn.metrics import matthews_corrcoef
 
 from .data.loading import sha256_file
-from .models.capsprom import CapsProm, CapsPromConfig, DynamicRoutingCapsules, squash
+from .models.capsprom import CapsProm, CapsPromConfig, DynamicRoutingCapsules, require_original_stem_and_votes, squash
 from .state import write_json_atomic
 
 
@@ -27,6 +27,7 @@ def primary_capsules(model: CapsProm, one_hot: torch.Tensor) -> torch.Tensor:
     """The digit-layer input of `CapsProm.forward`."""
 
     cfg = model.config
+    require_original_stem_and_votes(cfg, "the routing coupling replay")
     features = torch.relu(model.convolution(model._channels_first(one_hot)))
     if cfg.stem_residual_blocks:
         features = model.stem_blocks(features.squeeze(2)).unsqueeze(2)

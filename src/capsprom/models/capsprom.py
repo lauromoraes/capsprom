@@ -37,6 +37,7 @@ class DynamicRoutingCapsules(nn.Module):
         routing_iterations: int,
         routing_mode: str = "dynamic",
         routing_gradient_mode: str = "full",
+        vote_scale: float = 1.0,
     ) -> None:
         super().__init__()
         if min(input_capsules, input_dim, output_capsules, output_dim, routing_iterations) < 1:
@@ -49,6 +50,9 @@ class DynamicRoutingCapsules(nn.Module):
         if routing_gradient_mode not in {"full", "final_iteration"}:
             raise ValueError("routing_gradient_mode must be 'full' or 'final_iteration'")
         self.routing_gradient_mode = routing_gradient_mode
+        if vote_scale <= 0.0:
+            raise ValueError("vote_scale must be positive")
+        self.vote_scale = vote_scale
         self.weight = nn.Parameter(
             torch.empty(input_capsules, output_capsules, input_dim, output_dim)
         )
@@ -66,10 +70,23 @@ class DynamicRoutingCapsules(nn.Module):
         for iteration in range(iterations):
             coupling = logits.softmax(dim=2)
             active_votes = votes if iteration + 1 == iterations else routing_votes
-            outputs = squash((coupling.unsqueeze(-1) * active_votes).sum(dim=1))
+            coupled = (coupling.unsqueeze(-1) * active_votes).sum(dim=1)
+            # 1.0 leaves the original sum untouched (bit for bit).
+            outputs = squash(coupled if self.vote_scale == 1.0 else coupled * self.vote_scale)
             if iteration + 1 < iterations:
                 logits = logits + (routing_votes * outputs.unsqueeze(1)).sum(dim=-1)
         return outputs
+
+
+STEM_NORMALIZATIONS = ("none", "batch_fixed")
+VOTE_SCALINGS = ("none", "inverse_sqrt")
+
+
+def require_original_stem_and_votes(capsule: "CapsPromConfig", model: str) -> None:
+    """Refuse N0 and F1 in a model that builds its own stem or vote sum and does not apply them."""
+
+    if capsule.stem_normalization != "none" or capsule.vote_scaling != "none":
+        raise ValueError(f"{model} has no stem normalization or vote scaling")
 
 
 @dataclass(frozen=True)
@@ -90,6 +107,8 @@ class CapsPromConfig:
     decoder_mode: str = "masked_flatten"
     decoder_hidden: tuple[int, int] = (512, 1024)
     stem_residual_blocks: int = 0  # R-416; 0 is the original model, bit for bit
+    stem_normalization: str = "none"  # R-443, R-444; "batch_fixed" is N0
+    vote_scaling: str = "none"  # F1 of R-436; "inverse_sqrt" divides the coupled sum by sqrt(N)
 
     def __post_init__(self) -> None:
         positive = (
@@ -113,6 +132,10 @@ class CapsPromConfig:
             raise ValueError("routing_mode must be 'dynamic' or 'uniform'")
         if self.routing_gradient_mode not in {"full", "final_iteration"}:
             raise ValueError("routing_gradient_mode must be 'full' or 'final_iteration'")
+        if self.stem_normalization not in STEM_NORMALIZATIONS:
+            raise ValueError(f"stem_normalization must be one of {STEM_NORMALIZATIONS}")
+        if self.vote_scaling not in VOTE_SCALINGS:
+            raise ValueError(f"vote_scaling must be one of {VOTE_SCALINGS}")
         if self.decoder_mode not in {"selected_vector", "masked_flatten", "disabled"}:
             raise ValueError(
                 "decoder_mode must be 'selected_vector', 'masked_flatten', or 'disabled'"
@@ -169,6 +192,9 @@ class CapsProm(nn.Module):
             cfg.convolution_filters,
             kernel_size=(cfg.input_channels, cfg.convolution_kernel),
         )
+        # Parameter-free, so the random stream of the other layers is unchanged (N0, R-444).
+        if cfg.stem_normalization == "batch_fixed":
+            self.stem_normalization = nn.BatchNorm2d(cfg.convolution_filters, affine=False)
         # Built only when B > 0, so a B = 0 model draws the same random stream as before.
         if cfg.stem_residual_blocks:
             self.stem_blocks = nn.Sequential(
@@ -188,6 +214,7 @@ class CapsProm(nn.Module):
             routing_iterations=cfg.routing_iterations,
             routing_mode=cfg.routing_mode,
             routing_gradient_mode=cfg.routing_gradient_mode,
+            vote_scale=cfg.primary_capsules**-0.5 if cfg.vote_scaling == "inverse_sqrt" else 1.0,
         )
         self.decoder: nn.Sequential | None = None
         if cfg.decoder_mode != "disabled":
@@ -208,7 +235,10 @@ class CapsProm(nn.Module):
 
     def forward(self, one_hot: Tensor, labels: Tensor | None = None) -> CapsPromOutput:
         x = self._channels_first(one_hot)
-        features = F.relu(self.convolution(x))
+        features = self.convolution(x)
+        if self.config.stem_normalization == "batch_fixed":
+            features = self.stem_normalization(features)
+        features = F.relu(features)
         if self.config.stem_residual_blocks:
             features = self.stem_blocks(features.squeeze(2)).unsqueeze(2)
         primary = self.primary_convolution(features)

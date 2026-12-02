@@ -28,7 +28,14 @@ import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
 
-from .capsprom import CapsProm, CapsPromConfig, CapsPromOutput, DynamicRoutingCapsules, squash
+from .capsprom import (
+    CapsProm,
+    CapsPromConfig,
+    CapsPromOutput,
+    DynamicRoutingCapsules,
+    require_original_stem_and_votes,
+    squash,
+)
 
 TOKEN_MODELS = ("capsprom_embed_k1", "capsprom_embed_k2", "capsprom_physchem_dinuc", "capsprom_embed_k2_fast")
 BRANCH_MODELS = ("capsprom_branch_capsule", "capsprom_branch_decision", "capsprom_branch_capsule_permuted")
@@ -69,6 +76,7 @@ def check_variant(model_name: str, variant: CapsPromVariantConfig | None, capsul
         return
     if capsule.stem_residual_blocks:
         raise ValueError("the pilot P variants have no residual stem blocks")
+    require_original_stem_and_votes(capsule, "the pilot P variants")
     if capsule.decoder_mode != "disabled":
         raise ValueError("pilot P variants train without the decoder")
     if model_name in ("capsprom_embed_k1", "capsprom_embed_k2", "capsprom_embed_k2_fast") and variant.embedding_dim is None:

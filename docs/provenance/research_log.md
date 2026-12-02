@@ -12448,3 +12448,27 @@ The pilot launched in R-460 finished on homegpu01 at 10:07:49Z with exit code 0:
 - **Learning-rate arms against B = 2 at the base rate.** Half the rate: -0.003, +0.002, +0.038 (s20); -0.001, -0.026, -0.040 (s47). Twice the rate: s20 collapsed to MCC 0 on C. pneumoniae (constant prediction, best epoch 7), -0.018 and +0.019 elsewhere; s47 -0.017, -0.012, -0.058. The learning-rate hint flag (a rate arm above B = 2 by more than 0.01 on all three datasets) did not fire.
 - **Flag for the owner.** One: s20-res2-lr2 did not learn on C. pneumoniae. It is a pilot-only arm, not a screening arm, and points the same way as the other doubled-rate results: no sign that the screening's base rates under-rate the axis.
 - **For the E15 residual screening (R-427).** No finding from this pilot asks for a change to it: the arms fit, train, and cost about 2x per two-block s20 fit. Its launch stays the owner's decision; the pause of R-445 is unchanged.
+
+## R-463 · 2026-12-02 · Stem normalization pilot: open questions closed, code and draft contract
+
+- **Decision (project owner, 2026-12-02, "Aceito, implemente").** The owner accepted the answers proposed for the two open questions of `specs/capsule_stem_normalization_proposal.md` (R-443, R-444) and asked for the implementation. The owner also asked, in a side session, for the pilot to run as a campaign on homegpu01 and bioserver03: homegpu01 first, bioserver03 after its current job (the E16 screening).
+  - **Question 3.** F2 and F3 stay out of the pilot as the fallback. Every fit keeps its per-epoch validation MCC, so the readout shows how many collapses were still at MCC 0 when patience stopped them.
+  - **Question 4.** The decision rule is fixed before the run (`decision_rule` of the contract):
+    - a candidate passes if, against R0, it has fewer collapses at twice the rate (exact one-sided McNemar on the 200 paired cells, p < 0.05), no more collapses at the lock rate, and a median paired MCC drop of at most 0.01 on every dataset at the lock rate (cells where neither arm collapsed);
+    - F1 or N0F1 is adopted over N0 only if it also beats N0 at twice the rate by the same test;
+    - the pilot is inconclusive if R0 has fewer than 10 collapses at twice the rate;
+    - collapse is best validation MCC below 0.05 (R-436).
+- **F1 definition.** The base CapsProm summed the coupled votes with no bound (`capsprom.py`), so F1 is new code. It divides the coupled sum by sqrt(N), N the number of primary capsules. The square root keeps the input of N independent votes at the scale of one vote; 1/N would shrink the Xavier initialization by about 15 to 25 at the locks. This choice, left open in R-436, is part of the contract the owner approves.
+- **Code.**
+  - `CapsPromConfig.stem_normalization` (`none`, `batch_fixed`) and `vote_scaling` (`none`, `inverse_sqrt`). Off, the model is the original one bit for bit, and both fields are left out of the training contract, so earlier state hashes stay valid. The RC, pilot P, Efficient, D3 matched CNN, and routing-coupling code refuse the fields instead of ignoring them.
+  - `src/capsprom/stem_norm_pilot.py` (arms, adjust, readout), campaign runner `stem_norm_pilot` in `capsprom.distributed.unit`, and `scripts/run_stem_norm_pilot.py` (prepare, run, readout), on the pilot Q machinery.
+  - Tests: `tests/test_capsprom_stem_normalization.py` (model) and `tests/test_capsprom_stem_norm_pilot_v1.py` (pins, sizes, gates, decision rule on synthetic plans). A synthetic-sequence smoke fit confirmed that the N0 buffers reach the checkpoint.
+- **Contract.** `configs/capsprom_stem_norm_pilot_v1.yaml` (`b72acc9d…`), status `draft_pending_owner_approval`, every gate false.
+  - Arms R0, N0, F1, N0F1, each at the lock rate and at twice it.
+  - Datasets iPro-MP 15, B. amyloliquefaciens, iPro-MP 23, and C. pneumoniae at their G3 locks, with seeds 42 to 51 and five inner folds: 1,600 fits.
+  - Every arm keeps the lock's parameter count.
+  - **Cut from the spec.** The R-441 scale measures at epoch 1 are not measured: the engine keeps only the best and latest checkpoints. They are read from the best checkpoints by a separate diagnostic.
+- **Release.** `configs/capsprom_stem_norm_pilot_v1_release_v1.yaml`, a draft campaign release with its training gate false.
+  - It covers homegpu01 at once and bioserver03 after the E16 screening.
+  - It sends only the four datasets' contract-v2 training files and fold manifests; none is RegulonDB-derived.
+- **State.** Nothing was approved, authorized, committed, transferred, or run. The test step and the E15 and E16 residual screenings stay paused (R-442, R-445).

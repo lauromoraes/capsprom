@@ -1,0 +1,130 @@
+# Stem normalization pilot against CapsProm fold collapse (R-436, R-441, R-443, R-444, R-463).
+# Design and decision rule accepted by the owner on 2026-12-02 ("Aceito, implemente"); the
+# contract was approved on 2026-12-02 (R-464); training opens only through the release.
+# tests/test_capsprom_stem_norm_pilot_v1.py checks the pins, the arms, the sizes, and the gates.
+contract:
+  name: capsprom-stem-norm-pilot-v1
+  version: 0.1.0
+  status: approved_execution_by_release_only
+  approved_on: '2026-12-02'
+  approved_by: project_owner
+  drafted_on: '2026-12-02'
+  approval_log: R-463, R-464 ("Aprovo e autorizo")
+  specification: >-
+    specs/capsule_stem_normalization_proposal.md (sections 4 to 6);
+    specs/capsule_collapse_investigation_proposal.md (F1, F5)
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory test of two fixes for the inner-fold collapse of the G3 locks; its primary
+    measure is the collapse rate. An adopted fix changes the G3 model and needs its own
+    contract (refit at the locks or a new search); this pilot changes no lock.
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  precedent: configs/modeling_pilot_r_v1.yaml
+  precedent_sha256: cf67759fd3bdf233777f04e133389811c8e16dad3d41e34ba3272795b917b97c
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: >-
+    capsprom.stem_norm_pilot on the pilot Q machinery (scripts/run_stem_norm_pilot.py prepare,
+    run, readout; campaign runner stem_norm_pilot in capsprom.distributed.unit); a fold job is a
+    G3 trial fit whose ReconFit.adjust sets the arm's capsule fields and learning rate
+  output_root: outputs/capsprom_stem_norm_pilot_v1
+  tracking_uri: sqlite:///outputs/capsprom_stem_norm_pilot_v1/mlflow.db (one store per lease in a campaign)
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5); unchanged in every arm
+  hyperparameters: each dataset's lock; the learning rate is doubled in the -lr2 arms and nothing is retuned
+  datasets:
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, lock_trial: 28, g3_inner_collapses: 3, training_rows: 16477}
+    - {dataset_id: cdbprom-bacillus-amyloliquefaciens.orig-common-v1, lock_trial: 35, g3_inner_collapses: 2, training_rows: 1692}
+    - {dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1, lock_trial: 35, g3_inner_collapses: 2, training_rows: 1591}
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, lock_trial: 34, sweep_collapses: 20, training_rows: 646}
+  datasets_note: the datasets with the most collapses (R-436, R-443); none is RegulonDB-derived
+  arms: [R0, N0, F1, N0F1, R0-lr2, N0-lr2, F1-lr2, N0F1-lr2]
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  folds: [0, 1, 2, 3, 4]
+  units: 320 (4 datasets x 8 arms x 10 seeds)
+  fits: 1600
+  cost_estimate: >-
+    G3 local fit times on the RTX 3060, median (max) 15 to 38 s (24 to 77 s) by dataset: about
+    9.5 h at the median and 18 h at the max on one GPU; rough, per-fit time is recorded
+  host:
+    hosts: [homegpu01, bioserver03]
+    device: cuda
+    coordinator: bioserver03 (/mnt/nupeb/dprom/coordinator), as pilot Q v2
+    gpu_sharing: never with another run on the same GPU
+
+arms:
+  R0: {fix: none, learning_rate: lock, role: anchor (the G3 lock)}
+  N0: {fix: stem_normalization batch_fixed, learning_rate: lock}
+  F1: {fix: vote_scaling inverse_sqrt, learning_rate: lock}
+  N0F1: {fix: both, learning_rate: lock}
+  R0-lr2: {fix: none, learning_rate: 2 x lock, role: stress anchor}
+  N0-lr2: {fix: stem_normalization batch_fixed, learning_rate: 2 x lock}
+  F1-lr2: {fix: vote_scaling inverse_sqrt, learning_rate: 2 x lock}
+  N0F1-lr2: {fix: both, learning_rate: 2 x lock}
+  stress_note: the doubled rate is a stress test and the main source of power (R-444), not a candidate configuration
+
+architecture:
+  code: src/capsprom/models/capsprom.py (tests/test_capsprom_stem_normalization.py)
+  model_name: capsprom_basic in every arm; decoder disabled; margin loss 0.9, 0.1, 0.5
+  n0: >-
+    BatchNorm2d(convolution_filters, affine=False) on the first stem convolution, before its
+    ReLU (R-444). No parameters; running mean and variance are buffers, used in evaluation.
+  f1: >-
+    the coupled vote sum of dynamic routing is multiplied by 1 / sqrt(N), N the number of
+    primary capsules, before the squash (F1 of R-436). The square root keeps the class-capsule
+    input of N independent votes at the scale of one vote, so the Xavier initialization stays
+    in range; 1 / N would shrink it by sqrt(N) (about 15 to 25 at the locks).
+  off: both fields at none build the original model bit for bit and leave earlier state hashes valid
+  parameter_count: every arm has the lock's trainable parameter count (load_pilot checks it)
+
+measures:
+  collapse: a fold collapses when its best validation MCC is below 0.05 (the R-436 threshold)
+  primary: collapse count per arm, over the 200 (dataset, seed, fold) cells
+  secondary:
+    - median paired MCC difference against R0 per dataset at the lock rate, over the cells where neither arm collapsed
+    - per-epoch validation MCC of every fit (job state.json); for each collapsed fold, whether it ever left MCC 0 and how many final epochs sat at 0 (the F3 signal)
+    - R-441 scale measures (stem norm, primary and class pre-squash norms, coupling deviation) and the N0 running variance, from each best checkpoint, by a separate diagnostic on the returned checkpoints
+  not_measured: >-
+    the R-441 measures at epoch 1 (spec section 4): the engine keeps only the best and the
+    latest checkpoint, so epoch 1 is not saved; this was cut to keep the engine unchanged
+  pairing: (dataset, seed, fold); every arm of a (dataset, seed) runs on one host
+
+decision_rule:  # fixed before the run (owner, 2026-12-02, R-463)
+  collapse_mcc: 0.05
+  alpha: 0.05
+  mcc_drop_tolerance: 0.01
+  minimum_r0_stress_collapses: 10
+  candidate_passes_if:
+    - fewer collapses than R0 at twice the rate, exact one-sided McNemar on the 200 paired cells, p < alpha
+    - no more collapses than R0 at the lock rate
+    - on every dataset, the median paired MCC difference against R0 at the lock rate is not below -mcc_drop_tolerance
+  inconclusive_if: R0-lr2 has fewer than minimum_r0_stress_collapses collapses; the owner decides
+  adopt:
+    - F1 or N0F1 when it passes and either N0 fails or it has fewer collapses than N0 at twice the rate (exact one-sided McNemar, p < alpha); between the two, the one with fewer collapses at twice the rate, F1 on a tie
+    - otherwise N0 when it passes
+    - otherwise neither (drop N0 and F1)
+  f2_f3: >-
+    not in this pilot (owner, 2026-12-02). They change the training rule, not the scale, and
+    stay the fallback; the per-epoch histories show how many collapses were still at MCC 0
+    when patience stopped them.
+  consequence: an adopted fix changes the G3 model; the owner chooses a refit at the locks or a new search under a new contract, and the test step stays closed until those fits exist (R-442)
+  implemented_by: capsprom.stem_norm_pilot.readout
+  scores_reported_as_performance: never
+
+pending:
+  - the bioserver03 worker, after the E16 screening ends
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false

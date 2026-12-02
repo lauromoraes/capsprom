@@ -23,6 +23,14 @@ def _pilot_q(config: Path, root: Path, out: Path, key: str, release: Path | None
     return q.run_unit(q.load_pilot(config, root), root, out, key, release_path=release, device=device)
 
 
+def _stem_norm_pilot(config: Path, root: Path, out: Path, key: str, release: Path | None, device: str | None) -> Any:
+    from .. import modeling_pilot_q as q
+    from .. import stem_norm_pilot as n
+
+    return q.run_unit(n.load_pilot(config, root), root, out, key, release_path=release,
+                      fit_factory=n.make_arm_fit, device=device)
+
+
 def _pilot_p(config: Path, root: Path, out: Path, key: str, release: Path | None, device: str | None) -> Any:
     from .. import modeling_pilot as p
 
@@ -54,6 +62,7 @@ def _synthetic(config: Path, root: Path, out: Path, key: str, release: Path | No
 
 RUNNERS: dict[str, Runner] = {
     "modeling_pilot_q": _pilot_q,
+    "stem_norm_pilot": _stem_norm_pilot,
     "modeling_pilot": _pilot_p,
     "final_fit_pilot": _final_fit_pilot,
     "synthetic": _synthetic,

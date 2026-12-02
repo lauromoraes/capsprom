@@ -867,6 +867,11 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
     for block in ("capsule", "cnnprom_layered"):
         if isinstance(payload.get(block), dict) and payload[block]["stem_residual_blocks"] == 0:
             payload[block].pop("stem_residual_blocks")
+    # N0 and F1 (R-444) are absent when off, so earlier state hashes stay valid.
+    if isinstance(payload.get("capsule"), dict):
+        for field in ("stem_normalization", "vote_scaling"):
+            if payload["capsule"].get(field) == "none":
+                payload["capsule"].pop(field)
     if config.selection_metric == "validation_mcc":
         payload.pop("selection_metric")
     if config.contract_version == 2:

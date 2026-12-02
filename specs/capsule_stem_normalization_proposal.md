@@ -1,8 +1,9 @@
 # CapsProm stem normalization against fold collapse (proposal, R-443)
 
 Status: proposal. The owner decided two of its open questions on 2026-12-01 (R-444): the arm
-is N0, a fixed-scale normalization, and the stress setting is accepted. Nothing is versioned,
-implemented, or run. It adds a fifth candidate fix (F5) to
+is N0, a fixed-scale normalization, and the stress setting is accepted. The other two were
+decided on 2026-12-02 (R-463), and the pilot is implemented and drafted as
+`configs/capsprom_stem_norm_pilot_v1.yaml`; nothing is approved or run. It adds a fifth candidate fix (F5) to
 `specs/capsule_collapse_investigation_proposal.md` and changes no approved contract. The pilot
 needs its own versioned contract and the owner's approval. The test step stays closed until a
 collapse fix is chosen (R-442).
@@ -126,6 +127,10 @@ h0 = ReLU(BatchNorm(Conv(4 -> F, kernel k)))       # per-channel, no scale or sh
 1. Decided (R-444): N0, the fixed scale, not N.
 2. Decided (R-444): the stress setting at twice the lock learning rate is accepted as the
    main source of power.
-3. Open: whether the pilot should also carry F2 (restart) or F3 (patience from the first
-   nonzero MCC). These fix the training rule, not the scale, and could share the R0 fits.
-4. Open: the decision rule of section 5.
+3. Decided (R-463): F2 and F3 stay out of the pilot as the fallback. The per-epoch validation
+   MCC of every fit shows how many collapses were still at MCC 0 when patience stopped them.
+4. Decided (R-463): the rule of section 5, made exact in
+   `configs/capsprom_stem_norm_pilot_v1.yaml` (`decision_rule`): exact one-sided McNemar at
+   twice the rate (p < 0.05), no more collapses at the lock rate, a median paired MCC drop of
+   at most 0.01 per dataset, inconclusive below 10 R0 collapses at twice the rate. F1 is the
+   vote sum over sqrt(N).

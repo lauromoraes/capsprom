@@ -65,7 +65,14 @@ import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
 
-from .capsprom import CapsProm, CapsPromConfig, CapsPromOutput, DynamicRoutingCapsules, squash
+from .capsprom import (
+    CapsProm,
+    CapsPromConfig,
+    CapsPromOutput,
+    DynamicRoutingCapsules,
+    require_original_stem_and_votes,
+    squash,
+)
 
 EFFICIENT_MODELS = (
     "capsprom_effcaps_routing",
@@ -209,6 +216,7 @@ def check_efficient(model_name: str, capsule: CapsPromConfig) -> None:
         raise ValueError("pilot Q arms have two class capsules")
     if capsule.stem_residual_blocks:
         raise ValueError("pilot Q arms have no residual stem blocks")
+    require_original_stem_and_votes(capsule, "pilot Q arms")
     if model_name == "capsprom_effcaps_faithful" and capsule.convolution_filters % FAITHFUL_CAPSULE_DIM:
         raise ValueError(f"the faithful arm needs convolution_filters divisible by {FAITHFUL_CAPSULE_DIM}")
 

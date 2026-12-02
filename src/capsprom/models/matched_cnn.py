@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .capsprom import CapsProm, CapsPromConfig
+from .capsprom import CapsProm, CapsPromConfig, require_original_stem_and_votes
 from .cnnprom import CnnPromLayered, CnnPromLayeredConfig
 
 TOLERANCE = 0.05
@@ -31,6 +31,8 @@ def _count(model) -> int:
 
 def d3_config(capsule: CapsPromConfig, dense_units: int) -> CnnPromLayeredConfig:
     """The D3 architecture of `capsule` with the given dense width."""
+
+    require_original_stem_and_votes(capsule, "the D3 matched CNN")
 
     return CnnPromLayeredConfig(
         layers=(

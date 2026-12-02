@@ -33,7 +33,7 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from .capsprom import CapsPromConfig, CapsPromOutput, DynamicRoutingCapsules, squash
+from .capsprom import CapsPromConfig, CapsPromOutput, DynamicRoutingCapsules, require_original_stem_and_votes, squash
 
 RC_HEADS = ("oriented", "invariant")
 
@@ -59,6 +59,7 @@ class CapsPromRCConfig(CapsPromConfig):
             raise ValueError("convolution_filters and primary_channels must be even (one half per strand)")
         if self.stem_residual_blocks:
             raise ValueError("the RC-equivariant CapsProm has no residual stem blocks")
+        require_original_stem_and_votes(self, "the RC-equivariant CapsProm")
         if self.head not in RC_HEADS:
             raise ValueError(f"head must be one of {RC_HEADS}")
         stem_length = self.sequence_length - self.convolution_kernel + 1

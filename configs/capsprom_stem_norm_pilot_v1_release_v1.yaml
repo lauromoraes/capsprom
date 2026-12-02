@@ -1,0 +1,63 @@
+# Campaign release for configs/capsprom_stem_norm_pilot_v1.yaml (log R-463, R-464). Authorized
+# by the owner on 2026-12-02. It opens only the pilot's training gate; the pilot config keeps
+# training_enabled false, and its hash pins the design.
+release:
+  name: capsprom-stem-norm-pilot-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-02'
+  authorization_source: explicit_owner_instruction "Aprovo e autorizo" (R-464)
+  drafted_on: '2026-12-02'
+  research_log: R-463, R-464
+
+scope:
+  pilot_config: configs/capsprom_stem_norm_pilot_v1.yaml
+  pilot_config_sha256: d6bbcc24b7b1cdb153c5356d15de5bd19ddbbaa2b3b6efe130150b5870f7fac9
+  campaign: capsprom-stem-norm-pilot-v1 (coordinator bioserver03, /mnt/nupeb/dprom/coordinator), runner stem_norm_pilot
+  plan: /mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/out/plan_state.json (prepared once on the coordinator; its hash is logged at registration)
+  hosts: [homegpu01, bioserver03]
+  environment_id: capsprom-py313-torch2130-cu126
+  device: cuda
+  units: 320 (4 datasets x 8 arms x 10 seeds), in 40 paired blocks (dataset, seed)
+  maximum_fits: 1600 (5 fold jobs per unit)
+  run_order: plan order; each block stays on the host of its first lease
+  start:
+    homegpu01: as soon as the owner opens the campaign after authorization
+    bioserver03: only after the E16 screening (cnn-global-recon-study-v2-screening) has ended and been returned, and no other job holds its GPU
+  estimated_gpu_time: about 9.5 to 18 h of fits on one GPU (contract cost estimate), shared by the two hosts; rough
+  stop: the owner may pause the campaign at any time (set-status paused); running jobs finish and are returned
+  output: /mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/out on the coordinator
+
+transfer:
+  rule: >-
+    Workers receive the campaign snapshot through the coordinator gate, verified file by
+    file against a SHA-256 manifest. It holds the code at the commit in
+    snapshot/SNAPSHOT_COMMIT (exported with core.autocrlf=false), the configs and
+    manifests, this release, and, for each dataset, only the contract-v2 materialized
+    training file and fold manifest. No test row, no acquired RegulonDB file, and no other
+    data file is sent. None of the four datasets is RegulonDB-derived.
+  sources:
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, files: training file and fold manifest, hashes in the plan and in the G3 materialization record}
+    - {dataset_id: cdbprom-bacillus-amyloliquefaciens.orig-common-v1, files: training file and fold manifest, hashes in the plan and in the G3 materialization record}
+    - {dataset_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1, files: training file and fold manifest, hashes in the plan and in the G3 materialization record}
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, files: training file and fold manifest, hashes in the plan and in the G3 materialization record}
+  code: the commit that authorizes this release, or a later commit named in the log
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  launch: disconnect-safe (setsid nohup) for the coordinator registration and each worker, with CUBLAS_WORKSPACE_CONFIG=:4096:8 as for pilot Q v2
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: 1600 of 1600 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  coordinator_outputs: plan_state.json, returned job folders (state.json with per-epoch validation MCC, best checkpoints), one MLflow store per lease
+  returned_to_workstation: plan_state.json and the readout, checksum-verified, under outputs/remote_snapshots/capsprom_stem_norm_pilot_v1/; checkpoints stay on the coordinator for the R-441 scale diagnostic
+  worker_copies: the snapshot and output folder on homegpu01 (training rows and checkpoints) are removed after the pilot unless the owner decides otherwise
+
+analysis_after_return: >-
+  scripts/run_stem_norm_pilot.py readout applies the contract's decision_rule; it reads only
+  plan_state.json and the job state files of validation folds of train(D), trains nothing,
+  and reads no test partition. No score is reported as performance.
+
+execution_gates:
+  training_enabled: true
