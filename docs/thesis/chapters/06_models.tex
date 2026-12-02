@@ -34,7 +34,7 @@ probability. The class prediction is the output capsule with the largest
 vector norm, which equals the decision rule of Equation~\eqref{eq:bg-decision}
 with $t^{\star}=0.5$, except that an exact tie is assigned to the
 non-promoter class. The reconstruction branch is conditioned on the true class during
-training and on the predicted class during inference. In the canonical
+training and on the predicted class during inference. In the reference
 implementation, the votes used to update agreement logits in intermediate
 routing iterations are detached from the computational graph, while gradients
 are propagated through the final capsule computation. This policy avoids
