@@ -1382,7 +1382,7 @@
     },
     {
       "job_id": "cnn-global-recon-study-v2-screening",
-      "status": "running",
+      "status": "completed",
       "server": "bioserver03",
       "launcher": "nohup_setsid",
       "remote_process_id": 9034,
@@ -1400,8 +1400,10 @@
       ],
       "exit_code_path": "logs/e16_screening_exit_code",
       "started_at_utc": "2026-12-01T19:16:03Z",
-      "last_checked_at_utc": "2026-12-02T09:37:07Z",
-      "notes": "R-375, R-407. E16 stage-1 screening: 64 CNN configurations x 30 primary recon identities, fold 0, 1,920 fits. Code 11175e8 LF archive (1,049 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. The launcher waits for the E8 routing ablation exit code and an empty GPU, writes logs/e16_screening_start when it starts, and writes the exit code atomically. The first launcher (PID 253388, 13:16Z) died in the bioserver03 reboot at 17:24Z before E16 started; relaunched unchanged at 19:16Z with owner authorization (R-447), launcher PID 9034, output in logs/e16_launcher.out. Row E16 in /mnt/nupeb/dprom/ops/resume_jobs.tsv: relaunched at boot while no exit code exists (R-448). Progress at 19:41Z: launcher PID 9034 alive and waiting for the E8 exit code; E16 not started. Expected start about 01:30 to 03:00Z and end about 08:00 to 15:00Z on 2026-12-02 (6 to 12 h), rough. E16 started 2026-12-02T02:03:58Z after the E8 exit code 0; at 09:37Z 1,283 of 1,920 fits completed, 637 pending (R-457)."
+      "last_checked_at_utc": "2026-12-02T13:05:00Z",
+      "notes": "R-375, R-407. E16 stage-1 screening: 64 CNN configurations x 30 primary recon identities, fold 0, 1,920 fits. Code 11175e8 LF archive (1,049 files verified); materialized files of R-270 prechecked; release checked by ReconStudy.gate. The launcher waits for the E8 routing ablation exit code and an empty GPU, writes logs/e16_screening_start when it starts, and writes the exit code atomically. The first launcher (PID 253388, 13:16Z) died in the bioserver03 reboot at 17:24Z before E16 started; relaunched unchanged at 19:16Z with owner authorization (R-447), launcher PID 9034, output in logs/e16_launcher.out. Row E16 in /mnt/nupeb/dprom/ops/resume_jobs.tsv: relaunched at boot while no exit code exists (R-448). Progress at 19:41Z: launcher PID 9034 alive and waiting for the E8 exit code; E16 not started. Expected start about 01:30 to 03:00Z and end about 08:00 to 15:00Z on 2026-12-02 (6 to 12 h), rough. E16 started 2026-12-02T02:03:58Z after the E8 exit code 0; at 09:37Z 1,283 of 1,920 fits completed, 637 pending (R-457). Ended 2026-12-02T12:55:46Z with exit 0 (10 h 51 min 48 s wall clock); 1,920 of 1,920 jobs completed, none failed, no traceback. plan.json (3618ecd7...) and mlflow.db (f4ec6f43..., integrity ok, 1,920 runs) copied to outputs/remote_snapshots/cnn_global_recon_study_v2/ and hash-matched; checkpoints (13 GB) stay on the host. Row E16 removed from resume_jobs.tsv (backup resume_jobs.tsv.bak-20261202-e16) (R-468).",
+      "ended_at_utc": "2026-12-02T12:55:46Z",
+      "exit_code": 0
     },
     {
       "checkpoint_paths": [
@@ -1500,5 +1502,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-02T10:54:00Z"
+  "updated_at_utc": "2026-12-02T13:05:00Z"
 }

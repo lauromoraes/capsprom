@@ -12521,3 +12521,49 @@ At the owner's request ("Yes, draft it"), after a critical review of the feasibi
 - **Decision (project owner, 2026-12-02, "Avance com a opção B").** Question 1 of `specs/residual_stem_block_v2_proposal.md` (R-465) is closed: the block pilot runs both new variants, `identity_start` and `bottleneck`, against `post_add` and B = 0, with seeds 42 to 44: 7 arms per base and 126 fits.
 - **Reason.** One pilot answers both questions: whether an identity start is enough, and whether lower capacity and wider context help beyond it. A later third pilot would cost a full contract, release, and transfer cycle, far more than the extra 36 small fits. The decision rule of section 4 keeps `identity_start` as the default; `bottleneck` replaces it only if it wins by more than the measured seed noise.
 - **State.** Questions 2 to 4 are still open, and the proposal is not approved. No code, contract, or run exists. The pilot still waits for the stem normalization readout (R-463, R-464), unless question 4 is answered otherwise.
+
+## R-468 · 2026-12-02 · Global CNN screening (E16 stage 1) returned and read out
+
+- **Ownership.** The owner moved responsibility for the global CNN study (E16) to the session
+  that ran the routing ablation (E8), and closed the session that had launched the screening
+  (R-407).
+- **End.** The screening of R-375 and R-407 ended on bioserver03 at 12:55:46Z with exit code 0,
+  after 10 h 51 min 48 s. All 1,920 jobs completed, none failed, and the log has no traceback.
+- **Return.**
+  - `plan.json` (`3618ecd7…`) and `mlflow.db` (`f4ec6f43…`, `PRAGMA integrity_check` ok, 1,920
+    runs) were copied to `outputs/remote_snapshots/cnn_global_recon_study_v2/`. Both hashes
+    match the host.
+  - Checkpoints (13 GB) stay on the host.
+  - Row E16 was removed from `/mnt/nupeb/dprom/ops/resume_jobs.tsv` (backup
+    `resume_jobs.tsv.bak-20261202-e16`); the table is now empty. The registry entry is
+    `completed`.
+- **Readout.** `scripts/analyze_e16_screening_rule_a.py` ran unchanged (with `src:.` on
+  `PYTHONPATH`). The report is `outputs/e16_screening_readout/report.json` (`6e43da2b…`), kept
+  local. Plan identity `ee055bb217f72132`, not provisional, 64 of 64 configurations scored.
+  - **Scores.** The weighted fold-0 trial score ranges from 0.2991 to 0.7204, with a median of
+    0.6484.
+  - **Rule A.** The best configuration is c61 (0.7204; one layer of 43 filters, kernel 11,
+    pool 4, dense 20, 16,617 parameters). Within δ = 0.01 only c10 joins (0.7125; one layer of
+    245 filters, kernel 17, pool 4, dense 172, 691,663 parameters). The lean set is the same
+    two configurations.
+  - **Rule A space before the extension:** one layer; filters 43 to 245; kernel 11 to 17;
+    pool 4; stride 1; dense units 20 to 172; learning rate 5.153e-5 to 4.275e-4; batch size
+    16 or 64.
+  - **Starting-trial extension** (the study contract's `frozen_space_rule`). All four starting
+    trials lie outside the rule A space: the published CNNProm (`cnnprom_usual`) on kernel,
+    pool, and learning rate; the two Table 2 CNNs on layers, pool, learning rate, and kernel
+    or filters; the matched CNN (D3) on layers, filters, kernel, pool, and stride. The
+    extension widens layers, filters, kernel, pool, stride, and learning rate.
+  - **Decode check:** 4,096 points, no failure.
+- **Proposed frozen space for the global CNN, for owner approval:**
+  - one or two layers; filters 43 to 256; kernel 7 to 21 (odd); pool 0, 2, 4, or 12;
+    stride 1 or 2; dense units 20 to 172;
+  - learning rate 5.153e-5 to 1e-3; batch size 16 or 64.
+- **Notes for the decision.**
+  - The equivalent set has two members, so the rule A ranges rest on two points; most of the
+    proposed space comes from the extension.
+  - Batch size 32 is not in the space, because neither rule A member nor any starting trial
+    uses it, although its median score by axis (0.6598) is close to that of 16 (0.6607).
+- **State.** No successor contract is written; the search, final-fit, and test gates of
+  `configs/cnn_global_recon_study_v2.yaml` stay closed. No test partition was read. The
+  bioserver03 GPU is free.
