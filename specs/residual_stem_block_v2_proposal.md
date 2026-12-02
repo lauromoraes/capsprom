@@ -1,0 +1,137 @@
+# Revised Residual Stem Block (proposal)
+
+## Status
+
+Drafted 2026-12-02 (log R-465), at the owner's request after the readout of the residual
+stem feasibility pilot (R-462). It is a draft, not yet approved; question 1 of section 6 is decided (R-466). No code, contract, release,
+or run exists for it. Nothing approved or authorized changes because of it: the E15
+residual screening release (`configs/capsprom_global_recon_residual_screening_v1_release_v1.yaml`,
+R-427) stays authorized and unlaunched under the pause of R-445. If this proposal is
+adopted, that release is superseded by a new contract and release, never edited.
+
+## 1. Why
+
+The feasibility pilot (R-462; 30 fits, 3 datasets, seed 42, fold 0) showed that the residual
+arms are feasible, but not that they help:
+
+- **The signal is inside the noise.** Paired differences against B = 0 run from -0.123 to
+  +0.051. The same B = 0 model with the same seed differs by up to 0.014 between two GPUs,
+  and seed variance is not measured. The C. pneumoniae fold 0 has about 128 rows, so one MCC
+  there has a standard error near 0.07, and the scores move in steps: two different arms
+  landed on exactly the same MCC on C. pneumoniae, and two others on S. typhimurium.
+- **The direction follows the dataset.** All four residual arms lose on C. pneumoniae (642
+  training rows) and all four gain on S. typhimurium (1,570). P. putida is mixed, around
+  MCC 0.32 in every arm.
+- **One arm collapsed.** s20-res2 at twice the learning rate predicted a constant class on
+  C. pneumoniae (MCC 0).
+
+Four features of the current block (`src/capsprom/models/residual.py`, R-417) plausibly
+work against it:
+
+1. **It does not start as the identity.** `ReLU(h + Conv_b(ReLU(Conv_a(h))))` with default
+   initialization perturbs the stem from step one, so B > 0 does not start from the B = 0
+   model it extends.
+2. **It adds to the stem scale without a bound.** R-441 ties an inflated stem to the
+   collapsed folds, and R-445 paused the residual screenings for that reason. The collapse
+   at twice the rate fits that picture.
+3. **Its cost grows with the square of the stem width.** 6F^2 + 2F parameters per block:
+   1,383,360 for s20 (F = 480), so B = 2 is 4.88 times the base, against 1.54 times for s47
+   (F = 224). The axis mixes depth with capacity, and the large, deep arms do worst on the
+   smallest dataset.
+4. **It adds little context.** Two kernel-3 convolutions widen the receptive field by 4 nt
+   per block, after a stem of kernel 13, while the -35 and -10 elements sit about 17 nt
+   apart.
+
+## 2. Variants
+
+All variants keep the length and the F channels, and B = 0 stays the original model bit for
+bit. A new field selects the variant; its current value is the default and is dropped from
+the training payload, so every existing contract and state hash stays valid (the R-417
+pattern).
+
+| Variant | Block | Parameters per block | s20 B = 2 | s47 B = 2 |
+|---|---|---|---|---|
+| `post_add` (current, R-417) | `ReLU(h + Conv_b(ReLU(Conv_a(h))))` | 6F^2 + 2F | 3,480,384 (4.88x) | 1,719,060 (1.54x) |
+| `identity_start` | `h + Conv_b(ReLU(Conv_a(h)))`, Conv_b weight and bias zero at start | 6F^2 + 2F | 3,480,384 (4.88x) | 1,719,060 (1.54x) |
+| `bottleneck` | `h + Up(ReLU(Mid_d(ReLU(Down(h)))))`; Down and Up kernel 1, F to F/4 and back; Mid kernel 3, dilation d = 2^(i-1) for block i; Up zero at start | 2F(F/4) + 3(F/4)^2 + F + 2(F/4) | 1,031,904 (1.45x) | 1,185,716 (1.06x) |
+
+- **`identity_start`** changes only the start and the post-add ReLU: same parameters, same
+  receptive field. The stem output is already post-ReLU, so no input activation is needed.
+  It isolates problems 1 and 2.
+- **`bottleneck`** also addresses problems 3 and 4. Block 1 uses dilation 1 and block 2 uses
+  dilation 2, so two blocks widen the field by 2 + 4 = 6 nt at a fraction of the cost. It
+  joins the bottleneck and the dilation in one variant to keep the pilot small; section 6
+  asks whether to split them.
+- **Not proposed.** Dropout or normalization inside the branch. With a zero start, the scale
+  at start equals the stem's. If the stem normalization pilot adopts N0 (R-463, R-464), N0
+  applies before the blocks in every arm (section 3). Branch normalization stays the fallback
+  if the pilot below still shows collapses.
+
+## 3. Order with the stem normalization pilot
+
+The stem normalization pilot (R-463, R-464) runs now on homegpu01 and decides whether N0
+and F1 enter the CapsProm model. The residual block sits after the stem, so:
+
+- The block pilot below runs only after that readout. Its arms carry the stem choice it
+  makes (N0, F1, both, or neither) in every arm, B = 0 included.
+- The E16 CNN stem gets the same block variant, by the symmetry of R-416. The D3 matched CNN
+  copies the variant of its CapsProm configuration (`src/capsprom/models/matched_cnn.py`).
+
+## 4. Block pilot (residual pilot v2)
+
+A successor contract, `configs/capsprom_global_recon_residual_pilot_v2.yaml`, on the same
+recon pilot trio, fold 0, and host as v1 (R-449):
+
+- **Arms.** For s20 and s47: B = 0, and B = 1 and 2 for each of `post_add`,
+  `identity_start`, and `bottleneck`. That is 7 arms per base, and the current block is
+  rerun so that every comparison is paired by seed.
+- **Seeds.** 42, 43, and 44, to measure the seed noise that v1 could not.
+- **Fits.** 7 x 2 x 3 datasets x 3 seeds = 126. At the v1 rate of about 34 s per fit on the
+  GTX 1080, that is about 75 min, rough; the post_add s20 arms cost the most.
+- **Learning rate.** The base rate of each configuration only. v1 found no sign that the
+  base rate under-rates the axis.
+
+### Readout and decision rule, fixed before any score
+
+For each base, dataset, and arm, take the mean over the three seeds of the paired difference
+against B = 0. The noise floor is the median over the six base and dataset cells of the
+standard deviation of B = 0 across seeds.
+
+1. **A variant is eligible** if no fit of it collapses (best validation MCC below 0.05,
+   R-436), and the median over the six cells of its seed-mean difference at B = 2 is at
+   least -0.01.
+2. **`identity_start` is the default replacement** for `post_add` when it is eligible. It
+   changes no capacity and needs no tuning, so choosing it needs no score.
+3. **`bottleneck` replaces it** only if it is eligible and its median seed-mean difference at
+   B = 2 exceeds that of `identity_start` by more than the noise floor.
+4. **If no new variant is eligible,** the owner is told before anything else is decided.
+   Branch normalization is then the next candidate, through a further successor.
+
+The pilot chooses only the block design. The values of B are still admitted by the
+screening's own rule (R-419), on 30 datasets.
+
+## 5. What changes after the pilot
+
+- **Code.** A `stem_residual_variant` field in `CapsPromConfig` and
+  `CnnPromLayeredConfig`. Its default `post_add` is dropped from the payload, and the models
+  that refuse B > 0 refuse a non-default variant too. Tests cover the zero start, the
+  parameter counts above, and B = 0 bit-identity.
+- **E15.** A successor of `configs/capsprom_global_recon_residual_screening_v1.yaml`, with
+  the chosen variant, the stem choice of section 3, and its own release. The v1 release is
+  recorded as superseded and never launched. The E15 v3 draft (R-429) then names the
+  variant.
+- **E16.** The draft residual contract and release (R-423, R-437) take the same variant
+  before they are completed.
+
+## 6. Questions for the owner
+
+1. **Pilot shape.** Decided 2026-12-02 (R-466): option B, both new variants with three
+   seeds (7 arms per base, 126 fits), as in section 4. The `identity_start`-only shape
+   (90 fits) is not used.
+2. **Bottleneck and dilation.** Joined in one variant (above), or split into two (9 arms per base, 162 fits)?
+3. **Reuse of the trio.** The three pilot datasets are also screening datasets, and the
+   block would be chosen on their fold 0. Accept this as is, since it is validation and not
+   test and rule 2 picks the default without a score, or add a sensitivity readout of the
+   screening without the trio?
+4. **Wait for the stem pilot.** Run the block pilot only after the stem normalization
+   readout (above), or run it now on the current stem and accept a rerun if N0 is adopted?

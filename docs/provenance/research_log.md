@@ -12505,3 +12505,19 @@ The pilot launched in R-460 finished on homegpu01 at 10:07:49Z with exit code 0:
 - **Registry.** `capsprom-stem-norm-pilot-v1-worker-homegpu01-1` in `manifests/remote_jobs.json`.
 - **bioserver03 worker.** Not launched. The E16 screening (PID 9034, 15.5 h elapsed) still holds the GPU. It joins when E16 ends and has been returned.
 - **State.** Training of the pilot has started; no test partition is read. The test step and the E15 and E16 residual screenings stay paused (R-442, R-445).
+
+## R-465 — 2026-12-02: Revised residual stem block proposal drafted
+
+At the owner's request ("Yes, draft it"), after a critical review of the feasibility pilot (R-462), `specs/residual_stem_block_v2_proposal.md` was drafted. It is not approved, and no code, contract, or run was made.
+
+- **Diagnosis.** The pilot's differences against B = 0 (-0.123 to +0.051) are inside the noise: a cross-GPU difference of up to 0.014, a C. pneumoniae fold 0 of about 128 rows, and seed variance not measured. The direction follows the dataset rather than the arm. The current block does not start as the identity, adds unbounded scale to the stem (R-441, R-445), costs 6F^2 per block (s20 B = 2 is 4.88 times the base), and widens the receptive field by only 4 nt per block.
+- **Variants.** `identity_start` (no post-add ReLU, second convolution zero at start, same parameters) and `bottleneck` (F/4 bottleneck, dilation 1 then 2, zero-start output; s20 B = 2 is 1.45 times the base). The current block is named `post_add`. B = 0 stays bit-identical, and the default variant leaves the payload unchanged.
+- **Pilot v2.** 7 arms per base, 3 seeds, the trio, fold 0: 126 fits on homegpu01, about 75 min. It runs after the stem normalization pilot readout (R-463, R-464) and carries its stem choice. The decision rule is fixed in the spec: `identity_start` by default when eligible, `bottleneck` only if it beats `identity_start` by more than the measured seed noise. The pilot chooses the block, never the values of B.
+- **Consequences.** The E15 residual screening v1 release (R-427) would be superseded by a successor contract and release, never launched. E16 and D3 would take the same variant (R-416).
+- **Open questions.** Four for the owner: the pilot shape, splitting the bottleneck from the dilation, reuse of the trio, and waiting for the stem pilot.
+
+## R-466 — 2026-12-02: Revised residual block pilot shape decided
+
+- **Decision (project owner, 2026-12-02, "Avance com a opção B").** Question 1 of `specs/residual_stem_block_v2_proposal.md` (R-465) is closed: the block pilot runs both new variants, `identity_start` and `bottleneck`, against `post_add` and B = 0, with seeds 42 to 44: 7 arms per base and 126 fits.
+- **Reason.** One pilot answers both questions: whether an identity start is enough, and whether lower capacity and wider context help beyond it. A later third pilot would cost a full contract, release, and transfer cycle, far more than the extra 36 small fits. The decision rule of section 4 keeps `identity_start` as the default; `bottleneck` replaces it only if it wins by more than the measured seed noise.
+- **State.** Questions 2 to 4 are still open, and the proposal is not approved. No code, contract, or run exists. The pilot still waits for the stem normalization readout (R-463, R-464), unless question 4 is answered otherwise.
