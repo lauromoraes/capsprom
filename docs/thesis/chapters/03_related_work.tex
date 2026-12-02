@@ -11,6 +11,37 @@ CNNProm is an important baseline for this thesis because the earlier published
 CapsProm-1C study evaluated capsule networks against CNNProm-style
 convolutional models.
 
+\section{Residual Networks for Promoter Sequences}\label{sec:rw-residual}
+
+Residual connections let a deep network learn a correction to its input rather
+than a full mapping~\citep{he2016deep}. In promoter identification they appear
+first as a remedy for scarce data: \citet{liu2022resnettransfer} trained a
+residual network on organisms with many annotated promoters and transferred it
+to \textit{B.~subtilis}, \textit{E.~coli}, \textit{S.~cerevisiae}, and
+\textit{D.~melanogaster}, the organisms of the CNNProm benchmark, reporting AUC
+gains of about 0.15 and 0.14 for prokaryotes and eukaryotes. The Random Promoter
+DREAM Challenge 2022 gives the closest evidence at the window length used here:
+on 80-nt yeast promoter sequences, residual and other deep convolutional
+architectures were among the leading entries, but they were trained on millions
+of sequences~\citep{rafi2024dream}. Neither result isolates the effect of the
+residual connections from the added depth and parameters, and the second comes
+from expression regression rather than promoter identification.
+
+Evaluation practice in this line of work also varies. iPro2L-Kresidual combines
+residual blocks with Kolmogorov--Arnold layers and a Transformer encoder on
+81-nt \textit{E.~coli} promoters~\citep{li2025ipro2lkresidual}. Its benchmark
+removes redundancy only with an 85\% CD-HIT identity threshold, and the model is
+assessed by random five-fold cross-validation without homology-aware grouping;
+its public repository holds the datasets but no model code. Its reported scores
+are therefore not comparable with the homology-grouped estimates of this thesis.
+% TODO(thesis): cite fu2026word2vecresnet as a direct competitor on the CNNProm
+% datasets only after its full text is read; only the abstract was checked.
+
+These observations motivate the residual stem axis studied in
+Chapter~\ref{chap:experimental-protocol}: whether residual blocks help a
+capsule network on short promoter windows is measured with the parameter count
+reported, homology-grouped folds, and an admission rule fixed before any score.
+
 \section{GraphPro and Multi-Species Promoter Prediction}\label{sec:rw-graphpro}
 
 GraphPro motivates the inclusion of multi-species promoter datasets and feature
