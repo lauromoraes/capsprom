@@ -1,0 +1,62 @@
+# Routing coupling diagnostic of the E8 arm D checkpoints (R-461): does dynamic routing leave
+# the uniform coupling 1/2 at the local G3 locks? It confirms or rejects hypothesis 1 of R-459,
+# the conditional follow-up "coupling-coefficient entropy and vote agreement of D" of
+# configs/capsprom_g3_routing_ablation_v1.yaml. Inference only: it trains nothing, reads no
+# test file, and selects nothing.
+contract:
+  name: capsprom-g3-routing-coupling-diagnostic-v1
+  version: 1.0.0
+  status: approved_inference_only
+  approved_on: '2026-12-02'
+  approved_by: project_owner  # "Faça a confirmação" (R-461)
+  research_log: R-459, R-461
+  runner: scripts/run_g3_routing_coupling_diagnostic.py (src/capsprom/g3_routing_coupling.py)
+  purpose: descriptive mechanism check; gates nothing and changes no lock, contrast, or Holm family
+
+inputs:
+  ablation_contract: configs/capsprom_g3_routing_ablation_v1.yaml
+  ablation_contract_sha256: da1df5242779539a5d8fe6636fa27e2af1eefafa8910d21baf8f6495759e76ea
+  # Arm D checkpoints: the stage-3 inner-fold best.pt files, each checked against the
+  # checkpoint_sha256 of the stage-3 plan state pinned by the ablation contract.
+  d_run_root: /mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/capsprom_g3_local_final_v1
+
+design:
+  datasets: all 36 of the training contract (30 primary, 6 sensitivity reported apart)
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  fold: 0
+  checkpoints: 360 (36 x 10, the fold-0 best.pt of arm D)
+  rows: >-
+    the fold-0 held-out rows of each dataset's materialized training file (the validation rows
+    the checkpoint was selected on); the fold manifest hash must equal the checkpoint state's
+    selection_manifest_sha256
+  device: cpu  # the bioserver03 GPU stays with the E16 screening
+  replay: >-
+    DynamicRoutingCapsules.forward replayed with the lock's iterations; the last coupling is the
+    one applied to the output. The uniform output is squash(sum_i u_j|i / 2) with the same weights.
+  output_root: outputs/capsprom_g3_routing_coupling_diagnostic_v1
+
+measures:  # per checkpoint, over rows x primary capsules
+  - mean, p95, p99 and max of |c - 1/2| (c the coupling to the promoter capsule)
+  - the same mean weighted by vote norm (capsules with small votes count less)
+  - fractions of |c - 1/2| above 0.05 and 0.1
+  - mean normalized coupling entropy H(c) / ln 2
+  - median and p95 of the final routing-logit gap |b_0 - b_1|
+  - median vote norm
+  - per row and class, cosine and norm ratio of the dynamic against the uniform output
+  - agreement of the dynamic and uniform argmax decisions
+  - validation MCC with dynamic and with uniform inference; the dynamic MCC must reproduce the
+    plan state's best_validation_mcc (difference reported; CPU against the GPU of training)
+
+reading:  # fixed before execution
+  hypothesis: dynamic routing stays near uniform at the locks (R-459, about 0.5 +- 0.005)
+  statistic: median over the 300 primary checkpoints
+  labels:
+    confirmed: mean |c - 1/2| <= 0.01 and decision agreement >= 0.99
+    routing_moves_without_effect: mean |c - 1/2| > 0.01 and decision agreement >= 0.99
+    rejected: decision agreement < 0.99
+
+execution_gates:
+  owner_contract_approval: true
+  inference_enabled: true
+  training_enabled: false
+  test_evaluation_enabled: false
