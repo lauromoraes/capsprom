@@ -1,7 +1,7 @@
 """Generate the CapsProm pretraining, target training and evaluation flow figure.
 
 Labels are in English, like the thesis text; the caption lives in
-transfer_protocol_flow_caption.tex. Drawing helpers: schematic_svg.py.
+transfer_protocol_flow.tex (float and caption). Drawing helpers: schematic_svg.py.
 
 Usage: python transfer_protocol_flow.py
 """

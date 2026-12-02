@@ -2,7 +2,7 @@
 
 Local setting only (one dataset D); the transfer setting has its own figure
 (transfer_protocol_flow.py). Labels are in English, like the thesis text; the caption lives
-in model_construction_flow_caption.tex. Drawing helpers: schematic_svg.py.
+in model_construction_flow.tex (float and caption). Drawing helpers: schematic_svg.py.
 
 Usage: python model_construction_flow.py
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
 
 HERE = Path(__file__).resolve().parent
-W, H = 640, 968
+W, H = 640, 940
 X0, X1 = 10, 630  # panel edges
 PW = X1 - X0
 
@@ -108,7 +108,7 @@ box(428, 500, 194, 82, "OOF training predictions", ["from the fold models:", "ca
                                                       "threshold, never from the test"], top=4)
 
 # ---------------------------------------------------------------- panel C
-panel(620, 960, "C", "Test and inference", width=PW)
+panel(620, 932, "C", "Test and inference", width=PW)
 padlock(330, 628)
 text(347, 639, "Opened once, after selection", weight="bold", color=RED)
 text(347, 652, "preregistered protocol", color=RED)
@@ -150,8 +150,5 @@ for i, (col, fam, here, there) in enumerate(fams):
     text(28, y, fam, weight="bold", color=col)
     text(150, y, here, color=INK)
     text(424, y, there, color=GRAY)
-lines(18, 926, ["A positive Experiment 2 means that the tuned CapsProm outperforms the published architecture;",
-                "attribution to the capsules comes from Experiment 3 (matched CNN)."],
-      color=MUTED, style="italic")
 
 save(HERE, "model_construction_flow", W, H, "CapsProm: building, testing and evaluating the models")

@@ -1,7 +1,7 @@
 """Generate the dataset construction figure: from published sources to grouped partitions.
 
 Sister figure of dependency_cluster_scheme.py. Labels are in English, like the thesis text;
-the caption lives in dataset_construction_flow_caption.tex. Drawing helpers: schematic_svg.py.
+the caption lives in dataset_construction_flow.tex (float and caption). Drawing helpers: schematic_svg.py.
 
 Usage: python dataset_construction_flow.py
 """

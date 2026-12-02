@@ -160,16 +160,55 @@ For a figure with stem `<stem>`, in `docs/thesis/figures/`:
 | `<stem>.py` | generator (Templates A and C) | yes |
 | `<stem>.svg` | editable source (Template A) | yes |
 | `<stem>.pdf` | vector output included by LaTeX | yes, so the thesis compiles without the generator toolchain |
-| `<stem>_caption.tex` | caption when it is long or shared | yes |
+| `<stem>.tex` | the complete float: placement, width, short and long caption, label | yes |
 
 TikZ figures (Template B) live in the chapter source. Chart generators read
 their inputs from versioned result files, never from MLflow directly, and the
 caption states which result set the chart shows. Generated data files and
 reports stay out of git (`AGENTS.md`).
 
-LaTeX: `\begin{figure}[tbp]`, `\centering`, `\includegraphics`, `\caption`,
-`\label{fig:<kebab-name>}`, in that order; `[H]` only when a float would land
-far from its first reference.
+## Integration with the Text
+
+A figure is designed for its place in the thesis, never as a standalone image.
+Its visual content, caption, LaTeX attributes, and the text that cites it are
+planned together and change together.
+
+- **One float file.** `<stem>.tex` holds the whole `figure` environment, so a
+  chapter only writes `\input{figures/<stem>}`. Order: placement specifier,
+  `\centering`, `\includegraphics[width=...]`, `\caption[short]{long}`,
+  `\label{fig:<kebab-name>}`. The short caption is the list-of-figures entry,
+  one line, and names what the figure shows.
+- **Placement.** `[tbp]` by default; `[p]` for a figure taller than about
+  190 mm; `[H]` only when a float would land far from its first reference.
+  Width as in Page Geometry, never rescaled.
+- **Caption budget.** Figure plus caption must fit the 237 mm text block.
+  When they do not, the figure page keeps a one-line caption ending in
+  "(continued on the next page)", and the full caption follows in a second
+  float with `\ContinuedFloat` and an empty short caption (caption package),
+  so the number and the list-of-figures entry stay single. A continued float
+  sets `\captionsetup{singlelinecheck=false}` (a very long caption overflows
+  the caption package's one-line width test), and a caption longer than one
+  page splits at a panel boundary into further continued floats.
+- **Caption content.** In this order: what the figure shows and why; the
+  notation and the meaning of each line style, color role, and marker; then one
+  paragraph per panel, in panel order, opened by the bold panel letter. Every
+  symbol, term, and number in the figure is explained once, either in the
+  caption or in the citing text, and uses the same form as there.
+- **Text side.** Before the float, the text cites it with
+  `Figure~\ref{fig:...}` (and `Figure~\ref{fig:...}(B)` for a panel), says what
+  to look at, and draws the conclusion the figure supports; it does not repeat
+  the caption. Numbers in the figure that the text also states must be equal.
+- **Visual side.** Labels use the text's terms (Figure Nomenclature), panel
+  letters match the caption, and anything the caption or the text names (a
+  fold, a contrast, a barrier) is visible and labeled in the figure. Prefer
+  direct labels to legends, and put in the figure only what the text needs.
+- **Explore the medium.** For each figure, consider what serves the reader
+  best: splitting into subfigures referenced separately, moving a dense table
+  out of the figure into a LaTeX table, a TikZ overlay for math, or a figure
+  that recurs across chapters with the same layout and highlighted parts.
+- **Check.** Compile the chapter, open the PDF page, and confirm the float
+  position, the caption fit, the list-of-figures entry, and every
+  cross-reference.
 
 ## Templates
 
@@ -269,7 +308,7 @@ the thesis:
 
 | Figure | Change needed |
 |---|---|
-| transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, and figure nomenclature done in figures and captions; transfer and model construction: figure plus caption exceed one page (LaTeX "Dimension too large"), split the caption; set variables and Greek letters in italic as in the text (now upright); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
+| transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, figure nomenclature, and float files with continued captions done (compiled in a test document, not yet inserted in a chapter); set variables and Greek letters in italic as in the text (now upright); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
 | `promoter_dl_pipeline` (chapter 7) | rebuild on `schematic_svg.py`; prints at about 3.5 pt today |
 | five TikZ diagrams in chapter 5 | remove `scale`/`transform shape` (text prints at 4.6–6.1 pt with overlaps) and use the shared styles |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |

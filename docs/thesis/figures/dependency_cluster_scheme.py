@@ -5,7 +5,7 @@ Sister figure of dataset_construction_flow.py. Cluster membership follows
 configs/dataset_dependency_manifest_v5.yaml restricted to the 36 datasets of eligibility
 manifest v7; the eukaryotic clusters follow specs/eukaryotic_protocol.md. Labels are in
 English, like the thesis text; the caption lives in
-dependency_cluster_scheme_caption.tex. Drawing helpers: schematic_svg.py.
+dependency_cluster_scheme.tex (float and caption). Drawing helpers: schematic_svg.py.
 
 Usage: python dependency_cluster_scheme.py
 """
