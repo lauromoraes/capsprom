@@ -12472,3 +12472,36 @@ The pilot launched in R-460 finished on homegpu01 at 10:07:49Z with exit code 0:
   - It covers homegpu01 at once and bioserver03 after the E16 screening.
   - It sends only the four datasets' contract-v2 training files and fold manifests; none is RegulonDB-derived.
 - **State.** Nothing was approved, authorized, committed, transferred, or run. The test step and the E15 and E16 residual screenings stay paused (R-442, R-445).
+
+## R-464 · 2026-12-02 · Stem normalization pilot approved, authorized, and launched on homegpu01
+
+- **Decision (project owner, 2026-12-02, "Aprovo e autorizo").** The owner approved `configs/capsprom_stem_norm_pilot_v1.yaml` and authorized `configs/capsprom_stem_norm_pilot_v1_release_v1.yaml`.
+  - The contract status is now `approved_execution_by_release_only`, with `owner_design_approval: true` (`d6bbcc24…`; the draft of R-463 was `b72acc9d…`).
+  - The release is `authorized` with `training_enabled: true` (`b8b11d53…`).
+  - Both are in commit `62cda4e`, with the code of R-463.
+- **Snapshot.** `/mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/snapshot` on bioserver03 (12 MB):
+  - `src`, `configs`, `manifests`, `scripts`, and `pyproject.toml` from `git -c core.autocrlf=false archive 62cda4e`, with no carriage return;
+  - for each of the four datasets, only the contract-v2 training file and fold manifest, copied from `capsprom_g3_local_study_v1` (8 files).
+  - The contract and release hashes on the host equal the repository.
+- **Plan.** `prepare` ran on CPU (the E16 GPU was untouched) and wrote `out/plan_state.json` (`7b53bc71…`): 320 units, 1,600 fold jobs, 40 blocks. `PilotQ.gate` accepted the release.
+- **Campaign.** `capsprom-stem-norm-pilot-v1` was registered at 10:47:07Z from `register.json`:
+  - pool homegpu01 and bioserver03, environment `capsprom-py313-torch2130-cu126`;
+  - runner `stem_norm_pilot`, device `cuda`;
+  - lease 30 min, block release 12 h.
+
+  It was set to `paused` and then `open`. The deployed coordinator (`a2a67d81…`) and gate (`218d05d4…`) equal the repository files.
+- **homegpu01 worker, attempt 1 (10:47:45Z).** Fold 0 of `…putida…--R0--s42` failed before any training: `KeyError: 'parameter_matching'`.
+  - The pilot Q `make_fit` reads the contract's matching tolerance, which this contract does not have.
+  - The worker stopped with exit 1, as the protocol requires, and nothing was returned.
+- **Fix.** Commit `588a36f`: a pilot passes its own `adjust` to `make_fit`, and other pilots are unchanged.
+  - A new test builds the arm fit from the contract.
+  - A local smoke check ran one fold of `--N0F1-lr2` on CPU for 2 epochs in a temporary folder and discarded it. It confirmed `batch_fixed`, `inverse_sqrt`, a learning rate of twice the lock (0.0014046), and the per-epoch history.
+  - In the snapshot, only `src/capsprom/modeling_pilot_q.py` (`b385e5d2…`) and `src/capsprom/stem_norm_pilot.py` (`6b3d638c…`) were replaced, each by an atomic rename. `SNAPSHOT_COMMIT` now names `62cda4e` and the fix `588a36f`.
+  - The worker's old snapshot copy was kept as `root.attempt1-62cda4e`, so the worker fetched the new snapshot.
+- **homegpu01 worker, attempt 2 (10:50Z).** It is launched by `jobs/capsprom-stem-norm-pilot-v1.sh` (`e708bcd4…`) with `setsid nohup` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`.
+  - PID 8089; log `jobs/capsprom-stem-norm-pilot-v1.log`; atomic exit-code file `jobs/capsprom-stem-norm-pilot-v1.exit`. Attempt 1's exit file was kept as `.exit.attempt1`.
+  - The worker module (`806815ff…`) equals the repository file.
+  - It resumed the same lease. Folds 0 and 1 of `…putida…--R0--s42` were accepted at 10:51:11Z and 10:52:03Z, at about 50 s per P. putida fit on the GTX 1080.
+- **Registry.** `capsprom-stem-norm-pilot-v1-worker-homegpu01-1` in `manifests/remote_jobs.json`.
+- **bioserver03 worker.** Not launched. The E16 screening (PID 9034, 15.5 h elapsed) still holds the GPU. It joins when E16 ends and has been returned.
+- **State.** Training of the pilot has started; no test partition is read. The test step and the E15 and E16 residual screenings stay paused (R-442, R-445).

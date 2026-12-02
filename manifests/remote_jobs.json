@@ -1473,9 +1473,32 @@
       "finished_at_utc": "2026-12-02T10:04:40Z",
       "last_checked_at_utc": "2026-12-02T10:04:40Z",
       "notes": "R-461. Inference only on CPU, no training, no test file: the 360 fold-0 arm D checkpoints of E8 (stage-3 best.pt, each matched to the pinned plan state hash) on their fold-0 held-out training rows. Code 789d339 LF archive (ccd5a2d3...); data is a symlink to the E8 run folder data; the pinned stage-3 plan state copied from it (2a2c588c...). Attempt 1 failed at once (exit 1) because the archive data/ folder hid the data symlink; fixed and relaunched, logs in logs/attempt1/. Ended with exit code 0 in 4 min 31 s; results.json 57b2bc4f..., summary.json cbcf0622..., returned to outputs/remote_snapshots/capsprom_g3_routing_coupling_diagnostic_v1/. Label: confirmed."
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/capsprom_worker/capsprom-stem-norm-pilot-v1/out"
+      ],
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python -m capsprom.distributed.worker --campaign capsprom-stem-norm-pilot-v1 --name homegpu01 --environment capsprom-py313-torch2130-cu126 --coordinator ssh:bioserver03 --workdir /home/lauro/capsprom_worker",
+      "configuration": "configs/capsprom_stem_norm_pilot_v1_release_v1.yaml",
+      "configuration_sha256": "b8b11d53b8857f68cd4dc047e3c61e788e9d22ee595f9c7439c03a0d5ee14247",
+      "exit_code_path": "/home/lauro/capsprom_worker/jobs/capsprom-stem-norm-pilot-v1.exit",
+      "job_id": "capsprom-stem-norm-pilot-v1-worker-homegpu01-1",
+      "last_checked_at_utc": "2026-12-02T10:54:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "/home/lauro/capsprom_worker/jobs/capsprom-stem-norm-pilot-v1.log",
+      "notes": "R-464. Launcher jobs/capsprom-stem-norm-pilot-v1.sh (e708bcd4...). Worker module from the homegpu01 checkout (806815ff..., equal to the repository); jobs run with the snapshot code at 62cda4e plus fix 588a36f. Attempt 1 (PID 7825, 10:47:45Z) failed before training (R-464); its exit file is .exit.attempt1. Campaign plan 7b53bc71..., pool homegpu01 and bioserver03; the bioserver03 worker starts after the E16 screening.",
+      "progress": "2 of 1600 fold jobs accepted at the last check",
+      "remote_process_id": 8089,
+      "result_paths": [
+        "bioserver03:/mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/out/plan_state.json",
+        "bioserver03:/mnt/nupeb/dprom/coordinator/campaigns/capsprom-stem-norm-pilot-v1/mlflow/homegpu01"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-02T10:50:00Z",
+      "status": "running"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T23:39:34Z"
+  "updated_at_utc": "2026-12-02T10:54:00Z"
 }
