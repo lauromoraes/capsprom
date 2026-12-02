@@ -12652,3 +12652,22 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
   1,113 passed, 1 skipped.
 - **State.** No gate opens. The contract still needs the residual readout and then the owner's
   approval of the whole contract; the search needs its own release.
+
+## R-472 · 2026-12-02 · Global CNN residual stem screening contract completed with c61 and c10
+
+- **Request.** The owner asked to complete the residual stem screening contract of the
+  global CNN (E16, R-423) with the lean set of the rule A readout (R-468).
+- **Contract.** `configs/cnn_global_recon_residual_screening_v1.yaml` now pins the stage-1
+  plan (`3618ecd7…`) and the rule A readout. It lists the members c61 and c10, and holds the
+  configurations block written by `scripts/analyze_e16_residual_screening.py:configurations`:
+  each member with 0, 1 and 2 residual stem blocks, six configurations. The trainable
+  parameters are 16,617, 27,797 and 38,977 for c61, and 691,663, 1,052,303 and 1,412,943 for
+  c10. Planned fits: 180 (6 configurations × 30 datasets × fold 0). The readout rule is
+  unchanged. File hash `a4f286bd…`; the status stays `draft_pending_owner_approval`, and every
+  gate is closed.
+- **Check.** Against the returned stage-1 plan, the readout script accepts the pin and the
+  lean set and refuses only the missing screening plan. Tests updated; `make check`: 1,113
+  passed, 1 skipped.
+- **Still pending.** The choice of the collapse fix (R-445): if it changes the stem block or
+  the training rule, a new versioned contract replaces this one. Then owner approval, and the
+  release draft (R-437) completed with this contract's hash and 180 fits.

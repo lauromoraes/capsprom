@@ -48,10 +48,16 @@ def _plan(contract_path, shift):
     return {"identity": identity, "jobs": jobs}
 
 
-def test_the_draft_contract_is_refused_until_completed():
+def test_the_completed_contract_refuses_a_stage_1_plan_it_does_not_pin(tmp_path):
     plan_1, data = _stage_1()
-    with pytest.raises(ValueError, match="not completed"):
+    with pytest.raises(ValueError, match="not the one the contract pins"):
         analyze({"identity": "", "jobs": []}, plan_1, data, ROOT)
+    draft = yaml.safe_load((ROOT / CONTRACT).read_text(encoding="utf-8"))
+    del draft["configurations"]
+    path = tmp_path / CONTRACT.name
+    path.write_text(yaml.safe_dump(draft, sort_keys=False), encoding="utf-8")
+    with pytest.raises(ValueError, match="not completed"):
+        analyze({"identity": "", "jobs": []}, plan_1, data, ROOT, path)
 
 
 def test_admission_on_a_completed_contract(tmp_path):

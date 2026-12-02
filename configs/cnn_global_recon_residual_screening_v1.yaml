@@ -3,10 +3,11 @@
 # specs/g3_residual_stem_axis_proposal.md). This contract is the E16 twin of
 # configs/capsprom_global_recon_residual_screening_v1.yaml (R-419, R-420): the rule A lean
 # set of the E16 stage-1 screening, each member with 0, 1, and 2 residual stem blocks,
-# every other axis unchanged, on fold 0 of the 30 primary recon datasets. The E16 stage-1
-# screening has not run (R-407), so the members are not known yet: this draft fixes how
-# they are chosen and how the result is read, before any E16 score exists. The
-# configurations block is written from the E16 rule A readout, and the owner approves the
+# every other axis unchanged, on fold 0 of the 30 primary recon datasets. The draft fixed
+# how the members are chosen and how the result is read before any E16 score existed
+# (R-423). It is now completed from the E16 rule A readout (R-468): the lean set is c61 and
+# c10, written in the configurations block at the end with B = 0, 1, 2 by
+# scripts/analyze_e16_residual_screening.py:configurations (R-472). The owner approves the
 # completed contract. It loads through recon_global.load_study as an E16 contract;
 # tests/test_cnn_global_recon_residual_screening_v1.py checks it.
 study:
@@ -14,7 +15,8 @@ study:
   version: 1.0.0
   status: draft_pending_owner_approval
   drafted_on: '2026-12-01'
-  research_log: R-423
+  research_log: R-423, R-468, R-472
+  completed_on: '2026-12-02'
   experiment: E16
   group: G2b
   role: exploratory_range_finding_only
@@ -33,7 +35,11 @@ inherits:
   e16_study_sha256: c1e7dc5efbfd3f52d82e125a5a818c173e9b4b64ffe9a12c6b3f21b654983ac2
   e16_screening_release: configs/cnn_global_recon_study_v2_screening_release_v1.yaml
   e16_screening_release_sha256: 0aad6f0eacce28565aa7d9a33f0983a871e93482007212acc1ca0306ac1c37ee
-  e16_stage_1_plan: outputs/remote_snapshots/cnn_global_recon_study_v2/screening/plan.json (not returned yet; its hash is pinned when the configurations are written)
+  e16_stage_1_plan: outputs/remote_snapshots/cnn_global_recon_study_v2/screening/plan.json
+  e16_stage_1_plan_sha256: 3618ecd798e1f6c0038e4291ea19a52d9223dfa4907497448e112957c46563d9
+  e16_rule_a_readout: >-
+    R-468, scripts/analyze_e16_screening_rule_a.py at commit aa834fe (report 6e43da2b...,
+    plan identity ee055bb217f72132): equivalent set c61 and c10, lean set the same
   e15_study: configs/capsprom_global_recon_study_v1.yaml
   e15_study_sha256: 73ae6aa1cbb6d69526312485bdaa960d19875ee83f55e41e362fcb44f0344d6d
   e15_role: objective, weights, datasets, folds, seed, and epoch rule, as pinned by E16 v2
@@ -50,6 +56,7 @@ stage_1_screening:
     the lean set E_lean that scripts/analyze_e16_screening_rule_a.py reports on the
     completed E16 stage-1 plan, every member at its stage-1 values; the four starting trials
     of E16 are not members unless they are in E_lean (they are not in the stage-1 sample)
+  members: [c61, c10]  # the lean set of R-468, in the order the readout reports it
   varied_axis: stem_residual_blocks
   values: [0, 1, 2]
   block: >-
@@ -68,7 +75,10 @@ stage_1_screening:
   seed: 42
   epoch_rule: full; maximum 50 epochs, patience 15; score is the best fold-0 inner MCC
   learning_rate: each member keeps its own; a deeper stem that needs another rate is under-rated, a bias against the axis (as in E15)
-  planned_fits: 90 per member of E_lean (3 values x 30 datasets x fold 0), written with the configurations
+  trainable_parameters:  # CnnSearchSpace.parameter_count
+    c61: {0: 16617, 1: 27797, 2: 38977}
+    c10: {0: 691663, 1: 1052303, 2: 1412943}
+  planned_fits: 180 (2 members x 3 values x 30 datasets x fold 0)
   member_cap: none; every member of E_lean is screened, as in E15 (owner, 2026-12-01, R-423)
   why_b0_is_rerun: >-
     as in E15: it checks on the GPU that B = 0 under the code of R-417 is the stage-1
@@ -118,14 +128,60 @@ execution:
   gpu: never at the same time as another GPU run on the host
 
 pending:
-  - the E16 stage-1 screening (R-407), its return, and the rule A readout
-  - the configurations block, the stage-1 plan hash, the parameter counts, and the fit count, written from that readout
+  - the choice of the collapse fix (R-445); if it changes the stem block or the training rule, a new versioned contract replaces this one
   - owner approval of the completed contract
   - an authorized bounded release for bioserver03
-  - the readout script, shared with the E15 twin if possible
-  - the successor of the E16 study contract with the frozen CNN space and the admitted values
+  - the readout script exists (scripts/analyze_e16_residual_screening.py, sharing the E15 twin's readout)
+  - the admitted values written into configs/cnn_global_recon_study_v3.yaml, which holds the approved rule A space (R-470)
 
 execution_gates:
   owner_study_approval: false
   screening_enabled: false
   search_enabled: false
+
+# Configurations: the E16 rule A lean set (R-468) with B = 0, 1, 2, the exact output of
+# scripts/analyze_e16_residual_screening.py:configurations. Layers are [filters, kernel,
+# pool, stride]; every other value is the member's stage-1 value.
+configurations:
+- id: c61
+  layers:
+  - [43, 11, 4, 1]
+  dense_units: 20
+  learning_rate: 0.0004275
+  batch_size: 16
+  stem_residual_blocks: 0
+- id: c61-res1
+  layers:
+  - [43, 11, 4, 1]
+  dense_units: 20
+  learning_rate: 0.0004275
+  batch_size: 16
+  stem_residual_blocks: 1
+- id: c61-res2
+  layers:
+  - [43, 11, 4, 1]
+  dense_units: 20
+  learning_rate: 0.0004275
+  batch_size: 16
+  stem_residual_blocks: 2
+- id: c10
+  layers:
+  - [245, 17, 4, 1]
+  dense_units: 172
+  learning_rate: 5.153e-05
+  batch_size: 64
+  stem_residual_blocks: 0
+- id: c10-res1
+  layers:
+  - [245, 17, 4, 1]
+  dense_units: 172
+  learning_rate: 5.153e-05
+  batch_size: 64
+  stem_residual_blocks: 1
+- id: c10-res2
+  layers:
+  - [245, 17, 4, 1]
+  dense_units: 172
+  learning_rate: 5.153e-05
+  batch_size: 64
+  stem_residual_blocks: 2
