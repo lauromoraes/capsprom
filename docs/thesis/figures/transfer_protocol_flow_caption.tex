@@ -11,54 +11,54 @@
 %     \input{figures/transfer_protocol_flow_caption.tex}
 %     \label{fig:transfer-protocol-flow}
 %   \end{figure}
-\caption[Pré-treino fora do cluster-alvo, treino no alvo e contrastes experimentais]{%
-Fluxos de dados, decisões de treinamento e contrastes experimentais do protocolo de
-transferência. $D$ é o dataset-alvo; $C$, o cluster de dependência ao qual $D$ pertence;
-G3, o CapsProm; G1, o CNNProm; $\theta_0(D, s, g)$, o checkpoint pré-treinado para o alvo
-$D$, a semente $s$ e o grupo $g$. O protocolo é simétrico entre os grupos: G3 e G1 seguem
-os mesmos percursos, cada um com sua própria arquitetura. Setas contínuas azuis indicam
-fluxo de dados ou de modelos treinados; setas laranja vazadas, transferência de pesos;
-setas tracejadas roxas, passagem de configuração ou regra de exclusão. Barras hachuradas
-marcam barreiras.
-\textbf{(A)}~O \texttt{pool(C)} reúne as partições de treino dos datasets doadores fora
-de $C$, entre os 36 elegíveis, na condição \texttt{recon}, com controles genômicos
-pareados por conteúdo GC (\texttt{genomic\_gc\_matched}). Partições de teste e negativos
-da fonte não entram no pool. A exclusão $E(C)$ remove do pool todo registro vizinho de
-qualquer registro de $C$, de treino ou de teste; a vizinhança com $C$ serve apenas como
-critério de exclusão. O pool tem cerca de 200 mil registros, 84--88\% deles provenientes
-do iPro-MP. O pré-treino usa só os cinco folds internos do próprio pool: um único ajuste
-treina em P1--P4 e guarda o checkpoint de melhor MCC em P0, sem refit, com teto de 20
-épocas e paciência de~5 (M-8a e M-8b), desvio declarado da regra~A.
-Do alvo passa somente a configuração da arquitetura: no G3, a fixada pela busca interna
-em $D$; no G1, a arquitetura publicada aplicável a $D$. Nenhuma amostra ou peso treinado
-em $D$ segue por essa via. A arquitetura é idêntica no pré-treino e no fine-tuning dentro
-de cada grupo, o que permite transferir os pesos. O resultado é um checkpoint por alvo,
-semente e grupo; alvos de $C$ cujos locks têm o mesmo hash compartilham um pré-treino por
-semente. Cada uma das 10 sementes repete o fluxo completo, inclusive o pré-treino.
-\textbf{(B)}~Os percursos local e de fine-tuning partem de \texttt{train(D)}, na condição
-\texttt{orig-common-v1}, com os negativos da fonte, e seguem a mesma receita: cinco folds
-internos de $D$ (D0--D4), teto de 50 épocas, paciência de 15 e época igual à mediana
-inferior das melhores épocas dos folds, seguida de refit em todo \texttt{train(D)} na
-época selecionada (estratégia~A). A regra é comum, mas cada percurso seleciona a própria
-época ($\hat{e}_{\mathrm{FT}}$, $\hat{e}_{\mathrm{loc}}$), que podem diferir. O percurso
-local parte de inicialização aleatória; o fine-tuning, do checkpoint $\theta_0$ do mesmo
-alvo, semente e grupo, e ajusta todas as camadas com a taxa de aprendizado, o tamanho de
-lote e o otimizador do lock, com estado de otimizador novo (M-8c); cada fold interno e o
-refit partem dos mesmos pesos pré-treinados. O ensemble dos checkpoints dos folds (estratégia~C) entra apenas como análise de
-sensibilidade dos modelos local e de fine-tuning; no zero-shot ela não se aplica, pois
-cada semente tem um único checkpoint pré-treinado.
-\textbf{(C)}~\texttt{test(D)} é aberto uma única vez, após o lock do protocolo v6, e
-nenhum resultado de teste retorna a decisões de treinamento ou de seleção. Os modelos
-local e de fine-tuning são avaliados em \texttt{test(D)} na condição
-\texttt{orig-common-v1}. A avaliação zero-shot aplica $\theta_0$ ao teste \texttt{recon}
-de $D$, sem ajuste de pesos em $D$, e não acrescenta etapa de treino; o teste
-\texttt{orig-common-v1} entra como sensibilidade, nos positivos compartilhados. Na matriz,
-(1)~fine-tuning $\times$ local, dentro de cada grupo, é descritivo e pergunta se o pré-treino com dados
-de outros organismos acrescenta valor ao treino no alvo; (2)~G3 $\times$ G1, ambos com
-fine-tuning, é o contraste primário (família de Holm com E3) e pergunta se o CapsProm supera o CNNProm sob o mesmo
-protocolo de transferência; (3)~G3 $\times$ G1 em zero-shot é a avaliação secundária e mede até que ponto
-os pesos pré-treinados generalizam para o alvo sem ajuste local. O pré-treino seleciona
-sua época apenas no pool; para o G3, porém, a arquitetura já foi escolhida com os folds
-internos de $D$. Por isso, zero-shot descreve a ausência de ajuste dos pesos em $D$, sem
-implicar que a arquitetura tenha sido selecionada independentemente de $D$. Regras de
-referência: R-163, R-173, R-181, R-183, R-185, R-186, R-189, R-214, R-219, R-232 e R-379.}
+\caption[Pre-training outside the target cluster, training on the target, and experimental contrasts]{%
+Data flows, training decisions, and experimental contrasts of the cross-organism transfer
+protocol. $D$ is the target dataset; $C$, the dependency cluster to which $D$ belongs;
+$\theta_0(D, s, g)$, the pretrained checkpoint for target $D$, seed $s$, and model $g$, which
+is the tuned CapsProm or CNNProm. The protocol is symmetric between the two models: both
+follow the same paths, each with its own architecture. Solid blue arrows show the flow of data
+or trained models; hollow orange arrows, weight transfer; dashed purple arrows, the passing of
+a configuration or exclusion rule. Hatched bars mark barriers.
+\textbf{(A)}~\texttt{pool(C)} gathers the training partitions of the donor datasets outside
+$C$, among the 36 eligible, as reconstructed datasets with genomic GC-matched negatives. Test
+partitions and source-provided negatives do not enter the pool. The exclusion $E(C)$ removes
+from the pool every record that neighbors any record of $C$, training or test; proximity to
+$C$ serves only as an exclusion criterion. The pool holds about 200,000 records, 84--88\% of
+them from iPro-MP. Pre-training uses only the five inner folds of the pool itself: a single
+fit trains on P1--P4 and keeps the checkpoint with the best MCC on P0, without refit, with at
+most 20 epochs and patience~5, a declared deviation from the recipe of panel~B. Only the
+architecture configuration passes from the target: for the tuned CapsProm, the one set by the
+inner search on $D$; for CNNProm, the published architecture applicable to $D$. No sample or
+weight trained on $D$ follows this path. The architecture is the same in pre-training and
+fine-tuning for each model, which allows the weights to be transferred. The result is one
+checkpoint per target, seed, and model; targets of $C$ with identical selected configurations
+share one pre-training per seed. Each of the 10 seeds repeats the whole flow, pre-training
+included.
+\textbf{(B)}~The local and fine-tuning paths start from \texttt{train(D)}, from the published
+datasets with the source-provided negatives, and follow the same recipe: five inner folds of
+$D$ (D0--D4), at most 50 epochs, patience 15, and the epoch set to the lower median of the
+best epochs of the folds, followed by a final refit on all of \texttt{train(D)} at the
+selected epoch. The rule is shared, but each path selects its own epoch
+($\hat{e}_{\mathrm{FT}}$, $\hat{e}_{\mathrm{loc}}$), and the two may differ. The local path
+starts from random initialization; fine-tuning starts from the checkpoint $\theta_0$ of the
+same target, seed, and model, and adjusts all layers with the learning rate, batch size, and
+optimizer of the selected configuration, with a fresh optimizer state; every inner fold and
+the refit start from the same pretrained weights. The ensemble of the fold checkpoints enters
+only as a sensitivity analysis of the local and fine-tuned models; it does not apply to
+leave-one-cluster-out evaluation, because each seed has a single pretrained checkpoint.
+\textbf{(C)}~\texttt{test(D)} is opened once, after the preregistered protocol was fixed, and
+no test result returns to training or selection decisions. The local and fine-tuned models
+are evaluated on \texttt{test(D)} of the published datasets. Leave-one-cluster-out evaluation
+applies $\theta_0$ to the reconstructed test set of $D$, without fitting weights on $D$, and
+adds no training step; the published test set enters as a sensitivity analysis, on the shared
+positives. In the matrix, (1)~fine-tuning $\times$ local, for each model, is descriptive and
+asks whether pre-training on data from other organisms adds value to training on the target;
+(2)~tuned CapsProm $\times$ CNNProm, both fine-tuned, is the primary contrast of
+Experiment~9, in the same Holm family as Experiment~2, and asks whether CapsProm outperforms
+CNNProm under the same transfer protocol; (3)~tuned CapsProm $\times$ CNNProm in
+leave-one-cluster-out evaluation is the secondary contrast of Experiment~10 and measures how
+far the pretrained weights generalize to the target without local fitting. Pre-training
+selects its epoch on the pool only; for the tuned CapsProm, however, the architecture was
+already chosen with the inner folds of $D$. Leave-one-cluster-out evaluation therefore
+describes the absence of weight fitting on $D$, without implying that the architecture was
+selected independently of $D$.}

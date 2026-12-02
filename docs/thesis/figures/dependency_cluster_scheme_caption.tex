@@ -8,25 +8,23 @@
 %     \input{figures/dependency_cluster_scheme_caption.tex}
 %     \label{fig:dependency-cluster-scheme}
 %   \end{figure}
-\caption[Clusters de dependência entre datasets]{%
-Clusters de dependência entre datasets, as unidades da inferência estatística.
-\textbf{(A)}~Uma regra declarada antes de qualquer contagem de vínculos põe no mesmo
-cluster os datasets que compartilham cepa ou espécie. Os 36 datasets de 81~nt formam
-24 clusters, com 30 alvos primários; seis coleções do iPro-MP de organismos já presentes
-entram só em análises de sensibilidade. A busca de vizinhos entre datasets, de todos
-contra todos nas duas identidades (correspondência exata, complemento reverso, Hamming
-$\leq 16$ e MMseqs2 com identidade e cobertura $\geq 0{,}80$), não funde clusters: os
-vínculos observados são tratados por registro, na exclusão $E(C)$ que retira do pool de
-pré-treino os vizinhos de qualquer registro do cluster-alvo $C$. Das 110.038 arestas entre
-datasets, 7.471 ligam clusters diferentes, e cada pool perde no máximo 0,23\% dos
-registros.
-\textbf{(B)}~Composição dos 24 clusters. Cada ponto é um dataset, colorido pela fonte
-(CNNProm, CDBProm ou iPro-MP); pontos vazados são as coleções de sensibilidade, que não
-são alvos. Seis clusters têm mais de um dataset, e 18 datasets formam um cluster cada.
-Linhas tracejadas ligam espécies do mesmo gênero em clusters diferentes
-(\textit{Corynebacterium}, \textit{Pseudomonas} e \textit{Staphylococcus}), mantidas
-separadas e tratadas pela exclusão por registro.
-\textbf{(C)}~Os cinco datasets eucarióticos de 251~nt formam três clusters, um por
-organismo. Por ficarem abaixo do mínimo de dez clusters, seus resultados são apenas
-descritivos; o pré-treino de cada alvo usa os outros dois clusters. Regras de referência:
-R-121, R-157, R-158, R-214, R-219 e R-260; achado F-207.}
+\caption[Dependency clusters between datasets]{%
+Dependency clusters between datasets, the units of statistical inference.
+\textbf{(A)}~A rule declared before any link was counted places datasets that share a strain
+or species in the same cluster. The 36 datasets of 81~bp form 24 clusters, with 30 primary
+targets; six iPro-MP collections of organisms already present enter only sensitivity
+analyses. The neighbor search across datasets, all pairs in both dataset variants (exact
+match, reverse complement, Hamming distance $\leq 16$, and MMseqs2 with identity and
+coverage $\geq 0.80$), does not merge clusters: the observed links are handled per record,
+by the exclusion $E(C)$ that removes from the pre-training pool the neighbors of any record of
+the target cluster $C$. Of the 110,038 edges between datasets, 7,471 link different
+clusters, and each pool loses at most 0.23\% of its records.
+\textbf{(B)}~Composition of the 24 clusters. Each dot is a dataset, colored by source
+(CNNProm, CDBProm, or iPro-MP); hollow dots are the sensitivity collections, which are not
+targets. Six clusters hold more than one dataset, and 18 datasets form a cluster each.
+Dashed lines link species of the same genus in different clusters
+(\textit{Corynebacterium}, \textit{Pseudomonas}, and \textit{Staphylococcus}), which are kept
+apart and handled by the record-level exclusion.
+\textbf{(C)}~The five eukaryotic datasets of 251~bp form three clusters, one per organism.
+Because they fall below the minimum of ten clusters, their results are descriptive only;
+pre-training for each target uses the other two clusters.}

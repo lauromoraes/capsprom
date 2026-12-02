@@ -12,6 +12,41 @@ use, and labels follow `docs/nomenclature.md` and the notation of
 `specs/academic_writing_spec.md`. When a figure cannot show something legibly,
 the figure changes, not the text (see Contingency).
 
+## Figure Nomenclature
+
+Figures and captions use the thesis terms of `docs/nomenclature.md`. Internal codes
+(`docs/glossary.md`) never appear in a figure or caption; the traceability appendix maps
+them. The table fixes the label for each code that the schematics use; when space is short,
+a figure may use the short form if the caption or a legend spells it out once.
+
+| Code | Figure label | Short form |
+|---|---|---|
+| G0 | classical baselines | — |
+| G1 | CNNProm | — |
+| G2a | parameter-matched CNN | matched CNN |
+| G2b | tuned CNN | — |
+| G3 | tuned CapsProm | — |
+| E-number (E3, E6, …) | "Experiment n" with the thesis number (glossary: thesis numbering) | Exp. n |
+| `orig-common-v1`, orig | published datasets | published |
+| `recon` | reconstructed datasets | reconstructed |
+| `genomic_gc_matched`, genomic controls | genomic GC-matched negatives | GC-matched negatives |
+| source negatives | source-provided negatives | — |
+| lock, locked configuration | selected configuration | selection |
+| frozen space | fixed search space | — |
+| screening (Sobol) | preliminary screening | — |
+| zero-shot | leave-one-cluster-out evaluation | leave-one-cluster-out |
+| canonicalization | harmonization | — |
+| strict-DNA | ACGT-only | — |
+| group-safe split, partition by group | grouped split | — |
+| final fit | final refit | refit |
+| rule A, rule B, strategy A/C, rule C1 | the rule itself, in words (e.g. "fewest parameters within δ of the best") | — |
+| protocol v6, contract v3, manifest v5 | preregistered protocol; otherwise omit | — |
+| R-nnn, M-n, F-nnn | omitted (traceability appendix) | — |
+| nt | bp (81-bp window when used as an adjective) | — |
+
+A code that is missing here gets its row before it is drawn, with the term taken from
+`docs/nomenclature.md` or proposed there first.
+
 ## Language
 
 Figure labels, legends, and captions are in English, like the thesis text.
@@ -234,7 +269,7 @@ the thesis:
 
 | Figure | Change needed |
 |---|---|
-| transfer protocol, dataset construction, dependency cluster scheme, model construction | already in Latin Modern; translate labels and captions to English; set variables and Greek letters in italic as in the text (now upright); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
+| transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, and figure nomenclature done in figures and captions; transfer and model construction: figure plus caption exceed one page (LaTeX "Dimension too large"), split the caption; set variables and Greek letters in italic as in the text (now upright); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
 | `promoter_dl_pipeline` (chapter 7) | rebuild on `schematic_svg.py`; prints at about 3.5 pt today |
 | five TikZ diagrams in chapter 5 | remove `scale`/`transform shape` (text prints at 4.6–6.1 pt with overlaps) and use the shared styles |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |

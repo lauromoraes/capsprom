@@ -9,42 +9,46 @@
 %     \input{figures/model_construction_flow_caption.tex}
 %     \label{fig:model-construction-flow}
 %   \end{figure}
-\caption[Construção, teste e avaliação dos modelos no cenário local]{%
-Construção, teste e avaliação dos modelos no cenário local, para um dataset-alvo $D$. O
-cenário de transferência e o zero-shot têm figura própria. Setas contínuas indicam fluxo de
-dados ou de modelos; setas tracejadas roxas, configuração derivada de um lock ou fixada pela
-publicação. Etiquetas tracejadas marcam escores usados apenas para decisões, que não são
-reportados como desempenho; só as métricas do teste são reportadas.
-\textbf{(A)}~Todos os grupos leem apenas \texttt{train(D)}, na condição
-\texttt{orig-common-v1} com os negativos da fonte, e os mesmos cinco folds internos
-agrupados por homologia (D0--D4). No G3 (CapsProm), um screening de 64 configurações Sobol,
-com semente 42 e avaliação no fold~0, congela o espaço de busca pela regra~A de parcimônia
-($\delta = 0{,}01$). Uma busca TPE com $K = 50$ trials, $S = 10$ trials iniciais sem poda e
-poda por folds (degraus de 2, 4 e 5 folds) maximiza o MCC interno médio no limiar 0,5. O
-lock segue a regra~B: o trial completo com menos parâmetros treináveis entre os que ficam a
-até $\delta$ do melhor. O G2a (CNN pareada) é derivado do lock do G3, com o mesmo stem e a
-mesma convolução primária, sem cápsulas e com número de parâmetros pareado; as ablações
-E8--E10 (roteamento uniforme, representações e fusão) também partem do lock. O G0
-(regressão logística e XGBoost, com atributos $k = 3$ e R4b) percorre uma grade exaustiva;
-o lock de cada família é o membro mais barato a até 0,005 do melhor, e o melhor membro é
-escolhido pelo MCC interno. O G1 (CNNProm) não tem busca: usa \texttt{cnnprom\_table2}
-quando o artigo traz a linha de $D$ e, caso contrário, \texttt{cnnprom\_usual} (regra C1).
-\textbf{(B)}~Cada lock é ajustado com 10 sementes. Nos modelos neurais, a época $\hat{e}$ é a
-mediana inferior das melhores épocas dos cinco folds (teto de 50 épocas, paciência de 15), e
-o refit em todo \texttt{train(D)} guarda os pesos da última época (estratégia~A); o G0 é
-reajustado diretamente. O ensemble dos checkpoints dos folds (estratégia~C) é uma análise
-de sensibilidade. O calibrador e o limiar secundário vêm das predições fora do fold no
-treino, nunca do teste. Cada modelo neural soma $10 \times (5 + 1) = 60$ ajustes por
-dataset.
-\textbf{(C)}~\texttt{test(D)} é aberto uma única vez, só para configurações travadas, após
-o lock do protocolo v6. As métricas são calculadas por semente: MCC no limiar 0,5 (métrica
-primária), AUROC, Brier, log-loss e ECE. Cada dataset contribui com a mediana das diferenças
-de MCC pareadas por semente; cada cluster de dependência, com a mediana de seus datasets.
-Com pelo menos dez clusters, um teste de Wilcoxon bilateral entre clusters, com IC por
-bootstrap de clusters, compara dois modelos, e a correção de Holm ($\alpha = 0{,}05$) é
-aplicada dentro de cada família predeclarada. A família primária contém E3 (G3 $\times$ G1)
-e E6 (transferência); a secundária, E4 (G3 $\times$ G2a), E5 (G3 $\times$ melhor membro do
-G0) e E7 (zero-shot). O contraste do G3 com a configuração de referência e as ablações
-E8--E10 são descritivos: efeito com IC, sem valor-p. Um E3 positivo indica que o CapsProm
-buscado sob este protocolo supera a arquitetura publicada; a atribuição do efeito às
-cápsulas depende de E4. Regras de referência: R-189, R-205 (M-17), R-376 e R-379 (M-16).}
+\caption[Building, testing, and evaluating the models in the local setting]{%
+Building, testing, and evaluating the models in the local setting, for a target dataset
+$D$. Cross-organism transfer and leave-one-cluster-out evaluation have their own figure.
+Solid arrows show the flow of data or models; dashed purple arrows, a configuration derived
+from a selected configuration or fixed by the publication. Dashed tags mark scores used only
+for decisions, which are not reported as performance; only the test metrics are reported.
+\textbf{(A)}~Every model reads only \texttt{train(D)}, from the published datasets with the
+source-provided negatives, and the same five inner folds grouped by homology (D0--D4). For
+the tuned CapsProm, a preliminary screening of 64 Sobol configurations, with seed 42 and
+evaluation on fold~0, fixes the search space by a parsimony rule with tolerance
+$\delta = 0.01$. A TPE search with $K = 50$ trials, $S = 10$ initial trials without pruning,
+and pruning over folds (steps of 2, 4, and 5 folds) maximizes the mean inner MCC at threshold
+0.5. The selected configuration is the complete trial with the fewest trainable parameters
+among those within $\delta$ of the best. The parameter-matched CNN is derived from that
+configuration, with the same stem and the same primary convolution, without capsules and
+with a matched parameter count; the ablations (uniform routing, representations, and fusion)
+also start from it. The classical baselines (logistic regression and XGBoost on 3-mer
+frequencies, GC content, and skew) run an exhaustive grid; the selected configuration of each
+family is the cheapest member within 0.005 of the best, and the best member is chosen by
+inner MCC. CNNProm has no search: it uses the architecture that Table~2 of the original paper
+lists for the collection of $D$ and, when the table has no such row, the architecture given in
+the paper's text.
+\textbf{(B)}~Each selected configuration is fitted with 10 seeds. For neural models, the epoch
+$\hat{e}$ is the lower median of the best epochs of the five folds (at most 50 epochs,
+patience 15), and the final refit on all of \texttt{train(D)} keeps the last-epoch weights;
+the classical baselines are refitted directly. The ensemble of the fold checkpoints is a
+sensitivity analysis. The calibrator and the secondary threshold come from out-of-fold
+predictions on the training set, never from the test set. Each neural model totals
+$10 \times (5 + 1) = 60$ fits per dataset.
+\textbf{(C)}~\texttt{test(D)} is opened once, only for selected configurations, after the
+preregistered protocol was fixed. Metrics are computed per seed: MCC at threshold 0.5 (primary
+metric), AUROC, Brier score, log-loss, and ECE. Each dataset contributes the median of the
+paired MCC differences over seeds; each dependency cluster, the median of its datasets. With
+at least ten clusters, a two-sided Wilcoxon test across clusters, with a cluster bootstrap CI,
+compares two models, and the Holm correction ($\alpha = 0.05$) is applied within each
+predeclared family. The primary family holds Experiment~2 (tuned CapsProm against CNNProm)
+and Experiment~9 (cross-organism transfer); the secondary, Experiment~3 (against the
+parameter-matched CNN), the comparison with the best classical baseline in Experiment~4, and
+Experiment~10 (leave-one-cluster-out evaluation). The comparison with the reference
+architecture in Experiment~4 and the ablations of Experiments~5--7 are descriptive: effect
+with CI, no p-value. A positive Experiment~2 means that the CapsProm tuned under this protocol
+outperforms the published architecture; attributing the effect to the capsules depends on
+Experiment~3.}

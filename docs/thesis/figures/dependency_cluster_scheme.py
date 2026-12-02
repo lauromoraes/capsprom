@@ -4,7 +4,7 @@
 Sister figure of dataset_construction_flow.py. Cluster membership follows
 configs/dataset_dependency_manifest_v5.yaml restricted to the 36 datasets of eligibility
 manifest v7; the eukaryotic clusters follow specs/eukaryotic_protocol.md. Labels are in
-Portuguese because the figure goes into the thesis; the caption lives in
+English, like the thesis text; the caption lives in
 dependency_cluster_scheme_caption.tex. Drawing helpers: schematic_svg.py.
 
 Usage: python dependency_cluster_scheme.py
@@ -20,7 +20,7 @@ SOURCE = {"cnn": NAVY, "cdb": TEAL, "ipro": ORANGE}
 
 # (cluster label, [(species label, source, primary target?)])
 CLUSTERS = [
-    ("Entéricas", [("*E. coli*", "cnn", True), ("*K. pneumoniae*", "cdb", True),
+    ("Enterobacteria", [("*E. coli*", "cnn", True), ("*K. pneumoniae*", "cdb", True),
                    ("*S.* Typhimurium", "cdb", True), ("*E. coli* K-12 MG1655", "ipro", False),
                    ("*S. flexneri* 5a M90T", "ipro", False)]),
     ("*Campylobacter*", [("*C. jejuni* RM1221", "ipro", True), ("*C. jejuni* 81116", "ipro", True),
@@ -43,7 +43,7 @@ assert sum(len(m) for _, m in CLUSTERS) + len(SINGLETONS) == 36
 assert len(CLUSTERS) + len(SINGLETONS) == 24
 assert sum(p for _, m in CLUSTERS for *_, p in m) + len(SINGLETONS) == 30
 
-begin(W, H, "CapsProm: clusters de dependência entre datasets")
+begin(W, H, "CapsProm: dependency clusters between datasets")
 
 
 def dot(cx, cy, color, filled=True):
@@ -61,36 +61,36 @@ for i, (name, key) in enumerate((("CNNProm", "cnn"), ("CDBProm", "cdb"), ("iPro-
     dot(20 + i * 86, 20, SOURCE[key])
     text(30 + i * 86, 24, name)
 dot(278, 20, GRAY, filled=False)
-text(288, 24, "coleção só de sensibilidade (não é alvo)")
+text(288, 24, "sensitivity-only collection (not a target)")
 link(14, 42, 40, 42)
-text(46, 46, "mesmo gênero em clusters diferentes: vínculo tratado por registro, sem fundir clusters")
+text(46, 46, "same genus in different clusters: link handled per record, clusters not merged")
 add(f'<line x1="10" y1="56" x2="630" y2="56" stroke="{PANEL_LINE}" stroke-width="1"/>')
 
 # ---------------------------------------------------------------- panel A
-panel(64, 272, "A", "Regra de agrupamento e exclusão por registro", width=PW)
+panel(64, 272, "A", "Grouping rule and record-level exclusion", width=PW)
 
-box(18, 96, 120, 66, "36 datasets", ["procarióticos", "de 81 nt"], fill=L_TEAL, stroke=TEAL)
+box(18, 96, 120, 66, "36 datasets", ["prokaryotic", "81 bp"], fill=L_TEAL, stroke=TEAL)
 data_flow([(138, 129), (166, 129)])
-box(166, 96, 236, 66, "Regra declarada a priori", ["mesma cepa ou espécie → mesmo cluster,",
-                                                     "fixada antes das contagens de vínculos"])
+box(166, 96, 236, 66, "Rule declared a priori", ["same strain or species → same cluster,",
+                                                   "fixed before counting links"])
 data_flow([(402, 129), (430, 129)])
-box(430, 96, 192, 66, "24 clusters", ["30 alvos primários", "6 coleções de sensibilidade"],
+box(430, 96, 192, 66, "24 clusters", ["30 primary targets", "6 sensitivity collections"],
     fill=L_TEAL, stroke=TEAL)
 
-box(18, 180, 262, 82, "Busca de vizinhos entre datasets",
-    ["todos contra todos, nas duas identidades", "exato, complemento reverso, Hamming ≤ 16",
-     "MMseqs2: identidade e cobertura ≥ 0,80"], fill="#FFFFFF", stroke=PURPLE, dash="5 3")
+box(18, 180, 262, 82, "Neighbor search across datasets",
+    ["all pairs, in both dataset variants", "exact, reverse complement, Hamming ≤ 16",
+     "MMseqs2: identity and coverage ≥ 0.80"], fill="#FFFFFF", stroke=PURPLE, dash="5 3")
 config_flow([(280, 221), (430, 221)])
-text(355, 214, "vínculos observados", anchor="middle", color=PURPLE, style="italic")
-text(355, 236, "não fundem clusters", anchor="middle", color=PURPLE, style="italic")
+text(355, 214, "observed links", anchor="middle", color=PURPLE, style="italic")
+text(355, 236, "do not merge clusters", anchor="middle", color=PURPLE, style="italic")
 data_flow([(526, 162), (526, 180)])
-text(532, 175, "define C", color=GRAY, style="italic")
-box(430, 180, 192, 82, "Exclusão E(C) por registro", ["110.038 arestas entre datasets,",
-                                                       "7.471 entre clusters;", "cada pool(C) perde ≤ 0,23%"])
+text(532, 175, "defines C", color=GRAY, style="italic")
+box(430, 180, 192, 82, "Record-level exclusion E(C)", ["110,038 cross-dataset edges,",
+                                                         "7,471 across clusters;", "each pool(C) loses ≤ 0.23%"])
 barrier(430, 180, 6, 82)
 
 # ---------------------------------------------------------------- panel B
-panel(284, 676, "B", "Os 24 clusters dos 36 datasets de 81 nt", width=PW)
+panel(284, 676, "B", "The 24 clusters of the 36 datasets of 81 bp", width=PW)
 
 CW, GAP = 192, 14
 card_pos = {}
@@ -110,7 +110,7 @@ for k, (name, members) in enumerate(CLUSTERS):
 SW, SH, SG, SY = 143.5, 22, 10, 500
 chip_pos = []
 # Label sits in the empty end of the last chip row, clear of the same-genus links.
-text(18 + 2 * (SW + SG) + 8, SY + 4 * 30 + 16, "← clusters de um único dataset · 18", size=HEAD, weight="bold")
+text(18 + 2 * (SW + SG) + 8, SY + 4 * 30 + 16, "← one-dataset clusters · 18", size=HEAD, weight="bold")
 for i, (label, src) in enumerate(SINGLETONS):
     col, row = i % 4, i // 4
     x, y = 18 + col * (SW + SG), SY + row * 30
@@ -127,12 +127,10 @@ link(x1 + SW, y1 + SH / 2, x2, y1 + SH / 2)
 (x3, y3), (_, y4) = chip_pos[3], chip_pos[7]
 link(x3 + SW / 2, y3 + SH, x3 + SW / 2, y4)
 
-text(18, 668, "Clusters: manifesto de dependência v5 (R-157, R-158). Exclusão: contrato v3 (R-214, R-219), "
-              "F-207.", color=MUTED)
 
 # ---------------------------------------------------------------- panel C
-panel(688, 780, "C", "Eucariotos, 251 nt: 3 clusters, apenas descritivos", width=PW)
-EUK = [("Humano", ["sem TATA"]), ("Camundongo", ["TATA", "sem TATA"]), ("*Arabidopsis*", ["TATA", "sem TATA"])]
+panel(688, 780, "C", "Eukaryotes, 251 bp: 3 clusters, descriptive only", width=PW)
+EUK = [("Human", ["non-TATA"]), ("Mouse", ["TATA", "non-TATA"]), ("*Arabidopsis*", ["TATA", "non-TATA"])]
 for k, (name, members) in enumerate(EUK):
     x = 18 + k * 124
     rect(x, 718, 116, 52, fill="#FFFFFF", stroke=BOX_LINE, rx=5)
@@ -140,7 +138,7 @@ for k, (name, members) in enumerate(EUK):
     for i, m in enumerate(members):
         dot(x + 14, 746.4 + i * 13.5, SOURCE["cnn"])
         text(x + 24, 750 + i * 13.5, m, color=INK)
-lines(392, 730, ["Abaixo do mínimo de 10 clusters (R-121):", "sem inferência confirmatória. O pré-treino",
-                 "de cada alvo usa os outros dois clusters (R-260)."], color=GRAY)
+lines(392, 730, ["Below the minimum of 10 clusters:", "no confirmatory inference. Pre-training for",
+                 "each target uses the other two clusters."], color=GRAY)
 
-save(HERE, "dependency_cluster_scheme", W, H, "CapsProm: clusters de dependência")
+save(HERE, "dependency_cluster_scheme", W, H, "CapsProm: dependency clusters")
