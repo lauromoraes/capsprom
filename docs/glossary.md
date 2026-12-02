@@ -2,7 +2,7 @@
 
 Internal codes stay as stable identifiers: they appear in versioned contracts, state paths,
 hashes, and MLflow runs, so they are never renamed. This file gives each one a readable name.
-Definitions live in the cited spec; this page only translates.
+Definitions live in the cited spec; this page only translates. Thesis wording follows [nomenclature.md](nomenclature.md).
 
 **Usage rule.** In chat, reports, and notes, write the readable name first and the code in
 parentheses on first mention, e.g. "the stem normalization pilot (N0, F1)". The thesis uses
@@ -12,10 +12,10 @@ readable names only; codes appear only in its traceability appendix.
 
 | Code | Readable name | Meaning |
 | --- | --- | --- |
-| G0 | Classical floor | Logistic regression and XGBoost on k-mer and GC features, grid-tuned per dataset |
-| G1 | Published CNNProm | CNNProm as published, not tuned |
-| G2a | Matched CNN | A CNN derived from the CapsProm lock with the same stem and parameter count (rule D3) |
-| G2b | Searched CNN | A CNN in the CNNProm family searched under the same budget; revived as the global CNN of E16 (M-19) |
+| G0 | Classical baselines | Logistic regression and XGBoost on k-mer and GC features, grid-tuned per dataset |
+| G1 | CNNProm | CNNProm architecture as published, reimplemented and not tuned |
+| G2a | Parameter-matched CNN | A CNN derived from the CapsProm lock with the same stem and parameter count (rule D3) |
+| G2b | Tuned CNN | A CNN in the CNNProm family searched under the same budget; revived as the global CNN of E16 (M-19) |
 | G3 | Tuned CapsProm | CapsProm searched per dataset over the frozen space |
 | lock | Selected configuration | The configuration a search locks for a dataset |
 
@@ -24,13 +24,13 @@ readable names only; codes appear only in its traceability appendix.
 | Code | Readable name | Question |
 | --- | --- | --- |
 | E0 | E. coli pilot replication | Does the pipeline reproduce pilot hypotheses H1 to H4? |
-| E1 | Classical floor | What does the cheap classical floor reach, and at what cost? |
+| E1 | Classical baselines | What does the cheap classical floor reach, and at what cost? |
 | E2 | CapsProm screening | Which CapsProm axes matter, and in which ranges? |
 | E3 | CapsProm versus CNNProm, local (primary) | Does tuned CapsProm beat published CNNProm per dataset? |
 | E4 | Capsules beyond the stem | Does tuned CapsProm beat the matched CNN? |
 | E5 | Search gain and floor gain | What does the search buy over the reference, and over the classical floor? |
 | E6 | Cross-organism transfer (primary) | Does data from other organisms help beyond the target's own? |
-| E7 | Zero-shot generalization | Does a pretrained model hold on an unseen cluster? |
+| E7 | Leave-one-cluster-out evaluation | Does a pretrained model hold on an unseen cluster? |
 | E8 | Routing ablation | Is routing by agreement doing work (dynamic against uniform)? |
 | E9 | Token representation | Does a learned or physicochemical representation help? |
 | E10 | Second input and fusion | Does a second input help, and does the fusion point matter? |
@@ -66,8 +66,8 @@ readable names only; codes appear only in its traceability appendix.
 | Code | Readable name |
 | --- | --- |
 | `recon` | Reconstructed datasets with genomic GC-matched negatives (36 builds) |
-| `orig-common-v1` | Original published datasets, common scope |
-| canonical-v3 | Legacy canonicalization (18 datasets); historical, not confirmatory |
+| `orig-common-v1` | Published datasets, common scope |
+| canonical-v3 | Legacy harmonized datasets (18 datasets); historical, not confirmatory |
 | C, pool(C), E(C) | Organism cluster; the training pool outside it; its exclusion ledger |
 
 ## Record prefixes

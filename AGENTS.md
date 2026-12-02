@@ -12,6 +12,7 @@
 
 - Write the readable name first and the internal code in parentheses on first mention (e.g. "the stem normalization pilot (N0, F1)"); keep research log references (R-nnn) at the end of the sentence.
 - Use [docs/glossary.md](docs/glossary.md) for readable names; add an entry there when a new experiment, pilot, arm, or prefix is introduced.
+- Use the terms fixed in [docs/nomenclature.md](docs/nomenclature.md) in the thesis and reports; propose a change there before coining a new term.
 - In the thesis, use readable names only and describe the final protocol without internal version numbers; internal codes, hashes, and run identifiers belong only in its traceability appendix.
 
 ## Required Validation
