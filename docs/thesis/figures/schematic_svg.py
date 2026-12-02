@@ -20,8 +20,19 @@ INK, GRAY, MUTED = "#1E2833", "#4E5B68", "#6B7784"
 NAVY, ORANGE, PURPLE, RED, TEAL = "#1F3B5C", "#C25E12", "#6A4C93", "#9B2C2C", "#1F7A70"
 PANEL_BG, PANEL_LINE, BOX_LINE = "#F5F7F9", "#CDD5DD", "#8C99A6"
 L_ORANGE, L_TEAL, L_PURPLE, L_GRAY = "#FBEBDD", "#E0F0EE", "#EEE9F5", "#EDF0F3"
-SANS = "Arial, Helvetica, Liberation Sans, sans-serif"
-MONO = "Consolas, DejaVu Sans Mono, Liberation Mono, monospace"
+# Latin Modern, as in the thesis text; LM Math supplies Greek letters and symbols per glyph.
+TEXT = "'LM Roman', 'LM Math', serif"
+MONO = "'LM Mono', 'LM Math', monospace"
+FONT_FILES = [  # (family, weight, style, TeX Live file)
+    ("LM Roman", "normal", "normal", "lmroman10-regular.otf"),
+    ("LM Roman", "bold", "normal", "lmroman10-bold.otf"),
+    ("LM Roman", "normal", "italic", "lmroman10-italic.otf"),
+    ("LM Roman", "bold", "italic", "lmroman10-bolditalic.otf"),
+    ("LM Mono", "normal", "normal", "lmmono10-regular.otf"),
+    ("LM Mono", "bold", "normal", "lmmonolt10-bold.otf"),
+    ("LM Mono", "normal", "italic", "lmmono10-italic.otf"),
+    ("LM Math", "normal", "normal", "latinmodern-math.otf"),
+]
 
 BODY, HEAD, TITLE = 10.5, 11.5, 13.0
 LEAD = 13.5
@@ -58,7 +69,7 @@ def rich(s, size):
     return "".join(parts)
 
 
-def text(x, y, s, size=BODY, color=INK, weight="normal", anchor="start", style="normal", family=SANS, extra=""):
+def text(x, y, s, size=BODY, color=INK, weight="normal", anchor="start", style="normal", family=TEXT, extra=""):
     add(f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" fill="{color}" '
         f'font-weight="{weight}" font-style="{style}" text-anchor="{anchor}" {extra}>{rich(s, size)}</text>')
 
@@ -161,6 +172,21 @@ def panel(y0, y1, letter, title, width=588):
     text(38, y0 + 19, title, size=TITLE, weight="bold", color=NAVY)
 
 
+def font_faces():
+    """@font-face rules pointing at the TeX Live files (located with kpsewhich)."""
+    # shortcut: the SVG embeds this machine's file:// paths, so other machines fall back to
+    # system serif fonts when viewing the SVG; regenerate the figure there to fix it.
+    if shutil.which("kpsewhich") is None:
+        sys.exit("kpsewhich not found: a TeX Live installation provides the Latin Modern fonts")
+    files = [f for *_, f in FONT_FILES]
+    found = subprocess.run(["kpsewhich", *files], capture_output=True, text=True).stdout.split()
+    paths = {Path(p).name: Path(p) for p in found}
+    if missing := [f for f in files if f not in paths]:
+        sys.exit(f"Latin Modern files not found by kpsewhich: {missing}")
+    return "".join(f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};"
+                   f"src:url('{paths[f].resolve().as_uri()}')}}" for fam, w, st, f in FONT_FILES)
+
+
 def begin(width, height, title):
     """Start a new figure: SVG header, arrow markers, white page."""
     out.clear()
@@ -169,6 +195,7 @@ def begin(width, height, title):
         f'height="{PRINT_WIDTH_MM * height / width:.2f}mm" viewBox="0 0 {width} {height}">')
     add(f"<title>{html.escape(title)}</title>")
     add("<defs>")
+    add(f"<style>{font_faces()}</style>")
     for col, mid in MARKERS.items():
         add(f'<marker id="{mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" '
             f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" '

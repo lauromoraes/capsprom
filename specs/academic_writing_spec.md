@@ -131,6 +131,9 @@ Captions for feature diagrams should state:
 
 ## Figure and Table Reference Rule
 
+Engines, legibility, typography, color, and templates for thesis figures are
+fixed in `specs/thesis_figure_spec.md`.
+
 No figure, table, chart, diagram, or other floating visual artifact may appear
 without being introduced and referenced in the surrounding text.
 

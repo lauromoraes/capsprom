@@ -1,0 +1,37 @@
+% Shared palette and TikZ styles for thesis figures (specs/thesis_figure_spec.md).
+% Hex values match docs/thesis/figures/schematic_svg.py and plot_style.py.
+\definecolor{figink}{HTML}{1E2833}
+\definecolor{figgray}{HTML}{4E5B68}
+\definecolor{figmuted}{HTML}{6B7784}
+\definecolor{fignavy}{HTML}{1F3B5C}
+\definecolor{figpurple}{HTML}{6A4C93}
+\definecolor{figorange}{HTML}{C25E12}
+\definecolor{figred}{HTML}{9B2C2C}
+\definecolor{figteal}{HTML}{1F7A70}
+\definecolor{figpanel}{HTML}{F5F7F9}
+\definecolor{figpanelline}{HTML}{CDD5DD}
+\definecolor{figboxline}{HTML}{8C99A6}
+\definecolor{figlorange}{HTML}{FBEBDD}
+\definecolor{figlteal}{HTML}{E0F0EE}
+\definecolor{figlpurple}{HTML}{EEE9F5}
+\definecolor{figlgray}{HTML}{EDF0F3}
+% Nucleotides, as in the sequence logos.
+\definecolor{nucA}{HTML}{2CA02C}
+\definecolor{nucC}{HTML}{1F77B4}
+\definecolor{nucG}{HTML}{FF7F0E}
+\definecolor{nucT}{HTML}{D62728}
+
+% Text sizes: \footnotesize (10 pt) for labels, \scriptsize (8 pt) as the floor.
+% Never combine with scale or transform shape (7 pt printed minimum).
+\tikzset{
+  fig box/.style={rectangle, rounded corners=2pt, draw=figboxline, fill=white,
+    text=figink, align=center, font=\footnotesize, inner sep=4pt, line width=0.6pt},
+  fig output/.style={fig box, rounded corners=0pt, draw=figink},
+  fig panel/.style={rectangle, rounded corners=4pt, draw=figpanelline, fill=figpanel},
+  fig note/.style={text=figmuted, font=\scriptsize, align=center},
+  fig nuc/.style={rectangle, draw=figboxline, fill=nuc#1!25, text=figink,
+    minimum width=5mm, minimum height=5mm, inner sep=0pt, font=\footnotesize},
+  fig data/.style={-{Latex[length=2mm]}, draw=fignavy, line width=0.9pt},
+  fig config/.style={-{Latex[length=2mm]}, draw=figpurple, line width=0.9pt, dashed},
+  fig test/.style={-{Latex[length=2mm]}, draw=figred, line width=0.9pt, densely dashed},
+}

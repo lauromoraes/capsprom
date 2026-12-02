@@ -1,0 +1,251 @@
+# Thesis Figure Specification
+
+Canonical rules and templates for every figure, schematic, and chart in the
+thesis (`docs/thesis/`). It complements the figure/table reference rule and the
+feature-diagram rules in `specs/academic_writing_spec.md`.
+
+## Precedence
+
+The thesis text fixes notation, terms, and legibility; figures adapt to it.
+A figure never introduces a symbol, term, or abbreviation the text does not
+use, and labels follow `docs/nomenclature.md` and the notation of
+`specs/academic_writing_spec.md`. When a figure cannot show something legibly,
+the figure changes, not the text (see Contingency).
+
+## Language
+
+Figure labels, legends, and captions are in English, like the thesis text.
+Internal codes (R-nnn, F-nnn, M-n, config versions, hashes) do not appear in
+figures or captions; they belong in the traceability appendix.
+
+## Engines
+
+Each figure type has one engine. Do not mix engines inside one figure, except
+for the TikZ math overlay described under Contingency.
+
+| Figure type | Examples | Engine | Template |
+|---|---|---|---|
+| Dense schematic: multi-panel protocol, data flow, architecture | transfer protocol, dataset construction, model construction | SVG via `docs/thesis/figures/schematic_svg.py` | Template A |
+| Small diagram with mathematical labels | feature encodings, k-mer tokenization, single-path flowcharts | TikZ inside the chapter, styles from `preamble/figure_styles.tex` | Template B |
+| Data chart: metrics, curves, distributions, sequence logos | results, EDA | matplotlib with `docs/thesis/figures/plot_style.py` | Template C |
+
+Hand-drawn styles (matplotlib xkcd mode) are not used in thesis figures.
+Raster images (PNG, JPG) are allowed only for inherently raster content, at
+300 dpi or more at printed size.
+
+## Page Geometry
+
+- Text block: 150 mm wide, 237 mm tall (A4, 3 cm margins, 12 pt body).
+- Design every figure at its printed width: full width 150 mm, or half width
+  72 mm for side-by-side panels. Include it at that width (`width=\textwidth`
+  or `width=0.48\textwidth`); never rescale it by another factor.
+- A full-page figure plus its short caption must fit in 237 mm. When the
+  figure is taller than about 190 mm, the long caption goes to the facing page
+  or to the text, and the figure keeps a short caption.
+- `sidewaysfigure` only when the content is inherently wide; its printed
+  sizes follow the same minimums.
+
+## Legibility
+
+- Minimum printed text size: 7 pt, including subscripts' base text, axis tick
+  labels, and legend entries. Body labels 7–9 pt; panel titles 9–10 pt; nothing
+  larger than the 12 pt caption text.
+- TikZ: never use `transform shape` or `scale` on figures that contain text.
+  When a diagram does not fit, split it into panels or simplify it.
+- SVG: one user unit is `150 mm / viewBox width`. With the helper's 640-unit
+  width, 10.5 units print at 7 pt, the floor. Wider viewBoxes need larger font
+  sizes in proportion.
+- Minimum line width: 0.5 pt printed. Arrows and connectors 0.8–1.2 pt.
+- Labels never overlap other labels or marks; check the compiled PDF at 100 %.
+
+## Typography
+
+- Text font: Latin Modern, matching `lmodern` in the thesis preamble.
+  - TikZ: inherited from the document.
+  - matplotlib: `text.usetex` with `lmodern` (Type 1 fonts, identical math).
+  - SVG: Latin Modern through `@font-face` on the TeX Live `.otf` files in the
+    page that `schematic_svg.save()` prints; Greek letters and math symbols
+    come from `latinmodern-math.otf`. Chrome embeds them as Type 3 fonts (see
+    Contingency).
+- Monospace (identifiers such as `train(D)`): Latin Modern Mono in TikZ and
+  SVG; `\texttt` in matplotlib.
+- Math notation follows the text exactly: italic variables, upright
+  nucleotides and operators, the same sub- and superscripts.
+- Sentence case for labels and panel titles; no terminal periods in labels.
+
+## Color
+
+One palette for all engines. The hex values are those of `schematic_svg.py`.
+
+| Name | Hex | Fixed role across figures |
+|---|---|---|
+| ink | `#1E2833` | text, neutral outlines |
+| gray | `#4E5B68` | secondary text |
+| muted | `#6B7784` | annotations, de-emphasized elements |
+| navy | `#1F3B5C` | data flow (solid arrow); primary series |
+| purple | `#6A4C93` | configuration or rule passing (dashed arrow) |
+| orange | `#C25E12` | weight transfer (hollow thick arrow); highlighted series |
+| red | `#9B2C2C` | held-out test data, barriers, TSS marker |
+| teal | `#1F7A70` | secondary category (e.g. prokaryotic windows) |
+| panel fill / line | `#F5F7F9` / `#CDD5DD` | panel backgrounds |
+| box line | `#8C99A6` | neutral box outlines |
+| light fills | `#FBEBDD`, `#E0F0EE`, `#EEE9F5`, `#EDF0F3` | box fills paired with orange, teal, purple, gray |
+
+Nucleotides, wherever drawn (sequence glyphs, one-hot cells, logos): A
+`#2CA02C`, C `#1F77B4`, G `#FF7F0E`, T `#D62728`, the convention of
+`scripts/generate_graphpro_dataset_logos.py`.
+
+Rules:
+
+- A role keeps its color in every figure; a figure that needs a new role
+  declares it in its legend and in this table.
+- Color never carries meaning alone: pair it with line style (solid, dashed,
+  hollow), marker shape, hatching, or a direct label, so the figure reads in
+  grayscale.
+- Data charts with more than five categories use direct labels or small
+  multiples instead of more colors.
+
+## Structure
+
+- Panels are lettered A, B, C… in bold at the top left, in reading order, and
+  the caption describes each by its letter.
+- Arrows carry one meaning per style, explained once in the caption or a
+  legend.
+- Illustrative content (example sequences, schematic curves) is declared
+  illustrative in the caption.
+- Figures based on another author's method are original drawings; the caption
+  or the text cites the source (`specs/academic_writing_spec.md`).
+
+## Files
+
+For a figure with stem `<stem>`, in `docs/thesis/figures/`:
+
+| File | Purpose | Tracked |
+|---|---|---|
+| `<stem>.py` | generator (Templates A and C) | yes |
+| `<stem>.svg` | editable source (Template A) | yes |
+| `<stem>.pdf` | vector output included by LaTeX | yes, so the thesis compiles without the generator toolchain |
+| `<stem>_caption.tex` | caption when it is long or shared | yes |
+
+TikZ figures (Template B) live in the chapter source. Chart generators read
+their inputs from versioned result files, never from MLflow directly, and the
+caption states which result set the chart shows. Generated data files and
+reports stay out of git (`AGENTS.md`).
+
+LaTeX: `\begin{figure}[tbp]`, `\centering`, `\includegraphics`, `\caption`,
+`\label{fig:<kebab-name>}`, in that order; `[H]` only when a float would land
+far from its first reference.
+
+## Templates
+
+### Template A: SVG schematic
+
+```python
+"""Generate the <what it shows> figure for the thesis.
+
+Usage: python <stem>.py
+"""
+from pathlib import Path
+
+from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
+
+HERE = Path(__file__).resolve().parent
+W, H = 640, 400  # 640 units = 150 mm; 10.5 units = 7 pt
+
+begin(W, H, "<figure title>")
+panel(10, 190, "A", "<panel title>")
+box(30, 40, 160, 60, "<head>", ["<line>"], fill=L_TEAL, stroke=TEAL)
+data_flow([(190, 70), (260, 70)])
+panel(200, 390, "B", "<panel title>")
+save(HERE, "<stem>", W, H, "<figure title>")
+```
+
+Run with any Python 3 (standard library only) on a machine with Chrome or Edge.
+
+### Template B: TikZ diagram
+
+```latex
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[node distance=6mm]
+\node[fig box] (in) {Input sequence $x_i$};
+\node[fig box, below=of in] (enc) {Encoding $\phi(x_i)$};
+\node[fig output, below=of enc] (out) {Representation};
+\draw[fig data] (in) -- (enc);
+\draw[fig data] (enc) -- (out);
+\end{tikzpicture}
+\caption{<What the reader should understand.>}
+\label{fig:<kebab-name>}
+\end{figure}
+```
+
+Styles and colors come from `docs/thesis/preamble/figure_styles.tex`; do not
+define local colors or `font=\tiny`/`\scriptsize` overrides.
+
+### Template C: data chart
+
+```python
+import matplotlib.pyplot as plt
+
+from plot_style import FULL_WIDTH_IN, apply_style, save
+
+apply_style()
+fig, ax = plt.subplots(figsize=(FULL_WIDTH_IN, 2.4))
+ax.plot(x, y, color="#1F3B5C", label="CapsProm")
+ax.set_xlabel(r"Epoch")
+ax.set_ylabel(r"MCC")
+save(fig, "<stem>")
+```
+
+Run in the project environment (WSL venv), which has matplotlib and a LaTeX
+installation for `text.usetex`.
+
+## Contingency
+
+| Problem | Response, in order |
+|---|---|
+| A formula does not fit the figure's text engine | 1. short symbol in the figure, formula in the caption or text; 2. TikZ overlay on the figure PDF (below); 3. migrate the figure to TikZ |
+| Text falls below 7 pt | split into panels; move detail to the caption or a table; never scale down |
+| Deposit requires PDF/A | post-process the final thesis PDF to PDF/A-2b with Ghostscript (`rungs -dPDFA=2 -dPDFACompatibilityPolicy=1 -sColorConversionStrategy=RGB`) and validate with veraPDF |
+| Type 3 fonts in SVG figures are rejected | convert the figure PDF text to outlines (`rungs -dNoOutputFonts`); the source SVG keeps live text |
+| Chrome or Edge is unavailable | the tracked PDFs keep the thesis compiling; to regenerate, install Inkscape and convert the SVG |
+
+TikZ overlay for math on an SVG-generated figure:
+
+```latex
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0] (img) {\includegraphics[width=\textwidth]{figures/<stem>.pdf}};
+\begin{scope}[x={(img.south east)}, y={(img.north west)}]
+\node at (0.62, 0.41) {$\dfrac{F_i^{(k)}}{1+w\sum_{\delta}\gamma_{i,\delta}^{(k)}}$};
+\end{scope}
+\end{tikzpicture}
+```
+
+Coordinates are fractions of the figure width and height; the generator leaves
+the corresponding area blank.
+
+Open item: whether the UFOP deposit requires PDF/A is unconfirmed; ask SISBIN or
+the PPGCC secretariat before the final deposit.
+
+## Migration of Existing Figures
+
+Figures that predate this specification and need changes before they enter
+the thesis:
+
+| Figure | Change needed |
+|---|---|
+| transfer protocol, dataset construction, dependency cluster scheme, model construction | already in Latin Modern; translate labels and captions to English; set variables and Greek letters in italic as in the text (now upright); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
+| `promoter_dl_pipeline` (chapter 7) | rebuild on `schematic_svg.py`; prints at about 3.5 pt today |
+| five TikZ diagrams in chapter 5 | remove `scale`/`transform shape` (text prints at 4.6–6.1 pt with overlaps) and use the shared styles |
+| `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
+
+## Quality Check
+
+Before a figure enters the thesis, verify in the compiled PDF that:
+
+- the figure follows the reference rule (text reference first, caption, label);
+- no text prints below 7 pt and nothing overlaps;
+- labels use the text's notation and the nomenclature terms, in English;
+- color roles match the table above and the figure reads in grayscale;
+- `pdffonts` on the figure PDF shows only embedded fonts;
+- the generator, SVG (if any), and PDF are committed together.

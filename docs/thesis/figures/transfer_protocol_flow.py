@@ -173,7 +173,7 @@ lines(398, 856, ["Regras: simetria R-173; doadores R-181;", "controles R-163; ex
 TRUNK = 614
 weight_flow([(590, 177), (TRUNK, 177), (TRUNK, 360), (292, 360), (292, 394)])
 weight_flow([(TRUNK, 360), (TRUNK, 778), (600, 778)])
-add(f'<text x="{TRUNK + 11}" y="512" font-family="{SANS}" font-size="{BODY}" fill="{ORANGE}" font-weight="bold" '
+add(f'<text x="{TRUNK + 11}" y="512" font-family="{TEXT}" font-size="{BODY}" fill="{ORANGE}" font-weight="bold" '
     f'text-anchor="middle" transform="rotate(90 {TRUNK + 11} 512)">Zero-shot: sem ajuste de pesos em D</text>')
 # Trained models -> main test (C). No arrow ever returns upward.
 data_flow([(590, 423), (603, 423), (603, 712), (600, 712)])
