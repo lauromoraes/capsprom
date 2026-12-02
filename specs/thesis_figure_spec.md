@@ -110,35 +110,109 @@ Raster images (PNG, JPG) are allowed only for inherently raster content, at
 
 ## Color
 
-One palette for all engines. The hex values are those of `schematic_svg.py`.
+Color works in three layers that never share a meaning. Most of every figure is
+neutral; color appears only where it carries information. Layers 1 and 2 are
+defined in `schematic_svg.py`; all three layers in `preamble/figure_styles.tex` and
+`figures/plot_style.py`.
 
-| Name | Hex | Fixed role across figures |
+### Layer 1: structure (neutral)
+
+| Name | Hex | Use |
 |---|---|---|
-| ink | `#1E2833` | text, neutral outlines |
+| ink | `#1E2833` | text, neutral outlines, axes |
 | gray | `#4E5B68` | secondary text |
 | muted | `#6B7784` | annotations, de-emphasized elements |
-| navy | `#1F3B5C` | data flow (solid arrow); primary series |
-| purple | `#6A4C93` | configuration or rule passing (dashed arrow) |
-| orange | `#C25E12` | weight transfer (hollow thick arrow); highlighted series |
-| red | `#9B2C2C` | held-out test data, barriers, TSS marker |
-| teal | `#1F7A70` | secondary category (e.g. prokaryotic windows) |
 | panel fill / line | `#F5F7F9` / `#CDD5DD` | panel backgrounds |
 | box line | `#8C99A6` | neutral box outlines |
-| light fills | `#FBEBDD`, `#E0F0EE`, `#EEE9F5`, `#EDF0F3` | box fills paired with orange, teal, purple, gray |
+| grid | `#DDE3E8` | chart grid lines |
 
-Nucleotides, wherever drawn (sequence glyphs, one-hot cells, logos): A
-`#2CA02C`, C `#1F77B4`, G `#FF7F0E`, T `#D62728`, the convention of
-`scripts/generate_graphpro_dataset_logos.py`.
+### Layer 2: flow (schematics)
 
-Rules:
+Line style carries the meaning first; the color repeats it.
 
-- A role keeps its color in every figure; a figure that needs a new role
-  declares it in its legend and in this table.
-- Color never carries meaning alone: pair it with line style (solid, dashed,
-  hollow), marker shape, hatching, or a direct label, so the figure reads in
-  grayscale.
-- Data charts with more than five categories use direct labels or small
-  multiples instead of more colors.
+| Flow | Line style | Color | Light fill |
+|---|---|---|---|
+| data or trained models | solid arrow | navy `#1F3B5C` | `#EDF0F3` |
+| configuration or rule | dashed arrow | purple `#6A4C93` | `#EEE9F5` |
+| weight transfer | hollow thick arrow | orange `#C25E12` | `#FBEBDD` |
+| held-out test, barrier, TSS | hatching, padlock, tick | red `#9B2C2C` | `#F7E4E4` |
+| secondary category of a schematic (e.g. prokaryotic windows, reconstructed datasets) | box fill | teal `#1F7A70` | `#E0F0EE` |
+
+### Layer 3: entities (charts and any figure that names models)
+
+Hue marks the model family and lightness marks the variant. The six colors were
+checked together with the `dataviz` validator on all pairs: lightness band,
+chroma, and normal-vision ΔE ≥ 15 pass; CVD ΔE is ≥ 8 except rose against light
+blue (7.7, deutan); the light blue and the light orange are below 3:1 contrast.
+Those series therefore always carry a distinct marker or a direct label.
+
+| Entity | Hex | Variants |
+|---|---|---|
+| tuned CapsProm | `#C25E12` | CapsProm reference architecture and ablations: `#E59A5C` |
+| CNNProm | `#1F5F9E` | — |
+| parameter-matched CNN, tuned CNN | `#5AA3D6` | — |
+| classical baselines | `#2E8B57` | logistic regression and XGBoost by marker, not hue |
+| A-CapsProm, SparseCapsProm | `#D46FA8` | rose; CVD ΔE 7.7 against the light blue (deutan), legal only with distinct markers or direct labels |
+
+- **Data sources** (CNNProm, CDBProm, iPro-MP, GraphPro, Bhandari) are told
+  apart by marker shape, not hue: ● CNNProm, ■ CDBProm, ▲ iPro-MP,
+  ◆ GraphPro, ▼ Bhandari; a hollow marker is a sensitivity-only collection.
+  Model colors stay free in charts that cross sources and models.
+- **Nucleotides**, only in sequence glyphs, one-hot cells, and logos: A
+  `#2CA02C`, C `#1F77B4`, G `#FF7F0E`, T `#D62728` (the logo convention of
+  `scripts/generate_graphpro_dataset_logos.py`).
+
+### Scales
+
+- **Sequential** (MCC, counts, densities): one hue, navy, light to dark; never
+  a rainbow.
+- **Diverging** (paired differences such as ΔMCC = CapsProm − CNNProm): orange
+  `#C25E12` ↔ gray `#E6E8EB` at zero ↔ blue `#1F5F9E`, so the sign shows which
+  model wins. The poles follow the two models of the difference; the midpoint
+  is always the neutral gray.
+
+### Rules
+
+- A role or entity keeps its color in every figure and every chapter; a new
+  one gets a row here, validated with `node scripts/validate_palette.js` of
+  the `dataviz` skill, before it is drawn.
+- Color never carries meaning alone: pair it with line style, marker shape,
+  hatching, or a direct label, so the figure reads in grayscale.
+- Text is ink, gray, or muted, never the series color; a colored mark next to
+  it carries the identity.
+- At most three box fills per schematic; more categories go to direct labels
+  or small multiples, never to extra hues.
+
+## Styles by Figure Type
+
+- **Flowcharts and protocols.** Read left to right or top to bottom; lettered
+  panels on the panel fill; boxes with 4-pt corners and a bold head line;
+  orthogonal arrows that never cross a label; numbered circles that tie a
+  figure element to the caption (contrasts, steps).
+- **Architectures.** Layer blocks left to right, the tensor shape printed under
+  each block, one fill per layer type (convolution, primary capsules, routing,
+  class capsules) shared by every architecture figure, and the same block
+  geometry when a figure recurs with parts highlighted.
+- **Data charts.** No top or right spine; light horizontal grid only; one y
+  axis; direct labels for up to four series, legend beyond; confidence
+  intervals as capped error bars or a translucent band; per-dataset or
+  per-cluster dots behind the summary when they fit; small multiples instead of
+  crowded panels; the dataset or cluster order fixed across charts.
+- **Sequence diagrams.** Nucleotide cells in the nucleotide colors, positions
+  relative to the TSS on the axis (−60 … +20), the TSS marked in red.
+
+### Type and line hierarchy (printed sizes)
+
+| Element | Size and weight |
+|---|---|
+| panel letter | 10 pt bold |
+| panel or chart title | 9 pt bold |
+| box head, axis label | 8 pt (bold for box heads) |
+| body label, tick label, legend | 7–8 pt |
+| annotation | 7 pt italic, muted |
+| arrows and connectors | 0.8–1.2 pt; weight transfer 2.5 pt hollow |
+| box outlines | 0.6 pt |
+| chart lines | 1.0 pt; grid 0.4 pt |
 
 ## Structure
 
@@ -314,6 +388,7 @@ the thesis:
 | `promoter_dl_pipeline` | removed from chapter 7, where the model construction figure replaces it (it showed stratified folds and the fixed benchmark split, and printed at about 3.5 pt); rebuild on `schematic_svg.py` only if a generic overview is wanted again |
 | five TikZ diagrams in chapter 5 | remove `scale`/`transform shape` (text prints at 4.6–6.1 pt with overlaps) and use the shared styles |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
+| `dependency_cluster_scheme` | sources are told apart by hue (navy, teal, orange); switch to the source markers of Layer 3 (● CNNProm, ■ CDBProm, ▲ iPro-MP), since orange now means tuned CapsProm |
 
 ## Quality Check
 
