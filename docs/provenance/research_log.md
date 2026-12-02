@@ -12333,3 +12333,22 @@ After the draft was committed (87c316f), the owner authorized `configs/capsprom_
     - the ReconFit and training-engine path, from the pilot Q v2 snapshot to the release
       commit;
     - the S2g model, since `0de0f42`.
+
+## R-457 · 2026-12-02 · E8 routing ablation ended; inner reading "equivalent"
+
+- **Run.** The E8 routing ablation (R-339, R-396, relaunched in R-447) ended on bioserver03 at 2026-12-02T02:02:34Z with exit code 0.
+  - The epochs stage ended with exit 0 at 01:04:28Z. The final stage took 58 min.
+  - The plan state holds 1,800 completed inner folds and 360 completed final fits. `test_partitions_read` is false.
+  - Host files: `plan_state.json` `699b9cd1…`, `mlflow.db` `13d60037…`.
+  - The equivalence check of arm D against stage 3 is identical on all three pilot datasets (same MCC and best epoch).
+- **Inner reading** (`run_g3_routing_ablation.py report`). It is descriptive, uses no test data and gates nothing. The rule was fixed before execution: delta = 0.01 on the median over datasets of the per-dataset D − U MCC difference, each dataset taking the median over its 10 seeds. The report is `report.json` `3db517ad…`, returned to `outputs/remote_snapshots/capsprom_g3_routing_ablation_v1/`.
+  - **Label: equivalent.** The primary median is +0.0006 over 30 of 30 datasets, with 21 of 30 positive and a range from −0.0026 to +0.0058. The sensitivity median is +0.0003 over 6 of 6.
+  - Per source (primary): CDBProm +0.0009 (n = 11), CNNProm −0.0002 (n = 2), iPro-MP +0.0006 (n = 17).
+  - Cost of arm U: about 11.4 GPU h of inner folds over two attempts (R-447) plus 1 GPU h of final fits.
+  - Reading: on the inner folds, dynamic routing at the local G3 lock is not distinguishable from uniform routing.
+  - Caveat (contract): arm D's hyperparameters were tuned with dynamic routing and arm U's were not, so an "equivalent" reading is a strong one.
+- **Follow-ups.** None is authorized here.
+  - The contract lists U2 (learned input-independent coupling) and U3 (uniform routing without squash) as conditional follow-ups when the reading is "equivalent". Each needs a new contract and model code.
+  - The E8 test reading keeps its own gate, after the E3 test gate and the v6 `test_evaluation_enabled` successor.
+- **Operations.** Row E8 was removed from `/mnt/nupeb/dprom/ops/resume_jobs.tsv` (R-448); E16 is the only row left. E16 started at 02:03:58Z and had 1,283 of 1,920 fits completed at 09:37Z.
+- **State.** No contract, release, gate, dataset or split changed.
