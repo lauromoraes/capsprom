@@ -47,12 +47,14 @@ dominating the overall conclusion.
 
 \section{Experiments}\label{sec:protocol-experiments}
 
-The thesis reports thirteen experiments, numbered in the order in which they
+The thesis reports fourteen experiments, numbered in the order in which they
 are presented and listed in Table~\ref{tab:protocol-experiments}. Experiments~1
 to~4 compare models trained and tuned on each dataset separately; Experiments~5
 to~8 examine which components and inputs of the tuned CapsProm matter;
-Experiments~9 to~12 test generalization across organisms and studies; and
-Experiment~13 repeats the main comparison on 251-bp eukaryotic windows. Each
+Experiments~9 to~12 test generalization across organisms and studies;
+Experiment~13 repeats the main comparison on 251-bp eukaryotic windows; and
+Experiment~14 compares later architectures, including the proposed A-CapsProm
+and SparseCapsProm, with the tuned CapsProm. Each
 experiment keeps its number throughout the thesis.
 
 The evidential label of each experiment follows
@@ -100,6 +102,7 @@ No. & Question & Comparison & Label \\
 11 & Does one architecture serve every organism? & Global CapsProm against a tuned global CNN and CNNProm & Confirmatory (global) \\
 12 & Does a model trained on one study hold on another study of the same organism? & Cross-study scoring & Exploratory \\
 13 & Do the conclusions hold on 251-bp eukaryotic windows? & Tuned CapsProm against CNNProm at 251 bp & Exploratory \\
+14 & How do contextual and later architectures compare? & A-CapsProm, SparseCapsProm, and a fine-tuned DNA-BERT against the tuned CapsProm & Exploratory \\
 \end{longtable}
 \endgroup
 

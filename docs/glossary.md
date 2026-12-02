@@ -21,7 +21,7 @@ readable names only; codes appear only in its traceability appendix.
 
 ## Experiments (`specs/modeling_methodology.md`, experiment matrix)
 
-Thesis numbering (Table `tab:protocol-experiments`, chapter 7): E1 → Experiment 1, E3 with E2 → 2, E4 → 3, E5 → 4, E8 → 5, E9 → 6, E10 → 7, E11 → 8, E6 → 9, E7 → 10, E15 with E16 → 11, E12 → 12, E13 → 13. E0 and the pilots are preliminary studies without a number; E14 is future work.
+Thesis numbering (Table `tab:protocol-experiments`, chapter 7): E1 → Experiment 1, E3 with E2 → 2, E4 → 3, E5 → 4, E8 → 5, E9 → 6, E10 → 7, E11 → 8, E6 → 9, E7 → 10, E15 with E16 → 11, E12 → 12, E13 → 13, E14 → 14. E0 and the pilots are preliminary studies without a number.
 
 | Code | Readable name | Question |
 | --- | --- | --- |
