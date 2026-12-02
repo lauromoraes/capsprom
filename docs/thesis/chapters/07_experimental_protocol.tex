@@ -13,7 +13,23 @@ Section~\ref{sec:bg-formulation}). The configuration, dataset hashes, software e
 artifacts are recorded through MLflow so that every reported value is traceable
 to a versioned YAML specification.
 
-The protocol distinguishes development from confirmatory evaluation. The
+Every reported analysis carries one of three evidential labels. A
+\emph{confirmatory} analysis is specified before any test prediction is
+generated, uses only eligible datasets, and fixes its hypothesis, primary
+metric, and statistical test in advance; only confirmatory analyses support
+the conclusions of this thesis. An \emph{exploratory} analysis is any analysis
+outside these conditions: it generates hypotheses but does not test them and
+is never used for model or feature selection. A \emph{sensitivity analysis}
+repeats a confirmatory analysis under one altered assumption, such as another
+negative-set type or the exclusion of near-duplicate test rows, and measures
+robustness rather than retesting the hypothesis. This distinction follows the
+preregistration literature~\citep{wagenmakers2012agenda,nosek2018preregistration}.
+Independently of its label, a result is \emph{historical} when it was obtained
+on a data scope that was later superseded, such as the scope that included
+GraphPro; historical results are always exploratory and are reported for
+transparency only.
+
+The
 deduplicated Bhandari human shuffle-control split is the initial development
 benchmark. Its negative examples are deterministic mononucleotide shuffles and
 therefore test discrimination of promoter sequence order under controlled base
@@ -300,7 +316,7 @@ measurements, resampling seeds, comparison outputs, and fitted artifacts.
 Prediction files use stable row identifiers without unnecessarily reproducing
 raw sequences.
 
-Reports label analyses as exploratory, developmental, or confirmatory and state
+Reports label analyses as confirmatory, exploratory, or sensitivity analyses and state
 dataset eligibility, exclusions, failed runs, replication counts, and the
 resampling unit. The machine-readable contracts, their hashes, and the tracking
 identifiers of the reported runs are listed in Appendix~\ref{app:traceability}.

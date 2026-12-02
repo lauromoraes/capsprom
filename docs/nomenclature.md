@@ -97,7 +97,9 @@ Follow Bischl et al. (2023) for hyperparameter optimization and the Optuna vocab
 | Test set scored once after selection | held-out test set | |
 | Train on other organisms, then fine-tune on the target | cross-organism transfer | |
 | Score a model on a cluster absent from training | leave-one-cluster-out evaluation | zero-shot (means no task-specific training in the literature) |
-| Predeclared analysis vs. hypothesis-generating analysis | confirmatory / exploratory | developmental |
+| Predeclared analysis vs. hypothesis-generating analysis | confirmatory / exploratory (defined in thesis section 7.1) | developmental |
+| Confirmatory analysis rerun under one altered assumption | sensitivity analysis | |
+| Result on a superseded data scope; always exploratory | historical | legacy (for results) |
 | Fixed analysis plan approved before test access | preregistered protocol | contract, release, gate |
 | Check that the pipeline runs end to end | integration test | smoke test |
 | Primary metric | Matthews correlation coefficient (MCC) | |
