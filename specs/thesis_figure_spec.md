@@ -388,7 +388,6 @@ the thesis:
 | `promoter_dl_pipeline` | removed from chapter 7, where the model construction figure replaces it (it showed stratified folds and the fixed benchmark split, and printed at about 3.5 pt); rebuild on `schematic_svg.py` only if a generic overview is wanted again |
 | five TikZ diagrams in chapter 5 | remove `scale`/`transform shape` (text prints at 4.6–6.1 pt with overlaps) and use the shared styles |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
-| `dependency_cluster_scheme` | sources are told apart by hue (navy, teal, orange); switch to the source markers of Layer 3 (● CNNProm, ■ CDBProm, ▲ iPro-MP), since orange now means tuned CapsProm |
 
 ## Quality Check
 

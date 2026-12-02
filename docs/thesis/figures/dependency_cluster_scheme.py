@@ -16,7 +16,7 @@ from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
 HERE = Path(__file__).resolve().parent
 W, H = 640, 788
 PW = 620  # panel width
-SOURCE = {"cnn": NAVY, "cdb": TEAL, "ipro": ORANGE}
+SHAPE = {"cnn": "circle", "cdb": "square", "ipro": "triangle"}  # sources by marker, not hue (spec, Layer 3)
 
 # (cluster label, [(species label, source, primary target?)])
 CLUSTERS = [
@@ -46,9 +46,16 @@ assert sum(p for _, m in CLUSTERS for *_, p in m) + len(SINGLETONS) == 30
 begin(W, H, "CapsProm: dependency clusters between datasets")
 
 
-def dot(cx, cy, color, filled=True):
-    add(f'<circle cx="{cx}" cy="{cy}" r="4.3" fill="{color if filled else "#FFFFFF"}" '
-        f'stroke="{color}" stroke-width="1.6"/>')
+def dot(cx, cy, src, filled=True, color=INK):
+    """Source marker of about equal area: circle CNNProm, square CDBProm, triangle iPro-MP."""
+    paint = f'fill="{color if filled else "#FFFFFF"}" stroke="{color}" stroke-width="1.4"'
+    if SHAPE[src] == "circle":
+        add(f'<circle cx="{cx}" cy="{cy}" r="4.3" {paint}/>')
+    elif SHAPE[src] == "square":
+        add(f'<rect x="{cx - 3.8}" y="{cy - 3.8}" width="7.6" height="7.6" {paint}/>')
+    else:
+        add(f'<path d="M{cx},{cy - 5} L{cx + 4.8},{cy + 3.6} L{cx - 4.8},{cy + 3.6} Z" '
+            f'stroke-linejoin="round" {paint}/>')
 
 
 def link(x1, y1, x2, y2):
@@ -58,10 +65,10 @@ def link(x1, y1, x2, y2):
 
 # ---------------------------------------------------------------- legend
 for i, (name, key) in enumerate((("CNNProm", "cnn"), ("CDBProm", "cdb"), ("iPro-MP", "ipro"))):
-    dot(20 + i * 86, 20, SOURCE[key])
+    dot(20 + i * 86, 20, key)
     text(30 + i * 86, 24, name)
-dot(278, 20, GRAY, filled=False)
-text(288, 24, "sensitivity-only collection (not a target)")
+dot(278, 20, "ipro", filled=False)
+text(288, 24, "hollow: sensitivity-only collection (not a target)")
 link(14, 42, 40, 42)
 text(46, 46, "same genus in different clusters: link handled per record, clusters not merged")
 add(f'<line x1="10" y1="56" x2="630" y2="56" stroke="{PANEL_LINE}" stroke-width="1"/>')
@@ -104,7 +111,7 @@ for k, (name, members) in enumerate(CLUSTERS):
     text(x + 10, y + 17, f"{name} · {len(members)}", size=HEAD, weight="bold")
     for i, (label, src, primary) in enumerate(members):
         yy = y + 32 + i * 13.5 if row == 0 else y + 34 + i * 14
-        dot(x + 14, yy - 3.6, SOURCE[src], filled=primary)
+        dot(x + 14, yy - 3.6, src, filled=primary)
         text(x + 24, yy, label, color=INK)
 
 SW, SH, SG, SY = 143.5, 22, 10, 500
@@ -116,7 +123,7 @@ for i, (label, src) in enumerate(SINGLETONS):
     x, y = 18 + col * (SW + SG), SY + row * 30
     chip_pos.append((x, y))
     rect(x, y, SW, SH, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
-    dot(x + 12, y + SH / 2, SOURCE[src])
+    dot(x + 12, y + SH / 2, src)
     text(x + 22, y + 15, label, color=INK)
 
 # Same-genus pairs across clusters (R-214 §3.4): Corynebacterium, Pseudomonas, Staphylococcus.
@@ -136,7 +143,7 @@ for k, (name, members) in enumerate(EUK):
     rect(x, 718, 116, 52, fill="#FFFFFF", stroke=BOX_LINE, rx=5)
     text(x + 10, 734, f"{name} · {len(members)}", size=HEAD, weight="bold")
     for i, m in enumerate(members):
-        dot(x + 14, 746.4 + i * 13.5, SOURCE["cnn"])
+        dot(x + 14, 746.4 + i * 13.5, "cnn")
         text(x + 24, 750 + i * 13.5, m, color=INK)
 lines(392, 730, ["Below the minimum of 10 clusters:", "no confirmatory inference. Pre-training for",
                  "each target uses the other two clusters."], color=GRAY)
