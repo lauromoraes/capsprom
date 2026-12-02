@@ -30,50 +30,50 @@ GraphPro; historical results are always exploratory and are reported for
 transparency only.
 
 The
-deduplicated Bhandari human shuffle-control split is an exploratory reference
+deduplicated Bhandari human dataset with shuffled negatives is an exploratory reference
 benchmark. Its negative examples are deterministic mononucleotide shuffles and
 therefore test discrimination of promoter sequence order under controlled base
 composition, not discrimination from genomic non-promoters. Because its test
 results have already been observed, they are reported as exploratory
 fixed-split results. The contaminated released Bhandari partition is retained
 only for provenance. Confirmatory comparisons use the 18
-eligible strict-DNA CDBProm and CNNProm datasets whose positive and negative
+eligible ACGT-only CDBProm and CNNProm datasets whose positive and negative
 class construction passed source-semantic review, with model specifications and search spaces
 frozen before test predictions are generated. Their released fixed partitions do
-not satisfy the integrity criteria and are replaced by deduplicated group-safe
-partitions before confirmatory use. Dataset-level results are the
+not satisfy the integrity criteria and are replaced by deduplicated, homology-partitioned
+splits before confirmatory use. Dataset-level results are the
 primary units of cross-dataset inference, preventing the largest sources from
 dominating the overall conclusion.
 
 \section{Data Integrity and Model Selection}\label{sec:protocol-integrity}
 
-Each train--test pair is audited for strict DNA compliance, class counts, exact
+Each dataset is audited for ACGT-only sequences, class counts, exact
 duplicates, conflicting labels, normalized partition overlap, and available
 source groups. Immediately after cropping and before partitioning, every
 normalized sequence observed with both labels is removed in full from the
 positive and negative classes. No label is inferred or preferred. Repeated
-same-label identities are collapsed to one row, strict-DNA filtering is applied,
+same-label identities are collapsed to one row, ACGT-only filtering is applied,
 and unique exact-sequence groups are assigned deterministically to train or
 test. A filtering manifest records, for each dataset, the number of rows
 entering, removed from, and remaining after cropping, collision removal,
-within-class deduplication, strict-DNA filtering, and partitioning. Fixed
+within-class deduplication, ACGT-only filtering, and partitioning. Fixed
 benchmark partitions are retained for comparability when
 they pass the declared integrity criteria. A contaminated partition is retained
-only as a labeled historical analysis and is replaced by a group-safe split, as in the Bhandari human correction. When
+only as a labeled historical analysis and is replaced by a grouped split, as in the Bhandari human correction. When
 biological or source groups are available, resampling preserves those groups.
 
-Eligibility is evaluated after all declared filters. A confirmatory pair must
+Eligibility is evaluated after all declared filters. A confirmatory dataset must
 contain both classes in both partitions, no same-label exact duplicate rows, no
 cross-label collisions, and no exact sequence shared by training and test.
 It must additionally have a documented, biologically defensible construction
 for both labels and must not use strand or another metadata field as an
-unverified proxy for promoter status. This additional gate excludes the eight
+unverified proxy for promoter status. This additional criterion excludes the eight
 GraphPro datasets from the confirmatory scope even though their cleaned harmonized
 tables pass exact-identity checks. Their historical results are exploratory.
 Failure of any condition blocks confirmatory use but does not erase the source
 artifact: the original hashes, counts, reason for exclusion, correction policy,
 and corrected hashes remain in the audit trail. Near-duplicate and homology
-analyses are reported separately and do not replace these exact-identity gates.
+analyses are reported separately and do not replace these exact-identity criteria.
 
 Coordinate-based reconstruction additionally requires agreement between the
 primary publication, accession version, and extracted sequence. A coordinate
@@ -81,7 +81,7 @@ table is not accepted merely because its row count or organism label appears
 plausible. For each source, a frozen row sample is compared by position and
 strand, and any sequence supplied by the publication is recreated from the
 declared reference. Failure of the accession check invalidates all derived
-windows, controls, partitions, and results for that candidate; it is not treated
+windows, negatives, partitions, and results for that candidate; it is not treated
 as a removable duplicate or corrected by renaming an already extracted file.
 
 All data-dependent preprocessing and feature selection are fitted only on the
@@ -157,18 +157,18 @@ with published values by construction. Section~\ref{sec:methods-data-acquisition
 describes a case in which this distinction decides how a released collection
 may be used.
 
-\section{Negative-Control Conditions}\label{sec:protocol-negative-controls}
+\section{Negative-Set Types}\label{sec:protocol-negative-controls}
 
 Negative-set construction is treated as an explicit experimental factor rather
 than as an interchangeable preprocessing choice. This distinction is required
 because negative selection can materially alter both measured performance and
 the shortcuts available to a sequence classifier
 \citep{gonzalez2025negative,krutzfeldt2020impact}. Five conditions are
-predeclared. Source-native negatives support reproduction of eligible source
-studies. GC-matched genomic controls pair each verified TSS with one window from
+predeclared. Source-provided negatives support reproduction of eligible source
+studies. Genomic GC-matched negatives pair each verified TSS with one window from
 the same assembly under frozen exclusion, identity, and GC-caliper rules.
-Deterministic mono- or dinucleotide shuffles are mechanistic controls and do not
-represent genomic non-promoters. CDS-derived controls form a separate coding-
+Deterministic mono- or dinucleotide shuffles are synthetic negatives and do not
+represent genomic non-promoters. CDS-derived negatives form a separate coding-
 background sensitivity condition. Finally, multi-negative training exposes a
 model to more than one negative family without redefining any family as ground
 truth.
@@ -177,26 +177,26 @@ In the multi-negative condition, each positive is represented once logically:
 positives receive one half of the effective batch or loss weight, and the other
 half is divided equally among the available negative families. Duplicating a
 positive once for each family is prohibited. Validation and test sets remain
-separate panels for source-native, genomic, shuffled, and CDS-derived controls;
+separate panels for source-provided, genomic GC-matched, shuffled, and CDS-derived negatives;
 their records are never concatenated to calculate one MCC. Consequently,
 paired prediction-level comparisons are made only within an identical test
-panel. Effects across control policies are summarized by dataset and seed and
+panel. Effects across negative-set types are summarized by dataset and seed and
 then by the dependency clusters defined in
 Section~\ref{sec:protocol-statistics}; model-by-policy interactions are
-exploratory until a successor contract establishes sufficient independent
+exploratory until a successor protocol establishes sufficient independent
 clusters.
 
 All sequences connected by a TSS, positive identity, source experiment,
-positive--control pair, shuffle parent, or near-sequence component share one
-global partition group across control conditions. Control construction and its
+positive--negative pair, shuffle parent, or near-sequence component share one
+global partition group across negative-set types. Negative construction and its
 parameters use no held-out outcomes. Before real generation or training, the
 protocol requires completion of the GraphPro source audit, validation of the
 statistical aggregation fixtures, a coordinate-and-assembly feasibility
 inventory, and prospective freezing of one small pilot dataset. Thus the
-current contract defines the comparisons but does not yet authorize their
+current protocol defines the comparisons but does not yet authorize their
 execution.
 
-\section{Replication and Prediction Contract}\label{sec:protocol-replication}
+\section{Replication and Prediction Protocol}\label{sec:protocol-replication}
 
 Stochastic models are trained with ten predeclared seeds. The fixed seed set is
 shown below so that it can be reproduced independently of the implementation:
@@ -204,7 +204,7 @@ shown below so that it can be reproduced independently of the implementation:
   \{13,29,42,71,101,137,173,211,251,293\}.
 \]
 Every stochastic component receives the run seed. Deterministic models are
-fitted once per locked configuration and are not repeated to create
+fitted once per selected configuration and are not repeated to create
 pseudo-replicates. Stochastic dataset-level results are summarized primarily by
 their median and interquartile range, with mean and standard deviation retained
 as supplementary descriptors.
@@ -225,7 +225,7 @@ The primary decision threshold is $t^{\star}=0.5$. A threshold selected exclusiv
 out-of-fold training predictions may be reported as a secondary analysis but is
 frozen before test evaluation. Sigmoid or isotonic calibration is likewise fit
 only from training-derived out-of-fold predictions; raw and calibrated models
-are treated as separate locked conditions.
+are treated as separate conditions fixed before test evaluation.
 
 \section{Evaluation Outcomes}\label{sec:protocol-metrics}
 
@@ -268,7 +268,7 @@ or accelerator identity, thread count, and input size.
 
 \section{Uncertainty and Statistical Comparison}\label{sec:protocol-statistics}
 
-For each dataset and locked run, 95\% confidence intervals are estimated from
+For each dataset and selected configuration, 95\% confidence intervals are estimated from
 10,000 stratified bootstrap resamples of the test records. The same resampled
 indices are applied to every model in a pair. A group bootstrap replaces
 record-level resampling when defensible biological or source groups are
@@ -279,7 +279,7 @@ For models $A$ and $B$, the seed-level effect in dataset $d$ and seed $r$ is
 $\Delta_{d,r}=\operatorname{MCC}_{A,d,r}-\operatorname{MCC}_{B,d,r}$. The dataset-level
 effect is $\Delta_d=\operatorname{median}_r(\Delta_{d,r})$, that is, the median
 of paired seed differences rather than the difference between independently
-aggregated model summaries. A deterministic baseline contributes one locked
+aggregated model summaries. A deterministic baseline contributes one
 MCC, which is subtracted from every stochastic-seed result without turning
 those repeated differences into independent observations.
 
@@ -287,7 +287,7 @@ Within one dataset, the principal output is the paired MCC effect and its
 paired-bootstrap interval. Each bootstrap resample applies the same record or
 biological-group indices to every model and seed and recomputes the complete
 seed-aggregated effect. Paired randomization and McNemar's exact test may be
-reported per locked seed as secondary analyses of prediction disagreement.
+reported per seed as secondary analyses of prediction disagreement.
 
 Before cross-dataset inference, a dependency manifest records source,
 organism, biological domain, derivation lineage, negative-generation method,
@@ -316,5 +316,5 @@ raw sequences.
 
 Reports label analyses as confirmatory, exploratory, or sensitivity analyses and state
 dataset eligibility, exclusions, failed runs, replication counts, and the
-resampling unit. The machine-readable contracts, their hashes, and the tracking
+resampling unit. The machine-readable protocols, their hashes, and the tracking
 identifiers of the reported runs are listed in Appendix~\ref{app:traceability}.

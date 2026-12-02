@@ -61,12 +61,12 @@ Follow Sabour et al. (2017) and Mazzia et al. (2021).
 | Records after the declared cropping, collision, deduplication, and ACGT-only filters | harmonized datasets | canonical (collides with canonical k-mers, canonical promoters, and canonical TSSs); "canonical" stays only in those biological or positional senses |
 | Sequences over A, C, G, T only | ACGT-only sequences | strict-DNA |
 | Fixed-length sequence around a TSS | 81-bp window (251-bp for eukaryotes) | 81 nt and 81 bp mixed; use bp throughout |
-| Negative examples | non-promoter sequences; negatives | controls (as a noun for negatives), real negatives, biological negatives |
+| Negative examples | non-promoter sequences; negatives; in a matched-pair construction, the positive and its matched negative | controls (as a noun for negatives), real negatives, biological negatives. "Control" stays only in "control experiment" and in its verb sense |
 | Negatives provided by the source | source-provided negatives | source-negative, source-native |
 | Genomic negatives matched in GC content | genomic GC-matched negatives | genomic controls |
 | Shuffled positives | mono- or dinucleotide-shuffled negatives | shuffle controls |
 | Negatives from coding sequences | CDS-derived negatives | |
-| The kind of negatives in an evaluation | negative-set type | negative-control condition, panel |
+| The kind of negatives in an evaluation | negative-set type | negative-control condition ("test panel" stays for the test set of one negative-set type) |
 | Datasets within one source | within-source | intra-source |
 
 ## Splits, leakage, and dependence
@@ -75,7 +75,8 @@ Follow Whalen et al. (2022) and Teufel et al. (2023).
 
 | Concept | Thesis term | Avoid |
 | --- | --- | --- |
-| Split that keeps similar sequences in one partition | homology partitioning (Teufel et al., 2023) | group-safe split |
+| Split that keeps related sequences (a promoter and its shuffle, an exact-sequence group, a near-duplicate component) in one partition | grouped split | group-safe split |
+| Grouped split whose groups come from sequence similarity | homology partitioning (Teufel et al., 2023) | |
 | Identical sequence in train and test | exact-sequence leakage | |
 | Test sequence within h substitutions of a training sequence | near-duplicate (Hamming distance ≤ h) | Hamming neighbor without definition |
 | Organisms grouped by relatedness for transfer | organism cluster | |

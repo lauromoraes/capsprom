@@ -21,7 +21,7 @@ to \textit{B.~subtilis}, \textit{E.~coli}, \textit{S.~cerevisiae}, and
 \textit{D.~melanogaster}, the organisms of the CNNProm benchmark, reporting AUC
 gains of about 0.15 and 0.14 for prokaryotes and eukaryotes. The Random Promoter
 DREAM Challenge 2022 gives the closest evidence at the window length used here:
-on 80-nt yeast promoter sequences, residual and other deep convolutional
+on 80-bp yeast promoter sequences, residual and other deep convolutional
 architectures were among the leading entries, but they were trained on millions
 of sequences~\citep{rafi2024dream}. Neither result isolates the effect of the
 residual connections from the added depth and parameters, and the second comes
@@ -29,7 +29,7 @@ from expression regression rather than promoter identification.
 
 Evaluation practice in this line of work also varies. iPro2L-Kresidual combines
 residual blocks with Kolmogorov--Arnold layers and a Transformer encoder on
-81-nt \textit{E.~coli} promoters~\citep{li2025ipro2lkresidual}. Its benchmark
+81-bp \textit{E.~coli} promoters~\citep{li2025ipro2lkresidual}. Its benchmark
 removes redundancy only with an 85\% CD-HIT identity threshold, and the model is
 assessed by random five-fold cross-validation without homology-aware grouping;
 its public repository holds the datasets but no model code. Its reported scores

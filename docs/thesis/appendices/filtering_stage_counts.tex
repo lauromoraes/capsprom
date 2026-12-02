@@ -1,7 +1,7 @@
 Table~\ref{tab:appendix-filtering-stage-counts} provides the per-dataset
 filtering ledger for the harmonized CDBProm, CNNProm, and GraphPro collections.
 It exposes post-cropping class counts, bilateral collision removals,
-within-class duplicate removals, strict-DNA removals, and the final unique
+within-class duplicate removals, ACGT-only removals, and the final unique
 sequence pool. Partition-level counts and file hashes are retained in the
 machine-readable filtering manifest associated with the dataset build.
 
@@ -9,7 +9,7 @@ machine-readable filtering manifest associated with the dataset build.
 \scriptsize
 \setlength{\tabcolsep}{1.7pt}
 \begin{longtable}{@{}llrrrrrrrrr@{}}
-\caption{Per-dataset filtering counts for the harmonized source-negative pipeline. $n^{+}_{c}$ and $n^{-}_{c}$ are promoter and non-promoter rows after cropping; $n^{+}_{x}$ and $n^{-}_{x}$ are collision removals; $n^{+}_{u}$ and $n^{-}_{u}$ are same-label duplicate removals; DNA is the total strict-DNA removal; and $n^{+}_{f}$ and $n^{-}_{f}$ are final unique strict-DNA counts before partitioning.}
+\caption{Per-dataset filtering counts for the harmonized pipeline with source-provided negatives. $n^{+}_{c}$ and $n^{-}_{c}$ are promoter and non-promoter rows after cropping; $n^{+}_{x}$ and $n^{-}_{x}$ are collision removals; $n^{+}_{u}$ and $n^{-}_{u}$ are same-label duplicate removals; DNA is the total strict-DNA removal; and $n^{+}_{f}$ and $n^{-}_{f}$ are final unique strict-DNA counts before partitioning.}
 \label{tab:appendix-filtering-stage-counts}\\
 \toprule
 Source & Dataset & $n^{+}_{c}$ & $n^{-}_{c}$ & $n^{+}_{x}$ & $n^{-}_{x}$ & $n^{+}_{u}$ & $n^{-}_{u}$ & DNA & $n^{+}_{f}$ & $n^{-}_{f}$ \\

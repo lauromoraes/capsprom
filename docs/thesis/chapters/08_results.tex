@@ -11,18 +11,18 @@ also present in training. No identical sequence carried conflicting labels.
 Consequently, metrics obtained from the legacy split are retained only as
 development and provenance results.
 
-The corrective pipeline produced 33,925 unique strict-DNA promoter windows and
-the same number of deterministic mononucleotide shuffle controls. Its 54,280
+The corrective pipeline produced 33,925 unique ACGT-only promoter windows and
+the same number of deterministic mononucleotide-shuffled negatives. Its 54,280
 training rows and 13,570 test rows contain neither internal duplicates nor exact
 train--test overlap.
 
-The same audit was then applied to the 26 CDBProm, CNNProm, and GraphPro pairs
+The same audit was then applied to the 26 CDBProm, CNNProm, and GraphPro datasets
 that include source-provided non-promoters. Table~\ref{tab:results-real-negative-integrity}
-summarizes the outcome by source. No pair passed the strict zero-duplicate and
+summarizes the outcome by source. No dataset passed the strict zero-duplicate and
 zero-overlap criterion. Across the three sources, 129,739 of 132,272 test rows
-(98.09\%) belong to exact sequences present in training. Four pairs also contain
+(98.09\%) belong to exact sequences present in training. Four datasets also contain
 label conflicts, dominated by 1,345 conflicting sequences in the GraphPro
-\textit{E. coli} pair.
+\textit{E. coli} dataset.
 
 \begin{table}[htbp]
   \centering
@@ -30,7 +30,7 @@ label conflicts, dominated by 1,345 conflicting sequences in the GraphPro
   \label{tab:results-real-negative-integrity}
   \begin{tabular}{lrrrr}
     \toprule
-    Source & Pairs & Eligible & Test overlap (\%) & Label conflicts \\
+    Source & Datasets & Eligible & Test overlap (\%) & Label conflicts \\
     \midrule
     CDBProm & 11 & 0 & 97.86 & 2 \\
     CNNProm & 7 & 0 & 98.19 & 0 \\
@@ -44,9 +44,9 @@ label conflicts, dominated by 1,345 conflicting sequences in the GraphPro
 Provenance tracing showed that the legacy cropping notebook opened its outputs
 in append mode. Repeated executions therefore wrote each promoter three times
 and each non-promoter four times before row-level partitioning. After changing
-the output to overwrite mode and regenerating all 26 pairs, test-row overlap
+the output to overwrite mode and regenerating all 26 datasets, test-row overlap
 fell from 98.09\% to 2.17\%, internal duplicate occurrences fell from 379,046
-to 1,614, and 9 pairs satisfied the strict integrity criterion without further
+to 1,614, and 9 datasets satisfied the strict integrity criterion without further
 correction. The 1,348 unique label conflicts were unchanged, demonstrating that
 they are independent of the append defect.
 
@@ -54,17 +54,17 @@ The subsequent mandatory collision filter removed every post-cropping sequence
 observed with both labels from both classes. It removed 1,348 positive and 1,348
 negative rows, reducing the collection from 183,701 cropped rows to 181,005
 rows. Within-class deduplication then removed 301 positive and 759 negative
-rows, and the strict-DNA filter removed a further six positive and two negative
-rows. The resulting 179,937 unique strict-DNA sequences were assigned
+rows, and the ACGT-only filter removed a further six positive and two negative
+rows. The resulting 179,937 unique ACGT-only sequences were assigned
 deterministically to train or test as indivisible exact-sequence groups. The
 harmonized audit contained zero internal duplicates, zero label conflicts,
-and zero train--test overlap in all 26 pairs. Its deterministic audit identifier
+and zero train--test overlap in all 26 datasets. Its deterministic audit identifier
 is \texttt{87371a88ca1c5456db340201de5c19558b1a5773cb441787ffffc0803b66d853}.
 
-Although every harmonized dataset is internally group-safe, a separate audit
+Although every harmonized dataset is free of exact train--test overlap, a separate audit
 found exact identities shared across dataset boundaries. Table~\ref{tab:results-cross-dataset-dependency}
-reports the eight affected pairs. These overlaps do not reintroduce within-
-dataset train--test leakage, but they prevent all 26 dataset identities from
+reports the eight affected dataset pairs. These overlaps do not reintroduce within-
+dataset train--test leakage, but they prevent all 26 datasets from
 being assumed independent in cross-dataset statistical tests. Particularly,
 the two \textit{B. amyloliquefaciens} sets share 535 sequences with opposing
 labels, and CDBProm \textit{C. pneumoniae} shares 195 positive sequences with
@@ -75,7 +75,7 @@ the 18 eligible CDBProm and CNNProm identities.
 
 \begin{table}[htbp]
   \centering
-  \caption{Exact sequence sharing across harmonized dataset identities. Same-
+  \caption{Exact sequence sharing across harmonized datasets. Same-
   label and opposite-label counts refer to labels assigned by the two source
   datasets. The GraphPro names are retained as legacy identifiers; reviewed
   confirmatory clusters are defined separately over the eligible scope.}
@@ -110,7 +110,7 @@ completed construction stage. Partition assignment does not remove rows.
     After cropping & 77,554 & 106,147 & 183,701 & 0 & 0 \\
     After collision removal & 76,206 & 104,799 & 181,005 & 1,348 & 1,348 \\
     After within-class deduplication & 75,905 & 104,040 & 179,945 & 301 & 759 \\
-    After strict-DNA filtering & 75,899 & 104,038 & 179,937 & 6 & 2 \\
+    After ACGT-only filtering & 75,899 & 104,038 & 179,937 & 6 & 2 \\
     Assigned to training & 60,717 & 83,229 & 143,946 & 0 & 0 \\
     Assigned to test & 15,182 & 20,809 & 35,991 & 0 & 0 \\
     \bottomrule
@@ -176,7 +176,7 @@ start for a window from 60 bp upstream to 20 bp downstream of the CDBProm TSS at
 position 500. Thus, the 535 opposite-label identities pre-exist as a raw
 containment relation; cropping only reveals their exact equality.
 
-The finalized confirmatory dataset contract consequently retains 18 datasets:
+The finalized confirmatory dataset scope consequently retains 18 datasets:
 11 from CDBProm and seven from CNNProm. They form 14 dependency clusters after
 shared source pools and exact cross-dataset overlaps are accounted for. All
 eight GraphPro datasets remain available for exploratory reproduction and data
@@ -188,17 +188,17 @@ reference sequences, but primary-source auditing showed that these
 metadata do not form matching biological identities for every entry.
 Table~\ref{tab:results-graphpro-reconstruction-feasibility} reports a
 controlled infrastructure exercise using
-predeclared construction parameters: 81 bp strand-oriented windows, a 100 bp
-known-TSS exclusion radius, and one same-strand genomic control per positive.
-GC tolerances of one through four nucleotides per 81 bp were tested without
+predeclared construction parameters: 81-bp strand-oriented windows, a 100-bp
+known-TSS exclusion radius, and one same-strand genomic negative per positive.
+GC tolerances of one through four nucleotides per 81-bp window were tested without
 training a model. Four nucleotides ($4/81=0.04938$) was the smallest tolerance
-that supplied controls for all six organisms and was therefore frozen.
+that supplied negatives for all six organisms and was therefore frozen.
 
 \begin{table}[htbp]
   \centering
   \caption{Feasibility of independent bacterial GraphPro reconstruction from
   Promotech TSS coordinates and the assemblies listed by Promotech. Rejections describe source
-  TSSs unable to yield strict-DNA 81 bp windows. Counts are not a released
+  TSSs unable to yield ACGT-only 81-bp windows. Counts are not a released
   experimental dataset, and the ECOLI row is invalid because
   its coordinates belong to plasmid pAA rather than MG1655.}
   \label{tab:results-graphpro-reconstruction-feasibility}
@@ -220,22 +220,22 @@ Primary-source resolution identified the ECOLI failure precisely. The nominal
 BED contains 278 rows on \texttt{NC\_000913.3}, but their converted positions,
 strands, and locus annotations reproduce all 278 ordered rows of Supplementary
 Dataset S1 from PMID 27748404. That study maps the pAA plasmid of
-\textit{E. coli} O104:H4. All 278 published 51-nt windows were independently
+\textit{E. coli} O104:H4. All 278 published 51-bp windows were independently
 recreated from \texttt{NC\_018666.1}, whereas zero BED rows declare that
 accession. Consequently, the 248 nominal MG1655 pairs in
 Table~\ref{tab:results-graphpro-reconstruction-feasibility} and all derived
-controls, partitions, similarity results, distribution statistics, and
+negatives, partitions, similarity results, distribution statistics, and
 cross-dataset overlaps are invalid provenance artifacts. They cannot be
 repaired by renaming because their sequences were extracted from the wrong
 molecule. The identity was therefore excluded from the reconstructed line, and
 no pAA-specific dataset was built. Of the 248 pAA TSSs, only 51 carry a primary
 or secondary class; the others are internal, antisense, or orphan TSSs. The
-exclusion did not follow from insufficient control space, since a
-both-strand 100-nt TSS margin still leaves 453 non-overlapping 81-nt windows
+exclusion did not follow from insufficient negative-sampling space, since a
+both-strand 100-bp TSS margin still leaves 453 non-overlapping 81-bp windows
 per strand against 124 required.
 
 Before this source error was known, the infrastructure exercise generated
-11,903 positive--control pairs. It collapsed 30 repeated nominal E. coli and 74
+11,903 positive--negative pairs. It collapsed 30 repeated nominal E. coli and 74
 repeated Leptospira TSS rows by coordinate and strand, excluded
 one boundary-limited Chlamydophila TSS, and excluded seven ambiguous and one
 boundary-limited Leptospira windows. Post-generation sequence auditing then
@@ -250,10 +250,10 @@ direct post-split audit found zero shared pair or component identifiers and zero
 train--test sequence neighbors through strand-invariant Hamming distance eight;
 a clean rebuild reproduced every partition byte-for-byte.
 
-The subsequent distribution gate found residual class structure despite
+The subsequent distribution audit found residual class structure despite
 pair-level GC compliance. Every bacterial pair satisfied the frozen maximum
 difference of four GC bases, but five of six organisms retained a statistically
-detectable aggregate shift after Holm correction; mean positive-minus-control
+detectable aggregate shift after Holm correction; mean positive-minus-negative
 differences ranged from $-0.0200$ to $+0.0031$. Exact cross-dataset auditing in
 both orientations found 404 reconstructed Chlamydophila positives shared with
 CDBProm, two reconstructed Bacillus positives shared with CDBProm, and six
@@ -269,7 +269,7 @@ The 2,339 Human identifiers equal the complete HsNC v001 collection on hg38 and
 occur in both released class files. The Mouse files contain 2,576 distinct
 identifiers from MmNC v001 on mm10: 1,116 occur in both released classes and
 730 occur only in each class. No identifier is unresolved. This closes the
-coordinate-identity gate but does not validate the released negative class.
+coordinate-identity check but does not validate the released negative class.
 Complete strand-aware recreation from hash-verified hg38/mm10
 assemblies found that all 4,185 released positives occupy $[-80,1)$ relative
 to their EPD TSS and all 4,185 released negatives occupy $[1000,1081)$. All
@@ -282,14 +282,14 @@ records.
 
 Table~\ref{tab:results-epd-downstream-treatment} reports the subsequent
 strand-invariant and TSS-proximity treatment. One Human positive was a
-within-class reverse-complement duplicate. Among controls surviving the earlier
-integrity stage, 73 Human and 40 Mouse windows fell within the frozen 100-nt
+within-class reverse-complement duplicate. Among negatives surviving the earlier
+integrity stage, 73 Human and 40 Mouse windows fell within the frozen 100-bp
 margin of another coding or non-coding EPDnew TSS; 21 and 11, respectively,
 contained that TSS directly.
 
 \begin{table}[htbp]
   \centering
-  \caption{Class-specific counts for the historical EPD downstream-control treatment. TSS removals affect only invalid controls; valid positives are not downsampled to impose balance.}
+  \caption{Class-specific counts for the historical EPD downstream-negative treatment. TSS removals affect only invalid negatives; valid positives are not downsampled to impose balance.}
   \label{tab:results-epd-downstream-treatment}
   \begin{tabular}{lrrrrrr}
     \toprule
@@ -314,27 +314,27 @@ position $+19$, respectively. These are descriptive distribution diagnostics,
 not validation of either class or criteria selected from model performance.
 
 The strand-invariant dependency audit found one positive identity shared by
-the treated Human and Mouse candidates. It also found that the Mouse control
+the treated Human and Mouse candidates. It also found that the Mouse negative
 \texttt{FP002834|Gm50063\_1} is the reverse complement of a CNNProm Mouse
-non-TATA positive. Under the predeclared rule that a genomic control cannot
+non-TATA positive. Under the predeclared rule that a genomic negative cannot
 retain an identity labeled positive in the active external comparison scope,
-only that GraphPro control was removed; CNNProm was neither modified nor
-relabeled. Mouse therefore contains 1,843 positives and 1,804 controls, while
+only that GraphPro negative was removed; CNNProm was neither modified nor
+relabeled. Mouse therefore contains 1,843 positives and 1,804 negatives, while
 Human remained at 2,330/2,261. Repeated auditing found no remaining
 opposite-label dependency with the 18 confirmatory datasets, although the
 same-label Human--Mouse positive dependency remains. Both historical downstream
 conditions remain exploratory because their residual GC structure precludes
-their use as the primary control condition. Neither candidate received a
-grouped split or an execution gate.
+their use as the primary negative set. Neither candidate received a
+grouped split or authorization for training.
 
 The separate primary GC-matched reconstruction used the union of 2,339 Human
-and 2,576 Mouse EPD identifiers. Controls were matched within two GC bases, using random
+and 2,576 Mouse EPD identifiers. Negatives were matched within two GC bases, using random
 probes followed by a deterministic exhaustive scan when 100,000 probes failed. It produced 2,332 Human pairs
 after removing seven duplicate-positive pairs and 2,571 Mouse pairs after
 removing five. Two extreme-GC Mouse promoters required exhaustive search:
 \texttt{0610009L18Rik\_1} (75/81 G/C) and \texttt{Gm15327\_1} (76/81).
 
-The mean positive-minus-control GC-fraction differences were 0.00289 for Human
+The mean positive-minus-negative GC-fraction differences were 0.00289 for Human
 and 0.00405 for Mouse. Two-sided Mann--Whitney and Kolmogorov--Smirnov tests did
 not indicate an aggregate GC-distribution difference after Holm correction.
 The maximum positional total-variation distance nevertheless remained 0.392
@@ -378,12 +378,12 @@ The first leakage-controlled runs compare logistic regression and XGBoost using
 the same 66-dimensional representation: normalized 3-mer frequencies, global
 GC content, and GC skew. Table~\ref{tab:results-bhandari-shuffle-baselines}
 reports the fixed-seed development results. These values characterize the
-Bhandari shuffle-control task and must not be interpreted as performance against
+Bhandari shuffled-negative task and must not be interpreted as performance against
 genomic non-promoters.
 
 \begin{table}[htbp]
   \centering
-  \caption{Exploratory fixed-seed results on the deduplicated Bhandari human shuffle-control dataset. XGBoost improves all reported effectiveness and calibration measures relative to logistic regression, but the synthetic negative class limits the conclusion to this controlled task.}
+  \caption{Exploratory fixed-seed results on the deduplicated Bhandari human dataset with shuffled negatives. XGBoost improves all reported effectiveness and calibration measures relative to logistic regression, but the synthetic negative class limits the conclusion to this controlled task.}
   \label{tab:results-bhandari-shuffle-baselines}
   \begin{tabular}{lrr}
     \toprule
@@ -435,10 +435,10 @@ is an exploratory pipeline check and is excluded from confirmatory inference.
   \end{tabular}
 \end{table}
 
-\subsection{Harmonized source-negative fixed-seed sweep}
+\subsection{Fixed-seed sweep on harmonized datasets with source-provided negatives}
 
 A frozen seed-42 sweep was completed on the 25 harmonized datasets whose test
-outcomes were not observed during the smoke test. Table~\ref{tab:results-real-negative-fixed-seed}
+outcomes were not observed during the integration test. Table~\ref{tab:results-real-negative-fixed-seed}
 summarizes the paired dataset-level MCC results. XGBoost produced a higher MCC
 on 21 datasets, logistic regression on four, and no ties occurred. The median
 paired difference was 0.0621 in favor of XGBoost, with a 95\% bootstrap interval
@@ -449,7 +449,7 @@ confirmatory inference.
 
 \begin{table}[htbp]
   \centering
-  \caption{Historical exploratory cross-dataset fixed-seed MCC summary for logistic regression and XGBoost on 25 harmonized source-negative datasets. The effect is defined as XGBoost minus logistic regression and remains preliminary pending ten-seed XGBoost replication.}
+  \caption{Historical exploratory cross-dataset fixed-seed MCC summary for logistic regression and XGBoost on 25 harmonized datasets with source-provided negatives. The effect is defined as XGBoost minus logistic regression and remains preliminary pending ten-seed XGBoost replication.}
   \label{tab:results-real-negative-fixed-seed}
   \begin{tabular}{lr}
     \toprule
@@ -465,7 +465,7 @@ confirmatory inference.
   \end{tabular}
 \end{table}
 
-\subsection{Harmonized source-negative ten-seed replication}
+\subsection{Ten-seed replication on harmonized datasets with source-provided negatives}
 
 The historical ten-seed XGBoost replication was completed for all 25 datasets
 in the earlier harmonized scope. For each dataset, XGBoost was summarized by the median
@@ -481,7 +481,7 @@ replication.
 
 \begin{table}[htbp]
   \centering
-  \caption{Historical exploratory cross-dataset MCC summary after ten predeclared XGBoost seeds on 25 harmonized source-negative datasets. The scope includes GraphPro and is therefore not confirmatory under the revised source-semantic eligibility policy.}
+  \caption{Historical exploratory cross-dataset MCC summary after ten predeclared XGBoost seeds on 25 harmonized datasets with source-provided negatives. The scope includes GraphPro and is therefore not confirmatory under the revised source-semantic eligibility policy.}
   \label{tab:results-real-negative-ten-seed}
   \begin{tabular}{lr}
     \toprule
