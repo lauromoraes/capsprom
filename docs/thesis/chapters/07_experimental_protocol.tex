@@ -54,7 +54,7 @@ cross-label collisions, and no exact sequence shared by training and test.
 It must additionally have a documented, biologically defensible construction
 for both labels and must not use strand or another metadata field as an
 unverified proxy for promoter status. This additional gate excludes the eight
-GraphPro datasets from the confirmatory scope even though their cleaned v3
+GraphPro datasets from the confirmatory scope even though their cleaned canonical
 tables pass exact-identity checks. Their historical results are exploratory.
 Failure of any condition blocks confirmatory use but does not erase the source
 artifact: the original hashes, counts, reason for exclusion, correction policy,
@@ -302,7 +302,5 @@ raw sequences.
 
 Reports label analyses as exploratory, developmental, or confirmatory and state
 dataset eligibility, exclusions, failed runs, replication counts, and the
-resampling unit. The complete machine-readable contract is maintained in
-\path{configs/evaluation_protocol_v3.yaml}, while implementation requirements and
-limitations are maintained in
-\path{specs/statistical_evaluation_protocol.md}.
+resampling unit. The machine-readable contracts, their hashes, and the tracking
+identifiers of the reported runs are listed in Appendix~\ref{app:traceability}.

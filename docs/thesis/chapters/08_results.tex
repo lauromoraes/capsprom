@@ -57,7 +57,7 @@ rows. Within-class deduplication then removed 301 positive and 759 negative
 rows, and the strict-DNA filter removed a further six positive and two negative
 rows. The resulting 179,937 unique strict-DNA sequences were assigned
 deterministically to train or test as indivisible exact-sequence groups. The
-canonical v3 audit contained zero internal duplicates, zero label conflicts,
+canonical audit contained zero internal duplicates, zero label conflicts,
 and zero train--test overlap in all 26 pairs. Its deterministic audit identifier
 is \texttt{87371a88ca1c5456db340201de5c19558b1a5773cb441787ffffc0803b66d853}.
 
@@ -75,9 +75,9 @@ the 18 eligible CDBProm and CNNProm identities.
 
 \begin{table}[htbp]
   \centering
-  \caption{Exact sequence sharing across canonical v3 dataset identities. Same-
+  \caption{Exact sequence sharing across canonical dataset identities. Same-
   label and opposite-label counts refer to labels assigned by the two source
-  datasets. The GraphPro names are retained as legacy v3 identifiers; reviewed
+  datasets. The GraphPro names are retained as legacy identifiers; reviewed
   confirmatory clusters are defined separately over the eligible scope.}
   \label{tab:results-cross-dataset-dependency}
   \begin{tabular}{p{0.29\textwidth}p{0.29\textwidth}rrr}
@@ -149,7 +149,7 @@ folders, strand and class are perfectly confounded. The \texttt{Cpne} records
 also exposed a CapsProm organism-mapping error: their accession and headers
 identify \textit{Chlamydophila pneumoniae}, not \textit{Clostridium
 phytofermentans}. The mapping was corrected for future builds without modifying
-the hashes or identities of historical v3 artifacts.
+the hashes or identities of the historical canonical artifacts.
 
 \begin{table}[htbp]
   \centering
@@ -206,7 +206,7 @@ that supplied controls for all six organisms and was therefore frozen.
   \label{tab:results-graphpro-reconstruction-feasibility}
   \begin{tabular}{lrrrl}
     \toprule
-    Source key & Rows & Unique TSSs & Eligible & Final v2 pairs \\
+    Source key & Rows & Unique TSSs & Eligible & Final pairs \\
     \midrule
     BACILLUS & 1,064 & 1,064 & 1,064 & 1,063 \\
     CJEJUNI\_2 & 1,905 & 1,905 & 1,905 & 1,882 \\
@@ -242,7 +242,7 @@ repeated Leptospira TSS rows by coordinate and strand, excluded
 one boundary-limited Chlamydophila TSS, and excluded seven ambiguous and one
 boundary-limited Leptospira windows. Post-generation sequence auditing then
 removed the complete pair for one strand-invariant repeated positive in
-BACILLUS, 23 in CJEJUNI\_2, and 53 in RHODOBACTER\_1. The version-2 candidate
+BACILLUS, 23 in CJEJUNI\_2, and 53 in RHODOBACTER\_1. The revised candidate
 therefore contains 11,826 balanced pairs with no exact or reverse-complement
 identity within or across classes. It establishes computational feasibility,
 not source eligibility. Similarity-aware component splitting retained all
@@ -318,7 +318,7 @@ not validation of either class or criteria selected from model performance.
 The strand-invariant dependency audit found one positive identity shared by
 the treated Human and Mouse candidates. It also found that the Mouse control
 \texttt{FP002834|Gm50063\_1} is the reverse complement of a CNNProm Mouse
-non-TATA positive. Version 2 applied the predeclared rule that a genomic control
+non-TATA positive. A second treatment pass applied the predeclared rule that a genomic control
 cannot retain an identity labeled positive in the active external comparison
 scope. Only that GraphPro control was removed; CNNProm was neither modified nor
 relabeled. Mouse therefore changed from 1,843/1,805 to 1,843/1,804, while Human
@@ -362,7 +362,7 @@ opposite-label neighbor within eight substitutions.
 
 \begin{table}[htbp]
   \centering
-  \caption{Train/test near-duplicate sensitivity after canonical v3 exact-sequence correction. Counts report test sequences with at least one training neighbor within each cumulative Hamming-distance threshold.}
+  \caption{Train/test near-duplicate sensitivity after canonical exact-sequence correction. Counts report test sequences with at least one training neighbor within each cumulative Hamming-distance threshold.}
   \label{tab:results-near-duplicate-sensitivity}
   \begin{tabular}{rrrr}
     \toprule
@@ -414,7 +414,7 @@ yet been executed, the difference is descriptive rather than confirmatory.
 
 \subsection{Exploratory biological-negative smoke test}
 
-The canonical v3 integration was verified on the legacy GraphPro
+The canonical integration was verified on the legacy GraphPro
 \texttt{Cpne} pair, then incorrectly identified as \textit{C.
 phytofermentans}, using the same 66-dimensional representation.
 This test exercised YAML loading, fold-manifest generation, MLflow tracking,
@@ -442,7 +442,7 @@ is an exploratory pipeline check and is excluded from confirmatory inference.
 
 \subsection{Canonical source-negative fixed-seed sweep}
 
-A frozen seed-42 sweep was completed on the 25 canonical v3 pairs whose test
+A frozen seed-42 sweep was completed on the 25 canonical pairs whose test
 outcomes were not observed during the smoke test. Table~\ref{tab:results-real-negative-fixed-seed}
 summarizes the paired dataset-level MCC results. XGBoost produced a higher MCC
 on 21 datasets, logistic regression on four, and no ties occurred. The median
@@ -473,7 +473,7 @@ confirmatory inference.
 \subsection{Canonical source-negative ten-seed replication}
 
 The historical ten-seed XGBoost replication was completed for all 25 datasets
-in the earlier canonical-v3 scope. For each dataset, XGBoost was summarized by the median
+in the earlier canonical scope. For each dataset, XGBoost was summarized by the median
 MCC over seeds and paired with the single deterministic logistic-regression
 result. Table~\ref{tab:results-real-negative-ten-seed} reports this exploratory
 cross-dataset outcome. The median paired difference remained positive at 0.0574,
@@ -486,7 +486,7 @@ replication.
 
 \begin{table}[htbp]
   \centering
-  \caption{Historical exploratory cross-dataset MCC summary after ten predeclared XGBoost seeds on 25 canonical-v3 source-negative datasets. The scope includes GraphPro and is therefore not confirmatory under the revised source-semantic eligibility policy.}
+  \caption{Historical exploratory cross-dataset MCC summary after ten predeclared XGBoost seeds on 25 canonical source-negative datasets. The scope includes GraphPro and is therefore not confirmatory under the revised source-semantic eligibility policy.}
   \label{tab:results-real-negative-ten-seed}
   \begin{tabular}{lr}
     \toprule

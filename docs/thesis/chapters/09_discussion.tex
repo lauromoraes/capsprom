@@ -10,7 +10,7 @@ composition and GC descriptors contribute to this controlled discrimination.
 This finding concerns sequence-order disruption and does not establish the
 ability to reject genomic non-promoter regions.
 
-The historical canonical-v3 source-negative comparison addresses this
+The historical canonical source-negative comparison addresses this
 limitation more directly but is exploratory because it includes GraphPro.
 After ten-seed replication, the median paired MCC advantage of XGBoost over
 logistic regression was 0.0574 across 25 datasets, with a bootstrap 95\%
@@ -55,7 +55,7 @@ model comparisons are interpreted.
 The Hamming-distance sensitivity audit narrows this residual concern. Only 96
 of 35,991 test sequences have a training neighbor within eight substitutions,
 and every detected neighbor relation is label-consistent. This low prevalence
-does not justify changing the frozen primary v3 split on the basis of test-set
+does not justify changing the frozen primary split on the basis of test-set
 inspection. Instead, these rows define a secondary sensitivity analysis: model
 conclusions should be recomputed after excluding affected test rows or under a
 separately generated similarity-clustered split. More distant evolutionary or
@@ -194,7 +194,7 @@ composition differences. Consequently, the treated downstream condition is
 useful for reproducibility and sensitivity analysis but should not be promoted
 to the primary genomic-control condition. The reverse-complement identity
 between one Mouse control and a CNNProm Mouse non-TATA positive is a separate
-annotation dependency. Its version-2 exclusion is justified narrowly by control
+annotation dependency. Its exclusion in the second treatment pass is justified narrowly by control
 suitability: a sequence already labeled positive in the active comparison scope
 is not retained as a GraphPro negative control. This does not adjudicate the
 biological label, does not alter CNNProm, and does not remove the need for a
