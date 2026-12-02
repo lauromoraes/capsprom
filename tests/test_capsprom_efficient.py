@@ -55,7 +55,9 @@ def test_forward_shapes_and_gradients(name, capsule):
     output.scores.sum().backward()
     grads = {n: p.grad for n, p in model.named_parameters()}
     assert all(g is not None and torch.isfinite(g).all() for g in grads.values())
-    assert all(g.abs().sum() > 0 for n, g in grads.items() if n != "digit_capsules.bias"), name
+    # V of the rank-2 arms has no gradient while U is at its zero start.
+    exempt = {"digit_capsules.bias", "digit_capsules.position_v"}
+    assert all(g.abs().sum() > 0 for n, g in grads.items() if n not in exempt), name
 
 
 @pytest.mark.parametrize("capsule", [SMALL, STRIDED], ids=["stride1", "stride2"])
@@ -340,3 +342,89 @@ def test_cosine_arm_extends_s2g_by_one_temperature_per_class():
     assert torch.allclose(arm.primary_capsules(one_hot), reference.primary_capsules(one_hot))
     assert efficient_parameter_count("capsprom_effcaps_pool_cos", STRIDED) == \
         efficient_parameter_count("capsprom_effcaps_pool_gain", STRIDED) + 2 == _count(arm)
+
+
+def test_entmax15_is_a_sparse_distribution_with_the_closed_form_of_two_inputs():
+    from capsprom.models.capsprom_efficient import entmax15
+
+    torch.manual_seed(11)
+    logits = torch.randn(3, 2, 40) * 4
+    weights = entmax15(logits, dim=2)
+    assert weights.shape == logits.shape and torch.all(weights >= 0)
+    assert torch.allclose(weights.sum(dim=2), torch.ones(3, 2), atol=1e-5)
+    assert (weights == 0).any()  # exact zeros at this logit scale
+    assert torch.allclose(entmax15(torch.zeros(4, 7)), torch.full((4, 7), 1 / 7))
+    # Two inputs, t = (z1 - z2) / 2: p1 = ((t + sqrt(2 - t^2)) / 2)^2 below t = 1, and 1 from there.
+    t = torch.tensor([0.0, 0.5, 1.0, 1.5])
+    pair = entmax15(torch.stack([t * 2, torch.zeros(4)], dim=-1))
+    expected = torch.where(t >= 1, 1.0, ((t + (2 - t.clamp(max=1) ** 2).sqrt()) / 2) ** 2)
+    assert torch.allclose(pair[:, 0], expected, atol=1e-6)
+    logits.requires_grad_(True)
+    (entmax15(logits, dim=2) * torch.randn(3, 2, 40)).sum().backward()
+    assert torch.isfinite(logits.grad).all()
+
+
+def test_shared_votes_equal_the_per_capsule_layer_with_tied_weights():
+    torch.manual_seed(12)
+    channels, positions = 3, 5
+    shared = SelfAttentionRoutingCapsules(channels * positions, 4, 2, 6, aggregation="pool", shared_channels=channels)
+    per_capsule = SelfAttentionRoutingCapsules(channels * positions, 4, 2, 6, aggregation="pool")
+    with torch.no_grad():
+        shared.bias.normal_()
+        per_capsule.bias.copy_(shared.bias)
+        per_capsule.weight.copy_(shared.weight.repeat_interleave(positions, dim=0))
+    inputs = torch.randn(2, channels * positions, 4)
+    assert torch.allclose(shared(inputs), per_capsule(inputs), atol=1e-6)
+    with pytest.raises(ValueError, match="divide"):
+        SelfAttentionRoutingCapsules(7, 4, 2, 6, aggregation="pool", shared_channels=3)
+    with pytest.raises(ValueError, match="entmax"):
+        SelfAttentionRoutingCapsules(6, 4, 2, 6, aggregation="mean", entmax=True)
+
+
+def test_pilot_t_arms_extend_s2g_by_the_factorial():
+    one_hot = encode_one_hot(_sequences(3, 13), 81)
+    torch.manual_seed(14)
+    reference = build_efficient("capsprom_effcaps_pool_gain", STRIDED)
+    base = efficient_parameter_count("capsprom_effcaps_pool_gain", STRIDED)
+    for name in ("capsprom_effcaps_entmax", "capsprom_effcaps_shared", "sparsecapsprom"):
+        torch.manual_seed(14)
+        arm = build_efficient(name, STRIDED)
+        assert torch.allclose(arm.primary_capsules(one_hot), reference.primary_capsules(one_hot))
+    assert efficient_parameter_count("capsprom_effcaps_entmax", STRIDED) == base
+    saved = (STRIDED.primary_capsules - STRIDED.primary_channels) * 2 * STRIDED.primary_dim * STRIDED.output_dim
+    assert efficient_parameter_count("capsprom_effcaps_shared", STRIDED) == base - saved
+    assert efficient_parameter_count("sparsecapsprom", STRIDED) == base - saved
+
+
+def test_rank2_votes_match_their_formula_and_start_as_the_shared_layer():
+    torch.manual_seed(15)
+    channels, positions = 3, 4
+    layer = SelfAttentionRoutingCapsules(channels * positions, 5, 2, 6, aggregation="pool",
+                                         shared_channels=channels, positional_rank=2)
+    shared = SelfAttentionRoutingCapsules(channels * positions, 5, 2, 6, aggregation="pool", shared_channels=channels)
+    with torch.no_grad():
+        shared.weight.copy_(layer.weight)
+    inputs = torch.randn(2, channels * positions, 5)
+    assert torch.allclose(layer(inputs), shared(inputs))  # U starts at zero
+    with torch.no_grad():
+        layer.position_u.normal_()
+    full = SelfAttentionRoutingCapsules(channels * positions, 5, 2, 6, aggregation="pool")
+    with torch.no_grad():
+        for i in range(channels * positions):
+            c = i // positions
+            for j in range(2):
+                full.weight[i, j] = layer.weight[c, j] + layer.position_u[i, j] @ layer.position_v[c, j].T
+    assert torch.allclose(layer(inputs), full(inputs), atol=1e-5)
+    layer(inputs).norm(dim=-1).sum().backward()
+    assert layer.position_u.grad.abs().sum() > 0
+    with pytest.raises(ValueError, match="positional"):
+        SelfAttentionRoutingCapsules(6, 5, 2, 6, aggregation="pool", positional_rank=2)
+
+
+def test_rank2_arms_add_the_positional_parameters_to_the_shared_arms():
+    n, c, d, o = STRIDED.primary_capsules, STRIDED.primary_channels, STRIDED.primary_dim, STRIDED.output_dim
+    extra = 2 * 2 * (n * d + c * o)
+    assert efficient_parameter_count("capsprom_effcaps_rank2", STRIDED) == \
+        efficient_parameter_count("capsprom_effcaps_shared", STRIDED) + extra
+    assert efficient_parameter_count("sparsecapsprom_rank2", STRIDED) == \
+        efficient_parameter_count("sparsecapsprom", STRIDED) + extra

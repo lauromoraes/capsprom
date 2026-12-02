@@ -1,0 +1,232 @@
+# SparseCapsProm (proposal)
+
+## Status
+
+Drafted 2026-12-01 at the owner's request, as the spec that M-14 requires before any code.
+Nothing here is approved, versioned, or run. Every execution gate stays closed until the owner
+answers section 10 and a versioned contract exists.
+
+## 1. Question
+
+Does a CapsProm that (a) selects a sparse subset of primary capsules when it forms each class
+capsule and (b) shares its vote transformation across sequence positions keep the inner-fold
+validation MCC of its dense base with about a quarter of the base's parameters, and where does
+its sparse support fall on the sequence?
+
+The thesis text reserves SparseCapsProm for variants that "reduce model complexity or encourage
+sparse feature interactions" (`docs/thesis/chapters/06_models.tex`). This design addresses both
+with two components that a 2 × 2 factorial separates.
+
+## 2. Base model
+
+S2g, `capsprom_effcaps_pool_gain` (`src/capsprom/models/capsprom_efficient.py`): separable
+primary capsules, attention pooling over the input capsules, learned per-class gain. It is the
+model of the Efficient CapsProm local study (`specs/efficient_capsprom_local_study_proposal.md`).
+
+Why S2g and not dynamic-routing G3: G3 normalizes its coupling over the output capsules, and
+with J = 2 a sparse map over two outputs is nearly a linear clip. S2g normalizes over the N
+input capsules (`softmax(dim=2)`), the only axis where sparsity selects something.
+
+The pilot runs at the Efficient study lock. If that study's readout fails its rule, the owner
+decides whether this proposal waits, runs at the S2g form of the G3 lock (as pilot S did), or
+is withdrawn.
+
+## 3. Components
+
+### 3.1 Sparse pooling (factor P)
+
+In `SelfAttentionRoutingCapsules` with `aggregation == "pool"`, the weights
+`c[j, ·] = softmax(logit[j, ·])` over the N input capsules become
+
+- **sparsemax** (Martins and Astudillo 2016): `c_i = max(0, z_i − τ)`, with `τ` from a sort,
+  the Euclidean projection on the simplex; or
+- **entmax-1.5** (Peters et al. 2019): solved by bisection; exact zeros with smoother weights.
+
+Logits, bias `b[j, i]`, gain, squash, loss, and training are unchanged. Weights still sum to 1,
+so `s_j` stays a weighted mean and the gain keeps its role; its initialization `log(N / J)` is
+read against the measured pre-squash norm (section 6).
+
+Both maps are written in torch inside the model module (about 20 lines); no `entmax`
+dependency.
+
+### 3.2 Shared votes (factor W)
+
+The vote weight `W[N, J, d_in, d_out]`, one matrix per primary capsule, becomes
+`W[C, J, d_in, d_out]`, one matrix per primary channel, shared over its positions. Position
+information stays in the per-capsule bias `b[j, i]` and in the pooling weights.
+
+Parameter count on the CapsProm reference configuration (869,888 in total; N = 32 × 33 =
+1,056): the class layer goes from 270,336 to 8,192. On S2g the primary capsules are already
+separable (about 68 thousand against 590,080), so S2g with both factors is about 88 thousand,
+roughly 10% of the reference. The counts at the Efficient lock are computed by
+`efficient_parameter_count` when the lock exists; these are reference-configuration numbers.
+
+## 4. Arms (2 × 2 factorial at the base lock)
+
+| Arm | Pooling | Votes | Role |
+|---|---|---|---|
+| T0 | softmax | per capsule | Anchor (S2g at the lock); reused through `with_anchor` if the host and environment match |
+| T1 | sparse | per capsule | Effect of P |
+| T2 | softmax | shared | Effect of W |
+| T3 | sparse | shared | SparseCapsProm |
+
+The sparse map of T1 and T3 is one of sparsemax or entmax-1.5 (decision D2). Running both
+adds two arms.
+
+## 4a. Capsule dimensions (factor D)
+
+### Question
+
+How do the primary-capsule dimension `d_in` (`primary_dim`) and the class-capsule dimension
+`d_out` (`output_dim`) change inner-fold validation MCC and cost, and how far can each be
+reduced before MCC falls by more than δ?
+
+### Why
+
+- `d_in` was screened from 4 to 16 only jointly with nine other axes (screenings v1 and v2,
+  R-274, F-219). The frozen range 8 to 11 is the span of the three best Sobol points, not a
+  measured effect of `d_in`.
+- `d_out` has been fixed at 16 in every contract (from Sabour et al. 2017 and the reference
+  configuration) and was never varied. With two classes scored by capsule length there is no
+  measured reason for 16.
+- Both set the cost of the class layer: the vote parameters are `M · J · d_in · d_out`, with
+  `M = N` (per-capsule votes) or `M = C` (shared votes), and the vote tensor
+  `[B, J, N, d_out]` sets activation memory. `d_in` also sets the primary pointwise
+  convolution (`C · d_in` output channels).
+
+### Arms
+
+One factor at a time around the base lock, on T0 (dense) and T3 (SparseCapsProm), so that the
+dimension effect is read with and without sparse pooling and shared votes:
+
+| Sweep | `d_in` | `d_out` | Arms per base |
+|---|---|---|---|
+| D-in | 4, 6, 8, 11, 16 (the lock's own value is the anchor, not rerun) | 16 | 4 or 5 |
+| D-out | the lock's | 4, 8, 32 (16 is the anchor) | 3 |
+| Cheap corner | 6 | 8 | 1 |
+
+About 8 to 9 new arms per base, 16 to 18 in total, 45 fold jobs each: about 720 to 810 jobs.
+The cheap corner tests the joint reduction that a cheaper model would use; a full `d_in × d_out`
+grid (about 20 cells per base) is not proposed for the pilot.
+
+Everything else stays at the base lock: stem, `C`, primary kernel and stride, learning rate,
+batch size, gain initialization `log(N / J)` (N does not depend on either dimension), margin
+loss, and training contract. The dot-product logits are already divided by `sqrt(d_out)`.
+
+### Readout (added to section 6)
+
+- **Curves (descriptive).** For each base and dataset: median over seeds of mean best validation
+  MCC against `d_in` and against `d_out`, next to trainable parameters and measured seconds per
+  epoch.
+- **Smallest within δ (predeclared, not a promotion).** Per base and dataset, the smallest
+  dimension whose paired difference against the anchor is at least −δ (δ = 0.01), with its
+  parameter ratio. This is the pilot's answer to "how far can it be reduced".
+- **Interaction with the factors.** Whether the smallest dimension within δ differs between T0
+  and T3, read from the two sweeps; no significance test on three datasets.
+- **Stability.** MCC-0 fits per arm (threshold 0.05) and the pre-squash norm `‖s_j‖`, since a
+  small `d_out` changes the squash regime.
+
+### What it can and cannot answer
+
+- It measures each dimension at the base lock, not each dimension's own optimum: a small
+  `d_out` might need another learning rate. A null result therefore bounds a reduction from
+  below only at the lock settings.
+- If a reduction holds, the search study of section 9 adds `d_in` (4 to 16) and `d_out` (4 to
+  32) as search axes, under rule B of M-17 (fewest parameters within δ), which turns the pilot
+  reading into cheaper locks. That breaks the axis parity with the G3 and Efficient spaces
+  (`d_out` fixed at 16 there); the contract must declare it.
+
+## 5. Protocol
+
+As pilots Q and S: the three pilot-P datasets (Chlamydophila, E. coli σ70, P. putida KT2440)
+under training contract v2; five inner folds; seeds 42, 43, 44; maximum 50 epochs, patience 15,
+validation MCC at threshold 0.5; the lock's stem, primary-capsule shape, learning rate, and
+batch size. 45 fold jobs per arm; 135 new jobs for T1 to T3.
+
+Never read: any test partition.
+
+## 6. Readout
+
+- **Primary (per arm against T0).** Median over seeds of the paired difference of mean best
+  validation MCC over five folds; the pilot rule with δ = 0.01: at least +δ in two datasets and
+  not below −δ in the third.
+- **Parsimony reading (predeclared, not a promotion).** T3 against T0: datasets where the
+  difference is at least −δ, with the parameter ratio (M-17).
+- **Factorial.** Main effects of P and W and their interaction, read descriptively from the
+  four arm medians; no test of significance on three datasets.
+- **Descriptive.**
+  - Support size `|{i : c[j, i] > 0}|` per class, per epoch, on validation rows.
+  - Positions never in the support on training rows (dead inputs).
+  - Fraction of positive-row support inside the −35 and −10 windows, and the spacing between
+    active positions, read with `spacing_caps.py` tools; the same on `genomic_gc_matched`
+    controls, against the GC-only reference.
+  - Learned bias `b[j, i]` as a positional prior, next to the support.
+  - Pre-squash norm `‖s_j‖`, class-capsule norms, learned gain (as R-397, R-418).
+  - Learning curves; MCC-0 fits (threshold 0.05, as the collapse inventory).
+
+## 7. Relations to other models and representations
+
+- **G3 lock.** Remains the proposed model of the primary contrasts. SparseCapsProm is a
+  candidate for E14; it enters no Holm family and no test contrast without a separate owner
+  decision.
+- **Uniform-routing CapsProm.** The dense extreme; uniform, softmax, and sparse pooling form one
+  axis for the thesis.
+- **Matched CNN (G2a).** If T3 is promoted, its CNN comparator is matched by rule D3 to the T3
+  count, not to the G3 lock.
+- **Representations.** Sparse support is positional, so it reads directly on one-hot `k = 1`.
+  It applies unchanged after an embedding or physicochemical stem. It does not apply to k-mer
+  frequency features (G0).
+- **Reverse complement.** The supports of the two strands need not agree; recorded, not
+  enforced, in this pilot.
+- **251 nt.** N grows about threefold; the parameter saving of W grows with it. Out of scope
+  until a 251-nt model contract exists (M-13).
+
+## 8. Limits and forking paths
+
+- The base, the datasets, and the motivation come from pilots Q and S on these three datasets.
+  A positive pilot supports only a search study under a new contract.
+- Three datasets, one near a ceiling (P. putida, R-418), give little power near δ.
+- The arms are not tuned; W changes the effective capacity at a fixed learning rate, so a null
+  T2 or T3 may reflect a training mismatch, as Q and S did (R-418).
+- Sparsemax with near-equal early logits can yield very small supports and concentrated
+  gradients; entmax-1.5 is the safer map if only one is run.
+
+## 9. If the pilot is positive
+
+A local search study of T3 with the protocol of the Efficient study (K = 50, rule B of M-17),
+then the step to the 36 datasets of training contract v2. Each step needs its own contract.
+
+## 10. Owner decisions needed
+
+- **D1. Base.** S2g at the Efficient lock (recommended), or S2g at the G3 lock.
+- **D2. Sparse map.** entmax-1.5 (recommended), sparsemax, or both (two more arms).
+- **D3. Gain initialization under sparse pooling.** Keep `log(N / J)` (recommended, read in
+  section 6), or a new value.
+- **D4. Host.** homegpu01 (anchor reuse) or bioserver03 (T0 rerun).
+- **D5. Dimension sweeps (section 4a).** Both sweeps on T0 and T3 with the cheap corner
+  (recommended); on T3 only (halves the cost, loses the comparison with the dense base); or a
+  full grid (about 2.5 times the jobs).
+
+## 11. Cost
+
+Pilot S v3 fold jobs took about 36 s on homegpu01 at the lock (R-418). Assumed overhead, not
+measured: sparsemax +5 to 10% per fit, entmax-1.5 +10 to 25%; shared votes about none (votes are
+still computed per position; parameter and optimizer memory fall). 135 jobs at 40 to 50 s:
+about 1.5 to 2 h. The dimension sweeps of section 4a add about 720 to 810 jobs; smaller
+dimensions run faster and larger ones slower, so about 8 to 11 h on homegpu01, rough. A
+one-epoch benchmark of each arm on homegpu01 replaces these estimates before
+the contract is written.
+
+## 12. Code needed
+
+- In `capsprom_efficient.py`: sparsemax and entmax-1.5 over a chosen dimension; a pooling-map
+  option and a shared-votes option on `SelfAttentionRoutingCapsules`; three new model names for
+  T1 to T3; `efficient_parameter_count` for them.
+- A pilot contract `configs/modeling_pilot_t_v1.yaml` and its plan through the pilot S driver,
+  with the descriptive records of section 6.
+- Tests: both maps sum to 1, are non-negative, give exact zeros, and match softmax shape; the
+  shared-votes layer has `C · J · d_in · d_out` vote parameters and equals the per-capsule layer
+  when its per-capsule weights are tied; every arm builds at the largest N of the G3 space.
+- Dimension sweeps: no model code; the models already read `primary_dim` and `output_dim`
+  from `CapsPromConfig`. The pilot contract lists one arm per dimension value. Test: every arm
+  of section 4a builds and its parameter count equals `efficient_parameter_count`.

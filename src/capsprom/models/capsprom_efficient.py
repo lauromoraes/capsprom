@@ -55,6 +55,19 @@ dot-product logit is near 1e-5, while the votes' directions do vary with the win
   of Swin Transformer V2 (Liu et al. 2022). At `tau = 1` the weights stay near uniform (R-411),
   and moving `t` from 0 to `log(10)` at the locks' learning rates (about 6e-4 to 7e-4) takes
   over 3,000 Adam steps, more than a fit reaches its best epoch in (R-408).
+
+SparseCapsProm pilot T arms (`specs/sparse_capsprom_proposal.md`; proposal, no contract yet).
+Each changes S2g in one or both factors of a 2 x 2 factorial:
+
+- T1 `capsprom_effcaps_entmax`: S2g with entmax-1.5 (Peters et al. 2019) in place of the
+  softmax over inputs, so the pooling weights still sum to 1 but can be exactly zero.
+- T2 `capsprom_effcaps_shared`: S2g with one vote matrix per primary channel, shared over its
+  positions; position information stays in the bias `b[j, i]` and in the pooling weights.
+- T3 `sparsecapsprom`: T1 and T2 together.
+- T5 `capsprom_effcaps_rank2` and T4 `sparsecapsprom_rank2`: T2 and T3 with a rank-2 positional
+  correction of each shared vote matrix, `W[i, j] = W[c(i), j] + U[i, j] V[c(i), j]^T`, with
+  `U` initialized at zero so that each starts as its shared-vote arm. They test whether the
+  shared votes lose a position-specific transformation that a low-rank term recovers.
 """
 
 from __future__ import annotations
@@ -85,7 +98,23 @@ EFFICIENT_MODELS = (
     "capsprom_effcaps_mean_gain",
     "capsprom_effcaps_pool_gain",
     "capsprom_effcaps_pool_cos",
+    "capsprom_effcaps_entmax",
+    "capsprom_effcaps_shared",
+    "sparsecapsprom",
+    "capsprom_effcaps_rank2",
+    "sparsecapsprom_rank2",
 )
+SPARSE_ARMS = (
+    "capsprom_effcaps_entmax",
+    "capsprom_effcaps_shared",
+    "sparsecapsprom",
+    "capsprom_effcaps_rank2",
+    "sparsecapsprom_rank2",
+)
+ENTMAX_MODELS = ("capsprom_effcaps_entmax", "sparsecapsprom", "sparsecapsprom_rank2")
+SHARED_VOTE_MODELS = ("capsprom_effcaps_shared", "sparsecapsprom", "capsprom_effcaps_rank2", "sparsecapsprom_rank2")
+LOW_RANK_MODELS = ("capsprom_effcaps_rank2", "sparsecapsprom_rank2")
+POSITIONAL_RANK = 2
 SELF_ATTENTION_MODELS = (
     "capsprom_effcaps_routing",
     "capsprom_effcaps",
@@ -96,6 +125,7 @@ SELF_ATTENTION_MODELS = (
     "capsprom_effcaps_mean_gain",
     "capsprom_effcaps_pool_gain",
     "capsprom_effcaps_pool_cos",
+    *SPARSE_ARMS,
 )
 SEPARABLE_MODELS = (
     "capsprom_effcaps_primary",
@@ -105,6 +135,7 @@ SEPARABLE_MODELS = (
     "capsprom_effcaps_mean_gain",
     "capsprom_effcaps_pool_gain",
     "capsprom_effcaps_pool_cos",
+    *SPARSE_ARMS,
 )
 AGGREGATIONS = {
     "capsprom_effcaps_mean": "mean",
@@ -113,8 +144,9 @@ AGGREGATIONS = {
     "capsprom_effcaps_mean_gain": "mean",
     "capsprom_effcaps_pool_gain": "pool",
     "capsprom_effcaps_pool_cos": "pool",
+    **{name: "pool" for name in SPARSE_ARMS},
 }
-GAIN_MODELS = ("capsprom_effcaps_mean_gain", "capsprom_effcaps_pool_gain", "capsprom_effcaps_pool_cos")
+GAIN_MODELS = ("capsprom_effcaps_mean_gain", "capsprom_effcaps_pool_gain", "capsprom_effcaps_pool_cos", *SPARSE_ARMS)
 COSINE_MODELS = ("capsprom_effcaps_pool_cos",)
 COSINE_INITIAL_TEMPERATURE = 10.0  # Swin Transformer V2 initial logit scale
 FAITHFUL_CAPSULE_DIM = 8
@@ -141,6 +173,22 @@ def keras_he_normal_(weight: Tensor) -> Tensor:
     return nn.init.trunc_normal_(weight, std=std, a=-2.0 * std, b=2.0 * std)
 
 
+def entmax15(logits: Tensor, dim: int = -1) -> Tensor:
+    """Exact entmax-1.5 by sorting (Peters et al. 2019, algorithm 2): non-negative, sums to 1."""
+
+    z = logits.transpose(dim, -1) / 2
+    z = z - z.max(dim=-1, keepdim=True).values
+    ordered = z.sort(dim=-1, descending=True).values
+    rho = torch.arange(1, z.shape[-1] + 1, device=z.device, dtype=z.dtype)
+    mean = ordered.cumsum(-1) / rho
+    mean_square = (ordered**2).cumsum(-1) / rho
+    delta = (1 - rho * (mean_square - mean**2)) / rho
+    tau = mean - delta.clamp(min=0).sqrt()
+    support = (tau <= ordered).sum(dim=-1, keepdim=True)
+    tau_star = tau.gather(-1, support - 1)
+    return ((z - tau_star).clamp(min=0) ** 2).transpose(dim, -1)
+
+
 class SelfAttentionRoutingCapsules(nn.Module):
     """Fully connected capsule layer with the non-iterative self-attention routing."""
 
@@ -155,6 +203,9 @@ class SelfAttentionRoutingCapsules(nn.Module):
         aggregation: str = "reference",
         gain: bool = False,
         cosine: bool = False,
+        entmax: bool = False,
+        shared_channels: int | None = None,
+        positional_rank: int = 0,
     ) -> None:
         super().__init__()
         if min(input_capsules, input_dim, output_capsules, output_dim) < 1:
@@ -165,16 +216,30 @@ class SelfAttentionRoutingCapsules(nn.Module):
             raise ValueError("the learned gain belongs to the 'mean' and 'pool' aggregations")
         if cosine and aggregation != "pool":
             raise ValueError("the cosine logit belongs to the 'pool' aggregation")
+        if entmax and aggregation != "pool":
+            raise ValueError("entmax pooling belongs to the 'pool' aggregation")
+        if shared_channels is not None and (shared_channels < 1 or input_capsules % shared_channels):
+            raise ValueError("shared_channels must divide input_capsules")
+        if positional_rank and shared_channels is None:
+            raise ValueError("the positional correction belongs to shared votes")
+        self.entmax = entmax
+        self.shared_channels = shared_channels
         self.output_dim = output_dim
         self.aggregation = aggregation
         self.squash = exp_squash if faithful else squash
         # The layout and, unless faithful, the initialization of DynamicRoutingCapsules.
-        self.weight = nn.Parameter(torch.empty(input_capsules, output_capsules, input_dim, output_dim))
+        vote_matrices = input_capsules if shared_channels is None else shared_channels
+        self.weight = nn.Parameter(torch.empty(vote_matrices, output_capsules, input_dim, output_dim))
         if faithful:
             keras_he_normal_(self.weight)
         else:
             nn.init.xavier_uniform_(self.weight)
         self.bias = nn.Parameter(torch.zeros(output_capsules, input_capsules))
+        self.position_u = self.position_v = None
+        if positional_rank:
+            self.position_u = nn.Parameter(torch.zeros(input_capsules, output_capsules, input_dim, positional_rank))
+            self.position_v = nn.Parameter(torch.empty(vote_matrices, output_capsules, output_dim, positional_rank))
+            nn.init.xavier_uniform_(self.position_v)
         self.log_gain = (
             nn.Parameter(torch.full((output_capsules,), math.log(input_capsules / output_capsules))) if gain else None
         )
@@ -185,7 +250,18 @@ class SelfAttentionRoutingCapsules(nn.Module):
     def forward(self, inputs: Tensor) -> Tensor:
         if inputs.ndim != 3:
             raise ValueError("capsule inputs must have shape [batch, capsules, dimensions]")
-        votes = torch.einsum("bid,ijdo->bjio", inputs, self.weight)  # [B, out, in, out_dim]
+        if self.shared_channels is None:
+            votes = torch.einsum("bid,ijdo->bjio", inputs, self.weight)  # [B, out, in, out_dim]
+        else:  # capsule i = channel * positions + position (EfficientCapsProm.primary_capsules)
+            batch, capsules, dim = inputs.shape
+            grouped = inputs.reshape(batch, self.shared_channels, capsules // self.shared_channels, dim)
+            votes = torch.einsum("bcpd,cjdo->bjcpo", grouped, self.weight)
+            if self.position_u is not None:
+                projected = torch.einsum("bid,ijdr->bjir", inputs, self.position_u)
+                projected = projected.reshape(batch, -1, self.shared_channels, capsules // self.shared_channels,
+                                              projected.shape[-1])
+                votes = votes + torch.einsum("bjcpr,cjor->bjcpo", projected, self.position_v)
+            votes = votes.flatten(2, 3)
         if self.aggregation == "pool":
             if self.log_temperature is None:
                 logits = (votes * votes.mean(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim)
@@ -193,7 +269,8 @@ class SelfAttentionRoutingCapsules(nn.Module):
                 cosine = F.cosine_similarity(votes, votes.mean(dim=2, keepdim=True), dim=-1)
                 logits = cosine * self.log_temperature.exp().view(1, -1, 1)
             logits = logits + self.bias
-            total = (logits.softmax(dim=2).unsqueeze(-1) * votes).sum(dim=2)
+            weights = entmax15(logits, dim=2) if self.entmax else logits.softmax(dim=2)
+            total = (weights.unsqueeze(-1) * votes).sum(dim=2)
         else:
             agreement = (votes * votes.sum(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim)
             coupling = agreement.softmax(dim=1) + self.bias
@@ -262,6 +339,9 @@ class EfficientCapsProm(nn.Module):
                 aggregation=AGGREGATIONS.get(model_name, "reference"),
                 gain=model_name in GAIN_MODELS,
                 cosine=model_name in COSINE_MODELS,
+                entmax=model_name in ENTMAX_MODELS,
+                shared_channels=cfg.primary_channels if model_name in SHARED_VOTE_MODELS else None,
+                positional_rank=POSITIONAL_RANK if model_name in LOW_RANK_MODELS else 0,
             )
         else:
             self.digit_capsules = DynamicRoutingCapsules(
@@ -324,7 +404,10 @@ def efficient_parameter_count(model_name: str, capsule: CapsPromConfig) -> int:
         primary = filters * (cfg.primary_kernel + 1) + cfg.primary_channels * cfg.primary_dim * (filters + 1)
     else:
         primary = cfg.primary_channels * cfg.primary_dim * (filters * cfg.primary_kernel + 1)
-    routing = capsules * cfg.output_capsules * cfg.primary_dim * cfg.output_dim
+    vote_matrices = cfg.primary_channels if model_name in SHARED_VOTE_MODELS else capsules
+    routing = vote_matrices * cfg.output_capsules * cfg.primary_dim * cfg.output_dim
+    if model_name in LOW_RANK_MODELS:
+        routing += POSITIONAL_RANK * cfg.output_capsules * (capsules * cfg.primary_dim + vote_matrices * cfg.output_dim)
     if model_name in SELF_ATTENTION_MODELS:
         routing += capsules * cfg.output_capsules
     if model_name in GAIN_MODELS:
