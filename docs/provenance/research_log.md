@@ -12352,3 +12352,11 @@ After the draft was committed (87c316f), the owner authorized `configs/capsprom_
   - The E8 test reading keeps its own gate, after the E3 test gate and the v6 `test_evaluation_enabled` successor.
 - **Operations.** Row E8 was removed from `/mnt/nupeb/dprom/ops/resume_jobs.tsv` (R-448); E16 is the only row left. E16 started at 02:03:58Z and had 1,283 of 1,920 fits completed at 09:37Z.
 - **State.** No contract, release, gate, dataset or split changed.
+
+## R-458 · 2026-12-02 · homegpu01 SSH after a reboot: the logon task alone was not enough
+
+- **Finding (live checks, 09:33Z to 09:41Z).** homegpu01 booted at 09:13:33Z. The logon task `CapsProm WSL SSH` (R-433) ran at 09:13:56Z: WSL started (`wslrelay` at 09:14:09Z) and `ssh.socket` listened on port 2222 from 09:14:13Z. Connections from the workstation to `10.0.0.60:22` still timed out at 09:33Z, 09:35Z and 09:37Z, although the host answered ping and the portproxy rule `10.0.0.60:22 → 127.0.0.1:2222` was in place.
+- **Owner action (09:38Z).** The owner enabled `ssh.socket` (`systemctl enable`) and restarted WSL by hand; the logon task then ended (result `0xC000013A`). SSH worked from 09:39Z.
+- **Cause.** Not established. The WSL side was ready from 09:14Z, so the block was on the Windows side (portproxy listener or firewall) or in the localhost relay of the task's WSL start. Checking it needs an elevated session on the host.
+- **Consequence.** `ssh.socket` now starts with WSL; `docs/development_environment.md` is updated. After a reboot the host may still need a manual WSL restart until the cause is found.
+- **State.** No job ran on homegpu01; the GPU was idle. No contract, release, gate, dataset or split changed.

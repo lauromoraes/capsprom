@@ -221,11 +221,12 @@ sleeps or shuts down, or the WSL instance stops, every remote process ends.
   measured 1.98 s per epoch for CapsProm and 0.54 s for CNNProm, about 3 and 2
   times slower than the RTX 3060 of `bioserver03`.
 - SSH: Windows forwards `10.0.0.60:22` to `127.0.0.1:2222` (`netsh interface
-  portproxy`), where the WSL `ssh.socket` listens. `ssh.socket` is not enabled at
-  boot; the Windows user task `CapsProm WSL SSH` (at logon, R-433) runs
-  `wsl.exe -d Ubuntu -u root --exec systemctl start ssh.socket` and then keeps WSL
-  alive with `sleep infinity`. After a restart the Windows user must log on (or
-  run `~/ssh_server.sh` in an open Ubuntu window) before the host is reachable.
+  portproxy`), where the WSL `ssh.socket` listens. `ssh.socket` is enabled, so it
+  listens whenever WSL runs (R-458); the Windows user task `CapsProm WSL SSH` (at
+  logon, R-433) starts WSL and keeps it alive with `sleep infinity`. After a restart
+  the Windows user must log on. On 2026-12-02 the task started WSL and `sshd`, but
+  outside connections timed out for 24 minutes until the owner restarted WSL by hand
+  (R-458); if the host stays unreachable after logon, open Ubuntu or restart WSL.
 - Install pitfalls: `/tmp` is a 3.9 GB tmpfs, so set `TMPDIR` to a disk path for
   large wheels; `pip` buffers multi-GB wheels in RAM, and a direct install of
   the torch wheels made the 7.6 GB WSL instance restart twice. Download wheels
