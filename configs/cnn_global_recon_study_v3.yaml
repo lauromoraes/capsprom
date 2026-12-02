@@ -4,15 +4,16 @@
 # gains the residual stem axis, for symmetry with E15 (R-416). And stage_2_search has a place
 # for the frozen CNN space. The frozen ranges come from the rule A readout of the E16 stage-1
 # screening (scripts/analyze_e16_screening_rule_a.py) and the residual values from the E16
-# targeted residual screening (configs/cnn_global_recon_residual_screening_v1.yaml); neither
-# has run, so this draft cannot be approved yet. Every other block is v2's;
-# tests/test_cnn_global_recon_study_v3.py checks that. Logs R-263, R-372, R-431.
+# targeted residual screening (configs/cnn_global_recon_residual_screening_v1.yaml). The rule A
+# part is written below and approved by the owner (R-470); the residual screening has not
+# run, so this draft cannot be approved yet. Every other block is v2's;
+# tests/test_cnn_global_recon_study_v3.py checks that. Logs R-263, R-372, R-431, R-470.
 study:
   name: cnn-global-recon-study-v3
   version: 3.0.0
-  status: draft_pending_e16_readouts
+  status: draft_pending_residual_readout
   drafted_on: 2026-12-01
-  research_log: R-263, R-372, R-416, R-431
+  research_log: R-263, R-372, R-416, R-431, R-468, R-470
   supersedes: configs/cnn_global_recon_study_v2.yaml
   supersedes_sha256: c1e7dc5efbfd3f52d82e125a5a818c173e9b4b64ffe9a12c6b3f21b654983ac2
   v2_approval_log: R-373
@@ -98,12 +99,29 @@ stage_1_screening:
 
 stage_2_search:
   as: E15 stage 2
-  # frozen_space: written here, in the field form of capsprom.search_spaces.CnnSearchSpace, from the two readouts below
+  frozen_space:  # field form of capsprom.search_spaces.CnnSearchSpace; rule A part approved by the owner (R-470)
+    layer_counts: [1, 2]
+    filters: [43, 256]
+    kernels: [7, 9, 11, 13, 15, 17, 19, 21]
+    pools: [0, 2, 4, 12]
+    strides: [1, 2]
+    dense_units: [20, 172]
+    learning_rate: [5.153e-05, 0.001]
+    batch_sizes: [16, 64]
+    # stem_residual_blocks: [0, ...] is added here from the residual readout; absent, the axis stays at 0
   frozen_space_source:
     rule_a: >-
-      PENDING. Rule A of M-17 on the weighted fold-0 score of the E16 stage-1 plan
-      (outputs/cnn_global_recon_study_v2/screening, release 0aad6f0e..., R-407), by
-      scripts/analyze_e16_screening_rule_a.py (R-382), then the starting-trial extension
+      R-468, rule A of M-17 on the weighted fold-0 score of the E16 stage-1 plan
+      (plan.json 3618ecd7..., plan identity ee055bb217f72132, MLflow store f4ec6f43..., release
+      0aad6f0e..., R-407), by scripts/analyze_e16_screening_rule_a.py (report 6e43da2b...):
+      equivalent set c61 and c10, lean set the same. The starting-trial extension widens
+      layers, filters, kernel, pool, stride, and learning rate. Approved by the owner on
+      2026-12-02 ("Aprovar o espaço", R-470)
+    rule_a_owner_note: >-
+      the equivalent set has two members, so most of the space comes from the extension;
+      batch size 32 is outside it by the mechanics of the rule (no member or starting trial
+      uses it), although its median score by axis (0.6598) is close to that of 16 (0.6607).
+      Both were reported before the approval (R-468)
     residual: >-
       PENDING. Targeted residual screening of the E16 lean set
       (configs/cnn_global_recon_residual_screening_v1.yaml, R-423): B in {1, 2} joins if
@@ -150,9 +168,8 @@ execution:
   gpu: never at the same time as the E15 screening or search, or any other GPU run on the host
 
 pending:
-  - the stage-1 screening run (release authorized, R-407), its return, and the rule A readout with the starting-trial extension
-  - the E16 residual screening (R-423), completed from that readout, approved, released, run, and read
-  - the frozen CNN space and its source written above from both readouts, then owner approval of this contract
+  - the E16 residual screening (R-423), completed from the rule A readout (lean set c61 and c10, R-468), approved, released, run, and read; it waits for the collapse fix (R-445)
+  - stem_residual_blocks and its source written above from that readout, then owner approval of this contract
   - the D3 builder exists (src/capsprom/models/matched_cnn.py, R-432) and copies stem_residual_blocks from X; the stage-3 contract uses it
   - the stage-3 contract, which carries the epoch-floor sensitivity (R-327)
   - M-19e is read as the global setting on recon only (M-18f); no per-dataset optimized CNN is introduced

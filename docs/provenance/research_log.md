@@ -12633,3 +12633,22 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Progress at launch.** 108 of 1,600 fold jobs completed, all by homegpu01 on P. putida.
   These counts are descriptive only; the decision rule waits for the full plan.
 - **Registry.** `capsprom-stem-norm-pilot-v1-worker-bioserver03-1` in `manifests/remote_jobs.json`.
+
+## R-470 · 2026-12-02 · Frozen space of the global CNN (E16) approved and written into the v3 draft
+
+- **Decision.** The owner approved the frozen space proposed in R-468 as it stands ("Aprovar o
+  espaço"), with both notes known: the equivalent set has two members (c61, c10), so most of
+  the space comes from the starting-trial extension, and batch size 32 is outside it by the
+  mechanics of the rule.
+- **Contract.** The space is written into `stage_2_search.frozen_space` of the existing draft
+  `configs/cnn_global_recon_study_v3.yaml` (R-431), in the field form of `CnnSearchSpace`:
+  layers 1 or 2; filters 43 to 256; kernels 7 to 21 (odd); pools 0, 2, 4, 12; strides 1, 2;
+  dense units 20 to 172; learning rate 5.153e-5 to 1e-3; batch sizes 16, 64. The rule A source
+  is filled in; the residual source stays PENDING, and `stem_residual_blocks` stays at 0 until
+  the E16 residual screening (R-423) is read. That screening waits for the collapse fix
+  (R-445). The status moves to `draft_pending_residual_readout`; file hash `8d76b22f…`.
+- **Tests.** `tests/test_cnn_global_recon_study_v3.py` checks that the space loads, that it
+  holds c61, c10 and all four starting trials, and that every gate stays closed. `make check`:
+  1,113 passed, 1 skipped.
+- **State.** No gate opens. The contract still needs the residual readout and then the owner's
+  approval of the whole contract; the search needs its own release.

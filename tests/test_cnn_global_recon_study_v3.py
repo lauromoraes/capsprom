@@ -47,3 +47,27 @@ def test_the_draft_loads_keeps_the_v2_sample_and_opens_nothing():
         assert not any(v3["execution_gates"].values())
         with pytest.raises(ValueError, match="not approved"):
             study.gate("search_enabled", None)
+    if v3["study"]["status"] == "draft_pending_residual_readout":
+        source = v3["stage_2_search"]["frozen_space_source"]
+        assert source["rule_a"].startswith("R-468") and source["residual"].startswith("PENDING")
+        space = study.search_space()
+        assert space.stem_residual_blocks == (0,) and space.batch_sizes == (16, 64)
+        assert not any(v3["execution_gates"].values())
+        with pytest.raises(ValueError, match="not approved"):
+            study.gate("search_enabled", None)
+
+
+def test_the_frozen_space_holds_the_rule_a_members_and_every_starting_trial():
+    v3 = _load(V3)
+    if "frozen_space" not in v3["stage_2_search"]:
+        pytest.skip("no frozen space yet")
+    space = load_study(V3, ROOT).search_space()
+    members = [c for c in v3["configurations"] if c["id"] in {"c61", "c10"}]
+    for item in members + v3["starting_trials"]["trials"]:
+        assert len(item["layers"]) in space.layer_counts
+        for filters, kernel, pool, stride in item["layers"]:
+            assert space.filters[0] <= filters <= space.filters[1]
+            assert kernel in space.kernels and pool in space.pools and stride in space.strides
+        assert space.dense_units[0] <= item["dense_units"] <= space.dense_units[1]
+        assert space.learning_rate[0] <= item["learning_rate"] <= space.learning_rate[1]
+        assert item["batch_size"] in space.batch_sizes
