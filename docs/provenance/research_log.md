@@ -12164,6 +12164,54 @@ the G3 locks as they are.
   - A fake job in scratch was relaunched once, and its log was kept. On the second pass its exit code was found and it was not restarted. The fake job was then removed.
 - **State.** No contract, release, gate, dataset or split changed. No real job was restarted.
 
+## R-449 · 2026-12-01 · Residual stem feasibility pilot drafted; recon pilot trio set
+
+- **Request.** The owner asked for a pilot of the residual stem axis before the E15 residual
+  screening runs, as other sessions do before their screenings.
+- **Owner decisions (2026-12-01).**
+  - The pilot runs on homegpu01.
+  - It checks feasibility plus the learning rate.
+  - It uses the pilot P trio under recon identities.
+  - The recon E. coli σ70 build is `local_only_regulondb` and cannot go to homegpu01. It is
+    replaced by a medium dataset chosen by size only.
+- **Recon pilot trio (owner, 2026-12-01: the new medium is the trio's standard medium for
+  recon pilots).**
+  - **Small:** *C. pneumoniae* (642 training rows).
+  - **Medium:** *S. typhimurium* (1,570 rows). This is the primary non-RegulonDB recon
+    dataset closest in training size to the recon E. coli σ70 build (1,342 rows). It is 228
+    rows away, against 242 for *H. pylori* (1,100 rows). No score was read for the choice.
+  - **Large:** *P. putida* KT2440 (10,972 rows).
+- **Contract.** `configs/capsprom_global_recon_residual_pilot_v1.yaml`, status
+  `draft_pending_owner_approval`, every gate false.
+  - **Configurations, 10.** The six of the E15 residual screening (`s20` and `s47` with
+    B = 0, 1, 2), plus B = 2 at half and at twice each base's learning rate.
+  - **Runs.** 30 fits on fold 0 with seed 42 and the screening's epoch rule, under 1 h,
+    rough.
+  - **Selects nothing.** The readout rule of the screening (R-419) does not change. A
+    finding that would affect the screening goes to the owner first.
+- **Code.**
+  - `recon_global.load_study` accepts `pilot_identities`, which restricts a contract to some
+    primary identities; unknown or repeated identities are refused. Every existing contract
+    is unaffected.
+  - `scripts/analyze_e15_residual_pilot.py` writes a descriptive report:
+    - the MCC table, plus the best epoch and wall time with `--mlflow`;
+    - B = 0 against stage 1 (cross-host, so a difference is reported, not an error);
+    - B > 0 against B = 0, and the learning-rate arms against B = 2;
+    - flags for the owner: a failed fit, no learning, or a learning-rate arm better by more
+      than 0.01 on all three datasets.
+- **Tests.** `tests/test_capsprom_global_recon_residual_pilot_v1.py` (5 tests) checks:
+  - the pins, the trio, and that E. coli is absent;
+  - that the arms are the screening's plus the two learning rates;
+  - that the contract loads on three identities and opens nothing;
+  - the refusal of unknown identities;
+  - the readout and its flags on a synthetic plan.
+- **Pending.**
+  - Owner approval.
+  - A homegpu01 release covering the data transfer from the bioserver03 run folder
+    (hash-checked), the one-batch memory check, and the order with the Efficient CapsProm
+    search there (R-425).
+  - The run and the readout, before the E15 residual screening is launched.
+
 ## R-450 · 2026-12-01 · Efficient CapsProm local search finished; rule-B locks
 
 - **Run.** `efficient-capsprom-local-study-v1-search` (R-425) on homegpu01, PID 23215, from
@@ -12212,3 +12260,14 @@ the G3 locks as they are.
 ## R-451 — 2026-12-01: Residual stem feasibility pilot approved
 
 The owner approved `configs/capsprom_global_recon_residual_pilot_v1.yaml` (R-449) in chat; status `design_approved_execution_blocked`, `owner_study_approval: true`. No execution gate is open. Next: a bounded homegpu01 release covering the hash-verified transfer of the trio (C. pneumoniae, S. typhimurium, P. putida; no RegulonDB-derived data) from the bioserver03 run folder and a one-batch memory check. The pilot is descriptive only; the E15 screening stays paused (R-445).
+
+## R-452 — 2026-12-01: Residual stem feasibility pilot release drafted
+
+At the owner's request (relayed from the fork that drafted R-449 and R-451: this session now leads the pilot), `configs/capsprom_global_recon_residual_pilot_v1_release_v1.yaml` was drafted, status `draft_pending_owner_authorization`, all gates false.
+
+- **Scope.** Contract `de9dadc2…` (the approved pilot), 10 configurations x 3 identities x fold 0 = 30 fits, seed 42, homegpu01 (GTX 1080) in `capsprom-py313`, run folder `/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v1`.
+- **Transfer.** Only the training file and fold manifest of C. pneumoniae, S. typhimurium, and P. putida, from the bioserver03 run folder through the workstation, hash-checked against the materialization record (`10056b10…`) on every hop. No test file, records, or RegulonDB-derived data.
+- **Memory check.** One forward and backward pass of s20-res2 (3,480,384 parameters) at batch 32 before the launch; no launch if it does not fit.
+- **Test.** `tests/test_capsprom_global_recon_residual_pilot_v1.py` checks the pins, the fit count, and that the draft opens nothing while an opened copy passes `ReconStudy.gate`.
+- **Next.** Owner authorization, then transfer, dry check, memory check, and launch. The E15 residual screening stays paused (R-445); the pilot selects nothing.
+

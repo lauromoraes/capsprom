@@ -1,0 +1,229 @@
+# Feasibility pilot of the residual stem axis (R-416, R-417) before the E15 targeted residual
+# screening (configs/capsprom_global_recon_residual_screening_v1.yaml, R-419, R-420), on the
+# recon pilot trio, log R-449. It measures whether the residual arms train, fit in GPU memory,
+# and how long they take, and whether a deeper stem needs another learning rate. It decides
+# nothing about admission: the screening's readout rule stands unchanged. It loads through
+# recon_global.load_study as an E15 contract restricted to pilot_identities;
+# tests/test_capsprom_global_recon_residual_pilot_v1.py checks it.
+study:
+  name: capsprom-global-recon-residual-pilot-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-01'
+  approved_by: project_owner
+  approval_log: R-451
+  drafted_on: '2026-12-01'
+  research_log: R-449
+  experiment: E15
+  role: exploratory_feasibility_pilot
+  confirmatory_use_enabled: false
+  selects_nothing: >-
+    no value of B, learning rate, or member is chosen from this pilot; the screening's
+    readout rule (fixed in R-419) is not changed by it. A finding that would change the
+    screening (memory, a failed arm, a learning-rate need) goes to the owner first
+  owner_decisions_2026_12_01: >-
+    host homegpu01; feasibility plus a learning-rate check; the pilot P trio under recon
+    identities, with the recon E. coli sigma70 build replaced because it is
+    local_only_regulondb and cannot go to homegpu01
+
+pilot_trio:
+  rule: >-
+    The recon pilot trio is the pilot P trio (R-176) under recon identities, with the medium
+    dataset replaced by the primary non-RegulonDB recon dataset whose training size is
+    closest to the recon E. coli sigma70 build (1,342 rows): S. typhimurium (1,570 rows,
+    228 away; H. pylori 1,100 rows, 242 away). Chosen by size only, not by any score. The
+    owner made it the standard medium of the trio for recon pilots (2026-12-01, R-449)
+  small: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3  # 642 training rows
+  medium: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3  # 1,570 training rows
+  large: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3  # 10,972 training rows
+
+pilot_identities:
+  - cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3
+  - cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3
+  - ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3
+
+inherits:
+  residual_screening: configs/capsprom_global_recon_residual_screening_v1.yaml
+  residual_screening_sha256: d5313805c89497fcb4124a4a2be2f2febe096cdcb46faa348c1abbfeea36f6bf
+  e15_study: configs/capsprom_global_recon_study_v2.yaml
+  e15_study_sha256: b9daf22469b60e31fe65845c5e3a3e8e8b78e62eb9b561e7be84fc7ab74109a2
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  dependency_manifest: configs/dataset_dependency_manifest_v5.yaml
+  dependency_manifest_sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json (R-270)
+  stage_1_plan: outputs/remote_snapshots/capsprom_global_recon_study_v1/screening/plan.json
+  stage_1_plan_sha256: bb1aa87e70d365fa8715861cac547903bed3eb5e0b1af19f1e6a24c048ccb414
+
+stage_1_screening:
+  role: residual_stem_feasibility_pilot
+  base_configurations: [s20, s47]
+  arms: >-
+    the six configurations of the residual screening (each base with B = 0, 1, 2), plus B = 2
+    at half and at twice the base's learning rate (ids -res2-lr0.5 and -res2-lr2); every
+    other axis as in the screening
+  datasets: the three pilot_identities above
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seed: 42
+  epoch_rule: full; maximum 50 epochs, patience 15; score is the best fold-0 inner MCC
+  planned_fits: 30 (10 configurations x 3 datasets x fold 0)
+  cost_estimate: under 1 h on homegpu01, rough; P. putida (10,972 rows) and the two-block s20 arms cost the most
+
+readout:
+  fixed_before_any_score: true
+  script: scripts/analyze_e15_residual_pilot.py
+  reported:
+    - per configuration and dataset, the fold-0 MCC, the best epoch, and the wall time per fit
+    - the B = 0 scores against the E15 stage-1 scores of the same datasets (cross-host: equality is expected only on the same GPU and environment, so a difference is reported, not an error)
+    - the difference of B = 1 and B = 2 against B = 0, per base and dataset, descriptive only
+    - the learning-rate arms against B = 2 at the base rate, descriptive only
+    - the peak GPU memory of the largest arm, from the one-batch check of the release
+  flags_for_the_owner: >-
+    any failed fit; an arm out of memory; a two-block arm with best epoch 1 or MCC 0 on any
+    dataset (no learning); a learning-rate arm above B = 2 at the base rate by more than
+    0.01 on all three datasets (a hint that the screening under-rates the axis)
+
+execution:
+  host: homegpu01
+  policy: configs/capsprom_remote_usage_policy_v3.yaml
+  regulondb_limit: the three pilot identities hold no RegulonDB-derived rows; the two E. coli recon builds never go to homegpu01
+  data: the materialized training files and fold manifests of the three identities, copied from the bioserver03 run folder and hash-checked against the materialization record
+  code: a commit at or after the commit that adds this contract, which carries the axis (R-417) and pilot_identities
+  output_root: outputs/capsprom_global_recon_residual_pilot_v1
+  tracking_uri: sqlite:///outputs/capsprom_global_recon_residual_pilot_v1/mlflow.db
+  runner: scripts/run_global_recon_study.py screen --study <this file> --release <release>
+  resume: plan.json rewritten atomically after each fit
+  gpu: never at the same time as another run on the same GPU (the Efficient CapsProm search of R-425 uses homegpu01)
+
+pending:
+  - a bounded release for homegpu01, with the data transfer and the one-batch memory check
+  - the run, the return, and the readout, before the E15 residual screening is launched
+
+execution_gates:
+  owner_study_approval: true
+  screening_enabled: false
+  search_enabled: false
+
+configurations:
+- id: s20
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 1
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.0005345
+  batch_size: 32
+  stem_residual_blocks: 0
+- id: s20-res1
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 1
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.0005345
+  batch_size: 32
+  stem_residual_blocks: 1
+- id: s20-res2
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 1
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.0005345
+  batch_size: 32
+  stem_residual_blocks: 2
+- id: s20-res2-lr0.5
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 1
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.00026725
+  batch_size: 32
+  stem_residual_blocks: 2
+- id: s20-res2-lr2
+  convolution_filters: 480
+  convolution_kernel: 13
+  primary_channels: 12
+  primary_dim: 8
+  primary_kernel: 11
+  primary_stride: 1
+  routing_iterations: 4
+  routing_gradient_mode: full
+  learning_rate: 0.001069
+  batch_size: 32
+  stem_residual_blocks: 2
+- id: s47
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 1
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007654
+  batch_size: 32
+  stem_residual_blocks: 0
+- id: s47-res1
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 1
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007654
+  batch_size: 32
+  stem_residual_blocks: 1
+- id: s47-res2
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 1
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0007654
+  batch_size: 32
+  stem_residual_blocks: 2
+- id: s47-res2-lr0.5
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 1
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0003827
+  batch_size: 32
+  stem_residual_blocks: 2
+- id: s47-res2-lr2
+  convolution_filters: 224
+  convolution_kernel: 13
+  primary_channels: 28
+  primary_dim: 11
+  primary_kernel: 7
+  primary_stride: 1
+  routing_iterations: 2
+  routing_gradient_mode: final_iteration
+  learning_rate: 0.0015308
+  batch_size: 32
+  stem_residual_blocks: 2

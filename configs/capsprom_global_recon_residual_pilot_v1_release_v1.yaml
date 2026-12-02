@@ -1,0 +1,89 @@
+# Screening release for configs/capsprom_global_recon_residual_pilot_v1.yaml (residual stem
+# feasibility pilot, logs R-449, R-451, R-452). Once authorized it opens only
+# screening_enabled of that contract, through scripts/run_global_recon_study.py screen
+# --study configs/capsprom_global_recon_residual_pilot_v1.yaml --release <this file>.
+# recon_global.ReconStudy.gate refuses it while the gate below is false, and refuses any
+# release that opens another gate as well.
+release:
+  name: capsprom-global-recon-residual-pilot-v1-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-01'
+  research_log: R-452
+
+scope:
+  study_contract: configs/capsprom_global_recon_residual_pilot_v1.yaml
+  study_contract_sha256: de9dadc278544e1fbc854287197b4d3f61db23f16028916c1d664ee11d6eed16
+  residual_screening_sha256: d5313805c89497fcb4124a4a2be2f2febe096cdcb46faa348c1abbfeea36f6bf
+  e15_study_contract_sha256: b9daf22469b60e31fe65845c5e3a3e8e8b78e62eb9b561e7be84fc7ab74109a2
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  stage: the pilot screening only; descriptive, selects nothing (R-449); no test evaluation
+  model: capsprom with stem_residual_blocks (src/capsprom/models/capsprom.py, R-417)
+  configurations: the 10 of the contract (s20 and s47, each with B = 0, 1, 2, and B = 2 at 0.5x and 2x the learning rate)
+  datasets: the 3 pilot_identities (C. pneumoniae, S. typhimurium, P. putida), in contract order
+  folds: train on inner folds 1 to 4, score inner fold 0; no test file is sent or opened
+  seed: 42
+  epoch_rule: maximum 50 epochs, patience 15; the score is the best fold-0 inner MCC
+  maximum_fits: 30 (10 configurations x 3 datasets x fold 0)
+  host: homegpu01 (GTX 1080, 8 GB), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313, the environment of R-425)
+  device: cuda
+  run_folder: /home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v1
+  output: outputs/capsprom_global_recon_residual_pilot_v1 inside the run folder (plan under screening/, MLflow store mlflow.db)
+  start_condition: >-
+    No other job holds the homegpu01 GPU (the R-425 search has returned, R-450); the
+    one-batch memory check below has passed; the E15 residual screening stays paused (R-445).
+  host_availability: intermittent (configs/compute_pool_v1.yaml); a stop loses at most the running fit, and the run resumes from plan.json with the same command
+  estimated_gpu_hours: under 1, rough (contract); P. putida and the two-block s20 arms cost the most
+  hardware_note: >-
+    E15 stage 1 ran on the RTX 3060 of bioserver03; the B = 0 controls are compared with it
+    across hosts, so a difference is reported, not an error (contract readout)
+
+transfer:
+  rule: >-
+    Only training rows go to homegpu01. For each of the 3 identities, the training file and
+    the fold manifest are copied from the bioserver03 run folder
+    (/mnt/nupeb/dprom/capsprom_global_recon_v1/data/interim/prokaryotic_recon_training_v1/<identity>/)
+    through the workstation to the same relative path in the homegpu01 run folder, and their
+    SHA-256 values are checked against the materialization record on every hop. No test file,
+    no records.csv, no build manifest, and no acquired file is sent. The three identities hold
+    no RegulonDB-derived rows; the two E. coli recon builds are never copied (contract
+    regulondb_limit). The workstation copy is scratch and is deleted after the check.
+  code: >-
+    The committed tree that holds the pilot contract, load_study with pilot_identities, and the
+    residual stem code of R-417, sent as an LF git archive (core.autocrlf=false; SNAPSHOT_COMMIT
+    in the run folder) and verified file by file by SHA-256, with this release added once
+    authorized.
+  dry_check: >-
+    On the host, without training: the study loads (contract hash above), the 6 files match
+    the record, and the screening gate refuses to open without a release.
+  memory_check: >-
+    One forward and backward pass of s20-res2 (the largest arm, 3,480,384 parameters) at batch
+    32 on 81 nt input on the host GPU, recording torch.cuda.max_memory_allocated and
+    max_memory_reserved. The learning-rate arms share its size. If it does not fit, the run is
+    not started and the owner is told; the peak goes to the readout.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (homegpu01 worker)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_global_recon_study.py screen --study configs/capsprom_global_recon_residual_pilot_v1.yaml --release configs/capsprom_global_recon_residual_pilot_v1_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  resume: plan.json rewritten atomically after each fit; a stopped run is resumed with the same command, and completed or failed jobs are never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, plan.json with 30 jobs completed or failed, and its hash checked on return
+
+retention:
+  host_outputs: plan.json, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: plan.json and the MLflow store, checksum-verified; checkpoints stay on the host
+  host_copy_of_training_rows: kept with the run folder until the readout ends, then removed unless the owner decides otherwise
+
+analysis_after_return: >-
+  scripts/analyze_e15_residual_pilot.py with the readout fixed in the contract, plus the peak
+  memory of the check above. The flags go to the owner before the E15 residual screening
+  (R-427) is launched; nothing here changes its readout rule or reads a test partition.
+
+execution_gates:
+  screening_enabled: false
+  search_enabled: false

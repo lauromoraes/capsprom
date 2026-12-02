@@ -545,6 +545,12 @@ def load_study(study_path: Path, root: Path) -> ReconStudy:
         for entry in training["data"]["established"]["datasets"]
         if entry["analysis_scope"] == "primary"
     ]
+    subset = contract.get("pilot_identities")  # a pilot runs on a few primary identities
+    if subset is not None:
+        unknown = set(subset) - {entry["identity"] for entry in primary}
+        if unknown or len(set(subset)) != len(subset):
+            raise ValueError(f"pilot_identities must be distinct primary identities: {sorted(unknown)}")
+        primary = [entry for entry in primary if entry["identity"] in subset]
     identities = tuple(entry["identity"] for entry in primary)
     from .search import cluster_weights
 
