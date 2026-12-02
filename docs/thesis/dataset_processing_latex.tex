@@ -281,7 +281,11 @@ alphabet. The filtering predicate $\operatorname{keep}(x_i,y_i)$ is true, and th
 is retained, if and only if $x_i\in\Sigma_{\mathrm{DNA}}^{81}$ and
 $y_i\in\mathcal{Y}$. This policy ensures that all
 subsequent encodings, including one-hot, k-mer, and physicochemical encodings,
-operate over the same unambiguous DNA alphabet. In the canonical CDBProm,
+operate over the same unambiguous DNA alphabet. Throughout this thesis,
+\emph{harmonization} denotes the conversion of each source's files to one common
+record schema without altering sequence content, and the \emph{harmonized
+datasets} are the result of applying the declared cropping, collision removal,
+deduplication, and ACGT-only filters to those records. In the harmonized CDBProm,
 CNNProm, and GraphPro build, this stage removed eight rows from five datasets:
 six positive and two negative examples. The earlier legacy inventory removed
 338 examples from 12 subsets and is retained only for provenance. The active

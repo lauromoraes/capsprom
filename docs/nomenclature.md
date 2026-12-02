@@ -57,7 +57,8 @@ Follow Sabour et al. (2017) and Mazzia et al. (2021).
 | Whether a dataset is the organism its name says | organism identity (of a dataset) | identity alone |
 | Datasets as released by a source publication | published datasets (CDBProm, CNNProm, GraphPro datasets) | orig, released condition |
 | Datasets rebuilt from TSS coordinates and genomes | reconstructed datasets | recon |
-| Collection after harmonized parsing, deduplication, and filtering | harmonized datasets | canonical (collides with canonical k-mers, i.e. a k-mer and its reverse complement collapsed) |
+| Conversion of source files to one record schema, without altering sequences | harmonization | canonicalization (repository names keep it) |
+| Records after the declared cropping, collision, deduplication, and ACGT-only filters | harmonized datasets | canonical (collides with canonical k-mers, canonical promoters, and canonical TSSs); "canonical" stays only in those biological or positional senses |
 | Sequences over A, C, G, T only | ACGT-only sequences | strict-DNA |
 | Fixed-length sequence around a TSS | 81-bp window (251-bp for eukaryotes) | 81 nt and 81 bp mixed; use bp throughout |
 | Negative examples | non-promoter sequences; negatives | controls (as a noun for negatives), real negatives, biological negatives |
