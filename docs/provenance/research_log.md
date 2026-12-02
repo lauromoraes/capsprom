@@ -12404,3 +12404,36 @@ On the owner's "Yes, launch it", under the release authorized in R-456 (`4514a36
 - **Registry.** `capsprom-global-recon-residual-pilot-v1-screening` in `manifests/remote_jobs.json`, status running.
 
 The pilot selects nothing. The E15 residual screening stays paused (R-445) until the readout is reviewed.
+
+## R-461 · 2026-12-02 · E8 routing coupling diagnostic: dynamic routing stays near uniform
+
+- **Decision (project owner, 2026-12-02).** The owner authorized the confirmation of hypothesis 1 of R-459 ("Faça a confirmação"). This is the conditional follow-up "coupling-coefficient entropy and vote agreement of D" of the E8 contract, given its own contract as that contract requires.
+- **Contract.** `configs/capsprom_g3_routing_coupling_diagnostic_v1.yaml` (`859e0e9c…`), approved for inference only, with training and test gates false. The reading was fixed before execution.
+  - Statistic: the median over the 300 primary checkpoints.
+  - **Confirmed** if mean |c − 1/2| ≤ 0.01 and decision agreement ≥ 0.99.
+  - **Routing moves without effect** if mean |c − 1/2| > 0.01 and decision agreement ≥ 0.99.
+  - **Rejected** if decision agreement < 0.99.
+- **Runner.** `src/capsprom/g3_routing_coupling.py` and `scripts/run_g3_routing_coupling_diagnostic.py`, commit 789d339.
+  - It replays `DynamicRoutingCapsules.forward` with each lock's iterations, keeps the last coupling, and compares the dynamic output with the uniform one (coupling 1/2) under the same weights.
+  - A unit test checks that the replay matches the model's dynamic and uniform forward passes.
+- **Inputs.** The 360 fold-0 arm D checkpoints (36 datasets × 10 seeds, stage-3 `best.pt`). Each was matched to the `checkpoint_sha256` of the pinned stage-3 plan state, and its fold manifest to the checkpoint's `selection_manifest_sha256`.
+  - Rows: each checkpoint's fold-0 held-out training rows. No test file was read.
+- **Run.** bioserver03 CPU, in `/mnt/nupeb/dprom/capsprom_g3_routing_coupling_v1`, 10:00 to 10:04Z, exit 0.
+  - Attempt 1 failed at once: the archive's `data/` folder hid the data symlink. It was fixed and relaunched.
+  - The dynamic MCC reproduces the plan state's `best_validation_mcc`: median difference 0.0000, maximum 0.0006 (CPU against the training GPU).
+  - Results: `results.json` `57b2bc4f…` and `summary.json` `cbcf0622…`, returned to `outputs/remote_snapshots/capsprom_g3_routing_coupling_diagnostic_v1/`.
+- **Result: confirmed.** Medians over the 300 primary checkpoints:
+  - Coupling: mean |c − 1/2| = 0.0037, p95 = 0.013, p99 = 0.025, maximum 0.092. 0.07% of couplings are beyond 0.05 and none beyond 0.1. Mean normalized entropy 0.9999.
+  - Weighted by vote norm, mean |c − 1/2| = 0.0084: capsules with larger votes move more, but still little.
+  - Routing logit gap |b₀ − b₁|: median 0.0076, p95 0.052.
+  - Median vote norm 0.0064, in line with the estimate of about 0.006 in R-459.
+  - Output: the cosine between the dynamic and uniform class capsules is 0.99998 (p01 0.88), and the norm ratio is 1.012.
+  - Decisions: dynamic and uniform agree on 99.88% of rows. With D's own weights, uniform inference changes the validation MCC by a median of 0.0000 (mean −0.0011).
+  - Sensitivity (60 checkpoints): mean |c − 1/2| = 0.0071, agreement 0.9971, the same reading.
+- **Detail.**
+  - 10 of 300 checkpoints have mean |c − 1/2| above 0.01, with a maximum of 0.0145.
+  - 11 checkpoints have agreement below 0.99. They include the collapsed folds, where both outputs sit near the decision boundary (minimum 0.42 on a Synechococcus fold with MCC 0.08).
+  - The deviation grows with the iterations (median 0.0014 at 2, 0.0038 at 3, 0.0052 at 4, with the final-iteration gradient).
+  - It shrinks with more primary capsules (Spearman −0.53), as the vote-dilution mechanism predicts.
+- **Reading.** At the local G3 locks, routing by agreement barely moves the couplings away from 1/2, because each of the hundreds of primary-capsule votes is small. This explains the E8 equivalence (R-457, R-459): arm U computes nearly the same function as D. A routing variant would have to change this regime, for example with fewer or stronger primary capsules or a temperature on the agreement logits, to matter. Any such variant needs its own contract.
+- **State.** No lock, contract, release, gate, dataset or split changed. Nothing was trained.

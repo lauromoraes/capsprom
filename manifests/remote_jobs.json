@@ -1451,9 +1451,31 @@
       "started_at_utc": "2026-12-02T09:50:55Z",
       "status": "running",
       "working_directory": "/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v1"
+    },
+    {
+      "job_id": "capsprom-g3-routing-coupling-diagnostic-v1",
+      "status": "completed",
+      "exit_code": 0,
+      "server": "bioserver03",
+      "launcher": "nohup_setsid",
+      "command": "./run_diagnostic.sh (PYTHONPATH=src OMP_NUM_THREADS=8 CUDA_VISIBLE_DEVICES= ~/.conda/envs/capsprom-py313/bin/python scripts/run_g3_routing_coupling_diagnostic.py)",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_coupling_v1",
+      "configuration": "configs/capsprom_g3_routing_coupling_diagnostic_v1.yaml",
+      "configuration_sha256": "859e0e9caab52e7f9061d2174f0f0a963da5a7f28dc73397fc8160df26a99843",
+      "log_path": "/mnt/nupeb/dprom/capsprom_g3_routing_coupling_v1/logs/run.log",
+      "result_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_routing_coupling_v1/outputs/capsprom_g3_routing_coupling_diagnostic_v1/results.json",
+        "/mnt/nupeb/dprom/capsprom_g3_routing_coupling_v1/outputs/capsprom_g3_routing_coupling_diagnostic_v1/summary.json"
+      ],
+      "exit_code_path": "/mnt/nupeb/dprom/capsprom_g3_routing_coupling_v1/logs/exit_code",
+      "started_at_utc": "2026-12-02T10:00:10Z",
+      "finished_at_utc": "2026-12-02T10:04:40Z",
+      "last_checked_at_utc": "2026-12-02T10:04:40Z",
+      "notes": "R-461. Inference only on CPU, no training, no test file: the 360 fold-0 arm D checkpoints of E8 (stage-3 best.pt, each matched to the pinned plan state hash) on their fold-0 held-out training rows. Code 789d339 LF archive (ccd5a2d3...); data is a symlink to the E8 run folder data; the pinned stage-3 plan state copied from it (2a2c588c...). Attempt 1 failed at once (exit 1) because the archive data/ folder hid the data symlink; fixed and relaunched, logs in logs/attempt1/. Ended with exit code 0 in 4 min 31 s; results.json 57b2bc4f..., summary.json cbcf0622..., returned to outputs/remote_snapshots/capsprom_g3_routing_coupling_diagnostic_v1/. Label: confirmed."
     }
   ],
-  "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
+  "policy"
+: "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
   "updated_at_utc": "2026-12-01T23:39:34Z"
 }
