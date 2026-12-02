@@ -108,8 +108,10 @@ Follow Bischl et al. (2023) for hyperparameter optimization and the Optuna vocab
 ## Experiments
 
 The thesis numbers experiments in the order it reports them and names each by its question,
-e.g. "Experiment 1: tuned CapsProm against CNNProm". The internal codes (E3, pilot Q, N0)
-appear only in the traceability appendix.
+e.g. "Experiment 2: tuned CapsProm against CNNProm". The list and labels are fixed in
+Table `tab:protocol-experiments` (chapter 7); the mapping from internal codes is in
+[glossary.md](glossary.md). Preliminary studies (E0 and the pilots) have no number. The
+internal codes (E3, pilot Q, N0) appear only in the traceability appendix.
 
 ## Typography
 

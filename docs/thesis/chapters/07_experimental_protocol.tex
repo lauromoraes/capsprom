@@ -45,6 +45,64 @@ splits before confirmatory use. Dataset-level results are the
 primary units of cross-dataset inference, preventing the largest sources from
 dominating the overall conclusion.
 
+\section{Experiments}\label{sec:protocol-experiments}
+
+The thesis reports thirteen experiments, numbered in the order in which they
+are presented and listed in Table~\ref{tab:protocol-experiments}. Experiments~1
+to~4 compare models trained and tuned on each dataset separately; Experiments~5
+to~8 examine which components and inputs of the tuned CapsProm matter;
+Experiments~9 to~12 test generalization across organisms and studies; and
+Experiment~13 repeats the main comparison on 251-bp eukaryotic windows. Each
+experiment keeps its number throughout the thesis.
+
+The evidential label of each experiment follows
+Section~\ref{sec:protocol-configuration}. Confirmatory experiments belong to
+one of three Holm families fixed before test access: the primary family
+(Experiments~2 and~9), the secondary family (Experiments~3, 4, and~10), and the
+global family (Experiment~11). The remaining experiments are exploratory: they
+are read with a predeclared robustness criterion and carry no confirmatory
+$p$-value. The preliminary screening that fixes the CapsProm search space is
+part of the method of Experiment~2 rather than a separate experiment.
+Preliminary studies that informed design decisions before the protocol was
+fixed, such as the routing and stem-normalization studies, are listed in
+Appendix~\ref{app:traceability} and do not support the conclusions of the
+thesis.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
+\caption{Experiments reported in the thesis. Each experiment is identified by
+its number and the question it answers; ``Label'' is the evidential label of
+Section~\ref{sec:protocol-configuration}.}
+\label{tab:protocol-experiments}\\
+\toprule
+No. & Question & Comparison & Label \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\tablename\ \thetable\ continued from the previous page}\\
+\toprule
+No. & Question & Comparison & Label \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & What do classical models reach on each dataset, and at what cost? & Classical baselines (logistic regression, XGBoost) & Exploratory \\
+2 & Does the tuned CapsProm outperform CNNProm on each dataset? & Tuned CapsProm against CNNProm & Confirmatory (primary) \\
+3 & Do capsule layers add performance beyond their convolutional stem? & Tuned CapsProm against the parameter-matched CNN & Confirmatory (secondary) \\
+4 & What does the search gain over the reference architecture, and what does CapsProm gain over the best classical baseline? & Tuned CapsProm against the CapsProm reference architecture and against the best classical baseline & Confirmatory (secondary) for the classical comparison; exploratory otherwise \\
+5 & Does dynamic routing contribute to performance? & Dynamic against uniform routing in the tuned CapsProm & Exploratory \\
+6 & Does a learned or physicochemical representation change performance? & Token representations against one-hot input & Exploratory \\
+7 & Does a second input add information, and does the fusion point matter? & Fused against single-input models & Exploratory \\
+8 & Which window positions drive each model's predictions? & Substitution sensitivity of the tuned CapsProm, CNNProm, and the parameter-matched CNN & Exploratory \\
+9 & Does training data from other organisms help beyond the target's own data? & Cross-organism transfer against local training & Confirmatory (primary) \\
+10 & Does a pretrained model hold on an organism cluster absent from training? & Leave-one-cluster-out evaluation & Confirmatory (secondary) \\
+11 & Does one architecture serve every organism? & Global CapsProm against a tuned global CNN and CNNProm & Confirmatory (global) \\
+12 & Does a model trained on one study hold on another study of the same organism? & Cross-study scoring & Exploratory \\
+13 & Do the conclusions hold on 251-bp eukaryotic windows? & Tuned CapsProm against CNNProm at 251 bp & Exploratory \\
+\end{longtable}
+\endgroup
+
 \section{Data Integrity and Model Selection}\label{sec:protocol-integrity}
 
 Each dataset is audited for ACGT-only sequences, class counts, exact
