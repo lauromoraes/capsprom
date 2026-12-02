@@ -1498,6 +1498,29 @@
       "server": "homegpu01",
       "started_at_utc": "2026-12-02T10:50:00Z",
       "status": "running"
+    },
+    {
+      "checkpoint_paths": [
+        "/mnt/nupeb/dprom/capsprom_worker/capsprom-stem-norm-pilot-v1/out"
+      ],
+      "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=/mnt/nupeb/dprom/coordinator/code/src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python -m capsprom.distributed.worker --campaign capsprom-stem-norm-pilot-v1 --name bioserver03 --environment capsprom-py313-torch2130-cu126 --coordinator local:/mnt/nupeb/dprom/coordinator --workdir /mnt/nupeb/dprom/capsprom_worker",
+      "configuration": "configs/capsprom_stem_norm_pilot_v1_release_v1.yaml",
+      "configuration_sha256": "b8b11d53b8857f68cd4dc047e3c61e788e9d22ee595f9c7439c03a0d5ee14247",
+      "exit_code_path": "/mnt/nupeb/dprom/capsprom_worker/jobs/capsprom-stem-norm-pilot-v1.exit",
+      "job_id": "capsprom-stem-norm-pilot-v1-worker-bioserver03-1",
+      "last_checked_at_utc": "2026-12-02T13:01:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "/mnt/nupeb/dprom/capsprom_worker/jobs/capsprom-stem-norm-pilot-v1.log",
+      "notes": "R-469. Launcher jobs/capsprom-stem-norm-pilot-v1.sh (aa7318c4...). Started after the E16 screening ended with exit code 0 (12:55:46Z) and was returned (R-468), with the GPU free. Worker module from the coordinator code tree (806815ff..., equal to the repository); jobs run with the snapshot code at 62cda4e plus fix 588a36f.",
+      "progress": "first lease taken; fold 0 job started at 13:00:56Z",
+      "remote_process_id": 31832,
+      "result_paths": [
+        "bioserver03:/mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/out/plan_state.json",
+        "bioserver03:/mnt/nupeb/dprom/coordinator/campaigns/capsprom-stem-norm-pilot-v1/mlflow/bioserver03"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-02T13:00:28Z",
+      "status": "running"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

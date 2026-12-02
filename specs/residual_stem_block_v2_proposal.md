@@ -53,15 +53,19 @@ pattern).
 |---|---|---|---|---|
 | `post_add` (current, R-417) | `ReLU(h + Conv_b(ReLU(Conv_a(h))))` | 6F^2 + 2F | 3,480,384 (4.88x) | 1,719,060 (1.54x) |
 | `identity_start` | `h + Conv_b(ReLU(Conv_a(h)))`, Conv_b weight and bias zero at start | 6F^2 + 2F | 3,480,384 (4.88x) | 1,719,060 (1.54x) |
-| `bottleneck` | `h + Up(ReLU(Mid_d(ReLU(Down(h)))))`; Down and Up kernel 1, F to F/4 and back; Mid kernel 3, dilation d = 2^(i-1) for block i; Up zero at start | 2F(F/4) + 3(F/4)^2 + F + 2(F/4) | 1,031,904 (1.45x) | 1,185,716 (1.06x) |
+| `bottleneck` | `h + Up(ReLU(Mid(ReLU(Down(h)))))`; Down and Up kernel 1, F to F/4 and back; Mid kernel 3, no dilation; Up zero at start | 2F(F/4) + 3(F/4)^2 + F + 2(F/4) | 1,031,904 (1.45x) | 1,185,716 (1.06x) |
+| `dilated` | `identity_start` with both convolutions of block i at dilation d = 2^(i-1) (1, then 2) | 6F^2 + 2F | 3,480,384 (4.88x) | 1,719,060 (1.54x) |
 
 - **`identity_start`** changes only the start and the post-add ReLU: same parameters, same
   receptive field. The stem output is already post-ReLU, so no input activation is needed.
   It isolates problems 1 and 2.
-- **`bottleneck`** also addresses problems 3 and 4. Block 1 uses dilation 1 and block 2 uses
-  dilation 2, so two blocks widen the field by 2 + 4 = 6 nt at a fraction of the cost. It
-  joins the bottleneck and the dilation in one variant to keep the pilot small; section 6
-  asks whether to split them.
+- **`bottleneck`** adds problem 3 to `identity_start`: the same zero start at a fraction of
+  the cost, with the same receptive field (2 nt per block).
+- **`dilated`** adds problem 4 to `identity_start`: the same cost, with two blocks widening
+  the field by 4 + 8 = 12 nt instead of 8.
+- The bottleneck and the dilation are separate variants (owner decision R-467), so the pilot
+  shows which one helps. Their combination is not in the pilot; it needs a successor if both
+  pass.
 - **Not proposed.** Dropout or normalization inside the branch. With a zero start, the scale
   at start equals the stem's. If the stem normalization pilot adopts N0 (R-463, R-464), N0
   applies before the blocks in every arm (section 3). Branch normalization stays the fallback
@@ -83,11 +87,11 @@ A successor contract, `configs/capsprom_global_recon_residual_pilot_v2.yaml`, on
 recon pilot trio, fold 0, and host as v1 (R-449):
 
 - **Arms.** For s20 and s47: B = 0, and B = 1 and 2 for each of `post_add`,
-  `identity_start`, and `bottleneck`. That is 7 arms per base, and the current block is
-  rerun so that every comparison is paired by seed.
+  `identity_start`, `bottleneck`, and `dilated`. That is 9 arms per base, and the current
+  block is rerun so that every comparison is paired by seed.
 - **Seeds.** 42, 43, and 44, to measure the seed noise that v1 could not.
-- **Fits.** 7 x 2 x 3 datasets x 3 seeds = 126. At the v1 rate of about 34 s per fit on the
-  GTX 1080, that is about 75 min, rough; the post_add s20 arms cost the most.
+- **Fits.** 9 x 2 x 3 datasets x 3 seeds = 162. At the v1 rate of about 34 s per fit on the
+  GTX 1080, that is about 95 min, rough; the full-width s20 arms cost the most.
 - **Learning rate.** The base rate of each configuration only. v1 found no sign that the
   base rate under-rates the axis.
 
@@ -102,8 +106,10 @@ standard deviation of B = 0 across seeds.
    least -0.01.
 2. **`identity_start` is the default replacement** for `post_add` when it is eligible. It
    changes no capacity and needs no tuning, so choosing it needs no score.
-3. **`bottleneck` replaces it** only if it is eligible and its median seed-mean difference at
-   B = 2 exceeds that of `identity_start` by more than the noise floor.
+3. **`bottleneck` or `dilated` replaces it** only if it is eligible and its median seed-mean
+   difference at B = 2 exceeds that of `identity_start` by more than the noise floor. If both
+   do, the one with the higher median is taken, and the owner is told that the combination
+   may be worth a successor pilot.
 4. **If no new variant is eligible,** the owner is told before anything else is decided.
    Branch normalization is then the next candidate, through a further successor.
 
@@ -126,9 +132,10 @@ screening's own rule (R-419), on 30 datasets.
 ## 6. Questions for the owner
 
 1. **Pilot shape.** Decided 2026-12-02 (R-466): option B, both new variants with three
-   seeds (7 arms per base, 126 fits), as in section 4. The `identity_start`-only shape
+   seeds; with the split of question 2 that is 9 arms per base and 162 fits (section 4). The `identity_start`-only shape
    (90 fits) is not used.
-2. **Bottleneck and dilation.** Joined in one variant (above), or split into two (9 arms per base, 162 fits)?
+2. **Bottleneck and dilation.** Decided 2026-12-02 (R-467): split into `bottleneck` and
+   `dilated` (9 arms per base, 162 fits), as in sections 2 and 4.
 3. **Reuse of the trio.** The three pilot datasets are also screening datasets, and the
    block would be chosen on their fold 0. Accept this as is, since it is validation and not
    test and rule 2 picks the default without a score, or add a sensitivity readout of the

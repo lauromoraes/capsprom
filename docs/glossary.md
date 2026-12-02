@@ -50,8 +50,11 @@ Thesis numbering (Table `tab:protocol-experiments`, chapter 7): E1 → Experimen
 | Pilot P | Representation and fusion pilot (arms A0 to A6) | `specs/modeling_methodology.md` |
 | Pilot Q | Efficient-CapsNet routing pilot (arms Q0 to Q4, Q3m) | `specs/modeling_methodology.md` |
 | Pilot R | Reverse-complement equivariance pilot | `specs/modeling_methodology.md` |
-| Pilot S | Corrected Efficient-CapsNet routing pilot (S1 mean-scaled sum, S2 attention pooling) | `specs/modeling_methodology.md` |
-| Stem normalization pilot | Arms R0 (lock as is), N0 (fixed-scale stem normalization), F1 (bounded vote sum), N0 + F1 | `specs/capsule_stem_normalization_proposal.md` |
+| Pilot S | Corrected Efficient-CapsNet routing pilot (S1 mean-scaled sum, S2 attention pooling, S2L; v2: S1g, S2g with a learned gain; v3: S2c with a cosine logit and learned temperature) | `specs/modeling_methodology.md` |
+| Efficient CapsProm local study | TPE search of the S2g Efficient CapsProm on the three pilot-P datasets, and its readout: arm E (the Efficient lock) against Q0 (the G3 lock) | `specs/efficient_capsprom_local_study_proposal.md` |
+| Residual stem feasibility pilot | Residual stem blocks B = 0, 1, 2 on s20 and s47, plus two learning-rate arms (`-lr0.5`, `-lr2`), on the recon pilot trio | `configs/capsprom_global_recon_residual_pilot_v1.yaml` |
+| Residual block pilot (proposed) | Block variants: `post_add` (current block), `identity_start` (zero-start block), `bottleneck` (F/4 bottleneck with dilation 1 then 2; splitting it into a bottleneck and a `dilated` variant is open question 2) | `specs/residual_stem_block_v2_proposal.md` |
+| Stem normalization pilot | Arms R0 (lock as is), N0 (fixed-scale stem normalization), F1 (vote sum over the square root of the primary-capsule count), N0F1 (both), each also at twice the lock learning rate (`-lr2`, the stress setting); a fold collapses when its best validation MCC is below 0.05. Campaign `capsprom-stem-norm-pilot-v1` | `specs/capsule_stem_normalization_proposal.md`; `configs/capsprom_stem_norm_pilot_v1.yaml` |
 | F1 to F5 | Candidate fixes for capsule collapse | `specs/capsule_collapse_investigation_proposal.md` |
 
 ## Inputs (`specs/modeling_methodology.md`, representations)

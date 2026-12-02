@@ -12271,10 +12271,6 @@ At the owner's request (relayed from the fork that drafted R-449 and R-451: this
 - **Test.** `tests/test_capsprom_global_recon_residual_pilot_v1.py` checks the pins, the fit count, and that the draft opens nothing while an opened copy passes `ReconStudy.gate`.
 - **Next.** Owner authorization, then transfer, dry check, memory check, and launch. The E15 residual screening stays paused (R-445); the pilot selects nothing.
 
-## R-456 — 2026-12-01: Residual stem feasibility pilot release authorized
-
-After the draft was committed (87c316f), the owner authorized `configs/capsprom_global_recon_residual_pilot_v1_release_v1.yaml` in chat ("Commit, then authorize"). Status `authorized`; it opens `screening_enabled` alone for the pilot contract `de9dadc2…`. Not launched. Before the launch: the hash-checked transfer of the trio's training files and fold manifests, the code archive, the dry check, and the one-batch memory check on homegpu01, then the registry entry and a launch entry here.
-
 ## R-453 · 2026-12-01 · Efficient CapsProm readout contract drafted
 
 - **Request.** The owner asked for the readout contract of the Efficient CapsProm study
@@ -12317,6 +12313,45 @@ After the draft was committed (87c316f), the owner authorized `configs/capsprom_
 - **State.** No fit ran and no test partition was read.
 - **Pending.** Owner approval, then a homegpu01 release.
 
+## R-454 · 2026-12-01 · Confident-learning label diagnosis on low-MCC iPro-MP datasets
+
+- **Question.** Is the low inner MCC of `ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1`
+  (G0 classical best 0.230; neural lock 0.411; Q0, Q3, S2g and S2c near 0.39 to 0.41) a data
+  ceiling? *P. putida* was singled out after seeing results (forking-paths risk), so the
+  diagnosis also covers iPro-MP 02, 10 and 17 (lock below 0.56) and three high-MCC controls.
+- **Annotation check.** The iPro-MP source files (`Benchmark Dataset/Train/15_train.txt`)
+  carry only an organism header and the sequence. No sigma-factor or evidence-type field
+  exists, so a per-sigma reading needs a new acquisition.
+- **Method (exploratory, outside any contract).** Training files and inherited fold
+  manifests of `prokaryotic_orig_common_training_v2` only; no test partition was read.
+  Out-of-fold scores from the mean of logistic regression (C = 0.01) and XGBoost (300 trees,
+  depth 3) on positional one-hot plus 3-mer frequencies. Confident-learning thresholds are
+  the per-class mean self-confidence. A negative is suspect if its score is at least the mean
+  positive score; a positive is suspect if one minus its score is at least the mean negative
+  self-confidence. The script stayed in a local scratchpad; nothing was committed.
+- **Result.**
+
+  | Dataset | OOF MCC (ens.) | Suspect negatives | Suspect positives |
+  |---|---|---|---|
+  | iPro-MP 15 *P. putida* | 0.378 | 13.9% | 23.6% |
+  | iPro-MP 02 *B. japonicum* | 0.499 | 8.5% | 12.7% |
+  | iPro-MP 10 *E. coli* K-12 | 0.478 | 9.3% | 15.2% |
+  | iPro-MP 17 *S. meliloti* | 0.465 | 9.4% | 20.2% |
+  | iPro-MP 01 *A. baumannii* | 0.767 | 2.0% | 5.1% |
+  | iPro-MP 09 *C. glutamicum* | 0.872 | 0.7% | 3.3% |
+  | iPro-MP 11 *H. volcanii* | 0.897 | 0.4% | 1.7% |
+
+- **Finding F-227.** Low-MCC datasets have 4 to 30 times more suspect labels than high-MCC
+  ones, and intergenic negatives are over-represented among suspect negatives (*P. putida*:
+  16.5% of intergenic against 11.3% of CDS negatives). This is consistent with label noise
+  (unannotated promoters among intergenic negatives, noisy or non-target positives) capping
+  the measurable MCC, but confident learning cannot separate label noise from a weak model.
+  The MCC after removing suspects is circular and is not a ceiling estimate.
+- **Next, not approved.** Repeat with neural out-of-fold predictions (for example S2c);
+  if the pattern holds, a new exploratory contract for noise-robust training (PU learning
+  with intergenic negatives as unlabeled, or label smoothing) on all 36 datasets, evaluated
+  with the original labels.
+
 ## R-455 · 2026-12-02 · Efficient CapsProm readout contract approved
 
 - **Decision (project owner, 2026-12-02 UTC).** The owner approved the readout contract
@@ -12333,6 +12368,10 @@ After the draft was committed (87c316f), the owner authorized `configs/capsprom_
     - the ReconFit and training-engine path, from the pilot Q v2 snapshot to the release
       commit;
     - the S2g model, since `0de0f42`.
+
+## R-456 — 2026-12-01: Residual stem feasibility pilot release authorized
+
+After the draft was committed (87c316f), the owner authorized `configs/capsprom_global_recon_residual_pilot_v1_release_v1.yaml` in chat ("Commit, then authorize"). Status `authorized`; it opens `screening_enabled` alone for the pilot contract `de9dadc2…`. Not launched. Before the launch: the hash-checked transfer of the trio's training files and fold manifests, the code archive, the dry check, and the one-batch memory check on homegpu01, then the registry entry and a launch entry here.
 
 ## R-457 · 2026-12-02 · E8 routing ablation ended; inner reading "equivalent"
 
@@ -12522,6 +12561,16 @@ At the owner's request ("Yes, draft it"), after a critical review of the feasibi
 - **Reason.** One pilot answers both questions: whether an identity start is enough, and whether lower capacity and wider context help beyond it. A later third pilot would cost a full contract, release, and transfer cycle, far more than the extra 36 small fits. The decision rule of section 4 keeps `identity_start` as the default; `bottleneck` replaces it only if it wins by more than the measured seed noise.
 - **State.** Questions 2 to 4 are still open, and the proposal is not approved. No code, contract, or run exists. The pilot still waits for the stem normalization readout (R-463, R-464), unless question 4 is answered otherwise.
 
+## R-467 — 2026-12-02: Revised residual block: bottleneck and dilation split
+
+The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-465): the bottleneck and the dilation are separate variants ("Separados"), so the block pilot shows which one helps.
+
+- `bottleneck`: F/4 bottleneck with zero start and no dilation (s20 B = 2 is 1.45 times the base).
+- `dilated`: `identity_start` with dilation 1, then 2 (same cost as `post_add`).
+- Their combination is not in the pilot; it needs a successor if both pass.
+- The pilot becomes 9 arms per base, 162 fits, about 95 min on homegpu01, rough. In decision rule 3, either variant replaces `identity_start` only if it beats it by more than the seed noise floor; if both do, the higher median wins and the owner is told.
+- Questions 3 (reuse of the trio) and 4 (waiting for the stem pilot) stay open. Nothing was approved, run, or committed.
+
 ## R-468 · 2026-12-02 · Global CNN screening (E16 stage 1) returned and read out
 
 - **Ownership.** The owner moved responsibility for the global CNN study (E16) to the session
@@ -12567,3 +12616,20 @@ At the owner's request ("Yes, draft it"), after a critical review of the feasibi
 - **State.** No successor contract is written; the search, final-fit, and test gates of
   `configs/cnn_global_recon_study_v2.yaml` stay closed. No test partition was read. The
   bioserver03 GPU is free.
+
+## R-469 · 2026-12-02 · Stem normalization pilot (N0, F1): bioserver03 worker joins
+
+- **Start condition (R-464 release).** The E16 stage-1 screening ended at 12:55:46Z with exit
+  code 0 and was returned and read out (R-468). The bioserver03 GPU was free (0 %, 1 MiB), and
+  no other approved job was queued for it: the E15 and E16 residual screenings are drafts.
+- **Launch (13:00:28Z).** `jobs/capsprom-stem-norm-pilot-v1.sh` (`aa7318c4…`) under
+  `/mnt/nupeb/dprom/capsprom_worker`, started with `setsid nohup` and
+  `CUBLAS_WORKSPACE_CONFIG=:4096:8`.
+  - Worker PID 31832, coordinator `local:/mnt/nupeb/dprom/coordinator`.
+  - Log `jobs/capsprom-stem-norm-pilot-v1.log`; atomic exit-code file `jobs/capsprom-stem-norm-pilot-v1.exit`.
+  - The worker module (`806815ff…`) equals the repository file.
+  - The worker leased the block `…putida…`, seed 45, and started fold 0 of `--R0--s45` at
+    13:00:56Z. The fold reached the GPU (about 3 GB) by 13:01:34Z.
+- **Progress at launch.** 108 of 1,600 fold jobs completed, all by homegpu01 on P. putida.
+  These counts are descriptive only; the decision rule waits for the full plan.
+- **Registry.** `capsprom-stem-norm-pilot-v1-worker-bioserver03-1` in `manifests/remote_jobs.json`.
