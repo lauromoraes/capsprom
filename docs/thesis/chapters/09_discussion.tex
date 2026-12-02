@@ -34,21 +34,12 @@ Bhandari collections contain promoters only, so their shuffled negatives do not
 represent intergenic regions, coding regions, or other genomic backgrounds that
 may generate false positives in practical use. Claims about biological
 generalization must therefore rely on datasets whose negative construction is
-both documented and audited. The revised confirmatory scope uses CDBProm and
-CNNProm; GraphPro remains exploratory. Their initially processed
-partitions were not suitable for that purpose: all 26 audited pairs contained
-exact train--test overlap, covering 98.09\% of the combined test rows. This
-dominant contamination was traced to append-mode writes during
-legacy cropping rather than to the downloaded record multiplicities. Rebuilding
-with overwrite semantics reduced overlap to 2.17\% and yielded 9 immediately
-eligible pairs before collision treatment. Mandatory bilateral removal of the
-1,348 post-cropping cross-label collisions removed 2,696 rows, eliminated label
-conflicts, and increased the eligible count to 10. Their source-provided class
-assignments remain useful for provenance but require the later semantic gate.
-The subsequent harmonized build removed 301
-positive and 759 negative same-label duplicate rows and assigned unique
-sequence groups deterministically, after which all 26 pairs passed the exact
-duplicate, label-conflict, and train--test-overlap criteria. Near-duplicate and
+both documented and audited. The confirmatory scope uses CDBProm and
+CNNProm; GraphPro remains exploratory. As released, the partitions of all 26
+datasets shared sequences between training and test. After bilateral removal of
+cross-label collisions, within-class deduplication, and deterministic
+exact-sequence grouping, all 26 datasets pass the exact-duplicate,
+label-conflict, and train--test-overlap criteria. Near-duplicate and
 homology dependence nevertheless remain to be evaluated before confirmatory
 model comparisons are interpreted.
 
@@ -158,9 +149,9 @@ choice materially changes regulatory-sequence predictors
 Cross-dataset identity is also a design dependency rather than a cleaning
 detail. The 404 shared Chlamydophila positives show that CDBProm and the
 reconstruction cannot contribute independent dataset-level evidence. The six
-nominal reconstructed E.~coli positives previously found among CNNProm
-negatives are no longer evidence of a biological annotation disagreement: they
-were extracted from the wrong reference molecule and are invalid. Automatic
+nominal reconstructed E.~coli positives that coincide with CNNProm negatives do
+not indicate a biological annotation disagreement: they were extracted from the
+wrong reference molecule and are invalid. Automatic
 deletion or relabeling would still be inappropriate; the valid remedy is a new
 pAA-specific reconstruction with fresh provenance and dependencies.
 

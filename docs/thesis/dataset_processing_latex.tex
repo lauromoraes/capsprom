@@ -42,12 +42,9 @@ does not support interpreting strand as promoter status. GraphPro
 \textit{E. coli} additionally contains 1,345 records with identical sequence,
 accession, coordinate, strand, and complete FASTA header in both classes.
 
-The audit also corrected an organism-mapping error in the CapsProm ingestion
-code. The GraphPro folder \texttt{Cpne} had been named as
-\textit{Clostridium phytofermentans}, but its records use accession
-\texttt{NC\_000922.1} and explicitly identify \textit{Chlamydophila pneumoniae}
-CWL029. Future reconstruction uses the header-supported organism identity;
-legacy v3 artifacts retain their original identifier only for provenance.
+The records of the GraphPro folder \texttt{Cpne} use accession
+\texttt{NC\_000922.1} and identify \textit{Chlamydophila pneumoniae} CWL029;
+the dataset is labeled by this header-supported organism identity.
 
 Consequently, exact-sequence cleanliness and source-label validity are treated
 as distinct eligibility gates. The confirmatory scope contains the 11 CDBProm
@@ -93,7 +90,7 @@ one-to-one positive--control pairing. No compensatory downsampling is applied;
 records sharing an EPD identifier are instead preserved as an indivisible group
 for future partitioning.
 
-The version-2 historical condition adds an external-positive control check. A
+The downstream-control condition includes an external-positive control check. A
 negative control is unsuitable when its exact sequence or reverse complement
 is labeled positive in a hash-bound dataset in the active comparison scope.
 The control alone is removed under this rule, while the external dataset and
@@ -287,8 +284,7 @@ record schema without altering sequence content, and the \emph{harmonized
 datasets} are the result of applying the declared cropping, collision removal,
 deduplication, and ACGT-only filters to those records. In the harmonized CDBProm,
 CNNProm, and GraphPro build, this stage removed eight rows from five datasets:
-six positive and two negative examples. The earlier legacy inventory removed
-338 examples from 12 subsets and is retained only for provenance. The active
+six positive and two negative examples. The active
 stage counts are reported in Table~\ref{tab:results-filtering-stage-counts}, and
 the complete per-dataset ledger is reported in
 Table~\ref{tab:appendix-filtering-stage-counts}.

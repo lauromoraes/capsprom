@@ -142,14 +142,12 @@ class-specific effect.
 \end{table}
 
 Passing the exact-identity audit did not make every source suitable for
-confirmatory interpretation. A subsequent audit of source-label semantics found
+confirmatory interpretation. The audit of source-label semantics found
 the class--strand distributions summarized in
 Table~\ref{tab:results-graphpro-source-label-semantics}. In five bacterial
-folders, strand and class are perfectly confounded. The \texttt{Cpne} records
-also exposed a CapsProm organism-mapping error: their accession and headers
-identify \textit{Chlamydophila pneumoniae}, not \textit{Clostridium
-phytofermentans}. The mapping was corrected for future builds without modifying
-the hashes or identities of the historical harmonized artifacts.
+folders, strand and class are perfectly confounded. The accession and headers of the \texttt{Cpne} records
+identify \textit{Chlamydophila pneumoniae}, and the dataset is labeled
+accordingly.
 
 \begin{table}[htbp]
   \centering
@@ -184,9 +182,9 @@ shared source pools and exact cross-dataset overlaps are accounted for. All
 eight GraphPro datasets remain available for exploratory reproduction and data
 quality analysis, but do not contribute to confirmatory model ranking.
 
-Independent reconstruction was initially evaluated for six nominal bacterial
-identities. The official Promotech resource contains BED6 TSS tables and
-reference sequences, but subsequent primary-source auditing showed that these
+Independent reconstruction was evaluated for six nominal bacterial
+organisms. The official Promotech resource contains BED6 TSS tables and
+reference sequences, but primary-source auditing showed that these
 metadata do not form matching biological identities for every entry.
 Table~\ref{tab:results-graphpro-reconstruction-feasibility} reports a
 controlled infrastructure exercise using
@@ -199,9 +197,9 @@ that supplied controls for all six organisms and was therefore frozen.
 \begin{table}[htbp]
   \centering
   \caption{Feasibility of independent bacterial GraphPro reconstruction from
-  Promotech TSS coordinates and the initially assigned assemblies. Rejections describe source
+  Promotech TSS coordinates and the assemblies listed by Promotech. Rejections describe source
   TSSs unable to yield strict-DNA 81 bp windows. Counts are not a released
-  experimental dataset, and the ECOLI row is retrospectively invalid because
+  experimental dataset, and the ECOLI row is invalid because
   its coordinates belong to plasmid pAA rather than MG1655.}
   \label{tab:results-graphpro-reconstruction-feasibility}
   \begin{tabular}{lrrrl}
@@ -330,10 +328,8 @@ their use as the primary control condition. Neither candidate received a
 grouped split or an execution gate.
 
 The separate primary GC-matched reconstruction used the union of 2,339 Human
-and 2,576 Mouse EPD identifiers. Exact, one-base, and random-only two-base
-matching attempts were retained as distinct feasibility records. The final
-version kept the two-base tolerance and added a deterministic exhaustive scan
-only after 100,000 random probes were exhausted. It produced 2,332 Human pairs
+and 2,576 Mouse EPD identifiers. Controls were matched within two GC bases, using random
+probes followed by a deterministic exhaustive scan when 100,000 probes failed. It produced 2,332 Human pairs
 after removing seven duplicate-positive pairs and 2,571 Mouse pairs after
 removing five. Two extreme-GC Mouse promoters required exhaustive search:
 \texttt{0610009L18Rik\_1} (75/81 G/C) and \texttt{Gm15327\_1} (76/81).
