@@ -12360,3 +12360,34 @@ After the draft was committed (87c316f), the owner authorized `configs/capsprom_
 - **Cause.** Not established. The WSL side was ready from 09:14Z, so the block was on the Windows side (portproxy listener or firewall) or in the localhost relay of the task's WSL start. Checking it needs an elevated session on the host.
 - **Consequence.** `ssh.socket` now starts with WSL; `docs/development_environment.md` is updated. After a reboot the host may still need a manual WSL restart until the cause is found.
 - **State.** No job ran on homegpu01; the GPU was idle. No contract, release, gate, dataset or split changed.
+
+## R-459 · 2026-12-02 · E8 descriptive analysis: inner folds and learning curves
+
+- **Request (project owner, 2026-12-02).** Analyze the E8 results and the learning process over the epochs, and assess why D and U do not differ.
+- **Scope.** Descriptive only. Inner folds of the 36 datasets, 10 seeds and 5 folds, 1,800 pairs. No test data is read, and nothing is gated or selected.
+  - D comes from the stage-3 plan state (`2a2c588c…`) and the per-fold `state.json` histories under the G3 final run folder.
+  - U comes from the E8 plan state (`699b9cd1…`) and its per-fold histories.
+  - The per-dataset medians reproduce `report.json` (R-457) exactly.
+  - The analysis used ad-hoc scripts outside the repository.
+- **Effect size.**
+  - Fold level (1,500 primary pairs): median D − U 0.0000, mean +0.0013, IQR −0.0045 to +0.0050. D wins in 50% of pairs and ties in 6%.
+  - Datasets: none of the 30 primary datasets has a median beyond ±0.01, and one is beyond ±0.005. In 29 of 30 the difference is smaller than D's SD over seeds (median 0.0044).
+  - The difference does not follow the dataset's MCC level (Spearman −0.03).
+  - Dependency clusters (manifest v5): 27 clusters with median +0.0006 and 19 positive. The 95% cluster bootstrap of the median is +0.0001 to +0.0012, inside ±0.01 (descriptive and inner).
+- **Learning curves.**
+  - The paired median Δ validation MCC is 0.0000 to +0.0001 at every epoch from 1 to 30.
+  - Training loss, validation loss and the separation between correct and incorrect capsule norms track each other from epoch 1.
+  - The best epoch has a median of 7 in both arms, and both run 24.9 epochs per fold on average.
+  - The validation-minus-training loss gap at the best epoch is +0.029 in both arms.
+  - The mean |gap| between the validation MCC trajectories is 0.015 between D and U with the same seed, and 0.030 between two seeds of D. Changing the routing perturbs the trajectory about half as much as changing the seed, with no direction.
+  - By lock routing setting (2 to 4 iterations, full or final-iteration gradient), the fold-level median of best-MCC D − U stays within ±0.0002.
+- **Collapse.** Folds with MCC below 0.1 (a marker chosen for this analysis, not a project rule) number 12 in D and 12 in U. Only 4 are the same fold in both arms. Without them, the mean D − U is +0.0002. The collapse does not depend on routing, which is consistent with the stem diagnosis (R-441).
+- **Reasons for the equivalence.** These are hypotheses, and the first is not measured.
+  1. **Routing barely leaves uniform.** The locks have 416 to 2,457 primary capsules (median 854). A class-capsule norm of about 0.85 needs a summed vote of norm about 2.4, so each vote contributes about 0.006 along the output direction. The agreement update is then about 0.005 per iteration, so after 2 to 4 iterations each coupling is about 0.5 ± 0.005, close to U's 1/2.
+     - This is consistent with the small epoch-1 differences: |Δ training loss| ≈ 0.007, and 42% of folds have the same validation MCC.
+     - It matches the small vote norms found in pilot S (R-411).
+     - The estimate assumes votes of similar size; uneven votes would widen it.
+  2. **Two class capsules leave little to route.** Routing can only move each primary capsule's weight between the two classes. The per-pair transformation matrices W_ij can scale the votes directly, so U reaches the same function.
+  3. **No gradient through routing in most locks.** 30 of the 36 locks use the final-iteration gradient, so the routing logits come from detached votes and learning passes through the same final weighted sum as U.
+- **Pending.** Hypothesis 1 can be confirmed by measuring the coupling-coefficient entropy and the distance from 1/2 in D's kept checkpoints, by inference on training rows only. The E8 contract lists this as a conditional follow-up that needs its own contract, so it was not run.
+- **State.** No contract, release, gate, dataset or split changed. Nothing was trained.
