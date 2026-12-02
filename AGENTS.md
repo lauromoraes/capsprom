@@ -8,6 +8,12 @@
 - Follow `specs/data_provenance_policy.md` for data acquisition, lineage, and provenance records; log data procedures and findings in `docs/provenance/`.
 - Write repository documentation, code, comments, configuration, and experiment notes in English.
 
+## Naming in Communication
+
+- Write the readable name first and the internal code in parentheses on first mention (e.g. "the stem normalization pilot (N0, F1)"); keep research log references (R-nnn) at the end of the sentence.
+- Use [docs/glossary.md](docs/glossary.md) for readable names; add an entry there when a new experiment, pilot, arm, or prefix is introduced.
+- In the thesis, use readable names only and describe the final protocol without internal version numbers; internal codes, hashes, and run identifiers belong only in its traceability appendix.
+
 ## Required Validation
 
 - Run `make check` after code changes.
