@@ -2,16 +2,17 @@
 # residual stem screening, logs R-423, R-437). Once authorized it opens only
 # screening_enabled of that contract, through scripts/run_global_recon_study.py screen
 # --study configs/cnn_global_recon_residual_screening_v1.yaml --release <this file>.
-# DRAFT ON A DRAFT: the contract has no configurations block yet (it is completed from the
-# E16 rule A readout) and is not approved, so its hash, the member list, and the fit count
-# below are PENDING. recon_global.ReconStudy.gate refuses this release until the contract
-# is approved and the hash below is the completed contract's.
+# DRAFT ON A DRAFT: the contract is completed from the E16 rule A readout (c61 and c10,
+# R-472), and the members and the fit count below are written from it (R-474). The contract
+# is not approved yet, and its approval changes the file, so its hash below stays PENDING
+# until then. recon_global.ReconStudy.gate refuses this release until the contract is
+# approved and the hash below is the approved contract's.
 release:
   name: cnn-global-recon-residual-screening-v1-release-v1
   version: 1.0.0
   status: draft_pending_owner_authorization
   drafted_on: '2026-12-01'
-  research_log: R-437
+  research_log: R-437, R-474
 
 scope:
   study_contract: configs/cnn_global_recon_residual_screening_v1.yaml
@@ -24,14 +25,14 @@ scope:
   materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json (R-270)
   model: cnnprom_layered with stem_residual_blocks (src/capsprom/models/cnnprom.py:CnnPromLayered, R-417)
   configurations: >-
-    PENDING, the contract's configurations block: each member of the E16 rule A lean set
-    with 0, 1, and 2 residual stem blocks (scripts/analyze_e16_residual_screening.py,
-    configurations)
+    the contract's configurations block, six entries: c61, c61-res1, c61-res2, c10,
+    c10-res1, c10-res2, each member of the E16 rule A lean set (R-468) with 0, 1, and 2
+    residual stem blocks (scripts/analyze_e16_residual_screening.py, configurations)
   datasets: the 30 primary recon identities; the 6 sensitivity identities are not screened
   folds: train on inner folds 1 to 4, score inner fold 0; no test file is opened
   seed: 42
   epoch_rule: maximum 50 epochs, patience 15; the score is the best fold-0 inner MCC
-  maximum_fits: PENDING, 90 per member of the lean set (3 values x 30 datasets); at least 720 if the lean set has 8 members; no cap (R-423)
+  maximum_fits: 180 (2 members x 3 values x 30 datasets x fold 0)
   host: bioserver03
   device: cuda
   allocator: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True from the start, as for E15 (R-250, R-326); it changes no arithmetic
@@ -43,11 +44,11 @@ scope:
     and no process runs from the run folder. The E15 residual screening (R-427) is queued
     before it; the order between the two is the owner's.
   estimated_gpu_hours: >-
-    PENDING, from the E16 stage-1 rate once measured: 90 fits per member, with the
-    two-block arms of wide first layers (up to 512 filters, 1.57 M parameters per block)
-    costing the most.
+    about 1 to 2, rough. The E16 stage-1 screening ran 1,920 fits in 10 h 52 min on the same
+    GPU (about 20 s per fit, R-468); the largest arm here, c10 with two blocks (1,412,943
+    parameters), is smaller than many stage-1 arms.
   memory: >-
-    The largest arm (the member with the widest first layer, two blocks) is checked by a
+    The largest arm (c10-res2: 245 filters, two blocks, batch 64) is checked by a
     one-batch forward and backward on the host GPU at its batch size before the launch; if
     it does not fit in the RTX 3060, the run is not started and the owner is told.
   output: outputs/cnn_global_recon_residual_screening_v1/screening inside the run folder, with the MLflow store outputs/cnn_global_recon_residual_screening_v1/mlflow.db

@@ -65,9 +65,12 @@ def test_release_draft_waits_for_the_completed_contract(tmp_path):
     assert scope["e16_study_contract_sha256"] == CONTRACT["inherits"]["e16_study_sha256"]
     assert scope["e15_study_contract_sha256"] == CONTRACT["inherits"]["e15_study_sha256"]
     assert scope["training_contract_sha256"] == CONTRACT["inherits"]["training_contract_sha256"]
-    if "configurations" not in CONTRACT:  # the contract is still a draft
+    fits = len(CONTRACT["configurations"]) * len(load_study(PATH, ROOT).identities)
+    assert scope["maximum_fits"].startswith(f"{fits} ")
+    assert all(c["id"] in scope["configurations"] for c in CONTRACT["configurations"])
+    if CONTRACT["execution_gates"]["owner_study_approval"] is not True:  # the contract is still a draft
         assert release["release"]["status"] == "draft_pending_owner_authorization"
-        assert scope["study_contract_sha256"].startswith("PENDING") and scope["maximum_fits"].startswith("PENDING")
+        assert scope["study_contract_sha256"].startswith("PENDING")
         assert not any(release["execution_gates"].values())
         release["execution_gates"]["screening_enabled"] = True
         opened = tmp_path / "release.yaml"
