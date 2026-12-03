@@ -14664,3 +14664,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 
   Registry entry `modeling-pilot-u-v1`, status running.
 - **State.** 300 fits planned. The test step stays closed (R-442).
+
+## R-562 · 2026-12-03 · Pilot W: pruning threshold 0.9 and same-type comparison (owner)
+
+- **Measurement before the decision.** The pruning thresholds were measured on bioserver03, CPU only, with no training and no test row read. The run used the 30 final checkpoints of the three trio locks (10 seeds each) and 256 training rows per dataset. Output: `/mnt/nupeb/dprom/capsprom_g3_redundancy_diag/pilot_w_threshold/result.json` (`5f0b5fb4…`), script `threshold.py` (`cda9cfba…`), not in the repository.
+  - Median share of primary capsules pruned within the same type, at θ 0.7 / 0.8 / 0.9:
+    - *C. pneumoniae*: 0.93 / 0.85 / 0.64;
+    - *E. coli*: 0.89 / 0.78 / 0.51;
+    - *P. putida*: 0.84 / 0.66 / 0.35.
+  - Predictions unchanged after zeroing at θ 0.9, without retraining: 0.98, 0.85 and 0.81.
+  - The all-pairs rule of the paper would zero 1%, 12% and 16% more at θ 0.9. On *E. coli* and *P. putida*, some activations are therefore similar across capsule types.
+- **Decisions (project owner, 2026-12-03, side chat).**
+  - Open question 1: θ = 0.9 ("Fique com 0,9 e atualize o contrato"). At 0.7 and 0.8, 66% to 93% of the primary capsules would be zeroed.
+  - Open question 2: prune within the same type. The all-pairs rule of the paper is only measured, as a new W1 and W3 diagnostic ("Fique com a opção 1 e meça a opção 2").
+- **Contract.** `configs/modeling_pilot_w_v1.yaml` updated: `architecture.pruning.theta`, `theta_measurement`, the cross-type diagnostic in `measures.diagnostics`, and the answers in `open_questions`. It is still a draft with every gate closed.
+- **Still open.**
+  - Open question 3: a fifth arm with the full OrthCaps head.
+  - Open question 4: the host.
+  - The vote-scale interaction raised in chat:
+    - F1 divides by the square root of the full primary count while 35% to 64% of the capsules are zeroed;
+    - orthogonal votes leave no learned vote scale.
+    Proposed: scale by the square root of the kept count per row, consider a learned gain per class for W2 and W3, and add the pre-squash norm and the saturation share as diagnostics. Not yet decided.
+- **State.** No contract was approved. No release, gate, dataset or split changed. Nothing was trained.

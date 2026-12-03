@@ -8,7 +8,7 @@ contract:
   version: 0.1.0
   status: draft_pending_owner_review
   drafted_on: '2026-12-03'
-  research_log: R-356, R-441, R-457, R-461, R-560
+  research_log: R-356, R-441, R-457, R-461, R-560, R-562
   findings: F-223
   confirmatory_use_enabled: false
   state_file: none
@@ -100,8 +100,16 @@ architecture:
       a capsule is zeroed when a capsule of the same type (primary channel) and larger norm in
       the same row has cosine similarity above theta with it; ties in norm broken by position
       (the earlier position is the larger)
-    comparison_set: same type, all positions (open question 2; F-223 found the redundancy positional, with no duplicate filters across types)
-    theta: 0.7 (the OrthCaps value; open question 1)
+    comparison_set: same type, all positions (owner answer to open question 2; F-223 found the redundancy positional, with no duplicate filters across types)
+    theta: 0.9 (owner answer to open question 1; OrthCaps used 0.7 on images)
+    theta_measurement: >-
+      pre-run measurement on the 30 final checkpoints of the three locks (256 training rows,
+      CPU, no training; /mnt/nupeb/dprom/capsprom_g3_redundancy_diag/pilot_w_threshold/result.json
+      5f0b5fb4..., script threshold.py cda9cfba...): medians of the same-type pruned share at
+      0.7 / 0.8 / 0.9 were 0.93 / 0.85 / 0.64 (C. pneumoniae), 0.89 / 0.78 / 0.51 (E. coli),
+      0.84 / 0.66 / 0.35 (P. putida); predictions unchanged after zeroing at 0.9 without
+      retraining 0.98, 0.85, 0.81. The all-pairs rule would zero 1%, 12%, 16% more at 0.9, so
+      cross-type activation similarity exists on E. coli and P. putida
     mask_gradient: the mask is computed without gradient and multiplies the capsules (straight zeroing, no straight-through estimator)
     greedy_note: >-
       the rule is the vectorized "any larger similar capsule" form, the upper bound of the
@@ -141,6 +149,7 @@ measures:
     - share of primary capsules zeroed per row (W1, W3), by class and by position
     - inactive share (post-squash norm below 0.1) and redundant share at cosine 0.9 and 0.95, as in F-223, for every arm
     - coupling deviation from 1/2 (R-461) for every arm
+    - "cross-type pruning, measured only (owner answer to open question 2): for W1 and W3, the share of primary capsules that the all-pairs OrthCaps rule would zero beyond the same-type rule (a capsule kept by the same-type rule that a larger-norm capsule of another type exceeds at cosine theta), per row; computed without gradient on the validation rows of the best checkpoint, changes no forward pass"
     - mean vote norm against primary norm (W2, W3: equal by construction)
 
 decision:
@@ -161,11 +170,12 @@ decision:
 
 open_questions:  # to be answered by the owner before approval
   1_theta: >-
-    pruning threshold: 0.7 as in OrthCaps (recommended, the published setting) or 0.9, where
-    F-223 measured 43% redundant capsules with 95% of predictions unchanged after zeroing
+    answered by the owner on 2026-12-03 ("Fique com 0,9 e atualize o contrato"): theta 0.9,
+    after the pre-run measurement (architecture.pruning.theta_measurement); 0.7 and 0.8 zeroed
+    66% to 93% of the primary capsules
   2_comparison_set: >-
-    same type only (recommended: cheap, and F-223 found the redundancy positional) or all
-    primary capsules as in OrthCaps (1764 x 1764 per row on E. coli, about 0.8 GB per batch of 64)
+    answered by the owner on 2026-12-03 ("Fique com a opção 1 e meça a opção 2"): prune within the
+    same type; the all-pairs OrthCaps rule is measured as a diagnostic only, not applied
   3_arms: >-
     the 2 x 2 factorial (recommended) or a fifth arm with the full OrthCaps head (pruning,
     orthogonal projections, entmax-1.5 attention routing on the T1 code), which would overlap
