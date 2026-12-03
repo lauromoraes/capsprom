@@ -3,7 +3,7 @@
 ## Status
 
 Drafted 2026-12-02 (log R-465), at the owner's request after the readout of the residual
-stem feasibility pilot (R-462). It is a draft, not yet approved; all four questions of section 6 are decided (R-466, R-467, R-480, R-481). No code, contract, release,
+stem feasibility pilot (R-462). It is a draft, not yet approved; all questions of section 6 are decided (R-466, R-467, R-480, R-481, R-486). No code, contract, release,
 or run exists for it. Nothing approved or authorized changes because of it: the E15
 residual screening release (`configs/capsprom_global_recon_residual_screening_v1_release_v1.yaml`,
 R-427) stays authorized and unlaunched under the pause of R-445. If this proposal is
@@ -55,6 +55,7 @@ pattern).
 | `identity_start` | `h + Conv_b(ReLU(Conv_a(h)))`, Conv_b weight and bias zero at start | 6F^2 + 2F | 3,480,384 (4.88x) | 1,719,060 (1.54x) |
 | `bottleneck` | `h + Up(ReLU(Mid(ReLU(Down(h)))))`; Down and Up kernel 1, F to F/4 and back; Mid kernel 3, no dilation; Up zero at start | 2F(F/4) + 3(F/4)^2 + F + 2(F/4) | 1,031,904 (1.45x) | 1,185,716 (1.06x) |
 | `dilated` | `identity_start` with both convolutions of block i at dilation d = 2^(i-1) (1, then 2) | 6F^2 + 2F | 3,480,384 (4.88x) | 1,719,060 (1.54x) |
+| `bn_branch` | `h + BN_b(Conv_b(ReLU(BN_a(Conv_a(h)))))`; BN_b scale (gamma) zero at start, convolutions at default initialization | 6F^2 + 2F + 4F | 3,484,224 (4.88x) | 1,720,852 (1.54x) |
 
 - **`identity_start`** changes only the start and the post-add ReLU: same parameters, same
   receptive field. The stem output is already post-ReLU, so no input activation is needed.
@@ -66,18 +67,23 @@ pattern).
 - The bottleneck and the dilation are separate variants (owner decision R-467), so the pilot
   shows which one helps. Their combination is not in the pilot; it needs a successor if both
   pass.
-- **Not proposed.** Dropout or normalization inside the branch. With a zero start, the scale
-  at start equals the stem's. If the stem normalization pilot adopts N0 (R-463, R-464), N0
-  applies before the blocks in every arm (section 3). Branch normalization stays the fallback
-  if the pilot below still shows collapses.
+- **`bn_branch`** (owner decision R-486) adds batch normalization inside the branch, as every
+  residual block in the reviewed literature does (thesis related work, `d7fd598`). The zero
+  scale of the last normalization makes it start as the identity, like `identity_start`, and
+  bounds the branch scale during training (problem 2). It costs 4F parameters per block over
+  `identity_start`, plus running statistics that are not parameters.
+- **Not proposed.** Dropout inside the branch.
 
-## 3. Order with the stem normalization pilot
+## 3. Order with the stem normalization and training protocol pilots
 
-The stem normalization pilot (R-463, R-464) runs now on homegpu01 and decides whether N0
-and F1 enter the CapsProm model. The residual block sits after the stem, so:
+The stem normalization pilot (R-463, R-464) adopted F1, the vote sum over sqrt(N), and
+rejected N0 (R-485). The residual block sits after the stem, so:
 
-- The block pilot below runs only after that readout. Its arms carry the stem choice it
-  makes (N0, F1, both, or neither) in every arm, B = 0 included.
+- Every arm of the block pilot below carries F1, B = 0 included.
+- The block pilot runs last on homegpu01, after the weight decay pilot and the one-cycle pilot
+  (`specs/training_protocol_pilots_proposal.md`, R-477, R-478), and carries the optimizer
+  and schedule they adopt (owner decision R-486). Its contract is drafted only after both
+  readouts, so it names that protocol once.
 - The E16 CNN stem gets the same block variant, by the symmetry of R-416. The D3 matched CNN
   copies the variant of its CapsProm configuration (`src/capsprom/models/matched_cnn.py`).
 
@@ -87,11 +93,11 @@ A successor contract, `configs/capsprom_global_recon_residual_pilot_v2.yaml`, on
 recon pilot trio, fold 0, and host as v1 (R-449):
 
 - **Arms.** For s20 and s47: B = 0, and B = 1 and 2 for each of `post_add`,
-  `identity_start`, `bottleneck`, and `dilated`. That is 9 arms per base, and the current
-  block is rerun so that every comparison is paired by seed.
+  `identity_start`, `bottleneck`, `dilated`, and `bn_branch`. That is 10 arms per base, and
+  the current block is rerun so that every comparison is paired by seed.
 - **Seeds.** 42, 43, and 44, to measure the seed noise that v1 could not.
-- **Fits.** 9 x 2 x 3 datasets x 3 seeds = 162. At the v1 rate of about 34 s per fit on the
-  GTX 1080, that is about 95 min, rough; the full-width s20 arms cost the most.
+- **Fits.** 10 x 2 x 3 datasets x 3 seeds = 180. At the v1 rate of about 34 s per fit on the
+  GTX 1080, that is about 105 min, rough; the full-width s20 arms cost the most.
 - **Learning rate.** The base rate of each configuration only. v1 found no sign that the
   base rate under-rates the axis.
 
@@ -106,12 +112,11 @@ standard deviation of B = 0 across seeds.
    least -0.01.
 2. **`identity_start` is the default replacement** for `post_add` when it is eligible. It
    changes no capacity and needs no tuning, so choosing it needs no score.
-3. **`bottleneck` or `dilated` replaces it** only if it is eligible and its median seed-mean
-   difference at B = 2 exceeds that of `identity_start` by more than the noise floor. If both
-   do, the one with the higher median is taken, and the owner is told that the combination
-   may be worth a successor pilot.
+3. **`bottleneck`, `dilated`, or `bn_branch` replaces it** only if it is eligible and its
+   median seed-mean difference at B = 2 exceeds that of `identity_start` by more than the
+   noise floor. If more than one does, the one with the higher median is taken, and the owner
+   is told that a combination may be worth a successor pilot.
 4. **If no new variant is eligible,** the owner is told before anything else is decided.
-   Branch normalization is then the next candidate, through a further successor.
 
 The pilot chooses only the block design. The values of B are still admitted by the
 screening's own rule (R-419), on 30 datasets.
@@ -143,3 +148,6 @@ screening's own rule (R-419), on 30 datasets.
    values of B change. It costs no fit.
 4. **Wait for the stem pilot.** Decided 2026-12-02 (R-481): the block pilot runs only after
    the stem normalization readout and carries its stem choice in every arm (section 3).
+5. **Branch normalization and order.** Decided 2026-12-03 (R-486), after the stem readout
+   adopted F1 (R-485): `bn_branch` joins the pilot (10 arms per base, 180 fits), and the
+   block pilot runs after the weight decay and one-cycle pilots, with their adopted protocol.

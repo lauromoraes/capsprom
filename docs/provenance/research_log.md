@@ -12939,3 +12939,11 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   checkpoints) are still there. The release removes them after the pilot unless the owner
   decides otherwise; they are not removed yet.
 - **Registry.** Both worker entries in `manifests/remote_jobs.json` are marked completed.
+
+## R-486 · 2026-12-03 · Revised residual block: batch normalization variant added; block pilot runs last
+
+- **Decision (project owner, 2026-12-03).** After the stem normalization pilot (N0, F1) adopted F1 (R-485), the owner answered the two points left open in `specs/residual_stem_block_v2_proposal.md` (R-465):
+  - **Branch normalization ("Incluir bn_branch").** A fifth block variant, `bn_branch`, joins the revised residual block pilot (residual pilot v2): `h + BN_b(Conv_b(ReLU(BN_a(Conv_a(h)))))`, with the scale of BN_b zero at start, so it starts as the identity. It follows the reviewed literature, where every residual block uses batch normalization (`d7fd598`). It costs 4F parameters per block over `identity_start` (s20 B = 2: 3,484,224, 4.88 times the base; s47: 1,720,852, 1.54 times). The pilot has 10 arms per base and 180 fits, about 105 min on homegpu01, rough. The decision rule treats it like `bottleneck` and `dilated`: it replaces `identity_start` only if it beats it by more than the seed-noise floor.
+  - **Order ("Bloco por último").** The block pilot runs after the weight decay pilot and the one-cycle pilot (R-477, R-478) and carries the optimizer and schedule they adopt, so it is not rerun if either is adopted.
+- **Stem choice.** Every arm, B = 0 included, carries F1 (R-485); N0 is not used.
+- **Contract.** `configs/capsprom_global_recon_residual_pilot_v2.yaml` is drafted only after both training protocol readouts, so it names that protocol once. No code, contract, release, or run exists yet.
