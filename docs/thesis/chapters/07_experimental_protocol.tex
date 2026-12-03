@@ -389,3 +389,61 @@ Reports label analyses as confirmatory, exploratory, or sensitivity analyses and
 dataset eligibility, exclusions, failed runs, replication counts, and the
 resampling unit. The machine-readable protocols, their hashes, and the tracking
 identifiers of the reported runs are listed in Appendix~\ref{app:traceability}.
+
+\section{Protocol Development and Deviations}\label{sec:protocol-deviations}
+
+The protocol described in this chapter is the final one. It was reached through
+data audits and preliminary studies, and each change was fixed in a new
+configuration before any test prediction it affects was generated. Whenever a
+change altered the data, features, seeds, models, output policy, or statistical
+inference, the earlier configuration and its results were kept unchanged, and
+those results became historical in the sense of
+Section~\ref{sec:protocol-configuration}. No reported analysis combines runs
+from different configurations, and no change was motivated by test outcomes.
+
+Three findings about the data changed the scope of the protocol. First, the
+released Bhandari partition placed about half of its test rows in training
+(Section~\ref{sec:results-validation}); it was replaced by a deduplicated split
+and is kept only for provenance. Second, the published partitions of the other
+sources did not satisfy the integrity criteria of
+Section~\ref{sec:protocol-integrity}, so every dataset was re-split by homology
+partitioning. Third, GraphPro showed class--strand confounding, contradictory
+raw labels, and an organism-mapping error, and was removed from the
+confirmatory scope; the classical comparison obtained on the earlier scope that
+included it is reported as historical (Section~\ref{sec:results-baselines}).
+The reconstructed datasets were added so that conclusions do not depend only on
+released files whose organism identity can be wrong, as the verification of the
+Bhandari collections showed (Section~\ref{sec:methods-data-acquisition}).
+
+Design choices were fixed by the preliminary studies listed in
+Appendix~\ref{app:traceability}: the routing algorithm, reverse-complement
+equivariance, the input representation and its fusion, and the normalization of
+the convolutional stem. Their outcomes informed the design and are not evidence
+for the conclusions of the thesis. The search space of the tuned CapsProm was
+fixed by the preliminary screening of Experiment~2 before the search began.
+
+The final protocol departs in three declared ways from what a reader might
+otherwise assume:
+\begin{itemize}
+  \item \emph{CNNProm reimplementation.} The original
+  study~\citep{umarov2017recognition} used a random 70/10/20 split, reported
+  validation accuracy, trained a single model, and was implemented in Keras.
+  Here CNNProm uses the same homology-partitioned folds as every other model,
+  selects its epoch by inner-validation MCC, is refitted on all training rows,
+  is replicated over ten seeds, and is implemented in PyTorch. Its results are
+  therefore not comparable with the published values
+  (Section~\ref{sec:protocol-data-conditions}).
+  \item \emph{Pretraining in Experiment~9.} Pretraining on the pooled data of
+  other organisms keeps one fit per pool, with the checkpoint chosen on a
+  single held-out fold of the pool and no refit, at most 20 epochs and a
+  patience of 5. This departs from the epoch-selection rule of the other
+  experiments to reduce the number of fits about six-fold; fine-tuning on the
+  target follows the usual rule.
+  \item \emph{CNNProm transfer in Experiment~9.} The original study trained one
+  model per organism. CNNProm is nevertheless pretrained and fine-tuned like the
+  tuned CapsProm, so that both models receive the same training data.
+\end{itemize}
+
+Any deviation found after test access is reported in the corresponding results
+section with its reason and its effect, and the analyses it affects are
+relabeled as exploratory.
