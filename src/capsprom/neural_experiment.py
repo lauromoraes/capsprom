@@ -119,6 +119,9 @@ def load_neural_experiment_config(path: Path | str) -> NeuralExperimentConfig:
         )
     output_capsules = _positive_int(architecture, "output_capsules")
     contract_version = int(training.get("contract_version", 2))
+    # Only the pre-v3 contracts (smoke and learnability v1/v2) may rely on the selected-vector default.
+    if contract_version >= 3 and "decoder_mode" not in architecture:
+        raise ValueError("model.architecture.decoder_mode is required from contract version 3")
     config_type = LegacyCapsProm1CConfig if model_name == "capsprom_original_1c" else CapsPromConfig
     capsule = config_type(
         sequence_length=sequence_length,

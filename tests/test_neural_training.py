@@ -119,8 +119,19 @@ outputs: {{checkpoint_path: ./best.pt, state_path: ./state.json}}
     )
     loaded = load_neural_experiment_config(config)
     assert loaded.training.model_name == "capsprom_basic"
+    assert loaded.training.capsule.decoder_mode == "selected_vector"
 
-    config.write_text(config.read_text() + "external_test_csv: forbidden.csv\n")
+    legacy = config.read_text()
+    config.write_text(
+        legacy.replace(
+            "  reconstruction_weight: 0.0005\n",
+            "  reconstruction_weight: 0.0005\n  contract_version: 3\n  reconstruction_reduction: mean\n",
+        )
+    )
+    with pytest.raises(ValueError, match="decoder_mode is required"):
+        load_neural_experiment_config(config)
+
+    config.write_text(legacy + "external_test_csv: forbidden.csv\n")
     with pytest.raises(ValueError, match="neural configuration keys"):
         load_neural_experiment_config(config)
 
