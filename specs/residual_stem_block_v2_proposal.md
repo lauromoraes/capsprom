@@ -3,7 +3,7 @@
 ## Status
 
 Drafted 2026-12-02 (log R-465), at the owner's request after the readout of the residual
-stem feasibility pilot (R-462). It is a draft, not yet approved; question 1 of section 6 is decided (R-466). No code, contract, release,
+stem feasibility pilot (R-462). It is a draft, not yet approved; all four questions of section 6 are decided (R-466, R-467, R-480, R-481). No code, contract, release,
 or run exists for it. Nothing approved or authorized changes because of it: the E15
 residual screening release (`configs/capsprom_global_recon_residual_screening_v1_release_v1.yaml`,
 R-427) stays authorized and unlaunched under the pause of R-445. If this proposal is
@@ -125,7 +125,8 @@ screening's own rule (R-419), on 30 datasets.
 - **E15.** A successor of `configs/capsprom_global_recon_residual_screening_v1.yaml`, with
   the chosen variant, the stem choice of section 3, and its own release. The v1 release is
   recorded as superseded and never launched. The E15 v3 draft (R-429) then names the
-  variant.
+  variant. Its readout adds the sensitivity readout without the
+  pilot trio (question 3, R-480).
 - **E16.** The draft residual contract and release (R-423, R-437) take the same variant
   before they are completed.
 
@@ -136,9 +137,9 @@ screening's own rule (R-419), on 30 datasets.
    (90 fits) is not used.
 2. **Bottleneck and dilation.** Decided 2026-12-02 (R-467): split into `bottleneck` and
    `dilated` (9 arms per base, 162 fits), as in sections 2 and 4.
-3. **Reuse of the trio.** The three pilot datasets are also screening datasets, and the
-   block would be chosen on their fold 0. Accept this as is, since it is validation and not
-   test and rule 2 picks the default without a score, or add a sensitivity readout of the
-   screening without the trio?
-4. **Wait for the stem pilot.** Run the block pilot only after the stem normalization
-   readout (above), or run it now on the current stem and accept a rerun if N0 is adopted?
+3. **Reuse of the trio.** Decided 2026-12-02 (R-480): the trio is reused (validation, not
+   test; rule 2 picks the default without a score), and the E15 successor adds a sensitivity
+   readout of the screening without the trio (27 datasets), reporting whether the admitted
+   values of B change. It costs no fit.
+4. **Wait for the stem pilot.** Decided 2026-12-02 (R-481): the block pilot runs only after
+   the stem normalization readout and carries its stem choice in every arm (section 3).

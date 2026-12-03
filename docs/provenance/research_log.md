@@ -12813,3 +12813,11 @@ The owner answered question 1 of `specs/training_protocol_pilots_proposal.md` (R
 ## R-479 — 2026-12-02: No combination pilot for weight decay and one-cycle
 
 The owner answered question 2 of `specs/training_protocol_pilots_proposal.md` (R-477) with "Não": if both the weight decay pilot and the one-cycle pilot pass, each change is adopted on its own result, without a combination pilot. Both questions of the spec are now decided (R-478, R-479). Nothing was approved, run, or committed.
+
+## R-480 — 2026-12-02: Revised residual block: reuse of the pilot trio accepted with a sensitivity readout
+
+The owner answered question 3 of `specs/residual_stem_block_v2_proposal.md` (R-465) with "Opção B": the block pilot keeps the recon pilot trio (C. pneumoniae, S. typhimurium, P. putida), whose fold 0 is validation and never test, and the successor of the E15 residual screening contract adds a sensitivity readout without the trio (27 datasets) that reports whether the admitted values of B change. It costs no fit. The reuse can bias the screening only slightly in favor of the chosen block: rule 2 picks `identity_start` without a score, and the trio is 3 of 30 datasets. Question 4 (wait for the stem normalization pilot) stays open. Nothing was approved, run, or committed.
+
+## R-481 — 2026-12-02: Revised residual block pilot waits for the stem normalization readout
+
+The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-465) with "Sim, esperar": the block pilot runs only after the readout of the stem normalization pilot (R-463, R-464) and carries its stem choice (N0, F1, both, or neither) in every arm, B = 0 included, so it is never rerun because of that choice. All four questions of the spec are now decided (R-466, R-467, R-480, R-481). Nothing was approved, run, or committed.
