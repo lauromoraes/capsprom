@@ -1658,7 +1658,7 @@
       "configuration": "configs/capsprom_dropout_pilot_v1_release_v1.yaml",
       "exit_code_path": "logs/exit_code",
       "job_id": "capsprom-dropout-pilot-v1",
-      "last_checked_at_utc": "2026-12-03T19:10:28Z",
+      "last_checked_at_utc": "2026-12-03T20:32:38Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_dp.log",
       "notes": "R-522, R-525, R-528, R-529, R-534. Dropout pilot, contract 0.1.0 (7cd9a6c3...), release v1 (ce06a939...). Code commit 111fc70 sent as an LF git archive and verified (1,161 files). The six trio files copied on the host from the strong weight decay pilot run folder and matched to the materialization record. Dry check passed. 72 fits on fold 0, seeds 42 to 44; no test file.",
@@ -1670,11 +1670,13 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-03T19:10:22Z",
-      "status": "running",
-      "working_directory": "/home/lauro/capsprom_runs/capsprom_dropout_pilot_v1"
+      "status": "completed",
+      "working_directory": "/home/lauro/capsprom_runs/capsprom_dropout_pilot_v1",
+      "completed_at_utc": "2026-12-03T19:47:10Z",
+      "exit_code": 0
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-03T19:12:00Z"
+  "updated_at_utc": "2026-12-03T20:40:00Z"
 }

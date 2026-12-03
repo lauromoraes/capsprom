@@ -14031,3 +14031,31 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   the dropout pilot fixes it.
 - **Order.** The block pilot contract is drafted after the strong weight decay pilot readout
   and, by this decision, after the dropout pilot readout too.
+
+## R-540 · 2026-12-03 · Dropout pilot: complete and read out; no dropout stays
+
+- **End.** The run on homegpu01 ended at 19:47:10Z with exit code 0, about 37 min after launch
+  (R-534): 72 of 72 fits completed, none failed, no collapse in any arm. Found at 20:32Z by the
+  residual block session at the owner's request ("Sim, trazer e ler"); the registry entry was
+  still `running` and is now marked completed.
+- **Readout.** `scripts/run_dropout_pilot.py readout` on the host (`readout.json`, `263bf9bc…`),
+  with the decision rule of the contract (`7cd9a6c3…`); validation of inner fold 0 only, no test
+  file read. The 12 plans, the 72 per-fit `state.json` files, the MLflow store (`aef9e222…`) and
+  the readout were returned to `outputs/remote_snapshots/capsprom_dropout_pilot_v1/`; all 86
+  hashes of `returned.sha256` match. A local readout on the returned files is identical. The
+  checkpoints stay on the host.
+- **Numbers.** Noise floor 0.0098. Median over the six base and dataset cells of the seed-mean
+  difference against no dropout: 0.1, −0.0008; 0.2, −0.0009; 0.3, +0.0006. Every value is
+  eligible, none exceeds the floor.
+- **Decision: the model stays without dropout.** No stem dropout value is proposed.
+- **Reported, exploratory.**
+  - The cells move most on C. pneumoniae, in both directions (s20 −0.015, +0.011, −0.015;
+    s47 −0.024, −0.015, +0.0003 at 0.1, 0.2, 0.3); the other cells stay within ±0.007.
+  - Late starts per arm (of 18 fits): 8, 9, 9, 8 for none, 0.1, 0.2, 0.3; C. pneumoniae starts
+    late in every fit of every arm but one at 0.3. Dropout neither causes nor cures them.
+  - Median MCC drop 15 epochs after the best epoch, P. putida: −0.120 without dropout,
+    −0.109, −0.109, −0.096 with it; on the other two datasets the drop does not fall with the
+    rate. Dropout does not visibly reduce the overfitting of R-498.
+- **Consequence.** With R-527, neither strong decay nor stem dropout changes the protocol. The
+  residual block pilot v2 carries no dropout (R-536). Its protocol question left open is the
+  F1 learning-rate proposal (R-538, R-539), an owner decision.
