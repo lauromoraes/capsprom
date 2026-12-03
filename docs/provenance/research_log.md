@@ -12965,7 +12965,7 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   it. The registry entry `epoch-rule-comparison-v1-measurement` is now `running`.
 - **State.** No test partition was read.
 
-## R-487 · 2026-12-03 · Weight decay and one-cycle pilot contracts drafted
+## R-488 · 2026-12-03 · Weight decay and one-cycle pilot contracts drafted
 
 - **Request (project owner, 2026-12-03, "Redija os contratos dos pilotos de AdamW e one-cycle").** Two draft contracts from `specs/training_protocol_pilots_proposal.md` (R-477 to R-479): the weight decay pilot (AdamW), `configs/capsprom_weight_decay_pilot_v1.yaml`, and the one-cycle pilot, `configs/capsprom_onecycle_pilot_v1.yaml`. Both are `draft`, with every gate closed; `tests/test_capsprom_training_protocol_pilots_v1.py` checks the pins, the bases, the fit counts, and the gates.
 - **Shared.** The recon pilot trio, inner fold 0, seeds 42 to 44, s20 and s47 at B = 0 with F1 (vote sum over sqrt(N)) in every arm, as the stem normalization readout adopted (R-485, readout `df0633e7…`). homegpu01, one pilot at a time, weight decay first, then one-cycle, then the revised residual block pilot (R-478, R-486).
@@ -12973,3 +12973,4 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **One-cycle pilot.** `fixed-50`, `onecycle-50`, and `fixed-es`, all with Adam and no decay; 54 fits. Choices made in the draft for the owner to approve: OneCycleLR stepped per batch with the torch defaults and `cycle_momentum` false, so only the rate changes; no early stop through patience 50 with 50 epochs, which needs no new code. It chooses no epoch rule (R-472, R-475).
 - **Change from the proposal.** The proposal assumed the trio's training rows were still on homegpu01; they were removed (R-482), so the release must copy them again from bioserver03, hash-checked against the materialization record.
 - **Not done.** The code of section 5 of the proposal (the `weight_decay` field with the AdamW path, the `onecycle` schedule), the runner, the releases, and the owner's approval. No run exists.
+- **Renumbered.** First written as a second R-487, at the same time as the epoch-rule measurement start (commit `ef7c80a`), which keeps R-487. This entry, both contracts, and commit `beb39c8` (whose message says R-487) refer to R-488.
