@@ -1,13 +1,15 @@
 # Training release for configs/capsprom_dropout_pilot_v1.yaml version 0.1.0 (dropout pilot on
 # homegpu01; logs R-522, R-525, R-528, R-529). It opens only training_enabled of that contract,
 # through scripts/run_dropout_pilot.py run --release <this file>.
-# Draft: training_enabled stays false until the owner authorizes it.
+# Authorized (R-534).
 release:
   name: capsprom-dropout-pilot-v1-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
+  authorized_on: '2026-12-03'
+  authorization_source: explicit_owner_instruction "Prossiga com estes pontos" (authorize, dry check, launch; R-534)
   drafted_on: '2026-12-03'
-  research_log: R-529
+  research_log: R-529, R-534
 
 scope:
   contract: configs/capsprom_dropout_pilot_v1.yaml
@@ -16,7 +18,7 @@ scope:
   training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
   materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
   materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
-  code_commit: the commit that holds the dropout code (R-528) and this release; named in the launch entry
+  code_commit: bd555c3  # the dropout code (R-528); the snapshot sent is the commit that authorizes this release
   optimizer: Adam with no decay, as the contract states; the strong weight decay pilot proposed no value (R-527), so the contract needs no redraft
   stage: the pilot only; validation of inner fold 0, no test evaluation; it proposes, the owner decides
   arms: none (control), stem-0.1, stem-0.2, stem-0.3 (Dropout2d on the stem output); F1 in every arm (R-485)
@@ -78,5 +80,5 @@ analysis_after_return: >-
   version; nothing here reads a test partition.
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
   test_evaluation_enabled: false
