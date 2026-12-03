@@ -1,5 +1,8 @@
 """Weight decay pilot (AdamW): Adam against AdamW at three decay values
-(configs/capsprom_weight_decay_pilot_v1.yaml; R-477, R-488, R-489).
+(configs/capsprom_weight_decay_pilot_v1.yaml; R-477, R-488, R-489), and its successor, the
+strong weight decay pilot (configs/capsprom_weight_decay_pilot_v2.yaml; R-516, R-518), which
+changes only the three values and the host. The arms are read from the contract and must be
+one of the approved lists.
 
 s20 and s47 at B = 0 with F1 in every arm, on fold 0 of the recon pilot trio, seeds 42 to 44.
 A fit is a `ReconFit` (it checks the materialized files and never opens a test file); the arm's
@@ -30,6 +33,8 @@ from .recon_global import (
 )
 
 ARMS = {"adam": 0.0, "adamw-1e-4": 1e-4, "adamw-1e-3": 1e-3, "adamw-1e-2": 1e-2}
+STRONG_ARMS = {"adam": 0.0, "adamw-3e-2": 0.03, "adamw-1e-1": 0.1, "adamw-3e-1": 0.3}
+PILOT_ARMS = (ARMS, STRONG_ARMS)  # the arm lists a contract may name (v1, v2)
 CONTROL = "adam"
 COLLAPSE_MCC = 0.05
 PINS = ("precedent", "e15_study", "training_contract", "materialization_record", "stem_choice")
@@ -45,8 +50,8 @@ def load_pilot(path: Path, root: Path) -> dict[str, Any]:
         if sha256_file(root / inputs[key]) != inputs[f"{key}_sha256"]:
             raise ValueError(f"pinned file hash differs from the pilot contract: {inputs[key]}")
     arms = {name: arm["weight_decay"] for name, arm in pilot["arms"].items() if isinstance(arm, dict)}
-    if arms != ARMS:
-        raise ValueError(f"weight decay pilot arms must be {ARMS}")
+    if arms not in PILOT_ARMS:
+        raise ValueError(f"weight decay pilot arms must be one of {PILOT_ARMS}")
     training = yaml.safe_load((root / inputs["training_contract"]).read_text(encoding="utf-8"))
     rule = training["training"]["established"]
     if (rule["maximum_epochs"], rule["patience"]) != (50, 15):
@@ -55,6 +60,7 @@ def load_pilot(path: Path, root: Path) -> dict[str, Any]:
         raise ValueError("every base configuration carries F1")
     pilot["_sha256"] = sha256_file(path)
     pilot["_training"] = training
+    pilot["_arms"] = arms
     return pilot
 
 
@@ -83,7 +89,7 @@ def run(
     """Train every pending fit, seed by seed and arm by arm; return the output root."""
 
     pilot = load_pilot(path, root)
-    adjusts = {arm: adjust_for(decay) for arm, decay in ARMS.items()}
+    adjusts = {arm: adjust_for(decay) for arm, decay in pilot["_arms"].items()}
     return run_arms(pilot, root, adjusts, release_path=release_path, device=device, max_fits=max_fits)
 
 

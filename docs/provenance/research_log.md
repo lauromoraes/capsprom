@@ -13744,3 +13744,53 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Kept.** `~/capsprom_worker/jobs`, `~/capsprom_worker/synthetic-check-1`, `~/install`
   (wheels and frozen list), and the Conda environment. A later pilot on homegpu01 copies the
   rows it needs again, hash-checked, in its release.
+
+## R-516 · 2026-12-03 · Strong weight decay pilot (AdamW, v2) contract drafted
+
+- **Request (project owner, 2026-12-03, "Decay forte").** A successor to the weight decay pilot
+  (AdamW) for the decay values R-497 left untested.
+- **Contract.** `configs/capsprom_weight_decay_pilot_v2.yaml` 0.1.0, status `draft`, every gate
+  closed; `tests/test_capsprom_weight_decay_pilot_v2.py` checks the pins, that only the decay
+  values and the host change from v1, and the closed gates.
+  - Arms: Adam (control) against AdamW at 0.03, 0.1, and 0.3, decay on every trainable
+    parameter; 72 fits. The values are a draft choice for the owner: half-decade steps above
+    v1's largest value, through the usual AdamW range and one value past it.
+  - Unchanged from v1: the recon pilot trio, fold 0, seeds 42 to 44, s20 and s47 at B = 0 with
+    F1, the epoch rule (50, patience 15), and the decision rule.
+  - Host: homegpu01, about 45 min, rough. The control is rerun there, so every pair shares one
+    host and no v1 fit is reused. The trio's rows (none RegulonDB-derived) are copied there
+    again from bioserver03, hash-checked.
+- **Expected effect, rough.** At s20's rate over 25 epochs, decay alone shrinks the weights by
+  about 65 % on P. putida at 0.3, but only about 6 % on C. pneumoniae, which makes about 16
+  updates per epoch. The small datasets stay weakly decayed at every value; a decay scaled to
+  the number of updates is not part of this draft.
+- **Pending.** The owner's approval, the runner change (it fixes v1's arms; v2 needs the arms
+  read from the contract) with its test, and a bounded release for homegpu01. No run exists.
+
+## R-518 · 2026-12-03 · Strong weight decay pilot (AdamW, v2) contract approved
+
+- **Approval (project owner, 2026-12-03, "Aprovo").** The strong weight decay pilot (AdamW,
+  v2), `configs/capsprom_weight_decay_pilot_v2.yaml` (`f8ead1c7…`), drafted in R-516, is
+  approved as drafted, including the three decay values (0.03, 0.1, 0.3) and homegpu01 as host.
+- **State.** Status `design_approved_execution_blocked`; `owner_design_approval` is true, and
+  training and test evaluation stay closed. No state file exists, so the hash above is the
+  approved version.
+- **Next.** The runner change (arms read from the contract) with its test, then a bounded
+  release for homegpu01 with the copy of the trio's rows and a dry check. No run exists.
+
+## R-521 · 2026-12-03 · Strong weight decay pilot (AdamW, v2): runner reads the arms from the contract
+
+- **Request (project owner, 2026-12-03, "Sim, implemente").** The runner change that R-518 left
+  pending.
+- **Runner.** `src/capsprom/weight_decay_pilot.py`: `load_pilot` reads the arms from the
+  contract and accepts only the two approved lists, v1's (`ARMS`) and v2's (`STRONG_ARMS`:
+  Adam, AdamW 0.03, 0.1, 0.3); `run` trains those arms. `scripts/run_weight_decay_pilot.py`
+  takes `--contract` (default v1, so its commands are unchanged) and the readout uses the
+  contract's arms. The training engine, the fit, and the decision rule are unchanged.
+- **Tests.** `tests/test_capsprom_weight_decay_pilot_v2.py`: the v2 contract loads with
+  `STRONG_ARMS`, `run` refuses without a release, an arm list no contract approved is
+  refused, and the readout works on the v2 arms. The v1 and one-cycle tests pass unchanged.
+- **Note.** The approved contract (`f8ead1c7…`) still says under `execution.runner` that the
+  change is needed; it is not edited, and this entry records the change.
+- **Next.** A bounded release for homegpu01 with the copy of the trio's rows from bioserver03
+  (they were deleted there, R-519), hash-checked, and a dry check. No run exists.

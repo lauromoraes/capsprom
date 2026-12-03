@@ -1,4 +1,5 @@
-"""Run or read the weight decay pilot (AdamW) (configs/capsprom_weight_decay_pilot_v1.yaml, R-489).
+"""Run or read the weight decay pilot (AdamW) (configs/capsprom_weight_decay_pilot_v1.yaml, R-489),
+or the strong weight decay pilot with --contract configs/capsprom_weight_decay_pilot_v2.yaml (R-518).
 
   run:     trains the pending fits; training_enabled is closed in the contract, so it needs
            --release (an authorized release that opens that gate alone)
@@ -19,6 +20,7 @@ CONTRACT = Path("configs/capsprom_weight_decay_pilot_v1.yaml")
 
 def main(argv: list[str] | None = None, root: Path = ROOT) -> dict[str, object]:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--contract", type=Path, default=CONTRACT)
     commands = parser.add_subparsers(dest="command", required=True)
     run_parser = commands.add_parser("run")
     run_parser.add_argument("--release", type=Path)
@@ -29,13 +31,14 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> dict[str, object]:
     args = parser.parse_args(argv)
     if args.command == "run":
         release = root / args.release if args.release else None
-        output_root = run(root / CONTRACT, root, release_path=release, device=args.device,
+        output_root = run(root / args.contract, root, release_path=release, device=args.device,
                           max_fits=args.max_fits)  # fmt: skip
         result: dict[str, object] = {"output_root": str(output_root)}
     else:
-        pilot = load_pilot(root / CONTRACT, root)
+        pilot = load_pilot(root / args.contract, root)
         output_root = args.output_root or root / pilot["execution"]["output_root"]
-        result = readout(load_plans(output_root, pilot["design"]["seeds"]))
+        arms = tuple(pilot["_arms"])
+        result = readout(load_plans(output_root, pilot["design"]["seeds"], arms), arms)
         result["contract_sha256"] = pilot["_sha256"]
     print(json.dumps(result, indent=2, default=str))
     return result

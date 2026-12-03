@@ -1,0 +1,156 @@
+# Strong weight decay pilot (AdamW, v2): Adam with no decay against AdamW at 0.03, 0.1, and
+# 0.3, on the recon pilot trio. Successor of the weight decay pilot (v1), whose three values
+# (1e-4 to 1e-2) shrank the weights too little to act (R-497). Exploratory: it informs the
+# shared training protocol and selects nothing on test data. Approved (R-518): nothing runs
+# until a release opens the gate.
+# tests/test_capsprom_weight_decay_pilot_v2.py checks the pins, the arms, and the gates.
+contract:
+  name: capsprom-weight-decay-pilot-v2
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-03'
+  approved_by: project_owner
+  approval_log: R-518 ("Aprovo"), including the three decay values
+  drafted_on: '2026-12-03'
+  research_log: R-497 (caveat), R-516 (draft), R-518 (approval)
+  specification: specs/training_protocol_pilots_proposal.md (sections 2, 3, 5, 6), as in v1
+  role: exploratory_protocol_pilot
+  confirmatory_use_enabled: false
+  state_file: none
+  change_from_v1: >-
+    the three AdamW values (0.03, 0.1, 0.3 instead of 1e-4, 1e-3, 1e-2) and the host
+    (homegpu01 instead of bioserver03, so the trio's rows are copied there again). Data,
+    seeds, bases, F1, epoch rule, decay scope, and decision rule are those of v1. The control
+    is rerun on the new host, so every pair shares one host; no v1 fit is reused
+  why: >-
+    in AdamW the per-step shrink is the learning rate times the decay. At 1e-2 and s20's rate
+    v1 shrank the weights by about 0.3 % over a fit on C. pneumoniae and about 6 % on
+    P. putida, rough, and showed no effect (R-497). It did not test the usual AdamW range
+
+inputs:
+  predecessor: configs/capsprom_weight_decay_pilot_v1.yaml
+  predecessor_sha256: 6337f85aac7bf2d9107a3f921c62b789342e597ea57c642d4fb455f2aeb9b5c2
+  predecessor_readout: outputs/remote_snapshots/capsprom_weight_decay_pilot_v1/readout.json
+  predecessor_readout_sha256: 6ca94c633fab6512bf7291b1c35aa413a728247187937ee7d24310ff11e56c86
+  precedent: configs/capsprom_global_recon_residual_pilot_v1.yaml
+  precedent_sha256: de9dadc278544e1fbc854287197b4d3f61db23f16028916c1d664ee11d6eed16
+  e15_study: configs/capsprom_global_recon_study_v2.yaml
+  e15_study_sha256: b9daf22469b60e31fe65845c5e3a3e8e8b78e62eb9b561e7be84fc7ab74109a2
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  stem_choice: configs/capsprom_stem_norm_pilot_v1.yaml
+  stem_choice_sha256: d6bbcc24b7b1cdb153c5356d15de5bd19ddbbaa2b3b6efe130150b5870f7fac9
+  stem_choice_readout: outputs/remote_snapshots/capsprom_stem_norm_pilot_v1/readout.json
+  stem_choice_readout_sha256: df0633e7eb75a3ca600657c655f718b592a918777fb207586fcb6cbe7b424bfe
+  stem_choice_decision: F1 adopted, N0 rejected (R-485); every arm carries vote_scaling inverse_sqrt
+  partitions: inner folds of train(D) under the training contract; test partitions never read
+
+design:
+  datasets:  # the recon pilot trio (R-449), none RegulonDB-derived
+    - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3, training_rows: 642}
+    - {dataset_id: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3, training_rows: 1570}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3, training_rows: 10972}
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seeds: [42, 43, 44]
+  epoch_rule: the current one in every arm; maximum 50 epochs, patience 15; the score is the best fold-0 validation MCC at threshold 0.5
+  learning_rate: each base configuration's rate, unchanged in every arm; no schedule (fixed)
+  planned_fits: 72 (4 arms x 2 bases x 3 datasets x 3 seeds)
+  cost_estimate: about 45 min on the GTX 1080 of homegpu01, rough (34 s per fit in the residual feasibility pilot)
+  pairing: (base, dataset, seed); every arm of a pair runs on the same host
+  expected_shrink: >-
+    rough, at s20's rate over 25 epochs (about 16 steps per epoch on C. pneumoniae, 39 on
+    S. typhimurium, 270 on P. putida): 0.03 shrinks the weights by about 1 %, 2 %, and 10 %;
+    0.1 by about 2 %, 5 %, and 30 %; 0.3 by about 6 %, 15 %, and 65 %. The small datasets
+    stay weakly decayed at every value, because they make few updates
+
+arms:
+  adam: {optimizer: adam, weight_decay: 0.0, role: control (the current protocol)}
+  adamw-3e-2: {optimizer: adamw, weight_decay: 0.03}
+  adamw-1e-1: {optimizer: adamw, weight_decay: 0.1}
+  adamw-3e-1: {optimizer: adamw, weight_decay: 0.3}
+  values_choice: >-
+    draft choice for the owner: half-decade steps above v1's largest value, from the low end
+    of the usual AdamW range (0.01 to 0.1) to one value past it, so that at least one arm
+    acts visibly on the largest dataset
+  decay_scope: >-
+    torch.optim.AdamW over every trainable parameter, biases included, with the Adam betas
+    and epsilon of the current protocol; no parameter group is exempted (as in v1). The
+    control keeps torch.optim.Adam exactly as today
+
+base_configurations:  # those of v1: s20 and s47 of the E15 study at B = 0, plus F1
+  - id: s20
+    convolution_filters: 480
+    convolution_kernel: 13
+    primary_channels: 12
+    primary_dim: 8
+    primary_kernel: 11
+    primary_stride: 1
+    routing_iterations: 4
+    routing_gradient_mode: full
+    learning_rate: 0.0005345
+    batch_size: 32
+    stem_residual_blocks: 0
+    vote_scaling: inverse_sqrt
+  - id: s47
+    convolution_filters: 224
+    convolution_kernel: 13
+    primary_channels: 28
+    primary_dim: 11
+    primary_kernel: 7
+    primary_stride: 1
+    routing_iterations: 2
+    routing_gradient_mode: final_iteration
+    learning_rate: 0.0007654
+    batch_size: 32
+    stem_residual_blocks: 0
+    vote_scaling: inverse_sqrt
+
+readout:
+  fixed_before_any_score: true
+  collapse_mcc: 0.05  # best validation MCC below it (R-436)
+  paired_difference: per base, dataset, and seed, the arm's score minus the control's
+  noise_floor: median over the six (base, dataset) cells of the standard deviation over seeds of the control
+  decision_rule:  # v1's rule, unchanged
+    - an AdamW value is eligible if none of its 18 fits collapses
+    - among the eligible values, the one with the highest median over the six cells of the seed-mean paired difference is proposed for the protocol only if that median exceeds the noise floor
+    - otherwise Adam with no decay stays
+  reported:
+    - per arm, base, and dataset, the seed-mean score, the best epoch, and the wall time per fit
+    - the decision rule's numbers, and the per-dataset differences, so the owner sees whether a gain or a loss depends on training size
+  consequence: >-
+    a proposed value enters a new protocol version for every model (CNNProm and the controls
+    included) only by the owner's decision; no earlier run is reused under it
+  scores_reported_as_performance: never
+
+execution:
+  host: homegpu01 (GTX 1080), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  policy: configs/capsprom_remote_usage_policy_v4.yaml
+  regulondb_limit: the three identities hold no RegulonDB-derived rows; no E. coli recon build is used
+  data: >-
+    the training files and fold manifests of the three identities, copied from the E15 recon
+    run folder on bioserver03 to the pilot's run folder on homegpu01 and hash-checked against
+    the materialization record; no test file is copied. The release names the route
+  availability: >-
+    homegpu01 is not available around the clock; the plan is resumable, and a stop loses at
+    most the running fit
+  gpu: never at the same time as another run on the same GPU
+  output_root: outputs/capsprom_weight_decay_pilot_v2
+  resume: the plan rewritten atomically after each fit; completed or failed fits are never rerun
+  runner: >-
+    scripts/run_weight_decay_pilot.py (capsprom.weight_decay_pilot) with the arms read from
+    the contract; the runner fixes v1's arms today, so this needs a small change before the
+    release
+
+pending:
+  - the runner change (arms from the contract) and its test
+  - a bounded release for homegpu01 with the data copy and a dry check
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false
