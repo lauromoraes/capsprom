@@ -43,6 +43,7 @@ def d3_config(capsule: CapsPromConfig, dense_units: int) -> CnnPromLayeredConfig
         input_channels=capsule.input_channels,
         dense_units=dense_units,
         stem_residual_blocks=capsule.stem_residual_blocks,
+        stem_residual_variant=capsule.stem_residual_variant,
     )
 
 

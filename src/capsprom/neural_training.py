@@ -905,6 +905,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
     for block in ("capsule", "cnnprom_layered"):
         if isinstance(payload.get(block), dict) and payload[block]["stem_residual_blocks"] == 0:
             payload[block].pop("stem_residual_blocks")
+        if isinstance(payload.get(block), dict) and payload[block]["stem_residual_variant"] == "post_add":
+            payload[block].pop("stem_residual_variant")  # R-486; the default block, as before
     # N0 and F1 (R-444) are absent when off, so earlier state hashes stay valid.
     if isinstance(payload.get("capsule"), dict):
         for field in ("stem_normalization", "vote_scaling"):

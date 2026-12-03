@@ -13664,3 +13664,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   features and the F1 learning-rate pilot (R-514, running) were not checked.
 - **Artifacts.** The script `loss_late.py` is in the session scratchpad, outside the
   repository, with a copy in `/tmp` on bioserver03.
+
+## R-515 · 2026-12-03 · Revised residual block code: the stem_residual_variant field
+
+- **What.** The five block variants of `specs/residual_stem_block_v2_proposal.md` (R-465 to
+  R-486) are built by `stem_residual_blocks(filters, count, variant)` in
+  `src/capsprom/models/residual.py`: `post_add` (the R-417 block, unchanged), `identity_start`
+  (no post-add ReLU, Conv_b zero at start), `bottleneck` (1 x 1 down to F/4, kernel 3, 1 x 1 up
+  zero at start), `dilated` (`identity_start` at dilation 2^(i-1) in block i), and `bn_branch`
+  (batch normalization after each branch convolution, the last one with gamma zero at start).
+- **Wiring.** A `stem_residual_variant` field in `CapsPromConfig` and `CnnPromLayeredConfig`,
+  default `post_add`, dropped from the state payload at the default, so every existing contract
+  and state hash stays valid. A variant other than `post_add` needs B > 0, so every model that
+  refuses B > 0 refuses it too. The D3 matched CNN copies the variant of its CapsProm
+  configuration; the recon runner path (`model_contract`, `_canonical_training_config`) carries
+  it when a base configuration names it.
+- **Checks.** `tests/test_residual_stem_variants.py`: the s20 and s47 totals at B = 2 equal
+  section 2 of the proposal for all five variants, the four new variants return their input at
+  start and still get gradients, the dilations, B = 0 and `post_add` bit for bit, the refusals,
+  and the payload. `make check`: 1159 passed, 1 skipped.
+- **Next.** The contract of the residual pilot v2
+  (`configs/capsprom_global_recon_residual_pilot_v2.yaml`), on the protocol kept by R-497 and
+  R-504 with F1, once the owner asks.

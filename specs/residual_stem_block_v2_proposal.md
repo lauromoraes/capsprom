@@ -3,7 +3,7 @@
 ## Status
 
 Drafted 2026-12-02 (log R-465), at the owner's request after the readout of the residual
-stem feasibility pilot (R-462). It is a draft, not yet approved; all questions of section 6 are decided (R-466, R-467, R-480, R-481, R-486). No code, contract, release,
+stem feasibility pilot (R-462). It is a draft, not yet approved; all questions of section 6 are decided (R-466, R-467, R-480, R-481, R-486). Its code exists (R-515); no contract, release,
 or run exists for it. Nothing approved or authorized changes because of it: the E15
 residual screening release (`configs/capsprom_global_recon_residual_screening_v1_release_v1.yaml`,
 R-427) stays authorized and unlaunched under the pause of R-445. If this proposal is

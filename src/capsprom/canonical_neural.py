@@ -501,6 +501,9 @@ def _canonical_training_config(
         stem_residual_blocks=0
         if model.get("name") == "cnnprom_layered"
         else int(architecture.get("stem_residual_blocks", 0)),
+        stem_residual_variant="post_add"
+        if model.get("name") == "cnnprom_layered"
+        else str(architecture.get("stem_residual_variant", "post_add")),
     )
     cnnprom = None
     if is_cnnprom:
@@ -517,6 +520,7 @@ def _canonical_training_config(
             input_channels=int(input_config.get("channels", 4)),
             dense_units=int(architecture.get("dense_units", 128)),
             stem_residual_blocks=int(architecture.get("stem_residual_blocks", 0)),
+            stem_residual_variant=str(architecture.get("stem_residual_variant", "post_add")),
         )
     model_name = "cnnprom_ecoli" if is_cnnprom else "capsprom_basic"
     if cnnprom_layered is not None:

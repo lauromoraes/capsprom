@@ -203,6 +203,8 @@ def model_contract(
         raise ValueError(f"unknown model {model!r}")
     if "stem_residual_blocks" in config:  # R-416; absent in spaces without the axis
         architecture["stem_residual_blocks"] = config["stem_residual_blocks"]
+    if "stem_residual_variant" in config:  # R-486; absent means post_add
+        architecture["stem_residual_variant"] = config["stem_residual_variant"]
     return {
         "model": {
             "name": name,

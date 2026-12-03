@@ -13,7 +13,7 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from .residual import StemResidualBlock
+from .residual import check_stem_residual_variant, stem_residual_blocks
 
 
 @dataclass(frozen=True)
@@ -87,10 +87,12 @@ class CnnPromLayeredConfig:
     input_channels: int = 4
     dense_units: int = 128
     stem_residual_blocks: int = 0  # R-416; blocks after the first layer's ReLU, before its pool
+    stem_residual_variant: str = "post_add"  # R-486
 
     def __post_init__(self) -> None:
         if self.stem_residual_blocks < 0:
             raise ValueError("stem_residual_blocks must be non-negative")
+        check_stem_residual_variant(self.stem_residual_blocks, self.stem_residual_variant)
         if not self.layers:
             raise ValueError("at least one convolutional layer is required")
         normalized = []
@@ -136,7 +138,7 @@ class CnnPromLayered(nn.Module):
             filters, kernel, pool = layer[:3]
             blocks += [nn.Conv1d(channels, filters, kernel, stride=config.stride_of(layer)), nn.ReLU()]
             if index == 0:
-                blocks += [StemResidualBlock(filters) for _ in range(config.stem_residual_blocks)]
+                blocks += stem_residual_blocks(filters, config.stem_residual_blocks, config.stem_residual_variant)
             if pool:
                 blocks.append(nn.MaxPool1d(pool))
             channels = filters
