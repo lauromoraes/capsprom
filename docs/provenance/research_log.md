@@ -13794,3 +13794,23 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   change is needed; it is not edited, and this entry records the change.
 - **Next.** A bounded release for homegpu01 with the copy of the trio's rows from bioserver03
   (they were deleted there, R-519), hash-checked, and a dry check. No run exists.
+
+## R-523 · 2026-12-03 · Pilot R: two corrections to the R-430 RC diagnostic (check, no training)
+
+- **Request (project owner, 2026-12-03, "Corrija esses dois pontos no research log").** A
+  recheck of R-430 and R-434 against `outputs/remote_snapshots/modeling_pilot_r_v1/` found two
+  small errors in the R-430 RC diagnostic. R-430 is not edited; this entry corrects it.
+- **Check.** The SHA-256 of the five snapshot files match the host's `return.sha256`. Every
+  arm difference of R-430 and R-434, the parameter ratios, the R3 seed MCCs, and the mean
+  |score(x) − score(RC(x))| per arm recompute as logged from `decide.json`, `diagnose.json`,
+  and `plan_state.json`. R4 − R0 without collapses on P. putida recomputes as −0.120, against
+  −0.121 in R-434, within rounding of the collapse threshold.
+- **Correction 1.** The E. coli positives of R0 score higher as given than as their RC by
+  +0.23, not +0.22: the mean over seeds is 0.2250 (0.231 / 0.234 / 0.210). C. pneumoniae
+  (+0.26) and P. putida (+0.12) stand.
+- **Correction 2.** "Negatives are near zero" holds for C. pneumoniae (+0.01) and E. coli
+  (−0.02) but not quite for P. putida, where R0 negatives score lower as given than as their
+  RC by −0.04 (−0.052 / −0.037 / −0.039; R2 −0.040). The gap is small against the positives'
+  +0.12, so the reading of R-430 stands: the labels carry orientation, mainly through the
+  positives.
+- **State.** No contract, gate, run, or result changed; F-226 stands.
