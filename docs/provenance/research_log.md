@@ -12891,3 +12891,51 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
     which is the point in doubt for *P. putida*. Other sigma factors were not scanned (step
     2). Without a KT2440 TSS map with sigma or condition data this stays a hypothesis.
   - Descriptive only; it is not used for model or feature selection.
+
+## R-485 · 2026-12-03 · Stem normalization pilot (N0, F1): complete and read out; F1 adopted
+
+- **End.** Every fold job of the campaign `capsprom-stem-norm-pilot-v1` completed: 1,600 of
+  1,600 in `plan_state.json` (`4c2c1395…`). The homegpu01 worker ended at 00:44:17Z and the
+  bioserver03 worker at 01:12:06Z, both with exit code 0 and no claimable unit left.
+- **Readout.** `scripts/run_stem_norm_pilot.py readout` ran on the coordinator with the
+  snapshot code (`62cda4e` plus fix `588a36f`; the script and `stem_norm_pilot.py` equal the
+  repository files). It read only `plan_state.json` and the job state files of validation folds
+  of train(D); it trained nothing and read no test partition. Output `readout.json`
+  (`df0633e7…`). Both files were returned to
+  `outputs/remote_snapshots/capsprom_stem_norm_pilot_v1/` and their hashes match.
+- **Collapses** (best validation MCC below 0.05; 200 folds per arm, 4 datasets x 10 seeds x 5 folds):
+
+  | Arm | Lock rate | Twice the rate (`-lr2`) |
+  | --- | --- | --- |
+  | R0 (lock) | 7 | 46 |
+  | N0 (fixed-scale stem normalization) | 17 | 149 |
+  | F1 (vote sum over sqrt(N)) | 0 | 0 |
+  | N0F1 | 0 | 0 |
+
+  R0-lr2 has 46 collapses (at least 10 required), so the pilot is conclusive.
+- **Candidate checks** (contract decision rule, R-463):
+  - **N0 fails all three.** At twice the rate it adds 112 collapses and removes 9 against R0
+    (one-sided McNemar p = 1.0). At the lock rate it collapses more than R0 (17 against 7;
+    15 of them on P. putida). Its median paired MCC drop exceeds 0.01 on P. putida (−0.013) and
+    B. amyloliquefaciens (−0.012).
+  - **F1 passes.** It removes all 46 R0-lr2 collapses and adds none (p = 1.4e-14). It has no
+    collapse at the lock rate. Its median paired MCC difference against R0 is +0.001 to +0.011
+    on every dataset.
+  - **N0F1 fails the MCC check only.** It has the same collapse counts as F1, but its median
+    paired MCC difference on C. pneumoniae is −0.017.
+- **Decision: adopt F1.** It is the only candidate that passes. Against N0 at twice the rate,
+  it removes 149 collapses and adds none (p = 1.4e-45).
+- **Collapsed fits.** None of the 219 collapsed fits ever reached MCC 0.05. In 191 of them the
+  validation MCC was 0 at every epoch (16 to 50 epochs; median about 19 to 22 per arm). The
+  other 28 had small nonzero values but never reached 0.05. The collapse is present from the
+  first epochs until early stopping; it is not a late divergence after learning.
+- **Scope.** These are validation scores of inner folds, used only for this design decision;
+  no score is reported as performance. The R-441 scale diagnostic on the best checkpoints has
+  not run; the checkpoints stay on the coordinator for it.
+- **Unblocked.** Three pilots waited for this readout and now carry F1 as their stem choice:
+  the epoch-rule measurement (R-475), the revised residual block pilot (R-481), and the weight
+  decay pilot (R-478). Their contracts are not changed here.
+- **Worker copies.** The snapshot and outputs on homegpu01 (16 GB, with training rows and
+  checkpoints) are still there. The release removes them after the pilot unless the owner
+  decides otherwise; they are not removed yet.
+- **Registry.** Both worker entries in `manifests/remote_jobs.json` are marked completed.

@@ -1483,13 +1483,15 @@
       "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/lauro/.conda/envs/capsprom-py313/bin/python -m capsprom.distributed.worker --campaign capsprom-stem-norm-pilot-v1 --name homegpu01 --environment capsprom-py313-torch2130-cu126 --coordinator ssh:bioserver03 --workdir /home/lauro/capsprom_worker",
       "configuration": "configs/capsprom_stem_norm_pilot_v1_release_v1.yaml",
       "configuration_sha256": "b8b11d53b8857f68cd4dc047e3c61e788e9d22ee595f9c7439c03a0d5ee14247",
+      "exit_code": 0,
       "exit_code_path": "/home/lauro/capsprom_worker/jobs/capsprom-stem-norm-pilot-v1.exit",
+      "finished_at_utc": "2026-12-03T00:44:17Z",
       "job_id": "capsprom-stem-norm-pilot-v1-worker-homegpu01-1",
-      "last_checked_at_utc": "2026-12-02T10:54:00Z",
+      "last_checked_at_utc": "2026-12-03T01:16:00Z",
       "launcher": "nohup_setsid",
       "log_path": "/home/lauro/capsprom_worker/jobs/capsprom-stem-norm-pilot-v1.log",
       "notes": "R-464. Launcher jobs/capsprom-stem-norm-pilot-v1.sh (e708bcd4...). Worker module from the homegpu01 checkout (806815ff..., equal to the repository); jobs run with the snapshot code at 62cda4e plus fix 588a36f. Attempt 1 (PID 7825, 10:47:45Z) failed before training (R-464); its exit file is .exit.attempt1. Campaign plan 7b53bc71..., pool homegpu01 and bioserver03; the bioserver03 worker starts after the E16 screening.",
-      "progress": "2 of 1600 fold jobs accepted at the last check",
+      "progress": "campaign complete: 1600 of 1600 fold jobs completed in plan_state.json (4c2c1395...); readout df0633e7... (R-485)",
       "remote_process_id": 8089,
       "result_paths": [
         "bioserver03:/mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/out/plan_state.json",
@@ -1497,7 +1499,7 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-02T10:50:00Z",
-      "status": "running"
+      "status": "completed"
     },
     {
       "checkpoint_paths": [
@@ -1506,13 +1508,15 @@
       "command": "CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=/mnt/nupeb/dprom/coordinator/code/src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python -m capsprom.distributed.worker --campaign capsprom-stem-norm-pilot-v1 --name bioserver03 --environment capsprom-py313-torch2130-cu126 --coordinator local:/mnt/nupeb/dprom/coordinator --workdir /mnt/nupeb/dprom/capsprom_worker",
       "configuration": "configs/capsprom_stem_norm_pilot_v1_release_v1.yaml",
       "configuration_sha256": "b8b11d53b8857f68cd4dc047e3c61e788e9d22ee595f9c7439c03a0d5ee14247",
+      "exit_code": 0,
       "exit_code_path": "/mnt/nupeb/dprom/capsprom_worker/jobs/capsprom-stem-norm-pilot-v1.exit",
+      "finished_at_utc": "2026-12-03T01:12:06Z",
       "job_id": "capsprom-stem-norm-pilot-v1-worker-bioserver03-1",
-      "last_checked_at_utc": "2026-12-02T13:01:00Z",
+      "last_checked_at_utc": "2026-12-03T01:16:00Z",
       "launcher": "nohup_setsid",
       "log_path": "/mnt/nupeb/dprom/capsprom_worker/jobs/capsprom-stem-norm-pilot-v1.log",
       "notes": "R-469. Launcher jobs/capsprom-stem-norm-pilot-v1.sh (aa7318c4...). Started after the E16 screening ended with exit code 0 (12:55:46Z) and was returned (R-468), with the GPU free. Worker module from the coordinator code tree (806815ff..., equal to the repository); jobs run with the snapshot code at 62cda4e plus fix 588a36f.",
-      "progress": "first lease taken; fold 0 job started at 13:00:56Z",
+      "progress": "campaign complete: 1600 of 1600 fold jobs completed in plan_state.json (4c2c1395...); readout df0633e7... (R-485)",
       "remote_process_id": 31832,
       "result_paths": [
         "bioserver03:/mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/out/plan_state.json",
@@ -1520,7 +1524,7 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-02T13:00:28Z",
-      "status": "running"
+      "status": "completed"
     },
     {
       "checkpoint_paths": [
@@ -1550,5 +1554,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-02T16:45:00Z"
+  "updated_at_utc": "2026-12-03T01:16:00Z"
 }
