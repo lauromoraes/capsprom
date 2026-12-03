@@ -7,10 +7,10 @@ protocol, curated and validated source-defined datasets, feature mappings for
 multiple DNA representations, an explicit audit of exact-sequence leakage, and
 a leakage-controlled Bhandari workflow with shuffled negatives. It also establishes a
 historical exploratory ten-seed classical reference across 25 harmonized
-datasets with source-provided negatives, with
+datasets with source-provided negatives, which precedes Experiment~1, with
 a median paired MCC advantage of 0.0574 for XGBoost over logistic regression.
-Capsule-based model evaluation remains part of the planned experimental
-contribution. On the data side, it contributes a procedure for verifying the
+The capsule-model comparisons, Experiments~2 to~14, remain part of the planned
+experimental contribution. On the data side, it contributes a procedure for verifying the
 identity of released benchmarks from evidence independent of their names, and
 rules that keep released, filtered, corrected, and reconstructed data apart.
 Applied to the Bhandari data, the procedure identified the distributed plant
@@ -24,9 +24,10 @@ Current evidence is limited to classical baselines. In particular, Bhandari
 provides promoter sequences only, and its shuffled negatives cannot
 replace evaluation against genomic non-promoters. Repeated-seed uncertainty and
 paired statistical comparison are complete for the historical harmonized
-classical baseline, but confirmatory evaluation must be repeated over the
-revised 18-dataset eligible scope. Broader homology auditing, cross-source
-transfer, and capsule-model experiments remain incomplete.
+classical baseline, but Experiment~1 must still be run on the revised
+18-dataset eligible scope. Broader homology auditing remains incomplete, as do
+the capsule-model experiments (Experiments~2 to~14), including cross-organism
+transfer and cross-study scoring (Experiments~9 and~12).
 The exact-identity correction and Hamming-distance sensitivity audit are
 complete for all 26 CDBProm, CNNProm, and GraphPro datasets, but these do not by
 themselves validate source-label semantics or exclude longer-range biological
