@@ -13610,3 +13610,11 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   (R-510) tests the simplest explanation, too few updates per epoch (R-508); single-change
   arms from Q4 would matter only if it fails. The entry was first committed as R-511, a
   number also taken by the F1 rate pilot code entry, and was renumbered to R-512.
+
+## R-513 · 2026-12-03 · F1 learning-rate pilot release authorized
+
+- **Authorization (project owner, 2026-12-03, "Authorize and launch").** Release
+  `configs/capsprom_f1_rate_pilot_v1_release_v1.yaml` opens only the training gate of the F1
+  learning-rate pilot (contract `affd4175…`, R-510; code `8dddbf7`, R-511): 900 fits of
+  validation folds of train(D) on bioserver03, no test evaluation. The launch follows the
+  release's dry check and is logged separately.

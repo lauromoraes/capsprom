@@ -1,0 +1,74 @@
+# Training release for configs/capsprom_f1_rate_pilot_v1.yaml version 0.1.0 (F1 learning-rate
+# pilot on bioserver03; logs R-510, R-511, R-513). Authorized by the owner on 2026-12-03 (R-513).
+# It opens only the pilot's training gate, through
+# scripts/run_f1_rate_pilot.py run --release <this file>; the pilot config keeps
+# training_enabled false, and its hash pins the design.
+release:
+  name: capsprom-f1-rate-pilot-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-03'
+  authorization_source: explicit_owner_instruction "Authorize and launch" (R-513)
+  drafted_on: '2026-12-03'
+  research_log: R-510, R-511, R-513
+
+scope:
+  pilot_config: configs/capsprom_f1_rate_pilot_v1.yaml
+  pilot_config_sha256: affd4175cf9db6aef1f7535f7e4b9c06354b8bbbac2b63e88809d6bf1686cf23
+  code_commit: 8dddbf7  # the runner, script and tests (R-511), or a later commit named in the log
+  stage: the pilot only; validation of inner folds of train(D), no test evaluation; it proposes, the owner decides
+  arms: F1-x1 (the current protocol), F1-x2, F1-x4; F1 in every arm, only the learning rate changes
+  datasets: the 6 of the contract, in contract order (4 late-start, 2 controls); none RegulonDB-derived
+  seeds: [52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+  folds: train on four inner folds, select the epoch on the fifth, for each of the 5 folds
+  epoch_rule: from the G3 study contract (maximum 50 epochs, patience 15)
+  units: 180 (6 datasets x 3 arms x 10 seeds)
+  maximum_fits: 900 (5 fold jobs per unit)
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/capsprom_f1_rate_pilot_v1
+  output: outputs/capsprom_f1_rate_pilot_v1 inside the run folder (plan_state.json, per-unit job folders, MLflow store mlflow.db)
+  run_order: plan order (dataset, arm, seed), one process
+  start_condition: no other job holds the RTX 3060, and the dry check below has passed
+  estimated_gpu_hours: about 5 to 10, rough (contract cost estimate)
+  memory: no separate check; every arm has its lock's parameter count, and the locks trained on this GPU in the stem normalization pilot (R-485)
+  stop: the owner may stop the run at any time; it resumes with the same command
+
+data:
+  rule: >-
+    No data leaves bioserver03. For each of the 6 datasets, only the contract-v2 materialized
+    training file and fold manifest are used, linked or copied on the host from
+    /mnt/nupeb/dprom/capsprom_g3_local_study_v1/data/interim/prokaryotic_orig_common_training_v2/<dataset>/
+    to the same relative path in the run folder; `prepare` pins their hashes in the plan
+    against the G3 materialization record, and ReconFit checks them before every fit. No test
+    file, acquired RegulonDB file, or other data file is used.
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host, without training: load_pilot passes (contract hash above, pins, arms, F1
+    parameter counts), prepare writes the plan with 180 units, and run refuses to start
+    without a release.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code; the launch script is sent and checked by hash before it is started (R-460)
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_f1_rate_pilot.py run --release configs/capsprom_f1_rate_pilot_v1_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  resume: plan_state.json rewritten atomically after each fold job; a stopped run is resumed with the same command, and completed fits are never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 900 of 900 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, the job folders (state.json with per-epoch validation MCC and capsule lengths, best checkpoints), and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json, the MLflow store and the readout, checksum-verified, under outputs/remote_snapshots/capsprom_f1_rate_pilot_v1/; checkpoints stay on the host
+
+analysis_after_return: >-
+  scripts/run_f1_rate_pilot.py readout runs on the host, where the job state files are, and
+  applies the contract's decision_rule; it reads only
+  plan_state.json and the job state files of validation folds of train(D), trains nothing,
+  and reads no test partition. No score is reported as performance.
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false
