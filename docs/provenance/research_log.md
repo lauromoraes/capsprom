@@ -12835,3 +12835,59 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **CPU benchmark (reference configuration, N = 1,056, batch 64; ratios only, host load varied).** Parameters and step-time ratio against S2g: T1 350,274 and 1.00; T2 88,130 and 0.96; T3 88,130 and 1.00; T5 123,970 and 1.09; T4 123,970 and 1.19. No GPU benchmark: homegpu01 was running the Efficient CapsProm search.
 - **Spec.** `specs/sparse_capsprom_proposal.md` updated: decisions in its status and section 10, the rank-2 factor (section 3.3), arms T0 to T5, 225 new fold jobs (about 2.5 to 3 h on homegpu01), and the E8 evidence (R-457, R-461) as motivation: dynamic routing stays near uniform because many small votes dilute, and sparse pooling changes that regime. D3 (gain initialization), D4 (host), and D5 (dimension sweeps) stay open.
 - **State.** Nothing was approved, versioned, or run. No contract, release, gate, dataset, or split changed. No test partition was read.
+
+## R-484 · 2026-12-02 · σ70 −10 box and TSS class of the confident-learning suspects
+
+- **Question.** Is the low-MCC label diagnosis (R-454, F-227) tied to the type of TSS or to
+  the promoter signal at the declared TSS? This was step 1 of the follow-up, asked by the
+  owner after R-454.
+- **Datasets.** iPro-MP 15 *P. putida*, 02 *B. japonicum*, 17 *S. meliloti* and 10 *E. coli*
+  K-12, plus the high-MCC control 01 *A. baumannii*. The control 09 *C. glutamicum* was left
+  out because no GFF of its assembly (NC_006958.1) is held. The choice was made after seeing
+  results, so there is a forking-paths risk.
+- **Method (exploratory, outside any contract).** Training files of
+  `prokaryotic_orig_common_training_v2` only; no test partition was read.
+  - **Suspects.** Suspect positives were recomputed with the R-454 rule (same models and
+    seeds). The rates match R-454: 23.5% of the *P. putida* single-locus positives.
+  - **TSS position.** For each single-locus training positive, the TSS was taken at window
+    index 60 of its `loci.csv` locus from build `grouped_domain_window_v6`. Every window was
+    re-extracted from the RefSeq assembly: 0 mismatches in all five datasets. The NC_002947.3
+    coordinates of *P. putida* are therefore exact.
+  - **TSS classes.** The classes follow Sharma et al. (2010) against the RefSeq `gene`
+    features, assigned exclusively in this order: primary, internal, antisense, orphan.
+  - **−10 box.** The rate of the exact hexamer `TAnnnT` was compared with the rate in the
+    negatives, at −12 and at every offset.
+  - The scripts stayed in the session scratchpad: `tss_class.py`, `flip.py`, `box10.py` and
+    `negcls.py`.
+- **Result: −10 box.** Each value is the ratio of the positive rate to the negative rate of
+  `TAnnnT` starting at −12.
+
+  | Dataset | All positives | Non-suspect | Suspect |
+  |---|---|---|---|
+  | 15 *P. putida* | 1.06 | 1.13 | 0.83 |
+  | 02 *B. japonicum* | 11.7 | 13.2 | 0.84 |
+  | 17 *S. meliloti* | 22.9 | 28.7 | 0 |
+  | 10 *E. coli* | 11.8 | 13.7 | 0.98 |
+  | 01 *A. baumannii* | 15.5 | 16.3 | 0 |
+
+  - The *P. putida* positives have no peak at any offset. The largest ratio is 5.0 at +8, at
+    a rate of 1.1%.
+  - Datasets 02 and 17 are as GC-rich as *P. putida* and still show the box.
+- **Result: TSS class.**
+  - In *P. putida*, internal and primary positives are enriched among suspects (39.8%
+    suspect, odds ratio 3.1; and 34.5%, 2.1). Antisense positives, 44% of the class, are
+    depleted (8.9%, 0.18).
+  - In 02, 17 and 10, internal positives are enriched (odds ratio 1.5 to 2.4) and primary
+    ones depleted (0.4 to 0.7).
+  - In control 01 no class differs (p > 0.6).
+- **Result: strand flip.** The flip hypothesis is rejected. Reverse-complemented windows show
+  no TSS purine or −10 signal in any class.
+- **Finding F-228.** In 02, 17 and 10 the suspect positives are the positives without a σ70
+  −10 box at the declared TSS. In *P. putida* no group of positives has the box at the
+  declared position or at any fixed offset. This is consistent with F-198 and F-189 (no TSS
+  signature, no map), and with a window convention or a positive set that is not σ70
+  TSS-anchored.
+  - **Limits.** The exact `TAnnnT` is a crude proxy. The TSS classes depend on index 60,
+    which is the point in doubt for *P. putida*. Other sigma factors were not scanned (step
+    2). Without a KT2440 TSS map with sigma or condition data this stays a hypothesis.
+  - Descriptive only; it is not used for model or feature selection.
