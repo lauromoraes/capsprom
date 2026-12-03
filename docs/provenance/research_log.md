@@ -12821,3 +12821,8 @@ The owner answered question 3 of `specs/residual_stem_block_v2_proposal.md` (R-4
 ## R-481 — 2026-12-02: Revised residual block pilot waits for the stem normalization readout
 
 The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-465) with "Sim, esperar": the block pilot runs only after the readout of the stem normalization pilot (R-463, R-464) and carries its stem choice (N0, F1, both, or neither) in every arm, B = 0 included, so it is never rerun because of that choice. All four questions of the spec are now decided (R-466, R-467, R-480, R-481). Nothing was approved, run, or committed.
+
+## R-482 — 2026-12-03: Residual stem feasibility pilot training rows removed from homegpu01
+
+- **Action (project owner, 2026-12-03, "Prossiga com as sugestões de apagar").** At 2026-12-03T00:37Z the host copy of the training rows of the residual stem feasibility pilot (R-452, R-456, R-462) was deleted, as its release prescribes once the readout ends: the 6 files (training file and fold manifest of C. pneumoniae, S. typhimurium, and P. putida, 2.9 MB) under `/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v1/data/interim/prokaryotic_recon_training_v1/`. The originals stay on bioserver03, pinned by the materialization record (`10056b10…`).
+- **Kept.** Checkpoints, per-fit results, `plan.json`, and the MLflow store in `outputs/` (1.5 GB) stay on the host until the stem normalization pilot readout (R-463, R-464), as material to diagnose the s20-res2 ×2 learning-rate collapse; the readout copies were already returned and verified (R-462). The `data/README.md` of the code archive stays.
