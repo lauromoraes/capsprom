@@ -13635,3 +13635,32 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   this side, as in R-495 and R-503; the remote process was unaffected.
 - **Next.** On completion: exit code, 900 of 900 fold jobs, `readout` on the host, and return
   of the plan, the MLflow store and the readout with hashes checked.
+
+## R-517 · 2026-12-03 · Training loss does not flag a late start under F1
+
+- **Request (project owner, 2026-12-03).** Check whether the training loss, which the final
+  refit records, separates the late starts, as a detector for a refit with no validation
+  curve (R-505). Exploratory; it changes no decision.
+- **Data.** The `history` of the 1,600 per-fold `state.json` of the stem normalization pilot
+  (N0, F1) on bioserver03 (`/mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/out/units/`), read
+  only: training loss and validation MCC per epoch. No test file was read; nothing was
+  trained. A late start is as in R-510 (validation MCC first reaching 0.2 after epoch 5, or
+  never): 541 of 1,600 fits. The F1 counts match R-509 (C. pneumoniae 79 of 100,
+  B. amyloliquefaciens 37 of 100, both rates together).
+- **Measure.** ROC AUC of the ratio of the training loss at epoch k to epoch 1 for a late
+  start, per dataset and stem choice (both rates together).
+  - Without F1 (R0, N0) it separates: AUC 0.82 to 1.00 at epoch 3, 0.90 to 0.99 at epoch 5.
+  - With F1 it does not: B. amyloliquefaciens 0.15 at epoch 3 and 0.54 at epoch 5;
+    C. pneumoniae 0.30 and 0.33.
+  - Over the F1 fits, for a validation MCC below 0.2 at epoch k: epoch 3, AUC 0.22 (median
+    ratio 0.59 in one-class fits against 0.80 in learning ones; the ranges overlap, one-class
+    minimum 0.48, learning 95th percentile 0.83); epoch 5, AUC 0.49 (0.525 against 0.529).
+- **Reading.** Without F1 a one-class fit has a flat loss. Under F1 the loss falls while
+  both class capsules keep one common length (R-509), so a late start does not show in it. A
+  refit detector cannot use the recorded loss; it needs new instrumentation, such as the gap
+  between the two capsule lengths on the training rows or a per-epoch training MCC, with its
+  own contract.
+- **Caveats.** Only this ratio was tested, only in this pilot (seeds 42 to 51); other loss
+  features and the F1 learning-rate pilot (R-514, running) were not checked.
+- **Artifacts.** The script `loss_late.py` is in the session scratchpad, outside the
+  repository, with a copy in `/tmp` on bioserver03.
