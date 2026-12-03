@@ -13187,3 +13187,72 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   the session scratchpad: the rise, the curve around the best epoch, and the distributions of
   the selected epochs. Every number above can be recomputed from the inputs listed under
   Data.
+
+## R-500 · 2026-12-03 · Moving-average epoch selection tested leave one fold out; rule A stays
+
+- **Request (project owner, 2026-12-03, "Teste a média móvel da curva na seleção da
+  época").** Test whether smoothing the inner validation curve improves the epoch choice,
+  following R-498. The test is exploratory: it used only inner validation curves, did no
+  training, and read no test file.
+- **Data.** The 3,700 inner folds of R-498 and R-491: the snapshots in
+  `outputs/remote_snapshots/`, joined to the final records of
+  `manifests/provenance/epoch_rule_comparison_v1/`.
+- **Method.**
+  - The design is the leave-one-fold-out design of R-491. For each fold, an epoch is chosen
+    from the other four folds of the same seed, and the held-out fold's raw validation MCC is
+    read at that epoch. The result is the paired difference from rule A (the lower median of
+    the four fold-best epochs).
+  - Selection sees each fold only up to its best epoch plus patience 15, which is what early
+    stopping leaves. A first pass that let selection read the 50-epoch reruns leaked later
+    epochs into the choice; it was discarded.
+  - The raw variant uses the stored fold-best epochs, which keep the validation-loss
+    tie-break of the trainer. It reproduces rule A in every fold.
+  - The smoothed variants break ties at the first maximum. They are:
+    - rule A on fold-best epochs taken from a trailing moving average (`trail`, windows 3,
+      5, 7);
+    - rule A on fold-best epochs taken from a centred moving average (`center`, windows 3, 5,
+      7);
+    - the argmax of the mean curve of the four folds over their common epochs, raw or with a
+      centred average (`mean`, windows 1, 3, 5).
+  - Each variant is summarized three ways: by the protocol criterion (the median over the 74
+    unit × dataset cells of each cell's median difference), by the mean of the cell means
+    with a 95 % bootstrap interval over cells, and by fold win/tie/loss counts.
+  - 3,653 folds are scored by every variant. The other 47 are left out because a smoothed
+    variant picks an epoch past the end of the held-out curve.
+- **Results.**
+  - Every variant gives exactly 0.0 by the protocol criterion, against δ = 0.01 (R-471).
+  - Mean gains over rule A, with 95 % intervals and cells up/zero/down:
+
+    | Variant | Mean gain | 95 % interval | Cells up/zero/down |
+    | --- | --- | --- | --- |
+    | Trailing, window 5 | +0.007 | [+0.003, +0.012] | 30/20/24 |
+    | Centred, window 5 | +0.006 | [+0.002, +0.010] | 31/29/14 |
+    | Mean curve | +0.008 | [+0.005, +0.013] | 17/57/0 |
+    | Mean curve, centred window 3 | +0.009 | [+0.005, +0.015] | 31/37/6 |
+
+  - The mean curve with a centred window of 3 does best on the mean.
+  - Fold by fold, the smoothed variants are close to a coin flip: trailing window 5 wins
+    1,563 folds and loses 1,546.
+- **Where the gain comes from.**
+  - In 56 folds (1.5 %; 53 of them Tuned CapsProm, G3), rule A lands on an epoch at which
+    the held-out fold is still near MCC 0 (below 0.2), because it starts late.
+  - Smoothing moves the choice past that start and recovers about 0.3 MCC there. Those folds
+    carry 59 % to 78 % of the mean gain.
+  - Without them, the best variant gains +0.004 on average and 0 in median. The cells that
+    gain most are Tuned CapsProm on Corynebacterium glutamicum, Chlamydophila pneumoniae and
+    E. coli σ70. The cells that lose are CNNProm (G1) on iPro-MP sets.
+- **Reading.**
+  - Smoothing does not broadly reduce the noise of the epoch choice. What it mostly fixes is
+    the late-start failure of Tuned CapsProm.
+  - Two more direct remedies, both untested, would be to refuse an epoch at which any fold is
+    still near MCC 0, or to remove the one-class start itself (the stem normalization line,
+    F1, R-485).
+  - Rule A stays. A change would need a new contract, and this exploratory test cannot
+    select one.
+- **Caveats.**
+  - The 47 folds left out are likely losses for the smoothed variants, so their mean gain may
+    be slightly inflated.
+  - The first-maximum tie-break differs from the trainer's tie-break on the validation loss.
+- **Artifacts.** The scripts `smooth.py` and `smooth_sum.py` are in the session scratchpad,
+  outside the repository. Every number above can be recomputed from the inputs listed under
+  Data.
