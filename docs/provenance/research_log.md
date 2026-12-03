@@ -13945,3 +13945,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Pending.** A commit holding the dropout code (R-528) and this release, then the owner's
   authorization, the dry check, and the launch. No run exists.
 
+## R-530 · 2026-12-03 · Strand-swapped label augmentation proposal (pilot V; spec, no run)
+
+- **Request (project owner, 2026-12-03, "Rascunhe a proposta desse piloto de dados").** Draft the
+  data option set aside in R-533: the RC of a positive labeled as a promoter on the opposite
+  strand.
+- **Proposal.** `specs/strand_label_augmentation_proposal.md`, nothing approved. Training rows
+  of `train(D)` gain the RC of each positive as a negative for the given strand; evaluation is
+  unchanged. Arms V0 lock, V1 augmented, V2 augmented on the RC-equivariant oriented head, V3
+  that head alone. Positives with an opposite-strand TSS within 25 bp (Warman et al. 2021)
+  are proposed for exclusion from the augmentation.
+- **Glossary.** Pilot V added.
+- **State.** No contract, build, gate, run, or result changed.
+
+## R-534 · 2026-12-03 · Pilot V: owner decisions on the design
+
+- **Decision (project owner, 2026-12-03, "Aceito as recomendações da seção 8").** For
+  `specs/strand_label_augmentation_proposal.md`: datasets, the pilot R trio; seeds 42 to 46;
+  the divergent-TSS exclusion as drafted; arms V0 to V3 as drafted (confirmed by the owner: "Mantenha os
+  quatro braços"); order, after pilot U.
+- **Next.** Code (RC-with-label transform, exclusion lists, tests) and a versioned contract,
+  after pilot U.
+- **State.** No contract, build, gate, run, or result changed.
