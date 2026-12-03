@@ -13048,3 +13048,72 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Dry check.** `load_pilot` passed (contract 0.2.0 `6337f85a…`, pins, arms, epoch rule); `run` refused without a release; release v2 (`1127f86a…`) opens `training_enabled` alone; CUDA saw the RTX 3060, which was idle.
 - **Launch.** `run_wd.sh` (`c890ba1f…`) sent and checked before it was started with `setsid nohup`, at 2026-12-03T10:30:18Z; Python PID 151797. The first fit (seed 42, `adam`) was training two minutes later (GPU at 41 %). Registry entry `capsprom-weight-decay-pilot-v1` in `manifests/remote_jobs.json`, status running.
 - **Completion.** Exit code 0 in `logs/exit_code`, 12 plans with 72 fits completed or failed, plans and MLflow store returned with hashes checked, then `scripts/run_weight_decay_pilot.py readout`.
+
+## R-496 · 2026-12-03 · Stem normalization pilot (N0, F1): R-441 scale diagnostic on the best checkpoints
+
+- **Request (project owner, 2026-12-03).** Run the R-441 scale diagnostic on the pilot's best
+  checkpoints, as the contract's secondary measures list (R-463, R-485).
+- **Run (read only, bioserver03, CPU, `CUDA_VISIBLE_DEVICES` empty, 09:45 to 10:40Z).**
+  - Script: `scripts/diagnose_stem_norm_pilot_scale.py` (`30ef5333…`). It reuses `measure` of
+    `scripts/diagnose_g3_stem_relu.py` (`0e72beb1…`), which now applies the stem
+    normalization when an arm has it and multiplies the class sum by the vote scale. Both are
+    no-ops for models without them, so the R-441 measures are unchanged.
+  - Folder `/mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/scale_diag/`, run from the pilot
+    snapshot (`62cda4e` plus fix `588a36f`) against `out/` (`plan_state.json` `4c2c1395…`).
+  - Inputs: the 1,600 `best.pt` of the plan and all rows of each contract-v2 training file.
+    No test file was read, and nothing was trained.
+  - Outputs: `result.json` (`eeaff904…`) and `run.log` (`d6fddbab…`), returned to
+    `outputs/remote_snapshots/capsprom_stem_norm_pilot_v1/` as `scale_diag_result.json` and
+    `scale_diag_run.log`; hashes match.
+  - Measures as in R-441. For N0 arms it adds the RMS of the stem normalization's running
+    variance, which is the raw stem scale N0 divides out. A class capsule counts as saturated
+    when its median pre-squash norm `||s_j||` is 12 or more (squash output at least 0.993).
+- **Observed** (medians over the fits of each group):
+
+  | Group | n | Stem norm | Primary pre-squash | Class `‖s_j‖` | Coupling deviation |
+  | --- | --- | --- | --- | --- | --- |
+  | R0, not collapsed | 193 | 1.54 | 0.66 | 1.7 | 0.003 |
+  | R0, collapsed | 7 | 3.31 | 4.75 | 19.8 | 0.009 |
+  | R0-lr2, not collapsed | 154 | 0.47 | 0.30 | 1.8 | 0.002 |
+  | R0-lr2, collapsed | 46 | 2.81 | 6.11 | 30 | 0.015 |
+  | N0, all | 200 | 12 | 21 | 1.8 | 0.004 |
+  | N0-lr2, all | 200 | 12 | 43 | 29 | 0.013 |
+  | F1, all | 200 | 2.53 | 4.03 | 1.6 | 0.044 |
+  | F1-lr2, all | 200 | 2.21 | 5.64 | 1.7 | 0.051 |
+  | N0F1, all | 200 | 11.9 | 15.4 | 1.7 | 0.047 |
+  | N0F1-lr2, all | 200 | 11.9 | 29.4 | 1.7 | 0.051 |
+
+  - **R0 reproduces R-441.** Collapsed folds have a larger and less sparse stem (zero share
+    0.58 against 0.79), primary norms about 7 times larger, no inactive primary capsules, and
+    saturated class capsules. Saturated fits: R0 5 of 200, all collapsed; R0-lr2 45, of which
+    36 collapsed.
+  - **N0 raises the stem scale instead of bounding it.** The raw stem RMS of the locks is
+    about 0.26 (running variance), and N0 rescales every filter to unit variance. The stem
+    norm grows from about 1.5 to 12, the zero share is fixed at 0.50, and the primary norms
+    grow to 20 to 45. Class capsules saturate in 16 of 200 N0 fits and 175 of 200 N0-lr2
+    fits. Saturation is not sufficient for a collapse: 36 saturated N0-lr2 fits did not
+    collapse.
+  - **F1 keeps the class capsules out of saturation in every fit.** No F1 or N0F1 fit, at
+    either rate, has a class capsule at 12 or more; the maximum is 3.15. This holds although
+    the primary norms are larger than in R0 (4 to 6 in F1, 15 to 30 in N0F1). On the 46 cells
+    where R0-lr2 collapsed, the median class norm is 30 in R0-lr2 and 1.5 in F1-lr2, with a
+    similar stem (2.8 against 2.3).
+  - **Routing moves away from uniform with F1.** The coupling deviation from 1/2 is about 15
+    times that of R0 (0.044 to 0.051 against 0.003; up to 0.108). It stays small in absolute
+    terms. In R0 and N0 it stays near uniform, as in R-397 and R-441.
+  - F1 also removes the inactive primary capsules (median share below 1e-5, against 0.05 in
+    R0) and lowers the stem zero share (0.65 against 0.79).
+  - The non-collapsed R0-lr2 fits take the opposite path: a very sparse stem (zero share
+    0.96, some dead filters) and 66% inactive primary capsules.
+- **Reading (hypothesis, not tested).**
+  - The proximate mechanism of the collapse is saturation of the class capsules by the
+    unscaled vote sum, as R-441 proposed. F1 bounds that sum, and the stem scale stops
+    mattering for the head.
+  - N0 failed because its fixed scale (unit variance per filter) is about 4 times the raw
+    scale the locks learn. It moves every fit toward the regime of the collapsed R0 folds.
+  - With F1 the routing is no longer exactly uniform. This bears on the routing ablation
+    (E8) and on R-397, which found routing inactive. Whether it changes the routing
+    conclusions needs E8 with F1; this diagnostic does not test it.
+- **Not measured.** The epoch-1 measures (spec section 4) were not saved, as the contract
+  notes. These are validation-free training-row measures of the best checkpoints. No score
+  is reported as performance.

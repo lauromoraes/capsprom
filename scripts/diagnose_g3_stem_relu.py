@@ -40,7 +40,10 @@ def measure(model, x: torch.Tensor, batch: int = 512) -> dict:
     with torch.no_grad():
         for i in range(0, len(x), batch):
             xb = x[i : i + batch]
-            h = F.relu(model.convolution(model._channels_first(xb)))  # [b, F, 1, L]
+            h = model.convolution(model._channels_first(xb))  # [b, F, 1, L]
+            if getattr(c, "stem_normalization", "none") == "batch_fixed":  # R-485 pilot arms
+                h = model.stem_normalization(h)
+            h = F.relu(h)
             positive = h.squeeze(2) > 0
             active = active + positive.sum(dim=(0, 2))
             zero += (~positive).sum().item()
@@ -60,10 +63,14 @@ def measure(model, x: torch.Tensor, batch: int = 512) -> dict:
             iterations = 1 if routing.routing_mode == "uniform" else routing.routing_iterations
             for it in range(iterations):
                 coupling = logits.softmax(dim=2)
-                s = (coupling.unsqueeze(-1) * votes).sum(dim=1)
+                s = (coupling.unsqueeze(-1) * votes).sum(dim=1) * getattr(
+                    routing, "vote_scale", 1.0
+                )
                 if it + 1 < iterations:
                     logits = logits + (votes * squash(s).unsqueeze(1)).sum(dim=-1)
-            deviation += (coupling - 1 / routing.output_capsules).abs().mean(dim=(1, 2)).sum().item()
+            deviation += (
+                (coupling - 1 / routing.output_capsules).abs().mean(dim=(1, 2)).sum().item()
+            )
             s_norms.append(torch.linalg.vector_norm(s, dim=-1))
     rows, rate = len(x), active.float() / slots
     s_norms = torch.cat(s_norms)
