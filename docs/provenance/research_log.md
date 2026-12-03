@@ -13468,3 +13468,57 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
     (1,130 rows) rarely, starting at about 45 steps; P. putida is late despite its size.
 - **Artifacts.** The script `size.py` is in the session scratchpad, outside the repository.
   Every number above can be recomputed from the inputs listed under Data.
+
+## R-509 · 2026-12-03 · Late start under F1: saturation without it, symmetric capsules with it
+
+- **Request (project owner, 2026-12-03).** Diagnose what Tuned CapsProm (G3) does while its
+  validation MCC stays at 0 (R-506 to R-508). An instrumented retraining under its own
+  contract was proposed; before drafting it, the stored histories of the stem normalization
+  pilot (R-485) were found to answer most of the question. The check is exploratory: it
+  read only those histories, did no training, and read no test file.
+- **Data.** The 1,600 fold `state.json` files of `capsprom-stem-norm-pilot-v1` on bioserver03
+  (`/mnt/nupeb/dprom/capsprom_stem_norm_pilot_v1/out/units/`): 8 arms × 4 datasets
+  (P. putida KT2440, B. amyloliquefaciens, B. subtilis 168 of iPro-MP, C. pneumoniae;
+  orig-common-v1, locked configurations) × seeds 42 to 51 × 5 inner folds. Each epoch records
+  the validation mean length of each output capsule and the predicted positive fraction.
+  Late is defined as in R-506.
+- **Mechanism without F1 (arm R0, the lock).** Medians over folds:
+
+  | R0 | Epoch 1 | Epoch 3 | Epoch 5 | Epoch 8 |
+  | --- | --- | --- | --- | --- |
+  | Late folds (50): capsule 0 / 1 length | 0.98 / 0.98 | 0.99 / 0.92 | 0.99 / 0.98 | 0.71 / 0.59 |
+  | Late folds: predicted positive fraction | 0 | 0 | 0 | 0.36 |
+  | On-time folds (99): capsule 0 / 1 length | 0.91 / 0.65 | 0.71 / 0.47 | 0.68 / 0.44 | 0.66 / 0.43 |
+
+  Late folds start with both output capsules saturated near length 1 and one predicted
+  class; they leave it only once the lengths fall. The 7 folds that never start stay
+  saturated. With R-461 (coupling near uniform), this points to saturation of the output
+  squash, not to a vanishing signal.
+- **With F1 (vote sum over sqrt(N), adopted in R-485).** Folds of 50 that pass MCC 0.2 only
+  after epoch 5:
+
+  | Dataset | R0 | F1 | F1, twice the rate | N0F1 | N0F1, twice the rate |
+  | --- | --- | --- | --- | --- | --- |
+  | C. pneumoniae | 21 | 46 | 33 | 0 | 0 |
+  | B. amyloliquefaciens | 22 | 36 | 1 | 0 | 0 |
+  | B. subtilis 168 | 7 | 0 | 0 | 0 | 0 |
+  | P. putida KT2440 | 7 | 0 | 0 | 0 | 0 |
+
+  F1 removes the saturation (lengths near 0.7), but in its late folds both capsules have the
+  same length (gap 0.0001 at epoch 3) and do not separate the classes for several epochs.
+  At the lock rate F1 starts late more often than R0 on the two smallest datasets; at twice
+  the rate much less. N0F1 has almost no late start, but failed the MCC check of R-485
+  (−0.017 on C. pneumoniae).
+- **Reading.**
+  - R-498 to R-508 describe G3 without F1. Under the current protocol (F1) the late start
+    differs: worse at the lock rate on the small datasets, absent on the two larger ones.
+    This agrees with R-508: the small sets make too few updates per epoch.
+  - R-485 found F1's best MCC no worse than R0's, since patience 15 lets the curve rise, but a
+    late start raises the rule A epoch and makes the final refit riskier.
+  - The instrumented retraining is no longer needed for the mechanism; only per-layer
+    gradient norms are unmeasured. A learning-rate check under F1 on small datasets, and a
+    second look at N0F1, are the candidates. Nothing is proposed here.
+- **Caveats.** Lengths are validation means. The pilot's seeds (42 to 51) differ from the G3
+  seeds. The 0.2 threshold is descriptive.
+- **Artifacts.** The script `stem_late.py` is in the session scratchpad, outside the
+  repository, with a copy in `/tmp` on bioserver03.
