@@ -21,6 +21,15 @@ For neural-network models, this thesis adopts the standard view of learned
 representations, model functions, and trainable parameters described in the
 deep-learning literature~\citep{goodfellow2016deep}.
 
+Two properties of genomic data shape these models and their evaluation. DNA is
+double-stranded, so a promoter read on one strand appears as its reverse
+complement on the other; a network can share parameters between the two
+orientations~\citep{shrikumar2017reverse} or be made reverse-complement
+equivariant by construction~\citep{mallet2021reverse}. Genomic examples are
+also rarely independent: related sequences, shared genomic context, and
+dataset construction choices can leak information between training and test
+data and inflate reported performance~\citep{whalen2022navigating}.
+
 \subsection{Problem Formulation}\label{sec:bg-formulation}
 
 The symbols defined here are used throughout the thesis; later chapters refer
@@ -73,6 +82,12 @@ capsule score (Chapter~\ref{chap:models}).
 \section{Capsule Neural Networks}\label{sec:bg-capsules}
 
 Capsule neural networks represent groups of features as vectors or matrices and
-use routing mechanisms to model part-whole relationships. This thesis studies
+use routing mechanisms to model part-whole relationships. In dynamic routing,
+each lower-level capsule produces a prediction vector for every higher-level
+capsule, and coupling coefficients are refined iteratively by the agreement
+between these predictions~\citep{sabour2017dynamic}; matrix capsules replace
+this procedure with expectation--maximization over pose matrices and call the
+predictions votes~\citep{hinton2018matrix}. Self-attention routing computes the
+coupling coefficients in a single, non-iterative step~\citep{mazzia2021efficient}. This thesis studies
 whether this modeling principle can contribute to promoter sequence
 classification.

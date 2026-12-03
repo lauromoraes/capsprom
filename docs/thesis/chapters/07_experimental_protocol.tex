@@ -168,7 +168,9 @@ as a removable duplicate or corrected by renaming an already extracted file.
 All data-dependent preprocessing and feature selection are fitted only on the
 training partition. Hyperparameters are selected on the five inner folds
 grouped by homology, generated with seed 42, which every model of a dataset
-shares. Models in a comparison receive an explicitly comparable search budget.
+shares. Models in a comparison receive an explicitly comparable search budget,
+and the search follows established practice for hyperparameter
+optimization~\citep{bischl2023hyperparameter}.
 Test outcomes are not used for feature selection, early stopping, threshold
 selection, calibration, or hyperparameter optimization.
 
