@@ -1686,7 +1686,7 @@
       "last_checked_at_utc": "2026-12-03T20:57:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_epochs.log",
-      "notes": "R-539, R-544, R-546 to R-549. G3 refit at the locks under F1 at twice the lock rate, epoch selection. Contract 0.1.0 (74189055...), release v1 (52288518...). Code commit 3745225 sent as an LF git archive and verified (1,168 files). The 72 training files and fold manifests and the 36 search ledgers copied on the host from the search run folder and checked by hash (108 files); the two pinned pilot readouts copied and matched (df0633e7..., 04ebc213...). Dry check passed: stage loaded with ledgers checked, materialized files checked, command refused without release. 1,800 inner fits, seeds 13 to 293; no test file.",
+      "notes": "R-539, R-544, R-546 to R-548, R-550. G3 refit at the locks under F1 at twice the lock rate, epoch selection. Contract 0.1.0 (74189055...), release v1 (52288518...). Code commit 3745225 sent as an LF git archive and verified (1,168 files). The 72 training files and fold manifests and the 36 search ledgers copied on the host from the search run folder and checked by hash (108 files); the two pinned pilot readouts copied and matched (df0633e7..., 04ebc213...). Dry check passed: stage loaded with ledgers checked, materialized files checked, command refused without release. 1,800 inner fits, seeds 13 to 293; no test file.",
       "remote_process_id": 167479,
       "result_paths": [
         "outputs/capsprom_g3_local_final_v2/plan_state.json",

@@ -14361,7 +14361,7 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** The launch on bioserver03 follows the release. The snapshot is this commit, sent
   as an LF git archive.
 
-## R-549 · 2026-12-03 · G3 refit: epoch selection launched on bioserver03
+## R-550 · 2026-12-03 · G3 refit: epoch selection launched on bioserver03
 
 - **Snapshot.** Commit `3745225`, which authorized the release (R-548), was exported as an LF
   git archive to `/mnt/nupeb/dprom/capsprom_g3_local_final_v2` and verified file by file
