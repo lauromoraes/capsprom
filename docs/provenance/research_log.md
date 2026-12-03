@@ -14608,3 +14608,28 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 
   The launch gets its own entry.
 - **State.** No run yet. The test step stays closed (R-442).
+
+## R-560 · 2026-12-03 · Pilot W (OrthCaps pruning and orthogonal votes): contract drafted
+
+- **Request (project owner, 2026-12-03, "Proponha um contrato para o braço OrthCaps").** Draft only: not approved, every gate closed, no state file, nothing run.
+- **Source.** OrthCaps (Geng et al. 2024, CVPR; arXiv 2403.13351v1) has three parts:
+  - a pruned capsule layer: capsules ordered by norm, a capsule dropped when a more active one has cosine above θ (θ = 0.7 in the paper);
+  - sparse attention routing (α-entmax 1.5);
+  - Householder-orthogonal weights.
+  The code repository returned HTTP 404 on 2026-12-03, so the call site of the pruning comes from the paper text.
+- **Scope.** The draft tests only the two parts no earlier pilot covers, as a 2 × 2 factorial at the local G3 locks of the pilot R and U trio, under F1 at twice the lock rate:
+  - pruning of primary capsules during training, within each capsule type;
+  - orthogonal (Householder) vote transforms.
+  The attention routing is left to pilots Q, S and T. Routing has little to act on at the locks: E8 found it equivalent to uniform routing (R-457), and the coupling stays within 0.004 of ½ (R-461). F-223 (R-356) found the primary capsules positionally redundant and partly inactive, and asked for pruning inside training.
+- **Contract.** `configs/modeling_pilot_w_v1.yaml`:
+  - arms W0 (anchor) to W3; 3 datasets × 4 arms × 5 seeds × 5 inner folds = 300 fits, all on validation folds of train(D);
+  - parameter counts equal across arms (the Householder parametrization keeps the weight shape);
+  - readings W1 − W0, W2 − W0 and W3 − W0, each labeled "helps", "harmless" or "hurts or mixed" against δ = 0.01 on all three datasets;
+  - promotes nothing.
+  `tests/test_modeling_pilot_w_v1.py` checks the pins, the factorial and the lock values.
+- **Open questions (owner).**
+  1. θ = 0.7 as in the paper, or 0.9.
+  2. Comparison within the type, or across all primary capsules as in the paper.
+  3. Whether to add a fifth arm with the full OrthCaps head, which would overlap pilot T.
+  4. Host.
+- **State.** No contract, release, gate, dataset or split changed. The model settings and the runner are not written.

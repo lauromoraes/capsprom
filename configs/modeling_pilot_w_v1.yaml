@@ -1,0 +1,187 @@
+# Modeling pilot W: OrthCaps-style capsule pruning during training and orthogonal (Householder)
+# votes, as a 2 x 2 factorial at the local G3 locks of the pilot R trio, under F1 at twice each
+# lock's learning rate. DRAFT proposed to the owner (R-560): not approved, every gate closed,
+# no state file. Built on the form of configs/modeling_pilot_u_v1.yaml; nothing is re-tuned.
+# tests/test_modeling_pilot_w_v1.py checks the pins, the factorial, and the gates.
+contract:
+  name: modeling-pilot-w-v1
+  version: 0.1.0
+  status: draft_pending_owner_review
+  drafted_on: '2026-12-03'
+  research_log: R-356, R-441, R-457, R-461, R-560
+  findings: F-223
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen: do the two OrthCaps mechanisms that no earlier pilot covers, pruning of
+    redundant primary capsules inside training (P) and orthogonal vote transforms (O), change
+    the validation MCC of the G3 lock? Promotes nothing to the lock and selects nothing for the
+    primary contrasts.
+  architecture_source: >-
+    OrthCaps (Geng et al. 2024, CVPR; arXiv 2403.13351v1): pruned capsule layer (capsules
+    ordered by norm, a capsule dropped when a more active one has cosine similarity above
+    theta; theta 0.7 in the paper) and Householder-parameterized orthogonal weights
+    (W = product of reflections I - 2 b b^T / ||b||^2, no penalty term). The published code
+    (github.com/ornamentt/Orthogonal-Capsnet) returned HTTP 404 on 2026-12-03, so the call site
+    of the pruning is taken from the paper text. Dynamic routing: Sabour, Frosst, Hinton 2017.
+  scope_rationale: >-
+    OrthCaps has three parts. Its sparse attention routing (alpha-entmax 1.5 over vote
+    agreement) is already the subject of pilots Q and S (self-attention routing) and pilot T
+    (T1, entmax-1.5 pooling on S2g), so it is not repeated here. The E8 routing ablation found
+    dynamic routing equivalent to uniform routing at the locks (R-457), and the coupling
+    diagnostic found the coupling within 0.004 of uniform (R-461), so a routing change has little
+    to act on. The remaining two parts act on the primary capsules and the votes, which F-223
+    (R-356) found redundant (median 43% at cosine 0.9) and partly inactive (12%), with post-hoc
+    zeroing changing 5% of predictions; F-223 states that an OrthCaps-style arm needs pruning
+    inside training.
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  precedent: configs/modeling_pilot_u_v1.yaml
+  precedent_sha256: 469fbf4983df179a84499a6110e3260906a4dfa11888a3da0f2bd46daf9e4a66
+  stem_choice: configs/capsprom_stem_norm_pilot_v1.yaml
+  stem_choice_sha256: d6bbcc24b7b1cdb153c5356d15de5bd19ddbbaa2b3b6efe130150b5870f7fac9
+  rate_choice: configs/capsprom_f1_rate_pilot_v1.yaml
+  rate_choice_sha256: affd4175cf9db6aef1f7535f7e4b9c06354b8bbbac2b63e88809d6bf1686cf23
+  g3_refit_contract: configs/capsprom_g3_local_final_v2.yaml
+  g3_refit_contract_sha256: 741890557db76e2bc72f49c515393582ce5de8a53cf33b99601d993584720724
+  routing_ablation: configs/capsprom_g3_routing_ablation_v1.yaml
+  routing_ablation_sha256: da1df5242779539a5d8fe6636fa27e2af1eefafa8910d21baf8f6495759e76ea
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: >-
+    capsprom.modeling_pilot_w on the pilot U pattern (scripts/run_modeling_pilot_w.py prepare,
+    run, decide, diagnose); a fold job is a G3 trial fit with the arm's model through
+    ReconFit.adjust. Not yet written.
+  output_root: outputs/modeling_pilot_w_v1
+  tracking_uri: sqlite:///outputs/modeling_pilot_w_v1/mlflow.db
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  training_changes:  # every arm, through the engine config, as in pilot U and the G3 refit v2
+    vote_scaling: inverse_sqrt (F1, R-485)
+    learning_rate: 2 x the lock's learning rate (R-538, R-541)
+  hyperparameters: batch_size and every other value of each dataset's lock; no arm is tuned
+  datasets:  # n_primary = positions x primary_channels at the lock
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial: 34, lock_learning_rate: 0.0007023, learning_rate: 0.0014046, positions: 59, primary_channels: 13, primary_dim: 11, n_primary: 767}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 33, lock_learning_rate: 0.0006512, learning_rate: 0.0013024, positions: 63, primary_channels: 28, primary_dim: 8, n_primary: 1764}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 28, lock_learning_rate: 0.0006009, learning_rate: 0.0012018, positions: 63, primary_channels: 23, primary_dim: 8, n_primary: 1449}
+  datasets_note: the pilot R and U trio; F-223 covers all three locks
+  arms: [W0, W1, W2, W3]
+  seeds: [42, 43, 44, 45, 46]
+  folds: [0, 1, 2, 3, 4]
+  fits: 300
+  cost_estimate: >-
+    about 2.5 to 3 h on an RTX 3060, scaled from pilot U (300 fits, same locks) plus the
+    within-type cosine matrix of the pruning (at most 63 x 63 per type and row); rough
+  host: owner choice (open question 4)
+
+arms:  # 2 x 2 factorial: pruning P (off, on) x orthogonal votes O (off, on)
+  W0: {model_name: capsprom_basic, pruning: false, orthogonal_votes: false, role: anchor (the G3 lock under the training changes; pilot U's U0)}
+  W1: {model_name: capsprom_basic, pruning: true, orthogonal_votes: false, role: pruning only}
+  W2: {model_name: capsprom_basic, pruning: false, orthogonal_votes: true, role: orthogonal votes only}
+  W3: {model_name: capsprom_basic, pruning: true, orthogonal_votes: true, role: both OrthCaps mechanisms}
+  not_run: >-
+    the OrthCaps sparse attention routing (pilots Q, S, T; scope_rationale) and the OrthCaps
+    depthwise ConvCaps blocks (an image backbone with no counterpart in the 81 nt stem).
+
+architecture:
+  common: the lock's unpadded stem convolution and ReLU, primary capsules, and dynamic routing; 2 class capsules of dimension 16; margin loss 0.9, 0.1, 0.5; decoder disabled; score a_1 / (a_0 + a_1), argmax decision
+  pruning:
+    where: on the primary capsules after the squash, before the votes; in training and in evaluation alike
+    order: capsules ranked by their norm within each row (the OrthCaps activity order)
+    rule: >-
+      a capsule is zeroed when a capsule of the same type (primary channel) and larger norm in
+      the same row has cosine similarity above theta with it; ties in norm broken by position
+      (the earlier position is the larger)
+    comparison_set: same type, all positions (open question 2; F-223 found the redundancy positional, with no duplicate filters across types)
+    theta: 0.7 (the OrthCaps value; open question 1)
+    mask_gradient: the mask is computed without gradient and multiplies the capsules (straight zeroing, no straight-through estimator)
+    greedy_note: >-
+      the rule is the vectorized "any larger similar capsule" form, the upper bound of the
+      greedy OrthCaps loop used by F-223; it can zero a capsule whose larger neighbour is itself
+      zeroed, which the greedy loop would keep
+    routing_effect: zeroed capsules cast zero votes, so dynamic routing and the F1 vote scaling still count them in the vote mass (inverse_sqrt of the full primary count)
+  orthogonal_votes:
+    what: every vote transform W_ij (primary_dim x 16) of DynamicRoutingCapsules constrained to orthonormal rows, so each vote has the norm of its primary capsule
+    how: torch.nn.utils.parametrizations.orthogonal(orthogonal_map="householder") on the [input_capsules, 2, primary_dim, 16] weight, a batch of matrices (checked on 2026-12-03, deviation from W W^T = I below 1e-6)
+    parameters: the stored tensor keeps its shape, so trainable counts equal W0; the free dimension per matrix drops by primary_dim (primary_dim + 1) / 2
+    vote_scale: F1 inverse_sqrt kept on top
+  code: >-
+    two optional settings of CapsProm and DynamicRoutingCapsules (pruning_threshold: None or a
+    float; orthogonal_votes: bool), default off so every existing model and state hash is
+    unchanged. Not yet written.
+
+parameter_matching:
+  primary_reading: matched by construction (all four arms have the counts of pilot U's U0)
+  counts:
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: 818479
+    cnnprom-ecoli-sigma70.orig-common-v1: 1172096
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: 1294456
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  readings:
+    pruning: W1 - W0
+    orthogonal_votes: W2 - W0
+    combined: W3 - W0
+    interaction: (W3 - W2) - (W1 - W0), descriptively
+  pairing: (dataset, seed)
+  secondary:
+    - collapses per arm (a fold whose best validation MCC is below 0.05, R-485)
+    - late starts per arm (validation MCC first reaches 0.2 after epoch 5, R-509), descriptively
+  reported: [parameter_count, best_epoch, epochs_completed, training_time]
+  diagnostics:  # best checkpoint of each fold, validation folds of train(D) only
+    - share of primary capsules zeroed per row (W1, W3), by class and by position
+    - inactive share (post-squash norm below 0.1) and redundant share at cosine 0.9 and 0.95, as in F-223, for every arm
+    - coupling deviation from 1/2 (R-461) for every arm
+    - mean vote norm against primary norm (W2, W3: equal by construction)
+
+decision:
+  delta_mcc: 0.01
+  labels_per_reading: >-
+    for each of the pruning, orthogonal-votes, and combined readings: "helps" when the median
+    over seeds of the paired difference is at least +delta on all three datasets; "harmless"
+    when it is at least -delta on all three; otherwise "hurts or mixed". A difference equal to
+    a bound within 1e-12 reaches it.
+  rule: >-
+    a mechanism is kept as a candidate variant for a later, separately approved contract only
+    if its reading is "helps"; "harmless" pruning is reported with its zeroed share as a
+    compactness finding, not as a gain. Otherwise pilot W is an exploratory null.
+  promotes_to_lock: false
+  use_beyond_these_datasets: needs a separate owner decision
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+open_questions:  # to be answered by the owner before approval
+  1_theta: >-
+    pruning threshold: 0.7 as in OrthCaps (recommended, the published setting) or 0.9, where
+    F-223 measured 43% redundant capsules with 95% of predictions unchanged after zeroing
+  2_comparison_set: >-
+    same type only (recommended: cheap, and F-223 found the redundancy positional) or all
+    primary capsules as in OrthCaps (1764 x 1764 per row on E. coli, about 0.8 GB per batch of 64)
+  3_arms: >-
+    the 2 x 2 factorial (recommended) or a fifth arm with the full OrthCaps head (pruning,
+    orthogonal projections, entmax-1.5 attention routing on the T1 code), which would overlap
+    pilot T
+  4_host: >-
+    homegpu01 after pilot U, or bioserver03 when free; never at the same time as another run on
+    the same GPU (configs/capsprom_remote_usage_policy_v4.yaml)
+
+pending:
+  - owner answers to open_questions and design and contract approval
+  - the two model settings with tests (pruning rule on a synthetic row, orthogonality of the votes, defaults unchanged)
+  - the runner (prepare, run, decide, diagnose) and its tests
+  - an owner-authorized bounded release on the host
+
+execution_gates:
+  owner_design_approval: false
+  owner_contract_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false
