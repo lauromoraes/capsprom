@@ -13022,37 +13022,3 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `/mnt/nupeb/dprom/ops/resume_jobs.tsv`. Its backup is
   `resume_jobs.tsv.bak-20261203-epoch-rule-done`, and the table is empty again. The registry
   entry is `completed`.
-
-## R-491 · 2026-12-03 · Epoch-rule comparison: the lower median stays the primary rule
-
-- **Measurement.** `run_epoch_rule_measure.sh` ended at 2026-12-03T04:27:46Z with exit code 0
-  (R-487). All 310 listed folds were rerun to 50 epochs: g3 183, g1_table2_bacillus 4,
-  g1_usual 123. Every rerun reproduces its stored curve on every stored epoch. There were no
-  errors, and no fold needed a second attempt. The plan states and MLflow stores were copied
-  to `outputs/remote_snapshots/epoch_rule_comparison_v1/<unit>/`, and their SHA-256 matches
-  the host: plans g3 `182ede28…`, g1_table2_bacillus `d8647a49…`, g1_usual `88587cd4…`.
-- **Inputs.** The pinned floor measurement plans were read from
-  `outputs/remote_snapshots/epoch_floor_sensitivity_v1/<unit>/`, where their hashes match the
-  pins (g3 `c12dd6fc…`). On the host, the g3 plan at the pinned path was later extended with the
-  floor fits (now `97eb17c8…`), so the driver refused it there. That is the intended
-  behaviour.
-- **Final records.** They are in `manifests/provenance/epoch_rule_comparison_v1/`, and none
-  lists a fold still needing extension: g3 `2a54f3f9…`, g1_table2_ecoli `a542492f…` (identical
-  to its provisional record), g1_table2_bacillus `e720d392…`, g1_usual `52368f95…`.
-- **Decision.** It is in `decision.json` and uses rule `ea8f2864…`, with no test data.
-  - Over the 74 unit × dataset cells, the median paired difference MCC(max) − MCC(median) is
-    0.0, below δ = 0.01. **The lower median of the fold-best epochs (rule A, R-098) stays the
-    primary rule; the max is the sensitivity, with no p-value.**
-  - Of the 74 cells, 35 are above zero, 11 are zero, and 28 are below. The cells range from
-    −0.034 to 0.020 (quartiles −0.003 and 0.005, mean 0.0004).
-  - The per-unit medians are: g3 −0.002, g1_table2_ecoli 0.0, g1_table2_bacillus 0.008,
-    g1_usual 0.003.
-  - Across the 3,700 leave-one-fold-out folds, the max is 6 epochs later than the median
-    (median gap). The two rules pick the same epoch in 187 folds. The max scores higher in
-    1,724 folds and lower in 1,659.
-- **Consequence.** No refit and no new execution contract are needed. The strategy A refits
-  under rule A stand.
-- **Operations.** The row `epoch-rule-measure` was removed from
-  `/mnt/nupeb/dprom/ops/resume_jobs.tsv`. Its backup is
-  `resume_jobs.tsv.bak-20261203-epoch-rule-done`, and the table is empty again. The registry
-  entry is `completed`.
