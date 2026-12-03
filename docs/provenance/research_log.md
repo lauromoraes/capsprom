@@ -14059,3 +14059,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Consequence.** With R-527, neither strong decay nor stem dropout changes the protocol. The
   residual block pilot v2 carries no dropout (R-536). Its protocol question left open is the
   F1 learning-rate proposal (R-538, R-539), an owner decision.
+
+## R-539 · 2026-12-03 · G3 refit at the locks under F1 at twice the rate: contract drafted
+
+- **Decision (project owner, 2026-12-03, "Refit at the locks").** After the F1 learning-rate
+  pilot proposed twice the lock rate (R-538), the owner chose a refit of the 36 G3 locks over
+  a new search under F1.
+- **Contract.** `configs/capsprom_g3_local_final_v2.yaml`, version 0.1.0, drafted and awaiting
+  approval. It repeats the epoch selection and final fits of
+  `configs/capsprom_g3_local_final_v1.yaml` (R-305, R-306) with two changes in every inner
+  and final fit: vote_scaling inverse_sqrt (F1, R-485) and twice each lock's learning rate
+  (R-538). Locks, other hyperparameters, data, inner folds, run seeds, rule A, 50 epochs,
+  patience 15 and final-fit strategy A stay as in v1. It pins both pilot contracts and
+  readouts and supersedes v1, whose final models are not evaluated on test.
+- **Plan.** 1,800 inner fits and 360 final fits on bioserver03 in a new run folder, about 10
+  to 15 h, rough. A descriptive comparison with v1 (late starts, collapses, median best
+  epoch) is reported; nothing is selected from it.
+- **Open questions for the owner.** (1) Keep the v1 run seeds or use new ones. (2) Confirm
+  that the refit does not wait for the pilots of the global line (dropout, revised residual
+  block, U, V). (3) Keep the superseded v1 final models on bioserver03 or remove them once
+  v2 exists.
+- **State.** Every gate is closed. No code, release or run exists. The test step stays
+  closed (R-442).

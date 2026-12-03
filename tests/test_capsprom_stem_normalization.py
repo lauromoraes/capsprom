@@ -85,8 +85,12 @@ def test_unknown_values_are_refused():
 
 @pytest.mark.parametrize("capsule", [N0, F1])
 def test_models_with_their_own_stem_refuse_the_arms(capsule):
-    with pytest.raises(ValueError, match="no stem normalization"):
-        CapsPromRCConfig(**{**dataclasses.asdict(capsule), "primary_channels": 4})
+    rc_fields = {**dataclasses.asdict(capsule), "primary_channels": 4}
+    if capsule is F1:  # the RC model applies F1 since pilot U (R-535); it still refuses N0
+        assert CapsPromRCConfig(**rc_fields).vote_scaling == "inverse_sqrt"
+    else:
+        with pytest.raises(ValueError, match="no stem normalization"):
+            CapsPromRCConfig(**rc_fields)
     with pytest.raises(ValueError, match="no stem normalization"):
         check_efficient("capsprom_effcaps", capsule)
     with pytest.raises(ValueError, match="no stem normalization"):

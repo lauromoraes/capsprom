@@ -28,6 +28,11 @@ def squash(vectors: Tensor, dim: int = -1, epsilon: float = 1e-8) -> Tensor:
 class DynamicRoutingCapsules(nn.Module):
     """Fully connected capsule layer using routing-by-agreement."""
 
+    # Added to the final sum only, after routing (pilot U, R-535); None keeps the original layer.
+    readout_bias: Tensor | None = None
+    # When true, forward keeps (coupling, votes, final sum before readout_bias) for analysis.
+    record_routing: bool = False
+
     def __init__(
         self,
         input_capsules: int,
@@ -72,7 +77,13 @@ class DynamicRoutingCapsules(nn.Module):
             active_votes = votes if iteration + 1 == iterations else routing_votes
             coupled = (coupling.unsqueeze(-1) * active_votes).sum(dim=1)
             # 1.0 leaves the original sum untouched (bit for bit).
-            outputs = squash(coupled if self.vote_scale == 1.0 else coupled * self.vote_scale)
+            summed = coupled if self.vote_scale == 1.0 else coupled * self.vote_scale
+            if iteration + 1 == iterations:
+                if self.record_routing:
+                    self.last_routing = (coupling, active_votes, summed)
+                if self.readout_bias is not None:
+                    summed = summed + self.readout_bias
+            outputs = squash(summed)
             if iteration + 1 < iterations:
                 logits = logits + (routing_votes * outputs.unsqueeze(1)).sum(dim=-1)
         return outputs
