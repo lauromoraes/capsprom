@@ -4,13 +4,17 @@
 # collapse (R-485); twice the lock rate is the smallest factor that removes most late starts
 # under F1 without a validation MCC drop beyond 0.01 (R-538). The owner chose a refit at the
 # locks over a new search (R-539). This version supersedes v1, whose final models stay on
-# their host and are not evaluated on test. Drafted, not approved: every gate is closed.
+# their host and are not evaluated on test. Approved (R-544): nothing runs until a release
+# opens a gate.
 contract:
   name: capsprom-g3-local-final-v2
   version: 0.1.0
-  status: drafted_awaiting_owner_approval
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-03'
-  research_log: R-485, R-538, R-539, R-542
+  approved_on: '2026-12-03'
+  approved_by: project_owner
+  approval_log: R-544 ("Approve it")
+  research_log: R-485, R-538, R-539, R-542, R-544
   experiment: E3
   setting: local
   group: G3
@@ -119,12 +123,11 @@ owner_answers:  # R-542
   v1_models: the v1 final models and checkpoints stay on bioserver03, marked superseded
 
 pending:
-  - owner approval of this contract
   - a driver: the v1 final-stage driver with an engine-config adjust that sets vote_scaling inverse_sqrt and doubles the learning rate, with tests
   - an authorized bounded release for each gate below
 
 execution_gates:
-  owner_contract_approval: false
+  owner_contract_approval: true
   epoch_selection_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false

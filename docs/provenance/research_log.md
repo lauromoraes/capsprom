@@ -14255,3 +14255,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - **v1 models ("Pode manter o v1").** The v1 final models and checkpoints stay on
     bioserver03, marked superseded.
 - **State.** The contract is still at 0.1.0 and not approved; every gate is closed.
+
+## R-544 · 2026-12-03 · G3 refit contract approved
+
+- **Approval (project owner, 2026-12-03, "Approve it").**
+  `configs/capsprom_g3_local_final_v2.yaml` (R-539, with the answers of R-542) is approved in
+  design. Its status is `design_approved_execution_blocked`, and `owner_contract_approval`
+  is true.
+- **What it runs.** Epoch selection and final fits of the 36 G3 locks, with F1 and twice each
+  lock's learning rate in every fit. Everything else follows v1: run seeds, rule A, 50
+  epochs, patience 15, strategy A. That is 1,800 inner fits and 360 final fits on
+  bioserver03.
+- **Next.** First the driver: the v1 final-stage driver, with an engine-config adjust that
+  sets F1 and doubles the rate, plus tests. Then a bounded release for each gate.
+- **State.** No code, release or run exists. `epoch_selection_enabled`,
+  `final_fits_enabled` and `test_evaluation_enabled` stay false. The test step stays closed
+  (R-442).
