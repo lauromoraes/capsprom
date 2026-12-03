@@ -13618,3 +13618,20 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   learning-rate pilot (contract `affd4175…`, R-510; code `8dddbf7`, R-511): 900 fits of
   validation folds of train(D) on bioserver03, no test evaluation. The launch follows the
   release's dry check and is logged separately.
+
+## R-514 · 2026-12-03 · F1 learning-rate pilot launched on bioserver03
+
+- **Snapshot.** Commit `8f74858` (release authorized, R-513) exported as an LF git archive to
+  `/mnt/nupeb/dprom/capsprom_f1_rate_pilot_v1` and verified file by file (1,151 files).
+- **Data.** The training file and fold manifest of the 6 datasets copied on the host from the
+  G3 study run folder; no test file. The contract's stem choice readout pin is not in git, so
+  it was copied from the stem normalization pilot's run folder; its hash matched (`df0633e7…`).
+- **Dry check.** `load_pilot` passed; `prepare` wrote `plan_state.json` (`5658d9c6…`) with 180
+  units; `run` refused without a release. The GPU was idle.
+- **Launch.** `run_f1.sh` (`a7f8cbfc…`) checked by hash and started with `setsid nohup` at
+  2026-12-03T14:01:05Z; Python PID 161164. Four minutes later it was on the second unit (C.
+  pneumoniae, F1-x1, seed 53). Registry entry `capsprom-f1-rate-pilot-v1`, status running.
+  The local ssh that started it was held open by the detached process and was stopped from
+  this side, as in R-495 and R-503; the remote process was unaffected.
+- **Next.** On completion: exit code, 900 of 900 fold jobs, `readout` on the host, and return
+  of the plan, the MLflow store and the readout with hashes checked.

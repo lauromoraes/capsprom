@@ -1600,6 +1600,28 @@
       "working_directory": "/mnt/nupeb/dprom/capsprom_onecycle_pilot_v1",
       "completed_at_utc": "2026-12-03T12:15:02Z",
       "exit_code": 0
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_f1_rate_pilot_v1/units/<unit>/jobs"
+      ],
+      "command": "./run_f1.sh (sha256 a7f8cbfc...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_f1_rate_pilot.py run --release configs/capsprom_f1_rate_pilot_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/capsprom_f1_rate_pilot_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "capsprom-f1-rate-pilot-v1",
+      "last_checked_at_utc": "2026-12-03T14:05:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_f1.log",
+      "notes": "R-510 to R-514. F1 learning-rate pilot, contract 0.1.0 (affd4175...), release v1 (1c8fe1e3...). Code commit 8f74858 extracted as an LF git archive and verified (1,151 files). The six training files and fold manifests copied on the host from the G3 study run folder; the stem pilot readout pin copied from its run folder (df0633e7...). Dry check passed; plan_state.json 5658d9c6... with 180 units. 900 fits of validation folds of train(D), seeds 52 to 61; no test file.",
+      "remote_process_id": 161164,
+      "result_paths": [
+        "outputs/capsprom_f1_rate_pilot_v1/plan_state.json",
+        "outputs/capsprom_f1_rate_pilot_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-03T14:01:05Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_f1_rate_pilot_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
