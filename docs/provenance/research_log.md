@@ -14013,3 +14013,21 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Consequence (contract).** The proposal changes the G3 training rate. The owner chooses
   between a refit at the locks and a new search under a new contract; the test step stays
   closed until those fits exist (R-442). Nothing has been changed in the protocol yet.
+
+## R-536 · 2026-12-03 · Revised residual block: no dropout in the branch
+
+- **Decision (project owner, 2026-12-03, after the question "Faz sentido usar dropout no bloco
+  residual?").** The block pilot (residual pilot v2) has no dropout inside the residual branch.
+  Recorded as question 6 of `specs/residual_stem_block_v2_proposal.md` and in its section 2.
+- **Why.** Dropout before batch normalization shifts the variance that `bn_branch` learns; the
+  zero-start variants pass almost nothing through the branch early on; stochastic depth needs
+  many more blocks than B = 2; and with a noise floor near 0.01 and three seeds, a dropout axis
+  would multiply the arms without the resolution to read it.
+- **Relation to the dropout pilot.** Dropout of the stem output (`Dropout2d` at 0.1 to 0.3,
+  B = 0) is tested apart by the dropout pilot (R-522 to R-534), launched on homegpu01. If it
+  adopts stem dropout, the block pilot carries it in every arm, as it carries the training
+  protocol. Branch dropout returns only in a successor, and only if the block pilot shows the
+  larger variants losing on the small datasets while neither the strong weight decay pilot nor
+  the dropout pilot fixes it.
+- **Order.** The block pilot contract is drafted after the strong weight decay pilot readout
+  and, by this decision, after the dropout pilot readout too.

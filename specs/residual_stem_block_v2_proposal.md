@@ -3,7 +3,7 @@
 ## Status
 
 Drafted 2026-12-02 (log R-465), at the owner's request after the readout of the residual
-stem feasibility pilot (R-462). It is a draft, not yet approved; all questions of section 6 are decided (R-466, R-467, R-480, R-481, R-486). Its code exists (R-515); no contract, release,
+stem feasibility pilot (R-462). It is a draft, not yet approved; all questions of section 6 are decided (R-466, R-467, R-480, R-481, R-486, R-536). Its code exists (R-515); no contract, release,
 or run exists for it. Nothing approved or authorized changes because of it: the E15
 residual screening release (`configs/capsprom_global_recon_residual_screening_v1_release_v1.yaml`,
 R-427) stays authorized and unlaunched under the pause of R-445. If this proposal is
@@ -72,7 +72,12 @@ pattern).
   scale of the last normalization makes it start as the identity, like `identity_start`, and
   bounds the branch scale during training (problem 2). It costs 4F parameters per block over
   `identity_start`, plus running statistics that are not parameters.
-- **Not proposed.** Dropout inside the branch.
+- **Not proposed.** Dropout inside the branch (owner decision R-536, question 6). Dropout
+  before batch normalization shifts the variance that `bn_branch` learns; the zero-start
+  variants barely pass a signal through the branch early on; stochastic depth needs many more
+  blocks than B = 2; and with a noise floor near 0.01 and three seeds, a dropout axis would
+  multiply the arms without the resolution to read it. Dropout of the stem output is tested
+  apart, by the dropout pilot (`configs/capsprom_dropout_pilot_v1.yaml`, R-522 to R-534).
 
 ## 3. Order with the stem normalization and training protocol pilots
 
@@ -151,3 +156,9 @@ screening's own rule (R-419), on 30 datasets.
 5. **Branch normalization and order.** Decided 2026-12-03 (R-486), after the stem readout
    adopted F1 (R-485): `bn_branch` joins the pilot (10 arms per base, 180 fits), and the
    block pilot runs after the weight decay and one-cycle pilots, with their adopted protocol.
+6. **Dropout in the branch.** Decided 2026-12-03 (R-536): none in the block pilot (section 2).
+   If the dropout pilot adopts stem dropout, the block pilot carries it in every arm, as it
+   carries the training protocol. Branch dropout (`Dropout1d` after the last convolution, or
+   after BN_b in `bn_branch`) is reconsidered only in a successor, and only if the block pilot
+   shows the larger variants losing on the small datasets while neither the strong weight
+   decay pilot nor the dropout pilot fixes it.
