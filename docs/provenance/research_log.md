@@ -13126,3 +13126,64 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Decision: Adam with no decay stays.** No decay value is proposed for the protocol.
 - **Caveat for the owner.** The decay was applied (the job payloads carry `weight_decay`, and the best epochs differ between arms), but in AdamW the per-step shrink is the learning rate times the decay: at 1e-2 and s20's rate it is about 5e-6 per step, so over a fit it shrinks the weights by roughly 0.3 % on C. pneumoniae (about 16 steps per epoch) and about 6 % on P. putida (about 270), rough. Many cell differences are exactly 0 because the fold-0 MCC takes few values on the small datasets. The pilot therefore shows no effect of weak decay; it does not test decay values of 0.05 to 0.1, which would need a successor contract if the owner wants them.
 - **Host copies.** The run folder on bioserver03 keeps the checkpoints and the trio's rows; the rows may serve the one-cycle pilot.
+
+## R-498 · 2026-12-03 · Epoch-by-epoch reading of the inner validation curves behind the epoch-rule comparison
+
+- **Request (project owner, 2026-12-03).** Read the curves behind the epoch-rule comparison
+  (R-491) epoch by epoch, to understand how the models learn. The analysis is exploratory and
+  changes no decision. It uses only inner validation curves; no test file was read.
+- **Data.** 3,700 inner folds (74 unit × dataset cells × 10 seeds × 5 folds):
+  - Tuned CapsProm (G3): 1,800 folds.
+  - CNNProm (G1), usual sets: 1,800 folds.
+  - CNNProm (G1), Table 2 E. coli and Bacillus: 50 folds each.
+
+  Each fold uses its stored curve, or its 50-epoch rerun when one exists. There are 1,260
+  reruns: 950 from the epoch-floor sensitivity (R-319) and 310 from R-491. Every rerun equals
+  its stored curve. The inputs are the snapshots in `outputs/remote_snapshots/` that match
+  the pins and the hashes of R-491, joined to the final records of
+  `manifests/provenance/epoch_rule_comparison_v1/`. Every fold has at least 16 epochs (best
+  epoch plus patience 15).
+- **Rise.**
+  - The median fold reaches 90 % of its rise from epoch 1 to its peak by epoch 4, and 95 % by
+    epoch 5. The slow decile reaches 95 % by epoch 14.
+  - CNNProm starts near its ceiling. On the usual sets, the median epoch-1 MCC is 0.74
+    against a median peak of 0.81, and 1,013 of 1,800 fold-best epochs are 5 or earlier.
+  - Tuned CapsProm starts from MCC 0, which means one-class output, in 873 of 1,800 folds. It
+    climbs between epochs 2 and 3. Nine folds never leave 0.
+- **Around the fold's own best epoch.** All values are median MCC differences from the best
+  epoch.
+  - One epoch before the best: −0.014.
+  - One epoch after the best: −0.012.
+  - 15 epochs after the best: −0.014 for CNNProm (usual sets) and −0.025 for Tuned CapsProm.
+  - From one epoch to the next after the best, the MCC moves 0.005 in median and 0.011 at
+    the 75th percentile.
+
+  The curves therefore form a plateau, and the best epoch is a sharp maximum on it, mostly
+  selection noise. Tuned CapsProm shows mild overfitting after the peak; CNNProm does not.
+- **Selected epochs.**
+  - Within one seed, the five fold-best epochs span 17 epochs in median: 7 for Tuned CapsProm
+    and 13 for CNNProm on the usual sets.
+  - Rule A (the lower median of the other four folds) picks epoch 5 in median; the max picks
+    epoch 13.
+  - Both rules lose about 0.013 against the fold's own peak (median regret: rule A 0.0131,
+    max 0.0129).
+  - In 30 % of the folds, the two rules differ by less than 0.005.
+- **Where the max gains.** Across the 74 cells, the cell gain of the max correlates with:
+  - the median epoch gap between the rules: Spearman 0.56;
+  - the median fold-best epoch: 0.35;
+  - the median peak MCC: not at all (0.09).
+
+  The cells most in favour of the max learn slowly: Tuned CapsProm on Chlamydophila
+  pneumoniae (+0.020) and on B. subtilis (+0.020), whose fold-best epochs are near 15. The
+  cell least in favour is Tuned CapsProm on P. putida KT2440 (−0.034, median peak MCC 0.39).
+- **Reading.**
+  - The 50-epoch ceiling with patience 15 leaves wide margin.
+  - Epoch selection is limited by the noise of the validation curve, not by the choice
+    between the two rules. A smoothed curve or a larger validation fold would act on that
+    noise; neither was tested.
+  - The one-class start of Tuned CapsProm agrees with the stem normalization pilot (N0, F1;
+    R-485).
+- **Artifacts.** The scripts and the three-panel figure were kept outside the repository, in
+  the session scratchpad: the rise, the curve around the best epoch, and the distributions of
+  the selected epochs. Every number above can be recomputed from the inputs listed under
+  Data.
