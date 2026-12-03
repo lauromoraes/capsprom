@@ -1,0 +1,123 @@
+# Refit of the 36 G3 locks under F1 at twice the lock learning rate (log R-539): per-seed
+# epoch selection and final fits, as in configs/capsprom_g3_local_final_v1.yaml, with two
+# training changes and nothing else. F1 (vote_scaling inverse_sqrt) was adopted against fold
+# collapse (R-485); twice the lock rate is the smallest factor that removes most late starts
+# under F1 without a validation MCC drop beyond 0.01 (R-538). The owner chose a refit at the
+# locks over a new search (R-539). This version supersedes v1, whose final models stay on
+# their host and are not evaluated on test. Drafted, not approved: every gate is closed.
+contract:
+  name: capsprom-g3-local-final-v2
+  version: 0.1.0
+  status: drafted_awaiting_owner_approval
+  drafted_on: '2026-12-03'
+  research_log: R-485, R-538, R-539
+  experiment: E3
+  setting: local
+  group: G3
+  executes: configs/capsprom_g3_local_study_v1.yaml (final_fits block), with the two changes below
+  supersedes: configs/capsprom_g3_local_final_v1.yaml
+  confirmatory_use_enabled: false
+
+inherits:
+  study_contract: configs/capsprom_g3_local_study_v1.yaml
+  study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  predecessor: configs/capsprom_g3_local_final_v1.yaml
+  predecessor_sha256: 4b5a88f9df183f13bf8523a4ca02219eef2d784b254badb3144cd6967a85d075
+  stem_choice: configs/capsprom_stem_norm_pilot_v1.yaml
+  stem_choice_sha256: d6bbcc24b7b1cdb153c5356d15de5bd19ddbbaa2b3b6efe130150b5870f7fac9
+  stem_choice_readout: outputs/remote_snapshots/capsprom_stem_norm_pilot_v1/readout.json
+  stem_choice_readout_sha256: df0633e7eb75a3ca600657c655f718b592a918777fb207586fcb6cbe7b424bfe
+  rate_choice: configs/capsprom_f1_rate_pilot_v1.yaml
+  rate_choice_sha256: affd4175cf9db6aef1f7535f7e4b9c06354b8bbbac2b63e88809d6bf1686cf23
+  rate_choice_readout: outputs/remote_snapshots/capsprom_f1_rate_pilot_v1/readout.json
+  rate_choice_readout_sha256: 04ebc213fae6badcc60cbdeace62935b3a0b54a196bf1247697ce5eccae1ac72
+
+changes_from_v1:  # applied to every inner and final fit through the engine config, as in the F1 rate pilot
+  vote_scaling: inverse_sqrt (F1, R-485)
+  learning_rate: 2 x the lock's learning rate (F1-x2, R-538)
+  unchanged: locks, every other hyperparameter, data, inner folds, seeds, epoch rule, maximum epochs, patience, final-fit strategy
+
+locks:
+  source: the 36 dataset entries of the lock record (rule B of M-17, delta 0.01, R-304)
+  configuration_per_dataset: the lock config of its entry, built through recon_global.model_contract("capsprom", config, training); the fixed axes of the frozen space apply, then the changes above
+  batch_size: from the lock config, as in the search
+  not_retuned: >-
+    The locks were selected under R0 at the lock rate. They are kept as they are; a new
+    search under F1 was the alternative the owner set aside (R-539).
+  changes_allowed: none; a different lock needs a new lock record and a new version of this contract
+
+data:
+  datasets: all 36 of the training contract, in its order (30 primary, 6 sensitivity reported apart)
+  inner_folds: [0, 1, 2, 3, 4]
+  training_rows: the materialized contract-v2 training file of each dataset, checked against the materialization record before the first fit
+  test_partitions_read: false
+
+epoch_selection:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # run seeds of the study and training contracts, as in v1
+  unit: one dataset, its lock, one seed
+  fits: 5 inner folds, each training on the other four folds and validating on its own, with the training path of the search (recon_global.ReconFit) and the changes above
+  maximum_epochs: 50
+  patience: 15
+  rule: lower_median_fold_best_epoch of the five folds (rule A; kept against the max in R-491)
+  checkpoints: each fold's best-MCC checkpoint is kept, for sensitivity C
+  v1_comparison: >-
+    Descriptive only: per dataset, the late-start and collapse counts and the median fold
+    best epoch against v1. Nothing is selected from it.
+
+final_fits:
+  unit: one dataset, its lock, one seed
+  strategy: A, primary; the lock trained on all training rows for the selected epoch count, keeping the weights of the last epoch (neural_training.run_fixed_epoch_training), with the changes above
+  sensitivity_c: >-
+    The mean positive score of the five fold checkpoints of the same seed (R-189). It
+    trains nothing here; it is computed at test evaluation from the kept checkpoints.
+  validation_data: none
+
+plan:
+  inner_fits: 1800 (36 datasets x 10 seeds x 5 folds)
+  final_fits: 360 (36 datasets x 10 seeds)
+  total_fits: 2160
+  order: dataset order of the training contract, then seed, then fold; the final fit of a dataset and seed follows its five folds only once its release is open
+  resume: a plan state rewritten atomically after each fit; a rerun skips completed fits
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (protocol v6 failure types, R-121)
+
+cost_estimate:
+  total: >-
+    about 10 to 15 h on one RTX 3060, rough: the v1 estimate (13 to 15 h), shortened because
+    the median fold best epoch falls at twice the rate (R-538), lengthened by the larger sets
+    that the F1 rate pilot did not time
+
+execution:
+  host: bioserver03
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_local_final_v2 (a new snapshot; the training files are copied from the search run folder and checked against the materialization record)
+  output_root: outputs/capsprom_g3_local_final_v2
+  tracking_uri: sqlite:///outputs/capsprom_g3_local_final_v2/mlflow.db
+  policy: configs/capsprom_remote_usage_policy_v3.yaml
+  gpu_sharing: never with another run
+  returned_to_workstation: the plan state and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+
+inference:
+  scope: none here; test evaluation of the E3 contrast needs its own contract step, gate, and release. The test step stays closed until these fits exist (R-442).
+
+open_questions:  # for the owner, before approval
+  - seeds: keep the run seeds of v1 (default here), or new seeds so that no seed was ever seen in a G3 fit before?
+  - pending_pilots: the dropout pilot, the revised residual block pilot and pilots U and V concern the global line; confirm that the G3 refit does not wait for them
+  - v1_models: the v1 final models and checkpoints stay on bioserver03 as superseded; confirm, or remove them after the v2 fits exist
+
+pending:
+  - owner approval of this contract
+  - a driver: the v1 final-stage driver with an engine-config adjust that sets vote_scaling inverse_sqrt and doubles the learning rate, with tests
+  - an authorized bounded release for each gate below
+
+execution_gates:
+  owner_contract_approval: false
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false
