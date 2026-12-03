@@ -14452,3 +14452,24 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `training_enabled` only.
 - **State.** No runner, release or run exists. `training_enabled` and
   `test_evaluation_enabled` stay false. The test step stays closed (R-442).
+
+## R-554 · 2026-12-03 · Pilot U: reading notes on the β guard
+
+- **Request (project owner, 2026-12-03, "Sim, registre").** Five caveats on the guard chosen
+  in R-551 (U2 − U3 ≥ +δ on all three datasets), raised in a side discussion with the owner.
+  They are notes for the readout; the approved contract (R-553) and its rule do not change.
+  1. **Seed noise on C. pneumoniae.** The seed SD there was 0.038 in R-434, against
+     δ = 0.01, and it is the dataset with the smallest expected gap (pilot R, R4 − R2:
+     −0.023; E. coli −0.040; P. putida −0.119; before F1 and with collapses).
+  2. **"All three datasets" is strict.** Two of three was the alternative; it was not chosen.
+  3. **Unequal collapses.** More collapses in U3 than in U2 inflate U2 − U3. The per-arm
+     collapse counts are read together with it.
+  4. **MCC at 0.5 is coarse.** β may orient the scores without changing decisions. The gap
+     ratio, the share of rows whose class changes under RC and ‖β‖ stay diagnostics.
+  5. **Passing the guard does not make the maps interpretable.** It shows that β helps
+     classification, not that the position maps of the oriented term are readable.
+- **Both readings at once.** U2 kept and "the head needs no orientation" (U3 − U1 ≥ −δ) can
+  hold together only when U2 matches or beats U1. Then both are reported. The sum
+  U2 − U3 ≥ +δ and U3 − U1 ≥ −δ gives U2 − U1 ≥ 0 only approximately, since medians of paired
+  differences do not add.
+- **State.** No file other than this log changed. Every gate stays closed.
