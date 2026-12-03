@@ -13728,3 +13728,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Artifacts.** `routing_diag.py` and `rows.json` (306 rows) are in the scratch folder above
   and in the session scratchpad, outside the repository. There is no entry in
   `manifests/remote_jobs.json` (a short interactive job).
+
+## R-519 · 2026-12-03 · homegpu01 cleared of old campaign copies
+
+- **Decision (project owner, 2026-12-03, "pode apagar se estiverem lá", then "pode apagar as
+  outras também").** Old run copies on homegpu01 were deleted; no project process was running.
+  - `~/capsprom_worker/capsprom-stem-norm-pilot-v1` (16 GB: snapshot, training rows,
+    checkpoints), left after the stem normalization pilot (N0, F1) readout (R-485).
+  - `~/capsprom_runs/efficient_capsprom_local_study_v1` (10 GB; R-450).
+  - `~/capsprom_runs/capsprom_global_recon_residual_pilot_v1` (1.5 GB; R-460, R-462).
+  - `~/capsprom_worker/modeling-pilot-s-v1`, `-v2`, `-v3` (1.7 GB together).
+- **Basis.** Each campaign is complete and its results were returned to the coordinator or the
+  workstation, as recorded in the cited entries; no copy was compared file by file before
+  deletion. Free space on the WSL disk went from 911 GB to 940 GB.
+- **Kept.** `~/capsprom_worker/jobs`, `~/capsprom_worker/synthetic-check-1`, `~/install`
+  (wheels and frozen list), and the Conda environment. A later pilot on homegpu01 copies the
+  rows it needs again, hash-checked, in its release.
