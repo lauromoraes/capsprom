@@ -1576,9 +1576,31 @@
       "working_directory": "/mnt/nupeb/dprom/capsprom_weight_decay_pilot_v1",
       "completed_at_utc": "2026-12-03T11:04:26Z",
       "exit_code": 0
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_onecycle_pilot_v1/seed-<s>/<arm>/jobs"
+      ],
+      "command": "./run_oc.sh (sha256 1a03774a...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_onecycle_pilot.py run --release configs/capsprom_onecycle_pilot_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/capsprom_onecycle_pilot_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "capsprom-onecycle-pilot-v1",
+      "last_checked_at_utc": "2026-12-03T11:38:30Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_oc.log",
+      "notes": "R-501 to R-503. One-cycle pilot, contract 0.2.0 (18ea5a16...), release v1 (e6f46baf...). Code commit 6eb75f8 extracted as an LF git archive and verified (1,146 files). The six trio files copied on the host from the E15 recon run folder and matched to the materialization record. Dry check passed. 54 fits on fold 0, seeds 42 to 44; no test file.",
+      "remote_process_id": 153278,
+      "result_paths": [
+        "outputs/capsprom_onecycle_pilot_v1/seed-<s>/<arm>/plan.json",
+        "outputs/capsprom_onecycle_pilot_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-03T11:36:24Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_onecycle_pilot_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-03T10:32:40Z"
+  "updated_at_utc": "2026-12-03T11:38:30Z"
 }

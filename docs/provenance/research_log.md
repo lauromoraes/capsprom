@@ -13274,3 +13274,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 ## R-502 · 2026-12-03 · One-cycle pilot release authorized
 
 - **Authorization (project owner, 2026-12-03, "Autorizar e lançar").** The release `configs/capsprom_onecycle_pilot_v1_release_v1.yaml`, drafted in R-501, is authorized (`e6f46baf…`): `training_enabled` is true, `test_evaluation_enabled` stays false. The launch on bioserver03 follows.
+
+## R-503 · 2026-12-03 · One-cycle pilot launched on bioserver03
+
+- **Setup.** Run folder `/mnt/nupeb/dprom/capsprom_onecycle_pilot_v1` (storage rule of R-245). Code commit `6eb75f8` sent as an LF git archive and verified file by file (1,146 files; `SNAPSHOT_COMMIT`). The six training and fold files of the trio were copied on the host from the E15 recon run folder and match the materialization record. Nothing left the host; no test file was copied.
+- **Dry check.** `load_pilot` passed (contract 0.2.0 `18ea5a16…`, pins including the epoch-rule comparison, arms, epoch rule); `run` refused without a release; the authorized release (`e6f46baf…`) opens `training_enabled` alone; CUDA saw the RTX 3060, idle before the launch.
+- **Launch.** `run_oc.sh` (`1a03774a…`) checked before it was started with `setsid nohup` at 2026-12-03T11:36:24Z; Python PID 153278. Two minutes later the first arm (seed 42, `fixed-50`) was training (GPU at 74 %). Registry entry `capsprom-onecycle-pilot-v1`, status running. The local ssh that started it was held open by the detached process and was stopped from this side, as in R-495; the remote process was unaffected.
+- **Completion.** Exit code 0 in `logs/exit_code`, 9 plans with 54 fits completed or failed, plans and MLflow store returned with hashes checked, then `scripts/run_onecycle_pilot.py readout`.
