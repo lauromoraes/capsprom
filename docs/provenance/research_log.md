@@ -12947,3 +12947,29 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - **Order ("Bloco por último").** The block pilot runs after the weight decay pilot and the one-cycle pilot (R-477, R-478) and carries the optimizer and schedule they adopt, so it is not rerun if either is adopted.
 - **Stem choice.** Every arm, B = 0 included, carries F1 (R-485); N0 is not used.
 - **Contract.** `configs/capsprom_global_recon_residual_pilot_v2.yaml` is drafted only after both training protocol readouts, so it names that protocol once. No code, contract, release, or run exists yet.
+
+## R-487 · 2026-12-03 · Epoch-rule measurement started on bioserver03
+
+- **Start.** The stem normalization pilot worker (pid 31832, R-475) ended at
+  2026-12-03T01:12:32Z with exit code 0. After three free-GPU checks, the waiter started
+  `run_epoch_rule_measure.sh` at 01:15:32Z, under commit `bebe19b`. Unit g3 (183 reruns) runs
+  first, then g1_table2_bacillus (4) and g1_usual (123).
+- **Equivalence check.** At 01:24Z, 9 of the 183 g3 reruns had completed. Each has 50 epochs,
+  and each reproduces its stored validation curve on every stored epoch
+  (`agrees_with_stored_curve` true). The driver refuses a unit with any disagreement.
+- **Pace.** About one rerun per minute on g3, so the 310 reruns take about 5 h. This is a
+  rough estimate, longer than the 2 h of R-475.
+- **Operations.** The row `epoch-rule-measure` was added to
+  `/mnt/nupeb/dprom/ops/resume_jobs.tsv` (R-448). Its backup is
+  `resume_jobs.tsv.bak-20261203-epoch-rule`. A dry run found the launcher running and skipped
+  it. The registry entry `epoch-rule-comparison-v1-measurement` is now `running`.
+- **State.** No test partition was read.
+
+## R-487 · 2026-12-03 · Weight decay and one-cycle pilot contracts drafted
+
+- **Request (project owner, 2026-12-03, "Redija os contratos dos pilotos de AdamW e one-cycle").** Two draft contracts from `specs/training_protocol_pilots_proposal.md` (R-477 to R-479): the weight decay pilot (AdamW), `configs/capsprom_weight_decay_pilot_v1.yaml`, and the one-cycle pilot, `configs/capsprom_onecycle_pilot_v1.yaml`. Both are `draft`, with every gate closed; `tests/test_capsprom_training_protocol_pilots_v1.py` checks the pins, the bases, the fit counts, and the gates.
+- **Shared.** The recon pilot trio, inner fold 0, seeds 42 to 44, s20 and s47 at B = 0 with F1 (vote sum over sqrt(N)) in every arm, as the stem normalization readout adopted (R-485, readout `df0633e7…`). homegpu01, one pilot at a time, weight decay first, then one-cycle, then the revised residual block pilot (R-478, R-486).
+- **Weight decay pilot.** Adam (control) against AdamW at 1e-4, 1e-3, and 1e-2, decay on every trainable parameter, the current epoch rule; 72 fits. Decision rule as in the proposal, fixed in the contract.
+- **One-cycle pilot.** `fixed-50`, `onecycle-50`, and `fixed-es`, all with Adam and no decay; 54 fits. Choices made in the draft for the owner to approve: OneCycleLR stepped per batch with the torch defaults and `cycle_momentum` false, so only the rate changes; no early stop through patience 50 with 50 epochs, which needs no new code. It chooses no epoch rule (R-472, R-475).
+- **Change from the proposal.** The proposal assumed the trio's training rows were still on homegpu01; they were removed (R-482), so the release must copy them again from bioserver03, hash-checked against the materialization record.
+- **Not done.** The code of section 5 of the proposal (the `weight_decay` field with the AdamW path, the `onecycle` schedule), the runner, the releases, and the owner's approval. No run exists.
