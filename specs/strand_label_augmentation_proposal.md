@@ -6,7 +6,7 @@ Drafted 2026-12-03 at the owner's request ("Rascunhe a proposta desse piloto de 
 the option set aside in `specs/oriented_rc_capsule_proposal.md` section 10.4. Nothing here is
 approved, versioned, built, or run.
 
-Owner decisions of 2026-12-03 (R-534, "Aceito as recomendações da seção 8"): the pilot R
+Owner decisions of 2026-12-03 (R-543, "Aceito as recomendações da seção 8"): the pilot R
 trio; seeds 42 to 46; the divergent-TSS exclusion as drafted; all four arms as drafted; the
 pilot runs after pilot U. The design is approved; no contract, build, or code exists yet. A data change needs a new versioned build and contract
 (`specs/data_provenance_policy.md`); every gate stays closed until the owner answers section 8.

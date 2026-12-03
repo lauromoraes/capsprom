@@ -187,7 +187,7 @@ Pilot R ran 225 fits in 1 h 43 min. Four arms × three datasets × S seeds × fi
    head (U2 against U1), and `||β||` guards against a U2 that has become U3.
 5. **Order.** After the pilots already approved on the same hosts (strong weight decay,
    dropout, revised residual block), or before them. Recommended: after them, and before
-   pilot V (R-534). Pilot U needs code, tests, a contract, and a release first, so it cannot
+   pilot V (R-543). Pilot U needs code, tests, a contract, and a release first, so it cannot
    start sooner than the approved pilots anyway, and they share its hosts.
 6. **Widths of the RC arms.** At the lock's widths the RC arms have half the stem and
    primary filters (R2: 0.71 of the lock). Zhou et al. (2022) report that halving RCPS

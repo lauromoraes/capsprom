@@ -14047,7 +14047,7 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   the model's mechanism are unchanged.
 - **State.** No contract, gate, run, or result changed.
 
-## R-534 · 2026-12-03 · Pilot V: owner decisions on the design
+## R-543 · 2026-12-03 · Pilot V: owner decisions on the design
 
 - **Decision (project owner, 2026-12-03, "Aceito as recomendações da seção 8").** For
   `specs/strand_label_augmentation_proposal.md`: datasets, the pilot R trio; seeds 42 to 46;
@@ -14056,6 +14056,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** Code (RC-with-label transform, exclusion lists, tests) and a versioned contract,
   after pilot U.
 - **State.** No contract, build, gate, run, or result changed.
+- **Renumbered.** First committed as a second R-534 (commit `6ee83ad`, whose message says
+  R-534), at the same time as the dropout pilot launch (commit `67b0e79`). The launch keeps
+  R-534, because its authorized release and `manifests/remote_jobs.json` cite that number.
+  This entry, R-535 and both pilot specs refer to R-543.
 
 ## R-534 · 2026-12-03 · Dropout pilot: release authorized and launched on homegpu01
 
@@ -14074,7 +14078,7 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   4. the decision rule of section 6 (U2 kept as the interpretive variant if U2 − U1 ≥ −0.01
      on all three datasets and `||β||` is not near 0; nothing promoted to the lock);
   5. order: after the approved strong weight decay, dropout, and revised residual block
-     pilots, and before pilot V (R-534);
+     pilots, and before pilot V (R-543);
   6. the lock's widths for the RC arms, with sizes reported.
 - **Recorded.** Spec Status section; glossary row now "design approved".
 - **Next.** Code and tests (spec section 7: F1 in `CapsPromRC`, the `signed` head with `β` at
