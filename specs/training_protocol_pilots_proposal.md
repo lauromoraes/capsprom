@@ -4,7 +4,7 @@
 
 Drafted 2026-12-02 (log R-477) at the owner's request: two separate pilots, one for
 decoupled weight decay (AdamW) and one for the one-cycle learning-rate schedule with all 50
-epochs. It is a draft; question 1 of section 6 is decided (R-478). No code, contract, release, or run exists for either pilot. Both are
+epochs. It is a draft; both questions of section 6 are decided (R-478, R-479). No code, contract, release, or run exists for either pilot. Both are
 exploratory (the runs so far are not binding): they inform the shared training protocol
 before the definitive runs and select nothing on test data.
 
@@ -77,11 +77,11 @@ before the definitive runs and select nothing on test data.
   contract and state hash stays valid (the R-417 pattern). Tests cover the defaults and
   bit-identity of the current path.
 - **Contracts.** One contract and release per pilot. If a pilot passes, the change enters a
-  new protocol version for every model; the combination of the two is a successor question.
+  new protocol version for every model; if both pass, both enter without a combination pilot (R-479).
 
 ## 6. Questions for the owner
 
 1. **Order.** Decided 2026-12-02 (R-478): the weight decay pilot runs first, then the
    one-cycle pilot.
-2. **Combination.** If both pass, test AdamW with one-cycle in a successor pilot before
-   adopting both, or adopt each on its own?
+2. **Combination.** Decided 2026-12-02 (R-479): no combination pilot. If both pass, each
+   change is adopted on its own result.

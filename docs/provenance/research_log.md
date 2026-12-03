@@ -12809,3 +12809,7 @@ At the owner's request ("Desejo realizar 2 pilotos. Um para AdamW e outro para O
 ## R-478 — 2026-12-02: Weight decay pilot runs before the one-cycle pilot
 
 The owner answered question 1 of `specs/training_protocol_pilots_proposal.md` (R-477) with "AdamW primeiro": the weight decay pilot runs first, then the one-cycle pilot, both after the stem normalization pilot readout (R-463, R-464). Question 2 (a combination pilot before adopting both) stays open. Nothing was approved, run, or committed.
+
+## R-479 — 2026-12-02: No combination pilot for weight decay and one-cycle
+
+The owner answered question 2 of `specs/training_protocol_pilots_proposal.md` (R-477) with "Não": if both the weight decay pilot and the one-cycle pilot pass, each change is adopted on its own result, without a combination pilot. Both questions of the spec are now decided (R-478, R-479). Nothing was approved, run, or committed.
