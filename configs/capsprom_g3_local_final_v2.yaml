@@ -10,7 +10,7 @@ contract:
   version: 0.1.0
   status: drafted_awaiting_owner_approval
   drafted_on: '2026-12-03'
-  research_log: R-485, R-538, R-539
+  research_log: R-485, R-538, R-539, R-542
   experiment: E3
   setting: local
   group: G3
@@ -106,10 +106,17 @@ execution:
 inference:
   scope: none here; test evaluation of the E3 contrast needs its own contract step, gate, and release. The test step stays closed until these fits exist (R-442).
 
-open_questions:  # for the owner, before approval
-  - seeds: keep the run seeds of v1 (default here), or new seeds so that no seed was ever seen in a G3 fit before?
-  - pending_pilots: the dropout pilot, the revised residual block pilot and pilots U and V concern the global line; confirm that the G3 refit does not wait for them
-  - v1_models: the v1 final models and checkpoints stay on bioserver03 as superseded; confirm, or remove them after the v2 fits exist
+owner_answers:  # R-542
+  seeds: >-
+    The run seeds of v1, which are the run_seeds of the training contract; new seeds would
+    depart from it. Seeds fix only initial weights and batch order, never a partition or a
+    test row, so reuse leaks nothing. Seed 42 also served the lock search and the stem
+    normalization pilot, on inner validation folds only, as in v1.
+  pending_pilots: >-
+    The refit does not wait for the global-line pilots (dropout, revised residual block, U,
+    V): they tune s20 and s47 of E15, not the local locks. If one of their outcomes is later
+    adopted for local G3, it needs another successor of this contract.
+  v1_models: the v1 final models and checkpoints stay on bioserver03, marked superseded
 
 pending:
   - owner approval of this contract

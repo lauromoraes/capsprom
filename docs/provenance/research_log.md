@@ -14235,3 +14235,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   that runs s20 and s47 at the new rate reports its collapse and late-start counts against
   the earlier F1 fits at the lock rate (dropout pilot, no-dropout arm, R-540), descriptively.
 - **State.** No file other than this log changed. The test step stays closed (R-442).
+
+## R-542 · 2026-12-03 · G3 refit contract: owner answers on seeds, waiting and v1 models
+
+- **Answers (project owner, 2026-12-03)** to the three open questions of
+  `configs/capsprom_g3_local_final_v2.yaml` (R-539), now under `owner_answers`:
+  - **Seeds.** The owner asked whether reusing the v1 seeds is a problem. It is not: they are
+    the run_seeds of the training contract, which new seeds would depart from; a seed fixes
+    only initial weights and batch order, never a partition or a test row. Seed 42 also
+    served the lock search and the stem normalization pilot, on inner validation folds only,
+    as in v1. The v1 seeds stay.
+  - **Waiting ("Confirme").** The refit does not wait for the global-line pilots (dropout,
+    revised residual block, U, V), which tune s20 and s47 of E15, not the local locks. An
+    outcome later adopted for local G3 needs another successor contract.
+  - **v1 models ("Pode manter o v1").** The v1 final models and checkpoints stay on
+    bioserver03, marked superseded.
+- **State.** The contract is still at 0.1.0 and not approved; every gate is closed.
