@@ -13958,6 +13958,95 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Glossary.** Pilot V added.
 - **State.** No contract, build, gate, run, or result changed.
 
+## R-531 · 2026-12-03 · Oriented RC capsule head proposal (pilot U; spec, no run)
+
+- **Request (project owner, 2026-12-03, "Vamos desenvolver esta ideia").** Develop improvement
+  option 4 of R-434, the oriented RC-equivariant arm read in R-439. Its prerequisite, a fix for
+  the fold collapse, is met by F1 (R-485).
+- **Proposal.** `specs/oriented_rc_capsule_proposal.md`, status proposal, nothing approved or
+  versioned. The body is that of R2. The class capsule pose splits into "+1" and "−1"
+  components, the routing weights of mirrored capsules are tied with a sign,
+  `W[(−, c, T−1−t)] = D · W[(+, c, t)]`, and one vector `β_j` per class in the "−1" components
+  is added after the last routing iteration. Then `||s_j + β_j||²` splits into an invariant
+  part and an antisymmetric part `2⟨s_j⁻, β_j⟩`, which is additive over primary capsules and
+  so maps oriented evidence to positions. Any score has a post hoc split (the R-430
+  diagnostic), so the design is justified only by the restriction to one strand-breaking
+  direction per class and by the exact positional map; the spec says so.
+- **Arms.** U0 lock, U1 R2, U2 the signed head with `β`, U3 U2 with `β = 0`; all with F1.
+  Primary reading U2 − U1; U2 is kept as an interpretive variant if it is within δ = 0.01 of U1
+  on all three datasets and `||β||` is not near 0. Nothing is promoted to the lock.
+- **Check.** On random weights of the current `CapsPromRC` with the sign added to the tied
+  head (`b = 8` of 16, three routing iterations, double precision), `max |s(RC x) − D s(x)|` was
+  1.7e-17 and the score-gap identity `||s + β||² − ||D s + β||² = 4⟨s⁻, β⟩` held to 3.8e-15. The
+  script stayed in the session scratchpad; no repository code changed.
+- **Open for the owner.** Datasets (pilot R trio recommended), seeds (5 recommended), the
+  number of "−1" components (8 of 16 recommended), the decision rule, and the order against
+  the approved pilots.
+- **Glossary.** Pilot U added.
+- **State.** No contract, gate, run, or result changed.
+
+## R-532 · 2026-12-03 · Oriented RC capsule head (pilot U): literature check and reformulations
+
+- **Request (project owner, 2026-12-03, "Confira a literatura primeiro para estratégias afins e
+  verifique se há necessidade de reformulações").** Check the literature for strategies related
+  to the U2 head of R-531 and for reasons to reformulate it.
+- **Sources.** Web search, not systematic. Read in part: Zhou, Shrikumar and Kundaje (bioRxiv
+  2020.11.04.368803 v2; the MLCB 2022 PDF was password-protected); Ma (arXiv 2509.18529 v1);
+  Cochran et al. 2024 (ProCapNet, PMC11160661). By abstract only: Wang, Walters and Yu (ICML
+  2022); Smidt, Geiger and Miller (Phys. Rev. Research 2021); Lenssen, Fey and Libuschewski
+  (NeurIPS 2018). Mallet and Vert 2021 as read in R-439.
+- **Findings.**
+  - The RC literature targets invariant or strand-mirrored outputs. Zhou et al. recommend
+    post-hoc conjoining as the default, which gives invariant scores and is excluded here for
+    that reason.
+  - Ma 2025 treats promoter classification as RC-invariant (human 300 bp windows); pilot R is
+    evidence against that for TSS-oriented windows.
+  - ProCapNet finds orientation carried by position-fixed core elements (initiator, TCT, TATA
+    spacing), with most motifs symmetric: support for a low-rank, localized breaking.
+  - U2 is an instance of relaxed equivariance (learned symmetry breaking; Wang et al., Smidt
+    et al.) and U3 of equivariant capsules (Lenssen et al.). The breaking vector is the bias on
+    "−1" channels that Mallet and Vert's Theorem 3 forbids.
+  - No source found tests a learned low-rank strand-breaking parameter on oriented promoter
+    windows or reads oriented evidence as an exact positional map.
+- **Reformulations (spec section 10).** The model and the arms are unchanged. The question is
+  restated as relaxed RC equivariance; post-hoc conjoining is excluded with its reason; the
+  initiation site joins the expected position maps; the width of the RC arms (halved filters,
+  which Zhou et al. report as harmful) becomes owner question 6, with the lock's widths
+  recommended. Input-dependent breaking, a residual non-equivariant path, and an
+  RC-consistency penalty were considered and not adopted.
+- **State.** No contract, gate, run, or result changed.
+
+## R-533 · 2026-12-03 · Oriented RC capsule head (pilot U): deeper literature review
+
+- **Request (project owner, 2026-12-03, "Aprofunde mais a pesquisa antes").** Deepen the check
+  of R-532 before any decision on pilot U.
+- **Sources read in part (first part verbatim).** Wu et al., "Relaxed Rotational Equivariance
+  via G-Biases in Vision" (arXiv 2408.12454 v3); Warman et al. 2021, Nature Microbiology
+  (PMC7612053 author manuscript; the Nature page required a login); Kaba and Ravanbakhsh
+  (arXiv 2312.09016 v2); Petrache and Trivedi (arXiv 2305.17592 v2). By abstract: Brown and
+  Lunter 2019; Finzi, Benton and Wilson 2021; van der Ouderaa, Romero and van der Wilk 2022;
+  iPromoter-CLA and a cascaded capsule network. Not confirmed: Borzoi's strand handling.
+- **Findings.**
+  - Closest mechanism: G-Biases, input-independent zero-initialized biases on every
+    group-convolution filter (C2 to C8, vision, single runs, +0.5 to +1.4 points), never
+    interpreted. U2 differs in place (readout only) and purpose (an exact positional map).
+  - Kaba and Ravanbakhsh's relaxed equivariance concerns symmetric inputs; for a label on
+    which RC acts trivially it reduces to invariance. R-532's wording "relaxed RC
+    equivariance" was wrong; U2 is an approximately invariant score with a learned invariance
+    error, the quantity Petrache and Trivedi's bounds relate to the data's.
+  - Warman et al.: 19% of E. coli TSSs have a divergent partner, mostly 18 bp away, because
+    the σ70 −10 reads the same on both strands at that offset; the −35 is directional.
+  - No RC-equivariant capsule network for DNA and no learned strand-breaking parameter on
+    oriented promoter windows were found.
+- **Spec changes (`specs/oriented_rc_capsule_proposal.md`).** Section 1 reframed and
+  motivated by promoter symmetry; `β` initialized at zero (U2 starts as U3); expected
+  position map refined (−35 and initiation site over −10); new diagnostic: −10 strand symmetry
+  of each positive against its oriented term, with the PWM fixed from training rows; section
+  10 rewritten (10.1 to 10.5). Not adopted: breaking inside the network, a penalty on `β`, an
+  RC-consistency penalty, and an opposite-strand label for the RC of positives. The arms and
+  the model's mechanism are unchanged.
+- **State.** No contract, gate, run, or result changed.
+
 ## R-534 · 2026-12-03 · Pilot V: owner decisions on the design
 
 - **Decision (project owner, 2026-12-03, "Aceito as recomendações da seção 8").** For
@@ -13974,6 +14063,47 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Transfer.** The tree of `111fc70` was sent to `/home/lauro/capsprom_runs/capsprom_dropout_pilot_v1` as an LF git archive and verified file by file (1,161 files; `SNAPSHOT_COMMIT`). The six trio files were copied on the host from the strong weight decay pilot's run folder and match the materialization record. No test file, no RegulonDB-derived row.
 - **Dry check.** On the host, without training: `load_pilot` passes (contract `7cd9a6c3…`), `run` refuses to start without a release, and CUDA sees the GTX 1080. The GPU held no other process.
 - **Launch.** The launch script `run_dp.sh` (`3047db15…`) was checked by hash on the host and started with `setsid nohup` at 19:10:22Z (PID 3136); the exit code goes to `logs/exit_code`. A first attempt at 19:10:09Z stopped at the hash check, because the expected value had a stray prefix, and started nothing. 72 fits; about 40 min expected. Registry entry `capsprom-dropout-pilot-v1`.
+
+## R-535 · 2026-12-03 · Pilot U: owner decisions on the design
+
+- **Decision (project owner, 2026-12-03, "Aceito as recomendações das seis perguntas").** The
+  recommendations of section 9 of `specs/oriented_rc_capsule_proposal.md` are accepted:
+  1. datasets: the pilot R trio (C. pneumoniae, E. coli σ70, P. putida; orig-common-v1);
+  2. seeds 42 to 46 (300 fits, about 2.3 h, rough);
+  3. `b = 8` of the 16 class-pose components of type "−1";
+  4. the decision rule of section 6 (U2 kept as the interpretive variant if U2 − U1 ≥ −0.01
+     on all three datasets and `||β||` is not near 0; nothing promoted to the lock);
+  5. order: after the approved strong weight decay, dropout, and revised residual block
+     pilots, and before pilot V (R-534);
+  6. the lock's widths for the RC arms, with sizes reported.
+- **Recorded.** Spec Status section; glossary row now "design approved".
+- **Next.** Code and tests (spec section 7: F1 in `CapsPromRC`, the `signed` head with `β` at
+  zero, the diagnose step), then a versioned contract and a release.
+- **State.** No code, contract, gate, run, or result changed.
+
+## R-537 · 2026-12-03 · Pilot U: model code and tests
+
+- **Request (project owner, 2026-12-03, "Implemente o código e os testes da seção 7").**
+- **Code.**
+  - `DynamicRoutingCapsules` (`models/capsprom.py`): an optional `readout_bias`, added to the
+    final sum only after routing, and a `record_routing` switch that keeps the final coupling,
+    votes, and sum for analysis. Both default off; the layer is unchanged otherwise.
+  - `CapsPromRC` (`models/capsprom_rc.py`): applies F1 (N0 and stem dropout still refused); head
+    `signed` with `rc_minus_dims` (b) ties mirrored routing weights with the pose sign
+    `D = diag(+1 × a, −1 × b)`; `oriented_bias` adds `β` in the "−1" components, initialized
+    at zero; `oriented_contributions` returns the per-primary-capsule oriented term
+    `[batch, class, strand, type, position]`. The sign buffer is not saved, so pilot R
+    checkpoints still load.
+- **Tests.** `tests/test_capsprom_rc.py`: `s(RC x) = D s(x)` at strides 1 and 2 with invariant
+  scores; `β = 0` at start gives invariant scores; with random `β`, the squared-norm gap equals
+  4 times the summed contributions, the contributions sum to `⟨s⁻, β⟩`, the score order follows
+  the gap's sign, and `β` gets a gradient; F1 scales the sum by `N^(−1/2)`; the base layer is
+  unchanged by the new switches; config refusals. `tests/test_capsprom_stem_normalization.py`
+  now expects the RC model to accept F1 and refuse N0. `make check`: 1,187 passed, 1 skipped.
+- **Not yet.** The `diagnose` step and the −10 symmetry diagnostic of spec section 5 belong
+  to the pilot U runner, which follows the contract; neither the runner nor the contract
+  exists.
+- **State.** No contract, gate, run, or result changed.
 
 ## R-538 · 2026-12-03 · F1 learning-rate pilot: complete and read out; twice the rate is proposed
 
