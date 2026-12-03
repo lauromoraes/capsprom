@@ -14489,3 +14489,55 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `docs/dataset_reconstruction_sources.md` is corrected.
 - **Not checked.** The Methods text of the paper.
 - **State.** No data, contract, run or gate changed.
+
+## R-556 · 2026-12-03 · Pilot U: runner and tests
+
+- **Request (project owner, 2026-12-03, "Sim, escreva").** The runner of the approved contract
+  `configs/modeling_pilot_u_v1.yaml` (R-553). It was written on the pilot R pattern:
+  `src/capsprom/modeling_pilot_u.py` and `scripts/run_modeling_pilot_u.py`, with the commands
+  `prepare`, `run`, `decide` and `diagnose`.
+- **Engine.** Two models are registered in `neural_training.py`:
+  - `capsprom_rc_signed` (U2): the signed head, `b = 8`, with β;
+  - `capsprom_rc_signed_unbiased` (U3): the same head without β.
+
+  The contract names them as `capsprom_rc` with the head fields, and the runner checks those
+  fields.
+- **Training.** Every arm's adjust applies F1 and the contract's factor to the lock's rate (2,
+  read from `design.training_changes`). The RC arms round odd primary channels up.
+  `load_pilot` checks:
+  - every pin;
+  - the rates against the lock record;
+  - the arm sizes against the models.
+- **Decision.** `decide` applies the contract's rule (R-551): U2 − U1 ≥ −δ and U2 − U3 ≥ +δ on
+  every dataset, with ties within 1e-12. It reports apart:
+  - whether U3 − U1 ≥ −δ (head needs no orientation);
+  - collapses per arm (best MCC below 0.05);
+  - late starts per arm (MCC first at 0.2 after epoch 5), read from the job histories.
+- **Diagnostics** (`diagnose`; best checkpoint of each fold, that fold's validation rows only).
+  - **Every arm:** the RC score gap by class and the share of rows whose class changes under RC.
+  - **U2:** ‖β‖ by class; the oriented share 2⟨s⁻, β⟩ / ‖s + β‖²; the position maps of
+    ⟨s⁻, β⟩ by class and label, with each position's centre offset from the TSS.
+  - **The −10 diagnostic, defined in the code within the contract's wording.**
+    - The PWM of each dataset and fold comes from the positives and background of the four
+      other folds. `prepare` writes it to `minus10_pwm.json`, hashed in the plan.
+    - Each positive gives the hexamer closest to TATAAT among starts at offsets −16 to −8.
+    - Pseudocount 0.5; log2 odds.
+    - The forward score is the best PWM match among those starts.
+    - The reverse score is the best match on the RC strand within 2 bp of one base past the
+      forward start, where an opposite-strand TSS 18 bp upstream puts its −10 (Warman et al.
+      2021).
+    - Reported: the Spearman correlation of the reverse score with Σ_j |⟨s_j⁻, β_j⟩| over
+      positives.
+- **Checks.** `tests/test_modeling_pilot_u.py` covers:
+  - the arms against the contract sizes and rates;
+  - the refusal of a changed rate;
+  - the planted −10 box and the RC indexing;
+  - PWMs that never use their own fold;
+  - the rule at its bounds, including the β guard and collapses;
+  - a 300-fit fake run with late starts;
+  - the head terms against the oriented contributions;
+  - an end-to-end `diagnose` on a tiny materialized set, where U3's RC gap is zero.
+- **Note.** The approved contract still lists the runner as pending in `design.runner` and
+  `pending`. It is not edited.
+- **State.** No release or run exists. `training_enabled` and `test_evaluation_enabled` stay
+  false. The test step stays closed (R-442).

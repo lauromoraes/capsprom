@@ -970,6 +970,16 @@ for _name, _head in RC_MODELS.items():
         ModelAdapter(build=lambda config, head=_head: CapsPromRC(CapsPromRCConfig(**asdict(config.capsule), head=head)),
                      loss=_capsule_loss, decide=_capsule_decide, validation_extras=_capsule_extras),
     )
+# Pilot U (R-535, R-553): the signed tied head, b = 8 of 16 class-pose components of type "-1",
+# with the oriented readout bias (U2) or without it (U3).
+SIGNED_MINUS_DIMS = 8
+for _name, _bias in (("capsprom_rc_signed", True), ("capsprom_rc_signed_unbiased", False)):
+    register_model(
+        _name,
+        ModelAdapter(build=lambda config, bias=_bias: CapsPromRC(CapsPromRCConfig(
+            **asdict(config.capsule), head="signed", rc_minus_dims=SIGNED_MINUS_DIMS, oriented_bias=bias)),
+                     loss=_capsule_loss, decide=_capsule_decide, validation_extras=_capsule_extras),
+    )  # fmt: skip
 register_model(
     "capsprom_basic_rcaug",
     ModelAdapter(build=lambda config: RCAugmented(MODEL_ADAPTERS["capsprom_basic"].build(config)),
