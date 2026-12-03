@@ -1,0 +1,22 @@
+{
+  "cells": 74,
+  "delta": 0.01,
+  "gain": 0.0,
+  "per_unit_gain": {
+    "g1_table2_bacillus": 0.007795136886626308,
+    "g1_table2_ecoli": 0.0,
+    "g1_usual": 0.003033142553976173,
+    "g3": -0.0021173332078055773
+  },
+  "primary": "lower_median_fold_best_epoch",
+  "records_sha256": {
+    "g1_table2_bacillus": "e720d392415ffc4c22a41bc380dbd1d084db00dd700677d749732cf5cf3e79eb",
+    "g1_table2_ecoli": "a542492f10e37b26f8f16a5732a3e9a1cc76b2081b2ded9b290bd98394417355",
+    "g1_usual": "52368f95ca7b53992e1ef4ee8877de6a434f9db74ceabacc43fc134c6a4aa1de",
+    "g3": "2a54f3f93c9cad9b5b98390243bb4a54aefb36a37e85339a05693f1a92e22fc9"
+  },
+  "rule_sha256": "ea8f286429c90a0a8c275a25ef601e65e4eb5bba259caf1ef245cb5176803a4a",
+  "schema_version": 1,
+  "sensitivity": "max_fold_best_epoch",
+  "test_used_for_selection": false
+}

@@ -1536,10 +1536,10 @@
       "configuration": "configs/epoch_rule_comparison_v1_measurement_release_v1.yaml",
       "exit_code_path": "logs/exit_code_epoch_rule_measure",
       "job_id": "epoch-rule-comparison-v1-measurement",
-      "last_checked_at_utc": "2026-12-03T01:24:26Z",
+      "last_checked_at_utc": "2026-12-03T09:41:20Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_epoch_rule_measure.log (waiter: logs/wait_epoch_rule_measure.log)",
-      "notes": "R-471 to R-475. Code commit bebe19b extracted and verified in both run folders (1,127 files); curves records, provisional records, and the release (fee133e2...) accepted per unit on the host; no earlier plan. 310 listed inner folds without early stopping, up to 50 epochs; no test file read. About 5 h at about one rerun per minute (R-487). Waiter pid 68223 started the launcher (pid 146550) at 01:15:32Z; boot-resume row epoch-rule-measure added. Waits for the stem normalization pilot worker (owner instruction); never shares the GPU.",
+      "notes": "R-471 to R-475. Code commit bebe19b extracted and verified in both run folders (1,127 files); curves records, provisional records, and the release (fee133e2...) accepted per unit on the host; no earlier plan. 310 listed inner folds without early stopping, up to 50 epochs; no test file read. About 5 h at about one rerun per minute (R-487). Waiter pid 68223 started the launcher (pid 146550) at 01:15:32Z; boot-resume row epoch-rule-measure added. Waits for the stem normalization pilot worker (owner instruction); never shares the GPU. Ended 04:27:46Z, exit 0; 310/310 reruns equal to stored curves; snapshots verified by SHA-256; decision: median stays primary (R-491). Boot-resume row removed.",
       "remote_process_id": 146550,
       "result_paths": [
         "/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/epoch_rule_comparison_v1/g3/plan_state.json",
@@ -1548,8 +1548,10 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-03T01:15:32Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/g1_local_v1",
+      "completed_at_utc": "2026-12-03T04:27:46Z",
+      "exit_code": 0
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
