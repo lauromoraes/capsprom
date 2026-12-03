@@ -13390,3 +13390,38 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   not tested. The 0.2 threshold and the epoch cuts are descriptive choices.
 - **Artifacts.** The script `cluster.py` is in the session scratchpad, outside the
   repository. Every number above can be recomputed from the inputs of R-500.
+
+## R-507 · 2026-12-03 · Restart with another batch order estimated: no better than a new seed
+
+- **Request (project owner, 2026-12-03, "E se reiniciarmos alterando as ordens dos
+  lotes?").** Following R-506, estimate whether restarting a late run with the same
+  initial weights and another batch order would avoid the late start. The estimate is
+  exploratory: it used only the inner validation curves of R-500, did no training, and read
+  no test file.
+- **Proxy.**
+  - The other folds of the same seed start from the same weights and differ in batch order
+    and in a fifth of the training data. They stand for "same weights, other batch order".
+  - Folds of other seeds of the same dataset stand for "new seed".
+  - For every late fold of Tuned CapsProm (G3), the share of each group that is late too is
+    taken, pooled over the datasets with at least 8 late folds. Late is defined as in R-506.
+- **Results.**
+
+  | Late again | Same weights, other batches | Other seed |
+  | --- | --- | --- |
+  | Start after epoch 3 (12 datasets) | 0.58 | 0.55 |
+  | Start after epoch 5 (6 datasets) | 0.35 | 0.31 |
+
+  - After epoch 5, per dataset (same weights / other seed): Chlamydophila pneumoniae
+    0.36 / 0.41, Corynebacterium glutamicum 0.47 / 0.38, E. coli σ70 0.34 / 0.30, Bacillus
+    subtilis (CNNProm set) 0.36 / 0.26.
+- **Reading.**
+  - Keeping the weights is slightly worse than a new seed, as the small initialization
+    effect of R-506 implies. Neither restart escapes the dataset's own rate.
+  - The proxy is optimistic for a pure reshuffle: here the data also change. With identical
+    data, a reshuffled run should resemble the first one more.
+  - Separating batch order from data would need training, such as a small G3 pilot with
+    fixed weights and several batch orders on two or three late-start datasets, under its
+    own contract. It is not proposed ahead of the stem normalization pilot (F1, R-485),
+    which targets the cause.
+- **Artifacts.** The script `reshuffle.py` is in the session scratchpad, outside the
+  repository. Every number above can be recomputed from the inputs of R-500.
