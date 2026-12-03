@@ -13522,3 +13522,22 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   seeds. The 0.2 threshold is descriptive.
 - **Artifacts.** The script `stem_late.py` is in the session scratchpad, outside the
   repository, with a copy in `/tmp` on bioserver03.
+
+## R-510 · 2026-12-03 · F1 learning-rate pilot contract drafted and approved
+
+- **Request and approval (project owner, 2026-12-03).** "Rascunhe o contrato da taxa com F1",
+  then "Approve it" for the design and decision rule as drafted. It follows R-509: under F1 at
+  the lock rate, the small datasets start late more often than without F1, and at twice the
+  rate much less.
+- **Contract.** `configs/capsprom_f1_rate_pilot_v1.yaml` 0.1.0, status
+  design_approved_execution_blocked; training and test gates closed.
+  - Arms: F1 at 1, 2 and 4 times each lock's learning rate; nothing else changes.
+  - Datasets: C. pneumoniae, C. glutamicum, B. subtilis of CNNProm and B. amyloliquefaciens
+    (late start), B. subtilis 168 and P. putida KT2440 (controls); none RegulonDB-derived.
+  - New seeds 52 to 61, 5 inner folds: 900 fits, about 5 to 10 h on bioserver03.
+  - Primary measure: late starts (validation MCC first reaching 0.2 after epoch 5, or never).
+  - A factor passes if it reduces late starts on the four late datasets (exact one-sided
+    McNemar, p < 0.05), adds no collapse, and keeps every dataset's median paired MCC drop
+    within 0.01. The smallest passing factor is proposed; otherwise the lock rate stays. A
+    change needs its own contract.
+- **Pending.** The runner and its tests, then a bounded release for bioserver03.
