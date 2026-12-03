@@ -14686,3 +14686,27 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
     - orthogonal votes leave no learned vote scale.
     Proposed: scale by the square root of the kept count per row, consider a learned gain per class for W2 and W3, and add the pre-squash norm and the saturation share as diagnostics. Not yet decided.
 - **State.** No contract was approved. No release, gate, dataset or split changed. Nothing was trained.
+
+## R-563 · 2026-12-03 · Pilot W: F1 over kept capsules, saturation diagnostics, vote-scale measurement
+
+- **Decisions (project owner, 2026-12-03, "Aplique a 1 e a 3 e meça ‖û‖/‖u‖").**
+  - In W1 and W3, the F1 vote scaling divides by the square root of the capsules kept in each row. At θ 0.9, 35% to 64% of the capsules are zeroed, and dividing by the full primary count would add a per-row loss of vote scale to the pruning.
+  - Every arm reports the pre-squash class sum ‖s_j‖ and the saturation shares.
+- **Measurement.** bioserver03, CPU only, alongside the running refit v2. No training, no test row, 256 training rows per dataset. Output: `/mnt/nupeb/dprom/capsprom_g3_redundancy_diag/pilot_w_vote_scale/result.json` (`f2048860…`), script `vote_scale.py` (`060c15bb…`), not in the repository.
+  - Checkpoints:
+    - the refit v2 inner-fold best checkpoints at fold 0 (F1, twice the lock rate). Only *C. pneumoniae* had them yet: 10 seeds;
+    - the v1 strategy-A finals of the three locks: 10 seeds each.
+  - The lock vote matrices contract strongly. Their median singular value is 0.013 to 0.016. The median ‖û‖/‖u‖ over active capsules is 0.16 under F1 (*C. pneumoniae*) and 0.02 to 0.03 without F1.
+  - The pre-squash class sums sit near the margin targets, at medians of about 2 to 2.8 for the larger class and 0.26 to 0.33 for the smaller one.
+  - Each vote matrix was then replaced by its nearest matrix with orthonormal rows (polar factor), without retraining:
+    - under F1, the sums rise to 8.5 and 3.6;
+    - without F1, to 34–59 and 11–24;
+    - both class capsules saturate (lengths above 0.95 in 65% to 100% of cases).
+  - Orthogonal votes therefore remove the contraction the locks rely on to keep the wrong class short.
+- **Contract.** `configs/modeling_pilot_w_v1.yaml` updated:
+  - `architecture.pruning.routing_effect`;
+  - `orthogonal_votes.vote_scale_measurement`;
+  - the saturation diagnostics;
+  - open question 5, on a learned gain per class for W2 and W3 and its start value: 1, or the measured 0.16.
+  Still a draft with every gate closed. Questions 3 to 5 are open.
+- **State.** No release, gate, dataset or split changed. Nothing was trained. The refit v2 GPU run was not touched.

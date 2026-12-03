@@ -8,7 +8,7 @@ contract:
   version: 0.1.0
   status: draft_pending_owner_review
   drafted_on: '2026-12-03'
-  research_log: R-356, R-441, R-457, R-461, R-560, R-562
+  research_log: R-356, R-441, R-457, R-461, R-560, R-562, R-563
   findings: F-223
   confirmatory_use_enabled: false
   state_file: none
@@ -115,12 +115,29 @@ architecture:
       the rule is the vectorized "any larger similar capsule" form, the upper bound of the
       greedy OrthCaps loop used by F-223; it can zero a capsule whose larger neighbour is itself
       zeroed, which the greedy loop would keep
-    routing_effect: zeroed capsules cast zero votes, so dynamic routing and the F1 vote scaling still count them in the vote mass (inverse_sqrt of the full primary count)
+    routing_effect: >-
+      zeroed capsules cast zero votes; the F1 vote scaling divides the coupled sum by the square
+      root of the capsules kept in that row, not of the full primary count (owner decision,
+      R-563), so pruning acts as a selection, as the OrthCaps removal of capsules does, and not
+      also as a per-row loss of vote scale (35% to 64% of the capsules are zeroed at theta 0.9)
   orthogonal_votes:
     what: every vote transform W_ij (primary_dim x 16) of DynamicRoutingCapsules constrained to orthonormal rows, so each vote has the norm of its primary capsule
     how: torch.nn.utils.parametrizations.orthogonal(orthogonal_map="householder") on the [input_capsules, 2, primary_dim, 16] weight, a batch of matrices (checked on 2026-12-03, deviation from W W^T = I below 1e-6)
     parameters: the stored tensor keeps its shape, so trainable counts equal W0; the free dimension per matrix drops by primary_dim (primary_dim + 1) / 2
     vote_scale: F1 inverse_sqrt kept on top
+    vote_scale_measurement: >-
+      pre-run measurement (R-563; CPU, no training, 256 training rows;
+      /mnt/nupeb/dprom/capsprom_g3_redundancy_diag/pilot_w_vote_scale/result.json f2048860...,
+      script vote_scale.py 060c15bb...). The learned vote matrices of the locks contract strongly:
+      median singular value 0.013 to 0.016, and ||u_hat|| / ||u|| over active capsules has a
+      median of 0.16 on the C. pneumoniae refit v2 inner-fold checkpoints (F1, 10 seeds, fold 0)
+      and 0.02 to 0.03 on the v1 finals of the three locks (no F1). The pre-squash class sums sit
+      near the margin targets (larger class about 2 to 2.8, smaller 0.26 to 0.33 at the medians).
+      Replacing each vote matrix by its nearest matrix with orthonormal rows, without retraining,
+      raises them to 8.5 and 3.6 under F1 (C. pneumoniae) and to 34 to 59 and 11 to 24 without
+      F1: both class capsules saturate (lengths above 0.95 in 65% to 100% of cases). Orthogonal
+      votes therefore remove the contraction the locks rely on; see open question 5. E. coli and
+      P. putida had no refit v2 checkpoint at fold 0 yet.
   code: >-
     two optional settings of CapsProm and DynamicRoutingCapsules (pruning_threshold: None or a
     float; orthogonal_votes: bool), default off so every existing model and state hash is
@@ -151,6 +168,7 @@ measures:
     - coupling deviation from 1/2 (R-461) for every arm
     - "cross-type pruning, measured only (owner answer to open question 2): for W1 and W3, the share of primary capsules that the all-pairs OrthCaps rule would zero beyond the same-type rule (a capsule kept by the same-type rule that a larger-norm capsule of another type exceeds at cosine theta), per row; computed without gradient on the validation rows of the best checkpoint, changes no forward pass"
     - mean vote norm against primary norm (W2, W3: equal by construction)
+    - pre-squash class sum norm ||s_j|| per class, and the saturation shares (class lengths above 0.95; rows whose larger class length stays below 0.9), for every arm (owner decision, R-563)
 
 decision:
   delta_mcc: 0.01
@@ -183,6 +201,13 @@ open_questions:  # to be answered by the owner before approval
   4_host: >-
     homegpu01 after pilot U, or bioserver03 when free; never at the same time as another run on
     the same GPU (configs/capsprom_remote_usage_policy_v4.yaml)
+  5_vote_gain: >-
+    W2 and W3: keep the orthogonal votes as published (no gain), or add one learned gain per class
+    on the coupled sum (s_j -> g_j s_j, 2 parameters, as pilot S added to S1g and S2g), to separate
+    the direction of the votes (OrthCaps) from their scale; and if a gain is added, its start value
+    (1, or the measured median vote ratio 0.16 so the first epoch starts near the lock scale).
+    Measured: without a gain, the lock weights made orthogonal saturate both classes
+    (orthogonal_votes.vote_scale_measurement)
 
 pending:
   - owner answers to open_questions and design and contract approval
