@@ -13425,3 +13425,46 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
     which targets the cause.
 - **Artifacts.** The script `reshuffle.py` is in the session scratchpad, outside the
   repository. Every number above can be recomputed from the inputs of R-500.
+
+## R-508 · 2026-12-03 · Late start of Tuned CapsProm tracks training size
+
+- **Request (project owner, 2026-12-03).** Check whether the late start of Tuned CapsProm
+  (G3, R-506) follows training set size: late start is counted in epochs, and a small set
+  makes few optimizer steps per epoch. The check is exploratory: it used the inner curves of
+  R-500, the training-file sizes, and the locked configurations; it did no training and read
+  no test file.
+- **Data.** For each of the 36 G3 datasets: positives plus negatives from the name of its
+  training file in `data/interim/prokaryotic_orig_common_training_v2/`; batch size and
+  learning rate from `manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json`;
+  steps per epoch = ceil(0.8 × training size / batch size). Late is defined as in R-506.
+- **Results.** Spearman correlations of the per-dataset late rate:
+
+  | Against | Start after epoch 3 | Start after epoch 5 |
+  | --- | --- | --- |
+  | Training size | −0.72 (p < 0.0001) | −0.67 |
+  | Steps per epoch | −0.73 | −0.66 |
+  | Batch size | −0.04 (p = 0.80) | −0.08 |
+  | Learning rate | +0.40 (p = 0.017) | +0.42 |
+
+  - The late datasets are the smallest: Chlamydophila pneumoniae (646 rows, 17 steps per
+    epoch), Corynebacterium glutamicum (906, 23), Bacillus subtilis of CNNProm (1,098, 28).
+    Above about 5,000 rows only Pseudomonas putida KT2440 starts late (24 % after epoch 3).
+  - In steps, late datasets start after about 85 to 156 updates (median start epoch × steps
+    per epoch); large datasets start at epoch 1, which holds 50 to 450 steps.
+- **Reading.**
+  - The late start appears largely to be a matter of counting time in epochs: Tuned
+    CapsProm seems to need on the order of 100 updates to leave the one-class start,
+    whatever the dataset. This explains why new seeds or batch orders keep each dataset's
+    rate (R-506, R-507).
+  - Cheap remedies to test: a smaller batch on small sets, or a minimum number of steps,
+    not epochs, before early stopping and epoch selection. Stem normalization (F1, R-485)
+    could shorten the start itself. No change is proposed here.
+- **Caveats.**
+  - Epochs give no resolution on large sets: start at epoch 1 means at most one epoch, so
+    the step comparison is indicative only.
+  - Size is confounded with noise and source; small sets are mostly CDBProm. The learning
+    rate correlation may come from tuning.
+  - Exceptions: Klebsiella pneumoniae (2,124 rows) never starts late; Helicobacter pylori
+    (1,130 rows) rarely, starting at about 45 steps; P. putida is late despite its size.
+- **Artifacts.** The script `size.py` is in the session scratchpad, outside the repository.
+  Every number above can be recomputed from the inputs listed under Data.
