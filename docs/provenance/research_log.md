@@ -12795,3 +12795,17 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `manifests/remote_jobs.json` as `waiting_for_gpu`. A row in the boot-resume table
   (R-448) is added once the launcher is running.
 - **State.** Nothing trains yet. No test partition was read.
+
+## R-477 — 2026-12-02: Weight decay and one-cycle pilots proposed
+
+At the owner's request ("Desejo realizar 2 pilotos. Um para AdamW e outro para OneCycle (este com todas as 50 épocas)"), `specs/training_protocol_pilots_proposal.md` drafts two training protocol pilots.
+
+- **Shared design.** The recon pilot trio (R-449), s20 and s47 at B = 0, inner fold 0, seeds 42 to 44, on homegpu01 after the stem normalization pilot readout (R-463, R-464), whose stem choice every arm carries.
+- **Weight decay pilot (AdamW).** Adam with no decay against AdamW at 1e-4, 1e-3, and 1e-2, under the current epoch rule: 72 fits, about 40 min, rough.
+- **One-cycle pilot.** `fixed-50` and `onecycle-50` (all 50 epochs, no early stop) and `fixed-es` (the current protocol as reference): 54 fits, about 50 min, rough. It chooses no epoch rule; that stays with the epoch-rule comparison (R-472, R-475).
+- **Decision rules.** Fixed in the spec before any score: a change is proposed for the protocol only if it has no collapse and its median seed-mean paired difference beats the seed noise floor; validation only, no test file.
+- **Open questions.** The order of the two pilots, and whether a combination pilot precedes adopting both. Nothing was approved, run, or committed.
+
+## R-478 — 2026-12-02: Weight decay pilot runs before the one-cycle pilot
+
+The owner answered question 1 of `specs/training_protocol_pilots_proposal.md` (R-477) with "AdamW primeiro": the weight decay pilot runs first, then the one-cycle pilot, both after the stem normalization pilot readout (R-463, R-464). Question 2 (a combination pilot before adopting both) stays open. Nothing was approved, run, or committed.
