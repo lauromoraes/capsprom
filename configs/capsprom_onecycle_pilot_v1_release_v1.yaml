@@ -1,12 +1,14 @@
 # Training release for configs/capsprom_onecycle_pilot_v1.yaml version 0.2.0 (one-cycle
-# pilot on bioserver03; logs R-499, R-501). It opens only training_enabled of that contract,
+# pilot on bioserver03; logs R-499, R-501, R-502). It opens only training_enabled of that contract,
 # through scripts/run_onecycle_pilot.py run --release <this file>.
 release:
   name: capsprom-onecycle-pilot-v1-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
+  authorized_on: '2026-12-03'
+  authorization_source: explicit_owner_instruction "Autorizar e lançar" (R-502)
   drafted_on: '2026-12-03'
-  research_log: R-501
+  research_log: R-501, R-502
 
 scope:
   contract: configs/capsprom_onecycle_pilot_v1.yaml
@@ -73,5 +75,5 @@ analysis_after_return: >-
   protocol version, with the epoch-rule comparison in hand; nothing here reads a test partition.
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
   test_evaluation_enabled: false
