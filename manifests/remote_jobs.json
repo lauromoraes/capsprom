@@ -1609,19 +1609,22 @@
       "configuration": "configs/capsprom_f1_rate_pilot_v1_release_v1.yaml",
       "exit_code_path": "logs/exit_code",
       "job_id": "capsprom-f1-rate-pilot-v1",
-      "last_checked_at_utc": "2026-12-03T14:05:00Z",
+      "last_checked_at_utc": "2026-12-03T19:55:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_f1.log",
-      "notes": "R-510 to R-514. F1 learning-rate pilot, contract 0.1.0 (affd4175...), release v1 (1c8fe1e3...). Code commit 8f74858 extracted as an LF git archive and verified (1,151 files). The six training files and fold manifests copied on the host from the G3 study run folder; the stem pilot readout pin copied from its run folder (df0633e7...). Dry check passed; plan_state.json 5658d9c6... with 180 units. 900 fits of validation folds of train(D), seeds 52 to 61; no test file.",
+      "notes": "R-510 to R-514. F1 learning-rate pilot, contract 0.1.0 (affd4175...), release v1 (1c8fe1e3...). Code commit 8f74858 extracted as an LF git archive and verified (1,151 files). The six training files and fold manifests copied on the host from the G3 study run folder; the stem pilot readout pin copied from its run folder (df0633e7...). Dry check passed; plan_state.json 5658d9c6... with 180 units. 900 fits of validation folds of train(D), seeds 52 to 61; no test file. Ended 19:49:09Z, exit 0; 900/900 fold jobs completed, none failed, no collapse. Readout run on the host; plan, MLflow store, readout, log and the 1,800 fold state files returned to outputs/remote_snapshots/capsprom_f1_rate_pilot_v1/ with hashes checked (plan f71fa1dc..., MLflow 33ae0f14..., readout 04ebc213...); checkpoints left on the host. Readout: propose F1-x2 (R-538).",
       "remote_process_id": 161164,
       "result_paths": [
         "outputs/capsprom_f1_rate_pilot_v1/plan_state.json",
-        "outputs/capsprom_f1_rate_pilot_v1/mlflow.db"
+        "outputs/capsprom_f1_rate_pilot_v1/mlflow.db",
+        "outputs/capsprom_f1_rate_pilot_v1/readout.json"
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-03T14:01:05Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/capsprom_f1_rate_pilot_v1"
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_f1_rate_pilot_v1",
+      "completed_at_utc": "2026-12-03T19:49:09Z",
+      "exit_code": 0
     },
     {
       "checkpoint_paths": [

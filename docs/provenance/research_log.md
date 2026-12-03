@@ -13974,3 +13974,42 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Transfer.** The tree of `111fc70` was sent to `/home/lauro/capsprom_runs/capsprom_dropout_pilot_v1` as an LF git archive and verified file by file (1,161 files; `SNAPSHOT_COMMIT`). The six trio files were copied on the host from the strong weight decay pilot's run folder and match the materialization record. No test file, no RegulonDB-derived row.
 - **Dry check.** On the host, without training: `load_pilot` passes (contract `7cd9a6c3…`), `run` refuses to start without a release, and CUDA sees the GTX 1080. The GPU held no other process.
 - **Launch.** The launch script `run_dp.sh` (`3047db15…`) was checked by hash on the host and started with `setsid nohup` at 19:10:22Z (PID 3136); the exit code goes to `logs/exit_code`. A first attempt at 19:10:09Z stopped at the hash check, because the expected value had a stray prefix, and started nothing. 72 fits; about 40 min expected. Registry entry `capsprom-dropout-pilot-v1`.
+
+## R-538 · 2026-12-03 · F1 learning-rate pilot: complete and read out; twice the rate is proposed
+
+- **End.** The run on bioserver03 ended at 19:49:09Z with exit code 0, about 5 h 48 min after
+  launch (R-514): 900 of 900 fold jobs completed in 180 units, none failed.
+- **Readout.** `scripts/run_f1_rate_pilot.py readout` on the host, with the decision rule of
+  contract 0.1.0 (R-510); validation folds of train(D) only, no test file. The plan
+  (`f71fa1dc…`), MLflow store (`33ae0f14…`), readout (`04ebc213…`), log (`72d6ab7f…`) and the
+  1,800 fold state files were returned to `outputs/remote_snapshots/capsprom_f1_rate_pilot_v1/`
+  with hashes checked; the checkpoints stay on the host. Registry entry
+  `capsprom-f1-rate-pilot-v1`, status completed.
+- **Late starts (validation MCC first reaches 0.2 after epoch 5), folds of 50.**
+
+  | Dataset | F1 × 1 | F1 × 2 | F1 × 4 |
+  | --- | --- | --- | --- |
+  | C. pneumoniae | 40 | 30 | 30 |
+  | C. glutamicum | 44 | 13 | 2 |
+  | B. amyloliquefaciens | 44 | 3 | 0 |
+  | B. subtilis (CNNProm set) | 0 | 0 | 0 |
+  | B. subtilis 168, P. putida (controls) | 0 | 0 | 0 |
+
+  No collapse in any arm.
+- **Decision rule.**
+  - F1 × 2 against F1 × 1: 90 late starts removed, 8 added, exact one-sided McNemar
+    p = 5.4e-19; no added collapse; the median paired MCC difference is at worst −0.0075
+    (B. subtilis 168), within −0.01. It passes.
+  - F1 × 4: 102 removed, 6 added, p = 6.3e-24, but the median MCC drops by more than 0.01 on
+    C. pneumoniae (−0.032) and B. subtilis 168 (−0.021). It fails.
+  - **Proposed: F1 × 2**, the smallest passing factor.
+- **Other readings.**
+  - The median best epoch falls with the rate: on C. pneumoniae 42.5, 29 and 25 at × 1, × 2
+    and × 4. At × 2 it is 29 or less everywhere, so the 50-epoch ceiling noted after R-509 no
+    longer binds there.
+  - C. pneumoniae, the smallest set, still starts late in 30 of 50 folds at × 2 and × 4.
+  - B. subtilis of the CNNProm set does not start late under F1 even at the lock rate,
+    unlike G3 without F1 (R-506).
+- **Consequence (contract).** The proposal changes the G3 training rate. The owner chooses
+  between a refit at the locks and a new search under a new contract; the test step stays
+  closed until those fits exist (R-442). Nothing has been changed in the protocol yet.
