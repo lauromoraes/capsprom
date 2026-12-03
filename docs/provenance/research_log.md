@@ -14301,3 +14301,30 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `make check` passed: 1,211 tests, 1 skipped.
 - **State.** No release and no run exist. The epoch selection, final-fit and test gates
   stay closed (R-442).
+
+## R-545 · 2026-12-03 · Pilot U: contract drafted
+
+- **Request (project owner, 2026-12-03, "Redija o contrato do piloto U").**
+  `configs/modeling_pilot_u_v1.yaml`, version 0.1.0, drafted from
+  `specs/oriented_rc_capsule_proposal.md` with the owner decisions of R-535, on the form of
+  the pilot R contract. Status `drafted_awaiting_owner_approval`; every gate is closed.
+- **Design.** The pilot R trio at its G3 locks (trials 34, 33, 28); arms U0 (lock), U1 (pilot
+  R's R2), U2 (signed head, `b = 8`, oriented bias) and U3 (U2 with `β = 0`); seeds 42 to 46;
+  300 fits on bioserver03, about 2.3 h, rough. Odd primary channels are rounded up for the RC
+  arms, as in pilot R. Sizes are reported, not matched: U2 has 0.50 to 0.54 of the lock's
+  parameters, 16 more than U3.
+- **Training changes in every arm.** F1 (R-485) and twice each lock's learning rate, as in the
+  G3 refit v2 (R-538, R-544): 0.0014046, 0.0013024 and 0.0012018.
+- **Readings and rule.** Primary U2 − U1; secondary U2 − U3, U1 − U0, collapses and late
+  starts per arm. The diagnostics of spec section 5, including the −10 symmetry diagnostic,
+  whose PWM is built from training rows before any validation label is read. Decision rule of
+  spec section 6 with δ = 0.01; nothing is promoted to the lock.
+- **Open questions for the owner.**
+  1. Rate. R-541 lists pilots U and V with the global line (s20, s47), but pilot U runs the
+     local locks; the draft doubles each lock's rate instead.
+  2. The threshold for "`||β||` near 0", left open in the spec; the draft sets a median
+     below 0.05.
+  3. The order against the G3 refit v2 on the same host. The draft forbids sharing the GPU.
+- **Checks.** `tests/test_modeling_pilot_u_v1.py` covers the pins, the doubled rates, the arm
+  sizes against the models and the closed gates.
+- **State.** No runner, release or run exists. The test step stays closed (R-442).

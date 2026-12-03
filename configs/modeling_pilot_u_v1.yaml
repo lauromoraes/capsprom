@@ -1,0 +1,180 @@
+# Modeling pilot U: an oriented RC capsule head (signed tied routing with one strand-breaking
+# vector per class) against the unconstrained oriented RC head of pilot R, at the local G3 locks
+# of the pilot R trio, under F1 at twice each lock's learning rate. Design approved by the owner
+# (R-535); this contract is drafted and not approved (R-545); every gate is closed.
+# Spec: specs/oriented_rc_capsule_proposal.md. Built on the form of configs/modeling_pilot_r_v1.yaml;
+# nothing is re-tuned. tests/test_modeling_pilot_u_v1.py checks the pins, the arm sizes, and the gates.
+contract:
+  name: modeling-pilot-u-v1
+  version: 0.1.0
+  status: drafted_awaiting_owner_approval
+  drafted_on: '2026-12-03'
+  design_approved_on: '2026-12-03'
+  design_approval_log: R-535 ("Aceito as recomendações das seis perguntas")
+  research_log: R-434, R-439, R-523, R-531, R-532, R-533, R-535, R-537, R-545
+  specification: >-
+    specs/oriented_rc_capsule_proposal.md (sections 3 to 7, with the owner decisions of R-535);
+    specs/capsprom_reproduction.md (DNA-specific extension boundary: strand mechanisms enter only
+    as a separately versioned ablation); specs/modeling_methodology.md (M-10, M-17)
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen: does one strand-breaking vector per class (U2) match the unconstrained
+    oriented RC head (U1)? Promotes nothing to the lock and selects nothing for the primary
+    contrasts.
+  architecture_source: >-
+    RC-equivariant networks with "+1/-1" irreps (Mallet and Vert 2021, NeurIPS); RC parameter
+    sharing (Shrikumar, Greenside, Kundaje 2017); dynamic routing (Sabour, Frosst, Hinton 2017).
+    The signed tied head and the oriented readout bias are this project's design (closest
+    mechanism: learned biases that break an equivariance, R-533).
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  precedent: configs/modeling_pilot_r_v1.yaml
+  precedent_sha256: cf67759fd3bdf233777f04e133389811c8e16dad3d41e34ba3272795b917b97c
+  precedent_decide: outputs/remote_snapshots/modeling_pilot_r_v1/decide.json
+  precedent_decide_sha256: b89e69addad81fef39ecbb77020373f4922b50053805cccb7112e08632a9da20
+  stem_choice: configs/capsprom_stem_norm_pilot_v1.yaml
+  stem_choice_sha256: d6bbcc24b7b1cdb153c5356d15de5bd19ddbbaa2b3b6efe130150b5870f7fac9
+  stem_choice_readout: outputs/remote_snapshots/capsprom_stem_norm_pilot_v1/readout.json
+  stem_choice_readout_sha256: df0633e7eb75a3ca600657c655f718b592a918777fb207586fcb6cbe7b424bfe
+  rate_choice: configs/capsprom_f1_rate_pilot_v1.yaml
+  rate_choice_sha256: affd4175cf9db6aef1f7535f7e4b9c06354b8bbbac2b63e88809d6bf1686cf23
+  rate_choice_readout: outputs/remote_snapshots/capsprom_f1_rate_pilot_v1/readout.json
+  rate_choice_readout_sha256: 04ebc213fae6badcc60cbdeace62935b3a0b54a196bf1247697ce5eccae1ac72
+  g3_refit_contract: configs/capsprom_g3_local_final_v2.yaml
+  g3_refit_contract_sha256: 741890557db76e2bc72f49c515393582ce5de8a53cf33b99601d993584720724
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: >-
+    capsprom.modeling_pilot_u on the pilot R pattern (scripts/run_modeling_pilot_u.py prepare,
+    run, decide, diagnose); a fold job is a G3 trial fit with the arm's model through
+    ReconFit.adjust. Not yet written.
+  output_root: outputs/modeling_pilot_u_v1
+  tracking_uri: sqlite:///outputs/modeling_pilot_u_v1/mlflow.db
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  training_changes:  # every arm, through the engine config, as in the G3 refit v2 (R-539, R-544)
+    vote_scaling: inverse_sqrt (F1, R-485)
+    learning_rate: 2 x the lock's learning rate (R-538, R-541)
+  hyperparameters: batch_size and every other value of each dataset's lock; no arm is tuned
+  u0_rerun: U0 is the lock under the training changes, run here so every arm shares one code path and one host
+  datasets:
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial: 34, lock_learning_rate: 0.0007023, learning_rate: 0.0014046}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 33, lock_learning_rate: 0.0006512, learning_rate: 0.0013024}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 28, lock_learning_rate: 0.0006009, learning_rate: 0.0012018}
+  datasets_note: >-
+    the pilot R trio (R-535, question 1). Every CNNProm E. coli negative is an opposite-strand
+    CDS window (F-129); that set is where the antisense-CDS expectation of the diagnostics can
+    be checked.
+  arms: [U0, U1, U2, U3]
+  seeds: [42, 43, 44, 45, 46]
+  folds: [0, 1, 2, 3, 4]
+  fits: 300
+  cost_estimate: about 2.3 h on one RTX 3060, scaled from pilot R (225 fits in 1 h 43 min); rough
+  order: after the strong weight decay, dropout, and revised residual block pilots, and before pilot V (R-535, R-543)
+  host:
+    all_datasets: bioserver03
+    device: cuda
+    storage: /mnt/nupeb/dprom
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
+    gpu_sharing: never with another run, including the G3 refit v2 on the same host
+
+arms:
+  U0: {model_name: capsprom_basic, capsule: lock, role: anchor (the G3 lock under the training changes)}
+  U1: {model_name: capsprom_rc, head: oriented, capsule: lock with even primary_channels, role: unconstrained oriented reference (pilot R's R2)}
+  U2: {model_name: capsprom_rc, head: signed, rc_minus_dims: 8, oriented_bias: true, capsule: U1, role: the variant}
+  U3: {model_name: capsprom_rc, head: signed, rc_minus_dims: 8, oriented_bias: false, capsule: U1, role: invariant control (U2 with beta fixed at 0)}
+  not_run: >-
+    RC augmentation (pilot R's R1) and post-hoc conjoining remove orientation by design, the
+    wrong prior for oriented labels (spec section 4).
+
+architecture:
+  code: src/capsprom/models/capsprom_rc.py (R-537; tests/test_capsprom_rc.py checks the identities)
+  common: unpadded stem convolution and ReLU, no batch normalization; 2 class capsules of dimension 16; margin loss 0.9, 0.1, 0.5; decoder disabled; reconstruction weight 0; score a_1 / (a_0 + a_1), argmax decision
+  body: the RC-shared stem and primary capsules of pilot R; an RC of the input permutes the primary capsules (+, c, t) <-> (-, c, T-1-t)
+  signed_head: >-
+    routing weights of the mirrored capsules tied as W(-, c, T-1-t) = D W(+, c, t), with
+    D = diag(+1 x 8, -1 x 8) on the class pose, so s(RC x) = D s(x); with beta = 0 the class
+    lengths, and the score, are exactly RC-invariant
+  oriented_bias: >-
+    one vector beta_j per class in the 8 "-1" components, added to the final routing sum
+    before the squash (v_j = squash(s_j + beta_j)), not inside the routing iterations;
+    initialized at 0; the only strand-breaking parameter of U2
+  odd_primary_channels: rounded up to the next even number for U1 to U3, as in pilot R (R-340); C. pneumoniae 13 -> 14, iPro-MP 15 23 -> 24
+  grid_condition: (81 - convolution_kernel + 1 - primary_kernel) divisible by primary_stride; met by all three locks
+
+parameter_matching:
+  primary_reading: unmatched; counts reported (R-535, question 6). U1 and U2 share the body, so the primary reading does not compare capacities of the body.
+  counts:  # trainable parameters at seed-independent shapes
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: {U0: 818479, U1: 585597, U2: 440237, U3: 440221}
+    cnnprom-ecoli-sigma70.orig-common-v1: {U0: 1172096, U1: 811840, U2: 586064, U3: 586048}
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {U0: 1294456, U1: 868544, U2: 675024, U3: 675008}
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed); the reading is U2 - U1
+  secondary:
+    - U2 - U3 (orientation that one vector per class recovers)
+    - U1 - U0 (pilot R's R2 reading under F1 at twice the rate)
+    - collapses per arm (a fold whose best validation MCC is below 0.05, R-485)
+    - late starts per arm (validation MCC first reaches 0.2 after epoch 5, R-509), descriptively
+  reported: [parameter_count, best_epoch, epochs_completed, training_time]
+  pairing: (dataset, seed)
+  diagnostics:  # best checkpoint of each fold, validation folds of train(D) only
+    - beta_norm and the share of the oriented term 2<s_j-, beta_j> / ||s_j + beta_j||^2, by class (U2)
+    - the R-430 diagnostic (mean score of each row against its RC) for U1 and U2
+    - position maps of the oriented term <s_j-, beta_j>, exactly additive over primary capsules, by class, averaged over validation rows (U2)
+    - minus-10 symmetry against the oriented term (U2), below
+  minus_10_symmetry:
+    score: >-
+      for each positive validation row, the strand symmetry of its -10 region: the sigma70 -10
+      PWM match of the window and of its RC at the 18 bp offset (Warman et al. 2021)
+    pwm: built from the training rows of train(D) of each unit before the run reads any validation label; fixed in the runner's prepare step and hashed in the plan
+    against: abs(<s-, beta>) summed over classes
+    expectation: a negative rank correlation (Spearman), stated before the run
+  expectations_stated_before_the_run:
+    - positives carry oriented mass at the -35 box and the initiation site more than at the -10 box
+    - CNNProm E. coli negatives show a broad antisense-CDS signal (F-129)
+
+decision:
+  delta_mcc: 0.01
+  rule: >-
+    U2 is kept as the interpretive variant of the RC family if, on all three datasets, the
+    median over seeds of the paired difference U2 - U1 is at least -delta, and the median over
+    folds and seeds of ||beta|| (over both classes) is not near 0; otherwise pilot U is an
+    exploratory null, like pilot R. A difference equal to -delta within 1e-12 reaches it.
+  beta_near_zero: median ||beta|| of U2 below 0.05 (a draft value; open question 2)
+  promotes_to_lock: false
+  use_beyond_these_datasets: needs a separate owner decision
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+open_questions:  # for the owner, before approval
+  - >-
+    1. Learning rate. R-541 lists pilots U and V with the global line (s20 and s47), but pilot
+    U runs the local G3 locks of the pilot R trio (R-535). This draft applies the G3 refit
+    change instead: twice each lock's rate (R-538, R-544). Confirm.
+  - >-
+    2. Threshold for "beta not near 0". The spec leaves it open; the draft sets the median
+    ||beta|| of U2 below 0.05 as near 0. Alternative: compare with U3 through the score gap.
+  - >-
+    3. Host. bioserver03, as pilot R, which also runs the G3 refit v2 (about 10 to 15 h).
+    The draft forbids sharing the GPU; the owner sets the order between the two.
+  - 4. Owner approval of this contract.
+
+pending:
+  - the runner (prepare, run, decide, diagnose) with the -10 PWM and its tests
+  - an owner-authorized bounded release on the host
+
+execution_gates:
+  owner_design_approval: true
+  owner_contract_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false

@@ -12,7 +12,9 @@ pilot R trio (orig-common-v1); seeds 42 to 46; `b = 8` of 16; the decision rule 
 after the approved strong weight decay, dropout, and revised residual block pilots and before
 pilot V; the lock's widths for the RC arms. The design is approved. The model code and its
 tests exist (R-537); the diagnose step and the −10 symmetry diagnostic come with the runner.
-No contract or release exists, and every gate stays closed.
+The contract, `configs/modeling_pilot_u_v1.yaml`, is drafted and awaits the owner's
+approval (R-545); it adds F1 at twice each lock's learning rate to every arm. No runner or
+release exists, and every gate stays closed.
 
 ## 1. Question
 
