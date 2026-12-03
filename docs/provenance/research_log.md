@@ -14271,3 +14271,33 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** No code, release or run exists. `epoch_selection_enabled`,
   `final_fits_enabled` and `test_evaluation_enabled` stay false. The test step stays closed
   (R-442).
+
+## R-546 · 2026-12-03 · G3 refit driver implemented
+
+- **What.** `configs/capsprom_g3_local_final_v2.yaml` (R-544) runs through the stage-3
+  driver of v1: `scripts/run_g3_local_study.py final --contract
+  configs/capsprom_g3_local_final_v2.yaml --stage epochs|final|report`.
+- **Code.**
+  - `capsprom.g3_final.training_adjust` reads `changes_from_v1` from the contract. For v2 it
+    returns the engine-config change of the F1-x2 arm of the F1 learning-rate pilot:
+    vote_scaling inverse_sqrt and twice the lock's learning rate. For v1, which has no such
+    block, it returns none.
+  - The driver passes that adjust to every inner fit (`ReconFit.adjust`) and every final
+    fit.
+  - `load_final_stage` now checks every pin of the contract: the five of v1, plus the
+    predecessor, the stem choice and the rate choice of v2, with their two readouts.
+  - Under v2, `report` omits the seed-42 comparison with the search fits, because the fits
+    differ from the search by design. The two test stages refuse to run, because their
+    predictor does not yet apply the adjust; that waits for the test step's own contract.
+- **Host note.** The two pinned readouts are under `outputs/remote_snapshots/`, outside git.
+  The release must copy them to the run folder and check their hashes.
+- **Tests.** `tests/test_g3_local_final_v2.py` checks:
+  - the pins, and the refusal of a changed pin;
+  - that v2 equals v1 except for the declared changes;
+  - that only the approval gate is open;
+  - the adjust, which equals the pilot's `adjust_for("F1-x2")`;
+  - the refusal of an unreadable change;
+  - the driver wiring under v1 and v2, and the refusal of test scoring under v2.
+  `make check` passed: 1,211 tests, 1 skipped.
+- **State.** No release and no run exist. The epoch selection, final-fit and test gates
+  stay closed (R-442).

@@ -6,7 +6,9 @@
           the fits of this call across datasets.
   rerun-failed: R-121 rule 1; refits the missing folds of one failed trial of one dataset
           with its configuration and records the reason (search_enabled, as for search).
-  final:  stage 3 under configs/capsprom_g3_local_final_v1.yaml (R-305, R-306):
+  final:  stage 3 under configs/capsprom_g3_local_final_v1.yaml (R-305, R-306), or under
+          --contract configs/capsprom_g3_local_final_v2.yaml, the refit with F1 at twice the
+          lock rate (R-539, R-544):
           --stage epochs runs the per-seed inner folds (epoch_selection_enabled),
           --stage final the ready final fits (final_fits_enabled), --stage report trains
           nothing and adds the seed-42 comparison with the search fits; --stage test
@@ -81,9 +83,14 @@ def final(args: argparse.Namespace, root: Path) -> dict[str, object]:
     from capsprom import g3_final
 
     stage = g3_final.load_final_stage(root / args.contract, root)
+    adjust = g3_final.training_adjust(stage.contract)  # None under v1; F1 and the rate factor under v2
     if args.stage == "report":
         plan = g3_final.load_or_create_plan(stage)
+        if adjust is not None:  # the v2 fits differ from the search by design; no seed-42 check
+            return g3_final.plan_report(plan)
         return {**g3_final.plan_report(plan), "seed_42": g3_final.seed_42_comparison(stage, plan)}
+    if args.stage.startswith("test") and adjust is not None:
+        raise ValueError("test scoring under v2 needs a predictor built with the same adjust; not implemented")
     if args.stage == "test":
         from capsprom import g3_test
 
@@ -104,10 +111,10 @@ def final(args: argparse.Namespace, root: Path) -> dict[str, object]:
     release = stage.gate(gate, args.release)
     g3_final.prepare(stage, root)
     if args.stage == "epochs":
-        fit = g3_final.recon_inner_fit(stage, root, device=args.device, release_sha256=release)
+        fit = g3_final.recon_inner_fit(stage, root, device=args.device, release_sha256=release, adjust=adjust)
         plan = g3_final.run_epoch_selection(stage, fit, release_sha256=release, max_fits=args.max_fits)
     else:
-        fit = g3_final.recon_final_fit(stage, root, device=args.device, release_sha256=release)
+        fit = g3_final.recon_final_fit(stage, root, device=args.device, release_sha256=release, adjust=adjust)
         plan = g3_final.run_final_fits(stage, fit, release_sha256=release, max_fits=args.max_fits)
     return g3_final.plan_report(plan)
 

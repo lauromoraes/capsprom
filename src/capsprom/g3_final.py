@@ -8,11 +8,16 @@ the last epoch). The plan state is rewritten atomically after every fit, so a re
 completed fits. The two stages open through their own gates (`epoch_selection_enabled`,
 `final_fits_enabled`), each in the contract or in a release that opens it alone. No test
 file is read here.
+
+Contract v2 (configs/capsprom_g3_local_final_v2.yaml, R-539, R-544) refits the same locks
+with F1 and twice each lock's learning rate; `training_adjust` reads that change from the
+contract and applies it to every inner and final fit.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import statistics
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -58,7 +63,7 @@ def load_final_stage(contract_path: Path, root: Path, *, check_ledgers: bool = T
 
     contract = _load(contract_path)
     inherits = contract["inherits"]
-    for key in PINS:
+    for key in [k for k in inherits if f"{k}_sha256" in inherits]:  # PINS, plus the pilot pins of v2
         if sha256_file(root / inherits[key]) != inherits[f"{key}_sha256"]:
             raise ValueError(f"pinned file hash differs from the stage-3 contract: {inherits[key]}")
     study = load_local_study(root / inherits["study_contract"], root)
@@ -93,6 +98,33 @@ def load_final_stage(contract_path: Path, root: Path, *, check_ledgers: bool = T
         seeds=seeds,
         output_root=output_root,
     )
+
+
+def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
+    """The engine-config change of `changes_from_v1` (v2, R-539): F1 and a learning-rate factor.
+
+    None for a contract without that block (v1). The change is the F1-x2 arm of the F1
+    learning-rate pilot (R-538), applied to every inner and final fit.
+    """
+
+    changes = contract.get("changes_from_v1")
+    if changes is None:
+        return None
+    if str(changes["vote_scaling"]).split()[0] != "inverse_sqrt":
+        raise ValueError("changes_from_v1.vote_scaling must be inverse_sqrt (F1)")
+    match = re.match(r"(\d+(?:\.\d+)?) x the lock's learning rate", str(changes["learning_rate"]))
+    if match is None:
+        raise ValueError("changes_from_v1.learning_rate must read '<factor> x the lock's learning rate'")
+    factor = float(match.group(1))
+
+    from .f1_rate_pilot import arm_capsule
+
+    def adjust(config: Any) -> Any:
+        if config.model_name != "capsprom_basic":
+            raise ValueError("the G3 refit starts from the locked CapsProm")
+        return replace(config, capsule=arm_capsule(config.capsule), learning_rate=config.learning_rate * factor)
+
+    return adjust
 
 
 def load_or_create_plan(stage: FinalStage) -> dict[str, Any]:
