@@ -14211,3 +14211,27 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   v2 exists.
 - **State.** Every gate is closed. No code, release or run exists. The test step stays
   closed (R-442).
+
+## R-541 · 2026-12-03 · Twice the learning rate adopted for the global base configurations s20 and s47
+
+- **Decision (project owner, 2026-12-03, "Adotar a taxa dobrada também para s20 e s47").**
+  Under F1, the learning rate of the two base configurations of the global line, s20 and s47
+  of the E15 study (0.0005345 and 0.0007654 at B = 0), is doubled, as for the G3 locks
+  (R-538, R-539).
+- **Scope.**
+  - Pilots of the global line not yet run carry F1 at twice the s20 and s47 rates: the revised
+    residual block pilot (residual pilot v2, R-486), and pilots U and V. Their contracts name it
+    when drafted or revised. As for the optimizer and schedule (R-486), every arm carries it,
+    so no pilot is rerun because of it.
+  - Pilots already read out at the lock rate keep their decisions: weight decay (R-497, R-527),
+    one-cycle (R-504) and dropout (R-540). They compared arms at one common rate; the rate
+    change is not tested against them.
+  - Approved contracts and the E15 records are not edited; a new contract version names the
+    new rate.
+- **Evidence and its limit.** The F1 learning-rate pilot measured the G3 locks on six local
+  datasets (R-538). No fit of s20 or s47 has run at twice the rate under F1. Their pilots fit
+  the recon pilot trio (R-449), which includes C. pneumoniae (642 training rows), the smallest
+  late-start set, so the late start of R-506 and R-508 can occur there too. The first pilot
+  that runs s20 and s47 at the new rate reports its collapse and late-start counts against
+  the earlier F1 fits at the lock rate (dropout pilot, no-dropout arm, R-540), descriptively.
+- **State.** No file other than this log changed. The test step stays closed (R-442).
