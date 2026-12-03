@@ -14633,3 +14633,34 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   3. Whether to add a fifth arm with the full OrthCaps head, which would overlap pilot T.
   4. Host.
 - **State.** No contract, release, gate, dataset or split changed. The model settings and the runner are not written.
+
+## R-561 · 2026-12-03 · Pilot U: launched on homegpu01
+
+- **Transfer.**
+  - **Code.** Commit `56a9137`, which holds the authorized release (`f613160f…`, R-559), went
+    as an LF git archive to `/home/lauro/capsprom_runs/modeling_pilot_u_v1`. All 1,172 files
+    were verified by SHA-256 (`SNAPSHOT_COMMIT`).
+  - **Data.** By scp, matched by SHA-256 on the host:
+    - the six contract-v2 training files and fold manifests of the pilot R trio, including the
+      CNNProm E. coli training rows under R-558;
+    - the three pinned snapshots.
+
+    No test file and no acquired RegulonDB file were sent.
+- **Dry check.** On the host, without training:
+  - `load_pilot` passes (contract `469fbf49…`);
+  - `materialized_inputs` matches the three datasets to the materialization record;
+  - `check_pilot_release` accepts the release;
+  - the gate refuses a run without a release;
+  - CUDA sees the GTX 1080 (torch 2.13.0+cu126).
+
+  The GPU held no other process.
+- **Launch.** The launch script `run_pu.sh` (`00846be6…`) was checked by hash on the host and
+  started with `setsid nohup` at 21:25:12Z (PID 4931). It runs `prepare` once, then `run`, and
+  writes its exit code to `logs/exit_code`.
+  - `prepare` wrote the plan (`cd429412…`, 60 units) and the −10 PWMs (`minus10_pwm.json`,
+    `760958b8…`).
+  - By 21:28:45Z, 20 C. pneumoniae fits had completed. The state files show the rate at
+    0.0014046, twice the lock's.
+
+  Registry entry `modeling-pilot-u-v1`, status running.
+- **State.** 300 fits planned. The test step stays closed (R-442).
