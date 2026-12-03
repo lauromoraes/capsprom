@@ -14383,3 +14383,72 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - return the plan, the MLflow store and the per-fold state files, with hashes checked;
   - log the selected epochs and the descriptive comparison with v1;
   - draft the final-fit release.
+
+## R-549 · 2026-12-03 · Pilot U contract: owner answer on the learning rate
+
+- **Answer (project owner, 2026-12-03, "SIM").** Pilot U runs the local G3 locks of the pilot
+  R trio (R-535), so every arm takes twice each lock's learning rate, as in the G3 refit v2
+  (R-538, R-544). The s20 and s47 rates that R-541 lists for pilots U and V belong to the
+  global line and do not apply to pilot U. Recorded under `owner_answers` in
+  `configs/modeling_pilot_u_v1.yaml` (draft, R-545).
+- **Still open.** The threshold for "`||β||` near 0" (the owner asked for a closer look at the
+  options) and the host and order against the G3 refit v2 on bioserver03.
+- **State.** The contract is still at 0.1.0 and not approved; every gate is closed.
+
+## R-551 · 2026-12-03 · Pilot U contract: owner choice of the β guard
+
+- **Options weighed (at the owner's request).** The spec's guard, "`||β||` not near 0", had no
+  threshold. The score gap between a window and its RC is 4⟨s⁻, β⟩, and ‖β‖² enters both
+  orientations alike, so a large β orthogonal to s⁻ adds no orientation. Five options:
+  - A, the median of ‖β‖ below 0.05 (the draft), which depends on scale and measures size;
+  - B, ‖β‖ relative to ‖s⁻‖, which has the same flaw;
+  - C, the mean RC score gap of U2 over that of U1, which needs a new constant;
+  - D, the share of validation rows whose class changes under RC, which needs a new constant;
+  - E, the paired MCC difference U2 − U3 ≥ +δ.
+  For room: in pilot R, before F1 and with collapses, the invariant head trailed the oriented
+  one by 0.023, 0.040 and 0.119 (R4 − R2).
+- **Decision (project owner, 2026-12-03, "E: U2 − U3 ≥ +δ").** U2 is kept as the interpretive
+  variant if, on all three datasets, the median paired U2 − U1 ≥ −δ and U2 − U3 ≥ +δ
+  (δ = 0.01). If U3 − U1 ≥ −δ on all three, the reading is that the head needs no orientation
+  there. ‖β‖, the gap ratio and the class-change share are reported as diagnostics only.
+- **Recorded.** `configs/modeling_pilot_u_v1.yaml` (`decision`, `owner_answers`) and
+  section 6 of `specs/oriented_rc_capsule_proposal.md`.
+- **Still open.** The host and the order against the G3 refit v2, then the contract approval.
+- **State.** The contract is still at 0.1.0 and not approved; every gate is closed.
+
+## R-552 · 2026-12-03 · Pilot U contract: owner choice of the host
+
+- **Options weighed.** bioserver03 runs the G3 refit v2: epoch selection (9 to 13 h, R-548)
+  and then the final fits, which need their own release. Pilot U could run between the two
+  stages, which delays the final fits by about 2.3 h; after the refit, which means waiting
+  12 to 16 h or more; or on homegpu01, which was idle. Pilot U cannot start before either
+  stage anyway: it still needs the contract approval, its runner (with the −10 PWM) and a
+  release.
+- **Decision (project owner, 2026-12-03, "homegpu01").** Pilot U runs on homegpu01 (GTX
+  1080), in parallel with the refit. The CNNProm E. coli training-partition rows may go there
+  (R-357, rule 3 of `docs/regulondb_license_compliance.md`); no acquired RegulonDB file and no
+  test file is copied. The arms share one host; U1 against pilot R's R2 (bioserver03) stays
+  descriptive. The run time on the GTX 1080 is not measured for these locks.
+- **Order.** R-535 put pilot U after the revised residual block pilot because they shared
+  hosts. With homegpu01 chosen, the contract reads: never at the same time as that pilot,
+  whichever is released first runs first, and pilot V after pilot U. This reading follows
+  from the host choice; the owner can restore the R-535 order before approval.
+- **Recorded.** `configs/modeling_pilot_u_v1.yaml` (`design.host`, `design.order`,
+  `design.cost_estimate`, `owner_answers`). Only the contract approval stays open.
+- **State.** The contract is still at 0.1.0 and not approved; every gate is closed.
+
+## R-553 · 2026-12-03 · Pilot U contract approved
+
+- **Approval (project owner, 2026-12-03, "Aprovo").** `configs/modeling_pilot_u_v1.yaml`
+  (drafted in R-545, with the answers of R-549, R-551 and R-552) is approved. Its status is
+  `design_approved_execution_blocked`, and `owner_contract_approval` is true.
+- **What it runs.** The pilot R trio at its G3 locks; arms U0 to U3; seeds 42 to 46; 300 fits
+  on homegpu01, with F1 and twice each lock's learning rate in every arm. U2 is kept as the
+  interpretive variant if, on all three datasets, U2 − U1 ≥ −δ and U2 − U3 ≥ +δ (δ = 0.01).
+  Nothing is promoted to the lock. The order reading of R-552 stands: never at the same time
+  as the revised residual block pilot, and pilot V after pilot U.
+- **Next.** The runner: prepare, run, decide and diagnose, including the −10 PWM built from
+  training rows. It comes with tests. Then a bounded homegpu01 release that opens
+  `training_enabled` only.
+- **State.** No runner, release or run exists. `training_enabled` and
+  `test_evaluation_enabled` stay false. The test step stays closed (R-442).

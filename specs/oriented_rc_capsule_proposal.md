@@ -12,9 +12,10 @@ pilot R trio (orig-common-v1); seeds 42 to 46; `b = 8` of 16; the decision rule 
 after the approved strong weight decay, dropout, and revised residual block pilots and before
 pilot V; the lock's widths for the RC arms. The design is approved. The model code and its
 tests exist (R-537); the diagnose step and the −10 symmetry diagnostic come with the runner.
-The contract, `configs/modeling_pilot_u_v1.yaml`, is drafted and awaits the owner's
-approval (R-545); it adds F1 at twice each lock's learning rate to every arm. No runner or
-release exists, and every gate stays closed.
+The contract, `configs/modeling_pilot_u_v1.yaml`, is approved (R-553; drafted in R-545,
+answers in R-549, R-551, R-552): F1 at twice each lock's learning rate in every arm, the
+guard U2 − U3 ≥ +δ (section 6), and homegpu01 as host. No runner or release exists, and
+every gate that runs anything stays closed.
 
 ## 1. Question
 
@@ -154,6 +155,12 @@ Pilot U does not promote a model to the lock. U2 is **kept as the interpretive v
 the RC family if U2 − U1 ≥ −δ (δ = 0.01) on all three datasets and `||β||` is not near 0
 (otherwise U2 has become U3). Otherwise pilot U is an exploratory null, like pilot R. Any use
 of U2 beyond these datasets needs a separate owner decision.
+
+**Changed in the contract (R-551).** The guard "`||β||` is not near 0" became U2 − U3 ≥ +δ on
+all three datasets. The score gap between a window and its RC is 4⟨s⁻, β⟩, and ‖β‖² enters
+both orientations alike, so the norm of β does not measure the orientation it adds; the MCC
+difference against U3 does, with no new constant. If U3 − U1 ≥ −δ on all three datasets, the
+reading is that the head needs no orientation there. `||β||` stays a diagnostic.
 
 ## 7. Code needed (after approval, before any contract)
 

@@ -1,4 +1,4 @@
-"""Draft contract of modeling pilot U (R-545): pins, rates, arm sizes, and closed gates."""
+"""Approved contract of modeling pilot U (R-545, R-553): pins, rates, arm sizes, and closed gates."""
 
 import hashlib
 import json
@@ -47,7 +47,7 @@ def test_snapshot_pins_match_when_present(key):
 
 def test_gates_are_closed_and_nothing_reads_test():
     assert CONTRACT["execution_gates"] == {
-        "owner_design_approval": True, "owner_contract_approval": False,
+        "owner_design_approval": True, "owner_contract_approval": True,
         "training_enabled": False, "test_evaluation_enabled": False}  # fmt: skip
     assert CONTRACT["contract"]["confirmatory_use_enabled"] is False
     assert CONTRACT["decision"]["promotes_to_lock"] is False

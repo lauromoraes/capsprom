@@ -1,17 +1,20 @@
 # Modeling pilot U: an oriented RC capsule head (signed tied routing with one strand-breaking
 # vector per class) against the unconstrained oriented RC head of pilot R, at the local G3 locks
 # of the pilot R trio, under F1 at twice each lock's learning rate. Design approved by the owner
-# (R-535); this contract is drafted and not approved (R-545); every gate is closed.
+# (R-535); contract approved (R-553; drafted R-545, answers R-549, R-551, R-552); every gate is closed.
 # Spec: specs/oriented_rc_capsule_proposal.md. Built on the form of configs/modeling_pilot_r_v1.yaml;
 # nothing is re-tuned. tests/test_modeling_pilot_u_v1.py checks the pins, the arm sizes, and the gates.
 contract:
   name: modeling-pilot-u-v1
   version: 0.1.0
-  status: drafted_awaiting_owner_approval
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-03'
   design_approved_on: '2026-12-03'
   design_approval_log: R-535 ("Aceito as recomendações das seis perguntas")
-  research_log: R-434, R-439, R-523, R-531, R-532, R-533, R-535, R-537, R-545
+  approved_on: '2026-12-03'
+  approved_by: project_owner
+  approval_log: R-553 ("Aprovo")
+  research_log: R-434, R-439, R-523, R-531, R-532, R-533, R-535, R-537, R-545, R-549, R-551, R-552, R-553
   specification: >-
     specs/oriented_rc_capsule_proposal.md (sections 3 to 7, with the owner decisions of R-535);
     specs/capsprom_reproduction.md (DNA-specific extension boundary: strand mechanisms enter only
@@ -78,14 +81,22 @@ design:
   seeds: [42, 43, 44, 45, 46]
   folds: [0, 1, 2, 3, 4]
   fits: 300
-  cost_estimate: about 2.3 h on one RTX 3060, scaled from pilot R (225 fits in 1 h 43 min); rough
-  order: after the strong weight decay, dropout, and revised residual block pilots, and before pilot V (R-535, R-543)
-  host:
-    all_datasets: bioserver03
+  cost_estimate: about 2.3 h on an RTX 3060, scaled from pilot R (225 fits in 1 h 43 min); longer on the GTX 1080 of homegpu01, not measured for these locks; rough
+  order: on homegpu01, in parallel with the G3 refit v2 on bioserver03; not at the same time as the revised residual block pilot, whichever is released first runs first; before pilot V (R-535, R-543, R-552)
+  host:  # owner choice, R-552
+    all_datasets: homegpu01 (GTX 1080), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
     device: cuda
-    storage: /mnt/nupeb/dprom
-    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
-    gpu_sharing: never with another run, including the G3 refit v2 on the same host
+    policy: configs/capsprom_remote_usage_policy_v4.yaml
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-357; docs/regulondb_license_compliance.md, rule 3)
+    data: >-
+      the training files and fold manifests of the pilot R trio, copied from bioserver03 to the
+      pilot's run folder on homegpu01 and hash-checked against the materialization record of
+      training contract v2; no test file is copied
+    availability: homegpu01 is not available around the clock; the plan is resumable, and a stop loses at most the running fit
+    gpu_sharing: never at the same time as another run on the same GPU
+    host_note: >-
+      pilot R ran on bioserver03 (RTX 3060); every pilot U arm runs on homegpu01, so the arms
+      share one host, and U1 against pilot R's R2 stays descriptive
 
 arms:
   U0: {model_name: capsprom_basic, capsule: lock, role: anchor (the G3 lock under the training changes)}
@@ -147,27 +158,38 @@ decision:
   delta_mcc: 0.01
   rule: >-
     U2 is kept as the interpretive variant of the RC family if, on all three datasets, the
-    median over seeds of the paired difference U2 - U1 is at least -delta, and the median over
-    folds and seeds of ||beta|| (over both classes) is not near 0; otherwise pilot U is an
-    exploratory null, like pilot R. A difference equal to -delta within 1e-12 reaches it.
-  beta_near_zero: median ||beta|| of U2 below 0.05 (a draft value; open question 2)
+    median over seeds of the paired difference U2 - U1 is at least -delta (U2 matches the
+    unconstrained head) and the median over seeds of the paired difference U2 - U3 is at least
+    +delta (beta earns its keep); otherwise pilot U is an exploratory null, like pilot R. A
+    difference equal to a bound within 1e-12 reaches it.
+  beta_guard: >-
+    U2 - U3 at least +delta replaces the spec's "||beta|| not near 0" (R-551). The score gap
+    between a window and its RC is 4<s-, beta>; ||beta||^2 enters both orientations alike, so
+    the norm of beta does not measure the orientation it adds. ||beta||, the gap ratio of U2
+    to U1 and the share of rows whose class changes under RC are reported as diagnostics only.
+  invariant_head_reading: >-
+    if U3 - U1 is at least -delta on all three datasets, the reading is that the head needs no
+    orientation on these datasets, reported as such and not as a result for U2
   promotes_to_lock: false
   use_beyond_these_datasets: needs a separate owner decision
   fixed_before_execution: true
   scores_reported_as_performance: never
 
-open_questions:  # for the owner, before approval
-  - >-
-    1. Learning rate. R-541 lists pilots U and V with the global line (s20 and s47), but pilot
-    U runs the local G3 locks of the pilot R trio (R-535). This draft applies the G3 refit
-    change instead: twice each lock's rate (R-538, R-544). Confirm.
-  - >-
-    2. Threshold for "beta not near 0". The spec leaves it open; the draft sets the median
-    ||beta|| of U2 below 0.05 as near 0. Alternative: compare with U3 through the score gap.
-  - >-
-    3. Host. bioserver03, as pilot R, which also runs the G3 refit v2 (about 10 to 15 h).
-    The draft forbids sharing the GPU; the owner sets the order between the two.
-  - 4. Owner approval of this contract.
+owner_answers:  # R-549, R-551, R-552
+  learning_rate: >-
+    Confirmed ("SIM"): pilot U runs the local G3 locks of the pilot R trio (R-535), so every
+    arm takes twice each lock's rate, as in the G3 refit v2 (R-538, R-544), not the s20 and s47
+    rates that R-541 lists for the global line.
+  beta_guard: >-
+    Option E chosen ("E: U2 - U3 >= +delta"), among the absolute norm of beta, the norm
+    relative to s-, the gap ratio of U2 to U1, and the share of rows whose class changes under
+    RC: the guard is the paired MCC difference U2 - U3 at least +delta on all three datasets,
+    with no new constant (decision.beta_guard).
+  host: >-
+    homegpu01 ("homegpu01"), against bioserver03 after the G3 refit v2: the pilot runs in
+    parallel with the refit instead of waiting 9 to 13 h or more. The R-535 order (after the
+    revised residual block pilot) assumed shared hosts; on homegpu01 the two pilots never share
+    the GPU, and whichever is released first runs first.
 
 pending:
   - the runner (prepare, run, decide, diagnose) with the -10 PWM and its tests
@@ -175,6 +197,6 @@ pending:
 
 execution_gates:
   owner_design_approval: true
-  owner_contract_approval: false
+  owner_contract_approval: true
   training_enabled: false
   test_evaluation_enabled: false
