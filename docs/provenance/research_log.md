@@ -14350,3 +14350,13 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `manifests/remote_jobs.json`.
 - **State.** Not authorized; every gate is closed. The final fits need their own release,
   and the test step stays closed (R-442).
+
+## R-548 · 2026-12-03 · G3 refit: epoch-selection release authorized
+
+- **Authorization (project owner, 2026-12-03, "Authorize and launch").**
+  `configs/capsprom_g3_local_final_v2_epochs_release_v1.yaml` is now at 1.0.0, status
+  authorized, with `epoch_selection_enabled` true. The final-fit and test gates stay false.
+- **Check.** A local check against the contract (`74189055…`) confirmed that the release
+  opens `epoch_selection_enabled` and refuses `final_fits_enabled`.
+- **Next.** The launch on bioserver03 follows the release. The snapshot is this commit, sent
+  as an LF git archive.

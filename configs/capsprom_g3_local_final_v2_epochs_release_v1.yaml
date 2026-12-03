@@ -1,6 +1,6 @@
 # Epoch-selection release for configs/capsprom_g3_local_final_v2.yaml (G3 refit at the locks
-# under F1 at twice the lock rate; logs R-539, R-544, R-546, R-547). Drafted, not authorized:
-# its gate stays false until the owner authorizes it. Once authorized it opens only
+# under F1 at twice the lock rate; logs R-539, R-544, R-546 to R-548). Authorized by the
+# owner on 2026-12-03 (R-548). It opens only
 # epoch_selection_enabled of that contract, through
 # scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v2.yaml
 # --stage epochs --release <this file>. capsprom.recon_global.check_release refuses it while
@@ -8,10 +8,12 @@
 # final fits need their own release.
 release:
   name: capsprom-g3-local-final-v2-epochs-release-v1
-  version: 0.1.0
-  status: draft
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-03'
+  authorization_source: explicit_owner_instruction "Authorize and launch" (R-548)
   drafted_on: '2026-12-03'
-  research_log: R-547
+  research_log: R-547, R-548
 
 scope:
   final_contract: configs/capsprom_g3_local_final_v2.yaml
@@ -70,6 +72,6 @@ analysis_after_return: >-
   read.
 
 execution_gates:
-  epoch_selection_enabled: false
+  epoch_selection_enabled: true
   final_fits_enabled: false
   test_evaluation_enabled: false
