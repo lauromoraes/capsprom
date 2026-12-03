@@ -13,11 +13,13 @@ The experimental protocol separates data validation, feature construction, model
 \section{Dataset Scope and Provenance}\label{sec:methods-dataset-scope}
 
 The audited inventory contains published datasets from Bhandari et al., CDBProm,
-CNNProm, GraphPro, and iPro-MP~\citep{su2025ipro}. The confirmatory scope uses
+CNNProm, GraphPro, and iPro-MP~\citep{su2025ipro}. The eligible scope comprises
 the datasets whose promoter and non-promoter classes are both documented and
 audited: 36 prokaryotic datasets of 81-bp windows (2 from CNNProm, 11 from
 CDBProm, and 23 from iPro-MP) and 5 eukaryotic CNNProm datasets of 251-bp
-windows. GraphPro is retained for exploratory provenance pending independent
+windows. Confirmatory inference uses the 30 primary prokaryotic datasets; the
+other six prokaryotic datasets enter only sensitivity analyses, and the
+eukaryotic results are descriptive (see below). GraphPro is retained for exploratory provenance pending independent
 validation of its labels. Bhandari provides promoter sequences only and is
 treated as an exploratory reference with shuffled negatives rather than as
 evidence of performance against genomic non-promoters. Source provenance is
