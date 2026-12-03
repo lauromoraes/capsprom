@@ -14360,3 +14360,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   opens `epoch_selection_enabled` and refuses `final_fits_enabled`.
 - **Next.** The launch on bioserver03 follows the release. The snapshot is this commit, sent
   as an LF git archive.
+
+## R-549 · 2026-12-03 · G3 refit: epoch selection launched on bioserver03
+
+- **Snapshot.** Commit `3745225`, which authorized the release (R-548), was exported as an LF
+  git archive to `/mnt/nupeb/dprom/capsprom_g3_local_final_v2` and verified file by file
+  (1,168 files).
+- **Data.** Copied inside bioserver03 from the search run folder: the 72 training files and
+  fold manifests of training contract v2, and the 36 search ledgers. All 108 hashes match
+  the source. The two pilot readouts pinned by the contract were copied from the
+  workstation and match their pins (`df0633e7…`, `04ebc213…`). No test file.
+- **Dry check.** On the host, `load_final_stage` passed with the ledgers checked against the
+  lock record, and `prepare` checked the materialized files. The command without
+  `--release` was refused. The GPU was idle.
+- **Launch.** `run_g3v2_epochs.sh` (`1a994141…`) was started with `setsid nohup` at
+  2026-12-03T20:54:57Z; Python PID 167479. One minute later the first inner fit had
+  completed (Anabaena, seed 13, fold 0). As in R-495, R-503 and R-514, the local ssh was
+  held open by the detached process and was stopped from this side; the remote process was
+  unaffected. Registry entry `capsprom-g3-local-final-v2-epochs`, status running.
+- **Next.** On completion:
+  - check the exit code, the 1,800 inner folds and the 360 final-fit jobs ready;
+  - return the plan, the MLflow store and the per-fold state files, with hashes checked;
+  - log the selected epochs and the descriptive comparison with v1;
+  - draft the final-fit release.
