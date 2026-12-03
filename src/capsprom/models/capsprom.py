@@ -87,6 +87,8 @@ def require_original_stem_and_votes(capsule: "CapsPromConfig", model: str) -> No
 
     if capsule.stem_normalization != "none" or capsule.vote_scaling != "none":
         raise ValueError(f"{model} has no stem normalization or vote scaling")
+    if capsule.stem_dropout:
+        raise ValueError(f"{model} has no stem dropout")
 
 
 @dataclass(frozen=True)
@@ -110,6 +112,7 @@ class CapsPromConfig:
     stem_residual_variant: str = "post_add"  # R-486; the block of R-417, the only one at B = 0
     stem_normalization: str = "none"  # R-443, R-444; "batch_fixed" is N0
     vote_scaling: str = "none"  # F1 of R-436; "inverse_sqrt" divides the coupled sum by sqrt(N)
+    stem_dropout: float = 0.0  # R-525; Dropout2d on the stem output, 0.0 is the original model
 
     def __post_init__(self) -> None:
         positive = (
@@ -138,6 +141,8 @@ class CapsPromConfig:
             raise ValueError(f"stem_normalization must be one of {STEM_NORMALIZATIONS}")
         if self.vote_scaling not in VOTE_SCALINGS:
             raise ValueError(f"vote_scaling must be one of {VOTE_SCALINGS}")
+        if not 0.0 <= self.stem_dropout < 1.0:
+            raise ValueError("stem_dropout must be in [0, 1)")
         if self.decoder_mode not in {"selected_vector", "masked_flatten", "disabled"}:
             raise ValueError(
                 "decoder_mode must be 'selected_vector', 'masked_flatten', or 'disabled'"
@@ -243,6 +248,8 @@ class CapsProm(nn.Module):
         features = F.relu(features)
         if self.config.stem_residual_blocks:
             features = self.stem_blocks(features.squeeze(2)).unsqueeze(2)
+        if self.config.stem_dropout:  # (batch, filters, 1, length): whole filter maps are dropped
+            features = F.dropout2d(features, self.config.stem_dropout, self.training)
         primary = self.primary_convolution(features)
         batch = primary.shape[0]
         primary = primary.reshape(

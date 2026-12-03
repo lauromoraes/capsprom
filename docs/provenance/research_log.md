@@ -13872,3 +13872,76 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Decision: Adam with no decay stays.** No decay value is proposed for the protocol. Together with the weight decay pilot (R-497), decay from 1e-4 to 0.3 shows no effect beyond seed noise on this trio.
 - **Pattern, exploratory.** The cell differences grow with the decay but change sign with the dataset: at 0.3, C. pneumoniae loses (s20 −0.015, s47 −0.008), while S. typhimurium at s47 (+0.008) and P. putida (+0.001 to +0.003) gain. Strong decay seems to hurt the smallest set (321 + 321 rows) more than it helps the larger ones. Three seeds on fold 0 cannot separate this from noise.
 - **Host copies.** The run folder on homegpu01 keeps the checkpoints and the trio's rows; the rows may serve the dropout pilot, which may now start on that host.
+
+## R-522 · 2026-12-03 · Dropout pilot contract drafted
+
+- **Request (project owner, 2026-12-03, "Rascunhe um piloto de dropout").** No model in the
+  project uses dropout (no match in `src/capsprom/`; `dropout: none` in the CNN global studies;
+  CNNProm decision D6). The only regularization is early stopping and, under test, AdamW decay.
+- **Contract.** `configs/capsprom_dropout_pilot_v1.yaml` 0.1.0, status `draft`, every gate
+  closed; `tests/test_capsprom_dropout_pilot_v1.py` checks the pins, that the design matches the
+  strong weight decay pilot (v2) except the arms, and the closed gates.
+  - Arms: no dropout (control) against `Dropout2d` on the stem output at 0.1, 0.2, and 0.3;
+    72 fits on the recon pilot trio, fold 0, seeds 42 to 44, s20 and s47 at B = 0 with F1.
+  - Draft choices for the owner: the placement (whole filter maps dropped before the primary
+    capsules; none on the capsules, whose lengths carry the class score) and the three values.
+  - Decision rule of the weight decay pilots. Also reported: the MCC drop 15 epochs after the
+    best epoch (the mild overfitting of R-498) and the late starts per arm (R-509).
+  - Host homegpu01, about 45 min, rough. It runs after the strong weight decay pilot; if that
+    pilot's value is adopted, this contract is redrafted on it before approval.
+- **Pending.** The owner's approval, the code (a `stem_dropout` field dropped from the payload
+  at 0.0, the layer, a runner) with tests, and a release. No run exists.
+
+## R-525 · 2026-12-03 · Dropout pilot contract approved
+
+- **Approval (project owner, 2026-12-03, "Aprovo").** The dropout pilot,
+  `configs/capsprom_dropout_pilot_v1.yaml` (`7cd9a6c3…`), drafted in R-522, is approved as
+  drafted, including the placement (`Dropout2d` on the stem output, none on the capsules) and
+  the three values (0.1, 0.2, 0.3).
+- **State.** Status `design_approved_execution_blocked`; `owner_design_approval` is true, and
+  training and test evaluation stay closed. No state file exists. The contract's order still
+  holds: it runs after the strong weight decay pilot (v2), and is redrafted, with a new
+  approval, if that pilot's decay value is adopted.
+- **Next.** The code (`stem_dropout` field, the layer, a runner) with tests, then a release
+  for homegpu01. No run exists.
+
+## R-528 · 2026-12-03 · Dropout pilot code implemented
+
+- **Request (project owner, 2026-12-03, "Implemente o código do piloto de dropout").** The code
+  of the dropout pilot, approved in R-525. With R-527 (Adam stays), the contract keeps Adam with
+  no decay and needs no redraft.
+- **Model.** `CapsPromConfig.stem_dropout` (default 0.0) in `src/capsprom/models/capsprom.py`:
+  `F.dropout2d` on the stem output (after the ReLU and the residual blocks, before the primary
+  capsules), active in training only. It adds no parameter, so the initial weights equal those
+  of the model without dropout. Values outside [0, 1) are refused, and
+  `require_original_stem_and_votes` refuses it in the models that build their own stem.
+- **Payload.** `stem_dropout` is dropped from the training payload at 0.0
+  (`src/capsprom/neural_training.py`), so every existing state hash stays valid.
+- **Runner.** `src/capsprom/dropout_pilot.py` and `scripts/run_dropout_pilot.py` (`run`,
+  `readout`), on the loop and decision rule of the weight decay pilots. `run` checks the pins
+  (with the strong weight decay contract), the arms, the epoch rule, F1, and the approval, and
+  refuses without a release. `readout` adds, per arm and dataset, the late starts and the
+  median MCC drop 15 epochs after the best epoch, from each fit's `state.json` history.
+- **Tests.** `tests/test_capsprom_dropout_pilot_code.py`: payload and weights unchanged at 0.0,
+  the refusals, dropout active in training and off in evaluation, the arm adjustment, the
+  refusal without a release, and the curve facts.
+- **Not done.** The release for homegpu01 (the trio's rows are still there from the strong
+  weight decay pilot, R-527) and the run.
+
+## R-529 · 2026-12-03 · Dropout pilot release drafted
+
+- **Request (project owner, 2026-12-03, "Sim, redija").** The release of the dropout pilot,
+  `configs/capsprom_dropout_pilot_v1_release_v1.yaml`, status `draft`, `training_enabled`
+  false. It targets contract 0.1.0 (`7cd9a6c3…`, R-525) and opens `training_enabled` alone
+  once authorized; `tests/test_capsprom_dropout_pilot_code.py` checks its pins and that.
+- **Scope.** 72 fits on homegpu01 (about 45 min, rough), Adam with no decay (R-527 proposed no
+  value, so the contract stands), validation of inner fold 0 only.
+- **Data.** The trio's training files and fold manifests are copied on homegpu01 from the
+  strong weight decay pilot's run folder, which kept them (R-527), hash-checked against the
+  materialization record; if they are gone, they come again from bioserver03 through the
+  workstation.
+- **Return.** The 12 plans, the MLflow store, and the 72 per-fit `state.json` files, because
+  the readout reads their validation histories (late starts, drop after the best epoch).
+- **Pending.** A commit holding the dropout code (R-528) and this release, then the owner's
+  authorization, the dry check, and the launch. No run exists.
+

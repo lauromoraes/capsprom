@@ -912,6 +912,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
         for field in ("stem_normalization", "vote_scaling"):
             if payload["capsule"].get(field) == "none":
                 payload["capsule"].pop(field)
+        if payload["capsule"].get("stem_dropout") == 0.0:  # R-525; absent when off, as above
+            payload["capsule"].pop("stem_dropout")
     if config.selection_metric == "validation_mcc":
         payload.pop("selection_metric")
     if config.weight_decay == 0.0:  # absent for Adam, so earlier state hashes stay valid
