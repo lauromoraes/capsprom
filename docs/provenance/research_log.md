@@ -13967,3 +13967,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** Code (RC-with-label transform, exclusion lists, tests) and a versioned contract,
   after pilot U.
 - **State.** No contract, build, gate, run, or result changed.
+
+## R-534 · 2026-12-03 · Dropout pilot: release authorized and launched on homegpu01
+
+- **Authorization.** The owner asked, in the weight decay session, to authorize the dropout pilot release, run its dry check and launch it ("Prossiga com estes pontos"). `configs/capsprom_dropout_pilot_v1_release_v1.yaml` is now authorized (`ce06a939…`; commit `111fc70` on top of the dropout code `bd555c3`). It opens `training_enabled` only. The session that drafted the release was archived, so no parallel launch was possible.
+- **Transfer.** The tree of `111fc70` was sent to `/home/lauro/capsprom_runs/capsprom_dropout_pilot_v1` as an LF git archive and verified file by file (1,161 files; `SNAPSHOT_COMMIT`). The six trio files were copied on the host from the strong weight decay pilot's run folder and match the materialization record. No test file, no RegulonDB-derived row.
+- **Dry check.** On the host, without training: `load_pilot` passes (contract `7cd9a6c3…`), `run` refuses to start without a release, and CUDA sees the GTX 1080. The GPU held no other process.
+- **Launch.** The launch script `run_dp.sh` (`3047db15…`) was checked by hash on the host and started with `setsid nohup` at 19:10:22Z (PID 3136); the exit code goes to `logs/exit_code`. A first attempt at 19:10:09Z stopped at the hash check, because the expected value had a stray prefix, and started nothing. 72 fits; about 40 min expected. Registry entry `capsprom-dropout-pilot-v1`.
