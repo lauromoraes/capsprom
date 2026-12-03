@@ -12316,8 +12316,9 @@ At the owner's request (relayed from the fork that drafted R-449 and R-451: this
 ## R-454 · 2026-12-01 · Confident-learning label diagnosis on low-MCC iPro-MP datasets
 
 - **Question.** Is the low inner MCC of `ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1`
-  (G0 classical best 0.230; neural lock 0.411; Q0, Q3, S2g and S2c near 0.39 to 0.41) a data
-  ceiling? *P. putida* was singled out after seeing results (forking-paths risk), so the
+  (best classical baseline (G0) 0.230; tuned CapsProm lock (G3) 0.411; the Efficient-CapsNet
+  routing pilot arms (Q0, Q3), the corrected routing pilot arms (S2g, S2c) near 0.39 to 0.41)
+  a data ceiling? *P. putida* was singled out after seeing results (forking-paths risk), so the
   diagnosis also covers iPro-MP 02, 10 and 17 (lock below 0.56) and three high-MCC controls.
 - **Annotation check.** The iPro-MP source files (`Benchmark Dataset/Train/15_train.txt`)
   carry only an organism header and the sequence. No sigma-factor or evidence-type field
@@ -12347,7 +12348,7 @@ At the owner's request (relayed from the fork that drafted R-449 and R-451: this
   (unannotated promoters among intergenic negatives, noisy or non-target positives) capping
   the measurable MCC, but confident learning cannot separate label noise from a weak model.
   The MCC after removing suspects is circular and is not a ceiling estimate.
-- **Next, not approved.** Repeat with neural out-of-fold predictions (for example S2c);
+- **Next, not approved.** Repeat with neural out-of-fold predictions (for example the cosine-logit routing arm, S2c);
   if the pattern holds, a new exploratory contract for noise-robust training (PU learning
   with intergenic negatives as unlabeled, or label smoothing) on all 36 datasets, evaluated
   with the original labels.
