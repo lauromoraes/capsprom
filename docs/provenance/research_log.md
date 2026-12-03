@@ -13686,3 +13686,45 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** The contract of the residual pilot v2
   (`configs/capsprom_global_recon_residual_pilot_v2.yaml`), on the protocol kept by R-497 and
   R-504 with F1, once the owner asks.
+
+## R-520 · 2026-12-03 · Routing diagnostic: coupling stays soft and routing does not shrink the gradient
+
+- **Question.** Before any pilot of a shortcut around routing (`v_j = squash(s_j + λ·W_j·ū)`,
+  λ starting at 0, after ReZero), check its premise. Does dynamic routing harden the coupling
+  `c_ij`, and does it shrink the gradient reaching the primary capsules, in s20 and s47 with
+  F1? Exploratory and descriptive; no contract, no release; it selects nothing.
+- **Procedure.** On bioserver03 (RTX 3060, GPU idle), using the code snapshot and the hash-pinned
+  training rows of the one-cycle pilot folder (read only). Scratch folder
+  `/mnt/nupeb/dprom/capsprom_routing_diagnostic_scratch`. Bases s20 and s47 of
+  `configs/capsprom_onecycle_pilot_v1.yaml`, with F1, on the recon pilot trio. Training used
+  folds 1 to 4, with Adam at the base's fixed rate and batch 32, for 50 epochs, seed 42.
+  After each epoch (and at initialization), on fold 0 only, it measured:
+  - the final-iteration coupling: max, entropy, the share above 0.9, and the share of the
+    true class below 0.1;
+  - the per-sample norm of ∂L/∂u at the squashed primaries.
+  The gradient was also measured with uniform coupling on the same weights. No test file was
+  read.
+- **Findings.**
+  - **The coupling stays soft.** At epoch 50 the mean max coupling is 0.60 to 0.63 for s20
+    and 0.54 for s47. At most 3.9 % of primaries exceed 0.9, and at most 1.4 % give the true
+    class below 0.1. Normalized entropy stays between 0.91 and 0.99. s47 (2 iterations,
+    `final_iteration`) is practically uniform routing.
+  - **Routing does not shrink the gradient.** The mean gradient at the primaries is of the
+    same order under dynamic and uniform coupling. For s20 on Pseudomonas it is larger under
+    dynamic (0.48 against 0.29). Lower dynamic medians late in training come from samples
+    that already meet the margin, with zero loss. They are not a coupling effect.
+  - **A small gradient appears only at initialization, and it comes from the squash.** The
+    output norm is about 1e-6 and ∂L/∂u about 1e-5, with identical values under uniform
+    coupling, since the squash gradient vanishes as ‖s‖ → 0. Adam leaves this region within
+    the first epoch. Every one of the six fits then holds validation MCC at 0 (a single
+    class predicted) for the first epochs.
+- **Reading.** The vanishing-gradient premise from stacked capsule layers (Ren et al.,
+  arXiv 1911.08119) does not hold for these single-routing-layer bases with two output
+  capsules. The proposed shortcut also enters the same squash, so it would not bypass the
+  only small-gradient region observed. No pilot of the shortcut is proposed. The early
+  plateau (squash input scale or initialization) is a separate question, left open.
+- **Limits.** The study used one seed and no inference. The uniform-coupling gradient was
+  read on weights trained with dynamic routing. The scores are not performance.
+- **Artifacts.** `routing_diag.py` and `rows.json` (306 rows) are in the scratch folder above
+  and in the session scratchpad, outside the repository. There is no entry in
+  `manifests/remote_jobs.json` (a short interactive job).
