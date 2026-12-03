@@ -13577,3 +13577,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Caveats.** Three datasets and 15 folds per cell; the arms were not capacity matched.
 - **Artifacts.** The extraction (`qcurves.json`) is in the session scratchpad, outside the
   repository; it can be recomputed from the `state.json` files listed under Data.
+
+## R-511 · 2026-12-03 · F1 learning-rate pilot code implemented
+
+- **Request (project owner, 2026-12-03, "Yes, write it").** Runner and tests for the
+  approved contract `configs/capsprom_f1_rate_pilot_v1.yaml` (R-510).
+- **Code.**
+  - `src/capsprom/f1_rate_pilot.py`, on the pilot Q machinery as the stem normalization
+    pilot: `load_pilot` checks the pins (and the stem choice readout), the arms, the lock
+    trials, and that F1 keeps each lock's parameter count. `adjust_for` sets vote_scaling
+    inverse_sqrt and multiplies the lock's learning rate by 1, 2 or 4.
+  - `readout` applies the contract's decision rule: late start (validation MCC first at 0.2
+    after epoch 5, or never) per arm and dataset; for each raised rate, an exact one-sided
+    McNemar on the late datasets' paired cells, the collapse count over all datasets, and the
+    per-dataset median paired MCC difference; the smallest passing factor is proposed. The
+    late datasets come from the contract's dataset roles. It reads only the plan and each
+    job's `state.json`.
+  - `scripts/run_f1_rate_pilot.py` with `prepare`, `run` (blocked without a release) and
+    `readout`, as the stem normalization pilot's script.
+  - `tests/test_capsprom_f1_rate_pilot_v1.py`: 9 tests (pins, gates, adjust, fit build,
+    decision rule on synthetic plans).
+- **Validation.** `make check`: 1,145 passed, 1 skipped.
+- **Pending.** A bounded release for bioserver03.
