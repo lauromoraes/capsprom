@@ -13542,7 +13542,29 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
     change needs its own contract.
 - **Pending.** The runner and its tests, then a bounded release for bioserver03.
 
-## R-511 · 2026-12-03 · Early curves of pilot Q: Q4 has no late start, Q0 does
+## R-511 · 2026-12-03 · F1 learning-rate pilot code implemented
+
+- **Request (project owner, 2026-12-03, "Yes, write it").** Runner and tests for the
+  approved contract `configs/capsprom_f1_rate_pilot_v1.yaml` (R-510).
+- **Code.**
+  - `src/capsprom/f1_rate_pilot.py`, on the pilot Q machinery as the stem normalization
+    pilot: `load_pilot` checks the pins (and the stem choice readout), the arms, the lock
+    trials, and that F1 keeps each lock's parameter count. `adjust_for` sets vote_scaling
+    inverse_sqrt and multiplies the lock's learning rate by 1, 2 or 4.
+  - `readout` applies the contract's decision rule: late start (validation MCC first at 0.2
+    after epoch 5, or never) per arm and dataset; for each raised rate, an exact one-sided
+    McNemar on the late datasets' paired cells, the collapse count over all datasets, and the
+    per-dataset median paired MCC difference; the smallest passing factor is proposed. The
+    late datasets come from the contract's dataset roles. It reads only the plan and each
+    job's `state.json`.
+  - `scripts/run_f1_rate_pilot.py` with `prepare`, `run` (blocked without a release) and
+    `readout`, as the stem normalization pilot's script.
+  - `tests/test_capsprom_f1_rate_pilot_v1.py`: 9 tests (pins, gates, adjust, fit build,
+    decision rule on synthetic plans).
+- **Validation.** `make check`: 1,145 passed, 1 skipped.
+- **Pending.** A bounded release for bioserver03.
+
+## R-512 · 2026-12-03 · Early curves of pilot Q: Q4 has no late start, Q0 does
 
 - **Request (project owner, 2026-12-03, "Compare o início das curvas do Q4 e do Q0").**
   Following the late-start analyses (R-505 to R-509), compare the start of the inner
@@ -13577,25 +13599,14 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Caveats.** Three datasets and 15 folds per cell; the arms were not capacity matched.
 - **Artifacts.** The extraction (`qcurves.json`) is in the session scratchpad, outside the
   repository; it can be recomputed from the `state.json` files listed under Data.
-
-## R-511 · 2026-12-03 · F1 learning-rate pilot code implemented
-
-- **Request (project owner, 2026-12-03, "Yes, write it").** Runner and tests for the
-  approved contract `configs/capsprom_f1_rate_pilot_v1.yaml` (R-510).
-- **Code.**
-  - `src/capsprom/f1_rate_pilot.py`, on the pilot Q machinery as the stem normalization
-    pilot: `load_pilot` checks the pins (and the stem choice readout), the arms, the lock
-    trials, and that F1 keeps each lock's parameter count. `adjust_for` sets vote_scaling
-    inverse_sqrt and multiplies the lock's learning rate by 1, 2 or 4.
-  - `readout` applies the contract's decision rule: late start (validation MCC first at 0.2
-    after epoch 5, or never) per arm and dataset; for each raised rate, an exact one-sided
-    McNemar on the late datasets' paired cells, the collapse count over all datasets, and the
-    per-dataset median paired MCC difference; the smallest passing factor is proposed. The
-    late datasets come from the contract's dataset roles. It reads only the plan and each
-    job's `state.json`.
-  - `scripts/run_f1_rate_pilot.py` with `prepare`, `run` (blocked without a release) and
-    `readout`, as the stem normalization pilot's script.
-  - `tests/test_capsprom_f1_rate_pilot_v1.py`: 9 tests (pins, gates, adjust, fit build,
-    decision rule on synthetic plans).
-- **Validation.** `make check`: 1,145 passed, 1 skipped.
-- **Pending.** A bounded release for bioserver03.
+- **Note (added 2026-12-03, after reading R-508 to R-510).** The reading above names the
+  exponential squash and the routing initialization as candidates under a small-gradient
+  hypothesis. R-509 found another mechanism: without F1, late folds start with both output
+  capsules saturated near length 1; with F1, the two capsules have equal lengths. The
+  exponential squash saturates even faster at large norms, so it is an unlikely cause of
+  Q4's early start; the `he_normal` routing weights, the smaller primary capsule structure
+  (fewer summed votes), or more updates per parameter are more plausible. Q4 was trained
+  without F1, so this comparison says nothing about the current protocol. The F1 rate pilot
+  (R-510) tests the simplest explanation, too few updates per epoch (R-508); single-change
+  arms from Q4 would matter only if it fails. The entry was first committed as R-511, a
+  number also taken by the F1 rate pilot code entry, and was renumbered to R-512.
