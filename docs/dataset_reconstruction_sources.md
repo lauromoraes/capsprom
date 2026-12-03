@@ -220,9 +220,11 @@ conversion).
 
 ### Consistency
 
-- The Bacillus counts reported in the paper are exactly twice the released
-  record counts, which equal the released line counts (746 and 2,000). The
-  release, not the table, is the usable reference.
+- The Bacillus counts in Table 1 of the paper (746 and 2,000) are the line
+  counts of the released FASTA files, which hold 373 and 1,000 distinct records
+  of two lines each; the paper most likely miscounted the same set (R-555). The
+  E. coli counts match the records (839 and 3,000). The release, not the table,
+  is the usable reference.
 - Human TATA (1,426/8,256) is described in the paper but is absent from both the
   upstream repository and the local directory.
 - The upstream file names do not encode the TATA/non-TATA pairing of the

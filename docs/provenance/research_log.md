@@ -14473,3 +14473,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   U2 − U3 ≥ +δ and U3 − U1 ≥ −δ gives U2 − U1 ≥ 0 only approximately, since medians of paired
   differences do not add.
 - **State.** No file other than this log changed. Every gate stays closed.
+
+## R-555 · 2026-12-03 · B. subtilis counts of CNNProm Table 1 are line counts
+
+- **Finding.** In the released CNNProm files, `Bacillus_prom.fa` holds 373 records in 746
+  lines and `Bacillus_non_prom.fa` 1,000 records in 2,000 lines. Every record takes two lines
+  and all sequences are distinct. Table 1 of the paper reports 746 and 2,000, the line counts.
+  For E. coli Table 1 matches the records (839 and 3,000), not the lines. The paper most
+  likely miscounted the B. subtilis set it used, rather than using a set twice as large.
+- **Correction.** The comment of `configs/cnnprom_orig_pub_replay_v1.yaml` (R-352) says the
+  published values "were measured on a set reported as twice as large". That claims more than
+  the evidence supports and should be read as: Table 1 reports line counts, and the replay
+  most likely uses the same set as the paper. The contract stays unchanged, since editing the
+  comment would change the hash approved in R-353. The consistency note of
+  `docs/dataset_reconstruction_sources.md` is corrected.
+- **Not checked.** The Methods text of the paper.
+- **State.** No data, contract, run or gate changed.
