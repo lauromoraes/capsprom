@@ -110,7 +110,7 @@ def test_release_targets_this_contract_and_opens_one_gate(tmp_path):
 
     from capsprom.recon_global import check_release
 
-    path = ROOT / "configs/capsprom_weight_decay_pilot_v1_release_v1.yaml"
+    path = ROOT / "configs/capsprom_weight_decay_pilot_v1_release_v2.yaml"  # v1 targets contract 0.1.0, superseded (R-494)
     release = yaml.safe_load(path.read_text(encoding="utf-8"))
     scope = release["scope"]
     for key in ("contract", "training_contract", "materialization_record"):

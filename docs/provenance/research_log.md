@@ -13034,3 +13034,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 
 - **Authorization (project owner, 2026-12-03, "Commit, then authorize").** The release `configs/capsprom_weight_decay_pilot_v1_release_v1.yaml`, drafted in R-492 and committed as `9cfb9b0`, is authorized: `training_enabled` is true, `test_evaluation_enabled` stays false. Authorized release hash `c3d36f0e…`.
 - **Not launched.** The launch waits for homegpu01, which did not answer ssh at 09:41Z. Before it: the transfer of the trio's rows with hash checks, the LF code archive, and the dry check of the release.
+
+## R-494 · 2026-12-03 · Weight decay pilot (AdamW) moved to bioserver03; contract 0.2.0 re-approved, release v2 authorized
+
+- **Decision (project owner, 2026-12-03, "Aprovo").** homegpu01 did not answer ssh (timeout, after "No route to host" at 09:41Z), so the pilot runs on bioserver03. No state file or run of the pilot existed, so the contract was changed in place to version 0.2.0 (`6337f85a…`) and re-approved by this decision: only the host (bioserver03, RTX 3060, env `capsprom-py313`), the remote-usage policy (v3 and the storage rule of R-245), the data rule (copied on the host, nothing leaves it), and the runner line changed. Arms, data, seeds, models, epoch rule, and readout are unchanged; all arms run on the one host, so the paired comparisons are unaffected.
+- **Release v2.** `configs/capsprom_weight_decay_pilot_v1_release_v2.yaml`, authorized by the same decision, targets 0.2.0 and opens `training_enabled` alone. Release v1 (R-492, R-493) targets 0.1.0, no longer matches, and is superseded unlaunched; it is not edited. The test now checks release v2.
+- **Host checks (2026-12-03).** The RTX 3060 was idle (1 MiB, 0 %, no compute process); `/home/lauro/.conda/envs/capsprom-py313` exists; the six training and fold files of the trio in `/mnt/nupeb/dprom/capsprom_global_recon_v1/data/interim/prokaryotic_recon_training_v1/` match the materialization record.
+- **Next.** The code archive and the copy of the six files into `/mnt/nupeb/dprom/capsprom_weight_decay_pilot_v1`, the dry check, the registry entry, and the launch.

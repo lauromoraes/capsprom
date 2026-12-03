@@ -1,24 +1,28 @@
 # Weight decay pilot (AdamW): Adam with no decay against AdamW at three decay values, on the
 # recon pilot trio, before the definitive runs (specs/training_protocol_pilots_proposal.md,
-# section 3; logs R-477, R-478, R-479, R-488). Exploratory: it informs the shared training
-# protocol and selects nothing on test data. Approved (R-489): nothing runs until
-# the code of section 5 of the proposal exists and a release opens the gate.
+# section 3; logs R-477, R-478, R-479, R-488, R-494). Exploratory: it informs the shared training
+# protocol and selects nothing on test data. Approved (R-489; host change re-approved in R-494):
+# nothing runs until a release opens the gate.
 # tests/test_capsprom_training_protocol_pilots_v1.py checks the pins, the arms, and the gates.
 contract:
   name: capsprom-weight-decay-pilot-v1
-  version: 0.1.0
+  version: 0.2.0
   status: design_approved_execution_blocked
   approved_on: '2026-12-03'
   approved_by: project_owner
-  approval_log: R-489 ("Aprovo os dois contratos como estão")
+  approval_log: R-489 ("Aprovo os dois contratos como estão"); 0.2.0 re-approved in R-494 ("Aprovo")
   drafted_on: '2026-12-03'
-  research_log: R-477, R-478, R-479, R-488, R-489
+  research_log: R-477, R-478, R-479, R-488, R-489, R-494
   specification: specs/training_protocol_pilots_proposal.md (sections 2, 3, 5, 6)
   role: exploratory_protocol_pilot
   confirmatory_use_enabled: false
   state_file: none
+  change_from_0_1_0: >-
+    host homegpu01 replaced by bioserver03 (owner decision R-494; homegpu01 did not answer
+    ssh on 2026-12-03), so the trio's rows need no transfer. No state file or run existed;
+    arms, data, seeds, models, epoch rule, and readout are unchanged
   order: >-
-    first of the three pilots that waited for the stem normalization readout on homegpu01;
+    first of the three pilots that waited for the stem normalization readout;
     then the one-cycle pilot (configs/capsprom_onecycle_pilot_v1.yaml), then the revised
     residual block pilot (R-478, R-486)
 
@@ -50,7 +54,7 @@ design:
   epoch_rule: the current one in every arm; maximum 50 epochs, patience 15; the score is the best fold-0 validation MCC at threshold 0.5
   learning_rate: each base configuration's rate, unchanged in every arm; no schedule (fixed)
   planned_fits: 72 (4 arms x 2 bases x 3 datasets x 3 seeds)
-  cost_estimate: about 40 min on homegpu01 at the 34 s per fit of the residual feasibility pilot, rough
+  cost_estimate: under 40 min on the RTX 3060 of bioserver03, rough (34 s per fit on the GTX 1080 of homegpu01 in the residual feasibility pilot)
   pairing: (base, dataset, seed); every arm of a pair runs on the same host
 
 arms:
@@ -109,22 +113,21 @@ readout:
   scores_reported_as_performance: never
 
 execution:
-  host: homegpu01 (GTX 1080), environment capsprom-py313
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
   device: cuda
-  policy: configs/capsprom_remote_usage_policy_v4.yaml
-  regulondb_limit: the three identities hold no RegulonDB-derived rows; the two E. coli recon builds never go to homegpu01
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245 (run folder under /mnt/nupeb/dprom)
+  regulondb_limit: the three identities hold no RegulonDB-derived rows; no E. coli recon build is used
   data: >-
-    the training files and fold manifests of the three identities, copied again from the
-    bioserver03 run folder and hash-checked against the materialization record on every hop;
-    the homegpu01 copies of the residual feasibility pilot were removed (R-482)
+    the training files and fold manifests of the three identities, copied on bioserver03 from
+    the E15 recon run folder into the pilot's run folder and hash-checked against the
+    materialization record; nothing leaves the host and no test file is copied
   gpu: never at the same time as another run on the same GPU
   output_root: outputs/capsprom_weight_decay_pilot_v1
   resume: the plan rewritten atomically after each fit; completed or failed fits are never rerun
-  runner: not built; the code of section 5 of the proposal (weight_decay and the AdamW path, dropped from the payload at its default)
+  runner: scripts/run_weight_decay_pilot.py run (capsprom.weight_decay_pilot, code commit 2174a7a, R-490)
 
 pending:
-  - the code (weight_decay field, AdamW path, tests of the default and of the current path's bit-identity) and the runner
-  - a bounded release with the data transfer
+  - a bounded release for bioserver03 (release v1, for homegpu01, targets 0.1.0 and is superseded unlaunched)
 
 execution_gates:
   owner_design_approval: true
