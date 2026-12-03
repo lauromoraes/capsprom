@@ -18,12 +18,12 @@ feature-engineering encoder.
 \section{CapsProm}\label{sec:models-capsprom}
 
 In this thesis, CapsProm denotes the basic binary capsule architecture with two
-output capsules: one represents the non-promoter class and the other represents
+class capsules: one represents the non-promoter class and the other represents
 the promoter class. Primary capsules can consequently distribute their coupling
 between competing class capsules, making routing-by-agreement operational. Capsule equations in this chapter
 follow the notation of \citet{sabour2017dynamic} and describe a single input,
 so the example index is omitted and $i$ and $j$ index capsules. Let
-$\mathbf{v}_0$ and $\mathbf{v}_1$ denote the non-promoter and promoter output
+$\mathbf{v}_0$ and $\mathbf{v}_1$ denote the non-promoter and promoter class
 capsules. The positive-class score of Equation~\eqref{eq:bg-score} is the
 relative capsule length
 \begin{equation}
@@ -31,7 +31,7 @@ relative capsule length
   \label{eq:models-capsule-score}
 \end{equation}
 which is set to $0.5$ when both lengths are zero. This score is not a calibrated
-probability. The class prediction is the output capsule with the largest
+probability. The class prediction is the class capsule with the largest
 vector norm, which equals the decision rule of Equation~\eqref{eq:bg-decision}
 with $t^{\star}=0.5$, except that an exact tie is assigned to the
 non-promoter class. The reconstruction branch is conditioned on the true class during
@@ -50,7 +50,7 @@ class-specific decoder slots and the reconstruction-loss convention of the
 seminal CapsNet rather than treating the selected capsule as an unlabelled
 16-dimensional vector.
 
-The earlier published implementation used a single output capsule. This
+The earlier published implementation used a single class capsule. This
 CapsProm-1C model is retained only for reproduction under the unified
 protocol and for analysis of the original methodology. Because its routing
 softmax has only one possible destination, every coupling coefficient equals

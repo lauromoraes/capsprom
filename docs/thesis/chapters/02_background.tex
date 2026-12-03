@@ -85,9 +85,11 @@ Capsule neural networks represent groups of features as vectors or matrices and
 use routing mechanisms to model part-whole relationships. In dynamic routing,
 each lower-level capsule produces a prediction vector for every higher-level
 capsule, and coupling coefficients are refined iteratively by the agreement
-between these predictions~\citep{sabour2017dynamic}; matrix capsules replace
-this procedure with expectation--maximization over pose matrices and call the
-predictions votes~\citep{hinton2018matrix}. Self-attention routing computes the
+between these predictions~\citep{sabour2017dynamic}. In matrix capsules, each
+capsule has a $4\times4$ pose matrix, the predictions are called votes, and the
+assignment of votes to higher-level capsules is updated by
+expectation--maximization, which fits a Gaussian cluster of votes for each
+higher-level capsule~\citep{hinton2018matrix}. Self-attention routing computes the
 coupling coefficients in a single, non-iterative step~\citep{mazzia2021efficient}. This thesis studies
 whether this modeling principle can contribute to promoter sequence
 classification.
