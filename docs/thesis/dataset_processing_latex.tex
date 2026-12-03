@@ -322,7 +322,7 @@ The complete preprocessing workflow is summarized in Figure~\ref{fig:within-sour
 \draw[arrow] (csv) -- (validate);
 \draw[arrow] (validate) -- (ready);
 \end{tikzpicture}
-\caption{Preprocessing workflow used to construct the promoter prediction datasets. The diagram distinguishes source-provided non-promoters from the declared Bhandari shuffled-negative path, then summarizes cropping to 81 bp, mandatory bilateral removal of cross-label collisions, within-class deduplication, strict-alphabet filtering, deterministic group-safe partitioning, and validation before feature encoding and model training. Each filtering stage records its input, removed, and remaining row counts in the filtering manifest.}
+\caption{Preprocessing workflow used to construct the promoter prediction datasets. The diagram distinguishes source-provided non-promoters from the declared Bhandari shuffled-negative path, then summarizes cropping to 81 bp, bilateral removal of cross-label collisions, within-class deduplication, strict-alphabet filtering, deterministic grouped splitting, and validation before feature encoding and model training. Each filtering stage records its input, removed, and remaining row counts in the filtering manifest.}
 \label{fig:within-source-preprocessing-workflow}
 \end{figure}
 
