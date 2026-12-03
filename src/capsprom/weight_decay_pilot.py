@@ -83,8 +83,23 @@ def run(
     """Train every pending fit, seed by seed and arm by arm; return the output root."""
 
     pilot = load_pilot(path, root)
+    adjusts = {arm: adjust_for(decay) for arm, decay in ARMS.items()}
+    return run_arms(pilot, root, adjusts, release_path=release_path, device=device, max_fits=max_fits)
+
+
+def run_arms(
+    pilot: Mapping[str, Any],
+    root: Path,
+    adjusts: Mapping[str, Callable[[NeuralTrainingConfig], NeuralTrainingConfig]],
+    *,
+    release_path: Path | None,
+    device: str = "cuda",
+    max_fits: int | None = None,
+) -> Path:
+    """The shared loop of the training protocol pilots: gate, then one plan per (seed, arm)."""
+
     if pilot["execution_gates"].get("owner_design_approval") is not True:
-        raise ValueError("the weight decay pilot contract is not approved by the owner")
+        raise ValueError(f"the {pilot['contract']['name']} contract is not approved by the owner")
     release = None
     if pilot["execution_gates"].get(GATE) is not True:
         if release_path is None:
@@ -100,7 +115,7 @@ def run(
     bases = pilot["base_configurations"]
     left = max_fits
     for seed in pilot["design"]["seeds"]:
-        for arm, decay in ARMS.items():
+        for arm, adjust in adjusts.items():
             if left is not None and left <= 0:
                 return output_root
             fit = ReconFit(
@@ -118,7 +133,7 @@ def run(
                 tracking_uri=f"sqlite:///{(output_root / 'mlflow.db').as_posix()}",
                 experiment_name=pilot["contract"]["name"],
                 tags={**tags, "capsprom.arm": arm},
-                adjust=adjust_for(decay),
+                adjust=adjust,
             )
             target = plan_path(output_root, seed, arm)
             before = _done(target)
@@ -135,8 +150,13 @@ def _done(path: Path) -> int:
     return sum(job["status"] in {"completed", "failed"} for job in jobs)
 
 
-def readout(plans: Mapping[tuple[int, str], Mapping[str, Any]]) -> dict[str, Any]:
-    """The contract's decision rule over the plans keyed by (seed, arm)."""
+def readout(
+    plans: Mapping[tuple[int, str], Mapping[str, Any]],
+    arms: tuple[str, ...] = tuple(ARMS),
+    control: str = CONTROL,
+) -> dict[str, Any]:
+    """The contract's decision rule over the plans keyed by (seed, arm): the candidate arms
+    against `control`, paired by seed; the floor is the control's seed noise."""
 
     seeds = sorted({seed for seed, _ in plans})
     scores: dict[tuple[str, str, str], dict[int, float | None]] = {}
@@ -145,15 +165,15 @@ def readout(plans: Mapping[tuple[int, str], Mapping[str, Any]]) -> dict[str, Any
             value = job["best_validation_mcc"] if job["status"] == "completed" else None
             scores.setdefault((arm, job["point_id"], job["dataset_id"]), {})[seed] = value
     cells = sorted({(base, dataset) for _, base, dataset in scores})
-    if any(len(scores.get((arm, *cell), {})) != len(seeds) for arm in ARMS for cell in cells):
+    if any(len(scores.get((arm, *cell), {})) != len(seeds) for arm in arms for cell in cells):
         raise ValueError("the readout needs every arm, cell, and seed")
-    control = {cell: scores[(CONTROL, *cell)] for cell in cells}
-    if any(v is None for runs in control.values() for v in runs.values()):
+    reference = {cell: scores[(control, *cell)] for cell in cells}
+    if any(v is None for runs in reference.values() for v in runs.values()):
         raise ValueError("a control fit failed; the owner decides before any readout")
-    noise_floor = statistics.median(statistics.stdev(runs.values()) for runs in control.values())
-    arms: dict[str, Any] = {}
-    for arm in ARMS:
-        if arm == CONTROL:
+    noise_floor = statistics.median(statistics.stdev(runs.values()) for runs in reference.values())
+    results: dict[str, Any] = {}
+    for arm in arms:
+        if arm == control:
             continue
         runs = {cell: scores[(arm, *cell)] for cell in cells}
         values = [v for r in runs.values() for v in r.values()]
@@ -163,39 +183,41 @@ def readout(plans: Mapping[tuple[int, str], Mapping[str, Any]]) -> dict[str, Any
             f"{base}/{dataset}": (
                 None
                 if failed
-                else statistics.mean(runs[(base, dataset)][s] - control[(base, dataset)][s] for s in seeds)
+                else statistics.mean(runs[(base, dataset)][s] - reference[(base, dataset)][s] for s in seeds)
             )
             for base, dataset in cells
         }
         median = None if failed else statistics.median(differences.values())
-        arms[arm] = {
+        results[arm] = {
             "failed_fits": failed,
             "collapses": collapses,
             "eligible": failed == 0 and collapses == 0,
             "seed_mean_differences": differences,
             "median_difference": median,
         }
-    eligible = {a: r["median_difference"] for a, r in arms.items() if r["eligible"]}
+    eligible = {a: r["median_difference"] for a, r in results.items() if r["eligible"]}
     best = max(eligible, key=eligible.__getitem__) if eligible else None
     proposed = best if best is not None and eligible[best] > noise_floor else None
     return {
         "seeds": seeds,
         "cells": [f"{b}/{d}" for b, d in cells],
         "noise_floor": noise_floor,
-        "arms": arms,
+        "arms": results,
         "best_eligible": best,
-        "proposed": proposed or CONTROL,
+        "proposed": proposed or control,
         "decision": (
             f"propose {proposed} for the protocol (owner decides)"
             if proposed
-            else "Adam with no decay stays"
+            else f"{control} stays"
         ),
     }
 
 
-def load_plans(output_root: Path, seeds: list[int]) -> dict[tuple[int, str], dict[str, Any]]:
+def load_plans(
+    output_root: Path, seeds: list[int], arms: tuple[str, ...] = tuple(ARMS)
+) -> dict[tuple[int, str], dict[str, Any]]:
     return {
         (seed, arm): json.loads(plan_path(output_root, seed, arm).read_text(encoding="utf-8"))
         for seed in seeds
-        for arm in ARMS
+        for arm in arms
     }

@@ -153,10 +153,15 @@ class NeuralTrainingConfig:
             raise ValueError("device must be 'cpu', 'cuda', or 'auto'")
         if self.contract_version < 7 and self.device != "cpu":
             raise ValueError("accelerator selection requires runner contract version 7")
-        if self.learning_rate_schedule not in {"fixed", "exponential", "linear_warmup"}:
+        if self.learning_rate_schedule not in {"fixed", "exponential", "linear_warmup", "onecycle"}:
             raise ValueError(
-                "learning_rate_schedule must be 'fixed', 'exponential', or 'linear_warmup'"
+                "learning_rate_schedule must be 'fixed', 'exponential', 'linear_warmup', or 'onecycle'"
             )
+        if self.learning_rate_schedule == "onecycle":
+            if self.contract_version != NEURAL_RUNNER_VERSION:
+                raise ValueError("the one-cycle schedule requires runner contract version 7")
+            if self.learning_rate_decay != 1.0:
+                raise ValueError("the one-cycle schedule requires learning_rate_decay=1.0")
         if not 0.0 < self.learning_rate_decay <= 1.0:
             raise ValueError("learning_rate_decay must be in the interval (0, 1]")
         if self.learning_rate_schedule == "fixed" and self.learning_rate_decay != 1.0:
@@ -354,7 +359,7 @@ def run_fixed_epoch_training(
     adapter = MODEL_ADAPTERS[config.model_name]
     model = build_neural_model(config).to(device)
     optimizer = _build_optimizer(model, config)
-    scheduler = _build_learning_rate_scheduler(optimizer, config)
+    scheduler = _build_learning_rate_scheduler(optimizer, config, epochs * len(loader))
     history: list[dict[str, float | int]] = []
     latest_path = _latest_checkpoint_path(config.checkpoint_path)
     start_epoch = 1
@@ -373,9 +378,9 @@ def run_fixed_epoch_training(
         start_epoch = int(latest["epoch"]) + 1
 
     for epoch in range(start_epoch, epochs + 1):
-        total_loss = _train_epoch(model, adapter, loader, optimizer, config)
+        total_loss = _train_epoch(model, adapter, loader, optimizer, config, _per_batch(scheduler))
         history.append({"epoch": epoch, "training_loss": total_loss / len(targets)})
-        if scheduler is not None:
+        if scheduler is not None and _per_batch(scheduler) is None:
             scheduler.step()
         _save_checkpoint_atomic(
             latest_path, model, optimizer, epoch, generator, scheduler=scheduler
@@ -485,7 +490,9 @@ def _run_training_tensors(
     adapter = MODEL_ADAPTERS[config.model_name]
     model = build_neural_model(config).to(device)
     optimizer = _build_optimizer(model, config)
-    scheduler = _build_learning_rate_scheduler(optimizer, config)
+    scheduler = _build_learning_rate_scheduler(
+        optimizer, config, config.maximum_epochs * len(train_loader)
+    )
     best_mcc = -1.0
     best_accuracy = -1.0
     best_validation_loss = float("inf")
@@ -515,7 +522,9 @@ def _run_training_tensors(
 
     for epoch in range(start_epoch, config.maximum_epochs + 1):
         epoch_learning_rate = float(optimizer.param_groups[0]["lr"])
-        training_loss = _train_epoch(model, adapter, train_loader, optimizer, config)
+        training_loss = _train_epoch(
+            model, adapter, train_loader, optimizer, config, _per_batch(scheduler)
+        )
         validation_metrics = _validate(model, validation, config)
         validation_mcc = validation_metrics["validation_mcc"]
         history.append(
@@ -543,7 +552,7 @@ def _run_training_tensors(
             _save_checkpoint_atomic(config.checkpoint_path, model, optimizer, epoch, scheduler=scheduler)
         else:
             stale_epochs += 1
-        if scheduler is not None:
+        if scheduler is not None and _per_batch(scheduler) is None:
             scheduler.step()
         _save_checkpoint_atomic(
             latest_path, model, optimizer, epoch, generator, scheduler=scheduler
@@ -577,8 +586,16 @@ def _build_optimizer(model: torch.nn.Module, config: NeuralTrainingConfig) -> to
 
 
 def _build_learning_rate_scheduler(
-    optimizer: torch.optim.Optimizer, config: NeuralTrainingConfig
+    optimizer: torch.optim.Optimizer, config: NeuralTrainingConfig, total_steps: int = 0
 ) -> torch.optim.lr_scheduler.LRScheduler | None:
+    if config.learning_rate_schedule == "onecycle":
+        # One-cycle pilot (R-488): torch defaults, stepped after every batch over all epochs;
+        # cycle_momentum off so Adam's betas stay fixed and only the rate changes.
+        return torch.optim.lr_scheduler.OneCycleLR(
+            optimizer, max_lr=config.learning_rate, total_steps=total_steps,
+            pct_start=0.3, anneal_strategy="cos", div_factor=25.0,
+            final_div_factor=1e4, cycle_momentum=False,
+        )  # fmt: skip
     if config.learning_rate_schedule == "exponential":
         return torch.optim.lr_scheduler.ExponentialLR(
             optimizer, gamma=config.learning_rate_decay
@@ -592,6 +609,12 @@ def _build_learning_rate_scheduler(
             total_iters=config.warmup_epochs - 1,
         )
     return None
+
+
+def _per_batch(
+    scheduler: torch.optim.lr_scheduler.LRScheduler | None,
+) -> torch.optim.lr_scheduler.LRScheduler | None:
+    return scheduler if isinstance(scheduler, torch.optim.lr_scheduler.OneCycleLR) else None
 
 
 def _shuffled_batches(
@@ -621,6 +644,7 @@ def _train_epoch(
     loader: DataLoader,
     optimizer: torch.optim.Optimizer,
     config: NeuralTrainingConfig,
+    batch_scheduler: torch.optim.lr_scheduler.LRScheduler | None = None,
 ) -> float:
     """Run one epoch and return the sum of per-batch mean losses weighted by batch size."""
 
@@ -631,6 +655,8 @@ def _train_epoch(
         loss, _ = adapter.loss(model, batch_features, batch_labels, config)
         loss.backward()
         optimizer.step()
+        if batch_scheduler is not None:
+            batch_scheduler.step()
         losses.append((loss.detach(), len(batch_labels)))
     # Read the losses after the epoch so an accelerator is not synchronized every step.
     total = 0.0

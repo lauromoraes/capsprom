@@ -13256,3 +13256,11 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Artifacts.** The scripts `smooth.py` and `smooth_sum.py` are in the session scratchpad,
   outside the repository. Every number above can be recomputed from the inputs listed under
   Data.
+
+## R-499 · 2026-12-03 · One-cycle pilot code implemented
+
+- **Request (project owner, 2026-12-03, "Implemente o código do piloto one-cycle").** The code of section 5 of `specs/training_protocol_pilots_proposal.md` for the one-cycle pilot, approved in R-489 (`configs/capsprom_onecycle_pilot_v1.yaml`).
+- **Engine.** `learning_rate_schedule` admits `onecycle` in `src/capsprom/neural_training.py`: `torch.optim.lr_scheduler.OneCycleLR` with `max_lr` the configured rate, `total_steps` = epochs x batches per epoch, `pct_start` 0.3, cosine annealing, `div_factor` 25, `final_div_factor` 1e4, `cycle_momentum` false, stepped after every batch in both the validation and the fixed-epoch loops; the epoch-level step is skipped for it. Its state is saved in the checkpoints, so a stopped fit resumes exactly. It requires runner contract version 7 and no decay of the rate. Every other schedule, and every existing payload and state hash, is unchanged; no field is added.
+- **Runner.** `src/capsprom/onecycle_pilot.py` and `scripts/run_onecycle_pilot.py` (`run`, `readout`). The loop and readout of the weight decay pilot were generalized (`run_arms`, and `readout` with the arms and control as arguments) rather than copied; the AdamW readout of R-497 is reproduced exactly from the returned plans. The arms set the schedule and the patience (50 for `fixed-50` and `onecycle-50`, 15 for `fixed-es`) with F1 and Adam with no decay. The readout decides on `onecycle-50` against `fixed-50` and reports `fixed-50` against `fixed-es` as descriptive only.
+- **Tests.** `tests/test_capsprom_onecycle_pilot_v1.py`: the rate starts at max_lr / 25, rises, and anneals, stepped per batch; an interrupted and resumed fixed-epoch fit equals a continuous one; the fixed payload is unchanged; the contract loads; the arms; the refusal without a release; and the decision rule on synthetic plans. `make check`: 1,135 passed, 1 skipped.
+- **Not done.** The contract still names homegpu01 and a transfer, as the weight decay contract did before R-494; a release (or a host change) is the next step.
