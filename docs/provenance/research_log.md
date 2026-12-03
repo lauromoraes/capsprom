@@ -13117,3 +13117,12 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Not measured.** The epoch-1 measures (spec section 4) were not saved, as the contract
   notes. These are validation-free training-row measures of the best checkpoints. No score
   is reported as performance.
+
+## R-497 · 2026-12-03 · Weight decay pilot (AdamW): complete and read out; Adam stays
+
+- **End.** The run on bioserver03 ended at 11:04:26Z with exit code 0, about 34 min after launch: 72 of 72 fits completed, none failed, no collapse in any arm. The 12 plans and the MLflow store (`6815b08c…`) were returned to `outputs/remote_snapshots/capsprom_weight_decay_pilot_v1/`, and all 13 hashes match the host (`returned.sha256`). Registry entry marked completed.
+- **Readout.** `scripts/run_weight_decay_pilot.py readout` on the returned plans (`readout.json`, `6ca94c63…`), with the decision rule fixed in contract 0.2.0. It reads validation scores of inner fold 0 only; no test file was read.
+- **Numbers.** Noise floor (median over the six base and dataset cells of the control's standard deviation over seeds): 0.0095. Median over the cells of the seed-mean difference against Adam: 1e-4, −0.0012; 1e-3, −0.000001; 1e-2, −0.0011. Every value is eligible, and none exceeds the floor; the largest cell difference in absolute value is 0.010 (1e-4, s20, C. pneumoniae).
+- **Decision: Adam with no decay stays.** No decay value is proposed for the protocol.
+- **Caveat for the owner.** The decay was applied (the job payloads carry `weight_decay`, and the best epochs differ between arms), but in AdamW the per-step shrink is the learning rate times the decay: at 1e-2 and s20's rate it is about 5e-6 per step, so over a fit it shrinks the weights by roughly 0.3 % on C. pneumoniae (about 16 steps per epoch) and about 6 % on P. putida (about 270), rough. Many cell differences are exactly 0 because the fold-0 MCC takes few values on the small datasets. The pilot therefore shows no effect of weak decay; it does not test decay values of 0.05 to 0.1, which would need a successor contract if the owner wants them.
+- **Host copies.** The run folder on bioserver03 keeps the checkpoints and the trio's rows; the rows may serve the one-cycle pilot.
