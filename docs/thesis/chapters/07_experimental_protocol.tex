@@ -35,8 +35,8 @@ benchmark. Its negative examples are deterministic mononucleotide shuffles and
 therefore test discrimination of promoter sequence order under controlled base
 composition, not discrimination from genomic non-promoters. Because its test
 results have already been observed, they are reported as exploratory
-fixed-split results. The contaminated released Bhandari partition is retained
-only for provenance. Confirmatory comparisons use the 30 primary prokaryotic
+fixed-split results. The earlier processed Bhandari split, which placed copies
+of test sequences in training, is retained only for provenance. Confirmatory comparisons use the 30 primary prokaryotic
 datasets of CNNProm, CDBProm, and iPro-MP, in 24 dependency clusters
 (Section~\ref{sec:methods-dataset-scope}), whose positive and negative class
 construction passed source-semantic review, with model specifications and
@@ -404,7 +404,7 @@ Section~\ref{sec:protocol-configuration}. No reported analysis combines runs
 from different configurations, and no change was motivated by test outcomes.
 
 Three findings about the data changed the scope of the protocol. First, the
-released Bhandari partition placed about half of its test rows in training
+earlier processed Bhandari split placed about half of its test rows in training
 (Section~\ref{sec:results-validation}); it was replaced by a deduplicated split
 and is kept only for provenance. Second, the published partitions of the other
 sources did not satisfy the integrity criteria of

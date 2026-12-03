@@ -2,31 +2,26 @@
 
 \section{Dataset Validation Results}\label{sec:results-validation}
 
-This section will report the final validation status of the model-ready
-unambiguous-DNA datasets and summarize the effect of cleaning ambiguous symbols.
-The completed Bhandari human audit found 162,863 duplicate training rows and
-25,703 duplicate test rows in the legacy processed split. A total of 49,060 test
-rows, corresponding to 49.87\% of that partition, belonged to exact sequences
-also present in training. No identical sequence carried conflicting labels.
-Consequently, metrics obtained from the legacy split are retained only as
-development and provenance results.
+Every dataset was audited for exact duplicates, conflicting labels, and exact
+train--test overlap before it was used (Section~\ref{sec:protocol-integrity}).
+In the earlier processed split of the Bhandari human data, 162,863 training rows
+and 25,703 test rows were duplicates, and 49,060 test rows (49.87\%) belonged to
+exact sequences also present in training; no identical sequence carried
+conflicting labels. Results on that split are historical. The deduplicated
+dataset contains 33,925 unique ACGT-only promoter windows and the same number of
+deterministic mononucleotide-shuffled negatives, in 54,280 training and 13,570
+test rows with neither internal duplicates nor exact train--test overlap.
 
-The corrective pipeline produced 33,925 unique ACGT-only promoter windows and
-the same number of deterministic mononucleotide-shuffled negatives. Its 54,280
-training rows and 13,570 test rows contain neither internal duplicates nor exact
-train--test overlap.
-
-The same audit was then applied to the 26 CDBProm, CNNProm, and GraphPro datasets
-that include source-provided non-promoters. Table~\ref{tab:results-real-negative-integrity}
-summarizes the outcome by source. No dataset passed the strict zero-duplicate and
-zero-overlap criterion. Across the three sources, 129,739 of 132,272 test rows
-(98.09\%) belong to exact sequences present in training. Four datasets also contain
-label conflicts, dominated by 1,345 conflicting sequences in the GraphPro
+The earlier processed files of the 26 CDBProm, CNNProm, and GraphPro datasets
+with source-provided negatives failed the same audit
+(Table~\ref{tab:results-real-negative-integrity}): 129,739 of 132,272 test rows
+(98.09\%) belonged to exact sequences present in training, and four datasets
+contained conflicting labels, dominated by 1,345 sequences in the GraphPro
 \textit{E. coli} dataset.
 
 \begin{table}[htbp]
   \centering
-  \caption{Exact-sequence integrity audit of datasets with source-provided non-promoters. ``Test overlap'' is the percentage of test rows whose normalized sequence occurs in training. None of the audited pairs is eligible for confirmatory evaluation without corrective group-safe partitioning.}
+  \caption{Exact-sequence audit of the earlier processed files of the datasets with source-provided negatives. ``Test overlap'' is the percentage of test rows whose normalized sequence occurs in training. No audited dataset is eligible without a grouped split.}
   \label{tab:results-real-negative-integrity}
   \begin{tabular}{lrrrr}
     \toprule
@@ -41,25 +36,22 @@ label conflicts, dominated by 1,345 conflicting sequences in the GraphPro
   \end{tabular}
 \end{table}
 
-Provenance tracing showed that the legacy cropping notebook opened its outputs
-in append mode. Repeated executions therefore wrote each promoter three times
-and each non-promoter four times before row-level partitioning. After changing
-the output to overwrite mode and regenerating all 26 datasets, test-row overlap
-fell from 98.09\% to 2.17\%, internal duplicate occurrences fell from 379,046
-to 1,614, and 9 datasets satisfied the strict integrity criterion without further
-correction. The 1,348 unique label conflicts were unchanged, demonstrating that
-they are independent of the append defect.
+Most of this duplication came from the cropping step of those earlier files,
+not from the sources: the step appended its output on every execution, so each
+promoter was written three times and each non-promoter four times before
+row-level partitioning. Rebuilding the windows from the source files without
+this defect reduced test-row overlap from 98.09\% to 2.17\% and internal
+duplicate occurrences from 379,046 to 1,614. The 1,348 conflicting sequences
+remained, so they originate in the sources.
 
-The subsequent mandatory collision filter removed every post-cropping sequence
-observed with both labels from both classes. It removed 1,348 positive and 1,348
-negative rows, reducing the collection from 183,701 cropped rows to 181,005
-rows. Within-class deduplication then removed 301 positive and 759 negative
-rows, and the ACGT-only filter removed a further six positive and two negative
-rows. The resulting 179,937 unique ACGT-only sequences were assigned
-deterministically to train or test as indivisible exact-sequence groups. The
-harmonized audit contained zero internal duplicates, zero label conflicts,
-and zero train--test overlap in all 26 datasets. Its deterministic audit identifier
-is \texttt{87371a88ca1c5456db340201de5c19558b1a5773cb441787ffffc0803b66d853}.
+The harmonization filters then removed every sequence observed with both labels
+from both classes (1,348 positive and 1,348 negative rows, from 183,701 cropped
+rows to 181,005), collapsed within-class duplicates (301 positive and 759
+negative rows), and removed non-ACGT sequences (six positive and two negative
+rows). The resulting 179,937 unique ACGT-only sequences were assigned
+deterministically to train or test as indivisible exact-sequence groups, and
+all 26 harmonized datasets contain no internal duplicates, no conflicting
+labels, and no exact train--test overlap.
 
 Although every harmonized dataset is free of exact train--test overlap, a separate audit
 found exact identities shared across dataset boundaries. Table~\ref{tab:results-cross-dataset-dependency}
@@ -68,7 +60,7 @@ dataset train--test leakage, but they prevent all 26 datasets from
 being assumed independent in cross-dataset statistical tests. Particularly,
 the two \textit{B. amyloliquefaciens} sets share 535 sequences with opposing
 labels, and CDBProm \textit{C. pneumoniae} shares 195 positive sequences with
-the legacy GraphPro \texttt{Cpne} identity. Header review established that this
+the GraphPro \texttt{Cpne} dataset. Header review established that this
 folder is also \textit{C. pneumoniae}, not \textit{C. phytofermentans}. The
 dependency clusters used for inference therefore exclude GraphPro
 (Figure~\ref{fig:dependency-cluster-scheme}).
