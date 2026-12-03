@@ -2,13 +2,15 @@
 # decay pilot (AdamW, v2) on homegpu01; logs R-516, R-518, R-521, R-524). It opens only
 # training_enabled of that contract, through
 # scripts/run_weight_decay_pilot.py --contract configs/capsprom_weight_decay_pilot_v2.yaml run --release <this file>.
-# Draft: it opens nothing until the owner authorizes it.
+# Authorized (R-526).
 release:
   name: capsprom-weight-decay-pilot-v2-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
+  authorized_on: '2026-12-03'
+  authorization_source: explicit_owner_instruction "Autorizo e lance" (R-526)
   drafted_on: '2026-12-03'
-  research_log: R-524
+  research_log: R-524, R-526
 
 scope:
   contract: configs/capsprom_weight_decay_pilot_v2.yaml
@@ -78,5 +80,5 @@ analysis_after_return: >-
   test partition.
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
   test_evaluation_enabled: false
