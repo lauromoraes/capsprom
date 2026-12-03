@@ -13041,3 +13041,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Release v2.** `configs/capsprom_weight_decay_pilot_v1_release_v2.yaml`, authorized by the same decision, targets 0.2.0 and opens `training_enabled` alone. Release v1 (R-492, R-493) targets 0.1.0, no longer matches, and is superseded unlaunched; it is not edited. The test now checks release v2.
 - **Host checks (2026-12-03).** The RTX 3060 was idle (1 MiB, 0 %, no compute process); `/home/lauro/.conda/envs/capsprom-py313` exists; the six training and fold files of the trio in `/mnt/nupeb/dprom/capsprom_global_recon_v1/data/interim/prokaryotic_recon_training_v1/` match the materialization record.
 - **Next.** The code archive and the copy of the six files into `/mnt/nupeb/dprom/capsprom_weight_decay_pilot_v1`, the dry check, the registry entry, and the launch.
+
+## R-495 · 2026-12-03 · Weight decay pilot (AdamW) launched on bioserver03
+
+- **Setup.** Run folder `/mnt/nupeb/dprom/capsprom_weight_decay_pilot_v1` (storage rule of R-245). Code commit `2aef6f1` sent as an LF git archive and verified file by file (1,141 files; `SNAPSHOT_COMMIT`). The six training and fold files of the trio were copied on the host from the E15 recon run folder; their hashes match the materialization record. Nothing left the host, and no test file was copied.
+- **Dry check.** `load_pilot` passed (contract 0.2.0 `6337f85a…`, pins, arms, epoch rule); `run` refused without a release; release v2 (`1127f86a…`) opens `training_enabled` alone; CUDA saw the RTX 3060, which was idle.
+- **Launch.** `run_wd.sh` (`c890ba1f…`) sent and checked before it was started with `setsid nohup`, at 2026-12-03T10:30:18Z; Python PID 151797. The first fit (seed 42, `adam`) was training two minutes later (GPU at 41 %). Registry entry `capsprom-weight-decay-pilot-v1` in `manifests/remote_jobs.json`, status running.
+- **Completion.** Exit code 0 in `logs/exit_code`, 12 plans with 72 fits completed or failed, plans and MLflow store returned with hashes checked, then `scripts/run_weight_decay_pilot.py readout`.

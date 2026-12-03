@@ -1552,9 +1552,31 @@
       "working_directory": "/mnt/nupeb/dprom/g1_local_v1",
       "completed_at_utc": "2026-12-03T04:27:46Z",
       "exit_code": 0
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_weight_decay_pilot_v1/seed-<s>/<arm>/jobs"
+      ],
+      "command": "./run_wd.sh (sha256 c890ba1f...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_weight_decay_pilot.py run --release configs/capsprom_weight_decay_pilot_v1_release_v2.yaml --device cuda",
+      "configuration": "configs/capsprom_weight_decay_pilot_v1_release_v2.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "capsprom-weight-decay-pilot-v1",
+      "last_checked_at_utc": "2026-12-03T10:32:40Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_wd.log",
+      "notes": "R-494, R-495. Weight decay pilot (AdamW), contract 0.2.0 (6337f85a...), release v2 (1127f86a...). Code commit 2aef6f1 extracted as an LF git archive and verified (1,141 files). The six trio files copied on the host from the E15 recon run folder and matched to the materialization record. Dry check passed. 72 fits on fold 0, seeds 42 to 44; no test file.",
+      "remote_process_id": 151797,
+      "result_paths": [
+        "outputs/capsprom_weight_decay_pilot_v1/seed-<s>/<arm>/plan.json",
+        "outputs/capsprom_weight_decay_pilot_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-03T10:30:18Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_weight_decay_pilot_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-03T01:16:00Z"
+  "updated_at_utc": "2026-12-03T10:32:40Z"
 }
