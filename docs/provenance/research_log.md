@@ -13837,3 +13837,29 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   alone.
 - **Pending.** The owner's authorization; then the transfer, the dry check, the registry entry,
   and the launch. No run exists.
+
+## R-526 · 2026-12-03 · Strong weight decay pilot (AdamW, v2): release authorized and launched on homegpu01
+
+- **Authorization (project owner, 2026-12-03, "Autorizo e lance").** Release
+  `configs/capsprom_weight_decay_pilot_v2_release_v1.yaml` (`49a98c49…`, commit `ead7cd6`),
+  drafted in R-524, opens only `training_enabled` of contract `f8ead1c7…` (R-518).
+- **Checks before the launch.** The homegpu01 GPU was idle (0 %, no compute process); the dropout
+  pilot (R-522, R-525) was not running.
+- **Data.** The six training and fold files of the trio were copied from the E15 recon run folder
+  on bioserver03 through the workstation to
+  `/home/lauro/capsprom_runs/capsprom_weight_decay_pilot_v2`; their hashes matched the
+  materialization record at the source, on the workstation, and on homegpu01. The workstation
+  copy was deleted. No test file was copied; no row is RegulonDB-derived.
+- **Code.** Commit `ead7cd6` sent as an LF git archive and verified file by file (1,155 files;
+  `SNAPSHOT_COMMIT`).
+- **Dry check.** `load_pilot` passed (contract `f8ead1c7…`, pins, the v2 arms, epoch rule); the
+  six files matched; `run` refused without a release; the release opens `training_enabled`;
+  CUDA saw the GTX 1080.
+- **Launch.** `run_wd2.sh` (`8ebb162b…`) checked by hash and started with `setsid nohup` at
+  2026-12-03T17:09:38Z; Python PID 2090. At 17:10Z the first plan (seed 42, `adam`) existed and
+  the GPU was in use. Registry entry `capsprom-weight-decay-pilot-v2`, status running. The
+  local ssh that started it was held open by the detached process and stopped by its timeout,
+  as in R-514; the remote process was unaffected.
+- **Completion.** Exit code 0 in `logs/exit_code`, 12 plans with 72 fits completed or failed,
+  plans and MLflow store returned with hashes checked, then
+  `scripts/run_weight_decay_pilot.py --contract configs/capsprom_weight_decay_pilot_v2.yaml readout`.
