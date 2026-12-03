@@ -21,7 +21,7 @@ the thesis uses. Internal codes never appear in the thesis text (see `AGENTS.md`
 
 | Concept | Thesis term | Notes |
 | --- | --- | --- |
-| Capsule model of Moraes et al. (2021, arXiv:2112.03710) as published | CapsProm (reference architecture) | Cite at first use; "CapsProm" alone means this architecture |
+| Capsule model of Moraes et al. (2022, `moraes2022capsprom`) as published | CapsProm (reference architecture) | Cite at first use; "CapsProm" alone means this architecture |
 | CapsProm after per-dataset hyperparameter search | tuned CapsProm | |
 | One CapsProm configuration for every organism | global CapsProm | |
 | CNN of Umarov and Solovyev (2017) | CNNProm | State once that every CNNProm result is from this project's reimplementation, trained under the common protocol; "published CNNProm results" only for numbers taken from the paper |
@@ -127,7 +127,7 @@ internal codes (E3, pilot Q, N0) appear only in the traceability appendix.
 - Sabour, Frosst, Hinton (2017). Dynamic routing between capsules. NeurIPS.
 - Hinton, Sabour, Frosst (2018). Matrix capsules with EM routing. ICLR.
 - Mazzia et al. (2021). Efficient-CapsNet. Scientific Reports.
-- Moraes et al. (2021). CapsProm: a capsule network for promoter prediction. arXiv:2112.03710.
+- Moraes et al. (2022). CapsProm: a capsule network for promoter prediction. Comput. Biol. Med. (preprint arXiv:2112.03710, 2021).
 - Umarov, Solovyev (2017). Recognition of prokaryotic and eukaryotic promoters using CNNs. PLoS ONE.
 - Shrikumar, Greenside, Kundaje (2017). Reverse-complement parameter sharing improves deep learning models for genomics. bioRxiv.
 - Mallet, Vert (2021). Reverse-complement equivariant networks for DNA sequences. NeurIPS.
