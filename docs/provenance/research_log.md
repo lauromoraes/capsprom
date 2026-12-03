@@ -13541,3 +13541,39 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
     within 0.01. The smallest passing factor is proposed; otherwise the lock rate stays. A
     change needs its own contract.
 - **Pending.** The runner and its tests, then a bounded release for bioserver03.
+
+## R-511 · 2026-12-03 · Early curves of pilot Q: Q4 has no late start, Q0 does
+
+- **Request (project owner, 2026-12-03, "Compare o início das curvas do Q4 e do Q0").**
+  Following the late-start analyses (R-505 to R-509), compare the start of the inner
+  validation curves of the lock (Q0) and the reference-code Efficient-CapsNet arm (Q4) of
+  pilot Q v2 (R-332, R-390). Q4 is the only arm that used the exponential squash. The
+  comparison is exploratory: no training, no test file read.
+- **Data.** The 270 per-fold `state.json` files (field `history`) under
+  `/mnt/nupeb/dprom/modeling_pilot_q_v2/out/units/` on bioserver03, read only; the pilot's
+  MLflow stores hold only per-fold summaries. Q0 and Q4: 3 datasets × seeds 42 to 44 ×
+  5 inner folds, 15 folds per cell.
+- **Results.** Start is the first epoch with validation MCC ≥ 0.2, as in R-506.
+
+  | Dataset | Arm | MCC 0 at epoch 1 | Start, median / max | Start after 3 | After 5 | Median MCC, epochs 1–6 |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Chlamydophila pneumoniae | Q0 | 15/15 | 5 / never | 11 | 7 | 0, 0, 0, 0, 0, 0.56 |
+  | | Q4 | 0/15 | 1 / 3 | 0 | 0 | 0.27, 0.42, 0.62, 0.69, 0.68, 0.69 |
+  | E. coli σ70 | Q0 | 14/15 | 5 / 12 | 9 | 6 | 0, 0, 0, 0, 0.61, 0.73 |
+  | | Q4 | 15/15 | 3 / 3 | 0 | 0 | 0, 0, 0.38, 0.59, 0.66, 0.66 |
+  | Pseudomonas putida | Q0 | 10/15 | 2 / 8 | 3 | 3 | 0, 0.33, 0.38, 0.38, 0.36, 0.36 |
+  | | Q4 | 0/15 | 2 / 2 | 0 | 0 | 0.19, 0.35, 0.36, 0.36, 0.37, 0.37 |
+
+  - No Q4 fold starts after epoch 3; 23 of 45 Q0 folds do.
+- **Reading.**
+  - Q4 removes the late start in these three datasets, but it changes four things at once:
+    the exponential squash, the primary capsules, `he_normal` routing weights, and capacity
+    (7 % of the lock's parameters). The squash and the routing initialization are both
+    candidates under the small-gradient hypothesis; this comparison cannot separate them.
+  - The early gain did not become a final gain: Q4's final MCC stayed below Q0 (R-390).
+  - A follow-up would be single-change arms at the G3 lock (exponential squash only;
+    routing initialization only) on late-start datasets, including Corynebacterium
+    glutamicum and Bacillus subtilis, under their own contract. None is proposed here.
+- **Caveats.** Three datasets and 15 folds per cell; the arms were not capacity matched.
+- **Artifacts.** The extraction (`qcurves.json`) is in the session scratchpad, outside the
+  repository; it can be recomputed from the `state.json` files listed under Data.
