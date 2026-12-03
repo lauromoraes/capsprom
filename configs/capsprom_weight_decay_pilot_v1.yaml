@@ -1,15 +1,18 @@
 # Weight decay pilot (AdamW): Adam with no decay against AdamW at three decay values, on the
 # recon pilot trio, before the definitive runs (specs/training_protocol_pilots_proposal.md,
 # section 3; logs R-477, R-478, R-479, R-488). Exploratory: it informs the shared training
-# protocol and selects nothing on test data. Draft: nothing runs until the owner approves this
-# contract, the code of section 5 of the proposal exists, and a release opens the gate.
+# protocol and selects nothing on test data. Approved (R-489): nothing runs until
+# the code of section 5 of the proposal exists and a release opens the gate.
 # tests/test_capsprom_training_protocol_pilots_v1.py checks the pins, the arms, and the gates.
 contract:
   name: capsprom-weight-decay-pilot-v1
   version: 0.1.0
-  status: draft
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-03'
+  approved_by: project_owner
+  approval_log: R-489 ("Aprovo os dois contratos como estão")
   drafted_on: '2026-12-03'
-  research_log: R-477, R-478, R-479, R-488
+  research_log: R-477, R-478, R-479, R-488, R-489
   specification: specs/training_protocol_pilots_proposal.md (sections 2, 3, 5, 6)
   role: exploratory_protocol_pilot
   confirmatory_use_enabled: false
@@ -120,11 +123,10 @@ execution:
   runner: not built; the code of section 5 of the proposal (weight_decay and the AdamW path, dropped from the payload at its default)
 
 pending:
-  - owner approval of this contract
   - the code (weight_decay field, AdamW path, tests of the default and of the current path's bit-identity) and the runner
   - a bounded release with the data transfer
 
 execution_gates:
-  owner_design_approval: false
+  owner_design_approval: true
   training_enabled: false
   test_evaluation_enabled: false

@@ -38,7 +38,9 @@ def test_bases_are_the_feasibility_pilot_b0_plus_f1(key):
     fits = len(arms) * 2 * 3 * len(pilot["design"]["seeds"])
     assert pilot["design"]["planned_fits"].startswith(f"{fits} ")
     assert pilot["design"]["test_partitions_read"] is False
-    assert not any(pilot["execution_gates"].values())
+    gates = pilot["execution_gates"]
+    assert gates["owner_design_approval"] is True
+    assert not gates["training_enabled"] and not gates["test_evaluation_enabled"]
 
 
 def test_arms_follow_the_proposal():

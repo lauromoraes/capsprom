@@ -2,15 +2,18 @@
 # over all 50 epochs, with the current protocol as the reference, on the recon pilot trio
 # (specs/training_protocol_pilots_proposal.md, section 4; logs R-477, R-478, R-479, R-488).
 # Exploratory: it informs the shared training protocol, chooses no epoch rule (that stays with
-# the epoch-rule comparison, R-472, R-475), and selects nothing on test data. Draft: nothing
-# runs until the owner approves this contract, the code exists, and a release opens the gate.
+# the epoch-rule comparison, R-472, R-475), and selects nothing on test data. Approved (R-489): nothing
+# runs until the code exists and a release opens the gate.
 # tests/test_capsprom_training_protocol_pilots_v1.py checks the pins, the arms, and the gates.
 contract:
   name: capsprom-onecycle-pilot-v1
   version: 0.1.0
-  status: draft
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-03'
+  approved_by: project_owner
+  approval_log: R-489 ("Aprovo os dois contratos como estão")
   drafted_on: '2026-12-03'
-  research_log: R-477, R-478, R-479, R-488
+  research_log: R-477, R-478, R-479, R-488, R-489
   specification: specs/training_protocol_pilots_proposal.md (sections 2, 4, 5, 6)
   role: exploratory_protocol_pilot
   confirmatory_use_enabled: false
@@ -125,11 +128,10 @@ execution:
   runner: not built; the code of section 5 of the proposal (an onecycle value of learning_rate_schedule stepped per batch, dropped from the payload at its default)
 
 pending:
-  - owner approval of this contract
   - the code (onecycle schedule, tests of the default and of the current path's bit-identity) and the runner
   - a bounded release, after the weight decay pilot returns
 
 execution_gates:
-  owner_design_approval: false
+  owner_design_approval: true
   training_enabled: false
   test_evaluation_enabled: false

@@ -12974,3 +12974,9 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Change from the proposal.** The proposal assumed the trio's training rows were still on homegpu01; they were removed (R-482), so the release must copy them again from bioserver03, hash-checked against the materialization record.
 - **Not done.** The code of section 5 of the proposal (the `weight_decay` field with the AdamW path, the `onecycle` schedule), the runner, the releases, and the owner's approval. No run exists.
 - **Renumbered.** First written as a second R-487, at the same time as the epoch-rule measurement start (commit `ef7c80a`), which keeps R-487. This entry, both contracts, and commit `beb39c8` (whose message says R-487) refer to R-488.
+
+## R-489 · 2026-12-03 · Weight decay and one-cycle pilot contracts approved
+
+- **Approval (project owner, 2026-12-03, "Aprovo os dois contratos como estão").** The weight decay pilot (AdamW), `configs/capsprom_weight_decay_pilot_v1.yaml` (`187a2378…`), and the one-cycle pilot, `configs/capsprom_onecycle_pilot_v1.yaml` (`965ab6d7…`), drafted in R-488, are approved as drafted, including the three draft choices: decay on every trainable parameter, OneCycleLR stepped per batch with `cycle_momentum` false, and no early stop through patience 50 with 50 epochs.
+- **State.** Status `design_approved_execution_blocked`; `owner_design_approval` is true, and training and test evaluation stay closed. Neither contract has a state file yet, so their hashes above are the approved versions.
+- **Next.** The code of section 5 of `specs/training_protocol_pilots_proposal.md` (the `weight_decay` field with the AdamW path, the `onecycle` schedule, both dropped from the payload at their defaults), the runner, and one bounded release per pilot, the weight decay pilot first. No run exists.
