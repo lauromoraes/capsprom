@@ -14328,3 +14328,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Checks.** `tests/test_modeling_pilot_u_v1.py` covers the pins, the doubled rates, the arm
   sizes against the models and the closed gates.
 - **State.** No runner, release or run exists. The test step stays closed (R-442).
+
+## R-547 · 2026-12-03 · G3 refit: epoch-selection release drafted
+
+- **Release.** `configs/capsprom_g3_local_final_v2_epochs_release_v1.yaml`, version 0.1.0,
+  status draft. It pins the approved contract (`74189055…`, R-544), the lock record and code
+  commit `03150b0` (R-546). Once authorized it opens only `epoch_selection_enabled`.
+  While its gate is false, `check_release` refuses it; that was checked locally.
+- **Scope.** 1,800 inner fits: 36 locks × 10 run seeds × 5 folds, with F1 and twice each
+  lock's rate. They run on bioserver03 in a new run folder,
+  `/mnt/nupeb/dprom/capsprom_g3_local_final_v2`, in about 9 to 13 h (rough). No final fit and
+  no test evaluation.
+- **Transfer.** Everything is copied inside bioserver03, from the search run folder:
+  - the 72 training files and fold manifests;
+  - the 36 search ledgers.
+  The two pinned pilot readouts are copied under their own paths, and every file is checked
+  by hash. A read-only check of the search run folder found the 72 files and the 36 ledgers.
+  The GPU was idle.
+- **Before the launch.** On the host, `load_final_stage` must pass with the ledgers checked,
+  and the command without `--release` must be refused. Then the job gets an entry in
+  `manifests/remote_jobs.json`.
+- **State.** Not authorized; every gate is closed. The final fits need their own release,
+  and the test step stays closed (R-442).
