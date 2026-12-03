@@ -13282,6 +13282,16 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Launch.** `run_oc.sh` (`1a03774a…`) checked before it was started with `setsid nohup` at 2026-12-03T11:36:24Z; Python PID 153278. Two minutes later the first arm (seed 42, `fixed-50`) was training (GPU at 74 %). Registry entry `capsprom-onecycle-pilot-v1`, status running. The local ssh that started it was held open by the detached process and was stopped from this side, as in R-495; the remote process was unaffected.
 - **Completion.** Exit code 0 in `logs/exit_code`, 9 plans with 54 fits completed or failed, plans and MLflow store returned with hashes checked, then `scripts/run_onecycle_pilot.py readout`.
 
+## R-504 · 2026-12-03 · One-cycle pilot: complete and read out; the fixed rate stays
+
+- **End.** The run on bioserver03 ended at 12:15:02Z with exit code 0, about 39 min after launch: 54 of 54 fits completed, none failed, no collapse in any arm. The 9 plans and the MLflow store (`c7235e7d…`) were returned to `outputs/remote_snapshots/capsprom_onecycle_pilot_v1/`, and all 10 hashes match the host (`returned.sha256`). Registry entry marked completed.
+- **Readout.** `scripts/run_onecycle_pilot.py readout` on the returned plans (`readout.json`, `fe21ffb2…`), with the decision rule of contract 0.2.0; validation scores of inner fold 0 only, no test file read.
+- **Schedule effect (decides).** `onecycle-50` minus `fixed-50`, seed means per cell: s20 C. pneumoniae −0.026, S. typhimurium +0.003, P. putida −0.0001; s47 C. pneumoniae −0.005, S. typhimurium −0.020, P. putida −0.008. Median −0.0066 against a noise floor of 0.0095. One-cycle is eligible (no collapse) but does not beat the floor, and its sign is negative in five of six cells.
+- **Decision: the fixed rate stays.** One-cycle is not proposed for the protocol.
+- **Epoch-rule effect (descriptive).** `fixed-50` minus `fixed-es` is exactly 0 in every cell and seed. Checked on the host: all 18 `fixed-50` fits ran 50 epochs and 16 of 18 `fixed-es` fits stopped early (20 to 49 epochs), yet no fit found a better validation MCC after the patience-15 window (latest best epoch 39 in both). On this trio and fold, patience 15 loses nothing against running all 50 epochs. This chooses no epoch rule; that stays with the epoch-rule comparison (R-472, R-475, R-491).
+- **Reproducibility.** `fixed-es` is the same configuration and seeds as the `adam` control of the weight decay pilot (R-497) and gives the same scores (same noise floor, 0.009459), on the same host.
+- **Consequence.** With R-497, both training protocol pilots keep the current protocol (Adam, no decay, fixed rate, patience 15). The revised residual block pilot, which waited for both (R-486), runs on that protocol.
+
 ## R-505 · 2026-12-03 · Refusal of near-zero epochs tested leave one fold out; rule A stays
 
 - **Request (project owner, 2026-12-03, "Teste a recusa de épocas com MCC perto de zero").**
