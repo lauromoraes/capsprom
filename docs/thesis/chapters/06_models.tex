@@ -9,10 +9,11 @@ transformer-based promoter models where feasible. Neural-network notation and
 model descriptions follow the distinction between data representations, model
 functions, trainable parameters, and objective functions commonly used in
 deep-learning methodology~\citep{goodfellow2016deep}. In this thesis, DNA-BERT has
-two planned roles: it may provide sequence embeddings for other classifiers, and
-it may also be fine-tuned as an end-to-end promoter classifier with a binary
-classification head. The latter role belongs to the model-development stage and
-is intentionally kept separate from the feature-engineering encoder.
+two roles: it provides sequence embeddings for other classifiers, and it is
+fine-tuned as an end-to-end promoter classifier with a binary classification
+head. The latter role belongs to Experiment~14
+(Section~\ref{sec:protocol-experiments}) and is kept separate from the
+feature-engineering encoder.
 
 \section{CapsProm}\label{sec:models-capsprom}
 
@@ -39,7 +40,7 @@ implementation, the votes used to update agreement logits in intermediate
 routing iterations are detached from the computational graph, while gradients
 are propagated through the final capsule computation. This policy avoids
 backpropagation through the iterative routing-state updates and is recorded
-explicitly in each versioned experimental configuration.
+explicitly in every experiment configuration.
 
 For reconstruction, the non-selected class capsule is set to zero and the
 complete masked two-capsule tensor is flattened before entering the decoder.
@@ -53,8 +54,8 @@ The earlier published implementation used a single output capsule. This
 CapsProm-1C model is retained only for reproduction under the unified
 protocol and for analysis of the original methodology. Because its routing
 softmax has only one possible destination, every coupling coefficient equals
-one; it is therefore not treated as the basic CapsProm model or as an active
-architecture-development candidate in this thesis.
+one; it is therefore not treated as the basic CapsProm model and is not among the
+models compared in Table~\ref{tab:protocol-experiments}.
 
 \section{SparseCapsProm}\label{sec:models-sparsecapsprom}
 
@@ -63,6 +64,6 @@ model complexity or encourage sparse feature interactions. \pendingresults
 
 \section{Attention-Enhanced CapsProm}\label{sec:models-acapsprom}
 
-The planned A-CapsProm architecture will combine capsule-based modeling with
-attention mechanisms. This extension should be evaluated only after baseline and
-CapsProm reproduction experiments are stable.
+A-CapsProm combines capsule-based modeling with attention mechanisms. It is
+compared with the tuned CapsProm in Experiment~14
+(Section~\ref{sec:protocol-experiments}).

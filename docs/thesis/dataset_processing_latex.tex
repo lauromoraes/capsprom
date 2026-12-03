@@ -74,7 +74,7 @@ remain separate eligibility criteria.
 Complete sequence recreation subsequently established the released eukaryotic
 construction rule. Relative to the strand-oriented EPD TSS, positive windows
 span $[-80,1)$ and negative windows span $[1000,1081)$. All 8,370 released
-Human and Mouse records match the frozen hg38/mm10 assemblies exactly. The
+Human and Mouse records match the fixed hg38/mm10 assemblies exactly. The
 downstream windows are therefore treated as a reproducible, source-defined
 negative-set type, but not as experimentally verified non-promoters or as the
 primary genomic GC-matched negative set.
@@ -102,22 +102,23 @@ does not establish which source annotation is biologically correct.
 Each verified positive is represented by the strand-oriented interval from 60
 bp upstream through 20 bp downstream of the TSS. Its primary negative is sampled
 deterministically from the same assembly, with the same length and matched
-strand and GC distributions, outside a frozen exclusion region around every
+strand and GC distributions, outside a predeclared exclusion region around every
 known TSS. Candidate negatives that overlap an exclusion interval, duplicate a
-positive or another negative, contain ambiguous symbols, or violate the frozen
-GC tolerance are rejected and counted. Positive--negative pairs and records
+positive or another negative, contain ambiguous symbols, or violate the
+predeclared GC tolerance are rejected and counted. Positive--negative pairs and records
 sharing one TSS or source experiment form indivisible partition groups.
 
-For the Human/Mouse primary candidate, matching is defined at the pair level:
-each negative is sampled from the same chromosome, oriented on the same strand,
-and differs by at most two G/C bases from its 81-bp promoter. Exact equality
-first failed the frozen 100,000-candidate ceiling for one Human promoter; a
-separate one-base relaxation then failed for one Mouse promoter. The two-base
-random probe failed for that same Mouse promoter, whose window contains 75 G/C
-bases (92.59\%). These feasibility decisions used source composition only and
-did not inspect model outcomes.
+For the Human and Mouse genomic GC-matched negatives, matching is defined at
+the pair level: each negative is sampled from the same chromosome, oriented on
+the same strand, and differs by at most two G/C bases from its 81-bp promoter.
+Random sampling is bounded by a ceiling of 100,000 candidates per promoter:
+with exact equality one Human promoter exceeds it, and with a one-base
+tolerance one Mouse promoter does. That Mouse
+promoter, whose window contains 75 G/C bases (92.59\%), also exceeds the ceiling
+at two bases. This feasibility analysis used source composition only and did
+not inspect model outcomes.
 
-The final candidate therefore retains the two-base tolerance and invokes a
+The procedure therefore uses the two-base tolerance and invokes a
 bounded-memory exhaustive chromosome scan only after random exhaustion.
 Eligible fallback windows are chosen by deterministic reservoir sampling while
 all TSS-margin, sequence-identity, ambiguous-DNA, and negative-overlap exclusions
