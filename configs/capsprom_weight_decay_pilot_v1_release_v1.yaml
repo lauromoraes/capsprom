@@ -1,14 +1,16 @@
 # Training release for configs/capsprom_weight_decay_pilot_v1.yaml (weight decay pilot (AdamW),
-# logs R-488, R-489, R-490, R-492). Once authorized it opens only training_enabled of that
+# logs R-488, R-489, R-490, R-492, R-493). Once authorized it opens only training_enabled of that
 # contract, through scripts/run_weight_decay_pilot.py run --release <this file>.
 # capsprom.weight_decay_pilot.run refuses it while the gate below is false, and refuses any
 # release that opens another gate as well.
 release:
   name: capsprom-weight-decay-pilot-v1-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
+  authorized_on: '2026-12-03'
+  authorization_source: explicit_owner_instruction "Commit, then authorize" (R-493)
   drafted_on: '2026-12-03'
-  research_log: R-492
+  research_log: R-492, R-493
 
 scope:
   contract: configs/capsprom_weight_decay_pilot_v1.yaml
@@ -79,5 +81,5 @@ analysis_after_return: >-
   protocol version; nothing here reads a test partition.
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
   test_evaluation_enabled: false
