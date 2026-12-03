@@ -13345,3 +13345,48 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   all 3,700 folds (58 below 0.2, 35 with the other folds started, 12 never starting).
 - **Artifacts.** The scripts `refuse.py` and `late.py` are in the session scratchpad,
   outside the repository. Every number above can be recomputed from the inputs of R-500.
+
+## R-506 · 2026-12-03 · Late start of Tuned CapsProm: mostly the dataset, a little the initial weights
+
+- **Request (project owner, 2026-12-03).** The owner asked whether runs stuck at MCC 0
+  could be restarted with new weights. Such a restart helps only if the late start comes
+  from the initial weights, so this check measures where it comes from. The check is
+  exploratory: it used only the inner validation curves of R-500, did no training, and read
+  no test file.
+- **Design.**
+  - The five inner folds of one seed share the training seed, so they start from the same
+    weights; they differ only in data and batch order. The reruns of R-491 reproduced every
+    stored curve with this seeding.
+  - A fold of Tuned CapsProm (G3) starts late if its validation MCC first reaches 0.2 after
+    epoch 3 or after epoch 5. The 1,800 G3 folds are 36 datasets × 10 seeds × 5 folds.
+  - Seed clustering: the sum over datasets of the variance of late folds per seed. Fold
+    clustering: the same, per fold index. Both are compared with 4,000 permutations of the
+    late flags within each dataset (generator seed 0), which keep each dataset's rate.
+- **Results.**
+
+  | Statistic | Start after epoch 3 (317 folds) | Start after epoch 5 (132 folds) |
+  | --- | --- | --- |
+  | Seed clustering | 18.0 against 14.2 by chance, p = 0.010 | 11.2 against 9.0, p = 0.029 |
+  | Fold clustering | 29.0 against 25.1, p = 0.18 | 10.6 against 16.1, p = 0.98 |
+
+  - The dataset dominates. After epoch 3, Corynebacterium glutamicum starts late in 41 of
+    50 folds and Bacillus subtilis in 38; most datasets almost never do. After epoch 5,
+    Chlamydophila pneumoniae leads with 21 of 50 (R-505).
+  - The initial weights add a small, real effect: late folds cluster by seed beyond each
+    dataset's rate. The same start is still late in some folds and on time in others, so
+    data and batch order also decide.
+  - No fold index is late consistently across seeds.
+- **Reading.**
+  - A restart with a new seed would be close to a fresh draw at the dataset's rate. Where
+    late starts are rare, it would remove them. In Chlamydophila (42 % after epoch 5), one
+    restart would leave about 18 %. In Corynebacterium (82 % after epoch 3), it would barely
+    help.
+  - A restart also needs a trigger epoch and a record of every restart and its seed, under
+    a new contract.
+  - The evidence points to something in these datasets that holds Tuned CapsProm at the
+    one-class start. This favours removing that start at training (stem normalization, F1,
+    R-485) over restarts. No change is proposed here.
+- **Caveats.** The restart estimate assumes independent draws at the dataset's rate; it was
+  not tested. The 0.2 threshold and the epoch cuts are descriptive choices.
+- **Artifacts.** The script `cluster.py` is in the session scratchpad, outside the
+  repository. Every number above can be recomputed from the inputs of R-500.
