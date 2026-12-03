@@ -329,8 +329,11 @@ Run with any Python 3 (standard library only) on a machine with Chrome or Edge.
 \end{figure}
 ```
 
-Styles and colors come from `docs/thesis/preamble/figure_styles.tex`; do not
-define local colors or `font=\tiny`/`\scriptsize` overrides.
+Styles and colors come from `docs/thesis/preamble/figure_styles.tex` (`fig box`,
+`fig output`, `fig cell`, `fig label`, `fig nuc`, `fig data`, `fig config`, …; all
+text at `\scriptsize`, 8 pt); do not define local colors or font-size overrides.
+Wrap computed coordinates in braces, `({-4-5*(\t-1)}, 0)`, because a parenthesis
+inside a coordinate ends it early.
 
 ### Template C: data chart
 
@@ -386,7 +389,6 @@ the thesis:
 |---|---|
 | transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, figure nomenclature, and float files with continued captions done (compiled in a test document, not yet inserted in a chapter); set variables and Greek letters in italic as in the text (now upright); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
 | `promoter_dl_pipeline` | removed from chapter 7, where the model construction figure replaces it (it showed stratified folds and the fixed benchmark split, and printed at about 3.5 pt); rebuild on `schematic_svg.py` only if a generic overview is wanted again |
-| five TikZ diagrams in chapter 5 | remove `scale`/`transform shape` (text prints at 4.6–6.1 pt with overlaps) and use the shared styles |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
 
 ## Quality Check

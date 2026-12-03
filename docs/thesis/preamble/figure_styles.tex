@@ -30,16 +30,20 @@
 \definecolor{nucG}{HTML}{FF7F0E}
 \definecolor{nucT}{HTML}{D62728}
 
-% Text sizes: \footnotesize (10 pt) for labels, \scriptsize (8 pt) as the floor.
-% Never combine with scale or transform shape (7 pt printed minimum).
+% Text size: \scriptsize (8 pt in the 12 pt thesis), the box-head and body size of the
+% spec's type hierarchy; \tiny (6 pt) is below the 7 pt floor.
+% Never combine with scale or transform shape.
 \tikzset{
   fig box/.style={rectangle, rounded corners=2pt, draw=figboxline, fill=white,
-    text=figink, align=center, font=\footnotesize, inner sep=4pt, line width=0.6pt},
+    text=figink, align=flush center, font=\scriptsize, inner sep=3pt, line width=0.6pt},% flush: no hyphenation, no stretched math spaces
+  fig cell/.style={rectangle, draw=figboxline, fill=white, text=figink,
+    minimum width=8mm, minimum height=5mm, inner sep=0pt, font=\scriptsize, line width=0.4pt},
+  fig label/.style={text=figink, font=\scriptsize, inner sep=1pt},
   fig output/.style={fig box, rounded corners=0pt, draw=figink},
   fig panel/.style={rectangle, rounded corners=4pt, draw=figpanelline, fill=figpanel},
   fig note/.style={text=figmuted, font=\scriptsize, align=center},
   fig nuc/.style={rectangle, draw=figboxline, fill=nuc#1!25, text=figink,
-    minimum width=5mm, minimum height=5mm, inner sep=0pt, font=\footnotesize},
+    minimum width=5mm, minimum height=5mm, inner sep=0pt, font=\scriptsize},
   fig data/.style={-{Latex[length=2mm]}, draw=fignavy, line width=0.9pt},
   fig config/.style={-{Latex[length=2mm]}, draw=figpurple, line width=0.9pt, dashed},
   fig test/.style={-{Latex[length=2mm]}, draw=figred, line width=0.9pt, densely dashed},

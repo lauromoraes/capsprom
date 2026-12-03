@@ -84,55 +84,56 @@ This representation is explicit because every coordinate corresponds to a concre
 
 Figure~\ref{fig:onehot-kmer-feature-diagram} illustrates the shared tokenization step behind one-hot k-mer encodings and k-mer frequency vectors. The diagram is a schematic representation of the ordered nucleotide inputs used by neural promoter models such as CNNProm and CapsProm, together with the spectrum-style aggregation used by k-mer methods~\citep{umarov2017recognition,moraes2022capsprom,leslie2002spectrum}.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
 \centering
-\begin{tikzpicture}[scale=0.76, transform shape,
-    nuc/.style={rectangle, draw=black, minimum width=0.52cm, minimum height=0.46cm, align=center, font=\scriptsize},
-    kmer/.style={rectangle, rounded corners, draw=black, fill=blue!8, minimum width=1.22cm, minimum height=0.48cm, align=center, font=\scriptsize},
-    matrixcell/.style={rectangle, draw=black, minimum width=0.36cm, minimum height=0.34cm, align=center, font=\tiny},
-    outbox/.style={rectangle, rounded corners, draw=black, fill=gray!8, align=center, minimum width=2.9cm, minimum height=0.72cm, font=\scriptsize},
-    arrow/.style={-{Latex[length=2.2mm]}, thick}
-]
-\node[nuc, fill=green!22] (n1) at (0,0) {A};
-\node[nuc, fill=cyan!20, right=0cm of n1] (n2) {C};
-\node[nuc, fill=orange!25, right=0cm of n2] (n3) {G};
-\node[nuc, fill=red!18, right=0cm of n3] (n4) {T};
-\node[nuc, fill=green!22, right=0cm of n4] (n5) {A};
-\node[nuc, fill=cyan!20, right=0cm of n5] (n6) {C};
-\node[font=\scriptsize, above=0.12cm of n3] {standardized sequence segment $x_i$};
-
-\node[kmer] (k1) at (0.25,-1.05) {ACG};
-\node[kmer, right=0.18cm of k1] (k2) {CGT};
-\node[kmer, right=0.18cm of k2] (k3) {GTA};
-\node[kmer, right=0.18cm of k3] (k4) {TAC};
-\node[font=\scriptsize, left=0.25cm of k1] {$u_{it}^{(k)}$};
-\draw[arrow] (n3.south) -- (k2.north);
-
-\node[outbox] (onehotlabel) at (-1.15,-2.1) {ordered one-hot\\matrix $O_i^{(k)}$};
-\foreach \r/\tok in {0/ACG,1/CGT,2/GTA}{
-  \node[font=\tiny] at (1.0,-2.0-0.34*\r) {\tok};
+\begin{tikzpicture}[x=1mm, y=1mm]
+% Sequence excerpt and its overlapping 3-mer windows.
+\foreach \b [count=\i] in {A,C,G,T,A,C}
+  \node[fig nuc=\b] (n\i) at (5*\i, 0) {\b};
+\foreach \t in {1,...,4}{
+  \pgfmathsetmacro{\y}{-4.5-2.0*(\t-1)}
+  \draw[figink, line width=0.5pt] (5*\t-2, \y+0.8) -- (5*\t-2, \y) -- (5*\t+12, \y) -- (5*\t+12, \y+0.8);
 }
-\foreach \c/\lab in {0/ACG,1/CGT,2/GTA,3/TAC}{
-  \node[font=\tiny] at (1.62+0.36*\c,-1.73) {\lab};
+\foreach \t/\tok in {1/ACG,2/CGT,3/GTA,4/TAC}{
+  \pgfmathsetmacro{\y}{-4.5-2.0*(\t-1)}
+  \pgfmathsetmacro{\x}{-0.5+12*(\t-1)}
+  \node[fig box, minimum width=9mm] (u\t) at (\x, -19) {\tok};
+  \draw[figmuted, line width=0.5pt] (5*\t+5, \y) -- (u\t.north);
 }
-\foreach \r in {0,1,2}{
-  \foreach \c in {0,1,2,3}{
-    \node[matrixcell] at (1.62+0.36*\c,-2.0-0.34*\r) {0};
+\node[fig label, anchor=west] at (46, 0) {standardized sequence $x_i$ (excerpt)};
+\node[fig label, anchor=west] at (46, -19) {overlapping k-mers $u_{it}^{(k)}$, $k=3$, $t=1,\ldots,4$};
+% Ordered path: one-hot matrix.
+\node[fig label, anchor=south] (tl) at (11.5, -33) {ordered: one-hot matrix $O_i^{(k)}$};
+\foreach \lab [count=\j from 0] in {ACG,CGT,GTA,TAC,$\cdots$}
+  \node[fig label] at (-4.5+8*\j, -36.5) {\lab};
+\foreach \t in {1,...,4}{
+  \node[fig label, anchor=east] at (-9, {-41.5-5*(\t-1)}) {$t=\t$};
+  \foreach \j in {0,...,4}{
+    \pgfmathtruncatemacro{\hit}{\j==\t-1 ? 1 : 0}
+    \ifnum\hit=1
+      \node[fig cell, fill=figlgray] at (-4.5+8*\j, {-41.5-5*(\t-1)}) {\textbf{1}};
+    \else
+      \node[fig cell] at (-4.5+8*\j, {-41.5-5*(\t-1)}) {0};
+    \fi
   }
 }
-\node[matrixcell, fill=blue!20] at (1.62,-2.0) {1};
-\node[matrixcell, fill=blue!20] at (1.98,-2.34) {1};
-\node[matrixcell, fill=blue!20] at (2.34,-2.68) {1};
-
-\node[outbox] (freqlabel) at (4.35,-2.1) {aggregated k-mer\\frequency vector $F_i^{(k)}$};
-\foreach \c/\lab/\val in {0/ACG/.25,1/CGT/.25,2/GTA/.25,3/TAC/.25}{
-  \node[matrixcell, fill=green!12] at (3.66+0.52*\c,-2.86) {\val};
-  \node[font=\tiny] at (3.66+0.52*\c,-3.22) {\lab};
+% Compositional path: frequency vector.
+\node[fig label, anchor=south] (tr) at (68, -33) {compositional: frequency vector $F_i^{(k)}$};
+\foreach \lab/\val [count=\j from 0] in {ACG/0.25,CGT/0.25,GTA/0.25,TAC/0.25,$\cdots$/0}{
+  \node[fig label] at (52+8*\j, -36.5) {\lab};
+  \node[fig cell, fill=figlgray] at (52+8*\j, -41.5) {\val};
 }
-\draw[arrow] (k2.south) -- (onehotlabel.north);
-\draw[arrow] (k3.south) -- (freqlabel.north);
+\draw[fig data] (u2.south) -- (tl.north);
+\draw[fig data] (u3.south) -- ++(0,-3.5) -| (tr.north);
 \end{tikzpicture}
-\caption{Illustrative transformation from a DNA sequence to one-hot k-mer and k-mer frequency features. The standardized sequence is decomposed into overlapping k-mers, shown here as colored word tokens. The ordered path keeps each token position as a binary matrix $O_i^{(k)}$, whereas the compositional path aggregates the same tokens into a normalized frequency vector $F_i^{(k)}$. The schematic is inspired by visual explanations of one-hot word encodings and spectrum-style k-mer representations.}
+\caption[One-hot k-mer and k-mer frequency features]{From a DNA sequence to one-hot
+k-mer and k-mer frequency features, illustrated on a six-base excerpt with $k=3$. The
+brackets mark the four overlapping windows that produce the k-mers $u_{it}^{(k)}$. The
+ordered path keeps the position of each k-mer: row $t$ of the binary matrix $O_i^{(k)}$
+has a single 1 in the column of $u_{it}^{(k)}$. The compositional path counts the same
+k-mers and divides by $L_k=4$, giving the frequency vector $F_i^{(k)}$; each observed
+3-mer occurs once. Only the columns of the four observed 3-mers are drawn; the ellipsis
+stands for the other 60 of the $4^3=64$ k-mers, all zero here.}
 \label{fig:onehot-kmer-feature-diagram}
 \end{figure}
 
@@ -159,56 +160,50 @@ so that $P_i^{(k)}\in\mathbb{R}^{L_k\times n_\rho}$. This family is motivated by
 
 Figure~\ref{fig:physicochemical-lookup-diagram} shows how the physicochemical representation converts each adjacent nucleotide tuple into a row of property values. The diagram follows the lookup-table view used in promoter studies based on dinucleotide and trinucleotide physicochemical descriptors~\citep{moraes2023physicochemical}.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
 \centering
-\begin{tikzpicture}[scale=0.76, transform shape,
-    nuc/.style={rectangle, draw=black, minimum width=0.48cm, minimum height=0.42cm, align=center, font=\scriptsize},
-    token/.style={rectangle, rounded corners, draw=black, fill=blue!8, minimum width=0.92cm, minimum height=0.44cm, align=center, font=\scriptsize},
-    cell/.style={rectangle, draw=black, minimum width=0.58cm, minimum height=0.34cm, align=center, font=\tiny},
-    labelbox/.style={rectangle, rounded corners, draw=black, fill=gray!8, align=center, minimum width=2.6cm, minimum height=0.62cm, font=\scriptsize},
-    arrow/.style={-{Latex[length=2.2mm]}, thick}
-]
-\node[nuc, fill=green!22] (a) at (0,0) {A};
-\node[nuc, fill=cyan!20, right=0cm of a] (c) {C};
-\node[nuc, fill=orange!25, right=0cm of c] (g) {G};
-\node[nuc, fill=red!18, right=0cm of g] (t) {T};
-\node[nuc, fill=green!22, right=0cm of t] (a2) {A};
-\node[font=\scriptsize, above=0.12cm of g] {$x_i$};
-\node[token] (u1) at (0.28,-0.95) {AC};
-\node[token, right=0.12cm of u1] (u2) {CG};
-\node[token, right=0.12cm of u2] (u3) {GT};
-\node[token, right=0.12cm of u3] (u4) {TA};
-\draw[arrow] (g.south) -- (u2.north);
-
-\node[labelbox] (ref) at (4.2,-0.45) {normalized reference\\$\rho^{(k)}$};
-\foreach \r/\name in {0/prop. 1,1/prop. 2,2/prop. $m$}{
-  \node[font=\tiny, anchor=east] at (3.15,-1.05-0.34*\r) {\name};
+\begin{tikzpicture}[x=1mm, y=1mm]
+% Sequence excerpt and its overlapping dinucleotides.
+\foreach \b [count=\i] in {A,C,G,T,A}
+  \node[fig nuc=\b] (n\i) at (5*\i, 0) {\b};
+\foreach \t/\tok/\c in {1/AC/figlgray,2/CG/white,3/GT/white,4/TA/white}{
+  \pgfmathsetmacro{\y}{-4.5-2.0*(\t-1)}
+  \draw[figink, line width=0.5pt] (5*\t-2, \y+0.8) -- (5*\t-2, \y) -- (5*\t+7, \y) -- (5*\t+7, \y+0.8);
+  \node[fig box, minimum width=7mm, fill=\c] (u\t) at (10*\t-10, -19) {\tok};
+  \draw[figmuted, line width=0.5pt] (5*\t+2.5, \y) -- (u\t.north);
 }
-\foreach \c/\tok in {0/AC,1/CG,2/GT,3/TA}{
-  \node[font=\tiny] at (3.55+0.58*\c,-0.75) {\tok};
+\node[fig label, anchor=east] at (-6, 0) {$x_i$};
+\node[fig label, anchor=east] at (-6, -19) {$u_{it}^{(2)}$};
+% Reference table: one row per dinucleotide of the vocabulary.
+\node[fig label, anchor=south] at (71.5, 4.5) {reference table $\rho^{(2)}$, 16 dinucleotides};
+\foreach \p [count=\j from 0] in {$\rho_1$,$\rho_2$,$\cdots$,$\rho_{n_\rho}$}
+  \node[fig label] at (58+9*\j, 1.5) {\p};
+\foreach \r/\tok/\c in {0/AA/white,1/AC/figlgray,2/AG/white,4/TT/white}{
+  \node[fig label] at (49, -3.5-5*\r) {\tok};
+  \foreach \j in {0,...,3}
+    \node[fig cell, minimum width=9mm, fill=\c] at (58+9*\j, -3.5-5*\r) {};
 }
-\foreach \r in {0,1,2}{
-  \foreach \c in {0,1,2,3}{
-    \node[cell, fill=yellow!8] at (3.55+0.58*\c,-1.05-0.34*\r) {$v$};
-  }
+\foreach \j in {-1,...,3}
+  \node[fig label] at (58+9*\j, -18.5) {$\vdots$};
+\draw[fig data] (u4.east) -- (44, -19) node[midway, above, fig label] {keys};
+% Output profile: one row per position.
+\node[fig label, anchor=south] (pt) at (71.5, -36) {profile $P_i^{(2)}$, one row per position $t$};
+\draw[fig data] (71.5, -26.5) -- (pt.north) node[midway, right, fig note] {lookup for each $t$};
+\foreach \p [count=\j from 0] in {$\rho_1$,$\rho_2$,$\cdots$,$\rho_{n_\rho}$}
+  \node[fig label] at (58+9*\j, -39) {\p};
+\foreach \t/\tok/\c in {1/AC/figlgray,2/CG/white,3/GT/white,4/TA/white}{
+  \node[fig label] at (49, {-44-5*(\t-1)}) {\tok};
+  \foreach \j in {0,...,3}
+    \node[fig cell, minimum width=9mm, fill=\c] at (58+9*\j, {-44-5*(\t-1)}) {};
 }
-
-\node[labelbox] (out) at (7.25,-0.45) {position-by-property\\profile $P_i^{(k)}$};
-\foreach \r/\tok in {0/AC,1/CG,2/GT,3/TA}{
-  \node[font=\tiny, anchor=east] at (6.3,-1.0-0.34*\r) {\tok};
-}
-\foreach \c/\p in {0/$\rho_1$,1/$\rho_2$,2/$\rho_{n_\rho}$}{
-  \node[font=\tiny] at (6.68+0.58*\c,-0.70) {\p};
-}
-\foreach \r in {0,1,2,3}{
-  \foreach \c in {0,1,2}{
-    \node[cell, fill=green!10] at (6.68+0.58*\c,-1.0-0.34*\r) {$v$};
-  }
-}
-\draw[arrow] (u4.east) -- (ref.west);
-\draw[arrow] (ref.east) -- (out.west);
 \end{tikzpicture}
-\caption{Illustrative physicochemical lookup for dinucleotide or trinucleotide profiles. Overlapping k-mers from $x_i$ are used as keys into the normalized property table $\rho^{(k)}$. The selected property values are then arranged by sequence position, producing the matrix $P_i^{(k)}$ consumed by downstream models.}
+\caption[Physicochemical lookup profile]{Physicochemical lookup, illustrated with
+dinucleotides ($k=2$) on a five-base excerpt. Each overlapping dinucleotide
+$u_{it}^{(2)}$ is a key into the normalized reference table $\rho^{(2)}$, which holds one
+row of $n_\rho$ property values per dinucleotide of the vocabulary. Copying the matching
+row for every position $t$ gives the position-by-property matrix $P_i^{(2)}$; the shaded
+rows follow the first key, AC. Trinucleotide profiles use the 64 rows of $\rho^{(3)}$ in
+the same way.}
 \label{fig:physicochemical-lookup-diagram}
 \end{figure}
 
@@ -241,36 +236,33 @@ where $w$ controls the contribution of sequence-order information relative to k-
 
 Figure~\ref{fig:pseknc-feature-diagram} summarizes the two-branch structure of PseKNC: one branch estimates k-mer composition, while the other computes physicochemical sequence-order correlations. This schematic follows the methodological organization of pseudo k-tuple nucleotide composition and its PseDNC/PseTNC variants~\citep{chen2014pseknc,chen2015psekncgeneral,chen2014isspsednc,chen2014itispsetnc}.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
 \centering
-\begin{tikzpicture}[scale=0.76, transform shape,
-    token/.style={rectangle, rounded corners, draw=black, fill=blue!8, minimum width=0.95cm, minimum height=0.42cm, align=center, font=\scriptsize},
-    process/.style={rectangle, rounded corners, draw=black, fill=gray!8, align=center, minimum width=2.55cm, minimum height=0.70cm, font=\scriptsize},
-    component/.style={rectangle, draw=black, fill=green!10, align=center, minimum width=2.55cm, minimum height=0.58cm, font=\scriptsize},
-    outputbox/.style={rectangle, draw=black, fill=yellow!12, align=center, minimum width=3.1cm, minimum height=0.70cm, font=\scriptsize},
-    arrow/.style={-{Latex[length=2.2mm]}, thick}
-]
-\foreach \i/\tok in {0/AC,1/CG,2/GT,3/TA,4/AC}{
-  \node[token] (u\i) at (0.85*\i,0) {\tok};
-}
-\node[font=\scriptsize, above=0.15cm of u2] {overlapping k-mer sequence};
-\node[process] (freq) at (-0.2,-1.25) {composition calculation\\normalized $F_i^{(k)}$};
-\node[process] (prop) at (3.6,-1.25) {property lookup\\$\rho^{(k)}(u_{it}^{(k)})$};
-\node[process] (corr) at (3.6,-2.35) {lagged correlations\\$\gamma_{i,\delta}^{(k)}$, $\delta=1,\ldots,\lambda$};
-\node[component] (comp) at (-0.2,-3.35) {composition terms};
-\node[component] (order) at (3.6,-3.35) {sequence-order terms};
-\node[outputbox] (q) at (1.7,-4.45) {weighted PseKNC vector\\$Q_i^{(k,\lambda,w)}$};
-\draw[arrow] (u1.south) -- (freq.north);
-\draw[arrow] (u3.south) -- (prop.north);
-\draw[arrow] (prop) -- (corr);
-\draw[arrow] (freq) -- (comp);
-\draw[arrow] (corr) -- (order);
-\draw[arrow] (comp) -- (q);
-\draw[arrow] (order) -- (q);
-\node[font=\tiny, align=center] at (6.3,-2.85) {$w$ scales the contribution\\of order correlations};
-\draw[arrow] (6.0,-3.05) -- (order.east);
+\begin{tikzpicture}[x=1mm, y=1mm]
+\foreach \tok [count=\i from 0] in {AC,CG,GT,TA,AC}
+  \node[fig box, minimum width=8mm] (u\i) at (-25+12.5*\i, 0) {\tok};
+\node[fig label, anchor=south] at (0, 3.5) {overlapping k-mers $u_{it}^{(k)}$ of $x_i$};
+\node[fig box, text width=40mm] (comp) at (-25, -15) {\textbf{Composition}\\normalized frequencies $F_i^{(k)}$};
+\node[fig box, text width=40mm] (prop) at (25, -15) {\textbf{Property lookup}\\$\rho^{(k)}\bigl(u_{it}^{(k)}\bigr)$};
+\node[fig box, text width=40mm] (corr) at (25, -31) {\textbf{Lagged correlations}\\$\gamma_{i,\delta}^{(k)}$, $\delta=1,\ldots,\lambda$};
+\node[fig output, text width=56mm] (q) at (0, -49) {\textbf{Weighted combination}\\PseKNC vector $Q_i^{(k,\lambda,w)}$, length $4^k+\lambda$};
+\draw[fig data] (u0.south) -- (comp.north);
+\draw[fig data] (u4.south) -- (prop.north);
+\draw[fig data] (prop.south) -- (corr.north);
+\draw[fig data] (comp.south) -- (comp.south |- q.north) node[pos=0.5, left, fig label] {$4^k$ composition terms};
+\draw[fig data] (corr.south) -- (corr.south |- q.north) node[pos=0.5, right, fig label] {$\lambda$ sequence-order terms};
+\node[fig label, anchor=west] (lam) at (54, -31) {$\lambda$, number of lags};
+\node[fig label, anchor=west] (w) at (40, -49) {$w$, weight of the order terms};
+\draw[fig config] (lam.west) -- (corr.east);
+\draw[fig config] (w.west) -- (q.east);
 \end{tikzpicture}
-\caption{Illustrative construction of PseKNC features. The k-mer stream contributes ordinary composition terms and, through physicochemical lookup, lagged sequence-order correlations. The final vector $Q_i^{(k,\lambda,w)}$ combines both components, with $\lambda$ defining the number of lags and $w$ controlling the contribution of the correlation terms.}
+\caption[Construction of PseKNC features]{Construction of pseudo k-tuple nucleotide
+composition (PseKNC) features. Solid arrows carry data; dashed arrows carry the two
+parameters fixed by the experiment definition. The left branch computes the ordinary k-mer
+frequencies $F_i^{(k)}$. The right branch looks up the physicochemical properties of each
+k-mer and summarizes them as $\lambda$ lagged correlations $\gamma_{i,\delta}^{(k)}$. The
+combination normalizes both parts by the same denominator, with $w$ weighting the
+sequence-order terms, and gives the vector $Q_i^{(k,\lambda,w)}$.}
 \label{fig:pseknc-feature-diagram}
 \end{figure}
 
@@ -290,23 +282,22 @@ DNA-BERT is classified as a learned contextual representation because its featur
 
 Figure~\ref{fig:dnabert-embedding-diagram} presents only the learned-representation path used when DNA-BERT acts as a feature encoder. The schematic follows the general representation-learning view of deep learning and the DNABERT tokenization strategy based on overlapping six-mers~\citep{goodfellow2016deep,ji2021dnabert}.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
 \centering
-\begin{tikzpicture}[scale=0.82, transform shape,
-    node distance=0.62cm,
-    box/.style={rectangle, rounded corners, draw=black, align=center, minimum width=0.54\textwidth, minimum height=0.76cm, font=\scriptsize},
-    outputbox/.style={rectangle, draw=black, align=center, minimum width=0.54\textwidth, minimum height=0.76cm, font=\scriptsize},
-    arrow/.style={-{Latex[length=2.2mm]}, thick}
-]
-\node[box] (seq) {$x_i\in\Sigma_{\mathrm{DNA}}^{L}$};
-\node[box, below=of seq] (tok) {Overlapping six-mer tokenization\\$\tau_6(x_i)=(u_{i1}^{(6)},\ldots,u_{i,L_6}^{(6)})$};
-\node[box, below=of tok] (bert) {Pretrained transformer encoder\\$\operatorname{enc}_{\mathrm{BERT}}(\tau_6(x_i))$};
-\node[outputbox, below=of bert] (pool) {Sequence-level embedding\\$\mathbf{e}_i=\operatorname{pool}(\operatorname{enc}_{\mathrm{BERT}}(\tau_6(x_i)))\in\mathbb{R}^{d_{\mathrm{emb}}}$};
-\draw[arrow] (seq) -- (tok);
-\draw[arrow] (tok) -- (bert);
-\draw[arrow] (bert) -- (pool);
+\begin{tikzpicture}[node distance=5mm]
+\node[fig box, text width=90mm] (seq) {\textbf{Standardized sequence}\\$x_i\in\Sigma_{\mathrm{DNA}}^{L}$};
+\node[fig box, text width=90mm, below=of seq] (tok) {\textbf{Overlapping six-mer tokenization}\\$\tau_6(x_i)=\bigl(u_{i1}^{(6)},\ldots,u_{i,L_6}^{(6)}\bigr)$};
+\node[fig box, text width=90mm, below=of tok] (bert) {\textbf{Pretrained transformer encoder}\\$\operatorname{enc}_{\mathrm{BERT}}\bigl(\tau_6(x_i)\bigr)$};
+\node[fig output, text width=90mm, below=of bert] (pool) {\textbf{Sequence-level embedding}\\$\mathbf{e}_i=\operatorname{pool}\bigl(\operatorname{enc}_{\mathrm{BERT}}(\tau_6(x_i))\bigr)\in\mathbb{R}^{d_{\mathrm{emb}}}$};
+\draw[fig data] (seq) -- (tok);
+\draw[fig data] (tok) -- (bert);
+\draw[fig data] (bert) -- (pool);
 \end{tikzpicture}
-\caption{DNA-BERT feature-encoding path. The standardized DNA sequence is converted into overlapping six-mer tokens, processed by a pretrained transformer, and reduced by a pooling operation to a dense sequence-level embedding. The figure isolates DNA-BERT as a learned feature representation, without assigning feature fusion to this specific method.}
+\caption[DNA-BERT feature-encoding path]{DNA-BERT feature-encoding path. The
+standardized DNA sequence is split into overlapping six-mer tokens, processed by a
+pretrained transformer, and pooled into a dense sequence-level embedding $\mathbf{e}_i$.
+The figure isolates DNA-BERT as a learned feature representation; feature fusion is a
+separate strategy (Figure~\ref{fig:multihead-feature-fusion-diagram}).}
 \label{fig:dnabert-embedding-diagram}
 \end{figure}
 
@@ -327,31 +318,29 @@ so that each branch can process a representation according to its structure befo
 
 Figure~\ref{fig:multihead-feature-fusion-diagram} summarizes multi-head feature fusion as a general strategy rather than a property of any single feature family. The diagram follows the deep-learning distinction between input representations, branch-specific transformations, learned parameters, and downstream classifier functions~\citep{goodfellow2016deep}.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
 \centering
-\begin{tikzpicture}[scale=0.72, transform shape,
-    node distance=0.62cm and 0.75cm,
-    input/.style={rectangle, rounded corners, draw=black, align=center, minimum width=0.25\textwidth, minimum height=0.72cm, font=\scriptsize},
-    branch/.style={rectangle, rounded corners, draw=black, align=center, minimum width=0.23\textwidth, minimum height=0.72cm, font=\scriptsize},
-    outputbox/.style={rectangle, draw=black, align=center, minimum width=0.30\textwidth, minimum height=0.78cm, font=\scriptsize},
-    arrow/.style={-{Latex[length=2.2mm]}, thick}
-]
-\node[input] (h1) {$\phi_1(x_i)$\\ordered matrix\\for example $O_i^{(k)}$ or $P_i^{(k)}$};
-\node[input, below=of h1] (h2) {$\phi_2(x_i)$\\compact vector\\for example $F_i^{(k)}$ or $Q_i^{(k,\lambda,w)}$};
-\node[input, below=of h2] (h3) {$\phi_J(x_i)$\\learned embedding\\for example $\mathbf{e}_i$};
-\node[branch, right=of h1] (b1) {Branch $\psi_1$\\representation-specific layers};
-\node[branch, right=of h2] (b2) {Branch $\psi_2$\\representation-specific layers};
-\node[branch, right=of h3] (b3) {Branch $\psi_J$\\representation-specific layers};
-\node[outputbox, right=1.0cm of b2] (fusion) {Fusion\\$\operatorname{concat}$, attention, or capsule routing};
-\node[outputbox, right=of fusion] (clf) {Classifier\\$\hat{y}_i=\mathbf{1}[f(\cdot;\boldsymbol{\theta})\ge t^{\star}]$};
-\draw[arrow] (h1) -- (b1);
-\draw[arrow] (h2) -- (b2);
-\draw[arrow] (h3) -- (b3);
-\draw[arrow] (b1) -- (fusion);
-\draw[arrow] (b2) -- (fusion);
-\draw[arrow] (b3) -- (fusion);
-\draw[arrow] (fusion) -- (clf);
+\begin{tikzpicture}[x=1mm, y=1mm]
+\node[fig box, text width=30mm, minimum height=13mm] (h1) at (0, 0) {$\phi_1(x_i)$\\ordered matrix\\[0.8mm]$O_i^{(k)}$ or $P_i^{(k)}$};
+\node[fig box, text width=30mm, minimum height=13mm] (h2) at (0, -17) {$\phi_2(x_i)$\\compact vector\\[0.8mm]$F_i^{(k)}$ or $Q_i^{(k,\lambda,w)}$};
+\node[fig box, text width=30mm, minimum height=13mm] (hJ) at (0, -40) {$\phi_J(x_i)$\\learned embedding\\[0.8mm]$\mathbf{e}_i$};
+\foreach \k/\y in {1/0,2/-17,J/-40}{
+  \node[fig box, text width=24mm, minimum height=13mm, fill=figlgray] (b\k) at (40, \y) {\textbf{Branch} $\psi_{\k}$\\layers suited\\to $\phi_{\k}(x_i)$};
+  \draw[fig data] (h\k) -- (b\k);
+}
+\node[fig label] at (0, -28.5) {$\vdots$};
+\node[fig label] at (40, -28.5) {$\vdots$};
+\node[fig box, text width=22mm, minimum height=53mm] (fus) at (74, -20) {\textbf{Fusion}\\concatenation, attention, or capsule routing};
+\foreach \k in {1,2,J}
+  \draw[fig data] (b\k.east) -- (b\k.east -| fus.west);
+\node[fig output, text width=26mm] (clf) at (109, -20) {\textbf{Classifier}\\$\hat{y}_i=\mathbf{1}\bigl[f(\cdot;\boldsymbol{\theta})\ge t^{\star}\bigr]$};
+\draw[fig data] (fus) -- (clf);
 \end{tikzpicture}
-\caption{General multi-head feature fusion strategy. Different feature mappings are kept as named inputs, processed by representation-specific neural branches, and merged before the final classifier. This design allows ordered matrices, compact compositional vectors, pseudo-composition descriptors, physicochemical profiles, and learned embeddings to be combined without assigning the fusion mechanism to a single feature family.}
+\caption[Multi-head feature fusion]{General multi-head feature fusion. Each feature
+mapping $\phi_j(x_i)$ stays a separate named input, a representation-specific branch
+$\psi_j$ processes it according to its structure, and the branch outputs are merged
+before the final classifier. The same design accepts ordered matrices, compact
+compositional or pseudo-composition vectors, physicochemical profiles, and learned
+embeddings; the fusion mechanism is not tied to any single feature family.}
 \label{fig:multihead-feature-fusion-diagram}
 \end{figure}
