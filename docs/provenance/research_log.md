@@ -14541,3 +14541,52 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `pending`. It is not edited.
 - **State.** No release or run exists. `training_enabled` and `test_evaluation_enabled` stay
   false. The test step stays closed (R-442).
+
+## R-557 · 2026-12-03 · Pilot U: homegpu01 release drafted
+
+- **Request (project owner, 2026-12-03, "Sim, redija").**
+  `configs/modeling_pilot_u_v1_release_v1.yaml`, status draft. It pins the approved contract
+  (`469fbf49…`, R-553). Once authorized, it opens `training_enabled` only.
+  `check_pilot_release` refuses it while that gate is false.
+- **Scope.** 300 inner-fold fits (60 units) on homegpu01 (GTX 1080), environment
+  `capsprom-py313`, run folder `/home/lauro/capsprom_runs/modeling_pilot_u_v1`. The code is the
+  runner of R-556 (commit `d174901`), sent as an LF git archive and checked file by file.
+  The estimate is a rough 3 to 5 h; the GTX 1080 time is not measured for these locks.
+- **Transfer.** From the workstation by scp, checked by SHA-256:
+  - the six contract-v2 training files and fold manifests of the pilot R trio;
+  - the three git-ignored snapshots that `load_pilot` checks.
+
+  No test row and no acquired RegulonDB file are sent.
+- **Correction (R-552).** R-552 and the contract's host block cite R-357 as if it allowed the
+  CNNProm E. coli training rows on homegpu01 for pilot U. R-357 extended the RegulonDB choice
+  to homegpu01 for pilot Q v2 only (`docs/regulondb_license_compliance.md`, rule 3). Pilot U
+  needs the owner's explicit extension, recorded in that document, before this release is
+  authorized. The release lists it under `open_before_authorization`.
+- **Order.** The release starts only when no other job holds the homegpu01 GPU, in particular
+  the revised residual block pilot (R-552).
+- **Checks.** `tests/test_modeling_pilot_u_v1.py` now also checks the release against the
+  contract:
+  - the contract hash;
+  - the host;
+  - the fit count;
+  - the transfer hashes against the materialization record;
+  - the pinned snapshots;
+  - the closed gate.
+- **State.** Not authorized; every gate is closed. The test step stays closed (R-442).
+
+## R-558 · 2026-12-03 · Pilot U: RegulonDB rows extended to homegpu01
+
+- **Decision (project owner, 2026-12-03, "Sim, estendo").** The choice of R-152 and R-172, which
+  R-357 extended to homegpu01 for pilot Q v2 only, now also covers pilot U, on the same terms:
+  the training-partition rows of `cnnprom-ecoli-sigma70.orig-common-v1` may go to homegpu01
+  for `configs/modeling_pilot_u_v1.yaml`. No acquired RegulonDB file, no test row and no
+  exclusion interval go there.
+- **Recorded.**
+  - Rule 3 of `docs/regulondb_license_compliance.md`.
+  - The draft release `configs/modeling_pilot_u_v1_release_v1.yaml`, where the open item of
+    R-557 became `regulondb_on_homegpu01`.
+
+  The approved contract still cites R-357 alone in its host block. It is not edited; this
+  entry and R-557 hold the correction.
+- **State.** The release is still a draft; every gate is closed. The test step stays closed
+  (R-442).

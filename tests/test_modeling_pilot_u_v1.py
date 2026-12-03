@@ -91,3 +91,45 @@ def test_arm_sizes_match_the_models():
         }
         assert CONTRACT["parameter_matching"]["counts"][entry["dataset_id"]] == expected
         assert expected["U2"] - expected["U3"] == 2 * 8  # beta: one 8-vector per class
+
+
+def test_the_release_targets_the_contract_and_opens_only_training():
+    from capsprom.final_fit_pilot import check_pilot_release
+
+    path = ROOT / "configs/modeling_pilot_u_v1_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    contract_path = ROOT / "configs/modeling_pilot_u_v1.yaml"
+    config_sha256 = hashlib.sha256(contract_path.read_bytes()).hexdigest()
+    scope = release["scope"]
+    assert scope["pilot_config_sha256"] == config_sha256
+    assert (
+        scope["host"].split()[0]
+        == CONTRACT["design"]["host"]["all_datasets"].split()[0]
+        == "homegpu01"
+    )
+    assert int(scope["maximum_fits"].split()[0]) == CONTRACT["design"]["fits"]
+    record_path = "manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json"
+    record = json.loads((ROOT / record_path).read_text(encoding="utf-8"))["datasets"]
+    sources = release["transfer"]["sources"]
+    assert [s["dataset_id"] for s in sources] == [
+        d["dataset_id"] for d in CONTRACT["design"]["datasets"]
+    ]
+    for source in sources:
+        expected = record[source["dataset_id"]]
+        assert (source["train_sha256"], source["fold_manifest_sha256"]) == (
+            expected["train"]["sha256"],
+            expected["fold_manifest"]["sha256"],
+        )
+    snapshots = {s["path"]: s["sha256"] for s in release["transfer"]["pinned_snapshots"]}
+    inputs = CONTRACT["inputs"]
+    assert snapshots == {inputs[k]: inputs[f"{k}_sha256"] for k in SNAPSHOTS}
+    assert set(release["execution_gates"]) == {"training_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert (
+            check_pilot_release(path, config_sha256)
+            == hashlib.sha256(path.read_bytes()).hexdigest()
+        )
+    else:
+        assert release["execution_gates"]["training_enabled"] is False
+        with pytest.raises(ValueError, match="does not open training"):
+            check_pilot_release(path, config_sha256)

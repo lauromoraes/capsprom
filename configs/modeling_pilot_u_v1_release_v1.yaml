@@ -1,0 +1,120 @@
+# Training release for configs/modeling_pilot_u_v1.yaml (pilot U on homegpu01; logs R-553,
+# R-556, R-557, R-558). Once authorized it opens only the pilot's training gate, through
+# scripts/run_modeling_pilot_u.py run --release <this file>.
+# capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and
+# refuses any release that opens another gate as well. The pilot config keeps
+# training_enabled false, and its hash pins the design.
+# Draft: training_enabled stays false until the owner authorizes it.
+release:
+  name: modeling-pilot-u-v1-release-v1
+  version: 1.0.0
+  status: draft
+  drafted_on: '2026-12-03'
+  research_log: R-557, R-558
+
+scope:
+  pilot_config: configs/modeling_pilot_u_v1.yaml
+  pilot_config_sha256: 469fbf4983df179a84499a6110e3260906a4dfa11888a3da0f2bd46daf9e4a66
+  stage: inner-fold fits of the four arms only; no final fit, no other dataset, no test evaluation
+  arms: U0 (lock), U1 (oriented RC head), U2 (signed head with beta), U3 (signed head, beta = 0); F1 and twice each lock's learning rate in every arm
+  host: homegpu01 (GTX 1080, 8 GB), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  units: 60 (3 datasets x 4 arms x 5 seeds), each with its five inner folds
+  maximum_fits: 300 (5 fold jobs per unit)
+  run_order: plan order (dataset by dataset as the contract lists them, then arm, then seed); one job at a time
+  estimated_gpu_time: >-
+    about 2.3 h on an RTX 3060 (pilot R, 225 fits in 1 h 43 min); longer on the GTX 1080, not
+    measured for these locks; a rough 3 to 5 h. Per-fit time is recorded.
+  memory: >-
+    the largest arm is U0 on iPro-MP 15 (1,294,456 parameters, batch 64), the lock that pilot R
+    trained; the RC arms are smaller. No separate check.
+  code: >-
+    the commit that holds this release, or a later commit named in the log, sent as an LF git
+    archive (core.autocrlf=false; SNAPSHOT_COMMIT in the run folder) and verified file by file by
+    SHA-256. src/capsprom/modeling_pilot_u.py, src/capsprom/models/capsprom_rc.py,
+    src/capsprom/neural_training.py, and scripts/run_modeling_pilot_u.py run as committed
+    (runner R-556, commit d174901); load_pilot checks every contract pin, the lock trials, the
+    rates, and every arm size before the plan is written.
+  run_folder: /home/lauro/capsprom_runs/modeling_pilot_u_v1
+  output_root: outputs/modeling_pilot_u_v1 inside the run folder (the contract default)
+  tracking_uri: sqlite:///outputs/modeling_pilot_u_v1/mlflow.db (the contract default)
+  start_condition: >-
+    no other job holds the homegpu01 GPU, in particular the revised residual block pilot,
+    which the contract never runs at the same time (R-552); the dry check below has passed
+  host_availability: intermittent; plan_state.json is rewritten atomically after each fold job, an interrupted fit resumes from its own state file, and a stop loses at most the running fit
+  stop: the owner may stop the run at any time; a stopped run resumes at the next pending fold job
+
+regulondb_on_homegpu01: >-
+  R-357 extended the RegulonDB choice to homegpu01 for the CNNProm E. coli training rows of
+  pilot Q v2 only; the contract's host block (R-552) cited it as if it covered pilot U. The
+  owner extended it to pilot U ("Sim, estendo", R-558), recorded in rule 3 of
+  docs/regulondb_license_compliance.md: training-partition rows of
+  cnnprom-ecoli-sigma70.orig-common-v1 only, no acquired file.
+
+transfer:
+  rule: >-
+    Only the contract-v2 materialized training file and fold manifest of each pilot dataset go
+    to the host, at the same relative paths inside the run folder, checked against the
+    materialization record by materialized_inputs before the plan is written; the three
+    pinned snapshot files that load_pilot checks go with them. No test row, no acquired
+    RegulonDB file, and no other data file is sent. The files go from the workstation by scp
+    and are checked by SHA-256 on the host.
+  sources:
+    - dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      train: data/interim/prokaryotic_orig_common_training_v2/cdbprom-chlamydophila-pneumoniae.orig-common-v1/cdbprom-chlamydophila-pneumoniae.orig-common-v1-p-323-n-323-train.csv
+      train_sha256: 4d53b89f0263f22c1a5cd5b77481e57e63f4701ad8d9d916bdb896acbd55c737
+      fold_manifest: data/interim/prokaryotic_orig_common_training_v2/cdbprom-chlamydophila-pneumoniae.orig-common-v1/cdbprom-chlamydophila-pneumoniae.orig-common-v1.folds.csv
+      fold_manifest_sha256: 8a48f2a231c7acf428f22e85a8bc68538ca69510f34cce10bbfc3774e2b7eed8
+    - dataset_id: cnnprom-ecoli-sigma70.orig-common-v1
+      train: data/interim/prokaryotic_orig_common_training_v2/cnnprom-ecoli-sigma70.orig-common-v1/cnnprom-ecoli-sigma70.orig-common-v1-p-671-n-2400-train.csv
+      train_sha256: 06f7a0891a0e5286d5d081ecb0ef56f7fb854a016092ec8f9c37323c467a3cef
+      fold_manifest: data/interim/prokaryotic_orig_common_training_v2/cnnprom-ecoli-sigma70.orig-common-v1/cnnprom-ecoli-sigma70.orig-common-v1.folds.csv
+      fold_manifest_sha256: 2b4781833bcc6f70ea3e5df477094dcff44d0cae6e73612f02b7a566d2f48342
+      regulondb_derived: true
+      regulondb_limit: training-partition rows only, on homegpu01 by the owner's extension (R-558)
+    - dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      train: data/interim/prokaryotic_orig_common_training_v2/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1-p-5486-n-10991-train.csv
+      train_sha256: 216c2f7eacbb61ce829dbcaeaa38448e1d51b552aeb8529f9d16e0657f738009
+      fold_manifest: data/interim/prokaryotic_orig_common_training_v2/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1.folds.csv
+      fold_manifest_sha256: 89c0d44d306da261f4a6fd3712e9807f0c9976ea4abc1bc690e3eab8430ba9f7
+  pinned_snapshots:  # git-ignored returns that the contract pins; no data rows
+    - {path: outputs/remote_snapshots/modeling_pilot_r_v1/decide.json, sha256: b89e69addad81fef39ecbb77020373f4922b50053805cccb7112e08632a9da20}
+    - {path: outputs/remote_snapshots/capsprom_stem_norm_pilot_v1/readout.json, sha256: df0633e7eb75a3ca600657c655f718b592a918777fb207586fcb6cbe7b424bfe}
+    - {path: outputs/remote_snapshots/capsprom_f1_rate_pilot_v1/readout.json, sha256: 04ebc213fae6badcc60cbdeace62935b3a0b54a196bf1247697ce5eccae1ac72}
+  dry_check: >-
+    On the host, without training: load_pilot passes (contract hash above), the six data files
+    and three snapshots match their hashes, run refuses to start without a release, and CUDA
+    sees the GTX 1080.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (homegpu01 worker)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code in the run folder; the launch script is sent and checked by hash before it is started (R-460)
+  command: >-
+    cd /home/lauro/capsprom_runs/modeling_pilot_u_v1 &&
+    PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python
+    scripts/run_modeling_pilot_u.py prepare &&
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python
+    scripts/run_modeling_pilot_u.py run --release configs/modeling_pilot_u_v1_release_v1.yaml --device cuda
+  resume: prepare runs once (it refuses an existing plan); a resumed run repeats only the run command
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 300 of 300 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, minus10_pwm.json, per-job state and best checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: >-
+    plan_state.json, minus10_pwm.json, the decide and diagnose outputs, and the MLflow store,
+    checksum-verified, under outputs/remote_snapshots/modeling_pilot_u_v1/; checkpoints stay on
+    the host until the readout is logged
+  host_copy_of_training_rows: deleted after the readout is logged, unless the owner decides otherwise
+
+analysis_after_return: >-
+  On the host, scripts/run_modeling_pilot_u.py decide applies the fixed rule of the contract
+  (U2 - U1 >= -delta and U2 - U3 >= +delta on all three datasets, delta 0.01) with collapses and
+  late starts from the job histories, and diagnose rescores the validation rows of each fold
+  from its best checkpoint (RC gaps, class changes, and for U2 the beta, oriented share,
+  position maps, and -10 symmetry diagnostics). Neither trains, and neither reads a test
+  partition; no score is reported as performance.
+
+execution_gates:
+  training_enabled: false

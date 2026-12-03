@@ -58,6 +58,8 @@ the intended limit.
    on this machine; the exclusion intervals stay here.
    Log R-357 extends the same choice to `homegpu01`, the owner's home GPU worker, for the
    CNNProm *E. coli* training rows of pilot Q v2; no acquired file goes there.
+   Log R-558 extends it, on the same terms, to the training-partition rows of
+   `cnnprom-ecoli-sigma70.orig-common-v1` for pilot U (`configs/modeling_pilot_u_v1.yaml`).
    Log R-415 records the owner's release of the six files kept local (listed above) to
    `bioserver04` only, in the scratch copy that `make check-remote` keeps there. They
    hold row-level facts derived from the acquisition; no acquired file, placement
