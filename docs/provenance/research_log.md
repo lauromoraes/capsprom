@@ -13814,3 +13814,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   +0.12, so the reading of R-430 stands: the labels carry orientation, mainly through the
   positives.
 - **State.** No contract, gate, run, or result changed; F-226 stands.
+
+## R-524 · 2026-12-03 · Strong weight decay pilot (AdamW, v2): release drafted
+
+- **Request (project owner, 2026-12-03, "Commit e release").** The bounded release of the
+  strong weight decay pilot (AdamW, v2), after the contract (R-516, R-518) and the runner
+  change (R-521, commit `a1356f5`).
+- **Release.** `configs/capsprom_weight_decay_pilot_v2_release_v1.yaml`, status `draft`,
+  `training_enabled` still false. It targets contract `f8ead1c7…` and code `a1356f5`, homegpu01
+  (GTX 1080, env `capsprom-py313`), run folder
+  `/home/lauro/capsprom_runs/capsprom_weight_decay_pilot_v2`, 72 fits, about 0.75 GPU h, rough.
+  - Transfer as in the residual feasibility pilot release: the trio's six training and fold
+    files from the E15 recon run folder on bioserver03 through the workstation to homegpu01,
+    hash-checked against the materialization record on every hop; no test file; no
+    RegulonDB-derived rows. The copies on homegpu01 were deleted in R-519.
+  - Dry check on the host before launch: `load_pilot` with the v2 arms, the six file hashes,
+    refusal without a release, CUDA on the GTX 1080.
+  - Start condition: the dropout pilot (R-522), drafted for the same host and data, never runs
+    at the same time.
+- **Test.** `tests/test_capsprom_weight_decay_pilot_v2.py` checks the release pins, the host and
+  command, that the draft opens nothing, and that an authorized copy opens `training_enabled`
+  alone.
+- **Pending.** The owner's authorization; then the transfer, the dry check, the registry entry,
+  and the launch. No run exists.

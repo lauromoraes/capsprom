@@ -1,0 +1,82 @@
+# Training release for configs/capsprom_weight_decay_pilot_v2.yaml version 0.1.0 (strong weight
+# decay pilot (AdamW, v2) on homegpu01; logs R-516, R-518, R-521, R-524). It opens only
+# training_enabled of that contract, through
+# scripts/run_weight_decay_pilot.py --contract configs/capsprom_weight_decay_pilot_v2.yaml run --release <this file>.
+# Draft: it opens nothing until the owner authorizes it.
+release:
+  name: capsprom-weight-decay-pilot-v2-release-v1
+  version: 1.0.0
+  status: draft
+  drafted_on: '2026-12-03'
+  research_log: R-524
+
+scope:
+  contract: configs/capsprom_weight_decay_pilot_v2.yaml
+  contract_sha256: f8ead1c7e7be1a46479c5a8db01c85107baa44b8c2dcd3a439031b76105b1582
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  code_commit: a1356f5  # the runner reads the arms from the contract (R-521)
+  stage: the pilot only; validation of inner fold 0, no test evaluation; it proposes, the owner decides
+  arms: adam (control), adamw-3e-2, adamw-1e-1, adamw-3e-1; F1 in every arm (R-485)
+  configurations: s20 and s47 at B = 0, as in the contract
+  datasets: the 3 recon pilot identities (C. pneumoniae, S. typhimurium, P. putida), in contract order
+  folds: train on inner folds 1 to 4, score inner fold 0; no test file is copied or opened
+  seeds: [42, 43, 44]
+  epoch_rule: maximum 50 epochs, patience 15; the score is the best fold-0 validation MCC
+  maximum_fits: 72 (4 arms x 2 bases x 3 datasets x 3 seeds)
+  host: homegpu01 (GTX 1080, 8 GB), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  run_folder: /home/lauro/capsprom_runs/capsprom_weight_decay_pilot_v2
+  output: outputs/capsprom_weight_decay_pilot_v2 inside the run folder (one plan.json per seed and arm under seed-<s>/<arm>/, MLflow store mlflow.db)
+  start_condition: >-
+    no other job holds the homegpu01 GPU (the dropout pilot, drafted for the same host in
+    R-522, runs before or after, never at the same time); the dry check below has passed
+  host_availability: intermittent; a stop loses at most the running fit, and the run resumes from the plans with the same command
+  estimated_gpu_hours: about 0.75, rough (34 s per fit in the residual feasibility pilot)
+  memory: >-
+    no separate check: every arm is smaller than the s20-res2 arm of the residual feasibility
+    pilot (713,664 parameters against 3,480,384), which trained at batch 32 on this GPU
+    (R-460, R-462); AdamW keeps the same buffers as Adam
+
+transfer:
+  rule: >-
+    Only training rows go to homegpu01. For each of the 3 identities, the training file and
+    the fold manifest are copied from the bioserver03 E15 recon run folder
+    (/mnt/nupeb/dprom/capsprom_global_recon_v1/data/interim/prokaryotic_recon_training_v1/<identity>/)
+    through the workstation to the same relative path in the homegpu01 run folder, and their
+    SHA-256 values are checked against the materialization record on every hop. No test file,
+    no records.csv, no build manifest, and no acquired file is sent. The three identities hold
+    no RegulonDB-derived rows. The workstation copy is scratch and is deleted after the check.
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host, without training: load_pilot passes (contract hash above, pins, the v2 arms,
+    epoch rule), the 6 files match the record, run refuses to start without a release, and
+    CUDA sees the GTX 1080.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (homegpu01 worker)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code; the launch script is sent and checked by hash before it is started (R-460)
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_weight_decay_pilot.py --contract configs/capsprom_weight_decay_pilot_v2.yaml run --release configs/capsprom_weight_decay_pilot_v2_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  resume: each plan.json rewritten atomically after each fit; a stopped run is resumed with the same command, and completed or failed fits are never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 12 plans with 72 fits completed or failed, and their hashes checked on return
+
+retention:
+  host_outputs: the plans, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: the 12 plans and the MLflow store, checksum-verified; checkpoints stay on the host
+  host_copy_of_training_rows: may stay for the dropout pilot, which uses the same rows; deleted by owner decision
+
+analysis_after_return: >-
+  scripts/run_weight_decay_pilot.py --contract configs/capsprom_weight_decay_pilot_v2.yaml readout
+  on the returned plans, with the decision rule fixed in the contract. The result goes to the
+  owner, who decides whether a decay value enters a new protocol version; nothing here reads a
+  test partition.
+
+execution_gates:
+  training_enabled: false
+  test_evaluation_enabled: false

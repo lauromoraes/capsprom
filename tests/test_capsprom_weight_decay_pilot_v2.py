@@ -73,3 +73,31 @@ def test_readout_takes_the_strong_arms():
     assert set(result["arms"]) == {"adamw-3e-2", "adamw-1e-1", "adamw-3e-1"}
     assert result["arms"]["adamw-3e-1"]["median_difference"] == pytest.approx(-0.11)
     assert result["proposed"] == "adam"
+
+
+def test_release_targets_this_contract_and_opens_one_gate(tmp_path):
+    import pytest
+
+    pytest.importorskip("torch")
+    from capsprom.recon_global import check_release
+
+    path = ROOT / "configs/capsprom_weight_decay_pilot_v2_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    for key in ("contract", "training_contract", "materialization_record"):
+        assert hashlib.sha256((ROOT / scope[key]).read_bytes()).hexdigest() == scope[f"{key}_sha256"]
+    assert scope["host"].startswith("homegpu01") and "--contract configs/capsprom_weight_decay_pilot_v2.yaml" in (
+        release["operations"]["command"]
+    )
+    digest = scope["contract_sha256"]
+    if release["release"]["status"] == "draft":
+        with pytest.raises(ValueError, match="does not open training_enabled"):
+            check_release(path, "contract_sha256", digest, "training_enabled")
+        release["execution_gates"]["training_enabled"] = True
+        path = tmp_path / "authorized.yaml"
+        path.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert check_release(path, "contract_sha256", digest, "training_enabled")
+    release["execution_gates"]["test_evaluation_enabled"] = True
+    (tmp_path / "both.yaml").write_text(yaml.safe_dump(release), encoding="utf-8")
+    with pytest.raises(ValueError, match="another gate"):
+        check_release(tmp_path / "both.yaml", "contract_sha256", digest, "training_enabled")
