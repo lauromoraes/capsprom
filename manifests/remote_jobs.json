@@ -1631,10 +1631,10 @@
       "configuration": "configs/capsprom_weight_decay_pilot_v2_release_v1.yaml",
       "exit_code_path": "logs/exit_code",
       "job_id": "capsprom-weight-decay-pilot-v2",
-      "last_checked_at_utc": "2026-12-03T17:10:14Z",
+      "last_checked_at_utc": "2026-12-03T18:53:54Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_wd2.log",
-      "notes": "R-516 to R-526. Strong weight decay pilot (AdamW, v2), contract 0.1.0 (f8ead1c7...), release v1 (49a98c49...). Code commit ead7cd6 sent as an LF git archive and verified (1,155 files). The six trio files copied from the E15 recon run folder on bioserver03 through the workstation, hash-checked on every hop; workstation copy deleted. Dry check passed. 72 fits on fold 0, seeds 42 to 44; no test file.",
+      "notes": "R-516 to R-526. Strong weight decay pilot (AdamW, v2), contract 0.1.0 (f8ead1c7...), release v1 (49a98c49...). Code commit ead7cd6 sent as an LF git archive and verified (1,155 files). The six trio files copied from the E15 recon run folder on bioserver03 through the workstation, hash-checked on every hop; workstation copy deleted. Dry check passed. 72 fits on fold 0, seeds 42 to 44; no test file. Ended 17:47:19Z, exit 0; 72/72 fits completed, none failed; 12 plans and the MLflow store returned to outputs/remote_snapshots/capsprom_weight_decay_pilot_v2/ with hashes checked; readout: Adam stays (R-527).",
       "remote_process_id": 2090,
       "result_paths": [
         "outputs/capsprom_weight_decay_pilot_v2/seed-<s>/<arm>/plan.json",
@@ -1642,11 +1642,13 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-03T17:09:38Z",
-      "status": "running",
-      "working_directory": "/home/lauro/capsprom_runs/capsprom_weight_decay_pilot_v2"
+      "status": "completed",
+      "working_directory": "/home/lauro/capsprom_runs/capsprom_weight_decay_pilot_v2",
+      "completed_at_utc": "2026-12-03T17:47:19Z",
+      "exit_code": 0
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-03T17:12:00Z"
+  "updated_at_utc": "2026-12-03T19:00:00Z"
 }

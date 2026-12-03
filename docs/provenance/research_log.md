@@ -13863,3 +13863,12 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Completion.** Exit code 0 in `logs/exit_code`, 12 plans with 72 fits completed or failed,
   plans and MLflow store returned with hashes checked, then
   `scripts/run_weight_decay_pilot.py --contract configs/capsprom_weight_decay_pilot_v2.yaml readout`.
+
+## R-527 · 2026-12-03 · Strong weight decay pilot (AdamW, v2): complete and read out; Adam stays
+
+- **End.** The run on homegpu01 ended at 17:47:19Z with exit code 0, about 38 min after launch: 72 of 72 fits completed, none failed, no collapse in any arm. The 12 plans and the MLflow store (`44545bcc…`) were returned to `outputs/remote_snapshots/capsprom_weight_decay_pilot_v2/`, and all 13 hashes match the host (`returned.sha256`). Registry entry marked completed.
+- **Readout.** `scripts/run_weight_decay_pilot.py --contract configs/capsprom_weight_decay_pilot_v2.yaml readout` on the returned plans (`readout.json`, `9b565e32…`), with the decision rule fixed in contract 0.1.0 (`f8ead1c7…`). It reads validation scores of inner fold 0 only; no test file was read.
+- **Numbers.** Noise floor: 0.0098. Median over the six base and dataset cells of the seed-mean difference against Adam: 0.03, +0.0007; 0.1, −0.0007; 0.3, +0.0005. Every value is eligible, and none exceeds the floor.
+- **Decision: Adam with no decay stays.** No decay value is proposed for the protocol. Together with the weight decay pilot (R-497), decay from 1e-4 to 0.3 shows no effect beyond seed noise on this trio.
+- **Pattern, exploratory.** The cell differences grow with the decay but change sign with the dataset: at 0.3, C. pneumoniae loses (s20 −0.015, s47 −0.008), while S. typhimurium at s47 (+0.008) and P. putida (+0.001 to +0.003) gain. Strong decay seems to hurt the smallest set (321 + 321 rows) more than it helps the larger ones. Three seeds on fold 0 cannot separate this from noise.
+- **Host copies.** The run folder on homegpu01 keeps the checkpoints and the trio's rows; the rows may serve the dropout pilot, which may now start on that host.
