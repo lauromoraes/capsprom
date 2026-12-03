@@ -1,16 +1,18 @@
 # Training release for configs/modeling_pilot_u_v1.yaml (pilot U on homegpu01; logs R-553,
-# R-556, R-557, R-558). Once authorized it opens only the pilot's training gate, through
+# R-556, R-557, R-558, R-559). Once authorized it opens only the pilot's training gate, through
 # scripts/run_modeling_pilot_u.py run --release <this file>.
 # capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and
 # refuses any release that opens another gate as well. The pilot config keeps
 # training_enabled false, and its hash pins the design.
-# Draft: training_enabled stays false until the owner authorizes it.
+# Authorized (R-559): training_enabled is open for this release only.
 release:
   name: modeling-pilot-u-v1-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
+  authorized_on: '2026-12-03'
+  authorization_source: explicit_owner_instruction "Autorizo" (authorize, send, dry check, launch; R-559)
   drafted_on: '2026-12-03'
-  research_log: R-557, R-558
+  research_log: R-557, R-558, R-559
 
 scope:
   pilot_config: configs/modeling_pilot_u_v1.yaml
@@ -117,4 +119,4 @@ analysis_after_return: >-
   partition; no score is reported as performance.
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true

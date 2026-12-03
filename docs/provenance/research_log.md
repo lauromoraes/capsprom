@@ -14590,3 +14590,21 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   entry and R-557 hold the correction.
 - **State.** The release is still a draft; every gate is closed. The test step stays closed
   (R-442).
+
+## R-559 · 2026-12-03 · Pilot U: release authorized
+
+- **Authorization (project owner, 2026-12-03, "Autorizo").**
+  `configs/modeling_pilot_u_v1_release_v1.yaml` is now authorized, with `training_enabled`
+  true. It targets the approved contract (`469fbf49…`) and opens no other gate.
+  `check_pilot_release` accepts it; `tests/test_modeling_pilot_u_v1.py` checks that.
+- **Host.** At authorization, homegpu01 ran no job: GPU at 0% and no pilot process, so the
+  revised residual block pilot does not hold it.
+- **Next.** In this order:
+  1. Send this commit as an LF git archive, then the six data files and three snapshots, with
+     hashes checked.
+  2. Run the dry check on the host.
+  3. Launch `prepare` and `run`.
+  4. Register the job.
+
+  The launch gets its own entry.
+- **State.** No run yet. The test step stays closed (R-442).
