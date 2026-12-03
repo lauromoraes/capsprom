@@ -13281,3 +13281,57 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Dry check.** `load_pilot` passed (contract 0.2.0 `18ea5a16…`, pins including the epoch-rule comparison, arms, epoch rule); `run` refused without a release; the authorized release (`e6f46baf…`) opens `training_enabled` alone; CUDA saw the RTX 3060, idle before the launch.
 - **Launch.** `run_oc.sh` (`1a03774a…`) checked before it was started with `setsid nohup` at 2026-12-03T11:36:24Z; Python PID 153278. Two minutes later the first arm (seed 42, `fixed-50`) was training (GPU at 74 %). Registry entry `capsprom-onecycle-pilot-v1`, status running. The local ssh that started it was held open by the detached process and was stopped from this side, as in R-495; the remote process was unaffected.
 - **Completion.** Exit code 0 in `logs/exit_code`, 9 plans with 54 fits completed or failed, plans and MLflow store returned with hashes checked, then `scripts/run_onecycle_pilot.py readout`.
+
+## R-505 · 2026-12-03 · Refusal of near-zero epochs tested leave one fold out; rule A stays
+
+- **Request (project owner, 2026-12-03, "Teste a recusa de épocas com MCC perto de zero").**
+  Test the first remedy left open by R-500: refuse an epoch at which a fold is still near
+  MCC 0. The test is exploratory: it used only inner validation curves, did no training,
+  and read no test file.
+- **Data.** The inputs of R-500, with the same 3,653 folds scored by every variant.
+- **Method.**
+  - The design is the leave-one-fold-out design of R-491 and R-500, and selection sees each
+    fold only up to its best epoch plus patience 15.
+  - Start from the rule A epoch, computed from the other four folds. If any of those four
+    has validation MCC below τ there, move to the first later epoch at which all four reach
+    τ. If no such epoch exists within the visible curves, keep the rule A epoch.
+  - τ ∈ {0.05, 0.1, 0.2, 0.3}. The summaries are those of R-500, with the same bootstrap
+    seed.
+- **Results.**
+  - Every τ gives exactly 0.0 by the protocol criterion, against δ = 0.01 (R-471).
+  - Mean gains over rule A, with 95 % intervals over cells:
+
+    | Variant | Mean gain | 95 % interval | Folds moved | Moved folds won/lost |
+    | --- | --- | --- | --- | --- |
+    | Refusal, τ 0.05 or 0.1 | +0.0015 | [+0.0003, +0.0032] | 99 | 52/36 |
+    | Refusal, τ 0.2 | +0.0017 | [+0.0004, +0.0034] | 105 | 54/38 |
+    | Refusal, τ 0.3 | +0.0018 | [+0.0005, +0.0034] | 107 | 57/38 |
+    | Mean curve, centred window 3 (R-500) | +0.009 | [+0.005, +0.015] | — | — |
+
+  - At τ 0.1, 97 of the 99 moved folds are Tuned CapsProm (G3) and 2 are CNNProm (G1) on
+    the usual sets. The move is 3 epochs in median and 11 at most. Moved folds gain 0.056 on
+    average; the other folds change by +0.0002.
+- **Why refusal misses the late starts.**
+  - Of the 56 folds in which rule A lands where the held-out fold is still below MCC 0.2
+    (R-500), refusal moves only 16.
+  - In 34 of the 56, all four other folds had already passed 0.2 at the rule A epoch: the
+    late start belongs to the held-out fold alone, so no rule that reads the other folds
+    can see it. 10 of the 56 never pass 0.2.
+  - Where the held-out fold does start, it passes 0.2 at epoch 9 in median, against a
+    rule A epoch of 7.
+  - In Tuned CapsProm, 317 of 1,800 folds pass 0.2 only after epoch 3 and 132 only after
+    epoch 5. The 132 concentrate in Chlamydophila pneumoniae (21 of 50), Corynebacterium
+    glutamicum (20), E. coli σ70 (16) and Bacillus subtilis (14).
+- **Reading.**
+  - The late start is a property of each training run, not of the seed's other folds. The
+    final refit has no validation curve, so no selection rule can detect a late start
+    there.
+  - The mean curve of R-500 gains mainly because it picks later epochs in general, which
+    insures against the delay. The direct remedy is at training: removing the one-class
+    start of Tuned CapsProm, the line of the stem normalization pilot (F1, R-485).
+  - Rule A stays. A change would need a new contract, and this exploratory test cannot
+    select one.
+- **Caveats.** The same 47 folds as in R-500 are left out. The counts differ slightly over
+  all 3,700 folds (58 below 0.2, 35 with the other folds started, 12 never starting).
+- **Artifacts.** The scripts `refuse.py` and `late.py` are in the session scratchpad,
+  outside the repository. Every number above can be recomputed from the inputs of R-500.
