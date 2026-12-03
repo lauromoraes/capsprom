@@ -117,6 +117,8 @@ class NeuralTrainingConfig:
     # Epoch selection: validation MCC with a loss tie-break (default), or validation accuracy
     # with the earliest epoch winning a tie (the CNNProm orig-pub replay, R-348).
     selection_metric: str = "validation_mcc"
+    # Decoupled weight decay (AdamW) of the weight decay pilot (R-477, R-489); 0.0 keeps Adam.
+    weight_decay: float = 0.0
 
     def __post_init__(self) -> None:
         if self.model_name not in MODEL_ADAPTERS:
@@ -139,6 +141,8 @@ class NeuralTrainingConfig:
             raise ValueError("batch_size, maximum_epochs, and patience must be positive")
         if self.learning_rate <= 0.0:
             raise ValueError("learning_rate must be positive")
+        if self.weight_decay < 0.0:
+            raise ValueError("weight_decay must be non-negative")
         if self.reconstruction_reduction not in {"mean", "sum_per_sample"}:
             raise ValueError(
                 "reconstruction_reduction must be 'mean' or 'sum_per_sample'"
@@ -349,7 +353,7 @@ def run_fixed_epoch_training(
     loader = _shuffled_batches(features, targets, config.batch_size, generator, device)
     adapter = MODEL_ADAPTERS[config.model_name]
     model = build_neural_model(config).to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=config.learning_rate)
+    optimizer = _build_optimizer(model, config)
     scheduler = _build_learning_rate_scheduler(optimizer, config)
     history: list[dict[str, float | int]] = []
     latest_path = _latest_checkpoint_path(config.checkpoint_path)
@@ -480,7 +484,7 @@ def _run_training_tensors(
     validation = (validation_features.to(device), validation_targets.to(device))
     adapter = MODEL_ADAPTERS[config.model_name]
     model = build_neural_model(config).to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=config.learning_rate)
+    optimizer = _build_optimizer(model, config)
     scheduler = _build_learning_rate_scheduler(optimizer, config)
     best_mcc = -1.0
     best_accuracy = -1.0
@@ -562,6 +566,14 @@ def _run_training_tensors(
         if stale_epochs >= config.patience:
             break
     return NeuralTrainingResult(best_epoch, best_mcc, len(history), config.checkpoint_path)
+
+
+def _build_optimizer(model: torch.nn.Module, config: NeuralTrainingConfig) -> torch.optim.Optimizer:
+    if config.weight_decay == 0.0:
+        return torch.optim.Adam(model.parameters(), lr=config.learning_rate)
+    return torch.optim.AdamW(
+        model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay
+    )
 
 
 def _build_learning_rate_scheduler(
@@ -874,6 +886,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
                 payload["capsule"].pop(field)
     if config.selection_metric == "validation_mcc":
         payload.pop("selection_metric")
+    if config.weight_decay == 0.0:  # absent for Adam, so earlier state hashes stay valid
+        payload.pop("weight_decay")
     if config.contract_version == 2:
         payload.pop("contract_version")
         payload.pop("reconstruction_reduction")
