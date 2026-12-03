@@ -112,3 +112,29 @@ def test_readout_decides_on_the_schedule_effect_only():
     assert effect["median_difference"] == pytest.approx(0.11)
     same = pilot_readout(_plans({"fixed-50": 0.5, "onecycle-50": 0.51, "fixed-es": 0.4}))
     assert same["proposed"] == "fixed-50" and same["decision"] == "the fixed rate stays"
+
+
+def test_release_targets_this_contract_and_opens_one_gate(tmp_path):
+    import hashlib
+
+    import yaml
+
+    from capsprom.recon_global import check_release
+
+    path = ROOT / "configs/capsprom_onecycle_pilot_v1_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    for key in ("contract", "training_contract", "materialization_record"):
+        assert hashlib.sha256((ROOT / scope[key]).read_bytes()).hexdigest() == scope[f"{key}_sha256"]
+    digest = scope["contract_sha256"]
+    if release["release"]["status"] == "draft":
+        with pytest.raises(ValueError, match="does not open training_enabled"):
+            check_release(path, "contract_sha256", digest, "training_enabled")
+        release["execution_gates"]["training_enabled"] = True
+        path = tmp_path / "authorized.yaml"
+        path.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert check_release(path, "contract_sha256", digest, "training_enabled")
+    release["execution_gates"]["test_evaluation_enabled"] = True
+    (tmp_path / "both.yaml").write_text(yaml.safe_dump(release), encoding="utf-8")
+    with pytest.raises(ValueError, match="another gate"):
+        check_release(tmp_path / "both.yaml", "contract_sha256", digest, "training_enabled")

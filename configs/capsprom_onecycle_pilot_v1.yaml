@@ -1,23 +1,27 @@
 # One-cycle pilot: the one-cycle learning-rate schedule over all 50 epochs against a fixed rate
 # over all 50 epochs, with the current protocol as the reference, on the recon pilot trio
-# (specs/training_protocol_pilots_proposal.md, section 4; logs R-477, R-478, R-479, R-488).
+# (specs/training_protocol_pilots_proposal.md, section 4; logs R-477, R-478, R-479, R-488, R-501).
 # Exploratory: it informs the shared training protocol, chooses no epoch rule (that stays with
-# the epoch-rule comparison, R-472, R-475), and selects nothing on test data. Approved (R-489): nothing
-# runs until the code exists and a release opens the gate.
+# the epoch-rule comparison, R-472, R-475), and selects nothing on test data. Approved (R-489; host change
+# re-approved in R-501): nothing runs until a release opens the gate.
 # tests/test_capsprom_training_protocol_pilots_v1.py checks the pins, the arms, and the gates.
 contract:
   name: capsprom-onecycle-pilot-v1
-  version: 0.1.0
+  version: 0.2.0
   status: design_approved_execution_blocked
   approved_on: '2026-12-03'
   approved_by: project_owner
-  approval_log: R-489 ("Aprovo os dois contratos como estão")
+  approval_log: R-489 ("Aprovo os dois contratos como estão"); 0.2.0 re-approved in R-501 ("Commit e release", answering the proposed move to bioserver03)
   drafted_on: '2026-12-03'
-  research_log: R-477, R-478, R-479, R-488, R-489
+  research_log: R-477, R-478, R-479, R-488, R-489, R-501
   specification: specs/training_protocol_pilots_proposal.md (sections 2, 4, 5, 6)
   role: exploratory_protocol_pilot
   confirmatory_use_enabled: false
   state_file: none
+  change_from_0_1_0: >-
+    host homegpu01 replaced by bioserver03, as for the weight decay pilot (R-494, R-501);
+    homegpu01 did not answer ssh on 2026-12-03. No state file or run existed; arms, data,
+    seeds, models, schedule, and readout are unchanged
   order: >-
     second, after the weight decay pilot (configs/capsprom_weight_decay_pilot_v1.yaml) and
     before the revised residual block pilot (R-478, R-486). Every arm uses Adam with no
@@ -53,7 +57,7 @@ design:
   optimizer: torch.optim.Adam with no weight decay in every arm, as today
   score: the best fold-0 validation MCC at threshold 0.5 over the epochs run, with its epoch recorded
   planned_fits: 54 (3 arms x 2 bases x 3 datasets x 3 seeds)
-  cost_estimate: about 50 min on homegpu01, rough; the two 50-epoch arms never stop early
+  cost_estimate: under 1 h on the RTX 3060 of bioserver03, rough (the weight decay pilot's 72 fits took 34 min there, R-497); the two 50-epoch arms never stop early
   pairing: (base, dataset, seed); every arm of a pair runs on the same host
 
 arms:
@@ -117,19 +121,18 @@ readout:
   scores_reported_as_performance: never
 
 execution:
-  host: homegpu01 (GTX 1080), environment capsprom-py313
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
   device: cuda
-  policy: configs/capsprom_remote_usage_policy_v4.yaml
-  regulondb_limit: the three identities hold no RegulonDB-derived rows; the two E. coli recon builds never go to homegpu01
-  data: the same transfer as the weight decay pilot; the copies stay on homegpu01 between the two pilots and are removed after this one unless the owner decides otherwise
+  policy: configs/capsprom_remote_usage_policy_v3.yaml and the storage rule of R-245 (run folder under /mnt/nupeb/dprom)
+  regulondb_limit: the three identities hold no RegulonDB-derived rows; no E. coli recon build is used
+  data: the training files and fold manifests of the three identities, copied on bioserver03 from the E15 recon run folder into the pilot's run folder and hash-checked against the materialization record; nothing leaves the host and no test file is copied
   gpu: never at the same time as another run on the same GPU
   output_root: outputs/capsprom_onecycle_pilot_v1
   resume: the plan rewritten atomically after each fit; completed or failed fits are never rerun
-  runner: not built; the code of section 5 of the proposal (an onecycle value of learning_rate_schedule stepped per batch, dropped from the payload at its default)
+  runner: scripts/run_onecycle_pilot.py run (capsprom.onecycle_pilot, code commit 264cba2, R-499)
 
 pending:
-  - the code (onecycle schedule, tests of the default and of the current path's bit-identity) and the runner
-  - a bounded release, after the weight decay pilot returns
+  - a bounded release for bioserver03
 
 execution_gates:
   owner_design_approval: true
