@@ -13370,7 +13370,7 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   | Fold clustering | 29.0 against 25.1, p = 0.18 | 10.6 against 16.1, p = 0.98 |
 
   - The dataset dominates. After epoch 3, Corynebacterium glutamicum starts late in 41 of
-    50 folds and Bacillus subtilis in 38; most datasets almost never do. After epoch 5,
+    50 folds and Bacillus subtilis (CNNProm set) in 36; most datasets almost never do. After epoch 5,
     Chlamydophila pneumoniae leads with 21 of 50 (R-505).
   - The initial weights add a small, real effect: late folds cluster by seed beyond each
     dataset's rate. The same start is still late in some folds and on time in others, so
