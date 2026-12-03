@@ -6,6 +6,11 @@ Drafted 2026-12-01 at the owner's request, as the spec that M-14 requires before
 Nothing here is approved, versioned, or run. Every execution gate stays closed until the owner
 answers section 10 and a versioned contract exists.
 
+Owner decisions of 2026-12-02 (R-483): the base is S2g at the G3 lock ("G3 lock + entmax"); the
+sparse map is entmax-1.5; the rank-2 positional arms T4 and T5 join the pilot ("Sim, T4 e T5");
+the current step is code and a benchmark only, with no pilot run and no contract yet ("Código +
+benchmark"). The model code is in commit `803493d`.
+
 ## 1. Question
 
 Does a CapsProm that (a) selects a sparse subset of primary capsules when it forms each class
@@ -15,7 +20,8 @@ its sparse support fall on the sequence?
 
 The thesis text reserves SparseCapsProm for variants that "reduce model complexity or encourage
 sparse feature interactions" (`docs/thesis/chapters/06_models.tex`). This design addresses both
-with two components that a 2 × 2 factorial separates.
+with two components that a 2 × 2 factorial separates, plus two arms that give the shared votes
+a rank-2 positional correction (section 3.3).
 
 ## 2. Base model
 
@@ -27,9 +33,16 @@ Why S2g and not dynamic-routing G3: G3 normalizes its coupling over the output c
 with J = 2 a sparse map over two outputs is nearly a linear clip. S2g normalizes over the N
 input capsules (`softmax(dim=2)`), the only axis where sparsity selects something.
 
-The pilot runs at the Efficient study lock. If that study's readout fails its rule, the owner
-decides whether this proposal waits, runs at the S2g form of the G3 lock (as pilot S did), or
-is withdrawn.
+**Decided (D1, R-483):** the pilot runs at the S2g form of the G3 lock of each dataset, as pilot S
+did, and does not wait for the Efficient study readout (R-450, R-455). The Efficient locks stay
+a possible base for the search study of section 9.
+
+Evidence from E8 (R-457, R-461): at the local G3 locks, dynamic routing is equivalent to uniform
+routing on the inner folds (median D − U +0.0006 over 30 datasets), because hundreds of small
+primary-capsule votes leave every coupling near 1/2 (mean |c − 1/2| = 0.0037; the deviation
+shrinks as N grows). R-461 concludes that a routing variant matters only if it changes this
+regime, for example with fewer or stronger votes. Sparse pooling is such a change: it gives
+exact zeros to most inputs and concentrates the weight on a support.
 
 ## 3. Components
 
@@ -40,7 +53,9 @@ In `SelfAttentionRoutingCapsules` with `aggregation == "pool"`, the weights
 
 - **sparsemax** (Martins and Astudillo 2016): `c_i = max(0, z_i − τ)`, with `τ` from a sort,
   the Euclidean projection on the simplex; or
-- **entmax-1.5** (Peters et al. 2019): solved by bisection; exact zeros with smoother weights.
+- **entmax-1.5** (Peters et al. 2019): exact zeros with smoother weights. **Decided (D2,
+  R-483)** as the map of the pilot; the code computes it exactly with the sort-based algorithm.
+  Sparsemax is not a pilot arm.
 
 Logits, bias `b[j, i]`, gain, squash, loss, and training are unchanged. Weights still sum to 1,
 so `s_j` stays a weighted mean and the gain keeps its role; its initialization `log(N / J)` is
@@ -58,20 +73,27 @@ information stays in the per-capsule bias `b[j, i]` and in the pooling weights.
 Parameter count on the CapsProm reference configuration (869,888 in total; N = 32 × 33 =
 1,056): the class layer goes from 270,336 to 8,192. On S2g the primary capsules are already
 separable (about 68 thousand against 590,080), so S2g with both factors is about 88 thousand,
-roughly 10% of the reference. The counts at the Efficient lock are computed by
-`efficient_parameter_count` when the lock exists; these are reference-configuration numbers.
+roughly 10% of the reference. The counts of each arm are computed by
+`efficient_parameter_count` at each G3 lock; these are reference-configuration numbers.
 
-## 4. Arms (2 × 2 factorial at the base lock)
+### 3.3 Rank-2 positional votes (factor R)
 
-| Arm | Pooling | Votes | Role |
-|---|---|---|---|
-| T0 | softmax | per capsule | Anchor (S2g at the lock); reused through `with_anchor` if the host and environment match |
-| T1 | sparse | per capsule | Effect of P |
-| T2 | softmax | shared | Effect of W |
-| T3 | sparse | shared | SparseCapsProm |
+Shared votes remove every position-specific vote matrix. Factor R restores a low-rank part:
+`W[i] = W[c(i)] + U[i] V[c(i)]^T`, with `U[i]` of shape `d_in × r` per primary capsule,
+`V[c]` of shape `d_out × r` per channel, and `r = 2` (`POSITIONAL_RANK`, fixed, not varied).
+`U` starts at zero, so each rank-2 arm starts equal to its shared arm. The added parameters are
+`N · J · d_in · r + C · J · d_out · r`.
 
-The sparse map of T1 and T3 is one of sparsemax or entmax-1.5 (decision D2). Running both
-adds two arms.
+## 4. Arms (2 × 2 factorial plus rank-2 arms, at the base lock)
+
+| Arm | Model name | Pooling | Votes | Role |
+|---|---|---|---|---|
+| T0 | `capsprom_effcaps_pool_gain` | softmax | per capsule | Anchor (S2g at the lock); reused through `with_anchor` if the host, environment, and protocol match |
+| T1 | `capsprom_effcaps_entmax` | entmax-1.5 | per capsule | Effect of P |
+| T2 | `capsprom_effcaps_shared` | softmax | shared | Effect of W |
+| T3 | `sparsecapsprom` | entmax-1.5 | shared | SparseCapsProm |
+| T5 | `capsprom_effcaps_rank2` | softmax | shared + rank 2 | Effect of R without P |
+| T4 | `sparsecapsprom_rank2` | entmax-1.5 | shared + rank 2 | Effect of R with P |
 
 ## 4a. Capsule dimensions (factor D)
 
@@ -141,7 +163,8 @@ loss, and training contract. The dot-product logits are already divided by `sqrt
 As pilots Q and S: the three pilot-P datasets (Chlamydophila, E. coli σ70, P. putida KT2440)
 under training contract v2; five inner folds; seeds 42, 43, 44; maximum 50 epochs, patience 15,
 validation MCC at threshold 0.5; the lock's stem, primary-capsule shape, learning rate, and
-batch size. 45 fold jobs per arm; 135 new jobs for T1 to T3.
+batch size. 45 fold jobs per arm; 225 new jobs for T1 to T5, plus 45 for T0 if its anchor
+cannot be reused.
 
 Never read: any test partition.
 
@@ -153,7 +176,8 @@ Never read: any test partition.
 - **Parsimony reading (predeclared, not a promotion).** T3 against T0: datasets where the
   difference is at least −δ, with the parameter ratio (M-17).
 - **Factorial.** Main effects of P and W and their interaction, read descriptively from the
-  four arm medians; no test of significance on three datasets.
+  four arm medians of T0 to T3; the effect of R as T5 − T2 and T4 − T3. No test of
+  significance on three datasets.
 - **Descriptive.**
   - Support size `|{i : c[j, i] > 0}|` per class, per epoch, on validation rows.
   - Positions never in the support on training rows (dead inputs).
@@ -170,7 +194,8 @@ Never read: any test partition.
   candidate for E14; it enters no Holm family and no test contrast without a separate owner
   decision.
 - **Uniform-routing CapsProm.** The dense extreme; uniform, softmax, and sparse pooling form one
-  axis for the thesis.
+  axis for the thesis. E8 found uniform routing equivalent to dynamic routing at the G3 locks
+  (R-457, R-461), so the dense end of the axis is already measured.
 - **Matched CNN (G2a).** If T3 is promoted, its CNN comparator is matched by rule D3 to the T3
   count, not to the G3 lock.
 - **Representations.** Sparse support is positional, so it reads directly on one-hot `k = 1`.
@@ -196,10 +221,16 @@ Never read: any test partition.
 A local search study of T3 with the protocol of the Efficient study (K = 50, rule B of M-17),
 then the step to the 36 datasets of training contract v2. Each step needs its own contract.
 
-## 10. Owner decisions needed
+## 10. Owner decisions
 
-- **D1. Base.** S2g at the Efficient lock (recommended), or S2g at the G3 lock.
-- **D2. Sparse map.** entmax-1.5 (recommended), sparsemax, or both (two more arms).
+Decided (R-483):
+
+- **D1. Base.** S2g at the G3 lock.
+- **D2. Sparse map.** entmax-1.5.
+- **D6. Rank-2 arms.** T4 and T5 join the pilot.
+
+Open:
+
 - **D3. Gain initialization under sparse pooling.** Keep `log(N / J)` (recommended, read in
   section 6), or a new value.
 - **D4. Host.** homegpu01 (anchor reuse) or bioserver03 (T0 rerun).
@@ -209,19 +240,33 @@ then the step to the 36 datasets of training contract v2. Each step needs its ow
 
 ## 11. Cost
 
-Pilot S v3 fold jobs took about 36 s on homegpu01 at the lock (R-418). Assumed overhead, not
-measured: sparsemax +5 to 10% per fit, entmax-1.5 +10 to 25%; shared votes about none (votes are
-still computed per position; parameter and optimizer memory fall). 135 jobs at 40 to 50 s:
-about 1.5 to 2 h. The dimension sweeps of section 4a add about 720 to 810 jobs; smaller
+Pilot S v3 fold jobs took about 36 s on homegpu01 at the lock (R-418). A CPU benchmark of the
+reference configuration (N = 1,056, batch 64; homegpu01 was busy) gave, as ratios of the
+training-step time against S2g (absolute times varied with host load):
+
+| Arm | Parameters | Step ratio |
+|---|---|---|
+| T0 S2g | 350,274 | 1.00 |
+| T1 entmax | 350,274 | 1.00 |
+| T2 shared | 88,130 | 0.96 |
+| T3 SparseCapsProm | 88,130 | 1.00 |
+| T5 rank 2 | 123,970 | 1.09 |
+| T4 SparseCapsProm rank 2 | 123,970 | 1.19 |
+
+225 jobs at 36 to 45 s: about 2.5 to 3 h on homegpu01. The dimension sweeps of section 4a add about 720 to 810 jobs; smaller
 dimensions run faster and larger ones slower, so about 8 to 11 h on homegpu01, rough. A
-one-epoch benchmark of each arm on homegpu01 replaces these estimates before
+one-epoch GPU benchmark of each arm at the G3 locks on homegpu01 replaces these estimates before
 the contract is written.
 
-## 12. Code needed
+## 12. Code
 
-- In `capsprom_efficient.py`: sparsemax and entmax-1.5 over a chosen dimension; a pooling-map
-  option and a shared-votes option on `SelfAttentionRoutingCapsules`; three new model names for
-  T1 to T3; `efficient_parameter_count` for them.
+Done (commit `803493d`): in `capsprom_efficient.py`, exact entmax-1.5, the pooling-map,
+shared-votes, and positional-rank options of `SelfAttentionRoutingCapsules`, the model names of
+T1 to T5, and `efficient_parameter_count` for them, with tests.
+
+Still needed:
+
+- The GPU benchmark of section 11.
 - A pilot contract `configs/modeling_pilot_t_v1.yaml` and its plan through the pilot S driver,
   with the descriptive records of section 6.
 - Tests: both maps sum to 1, are non-negative, give exact zeros, and match softmax shape; the
