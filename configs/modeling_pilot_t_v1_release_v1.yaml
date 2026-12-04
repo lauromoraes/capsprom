@@ -1,0 +1,117 @@
+# Training release for configs/modeling_pilot_t_v1.yaml (pilot T, SparseCapsProm, on
+# bioserver03; logs R-594, R-596, R-597, R-598). Once authorized it opens only the pilot's
+# training gate, through scripts/run_modeling_pilot_t.py run --release <this file>.
+# capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and
+# refuses any release that opens another gate as well. The pilot config keeps
+# training_enabled false, and its hash pins the design.
+# DRAFT (R-598): not authorized; training_enabled stays false.
+release:
+  name: modeling-pilot-t-v1-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-04'
+  research_log: R-598
+
+scope:
+  pilot_config: configs/modeling_pilot_t_v1.yaml
+  pilot_config_sha256: eaa04b101a56a7b3c8fb3c082126a142b1fa36c82504a85aaf1cb3a10b30bf4f
+  code_commit: 28d6077  # the runner, script and tests (R-597), or a later commit named in the log
+  stage: inner-fold fits of the six arms only; no final fit, no other dataset, no test evaluation
+  arms: T0 (S2g, rerun), T1 (entmax-1.5 pooling), T2 (shared votes), T3 (SparseCapsProm), T4 (T3 with rank-2 votes), T5 (T2 with rank-2 votes); twice each lock's learning rate in every arm
+  datasets: the pilot P trio, in contract order; CNNProm E. coli sigma70 is RegulonDB-derived (training rows only, see data)
+  seeds: [42, 43, 44]
+  folds: train on four inner folds, select the epoch on the fifth, for each of the 5 folds
+  epoch_rule: from the G3 study contract (maximum 50 epochs, patience 15)
+  units: 54 (3 datasets x 6 arms x 3 seeds), each with its five inner folds
+  maximum_fits: 270 (5 fold jobs per unit)
+  host: bioserver03 (RTX 3060; D4, owner answer R-594), environment capsprom-py313-torch2130-cu126 (/mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126), as the contract names it
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/modeling_pilot_t_v1
+  output_root: outputs/modeling_pilot_t_v1 inside the run folder (the contract default)
+  tracking_uri: sqlite:///outputs/modeling_pilot_t_v1/mlflow.db (the contract default)
+  run_order: plan order (dataset by dataset as the contract lists them, then arm, then seed); one job at a time
+  start_condition: no other job holds the RTX 3060, and the dry check below has passed
+  estimated_gpu_time: >-
+    about 3 to 3.5 h for 270 fits (contract cost estimate: pilot S v3 per-fit time on a GTX
+    1080 and the CPU step ratios of R-483); rough, and the entmax sort is not in it. Per-fit
+    time is recorded.
+  memory: >-
+    the largest model is T0 or T1 on CNNProm E. coli sigma70 (533,962 parameters, batch 64),
+    below the locks (up to 1,294,456 parameters) that trained on this GPU in the G3 study;
+    the dry check records the peak memory of one forward and backward pass per arm and dataset.
+  stop: the owner may stop the run at any time; it resumes with the same run command
+
+data:
+  rule: >-
+    No data leaves bioserver03 and none is sent to it. For each of the three datasets, only the
+    contract-v2 materialized training file and fold manifest are used, linked or copied on the
+    host from
+    /mnt/nupeb/dprom/capsprom_g3_local_study_v1/data/interim/prokaryotic_orig_common_training_v2/<dataset>/
+    to the same relative path in the run folder; materialized_inputs checks them against the
+    materialization record before the plan is written, and prepare pins their hashes. No test
+    file, acquired RegulonDB file, or other data file is used.
+  regulondb: >-
+    CNNProm E. coli sigma70 training-partition rows only, on bioserver03 under the owner's
+    choices R-152, R-172, and R-175 that cover the G3 study, whose copy is the source; no
+    acquired file
+  sources:
+    - dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      train: data/interim/prokaryotic_orig_common_training_v2/cdbprom-chlamydophila-pneumoniae.orig-common-v1/cdbprom-chlamydophila-pneumoniae.orig-common-v1-p-323-n-323-train.csv
+      train_sha256: 4d53b89f0263f22c1a5cd5b77481e57e63f4701ad8d9d916bdb896acbd55c737
+      fold_manifest: data/interim/prokaryotic_orig_common_training_v2/cdbprom-chlamydophila-pneumoniae.orig-common-v1/cdbprom-chlamydophila-pneumoniae.orig-common-v1.folds.csv
+      fold_manifest_sha256: 8a48f2a231c7acf428f22e85a8bc68538ca69510f34cce10bbfc3774e2b7eed8
+    - dataset_id: cnnprom-ecoli-sigma70.orig-common-v1
+      train: data/interim/prokaryotic_orig_common_training_v2/cnnprom-ecoli-sigma70.orig-common-v1/cnnprom-ecoli-sigma70.orig-common-v1-p-671-n-2400-train.csv
+      train_sha256: 06f7a0891a0e5286d5d081ecb0ef56f7fb854a016092ec8f9c37323c467a3cef
+      fold_manifest: data/interim/prokaryotic_orig_common_training_v2/cnnprom-ecoli-sigma70.orig-common-v1/cnnprom-ecoli-sigma70.orig-common-v1.folds.csv
+      fold_manifest_sha256: 2b4781833bcc6f70ea3e5df477094dcff44d0cae6e73612f02b7a566d2f48342
+      regulondb_derived: true
+    - dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      train: data/interim/prokaryotic_orig_common_training_v2/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1-p-5486-n-10991-train.csv
+      train_sha256: 216c2f7eacbb61ce829dbcaeaa38448e1d51b552aeb8529f9d16e0657f738009
+      fold_manifest: data/interim/prokaryotic_orig_common_training_v2/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1.folds.csv
+      fold_manifest_sha256: 89c0d44d306da261f4a6fd3712e9807f0c9976ea4abc1bc690e3eab8430ba9f7
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+    src/capsprom/modeling_pilot_t.py, src/capsprom/models/capsprom_efficient.py,
+    src/capsprom/neural_training.py, and scripts/run_modeling_pilot_t.py run as committed.
+  dry_check: >-
+    On the host, without training: load_pilot passes (contract hash above, pins, lock record,
+    arms, rates, parameter counts), the six data files match their hashes, run refuses to start
+    without a release, CUDA sees the RTX 3060, and one forward and backward pass of each arm at
+    each lock on random one-hot input runs on the GPU with its peak memory recorded.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code; the launch script is sent and checked by hash before it is started (R-460); a row in /mnt/nupeb/dprom/ops/resume_jobs.tsv for boot-time resume (R-448), removed when the run ends
+  command: >-
+    cd /mnt/nupeb/dprom/modeling_pilot_t_v1 &&
+    PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_modeling_pilot_t.py prepare &&
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_modeling_pilot_t.py run --release configs/modeling_pilot_t_v1_release_v1.yaml --device cuda
+  resume: prepare runs once (it refuses an existing plan); a resumed run repeats only the run command, and completed fits are never rerun
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 270 of 270 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, the job folders (state.json with the per-epoch history, best checkpoints), and the MLflow store, in the run folder
+  returned_to_workstation: >-
+    plan_state.json, decide.json, support.json, and the MLflow store, checksum-verified, under
+    outputs/remote_snapshots/modeling_pilot_t_v1/; checkpoints stay on the host until the
+    readout is logged
+
+analysis_after_return: >-
+  On the host, after completion: scripts/run_modeling_pilot_t.py decide, its output saved as
+  outputs/modeling_pilot_t_v1/decide.json, applies the contract's rule (T1, T2, T3 against T0
+  at delta 0.01) and reports the parsimony reading, collapses, and the start of learning;
+  scripts/run_modeling_pilot_t.py support --device cuda, its output saved as
+  outputs/modeling_pilot_t_v1/support.json, rescores the validation rows of each fold from its
+  best checkpoint for the section 6.1 support measurement. Neither trains, and neither reads a
+  test partition; no score is reported as performance.
+
+execution_gates:
+  training_enabled: false
+  test_evaluation_enabled: false

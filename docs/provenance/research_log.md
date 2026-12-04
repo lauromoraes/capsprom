@@ -15409,3 +15409,14 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Tests.** `tests/test_modeling_pilot_t.py` (14 tests): each arm is the lock with its model and twice the rate, and its parameter count matches the contract; a changed rate is refused; the rule; the start epochs; the support quantities against a direct count; the position offsets; a fake run of all 270 fits through prepare, queue, and decide; the arm's adjust in the fit; and `support` on a tiny real dataset. `make check`: 1294 passed, 1 skipped.
 - **Pending.** An owner-authorized bounded release on bioserver03.
 - **State.** Nothing was run. No release, dataset, or split changed. No test partition was read.
+
+## R-598 · 2026-12-04 · SparseCapsProm pilot (pilot T) bioserver03 release drafted
+
+- **Request (project owner, 2026-12-04, "Sim, redigir liberação").** Draft the bounded release of pilot T on bioserver03.
+- **Draft.** `configs/modeling_pilot_t_v1_release_v1.yaml` 1.0.0, status `draft_pending_owner_authorization`, `training_enabled` and `test_evaluation_enabled` false. It targets the contract `eaa04b10…` (R-597) and the runner commit `28d6077`, on the pattern of the pilot W and F1 rate pilot releases.
+- **Scope.** The six arms, three datasets, seeds 42 to 44, and five inner folds: 54 units and 270 fits, in plan order, one job at a time, on the RTX 3060 in the environment the contract names (`capsprom-py313-torch2130-cu126`), in the run folder `/mnt/nupeb/dprom/modeling_pilot_t_v1`. About 3 to 3.5 h, rough.
+- **Data.** Nothing is sent to or from bioserver03: the contract-v2 training files and fold manifests are linked or copied from the G3 study's copy on the host. The CNNProm E. coli σ70 training rows are there under R-152, R-172, and R-175; no acquired RegulonDB file. The six hashes match the workstation files.
+- **After return.** `decide` and `support` run on the host, their output saved as `decide.json` and `support.json`; both return with `plan_state.json` and the MLflow store. Checkpoints stay on the host until the readout is logged.
+- **Check.** `check_pilot_release` refuses the draft ("does not open training") and accepts a copy with only `training_enabled` set to true.
+- **Pending.** Owner authorization, then the dry check on the host and the launch.
+- **State.** Nothing was sent or run. No release was authorized. No dataset or split changed. No test partition was read.
