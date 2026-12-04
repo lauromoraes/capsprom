@@ -1,14 +1,16 @@
 # Training release for configs/capsprom_symmetry_pilot_v1.yaml version 0.1.0 (capsule
-# symmetry-breaking pilot, SB0 to SB2, on bioserver03; logs R-576, R-578, R-580, R-581). Drafted,
-# not authorized: its gate stays false until the owner authorizes it. Once authorized it opens
+# symmetry-breaking pilot, SB0 to SB2, on bioserver03; logs R-576, R-578, R-580, R-581, R-584). Authorized
+# by the owner on 2026-12-04 (R-584). It opens
 # only the pilot's training gate, through scripts/run_symmetry_pilot.py run --release <this file>;
 # the pilot config keeps training_enabled false, and its hash pins the design.
 release:
   name: capsprom-symmetry-pilot-v1-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-04'
+  authorization_source: explicit_owner_instruction "Authorize and launch" (R-584)
   drafted_on: '2026-12-04'
-  research_log: R-578, R-580, R-581
+  research_log: R-578, R-580, R-581, R-584
 
 scope:
   pilot_config: configs/capsprom_symmetry_pilot_v1.yaml
@@ -68,5 +70,5 @@ analysis_after_return: >-
   reported as performance.
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
   test_evaluation_enabled: false

@@ -198,7 +198,7 @@ def test_readout_refuses_an_unstarted_fold_and_an_mcc_drop():
     assert result["proposed"] == "SB0"
 
 
-def test_release_draft_pins_the_contract_and_opens_only_training_once_authorized(tmp_path):
+def test_release_pins_the_contract_and_opens_only_training(tmp_path):
     from capsprom.data.loading import sha256_file
 
     path = ROOT / "configs/capsprom_symmetry_pilot_v1_release_v1.yaml"
@@ -206,17 +206,17 @@ def test_release_draft_pins_the_contract_and_opens_only_training_once_authorized
     pilot = load_pilot(PATH, ROOT)
     assert release["scope"]["pilot_config_sha256"] == sha256_file(PATH) == pilot.sha256
     assert release["scope"]["maximum_fits"].startswith("1050")
-    assert release["release"]["status"] == "draft_pending_owner_authorization"
+    assert release["release"]["status"] == "authorized"  # R-584
     assert release["execution_gates"] == {
-        "training_enabled": False,
+        "training_enabled": True,
         "test_evaluation_enabled": False,
     }
+    pilot.gate(path)
+    release["execution_gates"]["training_enabled"] = False
+    closed = tmp_path / path.name
+    closed.write_text(yaml.safe_dump(release), encoding="utf-8")
     with pytest.raises(ValueError):
-        pilot.gate(path)
-    release["execution_gates"]["training_enabled"] = True
-    opened = tmp_path / path.name
-    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
-    pilot.gate(opened)
+        pilot.gate(closed)
     for dataset, lock in pilot.locks.items():
         capsule = CapsProm(
             replace(_lock_capsule(lock), class_bias="learned")

@@ -15045,3 +15045,12 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - that its gates are closed and the draft is refused;
   - that it opens only training once authorized;
   - that SB2 adds 32 parameters on every lock.
+
+## R-584 · 2026-12-04 · Capsule symmetry-breaking pilot: release authorized
+
+- **Authorization (project owner, 2026-12-04, "Authorize and launch").**
+  `configs/capsprom_symmetry_pilot_v1_release_v1.yaml` 1.0.0 is `authorized`. It opens only
+  `training_enabled` and pins the pilot contract (`21408c6a…`). The test now checks the
+  authorized release and refuses it with the gate closed; `make check` passed (1,275 tests).
+- **Start condition checked.** On bioserver03, `nvidia-smi` worked, 1 MiB was in use, and no
+  compute process was running. The registry had no running job on that host.
