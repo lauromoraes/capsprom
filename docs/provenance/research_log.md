@@ -15248,3 +15248,13 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - `make check`: 1,276 passed, 1 skipped.
 - **Equivalence.** A NaN gradient never recovers, so none of the 350 completed fits met `delta = 0`, and their computation is bit-identical under the fix. They stay valid, and none is rerun. The same holds for earlier runs of the entmax pooling of pilot T (T1).
 - **Release.** `configs/modeling_pilot_w_v1_release_v1.yaml` allows "a later commit named in the log". The fix commit is that commit, so no new release is needed. The resumed W4 fit restarts from its epoch-8 checkpoint; the code was identical up to there.
+
+## R-589 · 2026-12-04 · Pilot W: resumed on homegpu01 with the entmax fix
+
+- **Transfer.** Commit `a49001d` (R-588) replaced the code in `/home/lauro/capsprom_runs/modeling_pilot_w_v1` as an LF git archive, verified file by file (1,187 files; `SNAPSHOT_COMMIT`, list in `logs/code_a49001d.sha256`). The data files, the plan and the outputs were not touched. The first attempt's exit code is kept as `logs/exit_code_attempt1`, and its log continues in `logs/run_pw.log`.
+- **Dry check.** On the host, without training:
+  - `load_pilot` passes (contract `a20bc266…`);
+  - release v1 (`81557405…`) is accepted, and the queue refuses to run without it;
+  - `plan_state.json` holds 25 pending fold jobs, all W4 on P. putida;
+  - CUDA sees the GTX 1080.
+- **Launch.** `run_pw_resume.sh` (`c0aad7e3…`) repeats only the `run` command of the release, since the plan exists. It was checked by hash on the host and started with `setsid nohup` at 15:18:19Z (PID 5530). The failed fit resumed from its epoch-8 checkpoint, and epochs 9 and 10 completed with finite values. Registry entry `modeling-pilot-w-v1` updated; status running.
