@@ -15504,3 +15504,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   dataset. Its pending list adds the diagnostics run to the runner.
 - **Not done.** The R-563 saturation measures live only on the host and are not ported. No
   trained checkpoint was read, and nothing was run.
+
+## R-605 · 2026-12-04 · Capsule dimension pilot (pilot Y): runner written
+
+- **Request (project owner, 2026-12-04, "Sim, escrever o runner").**
+- **Code.** `src/capsprom/modeling_pilot_y.py` and `scripts/run_modeling_pilot_y.py` (prepare, run, decide, norms), on the pilot T pattern.
+  - A fold job is a G3 trial fit through the pilot Q machinery. Its adjust swaps the locked CapsProm for the base's Efficient model (T0 or T3), replaces `primary_dim` and `output_dim`, and doubles the learning rate.
+  - `prepare` writes 342 units (38 non-anchor cells × 3 datasets × 3 seeds), 1,710 fold jobs.
+  - Each job also writes `timing.json`: seconds per epoch for the epochs it trained (a resumed job counts only its added epochs) and peak CUDA memory.
+  - `anchor_units` takes the T0 and T3 units of the pinned pilot T plan and renames them to the lock cells. It refuses an unpinned plan, a plan of another pilot T contract, other datasets, locks or training files, and any incomplete unit. A failed check stops the readout.
+  - `decide` builds the predeclared readout: the surfaces against the anchor with parameters, collapses and seconds per epoch; the smallest cell within δ = 0.01 and its parameter ratio; whether a reduction holds per base (`null` until the grid is complete); the T0 against T3 interaction; start-of-learning epochs.
+  - `norms` trains nothing. From each fold's best checkpoint it rescores that fold's validation rows and reports, per class capsule, the median pre-squash norm ‖s_j‖ (recorded by wrapping the layer's squash at inference) and the share of lengths above 0.95.
+  - Shortcut: the anchors ran under pilot T without `timing.json`, so their cells show no seconds per epoch.
+- **Contract.** `configs/modeling_pilot_y_v1.yaml` stays a draft with every gate closed. It now names the runner and gains `design.anchor_plan` (the returned pilot T plan, hash `null` until pinned at approval) and `design.anchor_output_root`. `anchor_equivalence` now says what the runner checks; a failed anchor stops the readout instead of being rerun.
+- **Test.** `tests/test_modeling_pilot_y.py` (8 passed): the arms skip each anchor; four corner cells build at each lock with the contract's parameter count and twice the lock rate; the load refuses a drift from pilot T; a faked full run (1,710 jobs) with faked anchors gives the expected smallest cells, reduction and start epochs; the anchor check refuses an unpinned or incomplete plan; `TimedFit` and `norms` run on a tiny dataset, anchors included.
+- **Pending.** Pin the pilot T plan after its readout; owner approval of the contract; a bounded release on bioserver03 once pilot T has freed the GPU.
+- **State.** Nothing was approved or run. No release, gate, dataset, or split changed. No test partition was read.

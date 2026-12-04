@@ -409,4 +409,5 @@ Still needed:
   of section 4a builds and its parameter count equals `efficient_parameter_count`.
   Drafted (R-601): `configs/modeling_pilot_y_v1.yaml` and `tests/test_modeling_pilot_y_v1.py`
   (pins, grid, fit count, pilot T datasets and seeds, the 120 cell counts against
-  `efficient_parameter_count`, closed gates). The runner `capsprom.modeling_pilot_y` is pending.
+  `efficient_parameter_count`, closed gates). Done (R-605): the runner `capsprom.modeling_pilot_y`,
+  `scripts/run_modeling_pilot_y.py` (prepare, run, decide, norms), and `tests/test_modeling_pilot_y.py`.

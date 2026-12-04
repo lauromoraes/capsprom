@@ -11,7 +11,7 @@ contract:
   version: 0.1.0
   status: draft
   drafted_on: '2026-12-04'
-  research_log: R-274, R-483, R-590, R-594, R-596, R-600, R-601
+  research_log: R-274, R-483, R-590, R-594, R-596, R-600, R-601, R-605
   specification: specs/sparse_capsprom_proposal.md (section 4a)
   confirmatory_use_enabled: false
   state_file: none
@@ -50,9 +50,11 @@ why:
 
 design:
   runner: >-
-    to be written on the pilot T runner (capsprom.modeling_pilot_t): a fold job is a G3 trial fit
-    whose adjust swaps the lock model for the base's Efficient model, replaces primary_dim and
-    output_dim in the capsule config, and multiplies the learning rate by 2, as in pilot T
+    capsprom.modeling_pilot_y on the pilot T pattern (scripts/run_modeling_pilot_y.py prepare,
+    run, decide, norms; R-605): a fold job is a G3 trial fit whose adjust swaps the lock model for
+    the base's Efficient model, replaces primary_dim and output_dim in the capsule config, and
+    multiplies the learning rate by 2, as in pilot T; each job also writes timing.json (seconds
+    per epoch, peak CUDA memory)
   output_root: outputs/modeling_pilot_y_v1
   tracking_uri: sqlite:///outputs/modeling_pilot_y_v1/mlflow.db
   resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
@@ -81,11 +83,18 @@ design:
   anchor: >-
     the cell at the lock's primary_dim and output_dim 16 of each base and dataset is the T0 or T3
     arm of pilot T on the same seeds and folds; it is not rerun when the equivalence check passes
+  anchor_plan:  # pinned at approval, after the pilot T readout is logged
+    path: outputs/remote_snapshots/modeling_pilot_t_v1/plan_state.json
+    sha256: null
+  anchor_output_root: outputs/modeling_pilot_t_v1  # the pilot T job folders on the host, for start of learning and norms
   anchor_equivalence: >-
-    before any readout, the runner checks for every anchor fold job of pilot T: completed, same
-    dataset hash, model name, capsule config, learning rate, batch size, training rules, seed,
-    fold and host (bioserver03), and code that builds the same model (parameter count equal); a
-    job that fails is rerun under this contract and the failure is logged
+    checked by the runner before any readout: the pinned plan belongs to the pinned pilot T
+    contract; its datasets, locks and training files (by hash) equal this plan's; every T0 and T3
+    unit of every dataset and seed has all five folds completed. The load checks that the
+    datasets, lock and doubled rates, seeds and lock dimensions equal pilot T's, and that the
+    anchor cells' parameter counts equal the models the code builds. The host is bioserver03 by
+    the pilot T release. A failed check stops the readout; rerunning an anchor would need a
+    revision of this contract.
   seeds: [42, 43, 44]
   folds: [0, 1, 2, 3, 4]
   new_cells: 114  # (20 - 1 anchor) x 2 bases x 3 datasets
@@ -149,7 +158,7 @@ limits:
   - three datasets and three seeds; the smallest cell within delta is a point reading, not an estimate of a threshold
 
 pending:
-  - the runner capsprom.modeling_pilot_y (grid arms, anchor equivalence check, readout, the norm and saturation measurement at the best checkpoint), its script and tests
+  - pin design.anchor_plan.sha256 to the returned pilot T plan
   - owner design and contract approval, after the pilot T readout
   - an owner-authorized bounded release on bioserver03, after pilot T has finished on that GPU
 
