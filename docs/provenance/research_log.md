@@ -15428,3 +15428,14 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Host before launch.** The RTX 3060 was idle (no compute process; the symmetry pilot ended in R-593). The environment `capsprom-py313-torch2130-cu126` exists under `/mnt/nupeb/dprom/envs`, and the run folder did not exist yet.
 - **Next.** Send the commit holding this release as an LF git archive, copy the six data files on the host from the G3 study copy, run the dry check, then launch and register the job.
 - **State.** Nothing was sent or run yet. No dataset or split changed. No test partition was read.
+
+## R-600 · 2026-12-04 · SparseCapsProm pilot (pilot T) launched on bioserver03
+
+- **Snapshot.** Commit `d659877`, which holds the authorized release (R-599), was exported as an LF git archive to `/mnt/nupeb/dprom/modeling_pilot_t_v1` and verified file by file (1,193 files; `logs/SNAPSHOT_SHA256SUMS`). There the contract hashes to `eaa04b10…` and the release to `297fc886…`.
+- **Data.** The six contract-v2 training files and fold manifests of the pilot P trio were copied on the host from `/mnt/nupeb/dprom/capsprom_g3_local_study_v1` and all match the release hashes (`logs/data_SHA256SUMS`). Nothing was sent from the workstation; no test file was used.
+- **Dry check.** `load_pilot` passed; `run` without a release was refused ("blocked by the pilot config"); the RTX 3060 was idle; one forward and backward pass of each arm at each lock ran on the GPU in `capsprom-py313-torch2130-cu126` (torch 2.13.0+cu126), peak 32 to 123 MiB, every arm at its doubled rate.
+- **Launch.** `run_pt.sh` (`4dbf4717…`) was checked by hash on the host and started with `setsid nohup` at 2026-12-04T22:02:00Z; Python PID 8442. It runs `prepare` only when no plan exists, then `run`, and writes its exit code atomically to `logs/exit_code`, so it is resumable; a row was added to `/mnt/nupeb/dprom/ops/resume_jobs.tsv` for boot-time resume (R-448).
+  - `prepare` wrote the plan with 54 units (`plan_state.json` `ac28d0c8…`).
+  - The first two T0 fold jobs on C. pneumoniae completed within 90 s; their state files show `capsprom_effcaps_pool_gain`, learning rate 0.0014046 (twice the lock's), and no `vote_scaling`, as the contract sets.
+  - Registry entry `modeling-pilot-t-v1` in `manifests/remote_jobs.json`, status running.
+- **Next.** On completion: check the exit code and the 270 fits; run `decide` and `support --device cuda` on the host, saved as `decide.json` and `support.json`; return them with the plan and the MLflow store, hashes checked; remove the resume row; log the readout.

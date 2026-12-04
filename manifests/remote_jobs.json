@@ -1783,9 +1783,34 @@
       "started_at_utc": "2026-12-04T14:19:48Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_symmetry_pilot_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/modeling_pilot_t_v1/units/<unit>/jobs"
+      ],
+      "command": "./run_pt.sh (sha256 4dbf4717...): prepare once if no plan, then CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_modeling_pilot_t.py run --release configs/modeling_pilot_t_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/modeling_pilot_t_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "modeling-pilot-t-v1",
+      "last_checked_at_utc": "2026-12-04T22:05:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_pt.log",
+      "notes": "R-594, R-596 to R-600. Pilot T (SparseCapsProm: T0 S2g rerun, T1 entmax pooling, T2 shared votes, T3 SparseCapsProm, T4 and T5 rank-2 votes), contract 0.1.0 (eaa04b10...), release v1 (297fc886...). Code commit d659877 sent as an LF git archive and verified (1,193 files). The six contract-v2 training files and fold manifests of the pilot P trio copied on the host from the G3 study copy and matched by SHA-256; CNNProm E. coli training rows under R-152, R-172, R-175; no test file. Dry check passed: load_pilot, run refused without a release, one forward and backward pass per arm and lock on the RTX 3060 (peak 123 MiB). Plan ac28d0c8..., 54 units, 270 inner-fold fits, seeds 42 to 44. Boot-time resume row added to /mnt/nupeb/dprom/ops/resume_jobs.tsv.",
+      "remote_process_id": 8442,
+      "result_paths": [
+        "outputs/modeling_pilot_t_v1/plan_state.json",
+        "outputs/modeling_pilot_t_v1/units/<unit>/jobs/<config>/<dataset>/fold-<k>/state.json",
+        "outputs/modeling_pilot_t_v1/mlflow.db",
+        "outputs/modeling_pilot_t_v1/decide.json",
+        "outputs/modeling_pilot_t_v1/support.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-04T22:02:00Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_t_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-04T20:55:00Z"
+  "updated_at_utc": "2026-12-04T22:05:00Z"
 }
