@@ -210,12 +210,17 @@ Never read: any test partition.
   - Learned bias `b[j, i]` as a positional prior, next to the support.
   - Pre-squash norm `‖s_j‖`, class-capsule norms, learned gain (as R-397, R-418).
   - Learning curves; MCC-0 fits (threshold 0.05, as the collapse inventory).
+  - Start of learning, per fold job (R-592): the epoch of the first validation MCC ≥ 0.2, and
+    the epoch of class-symmetry breaking, the first epoch where the class-1 capsule norm on
+    promoter rows exceeds that on control rows by at least 0.1. Both are read as distributions
+    per arm, not through the fixed late-start cut at epoch 5, which on *E. coli* fell between
+    the W3 and W4 medians and turned a two-epoch shift into 1 against 25 late starts.
 
 ### 6.1 Entmax support measurement
 
-Pilot W's `diagnose.json` records no support for its entmax arm W4 (it reports coupling
-deviation only for dynamic routing; read 2026-12-04), so the pilot T runner measures it
-itself. For every entmax arm (T1, T3, T4), from the best checkpoint of each fold job, on the
+Pilot W measured only one support quantity for W4: the share of kept capsules at exactly zero
+weight, per class (R-591). It gives neither the positions of the support nor its concentration,
+so the pilot T runner measures the following itself. For every entmax arm (T1, T3, T4), from the best checkpoint of each fold job, on the
 validation rows of that fold, with the same forward pass as scoring:
 
 - **Support per row and class.** `k[r, j] = |{i : c[r, j, i] > 0}|` and its share `k / N`.
@@ -253,9 +258,23 @@ promotion rule. The records go to a `support.json` per plan, next to `decide.jso
   (R-457, R-461), so the dense end of the axis is already measured.
 - **Pilot W (OrthCaps).** Its arm W4 (W3 with the entmax-1.5 pooling of T1 in place of dynamic
   routing, a learned class gain starting at 1, under F1 at twice the lock rate) is the first
-  run of the sparse pooling of this proposal (R-566, R-589). Its readout comes before pilot T
-  and can change it: if W4 shows that entmax pooling hurts or collapses at the lock, T1 and T3
-  need a reason to run. W4 differs from T1 in its votes (orthogonal, pruned), its gain start (1,
+  run of the sparse pooling of this proposal (R-566, R-589). Its readout (R-591, exploratory):
+  - W4 − W0 is harmless (+0.010, −0.004, −0.006), with no collapse; the pilot keeps no OrthCaps
+    mechanism.
+  - W4 − W3, the closest reading of the entmax pooling, is −0.005, −0.010, −0.001: the sparse
+    pooling adds nothing over dynamic routing in that head.
+  - The pooling is sparse only on the two larger datasets: share of kept capsules at zero
+    weight, classes 0/1, 0.009/0.005 (*C. pneumoniae*, 646 rows), 0.22/0.09 (*E. coli*),
+    0.37/0.22 (*P. putida*). On the smallest set entmax behaves almost as softmax.
+  - W4 starts late in all 25 *E. coli* fold jobs (W3: 1), and its class-1 pre-squash norm is
+    low (median 0.56 against 2.92 for class 0), with learned gains near their start of 1
+    (1.02 to 1.18).
+
+  Consequences for this pilot: entmax pooling is viable at the lock, so T1 and T3 still run;
+  the late-start count of section 6 is read against W4's; the gain start (D3) gains weight,
+  since W4's gain of 1 is a candidate cause of its late starts; and the support measurement
+  (section 6.1) tests whether the support narrows as the training set grows, as W4's zero
+  shares suggest. W4 differs from T1 in its votes (orthogonal, pruned), its gain start (1,
   not `log(N / J)`; decision D3), and possibly its learning rate (D7), so it informs T1 without
   replacing it.
 - **Matched CNN (G2a).** If T3 is promoted, its CNN comparator is matched by rule D3 to the T3
