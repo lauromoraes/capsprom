@@ -15439,3 +15439,16 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - The first two T0 fold jobs on C. pneumoniae completed within 90 s; their state files show `capsprom_effcaps_pool_gain`, learning rate 0.0014046 (twice the lock's), and no `vote_scaling`, as the contract sets.
   - Registry entry `modeling-pilot-t-v1` in `manifests/remote_jobs.json`, status running.
 - **Next.** On completion: check the exit code and the 270 fits; run `decide` and `support --device cuda` on the host, saved as `decide.json` and `support.json`; return them with the plan and the MLflow store, hashes checked; remove the resume row; log the readout.
+
+## R-602 · 2026-12-04 · Global CNN residual screening: c61 and c10 keep their stage-1 learning rates
+
+- **Decision (project owner, 2026-12-04, "Manter as taxas de c61 e c10 como estão").** The
+  doubling of the learning rate under F1 (R-541) applies to the CapsProm base configurations
+  s20 and s47 only. The members of the global CNN residual stem screening (E16) keep their
+  stage-1 rates in every arm: c61 at 0.0004275 and c10 at 5.153e-05.
+- **Reason.** F1 changes the capsule head, which the CNN does not have. The contract already
+  says that each member keeps its own rate (`stage_1_screening.learning_rate` of
+  `configs/cnn_global_recon_residual_screening_v1.yaml`, R-476). It is not edited.
+- **State.** The screening contract and release (R-476, R-474) stay drafts. They wait for the
+  block variant chosen by the residual block pilot (residual pilot v2, R-575), as the
+  revised residual block proposal asks for E16. No gate changed.
