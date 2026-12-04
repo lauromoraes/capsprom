@@ -76,8 +76,7 @@ class DynamicRoutingCapsules(nn.Module):
             coupling = logits.softmax(dim=2)
             active_votes = votes if iteration + 1 == iterations else routing_votes
             coupled = (coupling.unsqueeze(-1) * active_votes).sum(dim=1)
-            # 1.0 leaves the original sum untouched (bit for bit).
-            summed = coupled if self.vote_scale == 1.0 else coupled * self.vote_scale
+            summed = self._scaled(coupled)
             if iteration + 1 == iterations:
                 if self.record_routing:
                     self.last_routing = (coupling, active_votes, summed)
@@ -87,6 +86,10 @@ class DynamicRoutingCapsules(nn.Module):
             if iteration + 1 < iterations:
                 logits = logits + (routing_votes * outputs.unsqueeze(1)).sum(dim=-1)
         return outputs
+
+    def _scaled(self, coupled: Tensor) -> Tensor:
+        # 1.0 leaves the original sum untouched (bit for bit); pilot W arms override this.
+        return coupled if self.vote_scale == 1.0 else coupled * self.vote_scale
 
 
 STEM_NORMALIZATIONS = ("none", "batch_fixed")

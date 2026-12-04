@@ -985,3 +985,12 @@ register_model(
     ModelAdapter(build=lambda config: RCAugmented(MODEL_ADAPTERS["capsprom_basic"].build(config)),
                  loss=_capsule_loss, decide=_capsule_decide, validation_extras=_capsule_extras),
 )
+# Pilot W (R-560 to R-568): OrthCaps pruning, orthogonal votes with a class gain, and the full head.
+from .models.capsprom_orth import ORTH_MODELS, ORTHCAPS_MODEL, build_orth  # noqa: E402
+
+for _name in (*ORTH_MODELS, ORTHCAPS_MODEL):
+    register_model(
+        _name,
+        ModelAdapter(build=lambda config, name=_name: build_orth(name, config.capsule),
+                     loss=_capsule_loss, decide=_capsule_decide, validation_extras=_capsule_extras),
+    )  # fmt: skip

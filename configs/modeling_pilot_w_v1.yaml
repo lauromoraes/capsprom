@@ -14,7 +14,7 @@ contract:
   approved_on: '2026-12-04'
   approved_by: project_owner
   approval_log: R-568 ("Approve the contract"; design and contract together)
-  research_log: R-356, R-401, R-441, R-457, R-461, R-560, R-562, R-563, R-566, R-567, R-568
+  research_log: R-356, R-401, R-441, R-457, R-461, R-560, R-562, R-563, R-566, R-567, R-568, R-569
   findings: F-223
   confirmatory_use_enabled: false
   state_file: none
@@ -66,7 +66,7 @@ design:
   runner: >-
     capsprom.modeling_pilot_w on the pilot U pattern (scripts/run_modeling_pilot_w.py prepare,
     run, decide, diagnose); a fold job is a G3 trial fit with the arm's model through
-    ReconFit.adjust. Not yet written.
+    ReconFit.adjust (R-569).
   output_root: outputs/modeling_pilot_w_v1
   tracking_uri: sqlite:///outputs/modeling_pilot_w_v1/mlflow.db
   resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
@@ -90,7 +90,9 @@ design:
     within-type cosine matrix of the pruning (at most 63 x 63 per type and row) and the
     entmax sort of W4 over at most 1764 inputs; rough
   host:
-    all_datasets: homegpu01 (owner answer to open question 4), after pilot U and never at the same time as another run on its GPU (configs/capsprom_remote_usage_policy_v4.yaml)
+    all_datasets: homegpu01 (GTX 1080; owner answer to open question 4), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313), after pilot U and never at the same time as another run on its GPU
+    device: cuda
+    policy: configs/capsprom_remote_usage_policy_v4.yaml
 
 arms:  # 2 x 2 factorial: pruning P (off, on) x orthogonal votes O (off, on)
   W0: {model_name: capsprom_basic, pruning: false, orthogonal_votes: false, role: anchor (the G3 lock under the training changes; pilot U's U0)}
@@ -181,10 +183,13 @@ architecture:
       measured arm; W4 - W3 reads the routing change on top of both mechanisms, not the routing
       alone at the lock
   code: >-
-    two optional settings of CapsProm and DynamicRoutingCapsules (pruning_threshold: None or a
-    float; orthogonal_votes: bool, which also adds the class gain), default off so every existing model and state hash is
-    unchanged; for W4, the same two settings on SelfAttentionRoutingCapsules and the sqrt(n_kept) / 2
-    factor. Not yet written.
+    capsprom.models.capsprom_orth (R-569): the engine models capsprom_pruned (W1),
+    capsprom_orthvotes (W2), capsprom_pruned_orthvotes (W3), and capsprom_orthcaps (W4), each the
+    lock's CapsProm with its routing layer replaced (the vote weights copied from the lock's
+    initialization at the seed before the orthogonal parametrization); CapsProm and
+    DynamicRoutingCapsules gain only a _scaled hook that leaves every existing model bit for bit
+    unchanged. The contract arms keep model_name capsprom_basic for W0 to W3, as pilot U's arms
+    map to their engine names in the runner
 
 parameter_matching:
   primary_reading: W0 and W1 have the counts of pilot U's U0, W2 and W3 those plus the 2 class gains; W4 adds one routing bias per input and class (2 x n_primary) and the 2 class gains, under 0.3%
@@ -254,8 +259,6 @@ open_questions:  # all answered by the owner before approval
     W4. The start 0.16 came from the trained lock and was dropped
 
 pending:
-  - the two model settings with tests (pruning rule on a synthetic row, orthogonality of the votes, the class gain of W2 and W3 starting at 1, defaults unchanged), and the W4 head (masked entmax over kept capsules, sqrt(n_kept) / 2 scale, gain start 0)
-  - the runner (prepare, run, decide, diagnose) and its tests
   - an owner-authorized bounded release on the host
 
 execution_gates:

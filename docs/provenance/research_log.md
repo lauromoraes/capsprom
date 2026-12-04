@@ -14798,3 +14798,31 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Contract.** Status `design_approved_execution_blocked`; `owner_design_approval` and `owner_contract_approval` are true, `training_enabled` and `test_evaluation_enabled` stay false. The tests check this gate state; the glossary row of pilot W reads "contract approved".
 - **Pending.** The model settings for pruning, orthogonal votes and the class gain, the W4 head `capsprom_orthcaps`, the runner (prepare, run, decide, diagnose) with tests, and an owner-authorized bounded release for homegpu01.
 - **State.** No release, gate, dataset or split changed. Nothing was trained.
+
+## R-569 · 2026-12-04 · Pilot W models and runner implemented
+
+- **Request (project owner, 2026-12-04, "Yes, implement").** Implement the model settings and the runner of the capsule pruning and orthogonal votes pilot (pilot W, OrthCaps) approved in R-568.
+- **Models.** `src/capsprom/models/capsprom_orth.py` registers four engine models. Each is the lock's `CapsProm` with its routing layer replaced; the vote weights are copied from the lock's initialization at the same seed, so each arm starts from W0's weights.
+  - `capsprom_pruned` (W1): same-type pruning at θ 0.9 with no gradient through the mask. Ties in norm go to the earlier position. F1 divides by √(capsules kept in the row).
+  - `capsprom_orthvotes` (W2): vote matrices with orthonormal rows (Householder parametrization) and the class gain exp(g_j), g_j = 0 at the start.
+  - `capsprom_pruned_orthvotes` (W3): both.
+  - `capsprom_orthcaps` (W4): pruning, orthogonal votes, entmax-1.5 pooling with pruned inputs at weight zero, the √n_kept / 2 scale and the class gain; no vote scaling.
+  - `DynamicRoutingCapsules` gained only a `_scaled` hook with the same arithmetic, so every existing model is unchanged bit for bit.
+- **Runner.** `src/capsprom/modeling_pilot_w.py` and `scripts/run_modeling_pilot_w.py` (prepare, run, decide, diagnose) follow the pilot U pattern on the pilot Q queue.
+  - `load_pilot` checks the pins, the arm fields, θ, the rates and the parameter counts at the three locks.
+  - `decide` labels the pruning, orthogonal-votes, combined and full-head readings, and reports the interaction, W4 − W3, collapses and late starts.
+  - `diagnose` trains nothing. It rescores each fold's validation rows from the best checkpoint and reports:
+    - inactive and redundant shares;
+    - zeroed shares by label and position, and cross-type pruning;
+    - the vote-to-primary norm ratio;
+    - coupling deviation (W0 to W3) and the share of kept capsules at entmax weight zero (W4);
+    - ‖s_j‖, the saturation shares and the class gains.
+- **Contract.** `configs/modeling_pilot_w_v1.yaml` records the code (`architecture.code`, `design.runner`) and the host's device and policy (`design.host.device: cuda`), which the pilot Q fit reads. No arm, measure or decision rule changed; no state file exists.
+- **Tests.** `tests/test_modeling_pilot_w.py`, 18 tests. It covers:
+  - the pruning rule on a synthetic row;
+  - zero votes and the F1 scale over kept capsules;
+  - orthogonality, norm preservation and the gain start;
+  - the W4 pooling;
+  - arm configs and counts at the real locks;
+  - the threshold check, the labels, a fake 375-fit run, and diagnose on a tiny materialized dataset.
+- **State.** Training stays blocked by the closed gate; no release exists. No dataset or split changed. Nothing was trained.
