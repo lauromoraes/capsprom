@@ -1,15 +1,20 @@
 # Modeling pilot W: OrthCaps-style capsule pruning during training and orthogonal (Householder)
 # votes, as a 2 x 2 factorial plus a fifth arm with the full OrthCaps head (W4), at the local G3
-# locks of the pilot R trio, under F1 at twice each lock's learning rate. DRAFT proposed to the
-# owner (R-560, R-566): not approved, every gate closed,
-# no state file. Built on the form of configs/modeling_pilot_u_v1.yaml; nothing is re-tuned.
-# tests/test_modeling_pilot_w_v1.py checks the pins, the factorial, and the gates.
+# locks of the pilot R trio, under F1 at twice each lock's learning rate. Drafted R-560; design
+# and contract approved by the owner (R-568; answers R-562, R-563, R-566, R-567); every execution
+# gate is closed and no state file exists. Built on the form of configs/modeling_pilot_u_v1.yaml;
+# nothing is re-tuned. tests/test_modeling_pilot_w_v1.py checks the pins, the arms, the parameter
+# counts, and the gates.
 contract:
   name: modeling-pilot-w-v1
   version: 0.3.0
-  status: draft_pending_owner_review
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-03'
-  research_log: R-356, R-401, R-441, R-457, R-461, R-560, R-562, R-563, R-566, R-567
+  design_approved_on: '2026-12-04'
+  approved_on: '2026-12-04'
+  approved_by: project_owner
+  approval_log: R-568 ("Approve the contract"; design and contract together)
+  research_log: R-356, R-401, R-441, R-457, R-461, R-560, R-562, R-563, R-566, R-567, R-568
   findings: F-223
   confirmatory_use_enabled: false
   state_file: none
@@ -227,7 +232,7 @@ decision:
   fixed_before_execution: true
   scores_reported_as_performance: never
 
-open_questions:  # to be answered by the owner before approval
+open_questions:  # all answered by the owner before approval
   1_theta: >-
     answered by the owner on 2026-12-03 ("Fique com 0,9 e atualize o contrato"): theta 0.9,
     after the pre-run measurement (architecture.pruning.theta_measurement); 0.7 and 0.8 zeroed
@@ -249,13 +254,12 @@ open_questions:  # to be answered by the owner before approval
     W4. The start 0.16 came from the trained lock and was dropped
 
 pending:
-  - owner design and contract approval (every open question answered)
-  - the two model settings with tests (pruning rule on a synthetic row, orthogonality of the votes, defaults unchanged), and the W4 head (masked entmax over kept capsules, sqrt(n_kept) / 2 scale, gain start 0)
+  - the two model settings with tests (pruning rule on a synthetic row, orthogonality of the votes, the class gain of W2 and W3 starting at 1, defaults unchanged), and the W4 head (masked entmax over kept capsules, sqrt(n_kept) / 2 scale, gain start 0)
   - the runner (prepare, run, decide, diagnose) and its tests
   - an owner-authorized bounded release on the host
 
 execution_gates:
-  owner_design_approval: false
-  owner_contract_approval: false
+  owner_design_approval: true
+  owner_contract_approval: true
   training_enabled: false
   test_evaluation_enabled: false

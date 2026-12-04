@@ -14789,3 +14789,12 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Basis: at random initialization no class saturates with orthogonal votes (R-566). The start value 0.16 came from the trained lock and was dropped.
 - **Contract.** `configs/modeling_pilot_w_v1.yaml` 0.3.0: `architecture.orthogonal_votes.gain`, the parameter counts (W2 and W3 have 2 parameters more than W0), and open question 5 answered. Every open question is now answered. The design and contract approvals and every gate are still closed.
 - **State.** No release, gate, dataset or split changed. Nothing was trained.
+
+## R-568 · 2026-12-04 · Pilot W contract approved
+
+- **Decision (project owner, 2026-12-04, "Approve the contract").** The design and the contract of the capsule pruning and orthogonal votes pilot (pilot W, OrthCaps), `configs/modeling_pilot_w_v1.yaml` 0.3.0, are approved together.
+  - The approval covers W0 to W3 (2 × 2 factorial of pruning and orthogonal votes) and W4 (the full OrthCaps head): three datasets, five seeds, five folds, 375 fits on homegpu01.
+  - The open-question answers are R-562 (θ 0.9, same-type pruning), R-563 (F1 over kept capsules, saturation diagnostics), R-566 (fifth arm, host) and R-567 (class gain starting at 1).
+- **Contract.** Status `design_approved_execution_blocked`; `owner_design_approval` and `owner_contract_approval` are true, `training_enabled` and `test_evaluation_enabled` stay false. The tests check this gate state; the glossary row of pilot W reads "contract approved".
+- **Pending.** The model settings for pruning, orthogonal votes and the class gain, the W4 head `capsprom_orthcaps`, the runner (prepare, run, decide, diagnose) with tests, and an owner-authorized bounded release for homegpu01.
+- **State.** No release, gate, dataset or split changed. Nothing was trained.

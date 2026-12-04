@@ -1,4 +1,4 @@
-"""Draft contract of modeling pilot W (R-560, R-566): pins, the arms, lock values, counts, and closed gates."""
+"""Approved contract of modeling pilot W (R-560, R-568): pins, the arms, lock values, counts, and closed gates."""
 
 import hashlib
 import json
@@ -19,8 +19,11 @@ def test_pins_match_the_files(key):
     assert hashlib.sha256((ROOT / inputs[key]).read_bytes()).hexdigest() == inputs[f"{key}_sha256"]
 
 
-def test_draft_opens_nothing():
-    assert set(CONTRACT["execution_gates"].values()) == {False}
+def test_approved_contract_opens_no_execution():
+    assert CONTRACT["contract"]["status"] == "design_approved_execution_blocked"
+    assert CONTRACT["execution_gates"] == {
+        "owner_design_approval": True, "owner_contract_approval": True,
+        "training_enabled": False, "test_evaluation_enabled": False}  # fmt: skip
     assert CONTRACT["contract"]["confirmatory_use_enabled"] is False
     assert CONTRACT["decision"]["promotes_to_lock"] is False
 
