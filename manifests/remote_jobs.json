@@ -1753,6 +1753,28 @@
       "started_at_utc": "2026-12-04T11:12:48Z",
       "status": "running",
       "working_directory": "/home/lauro/capsprom_runs/modeling_pilot_w_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_symmetry_pilot_v1/units/<unit>/jobs"
+      ],
+      "command": "./run_sb.sh (sha256 dcce9af5...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_symmetry_pilot.py run --release configs/capsprom_symmetry_pilot_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/capsprom_symmetry_pilot_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "capsprom-symmetry-pilot-v1",
+      "last_checked_at_utc": "2026-12-04T14:21:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_sb.log",
+      "notes": "R-578, R-580, R-581, R-584, R-585. Capsule symmetry-breaking pilot (SB0 to SB2), contract 0.1.0 (213d5379...), release v1. Code commit 036643b sent as an LF git archive and verified (1,185 files). The 14 contract-v2 training files and fold manifests of the 7 datasets copied on the host from the G3 search run folder and matched by SHA-256. Dry check passed: prepare wrote 210 units (plan 0518d848...), run refused without a release. A first launch at 14:18:10Z stopped before any fit on a wrong release pin (R-585; logs/run_sb_refused_pin.log). 1,050 inner-fold fits, seeds 62 to 71; no test file.",
+      "remote_process_id": 3816,
+      "result_paths": [
+        "outputs/capsprom_symmetry_pilot_v1/plan_state.json",
+        "outputs/capsprom_symmetry_pilot_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-04T14:19:48Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_symmetry_pilot_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

@@ -15067,3 +15067,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `213d5379…`. Nothing else in the release changed, and the contract content is the approved
   one. The test hashes the working copy, so it had passed on the CRLF copy. No fit ran and no
   plan job was written.
+
+## R-587 · 2026-12-04 · Capsule symmetry-breaking pilot: launched on bioserver03
+
+- **Snapshot.** Commit `036643b`, which holds the corrected release (R-585), was exported as an
+  LF git archive to `/mnt/nupeb/dprom/capsprom_symmetry_pilot_v1` and verified file by file
+  (1,185 files). There the contract hashes to `213d5379…`, as the release pins.
+- **Data.** The 14 contract-v2 training files and fold manifests of the 7 datasets were copied
+  on the host from the G3 search run folder, and all match their source by SHA-256. No test
+  file was used.
+- **Dry check.** `prepare` wrote the plan with 210 units (`plan_state.json` `0518d848…`).
+  `run` without a release was refused. The GPU was idle.
+- **Launch.** `run_sb.sh` (`dcce9af5…`) was started with `setsid nohup` at
+  2026-12-04T14:19:48Z; Python PID 3816.
+  - Within a minute, three SB0 fits of H. pylori had completed.
+  - Their state files show twice the lock rate (0.001337) and `vote_scaling` `inverse_sqrt`.
+    The two new fields are absent at their defaults, as intended.
+  - The log of the refused first launch is kept as `logs/run_sb_refused_pin.log` (R-585).
+  - Registry entry `capsprom-symmetry-pilot-v1`, status running.
+- **Next.** On completion:
+  - check the exit code and the 1,050 fits;
+  - run `readout` on the host;
+  - return the plan, the readout and the MLflow store, with hashes checked;
+  - log the outcome. The refit final fits wait for it (R-576).
