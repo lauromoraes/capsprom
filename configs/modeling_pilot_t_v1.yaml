@@ -1,17 +1,20 @@
 # Modeling pilot T: SparseCapsProm. Entmax-1.5 pooling (P) and position-shared votes (W) on S2g,
 # as a 2 x 2 factorial, plus two arms with a rank-2 positional correction of the shared votes
 # (R), at the local G3 locks of the pilot P trio, at twice each lock's learning rate
-# (specs/sparse_capsprom_proposal.md; R-483, R-590 to R-592, R-594). Draft: the owner answered
-# D3, D4, D5, and D7 (R-594); the contract itself is not approved, every execution gate is
-# closed, no runner exists, and no state file exists. tests/test_modeling_pilot_t_v1.py checks
-# the pins, the arms, the parameter counts, and the gates.
+# (specs/sparse_capsprom_proposal.md; R-483, R-590 to R-592, R-594). The owner answered D3, D4,
+# D5, and D7 (R-594) and approved the design and the contract together (R-596); training and
+# test evaluation stay closed until a release, no runner exists, and no state file exists.
+# tests/test_modeling_pilot_t_v1.py checks the pins, the arms, the parameter counts, and the gates.
 contract:
   name: modeling-pilot-t-v1
   version: 0.1.0
-  status: draft
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-04'
-  approved_by: null
-  research_log: R-457, R-461, R-483, R-538, R-588, R-590, R-591, R-592, R-594
+  design_approved_on: '2026-12-04'
+  approved_on: '2026-12-04'
+  approved_by: project_owner
+  approval_log: R-596 ("Aprovar contrato"; design and contract together)
+  research_log: R-457, R-461, R-483, R-538, R-588, R-590, R-591, R-592, R-594, R-596
   specification: specs/sparse_capsprom_proposal.md
   confirmatory_use_enabled: false
   state_file: none
@@ -156,12 +159,11 @@ decision:
   scores_reported_as_performance: never
 
 pending:
-  - owner approval of this contract
   - the runner capsprom.modeling_pilot_t with its support measurement, script, and tests
   - an owner-authorized bounded release on bioserver03
 
 execution_gates:
-  owner_design_approval: false
-  owner_contract_approval: false
+  owner_design_approval: true
+  owner_contract_approval: true
   training_enabled: false
   test_evaluation_enabled: false

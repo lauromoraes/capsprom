@@ -53,8 +53,9 @@ def test_parameter_counts_equal_the_models_at_each_lock() -> None:
             assert counts[arm] == efficient_parameter_count(model_name, capsule), (dataset, arm)
 
 
-def test_every_gate_is_closed() -> None:
+def test_approved_with_execution_closed() -> None:
     config = _contract()
-    assert config["contract"]["status"] == "draft"
+    assert config["contract"]["status"] == "design_approved_execution_blocked"
     assert config["contract"]["confirmatory_use_enabled"] is False
-    assert not any(config["execution_gates"].values())
+    assert config["execution_gates"] == {"owner_design_approval": True, "owner_contract_approval": True,
+                                         "training_enabled": False, "test_evaluation_enabled": False}

@@ -15389,3 +15389,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Coordinator.** `set-status` accepts only `open` and `paused`; there is no closed campaign status, and `campaign.json` was not edited by hand. `modeling-pilot-s-v1` on bioserver03 stays `paused`, with no live lease (last event: lease closed at 2026-12-01T11:30:19Z); a paused campaign accepts no claim.
 - **Registry.** `modeling-pilot-s-v1-worker-homegpu01-1` keeps status `stopped` and exit code 0; its notes record the supersession and a `superseded_by` field names the pilot S v2 and v3 worker entries.
 - **State.** No job ran. No contract, release, gate, dataset, or split changed. No test partition was read.
+
+## R-596 · 2026-12-04 · SparseCapsProm pilot (pilot T) contract approved
+
+- **Decision (project owner, 2026-12-04, "Aprovar contrato").** The owner approved the design and the contract of pilot T together, as drafted in R-594.
+- **Contract.** `configs/modeling_pilot_t_v1.yaml` 0.1.0 (`d3093b24…`) changed only in its approval fields: the status is `design_approved_execution_blocked`, `owner_design_approval` and `owner_contract_approval` are true, and `training_enabled` and `test_evaluation_enabled` stay false. The design, arms, rates, counts, and decision rule of R-594 are unchanged. `tests/test_modeling_pilot_t_v1.py` now checks the approved gates.
+- **Pending.** The runner `capsprom.modeling_pilot_t` with the support measurement of proposal section 6.1, its script and tests; then an owner-authorized bounded release on bioserver03.
+- **State.** Nothing was run. No release, dataset, or split changed. No test partition was read.

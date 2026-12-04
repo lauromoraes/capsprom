@@ -17,7 +17,8 @@ settings of section 2, decision D7, and the relation to pilot W (section 7). Not
 
 Owner answers of 2026-12-04 (R-594): D3 keep `log(N / J)`; D4 bioserver03; D5 no dimension
 sweeps in this pilot; D7 twice the lock's learning rate, so T0 is rerun. The draft contract is
-`configs/modeling_pilot_t_v1.yaml` (270 fold jobs); it is not approved, and no runner exists.
+`configs/modeling_pilot_t_v1.yaml` (270 fold jobs). The owner approved it on 2026-12-04
+(R-596, "Aprovar contrato"); training stays closed until a release, and no runner exists.
 
 ## 1. Question
 
