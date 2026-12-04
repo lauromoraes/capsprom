@@ -15232,3 +15232,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - run `readout` on the host;
   - return the plan, the readout and the MLflow store, with hashes checked;
   - log the outcome. The refit final fits wait for it (R-576).
+
+## R-588 · 2026-12-04 · Pilot W: W4 crash diagnosed and fixed in entmax-1.5
+
+- **Request (project owner, 2026-12-04, "Vamos retomar o pilot W e resolver suas pendências").** The pilot W session was closed; this session took over the run.
+- **Failure.** On homegpu01 the run stopped at 14:48:04Z with exit code 1 after 350 of 375 fold jobs. The first W4 fit on P. putida (seed 42, fold 0) trained 8 epochs normally (best validation MCC 0.409 at epoch 8) and failed during epoch 9 with a CUDA device-side assert, "scatter gather kernel index out of bounds". The 25 W4 fold jobs on P. putida are pending in `plan_state.json`; every other fold job completed.
+- **Diagnosis.** The epoch-8 checkpoint keeps the optimizer, data-loader and RNG states, so epoch 9 was replayed on the host in a scratch copy of the unit, with finiteness checks; the run folder was not touched.
+  - The first non-finite value was a NaN gradient at the 171st optimizer step after the resume, with a finite forward pass and a gradient norm of about 0.15 before it.
+  - Autograd anomaly mode named `SqrtBackward0` in `entmax15` (`src/capsprom/models/capsprom_efficient.py`): `tau = mean - delta.clamp(min=0).sqrt()`. Where `delta` is exactly 0 the square-root backward is 0/0, so the gradient is NaN even with no incoming gradient. The NaN reached the weights; at the next forward pass every comparison in the support count was false, the support was 0, and `gather` received index −1, which is the assert.
+  - The minimal case `logits = [0, 0, −2, −2]` gives `delta = 0` exactly at the fourth position and an all-NaN gradient.
+- **Fix.** `entmax15` takes the square root only where `delta > 0` and uses 0 elsewhere. The forward pass is unchanged, since the old code also gave 0 there. The gradient changes only where the old one was NaN.
+  - A new test, `tests/test_capsprom_efficient.py::test_entmax15_gradient_is_finite_where_delta_is_exactly_zero`, checks the minimal case against the closed-form gradient.
+  - In 300 random cases at the W4 scale (16 × 2 × 1,764 logits, random scale and random pruning masks), the forward pass is bit-identical to the old code, and so are the gradients wherever the old ones were finite (all 300).
+  - The replay with the fix matched the earlier replays step by step (gradient norms 0.152, 0.196 and 0.145 at steps 50, 100 and 150), passed step 171 and stayed finite past step 3,000. It was then stopped, and the scratch copy was deleted.
+  - `make check`: 1,276 passed, 1 skipped.
+- **Equivalence.** A NaN gradient never recovers, so none of the 350 completed fits met `delta = 0`, and their computation is bit-identical under the fix. They stay valid, and none is rerun. The same holds for earlier runs of the entmax pooling of pilot T (T1).
+- **Release.** `configs/modeling_pilot_w_v1_release_v1.yaml` allows "a later commit named in the log". The fix commit is that commit, so no new release is needed. The resumed W4 fit restarts from its epoch-8 checkpoint; the code was identical up to there.

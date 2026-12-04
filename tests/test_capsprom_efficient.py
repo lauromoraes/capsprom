@@ -364,6 +364,18 @@ def test_entmax15_is_a_sparse_distribution_with_the_closed_form_of_two_inputs():
     assert torch.isfinite(logits.grad).all()
 
 
+def test_entmax15_gradient_is_finite_where_delta_is_exactly_zero():
+    """Pilot W's W4 crash (R-588): z = [0, 0, -1, -1] gives delta = 0 exactly at rho = 4."""
+    from capsprom.models.capsprom_efficient import entmax15
+
+    logits = torch.tensor([0.0, 0.0, -2.0, -2.0], requires_grad=True)
+    weights = entmax15(logits)
+    (weights * torch.tensor([1.0, 2.0, 3.0, 4.0])).sum().backward()
+    assert torch.allclose(weights.detach(), torch.tensor([0.5, 0.5, 0.0, 0.0]))
+    # closed form: grad logits = s (g - sum(s g) / sum(s)) with s = sqrt(weights)
+    assert torch.allclose(logits.grad, torch.tensor([-0.5, 0.5, 0.0, 0.0]) * 0.5**0.5)
+
+
 def test_shared_votes_equal_the_per_capsule_layer_with_tied_weights():
     torch.manual_seed(12)
     channels, positions = 3, 5

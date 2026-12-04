@@ -183,7 +183,9 @@ def entmax15(logits: Tensor, dim: int = -1) -> Tensor:
     mean = ordered.cumsum(-1) / rho
     mean_square = (ordered**2).cumsum(-1) / rho
     delta = (1 - rho * (mean_square - mean**2)) / rho
-    tau = mean - delta.clamp(min=0).sqrt()
+    positive = delta > 0
+    # sqrt only where delta > 0: at delta == 0 the sqrt backward is 0/0 = NaN (pilot W, R-588)
+    tau = mean - torch.where(positive, delta.where(positive, 1).sqrt(), 0)
     support = (tau <= ordered).sum(dim=-1, keepdim=True)
     tau_star = tau.gather(-1, support - 1)
     return ((z - tau_star).clamp(min=0) ** 2).transpose(dim, -1)
