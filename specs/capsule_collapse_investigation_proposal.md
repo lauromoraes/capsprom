@@ -1,7 +1,9 @@
 # CapsProm fold collapse: causes and fix (proposal, R-436)
 
-Status: proposal; nothing here is approved, versioned, or run. A fix that changes training
-needs an owner decision and new versioned contracts; it never edits an approved contract.
+Status: proposal, partly settled. The stem normalization pilot tested F1 and F5 (as N0) and
+adopted F1, the vote sum over the square root of the number of primary capsules (R-485). F5
+was rejected (R-485, R-496). F2 to F4 were not run. A fix that changes training needs an owner
+decision and new versioned contracts; it never edits an approved contract.
 
 ## The failure
 
@@ -62,7 +64,8 @@ Each check reads only training-row validation folds and existing artifacts.
 
 - F1. **Bounded vote sum.** Divide the coupled sum by the number of primary capsules (or by
   its square root) before the squash. This changes the model, so the G3 locks would be refit
-  under a new contract, not patched.
+  under a new contract, not patched. Adopted with the square root (R-485); the G3 locks are
+  refit under it (R-539).
 - F2. **Restart rule.** If validation MCC is still 0 after k epochs (k about 10), restart the
   fit from a seed derived from the unit seed (for example seed + 1000), at most twice, and
   record each restart. The model is unchanged; the training protocol is versioned.
@@ -73,7 +76,8 @@ Each check reads only training-row validation folds and existing artifacts.
 
 - F5. **Stem normalization.** A per-channel normalization after the first convolution, before
   the ReLU. R-441 found an inflated stem in every collapsed fold and no dead ReLU filters; see
-  `specs/capsule_stem_normalization_proposal.md` (R-443).
+  `specs/capsule_stem_normalization_proposal.md` (R-443). Rejected: as a fixed-scale
+  normalization (N0) it raised the stem scale and added collapses (R-485, R-496).
 
 F2 and F3 keep the architecture and the locks; F1 and F4 change what is trained. A first
 pilot could compare R0 (the lock as is), F1, and F2 on the datasets with the most collapses

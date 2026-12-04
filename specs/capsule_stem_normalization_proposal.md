@@ -1,12 +1,17 @@
 # CapsProm stem normalization against fold collapse (proposal, R-443)
 
-Status: proposal. The owner decided two of its open questions on 2026-12-01 (R-444): the arm
-is N0, a fixed-scale normalization, and the stress setting is accepted. The other two were
-decided on 2026-12-02 (R-463), and the pilot is implemented and drafted as
-`configs/capsprom_stem_norm_pilot_v1.yaml`; nothing is approved or run. It adds a fifth candidate fix (F5) to
-`specs/capsule_collapse_investigation_proposal.md` and changes no approved contract. The pilot
-needs its own versioned contract and the owner's approval. The test step stays closed until a
-collapse fix is chosen (R-442).
+Status: decided; the pilot ran and its rule adopted F1. N0 is rejected. The owner decided the
+open questions on 2026-12-01 (R-444) and 2026-12-02 (R-463), and approved and authorized
+`configs/capsprom_stem_norm_pilot_v1.yaml` (R-464). Its 1,600 fold jobs completed on 2026-12-03.
+- **Readout (R-485).** F1 (vote sum over the square root of the primary-capsule count) removed
+  all 46 collapses of the lock at twice the rate and lost no MCC; it is adopted. N0 failed
+  every check, and N0F1 failed the MCC check on C. pneumoniae.
+- **Scale diagnostic (R-496).** F1 keeps the class capsules out of saturation in every fit. N0
+  raises the stem scale about fourfold, because it rescales each filter to unit variance, so
+  it does not bound the stem as this proposal assumed.
+- **Since then.** F1 is carried by the later pilots and by the G3 refit at the locks under F1
+  at twice the rate (`configs/capsprom_g3_local_final_v2.yaml`; R-538, R-539, R-541). The
+  sections below keep the proposal as it was written.
 
 ## 1. Evidence (R-441)
 
