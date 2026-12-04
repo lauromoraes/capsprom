@@ -1,0 +1,160 @@
+# Capsule dimension pilot (pilot Y): how do the primary-capsule dimension d_in (primary_dim) and the
+# class-capsule dimension d_out (output_dim) change inner-fold validation MCC and cost, and how far
+# can they be reduced before MCC falls by more than delta? Section 4a of the SparseCapsProm proposal
+# (factor D), deferred from pilot T by D5 (R-594). The owner chose both bases of section 4a (T0 and
+# T3), the full d_in x d_out grid in place of one factor at a time, and a draft now with approval
+# after the pilot T readout (this session, R-601). Draft: every gate is closed and no state file
+# exists. tests/test_modeling_pilot_y_v1.py checks the pins, the grid, the fit count, the rates, and
+# the parameter counts.
+contract:
+  name: modeling-pilot-y-v1
+  version: 0.1.0
+  status: draft
+  drafted_on: '2026-12-04'
+  research_log: R-274, R-483, R-590, R-594, R-596, R-600, R-601
+  specification: specs/sparse_capsprom_proposal.md (section 4a)
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen of the capsule dimensions at the G3 locks of the pilot P trio, on the dense
+    base S2g (T0) and on SparseCapsProm (T3): validation MCC, trainable parameters and seconds per
+    epoch over the full grid d_in in {4, 6, 8, 11, 16} x d_out in {4, 8, 16, 32}. Promotes nothing
+    to the lock and selects nothing for the primary contrasts; a reduction that holds only
+    supports adding d_in and d_out as search axes under a separate contract (proposal section 9).
+  forking_paths_note: >-
+    the bases, datasets, seeds and learning rate are those of pilot T, chosen after pilots Q, S
+    and W on these three datasets (inner folds only). The grid values were fixed in the proposal
+    (section 4a) before any pilot T score. T3 is swept even if pilot T does not keep it; its
+    sweep is then read descriptively only.
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  anchor_contract: configs/modeling_pilot_t_v1.yaml
+  anchor_contract_sha256: eaa04b101a56a7b3c8fb3c082126a142b1fa36c82504a85aaf1cb3a10b30bf4f
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+why:
+  d_in: >-
+    screened from 4 to 16 only jointly with nine other axes (screenings v1 and v2, R-274, F-219);
+    the frozen range 8 to 11 is the span of the three best Sobol points, not a measured effect
+  d_out: fixed at 16 in every contract (Sabour et al. 2017, the reference configuration) and never varied
+  cost: >-
+    vote parameters M x J x d_in x d_out (M = N per-capsule votes, M = C shared votes); the vote
+    tensor [B, J, N, d_out] sets activation memory; d_in also sets the pointwise primary
+    convolution (C x d_in output channels)
+
+design:
+  runner: >-
+    to be written on the pilot T runner (capsprom.modeling_pilot_t): a fold job is a G3 trial fit
+    whose adjust swaps the lock model for the base's Efficient model, replaces primary_dim and
+    output_dim in the capsule config, and multiplies the learning rate by 2, as in pilot T
+  output_root: outputs/modeling_pilot_y_v1
+  tracking_uri: sqlite:///outputs/modeling_pilot_y_v1/mlflow.db
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  training_changes:
+    learning_rate: 2 x the lock's learning rate, as pilot T (D7, R-594)
+    vote_scaling: not set; the Efficient models do not read it (proposal section 2)
+  hyperparameters: >-
+    every value of each dataset's lock except primary_dim and output_dim: stem, primary channels
+    C, primary kernel and stride, batch size; gain initialization log(N / J) (N does not depend on
+    either dimension); margin loss; the pooling logits divided by sqrt(output_dim) and the vote
+    initialization scaled by d_in, both as the model code already does. Nothing is retuned per cell.
+  datasets:  # lock values from the lock record
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial: 34, lock_primary_dim: 11, lock_output_dim: 16, lock_learning_rate: 0.0007023, learning_rate: 0.0014046, batch_size: 32}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 33, lock_primary_dim: 8, lock_output_dim: 16, lock_learning_rate: 0.0006512, learning_rate: 0.0013024, batch_size: 64}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 28, lock_primary_dim: 8, lock_output_dim: 16, lock_learning_rate: 0.0006009, learning_rate: 0.0012018, batch_size: 64}
+  bases:
+    T0: {model_name: capsprom_effcaps_pool_gain, role: dense base (S2g at the lock)}
+    T3: {model_name: sparsecapsprom, role: SparseCapsProm (entmax-1.5 pooling, shared votes)}
+  grid:
+    primary_dim: [4, 6, 8, 11, 16]
+    output_dim: [4, 8, 16, 32]
+    cells_per_base: 20
+    arm_name: '{base}-i{primary_dim}-o{output_dim}, e.g. T0-i6-o8'
+  anchor: >-
+    the cell at the lock's primary_dim and output_dim 16 of each base and dataset is the T0 or T3
+    arm of pilot T on the same seeds and folds; it is not rerun when the equivalence check passes
+  anchor_equivalence: >-
+    before any readout, the runner checks for every anchor fold job of pilot T: completed, same
+    dataset hash, model name, capsule config, learning rate, batch size, training rules, seed,
+    fold and host (bioserver03), and code that builds the same model (parameter count equal); a
+    job that fails is rerun under this contract and the failure is logged
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  new_cells: 114  # (20 - 1 anchor) x 2 bases x 3 datasets
+  fits: 1710  # 114 cells x 3 seeds x 5 folds
+  reused_fits: 90  # the T0 and T3 jobs of pilot T
+  cost_estimate: >-
+    1,710 fits; at the 36 to 45 s per fit assumed for pilot T, about 17 to 22 h, more where d_in
+    or d_out is 16 or 32 on the large per-capsule-vote sets: about 20 to 28 h on one RTX 3060,
+    rough. The seconds per epoch of the pilot T run and the first units of the release replace it.
+  host:
+    all_datasets: bioserver03 (RTX 3060), the host of the anchors, environment capsprom-py313-torch2130-cu126
+    device: cuda
+    gpu_sharing: never at the same time as another run on its GPU
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
+    policy: configs/capsprom_remote_usage_policy_v4.yaml
+
+parameter_counts:  # trainable parameters per cell, from efficient_parameter_count; rows primary_dim, columns output_dim [4, 8, 16, 32]
+  cdbprom-chlamydophila-pneumoniae.orig-common-v1:
+    T0: {4: [58100, 82644, 131732, 229908], 6: [77886, 114702, 188334, 335598], 8: [97672, 146760, 244936, 441288], 11: [127351, 194847, 329839, 599823], 16: [176816, 274992, 471344, 864048]}
+    T3: {4: [33972, 34388, 35220, 36884], 6: [41694, 42318, 43566, 46062], 8: [49416, 50248, 51912, 55240], 11: [60999, 62143, 64431, 69007], 16: [80304, 81968, 85296, 91952]}
+  cnnprom-ecoli-sigma70.orig-common-v1:
+    T0: {4: [106458, 162906, 275802, 501594], 6: [150866, 235538, 404882, 743570], 8: [195274, 308170, 533962, 985546], 11: [261886, 417118, 727582, 1348510], 16: [372906, 598698, 1050282, 1953450]}
+    T3: {4: [50906, 51802, 53594, 57178], 6: [67538, 68882, 71570, 76946], 8: [84170, 85962, 89546, 96714], 11: [109118, 111582, 116510, 126366], 16: [150698, 154282, 161450, 175786]}
+  ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1:
+    T0: {4: [112528, 158896, 251632, 437104], 6: [156366, 225918, 365022, 643230], 8: [200204, 292940, 478412, 849356], 11: [265961, 393473, 648497, 1158545], 16: [375556, 561028, 931972, 1673860]}
+    T3: {4: [66896, 67632, 69104, 72048], 6: [87918, 89022, 91230, 95646], 8: [108940, 110412, 113356, 119244], 11: [140473, 142497, 146545, 154641], 16: [193028, 195972, 201860, 213636]}
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, base, cell, seed)
+  pairing: (dataset, base, seed), each cell against its base's anchor
+  secondary:
+    - collapses per cell (a fold whose best validation MCC is below 0.05, R-485)
+    - start of learning per fold job (R-592) - the epoch of the first validation MCC at least 0.2 and the class-symmetry-breaking epoch, as in pilot T
+    - the median pre-squash class-capsule norm ||s_j|| and the share of class-capsule lengths above 0.95 on the validation rows at the best checkpoint, since a small d_out changes the squash regime
+  reported: [parameter_count, seconds_per_epoch, peak_gpu_memory, best_epoch, epochs_completed, training_time]
+
+readout:  # fixed before any score; descriptive, no significance test on three datasets
+  delta_mcc: 0.01
+  surfaces: per base and dataset, the median over seeds of the paired difference against the anchor on the 5 x 4 grid, next to parameters and seconds per epoch
+  marginal_curves: per base and dataset, the d_in row at output_dim 16 and the d_out column at the lock's primary_dim (the one-factor sweeps of section 4a, read from the grid)
+  smallest_within_delta: >-
+    per base and dataset, the cell with the fewest trainable parameters whose median paired
+    difference against the anchor is at least -delta (a difference equal to the bound within
+    1e-12 reaches it), with its parameter ratio to the anchor; none if no smaller cell reaches it
+  reduction_holds: >-
+    for a base, the smallest cell within delta has fewer parameters than the anchor in at least
+    two of the three datasets and none of its collapses exceeds the anchor's
+  interaction: >-
+    whether the smallest cell within delta differs between T0 and T3, and whether the d_in effect
+    depends on d_out (the shape of the surfaces); descriptive
+  multiplicity_note: 19 cells per base and dataset are compared with the anchor; the readout is a screen and claims no cell as better
+  consequence: >-
+    if a reduction holds for a base, the search study of proposal section 9 may add primary_dim
+    (4 to 16) and output_dim (4 to 32) as search axes under rule B of M-17, by a separate owner
+    decision and contract that declares the break of axis parity with the G3 and Efficient spaces
+  promotes_to_lock: false
+  scores_reported_as_performance: never
+
+limits:
+  - each cell is measured at the base lock, not at its own optimum; a small d_out might need another learning rate, so a null result bounds a reduction only at the lock settings
+  - three datasets and three seeds; the smallest cell within delta is a point reading, not an estimate of a threshold
+
+pending:
+  - the runner capsprom.modeling_pilot_y (grid arms, anchor equivalence check, readout, the norm and saturation measurement at the best checkpoint), its script and tests
+  - owner design and contract approval, after the pilot T readout
+  - an owner-authorized bounded release on bioserver03, after pilot T has finished on that GPU
+
+execution_gates:
+  owner_design_approval: false
+  owner_contract_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false

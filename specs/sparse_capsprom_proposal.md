@@ -20,6 +20,11 @@ sweeps in this pilot; D7 twice the lock's learning rate, so T0 is rerun. The dra
 `configs/modeling_pilot_t_v1.yaml` (270 fold jobs). The owner approved it on 2026-12-04
 (R-596, "Aprovar contrato"); training stays closed until a release. The runner is written (R-597).
 
+Section 4a became its own draft contract on 2026-12-04 (R-601): the capsule dimension pilot
+(pilot Y), `configs/modeling_pilot_y_v1.yaml`. The owner chose both bases (T0 and T3), the full
+`d_in × d_out` grid in place of one factor at a time, and a draft now with approval after the
+pilot T readout.
+
 ## 1. Question
 
 Does a CapsProm that (a) selects a sparse subset of primary capsules when it forms each class
@@ -158,6 +163,12 @@ dimension effect is read with and without sparse pooling and shared votes:
 About 8 to 9 new arms per base, 16 to 18 in total, 45 fold jobs each: about 720 to 810 jobs.
 The cheap corner tests the joint reduction that a cheaper model would use; a full `d_in × d_out`
 grid (about 20 cells per base) is not proposed for the pilot.
+
+**Superseded by the owner's choice (R-601):** the pilot runs the full grid, `d_in` in
+{4, 6, 8, 11, 16} × `d_out` in {4, 8, 16, 32}, 20 cells per base. The lock cell (`d_out` 16) reuses
+the T0 and T3 jobs of pilot T after an equivalence check, so 19 new cells per base and dataset,
+1,710 fold jobs, about 20 to 28 h on bioserver03, rough (`configs/modeling_pilot_y_v1.yaml`).
+The one-factor sweeps above are read from the grid's row and column through the anchor.
 
 Everything else stays at the base lock: stem, `C`, primary kernel and stride, learning rate,
 batch size, gain initialization `log(N / J)` (N does not depend on either dimension), margin
@@ -396,3 +407,6 @@ Still needed:
 - Dimension sweeps: no model code; the models already read `primary_dim` and `output_dim`
   from `CapsPromConfig`. The pilot contract lists one arm per dimension value. Test: every arm
   of section 4a builds and its parameter count equals `efficient_parameter_count`.
+  Drafted (R-601): `configs/modeling_pilot_y_v1.yaml` and `tests/test_modeling_pilot_y_v1.py`
+  (pins, grid, fit count, pilot T datasets and seeds, the 120 cell counts against
+  `efficient_parameter_count`, closed gates). The runner `capsprom.modeling_pilot_y` is pending.

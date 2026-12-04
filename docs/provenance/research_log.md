@@ -15440,6 +15440,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Registry entry `modeling-pilot-t-v1` in `manifests/remote_jobs.json`, status running.
 - **Next.** On completion: check the exit code and the 270 fits; run `decide` and `support --device cuda` on the host, saved as `decide.json` and `support.json`; return them with the plan and the MLflow store, hashes checked; remove the resume row; log the readout.
 
+## R-601 · 2026-12-04 · Capsule dimension pilot (pilot Y): contract drafted
+
+- **Request (project owner, 2026-12-04, "Variação de dimensões das Cápsulas").** Develop a pilot that varies the capsule dimensions. Section 4a of the SparseCapsProm proposal (factor D) already held the design, deferred from pilot T by D5 (R-594).
+- **Owner answers (in this session).**
+  - Bases: the dense base S2g (T0) and SparseCapsProm (T3), as in section 4a.
+  - Grid: the full `d_in × d_out` grid, in place of one factor at a time.
+  - Timing: draft now; approval and release after the pilot T readout.
+- **Contract.** `configs/modeling_pilot_y_v1.yaml` 0.1.0, status `draft`, every gate closed.
+  - Grid: `primary_dim` in {4, 6, 8, 11, 16} × `output_dim` in {4, 8, 16, 32}, 20 cells per base; arms named `{base}-i{d_in}-o{d_out}`.
+  - Everything else at the lock and as in pilot T: the pilot P trio, twice the lock's learning rate, seeds 42 to 44, five inner folds, bioserver03.
+  - The lock cell (`d_in` 11, 8, 8 for C. pneumoniae, E. coli σ70, P. putida; `d_out` 16) is the T0 or T3 arm of pilot T, reused after an equivalence check, or rerun if a job fails it. Pilot T contract pinned at `eaa04b10…`.
+  - 114 new cells, 1,710 fits, 90 reused; about 20 to 28 h on one RTX 3060, rough.
+  - Trainable parameters per cell are in the contract. At the locks they range from 58,100 (T0, `d_in` 4, `d_out` 4) to 1,953,450 (T0, E. coli σ70, 16 × 32). T3 spans 33,972 to 213,636. In T3, `d_out` changes the count by at most 17%, since the shared votes are a small part of T3.
+- **Readout, fixed before any score (descriptive).** MCC surfaces against the anchor with parameters and seconds per epoch; the one-factor curves of section 4a read from the grid; per base and dataset, the cell with the fewest parameters whose median paired difference is at least −0.01. A reduction holds for a base if that cell is smaller than the anchor in at least two of three datasets with no more collapses. If it holds, the section 9 search study may add both dimensions as search axes by a separate decision. Collapses, start of learning, and the pre-squash norm and saturation at the best checkpoint are secondary.
+- **Test.** `tests/test_modeling_pilot_y_v1.py` checks the pins, the grid and fit counts, that the datasets, rates and seeds match pilot T, that each lock dimension lies in the grid, the 120 cell counts against `efficient_parameter_count`, and the closed gates (4 passed).
+- **Other changes.** The proposal (status, section 4a, section 12) and the glossary entry of pilot Y.
+- **Pending.** The runner `capsprom.modeling_pilot_y` (grid arms, anchor check, readout, norm measurement) and its tests; owner approval after the pilot T readout; a bounded release on bioserver03 once pilot T has freed the GPU.
+- **State.** Nothing was approved or run. No release, gate, dataset, or split changed. No test partition was read.
+
 ## R-602 · 2026-12-04 · Global CNN residual screening: c61 and c10 keep their stage-1 learning rates
 
 - **Decision (project owner, 2026-12-04, "Manter as taxas de c61 e c10 como estão").** The
