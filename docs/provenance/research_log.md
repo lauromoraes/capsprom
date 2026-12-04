@@ -15268,3 +15268,66 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Section 3.1 and 12: the `entmax15` NaN gradient at `delta = 0`, fixed in `a49001d` (R-588); no pilot T fit had run, so nothing is affected.
   - Section 7: pilot W arm W4 (entmax-1.5 pooling on the OrthCaps head, R-566) is the first run of this sparse pooling; its readout comes before pilot T and can change it.
 - **State.** Nothing was approved, versioned, or run. No contract, release, gate, dataset, or split changed. No test partition was read.
+
+## R-591 · 2026-12-04 · Pilot W readout: no OrthCaps mechanism is kept
+
+- **Run.** The capsule pruning and orthogonal votes pilot (pilot W, OrthCaps; `configs/modeling_pilot_w_v1.yaml` `a20bc266…`, release v1 `81557405…`) ran on homegpu01. It was launched in R-573 and resumed after the entmax fix in R-588 and R-589, and it ended at 2026-12-04T16:06:13Z with exit code 0. All 375 inner-fold jobs completed. The session that resumed it ran `decide` and `diagnose` on the host; the readout came back to the pilot W session at the owner's request ("retome tudo que for relativo ao OrthoCaps para esta sessão"). No test partition was read, and no score here is reported as performance.
+- **Returned files.** In `outputs/remote_snapshots/modeling_pilot_w_v1/` (git-ignored), SHA-256 matched against the host:
+  - `plan_state.json` `686cdb42…`
+  - `decide.json` `291b4d94…`
+  - `diagnose.json` `1e317f59…`
+  - `mlflow.db` `96e0db77…`
+
+  `decide` rerun locally on the returned plan gives the same differences and labels. Checkpoints stay on the host.
+- **Decision (contract labels, δ = 0.01).** Medians over seeds of paired validation MCC differences:
+
+  | Reading | *C. pneumoniae* | CNNProm *E. coli* | iPro-MP 15 *P. putida* | Label |
+  | --- | --- | --- | --- | --- |
+  | Pruning, W1 − W0 | −0.097 | −0.007 | −0.011 | hurts or mixed |
+  | Orthogonal votes, W2 − W0 | +0.017 | −0.021 | −0.010 | hurts or mixed |
+  | Combined, W3 − W0 | +0.013 | +0.008 | −0.005 | harmless |
+  | Full head, W4 − W0 | +0.010 | −0.004 | −0.006 | harmless |
+  | Interaction, (W3 − W2) − (W1 − W0) | +0.081 | +0.045 | +0.019 | descriptive |
+  | Routing on both, W4 − W3 | −0.005 | −0.010 | −0.001 | descriptive |
+
+  - No reading reaches "helps", so `kept_as_candidates` is empty and pilot W is an exploratory null under the contract rule.
+  - The seed SD of W0's fold-mean MCC is 0.006, 0.007 and 0.002. The pruning loss on *C. pneumoniae* holds in all five seeds (−0.016 to −0.140). The orthogonal-vote loss on *E. coli* holds in all five seeds (−0.011 to −0.034).
+  - Median fold-mean MCC by arm, W0 to W4:
+    - *C. pneumoniae*: 0.786, 0.695, 0.806, 0.795, 0.790.
+    - *E. coli*: 0.817, 0.805, 0.791, 0.825, 0.812.
+    - *P. putida*: 0.397, 0.387, 0.387, 0.394, 0.393.
+  - Median best epoch on *C. pneumoniae*: 27, 42, 10, 29, 23. Pruning alone slows training.
+- **Collapses and late starts.** No collapses in any arm.
+  - Late starts (validation MCC first reaching 0.2 after epoch 5), of 25 fold jobs per cell:
+    - *C. pneumoniae*: W0 18, W1 13, W2 0, W3 10, W4 7.
+    - *E. coli*: W1 6, W3 1, W4 25.
+    - *P. putida*: W1 25.
+  - Every other cell had none.
+- **Diagnostics** (medians over seeds of each fold's validation rows, best checkpoint):
+  - *Pruning.* Share of primary capsules zeroed:
+    - W1: 0.82, 0.83, 0.62;
+    - W3: 0.57, 0.67, 0.25;
+    - W4: 0.40, 0.35, 0.17.
+
+    It is nearly equal for both labels. The all-pairs rule would zero at most 0.20 more (W4, *P. putida*) and 0.001 to 0.07 more in W1.
+  - *Redundancy.* Orthogonal votes make the primary capsules less redundant. The same-type redundant share at cosine 0.9 is:
+    - W0: 0.68, 0.85, 0.66;
+    - W2: 0.30, 0.79, 0.21.
+
+    No capsule is inactive in any arm.
+  - *Vote scale.*
+    - W0's ‖û‖/‖u‖ is 0.16 to 0.19, as measured before the run (R-563).
+    - Pruning raises it to 0.37 to 0.46 in W1.
+    - It is 1 by construction in W2 to W4.
+    - The learned class gains stay near their start of 1: medians 1.02 to 1.18, range 0.92 to 1.25.
+  - *Saturation.* None: at most 1.6% of class lengths exceed 0.95 (W4, *E. coli*). In most rows the larger class stays below the 0.9 target in every arm, from 51% (W4, *E. coli*) to 99.8% (W0, *P. putida*). The orthogonal arms do not saturate the squash after training; the R-563 saturation applied to the locks' trained weights made orthogonal, as R-566 found at initialization.
+  - *Coupling.* The mean deviation of the dynamic-routing coupling from ½ is 0.03 to 0.14, highest in W1.
+  - *W4 entmax pooling.* Share of kept capsules at exactly zero weight, by class: 0.009/0.005 (*C. pneumoniae*), 0.22/0.09 (*E. coli*), 0.37/0.22 (*P. putida*). The pooling is sparse only on the two larger datasets.
+- **Reading.** Exploratory and not binding (all runs before the final protocols are).
+  - Pruning during training removes most primary capsules and costs MCC, mostly on the smallest dataset.
+  - Orthogonal votes alone help *C. pneumoniae* and cost *E. coli*.
+  - Together, and in the full head, the two mechanisms are harmless: each offsets the other's loss. Orthogonal votes lower the redundancy that the pruning acts on, so W3 and W4 zero fewer capsules than W1.
+  - The sparse attention pooling adds nothing over W3.
+  - No OrthCaps mechanism is kept as a candidate variant.
+  - For the SparseCapsProm proposal (R-590), W4 is the first run of entmax-1.5 pooling: it trains without collapse, is sparse on the two larger datasets, and is harmless against the lock.
+- **State.** No contract, release, gate, dataset or split changed. The registry entry `modeling-pilot-w-v1` is marked completed. The host copy of the training rows awaits the owner's decision under the release retention rule; the checkpoints stay on the host.

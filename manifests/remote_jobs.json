@@ -1737,10 +1737,10 @@
       "configuration": "configs/modeling_pilot_w_v1_release_v1.yaml",
       "exit_code_path": "logs/exit_code",
       "job_id": "modeling-pilot-w-v1",
-      "last_checked_at_utc": "2026-12-04T15:18:26Z",
+      "last_checked_at_utc": "2026-12-04T20:55:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_pw.log",
-      "notes": "R-566 to R-573. Pilot W (OrthCaps pruning, orthogonal votes, full head), contract 0.3.0 (a20bc266...), release v1 (81557405...). Code commit 759bebf (batched Householder map, R-573) sent as an LF git archive and verified (1,179 files). Six pilot R trio training files sent by scp and matched by SHA-256; CNNProm E. coli training rows under the R-571 extension; no snapshot, no test file. Dry check passed. Plan 61f6b74a..., 75 units, 375 inner-fold fits, seeds 42 to 46. First attempt (PID 3061) stopped at 14:48:04Z with exit code 1 after 350 of 375 fold jobs: the first W4 fit on P. putida hit a NaN gradient in entmax15 at delta = 0 and then a CUDA gather assert; exit code kept as logs/exit_code_attempt1 (R-588). Fix commit a49001d sent as an LF git archive and verified (1,187 files); dry check passed; resumed at 15:18:19Z for the 25 pending W4 fold jobs on P. putida (R-589).",
+      "notes": "R-566 to R-573, R-588, R-589, R-591. Pilot W (OrthCaps pruning, orthogonal votes, full head), contract 0.3.0 (a20bc266...), release v1 (81557405...). Code commit 759bebf (batched Householder map, R-573) sent as an LF git archive and verified (1,179 files). Six pilot R trio training files sent by scp and matched by SHA-256; CNNProm E. coli training rows under the R-571 extension; no snapshot, no test file. Dry check passed. Plan 61f6b74a..., 75 units, 375 inner-fold fits, seeds 42 to 46. First attempt (PID 3061) stopped at 14:48:04Z with exit code 1 after 350 of 375 fold jobs: the first W4 fit on P. putida hit a NaN gradient in entmax15 at delta = 0 and then a CUDA gather assert; exit code kept as logs/exit_code_attempt1 (R-588). Fix commit a49001d sent as an LF git archive and verified (1,187 files); dry check passed; resumed at 15:18:19Z for the 25 pending W4 fold jobs on P. putida (R-589). Completed (R-591): exit code 0 at 16:06:13Z, 375/375 fits; decide and diagnose run on the host (code a49001d); plan_state, decide, diagnose and MLflow store returned to outputs/remote_snapshots/modeling_pilot_w_v1/ with SHA-256 matched. Checkpoints stay on the host.",
       "remote_process_id": 5530,
       "result_paths": [
         "outputs/modeling_pilot_w_v1/plan_state.json",
@@ -1751,8 +1751,11 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-04T11:12:48Z",
-      "status": "running",
-      "working_directory": "/home/lauro/capsprom_runs/modeling_pilot_w_v1"
+      "status": "completed",
+      "working_directory": "/home/lauro/capsprom_runs/modeling_pilot_w_v1",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-04T16:06:13Z",
+      "integrity_status": "375_of_375_fold_jobs_and_4_returned_files_sha256_matched"
     },
     {
       "checkpoint_paths": [
@@ -1779,5 +1782,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-04T15:20:00Z"
+  "updated_at_utc": "2026-12-04T20:55:00Z"
 }
