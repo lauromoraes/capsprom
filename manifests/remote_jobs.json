@@ -1763,20 +1763,24 @@
       ],
       "command": "./run_sb.sh (sha256 dcce9af5...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_symmetry_pilot.py run --release configs/capsprom_symmetry_pilot_v1_release_v1.yaml --device cuda",
       "configuration": "configs/capsprom_symmetry_pilot_v1_release_v1.yaml",
+      "exit_code": 0,
       "exit_code_path": "logs/exit_code",
+      "finished_at_utc": "2026-12-04T20:42:41Z",
+      "integrity_status": "sha256_verified_4_files",
       "job_id": "capsprom-symmetry-pilot-v1",
-      "last_checked_at_utc": "2026-12-04T14:21:00Z",
+      "last_checked_at_utc": "2026-12-04T21:10:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_sb.log",
-      "notes": "R-578, R-580, R-581, R-584, R-585. Capsule symmetry-breaking pilot (SB0 to SB2), contract 0.1.0 (213d5379...), release v1. Code commit 036643b sent as an LF git archive and verified (1,185 files). The 14 contract-v2 training files and fold manifests of the 7 datasets copied on the host from the G3 search run folder and matched by SHA-256. Dry check passed: prepare wrote 210 units (plan 0518d848...), run refused without a release. A first launch at 14:18:10Z stopped before any fit on a wrong release pin (R-585; logs/run_sb_refused_pin.log). 1,050 inner-fold fits, seeds 62 to 71; no test file.",
+      "notes": "R-578, R-580, R-581, R-584, R-585. Capsule symmetry-breaking pilot (SB0 to SB2), contract 0.1.0 (213d5379...), release v1. Code commit 036643b sent as an LF git archive and verified (1,185 files). The 14 contract-v2 training files and fold manifests of the 7 datasets copied on the host from the G3 search run folder and matched by SHA-256. Dry check passed: prepare wrote 210 units (plan 0518d848...), run refused without a release. A first launch at 14:18:10Z stopped before any fit on a wrong release pin (R-585; logs/run_sb_refused_pin.log). 1,050 inner-fold fits, seeds 62 to 71; no test file. Completed (R-593): exit 0, 1,050 of 1,050 fold jobs; readout run on the host (proposes SB2); plan_state.json, readout.json, mlflow.db and run_sb.log returned to outputs/remote_snapshots/capsprom_symmetry_pilot_v1/ and checked against SHA256SUMS; checkpoints stay on the host.",
       "remote_process_id": 3816,
       "result_paths": [
         "outputs/capsprom_symmetry_pilot_v1/plan_state.json",
-        "outputs/capsprom_symmetry_pilot_v1/mlflow.db"
+        "outputs/capsprom_symmetry_pilot_v1/mlflow.db",
+        "outputs/capsprom_symmetry_pilot_v1/readout.json"
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-04T14:19:48Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_symmetry_pilot_v1"
     }
   ],
