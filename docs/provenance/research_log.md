@@ -14764,3 +14764,20 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
      - The maps are recorded and not interpreted.
 - **Reading.** Exploratory and not binding (all runs before the final protocols are). Under the R-551 rule, the signed head with β is not kept, and the oriented RC head (U1) stays the RC candidate. Strand orientation in the head carries signal, since removing it (U3) costs 0.07 to 0.11 MCC. β recovers part of that signal but not all of it, with fewer parameters than U1.
 - **State.** No contract, release, gate, dataset or split changed. The registry entry `modeling-pilot-u-v1` is marked completed. Host copies of the training rows are deleted unless the owner decides otherwise (release retention rule).
+
+## R-566 · 2026-12-04 · Pilot W: the full OrthCaps head as a fifth arm, homegpu01, scale at initialization
+
+- **Decisions (project owner, 2026-12-04).**
+  - Open question 3, "SIM": a fifth arm W4 with the full OrthCaps head, outside the 2 × 2 factorial. W4 is W3 with the entmax-1.5 attention pooling of pilot T's T1 in place of dynamic routing.
+    - It keeps the lock's stem and full primary convolution, as S2L does. T1 sits on the separable primary capsules of S2g, so its model is not reused; W4 is a new model name, `capsprom_orthcaps`.
+    - Zeroed capsules get a logit of minus infinity, so the pooling runs over the kept capsules only.
+    - The pooled mean is multiplied by √n_kept / 2, the F1 sum under the uniform coupling 1/2, and by the class gain exp(g_j) with g_j starting at 0. W4 therefore starts at the scale of W3.
+    - W4 adds 2 × n_primary routing biases and 2 gains, under 0.3% of the parameters.
+    - New readings: W4 − W0 (full head, labelled like the others) and W4 − W3 (descriptive). The pilot has 375 fits, about 3 to 4 h.
+  - Open question 4: homegpu01, after pilot U and never alongside another run on its GPU.
+- **Measurement for open question 5.** Local CPU, no data file read, 256 random 81 nt rows, models built at the three locks under F1, seeds 42 to 46, no training. Script in the session scratchpad, not in the repository.
+  - The median pre-squash class sum is 0.055 to 0.074 with orthogonal votes (W2) and 0.0007 to 0.0011 with the lock's Xavier votes (W0). No class length exceeds 0.95.
+  - The saturation in R-563 therefore holds for the trained lock weights made orthogonal, not for a fit from scratch. A learned gain is not needed to avoid a saturated start; it only gives training a direct handle on the scale. The start value 0.16 has no basis at initialization.
+  - Question 5 stays open: no gain, or a gain starting at 1.
+- **Contract.** `configs/modeling_pilot_w_v1.yaml` 0.2.0: W4 arm and `architecture.full_orthcaps_head`, host, parameter counts per arm, open questions 3 to 5. The tests check the five arms and the W4 count against S2L plus 2. The glossary row of pilot W was updated. Still a draft with every gate closed.
+- **State.** No release, gate, dataset or split changed. Nothing was trained.

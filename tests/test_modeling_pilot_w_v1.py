@@ -1,4 +1,4 @@
-"""Draft contract of modeling pilot W (R-560): pins, the 2 x 2 factorial, lock values, and closed gates."""
+"""Draft contract of modeling pilot W (R-560, R-566): pins, the arms, lock values, counts, and closed gates."""
 
 import hashlib
 import json
@@ -25,10 +25,13 @@ def test_draft_opens_nothing():
     assert CONTRACT["decision"]["promotes_to_lock"] is False
 
 
-def test_arms_are_the_full_factorial():
+def test_arms_are_the_full_factorial_plus_the_full_head():
     arms = CONTRACT["arms"]
-    cells = {(arms[a]["pruning"], arms[a]["orthogonal_votes"]) for a in CONTRACT["design"]["arms"]}
-    assert cells == {(False, False), (True, False), (False, True), (True, True)}
+    assert CONTRACT["design"]["arms"] == ["W0", "W1", "W2", "W3", "W4"]
+    cells = [(arms[a]["pruning"], arms[a]["orthogonal_votes"]) for a in ("W0", "W1", "W2", "W3")]
+    assert set(cells) == {(False, False), (True, False), (False, True), (True, True)}
+    assert (arms["W4"]["pruning"], arms["W4"]["orthogonal_votes"]) == (True, True)
+    assert arms["W4"]["model_name"] == "capsprom_orthcaps"
     design = CONTRACT["design"]
     assert design["fits"] == len(design["datasets"]) * len(design["arms"]) * len(
         design["seeds"]
@@ -51,3 +54,23 @@ def test_dataset_values_follow_the_locks():
         assert (positions, config["primary_channels"], config["primary_dim"]) == (
             entry["positions"], entry["primary_channels"], entry["primary_dim"])  # fmt: skip
         assert entry["n_primary"] == positions * config["primary_channels"]
+
+
+def test_parameter_counts_follow_the_models():
+    from capsprom.models.capsprom import CapsPromConfig
+    from capsprom.models.capsprom_efficient import efficient_parameter_count, lock_parameter_count
+
+    locks = json.loads((ROOT / CONTRACT["inputs"]["g3_lock_record"]).read_text(encoding="utf-8"))[
+        "datasets"
+    ]
+    fields = set(CapsPromConfig.__dataclass_fields__)
+    for entry in CONTRACT["design"]["datasets"]:
+        config = {k: v for k, v in locks[entry["dataset_id"]]["config"].items() if k in fields}
+        capsule = CapsPromConfig(**config | {"decoder_mode": "disabled"})
+        expected = {
+            "W0_to_W3": lock_parameter_count(capsule),
+            # the S2L head (lock primary capsules, routing bias per input and class) plus 2 gains
+            "W4": efficient_parameter_count("capsprom_effcaps_routing_pool", capsule) + 2,
+        }
+        assert CONTRACT["parameter_matching"]["counts"][entry["dataset_id"]] == expected
+        assert expected["W4"] - expected["W0_to_W3"] == 2 * entry["n_primary"] + 2

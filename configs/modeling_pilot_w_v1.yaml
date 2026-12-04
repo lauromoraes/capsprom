@@ -1,14 +1,15 @@
 # Modeling pilot W: OrthCaps-style capsule pruning during training and orthogonal (Householder)
-# votes, as a 2 x 2 factorial at the local G3 locks of the pilot R trio, under F1 at twice each
-# lock's learning rate. DRAFT proposed to the owner (R-560): not approved, every gate closed,
+# votes, as a 2 x 2 factorial plus a fifth arm with the full OrthCaps head (W4), at the local G3
+# locks of the pilot R trio, under F1 at twice each lock's learning rate. DRAFT proposed to the
+# owner (R-560, R-566): not approved, every gate closed,
 # no state file. Built on the form of configs/modeling_pilot_u_v1.yaml; nothing is re-tuned.
 # tests/test_modeling_pilot_w_v1.py checks the pins, the factorial, and the gates.
 contract:
   name: modeling-pilot-w-v1
-  version: 0.1.0
+  version: 0.2.0
   status: draft_pending_owner_review
   drafted_on: '2026-12-03'
-  research_log: R-356, R-441, R-457, R-461, R-560, R-562, R-563
+  research_log: R-356, R-401, R-441, R-457, R-461, R-560, R-562, R-563, R-566
   findings: F-223
   confirmatory_use_enabled: false
   state_file: none
@@ -33,7 +34,9 @@ contract:
     to act on. The remaining two parts act on the primary capsules and the votes, which F-223
     (R-356) found redundant (median 43% at cosine 0.9) and partly inactive (12%), with post-hoc
     zeroing changing 5% of predictions; F-223 states that an OrthCaps-style arm needs pruning
-    inside training.
+    inside training. The owner added the full OrthCaps head as a fifth arm (W4; open question 3,
+    R-566), so the routing part is read once at the lock, next to the two mechanisms, and not
+    as a factor of the factorial.
 
 inputs:
   g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
@@ -73,23 +76,26 @@ design:
     - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 33, lock_learning_rate: 0.0006512, learning_rate: 0.0013024, positions: 63, primary_channels: 28, primary_dim: 8, n_primary: 1764}
     - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 28, lock_learning_rate: 0.0006009, learning_rate: 0.0012018, positions: 63, primary_channels: 23, primary_dim: 8, n_primary: 1449}
   datasets_note: the pilot R and U trio; F-223 covers all three locks
-  arms: [W0, W1, W2, W3]
+  arms: [W0, W1, W2, W3, W4]
   seeds: [42, 43, 44, 45, 46]
   folds: [0, 1, 2, 3, 4]
-  fits: 300
+  fits: 375
   cost_estimate: >-
-    about 2.5 to 3 h on an RTX 3060, scaled from pilot U (300 fits, same locks) plus the
-    within-type cosine matrix of the pruning (at most 63 x 63 per type and row); rough
-  host: owner choice (open question 4)
+    about 3 to 4 h on an RTX 3060, scaled from pilot U (300 fits, same locks) plus the
+    within-type cosine matrix of the pruning (at most 63 x 63 per type and row) and the
+    entmax sort of W4 over at most 1764 inputs; rough
+  host:
+    all_datasets: homegpu01 (owner answer to open question 4), after pilot U and never at the same time as another run on its GPU (configs/capsprom_remote_usage_policy_v4.yaml)
 
 arms:  # 2 x 2 factorial: pruning P (off, on) x orthogonal votes O (off, on)
   W0: {model_name: capsprom_basic, pruning: false, orthogonal_votes: false, role: anchor (the G3 lock under the training changes; pilot U's U0)}
   W1: {model_name: capsprom_basic, pruning: true, orthogonal_votes: false, role: pruning only}
   W2: {model_name: capsprom_basic, pruning: false, orthogonal_votes: true, role: orthogonal votes only}
   W3: {model_name: capsprom_basic, pruning: true, orthogonal_votes: true, role: both OrthCaps mechanisms}
+  W4: {model_name: capsprom_orthcaps, pruning: true, orthogonal_votes: true, role: full OrthCaps head (W3 with the entmax-1.5 attention pooling of pilot T's T1 in place of dynamic routing); outside the factorial}
   not_run: >-
-    the OrthCaps sparse attention routing (pilots Q, S, T; scope_rationale) and the OrthCaps
-    depthwise ConvCaps blocks (an image backbone with no counterpart in the 81 nt stem).
+    the OrthCaps depthwise ConvCaps blocks (an image backbone with no counterpart in the 81 nt
+    stem).
 
 architecture:
   common: the lock's unpadded stem convolution and ReLU, primary capsules, and dynamic routing; 2 class capsules of dimension 16; margin loss 0.9, 0.1, 0.5; decoder disabled; score a_1 / (a_0 + a_1), argmax decision
@@ -138,17 +144,43 @@ architecture:
       F1: both class capsules saturate (lengths above 0.95 in 65% to 100% of cases). Orthogonal
       votes therefore remove the contraction the locks rely on; see open question 5. E. coli and
       P. putida had no refit v2 checkpoint at fold 0 yet.
+  full_orthcaps_head:
+    what: >-
+      W4 (a new model name, capsprom_orthcaps) keeps the lock's stem and full primary
+      convolution, as S2L (capsprom_effcaps_routing_pool) does, and replaces dynamic routing by
+      the pooling head of pilot T's T1 (SelfAttentionRoutingCapsules with aggregation "pool",
+      entmax 1.5 and the class gain); T1 itself sits on the separable primary capsules of S2g, so
+      its model is not reused. Per class j, the logit
+      of input i is u_hat_ji . mean_k u_hat_jk / sqrt(16) + b_ji, the weights are entmax-1.5 over
+      the inputs (non-negative, summing to 1, exactly zero below a threshold), and s_j is the
+      weighted sum of the votes, times the class gain, before the squash. This is the OrthCaps
+      attention routing (agreement of each vote with the consensus, sparse normalization); the
+      OrthCaps W_Q, W_K, W_V projections are absent because the logit uses the votes themselves,
+      so the orthogonal constraint falls on the vote matrices as in W2 and W3
+    pruning: the W1 rule; a zeroed capsule's logit is set to minus infinity before the entmax, so it gets weight zero and the pooling runs over the kept capsules only, as the OrthCaps pruned layer removes them
+    orthogonal_votes: the W2 parametrization on the [input_capsules, 2, primary_dim, 16] vote weight
+    scale: >-
+      the pooled sum is a weighted mean of the votes, so it carries no count; the T1 gain
+      exp(g_j) is kept, and the sum is multiplied by sqrt(n_kept) / 2, the F1 sum of the kept
+      votes under the uniform coupling 1/2, so W4 starts at the scale of W3. g_j starts at 0
+      (gain 1), unlike T1's log(N / 2), which matched the unscaled Q3 sum of Xavier votes
+      (R-401). F1 itself (vote_scaling) is not set on W4, whose model has no vote scaling
+    overlap: >-
+      the head is T1's, which pilot T has not run (proposal, no contract), so W4 does not repeat a
+      measured arm; W4 - W3 reads the routing change on top of both mechanisms, not the routing
+      alone at the lock
   code: >-
     two optional settings of CapsProm and DynamicRoutingCapsules (pruning_threshold: None or a
     float; orthogonal_votes: bool), default off so every existing model and state hash is
-    unchanged. Not yet written.
+    unchanged; for W4, the same two settings on SelfAttentionRoutingCapsules and the sqrt(n_kept) / 2
+    factor. Not yet written.
 
 parameter_matching:
-  primary_reading: matched by construction (all four arms have the counts of pilot U's U0)
+  primary_reading: W0 to W3 matched by construction (the counts of pilot U's U0); W4 adds one routing bias per input and class (2 x n_primary) and the 2 class gains, under 0.3%
   counts:
-    cdbprom-chlamydophila-pneumoniae.orig-common-v1: 818479
-    cnnprom-ecoli-sigma70.orig-common-v1: 1172096
-    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: 1294456
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: {W0_to_W3: 818479, W4: 820015}
+    cnnprom-ecoli-sigma70.orig-common-v1: {W0_to_W3: 1172096, W4: 1175626}
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {W0_to_W3: 1294456, W4: 1297356}
 
 measures:
   primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
@@ -157,6 +189,8 @@ measures:
     orthogonal_votes: W2 - W0
     combined: W3 - W0
     interaction: (W3 - W2) - (W1 - W0), descriptively
+    full_head: W4 - W0
+    routing_on_both: W4 - W3, descriptively
   pairing: (dataset, seed)
   secondary:
     - collapses per arm (a fold whose best validation MCC is below 0.05, R-485)
@@ -167,13 +201,14 @@ measures:
     - inactive share (post-squash norm below 0.1) and redundant share at cosine 0.9 and 0.95, as in F-223, for every arm
     - coupling deviation from 1/2 (R-461) for every arm
     - "cross-type pruning, measured only (owner answer to open question 2): for W1 and W3, the share of primary capsules that the all-pairs OrthCaps rule would zero beyond the same-type rule (a capsule kept by the same-type rule that a larger-norm capsule of another type exceeds at cosine theta), per row; computed without gradient on the validation rows of the best checkpoint, changes no forward pass"
-    - mean vote norm against primary norm (W2, W3: equal by construction)
+    - mean vote norm against primary norm (W2, W3, W4: equal by construction)
+    - W4 entmax weights per class and row, the share exactly zero among kept capsules, and the class gains exp(g_j)
     - pre-squash class sum norm ||s_j|| per class, and the saturation shares (class lengths above 0.95; rows whose larger class length stays below 0.9), for every arm (owner decision, R-563)
 
 decision:
   delta_mcc: 0.01
   labels_per_reading: >-
-    for each of the pruning, orthogonal-votes, and combined readings: "helps" when the median
+    for each of the pruning, orthogonal-votes, combined, and full-head readings: "helps" when the median
     over seeds of the paired difference is at least +delta on all three datasets; "harmless"
     when it is at least -delta on all three; otherwise "hurts or mixed". A difference equal to
     a bound within 1e-12 reaches it.
@@ -195,23 +230,26 @@ open_questions:  # to be answered by the owner before approval
     answered by the owner on 2026-12-03 ("Fique com a opção 1 e meça a opção 2"): prune within the
     same type; the all-pairs OrthCaps rule is measured as a diagnostic only, not applied
   3_arms: >-
-    the 2 x 2 factorial (recommended) or a fifth arm with the full OrthCaps head (pruning,
-    orthogonal projections, entmax-1.5 attention routing on the T1 code), which would overlap
-    pilot T
+    answered by the owner on 2026-12-04 ("SIM"): the 2 x 2 factorial plus a fifth arm W4 with the
+    full OrthCaps head on the T1 code (architecture.full_orthcaps_head)
   4_host: >-
-    homegpu01 after pilot U, or bioserver03 when free; never at the same time as another run on
-    the same GPU (configs/capsprom_remote_usage_policy_v4.yaml)
+    answered by the owner on 2026-12-04: homegpu01
   5_vote_gain: >-
     W2 and W3: keep the orthogonal votes as published (no gain), or add one learned gain per class
-    on the coupled sum (s_j -> g_j s_j, 2 parameters, as pilot S added to S1g and S2g), to separate
-    the direction of the votes (OrthCaps) from their scale; and if a gain is added, its start value
-    (1, or the measured median vote ratio 0.16 so the first epoch starts near the lock scale).
-    Measured: without a gain, the lock weights made orthogonal saturate both classes
-    (orthogonal_votes.vote_scale_measurement)
+    on the coupled sum (s_j -> exp(g_j) s_j, 2 parameters, as pilot S added to S1g and S2g), to
+    separate the direction of the votes (OrthCaps) from their scale, and its start value. The
+    saturation of the vote-scale measurement holds for the lock weights made orthogonal, not for a
+    fit from scratch: at random initialization (R-566; local CPU, 256 random 81 nt rows, seeds 42
+    to 46, F1, no training) the median pre-squash class sum is 0.055 to 0.074 for W2 against
+    0.0007 to 0.0011 for W0, with no class length above 0.95. The gain is therefore not needed to
+    avoid a saturated start; it gives training a direct handle on the scale, which W0 has through
+    the free norm of each vote matrix. Start 1 (g_j = 0) leaves the start of W2 and W3 unchanged
+    and matches W4; start 0.16 came from the trained lock and has no basis at initialization.
+    W4 keeps its gain in any case (architecture.full_orthcaps_head.scale)
 
 pending:
   - owner answers to open_questions and design and contract approval
-  - the two model settings with tests (pruning rule on a synthetic row, orthogonality of the votes, defaults unchanged)
+  - the two model settings with tests (pruning rule on a synthetic row, orthogonality of the votes, defaults unchanged), and the W4 head (masked entmax over kept capsules, sqrt(n_kept) / 2 scale, gain start 0)
   - the runner (prepare, run, decide, diagnose) and its tests
   - an owner-authorized bounded release on the host
 
