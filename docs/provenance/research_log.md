@@ -14886,3 +14886,69 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 
   Registry entry `modeling-pilot-w-v1`, status running.
 - **State.** 375 fits planned. The test step stays closed (R-442).
+
+## R-576 · 2026-12-04 · G3 refit: epoch selection completed, compared with v1, final-fit release drafted
+
+- **Completion.** The epoch stage of `configs/capsprom_g3_local_final_v2.yaml` (R-550) ended at
+  2026-12-04T11:11:02Z with exit code 0, after 14 h 16 min, above the 9 to 13 h estimate.
+  - 1,800 of 1,800 inner folds were completed, none retried, and all 360 final-fit jobs are
+    `ready_for_final_fit`.
+  - `test_partitions_read` is false.
+  - The fold state files confirm the change: `vote_scaling` is `inverse_sqrt`, and every
+    learning rate is twice its v1 counterpart (for example, 0.0014902 for Anabaena against
+    0.0007451).
+- **Return.** These files were copied to `outputs/remote_snapshots/capsprom_g3_local_final_v2/`
+  (not committed); all 3,606 files match the host's SHA-256 list:
+  - `plan_state.json` (`467ba21f…`) and `mlflow.db` (`2f2718f9…`);
+  - `logs/epochs_stage_report.json` (the `--stage report` output) and `run_epochs.log`;
+  - the 3,600 per-fold `state.json` and `result.json` files;
+  - `logs/curves_v1_v2.json` (`58540e53…`), the per-epoch validation MCC of every fold of v1
+    and v2, extracted on the host.
+
+  A first local check hit a WSL read error on one file. After WSL recovered, the full check
+  passed. The fold checkpoints (32 GB) stay on the host.
+- **Selected epochs (rule A).** These are in the stage report, per dataset and seed.
+  - Median over the 360 units: 12 (v1: 7). Maximum: 37 (v1: 26).
+  - The median rose in every dataset except Nostoc sp. PCC 7120 (`ipro-mp-13`), where it stayed
+    at 5. The contract had expected it to fall at twice the rate.
+- **Descriptive comparison with v1.** Inner validation only; nothing is selected from it. The
+  definitions are those of the F1 rate pilot: a late start is a fold whose MCC first reaches
+  0.2 after epoch 5 or never; a collapse is a best MCC below 0.05.
+  - Late starts: 132 in v1 and 133 in v2. Matched by fold, 103 disappear and 104 appear.
+  - The new late starts concentrate in three sets, plus A. baumannii (7 → 10):
+    - H. pylori (CDBProm): 0 → 39 of 50 folds;
+    - S. typhimurium: 7 → 29;
+    - C. pneumoniae: 21 → 39.
+
+    The first two were outside the pilot's six datasets. C. pneumoniae had 30 of 50 at F1-x2
+    in the pilot.
+  - The late starts that disappear are mostly in sets the pilot covered or that resemble them:
+    - B. amyloliquefaciens: 9 → 0;
+    - CNNProm B. subtilis: 14 → 0;
+    - CNNProm E. coli σ70: 16 → 0;
+    - B. subtilis 168: 7 → 0;
+    - P. putida: 8 → 0;
+    - six other iPro sets: 1 to 4 → 0;
+    - C. glutamicum (CDBProm): 20 → 16.
+  - Collapses: 11 → 0.
+  - The median paired best validation MCC, over folds where neither version collapsed, is
+    lower by more than 0.01 in five sets: A. baumannii −0.019, S. epidermidis −0.012,
+    H. pylori 26695 −0.013, Streptomyces −0.011, and CNNProm B. subtilis −0.010. It is higher by
+    more than 0.01 in three.
+  - Reading: F1 at twice the rate removes the collapses and most late starts in the sets the
+    pilot measured, but it brings late starts to sets that started early under R0. The pilot
+    compared F1-x2 with F1 at the lock rate, not with v1 (R0 at the lock rate), so it could not
+    show this.
+- **Final-fit release drafted.** `configs/capsprom_g3_local_final_v2_final_release_v1.yaml`
+  1.0.0, `draft_pending_owner_authorization`, every gate closed.
+  - It pins the contract, the epoch release (`52288518…`) and the plan (`467ba21f…`).
+  - It applies the same adjust in the final fits.
+  - Estimate: about 2 h.
+  - `tests/test_g3_local_final_v2.py` checks the pins, that the gates are closed, and that the
+    release opens only `final_fits_enabled` once authorized.
+- **Host.** After the stage, `nvidia-smi` on bioserver03 reported a driver/library version
+  mismatch (NVML 580.196). A host reboot, handled in another session, cleared it: at
+  13:28Z it reported driver 580.196.07 with the GPU idle.
+- **Owner decision (2026-12-04).** The final fits wait. The owner wants to test other
+  alternatives first, given the shifted late starts. The release stays a draft. Registry entry
+  `capsprom-g3-local-final-v2-epochs` is marked completed.

@@ -110,6 +110,28 @@ def test_the_driver_refuses_test_scoring_under_v2(monkeypatch):
         main(["final", "--contract", str(V2.relative_to(ROOT)), "--stage", "test", "--device", "cpu"], root=ROOT)
 
 
+def test_final_release_draft_targets_v2_and_opens_only_final_fits_once_authorized(tmp_path):
+    path = ROOT / "configs/capsprom_g3_local_final_v2_final_release_v1.yaml"
+    release, contract = _load(path), _load(V2)
+    scope = release["scope"]
+    assert scope["final_contract_sha256"] == g3_final.sha256_file(V2)
+    assert scope["lock_record_sha256"] == contract["inherits"]["lock_record_sha256"]
+    epochs = ROOT / "configs/capsprom_g3_local_final_v2_epochs_release_v1.yaml"
+    assert scope["epoch_selection_release_sha256"] == g3_final.sha256_file(epochs)
+    assert scope["seeds"] == contract["epoch_selection"]["seeds"] and scope["maximum_final_fits"].startswith("360")
+    assert release["release"]["status"] == "draft_pending_owner_authorization"
+    assert not any(release["execution_gates"].values())
+    stage = g3_final.load_final_stage(V2, ROOT, check_ledgers=False)
+    with pytest.raises(ValueError, match="does not open"):
+        stage.gate("final_fits_enabled", path)
+    release["execution_gates"]["final_fits_enabled"] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    stage.gate("final_fits_enabled", opened)
+    with pytest.raises(ValueError, match="does not open"):
+        stage.gate("epoch_selection_enabled", opened)
+
+
 def test_adjust_equals_the_pilot_arm_it_adopts():
     from capsprom.f1_rate_pilot import adjust_for
 
