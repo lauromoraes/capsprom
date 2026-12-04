@@ -1,0 +1,72 @@
+# Training release for configs/capsprom_symmetry_pilot_v1.yaml version 0.1.0 (capsule
+# symmetry-breaking pilot, SB0 to SB2, on bioserver03; logs R-576, R-578, R-580, R-581). Drafted,
+# not authorized: its gate stays false until the owner authorizes it. Once authorized it opens
+# only the pilot's training gate, through scripts/run_symmetry_pilot.py run --release <this file>;
+# the pilot config keeps training_enabled false, and its hash pins the design.
+release:
+  name: capsprom-symmetry-pilot-v1-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-04'
+  research_log: R-578, R-580, R-581
+
+scope:
+  pilot_config: configs/capsprom_symmetry_pilot_v1.yaml
+  pilot_config_sha256: 21408c6aeb3c9d60af3f835fe66b27be92118b3f7a3212fb4d6bf921cee02d23
+  code_commit: b66bb96  # the model fields, runner, script and tests (R-580), or a later commit named in the log
+  stage: the pilot only; validation of inner folds of train(D), no test evaluation; it proposes, the owner decides
+  arms: SB0 (the refit training), SB1 (Xavier gain 2 on the vote transforms), SB2 (learned per-class bias); F1 at twice the lock rate in every arm
+  datasets: the 7 of the contract, in contract order (5 late-start, 2 controls); none RegulonDB-derived
+  seeds: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+  folds: train on four inner folds, select the epoch on the fifth, for each of the 5 folds
+  epoch_rule: from the G3 study contract (maximum 50 epochs, patience 15)
+  units: 210 (7 datasets x 3 arms x 10 seeds)
+  maximum_fits: 1050 (5 fold jobs per unit)
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/capsprom_symmetry_pilot_v1
+  output: outputs/capsprom_symmetry_pilot_v1 inside the run folder (plan_state.json, per-unit job folders, MLflow store mlflow.db)
+  run_order: plan order (dataset, arm, seed), one process
+  start_condition: nvidia-smi works on the host, no other job holds the RTX 3060 (checked with the registry), and the dry check below has passed
+  estimated_gpu_hours: about 6 to 9, rough (contract cost estimate)
+  memory: no separate check; SB0 and SB1 have their lock's parameter count and SB2 adds 32 parameters (2 class capsules x 16), and the locks trained on this GPU under F1 at twice the rate in the refit (R-576)
+  stop: the owner may stop the run at any time; it resumes with the same command
+
+data:
+  rule: >-
+    No data leaves bioserver03. For each of the 7 datasets, only the contract-v2 materialized
+    training file and fold manifest are used, linked or copied on the host from
+    /mnt/nupeb/dprom/capsprom_g3_local_study_v1/data/interim/prokaryotic_orig_common_training_v2/<dataset>/
+    to the same relative path in the run folder; `prepare` pins their hashes in the plan
+    against the G3 materialization record, and ReconFit checks them before every fit. No test
+    file, acquired RegulonDB file, or other data file is used.
+  code: >-
+    The committed tree that holds the authorized release, sent as an LF git archive
+    (core.autocrlf=false; SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host, without training: load_pilot passes (contract hash above, pins including the
+    refit contract, arms, parameter counts per arm), prepare writes the plan with 210 units,
+    and run refuses to start without a release.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code; the launch script is sent and checked by hash before it is started (R-460)
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_symmetry_pilot.py run --release configs/capsprom_symmetry_pilot_v1_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  resume: plan_state.json rewritten atomically after each fold job; a stopped run is resumed with the same command, and completed fits are never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 1050 of 1050 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, the job folders (state.json with per-epoch validation MCC and capsule lengths, best checkpoints), and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json, the MLflow store and the readout, checksum-verified, under outputs/remote_snapshots/capsprom_symmetry_pilot_v1/; checkpoints stay on the host
+
+analysis_after_return: >-
+  scripts/run_symmetry_pilot.py readout runs on the host, where the job state files are, and
+  applies the contract's decision_rule; it reads only plan_state.json and the job state files
+  of validation folds of train(D), trains nothing, and reads no test partition. No score is
+  reported as performance.
+
+execution_gates:
+  training_enabled: false
+  test_evaluation_enabled: false

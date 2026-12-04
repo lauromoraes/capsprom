@@ -11,12 +11,21 @@ import yaml
 from capsprom.models.capsprom import CapsProm, CapsPromConfig, require_original_stem_and_votes
 from capsprom.models.capsprom_rc import CapsPromRCConfig
 from capsprom.neural_training import NeuralTrainingConfig, _serializable_contract
-from capsprom.symmetry_pilot import ARMS, adjust_for, load_pilot, make_arm_fit, readout, rule_a_epoch
+from capsprom.symmetry_pilot import (
+    ARMS,
+    adjust_for,
+    load_pilot,
+    make_arm_fit,
+    readout,
+    rule_a_epoch,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "configs/capsprom_symmetry_pilot_v1.yaml"
 CONTRACT = yaml.safe_load(PATH.read_text(encoding="utf-8"))
-REFIT = yaml.safe_load((ROOT / "configs/capsprom_g3_local_final_v2.yaml").read_text(encoding="utf-8"))
+REFIT = yaml.safe_load(
+    (ROOT / "configs/capsprom_g3_local_final_v2.yaml").read_text(encoding="utf-8")
+)
 SMALL = CapsPromConfig(convolution_filters=8, primary_channels=4, decoder_mode="disabled")
 
 
@@ -38,7 +47,9 @@ def test_defaults_are_the_current_model_bit_for_bit():
     assert a.keys() == b.keys() and all(torch.equal(a[k], b[k]) for k in a)
     assert "class_bias" not in dict(_build(SMALL).digit_capsules.named_parameters())
     payload = _serializable_contract(_base())["capsule"]
-    assert "vote_init_gain" not in payload and "class_bias" not in payload  # earlier state hashes stay valid
+    assert (
+        "vote_init_gain" not in payload and "class_bias" not in payload
+    )  # earlier state hashes stay valid
 
 
 def test_gain_scales_only_the_vote_transforms():
@@ -78,14 +89,23 @@ def test_pins_arms_and_sizes_load():
     pilot = load_pilot(PATH, ROOT)
     assert pilot.arms == ARMS == ("SB0", "SB1", "SB2") and len(pilot.locks) == 7
     design = CONTRACT["design"]
-    assert design["fits"] == len(ARMS) * len(design["datasets"]) * len(design["seeds"]) * len(design["folds"]) == 1050
-    assert not set(design["seeds"]) & set(range(42, 62))  # new seeds, not the stem or F1 rate pilots'
+    assert (
+        design["fits"]
+        == len(ARMS) * len(design["datasets"]) * len(design["seeds"]) * len(design["folds"])
+        == 1050
+    )
+    assert not set(design["seeds"]) & set(
+        range(42, 62)
+    )  # new seeds, not the stem or F1 rate pilots'
     assert sum(d["role"] == "late" for d in design["datasets"]) == 5
 
 
 def test_gates_and_training_needs_a_release():
     assert CONTRACT["execution_gates"] == {
-        "owner_design_approval": True, "training_enabled": False, "test_evaluation_enabled": False}
+        "owner_design_approval": True,
+        "training_enabled": False,
+        "test_evaluation_enabled": False,
+    }
     with pytest.raises(ValueError, match="no release"):
         load_pilot(PATH, ROOT).gate(None)
 
@@ -93,9 +113,15 @@ def test_gates_and_training_needs_a_release():
 def test_adjust_is_the_refit_training_plus_the_arm_change():
     for arm in ARMS:
         config = adjust_for(arm, REFIT)(_base())
-        assert config.capsule.vote_scaling == "inverse_sqrt" and config.learning_rate == pytest.approx(0.002)
+        assert (
+            config.capsule.vote_scaling == "inverse_sqrt"
+            and config.learning_rate == pytest.approx(0.002)
+        )
         assert (config.capsule.vote_init_gain, config.capsule.class_bias) == {
-            "SB0": (1.0, "none"), "SB1": (2.0, "none"), "SB2": (1.0, "learned")}[arm]
+            "SB0": (1.0, "none"),
+            "SB1": (2.0, "none"),
+            "SB2": (1.0, "learned"),
+        }[arm]
     with pytest.raises(ValueError, match="refit"):
         adjust_for("SB1", {})
 
@@ -129,9 +155,19 @@ def _plan(curve_of):
                     best = max(range(len(curve)), key=curve.__getitem__)
                     jobs[f"fold{fold}"] = {"status": "completed", "best_epoch": best + 1,
                                            "best_validation_mcc": curve[best]}  # fmt: skip
-                units.append({"key": f"{d}-{arm}-{seed}", "dataset_id": d, "arm": arm, "seed": seed, "jobs": jobs})
+                units.append(
+                    {
+                        "key": f"{d}-{arm}-{seed}",
+                        "dataset_id": d,
+                        "arm": arm,
+                        "seed": seed,
+                        "jobs": jobs,
+                    }
+                )
     plan = {"datasets": datasets, "units": units}
-    return plan, lambda dataset, unit, fold: curves[(unit["arm"], unit["dataset_id"], unit["seed"], fold)]
+    return plan, lambda dataset, unit, fold: curves[
+        (unit["arm"], unit["dataset_id"], unit["seed"], fold)
+    ]
 
 
 def _curve(start, top=0.8, length=20):
@@ -160,3 +196,35 @@ def test_readout_refuses_an_unstarted_fold_and_an_mcc_drop():
     assert not result["candidates"]["SB1"]["checks"]["no_unstarted_at_selection"]
     assert not result["candidates"]["SB2"]["checks"]["mcc_not_lower_by_more_than_delta"]
     assert result["proposed"] == "SB0"
+
+
+def test_release_draft_pins_the_contract_and_opens_only_training_once_authorized(tmp_path):
+    from capsprom.data.loading import sha256_file
+
+    path = ROOT / "configs/capsprom_symmetry_pilot_v1_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    pilot = load_pilot(PATH, ROOT)
+    assert release["scope"]["pilot_config_sha256"] == sha256_file(PATH) == pilot.sha256
+    assert release["scope"]["maximum_fits"].startswith("1050")
+    assert release["release"]["status"] == "draft_pending_owner_authorization"
+    assert release["execution_gates"] == {
+        "training_enabled": False,
+        "test_evaluation_enabled": False,
+    }
+    with pytest.raises(ValueError):
+        pilot.gate(path)
+    release["execution_gates"]["training_enabled"] = True
+    opened = tmp_path / path.name
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    pilot.gate(opened)
+    for dataset, lock in pilot.locks.items():
+        capsule = CapsProm(
+            replace(_lock_capsule(lock), class_bias="learned")
+        ).digit_capsules.class_bias
+        assert capsule.numel() == 32, dataset  # the release's memory note
+
+
+def _lock_capsule(lock):
+    from capsprom.modeling_pilot_q import lock_capsule
+
+    return lock_capsule(lock)

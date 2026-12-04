@@ -15027,3 +15027,21 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 
   `make check` passed (1,274 tests).
 - **Pending.** A bounded release for bioserver03.
+
+## R-581 · 2026-12-04 · Capsule symmetry-breaking pilot: release drafted
+
+- **Release.** `configs/capsprom_symmetry_pilot_v1_release_v1.yaml` 1.0.0,
+  `draft_pending_owner_authorization`; both gates closed.
+  - It pins the pilot contract (`21408c6a…`) and code commit `b66bb96` (R-580).
+  - Plan: 210 units and 1,050 fold fits on bioserver03, in a new run folder
+    `/mnt/nupeb/dprom/capsprom_symmetry_pilot_v1`, under remote usage policy v4.
+  - About 6 to 9 h, rough.
+  - Start condition: `nvidia-smi` works on the host, no other job holds the RTX 3060, and the
+    dry check passes (load, prepare with 210 units, refusal without a release).
+  - Data: only the contract-v2 training files and fold manifests of the 7 datasets, taken
+    from the G3 search run folder on the host; no test file.
+- **Test.** `tests/test_capsprom_symmetry_pilot_v1.py` now also checks the release:
+  - its contract hash;
+  - that its gates are closed and the draft is refused;
+  - that it opens only training once authorized;
+  - that SB2 adds 32 parameters on every lock.
