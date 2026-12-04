@@ -26,7 +26,7 @@ import math
 import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
-from torch.nn.utils.parametrizations import orthogonal
+from torch.nn.utils.parametrizations import _Orthogonal, _OrthMaps, orthogonal
 
 from .capsprom import CapsProm, CapsPromConfig, DynamicRoutingCapsules, squash
 from .capsprom_efficient import entmax15
@@ -57,6 +57,43 @@ def keep_mask(primary: Tensor, channels: int, theta: float = PRUNING_THRESHOLD) 
         (norms.unsqueeze(-1) == norms.unsqueeze(-2)) & (order[:, None] < order[None, :])
     )  # capsule k is larger than capsule i
     return ~(larger & (cosine > theta)).any(dim=-2).reshape(batch, capsules)
+
+
+class _BatchedHouseholder(_Orthogonal):
+    """torch's Householder orthogonal map, with householder_product replaced by k batched reflections.
+
+    torch.linalg.householder_product is about 30 times slower than the lock's whole step on a batch
+    of thousands of 8 x 16 matrices on the GTX 1080 (R-573 dry check). This computes the same map,
+    Q = base @ (H_1 ... H_k)[:, :k] * sign(diag X), with H_i = I - tau_i v_i v_i^T,
+    v_i = e_i + the strictly lower part of column i, tau_i = 2 / ||v_i||^2, as torch does.
+    """
+
+    def forward(self, X: Tensor) -> Tensor:
+        if self.orthogonal_map != _OrthMaps.householder:
+            return super().forward(X)
+        transposed = X.size(-2) < X.size(-1)
+        if transposed:
+            X = X.mT
+        n, k = X.size(-2), X.size(-1)
+        A = X.tril(diagonal=-1)
+        V = A + torch.eye(n, k, dtype=X.dtype, device=X.device)  # columns v_i
+        tau = 2.0 / (1.0 + (A * A).sum(dim=-2))  # [..., k]
+        Q = torch.eye(n, k, dtype=X.dtype, device=X.device).expand_as(X)
+        for i in reversed(range(k)):  # Q = H_1 (H_2 (... (H_k I[:, :k])))
+            v = V[..., :, i : i + 1]
+            Q = Q - tau[..., i, None, None] * v * (v * Q).sum(dim=-2, keepdim=True)  # no bmm: no Triton
+        Q = Q * X.diagonal(dim1=-2, dim2=-1).int().unsqueeze(-2)
+        if hasattr(self, "base"):
+            Q = self.base @ Q
+        return Q.mT if transposed else Q
+
+
+def orthogonal_householder(module: nn.Module, name: str = "weight") -> nn.Module:
+    """torch's orthogonal(orthogonal_map="householder") with the batched forward above."""
+
+    orthogonal(module, name, orthogonal_map="householder")
+    module.parametrizations[name][0].__class__ = _BatchedHouseholder
+    return module
 
 
 class OrthRoutingCapsules(DynamicRoutingCapsules):
@@ -142,6 +179,6 @@ def build_orth(model_name: str, capsule: CapsPromConfig) -> CapsProm:
     with torch.no_grad():
         layer.weight.copy_(old.weight)  # the lock's initial vote weights at this seed
     if orth:
-        orthogonal(layer, "weight", orthogonal_map="householder")
+        orthogonal_householder(layer)
     model.digit_capsules = layer
     return model

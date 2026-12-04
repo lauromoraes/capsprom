@@ -24,7 +24,7 @@ from capsprom.modeling_pilot_w import (
     make_w_fit,
 )
 from capsprom.models.capsprom import CapsProm, CapsPromConfig
-from capsprom.models.capsprom_orth import OrthCapsHead, build_orth, keep_mask
+from capsprom.models.capsprom_orth import OrthCapsHead, _BatchedHouseholder, build_orth, keep_mask
 from capsprom.neural_training import build_neural_model
 from capsprom.modeling_pilot_u import read_rows
 from capsprom.recon_global import ReconFit, config_key, materialize_recon_training, materialized_files, model_contract
@@ -88,6 +88,30 @@ def test_orthogonal_votes_keep_the_primary_norm_and_the_gain_starts_at_1(name):
     u = torch.nn.functional.normalize(torch.randn(4, w.shape[0], w.shape[2]), dim=-1) * 0.7
     votes = torch.einsum("bid,ijdo->bijo", u, w)
     assert torch.allclose(torch.linalg.vector_norm(votes, dim=-1), torch.full(votes.shape[:3], 0.7), atol=1e-5)
+
+
+def test_batched_householder_equals_torch_map_and_its_gradient():
+    from torch.nn.utils.parametrizations import orthogonal
+
+    torch.manual_seed(1)
+    for shape in ((16, 8), (5, 2, 8, 16)):  # a tall matrix and a batch of wide ones
+        module = torch.nn.Module()
+        module.weight = torch.nn.Parameter(torch.randn(shape))
+        orthogonal(module, "weight", orthogonal_map="householder")
+        reference = module.parametrizations.weight[0]
+        fast = _BatchedHouseholder.__new__(_BatchedHouseholder)
+        fast.__dict__ = reference.__dict__
+        x = module.parametrizations.weight.original.detach().clone()
+        with torch.no_grad():
+            x.add_(0.3 * torch.randn_like(x))  # away from the start, diagonal signs kept
+            x.diagonal(dim1=-2, dim2=-1).copy_(module.parametrizations.weight.original.diagonal(dim1=-2, dim2=-1))
+        a, b = x.clone().requires_grad_(), x.clone().requires_grad_()
+        out_ref, out_fast = reference(a), fast(b)
+        assert torch.allclose(out_ref, out_fast, atol=1e-5)
+        g = torch.randn_like(out_ref)
+        (out_ref * g).sum().backward()
+        (out_fast * g).sum().backward()
+        assert torch.allclose(a.grad, b.grad, atol=1e-4)
 
 
 def test_every_arm_starts_from_the_lock_initialization():
