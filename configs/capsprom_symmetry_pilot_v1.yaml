@@ -1,0 +1,141 @@
+# Capsule symmetry-breaking pilot (SB0 to SB2): does breaking the initial symmetry of the two class
+# capsules shorten the late start of Tuned CapsProm (G3) under F1 at twice the lock rate, without
+# new collapses or a loss of validation MCC?
+# Follows the G3 refit epoch stage (R-576): under F1 at twice the lock rate every late start falls
+# at epochs 6 to 8 and no fold is below MCC 0.2 at its selected epoch, but late starts moved to sets
+# that started early under R0 (H. pylori of CDBProm 0 -> 39, S. typhimurium 7 -> 29, C. pneumoniae
+# 21 -> 39, A. baumannii 7 -> 10 of 50 folds). The mechanism read in R-505 to R-507 is symmetric class
+# capsules at the start: the vote transforms share one Xavier scale and the routing logits start at
+# zero, so both classes receive near-equal sums. Exploratory: it informs the G3 protocol, changes no
+# lock, and selects nothing on test data. Approved (R-578): nothing runs until a release opens the
+# gate.
+contract:
+  name: capsprom-symmetry-pilot-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-04'
+  approved_by: project_owner
+  approval_log: R-578 ("Approve it")
+  drafted_on: '2026-12-04'
+  research_log: R-485, R-505, R-506, R-507, R-538, R-576, R-578
+  role: exploratory_protocol_pilot
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    measure, under F1 at twice the lock rate (configs/capsprom_g3_local_final_v2.yaml), how the
+    late start and the validation MCC of the G3 locks change when the class capsules start
+    asymmetric, by a larger initial scale of the vote transforms or by a learned per-class bias
+    on the coupled sum; the primary measure is the late-start count. A change for the protocol
+    needs its own contract (a successor of the refit contract); this pilot changes no lock.
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  refit_contract: configs/capsprom_g3_local_final_v2.yaml
+  refit_contract_sha256: 741890557db76e2bc72f49c515393582ce5de8a53cf33b99601d993584720724
+  precedent: configs/capsprom_f1_rate_pilot_v1.yaml
+  precedent_sha256: affd4175cf9db6aef1f7535f7e4b9c06354b8bbbac2b63e88809d6bf1686cf23
+  anchor_choice: F1 at twice the lock rate (F1-x2, R-538), the training of the refit contract; every arm carries it
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+current_initialization:  # src/capsprom/models/capsprom.py, read on 2026-12-04
+  vote_transforms: one tensor [primary capsules, class capsules, input dim, output dim], nn.init.xavier_uniform_ with gain 1
+  routing_logits: zeros, rebuilt on every forward pass (not a parameter)
+  readout_bias: hook present on the routing layer, None in CapsProm basic (used by the RC variant)
+  vote_scaling: F1 multiplies the coupled sum by primary_capsules ** -0.5 after the votes are formed
+
+design:
+  runner: >-
+    to be written on the F1 rate pilot machinery (capsprom.f1_rate_pilot, pilot Q): a fold job
+    is a G3 trial fit whose adjust applies F1 at twice the lock rate (g3_final.training_adjust of
+    the refit contract) and then the arm's change to the capsule config
+  model_change: >-
+    two new CapsPromConfig fields, both defaulting to the current behaviour bit for bit:
+    vote_init_gain (float, default 1.0, passed as the gain of xavier_uniform_) and class_bias
+    ("none" or "learned"; "learned" makes readout_bias a parameter [class capsules, output dim]
+    added to the coupled sum before the squash, as the RC variant does)
+  output_root: outputs/capsprom_symmetry_pilot_v1
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5); unchanged in every arm
+  hyperparameters: each dataset's lock at twice its learning rate under F1; nothing is retuned
+  datasets:  # the four sets that turned late under the refit, the two pilot sets still late, and one large control; none RegulonDB-derived
+    - {dataset_id: cdbprom-helicobacter-pylori.orig-common-v1, lock_trial: 7, training_rows: 1130, role: late}
+    - {dataset_id: cdbprom-salmonella-typhimurium.orig-common-v1, lock_trial: 39, training_rows: 1564, role: late}
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, lock_trial: 34, training_rows: 646, role: late}
+    - {dataset_id: ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1, lock_trial: 4, training_rows: 2664, role: late}
+    - {dataset_id: cdbprom-corynebacterium-glutamicum.orig-common-v1, lock_trial: 27, training_rows: 906, role: late}
+    - {dataset_id: cdbprom-bacillus-amyloliquefaciens.orig-common-v1, lock_trial: 35, training_rows: 1692, role: control}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, lock_trial: 28, training_rows: 16477, role: control}
+  datasets_note: >-
+    B. amyloliquefaciens has no late start under the refit (0 of 50) and serves as a small
+    control; P. putida is the large control of the F1 rate pilot.
+  arms: [SB0, SB1, SB2]
+  seeds: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71]  # new seeds; the F1 rate pilot used 52 to 61
+  folds: [0, 1, 2, 3, 4]
+  units: 210 (7 datasets x 3 arms x 10 seeds)
+  fits: 1050
+  cost_estimate: >-
+    rough: the refit epoch stage ran 1,800 fits in 14 h 16 min on one RTX 3060, with larger
+    sets; about 6 to 9 h on one GPU
+  host:
+    hosts: [bioserver03]
+    device: cuda
+    gpu_sharing: never with another run on the same GPU
+
+arms:
+  SB0: {change: none, role: anchor (F1 at twice the lock rate, the refit training)}
+  SB1: {change: vote_init_gain 2.0, note: votes start twice as large and differ more between the two classes; F1 still scales the sum}
+  SB2: {change: class_bias learned, init: normal with standard deviation 0.1 per class and dimension, drawn from the run seed}
+  value_note: >-
+    one value per arm, fixed before any score. The gain of 2 is moderate on purpose: the
+    saturation that F1 removed came from too large a sum, and SB1 must not bring it back. The
+    bias scale of 0.1 is small against the squash knee (norm 1) and only breaks the tie.
+
+measures:
+  late_start: a fold starts late when its validation MCC first reaches 0.2 after epoch 5 (R-506); a fold that never reaches 0.2 counts as late
+  collapse: best validation MCC below 0.05 (R-436)
+  unstarted_at_selection: a fold whose validation MCC is below 0.2 at the rule A epoch of its (dataset, seed); zero in the refit (R-576)
+  primary: late-start count per arm and dataset, over the 50 (seed, fold) cells
+  secondary:
+    - collapse count per arm
+    - unstarted_at_selection count per arm
+    - median start epoch (first epoch at MCC 0.2) per arm and dataset
+    - median paired validation MCC difference against SB0 per dataset, over the cells where neither arm collapsed
+    - per dataset and arm, the median best epoch and the rule A epoch per seed
+    - per epoch, the validation mean length of each output capsule and the predicted positive fraction, as recorded by the engine
+  pairing: (dataset, seed, fold); every arm of a (dataset, seed) runs on one host
+
+decision_rule:  # fixed before any score
+  late_epoch: 5
+  late_mcc: 0.2
+  collapse_mcc: 0.05
+  alpha: 0.05
+  mcc_drop_tolerance: 0.01
+  arm_passes_if:
+    - fewer late starts than SB0 over the five late datasets, exact one-sided McNemar on the 250 paired cells, p < alpha
+    - no collapse more than SB0 over all seven datasets
+    - no unstarted_at_selection fold over all seven datasets
+    - on every dataset, controls included, the median paired MCC difference against SB0 is not below -mcc_drop_tolerance
+  propose: >-
+    SB1 if it passes, since it adds no parameter; otherwise SB2 if it passes; if neither passes,
+    the refit training (SB0) stays
+  consequence: >-
+    a proposed arm changes the G3 initialization; the owner chooses whether a successor of the
+    refit contract repeats the epoch stage with it. The final fits of the refit wait for that
+    choice (R-576), and the test step stays closed until final fits exist (R-442).
+  scores_reported_as_performance: never
+
+pending:
+  - the two CapsPromConfig fields with tests that the defaults are bit for bit the current model
+  - the runner and its tests
+  - a bounded release for bioserver03
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false

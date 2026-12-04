@@ -14952,3 +14952,44 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Owner decision (2026-12-04).** The final fits wait. The owner wants to test other
   alternatives first, given the shifted late starts. The release stays a draft. Registry entry
   `capsprom-g3-local-final-v2-epochs` is marked completed.
+
+## R-578 · 2026-12-04 · Capsule symmetry-breaking pilot (SB0 to SB2): contract drafted and approved
+
+- **Request (project owner, 2026-12-04).** After the G3 refit comparison (R-576), the owner
+  chose to test alternatives before the final fits, starting with breaking the initial
+  symmetry of the class capsules.
+- **Current initialization, read in `src/capsprom/models/capsprom.py`.**
+  - The vote transforms are one tensor initialized by `xavier_uniform_` with gain 1, so both
+    class capsules start with the same scale.
+  - The routing logits are zeros, rebuilt on every forward pass. Changing them would alter the
+    routing for good, not only the start, so that option was set aside.
+  - The `readout_bias` hook exists but is `None` in CapsProm basic; only the RC variant uses it.
+- **Contract.** `configs/capsprom_symmetry_pilot_v1.yaml` 0.1.0, approved ("Approve it"),
+  status `design_approved_execution_blocked`; only `owner_design_approval` is open.
+  - Arms, all under F1 at twice the lock rate (the refit training): SB0 anchor; SB1
+    `vote_init_gain` 2.0; SB2 a learned per-class bias on the coupled sum, started at standard
+    deviation 0.1.
+  - Seven datasets, none RegulonDB-derived. Late: H. pylori (CDBProm), S. typhimurium,
+    C. pneumoniae, A. baumannii, C. glutamicum. Controls: B. amyloliquefaciens, P. putida.
+  - New seeds 62 to 71, five folds, 1,050 fits; about 6 to 9 h on bioserver03, rough.
+  - Decision rule, fixed before any score. An arm passes if it has fewer late starts than SB0
+    over the five late sets (exact one-sided McNemar, p < 0.05), no more collapses, no fold
+    below MCC 0.2 at its rule A epoch, and no median paired MCC drop beyond 0.01 on any set.
+    SB1 is preferred if both pass, since it adds no parameter; if neither passes, SB0 stays.
+- **Pending.** The two `CapsPromConfig` fields, with tests that the defaults reproduce the
+  current model bit for bit; the runner and its tests; a bounded release. The refit final
+  fits wait for this pilot (R-576).
+
+## R-578 · 2026-12-04 · Negative-condition transfer matrix (data pilot X): proposal drafted
+
+- **Request (project owner, 2026-12-04, side chat, continued here).** Draft the pilot that combines the genomic GC-matched controls with the self-composition substitution negatives (`dp_selfcomp`), and include the four further negative conditions the owner chose.
+- **Draft.** `specs/negative_condition_pilot_proposal.md`: four training arms (`source`, `genomic_gc_matched`, `dp_selfcomp`, and the combined arm under `multi_negative`) on the pilot R trio, with the other four conditions (`genomic_offset`, `profile_sampled`, `motif_decoy`, `motif_ablated`) as evaluation panels only, so seven panels per arm give the whole train-by-test matrix for the price of four trainings. Evidence base: the substitution-negatives round logged under the duplicated id R-565 (GC-only AUROC 0.770 on the published DeePromoter negatives against 0.500 on `dp_selfcomp`; negative types do not transfer).
+- **Ratio.** For the combined arm it is 1:2 in record count and 1:1 in effective loss weight, because the `multi_negative` rule of `specs/negative_control_protocol.md` already splits 50/25/25. Changing that would need a new protocol version; the owner did not ask for it.
+- **Scope checks done for the draft.**
+  - **F-203, motif scope.** iPro-MP 15 *P. putida* is one of the five weak-signal datasets, not one of the 23 with a -10 peak, and F-198 also lists it among the four with no TSS signature at index 60. CDBProm *C. pneumoniae* peaks at the **-35** box, not the -10 box. So the motif panels cover 2 of the 3 trio datasets, with different motifs; question 1 of the draft asks whether to accept that or change the trio.
+  - **`genomic_offset` feasibility.** The exclusion machinery exists for all 36 datasets (build config v3, audit v2 passed all 36, F-202), but a fixed offset removes the freedom to re-draw a candidate, so admissibility must be measured per positive and per offset, as F-195 did for the GC-matched controls. That check reads coordinates only and precedes any build.
+  - **Reusable code.** `build_pwm` and `minus10_pwms` in `src/capsprom/modeling_pilot_u.py` are already per-fold and training-only, so both motif panels reuse them; only the -35 offset range is new. `dp_selfcomp` generation exists only in the uncommitted `dp_negatives2.py` and would have to move into `src/capsprom/`.
+- **Leakage rule.** Every condition derived from a positive or its locus inherits that positive's homology group and partition, pair indivisible. A `dp_selfcomp` negative keeps about 40% of its positive, so without this rule its numbers are leakage.
+- **Set aside, with reasons recorded so they are not reopened:** hard-negative mining (couples the negative set to a model and unpairs the comparison), cross-organism negatives (the cluster-out design already answers that), and `antisense_locus` (overlaps pilot V; implicit in the CNNProm native condition by F-129).
+- **Log defect, not fixed.** Two entries carry the id R-565: line 14742 "Pilot U readout: the signed head with beta is not kept" (2026-12-03) and line 14956 "Substitution negatives across the 13 prokaryotic datasets" (2026-12-04), which is also out of id order. The second is the evidence base cited above, so its id matters for citation. Renumbering is an owner decision and was not done.
+- **State.** No contract, build, code, gate, dataset, or split exists or changed. Nothing ran.
