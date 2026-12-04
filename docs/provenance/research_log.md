@@ -14826,3 +14826,21 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - arm configs and counts at the real locks;
   - the threshold check, the labels, a fake 375-fit run, and diagnose on a tiny materialized dataset.
 - **State.** Training stays blocked by the closed gate; no release exists. No dataset or split changed. Nothing was trained.
+
+## R-570 · 2026-12-04 · Pilot W homegpu01 release drafted
+
+- **Request (project owner, 2026-12-04, "Draft the release").** Draft the training release of the capsule pruning and orthogonal votes pilot (pilot W, OrthCaps) for homegpu01.
+- **Release.** `configs/modeling_pilot_w_v1_release_v1.yaml`, status `draft_pending_owner_authorization`, `training_enabled` false. It follows the pilot U release (R-557 to R-559).
+  - Scope: contract `a20bc266…`, inner-fold fits of W0 to W4, 75 units and 375 fold jobs, run in plan order one at a time on the GTX 1080 (`cuda`).
+  - Run folder: `/home/lauro/capsprom_runs/modeling_pilot_w_v1`.
+  - Code: models and runner of R-569 (commit 65cb6c9), sent as an LF git archive.
+  - Transfer: the six contract-v2 training files and fold manifests of the pilot R trio, checked against the materialization record. The contract pins only committed files, so no snapshot goes.
+  - Estimate: pilot U ran 300 fits of the same locks on this GPU in 3 h 13 min. Pilot W is roughly 4 to 6 h; the pruning, Householder and entmax costs are not measured.
+  - Dry check: besides pilot U's checks, one forward and backward pass of each arm at each lock on the GPU, with peak memory recorded.
+- **Open item before authorization.** Rule 3 of `docs/regulondb_license_compliance.md` covers the CNNProm *E. coli* training-partition rows on homegpu01 for pilot Q v2 (R-357) and pilot U (R-558) only. Pilot W needs the owner to extend that choice to it.
+- **Tests.** `tests/test_modeling_pilot_w_v1.py` checks:
+  - the release pins the contract hash and the host, device and fit count;
+  - its data hashes match the materialization record;
+  - it sends no snapshot;
+  - while it is a draft, `check_pilot_release` refuses it.
+- **State.** No gate opened, nothing sent to homegpu01, nothing trained.
