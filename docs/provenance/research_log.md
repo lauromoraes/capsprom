@@ -15258,3 +15258,13 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - `plan_state.json` holds 25 pending fold jobs, all W4 on P. putida;
   - CUDA sees the GTX 1080.
 - **Launch.** `run_pw_resume.sh` (`c0aad7e3…`) repeats only the `run` command of the release, since the plan exists. It was checked by hash on the host and started with `setsid nohup` at 15:18:19Z (PID 5530). The failed fit resumed from its epoch-8 checkpoint, and epochs 9 and 10 completed with finite values. Registry entry `modeling-pilot-w-v1` updated; status running.
+
+## R-590 · 2026-12-04 · SparseCapsProm proposal updated after the protocol pilots, the G3 refit and pilot W
+
+- **Request (project owner, 2026-12-04, "Sim, atualizar").** Bring `specs/sparse_capsprom_proposal.md` (R-483) up to date with what changed since.
+- **Changes to the proposal.**
+  - Section 2, training settings: F1 (`vote_scaling: inverse_sqrt`, R-485) does not apply to the S2g base, which pools a weighted mean with a learned gain and does not read `vote_scaling`. The protocol pilots keep Adam, no decay, the fixed rate, no dropout and patience 15 (R-497, R-504, R-527, R-540).
+  - New open decision D7: the lock's learning rate, as pilot S (recommended; the T0 anchor stays reusable), or twice it, as the G3 refit and pilot W (R-538, R-576; comparable with W4, T0 rerun). Best decided after the pilot W readout.
+  - Section 3.1 and 12: the `entmax15` NaN gradient at `delta = 0`, fixed in `a49001d` (R-588); no pilot T fit had run, so nothing is affected.
+  - Section 7: pilot W arm W4 (entmax-1.5 pooling on the OrthCaps head, R-566) is the first run of this sparse pooling; its readout comes before pilot T and can change it.
+- **State.** Nothing was approved, versioned, or run. No contract, release, gate, dataset, or split changed. No test partition was read.

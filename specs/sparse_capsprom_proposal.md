@@ -11,6 +11,10 @@ sparse map is entmax-1.5; the rank-2 positional arms T4 and T5 join the pilot ("
 the current step is code and a benchmark only, with no pilot run and no contract yet ("Código +
 benchmark"). The model code is in commit `803493d`.
 
+Updated 2026-12-04 (R-590) after the training-protocol pilots and the G3 refit (R-485 to
+R-576), the entmax-1.5 gradient fix (R-588), and pilot W (R-560 to R-589): the training
+settings of section 2, decision D7, and the relation to pilot W (section 7). Nothing was run.
+
 ## 1. Question
 
 Does a CapsProm that (a) selects a sparse subset of primary capsules when it forms each class
@@ -44,6 +48,22 @@ shrinks as N grows). R-461 concludes that a routing variant matters only if it c
 regime, for example with fewer or stronger votes. Sparse pooling is such a change: it gives
 exact zeros to most inputs and concentrates the weight on a support.
 
+### Training settings after the G3 refit
+
+The G3 locks are now trained under F1 at twice the lock learning rate
+(`configs/capsprom_g3_local_final_v2.yaml`; R-485, R-538, R-576), and the other training
+pilots kept Adam with no weight decay, the fixed rate, no dropout, and patience 15 (R-497,
+R-504, R-527, R-540). For this pilot:
+
+- **F1 does not apply.** F1 is `vote_scaling: inverse_sqrt`, which divides the coupled vote sum
+  of `DynamicRoutingCapsules` by `sqrt(N)` against squash saturation. S2g pools a weighted mean
+  with a learned gain (pilot S, R-401), so it has no unnormalized sum, and the Efficient models
+  do not read `vote_scaling`.
+- **The learning rate is open (D7).** The doubled rate was chosen for the lock under F1
+  (R-538). Either the arms keep the lock's rate, as pilot S did, which keeps the pilot S S2g
+  jobs usable as the T0 anchor; or they take twice the lock's rate, as pilot W does, which
+  makes T1 directly comparable with W4 (section 7) and costs a T0 rerun.
+
 ## 3. Components
 
 ### 3.1 Sparse pooling (factor P)
@@ -55,7 +75,10 @@ In `SelfAttentionRoutingCapsules` with `aggregation == "pool"`, the weights
   the Euclidean projection on the simplex; or
 - **entmax-1.5** (Peters et al. 2019): exact zeros with smoother weights. **Decided (D2,
   R-483)** as the map of the pilot; the code computes it exactly with the sort-based algorithm.
-  Sparsemax is not a pilot arm.
+  Sparsemax is not a pilot arm. The first version of `entmax15` gave a NaN gradient when the
+  threshold term `delta` was exactly 0 (a tie at the support boundary); it stopped arm W4 of
+  pilot W and was fixed in `a49001d` (R-588). The forward pass is unchanged, and no pilot T fit
+  had run.
 
 Logits, bias `b[j, i]`, gain, squash, loss, and training are unchanged. Weights still sum to 1,
 so `s_j` stays a weighted mean and the gain keeps its role; its initialization `log(N / J)` is
@@ -196,6 +219,13 @@ Never read: any test partition.
 - **Uniform-routing CapsProm.** The dense extreme; uniform, softmax, and sparse pooling form one
   axis for the thesis. E8 found uniform routing equivalent to dynamic routing at the G3 locks
   (R-457, R-461), so the dense end of the axis is already measured.
+- **Pilot W (OrthCaps).** Its arm W4 (W3 with the entmax-1.5 pooling of T1 in place of dynamic
+  routing, a learned class gain starting at 1, under F1 at twice the lock rate) is the first
+  run of the sparse pooling of this proposal (R-566, R-589). Its readout comes before pilot T
+  and can change it: if W4 shows that entmax pooling hurts or collapses at the lock, T1 and T3
+  need a reason to run. W4 differs from T1 in its votes (orthogonal, pruned), its gain start (1,
+  not `log(N / J)`; decision D3), and possibly its learning rate (D7), so it informs T1 without
+  replacing it.
 - **Matched CNN (G2a).** If T3 is promoted, its CNN comparator is matched by rule D3 to the T3
   count, not to the G3 lock.
 - **Representations.** Sparse support is positional, so it reads directly on one-hot `k = 1`.
@@ -237,6 +267,9 @@ Open:
 - **D5. Dimension sweeps (section 4a).** Both sweeps on T0 and T3 with the cheap corner
   (recommended); on T3 only (halves the cost, loses the comparison with the dense base); or a
   full grid (about 2.5 times the jobs).
+- **D7. Learning rate (section 2).** The lock's rate, as pilot S (recommended: F1 does not apply
+  to S2g, and the T0 anchor can be reused); or twice the lock's rate, as pilot W (comparable
+  with W4; T0 rerun, 45 more jobs). Best decided after the pilot W readout.
 
 ## 11. Cost
 
@@ -262,7 +295,8 @@ the contract is written.
 
 Done (commit `803493d`): in `capsprom_efficient.py`, exact entmax-1.5, the pooling-map,
 shared-votes, and positional-rank options of `SelfAttentionRoutingCapsules`, the model names of
-T1 to T5, and `efficient_parameter_count` for them, with tests.
+T1 to T5, and `efficient_parameter_count` for them, with tests; the `entmax15` gradient fix
+and its regression test in `a49001d` (R-588).
 
 Still needed:
 
