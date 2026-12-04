@@ -270,9 +270,18 @@ promotion rule. The records go to a `support.json` per plan, next to `decide.jso
     low (median 0.56 against 2.92 for class 0), with learned gains near their start of 1
     (1.02 to 1.18).
 
+  A check of the per-epoch histories on *E. coli* (R-592) reads the late start as slower
+  class-symmetry breaking, not as a vanishing class-capsule scale: W4 lengths are 0.3 to 0.6
+  from epoch 1, as in W3, and both capsules keep equal norms on promoter and control rows
+  until the symmetry breaks. The first MCC ≥ 0.2 comes at epoch 2 (W0), 5 (W3) and 7 (W4);
+  most of the delay is in the W3 head (orthogonal votes, pruning, gain started at 1), and the
+  entmax pooling adds about two epochs.
+
   Consequences for this pilot: entmax pooling is viable at the lock, so T1 and T3 still run;
-  the late-start count of section 6 is read against W4's; the gain start (D3) gains weight,
-  since W4's gain of 1 is a candidate cause of its late starts; and the support measurement
+  the start-of-learning epochs of section 6 are read against W4's, and T1 − T0 isolates the
+  delay of the entmax pooling without orthogonal votes and pruning; the gain start (D3) is not
+  supported as the cause, since W3 shares W4's gain of 1 and breaks symmetry earlier; the
+  capsule symmetry-breaking pilot (R-578, R-593) bears on this delay; and the support measurement
   (section 6.1) tests whether the support narrows as the training set grows, as W4's zero
   shares suggest. W4 differs from T1 in its votes (orthogonal, pruned), its gain start (1,
   not `log(N / J)`; decision D3), and possibly its learning rate (D7), so it informs T1 without
@@ -313,14 +322,24 @@ Decided (R-483):
 Open:
 
 - **D3. Gain initialization under sparse pooling.** Keep `log(N / J)` (recommended, read in
-  section 6), or a new value.
+  section 6), or a new value. R-592 does not tie W4's late start to its gain start of 1, so
+  no evidence currently favors a change.
 - **D4. Host.** homegpu01 (anchor reuse) or bioserver03 (T0 rerun).
 - **D5. Dimension sweeps (section 4a).** Both sweeps on T0 and T3 with the cheap corner
   (recommended); on T3 only (halves the cost, loses the comparison with the dense base); or a
   full grid (about 2.5 times the jobs).
 - **D7. Learning rate (section 2).** The lock's rate, as pilot S (recommended: F1 does not apply
   to S2g, and the T0 anchor can be reused); or twice the lock's rate, as pilot W (comparable
-  with W4; T0 rerun, 45 more jobs). Best decided after the pilot W readout.
+  with W4; T0 rerun, 45 more jobs). After the pilot W readout (R-591) the recommendation stays
+  the lock's rate:
+  - Comparability with W4 is worth less than it seemed: W4 mixes entmax pooling with pruning,
+    orthogonal votes, and a gain start of 1, no OrthCaps mechanism was kept, and W4 − W3 is
+    already within δ, so T1 at twice the rate would be compared with a reading that has no
+    single cause.
+  - The doubled rate did not prevent W4's late starts (25 of 25 on *E. coli*, where W3 had 1),
+    so it is not a reason to expect fewer late starts in T1 and T3.
+  - Neither pilot isolates the rate under entmax. If T1 or T3 starts late as W4 did, a rate
+    arm is a follow-up with its own contract, not part of this pilot.
 
 ## 11. Cost
 
