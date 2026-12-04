@@ -15381,3 +15381,11 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Other changes.** The proposal records D3, D4, D5, and D7 and the counts; the glossary entry of pilot T is updated.
 - **Pending.** Owner approval of the contract; the runner `capsprom.modeling_pilot_t` with its support measurement; a bounded release on bioserver03.
 - **State.** Nothing was approved or run. No release, gate, dataset, or split changed. No test partition was read.
+
+## R-595 · 2026-12-04 · Pilot S v1: recorded as superseded; its 115 pending fold jobs will not run
+
+- **Request (project owner, 2026-12-04, "Sim, feche a campanha e anote no registro").**
+- **Reason.** Pilot S v1 (S1, S2, S2L; R-400) was paused at 20 of 135 fold jobs to revise S1 (R-401). The revision became pilot S v2 with a learned gain (R-402, R-404, R-408) and then pilot S v3 with a cosine logit (R-412, R-414, R-418); both ran in full and neither was promoted. The 115 pending v1 jobs would only rerun the discarded arms, so they will not run.
+- **Coordinator.** `set-status` accepts only `open` and `paused`; there is no closed campaign status, and `campaign.json` was not edited by hand. `modeling-pilot-s-v1` on bioserver03 stays `paused`, with no live lease (last event: lease closed at 2026-12-01T11:30:19Z); a paused campaign accepts no claim.
+- **Registry.** `modeling-pilot-s-v1-worker-homegpu01-1` keeps status `stopped` and exit code 0; its notes record the supersession and a `superseded_by` field names the pilot S v2 and v3 worker entries.
+- **State.** No job ran. No contract, release, gate, dataset, or split changed. No test partition was read.
