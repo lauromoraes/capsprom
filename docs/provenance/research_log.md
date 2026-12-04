@@ -15420,3 +15420,11 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Check.** `check_pilot_release` refuses the draft ("does not open training") and accepts a copy with only `training_enabled` set to true.
 - **Pending.** Owner authorization, then the dry check on the host and the launch.
 - **State.** Nothing was sent or run. No release was authorized. No dataset or split changed. No test partition was read.
+
+## R-599 · 2026-12-04 · SparseCapsProm pilot (pilot T) bioserver03 release authorized
+
+- **Decision (project owner, 2026-12-04, "Autorizar e lançar").** Authorize the release drafted in R-598 and launch pilot T on bioserver03.
+- **Release.** `configs/modeling_pilot_t_v1_release_v1.yaml` 1.0.0 changed only in its authorization fields: status `authorized`, `training_enabled` true, `test_evaluation_enabled` false. It still targets the contract `eaa04b10…` (LF, the committed blob) and the runner commit `28d6077`; scope, data, and operations are those of R-598.
+- **Host before launch.** The RTX 3060 was idle (no compute process; the symmetry pilot ended in R-593). The environment `capsprom-py313-torch2130-cu126` exists under `/mnt/nupeb/dprom/envs`, and the run folder did not exist yet.
+- **Next.** Send the commit holding this release as an LF git archive, copy the six data files on the host from the G3 study copy, run the dry check, then launch and register the job.
+- **State.** Nothing was sent or run yet. No dataset or split changed. No test partition was read.

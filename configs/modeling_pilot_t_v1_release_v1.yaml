@@ -1,16 +1,18 @@
 # Training release for configs/modeling_pilot_t_v1.yaml (pilot T, SparseCapsProm, on
-# bioserver03; logs R-594, R-596, R-597, R-598). Once authorized it opens only the pilot's
+# bioserver03; logs R-594, R-596, R-597, R-598, R-599). Once authorized it opens only the pilot's
 # training gate, through scripts/run_modeling_pilot_t.py run --release <this file>.
 # capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and
 # refuses any release that opens another gate as well. The pilot config keeps
 # training_enabled false, and its hash pins the design.
-# DRAFT (R-598): not authorized; training_enabled stays false.
+# Authorized (R-599): training_enabled is open for this release only.
 release:
   name: modeling-pilot-t-v1-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-04'
+  authorization_source: explicit_owner_instruction "Autorizar e lançar" (authorize, dry check, launch; R-599)
   drafted_on: '2026-12-04'
-  research_log: R-598
+  research_log: R-598, R-599
 
 scope:
   pilot_config: configs/modeling_pilot_t_v1.yaml
@@ -113,5 +115,5 @@ analysis_after_return: >-
   test partition; no score is reported as performance.
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
   test_evaluation_enabled: false
