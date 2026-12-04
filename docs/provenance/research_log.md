@@ -14850,3 +14850,15 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Decision (project owner, 2026-12-04, "Yes, extend").** Rule 3 of `docs/regulondb_license_compliance.md` now covers pilot W (`configs/modeling_pilot_w_v1.yaml`) on the same terms as pilot U (R-558): only the training-partition rows of `cnnprom-ecoli-sigma70.orig-common-v1` may go to homegpu01, and no acquired RegulonDB file goes there.
 - **Release.** `configs/modeling_pilot_w_v1_release_v1.yaml` records the extension; the open item of R-570 is closed. The release is still a draft, and `training_enabled` is false.
 - **State.** Nothing sent to homegpu01, nothing trained.
+
+## R-572 · 2026-12-04 · Pilot W: release authorized
+
+- **Authorization (project owner, 2026-12-04, "Authorize and launch").** `configs/modeling_pilot_w_v1_release_v1.yaml` is now authorized, with `training_enabled` true. It targets the approved contract (`a20bc266…`) and opens no other gate. `check_pilot_release` accepts it; `tests/test_modeling_pilot_w_v1.py` checks that.
+- **Host.** At authorization, homegpu01 ran no job: GPU at 0%, no pilot process. Pilot U ended in R-565.
+- **Next.** In this order:
+  1. Send this commit as an LF git archive, then the six data files, with hashes checked.
+  2. Run the dry check on the host, with a GPU forward and backward pass per arm and lock.
+  3. Launch `prepare` and `run`, and register the job.
+
+  The launch gets its own entry.
+- **State.** No run yet. The test step stays closed (R-442).
