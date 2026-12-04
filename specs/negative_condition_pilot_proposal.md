@@ -1,0 +1,187 @@
+# Negative-condition transfer matrix (proposal, data pilot X)
+
+## Status
+
+Drafted 2026-12-04 at the owner's request (R-579), from the side-chat decisions of
+2026-12-04 on negative-control conditions. Nothing here is approved, versioned, built, or run.
+
+Owner decisions of 2026-12-04 (side chat), carried here unchanged:
+
+- a training condition that combines the genomic GC-matched controls with
+  DeePromoter-style self-composition negatives (`dp_selfcomp`) is worth a pilot;
+- all four further candidate conditions of section 3 are included, the motif pair among
+  them;
+- the `multi_negative` weights of `specs/negative_control_protocol.md` stay as written
+  (section 4);
+- hard-negative mining, cross-organism negatives, and `antisense_locus` are set aside
+  (section 8).
+
+The design direction and the condition list are approved. No contract, build, code, or run
+is. A data change needs a new versioned build and contract
+(`specs/data_provenance_policy.md`); every gate stays closed until the owner answers
+section 9.
+
+## 1. Question
+
+The first two exploratory rounds (R-564, and the substitution-negatives round of 2026-12-04,
+logged as R-582) found that **negative types do not transfer**: a
+k-mer model trained on source negatives reaches AUROC 0.52 on `dp_selfcomp` and 0.50 on the
+mononucleotide shuffle, and GC alone reaches 0.770 on the published DeePromoter negatives
+against 0.500 on `dp_selfcomp` (sd 0.006 over 13 datasets).
+
+Pilot X asks: **what does a model trained under one negative condition score on every
+other?** The object of interest is the full train-by-test matrix, not any single number.
+
+## 2. Training arms
+
+Four arms, at the G3 lock with F1, on the pilot R trio:
+
+| Arm | Training negatives | Role |
+| --- | --- | --- |
+| X0 | `source` (the dataset's own negatives) | Anchor; the current protocol |
+| X1 | `genomic_gc_matched` (`recon`, negative-control protocol v2) | Composition-matched genomic control |
+| X2 | `dp_selfcomp` | Composition-neutral self-substitution |
+| X3 | X1 and X2 together, under `multi_negative` | The combined condition the owner asked about |
+
+Training is what costs; panels are inference. Every other condition of section 3 therefore
+enters as an **evaluation panel only**, which gives the whole matrix for the price of four
+trainings. Making a panel into a training arm is a larger and separate commitment.
+
+One generation seed is enough: seed spread of AUROC was at most 0.017 in the second round.
+
+## 3. Evaluation panels
+
+Seven panels per arm:
+
+| Panel | Construction | What it isolates |
+| --- | --- | --- |
+| `source` | The dataset's own negatives | The current reading |
+| `genomic_gc_matched` | Protocol v2 §3 | Genomic context at matched composition |
+| `dp_selfcomp` | The positive cut into 20 blocks, 12 substituted by sampling the positive's own bases | Everything except the positive's own composition |
+| `genomic_offset` | Same replicon and strand as the positive, window slid so the TSS leaves the anchor; distance series ±150, ±300, ±1000 nt | Positional specificity, with genomic context and local composition held |
+| `profile_sampled` | Each position sampled from the per-column base distribution of the training positives | First-order positional composition, and only that |
+| `motif_decoy` | Genomic windows with a strong motif by PWM but no TSS | Motif without promoter |
+| `motif_ablated` | The positive with only the motif hexamer substituted | Promoter without motif |
+
+`motif_decoy` and `motif_ablated` form a 2x2 with the positives and the genomic control, and
+together answer whether the model does more than match a motif. They are the training-side
+counterpart of what `specs/substitution_sensitivity_protocol.md` already reads as
+explainability (E11).
+
+An 81-nt window is disjoint from its positive at any `genomic_offset` shift above 81; the
+±150 step is the smallest in the series for that reason. The value of `genomic_offset` is a
+curve over distance, not one number.
+
+`profile_sampled` needs no genome and no annotation, so it is the cheapest panel of all. It
+completes the null ladder beside GC-matched, mononucleotide shuffle, dinucleotide shuffle
+and `dp_selfcomp`, and isolates why the positional one-hot advantage over k-mers (+0.062 on
+`source`) vanishes on `dp_selfcomp` (+0.009).
+
+## 4. Ratio and loss weight
+
+For X3 the ratio is **1:2 in record count** (one genomic control plus one `dp_selfcomp` per
+positive, since protocol v2 §3.1 fixes exactly one genomic control per positive) but **1:1
+in effective loss weight**: the `multi_negative` rule of
+`specs/negative_control_protocol.md` gives 50% of batch weight to positives and splits the
+remaining 50% equally across negative families, so 50/25/25. The same rule forbids repeating
+the positive once per family. Making the weight 1:2 would change `multi_negative` and needs a
+new protocol version with its own justification; the owner did not ask for that.
+
+## 5. Scope
+
+- **Datasets.** The pilot R trio: CDBProm *C. pneumoniae*, CNNProm *E. coli*, iPro-MP 15
+  *P. putida*.
+- **Motif panels do not cover the trio.** F-203 puts the largest positive-control
+  per-position difference on the -10 box in 23 bacterial datasets, on the TSS in iPro-MP 08,
+  09, 19 and 23, on the TATA region in the two archaea (iPro-MP 11, 21), and on the **-35
+  box in CDBProm *C. pneumoniae***. iPro-MP 15 *P. putida* is one of the five weak-signal
+  datasets of F-203 (largest difference at most 0.19, at 0 to +2), and F-198 also lists it
+  among the four with no TSS signature at index 60 (purine 0.53). So:
+
+  | Dataset | Motif for `motif_decoy` and `motif_ablated` |
+  | --- | --- |
+  | CNNProm *E. coli* | -10 box |
+  | CDBProm *C. pneumoniae* | -35 box (F-203), with -10 as a secondary read |
+  | iPro-MP 15 *P. putida* | **none; no motif panel** |
+
+  The motif panels therefore run on 2 of the 3 datasets. Question 1 of section 9 asks
+  whether to accept that or to change the trio.
+- **`genomic_offset` feasibility.** The machinery exists for all 36 datasets: build config
+  v3 produced every `recon` panel and audit v2 passed all 36 (F-202) using the 100-nt margin
+  around every positive locus and every E9 v4 map TSS. But a fixed offset removes the freedom
+  to re-draw a candidate, so admissibility must be measured per positive and per offset, the
+  way F-195 measured it for the GC-matched controls. That check reads coordinates only and is
+  cheap. It runs before the panel is built, and its result may cut the distance series.
+- **The four TSS-only and the two archaeal groups** are out of scope here; they matter only
+  if the pilot is ever extended past the trio.
+
+## 6. Reusable code
+
+- **The -10 PWM builder already exists:** `build_pwm` in
+  `src/capsprom/modeling_pilot_u.py:210` (log2 odds, hexamer search at offsets -16 to -8 via
+  `MINUS10_STARTS`), built per fold from training positives only, so it is already fold-safe.
+  `minus10_symmetry` and `minus10_pwms` sit beside it. Both motif panels reuse it; no new
+  motif code is needed for a -10 panel. A -35 panel for *C. pneumoniae* needs its own offset
+  range, which is the only motif code this pilot adds.
+- `dp_selfcomp` generation exists only in `dp_negatives2.py` (`bee3a4cd…`), which is not in
+  the repository. A pilot needs it inside `src/capsprom/`, with the inheritance rule of
+  section 7.
+
+## 7. Leakage rule (the largest risk in the design)
+
+Every condition derived from a positive (`dp_selfcomp`, `motif_ablated`, `profile_sampled`)
+or from its locus (`genomic_offset`) **inherits that positive's homology group and
+partition, and the pair is indivisible.** A `dp_selfcomp` negative keeps about 40% of its
+positive; without this rule any number it produces is leakage, not performance.
+
+## 8. Set aside, with reasons
+
+- **Hard-negative mining** (scan the genome with a first-pass model, keep the top-scoring
+  non-TSS windows): it couples the negative set to a model, so each architecture would get
+  its own set and the comparison would stop being paired. If it is ever used, the mining
+  model must be fixed, single, and declared before any run.
+- **Cross-organism negatives:** the cluster-out transfer design already answers organism
+  generalization.
+- **`antisense_locus`** (same coordinates, opposite strand): ranked below the four chosen
+  conditions because its value overlaps pilot V's orientation work, and F-129 means it is
+  already implicit in the native condition of the CNNProm datasets. If it ever enters, it
+  needs the divergent-TSS exclusion of `specs/strand_label_augmentation_proposal.md` §4
+  (Warman et al. 2021: 19% of *E. coli* TSSs have an opposite-strand TSS at 7 to 25 bp,
+  mostly 18).
+
+## 9. Reading rules
+
+- MCC per panel, never over concatenated panels.
+- The GC-only reference (R-052) and the CDS-only reference (R-211) beside every panel, with
+  a paired bootstrap on shared test indices.
+- The coding and non-coding strata, and the intragenic and intergenic positive split, of
+  R-223.
+- `genomic_offset` is not GC-matched by construction, so its residual GC gap is reported as
+  a diagnostic only (R-066).
+- **Predeclared difficulty order,** so the pilot can confirm or refute it: `profile_sampled`
+  and `dp_selfcomp` hardest for the GC-only model; `genomic_offset` hardest for the full
+  model; `source` easiest. If `genomic_offset` is not hardest for the full model, the signal
+  learned is not positional, which contradicts what the null ladder suggests today.
+- Exploratory. Outside every Holm family of M-16, no p-value, and never used to select a
+  model, a threshold, or a configuration.
+
+## 10. Questions for the owner
+
+1. **Motif scope.** Accept the motif panels on 2 of the 3 trio datasets (section 5), with
+   the -35 box for *C. pneumoniae*, or change the trio to cover all three?
+2. **Distance series.** ±150, ±300, ±1000 nt for `genomic_offset`, subject to the
+   admissibility check?
+3. **Arms.** Accept four training arms with the other four conditions as panels only
+   (section 2), or promote any panel to a training arm?
+4. **Order.** The draft proposes this pilot after pilot W, since both want the GPU.
+5. **Host and budget.** Not estimated. A dry run measures the cost per arm before any gate
+   opens.
+
+## 11. Next steps after approval
+
+1. The per-positive, per-offset admissibility check for `genomic_offset` (coordinates only,
+   no build).
+2. `dp_selfcomp` and `profile_sampled` generation inside `src/capsprom/`, with the
+   inheritance rule of section 7 and its test.
+3. The -35 offset range beside `build_pwm`.
+4. One versioned contract with its own state path, then the build, then the release.

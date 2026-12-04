@@ -13636,6 +13636,50 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** On completion: exit code, 900 of 900 fold jobs, `readout` on the host, and return
   of the plan, the MLflow store and the readout with hashes checked.
 
+## R-515 · 2026-12-03 · Revised residual block code: the stem_residual_variant field
+
+- **What.** The five block variants of `specs/residual_stem_block_v2_proposal.md` (R-465 to
+  R-486) are built by `stem_residual_blocks(filters, count, variant)` in
+  `src/capsprom/models/residual.py`: `post_add` (the R-417 block, unchanged), `identity_start`
+  (no post-add ReLU, Conv_b zero at start), `bottleneck` (1 x 1 down to F/4, kernel 3, 1 x 1 up
+  zero at start), `dilated` (`identity_start` at dilation 2^(i-1) in block i), and `bn_branch`
+  (batch normalization after each branch convolution, the last one with gamma zero at start).
+- **Wiring.** A `stem_residual_variant` field in `CapsPromConfig` and `CnnPromLayeredConfig`,
+  default `post_add`, dropped from the state payload at the default, so every existing contract
+  and state hash stays valid. A variant other than `post_add` needs B > 0, so every model that
+  refuses B > 0 refuses it too. The D3 matched CNN copies the variant of its CapsProm
+  configuration; the recon runner path (`model_contract`, `_canonical_training_config`) carries
+  it when a base configuration names it.
+- **Checks.** `tests/test_residual_stem_variants.py`: the s20 and s47 totals at B = 2 equal
+  section 2 of the proposal for all five variants, the four new variants return their input at
+  start and still get gradients, the dilations, B = 0 and `post_add` bit for bit, the refusals,
+  and the payload. `make check`: 1159 passed, 1 skipped.
+- **Next.** The contract of the residual pilot v2
+  (`configs/capsprom_global_recon_residual_pilot_v2.yaml`), on the protocol kept by R-497 and
+  R-504 with F1, once the owner asks.
+
+## R-516 · 2026-12-03 · Strong weight decay pilot (AdamW, v2) contract drafted
+
+- **Request (project owner, 2026-12-03, "Decay forte").** A successor to the weight decay pilot
+  (AdamW) for the decay values R-497 left untested.
+- **Contract.** `configs/capsprom_weight_decay_pilot_v2.yaml` 0.1.0, status `draft`, every gate
+  closed; `tests/test_capsprom_weight_decay_pilot_v2.py` checks the pins, that only the decay
+  values and the host change from v1, and the closed gates.
+  - Arms: Adam (control) against AdamW at 0.03, 0.1, and 0.3, decay on every trainable
+    parameter; 72 fits. The values are a draft choice for the owner: half-decade steps above
+    v1's largest value, through the usual AdamW range and one value past it.
+  - Unchanged from v1: the recon pilot trio, fold 0, seeds 42 to 44, s20 and s47 at B = 0 with
+    F1, the epoch rule (50, patience 15), and the decision rule.
+  - Host: homegpu01, about 45 min, rough. The control is rerun there, so every pair shares one
+    host and no v1 fit is reused. The trio's rows (none RegulonDB-derived) are copied there
+    again from bioserver03, hash-checked.
+- **Expected effect, rough.** At s20's rate over 25 epochs, decay alone shrinks the weights by
+  about 65 % on P. putida at 0.3, but only about 6 % on C. pneumoniae, which makes about 16
+  updates per epoch. The small datasets stay weakly decayed at every value; a decay scaled to
+  the number of updates is not part of this draft.
+- **Pending.** The owner's approval, the runner change (it fixes v1's arms; v2 needs the arms
+  read from the contract) with its test, and a bounded release for homegpu01. No run exists.
+
 ## R-517 · 2026-12-03 · Training loss does not flag a late start under F1
 
 - **Request (project owner, 2026-12-03).** Check whether the training loss, which the final
@@ -13665,27 +13709,32 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Artifacts.** The script `loss_late.py` is in the session scratchpad, outside the
   repository, with a copy in `/tmp` on bioserver03.
 
-## R-515 · 2026-12-03 · Revised residual block code: the stem_residual_variant field
+## R-518 · 2026-12-03 · Strong weight decay pilot (AdamW, v2) contract approved
 
-- **What.** The five block variants of `specs/residual_stem_block_v2_proposal.md` (R-465 to
-  R-486) are built by `stem_residual_blocks(filters, count, variant)` in
-  `src/capsprom/models/residual.py`: `post_add` (the R-417 block, unchanged), `identity_start`
-  (no post-add ReLU, Conv_b zero at start), `bottleneck` (1 x 1 down to F/4, kernel 3, 1 x 1 up
-  zero at start), `dilated` (`identity_start` at dilation 2^(i-1) in block i), and `bn_branch`
-  (batch normalization after each branch convolution, the last one with gamma zero at start).
-- **Wiring.** A `stem_residual_variant` field in `CapsPromConfig` and `CnnPromLayeredConfig`,
-  default `post_add`, dropped from the state payload at the default, so every existing contract
-  and state hash stays valid. A variant other than `post_add` needs B > 0, so every model that
-  refuses B > 0 refuses it too. The D3 matched CNN copies the variant of its CapsProm
-  configuration; the recon runner path (`model_contract`, `_canonical_training_config`) carries
-  it when a base configuration names it.
-- **Checks.** `tests/test_residual_stem_variants.py`: the s20 and s47 totals at B = 2 equal
-  section 2 of the proposal for all five variants, the four new variants return their input at
-  start and still get gradients, the dilations, B = 0 and `post_add` bit for bit, the refusals,
-  and the payload. `make check`: 1159 passed, 1 skipped.
-- **Next.** The contract of the residual pilot v2
-  (`configs/capsprom_global_recon_residual_pilot_v2.yaml`), on the protocol kept by R-497 and
-  R-504 with F1, once the owner asks.
+- **Approval (project owner, 2026-12-03, "Aprovo").** The strong weight decay pilot (AdamW,
+  v2), `configs/capsprom_weight_decay_pilot_v2.yaml` (`f8ead1c7…`), drafted in R-516, is
+  approved as drafted, including the three decay values (0.03, 0.1, 0.3) and homegpu01 as host.
+- **State.** Status `design_approved_execution_blocked`; `owner_design_approval` is true, and
+  training and test evaluation stay closed. No state file exists, so the hash above is the
+  approved version.
+- **Next.** The runner change (arms read from the contract) with its test, then a bounded
+  release for homegpu01 with the copy of the trio's rows and a dry check. No run exists.
+
+## R-519 · 2026-12-03 · homegpu01 cleared of old campaign copies
+
+- **Decision (project owner, 2026-12-03, "pode apagar se estiverem lá", then "pode apagar as
+  outras também").** Old run copies on homegpu01 were deleted; no project process was running.
+  - `~/capsprom_worker/capsprom-stem-norm-pilot-v1` (16 GB: snapshot, training rows,
+    checkpoints), left after the stem normalization pilot (N0, F1) readout (R-485).
+  - `~/capsprom_runs/efficient_capsprom_local_study_v1` (10 GB; R-450).
+  - `~/capsprom_runs/capsprom_global_recon_residual_pilot_v1` (1.5 GB; R-460, R-462).
+  - `~/capsprom_worker/modeling-pilot-s-v1`, `-v2`, `-v3` (1.7 GB together).
+- **Basis.** Each campaign is complete and its results were returned to the coordinator or the
+  workstation, as recorded in the cited entries; no copy was compared file by file before
+  deletion. Free space on the WSL disk went from 911 GB to 940 GB.
+- **Kept.** `~/capsprom_worker/jobs`, `~/capsprom_worker/synthetic-check-1`, `~/install`
+  (wheels and frozen list), and the Conda environment. A later pilot on homegpu01 copies the
+  rows it needs again, hash-checked, in its release.
 
 ## R-520 · 2026-12-03 · Routing diagnostic: coupling stays soft and routing does not shrink the gradient
 
@@ -13729,55 +13778,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   and in the session scratchpad, outside the repository. There is no entry in
   `manifests/remote_jobs.json` (a short interactive job).
 
-## R-519 · 2026-12-03 · homegpu01 cleared of old campaign copies
-
-- **Decision (project owner, 2026-12-03, "pode apagar se estiverem lá", then "pode apagar as
-  outras também").** Old run copies on homegpu01 were deleted; no project process was running.
-  - `~/capsprom_worker/capsprom-stem-norm-pilot-v1` (16 GB: snapshot, training rows,
-    checkpoints), left after the stem normalization pilot (N0, F1) readout (R-485).
-  - `~/capsprom_runs/efficient_capsprom_local_study_v1` (10 GB; R-450).
-  - `~/capsprom_runs/capsprom_global_recon_residual_pilot_v1` (1.5 GB; R-460, R-462).
-  - `~/capsprom_worker/modeling-pilot-s-v1`, `-v2`, `-v3` (1.7 GB together).
-- **Basis.** Each campaign is complete and its results were returned to the coordinator or the
-  workstation, as recorded in the cited entries; no copy was compared file by file before
-  deletion. Free space on the WSL disk went from 911 GB to 940 GB.
-- **Kept.** `~/capsprom_worker/jobs`, `~/capsprom_worker/synthetic-check-1`, `~/install`
-  (wheels and frozen list), and the Conda environment. A later pilot on homegpu01 copies the
-  rows it needs again, hash-checked, in its release.
-
-## R-516 · 2026-12-03 · Strong weight decay pilot (AdamW, v2) contract drafted
-
-- **Request (project owner, 2026-12-03, "Decay forte").** A successor to the weight decay pilot
-  (AdamW) for the decay values R-497 left untested.
-- **Contract.** `configs/capsprom_weight_decay_pilot_v2.yaml` 0.1.0, status `draft`, every gate
-  closed; `tests/test_capsprom_weight_decay_pilot_v2.py` checks the pins, that only the decay
-  values and the host change from v1, and the closed gates.
-  - Arms: Adam (control) against AdamW at 0.03, 0.1, and 0.3, decay on every trainable
-    parameter; 72 fits. The values are a draft choice for the owner: half-decade steps above
-    v1's largest value, through the usual AdamW range and one value past it.
-  - Unchanged from v1: the recon pilot trio, fold 0, seeds 42 to 44, s20 and s47 at B = 0 with
-    F1, the epoch rule (50, patience 15), and the decision rule.
-  - Host: homegpu01, about 45 min, rough. The control is rerun there, so every pair shares one
-    host and no v1 fit is reused. The trio's rows (none RegulonDB-derived) are copied there
-    again from bioserver03, hash-checked.
-- **Expected effect, rough.** At s20's rate over 25 epochs, decay alone shrinks the weights by
-  about 65 % on P. putida at 0.3, but only about 6 % on C. pneumoniae, which makes about 16
-  updates per epoch. The small datasets stay weakly decayed at every value; a decay scaled to
-  the number of updates is not part of this draft.
-- **Pending.** The owner's approval, the runner change (it fixes v1's arms; v2 needs the arms
-  read from the contract) with its test, and a bounded release for homegpu01. No run exists.
-
-## R-518 · 2026-12-03 · Strong weight decay pilot (AdamW, v2) contract approved
-
-- **Approval (project owner, 2026-12-03, "Aprovo").** The strong weight decay pilot (AdamW,
-  v2), `configs/capsprom_weight_decay_pilot_v2.yaml` (`f8ead1c7…`), drafted in R-516, is
-  approved as drafted, including the three decay values (0.03, 0.1, 0.3) and homegpu01 as host.
-- **State.** Status `design_approved_execution_blocked`; `owner_design_approval` is true, and
-  training and test evaluation stay closed. No state file exists, so the hash above is the
-  approved version.
-- **Next.** The runner change (arms read from the contract) with its test, then a bounded
-  release for homegpu01 with the copy of the trio's rows and a dry check. No run exists.
-
 ## R-521 · 2026-12-03 · Strong weight decay pilot (AdamW, v2): runner reads the arms from the contract
 
 - **Request (project owner, 2026-12-03, "Sim, implemente").** The runner change that R-518 left
@@ -13794,6 +13794,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   change is needed; it is not edited, and this entry records the change.
 - **Next.** A bounded release for homegpu01 with the copy of the trio's rows from bioserver03
   (they were deleted there, R-519), hash-checked, and a dry check. No run exists.
+
+## R-522 · 2026-12-03 · Dropout pilot contract drafted
+
+- **Request (project owner, 2026-12-03, "Rascunhe um piloto de dropout").** No model in the
+  project uses dropout (no match in `src/capsprom/`; `dropout: none` in the CNN global studies;
+  CNNProm decision D6). The only regularization is early stopping and, under test, AdamW decay.
+- **Contract.** `configs/capsprom_dropout_pilot_v1.yaml` 0.1.0, status `draft`, every gate
+  closed; `tests/test_capsprom_dropout_pilot_v1.py` checks the pins, that the design matches the
+  strong weight decay pilot (v2) except the arms, and the closed gates.
+  - Arms: no dropout (control) against `Dropout2d` on the stem output at 0.1, 0.2, and 0.3;
+    72 fits on the recon pilot trio, fold 0, seeds 42 to 44, s20 and s47 at B = 0 with F1.
+  - Draft choices for the owner: the placement (whole filter maps dropped before the primary
+    capsules; none on the capsules, whose lengths carry the class score) and the three values.
+  - Decision rule of the weight decay pilots. Also reported: the MCC drop 15 epochs after the
+    best epoch (the mild overfitting of R-498) and the late starts per arm (R-509).
+  - Host homegpu01, about 45 min, rough. It runs after the strong weight decay pilot; if that
+    pilot's value is adopted, this contract is redrafted on it before approval.
+- **Pending.** The owner's approval, the code (a `stem_dropout` field dropped from the payload
+  at 0.0, the layer, a runner) with tests, and a release. No run exists.
 
 ## R-523 · 2026-12-03 · Pilot R: two corrections to the R-430 RC diagnostic (check, no training)
 
@@ -13838,6 +13857,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Pending.** The owner's authorization; then the transfer, the dry check, the registry entry,
   and the launch. No run exists.
 
+## R-525 · 2026-12-03 · Dropout pilot contract approved
+
+- **Approval (project owner, 2026-12-03, "Aprovo").** The dropout pilot,
+  `configs/capsprom_dropout_pilot_v1.yaml` (`7cd9a6c3…`), drafted in R-522, is approved as
+  drafted, including the placement (`Dropout2d` on the stem output, none on the capsules) and
+  the three values (0.1, 0.2, 0.3).
+- **State.** Status `design_approved_execution_blocked`; `owner_design_approval` is true, and
+  training and test evaluation stay closed. No state file exists. The contract's order still
+  holds: it runs after the strong weight decay pilot (v2), and is redrafted, with a new
+  approval, if that pilot's decay value is adopted.
+- **Next.** The code (`stem_dropout` field, the layer, a runner) with tests, then a release
+  for homegpu01. No run exists.
+
 ## R-526 · 2026-12-03 · Strong weight decay pilot (AdamW, v2): release authorized and launched on homegpu01
 
 - **Authorization (project owner, 2026-12-03, "Autorizo e lance").** Release
@@ -13872,38 +13904,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Decision: Adam with no decay stays.** No decay value is proposed for the protocol. Together with the weight decay pilot (R-497), decay from 1e-4 to 0.3 shows no effect beyond seed noise on this trio.
 - **Pattern, exploratory.** The cell differences grow with the decay but change sign with the dataset: at 0.3, C. pneumoniae loses (s20 −0.015, s47 −0.008), while S. typhimurium at s47 (+0.008) and P. putida (+0.001 to +0.003) gain. Strong decay seems to hurt the smallest set (321 + 321 rows) more than it helps the larger ones. Three seeds on fold 0 cannot separate this from noise.
 - **Host copies.** The run folder on homegpu01 keeps the checkpoints and the trio's rows; the rows may serve the dropout pilot, which may now start on that host.
-
-## R-522 · 2026-12-03 · Dropout pilot contract drafted
-
-- **Request (project owner, 2026-12-03, "Rascunhe um piloto de dropout").** No model in the
-  project uses dropout (no match in `src/capsprom/`; `dropout: none` in the CNN global studies;
-  CNNProm decision D6). The only regularization is early stopping and, under test, AdamW decay.
-- **Contract.** `configs/capsprom_dropout_pilot_v1.yaml` 0.1.0, status `draft`, every gate
-  closed; `tests/test_capsprom_dropout_pilot_v1.py` checks the pins, that the design matches the
-  strong weight decay pilot (v2) except the arms, and the closed gates.
-  - Arms: no dropout (control) against `Dropout2d` on the stem output at 0.1, 0.2, and 0.3;
-    72 fits on the recon pilot trio, fold 0, seeds 42 to 44, s20 and s47 at B = 0 with F1.
-  - Draft choices for the owner: the placement (whole filter maps dropped before the primary
-    capsules; none on the capsules, whose lengths carry the class score) and the three values.
-  - Decision rule of the weight decay pilots. Also reported: the MCC drop 15 epochs after the
-    best epoch (the mild overfitting of R-498) and the late starts per arm (R-509).
-  - Host homegpu01, about 45 min, rough. It runs after the strong weight decay pilot; if that
-    pilot's value is adopted, this contract is redrafted on it before approval.
-- **Pending.** The owner's approval, the code (a `stem_dropout` field dropped from the payload
-  at 0.0, the layer, a runner) with tests, and a release. No run exists.
-
-## R-525 · 2026-12-03 · Dropout pilot contract approved
-
-- **Approval (project owner, 2026-12-03, "Aprovo").** The dropout pilot,
-  `configs/capsprom_dropout_pilot_v1.yaml` (`7cd9a6c3…`), drafted in R-522, is approved as
-  drafted, including the placement (`Dropout2d` on the stem output, none on the capsules) and
-  the three values (0.1, 0.2, 0.3).
-- **State.** Status `design_approved_execution_blocked`; `owner_design_approval` is true, and
-  training and test evaluation stay closed. No state file exists. The contract's order still
-  holds: it runs after the strong weight decay pilot (v2), and is redrafted, with a new
-  approval, if that pilot's decay value is adopted.
-- **Next.** The code (`stem_dropout` field, the layer, a runner) with tests, then a release
-  for homegpu01. No run exists.
 
 ## R-528 · 2026-12-03 · Dropout pilot code implemented
 
@@ -14085,6 +14085,24 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   zero, the diagnose step), then a versioned contract and a release.
 - **State.** No code, contract, gate, run, or result changed.
 
+## R-536 · 2026-12-03 · Revised residual block: no dropout in the branch
+
+- **Decision (project owner, 2026-12-03, after the question "Faz sentido usar dropout no bloco
+  residual?").** The block pilot (residual pilot v2) has no dropout inside the residual branch.
+  Recorded as question 6 of `specs/residual_stem_block_v2_proposal.md` and in its section 2.
+- **Why.** Dropout before batch normalization shifts the variance that `bn_branch` learns; the
+  zero-start variants pass almost nothing through the branch early on; stochastic depth needs
+  many more blocks than B = 2; and with a noise floor near 0.01 and three seeds, a dropout axis
+  would multiply the arms without the resolution to read it.
+- **Relation to the dropout pilot.** Dropout of the stem output (`Dropout2d` at 0.1 to 0.3,
+  B = 0) is tested apart by the dropout pilot (R-522 to R-534), launched on homegpu01. If it
+  adopts stem dropout, the block pilot carries it in every arm, as it carries the training
+  protocol. Branch dropout returns only in a successor, and only if the block pilot shows the
+  larger variants losing on the small datasets while neither the strong weight decay pilot nor
+  the dropout pilot fixes it.
+- **Order.** The block pilot contract is drafted after the strong weight decay pilot readout
+  and, by this decision, after the dropout pilot readout too.
+
 ## R-537 · 2026-12-03 · Pilot U: model code and tests
 
 - **Request (project owner, 2026-12-03, "Implemente o código e os testes da seção 7").**
@@ -14148,23 +14166,27 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   between a refit at the locks and a new search under a new contract; the test step stays
   closed until those fits exist (R-442). Nothing has been changed in the protocol yet.
 
-## R-536 · 2026-12-03 · Revised residual block: no dropout in the branch
+## R-539 · 2026-12-03 · G3 refit at the locks under F1 at twice the rate: contract drafted
 
-- **Decision (project owner, 2026-12-03, after the question "Faz sentido usar dropout no bloco
-  residual?").** The block pilot (residual pilot v2) has no dropout inside the residual branch.
-  Recorded as question 6 of `specs/residual_stem_block_v2_proposal.md` and in its section 2.
-- **Why.** Dropout before batch normalization shifts the variance that `bn_branch` learns; the
-  zero-start variants pass almost nothing through the branch early on; stochastic depth needs
-  many more blocks than B = 2; and with a noise floor near 0.01 and three seeds, a dropout axis
-  would multiply the arms without the resolution to read it.
-- **Relation to the dropout pilot.** Dropout of the stem output (`Dropout2d` at 0.1 to 0.3,
-  B = 0) is tested apart by the dropout pilot (R-522 to R-534), launched on homegpu01. If it
-  adopts stem dropout, the block pilot carries it in every arm, as it carries the training
-  protocol. Branch dropout returns only in a successor, and only if the block pilot shows the
-  larger variants losing on the small datasets while neither the strong weight decay pilot nor
-  the dropout pilot fixes it.
-- **Order.** The block pilot contract is drafted after the strong weight decay pilot readout
-  and, by this decision, after the dropout pilot readout too.
+- **Decision (project owner, 2026-12-03, "Refit at the locks").** After the F1 learning-rate
+  pilot proposed twice the lock rate (R-538), the owner chose a refit of the 36 G3 locks over
+  a new search under F1.
+- **Contract.** `configs/capsprom_g3_local_final_v2.yaml`, version 0.1.0, drafted and awaiting
+  approval. It repeats the epoch selection and final fits of
+  `configs/capsprom_g3_local_final_v1.yaml` (R-305, R-306) with two changes in every inner
+  and final fit: vote_scaling inverse_sqrt (F1, R-485) and twice each lock's learning rate
+  (R-538). Locks, other hyperparameters, data, inner folds, run seeds, rule A, 50 epochs,
+  patience 15 and final-fit strategy A stay as in v1. It pins both pilot contracts and
+  readouts and supersedes v1, whose final models are not evaluated on test.
+- **Plan.** 1,800 inner fits and 360 final fits on bioserver03 in a new run folder, about 10
+  to 15 h, rough. A descriptive comparison with v1 (late starts, collapses, median best
+  epoch) is reported; nothing is selected from it.
+- **Open questions for the owner.** (1) Keep the v1 run seeds or use new ones. (2) Confirm
+  that the refit does not wait for the pilots of the global line (dropout, revised residual
+  block, U, V). (3) Keep the superseded v1 final models on bioserver03 or remove them once
+  v2 exists.
+- **State.** Every gate is closed. No code, release or run exists. The test step stays
+  closed (R-442).
 
 ## R-540 · 2026-12-03 · Dropout pilot: complete and read out; no dropout stays
 
@@ -14193,28 +14215,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Consequence.** With R-527, neither strong decay nor stem dropout changes the protocol. The
   residual block pilot v2 carries no dropout (R-536). Its protocol question left open is the
   F1 learning-rate proposal (R-538, R-539), an owner decision.
-
-## R-539 · 2026-12-03 · G3 refit at the locks under F1 at twice the rate: contract drafted
-
-- **Decision (project owner, 2026-12-03, "Refit at the locks").** After the F1 learning-rate
-  pilot proposed twice the lock rate (R-538), the owner chose a refit of the 36 G3 locks over
-  a new search under F1.
-- **Contract.** `configs/capsprom_g3_local_final_v2.yaml`, version 0.1.0, drafted and awaiting
-  approval. It repeats the epoch selection and final fits of
-  `configs/capsprom_g3_local_final_v1.yaml` (R-305, R-306) with two changes in every inner
-  and final fit: vote_scaling inverse_sqrt (F1, R-485) and twice each lock's learning rate
-  (R-538). Locks, other hyperparameters, data, inner folds, run seeds, rule A, 50 epochs,
-  patience 15 and final-fit strategy A stay as in v1. It pins both pilot contracts and
-  readouts and supersedes v1, whose final models are not evaluated on test.
-- **Plan.** 1,800 inner fits and 360 final fits on bioserver03 in a new run folder, about 10
-  to 15 h, rough. A descriptive comparison with v1 (late starts, collapses, median best
-  epoch) is reported; nothing is selected from it.
-- **Open questions for the owner.** (1) Keep the v1 run seeds or use new ones. (2) Confirm
-  that the refit does not wait for the pilots of the global line (dropout, revised residual
-  block, U, V). (3) Keep the superseded v1 final models on bioserver03 or remove them once
-  v2 exists.
-- **State.** Every gate is closed. No code, release or run exists. The test step stays
-  closed (R-442).
 
 ## R-541 · 2026-12-03 · Twice the learning rate adopted for the global base configurations s20 and s47
 
@@ -14272,6 +14272,33 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `final_fits_enabled` and `test_evaluation_enabled` stay false. The test step stays closed
   (R-442).
 
+## R-545 · 2026-12-03 · Pilot U: contract drafted
+
+- **Request (project owner, 2026-12-03, "Redija o contrato do piloto U").**
+  `configs/modeling_pilot_u_v1.yaml`, version 0.1.0, drafted from
+  `specs/oriented_rc_capsule_proposal.md` with the owner decisions of R-535, on the form of
+  the pilot R contract. Status `drafted_awaiting_owner_approval`; every gate is closed.
+- **Design.** The pilot R trio at its G3 locks (trials 34, 33, 28); arms U0 (lock), U1 (pilot
+  R's R2), U2 (signed head, `b = 8`, oriented bias) and U3 (U2 with `β = 0`); seeds 42 to 46;
+  300 fits on bioserver03, about 2.3 h, rough. Odd primary channels are rounded up for the RC
+  arms, as in pilot R. Sizes are reported, not matched: U2 has 0.50 to 0.54 of the lock's
+  parameters, 16 more than U3.
+- **Training changes in every arm.** F1 (R-485) and twice each lock's learning rate, as in the
+  G3 refit v2 (R-538, R-544): 0.0014046, 0.0013024 and 0.0012018.
+- **Readings and rule.** Primary U2 − U1; secondary U2 − U3, U1 − U0, collapses and late
+  starts per arm. The diagnostics of spec section 5, including the −10 symmetry diagnostic,
+  whose PWM is built from training rows before any validation label is read. Decision rule of
+  spec section 6 with δ = 0.01; nothing is promoted to the lock.
+- **Open questions for the owner.**
+  1. Rate. R-541 lists pilots U and V with the global line (s20, s47), but pilot U runs the
+     local locks; the draft doubles each lock's rate instead.
+  2. The threshold for "`||β||` near 0", left open in the spec; the draft sets a median
+     below 0.05.
+  3. The order against the G3 refit v2 on the same host. The draft forbids sharing the GPU.
+- **Checks.** `tests/test_modeling_pilot_u_v1.py` covers the pins, the doubled rates, the arm
+  sizes against the models and the closed gates.
+- **State.** No runner, release or run exists. The test step stays closed (R-442).
+
 ## R-546 · 2026-12-03 · G3 refit driver implemented
 
 - **What.** `configs/capsprom_g3_local_final_v2.yaml` (R-544) runs through the stage-3
@@ -14301,33 +14328,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `make check` passed: 1,211 tests, 1 skipped.
 - **State.** No release and no run exist. The epoch selection, final-fit and test gates
   stay closed (R-442).
-
-## R-545 · 2026-12-03 · Pilot U: contract drafted
-
-- **Request (project owner, 2026-12-03, "Redija o contrato do piloto U").**
-  `configs/modeling_pilot_u_v1.yaml`, version 0.1.0, drafted from
-  `specs/oriented_rc_capsule_proposal.md` with the owner decisions of R-535, on the form of
-  the pilot R contract. Status `drafted_awaiting_owner_approval`; every gate is closed.
-- **Design.** The pilot R trio at its G3 locks (trials 34, 33, 28); arms U0 (lock), U1 (pilot
-  R's R2), U2 (signed head, `b = 8`, oriented bias) and U3 (U2 with `β = 0`); seeds 42 to 46;
-  300 fits on bioserver03, about 2.3 h, rough. Odd primary channels are rounded up for the RC
-  arms, as in pilot R. Sizes are reported, not matched: U2 has 0.50 to 0.54 of the lock's
-  parameters, 16 more than U3.
-- **Training changes in every arm.** F1 (R-485) and twice each lock's learning rate, as in the
-  G3 refit v2 (R-538, R-544): 0.0014046, 0.0013024 and 0.0012018.
-- **Readings and rule.** Primary U2 − U1; secondary U2 − U3, U1 − U0, collapses and late
-  starts per arm. The diagnostics of spec section 5, including the −10 symmetry diagnostic,
-  whose PWM is built from training rows before any validation label is read. Decision rule of
-  spec section 6 with δ = 0.01; nothing is promoted to the lock.
-- **Open questions for the owner.**
-  1. Rate. R-541 lists pilots U and V with the global line (s20, s47), but pilot U runs the
-     local locks; the draft doubles each lock's rate instead.
-  2. The threshold for "`||β||` near 0", left open in the spec; the draft sets a median
-     below 0.05.
-  3. The order against the G3 refit v2 on the same host. The draft forbids sharing the GPU.
-- **Checks.** `tests/test_modeling_pilot_u_v1.py` covers the pins, the doubled rates, the arm
-  sizes against the models and the closed gates.
-- **State.** No runner, release or run exists. The test step stays closed (R-442).
 
 ## R-547 · 2026-12-03 · G3 refit: epoch-selection release drafted
 
@@ -14361,6 +14361,17 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** The launch on bioserver03 follows the release. The snapshot is this commit, sent
   as an LF git archive.
 
+## R-549 · 2026-12-03 · Pilot U contract: owner answer on the learning rate
+
+- **Answer (project owner, 2026-12-03, "SIM").** Pilot U runs the local G3 locks of the pilot
+  R trio (R-535), so every arm takes twice each lock's learning rate, as in the G3 refit v2
+  (R-538, R-544). The s20 and s47 rates that R-541 lists for pilots U and V belong to the
+  global line and do not apply to pilot U. Recorded under `owner_answers` in
+  `configs/modeling_pilot_u_v1.yaml` (draft, R-545).
+- **Still open.** The threshold for "`||β||` near 0" (the owner asked for a closer look at the
+  options) and the host and order against the G3 refit v2 on bioserver03.
+- **State.** The contract is still at 0.1.0 and not approved; every gate is closed.
+
 ## R-550 · 2026-12-03 · G3 refit: epoch selection launched on bioserver03
 
 - **Snapshot.** Commit `3745225`, which authorized the release (R-548), was exported as an LF
@@ -14383,17 +14394,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - return the plan, the MLflow store and the per-fold state files, with hashes checked;
   - log the selected epochs and the descriptive comparison with v1;
   - draft the final-fit release.
-
-## R-549 · 2026-12-03 · Pilot U contract: owner answer on the learning rate
-
-- **Answer (project owner, 2026-12-03, "SIM").** Pilot U runs the local G3 locks of the pilot
-  R trio (R-535), so every arm takes twice each lock's learning rate, as in the G3 refit v2
-  (R-538, R-544). The s20 and s47 rates that R-541 lists for pilots U and V belong to the
-  global line and do not apply to pilot U. Recorded under `owner_answers` in
-  `configs/modeling_pilot_u_v1.yaml` (draft, R-545).
-- **Still open.** The threshold for "`||β||` near 0" (the owner asked for a closer look at the
-  options) and the host and order against the G3 refit v2 on bioserver03.
-- **State.** The contract is still at 0.1.0 and not approved; every gate is closed.
 
 ## R-551 · 2026-12-03 · Pilot U contract: owner choice of the β guard
 
@@ -14711,6 +14711,34 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   Still a draft with every gate closed. Questions 3 to 5 are open.
 - **State.** No release, gate, dataset or split changed. Nothing was trained. The refit v2 GPU run was not touched.
 
+## R-564 · 2026-12-03 · Exploratory check of DeePromoter-style substitution negatives
+
+- **Question (project owner, 2026-12-03, side chat).** Are positive-derived substitution negatives, as in DeePromoter (Oubounyt et al., 2019), relevant enough to justify a negative-construction protocol for promoter identification?
+- **Setting.** Local machine, CPU only. CNNProm *E. coli*, grouped build v3 (`records.csv`, `5b565b9f…`), train partition only (671 positives, 2,400 source negatives), cross-validation over the grouped folds `train:k`. The test partition was not read. One seed (13). Script `dp_negatives.py` (`3c545ed8…`), not in the repository.
+- **Negative sets.** Each generated negative inherits the fold of its positive.
+  - `source`: the build's own negatives (opposite-strand CDS).
+  - `deepromoter`: 20 blocks, 8 kept (40%), the other 12 filled with uniform random bases.
+  - `dp_selfcomp`: the same, filled by sampling from the positive's own bases.
+  - `dinuc_shuffle`: a dinucleotide-preserving shuffle of the positive (simple Eulerian walk, not Altschul–Erickson).
+- **Models.** Logistic regression on GC only, on 1- to 4-mer frequencies, and on positional one-hot.
+- **Results (AUROC, trained and evaluated on the same negative type).** Mean GC of positives 0.407.
+
+  | Negative | Mean GC | GC only | k-mer 1–4 | One-hot |
+  | --- | --- | --- | --- | --- |
+  | source | 0.533 | 0.905 | 0.931 | 0.921 |
+  | deepromoter | 0.460 | 0.709 | 0.779 | 0.721 |
+  | dp_selfcomp | 0.411 | 0.509 | 0.719 | 0.612 |
+  | dinuc_shuffle | 0.407 | 0.500 | 0.707 | 0.705 |
+
+- **Findings.**
+  - The source negatives are separated by GC alone (AUROC 0.905), consistent with the case for GC-matched controls.
+  - The published DeePromoter construction leaks composition: uniform filling raises the negatives' GC to 0.46, and GC alone reaches AUROC 0.71.
+  - Filling from the positive's own composition removes the GC signal (0.51) and gives the hardest set for the positional model (0.61).
+  - Negative types do not transfer: k-mer models trained on source negatives reach 0.52 on `dp_selfcomp` and 0.50 on the shuffle; trained on `dp_selfcomp`, 0.54 on source negatives.
+- **Reading.** Exploratory and not binding. A composition-preserving substitution condition looks worth a protocol as a local adversarial negative, beside the genomic GC-matched controls. Such a protocol would have to fix the kept fraction and block placement, preserve composition (preferably dinucleotide), and keep each negative in its positive's homology group.
+- **Limits.** One organism, one seed, linear models only. CNNProm and the capsule models were not run.
+- **State.** No contract, release, gate, dataset or split changed. No new negative condition was created.
+
 ## R-565 · 2026-12-03 · Pilot U readout: the signed head with β is not kept
 
 - **Run.** Pilot U (`configs/modeling_pilot_u_v1.yaml`, `469fbf49…`; release v1 `f613160f…`) on `homegpu01`, launched in R-561, ended at 2026-12-04T00:07:45Z with exit code 0. 300 of 300 inner-fold jobs completed. `decide` and `diagnose` ran on the host. No test partition was read, and no score here is reported as performance.
@@ -14887,6 +14915,74 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   Registry entry `modeling-pilot-w-v1`, status running.
 - **State.** 375 fits planned. The test step stays closed (R-442).
 
+## R-574 · 2026-12-04 · Decision M-2: external baselines proposal drafted
+
+- **Request (project owner, 2026-12-04, "Sim, redigir M-2").** Draft the proposal for open decision M-2 (fine-tuned DNA-BERT, iPro-MP, EDEN), after a review of the sources and repositories of candidate baselines.
+- **Draft.** `specs/external_baselines_proposal.md`:
+  - keep iPro-MP, retrained under the common protocol (`ipro_mp_retrained`); its released weights stay excluded (F-185);
+  - keep fine-tuned DNA-BERT as fine-tuned DNABERT-2 (`dnabert2_ft`), and drop the separate `zhihan1996/DNA_bert_6` classifier, since iPro-MP retrained already is one;
+  - add DeePromoter (`deepromoter`), reimplemented from the article;
+  - drop EDEN; iPromoter-CLA and Promotech stay related work.
+  The three form a descriptive model group G4 in E14, outside every Holm family, trained on `orig-common-v1` and read on the `orig` and `recon` panels beside the GC-only and CDS-only references and the R-223 coding strata.
+- **Source review.** Read in primary sources: DeePromoter full text (architecture, 20-fragment negatives, Table 2 against CNNProm), the DNABERT-2 arXiv text and README, and the iPro-MP repository and training script, whose checkpoint selection and reported metrics use the same validation fold. Not read: the iPromoter-CLA full text (paywalled, no code found), DNABERT-2's species list (Table 11), and the DNABERT-2 weights license.
+- **Other changes.** M-2 row of `specs/modeling_methodology.md` points to the draft; `docs/glossary.md` gets G4.
+- **Open.** Five owner questions in section 9 of the draft. No contract, code, or run exists.
+
+## R-575 · 2026-12-04 · Residual block pilot (residual pilot v2): contract drafted
+
+- **Request (project owner, 2026-12-03, "Redigir o contrato").** Drafted after the readouts that
+  set its protocol: Adam with no decay (R-497, R-527), the fixed rate (R-504), no dropout
+  (R-536, R-540), F1 (R-485), and twice the s20 and s47 rates (R-541).
+- **Contract.** `configs/capsprom_global_recon_residual_pilot_v2.yaml` 0.1.0, status `draft`,
+  every gate closed. `tests/test_capsprom_global_recon_residual_pilot_v2.py` checks the pins,
+  that the design is the dropout pilot's except the arms and the doubled rates, the arms, the
+  fit count, and the closed gates.
+  - Arms per base: `b0` (B = 0), and B = 1 and 2 for each of `post_add`, `identity_start`,
+    `bottleneck`, `dilated` and `bn_branch` (the `stem_residual_variant` field, R-515).
+  - s20 at 0.001069 and s47 at 0.0015308 (twice the E15 rate) in every arm; recon pilot trio,
+    fold 0, seeds 42 to 44; host homegpu01, as v1 and the dropout pilot; about 2 h, rough.
+  - Readout: the decision rule of section 4 of the proposal, verbatim. Reported descriptively,
+    as R-541 asks: the collapse and late-start counts of `b0` against the no-dropout arm of the
+    dropout pilot (8 late starts, no collapse in 18 fits, R-540). The contract notes the risk
+    that s20 with two `post_add` blocks collapsed on C. pneumoniae at twice the rate in v1
+    (R-462), then without F1.
+- **Arm count corrected.** The proposal said 10 arms per base and 180 fits after `bn_branch`
+  joined (R-486). B = 0 plus B = 1 and 2 for five variants is 11 arms and 198 fits. The
+  proposal text is corrected (sections 4 and 6, and its status line), and the owner is told.
+- **Glossary.** The row of the residual block pilot points to the contract.
+- **Pending.** The owner's approval, including the 11-arm count; the runner and readout code
+  with tests; a homegpu01 release. Pilot W holds homegpu01 now (R-573). No run exists.
+
+## R-582 · 2026-12-04 · Substitution negatives across the 13 prokaryotic datasets
+
+- **Note (R-586).** This entry was written as R-565, an id already held by the pilot U readout of 2026-12-03, and renumbered to R-582 at the owner's request. Nothing in its content changed. Citations written as "R-565" before 2026-12-04 refer to the pilot U readout.
+- **Question (project owner, 2026-12-03, side chat).** Extend R-564 beyond one organism and one seed, for the `source`, `deepromoter` and `dp_selfcomp` negatives.
+- **Setting.** Local machine, CPU only. All 13 prokaryotic datasets of grouped build v3, train partition only, cross-validation over the grouped folds. The test partition was not read. Three generation seeds (13, 29, 47). Script `dp_negatives2.py` (`bee3a4cd…`), not in the repository; raw rows in `round2_raw.csv` alongside it. Negatives as in R-564; `dp_selfcomp` fills the substituted blocks by sampling the positive's own bases.
+- **Models.** Logistic regression on GC only, on 1- to 4-mers and on positional one-hot, plus histogram gradient boosting on the 1- to 4-mers.
+- **AUROC, mean over the 13 datasets (sd over datasets in brackets).**
+
+  | Model | source | deepromoter | dp_selfcomp |
+  | --- | --- | --- | --- |
+  | GC only | 0.809 (0.069) | 0.770 (0.115) | **0.500 (0.006)** |
+  | LR, k-mer 1–4 | 0.857 (0.045) | 0.834 (0.077) | 0.722 (0.041) |
+  | LR, one-hot | 0.919 (0.030) | 0.837 (0.061) | 0.731 (0.070) |
+  | GB, k-mer 1–4 | 0.877 (0.039) | 0.859 (0.072) | 0.777 (0.048) |
+
+  Mean GC of the negative sets: source 0.518, deepromoter 0.471, dp_selfcomp 0.430.
+
+- **Findings.**
+  - The composition leak of the published construction is general, not an *E. coli* artifact: GC alone reaches 0.770 on `deepromoter` across all 13 datasets, against 0.809 on the source negatives. Uniform filling therefore buys almost no difficulty over the negatives it was meant to replace.
+  - Self-composition filling removes that leak completely and everywhere: GC-only AUROC 0.500 with sd 0.006 over 13 datasets. This is the strongest result of the round.
+  - `dp_selfcomp` is the hardest condition under every model and also the most uniform across organisms (sd 0.041 to 0.048, against 0.061 to 0.115 for the others). Difficulty no longer depends on the organism's genome composition.
+  - The gain of positional one-hot over k-mers is confined to the source negatives (+0.062) and vanishes on `dp_selfcomp` (+0.009). Position-specific composition of the opposite-strand CDS windows explains part of what a positional model scores on the source condition.
+  - Nonlinearity matters most where composition does not: gradient boosting adds 0.055 on `dp_selfcomp` and 0.020 on the source negatives. A residual signal survives that is neither GC nor positional.
+  - Seed spread of AUROC is at most 0.017 (mean 0.008 to 0.017), so one generation seed is enough for a pilot.
+  - *E. coli* and *C. glutamicum* invert the general order, with `deepromoter` below `source` (0.784 and 0.695 against 0.931 and 0.827 under LR k-mers).
+- **Kept-block placement (*E. coli*, seed 13).** Forcing the kept blocks onto the −35/−10 core or onto the downstream end, instead of sampling them, moves AUROC by at most 0.04 and in no consistent direction. The signal the substitution leaves is spread over the window, not concentrated in the core.
+- **Reading.** Exploratory and not binding. The case for a composition-preserving substitution protocol is stronger than in R-564: it is the only one of the three whose difficulty does not come from base composition, and it holds in every dataset. The published construction is not worth running as a condition of its own, since it sits between the other two without a property either lacks.
+- **Limits.** Prokaryotic 81 nt only, linear and tree models only. Neither the CNNProm reimplementation nor the capsule models were run. The dinucleotide-preserving variant of R-564 was left out of this round.
+- **State.** No contract, release, gate, dataset or split changed. No negative condition was created.
+
 ## R-576 · 2026-12-04 · G3 refit: epoch selection completed, compared with v1, final-fit release drafted
 
 - **Completion.** The epoch stage of `configs/capsprom_g3_local_final_v2.yaml` (R-550) ended at
@@ -14953,6 +15049,12 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   alternatives first, given the shifted late starts. The release stays a draft. Registry entry
   `capsprom-g3-local-final-v2-epochs` is marked completed.
 
+## R-577 · 2026-12-04 · External baselines proposal: primary readout fixed
+
+- **Request (project owner, 2026-12-04, "Sim, incluir").** Fix the primary readout of G4 in `specs/external_baselines_proposal.md` (R-574) before any run.
+- **Change.** Section 6 now names the primary readout: per model and dataset, on the positives shared by both panels, ΔAUROC and ΔMCC at prevalence 0.5 from `orig` to `recon`, beside the margin over the CDS-only reference on each panel. Raw MCC stays per panel and is never compared across panels, because `recon` is 1:1 and `orig` is not (R-185). Secondary: recall on intragenic against intergenic positives (R-223), and rank inversions between panels. The same readout is computed for G1, G3, and the reference configuration. Descriptive, no p-value.
+- **State.** Still a draft; no contract, code, or run.
+
 ## R-578 · 2026-12-04 · Capsule symmetry-breaking pilot (SB0 to SB2): contract drafted and approved
 
 - **Request (project owner, 2026-12-04).** After the G3 refit comparison (R-576), the owner
@@ -14980,10 +15082,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   current model bit for bit; the runner and its tests; a bounded release. The refit final
   fits wait for this pilot (R-576).
 
-## R-578 · 2026-12-04 · Negative-condition transfer matrix (data pilot X): proposal drafted
+## R-579 · 2026-12-04 · Negative-condition transfer matrix (data pilot X): proposal drafted
 
 - **Request (project owner, 2026-12-04, side chat, continued here).** Draft the pilot that combines the genomic GC-matched controls with the self-composition substitution negatives (`dp_selfcomp`), and include the four further negative conditions the owner chose.
-- **Draft.** `specs/negative_condition_pilot_proposal.md`: four training arms (`source`, `genomic_gc_matched`, `dp_selfcomp`, and the combined arm under `multi_negative`) on the pilot R trio, with the other four conditions (`genomic_offset`, `profile_sampled`, `motif_decoy`, `motif_ablated`) as evaluation panels only, so seven panels per arm give the whole train-by-test matrix for the price of four trainings. Evidence base: the substitution-negatives round logged under the duplicated id R-565 (GC-only AUROC 0.770 on the published DeePromoter negatives against 0.500 on `dp_selfcomp`; negative types do not transfer).
+- **Draft.** `specs/negative_condition_pilot_proposal.md`: four training arms (`source`, `genomic_gc_matched`, `dp_selfcomp`, and the combined arm under `multi_negative`) on the pilot R trio, with the other four conditions (`genomic_offset`, `profile_sampled`, `motif_decoy`, `motif_ablated`) as evaluation panels only, so seven panels per arm give the whole train-by-test matrix for the price of four trainings. Evidence base: the substitution-negatives round R-582 (GC-only AUROC 0.770 on the published DeePromoter negatives against 0.500 on `dp_selfcomp`; negative types do not transfer).
 - **Ratio.** For the combined arm it is 1:2 in record count and 1:1 in effective loss weight, because the `multi_negative` rule of `specs/negative_control_protocol.md` already splits 50/25/25. Changing that would need a new protocol version; the owner did not ask for it.
 - **Scope checks done for the draft.**
   - **F-203, motif scope.** iPro-MP 15 *P. putida* is one of the five weak-signal datasets, not one of the 23 with a -10 peak, and F-198 also lists it among the four with no TSS signature at index 60. CDBProm *C. pneumoniae* peaks at the **-35** box, not the -10 box. So the motif panels cover 2 of the 3 trio datasets, with different motifs; question 1 of the draft asks whether to accept that or change the trio.
@@ -14991,8 +15093,36 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - **Reusable code.** `build_pwm` and `minus10_pwms` in `src/capsprom/modeling_pilot_u.py` are already per-fold and training-only, so both motif panels reuse them; only the -35 offset range is new. `dp_selfcomp` generation exists only in the uncommitted `dp_negatives2.py` and would have to move into `src/capsprom/`.
 - **Leakage rule.** Every condition derived from a positive or its locus inherits that positive's homology group and partition, pair indivisible. A `dp_selfcomp` negative keeps about 40% of its positive, so without this rule its numbers are leakage.
 - **Set aside, with reasons recorded so they are not reopened:** hard-negative mining (couples the negative set to a model and unpairs the comparison), cross-organism negatives (the cluster-out design already answers that), and `antisense_locus` (overlaps pilot V; implicit in the CNNProm native condition by F-129).
-- **Log defect, not fixed.** Two entries carry the id R-565: line 14742 "Pilot U readout: the signed head with beta is not kept" (2026-12-03) and line 14956 "Substitution negatives across the 13 prokaryotic datasets" (2026-12-04), which is also out of id order. The second is the evidence base cited above, so its id matters for citation. Renumbering is an owner decision and was not done.
+- **Log defect, fixed in R-586.** Two entries carried the id R-565 (and two more the id R-566), because the side-chat entries were numbered from a stale read of the log. The substitution-negatives entry is now R-582 and the cross-matrix entry R-583; the pilot U readout keeps R-565 and the pilot W fifth-arm entry keeps R-566.
 - **State.** No contract, build, code, gate, dataset, or split exists or changed. Nothing ran.
+
+## R-583 · 2026-12-04 · Cross-matrix over the three negative types, 13 prokaryotic datasets
+
+- **Note (R-586).** This entry was written as R-566, an id already held by the pilot W fifth-arm entry of 2026-12-04, and renumbered to R-583 at the owner's request. Nothing in its content changed. Citations written as "R-566" before 2026-12-04 refer to the pilot W entry.
+- **Question (project owner, 2026-12-04, side chat).** Does the R-564 finding that negative types do not transfer hold beyond *E. coli*?
+- **Setting.** Local machine, CPU only. The 13 prokaryotic datasets of grouped build v3, train partition only, grouped folds, one seed (13). Each model is trained on one negative type and evaluated on another, with the same positives and the same folds. The test partition was not read. Script `dp_negatives3.py` (`ab92bf66…`), rows in `round3_cross.csv`, not in the repository.
+- **Balance.** The source panel is subsampled to one negative per positive within each fold, so no comparison rests on a different class ratio. Caps, never pads: in 11 of the 13 datasets a few folds hold fewer source negatives than positives, leaving the source panel 1% to 2% short (for instance *M. tuberculosis* 1,381 against 1,410 positives). The two CNNProm datasets reach exactly 1:1 after subsampling, from 2.7:1 and 3.6:1.
+- **AUROC, mean over the 13 datasets, rows are the training condition.**
+
+  | Model | train | eval source | eval deepromoter | eval dp_selfcomp |
+  | --- | --- | --- | --- | --- |
+  | GB, k-mer | source | 0.874 | 0.634 | 0.517 |
+  | GB, k-mer | deepromoter | 0.638 | 0.858 | 0.626 |
+  | GB, k-mer | dp_selfcomp | 0.561 | 0.745 | 0.778 |
+  | LR, one-hot | source | 0.916 | 0.791 | 0.699 |
+  | LR, one-hot | deepromoter | 0.867 | 0.839 | 0.672 |
+  | LR, one-hot | dp_selfcomp | 0.841 | 0.738 | 0.730 |
+
+- **Findings.**
+  - **The non-transfer of R-564 is general.** Under GB on k-mers, a model trained on source negatives falls to 0.517 on `dp_selfcomp`, and below 0.55 in 12 of the 13 datasets. In the other direction it falls to 0.561, below 0.55 in 5 of 13. The two conditions rank promoters differently in every organism.
+  - **The cost of the mismatch is large and asymmetric.** Mean AUROC loss against the condition's own model, under GB on k-mers: evaluating on `dp_selfcomp` costs 0.261 when trained on source negatives and 0.151 when trained on `deepromoter`; evaluating on source negatives costs 0.313 when trained on `dp_selfcomp`.
+  - **`deepromoter` sits between the two, as R-582 suggested.** It is the condition that transfers best in both directions (0.745 from `dp_selfcomp`, 0.634 from source), which is what a mixture of a composition artifact and a substitution artifact predicts.
+  - **Positional one-hot is the exception and the warning.** It transfers far better than every other model: trained on `dp_selfcomp` it still reaches 0.841 on source negatives, against 0.450 for the same features as k-mers. A positional model trained on the hardest condition therefore still separates the source panel, so transfer is a property of the representation, not only of the negative.
+  - **Some mismatches invert.** Under GB, source-trained models score 0.256 to 0.429 on `deepromoter` in *S. coelicolor*, *M. tuberculosis* and *P. aeruginosa*, that is, worse than chance in a consistent direction. The composition that the uniform filling adds runs opposite to the composition of the opposite-strand CDS negatives in high-GC genomes.
+  - **GC-only confirms the mechanism.** Trained on `dp_selfcomp`, the GC reference reaches 0.455 on `deepromoter` and 0.437 on source negatives: with no composition difference to learn, it has nothing to carry anywhere.
+- **Reading.** Exploratory and not binding. Two consequences for a protocol. First, a composition-preserving substitution condition measures something the source negatives do not, in every organism, so it is a condition and not a difficulty setting. Second, any claim of the form "the model detects promoters" has to name its negative condition, because the ranking does not survive a change of condition for any model other than the positional one.
+- **Limits.** Prokaryotic 81 nt, one seed, linear and tree models. Neither the CNNProm reimplementation nor the capsule models were run; the one-hot result makes them the open question, since both are positional. The dinucleotide-preserving variant was again left out.
+- **State.** No contract, release, gate, dataset or split changed. No negative condition was created.
 
 ## R-580 · 2026-12-04 · Capsule symmetry-breaking pilot: code implemented
 
@@ -15067,6 +15197,18 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   `213d5379…`. Nothing else in the release changed, and the contract content is the approved
   one. The test hashes the working copy, so it had passed on the CRLF copy. No fit ran and no
   plan job was written.
+
+## R-586 · 2026-12-04 · Research log: the duplicated side-chat ids renumbered
+
+- **Decision (project owner, 2026-12-04, "Sim, renumerar").** Remove the duplicated entry ids of the log.
+- **What was wrong.** The two entries written from the side chat on negative conditions were numbered from a stale read of the log, so each collided with an entry that already existed:
+  - "Substitution negatives across the 13 prokaryotic datasets" was R-565, an id held by "Pilot U readout: the signed head with β is not kept" (2026-12-03);
+  - "Cross-matrix over the three negative types, 13 prokaryotic datasets" was R-566, an id held by "Pilot W: the full OrthCaps head as a fifth arm" (2026-12-04).
+- **Renumbering.** The two side-chat entries became **R-582** and **R-583**; the two older entries keep R-565 and R-566, because they are the ones already cited elsewhere (`configs/modeling_pilot_w_v1.yaml`, `configs/modeling_pilot_w_v1_release_v1.yaml`, `docs/glossary.md`, and earlier log entries). Each renumbered entry carries a note recording its former id. No content changed.
+- **Citations updated.** The three references to the substitution round: the draft entry of pilot X (R-579), its log-defect bullet, and the finding bullet inside R-583 that reads "as R-582 suggested". In `specs/negative_condition_pilot_proposal.md` the evidence base is now cited as R-582. No citation pointed at the cross-matrix entry yet.
+- **Why these ids.** R-582 and R-583 sit below the highest id in the file, so a session that appends at max + 1 cannot take them again. The two entries also stay where they are in the file, which is out of id order; the file was already out of order around there, and moving entries would break line references.
+- **Cause, worth avoiding.** Several sessions append to this file at once. An id read, then used after other work, is stale by the time it is written. Reading the maximum id immediately before the append, and checking for a duplicate immediately after, catches it; this session hit the same collision twice while fixing it (R-578, then R-582 while the symmetry pilot entries were being written).
+- **State.** Documentation only. No contract, config, build, gate, or run changed.
 
 ## R-587 · 2026-12-04 · Capsule symmetry-breaking pilot: launched on bioserver03
 
