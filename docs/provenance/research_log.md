@@ -15054,3 +15054,16 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   authorized release and refuses it with the gate closed; `make check` passed (1,275 tests).
 - **Start condition checked.** On bioserver03, `nvidia-smi` worked, 1 MiB was in use, and no
   compute process was running. The registry had no running job on that host.
+
+## R-585 · 2026-12-04 · Capsule symmetry-breaking pilot: release pin corrected, launched on bioserver03
+
+- **Pin error.** The first launch at 14:18:10Z stopped before any fit with "pilot release
+  targets a different pilot config". The cause was in the working copy, not in the contract:
+  - restoring the approved contract with `git checkout --` (R-580) had written it with CRLF;
+  - the release (R-581, R-584) and those entries pinned that working-copy hash, `21408c6a…`;
+  - the committed contract (`d0aa3ce`) and the host copy are LF, hash `213d5379…`.
+
+  The working copy was restored to LF from `d0aa3ce`, and the release pin corrected to
+  `213d5379…`. Nothing else in the release changed, and the contract content is the approved
+  one. The test hashes the working copy, so it had passed on the CRLF copy. No fit ran and no
+  plan job was written.

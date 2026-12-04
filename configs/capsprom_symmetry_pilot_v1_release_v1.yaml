@@ -14,7 +14,7 @@ release:
 
 scope:
   pilot_config: configs/capsprom_symmetry_pilot_v1.yaml
-  pilot_config_sha256: 21408c6aeb3c9d60af3f835fe66b27be92118b3f7a3212fb4d6bf921cee02d23
+  pilot_config_sha256: 213d53794c7089abb2e05da5fc0f05edc1a8c8e56bf20ab218348b353e871c69
   code_commit: b66bb96  # the model fields, runner, script and tests (R-580), or a later commit named in the log
   stage: the pilot only; validation of inner folds of train(D), no test evaluation; it proposes, the owner decides
   arms: SB0 (the refit training), SB1 (Xavier gain 2 on the vote transforms), SB2 (learned per-class bias); F1 at twice the lock rate in every arm
