@@ -43,6 +43,7 @@ class DynamicRoutingCapsules(nn.Module):
         routing_mode: str = "dynamic",
         routing_gradient_mode: str = "full",
         vote_scale: float = 1.0,
+        vote_init_gain: float = 1.0,
     ) -> None:
         super().__init__()
         if min(input_capsules, input_dim, output_capsules, output_dim, routing_iterations) < 1:
@@ -61,7 +62,7 @@ class DynamicRoutingCapsules(nn.Module):
         self.weight = nn.Parameter(
             torch.empty(input_capsules, output_capsules, input_dim, output_dim)
         )
-        nn.init.xavier_uniform_(self.weight)
+        nn.init.xavier_uniform_(self.weight, gain=vote_init_gain)
 
     def forward(self, inputs: Tensor) -> Tensor:
         if inputs.ndim != 3:
@@ -82,6 +83,9 @@ class DynamicRoutingCapsules(nn.Module):
                     self.last_routing = (coupling, active_votes, summed)
                 if self.readout_bias is not None:
                     summed = summed + self.readout_bias
+                class_bias = self._parameters.get("class_bias")  # SB2 (R-578); absent otherwise
+                if class_bias is not None:
+                    summed = summed + class_bias
             outputs = squash(summed)
             if iteration + 1 < iterations:
                 logits = logits + (routing_votes * outputs.unsqueeze(1)).sum(dim=-1)
@@ -94,6 +98,8 @@ class DynamicRoutingCapsules(nn.Module):
 
 STEM_NORMALIZATIONS = ("none", "batch_fixed")
 VOTE_SCALINGS = ("none", "inverse_sqrt")
+CLASS_BIASES = ("none", "learned")
+CLASS_BIAS_INIT_STD = 0.1  # SB2 of the symmetry pilot (R-578)
 
 
 def require_original_stem_and_votes(capsule: "CapsPromConfig", model: str) -> None:
@@ -103,6 +109,8 @@ def require_original_stem_and_votes(capsule: "CapsPromConfig", model: str) -> No
         raise ValueError(f"{model} has no stem normalization or vote scaling")
     if capsule.stem_dropout:
         raise ValueError(f"{model} has no stem dropout")
+    if capsule.vote_init_gain != 1.0 or capsule.class_bias != "none":
+        raise ValueError(f"{model} has no vote init gain or class bias")
 
 
 @dataclass(frozen=True)
@@ -127,6 +135,8 @@ class CapsPromConfig:
     stem_normalization: str = "none"  # R-443, R-444; "batch_fixed" is N0
     vote_scaling: str = "none"  # F1 of R-436; "inverse_sqrt" divides the coupled sum by sqrt(N)
     stem_dropout: float = 0.0  # R-525; Dropout2d on the stem output, 0.0 is the original model
+    vote_init_gain: float = 1.0  # R-578 (SB1); the xavier_uniform_ gain of the vote transforms
+    class_bias: str = "none"  # R-578 (SB2); "learned" adds a per-class bias to the coupled sum
 
     def __post_init__(self) -> None:
         positive = (
@@ -157,6 +167,10 @@ class CapsPromConfig:
             raise ValueError(f"vote_scaling must be one of {VOTE_SCALINGS}")
         if not 0.0 <= self.stem_dropout < 1.0:
             raise ValueError("stem_dropout must be in [0, 1)")
+        if self.vote_init_gain <= 0.0:
+            raise ValueError("vote_init_gain must be positive")
+        if self.class_bias not in CLASS_BIASES:
+            raise ValueError(f"class_bias must be one of {CLASS_BIASES}")
         if self.decoder_mode not in {"selected_vector", "masked_flatten", "disabled"}:
             raise ValueError(
                 "decoder_mode must be 'selected_vector', 'masked_flatten', or 'disabled'"
@@ -236,6 +250,7 @@ class CapsProm(nn.Module):
             routing_mode=cfg.routing_mode,
             routing_gradient_mode=cfg.routing_gradient_mode,
             vote_scale=cfg.primary_capsules**-0.5 if cfg.vote_scaling == "inverse_sqrt" else 1.0,
+            vote_init_gain=cfg.vote_init_gain,
         )
         self.decoder: nn.Sequential | None = None
         if cfg.decoder_mode != "disabled":
@@ -252,6 +267,11 @@ class CapsProm(nn.Module):
                 nn.ReLU(),
                 nn.Linear(cfg.decoder_hidden[1], reconstruction_size),
                 nn.Sigmoid(),
+            )
+
+        if cfg.class_bias == "learned":  # drawn last, so the other layers keep the stream of SB0
+            self.digit_capsules.class_bias = nn.Parameter(
+                torch.randn(cfg.output_capsules, cfg.output_dim) * CLASS_BIAS_INIT_STD
             )
 
     def forward(self, one_hot: Tensor, labels: Tensor | None = None) -> CapsPromOutput:

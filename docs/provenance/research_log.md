@@ -14993,3 +14993,37 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Set aside, with reasons recorded so they are not reopened:** hard-negative mining (couples the negative set to a model and unpairs the comparison), cross-organism negatives (the cluster-out design already answers that), and `antisense_locus` (overlaps pilot V; implicit in the CNNProm native condition by F-129).
 - **Log defect, not fixed.** Two entries carry the id R-565: line 14742 "Pilot U readout: the signed head with beta is not kept" (2026-12-03) and line 14956 "Substitution negatives across the 13 prokaryotic datasets" (2026-12-04), which is also out of id order. The second is the evidence base cited above, so its id matters for citation. Renumbering is an owner decision and was not done.
 - **State.** No contract, build, code, gate, dataset, or split exists or changed. Nothing ran.
+
+## R-580 · 2026-12-04 · Capsule symmetry-breaking pilot: code implemented
+
+- **Model fields.** `CapsPromConfig` has two new fields (`src/capsprom/models/capsprom.py`).
+  Their defaults leave the model bit for bit as before, and the serialized contract omits them
+  at their defaults, so earlier state hashes stay valid.
+  - `vote_init_gain` (default 1.0) is the gain of `xavier_uniform_` on the vote transforms.
+  - `class_bias` (`none` or `learned`). `learned` registers a parameter `class_bias`
+    [class capsules, output dim] on the routing layer and adds it to the coupled sum before the
+    squash at the last routing iteration, as the RC variant adds its readout bias. It is drawn
+    last, from the run seed with standard deviation 0.1, so every other layer keeps the random
+    stream of SB0.
+  - The contract text (R-578) says `learned` makes `readout_bias` a parameter. Torch does not
+    allow a parameter to take the name of the routing class's `readout_bias` attribute, so the
+    parameter is named `class_bias`; the behaviour is the one the contract describes. The
+    approved contract is left unchanged.
+  - Models that build their own head refuse both fields: the RC variant, pilot W, and those
+    using `require_original_stem_and_votes`.
+- **Runner.** `src/capsprom/symmetry_pilot.py` and `scripts/run_symmetry_pilot.py`, on the
+  pilot Q machinery, as the F1 rate pilot.
+  - Each arm first applies the refit contract's training (`g3_final.training_adjust`: F1 and
+    twice the lock rate), then its own change.
+  - `load_pilot` checks the pins, including the refit contract, and checks each arm's size
+    against its lock: SB0 and SB1 have the lock's count, SB2 that count plus the bias.
+  - `readout` applies the contract's rule: late starts with McNemar, collapses, folds below
+    MCC 0.2 at the rule A epoch, and the MCC drop. It proposes SB1 before SB2.
+- **Tests.** `tests/test_capsprom_symmetry_pilot_v1.py` (13 tests) checks:
+  - that the defaults reproduce the model bit for bit and are absent from the contract;
+  - that the gain scales only the vote transforms, and the bias is drawn last and learned;
+  - the refusals, the pins and sizes, and the gates;
+  - the adjust, the fit, and the decision rule on synthetic curves.
+
+  `make check` passed (1,274 tests).
+- **Pending.** A bounded release for bioserver03.
