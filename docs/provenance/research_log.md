@@ -14710,3 +14710,57 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - open question 5, on a learned gain per class for W2 and W3 and its start value: 1, or the measured 0.16.
   Still a draft with every gate closed. Questions 3 to 5 are open.
 - **State.** No release, gate, dataset or split changed. Nothing was trained. The refit v2 GPU run was not touched.
+
+## R-565 · 2026-12-03 · Pilot U readout: the signed head with β is not kept
+
+- **Run.** Pilot U (`configs/modeling_pilot_u_v1.yaml`, `469fbf49…`; release v1 `f613160f…`) on `homegpu01`, launched in R-561, ended at 2026-12-04T00:07:45Z with exit code 0. 300 of 300 inner-fold jobs completed. `decide` and `diagnose` ran on the host. No test partition was read, and no score here is reported as performance.
+- **Returned files.** In `outputs/remote_snapshots/modeling_pilot_u_v1/` (git-ignored), SHA-256 matched against the host:
+  - `plan_state.json` `7cfd97aa…`
+  - `minus10_pwm.json` `760958b8…`
+  - `decide.json` `a55398ab…`
+  - `diagnose.json` `2b96f49a…`
+  - `mlflow.db` `1891e0ed…`
+
+  Checkpoints stay on the host.
+- **Decision (R-551 rule, δ = 0.01).** Medians over seeds of paired validation MCC differences:
+
+  | Difference | *C. pneumoniae* | CNNProm *E. coli* | iPro-MP 15 *P. putida* |
+  | --- | --- | --- | --- |
+  | U2 − U1 (needs ≥ −0.01) | −0.031 | −0.022 | −0.023 |
+  | U2 − U3 (needs ≥ +0.01) | +0.047 | +0.048 | +0.089 |
+  | U3 − U1 | −0.072 | −0.079 | −0.112 |
+  | U1 − U0 | −0.022 | −0.006 | +0.006 |
+
+  - U2 beats U3 on all three datasets, so the β guard holds.
+  - U2 does not match U1 on any dataset: `u2_matches_u1` false, `u2_kept` false.
+  - U3 trails U1 on all three: `head_needs_no_orientation` false.
+- **Collapses and late starts.** There are no collapses in any arm. Late starts occur only on *C. pneumoniae*: 18 (U0) and 17 (U1, U2, U3) of 25 fold jobs per arm. These counts are nearly equal across arms.
+- **RC diagnostics.** Medians over seeds of the mean absolute forward–RC score gap and of the class-change share:
+
+  | Arm | *C. pneumoniae* | *E. coli* | *P. putida* |
+  | --- | --- | --- | --- |
+  | U0 (gap / class change) | 0.236 / 0.289 | 0.170 / 0.161 | 0.167 / 0.310 |
+  | U1 | 0.225 / 0.269 | 0.162 / 0.149 | 0.188 / 0.348 |
+  | U2 | 0.144 / 0.124 | 0.138 / 0.099 | 0.192 / 0.392 |
+  | U3 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+
+  U3 is exactly strand-symmetric and loses 0.07 to 0.11 MCC against the oriented head. U2's β restores part of the strand asymmetry and part of that loss.
+- **U2 head diagnostics.**
+  - *‖β‖ by class (negative / positive).* *C. pneumoniae* 0.32 / 0.38, *E. coli* 0.75 / 0.24, *P. putida* 1.45 / 0.64.
+  - *Oriented share 2⟨s⁻,β⟩/‖s+β‖².* Negative in every seed, class and dataset: the β term shortens the capsule. Its mean over rows ranges from −0.3 to −4.8, with magnitudes above 1. Those come from rows where ‖s+β‖² is small. The mean of this ratio is therefore unstable, and only its sign is read.
+  - *Peak of the positive class's position map, in positive rows (offset from the TSS).* Stable within each dataset across seeds and different between datasets:
+    - *C. pneumoniae*: 0 to +2.
+    - *E. coli*: −35 to −31.
+    - *P. putida*: +9.
+  - *−10 symmetry.* The median forward −10 PWM score exceeds the median reverse score at the divergent place on every dataset (3.83 vs 0.86, 4.59 vs 1.90, 1.52 vs 0.89). The Spearman correlation of the reverse score with Σ|⟨s⁻,β⟩| is weak and changes sign across datasets: −0.12 to −0.16, +0.13 to +0.17, and 0.00 to +0.03.
+- **R-554 caveats.**
+  1. *C. pneumoniae* seed noise (SD 0.038) could cover its −0.031, but the failure does not depend on that dataset: *E. coli* and *P. putida* also fall below −0.01.
+  2. The "all three datasets" condition is not what decides it, since U2 fails on all three.
+  3. No collapses occurred, so U2 − U3 is not inflated by unequal collapses.
+  4. The U2 − U1 shortfalls are two to three times δ, beyond the coarseness of MCC at 0.5.
+  5. The guard passing gives no interpretation of the maps.
+     - The *E. coli* peak near −33 sits close to the −35 element, not the −10.
+     - The −10 correlation does not support β reading a divergent −10.
+     - The maps are recorded and not interpreted.
+- **Reading.** Exploratory and not binding (all runs before the final protocols are). Under the R-551 rule, the signed head with β is not kept, and the oriented RC head (U1) stays the RC candidate. Strand orientation in the head carries signal, since removing it (U3) costs 0.07 to 0.11 MCC. β recovers part of that signal but not all of it, with fewer parameters than U1.
+- **State.** No contract, release, gate, dataset or split changed. The registry entry `modeling-pilot-u-v1` is marked completed. Host copies of the training rows are deleted unless the owner decides otherwise (release retention rule).
