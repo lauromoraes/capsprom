@@ -211,6 +211,38 @@ Never read: any test partition.
   - Pre-squash norm `‖s_j‖`, class-capsule norms, learned gain (as R-397, R-418).
   - Learning curves; MCC-0 fits (threshold 0.05, as the collapse inventory).
 
+### 6.1 Entmax support measurement
+
+Pilot W's `diagnose.json` records no support for its entmax arm W4 (it reports coupling
+deviation only for dynamic routing; read 2026-12-04), so the pilot T runner measures it
+itself. For every entmax arm (T1, T3, T4), from the best checkpoint of each fold job, on the
+validation rows of that fold, with the same forward pass as scoring:
+
+- **Support per row and class.** `k[r, j] = |{i : c[r, j, i] > 0}|` and its share `k / N`.
+  Reported per arm, dataset and class: median, 10th and 90th percentiles, and the median
+  split by label (promoter and control rows).
+- **Positional map.** For each primary-capsule position `p` (the `positions` axis of the
+  primary feature map, mapped back to the nucleotide span of its receptive field), the share
+  of rows whose support contains at least one capsule at `p`, and the mean weight
+  `sum over capsules at p of c[r, j, i]`; per class and per label. The span mapping uses the
+  stem and primary kernel and stride of the lock and is written next to the map.
+- **Motif windows.** Mass of the class-1 weights inside the −35 and −10 windows of
+  `specs/sequence_window_policy.md`, against the share those windows take of the input span
+  (a uniform map gives the ratio 1); on promoter rows and on control rows.
+- **Concentration.** Effective support `1 / sum_i c[r, j, i]^2` and the weight of the largest
+  input, beside `k`, so a support that is large but dominated by a few inputs is visible.
+- **Channels.** Share of the support taken by each primary channel; channels never in any
+  support on the fold's training rows are counted as dead inputs.
+- **Over training.** `k` median per epoch on the validation rows, from the per-epoch record,
+  to read whether the support shrinks before or after the validation MCC rises (the late
+  starts of W4 on E. coli, R-589 and the pilot W readout).
+- **Softmax reference.** For T0 and T2 the same map is computed with the softmax weights
+  (the effective support and the positional mass only, since `k = N`), so the sparse and dense
+  pooling are compared on the same rows.
+
+Every quantity is descriptive, reads validation rows of train(D) only, and enters no
+promotion rule. The records go to a `support.json` per plan, next to `decide.json`.
+
 ## 7. Relations to other models and representations
 
 - **G3 lock.** Remains the proposed model of the primary contrasts. SparseCapsProm is a
@@ -302,7 +334,8 @@ Still needed:
 
 - The GPU benchmark of section 11.
 - A pilot contract `configs/modeling_pilot_t_v1.yaml` and its plan through the pilot S driver,
-  with the descriptive records of section 6.
+  with the descriptive records of section 6, including the support measurement of section 6.1
+  and a test that its counts equal a direct count on a small fixture.
 - Tests: both maps sum to 1, are non-negative, give exact zeros, and match softmax shape; the
   shared-votes layer has `C · J · d_in · d_out` vote parameters and equals the per-capsule layer
   when its per-capsule weights are tied; every arm builds at the largest N of the G3 space.
