@@ -3,7 +3,7 @@
 # (R), at the local G3 locks of the pilot P trio, at twice each lock's learning rate
 # (specs/sparse_capsprom_proposal.md; R-483, R-590 to R-592, R-594). The owner answered D3, D4,
 # D5, and D7 (R-594) and approved the design and the contract together (R-596); training and
-# test evaluation stay closed until a release, no runner exists, and no state file exists.
+# test evaluation stay closed until a release, and no state file exists; the runner is R-597.
 # tests/test_modeling_pilot_t_v1.py checks the pins, the arms, the parameter counts, and the gates.
 contract:
   name: modeling-pilot-t-v1
@@ -51,7 +51,7 @@ design:
   runner: >-
     capsprom.modeling_pilot_t on the pilot U and W pattern (scripts/run_modeling_pilot_t.py
     prepare, run, decide, support); a fold job is a G3 trial fit with the arm's model through
-    ReconFit.adjust and the learning rate times rate_factor. Not written yet (pending).
+    ReconFit.adjust and the learning rate times rate_factor (R-597).
   output_root: outputs/modeling_pilot_t_v1
   tracking_uri: sqlite:///outputs/modeling_pilot_t_v1/mlflow.db
   resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
@@ -135,8 +135,9 @@ measures:
     the entmax support measurement of proposal section 6.1 (support size per row and class,
     positional map, -35 and -10 window mass, effective support, channels, support over training,
     and the softmax reference for T0 and T2), from the best checkpoint of each fold job on its
-    validation rows, written to support.json; pre-squash norm, class-capsule norms, and learned
-    gain; all descriptive
+    validation rows, written to support.json; the support over training is not measured, since
+    the engine keeps no per-epoch checkpoint (R-597); class-capsule norms per epoch from the
+    training history; all descriptive
   readings_from_earlier_pilots: >-
     pilot S v2 S2g (outputs/remote_snapshots/modeling_pilot_s_v2/plan_state.json,
     c8ded70a871a998898d5b07e4b527346dfbead1cb875955e52bcc387d78cfa38) and pilot W W4 share
@@ -159,7 +160,6 @@ decision:
   scores_reported_as_performance: never
 
 pending:
-  - the runner capsprom.modeling_pilot_t with its support measurement, script, and tests
   - an owner-authorized bounded release on bioserver03
 
 execution_gates:

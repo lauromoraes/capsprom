@@ -225,6 +225,7 @@ class SelfAttentionRoutingCapsules(nn.Module):
         if positional_rank and shared_channels is None:
             raise ValueError("the positional correction belongs to shared votes")
         self.entmax = entmax
+        self.record_weights, self.last_weights = False, None  # pilot T support measurement reads the pooling weights
         self.shared_channels = shared_channels
         self.output_dim = output_dim
         self.aggregation = aggregation
@@ -272,6 +273,8 @@ class SelfAttentionRoutingCapsules(nn.Module):
                 logits = cosine * self.log_temperature.exp().view(1, -1, 1)
             logits = logits + self.bias
             weights = entmax15(logits, dim=2) if self.entmax else logits.softmax(dim=2)
+            if self.record_weights:
+                self.last_weights = weights.detach()  # [B, J, N]
             total = (weights.unsqueeze(-1) * votes).sum(dim=2)
         else:
             agreement = (votes * votes.sum(dim=2, keepdim=True)).sum(dim=-1) / math.sqrt(self.output_dim)

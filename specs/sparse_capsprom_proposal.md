@@ -18,7 +18,7 @@ settings of section 2, decision D7, and the relation to pilot W (section 7). Not
 Owner answers of 2026-12-04 (R-594): D3 keep `log(N / J)`; D4 bioserver03; D5 no dimension
 sweeps in this pilot; D7 twice the lock's learning rate, so T0 is rerun. The draft contract is
 `configs/modeling_pilot_t_v1.yaml` (270 fold jobs). The owner approved it on 2026-12-04
-(R-596, "Aprovar contrato"); training stays closed until a release, and no runner exists.
+(R-596, "Aprovar contrato"); training stays closed until a release. The runner is written (R-597).
 
 ## 1. Question
 
@@ -236,8 +236,9 @@ validation rows of that fold, with the same forward pass as scoring:
   of rows whose support contains at least one capsule at `p`, and the mean weight
   `sum over capsules at p of c[r, j, i]`; per class and per label. The span mapping uses the
   stem and primary kernel and stride of the lock and is written next to the map.
-- **Motif windows.** Mass of the class-1 weights inside the −35 and −10 windows of
-  `specs/sequence_window_policy.md`, against the share those windows take of the input span
+- **Motif windows.** Mass of the class-1 weights inside the −35 window (−41 to −24) and the −10 window
+  (−16 to −3) relative to the TSS, which `specs/sequence_window_policy.md` does not define: the
+  −10 window of pilot U plus a spacer of 15 to 19 nt (R-597), against the share those windows take of the input span
   (a uniform map gives the ratio 1); on promoter rows and on control rows.
 - **Concentration.** Effective support `1 / sum_i c[r, j, i]^2` and the weight of the largest
   input, beside `k`, so a support that is large but dominated by a few inputs is visible.
@@ -385,9 +386,10 @@ Still needed:
 - Drafted (R-594): the pilot contract `configs/modeling_pilot_t_v1.yaml` and
   `tests/test_modeling_pilot_t_v1.py` (pins, arms, doubled rates, parameter counts, closed
   gates).
-- A runner `capsprom.modeling_pilot_t` on the pilot U and W pattern (the pilot Q plan and queue,
-  `rate_factor` 2), with the descriptive records of section 6, including the support
-  measurement of section 6.1 and a test that its counts equal a direct count on a small fixture.
+- Done (R-597): the runner `capsprom.modeling_pilot_t`, `scripts/run_modeling_pilot_t.py`
+  (prepare, run, decide, support), and `tests/test_modeling_pilot_t.py`, including the support
+  measurement of section 6.1 with a test against a direct count. The support over training is
+  not measured: the engine keeps only the best checkpoint of each fold job.
 - Tests: both maps sum to 1, are non-negative, give exact zeros, and match softmax shape; the
   shared-votes layer has `C · J · d_in · d_out` vote parameters and equals the per-capsule layer
   when its per-capsule weights are tied; every arm builds at the largest N of the G3 space.
