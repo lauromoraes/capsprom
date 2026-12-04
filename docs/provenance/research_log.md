@@ -14844,3 +14844,9 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - it sends no snapshot;
   - while it is a draft, `check_pilot_release` refuses it.
 - **State.** No gate opened, nothing sent to homegpu01, nothing trained.
+
+## R-571 · 2026-12-04 · RegulonDB-derived training rows on homegpu01 extended to pilot W
+
+- **Decision (project owner, 2026-12-04, "Yes, extend").** Rule 3 of `docs/regulondb_license_compliance.md` now covers pilot W (`configs/modeling_pilot_w_v1.yaml`) on the same terms as pilot U (R-558): only the training-partition rows of `cnnprom-ecoli-sigma70.orig-common-v1` may go to homegpu01, and no acquired RegulonDB file goes there.
+- **Release.** `configs/modeling_pilot_w_v1_release_v1.yaml` records the extension; the open item of R-570 is closed. The release is still a draft, and `training_enabled` is false.
+- **State.** Nothing sent to homegpu01, nothing trained.

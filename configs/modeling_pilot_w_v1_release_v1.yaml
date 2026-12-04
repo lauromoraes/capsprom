@@ -1,5 +1,5 @@
 # Training release for configs/modeling_pilot_w_v1.yaml (pilot W on homegpu01; logs R-568 to
-# R-570). Once authorized it opens only the pilot's training gate, through
+# R-571). Once authorized it opens only the pilot's training gate, through
 # scripts/run_modeling_pilot_w.py run --release <this file>.
 # capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and
 # refuses any release that opens another gate as well. The pilot config keeps
@@ -10,7 +10,7 @@ release:
   version: 1.0.0
   status: draft_pending_owner_authorization
   drafted_on: '2026-12-04'
-  research_log: R-570
+  research_log: R-570, R-571
 
 scope:
   pilot_config: configs/modeling_pilot_w_v1.yaml
@@ -43,17 +43,14 @@ scope:
   output_root: outputs/modeling_pilot_w_v1 inside the run folder (the contract default)
   tracking_uri: sqlite:///outputs/modeling_pilot_w_v1/mlflow.db (the contract default)
   start_condition: >-
-    no other job holds the homegpu01 GPU; the dry check below has passed; the RegulonDB
-    extension below is recorded
+    no other job holds the homegpu01 GPU; the dry check below has passed
   host_availability: intermittent; plan_state.json is rewritten atomically after each fold job, an interrupted fit resumes from its own state file, and a stop loses at most the running fit
   stop: the owner may stop the run at any time; a stopped run resumes at the next pending fold job
 
 regulondb_on_homegpu01: >-
-  OPEN, owner decision needed before authorization. Rule 3 of
-  docs/regulondb_license_compliance.md covers homegpu01 for pilot Q v2 (R-357) and pilot U
-  (R-558) only. Pilot W sends the same training-partition rows of
-  cnnprom-ecoli-sigma70.orig-common-v1 (no acquired file); it needs the owner to extend the
-  choice to pilot W, or to drop E. coli from this release, which the contract does not allow.
+  Rule 3 of docs/regulondb_license_compliance.md covered homegpu01 for pilot Q v2 (R-357) and
+  pilot U (R-558) only. The owner extended it to pilot W ("Yes, extend", R-571), on the same
+  terms: training-partition rows of cnnprom-ecoli-sigma70.orig-common-v1 only, no acquired file.
 
 transfer:
   rule: >-
@@ -75,7 +72,7 @@ transfer:
       fold_manifest: data/interim/prokaryotic_orig_common_training_v2/cnnprom-ecoli-sigma70.orig-common-v1/cnnprom-ecoli-sigma70.orig-common-v1.folds.csv
       fold_manifest_sha256: 2b4781833bcc6f70ea3e5df477094dcff44d0cae6e73612f02b7a566d2f48342
       regulondb_derived: true
-      regulondb_limit: training-partition rows only; on homegpu01 only after the owner extends rule 3 to pilot W (open item below)
+      regulondb_limit: training-partition rows only, on homegpu01 by the owner's extension (R-571)
     - dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
       train: data/interim/prokaryotic_orig_common_training_v2/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1-p-5486-n-10991-train.csv
       train_sha256: 216c2f7eacbb61ce829dbcaeaa38448e1d51b552aeb8529f9d16e0657f738009
