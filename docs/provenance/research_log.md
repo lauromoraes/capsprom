@@ -15471,3 +15471,36 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** The screening contract and release (R-476, R-474) stay drafts. They wait for the
   block variant chosen by the residual block pilot (residual pilot v2, R-575), as the
   revised residual block proposal asks for E16. No gate changed.
+
+## R-604 · 2026-12-04 · Capsule diagnostics module for the residual block pilot
+
+- **Check.** On small CapsProm models with every residual stem block variant at B = 2, with
+  and without F1, the existing diagnostics were compared with the model's own forward pass:
+  - the stem scale script (`scripts/diagnose_g3_stem_relu.py`, R-441) and the primary
+    redundancy script (`scripts/diagnose_g3_primary_redundancy.py`, R-356) rebuild the stem
+    by hand and skip the blocks, so their primary-capsule values are wrong, with no error;
+  - the routing coupling replay (`capsprom.g3_routing_coupling`, R-461) handles the blocks
+    but refuses F1, which every arm of the pilot carries.
+  Every past run of these tools was on models without blocks, so no logged result changes.
+- **Decision (project owner, 2026-12-04, "Sim, módulo novo").** A new module measures the
+  capsule side of the residual block pilot (residual pilot v2, R-575) from the forward pass.
+- **Module.** `src/capsprom/capsule_diagnostics.py:measure`. It hooks the primary
+  convolution and the stem blocks and reads `DynamicRoutingCapsules.last_routing`. Measures:
+  - stem RMS before and after the blocks, and the active share of the stem;
+  - primary capsules: mean pre- and post-squash norm, inactive share (below 0.1), and the
+    share with a larger-norm duplicate at cosine above 0.95;
+  - votes: median norm ratio to their active input capsule;
+  - routing: mean distance of the coupling from 1/2, and decision agreement with uniform
+    coupling;
+  - class sums: median pre-squash norm per class.
+  It runs in about 2.6 s for 256 rows at s20 size, with B = 2, on CPU (575 MB).
+- **Tests.** `tests/test_capsule_diagnostics.py`: the module matches the R-441 script on a
+  model without blocks; it matches a hand-written forward for every variant with F1; one
+  routing iteration gives zero coupling distance and full uniform agreement; the model's
+  mode and routing flags are restored. `make check`: 1,306 passed, 1 skipped.
+- **Contract.** `configs/capsprom_global_recon_residual_pilot_v2.yaml` (draft, not committed
+  by its drafting session) gains a `capsule_diagnostics` block: descriptive only, never part of
+  the decision rule. It keeps the 198 best-epoch checkpoints and reads 256 fold-0 rows per
+  dataset. Its pending list adds the diagnostics run to the runner.
+- **Not done.** The R-563 saturation measures live only on the host and are not ported. No
+  trained checkpoint was read, and nothing was run.
