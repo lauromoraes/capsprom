@@ -15,6 +15,10 @@ Updated 2026-12-04 (R-590) after the training-protocol pilots and the G3 refit (
 R-576), the entmax-1.5 gradient fix (R-588), and pilot W (R-560 to R-589): the training
 settings of section 2, decision D7, and the relation to pilot W (section 7). Nothing was run.
 
+Owner answers of 2026-12-04 (R-594): D3 keep `log(N / J)`; D4 bioserver03; D5 no dimension
+sweeps in this pilot; D7 twice the lock's learning rate, so T0 is rerun. The draft contract is
+`configs/modeling_pilot_t_v1.yaml` (270 fold jobs); it is not approved, and no runner exists.
+
 ## 1. Question
 
 Does a CapsProm that (a) selects a sparse subset of primary capsules when it forms each class
@@ -59,10 +63,10 @@ R-504, R-527, R-540). For this pilot:
   of `DynamicRoutingCapsules` by `sqrt(N)` against squash saturation. S2g pools a weighted mean
   with a learned gain (pilot S, R-401), so it has no unnormalized sum, and the Efficient models
   do not read `vote_scaling`.
-- **The learning rate is open (D7).** The doubled rate was chosen for the lock under F1
-  (R-538). Either the arms keep the lock's rate, as pilot S did, which keeps the pilot S S2g
-  jobs usable as the T0 anchor; or they take twice the lock's rate, as pilot W does, which
-  makes T1 directly comparable with W4 (section 7) and costs a T0 rerun.
+- **Twice the lock's learning rate (D7, R-594).** The doubled rate was chosen for the lock
+  under F1 (R-538). Every arm, T0 included, takes twice the lock's rate, as pilot W and the G3
+  refit do, so T1 can be set beside W4 (section 7); the pilot S S2g jobs, at the lock's rate,
+  are no longer an anchor and T0 is rerun.
 
 ## 3. Components
 
@@ -111,7 +115,7 @@ Shared votes remove every position-specific vote matrix. Factor R restores a low
 
 | Arm | Model name | Pooling | Votes | Role |
 |---|---|---|---|---|
-| T0 | `capsprom_effcaps_pool_gain` | softmax | per capsule | Anchor (S2g at the lock); reused through `with_anchor` if the host, environment, and protocol match |
+| T0 | `capsprom_effcaps_pool_gain` | softmax | per capsule | Anchor (S2g at the lock), rerun at twice the lock's rate (D7) |
 | T1 | `capsprom_effcaps_entmax` | entmax-1.5 | per capsule | Effect of P |
 | T2 | `capsprom_effcaps_shared` | softmax | shared | Effect of W |
 | T3 | `sparsecapsprom` | entmax-1.5 | shared | SparseCapsProm |
@@ -185,9 +189,9 @@ loss, and training contract. The dot-product logits are already divided by `sqrt
 
 As pilots Q and S: the three pilot-P datasets (Chlamydophila, E. coli σ70, P. putida KT2440)
 under training contract v2; five inner folds; seeds 42, 43, 44; maximum 50 epochs, patience 15,
-validation MCC at threshold 0.5; the lock's stem, primary-capsule shape, learning rate, and
-batch size. 45 fold jobs per arm; 225 new jobs for T1 to T5, plus 45 for T0 if its anchor
-cannot be reused.
+validation MCC at threshold 0.5; the lock's stem, primary-capsule shape, and batch size, at
+twice the lock's learning rate (D7). 45 fold jobs per arm; 270 jobs for T0 to T5 on
+bioserver03 (D4). Contract: `configs/modeling_pilot_t_v1.yaml` (draft).
 
 Never read: any test partition.
 
@@ -284,8 +288,8 @@ promotion rule. The records go to a `support.json` per plan, next to `decide.jso
   capsule symmetry-breaking pilot (R-578, R-593) bears on this delay; and the support measurement
   (section 6.1) tests whether the support narrows as the training set grows, as W4's zero
   shares suggest. W4 differs from T1 in its votes (orthogonal, pruned), its gain start (1,
-  not `log(N / J)`; decision D3), and possibly its learning rate (D7), so it informs T1 without
-  replacing it.
+  not `log(N / J)`; decision D3), and its full, not separable, primary convolution, but not in its learning rate
+  (both at twice the lock's rate, D7), so it informs T1 without replacing it.
 - **Matched CNN (G2a).** If T3 is promoted, its CNN comparator is matched by rule D3 to the T3
   count, not to the G3 lock.
 - **Representations.** Sparse support is positional, so it reads directly on one-hot `k = 1`.
@@ -319,19 +323,16 @@ Decided (R-483):
 - **D2. Sparse map.** entmax-1.5.
 - **D6. Rank-2 arms.** T4 and T5 join the pilot.
 
-Open:
+Decided (R-594, owner answers of 2026-12-04):
 
-- **D3. Gain initialization under sparse pooling.** Keep `log(N / J)` (recommended, read in
-  section 6), or a new value. R-592 does not tie W4's late start to its gain start of 1, so
-  no evidence currently favors a change.
-- **D4. Host.** homegpu01 (anchor reuse) or bioserver03 (T0 rerun).
-- **D5. Dimension sweeps (section 4a).** Both sweeps on T0 and T3 with the cheap corner
-  (recommended); on T3 only (halves the cost, loses the comparison with the dense base); or a
-  full grid (about 2.5 times the jobs).
-- **D7. Learning rate (section 2).** The lock's rate, as pilot S (recommended: F1 does not apply
-  to S2g, and the T0 anchor can be reused); or twice the lock's rate, as pilot W (comparable
-  with W4; T0 rerun, 45 more jobs). After the pilot W readout (R-591) the recommendation stays
-  the lock's rate:
+- **D3. Gain initialization under sparse pooling.** Keep `log(N / J)`. R-592 does not tie W4's
+  late start to its gain start of 1, so no evidence favored a change.
+- **D4. Host.** bioserver03; T0 is rerun there.
+- **D5. Dimension sweeps (section 4a).** Not in this pilot; section 4a needs its own contract
+  after the pilot T readout.
+- **D7. Learning rate (section 2).** Twice the lock's rate, as pilot W (T0 rerun, 45 more
+  jobs). The owner chose it against the recommendation of the lock's rate, whose reasons after
+  the pilot W readout (R-591) are kept here for the record:
   - Comparability with W4 is worth less than it seemed: W4 mixes entmax pooling with pruning,
     orthogonal votes, and a gain start of 1, no OrthCaps mechanism was kept, and W4 − W3 is
     already within δ, so T1 at twice the rate would be compared with a reading that has no
@@ -356,10 +357,20 @@ training-step time against S2g (absolute times varied with host load):
 | T5 rank 2 | 123,970 | 1.09 |
 | T4 SparseCapsProm rank 2 | 123,970 | 1.19 |
 
-225 jobs at 36 to 45 s: about 2.5 to 3 h on homegpu01. The dimension sweeps of section 4a add about 720 to 810 jobs; smaller
-dimensions run faster and larger ones slower, so about 8 to 11 h on homegpu01, rough. A
-one-epoch GPU benchmark of each arm at the G3 locks on homegpu01 replaces these estimates before
-the contract is written.
+270 jobs at 36 to 45 s with these step ratios: about 3 to 3.5 h on bioserver03 (RTX 3060,
+assumed at least as fast as the GTX 1080), rough. The dimension sweeps of section 4a, outside
+this pilot (D5), would add about 720 to 810 jobs, about 8 to 11 h. No GPU benchmark was run;
+the first units of the release replace the estimate.
+
+Trainable parameters at the three G3 locks (contract counts, from `efficient_parameter_count`):
+
+| Dataset | G3 lock | T0, T1 | T2, T3 | T4, T5 |
+|---|---|---|---|---|
+| *C. pneumoniae* | 818,479 | 329,839 | 64,431 | 99,011 |
+| E. coli σ70 | 1,172,096 | 533,962 | 89,546 | 147,786 |
+| *P. putida* | 1,294,456 | 478,412 | 113,356 | 161,196 |
+
+T3 has 17% to 24% of T0's parameters and 8% to 9% of the lock's.
 
 ## 12. Code
 
@@ -370,10 +381,12 @@ and its regression test in `a49001d` (R-588).
 
 Still needed:
 
-- The GPU benchmark of section 11.
-- A pilot contract `configs/modeling_pilot_t_v1.yaml` and its plan through the pilot S driver,
-  with the descriptive records of section 6, including the support measurement of section 6.1
-  and a test that its counts equal a direct count on a small fixture.
+- Drafted (R-594): the pilot contract `configs/modeling_pilot_t_v1.yaml` and
+  `tests/test_modeling_pilot_t_v1.py` (pins, arms, doubled rates, parameter counts, closed
+  gates).
+- A runner `capsprom.modeling_pilot_t` on the pilot U and W pattern (the pilot Q plan and queue,
+  `rate_factor` 2), with the descriptive records of section 6, including the support
+  measurement of section 6.1 and a test that its counts equal a direct count on a small fixture.
 - Tests: both maps sum to 1, are non-negative, give exact zeros, and match softmax shape; the
   shared-votes layer has `C · J · d_in · d_out` vote parameters and equals the per-capsule layer
   when its per-capsule weights are tied; every arm builds at the largest N of the G3 space.

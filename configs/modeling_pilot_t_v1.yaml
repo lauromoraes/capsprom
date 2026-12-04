@@ -1,0 +1,167 @@
+# Modeling pilot T: SparseCapsProm. Entmax-1.5 pooling (P) and position-shared votes (W) on S2g,
+# as a 2 x 2 factorial, plus two arms with a rank-2 positional correction of the shared votes
+# (R), at the local G3 locks of the pilot P trio, at twice each lock's learning rate
+# (specs/sparse_capsprom_proposal.md; R-483, R-590 to R-592, R-594). Draft: the owner answered
+# D3, D4, D5, and D7 (R-594); the contract itself is not approved, every execution gate is
+# closed, no runner exists, and no state file exists. tests/test_modeling_pilot_t_v1.py checks
+# the pins, the arms, the parameter counts, and the gates.
+contract:
+  name: modeling-pilot-t-v1
+  version: 0.1.0
+  status: draft
+  drafted_on: '2026-12-04'
+  approved_by: null
+  research_log: R-457, R-461, R-483, R-538, R-588, R-590, R-591, R-592, R-594
+  specification: specs/sparse_capsprom_proposal.md
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen: does a CapsProm that pools a sparse subset of primary capsules and
+    shares its vote transforms across positions keep the validation MCC of its dense base (S2g
+    at the G3 lock) with about a fifth to a quarter of its parameters, and where does its sparse
+    support fall on the sequence? Promotes nothing to the lock and selects nothing for the
+    primary contrasts; SparseCapsProm is a candidate for E14 only by a separate owner decision.
+  architecture_source: >-
+    Efficient-CapsNet self-attention routing (Mazzia, Salvetti, Chiaberge 2021) in the corrected
+    pooling form of pilot S v2 (S2g, R-401); entmax-1.5 (Peters, Niculae, Martins 2019, ACL),
+    computed exactly by the sort-based algorithm; shared votes as in convolutional capsules
+    (Sabour, Frosst, Hinton 2017, the primary layer's weight sharing carried to the class layer).
+  forking_paths_note: >-
+    the base, the datasets, and the motivation come from pilots Q, S, and W and from E8 on
+    these three datasets (inner folds only); the learning rate was chosen after the pilot W
+    readout (R-591, R-592). A positive pilot supports only a search study under a new contract.
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  precedent: configs/modeling_pilot_s_v2.yaml
+  precedent_sha256: 2575e02ad904bf88fae01358132ad5264a9a1732159ba0ed9e20d66ed7595913
+  rate_choice: configs/capsprom_f1_rate_pilot_v1.yaml
+  rate_choice_sha256: affd4175cf9db6aef1f7535f7e4b9c06354b8bbbac2b63e88809d6bf1686cf23
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: >-
+    capsprom.modeling_pilot_t on the pilot U and W pattern (scripts/run_modeling_pilot_t.py
+    prepare, run, decide, support); a fold job is a G3 trial fit with the arm's model through
+    ReconFit.adjust and the learning rate times rate_factor. Not written yet (pending).
+  output_root: outputs/modeling_pilot_t_v1
+  tracking_uri: sqlite:///outputs/modeling_pilot_t_v1/mlflow.db
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  training_changes:  # every arm, T0 included, through the engine config
+    learning_rate: 2 x the lock's learning rate (D7, owner answer R-594; R-538, R-541)
+    vote_scaling: not set; F1 does not apply, since the Efficient models pool a weighted mean with a learned gain and do not read vote_scaling (proposal section 2)
+  hyperparameters: batch_size and every other value of each dataset's lock; no arm is tuned
+  datasets:  # lock_learning_rate and batch_size from the lock record
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial: 34, lock_learning_rate: 0.0007023, learning_rate: 0.0014046, batch_size: 32}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 33, lock_learning_rate: 0.0006512, learning_rate: 0.0013024, batch_size: 64}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 28, lock_learning_rate: 0.0006009, learning_rate: 0.0012018, batch_size: 64}
+  datasets_note: the pilot P trio of pilots Q, S, U, and W
+  arms: [T0, T1, T2, T3, T4, T5]
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  fits: 270
+  anchor: >-
+    none; T0 is rerun. The S2g jobs of pilot S v2 ran at the lock's rate on homegpu01, so they
+    are not equivalent to T0 at twice the rate on bioserver03 (D4, D7)
+  dimension_sweeps: not in this contract (D5, owner answer R-594); section 4a of the proposal needs its own contract after this readout
+  cost_estimate: >-
+    270 fits at about 36 to 45 s (pilot S v3 on a GTX 1080, R-418; the RTX 3060 assumed at least as fast),
+    with the step ratios of the CPU benchmark (T4 1.19, T5 1.09, R-483): about 3 to 3.5 h; rough
+  host:
+    all_datasets: bioserver03 (RTX 3060; D4, owner answer R-594), environment capsprom-py313-torch2130-cu126
+    device: cuda
+    gpu_sharing: never at the same time as another run on its GPU
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
+    policy: configs/capsprom_remote_usage_policy_v4.yaml
+
+arms:  # 2 x 2 factorial: pooling P (softmax, entmax-1.5) x votes W (per capsule, shared); R adds rank 2 to shared votes
+  T0: {model_name: capsprom_effcaps_pool_gain, pooling: softmax, votes: per_capsule, role: anchor (S2g at the lock), rerun}
+  T1: {model_name: capsprom_effcaps_entmax, pooling: entmax15, votes: per_capsule, role: effect of P}
+  T2: {model_name: capsprom_effcaps_shared, pooling: softmax, votes: shared, role: effect of W}
+  T3: {model_name: sparsecapsprom, pooling: entmax15, votes: shared, role: SparseCapsProm}
+  T4: {model_name: sparsecapsprom_rank2, pooling: entmax15, votes: shared_rank2, role: effect of R with P}
+  T5: {model_name: capsprom_effcaps_rank2, pooling: softmax, votes: shared_rank2, role: effect of R without P}
+
+architecture:
+  common: >-
+    the lock's unpadded stem convolution and ReLU; separable primary capsules (depthwise
+    convolution with the lock's primary kernel and stride, then pointwise convolution to
+    primary_channels x primary_dim), Hinton squash; 2 class capsules of dimension 16; margin
+    loss 0.9, 0.1, 0.5; decoder disabled; score a_1 / (a_0 + a_1), argmax decision
+  pooling: >-
+    per class j, logits l[j,i] = u[j,i] . mean_k u[j,k] / sqrt(16) + b[j,i], b starting at 0;
+    weights c[j,.] = softmax (T0, T2, T5) or entmax-1.5 (T1, T3, T4) over the N input capsules;
+    s[j] = sum_i c[j,i] u[j,i] times exp(g[j]) before the squash
+  gain: g[j] starts at log(N / J) in every arm (D3, owner answer R-594), as in S2g
+  entmax: >-
+    exact sort-based entmax-1.5 in capsprom_efficient.entmax15, with the gradient fix of
+    a49001d (R-588): the square root is taken only where the threshold term is positive
+  shared_votes: W[C, J, d_in, d_out], one matrix per primary channel shared over its positions (capsule i = channel x positions + position)
+  rank2_votes: W[i] = W[c(i)] + U[i] V[c(i)]^T with r = 2 (POSITIONAL_RANK); U starts at 0, so T4 and T5 start equal to T3 and T2
+  code: src/capsprom/models/capsprom_efficient.py (803493d, a49001d)
+
+parameter_matching:
+  primary_reading: unmatched; counts reported (M-17 parsimony)
+  counts:  # trainable parameters at each lock, from efficient_parameter_count; Q0 is the lock's own count
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: {Q0: 818479, T0: 329839, T1: 329839, T2: 64431, T3: 64431, T4: 99011, T5: 99011}
+    cnnprom-ecoli-sigma70.orig-common-v1: {Q0: 1172096, T0: 533962, T1: 533962, T2: 89546, T3: 89546, T4: 147786, T5: 147786}
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {Q0: 1294456, T0: 478412, T1: 478412, T2: 113356, T3: 113356, T4: 161196, T5: 161196}
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  pairing: (dataset, seed)
+  readings:
+    pooling: T1 - T0
+    shared_votes: T2 - T0
+    sparsecapsprom: T3 - T0
+    interaction: (T3 - T2) - (T1 - T0), descriptively
+    rank2_without_pooling: T5 - T2, descriptively
+    rank2_with_pooling: T4 - T3, descriptively
+  secondary:
+    - collapses per arm (a fold whose best validation MCC is below 0.05, R-485)
+    - start of learning per fold job, as distributions per arm (R-592; proposal section 6) - the epoch of the first validation MCC at least 0.2, and the class-symmetry-breaking epoch, the first where the class-1 capsule norm on promoter rows exceeds that on control rows by at least 0.1
+  reported: [parameter_count, best_epoch, epochs_completed, training_time]
+  diagnostics: >-
+    the entmax support measurement of proposal section 6.1 (support size per row and class,
+    positional map, -35 and -10 window mass, effective support, channels, support over training,
+    and the softmax reference for T0 and T2), from the best checkpoint of each fold job on its
+    validation rows, written to support.json; pre-squash norm, class-capsule norms, and learned
+    gain; all descriptive
+  readings_from_earlier_pilots: >-
+    pilot S v2 S2g (outputs/remote_snapshots/modeling_pilot_s_v2/plan_state.json,
+    c8ded70a871a998898d5b07e4b527346dfbead1cb875955e52bcc387d78cfa38) and pilot W W4 share
+    datasets, locks, seeds 42 to 44, and folds; T0 - S2g (the rate, and the host) and T1 - W4 are
+    read descriptively only, since host and other changes differ
+
+decision:
+  delta_mcc: 0.01
+  rule: >-
+    for each of T1, T2, T3 against T0: the median over seeds of the paired difference at least
+    +delta in two datasets and not below -delta in the third; a difference equal to a bound
+    within 1e-12 reaches it. An arm that passes is kept as a candidate for a later, separately
+    approved contract (the search study of proposal section 9).
+  parsimony_reading: >-
+    predeclared, not a promotion: T3 against T0, the datasets where the difference is at least
+    -delta, with the parameter ratio T3 / T0
+  rank2_arms: read descriptively; T4 or T5 becomes a candidate only by a separate owner decision
+  promotes_to_lock: false
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+pending:
+  - owner approval of this contract
+  - the runner capsprom.modeling_pilot_t with its support measurement, script, and tests
+  - an owner-authorized bounded release on bioserver03
+
+execution_gates:
+  owner_design_approval: false
+  owner_contract_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false
