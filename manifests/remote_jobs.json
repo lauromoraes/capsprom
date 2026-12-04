@@ -1725,9 +1725,34 @@
       "started_at_utc": "2026-12-03T21:25:12Z",
       "status": "completed",
       "working_directory": "/home/lauro/capsprom_runs/modeling_pilot_u_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/modeling_pilot_w_v1/units/<unit>/jobs"
+      ],
+      "command": "./run_pw.sh (sha256 2e59a386...): prepare once, then CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_modeling_pilot_w.py run --release configs/modeling_pilot_w_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/modeling_pilot_w_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "modeling-pilot-w-v1",
+      "last_checked_at_utc": "2026-12-04T11:16:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_pw.log",
+      "notes": "R-566 to R-573. Pilot W (OrthCaps pruning, orthogonal votes, full head), contract 0.3.0 (a20bc266...), release v1 (81557405...). Code commit 759bebf (batched Householder map, R-573) sent as an LF git archive and verified (1,179 files). Six pilot R trio training files sent by scp and matched by SHA-256; CNNProm E. coli training rows under the R-571 extension; no snapshot, no test file. Dry check passed. Plan 61f6b74a..., 75 units, 375 inner-fold fits, seeds 42 to 46.",
+      "remote_process_id": 3061,
+      "result_paths": [
+        "outputs/modeling_pilot_w_v1/plan_state.json",
+        "outputs/modeling_pilot_w_v1/units/<unit>/jobs/<config>/<dataset>/fold-<k>/state.json",
+        "outputs/modeling_pilot_w_v1/mlflow.db",
+        "outputs/modeling_pilot_w_v1/decide.json",
+        "outputs/modeling_pilot_w_v1/diagnose.json"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-04T11:12:48Z",
+      "status": "running",
+      "working_directory": "/home/lauro/capsprom_runs/modeling_pilot_w_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-03T20:57:00Z"
+  "updated_at_utc": "2026-12-04T11:16:00Z"
 }

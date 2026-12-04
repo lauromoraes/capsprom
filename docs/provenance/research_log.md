@@ -14862,3 +14862,27 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 
   The launch gets its own entry.
 - **State.** No run yet. The test step stays closed (R-442).
+
+## R-573 · 2026-12-04 · Pilot W: dry check, a faster Householder computation, and launch on homegpu01
+
+- **Transfer.**
+  - **Code.** Commit `79db9ad` (the authorized release `81557405…`, R-572) went as an LF git archive to `/home/lauro/capsprom_runs/modeling_pilot_w_v1`, verified file by file by SHA-256. After the fix below, commit `759bebf` replaced it the same way; all 1,179 files were verified (`SNAPSHOT_COMMIT`).
+  - **Data.** By scp, matched by SHA-256 on the host: the six contract-v2 training files and fold manifests of the pilot R trio, including the CNNProm *E. coli* training rows under R-571. No snapshot, no test file and no acquired RegulonDB file were sent.
+- **Dry check.** On the host, without training:
+  - `load_pilot` passes (contract `a20bc266…`);
+  - `materialized_inputs` matches the three datasets to the materialization record;
+  - `check_pilot_release` accepts the release;
+  - the gate refuses a run without a release;
+  - CUDA sees the GTX 1080 (torch 2.13.0+cu126).
+  - One forward and backward pass per arm and lock, at the lock's batch size, on random input: peak memory 41 to 173 MB.
+- **Finding and fix.** With torch's Householder parametrization the orthogonal-vote arms (W2 to W4) took about 400 ms per step against 10 to 17 ms for W0. `torch.linalg.householder_product` is slow on thousands of 8 × 16 matrices, and the run would have lasted about three days instead of the release's 4 to 6 h.
+  - `capsprom_orth.py` now computes the same map with k broadcast reflections (`_BatchedHouseholder`): same parameters, same `base`, same sign handling. A first version used a batched outer product, which torch 2.13 sends to a Triton kernel that needs a C compiler the host lacks; broadcasting avoids it.
+  - A new test checks equal values and gradients against torch's map, for a tall matrix and a batch of wide ones.
+  - On the host, the five arms now take 7 to 18 ms per step, 1.1 to 1.8 times W0, within the release's estimate.
+  - The contract's parametrization (`orthogonal_map="householder"`) is unchanged; only its computation changed. `make check` passes (1,256 tests).
+- **Launch.** The launch script `run_pw.sh` (`2e59a386…`) was checked by hash on the host and started with `setsid nohup` at 11:12:48Z (PID 3061). It runs `prepare` once, then `run`, and writes its exit code to `logs/exit_code`.
+  - `prepare` wrote the plan (`61f6b74a…`, 75 units).
+  - By 11:16Z, 12 C. pneumoniae W0 fits had completed. The state files show the rate at 0.0014046, twice the lock's.
+
+  Registry entry `modeling-pilot-w-v1`, status running.
+- **State.** 375 fits planned. The test step stays closed (R-442).
