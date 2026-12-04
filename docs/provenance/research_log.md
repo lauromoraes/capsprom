@@ -14781,3 +14781,11 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Question 5 stays open: no gain, or a gain starting at 1.
 - **Contract.** `configs/modeling_pilot_w_v1.yaml` 0.2.0: W4 arm and `architecture.full_orthcaps_head`, host, parameter counts per arm, open questions 3 to 5. The tests check the five arms and the W4 count against S2L plus 2. The glossary row of pilot W was updated. Still a draft with every gate closed.
 - **State.** No release, gate, dataset or split changed. Nothing was trained.
+
+## R-567 · 2026-12-04 · Pilot W: a learned class gain starting at 1 in the orthogonal-vote arms
+
+- **Decision (project owner, 2026-12-04, "Gain starting at 1").** Open question 5 is answered. W2 and W3 add one learned gain per class on the coupled sum, s_j → exp(g_j) s_j, with g_j starting at 0, as in pilot S (R-401).
+  - At the start, W2 and W3 equal the published orthogonal votes. The gain lets training set the class scale directly, which W0 does through the free norm of each vote matrix. This matches the gain of W4.
+  - Basis: at random initialization no class saturates with orthogonal votes (R-566). The start value 0.16 came from the trained lock and was dropped.
+- **Contract.** `configs/modeling_pilot_w_v1.yaml` 0.3.0: `architecture.orthogonal_votes.gain`, the parameter counts (W2 and W3 have 2 parameters more than W0), and open question 5 answered. Every open question is now answered. The design and contract approvals and every gate are still closed.
+- **State.** No release, gate, dataset or split changed. Nothing was trained.

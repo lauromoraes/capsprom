@@ -6,10 +6,10 @@
 # tests/test_modeling_pilot_w_v1.py checks the pins, the factorial, and the gates.
 contract:
   name: modeling-pilot-w-v1
-  version: 0.2.0
+  version: 0.3.0
   status: draft_pending_owner_review
   drafted_on: '2026-12-03'
-  research_log: R-356, R-401, R-441, R-457, R-461, R-560, R-562, R-563, R-566
+  research_log: R-356, R-401, R-441, R-457, R-461, R-560, R-562, R-563, R-566, R-567
   findings: F-223
   confirmatory_use_enabled: false
   state_file: none
@@ -129,8 +129,14 @@ architecture:
   orthogonal_votes:
     what: every vote transform W_ij (primary_dim x 16) of DynamicRoutingCapsules constrained to orthonormal rows, so each vote has the norm of its primary capsule
     how: torch.nn.utils.parametrizations.orthogonal(orthogonal_map="householder") on the [input_capsules, 2, primary_dim, 16] weight, a batch of matrices (checked on 2026-12-03, deviation from W W^T = I below 1e-6)
-    parameters: the stored tensor keeps its shape, so trainable counts equal W0; the free dimension per matrix drops by primary_dim (primary_dim + 1) / 2
+    parameters: the stored tensor keeps its shape, so trainable counts equal W0 plus the 2 class gains; the free dimension per matrix drops by primary_dim (primary_dim + 1) / 2
     vote_scale: F1 inverse_sqrt kept on top
+    gain: >-
+      one learned gain per class on the coupled sum, s_j -> exp(g_j) s_j, with g_j starting at 0
+      (gain 1), in W2 and W3 (owner answer to open question 5, R-567); 2 parameters per model.
+      At the start W2 and W3 equal the published orthogonal votes; the gain lets training set the
+      class scale directly, which W0 sets through the free norm of each vote matrix. The log form
+      follows pilot S (R-401), so Adam steps change the gain by a ratio
     vote_scale_measurement: >-
       pre-run measurement (R-563; CPU, no training, 256 training rows;
       /mnt/nupeb/dprom/capsprom_g3_redundancy_diag/pilot_w_vote_scale/result.json f2048860...,
@@ -171,16 +177,16 @@ architecture:
       alone at the lock
   code: >-
     two optional settings of CapsProm and DynamicRoutingCapsules (pruning_threshold: None or a
-    float; orthogonal_votes: bool), default off so every existing model and state hash is
+    float; orthogonal_votes: bool, which also adds the class gain), default off so every existing model and state hash is
     unchanged; for W4, the same two settings on SelfAttentionRoutingCapsules and the sqrt(n_kept) / 2
     factor. Not yet written.
 
 parameter_matching:
-  primary_reading: W0 to W3 matched by construction (the counts of pilot U's U0); W4 adds one routing bias per input and class (2 x n_primary) and the 2 class gains, under 0.3%
+  primary_reading: W0 and W1 have the counts of pilot U's U0, W2 and W3 those plus the 2 class gains; W4 adds one routing bias per input and class (2 x n_primary) and the 2 class gains, under 0.3%
   counts:
-    cdbprom-chlamydophila-pneumoniae.orig-common-v1: {W0_to_W3: 818479, W4: 820015}
-    cnnprom-ecoli-sigma70.orig-common-v1: {W0_to_W3: 1172096, W4: 1175626}
-    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {W0_to_W3: 1294456, W4: 1297356}
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: {W0_W1: 818479, W2_W3: 818481, W4: 820015}
+    cnnprom-ecoli-sigma70.orig-common-v1: {W0_W1: 1172096, W2_W3: 1172098, W4: 1175626}
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {W0_W1: 1294456, W2_W3: 1294458, W4: 1297356}
 
 measures:
   primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
@@ -235,20 +241,15 @@ open_questions:  # to be answered by the owner before approval
   4_host: >-
     answered by the owner on 2026-12-04: homegpu01
   5_vote_gain: >-
-    W2 and W3: keep the orthogonal votes as published (no gain), or add one learned gain per class
-    on the coupled sum (s_j -> exp(g_j) s_j, 2 parameters, as pilot S added to S1g and S2g), to
-    separate the direction of the votes (OrthCaps) from their scale, and its start value. The
-    saturation of the vote-scale measurement holds for the lock weights made orthogonal, not for a
-    fit from scratch: at random initialization (R-566; local CPU, 256 random 81 nt rows, seeds 42
-    to 46, F1, no training) the median pre-squash class sum is 0.055 to 0.074 for W2 against
-    0.0007 to 0.0011 for W0, with no class length above 0.95. The gain is therefore not needed to
-    avoid a saturated start; it gives training a direct handle on the scale, which W0 has through
-    the free norm of each vote matrix. Start 1 (g_j = 0) leaves the start of W2 and W3 unchanged
-    and matches W4; start 0.16 came from the trained lock and has no basis at initialization.
-    W4 keeps its gain in any case (architecture.full_orthcaps_head.scale)
+    answered by the owner on 2026-12-04 ("Gain starting at 1"): W2 and W3 add one learned gain per
+    class, exp(g_j) with g_j starting at 0 (architecture.orthogonal_votes.gain). Basis: at random
+    initialization the median pre-squash class sum is 0.055 to 0.074 for W2 against 0.0007 to
+    0.0011 for W0, with no class length above 0.95 (R-566), so no gain is needed against a
+    saturated start; the gain separates the direction of the votes from their scale and matches
+    W4. The start 0.16 came from the trained lock and was dropped
 
 pending:
-  - owner answers to open_questions and design and contract approval
+  - owner design and contract approval (every open question answered)
   - the two model settings with tests (pruning rule on a synthetic row, orthogonality of the votes, defaults unchanged), and the W4 head (masked entmax over kept capsules, sqrt(n_kept) / 2 scale, gain start 0)
   - the runner (prepare, run, decide, diagnose) and its tests
   - an owner-authorized bounded release on the host

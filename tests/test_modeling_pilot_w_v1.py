@@ -68,9 +68,10 @@ def test_parameter_counts_follow_the_models():
         config = {k: v for k, v in locks[entry["dataset_id"]]["config"].items() if k in fields}
         capsule = CapsPromConfig(**config | {"decoder_mode": "disabled"})
         expected = {
-            "W0_to_W3": lock_parameter_count(capsule),
+            "W0_W1": lock_parameter_count(capsule),
+            "W2_W3": lock_parameter_count(capsule) + 2,  # the learned class gains
             # the S2L head (lock primary capsules, routing bias per input and class) plus 2 gains
             "W4": efficient_parameter_count("capsprom_effcaps_routing_pool", capsule) + 2,
         }
         assert CONTRACT["parameter_matching"]["counts"][entry["dataset_id"]] == expected
-        assert expected["W4"] - expected["W0_to_W3"] == 2 * entry["n_primary"] + 2
+        assert expected["W4"] - expected["W0_W1"] == 2 * entry["n_primary"] + 2
