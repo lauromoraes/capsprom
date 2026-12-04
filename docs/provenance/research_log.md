@@ -15332,23 +15332,21 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - For the SparseCapsProm proposal (R-590), W4 is the first run of entmax-1.5 pooling: it trains without collapse, is sparse on the two larger datasets, and is harmless against the lock.
 - **State.** No contract, release, gate, dataset or split changed. The registry entry `modeling-pilot-w-v1` is marked completed. The host copy of the training rows awaits the owner's decision under the release retention rule; the checkpoints stay on the host.
 
-## R-593 · 2026-12-04 · Capsule symmetry-breaking pilot readout: the learned per-class bias (SB2) is proposed
+## R-592 · 2026-12-04 · Pilot W: late start of W4 on E. coli is slower symmetry breaking, not a small class-capsule scale
 
-- **Run.** The capsule symmetry-breaking pilot (SB0 to SB2; R-578, R-587) ran on bioserver03 from 14:19:48Z to 20:42:41Z (PID 3816). Exit code 0, 1,050 of 1,050 inner-fold jobs completed, no failure. Contract 0.1.0 (213d5379...), release v1, code 036643b.
-- **Readout.** `scripts/run_symmetry_pilot.py readout` ran on the host. It read only `plan_state.json` and the per-epoch validation MCC of the fold jobs, which are validation folds of train(D). No test file was read.
-- **Returned.** `plan_state.json` (6be9f334...), `readout.json` (5df7a9b9...), `mlflow.db` (9c4f71cf...) and `run_sb.log` (6cacc8d0...) are in `outputs/remote_snapshots/capsprom_symmetry_pilot_v1/` and pass `sha256sum -c SHA256SUMS`. The checkpoints stay on the host.
-- **Late starts (of 350 folds per arm; of 250 on the 5 late-start sets).**
-
-  | Arm | All sets | H. pylori | S. typhimurium | C. pneumoniae | A. baumannii | C. glutamicum | B. amyloliquefaciens | P. putida |
-  |---|---|---|---|---|---|---|---|---|
-  | SB0 | 129 | 41 | 35 | 33 | 8 | 11 | 1 | 0 |
-  | SB1 | 120 | 31 | 30 | 33 | 10 | 16 | 0 | 0 |
-  | SB2 | 21 | 10 | 5 | 1 | 3 | 2 | 0 | 0 |
-
-  No arm had a collapse, and no fold was below MCC 0.2 at its rule A epoch.
-- **Decision rule against SB0.**
-  - SB1 (Xavier gain 2 on the vote transforms) fails. It removes 27 late starts and adds 19 (one-sided McNemar p = 0.15).
-  - SB2 (learned per-class bias) passes every check. It removes 112 late starts and adds 5 (p = 1.1e-27). Its median paired MCC differences per set lie between -0.0030 (B. amyloliquefaciens) and +0.0049 (A. baumannii), within the 0.01 tolerance.
-  - The rule proposes SB2.
-- **Reading.** A small learned asymmetry between the class capsules removes most of the plateau of epochs 6 to 8 (R-576) at no measurable cost in validation MCC. A larger vote scale does not. This agrees with the symmetry reading of pilot W (R-592).
-- **State.** This is a proposal; the owner decides whether the refit v2 final fits take SB2. Changing them would need a new versioned refit contract. No contract, release, gate, dataset or split changed. Registry entry `capsprom-symmetry-pilot-v1` is marked completed.
+- **Request (project owner, 2026-12-04, side chat, "Faça a checagem das normas do W4 contra o W3").** Test the hypothesis that the 25 of 25 late starts of W4 on E. coli σ70 (R-591) come from a pre-squash scale about √N smaller under entmax averaging with a gain started at 1.
+- **Inputs.** On homegpu01, read only: the 75 fold `state.json` histories of W0, W3 and W4 on `cnnprom-ecoli-sigma70.orig-common-v1` (validation folds of train(D)) and `diagnose.json` of the run folder. No test file, no training.
+- **Epoch of the first validation MCC ≥ 0.2 (median, range over 25 folds).** W0 2 (2 to 3); W3 5 (4 to 6); W4 7 (6 to 7).
+- **Class-capsule norms (medians over folds; negatives cap0 / cap1, positives cap0 / cap1, MCC).**
+  - Epoch 1: W0 0.93 / 0.38, 0.93 / 0.39, 0; W3 0.63 / 0.20, 0.62 / 0.21, 0; W4 0.59 / 0.28, 0.59 / 0.29, 0.
+  - Epoch 2: W0 0.77 / 0.23, 0.71 / 0.65, 0.56.
+  - Epoch 5: W3 0.78 / 0.34, 0.68 / 0.45, 0.27; W4 0.77 / 0.34, 0.75 / 0.39, 0.
+  - Epoch 8: W4 0.79 / 0.37, 0.65 / 0.51, 0.40.
+- **Reading.**
+  - The scale hypothesis is rejected: W4 norms are 0.3 to 0.6 from epoch 1, in the range of W3.
+  - The delay is class symmetry (R-509): in all three arms capsule 0 dominates every row and capsule 1 has the same norm on positives and negatives until the symmetry breaks, at epoch 2 in W0, about 5 in W3 and about 7 in W4.
+  - Most of the delay is already in W3 (orthogonal votes, pruning, gain started at 1, about +3 epochs over W0); entmax pooling adds about 2 epochs. The 25 of 25 count exaggerates the effect, since the late-start cut at epoch 5 falls between the W3 and W4 medians.
+  - Saturation: 1.6% of W4 lengths exceed 0.95, against 0.02% in W0 and W3. The 35% `zeroed` share of W4 is the pruning, not the entmax support.
+- **Consequences for the SparseCapsProm proposal (not yet edited).** The scale argument for decision D3 does not hold. T1 against T0 is still needed to read the entmax delay without orthogonal votes and pruning. The pilot should record the epoch of symmetry breaking (the positive-minus-negative gap of the capsule-1 norm) and the epoch of the first MCC ≥ 0.2 rather than a fixed late-start cut. The capsule symmetry-breaking pilot (R-578) is relevant to it.
+- **Limits.** E. coli only; medians per epoch; three of five arms.
+- **State.** No contract, release, gate, dataset or split changed. Nothing was trained or returned.
