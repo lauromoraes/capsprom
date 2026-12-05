@@ -104,8 +104,11 @@ Raster images (PNG, JPG) are allowed only for inherently raster content, at
     Contingency).
 - Monospace (identifiers such as `train(D)`): Latin Modern Mono in TikZ and
   SVG; `\texttt` in matplotlib.
-- Math notation follows the text exactly: italic variables, upright
-  nucleotides and operators, the same sub- and superscripts.
+- Math notation follows the text exactly: italic scalar variables, bold
+  upright vectors and matrices (as `\mathbf`: **u**, **v**, **W**), upright
+  nucleotides and operators, the same sub- and superscripts. In SVG,
+  `mt()` of `capsprom_architecture.py` writes `$x$` italic, `**x**` bold, and
+  `_{...}` / `^{...}`; `rich()` of `schematic_svg.py` cannot nest them.
 - Sentence case for labels and panel titles; no terminal periods in labels.
 
 ## Color
@@ -137,6 +140,10 @@ Line style carries the meaning first; the color repeats it.
 | weight transfer | hollow thick arrow | orange `#C25E12` | `#FBEBDD` |
 | held-out test, barrier, TSS | hatching, padlock, tick | red `#9B2C2C` | `#F7E4E4` |
 | secondary category of a schematic (e.g. prokaryotic windows, reconstructed datasets) | box fill | teal `#1F7A70` | `#E0F0EE` |
+| capsule layers in architecture figures | box fill and a 1.6 outline (1.0 elsewhere), the grayscale cue | teal `#1F7A70` | `#E0F0EE` |
+| scalar feature maps in architecture figures | box fill, 1.0 outline | box line `#8C99A6` | `#EDF0F3` |
+| routing iteration | dotted curved arrow | purple `#6A4C93` | — |
+| one element traced through the layers (e.g. a receptive field) | thin outline and dotted guides, no hatching | red `#9B2C2C` | — |
 
 ### Layer 3: entities (charts and any figure that names models)
 
@@ -192,7 +199,20 @@ Those series therefore always carry a distinct marker or a direct label.
 - **Architectures.** Layer blocks left to right, the tensor shape printed under
   each block, one fill per layer type (convolution, primary capsules, routing,
   class capsules) shared by every architecture figure, and the same block
-  geometry when a figure recurs with parts highlighted.
+  geometry when a figure recurs with parts highlighted. The reference is
+  `capsprom_architecture.py`:
+  - Shapes for both windows under each block: 81 bp in ink, 251 bp in gray
+    italics, keyed once in the panel ("shapes: 81 bp, *251 bp*").
+  - Dimensions are read from the model configuration defaults by the
+    generator, never typed, so the figure follows the code.
+  - Channels × positions for 1D maps; a sequence is never reshaped into a 2D
+    grid. When a panel traces an element through the layers, block widths are
+    proportional to sequence positions at one shared scale.
+  - Capsules as vectors of cells (`vec()`), with ℝ^d and ‖·‖ < 1 next to them;
+    class scores as length bars; values that only illustrate are marked
+    "illustrative" in the panel.
+  - The reconstruction decoder and any training-only path dashed gray.
+  - Flat blocks only; no 3D perspective.
 - **Data charts.** No top or right spine; light horizontal grid only; one y
   axis; direct labels for up to four series, legend beyond; confidence
   intervals as capped error bars or a translucent band; per-dataset or
@@ -390,6 +410,7 @@ the thesis:
 | transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, figure nomenclature, and float files with continued captions done (compiled in a test document, not yet inserted in a chapter); set variables and Greek letters in italic as in the text (now upright); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
 | `promoter_dl_pipeline` | removed from chapter 7, where the model construction figure replaces it (it showed stratified folds and the fixed benchmark split, and printed at about 3.5 pt); rebuild on `schematic_svg.py` only if a generic overview is wanted again |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
+| `motif_capsule_pilot` | architecture panel: capsule outline, bold vectors through `mt()`, and the block geometry of the reference architecture figure before it enters the thesis |
 
 ## Quality Check
 
