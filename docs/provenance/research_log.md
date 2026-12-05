@@ -16320,3 +16320,17 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Start sensitivity.** Seed 2 on the workstation stayed at chance up to epoch 43 (0.502), while on bioserver04 it learned at epoch 22; seed 3 failed on both. Whether a seed escapes the chance plateau thus depends even on floating-point differences between hosts. At epoch 15, seeds 1 and 2 reproduce R-623 (0.955 and 0.506), but seed 0 gives 0.983 on both hosts against 0.927 in R-623; this difference is not explained (the script seeds as `train_and_score` does but does not call it).
 - **Reading.** With a content-dependent class layer, the dilated motif-capsule layer solves the spacing task in most starts, and the earlier chance-level seeds were mostly late starts, not a failure of the architecture. One start in ten still falls into a fixed-map collapse. The d_out saturation hypothesis of pilot Y (R-626) is not tested here; a d_out sweep of the class heads remains a proposal.
 - **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
+
+## R-645 · 2026-12-05 · Capsule-dimension search of the dense base (T0): search release drafted
+
+- **Request (project owner, 2026-12-05, "Sim, preparar").** The bounded release for the search gate of `configs/efficient_capsprom_dimension_study_v1.yaml` (approved R-642, code R-643).
+- **Release.** `configs/efficient_capsprom_dimension_study_v1_search_release_v1.yaml`, version 0.1.0, status `draft_pending_owner_authorization`, `search_enabled: false`. It pins the study contract (bbe94d0f…) and its three inherited files, and follows the Efficient study search release (R-424) with the host and data rules of pilot Y (R-614):
+  - search only, 3 TPE studies of 50 trials, at most 750 inner fits; no refit, readout, or test evaluation;
+  - bioserver03, environment capsprom-py313-torch2130-cu126, run folder `/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1`;
+  - data: the six contract-v2 training files and fold manifests copied on the host from the G3 study copy; CNNProm E. coli training-partition rows only (R-152, R-172, R-175); nothing sent to the host but the code;
+  - start condition: the content-pooling stage 2 run (`sparse-content-stage2-v1`, R-641) has ended and the dry check has passed;
+  - dry check: the loader and its guards, the data hashes, the 11-axis space, the closed gate without a release, CUDA, and the peak memory of the four d_in x d_out corners at the largest N and batch size.
+- **After return.** Rule-B locks with boundary axes including `output_dim`; the degenerate-fit rate per (d_in, d_out) cell (M-20c, M-20f; R-643) and the comparison with the Efficient lock belong to the readout contract.
+- **Test.** `tests/test_efficient_capsprom_dimension_study_v1.py` checks that the release pins the study and its inherited files, names the contract's host, and opens only `search_enabled`, which `check_release` refuses while the draft is closed.
+- **Still pending.** The owner's authorization; then the snapshot, the dry check, and the launch once stage 2 ends; the readout contract before any refit.
+- **State.** No dataset, split, contract, code, or run changed. No test partition was read.

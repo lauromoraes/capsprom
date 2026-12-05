@@ -123,3 +123,26 @@ def test_the_loader_refuses_the_axis_without_a_declared_break(tmp_path: Path) ->
     path.write_text(yaml.safe_dump(contract), encoding="utf-8")
     with pytest.raises(ValueError, match="axis_parity"):
         load_efficient_study(path, ROOT)
+
+
+def test_the_search_release_targets_the_study_and_opens_only_the_search() -> None:
+    import hashlib
+
+    from capsprom.recon_global import check_release
+
+    path = ROOT / "configs" / "efficient_capsprom_dimension_study_v1_search_release_v1.yaml"
+    release, study = _load(path), _load(STUDY)
+    digest = hashlib.sha256(STUDY.read_bytes()).hexdigest()
+
+    assert release["scope"]["study_contract_sha256"] == digest
+    for key in ("frozen_space", "training_contract", "materialization_record"):
+        assert release["scope"][f"{key}_sha256"] == study["inherits"][f"{key}_sha256"], key
+    assert release["scope"]["host"].startswith(study["execution"]["host"])
+    assert set(release["execution_gates"]) == {"search_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert check_release(path, "study_contract_sha256", digest, "search_enabled") == \
+            hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        assert release["execution_gates"]["search_enabled"] is False
+        with pytest.raises(ValueError, match="does not open search_enabled"):
+            check_release(path, "study_contract_sha256", digest, "search_enabled")
