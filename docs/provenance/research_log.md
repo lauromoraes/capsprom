@@ -15978,3 +15978,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Not decided here.** Adding primary_dim and output_dim as search axes for T0 (contract consequence) still needs its own owner decision and contract. Nothing is promoted to a lock.
 - **Host.** The job folders and checkpoints stay in `/mnt/nupeb/dprom/modeling_pilot_y_v1`; no file was deleted.
 - **State.** No dataset, split, contract, or code changed. No test partition was read.
+
+## R-630 · 2026-12-05 · Residual block pilot v2: b0 passes; the run stopped on a folder-key bug, fixed
+
+- **Stop.** The run on homegpu01 (R-627) ended at 17:16:30Z with exit code 1, after the 18
+  b0 fits had all completed. `run` then called `control_check`, which looked for each b0
+  `state.json` under the wrong folder and raised `FileNotFoundError`; no residual arm started.
+- **Cause.** `job_dir` in `src/capsprom/residual_pilot_v2.py` keyed the folder on the base
+  configuration with its `id`; `run_recon_screening` keys it on the configuration without the
+  `id` (s20 `5edb2587…`, not `a97407d7…`; s47 `a2f222a3…`). The tests built their fake folders
+  with the same `job_dir`, so they could not see it. `diagnose` used the same function and
+  would have failed the same way. Training, scores and plans are unaffected.
+- **Fix.** `job_dir` drops the `id` before the key; a new test pins the two keys the run wrote.
+- **b0 control (read-only on the host, with the fixed function patched in memory).** 18 of 18
+  fits completed, no collapse, no failure, 6 late starts (validation MCC first reaching 0.2
+  after epoch 5, or never; the dropout pilot definition). At twice the E15 rate, against the
+  no-dropout arm of the dropout pilot at the E15 rate (R-540): 6 against 8 late starts, 0
+  against 0 collapses, in 18 fits each (R-541, descriptive). Best fold-0 MCC per seed:
+  C. pneumoniae 0.57 to 0.65, S. typhimurium 0.82 to 0.85, P. putida 0.34 to 0.37. Rule 5
+  does not apply; the residual arms may follow.
+- **Resume (pending the owner, as the release requires after a failure).** Send the commit
+  with the fix as a new snapshot, verified file by file, and rerun the same command; the 18 b0
+  fits are completed and are never rerun.

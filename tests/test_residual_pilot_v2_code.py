@@ -170,3 +170,10 @@ def test_release_targets_this_contract_and_opens_one_gate(tmp_path):
     (tmp_path / "both.yaml").write_text(yaml.safe_dump(release), encoding="utf-8")
     with pytest.raises(ValueError, match="another gate"):
         check_release(tmp_path / "both.yaml", "contract_sha256", digest, "training_enabled")
+
+
+def test_job_dir_matches_the_folder_the_shared_loop_writes():
+    # run_recon_screening keys the folder on the configuration without its id; these are the
+    # folders the first homegpu01 run wrote (R-630)
+    assert pilot_v2.job_dir(Path("o"), 42, "b0", BASES["s20"], DATASETS[0]).parts[4] == "5edb258776a0f3a4"
+    assert pilot_v2.job_dir(Path("o"), 42, "b0", BASES["s47"], DATASETS[0]).parts[4] == "a2f222a3b983cd97"

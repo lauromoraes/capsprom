@@ -77,7 +77,8 @@ def adjust_for(blocks: int, variant: str) -> Callable[[NeuralTrainingConfig], Ne
 def job_dir(output_root: Path, seed: int, arm: str, config: Mapping[str, Any], dataset_id: str) -> Path:
     from .recon_global import config_key
 
-    return output_root / f"seed-{seed}" / arm / "jobs" / config_key(config) / dataset_id / f"fold-{FOLD}"
+    key = config_key({k: v for k, v in config.items() if k != "id"})  # run_recon_screening drops the id
+    return output_root / f"seed-{seed}" / arm / "jobs" / key / dataset_id / f"fold-{FOLD}"
 
 
 def control_check(output_root: Path, seeds: list[int], bases: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
