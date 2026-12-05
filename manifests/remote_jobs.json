@@ -1903,6 +1903,28 @@
       "status": "running",
       "working_directory": "/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2",
       "code_commit": "aba7361"
+    },
+    {
+      "command": "run_stage2.sh: prepare, then CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_sparse_content_stage2.py run --release configs/sparse_content_stage2_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/sparse_content_stage2_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "sparse-content-stage2-v1",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_py.log",
+      "notes": "R-633, R-634, R-641. Content-pooling stage 2 (C8, C10, C12 against T3 and T0, plain mean R2, d_out 8/16/32), contract 19554ee1..., release 580ab1d5.... Code 5ccd194 as an LF git archive, 1,218 files verified. Six contract-v2 training files copied from the G3 study copy and matched by SHA-256; no test file. Dry check passed. Plan 70754d2c..., 126 units, 630 inner-fold fits. Boot-time resume row added to /mnt/nupeb/dprom/ops/resume_jobs.tsv (backup resume_jobs.tsv.bak-stage2). After completion: content, then decide, on the host.",
+      "remote_process_id": 18485,
+      "result_paths": [
+        "outputs/sparse_content_stage2_v1/plan_state.json",
+        "outputs/sparse_content_stage2_v1/units/<unit>/jobs/<config>/<dataset>/fold-<k>/state.json",
+        "outputs/sparse_content_stage2_v1/units/<unit>/jobs/<config>/<dataset>/fold-<k>/timing.json",
+        "outputs/sparse_content_stage2_v1/mlflow.db",
+        "outputs/sparse_content_stage2_v1/content.json",
+        "outputs/sparse_content_stage2_v1/decide.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-05T19:24:02Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/sparse_content_stage2_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
