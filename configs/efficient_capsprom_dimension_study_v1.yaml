@@ -1,0 +1,154 @@
+# Study contract for the capsule-dimension search of the dense base T0 (S2g), the consequence of
+# the pilot Y readout (R-626, accepted R-628; specs/sparse_capsprom_proposal.md section 4a).
+# A successor of the Efficient CapsProm local study (configs/efficient_capsprom_local_study_v1.yaml)
+# with the same model, protocol, datasets, and learning-rate range; only two axes change: the
+# primary-capsule dimension d_in is searched from 4 to 16 and the class-capsule dimension d_out
+# becomes an axis in {4, 8, 16, 32}. Lock by rule B of M-17. Draft: the owner decisions below are
+# recommendations until approved, and every execution gate is closed.
+# tests/test_efficient_capsprom_dimension_study_v1.py checks the pins and the parity with the
+# Efficient study.
+study:
+  name: efficient-capsprom-dimension-study-v1
+  version: 0.1.0
+  status: draft_pending_owner_approval
+  drafted_on: '2026-12-05'
+  research_log: R-629
+  specification: specs/sparse_capsprom_proposal.md (section 4a, "What it can and cannot answer"; readout R-626)
+  setting: local
+  confirmatory_use_enabled: false
+  purpose: >-
+    exploratory screen; when the search may also choose d_in (4 to 16) and d_out (4 to 32), how
+    many trainable parameters does the rule-B lock of S2g need, and does it stay within delta of
+    the Efficient study lock, whose space fixed d_out at 16 and d_in at 8 to 11
+  owner_decisions:  # recommended, pending approval
+    D1: template; the Efficient study v1 unchanged except the two dimension axes (model S2g, protocol, datasets, learning-rate range)
+    D2: axes; primary_dims 4 to 16 (every integer, the G3 screening range) and output_dims {4, 8, 16, 32} (the pilot Y grid)
+    D3: learning rate; 1e-4 to 1e-3 on a log scale as in the Efficient study, not the doubled lock rate of pilot Y
+    D4: host; bioserver03 (RTX 3060, free since pilot Y ended; homegpu01 runs the residual block pilot v2)
+    D5: comparator; the Efficient study lock of each dataset, compared in a later readout contract that refits both locks on one host
+  forking_paths_note: >-
+    the two axes and their ranges were chosen after reading pilot Y on these three datasets
+    (inner folds only), and the model, space, and datasets of the template after pilots Q and S
+    on the same datasets; a positive screen supports only a successor on the 36 datasets
+  axis_parity: >-
+    declared break (M-17 rule B, pilot Y contract consequence): the G3 frozen space and the
+    Efficient study space fix output_dim at 16 and primary_dim at 8 to 11; this space searches
+    both. A lock from this study is not on the G3 or Efficient axes, and any contrast with those
+    locks reports the break next to every number.
+  pilot_y_scope: >-
+    pilot Y measured T0 at its G3 lock with a positional-mask pooling (R-610 to R-612). S2g is the
+    same model, so the reading applies; it says nothing about T3 (reduction failed, R-626) or a
+    content-dependent pooling (proposal section 9a, follow-up interest R-614).
+
+inherits:
+  efficient_study_contract: configs/efficient_capsprom_local_study_v1.yaml
+  efficient_study_contract_sha256: 89b91d08a4931f2bb583cb782e7e9959ebfaaeba2e7e8eeb9fef91e1d56d6930
+  pilot_y_contract: configs/modeling_pilot_y_v1.yaml
+  pilot_y_contract_sha256: 05ad227cba603b5a8426f4689f1be2038e2bc747adc9c7019b1f58253d66bc3e
+  pilot_y_decide_sha256: e55a1f6349727ef2ba607f43b1b8002e30360452e84e551924e8a92df52058c0  # outputs/remote_snapshots/modeling_pilot_y_v1/decide.json (R-626), git-ignored
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+
+model:
+  name: capsprom_effcaps_pool_gain
+  arm: S2g (pilot S v2, R-402), T0 of pilots T and Y
+  code: src/capsprom/models/capsprom_efficient.py
+  reason: the base whose dimension reduction held in pilot Y (R-626) and the model of the Efficient study
+  fixed: lock stem form (unpadded convolution and ReLU), separable primary capsules, 2 class capsules, margin loss, decoder disabled, reconstruction weight 0, gain initialized at log(N / J); the dot-product logits are divided by sqrt(d_out)
+
+data:
+  datasets:
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  inner_folds: [0, 1, 2, 3, 4]
+  test_partitions_read_by_the_search: false
+  regulondb_limit: only CNNProm E. coli training-partition rows go to bioserver03, as in pilots T and Y (R-152, R-172, R-175), never an acquired RegulonDB file
+
+search:
+  space:  # the Efficient study space with primary_dims widened and output_dims added
+    convolution_filters: [224, 480]
+    convolution_kernels: [9, 11, 13]
+    primary_channels: [12, 43]
+    primary_dims: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    output_dims: [4, 8, 16, 32]
+    primary_kernels: [7, 9, 11, 13, 15]
+    primary_strides: [1, 2]
+    routing_iterations: [3]
+    routing_gradient_modes: [final_iteration]
+    learning_rate: [0.0001, 0.001]
+    batch_sizes: [32, 64]
+  space_note: >-
+    primary_dims spans the G3 screening range (4 to 16), cut to 8 to 11 for dynamic routing by
+    rule A (R-274), which pilot Y showed is not a measured limit for S2g; output_dims is the pilot Y
+    grid, categorical, never searched before. Every other axis equals the Efficient study's.
+  sampler: optuna_tpe
+  multivariate: true
+  sampler_seed: 20261110
+  workers: 1
+  trials_k: 50
+  startup_trials_s: 10
+  starting_trials: []
+  trial_unit: one configuration trained on inner folds 0 to 4 of one dataset, seed 42, full epoch rule
+  criterion: mean inner-validation MCC at threshold 0.5 over the folds evaluated so far
+  pruning:
+    resource: folds, in the fixed order 0 to 4; epochs are never pruned (F-150)
+    rungs: [2, 4, 5]
+    rule: at rungs 2 and 4, a trial numbered S or later stops if its criterion is below the median criterion of the earlier trials of the same study at that rung
+  failed_trial: reported and kept in the ledger, not rerun under the same number; an infrastructure failure may be rerun under R-121 rule 1
+  core: src/capsprom/search.py through src/capsprom/efficient_local.py, with the output_dims axis of the code below
+
+training:
+  from: training contract v2 (neural block), as the G3 local study
+  selection_seed: 42
+  maximum_epochs: 50
+  patience: 15
+
+lock:
+  rule: rule B of M-17; the completed five-fold trial with the fewest trainable parameters (of the S2g model at its own d_in and d_out) within 0.01 of the study's best criterion; ties to the lower trial number
+  record: selected trial, its rank, best trial score and size, ledger hash, and whether any axis of the lock sits on a boundary of the space (d_in 4 or 16, d_out 4 or 32 included)
+  test_used_for_selection: false
+
+readout:  # a later stage with its own contract, written before its run
+  comparator: the Efficient study lock of each dataset (R-450), d_out 16
+  refit: both locks of each dataset with seeds 42, 43, 44 on the five inner folds, on one host and environment
+  primary: median over seeds of the paired difference (dimension lock - Efficient lock) of the mean best validation MCC over five folds, with the parameter ratio of the two locks
+  parsimony_reading: datasets with a difference of at least -0.01 and fewer parameters; predeclared, not a promotion
+  sensitivity: seeds 43 and 44 only (both locks were chosen at seed 42)
+  descriptive: lock dimensions and boundary axes; the criterion by d_in and d_out over completed trials; class-capsule norms and saturated share at the best checkpoint, as pilot Y measured; search ledger
+  test_evaluation: never in this study
+
+code_needed:
+  - an output_dims axis in the Efficient search space (encode, decode, sampling) and in its parameter count, leaving CapsPromSearchSpace and the G3 and Efficient study spaces unchanged
+  - the fit sets capsule.output_dim from the trial, and the loader accepts the axis only for this study
+  - tests - the corners (d_in 4 and 16, d_out 4 and 32, largest N) build, count as the built model, and score finite values; the Efficient study v1 space still decodes to the same configurations
+
+cost_estimate:
+  inner_fits_before_pruning: 750 (3 datasets x 50 trials x 5 folds)
+  hours: >-
+    the Efficient study ran 603 fits in about 5.7 h on the GTX 1080 of homegpu01 (R-450); pilot Y
+    showed larger vote tensors at d_in 16 and d_out 32. About 6 to 12 h on bioserver03, rough.
+
+execution:
+  host: bioserver03
+  output_root: outputs/efficient_capsprom_dimension_study_v1
+  tracking_uri: sqlite:///outputs/efficient_capsprom_dimension_study_v1/mlflow.db
+  resume: the search ledger is rewritten atomically after each fit (search.py)
+  gpu_sharing: never with another run
+
+pending:
+  - owner approval of D1 to D5
+  - the code above, with its tests
+  - an authorized bounded release for the search gate, naming the commit and the bioserver03 snapshot
+  - the readout contract before any refit runs
+
+execution_gates:
+  owner_study_approval: false
+  search_enabled: false
+  test_evaluation_enabled: false

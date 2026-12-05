@@ -16157,3 +16157,24 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   without its lock record being pinned. The loop now requires every key of `PINS` and also
   checks the extra pins of v2. A test removes `lock_record_sha256` and expects a refusal. The
   v1 and v2 contracts are unchanged and still load, so the running refit is not affected.
+
+
+## R-629 · 2026-12-05 · Capsule-dimension search of the dense base (T0) drafted
+
+- **Request (project owner, 2026-12-05, "Desenhe o contrato de busca com d_in e d_out para o T0").** The consequence of the accepted pilot Y readout (R-626, R-628): the reduction held for T0, so a search may add the two dimensions as axes under rule B of M-17, by its own contract.
+- **Contract.** `configs/efficient_capsprom_dimension_study_v1.yaml`, version 0.1.0, status `draft_pending_owner_approval`, every gate closed. It is the Efficient CapsProm local study (`configs/efficient_capsprom_local_study_v1.yaml`, R-421, R-422) with two axis changes:
+  - `primary_dims` from 8 to 11 widened to every integer from 4 to 16 (the G3 screening range);
+  - `output_dims` added, in {4, 8, 16, 32} (the pilot Y grid; fixed at 16 in every earlier contract).
+
+  Everything else is the Efficient study's: model S2g, the three pilot-P datasets, K = 50, S = 10, TPE seed 20261110, fold pruning at rungs 2 and 4, seed 42, training contract v2, learning rate 1e-4 to 1e-3, and the rule-B lock.
+- **Recommended owner decisions (pending).**
+  - D1, template: the Efficient study unchanged except the two axes.
+  - D2, axes: as above.
+  - D3, learning rate: the Efficient range, not pilot Y's doubled lock rate, to keep the comparator's range.
+  - D4, host: bioserver03, free since pilot Y ended; homegpu01 runs the residual block pilot v2 (R-627).
+  - D5, comparator: the Efficient study lock of each dataset (R-450), in a later readout contract that refits both locks with seeds 42 to 44 on one host.
+- **Declared.** The break of axis parity with the G3 and Efficient spaces; the forking path (axes and ranges chosen after pilot Y on the same three datasets); pilot Y's scope (a positional-mask model, T0 only).
+- **Code still needed.** An `output_dims` axis in the Efficient search space and its parameter count, the fit setting `output_dim` from the trial, and tests at the corners. CapsPromSearchSpace and the earlier study spaces stay unchanged.
+- **Cost.** At most 750 inner fits before pruning; about 6 to 12 h on bioserver03, rough (the Efficient study ran 603 fits in about 5.7 h on homegpu01, R-450).
+- **Test.** `tests/test_efficient_capsprom_dimension_study_v1.py` checks the pins, that only the two axes differ from the Efficient study, that the ranges cover the pilot Y grid, and that the draft opens nothing.
+- **State.** No dataset, split, gate, or code changed. No test partition was read.
