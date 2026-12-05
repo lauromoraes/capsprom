@@ -1,0 +1,102 @@
+# Training release for configs/modeling_pilot_y_v1.yaml (pilot Y, capsule dimensions, on
+# bioserver03; logs R-601, R-605, R-607, R-609, R-614). It opens only the pilot's training gate,
+# through scripts/run_modeling_pilot_y.py run --release <this file>.
+# capsprom.final_fit_pilot.check_pilot_release refuses any release that opens another gate as
+# well. The pilot config keeps training_enabled false, and its hash pins the design.
+# Authorized (R-614): training_enabled is open for this release only.
+release:
+  name: modeling-pilot-y-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-05'
+  authorization_source: explicit_owner_instruction "pode prosseguir para as implementações e eu já aprovo a execução" (approve, release, dry check, launch; R-614)
+  drafted_on: '2026-12-05'
+  research_log: R-614
+
+scope:
+  pilot_config: configs/modeling_pilot_y_v1.yaml
+  pilot_config_sha256: 05ad227cba603b5a8426f4689f1be2038e2bc747adc9c7019b1f58253d66bc3e
+  code_commit: the commit that holds this release (named in the log); runner of R-605
+  stage: inner-fold fits of the 114 non-anchor grid cells only; no final fit, no other dataset, no test evaluation
+  arms: '{base}-i{d_in}-o{d_out} for base T0 (S2g) and T3 (SparseCapsProm), d_in in {4, 6, 8, 11, 16}, d_out in {4, 8, 16, 32}, less each dataset''s anchor cell; twice each lock''s learning rate in every cell'
+  anchors: the T0 and T3 jobs of pilot T, read from its returned plan (106ebd79...) and its job folders on the host; not rerun
+  datasets: the pilot P trio, in contract order; CNNProm E. coli sigma70 is RegulonDB-derived (training rows only, see data)
+  seeds: [42, 43, 44]
+  folds: train on four inner folds, select the epoch on the fifth, for each of the 5 folds
+  epoch_rule: from the G3 study contract (maximum 50 epochs, patience 15)
+  units: 342 (3 datasets x 38 cells x 3 seeds), each with its five inner folds
+  maximum_fits: 1710 (5 fold jobs per unit)
+  host: bioserver03 (RTX 3060), environment capsprom-py313-torch2130-cu126 (/mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126), as the contract names it
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/modeling_pilot_y_v1
+  output_root: outputs/modeling_pilot_y_v1 inside the run folder (the contract default)
+  tracking_uri: sqlite:///outputs/modeling_pilot_y_v1/mlflow.db (the contract default)
+  run_order: plan order (dataset by dataset as the contract lists them, then cell, then seed); one job at a time
+  start_condition: no other job holds the RTX 3060, and the dry check below has passed
+  estimated_gpu_time: about 13 to 18 h for 1,710 fits, from the pilot T fit times (R-607); rough. Per-fit time is recorded in timing.json.
+  memory: >-
+    the largest model is T0-i16-o32 on iPro-MP 15 P. putida (1,673,860 parameters), above the
+    locks (up to 1,294,456) that trained on this GPU; the dry check records the peak memory of one
+    forward and backward pass of the four corner cells of each base at each lock.
+  stop: the owner may stop the run at any time; it resumes with the same run command
+
+data:
+  rule: >-
+    No data leaves bioserver03 and none is sent to it. For each of the three datasets, only the
+    contract-v2 materialized training file and fold manifest are used, copied on the host from
+    /mnt/nupeb/dprom/capsprom_g3_local_study_v1/data/interim/prokaryotic_orig_common_training_v2/<dataset>/
+    to the same relative path in the run folder; materialized_inputs checks them against the
+    materialization record before the plan is written, and prepare pins their hashes. No test
+    file, acquired RegulonDB file, or other data file is used.
+  regulondb: >-
+    CNNProm E. coli sigma70 training-partition rows only, on bioserver03 under the owner's
+    choices R-152, R-172, and R-175 that cover the G3 study, whose copy is the source; no
+    acquired file
+  sources: the six files and hashes of configs/modeling_pilot_t_v1_release_v1.yaml (data.sources), unchanged
+  anchors: >-
+    the pilot T plan is copied on the host from /mnt/nupeb/dprom/modeling_pilot_t_v1 to
+    outputs/remote_snapshots/modeling_pilot_t_v1/plan_state.json and must hash to 106ebd79...;
+    outputs/modeling_pilot_t_v1 in the run folder is a symbolic link to the pilot T output folder,
+    read only by decide and norms
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host, without training: load_pilot passes (contract hash above, pins, pilot T match,
+    lock record, grid, rates, parameter counts), the six data files and the anchor plan match their
+    hashes, anchor_units accepts the anchors, run refuses to start without a release, CUDA sees the
+    RTX 3060, and one forward and backward pass of the corner cells of each base at each lock on
+    random one-hot input runs on the GPU with its peak memory recorded.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code; the launch script is sent and checked by hash before it is started (R-460); a row in /mnt/nupeb/dprom/ops/resume_jobs.tsv for boot-time resume (R-448), removed when the run ends
+  command: >-
+    cd /mnt/nupeb/dprom/modeling_pilot_y_v1 &&
+    PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_modeling_pilot_y.py prepare &&
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_modeling_pilot_y.py run --release configs/modeling_pilot_y_v1_release_v1.yaml --device cuda
+  resume: prepare runs once (it refuses an existing plan); a resumed run repeats only the run command, and completed fits are never rerun
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 1,710 of 1,710 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, the job folders (state.json with the per-epoch history, timing.json, best checkpoints), and the MLflow store, in the run folder
+  returned_to_workstation: >-
+    plan_state.json, decide.json, norms.json, and the MLflow store, checksum-verified, under
+    outputs/remote_snapshots/modeling_pilot_y_v1/; checkpoints stay on the host until the
+    readout is logged
+
+analysis_after_return: >-
+  On the host, after completion: scripts/run_modeling_pilot_y.py decide, saved as
+  outputs/modeling_pilot_y_v1/decide.json, joins the pilot T anchors and applies the contract's
+  readout; scripts/run_modeling_pilot_y.py norms --device cuda, saved as
+  outputs/modeling_pilot_y_v1/norms.json, rescores the validation rows of each fold from its best
+  checkpoint. Neither trains, and neither reads a test partition; no score is reported as
+  performance.
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false

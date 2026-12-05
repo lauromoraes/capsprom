@@ -70,8 +70,10 @@ def test_parameter_counts_equal_the_models_on_the_grid() -> None:
         assert anchor == efficient_parameter_count(BASES["T0"], capsule), dataset
 
 
-def test_draft_with_every_gate_closed() -> None:
+def test_approved_with_training_and_test_closed() -> None:
     config = _contract()
-    assert config["contract"]["status"] == "draft"
+    assert config["contract"]["status"] == "design_approved_execution_blocked"
     assert config["contract"]["confirmatory_use_enabled"] is False
-    assert not any(config["execution_gates"].values())
+    gates = config["execution_gates"]
+    assert gates["owner_design_approval"] is True and gates["owner_contract_approval"] is True
+    assert gates["training_enabled"] is False and gates["test_evaluation_enabled"] is False

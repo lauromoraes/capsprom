@@ -15635,3 +15635,20 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - That is a design choice for the search study of proposal section 9 and needs its own contract.
   - The capsule dimension pilot Y (draft, R-601) varies the dimensions of this same pooling. Its readings would inherit this behavior.
 - **State.** No gate, release, dataset, or split changed. No test partition was read. No score here is reported as performance.
+
+## R-614 · 2026-12-05 · Capsule dimension pilot (pilot Y): mask-model caveat, contract approved, bioserver03 release authorized
+
+- **Requests (project owner, 2026-12-05).** "Sim, acrescentar a ressalva e preparar a release"; then "Defina um possível interesse em testar uma futura versão que selecione pelo conteúdo"; "Aprovar contrato"; and "pode prosseguir para as implementações e eu já aprovo a execução".
+- **Why run now.** After R-610 to R-612 the owner asked whether pilot Y should wait for a content-dependent pooling (proposal section 9a). The recommendation was to run now: the d_in reading, the parameter counts and the squash regime do not depend on the pooling; the GPU is idle; the content version needs stage 1, a contract and stage 2 first and may give a null; and the runs so far are exploratory. Only the best d_out is expected not to transfer.
+- **Contract.** `configs/modeling_pilot_y_v1.yaml` 0.1.0, `05ad227c…` (no state file existed, so the version is unchanged):
+  - `limits` gains the caveat: both bases pool through a fixed positional mask, so the readout describes a positional-mask model, and its best d_out does not transfer to a content-dependent pooling.
+  - `readout.follow_up_interest` records the owner's interest in testing the capsule dimensions again on a future content-selecting pooling, if one passes stage 2 of section 9a, under its own contract (at least a d_out sweep). It changes nothing in this contract's rule.
+  - Approval fields only: status `design_approved_execution_blocked`, `owner_design_approval` and `owner_contract_approval` true, `training_enabled` and `test_evaluation_enabled` false. The pending list drops the approval.
+  - `tests/test_modeling_pilot_y_v1.py` now checks the approved gates.
+- **Release.** `configs/modeling_pilot_y_v1_release_v1.yaml` 1.0.0, status `authorized`, opens `training_enabled` only, on the pilot T release pattern. `check_pilot_release` accepts it against `05ad227c…`.
+  - Scope: 342 units and 1,710 inner-fold fits, one job at a time on the RTX 3060 in `capsprom-py313-torch2130-cu126`, run folder `/mnt/nupeb/dprom/modeling_pilot_y_v1`; about 13 to 18 h.
+  - Data: the six training files and fold manifests of the pilot T release, copied on the host from the G3 study copy; nothing sent to or from the host.
+  - Anchors: the pilot T plan copied on the host into `outputs/remote_snapshots/modeling_pilot_t_v1/` (must hash to `106ebd79…`), and a symbolic link to the pilot T output folder for `decide` and `norms`.
+  - After return: `decide` and `norms` on the host; plan, `decide.json`, `norms.json` and the MLflow store come back.
+- **Next.** Send the commit holding this release as an LF archive, copy the data and the anchors on the host, dry check, launch, register.
+- **State.** Nothing was sent or run yet. No dataset or split changed. No test partition was read.

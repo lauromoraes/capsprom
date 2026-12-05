@@ -3,15 +3,16 @@
 # can they be reduced before MCC falls by more than delta? Section 4a of the SparseCapsProm proposal
 # (factor D), deferred from pilot T by D5 (R-594). The owner chose both bases of section 4a (T0 and
 # T3), the full d_in x d_out grid in place of one factor at a time, and a draft now with approval
-# after the pilot T readout (this session, R-601). Draft: every gate is closed and no state file
-# exists. tests/test_modeling_pilot_y_v1.py checks the pins, the grid, the fit count, the rates, and
+# after the pilot T readout (this session, R-601). Approved by the owner on 2026-12-05 (R-614);
+# training and test stay closed and no state file exists. tests/test_modeling_pilot_y_v1.py checks
+# the pins, the grid, the fit count, the rates, the gates, and
 # the parameter counts.
 contract:
   name: modeling-pilot-y-v1
   version: 0.1.0
-  status: draft
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-04'
-  research_log: R-274, R-483, R-590, R-594, R-596, R-600, R-601, R-605, R-607, R-609
+  research_log: R-274, R-483, R-590, R-594, R-596, R-600, R-601, R-605, R-607, R-609, R-614
   specification: specs/sparse_capsprom_proposal.md (section 4a)
   confirmatory_use_enabled: false
   state_file: none
@@ -155,17 +156,29 @@ readout:  # fixed before any score; descriptive, no significance test on three d
     decision and contract that declares the break of axis parity with the G3 and Efficient spaces
   promotes_to_lock: false
   scores_reported_as_performance: never
+  follow_up_interest: >-
+    the owner declared an interest (R-614) in testing the capsule dimensions again on a future
+    pooling that selects primary capsules by their content (proposal section 9a), if one passes
+    its stage 2. That test would need its own contract: a d_out sweep at least, since d_out then
+    sets the space of the content comparison, with d_in read again only if this pilot shows a
+    d_in effect. It is not part of this contract and changes nothing in its rule.
 
 limits:
   - each cell is measured at the base lock, not at its own optimum; a small d_out might need another learning rate, so a null result bounds a reduction only at the lock settings
   - three datasets and three seeds; the smallest cell within delta is a point reading, not an estimate of a threshold
+  - >-
+    both bases pool through a fixed positional mask (R-610 to R-612): the content term of the
+    pooling logit is about 1e-5 against a bias spread of 0.015 to 0.19, so the map does not change
+    with the row. Here d_out sets the capacity of the votes and the class capsule, not a content
+    comparison. The readout describes a positional-mask model; the best d_out does not transfer to
+    a content-dependent pooling (proposal section 9a), which would need its own d_out sweep. The
+    d_in reading, the parameter counts and the squash regime of the norms do not depend on this.
 
 pending:
-  - owner design and contract approval (the pilot T readout is logged, R-609)
   - an owner-authorized bounded release on bioserver03 (pilot T has freed the GPU)
 
 execution_gates:
-  owner_design_approval: false
-  owner_contract_approval: false
+  owner_design_approval: true
+  owner_contract_approval: true
   training_enabled: false
   test_evaluation_enabled: false
