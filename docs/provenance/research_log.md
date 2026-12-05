@@ -16000,3 +16000,20 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Resume (pending the owner, as the release requires after a failure).** Send the commit
   with the fix as a new snapshot, verified file by file, and rerun the same command; the 18 b0
   fits are completed and are never rerun.
+
+## R-631 · 2026-12-05 · Residual block pilot v2 resumed on homegpu01 with the folder-key fix
+
+- **Request (project owner, 2026-12-05, "Commit e retome o run").** The fix of R-630 was
+  committed (`aba7361`) and the run resumed.
+- **Validation.** `make check-remote` on bioserver04 (owner rule of 2026-12-05): the residual
+  pilot tests pass; 11 failures and 8 errors, all `FileNotFoundError` in the F1 learning-rate
+  pilot, G3 final v2 and pilot U tests, which read local files that the remote copy lacks
+  (they passed in the local `make check` before `cd1b137`). A first `make check-remote` fell
+  back to the workstation when a file vanished during the copy; it was stopped.
+- **Snapshot.** The tree of `aba7361` was extracted over the run folder's code and verified
+  file by file (1,213 files; `SNAPSHOT_COMMIT` now `aba7361`); outputs, training rows
+  (rechecked against `logs/trio.sha256`) and plans were left as they were. The first attempt's
+  log and exit code are kept as `logs/run.log.run1` and `logs/exit_code.run1`.
+- **Resume.** The same launch script (`db3a55cb…`, checked by hash) started at 17:27:19Z
+  (PID 6589). The 18 b0 fits were not rerun; the control check passed and the run moved on to
+  `post_add-b1`. 180 residual-arm fits remain; under 2 h, rough. Registry entry updated.
