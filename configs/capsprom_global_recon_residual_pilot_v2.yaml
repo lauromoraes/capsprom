@@ -1,0 +1,196 @@
+# Residual block pilot (residual pilot v2): the five residual stem block variants of
+# specs/residual_stem_block_v2_proposal.md at B = 1 and 2 against B = 0, on the recon pilot trio,
+# fold 0, three seeds. Exploratory: it chooses the block design only (the values of B stay with
+# the screening's own rule, R-419) and selects nothing on test data. Draft: every gate is closed.
+# tests/test_capsprom_global_recon_residual_pilot_v2.py checks the pins, the arms, and the gates.
+contract:
+  name: capsprom-global-recon-residual-pilot-v2
+  version: 0.1.0
+  status: draft
+  drafted_on: '2026-12-04'
+  research_log: R-465 (proposal), R-466, R-467, R-480, R-481, R-486, R-515 (code), R-536, R-541, R-575 (draft)
+  role: exploratory_architecture_pilot
+  confirmatory_use_enabled: false
+  state_file: none
+  why: >-
+    the residual feasibility pilot (v1, R-462) found the current block feasible but not helpful:
+    its differences against B = 0 sat inside the noise, followed the dataset, and one arm
+    (s20-res2 at twice the rate) collapsed. The proposal names four features of the block that
+    plausibly work against it and one variant per feature
+  order: >-
+    after the weight decay (R-497, R-527), one-cycle (R-504) and dropout (R-540) pilots, whose
+    readouts kept Adam with no decay, the fixed rate and no dropout, and after the owner adopted
+    twice the s20 and s47 rates under F1 (R-541). The E15 residual screening release of R-427
+    stays authorized and unlaunched under the pause of R-445; a successor screening takes the
+    variant this pilot chooses
+
+inputs:
+  proposal: specs/residual_stem_block_v2_proposal.md
+  proposal_sha256: 02da8ce8a4ab91a79f5776fa54894fa5ff6f8d8c024cb6906563f12cf6fea5fb
+  precedent: configs/capsprom_global_recon_residual_pilot_v1.yaml
+  precedent_sha256: de9dadc278544e1fbc854287197b4d3f61db23f16028916c1d664ee11d6eed16
+  dropout_pilot: configs/capsprom_dropout_pilot_v1.yaml
+  dropout_pilot_sha256: 7cd9a6c3078b92f132fe7216962b5715f487a3ca4323a65a5f706eb3419bfa89
+  dropout_pilot_readout: outputs/remote_snapshots/capsprom_dropout_pilot_v1/readout.json
+  dropout_pilot_readout_sha256: 263bf9bcd4265dfad2424bca492c1f5dc683bc18b35eb26711f1f6507bcbe991
+  e15_study: configs/capsprom_global_recon_study_v2.yaml
+  e15_study_sha256: b9daf22469b60e31fe65845c5e3a3e8e8b78e62eb9b561e7be84fc7ab74109a2
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  stem_choice: configs/capsprom_stem_norm_pilot_v1.yaml
+  stem_choice_sha256: d6bbcc24b7b1cdb153c5356d15de5bd19ddbbaa2b3b6efe130150b5870f7fac9
+  stem_choice_decision: F1 adopted, N0 rejected (R-485); every arm carries vote_scaling inverse_sqrt
+  block_code: src/capsprom/models/residual.py, the stem_residual_variant field (commit 1a31637, R-515)
+  partitions: inner folds of train(D) under the training contract; test partitions never read
+
+design:
+  datasets:  # the recon pilot trio (R-449, reused by R-480), none RegulonDB-derived
+    - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3, training_rows: 642}
+    - {dataset_id: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3, training_rows: 1570}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3, training_rows: 10972}
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seeds: [42, 43, 44]
+  epoch_rule: the current one in every arm; maximum 50 epochs, patience 15; the score is the best fold-0 validation MCC at threshold 0.5
+  optimizer: Adam with no decay (R-497, R-527) at each base configuration's fixed rate (R-504), twice the E15 rate (R-541); no dropout (R-536, R-540)
+  planned_fits: 198 (11 arms x 2 bases x 3 datasets x 3 seeds)
+  arm_count_note: >-
+    the proposal said 10 arms per base and 180 fits after R-486; B = 0 plus B = 1 and 2 for five
+    variants is 11 arms and 198 fits, and the proposal text is corrected with this draft (R-575)
+  cost_estimate: about 2 h on the GTX 1080 of homegpu01, rough (about 34 s per fit in v1; the full-width s20 arms cost the most)
+  pairing: (base, dataset, seed); every arm of a pair runs on the same host
+
+arms:  # stem_residual_blocks and stem_residual_variant set on each base configuration
+  b0: {stem_residual_blocks: 0, stem_residual_variant: post_add, role: control (B = 0 with F1, bit for bit the model without blocks)}
+  post_add-b1: {stem_residual_blocks: 1, stem_residual_variant: post_add}
+  post_add-b2: {stem_residual_blocks: 2, stem_residual_variant: post_add}
+  identity_start-b1: {stem_residual_blocks: 1, stem_residual_variant: identity_start}
+  identity_start-b2: {stem_residual_blocks: 2, stem_residual_variant: identity_start}
+  bottleneck-b1: {stem_residual_blocks: 1, stem_residual_variant: bottleneck}
+  bottleneck-b2: {stem_residual_blocks: 2, stem_residual_variant: bottleneck}
+  dilated-b1: {stem_residual_blocks: 1, stem_residual_variant: dilated}
+  dilated-b2: {stem_residual_blocks: 2, stem_residual_variant: dilated}
+  bn_branch-b1: {stem_residual_blocks: 1, stem_residual_variant: bn_branch}
+  bn_branch-b2: {stem_residual_blocks: 2, stem_residual_variant: bn_branch}
+  parameters_at_b2:  # section 2 of the proposal; checked by tests/test_residual_stem_variants.py
+    post_add: {s20: 3480384, s47: 1719060}
+    identity_start: {s20: 3480384, s47: 1719060}
+    bottleneck: {s20: 1031904, s47: 1185716}
+    dilated: {s20: 3480384, s47: 1719060}
+    bn_branch: {s20: 3484224, s47: 1720852}
+  learning_rate: the base rate of each configuration only (proposal section 4); no learning-rate arm
+
+base_configurations:  # s20 and s47 of the E15 study at B = 0 with F1, at twice the E15 rate (R-541)
+  - id: s20
+    convolution_filters: 480
+    convolution_kernel: 13
+    primary_channels: 12
+    primary_dim: 8
+    primary_kernel: 11
+    primary_stride: 1
+    routing_iterations: 4
+    routing_gradient_mode: full
+    learning_rate: 0.001069  # 2 x 0.0005345
+    batch_size: 32
+    stem_residual_blocks: 0
+    vote_scaling: inverse_sqrt
+  - id: s47
+    convolution_filters: 224
+    convolution_kernel: 13
+    primary_channels: 28
+    primary_dim: 11
+    primary_kernel: 7
+    primary_stride: 1
+    routing_iterations: 2
+    routing_gradient_mode: final_iteration
+    learning_rate: 0.0015308  # 2 x 0.0007654
+    batch_size: 32
+    stem_residual_blocks: 0
+    vote_scaling: inverse_sqrt
+
+readout:
+  fixed_before_any_score: true
+  collapse_mcc: 0.05  # best validation MCC below it (R-436)
+  paired_difference: >-
+    for each base, dataset, and arm, the mean over the three seeds of the paired difference
+    against B = 0 (b0)
+  noise_floor: median over the six (base, dataset) cells of the standard deviation of b0 across seeds
+  decision_rule:  # section 4 of the proposal, verbatim
+    - "A variant is eligible if no fit of it collapses (best validation MCC below 0.05, R-436), and the median over the six cells of its seed-mean difference at B = 2 is at least -0.01."
+    - "identity_start is the default replacement for post_add when it is eligible. It changes no capacity and needs no tuning, so choosing it needs no score."
+    - "bottleneck, dilated, or bn_branch replaces it only if it is eligible and its median seed-mean difference at B = 2 exceeds that of identity_start by more than the noise floor. If more than one does, the one with the higher median is taken, and the owner is told that a combination may be worth a successor pilot."
+    - "If no new variant is eligible, the owner is told before anything else is decided."
+    - "If a B = 0 control fit collapses (best validation MCC below 0.05), the owner is told before the rule is applied; the run stops after the B = 0 stage, before any residual arm starts (owner, 2026-12-04)."
+    - "If identity_start is not eligible and another new variant is, the eligible variant with the highest median is named, and the owner decides (owner, 2026-12-04)."
+  scope: the pilot chooses only the block design; the values of B are still admitted by the screening's own rule (R-419), on 30 datasets
+  reported:
+    - per arm, base, and dataset, the seed-mean score, the best epoch, and the wall time per fit
+    - the B = 1 differences, descriptive only (the rule reads B = 2)
+    - >-
+      the doubled rate (R-541), descriptive: the collapse and late-start counts (validation MCC
+      first reaching 0.2 after epoch 5, or never; R-509) of b0 against the no-dropout arm of
+      the dropout pilot (R-540), which ran the same bases, trio, fold, seeds and host at the
+      E15 rate; 8 late starts and no collapse in 18 fits there
+    - the collapse and late-start counts of every residual arm
+  risk: >-
+    in v1, s20 with two post_add blocks at twice the rate collapsed on C. pneumoniae (R-462).
+    Every arm here runs at twice the E15 rate, though under F1, which v1 did not have. Collapses
+    are recorded and kept (R-121 rule 1); a collapse makes its variant ineligible, and if it
+    leaves no new variant eligible, rule 4 applies
+  consequence: >-
+    the chosen variant enters a successor of the E15 residual screening contract and the E16
+    residual draft by the owner's decision (proposal section 5); no earlier run is reused
+  scores_reported_as_performance: never
+
+capsule_diagnostics:  # owner, 2026-12-04 (R-604); descriptive only, never part of the decision rule
+  question: whether a block changes what the capsule layers receive and do, not only the validation MCC
+  module: >-
+    src/capsprom/capsule_diagnostics.py:measure, read from the model's own forward pass (hooks on
+    the primary convolution and the stem blocks, and DynamicRoutingCapsules.last_routing), so the
+    blocks of every variant and F1 enter as in training. scripts/diagnose_g3_stem_relu.py and
+    scripts/diagnose_g3_primary_redundancy.py skip the blocks, and the routing coupling replay
+    refuses F1; neither is used here. tests/test_capsule_diagnostics.py checks the module
+  checkpoints: the best-epoch checkpoint of every fit (198), kept on the host until the diagnostics are logged
+  rows: 256 training rows of fold 0 (validation) per dataset, fixed by seed 0; no test file
+  measures:
+    - stem RMS before and after the blocks, and the active share of the stem after them
+    - primary capsules - mean pre- and post-squash norm, inactive share (norm below 0.1), and the share with a larger-norm duplicate at cosine above 0.95
+    - votes - median norm ratio of the votes to their active input capsule
+    - routing - mean distance of the coupling from 1/2, and the decision agreement with uniform coupling
+    - class sums - median pre-squash norm per class
+  reading: per arm, base and dataset, the seed mean of each measure, reported against b0; no threshold
+  cost: about 3 s per checkpoint on CPU at s20 size, rough; a few minutes in all
+
+execution:
+  host: homegpu01 (GTX 1080), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313), the host of v1 and of the dropout pilot
+  device: cuda
+  policy: configs/capsprom_remote_usage_policy_v4.yaml
+  regulondb_limit: the three identities hold no RegulonDB-derived rows; no E. coli recon build is used
+  data: >-
+    the training files and fold manifests of the three identities, kept from the dropout pilot's
+    run folder on homegpu01 or copied from the E15 recon run folder on bioserver03, and
+    hash-checked against the materialization record; no test file is copied
+  availability: homegpu01 is not available around the clock; the plan is resumable, and a stop loses at most the running fit
+  gpu: never at the same time as another run on the same GPU
+  output_root: outputs/capsprom_global_recon_residual_pilot_v2
+  resume: one plan per (seed, arm), rewritten atomically after each fit; completed or failed fits are never rerun
+  stage_order: >-
+    owner, 2026-12-04: the control b0 runs first, all 18 fits (2 bases x 3 datasets x 3 seeds,
+    about 10 min). If any b0 fit collapses (best validation MCC below 0.05), the run stops and the
+    owner is told before any residual arm starts; no variant score exists at that point. If none
+    collapses, the 180 residual-arm fits follow in the same plan, and the b0 fits are their paired
+    control, never rerun. The b0 collapse and late-start counts against the no-dropout arm of the
+    dropout pilot (R-541) are reported at this checkpoint, descriptively
+
+pending:
+  - the owner's approval of this draft, including the 11-arm count
+  - the runner (arms set stem_residual_blocks and stem_residual_variant through the ReconFit adjust hook, as in the training protocol pilots) and the readout, with tests; the runner keeps every best-epoch checkpoint and runs capsule_diagnostics on them; it runs b0 first and stops on a b0 collapse (execution.stage_order)
+  - a bounded release for homegpu01 with the data check and a dry check
+
+execution_gates:
+  owner_design_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false

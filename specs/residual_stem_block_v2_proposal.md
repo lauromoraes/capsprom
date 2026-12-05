@@ -3,7 +3,7 @@
 ## Status
 
 Drafted 2026-12-02 (log R-465), at the owner's request after the readout of the residual
-stem feasibility pilot (R-462). It is a draft, not yet approved; all questions of section 6 are decided (R-466, R-467, R-480, R-481, R-486, R-536). Its code exists (R-515); no contract, release,
+stem feasibility pilot (R-462). It is a draft, not yet approved; all questions of section 6 are decided (R-466, R-467, R-480, R-481, R-486, R-536). Its code exists (R-515) and its contract is drafted (`configs/capsprom_global_recon_residual_pilot_v2.yaml`, R-575); no release
 or run exists for it. Nothing approved or authorized changes because of it: the E15
 residual screening release (`configs/capsprom_global_recon_residual_screening_v1_release_v1.yaml`,
 R-427) stays authorized and unlaunched under the pause of R-445. If this proposal is
@@ -98,11 +98,11 @@ A successor contract, `configs/capsprom_global_recon_residual_pilot_v2.yaml`, on
 recon pilot trio, fold 0, and host as v1 (R-449):
 
 - **Arms.** For s20 and s47: B = 0, and B = 1 and 2 for each of `post_add`,
-  `identity_start`, `bottleneck`, `dilated`, and `bn_branch`. That is 10 arms per base, and
+  `identity_start`, `bottleneck`, `dilated`, and `bn_branch`. That is 11 arms per base, and
   the current block is rerun so that every comparison is paired by seed.
 - **Seeds.** 42, 43, and 44, to measure the seed noise that v1 could not.
-- **Fits.** 10 x 2 x 3 datasets x 3 seeds = 180. At the v1 rate of about 34 s per fit on the
-  GTX 1080, that is about 105 min, rough; the full-width s20 arms cost the most.
+- **Fits.** 11 x 2 x 3 datasets x 3 seeds = 198 (180 before R-575, a miscount). At the v1 rate of about 34 s per fit on the
+  GTX 1080, that is about 2 h, rough; the full-width s20 arms cost the most.
 - **Learning rate.** The base rate of each configuration only. v1 found no sign that the
   base rate under-rates the axis.
 
@@ -122,6 +122,11 @@ standard deviation of B = 0 across seeds.
    noise floor. If more than one does, the one with the higher median is taken, and the owner
    is told that a combination may be worth a successor pilot.
 4. **If no new variant is eligible,** the owner is told before anything else is decided.
+5. **If a B = 0 control fit collapses** (best validation MCC below 0.05), the owner is told
+   before the rule is applied; the run stops after the B = 0 stage, before any residual arm
+   starts (owner, 2026-12-04).
+6. **If `identity_start` is not eligible and another new variant is,** the eligible variant
+   with the highest median is named, and the owner decides (owner, 2026-12-04).
 
 The pilot chooses only the block design. The values of B are still admitted by the
 screening's own rule (R-419), on 30 datasets.
@@ -154,7 +159,7 @@ screening's own rule (R-419), on 30 datasets.
 4. **Wait for the stem pilot.** Decided 2026-12-02 (R-481): the block pilot runs only after
    the stem normalization readout and carries its stem choice in every arm (section 3).
 5. **Branch normalization and order.** Decided 2026-12-03 (R-486), after the stem readout
-   adopted F1 (R-485): `bn_branch` joins the pilot (10 arms per base, 180 fits), and the
+   adopted F1 (R-485): `bn_branch` joins the pilot (11 arms per base, 198 fits; first written as 10 and 180, corrected by R-575), and the
    block pilot runs after the weight decay and one-cycle pilots, with their adopted protocol.
 6. **Dropout in the branch.** Decided 2026-12-03 (R-536): none in the block pilot (section 2).
    If the dropout pilot adopts stem dropout, the block pilot carries it in every arm, as it

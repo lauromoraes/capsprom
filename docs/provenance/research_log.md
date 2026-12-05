@@ -15520,3 +15520,22 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Test.** `tests/test_modeling_pilot_y.py` (8 passed): the arms skip each anchor; four corner cells build at each lock with the contract's parameter count and twice the lock rate; the load refuses a drift from pilot T; a faked full run (1,710 jobs) with faked anchors gives the expected smallest cells, reduction and start epochs; the anchor check refuses an unpinned or incomplete plan; `TimedFit` and `norms` run on a tiny dataset, anchors included.
 - **Pending.** Pin the pilot T plan after its readout; owner approval of the contract; a bounded release on bioserver03 once pilot T has freed the GPU.
 - **State.** Nothing was approved or run. No release, gate, dataset, or split changed. No test partition was read.
+## R-606 · 2026-12-04 · Residual block pilot v2: control first, two added rules, runner and readout
+
+- **Decisions (project owner, 2026-12-04).**
+  - "Incluir o b0 primeiro no contrato do piloto": the 18 control fits (b0) run before the ten residual arms. A b0 fit that collapses (validation MCC below 0.05) or fails stops the run after the control stage. The b0 fits are this pilot's own control; they do not serve pilot U (G3 locks, `orig-common`) or pilot V (pilot R trio).
+  - "Manter o b0 no homegpu01": the laptop GTX 1060 is not used. The local venv has no CUDA build of PyTorch, and pairing needs every arm on the same host.
+  - "Fechar as duas lacunas com a opção (a)": the decision rule gains two rules.
+    - Rule 5: a b0 collapse means the owner is told, and no variant is chosen.
+    - Rule 6: if `identity_start` is not eligible and another new variant is, the readout names the eligible one with the largest median, and the owner decides.
+  - "Escreva o runner do piloto residual v2" and "Escreva a leitura com a regra de decisão".
+- **Contract.** `configs/capsprom_global_recon_residual_pilot_v2.yaml` (draft, not committed) gains `execution.stage_order` and rules 5 and 6 in `decision_rule`. `specs/residual_stem_block_v2_proposal.md` section 4 gains the same two rules; `proposal_sha256` is updated.
+- **Code.** `src/capsprom/residual_pilot_v2.py` and `scripts/run_residual_pilot_v2.py` (`run`, `control`, `readout`, `diagnose`).
+  - `run` trains b0 through the shared protocol pilot loop, checks it, then the ten residual arms; the fit cap counts across both stages.
+  - `control` reports b0 collapses, failures and late starts (best score after epoch 5).
+  - `readout` applies the rules in this order: 5; paired seed-mean differences against b0 per cell, with the noise floor as the median b0 seed SD; 1 (no collapse or failure at B = 1 or 2, median B = 2 difference at least −0.01); 4; 6; 3 and 2. B = 1 and `post_add` are descriptive only.
+  - `diagnose` runs the capsule diagnostics (R-604) on every best checkpoint, on 256 fold-0 validation rows per dataset, on CPU.
+- **Test.** `tests/test_residual_pilot_v2_code.py` (12 passed): loading, refusal of the draft, the b0 stop, the fit cap, the model rebuilt by `diagnose`, and one case per rule on simulated plans. `make check`: 1,326 passed, 1 skipped.
+- **Not done.** The readout leaves out best epoch and seconds per fit per arm, and late starts of the residual arms. It never ran on real plans or real validation rows.
+- **Pending.** Owner approval of the contract; a release for homegpu01 and a dry data check there.
+- **State.** Nothing was approved or run. No release, gate, dataset, or split changed. No test partition was read.
