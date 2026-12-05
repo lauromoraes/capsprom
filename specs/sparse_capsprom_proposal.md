@@ -36,7 +36,8 @@ smallest cells within δ each add one collapse, and T3 collapses with a saturate
 `d_in` is large against `d_out`. Both readings describe the positional-mask pooling (R-614).
 The owner accepted the readout (R-628). The search for T0 with both dimensions as axes is drafted
 as `configs/efficient_capsprom_dimension_study_v1.yaml` (R-629)
-and approved by the owner (R-642); the search waits for its code and a release.
+and approved by the owner (R-642); its code (R-643) and search release (R-646) are in place, and its
+readout is drafted as `configs/efficient_capsprom_dimension_readout_v1.yaml` (R-648), before the search ends.
 
 Pilot T's pooling turned out to be a fixed positional mask (R-610 to R-612). Section 9a (R-616, draft) lists what must change for content-dependent pooling and a staged study to choose the best version. The owner made content dependence a goal and fixed the stage 1 design (D8 to D10, R-618).
 

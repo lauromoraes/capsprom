@@ -1,0 +1,130 @@
+# Readout of the capsule-dimension search of T0 (configs/efficient_capsprom_dimension_study_v1.yaml,
+# readout block; R-629, R-642, R-648). The rule-B lock of each dataset from that search (arm D)
+# and the Efficient study lock of the same dataset (arm E; R-450) are both refit with seeds 42 to
+# 44 on the five inner folds, on one host and environment, and compared paired by (dataset, seed).
+# Written before the search ended, without any of its results: every rule below is fixed now, and
+# the D lock record, trials and parameter counts are filled mechanically from the search report
+# once it returns. Draft: the owner decisions below are recommendations, and every gate is closed.
+# tests/test_efficient_capsprom_dimension_readout_v1.py checks the pins and the rules.
+contract:
+  name: efficient-capsprom-dimension-readout-v1
+  version: 0.1.0
+  status: draft_pending_owner_approval
+  drafted_on: '2026-12-05'
+  research_log: R-648
+  specification: the readout block of the study contract; specs/sparse_capsprom_proposal.md section 4a
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen; does the S2g lock chosen with d_in and d_out as axes stay within delta of
+    the Efficient study lock on inner-fold validation MCC, and with how many trainable parameters
+  owner_decisions:  # recommended, pending approval
+    R1: comparator; refit the Efficient lock on bioserver03 next to the D lock (study decision D5), rather than reuse its homegpu01 refits of R-453, so that host and environment are shared
+    R2: reading; the primary estimate and the parsimony reading of the study contract, with a predeclared screen summary (below); no promotion
+    R3: degenerate fits; the M-20f rate (best validation MCC below 0.05) per arm in the refit and per (d_in, d_out) cell over the completed search fits (M-20c, R-643), reported next to every MCC and never a selection rule
+    R4: norms; the class-capsule length and saturated share at each fold job's best checkpoint, measured as in pilot Y (threshold 0.95), descriptive
+    R5: identical locks; a dataset whose D lock equals its E lock on every axis (d_out 16 included) runs E only and reports a difference of zero, marked as identical
+  forking_paths_note: >-
+    the search's axes and ranges were chosen after pilot Y on these three datasets, and its
+    template after pilots Q and S; a positive screen supports only a successor on the 36 datasets
+  axis_parity: >-
+    the D lock comes from a space that searches d_in (4 to 16) and d_out (4 to 32); the E lock
+    from a space that fixes d_out at 16 and d_in at 8 to 11. Every contrast reports this break.
+
+inputs:
+  study_contract: configs/efficient_capsprom_dimension_study_v1.yaml
+  study_contract_sha256: bbe94d0fc4b2fa9e6e5cdbbf75d7a8830f5fcd26d766ceeab73b2c0562747a70
+  search_release: configs/efficient_capsprom_dimension_study_v1_search_release_v1.yaml
+  search_release_sha256: eae8970ed676fbcb09c64f7477db89e6a84d37f43d3d3ee934e18d9e7f4870b4
+  lock_record: manifests/provenance/efficient_capsprom_dimension_study_v1_locks/locks.json
+  lock_record_sha256: null  # pending: written after the search, by the derivation of R-450
+  comparator_study_contract: configs/efficient_capsprom_local_study_v1.yaml
+  comparator_study_contract_sha256: 89b91d08a4931f2bb583cb782e7e9959ebfaaeba2e7e8eeb9fef91e1d56d6930
+  comparator_lock_record: manifests/provenance/efficient_capsprom_local_study_v1_locks/locks.json
+  comparator_lock_record_sha256: 761773a25d79a3e9bf052974f3167af9f384347d9d0871a450465afcd4e8a68c
+  partitions: existing inner folds of train(D) under training contract v2, the files of both searches; test partitions never read
+
+lock_record_derivation: >-
+  the lock entry of each study in report.json, written by scripts/run_efficient_local_study.py
+  report --study configs/efficient_capsprom_dimension_study_v1.yaml on the host after the search
+  ended (study_report, select_lock with delta 0.01), with its boundary axes (output_dim
+  included); each ledger hash checked against the returned ledger; lock_fold_scores are the five
+  fold scores of the lock trial in its ledger. Filling lock_record_sha256, the D lock trials, and
+  the D parameter counts below is mechanical and changes no rule.
+
+design:
+  arms:
+    D: the rule-B lock of the dimension study, model capsprom_effcaps_pool_gain at its own d_in and d_out
+    E: the rule-B lock of the Efficient study (R-450), the same model at d_out 16
+  fold_job: the search's fit of each arm's own study (EfficientStudy.fit, a G3 ReconFit over the contract-v2 materialized training file with S2g swapped in), with the lock configuration and the unit's seed
+  training_rules: from the study contracts, equal for both (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  hyperparameters: every axis, the learning rate and the batch size included, from each arm's lock
+  datasets:
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial_D: null, lock_trial_E: 10}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial_D: null, lock_trial_E: 23}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial_D: null, lock_trial_E: 7}
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  fits: 90  # 2 arms x 3 datasets x 3 seeds x 5 folds; fewer under R5
+  seed_42_note: >-
+    seed 42 repeats each lock trial of its search; it is rerun so that both arms share one code
+    path, host, and run. The largest absolute difference from the ledger's fold scores is
+    reported as a reproduction check and changes nothing; for E it also spans a change of host
+    (homegpu01 to bioserver03), so it is read as a host check
+  cost_estimate: about 1 to 2 h on the RTX 3060 of bioserver03, rough (90 fits; the Efficient search ran 603 fits in 5.7 h on a GTX 1080)
+  host:
+    device: cuda
+    hosts: bioserver03 only, environment capsprom-py313-torch2130-cu126, as the dimension search
+    run_folder: the dimension search run folder, whose six training files passed check_materialized and are the files of both searches
+    regulondb_limit: only CNNProm E. coli training-partition rows on bioserver03 (R-152, R-172, R-175), never an acquired RegulonDB file
+    gpu_sharing: never with another run on the same GPU
+
+parameter_counts:  # trainable parameters from EfficientSearchSpace.parameter_count; E equals configs/efficient_capsprom_readout_v1.yaml
+  cdbprom-chlamydophila-pneumoniae.orig-common-v1: {D: null, E: 559228}
+  cnnprom-ecoli-sigma70.orig-common-v1: {D: null, E: 305964}
+  ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {D: null, E: 235190}
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  pairing: (dataset, seed)
+  estimate: median over seeds of the paired difference (D - E), per dataset, with the parameter ratio D / E
+  reported: [parameter_count, best_epoch, epochs_completed, seed_42_reproduction, degenerate_fit_rate]
+  degenerate_fits:  # M-20c, M-20f (R-638)
+    threshold: best validation MCC below 0.05
+    refit: share of fold jobs per (dataset, arm), over three seeds and five folds
+    search: share of completed fold fits per (dataset, d_in, d_out) cell of the dimension search ledger, with the cell's fit count
+  descriptive:
+    - lock dimensions, configurations, and boundary axes of both arms (lock records)
+    - the search criterion by d_in and d_out over completed trials (ledger)
+    - class-capsule pre-squash norm, length, and share of lengths above 0.95 at each fold job's best checkpoint, on its validation rows (pilot Y, R-626)
+    - learning curves from each fold job's state
+
+reading:  # nothing here is a promotion
+  delta_mcc: 0.01
+  parsimony_reading: a dataset where the median difference (D - E) is at least -delta and the D lock has fewer trainable parameters than the E lock; a difference equal to -delta within 1e-12 reaches it
+  screen_summary: >-
+    positive when the parsimony reading holds in at least two datasets and no dataset has a
+    median difference below -delta; otherwise reported as an exploratory null. Neither changes
+    a lock, a contract, or the thesis protocol
+  sensitivity: the same readings on seeds 43 and 44 only, since both locks were selected at seed 42
+  degenerate_note: a dataset whose D arm has a higher degenerate-fit rate than its E arm reports both rates next to its difference, whatever the reading
+  positive_screen: supports only a successor study on the 36 datasets, which needs its own contract
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+code_needed:
+  - a runner for the two arms (prepare, run, decide, norms) reusing the plan, unit runner, and queue of capsprom.modeling_pilot_q as capsprom.efficient_readout does, with each arm's fit from its own study contract and the R5 rule
+  - the degenerate-fit rates of the refit plan and of the search ledger per (d_in, d_out) cell
+  - the norms of capsprom.modeling_pilot_y applied to the fold jobs of both arms
+  - tests - the loader refuses a lock record or counts that differ from this contract, the readings on synthetic plans (parsimony, screen summary, sensitivity, R5), and the degenerate-fit rates on a synthetic ledger
+
+pending:
+  - owner approval of R1 to R5
+  - the dimension search (release authorized in R-646), its returned ledgers and report, and the lock record with its hash, D trials, and D counts filled in a new version of this file
+  - the code above, with its tests
+  - an owner-authorized bounded release naming the commit and the bioserver03 snapshot
+
+execution_gates:
+  owner_design_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false
