@@ -16075,3 +16075,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   reads `class_bias` from `changes_from_v1` and sets it in the engine config. Until then the
   driver would ignore the bias, and the closed gates keep it from running. Then a bounded
   release.
+
+## R-636 · 2026-12-05 · Class-capsule saturation as a common marker of collapse (stem normalization pilot and pilot Y)
+
+- **Request (project owner, 2026-12-05, "faça o teste", then "Sim, registre").** Test the hypothesis from the pilot Y session: whether the share of class-capsule lengths above 0.95 at the best checkpoint marks a degenerate fit (best validation MCC below 0.05) both in the G3 locks without F1 and in SparseCapsProm (T3).
+- **Probe.** Script `sat_probe.py` on bioserver04 (`/mnt/data/dprom/sat_probe_f1_y`, CPU), reading only returned files: the stem normalization pilot `scale_diag_result.json` (R-496) and pilot Y `plan_state.json` and `norms.json` (R-626). No training, no test partition, no RegulonDB-derived rows.
+- **Stem normalization pilot, per fold (1,600 fits).** The file holds the median pre-squash norm per class, not the saturated share, so a fold counts as saturated when its larger class median exceeds √19 (median length above 0.95, that is, more than half of the rows saturated).
+
+  | Arm | Collapsed and saturated | Saturated without collapse |
+  | --- | --- | --- |
+  | R0 | 7 of 7 | 0 of 193 |
+  | R0-lr2 | 44 of 46 | 9 of 154 |
+  | N0 | 16 of 17 | 7 of 183 |
+  | N0-lr2 | 145 of 149 | 46 of 51 |
+  | F1, N0F1 (both rates) | no collapse | 0 of 800; largest norm 3.15 |
+
+  Overall 212 of 219 collapses are saturated; AUC of the norm for collapse 0.98.
+- **Pilot Y, per unit (dataset, arm, seed; 171 per base).** `norms` pools the validation rows of the five folds, so the measure is per unit, against the number of collapsed folds.
+  - T0: 6 units with a collapse; AUC 1.00; saturated share at most 0.086 without collapse, at least 0.200 with one.
+  - T3: 72 units with a collapse; AUC 0.998; Pearson r of the share with the collapsed-fold fraction 0.97; median share 0.23, 0.46, 0.76, 0.80, 1.00 for 1 to 5 collapsed folds, so a collapsed fold saturates nearly all its rows.
+- **Reading.** Collapse comes with saturation in both families, including the normalized pooling of T3. Saturation is close to necessary for collapse but not sufficient without F1: 62 saturated folds did not collapse, mostly at twice the rate and 53 of them under N0. Under F1 no fold saturated or collapsed. This supports the M-20c caveat that normalized pooling does not exempt an arm once the capsule dimensions move (R-626).
+- **Limits.** Pilot Y has no per-fold measure; the stem pilot uses the median as a proxy for the share; both read the best checkpoint only, so they show association, not order.
+- **State.** No contract, code, dataset, or split changed. The script is not in the repository.
