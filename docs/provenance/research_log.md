@@ -16752,3 +16752,16 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - The pin is read as documentation of the design the owner approved; the runner and the contract test do not check it (R-677).
   - Sections 3.3 to 3.5 of the proposal, which the contract implements, are those of the pinned version.
 - **State.** No contract, gate, release, dataset, or run changed.
+
+## R-679 · 2026-12-05 · Pilot V: homegpu01 release drafted
+
+- **Request (project owner, 2026-12-05, "Sim, redija").** Draft the training release of `configs/modeling_pilot_v_v1.yaml` on `homegpu01`.
+- **Draft.** `configs/modeling_pilot_v_v1_release_v1.yaml` (SHA-256 `05d092de…`), status `draft`, `training_enabled` false. Built on the form of pilot U's release.
+  - *Scope.* The two equivalence-check jobs, then 150 V1 and V2 fold jobs; at most 152 fits.
+  - *Time.* About 1.5 to 2 h, not measured. Pilot U ran 300 fits on this GPU in 2 h 42 min, and the augmentation adds 21 to 49% training rows.
+  - *Transfer.* The six training and fold files of pilot U's release, the three exclusion lists, and five pinned snapshots: pilot U's plan and decide, plus the three that pilot U's contract pins. Everything is checked by SHA-256 on the host.
+  - *Pilot U's run folder.* Read only, for `decide` and `diagnose` of V0 and V3.
+  - *Check failure.* A failed equivalence check stops the run with a nonzero exit code, and V0 and V3 are rerun only under a new release.
+  - *RegulonDB rows.* CNNProm *E. coli* rows under R-674.
+- **Test.** `tests/test_modeling_pilot_v_v1.py` checks the release against the contract: hash, host, maximum fits, the training files equal to pilot U's release, the lists equal to the tracked summary, the snapshots equal to the contract pins plus pilot U's, and only the training gate. While the release is a draft, `check_pilot_release` refuses it.
+- **State.** Nothing was authorized or sent. homegpu01 has no job running, and its GPU is idle.

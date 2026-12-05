@@ -72,3 +72,36 @@ def test_plan_pins_pilot_u_and_the_lists(tmp_path):
     assert [d["exclusion"]["rows"] for d in plan["datasets"]] == [8, 33, 254]
     assert [c["arm"] for c in plan["checks"]] == ["U0", "U1"] and all(c["status"] == "pending" for c in plan["checks"])
     assert all(isinstance(c["expected"]["best_validation_mcc"], float) for c in plan["checks"])
+
+
+def test_the_release_targets_the_contract_and_opens_only_training():
+    from capsprom.final_fit_pilot import check_pilot_release
+
+    path = ROOT / "configs/modeling_pilot_v_v1_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    assert scope["pilot_config_sha256"] == _sha(CONTRACT_PATH)
+    assert scope["host"].split()[0] == CONTRACT["design"]["host"].split()[0] == "homegpu01"
+    assert int(scope["maximum_fits"].split()[0]) == 152
+    pilot_u_release = yaml.safe_load((ROOT / CONTRACT["inputs"]["pilot_u_release"]).read_text(encoding="utf-8"))
+    u_sources = {s["dataset_id"]: s for s in pilot_u_release["transfer"]["sources"]}
+    summary = json.loads((ROOT / "manifests/provenance/modeling_pilot_v_v1_exclusions/summary.json").read_text())
+    sources = release["transfer"]["sources"]
+    assert [s["dataset_id"] for s in sources] == [d["dataset_id"] for d in CONTRACT["design"]["datasets"]]
+    for source in sources:
+        u = u_sources[source["dataset_id"]]
+        assert (source["train"], source["train_sha256"], source["fold_manifest_sha256"]) == (
+            u["train"], u["train_sha256"], u["fold_manifest_sha256"])  # fmt: skip
+        entry = summary["datasets"][source["dataset_id"]]
+        assert (source["exclusion_list"], source["exclusion_list_sha256"]) == (entry["list"], entry["list_sha256"])
+    snapshots = {s["path"]: s["sha256"] for s in release["transfer"]["pinned_snapshots"]}
+    inputs = CONTRACT["inputs"]
+    u_snapshots = {s["path"]: s["sha256"] for s in pilot_u_release["transfer"]["pinned_snapshots"]}
+    assert snapshots == {inputs[k]: inputs[f"{k}_sha256"] for k in SNAPSHOTS} | u_snapshots
+    assert set(release["execution_gates"]) == {"training_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert check_pilot_release(path, _sha(CONTRACT_PATH)) == _sha(path)
+    else:
+        assert release["execution_gates"]["training_enabled"] is False
+        with pytest.raises(ValueError, match="does not open training"):
+            check_pilot_release(path, _sha(CONTRACT_PATH))
