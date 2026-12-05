@@ -16725,3 +16725,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - What does not go: no acquired RegulonDB file and no test row.
 - **Context.** The same rows already sit in pilot U's run folder on `homegpu01`, kept by R-653. Pilot V's release copies them into its own run folder and checks them by hash.
 - **State.** No contract, gate, release, dataset, or run changed. Nothing was sent.
+
+## R-676 · 2026-12-05 · PGCaps: suggested improvements recorded in the proposal
+
+- **Request (project owner, in a forked side chat, 2026-12-05, "Registre as sugestões na proposta PGCaps").** Record the improvement suggestions for the promoter-grammar capsule network (PGCaps) drawn from the motif-capsule findings.
+- **Added.** `specs/capsprom_consolidation_and_promoter_capsules_proposal.md` section 3.7: a max shortcut from the start (R-654), sparse presence before the vote sum (R-669, R-652), a bounded class gain (R-652), pairwise agreement between motif types, wide-σ and spread-Δ initialization, a PG2 arm without C10, PG0 and the max-pose routing arm (R-654) in the synthetic stage, PG3 fixed after the fair comparison of class layers, generator sub-tasks, the TSS share on decoy rows, the seed count of the collapse gate, and notes for project data. First candidates: the shortcut, sparse presence, and pairwise agreement.
+- **State.** Suggestions only; nothing adopted or tested. The approved synthetic-stage contract `configs/pgcaps_synthetic_stage_v1.yaml` is unchanged; adopting any item needs a new version. No code, dataset, split, gate, or run changed.
+

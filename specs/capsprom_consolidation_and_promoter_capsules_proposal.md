@@ -258,6 +258,50 @@ self-routing (Hahn et al. 2019) and LayerNorm poses with a linear head (Tsai et 
 | Main risks | A4's gain may not survive at the lock or on recon; dimension study may distract | 1 in 10 seeds collapsed to a fixed map (R-644) and start depends on the host; small sets (646 rows) may not feed a pose layer; non-σ70 promoters need several learned grammars; designed after seeing the trio (forking paths) |
 | Mitigation | one-factor trio pilots; A6 information control | seed-collapse rate as a stop rule; K ≥ 8 motif types; stability kit; held-out datasets beyond the trio for the decision |
 
+### 3.7 Suggested improvements (added R-676; not adopted)
+
+Suggestions drawn from the motif-capsule findings of R-644, R-652, R-654, and R-669. None is
+tested, and none changes the approved synthetic-stage contract
+(`configs/pgcaps_synthetic_stage_v1.yaml`); adopting any of them needs a new contract version or
+a separate stage.
+
+1. **Start and collapse.**
+   - *Max shortcut from the start.* Add to the class logit a `Linear(K, 1)` on the maximum
+     presence of each motif type, as the shortcut arm of R-654, where the built-in class layer
+     learned only with it and then classified on its own. Report accuracy with and without the
+     shortcut, or anneal it.
+   - *Sparse presence before the vote sum.* Sum only the votes of the k most present capsules
+     per type (k of 1 or 2) or apply sparsemax to presence; top-k routing fell to chance from
+     k = 4 (R-669) and averaging heads died (R-652).
+   - *Bound the class gain.* Three of four C10 failures were saturated collapses (norm 19 to
+     41, R-652); cap `log_gain` or start it low, beyond logging saturation.
+2. **Pose-agreement layer.**
+   - *Pairwise agreement.* Combine presences of different types at the same candidate t by a
+     product or minimum rather than a sum, so that two boxes of one type do not pass as a
+     promoter.
+   - *Initialization.* Start σ wide (about 5 nt) so that early votes meet, and spread the Δ
+     starts over the window so that types do not start alike.
+   - *PG2 without C10.* An arm with max over t + linear isolates the geometry from C10's
+     collapse rate.
+3. **Ablation ladder.**
+   - Put PG0 (max + linear) back in the synthetic stage as the stable reference.
+   - Add the max-pose routing arm of R-654 as the simplest capsule decision layer; PG2 should
+     beat it to justify the pose layer.
+   - Fix PG3 only after the fair comparison of class layers reports whether the exponential
+     nonlinearity hurts C10 (R-654).
+4. **Generator and gate.**
+   - Separate sub-tasks: ideal boxes with hard spacing, and degenerate boxes with easy spacing,
+     to tell motif failure from geometry failure.
+   - Measure the within-2-nt TSS share also on rows with decoys.
+   - With 10 seeds, one collapse has a 95 % Clopper-Pearson interval of about 0.3 % to 45 %;
+     use 20 seeds or read the collapse gate as a screen.
+5. **Project data.** K ≥ 8 types and Δ per sigma factor or per strand for mixed sets (F-227);
+   a dilation fitted to the 251-nt eukaryotic window, where a 38-nt reach holds the TATA box
+   and Inr but no distal elements.
+
+First candidates: the shortcut, sparse presence, and pairwise agreement, which address the two
+observed failure modes (dilution and a stalled start) with small changes.
+
 ## 4. Owner decisions
 
 - D1. Freeze the G3 refit v3 as the best version of Tuned CapsProm (recommended), or wait for
