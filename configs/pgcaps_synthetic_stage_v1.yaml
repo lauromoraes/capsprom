@@ -1,18 +1,18 @@
 # Promoter-grammar capsule network (PGCaps), synthetic stage: the scalar-presence variant PG2p
 # against the pose-agreement arm PG2 and the content-head arm PG1, on a synthetic sigma70-like
 # benchmark with a known TSS. Drafted R-665; owner answers R-666 (D3 taken for the synthetic stage only);
-# contract not yet approved, and every gate that runs anything is closed.
+# contract approved R-667; every gate that runs anything is closed until the code gate opens.
 # Spec: specs/capsprom_consolidation_and_promoter_capsules_proposal.md sections 3.3 to 3.5
 # (PG2p: section 3.4, R-662). No project dataset, partition, or RegulonDB-derived row is read.
 contract:
   name: pgcaps-synthetic-stage-v1
   version: 0.1.0
-  status: draft_execution_blocked
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-05'
-  approved_on: null
-  approved_by: null
-  approval_log: null
-  research_log: R-346, R-621, R-623, R-636, R-644, R-655, R-657, R-662, R-665, R-666
+  approved_on: '2026-12-05'
+  approved_by: project_owner
+  approval_log: R-667 ("Aprovo o contrato")
+  research_log: R-346, R-621, R-623, R-636, R-644, R-655, R-657, R-662, R-665, R-666, R-667
   specification: >-
     specs/capsprom_consolidation_and_promoter_capsules_proposal.md (section 3.3 architecture,
     3.4 ablation ladder with PG2p, 3.5 stage 1 synthetic gate); owner decision D3 (R-666): start
@@ -155,9 +155,9 @@ open_questions:  # answered R-666: every recommendation adopted (owner_answers)
     PG2 and PG1.
 
 gates:
-  design_approval: {status: closed, needs: owner approval of this contract (D3 taken, R-666)}
-  code: {status: closed, needs: generator v2, pose-agreement layer, PG2p presence, runner, unit tests, make check-remote}
-  execution: {status: closed, needs: design_approval and code open; contract hash recorded in the run}
+  design_approval: {status: open, by: 'R-667 (D3 taken, R-666)'}
+  code: {status: closed, needs: 'generator v2, pose-agreement layer, PG2p presence, runner, unit tests, make check-remote'}
+  execution: {status: closed, needs: code open and an owner go-ahead for the bioserver04 run; contract hash recorded in the run}
 
 owner_answers:  # R-666, "responda as perguntas abertas do contrato com as recomendações"
   d3: start Proposal B at the synthetic stage only (CPU, 30 fits, no project data); not the trio pilot

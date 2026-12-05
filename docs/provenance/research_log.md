@@ -16627,3 +16627,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - The shares are lower than the 19% of Warman et al. (2021), which counts every TSS of a genome-wide map; these collections hold only the sets their sources chose.
 - **Validation.** `make check-remote` (bioserver04): 1,358 passed, 49 skipped. The build itself ran on the workstation, where the canonical tables and coordinate loci are.
 - **State.** No contract, dataset, split, gate, or run changed. The runner, its tests, the contract test, the RegulonDB extension (R-558) and the release are still to do.
+
+## R-667 · 2026-12-05 · PGCaps synthetic stage: contract approved
+
+- **Decision (project owner, 2026-12-05, "Aprovo o contrato").** `configs/pgcaps_synthetic_stage_v1.yaml` is approved with the answers of R-666: status `design_approved_execution_blocked`, design gate open, code and execution gates closed. SHA-256 `80854507bc5b473328c3c5b9e56d31a7c8c420bd647211b33f29d6b796a65e6f`; from here the file is a fixed contract, and a change needs a new version.
+- **Fix before the hash was fixed.** The `code` and `design_approval` gate values held commas inside inline mappings, which YAML split into stray keys; they are now quoted strings. No other value changed, and every field parses without a null.
+- **Next, none authorized.** Generator v2 and its tests; the pose-agreement layer and the PG2p presence with their unit tests (PG1 must reproduce the R-644 forward); the runner (prepare, run, readout); the contract test; `make check-remote`; then an owner go-ahead for the 30 CPU fits on bioserver04.
+- **State.** No code, dataset, split, release, or run changed. Nothing was trained.
