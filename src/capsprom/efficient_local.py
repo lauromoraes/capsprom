@@ -6,6 +6,8 @@ Each fit is the G3 `ReconFit` over the contract-v2 materialized training file, w
 swapped through `ReconFit.adjust`, so data, folds, epochs, and the ledger are those of G3.
 The space has the axes of the G3 frozen space; the routing axes are fixed, because the
 self-attention models do not read them, and the parameter count is that of the Efficient model.
+A study that declares its break of axis parity may add the class-capsule dimension as an axis,
+`output_dims` (configs/efficient_capsprom_dimension_study_v1.yaml; R-629, R-642).
 """
 
 from __future__ import annotations
@@ -22,7 +24,7 @@ from .data.common_training import materialized_dataset_id
 from .data.loading import sha256_file
 from .g3_local import LocalStudy
 from .recon_global import ReconFit
-from .search_spaces import CapsPromSearchSpace
+from .search_spaces import CapsPromSearchSpace, choice, choice_point
 
 PINS = ("g3_study_contract", "frozen_space", "training_contract", "materialization_record")
 
@@ -36,6 +38,23 @@ class EfficientSearchSpace(CapsPromSearchSpace):
     """The CapsProm space with the trainable-parameter count of one Efficient model."""
 
     model_name: str = "capsprom_effcaps_pool_gain"
+    output_dims: tuple[int, ...] = ()  # empty: output_dim stays fixed, as in the Efficient study v1
+
+    @property
+    def axes(self) -> tuple[str, ...]:
+        return super().axes + (("output_dim",) if self.output_dims else ())
+
+    def decode(self, u: Any) -> dict[str, Any]:
+        config = super().decode(u)
+        if self.output_dims:
+            config["output_dim"] = choice(u[len(self.axes) - 1], self.output_dims)
+        return config
+
+    def encode(self, config: dict[str, Any]) -> list[float]:
+        point = super().encode(config)
+        if self.output_dims:
+            point.append(choice_point(config["output_dim"], self.output_dims))
+        return point
 
     def parameter_count(self, config: dict[str, Any]) -> int:
         from .models.capsprom import CapsPromConfig
@@ -45,7 +64,7 @@ class EfficientSearchSpace(CapsPromSearchSpace):
         capsule = CapsPromConfig(
             sequence_length=self.sequence_length,
             output_capsules=fixed["output_capsules"],
-            output_dim=fixed["output_dim"],
+            output_dim=config.get("output_dim", fixed["output_dim"]),
             routing_mode=fixed["routing_mode"],
             decoder_mode=fixed["decoder_mode"],
             **{axis: config[axis] for axis in self.base_axes[:8]},
@@ -99,6 +118,8 @@ def load_efficient_study(study_path: Path, root: Path) -> EfficientStudy:
     space = contract["search"]["space"]
     if len(space["routing_iterations"]) != 1 or len(space["routing_gradient_modes"]) != 1:
         raise ValueError("self-attention models do not read the routing axes; fix them to one value")
+    if "output_dims" in space and "axis_parity" not in contract["study"]:
+        raise ValueError("an output_dims axis breaks the parity with the G3 space; declare study.axis_parity")
     output_root = root / "outputs" / study_path.stem
     if root / contract["execution"]["output_root"] != output_root:
         raise ValueError("execution.output_root must be outputs/<study file stem>")

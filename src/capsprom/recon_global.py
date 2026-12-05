@@ -201,6 +201,8 @@ def model_contract(
         name, reconstruction = "cnnprom_layered", {"reconstruction_weight": 0.0}
     else:
         raise ValueError(f"unknown model {model!r}")
+    if "output_dim" in config:  # R-629; absent in spaces that fix it at 16
+        architecture["output_dim"] = config["output_dim"]
     if "stem_residual_blocks" in config:  # R-416; absent in spaces without the axis
         architecture["stem_residual_blocks"] = config["stem_residual_blocks"]
     if "stem_residual_variant" in config:  # R-486; absent means post_add

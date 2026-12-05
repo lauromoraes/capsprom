@@ -2,9 +2,18 @@
 
 from pathlib import Path
 
+import pytest
+import torch
 import yaml
 
+from capsprom.canonical_neural import _canonical_training_config
 from capsprom.data.loading import sha256_file
+from capsprom.efficient_local import load_efficient_study
+from capsprom.g3_local import boundary_axes
+from capsprom.models.capsprom import CapsPromConfig
+from capsprom.models.capsprom_efficient import build_efficient
+from capsprom.recon_global import RUNNER_CONTRACT_VERSION, model_contract
+from capsprom.search_spaces import CapsPromSearchSpace, check_round_trip
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "configs" / "efficient_capsprom_dimension_study_v1.yaml"
@@ -55,3 +64,62 @@ def test_the_approval_opens_no_execution() -> None:
     assert study["execution_gates"] == {"owner_study_approval": True, "search_enabled": False,
                                         "test_evaluation_enabled": False}
     assert study["execution"]["output_root"] == f"outputs/{STUDY.stem}"
+
+
+# The output_dims axis (R-642): decoding, counts at the corners, the fit, and the loader guard.
+
+LARGEST_N = {1: 0.0, 2: 1.0, 4: 0.0, 5: 0.0}  # smallest kernels, stride 1, most channels
+
+
+@pytest.mark.parametrize(("u_in", "u_out"), [(0.0, 0.0), (0.0, 1.0), (1.0, 0.0), (1.0, 1.0)])
+def test_the_corners_build_count_as_built_and_score_finite(u_in: float, u_out: float) -> None:
+    space = load_efficient_study(STUDY, ROOT).space()
+    assert space.axes[-1] == "output_dim" and space.dimensions == 11
+    point = [1.0] * space.dimensions
+    for index, value in {**LARGEST_N, 3: u_in, space.dimensions - 1: u_out}.items():
+        point[index] = value
+    config = space.decode(point)
+    assert (config["primary_dim"], config["output_dim"]) == ((4, 16)[int(u_in)], (4, 32)[int(u_out)])
+    check_round_trip(space, config)
+    capsule = CapsPromConfig(output_capsules=2, output_dim=config["output_dim"], decoder_mode="disabled",
+                             **{axis: config[axis] for axis in space.base_axes[:8]})
+    model = build_efficient(space.model_name, capsule)
+    assert space.parameter_count(config) == sum(p.numel() for p in model.parameters() if p.requires_grad)
+    with torch.no_grad():
+        scores = model(torch.nn.functional.one_hot(torch.randint(0, 4, (2, 81)), 4).float()).scores
+    assert scores.shape == (2, 2) and torch.isfinite(scores).all()
+
+
+def test_the_efficient_study_v1_space_decodes_as_before() -> None:
+    space = load_efficient_study(EFFICIENT, ROOT).space()
+    base = CapsPromSearchSpace(**{name: tuple(value) for name, value in _load(EFFICIENT)["search"]["space"].items()})
+    assert space.axes == base.axes and space.output_dims == ()
+    for u in (0.0, 0.3, 0.7, 1.0):
+        assert space.decode([u] * space.dimensions) == base.decode([u] * base.dimensions)
+
+
+def test_the_fit_builds_the_trial_output_dim(tmp_path: Path) -> None:
+    training = {"runner_contract_version": RUNNER_CONTRACT_VERSION, "device": "cpu", "maximum_epochs": 50,
+                "patience": 15}
+    space = load_efficient_study(STUDY, ROOT).space()
+    config = space.decode([0.0] * space.dimensions)
+    built = _canonical_training_config(model_contract("capsprom", config, training), 42, tmp_path)
+    assert built.capsule.output_dim == 4 == config["output_dim"]
+    fixed = {key: value for key, value in config.items() if key != "output_dim"}
+    assert _canonical_training_config(model_contract("capsprom", fixed, training), 42, tmp_path).capsule.output_dim == 16
+
+
+def test_the_lock_record_flags_an_output_dim_boundary() -> None:
+    frozen = _load(STUDY)["search"]["space"]
+    config = load_efficient_study(STUDY, ROOT).space().decode([0.5] * 11)
+    assert "output_dim" not in boundary_axes({**config, "output_dim": 16}, frozen)
+    assert "output_dim" in boundary_axes({**config, "output_dim": 32}, frozen)
+
+
+def test_the_loader_refuses_the_axis_without_a_declared_break(tmp_path: Path) -> None:
+    contract = _load(STUDY)
+    del contract["study"]["axis_parity"]
+    path = tmp_path / STUDY.name
+    path.write_text(yaml.safe_dump(contract), encoding="utf-8")
+    with pytest.raises(ValueError, match="axis_parity"):
+        load_efficient_study(path, ROOT)

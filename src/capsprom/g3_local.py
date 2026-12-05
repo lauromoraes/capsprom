@@ -160,6 +160,9 @@ def boundary_axes(config: Mapping[str, Any], frozen: Mapping[str, list]) -> list
                 axes.append(axis)
         elif config[axis] in (min(allowed), max(allowed)):
             axes.append(axis)
+    outputs = frozen.get("output_dims", ())  # R-629; only the capsule-dimension study searches it
+    if len(outputs) > 1 and config["output_dim"] in (min(outputs), max(outputs)):
+        axes.append("output_dim")
     return axes
 
 

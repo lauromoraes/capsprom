@@ -215,7 +215,7 @@ class CapsPromSearchSpace:
             "learning_rate": three_significant(log_uniform(u[8], *self.learning_rate)),
             "batch_size": choice(u[9], self.batch_sizes),
         }
-        if len(self.axes) > 10:
+        if RESIDUAL_AXIS in self.axes:
             config[RESIDUAL_AXIS] = choice(u[10], self.stem_residual_blocks)
         return config
 
@@ -232,7 +232,7 @@ class CapsPromSearchSpace:
             log_point(config["learning_rate"], *self.learning_rate),
             choice_point(config["batch_size"], self.batch_sizes),
         ]
-        if len(self.axes) > 10:
+        if RESIDUAL_AXIS in self.axes:
             point.append(choice_point(config[RESIDUAL_AXIS], self.stem_residual_blocks))
         return point
 

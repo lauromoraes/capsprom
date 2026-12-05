@@ -16283,3 +16283,16 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Contract.** `configs/efficient_capsprom_dimension_study_v1.yaml` moves to version 1.0.0, status `design_approved_execution_blocked`, with `approved_on`, `approved_by`, and `approval_log: R-642`; `owner_study_approval` opens. `search_enabled` and `test_evaluation_enabled` stay closed. No other key changed, so the parity test of R-629 still holds.
 - **Still pending.** The `output_dims` axis in the Efficient search space and its tests; an authorized bounded release for the search gate naming the commit and the bioserver03 snapshot; the readout contract before any refit.
 - **State.** No dataset, split, code, or run changed. No test partition was read.
+
+## R-643 · 2026-12-05 · Capsule-dimension search of the dense base (T0): the d_out axis in code
+
+- **Request (project owner, 2026-12-05, "Sim, escrever").** The code listed in `code_needed` of `configs/efficient_capsprom_dimension_study_v1.yaml` (R-629, approved R-642).
+- **Code.**
+  - `EfficientSearchSpace` gains `output_dims`; when it is non-empty the space adds a last axis, `output_dim`, to decode, encode, and the parameter count. Empty, the axes and decoding are those of the Efficient study v1, and `CapsPromSearchSpace` is unchanged in behaviour: its residual-axis test now reads `RESIDUAL_AXIS in self.axes` instead of `len(self.axes) > 10`, equivalent for every earlier space, so that the extra axis is not mistaken for it.
+  - `recon_global.model_contract` passes `output_dim` from the trial when present, as it does `stem_residual_blocks`; trials of earlier spaces carry no such key and keep 16.
+  - `g3_local.boundary_axes` flags `output_dim` at 4 or 32 when the space searches it, for the lock record.
+  - `load_efficient_study` refuses `output_dims` unless the study declares `axis_parity`.
+- **Tests.** `tests/test_efficient_capsprom_dimension_study_v1.py`: the four corners of d_in {4, 16} and d_out {4, 32} at the largest N (smallest kernels, stride 1, 43 channels) and the largest filters round-trip, count as the built model, and score finite values; the Efficient study v1 space decodes as before; the fit builds the trial's `output_dim` and 16 without it; the lock record flags a d_out boundary; the loader guard. `make check-remote` on bioserver04: ruff clean; no new failure (the 19 known failures are tests of other sessions that read git-ignored snapshots absent on the host).
+- **M-20 (R-638).** S2g is an attention-pooling arm, exempt from F1, but M-20c says a contract that moves the capsule dimensions of a normalized-pooling arm reports its degenerate-fit rate per cell (M-20f) and does not rely on the exemption. The search ledger keeps every fit's best validation MCC, so the readout contract must report the rate of fits below 0.05 per (d_in, d_out) cell. The approved study contract is not changed.
+- **Still pending.** An authorized bounded release for the search gate naming the commit and the bioserver03 snapshot; the readout contract before any refit.
+- **State.** No dataset, split, contract, or run changed. No test partition was read.
