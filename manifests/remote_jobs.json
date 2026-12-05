@@ -1318,7 +1318,10 @@
       "launcher": "nohup_setsid",
       "log_path": "/home/lauro/capsprom_worker/jobs/modeling-pilot-s-v1.log",
       "notes": "R-400. Worker module from the homegpu01 checkout (worker.py e4dc9996..., as for pilot Q v2, without the R-393 return fix); jobs run with the snapshot code at 5eb0195. Superseded by pilot S v2 and v3 (R-402, R-404, R-414): the 115 pending fold jobs will not run; the campaign stays paused on the coordinator, which has no closed status (R-595).",
-      "superseded_by": ["modeling-pilot-s-v2-worker-homegpu01-1", "modeling-pilot-s-v3-worker-homegpu01-1"],
+      "superseded_by": [
+        "modeling-pilot-s-v2-worker-homegpu01-1",
+        "modeling-pilot-s-v3-worker-homegpu01-1"
+      ],
       "progress": "20 of 135 fold jobs completed (S1 s42, S2 s42, S2L s42, S1 s43); campaign paused by the owner to revise S1 (R-401); plan_state.json a1fc5cd4...",
       "remote_process_id": 14415,
       "result_paths": [
@@ -1811,9 +1814,35 @@
       "exit_code": 0,
       "finished_at_utc": "2026-12-05T00:20:57Z",
       "integrity_status": "270_of_270_fold_jobs_and_5_returned_files_sha256_matched"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/modeling_pilot_y_v1/units/<unit>/jobs"
+      ],
+      "command": "./run_py.sh (sha256 fad67e82...): prepare once if no plan, then CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_modeling_pilot_y.py run --release configs/modeling_pilot_y_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/modeling_pilot_y_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "modeling-pilot-y-v1",
+      "last_checked_at_utc": "2026-12-05T02:55:22Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_py.log",
+      "notes": "R-601, R-605, R-607, R-609, R-614, R-615. Pilot Y (capsule dimensions d_in x d_out on T0 S2g and T3 SparseCapsProm), contract 0.1.0 (05ad227c...), release v1 (bc3a99c5...). Code commit 1a433cd sent as an LF git archive and verified (1,205 files). The six contract-v2 training files and fold manifests copied on the host from the G3 study copy and matched by SHA-256; no test file. Pilot T plan copied as the anchor plan (106ebd79...), pilot T outputs linked read-only. Dry check passed: load_pilot, release check, 18 anchors, run refused without a release, corner cells on the RTX 3060 (peak 198 MiB). Plan 273f44e1..., 342 units, 1,710 inner-fold fits, seeds 42 to 44. Boot-time resume row added to /mnt/nupeb/dprom/ops/resume_jobs.tsv.",
+      "remote_process_id": 13568,
+      "result_paths": [
+        "outputs/modeling_pilot_y_v1/plan_state.json",
+        "outputs/modeling_pilot_y_v1/units/<unit>/jobs/<config>/<dataset>/fold-<k>/state.json",
+        "outputs/modeling_pilot_y_v1/units/<unit>/jobs/<config>/<dataset>/fold-<k>/timing.json",
+        "outputs/modeling_pilot_y_v1/mlflow.db",
+        "outputs/modeling_pilot_y_v1/decide.json",
+        "outputs/modeling_pilot_y_v1/norms.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-05T02:55:09Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_y_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-05T02:20:00Z"
+  "updated_at_utc": "2026-12-05T02:56:00Z"
 }

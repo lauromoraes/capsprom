@@ -15652,3 +15652,15 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - After return: `decide` and `norms` on the host; plan, `decide.json`, `norms.json` and the MLflow store come back.
 - **Next.** Send the commit holding this release as an LF archive, copy the data and the anchors on the host, dry check, launch, register.
 - **State.** Nothing was sent or run yet. No dataset or split changed. No test partition was read.
+
+## R-615 · 2026-12-05 · Capsule dimension pilot (pilot Y) launched on bioserver03
+
+- **Authorization.** The owner's instruction of R-614 ("pode prosseguir para as implementações e eu já aprovo a execução") covers the release, the dry check, and the launch.
+- **Host before launch.** The RTX 3060 was idle (no compute process; pilot T ended in R-610), and the run folder did not exist.
+- **Snapshot.** Commit `1a433cd`, which holds the authorized release (R-614), was exported as an LF git archive to `/mnt/nupeb/dprom/modeling_pilot_y_v1` and verified file by file (1,205 files; `logs/SNAPSHOT_SHA256SUMS`). There the contract hashes to `05ad227c…` and the release to `bc3a99c5…`.
+- **Data.** The six contract-v2 training files and fold manifests of the pilot P trio were copied on the host from `/mnt/nupeb/dprom/capsprom_g3_local_study_v1` and all match the release hashes (`logs/data_SHA256SUMS`, as in pilot T). The only other file under `data/` is the committed `data/README.md`. Nothing was sent from the workstation; no test file was used.
+- **Anchors.** The pilot T plan was copied on the host to `outputs/remote_snapshots/modeling_pilot_t_v1/plan_state.json` and matches `106ebd79…`; `outputs/modeling_pilot_t_v1` is a symbolic link to the pilot T output folder, for `decide` and `norms` only.
+- **Dry check.** `load_pilot` passed; the release check accepted the release; `anchor_units` accepted 18 anchors; `run` without a release was refused ("blocked by the pilot config"); one forward and backward pass of the four corner cells of each base at each lock ran on the GPU in `capsprom-py313-torch2130-cu126` (torch 2.13.0+cu126), each with the contract's parameter count and twice the lock's rate; peak 26 to 198 MiB.
+- **Launch.** `run_py.sh` (`fad67e82…`, checked by hash on the host) started with setsid nohup at 2026-12-05T02:55:09Z (launcher PID 13568). `prepare` wrote the plan with 342 units (`plan_state.json` `273f44e1…`), and the first fold job was training at 02:55:51Z. A boot-time resume row was added to `/mnt/nupeb/dprom/ops/resume_jobs.tsv` (R-448); registry entry `modeling-pilot-y-v1` in `manifests/remote_jobs.json`.
+- **Expected.** About 13 to 18 h (R-607); the order is the plan order, *C. pneumoniae* first and *P. putida* last.
+- **State.** No dataset or split changed. No test partition was read.
