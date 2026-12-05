@@ -1,14 +1,17 @@
 # Search release for configs/efficient_capsprom_dimension_study_v1.yaml (the capsule-dimension
-# search of T0; logs R-629, R-642, R-643, R-645). Once authorized it opens only search_enabled of
+# search of T0; logs R-629, R-642, R-643, R-645, R-646). It opens only search_enabled of
 # that contract, through scripts/run_efficient_local_study.py search --study <contract> --release
 # <this file>. capsprom.recon_global.check_release refuses it while the gate below is false, and
-# refuses any release that opens another gate as well. Draft: pending the owner's authorization.
+# refuses any release that opens another gate as well. Authorized (R-646): search_enabled is open
+# for this release only.
 release:
   name: efficient-capsprom-dimension-study-v1-search-release-v1
-  version: 0.1.0
-  status: draft_pending_owner_authorization
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-05'
+  authorization_source: explicit_owner_instruction "Autorizo" (R-646)
   drafted_on: '2026-12-05'
-  research_log: R-645
+  research_log: R-645, R-646
 
 scope:
   study_contract: configs/efficient_capsprom_dimension_study_v1.yaml
@@ -88,4 +91,4 @@ analysis_after_return: >-
   to the readout contract, written before any refit; nothing here reads a test partition.
 
 execution_gates:
-  search_enabled: false
+  search_enabled: true

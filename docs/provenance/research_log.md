@@ -16334,3 +16334,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Test.** `tests/test_efficient_capsprom_dimension_study_v1.py` checks that the release pins the study and its inherited files, names the contract's host, and opens only `search_enabled`, which `check_release` refuses while the draft is closed.
 - **Still pending.** The owner's authorization; then the snapshot, the dry check, and the launch once stage 2 ends; the readout contract before any refit.
 - **State.** No dataset, split, contract, code, or run changed. No test partition was read.
+
+## R-646 · 2026-12-05 · Capsule-dimension search of the dense base (T0): search release authorized
+
+- **Request (project owner, 2026-12-05, "Autorizo").** Authorization of the search release drafted in R-645.
+- **Release.** `configs/efficient_capsprom_dimension_study_v1_search_release_v1.yaml` moves to version 1.0.0, status `authorized`, with `search_enabled: true` for this release only; no other key changed. With it, `load_efficient_study(...).gate("search_enabled", release)` opens and returns the release hash; the study contract keeps every gate it had (`search_enabled` false there).
+- **Next.** The start condition holds: the run waits for the content-pooling stage 2 run (`sparse-content-stage2-v1`, R-641) to end on the RTX 3060 of bioserver03. Then the snapshot of the commit that holds this release, the data copy on the host, the dry check, the launch, and the registry entry, as the release says.
+- **State.** No dataset, split, contract, code, or run changed. No test partition was read.
