@@ -11,7 +11,8 @@ file is read here.
 
 Contract v2 (configs/capsprom_g3_local_final_v2.yaml, R-539, R-544) refits the same locks
 with F1 and twice each lock's learning rate; `training_adjust` reads that change from the
-contract and applies it to every inner and final fit.
+contract and applies it to every inner and final fit. Contract v3
+(configs/capsprom_g3_local_final_v3.yaml, R-635) adds the learned per-class bias (SB2, R-593).
 """
 
 from __future__ import annotations
@@ -104,7 +105,8 @@ def load_final_stage(contract_path: Path, root: Path, *, check_ledgers: bool = T
 
 
 def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
-    """The engine-config change of `changes_from_v1` (v2, R-539): F1 and a learning-rate factor.
+    """The engine-config change of `changes_from_v1` (v2, R-539): F1 and a learning-rate factor,
+    plus the learned per-class bias when the block has `class_bias` (v3, R-635).
 
     None for a contract without that block (v1). The change is the F1-x2 arm of the F1
     learning-rate pilot (R-538), applied to every inner and final fit.
@@ -119,13 +121,19 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
     if match is None:
         raise ValueError("changes_from_v1.learning_rate must read '<factor> x the lock's learning rate'")
     factor = float(match.group(1))
+    bias = changes.get("class_bias")  # v3 (R-635): SB2 of the symmetry pilot (R-593); absent in v2
+    if bias is not None and str(bias).split()[0] != "learned":
+        raise ValueError("changes_from_v1.class_bias must be learned (SB2)")
 
     from .f1_rate_pilot import arm_capsule
 
     def adjust(config: Any) -> Any:
         if config.model_name != "capsprom_basic":
             raise ValueError("the G3 refit starts from the locked CapsProm")
-        return replace(config, capsule=arm_capsule(config.capsule), learning_rate=config.learning_rate * factor)
+        capsule = arm_capsule(config.capsule)
+        if bias is not None:
+            capsule = replace(capsule, class_bias="learned")
+        return replace(config, capsule=capsule, learning_rate=config.learning_rate * factor)
 
     return adjust
 

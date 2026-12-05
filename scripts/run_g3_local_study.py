@@ -83,7 +83,7 @@ def final(args: argparse.Namespace, root: Path) -> dict[str, object]:
     from capsprom import g3_final
 
     stage = g3_final.load_final_stage(root / args.contract, root)
-    adjust = g3_final.training_adjust(stage.contract)  # None under v1; F1 and the rate factor under v2
+    adjust = g3_final.training_adjust(stage.contract)  # None under v1; F1 and the rate factor under v2, plus SB2 under v3
     if args.stage == "report":
         plan = g3_final.load_or_create_plan(stage)
         if adjust is not None:  # the v2 fits differ from the search by design; no seed-42 check

@@ -16178,3 +16178,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Cost.** At most 750 inner fits before pruning; about 6 to 12 h on bioserver03, rough (the Efficient study ran 603 fits in about 5.7 h on homegpu01, R-450).
 - **Test.** `tests/test_efficient_capsprom_dimension_study_v1.py` checks the pins, that only the two axes differ from the Efficient study, that the ranges cover the pilot Y grid, and that the draft opens nothing.
 - **State.** No dataset, split, gate, or code changed. No test partition was read.
+
+## R-639 · 2026-12-05 · G3 refit v3: driver reads the learned per-class bias
+
+- **Request (project owner, 2026-12-05, "Yes, implement it").** The pending item of R-635: the
+  driver must apply the class bias of the v3 contract.
+- **Change.** `g3_final.training_adjust` reads `changes_from_v1.class_bias`. When it is present,
+  it must read `learned`, and every inner and final fit gets `class_bias: learned` (SB2) after
+  F1 and the rate factor. Any other value is refused. Without the field (v2) nothing changes.
+  The driver already passes the adjust to both stages (R-546).
+- **Tests.** `tests/test_g3_local_final_v3.py` gains four tests:
+  - the v3 adjust is the v2 adjust plus the bias, and the v2 adjust has no bias;
+  - it equals the SB2 arm of the symmetry pilot (`symmetry_pilot.adjust_for("SB2", v2)`);
+  - another `class_bias` value is refused;
+  - the driver passes the bias to the epoch and final stages.
+
+  Only the tests that load the pinned pilot readouts skip where those are absent, so the
+  adjust tests now run on bioserver04 too.
+- **Validation.** On the workstation, 49 focused tests pass: v1, v2, v3 and the symmetry pilot.
+  `ruff check` passes. `make check-remote` on bioserver04: 1,332 passed, 28 skipped, 11 failed
+  and 8 errors. All the failures and errors are in the v2, F1 rate pilot and pilot U tests,
+  which read returned readouts that bioserver04 does not have (R-635). The
+  `test_distributed_execution` failure seen there in R-635 did not recur.
+- **Next.** A bounded epoch-selection release for v3, then its authorization.

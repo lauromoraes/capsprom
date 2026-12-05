@@ -1,17 +1,20 @@
-"""The G3 refit contract v3 draft (R-593, R-635): pins, what it keeps from v2, and its closed gates."""
+"""The G3 refit contract v3 (R-593, R-635): pins, what it keeps from v2, its gates, and its adjust."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 import yaml
 
 from capsprom import g3_final
+from capsprom.models.capsprom import CapsPromConfig
+from capsprom.neural_training import NeuralTrainingConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 V2 = ROOT / "configs/capsprom_g3_local_final_v2.yaml"
 V3 = ROOT / "configs/capsprom_g3_local_final_v3.yaml"
 READOUT = ROOT / "outputs/remote_snapshots/capsprom_symmetry_pilot_v1/readout.json"
-pytestmark = pytest.mark.skipif(
+needs_readouts = pytest.mark.skipif(
     not READOUT.exists(),
     reason="the pinned pilot readouts are returned snapshots, kept on the workstation",
 )
@@ -21,6 +24,7 @@ def _load(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
+@needs_readouts
 def test_stage_loads_with_every_pin_and_the_v2_seeds():
     stage = g3_final.load_final_stage(V3, ROOT, check_ledgers=False)
     assert {"predecessor", "symmetry_choice", "symmetry_choice_readout"} <= set(
@@ -48,6 +52,7 @@ def test_v3_keeps_everything_of_v2_but_the_class_bias():
     )
 
 
+@needs_readouts
 def test_the_symmetry_pilot_proposed_the_adopted_arm():
     import json
 
@@ -56,6 +61,7 @@ def test_the_symmetry_pilot_proposed_the_adopted_arm():
     assert readout["proposed"] == "SB2"
 
 
+@needs_readouts
 def test_only_the_approval_gate_is_open():
     contract = _load(V3)
     assert contract["contract"]["status"] == "design_approved_execution_blocked"
@@ -66,3 +72,58 @@ def test_only_the_approval_gate_is_open():
         g3_final.load_final_stage(V3, ROOT, check_ledgers=False).gate(
             "epoch_selection_enabled", None
         )
+
+
+def _config() -> NeuralTrainingConfig:
+    return NeuralTrainingConfig(model_name="capsprom_basic", capsule=CapsPromConfig(decoder_mode="disabled"),
+                                learning_rate=0.001, batch_size=32, maximum_epochs=2, patience=1, random_seed=1,
+                                validation_fraction=0.2, reconstruction_weight=0.0, checkpoint_path=Path("b.pt"),
+                                state_path=Path("s.json"))  # fmt: skip
+
+
+def test_adjust_adds_the_class_bias_under_v3_only():
+    v3 = g3_final.training_adjust(_load(V3))(_config())
+    v2 = g3_final.training_adjust(_load(V2))(_config())
+    assert v3.capsule.class_bias == "learned" and v2.capsule.class_bias == "none"
+    assert v3 == replace(v2, capsule=replace(v2.capsule, class_bias="learned"))
+
+
+def test_adjust_equals_the_pilot_arm_it_adopts():
+    from capsprom.symmetry_pilot import adjust_for
+
+    assert g3_final.training_adjust(_load(V3))(_config()) == adjust_for("SB2", _load(V2))(_config())
+
+
+def test_adjust_refuses_another_class_bias():
+    contract = _load(V3)
+    contract["changes_from_v1"]["class_bias"] = "none"
+    with pytest.raises(ValueError, match="class_bias"):
+        g3_final.training_adjust(contract)
+
+
+@needs_readouts
+@pytest.mark.parametrize(
+    "stage, fit", [("epochs", "recon_inner_fit"), ("final", "recon_final_fit")]
+)
+def test_the_driver_passes_the_v3_adjust_to_every_fit(monkeypatch, stage, fit):
+    from scripts.run_g3_local_study import main
+
+    captured: dict = {}
+    real = g3_final.load_final_stage
+    monkeypatch.setattr(
+        g3_final, "load_final_stage", lambda path, root: real(path, root, check_ledgers=False)
+    )
+    monkeypatch.setattr(g3_final.FinalStage, "gate", lambda self, gate, release: "release-sha")
+    monkeypatch.setattr(g3_final, "prepare", lambda stage, root: None)
+    plan = {"contract_sha256": "c", "jobs": [], "test_partitions_read": False}
+    for name in ("recon_inner_fit", "recon_final_fit"):
+        monkeypatch.setattr(
+            g3_final, name, lambda stage, root, name=name, **kw: captured.setdefault(name, kw)
+        )
+    monkeypatch.setattr(g3_final, "run_epoch_selection", lambda stage, fit, **kw: plan)
+    monkeypatch.setattr(g3_final, "run_final_fits", lambda stage, fit, **kw: plan)
+    main(
+        ["final", "--contract", str(V3.relative_to(ROOT)), "--stage", stage, "--device", "cpu"],
+        root=ROOT,
+    )
+    assert captured[fit]["adjust"](_config()).capsule.class_bias == "learned"
