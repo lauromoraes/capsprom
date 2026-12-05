@@ -52,6 +52,12 @@ Override the interpreter with `make check PYTHON=...` when needed.
   copy is the scratch folder `~/workspace/capsprom-check`, and files deleted locally
   are deleted there. Override with `CHECK_REMOTE_HOST`, `CHECK_REMOTE_DIR`,
   `CHECK_REMOTE_PYTHON`, `CHECK_REMOTE_DATA`, and `PYTEST_WORKERS`.
+  `bioserver02` (8 cores, no GPU) is a second CPU host, added 2026-12-05. Its glibc 2.27
+  cannot load the torch, xgboost, and pyarrow wheels of the lock, so Python runs in the
+  Docker image `capsprom-py313:lock` (built from `requirements/lock-py313.txt`, freeze
+  equal to the lock) through the wrapper `/home/lauro/dprom/bin/python`:
+  `CHECK_REMOTE_HOST=bioserver02 CHECK_REMOTE_PYTHON=/home/lauro/dprom/bin/python make check-remote`.
+  The same wrapper runs CPU scripts there; keep work under `~/dprom`.
   When the host does not answer within 10 s, refuses the copy, or drops the
   connection, the script says so and runs `make check` on the workstation at low
   priority with `CHECK_LOCAL_WORKERS` workers (default 4), so the command never fails

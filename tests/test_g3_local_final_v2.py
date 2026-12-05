@@ -14,6 +14,12 @@ from scripts.run_g3_local_study import main
 ROOT = Path(__file__).resolve().parents[1]
 V1 = ROOT / "configs/capsprom_g3_local_final_v1.yaml"
 V2 = ROOT / "configs/capsprom_g3_local_final_v2.yaml"
+# Pilot readouts v2 pins; git-ignored, so absent on remote check hosts.
+needs_snapshots = pytest.mark.skipif(
+    not all((ROOT / "outputs/remote_snapshots" / p / "readout.json").exists()
+            for p in ("capsprom_stem_norm_pilot_v1", "capsprom_f1_rate_pilot_v1")),
+    reason="the returned pilot readouts are not on this machine",
+)  # fmt: skip
 
 
 def _load(path: Path) -> dict:
@@ -27,6 +33,7 @@ def _config() -> NeuralTrainingConfig:
                                 state_path=Path("s.json"))  # fmt: skip
 
 
+@needs_snapshots
 def test_stage_loads_with_every_pin_and_the_v1_seeds():
     stage = g3_final.load_final_stage(V2, ROOT, check_ledgers=False)
     inherits = stage.contract["inherits"]
@@ -35,6 +42,7 @@ def test_stage_loads_with_every_pin_and_the_v1_seeds():
     assert stage.seeds == g3_final.load_final_stage(V1, ROOT, check_ledgers=False).seeds
 
 
+@needs_snapshots
 def test_a_changed_pin_is_refused(tmp_path):
     contract = _load(V2)
     contract["inherits"]["rate_choice_readout_sha256"] = "0" * 64
@@ -65,6 +73,7 @@ def test_v2_keeps_everything_of_v1_but_the_declared_changes():
     assert (v2["plan"]["inner_fits"], v2["plan"]["final_fits"]) == (v1["plan"]["inner_fits"], v1["plan"]["final_fits"])
 
 
+@needs_snapshots
 def test_only_the_approval_gate_is_open():
     assert _load(V2)["execution_gates"] == {"owner_contract_approval": True, "epoch_selection_enabled": False,
                                             "final_fits_enabled": False, "test_evaluation_enabled": False}  # fmt: skip
@@ -101,6 +110,7 @@ def _wire(monkeypatch, captured):
     monkeypatch.setattr(g3_final, "run_final_fits", lambda stage, fit, **kw: plan)
 
 
+@needs_snapshots
 @pytest.mark.parametrize("stage, fit", [("epochs", "recon_inner_fit"), ("final", "recon_final_fit")])
 def test_the_driver_passes_the_v2_adjust_to_every_fit(monkeypatch, stage, fit):
     captured: dict = {}
@@ -113,12 +123,14 @@ def test_the_driver_passes_the_v2_adjust_to_every_fit(monkeypatch, stage, fit):
     assert captured[fit]["adjust"] is None
 
 
+@needs_snapshots
 def test_the_driver_refuses_test_scoring_under_v2(monkeypatch):
     _wire(monkeypatch, {})
     with pytest.raises(ValueError, match="same adjust"):
         main(["final", "--contract", str(V2.relative_to(ROOT)), "--stage", "test", "--device", "cpu"], root=ROOT)
 
 
+@needs_snapshots
 def test_final_release_draft_targets_v2_and_opens_only_final_fits_once_authorized(tmp_path):
     path = ROOT / "configs/capsprom_g3_local_final_v2_final_release_v1.yaml"
     release, contract = _load(path), _load(V2)

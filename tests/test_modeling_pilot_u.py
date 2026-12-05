@@ -48,10 +48,18 @@ RULES = {"runner_contract_version": 7, "device": "cpu", "maximum_epochs": 50, "p
 LOCK = {"convolution_filters": 32, "convolution_kernel": 9, "primary_channels": 3, "primary_dim": 8,
         "primary_kernel": 9, "primary_stride": 2, "routing_iterations": 2, "routing_gradient_mode": "full",
         "learning_rate": 0.001, "batch_size": 16}  # fmt: skip
+# Returned pilot outputs the contract pins; git-ignored, so absent on remote check hosts.
+SNAPSHOTS = [ROOT / "outputs/remote_snapshots" / p for p in ("modeling_pilot_r_v1/decide.json",
+             "capsprom_stem_norm_pilot_v1/readout.json", "capsprom_f1_rate_pilot_v1/readout.json")]  # fmt: skip
+needs_snapshots = pytest.mark.skipif(
+    not all(p.exists() for p in SNAPSHOTS), reason="the returned pilot snapshots are not on this machine"
+)
 
 
 @pytest.fixture(scope="module")
 def pilot():
+    if not all(p.exists() for p in SNAPSHOTS):
+        pytest.skip("the returned pilot snapshots are not on this machine")
     return load_pilot(CONFIG, ROOT)
 
 
@@ -88,6 +96,7 @@ def test_each_arm_is_the_lock_with_the_training_changes_and_its_model(pilot, arm
             assert (model.digit_capsules.beta is not None) == (arm == "U2")
 
 
+@needs_snapshots
 def test_load_refuses_a_changed_rate(tmp_path):
     config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     config["design"]["datasets"][0]["learning_rate"] *= 1.5

@@ -12,8 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "configs/capsprom_f1_rate_pilot_v1.yaml"
 CONTRACT = yaml.safe_load(PATH.read_text(encoding="utf-8"))
 RULE = CONTRACT["decision_rule"]
+# The stem pilot readout the contract pins; git-ignored, so absent on remote check hosts.
+needs_snapshot = pytest.mark.skipif(
+    not (ROOT / "outputs/remote_snapshots/capsprom_stem_norm_pilot_v1/readout.json").exists(),
+    reason="the returned stem pilot readout is not on this machine",
+)
 
 
+@needs_snapshot
 def test_pins_arms_and_sizes_load():
     pilot = load_pilot(PATH, ROOT)
     assert pilot.arms == ARMS and len(pilot.locks) == 6
@@ -22,6 +28,7 @@ def test_pins_arms_and_sizes_load():
     assert not set(design["seeds"]) & set(range(42, 52))  # new seeds, not the stem pilot's
 
 
+@needs_snapshot
 def test_gates_are_closed_and_training_needs_a_release():
     assert CONTRACT["execution_gates"] == {
         "owner_design_approval": True, "training_enabled": False, "test_evaluation_enabled": False}
@@ -44,6 +51,7 @@ def test_adjust_sets_f1_and_the_rate_factor():
         adjust_for("F1-x3")
 
 
+@needs_snapshot
 def test_the_arm_fit_builds_from_the_contract(tmp_path):
     pilot = load_pilot(PATH, ROOT)
     dataset = next(iter(pilot.locks))
