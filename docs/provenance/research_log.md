@@ -16439,3 +16439,35 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Tests.** `tests/test_dimension_readout.py`, on a synthetic D lock record built from the R-450 record (one dataset identical, one smaller, one at d_in 16 and d_out 32): the pending refusal, loading and R5, a count mismatch, the readings and screen summaries, the degenerate rates on a synthetic ledger, and a unit run with a stub fit (the trial carries its `output_dim`; a completed unit reruns nothing). `norms` is not covered by a test: it needs trained checkpoints, and its measurement is pilot Y's. `make check-remote` on bioserver04: ruff clean, 1,352 passed.
 - **Still pending.** The search (release R-646, waiting for the GPU), the D lock fields in a new version of the readout contract, and an authorized readout release.
 - **State.** No dataset, split, contract, or run changed. No test partition was read.
+
+## R-652 · 2026-12-05 · Motif-capsule prototype: d_out sweep of the class heads (pilot Y saturation hypothesis)
+
+- **Request (project owner, 2026-12-05, "Rodar a varredura de d_out no bioserver04").** Test whether the chance-level heads of R-623 fail through squash saturation that depends on the capsule dimension, as pilot Y found for T3 on project data (R-626), or through a dead squash and dilution.
+- **Run.** The setup of R-644 (dilated motif layer, window 9, dilation 4; synthetic spacing benchmark), with heads T3, the plain mean (R2), and C10, class-capsule dimension d_out in {4, 8, 16, 32} (8 is the prototype's), seeds 0 to 4, 30 epochs: 60 fits on bioserver04, code `aeb6cce`, one thread per fit, script `dout_sweep.py` (SHA-256 `108a8025…`). Each epoch records validation accuracy and the class-capsule norm before the squash (median; share above 4.36, output length above 0.95, "saturated"; share below 0.3, output length below 0.083, "dead"), support, and row distance. Script and traces: `outputs/motif_spacing_benchmark_v1/diagnosis/dout_sweep/` (not committed). Accuracy is read at epoch 30; no epoch was chosen on validation.
+- **Result.**
+
+  | Head | d_out 4 | d_out 8 | d_out 16 | d_out 32 |
+  |---|---|---|---|---|
+  | T3 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 |
+  | Plain mean | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 |
+  | C10 | 5 of 5 | 4 of 5 | 3 of 5 | 4 of 5 |
+
+  (Fits above 0.8 accuracy at epoch 30; every other fit ends between 0.49 and 0.52.)
+  - T3 and the plain mean fail at every d_out with a dead squash, never a saturated one: the pre-squash norm starts at 0.02 to 0.06 (median per cell) and training lowers it to 0.00 to 0.02; its peak over the 30 epochs stays below 0.2; the dead share is 1.0 and the saturated share 0 in every fit at epoch 30; the pooling map is the same for every row (row distance 0.00).
+  - C10 learns in 16 of 20 fits with no trend in d_out; in the learned fits the median pre-squash norm ends near 1 (0.96 to 1.07).
+  - Three of the four C10 failures are saturated collapses: pre-squash norm 19 to 41, saturated share 1.0, a nearly fixed map (row distance 0.00 to 0.47, support 33 to 42), one each at d_out 8, 16, and 32. The fourth (d_out 16, seed 1) is dead (norm 0.002) with a content-dependent map. The d_out 8 cell reproduces R-644 at epoch 30 seed for seed, so the fixed-map failure of seed 3 there is this saturated collapse.
+- **Concordant measurement (side session, not an R-entry).** A forked session measured the pre-squash norm of the six R-623 heads at d_out 8 (seeds 0 to 2, 15 epochs, code `cf15e38`, bioserver04, `/mnt/data/dprom/motif_head_norms_cf15e38/out.jsonl`): T3, the plain mean, C9, and C12 fall from 0.05–0.12 to 0.002–0.06 (dead, never saturated); C8 saturates in seeds 0 and 1 (norm 14 to 24) and dies in seed 2; C10 rises to about 1 where it learns. It also gives 0.983 for C10 seed 0 at epoch 15, as R-644 did on both hosts, against 0.927 in R-623 on the workstation, so that gap most likely comes from host numerics rather than from the script (not verified).
+- **Reading.** For this prototype the saturation hypothesis does not explain T3 and the plain mean: with motif capsules as inputs both heads are driven to zero output, consistent with dilution of the single informative input among 176 (R-623), and d_out from 4 to 32 does not change that. Saturation is real but belongs to the content heads: C10's rare failure mode (3 of 20, no dependence on d_out here) and C8's usual one. This does not test pilot Y's finding on project data, where the inputs are primary capsules and the d_in-to-d_out ratio differs.
+- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
+
+## R-654 · 2026-12-05 · Motif-capsule prototype: max-pose routing and shortcut class layers
+
+- **Request (project owner, in a forked side chat, 2026-12-05, "Sim, rodar a comparação", then "Sim, copiar e enviar para a sessão original").** Compare other class layers on the dilated motif layer of R-621; the side chat ran it and this session logs it.
+- **Run.** `MotifCapsNet` with window 9, dilation 4 (38 nt), `nonlinearity="exp"` in the primary and motif layers, softmax pooling, no position factor; the synthetic spacing benchmark of R-346 as in R-623; seeds 0 to 2, 15 epochs, Adam 0.01; workstation CPU in WSL. `motif_caps.py` unchanged; the two new arms are subclasses in the script. Script and results: `outputs/motif_spacing_benchmark_v1/diagnosis/heads.py` (SHA-256 `3842cccc…`) and `heads.jsonl` (not committed).
+- **Arms and validation accuracy (seeds 0, 1, 2).**
+  - Max pose: for each motif type, the pose at its longest position; dynamic routing (3 iterations) of these 4 poses to the 2 class capsules. 0.981, 0.991, 0.985.
+  - Shortcut: the built-in class layer with `gain_init=0` plus a `Linear(4, 1)` on the maximum over positions of each motif type's length, added to the logit. 0.994, 0.993, 0.981; the same trained models with the shortcut switched off at evaluation only: 0.915, 0.986, 0.988.
+  - C10 head (cosine logit, learned query, sum over sqrt(k)): 0.500, 0.500, 0.500.
+  - Reference, the split test of R-621 (max over positions + linear): 0.993, 0.992, 0.964.
+- **Reading.** Selecting the strongest pose per motif type before routing removes the blocker, with the decision still made by capsule routing (3 of 3 seeds). With the shortcut, the built-in class layer classifies on its own after training, which it never did without it; the likely mechanism (not measured) is that the shortcut gives the early gradient through which the motif layer learns, as in hypothesis 3 of R-617, rather than a fix of the pooling. C10 fails in all three seeds here, against 9 of 10 in R-644; the runs differ in the motif-layer nonlinearity (`exp` here, the Hinton squash in R-644), so that difference is the first candidate cause, but it was not tested.
+- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
