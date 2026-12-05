@@ -15539,3 +15539,12 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Not done.** The readout leaves out best epoch and seconds per fit per arm, and late starts of the residual arms. It never ran on real plans or real validation rows.
 - **Pending.** Owner approval of the contract; a release for homegpu01 and a dry data check there.
 - **State.** Nothing was approved or run. No release, gate, dataset, or split changed. No test partition was read.
+
+## R-607 · 2026-12-05 · Capsule dimension pilot (pilot Y): cost estimate from pilot T fit times
+
+- **Request (project owner, 2026-12-04, "Atualize a estimativa de custo do piloto Y").**
+- **Source.** The finished pilot T run on bioserver03 (270 of 270 fold jobs, exit code 0, read at 2026-12-05 00:22 UTC). Seconds per fit are the gaps between consecutive `result.json` files of its single GPU queue, so plan writes and MLflow logging are included.
+- **Measured means (T0 / T3, 15 fits each).** C. pneumoniae 13.4 / 18.4 s; E. coli σ70 21.6 / 25.3 s; P. putida KT2440 34.2 / 56.7 s.
+- **Estimate.** 285 fits per base and dataset at those means: 2.5 + 3.7 + 7.2 = 13.4 h at the anchor dimensions; about 13 to 18 h, rough, allowing for the larger vote tensors of cells with d_in or d_out of 16 or 32. It replaces the 20 to 28 h drawn from the 36 to 45 s per fit assumed for pilot T.
+- **Changed.** `configs/modeling_pilot_y_v1.yaml` `design.cost_estimate` and its research log list (still a draft, no state file); `specs/sparse_capsprom_proposal.md` section 12.
+- **State.** Nothing was approved or run. The pilot T plan is not yet pinned. No test partition was read.

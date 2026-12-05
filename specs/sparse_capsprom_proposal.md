@@ -167,7 +167,7 @@ grid (about 20 cells per base) is not proposed for the pilot.
 **Superseded by the owner's choice (R-601):** the pilot runs the full grid, `d_in` in
 {4, 6, 8, 11, 16} × `d_out` in {4, 8, 16, 32}, 20 cells per base. The lock cell (`d_out` 16) reuses
 the T0 and T3 jobs of pilot T after an equivalence check, so 19 new cells per base and dataset,
-1,710 fold jobs, about 20 to 28 h on bioserver03, rough (`configs/modeling_pilot_y_v1.yaml`).
+1,710 fold jobs, about 13 to 18 h on bioserver03 at the fit times measured in pilot T, rough (R-607) (`configs/modeling_pilot_y_v1.yaml`).
 The one-factor sweeps above are read from the grid's row and column through the anchor.
 
 Everything else stays at the base lock: stem, `C`, primary kernel and stride, learning rate,

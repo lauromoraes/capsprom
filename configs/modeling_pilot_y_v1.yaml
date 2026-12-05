@@ -11,7 +11,7 @@ contract:
   version: 0.1.0
   status: draft
   drafted_on: '2026-12-04'
-  research_log: R-274, R-483, R-590, R-594, R-596, R-600, R-601, R-605
+  research_log: R-274, R-483, R-590, R-594, R-596, R-600, R-601, R-605, R-607
   specification: specs/sparse_capsprom_proposal.md (section 4a)
   confirmatory_use_enabled: false
   state_file: none
@@ -101,9 +101,12 @@ design:
   fits: 1710  # 114 cells x 3 seeds x 5 folds
   reused_fits: 90  # the T0 and T3 jobs of pilot T
   cost_estimate: >-
-    1,710 fits; at the 36 to 45 s per fit assumed for pilot T, about 17 to 22 h, more where d_in
-    or d_out is 16 or 32 on the large per-capsule-vote sets: about 20 to 28 h on one RTX 3060,
-    rough. The seconds per epoch of the pilot T run and the first units of the release replace it.
+    1,710 fits, 285 per base and dataset. Pilot T measured on bioserver03 (RTX 3060) a mean of
+    13 and 18 s per fit for T0 and T3 on C. pneumoniae, 22 and 25 s on E. coli sigma70, and 34
+    and 57 s on P. putida KT2440 (gaps between consecutive result files, overhead included).
+    At the anchor dimensions that gives 2.5 + 3.7 + 7.2 = 13.4 h. Cells with d_in or d_out of 16
+    or 32 carry larger vote tensors, mostly on P. putida: about 13 to 18 h, rough. The
+    timing.json files of the first units replace this estimate.
   host:
     all_datasets: bioserver03 (RTX 3060), the host of the anchors, environment capsprom-py313-torch2130-cu126
     device: cuda
