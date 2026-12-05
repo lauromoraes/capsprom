@@ -410,7 +410,6 @@ the thesis:
 | transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, figure nomenclature, and float files with continued captions done (compiled in a test document, not yet inserted in a chapter); set variables and Greek letters in italic as in the text (now upright); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
 | `promoter_dl_pipeline` | removed from chapter 7, where the model construction figure replaces it (it showed stratified folds and the fixed benchmark split, and printed at about 3.5 pt); rebuild on `schematic_svg.py` only if a generic overview is wanted again |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
-| `motif_capsule_pilot` | architecture panel: capsule outline, bold vectors through `mt()`, and the block geometry of the reference architecture figure before it enters the thesis |
 
 ## Quality Check
 
