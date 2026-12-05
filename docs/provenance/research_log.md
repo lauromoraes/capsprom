@@ -16097,3 +16097,49 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Reading.** Collapse comes with saturation in both families, including the normalized pooling of T3. Saturation is close to necessary for collapse but not sufficient without F1: 62 saturated folds did not collapse, mostly at twice the rate and 53 of them under N0. Under F1 no fold saturated or collapsed. This supports the M-20c caveat that normalized pooling does not exempt an arm once the capsule dimensions move (R-626).
 - **Limits.** Pilot Y has no per-fold measure; the stem pilot uses the median as a proxy for the share; both read the best checkpoint only, so they show association, not order.
 - **State.** No contract, code, dataset, or split changed. The script is not in the repository.
+
+## R-637 · 2026-12-05 · Capsule symmetry-breaking pilot: the learned per-class bias (SB2) does not shift the predicted positive fraction
+
+- **Request (project owner, 2026-12-04, side chat, "Confira a fração prevista positiva do SB2").**
+  Check directly whether the learned per-class bias of SB2 (R-578, R-593) biases predictions
+  toward one class.
+- **Inputs.** On bioserver03, read only: the 1,050 fold `state.json` histories of
+  `/mnt/nupeb/dprom/capsprom_symmetry_pilot_v1` (validation folds of train(D)). No test file,
+  no training.
+- **Measure.** At each fold's best-MCC epoch: `validation_predicted_positive_fraction` minus
+  the true positive fraction of its validation fold, (TP + FN) / n.
+
+  | Arm | Median gap | Mean gap | Folds with gap above 0.05 in absolute value |
+  |---|---|---|---|
+  | SB0 | −0.0095 | −0.0179 | 65 of 350 |
+  | SB1 | −0.0112 | −0.0178 | 73 of 350 |
+  | SB2 | −0.0095 | −0.0188 | 74 of 350 |
+
+  - The per-set median gaps of SB2 follow SB0:
+    - H. pylori: −0.004 against −0.009;
+    - S. typhimurium: +0.002 against −0.002;
+    - C. pneumoniae: +0.023 against +0.027;
+    - A. baumannii: −0.006 against −0.004;
+    - C. glutamicum: 0.000 against 0.000;
+    - B. amyloliquefaciens: −0.032 against −0.027;
+    - P. putida: −0.099 against −0.101.
+  - At epoch 1 almost every fold predicts a single class in every arm (SB0 347, SB1 349,
+    SB2 344 of 350).
+- **Reading.** The bias does not move the predicted positive fraction. The small deficit of
+  positives is the same in every arm, including the anchor, so it belongs to the sets and
+  locks. P. putida under-predicts positives by about 0.10 in all arms. The bias does not
+  change the single-class first epoch; it shortens the epochs that follow.
+- **Fold-paired test (same request, owner "Faça o teste pareado fold a fold").** The 350 cells
+  (set, seed, fold) are paired across arms; the same files were read on the host.
+
+  | Contrast | Signed difference, median / mean | Wilcoxon p | Absolute-gap difference, mean | Wilcoxon p | Beyond 0.05 only in arm / only in SB0 | Exact McNemar p |
+  |---|---|---|---|---|---|---|
+  | SB2 − SB0 | 0.0000 / −0.0009 | 0.55 | +0.0007 | 0.72 | 17 / 8 | 0.11 |
+  | SB1 − SB0 | 0.0000 / +0.0001 | 0.72 | +0.0006 | 0.44 | 17 / 9 | 0.17 |
+
+  - Per set, SB2 against SB0: no set differs, with p between 0.32 and 0.83. The largest median
+    difference is −0.009 (B. amyloliquefaciens).
+  - The 74 against 65 folds beyond 0.05 become 17 against 8 when paired. This leans toward SB2
+    but is not significant and has no set pattern.
+  - No correction for multiple comparisons; no p is near 0.05.
+- **Limits.** No contract, release, gate, dataset or split changed. Not committed.
