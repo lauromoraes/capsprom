@@ -16744,3 +16744,11 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Open question for the owner.** `inputs.specification_file_sha256` (`6eec16d6…`) names the proposal as drafted in R-665; the D3 status lines of R-666 changed it before the approval of R-667, and section 3.7 (R-676) was added since. Sections 3.3 to 3.5 are unchanged. Recommended, as for pilot V (R-673): accept the pin as documentation; the contract test does not check it.
 - **Not yet.** The code gate is not opened: that needs the owner, and the execution gate needs a go-ahead for the 30 CPU fits on bioserver04. Fit time was not measured.
 - **State.** No contract, gate, release, dataset, or run changed. Nothing was trained beyond the one-epoch test fit on 60 synthetic rows.
+
+## R-678 · 2026-12-05 · PGCaps synthetic stage: the stale specification pin is accepted as documentation
+
+- **Decision (project owner, 2026-12-05, "Aceite como está").** `inputs.specification_file_sha256` of `configs/pgcaps_synthetic_stage_v1.yaml` (`6eec16d6…`) names the proposal as drafted in R-665; the D3 status lines (R-666) and section 3.7 (R-676) changed it since (`2e39475c…` at commit `6041133`).
+  - The contract stays at version 0.1.0 as approved (R-667).
+  - The pin is read as documentation of the design the owner approved; the runner and the contract test do not check it (R-677).
+  - Sections 3.3 to 3.5 of the proposal, which the contract implements, are those of the pinned version.
+- **State.** No contract, gate, release, dataset, or run changed.
