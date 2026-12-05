@@ -1,0 +1,141 @@
+# Refit of the 36 G3 locks under F1 at twice the lock learning rate, with a learned per-class
+# bias on the class capsules (SB2): per-seed epoch selection and final fits, as in
+# configs/capsprom_g3_local_final_v2.yaml, with one more training change and nothing else.
+# The v2 epoch stage removed the collapses and the long late-start tails of v1 but left a
+# plateau of 6 to 8 epochs on four sets (R-576). The capsule symmetry-breaking pilot showed that
+# SB2 removes most of that plateau without a validation MCC drop beyond 0.01 (R-593). This
+# version supersedes v2, whose epoch selection was never followed by final fits. Approved (R-635): nothing
+# runs until a release opens a gate.
+contract:
+  name: capsprom-g3-local-final-v3
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-05'
+  approved_on: '2026-12-05'
+  approved_by: project_owner
+  approval_log: R-635 ("Approve it")
+  research_log: R-576, R-578, R-593, R-635
+  experiment: E3
+  setting: local
+  group: G3
+  executes: configs/capsprom_g3_local_study_v1.yaml (final_fits block), with the three changes below
+  supersedes: configs/capsprom_g3_local_final_v2.yaml
+  confirmatory_use_enabled: false
+
+inherits:
+  study_contract: configs/capsprom_g3_local_study_v1.yaml
+  study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  predecessor: configs/capsprom_g3_local_final_v2.yaml
+  predecessor_sha256: 741890557db76e2bc72f49c515393582ce5de8a53cf33b99601d993584720724
+  stem_choice: configs/capsprom_stem_norm_pilot_v1.yaml
+  stem_choice_sha256: d6bbcc24b7b1cdb153c5356d15de5bd19ddbbaa2b3b6efe130150b5870f7fac9
+  stem_choice_readout: outputs/remote_snapshots/capsprom_stem_norm_pilot_v1/readout.json
+  stem_choice_readout_sha256: df0633e7eb75a3ca600657c655f718b592a918777fb207586fcb6cbe7b424bfe
+  rate_choice: configs/capsprom_f1_rate_pilot_v1.yaml
+  rate_choice_sha256: affd4175cf9db6aef1f7535f7e4b9c06354b8bbbac2b63e88809d6bf1686cf23
+  rate_choice_readout: outputs/remote_snapshots/capsprom_f1_rate_pilot_v1/readout.json
+  rate_choice_readout_sha256: 04ebc213fae6badcc60cbdeace62935b3a0b54a196bf1247697ce5eccae1ac72
+  symmetry_choice: configs/capsprom_symmetry_pilot_v1.yaml
+  symmetry_choice_sha256: 213d53794c7089abb2e05da5fc0f05edc1a8c8e56bf20ab218348b353e871c69
+  symmetry_choice_readout: outputs/remote_snapshots/capsprom_symmetry_pilot_v1/readout.json
+  symmetry_choice_readout_sha256: 5df7a9b9f4801507d886578abed728f283dff9d670dc1dacdc13c824a56e3442
+
+changes_from_v1:  # applied to every inner and final fit through the engine config, as in the symmetry pilot
+  vote_scaling: inverse_sqrt (F1, R-485)
+  learning_rate: 2 x the lock's learning rate (F1-x2, R-538)
+  class_bias: learned (SB2, R-593); a per-class, per-dimension bias added to the coupled sum of the class capsules, initialized normal with standard deviation 0.1 from the run seed; 32 parameters more on every lock
+  unchanged: locks, every other hyperparameter, data, inner folds, seeds, epoch rule, maximum epochs, patience, final-fit strategy
+
+changes_from_v2: class_bias only; the v2 epoch selection is not reused, since every inner fit changes
+
+locks:
+  source: the 36 dataset entries of the lock record (rule B of M-17, delta 0.01, R-304)
+  configuration_per_dataset: the lock config of its entry, built through recon_global.model_contract("capsprom", config, training); the fixed axes of the frozen space apply, then the changes above
+  batch_size: from the lock config, as in the search
+  not_retuned: >-
+    The locks were selected under R0 at the lock rate, without the class bias. They are kept as
+    they are; a new search was the alternative the owner set aside (R-539).
+  changes_allowed: none; a different lock needs a new lock record and a new version of this contract
+
+data:
+  datasets: all 36 of the training contract, in its order (30 primary, 6 sensitivity reported apart)
+  inner_folds: [0, 1, 2, 3, 4]
+  training_rows: the materialized contract-v2 training file of each dataset, checked against the materialization record before the first fit
+  test_partitions_read: false
+
+epoch_selection:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # run seeds of the study and training contracts, as in v1 and v2
+  unit: one dataset, its lock, one seed
+  fits: 5 inner folds, each training on the other four folds and validating on its own, with the training path of the search (recon_global.ReconFit) and the changes above
+  maximum_epochs: 50
+  patience: 15
+  rule: lower_median_fold_best_epoch of the five folds (rule A; kept against the max in R-491)
+  checkpoints: each fold's best-MCC checkpoint is kept, for sensitivity C
+  v2_comparison: >-
+    Descriptive only: per dataset, the late-start and collapse counts, the folds below MCC 0.2
+    at their rule A epoch, and the median fold best epoch against v1 and v2, with the
+    definitions of R-576. Nothing is selected from it.
+
+final_fits:
+  unit: one dataset, its lock, one seed
+  strategy: A, primary; the lock trained on all training rows for the selected epoch count, keeping the weights of the last epoch (neural_training.run_fixed_epoch_training), with the changes above
+  sensitivity_c: >-
+    The mean positive score of the five fold checkpoints of the same seed (R-189). It trains
+    nothing here; it is computed at test evaluation from the kept checkpoints.
+  validation_data: none
+
+plan:
+  inner_fits: 1800 (36 datasets x 10 seeds x 5 folds)
+  final_fits: 360 (36 datasets x 10 seeds)
+  total_fits: 2160
+  order: dataset order of the training contract, then seed, then fold; the final fit of a dataset and seed follows its five folds only once its release is open
+  resume: a plan state rewritten atomically after each fit; a rerun skips completed fits
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (protocol v6 failure types, R-121)
+
+cost_estimate:
+  epoch_selection: >-
+    about 12 to 15 h on one RTX 3060, rough: the v2 epoch stage took 14 h 16 min (R-576); SB2
+    should shorten the plateau sets slightly, and the bias adds negligible compute
+  final_fits: about 2 h, rough
+
+execution:
+  host: bioserver03
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_local_final_v3 (a new snapshot; the training files and ledgers are copied from the search run folder and checked against the materialization and lock records)
+  output_root: outputs/capsprom_g3_local_final_v3
+  tracking_uri: sqlite:///outputs/capsprom_g3_local_final_v3/mlflow.db
+  policy: configs/capsprom_remote_usage_policy_v4.yaml
+  gpu_sharing: never with another run
+  returned_to_workstation: the plan state, the stage report, the per-fold state files and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+
+inference:
+  scope: none here; test evaluation of the E3 contrast needs its own contract step, gate, and release. The test step stays closed until these fits exist (R-442).
+
+owner_answers:  # the proposed defaults, accepted with the approval (R-635)
+  seeds: >-
+    The run seeds of v1 and v2. The symmetry pilot used seeds 62 to 71, so its outcome was not
+    measured on these seeds. Seeds fix only initial weights, batch order and the bias draw,
+    never a partition or a test row.
+  v2_outputs: >-
+    The v2 epoch-selection outputs (about 32 GB of fold checkpoints) stay on bioserver03,
+    marked superseded; the v2 final-fit release draft is withdrawn and never authorized.
+  pending_pilots: >-
+    The refit does not wait for the other pilots of the global line or the architecture
+    proposals; a later change adopted for local G3 needs another successor of this contract.
+
+pending:
+  - the driver change, with tests, that reads class_bias from changes_from_v1 into the engine config
+  - an authorized bounded release for each gate below
+
+execution_gates:
+  owner_contract_approval: true
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

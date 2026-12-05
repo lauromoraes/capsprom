@@ -16034,3 +16034,44 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Release.** `configs/sparse_content_stage2_v1_release_v1.yaml` opens training only, for 630 inner-fold fits on bioserver03 (RTX 3060, free at release), run folder `/mnt/nupeb/dprom/sparse_content_stage2_v1`, the six contract-v2 training files of pilot T copied on the host from the G3 study copy; then `content` and `decide` on the host. No test partition is read.
 - **Validation.** The stage 1 and stage 2 tests on bioserver04 (34 passed), including the release check; the full suite ran in R-633.
 - **Launch.** From the commit of this entry; the registry entry follows.
+
+## R-635 · 2026-12-05 · G3 refit v3: contract drafted and approved with the learned per-class bias (SB2)
+
+- **Request (project owner, 2026-12-05, "Yes, draft v3").** After the capsule symmetry-breaking
+  pilot proposed SB2 (R-593), draft the refit successor that adopts it. The owner approved
+  the draft the same day ("Approve it").
+- **Contract.** `configs/capsprom_g3_local_final_v3.yaml` 0.1.0, status
+  `design_approved_execution_blocked`; only `owner_contract_approval` is open.
+  - It is v2 (R-539, R-544) with one more training change in every inner and final fit:
+    `class_bias` learned (SB2). That is a per-class, per-dimension bias on the coupled sum of the
+    class capsules, initialized normal with standard deviation 0.1 from the run seed. It adds 32
+    parameters to every lock.
+  - It keeps F1 and twice the lock rate, and everything else of v2: the locks, data, inner
+    folds, seeds, rule A, 50 epochs with patience 15, strategy A, and 1,800 + 360 fits.
+  - It pins v2 as predecessor (`74189055…`), all the v2 pins, the symmetry pilot contract
+    (`213d5379…`) and its readout (`5df7a9b9…`).
+  - The v2 epoch selection is not reused, since every inner fit changes.
+  - Host bioserver03, a new run folder `/mnt/nupeb/dprom/capsprom_g3_local_final_v3`, under
+    remote usage policy v4. Estimate: about 12 to 15 h for the epoch stage and 2 h for the
+    final fits, rough.
+  - The descriptive comparison after the epoch stage adds v2 to v1 and counts the folds still
+    below MCC 0.2 at their rule A epoch (R-576).
+- **Owner answers (the proposed defaults, accepted with the approval).**
+  - Seeds: the v1 and v2 run seeds. The pilot measured SB2 on seeds 62 to 71, not on these.
+  - v2 outputs: the epoch-selection outputs stay on bioserver03, marked superseded. The v2
+    final-fit release draft (R-576) is withdrawn and never authorized.
+  - The refit does not wait for other pilots.
+- **Validation.** The 4 tests of `tests/test_g3_local_final_v3.py` pass on the workstation, and they check:
+  - that the stage loads with every pin;
+  - that v3 equals v2 except for the class bias and the new pins;
+  - that the pinned readout proposed SB2;
+  - that only the approval gate is open.
+
+  They skip where the returned pilot readouts are absent, as on bioserver04 and CI. `make
+  check-remote` fails on bioserver04 for the same reason in tests outside this change: the
+  v2, F1 rate pilot and pilot U tests read those readouts unguarded. One more failure, in
+  `test_distributed_execution`, is unrelated to the refit and was not diagnosed.
+- **Pending.** The driver change, with tests: `g3_final.training_adjust`
+  reads `class_bias` from `changes_from_v1` and sets it in the engine config. Until then the
+  driver would ignore the bias, and the closed gates keep it from running. Then a bounded
+  release.
