@@ -26,8 +26,14 @@ MATH = re.compile(r"(\$[^$]*\$|[_^]\{[^{}]*\})")
 
 
 def _plain(s):
-    return "".join(f'<tspan font-style="italic">{html.escape(t[1:-1])}</tspan>' if t.startswith("$")
-                   else html.escape(t) for t in re.split(r"(\$[^$]*\$)", s) if t)
+    """$x$ italic (scalars); **x** bold upright (vectors and matrices, as mathbf in the text)."""
+    def run(t):
+        if t.startswith("$"):
+            return f'<tspan font-style="italic">{html.escape(t[1:-1])}</tspan>'
+        if t.startswith("**"):
+            return f'<tspan font-weight="bold">{html.escape(t[2:-2])}</tspan>'
+        return html.escape(t)
+    return "".join(run(t) for t in re.split(r"(\$[^$]*\$|\*\*[^*]+\*\*)", s) if t)
 
 
 def mt(x, y, s, size=BODY, color=INK, anchor="start", weight="normal", style="normal"):
@@ -138,11 +144,11 @@ blocks = [
      (f"{d['F']} × {d['stem']}", f"{e['F']} × {e['stem']}")),
     ("Primary caps.", [f"{d['C']} types, $d$ = {d['d_in']}", f"width {d['kp']}, stride {d['s']}", "squash"],
      L_TEAL, TEAL, (f"{d['N']:,} × {d['d_in']}", f"{e['N']:,} × {e['d_in']}")),
-    ("Votes", ["$W$_{$ij$}$u$_{$i$}", f"{d['d_in']} → {d['d_out']} per pair"], L_TEAL, TEAL,
+    ("Votes", ["**W**_{$ij$}**u**_{$i$}", f"{d['d_in']} → {d['d_out']} per pair"], L_TEAL, TEAL,
      (f"{d['J']} × {d['N']:,} × {d['d_out']}", f"{e['J']} × {e['N']:,} × {e['d_out']}")),
     ("Class caps.", [f"{d['r']} routing", "iterations", "squash"], L_TEAL, TEAL,
      (f"{d['J']} × {d['d_out']}", f"{e['J']} × {e['d_out']}")),
-    ("Score", ["‖$v$_{1}‖ relative to", "‖$v$_{0}‖ + ‖$v$_{1}‖"], "#FFFFFF", INK, ("1", "1")),
+    ("Score", ["‖**v**_{1}‖ relative to", "‖**v**_{0}‖ + ‖**v**_{1}‖"], "#FFFFFF", INK, ("1", "1")),
 ]
 xs = [BX + i * (BW + 9.6) for i in range(len(blocks))]
 for x, (head, rows, fill, stroke, (s81, s251)) in zip(xs, blocks):
@@ -154,7 +160,7 @@ for a, b in zip(xs, xs[1:]):
 add(f'<path d="M{xs[4] + 70},{BY + BH} V196 H{xs[0] + BW / 2} V{BY + BH + 36}" fill="none" stroke="{GRAY}" '
     f'stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a-ink)"/>')
 rect(170, 184, 286, 24, fill="#FFFFFF", stroke=GRAY, dash="4 3", rx=4)
-mt(313, 200, f"decoder: masked $v$ → {d['hidden'][0]} → {d['hidden'][1]} → reconstructed input",
+mt(313, 200, f"decoder: masked **v** → {d['hidden'][0]} → {d['hidden'][1]} → reconstructed input",
    anchor="middle", color=GRAY)
 
 # ---------------------------------------------------------------- panel B
@@ -206,46 +212,46 @@ vx = x_pc + w_pc + 26
 vec(vx, top_bl + 2, d["d_in"], 9, L_TEAL)
 add(f'<line x1="{x_pc + (p + 1) * U}" y1="{cell_y + band / 2}" x2="{vx - 2}" y2="{top_bl + 38}" stroke="{RED}" '
     f'stroke-width="0.6" stroke-dasharray="2 2"/>')
-mt(vx + 14, top_bl + 30, "$u$_{$i$} ∈ ℝ^{8}")
-mt(vx + 14, top_bl + 44, "‖$u$_{$i$}‖ < 1", color=GRAY)
+mt(vx + 14, top_bl + 30, "**u**_{$i$} ∈ ℝ^{8}")
+mt(vx + 14, top_bl + 44, "‖**u**_{$i$}‖ < 1", color=GRAY)
 
 add('<g transform="translate(0,168)">')
 # ---------------------------------------------------------------- panel C
 panel(230, 420, "C", "Inside the class capsules (one primary capsule shown)", width=PW)
 UX, UY, CS = 26, 290, 9
 vec(UX, UY, d["d_in"], CS, L_TEAL)
-mt(UX + CS / 2, UY - 8, "$u$_{$i$}", anchor="middle")
+mt(UX + CS / 2, UY - 8, "**u**_{$i$}", anchor="middle")
 mt(UX + CS / 2, UY + d["d_in"] * CS + 14, "ℝ^{8}", anchor="middle", color=GRAY)
 mt(UX - 2, UY + d["d_in"] * CS + 28, f"$i$ = 1, …, {d['N']:,}", color=GRAY)
 ROWS = [(276, 0, "non-promoter", 0.22), (356, 1, "promoter", 0.9)]
 for ry, j, name, length in ROWS:
     data_flow([(UX + CS + 2, UY + 36), (104, ry + 14)])
-    mt(66 if j == 0 else 78, ry + (2 if j == 0 else 14), f"$W$_{{$i${j}}}", anchor="middle", color=GRAY)
+    mt(66 if j == 0 else 78, ry + (2 if j == 0 else 14), f"**W**_{{$i${j}}}", anchor="middle", color=GRAY)
     # votes of all primary capsules for class j
     rect(108, ry, 84, 30, fill=L_TEAL, stroke=TEAL, sw=CAPS_SW, rx=0)
     for k in range(1, 4):
         add(f'<line x1="108" y1="{ry + k * 7.5}" x2="192" y2="{ry + k * 7.5}" stroke="{TEAL}" stroke-width="0.4"/>')
-    mt(150, ry + 19, f"$û$_{{{j}|$i$}} ∈ ℝ^{{16}}", anchor="middle")
+    mt(150, ry + 19, f"**û**_{{{j}|$i$}} ∈ ℝ^{{16}}", anchor="middle")
     mt(150, ry - 5, f"{d['N']:,} votes", anchor="middle", color=GRAY)
     data_flow([(194, ry + 15), (236, ry + 15)])
     mt(215, ry + 9, f"× $c$_{{$i${j}}}", anchor="middle", color=GRAY)
     add(f'<circle cx="248" cy="{ry + 15}" r="11" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
     text(248, ry + 20, "Σ", size=HEAD, anchor="middle")
     data_flow([(260, ry + 15), (290, ry + 15)])
-    mt(275, ry + 9, f"$s$_{{{j}}}", anchor="middle", color=GRAY)
+    mt(275, ry + 9, f"**s**_{{{j}}}", anchor="middle", color=GRAY)
     rect(292, ry + 3, 58, 24, fill="#FFFFFF", stroke=INK, rx=12)
     text(321, ry + 19, "squash", anchor="middle")
     data_flow([(351, ry + 15), (378, ry + 15)])
     vec(380, ry + 10, d["d_out"], 6, L_TEAL, horizontal=True)
-    mt(380 + 48, ry + 4, f"$v$_{{{j}}} ∈ ℝ^{{16}}", anchor="middle")
+    mt(380 + 48, ry + 4, f"**v**_{{{j}}} ∈ ℝ^{{16}}", anchor="middle")
     data_flow([(478, ry + 15), (500, ry + 15)])
     rect(504, ry + 10, 70 * length, 10, fill=INK if j else GRAY, stroke="none", rx=1)
     rect(504, ry + 10, 70, 10, fill="none", stroke=BOX_LINE, sw=0.6, rx=1)
-    mt(504, ry + 4, f"‖$v$_{{{j}}}‖, {name}", color=GRAY)
+    mt(504, ry + 4, f"‖**v**_{{{j}}}‖, {name}", color=GRAY)
     # routing feedback: agreement between votes and output updates the coupling
     add(f'<path d="M428,{ry + 24} C428,{ry + 46} 215,{ry + 46} 215,{ry + 22}" fill="none" stroke="{PURPLE}" '
         f'stroke-width="1.1" stroke-dasharray="2 2" marker-end="url(#a-purple)"/>')
-mt(321, 344, f"$b$_{{$ij$}} ← $b$_{{$ij$}} + $û$_{{$j$|$i$}} · $v$_{{$j$}},   $c$_{{$ij$}} = softmax over $j$ of $b$_{{$ij$}},   "
+mt(321, 344, f"$b$_{{$ij$}} ← $b$_{{$ij$}} + **û**_{{$j$|$i$}} · **v**_{{$j$}},   $c$_{{$ij$}} = softmax over $j$ of $b$_{{$ij$}},   "
    f"{d['r']} iterations", anchor="middle", color=PURPLE)
 mt(612, 408, "lengths are illustrative", anchor="end", color=MUTED, style="italic")
 
@@ -267,19 +273,19 @@ mt(230, 490, "$y$ ∈ ℝ", color=INK)
 mt(30, 530, "scalar in, scalar out: presence of a pattern", color=GRAY)
 add(f'<line x1="316" y1="448" x2="316" y2="532" stroke="{PANEL_LINE}" stroke-width="1"/>')
 # capsule
-for k, lab in enumerate(("$u$_{1}", "⋮", "$u$_{$N$}")):
+for k, lab in enumerate(("**u**_{1}", "⋮", "**u**_{$N$}")):
     mt(340, 470 + k * 20, lab, anchor="middle")
     if k != 1:
         data_flow([(352, 466 + k * 20), (398, 486)])
-mt(374, 462, "$W$_{$ij$}, $c$_{$ij$}", anchor="middle", color=GRAY)
+mt(374, 462, "**W**_{$ij$}, $c$_{$ij$}", anchor="middle", color=GRAY)
 add(f'<circle cx="410" cy="486" r="12" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
 text(410, 491, "Σ", size=HEAD, anchor="middle")
 data_flow([(422, 486), (448, 486)])
 rect(450, 474, 54, 24, fill=L_TEAL, stroke=TEAL, rx=12)
 text(477, 490, "squash", anchor="middle")
 data_flow([(505, 486), (530, 486)])
-mt(536, 490, "$v$_{$j$} ∈ ℝ^{16}", color=INK)
-mt(340, 530, "vectors in, vector out: length = presence, ‖$v$_{$j$}‖ < 1", color=GRAY)
+mt(536, 490, "**v**_{$j$} ∈ ℝ^{16}", color=INK)
+mt(340, 530, "vectors in, vector out: length = presence, ‖**v**_{$j$}‖ < 1", color=GRAY)
 
 add("</g>")
 
