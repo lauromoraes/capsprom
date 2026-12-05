@@ -4,21 +4,24 @@
 # 44 on the five inner folds, on one host and environment, and compared paired by (dataset, seed).
 # Written before the search ended, without any of its results: every rule below is fixed now, and
 # the D lock record, trials and parameter counts are filled mechanically from the search report
-# once it returns. Draft: the owner decisions below are recommendations, and every gate is closed.
+# once it returns. The owner approved the design, R1 to R5 (R-649); training and test gates closed.
 # tests/test_efficient_capsprom_dimension_readout_v1.py checks the pins and the rules.
 contract:
   name: efficient-capsprom-dimension-readout-v1
-  version: 0.1.0
-  status: draft_pending_owner_approval
+  version: 0.2.0
+  status: draft_design_approved_execution_blocked
   drafted_on: '2026-12-05'
-  research_log: R-648
+  design_approved_on: '2026-12-05'
+  approved_by: project_owner
+  approval_log: R-649
+  research_log: R-648, R-649
   specification: the readout block of the study contract; specs/sparse_capsprom_proposal.md section 4a
   confirmatory_use_enabled: false
   state_file: none
   purpose: >-
     exploratory screen; does the S2g lock chosen with d_in and d_out as axes stay within delta of
     the Efficient study lock on inner-fold validation MCC, and with how many trainable parameters
-  owner_decisions:  # recommended, pending approval
+  owner_decisions:  # approved by the owner (R-649)
     R1: comparator; refit the Efficient lock on bioserver03 next to the D lock (study decision D5), rather than reuse its homegpu01 refits of R-453, so that host and environment are shared
     R2: reading; the primary estimate and the parsimony reading of the study contract, with a predeclared screen summary (below); no promotion
     R3: degenerate fits; the M-20f rate (best validation MCC below 0.05) per arm in the refit and per (d_in, d_out) cell over the completed search fits (M-20c, R-643), reported next to every MCC and never a selection rule
@@ -119,12 +122,11 @@ code_needed:
   - tests - the loader refuses a lock record or counts that differ from this contract, the readings on synthetic plans (parsimony, screen summary, sensitivity, R5), and the degenerate-fit rates on a synthetic ledger
 
 pending:
-  - owner approval of R1 to R5
   - the dimension search (release authorized in R-646), its returned ledgers and report, and the lock record with its hash, D trials, and D counts filled in a new version of this file
   - the code above, with its tests
   - an owner-authorized bounded release naming the commit and the bioserver03 snapshot
 
 execution_gates:
-  owner_design_approval: false
+  owner_design_approval: true
   training_enabled: false
   test_evaluation_enabled: false

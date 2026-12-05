@@ -1,4 +1,4 @@
-"""Readout contract of the capsule-dimension search of T0: pins, rules, and the draft state (R-648)."""
+"""Readout contract of the capsule-dimension search of T0: pins, rules, and the approved design (R-648, R-649)."""
 
 import json
 from pathlib import Path
@@ -48,8 +48,9 @@ def test_the_rules_are_those_of_the_study_readout_block() -> None:
     assert "promotion" not in config and config["reading"]["fixed_before_execution"] is True
 
 
-def test_the_draft_opens_nothing() -> None:
+def test_the_approved_design_opens_no_execution() -> None:
     config = _load(CONFIG)
-    assert config["contract"]["status"] == "draft_pending_owner_approval"
-    assert config["execution_gates"] == {"owner_design_approval": False, "training_enabled": False,
+    assert config["contract"]["status"] == "draft_design_approved_execution_blocked"
+    assert config["contract"]["approval_log"] == "R-649"
+    assert config["execution_gates"] == {"owner_design_approval": True, "training_enabled": False,
                                          "test_evaluation_enabled": False}

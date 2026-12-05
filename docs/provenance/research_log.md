@@ -16356,3 +16356,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Pending by design.** The D lock record (`manifests/provenance/efficient_capsprom_dimension_study_v1_locks/locks.json`), its hash, the D lock trials and D parameter counts are null: they are filled mechanically from the returned search report, by the derivation of R-450, in a new version of the file. The code (a two-arm runner reusing `capsprom.modeling_pilot_q`, the degenerate-fit rates, the pilot Y norms) and a release come after approval.
 - **Test.** `tests/test_efficient_capsprom_dimension_readout_v1.py` checks the pins, that arm E is the R-450 lock with its trials and counts, that the rules match the study's readout block, and that the draft opens nothing.
 - **State.** No dataset, split, code, or run changed. No test partition was read.
+
+## R-649 · 2026-12-05 · Capsule-dimension search of the dense base (T0): readout design approved
+
+- **Request (project owner, 2026-12-05, "Aprovo R1 a R5").** The owner approved the five decisions of the readout draft (R-648) as recommended: R1, refit the Efficient lock on bioserver03 next to the D lock; R2, the parsimony reading and the screen summary, with no promotion; R3, the degenerate-fit rates per arm and per (d_in, d_out) cell; R4, class-capsule norms and saturated share as in pilot Y; R5, a dataset whose D lock equals its E lock runs E only and reports a zero difference marked as identical.
+- **Contract.** `configs/efficient_capsprom_dimension_readout_v1.yaml` moves to version 0.2.0, status `draft_design_approved_execution_blocked`, with `design_approved_on`, `approved_by`, and `approval_log: R-649`; `owner_design_approval` opens, `training_enabled` and `test_evaluation_enabled` stay closed. No rule changed. The D lock record, trials, and counts stay null until the search returns.
+- **Still pending.** The search (release authorized in R-646, waiting for the GPU), the D lock fields in a new version, the readout code with its tests, and an authorized release.
+- **State.** No dataset, split, code, or run changed. No test partition was read.
