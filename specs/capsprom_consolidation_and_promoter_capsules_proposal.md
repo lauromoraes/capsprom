@@ -7,7 +7,8 @@ name the most promising options, choose a "best version" of Tuned CapsProm (G3),
 a capsule architecture designed for promoter recognition. This is a proposal only. Nothing
 here is approved, versioned, or run. No gate, contract, release, dataset, or split changed.
 Owner decision D1 (R-655): wait for the content-pooling stage 2 and capsule-dimension readouts
-before freezing the best version; D2 to D4 remain open.
+before freezing the best version. D3 (R-666): Proposal B starts at the synthetic stage only
+(`configs/pgcaps_synthetic_stage_v1.yaml`). D2 and D4 remain open.
 No test partition was read. Every number is an inner-validation MCC on train(D) of an
 exploratory run (all runs before the final protocols are exploratory and not binding).
 
@@ -263,7 +264,8 @@ self-routing (Hahn et al. 2019) and LayerNorm poses with a linear head (Tsai et 
   the dimension study and stage 2 readouts.
 - D2. Run the consolidation pilot of section 2.2 (v3, v3 + A4, v3 + A6, T3-i6-o16).
 - D3. Start Proposal B at the synthetic stage (code of the pose-agreement layer, CPU on
-  bioserver04), or defer it after E3 and E4.
+  bioserver04), or defer it after E3 and E4. Decided R-666: the synthetic stage only, under
+  `configs/pgcaps_synthetic_stage_v1.yaml`; the trio pilot needs its own decision.
 - D4. Whether the dimension study keeps its GPU slot ahead of the consolidation pilot.
 
 ## 5. References

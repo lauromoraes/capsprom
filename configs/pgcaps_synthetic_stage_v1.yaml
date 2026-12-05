@@ -1,6 +1,7 @@
 # Promoter-grammar capsule network (PGCaps), synthetic stage: the scalar-presence variant PG2p
 # against the pose-agreement arm PG2 and the content-head arm PG1, on a synthetic sigma70-like
-# benchmark with a known TSS. Draft (R-665); every gate that runs anything is closed.
+# benchmark with a known TSS. Drafted R-665; owner answers R-666 (D3 taken for the synthetic stage only);
+# contract not yet approved, and every gate that runs anything is closed.
 # Spec: specs/capsprom_consolidation_and_promoter_capsules_proposal.md sections 3.3 to 3.5
 # (PG2p: section 3.4, R-662). No project dataset, partition, or RegulonDB-derived row is read.
 contract:
@@ -11,11 +12,11 @@ contract:
   approved_on: null
   approved_by: null
   approval_log: null
-  research_log: R-346, R-621, R-623, R-636, R-644, R-655, R-657, R-662, R-665
+  research_log: R-346, R-621, R-623, R-636, R-644, R-655, R-657, R-662, R-665, R-666
   specification: >-
     specs/capsprom_consolidation_and_promoter_capsules_proposal.md (section 3.3 architecture,
-    3.4 ablation ladder with PG2p, 3.5 stage 1 synthetic gate); owner decision D3 (start
-    Proposal B at the synthetic stage) is still open, and this draft does not take it
+    3.4 ablation ladder with PG2p, 3.5 stage 1 synthetic gate); owner decision D3 (R-666): start
+    Proposal B at the synthetic stage only; the trio pilot and later stages need their own decision
   confirmatory_use_enabled: false
   state_file: none
   purpose: >-
@@ -44,12 +45,12 @@ inputs:
 generator:  # synthetic_spacing_set v2: new code, not yet written; v1 stays as is for R-346 to R-644
   name: sigma70_tss_set_v2
   length: 81
-  boxes: {minus_35: TTGACA, minus_10: TATAAT, per_base_mutation_rate: 0.1}  # open question 3
+  boxes: {minus_35: TTGACA, minus_10: TATAAT, per_base_mutation_rate: 0.1}  # answer 3 (R-666)
   background: uniform ACGT
   tss: end of the -10 box + 7 nt, always inside the window; recorded per positive row
   label_share: 0.5 positive
   positives: both boxes, spacer drawn uniformly from 15 to 19, start uniform over the positions that keep both boxes and the TSS inside the window
-  negatives:  # equal thirds; open question 3
+  negatives:  # equal thirds; answer 3 (R-666)
     wrong_spacer: both boxes, spacer drawn from (10, 11, 12, 13, 22, 23, 24, 25, 26), as v1
     one_box: one box only, -35 or -10 with equal probability, at a uniform position
     background: no box
@@ -98,7 +99,7 @@ design:
     PG2p: >-
       PG2 with presence separate from pose (proposal 3.4, R-662): each motif capsule gets a
       presence a_mq = sigmoid(w_m . s_mq + b_m), s_mq the unsquashed routed sum, and a pose
-      v_mq = LayerNorm(s_mq) (open question 2); the vote is k_m(t) a_mq W_m v_mq; the promoter
+      v_mq = LayerNorm(s_mq) (answer 2, R-666); the vote is k_m(t) a_mq W_m v_mq; the promoter
       pose, head, and TSS estimate are as in PG2. Nothing else changes, so PG2p - PG2 isolates
       the presence form.
   code_checks: >-
@@ -117,7 +118,7 @@ readout:  # per arm and seed, on the validation set, at epoch 60
     - saturation (R-636): share of class-capsule lengths above 0.95; PG2p also the share of presences above 0.95 and below 0.05
   per_arm: medians over seeds, collapse count, and seed-paired differences against PG1 and, for PG2p, against PG2
 
-gate:  # proposal 3.5 stage 1, made exact; applied to PG2 and to PG2p separately; open question 4
+gate:  # proposal 3.5 stage 1, made exact; applied to PG2 and to PG2p separately; answer 4 (R-666)
   G1_no_collapse: fixed-map collapse in at most 1 of the 10 seeds
   G2_spacing: >-
     median seed-paired validation MCC difference, arm - PG1, at least +0.01; if PG1's median MCC
@@ -128,9 +129,9 @@ gate:  # proposal 3.5 stage 1, made exact; applied to PG2 and to PG2p separately
     an arm that passes is eligible for the trio pilot of section 3.5 under its own contract; if
     both pass, PG2p - PG2 (collapse count, median MCC, TSS share, first epoch above 0.8) is
     reported descriptively and the owner chooses which enters the ladder. If PG2 fails, the
-    PG2p reading is descriptive only and the stage reports to D3.
+    PG2p reading is descriptive only and the stage reports to the owner before any trio pilot.
 
-open_questions:
+open_questions:  # answered R-666: every recommendation adopted (owner_answers)
   1: >-
     Owner decision D3: drafting this contract does not start Proposal B; approval of this
     contract would. Recommended: approve the synthetic stage only (CPU, 30 fits, no project data).
@@ -154,6 +155,14 @@ open_questions:
     PG2 and PG1.
 
 gates:
-  design_approval: {status: closed, needs: owner approval of this contract and of D3}
+  design_approval: {status: closed, needs: owner approval of this contract (D3 taken, R-666)}
   code: {status: closed, needs: generator v2, pose-agreement layer, PG2p presence, runner, unit tests, make check-remote}
   execution: {status: closed, needs: design_approval and code open; contract hash recorded in the run}
+
+owner_answers:  # R-666, "responda as perguntas abertas do contrato com as recomendações"
+  d3: start Proposal B at the synthetic stage only (CPU, 30 fits, no project data); not the trio pilot
+  pg2p_pose_normalization: LayerNorm on the unsquashed pose (design.arm_definitions.PG2p)
+  generator_difficulty: mutation 0.1 per box base, negatives in equal thirds, decoys in 0.3 of rows (generator)
+  gate_thresholds: as written (gate)
+  stability_kit: saturation logged, no learned class bias (SB2); PG1 stays the R-644 model (readout, design.shared)
+  pg0_reference: not in this stage

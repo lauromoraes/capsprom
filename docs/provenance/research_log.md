@@ -16592,3 +16592,15 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Open questions (in the contract).** 1. D3 is still open; approving this contract would start Proposal B at the synthetic stage only. 2. PG2p pose normalization (LayerNorm recommended). 3. Generator difficulty. 4. Gate thresholds. 5. Stability kit (saturation logged, no SB2, recommended). 6. PG0 left out (recommended).
 - **Not yet.** Generator v2, the pose-agreement layer, the PG2p presence, the runner, unit tests, the contract test.
 - **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
+
+## R-666 · 2026-12-05 · PGCaps synthetic stage: owner answers to the contract questions; D3 taken
+
+- **Decision (project owner, 2026-12-05, "responda as perguntas abertas do contrato com as recomendações").** The six recommendations of R-665 for `configs/pgcaps_synthetic_stage_v1.yaml` are adopted and recorded in its `owner_answers` block (SHA-256 now `95ac64c5…`):
+  1. *D3.* Proposal B starts at the synthetic stage only (CPU, 30 fits, no project data). The trio pilot and later stages need their own decision. Recorded in the proposal's status and section 4.
+  2. *PG2p pose.* LayerNorm on the unsquashed pose (Tsai et al. 2020).
+  3. *Generator.* Mutation 0.1 per box base, negatives in equal thirds (wrong spacer, one box, background), decoys in 0.3 of rows.
+  4. *Gate.* As written: collapse in at most 1 of 10 seeds; median paired MCC against PG1 at least +0.01, or at least −0.01 when PG1's median is 0.97 or more; median within-2-nt TSS share at least 0.80.
+  5. *Stability kit.* Saturation logged; no learned class bias (SB2), so PG1 stays the R-644 model.
+  6. *PG0.* Not in this stage.
+- **Still open.** Contract approval; generator v2, the pose-agreement layer, the PG2p presence, the runner, unit tests, and the contract test.
+- **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
