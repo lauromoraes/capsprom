@@ -16687,3 +16687,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Against the best single seed of each dataset (a selected value), the 10-seed ensemble is a median −0.002, above it in 14 of 36.
 - **What follows.** X1 does not raise the G3 lock overall; the gain is within δ except on noisy-label sets. A seed ensemble at the test stage would be a stability and noise-averaging choice, not an MCC gain, and needs its own final-fit contract if wanted. The concentration on the F-227 sets supports lever X5 (label noise) as the larger opportunity.
 - **State.** No contract, dataset, split, or model changed. No test partition was read.
+
+## R-672 · 2026-12-05 · Pilot V: runner, engine weight, and tests
+
+- **Request (project owner, 2026-12-05, "Sim, escreva").** Write the runner of `configs/modeling_pilot_v_v1.yaml` (approved, R-660) and its tests.
+- **Engine.**
+  - `NeuralTrainingConfig.negative_class_weight` (default 1.0, absent from the state payload when 1.0, so earlier state hashes stay valid). When it differs from 1.0, the capsule training loss is the weighted mean margin loss: positives weigh 1, negatives weigh the given value.
+  - The weight applies only in training mode; validation loss and epoch selection are unweighted. It requires `reconstruction_weight` 0, which holds in every pilot V arm.
+  - `margin_loss` accepts `sample_weights`.
+- **Fit path.** `ReconFit.prepare_train` is an optional hook. It receives the (sequence, label, row id) rows of the four training folds and the engine config, and returns the rows, the config, and facts that go to `result.json` and MLflow. The validation fold never passes through it.
+- **Runner.** `src/capsprom/modeling_pilot_v.py` and `scripts/run_modeling_pilot_v.py` (`prepare`, `run`, `decide`, `diagnose`), on pilot U's fold jobs.
+  - *`prepare`.* Takes the datasets, locks, and files from pilot U's pinned plan. It pins each exclusion list against the tracked summary and the training file, adds the two check jobs (*C. pneumoniae*, seed 42, fold 0, arms U0 and U1, with pilot U's best epoch and MCC as expected values), and plans 30 units (V1 and V2, 150 fold jobs).
+  - *V1 and V2.* Pilot U's U0 and U1 fits, plus the hook. The hook adds the RC of each non-excluded training positive with label 0 and sets the negative weight to n_neg / (n_neg + n_added) of the fold job.
+  - *`run`.* Runs the checks first. A best epoch or MCC that differs by more than 1e-12 stops the run before any V1 or V2 fit.
+  - *`decide`.* Takes V0 and V3 from pilot U's plan and applies the rule: V1 − V0 ≥ +δ with the collapse guard on at least two datasets, and below −δ on none. It reports V2 − V3 by the same rule as a secondary reading, plus collapses, late starts, and the augmentation facts.
+  - *`diagnose`.* For the four arms: strand rejection and the R-430 gap by class. On CNNProm *E. coli*, the negative gap is the opposite-strand CDS gap of F-129.
+- **Defect found and fixed.** The iPro-MP 15 record ids contain a space (`Benchmark Dataset`). Reading the exclusion list by whitespace split them; it is now read by line. A test covers it.
+- **Contract pin (owner decision needed).**
+  - `inputs.specification_file_sha256` (`f190b182…`) names the spec before its status lines were updated in R-656 to R-660 (now `b6deeb06…`). The runner checks only the pins that determine what runs (pilot U contract, release, plan, decide, and E9 v4) and not this one.
+  - The contract stays as approved. Whether that is acceptable, or a contract v0.2.0 should correct the pin, is for the owner.
+- **Tests.** `tests/test_modeling_pilot_v.py` (augmentation exact, weight in training only, hook sees the training folds only, row-id mapping, decision rule with the collapse guard, the run stops on a failed check) and `tests/test_modeling_pilot_v_v1.py` (pins, gates, answers, settings equal to pilot U's, summary, and a real plan where the returned snapshots and lists exist: 30 units, exclusions 8, 33, 254).
+- **Validation.** Focused tests pass locally (34). `make check-remote` on bioserver04: 1,378 passed, 52 skipped, 3 failed. All 3 failures are in `tests/test_pgcaps_synthetic.py`, another session's uncommitted PGCaps work, unrelated to this change.
+- **State.** No gate, release, dataset, or run changed. Nothing was trained beyond the tiny test fits.

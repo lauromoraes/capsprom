@@ -28,6 +28,7 @@ from .models.capsprom import (
     CapsPromConfig,
     binary_capsule_predictions,
     capsprom_loss,
+    margin_loss,
 )
 from .models.cnnprom import (
     CnnProm,
@@ -120,6 +121,9 @@ class NeuralTrainingConfig:
     selection_metric: str = "validation_mcc"
     # Decoupled weight decay (AdamW) of the weight decay pilot (R-477, R-489); 0.0 keeps Adam.
     weight_decay: float = 0.0
+    # Training-loss weight of each negative row (pilot V, R-658): positives weigh 1, and the
+    # margin loss of a batch is the weighted mean. Validation stays unweighted; 1.0 is off.
+    negative_class_weight: float = 1.0
 
     def __post_init__(self) -> None:
         if self.model_name not in MODEL_ADAPTERS:
@@ -146,6 +150,10 @@ class NeuralTrainingConfig:
             raise ValueError("learning_rate must be positive")
         if self.weight_decay < 0.0:
             raise ValueError("weight_decay must be non-negative")
+        if self.negative_class_weight <= 0.0:
+            raise ValueError("negative_class_weight must be positive")
+        if self.negative_class_weight != 1.0 and self.reconstruction_weight != 0.0:
+            raise ValueError("negative_class_weight needs reconstruction_weight=0.0")
         if self.reconstruction_reduction not in {"mean", "sum_per_sample"}:
             raise ValueError(
                 "reconstruction_reduction must be 'mean' or 'sum_per_sample'"
@@ -672,6 +680,10 @@ def _capsule_loss(
     model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrainingConfig
 ) -> tuple[Tensor, Any]:
     output = model(features, labels=labels)
+    if model.training and config.negative_class_weight != 1.0:  # pilot V; reconstruction is off
+        positive = labels.to(output.scores.device) == 1
+        weights = torch.where(positive, 1.0, config.negative_class_weight).to(output.scores.dtype)
+        return margin_loss(labels, output.scores, sample_weights=weights), output
     loss = capsprom_loss(
         output, labels, features, config.reconstruction_weight, config.reconstruction_reduction
     )
@@ -934,6 +946,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
         payload.pop("selection_metric")
     if config.weight_decay == 0.0:  # absent for Adam, so earlier state hashes stay valid
         payload.pop("weight_decay")
+    if config.negative_class_weight == 1.0:  # absent when off, as above
+        payload.pop("negative_class_weight")
     if config.contract_version == 2:
         payload.pop("contract_version")
         payload.pop("reconstruction_reduction")

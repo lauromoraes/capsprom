@@ -241,6 +241,14 @@ class ReconFit:
     tags: Mapping[str, str] = field(default_factory=dict)  # contract and release hashes
     # Optional change of the engine config after it is built from `config` (pilot Q arms).
     adjust: Callable[[Any], Any] | None = None
+    # Optional change of the training rows (pilot V): (sequence, label, row_id) of the four training
+    # folds and the engine config -> rows, config, and facts logged with the fit. Validation untouched.
+    prepare_train: (
+        Callable[
+            [list[tuple[str, int, str]], Any], tuple[list[tuple[str, int]], Any, dict[str, float]]
+        ]
+        | None
+    ) = None
 
     def __call__(self, config: Mapping[str, Any], identity: str, fold: int) -> float:
         from .canonical_neural import _canonical_training_config, _read_fold_assignments
@@ -266,7 +274,12 @@ class ReconFit:
         split = read_dataset(train_path, data_config, max_samples=None)
         assignments = _read_fold_assignments(manifest_path)
         held_out = [assignments[row_id] == fold for row_id in split.row_ids]
-        train = [(x, y) for x, y, out in zip(split.sequences, split.labels, held_out) if not out]
+        train_rows = [
+            (x, y, r)
+            for x, y, r, out in zip(split.sequences, split.labels, split.row_ids, held_out)
+            if not out
+        ]
+        train = [(x, y) for x, y, _ in train_rows]
         valid = [(x, y) for x, y, out in zip(split.sequences, split.labels, held_out) if out]
         key = f"{config_key(config)}/{identity}/fold-{fold}"
         job_dir = self.output_dir / "jobs" / key
@@ -275,6 +288,9 @@ class ReconFit:
         )
         if self.adjust is not None:
             training_config = self.adjust(training_config)
+        facts: dict[str, float] = {}
+        if self.prepare_train is not None:
+            train, training_config, facts = self.prepare_train(train_rows, training_config)
         client, run_id = self._start_run(key, config, identity, fold, files)
         try:
             result = run_training_with_validation(
@@ -290,6 +306,7 @@ class ReconFit:
             "best_validation_mcc": result.best_validation_mcc,
             "best_epoch": result.best_epoch,
             "epochs_completed": result.epochs_completed,
+            **facts,
         }
         if client is not None:
             for name, value in metrics.items():
