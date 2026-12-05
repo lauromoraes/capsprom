@@ -16201,3 +16201,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   which read returned readouts that bioserver04 does not have (R-635). The
   `test_distributed_execution` failure seen there in R-635 did not recur.
 - **Next.** A bounded epoch-selection release for v3, then its authorization.
+
+## R-640 · 2026-12-05 · G3 refit v3: epoch-selection release drafted
+
+- **Request (project owner, 2026-12-05, "Yes, draft it").** The release that would open the
+  epoch stage of `configs/capsprom_g3_local_final_v3.yaml` (R-635, R-639).
+- **Release.** `configs/capsprom_g3_local_final_v3_epochs_release_v1.yaml` 1.0.0,
+  `draft_pending_owner_authorization`, every gate closed. Once authorized it opens only
+  `epoch_selection_enabled`. It follows the v2 epoch release (R-547), with these differences:
+  - contract v3 (`6fb83c4a…`) and code commit `13271cb`, the v3 driver;
+  - training: F1, twice the lock rate and the learned per-class bias (SB2) in every inner fit;
+  - a new run folder, `/mnt/nupeb/dprom/capsprom_g3_local_final_v3`, leaving the v1 and v2
+    folders as they are;
+  - three pinned readouts to copy to the host and check: stem normalization, F1 rate and
+    symmetry pilots;
+  - remote usage policy v4 and a launch script checked by hash (R-460);
+  - after return, the descriptive comparison against v1 and v2, adding the folds below MCC 0.2
+    at their rule A epoch;
+  - 1,800 inner fits on bioserver03, about 12 to 15 h, rough.
+- **Test.** `tests/test_g3_local_final_v3.py` checks the release's contract and lock-record
+  pins, its seeds and fit count, and that its gates are closed. It also checks that once
+  authorized the release opens only `epoch_selection_enabled`. The 10 tests of the file pass on
+  the workstation; this one skips where the pinned readouts are absent.
+- **Next.** Owner authorization, then the launch.

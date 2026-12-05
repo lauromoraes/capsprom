@@ -127,3 +127,26 @@ def test_the_driver_passes_the_v3_adjust_to_every_fit(monkeypatch, stage, fit):
         root=ROOT,
     )
     assert captured[fit]["adjust"](_config()).capsule.class_bias == "learned"
+
+
+EPOCHS_RELEASE = ROOT / "configs/capsprom_g3_local_final_v3_epochs_release_v1.yaml"
+
+
+@needs_readouts
+def test_epoch_release_draft_targets_v3_and_opens_only_epoch_selection_once_authorized(tmp_path):
+    release, contract = _load(EPOCHS_RELEASE), _load(V3)
+    scope = release["scope"]
+    assert scope["final_contract_sha256"] == g3_final.sha256_file(V3)
+    assert scope["lock_record_sha256"] == contract["inherits"]["lock_record_sha256"]
+    assert scope["seeds"] == contract["epoch_selection"]["seeds"] and scope["maximum_fits"].startswith("1800")
+    assert release["release"]["status"] == "draft_pending_owner_authorization"
+    assert not any(release["execution_gates"].values())
+    stage = g3_final.load_final_stage(V3, ROOT, check_ledgers=False)
+    with pytest.raises(ValueError, match="does not open"):
+        stage.gate("epoch_selection_enabled", EPOCHS_RELEASE)
+    release["execution_gates"]["epoch_selection_enabled"] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    stage.gate("epoch_selection_enabled", opened)
+    with pytest.raises(ValueError, match="does not open"):
+        stage.gate("final_fits_enabled", opened)
