@@ -8,8 +8,12 @@ approved, versioned, built, or run.
 
 Owner decisions of 2026-12-03 (R-543, "Aceito as recomendações da seção 8"): the pilot R
 trio; seeds 42 to 46; the divergent-TSS exclusion as drafted; all four arms as drafted; the
-pilot runs after pilot U. The design is approved; no contract, build, or code exists yet. A data change needs a new versioned build and contract
+pilot runs after pilot U. The design is approved. A data change needs a new versioned build and contract
 (`specs/data_provenance_policy.md`); every gate stays closed until the owner answers section 8.
+
+The contract, `configs/modeling_pilot_v_v1.yaml`, is approved (R-660; drafted R-656); the owner answered its five questions (R-658):
+the source of the opposite-strand TSS annotations, loss weighting (R-651 saw collapses at an
+unweighted loss), reuse of pilot U's U0 and U1 as V0 and V3, a collapse guard, and the host.
 
 ## 1. Question
 

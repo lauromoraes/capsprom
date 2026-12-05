@@ -1,0 +1,178 @@
+# Modeling pilot V: strand-swapped label augmentation. Each training positive's reverse complement
+# (RC) is added as a negative for the given strand, at the local G3 locks of the pilot R trio,
+# under F1 at twice each lock's learning rate, on the lock (V0, V1) and on the oriented RC head
+# (V3, V2). Design approved by the owner (R-543); contract approved (R-660; drafted R-656, answers
+# R-658); every gate that runs anything is closed.
+# Spec: specs/strand_label_augmentation_proposal.md. Built on the form of
+# configs/modeling_pilot_u_v1.yaml; nothing is re-tuned.
+contract:
+  name: modeling-pilot-v-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-05'
+  design_approved_on: '2026-12-03'
+  design_approval_log: R-543 ("Aceito as recomendações da seção 8"; "Mantenha os quatro braços")
+  approved_on: '2026-12-05'
+  approved_by: project_owner
+  approval_log: R-660 ("Aprovo")
+  research_log: R-530, R-543, R-565, R-651, R-656, R-658, R-660
+  specification: >-
+    specs/strand_label_augmentation_proposal.md (sections 2 to 6, with the owner decisions of
+    R-543); specs/capsprom_reproduction.md (DNA-specific extension boundary: strand mechanisms
+    enter only as a separately versioned ablation); specs/data_provenance_policy.md (a change of
+    the training rows is recorded in the contract that makes it)
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen: does adding each training positive's RC as a negative for the given
+    strand (V1) raise validation MCC over the lock (V0)? A positive reading makes V1 a candidate
+    training-data rule for a later versioned training contract; this pilot adopts nothing.
+  method_source: >-
+    Pilot R's RC augmentation (R1) kept the promoter label on the RC and lost 0.05 to 0.12 MCC
+    (F-226); V1 gives the RC the label the strand-specific task implies. Divergent promoters:
+    Warman et al. (2021). The synthetic check of R-651 found that V1 makes the strand learnable
+    (RC'd positives rejected at 0.99 or more) but destabilizes training (collapses to the
+    constant negative predictor) at an unweighted loss.
+
+inputs:
+  pilot_u_contract: configs/modeling_pilot_u_v1.yaml
+  pilot_u_contract_sha256: 469fbf4983df179a84499a6110e3260906a4dfa11888a3da0f2bd46daf9e4a66
+  pilot_u_release: configs/modeling_pilot_u_v1_release_v1.yaml
+  pilot_u_release_sha256: f613160f4078b36003e9263bc43a8697469dcf2231f7ee371a5d12cf4d0265d7
+  pilot_u_plan: outputs/remote_snapshots/modeling_pilot_u_v1/plan_state.json
+  pilot_u_plan_sha256: 7cfd97aa8aa44be5acfe86085a73404c13496393525327587485aaa8dd3d1f2a
+  pilot_u_decide: outputs/remote_snapshots/modeling_pilot_u_v1/decide.json
+  pilot_u_decide_sha256: a55398ab814f989dc439c799e419f4c69fd2a3f2f010fd2b6743eaaaf9b51902
+  specification_file: specs/strand_label_augmentation_proposal.md
+  specification_file_sha256: f190b182ab81ffe6273a2cda528b215f8ee331401e6c698e88c9d890d4075596
+  eligibility_audit: configs/prokaryotic_eligibility_audit_v4.yaml
+  eligibility_audit_sha256: 212008844b470ae67500dd4950fd60a5e0a82c56a6f0561a30a991bbf3f3f746
+  locks_rates_and_training_contract: >-
+    as pinned by the pilot U contract (G3 study contract e174c721..., lock record 50df756e...,
+    training contract v2 a40f7634..., F1 and rate choices); taken through it, not re-pinned
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: >-
+    capsprom.modeling_pilot_v on the pilot U pattern (scripts/run_modeling_pilot_v.py prepare,
+    run, decide, diagnose), reusing pilot U's fold job, plan, and decide code; the augmentation
+    enters the training data path of each fold job. Not yet written.
+  output_root: outputs/modeling_pilot_v_v1
+  tracking_uri: sqlite:///outputs/modeling_pilot_v_v1/mlflow.db
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  job: train on four inner folds (augmented in V1 and V2), select the epoch on the fifth (validation MCC, never augmented), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  training_changes: vote_scaling inverse_sqrt (F1, M-20) and 2 x each lock's learning rate, in every arm, as in pilot U
+  hyperparameters: batch_size and every other value of each dataset's lock; no arm is tuned
+  datasets:  # the pilot R trio (R-543, question 1), the locks and rates of pilot U
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, lock_trial: 34, learning_rate: 0.0014046, train_rows: 646, train_positives: 323}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, lock_trial: 33, learning_rate: 0.0013024, train_rows: 3071, train_positives: 671}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, lock_trial: 28, learning_rate: 0.0012018, train_rows: 16477, train_positives: 5486}
+  arms: [V0, V1, V2, V3]
+  reuse:  # R-658
+    rule: >-
+      V0 and V3 take the fold results of pilot U's U0 and U1: the per-job state files in pilot
+      U's run folder on homegpu01, whose units inputs.pilot_u_plan lists, and its MLflow store.
+      Same locks, rates, F1, seeds, folds, training files, host, and fold-job code; the
+      weighting above does not touch them
+    equivalence_check: >-
+      before any V1 or V2 fit, the pilot V runner reruns one fold job of U0 and one of U1
+      (cdbprom-chlamydophila-pneumoniae, seed 42, fold 0) on homegpu01; the best epoch and the
+      best validation MCC must equal pilot U's within 1e-12, else the run stops and V0 and V3
+      are rerun under a new release
+  seeds: [42, 43, 44, 45, 46]
+  folds: [0, 1, 2, 3, 4]
+  fits: 150 new (V1 and V2) plus 2 equivalence-check fold jobs; V0 and V3 reuse pilot U's U0 and U1 (R-658)
+  host: homegpu01 (GTX 1080), environment capsprom-py313, device cuda, as pilot U (R-658)
+  regulondb_limit: >-
+    CNNProm E. coli training-partition rows go to the host only under an owner extension of
+    R-558 to pilot V (docs/regulondb_license_compliance.md, rule 3); no acquired RegulonDB file,
+    and no exclusion flag derived from one (R-658)
+
+arms:
+  V0: {model_name: capsprom_basic, capsule: lock, training_rows: as given, role: anchor (pilot U's U0)}
+  V1: {model_name: capsprom_basic, capsule: lock, training_rows: as given + augmentation, role: the augmentation}
+  V2: {model_name: capsprom_rc, head: oriented, capsule: lock with even primary_channels, training_rows: as given + augmentation, role: augmentation on the RC-equivariant body}
+  V3: {model_name: capsprom_rc, head: oriented, capsule: V2, training_rows: as given, role: control for V2 (pilot U's U1, the RC candidate of R-565)}
+
+augmentation:
+  rule: >-
+    for each positive row of the four training folds of a fold job, not excluded below, add one
+    row whose sequence is the exact reverse complement (A<->T, C<->G, reversed; N stays N) with
+    label 0. Negatives are not augmented. The added row inherits the positive's group and fold,
+    so it never crosses a homology group or reaches a validation fold.
+  computed_in: the training data path of the fold job, from the stored rows; no file is written and no build hash changes
+  recorded: per fold job, rows added, rows excluded, and the training positive share, in the job state and in MLflow
+  not_applied_to: validation folds, test partitions, and every scored row; evaluation stays p+ on the window as given
+  divergent_exclusion:  # R-543: adopt as drafted; source R-658
+    rule: >-
+      a positive is not augmented if an annotated TSS on the opposite strand lies within 25 bp
+      of its own TSS (Warman et al. 2021: 7 to 25 bp, mostly 18)
+    source: >-
+      each dataset's own source collection (R-658): the coordinates in the CNNProm E. coli
+      headers (tracked source data, not the RegulonDB acquisition) and the E9 v4 loci of the
+      CDBProm C. pneumoniae and iPro-MP 15 records. Every record of the collection counts as an
+      annotated TSS, test-partition records included; only their coordinates enter, never a
+      label of the test partition as a training row, nor a score. A record without a locus
+      cannot exclude or be excluded, and is counted.
+    list: one hashed list of record_ids per dataset, built locally before the plan, pinned in the plan, logged in docs/provenance/ with counts only
+  training_positive_share_after:  # whole train(D), before exclusions
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: 0.500 -> 0.333
+    cnnprom-ecoli-sigma70.orig-common-v1: 0.218 -> 0.179
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: 0.333 -> 0.250
+  loss_weighting: >-
+    V1 and V2 weight every training row so the positive share of the loss equals that of the
+    rows as given in the fold job: positives weigh 1, each negative (original or added) weighs
+    n_neg_given / (n_neg_given + n_added) (R-658, after the collapses of R-651). V0 and V3 stay
+    unweighted, as in pilot U.
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed); the reading is V1 - V0
+  secondary:
+    - V2 - V3 (the augmentation on the RC-equivariant body)
+    - V2 - V1 (descriptive; body and head differ)
+    - collapses per arm (a fold whose best validation MCC is below 0.05, R-485)
+    - late starts per arm (validation MCC first reaches 0.2 after epoch 5, R-509), descriptively
+  reported: [rows_added, rows_excluded, training_positive_share, best_epoch, epochs_completed, training_time]
+  pairing: (dataset, seed)
+  diagnostics:  # best checkpoint of each fold, validation folds of train(D) only
+    - strand rejection (R-651): share of validation positives whose RC is scored negative, per arm
+    - the R-430 diagnostic (mean score of each row against its RC), by class, per arm
+    - CDS-strand shortcut (F-129): on CNNProm E. coli, the mean RC gap of the opposite-strand CDS negatives, V0 against V1
+  expectations_stated_before_the_run:
+    - V1 and V2 reject more RC'd validation positives than V0 and V3
+    - on CNNProm E. coli, V1 narrows the RC gap of the opposite-strand CDS negatives (a weaker CDS-strand shortcut)
+    - V1 collapses more often than V0 if the loss is unweighted (R-651)
+
+decision:
+  delta_mcc: 0.01
+  rule: >-
+    V1 is a candidate training-data rule if the median over seeds of the paired difference
+    V1 - V0 is at least +delta on at least two of the three datasets and below -delta on none
+    (spec section 6). A difference equal to a bound within 1e-12 reaches it.
+  collapse_guard: >-
+    a dataset counts toward the +delta condition only if V1 has no more collapsed folds than V0
+    there (R-658); the below -delta condition is read on every dataset
+  secondary_reading: V2 - V3 by the same rule, reported as the augmentation's effect on the RC body, not as a second decision
+  promotes_to_lock: false
+  use_beyond_these_datasets: needs a separate owner decision and a new versioned training contract
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+owner_answers:  # R-658, "Aceito as cinco" (the five recommendations of R-656)
+  exclusion_source: each dataset's own source collection (augmentation.divergent_exclusion.source)
+  loss_weighting: positive share of the loss kept as given (augmentation.loss_weighting)
+  reuse_u0_u1: V0 and V3 reuse U0 and U1 after a one-fold equivalence check (design.reuse)
+  collapse_guard: adopted (decision.collapse_guard)
+  host: homegpu01
+
+pending:
+  - the divergent-TSS exclusion lists and their provenance note
+  - the runner (prepare, run, decide, diagnose) with the augmentation in the data path, and tests (the transform is exact, validation rows are untouched, exclusions apply)
+  - an owner-authorized bounded release on the host
+
+execution_gates:
+  owner_design_approval: true
+  owner_contract_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false

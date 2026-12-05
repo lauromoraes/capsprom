@@ -16509,3 +16509,43 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Recorded.** `docs/thesis/references.bib`: new entries `xi2017capsule`, `hahn2019self`, `kosiorek2019stacked`, `tsai2020capsules`; `sabour2017dynamic`, `hinton2018matrix` and `mazzia2021efficient` were already there.
 - **Implication (no decision).** Replacing the squash curve alone keeps the length readout and the margin loss (pilot Q arm Q4). A separate presence scalar or a LayerNorm pose readout also changes the loss and the class head, and so needs a new versioned contract.
 - **State.** No contract, gate, release, code, dataset, or split changed. Nothing was trained.
+
+## R-656 · 2026-12-05 · Pilot V: contract drafted
+
+- **Request (project owner, 2026-12-05, "Redija o contrato do piloto V").** Draft the versioned contract of the strand-swapped label augmentation pilot (pilot V), after pilot U (R-543, R-565).
+- **Draft.** `configs/modeling_pilot_v_v1.yaml` (SHA-256 `535a3152…`), status `draft_execution_blocked`, every gate closed except the design approval of R-543.
+  - *Setting.* The pilot R trio at the local G3 locks under F1 at twice each lock's rate, seeds 42 to 46, 5 inner folds: the settings of pilot U, pinned through its contract.
+  - *Arms.* V0 lock (pilot U's U0); V1 lock with each training positive's RC added as a negative; V2 the oriented RC head (U1) with the same augmentation; V3 that head as given (U1, the RC candidate of R-565).
+  - *Augmentation.* Computed in the training data path of each fold job from the stored rows: no file is written and no build hash changes. The added row inherits the positive's group and fold, so it never reaches a validation fold or crosses a homology group. Positives with an annotated opposite-strand TSS within 25 bp are not augmented (R-543).
+  - *Positive share.* Over the whole training partition, before exclusions, the training positive share falls from 0.500 to 0.333 (*C. pneumoniae*), 0.218 to 0.179 (*E. coli*), and 0.333 to 0.250 (*P. putida*).
+  - *Decision rule (spec section 6).* V1 − V0 ≥ +0.01 on at least two datasets and below −0.01 on none.
+  - *Secondary readings and diagnostics.* V2 − V3 is a secondary reading. Diagnostics: the strand rejection of R-651, the R-430 diagnostic, and the RC gap of the CNNProm *E. coli* opposite-strand CDS negatives (F-129).
+- **Open questions (in the contract).**
+  1. *Source of the opposite-strand TSS annotations.* Recommended: each dataset's own source collection, so no RegulonDB-derived flag exists. The alternative is the independent maps of E9 v4. The source collection includes test-partition records' coordinates.
+  2. *Loss weighting.* Recommended: restore the as-given positive share in the loss, after the collapses of R-651. The alternative is unweighted, as the spec drafts.
+  3. *Reusing U0 and U1 as V0 and V3.* Recommended, after a one-fold rerun equivalence check: 150 new fits instead of 300.
+  4. *Collapse guard.* Proposed: a dataset counts for V1 only if V1 has no more collapsed folds than V0 there.
+  5. *Host.* homegpu01 (recommended) or bioserver03.
+- **Not yet.** The exclusion lists, the runner and its tests, the contract test, the extension of the RegulonDB permission (R-558) to pilot V, and the release.
+- **State.** No dataset, split, gate, or run changed. Nothing was trained.
+
+## R-658 · 2026-12-05 · Pilot V: owner answers to the contract questions
+
+- **Decision (project owner, 2026-12-05, "Aceito as cinco").** The five recommendations of R-656 for `configs/modeling_pilot_v_v1.yaml` are adopted and recorded in its `owner_answers` block (SHA-256 now `73b57c43…`):
+  1. *Exclusion source.* Each dataset's own source collection: the CNNProm *E. coli* header coordinates (tracked source data, not the RegulonDB acquisition) and the E9 v4 loci of the CDBProm *C. pneumoniae* and iPro-MP 15 records. Every record of the collection counts as an annotated TSS, test-partition records included, but only through their coordinates. Records without a locus are counted.
+  2. *Loss weighting.* In V1 and V2, positives weigh 1. Each negative, original or added, weighs n_neg_given / (n_neg_given + n_added). This keeps the positive share of the loss as given. V0 and V3 stay unweighted.
+  3. *Reuse.* V0 and V3 take pilot U's U0 and U1 fold results. Before any V1 or V2 fit, the runner first reruns one fold job of each (*C. pneumoniae*, seed 42, fold 0) on homegpu01. The best epoch and best validation MCC must equal pilot U's within 1e-12; otherwise the run stops. The run is 150 new fits plus the two check jobs.
+  4. *Collapse guard.* A dataset counts toward the +δ condition only if V1 has no more collapsed folds than V0 there.
+  5. *Host.* homegpu01.
+- **Still open.** Contract approval, the exclusion lists, the runner and its tests, the contract test, the RegulonDB extension (R-558) to pilot V, and the release.
+- **State.** No dataset, split, gate, or run changed.
+
+## R-660 · 2026-12-05 · Pilot V: contract approved
+
+- **Decision (project owner, 2026-12-05, "Aprovo").** `configs/modeling_pilot_v_v1.yaml` is approved with the answers of R-658: status `design_approved_execution_blocked`, `owner_contract_approval` true, `training_enabled` and `test_evaluation_enabled` false. SHA-256 `78591167235913562aea0b6820dc1e3cee80ddfd2c801678aec81a7ef8618a3c`; from here the file is a fixed contract, and a change needs a new version.
+- **Next, none authorized.**
+  - the divergent-TSS exclusion lists and their provenance note;
+  - the runner, with the augmentation, the loss weighting, the reuse and its equivalence check, and its tests, plus the contract test;
+  - the extension of the RegulonDB permission (R-558) to pilot V;
+  - the homegpu01 release.
+- **State.** No dataset, split, release, or run changed. Nothing was trained.
