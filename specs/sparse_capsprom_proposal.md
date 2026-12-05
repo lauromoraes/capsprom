@@ -29,6 +29,12 @@ Section 4a became its own draft contract on 2026-12-04 (R-601): the capsule dime
 `d_in × d_out` grid in place of one factor at a time, and a draft now with approval after the
 pilot T readout.
 
+Pilot Y ran on bioserver03 and its readout came back on 2026-12-05 (R-626). For the dense base
+T0 the smallest cell (`d_in` 4, `d_out` 4) stays within δ on all three datasets with 0.18 to 0.24
+of the anchor's parameters, so the reduction holds. For SparseCapsProm (T3) it does not: its
+smallest cells within δ each add one collapse, and T3 collapses with a saturated squash wherever
+`d_in` is large against `d_out`. Both readings describe the positional-mask pooling (R-614).
+
 Pilot T's pooling turned out to be a fixed positional mask (R-610 to R-612). Section 9a (R-616, draft) lists what must change for content-dependent pooling and a staged study to choose the best version. The owner made content dependence a goal and fixed the stage 1 design (D8 to D10, R-618).
 
 ## 1. Question

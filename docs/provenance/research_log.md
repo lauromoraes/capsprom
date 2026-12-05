@@ -15911,3 +15911,41 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Host note.** homegpu01 is a WSL2 host. At 13:55Z the Windows side held 5.3 of 8 GB of GPU
   memory and 43 to 92 % utilization (Xwayland only on the Linux side), with no project job.
   The dry check measures the free memory before the launch.
+
+## R-626 · 2026-12-05 · Capsule dimension pilot (pilot Y) readout: smaller capsules hold for the dense base T0; SparseCapsProm (T3) collapses when d_in outgrows d_out
+
+- **Request (project owner, 2026-12-05, "Quando terminar, rode o decide e norms e traga", then "Registre o readout do piloto Y").**
+- **Run.** The capsule dimension pilot (pilot Y; `configs/modeling_pilot_y_v1.yaml` `05ad227c…`, release v1 `bc3a99c5…`, snapshot `1a433cd`) ran on bioserver03 (RTX 3060) from 02:55 to 16:50 UTC (about 13.9 h, inside the estimate of R-607) and ended with exit code 0. All 1,710 fold jobs completed; no failure was recorded. `decide` (16:54 UTC) and `norms --device cuda` (to 17:03 UTC) ran on the host on the same snapshot with empty error logs. No test partition was read, and no score here is reported as performance.
+- **Returned files.** In `outputs/remote_snapshots/modeling_pilot_y_v1/` (git-ignored), SHA-256 matched against the host's `logs/RETURN_SHA256SUMS`:
+  - `plan_state.json` `b2e5194f…`
+  - `decide.json` `e55a1f63…`
+  - `norms.json` `54f1bd14…`
+  - `mlflow.db` `2ee510fb…`
+  - `run_py.log` `a3988a1a…`
+
+  The job folders and checkpoints stay on the host until this readout is accepted. The boot-time resume row was removed (backup `resume_jobs.tsv.bak-pilot-y`); registry entry `modeling-pilot-y-v1` updated.
+- **Decision (contract rule, δ = 0.01).** Smallest cell within δ of its anchor (median over seeds of the paired difference in mean inner-fold validation MCC), with its parameter ratio to the anchor and its collapses (folds below 0.05, out of 15; every anchor has 0):
+
+  | Base | *C. pneumoniae* | CNNProm *E. coli* σ70 | iPro-MP 15 *P. putida* | Reduction holds |
+  | --- | --- | --- | --- | --- |
+  | Dense base, T0 | i4-o4: +0.026, 0.18, 0 | i4-o4: +0.015, 0.20, 0 | i4-o4: +0.007, 0.24, 0 | yes |
+  | SparseCapsProm, T3 | i4-o4: +0.003, 0.53, 1 | i4-o4: 0.000, 0.57, 1 | i4-o8: −0.004, 0.60, 1 | no (collapses) |
+
+  For T0 the smallest grid cell is within δ on all three datasets, with no collapse; across the T0 grid every difference lies between −0.010 and +0.027, and its 7 collapses (of 900 folds) fall on cells with d_in 11 or 16 (6 on *P. putida*, 1 on *E. coli*). For T3 the smallest cell within δ has fewer parameters on all three datasets, but each has one collapse more than its anchor, so the rule's collapse clause fails. The interaction reading: the smallest cell is the same for both bases on *C. pneumoniae* and *E. coli* and differs on *P. putida*.
+- **T3 surface (descriptive).** T3 fails where d_in is large against d_out. Cells with d_out 4 or 8 and d_in of 8 or more lose 0.2 to 0.8 MCC (except T3-i8-o8 on *E. coli*), with up to 15 of 15 folds collapsed; on *P. putida* every d_out 4 cell loses about 0.3, d_in 4 included; d_in 16 also loses at d_out 16 (−0.12, −0.15, −0.16); every d_out 32 cell lies between −0.011 and +0.011. At d_in 4 the d_out 16 cell has no collapse on any dataset (+0.019, +0.001, −0.001; ratio 0.55, 0.60, 0.61). The rule names the smallest cell and claims no cell as better; this line is a reading, not a selection.
+- **Norms (descriptive).** Median share of class-capsule lengths above 0.95 on the validation rows at the best checkpoint:
+  - T0: 0.002 to 0.004 for every d_out, with a median pre-squash norm of about 1.39;
+  - T3, rows d_in 4, 6, 8, 11, 16 and columns d_out 4, 8, 16, 32:
+
+    | d_in | o4 | o8 | o16 | o32 |
+    | --- | --- | --- | --- | --- |
+    | 4 | 0.14 | 0.02 | 0.01 | 0.01 |
+    | 6 | 0.31 | 0.03 | 0.02 | 0.01 |
+    | 8 | 0.61 | 0.21 | 0.02 | 0.02 |
+    | 11 | 0.90 | 0.70 | 0.03 | 0.01 |
+    | 16 | 0.90 | 0.80 | 0.22 | 0.02 |
+
+  The T3 median pre-squash norm is 19.1 at d_out 4 against 1.4 at d_out 32. The saturation pattern matches the collapse pattern. This is consistent with the fixed pooling gain near N/J (R-612), which scales the class-capsule input with no per-row normalization, driving the squash into saturation when d_in is large against d_out; it is a reading, not a tested mechanism.
+- **Consequence (contract).** The reduction holds for T0, so the search study of proposal section 9 may add primary_dim (4 to 16) and output_dim (4 to 32) as search axes under rule B of M-17, only by a separate owner decision and contract that declares the break of axis parity with the G3 and Efficient spaces. It does not hold for T3 under the rule. Nothing is promoted to a lock.
+- **Limits.** Each cell ran at its base lock and twice the lock's rate, not at its own optimum. Both bases pool through a fixed positional mask (R-610 to R-612), so the T3 reading of d_out does not transfer to a content-dependent pooling (section 9a); the follow-up interest of R-614 stands. Three datasets and three seeds; start of learning per cell is in `decide.json` and was not summarized here.
+- **State.** No dataset, split, contract, or code changed. No test partition was read.
