@@ -16765,3 +16765,18 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - *RegulonDB rows.* CNNProm *E. coli* rows under R-674.
 - **Test.** `tests/test_modeling_pilot_v_v1.py` checks the release against the contract: hash, host, maximum fits, the training files equal to pilot U's release, the lists equal to the tracked summary, the snapshots equal to the contract pins plus pilot U's, and only the training gate. While the release is a draft, `check_pilot_release` refuses it.
 - **State.** Nothing was authorized or sent. homegpu01 has no job running, and its GPU is idle.
+
+## R-680 · 2026-12-05 · Pilot V: release authorized
+
+- **Authorization (project owner, 2026-12-05, "Autorizo").** `configs/modeling_pilot_v_v1_release_v1.yaml` is authorized, with `training_enabled` true. SHA-256 `f247c9332c3a228a8197c4af6c554bf716e6de32f3d60ead5e20c4ed2012cd7c`.
+  - It targets the approved contract (`78591167…`) and opens no other gate.
+  - `check_pilot_release` accepts it, as `tests/test_modeling_pilot_v_v1.py` checks.
+- **Host.** At authorization, homegpu01 ran no job: GPU at 0% and no pilot process.
+- **Next.** In this order:
+  1. Send this commit as an LF git archive, then the six data files, three exclusion lists, and five snapshots, with hashes checked.
+  2. Run the dry check on the host.
+  3. Launch `prepare` and `run`.
+  4. Register the job.
+
+  The launch gets its own entry.
+- **State.** No run yet. The test step stays closed.

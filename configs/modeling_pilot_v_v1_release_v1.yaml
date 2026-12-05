@@ -1,16 +1,18 @@
 # Training release for configs/modeling_pilot_v_v1.yaml (pilot V on homegpu01; logs R-660,
-# R-663, R-672, R-674, R-679). Once authorized it opens only the pilot's training gate, through
+# R-663, R-672, R-674, R-679, R-680). Once authorized it opens only the pilot's training gate, through
 # scripts/run_modeling_pilot_v.py run --release <this file>.
 # capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and
 # refuses any release that opens another gate as well. The pilot config keeps
 # training_enabled false, and its hash pins the design.
-# Drafted (R-679): every gate is closed until the owner authorizes it.
+# Authorized (R-680): training_enabled is open for this release only.
 release:
   name: modeling-pilot-v-v1-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
+  authorized_on: '2026-12-05'
+  authorization_source: explicit_owner_instruction "Autorizo" (authorize, send, dry check, launch; R-680)
   drafted_on: '2026-12-05'
-  research_log: R-660, R-663, R-672, R-674, R-679
+  research_log: R-660, R-663, R-672, R-674, R-679, R-680
 
 scope:
   pilot_config: configs/modeling_pilot_v_v1.yaml
@@ -135,4 +137,4 @@ analysis_after_return: >-
   Neither trains, and neither reads a test partition; no score is reported as performance.
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
