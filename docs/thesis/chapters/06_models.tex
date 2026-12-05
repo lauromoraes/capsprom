@@ -42,6 +42,18 @@ are propagated through the final capsule computation. This policy avoids
 backpropagation through the iterative routing-state updates and is recorded
 explicitly in every experiment configuration.
 
+Figure~\ref{fig:capsprom-architecture} summarizes the reference architecture.
+Panel~A follows the box-and-arrow representation of capsule networks for biological
+sequences~\citep{wang2019capsule,nguyen2019iprodna} and gives the tensor shape of every
+stage for both window lengths. Panel~B traces one primary capsule back to the 17
+nucleotides it depends on, which shows that each capsule summarizes a local region of the
+sequence with an eight-dimensional vector. Panel~C details the computation of the class
+capsules in the form used by \citet{wang2019capsule} and \citet{nguyen2019iprodna}, and
+panel~D contrasts a convolution unit with a capsule, following the comparison of
+\citet{desousaribeiro2022learning}.
+
+\input{figures/capsprom_architecture}
+
 For reconstruction, the non-selected class capsule is set to zero and the
 complete masked two-capsule tensor is flattened before entering the decoder.
 The auxiliary objective is the mean across samples of the summed squared error
