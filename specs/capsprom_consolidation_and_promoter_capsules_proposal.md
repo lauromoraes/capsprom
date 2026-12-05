@@ -1,0 +1,274 @@
+# Tuned CapsProm consolidation and a promoter-grammar capsule network (proposal)
+
+## Status
+
+Drafted 2026-12-05 at the owner's request (R-655): compare the recent CapsProm studies,
+name the most promising options, choose a "best version" of Tuned CapsProm (G3), and propose
+a capsule architecture designed for promoter recognition. This is a proposal only. Nothing
+here is approved, versioned, or run. No gate, contract, release, dataset, or split changed.
+Owner decision D1 (R-655): wait for the content-pooling stage 2 and capsule-dimension readouts
+before freezing the best version; D2 to D4 remain open.
+No test partition was read. Every number is an inner-validation MCC on train(D) of an
+exploratory run (all runs before the final protocols are exploratory and not binding).
+
+## 1. Cross-pilot comparison on the shared trio
+
+### 1.1 What can be compared
+
+Pilots Q, R, S, T, U, W and Y share the same three training identities
+(`cdbprom-chlamydophila-pneumoniae`, `cnnprom-ecoli-sigma70` and
+`ipro-mp-15-pseudomonas-putida-kt2440`, all `orig-common-v1`), the same five inner folds,
+the same per-fold criterion (best validation MCC), and seeds 42 to 44 (U and W add 45 and
+46). That makes their absolute five-fold means comparable seed by seed, with these limits:
+
+- Training settings differ. Q, R and S ran at the lock's learning rate without F1. T and Y ran
+  at twice the lock's rate (the Efficient models do not read F1). U and W ran under F1 at twice
+  the rate.
+- Hosts differ (homegpu01 against bioserver03), which moves single seeds (R-644).
+- Each pilot's own rule was set before its run; this cross-pilot reading was not, so it is
+  descriptive and it chooses nothing by itself.
+- Pilot P used an older data identity (`cdbprom-prokaryotic-…`) and is not in the table.
+
+Anchor: the G3 lock with dynamic routing under F1 at twice the lock's rate (W0, identical to
+U0), the training of the G3 refit v2 and v3. Seed SD of W0's five-fold mean: 0.006, 0.007,
+0.002 (R-591).
+
+### 1.2 Paired differences against the G3 lock (W0)
+
+Median over shared seeds of (arm − W0), five-fold mean MCC. Columns: *C. pneumoniae* /
+*E. coli* σ70 / *P. putida*. Computed from the returned `plan_state.json` files in
+`outputs/remote_snapshots/` (script in the session scratchpad, not committed).
+
+| Arm | Family | Δ vs W0 | Collapses (folds < 0.05) | Parameters vs lock |
+| --- | --- | --- | --- | --- |
+| W3, orthogonal votes + pruning | OrthCaps, dynamic routing | +0.013 / +0.008 / −0.005 | 0 | lower |
+| T3-i6-o16 | SparseCapsProm, smaller capsules | +0.008 / +0.001 / +0.002 | 0 | ≈ 0.2 to 0.3 |
+| Q0, the G3 lock at its own rate, no F1 | dynamic routing | +0.015 / −0.004 / −0.005 | 1 | 1.0 |
+| R0, the same | dynamic routing | +0.009 / +0.002 / −0.001 | 1 | 1.0 |
+| T3, SparseCapsProm at the lock dimensions | sparse mask | +0.008 / −0.004 / −0.004 | 0 | 0.17 to 0.24 of T0 |
+| W4, full OrthCaps head | entmax pooling | +0.010 / −0.004 / −0.006 | 0 | lower |
+| U1, oriented RC head | dynamic routing | −0.022 / −0.006 / +0.006 | 0 | — |
+| T0-i4-o4, dense S2g, smallest capsules | attention pooling | −0.007 / −0.016 / −0.013 | 0 | 0.18 to 0.24 of T0 |
+| S2g, T0 (the Efficient base) | attention pooling | −0.021 to −0.032 / −0.026 to −0.031 / −0.011 to −0.020 | 0 | — |
+| T2, shared votes alone | sparse votes | −0.107 / −0.001 / +0.027 | 0 | — |
+| W1, pruning alone | OrthCaps | −0.097 / −0.007 / −0.011 | 0 | — |
+| R1, R3, R4, U2, U3 (RC and signed heads) | — | −0.02 to −0.17 / −0.04 to −0.17 / −0.01 to −0.16 | up to 4 | — |
+
+From the stem normalization (10 seeds), symmetry (10 seeds) and F1 rate pilots, on the two
+datasets they share with W0: F1 at the lock rate +0.011 / +0.003, SB2 (learned class bias)
+within ±0.005 of SB0, N0 (stem normalization) collapses on *P. putida* (15 of 50 folds).
+
+### 1.3 Readings
+
+1. **No arm beats the G3 dynamic-routing lock by δ = 0.01 on two of three datasets.** The
+   closest are W3 (+0.013, +0.008, −0.005), Q0 at the lock's own rate (+0.015, −0.004,
+   −0.005) and the T3 family (within ±0.01). All are inside about two seed SDs of W0.
+2. **The Efficient attention-pooling base (S2g, T0) is the weakest live family**: 0.02 to 0.03
+   below the lock on all three datasets, at every capsule dimension of pilot Y. SparseCapsProm
+   (T3) closes that gap with a fifth of the parameters but does not pass the lock.
+3. **The capsule-dimension search (R-629 to R-650) tunes that weaker base.** Its readout
+   compares the new lock (D) with the Efficient lock (E), not with G3. To matter for the best
+   version, D would need to gain about +0.03 over E. Pilot Y found differences of at most
+   +0.027 across the whole T0 grid. Expect a parsimony result, not a gain over G3.
+4. **Training fixes, not architecture, removed the failures**: F1 removed collapse (0 of 800
+   folds, R-485, R-636) and SB2 removed most late starts (129 to 21 of 350, R-593) at no MCC
+   cost. Twice the rate makes training faster, not better.
+5. **The second input is the only signal of a gain above noise.** Pilot P's A4 (one-hot plus a
+   3-mer and GC branch fused at the capsule set) gave +0.010, +0.030, +0.026 against A0
+   (R-239). It ran on the older data identity and was never combined with the G3 lock. E10
+   plans it only as an ablation.
+6. ***P. putida* sits at a ceiling of 0.38 to 0.42** for every arm. The ceiling is consistent
+   with label noise (F-227, F-228), so no architecture can be read there.
+7. **Against the CNNProm reimplementation (G1)**, the G3 refit v2 is ahead on all 36 datasets
+   of contract v2. The median seed-paired difference of the five-fold mean is +0.031 (range
+   +0.003 to +0.117; at least +0.01 on 33 of 36). The G3 lock was chosen on the same folds and
+   G1 was not tuned, so the gap is optimistic. E3 and E4 settle it with the test protocol.
+
+## 2. Proposal A: the best version of Tuned CapsProm (G3)
+
+### 2.1 Recommendation: freeze the G3 refit v3 as the best version
+
+The G3 lock with dynamic routing, F1 and SB2 at twice the lock's rate
+(`configs/capsprom_g3_local_final_v3.yaml`, approved R-635). It already carries everything the
+pilots kept, and nothing that they rejected:
+
+| Component | Status | Evidence |
+| --- | --- | --- |
+| Per-dataset lock from the frozen space (rule B) | kept | F-219, R-335 |
+| Dynamic routing (uniform routing is equivalent) | kept | R-457, R-461 |
+| F1, vote sum over √N | kept | R-485, R-636, M-20 |
+| SB2, learned per-class bias | kept | R-593, R-637 |
+| Twice the lock's rate, Adam, no decay, no dropout, patience 15 | kept | R-497, R-527, R-538 |
+| Residual stem blocks | rejected (b0 stays) | R-647 |
+| N0 stem normalization | rejected | R-485 |
+| OrthCaps pruning, orthogonal votes, entmax head | not kept | R-591 |
+| RC equivariance, oriented and signed heads | not kept | F-226, R-565 |
+| Embedding and physicochemical inputs | not promoted | R-239 |
+
+Freezing it does not need the dimension study, stage 2 of content pooling, or the Efficient
+readout to finish: none of them can change the G3 lock without a separate contract.
+
+### 2.2 Candidate additions, ranked
+
+Each is one factor on top of the v3 lock and needs a trio pilot with the usual rule
+(δ = 0.01, two datasets up, none below −δ, no added collapse) before any 36-dataset change.
+
+| Rank | Addition | Expected gain | Cost | Main risk |
+| --- | --- | --- | --- | --- |
+| A1 | Second input: the A4 3-mer + GC branch fused at the capsule set | +0.01 to +0.03 on two of three (pilot P) | small; code exists | A4 was measured on the old identity and at the reference configuration, not at the lock; the gain may come from GC, which F-203 equalizes in recon |
+| A2 | SparseCapsProm head (T3 at d_in ≤ d_out, e.g. i6-o16) as a parsimony variant | none in MCC; 0.2 to 0.3 of the parameters | one trio pilot | collapses when d_in > d_out (R-626); a positional mask, not routing (R-610 to R-612) |
+| A3 | W3 (orthogonal votes + pruning) | +0.01 on two datasets, below the rule | one trio pilot | labelled harmless, not helpful (R-591); slower symmetry breaking |
+
+Recommended: a single "consolidation pilot" with arms v3 (anchor), v3 + A1, v3 + A6 (the A4
+information control) and T3-i6-o16 under v3 training, seeds 42 to 46, on the trio. That is 4
+arms × 3 datasets × 5 seeds × 5 folds = 300 fits, about 3 to 4 h on bioserver03 (from pilot T
+and W fit times).
+
+### 2.3 Further levers for G3 (added R-655, owner request)
+
+Levers beyond the additions of section 2.2, none run yet. Each needs its own versioned contract
+and is read on inner validation of train(D) only.
+
+| Rank | Lever | Rationale and evidence | Cost | Main risk |
+| --- | --- | --- | --- | --- |
+| X1 | Seed ensemble and weight averaging: mean prediction of the final fits' seeds; EMA or SWA over the last epochs | Between-seed SD of the lock reaches 0.06 (F-193); the late plateau is noisy (F-150); the 10 final fits per dataset exist | very low; scoring is CPU, on bioserver04 | gains mostly stability, not inner MCC; needs a rule for comparing an ensemble with single models |
+| X2 | Shift augmentation of ±1 to 3 nt | Never tested; RC augmentation hurt because windows are oriented (F-226), while a small shift keeps orientation and mimics TSS uncertainty | low; one arm in the consolidation pilot | blurs the position signal the lock uses (F-203) |
+| X3 | Exponential activation in the first layer | Cleaner, more robust motif filters in genomic CNNs (Koo and Ploenzke 2021); also the stem of Proposal B | low; one line | may slow the start; check late starts |
+| X4 | Check whether the G3 locks sit on the boundary of the frozen space | The Efficient locks hit kernel 9, stride 2 and batch 64 (R-450); not checked for G3 | descriptive; no training | widening an axis is a new search contract |
+| X5 | Label-noise handling on low-MCC sets: label smoothing, a robust loss, co-teaching, or PU learning with intergenic negatives as unlabeled; scored with the original labels | Low-MCC iPro-MP sets have 4 to 30 times more suspect labels (F-227); suspect positives lack the −10 box (F-228) | medium; own contract on all 36 datasets | confusing noise with a weak model; must not cost the clean sets (iPro-MP 01, 09, 11) |
+| X6 | Pretraining on the cross-organism recon pools, then per-dataset fine-tuning | Small sets (646 rows for *C. pneumoniae*) could gain; pools of 165 to 193 thousand records already exclude cross-dataset neighbours (F-208); E15 is the starting point | high; a new model identity, not a G3 change | transfer may dilute organism specificity; leakage audit of the pools against each dataset's test partition |
+
+Already tested and not to be repeated without new evidence: residual stem blocks (R-647), stem
+normalization N0 (R-485), weight decay (R-497, R-527), dropout, OrthCaps pruning and orthogonal
+votes (R-591), RC equivariance and oriented or signed heads (F-226, R-565), embedding and
+physicochemical inputs (R-239), learning rates above twice the lock's.
+
+Suggested order: X1 first (nearly free); then X2 and X3 as arms of the consolidation pilot of
+section 2.2; X4 as a descriptive check; X5 and X6 last, as separate contracts with a thesis-scope
+decision.
+
+## 3. Proposal B: a promoter-grammar capsule network
+
+### 3.1 What a promoter model must capture
+
+- **Motifs**: degenerate boxes (σ70 −35 and −10, the extended −10, the discriminator, TATA in
+  archaea) at different strengths. F-203 places the largest class difference on these
+  elements.
+- **Grammar**: the relative position of two motifs (σ70 spacer 15 to 19 nt), tolerant to
+  shifts. A fixed positional mask cannot represent it, and neither can a single motif.
+- **Context**: coding versus non-coding background (F-204), GC, and oriented windows (F-226).
+- **Heterogeneity**: iPro-MP sets mix sigma factors and internal TSSs (F-227, F-228), so the
+  grammar must be learned, not hard-coded.
+
+Capsules fit this naturally if the pose of a motif capsule is its position: lower capsules can
+then vote for where the promoter's TSS is, and agreement between a −35 vote and a −10 vote is
+exactly the spacing rule. The project's capsule heads have not used pose this way: dynamic
+routing at the lock votes on content vectors, S2g and T3 learn a fixed positional mask
+(R-610 to R-612), and the only head that followed content (C10) has no explicit geometry.
+
+### 3.2 Evidence the design rests on
+
+| Finding | Source |
+| --- | --- |
+| A dilated motif-capsule layer reaching ≥ 38 nt learns planted spacing (0.96 to 0.99) when read by max + linear | R-621 |
+| A content-dependent class head (learned query, cosine, sum over √k: C10) learns spacing in 9 of 10 seeds; 1 in 10 collapses to a fixed map | R-623, R-644 |
+| Heads that average over the full support stay at chance on spacing; the plain mean dilutes one informative capsule | R-623 |
+| Learned query and sum over the support make pooling content-dependent on the synthetic shift test; content did not beat the plain mean on presence tasks | R-622 |
+| Saturated squash marks collapse in every family; F1-type scaling prevents it | R-636 |
+| A small learned class asymmetry removes late starts | R-593 |
+| Exponential first-layer activations give cleaner, more robust motif filters in genomic CNNs | Koo and Ploenzke 2021 |
+| Max pooling and filter size control what first-layer filters learn | Koo and Eddy 2019 |
+| One filter per unit (ExplaiNN) or attention that exposes motif instances and syntax (ARGMINN) make motif grammar readable | Novakovsky et al. 2023; ARGMINN 2024 |
+| Pose agreement as routing: matrix capsules with EM routing | Hinton, Sabour and Frosst 2018 |
+| Sparse attention routing with pruning (OrthCaps) did not help here | Geng et al. 2024; R-591 |
+| Capsule promoter predictors in the literature (CapsProm, Depicter, iPromoter-CLA) use content routing, with no explicit spacing | Moraes et al. 2021; Zhu et al. 2021; docs/related_work.md |
+
+### 3.3 Architecture
+
+Working name: promoter-grammar capsule network (PGCaps). Input: an oriented 81-nt one-hot
+window.
+
+1. **Motif stem.** A convolution with exponential activation in the first layer only
+   (Koo and Ploenzke), kernel 9 to 13 as in the G3 space.
+2. **Motif capsules.** The dilated motif-capsule layer of `src/capsprom/models/motif_caps.py`
+   (window 9, dilation 4, reach 38 nt), K motif types, one capsule per (type, position). Each
+   capsule's length is presence. Part of its vector is pose: a learned offset per type that
+   predicts the TSS position, and the rest is content.
+3. **Pose-agreement layer (new).** Each motif capsule votes for a TSS position
+   `p_i + Δ_type ± σ_type` (Δ and σ learned per type, σ ≥ 1 nt). The promoter capsule at
+   candidate TSS position t gathers the votes whose predicted positions fall near t (Gaussian
+   kernel), weighted by presence. Agreement between two different types at the same t is the
+   spacing rule, learned with its tolerance. This is routing by agreement in which the
+   agreement is geometric, in the spirit of EM routing, and in one dimension.
+4. **Class layer.** Over candidate positions t: the content-dependent head C10 (learned query,
+   cosine logit, sum over √k), with max over t + linear as the reference head that worked in
+   R-621. The pose of the winning promoter capsule is a TSS estimate and is read out for
+   interpretation, not trained against a label.
+5. **Context branch (optional).** The A4 3-mer + GC branch fused at the class layer, so the
+   model can use background without hiding it in motif capsules.
+6. **Stability kit, from the start.** Sums scaled by √N or √k (F1, L5b); learned class bias
+   (SB2); class-capsule saturation logged each epoch (R-636); no residual blocks, or the
+   `bn_branch` form only (R-647).
+
+### 3.4 Ablation ladder
+
+| Arm | Content | Question |
+| --- | --- | --- |
+| PG0 | motif capsules + max + linear | Does the motif layer reach the G3 lock on project data? |
+| PG1 | PG0 with the C10 class head | Does a capsule class head add to max + linear? |
+| PG2 | PG1 with the pose-agreement layer | Does explicit geometric agreement add to content pooling? |
+| PG3 | PG2 with the exponential first layer | Cleaner motifs, same MCC? |
+| PG4 | PG3 with the context branch | Does background add once grammar is explicit? |
+| References | G3 v3 lock; T3-i6-o16; G1 CNNProm; the max-pooled CNN of stage 1 (R3) | — |
+
+### 3.5 Staged study
+
+1. **Synthetic (CPU, bioserver04).** The R-346 generator with σ70-like boxes, spacer 15 to 19
+   with a tolerance, decoys, shifted windows, and controls carrying one box. Gate: PG2 above
+   PG1 on spacing with a tolerance, PG2's TSS estimate within ±2 nt in most rows, no fixed-map
+   collapse in ≥ 9 of 10 seeds.
+2. **Trio pilot (bioserver03).** The ladder against the v3 anchor, seeds 42 to 46, the usual
+   rule. Read *P. putida* only for collapse (ceiling).
+3. **Search and 36 datasets.** Only after a positive trio, each under its own contract.
+
+### 3.6 Benefits and risks
+
+| | Proposal A (G3 v3 + additions) | Proposal B (PGCaps) |
+| --- | --- | --- |
+| Expected MCC | parity now; A1 may add 0.01 to 0.03 | unknown; the synthetic evidence is strong, project evidence is none |
+| Cost | ready; one trio pilot of about 3 to 4 h | new code (pose layer), synthetic stage, then trio pilot; days |
+| Interpretability | low: dynamic routing on content | high: motif types, spacing Δ and σ, a TSS estimate per row, testable against F-203 positions |
+| Thesis value | settles the primary contrasts (E3, E4) on a stable model | a capsule design argued from promoter biology, which answers "why capsules" |
+| Main risks | A4's gain may not survive at the lock or on recon; dimension study may distract | 1 in 10 seeds collapsed to a fixed map (R-644) and start depends on the host; small sets (646 rows) may not feed a pose layer; non-σ70 promoters need several learned grammars; designed after seeing the trio (forking paths) |
+| Mitigation | one-factor trio pilots; A6 information control | seed-collapse rate as a stop rule; K ≥ 8 motif types; stability kit; held-out datasets beyond the trio for the decision |
+
+## 4. Owner decisions
+
+- D1. Freeze the G3 refit v3 as the best version of Tuned CapsProm (recommended), or wait for
+  the dimension study and stage 2 readouts.
+- D2. Run the consolidation pilot of section 2.2 (v3, v3 + A4, v3 + A6, T3-i6-o16).
+- D3. Start Proposal B at the synthetic stage (code of the pose-agreement layer, CPU on
+  bioserver04), or defer it after E3 and E4.
+- D4. Whether the dimension study keeps its GPU slot ahead of the consolidation pilot.
+
+## 5. References
+
+- Moraes et al. 2021. CapsProm: a capsule network for promoter prediction. arXiv:2112.03710.
+- Zhu et al. 2021. Depicter: computational identification of eukaryotic promoters based on
+  cascaded deep capsule neural networks. Briefings in Bioinformatics, bbaa299.
+- iPromoter-CLA (capsules with a Bi-LSTM); see `docs/related_work.md`.
+- Mazzia, Salvetti and Chiaberge 2021. Efficient-CapsNet. Scientific Reports.
+- Geng et al. 2024. OrthCaps: an orthogonal capsule network with sparse attention routing and
+  pruning. arXiv:2403.13351.
+- Hinton, Sabour and Frosst 2018. Matrix capsules with EM routing. ICLR.
+- Peters, Niculae and Martins 2019. Sparse sequence-to-sequence models (entmax). ACL.
+- Koo and Ploenzke 2021. Improving representations of genomic sequence motifs in
+  convolutional networks with exponential activations. Nature Machine Intelligence 3:258–266.
+- Koo and Eddy 2019. Representation learning of genomic sequence motifs with convolutional
+  neural networks. PLoS Computational Biology.
+- Novakovsky et al. 2023. ExplaiNN: interpretable and transparent neural networks for
+  genomics. Genome Biology.
+- ARGMINN 2024. A mechanistically interpretable neural network for regulatory genomics.
+  arXiv:2410.06211.
+- Mallet and Vert 2021. Reverse-complement equivariant networks for DNA sequences. NeurIPS
+  (R-439).
