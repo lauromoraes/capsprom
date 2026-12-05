@@ -15572,3 +15572,33 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - The same holds for S2g in pilots Q and S, so "self-attention routing" in those readouts describes the code, not the behavior. This needs a line where those results are cited.
   - A content-dependent variant needs the agreement term on the scale of the bias, for example a learned temperature on the input term (the cosine form already in the code) or a gain applied after pooling. That is a design question for the search study of proposal section 9, not for this contract.
 - **State.** No gate, release, dataset, or split changed. No test partition was read. No score here is reported as performance.
+
+## R-612 · 2026-12-05 · SparseCapsProm pilot (pilot T): the class gain fixes the vote scale, so the pooling ignores the sequence
+
+- **Request (project owner, 2026-12-05, "Sim, medir a causa").** Measure the cause proposed in R-611: the gain and the scale of the votes.
+- **Probe.** Script `scale_t.py` (`3bf0af00…`, on the host in `logs/` and with the returned files) read the pooling layer of seed 42, fold 0, for every arm and dataset. It read the layer both at the best checkpoint and freshly built with the same seed, and scored the fold's validation rows on the CPU. Output `scale_probe.json` (`3316cbf7…`) is in `outputs/remote_snapshots/modeling_pilot_t_v1/`. No training; no test partition.
+- **Measured (means over rows and capsules, trained checkpoints).**
+
+  | Quantity | Range over arms and datasets |
+  | --- | --- |
+  | Primary-capsule norm \|u\| | 0.04 to 0.18 |
+  | Vote norm \|W u\| | 0.004 to 0.027 |
+  | Input term \|t\| of the pooling logit | 1e-6 to 1.1e-5 |
+  | Bias spread across positions | 0.015 to 0.19 |
+  | Gain exp(g) | 366 to 890; init N/J = 383, 882, 724 |
+  | Pooled vote \|Σ c · votes\| | 0.0017 to 0.0037 |
+  | Pre-squash norm (pooled × gain) | 1.20 to 1.70 |
+
+- **Cause confirmed.**
+  - The gain hardly trains: it ends within 14 % of its initial value N/J in every arm, the largest drift being *P. putida* class 1 under shared votes, 724 → 623 to 663.
+  - Training sets the pre-squash norm near 1.2 to 1.7. With the gain fixed near N/J, the pooled vote must stay near 1.5 / (N/J), about 0.002 to 0.004, so the votes stay small.
+  - The agreement term goes with the square of the vote norm divided by sqrt(16), so it ends near 1e-5, three to four orders of magnitude below the bias spread.
+  - For the input term to reach the bias spread (about 0.03), the votes would have to be about 30 to 50 times larger. At this gain that would push the pre-squash norm far past the squash's working range.
+  - The same holds at initialization, where the input term is 0 to 5e-6. The map is input-independent from the first step, not something training drifts into.
+- **Side finding: initialization scale.** The per-capsule vote tensor `[N, J, d_in, d_out]` is initialized with xavier-uniform, which counts N in its fan-out. Its standard deviation is therefore 0.003 to 0.004, and the dense arms (T0, T1) start with a pre-squash norm of 0.03, deep in the squash's flat region. Training grows W about fivefold. The shared-vote arms (`[C, J, d_in, d_out]`, std 0.023 to 0.028) start at 1.5 to 1.8 and keep their scale. This difference in starting point is descriptive. It may bear on why shared votes help T2 and T3 on two datasets, but this pilot does not test that.
+- **What follows.**
+  - With the gain initialized at log(N/J) (D3, owner answer R-594), the agreement term of this pooling cannot compete with the bias. The architecture is, in effect, a learned positional (and, under entmax, sparse) weighting.
+  - A content-dependent form needs the logit on a scale independent of the gain. Examples: the cosine form with a learned temperature, already in `SelfAttentionRoutingCapsules` (`cosine=True`); or the agreement computed on gain-scaled votes, which multiplies it by about (N/J)².
+  - That is a design choice for the search study of proposal section 9 and needs its own contract.
+  - The capsule dimension pilot Y (draft, R-601) varies the dimensions of this same pooling. Its readings would inherit this behavior.
+- **State.** No gate, release, dataset, or split changed. No test partition was read. No score here is reported as performance.
