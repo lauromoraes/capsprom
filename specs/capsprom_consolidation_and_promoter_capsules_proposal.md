@@ -219,7 +219,22 @@ window.
 | PG2 | PG1 with the pose-agreement layer | Does explicit geometric agreement add to content pooling? |
 | PG3 | PG2 with the exponential first layer | Cleaner motifs, same MCC? |
 | PG4 | PG3 with the context branch | Does background add once grammar is explicit? |
+| PG2p (variant, added R-662) | PG2 with a scalar presence per motif capsule in place of the squashed length | Does separating presence from pose help the geometric agreement? |
 | References | G3 v3 lock; T3-i6-o16; G1 CNNProm; the max-pooled CNN of stage 1 (R3) | — |
+
+**Variant PG2p: scalar presence (owner request, R-662).** In PG2 one squashed vector carries
+both presence (its length) and pose (the TSS offset and content), so the squash also rescales
+the offset that the pose-agreement layer reads. PG2p gives each motif capsule a separate
+presence `a = sigmoid(w·h + b)` and an unsquashed pose; the votes are weighted by `a`, as the
+logistic presence unit of EM routing (Hinton et al. 2018) and the part and object presences of
+stacked capsule autoencoders (Kosiorek et al. 2019). Only the motif-capsule layer changes: the
+class layer stays C10 as in PG2, so PG2p − PG2 isolates the presence form. It runs beside PG2
+in the synthetic stage under the same gate and enters the trio pilot only if it passes. Two
+cautions: a presence head bounded only by a sigmoid can saturate like the squash did (R-636),
+so presence saturation is logged with the stability kit; and a readout that becomes a linear
+map of an unconstrained pose weakens the "capsules beyond the stem" contrast (E4), which is why
+the class layer is left unchanged. Squash-free readouts checked in the literature (R-657):
+self-routing (Hahn et al. 2019) and LayerNorm poses with a linear head (Tsai et al. 2020).
 
 ### 3.5 Staged study
 
@@ -261,6 +276,10 @@ window.
 - Geng et al. 2024. OrthCaps: an orthogonal capsule network with sparse attention routing and
   pruning. arXiv:2403.13351.
 - Hinton, Sabour and Frosst 2018. Matrix capsules with EM routing. ICLR.
+- Kosiorek, Sabour, Teh and Hinton 2019. Stacked capsule autoencoders. NeurIPS.
+- Hahn, Pyeon and Kim 2019. Self-routing capsule networks. NeurIPS.
+- Tsai, Srivastava, Goh and Salakhutdinov 2020. Capsules with inverted dot-product attention
+  routing. ICLR.
 - Peters, Niculae and Martins 2019. Sparse sequence-to-sequence models (entmax). ACL.
 - Koo and Ploenzke 2021. Improving representations of genomic sequence motifs in
   convolutional networks with exponential activations. Nature Machine Intelligence 3:258–266.

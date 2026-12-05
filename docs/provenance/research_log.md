@@ -16571,3 +16571,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Host check before the release (read only).** The v2 plan state on the host hashes to the pin (`467ba21f…`); the epoch-stage outputs hold 32 GB; the GPU is busy with stage 2; 20 CPUs, 59 GB available.
 - **Test.** `tests/test_g3_seed_ensemble.py` checks that the release pins the approved contract and plan and opens `scoring_enabled` alone. `make check-remote` on bioserver04: 1,356 passed, 49 skipped.
 - **State.** No dataset, split, model, or run changed. No test partition was read.
+
+## R-662 · 2026-12-05 · PGCaps: scalar-presence variant PG2p added to the proposal
+
+- **Request (project owner, 2026-12-05, "registro a presença escalar como variante na seção 3 da proposta PGCaps? Sim").** Record a motif-capsule variant with presence separate from pose, from the squash alternatives checked in R-657.
+- **Added.** `specs/capsprom_consolidation_and_promoter_capsules_proposal.md` section 3.4: arm PG2p, PG2 with a scalar presence `sigmoid(w·h + b)` per motif capsule and an unsquashed pose, votes weighted by presence (as in EM routing and stacked capsule autoencoders). The class layer stays C10, so PG2p − PG2 isolates the presence form. It runs beside PG2 in the synthetic stage under the same gate. Presence saturation is logged with the stability kit (R-636). Section 5 lists Kosiorek et al. 2019, Hahn et al. 2019 and Tsai et al. 2020. The glossary PGCaps entry names PG2p.
+- **Reasoning.** In PG2 the squash rescales the TSS offset that the pose-agreement layer reads. The exponential squash of pilot Q arm Q4 is more sensitive near zero but reaches length 0.95 at norm ≈ 3.0, against ≈ 4.36 for the Sabour squash, so it does not address the saturation of R-636. A linear readout of an unconstrained pose (Tsai et al.) would weaken the E4 contrast, so the class layer is not changed.
+- **State.** Proposal only; nothing approved, versioned, or run. No contract, gate, release, code, dataset, or split changed. No test partition was read.
