@@ -15685,3 +15685,16 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Optional: a shifted-window robustness read, after a data-policy check.
 - **Open owner decisions.** D8 scope, D9 stage 1 arms, D10 content threshold. Pilot Y timing was settled by the owner while this was drafted (R-614): it runs as a mask-model study. Glossary row added for the levers.
 - **State.** No gate, release, dataset, or split changed. No test partition was read.
+
+## R-618 · 2026-12-05 · SparseCapsProm: owner decisions D8 to D10 on content-dependent pooling
+
+- **Request (project owner, 2026-12-05).** D8: pursue content dependence. D9 and D10: follow the recommendation, after checking that these are the best options to answer the main SparseCapsProm questions and whether anything should be added. After the check, "Sim, com os ajustes".
+- **Check.** The levers of D9 were the right ones, but the stage 1 design of R-616 could not separate them:
+  - a weighted mean with a gain, as in T0, also detects one strong motif, so a present-or-absent task cannot tell content pooling from averaging;
+  - on TSS-aligned windows a content pooling can have a small row distance, so the row distance alone is a weak criterion;
+  - the cosine logit (L1a) discards the norm, and no reference bounds what presence detection alone achieves.
+- **Decisions (`specs/sparse_capsprom_proposal.md` section 9a).**
+  - D8: content dependence is a goal; stages 1 and 2 run before the search study.
+  - D9: stage 1 has three synthetic conditions (fixed position; random offset with decoys; −35 and −10 at random offsets, controls with one). Arms on T3: {L1a, L1b, L2b with cosine} × {free bias, L3a}; L1a + L4a; L5b on the two best, reusing the W4 sum scaled by the square root of the kept count; L3b on the best content term. References: T0, T3, uniform pooling, CNN with global max pooling. L2a and L4b stay out. Three seeds, about 650 and 5,000 rows.
+  - D10: a shift-consistency index on validation rows shifted inside the window (random-base fill, no extra data) is the primary criterion on project data; the median row distance of 0.1 is reported beside it. Both thresholds are calibrated in stage 1 on arms with known localization, and fixed in the stage 2 contract.
+- **State.** Spec only. No contract, gate, run, model code, dataset, or split changed. No test partition was read.

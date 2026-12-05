@@ -29,7 +29,7 @@ Section 4a became its own draft contract on 2026-12-04 (R-601): the capsule dime
 `d_in × d_out` grid in place of one factor at a time, and a draft now with approval after the
 pilot T readout.
 
-Pilot T's pooling turned out to be a fixed positional mask (R-610 to R-612). Section 9a (R-616, draft) lists what must change for content-dependent pooling and a staged study to choose the best version.
+Pilot T's pooling turned out to be a fixed positional mask (R-610 to R-612). Section 9a (R-616, draft) lists what must change for content-dependent pooling and a staged study to choose the best version. The owner made content dependence a goal and fixed the stage 1 design (D8 to D10, R-618).
 
 ## 1. Question
 
@@ -336,9 +336,11 @@ then the step to the 36 datasets of training contract v2. Each step needs its ow
 
 ## 9a. Content-dependent pooling (draft, R-616)
 
-Drafted 2026-12-05 at the owner's request after the pilot T readout. Nothing here is approved
-or run; it lists what must change for SparseCapsProm to select primary capsules by their
-content, and how a study would choose among the options.
+Drafted 2026-12-05 at the owner's request after the pilot T readout. It lists what must change
+for SparseCapsProm to select primary capsules by their content, and how a study would choose
+among the options. The owner answered D8 to D10 on 2026-12-05 (R-618): content dependence is a
+goal, and stage 1 is the adjusted design below. Nothing is run; each stage still needs a
+contract and a release.
 
 ### Why pilot T is not content routing
 
@@ -451,24 +453,58 @@ measurements of R-611 and R-612, made standard):
 4. **Support stability.** For entmax arms, the Jaccard index of each row's support with the
    fold's majority support (pilot T: 0.9993 or more).
 5. **Scales.** Primary-capsule norm, vote norm, gain, and pre-squash norm.
+6. **Shift consistency (primary criterion on project data, R-618).** Shift each validation
+   row by s nt, a whole number of primary-capsule strides in both directions, and fill the
+   vacated edge with random bases drawn from the validation base composition (no data beyond
+   the window). With m(x) the map and S the shift of the map by the matching number of
+   positions, compute `D_stay = TV(m(Sx), m(x))` and `D_follow = TV(m(Sx), S m(x))`, and the
+   index `D_stay / (D_stay + D_follow)`: 0 for a fixed mask, 1 for a map that moves with the
+   sequence.
+7. **Localization (synthetic data only).** The share of the weight mass on the capsules whose
+   receptive field covers a planted motif.
 
-A proposed operational threshold, to be fixed in a contract: an arm is *content-dependent* if
-its median row distance is at least 0.1, that is, a tenth of the weight mass moves between
-rows. An arm that passes the MCC rule but not this threshold is a positional-mask model and
-is reported as such.
+Why the row distance is not the criterion: on TSS-aligned windows the motifs sit at similar
+positions, so a pooling that does read content can still have a small row distance, and a
+large one can come from noise. The row distance stays reported.
+
+Content threshold (D10, R-618): an arm is *content-dependent* if its median shift-consistency
+index reaches a threshold, reported beside a median row distance of at least 0.1. Both
+thresholds are calibrated in stage 1, on arms whose localization is known, and fixed in the
+stage 2 contract before any stage 2 fit. An arm that passes the MCC rule but not the
+threshold is a positional-mask model and is reported as such.
 
 ### How to choose the best version: a staged study
 
 Each stage needs its own contract and an owner release. Test partitions are never read.
 
-1. **Stage 1, synthetic shift test (CPU, no project data).**
-   - Data: the R-346 generator with one motif class, a planted −10 box (or −35 and −10 at a
-     fixed spacing), at a random offset; controls without it.
-   - Why it discriminates: a fixed positional mask cannot win when the motif moves, and a
-     content-dependent pooling can. This screens the levers cheaply before any GPU time.
-   - Arms: T3 as the positional control, then L1a, L1b, L2a, L2b, L3b, and L5b, alone and in a
-     few combinations.
-   - Readout: validation accuracy and the diagnostics above.
+1. **Stage 1, synthetic screen (CPU, no project data; D9, R-618).**
+   - Why presence alone is not enough: a weighted mean with a gain, as in T0, also detects one
+     strong motif, so accuracy on a present-or-absent task cannot separate content pooling
+     from averaging. Three conditions, from a generator adapted from R-346 (81 nt):
+     - (a) *fixed position:* one hexamer at a fixed offset; controls without it. The control
+       condition, where a mask should tie or win.
+     - (b) *random offset with decoys:* one hexamer at a random offset; controls carry several
+       decoys with four of six bases right. Selecting one instance competes here with summing
+       weak evidence spread over the window.
+     - (c) *two motifs:* −35 and −10 boxes, each at a random offset; controls carry only one of
+       the two. The support must hold more than one instance per row, where L5b matters. Spacing
+       is not the label (L6 stays out).
+   - Arms, on T3 (shared votes, entmax-1.5):
+     - content term × bias: {L1a cosine, L1b scaled dot product, L2b learned class query with
+       a cosine logit} × {free bias, L3a per-channel bias}, six arms;
+     - L1a + L4a (the cosine discards the norm, so only L4a tells a strong instance from a
+       weak one);
+     - L5b on the two best of the six, reusing the sum scaled by the square root of the kept
+       count of W4 (`capsprom_orth.py`);
+     - L3b (no bias) on the best content term, synthetic only.
+   - References: T0, T3, uniform pooling (the plain mean), and a CNN with global max pooling
+     (the ceiling for presence detection).
+   - Left out: L2a (dynamic routing was inert in E8 and costs iterations) and L4b (the
+     exponential squash changes the whole primary layer and would confound the reading).
+   - Design: three seeds, two training-set sizes near the trio (about 650 and 5,000 rows),
+     validation rows only. The CPU cost is estimated at a few hours and is not measured.
+   - Readout: localization, shift consistency, validation accuracy, and diagnostics 1 to 5.
+     Stage 1 calibrates the thresholds of D10 and chooses the stage 2 arms.
 2. **Stage 2, pilot on the pilot P trio (bioserver03).**
    - Base and protocol: T3 at the lock and twice the lock's rate, with the protocol, rule, and
      δ of pilot T.
@@ -480,9 +516,10 @@ Each stage needs its own contract and an owner release. Test partitions are neve
 3. **Stage 3, the search study of section 9** on the version stage 2 keeps, or on T3 if no
    content arm passes. A null at stage 2 is informative: on TSS-aligned windows, a learned
    positional mask may be all the class layer needs.
-4. **Optional robustness check.** Read the stage 2 models on validation windows shifted by a
-   few nucleotides. A content model should degrade less than a positional mask. This needs
-   sequence context beyond the 81-nt windows and a data-policy check before it is designed.
+4. **Optional robustness check.** Read the stage 2 models on validation windows shifted
+   with real flanking sequence, not random fill. A content model should degrade less than a
+   positional mask. This needs sequence context beyond the 81-nt windows and a data-policy
+   check before it is designed; the in-window shift test (diagnostic 6) does not.
 
 ### Relation to pilot Y and to option D
 
@@ -496,12 +533,14 @@ Each stage needs its own contract and an owner release. Test partitions are neve
 
 ### Owner decisions for this section
 
-- **D8. Scope.** Is content dependence a goal for SparseCapsProm (stages 1 and 2), or is T3
-  read as a positional-mask model and taken to the search study as it is?
-- **D9. Stage 1 arms.** Which levers enter the synthetic test? Recommended: L1a, L1b, L2b, L3a,
-  L5b, alone and paired with L3a.
-- **D10. Content threshold.** The median row distance that defines a content-dependent arm
-  (proposed 0.1), fixed before stage 2.
+Decided 2026-12-05 (R-618, "Sim, com os ajustes"):
+
+- **D8. Scope.** Content dependence is a goal: stages 1 and 2 run before the search study.
+- **D9. Stage 1 arms.** The recommended L1a, L1b, L2b, L3a, and L5b, extended with L1a + L4a,
+  L3b on the synthetic data, the four references, and the three conditions of stage 1.
+- **D10. Content threshold.** The shift-consistency index is the primary criterion on project
+  data, with the median row distance of 0.1 reported beside it; both are calibrated in stage 1
+  and fixed before stage 2.
 
 Settled: pilot Y runs as a mask-model study, with the caveat and follow-up interest of R-614.
 
