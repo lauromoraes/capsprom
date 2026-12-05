@@ -102,13 +102,16 @@ def synthetic_set(condition: str, n: int, seed: int) -> dict[str, Any]:
     }
 
 
-def shift_sequences(sequences: list[str], shift: int, seed: int) -> list[str]:
-    """Move each window by `shift` nt (positive: right) and fill the vacated edge with random bases."""
+def shift_sequences(
+    sequences: list[str], shift: int, seed: int, probabilities: list[float] | None = None
+) -> list[str]:
+    """Move each window by `shift` nt (positive: right) and fill the vacated edge with random bases
+    (uniform, or drawn with the A, C, G, T `probabilities`)."""
 
     rng = np.random.default_rng(seed)
     out = []
     for sequence in sequences:
-        fill = "".join(rng.choice(ALPHABET, size=abs(shift)))
+        fill = "".join(rng.choice(ALPHABET, size=abs(shift), p=probabilities))
         out.append(fill + sequence[:-shift] if shift > 0 else sequence[-shift:] + fill)
     return out
 

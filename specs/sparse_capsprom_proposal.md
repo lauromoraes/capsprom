@@ -345,8 +345,8 @@ then the step to the 36 datasets of training contract v2. Each step needs its ow
 Drafted 2026-12-05 at the owner's request after the pilot T readout. It lists what must change
 for SparseCapsProm to select primary capsules by their content, and how a study would choose
 among the options. The owner answered D8 to D10 on 2026-12-05 (R-618): content dependence is a
-goal, and stage 1 is the adjusted design below. Nothing is run; each stage still needs a
-contract and a release.
+goal, and stage 1 is the adjusted design below. Stage 1 ran (R-619 to R-622); the stage 2
+contract is drafted (R-633). Each stage needs its own contract and release.
 
 ### Why pilot T is not content routing
 
@@ -516,6 +516,11 @@ Each stage needs its own contract and an owner release. Test partitions are neve
      δ of pilot T.
    - Arms: two to four content arms chosen from stage 1 (for example L1a + L3a, L2b + L3a,
      L1b + L5b), each 45 fits, about 25 min each from the pilot T fit times.
+   - Drafted (R-633, `configs/sparse_content_stage2_v1.yaml`, pending approval): C8 (L1a + L5b),
+     C10 (L2b + L5b), and C12 (L1b + L3b) of stage 1 at d_out 16, with T0, T3, and the plain mean
+     (R2) rerun as references, and d_out 8 and 32 for T3 and the three content arms (pilot Y,
+     R-626): 14 arms, 630 fits. The content threshold of R-622 (shift consistency and row
+     distance both at least 0.1, over folds with validation MCC at least 0.2) is fixed in it.
    - Rule: the MCC rule against T3 (is content better than the mask?) and against T0, with
      the content threshold reported beside it.
    - Positional analysis: the −35 and −10 window mass is then read per row, by label.

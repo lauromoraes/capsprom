@@ -1,0 +1,169 @@
+# SparseCapsProm content-pooling stage 2: the content arms chosen in stage 1 (C8, C10, C12) on the
+# pilot P trio, against T3 and T0, with the plain mean (R2) as a reference and the class-capsule
+# dimension d_out as a second factor (specs/sparse_capsprom_proposal.md section 9a; R-618, R-622).
+# Drafted for owner approval; training and test stay closed and no state file exists.
+# tests/test_sparse_content_stage2.py checks the pins, the arms, the parameter counts, and the gates.
+contract:
+  name: sparse-content-stage2-v1
+  version: 0.1.0
+  status: draft_for_owner_approval
+  drafted_on: '2026-12-05'
+  research_log: R-616, R-618, R-622
+  specification: specs/sparse_capsprom_proposal.md (section 9a, stage 2)
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory pilot: on project data, does a class layer that pools primary capsules by their
+    content (C8, C10, C12 of stage 1) beat the positional mask of T3, does its pooling follow the
+    content of the row (the content threshold), and how does the class-capsule dimension d_out
+    change both? Promotes nothing to the lock; an arm kept here is a candidate for the search
+    study of section 9 under a separate contract.
+  forking_paths_note: >-
+    the arms and the content threshold were chosen on synthetic data only (stage 1, R-622); the
+    d_out factor was added after the capsule dimension pilot (pilot Y, R-626, R-628), which
+    found T3 collapsing at d_out 8 with d_in 8 or more and stable at d_out 32. The datasets,
+    locks, rates, and seeds are those of pilot T. No project data was read to choose them.
+
+inputs:
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  protocol_contract: configs/modeling_pilot_t_v1.yaml
+  protocol_contract_sha256: eaa04b101a56a7b3c8fb3c082126a142b1fa36c82504a85aaf1cb3a10b30bf4f
+  stage1_contract: configs/sparse_content_stage1_v2.yaml
+  stage1_contract_sha256: 331e17891243b0186c782a846b6d8fd593e4084819703e0aec594e7d27dbf950
+  dimension_pilot: configs/modeling_pilot_y_v1.yaml
+  dimension_pilot_sha256: 05ad227cba603b5a8426f4689f1be2038e2bc747adc9c7019b1f58253d66bc3e
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: >-
+    capsprom.sparse_content_stage2 on the pilot T and Y pattern (scripts/run_sparse_content_stage2.py
+    prepare, run, content, decide); a fold job is a G3 trial fit with the arm's model and output
+    dimension through ReconFit.adjust and the learning rate times rate_factor, timed as in pilot Y.
+  output_root: outputs/sparse_content_stage2_v1
+  tracking_uri: sqlite:///outputs/sparse_content_stage2_v1/mlflow.db
+  resume: plan_state.json rewritten atomically after each fold job; an interrupted fit resumes from its own state file
+  job: train on four inner folds, select the epoch on the fifth (validation MCC), as a G3 trial fit
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  training_changes:
+    learning_rate: 2 x the lock's learning rate (as pilot T, D7)
+    output_dim: the arm's d_out; every other value of each dataset's lock, primary_dim included
+  datasets:  # as pilot T
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial: 34, lock_learning_rate: 0.0007023, learning_rate: 0.0014046, batch_size: 32}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial: 33, lock_learning_rate: 0.0006512, learning_rate: 0.0013024, batch_size: 64}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial: 28, lock_learning_rate: 0.0006009, learning_rate: 0.0012018, batch_size: 64}
+  arms:  # {base}-o{d_out}; the lock's d_out is 16. Plan order: dataset, then this list, then seed
+    - T0-o16
+    - T3-o16
+    - R2-o16
+    - C8-o16
+    - C10-o16
+    - C12-o16
+    - T3-o8
+    - C8-o8
+    - C10-o8
+    - C12-o8
+    - T3-o32
+    - C8-o32
+    - C10-o32
+    - C12-o32
+  seeds: [42, 43, 44]
+  folds: [0, 1, 2, 3, 4]
+  fits: 630  # 14 arms x 3 datasets x 3 seeds x 5 folds
+  references_rerun: >-
+    T0 and T3 run again here rather than being read from pilot T and pilot Y: same host, code,
+    and protocol, with no equivalence check across three plans; it costs 180 of the 630 fits
+  cost_estimate: >-
+    about 30 s per fit from the pilot T and Y fit times on the RTX 3060 (R-607), content arms
+    perhaps slower (one more entmax over the same N): about 5 to 7 h for 630 fits, plus the
+    content command (five forward passes per validation row per fold); rough
+  host:
+    all_datasets: bioserver03 (RTX 3060), environment capsprom-py313-torch2130-cu126
+    device: cuda
+    gpu_sharing: never at the same time as another run on its GPU
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
+    policy: configs/capsprom_remote_usage_policy_v4.yaml
+
+bases:
+  T0: {model_name: capsprom_effcaps_pool_gain, role: S2g, softmax pooling and per-capsule votes (pilot T anchor)}
+  T3: {model_name: sparsecapsprom, role: positional-mask reference (entmax-1.5, shared votes, per-position bias)}
+  R2: {model_name: contentcapsprom_mean, options: {weights: uniform, bias: none}, role: plain mean of the shared votes, with the T3 gain}
+  C8: {model_name: contentcapsprom_c8, options: {logit: cosine, pooling: sum_sqrt_k}, levers: L1a + L5b, role: content arm}
+  C10: {model_name: contentcapsprom_c10, options: {logit: cosine, query: learned, pooling: sum_sqrt_k}, levers: L2b + L5b, role: content arm}
+  C12: {model_name: contentcapsprom_c12, options: {logit: scaled_dot, bias: none}, levers: L1b + L3b, role: content arm}
+  common: >-
+    T3's stem, separable primary capsules, and shared votes W[C, J, d_in, d_out]; entmax-1.5 over
+    the N input capsules except R2; per-position bias except C12 (none); the gain starts at
+    log(N / J), or log(sqrt(N) / J) under sum_sqrt_k; cosine temperature from 10; margin loss
+    0.9, 0.1, 0.5; decoder disabled. Code: src/capsprom/models/content_pool.py.
+  stage1_choice: >-
+    C8 and C10 learned the planted motif with localization above chance and stable seeds; C12
+    was content-dependent with a dense support and the best capsule arm on two motifs at 650
+    rows, but lost one seed of three in several cells (R-622; C12 added by the owner)
+
+parameter_counts:  # trainable parameters per arm at each lock; T0 and T3 from efficient_parameter_count
+  cdbprom-chlamydophila-pneumoniae.orig-common-v1: {T0-o16: 329839, T3-o16: 64431, R2-o16: 62897, C8-o16: 64433, C10-o16: 64465, C12-o16: 62897, T3-o8: 62143, C8-o8: 62145, C10-o8: 62161, C12-o8: 60609, T3-o32: 69007, C8-o32: 69009, C10-o32: 69073, C12-o32: 67473}
+  cnnprom-ecoli-sigma70.orig-common-v1: {T0-o16: 533962, T3-o16: 89546, R2-o16: 86018, C8-o16: 89548, C10-o16: 89580, C12-o16: 86018, T3-o8: 85962, C8-o8: 85964, C10-o8: 85980, C12-o8: 82434, T3-o32: 96714, C8-o32: 96716, C10-o32: 96780, C12-o32: 93186}
+  ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {T0-o16: 478412, T3-o16: 113356, R2-o16: 110458, C8-o16: 113358, C10-o16: 113390, C12-o16: 110458, T3-o8: 110412, C8-o8: 110414, C10-o8: 110430, C12-o8: 107514, T3-o32: 119244, C8-o32: 119246, C10-o32: 119310, C12-o32: 116346}
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  pairing: (dataset, seed)
+  secondary:
+    - collapses per arm (a fold whose best validation MCC is below 0.05, R-485)
+    - start of learning, the epoch of the first validation MCC at least 0.2 (R-592)
+    - seconds per epoch and peak CUDA memory (timing.json)
+  reported: [parameter_count, best_epoch, epochs_completed]
+
+diagnostics:  # the content command, from each fold's best checkpoint, on that fold's validation rows
+  shifts: [-4, -2, 2, 4]  # in primary positions; the window moves by shift x primary_stride nt
+  shift_seed: 9901
+  fill: random bases drawn from the fold's validation base composition (proposal diagnostic 6)
+  reported: >-
+    row distance (median, p90), class distance, class-1 support size, shift-consistency index
+    (median over rows, shifts, and classes), pre-squash class-capsule norm and the share of
+    lengths above 0.95 per class (pilot Y), gain, and the -35 and -10 window mass of class 1
+    per label (pilot T, section 6.1)
+
+decision:
+  delta_mcc: 0.01
+  rule: >-
+    for each content arm at d_out 16, against T3 at d_out 16 and against T0 at d_out 16: the
+    median over seeds of the paired difference at least +delta in two datasets and not below
+    -delta in the third; a difference equal to a bound within 1e-12 reaches it
+  content_threshold:  # fixed here from stage 1 (R-622) before any stage 2 fit
+    shift_consistency: 0.1
+    row_distance: 0.1
+    learned_fold: best validation MCC at least 0.2; the medians are taken over such folds only
+    datasets: 2
+    reading: >-
+      an arm is content-dependent in a dataset when the medians over its learned folds of the
+      shift-consistency index and of the row distance both reach 0.1
+  kept_for_stage3: >-
+    a content arm that passes the rule against T3 and is content-dependent in at least two
+    datasets. An arm that passes the rule but not the threshold is reported as a
+    positional-mask model. If none is kept, stage 3 runs on T3 (section 9a)
+  descriptive:
+    - each content arm against T0 (reported beside the rule against T3)
+    - R2 against T3 (the plain mean beat T3 at 650 synthetic rows, R-622)
+    - the output dimension, per base T3, C8, C10, C12 and dataset - d_out 8 and 32 against 16,
+      collapses, the class-1 saturated share and pre-squash norm. Pilot Y's reading predicts
+      saturation and collapses at d_out 8; the sum over the support (C8, C10) may add to them,
+      since the class norm grows with the support size (R-626 hypothesis)
+  promotes_to_lock: false
+  fixed_before_execution: true
+  scores_reported_as_performance: never
+
+pending:
+  - owner approval of this contract
+  - an owner-authorized bounded release on bioserver03
+
+execution_gates:
+  owner_design_approval: false
+  owner_contract_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false

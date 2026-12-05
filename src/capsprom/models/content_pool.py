@@ -35,6 +35,13 @@ BIASES = ("position", "channel", "none")
 POOLINGS = ("mean", "sum_sqrt_k")
 WEIGHTS = ("entmax", "softmax", "uniform")
 NORM_EPSILON = 1e-8
+# Engine model names of the content-pooling stage 2 arms (stage 1 ids R2, C8, C10, C12; R-622).
+CONTENT_MODELS = {
+    "contentcapsprom_mean": {"weights": "uniform", "bias": "none"},  # no unused bias
+    "contentcapsprom_c8": {"logit": "cosine", "pooling": "sum_sqrt_k"},
+    "contentcapsprom_c10": {"logit": "cosine", "query": "learned", "pooling": "sum_sqrt_k"},
+    "contentcapsprom_c12": {"logit": "scaled_dot", "bias": "none"},
+}
 
 
 class ContentPoolCapsules(nn.Module):
@@ -68,6 +75,7 @@ class ContentPoolCapsules(nn.Module):
             output_dim,
         )
         self.record_weights, self.last_weights = False, None
+        self.squash = squash  # an attribute, so pilot Y's norm probe can record the pre-squash norm
         self.weight = nn.Parameter(torch.empty(channels, output_capsules, input_dim, output_dim))
         nn.init.xavier_uniform_(self.weight)
         bias_shape = {
@@ -117,7 +125,7 @@ class ContentPoolCapsules(nn.Module):
         total = (weights.unsqueeze(-1) * votes).sum(dim=2)
         if self.pooling == "sum_sqrt_k":
             total = total * (weights > 0).sum(dim=2, keepdim=True).to(total.dtype).sqrt()
-        return squash(total * gain)
+        return self.squash(total * gain)
 
     def _logits(self, votes: Tensor, gain: Tensor) -> Tensor:
         if self.query is not None:

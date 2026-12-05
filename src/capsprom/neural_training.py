@@ -49,6 +49,7 @@ from .models.capsprom_variants import (
 )
 from .models.capsprom_efficient import EFFICIENT_MODELS, build_efficient, check_efficient
 from .models.capsprom_rc import CapsPromRC, CapsPromRCConfig, RCAugmented
+from .models.content_pool import CONTENT_MODELS, ContentCapsProm
 from .models.sequence_cnn import SequenceCnnControl
 from .state import write_json_atomic
 
@@ -128,6 +129,8 @@ class NeuralTrainingConfig:
         check_variant(self.model_name, self.capsprom_variant, self.capsule)
         if self.model_name in EFFICIENT_MODELS:
             check_efficient(self.model_name, self.capsule)
+        if self.model_name in CONTENT_MODELS:  # T3 with a content-pooling class layer
+            check_efficient("sparsecapsprom", self.capsule)
         if (self.model_name == "cnnprom_ecoli") != (self.cnnprom is not None):
             raise ValueError("the cnnprom architecture belongs to model_name='cnnprom_ecoli' only")
         if (self.model_name == "cnnprom_layered") != (self.cnnprom_layered is not None):
@@ -788,6 +791,15 @@ for _name in EFFICIENT_MODELS:
     register_model(
         _name,
         ModelAdapter(build=lambda config: build_efficient(config.model_name, config.capsule),
+                     loss=_capsule_loss, decide=_capsule_decide, validation_extras=_capsule_extras),
+    )
+
+
+# Content-pooling stage 2: T3 with the class layer of content_pool.py (proposal section 9a).
+for _name in CONTENT_MODELS:
+    register_model(
+        _name,
+        ModelAdapter(build=lambda config: ContentCapsProm(config.capsule, **CONTENT_MODELS[config.model_name]),
                      loss=_capsule_loss, decide=_capsule_decide, validation_extras=_capsule_extras),
     )
 
