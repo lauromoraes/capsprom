@@ -15549,6 +15549,36 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Changed.** `configs/modeling_pilot_y_v1.yaml` `design.cost_estimate` and its research log list (still a draft, no state file); `specs/sparse_capsprom_proposal.md` section 12.
 - **State.** Nothing was approved or run. The pilot T plan is not yet pinned. No test partition was read.
 
+## R-608 · 2026-12-05 · Motif-capsule prototype (SparseCapsProm option D) on the synthetic spacing benchmark
+
+- **Request (project owner, 2026-12-04, "Sim, rodar").** Run the benchmark of the
+  motif-capsule prototype committed in `803493d` (R-483), which had no recorded result.
+  Exploratory, not a contract arm; no project dataset, partition, contract, or gate is read
+  or changed.
+- **Run.** `scripts/run_motif_spacing_benchmark.py` with its defaults (the R-346 data: 3,000
+  training and 1,000 validation synthetic 81-nt sequences, both classes carry TTGACA and
+  TATAAT, only the spacer separates them; seeds 0–4; 60 epochs; learning rate 0.01). Commit
+  `6b54fc6`, CPU in WSL, about 2 h 55 min for 40 fits. Output
+  `outputs/motif_spacing_benchmark_v1/` (`result.json` `c256d2dc…`, `run.log`,
+  `code_SHA256SUMS`: `motif_caps.py` `2224a540…`, `spacing_caps.py` `fa60c391…`, script
+  `191c42bd…`). Not committed (generated output).
+- **Result.** All eight arms (motif layer × softmax or sparsemax pooling × position in the
+  pose) stay at chance: median validation accuracy 0.500 in every arm; per-seed range 0.490 to
+  0.523.
+  - Sparsemax selects a small support (median 6 to 17 of 288 inputs with the motif layer,
+    66 to 104 of 608 without), but it carries no signal.
+  - With the motif layer the median pre-squash class norm is 0.006 to 0.033 against 52 to
+    109 without it: in 18 of 20 motif fits the pre-squash class norm is below 1 (the other two: 48.8 and 313), so the motif
+    capsules die and the class layer gets almost no input.
+- **Reading.** The prototype as written does not learn the planted spacing, unlike the
+  spacing capsules of R-346 (median 0.942) on the same data. The likely first cause is the
+  collapse of the motif layer, not the absence of a spacing mechanism; without the motif
+  layer the shared class votes also fail, with or without position. Nothing here bears on
+  pilot T or Y, whose models have no motif layer. Any further work (initialization or scale
+  of the motif votes, learning rate) would be a new exploratory step decided by the owner.
+- **State.** No contract, release, gate, dataset, or split changed. No test partition was
+  read.
+
 ## R-609 · 2026-12-05 · SparseCapsProm pilot (pilot T) readout: SparseCapsProm (T3) is kept as a candidate
 
 - **Request (project owner, 2026-12-05, "Rode o readout do piloto T no bioserver03", then "Sim, trazer").**
@@ -15686,6 +15716,47 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Open owner decisions.** D8 scope, D9 stage 1 arms, D10 content threshold. Pilot Y timing was settled by the owner while this was drafted (R-614): it runs as a mask-model study. Glossary row added for the levers.
 - **State.** No gate, release, dataset, or split changed. No test partition was read.
 
+## R-617 · 2026-12-05 · Motif-capsule prototype: why it stays at chance
+
+- **Request (project owner, 2026-12-05, "Investigue mais").** Find the cause of the chance
+  result of R-608. Exploratory, outside any contract; synthetic data only; CPU in WSL.
+- **Probe.** Scratch scripts `motif_diag.py` (scales at initialization and per-epoch traces of
+  the softmax, no-position motif arm, seed 0, 15 epochs, learning rate 0.01) and
+  `cnn_control.py`, kept with their traces in `outputs/motif_spacing_benchmark_v1/diagnosis/`
+  (not committed). Factors: motif window w (5, the default, or 33), a multiplier on the
+  initial motif weights (1 or 10), and the initial class gain (default log(N/2), with N = 288
+  inputs, or 0).
+- **Finding 1: the default window cannot see the spacing.** With the 6-nt stem kernel and
+  w = 5 a motif capsule covers 10 nt, while the planted start-to-start distances are 16 to 32
+  nt. No motif capsule sees both hexamers. w = 33 covers 38 nt.
+- **Finding 2: the squash stops the gradient at either end.** The loss falls to log 2 (0.6931)
+  by epoch 2 in every configuration, and the model outputs a constant.
+  - Default init (w = 5): the motif capsules start at mean norm 0.005 and fall to 0.001; the
+    class layer is dead (pre-squash norm 0.01).
+  - Motif weights ×10, or w = 33: the motif capsules live (norm 0.95 to 0.99), but the class
+    capsules saturate (pre-squash norm 17 to 56) because the gain starts at N/2 = 144 and
+    multiplies the pooled vote. Both class lengths are near 1, their difference is near 0. The
+    flat arms of R-608 saturate the same way (52 to 109). This is the gain mechanism of
+    R-611 and R-612, here pushed past the squash's working range instead of near it.
+  - Gain started at 1 (log 0), w = 33 with motif weights ×1 or ×10, and w = 5 ×10: the
+    saturation is gone, but the network drifts into the dead end instead (motif norm 0.03 to
+    0.04, pre-squash 0.004 by epoch 15); accuracy 0.499 to 0.500.
+- **Control: the task is learnable by gradient descent.** A plain two-layer CNN (convolution
+  of 6 nt, ReLU, convolution of 33 positions, ReLU, global max pooling, linear; 15 epochs,
+  learning rate 0.01) reaches validation accuracy 0.907, 0.970, and 0.959 on seeds 0 to 2.
+- **Reading.** The failure is specific to the prototype, not to the benchmark. Two causes are
+  established (the receptive field and the squash at both ends of the class layer). A third is
+  a hypothesis, not measured: the classes share all first-order content and differ only in the
+  spacing, so the first gradient steps shrink the random output to cut the loss to log 2, and
+  every squash then sits in its flat region. R-346 avoided this with an explicit offset grid
+  at the start. Fixing the gain alone does not rescue the model. A working motif layer would
+  need a start that keeps the capsules in the squash's range (for example a scale on the motif
+  sums like F1, or a norm-preserving nonlinearity) and a reach of at least 38 nt; that is a new
+  exploratory design for the owner to decide.
+- **State.** The prototype code is unchanged. No contract, release, gate, dataset, or split
+  changed. No test partition was read. (R-613 was absent from the log when this entry was
+  written; it was left free.)
+
 ## R-618 · 2026-12-05 · SparseCapsProm: owner decisions D8 to D10 on content-dependent pooling
 
 - **Request (project owner, 2026-12-05).** D8: pursue content dependence. D9 and D10: follow the recommendation, after checking that these are the best options to answer the main SparseCapsProm questions and whether anything should be added. After the check, "Sim, com os ajustes".
@@ -15714,6 +15785,40 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Change.** `configs/sparse_content_stage1_v2.yaml`: max_epochs 100 (was 50) and patience 30 (was 15); nothing else changed. The runner now defaults to v2. The v1 fits are not reused.
 - **Early observations from v1, descriptive only.** At initialization the scaled dot product (L1b, gain squared) keeps 1 or 2 of 1,764 capsules in the entmax support, and the cosine logit at temperature 10 keeps about 20 to 110; most such arms stayed at chance on the fixed condition. The learned query (C5) and the sum over the support (C8, C9, C10) learned it. These are 650-row fits of one condition and are read only after v2.
 - **Release.** v2 runs on homegpu01 under the advance authorization of R-619, from the commit of this entry.
+
+## R-621 · 2026-12-05 · Motif-capsule prototype: second start, and the class layer is the blocker
+
+- **Request (project owner, 2026-12-05, "Tentar nova partida").** Try a new start of the
+  motif-capsule prototype after the R-617 diagnosis. Exploratory, outside any contract;
+  synthetic spacing data only (R-346); CPU in WSL; 15 epochs, learning rate 0.01.
+- **Code.** `src/capsprom/models/motif_caps.py` (`6e4c12d5…`, not committed) gains three
+  options whose defaults keep the R-608 model (outputs identical to the committed model in all
+  eight arms, checked): `dilation` (motif window spread over (w − 1) · dilation + 1 positions),
+  `nonlinearity="exp"` (the Efficient-CapsNet squash `exp_squash`, whose output norm follows
+  the input norm near zero), and `gain_init` (replaces the start log(N / 2)). New test in
+  `tests/test_motif_caps.py`: the dilated window reaches 38 nt and picks every fourth
+  position (3 passed).
+- **Second start (12 fits).** Motif layer with w = 9 and dilation 4 (33 positions, 38 nt),
+  softmax pooling, no position; squash (classic or exp) × gain start (log(N / 2) or 0);
+  seeds 0 to 2. All at chance: accuracy 0.487 to 0.509. With exp squash and the default gain
+  the class layer starts inside the squash's range (pre-squash norm 1.4 to 1.8) and training
+  pushes it to saturation (12 to 19); the other three cells end dead (pre-squash 1e-4 to
+  0.09). Scale is therefore not the root cause.
+- **Split test (6 fits).** Same stem, primary and dilated motif layers; the capsule class
+  layer is replaced by the maximum over positions of each motif capsule's length and a linear
+  map (4 → 1). Accuracy: exp squash 0.993, 0.992, 0.964; classic squash 0.989, 0.988, 0.992.
+  This is above the plain CNN control of R-617 (0.907 to 0.970) and the spacing capsules of
+  R-346 (median 0.942) on the same data, though at 15 epochs and three seeds.
+- **Reading.** The motif-capsule layer with a 38-nt reach learns the planted spacing, with
+  either squash. The blocker is the class layer: attention pooling over position-shared votes
+  with a learned class gain, read out as a difference of class lengths. This agrees with the
+  pilot T finding that this pooling does not follow the content of the row (R-610 to R-612).
+  Not tested: the split head with the 10-nt default window (expected to fail by geometry),
+  sparsemax pooling, the position factor, and any project data. Scripts and results are in
+  `outputs/motif_spacing_benchmark_v1/diagnosis/` (`second_start.*`, `split_test.*`, not
+  committed).
+- **State.** No contract, release, gate, dataset, or split changed. No test partition was
+  read.
 
 ## R-622 · 2026-12-05 · Content-pooling stage 1 v2: readout
 

@@ -12,6 +12,11 @@ arm, and no project dataset is read. Three factors:
 
 Class votes are shared over positions (one matrix per capsule type), so without the position
 factor nothing in the votes says where a capsule sits; only the per-input bias does.
+
+Second start (R-617 diagnosis; defaults keep the R-608 model): `dilation` spreads the motif
+window over (window - 1) * dilation + 1 positions, `nonlinearity="exp"` uses the
+Efficient-CapsNet squash (output norm ~ input norm near zero, so no quadratic dead zone), and
+`gain_init` replaces the S2g log-gain start log(N / 2).
 """
 
 from __future__ import annotations
@@ -22,6 +27,7 @@ import torch
 from torch import Tensor, nn
 
 from capsprom.models.capsprom import squash
+from capsprom.models.capsprom_efficient import exp_squash
 
 
 def sparsemax(logits: Tensor, dim: int = -1) -> Tensor:
@@ -40,39 +46,43 @@ class MotifCapsNet(nn.Module):
     def __init__(self, *, motif_layer: bool, sparse: bool, position: bool, filters: int = 16,
                  kernel: int = 6, channels: int = 8, primary_dim: int = 4, motifs: int = 4,
                  motif_dim: int = 8, window: int = 5, class_dim: int = 8, length: int = 81,
-                 routing_iterations: int = 3):  # fmt: skip
+                 routing_iterations: int = 3, dilation: int = 1, nonlinearity: str = "squash",
+                 gain_init: float | None = None):  # fmt: skip
         super().__init__()
         self.motif_layer, self.sparse, self.position = motif_layer, sparse, position
         self.channels, self.primary_dim, self.window = channels, primary_dim, window
-        self.routing_iterations = routing_iterations
+        self.routing_iterations, self.dilation = routing_iterations, dilation
+        self.squash = {"squash": squash, "exp": exp_squash}[nonlinearity]
+        span = (window - 1) * dilation + 1
         self.stem = nn.Conv1d(4, filters, kernel)
         self.primary = nn.Conv1d(filters, channels * primary_dim, 1)
         positions = length - kernel + 1
         if motif_layer:
             self.motif_weight = nn.Parameter(torch.randn(window, channels, motifs, primary_dim, motif_dim) * 0.1)
-            positions, types, pose_dim = positions - window + 1, motifs, motif_dim
+            positions, types, pose_dim = positions - span + 1, motifs, motif_dim
         else:
             types, pose_dim = channels, primary_dim
         inputs = positions * types
         self.class_weight = nn.Parameter(torch.randn(types, 2, pose_dim + int(position), class_dim) * 0.1)
         self.bias = nn.Parameter(torch.zeros(2, inputs))
-        self.log_gain = nn.Parameter(torch.full((2,), math.log(inputs / 2)))  # S2g initialization
+        self.log_gain = nn.Parameter(torch.full((2,), math.log(inputs / 2) if gain_init is None else gain_init))
         self.log_scale = nn.Parameter(torch.tensor(math.log(10.0)))
         self.last_support = self.last_presquash = None
 
     def _motifs(self, primary: Tensor) -> Tensor:  # [B, P, C, d] -> [B, Q, M, e]
-        windows = primary.unfold(1, self.window, 1).permute(0, 1, 4, 2, 3)  # [B, Q, w, C, d]
+        span = (self.window - 1) * self.dilation + 1
+        windows = primary.unfold(1, span, 1)[..., :: self.dilation].permute(0, 1, 4, 2, 3)  # [B, Q, w, C, d]
         votes = torch.einsum("bqwcd,wcmde->bqwcme", windows, self.motif_weight).flatten(2, 3)
         logits = votes.new_zeros(votes.shape[:-1])  # [B, Q, n, M]
         for iteration in range(self.routing_iterations):
-            outputs = squash((logits.softmax(-1).unsqueeze(-1) * votes).sum(2))  # [B, Q, M, e]
+            outputs = self.squash((logits.softmax(-1).unsqueeze(-1) * votes).sum(2))  # [B, Q, M, e]
             if iteration + 1 < self.routing_iterations:
                 logits = logits + (votes * outputs.unsqueeze(2)).sum(-1)
         return outputs
 
     def forward(self, x: Tensor) -> Tensor:
         h = self.primary(torch.relu(self.stem(x)))  # [B, C*d, P]
-        h = squash(h.view(h.shape[0], self.channels, self.primary_dim, -1).permute(0, 3, 1, 2))
+        h = self.squash(h.view(h.shape[0], self.channels, self.primary_dim, -1).permute(0, 3, 1, 2))
         if self.motif_layer:
             h = self._motifs(h)
         if self.position:
@@ -84,5 +94,5 @@ class MotifCapsNet(nn.Module):
         total = (weights.unsqueeze(-1) * votes).sum(2) * self.log_gain.exp().unsqueeze(-1)
         self.last_support = (weights > 0).sum(2).float().mean().item()
         self.last_presquash = total.norm(dim=-1).median().item()
-        lengths = squash(total).norm(dim=-1)
+        lengths = self.squash(total).norm(dim=-1)
         return self.log_scale.exp() * (lengths[:, 1] - lengths[:, 0])

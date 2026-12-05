@@ -21,3 +21,13 @@ def test_every_arm_builds_and_scores():
         model = MotifCapsNet(motif_layer=motif_layer, sparse=sparse, position=position)
         assert model(x).shape == (4,)
         assert model.last_support >= 1
+
+
+def test_dilated_window_reaches_38_nt_and_second_start_scores():
+    x = one_hot(synthetic_spacing_set(4, seed=0)[0])
+    model = MotifCapsNet(motif_layer=True, sparse=False, position=False, window=9, dilation=4,
+                         nonlinearity="exp", gain_init=0.0)  # fmt: skip
+    assert model(x).shape == (4,)
+    assert model.bias.shape[1] == (81 - 6 + 1 - 33 + 1) * 4  # span 33 positions + 6-nt kernel = 38 nt
+    primary = torch.randn(1, 76, 8, 4)
+    assert torch.equal(model._motifs(primary)[0, 0], model._motifs(primary[:, ::4][:, :9].repeat_interleave(4, 1))[0, 0])
