@@ -1,0 +1,65 @@
+# Seed-ensemble readout of the G3 refit v2 inner folds (lever X1 of
+# specs/capsprom_consolidation_and_promoter_capsules_proposal.md section 2.3; R-659).
+# For every dataset and inner fold, the positive scores of the ten run seeds' best fold
+# checkpoints are averaged on that fold's validation rows and compared with the single seeds.
+# It trains nothing and reads no test row. Final models are not scored: an ensemble of final
+# fits can only be read on the test partition, so this readout measures the same mechanism on
+# the inner folds instead. Approved (R-661); every gate stays closed here, a release opens scoring.
+# tests/test_g3_seed_ensemble.py checks the pins and the readout.
+contract:
+  name: g3-seed-ensemble-readout-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-05'
+  approved_on: '2026-12-05'
+  approved_by: project_owner
+  approval_log: R-661
+  research_log: R-659, R-661
+  specification: specs/capsprom_consolidation_and_promoter_capsules_proposal.md section 2.3 (X1)
+  confirmatory_use_enabled: false
+  state_file: outputs/g3_seed_ensemble_readout_v1/state.json
+  purpose: exploratory screen; how much MCC and seed stability a mean over run seeds adds to the G3 lock, before any final-fit strategy uses it
+  forking_paths_note: proposed after reading the between-seed spread of the G3 locks (F-193) and the cross-pilot comparison (R-655); a positive screen supports only a successor final-fit contract
+
+inputs:
+  final_contract: configs/capsprom_g3_local_final_v2.yaml
+  final_contract_sha256: 741890557db76e2bc72f49c515393582ce5de8a53cf33b99601d993584720724
+  final_plan: outputs/capsprom_g3_local_final_v2/plan_state.json  # on the host, in the v2 run folder
+  final_plan_sha256: 467ba21f06bea84bf6b70a03c4b3868ca1f6f5c761f7d86a900d5978cdb46860  # equals the returned copy in outputs/remote_snapshots/capsprom_g3_local_final_v2/
+  checkpoints: outputs/capsprom_g3_local_final_v2/epochs/seed-<seed>/jobs/<config key>/<dataset>/fold-<fold>/best.pt, each checked against checkpoint_sha256 of its plan job
+  partitions: validation rows of the existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: capsprom.g3_seed_ensemble (scripts/run_g3_seed_ensemble.py run, readout)
+  model: each checkpoint rebuilt with its lock configuration and the v2 training change (F1), as in its fit
+  score: relative positive capsule score a1 / (a0 + a1); decision positive only above 0.5 (ties to class 0), as in training and capsprom.g3_test
+  ensemble: mean positive score over seeds, then the same decision
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # contract order
+  subsets: k = 2 (five consecutive pairs), 3 (the first three triples), 5 (the two halves), 10 (all), in contract seed order; the MCC of a k is the mean over its subsets
+  datasets: the 36 datasets of the v2 contract
+  folds: [0, 1, 2, 3, 4]
+  checkpoints_read: 1800
+  device: cpu
+  host: bioserver03 (the run folder holds the checkpoints and the training rows; nothing leaves the host but the state and report)
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_local_final_v2
+  resume: the state is rewritten atomically after each dataset; a completed dataset is not rescored
+  cost_estimate: under 1 h of CPU, rough (inference only)
+
+measures:
+  per_fold: MCC of each seed, of each k-ensemble, and the largest absolute difference between each recomputed seed MCC and its plan best_validation_mcc (reproduction check, reported, changes nothing)
+  per_dataset: five-fold mean MCC of each seed, their median and SD over seeds, and the five-fold mean of each k-ensemble
+  primary: per dataset, ensemble gain = five-fold mean of the 10-seed ensemble minus the median over seeds of the five-fold mean single MCC
+  summary: median, range, and counts at or above +0.01 and at or below -0.01 of the ensemble gain over the 36 datasets; the same for k = 2, 3, 5
+
+reading:  # predeclared; a reading, not a promotion
+  delta_mcc: 0.01
+  positive: median ensemble gain over the 36 datasets at least +0.01 and at most three datasets at or below -0.01
+  stability_only: median gain between -0.01 and +0.01; the seed SD is then the reported benefit
+  caveat: every checkpoint was chosen at its best validation MCC on the same rows that score it, so single and ensemble MCC are both optimistic; the gain is read as a relative measure only
+
+execution_gates:
+  scoring_enabled: false
+  test_evaluation_enabled: false
+
+execution:
+  output_root: outputs/g3_seed_ensemble_readout_v1

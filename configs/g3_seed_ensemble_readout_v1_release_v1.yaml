@@ -1,0 +1,31 @@
+# Release v1 of the seed-ensemble readout (configs/g3_seed_ensemble_readout_v1.yaml, R-659,
+# approved R-661). It opens scoring_enabled alone, on bioserver03, CPU only. Authorized by the
+# project owner on 2026-12-05 ("Aprovo e autorizo").
+release:
+  name: g3-seed-ensemble-readout-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-05'
+  authorized_by: project_owner
+  research_log: R-661
+
+scope:
+  readout_contract: configs/g3_seed_ensemble_readout_v1.yaml
+  readout_contract_sha256: 5e59f100c31c66f8e21a2722ed02d71c4fbb56e0a51511ab71019b3f813a2f59
+  final_plan_sha256: 467ba21f06bea84bf6b70a03c4b3868ca1f6f5c761f7d86a900d5978cdb46860
+  work: score the 1,800 G3 refit v2 inner-fold checkpoints on their validation rows; no training, no test row
+  host: bioserver03
+  device: cpu
+  threads: 8
+  environment: /home/lauro/.conda/envs/capsprom-py313 (the interpreter of the v2 epoch stage)
+  run_folder: /mnt/nupeb/dprom/g3_seed_ensemble_readout_v1
+  code: the commit that holds this release, sent as `git -c core.autocrlf=false archive` and checked file by file
+  inputs_on_host: read only, by symbolic links from the run folder into /mnt/nupeb/dprom/capsprom_g3_local_final_v2 (data/, outputs/capsprom_g3_local_final_v2/) and copies of its two pinned pilot readouts (outputs/remote_snapshots/capsprom_f1_rate_pilot_v1/, capsprom_stem_norm_pilot_v1/); nothing in the v2 run folder is written
+  dry_check: the loader and its pins, the plan hash, the refusal without this release, and one dataset's checkpoints present with matching hashes, before the launch
+  gpu: not used; the run does not wait for the content-pooling stage 2 run
+  returned_to_workstation: state.json, report.json and the run log, checksum-verified
+  cost_estimate: under 1 h, rough
+
+execution_gates:
+  scoring_enabled: true
+  test_evaluation_enabled: false

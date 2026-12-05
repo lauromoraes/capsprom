@@ -16549,3 +16549,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - the extension of the RegulonDB permission (R-558) to pilot V;
   - the homegpu01 release.
 - **State.** No dataset, split, release, or run changed. Nothing was trained.
+
+## R-659 · 2026-12-05 · Seed-ensemble readout of the G3 refit inner folds (lever X1): contract draft and code
+
+- **Request (project owner, 2026-12-05, "Comece o X1: ensemble de seeds dos final fits").** Start lever X1 of `specs/capsprom_consolidation_and_promoter_capsules_proposal.md` section 2.3 (R-655).
+- **Design choice.** An ensemble of the final models can only be scored on the test partition, which no readout may read. The readout therefore measures the same mechanism on the inner folds: for each dataset and fold, the mean positive score of the ten run seeds' best fold checkpoints on that fold's validation rows, against the single seeds. The final-fit strategy is not changed; a positive reading supports only a successor final-fit contract.
+- **Contract.** `configs/g3_seed_ensemble_readout_v1.yaml`, version 0.1.0, status `draft_pending_owner_approval`, gates `scoring_enabled` and `test_evaluation_enabled` closed.
+  - Pins the G3 refit v2 contract (`74189055…`) and its plan state (`467ba21f…`, equal to the returned copy). The v2 epoch stage is complete; its fold checkpoints stay on bioserver03, and v3 (R-635) has not run.
+  - Each checkpoint is rebuilt with its lock and the v2 training change (F1) and checked against its plan hash before it is read; 1,800 checkpoints, CPU only, in the v2 run folder; state rewritten atomically after each dataset.
+  - Measures: per fold, the MCC of each seed and of k-ensembles (k = 2, 3, 5, 10, consecutive blocks in seed order) and a reproduction check against each job's best validation MCC; per dataset, the ensemble gain (10-seed ensemble minus the median single seed, five-fold means) and the seed SD.
+  - Predeclared reading, not a promotion: positive when the median gain over the 36 datasets is at least +0.01 with at most three datasets at or below −0.01; stability only between ±0.01. Caveat: every checkpoint was chosen on the rows that score it, so both sides are optimistic and the gain is read as relative.
+- **Code.** `src/capsprom/g3_seed_ensemble.py` (loader and pins, gate, fold rows with the hash checks of `ReconFit`, checkpoint predictor, resumable run, report) and `scripts/run_g3_seed_ensemble.py` (`run`, `readout`). `tests/test_g3_seed_ensemble.py`: pins and closed gates (skips where the v2 pins are absent, as on bioserver04), the k-ensemble arithmetic with the tie rule, a run with a stub predictor (resume, hash refusal, reproduction check), and the reading. Locally 4 passed; `make check-remote` on bioserver04: 1,355 passed, 49 skipped.
+- **Pending.** The owner's approval; a bounded release for bioserver03 that opens `scoring_enabled` alone, with a dry check that the plan and checkpoints match their pins; then the run and the readout.
+- **State.** No dataset, split, model, or run changed. No test partition was read.
+
+## R-661 · 2026-12-05 · Seed-ensemble readout (lever X1): contract approved, bioserver03 release authorized
+
+- **Request (project owner, 2026-12-05, "Aprovo e autorizo").** Approval of the contract drafted in R-659 and authorization of a bioserver03 release.
+- **Contract.** `configs/g3_seed_ensemble_readout_v1.yaml` moves to version 1.0.0, status `design_approved_execution_blocked`, with `approved_on`, `approved_by`, and `approval_log: R-661`; both gates stay closed in the contract. No rule changed.
+- **Release.** `configs/g3_seed_ensemble_readout_v1_release_v1.yaml`, status `authorized`, opens `scoring_enabled` alone for contract `5e59f100…` and plan `467ba21f…`. CPU only, 8 threads, on bioserver03 in a new run folder `/mnt/nupeb/dprom/g3_seed_ensemble_readout_v1`, with the code of the commit that holds it; the v2 data, plan, and checkpoints are read through symbolic links into the v2 run folder, which is not written. The run does not use the GPU, so it does not wait for content-pooling stage 2.
+- **Host check before the release (read only).** The v2 plan state on the host hashes to the pin (`467ba21f…`); the epoch-stage outputs hold 32 GB; the GPU is busy with stage 2; 20 CPUs, 59 GB available.
+- **Test.** `tests/test_g3_seed_ensemble.py` checks that the release pins the approved contract and plan and opens `scoring_enabled` alone. `make check-remote` on bioserver04: 1,356 passed, 49 skipped.
+- **State.** No dataset, split, model, or run changed. No test partition was read.
