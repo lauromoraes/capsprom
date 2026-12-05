@@ -16296,3 +16296,27 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **M-20 (R-638).** S2g is an attention-pooling arm, exempt from F1, but M-20c says a contract that moves the capsule dimensions of a normalized-pooling arm reports its degenerate-fit rate per cell (M-20f) and does not rely on the exemption. The search ledger keeps every fit's best validation MCC, so the readout contract must report the rate of fits below 0.05 per (d_in, d_out) cell. The approved study contract is not changed.
 - **Still pending.** An authorized bounded release for the search gate naming the commit and the bioserver03 snapshot; the readout contract before any refit.
 - **State.** No dataset, split, contract, or run changed. No test partition was read.
+
+## R-644 · 2026-12-05 · Motif-capsule prototype: the cosine learned-query head (C10) over 10 seeds and 60 epochs
+
+- **Request (project owner, 2026-12-05, "Testar a C10 com mais épocas e seeds").** Follow-up of R-623, where C10 on the dilated motif layer reached 0.927 and 0.956 on seeds 0 and 1 and stayed at chance (0.510) on seed 2 after 15 epochs.
+- **Run.** The synthetic spacing benchmark of R-623 (3,000 training rows, seed 1; 1,000 validation rows, seed 2), `MotifCapsNet` with window 9, dilation 4, and the C10 head (cosine logit, learned query, sum over sqrt(k)), Adam 0.01, batch 128, seeds 0 to 9, 60 epochs, validation accuracy and pooling map recorded each epoch. Code at `aeb6cce` (motif layer unchanged since `30e3efa`), run on bioserver04, one thread per seed, under `/mnt/data/dprom/motif_spacing_c10/`. A first run on the workstation stopped near epoch 44 of seeds 0 to 5 when WSL restarted; its traces are kept as a partial record. Script and traces: `outputs/motif_spacing_benchmark_v1/diagnosis/c10_long/` (not committed). The accuracy reported is that of epoch 60; no epoch was chosen on validation.
+- **Result (bioserver04).**
+
+  | Seed | Epoch 15 | Epoch 30 | Epoch 60 | First epoch above 0.8 | Support | Row distance |
+  |---|---|---|---|---|---|---|
+  | 0 | 0.983 | 0.993 | 0.991 | 4 | 12.9 | 0.65 |
+  | 1 | 0.955 | 0.944 | 0.960 | 6 | 14.0 | 0.70 |
+  | 2 | 0.506 | 0.953 | 0.977 | 22 | 11.1 | 0.83 |
+  | 3 | 0.500 | 0.500 | 0.500 | never | 42.3 | 0.02 |
+  | 4 | 0.974 | 0.984 | 0.993 | 5 | 11.8 | 0.74 |
+  | 5 | 0.975 | 0.983 | 0.989 | 4 | 10.7 | 0.81 |
+  | 6 | 0.502 | 0.820 | 0.904 | 30 | 8.4 | 0.78 |
+  | 7 | 0.987 | 0.988 | 0.992 | 7 | 9.6 | 0.67 |
+  | 8 | 0.952 | 0.971 | 0.983 | 5 | 13.8 | 0.72 |
+  | 9 | 0.988 | 0.994 | 0.992 | 6 | 8.3 | 0.81 |
+
+  Nine of ten seeds end at 0.90 or above (median 0.986, mean 0.928). Seven learn by epoch 7; seeds 2 and 6 leave chance only at epochs 22 and 30, so the 15 epochs of R-623 were too few for them. Seed 3 stays at chance with a loss of log 2, and its class-1 map is the same for every row (row distance 0.02, about 42 inputs with weight above zero): there the head collapsed to a fixed map, unlike the chance-level fits of R-623, whose maps depended on content.
+- **Start sensitivity.** Seed 2 on the workstation stayed at chance up to epoch 43 (0.502), while on bioserver04 it learned at epoch 22; seed 3 failed on both. Whether a seed escapes the chance plateau thus depends even on floating-point differences between hosts. At epoch 15, seeds 1 and 2 reproduce R-623 (0.955 and 0.506), but seed 0 gives 0.983 on both hosts against 0.927 in R-623; this difference is not explained (the script seeds as `train_and_score` does but does not call it).
+- **Reading.** With a content-dependent class layer, the dilated motif-capsule layer solves the spacing task in most starts, and the earlier chance-level seeds were mostly late starts, not a failure of the architecture. One start in ten still falls into a fixed-map collapse. The d_out saturation hypothesis of pilot Y (R-626) is not tested here; a d_out sweep of the class heads remains a proposal.
+- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
