@@ -62,6 +62,9 @@ the intended limit.
    `cnnprom-ecoli-sigma70.orig-common-v1` for pilot U (`configs/modeling_pilot_u_v1.yaml`).
    Log R-571 extends it, on the same terms, to the same rows for pilot W
    (`configs/modeling_pilot_w_v1.yaml`).
+   Log R-674 extends it, on the same terms, to the same rows for pilot V
+   (`configs/modeling_pilot_v_v1.yaml`) on `homegpu01`, with that dataset's divergent-TSS
+   exclusion list, which comes from the CNNProm headers and not from the acquisition (R-663).
    Log R-415 records the owner's release of the six files kept local (listed above) to
    `bioserver04` only, in the scratch copy that `make check-remote` keeps there. They
    hold row-level facts derived from the acquisition; no acquired file, placement

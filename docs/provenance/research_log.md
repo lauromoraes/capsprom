@@ -16709,3 +16709,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Tests.** `tests/test_modeling_pilot_v.py` (augmentation exact, weight in training only, hook sees the training folds only, row-id mapping, decision rule with the collapse guard, the run stops on a failed check) and `tests/test_modeling_pilot_v_v1.py` (pins, gates, answers, settings equal to pilot U's, summary, and a real plan where the returned snapshots and lists exist: 30 units, exclusions 8, 33, 254).
 - **Validation.** Focused tests pass locally (34). `make check-remote` on bioserver04: 1,378 passed, 52 skipped, 3 failed. All 3 failures are in `tests/test_pgcaps_synthetic.py`, another session's uncommitted PGCaps work, unrelated to this change.
 - **State.** No gate, release, dataset, or run changed. Nothing was trained beyond the tiny test fits.
+
+## R-673 · 2026-12-05 · Pilot V: the stale specification pin is accepted as documentation
+
+- **Decision (project owner, 2026-12-05, "Aceite como está").** `inputs.specification_file_sha256` of `configs/modeling_pilot_v_v1.yaml` (`f190b182…`) names the spec before its status lines were updated in R-656 to R-660; the current file is `b6deeb06…`.
+  - The contract stays at version 0.1.0 as approved (R-660).
+  - The pin is read as documentation of the design the owner approved; the runner does not check it (R-672).
+  - Only the status lines changed: sections 1 to 8 of the spec are those of the pinned version.
+- **State.** No contract, gate, release, dataset, or run changed.
+
+## R-674 · 2026-12-05 · Pilot V: RegulonDB choice extended to homegpu01
+
+- **Decision (project owner, 2026-12-05, "Sim, estendo").** The choice of R-357 and R-558 extends, on the same terms, to pilot V (`configs/modeling_pilot_v_v1.yaml`) on `homegpu01`. It is recorded in rule 3 of `docs/regulondb_license_compliance.md`.
+  - What may go: the training-partition rows of `cnnprom-ecoli-sigma70.orig-common-v1` and that dataset's divergent-TSS exclusion list. The list comes from the CNNProm header coordinates, not from the acquisition (R-663).
+  - What does not go: no acquired RegulonDB file and no test row.
+- **Context.** The same rows already sit in pilot U's run folder on `homegpu01`, kept by R-653. Pilot V's release copies them into its own run folder and checks them by hash.
+- **State.** No contract, gate, release, dataset, or run changed. Nothing was sent.
