@@ -15549,6 +15549,39 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Changed.** `configs/modeling_pilot_y_v1.yaml` `design.cost_estimate` and its research log list (still a draft, no state file); `specs/sparse_capsprom_proposal.md` section 12.
 - **State.** Nothing was approved or run. The pilot T plan is not yet pinned. No test partition was read.
 
+## R-609 · 2026-12-05 · SparseCapsProm pilot (pilot T) readout: SparseCapsProm (T3) is kept as a candidate
+
+- **Request (project owner, 2026-12-05, "Rode o readout do piloto T no bioserver03", then "Sim, trazer").**
+- **Run.** The SparseCapsProm pilot (pilot T; `configs/modeling_pilot_t_v1.yaml` `eaa04b10…`, snapshot `d659877`) ran on bioserver03 (RTX 3060) under release v1 and ended on 2026-12-05 at about 00:20 UTC with exit code 0. All 270 fold jobs completed. `decide` and `support` had already run on the host at 00:21 to 00:25 UTC with empty error logs; they were not rerun. No test partition was read, and no score here is reported as performance.
+- **Returned files.** In `outputs/remote_snapshots/modeling_pilot_t_v1/` (git-ignored), SHA-256 matched against the host's `logs/RETURN_SHA256SUMS` (`host.sha256`):
+  - `plan_state.json` `106ebd79…`
+  - `decide.json` `19f20044…`
+  - `support.json` `eae96329…`
+  - `mlflow.db` `4758f5d2…`
+  - `run_pt.log` `f9518479…`
+
+  `decide` rerun locally on the returned plan gives the same differences, passes, parsimony, collapses and parameter counts. Start of learning needs the job folders, which stay on the host with the checkpoints.
+- **Decision (contract rule, δ = 0.01).** Medians over seeds of paired validation MCC differences:
+
+  | Reading | *C. pneumoniae* | CNNProm *E. coli* σ70 | iPro-MP 15 *P. putida* | Passes |
+  | --- | --- | --- | --- | --- |
+  | Entmax pooling, T1 − T0 | +0.003 | +0.001 | +0.002 | no |
+  | Shared votes, T2 − T0 | −0.075 | +0.030 | +0.047 | no |
+  | SparseCapsProm, T3 − T0 | +0.040 | +0.027 | +0.016 | yes |
+  | Interaction, (T3 − T2) − (T1 − T0) | +0.131 | −0.006 | −0.031 | descriptive |
+  | Rank 2 without pooling, T5 − T2 | +0.081 | −0.013 | −0.036 | descriptive |
+  | Rank 2 with pooling, T4 − T3 | −0.007 | −0.020 | −0.005 | descriptive |
+
+  - T3 is kept as a candidate for a later, separately approved contract. Nothing is promoted to the lock.
+  - Parsimony reading: T3 is at least −δ against T0 on all three datasets, with 0.20, 0.17 and 0.24 of T0's parameters.
+  - On *C. pneumoniae*, shared votes alone hurt and entmax pooling repairs them; on the other two datasets the gain of T3 comes mostly from the shared votes.
+  - Collapses: one fold, T5 on *C. pneumoniae*; none elsewhere.
+  - Start of learning: T2 reaches validation MCC 0.2 at a median epoch 5 on *P. putida*, against 1 for T0 and T3; elsewhere every arm starts by epoch 3.
+- **Entmax support (descriptive, class-1 capsule, medians over seeds).** Effective support of T3 is 253, 401 and 433 capsules, against 767, 1,762 and 1,445 for the uniform-like T0. Entmax pooling alone (T1) keeps nearly every capsule in support (share 1.0); T3 drops 3 % to 19 %. The −35 and −10 window mass of T3 is 1.25 and 1.18 times uniform on *C. pneumoniae*, 0.91 and 1.39 on *E. coli*, and 0.97 and 0.93 on *P. putida*.
+- **Reading of the support.** R-610 to R-612 show that the pooling map does not change with the row in any arm, so these window ratios describe where a fixed positional mask sits, and the gain of T3 is that of a learned sparse mask with shared votes.
+- **Pilot Y.** `configs/modeling_pilot_y_v1.yaml` (still a draft, no state file) pins `design.anchor_plan.sha256` to the returned plan (`106ebd79…`); its anchor check passes on it. Its pending list drops the pin.
+- **State.** No gate, release, dataset, or split changed. No test partition was read.
+
 ## R-610 · 2026-12-05 · SparseCapsProm pilot (pilot T): run closed, and the pooling map does not depend on the sequence
 
 - **Request (project owner, 2026-12-04, "Sim, trazer readout").** Close the run launched in R-600 and read it out. The readout itself is R-609, written in parallel from the same returned files; this entry adds only what R-609 does not hold.

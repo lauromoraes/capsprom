@@ -20,6 +20,10 @@ sweeps in this pilot; D7 twice the lock's learning rate, so T0 is rerun. The dra
 `configs/modeling_pilot_t_v1.yaml` (270 fold jobs). The owner approved it on 2026-12-04
 (R-596, "Aprovar contrato"); training stays closed until a release. The runner is written (R-597).
 
+Pilot T ran on bioserver03 and its readout came back on 2026-12-05 (R-609): SparseCapsProm (T3)
+passes the rule against T0 (+0.040, +0.027, +0.016) with 0.17 to 0.24 of its parameters and is
+kept as a candidate; entmax pooling alone (T1) and shared votes alone (T2) do not pass.
+
 Section 4a became its own draft contract on 2026-12-04 (R-601): the capsule dimension pilot
 (pilot Y), `configs/modeling_pilot_y_v1.yaml`. The owner chose both bases (T0 and T3), the full
 `d_in × d_out` grid in place of one factor at a time, and a draft now with approval after the

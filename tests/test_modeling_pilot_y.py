@@ -45,7 +45,8 @@ def pilot():
 
 def _with_anchor(pilot, path):
     config = json.loads(json.dumps(pilot.config))
-    config["design"]["anchor_plan"] = {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    sha256 = hashlib.sha256(path.read_bytes()).hexdigest() if path else None
+    config["design"]["anchor_plan"] = {"path": str(path), "sha256": sha256}
     return dataclasses.replace(pilot, config=config)
 
 
@@ -125,7 +126,7 @@ def test_plan_runs_anchors_join_and_decide(pilot, tmp_path, monkeypatch):
     plan = prepare_plan(pilot, _files(pilot), out)
     assert len(plan["units"]) == 114 * 3
     with pytest.raises(ValueError, match="not pinned"):
-        anchor_units(pilot, ROOT, plan)
+        anchor_units(_with_anchor(pilot, None), ROOT, plan)
     with pytest.raises(ValueError, match="lacks a completed T0"):
         anchor_units(_with_anchor(pilot, _anchor_plan(pilot, plan, tmp_path / "bad.json", missing=True)), ROOT, plan)
     _FakeFit.calls = []
