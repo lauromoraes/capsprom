@@ -1840,6 +1840,42 @@
       "started_at_utc": "2026-12-05T02:55:09Z",
       "status": "running",
       "working_directory": "/mnt/nupeb/dprom/modeling_pilot_y_v1"
+    },
+    {
+      "command": "launch_stage1.sh: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_sparse_content_stage1.py --device cuda",
+      "configuration": "configs/sparse_content_stage1_v1.yaml",
+      "exit_code": 143,
+      "exit_code_path": "exit_code",
+      "finished_at_utc": "2026-12-05T04:12:00Z",
+      "job_id": "sparse-content-stage1-v1",
+      "launcher": "nohup_setsid",
+      "log_path": "run.log",
+      "notes": "R-619, R-620. Synthetic only, no project data. Code 56b1a7e as an LF git archive; contract sha256 d0ce4b90... matched on the host. Stopped by the session after 29 of 306 fits: patience 15 cut arms still at chance (R-620). state.json, run.log and exit_code returned to outputs/remote_snapshots/sparse_content_stage1_v1/.",
+      "result_paths": [
+        "repo-56b1a7e/outputs/sparse_content_stage1_v1/state.json"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-05T04:05:00Z",
+      "status": "stopped",
+      "working_directory": "/home/lauro/capsprom_runs/sparse_content_stage1_v1"
+    },
+    {
+      "command": "launch_stage1.sh: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_sparse_content_stage1.py --device cuda",
+      "configuration": "configs/sparse_content_stage1_v2.yaml",
+      "exit_code": 0,
+      "exit_code_path": "exit_code",
+      "finished_at_utc": "2026-12-05T14:59:12Z",
+      "job_id": "sparse-content-stage1-v2",
+      "launcher": "nohup_setsid",
+      "log_path": "run.log",
+      "notes": "R-620. Synthetic only, no project data. Code b459124 as an LF git archive; contract sha256 331e1789... matched on the host. 306 of 306 fits completed in 9,867 s of fitting. state.json (sha256 42080a14...), run.log (423c3be6...) and exit_code returned to outputs/remote_snapshots/sparse_content_stage1_v2/; readout R-622.",
+      "result_paths": [
+        "repo-b459124/outputs/sparse_content_stage1_v2/state.json"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-05T04:20:00Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/capsprom_runs/sparse_content_stage1_v2"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
