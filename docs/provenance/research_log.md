@@ -15472,6 +15472,28 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   block variant chosen by the residual block pilot (residual pilot v2, R-575), as the
   revised residual block proposal asks for E16. No gate changed.
 
+## R-603 · 2026-12-04 · Scaled vote sum (F1) in capsule models: methodology decision M-20 drafted
+
+- **Request (project owner, 2026-12-04).** Draft the methodology decision that records F1 in
+  the protocol.
+- **Draft.** `specs/modeling_methodology.md`, Part 3, "Scaled vote sum in capsule models
+  (proposed, M-20)", and a row in Open decisions.
+  - M-20a: every CapsProm model that squashes a dynamic-routing vote sum divides it by the
+    square root of the number of primary capsules.
+  - M-20b: twice the selected learning rate.
+  - M-20c: scope.
+  - M-20d: the reference configuration and the CNNs are outside the scope.
+  - M-20e: the locks were selected without F1 and are refit with it, which the thesis states
+    as a limitation.
+  - M-20f: the degenerate-fit rate is reported.
+  - It lists the code guards that still refuse F1, and three open questions for the owner.
+- **Evidence cited.** R-436, R-441, R-485, R-496, R-538, R-539, R-541, R-544.
+- **State.** Proposal, not decided. No contract, code, or run changed.
+- **Owner answer to question 1 (2026-12-04, "Opção 2").** The reference configuration runs in
+  two forms: as published without F1 (primary, the reproduction) and with F1 at the published
+  learning rate (descriptive), so the effect of F1 is separated from the gain of the search
+  in E5. M-20d is updated. Questions 2 and 3 stay open.
+
 ## R-604 · 2026-12-04 · Capsule diagnostics module for the residual block pilot
 
 - **Check.** On small CapsProm models with every residual stem block variant at B = 2, with
@@ -16178,6 +16200,29 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Cost.** At most 750 inner fits before pruning; about 6 to 12 h on bioserver03, rough (the Efficient study ran 603 fits in about 5.7 h on homegpu01, R-450).
 - **Test.** `tests/test_efficient_capsprom_dimension_study_v1.py` checks the pins, that only the two axes differ from the Efficient study, that the ranges cover the pilot Y grid, and that the draft opens nothing.
 - **State.** No dataset, split, gate, or code changed. No test partition was read.
+
+## R-638 · 2026-12-05 · Scaled vote sum (F1) in capsule models: methodology decision M-20 decided
+
+- **Request (project owner, 2026-12-05, "Aceito as propostas").** The owner accepts the
+  remaining proposals of M-20 (R-603), whose question 1 was answered on 2026-12-04.
+- **Question 2.** The degenerate-fit rate is reported under best validation MCC below 0.05,
+  the threshold of the stem normalization pilot (M-20f). In the capsule dimension pilot
+  (pilot Y), no T0 fold and 9 of 855 T3 folds fall from 0.05 to 0.2 (counted from the
+  returned `plan_state.json`, `b2e5194f…`), and every collapse came with saturated class
+  capsules (R-636).
+- **Question 3.** E8 needs no separate check that routing does work under F1: its dynamic
+  against uniform comparison at the lock, run under F1, is that test, and E8 reports the
+  coupling deviation from uniform next to it.
+- **Draft changes since R-603.** M-20c names the G3 refit v3 (R-635), which keeps F1 and
+  twice the rate, and limits the exemption of normalized-pooling arms to the lock
+  dimensions, after pilot Y's T3 saturated and collapsed where `d_in` was large against
+  `d_out` (R-626, R-636).
+- **Change.** `specs/modeling_methodology.md`: the section is marked decided with the owner
+  answers, and the M-20 row in Open decisions reads "Decided (R-603, R-638)".
+- **State.** No contract, code, gate, dataset, split, or run changed. The guards that refuse
+  F1 (`capsprom_variants.check_variant`, `matched_cnn.d3_config`,
+  `g3_routing_coupling.primary_capsules`) are lifted with their own tests when a contract
+  needs them. No test partition was read.
 
 ## R-639 · 2026-12-05 · G3 refit v3: driver reads the learned per-class bias
 

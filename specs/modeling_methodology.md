@@ -686,6 +686,78 @@ Points that the direction leaves open, each with a proposal:
 No CNN search space, configurable CNN class, or contract exists for this group. None is
 authorized by this section.
 
+### Scaled vote sum in capsule models (decided, M-20)
+
+Decided (owner, 2026-12-04 and 2026-12-05; R-603, R-638). It records in the protocol what
+the contracts since R-539 already carry, and nothing here changes an approved contract.
+
+- **Evidence.**
+  - Some CapsProm fits end as degenerate fits (constant predictor). Their class capsules
+    saturate under the unscaled vote sum (R-436, R-441).
+  - In the stem normalization pilot (N0, F1), dividing the coupled vote sum by the square
+    root of the number of primary capsules (F1) removed every degenerate fit at twice the
+    selected rate and lost no MCC (R-485). It kept the class capsules out of saturation in
+    all 800 fits that had it (R-496). The fixed-scale stem normalization (N0) failed and is
+    not used.
+  - Under F1, twice the selected learning rate removed most late starts, at a median MCC
+    cost within 0.01; four times the rate failed (R-538).
+- **M-20a, model.** Every CapsProm model whose class capsules squash a dynamic-routing vote
+  sum computes `squash(N^(-1/2) · Σ_i c_ij û_j|i)`, where N is the number of primary
+  capsules (`vote_scaling: inverse_sqrt`). F1 adds no parameter. It is part of the model, not
+  an arm.
+- **M-20b, learning rate.** Under F1, the learning rate is twice the rate of the selected
+  configuration: the 36 G3 locks (R-539) and the global base configurations s20 and s47 of
+  E15 (R-541). The rest of each selected configuration is unchanged.
+- **M-20c, scope.** F1 applies to:
+  - G3, in every experiment whose capsule side is the local lock:
+    `configs/capsprom_g3_local_final_v2.yaml` (R-544) replaced v1, whose final models are
+    never evaluated on test (R-539), and `configs/capsprom_g3_local_final_v3.yaml` keeps F1
+    and twice the rate and adds the learned per-class bias (SB2), superseding v2 (R-635).
+  - E15 and the pilots of the global line: new contract versions name F1 and the doubled rate
+    (R-541).
+  - The capsule side of E8 to E10, and A-CapsProm, SparseCapsProm, and the reverse-complement
+    variants, wherever their class capsules squash a dynamic-routing vote sum. The
+    reverse-complement model already applies F1 (pilot U).
+  - Arms whose routing already normalizes the sum are unchanged: the mean-scaled sum and
+    attention pooling of the corrected Efficient-CapsNet routing (pilot S). The exemption is
+    shown only at the lock dimensions: in pilot Y, SparseCapsProm (T3) saturated and
+    collapsed where `d_in` was large against `d_out` (R-626), and the saturated share of
+    the class capsules tracked the collapsed share there (R-636). A contract that moves the
+    capsule dimensions of a normalized-pooling arm reports its degenerate-fit rate per cell
+    (M-20f) and does not rely on this exemption.
+- **M-20d, outside the scope.**
+  - The CapsProm reference configuration (E5) runs in two forms (owner answer, 2026-12-04,
+    R-603). The primary form is as published, without F1, because it reproduces Moraes et al.
+    (2021). A second form adds F1 at the published learning rate, as a descriptive arm, to
+    separate the effect of F1 from the gain of the search. Both report their degenerate-fit
+    rate.
+  - G1 and the CNNs have no vote sum. The matched CNN (G2a) is matched to the G3 lock's
+    parameter count, which F1 does not change, so its rule D3 is unchanged.
+- **M-20e, selection under a different model.** The G3 locks and s20 and s47 were selected
+  without F1 and are refit with it (owner choice, R-539). The thesis states this as a
+  limitation; no new search is run. Pilots already read out at the old rate keep their
+  decisions (R-541).
+- **M-20f, reporting.** The degenerate-fit rate is reported for every capsule group as its
+  own measure (R-434), next to the MCC, under the threshold of the stem normalization pilot
+  (best validation MCC below 0.05).
+- **Implementation needed before the extended scope runs.** These guards refuse F1 today:
+  - `capsprom_variants.check_variant` (pilot P variants, E9 and E10);
+  - `matched_cnn.d3_config` (G2a from a v2 lock);
+  - `g3_routing_coupling.primary_capsules` (E8 replay).
+
+  Each guard is lifted with its own test when a contract needs it. The Efficient-CapsNet
+  guard stays.
+- **Owner answers.**
+  1. The reference configuration runs both without and with F1 (M-20d; R-603).
+  2. The reporting threshold stays at best validation MCC below 0.05 (M-20f; R-638). In
+     pilot Y, no T0 fold and 9 of 855 T3 folds have a best validation MCC from 0.05 to 0.2,
+     so the threshold sits in a near-empty gap there; every collapse came with saturated
+     class capsules (R-636).
+  3. E8 needs no separate check (R-638). Its comparison of dynamic against uniform routing
+     at the lock, run under F1, is itself the test of whether routing does work under F1,
+     and E8 reports the coupling deviation from uniform next to it. R-496 found the coupling
+     farther from uniform with F1, and R-520 found it still soft.
+
 ## Part 4: Comparisons and order of execution
 
 ### What is held constant
@@ -960,6 +1032,7 @@ these or needs a design that does not exist.
 | M-17 | Parsimony preference for G3 | **Decided (R-205):** rules A and B of Part 3 with δ = 0.01; no parameter cap |
 | M-18 | Global configuration on `recon` | **Decided in outline (R-207):** one CapsProm configuration searched on all datasets with an equal-weight objective, one model per dataset, against `cnnprom_usual`, `recon` only. Points M-18a to M-18f decided in the session of 2026-11-23 and approved in `configs/capsprom_global_recon_study_v1.yaml` (R-261, R-262): cluster-then-dataset weights over the 30 primary datasets, raw weighted mean, local pruning rule with all-dataset rungs, its own screening on `recon`, K = 50, secondary with its own Holm family of three contrasts, `recon` only in this setting. The stage-3 contracts of E15 and E16 carry the epoch-floor sensitivity of E3 with the same rule, on both sides of every contrast (R-327) |
 | M-19 | Optimized global CNN on `recon` | **Decided in outline (R-207):** a searched CNN (the lapsed G2b) under the M-18 protocol with equal budget, started from `cnnprom_usual`, the Table 2 architectures, and the matched CNN of the reference configuration (M-19a, decided). Points M-19b to M-19e approved in `configs/cnn_global_recon_study_v1.yaml` (R-263, R-264): a 12-dimension CNN space screened on `recon` like E15, starting trials kept by extending the frozen ranges, rules A and B of M-17, `recon` only |
+| M-20 | Scaled vote sum (F1) in capsule models | **Decided (R-603, R-638):** F1 and twice the selected learning rate in every CapsProm model with a dynamic-routing vote sum; the reference configuration runs without F1 (primary) and with F1 (descriptive); the degenerate-fit rate (best validation MCC below 0.05) is reported; E8 is the routing check under F1 (Part 3) |
 
 ## Documents that lag behind the log
 
