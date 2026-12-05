@@ -1,0 +1,98 @@
+# Training release for configs/capsprom_global_recon_residual_pilot_v2.yaml version 0.1.0
+# (residual block pilot on homegpu01; logs R-575, R-604, R-606, R-624, R-625). It opens only
+# training_enabled of that contract, through scripts/run_residual_pilot_v2.py run --release
+# <this file>. Authorized (R-625).
+release:
+  name: capsprom-global-recon-residual-pilot-v2-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-05'
+  authorization_source: explicit_owner_instruction "autorizo o lançamento do job" (R-625)
+  drafted_on: '2026-12-05'
+  research_log: R-625
+
+scope:
+  contract: configs/capsprom_global_recon_residual_pilot_v2.yaml
+  contract_sha256: abfa2265e6f11b574e4208e0aa6b1402961b6041f85a5c1916b9ce356512fc1d
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  code_commit: 8e55520  # the runner and readout (R-606); the snapshot sent is the commit that authorizes this release
+  stage: the pilot only; validation of inner fold 0, no test evaluation; it proposes, the owner decides
+  arms: >-
+    b0 (control), and post_add, identity_start, bottleneck, dilated and bn_branch at B = 1 and
+    2 (stem_residual_variant, R-515); F1, Adam with no decay, the fixed rate and no dropout in
+    every arm
+  configurations: s20 and s47 at twice the E15 rate (0.001069 and 0.0015308, R-541), as in the contract
+  datasets: the 3 recon pilot identities (C. pneumoniae, S. typhimurium, P. putida), in contract order
+  folds: train on inner folds 1 to 4, score inner fold 0; no test file is copied or opened
+  seeds: [42, 43, 44]
+  epoch_rule: maximum 50 epochs, patience 15; the score is the best fold-0 validation MCC
+  stage_order: >-
+    b0 first (18 fits); run stops before the residual arms if a b0 fit collapses or fails, and
+    the owner is told. Otherwise the 180 residual-arm fits follow under the same command
+  maximum_fits: 198 (11 arms x 2 bases x 3 datasets x 3 seeds)
+  host: homegpu01 (GTX 1080, 8 GB), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  run_folder: /home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2
+  output: >-
+    outputs/capsprom_global_recon_residual_pilot_v2 inside the run folder (one plan.json per
+    seed and arm under seed-<s>/<arm>/, per-fit state.json and best-epoch checkpoint under
+    jobs/, MLflow store mlflow.db)
+  start_condition: no other job holds the homegpu01 GPU; the dry check below has passed
+  host_availability: intermittent; a stop loses at most the running fit, and the run resumes from the plans with the same command
+  estimated_gpu_hours: about 2, rough (about 34 s per fit in v1 on this GPU; b0 about 10 min; the full-width s20 arms cost the most)
+  memory: >-
+    no separate check: the largest arm, s20 bn_branch-b2 (3,484,224 parameters), adds 3,840
+    parameters and two batch-normalization layers to s20 post_add-b2 (3,480,384), which trained
+    at batch 32 on this GPU in v1 (R-460, R-462)
+
+transfer:
+  rule: >-
+    Only training rows are used on homegpu01. The training file and fold manifest of each of
+    the 3 identities are copied into this run folder, at the same relative path, from a pilot
+    run folder on the same host that still holds them, or else from the bioserver03 E15 recon
+    run folder through the workstation, as in the weight decay v2 release; their SHA-256 values
+    are checked against the materialization record. No test file, no records.csv, no build
+    manifest, and no acquired file is sent. The three identities hold no RegulonDB-derived rows.
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host, without training: load_pilot passes (contract hash above, pins, the 11 arms,
+    epoch rule, F1, the doubled rates), the 6 files match the record, run refuses to start
+    without a release, and CUDA sees the GTX 1080.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (homegpu01 worker)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code; the launch script is sent and checked by hash before it is started (R-460)
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_residual_pilot_v2.py run --release configs/capsprom_global_recon_residual_pilot_v2_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  resume: each plan.json rewritten atomically after each fit; a stopped run is resumed with the same command, and completed or failed fits are never rerun
+  control_checkpoint: >-
+    if the run stops after b0, scripts/run_residual_pilot_v2.py control is run on the host and
+    its result goes to the owner; resuming the residual arms after a b0 collapse needs the
+    owner's decision (contract rule 5)
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 33 plans (one per seed and arm) with 198 fits completed or failed (or the 3 b0 plans with 18 fits after a b0 stop), and their hashes checked on return
+
+retention:
+  host_outputs: the plans, per-fit results, state files and checkpoints, and the MLflow store, in the run folder
+  checkpoints: the best-epoch checkpoint of every fit stays on the host until the capsule diagnostics are logged (contract capsule_diagnostics)
+  returned_to_workstation: >-
+    the plans, the per-fit state.json files (the control check reads their validation
+    histories), the MLflow store, and the diagnostics output, checksum-verified; checkpoints
+    stay on the host
+  host_copy_of_training_rows: kept until the diagnostics have run (they read 256 fold-0 rows per dataset), then removed
+
+analysis_after_return: >-
+  scripts/run_residual_pilot_v2.py diagnose on the host (CPU, it needs the checkpoints and the
+  fold-0 rows), then readout on the returned plans, with decision rules 1 to 6 fixed in the
+  contract, and control for the b0 counts against the no-dropout arm of the dropout pilot
+  (R-541). The result goes to the owner, who decides the block variant; nothing here reads a
+  test partition.
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false

@@ -39,7 +39,9 @@ def test_arms_cover_every_variant_at_one_and_two_blocks():
     assert PILOT["design"]["planned_fits"].startswith(f"{len(arms) * 2 * 3 * 3} ")  # 198
 
 
-def test_draft_with_every_gate_closed():
-    assert PILOT["contract"]["status"] == "draft"
+def test_approved_with_training_and_test_closed():
+    assert PILOT["contract"]["status"] == "design_approved_execution_blocked"
     assert PILOT["design"]["test_partitions_read"] is False
-    assert not any(PILOT["execution_gates"].values())
+    gates = PILOT["execution_gates"]
+    assert gates["owner_design_approval"] is True
+    assert not gates["training_enabled"] and not gates["test_evaluation_enabled"]

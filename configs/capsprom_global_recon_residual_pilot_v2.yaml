@@ -1,14 +1,17 @@
 # Residual block pilot (residual pilot v2): the five residual stem block variants of
 # specs/residual_stem_block_v2_proposal.md at B = 1 and 2 against B = 0, on the recon pilot trio,
 # fold 0, three seeds. Exploratory: it chooses the block design only (the values of B stay with
-# the screening's own rule, R-419) and selects nothing on test data. Draft: every gate is closed.
+# the screening's own rule, R-419) and selects nothing on test data. Approved (R-624): nothing runs until a release opens the gate.
 # tests/test_capsprom_global_recon_residual_pilot_v2.py checks the pins, the arms, and the gates.
 contract:
   name: capsprom-global-recon-residual-pilot-v2
   version: 0.1.0
-  status: draft
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-05'
+  approved_by: project_owner
+  approval_log: R-624 ("Aprovo o contrato do piloto residual v2"), including the 11-arm count, the doubled rates, b0 first, and rules 5 and 6
   drafted_on: '2026-12-04'
-  research_log: R-465 (proposal), R-466, R-467, R-480, R-481, R-486, R-515 (code), R-536, R-541, R-575 (draft)
+  research_log: R-465 (proposal), R-466, R-467, R-480, R-481, R-486, R-515 (code), R-536, R-541, R-575 (draft), R-604, R-606, R-624 (approval)
   role: exploratory_architecture_pilot
   confirmatory_use_enabled: false
   state_file: none
@@ -186,11 +189,9 @@ execution:
     dropout pilot (R-541) are reported at this checkpoint, descriptively
 
 pending:
-  - the owner's approval of this draft, including the 11-arm count
-  - the runner (arms set stem_residual_blocks and stem_residual_variant through the ReconFit adjust hook, as in the training protocol pilots) and the readout, with tests; the runner keeps every best-epoch checkpoint and runs capsule_diagnostics on them; it runs b0 first and stops on a b0 collapse (execution.stage_order)
-  - a bounded release for homegpu01 with the data check and a dry check
+  - a bounded release for homegpu01 with the data check and a dry check (the runner and readout exist, R-606)
 
 execution_gates:
-  owner_design_approval: false
+  owner_design_approval: true
   training_enabled: false
   test_evaluation_enabled: false

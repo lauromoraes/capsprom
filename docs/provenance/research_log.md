@@ -15870,3 +15870,44 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   committed).
 - **State.** No contract, release, gate, dataset, or split changed. No test partition was
   read.
+
+## R-624 · 2026-12-05 · Residual block pilot (residual pilot v2) contract approved
+
+- **Decision (project owner, 2026-12-05, "Aprovo o contrato do piloto residual v2").**
+  `configs/capsprom_global_recon_residual_pilot_v2.yaml` 0.1.0 is approved as drafted (R-575)
+  and extended (R-604, R-606): 11 arms per base and 198 fits, s20 and s47 at twice the E15 rate
+  with F1, Adam with no decay, the fixed rate, patience 15, no dropout, b0 first with a stop on a
+  b0 collapse, decision rules 1 to 6 and the capsule diagnostics (descriptive only).
+- **Contract edits before approval (no state file exists).** Status
+  `design_approved_execution_blocked`, `owner_design_approval: true`; `training_enabled` and
+  `test_evaluation_enabled` stay false. The pending list keeps only the release: the runner and
+  the readout already exist (R-606).
+- **Tests.** `tests/test_capsprom_global_recon_residual_pilot_v2.py` now checks the approval
+  with both execution gates closed; `tests/test_residual_pilot_v2_code.py` checks that `run`
+  refuses to start without a release, instead of refusing the unapproved draft.
+- **Glossary.** The residual block pilot row says the contract is approved.
+- **Pending.** A bounded release for homegpu01, with the data check and a dry check there. No
+  run exists; no test partition was read.
+
+## R-625 · 2026-12-05 · Residual block pilot (residual pilot v2): homegpu01 release drafted and authorized
+
+- **Requests (project owner, 2026-12-05).** "Redija a release do piloto residual v2", then
+  "autorizo o lançamento do job".
+- **Release.** `configs/capsprom_global_recon_residual_pilot_v2_release_v1.yaml`, status
+  `authorized`. It pins the approved contract (`abfa2265…`, R-624), the training contract and
+  the materialization record, and opens `training_enabled` only. Code: the runner and readout
+  of R-606 (`8e55520`); the snapshot sent is the commit that holds this release.
+  - Host homegpu01 (GTX 1080, 8 GB), run folder
+    `/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2`; 198 fits, b0 first
+    with a stop on a b0 collapse or failure (contract rule 5); about 2 h, rough.
+  - Training rows: the six trio files are copied on the host from the dropout pilot's run
+    folder, which still holds them, and checked against the materialization record. No test
+    file is copied; no RegulonDB-derived row.
+  - After the run: `diagnose` on the host (it needs the checkpoints and the fold-0 rows), then
+    `readout` and `control` on the returned plans. Checkpoints and the host copy of the rows
+    stay until the diagnostics are logged.
+- **Test.** `tests/test_residual_pilot_v2_code.py` checks the pins of the release and that it
+  opens `training_enabled` alone.
+- **Host note.** homegpu01 is a WSL2 host. At 13:55Z the Windows side held 5.3 of 8 GB of GPU
+  memory and 43 to 92 % utilization (Xwayland only on the Linux side), with no project job.
+  The dry check measures the free memory before the launch.
