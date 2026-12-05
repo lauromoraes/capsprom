@@ -16425,3 +16425,17 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Removing the training rows (trio) and the best-epoch checkpoints from homegpu01, now
     that the diagnostics are logged.
 
+
+## R-650 · 2026-12-05 · Capsule-dimension search of the dense base (T0): readout code
+
+- **Request (project owner, 2026-12-05, "Sim, escrever").** The code listed in `code_needed` of `configs/efficient_capsprom_dimension_readout_v1.yaml` (approved R-649), written while the search waits for the GPU.
+- **Code.** `src/capsprom/dimension_readout.py` and `scripts/run_dimension_readout.py` (prepare, run, decide, norms).
+  - The loader refuses the contract while the D lock record is pending; once filled, it checks the five pins, both studies, that each lock record belongs to its study and model (and D to the search release), each lock trial, and that each lock's parameter count agrees with its space, its record, and the contract.
+  - The plan keeps one lock per (dataset, arm), with `output_dim` where the arm's space searched it; this is why the module has its own plan and unit runner in the form of `capsprom.modeling_pilot_q`, whose plan holds one lock per dataset and whose lock keys omit `output_dim`. Each fold job is the fit of the arm's own study with the unit's seed; the plan is rewritten atomically after each fold.
+  - R5: a dataset whose D lock equals its E lock (d_out 16 included) has E units only and reads as identical, with a zero difference.
+  - `reading`: per dataset the median over seeds of (D - E) of the five-fold means, the parsimony reading, and the screen summary (positive, exploratory null, or incomplete while a seed is missing), for seeds 42 to 44 and for 43 and 44; the parameter ratio D / E; the seed-42 reproduction gap of each arm against its lock record.
+  - Degenerate fits (M-20f, threshold 0.05 as `COLLAPSE_MCC`): per (dataset, arm) in the refit and per (d_in, d_out) cell over the completed fold fits of each dimension search ledger; a sampled cell without a completed fold keeps a null rate.
+  - `norms`: the pilot Y measurement (`modeling_pilot_y._norms`, length threshold 0.95) at each fold job's best checkpoint, with the median length added.
+- **Tests.** `tests/test_dimension_readout.py`, on a synthetic D lock record built from the R-450 record (one dataset identical, one smaller, one at d_in 16 and d_out 32): the pending refusal, loading and R5, a count mismatch, the readings and screen summaries, the degenerate rates on a synthetic ledger, and a unit run with a stub fit (the trial carries its `output_dim`; a completed unit reruns nothing). `norms` is not covered by a test: it needs trained checkpoints, and its measurement is pilot Y's. `make check-remote` on bioserver04: ruff clean, 1,352 passed.
+- **Still pending.** The search (release R-646, waiting for the GPU), the D lock fields in a new version of the readout contract, and an authorized readout release.
+- **State.** No dataset, split, contract, or run changed. No test partition was read.
