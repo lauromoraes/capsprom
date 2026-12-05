@@ -15971,3 +15971,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   and goes to the owner (rule 5). On completion: exit code, 33 plans with 198 fits, `diagnose`
   on the host, return of the plans, state files, MLflow store and diagnostics with hashes
   checked, then `readout`.
+
+## R-628 · 2026-12-05 · Capsule dimension pilot (pilot Y) readout accepted
+
+- **Decision (project owner, 2026-12-05, "Aceito o readout do piloto Y").** The owner accepts the pilot Y readout of R-626: the capsule-dimension reduction holds for the dense base T0 and does not hold for SparseCapsProm (T3) under the contract rule, with T3 collapsing where d_in is large against d_out. The caveat of R-614 (positional-mask pooling) and the follow-up interest in a content-selecting pooling stand.
+- **Not decided here.** Adding primary_dim and output_dim as search axes for T0 (contract consequence) still needs its own owner decision and contract. Nothing is promoted to a lock.
+- **Host.** The job folders and checkpoints stay in `/mnt/nupeb/dprom/modeling_pilot_y_v1`; no file was deleted.
+- **State.** No dataset, split, contract, or code changed. No test partition was read.
