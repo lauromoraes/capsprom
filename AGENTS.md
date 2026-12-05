@@ -17,7 +17,8 @@
 
 ## Required Validation
 
-- Run `make check` after code changes.
+- Run `make check-remote` after code changes (`make check` on bioserver04, falls back to a local run); run plain `make check` locally only when a change touches the tests that skip remotely (docs/development_environment.md).
+- Run CPU-only diagnostics, probes, and exploratory scripts on bioserver04, not on the workstation (owner decision, 2026-12-05); a workstation-sized CPU run needs no registry entry, contract, or release there. Keep RegulonDB-derived rows off bioserver04 except the six files of R-415.
 - Use focused tests during implementation, then the complete suite before committing.
 - Run `make status-snapshot` at meaningful experimental checkpoints.
 - Do not commit raw data, processed datasets, MLflow databases, models, predictions, or generated reports.
