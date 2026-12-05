@@ -14,8 +14,13 @@ pilot V; the lock's widths for the RC arms. The design is approved. The model co
 tests exist (R-537); the diagnose step and the −10 symmetry diagnostic come with the runner.
 The contract, `configs/modeling_pilot_u_v1.yaml`, is approved (R-553; drafted in R-545,
 answers in R-549, R-551, R-552): F1 at twice each lock's learning rate in every arm, the
-guard U2 − U3 ≥ +δ (section 6), and homegpu01 as host. No runner or release exists, and
-every gate that runs anything stays closed.
+guard U2 − U3 ≥ +δ (section 6), and homegpu01 as host. The runner (R-556) and the release
+(R-559) followed; the run ended on 2026-12-04 with 300 of 300 fits (R-561, R-565).
+
+Readout (R-565): U2 passes the β guard (U2 − U3 from +0.047 to +0.089) but falls short of U1
+on all three datasets (U2 − U1 from −0.031 to −0.022), so it is not kept; U1, the oriented
+head, stays the RC candidate. U3 trails U1 by 0.07 to 0.11, so the head needs orientation.
+The host copy of the training rows is kept for now by owner decision (R-653).
 
 ## 1. Question
 

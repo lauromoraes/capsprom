@@ -16471,3 +16471,11 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Reference, the split test of R-621 (max over positions + linear): 0.993, 0.992, 0.964.
 - **Reading.** Selecting the strongest pose per motif type before routing removes the blocker, with the decision still made by capsule routing (3 of 3 seeds). With the shortcut, the built-in class layer classifies on its own after training, which it never did without it; the likely mechanism (not measured) is that the shortcut gives the early gradient through which the motif layer learns, as in hypothesis 3 of R-617, rather than a fix of the pooling. C10 fails in all three seeds here, against 9 of 10 in R-644; the runs differ in the motif-layer nonlinearity (`exp` here, the Hinton squash in R-644), so that difference is the first candidate cause, but it was not tested.
 - **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
+
+## R-653 · 2026-12-05 · Pilot U: host copy of the training rows kept for now
+
+- **Decision (project owner, 2026-12-05, "Mantenha por ora").** The release retention rule of `configs/modeling_pilot_u_v1_release_v1.yaml` deletes the host copy of the training rows after the readout (R-565) is logged, unless the owner decides otherwise. The owner keeps it for now.
+- **What stays on `homegpu01`.** In `/home/lauro/capsprom_runs/modeling_pilot_u_v1`, the six materialized training and fold-manifest files of the pilot R trio, among them the CNNProm *E. coli* training-partition rows under the R-558 extension, and the per-job checkpoints. No acquired RegulonDB file and no test row is there.
+- **Context updated.** The pilot U glossary row now reads "run" with the R-565 outcome, the status of `specs/oriented_rc_capsule_proposal.md` records the runner, release, run, and readout, and the registry entry `modeling-pilot-u-v1` notes the kept rows.
+- **State.** No contract, release, gate, dataset or split changed. Deletion waits for a later owner decision.
+- **Owner decision D1 (2026-12-05, "Esperar os readouts").** The best version of Tuned CapsProm is not frozen yet. It waits for the content-pooling stage 2 readout (R-641) and the capsule-dimension study readout (R-648 to R-650); the G3 refit v3 (R-635) stays the recommended candidate. D2 to D4 remain open.

@@ -1718,7 +1718,7 @@
       "last_checked_at_utc": "2026-12-04T00:40:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_pu.log",
-      "notes": "R-553, R-556 to R-559, R-561. Pilot U, contract 0.1.0 (469fbf49...), release v1 (f613160f...). Code commit 56a9137 sent as an LF git archive and verified (1,172 files). Six pilot R trio training files and three pinned snapshots sent by scp and matched by SHA-256; CNNProm E. coli training rows under the R-558 extension. Dry check passed. Plan cd429412..., -10 PWMs 760958b8.... 300 inner-fold fits, seeds 42 to 46; no test file. Completed (R-565): exit code 0, 300/300 fits; decide and diagnose run on the host; plan_state, -10 PWMs, decide, diagnose and MLflow store returned to outputs/remote_snapshots/modeling_pilot_u_v1/ with SHA-256 matched.",
+      "notes": "R-553, R-556 to R-559, R-561. Pilot U, contract 0.1.0 (469fbf49...), release v1 (f613160f...). Code commit 56a9137 sent as an LF git archive and verified (1,172 files). Six pilot R trio training files and three pinned snapshots sent by scp and matched by SHA-256; CNNProm E. coli training rows under the R-558 extension. Dry check passed. Plan cd429412..., -10 PWMs 760958b8.... 300 inner-fold fits, seeds 42 to 46; no test file. Completed (R-565): exit code 0, 300/300 fits; decide and diagnose run on the host; plan_state, -10 PWMs, decide, diagnose and MLflow store returned to outputs/remote_snapshots/modeling_pilot_u_v1/ with SHA-256 matched. Host copy of the training rows kept for now by owner decision (R-653).",
       "remote_process_id": 4931,
       "result_paths": [
         "outputs/modeling_pilot_u_v1/plan_state.json",
