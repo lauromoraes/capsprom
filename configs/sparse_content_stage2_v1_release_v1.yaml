@@ -1,0 +1,90 @@
+# Training release for configs/sparse_content_stage2_v1.yaml (content-pooling stage 2, on
+# bioserver03; logs R-633, R-634). It opens only the contract's training gate, through
+# scripts/run_sparse_content_stage2.py run --release <this file>.
+# capsprom.final_fit_pilot.check_pilot_release refuses any release that opens another gate as
+# well. The contract keeps training_enabled false, and its hash pins the design.
+# Authorized (R-634): training_enabled is open for this release only.
+release:
+  name: sparse-content-stage2-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-05'
+  authorization_source: explicit_owner_instruction "Aprovar e lançar" (contract approval and launch on bioserver03; R-634)
+  drafted_on: '2026-12-05'
+  research_log: R-634
+
+scope:
+  pilot_config: configs/sparse_content_stage2_v1.yaml
+  pilot_config_sha256: 19554ee17f3ebeb1e898e203558a6aca954c6fe6a1907a374b9067059e770cb7
+  code_commit: the commit that holds this release (named in the log); runner of R-633
+  stage: inner-fold fits of the 14 arms only; no final fit, no other dataset, no test evaluation
+  arms: T0, T3, R2, C8, C10, C12 at d_out 16, and T3, C8, C10, C12 at d_out 8 and 32; twice each lock's learning rate
+  datasets: the pilot P trio, in contract order; CNNProm E. coli sigma70 is RegulonDB-derived (training rows only, see data)
+  seeds: [42, 43, 44]
+  folds: train on four inner folds, select the epoch on the fifth, for each of the 5 folds
+  epoch_rule: from the G3 study contract (maximum 50 epochs, patience 15)
+  units: 126 (3 datasets x 14 arms x 3 seeds), each with its five inner folds
+  maximum_fits: 630
+  host: bioserver03 (RTX 3060), environment capsprom-py313-torch2130-cu126 (/mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126)
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/sparse_content_stage2_v1
+  output_root: outputs/sparse_content_stage2_v1 inside the run folder (the contract default)
+  tracking_uri: sqlite:///outputs/sparse_content_stage2_v1/mlflow.db (the contract default)
+  run_order: plan order (dataset by dataset as the contract lists them, then arm, then seed); one job at a time
+  start_condition: no other job holds the RTX 3060, and the dry check below has passed
+  estimated_gpu_time: about 5 to 7 h for 630 fits, from the pilot T and Y fit times (R-607); rough. Per-fit time is recorded in timing.json.
+  stop: the owner may stop the run at any time; it resumes with the same run command
+
+data:
+  rule: >-
+    No data leaves bioserver03 and none is sent to it. For each of the three datasets, only the
+    contract-v2 materialized training file and fold manifest are used, copied on the host from
+    /mnt/nupeb/dprom/capsprom_g3_local_study_v1/data/interim/prokaryotic_orig_common_training_v2/<dataset>/
+    to the same relative path in the run folder; materialized_inputs checks them against the
+    materialization record before the plan is written, and prepare pins their hashes. No test
+    file, acquired RegulonDB file, or other data file is used.
+  regulondb: >-
+    CNNProm E. coli sigma70 training-partition rows only, on bioserver03 under the owner's
+    choices R-152, R-172, and R-175 that cover the G3 study, whose copy is the source; no
+    acquired file
+  sources: the six files and hashes of configs/modeling_pilot_t_v1_release_v1.yaml (data.sources), unchanged
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host, without training: load_pilot passes (contract hash above, pins, lock record,
+    rates, parameter counts), the six data files match their hashes, run refuses to start
+    without a release, the release check passes, CUDA sees the RTX 3060, and one forward and
+    backward pass of each base at d_out 32 at the P. putida lock runs on the GPU.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code; the launch script is sent and checked by hash before it is started (R-460); a row in /mnt/nupeb/dprom/ops/resume_jobs.tsv for boot-time resume (R-448), removed when the run ends
+  command: >-
+    cd /mnt/nupeb/dprom/sparse_content_stage2_v1 &&
+    PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_sparse_content_stage2.py prepare &&
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_sparse_content_stage2.py run --release configs/sparse_content_stage2_v1_release_v1.yaml --device cuda
+  resume: prepare runs once (it refuses an existing plan); a resumed run repeats only the run command, and completed fits are never rerun
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 630 of 630 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, the job folders (state.json with the per-epoch history, timing.json, best checkpoints), and the MLflow store, in the run folder
+  returned_to_workstation: >-
+    plan_state.json, content.json, decide.json, and the MLflow store, checksum-verified, under
+    outputs/remote_snapshots/sparse_content_stage2_v1/; checkpoints stay on the host until the
+    readout is logged
+
+analysis_after_return: >-
+  On the host, after completion: scripts/run_sparse_content_stage2.py content, which writes
+  outputs/sparse_content_stage2_v1/content.json from each fold's best checkpoint on its
+  validation rows, then scripts/run_sparse_content_stage2.py decide, saved as
+  outputs/sparse_content_stage2_v1/decide.json. Neither trains, and neither reads a test
+  partition; no score is reported as performance.
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false

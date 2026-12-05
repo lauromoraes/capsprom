@@ -61,7 +61,8 @@ def test_pins_fits_and_closed_gates(pilot):
         for b, spec in config["bases"].items()
         if b != "common" and b != "stage1_choice"
     } == BASES
-    assert config["execution_gates"] == {"owner_design_approval": False, "owner_contract_approval": False,
+    assert config["contract"]["status"] == "design_approved_execution_blocked"
+    assert config["execution_gates"] == {"owner_design_approval": True, "owner_contract_approval": True,
                                          "training_enabled": False, "test_evaluation_enabled": False}  # fmt: skip
     with pytest.raises(ValueError, match="blocked"):
         pilot.gate(None)
@@ -195,3 +196,8 @@ def test_content_rescores_validation_rows(pilot, tmp_path):
         uniform["support_median"],
         report["units"]["d1--T0-o16--s43"]["folds"]["fold0"]["support_median"],
     )
+
+
+def test_release_opens_only_training_for_this_contract(pilot):
+    release = ROOT / "configs/sparse_content_stage2_v1_release_v1.yaml"
+    assert pilot.gate(release) == hashlib.sha256(release.read_bytes()).hexdigest()

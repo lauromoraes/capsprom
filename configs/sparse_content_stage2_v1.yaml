@@ -1,14 +1,18 @@
 # SparseCapsProm content-pooling stage 2: the content arms chosen in stage 1 (C8, C10, C12) on the
 # pilot P trio, against T3 and T0, with the plain mean (R2) as a reference and the class-capsule
 # dimension d_out as a second factor (specs/sparse_capsprom_proposal.md section 9a; R-618, R-622).
-# Drafted for owner approval; training and test stay closed and no state file exists.
+# Approved by the owner on 2026-12-05 (R-634, "Aprovar e lançar"); training and test stay closed
+# in this file, training opens only through configs/sparse_content_stage2_v1_release_v1.yaml.
 # tests/test_sparse_content_stage2.py checks the pins, the arms, the parameter counts, and the gates.
 contract:
   name: sparse-content-stage2-v1
   version: 0.1.0
-  status: draft_for_owner_approval
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-05'
-  research_log: R-616, R-618, R-622
+  approved_on: '2026-12-05'
+  approved_by: project_owner
+  approval_log: R-634 ("Aprovar e lançar"; design, contract, and release together)
+  research_log: R-616, R-618, R-622, R-633, R-634
   specification: specs/sparse_capsprom_proposal.md (section 9a, stage 2)
   confirmatory_use_enabled: false
   state_file: none
@@ -159,11 +163,10 @@ decision:
   scores_reported_as_performance: never
 
 pending:
-  - owner approval of this contract
-  - an owner-authorized bounded release on bioserver03
+  - the bounded release on bioserver03 (configs/sparse_content_stage2_v1_release_v1.yaml)
 
 execution_gates:
-  owner_design_approval: false
-  owner_contract_approval: false
+  owner_design_approval: true
+  owner_contract_approval: true
   training_enabled: false
   test_evaluation_enabled: false
