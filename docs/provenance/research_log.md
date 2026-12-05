@@ -15664,3 +15664,24 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Launch.** `run_py.sh` (`fad67e82…`, checked by hash on the host) started with setsid nohup at 2026-12-05T02:55:09Z (launcher PID 13568). `prepare` wrote the plan with 342 units (`plan_state.json` `273f44e1…`), and the first fold job was training at 02:55:51Z. A boot-time resume row was added to `/mnt/nupeb/dprom/ops/resume_jobs.tsv` (R-448); registry entry `modeling-pilot-y-v1` in `manifests/remote_jobs.json`.
 - **Expected.** About 13 to 18 h (R-607); the order is the plan order, *C. pneumoniae* first and *P. putida* last.
 - **State.** No dataset or split changed. No test partition was read.
+
+## R-616 · 2026-12-05 · SparseCapsProm: content-dependent pooling levers and a staged study drafted
+
+- **Request (project owner, 2026-12-05).** Before sketching a content-dependent pooling variant, check whether anything else must change for SparseCapsProm to select by content rather than learn a positional weighting, and study which strategy will define its best version.
+- **Draft.** `specs/sparse_capsprom_proposal.md` section 9a. It is a draft only: no contract, gate, run, or model code changed.
+- **Six levers.** Fixing the logit scale is necessary but not enough. The section names each part of the layer that keeps the map input-independent or would make a content map uninformative:
+  - L1, scale of the content term: cosine with temperature (S2c), scaled dot product, or normalized votes;
+  - L2, the query: the mean of all votes, which is the background average; iterated or learned class query;
+  - L3, the free per-position bias, which can learn the mask regardless;
+  - L4, the presence signal, weak after the Hinton squash and discarded by a cosine logit;
+  - L5, the gain and the weighted mean, the root of R-612, with D3 reopened for content arms only;
+  - L6, spacing between selected instances, which content pooling does not address (R-346, R-608).
+- **Earlier evidence placed.** The cosine arm S2c of pilot S v3 (R-418) made the attention active and fitted the training rows faster without a validation gain. It ran with softmax, per-capsule votes, and a free bias, and its per-row dependence was never measured.
+- **Diagnostics.** The measurements of R-611 and R-612 become standard: row and class distance of the maps, logit decomposition, support Jaccard, and scales. A proposed threshold calls an arm content-dependent at a median row distance of at least 0.1.
+- **Staged study.**
+  - Stage 1: a synthetic shift test on the R-346 generator, CPU only, where a fixed mask cannot win.
+  - Stage 2: two to four content arms against T3 on the pilot P trio, about 25 min each on bioserver03.
+  - Stage 3: the search study of section 9.
+  - Optional: a shifted-window robustness read, after a data-policy check.
+- **Open owner decisions.** D8 scope, D9 stage 1 arms, D10 content threshold. Pilot Y timing was settled by the owner while this was drafted (R-614): it runs as a mask-model study. Glossary row added for the levers.
+- **State.** No gate, release, dataset, or split changed. No test partition was read.

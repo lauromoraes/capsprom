@@ -29,6 +29,8 @@ Section 4a became its own draft contract on 2026-12-04 (R-601): the capsule dime
 `d_in × d_out` grid in place of one factor at a time, and a draft now with approval after the
 pilot T readout.
 
+Pilot T's pooling turned out to be a fixed positional mask (R-610 to R-612). Section 9a (R-616, draft) lists what must change for content-dependent pooling and a staged study to choose the best version.
+
 ## 1. Question
 
 Does a CapsProm that (a) selects a sparse subset of primary capsules when it forms each class
@@ -331,6 +333,177 @@ promotion rule. The records go to a `support.json` per plan, next to `decide.jso
 
 A local search study of T3 with the protocol of the Efficient study (K = 50, rule B of M-17),
 then the step to the 36 datasets of training contract v2. Each step needs its own contract.
+
+## 9a. Content-dependent pooling (draft, R-616)
+
+Drafted 2026-12-05 at the owner's request after the pilot T readout. Nothing here is approved
+or run; it lists what must change for SparseCapsProm to select primary capsules by their
+content, and how a study would choose among the options.
+
+### Why pilot T is not content routing
+
+Pilot T's pooling map is one fixed map per fold, identical on every row, in every arm, T0
+included (R-610, R-611). The cause was measured (R-612):
+
+- The gain `exp(g)` starts at N/J (383 to 882) and ends within 14 % of it.
+- Training sets the pre-squash norm near 1.5. The pooled vote therefore stays near 0.002 to 0.004,
+  and the votes near 0.004 to 0.027.
+- The agreement term of the logit goes with the square of the vote norm. It ends near 1e-5,
+  while the per-position bias spreads 0.015 to 0.19.
+
+So the bias decides the map, and entmax-1.5 turns it into a fixed sparse mask. The gain of T3
+over T0 is a gain of a learned positional mask with shared votes.
+
+### What must change: six levers
+
+Fixing the logit scale is necessary but not enough. The sections below list every part of the
+layer that keeps the map input-independent, or that would make a content-dependent map
+uninformative.
+
+**L1. Scale of the content term.** The content term must sit on the scale of the bias,
+independently of the gain.
+
+- *L1a, cosine with learned temperature.* `tau[j] · cos(û[j,i], q[j])`, already in the code
+  (`cosine=True`, S2c; temperature from 10, R-411). Pilot S v3 ran it with softmax and
+  per-capsule votes (R-418): the attention was active (`H / log N` 0.56 to 0.73), the training
+  rows were fitted faster, and validation MCC did not improve (S2c − S2g +0.003, −0.009,
+  −0.006). It never ran with entmax or shared votes. Its per-row dependence was not measured;
+  `H / log N` is a mean entropy and cannot tell a fixed map from a varying one.
+- *L1b, scaled dot product.* Compute the agreement on gain-scaled votes, `exp(g) · û`. This
+  multiplies the term by about (N/J)² and keeps the vote norm in the logit (see L4).
+- *L1c, normalized votes.* LayerNorm, or unit-normalized votes, before the agreement.
+
+**L2. Query of the agreement.** The query is the mean of all N votes, `q[j] = mean_k û[j,k]`.
+Most inputs in a promoter window are background, so this query is the background average; a
+sparse map should agree with what it selects, not with the average.
+
+- *L2a, iterated query.* `q⁽ᵗ⁺¹⁾ = Σ_i c⁽ᵗ⁾[j,i] û[j,i]`, two or three iterations. This is
+  dynamic routing over the inputs with entmax in place of softmax. E8 found dynamic routing
+  inert at the locks (R-457, R-461), but that was with dense couplings over two outputs and a
+  vanishing agreement term; both change here.
+- *L2b, learned class query.* One learned vector per class, `q[j]`, as in attention pooling with
+  learned seeds (Set Transformer PMA, Lee et al. 2019). This is the simplest content
+  attention, and it reads as a learned motif detector per class.
+
+**L3. Positional bias.** The free per-position bias `b[j,i]` (J · N parameters) lets the model
+learn a fixed mask whatever the content term does; S2c kept it.
+
+- *L3a,* bias per channel only (J · C).
+- *L3b,* no bias.
+- *L3c,* a smooth positional prior: a few basis functions of the offset from the TSS.
+- *L3d,* keep the bias but report the share of logit variance it explains (see the diagnostics
+  below).
+
+With shared votes and no positional bias, the class layer is translation-equivariant up to
+the pooling. Position then enters only through the primary capsules' receptive fields, which
+may cost accuracy on TSS-aligned windows. That trade-off is the question, not a defect.
+
+**L4. Presence signal.** The primary capsules are weak: their norms are 0.04 to 0.18 after the
+Hinton squash (R-612), so presence, which a capsule norm is meant to carry, is compressed.
+
+- A cosine logit (L1a) discards the norm, so a strong motif instance and a weak one get the
+  same weight.
+- A dot-product logit (L1b) keeps it as a squared norm.
+
+Options:
+
+- *L4a,* `logit = tau · cos + beta · log |û|`.
+- *L4b,* the exponential squash of Efficient-CapsNet (`exp_squash`, already in the code), which
+  gives larger norms to small inputs.
+
+**L5. Gain and normalization under sparsity.** The weights sum to 1, so the pooled vote is a
+mean and the gain must be about N/J. That is the root of R-612. Under a content-dependent sparse
+support of size k, the natural scale is k, which varies by row.
+
+- *L5a,* gain initialized from the expected support instead of N/J.
+- *L5b,* pool a sum over the support scaled by `1 / sqrt(k)` in place of a weighted mean, so the
+  class norm can grow with the number of selected instances (a presence count).
+- *L5c,* keep the mean and fix the logit scale only (L1).
+
+D3 (R-594) kept `log(N / J)`. R-612 shows that this choice, together with the weighted mean,
+is what silences the agreement term, so D3 would be reopened for the content arms only.
+
+**L6. Spacing between selected instances.** A content-selected support says which inputs
+matter, not how far apart they are. On the synthetic spacing benchmark only the spacing
+capsules of R-346, whose pose carries position, recovered the planted −35/−10 spacing (median
+accuracy 0.942). The motif-capsule prototype (R-608) and a pooled convolution stayed at chance.
+Content pooling alone is not expected to solve that benchmark. Spacing is a separate component
+(option D), and the levers above do not cover it.
+
+Levers that do not need to change:
+
+- *Shared votes (W).* They keep votes content-only, and T3 gained from them.
+- *Entmax-1.5 (P).* With a content term on the bias's scale, its sparsity follows the logits;
+  a learnable α (adaptive entmax) is a later refinement.
+- *Rank-2 votes (R).* They did not help (R-609) and add position.
+
+### Diagnostics: what counts as content-dependent
+
+Every arm of a content study reports, on validation rows, from the best checkpoint (the
+measurements of R-611 and R-612, made standard):
+
+1. **Row dependence.** The mean total-variation distance of each row's map to the fold-mean
+   map, and its 90th percentile (pilot T: at most 1.1e-4).
+2. **Class dependence.** The total-variation distance between the promoter-mean and the
+   control-mean maps (pilot T: at most 7.5e-5).
+3. **Logit decomposition.** The variance across rows of the content term, against the variance
+   across positions of the bias.
+4. **Support stability.** For entmax arms, the Jaccard index of each row's support with the
+   fold's majority support (pilot T: 0.9993 or more).
+5. **Scales.** Primary-capsule norm, vote norm, gain, and pre-squash norm.
+
+A proposed operational threshold, to be fixed in a contract: an arm is *content-dependent* if
+its median row distance is at least 0.1, that is, a tenth of the weight mass moves between
+rows. An arm that passes the MCC rule but not this threshold is a positional-mask model and
+is reported as such.
+
+### How to choose the best version: a staged study
+
+Each stage needs its own contract and an owner release. Test partitions are never read.
+
+1. **Stage 1, synthetic shift test (CPU, no project data).**
+   - Data: the R-346 generator with one motif class, a planted −10 box (or −35 and −10 at a
+     fixed spacing), at a random offset; controls without it.
+   - Why it discriminates: a fixed positional mask cannot win when the motif moves, and a
+     content-dependent pooling can. This screens the levers cheaply before any GPU time.
+   - Arms: T3 as the positional control, then L1a, L1b, L2a, L2b, L3b, and L5b, alone and in a
+     few combinations.
+   - Readout: validation accuracy and the diagnostics above.
+2. **Stage 2, pilot on the pilot P trio (bioserver03).**
+   - Base and protocol: T3 at the lock and twice the lock's rate, with the protocol, rule, and
+     δ of pilot T.
+   - Arms: two to four content arms chosen from stage 1 (for example L1a + L3a, L2b + L3a,
+     L1b + L5b), each 45 fits, about 25 min each from the pilot T fit times.
+   - Rule: the MCC rule against T3 (is content better than the mask?) and against T0, with
+     the content threshold reported beside it.
+   - Positional analysis: the −35 and −10 window mass is then read per row, by label.
+3. **Stage 3, the search study of section 9** on the version stage 2 keeps, or on T3 if no
+   content arm passes. A null at stage 2 is informative: on TSS-aligned windows, a learned
+   positional mask may be all the class layer needs.
+4. **Optional robustness check.** Read the stage 2 models on validation windows shifted by a
+   few nucleotides. A content model should degrade less than a positional mask. This needs
+   sequence context beyond the 81-nt windows and a data-policy check before it is designed.
+
+### Relation to pilot Y and to option D
+
+- Pilot Y varies the capsule dimensions of T0 and T3, whose pooling is positional. The owner
+  ran it now, with a caveat in its contract that its readout describes a positional-mask model
+  and that its best d_out does not transfer to a content-dependent pooling; a d_out sweep on a
+  content version that passes stage 2 is recorded as a follow-up interest (R-614; launched
+  R-615).
+- Spacing (L6, R-346) is orthogonal to content pooling. Combining both is a step after
+  stage 2.
+
+### Owner decisions for this section
+
+- **D8. Scope.** Is content dependence a goal for SparseCapsProm (stages 1 and 2), or is T3
+  read as a positional-mask model and taken to the search study as it is?
+- **D9. Stage 1 arms.** Which levers enter the synthetic test? Recommended: L1a, L1b, L2b, L3a,
+  L5b, alone and paired with L3a.
+- **D10. Content threshold.** The median row distance that defines a content-dependent arm
+  (proposed 0.1), fixed before stage 2.
+
+Settled: pilot Y runs as a mask-model study, with the caveat and follow-up interest of R-614.
 
 ## 10. Owner decisions
 
