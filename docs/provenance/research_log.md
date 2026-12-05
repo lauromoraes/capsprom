@@ -15832,3 +15832,41 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Candidate stage 2 arms (for decision).** C8 (cosine + sum over the support): content-dependent and the most seed-stable content arm. C10 (learned query + sum over the support): strongest localization among the accurate arms. Optionally C12 (scaled dot product, no bias): content-dependent with a dense support, the best capsule arm on `two_motif` at 650 rows, but seed-unstable. References: T3 and the plain mean (R2), since the plain mean matched or beat T3 in every cell at 650 rows.
 - **Not checked.** Gains and temperatures per arm, the p90 row distance, and per-seed training curves. Three seeds per cell; differences under about 0.02 are not read.
 - **State.** No contract, release, gate, dataset, or split changed. No test partition was read.
+
+## R-623 · 2026-12-05 · Motif-capsule layer with content-pooling capsule heads
+
+- **Request (project owner, 2026-12-05, "Testar a camada de motif com cabeça de cápsulas
+  sensível ao conteúdo").** Follow-up of R-621: put a capsule class layer that can follow the
+  content on top of the working motif layer. Exploratory, outside any contract; synthetic
+  spacing data only (R-346); CPU in WSL; 15 epochs, learning rate 0.01, seeds 0 to 2.
+- **Code.** `src/capsprom/models/motif_caps.py` (`7cf95303…`) gains `head`: the options of
+  `ContentPoolCapsules` (stage 1 content pooling, R-619) used as the class layer over the
+  motif capsules (motif types as its channels, 44 positions × 4 types = 176 inputs). Without
+  `head` the model is unchanged. Test added to `tests/test_motif_caps.py` (4 passed).
+- **Arms.** Motif layer w = 9, dilation 4 (38 nt), classic squash, with the heads T3 (dot,
+  mean query, position bias, entmax-1.5, mean pooling), R2 (uniform weights: the plain mean),
+  C8, C9, C10 and C12 with the options of `configs/sparse_content_stage1_v2.yaml`. Row distance
+  is the mean total-variation distance of a row's class-1 map to the mean map on the 1,000
+  validation rows.
+
+  | Head | Accuracy (seeds 0, 1, 2) | Support of 176 | Row distance |
+  | --- | --- | --- | --- |
+  | T3 | 0.500, 0.500, 0.503 | 176 | < 1e-7 |
+  | R2 plain mean | 0.493, 0.503, 0.509 | 176 | 0 |
+  | C8 cosine + sum over support | 0.500, 0.500, 0.502 | 24 to 44 | 0.03 to 0.25 |
+  | C9 scaled dot + sum over support | 0.500, 0.500, 0.502 | 176 | < 1e-5 |
+  | C10 learned query + cosine + sum over support | 0.927, 0.956, 0.510 | 8 to 12 | 0.77 to 0.92 |
+  | C12 scaled dot, no bias | 0.500, 0.510, 0.500 | 176 | ≤ 0.001 |
+
+- **Reading.** Only the learned-query head C10 learns the spacing, in two seeds of three; its
+  map follows the row (row distance 0.77 to 0.92 on a support of 8 to 12). Seed 2 keeps a
+  content-dependent map (0.89) but stays at chance. Every head that averages over the full
+  support stays at chance, the plain mean included, unlike the presence tasks of stage 1
+  (R-622) where the plain mean matched T3: here one informative motif capsule among 176 is
+  diluted by the average. C10 stays below the max + linear head of R-621 (0.964 to 0.993) at
+  this budget. Not tested: more epochs or seeds, entmax versus softmax in C10, sparsemax
+  heads with position, and any project data.
+- **Outputs.** `outputs/motif_spacing_benchmark_v1/diagnosis/content_head.{py,jsonl}` (not
+  committed).
+- **State.** No contract, release, gate, dataset, or split changed. No test partition was
+  read.

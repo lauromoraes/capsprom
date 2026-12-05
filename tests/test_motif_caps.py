@@ -1,5 +1,6 @@
 import itertools
 
+import pytest
 import torch
 
 from capsprom.models.motif_caps import MotifCapsNet, sparsemax
@@ -21,6 +22,16 @@ def test_every_arm_builds_and_scores():
         model = MotifCapsNet(motif_layer=motif_layer, sparse=sparse, position=position)
         assert model(x).shape == (4,)
         assert model.last_support >= 1
+
+
+def test_content_heads_build_and_score_on_motif_capsules():
+    x = one_hot(synthetic_spacing_set(4, seed=0)[0])
+    for head in ({}, {"weights": "uniform"}, {"logit": "cosine", "query": "learned", "pooling": "sum_sqrt_k"}):
+        model = MotifCapsNet(motif_layer=True, sparse=False, position=False, window=9, dilation=4, head=head)
+        assert model(x).shape == (4,)
+        assert model.head.positions == 81 - 6 + 1 - 33 + 1 and model.last_support >= 1
+    with pytest.raises(ValueError):
+        MotifCapsNet(motif_layer=False, sparse=False, position=False, head={})
 
 
 def test_dilated_window_reaches_38_nt_and_second_start_scores():
