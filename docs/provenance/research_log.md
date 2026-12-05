@@ -16578,3 +16578,17 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Added.** `specs/capsprom_consolidation_and_promoter_capsules_proposal.md` section 3.4: arm PG2p, PG2 with a scalar presence `sigmoid(w·h + b)` per motif capsule and an unsquashed pose, votes weighted by presence (as in EM routing and stacked capsule autoencoders). The class layer stays C10, so PG2p − PG2 isolates the presence form. It runs beside PG2 in the synthetic stage under the same gate. Presence saturation is logged with the stability kit (R-636). Section 5 lists Kosiorek et al. 2019, Hahn et al. 2019 and Tsai et al. 2020. The glossary PGCaps entry names PG2p.
 - **Reasoning.** In PG2 the squash rescales the TSS offset that the pose-agreement layer reads. The exponential squash of pilot Q arm Q4 is more sensitive near zero but reaches length 0.95 at norm ≈ 3.0, against ≈ 4.36 for the Sabour squash, so it does not address the saturation of R-636. A linear readout of an unconstrained pose (Tsai et al.) would weaken the E4 contrast, so the class layer is not changed.
 - **State.** Proposal only; nothing approved, versioned, or run. No contract, gate, release, code, dataset, or split changed. No test partition was read.
+
+## R-665 · 2026-12-05 · PGCaps synthetic stage: contract drafted (PG1, PG2, PG2p)
+
+- **Request (project owner, 2026-12-05, "redija o contrato do PG2p na etapa sintética").** Draft the contract of the scalar-presence variant PG2p (R-662) at the synthetic stage of the PGCaps proposal.
+- **Draft.** `configs/pgcaps_synthetic_stage_v1.yaml` (SHA-256 `ff3d8b8f…`), status `draft_execution_blocked`, every gate closed. PG2p − PG2 needs PG2, and PG2's gate is read against PG1, so the contract has three arms:
+  - *PG1.* The R-644 model: dilated motif layer (window 9, dilation 4, 4 types) with the C10 head, Sabour squash, Adam 0.01, batch 128, 60 fixed epochs, BCE.
+  - *PG2.* PG1 with the pose-agreement layer: motif capsules vote for a TSS position `x_q + Δ_m` with a Gaussian kernel of learned width σ_m ≥ 1 nt; presence is the squashed length; the TSS estimate is the longest promoter capsule.
+  - *PG2p.* PG2 with a sigmoid presence and a LayerNorm pose per motif capsule.
+  - *Generator v2 (new code).* σ70-like boxes with 0.1 mutation per base; a known TSS 7 nt after the −10 box; negatives in equal thirds (wrong spacer, one box, background); lone decoy boxes in 0.3 of rows; 3,000 training and 1,000 validation rows (seeds 1 and 2).
+  - *Run.* Seeds 0 to 9, 30 fits, CPU on bioserver04; the epoch-60 model is read, so nothing is selected on the validation set. No project data.
+  - *Gate per arm (proposal 3.5 made exact).* Collapse in at most 1 of 10 seeds; median seed-paired MCC against PG1 at least +0.01, or at least −0.01 when PG1's median is 0.97 or more; median within-2-nt TSS share at least 0.80. A passing arm is eligible for the trio pilot; if both pass, PG2p − PG2 is descriptive and the owner chooses.
+- **Open questions (in the contract).** 1. D3 is still open; approving this contract would start Proposal B at the synthetic stage only. 2. PG2p pose normalization (LayerNorm recommended). 3. Generator difficulty. 4. Gate thresholds. 5. Stability kit (saturation logged, no SB2, recommended). 6. PG0 left out (recommended).
+- **Not yet.** Generator v2, the pose-agreement layer, the PG2p presence, the runner, unit tests, the contract test.
+- **State.** No code, dataset, split, gate, or run changed. Nothing was trained.

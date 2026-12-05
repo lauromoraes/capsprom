@@ -1,0 +1,159 @@
+# Promoter-grammar capsule network (PGCaps), synthetic stage: the scalar-presence variant PG2p
+# against the pose-agreement arm PG2 and the content-head arm PG1, on a synthetic sigma70-like
+# benchmark with a known TSS. Draft (R-665); every gate that runs anything is closed.
+# Spec: specs/capsprom_consolidation_and_promoter_capsules_proposal.md sections 3.3 to 3.5
+# (PG2p: section 3.4, R-662). No project dataset, partition, or RegulonDB-derived row is read.
+contract:
+  name: pgcaps-synthetic-stage-v1
+  version: 0.1.0
+  status: draft_execution_blocked
+  drafted_on: '2026-12-05'
+  approved_on: null
+  approved_by: null
+  approval_log: null
+  research_log: R-346, R-621, R-623, R-636, R-644, R-655, R-657, R-662, R-665
+  specification: >-
+    specs/capsprom_consolidation_and_promoter_capsules_proposal.md (section 3.3 architecture,
+    3.4 ablation ladder with PG2p, 3.5 stage 1 synthetic gate); owner decision D3 (start
+    Proposal B at the synthetic stage) is still open, and this draft does not take it
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen on synthetic data: does a scalar presence per motif capsule, separate
+    from an unsquashed pose (PG2p), pass the synthetic gate of the pose-agreement network as
+    PG2 does, and how do the two differ? A pass makes PG2p eligible for the trio pilot of
+    section 3.5; this stage adopts nothing and no project MCC is read.
+  method_source: >-
+    Presence separate from pose: the logistic presence unit of matrix capsules with EM routing
+    (Hinton et al. 2018, hinton2018matrix) and the part and object presences of stacked capsule
+    autoencoders (Kosiorek et al. 2019, kosiorek2019stacked); LayerNorm on unsquashed poses as
+    in inverted dot-product attention routing (Tsai et al. 2020, tsai2020capsules). References
+    checked in R-657.
+
+inputs:
+  specification_file: specs/capsprom_consolidation_and_promoter_capsules_proposal.md
+  specification_file_sha256: 6eec16d688d705acab66e9cb3fa027e9aafe36da060618472ee87817749d2f41
+  motif_layer_code: src/capsprom/models/motif_caps.py  # PG1 as run in R-644; last change 118ed4f
+  motif_layer_code_sha256: 7cf95303b98b655d3a852264b25d7df2ec43755aaa2dfc77d1d84c57a911c1de
+  class_head_code: src/capsprom/models/content_pool.py  # the C10 head
+  class_head_code_sha256: 8cad8d92d422e990700a5c1735cc2de3ad3d84f5b10d5889ecf7558de86310d2
+  generator_base_code: src/capsprom/models/spacing_caps.py  # synthetic_spacing_set, extended below
+  generator_base_code_sha256: fa60c391d96c41cf616419ea6e9520fbabe5863a881256adeecacc4d8d1d710c
+  project_data: none
+
+generator:  # synthetic_spacing_set v2: new code, not yet written; v1 stays as is for R-346 to R-644
+  name: sigma70_tss_set_v2
+  length: 81
+  boxes: {minus_35: TTGACA, minus_10: TATAAT, per_base_mutation_rate: 0.1}  # open question 3
+  background: uniform ACGT
+  tss: end of the -10 box + 7 nt, always inside the window; recorded per positive row
+  label_share: 0.5 positive
+  positives: both boxes, spacer drawn uniformly from 15 to 19, start uniform over the positions that keep both boxes and the TSS inside the window
+  negatives:  # equal thirds; open question 3
+    wrong_spacer: both boxes, spacer drawn from (10, 11, 12, 13, 22, 23, 24, 25, 26), as v1
+    one_box: one box only, -35 or -10 with equal probability, at a uniform position
+    background: no box
+  decoys: a lone extra box (-35 or -10) at a uniform position not overlapping the others, in 0.3 of the rows of every kind
+  recorded_per_row: [label, kind, spacer, minus_35_start, minus_10_start, tss, decoy_start]
+  sets:
+    train: {rows: 3000, seed: 1}
+    validation: {rows: 1000, seed: 2}  # the readout set; no epoch or arm is chosen on it
+  checks: >-
+    unit tests: label shares, kind shares, every box and TSS inside the window, no overlap of a
+    decoy with a box, fixed output for a fixed seed
+
+design:
+  runner: >-
+    scripts/run_pgcaps_synthetic.py (prepare, run, readout) on the pattern of the R-644 script,
+    one process per (arm, seed); not yet written
+  host: bioserver04, CPU, one thread per fit, under /mnt/data/dprom/pgcaps_synthetic_stage_v1/
+  output_root: outputs/pgcaps_synthetic_stage_v1  # copied back after the run; not committed
+  resume: plan_state.json rewritten atomically after each fit; a fit is atomic (60 epochs on CPU)
+  arms: [PG1, PG2, PG2p]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  fits: 30
+  shared:  # every arm; the values of R-644
+    stem: Conv1d(4, 16, kernel 6) + ReLU, primary capsules 8 channels x 4 dimensions, Sabour squash
+    motif_layer: window 9, dilation 4 (span 33 nt), 4 motif types of dimension 8, dynamic routing over types, 3 iterations
+    class_head: >-
+      C10, ContentPoolCapsules with logit cosine, query learned, pooling sum_sqrt_k, class
+      capsule dimension 8; output scale exp(log_scale) x (length of class 1 - length of class 0)
+    loss: BCEWithLogitsLoss
+    optimizer: Adam, learning rate 0.01, batch 128, shuffled per epoch with the fit seed
+    epochs: 60, fixed; the epoch-60 model is read, no early stopping and no epoch selection
+    seeding: torch and numpy seeded with the fit seed before the model is built, as in R-644
+  arm_definitions:
+    PG1: >-
+      the R-644 model: MotifCapsNet(motif_layer=True, sparse=False, position=False, window=9,
+      dilation=4, head=C10) on the motif capsules; the reference
+    PG2: >-
+      PG1 with the pose-agreement layer between the motif capsules and the class head (proposal
+      3.3 item 3). Motif capsule u_mq (type m, motif position q; q mapped to the nucleotide at
+      the centre of its receptive field, x_q = q + 18.5) votes for promoter capsule t in 0..80
+      with weight k_m(t) = exp(-(t - x_q - delta_m)^2 / (2 sigma_m^2)); delta_m learned per type,
+      started on an even grid over -40..+40 nt; sigma_m = 1 + softplus(rho_m), started at 4 nt.
+      Promoter pose P_t = squash(sum_mq k_m(t) W_m u_mq), W_m a learned 8 x 8 map per type;
+      presence is the length of u_mq, so it enters through the vote. The C10 head reads the 81
+      promoter capsules. TSS estimate: argmax over t of |P_t|.
+    PG2p: >-
+      PG2 with presence separate from pose (proposal 3.4, R-662): each motif capsule gets a
+      presence a_mq = sigmoid(w_m . s_mq + b_m), s_mq the unsquashed routed sum, and a pose
+      v_mq = LayerNorm(s_mq) (open question 2); the vote is k_m(t) a_mq W_m v_mq; the promoter
+      pose, head, and TSS estimate are as in PG2. Nothing else changes, so PG2p - PG2 isolates
+      the presence form.
+  code_checks: >-
+    unit tests before any fit: shapes; a vote at x_q + delta_m peaks at that t; PG2p presence
+    in (0, 1); PG1 reproduces the R-644 forward on a fixed input; one forward and backward pass
+    per arm
+
+readout:  # per arm and seed, on the validation set, at epoch 60
+  per_fit:
+    - accuracy and MCC at logit 0
+    - first epoch with accuracy above 0.8 (from the per-epoch trace)
+    - fixed-map collapse: accuracy at most 0.55 and class-1 pooling-map row distance below 0.1 (R-644)
+    - one-box rejection: share of one_box negatives scored below 0; same for decoy-bearing positives scored above 0
+    - TSS (PG2, PG2p): share of correctly scored positives with |TSS estimate - TSS| <= 2 nt; median absolute error
+    - learned delta_m and sigma_m per type (PG2, PG2p)
+    - saturation (R-636): share of class-capsule lengths above 0.95; PG2p also the share of presences above 0.95 and below 0.05
+  per_arm: medians over seeds, collapse count, and seed-paired differences against PG1 and, for PG2p, against PG2
+
+gate:  # proposal 3.5 stage 1, made exact; applied to PG2 and to PG2p separately; open question 4
+  G1_no_collapse: fixed-map collapse in at most 1 of the 10 seeds
+  G2_spacing: >-
+    median seed-paired validation MCC difference, arm - PG1, at least +0.01; if PG1's median MCC
+    is 0.97 or more (ceiling), at least -0.01 instead
+  G3_tss: median over non-collapsed seeds of the within-2-nt TSS share at least 0.80
+  pass: G1, G2 and G3 all hold
+  consequence: >-
+    an arm that passes is eligible for the trio pilot of section 3.5 under its own contract; if
+    both pass, PG2p - PG2 (collapse count, median MCC, TSS share, first epoch above 0.8) is
+    reported descriptively and the owner chooses which enters the ladder. If PG2 fails, the
+    PG2p reading is descriptive only and the stage reports to D3.
+
+open_questions:
+  1: >-
+    Owner decision D3: drafting this contract does not start Proposal B; approval of this
+    contract would. Recommended: approve the synthetic stage only (CPU, 30 fits, no project data).
+  2: >-
+    PG2p pose normalization. Recommended: LayerNorm on the unsquashed pose (Tsai et al. 2020),
+    which keeps the vote scale bounded without tying it to presence. Alternatives: no
+    normalization; the squashed direction s/|s|.
+  3: >-
+    Generator difficulty. Recommended: mutation 0.1 per box base, negatives in equal thirds,
+    decoys in 0.3 of rows. R-644 used exact boxes and wrong-spacer negatives only, where PG1
+    reached a median of 0.986; a harder set leaves room for G2 and makes one-box rejection a test
+    of agreement between two types.
+  4: >-
+    Gate thresholds. Recommended as written (+0.01, ceiling 0.97 with -0.01, 1 of 10 collapses,
+    0.80 within 2 nt). The proposal says only "most rows" for the TSS estimate.
+  5: >-
+    Stability kit. Recommended: log saturation only, without the learned class bias (SB2), so that
+    PG1 stays the R-644 model. Alternative: SB2 in every arm.
+  6: >-
+    PG0 (max + linear) as a further reference. Recommended: not in this stage; PG2p is read against
+    PG2 and PG1.
+
+gates:
+  design_approval: {status: closed, needs: owner approval of this contract and of D3}
+  code: {status: closed, needs: generator v2, pose-agreement layer, PG2p presence, runner, unit tests, make check-remote}
+  execution: {status: closed, needs: design_approval and code open; contract hash recorded in the run}
