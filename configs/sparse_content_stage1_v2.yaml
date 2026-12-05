@@ -1,0 +1,92 @@
+# SparseCapsProm content-pooling stage 1: a synthetic screen of the levers of section 9a of
+# specs/sparse_capsprom_proposal.md (owner decisions D8 to D10, R-618). No project data is read.
+# Version 2 (R-620) raises max_epochs to 100 and patience to 30: under v1 (50, 15) arms that sit
+# at chance for the first epochs were stopped before they left it. The owner authorized the code,
+# the release on homegpu01, and the execution in advance on
+# 2026-12-05 (R-619). tests/test_sparse_content_stage1.py checks the arms, the generator, and
+# the diagnostics.
+contract:
+  name: sparse-content-stage1-v2
+  version: 0.2.0
+  status: authorized
+  drafted_on: '2026-12-05'
+  approved_on: '2026-12-05'
+  approved_by: project_owner
+  approval_log: R-619 ("Eu já autorizo de antemão, o release em homegpu01, os códigos e autorizo a execução")
+  research_log: R-610, R-611, R-612, R-616, R-618, R-619, R-620
+  specification: specs/sparse_capsprom_proposal.md section 9a
+  training_enabled: true
+  project_data_read: false
+  confirmatory_use_enabled: false
+  state_file: outputs/sparse_content_stage1_v2/state.json
+  supersedes: configs/sparse_content_stage1_v1.yaml (stopped after 29 of 306 fits, R-620)
+  purpose: >-
+    exploratory synthetic screen: which levers make the SparseCapsProm class layer pool primary
+    capsules by their content rather than by a learned positional mask, whether such a pooling
+    finds the planted motifs, and how it compares with the mask (T3), the dense base (T0), the
+    plain mean, and a max-pooled CNN. It calibrates the content thresholds of D10 and chooses the
+    stage 2 arms; it promotes nothing.
+
+design:
+  runner: scripts/run_sparse_content_stage1.py (capsprom.sparse_content_stage1.run); state.json rewritten atomically after each fit
+  capsule:  # the G3 lock of cnnprom-ecoli-sigma70.orig-common-v1 (trial 33), the medium dataset of the pilot P trio
+    convolution_filters: 288
+    convolution_kernel: 9
+    primary_channels: 28
+    primary_dim: 8
+    primary_kernel: 11
+    primary_stride: 1
+    routing_iterations: 3
+    routing_gradient_mode: full
+  training:
+    optimizer: adam
+    learning_rate: 0.0013024  # twice the E. coli lock rate, as in pilot T (D7)
+    batch_size: 64
+    max_epochs: 100
+    patience: 30  # v1: 50 epochs, patience 15 (R-620)
+    loss: margin loss on the two class scores
+    selection: best validation accuracy (classes balanced)
+  conditions: [fixed, shift_decoy, two_motif]
+  train_sizes: [650, 5000]  # near C. pneumoniae and the larger trio sets; the 650 rows are the first 650 of the 5,000
+  valid_size: 1000
+  readout_size: 2000
+  data_seeds:
+    fixed: {train: 9101, valid: 9102, readout: 9103}
+    shift_decoy: {train: 9201, valid: 9202, readout: 9203}
+    two_motif: {train: 9301, valid: 9302, readout: 9303}
+  seeds: [42, 43, 44]
+  arms:
+    R0: {kind: efficient, model: capsprom_effcaps_pool_gain, role: reference T0 (dense base)}
+    R1: {kind: efficient, model: sparsecapsprom, role: reference T3 (positional mask)}
+    R2: {kind: content, weights: uniform, role: reference plain mean}
+    R3: {kind: cnn, role: reference max-pooled CNN (presence ceiling)}
+    C1: {kind: content, logit: cosine, query: mean, bias: position, pooling: mean, weights: entmax, levers: L1a}
+    C2: {kind: content, logit: cosine, query: mean, bias: channel, pooling: mean, weights: entmax, levers: L1a + L3a}
+    C3: {kind: content, logit: scaled_dot, query: mean, bias: position, pooling: mean, weights: entmax, levers: L1b}
+    C4: {kind: content, logit: scaled_dot, query: mean, bias: channel, pooling: mean, weights: entmax, levers: L1b + L3a}
+    C5: {kind: content, logit: cosine, query: learned, bias: position, pooling: mean, weights: entmax, levers: L2b}
+    C6: {kind: content, logit: cosine, query: learned, bias: channel, pooling: mean, weights: entmax, levers: L2b + L3a}
+    C7: {kind: content, logit: cosine_norm, query: mean, bias: position, pooling: mean, weights: entmax, levers: L1a + L4a}
+    C8: {kind: content, logit: cosine, query: mean, bias: position, pooling: sum_sqrt_k, weights: entmax, levers: L1a + L5b}
+    C9: {kind: content, logit: scaled_dot, query: mean, bias: position, pooling: sum_sqrt_k, weights: entmax, levers: L1b + L5b}
+    C10: {kind: content, logit: cosine, query: learned, bias: position, pooling: sum_sqrt_k, weights: entmax, levers: L2b + L5b}
+    C11: {kind: content, logit: cosine, query: mean, bias: none, pooling: mean, weights: entmax, levers: L1a + L3b}
+    C12: {kind: content, logit: scaled_dot, query: mean, bias: none, pooling: mean, weights: entmax, levers: L1b + L3b}
+    C13: {kind: content, logit: cosine, query: learned, bias: none, pooling: mean, weights: entmax, levers: L2b + L3b}
+  arms_note: >-
+    D9 placed L5b on the two best and L3b on the best of the six content x bias arms. To keep the
+    run free of a mid-run choice, L5b and L3b are crossed with all three content terms instead
+    (C8 to C13), a superset fixed in advance.
+  fits: 306  # 17 arms x 3 conditions x 2 sizes x 3 seeds
+  diagnostics:  # on the readout set, from the selected epoch
+    shifts: [-4, -2, 2, 4]  # nt; the primary stride is 1, so a map position moves by the same amount
+    shift_rows: 500
+    shift_seed: 9901
+    reported: [readout_accuracy, readout_mcc, row_distance_median, row_distance_p90, class_distance,
+               support_median, localization_mass, localization_chance, shift_consistency_median, gain, temperature]
+  readout: >-
+    per arm and condition, medians over seeds; localization mass against its chance level;
+    shift consistency (0 fixed mask, 1 map moving with the sequence); the D10 thresholds are
+    proposed from the arms whose localization is known, for the stage 2 contract
+  host: homegpu01 (GTX 1080), code by git archive of the pinned commit, outputs returned to outputs/remote_snapshots/sparse_content_stage1_v2/
+  cost_estimate: 306 fits; v1 ran the 650-row fits in 2 to 8 s on the GTX 1080; the 5,000-row fits are not measured; rough guess 2 to 5 h

@@ -11,9 +11,9 @@ from capsprom.sparse_content_stage1 import run
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--config", type=Path, default=Path("configs/sparse_content_stage1_v1.yaml")
+        "--config", type=Path, default=Path("configs/sparse_content_stage1_v2.yaml")
     )
-    parser.add_argument("--output", type=Path, default=Path("outputs/sparse_content_stage1_v1"))
+    parser.add_argument("--output", type=Path, default=Path("outputs/sparse_content_stage1_v2"))
     parser.add_argument("--device", default="cuda")
     parser.add_argument(
         "--limit", type=int, help="run at most this many pending units (smoke check)"

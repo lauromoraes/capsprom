@@ -23,7 +23,7 @@ from capsprom.sparse_content_stage1 import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "configs/sparse_content_stage1_v1.yaml"
+CONFIG = ROOT / "configs/sparse_content_stage1_v2.yaml"
 SMALL = CapsPromConfig(convolution_filters=8, convolution_kernel=9, primary_channels=3, primary_dim=4,
                        primary_kernel=11, primary_stride=1, decoder_mode="disabled")  # fmt: skip
 
