@@ -1964,6 +1964,25 @@
       "started_at_utc": null,
       "status": "queued",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3"
+    },
+    {
+      "command": "run_x1.sh: PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_seed_ensemble.py run --release configs/g3_seed_ensemble_readout_v1_release_v1.yaml --threads 8, then readout",
+      "configuration": "configs/g3_seed_ensemble_readout_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "g3-seed-ensemble-readout-v1",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "R-659, R-661. Seed-ensemble readout of the G3 refit v2 inner folds (lever X1), CPU only, inference only. Contract 5e59f100..., release b2954c63.... Code 69660ec as an LF git archive, 1,236 files verified. v2 data and outputs linked read only from /mnt/nupeb/dprom/capsprom_g3_local_final_v2; the two pinned pilot readouts copied and matched. Dry check passed: pins, plan 467ba21f..., refusal without release, 50 checkpoints of the first dataset, seed-13 fold-0 MCC reproduced exactly. Launcher run_x1.sh be328352.... Boot-time resume row added to /mnt/nupeb/dprom/ops/resume_jobs.tsv. Completed with exit code 0 (run and readout); state.json d2bd7bf7..., report.json 743dfec8..., returned to outputs/remote_snapshots/g3_seed_ensemble_readout_v1/ and verified (RETURN_SHA256SUMS). Resume row removed (backup resume_jobs.tsv.bak-x1). Readout R-670.",
+      "remote_process_id": 23051,
+      "result_paths": [
+        "outputs/g3_seed_ensemble_readout_v1/state.json",
+        "outputs/g3_seed_ensemble_readout_v1/report.json",
+        "logs/readout.log"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-05T23:01:11Z",
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/g3_seed_ensemble_readout_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

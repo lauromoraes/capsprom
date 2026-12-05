@@ -16658,3 +16658,32 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Registry.** Two entries with status `queued` (`efficient-capsprom-dimension-study-v1`, `capsprom-g3-local-final-v3-epochs`); start time and PID are filled when the chain starts each job.
 - **Expected timing, rough.** Stage 2 ends about 01:00Z on 2026-12-06; T0 search 6 to 12 h; G3 v3 epoch stage 12 to 15 h.
 - **State.** No dataset, split, model, or contract changed. Nothing was trained. No test partition was read. Readouts, returns, and the stage-2 content and decide steps stay with their sessions.
+
+## R-664 · 2026-12-05 · Seed-ensemble readout (lever X1): launched on bioserver03
+
+- **Request (project owner, 2026-12-05, "Aprovo e autorizo").** The run authorized in R-661.
+- **Transfer.** Commit `69660ec` (contract, release, code, tests; R-659, R-661) as an LF git archive (`4d791b38…`) to the new run folder `/mnt/nupeb/dprom/g3_seed_ensemble_readout_v1`; 1,236 files verified by SHA-256 on the host (`logs/snapshot_files.sha256`). The v2 run folder is read through symbolic links (`data/interim/prokaryotic_orig_common_training_v2`, `outputs/capsprom_g3_local_final_v2`) and is not written; the two pilot readouts the v2 contract pins were copied and match (`df0633e7…`, `04ebc213…`).
+- **Dry check (`logs/dry_check.py`).** The loader passes with every pin and the plan `467ba21f…`; scoring is refused without the release and opened by it (`b2954c63…`); the 50 checkpoints of the first dataset (CDBProm *Anabaena*) match their plan hashes; the recomputed MCC of seed 13, fold 0 equals the plan's best validation MCC exactly (0.8659320380).
+- **Launch.** `run_x1.sh` (`be328352…`, run then readout, exit code written atomically) started with setsid nohup at 2026-12-05T23:01Z, PID 23051, CPU only with 8 threads; the GPU stays with content-pooling stage 2. Boot-time resume row added; registry entry `g3-seed-ensemble-readout-v1` in `manifests/remote_jobs.json`. 29 of 36 datasets were scored by 23:13Z.
+- **State.** No dataset, split, model, or contract changed. No test partition was read.
+
+## R-670 · 2026-12-05 · Seed-ensemble readout (lever X1): stability only; the gain sits on the low-MCC iPro-MP sets
+
+- **Run.** The job of R-664 ended at 2026-12-05T23:18:59Z with exit code 0 (run, then readout), 36 of 36 datasets, 1,800 checkpoints, about 18 min on 8 CPU threads. Returned to `outputs/remote_snapshots/g3_seed_ensemble_readout_v1/` (git-ignored) and verified against the host's `RETURN_SHA256SUMS`: `state.json` `d2bd7bf7…`, `report.json` `743dfec8…`, `run.log` `a4ab0d86…`, `readout.log` `19d967b6…`. Registry entry completed; resume row removed (backup `resume_jobs.tsv.bak-x1`). No test partition was read.
+- **Reproduction check.** The recomputed single-seed fold MCC equals the plan's best validation MCC exactly in 26 datasets; in 10 it differs by at most 0.0035 (CPU inference against GPU training, a few borderline rows).
+- **Reading (contract rule, δ = 0.01): stability only.** Ensemble gain = five-fold mean of the k-seed ensemble minus the median single seed, over the 36 datasets:
+
+  | k | Median | Range | ≥ +0.01 | ≤ −0.01 |
+  | --- | --- | --- | --- | --- |
+  | 2 | +0.0002 | −0.011 to +0.009 | 0 | 2 |
+  | 3 | +0.0008 | −0.009 to +0.012 | 1 | 0 |
+  | 5 | +0.0011 | −0.006 to +0.013 | 2 | 0 |
+  | 10 | +0.0026 | −0.005 to +0.016 | 5 | 0 |
+
+- **Descriptive.**
+  - The five datasets at or above +0.01 are the low-MCC iPro-MP sets: 02 *B. japonicum* +0.016, 10 *E. coli* K-12 +0.013, 17 *S. meliloti* +0.012, 15 *P. putida* +0.011, 16 *S. flexneri* +0.010; they are the sets with the most suspect labels (F-227). The smallest gains are on CDBProm *C. pneumoniae* (−0.005) and CNNProm *B. subtilis* (−0.003).
+  - The gain grows with k in every summary, so it is still rising at 10 seeds.
+  - The seed SD of the five-fold mean is small (median 0.003, at most 0.012), and the gain is negatively correlated with it (Pearson −0.51): the ensemble helps where the folds are noisy, not where seeds disagree most.
+  - Against the best single seed of each dataset (a selected value), the 10-seed ensemble is a median −0.002, above it in 14 of 36.
+- **What follows.** X1 does not raise the G3 lock overall; the gain is within δ except on noisy-label sets. A seed ensemble at the test stage would be a stability and noise-averaging choice, not an MCC gain, and needs its own final-fit contract if wanted. The concentration on the F-227 sets supports lever X5 (label noise) as the larger opportunity.
+- **State.** No contract, dataset, split, or model changed. No test partition was read.
