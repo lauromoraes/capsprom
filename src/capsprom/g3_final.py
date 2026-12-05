@@ -63,7 +63,10 @@ def load_final_stage(contract_path: Path, root: Path, *, check_ledgers: bool = T
 
     contract = _load(contract_path)
     inherits = contract["inherits"]
-    for key in [k for k in inherits if f"{k}_sha256" in inherits]:  # PINS, plus the pilot pins of v2
+    extra = [k for k in inherits if k not in PINS and f"{k}_sha256" in inherits]  # the pilot pins of v2
+    for key in (*PINS, *extra):
+        if f"{key}_sha256" not in inherits:
+            raise ValueError(f"the stage-3 contract does not pin {key}")
         if sha256_file(root / inherits[key]) != inherits[f"{key}_sha256"]:
             raise ValueError(f"pinned file hash differs from the stage-3 contract: {inherits[key]}")
     study = load_local_study(root / inherits["study_contract"], root)

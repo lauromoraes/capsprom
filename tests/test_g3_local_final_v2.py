@@ -44,6 +44,15 @@ def test_a_changed_pin_is_refused(tmp_path):
         g3_final.load_final_stage(path, ROOT, check_ledgers=False)
 
 
+def test_a_missing_required_pin_is_refused(tmp_path):
+    contract = _load(V2)
+    del contract["inherits"]["lock_record_sha256"]
+    path = tmp_path / V2.name
+    path.write_text(yaml.safe_dump(contract), encoding="utf-8")
+    with pytest.raises(ValueError, match="does not pin lock_record"):
+        g3_final.load_final_stage(path, ROOT, check_ledgers=False)
+
+
 def test_v2_keeps_everything_of_v1_but_the_declared_changes():
     v1, v2 = _load(V1), _load(V2)
     assert v2["inherits"]["predecessor_sha256"] == g3_final.sha256_file(V1)

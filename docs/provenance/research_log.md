@@ -16143,3 +16143,17 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
     but is not significant and has no set pattern.
   - No correction for multiple comparisons; no p is near 0.05.
 - **Limits.** No contract, release, gate, dataset or split changed. Not committed.
+
+## R-632 · 2026-12-05 · Review fixes: stale staged entry and the G3 stage-3 pin check
+
+- **Request (project owner, 2026-12-05, "Revise as últimas alterações do projeto", then
+  "Sim, corrigir").** Two problems from the review of the latest changes.
+- **Stale staged entry.** The shared git index had a version of
+  `docs/dataset_reconstruction_sources.md` from before R-555 staged. The working copy equals
+  HEAD. A plain `git commit` would have reverted the Bacillus row-count correction. The entry
+  was unstaged (`git reset -- <file>`), and only the index changed.
+- **Pin check.** In `g3_final.load_final_stage`, the hash loop had come to check only the
+  `inherits` keys that carry a `_sha256`. A contract without `lock_record_sha256` would pass
+  without its lock record being pinned. The loop now requires every key of `PINS` and also
+  checks the extra pins of v2. A test removes `lock_record_sha256` and expects a refusal. The
+  v1 and v2 contracts are unchanged and still load, so the running refit is not affected.
