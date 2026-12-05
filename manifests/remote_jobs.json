@@ -1888,10 +1888,10 @@
       "configuration": "configs/capsprom_global_recon_residual_pilot_v2_release_v1.yaml",
       "exit_code_path": "logs/exit_code",
       "job_id": "capsprom-global-recon-residual-pilot-v2",
-      "last_checked_at_utc": "2026-12-05T17:27:59Z",
+      "last_checked_at_utc": "2026-12-05T20:10:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run.log",
-      "notes": "R-575, R-604, R-606, R-624, R-625, R-627. Residual block pilot v2, contract 0.1.0 (abfa2265...), release v1 (d1005adb...). Code commit cd1b137 sent as an LF git archive and verified (1,213 files). The six trio files copied on the host from the dropout pilot run folder and matched to the materialization record. Dry check passed; peak 140 MiB for s20 bn_branch-b2 at batch 32. 198 fits on fold 0, seeds 42 to 44, b0 first with a stop on a b0 collapse; no test file. Stopped at 2026-12-05T17:16:30Z with exit code 1 after the 18 b0 fits (folder-key bug in control_check, R-630); b0 passes. Resumed at 2026-12-05T17:27:19Z (PID 6589) on code commit aba7361 sent as an LF git archive and verified (1,213 files); the first log and exit code kept as logs/run.log.run1 and logs/exit_code.run1 (R-631).",
+      "notes": "R-575, R-604, R-606, R-624, R-625, R-627. Residual block pilot v2, contract 0.1.0 (abfa2265...), release v1 (d1005adb...). Code commit cd1b137 sent as an LF git archive and verified (1,213 files). The six trio files copied on the host from the dropout pilot run folder and matched to the materialization record. Dry check passed; peak 140 MiB for s20 bn_branch-b2 at batch 32. 198 fits on fold 0, seeds 42 to 44, b0 first with a stop on a b0 collapse; no test file. Stopped at 2026-12-05T17:16:30Z with exit code 1 after the 18 b0 fits (folder-key bug in control_check, R-630); b0 passes. Resumed at 2026-12-05T17:27:19Z (PID 6589) on code commit aba7361 sent as an LF git archive and verified (1,213 files); the first log and exit code kept as logs/run.log.run1 and logs/exit_code.run1 (R-631). Completed at 2026-12-05T19:58:31Z with exit code 0, 198 of 198 fits. Control, diagnose and readout run on the host CPU; plans, state.json files, mlflow.db (b314730a...), readout/*.json (readout.json ea19bbcd...) and logs returned to outputs/remote_snapshots/capsprom_global_recon_residual_pilot_v2/, 238 files verified against readout/returned.sha256 (82d704ca...). Readout R-647.",
       "remote_process_id": 6589,
       "result_paths": [
         "outputs/capsprom_global_recon_residual_pilot_v2/seed-<s>/<arm>/plan.json",
@@ -1900,9 +1900,11 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-05T17:08:08Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2",
-      "code_commit": "aba7361"
+      "code_commit": "aba7361",
+      "finished_at_utc": "2026-12-05T19:58:31Z",
+      "exit_code": 0
     },
     {
       "command": "run_stage2.sh: prepare, then CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_sparse_content_stage2.py run --release configs/sparse_content_stage2_v1_release_v1.yaml --device cuda",

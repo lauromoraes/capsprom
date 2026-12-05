@@ -16363,3 +16363,65 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Contract.** `configs/efficient_capsprom_dimension_readout_v1.yaml` moves to version 0.2.0, status `draft_design_approved_execution_blocked`, with `design_approved_on`, `approved_by`, and `approval_log: R-649`; `owner_design_approval` opens, `training_enabled` and `test_evaluation_enabled` stay closed. No rule changed. The D lock record, trials, and counts stay null until the search returns.
 - **Still pending.** The search (release authorized in R-646, waiting for the GPU), the D lock fields in a new version, the readout code with its tests, and an authorized release.
 - **State.** No dataset, split, code, or run changed. No test partition was read.
+
+## R-647 · 2026-12-05 · Residual block pilot v2 readout: no new variant is eligible, b0 stays
+
+- **Request (project owner, 2026-12-05, "Esperar o piloto do bloco residual v2 terminar", then
+  "Sim, trazer e ler").** This session took over the pending tasks of the residual pilot v2
+  session when the owner closed it.
+- **Run.** It completed on homegpu01 at 19:58:31Z with exit code 0. All 198 fits ended and
+  none failed. `control`, `diagnose` and `readout` of `scripts/run_residual_pilot_v2.py` ran on
+  the host CPU, with no GPU and no test file. The plans, the 198 `state.json` files,
+  `mlflow.db` (`b314730a…`), `readout/{control,diagnose,readout}.json` (readout `ea19bbcd…`)
+  and the logs were returned to
+  `outputs/remote_snapshots/capsprom_global_recon_residual_pilot_v2/`. All 238 files were
+  verified against `readout/returned.sha256` (`82d704ca…`). The registry entry is marked
+  completed.
+- **Control.** b0 passes, as in R-630: 18 fits, no collapse, 6 late starts.
+- **Rule (contract abfa2265…, section 4 of the proposal).** Noise floor: 0.0118. Median
+  seed-mean difference against b0 at B = 2, with collapses over B = 1 and B = 2:
+
+  | Variant | Median at B = 2 | Collapses |
+  | --- | --- | --- |
+  | post_add | −0.104 | 4 |
+  | identity_start | −0.078 | 4 |
+  | bottleneck | −0.056 | 1 |
+  | dilated | −0.171 | 7 |
+  | bn_branch | −0.015 | 0 |
+
+  `bn_branch` is the only variant without a collapse, but its median is below −0.01. No new
+  variant is eligible, so rule 4 applies and the owner is told before anything else is
+  decided. The readout's paired view also keeps b0. Every arm's median is below zero, and
+  the largest losses are on C. pneumoniae (s47 b1 arms down to −0.57).
+- **B = 1, descriptive only.** The best result is s47 `bottleneck-b1`, at +0.004, +0.011 and
+  +0.001 on its three datasets. `identity_start-b1` equals `dilated-b1` cell for cell, as
+  expected, because the first dilated block has dilation 1.
+- **Late starts (contract `reported`; `curve_facts`, R-509).** Counted on the host from the
+  198 `state.json` files. A late start is a validation MCC that first reaches 0.2 after epoch
+  5, or never. Counts are out of 18 fits per arm, as s20 + s47:
+  - b0: 6 (3 + 3), which matches the control;
+  - `bn_branch`: b1 6 (3 + 3), b2 6 (3 + 3);
+  - `bottleneck`: b1 13 (8 + 5), b2 12 (6 + 6);
+  - `post_add`: b1 14 (6 + 8), b2 12 (6 + 6);
+  - `identity_start`: b1 14 (7 + 7), b2 12 (6 + 6);
+  - `dilated`: b1 14 (7 + 7), b2 15 (6 + 9).
+
+  Only `bn_branch` starts as early as b0. Every variant without normalization roughly doubles
+  the late starts.
+- **Capsule diagnostics (descriptive only, R-604).** Medians per base and arm over 9 fits:
+  - In every variant without normalization, the stem RMS after the blocks grows sharply:
+    - b0: 0.11 (s20) and 0.15 (s47);
+    - B = 1: 5 to 13;
+    - B = 2: 486 to 3,892 (`post_add`, `identity_start`, `dilated`); `bottleneck` reaches
+      1,848 on s20 and 2.3 on s47.
+  - The primary capsules then saturate: mean norm 1.000 against 0.87 to 0.89 at b0. The
+    prunable share rises from 0.36 to between 0.52 and 0.88.
+  - `bn_branch` keeps the stem RMS at 0.23 to 0.36 and is the only arm family without a
+    collapse.
+  - A reading, not a test: at twice the E15 rate, the identity path without normalization
+    lets the stem scale grow until squash saturates.
+- **Pending.**
+  - The owner's decision under rule 4.
+  - Removing the training rows (trio) and the best-epoch checkpoints from homegpu01, now
+    that the diagnostics are logged.
+
