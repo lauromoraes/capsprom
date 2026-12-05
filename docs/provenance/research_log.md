@@ -15949,3 +15949,25 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Consequence (contract).** The reduction holds for T0, so the search study of proposal section 9 may add primary_dim (4 to 16) and output_dim (4 to 32) as search axes under rule B of M-17, only by a separate owner decision and contract that declares the break of axis parity with the G3 and Efficient spaces. It does not hold for T3 under the rule. Nothing is promoted to a lock.
 - **Limits.** Each cell ran at its base lock and twice the lock's rate, not at its own optimum. Both bases pool through a fixed positional mask (R-610 to R-612), so the T3 reading of d_out does not transfer to a content-dependent pooling (section 9a); the follow-up interest of R-614 stands. Three datasets and three seeds; start of learning per cell is in `decide.json` and was not summarized here.
 - **State.** No dataset, split, contract, or code changed. No test partition was read.
+
+## R-627 · 2026-12-05 · Residual block pilot (residual pilot v2) launched on homegpu01
+
+- **Transfer.** The tree of `cd1b137` (contract approved, release authorized; R-624, R-625)
+  was sent to `/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2` as an LF git
+  archive and verified file by file (1,213 files; `SNAPSHOT_COMMIT`). The six trio files were
+  copied on the host from the dropout pilot's run folder and match the materialization record
+  (`logs/trio.sha256`). No test file, no RegulonDB-derived row.
+- **Dry check.** On the host, without training: `load_pilot` passes (contract `abfa2265…`),
+  `run` refuses to start without a release, the release opens `training_enabled` alone, and
+  CUDA sees the GTX 1080 with 7,185 of 8,191 MiB free (the Windows side had released the memory
+  it held at 13:55Z, R-625). Three Adam steps of the largest arm, s20 `bn_branch-b2`, at
+  batch 32 peak at 140 MiB.
+- **Launch.** The launch script `run_rp2.sh` (`db3a55cb…`) was checked by hash on the host and
+  started with `setsid nohup` at 17:08:08Z (PID 5983); the exit code goes to `logs/exit_code`.
+  A first attempt at 17:07:46Z received an empty script, because the command closed its input,
+  failed the hash check and started nothing. 198 fits, b0 first (18 fits); about 2 h, rough.
+  Registry entry `capsprom-global-recon-residual-pilot-v2`.
+- **Next.** After the b0 stage, `control` on the host: a b0 collapse or failure stops the run
+  and goes to the owner (rule 5). On completion: exit code, 33 plans with 198 fits, `diagnose`
+  on the host, return of the plans, state files, MLflow store and diagnostics with hashes
+  checked, then `readout`.
