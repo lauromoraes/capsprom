@@ -1,0 +1,56 @@
+{
+  "contract": "configs/modeling_pilot_v_v1.yaml",
+  "contract_sha256": "78591167235913562aea0b6820dc1e3cee80ddfd2c801678aec81a7ef8618a3c",
+  "window_bp": 25,
+  "datasets": {
+    "cdbprom-chlamydophila-pneumoniae.orig-common-v1": {
+      "train_sha256": "4d53b89f0263f22c1a5cd5b77481e57e63f4701ad8d9d916bdb896acbd55c737",
+      "canonical_table_sha256": "56b202c39f30fef7ef103ec033979a9126a81bff59a86db051a99b292f71b2c5",
+      "tss_index": 500,
+      "loci_file": "data/coordinates/reference_coordinate_mapping_v3/loci/cdbprom-chlamydophila-pneumoniae.csv.gz",
+      "loci_file_sha256": "6330de8767f288de80a36001415210249e9740a9228f33ee722e804a53f7cf70",
+      "collection_positives": 404,
+      "collection_positives_placed": 404,
+      "collection_positives_without_single_locus": 0,
+      "train_positives": 323,
+      "train_positives_placed": 323,
+      "train_positives_excluded": 8,
+      "list": "data/interim/modeling_pilot_v_v1/divergent_exclusions/cdbprom-chlamydophila-pneumoniae.orig-common-v1.txt",
+      "list_sha256": "d4dcfc305be2ea5e03731f281716a0f069fdc3665f886c6c5b1e4bb6afed8326"
+    },
+    "cnnprom-ecoli-sigma70.orig-common-v1": {
+      "train_sha256": "06f7a0891a0e5286d5d081ecb0ef56f7fb854a016092ec8f9c37323c467a3cef",
+      "canonical_table_sha256": "f58a080c9caf9f5b978e74092c93ecb5a9b904d671d5bbcc287b8566eee1f447",
+      "tss_index": 60,
+      "loci_file": "data/coordinates/reference_coordinate_mapping_v3/loci/cnnprom-ecoli-sigma70.csv.gz",
+      "loci_file_sha256": "46470082935bf80f2bbb99b4e888c91d9ccf553e6424e92f3c53509fc9e931a1",
+      "collection_positives": 839,
+      "collection_positives_placed": 837,
+      "collection_positives_without_single_locus": 2,
+      "train_positives": 671,
+      "train_positives_placed": 670,
+      "train_positives_excluded": 33,
+      "list": "data/interim/modeling_pilot_v_v1/divergent_exclusions/cnnprom-ecoli-sigma70.orig-common-v1.txt",
+      "list_sha256": "9ba60fcf2435136f588b05dc7e3cb9b47fdfb26252901487e1dce41a338dbdfc",
+      "header_check": {
+        "checked": 837,
+        "agree_1based": 837
+      }
+    },
+    "ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1": {
+      "train_sha256": "216c2f7eacbb61ce829dbcaeaa38448e1d51b552aeb8529f9d16e0657f738009",
+      "canonical_table_sha256": "d7eae8fc0302ba22fae28a0ff6278d1f1287a8fa110a5513ae53705df4ad3d95",
+      "tss_index": 60,
+      "loci_file": "data/coordinates/reference_coordinate_mapping_v6/loci/ipro-mp-15-pseudomonas-putida-kt2440.csv.gz",
+      "loci_file_sha256": "097c7f5774c3607d35bf69e4efe8988ad1398b1955be4da79e61c8cce583f6f9",
+      "collection_positives": 6881,
+      "collection_positives_placed": 6668,
+      "collection_positives_without_single_locus": 213,
+      "train_positives": 5486,
+      "train_positives_placed": 5286,
+      "train_positives_excluded": 254,
+      "list": "data/interim/modeling_pilot_v_v1/divergent_exclusions/ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1.txt",
+      "list_sha256": "50c5de796f2d1ab75311434c71aeea1591a263621c4da115fea2b191c0c5904b"
+    }
+  }
+}

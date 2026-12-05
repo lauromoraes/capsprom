@@ -16604,3 +16604,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   6. *PG0.* Not in this stage.
 - **Still open.** Contract approval; generator v2, the pose-agreement layer, the PG2p presence, the runner, unit tests, and the contract test.
 - **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
+
+## R-663 · 2026-12-05 · Pilot V: divergent-TSS exclusion lists built
+
+- **Request (project owner, 2026-12-05, "Sim, monte as listas").** Build the exclusion lists of `configs/modeling_pilot_v_v1.yaml` (`augmentation.divergent_exclusion`, source R-658).
+- **Method.** `scripts/build_pilot_v_exclusions.py` with `capsprom.modeling_pilot_v` (`positive_tss`, `divergent_exclusions`; tests in `tests/test_modeling_pilot_v.py`).
+  - *Pin checks.* The script checks the contract's pins of `configs/prokaryotic_eligibility_audit_v4.yaml` and of pilot U's release, the training files against the release, and the canonical tables against E9 v4.
+  - *Annotated TSSs.* Every positive record of each source collection with exactly one locus in the coordinate mapping that E9 v4 pins: v3 for *C. pneumoniae* and CNNProm *E. coli*, v6 for iPro-MP 15. The TSS sits at the anchor index E9 v4 tested: 500 in the 1001-nt CDBProm records, 60 in the 81-nt CNNProm and iPro-MP records. Negative records carry no TSS. Records placed in test partitions count through their coordinates only.
+  - *Rule.* A training positive is excluded if an annotated TSS on the opposite strand of the same contig lies within 25 bp of its own (inclusive).
+- **CNNProm header check.** The coordinate and strand stated in the CNNProm *E. coli* headers (`…__forward__208411`) match the mapped TSS, 1-based, for all 837 placed positives. This is the header source the owner chose; it is not the RegulonDB acquisition, and no RegulonDB file was read.
+- **Result.** Summary `manifests/provenance/modeling_pilot_v_v1_exclusions/summary.json` (counts and hashes only). The lists sit under the ignored `data/interim/modeling_pilot_v_v1/divergent_exclusions/`.
+
+  | Dataset | Collection positives placed | Training positives placed | Excluded | List SHA-256 |
+  | --- | --- | --- | --- | --- |
+  | *C. pneumoniae* | 404 of 404 | 323 of 323 | 8 (2.5%) | `d4dcfc30…` |
+  | CNNProm *E. coli* | 837 of 839 | 670 of 671 | 33 (4.9%) | `9ba60fcf…` |
+  | iPro-MP 15 *P. putida* | 6,668 of 6,881 | 5,286 of 5,486 | 254 (4.6%) | `50c5de79…` |
+
+- **Limits.**
+  - Training positives without a single locus cannot be excluded and are augmented: 1 for *E. coli* and 200 for *P. putida* (ambiguous loci).
+  - E9 v4 had no map for *P. putida*, so its anchor index 60 rests on the iPro-MP convention, not on an independent check.
+  - The shares are lower than the 19% of Warman et al. (2021), which counts every TSS of a genome-wide map; these collections hold only the sets their sources chose.
+- **Validation.** `make check-remote` (bioserver04): 1,358 passed, 49 skipped. The build itself ran on the workstation, where the canonical tables and coordinate loci are.
+- **State.** No contract, dataset, split, gate, or run changed. The runner, its tests, the contract test, the RegulonDB extension (R-558) and the release are still to do.
