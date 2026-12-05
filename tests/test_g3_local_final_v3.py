@@ -139,7 +139,7 @@ def test_epoch_release_draft_targets_v3_and_opens_only_epoch_selection_once_auth
     assert scope["final_contract_sha256"] == g3_final.sha256_file(V3)
     assert scope["lock_record_sha256"] == contract["inherits"]["lock_record_sha256"]
     assert scope["seeds"] == contract["epoch_selection"]["seeds"] and scope["maximum_fits"].startswith("1800")
-    assert release["release"]["status"] == "authorized"  # R-667
+    assert release["release"]["status"] == "authorized"  # R-668
     assert [gate for gate, open_ in release["execution_gates"].items() if open_] == ["epoch_selection_enabled"]
     stage = g3_final.load_final_stage(V3, ROOT, check_ledgers=False)
     stage.gate("epoch_selection_enabled", EPOCHS_RELEASE)
