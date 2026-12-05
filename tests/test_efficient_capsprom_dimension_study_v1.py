@@ -1,4 +1,4 @@
-"""Contract of the capsule-dimension search of S2g (T0): pins and parity with the Efficient study (R-629)."""
+"""Contract of the capsule-dimension search of S2g (T0): pins and parity with the Efficient study (R-629, R-642)."""
 
 from pathlib import Path
 
@@ -48,9 +48,10 @@ def test_the_dimension_ranges_cover_the_pilot_y_grid() -> None:
     assert space["output_dims"] == [4, 8, 16, 32]
 
 
-def test_the_draft_opens_nothing() -> None:
+def test_the_approval_opens_no_execution() -> None:
     study = _load(STUDY)
-    assert study["study"]["status"] == "draft_pending_owner_approval"
-    assert study["execution_gates"] == {"owner_study_approval": False, "search_enabled": False,
+    assert study["study"]["status"] == "design_approved_execution_blocked"
+    assert study["study"]["approval_log"] == "R-642"
+    assert study["execution_gates"] == {"owner_study_approval": True, "search_enabled": False,
                                         "test_evaluation_enabled": False}
     assert study["execution"]["output_root"] == f"outputs/{STUDY.stem}"
