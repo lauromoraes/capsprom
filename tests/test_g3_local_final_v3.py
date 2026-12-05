@@ -139,14 +139,14 @@ def test_epoch_release_draft_targets_v3_and_opens_only_epoch_selection_once_auth
     assert scope["final_contract_sha256"] == g3_final.sha256_file(V3)
     assert scope["lock_record_sha256"] == contract["inherits"]["lock_record_sha256"]
     assert scope["seeds"] == contract["epoch_selection"]["seeds"] and scope["maximum_fits"].startswith("1800")
-    assert release["release"]["status"] == "draft_pending_owner_authorization"
-    assert not any(release["execution_gates"].values())
+    assert release["release"]["status"] == "authorized"  # R-667
+    assert [gate for gate, open_ in release["execution_gates"].items() if open_] == ["epoch_selection_enabled"]
     stage = g3_final.load_final_stage(V3, ROOT, check_ledgers=False)
+    stage.gate("epoch_selection_enabled", EPOCHS_RELEASE)
     with pytest.raises(ValueError, match="does not open"):
-        stage.gate("epoch_selection_enabled", EPOCHS_RELEASE)
-    release["execution_gates"]["epoch_selection_enabled"] = True
-    opened = tmp_path / "release.yaml"
-    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
-    stage.gate("epoch_selection_enabled", opened)
+        stage.gate("final_fits_enabled", EPOCHS_RELEASE)
+    release["execution_gates"]["epoch_selection_enabled"] = False
+    closed = tmp_path / "release.yaml"
+    closed.write_text(yaml.safe_dump(release), encoding="utf-8")
     with pytest.raises(ValueError, match="does not open"):
-        stage.gate("final_fits_enabled", opened)
+        stage.gate("epoch_selection_enabled", closed)

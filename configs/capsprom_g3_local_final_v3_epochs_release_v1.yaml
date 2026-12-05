@@ -1,7 +1,7 @@
 # Epoch-selection release for configs/capsprom_g3_local_final_v3.yaml (G3 refit at the locks
 # under F1 at twice the lock rate with the learned per-class bias SB2; logs R-635, R-639).
-# Drafted, not authorized: every gate below stays false until the owner authorizes it. Once
-# authorized it opens only epoch_selection_enabled of that contract, through
+# Authorized (R-668): epoch_selection_enabled is open for this release only. It
+# opens only epoch_selection_enabled of that contract, through
 # scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v3.yaml
 # --stage epochs --release <this file>. capsprom.recon_global.check_release refuses it while
 # the gate is false, and refuses any release that opens another gate as well. The final fits
@@ -9,9 +9,11 @@
 release:
   name: capsprom-g3-local-final-v3-epochs-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-05'
+  authorization_source: explicit_owner_instruction "Autorizo, coloque o G3 v3 na fila depois da T0" (R-668)
   drafted_on: '2026-12-05'
-  research_log: R-635, R-639, R-640
+  research_log: R-635, R-639, R-640, R-668
 
 scope:
   final_contract: configs/capsprom_g3_local_final_v3.yaml
@@ -30,7 +32,7 @@ scope:
   gpu_workers: 1
   run_folder: /mnt/nupeb/dprom/capsprom_g3_local_final_v3 (new; the v1 and v2 run folders and their outputs are left as they are, R-635)
   output: outputs/capsprom_g3_local_final_v3 inside the run folder (plan_state.json, epochs/, MLflow store mlflow.db)
-  start_condition: nvidia-smi works on the host and no other job holds its RTX 3060; checked with nvidia-smi and the registry before the start
+  start_condition: nvidia-smi works on the host and no other job holds its RTX 3060; checked with nvidia-smi and the registry before the start. Queued (R-668) behind the content-pooling stage 2 run and the capsule-dimension search of T0 by a host-side chain script that starts it only after both exit with code zero
   estimated_gpu_hours: about 12 to 15 for this stage, rough (the v2 epoch stage took 14 h 16 min, R-576)
   checkpoints: the run may be stopped and resumed at any fit; the plan state is rewritten atomically after every fit
 
@@ -71,6 +73,6 @@ analysis_after_return: >-
   selected from the comparison and no test partition is read.
 
 execution_gates:
-  epoch_selection_enabled: false
+  epoch_selection_enabled: true
   final_fits_enabled: false
   test_evaluation_enabled: false
