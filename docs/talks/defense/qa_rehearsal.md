@@ -246,7 +246,12 @@ computer-science side's beyond those already listed.
 
 33. **Does dynamic routing matter, or would uniform coupling do?**
     Experiment 5 replaces dynamic routing with uniform routing in the tuned CapsProm,
-    keeping everything else fixed. **[pending]**
+    keeping everything else fixed. Exploratory reading, from the inner folds of a run made
+    before the protocol was final: equivalent. Over 30 datasets the median paired difference
+    in validation MCC, dynamic minus uniform, is +0.0006 (range -0.0026 to +0.0058), within
+    the 0.01 margin, although only the dynamic arm was tuned. The learned coupling
+    coefficients stay close to uniform (median mean deviation from 1/2 of 0.0037).
+    **[pending: the definitive run]**
 
 34. **What does the capsule network cost?**
     Efficiency is a predeclared outcome: encoding, training and inference time and peak
