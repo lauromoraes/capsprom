@@ -152,23 +152,23 @@ for cx, top, name, sub, n in ((x_in + w_in / 2, top_bl, "Input", "one-hot", d["L
     text(cx, top_bl + h_bl + 14, f"{n} positions", anchor="middle", color=GRAY)
 data_flow([(x_in + w_in + 6, MID), (x_st - 6, MID)])
 data_flow([(x_st + w_st + 6, MID), (x_pc - 6, MID)])
-# one capsule at position p of type band 2, its stem window and its input bases, in red
+# one capsule at position p of type band 2, its stem window and its input bases, in ink (red is the test role)
 p = 12
 cell_y = top_bl + 2 * band
 s0 = p * d["s"]
-rect(x_pc + p * U, cell_y, U, band, fill=RED, stroke=RED, sw=0.8, rx=0)
-rect(x_st + s0 * U, top_bl, d["kp"] * U, h_bl, fill="none", stroke=RED, sw=1.2, rx=0)
-rect(x_in + s0 * U, top_in, d["field"] * U, 4 * CH, fill="none", stroke=RED, sw=1.2, rx=0)
+rect(x_pc + p * U, cell_y, U, band, fill=INK, stroke=INK, sw=0.8, rx=0)
+rect(x_st + s0 * U, top_bl, d["kp"] * U, h_bl, fill="none", stroke=INK, sw=1.2, rx=0)
+rect(x_in + s0 * U, top_in, d["field"] * U, 4 * CH, fill="none", stroke=INK, sw=1.2, rx=0)
 for (xa, ya), (xb, yb) in [((x_pc + p * U, cell_y), (x_st + (s0 + d["kp"]) * U, top_bl)),
                            ((x_pc + p * U, cell_y + band), (x_st + (s0 + d["kp"]) * U, top_bl + h_bl)),
                            ((x_st + s0 * U, top_bl), (x_in + (s0 + d["field"]) * U, top_in)),
                            ((x_st + s0 * U, top_bl + h_bl), (x_in + (s0 + d["field"]) * U, top_in + 4 * CH))]:
-    add(f'<line x1="{xa}" y1="{ya}" x2="{xb}" y2="{yb}" stroke="{RED}" stroke-width="0.6" stroke-dasharray="2 2"/>')
+    add(f'<line x1="{xa}" y1="{ya}" x2="{xb}" y2="{yb}" stroke="{INK}" stroke-width="0.6" stroke-dasharray="2 2"/>')
 mt(x_in + (s0 + d["field"] / 2) * U, top_in + 4 * CH + 14, f"{d['field']} bp", anchor="middle", color=GRAY)
 # that capsule is a vector of d_in values
 vx = x_pc + w_pc + 26
 vec(vx, top_bl + 2, d["d_in"], 9, L_TEAL)
-add(f'<line x1="{x_pc + (p + 1) * U}" y1="{cell_y + band / 2}" x2="{vx - 2}" y2="{top_bl + 38}" stroke="{RED}" '
+add(f'<line x1="{x_pc + (p + 1) * U}" y1="{cell_y + band / 2}" x2="{vx - 2}" y2="{top_bl + 38}" stroke="{INK}" '
     f'stroke-width="0.6" stroke-dasharray="2 2"/>')
 mt(vx + 14, top_bl + 30, "**u**_{$i$} ∈ ℝ^{8}")
 mt(vx + 14, top_bl + 44, "‖**u**_{$i$}‖ < 1", color=GRAY)

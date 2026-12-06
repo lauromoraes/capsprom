@@ -12,7 +12,7 @@ from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
 HERE = Path(__file__).resolve().parent
 W, H = 640, 664
 PW = 620  # panel width
-L_NAVY = "#E4EAF2"
+L_NAVY = L_GRAY  # navy light fill of the spec
 
 begin(W, H, "CapsProm: dataset construction, from sources to partitions")
 

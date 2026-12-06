@@ -68,8 +68,7 @@ box(332, 120, 134, 88, "TPE search", ["fixed search space", "K = 50, S = 10, pru
 pill(362, 190, "not reported")
 data_flow([(466, 163), (480, 163)])
 box(480, 120, 142, 88, "Selection", ["fewest parameters", "within δ = 0.01", "of the best trial"],
-    fill=L_TEAL, stroke=TEAL, top=10)
-padlock(606, 124, color=TEAL)
+    fill=L_TEAL, stroke=TEAL, top=4)
 
 config_flow([(492, 208), (492, 214), (399, 214), (399, 222)])
 config_flow([(551, 208), (551, 222)])

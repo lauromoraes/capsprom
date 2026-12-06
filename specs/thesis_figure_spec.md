@@ -145,12 +145,21 @@ Line style carries the meaning first; the color repeats it.
 | data or trained models | solid arrow | navy `#1F3B5C` | `#EDF0F3` |
 | configuration or rule | dashed arrow | purple `#6A4C93` | `#EEE9F5` |
 | weight transfer | hollow thick arrow | orange `#C25E12` | `#FBEBDD` |
-| held-out test, barrier, TSS | hatching, padlock, tick | red `#9B2C2C` | `#F7E4E4` |
+| held-out test, barrier, TSS | hatching, padlock (only here), tick | red `#9B2C2C` | `#F7E4E4` |
 | secondary category of a schematic (e.g. prokaryotic windows, reconstructed datasets) | box fill | teal `#1F7A70` | `#E0F0EE` |
 | capsule layers in architecture figures | box fill and a 1.6 outline (1.0 elsewhere), the grayscale cue | teal `#1F7A70` | `#E0F0EE` |
 | scalar feature maps in architecture figures | box fill, 1.0 outline | box line `#8C99A6` | `#EDF0F3` |
 | routing iteration | dotted curved arrow | purple `#6A4C93` | — |
-| one element traced through the layers (e.g. a receptive field) | thin outline and dotted guides, no hatching | red `#9B2C2C` | — |
+| one element traced through the layers (e.g. a receptive field) | 1.2 outline and dotted guides, no hatching; never red, which is the test role and lies on the T cells | ink `#1E2833` | — |
+| highlighted cell or row of a neutral table or lookup | box fill, outline unchanged | — | `#EDF0F3` |
+
+Layer 2 is not a categorical palette, so the `dataviz` validator does not gate
+it; line style does. Its run on 2026-12-06 explains two limits: navy is nearly
+ink (chroma 0.07), so a navy element is always an arrow, never the only cue
+for a box; and red against orange is ΔE 14.4, below the normal-vision floor of
+15, so the two meet only with their own line styles (hatching or padlock,
+hollow thick arrow). In one figure teal takes one role only; in an
+architecture figure that role is the capsule layers.
 
 ### Layer 3: entities (charts and any figure that names models)
 
@@ -174,7 +183,9 @@ Those series therefore always carry a distinct marker or a direct label.
   Model colors stay free in charts that cross sources and models.
 - **Nucleotides**, only in sequence glyphs, one-hot cells, and logos: A
   `#2CA02C`, C `#1F77B4`, G `#FF7F0E`, T `#D62728` (the logo convention of
-  `scripts/generate_graphpro_dataset_logos.py`).
+  `scripts/generate_graphpro_dataset_logos.py`). T and G sit next to the red
+  and orange roles, so no red or orange mark of Layer 2 lies on nucleotide
+  cells; the TSS tick stands above them.
 
 ### Scales
 
@@ -193,7 +204,10 @@ Those series therefore always carry a distinct marker or a direct label.
 - Color never carries meaning alone: pair it with line style, marker shape,
   hatching, or a direct label, so the figure reads in grayscale.
 - Text is ink, gray, or muted, never the series color; a colored mark next to
-  it carries the identity.
+  it carries the identity. Two exceptions: panel letters and titles are navy,
+  and in a schematic a short label that names a role's mark ("TSS", "test",
+  the routing update) may take that role's color, except orange, whose 4.3:1
+  contrast is below the 4.5:1 that text needs.
 - At most three box fills per schematic, not counting white, the panel fill,
   and the red hatching of barriers; more categories go to direct labels or
   small multiples, never to extra hues.
