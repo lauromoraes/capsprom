@@ -16787,3 +16787,35 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Code added for the release.** `run` now refuses unless a release opens `training_enabled` for the approved contract hash (the shared `recon_global.check_release`), and records the release hash in the plan; `prepare` takes the archived commit (`--code-commit`), since bioserver04 gets the code by `git archive`. A test checks the three refusals. `make check-remote`: 1,390 passed, 55 skipped.
 - **Launch.** The host was shared at launch (load about 37 on 16 threads: ten `fair.py` fits of another session and five other workers), so the release sets 6 workers at nice 10, one thread each. Run folder `/mnt/data/dprom/pgcaps_synthetic_stage_v1/`.
 - **State.** Synthetic data only; no project dataset, split, or test row is read.
+
+## R-681 · 2026-12-05 · Pilot V: launch on homegpu01 and an infrastructure failure
+
+- **Launch (R-680).** The run started on homegpu01 at 23:54:12 UTC.
+  - Code: commit `5f9c9f1`, sent as an LF git archive (1,252 files checked).
+  - Inputs: the 14 data, list, and snapshot files, matched by SHA-256.
+  - Dry check: passed. `prepare` built 30 units and excluded 8, 33, and 254 rows.
+  - Launcher: `run_pv.sh`, hash-checked, started with `setsid nohup`.
+  - Registry: entry `modeling-pilot-v-v1` in `manifests/remote_jobs.json`.
+- **Equivalence checks.** Both passed, so V0 and V3 stay reused from pilot U (C. pneumoniae, seed 42, fold 0):
+  - U0: best epoch 30, MCC 0.7906264115033665.
+  - U1: best epoch 46, MCC 0.7737305757377162.
+- **Failure.** The run stopped at 23:54:54 UTC with exit code 1.
+  - V1 C. pneumoniae seed 42 fold 0 had completed.
+  - Fold 1 stopped in its first epoch, with no state written for it.
+  - Plan state: 1 of 150 fold jobs completed.
+- **Cause.** Augmentation leaves 769 training rows in that fold, so the last batch holds one row (12 × 64 + 1). With one row, backward computes a batched outer product. PyTorch 2.13 routes that product to a native Triton kernel, which must build a helper module with a C compiler, and the host has none.
+  - Pilot U never had a one-row batch, so it never took this path.
+  - The same fold structure recurs in C. pneumoniae fold 4 (769 rows).
+- **Classification.** An infrastructure failure, not a scientific result. Under the release, no rerun happens before the owner decides (R-121 rule 1). The failure and its log stay on the host.
+- **Possible fix (pending the owner).** `TORCH_DISABLE_NATIVE_JIT=1` in the launch script turns off PyTorch's native kernel overrides, so the product runs on the standard cuBLAS path, the same one every earlier run used. No code or contract changes. `run` would then resume at fold 1; `prepare` is not repeated.
+- **State.** No process runs, and the homegpu01 GPU is idle.
+
+## R-682 · 2026-12-05 · Pilot V: resumed with native PyTorch kernels off
+
+- **Owner decision (2026-12-05, "Sim, retome").** Resume pilot V after the infrastructure failure of R-681, using the fix proposed there.
+- **Change.** `run_pv.sh` on homegpu01 now runs `run` with `TORCH_DISABLE_NATIVE_JIT=1`; nothing else changed. New script SHA-256: `bff8577041551230eecf1d74e1fad1639ae18f8eb8865c2a9825121c522e05fe`.
+  - One-row batches now compute their outer product on the standard cuBLAS path, as every earlier run did. Code, contract, release, and inputs are unchanged.
+  - Attempt 1's log and exit code stay on the host as `logs/run_pv.attempt1.log` and `logs/exit_code.attempt1` (R-121 rule 1).
+- **Resume.** Relaunched at 23:58:00 UTC with `setsid nohup`. `prepare` was skipped because the plan exists. The two checks had already passed and were not rerun; fold 0 kept its completed state.
+- **Check.** By 00:02 UTC, 12 of 150 fold jobs had completed, including C. pneumoniae folds 1 and 4, which hold the one-row batches.
+- **State.** Running; registry entry `modeling-pilot-v-v1` updated. The readout gets its own entry.

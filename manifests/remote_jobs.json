@@ -1983,6 +1983,30 @@
       "started_at_utc": "2026-12-05T23:01:11Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/g3_seed_ensemble_readout_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/modeling_pilot_v_v1/units/<unit>/jobs"
+      ],
+      "command": "./run_pv.sh (sha256 bff85770..., R-682): prepare once, then TORCH_DISABLE_NATIVE_JIT=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_modeling_pilot_v.py run --release configs/modeling_pilot_v_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/modeling_pilot_v_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "modeling-pilot-v-v1",
+      "last_checked_at_utc": "2026-12-06T00:02:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_pv.log",
+      "notes": "R-680, R-681. Pilot V, contract 0.1.0 (78591167...), release v1 (f247c933...). Code commit 5f9c9f1 sent as an LF git archive and verified (1,252 files). Six pilot R trio training files, three exclusion lists and five pinned snapshots sent by scp and matched by SHA-256; CNNProm E. coli training rows under R-674. Dry check passed. Two equivalence checks (U0, U1; C. pneumoniae s42 fold 0) then 150 V1/V2 fold jobs; no test file. Reads pilot U run folder read only. Failed at 23:54:54Z with exit code 1 (R-681): both equivalence checks passed with the expected epoch and MCC, V1 C. pneumoniae s42 fold 0 completed, and fold 1 stopped in its first epoch. Its last training batch holds one row (769 = 12 x 64 + 1), so backward has an outer-product bmm that PyTorch 2.13 routes to a Triton kernel, and Triton finds no C compiler on the host. Infrastructure failure: no rerun before the owner decides. Owner approved the resume (R-682): run_pv.sh now sets TORCH_DISABLE_NATIVE_JIT=1 (sha256 bff85770...); attempt 1 kept as logs/run_pv.attempt1.log and logs/exit_code.attempt1. Resumed at 23:58:00Z without prepare; C. pneumoniae folds 1 and 4 then completed.",
+      "remote_process_id": 11120,
+      "restarted_at_utc": "2026-12-05T23:58:00Z",
+      "result_paths": [
+        "outputs/modeling_pilot_v_v1/plan_state.json",
+        "outputs/modeling_pilot_v_v1/units/<unit>/jobs/<config>/<dataset>/fold-<k>/state.json",
+        "outputs/modeling_pilot_v_v1/mlflow.db"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-05T23:54:12Z",
+      "status": "running",
+      "working_directory": "/home/lauro/capsprom_runs/modeling_pilot_v_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
