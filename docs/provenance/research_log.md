@@ -17805,3 +17805,69 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   (1,471 passed, 56 skipped).
 - **State.** No contract changed. No test partition is read. The launch, the registry entry
   and the dry check follow and will be recorded.
+
+## R-699 · 2026-12-06 · Dynamic-routing capsule dimension pilot: contract drafted
+
+- **Request (project owner, 2026-12-06, "Quero avaliar as variações de dimensões no CapsProm com roteamento dinâmico"; "Escreva o rascunho do contrato com trio mais três datasets"; "Preencha os pendentes e registre no log e glossário").** In CapsProm with dynamic routing (G3), `output_dim` was fixed at 16 in every contract and `primary_dim` was cut to 8 to 11 by rule A (R-274); only the Efficient and SparseCapsProm models had their dimensions varied (pilot Y, R-626; the T0 dimension search, R-693).
+- **Contract.** `configs/capsprom_dynamic_dimension_pilot_v1.yaml`, version 0.1.0, status `draft_pending_owner_approval`, every gate closed. Recommended owner decisions:
+  - D1, each dataset's G3 lock with F1 and twice the lock rate (M-20a, M-20b), only the dimension axes changed;
+  - D2, d_in in {4, 6, 8, 11, 16} by d_out in {4, 8, 16, 32}, the pilot Y grid, plus the lock cell where the lock d_in is off the grid (d_in 10 on the three new datasets);
+  - D3, the pilot P trio and three datasets never used in a pilot (checked against every pilot contract): CDBProm *Streptomyces coelicolor* (4,014 training rows), iPro-MP 19 *Staphylococcus epidermidis* (3,952), iPro-MP 21 *Thermococcus kodakarensis* (5,769);
+  - D4, a mechanistic sub-grid on the trio: six cells (four corners, the lock cell, d_in 8 with d_out 4) by vote scaling {none, F1} by routing iterations {1, 3, 5}, without F1 at the lock rate;
+  - D5, seeds 42 to 44 on the five inner folds with the G3 epoch rule; D6, the RTX 3060 of bioserver03 after the jobs already queued there; D7, readings fixed before execution, no promotion.
+- **Size.** 1,845 main-grid fits and 1,440 sub-grid fits (conditions equal to a main-grid cell are not rerun: 6 of 36 for C. pneumoniae and E. coli; none for P. putida, whose lock uses 2 routing iterations), 3,285 in all; about 25 to 40 h, rough, from the G3 refit v2 epoch stage (1,800 fits in 14.3 h on bioserver03).
+- **Instrumentation.** Margin-loss terms and per-block gradient norms per epoch; at the best and final checkpoints, class-capsule pre-squash norm, length, saturated and dead shares, coupling entropy and convergence per routing iteration, vote norms, and inactive primary capsules; per fit, start of learning, degenerate fit (M-20f), parameters, time, and memory.
+- **Hypotheses and readings (predeclared).** H1 saturation grows with N·d_in/d_out and F1 removes the N dependence; H2 d_out 4 loses and d_out 32 does not gain beyond delta; H3 a cell with d_in below 8 stays within 0.01 of the lock cell with fewer parameters; H4 more routing iterations raise saturation at small d_out; H5 late start and collapse share a cause predicted by early saturation. A G3 dimension search is drafted only if a parsimony region appears in at least four of the six datasets, two of them new, with no more collapse than the lock cell. A mixed model, a mediation reading of saturation, degenerate-fit rates, and trio against new-dataset agreement are descriptive.
+- **Test.** `tests/test_capsprom_dynamic_dimension_pilot_v1.py` checks the pins, that the new datasets appear in no other pilot contract, the lock and training-row figures against their records, the fit counts against the grid, and the closed gates.
+- **Pending.** Owner approval of D1 to D7; the code (an `output_dim` axis in the CapsProm path of the G3 fit, a vote-scaling override for the sub-grid, the instrumentation, a resumable runner); an authorized release.
+- **State.** No dataset, split, model, or run changed. No test partition was read.
+
+## R-729 · 2026-12-06 · Dynamic-routing capsule dimension pilot: design approved
+
+The owner approved the recommended decisions D1 to D7 of the draft of R-699 ("Aprovo D1 a D7"). `configs/capsprom_dynamic_dimension_pilot_v1.yaml` moves to version 0.2.0, status `draft_design_approved_execution_blocked`, with `owner_pilot_approval` true; training and test evaluation stay disabled. Nothing in the design changed: 3,285 inner-fold fits on bioserver03, seeds 42 to 44, test partitions never read. Pending: the code listed in the contract with its tests, then an owner-authorized bounded release naming the commit and the bioserver03 snapshot. The test now checks the approved status and gates.
+
+## R-746 · 2026-12-06 · Dynamic-routing capsule dimension pilot: runner and instrumentation
+
+The owner asked for the pilot code ("Implemente o código do piloto"). `src/capsprom/dynamic_dimension_pilot.py` and `scripts/run_dynamic_dimension_pilot.py` (prepare, run, measure, decide) implement `configs/capsprom_dynamic_dimension_pilot_v1.yaml` through the pilot Q machinery: plan, unit runner, queue, and release gate. Each fold job is a G3 `ReconFit` over the contract-v2 materialized training file. The plan is rewritten atomically after each fold.
+
+- **Arms.** An arm is named `i{d_in}-o{d_out}-{f1|nf1}-r{iterations}`. It is the dataset's G3 lock with `primary_dim`, `output_dim` and `routing_iterations` replaced.
+  - `f1` means vote scaling `inverse_sqrt` at twice the lock rate.
+  - `nf1` means vote scaling `none` at the lock rate, and exists in the sub-grid only.
+  - The model already had both `output_dim` and the vote-scaling switch, so no model code changed.
+  - `adjust_for` refuses any starting model other than the locked CapsProm without F1.
+- **Loader checks.** `load_pilot` checks:
+  - the four pins;
+  - that every lock is without F1;
+  - that the lock cell's parameter count equals the lock record (all six datasets match);
+  - that the grid gives the contract's 3,285 fits: 50, 50 and 56 arms on the trio and 21 on each new dataset, times 3 seeds and 5 folds.
+- **Per-epoch instrumentation.** `Probe` is attached through the new optional `neural_training.EPOCH_PROBE` context variable. It records:
+  - the margin-loss presence and absence terms per training row;
+  - the root mean square over batches of the gradient norm of the stem, primary-capsule and vote blocks;
+  - the saturated (above 0.95) and dead (below 0.05) class-capsule shares on each epoch's validation pass.
+
+  Without a probe set, the training loop, its state and its contract hash are unchanged. Every fold job also writes `timing.json` (pilot Y `TimedFit`).
+- **Checkpoint measures.** `measure` writes `measures.json` in each fold job from the best and the final checkpoint, on its validation rows. It covers:
+  - class-capsule pre-squash norm, length, saturated and dead shares;
+  - routing-coupling entropy per iteration (normalized by log J), mean largest coupling, and the change between the last two iterations;
+  - mean vote norm;
+  - primary-capsule length quantiles and the share of primary capsules inactive (length below 0.05) on every row.
+
+  The routing is replayed from the recorded primary capsules and checked against the model's output.
+- **Readings.** `decide` applies the contract's readings:
+  - the per-cell median paired difference against the lock cell;
+  - the parsimony region;
+  - the search-worth-a-contract rule, with the collapse condition;
+  - degenerate-fit rates;
+  - trio-versus-new sign agreement;
+  - the mediation readings: collapse AUC of the saturated share at the best checkpoint and over the first five epochs, and the Spearman correlation of the early saturated share with the start-of-learning epoch (never counted as epochs completed + 1).
+
+  The linear mixed model of the readings is not implemented, because statsmodels is not installed. It is left for the readout, which runs after the training.
+
+`tests/test_dynamic_dimension_pilot.py` covers:
+- the contract and its arm counts;
+- `adjust_for` on an `nf1` and an `f1` corner;
+- the two extreme corners (`i4-o4-f1-r1`, `i16-o32-nf1-r5`) trained for two epochs on a tiny dataset, with finite probe rows and checkpoint measures;
+- `decide` on a synthetic plan, with and without a collapsing new dataset;
+- the rank statistics.
+
+The contract's pending list keeps only the bounded release.

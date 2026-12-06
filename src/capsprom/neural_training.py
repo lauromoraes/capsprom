@@ -7,6 +7,7 @@ import random
 import tempfile
 import hashlib
 import json
+from contextvars import ContextVar
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Sequence
@@ -502,6 +503,11 @@ def predict_cnnprom_checkpoint(
     return scores.cpu().numpy(), predictions.cpu().numpy()
 
 
+# An object with attach(model) and epoch() -> dict, set only by a pilot that instruments its fits
+# (capsprom.dynamic_dimension_pilot, R-746); epoch() adds its keys to the epoch's history row.
+EPOCH_PROBE: ContextVar[Any] = ContextVar("EPOCH_PROBE", default=None)
+
+
 def _run_training_tensors(
     train_features: Tensor,
     train_targets: Tensor,
@@ -558,6 +564,9 @@ def _run_training_tensors(
         torch.set_rng_state(latest["torch_rng_state"].cpu())
         start_epoch = int(latest["epoch"]) + 1
 
+    probe = EPOCH_PROBE.get()
+    if probe is not None:
+        probe.attach(model)
     for epoch in range(start_epoch, config.maximum_epochs + 1):
         epoch_learning_rate = float(optimizer.param_groups[0]["lr"])
         training_loss = _train_epoch(
@@ -571,6 +580,7 @@ def _run_training_tensors(
                 "learning_rate": epoch_learning_rate,
                 "training_loss": training_loss / len(train_targets),
                 **validation_metrics,
+                **(probe.epoch() if probe is not None else {}),
             }
         )
         validation_loss = float(validation_metrics["validation_loss"])

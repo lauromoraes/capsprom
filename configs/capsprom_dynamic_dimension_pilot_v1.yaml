@@ -1,0 +1,162 @@
+# Pilot contract: capsule dimensions of CapsProm with dynamic routing (the G3 model). A descriptive
+# factorial screen, in the form of pilot Y (configs/modeling_pilot_y_v1.yaml, R-626), of the
+# primary-capsule dimension d_in and the class-capsule dimension d_out at each dataset's G3 lock,
+# with F1 and twice the lock rate (M-20), plus a mechanistic sub-grid on vote scaling and routing
+# iterations, and instrumentation of the squash, the routing, the votes, and the gradients. It
+# chooses no lock and changes no contract: it decides whether a G3 search with dimension axes is
+# worth a contract, and which training and architecture levers the other experiments should test.
+# The owner approved D1 to D7 (R-729); training and test gates stay closed until a bounded release.
+# tests/test_capsprom_dynamic_dimension_pilot_v1.py checks the pins, the grid, and the gates.
+pilot:
+  name: capsprom-dynamic-dimension-pilot-v1
+  version: 0.2.0
+  status: draft_design_approved_execution_blocked
+  drafted_on: '2026-12-06'
+  design_approved_on: '2026-12-06'
+  approved_by: project_owner
+  approval_log: R-729
+  research_log: R-699, R-729, R-746
+  setting: local
+  confirmatory_use_enabled: false
+  purpose: >-
+    exploratory; how do d_in and d_out shape inner-fold validation MCC, collapse, start of
+    learning, and class-capsule saturation in CapsProm with dynamic routing under F1, and do vote
+    scaling and routing iterations explain the pattern
+  owner_decisions:  # approved by the owner (R-729)
+    D1: model; each dataset's G3 local lock (R-280 record), with F1 (vote_scaling inverse_sqrt) and twice the lock learning rate as M-20a and M-20b require; only the axes below change
+    D2: main grid; d_in in {4, 6, 8, 11, 16} x d_out in {4, 8, 16, 32}, 20 cells, the pilot Y grid, plus the lock cell (lock d_in, d_out 16) where the lock d_in is off the grid
+    D3: datasets; the pilot P trio plus three datasets never used in a pilot, chosen for organism and composition (high-GC actinobacterium, low-GC firmicute, archaeon)
+    D4: mechanistic sub-grid; six cells (the four corners, the lock cell, d_in 8 with d_out 4) x vote scaling {none, F1} x routing iterations {1, 3, 5}, on the trio only
+    D5: seeds 42, 43, 44 on the five inner folds; the epoch rule of the G3 study (maximum 50, patience 15)
+    D6: host bioserver03 (RTX 3060), queued after the jobs already queued there; CPU-only diagnostics on bioserver04 for the trio only (RegulonDB rule)
+    D7: readings below fixed before execution; nothing promotes a model
+  forking_paths_note: >-
+    the grid, the hypotheses, and three of the six datasets were chosen after pilots Q, S, T, Y and
+    the T0 dimension search on the trio; the three new datasets carry the out-of-sample reading,
+    and agreement between the trio and them is reported, not assumed
+  axis_parity: >-
+    declared break: the G3 frozen space fixes output_dim at 16 and primary_dim at 8 to 11 (rule A,
+    R-274); this pilot varies both at fixed other axes, so no cell is a G3 lock except the lock cell
+
+inherits:  # pinned by the test
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  pilot_y_contract: configs/modeling_pilot_y_v1.yaml
+  pilot_y_contract_sha256: 05ad227cba603b5a8426f4689f1be2038e2bc747adc9c7019b1f58253d66bc3e
+
+data:
+  trio:  # the pilot P datasets
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  new:  # never used in a pilot (checked against every pilot contract on 2026-12-06)
+    - cdbprom-streptomyces-coelicolor.orig-common-v1  # high-GC actinobacterium
+    - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1  # low-GC firmicute
+    - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1  # archaeon
+  training_rows:  # contract-v2 materialized training files (positives + negatives), materialization record
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: 646  # 323 + 323
+    cnnprom-ecoli-sigma70.orig-common-v1: 3071  # 671 + 2400
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: 16477  # 5486 + 10991
+    cdbprom-streptomyces-coelicolor.orig-common-v1: 4014  # 1931 + 2083
+    ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1: 3952  # 1317 + 2635
+    ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1: 5769  # 1915 + 3854
+  g3_locks:  # from the lock record: d_in, routing iterations, trainable parameters (without F1, which adds none)
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1: {primary_dim: 11, routing_iterations: 3, parameters: 818479}
+    cnnprom-ecoli-sigma70.orig-common-v1: {primary_dim: 8, routing_iterations: 3, parameters: 1172096}
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {primary_dim: 8, routing_iterations: 2, parameters: 1294456}
+    cdbprom-streptomyces-coelicolor.orig-common-v1: {primary_dim: 10, routing_iterations: 3, parameters: 735596}
+    ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1: {primary_dim: 10, routing_iterations: 3, parameters: 585472}
+    ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1: {primary_dim: 10, routing_iterations: 3, parameters: 612940}
+  inner_folds: [0, 1, 2, 3, 4]
+  files: the contract-v2 materialized training file and fold manifest of each dataset, checked against the materialization record
+  test_partitions_read: false
+  regulondb_limit: only CNNProm E. coli training-partition rows on bioserver03 (R-152, R-172, R-175), never an acquired RegulonDB file
+
+design:
+  base: the G3 lock of each dataset; every axis but the varied ones from the lock record
+  fixed_changes: [vote_scaling inverse_sqrt (F1), learning rate twice the lock rate]
+  main_grid:
+    primary_dims: [4, 6, 8, 11, 16]
+    output_dims: [4, 8, 16, 32]
+    datasets: trio and new
+    cells: 20
+    lock_cell: (lock d_in, d_out 16) at the lock's routing iterations; on the grid for the trio (d_in 11, 8, 8), added for the new datasets (d_in 10), so 21 cells there
+  mechanistic_subgrid:
+    cells: [[4, 4], [4, 32], [16, 4], [16, 32], [lock, 16], [8, 4]]  # [d_in, d_out]; 'lock' is the dataset's lock d_in
+    vote_scaling: [none, inverse_sqrt]
+    routing_iterations: [1, 3, 5]
+    datasets: trio
+    learning_rate_without_F1: the lock rate (the published pairing; M-20b ties the doubled rate to F1)
+    note: >-
+      a condition equal to a main-grid cell (F1 at the lock's routing iterations) is not rerun: 6 of 36
+      per dataset for C. pneumoniae and E. coli (3 iterations); none for P. putida, whose lock uses 2
+  seeds: [42, 43, 44]
+  epoch_rule: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  fits:
+    main_grid: 1845  # (20 x 3 + 21 x 3) cells x 3 seeds x 5 folds
+    mechanistic_subgrid: 1440  # (30 + 30 + 36) conditions x 3 seeds x 5 folds
+    total: 3285
+  cost_estimate: >-
+    about 25 to 40 h on the RTX 3060 of bioserver03, rough: the G3 refit v2 epoch stage ran 1,800
+    inner fits at the locks under F1 there in 14.3 h (about 29 s per fit over the 36 datasets); the
+    corners at d_in 16 and d_out 32 have larger vote tensors, and P. putida is the largest set
+
+instrumentation:  # each fit; cheap per-epoch records go to state.json, checkpoint measures to a separate file
+  per_epoch:
+    - training loss and its margin-loss terms (presence m+ and absence m-) separately
+    - validation MCC and effective learning rate
+    - gradient norms per block (stem, primary capsules, vote matrices W_ij)
+  best_and_final_checkpoint_on_validation_rows:
+    - class capsules; pre-squash norm, length, share of lengths above 0.95 (saturated) and below 0.05 (dead), per class
+    - routing; entropy of the coupling coefficients c_ij at each iteration, the largest coupling, and its change between the last two iterations
+    - votes and primary capsules; vote norm, primary-capsule length distribution, share of primary capsules inactive on every row
+  per_fit: [start-of-learning epoch (first epoch with validation MCC at or above 0.1), best epoch, epochs completed, degenerate fit (best validation MCC below 0.05), trainable parameters, seconds per epoch, peak GPU memory]
+
+hypotheses:  # predeclared; each reading below names the measure that tests it
+  H1: the saturated share grows with N x d_in / d_out, and F1 removes its dependence on N
+  H2: d_out 4 lowers MCC against d_out 16; d_out 32 does not raise it beyond delta
+  H3: under F1 some cell with d_in below 8 stays within delta of the lock cell with fewer parameters
+  H4: more routing iterations raise the saturated share where d_out is small
+  H5: late start and collapse share a cause; the saturated share in the first five epochs predicts both
+
+readings:  # nothing here promotes a model
+  delta_mcc: 0.01
+  cell_estimate: per (dataset, cell), the median over seeds of the five-fold mean best validation MCC, paired by seed with the lock cell (d_in of the lock, d_out 16)
+  parsimony_region: cells whose median difference is at least -delta and whose parameter count is below the lock's; reported per dataset, separately for the trio and the new datasets
+  search_worth_a_contract: >-
+    a parsimony region in at least four of the six datasets, at least two of them new, and no
+    collapse rate above that of the lock cell inside the region; only then is a G3 search with
+    dimension axes drafted, on its own contract
+  model: a linear mixed model of the five-fold mean MCC on log d_in, log d_out, log N, F1, and routing iterations, with the dataset as a random effect; descriptive, with intervals
+  mediation: whether the saturated share explains the collapse indicator across fits (AUC), and whether its first-five-epoch value predicts late start (H5)
+  degenerate_fits: rate per (dataset, cell) and per sub-grid condition (M-20f), next to every difference
+  agreement: the sign of each cell's difference in the trio against the new datasets
+  scores_reported_as_performance: never
+  fixed_before_execution: true
+
+guides:  # which later decision each outcome informs; none is taken by this pilot
+  - H3 holds -> a G3 dimension search contract, revisiting rule A (R-274) and the CNN parameter matching (G2a, rule D3)
+  - H1 fails (saturation under F1) -> alternatives to F1 or to the squash, and margins tied to d_out, as their own pilot
+  - H5 holds -> the early saturated share as a diagnostic in searches and in the M-20f reporting
+  - H4 holds -> routing iterations fixed or searched by d_out
+  - late start concentrated in some cells -> the epoch rule by region of the space
+  - the doubled rate failing away from the lock dimensions -> M-20b scoped to lock dimensions, or the rate as an axis
+
+code_needed:
+  - an output_dim axis in the CapsProm engine path of the G3 fit (today fixed at 16 in model_contract and CapsPromSearchSpace), used only by this pilot
+  - a vote_scaling override for the sub-grid's none condition, refused anywhere else
+  - the instrumentation above, reusing the norm hooks of capsprom.modeling_pilot_y; coupling entropy and per-block gradient norms are new
+  - a runner in the form of capsprom.modeling_pilot_q (plan, unit runner, queue, decide), resumable, with the plan rewritten atomically after each fold
+  - tests on synthetic data; the grid corners build, count as built, and score finite values
+
+pending:  # the code above is in src/capsprom/dynamic_dimension_pilot.py and scripts/run_dynamic_dimension_pilot.py (R-746)
+  - an owner-authorized bounded release naming the commit and the bioserver03 snapshot
+
+execution_gates:
+  owner_pilot_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false
