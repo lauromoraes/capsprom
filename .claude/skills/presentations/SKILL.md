@@ -95,7 +95,11 @@ Do the steps in order; the first three produce text, not slides.
 - Numbers match the thesis and result files, rounded to what the argument needs, with
   consistent decimals.
 - Colour follows the entity (thesis Layer 3); reserved colours keep their role; never
-  colour alone - pair it with a label, marker or position.
+  colour alone - pair it with a label, marker or position. From the spec's Color
+  section: orange is tuned CapsProm (charts) or weight transfer, never an input or a
+  highlight; red is the held-out test, a barrier or the TSS; no text in orange; a
+  traced element is an ink outline with dotted guides; neutral highlights use
+  `figlgray`.
 - Nothing appears on a slide that the speaker will not mention.
 
 ## Final checklist

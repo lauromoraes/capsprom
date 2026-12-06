@@ -120,7 +120,7 @@
             \fill[modelcapsprom] (\f, \a) circle (1.4mm);
             \node[fig label, below] at (\f, 0.6) {\f};
           }
-          \node[fig label, text=modelcapsprom, above] at (4, 0.85) {Model A};
+          \node[fig label, above] at (4, 0.85) {Model A};% no orange text (contrast)
           \node[fig label, text=figgray, below] at (4, 0.705) {Model B};
           \node[fig note, below] at (3, 0.57) {fold};
           \node[fig note, rotate=90, above] at (-0.2, 0.75) {MCC};
@@ -158,7 +158,7 @@
 \begin{frame}{Homology grouping removes the near-duplicate pairs}
   \centering
   \begin{tikzpicture}[x=10mm, y=10mm]
-    \foreach \x/\lbl/\h/\c in {0/Before/4.0/figboxline, 7/After/0.3/modelcapsprom} {
+    \foreach \x/\lbl/\h/\c in {0/Before/4.0/figboxline, 7/After/0.3/fignavy} {
       \draw[figgray, line width=0.8pt] (\x, 0) -- (\x+5, 0);
       \fill[\c] (\x+1.5, 0) rectangle (\x+3.5, \h);
       \node[fig label, above] at (\x+2.5, \h) {\h\,\%};
@@ -202,7 +202,7 @@
     \toprule
     Model & MCC & AUROC \\
     \midrule
-    \rowcolor{figlorange} Model A & 0.78 & 0.91 \\
+    \rowcolor{figlgray} Model A & 0.78 & 0.91 \\
     Model B & 0.71 & 0.88 \\
     Model C & 0.66 & 0.85 \\
     \bottomrule

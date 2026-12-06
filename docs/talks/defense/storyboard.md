@@ -4,9 +4,11 @@
 
 - **Question**: does a capsule network tuned per dataset predict promoters better than
   CNNProm when both are trained and tested under a leakage-controlled protocol?
-- **Audience**: PhD examining committee (machine learning and bioinformatics);
-  scientific room that checks method, uncertainty and data provenance, but must follow
-  the argument in one pass.
+- **Audience**: PhD examining committee of computer scientists and bioinformaticians
+  trained in biology; a scientific room that checks method, uncertainty and data
+  provenance, but must follow the argument in one pass. Each side's terms are defined
+  for the other on the slide or aloud (MCC on slide 6, σ⁷⁰ boxes on slide 3); the
+  question rehearsal is in `qa_rehearsal.md`.
 - **Context**: thesis defense, 50 minutes plus questions; language English.
 - **Stakes**: high; the committee judges rigour and contribution.
 
