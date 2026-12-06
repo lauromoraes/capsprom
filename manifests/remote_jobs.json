@@ -2092,6 +2092,30 @@
       "started_at_utc": null,
       "status": "queued",
       "working_directory": "/mnt/nupeb/dprom/capsprom_primary_scale_pilot_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1/outputs/efficient_capsprom_readout_v1/units"
+      ],
+      "command": "logs/run_readout.sh (sha256 27cb55b4...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_efficient_readout.py run --release configs/efficient_capsprom_readout_v1_release_v1.yaml --device cuda > logs/readout.log",
+      "configuration": "configs/efficient_capsprom_readout_v1_release_v1.yaml",
+      "configuration_sha256": "9e7925066386140ff130589ea4ae62aafc18314686413c55f849a54c078abd69",
+      "exit_code_path": "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1/logs/exit_code_readout",
+      "job_id": "efficient-capsprom-readout-v1",
+      "last_checked_at_utc": "2026-12-06T22:58:03Z",
+      "launcher": "nohup_setsid",
+      "log_path": "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1/logs/readout.log",
+      "notes": "R-453, R-455, R-748. Readout of the Efficient CapsProm local study: arm E (the rule-B S2g locks) refit on seeds 42-44 x 5 inner folds of the three pilot-P datasets, 45 fits, compared on the workstation with the Q0 units of pilot Q v2. Code 0eb5857 as an LF git archive (SNAPSHOT_COMMIT). New run folder (R3 of the release): the search run folder was absent at 22:35Z. The six contract-v2 training files and fold manifests sent from the workstation, sha256sum -c OK (logs/data.sha256); no test file; E. coli training rows only (R-357). Dry check (logs/dry_check.txt): prepare wrote plan_state.json (f1adf82e..., 9 units, arm E) and run refused without the release. Rough 45-60 min. Must not share the homegpu01 GPU.",
+      "progress": "started; 0 of 45 fold jobs at registration",
+      "remote_process_id": 1317,
+      "result_paths": [
+        "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1/outputs/efficient_capsprom_readout_v1/plan_state.json",
+        "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1/outputs/efficient_capsprom_readout_v1/mlflow.db"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-06T22:57:43Z",
+      "status": "running",
+      "working_directory": "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
