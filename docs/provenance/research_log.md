@@ -17067,3 +17067,38 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Open questions (in the contract).** 1. Corrections together (recommended) or one arm each. 2. Pairwise agreement between types: not in v2 (recommended). 3. Bounding the C10 gain: not in v2 (recommended). 4. Reuse of the v1 PG1 fits (recommended). 5. A one-seed, 10-epoch CPU probe of PG2v2 on bioserver04 before the 20 fits, to see whether Δ moves (recommended). 6. Ten seeds, as v1 (recommended).
 - **Not yet.** The v2 arms in code, the equivalence check, the per-epoch geometry trace, tests, the release.
 - **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
+
+## R-669 · 2026-12-05 · Motif-capsule prototype: top-k pose pooling before class routing
+
+- **Request (project owner, in a forked side chat, 2026-12-05, "Testar top-k da pose no lugar do máximo", then "Sim, enviar para a sessão original").** Follow-up of the max-pose class layer of R-654; the side chat ran it and this session logs it.
+- **Run.** The max-pose arm of R-654 (window 9, dilation 4, `nonlinearity="exp"`, softmax, no position factor; synthetic spacing benchmark of R-346; seeds 0 to 2, 15 epochs, Adam 0.01; workstation CPU in WSL) with the k longest poses of each motif type in place of the longest one; the 4k poses route (3 iterations) to the 2 class capsules, with one vote matrix per motif type shared over its k poses, so the parameter count does not depend on k. Script and results: `outputs/motif_spacing_benchmark_v1/diagnosis/topk.py` (SHA-256 `8008d309…`) and `topk.jsonl` (not committed).
+- **Validation accuracy (seeds 0, 1, 2).** k = 1 (R-654): 0.981, 0.991, 0.985. k = 2: 0.976, 0.988, 0.968. k = 4: 0.500, 0.498, 0.500. k = 8: 0.500, 0.500, 0.500.
+- **Reading (not measured).** The planted pair sits at one or two positions per row; from k = 4 on, background poses enter routing with the same starting coupling and dilute the signal, so training never leaves chance. The drop is abrupt, not gradual, like the collapse of R-617, and matches the dilution reading of R-623 and R-652. Selection has to be very sparse on this task (k ≤ 2); the right k on real promoters may differ. Not tested: k = 3, top-4 with the shortcut of R-654, poses weighted by their length.
+- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
+
+## R-703 · 2026-12-06 · Motif-capsule prototype: fair comparison of class layers over the dilated motif layer
+
+- **Request (project owner, 2026-12-05, "Sim, commitar e rodar a comparação justa").** Compare, under one protocol, the class layers that learned on the dilated motif layer (R-621, R-644, R-654) against the max-plus-linear split test and a plain CNN, and test whether the motif-layer nonlinearity explains the C10 failure of R-654.
+- **Run.** Synthetic spacing benchmark of R-346 (3,000 training rows, seed 1; 1,000 validation rows, seed 2); motif layer with window 9 and dilation 4 (38 nt); Adam 0.01, batch 128, the same batch order per seed for every arm; seeds 0 to 9, 60 epochs; validation accuracy each epoch, read at epoch 60, no epoch chosen. Eight arms: max over positions of the motif lengths plus a linear layer (R-621), with the Hinton squash and with `exp_squash`; max pose per motif type routed to the class capsules (R-654), with both; the built-in class layer with `gain_init=0` plus the max-length shortcut (R-654), `exp_squash`, also scored with the shortcut switched off; C10 (R-644), with both; the CNN control of R-617 (38-nt receptive field). 80 fits on bioserver04, one thread each, code `aeb6cce` plus `fair.py` (SHA-256 `f087ed35…`), launcher `fair_launch.sh` (`ddb2cdaf…`), exit code 0. Parameter counts are those that receive a gradient. Script and traces: `outputs/motif_spacing_benchmark_v1/diagnosis/fair/` (not committed).
+- **Result.** A fit counts as learned above 0.8 at epoch 60; the interval is the Wilson 95 % interval of the learned share.
+
+  | Arm | Parameters | Learned | 95 % interval | Median accuracy of learned fits (range) | First epoch above 0.8 (median) |
+  |---|---|---|---|---|---|
+  | Max + linear, squash | 10,165 | 10 of 10 | 0.72–1.00 | 0.994 (0.991–0.997) | 3 |
+  | Max + linear, exp | 10,165 | 10 of 10 | 0.72–1.00 | 0.994 (0.970–0.997) | 2 |
+  | Max pose routing, squash | 10,673 | 10 of 10 | 0.72–1.00 | 0.992 (0.965–0.997) | 3.5 |
+  | Max pose routing, exp | 10,673 | 10 of 10 | 0.72–1.00 | 0.990 (0.970–0.995) | 4 |
+  | Shortcut, exp | 11,032 | 10 of 10 | 0.72–1.00 | 0.997 (0.994–1.000) | 4 |
+  | C10, squash | 11,045 | 9 of 10 | 0.60–0.98 | 0.989 (0.904–0.993) | 6 |
+  | C10, exp | 11,045 | 1 of 10 | 0.02–0.40 | 0.857 | 35 |
+  | CNN control | 8,881 | 10 of 10 | 0.72–1.00 | 0.968 (0.907–0.987) | 2 |
+
+  - With the shortcut switched off at evaluation, the trained capsule class layer alone scores 0.989 to 0.998 in all ten seeds.
+  - C10 with the squash reproduces R-644 seed for seed (same accuracies and first epochs; seed 3 at chance). C10 with `exp_squash` stays at chance (loss log 2) in nine seeds; seed 9 leaves chance at epoch 35.
+- **Reading.**
+  - Capsule routing as the decision layer works when each motif type enters with its strongest pose: max-pose routing learns in every seed with either nonlinearity and matches max plus linear within about 0.005, which is the scale of the validation standard error near 0.99 (about 0.003). It buys no accuracy on this task, but it costs no stability either.
+  - The built-in class layer pooled over all motif capsules is not broken: bootstrapped by the shortcut, it learns and then classifies alone at 0.99 or more. This supports hypothesis 3 of R-617 (no early gradient) over a defect of the pooling itself; the order in which the layers learn was not measured.
+  - The C10 failure of R-654 comes from the motif-layer nonlinearity: with `exp_squash` C10 fails in 9 of 10 seeds, with the squash in 1 of 10. Why `exp_squash` breaks this head was not measured.
+  - The CNN control learns in every seed but ends about 0.025 lower than the motif-capsule arms at 13 % fewer parameters; parameters were compared as built, not matched.
+  - With ten seeds, a learned share of 10 of 10 still allows a failure rate of up to 28 %; the stability ranking among the 10-of-10 arms is not resolved.
+- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
