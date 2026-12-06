@@ -1953,16 +1953,16 @@
       "job_id": "capsprom-g3-local-final-v3-epochs",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_epochs.log",
-      "notes": "R-635, R-640, R-668, R-671. G3 refit v3 epoch selection (F1, twice the lock rate, SB2), 1,800 inner fits, release d33d5fa9... (LF). Code 1e294b7 as an LF git archive (4b1eb08b...), 1,241 files hashed (snapshot.sha256). The 72 contract-v2 training files and 36 search ledgers copied from the v2 run folder and verified against its copied.sha256; the three pinned readouts copied and matched (stem df0633e7..., F1 rate 04ebc213..., symmetry 5df7a9b9..., the last sent from the workstation). Dry check passed (logs/dry_check.txt): load_final_stage with ledgers checked, the release opens epoch_selection_enabled, the command without --release is refused. Launcher run_g3v3_epochs.sh 7cd2e0ad.... Starts after the T0 search exits with code zero. Queued on bioserver03 by the host-side chain /mnt/nupeb/dprom/ops/chain_b3.sh (2c402f4c..., started 2026-12-05T23:34:56Z, PID 25676, boot-time resume row chain-b3; log ops/chain_b3.log): it waits for sparse-content-stage2-v1 to exit with code zero, then starts this job when the RTX 3060 is free; any non-zero exit stops the queue. started_at_utc and remote_process_id are filled when the chain starts the job.",
-      "remote_process_id": null,
+      "notes": "R-635, R-640, R-668, R-671. G3 refit v3 epoch selection (F1, twice the lock rate, SB2), 1,800 inner fits, release d33d5fa9... (LF). Code 1e294b7 as an LF git archive (4b1eb08b...), 1,241 files hashed (snapshot.sha256). The 72 contract-v2 training files and 36 search ledgers copied from the v2 run folder and verified against its copied.sha256; the three pinned readouts copied and matched (stem df0633e7..., F1 rate 04ebc213..., symmetry 5df7a9b9..., the last sent from the workstation). Dry check passed (logs/dry_check.txt): load_final_stage with ledgers checked, the release opens epoch_selection_enabled, the command without --release is refused. Launcher run_g3v3_epochs.sh 7cd2e0ad.... Starts after the T0 search exits with code zero. Queued on bioserver03 by the host-side chain /mnt/nupeb/dprom/ops/chain_b3.sh (2c402f4c..., started 2026-12-05T23:34:56Z, PID 25676, boot-time resume row chain-b3; log ops/chain_b3.log): it waits for sparse-content-stage2-v1 to exit with code zero, then starts this job when the RTX 3060 is free; any non-zero exit stops the queue. started_at_utc and remote_process_id are filled when the chain starts the job. Started by the chain at 2026-12-06T08:49:59Z after the T0 search exited 0 (08:49:59Z); python PID 31959 (recorded by the monitor session from ops/chain_b3.log and pgrep).",
+      "remote_process_id": 31959,
       "result_paths": [
         "outputs/capsprom_g3_local_final_v3/plan_state.json",
         "outputs/capsprom_g3_local_final_v3/epochs/",
         "outputs/capsprom_g3_local_final_v3/mlflow.db"
       ],
       "server": "bioserver03",
-      "started_at_utc": null,
-      "status": "queued",
+      "started_at_utc": "2026-12-06T08:49:59Z",
+      "status": "running",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3"
     },
     {
