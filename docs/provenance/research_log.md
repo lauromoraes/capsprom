@@ -17167,3 +17167,53 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Queue.** Waiter `/mnt/nupeb/dprom/ops/chain_s3.sh` (`d7a7ecee…`), started 2026-12-06T14:10:36Z (PID 37295), boot-time resume row `chain-s3` (backup `resume_jobs.tsv.bak-chain-s3`). It waits for `chain_t0r.sh` to exit with code zero (G3 refit v3 epoch stage, then pilot Z, then the T0 dimension readout), runs the GPU dry check when the RTX 3060 is free (`logs/gpu_check_s3.py`, `b6764e82…`: CUDA, peak memory of the four corners at batch 64, below 90 % of the card), adds the resume row of the search, and starts `run_py.sh` (`b1dc5c2e…`). Any non-zero exit stops the queue for the owner.
 - **Registry.** `sparse-capsprom-search-study-v1` in `manifests/remote_jobs.json`, status `queued`.
 - **State.** No dataset, split, contract, or result changed. No test partition was read.
+
+## R-712 · 2026-12-06 · Confident-learning diagnosis repeated with S2c out-of-fold scores
+
+- **Request.** The owner asked to repeat the label diagnosis of R-454 (F-227) and R-484
+  (F-228) with neural out-of-fold scores from the cosine-logit routing arm (S2c).
+- **Scope.** iPro-MP 15 *P. putida* and CDBProm *C. pneumoniae* (a mid-MCC control), the two
+  pilot S v3 datasets allowed on bioserver04.
+  - CNNProm *E. coli* σ70 is RegulonDB-derived and stays off bioserver04 (R-415).
+  - iPro-MP 02, 10 and 17 have no S2c fits.
+- **Method (exploratory, outside any contract; training partition only, no test file).**
+  - **Files.** The 30 S2c `best.pt` checkpoints of pilot S v3 (2 datasets × seeds 42 to 44 ×
+    5 folds) were copied from the bioserver03 run folder to `/mnt/data/dprom/diag_s2c_oof`
+    on bioserver04. The snapshot code (`d4d710a`) and the two datasets' contract-v2 training
+    files were copied with them, but not the E. coli files. The plan `plan_state.json`
+    (`4e270a65…`) was checked, and every training file was checked against its hash in the
+    plan.
+  - **Scores.** Each checkpoint scored its own inner validation fold. The score is
+    a_1 / (a_0 + a_1). Every fold MCC at the argmax decision equals the plan's
+    `best_validation_mcc` (largest difference 0), and every checkpoint epoch equals the
+    plan's best epoch.
+  - **Confident learning.** The score is the mean over the three seeds. The thresholds are
+    those of R-454, compared with the LR + XGBoost suspects of R-454 recomputed on the same
+    rows.
+  - **−10 box.** The ratio of the exact `TAnnnT` rate at −12 against the negatives, as in
+    R-484.
+  - The scripts stayed in the session scratchpad: `s2c_oof.py` and `s2c_cl.py`.
+- **Result.**
+
+  | | *P. putida* | *C. pneumoniae* |
+  |---|---|---|
+  | S2c OOF MCC (seed-mean score) | 0.392 | 0.774 |
+  | Suspect positives, S2c / LR + XGBoost | 26.5% / 23.5% | 3.1% / 3.1% |
+  | Suspect negatives, S2c | 12.0% (intergenic 13.0%, CDS 11.1%) | 5.3% (downstream) |
+  | S2c suspects also LR + XGBoost suspects | 69% (Jaccard 0.58) | 50% (Jaccard 0.33) |
+  | −10 box at −12, suspect / non-suspect positives | 1.33 / 0.96 | 0 / 18.9 |
+
+- **Finding F-229.** A neural model of another family reproduces the confident-learning
+  pattern of the linear baselines.
+  - In *P. putida* the suspect rate is similar, and most suspects are shared with the
+    linear baselines.
+  - The S2c scores recover no −10 box signal: no group of *P. putida* positives carries it
+    (F-228).
+  - In the control, the few suspect positives are those without the box, as in iPro-MP 02,
+    10 and 17 (F-228).
+  - This strengthens the data-ceiling reading of F-227 over a weak-model reading. It does not
+    prove it, because both families may fail in the same way.
+  - The MCC after removing suspects (0.72) is circular and is not a ceiling estimate.
+- **State.** No contract, release, gate, dataset or split changed. The checkpoint copies and
+  `oof.csv` stay in `/mnt/data/dprom/diag_s2c_oof` on bioserver04 as scratch outputs; they
+  are not committed. Descriptive only; not used for any selection.
