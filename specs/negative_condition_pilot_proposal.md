@@ -159,6 +159,24 @@ so it belongs on a synthetic benchmark first, the way the content-pooling levers
 screened before any real dataset (R-618, R-619). NCW1 is the cheap control that bounds how
 much any of the others can matter.
 
+**How much room there is, after the narrowed premise.** The CNNProm round (R-721, the
+renumbered entry of the 2026-12-04 side chat) found that non-transfer between negative types
+is a property of the k-mer representation rather than of the conditions: a mismatched
+training condition costs that positional architecture 0.046 to 0.071 mean AUROC, against
+0.113 to 0.313 for gradient boosting on k-mers, and the two directions between `source` and
+`dp_selfcomp` are nearly symmetric (0.068 and 0.049). For the positional models this pilot
+compares, the families are therefore not orthogonal, and the headroom any reweighting can
+recover is bounded by those same small gaps. Two consequences for this section:
+
+- Run NCW1 first and read it as the bound. If shares from counts alone move nothing, the
+  three derived candidates are measuring inside the noise of a non-orthogonal axis, and the
+  cost of NCW2 to NCW4 is not justified on this evidence.
+- Those figures are declared a floor, not an estimate: 12 fixed epochs with no validation or
+  early stopping, one seed, three folds, prokaryotic 81 nt, and no capsule model. A capsule
+  run could widen the gaps and with them the room for a share to matter, so the bound is
+  provisional and is re-read, not assumed, if the architectures of §2 are measured under
+  mismatched conditions.
+
 ## 5. Scope
 
 - **Datasets.** The pilot R trio: CDBProm *C. pneumoniae*, CNNProm *E. coli*, iPro-MP 15
