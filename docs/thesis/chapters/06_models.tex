@@ -1,14 +1,45 @@
 \chapter{Models}\label{chap:models}
 
+This chapter describes the models compared in the experiments of
+Table~\ref{tab:protocol-experiments}: the baselines (classical models, CNNProm,
+and DNA-BERT), CapsProm with its tuned, global, and uniform-routing forms, the
+convolutional controls derived from it, and the later capsule variants. The
+capsule equations are given in Section~\ref{sec:bg-capsules}; how each model's
+configuration is selected is described in Chapter~\ref{chap:experimental-protocol}.
+
 \section{Baseline Models}\label{sec:models-baselines}
 
 Baseline models provide reference performance for evaluating proposed
-architectures. Candidate baselines include classical machine learning models,
-CNNProm-style convolutional networks, GraphPro-inspired approaches, and
-transformer-based promoter models where feasible. Neural-network notation and
+architectures. Neural-network notation and
 model descriptions follow the distinction between data representations, model
 functions, trainable parameters, and objective functions commonly used in
-deep-learning methodology~\citep{goodfellow2016deep}. In this thesis, DNA-BERT has
+deep-learning methodology~\citep{goodfellow2016deep}.
+
+\subsection{Classical Baselines}\label{sec:models-classical}
+
+The classical baselines are logistic regression and XGBoost on a fixed
+representation of each window: normalized 3-mer frequencies, global GC
+content, and GC skew (Chapter~\ref{chap:feature-engineering}). Each model's
+hyperparameters are chosen from a grid on the inner folds of each dataset, and
+the better of the two models on those folds is the best classical baseline of
+the dataset (Figure~\ref{fig:model-construction-flow}).
+
+\subsection{CNNProm}\label{sec:models-cnnprom}
+
+CNNProm is this project's reimplementation of the convolutional network of
+\citet{umarov2017recognition}, trained under the common protocol. Each dataset
+uses the architecture that the original study published for it, where one
+exists: one or two convolutional layers with ReLU activation and max pooling,
+followed by a dense ReLU layer of 128 units and a two-unit output. The
+bacterial \textit{E.~coli} and \textit{B.~subtilis} datasets and the eukaryotic
+datasets have such an architecture. Every other dataset uses the architecture
+the study describes as usual, one layer of 200 filters of length 21 with
+pooling 2. Training hyperparameters that the study does not report were fixed
+by this project before any test result. No search is run for CNNProm.
+
+\subsection{DNA-BERT}\label{sec:models-dnabert}
+
+In this thesis, DNA-BERT has
 two roles: it provides sequence embeddings for other classifiers, and it is
 fine-tuned as an end-to-end promoter classifier with a binary classification
 head. The latter role belongs to Experiment~14
@@ -62,12 +93,51 @@ class-specific decoder slots and the reconstruction-loss convention of the
 seminal CapsNet rather than treating the selected capsule as an unlabelled
 16-dimensional vector.
 
-The earlier published implementation used a single class capsule. This
-CapsProm-1C model is retained only for reproduction under the unified
+The published CapsProm of \citet{moraes2022capsprom} used a single class
+capsule. This published single-capsule CapsProm is retained only for
+reproduction under the unified
 protocol and for analysis of the original methodology. Because its routing
 softmax has only one possible destination, every coupling coefficient equals
 one; it is therefore not treated as the basic CapsProm model and is not among the
 models compared in Table~\ref{tab:protocol-experiments}.
+
+\subsection{Tuned and Global CapsProm}\label{sec:models-tuned-global}
+
+The CapsProm reference architecture has one fixed configuration. The tuned
+CapsProm keeps its structure and searches its architecture and training
+hyperparameters, such as the number and length of the convolution filters, the
+number and dimension of the primary capsules, and the number of routing
+iterations, separately for each dataset on that dataset's inner folds. The
+global CapsProm is a single configuration shared by all datasets: the search
+scores each configuration by the mean inner MCC over the datasets, with each
+dependency cluster given equal weight, and one model is then trained on each
+dataset. Both searches are described in
+Chapter~\ref{chap:experimental-protocol}.
+
+\subsection{Uniform Routing}\label{sec:models-uniform-routing}
+
+The routing ablation of Experiment~5 replaces dynamic routing in the tuned
+CapsProm of each dataset with uniform routing: the class capsules are computed
+in one pass with equal coupling coefficients, without routing iterations.
+Every other part of the selected configuration is kept.
+
+\section{Convolutional Controls}\label{sec:models-cnn-controls}
+
+The parameter-matched CNN asks whether the capsule layers of the tuned CapsProm
+add anything beyond its convolutional stem (Experiment~3). It keeps the stem of
+the tuned CapsProm, replaces the primary-capsule convolution with a plain ReLU
+convolution of the same kernel, stride, and number of output channels, and
+replaces routing and class capsules with the CNNProm head of one dense ReLU
+layer and a two-unit output. The width of the dense layer is the one that
+brings the total number of trainable parameters closest to that of the tuned
+CapsProm; a pair whose counts differ by more than 5\% is reported as
+descriptive. A dense layer of 128 units, as in CNNProm, is a predeclared
+sensitivity analysis. The training settings are those of the tuned CapsProm.
+
+The tuned global CNN is the convolutional counterpart of the global CapsProm
+(Experiment~11). Its architecture and training hyperparameters are searched
+with the same objective, datasets, folds, and budget as the global CapsProm;
+only the model and its search space differ. It is never called CNNProm.
 
 \section{SparseCapsProm}\label{sec:models-sparsecapsprom}
 
