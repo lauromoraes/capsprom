@@ -2056,6 +2056,24 @@
       "started_at_utc": null,
       "status": "queued",
       "working_directory": "/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1"
+    },
+    {
+      "command": "./run_py.sh (sha256 b1dc5c2e...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_efficient_local_study.py search --study configs/sparse_capsprom_search_study_v1.yaml --release configs/sparse_capsprom_search_study_v1_search_release_v1.yaml --device cuda",
+      "configuration": "configs/sparse_capsprom_search_study_v1_search_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "sparse-capsprom-search-study-v1",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_py.log",
+      "notes": "R-694, R-695, R-700, R-707, R-708. Content-pooling stage 3, the T3 (sparsecapsprom) search, contract 2be22a7a..., release fc7914e7.... Code 296dda3 as an LF git archive, 1,270 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). The six contract-v2 training files copied from the G3 study copy (logs/data_SHA256SUMS); check_materialized passed. CPU dry check passed (logs/dry_check_cpu.txt, script 5ada1656...): loader with every pin, model sparsecapsprom, 11 axes ending in output_dim, the four corners decode, refusal without a release, release accepted. Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_s3.sh (d7a7ecee..., started 2026-12-06T14:10:36Z, PID 37295, boot-time resume row chain-s3, backup resume_jobs.tsv.bak-chain-s3; log ops/chain_s3.log): it waits for chain_t0r.sh to exit with code zero (after the G3 refit v3 epoch stage, pilot Z, and the T0 dimension readout), then runs the GPU dry check (logs/gpu_check_s3.py b6764e82..., result in logs/dry_check_gpu.txt; a failure stops the queue), adds the resume row sparse-capsprom-search-study-v1, and starts this job when the RTX 3060 is free. started_at_utc and remote_process_id are filled when the chain starts the job.",
+      "remote_process_id": null,
+      "result_paths": [
+        "outputs/sparse_capsprom_search_study_v1/search/",
+        "outputs/sparse_capsprom_search_study_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": null,
+      "status": "queued",
+      "working_directory": "/mnt/nupeb/dprom/sparse_capsprom_search_study_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

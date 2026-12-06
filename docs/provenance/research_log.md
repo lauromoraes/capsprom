@@ -17158,3 +17158,12 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Glossary entry added.
 - **State.** No code, contract, release, gate, dataset, or split changed. Nothing was
   trained. No test partition was read. No job goes to homegpu01 (owner, 2026-12-06).
+
+## R-708 · 2026-12-06 · Content-pooling stage 3: the T3 search queued on bioserver03
+
+- **Request (project owner, 2026-12-06, "Sim, enfileirar").** Prepare the host and queue the stage 3 search (release R-700, R-707) behind the bioserver03 chains. Nothing goes to homegpu01 (owner rule of 2026-12-06).
+- **Host.** Run folder `/mnt/nupeb/dprom/sparse_capsprom_search_study_v1`. Code `296dda3` (the commit that holds the authorized release) as an LF git archive, 1,270 files verified by SHA-256 (`logs/snapshot_sha256.txt`, `SNAPSHOT_COMMIT`). The six contract-v2 training files copied on the host from the G3 study copy (`logs/data_SHA256SUMS`); no test file.
+- **CPU dry check passed** (`logs/dry_check_cpu.txt`, script `5ada1656…`): contract `2be22a7a…` with every pin, `check_materialized`, model `sparsecapsprom` with 11 axes ending in `output_dim`, the four corners (d_in 4 and 16, d_out 16 and 32; 115,600 to 402,324 parameters at the largest N), refusal without a release, release `fc7914e7…` accepted.
+- **Queue.** Waiter `/mnt/nupeb/dprom/ops/chain_s3.sh` (`d7a7ecee…`), started 2026-12-06T14:10:36Z (PID 37295), boot-time resume row `chain-s3` (backup `resume_jobs.tsv.bak-chain-s3`). It waits for `chain_t0r.sh` to exit with code zero (G3 refit v3 epoch stage, then pilot Z, then the T0 dimension readout), runs the GPU dry check when the RTX 3060 is free (`logs/gpu_check_s3.py`, `b6764e82…`: CUDA, peak memory of the four corners at batch 64, below 90 % of the card), adds the resume row of the search, and starts `run_py.sh` (`b1dc5c2e…`). Any non-zero exit stops the queue for the owner.
+- **Registry.** `sparse-capsprom-search-study-v1` in `manifests/remote_jobs.json`, status `queued`.
+- **State.** No dataset, split, contract, or result changed. No test partition was read.
