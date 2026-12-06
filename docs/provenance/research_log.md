@@ -17393,3 +17393,41 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Consequence.** By the pre-registered rule the 30 fits do not run and the stage is redrafted; no release is prepared. Inputs to a redraft (none tested): the PG2v3m arm already written would show whether the geometry learns without C10 (a 10-epoch probe of it is one CPU fit under the standing rule); bounding or normalising the C10 class sum (proposal 3.7, "bound the class gain"); or the same scalar normalisation (C4) applied to the class sums.
 - **State.** The v3 contract is unchanged (approved, code and execution gates closed). No release, dataset or split changed. The v3 code (R-718) is uncommitted.
 
+
+## R-722 · 2026-12-06 · PGCaps synthetic stage v3, PG2v3m probe: without C10 the geometry moves, but the layer learns "a box is present", not the spacing
+
+- **Request (project owner, 2026-12-06, "Sim, sonde o PG2v3m").** Probe the arm without the C10 head after P1 failed (R-719), to tell a geometry failure from a C10 failure.
+- **Run.** bioserver04, CPU, standing rule, not a contract run; same shipped code as P1 (`pgcaps_v3.py` 7dd83c73…, `pgcaps_synthetic.py` 92db21c6…, committed in 5e6f09f); PG2v3m seed 0, 10 epochs; `probe_PG2v3m_seed0.json` (sha256 4edcd38f…, returned to `outputs/remote_snapshots/pgcaps_v3_p1/`, gitignored).
+- **Readout.** Training loss falls slowly and steadily: 0.700, 0.686, 0.681, … 0.656 at epoch 10 (P1's rule would still fail: above 0.60). Validation accuracy 0.50 to 0.62. The geometry moves, unlike every earlier probe: delta moves 3 to 7 nt from its start (largest 6.8 nt at epoch 3, 4.2 at epoch 10), and sigma widens for three of the four types (to 9.9, 12.4, 16.1 and 11.7 nt at epoch 10). At epoch 10: MCC 0.16, TSS share within 2 nt 0.06 (median error 27 nt), one-box rejection 0.09, decoy-positive acceptance 1.0, collapsed by the accuracy-only rule (0.535). The promoter capsules never saturate.
+- **Reading (not tested, one seed, 10 of 60 epochs).**
+  - C10 was blocking the gradient in P1: with the class head removed, delta and sigma train. The C10 saturation (R-719) is the first obstacle, and a v3 redraft has to bound or normalise the class sums.
+  - What the geometry learns first is box presence. The max-length logit accepts almost every row with a box (one-box rejection 0.09, against 0.92 in P1's collapsed fit and 0.03 for v1 PG2), and widening sigma spreads the votes, the opposite of what spacing needs. With additive combination of types, one box at the right place already makes a long promoter capsule; this is the case for pairwise agreement (proposal 3.7; open question 2 of v2, left out of v2 and v3).
+  - In evaluation the normalised promoter norm swings between epochs (median 0.10 to 1.59) because the scale r changes fast (0.11 to 0.66) and the running mean lags; training uses the batch value and is not affected.
+- **State.** No contract, release, dataset or split changed. The v3 stage stays stopped by P1 (R-719); the next step is a redraft (v4).
+
+
+## R-723 · 2026-12-06 · PGCaps synthetic stage v4 drafted: class-sum normalisation in C10 and pairwise agreement of motif types
+
+- **Request (project owner, 2026-12-06, "Redija o v4").** Redraft after v3 probe P1 failed (R-719) and the PG2v3m probe (R-722).
+- **Draft.** `configs/pgcaps_synthetic_stage_v4.yaml`, status `draft_execution_blocked`, every gate closed. It keeps v3 (C1 to C4, generator, loop, PG1 reuse, readout, v1 gate, 10 seeds) and adds:
+  - C5: in the C10 head, the gain-scaled class sum is divided by one batch scalar over both classes before the squash (running mean in evaluation), applied by replacing the head's squash attribute so `content_pool.py` stays unchanged. Cause addressed: C10 starts its gain at sqrt(81)/2 = 4.5 and its sum_sqrt_k pooling multiplies by up to 9, so promoter inputs of length about 0.5 reach the squash about 40 times too large.
+  - C6: the per-type vote sums stay apart and the promoter capsule length is the second largest type length at t (the minimum of the top two), with the direction of the summed vote, so one box cannot make a long promoter capsule.
+  - Arms PG2v4 and PG2pv4 (gated) and PG2v4m (C6 without C10, descriptive); 30 fits plus the check fit.
+  - Probe P1 with the v3 rule plus an epoch-10 one-box rejection of at least 0.5.
+  - It pins the v3 contract, `pgcaps.py`, `pgcaps_v2.py`, `pgcaps_v3.py`, `content_pool.py` and the two v3 probe files.
+- **Open questions (7), each with a recommendation.** C5 form (batch scalar); C6 form (second largest); corrections together (yes, with PG2v4m as the head check); P1 rule (add one-box rejection); probe before approval (no); sigma bound (no); seeds (10).
+- **State.** No contract approved; no code, run, dataset or split changed.
+
+
+## R-724 · 2026-12-06 · PGCaps synthetic stage v4: owner answers to the seven open questions
+
+- **Answer (project owner, 2026-12-06, "Aceito as sete").** Every recommendation of R-723 is adopted and recorded in `configs/pgcaps_synthetic_stage_v4.yaml` (`owner_answers`): C5 as one batch scalar over both classes; C6 as the second largest type length; C5 and C6 together, with PG2v4m as the head check; P1 with the v3 rule plus one-box rejection of at least 0.5; no probe before approval; no sigma bound; 10 seeds.
+- **State.** The contract stays `draft_execution_blocked` with every gate closed until the owner approves it. No code, run, dataset or split changed.
+
+
+## R-725 · 2026-12-06 · PGCaps synthetic stage v4 approved
+
+- **Decision (project owner, 2026-12-06, "Aprovo").** `configs/pgcaps_synthetic_stage_v4.yaml` 0.1.0 is approved: status `design_approved_execution_blocked`, design-approval gate open; the code and execution gates stay closed. SHA-256 at approval: `47f93c517c72bccc3d099f54a1b5d008d75e63f390457ddf074765ade0f988a8`.
+- **What is approved.** The v3 arms with C5 (one batch scalar on the C10 class sums, through the head's squash attribute) and C6 (promoter length is the second largest motif-type length at t); PG2v4 and PG2pv4 gated, PG2v4m descriptive; PG1 reused from v1 after the equivalence check; probe P1 (PG2v4 seed 0, 10 epochs: loss below 0.60, a delta moved more than 2 nt, one-box rejection at least 0.5) before the 30 fits; 10 seeds; the v1 gate.
+- **Next.** The v4 code (`PGCapsNetV4` in a new file, the runner stage, the added trace fields, unit tests, `make check-remote`), then P1 on bioserver04.
+- **State.** No code, run, dataset or split changed.

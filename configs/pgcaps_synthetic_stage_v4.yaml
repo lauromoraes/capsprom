@@ -1,0 +1,165 @@
+# Promoter-grammar capsule network (PGCaps), synthetic stage v4: the v3 arms with the C10 class sums
+# brought into range (C5) and promoter evidence that needs two motif types to agree (C6), after v3
+# probe P1 failed with saturated class capsules (R-719) and the arm without C10 learned box presence
+# rather than spacing (R-722). Drafted R-723; owner answers R-724; approved R-725; every gate that runs anything is closed.
+# Generator, training loop, PG1, readout and gate are those of v1 to v3 unless stated here.
+# Spec: specs/capsprom_consolidation_and_promoter_capsules_proposal.md sections 3.3 to 3.5 and 3.7.
+contract:
+  name: pgcaps-synthetic-stage-v4
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-06'
+  approved_on: '2026-12-06'
+  approved_by: project_owner
+  approval_log: R-725 ("Aprovo")
+  research_log: R-652, R-690, R-704, R-709, R-714, R-717, R-718, R-719, R-722, R-723, R-724, R-725
+  specification: >-
+    specs/capsprom_consolidation_and_promoter_capsules_proposal.md (section 3.3 architecture,
+    3.5 stage 1 synthetic gate, 3.7 suggested improvements: bound the class gain, pairwise
+    agreement); owner decision D3 (R-666) covers the synthetic stage only
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen on synthetic data: with the class sums in the squash's working range and
+    promoter evidence that needs two agreeing motif types, do the pose-agreement arms (PG2v4,
+    PG2pv4) train and pass the v1 gate against PG1, and does the geometry without C10 (PG2v4m)
+    learn spacing rather than box presence? A pass makes an arm eligible for the trio pilot under
+    its own contract and a separate owner decision; this stage adopts nothing and no project MCC
+    is read.
+  method_source: >-
+    v3 P1 (R-719, PG2v3 seed 0, 10 epochs): C4 put the promoter norm at a median of 1.0 and no
+    promoter capsule saturated, but every class capsule saturated from epoch 1, loss stayed at
+    log 2 and delta moved 1.95 nt. C10 starts its gain at sqrt(81) / 2 = 4.5 and its sum_sqrt_k
+    pooling multiplies the weighted mean by sqrt(k) (up to 9), so promoter inputs of length about
+    0.5 reach the squash about 40 times too large. PG2v3m probe (R-722, no C10): delta moved 3 to 7
+    nt and sigma widened, the loss fell slowly (0.700 to 0.656), but one-box rejection was 0.09 and
+    decoy-positive acceptance 1.0: with types summed, one box already makes a long promoter
+    capsule. One seed, 10 epochs each; readings, not tests.
+
+inputs:
+  v3_contract: configs/pgcaps_synthetic_stage_v3.yaml
+  v3_contract_sha256: 27ef4f28f2b676b0fcceade40d9c373de7c96b687f8303c9820aad720c0c2007
+  v1_model_code: src/capsprom/models/pgcaps.py  # unchanged since the v1 run (a3b3f8e)
+  v1_model_code_sha256: bb442377041118e1141796627841168b721d372591ad56403f18df8ec9b0d5da
+  v2_model_code: src/capsprom/models/pgcaps_v2.py  # 36ed684
+  v2_model_code_sha256: ac0babae182af61cef93153ca1247887e19f05a2629dcffcc97ba55e39d4638f
+  v3_model_code: src/capsprom/models/pgcaps_v3.py  # 5e6f09f, as probed in R-719 and R-722
+  v3_model_code_sha256: 7dd83c73c66a72daca86b6e61be293a9d387565ebf9d76a8e91973bf2a0c8f75
+  head_code: src/capsprom/models/content_pool.py  # the C10 head, reused unchanged
+  head_code_sha256: 8cad8d92d422e990700a5c1735cc2de3ad3d84f5b10d5889ecf7558de86310d2
+  v1_readout_sha256: 908863022a32c979ff32267dcd7fe65bd731e1936bae651e12a0d1e8364fd394
+  v3_p1: outputs/remote_snapshots/pgcaps_v3_p1/p1_PG2v3_seed0.json  # R-719
+  v3_p1_sha256: f9fa13ad3dc33483e9a86b40865d5c0fc0aa93f0e2a63b100be5e93de6f27f3f
+  v3_m_probe: outputs/remote_snapshots/pgcaps_v3_p1/probe_PG2v3m_seed0.json  # R-722
+  v3_m_probe_sha256: 4edcd38fde6ee0721f283fc5845f487e719862842b9e193f5bee55b2d2e937ed
+  project_data: none
+
+unchanged_from_v3:
+  - generator, shared settings (stem, motif layer, BCE, Adam 0.01, batch 128, 60 fixed epochs, R-644 seeding)
+  - C1 to C3 of v2 and C4 of v3 (one batch scalar on the promoter vote sum, running mean in evaluation)
+  - the Sabour squash at every layer; the C10 head code (content_pool.py) unchanged
+  - PG1 (the R-644 model) as the reference, reused from v1 after the one-fit equivalence check
+  - readout fields of v3 and the v1 gate (G1 collapse in at most 1 of 10, G2 +0.01 or -0.01 at the 0.97 ceiling, G3 TSS share 0.80)
+  - host bioserver04, CPU, one thread per fit; 10 seeds
+
+corrections:  # added to C1 to C4 in every v4 arm with the head named
+  C5_class_scale_normalisation: >-
+    in the C10 head the class sum enters the squash as squash(T_j / r_c) instead of squash(T_j),
+    where T_j is C10's gain-scaled pooled vote for class j and r_c is one scalar, the
+    root-mean-square of |T_j| over the rows of the batch and both classes (plus 1e-6), with the
+    running mean of r_c^2 in evaluation, as C4. It is applied by replacing the head's squash
+    attribute, so content_pool.py stays unchanged. One scalar for both classes keeps the ratio of
+    the two class lengths, which is the decision, and makes the gain start irrelevant; the class
+    gains still train their ratio. Arms with a C10 head only
+  C6_pairwise_agreement: >-
+    the promoter vote sum keeps each motif type apart, s_tm = (1 / sqrt(N)) sum_q k_m(t) W_m c_mq,
+    and the promoter capsule is s_t = u_t a_t, with direction u_t = sum_m s_tm / (|sum_m s_tm| +
+    1e-6) and length a_t the second largest of |s_tm| over the four types (the minimum of the top
+    two). A promoter capsule is then long only where at least two types vote for the same t; two
+    types with different delta voting for one t from one box would need it at two positions, so a
+    lone box cannot make it long. C4 and the squash follow as in v3
+  not_adopted:
+    lower_class_gain_start: >-
+      starting C10's log_gain lower would put the start in range, but a head that started in range
+      drifted to a dead or saturated squash in training (R-652), and C4 already showed that a batch
+      scalar holds the range (R-719)
+    product_of_all_types: >-
+      with four learned types and two boxes, a product over all types asks for evidence no row has
+    sigma_cap: >-
+      sigma widened in the PG2v3m probe (to 16 nt); with C6 a wide kernel no longer turns one box
+      into a promoter, so it is read, not bounded (open question 6)
+
+design:
+  runner: capsprom.pgcaps_synthetic with stage v4 beside v1 to v3; not yet written
+  model_code: a PGCapsNetV4 over PGCapsNetV3 in a new file; pgcaps.py, pgcaps_v2.py, pgcaps_v3.py and content_pool.py stay byte-identical
+  output_root: outputs/pgcaps_synthetic_stage_v4
+  arms: [PG1, PG2v4, PG2pv4, PG2v4m]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  arm_definitions:
+    PG1: the v1 PG1 fits, reused after the equivalence check of v2
+    PG2v4: PG2v3 with C5 and C6
+    PG2pv4: PG2pv3 with C5 and C6
+    PG2v4m: PG2v3m with C6 (no C10, so no C5); descriptive, as PG2v3m (owner answer, R-716)
+  probe_P1: >-
+    before the 30 fits, PG2v4 seed 0 for 10 epochs (standing CPU rule); the 30 fits run only if the
+    epoch-10 training loss is below 0.60, some delta_m has moved more than 2 nt from its start, and
+    the epoch-10 one-box rejection is at least 0.5; otherwise the stage stops and is redrafted
+    (pre-registered, so no owner call is needed to stop)
+  fits: 30 new fits plus the one check fit
+  code_checks: >-
+    unit tests before any fit: C5 divides the C10 pre-squash class sum by one batch scalar (the
+    ratio of the two class lengths before the squash is unchanged) and uses the running value in
+    evaluation; C6 equals the v3 sum in direction and takes the second largest type length; a row
+    with one strong type at t gives a short promoter capsule and two give a long one; one forward
+    and backward pass per arm with nonzero gradient on delta_unit and sigma_unit; the pinned files
+    unchanged
+
+readout:  # v3 fields, plus
+  added:
+    - the C10 pre-squash class norm before and after C5 and the running r_c, at every epoch
+    - the share of candidate t where the top two type lengths are within a factor of 2 (agreement), at every epoch
+    - the evaluation-batch r beside the running r for C4 and C5 (the PG2v3m probe swung between epochs)
+  comparison: >-
+    PG2v4 - PG2 and PG2pv4 - PG2p per seed against the v1 fits; PG2v4m - PG2v4 per seed; all
+    descriptive
+
+gate: >-
+  same as v1, applied to PG2v4 and PG2pv4 against PG1; PG2v4m is read with the same quantities,
+  descriptively
+
+open_questions:  # answered R-724: every recommendation adopted (owner_answers)
+  1: >-
+    Form of C5. Recommended: one batch scalar over both classes, as C4. Alternative: a fixed bound
+    on C10's log_gain (proposal 3.7), which leaves sum_sqrt_k's factor of up to 9.
+  2: >-
+    Form of C6. Recommended: the second largest type length (minimum of the top two).
+    Alternatives: the product of the top two lengths (square-root taken, to keep the scale); or the
+    sum of pairwise minima over the six type pairs.
+  3: >-
+    Corrections together or apart. Recommended: together, as v2; the PG2v4m arm still separates the
+    head from the geometry, and a pass can be followed by a one-factor ablation. Alternative: add
+    PG2v4c6 (C6 without C5) and PG2v4c5 (C5 without C6), 20 more fits.
+  4: >-
+    The P1 rule. Recommended: the v3 rule plus epoch-10 one-box rejection of at least 0.5, since
+    PG2v3m showed that falling loss can come from box presence alone. Alternative: the v3 rule.
+  5: >-
+    Probe before approval. Recommended: no; P1 is pre-registered and stops the stage on its own.
+    Alternative: a D0-like probe of PG2v4m first.
+  6: >-
+    Sigma. Recommended: no bound, read per epoch. Alternative: cap sigma at 10 nt.
+  7: >-
+    Seeds. Recommended: 10, as v1 to v3.
+
+gates:
+  design_approval: {status: open, by: 'R-725'}
+  code: {status: closed, needs: 'v4 arms, C5 and C6, the added trace fields, unit tests, make check-remote'}
+  execution: {status: closed, needs: 'code open, probe P1 passed and a release for bioserver04; contract hash recorded in the run'}
+
+owner_answers:  # R-724, "Aceito as sete" (the seven recommendations of R-723)
+  class_scale_normalisation: one batch scalar over both classes, as C4 (C5)
+  pairwise_agreement: the second largest type length, the minimum of the top two (C6)
+  corrections: C5 and C6 together; PG2v4m separates the head from the geometry
+  probe_rule: the v3 rule plus an epoch-10 one-box rejection of at least 0.5 (design.probe_P1)
+  probe_before_approval: none; P1 stops the stage on its own
+  sigma: no bound, read per epoch
+  seeds: 10, as v1 to v3
