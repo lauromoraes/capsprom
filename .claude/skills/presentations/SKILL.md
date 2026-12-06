@@ -49,22 +49,32 @@ Do the steps in order; the first three produce text, not slides.
 4. **Slide list.** Write every slide as one line: its **job** (Point, Context, Proof,
    Risk, Decision, Progress, Impact), its **sentence title** (the claim, not the topic)
    and its **layout** (`references/layouts.md`). A slide whose job you cannot name is
-   cut or moved to backup. Show the list to the user before building.
+   cut or moved to backup. Show the list to the user before building; when the user
+   asked for the finished deck, build it and deliver the list with it (keep both in a
+   `storyboard.md` next to the deck).
 5. **Visuals.** For each Proof or Impact slide pick the chart or table from the message
    (`references/charts-and-tables.md`), then make the point visible: highlight the
    focal series and grey the rest, label directly, annotate the spike, show the
    baseline or benchmark. Schematics follow technical-figures; redraw thesis figures at
-   slide size (`references/figure-to-slide.md`).
+   slide size (`references/figure-to-slide.md`). A result that does not exist yet gets
+   its planned chart drawn **empty** (axis, reference line, what each mark will be) under
+   a bracketed grey title; never invent values to fill it.
 6. **Words.** Titles and on-slide text follow `references/language-and-qa.md`: insight
    first, hard news before the resolution, no hedging pile-ups, no hype, plain terms
    before technical ones. Speaker notes carry what the slide leaves out.
 7. **Build.** Default engine: Beamer 16:9 from `templates/deck.tex` (thesis typeface,
    thesis colours, step builds). Charts come from `plot_style.py` at slide size or from
    the dataviz rules; schematics from the thesis generators with slide styles. Keep the
-   deck outside `docs/thesis/` (spec: slide versions live with the talk), and never
-   commit generated PDFs or result outputs.
-8. **Check.** Render every overlay step to PNG (`pdftoppm -r 80 -png deck.pdf <dir>/s`),
-   look at each, and run the checklist below. Show the user the rendered slides.
+   deck outside `docs/thesis/` (e.g. `docs/talks/<event>/`; spec: slide versions live
+   with the talk), build into a scratch directory (`latexmk -outdir=`), and never commit
+   generated PDFs or result outputs. Cite thesis sections and tables by the numbers in
+   `docs/thesis/main.aux` (tables are numbered through the whole thesis, not per
+   chapter), never by guess. Fit rules: `references/figure-to-slide.md`, Slide width.
+8. **Check.** Fix every `Overfull` warning in the log that shows on the page. For an
+   overview, tile the PDF on a contact sheet (a small LaTeX file with
+   `\includepdf[pages=-,nup=3x3,frame]{deck.pdf}` from `pdfpages`, then
+   `pdftoppm -r 45`); open single overlay steps at `-r 80` for detail. Look at every
+   step, run the checklist below, and send the user the PDF.
 9. **Rehearse the questions.** List the likely credibility, priority and scope
    questions for this audience with a short evidence-based answer each, and put the
    detail they need on backup slides (`references/language-and-qa.md`).
@@ -121,7 +131,8 @@ Do the steps in order; the first three produce text, not slides.
 
 `templates/deck.tex` is a minimal, compiling Beamer 16:9 deck: thesis typeface and
 colours, slide-sized styles, a step-build helper, and one frame per layout (framing,
-chart centre, chart + text, annotated chart, two-chart comparison, decision, backup).
+chart centre, chart + text, annotated chart, two-chart comparison, decision, pending
+result, backup). `docs/talks/defense/deck.tex` is a complete deck built with this skill.
 Copy it next to the talk and build with:
 
 ```

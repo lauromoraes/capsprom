@@ -1,0 +1,557 @@
+% Thesis defense deck, built with the presentations skill (.claude/skills/presentations).
+% Storyboard and slide list: storyboard.md. Build: latexmk -pdf -cd deck.tex
+% Numbers come from the thesis text (chapters 4 and 7, appendices); results of
+% Experiments 1-14 are pending and their slides show the planned chart, empty.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,colortbl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathreplacing}
+\usefonttheme{serif}
+\usefonttheme{professionalfonts}
+
+\input{../../thesis/preamble/figure_styles.tex}
+
+\tikzset{
+  invisible/.style={opacity=0},
+  visible on/.style={alt={#1{}{invisible}}},
+  dim on/.style={alt={#1{opacity=0.3}{}}},
+  alt/.code args={<#1>#2#3}{\alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}},
+  fig box/.append style={font=\normalsize, line width=1pt},
+  fig output/.append style={font=\normalsize},
+  fig label/.append style={font=\normalsize},
+  fig note/.append style={font=\normalsize},
+  fig data/.append style={line width=1.6pt},
+  fig config/.append style={line width=1.6pt},
+  fig test/.append style={line width=1.6pt},
+  caps/.style={fig box, fill=figlteal, draw=figteal, line width=1.6pt},
+  scalar/.style={fig box, fill=figlgray},
+  blk/.style={fig box, text width=#1, minimum height=24mm, align=flush left, anchor=north},
+  blk/.default=38mm,
+}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=fignavy}
+\setbeamercolor{title}{fg=fignavy}
+\setbeamercolor{normal text}{fg=figink}
+\setbeamercolor{structure}{fg=fignavy}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamertemplate{frametitle}{\vspace{2mm}\insertframetitle\par
+  {\color{figpanelline}\rule{\textwidth}{0.6pt}}}
+\setbeamertemplate{footline}{\hfill{\color{figmuted}\small\insertframenumber}\hspace{4mm}\vspace{3mm}}
+\setbeamertemplate{itemize items}{\color{figgray}\textbullet}
+\setbeamertemplate{enumerate items}{\color{fignavy}\insertenumlabel.}
+\newcommand{\source}[1]{\par\vspace{1mm}{\color{figmuted}\footnotesize Source: #1}}
+\newcommand{\pend}[1]{{\color{figmuted}[#1]}}
+
+% Planned chart for a pending experiment: empty axis, zero line, what will be plotted.
+% #1 x-axis label, #2 what each mark will be.
+\newcommand{\pendingplot}[2]{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \fill[figpanel] (0, 0) rectangle (124, 38);
+    \draw[figgray, line width=0.8pt] (0, 0) -- (124, 0);
+    \draw[figmuted, dashed, line width=1pt] (62, 0) -- (62, 38);
+    \node[fig label, below] at (0, 0) {$-$};
+    \node[fig label, below] at (62, 0) {0};
+    \node[fig label, below] at (124, 0) {$+$};
+    \node[fig note, below] at (62, -6) {#1};
+    \node[fig note, align=flush center, text width=96mm, fill=figpanel] at (62, 22) {results pending\\[1mm] #2};
+  \end{tikzpicture}}
+
+\title{Capsule networks for promoter prediction\\ under a leakage-controlled protocol}
+\author{Lauro Moraes}
+\institute{Universidade Federal de Ouro Preto}
+\date{PhD thesis defense}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------- Opening
+\begin{frame}{Promoter predictors are compared on data that cannot support the comparison}
+  \centering
+  \begin{tikzpicture}[node distance=6mm]
+    \node[blk, fig emph] (p) {\textbf{Problem}\\[1mm] benchmarks differ in their negatives, and their splits repeat test sequences in training};
+    \node[blk, right=of p] (q) {\textbf{Question}\\[1mm] does a tuned capsule network beat CNNProm when both are tested fairly?};
+    \node[blk, right=of q] (g) {\textbf{This talk}\\[1mm] the rebuilt data, the protocol fixed in advance, and the test};
+    \draw[fig data] (p) -- (q);
+    \draw[fig data] (q) -- (g);
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Promoter prediction labels a DNA window around the transcription start site}
+  \centering
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \draw[figboxline, line width=3pt] (0, 20) -- (130, 20);
+    \fill[figlorange] (30, 15) rectangle (111, 25);
+    \draw[figorange, line width=1pt] (30, 15) rectangle (111, 25);
+    \draw[figink, line width=1.2pt] (90, 25) -- (90, 33) -- (98, 33);
+    \draw[-{Latex[length=2mm]}, figink, line width=1.2pt] (97, 33) -- (102, 33);
+    \node[fig label, above] at (90, 33) {TSS};
+    \node[fig label] at (70.5, 20) {window $x$, $L = 81$ bp};
+    \node[fig note, below] at (30, 14) {$-60$};
+    \node[fig note, below] at (111, 14) {$+20$};
+    \node[fig box] (h) at (70.5, -4) {classifier $h$};
+    \node[fig output, right=10mm of h] (o) {promoter or non-promoter};
+    \draw[fig data] (70.5, 9) -- (h.north);
+    \draw[fig data] (h) -- (o);
+  \end{tikzpicture}
+  \par\vspace{3mm}
+  {\color{figgray} 81-bp windows for prokaryotes, 251-bp windows for eukaryotes}
+\end{frame}
+
+\begin{frame}{Each source builds its non-promoters differently}
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}lp{88mm}@{}}
+    \toprule
+    Source & Non-promoter windows \\
+    \midrule
+    CNNProm (bacteria) & coding-gene fragments from the opposite strand \\
+    CDBProm & sampled downstream of the curated promoters \\
+    iPro-MP & twice as many: half from long coding sequences, half from convergent intergenic regions \\
+    CNNProm (eukaryotes) & gene fragments after the first exon \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{4mm}
+  {\color{figgray} A model can learn the construction rule instead of the promoter.}
+  \source{thesis, Section 4.2}
+\end{frame}
+
+\begin{frame}{98\,\% of earlier test rows also occur in training}
+  \centering
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \foreach \y/\name/\v/\c in {30/CDBProm/97.86/figboxline, 20/CNNProm/98.19/figboxline,
+                                10/GraphPro/97.90/figboxline, 0/All 26 datasets/98.09/fignavy} {
+      \fill[\c] (0, \y) rectangle ({\v}, {\y+7});
+      \node[fig label, left] at (0, {\y+3.5}) {\name};
+      \node[fig label, right] at ({\v}, {\y+3.5}) {\v\,\%};
+    }
+    \draw[figgray, line width=0.8pt] (0, -2) -- (0, 39);
+    \node[fig note, below] at (50, -3) {test rows whose sequence occurs in training (\%)};
+  \end{tikzpicture}
+  \par\vspace{2mm}
+  {\color{figgray} 1,348 sequences also carried both labels; no earlier split was usable.}
+  \source{exact-sequence audit of the earlier processed files, thesis Table 12 (Appendix A.5)}
+\end{frame}
+
+\begin{frame}{Hypothesis: a tuned capsule network beats CNNProm under one protocol}
+  \centering
+  \begin{tikzpicture}[node distance=8mm]
+    \node[blk=62mm, fig emph] (h1) {\textbf{Primary}\\[1mm] the tuned CapsProm has a higher MCC than CNNProm on held-out test sets, across dependency clusters\\[1mm] {\color{figgray} trained locally (Exp.~2) and after pre-training on other organisms (Exp.~9)}};
+    \node[blk=62mm, right=of h1] (h2) {\textbf{Secondary}\\[1mm] any advantage comes from the capsule layers, not from their convolutional stem\\[1mm] {\color{figgray} against a parameter-matched CNN (Exp.~3)}};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Five research questions, fourteen experiments}
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}cp{100mm}c@{}}
+    \toprule
+    & Question & Experiments \\
+    \midrule
+    1 & Does a tuned capsule network beat classical and published models? & 1--4 \\
+    2 & Which components and inputs of CapsProm matter? & 5--8 \\
+    3 & Do the models generalize across organisms and studies? & 9--12 \\
+    4 & Do the conclusions hold on 251-bp eukaryotic windows? & 13 \\
+    5 & How do later capsule variants and DNA-BERT compare? & 14 \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------------------------------------------------------------- Data
+\begin{frame}{Every dataset is rebuilt from source files by one traceable pipeline}
+  \centering
+  \begin{tikzpicture}[node distance=1.5mm, every node/.append style={text width=24mm, minimum height=17mm}]
+    \node[fig box, visible on=<1->, dim on=<2-5>] (a) {Acquisition};
+    \node[fig box, right=of a, visible on=<2->, dim on=<3-5>] (b) {Harmonization};
+    \node[fig box, right=of b, visible on=<3->, dim on=<4-5>] (c) {Coordinate mapping};
+    \node[fig box, right=of c, visible on=<4->, dim on=<5>] (d) {Cleaning};
+    \node[fig output, right=of d, visible on=<5->] (e) {Homology partitioning};
+    \draw[fig data, visible on=<2->, dim on=<3-5>] (a) -- (b);
+    \draw[fig data, visible on=<3->, dim on=<4-5>] (b) -- (c);
+    \draw[fig data, visible on=<4->, dim on=<5>] (c) -- (d);
+    \draw[fig data, visible on=<5->] (d) -- (e);
+    \node[fig note, below=3mm of a, visible on=<1->, dim on=<2-5>] {published files, kept traceable};
+    \node[fig note, below=3mm of b, visible on=<2->, dim on=<3-5>] {one record schema};
+    \node[fig note, below=3mm of c, visible on=<3->, dim on=<4-5>] {each record found in the genome};
+    \node[fig note, below=3mm of d, visible on=<4->, dim on=<5>] {removes, never crops};
+    \node[fig note, below=3mm of e, visible on=<5->] {no near-identical sequence across splits};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{The eligible scope keeps 41 datasets whose classes are both audited}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1.7mm, y=1mm]
+        \foreach \y/\name/\v/\c in {30/iPro-MP/23/fignavy, 20/CDBProm/11/fignavy,
+                                    10/CNNProm/2/fignavy, 0/{CNNProm, 251 bp}/5/figboxline} {
+          \fill[\c] (0, \y) rectangle (\v, {\y+7});
+          \node[fig label, left] at (0, {\y+3.5}) {\name};
+          \node[fig label, right] at (\v, {\y+3.5}) {\v};
+        }
+        \draw[figgray, line width=0.8pt] (0, -2) -- (0, 39);
+        \node[fig note, below] at (11.5, -3) {datasets: 36 prokaryotic (81 bp), 5 eukaryotic};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      Kept outside the confirmatory scope:
+      \begin{itemize}
+        \item GraphPro: labels not yet verified
+        \item Bhandari et al.: promoters only, shuffled negatives
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \source{thesis, Section 4.2}
+\end{frame}
+
+\begin{frame}{After correction, 0.27\,\% of test sequences have a near neighbour in training}
+  \centering
+  \begin{tikzpicture}[x=1mm, y=120mm]
+    \foreach \x/\d/\v/\c in {0/1/0.047/figboxline, 28/2/0.089/figboxline,
+                             56/4/0.136/figboxline, 84/8/0.267/fignavy} {
+      \fill[\c] (\x, 0) rectangle ({\x+18}, \v);
+      \node[fig label, above] at ({\x+9}, \v) {\v\,\%};
+      \node[fig label, below] at ({\x+9}, 0) {$\le$\,\d};
+    }
+    \draw[figgray, line width=0.8pt] (-4, 0) -- (106, 0);
+    \node[fig note, below] at (51, -0.05) {substitutions to the nearest training sequence};
+  \end{tikzpicture}
+  \par\vspace{1mm}
+  {\color{figgray} 96 of 35,991 test sequences; none has an opposite-label neighbour.}
+  \source{near-duplicate audit of the corrected earlier scope, thesis Table 19}
+\end{frame}
+
+\begin{frame}{Two negative-set types answer two different questions}
+  \centering
+  \begin{tikzpicture}[node distance=8mm]
+    \node[blk=62mm] (a) {\textbf{Published datasets}\\[1mm] the source-provided negatives\\[1mm] {\color{figgray} does the model reproduce the benchmark as defined?}};
+    \node[blk=62mm, right=of a] (b) {\textbf{Reconstructed datasets}\\[1mm] one genomic GC-matched negative per positive\\[1mm] {\color{figgray} does the model separate promoters from genomic background?}};
+  \end{tikzpicture}
+  \par\vspace{4mm}
+  {\color{figgray} Same homology groups for both; never pooled.}
+\end{frame}
+
+\begin{frame}{The 36 prokaryotic datasets form only 24 independent clusters}
+  \centering
+  \begin{tikzpicture}[node distance=36mm]
+    \node[fig label, font=\Huge] (n1) {36};
+    \node[fig label, font=\Huge, text=fignavy, right=of n1] (n2) {24};
+    \node[fig label, font=\Huge, right=of n2] (n3) {30};
+    \draw[fig data] (n1) -- (n2);
+    \node[fig note, below=2mm of n1, text width=35mm] {datasets};
+    \node[fig note, below=2mm of n2, text width=35mm] {dependency clusters: shared strain, species or source pool};
+    \node[fig note, below=2mm of n3, text width=35mm] {primary targets; 6 more in sensitivity analyses};
+  \end{tikzpicture}
+  \par\vspace{6mm}
+  {\color{figgray} The cluster, not the dataset, is the unit of inference.}
+\end{frame}
+
+\begin{frame}{A benchmark's identity must be verified, not read from its name}
+  \centering
+  \begin{tikzpicture}[node distance=10mm]
+    \node[blk=55mm] (a) {\textbf{Distributed as}\\[1mm] a plant promoter set};
+    \node[blk=55mm, fig emph, right=of a] (b) {\textbf{Found to be}\\[1mm] mouse: all 106,520 sequences recreated exactly from the mouse genome};
+    \draw[fig data] (a) -- (b);
+  \end{tikzpicture}
+  \par\vspace{4mm}
+  {\color{figgray} Identity checked from evidence independent of names; the described plant set was recovered from an earlier release.}
+  \source{Bhandari et al.\ collection, thesis Section 4.3}
+\end{frame}
+
+% ---------------------------------------------------------------- Models
+\begin{frame}{CapsProm scores a class by the length of a capsule}
+  \centering
+  \begin{tikzpicture}[node distance=4mm, every node/.append style={text width=21mm, minimum height=15mm}]
+    \node[scalar, visible on=<1->, dim on=<2-5>] (a) {One-hot input};
+    \node[scalar, right=of a, visible on=<2->, dim on=<3-5>] (b) {Convolution};
+    \node[caps, right=of b, visible on=<3->, dim on=<4-5>] (c) {Primary capsules};
+    \node[caps, right=of c, visible on=<4->, dim on=<5>] (d) {Class capsules};
+    \node[fig output, right=of d, visible on=<5->] (e) {Promoter score};
+    \draw[fig data, visible on=<2->, dim on=<3-5>] (a) -- (b);
+    \draw[fig data, visible on=<3->, dim on=<4-5>] (b) -- (c);
+    \draw[fig data, visible on=<4->, dim on=<5>] (c) -- (d);
+    \draw[fig data, visible on=<5->] (d) -- (e);
+    \draw[-{Latex[length=2mm]}, figpurple, line width=1.6pt, dotted, visible on=<4->, dim on=<5>]
+      ([xshift=-3mm]d.north) to[out=120, in=60, looseness=4] ([xshift=3mm]d.north);
+    \node[fig note, above=6mm of d, visible on=<4->, dim on=<5>] {3 routing iterations};
+    \node[fig note, below=3mm of a, visible on=<1->, dim on=<2-5>] {$4\times81$};
+    \node[fig note, below=3mm of b, visible on=<2->, dim on=<3-5>] {256 filters, width 9};
+    \node[fig note, below=3mm of c, visible on=<3->, dim on=<4-5>] {1,056 vectors, $d=8$};
+    \node[fig note, below=3mm of d, visible on=<4->, dim on=<5>] {2 vectors, $d=16$};
+    \node[fig note, below=3mm of e, visible on=<5->] {relative length of $\mathbf{v}_1$};
+  \end{tikzpicture}
+  \par\vspace{3mm}
+  {\color{figgray} Reference architecture, 81-bp window; the tuned CapsProm is searched per dataset.}
+\end{frame}
+
+\begin{frame}{Four model families are compared under the same protocol}
+  \centering
+  \begin{tikzpicture}[node distance=2.5mm]
+    \node[blk=30mm, draw=modelclassical, line width=1.6pt] (a) {\textbf{Classical}\\[1mm] logistic regression, XGBoost on 3-mer frequencies and GC};
+    \node[blk=30mm, draw=modelcnnprom, line width=1.6pt, right=of a] (b) {\textbf{CNNProm}\\[1mm] published architecture, no search};
+    \node[blk=30mm, draw=modelcapsprom, line width=1.6pt, right=of b] (c) {\textbf{Tuned CapsProm}\\[1mm] architecture searched on inner folds};
+    \node[blk=30mm, draw=modelmatchedcnn, line width=1.6pt, right=of c] (d) {\textbf{Parameter-matched CNN}\\[1mm] same size, no capsules};
+  \end{tikzpicture}
+  \par\vspace{4mm}
+  {\color{figgray} Later variants (A-CapsProm, SparseCapsProm, DNA-BERT) enter Experiment 14.}
+\end{frame}
+
+% ---------------------------------------------------------------- Protocol
+\begin{frame}{Only analyses fixed before any test prediction support the conclusions}
+  \centering
+  \begin{tikzpicture}[node distance=2.5mm]
+    \node[blk=30mm, fig emph] (a) {\textbf{Confirmatory}\\[1mm] hypothesis, metric and test fixed in advance};
+    \node[blk=30mm, right=of a] (b) {\textbf{Exploratory}\\[1mm] generates hypotheses; never selects models};
+    \node[blk=30mm, right=of b] (c) {\textbf{Sensitivity}\\[1mm] one assumption changed};
+    \node[blk=30mm, right=of c] (d) {\textbf{Historical}\\[1mm] superseded data scope; reported only};
+  \end{tikzpicture}
+  \par\vspace{4mm}
+  {\color{figgray} Primary metric: MCC at threshold 0.5; Holm correction across confirmatory hypotheses.}
+\end{frame}
+
+\begin{frame}{Model selection never sees the test partition}
+  \centering
+  \begin{tikzpicture}[x=0.9mm, y=1mm]
+    \foreach \i in {0,...,4} {
+      \draw[figboxline, fill=white, line width=1pt] ({\i*20}, 0) rectangle ({\i*20+19}, 10);
+      \node[fig label] at ({\i*20+9.5}, 5) {fold \the\numexpr\i+1\relax};
+    }
+    \draw[figred, fill=figlred, line width=1.6pt] (108, 0) rectangle (138, 10);
+    \node[fig label] at (123, 5) {test};
+    \draw[decorate, decoration={brace, amplitude=2mm}, figgray, line width=1pt] (0, 13) -- (99, 13);
+    \node[fig note, above] at (49.5, 16) {inner folds: configuration and epochs};
+    \node[fig note, below, text width=34mm] at (123, -3) {scored once, after the protocol is fixed};
+    \node[fig note, below, text width=80mm] at (49.5, -3) {10 predeclared seeds; seeds measure training variation, not biological replication};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Effects are summarised per cluster, then tested across clusters}
+  \centering
+  \begin{tikzpicture}[node distance=4mm, every node/.append style={text width=27mm, minimum height=18mm}]
+    \node[fig box, visible on=<1->, dim on=<2-4>] (a) {Seed difference\\ $\Delta_{d,r}$};
+    \node[fig box, right=of a, visible on=<2->, dim on=<3-4>] (b) {Dataset effect\\ median over seeds};
+    \node[fig box, right=of b, visible on=<3->, dim on=<4>] (c) {Cluster effect\\ median over its datasets};
+    \node[fig output, right=of c, visible on=<4->] (d) {Wilcoxon test\\ across clusters};
+    \draw[fig data, visible on=<2->, dim on=<3-4>] (a) -- (b);
+    \draw[fig data, visible on=<3->, dim on=<4>] (b) -- (c);
+    \draw[fig data, visible on=<4->] (c) -- (d);
+  \end{tikzpicture}
+  \par\vspace{4mm}
+  \only<1>{{\color{figgray} $\Delta_{d,r}=\mathrm{MCC}_{A,d,r}-\mathrm{MCC}_{B,d,r}$, paired by seed}}%
+  \only<2>{{\color{figgray} 95\,\% interval from 10,000 paired bootstrap resamples}}%
+  \only<3>{{\color{figgray} related datasets count once}}%
+  \only<4>{{\color{figgray} at least 10 clusters; effect sizes and win--tie--loss counts reported with every test}}
+\end{frame}
+
+\begin{frame}{Transfer pre-trains on other clusters and fine-tunes on the target}
+  \centering
+  \begin{tikzpicture}[node distance=8mm, every node/.append style={text width=36mm, minimum height=20mm}]
+    \node[fig box] (a) {Pre-train on all other clusters, records like the target removed};
+    \node[fig box, right=of a] (b) {Fine-tune on the target's training partition};
+    \node[fig output, right=of b] (c) {Test: Experiment 9};
+    \node[fig output, below=6mm of c] (d) {Test without fitting: Experiment 10};
+    \draw[fig data] (a) -- (b);
+    \draw[fig data] (b) -- (c);
+    \draw[fig data] (a.south) |- (d.west);
+  \end{tikzpicture}
+  \par\vspace{2mm}
+  {\color{figgray} Only the architecture passes from the target into pre-training, never a sample or weight.}
+\end{frame}
+
+% ---------------------------------------------------------------- Results
+\begin{frame}{Historical reference: XGBoost exceeds logistic regression on 21 of 25 datasets}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering
+      % Dot plot, not bars: the axis may start above zero; the break is marked.
+      \begin{tikzpicture}[x=420mm, y=1mm]
+        \draw[figgray, line width=0.8pt] (0.44, 0) -- (0.60, 0);
+        \foreach \t in {0.45, 0.50, 0.55, 0.60} {
+          \draw[figgray, line width=0.8pt] (\t, 0) -- (\t, -1.5);
+          \node[fig label, below] at (\t, -1.5) {\t};
+        }
+        \node[fig label] at (0.44, 0) {/\!/};
+        \draw[figboxline, line width=3pt] (0.4942, 12) -- (0.5556, 12);
+        \fill[figgray] (0.4942, 12) circle (2mm);
+        \fill[modelclassical] (0.5556, 12) circle (2mm);
+        \node[fig label, above, text=figgray] at (0.4942, 15) {logistic regression};
+        \node[fig label, above, text=modelclassical] at (0.5556, 15) {XGBoost};
+        \node[fig label, below] at (0.4942, 9) {0.494};
+        \node[fig label, below] at (0.5556, 9) {0.556};
+        \node[fig note, below] at (0.52, -8) {median MCC over 25 datasets};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{itemize}
+        \item Paired difference 0.057, 95\,\% interval 0.029--0.078
+        \item Historical scope with GraphPro: exploratory
+        \item Experiment 1 repeats it on the eligible scope \pend{pending}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \source{ten-seed replication, thesis Appendix A.7}
+\end{frame}
+
+\begin{frame}{\pend{Experiment 2: tuned CapsProm against CNNProm, finding to state}}
+  \centering
+  \pendingplot{paired MCC effect, tuned CapsProm minus CNNProm}{one point per cluster, 24 clusters, with its 95\,\% interval}
+  \par\vspace{2mm}
+  {\color{figgray} Primary confirmatory test, local training.}
+\end{frame}
+
+\begin{frame}{\pend{Experiments 3 and 4: where the gain comes from, finding to state}}
+  \centering
+  \pendingplot{paired MCC effect against each comparator}{per cluster: parameter-matched CNN, CapsProm reference, best classical baseline}
+\end{frame}
+
+\begin{frame}{\pend{Experiments 5 to 8: which components matter, finding to state}}
+  \centering
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \foreach \x/\y/\lbl in {0/24/Routing (5), 70/24/Representation (6), 0/0/Second input (7), 70/0/Window positions (8)} {
+      \fill[figpanel] (\x, \y) rectangle ({\x+62}, {\y+18});
+      \draw[figmuted, dashed, line width=1pt] ({\x+31}, \y) -- ({\x+31}, {\y+18});
+      \node[fig label, anchor=south west] at (\x, {\y+18}) {\lbl};
+      \node[fig note] at ({\x+15}, {\y+9}) {pending};
+    }
+  \end{tikzpicture}
+  \par\vspace{1mm}
+  {\color{figgray} Same axis in every panel: effect against the tuned CapsProm.}
+\end{frame}
+
+\begin{frame}{\pend{Experiments 9 and 10: transfer across organisms, finding to state}}
+  \centering
+  \pendingplot{paired MCC effect after pre-training and fine-tuning}{one point per cluster; Experiment 10 scored without fitting}
+  \par\vspace{2mm}
+  {\color{figgray} Second primary confirmatory test.}
+\end{frame}
+
+\begin{frame}{\pend{Experiments 11 and 12: one model for every organism, finding to state}}
+  \centering
+  \pendingplot{paired MCC effect, global models and cross-study scoring}{global CapsProm against the tuned global CNN and CNNProm}
+\end{frame}
+
+\begin{frame}{\pend{Experiments 13 and 14: eukaryotic windows and later variants, finding to state}}
+  \centering
+  \pendingplot{paired MCC effect against the tuned CapsProm}{5 eukaryotic datasets in 3 clusters, descriptive; A-CapsProm, SparseCapsProm, DNA-BERT}
+\end{frame}
+
+% ---------------------------------------------------------------- Close
+\begin{frame}{Four limits bound what the results can claim}
+  \begin{enumerate}
+    \item The TSS anchor is verified for 26 of 36 prokaryotic datasets; ten have no independent map
+    \item Eukaryotic results are descriptive: 3 clusters, fewer than the 10 a test needs
+    \item Homology control stops at near-duplicates; longer-range homology remains
+    \item Source negatives differ by construction, so published-dataset results are read per source
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{The thesis leaves a protocol, rebuilt data and an identity check}
+  \centering
+  \begin{tikzpicture}[node distance=6mm]
+    \node[blk] (a) {\textbf{Protocol}\\[1mm] confirmatory tests fixed in advance, on dependency clusters};
+    \node[blk, right=of a] (b) {\textbf{Rebuilt data}\\[1mm] 41 audited datasets, two negative-set types, no leakage};
+    \node[blk, right=of b] (c) {\textbf{Identity check}\\[1mm] benchmarks verified from evidence independent of names};
+  \end{tikzpicture}
+  \par\vspace{4mm}
+  {\color{figgray} Model results: \pend{pending Experiments 1--14}}
+\end{frame}
+
+\begin{frame}{Conclusions answer the five research questions}
+  \begin{enumerate}
+    \item Capsule network against classical and published models: \pend{pending}
+    \item Components and inputs that matter: \pend{pending}
+    \item Generalization across organisms and studies: \pend{pending}
+    \item 251-bp eukaryotic windows: \pend{pending}
+    \item Later variants and DNA-BERT: \pend{pending}
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------- Backup
+\appendix
+
+\begin{frame}{Backup: exact-sequence integrity policies}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}lp{95mm}@{}}
+    \toprule
+    Condition & Resolution \\
+    \midrule
+    Generation duplicate & overwrite outputs, test idempotence \\
+    Same-label duplicate & keep one copy before partitioning \\
+    Cross-label collision & remove every copy from both classes \\
+    Partition overlap & rebuild from indivisible groups \\
+    Invalid DNA & remove wrong length or non-ACGT before partitioning \\
+    \bottomrule
+  \end{tabular}
+  \source{thesis, Table 2}
+\end{frame}
+
+\begin{frame}{Backup: experiments and their evidential labels}
+  \centering
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}rp{62mm}l@{}}
+    \toprule
+    No. & Comparison & Label \\
+    \midrule
+    \rowcolor{figlgray} 2 & tuned CapsProm vs CNNProm & confirmatory, primary \\
+    3 & vs parameter-matched CNN & confirmatory, secondary \\
+    4 & vs reference and best classical & secondary / exploratory \\
+    \rowcolor{figlgray} 9 & after pre-training, vs CNNProm & confirmatory, primary \\
+    10 & leave-one-cluster-out & confirmatory, secondary \\
+    11 & global CapsProm vs global CNN & confirmatory, global \\
+    1, 5--8, 12--14 & baselines, components, cross-study, eukaryotes, variants & exploratory \\
+    \bottomrule
+  \end{tabular}
+  \source{thesis, Table 5}
+\end{frame}
+
+\begin{frame}{Backup: replication and statistics}
+  \begin{itemize}
+    \item Seeds: 13, 29, 42, 71, 101, 137, 173, 211, 251, 293
+    \item Dataset summary: median and interquartile range over seeds
+    \item Within dataset: paired bootstrap, 10,000 stratified resamples, same indices for both models
+    \item Across clusters: two-sided Wilcoxon signed-rank; Friedman then predeclared pairs for three or more models
+    \item Family-wise level 0.05, Holm correction
+  \end{itemize}
+  \source{thesis, Sections 7.6--7.8}
+\end{frame}
+
+\begin{frame}{Backup: near-duplicate sensitivity, corrected earlier scope}
+  \centering
+  \begin{tabular}{@{}rrrr@{}}
+    \toprule
+    Max.\ distance & Min.\ identity (\%) & Test sequences & Share (\%) \\
+    \midrule
+    1 & 98.77 & 17 & 0.047 \\
+    2 & 97.53 & 32 & 0.089 \\
+    4 & 95.06 & 49 & 0.136 \\
+    \rowcolor{figlgray} 8 & 90.12 & 96 & 0.267 \\
+    \bottomrule
+  \end{tabular}
+  \source{thesis Table 19}
+\end{frame}
+
+\begin{frame}{Backup: historical classical reference, ten seeds}
+  \centering
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Quantity & Result \\
+    \midrule
+    Median logistic-regression MCC & 0.4942 \\
+    Median seed-aggregated XGBoost MCC & 0.5556 \\
+    \rowcolor{figlgray} Median paired MCC difference & 0.0574 \\
+    Bootstrap 95\,\% interval & [0.0293, 0.0777] \\
+    XGBoost wins / ties / logistic wins & 21 / 0 / 4 \\
+    Wilcoxon two-sided $p$ & $6.6\times10^{-6}$ \\
+    \bottomrule
+  \end{tabular}
+  \source{thesis Appendix A.7; scope included GraphPro, exploratory}
+\end{frame}
+
+\end{document}

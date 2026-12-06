@@ -7,7 +7,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,colortbl}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathreplacing}
 \usefonttheme{serif}
 \usefonttheme{professionalfonts}
 
@@ -23,13 +23,29 @@
   fig box/.append style={font=\normalsize, line width=1pt},
   fig output/.append style={font=\normalsize},
   fig label/.append style={font=\normalsize},
-  fig note/.append style={font=\normalsize},
+  fig note/.append style={font=\normalsize, align=flush center},
   fig cell/.append style={font=\normalsize},
   fig data/.append style={line width=1.6pt},
   fig config/.append style={line width=1.6pt},
   fig test/.append style={line width=1.6pt},
   marker/.style={circle, fill=fignavy, text=white, font=\small\bfseries, inner sep=1.5pt},
+  % Thesis block roles: scalar maps grey, capsule layers teal with a heavy outline.
+  scalar/.style={fig box, fill=figlgray},
+  caps/.style={fig box, fill=figlteal, draw=figteal, line width=1.6pt},
 }
+
+% Planned chart for a result that does not exist yet: empty axis, zero line, and what
+% each mark will be. #1 axis label, #2 description. Never fill it with invented values.
+\newcommand{\pendingplot}[2]{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \fill[figpanel] (0, 0) rectangle (124, 38);
+    \draw[figgray, line width=0.8pt] (0, 0) -- (124, 0);
+    \draw[figmuted, dashed, line width=1pt] (62, 0) -- (62, 38);
+    \node[fig label, below] at (62, 0) {0};
+    \node[fig note, below] at (62, -6) {#1};
+    \node[fig note, text width=96mm, fill=figpanel] at (62, 22) {results pending\\[1mm] #2};
+  \end{tikzpicture}}
+\newcommand{\pend}[1]{{\color{figmuted}[#1]}}
 
 % One quiet design language: plain frame, a thin rule under the title, slide number.
 \setbeamertemplate{navigation symbols}{}
@@ -163,6 +179,12 @@
     \node[blk, right=of b] (c) {\textbf{Option C}\\[1mm] effort, evidence, risk};
   \end{tikzpicture}
   \par\vspace{4mm}{\color{figmuted} Decision needed today: one option for the final protocol}
+\end{frame}
+
+% Pending result (Proof): bracketed grey title, planned chart drawn empty.
+\begin{frame}{\pend{Experiment N: comparison, finding to state}}
+  \centering
+  \pendingplot{paired MCC effect, model A minus model B}{one point per cluster, with its 95\,\% interval}
 \end{frame}
 
 \begin{frame}{Conclusions answer the research questions}

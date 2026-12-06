@@ -31,6 +31,23 @@ already contains the slide styles and step-build helpers below.
 - Keep slide sources apart from the thesis figure files (e.g. next to the talk), and the
   same symbols and terms as the thesis.
 
+## Slide width
+
+A Beamer 16:9 frame leaves about **140 mm** of text width and about 65 mm of height
+under a one-line title (a two-line title takes about 10 mm more).
+
+- Boxes in a row: n × (text width + 2 inner sep) + (n − 1) × node distance ≤ 140 mm.
+  At 11 pt, the longest word sets the minimum box width: "partitioning",
+  "Harmonization" need about 24 mm, so five boxes in a row is the limit.
+- Grey notes under boxes use `align=flush center` (the template sets it); `center`
+  hyphenates words such as "CapsProm" in narrow boxes.
+- Labels to the left of a bar chart extend into the margin; leave room in the column
+  split (about 0.62 / 0.36 for a chart and a text column).
+- A note drawn over a reference line needs `fill` with the background colour.
+- Ordinary TikZ pitfalls (braces around computed coordinates, no `\ifdim` inside an
+  option, the `decorations.pathreplacing` library for braces) are as in
+  technical-figures.
+
 ## Step builds in Beamer/TikZ
 
 Rule: at step *n*, elements of steps < n are dimmed, step *n* is at full strength, later
