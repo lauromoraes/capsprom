@@ -17458,6 +17458,23 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** The v4 code (`PGCapsNetV4` in a new file, the runner stage, the added trace fields, unit tests, `make check-remote`), then P1 on bioserver04.
 - **State.** No code, run, dataset or split changed.
 
+## R-730 · 2026-12-06 · Matched CNN (G2a) learning rate under F1: the doubled lock rate
+
+- **Decision (project owner, 2026-12-06, "A G2a herda o dobro da taxa do lock").** The matched
+  CNN (G2a) is trained at the learning rate of the G3 lock under M-20b, twice the selected
+  rate. The lock and G2a then differ only in the capsule part, as the held-constant table of
+  E4 requires (specs/modeling_methodology.md, Part 4).
+- **Recorded in** `specs/modeling_methodology.md`, M-20d and owner answer 4 of M-20, and the M-20
+  row of the decision table.
+- **Checks behind it (read only, side-chat results 4 and 5).** The D3 target
+  `_count(CapsProm(capsule))` counts every trainable parameter, so it includes the learned
+  per-class bias (SB2) of the v3 locks. `output_dim` is 16 in all 36 G3 locks
+  (`configs/capsprom_g3_frozen_space_v1.yaml`; v3 overrides neither field), so the bias is 32
+  parameters per lock, inside the 5% D3 tolerance.
+- **Still needed before G2a runs on v3.** `matched_cnn.d3_config` refuses F1 and SB2 today
+  (`require_original_stem_and_votes`). It is lifted with its own test covering both, copying
+  only the stem and the convolutions into the CNN, in the E4 contract's code.
+
 ## R-728 · 2026-12-06 · E9 check of iPro-MP 15 against the D'Arrigo 2016 map (audit v5)
 
 - **Request.** The owner asked for the full E9 check of iPro-MP 15 (*P. putida* KT2440), the
