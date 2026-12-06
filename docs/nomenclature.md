@@ -46,6 +46,7 @@ Follow Sabour et al. (2017) and Mazzia et al. (2021).
 | squash function, margin loss, reconstruction decoder | | |
 | exponential squash (Xi et al., 2017) | exponential activation, exp squash | Capsule nonlinearity `(1 − e^{−‖s‖}) s/‖s‖`, adopted by Mazzia et al. (2021); cite `xi2017capsule` |
 | exponential first-layer activation (Koo and Ploenzke, 2021) | exponential squash, exp activation | Cite `koo2021improving`; elementwise `exp` on the first convolution's outputs; not a capsule nonlinearity; never shortened to "exponential activation" when the exponential squash appears in the same chapter |
+| motif capsules (motif layer) | motif caps, intermediate capsules, hidden capsules | Project term for a capsule layer between the primary and the class capsules, routed from a (dilated) window of primary capsules so one capsule can span two promoter elements; define once; the exploratory design is the "motif-capsule pilot" |
 | self-attention routing | | Mazzia et al. (2021) |
 | uniform routing | | Ablation: equal coupling coefficients, no iterations |
 | stem | trunk | Convolutional layers before the primary capsules; term from He et al. (2016, 2019); define once |
