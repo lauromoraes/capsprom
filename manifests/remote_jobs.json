@@ -2007,6 +2007,26 @@
       "started_at_utc": "2026-12-05T23:54:12Z",
       "status": "running",
       "working_directory": "/home/lauro/capsprom_runs/modeling_pilot_v_v1"
+    },
+    {
+      "command": "./run_z.sh (sha256 023ad5fd...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_modeling_pilot_z.py run --release configs/modeling_pilot_z_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/modeling_pilot_z_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "modeling-pilot-z-v1",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "R-675, R-684, R-685, R-686, R-687. Pilot Z (label-noise losses Z1 to Z3 at the G3 refit v2 inner folds), contract 5cb3c9d4..., release 7014e07d.... Code 2301027 as an LF git archive, 1,263 files verified (logs/snapshot_z.sha256). Training files and the v2 outputs linked read only from /mnt/nupeb/dprom/capsprom_g3_local_final_v2; the v2 plan (467ba21f...) and the two pinned readouts (F1 rate 04ebc213..., stem df0633e7...) copied and matched. Dry check passed (logs/dry_check.txt, script 4cecaff8...): contract and release hashes, 105 anchors, refusal without a release, intergenic row counts of the seven sets, plan 20fbefe3... with 63 units and the check job (iPro-MP 01, seed 13, fold 0; expected best epoch 26, MCC 0.786562...). Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_z.sh (f2e0a289..., started 2026-12-06T00:49:44Z, PID 28498, boot-time resume row chain-z, backup resume_jobs.tsv.bak-pilot-z; log ops/chain_z.log): it waits for chain_b3.sh to exit with code zero (after the G3 refit v3 epoch stage) and starts this job when the RTX 3060 is free; any non-zero exit stops the wait. started_at_utc and remote_process_id are filled when the waiter starts the job.",
+      "remote_process_id": null,
+      "result_paths": [
+        "outputs/modeling_pilot_z_v1/plan_state.json",
+        "outputs/modeling_pilot_z_v1/check/seed-13/jobs/<config>/<dataset>/fold-0/",
+        "outputs/modeling_pilot_z_v1/units/<arm>/seed-<seed>/jobs/<config>/<dataset>/fold-<k>/",
+        "outputs/modeling_pilot_z_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": null,
+      "status": "queued",
+      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_z_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
