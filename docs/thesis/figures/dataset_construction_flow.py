@@ -18,11 +18,11 @@ begin(W, H, "CapsProm: dataset construction, from sources to partitions")
 
 
 def window_glyph(x, y, w, tss_frac, left, right, color):
-    """A window bar with the TSS tick at its declared index."""
+    """A window bar with the TSS tick at its declared index; the TSS is red (spec color roles)."""
     rect(x, y, w, 8, fill="#FFFFFF", stroke=color, sw=1.1, rx=1)
     tx = round(x + w * tss_frac, 1)
-    add(f'<line x1="{tx}" y1="{y - 5}" x2="{tx}" y2="{y + 13}" stroke="{INK}" stroke-width="1.6"/>')
-    text(tx, y - 8, "TSS", size=BODY, anchor="middle", color=INK, weight="bold")
+    add(f'<line x1="{tx}" y1="{y - 5}" x2="{tx}" y2="{y + 13}" stroke="{RED}" stroke-width="1.6"/>')
+    text(tx, y - 8, "TSS", size=BODY, anchor="middle", color=RED, weight="bold")
     text(x, y + 23, left, anchor="start", color=GRAY)
     text(x + w, y + 23, right, anchor="end", color=GRAY)
 
