@@ -131,7 +131,10 @@ tested it, alone and with the other changes of \citet{mazzia2021efficient}, in
 the tuned CapsProm of three datasets, scored on their inner folds only. No
 variant outperformed the tuned CapsProm;
 with self-attention routing alone, the network nearly failed to learn on two of
-the three datasets. These studies are exploratory and are listed in
+the three datasets. In the variants with a learned class gain, the attention
+weights were later found not to depend on the input
+(Section~\ref{sec:models-sparsecapsprom}), so those variants did not route by
+content. These studies are exploratory and are listed in
 Appendix~\ref{app:traceability}.
 
 \section{Convolutional Controls}\label{sec:models-cnn-controls}
@@ -154,10 +157,28 @@ only the model and its search space differ. It is never called CNNProm.
 
 \section{SparseCapsProm}\label{sec:models-sparsecapsprom}
 
-SparseCapsProm is reserved for capsule-network variants designed to reduce
-model complexity or encourage sparse feature interactions.
+SparseCapsProm is the capsule variant proposed in this thesis to reduce the
+number of parameters and to make the evidence for each class come from a few
+positions of the window. It changes CapsProm in two ways. First, each class
+capsule pools the votes of the primary capsules with a sparse map,
+entmax-1.5~\citep{peters2019sparse}, which can give most primary capsules
+exactly zero weight, in place of the coupling coefficients of dynamic routing.
+Second, the vote transformation is shared across sequence positions, as in a
+convolution, rather than learned separately for each primary capsule. Its
+starting point is the attention-pooling form of the self-attention routing of
+Section~\ref{sec:models-self-attention-routing}.
 
-One exploratory design of this family, the motif-capsule pilot, tests whether a
+In a preliminary study on the inner folds of three datasets, SparseCapsProm
+exceeded this starting point with 17\% to 24\% of its parameters, whereas
+sparse pooling alone and shared votes alone did not. Its pooling map, however,
+turned out not to depend on the input: it acts as a learned, fixed mask over
+positions. A version whose pooling depends on the sequence content is under
+study, and the final form of SparseCapsProm and its comparison in
+Experiment~14 are pending.
+
+\pendingresults
+
+A related exploratory design, the motif-capsule pilot, tests whether a
 capsule network can represent the distance between two promoter elements, a
 relation that no single primary capsule of the reference architecture spans.
 Figure~\ref{fig:motif-capsule-pilot} shows its design. A layer of motif capsules,
@@ -170,8 +191,6 @@ eight arms cross the motif layer, the pooling map, and a position coordinate
 added to each input capsule.
 
 \input{figures/motif_capsule_pilot}
-
-\pendingresults
 
 \section{Attention-Enhanced CapsProm}\label{sec:models-acapsprom}
 
