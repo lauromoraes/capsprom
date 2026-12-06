@@ -566,6 +566,27 @@ The observed MCC difference is 0.0597 in favor of XGBoost. Because these are
 single-seed development runs and no paired interval or randomization test has
 yet been executed, the difference is descriptive rather than confirmatory.
 
+The 3-mer part of this representation was examined on the 26 harmonized
+datasets with source-provided negatives.
+Figure~\ref{fig:historical-recurrent-trimers} counts, for each 3-mer, the
+datasets in whose training partition it is among the 25 largest class-wise
+frequency differences. AT-rich 3-mers such as AAA, AAT, TAA, and TTA are more
+frequent in promoters in most of the datasets where they are selected, and
+GC-rich 3-mers such as CGC, GCC, and GCG in non-promoters, in line with the
+AT-rich $-10$ element of bacterial promoters
+(Section~\ref{sec:bg-bacterial-promoters}). The direction is not uniform: TGT
+is promoter-enriched in eight datasets and non-promoter-enriched in eight.
+Restricted to the 13 bacterial CDBProm and CNNProm datasets
+(Figure~\ref{fig:eligible-recurrent-trimers}), each of the 18 3-mers of
+Figure~\ref{fig:historical-recurrent-trimers} keeps one direction, so their
+reversals come from the GraphPro and eukaryotic datasets.
+Because the GraphPro class files associate each class with one strand
+(Appendix~\ref{app:historical-audit-interpretation}) and the negative-set types
+differ across sources, part of this signal may reflect dataset construction
+rather than promoter biology; the figure is descriptive and selects no feature.
+
+\input{figures/recurrent_discriminative_trimers}
+
 \subsection{Exploratory integration test on source-provided negatives}
 
 The harmonized integration was verified on the GraphPro

@@ -1,5 +1,12 @@
 \chapter{Materials and Methods}\label{chap:materials-methods}
 
+This chapter describes the data on which the experiments rest. It states the
+research design, the eligible datasets and how they were acquired, the
+harmonization and integrity rules applied to every record, and the protocol
+that links data, features, models, and evaluation. The feature
+representations, the models, and the evaluation rules follow in the next three
+chapters.
+
 \section{Research Design}\label{sec:methods-research-design}
 
 This thesis is organized around a reproducible experimental protocol. Each experiment is described by its data-generating source, preprocessing transformation, feature representation, model family, evaluation rule, and recorded outcomes.
@@ -156,3 +163,7 @@ The experimental protocol separates data validation, feature construction, model
 The data scope used before the eligible scope was fixed, its preprocessing
 pipeline, and the audits that led to its replacement are described in
 Appendix~\ref{sec:methods-historical-scope}.
+
+With the datasets and their partitions fixed,
+Chapter~\ref{chap:feature-engineering} describes how each sequence window is
+turned into the numerical inputs of the models.

@@ -137,6 +137,26 @@ stands for the other 60 of the $4^3=64$ k-mers, all zero here.}
 \label{fig:onehot-kmer-feature-diagram}
 \end{figure}
 
+Figure~\ref{fig:eligible-recurrent-trimers} shows that 3-mer frequencies carry
+class information in bacterial promoter windows. In the training partitions of
+the 13 bacterial CDBProm and CNNProm datasets, each of the 18 3-mers that most
+often separate the classes points in the same direction in every dataset in
+which it is selected: AT-rich words such as TAA, AAA, ATA, AAT, and TTA are
+more frequent in promoters, and GC-rich words such as CGC, GGC, and GCC in
+non-promoters. This agrees with the AT-rich $-10$ element of bacterial
+promoters (Section~\ref{sec:bg-bacterial-promoters}) and supports the 3-mer
+frequencies of the classical baselines. The evidence is descriptive and does
+not separate promoter biology from negative-set construction: the
+source-provided negatives of both sources come from coding or downstream
+regions (Section~\ref{sec:methods-dataset-scope}), so part of the contrast may
+reflect how the negatives were built. The counts were made on the partitions
+of the earlier data scope; repeating them on the homology partitions of the
+eligible scope would require a new analysis.
+Appendix~\ref{app:historical-baselines} gives the same count over the 26
+datasets of that scope, where the direction is not uniform.
+
+\input{figures/eligible_recurrent_trimers}
+
 \section{GC Content and Nucleotide Skew}\label{sec:features-gc-skew}
 
 GC content records the proportion of guanine and cytosine bases in a sequence or local window. Let $N_\nu(x_i)$ be the number of occurrences of nucleotide $\nu\in\Sigma_{\mathrm{DNA}}$ in $x_i$. The global descriptors used in this family include
@@ -344,3 +364,9 @@ compositional or pseudo-composition vectors, physicochemical profiles, and learn
 embeddings; the fusion mechanism is not tied to any single feature family.}
 \label{fig:multihead-feature-fusion-diagram}
 \end{figure}
+
+These representations are the inputs of the models of
+Chapter~\ref{chap:models}: the classical baselines use the $k$-mer, GC, and
+skew features, the convolutional and capsule networks use one-hot input, and
+the fusion design of Figure~\ref{fig:multihead-feature-fusion-diagram} adds a
+second input in Experiment~7.

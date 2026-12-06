@@ -1,0 +1,19 @@
+% !TEX root = ../main.tex
+% Generator: recurrent_discriminative_trimers.py (Template C); data: exploratory
+% feature analysis of the historical harmonized scope, training partitions only.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/recurrent_discriminative_trimers.pdf}
+\caption[Recurrent discriminative 3-mers in the historical scope]{Recurrent
+discriminative 3-mers in the 26 harmonized datasets of the historical scope
+(CDBProm, CNNProm, and GraphPro; the eukaryotic CNNProm windows cropped to
+81~bp). In each dataset, the 64 3-mers are ranked by the absolute difference
+between their frequencies in the promoter and non-promoter windows of the
+training partition. A bar counts the datasets in which a 3-mer is among the 25
+largest differences, split by the class in which it is more frequent; the label
+gives the two counts (promoter / non-promoter). The 18 most recurrent 3-mers are
+shown, ordered by count and then by mean absolute difference. Test partitions
+are not used. The datasets differ in organism and negative-set type, so the
+counts describe recurrence, not effect size.}
+\label{fig:historical-recurrent-trimers}
+\end{figure}
