@@ -1935,15 +1935,15 @@
       "job_id": "efficient-capsprom-dimension-study-v1",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_py.log",
-      "notes": "R-642, R-646, R-668, R-671. Capsule-dimension search of T0, release eae8970e.... Code cc45e8a (snapshot_sha256.txt), the six training files copied from the G3 study folder and checked (check_materialized); CPU dry check passed (logs/dry_check_cpu.txt). The GPU part of the dry check (CUDA, peak memory of the four d_in x d_out corners at the largest N and batch 64) runs in the chain right before the start: logs/gpu_check_t0.py d4fa94d8..., result in logs/dry_check_gpu.txt; a failure stops the queue. Queued on bioserver03 by the host-side chain /mnt/nupeb/dprom/ops/chain_b3.sh (2c402f4c..., started 2026-12-05T23:34:56Z, PID 25676, boot-time resume row chain-b3; log ops/chain_b3.log): it waits for sparse-content-stage2-v1 to exit with code zero, then starts this job when the RTX 3060 is free; any non-zero exit stops the queue. started_at_utc and remote_process_id are filled when the chain starts the job.",
-      "remote_process_id": null,
+      "notes": "R-642, R-646, R-668, R-671. Capsule-dimension search of T0, release eae8970e.... Code cc45e8a (snapshot_sha256.txt), the six training files copied from the G3 study folder and checked (check_materialized); CPU dry check passed (logs/dry_check_cpu.txt). The GPU part of the dry check (CUDA, peak memory of the four d_in x d_out corners at the largest N and batch 64) runs in the chain right before the start: logs/gpu_check_t0.py d4fa94d8..., result in logs/dry_check_gpu.txt; a failure stops the queue. Queued on bioserver03 by the host-side chain /mnt/nupeb/dprom/ops/chain_b3.sh (2c402f4c..., started 2026-12-05T23:34:56Z, PID 25676, boot-time resume row chain-b3; log ops/chain_b3.log): it waits for sparse-content-stage2-v1 to exit with code zero, then starts this job when the RTX 3060 is free; any non-zero exit stops the queue. started_at_utc and remote_process_id are filled when the chain starts the job. Started by the chain at 2026-12-06T02:12:58Z after stage 2 exited 0 (02:12:56Z) and the GPU dry check passed (exit 0); python PID 29502 (recorded by the monitor session from ops/chain_b3.log and pgrep).",
+      "remote_process_id": 29502,
       "result_paths": [
         "outputs/efficient_capsprom_dimension_study_v1/search/<dataset>/ledger.json",
         "outputs/efficient_capsprom_dimension_study_v1/mlflow.db"
       ],
       "server": "bioserver03",
-      "started_at_utc": null,
-      "status": "queued",
+      "started_at_utc": "2026-12-06T02:12:58Z",
+      "status": "running",
       "working_directory": "/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1"
     },
     {
