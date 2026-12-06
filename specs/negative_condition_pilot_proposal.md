@@ -30,7 +30,7 @@ aside in all three proposed forms, on the capacity measured in F-205 (section 8,
 The design direction and the condition list are approved. No contract, build, code, or run
 is. A data change needs a new versioned build and contract
 (`specs/data_provenance_policy.md`); every gate stays closed until the owner answers
-section 9.
+section 10.
 
 ## 1. Question
 
@@ -61,7 +61,7 @@ Two findings carry into the design instead:
 The rounds behind this section are exploratory, used linear, tree and CNNProm models on
 81 nt prokaryotic windows only, and never read a test partition. They bound no claim here.
 
-Pilot X asks: **what does a model trained under one negative condition score on every
+This pilot asks: **what does a model trained under one negative condition score on every
 other?** The object of interest is the full train-by-test matrix, not any single number.
 
 ## 2. Training arms
@@ -215,7 +215,7 @@ recover is bounded by those same small gaps. Two consequences for this section:
   | CDBProm *C. pneumoniae* | -35 box (F-203), with -10 as a secondary read |
   | iPro-MP 15 *P. putida* | **none; no motif panel** |
 
-  The motif panels therefore run on 2 of the 3 datasets. Question 1 of section 9 asks
+  The motif panels therefore run on 2 of the 3 datasets. Question 1 of section 10 asks
   whether to accept that or to change the trio.
 - **`genomic_offset` feasibility.** The machinery exists for all 36 datasets: build config
   v3 produced every `recon` panel and audit v2 passed all 36 (F-202) using the 100-nt margin
