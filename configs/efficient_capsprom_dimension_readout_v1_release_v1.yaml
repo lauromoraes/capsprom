@@ -1,14 +1,17 @@
 # Training release for configs/efficient_capsprom_dimension_readout_v1.yaml (readout of the
-# capsule-dimension search of T0; logs R-648 to R-650, R-693, R-696). Once authorized it opens only
+# capsule-dimension search of T0; logs R-648 to R-650, R-693, R-696, R-697). It opens only
 # the readout's training gate, through scripts/run_dimension_readout.py run --release <this file>.
 # capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and refuses
-# any release that opens another gate as well. Draft: pending the owner's authorization.
+# any release that opens another gate as well. Authorized (R-697): training_enabled is open for this
+# release only.
 release:
   name: efficient-capsprom-dimension-readout-v1-release-v1
-  version: 0.1.0
-  status: draft_pending_owner_authorization
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-06'
+  authorization_source: explicit_owner_instruction "Autorizo" (R-697)
   drafted_on: '2026-12-06'
-  research_log: R-696
+  research_log: R-696, R-697
 
 scope:
   pilot_config: configs/efficient_capsprom_dimension_readout_v1.yaml
@@ -90,5 +93,5 @@ analysis_after_return: >-
   performance.
 
 execution_gates:
-  training_enabled: false
+  training_enabled: true
   test_evaluation_enabled: false

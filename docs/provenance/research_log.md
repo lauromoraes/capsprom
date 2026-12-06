@@ -17021,3 +17021,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Test.** `tests/test_efficient_capsprom_dimension_readout_v1.py` checks that the release pins the contract and the lock record, plans 90 fits in the search run folder, and opens only `training_enabled`, which `check_pilot_release` refuses while the draft is closed.
 - **Still pending.** The owner's authorization; then the snapshot, the dry check, the queue or launch, and the registry entry.
 - **State.** No dataset, split, contract, code, or run changed. No test partition was read.
+
+## R-697 · 2026-12-06 · Capsule-dimension search of the dense base (T0): readout release authorized
+
+- **Request (project owner, 2026-12-06, "Autorizo").** Authorization of the readout release drafted in R-696.
+- **Release.** `configs/efficient_capsprom_dimension_readout_v1_release_v1.yaml` moves to version 1.0.0, status `authorized`, with `training_enabled: true` for this release only; no other key changed. With it, `load_dimension_readout(...).gate(release)` opens and returns the release hash (`9f348a4a…`); the readout contract keeps `training_enabled` false.
+- **Next.** As the release says: the code snapshot over the search run folder's code, the CPU dry check, and the run queued behind the G3 refit v3 epoch stage (R-671) and pilot Z (R-687) on the RTX 3060 of bioserver03, with its registry entry.
+- **State.** No dataset, split, contract, code, or run changed. No test partition was read.
