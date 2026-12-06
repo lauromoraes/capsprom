@@ -728,7 +728,7 @@ the contracts since R-539 already carry, and nothing here changes an approved co
 - **M-20d, outside the scope.**
   - The CapsProm reference configuration (E5) runs in two forms (owner answer, 2026-12-04,
     R-603). The primary form is as published, without F1, because it reproduces Moraes et al.
-    (2021). A second form adds F1 at the published learning rate, as a descriptive arm, to
+    (2022). A second form adds F1 at the published learning rate, as a descriptive arm, to
     separate the effect of F1 from the gain of the search. Both report their degenerate-fit
     rate.
   - G1 and the CNNs have no vote sum. The matched CNN (G2a) is matched to the G3 lock's
