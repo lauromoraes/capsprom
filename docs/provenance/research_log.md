@@ -17256,3 +17256,63 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
      - 115 other fits first reached 0.05 at epochs 16 to 49.
 
      The section of the proposal lists the counts per run.
+
+## R-709 · 2026-12-06 · PGCaps synthetic stage v2: code written; the probe finds Δ still does not move, so the 20 fits wait for a redesign
+
+- **Request (project owner, 2026-12-06, "Sim, comece").** Write the v2 code and run the probe of R-704 answer 5.
+- **Code (uncommitted at the time of the probe).** `src/capsprom/models/pgcaps_v2.py`: `PGCapsNetV2` subclasses the v1 `PGCapsNet`, with C1 folded into the kernel (divided by √176), Δ = 40·d and σ = 1 + 10·softplus(r) as properties over new parameters, σ starting at 8 nt; `pgcaps.py` stays byte-identical to the v1 run (its pin in the v2 contract is checked by a test). `src/capsprom/pgcaps_synthetic.py` gains stages (v1 by default, unchanged behaviour), the PG1 reuse with the seed-0 equivalence check against the v1 fit, a v1 run-folder check by the R-690 readout hash, per-epoch Δ, σ and saturation in the trace, the TSS share on decoy-bearing positives, the promoter-capsule saturation, and the per-seed comparison with v1. `scripts/run_pgcaps_synthetic.py` gains `--stage`, `--v1-root`, and `probe`. `tests/test_pgcaps_synthetic_v2.py`: 8 tests (20 with the v1 file, all passing).
+- **Probe (bioserver04, CPU, standing rule; working-tree code in `/mnt/data/dprom/pgcaps_v2_probe/`, no contract run).** PG2v2, seed 0, 10 epochs: the loss is log 2 (0.6931) from epoch 1 to 10 and accuracy 0.49 to 0.50; Δ moves 1 to 2 nt in epoch 1 (−40, −13.3, +13.3, +40 → −38.7, −15.1, +12.3, +41.2) and then stays; σ stays at 7.8 to 8.1. Class-capsule and promoter-capsule saturation are 0.0 at every epoch, against 1.0 in the collapsed v1 seeds.
+- **Reading (not a decision).** C1 removed the saturation but moved the promoter capsules to the other end: the scaled sums are small, so the Sabour squash (quadratic near zero) shrinks them further and the class head sees no signal; the fit sits at chance from the first epoch. By answer 5 the 20 fits wait. Options, none tested: normalise the vote sum by the kernel mass at each t (a weighted mean, whose scale is that of a vote) instead of √N; the exponential squash at the promoter layer, linear near zero (the `nonlinearity="exp"` option of the motif layer); or LayerNorm on the promoter pose. Each needs a v3 contract.
+- **State.** No contract, gate, release, dataset, or split changed. The v2 code gate is not opened; no release was drafted.
+
+
+## R-710 · 2026-12-06 · PGCaps synthetic stage v3 drafted: the exponential squash at the promoter layer, after a norm diagnostic
+
+- **Request (project owner, 2026-12-06, "Redija o contrato v3").** Redesign the stage after the v2 probe (R-709), as R-704 answer 5 requires.
+- **Draft.** `configs/pgcaps_synthetic_stage_v3.yaml`, status `draft_execution_blocked`, every gate closed. It keeps v2 (C1 to C3, generator, loop, PG1 reuse, readout, v1 gate, 10 seeds) and adds C4: the promoter pose uses the Efficient-CapsNet exponential squash (`capsprom_efficient.exp_squash`), linear near zero, in place of the Sabour squash; the motif layers and the C10 head are unchanged, so PG1 is untouched. Arms PG2v3 and PG2pv3. It pins the v2 contract, `pgcaps.py` and `pgcaps_v2.py` (ac0babae…, uncommitted at drafting).
+- **Correction to R-709.** Kernel-mass normalisation was listed there as an option; it shrinks the sum further (about 80 kernel-weighted positions at sigma 8 nt over four types, against sqrt(176) = 13.3), so the draft does not adopt it. LayerNorm on the promoter pose is not adopted because it equalises the lengths that carry the TSS read-out.
+- **Checks proposed in the draft.** Diagnostic D0 before approval: the pre-squash promoter norm, promoter and class lengths and the epoch-1 gradient on delta and sigma, on the v2 model (standing CPU rule); a median norm below 0.5 supports C4, above 2 sends the draft back. Probe P1 before the 20 fits, pre-registered: epoch-10 loss below 0.60 and a delta moved more than 2 nt, else the stage stops.
+- **Open questions (5), each with a recommendation.** D0 before approval (yes); a learned vote gain (not in v3); exp squash in the class head (no); the P1 threshold (loss and delta); seeds (10).
+- **State.** No contract approved, no code, run, dataset or split changed.
+
+
+## R-711 · 2026-12-06 · PGCaps synthetic stage v3: owner answers to the five open questions
+
+- **Answer (project owner, 2026-12-06, "Aceito as cinco").** Every recommendation of R-710 is adopted and recorded in `configs/pgcaps_synthetic_stage_v3.yaml` (`owner_answers`): diagnostic D0 runs before the approval decision; no learned vote gain; the C10 class head keeps the Sabour squash; probe P1 needs an epoch-10 loss below 0.60 and a delta moved more than 2 nt; 10 seeds.
+- **State.** The contract stays `draft_execution_blocked` with every gate closed; approval waits for D0. No code, run, dataset or split changed.
+
+
+## R-714 · 2026-12-06 · PGCaps synthetic stage v3, diagnostic D0: the promoter sums sit deep in the squash dead zone, and so do the class capsules
+
+- **Request (project owner, 2026-12-06, "Sim, rode o D0").** Run diagnostic D0 of the v3 draft (R-710, R-711) before the approval decision.
+- **Code (uncommitted at the run).** `pgcaps_synthetic.norm_diagnostic` and the `norms` command of `scripts/run_pgcaps_synthetic.py`; `train_fit` gains an `observe` callback that fits never pass (one test checks the trace is unchanged with it). The promoter pre-squash norm is read by wrapping `pgcaps.squash`, which only the promoter layer calls.
+- **Run.** bioserver04, CPU, standing rule, working-tree code in `/mnt/data/dprom/pgcaps_v3_d0/`; PG2v2 seed 0, 10 epochs; result `d0_PG2v2_seed0.json` (sha256 1fa50d9d…, returned to `outputs/remote_snapshots/pgcaps_v3_d0/`, gitignored). The trace equals the R-709 probe to the printed digits (loss 0.6931 throughout).
+- **Readout (validation rows; quantiles 5, 50, 95).** Pre-squash promoter norm: 0.0020, 0.0040, 0.0069 at initialisation; 0.0014 median at epochs 1 and 10. Promoter length after the Sabour squash: 1.6e-5 median at initialisation, 2e-6 later. Class-capsule length: 9.5e-9 median at initialisation, below 1e-11 later. Epoch-1 gradient norm on delta_unit: median 5.9e-11, max 4.3e-7; on sigma_unit: median 2.8e-11, max 2.6e-7. Delta moved 1 to 2 nt only because Adam normalises the step, not because the loss pointed anywhere.
+- **Reading against the pre-registered rule.** The median pre-squash norm (0.004) is far below 0.5, so the dead-zone reading of R-709 holds and, by R-710, C4 is the correction. The numbers add a caveat the rule did not foresee: the deficit is a factor of about 250 in scale, not only the curvature. With C4 the promoter lengths would be about 0.004 rather than 1.6e-5, and they then enter the C10 head, whose Sabour squash is quadratic again, so the class lengths may stay near 1e-5 and probe P1 may fail. Owner answer 3 (R-711) sends the draft back only if promoter lengths leave the dead zone while class lengths stay in it; with C4 alone the promoter lengths stay small, so the rule does not trigger, but the risk is the same. Options for the owner, none tested: approve v3 as drafted and let P1 decide; or amend before approval with a learned gain on the vote sum (open question 2) or the exponential squash in the class head as well (open question 3).
+- **State.** The v3 contract is unchanged (draft, every gate closed). No dataset, split or contract run changed.
+
+
+## R-715 · 2026-12-06 · PGCaps synthetic stage v3 amended: promoter scale normalisation in place of the exponential squash, and an arm without C10
+
+- **Request (project owner, 2026-12-06).** "Atualize o contexto e verifique as melhores propostas para incluir em v3", then "Com o 3º braço".
+- **Context read.** The v3 draft (R-710, R-711), D0 (R-714), proposal section 3.7 and earlier scale findings: orthogonal votes raise a dead start only to about 0.06 (R-566); a learned pooling gain moves less than 14 % (R-612); a C10 head learns when its input ends near norm 1 and a head that starts in range can drift dead (R-652); the primary-scale proposal normalises before the squash (R-706).
+- **Amendment.** `configs/pgcaps_synthetic_stage_v3.yaml` 0.2.0, still `draft_execution_blocked`, every gate closed.
+  - C4 is now a scale normalisation of the promoter vote sum: one scalar per batch (root-mean-square norm over rows and candidates, no centring, no learned parameter, running mean in evaluation), so the root-mean-square pre-squash norm is 1 and the relative lengths across t and rows are kept. The exponential squash of 0.1.0 is withdrawn because it fixes the curvature but not the factor of about 250 that D0 measured; the Sabour squash stays at every layer.
+  - A third arm PG2v3m: PG2v3 with the C10 head replaced by a max over t of the promoter length and a two-parameter linear logit (proposal 3.7), read descriptively to tell a geometry failure from a C10 failure. 30 fits plus the check fit; probe P1 unchanged.
+  - Rejected with reasons in the contract: kernel-mass normalisation, per-capsule LayerNorm, a learned gain, a larger or orthogonal vote start.
+- **Open questions added.** 6, the form of C4 (recommended: per batch with a running mean; alternative per row). 7, the status of PG2v3m (recommended: descriptive; alternative: gated).
+- **State.** No approval, code, run, dataset or split changed.
+
+
+## R-716 · 2026-12-06 · PGCaps synthetic stage v3: owner answers to questions 6 and 7
+
+- **Answer (project owner, 2026-12-06, "Aceito as duas").** Both recommendations of R-715 are adopted and recorded in `configs/pgcaps_synthetic_stage_v3.yaml` (`owner_answers`): C4 uses one scalar per batch with a running mean in evaluation; PG2v3m is read descriptively and the gate applies to PG2v3 and PG2pv3.
+- **State.** Every open question is answered. The contract stays `draft_execution_blocked` with every gate closed until the owner approves version 0.2.0. No code, run, dataset or split changed.
+
+
+## R-717 · 2026-12-06 · PGCaps synthetic stage v3 approved (version 0.2.0)
+
+- **Decision (project owner, 2026-12-06, "Aprovo").** `configs/pgcaps_synthetic_stage_v3.yaml` 0.2.0 is approved: status `design_approved_execution_blocked`, design-approval gate open; the code and execution gates stay closed. SHA-256 at approval: `27ef4f28f2b676b0fcceade40d9c373de7c96b687f8303c9820aad720c0c2007`.
+- **What is approved.** The v2 arms with C4, the promoter scale normalisation (one scalar per batch, running mean in evaluation), and PG2v3m without the C10 head, read descriptively; PG1 reused from v1 after the equivalence check; probe P1 (PG2v3 seed 0, 10 epochs, loss below 0.60 and a delta moved more than 2 nt) before the 30 fits; 10 seeds; the v1 gate on PG2v3 and PG2pv3.
+- **Next.** The v3 code (a `PGCapsNetV3` in a new file, the PG2v3m head, the runner stage, the norm trace, unit tests, `make check-remote`), then probe P1 on bioserver04, then a release.
+- **State.** No code, run, dataset or split changed.

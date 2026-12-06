@@ -1,14 +1,18 @@
-"""Runner of the PGCaps synthetic stage (configs/pgcaps_synthetic_stage_v1.yaml; R-665 to R-667).
+"""Runner of the PGCaps synthetic stage, v1 (configs/pgcaps_synthetic_stage_v1.yaml; R-665 to
+R-667) and v2 (configs/pgcaps_synthetic_stage_v2.yaml; R-702 to R-705).
 
 `prepare` writes the plan; `run` trains the pending (arm, seed) fits in worker processes, one
 thread each, and the parent rewrites plan_state.json atomically after each fit; `readout`
 reduces the fit files to medians, paired differences and the gate. Synthetic data only: no
-project dataset, partition, or RegulonDB-derived row is read.
+project dataset, partition, or RegulonDB-derived row is read. v2 trains its two arms and takes
+PG1 from the v1 fits after rerunning PG1 seed 0 and matching it within 1e-12.
 """
 
 from __future__ import annotations
 
 import json
+import math
+import shutil
 import subprocess
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
@@ -24,6 +28,17 @@ from capsprom.state import write_json_atomic
 CONTRACT = Path("configs/pgcaps_synthetic_stage_v1.yaml")
 CONTRACT_SHA256 = "80854507bc5b473328c3c5b9e56d31a7c8c420bd647211b33f29d6b796a65e6f"  # R-667
 ARMS = ("PG1", "PG2", "PG2p")
+STAGES = {
+    "v1": {"contract": CONTRACT, "sha256": CONTRACT_SHA256, "tested": ("PG2", "PG2p")},
+    "v2": {
+        "contract": Path("configs/pgcaps_synthetic_stage_v2.yaml"),
+        "sha256": "4475b206eb33dfd7fa0417814f9f4bc23717591df57c2782f1741e4035a42277",  # R-705
+        "tested": ("PG2v2", "PG2pv2"),
+        "v1_counterpart": {"PG2v2": "PG2", "PG2pv2": "PG2p"},
+    },
+}
+V1_READOUT_SHA256 = "908863022a32c979ff32267dcd7fe65bd731e1936bae651e12a0d1e8364fd394"  # R-690
+EQUIVALENCE_KEYS = ("accuracy", "mcc", "row_distance")
 SEEDS = tuple(range(10))
 EPOCHS, BATCH, LEARNING_RATE = 60, 128, 0.01
 TRAIN, VALIDATION = (3000, 1), (1000, 2)  # (rows, generator seed)
@@ -39,10 +54,11 @@ GATE = {
 BOUND_TOLERANCE = 1e-12
 
 
-def load_contract(path: Path = CONTRACT) -> dict[str, Any]:
+def load_contract(stage: str = "v1") -> dict[str, Any]:
+    path, expected = STAGES[stage]["contract"], STAGES[stage]["sha256"]
     digest = sha256_file(path)
-    if digest != CONTRACT_SHA256:
-        raise ValueError(f"{path} has SHA-256 {digest}, not the approved {CONTRACT_SHA256}")
+    if digest != expected:
+        raise ValueError(f"{path} has SHA-256 {digest}, not the approved {expected}")
     contract = yaml.safe_load(path.read_text(encoding="utf-8"))
     if contract["gates"]["design_approval"]["status"] != "open":
         raise ValueError("the design gate is closed")
@@ -53,9 +69,10 @@ def fit_path(root: Path, arm: str, seed: int) -> Path:
     return root / "fits" / f"{arm}_seed{seed}.json"
 
 
-def prepare(root: Path, code_commit: str | None = None) -> dict[str, Any]:
+def prepare(root: Path, code_commit: str | None = None, stage: str = "v1") -> dict[str, Any]:
     """Write the plan; on a host that got the code by `git archive`, pass the archived commit."""
-    load_contract()
+    load_contract(stage)
+    arms = ARMS if stage == "v1" else STAGES[stage]["tested"]  # v2 reuses the v1 PG1 fits
     if code_commit is None:
         try:
             code_commit = subprocess.run(
@@ -64,10 +81,11 @@ def prepare(root: Path, code_commit: str | None = None) -> dict[str, Any]:
         except OSError:
             code_commit = ""
     plan = {
-        "contract": str(CONTRACT),
-        "contract_sha256": CONTRACT_SHA256,
+        "stage": stage,
+        "contract": str(STAGES[stage]["contract"]),
+        "contract_sha256": STAGES[stage]["sha256"],
         "code_commit": code_commit or "unknown",
-        "units": {f"{arm}_seed{seed}": "pending" for arm in ARMS for seed in SEEDS},
+        "units": {f"{arm}_seed{seed}": "pending" for arm in arms for seed in SEEDS},
     }
     path = root / "plan_state.json"
     if path.exists():
@@ -90,7 +108,9 @@ def _evaluate(model, x, labels: np.ndarray, records: dict[str, np.ndarray]) -> d
 
     captured = {}
     hook = model.head.register_forward_hook(
-        lambda module, inputs, output: captured.update(lengths=output.norm(dim=-1))
+        lambda module, inputs, output: captured.update(
+            lengths=output.norm(dim=-1), head_inputs=inputs[0].norm(dim=-1)
+        )
     )
     with torch.no_grad():
         logits = model(x).numpy()
@@ -113,6 +133,12 @@ def _evaluate(model, x, labels: np.ndarray, records: dict[str, np.ndarray]) -> d
         error = np.abs(model.last_tss.numpy()[hit] - records["tss"][hit])
         result["tss_share_within"] = float((error <= TSS_TOLERANCE).mean()) if hit.any() else 0.0
         result["tss_median_abs_error"] = float(np.median(error)) if hit.any() else None
+        decoy_hit = hit & (records["decoy_start"] >= 0)
+        decoy_error = np.abs(model.last_tss.numpy()[decoy_hit] - records["tss"][decoy_hit])
+        result["tss_share_within_decoy_rows"] = (
+            float((decoy_error <= TSS_TOLERANCE).mean()) if decoy_hit.any() else 0.0
+        )
+        result["promoter_saturation"] = float((captured["head_inputs"] > 0.95).float().mean())
         result["delta"] = model.delta.detach().tolist()
         result["sigma"] = model.sigma().detach().tolist()
     if getattr(model, "last_presence", None) is not None:
@@ -123,13 +149,14 @@ def _evaluate(model, x, labels: np.ndarray, records: dict[str, np.ndarray]) -> d
 
 
 def train_fit(
-    arm: str, seed: int, epochs: int = EPOCHS, sets: tuple = (TRAIN, VALIDATION)
+    arm: str, seed: int, epochs: int = EPOCHS, sets: tuple = (TRAIN, VALIDATION), observe=None
 ) -> dict[str, Any]:
     """One fit with the R-644 loop: seed, build, seed, Adam, fixed epochs; epoch `epochs` is read."""
     import torch
     from torch import nn
 
     from capsprom.models.pgcaps import build_arm, sigma70_tss_set
+    from capsprom.models.pgcaps_v2 import build_arm_v2
     from capsprom.models.spacing_caps import one_hot
 
     torch.set_num_threads(1)
@@ -139,9 +166,11 @@ def train_fit(
     x, y = one_hot(train_sequences), torch.tensor(train_labels, dtype=torch.float32)
     xv = one_hot(valid_sequences)
     torch.manual_seed(seed)
-    model = build_arm(arm)
+    model = build_arm_v2(arm) if arm.endswith("v2") else build_arm(arm)
     torch.manual_seed(seed)
     optimizer, loss = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE), nn.BCEWithLogitsLoss()
+    if observe:  # diagnostics only (R-710 D0); fits never pass it
+        observe(model, 0)
     trace = []
     for epoch in range(1, epochs + 1):
         order, total = torch.randperm(len(y)), 0.0
@@ -155,7 +184,14 @@ def train_fit(
             total += value.item() * len(batch)
         model.eval()
         evaluation = _evaluate(model, xv, valid_labels, valid_records)
-        trace.append({"epoch": epoch, "loss": total / len(y), "accuracy": evaluation["accuracy"]})
+        row = {"epoch": epoch, "loss": total / len(y), "accuracy": evaluation["accuracy"]}
+        row["class_saturation"] = evaluation["class_saturation"]
+        for key in ("delta", "sigma", "promoter_saturation"):
+            if key in evaluation:
+                row[key] = evaluation[key]
+        trace.append(row)
+        if observe:
+            observe(model, epoch)
     final = evaluation
     final["collapsed"] = bool(
         final["accuracy"] <= COLLAPSE_ACCURACY and final["row_distance"] < COLLAPSE_ROW_DISTANCE
@@ -166,27 +202,112 @@ def train_fit(
     return {"arm": arm, "seed": seed, "epochs": epochs, "final": final, "trace": trace}
 
 
-def _fit_job(arm: str, seed: int, root: str) -> str:
+def _norm_snapshot(model, x) -> dict[str, list[float]]:
+    """Quantiles (5, 50, 95) of the pre-squash promoter norm, promoter length and class lengths."""
+    import torch
+
+    from capsprom.models import pgcaps
+
+    levels, captured = torch.tensor([0.05, 0.5, 0.95]), {}
+    original, state = pgcaps.squash, torch.get_rng_state()
+
+    def recording_squash(vectors, *args, **kwargs):  # pgcaps.squash is only the promoter squash
+        captured["pre_squash"] = vectors.norm(dim=-1)
+        return original(vectors, *args, **kwargs)
+
+    hook = model.head.register_forward_hook(
+        lambda module, inputs, output: captured.update(
+            promoter=inputs[0].norm(dim=-1), classes=output.norm(dim=-1)
+        )
+    )
+    pgcaps.squash = recording_squash
+    try:
+        model.eval()
+        with torch.no_grad():
+            model(x)
+    finally:
+        pgcaps.squash = original
+        hook.remove()
+        torch.set_rng_state(state)
+    return {
+        key: torch.quantile(value.flatten(), levels).tolist() for key, value in captured.items()
+    }
+
+
+def norm_diagnostic(arm: str = "PG2v2", seed: int = 0, epochs: int = 10,
+                    sets: tuple = (TRAIN, VALIDATION), at: tuple = (0, 1, 10)) -> dict[str, Any]:  # fmt: skip
+    """Diagnostic D0 of the v3 draft (R-710): norms at epochs `at`, gradient norms in epoch 1."""
+    from capsprom.models.pgcaps import sigma70_tss_set
+    from capsprom.models.spacing_caps import one_hot
+
+    xv = one_hot(sigma70_tss_set(sets[1][0], seed=sets[1][1])[0])
+    first_epoch_steps = math.ceil(sets[0][0] / BATCH)
+    snapshots, gradients = {}, {"delta_unit": [], "sigma_unit": []}
+
+    def observe(model, epoch):
+        if epoch == 0:
+            for name, values in gradients.items():
+                getattr(model, name).register_hook(
+                    lambda grad, values=values: values.append(grad.norm().item())
+                    if len(values) < first_epoch_steps else None
+                )  # fmt: skip
+        if epoch in at:
+            snapshots[str(epoch)] = _norm_snapshot(model, xv)
+
+    fit = train_fit(arm, seed, epochs, sets, observe=observe)
+    return {"arm": arm, "seed": seed, "epochs": epochs, "snapshots": snapshots,
+            "epoch1_gradient_norm": gradients, "trace": fit["trace"]}  # fmt: skip
+
+
+def _fit_job(arm: str, seed: int, root: str, stage: str = "v1") -> str:
     result = train_fit(arm, seed)
-    result["contract_sha256"] = CONTRACT_SHA256
+    result["contract_sha256"] = STAGES[stage]["sha256"]
     write_json_atomic(fit_path(Path(root), arm, seed), result)
     return f"{arm}_seed{seed}"
 
 
-def run(root: Path, workers: int, release: Path | None) -> dict[str, Any]:
+def v1_run_folder(v1_root: Path | None) -> Path:
+    """The returned v1 run (readout.json and fits/), checked against the readout of R-690."""
+    if v1_root is None:
+        raise ValueError("v2 needs the v1 run folder (readout.json and fits/)")
+    if sha256_file(v1_root / "readout.json") != V1_READOUT_SHA256:
+        raise ValueError(f"{v1_root} is not the v1 run of R-690")
+    return v1_root
+
+
+def reuse_pg1(root: Path, v1_root: Path, rerun=None) -> dict[str, Any]:
+    """Rerun PG1 seed 0, match the v1 fit within 1e-12, then copy the ten v1 PG1 fits."""
+    fresh = (rerun or train_fit)("PG1", 0)["final"]
+    reference = json.loads(fit_path(v1_root, "PG1", 0).read_text(encoding="utf-8"))["final"]
+    gaps = {key: abs(fresh[key] - reference[key]) for key in EQUIVALENCE_KEYS}
+    if any(gap > BOUND_TOLERANCE for gap in gaps.values()):
+        raise ValueError(f"PG1 seed 0 does not reproduce the v1 fit: {gaps}")
+    for seed in SEEDS:
+        target = fit_path(root, "PG1", seed)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(fit_path(v1_root, "PG1", seed), target)
+    return {"rerun_seed": 0, "gaps": gaps, "copied": len(SEEDS)}
+
+
+def run(root: Path, workers: int, release: Path | None, stage: str = "v1",
+        v1_root: Path | None = None) -> dict[str, Any]:  # fmt: skip
     """Train the pending fits; the contract keeps training closed, so a release must open it."""
     from capsprom.recon_global import check_release
 
-    load_contract()
+    load_contract(stage)
+    sha = STAGES[stage]["sha256"]
     if release is None:
         raise ValueError("training is closed in the contract and no release was given")
-    release_sha256 = check_release(release, "contract_sha256", CONTRACT_SHA256, "training_enabled")
+    release_sha256 = check_release(release, "contract_sha256", sha, "training_enabled")
     state_path = root / "plan_state.json"
     plan = json.loads(state_path.read_text(encoding="utf-8"))
-    if plan["contract_sha256"] != CONTRACT_SHA256:
+    if plan["contract_sha256"] != sha:
         raise ValueError("the plan was prepared under another contract")
     if plan.setdefault("release_sha256", release_sha256) != release_sha256:
         raise ValueError("the plan was started under another release")
+    if stage != "v1" and "pg1_reuse" not in plan:
+        plan["pg1_reuse"] = reuse_pg1(root, v1_run_folder(v1_root))
+        write_json_atomic(state_path, plan)
     for unit in plan["units"]:  # a fit file written before an interruption counts as done
         arm, seed = unit.rsplit("_seed", 1)
         if fit_path(root, arm, int(seed)).exists():
@@ -195,7 +316,7 @@ def run(root: Path, workers: int, release: Path | None) -> dict[str, Any]:
         unit.rsplit("_seed", 1) for unit, status in plan["units"].items() if status != "done"
     ]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(_fit_job, arm, int(seed), str(root)) for arm, seed in pending]
+        futures = [pool.submit(_fit_job, arm, int(seed), str(root), stage) for arm, seed in pending]
         for future in as_completed(futures):
             plan["units"][future.result()] = "done"
             write_json_atomic(state_path, plan)
@@ -203,15 +324,17 @@ def run(root: Path, workers: int, release: Path | None) -> dict[str, Any]:
     return plan
 
 
-def gate(fits: dict[str, dict[int, dict[str, Any]]]) -> dict[str, Any]:
-    """Apply the contract gate to PG2 and PG2p; `fits[arm][seed]` is the `final` block of a fit."""
+def gate(
+    fits: dict[str, dict[int, dict[str, Any]]], tested: tuple[str, ...] = ("PG2", "PG2p")
+) -> dict[str, Any]:
+    """Apply the contract gate to the tested arms; `fits[arm][seed]` is a fit's `final` block."""
     reference = fits["PG1"]
     ceiling = median(fit["mcc"] for fit in reference.values()) >= GATE["ceiling"] - BOUND_TOLERANCE
     report = {
         "pg1_median_mcc": median(fit["mcc"] for fit in reference.values()),
         "pg1_at_ceiling": ceiling,
     }
-    for arm in ("PG2", "PG2p"):
+    for arm in tested:
         runs = fits[arm]
         collapses = sum(fit["collapsed"] for fit in runs.values())
         gain = median(runs[s]["mcc"] - reference[s]["mcc"] for s in runs)
@@ -228,32 +351,61 @@ def gate(fits: dict[str, dict[int, dict[str, Any]]]) -> dict[str, Any]:
     return report
 
 
-def readout(root: Path) -> dict[str, Any]:
-    fits = {arm: {} for arm in ARMS}
-    for arm in ARMS:
+def _read_fits(root: Path, arms: tuple[str, ...], sha: dict[str, str]) -> dict[str, dict]:
+    fits = {arm: {} for arm in arms}
+    for arm in arms:
         for seed in SEEDS:
             path = fit_path(root, arm, seed)
             if not path.exists():
-                raise FileNotFoundError(f"{path} is missing; the readout needs all 30 fits")
+                raise FileNotFoundError(f"{path} is missing; the readout needs every fit")
             record = json.loads(path.read_text(encoding="utf-8"))
-            if record["contract_sha256"] != CONTRACT_SHA256:
+            if record["contract_sha256"] != sha[arm]:
                 raise ValueError(f"{path} was run under another contract")
             fits[arm][seed] = record["final"]
+    return fits
+
+
+def readout(root: Path, stage: str = "v1", v1_root: Path | None = None) -> dict[str, Any]:
+    tested = STAGES[stage]["tested"]
+    arms = ("PG1", *tested)
+    sha = {arm: STAGES[stage]["sha256"] for arm in tested} | {"PG1": CONTRACT_SHA256}
+    fits = _read_fits(root, arms, sha)
     keys = ("accuracy", "mcc", "one_box_rejection", "decoy_positive_acceptance", "class_saturation")
     summary = {
-        arm: {key: median(fit[key] for fit in fits[arm].values()) for key in keys} for arm in ARMS
+        arm: {key: median(fit[key] for fit in fits[arm].values()) for key in keys} for arm in arms
     }
-    for arm in ARMS:
+    for arm in arms:
         epochs = [
             fit["first_epoch_above_08"] for fit in fits[arm].values() if fit["first_epoch_above_08"]
         ]
         summary[arm]["median_first_epoch_above_08"] = median(epochs) if epochs else None
         summary[arm]["collapses"] = sum(fit["collapsed"] for fit in fits[arm].values())
-    pg2p_vs_pg2 = {
-        key: median(fits["PG2p"][s][key] - fits["PG2"][s][key] for s in SEEDS)
+    length, presence = tested
+    presence_vs_length = {
+        key: median(fits[presence][s][key] - fits[length][s][key] for s in SEEDS)
         for key in ("mcc", "tss_share_within", "accuracy")
     }
-    result = {"contract_sha256": CONTRACT_SHA256, "summary": summary, "pg2p_minus_pg2": pg2p_vs_pg2,
-              "gate": gate(fits)}  # fmt: skip
+    result = {"contract_sha256": STAGES[stage]["sha256"], "summary": summary,
+              f"{presence.lower()}_minus_{length.lower()}": presence_vs_length,
+              "gate": gate(fits, tested)}  # fmt: skip
+    if stage != "v1":  # descriptive, per seed, against the v1 arms (contract readout)
+        counterpart = STAGES[stage]["v1_counterpart"]
+        old = _read_fits(v1_run_folder(v1_root), tuple(counterpart.values()),
+                         dict.fromkeys(counterpart.values(), CONTRACT_SHA256))  # fmt: skip
+        result["versus_v1"] = {
+            arm: {
+                str(s): {
+                    "mcc": fits[arm][s]["mcc"] - old[counterpart[arm]][s]["mcc"],
+                    "tss_share_within": fits[arm][s]["tss_share_within"]
+                    - old[counterpart[arm]][s]["tss_share_within"],
+                    "collapsed_v1_v2": [
+                        old[counterpart[arm]][s]["collapsed"],
+                        fits[arm][s]["collapsed"],
+                    ],
+                }
+                for s in SEEDS
+            }
+            for arm in tested
+        }
     write_json_atomic(root / "readout.json", result)
     return result

@@ -1,0 +1,169 @@
+# Promoter-grammar capsule network (PGCaps), synthetic stage v3: the v2 arms with the promoter vote
+# sum brought to the squash's working range by a scale normalisation, plus an arm without the C10
+# head, after the v2 probe sat at chance (R-709) and diagnostic D0 found the promoter sums about 250
+# times below that range (R-714). Drafted R-710; owner answers R-711; amended R-715 (C4 replaced,
+# third arm); approved R-717; every gate that runs anything is closed. Generator, training loop, PG1,
+# readout and gate are those of v1 and v2 unless stated here.
+# Spec: specs/capsprom_consolidation_and_promoter_capsules_proposal.md sections 3.3 to 3.5 and 3.7.
+contract:
+  name: pgcaps-synthetic-stage-v3
+  version: 0.2.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-06'
+  amended_on: '2026-12-06'
+  approved_on: '2026-12-06'
+  approved_by: project_owner
+  approval_log: R-717 ("Aprovo", version 0.2.0)
+  research_log: R-566, R-612, R-636, R-652, R-665, R-667, R-690, R-702, R-704, R-705, R-706, R-709, R-710, R-711, R-714, R-715, R-716, R-717
+  specification: >-
+    specs/capsprom_consolidation_and_promoter_capsules_proposal.md (section 3.3 architecture,
+    3.5 stage 1 synthetic gate, 3.7 suggested improvements: PG2 without C10); owner decision D3
+    (R-666) covers the synthetic stage only
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen on synthetic data: with the promoter capsules brought into the squash's
+    working range, do the pose-agreement arms (PG2v3, PG2pv3) train and pass the v1 gate against
+    PG1, and does the geometry learn without the C10 head (PG2v3m)? A pass makes an arm eligible for
+    the trio pilot under its own contract and a separate owner decision; this stage adopts nothing
+    and no project MCC is read.
+  method_source: >-
+    v1 (R-690): unscaled vote sums, class capsules saturated, 7 of 10 seeds collapsed per arm. v2
+    probe (R-709): with the sum divided by sqrt(176), loss log 2 from epoch 1 to 10, no saturation,
+    delta frozen. D0 (R-714, PG2v2 seed 0): median pre-squash promoter norm 0.004 at
+    initialisation and 0.0014 after, promoter length 1.6e-5, class length 9.5e-9, epoch-1 gradient
+    on delta about 6e-11. The deficit is one of scale (about 250 times), not only of curvature: an
+    exponential squash (the C4 of version 0.1.0) would leave the promoter lengths near 0.004 and
+    the C10 head's Sabour squash would shrink them again.
+
+inputs:
+  v2_contract: configs/pgcaps_synthetic_stage_v2.yaml
+  v2_contract_sha256: 4475b206eb33dfd7fa0417814f9f4bc23717591df57c2782f1741e4035a42277
+  v1_model_code: src/capsprom/models/pgcaps.py  # unchanged since the v1 run (a3b3f8e)
+  v1_model_code_sha256: bb442377041118e1141796627841168b721d372591ad56403f18df8ec9b0d5da
+  v2_model_code: src/capsprom/models/pgcaps_v2.py  # as probed in R-709 and R-714; uncommitted at drafting
+  v2_model_code_sha256: ac0babae182af61cef93153ca1247887e19f05a2629dcffcc97ba55e39d4638f
+  v1_readout_sha256: 908863022a32c979ff32267dcd7fe65bd731e1936bae651e12a0d1e8364fd394
+  v2_probe: /mnt/data/dprom/pgcaps_v2_probe/probe_PG2v2_seed0.json (bioserver04; R-709)
+  d0_result: outputs/remote_snapshots/pgcaps_v3_d0/d0_PG2v2_seed0.json  # bioserver04 /mnt/data/dprom/pgcaps_v3_d0/; R-714
+  d0_result_sha256: 1fa50d9df2bc579230261edacad82691de0b8b0108284f963ab8b979b01f0903
+  project_data: none
+
+unchanged_from_v2:
+  - generator, shared settings (stem, motif layer, C10 head, BCE, Adam 0.01, batch 128, 60 fixed epochs, R-644 seeding)
+  - C1 vote scaling by 1 / sqrt(176) (kept as written; C4 makes the scale irrelevant), C2 delta = 40 d and sigma = 1 + 10 softplus(r), C3 sigma starting at 8 nt
+  - the Sabour squash at every layer, the promoter layer included
+  - PG1 (the R-644 model) as the reference, reused from v1 after the one-fit equivalence check
+  - readout fields of v2 and the v1 gate (G1 collapse in at most 1 of 10, G2 +0.01 or -0.01 at the 0.97 ceiling, G3 TSS share 0.80)
+  - host bioserver04, CPU, one thread per fit; 10 seeds
+
+diagnostic_D0:  # done, R-714
+  what: >-
+    the v2 PG2v2 model, seed 0, at initialisation and after epochs 1 and 10: quantiles (5, 50, 95)
+    of the pre-squash promoter norm, the promoter length after squash and the class capsule
+    lengths; the gradient norm reaching delta_unit and sigma_unit in epoch 1
+  rule: >-
+    median pre-squash promoter norm below 0.5: the dead-zone reading holds; above 2: redraft
+  result: median 0.0040 at initialisation, 0.0014 at epochs 1 and 10; the reading holds (R-714)
+
+corrections:  # added to the v2 corrections in every v3 arm
+  C4_promoter_scale_normalisation: >-
+    the promoter pose is P_t = squash(s_t / r), s_t = (1 / sqrt(N)) sum_mq k_m(t) W_m c_mq, with one
+    scalar r = sqrt(mean of |s_t|^2 over the rows of the batch and every candidate t, plus 1e-6),
+    no centring and no learned parameter. In training r is the batch value; a running mean of r^2
+    (momentum 0.1, as BatchNorm) is used in evaluation. One scalar for the whole layer keeps the
+    relative lengths across t (the TSS read-out) and across rows (promoter against background),
+    which a per-capsule LayerNorm would erase, and puts the root-mean-square promoter norm at 1,
+    where the Sabour squash gives 0.5 and has slope 0.5. Precedent: the primary-scale proposal
+    (R-706) normalises the primary capsules before their squash for the same reason;
+    Efficient-CapsNet places BatchNorm before its primary capsules
+  replaced:
+    exponential_promoter_squash: >-
+      the C4 of version 0.1.0 (R-710, accepted in R-711); it fixes the curvature but not the scale
+      that D0 measured, so it was replaced in R-715
+  not_adopted:
+    kernel_mass_normalisation: >-
+      dividing by sum_mq k_m(t) makes the sum smaller, not larger: about 80 kernel-weighted
+      positions at sigma 8 nt over four types, against sqrt(176) = 13.3
+    promoter_layer_norm: >-
+      LayerNorm on P_t gives every candidate t the same length and removes the TSS read-out
+    learned_vote_gain: >-
+      the pooling gain of pilot T moved less than 14 % from its start (R-612); a learned gain would
+      not recover a factor of 250 (owner answer, R-711)
+    larger_or_orthogonal_vote_start: >-
+      orthogonal votes raised the start only from about 0.001 to 0.06 (R-566), and a head that
+      started in range drifted back to a dead squash in training (R-652); a start fixes no drift
+
+design:
+  runner: capsprom.pgcaps_synthetic with stage v3 beside v1 and v2; not yet written
+  model_code: a PGCapsNetV3 over PGCapsNetV2 in a new file; pgcaps.py and pgcaps_v2.py stay byte-identical
+  output_root: outputs/pgcaps_synthetic_stage_v3
+  arms: [PG1, PG2v3, PG2pv3, PG2v3m]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  arm_definitions:
+    PG1: the v1 PG1 fits, reused after the equivalence check of v2
+    PG2v3: PG2v2 with C4
+    PG2pv3: PG2pv2 with C4
+    PG2v3m: >-
+      PG2v3 without the C10 head: the logit is a max_t |P_t| + b (two parameters), the presence of
+      the best promoter capsule; the proposal 3.7 arm that isolates the geometry from the head
+  probe_P1: >-
+    before the 30 fits, PG2v3 seed 0 for 10 epochs (standing CPU rule); the 30 fits run only if the
+    epoch-10 training loss is below 0.60 and some delta_m has moved more than 2 nt from its start;
+    otherwise the stage stops and is redrafted (pre-registered here, so no owner call is needed to stop)
+  fits: 30 new fits plus the one check fit
+  code_checks: >-
+    unit tests before any fit: C4 divides the v2 sum by one scalar per batch (so argmax_t of the
+    promoter length is the v2 one); the running r^2 is used in evaluation; at initialisation the
+    root-mean-square pre-squash norm is 1; PG2v3m has two head parameters and no C10; one forward
+    and backward pass per arm with nonzero gradient on delta_unit and sigma_unit; pgcaps.py and
+    pgcaps_v2.py unchanged
+
+readout:  # v2 fields, plus
+  added:
+    - the quantiles of the pre-squash promoter norm before and after C4, and the running r, at every epoch
+  comparison: >-
+    PG2v3 - PG2 and PG2pv3 - PG2p per seed against the v1 fits (MCC, TSS share, collapse); PG2v3m -
+    PG2v3 per seed (geometry with and without C10); all descriptive; v2 has no full run to compare
+    with
+
+gate: >-
+  same as v1, applied to PG2v3 and PG2pv3 against PG1. PG2v3m is read with the same three gate
+  quantities, descriptively: it separates a geometry failure from a C10 failure and is not by
+  itself eligible for the trio pilot (open question 7)
+
+open_questions:  # 1 to 5 answered R-711; 6 and 7 added R-715, answered R-716
+  1: >-
+    Diagnostic D0 before approval. Recommended: yes. Answered and done (R-711, R-714).
+  2: >-
+    A learned gain on the promoter vote sum. Recommended: not in v3.
+  3: >-
+    The C10 class head keeps the Sabour squash. Recommended: keep it, so the head equals PG1's.
+  4: >-
+    Probe P1 threshold. Recommended: loss below 0.60 and delta moved more than 2 nt by epoch 10.
+  5: >-
+    Seeds. Recommended: 10, as v1 and v2.
+  6: >-
+    Form of C4. Recommended: one scalar per layer from batch statistics with a running mean for
+    evaluation (as above). Alternative: one scalar per row (no batch dependence), which also
+    rescales background-only rows to the same mean length and so amplifies their noise.
+  7: >-
+    Status of PG2v3m. Recommended: descriptive only, so the gate still asks for the C10 head that
+    the trio pilot would use. Alternative: gate it like the other two arms.
+
+gates:
+  design_approval: {status: open, by: 'R-717'}
+  code: {status: closed, needs: 'v3 arms, the norm trace, unit tests, make check-remote'}
+  execution: {status: closed, needs: 'code open, probe P1 passed and a release for bioserver04; contract hash recorded in the run'}
+
+owner_answers:  # R-711, "Aceito as cinco" (the five recommendations of R-710); R-715; R-716
+  diagnostic_before_approval: D0 runs on bioserver04 before the approval decision (done, R-714)
+  learned_vote_gain: not in v3
+  class_head_squash: the Sabour squash, as PG1
+  probe_threshold: epoch-10 loss below 0.60 and some delta moved more than 2 nt (design.probe_P1)
+  seeds: 10, as v1 and v2
+  amendment: >-
+    R-715, "Com o 3º braço": C4 becomes the promoter scale normalisation, and PG2v3m (PG2 without
+    C10, proposal 3.7) is added
+  scale_normalisation_form: one scalar per batch with a running mean in evaluation (R-716, "Aceito as duas")
+  pg2v3m_status: descriptive only; the gate applies to PG2v3 and PG2pv3 (R-716)
