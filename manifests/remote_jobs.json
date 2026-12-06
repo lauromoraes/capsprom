@@ -2085,15 +2085,15 @@
       "job_id": "capsprom-primary-scale-pilot-v1",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_py.log",
-      "notes": "R-706, R-727, R-731, R-734 to R-738, R-743, R-745. Primary-scale pilot: 7 arms (b0, b0-pn, bn_branch/identity_start/bottleneck B = 2 with primary_normalization batch, identity_start-b2 without it and its F3 twin with patience_floor_mcc 0.05), 126 fits, b0 first (the run stops after b0 if a b0 fit collapses or fails). Contract 6abf4c68.... Moved from bioserver03 to homegpu01 under release v2 (authorized, R-745); release v1 never started a fit, its bioserver03 waiter ops/chain_psp.sh (PID 44345) was stopped at 22:37Z and its resume row chain-psp removed. On homegpu01: the six trio files copied on the host from the residual pilot v2 run folder and matched to logs/data_SHA256SUMS (materialization record); code is the LF git archive of the commit that authorizes release v2 (SNAPSHOT_COMMIT, logs/snapshot_sha256.txt); CPU and GPU dry checks in logs/dry_check_cpu.txt and logs/dry_check_gpu.txt (preliminary GPU peak 100.1 MiB of 8,192 MiB). Starts after the Efficient CapsProm readout (started 22:57:43Z on homegpu01, R-748), once nvidia-smi shows no compute app. started_at_utc and remote_process_id are filled at the start.",
-      "remote_process_id": null,
+      "notes": "R-706, R-727, R-731, R-734 to R-738, R-743, R-745. Primary-scale pilot: 7 arms (b0, b0-pn, bn_branch/identity_start/bottleneck B = 2 with primary_normalization batch, identity_start-b2 without it and its F3 twin with patience_floor_mcc 0.05), 126 fits, b0 first (the run stops after b0 if a b0 fit collapses or fails). Contract 6abf4c68.... Moved from bioserver03 to homegpu01 under release v2 (authorized, R-745); release v1 never started a fit, its bioserver03 waiter ops/chain_psp.sh (PID 44345) was stopped at 22:37Z and its resume row chain-psp removed. On homegpu01: the six trio files copied on the host from the residual pilot v2 run folder and matched to logs/data_SHA256SUMS (materialization record); code is the LF git archive of the commit that authorizes release v2 (SNAPSHOT_COMMIT, logs/snapshot_sha256.txt); CPU and GPU dry checks in logs/dry_check_cpu.txt and logs/dry_check_gpu.txt (preliminary GPU peak 100.1 MiB of 8,192 MiB). Starts after the Efficient CapsProm readout (started 22:57:43Z on homegpu01, R-748), once nvidia-smi shows no compute app. started_at_utc and remote_process_id are filled at the start. Started by the waiter logs/wait_psp.sh (227efd53..., PID 1946) after the Efficient CapsProm readout exited 0: GPU dry check passed at 23:12:32Z (logs/dry_check_gpu.txt, peak 100.1 MiB), run_py.sh PID 2524, Python PID 2526.",
+      "remote_process_id": 2526,
       "result_paths": [
         "outputs/capsprom_primary_scale_pilot_v1/",
         "outputs/capsprom_primary_scale_pilot_v1/mlflow.db"
       ],
       "server": "homegpu01",
-      "started_at_utc": null,
-      "status": "queued",
+      "started_at_utc": "2026-12-06T23:12:32Z",
+      "status": "running",
       "working_directory": "/home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1"
     },
     {
@@ -2123,5 +2123,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-06T23:10:00Z"
+  "updated_at_utc": "2026-12-06T23:20:00Z"
 }
