@@ -136,6 +136,29 @@ which no panel of section 3 isolates.
   risk, the stronger form of the same argument, is already set aside in the label-noise
   pilot for cost.
 
+### 4.2 Candidates: deriving the shares inside the training partition
+
+Proposed, none approved. These are the alternatives to declaring the shares a priori, each
+a **different arm** from NC3p (§4.1), and all four admissible only under the same two
+conditions: the derivation reads no test panel, and it is recomputed **within each inner
+fold**, since a share fitted once over the whole training partition leaks across folds. Each
+would still need the protocol successor of §4.1, because the split itself changes. The `NCW`
+prefix carries the pilot's own prefix because W1 to W4 are the arms of pilot W
+(`specs/sparse_capsprom_proposal.md`).
+
+| Candidate | Where the share comes from | What it assumes, and its failure mode |
+| --- | --- | --- |
+| NCW1 counts only | Family row counts: inverse frequency, or the effective number of samples (Cui et al. 2019) | That size is the only asymmetry. No outcome of any kind enters, so it is the cheapest and the safest. With one control per positive per family the result is close to 50/25/25, so it may measure nothing |
+| NCW2 declared difficulty statistic | A statistic fixed before the run and computed on the fold's training rows: the inner-fold AUROC of a k-mer model per family, or a compositional overlap between the positives and each family | That difficulty is estimable without the model under test. Needs the statistic, its direction and its mapping to a share all declared in the contract, or it becomes selection by outcome through the back door |
+| NCW3 axis of the frozen search space | Per-family share as a searched hyperparameter, selected on the inner folds like every other axis | That the share is a hyperparameter like any other. **Not recommended:** Rule B of M-17 locks the smallest configuration within δ of the best inner MCC, so the lock would trade parameter count against weighting in one criterion and stop meaning what it means today |
+| NCW4 learned during training | The shares as parameters fitted from the training loss itself: uncertainty weighting (Kendall and Gal 2018) or GradNorm | That the training loss carries the information. The most defensible under the protocol, since no held-out quantity is read at all, and the most fragile: the degenerate solution is to drive the hard family's share to zero. Needs the 50% negative budget as a reparameterization, a softmax over families, and a declared floor per family |
+
+NCW4 is the only one that turns "which family is harder" into a quantity the run estimates
+rather than one the contract assumes. It is also a new mechanism with its own failure mode,
+so it belongs on a synthetic benchmark first, the way the content-pooling levers were
+screened before any real dataset (R-618, R-619). NCW1 is the cheap control that bounds how
+much any of the others can matter.
+
 ## 5. Scope
 
 - **Datasets.** The pilot R trio: CDBProm *C. pneumoniae*, CNNProm *E. coli*, iPro-MP 15
