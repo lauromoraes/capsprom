@@ -17217,3 +17217,42 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** No contract, release, gate, dataset or split changed. The checkpoint copies and
   `oof.csv` stay in `/mnt/data/dprom/diag_s2c_oof` on bioserver04 as scratch outputs; they
   are not committed. Descriptive only; not used for any selection.
+
+## R-713 · 2026-12-06 · Collapse fix F3 (patience counted from a floor MCC): rule drafted with evidence from returned histories
+
+- **Request (project owner, 2026-12-06, "Redigir a regra F3").** Make F3 of the collapse
+  proposal (R-436) exact, after the review of collapse evidence showed late starts, not
+  collapses, as what remains under F1.
+- **Draft.** `specs/capsule_collapse_investigation_proposal.md`, section "F3 rule (draft,
+  R-713)":
+  - the stale counter does not run while the best validation MCC is below τ, with
+    τ = 0.05 recommended;
+  - the engine field `patience_floor_mcc` stays absent from the state contract when off;
+  - scope, a test, a decision rule, and three questions for the owner.
+- **Evidence (read only, workstation, from the `state.json` histories in
+  `outputs/remote_snapshots/`; a few seconds of JSON reading, no model run).**
+  - G3 refit v2, 1,800 inner fits: none has a best MCC below 0.2, and every fit reaches 0.2
+    by epoch 8. F3 would change no fit.
+  - F1 learning-rate pilot, 900 fits: every fit reaches 0.2 by epoch 9.
+  - Residual block pilot v2, 198 fits:
+    - all 16 collapses were stopped by patience after 17 to 37 epochs;
+    - 53 other fits first reached 0.05 at epochs 16 to 48 (median 23), escaping only
+      through loss-driven resets of the counter.
+- **Reading (not a decision).** F3 is a no-op for the G3 locks under F1 at twice the rate. It
+  matters where stem or primary scale is unbounded, which is the line of the primary-scale
+  pilot (R-706).
+- **State.** No code, contract, gate, release, dataset, or split changed. Nothing was
+  trained. No test partition was read.
+- **Owner answers (2026-12-06, "Aceito as recomendações").**
+  1. Floor τ = 0.05.
+  2. Test: F3 as a secondary arm in the primary-scale pilot (R-706), not the residual v2
+     resume, while homegpu01 takes no jobs. The primary-scale proposal and its contract need
+     the F3 twin before approval.
+  3. Read-only count on bioserver03 (standing CPU rule; script
+     `/mnt/nupeb/dprom/ops/f3_count/f3_count.py` `96acfe61…`, output `result.jsonl` beside
+     it), over 3,924 fits without F1 (stem normalization pilot R0 and N0 arms, G3 screening
+     v1 to v3, pilot Q v2, pilot R):
+     - 271 of 272 collapses were stopped by patience, after 16 to 35 epochs;
+     - 115 other fits first reached 0.05 at epochs 16 to 49.
+
+     The section of the proposal lists the counts per run.

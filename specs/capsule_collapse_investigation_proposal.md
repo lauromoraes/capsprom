@@ -70,7 +70,8 @@ Each check reads only training-row validation folds and existing artifacts.
   fit from a seed derived from the unit seed (for example seed + 1000), at most twice, and
   record each restart. The model is unchanged; the training protocol is versioned.
 - F3. **Patience counted from the first nonzero MCC.** The plateau at 0 does not consume
-  patience, up to the epoch cap of 50.
+  patience, up to the epoch cap of 50. Drafted as an exact rule in the section "F3 rule
+  (draft, R-713)" below.
 - F4. **Warm-up of the learning rate** over the first epochs, so the first updates do not drive
   the class capsules into saturation.
 
@@ -83,6 +84,114 @@ F2 and F3 keep the architecture and the locks; F1 and F4 change what is trained.
 pilot could compare R0 (the lock as is), F1, and F2 on the datasets with the most collapses
 (C. pneumoniae, P. putida, B. amyloliquefaciens), with more seeds than three, and with the
 collapse rate as its primary measure and MCC among non-collapsed folds as secondary.
+
+## F3 rule (draft, R-713)
+
+Status: draft for the owner. Nothing here changes an approved contract, the training engine,
+or a run.
+
+### Rule
+
+- **Today** (`src/capsprom/neural_training.py`, `_run_training_tensors`): an epoch improves
+  when its validation MCC is above the best, or equal to it with a lower validation loss.
+  Otherwise `stale_epochs` grows, and the fit stops when it reaches `patience` (15), or at
+  `maximum_epochs` (50).
+- **F3.** The stale counter does not run while the best validation MCC is below a floor τ:
+  - while `best_validation_mcc < τ`, `stale_epochs` stays at 0, and the fit runs on until it
+    reaches τ or `maximum_epochs`;
+  - from the first epoch with `best_validation_mcc ≥ τ`, today's rule applies unchanged;
+  - the improvement test, the checkpoint kept, and the epoch cap are unchanged.
+- **Floor.** τ = 0.05 (recommended), the collapse threshold of the stem normalization pilot
+  and of M-20f, so F3 acts exactly on the fits that would be counted as degenerate.
+  τ = 0.2, the late-start threshold (R-509), would also extend fits that leave 0.05 but stay
+  weak.
+- **Engine field.** `patience_floor_mcc` (null = off), absent from the state contract when
+  off, as the pilot Z fields are (R-684). Earlier state hashes, the queued G3 refit v3 runs,
+  and every approved contract stay valid.
+- **Accuracy selection.** Fits selected by `validation_accuracy` are left out of F3.
+
+### Evidence from the returned histories (read only, no training)
+
+Read from the `state.json` histories already in `outputs/remote_snapshots/`:
+
+- **G3 refit v2 (F1 at twice the lock rate, 1,800 inner fits).**
+  - No fit has a best MCC below 0.2.
+  - Every fit reaches 0.2 by epoch 8 (median 2, 99th percentile 7).
+  - So F3 would change no fit at either floor. Its 133 late starts (R-576) end by epoch 8,
+    well inside the patience of 15.
+- **F1 learning-rate pilot (900 fits).** Every fit reaches 0.2 by epoch 9. F3 would change
+  nothing there either.
+- **Residual block pilot v2 (198 fits, F1 on the class capsules, with stem growth and
+  primary saturation in the variants; R-647, R-706).**
+  - All 16 collapsed fits were stopped by patience, after 17 to 37 epochs, with best epochs
+    2 to 22.
+  - 53 other fits first reached 0.05 after epoch 15, at epochs 16 to 48 (median 23). They
+    escaped only because a lower validation loss at MCC 0 reset the counter.
+  - So, where the plateau exists, escapes after it are common, and the collapsed fits were
+    cut short at least 13 epochs before the cap.
+- **Runs without F1, on bioserver03 (owner answer 3, R-713).** A read-only count, script
+  `/mnt/nupeb/dprom/ops/f3_count/f3_count.py` (`96acfe61…`), output `result.jsonl` beside
+  it. It covers the stem normalization pilot arms without F1, G3 screening v1 to v3, pilot
+  Q v2, and pilot R: 3,924 fits in all.
+  - 271 of the 272 collapses were stopped by patience, after 16 to 35 epochs.
+  - 115 other fits first reached 0.05 after epoch 15, at epochs 16 to 49.
+  - Per run, as collapses stopped by patience (of all collapses), then late escapes:
+    - stem normalization pilot: 218 of 219, then 34;
+    - G3 screening v1, v2 and v3: 8 of 8, 3 of 3, 9 of 9, then 18, 44 and 4;
+    - pilot Q v2: 21 of 21, then 5;
+    - pilot R: 12 of 12, then 10.
+  - Not counted: the G3 local study v1 and the symmetry pilot, whose state files differ.
+    The symmetry pilot runs under F1 anyway. The learning-rate by batch sweep and G3 local
+    final v1 are not on bioserver03.
+
+### Scope (proposed)
+
+- **Not the G3 locks.** Under F1 at twice the rate, F3 is a no-op on the returned histories,
+  so G3 v2 and v3 need no new version for it.
+- **Not the reference configuration (E5).** Its primary form reproduces the published
+  training, patience included (M-20d).
+- **New contracts where the plateau is seen:** models with unbounded primary or stem scale,
+  and arms outside F1:
+  - the primary-scale pilot (R-706);
+  - later residual-block contracts;
+  - PGCaps (R-690, R-709);
+  - normalized-pooling arms outside the lock dimensions (M-20c).
+- **Final fits.** These run a fixed epoch count (rule A), so F3 applies only to the inner
+  folds. A late escape moves one fold's best epoch later. The lower median of five folds
+  (rule A) absorbs one such fold.
+
+### Test (proposed, smallest first)
+
+1. **Exact counterfactual, no new compute beyond the extension.** The 16 collapsed residual
+   v2 fits are resumed from their `latest` checkpoints with F3 at τ = 0.05, up to epoch 50.
+   - The first 17 to 37 epochs are identical by construction, so every difference comes
+     from the extension.
+   - This needs those checkpoints. They sit on homegpu01 (deletion pending, R-647), which
+     takes no jobs now (owner, 2026-12-06). Copying them to bioserver03 would need resume
+     on another GPU, where only the extension differs.
+2. **Otherwise, F3 as a secondary arm.** It would run next to the anchor in the
+   primary-scale pilot (R-706): the anchor and its F3 twin share seeds and folds, and both
+   the collapse count and the median paired MCC are read.
+
+### Decision rule (proposed)
+
+- Adopt F3 for the scope above if both hold:
+  - it turns at least a quarter of the collapses into fits with best MCC ≥ 0.05;
+  - the paired median MCC of the fits that did not collapse moves by no more than 0.01.
+- Drop it if no collapse escapes by epoch 50.
+- Cost: at most 50 epochs per collapsed fit. On residual v2 that is at most 33 extra epochs
+  for each of 16 fits.
+
+### Owner answers (2026-12-06, R-713)
+
+1. The floor is τ = 0.05.
+2. The test is F3 as a secondary arm in the primary-scale pilot (R-706). The residual v2
+   resume is not used while homegpu01 takes no jobs. The primary-scale proposal and its
+   contract need the F3 twin added before approval.
+3. The read-only count on bioserver03 was run; see the evidence above.
+
+F3 stays a draft until that pilot reads out. The engine field is written only with the
+pilot's code.
 
 ## Consequences already visible
 
