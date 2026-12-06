@@ -17122,3 +17122,39 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Host rule.** The owner's rule of 2026-12-06, relayed by the monitor session ("não mande jobs para homegpu01 até segunda ordem"), does not touch this release: it targets bioserver03 only (D4).
 - **Still pending.** Nothing is queued or launched. On the owner's request: the LF code snapshot of the commit that holds this release, the data copy and check on the host, the dry check, the launcher, the queue entry behind the bioserver03 chains, and the registry entry. The readout contract before any refit.
 - **State.** No dataset, split, approved contract, or run changed. No test partition was read.
+
+## R-706 · 2026-12-06 · Primary-scale pilot: proposal drafted after the residual block pilot v2
+
+- **Request (project owner, 2026-12-06).** The owner asked whether anything in the stem or the
+  capsules could let a residual block contribute, and asked for the other lines of
+  investigation to be checked ("Há alguma coisa que possa ser avaliada ou modificada para
+  que um bloco residual possa contribuir…"). The owner then asked for a proposal ("Sim,
+  redigir").
+- **Cross-check (descriptive, read only).**
+  - The residual block pilot v2 diagnostics (R-647) were read against the stem
+    normalization pilot (R-485, R-496), the saturation readout (R-636), pilot Y (R-626),
+    the capsule symmetry-breaking pilot (R-593), content pooling (R-612, R-622), the squash
+    references (R-657), and the dynamic-routing capsule dimension pilot (R-699).
+  - In v2, the class-capsule pre-squash norm stays at 1.3 to 1.5 in every arm (F1 works
+    there). The primary-capsule pre-squash norm goes from 3 to 4 at b0 to 12 to 26 with
+    `bn_branch` and to 10^2 to 3·10^5 with the other variants, so the primary squash
+    saturates.
+  - Over the 180 residual fits, the log10 primary norm and the paired MCC difference
+    against b0 have a Spearman correlation of −0.34 (p = 3e-6). Fits with a norm below about
+    30 lose a median of 0.013. The only arm that tied b0 (s47 `bottleneck` B = 1) has the
+    b0 norm (4.6).
+  - This was computed on homegpu01 from the run's `state.json` files and
+    `readout/diagnose.json`, as a read-only check, not a job.
+  - The global CNN residual screening (E16) has never run, so that line gives no evidence.
+- **Proposal.** `specs/primary_capsule_scale_proposal.md`:
+  - The lever is `primary_normalization: batch`, a BatchNorm on the primary convolution
+    output before the squash. It brings the primary pre-squash norm to about sqrt(d_in),
+    which is the b0 range, whatever the stem scale.
+  - Five arms: b0, b0-pn, and B = 2 of `bn_branch`, `identity_start` and `bottleneck` with
+    the lever.
+  - 90 fits on the trio, fold 0, seeds 42 to 44, at the v2 protocol, on bioserver03.
+  - The decision rule is fixed before any score. Four questions for the owner (lever form,
+    a rate arm, SB2, host).
+  - Glossary entry added.
+- **State.** No code, contract, release, gate, dataset, or split changed. Nothing was
+  trained. No test partition was read. No job goes to homegpu01 (owner, 2026-12-06).
