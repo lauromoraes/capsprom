@@ -36,6 +36,8 @@ a figure may use the short form if the caption or a legend spells it out once.
 | screening (Sobol) | preliminary screening | — |
 | zero-shot | leave-one-cluster-out evaluation | leave-one-cluster-out |
 | canonicalization | harmonization | — |
+| reference coordinate mapping, B1–B4, B2/B3 | coordinate mapping | mapping |
+| build audit, `audit_*` scripts | independent audit | audit |
 | strict-DNA | ACGT-only | — |
 | group-safe split, partition by group | grouped split | — |
 | exclusion ledger | cross-dataset exclusion list | exclusion list |

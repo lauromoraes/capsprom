@@ -61,6 +61,7 @@ Follow Sabour et al. (2017) and Mazzia et al. (2021).
 | Datasets as released by a source publication | published datasets (CDBProm, CNNProm, GraphPro datasets) | orig, released condition |
 | Datasets rebuilt from TSS coordinates and genomes | reconstructed datasets | recon |
 | Conversion of source files to one record schema, without altering sequences | harmonization | canonicalization (repository names keep it) |
+| Locating each harmonized record on its reference assembly: declared coordinates checked, then exact search on both strands, then alignment for the rest | coordinate mapping (to the reference assembly) | B1–B4, B2/B3 mapping (repository stage codes); liftover (means converting coordinates between assemblies) |
 | Records after the declared cropping, collision, deduplication, and ACGT-only filters | harmonized datasets | canonical (collides with canonical k-mers, canonical promoters, and canonical TSSs); "canonical" stays only in those biological or positional senses |
 | Sequences over A, C, G, T only | ACGT-only sequences | strict-DNA |
 | Fixed-length sequence around a TSS | 81-bp window (251-bp for eukaryotes) | 81 nt and 81 bp mixed; use bp throughout |
@@ -84,6 +85,7 @@ Follow Whalen et al. (2022) and Teufel et al. (2023).
 | Test sequence within h substitutions of a training sequence | near-duplicate (Hamming distance ≤ h) | Hamming neighbor without definition |
 | Organisms grouped by relatedness for transfer | organism cluster | |
 | Training records removed because they resemble a held-out cluster | cross-dataset exclusion list | exclusion ledger |
+| Recomputation of a build's guarantees (provenance, exact loci, pairs that cross partitions or groups) by separate code that reads the build outputs and no model output | independent audit | gate, acceptance check, integrity check without "independent" |
 | Dataset admitted to confirmatory analysis | eligible dataset | |
 
 ## Model selection and evaluation
