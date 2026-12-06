@@ -1,0 +1,178 @@
+# Study contract for content-pooling stage 3: the local search study of SparseCapsProm (T3),
+# specs/sparse_capsprom_proposal.md sections 9 and 9a (stage 3). Stage 2 kept no content arm
+# (R-691), so stage 3 searches T3, the positional-mask SparseCapsProm that passed pilot T (R-609).
+# A successor of the capsule-dimension search of T0 (configs/efficient_capsprom_dimension_study_v1.yaml)
+# with the same protocol, datasets, learning-rate range, d_in range, and lock rule; the model is
+# T3 and d_out is searched in {16, 32} only (draft D2). Draft (R-694): every gate stays closed
+# until the owner answers D1 to D5 and a bounded release exists.
+# tests/test_sparse_capsprom_search_study_v1.py checks the pins and the parity with the template.
+study:
+  name: sparse-capsprom-search-study-v1
+  version: 0.1.0
+  status: draft
+  drafted_on: '2026-12-06'
+  research_log: R-694
+  specification: specs/sparse_capsprom_proposal.md (section 9; section 9a, stage 3; readouts R-609, R-626, R-691)
+  setting: local
+  confirmatory_use_enabled: false
+  purpose: >-
+    exploratory screen; when the search may choose the stem, the primary capsules, d_in (4 to 16),
+    d_out (16 or 32), the learning rate, and the batch size, how many trainable parameters does
+    the rule-B lock of SparseCapsProm (T3) need, and does it stay within delta of the rule-B lock
+    of the dense base found by the same protocol (the T0 dimension search)
+  owner_decisions:  # drafted for the owner; recommended option first
+    D1: >-
+      template; the T0 dimension search unchanged except the model (sparsecapsprom) and the
+      output_dims axis (recommended). Alternative: the Efficient study v1 space (d_in 8 to 11,
+      d_out fixed at 16), which keeps axis parity with G3 but contains d_in 11 at d_out 16, near
+      the region where T3 collapsed in pilot Y
+    D2: >-
+      d_out axis; {16, 32} (recommended): pilot Y lost 0.2 to 0.8 MCC with up to 15 of 15
+      collapsed folds for T3 at d_out 4 and 8 with d_in 8 or more, every d_out 4 cell lost about
+      0.3 on P. putida, and stage 2 collapsed T3-o8 in 7 and 8 of 15 folds (R-626, R-691); every
+      d_out 32 cell of pilot Y lay within 0.011. Alternative: {4, 8, 16, 32}, the T0 search's
+      axis, which keeps parity with the comparator but spends trials in a region known to collapse
+    D3: learning rate; 1e-4 to 1e-3 on a log scale, as the template; this range holds twice the lock rate of pilots T and Y and stage 2
+    D4: >-
+      host; bioserver03 after the jobs already queued there (G3 refit v3 epochs, then pilot Z),
+      as one more step of its queue (recommended). Alternative: homegpu01 if it is free first;
+      the readout then refits both locks on one host
+    D5: >-
+      comparator; the rule-B lock of the T0 dimension search of each dataset (same protocol and
+      d_in range), refit beside the T3 lock in a later readout contract (recommended).
+      Alternative: the Efficient study lock (R-450), d_out 16
+  forking_paths_note: >-
+    the model was kept by pilot T and stage 2 on these three datasets, and the d_out values were
+    cut after reading pilot Y and stage 2 on the same datasets (inner folds only); a positive
+    screen supports only a successor on the 36 datasets of training contract v2 (section 9)
+  axis_parity: >-
+    declared break, as in the T0 dimension search: the G3 frozen space and the Efficient study
+    space fix output_dim at 16 and primary_dim at 8 to 11; this space searches d_in from 4 to 16
+    and d_out in {16, 32}, and differs from the T0 search in its d_out values. Any contrast with
+    another lock reports the break next to every number.
+  pooling_scope: >-
+    T3 pools through a learned positional mask, not by content (R-610 to R-612); stage 2 showed
+    that the content-dependent heads C8, C10, and C12 learn content and lose MCC against this
+    mask on TSS-aligned windows (R-691). The study says nothing about content routing.
+  m20_note: >-
+    T3 is a normalized-pooling arm exempt from F1 only at the lock dimensions (M-20c); this study
+    moves its dimensions, so the readout reports the degenerate-fit rate (best validation MCC
+    below 0.05) per (d_in, d_out) cell of the search (M-20f) and does not rely on the exemption.
+
+inherits:
+  template_contract: configs/efficient_capsprom_dimension_study_v1.yaml
+  template_contract_sha256: bbe94d0fc4b2fa9e6e5cdbbf75d7a8830f5fcd26d766ceeab73b2c0562747a70
+  efficient_study_contract: configs/efficient_capsprom_local_study_v1.yaml
+  efficient_study_contract_sha256: 89b91d08a4931f2bb583cb782e7e9959ebfaaeba2e7e8eeb9fef91e1d56d6930
+  pilot_t_contract: configs/modeling_pilot_t_v1.yaml
+  pilot_t_contract_sha256: eaa04b101a56a7b3c8fb3c082126a142b1fa36c82504a85aaf1cb3a10b30bf4f
+  pilot_y_contract: configs/modeling_pilot_y_v1.yaml
+  pilot_y_contract_sha256: 05ad227cba603b5a8426f4689f1be2038e2bc747adc9c7019b1f58253d66bc3e
+  stage2_contract: configs/sparse_content_stage2_v1.yaml
+  stage2_contract_sha256: 19554ee17f3ebeb1e898e203558a6aca954c6fe6a1907a374b9067059e770cb7
+  stage2_decide_sha256: df0eaf59aca1e8cb22b0525b6239e8cae3cde0d6c0cdf3f20056442e90a9d4c0  # outputs/remote_snapshots/sparse_content_stage2_v1/decide.json (R-691), git-ignored
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+
+model:
+  name: sparsecapsprom
+  arm: T3 of pilot T (R-609) and stage 2 (R-691)
+  code: src/capsprom/models/capsprom_efficient.py
+  reason: the SparseCapsProm that passed pilot T against T0 with 0.17 to 0.24 of its parameters, and that no content arm beat in stage 2
+  fixed: lock stem form (unpadded convolution and ReLU), separable primary capsules, entmax-1.5 pooling over the input capsules, votes shared across positions, 2 class capsules, margin loss, decoder disabled, reconstruction weight 0, gain initialized at log(N / J); the dot-product logits are divided by sqrt(d_out)
+
+data:
+  datasets:
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  inner_folds: [0, 1, 2, 3, 4]
+  test_partitions_read_by_the_search: false
+  regulondb_limit: only CNNProm E. coli training-partition rows go to the host, as in pilots T and Y and stage 2 (R-152, R-172, R-175), never an acquired RegulonDB file
+
+search:
+  space:  # the T0 dimension search space with output_dims cut to {16, 32} (D2)
+    convolution_filters: [224, 480]
+    convolution_kernels: [9, 11, 13]
+    primary_channels: [12, 43]
+    primary_dims: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    output_dims: [16, 32]
+    primary_kernels: [7, 9, 11, 13, 15]
+    primary_strides: [1, 2]
+    routing_iterations: [3]
+    routing_gradient_modes: [final_iteration]
+    learning_rate: [0.0001, 0.001]
+    batch_sizes: [32, 64]
+  space_note: >-
+    every axis equals the T0 dimension search's except output_dims, cut to the two values where
+    T3 did not collapse in pilot Y or stage 2 (D2). The routing axes are fixed and unread by
+    self-attention models. d_in 16 at d_out 16 lost 0.12 to 0.16 in pilot Y; it stays in the
+    space, since the search runs each configuration at its own learning rate.
+  sampler: optuna_tpe
+  multivariate: true
+  sampler_seed: 20261110
+  workers: 1
+  trials_k: 50
+  startup_trials_s: 10
+  starting_trials: []
+  trial_unit: one configuration trained on inner folds 0 to 4 of one dataset, seed 42, full epoch rule
+  criterion: mean inner-validation MCC at threshold 0.5 over the folds evaluated so far
+  pruning:
+    resource: folds, in the fixed order 0 to 4; epochs are never pruned (F-150)
+    rungs: [2, 4, 5]
+    rule: at rungs 2 and 4, a trial numbered S or later stops if its criterion is below the median criterion of the earlier trials of the same study at that rung
+  failed_trial: reported and kept in the ledger, not rerun under the same number; an infrastructure failure may be rerun under R-121 rule 1
+  core: src/capsprom/search.py through src/capsprom/efficient_local.py (scripts/run_efficient_local_study.py search), with no new code
+
+training:
+  from: training contract v2 (neural block), as the G3 local study
+  selection_seed: 42
+  maximum_epochs: 50
+  patience: 15
+
+lock:
+  rule: rule B of M-17; the completed five-fold trial with the fewest trainable parameters (of the T3 model at its own d_in and d_out) within 0.01 of the study's best criterion; ties to the lower trial number
+  record: selected trial, its rank, best trial score and size, ledger hash, and whether any axis of the lock sits on a boundary of the space (d_in 4 or 16, d_out 16 or 32 included)
+  collapse_note: a collapsed fold lowers its trial's five-fold mean by a fifth of that fold's MCC (about 0.08 to 0.16 on these datasets), so such a trial rarely falls within 0.01 of the best; the rule is not changed, and the readout states the lock's lowest fold MCC from the ledger
+  test_used_for_selection: false
+
+readout:  # a later stage with its own contract, written before its run
+  comparator: the rule-B lock of the T0 dimension search of each dataset (D5)
+  refit: both locks of each dataset with seeds 42, 43, 44 on the five inner folds, on one host and environment
+  primary: median over seeds of the paired difference (T3 lock - T0 lock) of the mean best validation MCC over five folds, with the parameter ratio of the two locks
+  parsimony_reading: datasets with a difference of at least -0.01 and fewer parameters; predeclared, not a promotion
+  sensitivity: seeds 43 and 44 only (both locks were chosen at seed 42)
+  descriptive: lock dimensions and boundary axes; the criterion and the degenerate-fit rate by d_in and d_out over the search fits (M-20f); support size, class-capsule norms, and saturated share at the best checkpoint, as pilots T and Y measured; search ledger
+  test_evaluation: never in this study
+
+code_needed: []  # the T0 dimension search code (R-643) already searches output_dims for any self-attention Efficient model, sparsecapsprom included
+
+cost_estimate:
+  inner_fits_before_pruning: 750 (3 datasets x 50 trials x 5 folds)
+  hours: >-
+    stage 2 ran 630 T3-family fits at the lock in about 6.8 h on bioserver03 (R-691); search
+    trials vary the stem and d_in, and pruning removes part of the 750. About 6 to 12 h on
+    bioserver03, rough.
+
+execution:
+  host: bioserver03
+  output_root: outputs/sparse_capsprom_search_study_v1
+  tracking_uri: sqlite:///outputs/sparse_capsprom_search_study_v1/mlflow.db
+  resume: the search ledger is rewritten atomically after each fit (search.py)
+  gpu_sharing: never with another run
+
+pending:
+  - the owner's answers to D1 to D5 and approval of this contract
+  - an authorized bounded release for the search gate, naming the commit and the host snapshot
+  - the readout contract before any refit runs
+
+execution_gates:
+  owner_study_approval: false
+  search_enabled: false
+  test_evaluation_enabled: false

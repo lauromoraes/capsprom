@@ -16987,3 +16987,17 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Readout contract.** `configs/efficient_capsprom_dimension_readout_v1.yaml` moves to version 0.3.0: `lock_record_sha256`, the D lock trials (24, 4, 23), and the D parameter counts are filled from the record; no rule changed. With them `load_dimension_readout` passes: no dataset has identical locks (R5), so the refit has 90 fits. `tests/test_dimension_readout.py` now checks the refusal on a contract without the record and the loading of the returned D locks.
 - **Next.** An authorized readout release on bioserver03; the GPU runs the G3 refit v3 epoch stage (R-671) and then pilot Z (R-687), so the readout queues behind them or waits for the owner's order.
 - **State.** No dataset, split, model, or rule changed. No test partition was read.
+
+## R-694 · 2026-12-06 · Content-pooling stage 3: the SparseCapsProm (T3) search study drafted
+
+- **Request (project owner, 2026-12-06, "redija o contrato da etapa 3 com o T3").** Section 9a, stage 3 of `specs/sparse_capsprom_proposal.md`: stage 2 kept no content arm (R-691), so the search study of section 9 takes T3.
+- **Draft.** `configs/sparse_capsprom_search_study_v1.yaml` (version 0.1.0, status `draft`, `08e309bf…`). A successor of the T0 capsule-dimension search (`configs/efficient_capsprom_dimension_study_v1.yaml`, R-629, R-642): same datasets, sampler, K = 50, S = 10, fold pruning, epoch rule, learning-rate range, d_in 4 to 16, and rule B of M-17; the model is `sparsecapsprom` and d_out is searched in {16, 32}. Pins the template, the Efficient study, pilots T and Y, the stage 2 contract, and the stage 2 `decide.json` (`df0eaf59…`, git-ignored). No new code: the output_dims axis of R-643 already serves any self-attention Efficient model.
+- **Owner decisions drafted, recommended option first.**
+  - D1, template: the T0 dimension search except the model and d_out; or the Efficient study v1 space (d_in 8 to 11, d_out 16), with G3 axis parity.
+  - D2, d_out: {16, 32}, since T3 collapsed at d_out 4 and 8 with d_in 8 or more in pilot Y (R-626) and at d_out 8 in stage 2 (7 and 8 of 15 folds, R-691), while every d_out 32 cell of pilot Y lay within 0.011; or {4, 8, 16, 32}, the T0 search's axis.
+  - D3, learning rate: 1e-4 to 1e-3 on a log scale, as the template.
+  - D4, host: bioserver03 after its queue (G3 refit v3 epochs, then pilot Z); or homegpu01 if free first.
+  - D5, comparator: the rule-B lock of the T0 dimension search of each dataset (recorded in R-693), refit beside the T3 lock in a later readout contract; or the Efficient study lock (R-450).
+- **M-20.** T3 is exempt from F1 only at the lock dimensions (M-20c); the readout reports the degenerate-fit rate per (d_in, d_out) cell (M-20f). The lock rule is unchanged; the readout states the lock's lowest fold MCC.
+- **Tests.** `tests/test_sparse_capsprom_search_study_v1.py`: pins; only the model and output_dims differ from the template; closed gates; the four T3 corners (d_in 4 and 16, d_out 16 and 32, largest N) build, count as built, and score finite values. `make check-remote` on bioserver04: 1,400 passed, 55 skipped, ruff clean.
+- **State.** Every gate closed. No dataset, split, run, or approved contract changed. No test partition was read.
