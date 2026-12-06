@@ -103,3 +103,15 @@ def test_the_fit_is_the_search_fit_with_the_unit_seed(tmp_path: Path) -> None:
     assert fit.tags["capsprom.model"] == "capsprom_effcaps_pool_gain"
     assert fit.tags["capsprom.readout_config_sha256"] == contract.sha256
     assert list(fit.datasets) == [unit["dataset_id"]]
+
+
+def test_the_release_opens_only_this_contract_s_training() -> None:
+    from capsprom.data.loading import sha256_file
+
+    release_path = ROOT / "configs" / "efficient_capsprom_readout_v1_release_v1.yaml"
+    release = _load(release_path)
+
+    assert release["release"]["status"] == "authorized"
+    assert release["scope"]["pilot_config_sha256"] == sha256_file(CONFIG)
+    assert release["execution_gates"] == {"training_enabled": True}
+    assert load_readout(CONFIG, ROOT).gate(release_path) == sha256_file(release_path)

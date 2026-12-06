@@ -17776,3 +17776,32 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Registry.** `efficient-capsprom-dimension-readout-v1` is now running, with the start time and
   launcher PID filled. The return, the decide and norms readings, and the log entry follow when
   the job exits.
+
+## R-748 · 2026-12-06 · Efficient CapsProm readout: release drafted and authorized
+
+- **Request.** The job monitor relayed that the owner lifted the homegpu01 job rule at 22:15Z
+  ("homegpu01 já pode ser utilizado"). The owner asked for the release ("Sim, redigir") and then
+  authorized it ("Autorizar").
+- **Release.** `configs/efficient_capsprom_readout_v1_release_v1.yaml` (`9e792506…`). It opens
+  only `training_enabled` of the readout contract (`ba3f5909…`; R-453, R-455). Scope: 45 fold
+  jobs of arm E on homegpu01, environment capsprom-py313-torch2130-cu126, then `decide` on the
+  workstation against the Q0 units of pilot Q v2.
+- **Equivalence (contract `anchor.equivalence`).** The diffs are recorded in the release.
+  - Engine path, 7697d68 to 2d3ba98: canonical_neural, modeling_pilot_q, models/capsprom,
+    neural_training and recon_global changed.
+  - S2g model, 0de0f42 to 2d3ba98: capsprom_efficient, efficient_local, g3_local and
+    search_spaces changed.
+  - Every change is either an option that is off at its default or the removal of unused code.
+    The Q0 and E locks set none of these options.
+- **Owner decisions (the draft's recommendations, accepted with "Autorizar").**
+  - R1: the reading that behavior is unchanged meets the clause that the code is unchanged.
+  - R2: the seed-42 reproduction stays report-only, as the contract fixes it.
+  - R3: a new run folder, `/home/lauro/capsprom_runs/efficient_capsprom_readout_v1`. The search
+    run folder named by the contract was absent from homegpu01 at 22:35Z, and no removal was
+    recorded. The six contract-v2 training files are sent again and checked against the
+    materialization record.
+- **Tests.** `tests/test_efficient_capsprom_readout_v1.py` checks that the release targets
+  this contract and opens only its training gate. `make check-remote` passed on the draft
+  (1,471 passed, 56 skipped).
+- **State.** No contract changed. No test partition is read. The launch, the registry entry
+  and the dry check follow and will be recorded.

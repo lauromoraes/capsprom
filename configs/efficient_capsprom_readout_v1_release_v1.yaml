@@ -1,0 +1,110 @@
+# Training release for configs/efficient_capsprom_readout_v1.yaml (R-453, R-455; this draft's
+# log entry). Once authorized it opens only the readout's training gate, through
+# scripts/run_efficient_readout.py run --release <this file>; capsprom.final_fit_pilot.
+# check_pilot_release refuses it while training_enabled is false, for another contract hash,
+# or when it opens another gate. The readout contract keeps training_enabled false and its hash
+# pins the design. Authorized by the owner on 2026-12-06.
+release:
+  name: efficient-capsprom-readout-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-06'
+  authorization_source: explicit_owner_instruction "Autorizar" (2026-12-06), on the draft that recommended R1 to R3 below; those recommendations are the decisions
+  drafted_on: '2026-12-06'
+  research_log: R-453, R-455, and this draft's entry
+  host_rule_note: homegpu01 was closed to jobs on 2026-12-06 (~14:00Z) and reopened by the owner at 22:15Z ("homegpu01 já pode ser utilizado"), relayed by the job monitor session
+
+scope:
+  pilot_config: configs/efficient_capsprom_readout_v1.yaml
+  pilot_config_sha256: ba3f59096480795a4c93f8456db35cc19b4781bf136cb2c364b7bbdcdb7b4f3b
+  stage: the 45 fold jobs of arm E (3 datasets x seeds 42, 43, 44 x 5 inner folds), then decide; no search, no test evaluation
+  host: homegpu01 (GTX 1080), environment capsprom-py313-torch2130-cu126, the host and environment of the Q0 anchor jobs and of the search
+  device: cuda
+  run_folder: /home/lauro/capsprom_runs/efficient_capsprom_readout_v1, new. The search run folder (/home/lauro/capsprom_runs/efficient_capsprom_local_study_v1, named by the contract) was found absent on 2026-12-06 at 22:35Z, with no removal recorded in the log; the readout needs only the training files, which are sent again, and the lock record, which is in the repository
+  output: outputs/efficient_capsprom_readout_v1 inside the run folder (plan_state.json, units/E/<dataset>/seed-<seed>/jobs, mlflow.db)
+  start_condition: no other job holds the homegpu01 GPU; never shared with another run
+  host_availability: intermittent (configs/compute_pool_v1.yaml); a stop loses at most the running fit, and run resumes from plan_state.json with the same command
+  estimated_gpu_time: about 45 to 60 min, rough (the search ran 603 fits in 5.7 h)
+
+equivalence:  # required by the contract's anchor.equivalence before any release
+  code_commit: the commit that authorizes this release, sent as an LF git archive (core.autocrlf=false; SNAPSHOT_COMMIT in the run folder)
+  engine_path:
+    rule: ReconFit and the training engine unchanged between the pilot Q v2 snapshot commit 7697d68 and the release commit
+    diff_at_draft: git diff --stat 7697d68 2d3ba98 over recon_global, neural_training, canonical_neural, config, data/loading, models/capsprom, state, modeling_pilot_q, final_fit_pilot
+    changed_files: canonical_neural.py (+9 -27), modeling_pilot_q.py (+56 -10), models/capsprom.py (+118 -5), neural_training.py (+182 -13), recon_global.py (+37 -3)
+    reading: >-
+      Every change adds an option that is off at its default, or removes unused code: AdamW
+      only when weight_decay > 0; the one-cycle schedule only when named; the pilot V and pilot Z
+      losses only away from their neutral values; patience_floor_mcc None; vote_scale 1.0 and
+      vote_init_gain 1.0 (the original sum and xavier gain, commented bit for bit); no readout or
+      class bias unless set; stem_residual_blocks 0 and post_add, dropped from the state hash at 0;
+      ReconFit's prepare_train None, configurations and pilot_identities only when a contract
+      declares them; run_canonical_inner_fold_jobs (thread dispatch, unused here) removed;
+      modeling_pilot_q generalized from the Q arms to the pilot S arm lists, with make_fit taking
+      its training adjustment as an argument (the readout passes its own fit factory). The Q0
+      and E lock configurations set none of these options. The path is therefore changed in text
+      and unchanged in behavior at these configurations, which the contract's word "unchanged"
+      does not cover by itself: owner decision R1 below.
+  model_path:
+    rule: S2g model code unchanged since the search snapshot 0de0f42
+    diff_at_draft: git diff --stat 0de0f42 2d3ba98 over models/capsprom_efficient.py, efficient_local.py, g3_local.py, search_spaces.py
+    changed_files: models/capsprom_efficient.py (+102 -6), efficient_local.py (+23 -2), g3_local.py (+3), search_spaces.py (+2 -2)
+    reading: >-
+      Additions only for other studies: the SparseCapsProm arms (entmax, shared votes, rank-2
+      correction; each off unless its model is named), an output_dim axis that exists only when a
+      contract lists output_dims (empty in the Efficient study v1), and a guard that refuses
+      non-default stem or vote options in Efficient models. capsprom_effcaps_pool_gain builds the
+      same layers with the same initialization order.
+  empirical_check: >-
+    Seed 42 of arm E repeats each lock trial of the search on the same host, files, folds and
+    seed; the contract reports the largest absolute difference from the ledger's fold scores.
+    This exercises the shared engine (ReconFit, neural_training, the CapsProm stem and primary
+    capsules) and the S2g model under the release code. Under the contract it changes nothing.
+  owner_decisions:
+    R1: >-
+      Accept the behavior-level reading above as meeting anchor.equivalence (recommended), or
+      require a byte-identical path, which means running the readout from a snapshot of 7697d68 or
+      0de0f42 plus the readout driver; that hybrid is itself untested code.
+    R2: >-
+      Whether a seed-42 reproduction difference above 1e-6 in any fold stops the readout before
+      decide. Recommended: no, as the contract fixes (report only); a stop rule would be a
+      contract change, versioned as v2.
+    R3: >-
+      Accept a new run folder with the same six training files (hash-checked) in place of the
+      contract's host.run_folder, the search run folder, which is gone. Recommended: yes; the
+      files, host and environment are the same, so equivalence does not depend on the folder.
+
+transfer:
+  rule: >-
+    The six contract-v2 training files and fold manifests of the three datasets are copied from
+    this workstation to the run folder at their contract-v2 paths; their SHA-256 values are checked
+    against the materialization record after the copy and again by check_materialized before the
+    first fit; the
+    CNNProm E. coli training file holds training-partition rows only (R-152, R-172; homegpu01 by
+    R-357). No test file, no records.csv, and no acquired file is sent.
+  anchor: the Q0 units of outputs/remote_snapshots/modeling_pilot_q_v2/plan_state.json (85a1e788…) are read on the workstation by decide; nothing of pilot Q v2 is rerun
+  dry_check: >-
+    On the host, without training: the readout loads (contract ba3f5909…, lock record
+    761773a2…, search release 5a8d8322…), the six files pass check_materialized, prepare writes
+    a plan of 9 units (45 jobs), and run refuses to start without this release
+
+operations:
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code_readout
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=<code folder>/src /home/lauro/.conda/envs/capsprom-py313/bin/python <code folder>/scripts/run_efficient_readout.py run --release configs/efficient_capsprom_readout_v1_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: process stopped, exit code zero, 45 completed jobs in plan_state.json
+
+retention:
+  host_outputs: plan_state.json, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: plan_state.json and the MLflow store, checksum-verified, under outputs/remote_snapshots/efficient_capsprom_readout_v1/; checkpoints stay on the host until the readout is logged
+  host_copy_of_training_rows: removed with the run folder after the readout is logged, unless the owner decides otherwise
+
+analysis_after_return: >-
+  On the workstation, scripts/run_efficient_readout.py decide applies the fixed rule of the
+  contract (E against Q0, paired by dataset and seed; median difference at least +0.01 in two
+  datasets and not below -0.01 in the third), the seeds 43 and 44 sensitivity, the parsimony
+  reading (E / Q0 parameters), and the seed-42 reproduction check. Inner-fold validation only;
+  no test partition is read.
+
+execution_gates:
+  training_enabled: true
