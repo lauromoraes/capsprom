@@ -180,7 +180,7 @@ Each needs its own decision and a new versioned contract.
 
 ## 7. Remaining plan
 
-Status on 2026-12-01 in brackets; details in section 8.
+Status on 2026-12-01 in brackets; details in section 8, later state in section 9.
 
 - R1. Measure on GPU. [Done 2026-11-15, section 4.]
 - R2. Use `--in-process` in the next authorized release and record the wall time
@@ -295,3 +295,75 @@ Still open, in order of expected value:
 2. Move the shared helpers of `canonical_neural` to a public module (F15).
 3. Build the fixed-encoding cache only when a frozen-embedding model is approved (R5).
 4. M1, M3, and M4 are undecided and no contract uses them.
+
+## 9. State on 2026-12-06
+
+Sources: the repository at commit `818ac38`, the research log up to R-687,
+`manifests/remote_jobs.json`, the GitHub run list, and a read-only query of
+`bioserver03`, `bioserver04`, `homegpu01`, and `bioserver02` on 2026-12-06 at about
+01:00 UTC (`df`, `du`, `nvidia-smi`, `uptime`). Nothing was run or written on a remote
+host and no benchmark was repeated. Job states are those of the registry and the log.
+
+Infrastructure:
+
+| Host | Change since 2026-12-01 | State on 2026-12-06 |
+|---|---|---|
+| `bioserver03` | Rebooted on 2026-12-01 and killed two registered jobs (R-447); a boot-time routine now restarts authorized jobs that have no exit code (R-448). Jobs are queued on the host by chain scripts that wait for the previous exit code (R-671, R-687) | Root volume 87% used (59 GB free); `/mnt` 44% used (3.9 TB free); `/mnt/nupeb/dprom` 626 GB, against 446 GB; GPU at 91% with 10.1 GB in use; load average 1.0 |
+| `bioserver04` | Target of `make check-remote` and, by owner decision of 2026-12-05, of CPU diagnostics and exploratory scripts | Root 44% used; `/mnt/data` 30% used (4.6 TB free); `/mnt/data/dprom` 3.0 GB; load average 21 on 16 threads |
+| `homegpu01` | 29 GB of old campaign copies deleted with authorization (R-519). SSH may need a manual WSL restart after a reboot (R-458). The host has no C compiler (R-681) | WSL disk 5% used (910 GB free); GPU at 74% with 5.6 GB in use |
+| `bioserver02` | Opened by the owner on 2026-12-05: 8 cores, no GPU, glibc 2.27. The lock file runs there only inside a Docker image, through the wrapper `~/dprom/bin/python` | Root 78% used (585 GB free); idle |
+| `bioserver01`, `bionas01` | none | Not rechecked |
+
+The registry holds 81 jobs: 69 completed, 2 running, 3 queued, 4 stopped, 1
+interrupted, and 2 failed (one of them blocked by design).
+
+Findings and items that changed:
+
+- F16 (new). Several agent sessions work at once in one checkout, with one git index
+  and one workstation. Two costs appeared:
+  - A commit built on the shared index took another session's staged files
+    (`c35e0a2`, 2026-12-03). Sessions now commit through a private index.
+  - Concurrent CPU tests and `make check` runs saturated the workstation. Since
+    2026-12-05 `AGENTS.md` requires `make check-remote` after code changes and sends
+    CPU diagnostics to `bioserver04`; local `make check` is kept for the tests that
+    skip remotely. `bioserver02` is the alternative host.
+- Validation. The suite grew from about 1,000 to about 1,380 tests. Tests added after
+  2026-12-01 read `outputs/remote_snapshots/`, which git ignores, and did not skip
+  without it: 11 failures and 8 errors on the remote host and on CI, where every run
+  from 2026-12-03 to 2026-12-05 failed. Commit `666b8ab` makes them skip; the 15 CI
+  runs since then passed. The class of defect is the one fixed on 2026-12-01: a test
+  that needs local data must skip when it is absent, and nothing enforces that.
+- F11, R4, M2. The data volume of the project on `bioserver03` grew 180 GB in five
+  days, and the root volume is still at 87%. Checkpoints are still written every
+  epoch; M2 is not decided and was not measured.
+- F13. A second environment difference changed behaviour, not only numerics: on
+  `homegpu01`, PyTorch 2.13 sent a one-row batch to a native kernel that needs a C
+  compiler, and the run stopped (R-681). `TORCH_DISABLE_NATIVE_JIT=1` in the launcher
+  restores the earlier path (R-682). The setting lives in one launch script, not in
+  the environment or the engine, so a later launcher can miss it.
+- F15. `canonical_neural` is imported by 29 files under `src/` and `scripts/`,
+  against 13 modules on 2026-12-01; at least 22 import private names. The helpers were
+  not moved.
+- F8. The engine configuration gained contract fields with neutral defaults: weight
+  decay, a negative-class weight, label
+  smoothing, loss trimming, and an intergenic-negative weight. No mixed precision,
+  `cudnn.benchmark` stays off, and fixed encodings are still not cached.
+- F1, R2. No paired timing of `--in-process` against process-per-fold was taken.
+- Resilience. The boot-time routine and the chain scripts cover `bioserver03` only.
+  `homegpu01` has no boot-time resume, and a chain stops at the first non-zero exit
+  code and waits for the owner.
+- R7. `bioserver02` now has a project key and a working environment. `bioserver01`
+  and `bionas01` are unchanged.
+
+Still open, in order of expected value:
+
+1. Make missing local data a skip by construction: one shared fixture or helper for
+   tests that read `outputs/remote_snapshots/` and other git-ignored inputs, so a new
+   test cannot break CI and `make check-remote` again.
+2. Decide M2 with a measurement on `/mnt/nupeb/dprom` against the root SSD, and apply
+   the retention rule of R4; the data volume grows about 36 GB a day.
+3. Set `TORCH_DISABLE_NATIVE_JIT=1` in the `homegpu01` environment, or install a C
+   compiler there, instead of in each launcher.
+4. Move the shared helpers of `canonical_neural` to a public module (F15).
+5. Build the fixed-encoding cache only when a frozen-embedding model is approved (R5).
+6. M1, M3, and M4 are undecided and no contract uses them.
