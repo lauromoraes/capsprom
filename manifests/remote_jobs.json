@@ -2076,22 +2076,22 @@
       "working_directory": "/mnt/nupeb/dprom/sparse_capsprom_search_study_v1"
     },
     {
-      "command": "./run_py.sh (sha256 c93c6d39...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_primary_scale_pilot.py run --release configs/capsprom_primary_scale_pilot_v1_release_v1.yaml --device cuda",
-      "configuration": "configs/capsprom_primary_scale_pilot_v1_release_v1.yaml",
+      "command": "./run_py.sh: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_primary_scale_pilot.py run --release configs/capsprom_primary_scale_pilot_v1_release_v2.yaml --device cuda",
+      "configuration": "configs/capsprom_primary_scale_pilot_v1_release_v2.yaml",
       "exit_code_path": "logs/exit_code",
       "job_id": "capsprom-primary-scale-pilot-v1",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_py.log",
-      "notes": "R-706, R-727, R-731, R-734 to R-738. Primary-scale pilot: 7 arms (b0, b0-pn, bn_branch/identity_start/bottleneck B = 2 with primary_normalization batch, identity_start-b2 without it and its F3 twin with patience_floor_mcc 0.05), 126 fits, b0 first (the run stops after b0 if a b0 fit collapses or fails). Contract 6abf4c68..., release authorized (R-737). Code 06d3793 as an LF git archive, 1,316 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). The six trio training files copied on the host from /mnt/nupeb/dprom/capsprom_global_recon_v1 and checked against the materialization record (logs/data_SHA256SUMS). CPU dry check passed (logs/dry_check_cpu.txt, script 67c6b0a4...): load_pilot with every pin, the six files, refusal without a release, release accepted, the 7 arms build at s20 and s47. Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_psp.sh (639e629e..., started 2026-12-06T18:20:50Z, PID 44345, boot-time resume row chain-psp, backup resume_jobs.tsv.bak-chain-psp; log ops/chain_psp.log): it waits for chain_s3.sh to exit with code zero (content-pooling stage 3 search, behind chain_t0r), then runs the GPU dry check when the RTX 3060 is free (logs/gpu_check_psp.py 5a4b6142..., result in logs/dry_check_gpu.txt; a failure stops the queue), adds the resume row capsprom-primary-scale-pilot-v1, and starts this job. started_at_utc and remote_process_id are filled when the chain starts the job.",
+      "notes": "R-706, R-727, R-731, R-734 to R-738, R-743, R-745. Primary-scale pilot: 7 arms (b0, b0-pn, bn_branch/identity_start/bottleneck B = 2 with primary_normalization batch, identity_start-b2 without it and its F3 twin with patience_floor_mcc 0.05), 126 fits, b0 first (the run stops after b0 if a b0 fit collapses or fails). Contract 6abf4c68.... Moved from bioserver03 to homegpu01 under release v2 (authorized, R-745); release v1 never started a fit, its bioserver03 waiter ops/chain_psp.sh (PID 44345) was stopped at 22:37Z and its resume row chain-psp removed. On homegpu01: the six trio files copied on the host from the residual pilot v2 run folder and matched to logs/data_SHA256SUMS (materialization record); code is the LF git archive of the commit that authorizes release v2 (SNAPSHOT_COMMIT, logs/snapshot_sha256.txt); CPU and GPU dry checks in logs/dry_check_cpu.txt and logs/dry_check_gpu.txt (preliminary GPU peak 100.1 MiB of 8,192 MiB). Starts after the Efficient CapsProm readout (started 22:57:43Z on homegpu01, R-748), once nvidia-smi shows no compute app. started_at_utc and remote_process_id are filled at the start.",
       "remote_process_id": null,
       "result_paths": [
         "outputs/capsprom_primary_scale_pilot_v1/",
         "outputs/capsprom_primary_scale_pilot_v1/mlflow.db"
       ],
-      "server": "bioserver03",
+      "server": "homegpu01",
       "started_at_utc": null,
       "status": "queued",
-      "working_directory": "/mnt/nupeb/dprom/capsprom_primary_scale_pilot_v1"
+      "working_directory": "/home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1"
     },
     {
       "checkpoint_paths": [
@@ -2120,5 +2120,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-06T18:25:00Z"
+  "updated_at_utc": "2026-12-06T23:10:00Z"
 }

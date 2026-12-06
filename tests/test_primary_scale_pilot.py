@@ -198,10 +198,11 @@ def test_rule_7_a_shift_of_the_other_fits_blocks_adoption():
     assert pilot.decide(plans)["f3"]["decision"] == "f3_neither_owner_decides"
 
 
-def test_release_targets_this_contract_and_opens_one_gate(tmp_path):
+@pytest.mark.parametrize("version", ["v1", "v2"])
+def test_release_targets_this_contract_and_opens_one_gate(tmp_path, version):
     from capsprom.recon_global import check_release
 
-    path = ROOT / "configs/capsprom_primary_scale_pilot_v1_release_v1.yaml"
+    path = ROOT / f"configs/capsprom_primary_scale_pilot_v1_release_{version}.yaml"
     release = yaml.safe_load(path.read_text(encoding="utf-8"))
     scope = release["scope"]
     for key in ("contract", "training_contract", "materialization_record"):

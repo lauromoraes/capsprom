@@ -17871,3 +17871,62 @@ The owner asked for the pilot code ("Implemente o código do piloto"). `src/caps
 - the rank statistics.
 
 The contract's pending list keeps only the bounded release.
+
+## R-743 · 2026-12-06 · Primary-scale pilot: release v2 drafted for homegpu01
+
+- **Request (project owner, 2026-12-06).** The owner lifted the homegpu01 rule at 22:15Z
+  (relayed by the job monitor session). Asked for a time estimate there, then "efficient
+  capsnet deve rodar antes" and "Sim, preparar a release v2". The bioserver03 queue still holds
+  four jobs ahead of the pilot (G3 refit v3 epochs, pilot Z, the T0 dimension readout, the
+  content-pooling stage 3 search; checked at 22:13Z).
+- **Estimate.** About 2 GPU hours (1h40 to 2h40) for the 126 fits on the GTX 1080, from residual
+  pilot v2 on the same host (198 fits in about 2h40, about 48 s a fit; weight decay v2 and
+  dropout v1 ran at about 31 s a fit). The F3 twin can run to 50 epochs. Rough, not measured on
+  this pilot.
+- **Release v2 (draft).** `configs/capsprom_primary_scale_pilot_v1_release_v2.yaml`, status
+  draft, `training_enabled` false. Same contract (6abf4c68...), arms, data, seeds, rules and
+  output policy as release v1; only the host (homegpu01, GTX 1080, environment
+  `/home/lauro/.conda/envs/capsprom-py313`), run folder
+  (`/home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1`), data source (the residual pilot
+  v2 run folder on homegpu01, checked against the materialization record), launcher and start
+  condition change. It starts after the Efficient CapsNet job the owner placed first on
+  homegpu01. Release v1 never started a fit; its bioserver03 waiter (`ops/chain_psp.sh`) and
+  resume row are removed before release v2 starts. The release test now covers both versions.
+- **Host.** SSH to homegpu01 was refused ("Connection reset by peer") after the reboot until
+  the owner logged on to its Windows session; it answered at 22:29Z. Run folder
+  `/home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1`: a preliminary LF archive of
+  6d76d2e with the release v2 draft overlaid (to be replaced by the commit that authorizes it);
+  the six trio files copied on the host from the residual pilot v2 run folder, all six matched
+  to `logs/data_SHA256SUMS` (the bioserver03 list, taken from the materialization record).
+- **Dry checks (preliminary).** CPU (`logs/dry_check_cpu.py`, 67a3798f...): contract
+  6abf4c68..., the six files match the record, run refuses without a release, the draft is
+  refused ("does not open training_enabled"), the 14 arm models build with the same parameter
+  counts as on bioserver03. GPU (`logs/gpu_check_psp.py`, 1f459dfd...; the GPU held no
+  process): GTX 1080, peak 100.1 MiB of 8,192 MiB for s20 bn_branch-b2-pn at batch 32.
+- **Next.** The owner's authorization; then the commit, the final snapshot and dry check, the
+  bioserver03 waiter stopped and its resume row removed, the registry entry moved, and the
+  start after the Efficient CapsNet job on homegpu01.
+- **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
+  partition was read. The bioserver03 waiter still runs.
+
+## R-745 · 2026-12-06 · Primary-scale pilot: release v2 authorized, bioserver03 waiter stopped
+
+- **Request (project owner, 2026-12-06).** "Autorizo a release v2", for the homegpu01 release
+  drafted in R-743.
+- **Release.** `configs/capsprom_primary_scale_pilot_v1_release_v2.yaml` set to status
+  authorized, `training_enabled` true; `test_evaluation_enabled` stays closed. Contract, arms,
+  data, seeds, rules and output policy are those of release v1. `make check-remote` passed
+  before the authorization edit (1,472 passed, 56 skipped; the release test covers v1 and v2).
+- **bioserver03.** The waiter `ops/chain_psp.sh` (PID 44345) was stopped by hand at 22:37Z and
+  the boot-time resume row `chain-psp` removed (backup `resume_jobs.tsv.bak-chain-psp-v2`); the
+  log `ops/chain_psp.log` records why. Release v1 never started a fit; the bioserver03 run folder
+  keeps code, the six training files and dry-check logs and holds no output. The other chains
+  (G3 refit v3, T0 readout, pilot Z, stage 3) still run or wait.
+- **Registry.** The entry `capsprom-primary-scale-pilot-v1` moves to homegpu01 with the release v2
+  command and run folder; status stays queued.
+- **Next.** The LF snapshot of the commit that holds this release and the final CPU dry check on
+  homegpu01; the start after the Efficient CapsNet readout the owner placed first there, once
+  `nvidia-smi` shows no compute app (the job monitor session reports its end).
+- **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
+  partition was read.
+

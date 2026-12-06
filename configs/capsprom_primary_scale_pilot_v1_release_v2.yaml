@@ -1,0 +1,111 @@
+# Training release v2 for configs/capsprom_primary_scale_pilot_v1.yaml version 0.1.0 (primary-scale
+# pilot moved to homegpu01; logs R-706, R-727, R-731, R-734 to R-738, R-743 drafted, R-745
+# authorized). Same contract, arms, data, seeds and rules as release v1; only the host, run
+# folder, environment and start condition change. It opens only training_enabled of that contract,
+# through scripts/run_primary_scale_pilot.py run --release <this file>. Release v1 is not used:
+# its bioserver03 waiter is stopped and its resume row removed before this release starts a fit.
+release:
+  name: capsprom-primary-scale-pilot-v1-release-v2
+  version: 2.0.0
+  status: authorized
+  authorized_on: '2026-12-06'
+  authorization_source: explicit_owner_instruction "Autorizo a release v2" (R-745)
+  drafted_on: '2026-12-06'
+  supersedes: configs/capsprom_primary_scale_pilot_v1_release_v1.yaml (never started a fit)
+  reason: >-
+    the owner lifted the homegpu01 rule (2026-12-06, 22:15Z); the bioserver03 queue still holds
+    four jobs ahead of the pilot, so the owner asked for a release on homegpu01, after the
+    Efficient CapsNet job ("efficient capsnet deve rodar antes", "Sim, preparar a release v2")
+
+scope:
+  contract: configs/capsprom_primary_scale_pilot_v1.yaml
+  contract_sha256: 6abf4c6872c3d61bb59c617919543298ce6034ef803ca0eb984ac317c3ccc206
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  code_commit: 947b5d0  # the runner and readout (R-734); the snapshot sent is the commit that authorizes this release
+  stage: the pilot only; validation of inner fold 0, no test evaluation; it proposes, the owner decides
+  arms: >-
+    b0 (control), b0-pn, bn_branch-b2-pn, identity_start-b2-pn, bottleneck-b2-pn (BatchNorm on the
+    primary output before the squash, primary_normalization batch), identity_start-b2 without it,
+    and its F3 twin (patience_floor_mcc 0.05); F1, Adam with no decay, the fixed rate, no
+    dropout and no SB2 in every arm
+  configurations: s20 and s47 at twice the E15 rate (0.001069 and 0.0015308, R-541), as in the contract
+  datasets: the 3 recon pilot identities (C. pneumoniae, S. typhimurium, P. putida), in contract order
+  folds: train on inner folds 1 to 4, score inner fold 0; no test file is copied or opened
+  seeds: [42, 43, 44]
+  epoch_rule: maximum 50 epochs, patience 15 (the F3 twin does not count patience while its best validation MCC is below 0.05); the score is the best fold-0 validation MCC
+  stage_order: >-
+    b0 first (18 fits); the run stops before the other arms if a b0 fit collapses or fails, and
+    the owner is told. Otherwise the 108 other fits follow under the same command
+  maximum_fits: 126 (7 arms x 2 bases x 3 datasets x 3 seeds)
+  host: homegpu01 (GTX 1080, 8 GB), environment /home/lauro/.conda/envs/capsprom-py313
+  device: cuda
+  run_folder: /home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1
+  output: >-
+    outputs/capsprom_primary_scale_pilot_v1 inside the run folder (one plan.json per seed and
+    arm under seed-<s>/<arm>/, per-fit state.json and best-epoch checkpoint under jobs/, MLflow
+    store mlflow.db)
+  start_condition: >-
+    after the Efficient CapsNet job the owner placed first on homegpu01 has exited, when the GPU
+    holds no other process and the GPU dry check has passed
+  estimated_gpu_hours: >-
+    about 2 (1h40 to 2h40), rough: residual pilot v2, 198 fits in about 2h40 on this GTX 1080
+    (about 48 s a fit); the F3 twin can run to 50 epochs
+  memory: >-
+    the largest arm, s20 bn_branch-b2-pn, adds 192 parameters and one BatchNorm to s20
+    bn_branch-b2 (3,484,224 parameters), which peaked at 140 MiB at batch 32 on this GTX 1080
+    (residual pilot v2 dry check); the GPU dry check measures its peak memory before the start
+
+transfer:
+  rule: >-
+    Only training rows are used. The training file and fold manifest of each of the 3
+    identities are copied on homegpu01 from the residual pilot v2 run folder
+    (/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2) into this run folder, at
+    the same relative path, and their SHA-256 values are checked against the materialization
+    record. No test file, no records.csv, no build manifest, and no acquired file is copied. The
+    three identities hold no RegulonDB-derived rows.
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host CPU, without training: load_pilot passes (contract hash above, pins, the 7 arms,
+    epoch rule, F1), the 6 files match the record, run refuses without a release and accepts
+    this one once authorized, and the seven arm models build. On the GPU, when it is free: CUDA
+    sees the GTX 1080 and one training step of every arm at both bases fits under 90 % of its
+    memory.
+
+operations:
+  launcher: >-
+    run_py.sh started with setsid nohup once the start condition holds; it writes its exit code
+    atomically to logs/exit_code. The script is sent and checked by hash before it starts. The
+    bioserver03 waiter ops/chain_psp.sh is stopped and its resume row chain-psp removed first
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src <env>/bin/python scripts/run_primary_scale_pilot.py run --release configs/capsprom_primary_scale_pilot_v1_release_v2.yaml --device cuda
+  registry: the entry capsprom-primary-scale-pilot-v1 in manifests/remote_jobs.json moves to homegpu01, with the new command, folder and release
+  resume: each plan.json rewritten atomically after each fit; a stopped run is resumed with the same command, and completed or failed fits are never rerun
+  control_checkpoint: >-
+    if the run stops after b0, scripts/run_primary_scale_pilot.py control is run on the host and
+    its result goes to the owner; resuming the other arms after a b0 collapse needs the owner's
+    decision
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 21 plans (one per seed and arm) with 126 fits completed or failed (or the 3 b0 plans with 18 fits after a b0 stop), and their hashes checked on return
+
+retention:
+  host_outputs: the plans, per-fit results, state files and checkpoints, and the MLflow store, in the run folder
+  checkpoints: the best-epoch checkpoint of every fit stays on the host until the capsule diagnostics are logged
+  returned_to_workstation: the plans, the per-fit state.json files, the MLflow store, and the diagnostics output, checksum-verified; checkpoints stay on the host
+  host_copy_of_training_rows: kept until the diagnostics have run (they read 256 fold-0 rows per dataset), then removed
+  bioserver03_folder: >-
+    the prepared bioserver03 run folder (/mnt/nupeb/dprom/capsprom_primary_scale_pilot_v1) holds
+    code, the six training files and dry-check logs, and no output; its training files are
+    removed once this release starts
+
+analysis_after_return: >-
+  scripts/run_primary_scale_pilot.py diagnose on the host (CPU), then readout on the returned
+  plans, with rules 1 to 5 and 7 fixed in the contract. The result goes to the owner, who
+  decides; nothing here reads a test partition.
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false
