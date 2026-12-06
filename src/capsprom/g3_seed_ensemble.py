@@ -130,7 +130,7 @@ def score_fold(labels: np.ndarray, scores: Mapping[int, np.ndarray], seeds: Sequ
     return {"single": {str(s): v for s, v in single.items()}, "ensemble": ensembles}
 
 
-def checkpoint_predictor(readout: EnsembleReadout, *, batch_size: int = 512) -> Predict:
+def checkpoint_predictor(stage: FinalStage, *, batch_size: int = 512) -> Predict:
     """Positive relative capsule score of a fold checkpoint, rebuilt with the v2 training change (F1)."""
 
     import torch
@@ -140,8 +140,8 @@ def checkpoint_predictor(readout: EnsembleReadout, *, batch_size: int = 512) -> 
     from .models.capsprom import binary_capsule_predictions
     from .neural_training import build_neural_model, encode_one_hot
 
-    training = training_settings(readout.stage, "cpu")
-    adjust = training_adjust(readout.stage.contract)
+    training = training_settings(stage, "cpu")
+    adjust = training_adjust(stage.contract)
 
     def predict(path: Path, config: Mapping[str, Any], seed: int, sequences: Sequence[str]) -> np.ndarray:
         settings = _canonical_training_config(model_contract("capsprom", config, training), seed, path.parent)

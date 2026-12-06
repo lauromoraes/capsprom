@@ -7,7 +7,7 @@ import random
 import tempfile
 import hashlib
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Sequence
 
@@ -29,6 +29,7 @@ from .models.capsprom import (
     binary_capsule_predictions,
     capsprom_loss,
     margin_loss,
+    margin_loss_rows,
 )
 from .models.cnnprom import (
     CnnProm,
@@ -124,6 +125,18 @@ class NeuralTrainingConfig:
     # Training-loss weight of each negative row (pilot V, R-658): positives weigh 1, and the
     # margin loss of a batch is the weighted mean. Validation stays unweighted; 1.0 is off.
     negative_class_weight: float = 1.0
+    # Noise-robust training loss of pilot Z (R-675, R-684); training rows only, validation unchanged.
+    # Label smoothing mixes in the flipped-label margin loss with weight ε; trimming drops the
+    # floor(r · n) highest-loss rows of each batch from `trim_start_epoch` on; training label 2 marks
+    # an intergenic negative (y = 0) that weighs `intergenic_negative_weight`. Each is off at default.
+    label_smoothing: float = 0.0
+    trim_fraction: float = 0.0
+    trim_start_epoch: int = 1
+    intergenic_negative_weight: float = 1.0
+
+    @property
+    def robust_loss(self) -> bool:
+        return self.label_smoothing != 0.0 or self.trim_fraction != 0.0 or self.intergenic_negative_weight != 1.0
 
     def __post_init__(self) -> None:
         if self.model_name not in MODEL_ADAPTERS:
@@ -154,6 +167,12 @@ class NeuralTrainingConfig:
             raise ValueError("negative_class_weight must be positive")
         if self.negative_class_weight != 1.0 and self.reconstruction_weight != 0.0:
             raise ValueError("negative_class_weight needs reconstruction_weight=0.0")
+        if not (0.0 <= self.label_smoothing < 0.5 and 0.0 <= self.trim_fraction < 1.0):
+            raise ValueError("label_smoothing must be in [0, 0.5) and trim_fraction in [0, 1)")
+        if self.trim_start_epoch < 1 or self.intergenic_negative_weight <= 0.0:
+            raise ValueError("trim_start_epoch must be positive and intergenic_negative_weight positive")
+        if self.robust_loss and (self.reconstruction_weight != 0.0 or self.negative_class_weight != 1.0):
+            raise ValueError("the pilot Z loss needs reconstruction_weight=0.0 and no negative_class_weight")
         if self.reconstruction_reduction not in {"mean", "sum_per_sample"}:
             raise ValueError(
                 "reconstruction_reduction must be 'mean' or 'sum_per_sample'"
@@ -389,7 +408,7 @@ def run_fixed_epoch_training(
         start_epoch = int(latest["epoch"]) + 1
 
     for epoch in range(start_epoch, epochs + 1):
-        total_loss = _train_epoch(model, adapter, loader, optimizer, config, _per_batch(scheduler))
+        total_loss = _train_epoch(model, adapter, loader, optimizer, _epoch_config(config, epoch), _per_batch(scheduler))
         history.append({"epoch": epoch, "training_loss": total_loss / len(targets)})
         if scheduler is not None and _per_batch(scheduler) is None:
             scheduler.step()
@@ -534,7 +553,7 @@ def _run_training_tensors(
     for epoch in range(start_epoch, config.maximum_epochs + 1):
         epoch_learning_rate = float(optimizer.param_groups[0]["lr"])
         training_loss = _train_epoch(
-            model, adapter, train_loader, optimizer, config, _per_batch(scheduler)
+            model, adapter, train_loader, optimizer, _epoch_config(config, epoch), _per_batch(scheduler)
         )
         validation_metrics = _validate(model, validation, config)
         validation_mcc = validation_metrics["validation_mcc"]
@@ -649,6 +668,14 @@ def _shuffled_batches(
     return DataLoader(dataset, sampler=sampler, batch_size=None, generator=generator)
 
 
+def _epoch_config(config: NeuralTrainingConfig, epoch: int) -> NeuralTrainingConfig:
+    """The config of one training epoch: trimming is off before `trim_start_epoch` (pilot Z)."""
+
+    if config.trim_fraction == 0.0 or epoch >= config.trim_start_epoch:
+        return config
+    return replace(config, trim_fraction=0.0)
+
+
 def _train_epoch(
     model: nn.Module,
     adapter: ModelAdapter,
@@ -679,6 +706,8 @@ def _train_epoch(
 def _capsule_loss(
     model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrainingConfig
 ) -> tuple[Tensor, Any]:
+    if model.training and config.robust_loss:
+        return _robust_capsule_loss(model, features, labels, config)
     output = model(features, labels=labels)
     if model.training and config.negative_class_weight != 1.0:  # pilot V; reconstruction is off
         positive = labels.to(output.scores.device) == 1
@@ -688,6 +717,27 @@ def _capsule_loss(
         output, labels, features, config.reconstruction_weight, config.reconstruction_reduction
     )
     return loss, output
+
+
+def _robust_capsule_loss(
+    model: nn.Module, features: Tensor, labels: Tensor, config: NeuralTrainingConfig
+) -> tuple[Tensor, Any]:
+    """Pilot Z training loss: weighted mean of the smoothed per-row margin loss over kept rows."""
+
+    intergenic = labels == 2
+    target = torch.where(intergenic, 0, labels)
+    output = model(features, labels=target)
+    scores = output.scores
+    target = target.to(scores.device)
+    rows = margin_loss_rows(target, scores)
+    if config.label_smoothing:
+        rows = (1.0 - config.label_smoothing) * rows + config.label_smoothing * margin_loss_rows(1 - target, scores)
+    weights = torch.where(intergenic.to(scores.device), config.intergenic_negative_weight, 1.0).to(scores.dtype)
+    dropped = int(config.trim_fraction * len(rows))
+    if dropped:
+        weights = weights.clone()
+        weights[torch.topk(rows.detach(), dropped).indices] = 0.0
+    return (weights * rows).sum() / weights.sum(), output
 
 
 def _capsule_decide(output: Any) -> Tensor:
@@ -948,6 +998,11 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
         payload.pop("weight_decay")
     if config.negative_class_weight == 1.0:  # absent when off, as above
         payload.pop("negative_class_weight")
+    for name, off in (("label_smoothing", 0.0), ("trim_fraction", 0.0), ("intergenic_negative_weight", 1.0)):
+        if getattr(config, name) == off:  # pilot Z; absent when off, as above
+            payload.pop(name)
+    if config.trim_fraction == 0.0:
+        payload.pop("trim_start_epoch")
     if config.contract_version == 2:
         payload.pop("contract_version")
         payload.pop("reconstruction_reduction")

@@ -346,6 +346,21 @@ def margin_loss(
     """Binary form of the margin loss used by the original implementation; with `sample_weights`,
     the weighted mean over rows."""
 
+    per_row = margin_loss_rows(labels, scores, positive_margin, negative_margin, negative_weight)
+    if sample_weights is None:
+        return per_row.mean()
+    return (sample_weights * per_row).sum() / sample_weights.sum()
+
+
+def margin_loss_rows(
+    labels: Tensor,
+    scores: Tensor,
+    positive_margin: float = 0.9,
+    negative_margin: float = 0.1,
+    negative_weight: float = 0.5,
+) -> Tensor:
+    """Per-row margin loss of `margin_loss`, shape [batch]."""
+
     if scores.ndim != 2:
         raise ValueError("capsule scores must have shape [batch, classes]")
     if scores.shape[1] == 1:
@@ -357,10 +372,7 @@ def margin_loss(
         ).to(dtype=scores.dtype)
     positive = targets * F.relu(positive_margin - scores).square()
     negative = negative_weight * (1.0 - targets) * F.relu(scores - negative_margin).square()
-    per_row = (positive + negative).sum(dim=1)
-    if sample_weights is None:
-        return per_row.mean()
-    return (sample_weights * per_row).sum() / sample_weights.sum()
+    return (positive + negative).sum(dim=1)
 
 
 def capsprom_loss(

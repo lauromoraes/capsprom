@@ -1,0 +1,103 @@
+# Modeling pilot Z: noise-robust training loss for the G3 lock (lever X5 of
+# specs/capsprom_consolidation_and_promoter_capsules_proposal.md section 2.3). Each arm changes
+# the training loss of the G3 refit v2 inner folds and nothing else. Proposal R-675; owner
+# answers D1 to D5 R-684 ("Aceito as cinco"). Approved R-685 ("Aprovo o contrato"); every gate
+# stays closed here, a release opens training.
+# tests/test_modeling_pilot_z.py checks the pins, the arms, and the runner.
+contract:
+  name: modeling-pilot-z-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-05'
+  approved_on: '2026-12-05'
+  approved_by: project_owner
+  approval_log: R-685 ("Aprovo o contrato")
+  research_log: R-675, R-684, R-685
+  specification: specs/label_noise_pilot_proposal.md (sections 3 to 6, with the owner answers of section 8)
+  confirmatory_use_enabled: false
+  state_file: outputs/modeling_pilot_z_v1/plan_state.json
+  purpose: >-
+    exploratory screen: does a noise-robust training loss raise the inner-validation MCC of the
+    G3 lock on the iPro-MP sets with many suspect labels (F-227, F-228) without costing the clean
+    sets? A helping arm supports only a successor contract on all 36 datasets; this pilot adopts nothing.
+  forking_paths_note: >-
+    the noisy and clean sets follow F-227 (R-454), fixed before this pilot; the seed-ensemble
+    readout (R-670) that motivated it gained on the same sets, so the clean controls are in the rule
+
+inputs:
+  final_contract: configs/capsprom_g3_local_final_v2.yaml
+  final_contract_sha256: 741890557db76e2bc72f49c515393582ce5de8a53cf33b99601d993584720724
+  final_plan: outputs/remote_snapshots/capsprom_g3_local_final_v2/plan_state.json  # equals the v2 run folder's plan on bioserver03
+  final_plan_sha256: 467ba21f06bea84bf6b70a03c4b3868ca1f6f5c761f7d86a900d5978cdb46860
+  locks_and_training_files: >-
+    as pinned by the v2 contract (G3 study contract, lock record, training contract v2 and its
+    materialization record), taken through it, not re-pinned
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: capsprom.modeling_pilot_z (scripts/run_modeling_pilot_z.py prepare, run, decide, diagnose)
+  training: >-
+    the G3 refit v2 inner fit of each lock (ReconFit with F1 and twice the lock's learning rate,
+    Adam, at most 50 epochs, patience 15, epoch chosen on validation MCC with a loss tie-break)
+  datasets:  # D2: the four noisy and three clean iPro-MP sets of F-227
+    - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+    - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+    - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+    - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+    - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+    - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+  seeds: [13, 29, 42]  # D4: the first three run seeds of the v2 contract
+  folds: [0, 1, 2, 3, 4]
+  arms: [Z0, Z1, Z2, Z3]  # D1
+  anchor:  # D3: Z0 is the v2 inner folds as run, not rerun
+    source: the inner-fold jobs of the pinned v2 plan for the pilot's datasets and seeds (105 fold results)
+    equivalence_check:  # rerun before any new fit; best epoch equal and best validation MCC within 1e-12, or the run stops
+      dataset: ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+      seed: 13
+      fold: 0
+  validation: original labels, unweighted loss, every row; the arm's change acts on training rows only
+  fits: 315 new fold fits (7 datasets x 3 arms x 3 seeds x 5 folds) and one check job
+  host: >-
+    bioserver03, one GPU, in the queue after the G3 refit v3 epoch stage (D5); run folder
+    /mnt/nupeb/dprom/modeling_pilot_z_v1 with the data and the v2 run folder linked read only
+  cost_estimate: 4 to 8 h of one GPU, rough
+  output_root: outputs/modeling_pilot_z_v1
+
+arms:  # one predeclared value each, no tuning
+  Z0:
+    change: none (anchor)
+  Z1:
+    change: label smoothing of the margin loss; per training row (1 - eps) * loss(y) + eps * loss(1 - y)
+    literature: Szegedy et al. 2016; Muller, Kornblith and Hinton 2019
+    engine: {label_smoothing: 0.1}
+  Z2:
+    change: small-loss trimming; from epoch 6, each batch drops its floor(r * n) highest-loss rows from the loss
+    literature: the small-loss selection of co-teaching (Han et al. 2018), without the peer network
+    engine: {trim_fraction: 0.1, trim_start_epoch: 6}
+  Z3:
+    change: intergenic negatives (training file column negative_family = negative_intergenic) weigh w; positives and CDS negatives 1
+    literature: positive-unlabeled learning (Elkan and Noto 2008; Kiryo et al. 2017)
+    engine: {intergenic_negative_weight: 0.5}
+
+decision:  # predeclared; a reading, not a promotion
+  delta_mcc: 0.01
+  estimate: per (dataset, arm), the median over seeds of the paired difference (Zk - Z0) of the five-fold mean best validation MCC
+  noisy_datasets:
+    - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+    - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+    - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+  helps: >-
+    the difference is at least +delta on at least two noisy sets and not below -delta on any of
+    the seven, with no more collapsed folds (best validation MCC below 0.05) than Z0 in any dataset
+  descriptive: >-
+    per (dataset, arm), positive recall and the false-positive rate of CDS and intergenic
+    validation negatives from each fold's best checkpoint (diagnose); the seed SD
+  reading_limits: >-
+    validation labels carry the same noise, so a null is weaker evidence than a gain; three
+    seeds and one value per arm give little power near delta
+
+execution_gates:
+  training_enabled: false
+  test_evaluation_enabled: false

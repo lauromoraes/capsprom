@@ -30,7 +30,7 @@ def main() -> None:
     readout = load_readout(ROOT / args.config, ROOT)
     if args.command == "run":
         torch.set_num_threads(args.threads)
-        result = {"datasets_scored": run(readout, ROOT, checkpoint_predictor(readout),
+        result = {"datasets_scored": run(readout, ROOT, checkpoint_predictor(readout.stage),
                                          release_path=args.release, limit=args.limit)}  # fmt: skip
     else:
         state = json.loads(readout.state_path.read_text(encoding="utf-8"))

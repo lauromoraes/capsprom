@@ -16726,6 +16726,20 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Context.** The same rows already sit in pilot U's run folder on `homegpu01`, kept by R-653. Pilot V's release copies them into its own run folder and checks them by hash.
 - **State.** No contract, gate, release, dataset, or run changed. Nothing was sent.
 
+## R-675 · 2026-12-05 · Label-noise pilot (pilot Z, lever X5): proposal drafted
+
+- **Request (project owner, 2026-12-05, "Comece o X5: tratamento do ruído de rótulo").** Start lever X5 of `specs/capsprom_consolidation_and_promoter_capsules_proposal.md` section 2.3 (R-655).
+- **Draft.** `specs/label_noise_pilot_proposal.md`, proposal only; no contract, code, or run.
+  - *Question.* Does a noise-robust training loss raise the inner MCC of the G3 lock on the iPro-MP sets with many suspect labels (F-227, F-228) without costing the clean sets? The seed-ensemble readout gained exactly there (R-670).
+  - *Setting.* G3 locks under the refit v2 training, five inner folds, validation on the original labels; seven iPro-MP datasets, four noisy (02, 10, 15, 17) and three clean controls (01, 09, 11), the F-227 split; seeds 13, 29, 42.
+  - *Arms.* Z0 anchor, reused from the refit v2 plan with a one-job equivalence check; Z1 label smoothing of the margin loss (ε = 0.1); Z2 small-loss trimming from epoch 6 (r = 10% of each batch); Z3 PU-style weight w = 0.5 on intergenic negatives, from the training files' `negative_family` column. One predeclared value each.
+  - *Rule.* An arm helps at +0.01 on at least two noisy sets, nothing below −0.01 on the seven, and no added collapse. Family false-positive rates, recall, late starts, and seed SD descriptive.
+  - *Size.* 315 new fits plus one check job, about 4 to 8 h on one GPU, rough.
+- **Training-row counts checked (training partition only).** Positive / CDS negative / intergenic negative: iPro-MP 01 887 / 896 / 881; 02 11,795 / 11,808 / 11,808; 09 2,424 / 2,454 / 2,395; 10 4,978 / 5,061 / 4,864; 11 3,512 / 3,548 / 3,478; 15 5,486 / 5,571 / 5,420; 17 11,499 / 10,861 / 12,285.
+- **Open owner decisions.** D1 arms; D2 datasets (iPro-MP 16 optional); D3 anchor reuse or a v3 rerun; D4 three or five seeds; D5 host.
+- **Glossary.** Row added for pilot Z.
+- **State.** No contract, dataset, split, gate, or run changed. No test partition was read.
+
 ## R-676 · 2026-12-05 · PGCaps: suggested improvements recorded in the proposal
 
 - **Request (project owner, in a forked side chat, 2026-12-05, "Registre as sugestões na proposta PGCaps").** Record the improvement suggestions for the promoter-grammar capsule network (PGCaps) drawn from the motif-capsule findings.
@@ -16819,3 +16833,23 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Resume.** Relaunched at 23:58:00 UTC with `setsid nohup`. `prepare` was skipped because the plan exists. The two checks had already passed and were not rerun; fold 0 kept its completed state.
 - **Check.** By 00:02 UTC, 12 of 150 fold jobs had completed, including C. pneumoniae folds 1 and 4, which hold the one-row batches.
 - **State.** Running; registry entry `modeling-pilot-v-v1` updated. The readout gets its own entry.
+
+## R-684 · 2026-12-05 · Label-noise pilot (pilot Z): owner answers, engine loss options, runner, and draft contract
+
+- **Owner answers (project owner, 2026-12-05, "Aceito as cinco").** D1 to D5 of `specs/label_noise_pilot_proposal.md` section 8 (R-675) take their recommended options: arms Z1, Z2, Z3; the four noisy and three clean iPro-MP sets of F-227; Z0 reused from the G3 refit v2 inner folds with the one-job equivalence check; seeds 13, 29, 42; bioserver03 after the G3 refit v3 epoch stage. Status lines of the proposal updated.
+- **Engine.** `src/capsprom/neural_training.py`: `label_smoothing`, `trim_fraction`, `trim_start_epoch`, `intergenic_negative_weight`, each absent from the state contract when off, so earlier state hashes (the queued G3 refit v3 runs, pilot V) stay valid. When any is on, training batches go through `_robust_capsule_loss`: training label 2 marks an intergenic negative (y = 0, weight w); smoothing mixes in the flipped-label margin loss; trimming zeroes the weights of the floor(r · n) highest per-row losses (detached ranking), from `trim_start_epoch` (`_epoch_config`, also in the fixed-epoch loop). Validation keeps the default loss and labels. The options need `reconstruction_weight` 0 and no `negative_class_weight`. `models/capsprom.py`: `margin_loss_rows`, the per-row loss of `margin_loss`, which now calls it (same operations).
+- **Runner.** `src/capsprom/modeling_pilot_z.py` and `scripts/run_modeling_pilot_z.py` (prepare, run, decide, diagnose): each fold job is the v2 inner fit (`ReconFit` with `training_adjust` of the v2 contract) plus the arm's engine fields; Z3 recodes intergenic training negatives through `ReconFit.prepare_train` from the training file's `negative_family`. `run` reruns the Z0 check job first and stops unless best epoch and validation MCC match the v2 plan within 1e-12; the plan is rewritten atomically after each fold job. `decide` reads Z0 from the pinned v2 plan; `diagnose` gives positive recall and the CDS and intergenic false-positive rates from each fold's best checkpoint on its validation rows. `g3_seed_ensemble.checkpoint_predictor` now takes the final-fit stage (its caller updated); the X1 readout is unchanged.
+- **Contract.** `configs/modeling_pilot_z_v1.yaml`, version 0.1.0, drafted, awaiting approval; `training_enabled` and `test_evaluation_enabled` false. Pins the v2 contract (`74189055…`) and the returned v2 plan (`467ba21f…`).
+- **Tests.** `tests/test_modeling_pilot_z.py` (10 tests): fields absent when off and checked, the loss formula per arm on fixed scores, validation unchanged, a one-epoch fit with label-2 training rows, intergenic recoding, family rates, the contract pins and engine configs per arm, a fake run (check first, resume, 315 jobs, decide), and the stop on a failed check.
+- **Checks.** `make check-remote` on bioserver04: 1,389 passed, 55 skipped (the three pilot Z tests that need the git-ignored v2 plan skip there; they passed on the workstation with the returned plan, together with the pilot V and seed-ensemble tests, 23 passed).
+- **Not done.** Late starts are not in `decide` (the proposal lists them as descriptive). Fit time was not measured.
+- **Test-file contact.** While checking the `negative_family` column, a shell loop over the iPro-MP 01 data folder also printed the header, the first row, and the label-by-family counts of its test file (positive 222, CDS 214, intergenic 230). No model, score, or choice used it; the pilot reads training files only.
+- **State.** No dataset, split, gate, release, or run changed.
+
+## R-685 · 2026-12-05 · Label-noise pilot (pilot Z): contract approved
+
+- **Approval (project owner, 2026-12-05, "Aprovo o contrato").** `configs/modeling_pilot_z_v1.yaml` (R-684) is approved as drafted: status `design_approved_execution_blocked`, approval fields added, sha256 `5cb3c9d4754ae8c8de888470fa6d84b5bc354e24de837584663936ad96d6c0bd`. A change now needs a new version.
+- **Renumbering.** Another session committed R-681 (pilot V) first; this pilot's entries became R-684 (answers and code) and R-685 (approval) before the commit, and the contract's log references changed with them. The hash above is the approved contract with those references; no other byte changed.
+- **Test.** `tests/test_modeling_pilot_z.py` pins the approved hash (11 tests pass on the workstation).
+- **Next.** A release that opens `training_enabled` alone on bioserver03, in the queue after the G3 refit v3 epoch stage (D5), with the run folder, links, and the dry check; it needs the owner's authorization.
+- **State.** Both gates stay closed. No dataset, split, release, or run changed. No test partition was read.
