@@ -1,17 +1,17 @@
 # Search release for configs/sparse_capsprom_search_study_v1.yaml (content-pooling stage 3, the
-# search study of SparseCapsProm T3; logs R-694, R-695, R-700, R-705). It opens only
+# search study of SparseCapsProm T3; logs R-694, R-695, R-700, R-707). It opens only
 # search_enabled of that contract, through scripts/run_efficient_local_study.py search --study
 # <contract> --release <this file>. capsprom.recon_global.check_release refuses it while the gate
-# below is false, and refuses any release that opens another gate as well. Authorized (R-705):
+# below is false, and refuses any release that opens another gate as well. Authorized (R-707):
 # search_enabled is open for this release only.
 release:
   name: sparse-capsprom-search-study-v1-search-release-v1
   version: 1.0.0
   status: authorized
   authorized_on: '2026-12-06'
-  authorization_source: explicit_owner_instruction "Autorizo a release da etapa 3" (R-705)
+  authorization_source: explicit_owner_instruction "Autorizo a release da etapa 3" (R-707)
   drafted_on: '2026-12-06'
-  research_log: R-700, R-705
+  research_log: R-700, R-707
 
 scope:
   study_contract: configs/sparse_capsprom_search_study_v1.yaml

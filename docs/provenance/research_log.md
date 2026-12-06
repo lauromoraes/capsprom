@@ -17115,10 +17115,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next, none authorized.** The v2 arms (C1 to C3) in code with unit tests; the PG1 equivalence check; the per-epoch Δ and σ trace; the one-seed, 10-epoch probe of PG2v2 on bioserver04; `make check-remote`; the release for the 20 fits.
 - **State.** No code, dataset, split, release, or run changed. Nothing was trained.
 
-## R-705 · 2026-12-06 · Content-pooling stage 3: the search release authorized
+## R-707 · 2026-12-06 · Content-pooling stage 3: the search release authorized
 
 - **Owner decision (2026-12-06, "Autorizo a release da etapa 3").** The search release drafted in R-700 is authorized.
-- **Release.** `configs/sparse_capsprom_search_study_v1_search_release_v1.yaml` moves to version 1.0.0, status `authorized` (`92994273…`), with `authorized_on` and `authorization_source`; `search_enabled` opens for this release only, against the approved study contract `2be22a7a…` (R-695). `check_release` accepts it (the release test takes its authorized branch). `make check-remote` on bioserver04: 1,406 passed, 56 skipped, ruff clean.
+- **Release.** `configs/sparse_capsprom_search_study_v1_search_release_v1.yaml` moves to version 1.0.0, status `authorized` (`fc7914e7…`), with `authorized_on` and `authorization_source`; `search_enabled` opens for this release only, against the approved study contract `2be22a7a…` (R-695). `check_release` accepts it (the release test takes its authorized branch). `make check-remote` on bioserver04: 1,406 passed, 56 skipped, ruff clean.
 - **Host rule.** The owner's rule of 2026-12-06, relayed by the monitor session ("não mande jobs para homegpu01 até segunda ordem"), does not touch this release: it targets bioserver03 only (D4).
 - **Still pending.** Nothing is queued or launched. On the owner's request: the LF code snapshot of the commit that holds this release, the data copy and check on the host, the dry check, the launcher, the queue entry behind the bioserver03 chains, and the registry entry. The readout contract before any refit.
 - **State.** No dataset, split, approved contract, or run changed. No test partition was read.
