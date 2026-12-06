@@ -17394,6 +17394,32 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** The v3 contract is unchanged (approved, code and execution gates closed). No release, dataset or split changed. The v3 code (R-718) is uncommitted.
 
 
+## R-721 · 2026-12-04 · The CNNProm reimplementation on the three negative conditions
+
+- **Question (project owner, 2026-12-04, side chat).** R-583 found that a positional one-hot model transfers across negative conditions where k-mer models do not. CNNProm is positional, so does the non-transfer survive the actual architecture?
+- **Setting.** Local machine, CPU only. The 13 prokaryotic datasets of grouped build v3, train partition only. `CnnProm` of `src/capsprom/models/cnnprom.py` (the Table 2 architecture) with `cnnprom_loss`, Adam at 1e-3, 12 fixed epochs, batch 64, one seed (13). Three folds (`train:0` to `train:2`). One model per (dataset, training condition, fold) is scored on all three evaluation conditions, so the matrix costs no extra training. No validation set and no early stopping. The test partition was not read. Script `dp_negatives4_cnn.py` (`a970d960…`), rows in `round4_cnn.csv`, not in the repository.
+- **AUROC, mean over the 13 datasets, rows are the training condition.**
+
+  | Train | eval source | eval deepromoter | eval dp_selfcomp | worst of the three |
+  | --- | --- | --- | --- | --- |
+  | source | 0.966 | 0.865 | 0.791 | 0.782 |
+  | deepromoter | 0.905 | 0.911 | 0.785 | 0.773 |
+  | dp_selfcomp | 0.898 | 0.840 | 0.840 | **0.835** |
+
+- **Findings.**
+  - **The non-transfer does not survive the architecture.** Mean AUROC loss from a mismatched training condition is 0.046 to 0.071 for CNNProm, against 0.113 to 0.313 for gradient boosting on k-mers. The worst off-diagonal cell over all datasets is 0.631 for CNNProm and 0.256 for the k-mer model. R-583 measured a property of the k-mer representation, not of the negative conditions.
+  - **For a positional model, `dp_selfcomp` is a harder version of the same task, not an orthogonal one.** A model trained on it loses 0.068 on the source panel, while a source-trained model loses 0.049 on `dp_selfcomp`. Both directions are small and nearly symmetric.
+  - **Training on `dp_selfcomp` gives the most robust model.** Its worst evaluation over the three conditions is 0.835, against 0.782 for source training and 0.773 for `deepromoter` training. The same ordering holds for the one-hot regression (0.728, 0.683, 0.670) and for the k-mer model (0.561, 0.480, 0.541).
+  - **`deepromoter` is redundant for this model.** A source-trained CNNProm reaches 0.865 on it and a `deepromoter`-trained one reaches 0.905 on the source panel, so the two conditions are close to interchangeable. It is also the worst training condition of the three by worst-case AUROC.
+  - **CNNProm is far above the classical models on every condition**, including the hardest: 0.840 on `dp_selfcomp` against 0.778 for gradient boosting on k-mers and 0.730 for the one-hot regression; 0.966 on the source panel against 0.874 and 0.916.
+  - *E. coli* and *B. amyloliquefaciens* are the weakest datasets on `dp_selfcomp` (0.739 and 0.735 when trained on it), and *E. coli* keeps the inversion seen in R-582.
+- **Fold naming (noticed in this round).** Within `v3_partition == "train"`, the `partition` column takes the values `train:0` to `train:4` and also `test`. R-582 and R-583 iterated over `partition`, so one of their cross-validation folds was the group named `test`. Those rows are inside the v3 train partition and the v3 test partition was never read, so no result is affected. This round uses `train:0` to `train:2` only.
+- **Reading.** Exploratory and not binding. The case for the condition changes shape. It is not that `dp_selfcomp` measures a different axis: for the positional models that matter here it is a strictly harder version of the same axis, and training on it costs little on the easy panels while gaining the most in the worst case. That is an argument for using it as the training condition in a protocol, not only as an evaluation panel. The published `deepromoter` construction has no remaining role.
+- **Limits.** 12 fixed epochs with no validation or early stopping, so a condition can be under- or over-trained and the hardest one suffers most; the `dp_selfcomp` figures are a floor. One seed, three folds, prokaryotic 81 nt. The capsule models were not run. The dinucleotide-preserving variant was again left out.
+- **Numbering.** This entry was written as R-567 from a stale read of the log, the same defect R-586 fixed for the two rounds before it, and collided with the pilot W learned-gain entry. It is renumbered R-721 and moved to the end of the log; its references to those rounds now read R-582 and R-583.
+- **Spec corrected.** §1 of `specs/negative_condition_pilot_proposal.md` stated the non-transfer premise from the k-mer rounds alone, which this entry narrows. It now carries the narrowing and the two findings that survive it: `dp_selfcomp` as the most robust training condition (the exploratory case for arms NC2 and NC3), and the published DeePromoter construction as neither an arm nor a panel. The predeclared difficulty order of §9 was left untouched, because it is a declaration made before the pilot's data.
+- **State.** No contract, release, gate, dataset or split changed. No negative condition was created.
+
 ## R-722 · 2026-12-06 · PGCaps synthetic stage v3, PG2v3m probe: without C10 the geometry moves, but the layer learns "a box is present", not the spacing
 
 - **Request (project owner, 2026-12-06, "Sim, sonde o PG2v3m").** Probe the arm without the C10 head after P1 failed (R-719), to tell a geometry failure from a C10 failure.
