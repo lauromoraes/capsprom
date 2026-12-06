@@ -1,4 +1,12 @@
-# Negative-condition transfer matrix (proposal, data pilot X)
+# Negative-condition transfer matrix (proposal, the negative-condition pilot, NC)
+
+**Arm codes.** This pilot's arms are `NC0` to `NC3`. They were drafted as `X0` to `X3`
+(R-579), which collided with the further G3 levers X1 to X6 of
+`specs/capsprom_consolidation_and_promoter_capsules_proposal.md` §2.3 (R-655) — a different
+scheme, pinned in `configs/g3_seed_ensemble_readout_v1.yaml` and
+`configs/modeling_pilot_z_v1.yaml` and therefore not renamed. The letters P to Z are all in
+use as pilot names, so this pilot takes a subject prefix instead of a letter. R-579 and any
+earlier log entry keep the old codes as written.
 
 ## Status
 
@@ -41,10 +49,10 @@ Four arms, at the G3 lock with F1, on the pilot R trio:
 
 | Arm | Training negatives | Role |
 | --- | --- | --- |
-| X0 | `source` (the dataset's own negatives) | Anchor; the current protocol |
-| X1 | `genomic_gc_matched` (`recon`, negative-control protocol v2) | Composition-matched genomic control |
-| X2 | `dp_selfcomp` | Composition-neutral self-substitution |
-| X3 | X1 and X2 together, under `multi_negative` | The combined condition the owner asked about |
+| NC0 | `source` (the dataset's own negatives) | Anchor; the current protocol |
+| NC1 | `genomic_gc_matched` (`recon`, negative-control protocol v2) | Composition-matched genomic control |
+| NC2 | `dp_selfcomp` | Composition-neutral self-substitution |
+| NC3 | NC1 and NC2 together, under `multi_negative` | The combined condition the owner asked about |
 
 Training is what costs; panels are inference. Every other condition of section 3 therefore
 enters as an **evaluation panel only**, which gives the whole matrix for the price of four
@@ -82,13 +90,45 @@ and `dp_selfcomp`, and isolates why the positional one-hot advantage over k-mers
 
 ## 4. Ratio and loss weight
 
-For X3 the ratio is **1:2 in record count** (one genomic control plus one `dp_selfcomp` per
+For NC3 the ratio is **1:2 in record count** (one genomic control plus one `dp_selfcomp` per
 positive, since protocol v2 §3.1 fixes exactly one genomic control per positive) but **1:1
 in effective loss weight**: the `multi_negative` rule of
 `specs/negative_control_protocol.md` gives 50% of batch weight to positives and splits the
 remaining 50% equally across negative families, so 50/25/25. The same rule forbids repeating
 the positive once per family. Making the weight 1:2 would change `multi_negative` and needs a
 new protocol version with its own justification; the owner did not ask for that.
+
+### 4.1 Candidate: a PU-weighted second arm (NC3p)
+
+Proposed, not approved. 50/25/25 stays the anchor; this would be **one further arm beside
+NC3**, not a replacement, and it is the only alternative split with a justification already
+written into the project.
+
+The genomic controls carry positive-unlabeled uncertainty: absence from the TSS inventory
+does not prove inactivity (`specs/negative_control_protocol_v2.md` §8, F-189, larger in the
+10 datasets without a primary map). NC3p would therefore give the genomic family **less**
+weight than the source family — because it is the less reliable negative, never because it is
+the easier one — with the two negative shares fixed before any run. The reading is the paired
+difference NC3 − NC3p within each dataset and seed: it measures what that uncertainty costs,
+which no panel of section 3 isolates.
+
+- **Precedent.** Arm Z3 of `specs/label_noise_pilot_proposal.md` already weighs intergenic
+  negatives by w = 0.5 against positives and CDS negatives at 1, citing Elkan and Noto (2008)
+  and Kiryo et al. (2017). NC3p is that rule applied across negative families rather than
+  within one.
+- **Code.** None new. `margin_loss` in `src/capsprom/models/capsprom.py` takes
+  `sample_weights` and returns the weighted mean over rows; pilot V uses it through
+  `negative_class_weight` (R-658), and Z3 already requires the row's negative family in the
+  training batch.
+- **What it must not become.** The two shares are declared a priori. Deriving them from
+  measured difficulty would select a training policy by outcome, which
+  `specs/negative_control_protocol.md` forbids for mixture weighting.
+- **Cost.** One extra training arm on the trio, so five arms instead of four.
+- **Blocking.** A weight split other than 50/25/25 changes the output policy, so it needs a
+  successor of `specs/negative_control_protocol.md` with its own version and state path
+  (`specs/data_provenance_policy.md`), not a parameter change inside this pilot. The nnPU
+  risk, the stronger form of the same argument, is already set aside in the label-noise
+  pilot for cost.
 
 ## 5. Scope
 
@@ -195,8 +235,11 @@ positive; without this rule any number it produces is leakage, not performance.
    admissibility check?
 3. **Arms.** Accept four training arms with the other four conditions as panels only
    (section 2), or promote any panel to a training arm?
-4. **Order.** The draft proposes this pilot after pilot W, since both want the GPU.
-5. **Host and budget.** Not estimated. A dry run measures the cost per arm before any gate
+4. **PU-weighted arm.** Add NC3p beside NC3 (section 4.1), with the two negative shares
+   declared before any run, or keep 50/25/25 as the only split? Adding it needs a successor
+   of the negative-control protocol, not only a decision here.
+5. **Order.** The draft proposes this pilot after pilot W, since both want the GPU.
+6. **Host and budget.** Not estimated. A dry run measures the cost per arm before any gate
    opens.
 
 ## 11. Next steps after approval
