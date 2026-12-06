@@ -69,11 +69,11 @@ computer-science side's beyond those already listed.
    and is not in the thesis.
 
 6. **How do you know the TSS positions are right?**
-   For 27 of the 36 prokaryotic datasets every positive was checked against a primary
+   For 30 of the 36 prokaryotic datasets every positive was checked against a primary
    TSS map, with verified fractions that vary by dataset. For most of them that map is
    the source study's own, so the check confirms the window was cut at the published
    TSS, not that the TSS is real; eight datasets also match a map from another study.
-   The other nine have no map to check against, and a misplaced anchor there would go
+   The other six have no map to check against, and a misplaced anchor there would go
    undetected; this is the first listed limitation (slide 27).
 
 7. **Why exclude GraphPro?**
@@ -230,7 +230,7 @@ computer-science side's beyond those already listed.
 
 30. **Where do the TSS annotations come from, and how good are they?**
     From each source's curation; the anchor was checked against a primary TSS map,
-    mostly the source study's own, for 27 of 36 prokaryotic datasets (question 6). The
+    mostly the source study's own, for 30 of 36 prokaryotic datasets (question 6). The
     thesis does not re-annotate
     TSSs; reconstructed datasets re-read the window from the genome at the declared
     coordinate.

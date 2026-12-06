@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "record": "Manual acquisition of the S. Typhimurium SL1344 TSS map of Kroger et al. 2012 (Dataset S2) for E9 v6 (CDBProm S. Typhimurium)",
+  "source": {
+    "publication": "Kroger C et al. (2012). The transcriptional landscape and small RNAs of Salmonella enterica serovar Typhimurium. PNAS 109(20):E1277-E1286",
+    "doi": "10.1073/pnas.1201061109",
+    "pmid": "22538806",
+    "pmcid": "PMC3356629",
+    "repository": "PubMed Central supplementary files",
+    "landing_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3356629/",
+    "license": "PMC free-to-read article without an open licence (the reason R-165 left it out). Treated as copyrighted: kept local under data/acquired (git-ignored), never committed or redistributed; only derived counts are recorded"
+  },
+  "files": {
+    "dataset_s1": {
+      "path": "data/acquired/kroger2012_typhimurium_tss/1201061109_sd01.xlsx",
+      "size_bytes": 2208728,
+      "sha256": "9d0c5b08696b59ed3ee677492ed152fbf756acf25a5a49dd80027f734beea12d",
+      "md5": "76bc9b427b694b0be321563299398250",
+      "git_blob_sha1": "ea92342224e0db9ba5016e5e9fd6b182a28aae45",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/3356629/bin/1201061109_sd01.xlsx",
+      "acquired_at": "2026-12-06T15:01-03:00",
+      "verified_against": "no upstream checksum is published"
+    },
+    "dataset_s2": {
+      "path": "data/acquired/kroger2012_typhimurium_tss/1201061109_sd02.xlsx",
+      "size_bytes": 164797,
+      "sha256": "519bd75f33249d2f3d16ae2e92b971e9eb1ea493a9f5233f650ca4e69c5831ee",
+      "md5": "ba8e4628ae95ae62dcdc6ae9214b5775",
+      "git_blob_sha1": "30428cb40a5d8982a589432f35e1df178e798642",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/3356629/bin/1201061109_sd02.xlsx",
+      "acquired_at": "2026-12-06T15:01-03:00",
+      "verified_against": "no upstream checksum is published"
+    },
+    "dataset_s3": {
+      "path": "data/acquired/kroger2012_typhimurium_tss/1201061109_sd03.xlsx",
+      "size_bytes": 173988,
+      "sha256": "6dc1bfa5ae13384e98a8874dbe65728a63136e239ceba75bffc86fd0385ce516",
+      "md5": "5877c1407d4f684844823fb7b9cbda8c",
+      "git_blob_sha1": "7a083609c5a43adb3989d544d415850feded1f68",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/3356629/bin/1201061109_sd03.xlsx",
+      "acquired_at": "2026-12-06T15:01-03:00",
+      "verified_against": "no upstream checksum is published"
+    }
+  },
+  "content": {
+    "map_sheet": "1201061109_sd02.xlsx, sheet 'TSS at ESP': caption row, header row (TSS co-ordinate, Strand p/m, SL1344 identifier, gene, Primary, Secondary, Internal, Orphan, Antisense), 1,884 TSS rows at early stationary phase",
+    "coordinates": "1-based positions on the SL1344 chromosome (FQ312003; RefSeq NC_016810.1, the CDBProm S. Typhimurium assembly); the other two files (annotation, ChIP-chip) are not used"
+  },
+  "runs": [
+    {
+      "started_at": "2026-12-06T15:01-03:00 (approximate)",
+      "finished_at": "2026-12-06T15:01-03:00",
+      "tool": "Claude in Chrome in the owner's Chrome session: each PMC supplement URL opened in a tab, which downloaded it; files moved from the Downloads folder. Automated fetches were refused (PMC anti-bot page, Europe PMC 'not open access', PNAS 403)",
+      "authorization": "explicit owner instruction in chat, 2026-12-06 ('autorizo qualquer download', 'tente baixar pelo chrome')"
+    }
+  ]
+}

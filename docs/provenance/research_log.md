@@ -17663,3 +17663,47 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   registry entry.
 - **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
   partition was read.
+
+## R-740 · 2026-12-06 · E9 v6: Mitschke 2011b and Kröger 2012 maps acquired; iPro-MP 13, CDBProm Anabaena and S. Typhimurium verified
+
+- **Request.** The owner asked to complete the TSS-anchor check (E9) for the datasets without
+  a map, starting with the free-to-read maps, and authorized any download ("autorizo qualquer
+  download").
+- **Acquisition.** PMC, Europe PMC ("not open access") and PNAS (403) refused automated
+  fetches, so the PMC supplement URLs were opened in the owner's Chrome and the files moved
+  from Downloads. Both articles are free to read without an open licence (the R-165 reason
+  for leaving them out); the files stay local and git-ignored.
+  - Kröger et al. 2012 (PMC3356629), Datasets S1-S3; the map is S2, sheet "TSS at ESP",
+    1,884 TSSs on the SL1344 chromosome (NC_016810.1, the CDBProm assembly, so no carry).
+    Record: `manifests/provenance/kroger2012_typhimurium_tss_v1/acquisition_manifest.json`.
+  - Mitschke et al. 2011b (PMC3250118), Dataset S1, Table S1: 13,705 TSSs over the chromosome
+    and six plasmids of GCF_000009705.1, mapped by replicon name.
+    Record: `manifests/provenance/mitschke2011b_nostoc_tss_v1/acquisition_manifest.json`.
+- **Design.** `configs/prokaryotic_eligibility_audit_v6.yaml` (SHA-256 `399d4519…`): E9 for the
+  three datasets only, every rule copied from v4/v5. Approved by the owner in chat
+  ("Approve and run"). The maps-only check parsed 13,705 and 1,872 TSSs (11 Kröger rows without
+  strand skipped), all on known contigs.
+- **Role ruling.** A first run took both maps as independent, as v4 did for every CDBProm map.
+  Every single-locus positive sat at offset 0, Typhimurium 981 of 981 against a map of one
+  growth phase, so CDBProm drew these positives from the two studies. The owner ruled both
+  maps source ("Count as source"); the config was changed before any commit and the run
+  repeated. The superseded output stays on bioserver04 as `superseded_run1_v6`.
+- **Run.** bioserver04, `/mnt/data/dprom/e9v6`, 2026-12-06 18:31Z; `src` and `scripts` of
+  947b5d0 by `git archive`; every positive, partition-blind.
+
+  | Dataset | Positives | extraction_verified | ambiguous_locus |
+  |---|---|---|---|
+  | iPro-MP 13 (*Nostoc* PCC 7120) | 12,560 | 12,478 (99.3%) | 82 |
+  | CDBProm *Anabaena* | 2,517 | 2,515 (99.9%) | 2 |
+  | CDBProm *S.* Typhimurium | 981 | 981 (100%) | 0 |
+
+  All verified records at offset 0; none `no_tss_in_tolerance`. Outputs:
+  `outputs/reports/prokaryotic_eligibility_audit_v6/` (not committed).
+- **Finding F-233.** E9 is met for 30 of the 36 prokaryotic datasets. Six stay `no_map`:
+  CDBProm *H. pylori* and *B. amyloliquefaciens*, iPro-MP 12, 22 and 23, CNNProm
+  *B. subtilis*. The count of datasets that also match a map from another study stays eight.
+- **Propagated.** `docs/dataset_eligibility.md` (E9 row and gap row),
+  `docs/tss_primary_map_inventory.md` (D11, D22), thesis Sections 4 and 9, defense deck slide
+  27, rehearsal questions 6 and 30.
+- **State.** No label, dataset, split or contract changed. No partition or model output was
+  read.

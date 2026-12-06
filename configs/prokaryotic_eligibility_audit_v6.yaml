@@ -1,0 +1,140 @@
+audit:
+  name: prokaryotic-eligibility-audit-v6
+  version: 6.0.0
+  status: design_approved
+  approved_by: project_owner
+  approved_on: '2026-12-06'
+  research_log: R-740 (acquisition, design and run)
+  scope_change_from_v5: >-
+    A new scope, not a revision: criterion E9 for three of the nine v5
+    `no_map` datasets whose maps have since been acquired: iPro-MP 13 (Nostoc
+    sp. PCC 7120) and CDBProm Anabaena sp. from Mitschke et al. 2011b, and
+    CDBProm S. Typhimurium from Kroger et al. 2012. Every rule below is copied
+    from v4/v5 unchanged; v4, v5 and their outputs stand.
+  purpose: >-
+    Assign each positive record of the three datasets one E9 status by
+    comparing its TSS index with the TSSs of the acquired map on the same
+    strand. Reads the canonical tables (identity, length and class only), the
+    mapping loci, the pinned assemblies and the acquired tables. Reads no
+    partition, no build, and no model output. Changes no label, dataset,
+    contract, or gate.
+  code_reuse: scripts/audit_tss_verification.py and capsprom.data.tss_maps, as in v5 (tables read on their own, no bundle member)
+  output_dir: outputs/reports/prokaryotic_eligibility_audit_v6
+  scope: positive_records_of_three_datasets_partition_blind
+
+e9:
+  record_statuses:
+    independently_verified: TSS index within tolerance of a TSS in a map from a study other than the dataset's source.
+    extraction_verified: TSS index within tolerance of a TSS in the dataset's own source study (iPro-MP via PPD).
+    no_tss_in_tolerance: single locus, but no map TSS on the same strand within tolerance.
+    ambiguous_locus: no single exact locus, or the locus cannot be carried to the map assembly.
+    no_map: no map acquired for the organism.
+  record_status_precedence: [independently_verified, extraction_verified, no_tss_in_tolerance, ambiguous_locus, no_map]
+  decisions: {approved_by: owner, date: 2026-11-12, scope: D-T2-1 to D-T2-4, carried from v4}
+  position_tolerance_nt: 1
+  assembly_policy:
+    same_accession_other_version: coordinate offset between versions, confirmed by sequence
+    other_accession: carry a +-50 nt window around each map TSS to the record assembly by exact unique match
+    not_carried_uniquely: ambiguous_locus
+  sensitivity_use:
+    filter: positives only; negatives unchanged; no label changes
+    primary_sensitivity_statuses: [independently_verified, extraction_verified]
+    secondary_sensitivity_statuses: [independently_verified]
+    secondary_only_where_available: true
+    min_verified_fraction_per_dataset: 0.5
+    below_threshold: report the dataset and leave it out of the sensitivity with a declared reason
+  crops_under_test:
+    cdbprom: {source_class: positive, record_length: 1001, tss_index: 500}
+    ipro_mp: {source_class: positive, record_length: 81, tss_index: 60}
+  known_risks:
+    - The iPro-MP 13 source study is inferred from the PPD reference list ([148]) by organism and strain, as for every iPro-MP dataset in v4.
+    - CDBProm cites its sources as "Unpublished" for Anabaena and S. Typhimurium. A first run with both maps as independent put every single-locus positive at offset 0 (Typhimurium 981 of 981 against an early-stationary-phase-only map), so CDBProm drew these positives from Mitschke 2011b and Kroger 2012; the owner ruled both maps source (2026-12-06, "Count as source") and that run was superseded before any commit.
+    - The Mitschke map is read from its sheet coordinates by replicon name (chr, alpha to zeta); the maps-only check confirms the declared positions against GCF_000009705.1 before any record is read.
+    - Kroger 2012 maps early-stationary-phase TSSs only (1,884), so records expressed in other conditions can be no_tss_in_tolerance without being misplaced.
+    - Neither table has an open licence; both stay local and git-ignored; only counts are recorded.
+  maps:
+  - map_id: mitschke2011b-nostoc
+    study: Mitschke et al. 2011b, PMID 22135468 (PPD [148]); Dataset S1, Table S1, dRNA-seq TSSs over the chromosome and six plasmids
+    role: source
+    kind: table
+    tables:
+    - sheet: Table S1
+      header:
+      - TSS class
+      - Strand
+      - TSS
+      - Source
+      position: TSS
+      strand: Strand
+      contig: Source
+      contig_map:
+        chr: NC_003272.1
+        alpha: NC_003276.1
+        beta: NC_003240.1
+        gamma: NC_003267.1
+        delta: NC_003273.1
+        epsilon: NC_003270.1
+        zeta: NC_003241.1
+    bundle: data/acquired/mitschke2011b_nostoc_tss/1112724108_sd01.xlsx
+    bundle_sha256: 06194bd9ef17993be115cb8bc9fccdaf93c9e9446bef008ed1f8004f58e48a87
+  - map_id: kroger2012-typhimurium
+    study: Kroger et al. 2012, PMID 22538806; Dataset S2, sheet TSS at ESP (early stationary phase)
+    role: source
+    kind: table
+    tables:
+    - sheet: TSS at ESP
+      header:
+      - "TSS \nco-ordinate"
+      - Strand
+      position: "TSS \nco-ordinate"
+      strand: Strand
+      strand_map: {p: "+", m: "-"}
+      contig_value: NC_016810.1
+    bundle: data/acquired/kroger2012_typhimurium_tss/1201061109_sd02.xlsx
+    bundle_sha256: 519bd75f33249d2f3d16ae2e92b971e9eb1ea493a9f5233f650ca4e69c5831ee
+  datasets:
+  - collection_id: ipro-mp-13-nostoc-sp-pcc-7120
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-13-nostoc-sp-pcc-7120.csv.gz
+      sha256: b127f44cc22de87d5177e4c8e54c9a3154c957befa3866bf6e0d777c9f9d32f0
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.fna.gz
+    genome_fasta_sha256: afff1e4da3f0816a22c2510b0a82217ada02ae81148367abd327435b52657e12
+    maps:
+    - mitschke2011b-nostoc
+  - collection_id: cdbprom-anabaena-sp
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-anabaena-sp.csv.gz
+      sha256: 7332fea17b24a98a3d633abb6749ed5d8635082af9e71c877ae0a16679e71204
+    mapping:
+      config: configs/reference_coordinate_mapping_v4.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v4
+      manifest_sha256: 9875c396eb3474a4316a866265cb53a0e1d62ac1f4d97c8d4e50cce8e5a6ccba
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.fna.gz
+    genome_fasta_sha256: afff1e4da3f0816a22c2510b0a82217ada02ae81148367abd327435b52657e12
+    maps:
+    - mitschke2011b-nostoc
+  - collection_id: cdbprom-salmonella-typhimurium
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-salmonella-typhimurium.csv.gz
+      sha256: 852672f1405241c91e01ab2a3404546cca99bf99c8cea0d603fa3a4b538c5a84
+    mapping:
+      config: configs/reference_coordinate_mapping_v4.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v4
+      manifest_sha256: 9875c396eb3474a4316a866265cb53a0e1d62ac1f4d97c8d4e50cce8e5a6ccba
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-salmonella-typhimurium/GCF_000210855.2_ASM21085v2_genomic.fna.gz
+    genome_fasta_sha256: 87c281d60099c40f014bb1a1e369f9676182f51618c414650c0d3cb223ac86ea
+    maps:
+    - kroger2012-typhimurium
+
+execution_gates:
+  map_check_enabled: true               # maps-only check reads no record
+  audit_enabled: true                   # owner instruction in chat, 2026-12-06 ("Approve and run")
+  acquisition_enabled: false
+  remote_execution_enabled: true        # bioserver04; no RegulonDB-derived file

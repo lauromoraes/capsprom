@@ -143,7 +143,7 @@ download and recorded with the SHA-256. Licences come from the article page;
 | D8 | Thomason 2015 TSS table | PMC4288677 | to_confirm | *E. coli* second source |
 | D9 | Babski 2016 TSS table (GEO GSE82206) | BMC / GEO | to_confirm | iPro-MP 11 |
 | D10 | Bischler 2015 and Sharma 2010 TSS tables | PMID 26091613; PMID 20164839 | to_confirm (neither OA in Europe PMC) | iPro-MP 12, CDBProm |
-| D11 | Mitschke 2011b TSS table | PMID 22135468 supplement | to_confirm (PNAS) | iPro-MP 13, CDBProm |
+| D11 | Mitschke 2011b TSS table | PMC3250118 Dataset S1 | acquired 2026-12-06 through the owner's Chrome; free to read, no open licence; kept local (manifests/provenance/mitschke2011b_nostoc_tss_v1, R-740, F-233) | iPro-MP 13, CDBProm *Anabaena* (source of both) |
 | D12 | Brito 2017 TSS table | PMID 29100491 | to_confirm (BMC, CC BY) | iPro-MP 14 |
 | D13 | D'Arrigo 2016 TSS table | PMID 27111755 (Wiley, not OA) | acquired 2026-12-06 through the owner's browser session; no license stated, kept local under data/acquired, not redistributed (manifests/provenance/darrigo2016_putida_tss_v1, R-720, F-230) | iPro-MP 15 |
 | D14 | Cervantes-Rivera 2020 TSS table | PMC7132871 | to_confirm (BMC, CC BY) | iPro-MP 16 |
@@ -154,7 +154,7 @@ download and recorded with the SHA-256. Licences come from the article page;
 | D19 | Nicolas 2012 transcript/TSS table | PMID 22383849 (Science, not OA) | to_confirm | iPro-MP 23, CNNProm |
 | D20 | Cortes 2013 TSS table | PMC of PMID 24268774 | to_confirm (Cell Rep, CC BY) | CDBProm *M. tuberculosis* |
 | D21 | Wurtzel 2012 TSS table | PMC3460626 | to_confirm (PLoS, CC BY) | CDBProm *P. aeruginosa* |
-| D22 | Kröger 2012 TSS table | PMC3356629 | to_confirm (PNAS) | CDBProm *S.* Typhimurium |
+| D22 | Kröger 2012 TSS table | PMC3356629 Dataset S2 | acquired 2026-12-06 through the owner's Chrome; free to read, no open licence; kept local (manifests/provenance/kroger2012_typhimurium_tss_v1, R-740, F-233) | CDBProm *S.* Typhimurium (source) |
 | D23 | Jeong 2016 TSS table | PMC4895711 | to_confirm (Nat Commun) | CDBProm *S. coelicolor* |
 | D24 | Mitschke 2011a and Kopf 2014 TSS tables | PMID 21245330; PMC4195498 | to_confirm | CDBProm *Synechocystis* |
 | D25 | Kim 2012 TSS table | PMC3415461 | to_confirm (PLoS, CC BY) | CDBProm *K. pneumoniae* |

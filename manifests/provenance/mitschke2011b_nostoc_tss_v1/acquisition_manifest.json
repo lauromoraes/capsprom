@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record": "Manual acquisition of the Nostoc (Anabaena) sp. PCC 7120 TSS map of Mitschke et al. 2011b (Dataset S1, Table S1) for E9 v6 (iPro-MP 13 source; CDBProm Anabaena independent)",
+  "source": {
+    "publication": "Mitschke J, Vioque A, Haas F, Hess WR, Muro-Pastor AM (2011). Dynamics of transcriptional start site selection during nitrogen stress-induced cell differentiation in Anabaena sp. PCC7120. PNAS 108(50):20130-20135",
+    "doi": "10.1073/pnas.1112724108",
+    "pmid": "22135468",
+    "pmcid": "PMC3250118",
+    "repository": "PubMed Central supplementary files",
+    "landing_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3250118/",
+    "license": "PMC free-to-read article without an open licence (the reason R-165 left it out). Treated as copyrighted: kept local under data/acquired (git-ignored), never committed or redistributed; only derived counts are recorded"
+  },
+  "files": {
+    "dataset_s1": {
+      "path": "data/acquired/mitschke2011b_nostoc_tss/1112724108_sd01.xlsx",
+      "size_bytes": 2147111,
+      "sha256": "06194bd9ef17993be115cb8bc9fccdaf93c9e9446bef008ed1f8004f58e48a87",
+      "md5": "b6d4e5d28b1c0b6d15a17b4e01241233",
+      "git_blob_sha1": "2cb72600ed30716d2972e319b51a99eebca2b0c0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/3250118/bin/1112724108_sd01.xlsx",
+      "acquired_at": "2026-12-06T15:01-03:00",
+      "verified_against": "no upstream checksum is published"
+    }
+  },
+  "content": {
+    "map_sheet": "sheet 'Table S1': caption row, header row (TSS class, Annotation, Strand fwd/rev, TSS, ..., Source), 13,705 TSS rows",
+    "replicons": "Source column: chr 12,797; alpha 534; beta 179; gamma 98; delta 56; epsilon 27; zeta 14 (mapped to the NC_003272.1 chromosome and plasmids of GCF_000009705.1 by name)"
+  },
+  "runs": [
+    {
+      "started_at": "2026-12-06T15:01-03:00 (approximate)",
+      "finished_at": "2026-12-06T15:01-03:00",
+      "tool": "Claude in Chrome in the owner's Chrome session: each PMC supplement URL opened in a tab, which downloaded it; files moved from the Downloads folder. Automated fetches were refused (PMC anti-bot page, Europe PMC 'not open access', PNAS 403)",
+      "authorization": "explicit owner instruction in chat, 2026-12-06 ('autorizo qualquer download', 'tente baixar pelo chrome')"
+    }
+  ]
+}
