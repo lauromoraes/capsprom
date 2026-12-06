@@ -94,7 +94,7 @@ text(355, 236, "do not merge clusters", anchor="middle", color=PURPLE, style="it
 data_flow([(526, 162), (526, 180)])
 text(532, 175, "defines C", color=GRAY, style="italic")
 box(430, 180, 192, 82, "Record-level exclusion *E*(*C*)", ["110,038 cross-dataset edges,",
-                                                         "7,471 across clusters;", "each pool(C) loses ≤ 0.23%"])
+                                                         "7,471 across clusters;", "each `pool(C)` loses ≤ 0.23%"])
 barrier(430, 180, 6, 82)
 
 # ---------------------------------------------------------------- panel B

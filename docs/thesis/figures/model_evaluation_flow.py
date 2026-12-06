@@ -51,7 +51,7 @@ data_flow([(113, 744), (113, 760)])
 chain = [("Dataset effect", ["median of paired", "MCC differences", "over seeds"]),
          ("Cluster effect", ["median of the datasets", "in the same", "dependency cluster"]),
          ("Test across clusters", ["two-sided Wilcoxon", "(≥ 10 clusters) and", "cluster bootstrap CI"]),
-         ("Holm correction", ["α = 0.05 within", "each predeclared", "family"])]
+         ("Holm correction", ["*α* = 0.05 within", "each predeclared", "family"])]
 bw, gap = 140, 12
 for i, (head, rows) in enumerate(chain):
     x = 18 + i * (bw + gap)
@@ -69,7 +69,7 @@ text(424, TY - 6, "In another figure or rule", weight="bold")
 fams = [("Primary · Holm", "CNNProm, local (Exp. 2)", "transfer (Exp. 9)"),
         ("Secondary · Holm", "matched CNN (Exp. 3); best classical (Exp. 4)",
          "leave-one-cluster-out (Exp. 10)"),
-        ("Descriptive", "reference (Exp. 4); ablations (Exp. 5–7)", "effect with CI; no p-value")]
+        ("Descriptive", "reference (Exp. 4); ablations (Exp. 5–7)", "effect with CI; no *p*-value")]
 for i, (fam, here, there) in enumerate(fams):
     y = TY + 17 + i * 19
     text(22, y, fam, weight="bold", color=INK)

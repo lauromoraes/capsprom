@@ -18,14 +18,14 @@ add('<g transform="translate(0,-570)">')
 
 # Inputs from transfer_protocol_flow
 box(18, 596, 182, 36, "Local and fine-tuned models", ["final refits on `train(D)`"])
-box(210, 596, 180, 36, "Checkpoint", ["θ_{0}(D, s, g), as pretrained"], fill=L_ORANGE, stroke=ORANGE)
+box(210, 596, 180, 36, "Checkpoint", ["*θ*_{0}(*D*, *s*, *g*), as pretrained"], fill=L_ORANGE, stroke=ORANGE)
 
 padlock(398, 638)
 text(415, 649, "Opened once, after selection", size=BODY, weight="bold", color=RED)
 text(415, 662, "preregistered protocol", size=BODY, color=RED)
 barrier(398, 668, 226, 10)
 
-box(398, 688, 200, 48, "`test(D)` · reconstructed", ["leave-one-cluster-out: θ_{0} as is",
+box(398, 688, 200, 48, "`test(D)` · reconstructed", ["leave-one-cluster-out: *θ*_{0} as is",
                                                       "no further training step"])
 box(398, 754, 200, 48, "`test(D)` · published", ["source-provided negatives", "local and fine-tuned models"])
 

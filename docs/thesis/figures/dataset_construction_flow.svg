@@ -95,7 +95,7 @@
 <text x="222" y="397" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Homology groups</text>
 <text x="222" y="413.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >edges within the dataset:</text>
 <text x="222" y="426.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >MMseqs2: id. and cov. ≥ 0.80</text>
-<text x="222" y="440.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >Hamming ≤ ⌊0.20·L⌋, both strands</text>
+<text x="222" y="440.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >Hamming ≤ ⌊0.20·<tspan font-style="italic">L</tspan>⌋, both strands</text>
 <text x="222" y="453.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >genome overlap</text>
 <line x1="170" y1="478" x2="186" y2="466" stroke="#4E5B68" stroke-width="1"/>
 <line x1="186" y1="466" x2="190" y2="488" stroke="#4E5B68" stroke-width="1"/>

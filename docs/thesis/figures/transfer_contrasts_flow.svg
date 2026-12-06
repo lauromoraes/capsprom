@@ -17,7 +17,7 @@
 <text x="109.0" y="625.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >final refits on <tspan font-family="'LM Mono', 'LM Math', monospace">train(D)</tspan></text>
 <rect x="210" y="596" width="180" height="36" rx="4" fill="#FBEBDD" stroke="#C25E12" stroke-width="1.0" />
 <text x="300.0" y="610.7" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Checkpoint</text>
-<text x="300.0" y="625.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >θ<tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94">(D, s, g), as pretrained</tspan></text>
+<text x="300.0" y="625.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" ><tspan font-style="italic">θ</tspan><tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94">(</tspan><tspan font-style="italic">D</tspan>, <tspan font-style="italic">s</tspan>, <tspan font-style="italic">g</tspan>), as pretrained</text>
 <path d="M400.5,643 v-2 a3.5,3.5 0 0 1 7,0 v2" fill="none" stroke="#9B2C2C" stroke-width="1.4"/>
 <rect x="398" y="643" width="12" height="8.5" rx="1.5" fill="#9B2C2C" stroke="#9B2C2C" stroke-width="1" />
 <text x="415" y="649" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#9B2C2C" font-weight="bold" font-style="normal" text-anchor="start" >Opened once, after selection</text>
@@ -28,7 +28,7 @@
 <rect x="398" y="668" width="226" height="10" rx="0" fill="none" stroke="#9B2C2C" stroke-width="1.1" />
 <rect x="398" y="688" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="498.0" y="701.95" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" ><tspan font-family="'LM Mono', 'LM Math', monospace">test(D)</tspan> · reconstructed</text>
-<text x="498.0" y="716.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >leave-one-cluster-out: θ<tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94"> as is</tspan></text>
+<text x="498.0" y="716.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >leave-one-cluster-out: <tspan font-style="italic">θ</tspan><tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94"> as is</tspan></text>
 <text x="498.0" y="729.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >no further training step</text>
 <rect x="398" y="754" width="200" height="48" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="498.0" y="767.95" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" ><tspan font-family="'LM Mono', 'LM Math', monospace">test(D)</tspan> · published</text>

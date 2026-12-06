@@ -42,11 +42,11 @@ text(50, 24, "Data or model flow")
 config_flow([(196, 20), (226, 20)])
 text(232, 24, "Derived or fixed configuration")
 pill(410, 13, "not reported")
-text(14, 46, "**D** = target dataset · **ê** = selected epoch")
+text(14, 46, "*D* = target dataset · *ê* = selected epoch")
 add(f'<line x1="{X0}" y1="58" x2="{X1}" y2="58" stroke="{PANEL_LINE}" stroke-width="1"/>')
 
 # ---------------------------------------------------------------- panel A
-panel(66, 458, "A", "Configuration selection on train(D), per model", width=PW)
+panel(66, 458, "A", "Configuration selection on `train(D)`, per model", width=PW)
 
 rect(18, 120, 132, 244, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
 text(84, 146, "`train(D)`", size=HEAD, weight="bold", anchor="middle")
@@ -59,13 +59,13 @@ lines(84, 296, ["the same folds", "serve all", "models"], anchor="middle", color
 stripe(96, 276, "Tuned CapsProm", "two-stage search")
 data_flow([(150, 163), (168, 163)])
 box(168, 120, 150, 88, "Preliminary screening", ["Sobol, 64 configurations", "fold 0, seed 42",
-                                                 "parsimony, δ = 0.01"], top=4)
+                                                 "parsimony, *δ* = 0.01"], top=4)
 pill(204, 190, "not reported")
 data_flow([(318, 163), (332, 163)])
-box(332, 120, 134, 88, "TPE search", ["fixed search space", "K = 50, S = 10, pruning", "mean inner MCC"], top=4)
+box(332, 120, 134, 88, "TPE search", ["fixed search space", "*K* = 50, *S* = 10, pruning", "mean inner MCC"], top=4)
 pill(362, 190, "not reported")
 data_flow([(466, 163), (480, 163)])
-box(480, 120, 142, 88, "Selection", ["fewest parameters", "within δ = 0.01", "of the best trial"],
+box(480, 120, 142, 88, "Selection", ["fewest parameters", "within *δ* = 0.01", "of the best trial"],
     fill=L_TEAL, stroke=TEAL, top=4)
 
 config_flow([(492, 208), (492, 214), (399, 214), (399, 222)])
@@ -77,7 +77,7 @@ box(480, 222, 142, 48, "Matched CNN", ["parameter-matched, same", "stem, no caps
 stripe(284, 372, "Classical baselines", "exhaustive grid")
 data_flow([(150, 334), (168, 334)])
 rect(168, 306, 298, 58, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
-lines(176, 321, ["logistic regression: C ∈ {0.01, 0.1, 1, 10}", "XGBoost: 3 × 2 × 2 = 12 configurations",
+lines(176, 321, ["logistic regression: *C* ∈ {0.01, 0.1, 1, 10}", "XGBoost: 3 × 2 × 2 = 12 configurations",
                  "3-mer, GC, skew; mean inner MCC"], color=GRAY)
 pill(390, 346, "not reported")
 data_flow([(466, 334), (480, 334)])
@@ -86,7 +86,7 @@ box(480, 306, 142, 58, "Selection per family", ["≤ 0.005, the cheapest;", "bes
 
 # G1
 stripe(380, 450, "CNNProm", "published architecture, no search")
-box(168, 402, 298, 40, None, ["the paper's Table 2 architecture for D, if listed;",
+box(168, 402, 298, 40, None, ["the paper's Table 2 architecture for *D*, if listed;",
                               "otherwise the architecture in its text"], fill="#FFFFFF", stroke=PURPLE)
 config_flow([(466, 422), (480, 422)])
 box(480, 402, 142, 40, "Fixed configuration", ["from the paper"], fill=L_TEAL, stroke=TEAL)
@@ -96,10 +96,10 @@ panel(468, 594, "B", "Final refit of each selected configuration", width=PW)
 text(X1 - 8, 487, "every model and ablation; 10 seeds", anchor="end", color=MUTED, style="italic")
 
 box(18, 500, 190, 82, "Epoch selection", ["5 folds × 10 seeds", "max 50, patience 15",
-                                          "ê = lower median"], top=4)
+                                          "*ê* = lower median"], top=4)
 pill(66, 564, "not reported")
 data_flow([(208, 541), (222, 541)])
-box(222, 500, 190, 82, "Final refit", ["all of `train(D)`, epoch ê,", "last-epoch weights",
+box(222, 500, 190, 82, "Final refit", ["all of `train(D)`, epoch *ê*,", "last-epoch weights",
                                         "classical: direct refit", "*sensitivity: fold ensemble*"], top=2)
 box(428, 500, 194, 82, "OOF training predictions", ["from the fold models:", "calibrator and secondary",
                                                       "threshold, never from the test"], top=4)

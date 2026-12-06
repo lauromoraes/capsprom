@@ -76,7 +76,7 @@ data_flow([(118, 414), (132, 414)])
 
 rect(132, 380, 180, 152, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
 text(222, 397, "Homology groups", size=HEAD, weight="bold", anchor="middle")
-lines(222, 413, ["edges within the dataset:", "MMseqs2: id. and cov. ≥ 0.80", "Hamming ≤ ⌊0.20·L⌋, both strands",
+lines(222, 413, ["edges within the dataset:", "MMseqs2: id. and cov. ≥ 0.80", "Hamming ≤ ⌊0.20·*L*⌋, both strands",
                  "genome overlap"], anchor="middle", color=GRAY)
 # Toy graph: three connected components, one colour each.
 nodes = {"a": (170, 478), "b": (186, 466), "c": (190, 488), "d": (222, 470), "e": (238, 484),

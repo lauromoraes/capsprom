@@ -23,9 +23,9 @@ config_flow([(366, 20), (396, 20)])
 text(402, 24, "Configuration or exclusion rule")
 
 # Barriers are labelled where they stand; the legend keeps only the three arrow styles.
-text(14, 46, "**D** = target dataset · **C** = dependency cluster of D · **θ**_{0} = pretrained checkpoint · "
-             "**s** = seed", color=INK)
-text(14, 46 + LEAD + 2, "**g** = model (tuned CapsProm or CNNProm) · **ê** = epoch selected on the folds of D",
+text(14, 46, "*D* = target dataset · *C* = dependency cluster of *D* · *θ*_{0} = pretrained checkpoint · "
+             "*s* = seed", color=INK)
+text(14, 46 + LEAD + 2, "*g* = model (tuned CapsProm or CNNProm) · *ê* = epoch selected on the folds of *D*",
      color=INK)
 text(596, 46 + LEAD + 2, "Both models: same protocol", anchor="end", weight="bold")
 add(f'<line x1="10" y1="74" x2="598" y2="74" stroke="{PANEL_LINE}" stroke-width="1"/>')
@@ -37,7 +37,7 @@ A0, A1 = 86, 352
 panel(A0, A1, "A", "Pre-training outside the target cluster")
 
 box(18, 116, 154, 78, "Donor training",
-    ["datasets outside C (of 36)", "reconstructed datasets", "+ genomic GC-matched", "negatives"])
+    ["datasets outside *C* (of 36)", "reconstructed datasets", "+ genomic GC-matched", "negatives"])
 text(22, 211, "✗", size=BODY + 1, color=RED, weight="bold")
 lines(34, 211, ["test partitions and", "source-provided negatives", "stay out of the pool"], color=GRAY,
       style="italic")
@@ -49,7 +49,7 @@ data_flow([(172, 155), (206, 155)])
 box(206, 132, 112, 46, "`pool(C)`", ["donors − *E*(*C*)"], fill="#FFFFFF", stroke=BOX_LINE)  # three box fills at most: gray, purple, orange
 lines(262, 192, ["≈ 200,000 records;", "84–88% from iPro-MP"], color=MUTED, style="italic", anchor="middle")
 
-box(120, 268, 120, 42, "Records of C", ["training and test"], fill=L_GRAY)
+box(120, 268, 120, 42, "Records of *C*", ["training and test"], fill=L_GRAY)
 config_flow([(187, 268), (187, 209)])
 lines(198, 240, ["proximity to C: only", "an exclusion criterion"], color=PURPLE, style="italic")
 
@@ -62,11 +62,11 @@ lines(411, 186, ["validation on P0: best MCC", "one fit, no refit", "max 20 epoc
                  "unlike the recipe in B"], anchor="middle", color=GRAY)
 
 data_flow([(490, 177), (504, 177)])
-box(504, 146, 86, 62, "Checkpoint", ["θ_{0}(D, s, g)", "one per target ×", "seed × model"],
+box(504, 146, 86, 62, "Checkpoint", ["*θ*_{0}(*D*, *s*, *g*)", "one per target ×", "seed × model"],
     fill=L_ORANGE, stroke=ORANGE)
 
 box(262, 270, 214, 74, "Architecture per target and model",
-    ["tuned CapsProm: inner search on D", "CNNProm: published, applicable to D",
+    ["tuned CapsProm: inner search on *D*", "CNNProm: published, applicable to *D*",
      "same in pre-training and fine-tuning"], fill="#FFFFFF", stroke=PURPLE, top=6)
 config_flow([(411, 270), (411, 242)])
 text(404, 260, "configuration only", color=PURPLE, style="italic", anchor="end")
@@ -83,7 +83,7 @@ box(18, 440, 112, 70, "`train(D)`", ["published datasets", "source-provided", "n
 data_flow([(74, 440), (74, 423), (138, 423)])
 data_flow([(74, 510), (74, 529), (138, 529)])
 
-box(140, 396, 160, 54, "Fine-tuning", ["initialization: θ_{0}(D, s, g)", "same target, seed and model"],
+box(140, 396, 160, 54, "Fine-tuning", ["initialization: *θ*_{0}(*D*, *s*, *g*)", "same target, seed and model"],
     fill=L_ORANGE, stroke=ORANGE)
 box(140, 456, 160, 44, None, ["all layers; learning rate, batch", "and optimizer of the selected",
                               "configuration, fresh state"], fill=L_ORANGE, stroke=ORANGE)
@@ -94,15 +94,15 @@ data_flow([(300, 529), (316, 529)])
 rect(316, 396, 132, 154, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
 text(382, 413, "Same recipe", size=HEAD, weight="bold", anchor="middle")
 text(382, 427, "on each path", anchor="middle", color=GRAY)
-text(382, 445, "5 inner folds of D", anchor="middle", color=GRAY)
+text(382, 445, "5 inner folds of *D*", anchor="middle", color=GRAY)
 folds(320, 451, "D", NAVY, L_GRAY)
 lines(382, 482, ["max 50 epochs", "patience 15", "epoch = lower median", "of the best epochs", "of the folds"],
       anchor="middle", color=GRAY)
 
 data_flow([(448, 423), (462, 423)])
 data_flow([(448, 529), (462, 529)])
-box(462, 396, 128, 54, "Final refit", ["all of `train(D)`", "at epoch ê_{FT}"])
-box(462, 496, 128, 54, "Final refit", ["all of `train(D)`", "at epoch ê_{loc}"])
+box(462, 396, 128, 54, "Final refit", ["all of `train(D)`", "at epoch *ê*_{FT}"])
+box(462, 496, 128, 54, "Final refit", ["all of `train(D)`", "at epoch *ê*_{loc}"])
 lines(526, 466, ["ê_{FT} and ê_{loc} may", "differ"], anchor="middle", color=MUTED, style="italic")
 
 text(140, 566, "Sensitivity analysis: ensemble of the fold checkpoints.",

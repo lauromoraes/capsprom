@@ -440,7 +440,7 @@ the thesis:
 
 | Figure | Change needed |
 |---|---|
-| transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, figure nomenclature, float files with continued captions, and insertion in chapters 4 and 7 done; set variables in italic and vectors in bold as in the text (now upright; `mt()` of `schematic_svg.py` does it); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
+| transfer protocol | Latin Modern, English, nomenclature, insertion, italic variables, the 7 pt floor, and the split into two figures done; the ✗ glyph still falls back to Segoe UI Symbol |
 | `promoter_dl_pipeline` | removed from chapter 7, where the model construction figure replaces it (it showed stratified folds and the fixed benchmark split, and printed at about 3.5 pt); rebuild on `schematic_svg.py` only if a generic overview is wanted again |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
 

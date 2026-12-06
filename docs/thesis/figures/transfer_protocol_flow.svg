@@ -18,8 +18,8 @@
 <text x="232" y="24" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >Weight transfer</text>
 <path d="M366,20 L396,20" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#a-purple)"/>
 <text x="402" y="24" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >Configuration or exclusion rule</text>
-<text x="14" y="46" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-weight="bold">D</tspan> = target dataset · <tspan font-weight="bold">C</tspan> = dependency cluster of D · <tspan font-weight="bold">θ</tspan><tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94"> = pretrained checkpoint · </tspan><tspan font-weight="bold">s</tspan> = seed</text>
-<text x="14" y="61.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-weight="bold">g</tspan> = model (tuned CapsProm or CNNProm) · <tspan font-weight="bold">ê</tspan> = epoch selected on the folds of D</text>
+<text x="14" y="46" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-style="italic">D</tspan> = target dataset · <tspan font-style="italic">C</tspan> = dependency cluster of <tspan font-style="italic">D</tspan> · <tspan font-style="italic">θ</tspan><tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94"> = pretrained checkpoint · </tspan><tspan font-style="italic">s</tspan> = seed</text>
+<text x="14" y="61.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-style="italic">g</tspan> = model (tuned CapsProm or CNNProm) · <tspan font-style="italic">ê</tspan> = epoch selected on the folds of <tspan font-style="italic">D</tspan></text>
 <text x="596" y="61.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="end" >Both models: same protocol</text>
 <line x1="10" y1="74" x2="598" y2="74" stroke="#CDD5DD" stroke-width="1"/>
 <g transform="translate(0,-4)">
@@ -28,7 +28,7 @@
 <text x="38" y="105" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Pre-training outside the target cluster</text>
 <rect x="18" y="116" width="154" height="78" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="95.0" y="131.45" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Donor training</text>
-<text x="95.0" y="145.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >datasets outside C (of 36)</text>
+<text x="95.0" y="145.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >datasets outside <tspan font-style="italic">C</tspan> (of 36)</text>
 <text x="95.0" y="159.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >reconstructed datasets</text>
 <text x="95.0" y="172.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >+ genomic GC-matched</text>
 <text x="95.0" y="186.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >negatives</text>
@@ -48,7 +48,7 @@
 <text x="262" y="192.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="middle" >≈ 200,000 records;</text>
 <text x="262" y="205.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="middle" >84–88% from iPro-MP</text>
 <rect x="120" y="268" width="120" height="42" rx="4" fill="#EDF0F3" stroke="#8C99A6" stroke-width="1.0" />
-<text x="180.0" y="285.7" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Records of C</text>
+<text x="180.0" y="285.7" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Records of <tspan font-style="italic">C</tspan></text>
 <text x="180.0" y="300.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >training and test</text>
 <path d="M187,268 L187,209" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#a-purple)"/>
 <text x="198" y="240.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6A4C93" font-weight="normal" font-style="italic" text-anchor="start" >proximity to C: only</text>
@@ -74,13 +74,13 @@
 <path d="M490,177 L504,177" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
 <rect x="504" y="146" width="86" height="62" rx="4" fill="#FBEBDD" stroke="#C25E12" stroke-width="1.0" />
 <text x="547.0" y="160.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Checkpoint</text>
-<text x="547.0" y="174.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >θ<tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94">(D, s, g)</tspan></text>
+<text x="547.0" y="174.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" ><tspan font-style="italic">θ</tspan><tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94">(</tspan><tspan font-style="italic">D</tspan>, <tspan font-style="italic">s</tspan>, <tspan font-style="italic">g</tspan>)</text>
 <text x="547.0" y="188.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >one per target ×</text>
 <text x="547.0" y="201.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >seed × model</text>
 <rect x="262" y="270" width="214" height="74" rx="4" fill="#FFFFFF" stroke="#6A4C93" stroke-width="1.0" />
 <text x="369.0" y="285.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Architecture per target and model</text>
-<text x="369.0" y="299.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >tuned CapsProm: inner search on D</text>
-<text x="369.0" y="313.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >CNNProm: published, applicable to D</text>
+<text x="369.0" y="299.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >tuned CapsProm: inner search on <tspan font-style="italic">D</tspan></text>
+<text x="369.0" y="313.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >CNNProm: published, applicable to <tspan font-style="italic">D</tspan></text>
 <text x="369.0" y="326.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >same in pre-training and fine-tuning</text>
 <path d="M411,270 L411,242" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#a-purple)"/>
 <text x="404" y="260" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6A4C93" font-weight="normal" font-style="italic" text-anchor="end" >configuration only</text>
@@ -105,7 +105,7 @@
 <path d="M74,510 L74,529 L138,529" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
 <rect x="140" y="396" width="160" height="54" rx="4" fill="#FBEBDD" stroke="#C25E12" stroke-width="1.0" />
 <text x="220.0" y="412.95" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Fine-tuning</text>
-<text x="220.0" y="427.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >initialization: θ<tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94">(D, s, g)</tspan></text>
+<text x="220.0" y="427.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >initialization: <tspan font-style="italic">θ</tspan><tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94">(</tspan><tspan font-style="italic">D</tspan>, <tspan font-style="italic">s</tspan>, <tspan font-style="italic">g</tspan>)</text>
 <text x="220.0" y="440.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >same target, seed and model</text>
 <rect x="140" y="456" width="160" height="44" rx="4" fill="#FBEBDD" stroke="#C25E12" stroke-width="1.0" />
 <text x="220.0" y="466.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >all layers; learning rate, batch</text>
@@ -119,7 +119,7 @@
 <rect x="316" y="396" width="132" height="154" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="382" y="413" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Same recipe</text>
 <text x="382" y="427" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >on each path</text>
-<text x="382" y="445" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >5 inner folds of D</text>
+<text x="382" y="445" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >5 inner folds of <tspan font-style="italic">D</tspan></text>
 <rect x="320" y="451" width="22" height="14" rx="2" fill="#EDF0F3" stroke="#1F3B5C" stroke-width="0.9" />
 <text x="331" y="461.6" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="middle" >D0</text>
 <rect x="345" y="451" width="22" height="14" rx="2" fill="#EDF0F3" stroke="#1F3B5C" stroke-width="0.9" />
@@ -140,11 +140,11 @@
 <rect x="462" y="396" width="128" height="54" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="526.0" y="412.95" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Final refit</text>
 <text x="526.0" y="427.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >all of <tspan font-family="'LM Mono', 'LM Math', monospace">train(D)</tspan></text>
-<text x="526.0" y="440.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >at epoch ê<tspan dy="2.94" font-size="7.56">FT</tspan></text>
+<text x="526.0" y="440.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >at epoch <tspan font-style="italic">ê</tspan><tspan dy="2.94" font-size="7.56">FT</tspan></text>
 <rect x="462" y="496" width="128" height="54" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="526.0" y="512.95" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Final refit</text>
 <text x="526.0" y="527.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >all of <tspan font-family="'LM Mono', 'LM Math', monospace">train(D)</tspan></text>
-<text x="526.0" y="540.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >at epoch ê<tspan dy="2.94" font-size="7.56">loc</tspan></text>
+<text x="526.0" y="540.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >at epoch <tspan font-style="italic">ê</tspan><tspan dy="2.94" font-size="7.56">loc</tspan></text>
 <text x="526" y="466.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="middle" >ê<tspan dy="2.94" font-size="7.56">FT</tspan><tspan dy="-2.94"> and ê</tspan><tspan dy="2.94" font-size="7.56">loc</tspan><tspan dy="-2.94"> may</tspan></text>
 <text x="526" y="479.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="middle" >differ</text>
 <text x="140" y="566" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >Sensitivity analysis: ensemble of the fold checkpoints.</text>
