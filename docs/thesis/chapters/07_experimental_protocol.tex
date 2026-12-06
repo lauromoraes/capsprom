@@ -118,12 +118,15 @@ Experiment~9 compares the tuned CapsProm with CNNProm when both are
 pre-trained and fine-tuned; local training of each model is reported
 descriptively for reference. The same
 pretrained checkpoint, scored without any fitting on the target, gives the
-leave-one-cluster-out evaluation of Experiment~10 (panel~C). Because the
+leave-one-cluster-out evaluation of Experiment~10
+(Figure~\ref{fig:transfer-contrasts-flow}). Because the
 architecture of the tuned CapsProm was selected on the target's inner folds,
 Experiment~10 measures transfer of weights, not an architecture chosen
 independently of the target.
 
 \input{figures/transfer_protocol_flow}
+
+\input{figures/transfer_contrasts_flow}
 
 \section{Data Integrity and Model Selection}\label{sec:protocol-integrity}
 
@@ -186,12 +189,14 @@ exhaustive grid for the classical baselines, and no search for CNNProm, whose
 published architecture is used as is. The parameter-matched CNN and the
 ablations inherit the selected configuration of the tuned CapsProm, which keeps
 Experiments~3 and~5 to~7 tied to the model they dissect. Every score marked as
-not reported serves a decision only. Panel~B fixes the final refit, and
-panel~C shows that the test partition is opened once, after selection, and that
-the effects are aggregated by dataset and then by dependency cluster before any
-test (Section~\ref{sec:protocol-statistics}).
+not reported serves a decision only. Panel~B fixes the final refit.
+Figure~\ref{fig:model-evaluation-flow} shows that the test partition is opened
+once, after selection, and that the effects are aggregated by dataset and then
+by dependency cluster before any test (Section~\ref{sec:protocol-statistics}).
 
 \input{figures/model_construction_flow}
+
+\input{figures/model_evaluation_flow}
 
 \section{Data Conditions and Comparability}\label{sec:protocol-data-conditions}
 

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="220.31mm" viewBox="0 0 640 940">
-<title>CapsProm: building, testing and evaluating the models</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="141.09mm" viewBox="0 0 640 602">
+<title>CapsProm: building the models</title>
 <defs>
 <style>@font-face{font-family:'LM Roman';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf')}@font-face{font-family:'LM Roman';font-weight:bold;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf')}@font-face{font-family:'LM Roman';font-weight:normal;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-italic.otf')}@font-face{font-family:'LM Roman';font-weight:bold;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bolditalic.otf')}@font-face{font-family:'LM Mono';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.otf')}@font-face{font-family:'LM Mono';font-weight:bold;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmonolt10-bold.otf')}@font-face{font-family:'LM Mono';font-weight:normal;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-italic.otf')}@font-face{font-family:'LM Math';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf')}</style>
 <marker id="a-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3B5C"/></marker>
@@ -10,21 +10,14 @@
 <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E2833"/></marker>
 <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4E5B68"/></marker>
 </defs>
-<rect x="0" y="0" width="640" height="940" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.0" />
+<rect x="0" y="0" width="640" height="602" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.0" />
 <path d="M14,20 L44,20" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
 <text x="50" y="24" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >Data or model flow</text>
 <path d="M196,20 L226,20" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#a-purple)"/>
 <text x="232" y="24" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >Derived or fixed configuration</text>
 <rect x="410" y="13" width="77" height="14" rx="7" fill="#FFFFFF" stroke="#6B7784" stroke-width="1" stroke-dasharray="3 2" />
 <text x="448.5" y="23.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="middle" >not reported</text>
-<rect x="510" y="13" width="56" height="14" rx="7" fill="#E0F0EE" stroke="#1F7A70" stroke-width="1" />
-<text x="538.0" y="23.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1F7A70" font-weight="bold" font-style="normal" text-anchor="middle" >reported</text>
-<clipPath id="barrier1"><rect x="14" y="37" width="30" height="10"/></clipPath>
-<rect x="14" y="37" width="30" height="10" rx="0" fill="#F7E4E4" stroke="none" stroke-width="1.0" />
-<path d="M4,47 L14,37 M9,47 L19,37 M14,47 L24,37 M19,47 L29,37 M24,47 L34,37 M29,47 L39,37 M34,47 L44,37 M39,47 L49,37 M44,47 L54,37" stroke="#9B2C2C" stroke-width="1.3" clip-path="url(#barrier1)"/>
-<rect x="14" y="37" width="30" height="10" rx="0" fill="none" stroke="#9B2C2C" stroke-width="1.1" />
-<text x="50" y="46" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >Test barrier</text>
-<text x="160" y="46" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-weight="bold">D</tspan> = target dataset · <tspan font-weight="bold">ê</tspan> = selected epoch</text>
+<text x="14" y="46" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-weight="bold">D</tspan> = target dataset · <tspan font-weight="bold">ê</tspan> = selected epoch</text>
 <line x1="10" y1="58" x2="630" y2="58" stroke="#CDD5DD" stroke-width="1"/>
 <rect x="10" y="66" width="620" height="392" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
 <text x="20" y="85" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >A</text>
@@ -107,7 +100,7 @@
 <rect x="480" y="402" width="142" height="40" rx="4" fill="#E0F0EE" stroke="#1F7A70" stroke-width="1.0" />
 <text x="551.0" y="418.7" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Fixed configuration</text>
 <text x="551.0" y="433.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >from the paper</text>
-<rect x="10" y="468" width="620" height="142" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
+<rect x="10" y="468" width="620" height="126" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
 <text x="20" y="487" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >B</text>
 <text x="38" y="487" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Final refit of each selected configuration</text>
 <text x="622" y="487" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="end" >every model and ablation; 10 seeds</text>
@@ -130,68 +123,4 @@
 <text x="525.0" y="527.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >from the fold models:</text>
 <text x="525.0" y="541.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >calibrator and secondary</text>
 <text x="525.0" y="554.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >threshold, never from the test</text>
-<rect x="10" y="620" width="620" height="312" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
-<text x="20" y="639" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >C</text>
-<text x="38" y="639" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Test and inference</text>
-<path d="M332.5,633 v-2 a3.5,3.5 0 0 1 7,0 v2" fill="none" stroke="#9B2C2C" stroke-width="1.4"/>
-<rect x="330" y="633" width="12" height="8.5" rx="1.5" fill="#9B2C2C" stroke="#9B2C2C" stroke-width="1" />
-<text x="347" y="639" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#9B2C2C" font-weight="bold" font-style="normal" text-anchor="start" >Opened once, after selection</text>
-<text x="347" y="652" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#9B2C2C" font-weight="normal" font-style="normal" text-anchor="start" >preregistered protocol</text>
-<clipPath id="barrier2"><rect x="222" y="660" width="400" height="10"/></clipPath>
-<rect x="222" y="660" width="400" height="10" rx="0" fill="#F7E4E4" stroke="none" stroke-width="1.0" />
-<path d="M212,670 L222,660 M217,670 L227,660 M222,670 L232,660 M227,670 L237,660 M232,670 L242,660 M237,670 L247,660 M242,670 L252,660 M247,670 L257,660 M252,670 L262,660 M257,670 L267,660 M262,670 L272,660 M267,670 L277,660 M272,670 L282,660 M277,670 L287,660 M282,670 L292,660 M287,670 L297,660 M292,670 L302,660 M297,670 L307,660 M302,670 L312,660 M307,670 L317,660 M312,670 L322,660 M317,670 L327,660 M322,670 L332,660 M327,670 L337,660 M332,670 L342,660 M337,670 L347,660 M342,670 L352,660 M347,670 L357,660 M352,670 L362,660 M357,670 L367,660 M362,670 L372,660 M367,670 L377,660 M372,670 L382,660 M377,670 L387,660 M382,670 L392,660 M387,670 L397,660 M392,670 L402,660 M397,670 L407,660 M402,670 L412,660 M407,670 L417,660 M412,670 L422,660 M417,670 L427,660 M422,670 L432,660 M427,670 L437,660 M432,670 L442,660 M437,670 L447,660 M442,670 L452,660 M447,670 L457,660 M452,670 L462,660 M457,670 L467,660 M462,670 L472,660 M467,670 L477,660 M472,670 L482,660 M477,670 L487,660 M482,670 L492,660 M487,670 L497,660 M492,670 L502,660 M497,670 L507,660 M502,670 L512,660 M507,670 L517,660 M512,670 L522,660 M517,670 L527,660 M522,670 L532,660 M527,670 L537,660 M532,670 L542,660 M537,670 L547,660 M542,670 L552,660 M547,670 L557,660 M552,670 L562,660 M557,670 L567,660 M562,670 L572,660 M567,670 L577,660 M572,670 L582,660 M577,670 L587,660 M582,670 L592,660 M587,670 L597,660 M592,670 L602,660 M597,670 L607,660 M602,670 L612,660 M607,670 L617,660 M612,670 L622,660 M617,670 L627,660 M622,670 L632,660" stroke="#9B2C2C" stroke-width="1.3" clip-path="url(#barrier2)"/>
-<rect x="222" y="660" width="400" height="10" rx="0" fill="none" stroke="#9B2C2C" stroke-width="1.1" />
-<path d="M317,582 L317,680" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<path d="M525,582 L525,680" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<rect x="222" y="680" width="400" height="52" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
-<text x="422.0" y="695.95" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" ><tspan font-family="'LM Mono', 'LM Math', monospace">test(D)</tspan> · published</text>
-<text x="422.0" y="710.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >threshold 0.5 (primary); OOF threshold and calibrator (secondary)</text>
-<text x="422.0" y="723.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >predictions per record and seed</text>
-<path d="M222,706 L208,706" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<rect x="18" y="674" width="190" height="70" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
-<text x="113.0" y="687.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Metrics per seed</text>
-<text x="113.0" y="701.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >MCC (primary), AUROC,</text>
-<text x="113.0" y="715.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >Brier, log-loss, ECE</text>
-<rect x="78" y="726" width="56" height="14" rx="7" fill="#E0F0EE" stroke="#1F7A70" stroke-width="1" />
-<text x="106.0" y="736.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1F7A70" font-weight="bold" font-style="normal" text-anchor="middle" >reported</text>
-<path d="M113,744 L113,760" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<rect x="18" y="760" width="140" height="70" rx="4" fill="#EDF0F3" stroke="#8C99A6" stroke-width="1.0" />
-<text x="88.0" y="778.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Dataset effect</text>
-<text x="88.0" y="792.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >median of paired</text>
-<text x="88.0" y="806.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >MCC differences</text>
-<text x="88.0" y="819.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >over seeds</text>
-<rect x="170" y="760" width="140" height="70" rx="4" fill="#EDF0F3" stroke="#8C99A6" stroke-width="1.0" />
-<text x="240.0" y="778.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Cluster effect</text>
-<text x="240.0" y="792.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >median of the datasets</text>
-<text x="240.0" y="806.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >in the same</text>
-<text x="240.0" y="819.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >dependency cluster</text>
-<path d="M158,795 L170,795" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<rect x="322" y="760" width="140" height="70" rx="4" fill="#EDF0F3" stroke="#8C99A6" stroke-width="1.0" />
-<text x="392.0" y="778.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Test across clusters</text>
-<text x="392.0" y="792.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >two-sided Wilcoxon</text>
-<text x="392.0" y="806.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >(≥ 10 clusters) and</text>
-<text x="392.0" y="819.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >cluster bootstrap CI</text>
-<path d="M310,795 L322,795" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<rect x="474" y="760" width="140" height="70" rx="4" fill="#EDF0F3" stroke="#8C99A6" stroke-width="1.0" />
-<text x="544.0" y="778.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Holm correction</text>
-<text x="544.0" y="792.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >α = 0.05 within</text>
-<text x="544.0" y="806.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >each predeclared</text>
-<text x="544.0" y="819.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >family</text>
-<path d="M462,795 L474,795" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<line x1="18" y1="852" x2="622" y2="852" stroke="#8C99A6" stroke-width="0.8"/>
-<text x="22" y="846" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >Family</text>
-<text x="150" y="846" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >Tuned CapsProm against, in this figure</text>
-<text x="424" y="846" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >In another figure or rule</text>
-<rect x="18" y="858" width="4" height="14" rx="0" fill="#1F3B5C" stroke="#1F3B5C" stroke-width="1.0" />
-<text x="28" y="869" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Primary · Holm</text>
-<text x="150" y="869" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >CNNProm, local (Exp. 2)</text>
-<text x="424" y="869" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >transfer (Exp. 9)</text>
-<rect x="18" y="877" width="4" height="14" rx="0" fill="#1F7A70" stroke="#1F7A70" stroke-width="1.0" />
-<text x="28" y="888" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1F7A70" font-weight="bold" font-style="normal" text-anchor="start" >Secondary · Holm</text>
-<text x="150" y="888" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >matched CNN (Exp. 3); best classical (Exp. 4)</text>
-<text x="424" y="888" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >leave-one-cluster-out (Exp. 10)</text>
-<rect x="18" y="896" width="4" height="14" rx="0" fill="#6B7784" stroke="#6B7784" stroke-width="1.0" />
-<text x="28" y="907" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="bold" font-style="normal" text-anchor="start" >Descriptive</text>
-<text x="150" y="907" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >reference (Exp. 4); ablations (Exp. 5–7)</text>
-<text x="424" y="907" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >effect with CI; no p-value</text>
 </svg>

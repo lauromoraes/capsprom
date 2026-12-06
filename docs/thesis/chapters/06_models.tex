@@ -85,8 +85,8 @@ panel~D contrasts a convolution unit with a capsule, following the comparison of
 \input{figures/capsprom_architecture}
 
 Every CapsProm model compared in this thesis is trained with the margin loss
-alone: the reconstruction decoder of Figure~\ref{fig:capsprom-architecture} is
-disabled, so the reconstruction weight $\beta_{\mathrm{rec}}$ of
+alone: the reconstruction decoder, left out of
+Figure~\ref{fig:capsprom-architecture}, is disabled, so the reconstruction weight $\beta_{\mathrm{rec}}$ of
 Section~\ref{sec:bg-capsules} is zero. A preliminary ablation of the
 decoder found that it made optimization fragile to small perturbations. When
 enabled, the decoder receives both class capsules with the non-selected one set

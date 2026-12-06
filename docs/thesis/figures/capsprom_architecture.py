@@ -60,7 +60,7 @@ if "--check" in sys.argv:
     print(D81, D251, sep=chr(10))
     sys.exit(0)
 
-W, H = 640, 716
+W, H = 640, 676
 PW = 620
 CAPS_SW = 1.6  # outline of capsule blocks: second cue besides the teal fill
 NUC = {"A": "#2CA02C", "C": "#1F77B4", "G": "#FF7F0E", "T": "#D62728"}
@@ -81,18 +81,16 @@ def mbox(x, y, w, h, head, rows, fill="#FFFFFF", stroke=BOX_LINE, dash=None):
 # ---------------------------------------------------------------- legend
 data_flow([(14, 20), (40, 20)])
 text(46, 24, "data")
-add(f'<line x1="92" y1="20" x2="118" y2="20" stroke="{GRAY}" stroke-width="1.2" stroke-dasharray="4 3"/>')
-text(124, 24, "training only")
-add(f'<path d="M206,24 a7,7 0 1 1 10,0" fill="none" stroke="{PURPLE}" stroke-width="1.2" '
+add(f'<path d="M102,24 a7,7 0 1 1 10,0" fill="none" stroke="{PURPLE}" stroke-width="1.2" '
     f'stroke-dasharray="2 2" marker-end="url(#a-purple)"/>')
-text(230, 24, "routing iteration")
-rect(322, 14, 16, 11, fill=L_GRAY, stroke=BOX_LINE, rx=1)
-text(344, 24, "scalar maps")
-rect(420, 14, 16, 11, fill=L_TEAL, stroke=TEAL, sw=CAPS_SW, rx=1)
-text(442, 24, "capsules (vectors)")
+text(126, 24, "routing iteration")
+rect(218, 14, 16, 11, fill=L_GRAY, stroke=BOX_LINE, rx=1)
+text(240, 24, "scalar maps")
+rect(316, 14, 16, 11, fill=L_TEAL, stroke=TEAL, sw=CAPS_SW, rx=1)
+text(338, 24, "capsules (vectors)")
 
 # ---------------------------------------------------------------- panel A
-panel(40, 222, "A", "Data flow and tensor shapes", width=PW)
+panel(40, 182, "A", "Data flow and tensor shapes", width=PW)
 text(620, 59, "shapes: 81 bp, *251 bp*", anchor="end", color=GRAY)
 BX, BW, BY, BH = 20, 92, 68, 64
 blocks = [
@@ -115,15 +113,11 @@ for x, (head, rows, fill, stroke, (s81, s251)) in zip(xs, blocks):
     text(x + BW / 2, BY + BH + 29, s251, anchor="middle", color=GRAY, style="italic")
 for a, b in zip(xs, xs[1:]):
     data_flow([(a + BW + 1, BY + BH / 2), (b - 1, BY + BH / 2)])
-add(f'<path d="M{xs[4] + 70},{BY + BH} V196 H{xs[0] + BW / 2} V{BY + BH + 36}" fill="none" stroke="{GRAY}" '
-    f'stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a-ink)"/>')
-rect(170, 184, 286, 24, fill="#FFFFFF", stroke=GRAY, dash="4 3", rx=4)
-mt(313, 200, f"decoder: masked **v** → {d['hidden'][0]} → {d['hidden'][1]} → reconstructed input",
-   anchor="middle", color=GRAY)
+# No decoder drawn: it is disabled in every compared model (caption).
 
 # ---------------------------------------------------------------- panel B
 # Horizontal extent proportional to sequence positions (U units per position) in every block.
-Y0 = 230
+Y0 = 190
 panel(Y0, Y0 + 160, "B", f"The {d['field']} bases one primary capsule sees (81-bp window)", width=PW)
 U, CH, MID = 2.0, 9, Y0 + 97
 x_in, w_in = 46, d["L"] * U
@@ -173,7 +167,7 @@ add(f'<line x1="{x_pc + (p + 1) * U}" y1="{cell_y + band / 2}" x2="{vx - 2}" y2=
 mt(vx + 14, top_bl + 30, "**u**_{$i$} ∈ ℝ^{8}")
 mt(vx + 14, top_bl + 44, "‖**u**_{$i$}‖ < 1", color=GRAY)
 
-add('<g transform="translate(0,168)">')
+add('<g transform="translate(0,128)">')
 # ---------------------------------------------------------------- panel C
 panel(230, 420, "C", "Inside the class capsules (one primary capsule shown)", width=PW)
 UX, UY, CS = 26, 290, 9
@@ -216,18 +210,19 @@ mt(612, 408, "lengths are illustrative", anchor="end", color=MUTED, style="itali
 # ---------------------------------------------------------------- panel D
 panel(428, 540, "D", "A convolution unit and a capsule", width=PW)
 # neuron
-for k, lab in enumerate(("$x$_{1}", "⋮", "$x$_{$n$}")):
-    mt(30, 470 + k * 20, lab, anchor="middle")
+# words, not x_1..x_n, w_k, y: those symbols are taken in the thesis notation
+for k, lab in enumerate(("scalar", "⋮", "scalar")):
+    mt(47 if k != 1 else 38, 470 + k * 20, lab, anchor="end" if k != 1 else "middle", color=GRAY)
     if k != 1:
-        data_flow([(40, 466 + k * 20), (92, 486)])
+        data_flow([(50, 466 + k * 20), (92, 486)])
 add(f'<circle cx="104" cy="486" r="12" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
 text(104, 491, "Σ", size=HEAD, anchor="middle")
-mt(66, 462, "$w$_{$k$}", anchor="middle", color=GRAY)
+mt(66, 462, "weights", anchor="middle", color=GRAY)
 data_flow([(116, 486), (146, 486)])
 rect(148, 474, 48, 24, fill=L_GRAY, stroke=BOX_LINE, rx=12)
 text(172, 490, "ReLU", anchor="middle")
 data_flow([(197, 486), (224, 486)])
-mt(230, 490, "$y$ ∈ ℝ", color=INK)
+mt(230, 490, "one scalar", color=INK)
 mt(30, 530, "scalar in, scalar out: presence of a pattern", color=GRAY)
 add(f'<line x1="316" y1="448" x2="316" y2="532" stroke="{PANEL_LINE}" stroke-width="1"/>')
 # capsule

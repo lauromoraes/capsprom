@@ -27,7 +27,7 @@ hexamer starts in positives (21 to 25~bp): no single capsule spans both hexamers
 for feature maps, number $\times$ dimension for capsules, whose blocks have a heavier outline.
 A convolution of 16 filters of width~6 forms the stem; a $1\times1$ convolution forms 8 types
 of primary capsules of dimension $d=4$ at each of 76 positions, 608 in all. The motif layer
-routes the primary capsules of a window of $w=5$ positions to 4 types of motif capsules of
+routes the primary capsules of a window of five positions to 4 types of motif capsules of
 dimension $d=8$, giving $72\times4=288$ capsules. The class layer applies votes shared over positions, pools them over
 the input capsules, and forms two class capsules $\mathbf{v}_0$ and $\mathbf{v}_1$ of
 dimension~8; the score is $s(\lVert\mathbf{v}_1\rVert-\lVert\mathbf{v}_0\rVert)$ with a
@@ -36,9 +36,9 @@ learned scale~$s$.
 position, with coupling coefficients normalized over the four motif types and three routing
 iterations. Right: illustrative pooling weights over the input capsules. Softmax gives every
 input a positive weight; sparsemax gives exact zeros and a sparse support. With the position
-factor, each input pose gains the coordinate $\lVert\mathbf{u}\rVert\,t/(T-1)$, where
-$\mathbf{u}$ is the input capsule, $t$ its position, and $T$ the number of positions, so that
-an absent capsule adds no position.
+factor, each input pose gains one coordinate, the length $\lVert\mathbf{u}\rVert$ of the
+input capsule $\mathbf{u}$ times its relative position, from 0 at the first position to 1 at
+the last, so that an absent capsule adds no position.
 \textbf{(D)}~The eight arms cross the motif layer (absent, $N=608$ input capsules to the class
 layer; present, $N=288$), the pooling map, and the position coordinate. Every arm is trained
 with 5 seeds for 60 epochs on 3{,}000 training sequences and evaluated on 1{,}000 validation

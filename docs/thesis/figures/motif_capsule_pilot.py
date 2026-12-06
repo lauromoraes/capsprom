@@ -92,7 +92,7 @@ blocks = [
      f"{M['filters']} × {STEM}"),
     ("Primary caps.", [f"{M['channels']} types, *d* = {M['primary_dim']}", "squash"], L_TEAL, TEAL, None,
      f"{N_PRI} × {M['primary_dim']}"),
-    ("Motif caps.", [f"window *w* = {M['window']}", f"{M['motifs']} types, *d* = {M['motif_dim']}",
+    ("Motif caps.", [f"window of {M['window']} positions", f"{M['motifs']} types, *d* = {M['motif_dim']}",
                      "routing over types"], L_TEAL, PURPLE, "4 2", f"{N_MOT} × {M['motif_dim']}"),
     ("Class caps.", ["votes shared", "over positions", "pooling over inputs"], L_TEAL, TEAL, None,
      f"2 × {M['class_dim']}"),
@@ -153,7 +153,8 @@ for x0, vals, head, note in ((330, soft, "softmax", "every input has weight > 0"
     text(x0, 600, note, color=GRAY)
 factor(330, 492, 2)
 factor(318, 616, 3)
-text(330, 620, "with position: each input pose gains ‖**u**‖ · *t*/(*T* − 1)", color=GRAY)
+# words, not t/(T − 1): T is a nucleotide in this figure
+text(330, 620, "with position: each input pose gains ‖**u**‖ × relative position (0 to 1)", color=GRAY)
 
 # ---------------------------------------------------------------- panel D
 panel(648, 776, "D", "Factorial design: 2 × 2 × 2 = 8 arms", width=PW)

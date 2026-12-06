@@ -10,7 +10,7 @@ from pathlib import Path
 from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
 
 HERE = Path(__file__).resolve().parent
-W, H = 640, 664
+W, H = 640, 652
 PW = 620  # panel width
 L_NAVY = L_GRAY  # navy light fill of the spec
 
@@ -34,12 +34,10 @@ rect(164, 13, 14, 14, fill=L_TEAL, stroke=TEAL, rx=2)
 text(184, 24, "Prokaryotes, 81 bp")
 rect(304, 13, 14, 14, fill=L_NAVY, stroke=NAVY, rx=2)
 text(324, 24, "Eukaryotes, 251 bp")
-rect(446, 13, 30, 14, fill="#FFFFFF", stroke=PURPLE, dash="5 3", rx=2)
-text(482, 24, "Criterion or audit")
 add(f'<line x1="10" y1="36" x2="630" y2="36" stroke="{PANEL_LINE}" stroke-width="1"/>')
 
 # ---------------------------------------------------------------- panel A
-panel(44, 334, "A", "From published sources to records", width=PW)
+panel(44, 282, "A", "From published sources to records", width=PW)
 Y81, Y251 = 126, 228  # lane centres
 
 box(18, 76, 130, 100, "Prokaryotes", ["CNNProm: 2", "CDBProm: 11", "iPro-MP: 23", "**36 datasets**"],
@@ -67,15 +65,13 @@ for y in (Y81, Y251):
     for x1, x2 in ((148, 162), (268, 282), (388, 402), (508, 522)):
         data_flow([(x1, y), (x2, y)])
 
-rect(18, 282, 604, 42, fill="#FFFFFF", stroke=PURPLE, dash="5 3", rx=4)
-text(28, 299, "**Eligibility**, audited per dataset: alphabet, collisions, duplicates, train/test overlap, "
-              "class", color=INK)
-text(28, 315, "semantics, organism by accession, TSS anchor and external resources.", color=INK)
 
 # ---------------------------------------------------------------- panel B
-panel(346, 656, "B", "Homology groups, grouped split and dataset variants", width=PW)
+# Panel B is laid out in its original coordinates and moved up by 52 units.
+add('<g transform="translate(0,-52)">')
+panel(346, 696, "B", "Homology groups, grouped split and dataset variants", width=PW)
 
-box(18, 386, 100, 56, "Records", ["eligible", "per dataset"])
+box(18, 386, 100, 56, "Records", ["cleaned,", "per dataset"])
 data_flow([(118, 414), (132, 414)])
 
 rect(132, 380, 180, 152, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
@@ -106,10 +102,17 @@ lines(401, 482, ["seed 42; no edge", "links different", "partitions or folds"], 
 data_flow([(476, 418), (490, 418)])
 data_flow([(476, 494), (490, 494)])
 box(490, 380, 132, 70, "Published", ["source-provided negatives", "local training,", "fine-tuning and test"])
-box(490, 458, 132, 74, "Reconstructed", ["positives + genomic", "GC-matched", "negatives"],
-    fill=L_TEAL, stroke=TEAL)
+box(490, 458, 132, 74, "Reconstructed", ["positives + genomic", "GC-matched", "negatives"])
 
-lines(18, 552, ["**Genomic GC-matched negatives** (81 bp): same assembly, contig and strand as the positive; "
+# The audit runs last, on both variants of every dataset.
+data_flow([(556, 532), (556, 546)])
+rect(18, 546, 604, 40, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
+text(28, 562, "**Independent audit**, per dataset and variant: separate code recomputes provenance, exact loci "
+              "and pairs", color=INK)
+text(28, 577, "across partitions or groups, reading no model output. **Eligibility:** alphabet, collisions, "
+              "class semantics, organism, TSS anchor.", color=INK)
+
+lines(18, 604, ["**Genomic GC-matched negatives** (81 bp): same assembly, contig and strand as the positive; "
                 "|ΔGC| ≤ 4 bases;",
                 "more than 100 bp from any known TSS and outside the source-provided negatives. Each inherits "
                 "its positive's group",
@@ -117,10 +120,12 @@ lines(18, 552, ["**Genomic GC-matched negatives** (81 bp): same assembly, contig
                 "leave-one-cluster-out test and",
                 "global configuration on reconstructed data."],
       color=GRAY)
-lines(18, 612, ["**251 bp:** primary reading on reconstructed datasets, both classes re-read from hg38, mm10 and "
+lines(18, 664, ["**251 bp:** primary reading on reconstructed datasets, both classes re-read from hg38, mm10 and "
                 "TAIR10; published",
                 "datasets alongside, on the common records; GC-matched negatives at 251 bp are planned. The two "
                 "domains are never combined."],
       color=GRAY)
+
+add("</g>")
 
 save(HERE, "dataset_construction_flow", W, H, "CapsProm: dataset construction")

@@ -1,7 +1,8 @@
-"""Generate the model construction figure: configuration per group, final fit, test and inference.
+"""Generate the model construction figure: configuration per model and final refit.
 
 Local setting only (one dataset D); the transfer setting has its own figure
-(transfer_protocol_flow.py). Labels are in English, like the thesis text; the caption lives
+(transfer_protocol_flow.py) and the test and inference its own as well
+(model_evaluation_flow.py). Labels are in English, like the thesis text; the caption lives
 in model_construction_flow.tex (float and caption). Drawing helpers: schematic_svg.py.
 
 Usage: python model_construction_flow.py
@@ -11,11 +12,11 @@ from pathlib import Path
 from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
 
 HERE = Path(__file__).resolve().parent
-W, H = 640, 940
+W, H = 640, 602
 X0, X1 = 10, 630  # panel edges
 PW = X1 - X0
 
-begin(W, H, "CapsProm: building, testing and evaluating the models")
+begin(W, H, "CapsProm: building the models")
 
 
 def pill(x, y, label, reported=False):
@@ -41,10 +42,7 @@ text(50, 24, "Data or model flow")
 config_flow([(196, 20), (226, 20)])
 text(232, 24, "Derived or fixed configuration")
 pill(410, 13, "not reported")
-pill(510, 13, "reported", reported=True)
-barrier(14, 37, 30, 10)
-text(50, 46, "Test barrier")
-text(160, 46, "**D** = target dataset · **ê** = selected epoch")
+text(14, 46, "**D** = target dataset · **ê** = selected epoch")
 add(f'<line x1="{X0}" y1="58" x2="{X1}" y2="58" stroke="{PANEL_LINE}" stroke-width="1"/>')
 
 # ---------------------------------------------------------------- panel A
@@ -94,7 +92,7 @@ config_flow([(466, 422), (480, 422)])
 box(480, 402, 142, 40, "Fixed configuration", ["from the paper"], fill=L_TEAL, stroke=TEAL)
 
 # ---------------------------------------------------------------- panel B
-panel(468, 610, "B", "Final refit of each selected configuration", width=PW)
+panel(468, 594, "B", "Final refit of each selected configuration", width=PW)
 text(X1 - 8, 487, "every model and ablation; 10 seeds", anchor="end", color=MUTED, style="italic")
 
 box(18, 500, 190, 82, "Epoch selection", ["5 folds × 10 seeds", "max 50, patience 15",
@@ -106,48 +104,4 @@ box(222, 500, 190, 82, "Final refit", ["all of `train(D)`, epoch ê,", "last-epo
 box(428, 500, 194, 82, "OOF training predictions", ["from the fold models:", "calibrator and secondary",
                                                       "threshold, never from the test"], top=4)
 
-# ---------------------------------------------------------------- panel C
-panel(620, 932, "C", "Test and inference", width=PW)
-padlock(330, 628)
-text(347, 639, "Opened once, after selection", weight="bold", color=RED)
-text(347, 652, "preregistered protocol", color=RED)
-barrier(222, 660, 400, 10)
-
-data_flow([(317, 582), (317, 680)])
-data_flow([(525, 582), (525, 680)])
-box(222, 680, 400, 52, "`test(D)` · published",
-    ["threshold 0.5 (primary); OOF threshold and calibrator (secondary)", "predictions per record and seed"])
-data_flow([(222, 706), (208, 706)])
-box(18, 674, 190, 70, "Metrics per seed", ["MCC (primary), AUROC,", "Brier, log-loss, ECE"], top=4)
-pill(78, 726, "reported", reported=True)
-
-data_flow([(113, 744), (113, 760)])
-chain = [("Dataset effect", ["median of paired", "MCC differences", "over seeds"]),
-         ("Cluster effect", ["median of the datasets", "in the same", "dependency cluster"]),
-         ("Test across clusters", ["two-sided Wilcoxon", "(≥ 10 clusters) and", "cluster bootstrap CI"]),
-         ("Holm correction", ["α = 0.05 within", "each predeclared", "family"])]
-bw, gap = 140, 12
-for i, (head, rows) in enumerate(chain):
-    x = 18 + i * (bw + gap)
-    box(x, 760, bw, 70, head, rows, fill=L_GRAY)
-    if i:
-        data_flow([(x - gap, 795), (x, 795)])
-
-# Families of contrasts
-TY = 852
-add(f'<line x1="18" y1="{TY}" x2="622" y2="{TY}" stroke="{BOX_LINE}" stroke-width="0.8"/>')
-text(22, TY - 6, "Family", weight="bold")
-text(150, TY - 6, "Tuned CapsProm against, in this figure", weight="bold")
-text(424, TY - 6, "In another figure or rule", weight="bold")
-fams = [(NAVY, "Primary · Holm", "CNNProm, local (Exp. 2)", "transfer (Exp. 9)"),
-        (TEAL, "Secondary · Holm", "matched CNN (Exp. 3); best classical (Exp. 4)",
-         "leave-one-cluster-out (Exp. 10)"),
-        (MUTED, "Descriptive", "reference (Exp. 4); ablations (Exp. 5–7)", "effect with CI; no p-value")]
-for i, (col, fam, here, there) in enumerate(fams):
-    y = TY + 17 + i * 19
-    rect(18, y - 11, 4, 14, fill=col, stroke=col, rx=0)
-    text(28, y, fam, weight="bold", color=col)
-    text(150, y, here, color=INK)
-    text(424, y, there, color=GRAY)
-
-save(HERE, "model_construction_flow", W, H, "CapsProm: building, testing and evaluating the models")
+save(HERE, "model_construction_flow", W, H, "CapsProm: building the models")
