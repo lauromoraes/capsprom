@@ -17664,6 +17664,30 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
   partition was read.
 
+## R-738 · 2026-12-06 · Primary-scale pilot: queued on bioserver03
+
+- **Request (project owner, 2026-12-06, "Sim, preparar", then "Autorizo a release").** Queue
+  the pilot behind the bioserver03 chains under the release authorized in R-737.
+- **Host.** Run folder `/mnt/nupeb/dprom/capsprom_primary_scale_pilot_v1`. Code `06d3793` (the
+  commit that holds the authorized release) as an LF git archive, 1,316 files verified by
+  SHA-256 (`logs/snapshot_sha256.txt`, `SNAPSHOT_COMMIT`); the repository's top-level `data/`
+  folder was not extracted. The six trio training files (R-736) still match the record.
+- **CPU dry check passed** (`logs/dry_check_cpu.txt`, script `67c6b0a4…`): contract
+  `6abf4c68…` with every pin, the six files, refusal without a release, the release accepted,
+  the seven arms built at s20 and s47.
+- **Queue.** Waiter `/mnt/nupeb/dprom/ops/chain_psp.sh` (`639e629e…`), started
+  2026-12-06T18:20:50Z (PID 44345), boot-time resume row `chain-psp` (backup
+  `resume_jobs.tsv.bak-chain-psp`). It waits for `chain_s3.sh` to exit with code zero
+  (content-pooling stage 3 search, itself behind the G3 refit v3 epoch stage, pilot Z and the T0
+  dimension readout), runs the GPU check when the RTX 3060 is free (`logs/gpu_check_psp.py`,
+  `5a4b6142…`: one training step of every arm at batch 32, peak below 90 % of the card), adds
+  the resume row of the pilot, and starts `run_py.sh` (`c93c6d39…`). Any non-zero exit stops
+  the queue for the owner.
+- **Registry.** `capsprom-primary-scale-pilot-v1` in `manifests/remote_jobs.json`, status
+  `queued`.
+- **State.** No dataset, split, contract, or result changed. Nothing was trained. No test
+  partition was read.
+
 ## R-740 · 2026-12-06 · E9 v6: Mitschke 2011b and Kröger 2012 maps acquired; iPro-MP 13, CDBProm Anabaena and S. Typhimurium verified
 
 - **Request.** The owner asked to complete the TSS-anchor check (E9) for the datasets without
