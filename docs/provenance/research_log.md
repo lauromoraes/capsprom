@@ -16970,3 +16970,20 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **d_out (descriptive).** T3 at d_out 8 collapses in 7 and 8 of 15 fits on C. pneumoniae and P. putida (−0.294 and −0.233 against o16; saturated share 1.0 on C. pneumoniae), as in pilot Y. C8 and C10 are flat across 8, 16, and 32 (within ±0.026), without collapses except one C10-o8 fit. C12 at d_out 32 degrades (−0.165, −0.391, −0.041; E. coli median MCC 0.161, 1 to 2 collapses).
 - **Reading.** On TSS-aligned 81-nt windows the learned positional mask (T3) is what the class layer needs; the null of section 9a stage 3 applies. By the plan, stage 3 (the search study of section 9) takes T3, under its own contract. Checkpoints stay on the host until the owner decides on deletion (release retention rule).
 - **State.** No dataset, split, contract, or code changed. No test partition was read; no score is reported as performance.
+
+## R-693 · 2026-12-06 · Capsule-dimension search of the dense base (T0): search returned, D locks recorded
+
+- **Run.** `efficient-capsprom-dimension-study-v1` (release R-646, queued by the bioserver03 chain R-671) started at 2026-12-06T02:12:58Z after the GPU dry check passed (peak 305 MiB at d_in 16 and d_out 32, batch 64, on 11,910 MiB) and ended with exit code 0 at 08:49:59Z. Three studies of 50 trials each, none failed: C. pneumoniae 26 completed and 24 pruned (190 fits), E. coli 29 and 21 (203), P. putida 41 and 9 (227). The registry entry is closed (status completed).
+- **Return.** On the host after the end, `run_efficient_local_study.py report --study configs/efficient_capsprom_dimension_study_v1.yaml`, CPU only, wrote `report.json`. The three ledgers, the report, `mlflow.db`, `run_py.log`, and `dry_check_gpu.txt` were returned to `outputs/remote_snapshots/efficient_capsprom_dimension_study_v1/` (git-ignored) and matched `logs/RETURN_SHA256SUMS`. Checkpoints and job folders stay on the host.
+- **Lock record.** `manifests/provenance/efficient_capsprom_dimension_study_v1_locks/locks.json` (`0ff18d0a…`), by the derivation of R-450: each lock from the report, its ledger hash checked against the returned ledger, its config checked against the lock trial, and the five fold scores of that trial.
+
+  | Dataset | D lock (trial, d_in, d_out) | D parameters | E lock parameters (R-450) | Boundary axes of D |
+  |---|---|---|---|---|
+  | C. pneumoniae | 24, 5, 32 | 359,917 | 559,228 | primary_stride, batch_size, output_dim |
+  | E. coli | 4, 6, 16 | 171,378 | 305,964 | primary_stride, batch_size |
+  | P. putida | 23, 4, 8 | 86,848 | 235,190 | convolution_filters, convolution_kernel, primary_dim, primary_stride, batch_size |
+
+  Descriptive only, from the search criterion at seed 42 (not the readout, and not a performance score): every D lock has fewer trainable parameters than its E lock (ratios 0.64, 0.56, 0.37); no completed fold fit fell below MCC 0.05 in any (d_in, d_out) cell; the TPE sampled d_out 32 most on C. pneumoniae (37 of 50 trials) and E. coli (27), and d_out 8 and 16 on P. putida (18 and 19); on P. putida the D lock sits on the lower d_in boundary (4). Whether D stays within 0.01 of E is read only from the paired refit.
+- **Readout contract.** `configs/efficient_capsprom_dimension_readout_v1.yaml` moves to version 0.3.0: `lock_record_sha256`, the D lock trials (24, 4, 23), and the D parameter counts are filled from the record; no rule changed. With them `load_dimension_readout` passes: no dataset has identical locks (R5), so the refit has 90 fits. `tests/test_dimension_readout.py` now checks the refusal on a contract without the record and the loading of the returned D locks.
+- **Next.** An authorized readout release on bioserver03; the GPU runs the G3 refit v3 epoch stage (R-671) and then pilot Z (R-687), so the readout queues behind them or waits for the owner's order.
+- **State.** No dataset, split, model, or rule changed. No test partition was read.

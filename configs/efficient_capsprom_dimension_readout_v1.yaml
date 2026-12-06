@@ -8,13 +8,13 @@
 # tests/test_efficient_capsprom_dimension_readout_v1.py checks the pins and the rules.
 contract:
   name: efficient-capsprom-dimension-readout-v1
-  version: 0.2.0
+  version: 0.3.0
   status: draft_design_approved_execution_blocked
   drafted_on: '2026-12-05'
   design_approved_on: '2026-12-05'
   approved_by: project_owner
   approval_log: R-649
-  research_log: R-648, R-649
+  research_log: R-648, R-649, R-693
   specification: the readout block of the study contract; specs/sparse_capsprom_proposal.md section 4a
   confirmatory_use_enabled: false
   state_file: none
@@ -40,7 +40,7 @@ inputs:
   search_release: configs/efficient_capsprom_dimension_study_v1_search_release_v1.yaml
   search_release_sha256: eae8970ed676fbcb09c64f7477db89e6a84d37f43d3d3ee934e18d9e7f4870b4
   lock_record: manifests/provenance/efficient_capsprom_dimension_study_v1_locks/locks.json
-  lock_record_sha256: null  # pending: written after the search, by the derivation of R-450
+  lock_record_sha256: 0ff18d0a832fcb78c3e51560dc53936eb2b48d9014655e12cd2e3ec13f4b50d1  # filled from the returned search report (R-693)
   comparator_study_contract: configs/efficient_capsprom_local_study_v1.yaml
   comparator_study_contract_sha256: 89b91d08a4931f2bb583cb782e7e9959ebfaaeba2e7e8eeb9fef91e1d56d6930
   comparator_lock_record: manifests/provenance/efficient_capsprom_local_study_v1_locks/locks.json
@@ -63,9 +63,9 @@ design:
   training_rules: from the study contracts, equal for both (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
   hyperparameters: every axis, the learning rate and the batch size included, from each arm's lock
   datasets:
-    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial_D: null, lock_trial_E: 10}
-    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial_D: null, lock_trial_E: 23}
-    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial_D: null, lock_trial_E: 7}
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small, lock_trial_D: 24, lock_trial_E: 10}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium, lock_trial_D: 4, lock_trial_E: 23}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, lock_trial_D: 23, lock_trial_E: 7}
   seeds: [42, 43, 44]
   folds: [0, 1, 2, 3, 4]
   fits: 90  # 2 arms x 3 datasets x 3 seeds x 5 folds; fewer under R5
@@ -83,9 +83,9 @@ design:
     gpu_sharing: never with another run on the same GPU
 
 parameter_counts:  # trainable parameters from EfficientSearchSpace.parameter_count; E equals configs/efficient_capsprom_readout_v1.yaml
-  cdbprom-chlamydophila-pneumoniae.orig-common-v1: {D: null, E: 559228}
-  cnnprom-ecoli-sigma70.orig-common-v1: {D: null, E: 305964}
-  ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {D: null, E: 235190}
+  cdbprom-chlamydophila-pneumoniae.orig-common-v1: {D: 359917, E: 559228}
+  cnnprom-ecoli-sigma70.orig-common-v1: {D: 171378, E: 305964}
+  ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1: {D: 86848, E: 235190}
 
 measures:
   primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
@@ -121,9 +121,7 @@ code_needed:
   - the norms of capsprom.modeling_pilot_y applied to the fold jobs of both arms
   - tests - the loader refuses a lock record or counts that differ from this contract, the readings on synthetic plans (parsimony, screen summary, sensitivity, R5), and the degenerate-fit rates on a synthetic ledger
 
-pending:
-  - the dimension search (release authorized in R-646), its returned ledgers and report, and the lock record with its hash, D trials, and D counts filled in a new version of this file
-  - the code above, with its tests
+pending:  # the code above is in src/capsprom/dimension_readout.py (R-650)
   - an owner-authorized bounded release naming the commit and the bioserver03 snapshot
 
 execution_gates:

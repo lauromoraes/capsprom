@@ -53,9 +53,19 @@ def _files(readout) -> dict:
     return {d: {"train_path": f"{d}.csv", "fold_manifest": f"{d}.folds.csv"} for d in readout.locks}
 
 
-def test_the_contract_waits_for_the_d_lock_record() -> None:
+def test_a_contract_without_the_d_lock_record_is_refused(tmp_path: Path) -> None:
+    config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    config["inputs"]["lock_record_sha256"] = None
+    path = tmp_path / CONFIG.name
+    path.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
     with pytest.raises(ValueError, match="D lock record is pending"):
-        load_dimension_readout(CONFIG, ROOT)
+        load_dimension_readout(path, ROOT)
+
+
+def test_the_contract_loads_the_returned_d_locks() -> None:
+    readout = load_dimension_readout(CONFIG, ROOT)
+    assert all(readout.arms_of(d) == ("D", "E") for d in readout.locks)
+    assert [readout.locks[d]["D"]["output_dim"] for d in readout.locks] == [32, 16, 8]
 
 
 def test_the_synthetic_record_loads_and_an_identical_lock_runs_e_only(tmp_path: Path) -> None:

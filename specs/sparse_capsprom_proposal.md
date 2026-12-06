@@ -38,6 +38,7 @@ The owner accepted the readout (R-628). The search for T0 with both dimensions a
 as `configs/efficient_capsprom_dimension_study_v1.yaml` (R-629)
 and approved by the owner (R-642); its code (R-643) and search release (R-646) are in place, and its
 readout is drafted as `configs/efficient_capsprom_dimension_readout_v1.yaml` (R-648), before the search ends.
+The search ran on bioserver03 and its rule-B locks are recorded (R-693).
 
 Pilot T's pooling turned out to be a fixed positional mask (R-610 to R-612). Section 9a (R-616, draft) lists what must change for content-dependent pooling and a staged study to choose the best version. The owner made content dependence a goal and fixed the stage 1 design (D8 to D10, R-618).
 
