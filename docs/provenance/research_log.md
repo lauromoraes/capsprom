@@ -17765,3 +17765,14 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Unchanged.** The contract, the release, the code snapshot and the run folder are the same.
   The release's start condition is still met, since no other job holds the RTX 3060 when the
   readout starts. Only the registry note of `efficient-capsprom-dimension-readout-v1` changed.
+
+## R-747 · 2026-12-06 · T0 dimension readout started on bioserver03
+
+- **Start.** The G3 refit v3 epoch stage exited 0 at 22:47:00Z and chain_b3 at 22:47:25Z. The
+  waiter `chain_t0r.sh` (R-744) passed the CUDA check (RTX 3060, `logs/dry_check_readout_gpu.txt`)
+  and started the T0 dimension readout (R-697, R-698) at 22:47:28Z. This session checked on the
+  host that `run_readout.sh` (PID 50676) and its Python run (PID 50718) are alive on the GPU and
+  that the MLflow store was created.
+- **Registry.** `efficient-capsprom-dimension-readout-v1` is now running, with the start time and
+  launcher PID filled. The return, the decide and norms readings, and the log entry follow when
+  the job exits.
