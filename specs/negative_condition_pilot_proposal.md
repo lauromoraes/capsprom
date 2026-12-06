@@ -16,6 +16,9 @@ Owner decisions of 2026-12-04 (side chat), carried here unchanged:
 - hard-negative mining, cross-organism negatives, and `antisense_locus` are set aside
   (section 8).
 
+Owner decision of 2026-12-06: a second matching caliper on the genomic controls is set
+aside in all three proposed forms, on the capacity measured in F-205 (section 8, R-689).
+
 The design direction and the condition list are approved. No contract, build, code, or run
 is. A data change needs a new versioned build and contract
 (`specs/data_provenance_policy.md`); every gate stays closed until the owner answers
@@ -148,6 +151,25 @@ positive; without this rule any number it produces is leakage, not performance.
   needs the divergent-TSS exclusion of `specs/strand_label_augmentation_proposal.md` §4
   (Warman et al. 2021: 19% of *E. coli* TSSs have an opposite-strand TSS at 7 to 25 bp,
   mostly 18).
+- **A second matching caliper on the genomic controls** (owner decision, 2026-12-06, R-689),
+  in any of the three forms proposed: CpG observed/expected, soft-masked repeat fraction, or
+  genic fraction. F-205 measured the capacity of controls matched on GC (caliper 4) **and** on CDS
+  class over the 28 annotated `recon` datasets: that one extra caliper drops disjoint
+  intergenic slots per intergenic positive below 1 in iPro-MP 02, 04, 05, 06, 10, 16 and 21
+  (0.33 to 0.93), and on one replicon of iPro-MP 03, 17 and 19, against 3.0 to 128 slots
+  under GC alone. The binding limit is disjoint intergenic windows, not the existence of a
+  matched candidate. With roughly three slots per positive in the tightest datasets, a second
+  caliper exhausts the candidate space and changes the positive composition of the
+  dRNA-seq-rich iPro-MP sets. The genic-fraction form is additionally impossible in the
+  eukaryotic datasets, where 4 of 14,515 Human negatives are non-genic
+  (`specs/eukaryotic_annotation_covariates.md` §3), so there is no fraction to match.
+  The settled route for a compositional confound is an evaluation reference, not a
+  construction constraint: GC-only (R-052), the CDS base-fraction reference that replaced the
+  CDS-matched build (R-211, `specs/negative_control_protocol_v2.md` §6), and GC with CpG
+  observed/expected for the eukaryotic windows (R-225). A CpG caliper is therefore already
+  answered by that last reference. If a caliper is ever reconsidered, the static capacity
+  check of `specs/negative_control_protocol_v2.md` §3.4 must run first and report admissible
+  windows under the full caliper set, per dataset and per replicon.
 
 ## 9. Reading rules
 

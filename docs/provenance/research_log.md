@@ -16899,3 +16899,37 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   The positive-class score gap between strands about doubled on C. pneumoniae and E. coli. That strand discrimination did not carry over to the validation task, whose negatives are genomic background rather than flipped promoters. Instead it cost MCC, most on the smallest dataset.
 - **Conclusion.** Strand-swapped label augmentation does not go into the lock. `decision.promotes_to_lock` stays false, and no further pilot V stage is planned. The equivalence checks again confirm that pilot U's runs reproduce bit for bit on homegpu01.
 - **Host.** Checkpoints and the training rows stay on homegpu01 until the owner decides on deletion (release retention rule).
+
+## R-689 · 2026-12-06 · A second matching caliper on the genomic controls is set aside
+
+- **Decision (project owner).** A second matching caliper on the `genomic_gc_matched`
+  controls is set aside in all three forms raised in the side chat of this date: CpG
+  observed/expected, soft-masked repeat fraction, and genic fraction. Recorded in section 8
+  of `specs/negative_condition_pilot_proposal.md`, beside hard-negative mining,
+  cross-organism negatives, and `antisense_locus`. No contract, build, or run is affected;
+  the GC caliper of `specs/negative_control_protocol_v2.md` §3.3 is unchanged.
+- **Reason (measured, F-205).** The capacity of controls matched on GC (caliper 4) **and** on
+  CDS class over the 28 annotated `recon` datasets shows that one extra caliper drops
+  disjoint intergenic slots per intergenic positive below 1 in iPro-MP 02, 04, 05, 06, 10, 16
+  and 21 (0.33 to 0.93), and on one replicon of iPro-MP 03, 17 and 19, against 3.0 to 128
+  slots under GC alone. The binding limit is disjoint intergenic windows, not the existence of
+  a matched candidate. With roughly three slots per positive in the tightest datasets, a
+  second caliper exhausts the candidate space and would change the positive composition of
+  the dRNA-seq-rich iPro-MP sets.
+- **Eukaryotic form.** The genic-fraction caliper is additionally impossible there: 4 of
+  14,515 Human negatives are non-genic (`specs/eukaryotic_annotation_covariates.md` §3), so
+  there is no fraction to match. That is the same count that led the eukaryotic protocol to
+  drop the window-level genic and non-genic strata of R-211 and substitute a positive-side
+  split.
+- **Established route.** A compositional confound is answered by an evaluation reference, not
+  by a construction constraint: the GC-only reference (R-052), the CDS base-fraction
+  reference that replaced the CDS-matched build (R-211, F-204, F-205), and GC with CpG
+  observed/expected for the 251 nt windows (R-225). A CpG caliper is therefore already
+  answered by that last reference.
+- **Condition for reopening.** The static capacity check of
+  `specs/negative_control_protocol_v2.md` §3.4 runs first and reports admissible windows
+  under the full caliper set, per dataset and per replicon, before any caliper is
+  reconsidered.
+- **State.** Documentation only. No data read, no control generated, no partition changed,
+  no model output read. The four candidate conditions of section 3 and the reading rules of
+  section 9 are unchanged.
