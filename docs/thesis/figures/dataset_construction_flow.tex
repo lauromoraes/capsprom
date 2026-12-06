@@ -19,10 +19,11 @@ testing. Solid arrows show the flow of records; dashed boxes, criteria or audits
 iPro-MP) and the 5 eukaryotic CNNProm datasets (human, two mouse, and two
 \textit{Arabidopsis}) follow the same steps, in domains that are never combined. The
 published files are checked by SHA-256 and harmonized into one table per collection, with
-the label taken literally from the source. Cleaning removes, without cropping or padding,
-records whose length differs from the declared one, sequences present in both classes,
-within-class duplicates, and characters other than A, C, G, and T. Each record is located by
-exact search on both strands of the reference assembly, which verifies the TSS anchor.
+the label taken literally from the source. Each harmonized record is located by exact search
+on both strands of the reference assembly, which verifies the TSS anchor. Cleaning then
+removes, without cropping or padding, records whose length differs from the declared one,
+sequences present in both classes, within-class duplicates, and characters other than A, C,
+G, and T.
 The windows span 81~bp ($-60$ to $+20$) for prokaryotes and 251~bp ($-200$ to $+50$) for
 eukaryotes. Each dataset is audited against the eligibility criteria: alphabet, collisions,
 duplicates, train--test overlap, class semantics, organism by accession, TSS anchor, and

@@ -43,24 +43,24 @@
 <text x="215.0" y="210.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >literal source</text>
 <text x="215.0" y="223.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >label</text>
 <rect x="282" y="76" width="106" height="192" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
-<text x="335.0" y="121.45" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Cleaning</text>
-<text x="335.0" y="135.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >declared length</text>
-<text x="335.0" y="149.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >label collisions</text>
-<text x="335.0" y="162.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >within-class</text>
-<text x="335.0" y="176.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >duplicates</text>
-<text x="335.0" y="189.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >A, C, G and T only</text>
-<text x="335.0" y="203.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" ></text>
-<text x="335.0" y="216.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >record removed,</text>
-<text x="335.0" y="230.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >never cropped</text>
+<text x="335.0" y="128.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Mapping</text>
+<text x="335.0" y="142.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >exact search on</text>
+<text x="335.0" y="156.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >both strands of the</text>
+<text x="335.0" y="169.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >reference</text>
+<text x="335.0" y="183.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >assembly</text>
+<text x="335.0" y="196.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" ></text>
+<text x="335.0" y="210.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >TSS anchor</text>
+<text x="335.0" y="223.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >verified</text>
 <rect x="402" y="76" width="106" height="192" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
-<text x="455.0" y="128.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Mapping</text>
-<text x="455.0" y="142.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >exact search on</text>
-<text x="455.0" y="156.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >both strands of the</text>
-<text x="455.0" y="169.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >reference</text>
-<text x="455.0" y="183.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >assembly</text>
-<text x="455.0" y="196.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" ></text>
-<text x="455.0" y="210.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >TSS anchor</text>
-<text x="455.0" y="223.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >verified</text>
+<text x="455.0" y="121.45" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Cleaning</text>
+<text x="455.0" y="135.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >declared length</text>
+<text x="455.0" y="149.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >label collisions</text>
+<text x="455.0" y="162.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >within-class</text>
+<text x="455.0" y="176.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >duplicates</text>
+<text x="455.0" y="189.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >A, C, G and T only</text>
+<text x="455.0" y="203.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" ></text>
+<text x="455.0" y="216.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >record removed,</text>
+<text x="455.0" y="230.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >never cropped</text>
 <rect x="522" y="76" width="100" height="100" rx="4" fill="#E0F0EE" stroke="#1F7A70" stroke-width="1.0" />
 <text x="572" y="94" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >81-bp window</text>
 <rect x="534" y="136" width="76" height="8" rx="1" fill="#FFFFFF" stroke="#1F7A70" stroke-width="1.1" />

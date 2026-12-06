@@ -49,10 +49,12 @@ box(18, 188, 130, 80, "Eukaryotes", ["CNNProm: 5", "human, mouse (2),", "*Arabid
 
 box(162, 76, 106, 192, "Acquisition", ["published files", "SHA-256 checked", "", "**Harmonization**",
                                         "table per collection", "literal source", "label"])
-box(282, 76, 106, 192, "Cleaning", ["declared length", "label collisions", "within-class",
-                                     "duplicates", "A, C, G and T only", "", "record removed,", "never cropped"])
-box(402, 76, 106, 192, "Mapping", ["exact search on", "both strands of the", "reference", "assembly", "",
+# Mapping reads every harmonized record; cleaning runs afterwards, at the start of the build
+# (map_coordinates.py, then rebuild_rows in build_grouped_domain_window_v4.py).
+box(282, 76, 106, 192, "Mapping", ["exact search on", "both strands of the", "reference", "assembly", "",
                                     "TSS anchor", "verified"])
+box(402, 76, 106, 192, "Cleaning", ["declared length", "label collisions", "within-class",
+                                     "duplicates", "A, C, G and T only", "", "record removed,", "never cropped"])
 
 rect(522, 76, 100, 100, fill=L_TEAL, stroke=TEAL, rx=4)
 text(572, 94, "81-bp window", size=HEAD, weight="bold", anchor="middle")
