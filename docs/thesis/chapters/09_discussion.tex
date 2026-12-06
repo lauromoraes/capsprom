@@ -16,18 +16,26 @@ After ten-seed replication, the median paired MCC advantage of XGBoost over
 logistic regression was 0.0574 across 25 datasets, with a bootstrap 95\%
 interval excluding zero and 21 dataset-level wins. The median
 within-dataset standard deviation of 0.0124 shows that stochastic variation was
-small relative to the cross-dataset paired effect. This supports XGBoost as the
-classical reference for subsequent CapsProm comparisons, but does not establish
-that either baseline transfers across organisms or source studies.
+small relative to the cross-dataset paired effect. This historical result does
+not select the classical reference: the best classical baseline of each dataset
+is chosen by inner MCC (Figure~\ref{fig:model-construction-flow}). Nor does it
+establish that either baseline transfers across organisms or source studies.
 
 \section{Comparison With Prior Work}\label{sec:discussion-prior-work}
 
 Results should distinguish the basic two-class-capsule CapsProm from the
-CapsProm-1C reproduction and compare both with the
+published single-capsule CapsProm and compare both with the
 physicochemical-property studies, as well as external baselines such as CNNProm
 and GraphPro when reproduced under compatible conditions.
 
 \section{Threats to Validity}\label{sec:discussion-threats}
+
+The threats are grouped by the kind of validity they affect. The audits of the
+earlier data scope, which shaped the current design, are summarized at the end
+of this section and interpreted in
+Appendix~\ref{app:historical-audit-interpretation}.
+
+\subsection{Construct Validity: Negatives and Labels}
 
 The most immediate threat is negative-set construction. The downloaded
 Bhandari collections contain promoters only, so their shuffled negatives do not
@@ -35,109 +43,21 @@ represent intergenic regions, coding regions, or other genomic backgrounds that
 may generate false positives in practical use. Claims about biological
 generalization must therefore rely on datasets whose negative construction is
 both documented and audited. The confirmatory scope uses CNNProm, CDBProm,
-and iPro-MP; GraphPro remains exploratory. As released, the partitions of all 26
-datasets shared sequences between training and test. After bilateral removal of
-cross-label collisions, within-class deduplication, and deterministic
-exact-sequence grouping, all 26 datasets pass the exact-duplicate,
-label-conflict, and train--test-overlap criteria. Near-duplicate and
-homology dependence nevertheless remain to be evaluated before confirmatory
-model comparisons are interpreted.
-
-The Hamming-distance sensitivity audit narrows this residual concern. Only 96
-of 35,991 test sequences have a training neighbor within eight substitutions,
-and every detected neighbor relation is label-consistent. This low prevalence
-does not justify changing the frozen primary split on the basis of test-set
-inspection. Instead, these rows define a secondary sensitivity analysis: model
-conclusions should be recomputed after excluding affected test rows or under a
-separately generated similarity-clustered split. More distant evolutionary or
-functional homology is not captured by Hamming distance and remains a threat to
-external validity.
-
-The concentration of 1,345 collisions in the GraphPro \textit{E. coli}
-dataset is qualitatively different from a cropping-induced collision. Every
-affected raw record is duplicated across the supplied positive and negative
-files with the same sequence and complete FASTA header, including coordinate
-and strand. This evidence locates the contradiction in the distributed source
-classes, although the available files do not establish whether it arose from
-dataset packaging, negative-set construction, or an intentional source-study
-choice. Bilateral exclusion is consequently more defensible than selecting one
-label: relabeling would introduce an unsupported biological judgment, whereas
-retaining both labels would make the supervised target internally inconsistent.
-The removal is substantial---53.39\% of positive and 34.72\% of negative
-records---and must therefore be considered when interpreting comparability with
-the source study.
-
-The broader GraphPro source audit shows why bilateral collision removal is
-necessary but insufficient. Five bacterial folders associate every positive
-record with the plus strand and every negative record with the minus strand.
-Moreover, 535 GraphPro Bacillus negatives exactly match the canonical TSS
-windows of CDBProm positives, and the GraphPro \texttt{Cpne} folder was
-misidentified locally despite headers for \textit{Chlamydophila pneumoniae}.
-These observations materially threaten construct validity: a classifier could
-learn strand-associated composition or artifacts of dataset assembly rather
-than promoter status. Exclusion is preferable to automatic relabeling because
-neither sequence agreement nor model behavior establishes the true biological
-class. The finding is itself a methodological result of the thesis, showing
-that leakage-free partitions may still encode an invalid supervised target.
-
-The independent reconstruction exercise provides a defensible route to recover
-coverage without claiming to repair the released labels, but it also exposed
-why accession validation must precede sequence generation. Five nominal
-bacterial identities retain candidate TSS evidence; the sixth, E. coli, mixed
-pAA plasmid coordinates with an MG1655 chromosome label. Provisional genomic
-negative generation had yielded 11,903 eligible TSS pairs and 11,826 pairs after
-strand-invariant sequence deduplication. The resulting
-datasets would answer a newly specified promoter-versus-matched-genomic-negative
-question and must therefore carry new identities rather than being presented as
-the original GraphPro benchmark. Negative selection remains a design factor:
-GC matching reduces an obvious composition shortcut but does not prove that a
-random genomic window is biologically inactive, while CDS-derived negatives define a
-different background. Reporting both as separate, predeclared conditions is
-more informative than pooling them or choosing the condition with the better
-MCC.
-
-The nominal E. coli identity was excluded rather than reconstructed as a
-pAA-specific dataset, for three reasons. First, a pAA dataset would not
-represent the E. coli genome or the released GraphPro class files; it would
-describe the promoters of one 74-kb plasmid of strain O104:H4 and would answer
-a different question. Second, under the gene-associated class rule only 51 TSSs
-would qualify, so a test partition of about ten pairs could not support a
-useful confidence interval. In a cluster-level analysis it would also carry the
-same weight as datasets with thousands of pairs. Third, its dense TSS map
-raises the chance that a sampled negative contains an unannotated promoter. The
-exclusion has three consequences for this thesis. The reconstructed bacterial
-line covers at most five organisms instead of six. No E. coli result can be
-compared with GraphPro, so E. coli enters the thesis only through the
-independently built CNNProm dataset. A plasmid-transfer analysis, training on
-chromosomal E. coli and testing on pAA, is left to future work. The finding
-itself is retained: an assembly misassignment in a published training resource
-went unnoticed until primary-source resolution, which supports accession
-validation as a step that precedes sequence generation.
-
-The similarity-aware partitioning result reduces a second threat: closely
-related windows cannot be divided between training and testing merely because
-their strings are not identical. Grouping connected components through eight
-substitutions produced no cross-partition neighbor at that threshold while
-preserving all 11,826 reconstructed pairs. This is strong evidence against
-within-dataset sequence leakage under the declared metric, but it is not
-evidence that the underlying TSS annotations or sampled genomic negatives are
-biologically correct. Those source and distribution checks remain logically
-separate from computational cleanliness.
-
-The formal distribution audit further shows that a pairwise tolerance does not
-guarantee indistinguishable aggregate backgrounds. All bacterial negatives meet
-the four-base GC rule, yet small systematic class shifts remain in five
-organisms. These effects are much smaller than the approximately ten to eleven
-percentage-point GC separation between the released Human and Mouse class
-folders, but both findings could support composition-based shortcuts. A future
-sensitivity protocol should therefore predeclare stricter or distribution-level
-matching rather than selecting a negative-set type from predictive performance.
+and iPro-MP; GraphPro remains exploratory. Even in this scope, the
+source-provided negatives come from different backgrounds: coding sequences on
+the opposite strand, regions downstream of promoters, and coding and convergent
+intergenic regions (Section~\ref{sec:methods-dataset-scope}). GC matching
+reduces an obvious composition shortcut but does not prove that a random
+genomic window is biologically inactive, while CDS-derived negatives define a
+different background.
 
 The resulting protocol therefore treats negative construction as a controlled
 factor rather than selecting one universally ``best'' negative set. Models
-trained on source-provided, genomic GC-matched, or mixed source--genomic negatives
-will be evaluated on separate source-provided and genomic test panels. Shuffle- and
-CDS-based panels remain explicitly labeled sensitivity analyses. A metric is
+trained on source-provided and on genomic GC-matched negatives are evaluated on
+separate source-provided and genomic test panels. Shuffle- and CDS-based panels
+remain explicitly labeled sensitivity analyses, and neither covers the whole
+scope: the shuffle panel applies where the source design is itself a shuffle,
+and the CDS panel where non-overlapping coding capacity suffices. A metric is
 never pooled across these panels, because doing so would confound predictive
 performance with panel composition. Stability across defensible conditions is
 the relevant robustness evidence; a high MCC against only one conveniently
@@ -146,60 +66,22 @@ detection. This design is consistent with empirical reports that negative-set
 choice materially changes regulatory-sequence predictors
 \citep{gonzalez2025negative,krutzfeldt2020impact}.
 
-Cross-dataset sequence sharing is also a design dependency rather than a cleaning
-detail. The 404 shared Chlamydophila positives show that CDBProm and the
-reconstruction cannot contribute independent dataset-level evidence. The six
-nominal reconstructed E.~coli positives that coincide with CNNProm negatives do
-not indicate a biological annotation disagreement: they were extracted from the
-wrong reference molecule and are invalid. Automatic
-deletion or relabeling would still be inappropriate; the valid remedy is a new
-pAA-specific reconstruction with fresh provenance and dependencies.
+The positive labels depend on the TSS annotation of each source. The TSS anchor
+was checked against an independent TSS map for 26 of the 36 prokaryotic
+datasets; the other ten have no such map
+(Section~\ref{sec:methods-dataset-scope}), so a misplaced anchor in them would
+go undetected.
 
-The complete EPD resolution of the eukaryotic identifiers sharpens the same
-distinction. All released Human identifiers and 1,116 Mouse identifiers occur
-in both class files even though EPDnewNC annotates them as promoter/TSS
-identities. The identifiers can anchor a new positive set, but cannot establish
-that the released sequence paired with the negative directory is a biological
-non-promoter. Reinstatement therefore requires recreation from hg38/mm10 and
-either treated, fully logged historical negatives or newly sampled genomic
-negatives rather than indiscriminate row deletion.
-
-Full assembly-based recreation shows that the eukaryotic issue is not sequence
-corruption introduced by CapsProm preprocessing. GraphPro systematically used
-the 81 bases ending at the EPD TSS for positives and an 81-base window beginning
-1 kb downstream for negatives. This makes the original benchmark reproducible,
-but it changes the scientific interpretation: downstream sequence is a
-constructed proxy negative, not direct evidence of promoter absence. Its strong
-GC separation and occasional proximity to another annotated TSS justify
-reporting it separately from the primary genomic GC-matched negative set.
-The formal 100-bp TSS exclusion removes these known annotation conflicts while
-preserving the slight resulting class imbalance. Deleting additional valid
-positives merely to force equal counts would conflate integrity correction with
-an experimental sampling decision; any balancing or class weighting must be
-predeclared at training time.
-
-The post-treatment audit also demonstrates that integrity filtering and
-distribution control answer different questions. The Human and Mouse GC gaps
-remain approximately 11.5 and 10.7 percentage points, with marked positional
-composition differences. Consequently, the treated downstream condition is
-useful for reproducibility and sensitivity analysis but should not be promoted
-to the primary genomic GC-matched negative set. The reverse-complement identity
-between one Mouse negative and a CNNProm Mouse non-TATA positive is a separate
-annotation dependency. Its exclusion is justified narrowly by negative
-suitability: a sequence already labeled positive in the active comparison scope
-is not retained as a GraphPro negative. This does not adjudicate the
-biological label, does not alter CNNProm, and does not remove the need for a
-dependency-aware protocol. The virtually unchanged GC gap after exclusion
-confirms that resolving one exact conflict does not resolve the broader negative-set
-construction bias.
-
-The legacy Bhandari split also contained extensive exact duplication: 49.87\%
-of its test rows occurred as sequences in training. Although the corrected split
-eliminates exact overlap, near-duplicate or homologous dependence remains a
-possible threat and requires a later sensitivity analysis. Additional threats
-include class imbalance, organism-specific signals, fixed-window assumptions,
-heterogeneous source definitions, and differences between original and
-reproduced baselines.
+The labels of some iPro-MP datasets may also be noisy. An exploratory
+confident-learning diagnosis on the training partitions of seven iPro-MP
+datasets, with out-of-fold scores of the classical models, flagged 8.5\% to
+13.9\% of the negatives and 12.7\% to 23.6\% of the positives as suspect in
+the four datasets with the lowest MCC, against at most 2.0\% and 5.1\% in three
+datasets with high MCC; intergenic negatives were over-represented among the
+suspect negatives. This pattern is consistent with unannotated promoters among
+intergenic negatives and with noisy positives limiting the attainable MCC, but
+the diagnosis cannot separate label noise from a weak model, and no test
+partition was read.
 
 Organism identity is a further threat that a name cannot rule out. The Bhandari
 file designated as plant contains mouse promoters, and the plant set described
@@ -213,6 +95,66 @@ rests on the source designation. Published values are compared
 only under the comparability stated in
 Section~\ref{sec:protocol-data-conditions}. How much such errors change model
 rankings has not yet been measured.
+
+\subsection{Internal Validity: Leakage and Dependence}
+
+Every confirmatory dataset is split by homology partitioning, with whole
+homology groups assigned to the test partition and to the inner folds
+(Section~\ref{sec:protocol-integrity}), so near-identical sequences do not
+cross the test boundary or the inner folds. The exact-sequence and
+Hamming-distance audits that preceded this design were run on the earlier
+scope. Homology more distant than the similarity threshold of the partitioning
+is not captured and remains a possible source of dependence.
+
+Datasets of the same strain or species are not independent observations. The
+dependency clusters, not the datasets, are the units of cross-dataset
+inference, and the links that remain between clusters are removed record by
+record from every pre-training pool through the cross-dataset exclusion list
+(Section~\ref{sec:methods-dataset-scope}).
+
+The released iPro-MP model adds a dependency of a different kind. In the 23
+iPro-MP datasets, 80.3\% of the test records are records of the released
+iPro-MP training data. A score of the released model on these test sets would
+measure recall of its training data rather than prediction. The published
+iPro-MP values are therefore not comparable with the estimates of this thesis,
+the released weights are not evaluated on these test sets, and the external
+baselines are trained from scratch on the partitions of this thesis.
+
+\subsection{External Validity}
+
+Additional threats include class imbalance, organism-specific signals,
+fixed-window assumptions, heterogeneous source definitions, and differences
+between original and reproduced baselines. Every input is a fixed window of
+81~bp or 251~bp around the annotated TSS, so the results do not extend to
+promoter elements outside these windows or to genome-wide scanning. The
+eukaryotic results rest on five CNNProm datasets and are descriptive. CNNProm
+is a reimplementation used with its published architecture and no search,
+whereas the tuned CapsProm is selected by search
+(Section~\ref{sec:protocol-integrity}); an advantage of the tuned CapsProm
+over CNNProm may therefore partly reflect the search.
+
+\subsection{Statistical Conclusion Validity}
+
+Cross-dataset tests use dependency clusters as units: the 36 prokaryotic
+datasets form 24 clusters, and the five eukaryotic datasets form three, fewer
+than the ten that cluster-level tests require
+(Section~\ref{sec:methods-dataset-scope}). The number of clusters, not of
+datasets or sequences, therefore bounds the precision of these tests.
+Multiplicity is controlled by Holm correction within each family fixed before
+test access (Section~\ref{sec:protocol-statistics}).
+
+\subsection{Audits of the Earlier Scope}
+
+The audits of the earlier scope found that the released partitions of the 26
+CDBProm, CNNProm, and GraphPro datasets shared sequences between training and
+test, that about half of the historical Bhandari test rows occurred as
+sequences in training, that GraphPro class files associated each class with one
+strand and contained sequences with both labels, and that the released Human
+and Mouse class folders differed by about ten percentage points in GC content.
+They show that leakage-free partitions may still encode an invalid supervised
+target, and they are the reason GraphPro and the Bhandari collections stay
+outside the confirmatory scope. Their interpretation is given in
+Appendix~\ref{app:historical-audit-interpretation}.
 
 \section{Interpretability and Uncertainty}\label{sec:discussion-interpretability}
 

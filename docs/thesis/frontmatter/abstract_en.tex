@@ -7,13 +7,17 @@ sequences, with emphasis on capsule-based architectures and representations
 derived from physicochemical properties. The research builds on the qualification
 stage, including the CapsProm model and the physicochemical-feature study, and
 reorganizes these contributions into a reproducible experimental protocol. The
-work considers source-defined datasets derived from CNNProm, GraphPro, Bhandari et
-al., and CDBProm, normalized to 81 bp windows around the transcription start
-site. Unlike the other sources, the Bhandari data provide promoter sequences
-only; their use is therefore restricted to explicitly labeled control
-experiments with synthetic non-promoters. Experiments will be executed with
-explicit provenance control, formal experiment specification, and thesis-ready
-results generated from the reproducible protocol.
+eligible scope comprises 36 prokaryotic datasets of 81-bp windows around the
+transcription start site, from CNNProm, CDBProm, and iPro-MP, and five
+eukaryotic CNNProm datasets of 251-bp windows. Each prokaryotic dataset is used
+in two variants: the published dataset, with the source-provided negatives, and
+a reconstructed dataset, with genomic GC-matched negatives. Every dataset is
+split by homology partitioning, and model comparisons are tested across
+dependency clusters of related datasets under a protocol fixed before any test
+prediction. GraphPro and the Bhandari et al.\ collections are kept outside the
+confirmatory scope, because their negative classes are either unverified or
+synthetic. The thesis also contributes a procedure for verifying the identity
+of released benchmarks from evidence independent of their names.
 
 \noindent \textbf{Keywords:} bioinformatics; promoter prediction; capsule neural
 networks; machine learning; DNA sequences.

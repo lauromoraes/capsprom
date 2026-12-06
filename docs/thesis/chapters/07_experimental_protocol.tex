@@ -98,7 +98,7 @@ No. & Question & Comparison & Label \\
 6 & Does a learned or physicochemical representation change performance? & Token representations against one-hot input & Exploratory \\
 7 & Does a second input add information, and does the fusion point matter? & Fused against single-input models & Exploratory \\
 8 & Which window positions drive each model's predictions? & Substitution sensitivity of the tuned CapsProm, CNNProm, and the parameter-matched CNN & Exploratory \\
-9 & Does training data from other organisms help beyond the target's own data? & Cross-organism transfer against local training & Confirmatory (primary) \\
+9 & With pre-training on other organisms and fine-tuning on the target, does the tuned CapsProm outperform CNNProm? & Tuned CapsProm against CNNProm, both pre-trained and fine-tuned & Confirmatory (primary) \\
 10 & Does a pretrained model hold on an organism cluster absent from training? & Leave-one-cluster-out evaluation & Confirmatory (secondary) \\
 11 & Does one architecture serve every organism? & Global CapsProm against a tuned global CNN and CNNProm & Confirmatory (global) \\
 12 & Does a model trained on one study hold on another study of the same organism? & Cross-study scoring & Exploratory \\
@@ -114,7 +114,9 @@ other dependency cluster, after the records that resemble the target cluster
 are removed (panel~A). Only the architecture, never a sample or weight from the
 target, passes into pre-training. Fine-tuning and local training then follow
 one recipe on the target's training partition (panel~B), so that
-Experiment~9 isolates the contribution of the other organisms' data. The same
+Experiment~9 compares the tuned CapsProm with CNNProm when both are
+pre-trained and fine-tuned; local training of each model is reported
+descriptively for reference. The same
 pretrained checkpoint, scored without any fitting on the target, gives the
 leave-one-cluster-out evaluation of Experiment~10 (panel~C). Because the
 architecture of the tuned CapsProm was selected on the target's inner folds,
@@ -127,13 +129,13 @@ independently of the target.
 
 Each dataset is audited for ACGT-only sequences, class counts, exact
 duplicates, conflicting labels, normalized partition overlap, and available
-source groups. Immediately after cropping and before partitioning, every
+source groups. After the length filter and before partitioning, every
 normalized sequence observed with both labels is removed in full from the
 positive and negative classes. No label is inferred or preferred. Repeated
 same-label identities are collapsed to one row, ACGT-only filtering is applied,
-and unique exact-sequence groups are assigned deterministically to train or
-test. A filtering manifest records, for each dataset, the number of rows
-entering, removed from, and remaining after cropping, collision removal,
+and the remaining sequences are passed to homology partitioning, which keeps
+every copy of an identical sequence in one group. A filtering record lists, for each dataset, the number of rows
+entering, removed from, and remaining after the length filter, collision removal,
 within-class deduplication, ACGT-only filtering, and partitioning. The
 partitions of the published datasets are not reused: every confirmatory dataset
 is split by homology partitioning, with whole homology groups assigned to the
@@ -159,7 +161,7 @@ analyses are reported separately and do not replace these exact-identity criteri
 Coordinate-based reconstruction additionally requires agreement between the
 primary publication, accession version, and extracted sequence. A coordinate
 table is not accepted merely because its row count or organism label appears
-plausible. For each source, a frozen row sample is compared by position and
+plausible. For each source, a fixed row sample is compared by position and
 strand, and any sequence supplied by the publication is recreated from the
 declared reference. Failure of the accession check invalidates all derived
 windows, negatives, partitions, and results for that candidate; it is not treated
@@ -168,8 +170,11 @@ as a removable duplicate or corrected by renaming an already extracted file.
 All data-dependent preprocessing and feature selection are fitted only on the
 training partition. Hyperparameters are selected on the five inner folds
 grouped by homology, generated with seed 42, which every model of a dataset
-shares. Models in a comparison receive an explicitly comparable search budget,
-and the search follows established practice for hyperparameter
+shares. The tuned CapsProm and the classical baselines are selected by search,
+whereas CNNProm keeps its published architecture without search, so every
+comparison with CNNProm sets a tuned model against an untuned one; this
+asymmetry is a limitation of those comparisons. Where a search is run,
+it follows established practice for hyperparameter
 optimization~\citep{bischl2023hyperparameter}.
 Test outcomes are not used for feature selection, early stopping, threshold
 selection, calibration, or hyperparameter optimization.
@@ -236,22 +241,42 @@ Negative-set construction is treated as an explicit experimental factor rather
 than as an interchangeable preprocessing choice. This distinction is required
 because negative selection can materially alter both measured performance and
 the shortcuts available to a sequence classifier
-\citep{gonzalez2025negative,krutzfeldt2020impact}. Five conditions are
-predeclared. Source-provided negatives support reproduction of eligible source
-studies. Genomic GC-matched negatives pair each verified TSS with one window from
-the same assembly under frozen exclusion, identity, and GC-caliper rules.
-Deterministic mono- or dinucleotide shuffles are synthetic negatives and do not
-represent genomic non-promoters. CDS-derived negatives form a separate coding-
-background sensitivity condition. Finally, multi-negative training exposes a
-model to more than one negative family without redefining any family as ground
-truth.
+\citep{gonzalez2025negative,krutzfeldt2020impact}.
 
-In the multi-negative condition, each positive is represented once logically:
-positives receive one half of the effective batch or loss weight, and the other
-half is divided equally among the available negative families. Duplicating a
-positive once for each family is prohibited. Validation and test sets remain
-separate panels for source-provided, genomic GC-matched, shuffled, and CDS-derived negatives;
-their records are never concatenated to calculate one MCC. Consequently,
+Two negative sets carry the confirmatory comparisons. Source-provided negatives
+support reproduction of eligible source studies. Genomic GC-matched negatives
+pair each positive that has a usable mapped locus with one window from the same
+assembly and replicon, anchored on the declared transcription start index, under
+fixed exclusion, identity, and GC-caliper rules; independent verification of the
+anchor is recorded for each record rather than required of it. A third set
+exists by inheritance: the eukaryotic source collections supply gene fragments
+taken after the first exon, under one rule for all five datasets. Because their
+positives are promoter windows and these negatives are gene-body windows, the
+class contrast there also separates gene body from promoter region, and in
+mammals CpG-island composition from gene-body composition. That confound is
+measured by transcript-fraction and composition references reported beside every
+model rather than removed by construction.
+
+Two further sets are sensitivities of limited scope rather than alternatives of
+equal standing. Deterministic mono- or dinucleotide shuffles are synthetic
+negatives, do not represent genomic non-promoters, and enter the definitive
+comparisons only where the source design is itself a shuffle. CDS-derived
+negatives ask whether a model separates promoters from coding sequence;
+non-overlapping coding capacity restricts them to the few datasets whose TSS
+inventories leave enough of it, so for the remaining datasets coding status is
+handled at evaluation instead, through a coding-fraction reference and coding
+and non-coding strata reported beside every model.
+
+Multi-negative training, in which a model sees more than one negative family
+without any family being redefined as ground truth, is declared but not
+scheduled: no training contract of the present scope authorizes it. Where it is
+used, each positive is represented once logically, positives receive one half of
+the effective batch or loss weight, and the other half is divided equally among
+the available negative families; duplicating a positive once for each family is
+prohibited.
+
+Validation and test sets remain separate panels, one per negative set, and their
+records are never concatenated to calculate one MCC. Consequently,
 paired prediction-level comparisons are made only within an identical test
 panel. Effects across negative-set types are summarized by dataset and seed and
 then by the dependency clusters defined in
@@ -262,12 +287,7 @@ clusters.
 All sequences connected by a TSS, positive identity, source experiment,
 positive--negative pair, shuffle parent, or near-sequence component share one
 global partition group across negative-set types. Negative construction and its
-parameters use no held-out outcomes. Before real generation or training, the
-protocol requires completion of the GraphPro source audit, validation of the
-statistical aggregation fixtures, a coordinate-and-assembly feasibility
-inventory, and prospective freezing of one small pilot dataset. Thus the
-current protocol defines the comparisons but does not yet authorize their
-execution.
+parameters use no held-out outcomes.
 
 \section{Replication and Prediction Protocol}\label{sec:protocol-replication}
 
@@ -296,7 +316,7 @@ Every test record receives a positive-class score $f(\Phi(x);\boldsymbol{\theta}
 prediction $\hat y$ (Equations~\eqref{eq:bg-score} and~\eqref{eq:bg-decision}).
 The primary decision threshold is $t^{\star}=0.5$. A threshold selected exclusively from
 out-of-fold training predictions may be reported as a secondary analysis but is
-frozen before test evaluation. Sigmoid or isotonic calibration is likewise fit
+fixed before test evaluation. Sigmoid or isotonic calibration is likewise fit
 only from training-derived out-of-fold predictions; raw and calibrated models
 are treated as separate conditions fixed before test evaluation.
 
@@ -362,7 +382,7 @@ biological-group indices to every model and seed and recomputes the complete
 seed-aggregated effect. Paired randomization and McNemar's exact test may be
 reported per seed as secondary analyses of prediction disagreement.
 
-Before cross-dataset inference, a dependency manifest records source,
+Before cross-dataset inference, a dependency record lists source,
 organism, biological domain, derivation lineage, negative-generation method,
 and a justified dependency-cluster identifier. Related datasets derived from
 the same source pool contribute one cluster-level median effect, preventing
@@ -380,7 +400,7 @@ interpreted as biological importance.
 
 \section{Reproducibility and Reporting}\label{sec:protocol-controls}
 
-Each MLflow run records the protocol version, dataset and fold-manifest hashes,
+Each MLflow run records the protocol version, dataset and fold-assignment hashes,
 feature and model definitions, seed, software and hardware metadata, row-level
 test predictions, effectiveness and calibration outcomes, timing and memory
 measurements, resampling seeds, comparison outputs, and fitted artifacts.
@@ -405,14 +425,14 @@ from different configurations, and no change was motivated by test outcomes.
 
 Three findings about the data changed the scope of the protocol. First, the
 earlier processed Bhandari split placed about half of its test rows in training
-(Section~\ref{sec:results-validation}); it was replaced by a deduplicated split
+(Appendix~\ref{app:historical-audits}); it was replaced by a deduplicated split
 and is kept only for provenance. Second, the published partitions of the other
 sources did not satisfy the integrity criteria of
 Section~\ref{sec:protocol-integrity}, so every dataset was re-split by homology
 partitioning. Third, GraphPro showed class--strand confounding, contradictory
 raw labels, and an organism-mapping error, and was removed from the
 confirmatory scope; the classical comparison obtained on the earlier scope that
-included it is reported as historical (Section~\ref{sec:results-baselines}).
+included it is reported as historical (Appendix~\ref{app:historical-baselines}).
 The reconstructed datasets were added so that conclusions do not depend only on
 released files whose organism identity can be wrong, as the verification of the
 Bhandari collections showed (Section~\ref{sec:methods-data-acquisition}).

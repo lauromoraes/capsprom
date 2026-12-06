@@ -1,16 +1,71 @@
 \chapter{Background}\label{chap:background}
 
-\section{Genomic Functional Annotation}\label{sec:bg-functional-annotation}
+This chapter gives the biological and computational background that the rest
+of the thesis assumes. Section~\ref{sec:bg-promoters} describes promoters in
+the three domains of life whose data the thesis uses;
+Section~\ref{sec:bg-ml-dna} fixes the classification problem, the evaluation
+vocabulary, and the convolutional networks used as baselines; and
+Section~\ref{sec:bg-capsules} introduces capsule networks, the model family
+the thesis studies.
+
+\section{Promoters and Transcription Initiation}\label{sec:bg-promoters}
+\label{sec:bg-functional-annotation}
 
 Functional annotation assigns biological meaning to genomic regions. In this
-thesis, the relevant annotation target is the promoter region, a regulatory DNA
-region involved in transcription initiation.
+thesis, the annotation target is the promoter: the DNA region where RNA
+polymerase binds and starts transcribing a gene. The first transcribed base is
+the transcription start site (TSS), numbered $+1$; positions upstream of it
+are negative and positions downstream positive, with no position zero. The TSS
+is the coordinate reference for every window used in this thesis, so a window
+written $-60$ to $+20$ spans 60~bp upstream of the TSS, the TSS itself, and
+20~bp downstream.
 
-\section{Promoter Regions and Transcription Start Sites}\label{sec:bg-promoters}
+\subsection{Bacterial Promoters}\label{sec:bg-bacterial-promoters}
 
-A promoter region is commonly described relative to the transcription start site
-(TSS). The TSS provides a coordinate reference for extracting fixed-length DNA
-windows and comparing promoter sequence patterns across organisms and datasets.
+In bacteria, a single RNA polymerase recognizes promoters with the help of a
+detachable $\sigma$ subunit. The housekeeping factor, $\sigma^{70}$ in
+\textit{Escherichia coli}, contacts two hexamers centered near positions $-35$
+and $-10$, with consensus sequences TTGACA and TATAAT, separated by a spacer
+of about 17~bp; promoters with spacers between 15 and 19~bp remain
+functional~\citep{browning2004regulation}. Few natural promoters match either
+consensus exactly, so the signal is a weak, degenerate pattern at a roughly
+fixed spacing rather than an exact word. Additional elements modulate
+initiation: an extended $-10$ motif just upstream of the $-10$ hexamer, an
+AT-rich UP element upstream of the $-35$ hexamer, and binding sites of
+activators and repressors~\citep{browning2004regulation}. Alternative $\sigma$
+factors recognize different promoter sequences. An 81-bp window from $-60$ to
+$+20$ therefore covers the core elements and the start of the transcript, but
+not every regulatory site.
+
+\subsection{Archaeal Promoters}\label{sec:bg-archaeal-promoters}
+
+Archaea are prokaryotes, but their transcription machinery resembles that of
+eukaryotes. Their RNA polymerase is recruited by a TATA-binding protein, which
+binds an AT-rich TATA box about 25~bp upstream of the TSS, and by
+transcription factor~B, which binds the adjacent B recognition element (BRE)
+immediately upstream of the TATA box~\citep{gehring2016transcription}.
+Archaeal promoters thus share the window length and the TSS anchor of
+bacterial promoters but not their sequence elements, which matters when data
+from both groups are combined as prokaryotic datasets.
+
+\subsection{Eukaryotic Core Promoters}\label{sec:bg-eukaryotic-promoters}
+
+In eukaryotes, the core promoter is the region of about $-50$ to $+50$ where
+RNA polymerase~II and the general transcription factors assemble. Its best
+known elements are the TATA box, about 30~bp upstream of the TSS, and the
+initiator (Inr), which overlaps the TSS; CpG islands are common in vertebrate
+promoters, and most promoters lack a TATA
+box~\citep{haberle2018eukaryotic}. This is why eukaryotic promoter collections
+distinguish TATA and non-TATA promoters, and why their windows are longer: the
+eukaryotic datasets of this thesis use 251~bp, from $-200$ to $+50$.
+
+\subsection{Strand Orientation}\label{sec:bg-strand}
+
+DNA is double-stranded, and promoters occur on both strands. A promoter read on
+one strand appears as its reverse complement on the other, so a window is
+always extracted in the orientation of the transcript. A network can share
+parameters between the two orientations~\citep{shrikumar2017reverse} or be made
+reverse-complement equivariant by construction~\citep{mallet2021reverse}.
 
 \section{Machine Learning for DNA Sequences}\label{sec:bg-ml-dna}
 
@@ -20,15 +75,6 @@ frequency vectors, learned embeddings, and physicochemical-property mappings.
 For neural-network models, this thesis adopts the standard view of learned
 representations, model functions, and trainable parameters described in the
 deep-learning literature~\citep{goodfellow2016deep}.
-
-Two properties of genomic data shape these models and their evaluation. DNA is
-double-stranded, so a promoter read on one strand appears as its reverse
-complement on the other; a network can share parameters between the two
-orientations~\citep{shrikumar2017reverse} or be made reverse-complement
-equivariant by construction~\citep{mallet2021reverse}. Genomic examples are
-also rarely independent: related sequences, shared genomic context, and
-dataset construction choices can leak information between training and test
-data and inflate reported performance~\citep{whalen2022navigating}.
 
 \subsection{Problem Formulation}\label{sec:bg-formulation}
 
@@ -79,17 +125,112 @@ Chapter~\ref{chap:experimental-protocol}. The score is a probability estimate
 only for models that produce one; for capsule networks it is a relative
 capsule score (Chapter~\ref{chap:models}).
 
+\subsection{Supervised Learning and Evaluation}\label{sec:bg-evaluation}
+
+The parameters $\boldsymbol{\theta}$ are learned from a training set, and the
+quality of $h$ is estimated on a test set that plays no part in learning.
+Settings that are not learned, such as the number of filters or the learning
+rate, are hyperparameters. They are chosen by comparing candidate settings on
+validation data split off from the training set; in cross-validation
+the training set is divided into folds, and each fold serves once as
+validation data for a model trained on the others~\citep{goodfellow2016deep}.
+Any use of the test set for such choices makes its estimate optimistic. The
+same happens when examples are not independent: related sequences, shared
+genomic context, and dataset construction choices can leak information between
+training and test data and inflate reported
+performance~\citep{whalen2022navigating}. Chapter~\ref{chap:experimental-protocol}
+describes how this thesis keeps related sequences in one partition.
+
+On the test set, the decisions $\hat y$ are counted against the labels as true
+positives $\mathrm{TP}$, true negatives $\mathrm{TN}$, false positives
+$\mathrm{FP}$, and false negatives $\mathrm{FN}$. Accuracy, the fraction of
+correct decisions, is misleading when one class is much larger than the other:
+a model that calls every window a non-promoter is accurate on a set with few
+promoters. The Matthews correlation coefficient,
+\begin{equation}
+  \operatorname{MCC}=
+  \frac{\mathrm{TP}\cdot\mathrm{TN}-\mathrm{FP}\cdot\mathrm{FN}}
+  {\sqrt{(\mathrm{TP}+\mathrm{FP})(\mathrm{TP}+\mathrm{FN})(\mathrm{TN}+\mathrm{FP})(\mathrm{TN}+\mathrm{FN})}},
+  \label{eq:bg-mcc}
+\end{equation}
+uses all four counts and is high only when both classes are predicted
+well~\citep{chicco2020advantages}. It ranges from $-1$ to $1$, and $0$
+corresponds to a prediction no better than chance. It is the primary outcome of
+this thesis (Section~\ref{sec:protocol-metrics}).
+
+\subsection{Convolutional Networks for DNA}\label{sec:bg-cnn}
+
+A convolutional neural network (CNN) applied to DNA reads the one-hot matrix
+of a sequence (Section~\ref{sec:features-onehot}) with filters that slide along
+the sequence. A filter spanning a few bases holds one weight per nucleotide and
+position, so its response at each position measures how well
+the bases it covers match a pattern; after a nonlinearity such as the rectified linear unit
+(ReLU), a trained filter behaves as a detector of a sequence motif, and pooling
+summarizes where along the sequence it fired~\citep{alipanahi2015predicting}.
+Stacking such layers lets later filters combine motifs found by earlier ones.
+CNNProm, the convolutional baseline of this thesis, applies this design to
+promoter windows~\citep{umarov2017recognition}. A CNN records whether and
+roughly where each motif occurs, but each unit is a scalar, and the network
+has no explicit representation of how the detected motifs are arranged with
+respect to one another.
+
 \section{Capsule Neural Networks}\label{sec:bg-capsules}
 
-Capsule neural networks represent groups of features as vectors or matrices and
-use routing mechanisms to model part-whole relationships. In dynamic routing,
-each lower-level capsule produces a prediction vector for every higher-level
-capsule, and coupling coefficients are refined iteratively by the agreement
-between these predictions~\citep{sabour2017dynamic}. In matrix capsules, each
-capsule has a $4\times4$ pose matrix, the predictions are called votes, and the
+Capsule neural networks replace scalar units with vectors, called capsules,
+and use routing mechanisms to model part--whole
+relationships~\citep{sabour2017dynamic}. The length of a capsule, between 0
+and 1, encodes the probability that the entity it represents is present, and
+its orientation encodes properties of that entity. In a promoter, the parts
+could be sequence elements such as the $-35$ and $-10$ hexamers and the whole
+the promoter they form; whether capsules capture such a relation in practice
+is what this thesis measures. The equations below describe one input, so the
+example index is omitted and $i$ and $j$ index capsules.
+
+A layer of primary capsules $\mathbf{u}_i$ is computed from convolutional
+features. Each primary capsule produces, for every capsule $j$ of the next
+layer, a prediction vector (vote)
+$\hat{\mathbf{u}}_{j\mid i}=\mathbf{W}_{ij}\mathbf{u}_i$, where
+$\mathbf{W}_{ij}$ is a learned matrix. The input of capsule $j$ is the
+weighted sum of its votes, and its output is that sum shortened by the squash
+function:
+\begin{equation}
+  \mathbf{s}_j=\sum_i c_{ij}\,\hat{\mathbf{u}}_{j\mid i},
+  \qquad
+  \mathbf{v}_j=\frac{\lVert\mathbf{s}_j\rVert^2}{1+\lVert\mathbf{s}_j\rVert^2}\,
+  \frac{\mathbf{s}_j}{\lVert\mathbf{s}_j\rVert},
+  \label{eq:bg-squash}
+\end{equation}
+which keeps the direction of $\mathbf{s}_j$ and maps its length into $[0,1)$.
+The coupling coefficients $c_{ij}$ are set by dynamic routing (routing by
+agreement). Starting from logits $b_{ij}=0$, each of $n_{\mathrm{iter}}$
+iterations computes
+\begin{equation}
+  c_{ij}=\frac{\exp(b_{ij})}{\sum_{k}\exp(b_{ik})},
+  \qquad
+  b_{ij}\leftarrow b_{ij}+\hat{\mathbf{u}}_{j\mid i}\cdot\mathbf{v}_j,
+  \label{eq:bg-routing}
+\end{equation}
+so that a primary capsule sends more of its output to the capsules whose
+output agrees with its vote. When the upper layer has one class capsule per
+class, the length $\lVert\mathbf{v}_{y'}\rVert$ is the evidence for class
+$y'\in\mathcal{Y}$. Training minimizes the margin loss
+\begin{equation}
+  \mathcal{L}_{\mathrm{margin}}=\sum_{y'\in\mathcal{Y}}
+  T_{y'}\max\bigl(0,\,m^{+}-\lVert\mathbf{v}_{y'}\rVert\bigr)^2
+  +\beta\,(1-T_{y'})\max\bigl(0,\,\lVert\mathbf{v}_{y'}\rVert-m^{-}\bigr)^2,
+  \label{eq:bg-margin-loss}
+\end{equation}
+where $T_{y'}=1$ for the true class and $0$ otherwise, $m^{+}$ and $m^{-}$ are
+the target lengths for the present and absent classes, and $\beta$
+down-weights the second term~\citep{sabour2017dynamic}. An optional
+reconstruction decoder rebuilds the input from the class capsules and adds its
+error, weighted by $\beta_{\mathrm{rec}}$, to the loss as a regularizer.
+
+Later work changed how votes are assigned. In matrix capsules, each capsule
+has a $4\times4$ pose matrix, the predictions are called votes, and the
 assignment of votes to higher-level capsules is updated by
 expectation--maximization, which fits a Gaussian cluster of votes for each
 higher-level capsule~\citep{hinton2018matrix}. Self-attention routing computes the
 coupling coefficients in a single, non-iterative step~\citep{mazzia2021efficient}. This thesis studies
 whether this modeling principle can contribute to promoter sequence
-classification.
+classification; Chapter~\ref{chap:models} describes the architecture used.

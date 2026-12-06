@@ -78,8 +78,9 @@ panel(64, 272, "A", "Grouping rule and record-level exclusion", width=PW)
 
 box(18, 96, 120, 66, "36 datasets", ["prokaryotic", "81 bp"], fill=L_TEAL, stroke=TEAL)
 data_flow([(138, 129), (166, 129)])
-box(166, 96, 236, 66, "Rule declared a priori", ["same strain or species → same cluster,",
-                                                   "fixed before counting links"])
+box(166, 96, 236, 66, "Grouping rule", ["CNNProm, CDBProm: shared pool or overlap",
+                                          "iPro-MP: joins only by strain or species",
+                                          "declared before counting links"])
 data_flow([(402, 129), (430, 129)])
 box(430, 96, 192, 66, "24 clusters", ["30 primary targets", "6 sensitivity collections"],
     fill=L_TEAL, stroke=TEAL)

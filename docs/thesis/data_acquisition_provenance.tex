@@ -1,5 +1,5 @@
 % !TEX root = main.tex
-\subsection{Data acquisition and provenance}\label{sec:methods-data-acquisition}
+\section{Data Acquisition and Provenance}\label{sec:methods-data-acquisition}
 
 A comparison between learning methods is only as interpretable as the data on
 which it is made. Promoter benchmarks are distributed as files in code
@@ -50,12 +50,11 @@ acquisition date is therefore reported as unknown, and it is not inferred from
 file-system metadata. Their origin was instead established by evidence. The
 preparation pipeline was executed again on the newly acquired files, under the
 original rules and random seed. It reproduced, bit for bit, the model-ready
-training and test partitions of all eighteen confirmatory datasets, and of
+training and test partitions of the eighteen datasets of the earlier harmonized scope, and of
 seven of the eight GraphPro datasets, which are retained only for exploratory
 use. In the remaining GraphPro dataset, a correction of the organism name
 changed the seed from which its partition is derived; the same examples were
-recovered, assigned differently between partitions. The confirmatory results
-are thus linked to identified upstream releases without being recomputed.
+recovered, assigned differently between partitions.
 
 \paragraph{Observed properties of the releases.}
 The acquisition exposed release characteristics that are relevant for

@@ -21,7 +21,8 @@ the thesis uses. Internal codes never appear in the thesis text (see `AGENTS.md`
 
 | Concept | Thesis term | Notes |
 | --- | --- | --- |
-| Capsule model of Moraes et al. (2022, `moraes2022capsprom`) as published | CapsProm (reference architecture) | Cite at first use; "CapsProm" alone means this architecture |
+| Basic CapsProm of this thesis, with two class capsules (non-promoter and promoter) | CapsProm (reference architecture) | "CapsProm" alone means this architecture (owner decision, 2026-12-05) |
+| Capsule model of Moraes et al. (2022, `moraes2022capsprom`) as published, with one class capsule | published single-capsule CapsProm | Cite at first use; never "CapsProm-1C" in the thesis |
 | CapsProm after per-dataset hyperparameter search | tuned CapsProm | |
 | One CapsProm configuration for every organism | global CapsProm | |
 | CNN of Umarov and Solovyev (2017) | CNNProm | State once that every CNNProm result is from this project's reimplementation, trained under the common protocol; "published CNNProm results" only for numbers taken from the paper |

@@ -1,15 +1,65 @@
 \chapter{Related Work}\label{chap:related-work}
 
+This chapter reviews the work on which the thesis builds and against which its
+choices are made. Section~\ref{sec:rw-classical} covers methods based on
+sequence motifs and hand-crafted features; Section~\ref{sec:rw-cnnprom}, deep
+models for promoter prediction, including the baselines of this thesis;
+Section~\ref{sec:rw-residual}, residual networks on promoter sequences;
+Section~\ref{sec:rw-capsprom}, capsule networks on biological sequences and the
+earlier CapsProm work; and Section~\ref{sec:rw-evaluation}, the evaluation
+practices that shape the protocol of Chapter~\ref{chap:experimental-protocol}.
+Section~\ref{sec:rw-positioning} states the gap the thesis addresses.
+
 \section{Classical Promoter Prediction Methods}\label{sec:rw-classical}
 
-This section will review traditional promoter prediction approaches and machine
-learning baselines used in genomic sequence classification.
+The oldest approach to promoter recognition scores a sequence against a model
+of its binding sites. A position weight matrix assigns a score to each
+nucleotide at each position of a site, and the sum of these scores over a
+candidate window measures how well it matches~\citep{stormo2000dna}. For
+bacterial $\sigma^{70}$ promoters, the $-35$ and $-10$ hexamers and the spacer
+between them (Section~\ref{sec:bg-bacterial-promoters}) define such a model.
+Because natural promoters match the consensus only loosely, these scores
+separate promoters from background sequence imperfectly.
 
-\section{CNNProm and Deep Promoter Prediction}\label{sec:rw-cnnprom}
+Machine learning methods replaced fixed site models with features computed from
+the whole window and a trained classifier. Composition features, such as
+$k$-mer frequencies, and features that add sequence-order information from
+physicochemical properties of oligonucleotides, such as pseudo $k$-tuple
+nucleotide composition~\citep{chen2014pseknc,chen2015psekncgeneral}, are
+combined with support vector machines or random forests; iPromoter-2L, for
+example, uses such features to identify promoters and their $\sigma$-factor
+type~\citep{liu2018ipromoter2l}. Earlier work by the author showed that
+dinucleotide and trinucleotide physicochemical properties can be used as
+real-valued features for promoter
+classification~\citep{moraes2023physicochemical}. The classical baselines of
+this thesis, logistic regression and XGBoost on $k$-mer and GC features, belong
+to this family (Chapter~\ref{chap:feature-engineering}).
 
-CNNProm is an important baseline for this thesis because the earlier published
-CapsProm-1C study evaluated capsule networks against CNNProm-style
-convolutional models.
+\section{Deep Promoter Prediction}\label{sec:rw-cnnprom}
+\label{sec:rw-graphpro}\label{sec:rw-transformer-promoters}
+
+Deep networks learn their features from the sequence itself. CNNProm applied
+convolutional networks to promoter windows of bacteria, plants, and mammals and
+released the datasets that several later studies, including this thesis,
+reuse~\citep{umarov2017recognition}; it is the convolutional baseline of this
+thesis. DeePromoter combined convolutional and recurrent layers for human and
+mouse promoters and drew attention to how the negative set is
+built~\citep{oubounyt2019deepromoter}. Promotech is a general recognizer of
+bacterial promoters trained on several species~\citep{chevezguardado2021promotech}.
+GraphPro represents promoter sequences as graphs for a graph neural network and
+covers several bacterial and eukaryotic
+species~\citep{zhang2024graphpro}; its released bacterial datasets are
+examined in Chapter~\ref{chap:materials-methods}.
+
+Transformer models pretrained on genomes add contextual representations.
+DNABERT adapts the BERT language model to DNA, with overlapping $k$-mers as
+tokens~\citep{ji2021dnabert}, and DNABERT-2 extends pretraining to many
+species~\citep{zhou2024dnabert2}. iPro-MP fine-tunes a BERT-based model to
+predict promoters of multiple prokaryotes~\citep{su2025ipro}; its datasets form
+the largest part of the prokaryotic scope of this thesis. Such models can serve
+as sources of sequence embeddings or as end-to-end classifiers, and this thesis
+uses both roles (Chapters~\ref{chap:feature-engineering}
+and~\ref{chap:models}).
 
 \section{Residual Networks for Promoter Sequences}\label{sec:rw-residual}
 
@@ -44,31 +94,42 @@ Chapter~\ref{chap:experimental-protocol}: whether residual blocks help a
 capsule network on short promoter windows is measured with the parameter count
 reported, homology-grouped folds, and an admission rule fixed before any score.
 
-\section{GraphPro and Multi-Species Promoter Prediction}\label{sec:rw-graphpro}
+\section{Capsule Networks for Biological Sequences}\label{sec:rw-capsprom}
+\label{sec:rw-physicochemical}
 
-GraphPro motivates the inclusion of multi-species promoter datasets and feature
-families that combine sequence composition, physicochemical information, and
-learned representations.
+Capsule networks (Section~\ref{sec:bg-capsules}) have been applied to
+biological sequences mainly at the protein level, for example to predict
+post-translational modification sites~\citep{wang2019capsule} and
+protein--DNA binding residues~\citep{nguyen2019iprodna}. For promoters, the
+starting point of this thesis is the published CapsProm of
+\citet{moraes2022capsprom}, a capsule network with a single class capsule,
+here called the published single-capsule CapsProm, together with the
+physicochemical-feature study cited above. With a single class capsule, the
+routing softmax has only one destination and every coupling coefficient equals
+one, so routing by agreement has no effect. The CapsProm of this thesis
+therefore uses two class capsules, one for each class, so that routing can
+distribute evidence between the non-promoter and promoter classes
+(Chapter~\ref{chap:models}).
 
-\section{Transformer-Based Promoter Models}\label{sec:rw-transformer-promoters}
+\section{Leakage and Evaluation Practice}\label{sec:rw-evaluation}
 
-Transformer-based models motivate the use of pretrained sequence representations
-and fine-tuning protocols for promoter prediction. DNA-BERT-style models are
-therefore considered both as sources of sequence embeddings and as candidate
-end-to-end classifier baselines.
+Reported performance in genomic machine learning depends on how the evaluation
+is built. Related sequences split between training and test sets, preprocessing
+fitted on all data, and nonindependent examples inflate scores, and such
+leakage affects many published studies~\citep{whalen2022navigating,kapoor2023leakage}.
+Splitting by sequence similarity rather than at random, as in homology
+partitioning, keeps related sequences in one
+partition~\citep{teufel2023graphpart,petti2022benchmark}. For promoters, the
+construction of the negative set is a further choice that changes both the
+measured performance and the shortcuts a classifier can
+exploit~\citep{gonzalez2025negative,krutzfeldt2020impact}.
 
-\section{Physicochemical Properties in DNA Classification}\label{sec:rw-physicochemical}
+\section{Positioning of This Thesis}\label{sec:rw-positioning}
 
-The prior physicochemical-property study demonstrated that dinucleotide and
-trinucleotide properties can be used as real-valued features for promoter
-classification. This thesis incorporates that direction into the unified feature
-engineering layer.
-
-\section{CapsProm and Qualification-Stage Contributions}\label{sec:rw-capsprom}
-
-The qualification text presented two prior contributions: the single-class-capsule
-network here designated CapsProm-1C~\citep{moraes2022capsprom} and the
-physicochemical-property feature study. These contributions are treated as the
-starting point for the reproducible protocol. The basic CapsProm model developed
-in this thesis instead uses two class capsules so that routing can distribute
-evidence between the non-promoter and promoter classes.
+The studies above differ in data, negative sets, splits, and metrics, so their
+reported scores cannot be compared directly, and none of the capsule studies
+compares capsules with a convolutional network under homology-aware splits,
+controlled negative sets, and inference across groups of related datasets.
+This thesis makes that comparison: it tests a tuned capsule network against
+CNNProm and a parameter-matched convolutional network under one preregistered
+protocol (Chapter~\ref{chap:experimental-protocol}).

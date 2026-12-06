@@ -4,12 +4,6 @@
 
 This thesis is organized around a reproducible experimental protocol. Each experiment is described by its data-generating source, preprocessing transformation, feature representation, model family, evaluation rule, and recorded outcomes.
 
-\input{dataset_processing_latex}
-
-\section{Reproducible Experimental Protocol}\label{sec:methods-protocol-overview}
-
-The experimental protocol separates data validation, feature construction, model training, evaluation, and reporting. Each experiment is specified formally by the configuration tuple defined in Section~\ref{sec:protocol-configuration}, which separates the dataset, the representation, the model, its learned parameters, its hyperparameter configuration, the evaluation outcomes, and the random seed.
-
 \section{Dataset Scope and Provenance}\label{sec:methods-dataset-scope}
 
 The audited inventory contains published datasets from Bhandari et al., CDBProm,
@@ -29,7 +23,10 @@ origin with encoding resources.
 Figure~\ref{fig:dataset-construction-flow} shows how every dataset in this
 scope is built. Acquisition and harmonization keep the published files
 traceable (panel~A); cleaning removes records but never crops or pads them; and
-mapping to the reference assembly verifies the TSS anchor of each record. Each
+mapping to the reference assembly confirms that each record occurs in it. The
+TSS anchor of the records was checked against an independent TSS map for 26 of
+the 36 prokaryotic datasets, with verified fractions that vary by dataset; the
+other ten have no such map, a limitation of this scope. Each
 dataset is then split by homology partitioning~\citep{teufel2023graphpart}
 (panel~B), so that no near-identical sequence crosses the test partition or the
 inner folds. Two variants of each prokaryotic dataset follow from the same
@@ -38,13 +35,31 @@ reconstructed datasets pair each positive with a genomic GC-matched negative.
 The two variants answer different questions
 (Section~\ref{sec:protocol-data-conditions}) and are never pooled.
 
+The source-provided negatives differ in construction between sources. The
+bacterial CNNProm non-promoters are fragments of protein-coding genes taken
+from the opposite strand~\citep{umarov2017recognition}. CDBProm samples its
+negatives downstream of the curated promoters~\citep{martinez2024cdbprom}.
+iPro-MP takes its positives from the Prokaryotic Promoter Database as windows
+from $-60$ to $+20$, reduced with CD-HIT at 0.8 identity, and draws twice as
+many negatives, in equal numbers from coding sequences longer than 2,000~bp and
+from convergent intergenic regions longer than 81~bp~\citep{su2025ipro}. The
+five eukaryotic CNNProm datasets share one rule: their non-promoters are gene
+fragments taken after the first exon~\citep{umarov2017recognition}. Because that
+rule is common to all five, the label does not track the construction rule
+across them, as it does across the prokaryotic sources; their class contrast
+instead separates gene body from promoter region, which
+Section~\ref{sec:protocol-negative-controls} treats as a measured confound.
+
 \input{figures/dataset_construction_flow}
 
 Datasets from the same strain or species are not independent observations.
 Figure~\ref{fig:dependency-cluster-scheme} shows the dependency clusters that
 serve as the units of cross-dataset inference
-(Section~\ref{sec:protocol-statistics}). A rule fixed before any overlap was
-counted groups the 36 prokaryotic datasets into 24 clusters (panel~A). Thirty
+(Section~\ref{sec:protocol-statistics}). CNNProm and CDBProm datasets that share
+a source pool or an observed exact or alignment overlap form one cluster, as the
+enteric datasets do. An iPro-MP collection joins such a cluster only by a strain
+or species declared shared before any overlap was counted; otherwise it forms
+its own cluster. The 36 prokaryotic datasets thus form 24 clusters (panel~A). Thirty
 datasets are primary targets; the six iPro-MP collections of organisms already
 represented by another source enter only sensitivity analyses (panel~B,
 hollow markers). Cross-dataset links that this rule leaves between clusters are
@@ -56,3 +71,85 @@ descriptive.
 \input{figures/dependency_cluster_scheme}
 
 \input{data_acquisition_provenance}
+
+\section{Harmonization and Integrity Policies}\label{sec:methods-harmonization}
+
+Let $\mathcal{S}=\{\mathrm{CDBProm},\mathrm{CNNProm},\mathrm{iPro\text{-}MP}\}$
+be the sources of the eligible scope. For a source $s\in\mathcal{S}$ and a
+dataset $d$, the labeled collection is
+$\mathcal{D}_{s,d}=\mathcal{P}_{s,d}\cup\mathcal{N}_{s,d}$, where
+$\mathcal{P}_{s,d}=\{(x_i,1)\}$ and $\mathcal{N}_{s,d}=\{(x_i,0)\}$ are the
+promoter and non-promoter examples, with $x_i\in\mathcal{X}_L$ as in
+Section~\ref{sec:bg-formulation} and $L=81$ for prokaryotic and $L=251$ for
+eukaryotic datasets.
+
+Throughout this thesis, \emph{harmonization} denotes the conversion of each
+source's files to one common record schema without altering sequence content,
+and the \emph{harmonized datasets} are the result of applying the declared
+length, collision, deduplication, and ACGT-only filters to those records. A
+record whose length differs from the window declared by its source is
+excluded, never cropped or padded. Let
+$\Sigma_{\mathrm{DNA}}=\{\mathrm{A},\mathrm{C},\mathrm{G},\mathrm{T}\}$; an
+example is retained only if $x_i\in\Sigma_{\mathrm{DNA}}^{L}$, so that all
+encodings operate over the same unambiguous alphabet.
+
+\subsection{Exact-sequence identity and correction policies}
+
+All exact-sequence checks use the uppercase nucleotide string as the identity
+key after removal of FASTA line breaks and surrounding whitespace. Four cases
+are distinguished. A \emph{same-label duplicate} is a repeated identity within
+one class; a \emph{cross-label collision} is an identity associated with both
+labels; a \emph{partition overlap} is an identity found in both training and
+test; and a \emph{generation duplicate} is an artificial repetition introduced
+by a preprocessing execution, such as appending to an existing output file.
+These categories are reported separately because they have different causes
+and require different corrections.
+
+Generation duplicates are prevented by overwrite-only output and an
+idempotence test. Cross-label collisions are removed bilaterally as described
+below. Same-label multiplicity is then removed by retaining one occurrence of
+each normalized sequence. After ACGT-only filtering, partitioning is performed
+over the homology groups of Section~\ref{sec:methods-dataset-scope}, which keep
+every copy of an identical sequence together, rather than over source rows, so
+that no identity can occur in both training and test. A source-provided fixed
+split that violates either rule is retained only for provenance and is
+ineligible for confirmatory evaluation until rebuilt.
+
+Distinct source records can carry the same sequence. Therefore,
+before partitioning, the pipeline identifies the collision set
+$\mathcal{C}_{s,d}=\{x:(x,0)\in\mathcal{D}_{s,d}\land
+(x,1)\in\mathcal{D}_{s,d}\}$. Every occurrence of a sequence in
+$\mathcal{C}_{s,d}$ is removed from both classes. This bilateral policy avoids
+arbitrary relabeling and prevents an identical input from representing opposing
+targets. A filtering record lists, for every dataset, the row counts before
+and after collision removal, partitioning, and ACGT-only
+filtering, including the number removed at each stage.
+
+Table~\ref{tab:sequence-integrity-policies} fixes the identification and
+resolution rule for each exact-sequence integrity condition. These rules apply
+before any feature representation is fitted.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact-sequence integrity policies applied during dataset construction. Identification uses normalized sequence identity; counts and removals are recorded per class and processing stage.}
+\label{tab:sequence-integrity-policies}
+\begin{tabular}{p{0.20\textwidth}p{0.31\textwidth}p{0.39\textwidth}}
+\toprule
+Condition & Identification & Resolution policy \\
+\midrule
+Generation duplicate & Output grows when the same deterministic step is rerun & Overwrite outputs and verify idempotence \\
+Same-label duplicate & Same sequence occurs more than once with one label & Retain one normalized sequence before partitioning; preserve source counts in provenance records \\
+Cross-label collision & Same sequence occurs with labels 0 and 1 & Remove every occurrence from both classes before partitioning \\
+Partition overlap & Same sequence occurs in training and test & Rebuild using indivisible sequence groups; reject the fixed split meanwhile \\
+Invalid DNA & Length differs from the declared window or symbols fall outside $\Sigma_{\mathrm{DNA}}$ & Remove before partition assignment and record the affected class \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducible Experimental Protocol}\label{sec:methods-protocol-overview}
+
+The experimental protocol separates data validation, feature construction, model training, evaluation, and reporting. Each experiment is specified formally by the configuration tuple defined in Section~\ref{sec:protocol-configuration}, which separates the dataset, the representation, the model, its learned parameters, its hyperparameter configuration, the evaluation outcomes, and the random seed.
+
+The data scope used before the eligible scope was fixed, its preprocessing
+pipeline, and the audits that led to its replacement are described in
+Appendix~\ref{sec:methods-historical-scope}.

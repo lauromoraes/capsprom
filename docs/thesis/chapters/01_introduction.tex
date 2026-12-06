@@ -27,10 +27,35 @@ These differences motivate a reproducible experimental protocol in which preproc
 
 \section{Hypothesis}\label{sec:intro-hypothesis}
 
-The central hypothesis of this thesis is that capsule-based neural networks,
-when evaluated under a reproducible experimental protocol and combined with
-appropriate DNA representations, can capture structured sequence patterns that
-are useful for promoter region prediction.
+The central hypothesis of this thesis is that a capsule network tuned for each
+dataset, the tuned CapsProm, predicts promoters more accurately than the
+convolutional network CNNProm under the same protocol. Accuracy is measured by
+the Matthews correlation coefficient (MCC) on held-out test sets and compared
+across dependency clusters of related datasets
+(Chapter~\ref{chap:experimental-protocol}). The hypothesis is tested in two
+settings: training on the target dataset alone (Experiment~2) and
+pre-training on other organisms followed by fine-tuning on the target
+(Experiment~9). A secondary hypothesis attributes any advantage to the capsule
+layers rather than to the convolutional layers that precede them, by comparing
+the tuned CapsProm with a convolutional network of matched parameter count
+(Experiment~3).
+
+The fourteen experiments of the thesis, listed in
+Table~\ref{tab:protocol-experiments}, answer five research questions:
+\begin{enumerate}
+    \item How well do classical and published models predict promoters under a
+    leakage-controlled protocol, and does a tuned capsule network outperform
+    them (Experiments~1 to~4)?
+    \item Which components and inputs of the tuned CapsProm matter: routing,
+    token representation, a second input, and the window positions each model
+    relies on (Experiments~5 to~8)?
+    \item Do the models generalize across organisms and across studies of the
+    same organism (Experiments~9 to~12)?
+    \item Do the conclusions hold on 251-bp eukaryotic windows
+    (Experiment~13)?
+    \item How do later capsule variants and a fine-tuned DNA language model
+    compare with the tuned CapsProm (Experiment~14)?
+\end{enumerate}
 
 \section{Objectives}\label{sec:intro-objectives}
 
@@ -42,10 +67,11 @@ The specific objectives are:
 
 \begin{enumerate}
     \item Define a reproducible preprocessing and validation protocol for the active promoter datasets.
-    \item Evaluate multiple DNA sequence representations, including one-hot, k-mer, and physicochemical encodings.
-    \item Reproduce and organize baseline experiments under a unified protocol.
-    \item Develop and evaluate capsule-based architectures for promoter prediction.
-    \item Investigate extensions based on attention mechanisms, uncertainty estimation, and interpretability.
+    \item Evaluate multiple DNA sequence representations, including one-hot, k-mer, and physicochemical encodings (Experiments~6 and~7).
+    \item Reproduce and organize baseline experiments under a unified protocol (Experiments~1 and~2).
+    \item Develop and evaluate capsule-based architectures for promoter prediction (Experiments~2 to~5).
+    \item Assess generalization across organisms, studies, and window lengths (Experiments~9 to~13).
+    \item Evaluate attention-based and sparse capsule variants (Experiment~14) and characterize, by substitution sensitivity, which window positions drive each model's predictions (Experiment~8).
 \end{enumerate}
 
 \section{Thesis Organization}\label{sec:intro-organization}
