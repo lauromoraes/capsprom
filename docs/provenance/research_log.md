@@ -17952,3 +17952,42 @@ The contract's pending list keeps only the bounded release.
 - **Readout (385 accepted positives).** Signed error (argmax minus TSS): median −32 nt; quantiles 5/25/75/95 % at −35, −33, −31, −19.4; **81.6 % within 2 nt of the median**; median by spacer −32, −32, −32, −33, −33 for spacers 15 to 19; −33 on decoy rows and −32 on the others. Relative to the -10 box start the argmax sits at −20 ± 2 in most rows (mode −21, 28 %); relative to the -35 box start it spreads over 0 to 5 nt with the spacer (mode 19 %).
 - **Reading.** The agreement point is learned precisely but anchored 32 nt upstream of the TSS: it follows the TSS and the -10 box (spacer-independent), not the -35 box. The class loss fixes the geometry up to a common shift, as R-741 suspected. Read up to that constant shift, this seed would pass the G3 threshold (0.82 against 0.80); read as written it fails (0.00). For a v5: either anchor the agreement point (delta starts fixed to the box-to-TSS offsets, or a TSS term on synthetic rows), or read G3 after one shift estimated on the training rows (estimating it on the validation rows it is scored on would flatter it). Either is a gate or design change and needs a new contract.
 - **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).
+
+## R-752 · 2026-12-06 · T0 dimension readout: the smaller capsules keep validation MCC in all three datasets
+
+- **Run.** The readout of the T0 capsule-dimension search (R-697, R-698, R-747) ran on bioserver03
+  (RTX 3060) from 22:47:28Z to 23:42:28Z. The run, decide and norms all exited 0, and 90 of 90
+  fold jobs completed. The files came back to
+  `outputs/remote_snapshots/efficient_capsprom_dimension_readout_v1/` and matched
+  `logs/RETURN_SHA256SUMS_READOUT`: plan_state e69e797b…, decide 1166d088…, norms 062d1ff3…,
+  mlflow.db 3b475d38…, run log aa2661d4…, GPU check ee7915b3…. The resume row chain-t0r was
+  removed.
+- **Reading (seeds 42 to 44).** Each number is the median over seeds of the mean validation MCC
+  over five inner folds. Arm D is the dimension-study lock and arm E is the Efficient lock (R-450).
+
+  | Dataset | D | E | median D − E | params D / E |
+  |---|---|---|---|---|
+  | C. pneumoniae (CDBProm) | 0.7826 | 0.7819 | +0.0029 | 359,917 / 559,228 (0.64) |
+  | E. coli σ70 (CNNProm) | 0.7880 | 0.7749 | +0.0120 | 171,378 / 305,964 (0.56) |
+  | P. putida KT2440 (iPro-MP) | 0.3970 | 0.3833 | +0.0137 | 86,848 / 235,190 (0.37) |
+
+  Under the contract's rule (δ = 0.01), parsimony holds in all three datasets and no difference is
+  below −δ, so the screen summary is **positive**. The seeds 43 and 44 sensitivity agrees: the
+  differences are −0.0083, +0.0126 and +0.0136, all three show parsimony, and the summary is
+  positive. The C. pneumoniae difference changes sign between the two seed sets but stays within
+  δ. This is a validation-only screen on the pilot P trio. No test partition was read, and no
+  score here is a performance claim.
+- **Checks.** Seed 42 reproduces the search ledgers exactly for arm D (difference 0.0 in all three
+  datasets). For arm E it differs by at most 0.0053 (E. coli) and 0.0021 (P. putida), and by 0.0 on
+  C. pneumoniae; the E lock comes from the earlier Efficient study (R-450). Degenerate fits (best
+  validation MCC < 0.05, M-20): 0 of 15 for every arm and dataset in the refit. Every sampled
+  dimension cell of the search ledgers has rate 0.0 (21, 19 and 22 cells).
+- **Class-capsule norms.** These are medians from the best checkpoints, taken over all validation
+  rows of both labels. C. pneumoniae: lengths about 0.57 to 0.62 for both capsules and both arms,
+  with none saturated. E. coli: class-0 capsule length about 0.86 with 1.0–3.3 % of rows above 0.95
+  (D 2.5 % on all seeds, E 1.0–3.3 %), and class-1 capsule length 0.17–0.20. P. putida: class-0
+  about 0.76, class-1 about 0.44–0.48, with none saturated. D and E do not differ in norms by more
+  than the variation between seeds.
+- **Retention.** Checkpoints and the host copy of the training rows remain in the run folder. The
+  release removes them after this log entry unless the owner decides otherwise, so they await the
+  owner's decision.
