@@ -68,7 +68,15 @@ index capsules there and the section says so. Routing iterations
 `n_{\mathrm{iter}}`; margin loss with `T_{y'}`, `m^{\pm}`, down-weight `\beta`;
 reconstruction weight `\beta_{\mathrm{rec}}`; attention
 `\mathbf{Q}_{\mathrm{att}},\mathbf{K}_{\mathrm{att}},\mathbf{V}_{\mathrm{att}}`,
-`d_{\mathrm{key}}`, `n_{\mathrm{heads}}`.
+`d_{\mathrm{key}}`, `n_{\mathrm{heads}}`, head index `a=1,\dots,n_{\mathrm{heads}}`,
+projections `\mathbf{W}^{\mathrm{Q}}_a,\mathbf{W}^{\mathrm{K}}_a,\mathbf{W}^{\mathrm{V}}_a`
+and output projection `\mathbf{W}^{\mathrm{O}}`, attention weights
+`\mathbf{A}_{\mathrm{att}}` (bold upright, never the italic model `A`), model
+width `d_{\mathrm{model}}`. Convolutional and residual blocks: feature map
+`\mathbf{H}` (channels × positions) entering a block; channels `C`
+(`C_{\mathrm{in}}`, `C_{\mathrm{out}}` when they change); positions after the
+stem `L'`; residual branch `\mathcal{R}(\cdot)` (`\mathcal{F}` is kept for
+folds); projection shortcut `\operatorname{proj}(\cdot)`.
 
 Protocol and statistics (Chapters 7 and 8): experiment tuple
 `(\mathcal{D},\Phi,f,\boldsymbol{\theta},\boldsymbol{\xi},E,r)` with

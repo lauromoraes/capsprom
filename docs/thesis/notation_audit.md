@@ -130,6 +130,8 @@ resamples). They should be confirmed before the corresponding text is written.
 | reconstruction weight | $\beta_{\mathrm{rec}}=0.0005$ |
 | losses | calligraphic $\mathcal{L}$ for every loss and objective, never $L$ |
 | attention fusion | bold $\mathbf{Q}_{\mathrm{att}},\mathbf{K}_{\mathrm{att}},\mathbf{V}_{\mathrm{att}}$, key size $d_{\mathrm{key}}$, heads $n_{\mathrm{heads}}$ |
+| multi-head attention (approved 2026-12-06) | head index $a=1,\dots,n_{\mathrm{heads}}$ ($\ell$ indexes CV repetitions); projections $\mathbf{W}^{\mathrm{Q}}_a,\mathbf{W}^{\mathrm{K}}_a,\mathbf{W}^{\mathrm{V}}_a$, output projection $\mathbf{W}^{\mathrm{O}}$ (superscripts keep them apart from the capsule $\mathbf{W}_{ij}$); attention weights $\mathbf{A}_{\mathrm{att}}$ (bold upright; the italic $A$ is a compared model); model width $d_{\mathrm{model}}$ |
+| convolutional and residual blocks (approved 2026-12-06) | feature map $\mathbf{H}$ (channels × positions); channels $C$, with $C_{\mathrm{in}}$, $C_{\mathrm{out}}$ when they change; positions after the stem $L'$; residual branch $\mathcal{R}(\cdot)$ (not He et al.'s $\mathcal{F}$, which the folds $\mathcal{F}_{\ell j}$ use); projection shortcut $\operatorname{proj}(\cdot)$ |
 
 ### Training, protocol and statistics (Ch. 7, 8)
 

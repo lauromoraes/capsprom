@@ -23,7 +23,8 @@ Seen in ResNet Figs 2 and 5, SE-ResNet Fig 3, Transformer Fig 1, ViT Fig 1:
 - **An explicit merge node**: a circled plus ⊕ (ResNet, SE-ResNet) or an "Add & Norm"
   box (Transformer). The merge is never implied by two arrows touching a box.
 - **Branch labels**: F(x) on the main path output, F(x) + x after the merge, x at the
-  input. This lets the figure state the equation without the text.
+  input. This lets the figure state the equation without the text. In the thesis the
+  labels are $\mathbf{H}$, $\mathcal{R}(\mathbf{H})$ and $\mathcal{R}(\mathbf{H})+\mathbf{H}$ (§6).
 - **Activation after the merge** drawn after ⊕ when the model does so (ResNet's final
   ReLU), so the order of operations is visible.
 - **Projection shortcuts** (dimension change): ResNet draws them dotted (Fig 3). In this
@@ -62,12 +63,10 @@ SE-Net Figs 1-3:
 
 Transformer Fig 2, Bahdanau Fig 1, ViT Fig 1:
 
-- **Notation.** The papers write Q, K, V, d_k and h; the thesis writes (see the
-  proposals table in §6 for what it does not fix yet)
+- **Notation.** The papers write Q, K, V, d_k and h; the thesis writes
   $\mathbf{Q}_{\mathrm{att}}, \mathbf{K}_{\mathrm{att}}, \mathbf{V}_{\mathrm{att}}$,
-  $d_{\mathrm{key}}$ and $n_{\mathrm{heads}}$ ($h$ is the classifier). Use the thesis
-  symbols, and list any symbol you still need (head index, projection matrices) for
-  approval.
+  $d_{\mathrm{key}}$ and $n_{\mathrm{heads}}$ ($h$ is the classifier), with the head
+  index, projections and weights in the approved table of §6.
 - **Q, K, V as three labelled arrows** entering the attention block (from the same source
   for self-attention, from encoder and decoder for cross-attention, and the figure
   makes that difference visible).
@@ -120,23 +119,25 @@ Transformer Fig 1, ViT Fig 1:
   dark, e.g. `fignavy!<v>!white`), labelled "illustrative".
 - "Unmasked" goes in the panel title; a causal mask is a labelled box.
 
-### Symbols the notation does not define yet (proposals, to approve)
+### Approved symbols for these figures (2026-12-06)
 
-The thesis fixes $\mathbf{Q}_{\mathrm{att}}, \mathbf{K}_{\mathrm{att}},
-\mathbf{V}_{\mathrm{att}}, d_{\mathrm{key}}, n_{\mathrm{heads}}$ and reserves $x$
-(sequence), $h$ (classifier), $L$ (window length), $F$ (features), $C_1, C_2$. Tests
-of this skill needed, and used, the symbols below; propose them, do not adopt them
-silently:
+Fixed in `specs/academic_writing_spec.md` (Models) and `docs/thesis/notation_audit.md`;
+use them as they are:
 
-| Need | Proposal |
+| Object | Symbol |
 |---|---|
-| feature map entering a block | $\mathbf{H}$ |
-| residual branch | $\mathcal{F}(\cdot)$ |
-| channels; positions after the stem | $C$ ($C_{\mathrm{in}}, C_{\mathrm{out}}$); $L'$ |
-| projection shortcut | $\mathrm{proj}(\cdot)$ |
+| feature map entering a block | $\mathbf{H}$ (channels × positions) |
+| channels; positions after the stem | $C$ ($C_{\mathrm{in}}, C_{\mathrm{out}}$ when they change); $L'$ |
+| residual branch | $\mathcal{R}(\cdot)$, not He et al.'s $\mathcal{F}$ (folds use $\mathcal{F}_{\ell j}$) |
+| projection shortcut | $\operatorname{proj}(\cdot)$ |
+| head index | $a = 1, \dots, n_{\mathrm{heads}}$ |
+| attention projections | $\mathbf{W}^{\mathrm{Q}}_a, \mathbf{W}^{\mathrm{K}}_a, \mathbf{W}^{\mathrm{V}}_a$; output $\mathbf{W}^{\mathrm{O}}$ |
+| attention weights | $\mathbf{A}_{\mathrm{att}}$ (bold upright; italic $A$ is a compared model) |
 | model width | $d_{\mathrm{model}}$ |
-| attention projections | $\mathbf{W}^{\mathrm{Q}}, \mathbf{W}^{\mathrm{K}}, \mathbf{W}^{\mathrm{V}}, \mathbf{W}^{\mathrm{O}}$ |
-| attention weights | a symbol not used for a model elsewhere (check `notation_audit.md`) |
+
+So a residual block reads $\mathcal{R}(\mathbf{H}) + \mathbf{H}$ (identity) or
+$\mathcal{R}(\mathbf{H}) + \operatorname{proj}(\mathbf{H})$ (projection). A symbol not in
+this table or in the spec still goes to the user for approval.
 
 ## 7. Divergences
 
