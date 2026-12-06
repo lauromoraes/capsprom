@@ -16853,3 +16853,11 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Test.** `tests/test_modeling_pilot_z.py` pins the approved hash (11 tests pass on the workstation).
 - **Next.** A release that opens `training_enabled` alone on bioserver03, in the queue after the G3 refit v3 epoch stage (D5), with the run folder, links, and the dry check; it needs the owner's authorization.
 - **State.** Both gates stay closed. No dataset, split, release, or run changed. No test partition was read.
+
+## R-686 · 2026-12-05 · Label-noise pilot (pilot Z): training release drafted
+
+- **Request (project owner, 2026-12-05, "Preparar a release").** Draft the release that opens training for the approved contract (R-685).
+- **Draft.** `configs/modeling_pilot_z_v1_release_v1.yaml` (sha256 `1e03828c…`), status `drafted_awaiting_authorization`, `training_enabled` false: `check_release` refuses it until the owner authorizes it. Scope: the Z0 check job, then 315 fold jobs of Z1 to Z3 on bioserver03's RTX 3060, with the interpreter of the G3 refit v2 epoch stage (`/home/lauro/.conda/envs/capsprom-py313`) so the equivalence check compares like with like; run folder `/mnt/nupeb/dprom/modeling_pilot_z_v1`; data and the v2 run folder linked read only, the v2 plan and its two pinned readouts copied and matched; no data sent, no test row read.
+- **Queue.** Starts after the G3 refit v3 epoch stage exits with code zero (that job is third in `chain_b3.sh`, behind content-pooling stage 2 and the T0 search); a host-side waiter started at launch holds it and stops on any non-zero exit before it. The dry check (pins, 105 anchors, prepare, refusal without a release, one intergenic list) runs before the waiter starts.
+- **Test.** `tests/test_modeling_pilot_z.py` adds a release test: the scope names the approved contract hash, the release lists only `training_enabled`, and a draft is refused (12 tests pass on the workstation).
+- **State.** Nothing sent to a host, launched, or registered. No gate is open. No test partition was read.
