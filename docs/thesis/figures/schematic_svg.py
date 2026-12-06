@@ -44,11 +44,11 @@ def add(s):
     out.append(s)
 
 
-TOKEN = re.compile(r"(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|_\{[^}]+\})")
+TOKEN = re.compile(r"(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|[_^]\{[^}]+\})")
 
 
 def rich(s, size):
-    """Small inline markup: `code`, **bold**, *italic*, _{subscript}."""
+    """Small inline markup: `code`, **bold**, *italic*, _{subscript}, ^{superscript}."""
     parts, back = [], 0.0
     for tok in TOKEN.split(s):
         if not tok:
@@ -61,8 +61,8 @@ def rich(s, size):
             parts.append(f'<tspan font-weight="bold"{dy}>{html.escape(tok[2:-2])}</tspan>')
         elif tok.startswith("*"):
             parts.append(f'<tspan font-style="italic"{dy}>{html.escape(tok[1:-1])}</tspan>')
-        elif tok.startswith("_{"):
-            back = round(size * 0.28, 2)
+        elif tok[0] in "_^" and tok[1] == "{":
+            back = round(size * (0.28 if tok[0] == "_" else -0.36), 2)
             parts.append(f'<tspan dy="{back:g}" font-size="{size * 0.72:g}">{html.escape(tok[2:-1])}</tspan>')
         else:
             parts.append(f"<tspan{dy}>{html.escape(tok)}</tspan>" if dy else html.escape(tok))
@@ -79,6 +79,39 @@ def lines(x, y, rows, size=BODY, lead=LEAD, **kw):
         text(x, y + i * lead, s, size=size, **kw)
 
 
+MATH = re.compile(r"(\$[^$]*\$|[_^]\{[^{}]*\})")
+
+
+def _plain(s):
+    """$x$ italic (scalars); **x** bold upright (vectors and matrices, as mathbf in the text)."""
+    def run(t):
+        if t.startswith("$"):
+            return f'<tspan font-style="italic">{html.escape(t[1:-1])}</tspan>'
+        if t.startswith("**"):
+            return f'<tspan font-weight="bold">{html.escape(t[2:-2])}</tspan>'
+        return html.escape(t)
+    return "".join(run(t) for t in re.split(r"(\$[^$]*\$|\*\*[^*]+\*\*)", s) if t)
+
+
+def mt(x, y, s, size=BODY, color=INK, anchor="start", weight="normal", style="normal"):
+    """Math-aware text: $italic$ runs, **bold** vectors, one level of _{sub} / ^{sup}; the baseline
+    is restored after each script."""
+    parts, back = [], 0.0
+    for tok in MATH.split(s):
+        if not tok:
+            continue
+        if tok[0] in "_^" and tok[1] == "{":
+            shift = size * 0.28 if tok[0] == "_" else -size * 0.36
+            parts.append(f'<tspan dy="{shift - back:g}" font-size="{size * 0.72:g}">{_plain(tok[2:-1])}</tspan>')
+            back = shift
+        else:
+            dy = f' dy="{-back:g}"' if back else ""
+            parts.append(f"<tspan{dy}>{_plain(tok)}</tspan>")
+            back = 0.0
+    add(f'<text x="{x}" y="{y}" font-family="{TEXT}" font-size="{size}" fill="{color}" font-weight="{weight}" '
+        f'font-style="{style}" text-anchor="{anchor}">{"".join(parts)}</text>')
+
+
 def rect(x, y, w, h, fill="#FFFFFF", stroke=BOX_LINE, sw=1.0, rx=4, dash=None, extra=""):
     da = f' stroke-dasharray="{dash}"' if dash else ""
     add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" '
@@ -87,20 +120,27 @@ def rect(x, y, w, h, fill="#FFFFFF", stroke=BOX_LINE, sw=1.0, rx=4, dash=None, e
 
 def box(x, y, w, h, head, rows=(), fill="#FFFFFF", stroke=BOX_LINE, dash=None, sw=1.0, head_color=INK,
         row_color=GRAY, top=None):
-    """Box with a bold head line and centred body lines, vertically centred unless top is given."""
+    """Box with a bold head and centred body lines, vertically centred unless top is given.
+
+    `head` is one line, or a list of lines for a head that does not fit the box width.
+    """
     rect(x, y, w, h, fill=fill, stroke=stroke, dash=dash, sw=sw)
+    heads = [head] if isinstance(head, str) else list(head or [])
     n = len(rows)
-    block = HEAD + 3 + n * LEAD - 3 if head else n * LEAD
+    hblock = HEAD + (len(heads) - 1) * LEAD if heads else 0
+    block = hblock + 3 + n * LEAD - 3 if heads else n * LEAD
     y0 = y + (top if top is not None else (h - block) / 2) + HEAD * 0.8
     cx = x + w / 2
-    if head:
-        text(cx, y0, head, size=HEAD, weight="bold", anchor="middle", color=head_color)
-        y0 += HEAD + 3
+    for i, line in enumerate(heads):
+        text(cx, y0 + i * LEAD, line, size=HEAD, weight="bold", anchor="middle", color=head_color)
+    if heads:
+        y0 += hblock + 3
     for i, s in enumerate(rows):
         text(cx, y0 + i * LEAD, s, anchor="middle", color=row_color)
 
 
-MARKERS = {NAVY: "a-navy", ORANGE: "a-orange", PURPLE: "a-purple", RED: "a-red", TEAL: "a-teal", INK: "a-ink"}
+MARKERS = {NAVY: "a-navy", ORANGE: "a-orange", PURPLE: "a-purple", RED: "a-red", TEAL: "a-teal", INK: "a-ink",
+           GRAY: "a-gray"}  # gray: training-only paths
 
 
 def poly(points, color=NAVY, sw=1.3, dash=None, end=True, start=False):
@@ -164,6 +204,14 @@ def folds(x, y, prefix, color, fill, hollow=None):
 def badge(cx, cy, n, color=INK):
     add(f'<circle cx="{cx}" cy="{cy}" r="7.2" fill="{color}"/>')
     text(cx, cy + 3.8, str(n), size=BODY, anchor="middle", color="#FFFFFF", weight="bold")
+
+
+def vec(x, y, n, size, fill, horizontal=False, filled=None, stroke=TEAL):
+    """A capsule vector as n cells; `filled` cells (from the start) are shaded."""
+    for k in range(n):
+        cx, cy = (x + k * size, y) if horizontal else (x, y + k * size)
+        shade = fill if filled is None or k < filled else "#FFFFFF"
+        rect(cx, cy, size, size, fill=shade, stroke=stroke, sw=0.6, rx=0)
 
 
 def panel(y0, y1, letter, title, width=588):

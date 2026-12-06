@@ -47,4 +47,13 @@
   fig data/.style={-{Latex[length=2mm]}, draw=fignavy, line width=0.9pt},
   fig config/.style={-{Latex[length=2mm]}, draw=figpurple, line width=0.9pt, dashed},
   fig test/.style={-{Latex[length=2mm]}, draw=figred, line width=0.9pt, densely dashed},
+  % Panel letter (10 pt bold) and title (9 pt bold), the spec's type hierarchy; \fontsize
+  % because no size command gives 9 pt in the 12 pt thesis.
+  fig panel letter/.style={text=fignavy, font=\fontsize{10}{12}\selectfont\bfseries, inner sep=0pt, anchor=north west},
+  fig panel title/.style={text=fignavy, font=\fontsize{9}{11}\selectfont\bfseries, inner sep=0pt, anchor=north west},
+  % Operator node (sum, product) on a data path: write $+$ or $\times$ inside.
+  fig op/.style={circle, draw=figink, fill=white, text=figink, inner sep=0pt, minimum size=4mm,
+    font=\scriptsize, line width=0.6pt},
+  % The one box that differs between side-by-side variants; explain it in the caption.
+  fig emph/.style={draw=figink, line width=1pt},
 }

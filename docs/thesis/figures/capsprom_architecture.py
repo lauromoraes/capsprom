@@ -12,47 +12,13 @@ Capsule blocks carry a heavier teal outline so they stay distinct from scalar ma
 Usage: python capsprom_architecture.py [--check]
 """
 import ast
-import html
 import random
-import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from schematic_svg import *  # noqa: E402,F403
-
-MATH = re.compile(r"(\$[^$]*\$|[_^]\{[^{}]*\})")
-
-
-def _plain(s):
-    """$x$ italic (scalars); **x** bold upright (vectors and matrices, as mathbf in the text)."""
-    def run(t):
-        if t.startswith("$"):
-            return f'<tspan font-style="italic">{html.escape(t[1:-1])}</tspan>'
-        if t.startswith("**"):
-            return f'<tspan font-weight="bold">{html.escape(t[2:-2])}</tspan>'
-        return html.escape(t)
-    return "".join(run(t) for t in re.split(r"(\$[^$]*\$|\*\*[^*]+\*\*)", s) if t)
-
-
-def mt(x, y, s, size=BODY, color=INK, anchor="start", weight="normal", style="normal"):
-    """Text with $italic$ runs and one level of _{sub} / ^{sup}; the baseline is restored after each."""
-    parts, back = [], 0.0
-    for tok in MATH.split(s):
-        if not tok:
-            continue
-        if tok[0] in "_^" and tok[1] == "{":
-            shift = size * 0.28 if tok[0] == "_" else -size * 0.36
-            parts.append(f'<tspan dy="{shift - back:g}" font-size="{size * 0.72:g}">{_plain(tok[2:-1])}</tspan>')
-            back = shift
-        else:
-            dy = f' dy="{-back:g}"' if back else ""
-            parts.append(f"<tspan{dy}>{_plain(tok)}</tspan>")
-            back = 0.0
-    add(f'<text x="{x}" y="{y}" font-family="{TEXT}" font-size="{size}" fill="{color}" font-weight="{weight}" '
-        f'font-style="{style}" text-anchor="{anchor}">{"".join(parts)}</text>')
-
+from schematic_svg import *  # noqa: E402,F403  (helpers incl. mt() and vec())
 
 SRC = Path(__file__).resolve().parents[3] / "src" / "capsprom" / "models" / "capsprom.py"
 
@@ -110,14 +76,6 @@ def mbox(x, y, w, h, head, rows, fill="#FFFFFF", stroke=BOX_LINE, dash=None):
     text(x + w / 2, y0, head, size=HEAD, weight="bold", anchor="middle")
     for i, s in enumerate(rows):
         mt(x + w / 2, y0 + HEAD + 3 + i * LEAD, s, anchor="middle", color=GRAY)
-
-
-def vec(x, y, n, size, fill, horizontal=False, filled=None):
-    """A capsule vector as n cells; `filled` cells (from the start) are shaded."""
-    for k in range(n):
-        cx, cy = (x + k * size, y) if horizontal else (x, y + k * size)
-        shade = fill if filled is None or k < filled else "#FFFFFF"
-        rect(cx, cy, size, size, fill=shade, stroke=TEAL, sw=0.6, rx=0)
 
 
 # ---------------------------------------------------------------- legend

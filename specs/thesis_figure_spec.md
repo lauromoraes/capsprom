@@ -38,6 +38,7 @@ a figure may use the short form if the caption or a legend spells it out once.
 | canonicalization | harmonization | — |
 | strict-DNA | ACGT-only | — |
 | group-safe split, partition by group | grouped split | — |
+| exclusion ledger | cross-dataset exclusion list | exclusion list |
 | final fit | final refit | refit |
 | rule A, rule B, strategy A/C, rule C1 | the rule itself, in words (e.g. "fewest parameters within δ of the best") | — |
 | protocol v6, contract v3, manifest v5 | preregistered protocol; otherwise omit | — |
@@ -82,9 +83,12 @@ Raster images (PNG, JPG) are allowed only for inherently raster content, at
 
 ## Legibility
 
-- Minimum printed text size: 7 pt, including subscripts' base text, axis tick
-  labels, and legend entries. Body labels 7–9 pt; panel titles 9–10 pt; nothing
-  larger than the 12 pt caption text.
+- Minimum printed text size: 7 pt, including the base symbol of a subscripted
+  label, axis tick labels, and legend entries. First-level sub- and superscripts
+  print at the engine's script size (6 pt on the 8 pt `\scriptsize` of TikZ; 72 %
+  of the base in `mt()` and `rich()`); second-level scripts are not used. Body
+  labels 7–9 pt; panel titles 9–10 pt; nothing larger than the 12 pt caption
+  text.
 - TikZ: never use `transform shape` or `scale` on figures that contain text.
   When a diagram does not fit, split it into panels or simplify it.
 - SVG: one user unit is `150 mm / viewBox width`. With the helper's 640-unit
@@ -107,8 +111,9 @@ Raster images (PNG, JPG) are allowed only for inherently raster content, at
 - Math notation follows the text exactly: italic scalar variables, bold
   upright vectors and matrices (as `\mathbf`: **u**, **v**, **W**), upright
   nucleotides and operators, the same sub- and superscripts. In SVG,
-  `mt()` of `capsprom_architecture.py` writes `$x$` italic, `**x**` bold, and
-  `_{...}` / `^{...}`; `rich()` of `schematic_svg.py` cannot nest them.
+  `mt()` of `schematic_svg.py` writes `$x$` italic, `**x**` bold, and
+  `_{...}` / `^{...}`; `rich()` handles `**bold**`, `*italic*`, `` `code` ``,
+  `_{...}` and `^{...}` but cannot nest them.
 - Sentence case for labels and panel titles; no terminal periods in labels.
 
 ## Color
@@ -187,8 +192,9 @@ Those series therefore always carry a distinct marker or a direct label.
   hatching, or a direct label, so the figure reads in grayscale.
 - Text is ink, gray, or muted, never the series color; a colored mark next to
   it carries the identity.
-- At most three box fills per schematic; more categories go to direct labels
-  or small multiples, never to extra hues.
+- At most three box fills per schematic, not counting white, the panel fill,
+  and the red hatching of barriers; more categories go to direct labels or
+  small multiples, never to extra hues.
 
 ## Styles by Figure Type
 
@@ -208,7 +214,7 @@ Those series therefore always carry a distinct marker or a direct label.
   - Channels × positions for 1D maps; a sequence is never reshaped into a 2D
     grid. When a panel traces an element through the layers, block widths are
     proportional to sequence positions at one shared scale.
-  - Capsules as vectors of cells (`vec()`), with ℝ^d and ‖·‖ < 1 next to them;
+  - Capsules as vectors of cells (`vec()` of `schematic_svg.py`), with ℝ^d and ‖·‖ < 1 next to them;
     class scores as length bars; values that only illustrate are marked
     "illustrative" in the panel.
   - The reconstruction decoder and any training-only path dashed gray.
@@ -256,7 +262,10 @@ For a figure with stem `<stem>`, in `docs/thesis/figures/`:
 | `<stem>.pdf` | vector output included by LaTeX | yes, so the thesis compiles without the generator toolchain |
 | `<stem>.tex` | the complete float: placement, width, short and long caption, label | yes |
 
-TikZ figures (Template B) live in the chapter source. Chart generators read
+TikZ figures (Template B) live in the chapter source; a draft may be a standalone
+file outside the repository until the figure is accepted. Slide versions of a
+figure live with the talk, not in `docs/thesis/figures/`, and this specification
+does not govern their sizes. Chart generators read
 their inputs from versioned result files, never from MLflow directly, and the
 caption states which result set the chart shows. Generated data files and
 reports stay out of git (`AGENTS.md`).
@@ -351,7 +360,10 @@ Run with any Python 3 (standard library only) on a machine with Chrome or Edge.
 
 Styles and colors come from `docs/thesis/preamble/figure_styles.tex` (`fig box`,
 `fig output`, `fig cell`, `fig label`, `fig nuc`, `fig data`, `fig config`, …; all
-text at `\scriptsize`, 8 pt); do not define local colors or font-size overrides.
+text at `\scriptsize`, 8 pt, except `fig panel letter` (10 pt bold) and
+`fig panel title` (9 pt bold)); `fig op` draws a sum or product node and
+`fig emph` the one box that differs between side-by-side variants. Do not define
+local colors or font-size overrides.
 Wrap computed coordinates in braces, `({-4-5*(\t-1)}, 0)`, because a parenthesis
 inside a coordinate ends it early.
 
@@ -407,7 +419,7 @@ the thesis:
 
 | Figure | Change needed |
 |---|---|
-| transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, figure nomenclature, float files with continued captions, and insertion in chapters 4 and 7 done; set variables in italic and vectors in bold as in the text (now upright; `mt()` of `capsprom_architecture.py` does it); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
+| transfer protocol, dataset construction, dependency cluster scheme, model construction | Latin Modern, English, figure nomenclature, float files with continued captions, and insertion in chapters 4 and 7 done; set variables in italic and vectors in bold as in the text (now upright; `mt()` of `schematic_svg.py` does it); transfer protocol: minimum text 5.0 pt, a page-filling height, and a ✗ glyph that falls back to Segoe UI Symbol |
 | `promoter_dl_pipeline` | removed from chapter 7, where the model construction figure replaces it (it showed stratified folds and the fixed benchmark split, and printed at about 3.5 pt); rebuild on `schematic_svg.py` only if a generic overview is wanted again |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
 
