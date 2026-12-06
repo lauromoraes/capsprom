@@ -10,7 +10,8 @@ Figure~\ref{fig:model-construction-flow}B. Solid arrows show the flow of data or
 hatched barrier, the test partition; the tag marks the only scores reported as performance.
 \texttt{test(D)} is opened once, only for selected configurations, after the
 preregistered protocol was fixed. Metrics are computed per seed: MCC at threshold 0.5 (primary
-metric), AUROC, Brier score, log-loss, and ECE. Each dataset contributes the median of the
+metric), area under the ROC curve (AUROC), Brier score, log-loss, and expected calibration
+error (ECE). Each dataset contributes the median of the
 paired MCC differences over seeds; each dependency cluster, the median of its datasets. With
 at least ten clusters, a two-sided Wilcoxon test across clusters, with a cluster bootstrap CI,
 compares two models, and the Holm correction ($\alpha = 0.05$) is applied within each

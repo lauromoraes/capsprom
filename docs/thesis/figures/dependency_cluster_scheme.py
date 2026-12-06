@@ -58,9 +58,9 @@ def dot(cx, cy, src, filled=True, color=INK):
             f'stroke-linejoin="round" {paint}/>')
 
 
-def link(x1, y1, x2, y2):
-    add(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{PURPLE}" stroke-width="1.3" '
-        f'stroke-dasharray="4 2.5"/>')
+def genus_mark(x, y, letter):
+    """Shared letter on datasets of one genus in different clusters (no line: dashes are reserved)."""
+    text(x, y, letter, size=BODY, weight="bold", color=NAVY, style="italic", anchor="end")
 
 
 # ---------------------------------------------------------------- legend
@@ -69,8 +69,8 @@ for i, (name, key) in enumerate((("CNNProm", "cnn"), ("CDBProm", "cdb"), ("iPro-
     text(30 + i * 86, 24, name)
 dot(278, 20, "ipro", filled=False)
 text(288, 24, "hollow: sensitivity-only collection (not a target)")
-link(14, 42, 40, 42)
-text(46, 46, "same genus in different clusters: link handled per record, clusters not merged")
+text(14, 46, "*a*, *b*, *c*", weight="bold", color=NAVY)
+text(54, 46, "same genus in different clusters: link handled per record, clusters not merged")
 add(f'<line x1="10" y1="56" x2="630" y2="56" stroke="{PANEL_LINE}" stroke-width="1"/>')
 
 # ---------------------------------------------------------------- panel A
@@ -117,7 +117,7 @@ for k, (name, members) in enumerate(CLUSTERS):
 
 SW, SH, SG, SY = 143.5, 22, 10, 500
 chip_pos = []
-# Label sits in the empty end of the last chip row, clear of the same-genus links.
+# Label sits in the empty end of the last chip row.
 text(18 + 2 * (SW + SG) + 8, SY + 4 * 30 + 16, "← one-dataset clusters · 18", size=HEAD, weight="bold")
 for i, (label, src) in enumerate(SINGLETONS):
     col, row = i % 4, i // 4
@@ -129,11 +129,10 @@ for i, (label, src) in enumerate(SINGLETONS):
 
 # Same-genus pairs across clusters (R-214 §3.4): Corynebacterium, Pseudomonas, Staphylococcus.
 cx, cy, ch = card_pos[3]
-link(18 + SW / 2, cy + ch, 18 + SW / 2, SY)
-(x1, y1), (x2, _) = chip_pos[1], chip_pos[2]
-link(x1 + SW, y1 + SH / 2, x2, y1 + SH / 2)
-(x3, y3), (_, y4) = chip_pos[3], chip_pos[7]
-link(x3 + SW / 2, y3 + SH, x3 + SW / 2, y4)
+genus_mark(cx + CW - 10, cy + 17, "a")
+for i, letter in ((0, "a"), (1, "b"), (2, "b"), (3, "c"), (7, "c")):
+    x, y = chip_pos[i]
+    genus_mark(x + SW - 8, y + 15, letter)
 
 
 # ---------------------------------------------------------------- panel C

@@ -10,7 +10,7 @@ from pathlib import Path
 from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
 
 HERE = Path(__file__).resolve().parent
-W, H = 640, 652
+W, H = 640, 554
 PW = 620  # panel width
 L_NAVY = L_GRAY  # navy light fill of the spec
 
@@ -21,8 +21,8 @@ def window_glyph(x, y, w, tss_frac, left, right, color):
     """A window bar with the TSS tick at its declared index."""
     rect(x, y, w, 8, fill="#FFFFFF", stroke=color, sw=1.1, rx=1)
     tx = round(x + w * tss_frac, 1)
-    add(f'<line x1="{tx}" y1="{y - 5}" x2="{tx}" y2="{y + 13}" stroke="{RED}" stroke-width="1.6"/>')
-    text(tx, y - 8, "TSS", size=BODY, anchor="middle", color=RED, weight="bold")
+    add(f'<line x1="{tx}" y1="{y - 5}" x2="{tx}" y2="{y + 13}" stroke="{INK}" stroke-width="1.6"/>')
+    text(tx, y - 8, "TSS", size=BODY, anchor="middle", color=INK, weight="bold")
     text(x, y + 23, left, anchor="start", color=GRAY)
     text(x + w, y + 23, right, anchor="end", color=GRAY)
 
@@ -69,7 +69,7 @@ for y in (Y81, Y251):
 # ---------------------------------------------------------------- panel B
 # Panel B is laid out in its original coordinates and moved up by 52 units.
 add('<g transform="translate(0,-52)">')
-panel(346, 696, "B", "Homology groups, grouped split and dataset variants", width=PW)
+panel(346, 598, "B", "Homology groups, grouped split and dataset variants", width=PW)
 
 box(18, 386, 100, 56, "Records", ["cleaned,", "per dataset"])
 data_flow([(118, 414), (132, 414)])
@@ -111,20 +111,6 @@ text(28, 562, "**Independent audit**, per dataset and variant: separate code rec
               "and pairs", color=INK)
 text(28, 577, "across partitions or groups, reading no model output. **Eligibility:** alphabet, collisions, "
               "class semantics, organism, TSS anchor.", color=INK)
-
-lines(18, 604, ["**Genomic GC-matched negatives** (81 bp): same assembly, contig and strand as the positive; "
-                "|ΔGC| ≤ 4 bases;",
-                "more than 100 bp from any known TSS and outside the source-provided negatives. Each inherits "
-                "its positive's group",
-                "and partition and is swapped until no edge links partitions. Uses: pre-training, "
-                "leave-one-cluster-out test and",
-                "global configuration on reconstructed data."],
-      color=GRAY)
-lines(18, 664, ["**251 bp:** primary reading on reconstructed datasets, both classes re-read from hg38, mm10 and "
-                "TAIR10; published",
-                "datasets alongside, on the common records; GC-matched negatives at 251 bp are planned. The two "
-                "domains are never combined."],
-      color=GRAY)
 
 add("</g>")
 

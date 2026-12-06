@@ -82,7 +82,7 @@
 <text x="547.0" y="174.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >θ<tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94">(D, s, g)</tspan></text>
 <text x="547.0" y="188.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >one per target ×</text>
 <text x="547.0" y="201.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >seed × model</text>
-<rect x="262" y="270" width="214" height="74" rx="4" fill="#EEE9F5" stroke="#6A4C93" stroke-width="1.0" />
+<rect x="262" y="270" width="214" height="74" rx="4" fill="#FFFFFF" stroke="#6A4C93" stroke-width="1.0" />
 <text x="369.0" y="285.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Architecture per target and model</text>
 <text x="369.0" y="299.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >tuned CapsProm: inner search on D</text>
 <text x="369.0" y="313.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >CNNProm: published, applicable to D</text>

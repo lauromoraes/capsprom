@@ -20,12 +20,12 @@ begin(W, H, "CapsProm: building the models")
 
 
 def pill(x, y, label, reported=False):
-    """Status tag: dashed grey for scores never reported, solid teal for the reported test."""
+    """Status tag: solid grey outline and italic text for scores never reported (dashes are reserved), solid teal for the reported test."""
     w = round(len(label) * 5.25 + 14)
     if reported:
         rect(x, y, w, 14, fill=L_TEAL, stroke=TEAL, sw=1, rx=7)
     else:
-        rect(x, y, w, 14, fill="#FFFFFF", stroke=MUTED, sw=1, rx=7, dash="3 2")
+        rect(x, y, w, 14, fill="#FFFFFF", stroke=MUTED, sw=0.8, rx=7)
     text(x + w / 2, y + 10.5, label, anchor="middle", color=TEAL if reported else MUTED,
          style="normal" if reported else "italic", weight="bold" if reported else "normal")
     return w
@@ -87,7 +87,7 @@ box(480, 306, 142, 58, "Selection per family", ["≤ 0.005, the cheapest;", "bes
 # G1
 stripe(380, 450, "CNNProm", "published architecture, no search")
 box(168, 402, 298, 40, None, ["the paper's Table 2 architecture for D, if listed;",
-                              "otherwise the architecture in its text"], fill=L_PURPLE, stroke=PURPLE)
+                              "otherwise the architecture in its text"], fill="#FFFFFF", stroke=PURPLE)
 config_flow([(466, 422), (480, 422)])
 box(480, 402, 142, 40, "Fixed configuration", ["from the paper"], fill=L_TEAL, stroke=TEAL)
 

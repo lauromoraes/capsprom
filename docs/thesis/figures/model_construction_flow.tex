@@ -16,13 +16,13 @@ Building the models in the local setting, for a target dataset $D$; their test a
 evaluation follow in Figure~\ref{fig:model-evaluation-flow}, and cross-organism transfer and
 leave-one-cluster-out evaluation have their own figure.
 Solid arrows show the flow of data or models; dashed purple arrows, a configuration derived
-from a selected configuration or fixed by the publication. Dashed tags mark scores used only
-for decisions, which are not reported as performance.
+from a selected configuration or fixed by the publication. Gray tags in italics mark scores
+used only for decisions, which are not reported as performance.
 \textbf{(A)}~Every model reads only \texttt{train(D)}, from the published datasets with the
 source-provided negatives, and the same five inner folds grouped by homology (D0--D4). For
-the tuned CapsProm, a preliminary screening of 64 Sobol configurations, with seed 42 and
-evaluation on fold~0, fixes the search space by a parsimony rule with tolerance
-$\delta = 0.01$. A TPE search with $K = 50$ trials, $S = 10$ initial trials without pruning,
+the tuned CapsProm, a preliminary screening of 64 configurations drawn from a quasi-random
+Sobol sequence, with seed 42 and evaluation on fold~0, fixes the search space by a parsimony
+rule with tolerance $\delta = 0.01$. A search by the tree-structured Parzen estimator (TPE) with $K = 50$ trials, $S = 10$ initial trials without pruning,
 and pruning over folds (steps of 2, 4, and 5 folds) maximizes the mean inner MCC at threshold
 0.5. The selected configuration is the complete trial with the fewest trainable parameters
 among those within $\delta$ of the best. The parameter-matched CNN is derived from that
@@ -38,7 +38,7 @@ the paper's text.
 $\hat{e}$ is the lower median of the best epochs of the five folds (at most 50 epochs,
 patience 15), and the final refit on all of \texttt{train(D)} keeps the last-epoch weights;
 the classical baselines are refitted directly. The ensemble of the fold checkpoints is a
-sensitivity analysis. The calibrator and the secondary threshold come from out-of-fold
+sensitivity analysis. The calibrator and the secondary threshold come from out-of-fold (OOF)
 predictions on the training set, never from the test set. Each neural model totals
 $10 \times (5 + 1) = 60$ fits per dataset.}
 \end{figure}

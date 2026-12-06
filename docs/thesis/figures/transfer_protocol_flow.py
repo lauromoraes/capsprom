@@ -69,7 +69,7 @@ box(504, 146, 86, 62, "Checkpoint", ["θ_{0}(D, s, g)", "one per target ×", "se
 
 box(262, 270, 214, 74, "Architecture per target and model",
     ["tuned CapsProm: inner search on D", "CNNProm: published, applicable to D",
-     "same in pre-training and fine-tuning"], fill=L_PURPLE, stroke=PURPLE, top=6)
+     "same in pre-training and fine-tuning"], fill="#FFFFFF", stroke=PURPLE, top=6)
 config_flow([(411, 270), (411, 242)])
 text(404, 260, "configuration only", color=PURPLE, style="italic", anchor="end")
 text(369, 340, "no sample or weight from D", color=PURPLE, style="italic", anchor="middle")
