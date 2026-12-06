@@ -17731,3 +17731,21 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   27, rehearsal questions 6 and 30.
 - **State.** No label, dataset, split or contract changed. No partition or model output was
   read.
+
+## R-739 · 2026-12-06 · Degenerate fits typed as saturated or dead (M-20f); exit-code wrapper for remote launches
+
+- **Decision (project owner, 2026-12-06, "Tipo de colapso na M-20f ... Aceito").** Each degenerate
+  fit (best validation MCC below 0.05) is typed by the median class-capsule pre-squash norm at
+  its best checkpoint, with the thresholds of R-652: saturated above 4.36 (output length above
+  0.95), dead below 0.3 (length below 0.083), otherwise neither. The counts are reported next to
+  the degenerate-fit rate; a contract that does not record the norm reports the rate alone and
+  says so. Recorded in `specs/modeling_methodology.md`, M-20f and owner answer 5. The two failure
+  modes have opposite remedies: F1 and F3 address saturation (R-485, R-713), a dead squash needs
+  more vote scale (R-652, R-709).
+- **Launcher fix (owner request, "Corrija o defeito do final_exit_code no lançador").** The G0 v2
+  final launcher wrote `logs/final_exit_code` as 0 whatever the exit, because `$?` was expanded
+  by the local shell (R-385). There is no shared launcher in the repository; each run built its
+  own command. `scripts/run_with_exit_code.sh <exit-code file> -- <command>` now takes the
+  status on the host and writes it by atomic replacement; `docs/remote_job_operations.md` names
+  it and the pitfall. `tests/test_run_with_exit_code.py` checks exit codes 0 and 3 and the
+  refused call. `make check-remote`: 1,467 passed, 56 skipped. No run, contract or result changed.

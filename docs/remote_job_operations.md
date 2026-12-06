@@ -19,7 +19,10 @@ Before starting the process, assign a stable project job identifier and record
 the server, launcher, exact command, working directory, configuration, log,
 result paths, checkpoint paths, exit-code path, and start time. Use `nohup` plus
 `setsid`, or the host scheduler when available. The remote wrapper must persist
-the command exit code to a dedicated file using atomic replacement. A PID file
+the command exit code to a dedicated file using atomic replacement;
+`scripts/run_with_exit_code.sh <exit-code file> -- <command>` does this on the host.
+Never write `$?` inside a locally double-quoted SSH command: the local shell expands it
+first, and the file then reads 0 whatever the exit (R-385). A PID file
 alone is insufficient because process identifiers may be reused and do not
 show whether the command succeeded.
 

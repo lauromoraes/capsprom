@@ -743,7 +743,11 @@ the contracts since R-539 already carry, and nothing here changes an approved co
   decisions (R-541).
 - **M-20f, reporting.** The degenerate-fit rate is reported for every capsule group as its
   own measure (R-434), next to the MCC, under the threshold of the stem normalization pilot
-  (best validation MCC below 0.05).
+  (best validation MCC below 0.05). Each degenerate fit is also typed by the median
+  class-capsule pre-squash norm at its best checkpoint, with the thresholds of R-652:
+  saturated above 4.36 (output length above 0.95), dead below 0.3 (length below 0.083),
+  otherwise neither (owner answer 5). The type is reported as counts next to the rate. A
+  contract that does not record that norm reports the rate alone and says so.
 - **Implementation needed before the extended scope runs.** These guards refuse F1 today:
   - `capsprom_variants.check_variant` (pilot P variants, E9 and E10);
   - `matched_cnn.d3_config` (G2a from a v3 lock; it also refuses SB2, and its test covers
@@ -763,6 +767,7 @@ the contracts since R-539 already carry, and nothing here changes an approved co
      and E8 reports the coupling deviation from uniform next to it. R-496 found the coupling
      farther from uniform with F1, and R-520 found it still soft.
   4. The matched CNN (G2a) inherits twice the lock's selected learning rate (M-20d; R-730).
+  5. Each degenerate fit is typed as saturated, dead, or neither (M-20f; R-739).
 
 ## Part 4: Comparisons and order of execution
 
