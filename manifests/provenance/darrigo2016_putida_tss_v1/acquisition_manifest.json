@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "record": "Manual acquisition of the P. putida KT2440 TSS map of D'Arrigo et al. 2016 (Table S2), for the iPro-MP 15 label diagnosis (research log entry of this acquisition)",
+  "source": {
+    "publication": "D'Arrigo I, Bojanovic K, Yang X, Holm Rau M, Long KS (2016). Genome-wide mapping of transcription start sites yields novel insights into the primary transcriptome of Pseudomonas putida. Environmental Microbiology 18(10):3466-3481",
+    "doi": "10.1111/1462-2920.13326",
+    "pmid": "27111755",
+    "repository": "Wiley Online Library, Supporting Information of the article",
+    "landing_page": "https://enviromicro-journals.onlinelibrary.wiley.com/doi/full/10.1111/1462-2920.13326#support-information-section",
+    "description_on_page": "Table S2. Transcription start sites predicted by TSSpredator.",
+    "license": "none stated on the supporting-information listing; the article is not open access. Treated as copyrighted: kept local under data/acquired (git-ignored), never committed or redistributed; only derived counts are recorded"
+  },
+  "files": {
+    "table_s2": {
+      "path": "data/acquired/darrigo2016_putida_tss/emi13326-sup-0008-suppinfo.xlsx",
+      "url": "Wiley supporting-information link 'emi13326-sup-0008-suppinfo.xlsx' on the landing page (session-bound download link, not recorded)",
+      "acquired_at": "2026-12-06T12:08:24-03:00",
+      "size_bytes": 2041807,
+      "sha256": "92c2da93eba6bf3e3b923f4b7345f0c470f89d264cae0d46c2eb91934053896a",
+      "md5": "4982166410d8a926ded04655945069ad",
+      "git_blob_sha1": "60daca9fc4fab89e1874a036ae456ccc4d9587fd",
+      "expected": "listed as 1.9 MB on the landing page",
+      "verified_against": "listing size only; no upstream checksum is published"
+    }
+  },
+  "content": {
+    "sheet": "one sheet, 37,160 rows: 3 caption rows, a header row (Condition, Position, Strand, Locus tag, Product, Gene length, UTR length, Primary, Secondary, Internal, Antisense), then one row per TSS, condition, and associated gene",
+    "unique_tss": 7940,
+    "conditions": ["CitExp", "CitSta", "GluExp", "GluSta"],
+    "coordinates": "1-based positions on the KT2440 chromosome; they match NC_002947.3 (the iPro-MP 15 assembly) at offset 0 for 5,285 of 5,286 single-locus training positives"
+  },
+  "runs": [
+    {
+      "started_at": "unknown (the click time was not recorded)",
+      "finished_at": "2026-12-06T12:08:24-03:00",
+      "tool": "Claude in Chrome in the owner's Chrome session, after the owner opened the article page (the publisher's anti-bot check refused automated fetches); the link was clicked on the page and the file moved from the Downloads folder",
+      "authorization": "explicit owner instruction in chat, 2026-12-06 ('Sim, pode baixar')"
+    }
+  ],
+  "copies": {
+    "bioserver04": "/mnt/data/dprom/scratch_lauro_putida_tss/emi13326-sup-0008-suppinfo.xlsx (SHA-256 checked equal), scratch for the diagnosis"
+  }
+}

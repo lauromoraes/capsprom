@@ -17316,3 +17316,60 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **What is approved.** The v2 arms with C4, the promoter scale normalisation (one scalar per batch, running mean in evaluation), and PG2v3m without the C10 head, read descriptively; PG1 reused from v1 after the equivalence check; probe P1 (PG2v3 seed 0, 10 epochs, loss below 0.60 and a delta moved more than 2 nt) before the 30 fits; 10 seeds; the v1 gate on PG2v3 and PG2pv3.
 - **Next.** The v3 code (a `PGCapsNetV3` in a new file, the PG2v3m head, the runner stage, the norm trace, unit tests, `make check-remote`), then probe P1 on bioserver04, then a release.
 - **State.** No code, run, dataset or split changed.
+
+## R-720 · 2026-12-06 · iPro-MP 15 positives checked against the D'Arrigo 2016 TSS map
+
+- **Request.** The owner asked to test the hypothesis of R-484 (F-228) against a KT2440 TSS
+  map: is the missing σ70 −10 box of the *P. putida* positives due to an unknown window
+  convention, or to positives that are not σ70 TSSs?
+- **Acquisition.** The only genome-wide map is D'Arrigo et al. (2016), the PPD source of
+  iPro-MP 15. Its Table S2 (TSSpredator calls) was downloaded on 2026-12-06 with the owner's
+  authorization, from the Wiley supporting information, through the owner's Chrome. The
+  publisher's anti-bot check refused automated fetches.
+  - File: `data/acquired/darrigo2016_putida_tss/emi13326-sup-0008-suppinfo.xlsx`, SHA-256
+    `92c2da93…`. It is git-ignored.
+  - Record: `manifests/provenance/darrigo2016_putida_tss_v1/acquisition_manifest.json`.
+  - No license is stated and the article is not open access, so the file stays local and only
+    derived counts are recorded.
+  - The table holds 7,940 unique TSSs over four conditions (citrate and glucose, exponential
+    and stationary phase).
+- **Method (exploratory, outside any contract).**
+  - Run on bioserver04 in `/mnt/data/dprom/scratch_lauro_putida_tss/`, on its contract-v2
+    training file and fold manifest (SHA-256 equal to the workstation copies).
+  - Only the training-partition loci of `grouped_domain_window_v6` were sent; no test
+    partition was read.
+  - Matching: for each single-locus training positive, the nearest same-strand map TSS within
+    ±10 nt of the declared TSS (window index 60). Chance controls: the opposite strand, and a
+    +1,000 nt shift.
+  - Class: the map class of the matched TSS, in the order primary, secondary, internal,
+    antisense, else orphan.
+  - The −10 box ratio and the suspect rule are those of R-484 and R-454.
+  - The xlsx was read with a standard-library reader, since openpyxl is not installed.
+- **Result: match.** 5,285 of 5,286 positives match a map TSS at offset 0. The chance
+  controls match 2.0% (opposite strand) and 1.9% (shifted). Every matched TSS is listed in all
+  four conditions.
+- **Result: by map class.**
+
+  | Map class | Share | Suspect rate | −10 box ratio |
+  |---|---|---|---|
+  | Antisense | 44.4% | 8.8% | 0.28 |
+  | Internal | 27.0% | 39.8% | 0.45 |
+  | Primary | 15.6% | 35.5% | 1.57 |
+  | Secondary | 6.3% | 32.8% | 2.6 |
+  | Orphan | 6.8% | 17.8% | 3.6 |
+
+  For comparison, the −10 box ratio of all positives in iPro-MP 01, 02, 10 and 17 is 11.7
+  to 22.9 (R-484).
+- **Finding F-230.** The iPro-MP 15 positives are the TSSpredator calls of D'Arrigo et al.
+  (2016), at exact positions. The window convention is confirmed, so that explanation in
+  F-228 is rejected.
+  - 71% of the positives are antisense or internal TSSs, and these have no −10 box (below
+    the negatives' rate). Primary TSSs carry only a weak one.
+  - This agrees with the article, which reports no conserved over-represented promoter
+    motifs.
+  - The low MCC of iPro-MP 15 therefore reflects a positive class of dRNA-seq TSSs, mostly not
+    canonical σ70 promoters, rather than a mapping error.
+  - The antisense positives are rarely suspect although they lack the box, so the models
+    separate them by another cue (an open question).
+  - Descriptive only; not used for model or feature selection.
+- **State.** No contract, dataset or split changed. Nothing in the builds changed.
