@@ -3,15 +3,18 @@
 # (R-691), so stage 3 searches T3, the positional-mask SparseCapsProm that passed pilot T (R-609).
 # A successor of the capsule-dimension search of T0 (configs/efficient_capsprom_dimension_study_v1.yaml)
 # with the same protocol, datasets, learning-rate range, d_in range, and lock rule; the model is
-# T3 and d_out is searched in {16, 32} only (draft D2). Draft (R-694): every gate stays closed
-# until the owner answers D1 to D5 and a bounded release exists.
+# T3 and d_out is searched in {16, 32} only (D2). Drafted R-694; the owner approved D1 to D5
+# (R-695); the search gate stays closed until a bounded release exists.
 # tests/test_sparse_capsprom_search_study_v1.py checks the pins and the parity with the template.
 study:
   name: sparse-capsprom-search-study-v1
-  version: 0.1.0
-  status: draft
+  version: 1.0.0
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-06'
-  research_log: R-694
+  approved_on: '2026-12-06'
+  approved_by: project_owner
+  approval_log: R-695
+  research_log: R-694, R-695
   specification: specs/sparse_capsprom_proposal.md (section 9; section 9a, stage 3; readouts R-609, R-626, R-691)
   setting: local
   confirmatory_use_enabled: false
@@ -20,7 +23,7 @@ study:
     d_out (16 or 32), the learning rate, and the batch size, how many trainable parameters does
     the rule-B lock of SparseCapsProm (T3) need, and does it stay within delta of the rule-B lock
     of the dense base found by the same protocol (the T0 dimension search)
-  owner_decisions:  # drafted for the owner; recommended option first
+  owner_decisions:  # the owner approved the recommended (first) option of each (R-695)
     D1: >-
       template; the T0 dimension search unchanged except the model (sparsecapsprom) and the
       output_dims axis (recommended). Alternative: the Efficient study v1 space (d_in 8 to 11,
@@ -168,11 +171,10 @@ execution:
   gpu_sharing: never with another run
 
 pending:
-  - the owner's answers to D1 to D5 and approval of this contract
   - an authorized bounded release for the search gate, naming the commit and the host snapshot
   - the readout contract before any refit runs
 
 execution_gates:
-  owner_study_approval: false
+  owner_study_approval: true
   search_enabled: false
   test_evaluation_enabled: false

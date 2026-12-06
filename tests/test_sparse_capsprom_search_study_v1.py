@@ -45,10 +45,11 @@ def test_only_the_model_and_the_output_dims_differ_from_the_t0_search() -> None:
     assert space["output_dims"] == [16, 32]
 
 
-def test_the_draft_opens_nothing() -> None:
+def test_the_approval_opens_no_execution() -> None:
     study = _load(STUDY)
-    assert study["study"]["status"] == "draft" and set(study["study"]["owner_decisions"]) == {"D1", "D2", "D3", "D4", "D5"}
-    assert study["execution_gates"] == {"owner_study_approval": False, "search_enabled": False,
+    assert study["study"]["status"] == "design_approved_execution_blocked" and study["study"]["approval_log"] == "R-695"
+    assert set(study["study"]["owner_decisions"]) == {"D1", "D2", "D3", "D4", "D5"}
+    assert study["execution_gates"] == {"owner_study_approval": True, "search_enabled": False,
                                         "test_evaluation_enabled": False}
     assert study["execution"]["output_root"] == f"outputs/{STUDY.stem}"
 

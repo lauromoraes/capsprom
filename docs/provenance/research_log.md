@@ -17001,3 +17001,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **M-20.** T3 is exempt from F1 only at the lock dimensions (M-20c); the readout reports the degenerate-fit rate per (d_in, d_out) cell (M-20f). The lock rule is unchanged; the readout states the lock's lowest fold MCC.
 - **Tests.** `tests/test_sparse_capsprom_search_study_v1.py`: pins; only the model and output_dims differ from the template; closed gates; the four T3 corners (d_in 4 and 16, d_out 16 and 32, largest N) build, count as built, and score finite values. `make check-remote` on bioserver04: 1,400 passed, 55 skipped, ruff clean.
 - **State.** Every gate closed. No dataset, split, run, or approved contract changed. No test partition was read.
+
+## R-695 · 2026-12-06 · Content-pooling stage 3: the SparseCapsProm (T3) search study approved
+
+- **Owner decision (2026-12-06, "Aprovar D1 a D5").** The recommended option of each decision of the draft (R-694): D1, the T0 capsule-dimension search as the template, changing only the model and d_out; D2, d_out in {16, 32}; D3, learning rate 1e-4 to 1e-3 on a log scale; D4, bioserver03 after its queue (G3 refit v3 epochs, then pilot Z); D5, the rule-B lock of the T0 dimension search of each dataset as the comparator, refit beside the T3 lock in a later readout contract.
+- **Contract.** `configs/sparse_capsprom_search_study_v1.yaml` moves to version 1.0.0, status `design_approved_execution_blocked` (`2be22a7a…`), with `approved_on`, `approved_by`, and `approval_log: R-695`; `owner_study_approval` opens. `search_enabled` and `test_evaluation_enabled` stay closed. The test now checks the approval. `make check-remote` on bioserver04: 1,400 passed, 55 skipped.
+- **Still pending.** An authorized bounded release for the search gate, naming the commit and the bioserver03 snapshot; the readout contract before any refit.
+- **State.** No dataset, split, code, or run changed. No test partition was read.

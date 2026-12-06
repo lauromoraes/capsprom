@@ -532,8 +532,8 @@ Each stage needs its own contract and an owner release. Test partitions are neve
 3. **Stage 3, the search study of section 9** on the version stage 2 keeps, or on T3 if no
    content arm passes. A null at stage 2 is informative: on TSS-aligned windows, a learned
    positional mask may be all the class layer needs.
-   - Drafted (R-694, `configs/sparse_capsprom_search_study_v1.yaml`, pending the owner's D1 to
-     D5): stage 2 kept no content arm (R-691), so T3 is searched with the protocol of the T0
+   - Drafted (R-694, `configs/sparse_capsprom_search_study_v1.yaml`) and approved with D1 to
+     D5 as recommended (R-695): stage 2 kept no content arm (R-691), so T3 is searched with the protocol of the T0
      capsule-dimension search, d_in 4 to 16 and d_out 16 or 32, against that search's lock.
 4. **Optional robustness check.** Read the stage 2 models on validation windows shifted
    with real flanking sequence, not random fill. A content model should degrade less than a
