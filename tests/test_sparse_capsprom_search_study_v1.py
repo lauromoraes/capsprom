@@ -74,3 +74,25 @@ def test_the_t3_corners_build_count_as_built_and_score_finite(u_in: float, u_out
     with torch.no_grad():
         scores = model(torch.nn.functional.one_hot(torch.randint(0, 4, (2, 81)), 4).float()).scores
     assert scores.shape == (2, 2) and torch.isfinite(scores).all()
+
+
+def test_the_search_release_targets_the_study_and_opens_only_the_search() -> None:
+    import hashlib
+
+    from capsprom.recon_global import check_release
+
+    path = ROOT / "configs" / "sparse_capsprom_search_study_v1_search_release_v1.yaml"
+    release, study = _load(path), _load(STUDY)
+    digest = hashlib.sha256(STUDY.read_bytes()).hexdigest()
+
+    assert release["scope"]["study_contract_sha256"] == digest
+    for key in ("frozen_space", "training_contract", "materialization_record"):
+        assert release["scope"][f"{key}_sha256"] == study["inherits"][f"{key}_sha256"], key
+    assert release["scope"]["host"].startswith(study["execution"]["host"])
+    assert set(release["execution_gates"]) == {"search_enabled"}
+    if release["release"]["status"] == "authorized":
+        assert check_release(path, "study_contract_sha256", digest, "search_enabled") ==             hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        assert release["execution_gates"]["search_enabled"] is False
+        with pytest.raises(ValueError, match="does not open search_enabled"):
+            check_release(path, "study_contract_sha256", digest, "search_enabled")
