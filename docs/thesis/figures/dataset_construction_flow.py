@@ -86,7 +86,7 @@ for u, v in edges:
     (x1, y1), (x2, y2) = nodes[u], nodes[v]
     add(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{GRAY}" stroke-width="1"/>')
 for k, (x, y) in nodes.items():
-    col = TEAL if k in "abc" else (ORANGE if k in "def" else PURPLE)
+    col = GRAY  # groups differ by position; teal, orange and purple have reserved roles
     add(f'<circle cx="{x}" cy="{y}" r="4.2" fill="{col}"/>')
 lines(222, 510, ["group = connected component", "(at most 20% of the dataset)"], anchor="middle", color=GRAY)
 

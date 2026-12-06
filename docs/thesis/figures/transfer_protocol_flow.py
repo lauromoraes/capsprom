@@ -48,7 +48,7 @@ barrier(182, 118, 11, 88)
 text(198, 220, "E(C)", size=HEAD, weight="bold", color=RED)
 data_flow([(172, 155), (206, 155)])
 
-box(206, 132, 112, 46, "`pool(C)`", ["donors − E(C)"], fill=L_TEAL, stroke=TEAL)
+box(206, 132, 112, 46, "`pool(C)`", ["donors − E(C)"], fill="#FFFFFF", stroke=BOX_LINE)  # three box fills at most: gray, purple, orange
 lines(262, 192, ["≈ 200,000 records;", "84–88% from iPro-MP"], color=MUTED, style="italic", anchor="middle")
 
 box(120, 268, 120, 42, "Records of C", ["training and test"], fill=L_GRAY)

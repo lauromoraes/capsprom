@@ -17,13 +17,13 @@ begin(W, H, "CapsProm: testing and evaluating the models")
 
 
 def pill(x, y, label, reported=False):
-    """Status tag: dashed grey for scores never reported, solid teal for the reported test."""
+    """Status tag: dashed grey for scores never reported, solid ink for the reported test (teal is the secondary family here)."""
     w = round(len(label) * 5.25 + 14)
     if reported:
-        rect(x, y, w, 14, fill=L_TEAL, stroke=TEAL, sw=1, rx=7)
+        rect(x, y, w, 14, fill="#FFFFFF", stroke=INK, sw=1, rx=7)
     else:
         rect(x, y, w, 14, fill="#FFFFFF", stroke=MUTED, sw=1, rx=7, dash="3 2")
-    text(x + w / 2, y + 10.5, label, anchor="middle", color=TEAL if reported else MUTED,
+    text(x + w / 2, y + 10.5, label, anchor="middle", color=INK if reported else MUTED,
          style="normal" if reported else "italic", weight="bold" if reported else "normal")
     return w
 
