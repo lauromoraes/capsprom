@@ -95,6 +95,7 @@ Thesis numbering (Table `tab:protocol-experiments`, chapter 7): E1 → Experimen
 | `orig-common-v1` | Published datasets, common scope |
 | canonical-v3 | Legacy harmonized datasets (18 datasets); historical, not confirmatory |
 | C, pool(C), E(C) | Organism cluster; the training pool outside it; its exclusion ledger |
+| `klebisiella_pneumoniae` | CDBProm *Klebsiella pneumoniae* dataset; the identifier keeps the misspelling of the CDBProm release file names (`training_sequences.zip`; "File names keep upstream spellings", `manifests/provenance/source_acquisition_v1/canonical_manifest.json`) because hash-locked configurations and state paths use it. Readable text spells the organism correctly |
 
 ## Record prefixes
 
