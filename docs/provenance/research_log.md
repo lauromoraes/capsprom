@@ -16933,3 +16933,22 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** Documentation only. No data read, no control generated, no partition changed,
   no model output read. The four candidate conditions of section 3 and the reading rules of
   section 9 are unchanged.
+
+## R-690 · 2026-12-06 · PGCaps synthetic stage: readout, neither PG2 nor PG2p passes the gate
+
+- **Run.** Release v1 (R-683) on bioserver04: code `b37131a`, 30 fits, 6 workers at nice 10, exit code 0 at about 04:00 UTC. Returned to `outputs/remote_snapshots/pgcaps_synthetic_stage_v1/` (32 files, checksums verified; not committed). `readout.json` SHA-256 `908863022a32c979…`. Synthetic data only.
+- **Gate (contract, fixed before the run).** PG1's median validation MCC is 0.674, below the 0.97 ceiling, so G2 needs +0.01.
+
+  | Arm | Collapses (of 10) | Median MCC | Median MCC − PG1 | Median TSS share within 2 nt | Pass |
+  | --- | --- | --- | --- | --- | --- |
+  | PG1 | 0 | 0.674 | — | — | reference |
+  | PG2 | 7 | 0.000 | −0.669 | 0.07 | no (G1, G2, G3 fail) |
+  | PG2p | 7 | 0.000 | −0.647 | 0.22 | no (G1, G2, G3 fail) |
+
+  By the contract, PG2 failed, so the PG2p reading is descriptive only and the stage reports to the owner before any trio pilot. PG2p − PG2 (median): MCC +0.036, TSS share +0.10.
+- **Per seed (descriptive).**
+  - *PG1.* Eight seeds learn (MCC 0.62 to 0.72, first epoch above 0.8 between 8 and 29); seeds 2 and 8 stay at chance with content-dependent maps (row distance 0.42 and 0.16), so the collapse rule does not count them. The harder generator (mutation, one-box and background negatives, decoys) took PG1 from 0.986 in R-644 to about 0.84 accuracy; one-box rejection 0.85.
+  - *PG2.* No seed learns (best MCC 0.14). The learned Δ and σ stay within about 1 nt of their start (grid −40, −13.3, +13.3, +40; σ ≈ 4) in every seed: the geometric parameters received almost no useful gradient. Collapsed seeds have every class capsule saturated (share above 0.95 equal to 1.0).
+  - *PG2p.* Three seeds learn late (MCC 0.77, 0.67, 0.69; first epoch above 0.8 at 42, 31, 43); their TSS share within 2 nt is 0.36, 0.01, 0.22. Δ and σ also stay near their start. The seven collapsed seeds again have saturated class capsules.
+- **Reading (not a decision).** The pose-agreement layer as specified does not train on this benchmark: the class head saturates (R-636), and Δ does not move, so votes never meet at the TSS. Candidate causes, none tested: the sum over up to 176 kernel-weighted votes before the squash without √N scaling (the F1 kit left out by answer 5), the Δ grid start far from the true offsets, and σ of 4 nt too narrow for votes to find each other. Section 3.7 of the proposal (R-676) already lists the wide-σ and spread-Δ start and a bounded class gain.
+- **State.** No contract, gate, release, dataset, or split changed. No project data or test row was read.
