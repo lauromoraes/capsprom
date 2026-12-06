@@ -17053,3 +17053,17 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - The scratch folder was removed afterwards (its links first, so no linked file was touched). No score is reported as a result; the run folder, its outputs, and the queued plan were not touched.
 - **Return plan.** After the run: on the host, check the three exit codes (`exit_code_readout`, `exit_code_decide`, `exit_code_norms`) and 90 of 90 completed fold jobs, hash `plan_state.json`, `decide.json`, `norms.json`, `mlflow.db`, `run_readout.log`, and the CUDA check into `logs/RETURN_SHA256SUMS_READOUT`, remove the `chain-t0r` resume row, return the files to `outputs/remote_snapshots/efficient_capsprom_dimension_readout_v1/`, and verify them; then close the registry entry and log the readout: per dataset the median difference (D - E), the parsimony reading and screen summary for seeds 42 to 44 and for 43 and 44, the parameter ratios, the reproduction gaps (E's spans the host change), the degenerate-fit rates, and the norms.
 - **State.** No dataset, split, contract, or code changed. No test partition was read.
+
+## R-702 · 2026-12-06 · PGCaps synthetic stage v2: contract drafted with three corrections to the agreement layer
+
+- **Request (project owner, 2026-12-06, "Redija o contrato v2 com as correções da camada de concordância").** After neither PG2 nor PG2p passed the v1 gate (R-690).
+- **Draft.** `configs/pgcaps_synthetic_stage_v2.yaml` (SHA-256 `05e0d4fc…`), status `draft_execution_blocked`, every gate closed. Generator, training loop, PG1, readout fields and gate stay those of v1. Corrections, applied together to both pose-agreement arms (PG2v2, PG2pv2):
+  - *C1 vote scaling.* The promoter pose sums the kernel-weighted votes over √N, N = 176 (the F1 scaling of R-636 and M-20); v1 saturated every class capsule in its collapsed seeds.
+  - *C2 geometry scale.* Δ = 40·d and σ = 1 + 10·softplus(r), so an Adam step moves Δ by up to 0.4 nt. In v1 Adam could have moved Δ by about 14 nt and moved it under 1 nt, so a lack of consistent gradient, not the step size, is the likelier cause; C2 matters only once C1 and C3 restore that gradient.
+  - *C3 wide start.* σ starts at 8 nt (v1: 4), so early votes from the two boxes overlap at the TSS.
+  - The C10 head and its gain, the presence forms, and the additive combination of types are unchanged.
+- **Reuse.** PG1 takes the ten v1 fits after a one-fit equivalence check (seed 0 rerun under the v2 code, equal within 1e-12): 20 new fits plus the check.
+- **Readout additions.** Δ and σ at every epoch, the TSS share on decoy-bearing positives, and the share of saturated promoter capsules; PG2v2 − PG2 and PG2pv2 − PG2p per seed, descriptive.
+- **Open questions (in the contract).** 1. Corrections together (recommended) or one arm each. 2. Pairwise agreement between types: not in v2 (recommended). 3. Bounding the C10 gain: not in v2 (recommended). 4. Reuse of the v1 PG1 fits (recommended). 5. A one-seed, 10-epoch CPU probe of PG2v2 on bioserver04 before the 20 fits, to see whether Δ moves (recommended). 6. Ten seeds, as v1 (recommended).
+- **Not yet.** The v2 arms in code, the equivalence check, the per-epoch geometry trace, tests, the release.
+- **State.** No code, dataset, split, gate, or run changed. Nothing was trained.

@@ -1,0 +1,128 @@
+# Promoter-grammar capsule network (PGCaps), synthetic stage v2: the pose-agreement arms of v1 with
+# three corrections to the agreement layer, after neither PG2 nor PG2p passed the v1 gate (R-690).
+# Draft (R-702); every gate that runs anything is closed. Generator, training loop, PG1, readout
+# and gate are those of v1 unless stated here.
+# Spec: specs/capsprom_consolidation_and_promoter_capsules_proposal.md sections 3.3 to 3.5 and 3.7.
+contract:
+  name: pgcaps-synthetic-stage-v2
+  version: 0.1.0
+  status: draft_execution_blocked
+  drafted_on: '2026-12-06'
+  approved_on: null
+  approved_by: null
+  approval_log: null
+  research_log: R-636, R-652, R-665, R-667, R-676, R-683, R-690, R-702
+  specification: >-
+    specs/capsprom_consolidation_and_promoter_capsules_proposal.md (section 3.3 architecture,
+    3.5 stage 1 synthetic gate, 3.7 suggested improvements: wide sigma and spread delta start,
+    bounded class gain); owner decision D3 (R-666) covers the synthetic stage only
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen on synthetic data: with the agreement-layer corrections below, do the
+    pose-agreement arms (PG2v2, PG2pv2) train and pass the v1 gate against PG1? A pass makes an
+    arm eligible for the trio pilot under its own contract and a separate owner decision; this
+    stage adopts nothing and no project MCC is read.
+  method_source: >-
+    v1 readout (R-690): PG2 and PG2p collapsed in 7 of 10 seeds each with every class capsule
+    saturated, and the learned delta and sigma stayed within about 1 nt of their start in every
+    seed, so votes never met at the TSS. Saturation marks collapse in every capsule family and
+    vote-sum scaling by sqrt(N) prevents it (F1, R-636, M-20). The causes are inferred from the
+    readout, not tested.
+
+inputs:
+  v1_contract: configs/pgcaps_synthetic_stage_v1.yaml
+  v1_contract_sha256: 80854507bc5b473328c3c5b9e56d31a7c8c420bd647211b33f29d6b796a65e6f
+  v1_release: configs/pgcaps_synthetic_stage_v1_release_v1.yaml
+  v1_release_sha256: dd65d8f355391d1b9e572d76c518da800d01dbb6a70efa8dbd7b1a675adf5635
+  v1_readout: outputs/remote_snapshots/pgcaps_synthetic_stage_v1/outputs/readout.json
+  v1_readout_sha256: 908863022a32c979ff32267dcd7fe65bd731e1936bae651e12a0d1e8364fd394
+  v1_model_code: src/capsprom/models/pgcaps.py  # generator v2, PG2, PG2p as run in v1 (a3b3f8e)
+  v1_model_code_sha256: bb442377041118e1141796627841168b721d372591ad56403f18df8ec9b0d5da
+  project_data: none
+
+unchanged_from_v1:
+  - generator sigma70_tss_set (v1 generator block; sets train 3000 rows seed 1, validation 1000 rows seed 2)
+  - shared settings (stem, motif layer, C10 head, BCE, Adam 0.01, batch 128, 60 fixed epochs, R-644 seeding)
+  - PG1 (the R-644 model) as the reference
+  - readout fields and the gate (G1 collapse in at most 1 of 10, G2 +0.01 or -0.01 at the 0.97 ceiling, G3 TSS share 0.80)
+  - host bioserver04, CPU, one thread per fit
+
+corrections:  # applied together to both pose-agreement arms; open question 1
+  C1_vote_scaling: >-
+    the promoter pose is P_t = squash((1 / sqrt(N)) sum_mq k_m(t) W_m c_mq) with N = Q x M = 176
+    (44 motif positions x 4 types), the F1 vote-sum scaling; v1 summed without it and saturated
+    the class capsules
+  C2_geometry_scale: >-
+    delta_m = 40 d_m and sigma_m = 1 + 10 softplus(r_m), so one Adam step of 0.01 moves delta by up
+    to 0.4 nt and sigma by up to about 0.1 nt; v1 learned delta and sigma in nt directly, where 1,440
+    steps could move delta by at most about 14 nt; d_m starts on the v1 grid (-1, -1/3, +1/3, +1)
+  C3_wide_start: >-
+    sigma starts at 8 nt (v1: 4 nt; proposal 3.7 suggests about 5), so that early votes from the two
+    boxes overlap at the TSS and the kernel passes gradient to delta
+  not_changed: >-
+    the C10 class head and its gain (bounding the gain is a class-layer change, kept for a later
+    stage; open question 3), the presence form of each arm, and the additive combination of types
+    (pairwise agreement, proposal 3.7, is not adopted here; open question 2)
+
+design:
+  runner: >-
+    capsprom.pgcaps_synthetic extended with the v2 arms and a contract switch (v1 runs unchanged);
+    not yet written
+  output_root: outputs/pgcaps_synthetic_stage_v2
+  arms: [PG1, PG2v2, PG2pv2]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  arm_definitions:
+    PG1: the v1 PG1 fits are reused after an equivalence check (open question 4)
+    PG2v2: v1 PG2 (presence as squashed length) with C1, C2 and C3
+    PG2pv2: v1 PG2p (sigmoid presence, LayerNorm pose) with C1, C2 and C3
+  reuse:
+    rule: >-
+      PG1 takes the ten v1 PG1 fit files, whose code, generator, seeds and loop are unchanged
+    equivalence_check: >-
+      before any v2 fit, the runner reruns PG1 seed 0 under the v2 code; its epoch-60 accuracy,
+      MCC and row distance must equal the v1 fit within 1e-12, otherwise the run stops
+  fits: 20 new fits plus the one check fit
+  code_checks: >-
+    unit tests before any fit: the scaled sum equals the v1 sum divided by sqrt(176); delta and
+    sigma start at the v1 grid and 8 nt; a vote at x_q + delta_m still peaks there; one forward and
+    backward pass per arm; PG1 unchanged
+
+readout:  # v1 fields, plus
+  added:
+    - delta_m and sigma_m at every epoch (the v1 failure was that they did not move)
+    - the within-2-nt TSS share also on positive rows that carry a decoy (proposal 3.7)
+    - the share of saturated promoter capsules (length above 0.95), beside the class-capsule share
+  comparison_with_v1: >-
+    PG2v2 - PG2 and PG2pv2 - PG2p per seed (MCC, TSS share, collapse), descriptive; the v1 fits are
+    not rerun
+
+gate: same as v1, applied to PG2v2 and PG2pv2 against PG1
+
+open_questions:
+  1: >-
+    Corrections together or apart. Recommended: together (20 fits), since v1 showed both failure
+    modes in the same fits; if an arm passes, a later one-factor ablation can attribute the gain.
+    Alternative: one arm per correction (60 fits).
+  2: >-
+    Pairwise agreement between motif types (product or minimum of presences at the same t).
+    Recommended: not in v2; it changes what a promoter capsule means and v1 never reached the point
+    where one-box rows could be told apart (PG2 one-box rejection 0.03). Alternative: a third arm.
+  3: >-
+    Bounding the C10 class gain (R-652). Recommended: not in v2; C1 removes the input saturation
+    first, and the gain is read in the readout. Alternative: start log_gain at 0 in both arms.
+  4: >-
+    Reuse of the v1 PG1 fits. Recommended: reuse after the one-fit equivalence check. Alternative:
+    rerun PG1 (10 more fits).
+  5: >-
+    Probe before the run. Recommended: a CPU probe on bioserver04 of PG2v2, seed 0, 10 epochs,
+    printing delta, sigma and the class-capsule saturation per epoch, run under the owner's standing
+    CPU rule (no contract); if delta still does not move, the stage is redesigned before 20 fits.
+  6: >-
+    Seeds. Recommended: 10, as v1, for a direct comparison; with 10 seeds the collapse gate is a
+    screen (proposal 3.7). Alternative: 20 seeds.
+
+gates:
+  design_approval: {status: closed, needs: 'owner approval of this contract'}
+  code: {status: closed, needs: 'v2 arms, the equivalence check, the per-epoch geometry trace, unit tests, make check-remote'}
+  execution: {status: closed, needs: 'code open and a release for bioserver04; contract hash recorded in the run'}
