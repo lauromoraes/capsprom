@@ -59,13 +59,15 @@ fi
 git update-ref -m "commit_isolated" "$branch" "$new" "$parent"
 
 # Refresh the shared index for these paths only, and only where it still
-# holds the parent's blob: anything else is another session's staged work.
+# agrees with the parent commit - including a path absent from both, which
+# is a file this commit adds. Anything else is another session's staged work.
 for p in "$@"; do
   staged=$(git ls-files -s -- "$p" | awk '{print $2; exit}')
-  parent_blob=$(git rev-parse "$parent:$p" 2>/dev/null || echo "")
-  if [ -n "$staged" ] && [ "$staged" = "$parent_blob" ]; then
+  parent_blob=$(git rev-parse --verify --quiet "$parent:$p" || true)
+  new_blob=$(git rev-parse --verify --quiet "$new:$p" || true)
+  if [ "$staged" = "$parent_blob" ]; then
     git reset -q "$new" -- "$p"
-  elif [ -n "$staged" ] && [ "$staged" != "$(git rev-parse "$new:$p")" ]; then
+  elif [ "$staged" != "$new_blob" ]; then
     echo "shared index holds another blob for $p; left alone, check it" >&2
   fi
 done

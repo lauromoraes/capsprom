@@ -176,8 +176,8 @@ swept in another session's files and could not be undone (`c35e0a2`,
 Commit through `scripts/commit_isolated.sh` instead:
 
 ```sh
-scripts/commit_isolated.sh -m "subject line" path/one.md path/two.yaml
-scripts/commit_isolated.sh -F message.txt path/one.md
+sh scripts/commit_isolated.sh -m "subject line" path/one.md path/two.yaml
+sh scripts/commit_isolated.sh -F message.txt path/one.md
 ```
 
 It builds the commit in a private index, reads every blob from one pinned parent
