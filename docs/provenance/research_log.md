@@ -17749,3 +17749,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   status on the host and writes it by atomic replacement; `docs/remote_job_operations.md` names
   it and the pitfall. `tests/test_run_with_exit_code.py` checks exit codes 0 and 3 and the
   refused call. `make check-remote`: 1,467 passed, 56 skipped. No run, contract or result changed.
+
+## R-744 · 2026-12-06 · T0 dimension readout queued before pilot Z on bioserver03
+
+- **Owner reorder.** The owner put the T0 dimension readout (R-697, R-698) before pilot Z (R-687)
+  on the bioserver03 queue, approved in chat at about 22:28Z ("Sim, T0 antes de Z"). The host
+  order is now the G3 refit v3 epoch stage (chain_b3, R-671), this readout (chain_t0r), pilot Z
+  (chain_z), the T3 search (chain_s3), then chain_psp.
+- **Waiter change.** The monitor session edited `/mnt/nupeb/dprom/ops/chain_t0r.sh` and restarted
+  it at 22:30:25Z, PID 49819. The new waiter has SHA-256 b726e814…; the backup is
+  `chain_t0r.sh.bak-reorder-20261206T223023Z`. This session checked the diff against the backup
+  on the host. The waiter now waits for `chain_b3.exit` instead of `chain_z.exit`. It also stops
+  unless the G3 v3 `logs/exit_code_epochs` is 0. The CUDA check, the start and the exit handling
+  are unchanged, and so is the resume row chain-t0r.
+- **Unchanged.** The contract, the release, the code snapshot and the run folder are the same.
+  The release's start condition is still met, since no other job holds the RTX 3060 when the
+  readout starts. Only the registry note of `efficient-capsprom-dimension-readout-v1` changed.
