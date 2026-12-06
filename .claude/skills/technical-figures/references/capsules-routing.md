@@ -69,7 +69,7 @@ Figs 1-2, Efficient-CapsNet (Mazzia et al. 2021) Figs 2 and 4:
 ## 5. In this repository
 
 - Use `vec(x, y, n, size, fill, horizontal=False, filled=None)` and `mt()` from
-  `capsprom_architecture.py` (copied into the new generator, see `examples/`), the teal
+  `schematic_svg.py` (see `examples/`), the teal
   fill `L_TEAL` with `TEAL` outline at `CAPS_SW = 1.6`.
 - Dimensions (P, N, d_in, d_out, r) come from `CapsPromConfig` via `config_defaults()`;
   never type 1056 or 8.

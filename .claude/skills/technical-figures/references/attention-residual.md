@@ -98,8 +98,9 @@ Transformer Fig 1, ViT Fig 1:
 ## 6. In this repository
 
 - A single residual or attention block with formulas is a good Template B (TikZ) figure:
-  `fig box` for operations, `fig data` arrows, `\oplus` / `\otimes` as small circle
-  nodes, math labels in `$…$`. Do not define new colours or font sizes.
+  `fig box` for operations, `fig data` arrows, `fig op` nodes with `$+$` / `$\times$`
+  for sums and products, `fig emph` for the box that differs between variants, math
+  labels in `$…$`. Do not define new colours or font sizes.
 - In a Template A figure, draw ⊕ as a small circle with `rect`-matching stroke
   (`BOX_LINE`) and the text "+" or the glyph "⊕" (LM Math has it).
 - Direction: left to right in the thesis. A Transformer-style stack may be drawn
@@ -113,8 +114,7 @@ Transformer Fig 1, ViT Fig 1:
   normalisation, where the activation sits); a textbook block says "generic" in the
   caption.
 - Side-by-side variants: one TikZ macro or `pic` draws both panels, so geometry is
-  identical and only the differing box changes; mark that box with the emphasis allowed
-  in SKILL.md (Rendering) and say so in the caption. A vertical chain is fine for a single
+  identical and only the differing box changes; mark that box with `fig emph` and say so in the caption. A vertical chain is fine for a single
   block detail; the overview stays left to right.
 - A heat map of attention weights uses the spec's sequential scale (one hue, light to
   dark, e.g. `fignavy!<v>!white`), labelled "illustrative".

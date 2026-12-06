@@ -101,9 +101,8 @@ Observed in U-Net Fig 1, SegNet Fig 2, seq2seq, Transformer Fig 1:
   the reader recognises it.
 - A small block detail with formulas (≤ ~8 nodes) is often better in TikZ (Template B),
   where math is native.
-- `mt()` (italic scalars, bold vectors, sub/superscripts) and `vec()` live inside
-  `capsprom_architecture.py`, which draws its whole figure at import time; copy the two
-  functions into a new generator rather than importing that module (see the example).
+- `mt()` (italic scalars, bold vectors, sub/superscripts) and `vec()` are in
+  `schematic_svg.py`; import them from there.
 
 ## 7. Divergences from the literature
 

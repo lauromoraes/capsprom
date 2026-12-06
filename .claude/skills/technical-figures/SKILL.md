@@ -23,9 +23,9 @@ when the step needs them:
 | `specs/thesis_figure_spec.md` | precedence, nomenclature, engines (Templates A/B/C), geometry, 7 pt floor, colour layers and reserved colours, styles by figure type, files, captions, quality check |
 | `specs/academic_writing_spec.md` (notation section) and `docs/thesis/notation_audit.md` | **the thesis symbols**, which replace the literature's (e.g. attention is $\mathbf{Q}_{\mathrm{att}}$, $d_{\mathrm{key}}$, $n_{\mathrm{heads}}$; $x$ is a DNA sequence, $h$ the classifier, $L$ the window length) |
 | `docs/nomenclature.md`, `docs/glossary.md` | the words a figure may use (e.g. "harmonization", not the code's "canonicalization"; no internal codes in the thesis) |
-| `docs/thesis/figures/schematic_svg.py` | Template A helpers: `begin`, `box`, `rect`, `text`, `lines`, `data_flow`, `config_flow`, `weight_flow`, `panel`, `badge`, `folds`, `barrier`, `padlock`, `save`; palette constants |
-| `docs/thesis/figures/capsprom_architecture.py` | the reference architecture figure: `mt()` math labels, `vec()` capsule cells, `mbox()`, shapes read from `CapsPromConfig` |
-| `docs/thesis/preamble/figure_styles.tex` | Template B TikZ styles (`fig box`, `fig output`, `fig cell`, `fig label`, `fig note`, `fig panel`, `fig data`, `fig config`, `fig test`) |
+| `docs/thesis/figures/schematic_svg.py` | Template A helpers: `begin`, `box`, `rect`, `text`, `lines`, `mt` (math labels), `vec` (capsule cells), `poly`, `data_flow`, `config_flow`, `weight_flow`, `panel`, `badge`, `folds`, `barrier`, `padlock`, `save`; palette constants |
+| `docs/thesis/figures/capsprom_architecture.py` | the reference architecture figure: `mbox()`, shapes read from `CapsPromConfig` |
+| `docs/thesis/preamble/figure_styles.tex` | Template B TikZ styles (`fig box`, `fig output`, `fig cell`, `fig label`, `fig note`, `fig panel`, `fig panel letter`, `fig panel title`, `fig op`, `fig emph`, `fig data`, `fig config`, `fig test`) |
 | `docs/thesis/figures/plot_style.py` | Template C charts |
 | `docs/thesis/figures/*.py`, `docs/thesis/chapters/*.tex` | figures that already exist - check them first |
 
@@ -114,9 +114,11 @@ goes to its own figure.
   or run the generator in the WSL venv.
   Pass `save()` an **absolute** directory (a relative one breaks the browser step). Set
   `sys.dont_write_bytecode = True` before importing `schematic_svg` from another folder.
-  `panel()` defaults to `width=588`; pass the width your layout uses. There is no
-  multi-line box head and no overflow warning: about 4.7 units per character at
-  `BODY` (10.5) is a fair estimate; break long heads by hand and check the render. The
+  `panel()` defaults to `width=588`; pass the width your layout uses. A box head that
+  does not fit is a list of lines (`box(..., ["Coordinate", "mapping"], ...)`); there is
+  no overflow warning: about 4.7 units per character at `BODY` (10.5) is a fair
+  estimate, so check the render. Math labels use `mt()`, capsules `vec()`, and
+  training-only arrows `poly(points, GRAY, dash="4 3")`, which has a gray arrowhead. The
   PDF fonts are Type 3, which the spec accepts; its Contingency section covers rejection.
 - **Template B, where it lives**: in the thesis, a TikZ figure lives in the chapter
   source (spec Template B). While drafting, keep it in a standalone file outside the
@@ -132,22 +134,15 @@ goes to its own figure.
   strokes on the outer edge widen a standalone PDF beyond its nominal width (end with
   `\pgfresetboundingbox` and an explicit `\path` of the intended size); `\def` inside a
   `scope` is local; a parenthesis inside a coordinate ends it (wrap in braces).
-- **Panels in TikZ**: `fig panel` for the background, the letter as a node in
-  `\footnotesize\bfseries` with `text=fignavy`, the title beside it in
-  `\scriptsize\bfseries`. A single-panel figure has no letter.
+- **Panels in TikZ**: `fig panel` for the background, `fig panel letter` (10 pt bold)
+  and `fig panel title` (9 pt bold) beside it. A single-panel figure has no letter.
 - Fixed-width boxes (`text width=…`) with manual line breaks keep side-by-side variants
   identical; check for a single word alone on a line.
-- Inline options built only from existing colours are allowed for what the styles
-  lack: operator nodes (`circle, draw=figink, fill=white, inner sep=0pt,
-  minimum size=4mm, font=\scriptsize` with `$+$` or `$\times$`), and one emphasis for
-  the box that differs between variants (`line width=1pt, draw=figink`), explained in
-  the caption.
-- Sizes: panel letter `\footnotesize\bfseries` (10 pt), panel title
-  `\scriptsize\bfseries` (8 pt) in TikZ until the spec says how to reach its 9 pt.
-  Math subscripts at `\scriptsize` print at 6 pt; whether the spec's "including
-  subscripts' base text" allows that is an open point of the spec. Until it is decided:
-  keep every base symbol at ≥ 7 pt, avoid second-level scripts (≈ 5 pt), and list the
-  6 pt subscripts in your report.
+- `fig op` draws a sum or product node (write `$+$` or `$\times$` inside); `fig emph`
+  marks the one box that differs between variants, explained in the caption.
+- Scripts: first-level sub- and superscripts print at the engine's script size (6 pt
+  in TikZ, 72 % of the base in `mt()`/`rich()`), as the spec allows; keep every base
+  symbol at ≥ 7 pt and never use second-level scripts.
 - `pdffonts` must show every font embedded.
 
 ## Final checklist
