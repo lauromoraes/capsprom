@@ -169,3 +169,31 @@ def test_contract_matches_the_runner():
         assert sha256_file(Path(contract["inputs"][key])) == contract["inputs"][f"{key}_sha256"], (
             key
         )
+
+
+def test_run_refuses_without_a_matching_release(tmp_path):
+    runner.prepare(tmp_path)
+    with pytest.raises(ValueError, match="no release"):
+        runner.run(tmp_path, 1, None)
+    wrong = tmp_path / "wrong.yaml"
+    wrong.write_text(
+        yaml.safe_dump(
+            {"scope": {"contract_sha256": "0" * 64}, "execution_gates": {"training_enabled": True}}
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="different contract"):
+        runner.run(tmp_path, 1, wrong)
+    closed = tmp_path / "closed.yaml"
+    closed.write_text(
+        yaml.safe_dump(
+            {
+                "scope": {"contract_sha256": runner.CONTRACT_SHA256},
+                "execution_gates": {"training_enabled": False},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="does not open"):
+        runner.run(tmp_path, 1, closed)
+    assert not (tmp_path / "fits").exists()

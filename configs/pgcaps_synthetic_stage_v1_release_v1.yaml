@@ -1,0 +1,34 @@
+# Release v1 of the PGCaps synthetic stage (configs/pgcaps_synthetic_stage_v1.yaml, approved R-667).
+# It records the code gate as passed (R-677 code, make check-remote) and opens training_enabled
+# alone, on bioserver04, CPU only. Authorized by the project owner on 2026-12-05 ("Abra o gate de
+# código e rode no bioserver04", R-683).
+release:
+  name: pgcaps-synthetic-stage-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-05'
+  authorized_by: project_owner
+  research_log: R-677, R-678, R-683
+
+scope:
+  contract: configs/pgcaps_synthetic_stage_v1.yaml
+  contract_sha256: 80854507bc5b473328c3c5b9e56d31a7c8c420bd647211b33f29d6b796a65e6f
+  code_gate: >-
+    passed: generator v2, PG2, PG2p, the runner and its tests (R-677), the release check of R-683,
+    and make check-remote on the commit that holds this release
+  work: the 30 fits of the contract (PG1, PG2, PG2p x seeds 0 to 9, 60 epochs each) and the readout; synthetic data only
+  host: bioserver04
+  device: cpu
+  threads: 1 per fit
+  workers: 6, at nice 10, because the host is shared with other CPU runs at the time of launch
+  environment: /mnt/data/dprom/envs/capsprom-py313
+  run_folder: /mnt/data/dprom/pgcaps_synthetic_stage_v1
+  code: the commit that holds this release, sent as `git -c core.autocrlf=false archive` into repo-<commit> and checked by the contract hash
+  inputs_on_host: none; the generator builds every row from its seed
+  dry_check: prepare passes the contract hash; run refuses without this release; one test fit before the launch is not required (the suite covers a one-epoch fit)
+  returned_to_workstation: plan_state.json, fits/*.json, readout.json and the run log, into outputs/remote_snapshots/pgcaps_synthetic_stage_v1/, checksum-verified
+  cost_estimate: not measured; R-644 ran 10 fits of PG1 for 60 epochs in one batch
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false

@@ -16780,3 +16780,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 
   The launch gets its own entry.
 - **State.** No run yet. The test step stays closed.
+
+## R-683 · 2026-12-05 · PGCaps synthetic stage: code gate passed, release authorized, run launched on bioserver04
+
+- **Decision (project owner, 2026-12-05, "Abra o gate de código e rode no bioserver04").** The code gate of `configs/pgcaps_synthetic_stage_v1.yaml` (approved R-667) is passed and the 30 fits are authorized. The contract stays as approved; the opening is recorded in `configs/pgcaps_synthetic_stage_v1_release_v1.yaml`, which opens `training_enabled` alone, on bioserver04, CPU only.
+- **Code added for the release.** `run` now refuses unless a release opens `training_enabled` for the approved contract hash (the shared `recon_global.check_release`), and records the release hash in the plan; `prepare` takes the archived commit (`--code-commit`), since bioserver04 gets the code by `git archive`. A test checks the three refusals. `make check-remote`: 1,390 passed, 55 skipped.
+- **Launch.** The host was shared at launch (load about 37 on 16 threads: ten `fair.py` fits of another session and five other workers), so the release sets 6 workers at nice 10, one thread each. Run folder `/mnt/data/dprom/pgcaps_synthetic_stage_v1/`.
+- **State.** Synthetic data only; no project dataset, split, or test row is read.

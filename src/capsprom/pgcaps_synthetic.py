@@ -53,15 +53,20 @@ def fit_path(root: Path, arm: str, seed: int) -> Path:
     return root / "fits" / f"{arm}_seed{seed}.json"
 
 
-def prepare(root: Path) -> dict[str, Any]:
+def prepare(root: Path, code_commit: str | None = None) -> dict[str, Any]:
+    """Write the plan; on a host that got the code by `git archive`, pass the archived commit."""
     load_contract()
-    commit = subprocess.run(
-        ["git", "rev-parse", "HEAD"], capture_output=True, text=True
-    ).stdout.strip()
+    if code_commit is None:
+        try:
+            code_commit = subprocess.run(
+                ["git", "rev-parse", "HEAD"], capture_output=True, text=True
+            ).stdout.strip()
+        except OSError:
+            code_commit = ""
     plan = {
         "contract": str(CONTRACT),
         "contract_sha256": CONTRACT_SHA256,
-        "code_commit": commit or "unknown",
+        "code_commit": code_commit or "unknown",
         "units": {f"{arm}_seed{seed}": "pending" for arm in ARMS for seed in SEEDS},
     }
     path = root / "plan_state.json"
@@ -168,12 +173,20 @@ def _fit_job(arm: str, seed: int, root: str) -> str:
     return f"{arm}_seed{seed}"
 
 
-def run(root: Path, workers: int) -> dict[str, Any]:
+def run(root: Path, workers: int, release: Path | None) -> dict[str, Any]:
+    """Train the pending fits; the contract keeps training closed, so a release must open it."""
+    from capsprom.recon_global import check_release
+
     load_contract()
+    if release is None:
+        raise ValueError("training is closed in the contract and no release was given")
+    release_sha256 = check_release(release, "contract_sha256", CONTRACT_SHA256, "training_enabled")
     state_path = root / "plan_state.json"
     plan = json.loads(state_path.read_text(encoding="utf-8"))
     if plan["contract_sha256"] != CONTRACT_SHA256:
         raise ValueError("the plan was prepared under another contract")
+    if plan.setdefault("release_sha256", release_sha256) != release_sha256:
+        raise ValueError("the plan was started under another release")
     for unit in plan["units"]:  # a fit file written before an interruption counts as done
         arm, seed = unit.rsplit("_seed", 1)
         if fit_path(root, arm, int(seed)).exists():
