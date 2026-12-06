@@ -17556,3 +17556,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   Pending: the runner and readout, owner approval, a release.
 - **State.** No approved contract, release, dataset, or split changed. Nothing was trained.
   No test partition was read.
+
+## R-726 · 2026-12-06 · PGCaps synthetic stage v4: code written, full suite passes
+
+- **Request (project owner, 2026-12-06, "Commite e comece").** Commit the v4 contract (e005022, private index) and write the v4 code.
+- **Code (uncommitted).** `src/capsprom/models/pgcaps_v4.py` (sha256 3012dc78…): `BatchScale` (batch scalar in training, running mean from the first batch in evaluation, and the evaluation-batch value recorded beside it) and `PGCapsNetV4` over `PGCapsNetV3`. C4 runs through a `BatchScale` (the v3 buffer is removed); C5 replaces the C10 head's `squash` attribute with the squash of the batch-scaled sum, so `content_pool.py` is unchanged; C6 keeps the per-type vote sums, takes the second largest type length as the promoter length and the summed vote as its direction. PG2v4m has C6 and no C10 (no C5). `pgcaps_synthetic.py` (66f6e052…): stage v4 (contract SHA 47f93c51…, tested PG2v4 and PG2pv4, descriptive PG2v4m) and per-epoch `promoter_batch_scale`, `agreement_share` (top two type lengths within a factor of 2), `class_scale`, `class_batch_scale` and class norm quantiles before and after C5. `scripts/run_pgcaps_synthetic.py` accepts `--stage v4`. `tests/test_pgcaps_synthetic_v4.py`: 10 tests, including one type giving a short promoter capsule and two giving a long one.
+- **Checks.** 41 PGCaps tests pass; ruff clean; `make check-remote` 1435 passed, 56 skipped.
+- **State.** The contract file is unchanged; the code and execution gates stay closed. Next: probe P1 (PG2v4 seed 0, 10 epochs; loss below 0.60, a delta moved more than 2 nt, one-box rejection at least 0.5).
+
+
+## R-732 · 2026-12-06 · PGCaps synthetic stage v4, probe P1 fails on the loss alone: no saturation, delta moves, one-box rows are rejected, but learning is slow
+
+- **Request (project owner, 2026-12-06, "Sim, rode o P1").** Run the pre-registered probe P1 of `configs/pgcaps_synthetic_stage_v4.yaml` (R-725).
+- **Run.** bioserver04, CPU, standing rule; working-tree code (R-726; `pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` 66f6e052…, matching the workstation) in `/mnt/data/dprom/pgcaps_v4_p1/`; PG2v4 seed 0, 10 epochs; `p1_PG2v4_seed0.json` (sha256 12ccdbc2…, returned to `outputs/remote_snapshots/pgcaps_v4_p1/`, gitignored).
+- **Rule (pre-registered) and result.** Epoch-10 training loss below 0.60: **fail** (0.6658). Some delta moved more than 2 nt: pass (3.46 nt, −40 → −43.5). One-box rejection at least 0.5: pass (0.65). **P1 fails**, so by the contract the 30 fits do not run and the stage is redrafted; no release is prepared.
+- **Readout.** Loss 0.968, 0.717, 0.708, 0.694, 0.703, 0.701, 0.687, 0.689, 0.673, 0.666; validation accuracy 0.50 to 0.52 through epoch 7, then 0.585, 0.619, 0.631. At epoch 10: MCC 0.27, not collapsed (row distance 0.024), TSS share within 2 nt 0.09 (median error 10 nt), decoy-positive acceptance 0.72. Class-capsule saturation 0.0 at every epoch (P1 of v3: 1.0); the C5-normalised class norm has a median of 1.32 at epoch 1 and 0.68 at epoch 10. The normalised promoter norm sits at a median of 0.6 to 1.0. Delta moves steadily from epoch 6 (the −40 type to −43.5), sigma stays near 8 nt. The share of candidates where the top two types agree within a factor of 2 falls from 0.50 to 0.41.
+- **Reading (not tested, one seed, 10 of 60 epochs).** C5 removed the class saturation and C6 the box-presence shortcut (one-box rejection 0.65, against 0.09 for PG2v3m). This is the first PGCaps probe with every mechanism working; what remains is speed: the accuracy only leaves chance at epoch 8 and is still rising at epoch 10. The P1 threshold of 0.60 at epoch 10 was set before any probe had learned, and the fit itself runs 60 epochs; a probe of more epochs, or a relaxed threshold, would be a change made after seeing this result and needs an owner decision recorded as such.
+- **State.** No contract, release, dataset or split changed. The v4 code (R-726) and this entry are uncommitted.
+
+
+## R-733 · 2026-12-06 · PGCaps synthetic stage v4: a 60-epoch probe, decided after P1 was seen
+
+- **Decision (project owner, 2026-12-06, "Sondagem de 60 épocas"), made after the P1 result (R-732).** Run PG2v4 seed 0 for the contract's full 60 epochs before any redraft. This is a post-result decision: P1 failed its pre-registered loss threshold, and by the contract the 30 fits do not run. The longer probe does not reverse that; it is descriptive, and whether the stage continues (a v4 amendment with a new P1 rule, or v5) is a separate owner decision taken after reading it.
+- **Fixed before the run.** Same code and host as P1 (`/mnt/data/dprom/pgcaps_v4_p1/code`, `pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` 66f6e052…); the readout reports the P1 quantities at epochs 10, 30 and 60, the first epoch above 0.8 accuracy, and the v1 gate quantities (MCC, TSS share within 2 nt, collapse) at epoch 60, against PG1 seed 0 of v1 (MCC in the v1 run). No threshold is set now, so none can be tuned to it.

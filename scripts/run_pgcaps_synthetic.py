@@ -1,7 +1,7 @@
-"""Prepare, run, and read out the PGCaps synthetic stage, v1, v2 or v3 (configs/pgcaps_synthetic_stage_v*.yaml).
+"""Prepare, run, and read out the PGCaps synthetic stage, v1 to v4 (configs/pgcaps_synthetic_stage_v*.yaml).
 
 Synthetic data only, on bioserver04 (CPU). `run` needs the release that opens training; one
-worker per fit, one thread each. v2 and v3 `run` and `readout` need `--v1-root`, the returned v1 run.
+worker per fit, one thread each. v2 to v4 `run` and `readout` need `--v1-root`, the returned v1 run.
 `probe` trains one fit for a few epochs and writes its per-epoch trace (R-704 answer 5); it is
 not part of a contract run and writes nothing under `--root`. `norms` is diagnostic D0 of the
 v3 draft (R-710): promoter and class norm quantiles at epochs 0, 1 and 10 and the epoch-1
@@ -21,7 +21,7 @@ from capsprom.state import write_json_atomic
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("prepare", "run", "readout", "probe", "norms"))
-    parser.add_argument("--stage", choices=("v1", "v2", "v3"), default="v1")
+    parser.add_argument("--stage", choices=("v1", "v2", "v3", "v4"), default="v1")
     parser.add_argument("--root", type=Path, default=None)
     parser.add_argument("--workers", type=int, default=10)
     parser.add_argument(

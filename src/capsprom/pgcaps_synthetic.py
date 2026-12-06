@@ -43,6 +43,13 @@ STAGES = {
         "descriptive": ("PG2v3m",),  # without C10, not gated (owner answer, R-716)
         "v1_counterpart": {"PG2v3": "PG2", "PG2pv3": "PG2p"},
     },
+    "v4": {
+        "contract": Path("configs/pgcaps_synthetic_stage_v4.yaml"),
+        "sha256": "47f93c517c72bccc3d099f54a1b5d008d75e63f390457ddf074765ade0f988a8",  # R-725
+        "tested": ("PG2v4", "PG2pv4"),
+        "descriptive": ("PG2v4m",),  # C6 without C10, not gated (owner answer, R-724)
+        "v1_counterpart": {"PG2v4": "PG2", "PG2pv4": "PG2p"},
+    },
 }
 V1_READOUT_SHA256 = "908863022a32c979ff32267dcd7fe65bd731e1936bae651e12a0d1e8364fd394"  # R-690
 EQUIVALENCE_KEYS = ("accuracy", "mcc", "row_distance")
@@ -145,6 +152,18 @@ def _evaluate(model, x, labels: np.ndarray, records: dict[str, np.ndarray]) -> d
         result["normalised_norm_quantiles"] = torch.quantile(
             raw / model.last_scale, levels
         ).tolist()
+    if getattr(model, "promoter_scale", None) is not None:  # v4: C4 batch value, C6 agreement
+        result["promoter_batch_scale"] = model.promoter_scale.last_batch_scale.item()
+        result["agreement_share"] = model.last_agreement
+    if getattr(model, "class_scale", None) is not None:  # C5 of v4
+        levels, scale = torch.tensor([0.05, 0.5, 0.95]), model.class_scale
+        raw = scale.last_raw_norm.flatten()
+        result["class_scale"] = scale.last_scale.item()
+        result["class_batch_scale"] = scale.last_batch_scale.item()
+        result["class_raw_norm_quantiles"] = torch.quantile(raw, levels).tolist()
+        result["class_normalised_norm_quantiles"] = torch.quantile(
+            raw / scale.last_scale, levels
+        ).tolist()
     kind = records["kind"]
     one_box = kind == "one_box"
     decoy_positive = (labels == 1) & (records["decoy_start"] >= 0)
@@ -180,6 +199,7 @@ def train_fit(
     from capsprom.models.pgcaps import build_arm, sigma70_tss_set
     from capsprom.models.pgcaps_v2 import build_arm_v2
     from capsprom.models.pgcaps_v3 import build_arm_v3
+    from capsprom.models.pgcaps_v4 import build_arm_v4
     from capsprom.models.spacing_caps import one_hot
 
     torch.set_num_threads(1)
@@ -189,7 +209,9 @@ def train_fit(
     x, y = one_hot(train_sequences), torch.tensor(train_labels, dtype=torch.float32)
     xv = one_hot(valid_sequences)
     torch.manual_seed(seed)
-    if arm.endswith(("v3", "v3m")):
+    if arm.endswith(("v4", "v4m")):
+        model = build_arm_v4(arm)
+    elif arm.endswith(("v3", "v3m")):
         model = build_arm_v3(arm)
     else:
         model = build_arm_v2(arm) if arm.endswith("v2") else build_arm(arm)
@@ -213,7 +235,9 @@ def train_fit(
         row = {"epoch": epoch, "loss": total / len(y), "accuracy": evaluation["accuracy"]}
         row["class_saturation"] = evaluation["class_saturation"]
         for key in ("delta", "sigma", "promoter_saturation", "promoter_scale",
-                    "raw_norm_quantiles", "normalised_norm_quantiles"):  # fmt: skip
+                    "raw_norm_quantiles", "normalised_norm_quantiles", "promoter_batch_scale",
+                    "agreement_share", "class_scale", "class_batch_scale",
+                    "class_raw_norm_quantiles", "class_normalised_norm_quantiles"):  # fmt: skip
             if key in evaluation:
                 row[key] = evaluation[key]
         trace.append(row)
