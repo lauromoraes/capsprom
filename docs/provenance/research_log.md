@@ -16952,3 +16952,21 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - *PG2p.* Three seeds learn late (MCC 0.77, 0.67, 0.69; first epoch above 0.8 at 42, 31, 43); their TSS share within 2 nt is 0.36, 0.01, 0.22. Δ and σ also stay near their start. The seven collapsed seeds again have saturated class capsules.
 - **Reading (not a decision).** The pose-agreement layer as specified does not train on this benchmark: the class head saturates (R-636), and Δ does not move, so votes never meet at the TSS. Candidate causes, none tested: the sum over up to 176 kernel-weighted votes before the squash without √N scaling (the F1 kit left out by answer 5), the Δ grid start far from the true offsets, and σ of 4 nt too narrow for votes to find each other. Section 3.7 of the proposal (R-676) already lists the wide-σ and spread-Δ start and a bounded class gain.
 - **State.** No contract, gate, release, dataset, or split changed. No project data or test row was read.
+
+## R-691 · 2026-12-06 · Content-pooling stage 2 read: no content arm passes, none kept for stage 3
+
+- **Run.** `sparse-content-stage2-v1` (R-634, R-641) ended on bioserver03 at 2026-12-06T02:12:56Z with exit code 0 and 630 of 630 inner-fold fits completed. The readout (`content` on CPU, then `decide`; no training, no test partition) ran on the host by `readout_stage2.sh` (`48609a3d…`, boot-resume row `sparse-content-stage2-v1-readout`) and ended 02:37:01Z with exit code 0. Returned to `outputs/remote_snapshots/sparse_content_stage2_v1/` (not committed) and checked by SHA-256: `plan_state.json` `249b110a…`, `content.json` `7cb9e144…`, `decide.json` `df0eaf59…`, `mlflow.db` `cd4df9eb…`.
+- **Rule (δ = 0.01, median paired differences of best validation MCC, o16).**
+
+  | Arm | vs T3: C. pneumoniae | E. coli | P. putida | vs T0: C. pneumoniae | E. coli | P. putida |
+  |---|---|---|---|---|---|---|
+  | C8 | −0.165 | −0.062 | −0.023 | −0.125 | −0.034 | −0.008 |
+  | C10 | −0.199 | −0.067 | −0.025 | −0.158 | −0.040 | −0.009 |
+  | C12 | −0.165 | −0.207 | −0.110 | −0.124 | −0.179 | −0.094 |
+
+  No content arm passes against T3 or T0; `kept_for_stage3` is empty. The plain mean (R2) also loses to T3 (−0.159, −0.057, −0.093), so stage 1's finding that the plain mean beat T3 at 650 rows does not carry over to project data.
+- **Content threshold.** C8, C10, and C12 are content-dependent in all three datasets (C8 and C10: shift consistency 0.53 to 0.94, row distance 0.58 to 0.89, support 6 to 22 positions; C12: shift consistency 0.95 to 0.97, row distance 0.39 to 0.42, but support close to the whole input, 743 to 1,753). T0 and T3 stay far below 0.1 on both measures. Content-dependent pooling is thus learned on project data, and it costs MCC.
+- **Epoch-cap rule (R-641).** Flagged as budget-limited (more than 20 % of fits at best epoch ≥ 40): C12-o16 and R2 on E. coli (27 % each) and C12-o32 on C. pneumoniae (33 %). C12's −0.207 against T3 on E. coli is a lower bound, but C12 also fails, unflagged, on the other two datasets, so a higher cap cannot change its verdict; no rerun follows. No fit reached 50 epochs except one C8-o16 fit on E. coli.
+- **d_out (descriptive).** T3 at d_out 8 collapses in 7 and 8 of 15 fits on C. pneumoniae and P. putida (−0.294 and −0.233 against o16; saturated share 1.0 on C. pneumoniae), as in pilot Y. C8 and C10 are flat across 8, 16, and 32 (within ±0.026), without collapses except one C10-o8 fit. C12 at d_out 32 degrades (−0.165, −0.391, −0.041; E. coli median MCC 0.161, 1 to 2 collapses).
+- **Reading.** On TSS-aligned 81-nt windows the learned positional mask (T3) is what the class layer needs; the null of section 9a stage 3 applies. By the plan, stage 3 (the search study of section 9) takes T3, under its own contract. Checkpoints stay on the host until the owner decides on deletion (release retention rule).
+- **State.** No dataset, split, contract, or code changed. No test partition was read; no score is reported as performance.

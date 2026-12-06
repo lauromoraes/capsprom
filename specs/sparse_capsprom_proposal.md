@@ -349,8 +349,8 @@ then the step to the 36 datasets of training contract v2. Each step needs its ow
 Drafted 2026-12-05 at the owner's request after the pilot T readout. It lists what must change
 for SparseCapsProm to select primary capsules by their content, and how a study would choose
 among the options. The owner answered D8 to D10 on 2026-12-05 (R-618): content dependence is a
-goal, and stage 1 is the adjusted design below. Stage 1 ran (R-619 to R-622); the stage 2
-contract is drafted (R-633). Each stage needs its own contract and release.
+goal, and stage 1 is the adjusted design below. Stage 1 ran (R-619 to R-622); stage 2 ran
+(R-633, R-641) and kept no content arm (R-691). Each stage needs its own contract and release.
 
 ### Why pilot T is not content routing
 

@@ -1913,7 +1913,7 @@
       "job_id": "sparse-content-stage2-v1",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_py.log",
-      "notes": "R-633, R-634, R-641. Content-pooling stage 2 (C8, C10, C12 against T3 and T0, plain mean R2, d_out 8/16/32), contract 19554ee1..., release 580ab1d5.... Code 5ccd194 as an LF git archive, 1,218 files verified. Six contract-v2 training files copied from the G3 study copy and matched by SHA-256; no test file. Dry check passed. Plan 70754d2c..., 126 units, 630 inner-fold fits. Boot-time resume row added to /mnt/nupeb/dprom/ops/resume_jobs.tsv (backup resume_jobs.tsv.bak-stage2). After completion: content, then decide, on the host.",
+      "notes": "R-633, R-634, R-641. Content-pooling stage 2 (C8, C10, C12 against T3 and T0, plain mean R2, d_out 8/16/32), contract 19554ee1..., release 580ab1d5.... Code 5ccd194 as an LF git archive, 1,218 files verified. Six contract-v2 training files copied from the G3 study copy and matched by SHA-256; no test file. Dry check passed. Plan 70754d2c..., 126 units, 630 inner-fold fits. Boot-time resume row added to /mnt/nupeb/dprom/ops/resume_jobs.tsv (backup resume_jobs.tsv.bak-stage2). After completion: content, then decide, on the host. Completed 630/630, exit 0; readout (content on CPU, decide) by readout_stage2.sh 48609a3d..., exit 0 at 2026-12-06T02:37:01Z; returned files checked by SHA-256; resume rows removed. Readout R-691.",
       "remote_process_id": 18485,
       "result_paths": [
         "outputs/sparse_content_stage2_v1/plan_state.json",
@@ -1925,7 +1925,9 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-05T19:24:02Z",
-      "status": "running",
+      "status": "completed",
+      "finished_at_utc": "2026-12-06T02:12:56Z",
+      "exit_code": 0,
       "working_directory": "/mnt/nupeb/dprom/sparse_content_stage2_v1"
     },
     {
