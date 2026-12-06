@@ -285,8 +285,8 @@ def lint(svg_text, width):
         dash = float(re.search(r'stroke-dasharray="([\d.]+)', el).group(1))
         stroke = re.search(r'stroke="(#[0-9A-Fa-f]{6})"', el)
         stroke = stroke.group(1).upper() if stroke else "?"
-        if dash > 2 and stroke != PURPLE.upper():  # dots (<= 2) are guides and hollow folds
-            warnings.append(f"dashed stroke {stroke} is not purple: dashes mean configuration")
+        if dash > 2 and stroke not in (PURPLE.upper(), RED.upper()):  # dots (<= 2): guides, training only, hollow folds
+            warnings.append(f"dashed stroke {stroke} is neither purple nor red: dashes mean configuration or the test path")
     for w in dict.fromkeys(warnings):
         print(f"lint: {w}")
     return warnings

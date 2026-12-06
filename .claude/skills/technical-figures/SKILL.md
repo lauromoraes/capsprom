@@ -118,7 +118,7 @@ goes to its own figure.
   does not fit is a list of lines (`box(..., ["Coordinate", "mapping"], ...)`); there is
   no overflow warning: about 4.7 units per character at `BODY` (10.5) is a fair
   estimate, so check the render. Math labels use `mt()`, capsules `vec()`, and
-  training-only arrows `poly(points, GRAY, dash="4 3")`, which has a gray arrowhead. The
+  training-only arrows `poly(points, GRAY, dash="1.5 2")` (dotted), which has a gray arrowhead. The
   PDF fonts are Type 3, which the spec accepts; its Contingency section covers rejection.
 - **Template B, where it lives**: in the thesis, a TikZ figure lives in the chapter
   source (spec Template B). While drafting, keep it in a standalone file outside the
@@ -183,7 +183,7 @@ Minimal, runnable, no new dependencies; each writes where you tell it, never int
 
 | File | Engine | Shows |
 |---|---|---|
-| `examples/svg_conv_capsule_overview.py` | A | architecture overview: input example, shapes computed from `CapsPromConfig` under the blocks, capsule cells, length bars, a training-only dashed decoder |
+| `examples/svg_conv_capsule_overview.py` | A | architecture overview: input example, shapes computed from `CapsPromConfig` under the blocks, capsule cells, length bars, a training-only dotted decoder |
 | `examples/tikz_kfold_protocol.tex` | B | k-fold protocol: one row per fold, one accent for the held-out part, a separate test path |
 
 ```

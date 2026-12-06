@@ -146,6 +146,8 @@ Line style carries the meaning first; the color repeats it.
 | configuration or rule | dashed arrow | purple `#6A4C93` | `#EEE9F5` |
 | weight transfer | hollow thick arrow | orange `#C25E12` | `#FBEBDD` |
 | held-out test, barrier, TSS | hatching, padlock (only here), tick | red `#9B2C2C` | `#F7E4E4` |
+| path into the test set (TikZ `fig test`) | densely dashed arrow, the one dash outside purple | red `#9B2C2C` | — |
+| training-only path (reconstruction decoder, auxiliary loss) | dotted arrow (dots ≤ 2), keyed "training only" once; or a separate panel | gray `#4E5B68` | — |
 | secondary category of a schematic (e.g. prokaryotic windows, reconstructed datasets) | box fill | teal `#1F7A70` | `#E0F0EE` |
 | capsule layers in architecture figures | box fill and a 1.6 outline (1.0 elsewhere), the grayscale cue | teal `#1F7A70` | `#E0F0EE` |
 | scalar feature maps in architecture figures | box fill, 1.0 outline | box line `#8C99A6` | `#EDF0F3` |
@@ -235,7 +237,8 @@ Those series therefore always carry a distinct marker or a direct label.
   - Capsules as vectors of cells (`vec()` of `schematic_svg.py`), with ℝ^d and ‖·‖ < 1 next to them;
     class scores as length bars; values that only illustrate are marked
     "illustrative" in the panel.
-  - The reconstruction decoder and any training-only path dashed gray.
+  - The reconstruction decoder and any training-only path dotted gray, or in a
+    separate panel; dashes stay purple (configuration) and red (test path).
   - Flat blocks only; no 3D perspective.
 - **Data charts.** No top or right spine; light horizontal grid only; one y
   axis; direct labels for up to four series, legend beyond; confidence
@@ -451,6 +454,6 @@ Before a figure enters the thesis, verify in the compiled PDF that:
 - color roles match the table above and the figure reads in grayscale
   (render it with `pdftoppm -gray -r 110 -png` and look);
 - `save()` of `schematic_svg.py` printed no `lint:` line (text below 7 pt,
-  more than three light box fills, a dashed stroke that is not purple);
+  more than three light box fills, a dashed stroke that is neither purple nor red);
 - `pdffonts` on the figure PDF shows only embedded fonts;
 - the generator, SVG (if any), and PDF are committed together.

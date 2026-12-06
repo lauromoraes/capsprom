@@ -3,7 +3,7 @@
 Shows the idioms of the technical-figures skill on the project's own helpers
 (docs/thesis/figures/schematic_svg.py): one concrete input example at the left, flat blocks
 left to right, the tensor shape under each block (computed, never typed), capsules as
-columns of cells (`vec()`) with a heavier teal outline, length bars for class scores, a dashed gray
+columns of cells (`vec()`) with a heavier teal outline, length bars for class scores, a dotted gray
 training-only decoder, and one lettered panel.
 
 Usage: python svg_conv_capsule_overview.py [absolute outdir]   (default: <temp>/technical-figures)
@@ -87,9 +87,9 @@ for k, (name, frac) in enumerate([("promoter", 0.86), ("non-promoter", 0.21)]):
     text(530, 105 + k * 32, name, color=GRAY)
 text(530, 158, "illustrative lengths", style="italic", color=MUTED)
 
-# training-only decoder: dashed gray, keyed once in the panel
-poly([(449, y + h + 26), (449, 206), (300, 206)], GRAY, 1.2, dash="4 3")
-rect(196, 194, 104, 24, fill="#FFFFFF", stroke=GRAY, dash="4 3")
+# training-only decoder: dotted gray, keyed once in the panel
+poly([(449, y + h + 26), (449, 206), (300, 206)], GRAY, 1.2, dash="1.5 2")
+rect(196, 194, 104, 24, fill="#FFFFFF", stroke=GRAY, dash="1.5 2")
 text(248, 210, "Reconstruction", anchor="middle", color=GRAY)
 text(310, 222, "training only", style="italic", color=MUTED)
 

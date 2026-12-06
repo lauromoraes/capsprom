@@ -92,7 +92,7 @@ Observed in U-Net Fig 1, SegNet Fig 2, seq2seq, Transformer Fig 1:
   new ones: blocks left to right, **shapes for both windows under each block** (81 bp in
   ink, 251 bp in gray italics, keyed once), dimensions computed from `CapsPromConfig`
   through `config_defaults()`/`dims()`, capsule blocks with a heavier teal outline, the
-  decoder dashed gray.
+  decoder dotted gray.
 - 1D sequence models: **channels × positions**; never reshape a sequence into a 2D grid
   to make it look like an image model.
 - When a block's width means something (positions), use one shared scale in that panel

@@ -62,7 +62,7 @@ Figs 1-2, Efficient-CapsNet (Mazzia et al. 2021) Figs 2 and 4:
 
 ## 4. Decoder and auxiliary losses
 
-- Training-only paths (reconstruction decoder, auxiliary loss) are **dashed gray** in the
+- Training-only paths (reconstruction decoder, auxiliary loss) are **dotted gray** in the
   project and are labelled "training only" once.
 - Masking: show which class capsule feeds the decoder ("masked by the true class").
 
@@ -84,7 +84,7 @@ Figs 1-2, Efficient-CapsNet (Mazzia et al. 2021) Figs 2 and 4:
 |---|---|
 | 3D slabs for capsule tensors (CapsNet, DeepCaps) | flat blocks; vectors as cell columns |
 | Capsule dimension sometimes only in the text | ℝ^d beside the vector, in the figure |
-| Decoder in a separate figure | separate panel or dashed gray branch in the same figure, keyed "training only" |
+| Decoder in a separate figure | separate panel or dotted gray branch in the same figure, keyed "training only" |
 
 Not verified: Matrix capsules with EM routing (Hinton et al., ICLR 2018) could not be
 opened for this study; its pose-matrix figures may follow other conventions.

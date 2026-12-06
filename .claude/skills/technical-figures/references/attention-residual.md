@@ -28,8 +28,8 @@ Seen in ResNet Figs 2 and 5, SE-ResNet Fig 3, Transformer Fig 1, ViT Fig 1:
 - **Activation after the merge** drawn after ⊕ when the model does so (ResNet's final
   ReLU), so the order of operations is visible.
 - **Projection shortcuts** (dimension change): ResNet draws them dotted (Fig 3). In this
-  project dashes are reserved (purple = configuration, gray = training only, red = test
-  path), so draw the projection as a **solid data arrow through an explicit projection
+  project dashes are reserved (purple = configuration, red = test path; training only is
+  dotted gray), so draw the projection as a **solid data arrow through an explicit projection
   box** ("convolution, kernel 1, stride 2"), labelled with its symbol, and explain it in
   the caption.
 - **Bottleneck widths** on the boxes or beside them ("256-d" in, "64-d" inside, ResNet
@@ -107,7 +107,7 @@ Transformer Fig 1, ViT Fig 1:
   to top consistently and the caption says so.
 - Use the nomenclature's names for blocks (e.g. the thesis' term for the residual stem,
   not a run code).
-- Dashed lines keep the spec's meanings only (configuration, training only, test path);
+- Dashed lines keep the spec's meanings only (configuration, test path); training-only paths are dotted;
   projections and masks are boxes on solid data arrows.
 - Drawing this repository's block: follow the code (e.g. whether it has batch
   normalisation, where the activation sits); a textbook block says "generic" in the
