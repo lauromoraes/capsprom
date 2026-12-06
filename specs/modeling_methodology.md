@@ -732,7 +732,11 @@ the contracts since R-539 already carry, and nothing here changes an approved co
     separate the effect of F1 from the gain of the search. Both report their degenerate-fit
     rate.
   - G1 and the CNNs have no vote sum. The matched CNN (G2a) is matched to the G3 lock's
-    parameter count, which F1 does not change, so its rule D3 is unchanged.
+    parameter count, which F1 does not change, so its rule D3 is unchanged. G2a takes the
+    lock's learning rate under M-20b, twice the selected rate (owner answer 4), so the lock
+    and G2a still differ only in the capsule part (Part 4, E4). The count includes the SB2
+    bias of the v3 locks: 32 parameters in each of the 36 locks (2 class capsules of
+    dimension 16), inside the D3 tolerance.
 - **M-20e, selection under a different model.** The G3 locks and s20 and s47 were selected
   without F1 and are refit with it (owner choice, R-539). The thesis states this as a
   limitation; no new search is run. Pilots already read out at the old rate keep their
@@ -742,7 +746,8 @@ the contracts since R-539 already carry, and nothing here changes an approved co
   (best validation MCC below 0.05).
 - **Implementation needed before the extended scope runs.** These guards refuse F1 today:
   - `capsprom_variants.check_variant` (pilot P variants, E9 and E10);
-  - `matched_cnn.d3_config` (G2a from a v2 lock);
+  - `matched_cnn.d3_config` (G2a from a v3 lock; it also refuses SB2, and its test covers
+    both F1 and SB2);
   - `g3_routing_coupling.primary_capsules` (E8 replay).
 
   Each guard is lifted with its own test when a contract needs it. The Efficient-CapsNet
@@ -757,6 +762,7 @@ the contracts since R-539 already carry, and nothing here changes an approved co
      at the lock, run under F1, is itself the test of whether routing does work under F1,
      and E8 reports the coupling deviation from uniform next to it. R-496 found the coupling
      farther from uniform with F1, and R-520 found it still soft.
+  4. The matched CNN (G2a) inherits twice the lock's selected learning rate (M-20d; R-730).
 
 ## Part 4: Comparisons and order of execution
 
@@ -1032,7 +1038,7 @@ these or needs a design that does not exist.
 | M-17 | Parsimony preference for G3 | **Decided (R-205):** rules A and B of Part 3 with δ = 0.01; no parameter cap |
 | M-18 | Global configuration on `recon` | **Decided in outline (R-207):** one CapsProm configuration searched on all datasets with an equal-weight objective, one model per dataset, against `cnnprom_usual`, `recon` only. Points M-18a to M-18f decided in the session of 2026-11-23 and approved in `configs/capsprom_global_recon_study_v1.yaml` (R-261, R-262): cluster-then-dataset weights over the 30 primary datasets, raw weighted mean, local pruning rule with all-dataset rungs, its own screening on `recon`, K = 50, secondary with its own Holm family of three contrasts, `recon` only in this setting. The stage-3 contracts of E15 and E16 carry the epoch-floor sensitivity of E3 with the same rule, on both sides of every contrast (R-327) |
 | M-19 | Optimized global CNN on `recon` | **Decided in outline (R-207):** a searched CNN (the lapsed G2b) under the M-18 protocol with equal budget, started from `cnnprom_usual`, the Table 2 architectures, and the matched CNN of the reference configuration (M-19a, decided). Points M-19b to M-19e approved in `configs/cnn_global_recon_study_v1.yaml` (R-263, R-264): a 12-dimension CNN space screened on `recon` like E15, starting trials kept by extending the frozen ranges, rules A and B of M-17, `recon` only |
-| M-20 | Scaled vote sum (F1) in capsule models | **Decided (R-603, R-638):** F1 and twice the selected learning rate in every CapsProm model with a dynamic-routing vote sum; the reference configuration runs without F1 (primary) and with F1 (descriptive); the degenerate-fit rate (best validation MCC below 0.05) is reported; E8 is the routing check under F1 (Part 3) |
+| M-20 | Scaled vote sum (F1) in capsule models | **Decided (R-603, R-638):** F1 and twice the selected learning rate in every CapsProm model with a dynamic-routing vote sum; the reference configuration runs without F1 (primary) and with F1 (descriptive); the degenerate-fit rate (best validation MCC below 0.05) is reported; E8 is the routing check under F1; G2a inherits the doubled rate (R-730) (Part 3) |
 
 ## Documents that lag behind the log
 
