@@ -80,11 +80,11 @@ strip(140, 8, 24, "Negative", "spacer 24 bp (negatives: 10–13 or 22–26 bp)")
 
 text(20, 202, "**Reach**")
 rx0 = X0 + 20 * CW  # aligned on the positive TTGACA
-for i, (span, color, label) in enumerate([(M["kernel"], NAVY, f"primary capsule: {M['kernel']} bp"),
+for i, (span, color, label) in enumerate([(M["kernel"], L_TEAL, f"primary capsule: {M['kernel']} bp"),
                                          (23, MUTED, "hexamer starts in positives: 21–25 bp apart"),
                                          (REACH, TEAL, f"motif capsule: {REACH} bp")]):
     y = 190 + i * 14
-    rect(rx0, y, span * CW, 6, fill=color, stroke=color, sw=0.6, rx=1)
+    rect(rx0, y, span * CW, 6, fill=color, stroke=TEAL if color == L_TEAL else color, sw=0.6, rx=1)  # both capsules teal, primary light
     text(rx0 + span * CW + 6, y + 6.5, label, color=GRAY)
 add(f'<line x1="{rx0}" y1="184" x2="{rx0}" y2="226" stroke="{MUTED}" stroke-width="0.6" stroke-dasharray="2 2"/>')
 
@@ -98,7 +98,7 @@ blocks = [
     ("Primary caps.", [f"{M['channels']} types, *d* = {M['primary_dim']}"], L_TEAL, f"{N_PRI} × {M['primary_dim']}"),
     ("Motif caps.", [f"{M['window']} positions, every {M['dilation']}th", f"{M['motifs']} types, *d* = {M['motif_dim']}",
                      "routing over types"], L_TEAL, f"{N_MOT} × {M['motif_dim']}"),
-    ("Class layer", ["one of five", "(see D)"], "#FFFFFF", "class score"),
+    ("Class layer", ["one of four", "(see D)"], "#FFFFFF", "class score"),
 ]
 text(BX[4] - 14, 272, "capsule shapes: number × dimension", anchor="end", color=GRAY)
 for x, (head, rows, fill, shape) in zip(BX, blocks):
@@ -153,15 +153,15 @@ text(PX - 18, PY - PHT / 2 + 13, "length", anchor="end", color=GRAY)
 text(388, 558, "near zero, squash ≈ length², exponential ≈ length", color=MUTED, style="italic")
 
 # ---------------------------------------------------------------- panel D
-panel(576, 788, "D", "Arms: five class layers × two nonlinearities = 8 arms", width=PW)
+panel(576, 788, "D", "Arms: four capsule class layers and a CNN control, 8 arms", width=PW)
 C1, C2, C3, C4, C5 = 20, 156, 446, 534, 620  # column edges
 RH, TY = 22, 614
-factor(C3 + 10, TY - 8 + RH / 2, 2)
 for x0, x1, label in ((C1, C2, "Class layer"), (C2, C3, "How the class score is formed"), (C3, C4, "squash"),
                       (C4, C5, "exponential")):
     rect(x0, TY - 8, x1 - x0, RH, fill=L_PURPLE, stroke=PANEL_LINE, sw=0.8, rx=0)
     text((x0 + x1) / 2 + (8 if x0 == C3 else 0), TY + 7, label, anchor="middle")
 factor(C1 + 8, TY - 8 + RH / 2, 1)
+factor(C3 + 10, TY - 8 + RH / 2, 2)  # after the header cells, which would cover it
 rows = [
     ("Max + linear", "longest motif capsule per type → linear score", (True, True)),
     ("Max-pose routing", "strongest pose per type → routing → 2 class capsules", (True, True)),

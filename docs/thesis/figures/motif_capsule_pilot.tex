@@ -29,7 +29,8 @@ A convolution of 16 filters of width~6 forms the stem; a $1\times1$ convolution 
 of primary capsules of dimension $d=4$ at each of 76 positions, 608 in all. The motif layer
 routes the primary capsules of a dilated window, nine positions taken every fourth position,
 to 4 types of motif capsules of dimension $d=8$ at each of 44 positions, 176 in all. One of
-the five class layers of panel~D turns the motif capsules into the class score.
+the four capsule class layers of panel~D turns the motif capsules into the class score; the
+CNN control of panel~D replaces the capsule layers.
 \textbf{(C)}~Left: one dilated window of primary capsules (filled cells) routed to the motif
 capsules of one position, with coupling coefficients normalized over the four motif types and
 three routing iterations. Right: output length against input length for the two
