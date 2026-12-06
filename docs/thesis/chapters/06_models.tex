@@ -121,6 +121,19 @@ CapsProm of each dataset with uniform routing: the class capsules are computed
 in one pass with equal coupling coefficients, without routing iterations.
 Every other part of the selected configuration is kept.
 
+\subsection{Self-Attention Routing}\label{sec:models-self-attention-routing}
+
+Self-attention routing~\citep{mazzia2021efficient} replaces the iterations of
+dynamic routing with one pass in which the coupling coefficients are computed
+from the agreement among the votes for each class capsule. It is not among the
+models of Table~\ref{tab:protocol-experiments}. Two preliminary studies
+tested it, alone and with the other changes of \citet{mazzia2021efficient}, in
+the tuned CapsProm of three datasets, scored on their inner folds only. No
+variant outperformed the tuned CapsProm;
+with self-attention routing alone, the network nearly failed to learn on two of
+the three datasets. These studies are exploratory and are listed in
+Appendix~\ref{app:traceability}.
+
 \section{Convolutional Controls}\label{sec:models-cnn-controls}
 
 The parameter-matched CNN asks whether the capsule layers of the tuned CapsProm
