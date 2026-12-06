@@ -24,7 +24,7 @@ other's vocabulary, so every answer defines its one technical term in a clause:
 | TSS | — | the first transcribed base; windows are placed relative to it |
 | GC-matched negative | — | a genomic window with the same G+C count as its promoter, so composition alone cannot separate the classes |
 
-Questions 25-31 below are the ones the biology side is most likely to raise; 32-35 the
+Questions 25-31 below are the ones the biology side is most likely to raise; 32-36 the
 computer-science side's beyond those already listed.
 
 ## Credibility: how do you know this is true?
@@ -265,6 +265,21 @@ computer-science side's beyond those already listed.
     Every experiment is a versioned configuration with dataset hashes and seeds
     (13, 29, 42, 71, 101, 137, 173, 211, 251, 293), tracked in MLflow; run identifiers
     are listed in the traceability appendix.
+
+36. **Capsule networks are known to be hard to train. Was training stable?**
+    Not at first. Some capsule fits ended as degenerate fits, which predict one class for
+    every window. They came from dynamic routing: the routing sums the votes of hundreds to
+    thousands of primary capsules unscaled, so the class capsules saturate the squash, its
+    gradient vanishes, and training stalls. CNNProm never showed this. The model now divides
+    that sum by the square root of the number of primary capsules and trains at twice the
+    selected learning rate. In exploratory inner-fold refits of the tuned models, the
+    degenerate fits fell from 11 of 1,800 to 0 of 1,800. The degenerate-fit rate is
+    reported for every capsule model next to its MCC. The tuned configurations were selected
+    before the fix and refit with it, a stated limitation. The reference CapsProm runs as
+    published, without the fix, to reproduce the 2022 article. A patience rule that
+    counts only after the validation MCC leaves zero is being tested for the variants where
+    the plateau remains. **[pending: the rate in the definitive runs; the patience rule]**
+    (B: degenerate fits)
 
 ## Delivery reminders
 
