@@ -182,13 +182,13 @@ A related exploratory design, the motif-capsule pilot, tests whether a
 capsule network can represent the distance between two promoter elements, a
 relation that no single primary capsule of the reference architecture spans.
 Figure~\ref{fig:motif-capsule-pilot} shows its design. A layer of motif capsules,
-routed from a window of primary capsules, sits between the primary and the
-class capsules, and the class layer pools its votes over the input capsules
-with either softmax or sparsemax~\citep{martins2016softmax}, which can give
-input capsules exactly zero weight. The pilot is trained on synthetic sequences
-in which only the spacing between two hexamers separates the classes, and its
-eight arms cross the motif layer, the pooling map, and a position coordinate
-added to each input capsule.
+routed from a dilated window of primary capsules that reaches 38~bp, sits
+between the primary capsules and the class layer, so that one motif capsule can
+see both hexamers of Figure~\ref{fig:motif-capsule-pilot}(A). The pilot is
+trained on synthetic sequences in which only the spacing between two hexamers
+separates the classes, and its eight arms compare four class layers over this
+motif layer, each with the squash or the exponential squash, against a
+convolutional control of the same reach (Figure~\ref{fig:motif-capsule-pilot}(D)).
 
 \input{figures/motif_capsule_pilot}
 
