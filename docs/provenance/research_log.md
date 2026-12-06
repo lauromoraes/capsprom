@@ -17579,3 +17579,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 
 - **Decision (project owner, 2026-12-06, "Sondagem de 60 épocas"), made after the P1 result (R-732).** Run PG2v4 seed 0 for the contract's full 60 epochs before any redraft. This is a post-result decision: P1 failed its pre-registered loss threshold, and by the contract the 30 fits do not run. The longer probe does not reverse that; it is descriptive, and whether the stage continues (a v4 amendment with a new P1 rule, or v5) is a separate owner decision taken after reading it.
 - **Fixed before the run.** Same code and host as P1 (`/mnt/data/dprom/pgcaps_v4_p1/code`, `pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` 66f6e052…); the readout reports the P1 quantities at epochs 10, 30 and 60, the first epoch above 0.8 accuracy, and the v1 gate quantities (MCC, TSS share within 2 nt, collapse) at epoch 60, against PG1 seed 0 of v1 (MCC in the v1 run). No threshold is set now, so none can be tuned to it.
+
+## R-734 · 2026-12-06 · Primary-scale pilot: runner, readout and diagnostics written
+
+- **Request (project owner, 2026-12-06, "Sim, escrever").** Write the runner and readout of
+  `configs/capsprom_primary_scale_pilot_v1.yaml` (R-731).
+- **Code (uncommitted).**
+  - `src/capsprom/primary_scale_pilot.py`: the seven arms as (blocks, variant,
+    `primary_normalization`, `patience_floor_mcc`); `run` reuses the residual pilot v2 loop
+    and its b0-first stage; `decide` applies rules 1 to 5 against b0-pn and rule 7 (F3) on
+    `identity_start-b2` and its twin, paired by (seed, base, dataset); `diagnose` reuses the
+    v2 diagnostics.
+  - `capsule_diagnostics.measure` adds `class_saturated_share`, the share of class capsules
+    whose squashed length exceeds 0.95 (the R-719 measure), for the mechanism reading.
+  - `scripts/run_primary_scale_pilot.py` with `run`, `control`, `readout`, `diagnose`.
+  - `tests/test_primary_scale_pilot.py`, 22 tests: the pins and the v2 design, the closed
+    gates, each arm's levers, b0 equal to the v2 control, the b0-first stop and budget, the
+    diagnostics of a lever arm, every rule branch, and the F3 branches.
+- **Contract.** Still a draft with every gate closed. The base configurations now carry
+  `stem_residual_blocks: 0`, as in v2, so they equal the v2 bases; the pending list is
+  updated.
+- **Checks.** `make check-remote` on bioserver04: 1463 passed, 56 skipped, ruff clean.
+- **State.** No approved contract, release, dataset, or split changed. Nothing was trained.
+  No test partition was read.

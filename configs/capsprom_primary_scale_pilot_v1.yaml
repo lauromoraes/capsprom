@@ -73,6 +73,7 @@ base_configurations:  # s20 and s47 of the residual pilot v2, unchanged
     routing_gradient_mode: full
     learning_rate: 0.001069  # 2 x 0.0005345
     batch_size: 32
+    stem_residual_blocks: 0
     vote_scaling: inverse_sqrt
   - id: s47
     convolution_filters: 224
@@ -85,6 +86,7 @@ base_configurations:  # s20 and s47 of the residual pilot v2, unchanged
     routing_gradient_mode: final_iteration
     learning_rate: 0.0015308  # 2 x 0.0007654
     batch_size: 32
+    stem_residual_blocks: 0
     vote_scaling: inverse_sqrt
 
 readout:
@@ -123,7 +125,7 @@ execution:
   stage_order: b0 first (18 fits); if a b0 fit collapses, the run stops and the owner is told before any other arm starts
 
 pending:
-  - the runner and readout (a successor of src/capsprom/residual_pilot_v2.py) and their tests
+  - runner and readout written (src/capsprom/primary_scale_pilot.py, scripts/run_primary_scale_pilot.py, tests/test_primary_scale_pilot.py; R-734)
   - owner approval of this contract
   - a bounded release for bioserver03 with the data check and a dry check
 

@@ -26,6 +26,10 @@ def _rms(features: Tensor) -> Tensor:
     return torch.linalg.vector_norm(features, dim=1).mean(dim=1) / features.shape[1] ** 0.5
 
 
+def _squash_length(norm: Tensor) -> Tensor:
+    return norm**2 / (1 + norm**2)
+
+
 def _prunable_share(u: Tensor, norms: Tensor) -> Tensor:
     """Per row, the share of capsules with a larger-norm capsule at cosine above PRUNE_TAU."""
     unit = u / norms.clamp_min(1e-8).unsqueeze(-1)
@@ -85,6 +89,9 @@ def measure(model: CapsProm, one_hot: Tensor, batch_size: int = 64) -> dict[str,
                         r[m].median() if m.any() else r.new_tensor(float("nan")) for r, m in zip(ratio, mask)]),
                     "coupling_mean_abs_deviation": (coupling - 1 / routing.output_capsules).abs().mean(dim=(1, 2)),
                     "class_presquash_norm": torch.linalg.vector_norm(summed, dim=-1),
+                    # R-731: share of class capsules whose squashed length exceeds 0.95 (as in R-719)
+                    "class_saturated_share": (_squash_length(torch.linalg.vector_norm(summed, dim=-1)) > 0.95)
+                    .float().mean(dim=1),
                     "uniform_decision_agreement": agree,
                 }
                 for key, value in batch_rows.items():
