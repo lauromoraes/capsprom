@@ -22,7 +22,8 @@ italics, 251-bp windows. A convolution of 256 filters of width~9 with ReLU forms
 second convolution of width~9 and stride~2 forms 32 types of primary capsules of dimension
 $d=8$, normalized by the squash function, giving $32\times33=1{,}056$ primary capsules for
 81~bp and $32\times118=3{,}776$ for 251~bp. Each primary capsule casts one 16-dimensional
-vote per class, and three iterations of dynamic routing form the two class capsules. The
+vote per class, and $n_{\mathrm{iter}}=3$ iterations of dynamic routing form the two class
+capsules. The
 score is the length of the promoter capsule relative to the sum of both lengths.
 \textbf{(B)}~The 17~bp seen by one primary capsule (dark outline): a window of 9 stem positions, each
 computed from 9 bases. Block widths are proportional to sequence positions; 8 of the 32

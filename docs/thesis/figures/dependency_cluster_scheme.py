@@ -14,7 +14,7 @@ from pathlib import Path
 from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
 
 HERE = Path(__file__).resolve().parent
-W, H = 640, 788
+W, H = 640, 764
 PW = 620  # panel width
 SHAPE = {"cnn": "circle", "cdb": "square", "ipro": "triangle"}  # sources by marker, not hue (spec, Layer 3)
 
@@ -60,7 +60,7 @@ def dot(cx, cy, src, filled=True, color=INK):
 
 def genus_mark(x, y, letter):
     """Shared letter on datasets of one genus in different clusters (no line: dashes are reserved)."""
-    text(x, y, letter, size=BODY, weight="bold", color=NAVY, style="italic", anchor="end")
+    text(x, y, letter, size=BODY, weight="bold", color=INK, style="italic", anchor="end")
 
 
 # ---------------------------------------------------------------- legend
@@ -69,7 +69,7 @@ for i, (name, key) in enumerate((("CNNProm", "cnn"), ("CDBProm", "cdb"), ("iPro-
     text(30 + i * 86, 24, name)
 dot(278, 20, "ipro", filled=False)
 text(288, 24, "hollow: sensitivity-only collection (not a target)")
-text(14, 46, "*a*, *b*, *c*", weight="bold", color=NAVY)
+text(14, 46, "*a*, *b*, *c*", weight="bold", color=INK)
 text(54, 46, "same genus in different clusters: link handled per record, clusters not merged")
 add(f'<line x1="10" y1="56" x2="630" y2="56" stroke="{PANEL_LINE}" stroke-width="1"/>')
 
@@ -93,12 +93,12 @@ text(355, 214, "observed links", anchor="middle", color=PURPLE, style="italic")
 text(355, 236, "do not merge clusters", anchor="middle", color=PURPLE, style="italic")
 data_flow([(526, 162), (526, 180)])
 text(532, 175, "defines C", color=GRAY, style="italic")
-box(430, 180, 192, 82, "Record-level exclusion E(C)", ["110,038 cross-dataset edges,",
+box(430, 180, 192, 82, "Record-level exclusion *E*(*C*)", ["110,038 cross-dataset edges,",
                                                          "7,471 across clusters;", "each pool(C) loses ≤ 0.23%"])
 barrier(430, 180, 6, 82)
 
 # ---------------------------------------------------------------- panel B
-panel(284, 676, "B", "The 24 clusters of the 36 datasets of 81 bp", width=PW)
+panel(284, 652, "B", "The 24 clusters of the 36 datasets of 81 bp", width=PW)
 
 CW, GAP = 192, 14
 card_pos = {}
@@ -136,6 +136,7 @@ for i, letter in ((0, "a"), (1, "b"), (2, "b"), (3, "c"), (7, "c")):
 
 
 # ---------------------------------------------------------------- panel C
+add('<g transform="translate(0,-24)">')  # panel B ends 24 units early
 panel(688, 780, "C", "Eukaryotes, 251 bp: 3 clusters, descriptive only", width=PW)
 EUK = [("Human", ["non-TATA"]), ("Mouse", ["TATA", "non-TATA"]), ("*Arabidopsis*", ["TATA", "non-TATA"])]
 for k, (name, members) in enumerate(EUK):
@@ -147,5 +148,6 @@ for k, (name, members) in enumerate(EUK):
         text(x + 24, 750 + i * 13.5, m, color=INK)
 lines(392, 730, ["Below the minimum of 10 clusters:", "no confirmatory inference. Pre-training for",
                  "each target uses the other two clusters."], color=GRAY)
+add("</g>")
 
 save(HERE, "dependency_cluster_scheme", W, H, "CapsProm: dependency clusters")

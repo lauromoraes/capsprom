@@ -152,6 +152,8 @@ Line style carries the meaning first; the color repeats it.
 | routing iteration | dotted curved arrow | purple `#6A4C93` | — |
 | one element traced through the layers (e.g. a receptive field) | 1.2 outline and dotted guides, no hatching; never red, which is the test role and lies on the T cells | ink `#1E2833` | — |
 | highlighted cell or row of a neutral table or lookup | box fill, outline unchanged | — | `#EDF0F3` |
+| score used only for decisions ("not reported") | rounded tag, solid 0.8 outline, italic text; never dashed | muted `#6B7784` | — |
+| same genus or entity in separate groups, without a link | shared italic letter beside each member, keyed in the legend | ink `#1E2833` | — |
 
 Layer 2 is not a categorical palette, so the `dataviz` validator does not gate
 it; line style does. Its run on 2026-12-06 explains two limits: navy is nearly
@@ -446,6 +448,9 @@ Before a figure enters the thesis, verify in the compiled PDF that:
 - the figure follows the reference rule (text reference first, caption, label);
 - no text prints below 7 pt and nothing overlaps;
 - labels use the text's notation and the nomenclature terms, in English;
-- color roles match the table above and the figure reads in grayscale;
+- color roles match the table above and the figure reads in grayscale
+  (render it with `pdftoppm -gray -r 110 -png` and look);
+- `save()` of `schematic_svg.py` printed no `lint:` line (text below 7 pt,
+  more than three light box fills, a dashed stroke that is not purple);
 - `pdffonts` on the figure PDF shows only embedded fonts;
 - the generator, SVG (if any), and PDF are committed together.

@@ -263,10 +263,40 @@ def find_browser():
     return None
 
 
+def _light(hex_color):
+    r, g, b = (int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.8
+
+
+def lint(svg_text, width):
+    """Warn on the spec rules a script can check: 7 pt text floor, three box fills, reserved dashes."""
+    warnings = []
+    floor = BODY * width / 640 - 0.01  # 10.5 units print at 7 pt when W = 640
+    small = sorted({float(v) for v in re.findall(r'<text [^>]*font-size="([\d.]+)"', svg_text)
+                    if float(v) < floor})
+    if small:
+        warnings.append(f"text below 7 pt: font-size {small} (floor {floor + 0.01:g})")
+    skip = {"#FFFFFF", PANEL_BG.upper(), "#F7E4E4"}  # white, panel, test tag (spec, Rules)
+    fills = {f.upper() for f in re.findall(r'<rect [^>]*fill="(#[0-9A-Fa-f]{6})"', svg_text)}
+    fills = sorted(f for f in fills - skip if _light(f))
+    if len(fills) > 3:
+        warnings.append(f"{len(fills)} light box fills, spec allows 3: {fills}")
+    for el in re.findall(r"<[^>]*stroke-dasharray[^>]*>", svg_text):
+        dash = float(re.search(r'stroke-dasharray="([\d.]+)', el).group(1))
+        stroke = re.search(r'stroke="(#[0-9A-Fa-f]{6})"', el)
+        stroke = stroke.group(1).upper() if stroke else "?"
+        if dash > 2 and stroke != PURPLE.upper():  # dots (<= 2) are guides and hollow folds
+            warnings.append(f"dashed stroke {stroke} is not purple: dashes mean configuration")
+    for w in dict.fromkeys(warnings):
+        print(f"lint: {w}")
+    return warnings
+
+
 def save(directory, stem, width, height, pdf_title):
-    """Close the SVG, write <stem>.svg, and print <stem>.pdf through a headless browser."""
+    """Close the SVG, lint it, write <stem>.svg, and print <stem>.pdf through a headless browser."""
     add("</svg>")
     svg_text = "\n".join(out)
+    lint(svg_text, width)
     svg_path = Path(directory) / f"{stem}.svg"
     svg_path.write_text(svg_text, encoding="utf-8")
     print(f"wrote {svg_path}")

@@ -17,7 +17,7 @@ begin(W, H, "CapsProm: testing and evaluating the models")
 
 
 def pill(x, y, label, reported=False):
-    """Status tag: solid grey outline and italic text for scores never reported (dashes are reserved), solid ink for the reported test (teal is the secondary family here)."""
+    """Status tag: solid grey outline and italic text for scores never reported (dashes are reserved), solid ink for the reported test."""
     w = round(len(label) * 5.25 + 14)
     if reported:
         rect(x, y, w, 14, fill="#FFFFFF", stroke=INK, sw=1, rx=7)
@@ -65,14 +65,14 @@ add(f'<line x1="18" y1="{TY}" x2="622" y2="{TY}" stroke="{BOX_LINE}" stroke-widt
 text(22, TY - 6, "Family", weight="bold")
 text(150, TY - 6, "Tuned CapsProm against, in this figure", weight="bold")
 text(424, TY - 6, "In another figure or rule", weight="bold")
-fams = [(NAVY, "Primary · Holm", "CNNProm, local (Exp. 2)", "transfer (Exp. 9)"),
-        (TEAL, "Secondary · Holm", "matched CNN (Exp. 3); best classical (Exp. 4)",
+# Rows are told apart by their names alone, so the table reads in grayscale.
+fams = [("Primary · Holm", "CNNProm, local (Exp. 2)", "transfer (Exp. 9)"),
+        ("Secondary · Holm", "matched CNN (Exp. 3); best classical (Exp. 4)",
          "leave-one-cluster-out (Exp. 10)"),
-        (MUTED, "Descriptive", "reference (Exp. 4); ablations (Exp. 5–7)", "effect with CI; no p-value")]
-for i, (col, fam, here, there) in enumerate(fams):
+        ("Descriptive", "reference (Exp. 4); ablations (Exp. 5–7)", "effect with CI; no p-value")]
+for i, (fam, here, there) in enumerate(fams):
     y = TY + 17 + i * 19
-    rect(18, y - 11, 4, 14, fill=col, stroke=col, rx=0)
-    text(28, y, fam, weight="bold", color=col)
+    text(22, y, fam, weight="bold", color=INK)
     text(150, y, here, color=INK)
     text(424, y, there, color=GRAY)
 

@@ -204,7 +204,7 @@ for ry, j, name, length in ROWS:
     add(f'<path d="M428,{ry + 24} C428,{ry + 46} 215,{ry + 46} 215,{ry + 22}" fill="none" stroke="{PURPLE}" '
         f'stroke-width="1.1" stroke-dasharray="2 2" marker-end="url(#a-purple)"/>')
 mt(321, 344, f"$b$_{{$ij$}} ← $b$_{{$ij$}} + **û**_{{$j$|$i$}} · **v**_{{$j$}},   $c$_{{$ij$}} = softmax over $j$ of $b$_{{$ij$}},   "
-   f"{d['r']} iterations", anchor="middle", color=PURPLE)
+   "$n$_{iter} iterations", anchor="middle", color=PURPLE)
 mt(612, 408, "lengths are illustrative", anchor="end", color=MUTED, style="italic")
 
 # ---------------------------------------------------------------- panel D

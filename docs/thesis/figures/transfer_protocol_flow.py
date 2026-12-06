@@ -12,7 +12,7 @@ from pathlib import Path
 from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
 
 HERE = Path(__file__).resolve().parent
-W, H = 640, 624
+W, H = 640, 604
 begin(W, H, "CapsProm: pre-training outside the target cluster and training on the target")
 # ---------------------------------------------------------------- legend
 data_flow([(14, 20), (44, 20)])
@@ -22,17 +22,15 @@ text(232, 24, "Weight transfer")
 config_flow([(366, 20), (396, 20)])
 text(402, 24, "Configuration or exclusion rule")
 
-barrier(14, 35, 30, 10)
-text(50, 44, "Barrier (exclusion)")
-text(452, 44, "Both models: same protocol")
-
-text(14, 66, "**D** = target dataset · **C** = dependency cluster of D · **θ**_{0} = pretrained checkpoint · "
+# Barriers are labelled where they stand; the legend keeps only the three arrow styles.
+text(14, 46, "**D** = target dataset · **C** = dependency cluster of D · **θ**_{0} = pretrained checkpoint · "
              "**s** = seed", color=INK)
-text(14, 66 + LEAD + 2, "**g** = model (tuned CapsProm or CNNProm) · **ê** = epoch selected on the folds of D",
+text(14, 46 + LEAD + 2, "**g** = model (tuned CapsProm or CNNProm) · **ê** = epoch selected on the folds of D",
      color=INK)
-add(f'<line x1="10" y1="94" x2="598" y2="94" stroke="{PANEL_LINE}" stroke-width="1"/>')
-# Everything below the legend is drawn 16 units lower.
-add('<g transform="translate(0,16)">')
+text(596, 46 + LEAD + 2, "Both models: same protocol", anchor="end", weight="bold")
+add(f'<line x1="10" y1="74" x2="598" y2="74" stroke="{PANEL_LINE}" stroke-width="1"/>')
+# Everything below the legend is drawn 4 units higher.
+add('<g transform="translate(0,-4)">')
 
 # ---------------------------------------------------------------- panel A
 A0, A1 = 86, 352
@@ -45,10 +43,10 @@ lines(34, 211, ["test partitions and", "source-provided negatives", "stay out of
       style="italic")
 
 barrier(182, 118, 11, 88)
-text(198, 220, "E(C)", size=HEAD, weight="bold", color=RED)
+text(198, 220, "*E*(*C*)", size=HEAD, weight="bold", color=RED)
 data_flow([(172, 155), (206, 155)])
 
-box(206, 132, 112, 46, "`pool(C)`", ["donors − E(C)"], fill="#FFFFFF", stroke=BOX_LINE)  # three box fills at most: gray, purple, orange
+box(206, 132, 112, 46, "`pool(C)`", ["donors − *E*(*C*)"], fill="#FFFFFF", stroke=BOX_LINE)  # three box fills at most: gray, purple, orange
 lines(262, 192, ["≈ 200,000 records;", "84–88% from iPro-MP"], color=MUTED, style="italic", anchor="middle")
 
 box(120, 268, 120, 42, "Records of C", ["training and test"], fill=L_GRAY)

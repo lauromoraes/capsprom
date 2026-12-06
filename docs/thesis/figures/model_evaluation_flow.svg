@@ -67,16 +67,13 @@
 <text x="22" y="846" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >Family</text>
 <text x="150" y="846" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >Tuned CapsProm against, in this figure</text>
 <text x="424" y="846" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >In another figure or rule</text>
-<rect x="18" y="858" width="4" height="14" rx="0" fill="#1F3B5C" stroke="#1F3B5C" stroke-width="1.0" />
-<text x="28" y="869" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Primary · Holm</text>
+<text x="22" y="869" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >Primary · Holm</text>
 <text x="150" y="869" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >CNNProm, local (Exp. 2)</text>
 <text x="424" y="869" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >transfer (Exp. 9)</text>
-<rect x="18" y="877" width="4" height="14" rx="0" fill="#1F7A70" stroke="#1F7A70" stroke-width="1.0" />
-<text x="28" y="888" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1F7A70" font-weight="bold" font-style="normal" text-anchor="start" >Secondary · Holm</text>
+<text x="22" y="888" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >Secondary · Holm</text>
 <text x="150" y="888" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >matched CNN (Exp. 3); best classical (Exp. 4)</text>
 <text x="424" y="888" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >leave-one-cluster-out (Exp. 10)</text>
-<rect x="18" y="896" width="4" height="14" rx="0" fill="#6B7784" stroke="#6B7784" stroke-width="1.0" />
-<text x="28" y="907" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="bold" font-style="normal" text-anchor="start" >Descriptive</text>
+<text x="22" y="907" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >Descriptive</text>
 <text x="150" y="907" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >reference (Exp. 4); ablations (Exp. 5–7)</text>
 <text x="424" y="907" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >effect with CI; no p-value</text>
 </g>
