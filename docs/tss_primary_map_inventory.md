@@ -74,7 +74,7 @@ does not publish it per record, so it remains an inference (`inferred_source`).
 | 12 | *H. pylori* 26695 (NC_000915.1) | Bischler et al. 2015, Methods, PMID 26091613 [149] | 26695 | Sharma et al. 2010, Nature, PMID 20164839 (same group and partly the same data: not independent) |
 | 13 | *Nostoc* PCC 7120 (NC_003272.1) | Mitschke et al. 2011b, PNAS, PMID 22135468 [148] | PCC 7120 | Flaherty et al. 2011, BMC Genomics, PMID 21711558 (directional RNA-seq; TSS resolution to_confirm) |
 | 14 | *P. riograndensis* SBR5 (NZ_LN831776.1) | Brito et al. 2017, BMC Genomics, PMID 29100491 [150] | SBR5 | none found |
-| 15 | *P. putida* KT2440 (NC_002947.3) | D'Arrigo et al. 2016, Environ Microbiol, PMID 27111755 [143] (not OA) | KT2440 | none found |
+| 15 | *P. putida* KT2440 (NC_002947.3) | D'Arrigo et al. 2016, Environ Microbiol, PMID 27111755 [143] (not OA; Table S2 acquired 2026-12-06, kept local, R-720) | KT2440 | none found |
 | 16 | *S. flexneri* 5a M90T (NZ_CP037923.1) | Cervantes-Rivera et al. 2020, BMC Genomics, PMID 32252626 [153] | M90T | none found |
 | 17 | *S. meliloti* 1021 (NC_003047.1) | Schlüter et al. 2013, BMC Genomics, PMID 23497287 [139] | 1021 | none found |
 | 18 | *S. aureus* MW2 (NC_003923.1) | Prados et al. 2016 [134] | MW2, NC_003923 | none found |
@@ -145,7 +145,7 @@ download and recorded with the SHA-256. Licences come from the article page;
 | D10 | Bischler 2015 and Sharma 2010 TSS tables | PMID 26091613; PMID 20164839 | to_confirm (neither OA in Europe PMC) | iPro-MP 12, CDBProm |
 | D11 | Mitschke 2011b TSS table | PMID 22135468 supplement | to_confirm (PNAS) | iPro-MP 13, CDBProm |
 | D12 | Brito 2017 TSS table | PMID 29100491 | to_confirm (BMC, CC BY) | iPro-MP 14 |
-| D13 | D'Arrigo 2016 TSS table | PMID 27111755 (Wiley, not OA) | to_confirm; may need owner access | iPro-MP 15 |
+| D13 | D'Arrigo 2016 TSS table | PMID 27111755 (Wiley, not OA) | acquired 2026-12-06 through the owner's browser session; no license stated, kept local under data/acquired, not redistributed (manifests/provenance/darrigo2016_putida_tss_v1, R-720, F-230) | iPro-MP 15 |
 | D14 | Cervantes-Rivera 2020 TSS table | PMC7132871 | to_confirm (BMC, CC BY) | iPro-MP 16 |
 | D15 | Schlüter 2013 TSS table | PMC3616915 | to_confirm (BMC, CC BY) | iPro-MP 17 |
 | D16 | Vijayan 2011 TSS table | PMID 21612627 | to_confirm | iPro-MP 20 |
