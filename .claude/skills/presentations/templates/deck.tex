@@ -1,0 +1,191 @@
+% Minimal Beamer 16:9 deck in the thesis look (presentations skill).
+% Copy next to the talk; build with: latexmk -pdf -cd deck.tex
+% All values in the example frames are placeholders, not results.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,colortbl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usefonttheme{serif}
+\usefonttheme{professionalfonts}
+
+% Thesis palette and styles; adjust the path to the repository checkout.
+\input{../../../../docs/thesis/preamble/figure_styles.tex}
+
+% Slide sizes, same colours (references/figure-to-slide.md).
+\tikzset{
+  invisible/.style={opacity=0},
+  visible on/.style={alt={#1{}{invisible}}},
+  dim on/.style={alt={#1{opacity=0.3}{}}},
+  alt/.code args={<#1>#2#3}{\alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}},
+  fig box/.append style={font=\normalsize, line width=1pt},
+  fig output/.append style={font=\normalsize},
+  fig label/.append style={font=\normalsize},
+  fig note/.append style={font=\normalsize},
+  fig cell/.append style={font=\normalsize},
+  fig data/.append style={line width=1.6pt},
+  fig config/.append style={line width=1.6pt},
+  fig test/.append style={line width=1.6pt},
+  marker/.style={circle, fill=fignavy, text=white, font=\small\bfseries, inner sep=1.5pt},
+}
+
+% One quiet design language: plain frame, a thin rule under the title, slide number.
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=fignavy}
+\setbeamercolor{title}{fg=fignavy}
+\setbeamercolor{normal text}{fg=figink}
+\setbeamercolor{structure}{fg=fignavy}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamertemplate{frametitle}{\vspace{2mm}\insertframetitle\par
+  {\color{figpanelline}\rule{\textwidth}{0.6pt}}}
+\setbeamertemplate{footline}{\hfill{\color{figmuted}\small\insertframenumber}\hspace{4mm}\vspace{3mm}}
+\setbeamertemplate{itemize items}{\color{figgray}\textbullet}
+% Source line under a chart.
+\newcommand{\source}[1]{\par\vspace{1mm}{\color{figmuted}\footnotesize Source: #1}}
+
+\title{Title stating the thesis claim}
+\author{Author}
+\date{Event, date}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% Opening frame (Point): Problem -> Question -> Goal, first block emphasised.
+\begin{frame}{A sentence that frames the problem the talk solves}
+  \centering
+  \begin{tikzpicture}[node distance=6mm,
+      blk/.style={fig box, text width=40mm, minimum height=30mm, align=flush left, anchor=north}]
+    \node[blk, fig emph] (p) {\textbf{Problem}\\[1mm] what is not working and what is at stake};
+    \node[blk, right=of p] (q) {\textbf{Question}\\[1mm] the one question that scoped the work};
+    \node[blk, right=of q] (g) {\textbf{Goal}\\[1mm] what this talk delivers};
+    \draw[fig data] (p) -- (q);
+    \draw[fig data] (q) -- (g);
+  \end{tikzpicture}
+\end{frame}
+
+% Chart centre (Proof): focal bar highlighted, rest grey, direct labels, chance line as anchor.
+\begin{frame}{Model A exceeds the other models on the held-out set}
+  \centering
+  \begin{tikzpicture}[x=10mm, y=40mm]
+    \foreach \i/\name/\v/\c in {0/Model A/0.78/modelcapsprom, 1/Model B/0.71/figboxline,
+                                2/Model C/0.66/figboxline, 3/Model D/0.52/figboxline} {
+      \fill[\c] ({3*\i}, 0) rectangle ({3*\i+1.6}, \v);
+      \node[fig label, above] at ({3*\i+0.8}, \v) {\v};
+      \node[fig label, below] at ({3*\i+0.8}, 0) {\name};
+    }
+    \draw[figgray, line width=0.8pt] (-0.4, 0) -- (11.0, 0);
+    \draw[figmuted, dashed, line width=1pt] (-0.4, 0.5) -- (11.0, 0.5)
+      node[fig note, right] {chance};
+  \end{tikzpicture}
+  \source{placeholder values; cite the versioned result file}
+\end{frame}
+
+% Chart left + text right, about 60/40 (Proof or Context).
+\begin{frame}{The gain comes from the folds with the hardest negatives}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering
+      % Dot plot: the axis need not start at zero (no bars), so map MCC 0.6-0.9 to 0-45 mm.
+      \begin{tikzpicture}[x=12mm, y=150mm]
+        \begin{scope}[yshift=-90mm]
+          \draw[figgray, line width=0.8pt] (0.4, 0.6) -- (5.6, 0.6);
+          \foreach \t in {0.6, 0.7, 0.8, 0.9} {
+            \draw[figgrid, line width=0.5pt] (0.4, \t) -- (5.6, \t);
+            \node[fig label, left] at (0.4, \t) {\t};
+          }
+          \foreach \f/\a/\b in {1/0.70/0.69, 2/0.74/0.72, 3/0.81/0.70, 4/0.83/0.71, 5/0.72/0.71} {
+            \draw[figboxline, line width=2pt] (\f, \b) -- (\f, \a);
+            \fill[figboxline] (\f, \b) circle (1.4mm);
+            \fill[modelcapsprom] (\f, \a) circle (1.4mm);
+            \node[fig label, below] at (\f, 0.6) {\f};
+          }
+          \node[fig label, text=modelcapsprom, above] at (4, 0.85) {Model A};
+          \node[fig label, text=figgray, below] at (4, 0.705) {Model B};
+          \node[fig note, below] at (3, 0.57) {fold};
+          \node[fig note, rotate=90, above] at (-0.2, 0.75) {MCC};
+        \end{scope}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item Folds 3 and 4 hold the hardest negatives
+        \item Elsewhere the models tie
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Annotated chart built in steps (Proof): each marker appears with its note.
+\begin{frame}{Validation loss stops improving after the learning-rate drop}
+  \centering
+  \begin{tikzpicture}[x=9mm, y=8mm]
+    \draw[figgray, line width=0.8pt] (0, 0) -- (12, 0);
+    \draw[fignavy, line width=1.6pt]
+      (0, 5) -- (1, 4.1) -- (2, 3.5) -- (3, 3.1) -- (4, 2.8) -- (5, 2.6) -- (6, 2.0)
+      -- (7, 1.9) -- (8, 1.9) -- (9, 2.0) -- (10, 2.0) -- (11, 2.1) -- (12, 2.1);
+    \draw[figmuted, dashed, line width=1pt] (6, 0) -- (6, 5.2);
+    \node[fig label, below] at (0, 0) {0};  \node[fig label, below] at (12, 0) {12 epochs};
+    \node[marker, visible on=<2->] at (6, 5.6) {1};
+    \node[fig label, align=left, anchor=west, visible on=<2->] at (6.3, 5.6) {learning rate divided by 10};
+    \node[marker, visible on=<3->] at (9, 2.8) {2};
+    \node[fig label, align=left, anchor=west, visible on=<3->] at (9.3, 2.8) {no further gain};
+  \end{tikzpicture}
+  \source{placeholder curve}
+\end{frame}
+
+% Two-chart comparison (Impact): identical scales, same weight.
+\begin{frame}{Homology grouping removes the near-duplicate pairs}
+  \centering
+  \begin{tikzpicture}[x=10mm, y=10mm]
+    \foreach \x/\lbl/\h/\c in {0/Before/4.0/figboxline, 7/After/0.3/modelcapsprom} {
+      \draw[figgray, line width=0.8pt] (\x, 0) -- (\x+5, 0);
+      \fill[\c] (\x+1.5, 0) rectangle (\x+3.5, \h);
+      \node[fig label, above] at (\x+2.5, \h) {\h\,\%};
+      \node[fig label, below] at (\x+2.5, 0) {\lbl};
+    }
+    \node[fig note, above] at (6, 4.6) {near-duplicate pairs, \% of test windows};
+  \end{tikzpicture}
+  \source{placeholder values}
+\end{frame}
+
+% Decision: options as equal blocks, the question in the title.
+\begin{frame}{Which negative set should the final runs use?}
+  \centering
+  \begin{tikzpicture}[node distance=6mm,
+      blk/.style={fig box, text width=40mm, minimum height=26mm, align=flush left, anchor=north}]
+    \node[blk] (a) {\textbf{Option A}\\[1mm] effort, evidence, risk};
+    \node[blk, right=of a] (b) {\textbf{Option B}\\[1mm] effort, evidence, risk};
+    \node[blk, right=of b] (c) {\textbf{Option C}\\[1mm] effort, evidence, risk};
+  \end{tikzpicture}
+  \par\vspace{4mm}{\color{figmuted} Decision needed today: one option for the final protocol}
+\end{frame}
+
+\begin{frame}{Conclusions answer the research questions}
+  \begin{enumerate}
+    \item First research question: its answer in one line
+    \item Second research question: its answer in one line
+  \end{enumerate}
+\end{frame}
+
+\appendix
+% Backup: full table, key row highlighted, light rules.
+\begin{frame}{Backup: full results per model}
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Model & MCC & AUROC \\
+    \midrule
+    \rowcolor{figlorange} Model A & 0.78 & 0.91 \\
+    Model B & 0.71 & 0.88 \\
+    Model C & 0.66 & 0.85 \\
+    \bottomrule
+  \end{tabular}
+  \source{placeholder values}
+\end{frame}
+
+\end{document}

@@ -51,7 +51,7 @@ Start from the sentence the reader should be able to say after looking. Then:
 | Folds, nested CV, held-out test, repeated splits | protocol bar diagram, one row per fold | A (`folds()`) or B | `references/pipelines-flowcharts.md` |
 | Inclusion / exclusion counts, decisions | flowchart with counts per box (PRISMA style) | A or B | `references/pipelines-flowcharts.md` |
 | A number changes across conditions | a chart, not a schematic | C | dataviz skill + `plot_style.py` |
-| The same idea on a slide | redraw for the slide, never reuse the page PDF unchanged | same engine | `references/presentations.md` |
+| The same idea on a slide | redraw for the slide, never reuse the page PDF unchanged | same engine | presentations skill, `references/figure-to-slide.md` |
 
 Two strong conventions cut across all types: an **overview and a detail** are two
 figures (or two lettered panels), never one crowded drawing; and the **input and the
@@ -159,7 +159,7 @@ goes to its own figure.
 - [ ] Panels lettered A, B, C in reading order and described by letter in the caption.
 - [ ] Borrowed designs are original drawings and the caption cites the source (key from `docs/thesis/references.bib`; if missing, say so - never invent a key).
 - [ ] Fonts embedded, vector output; when it enters the thesis, files as in the spec's Files section.
-- [ ] For a slide: one message, slide-sized type, built in steps (`references/presentations.md`).
+- [ ] For a slide: one message, slide-sized type, built in steps (presentations skill, `references/figure-to-slide.md`).
 
 ## Reference files
 
@@ -173,7 +173,6 @@ figure needs them:
 | `references/attention-residual.md` | residual / shortcut / dense blocks, attention, multi-head, Transformer layers, SE gating |
 | `references/pipelines-flowcharts.md` | data and training pipelines, system diagrams, CV and protocol diagrams, decision flowcharts |
 | `references/venues.md` | sizing and format rules for IEEE, NeurIPS, ICML, ICLR, CVPR and the thesis |
-| `references/presentations.md` | turning a paper figure into slides (Beamer sizes, step builds) |
 | `references/common-errors.md` | what goes wrong, each with its fix |
 | `references/sources.md` | the papers, guides and exemplar figures behind every rule here |
 

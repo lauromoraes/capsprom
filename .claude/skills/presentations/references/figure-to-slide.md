@@ -3,6 +3,8 @@
 Read this when a figure goes on a slide (defense, seminar, conference talk). A paper
 figure is read at the reader's pace, with the caption; a slide is seen for seconds, from
 far away, while someone talks. Redraw for the slide; do not paste the thesis PDF.
+The drawing itself still follows the technical-figures skill; `templates/deck.tex`
+already contains the slide styles and step-build helpers below.
 
 ## What changes
 
