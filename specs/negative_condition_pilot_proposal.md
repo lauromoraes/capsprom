@@ -34,11 +34,32 @@ section 9.
 
 ## 1. Question
 
-The first two exploratory rounds (R-564, and the substitution-negatives round of 2026-12-04,
-logged as R-582) found that **negative types do not transfer**: a
-k-mer model trained on source negatives reaches AUROC 0.52 on `dp_selfcomp` and 0.50 on the
-mononucleotide shuffle, and GC alone reaches 0.770 on the published DeePromoter negatives
-against 0.500 on `dp_selfcomp` (sd 0.006 over 13 datasets).
+The first two exploratory rounds (R-564, R-582) found that **negative types do not
+transfer**: a k-mer model trained on source negatives reaches AUROC 0.52 on `dp_selfcomp`
+and 0.50 on the mononucleotide shuffle, and GC alone reaches 0.770 on the published
+DeePromoter negatives against 0.500 on `dp_selfcomp` (sd 0.006 over 13 datasets).
+
+**That premise was then narrowed, and the rest of this section says what survives it.** The
+cross matrix over the 13 prokaryotic datasets (R-583) reproduced the non-transfer for k-mer
+models, but the CNNProm round (R-721) found it to be a property of the k-mer
+representation rather than of the conditions: a mismatched training condition costs the
+CNNProm reimplementation 0.046 to 0.071 mean AUROC, against 0.113 to 0.313 for gradient
+boosting on k-mers. For the positional models this project compares, `dp_selfcomp` is
+therefore a harder version of the same axis, not an orthogonal one.
+
+Two findings carry into the design instead:
+
+- **Training on `dp_selfcomp` was the most robust of the three conditions tested**, by worst
+  AUROC over the three evaluation panels: 0.835 against 0.782 for source training and 0.773
+  for `deepromoter` training, with the same ordering under the one-hot regression and the
+  k-mer model. This is the exploratory case for arm NC2, and for NC3 over NC0.
+- **The published DeePromoter construction has no role.** It leaks composition (GC alone
+  0.770), it is close to interchangeable with the source negatives for a positional model
+  (0.865 and 0.905 across the two directions), and it was the worst of the three training
+  conditions by worst case. It is not an arm or a panel of this pilot.
+
+The rounds behind this section are exploratory, used linear, tree and CNNProm models on
+81 nt prokaryotic windows only, and never read a test partition. They bound no claim here.
 
 Pilot X asks: **what does a model trained under one negative condition score on every
 other?** The object of interest is the full train-by-test matrix, not any single number.
