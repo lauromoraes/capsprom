@@ -17102,3 +17102,9 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - The CNN control learns in every seed but ends about 0.025 lower than the motif-capsule arms at 13 % fewer parameters; parameters were compared as built, not matched.
   - With ten seeds, a learned share of 10 of 10 still allows a failure rate of up to 28 %; the stability ranking among the 10-of-10 arms is not resolved.
 - **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
+
+## R-704 · 2026-12-06 · PGCaps synthetic stage v2: owner answers to the contract questions
+
+- **Decision (project owner, 2026-12-06, "Aceito as seis").** The six recommendations of R-702 for `configs/pgcaps_synthetic_stage_v2.yaml` are adopted and recorded in its `owner_answers` block (SHA-256 now `60939463…`): the corrections C1 to C3 together in both arms; no pairwise agreement and no bound on the C10 gain in v2; the ten v1 PG1 fits reused after the one-fit equivalence check; a one-seed, 10-epoch CPU probe of PG2v2 on bioserver04 before the 20 fits, under the standing CPU rule, with a redesign if Δ still does not move; ten seeds.
+- **Still open.** Contract approval; the v2 arms in code, the probe, the equivalence check, the per-epoch geometry trace, tests, and the release.
+- **State.** No code, dataset, split, gate, or run changed. Nothing was trained.

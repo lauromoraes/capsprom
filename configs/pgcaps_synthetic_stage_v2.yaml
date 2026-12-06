@@ -1,6 +1,6 @@
 # Promoter-grammar capsule network (PGCaps), synthetic stage v2: the pose-agreement arms of v1 with
 # three corrections to the agreement layer, after neither PG2 nor PG2p passed the v1 gate (R-690).
-# Draft (R-702); every gate that runs anything is closed. Generator, training loop, PG1, readout
+# Drafted R-702; owner answers R-704; not yet approved, every gate that runs anything is closed. Generator, training loop, PG1, readout
 # and gate are those of v1 unless stated here.
 # Spec: specs/capsprom_consolidation_and_promoter_capsules_proposal.md sections 3.3 to 3.5 and 3.7.
 contract:
@@ -11,7 +11,7 @@ contract:
   approved_on: null
   approved_by: null
   approval_log: null
-  research_log: R-636, R-652, R-665, R-667, R-676, R-683, R-690, R-702
+  research_log: R-636, R-652, R-665, R-667, R-676, R-683, R-690, R-702, R-704
   specification: >-
     specs/capsprom_consolidation_and_promoter_capsules_proposal.md (section 3.3 architecture,
     3.5 stage 1 synthetic gate, 3.7 suggested improvements: wide sigma and spread delta start,
@@ -48,7 +48,7 @@ unchanged_from_v1:
   - readout fields and the gate (G1 collapse in at most 1 of 10, G2 +0.01 or -0.01 at the 0.97 ceiling, G3 TSS share 0.80)
   - host bioserver04, CPU, one thread per fit
 
-corrections:  # applied together to both pose-agreement arms; open question 1
+corrections:  # applied together to both pose-agreement arms; answer 1 (R-704)
   C1_vote_scaling: >-
     the promoter pose is P_t = squash((1 / sqrt(N)) sum_mq k_m(t) W_m c_mq) with N = Q x M = 176
     (44 motif positions x 4 types), the F1 vote-sum scaling; v1 summed without it and saturated
@@ -99,7 +99,7 @@ readout:  # v1 fields, plus
 
 gate: same as v1, applied to PG2v2 and PG2pv2 against PG1
 
-open_questions:
+open_questions:  # answered R-704: every recommendation adopted (owner_answers)
   1: >-
     Corrections together or apart. Recommended: together (20 fits), since v1 showed both failure
     modes in the same fits; if an arm passes, a later one-factor ablation can attribute the gain.
@@ -126,3 +126,14 @@ gates:
   design_approval: {status: closed, needs: 'owner approval of this contract'}
   code: {status: closed, needs: 'v2 arms, the equivalence check, the per-epoch geometry trace, unit tests, make check-remote'}
   execution: {status: closed, needs: 'code open and a release for bioserver04; contract hash recorded in the run'}
+
+owner_answers:  # R-704, "Aceito as seis" (the six recommendations of R-702)
+  corrections: C1, C2 and C3 together in both arms (corrections)
+  pairwise_agreement: not in v2
+  class_gain_bound: not in v2
+  pg1_reuse: the ten v1 PG1 fits, after the one-fit equivalence check (design.reuse)
+  probe_before_run: >-
+    a CPU probe of PG2v2 on bioserver04, seed 0, 10 epochs, printing delta, sigma and the
+    class-capsule saturation per epoch, under the standing CPU rule; if delta does not move, the
+    stage is redesigned before the 20 fits
+  seeds: 10, as v1
