@@ -36,6 +36,13 @@ STAGES = {
         "tested": ("PG2v2", "PG2pv2"),
         "v1_counterpart": {"PG2v2": "PG2", "PG2pv2": "PG2p"},
     },
+    "v3": {
+        "contract": Path("configs/pgcaps_synthetic_stage_v3.yaml"),
+        "sha256": "27ef4f28f2b676b0fcceade40d9c373de7c96b687f8303c9820aad720c0c2007",  # R-717
+        "tested": ("PG2v3", "PG2pv3"),
+        "descriptive": ("PG2v3m",),  # without C10, not gated (owner answer, R-716)
+        "v1_counterpart": {"PG2v3": "PG2", "PG2pv3": "PG2p"},
+    },
 }
 V1_READOUT_SHA256 = "908863022a32c979ff32267dcd7fe65bd731e1936bae651e12a0d1e8364fd394"  # R-690
 EQUIVALENCE_KEYS = ("accuracy", "mcc", "row_distance")
@@ -72,7 +79,8 @@ def fit_path(root: Path, arm: str, seed: int) -> Path:
 def prepare(root: Path, code_commit: str | None = None, stage: str = "v1") -> dict[str, Any]:
     """Write the plan; on a host that got the code by `git archive`, pass the archived commit."""
     load_contract(stage)
-    arms = ARMS if stage == "v1" else STAGES[stage]["tested"]  # v2 reuses the v1 PG1 fits
+    # v2 and v3 reuse the v1 PG1 fits
+    arms = ARMS if stage == "v1" else STAGES[stage]["tested"] + STAGES[stage].get("descriptive", ())
     if code_commit is None:
         try:
             code_commit = subprocess.run(
@@ -106,23 +114,37 @@ def mcc(labels: np.ndarray, predictions: np.ndarray) -> float:
 def _evaluate(model, x, labels: np.ndarray, records: dict[str, np.ndarray]) -> dict[str, Any]:
     import torch
 
-    captured = {}
-    hook = model.head.register_forward_hook(
+    captured, head = {}, getattr(model, "head", None)  # PG2v3m has no class head
+    hook = head and head.register_forward_hook(
         lambda module, inputs, output: captured.update(
             lengths=output.norm(dim=-1), head_inputs=inputs[0].norm(dim=-1)
         )
     )
     with torch.no_grad():
         logits = model(x).numpy()
-    hook.remove()
+    if hook:
+        hook.remove()
+    else:
+        captured["head_inputs"] = model.last_lengths
     predictions = (logits > 0).astype(int)
-    weights = model.head.last_weights[:, 1]
     result = {
         "accuracy": float((predictions == labels).mean()),
         "mcc": mcc(labels, predictions),
-        "row_distance": 0.5 * (weights - weights.mean(0)).abs().sum(-1).mean().item(),
-        "class_saturation": float((captured["lengths"] > 0.95).float().mean()),
+        "row_distance": None,
+        "class_saturation": None,
     }
+    if head:
+        weights = head.last_weights[:, 1]
+        result["row_distance"] = 0.5 * (weights - weights.mean(0)).abs().sum(-1).mean().item()
+        result["class_saturation"] = float((captured["lengths"] > 0.95).float().mean())
+    if getattr(model, "last_scale", None) is not None:  # C4 of v3
+        levels = torch.tensor([0.05, 0.5, 0.95])
+        raw = model.last_raw_norm.flatten()
+        result["promoter_scale"] = model.last_scale.item()
+        result["raw_norm_quantiles"] = torch.quantile(raw, levels).tolist()
+        result["normalised_norm_quantiles"] = torch.quantile(
+            raw / model.last_scale, levels
+        ).tolist()
     kind = records["kind"]
     one_box = kind == "one_box"
     decoy_positive = (labels == 1) & (records["decoy_start"] >= 0)
@@ -157,6 +179,7 @@ def train_fit(
 
     from capsprom.models.pgcaps import build_arm, sigma70_tss_set
     from capsprom.models.pgcaps_v2 import build_arm_v2
+    from capsprom.models.pgcaps_v3 import build_arm_v3
     from capsprom.models.spacing_caps import one_hot
 
     torch.set_num_threads(1)
@@ -166,7 +189,10 @@ def train_fit(
     x, y = one_hot(train_sequences), torch.tensor(train_labels, dtype=torch.float32)
     xv = one_hot(valid_sequences)
     torch.manual_seed(seed)
-    model = build_arm_v2(arm) if arm.endswith("v2") else build_arm(arm)
+    if arm.endswith(("v3", "v3m")):
+        model = build_arm_v3(arm)
+    else:
+        model = build_arm_v2(arm) if arm.endswith("v2") else build_arm(arm)
     torch.manual_seed(seed)
     optimizer, loss = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE), nn.BCEWithLogitsLoss()
     if observe:  # diagnostics only (R-710 D0); fits never pass it
@@ -186,16 +212,16 @@ def train_fit(
         evaluation = _evaluate(model, xv, valid_labels, valid_records)
         row = {"epoch": epoch, "loss": total / len(y), "accuracy": evaluation["accuracy"]}
         row["class_saturation"] = evaluation["class_saturation"]
-        for key in ("delta", "sigma", "promoter_saturation"):
+        for key in ("delta", "sigma", "promoter_saturation", "promoter_scale",
+                    "raw_norm_quantiles", "normalised_norm_quantiles"):  # fmt: skip
             if key in evaluation:
                 row[key] = evaluation[key]
         trace.append(row)
         if observe:
             observe(model, epoch)
     final = evaluation
-    final["collapsed"] = bool(
-        final["accuracy"] <= COLLAPSE_ACCURACY and final["row_distance"] < COLLAPSE_ROW_DISTANCE
-    )
+    fixed_map = final["row_distance"] is None or final["row_distance"] < COLLAPSE_ROW_DISTANCE
+    final["collapsed"] = bool(final["accuracy"] <= COLLAPSE_ACCURACY and fixed_map)
     final["first_epoch_above_08"] = next(
         (row["epoch"] for row in trace if row["accuracy"] > 0.8), None
     )
@@ -366,13 +392,19 @@ def _read_fits(root: Path, arms: tuple[str, ...], sha: dict[str, str]) -> dict[s
 
 
 def readout(root: Path, stage: str = "v1", v1_root: Path | None = None) -> dict[str, Any]:
-    tested = STAGES[stage]["tested"]
-    arms = ("PG1", *tested)
-    sha = {arm: STAGES[stage]["sha256"] for arm in tested} | {"PG1": CONTRACT_SHA256}
+    tested, descriptive = STAGES[stage]["tested"], STAGES[stage].get("descriptive", ())
+    arms = ("PG1", *tested, *descriptive)
+    sha = {arm: STAGES[stage]["sha256"] for arm in tested + descriptive} | {"PG1": CONTRACT_SHA256}
     fits = _read_fits(root, arms, sha)
     keys = ("accuracy", "mcc", "one_box_rejection", "decoy_positive_acceptance", "class_saturation")
     summary = {
-        arm: {key: median(fit[key] for fit in fits[arm].values()) for key in keys} for arm in arms
+        arm: {
+            key: median(values)
+            if (values := [f[key] for f in fits[arm].values() if f[key] is not None])
+            else None
+            for key in keys
+        }  # fmt: skip
+        for arm in arms
     }
     for arm in arms:
         epochs = [
@@ -388,6 +420,13 @@ def readout(root: Path, stage: str = "v1", v1_root: Path | None = None) -> dict[
     result = {"contract_sha256": STAGES[stage]["sha256"], "summary": summary,
               f"{presence.lower()}_minus_{length.lower()}": presence_vs_length,
               "gate": gate(fits, tested)}  # fmt: skip
+    if descriptive:  # the gate quantities, read and not gated; MCC minus the first tested arm
+        result["descriptive"] = {
+            arm: gate(fits, (arm,))[arm]
+            | {f"mcc_minus_{tested[0].lower()}": {
+                str(s): fits[arm][s]["mcc"] - fits[tested[0]][s]["mcc"] for s in SEEDS}}
+            for arm in descriptive
+        }  # fmt: skip
     if stage != "v1":  # descriptive, per seed, against the v1 arms (contract readout)
         counterpart = STAGES[stage]["v1_counterpart"]
         old = _read_fits(v1_run_folder(v1_root), tuple(counterpart.values()),
