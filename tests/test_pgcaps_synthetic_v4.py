@@ -129,3 +129,40 @@ def test_v4_contract_matches_the_runner():
     inputs = contract["inputs"]
     for key in ("v3_contract", "v1_model_code", "v2_model_code", "v3_model_code", "head_code"):
         assert sha256_file(Path(inputs[key])) == inputs[f"{key}_sha256"], key
+
+
+def test_tss_offsets_reports_signed_errors_of_accepted_positives():
+    result = runner.tss_offsets("PG2v4", 0, epochs=1, sets=((60, 1), (40, 2)))
+    for row in result["rows"]:
+        assert row["spacer"] in range(15, 20) and row["tss"] >= 0
+    summary = result["signed_error"]
+    assert summary["rows"] == len(result["rows"])
+    if result["rows"]:
+        assert sum(summary["counts"].values()) == summary["rows"]
+
+
+def test_tss_offsets_summary_reads_a_constant_shift(monkeypatch):
+    sets = ((60, 1), (40, 2))
+    _, labels, records = sigma70_tss_set(40, seed=2)
+
+    class Shifted(torch.nn.Module):  # accepts every row, argmax 3 nt after the true TSS
+        def forward(self, x):
+            self.last_tss = torch.tensor(records["tss"] + 3)
+            return torch.ones(len(x))
+
+    def fake_fit(arm, seed, epochs, sets, observe):
+        observe(Shifted(), epochs)
+        return {"final": {}}
+
+    monkeypatch.setattr(runner, "train_fit", fake_fit)
+    summary = runner.tss_offsets("PG2v4", 0, epochs=1, sets=sets)["signed_error"]
+    assert summary["rows"] == int(labels.sum())
+    assert summary["median"] == 3 and summary["share_within_2_of_median"] == 1.0
+    assert summary["counts"] == {"3": int(labels.sum())}
+
+
+def test_tss_offsets_init_delta_and_shift_test():
+    result = runner.tss_offsets("PG2v4", 0, epochs=1, sets=((60, 1), (40, 2)),
+                                init_delta=[10.0, 33.0, 10.0, 33.0], shifts=(0.0, 5.0))  # fmt: skip
+    assert set(result["shift_test"]) == {"0.0", "5.0"}
+    assert all("loss" in v for v in result["shift_test"].values())

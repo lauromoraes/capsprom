@@ -17930,3 +17930,25 @@ The contract's pending list keeps only the bounded release.
 - **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
   partition was read.
 
+
+## R-741 · 2026-12-06 · PGCaps synthetic stage v4, 60-epoch probe: PG2v4 classifies as well as PG1, but its TSS read-out is 32 nt off
+
+- **Request.** The descriptive 60-epoch probe decided after P1 (R-733).
+- **Run.** bioserver04, same code as P1 (`pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` 66f6e052…, committed in efa66a2); PG2v4 seed 0, 60 epochs; `probe60_PG2v4_seed0.json` (sha256 4cd27ce8…, returned to `outputs/remote_snapshots/pgcaps_v4_p1/`, gitignored). Epochs 1 to 10 reproduce P1 exactly.
+- **Readout (the quantities fixed in R-733).**
+  - Epochs 10 / 30 / 60: training loss 0.666 / 0.326 / 0.101; validation accuracy 0.631 / 0.823 / 0.852; largest delta move 3.5 / 4.5 / 5.2 nt; class saturation 0.0 throughout; two-type agreement share 0.41 / 0.18 / 0.17. First epoch above 0.8 accuracy: 26 (v1 PG1 seed 0: 17). The loss passes 0.60 at about epoch 15.
+  - Epoch 60, gate quantities: MCC 0.714 against v1 PG1 seed 0 0.721 (difference −0.007; v1 PG2 and PG2p seed 0 had collapsed at 0.00 and 0.04); not collapsed (row distance 0.59); one-box rejection 0.93 (PG1 0.89); decoy-positive acceptance 0.74. TSS share within 2 nt **0.00**, median absolute error 32 nt, also 0.00 on decoy rows.
+  - Delta ends at −43.4, −14.8, +8.1, +43.2 nt; sigma at 6.2 to 7.8 nt.
+- **Reading (not tested; one seed).**
+  - For the first time a pose-agreement arm learns the classification and reaches the PG1 level at this seed; C5 and C6 together removed the saturation and the box-presence shortcut, and the remaining difference from P1 is speed (accuracy leaves chance at epoch 8 and reaches 0.8 at 26).
+  - G3 (TSS share 0.80) would fail by a wide margin. The class loss only asks the motif types to agree somewhere; shifting every delta by the same amount moves the agreement point without changing the loss, so nothing ties that point to the TSS. A 32-nt median error is the size of the distance from the -35 box to the TSS, which suggests the argmax sits on a consistent but shifted anchor; the probe did not save signed errors, so this is not shown. If so, the TSS read-out of the gate cannot be met without a signal that anchors the agreement point (a TSS term in the loss on synthetic rows, or a delta start fixed to the known box-to-TSS offsets), or G3 should read the TSS up to a learned constant shift.
+- **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).
+
+## R-742 · 2026-12-06 · PGCaps v4 TSS check: the error is a constant shift of −32 nt, tied to the TSS rather than to the -35 box
+
+- **Request (project owner, 2026-12-06, "Verificar antes").** Check whether the 32-nt TSS error of the 60-epoch probe (R-741) is a constant shift before redrafting.
+- **Code (uncommitted).** `pgcaps_synthetic.tss_offsets` and the `offsets` command of `scripts/run_pgcaps_synthetic.py`: retrain the fit and, at the last epoch, record per accepted validation positive the spacer, true TSS, argmax_t and decoy flag, with the signed-error median, quantiles, share within 2 nt of the median, per-spacer medians and counts. Two tests (one with a stub model shifted by 3 nt). 44 PGCaps tests pass; `make check-remote` 1469 passed, 56 skipped.
+- **Run.** bioserver04, CPU, standing rule; `/mnt/data/dprom/pgcaps_v4_offsets/` (`pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` a9d85e3b…); PG2v4 seed 0, 60 epochs; `offsets_PG2v4_seed0.json` (sha256 4e8ea3c3…, returned to `outputs/remote_snapshots/pgcaps_v4_offsets/`, gitignored). The fit reproduces R-741 exactly (MCC 0.7137, accuracy 0.852).
+- **Readout (385 accepted positives).** Signed error (argmax minus TSS): median −32 nt; quantiles 5/25/75/95 % at −35, −33, −31, −19.4; **81.6 % within 2 nt of the median**; median by spacer −32, −32, −32, −33, −33 for spacers 15 to 19; −33 on decoy rows and −32 on the others. Relative to the -10 box start the argmax sits at −20 ± 2 in most rows (mode −21, 28 %); relative to the -35 box start it spreads over 0 to 5 nt with the spacer (mode 19 %).
+- **Reading.** The agreement point is learned precisely but anchored 32 nt upstream of the TSS: it follows the TSS and the -10 box (spacer-independent), not the -35 box. The class loss fixes the geometry up to a common shift, as R-741 suspected. Read up to that constant shift, this seed would pass the G3 threshold (0.82 against 0.80); read as written it fails (0.00). For a v5: either anchor the agreement point (delta starts fixed to the box-to-TSS offsets, or a TSS term on synthetic rows), or read G3 after one shift estimated on the training rows (estimating it on the validation rows it is scored on would flatter it). Either is a gate or design change and needs a new contract.
+- **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).

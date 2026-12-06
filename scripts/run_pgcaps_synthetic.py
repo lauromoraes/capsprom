@@ -14,13 +14,22 @@ import argparse
 import json
 from pathlib import Path
 
-from capsprom.pgcaps_synthetic import norm_diagnostic, prepare, readout, run, train_fit
+from capsprom.pgcaps_synthetic import (
+    norm_diagnostic,
+    prepare,
+    readout,
+    run,
+    train_fit,
+    tss_offsets,
+)
 from capsprom.state import write_json_atomic
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "run", "readout", "probe", "norms"))
+    parser.add_argument(
+        "command", choices=("prepare", "run", "readout", "probe", "norms", "offsets")
+    )
     parser.add_argument("--stage", choices=("v1", "v2", "v3", "v4"), default="v1")
     parser.add_argument("--root", type=Path, default=None)
     parser.add_argument("--workers", type=int, default=10)
@@ -37,6 +46,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0, help="probe only")
     parser.add_argument("--epochs", type=int, default=10, help="probe only")
     parser.add_argument("--out", type=Path, help="probe only: where the trace is written")
+    parser.add_argument("--init-delta", type=float, nargs=4, help="offsets only: delta start, nt")
+    parser.add_argument("--shifts", type=float, nargs="*", help="offsets only: delta shifts, nt")
     args = parser.parse_args()
     root = args.root or Path(f"outputs/pgcaps_synthetic_stage_{args.stage}")
     if args.command == "prepare":
@@ -45,6 +56,17 @@ def main() -> None:
         result = run(root, args.workers, args.release, args.stage, args.v1_root)
     elif args.command == "readout":
         result = readout(root, args.stage, args.v1_root)
+    elif args.command == "offsets":  # signed TSS error at the last epoch (R-741)
+        result = tss_offsets(
+            args.arm,
+            args.seed,
+            args.epochs,
+            init_delta=args.init_delta,
+            shifts=tuple(args.shifts or ()),
+        )
+        if args.out:
+            write_json_atomic(args.out, result)
+        result = result["signed_error"]
     elif args.command == "norms":  # diagnostic D0 of the v3 draft (R-710)
         result = norm_diagnostic(args.arm, args.seed, args.epochs)
         if args.out:

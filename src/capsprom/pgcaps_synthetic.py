@@ -309,6 +309,74 @@ def norm_diagnostic(arm: str = "PG2v2", seed: int = 0, epochs: int = 10,
             "epoch1_gradient_norm": gradients, "trace": fit["trace"]}  # fmt: skip
 
 
+def tss_offsets(arm: str = "PG2v4", seed: int = 0, epochs: int = EPOCHS,
+                sets: tuple = (TRAIN, VALIDATION), init_delta: list[float] | None = None,
+                shifts: tuple = ()) -> dict[str, Any]:  # fmt: skip
+    """Signed TSS error (argmax_t minus true TSS) on accepted validation positives (R-741).
+
+    `init_delta` (nt) replaces the delta start; `shifts` (nt) adds each to every delta after the
+    last epoch and records the validation loss and median signed error, to test shift invariance.
+    """
+    import torch
+
+    from capsprom.models.pgcaps import sigma70_tss_set
+    from capsprom.models.spacing_caps import one_hot
+
+    sequences, labels, records = sigma70_tss_set(sets[1][0], seed=sets[1][1])
+    xv, rows, shifted = one_hot(sequences), [], {}
+    positive = labels == 1
+
+    def observe(model, epoch):
+        if epoch == 0 and init_delta is not None:
+            with torch.no_grad():
+                model.delta_unit.copy_(torch.tensor(init_delta) / 40.0)
+        if epoch == epochs:
+            model.eval()
+            with torch.no_grad():
+                accepted = model(xv).numpy() > 0
+            hit = (labels == 1) & accepted
+            predicted = model.last_tss.numpy()
+            rows.extend(
+                {"spacer": int(records["spacer"][i]), "tss": int(records["tss"][i]),
+                 "predicted": int(predicted[i]), "decoy": bool(records["decoy_start"][i] >= 0)}
+                for i in np.flatnonzero(hit)
+            )  # fmt: skip
+            start = model.delta_unit.detach().clone() if shifts else None
+            for k in shifts:
+                with torch.no_grad():
+                    model.delta_unit.copy_(start + k / 40.0)
+                    logits = model(xv)
+                    value = torch.nn.functional.binary_cross_entropy_with_logits(
+                        logits, torch.tensor(labels, dtype=torch.float32)
+                    )
+                error = model.last_tss.numpy()[positive] - records["tss"][positive]
+                shifted[str(k)] = {
+                    "loss": value.item(),
+                    "median_signed_error": float(np.median(error)),
+                }
+            if shifts:
+                with torch.no_grad():
+                    model.delta_unit.copy_(start)
+
+    fit = train_fit(arm, seed, epochs, sets, observe=observe)
+    signed = np.array([row["predicted"] - row["tss"] for row in rows])
+    shift = float(np.median(signed)) if len(signed) else None
+    summary = {"rows": len(rows)}
+    if len(signed):
+        summary |= {
+            "median": shift,
+            "quantiles_5_25_75_95": np.percentile(signed, [5, 25, 75, 95]).tolist(),
+            "share_within_2_of_median": float((np.abs(signed - shift) <= TSS_TOLERANCE).mean()),
+            "median_by_spacer": {
+                str(s): float(np.median(signed[[r["spacer"] == s for r in rows]]))
+                for s in sorted({r["spacer"] for r in rows})
+            },
+            "counts": {str(v): int(c) for v, c in zip(*np.unique(signed, return_counts=True))},
+        }
+    return {"arm": arm, "seed": seed, "epochs": epochs, "final": fit["final"],
+            "signed_error": summary, "shift_test": shifted, "init_delta": init_delta, "rows": rows}  # fmt: skip
+
+
 def _fit_job(arm: str, seed: int, root: str, stage: str = "v1") -> str:
     result = train_fit(arm, seed)
     result["contract_sha256"] = STAGES[stage]["sha256"]
