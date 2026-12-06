@@ -17008,3 +17008,16 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Contract.** `configs/sparse_capsprom_search_study_v1.yaml` moves to version 1.0.0, status `design_approved_execution_blocked` (`2be22a7a…`), with `approved_on`, `approved_by`, and `approval_log: R-695`; `owner_study_approval` opens. `search_enabled` and `test_evaluation_enabled` stay closed. The test now checks the approval. `make check-remote` on bioserver04: 1,400 passed, 55 skipped.
 - **Still pending.** An authorized bounded release for the search gate, naming the commit and the bioserver03 snapshot; the readout contract before any refit.
 - **State.** No dataset, split, code, or run changed. No test partition was read.
+
+## R-696 · 2026-12-06 · Capsule-dimension search of the dense base (T0): readout release drafted
+
+- **Request (project owner, 2026-12-06, "Sim, preparar").** The bounded release for the training gate of `configs/efficient_capsprom_dimension_readout_v1.yaml` (design approved R-649, code R-650, D locks filled R-693).
+- **Release.** `configs/efficient_capsprom_dimension_readout_v1_release_v1.yaml`, version 0.1.0, status `draft_pending_owner_authorization`, `training_enabled: false`. It pins the readout contract (`b2e116f6…`) and the D lock record (`0ff18d0a…`), and follows the pilot Y release (R-614):
+  - the paired refit only: arms D and E, 3 datasets, seeds 42 to 44, 18 units, 90 fold fits; no search, no test evaluation;
+  - bioserver03, the environment of the search, in the search run folder, whose six training files already passed `check_materialized`; nothing sent to the host but the code, extracted over the search snapshot's code with `outputs/`, `data/`, and `logs/` untouched and verified by SHA-256;
+  - start condition: the RTX 3060 is free; the G3 refit v3 epoch stage (R-671) and pilot Z (R-687) are queued first, so the readout runs after them or earlier only on the owner's order;
+  - dry check: the loader with every pin, no identical lock, `materialized_inputs` for both studies, run refused without a release, the search ledgers readable, CUDA once the GPU is free;
+  - after completion, on the host: `decide` (readings, reproduction checks, degenerate-fit rates) and `norms`; about 1 to 2 h of GPU, rough.
+- **Test.** `tests/test_efficient_capsprom_dimension_readout_v1.py` checks that the release pins the contract and the lock record, plans 90 fits in the search run folder, and opens only `training_enabled`, which `check_pilot_release` refuses while the draft is closed.
+- **Still pending.** The owner's authorization; then the snapshot, the dry check, the queue or launch, and the registry entry.
+- **State.** No dataset, split, contract, code, or run changed. No test partition was read.

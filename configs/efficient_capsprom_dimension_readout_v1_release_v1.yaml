@@ -1,0 +1,94 @@
+# Training release for configs/efficient_capsprom_dimension_readout_v1.yaml (readout of the
+# capsule-dimension search of T0; logs R-648 to R-650, R-693, R-696). Once authorized it opens only
+# the readout's training gate, through scripts/run_dimension_readout.py run --release <this file>.
+# capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well. Draft: pending the owner's authorization.
+release:
+  name: efficient-capsprom-dimension-readout-v1-release-v1
+  version: 0.1.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-06'
+  research_log: R-696
+
+scope:
+  pilot_config: configs/efficient_capsprom_dimension_readout_v1.yaml
+  pilot_config_sha256: b2e116f600b5a751f2ab1a9fc082dd052d8c0cd49ed14b81a4ce2232d763e328
+  lock_record: manifests/provenance/efficient_capsprom_dimension_study_v1_locks/locks.json
+  lock_record_sha256: 0ff18d0a832fcb78c3e51560dc53936eb2b48d9014655e12cd2e3ec13f4b50d1
+  code_commit: the commit that holds this release, named in the log; the runner of R-650 and the filled contract of R-693
+  stage: the paired refit of arms D and E only; no search, no other dataset, no test evaluation
+  arms: D (dimension study lock, d_in and d_out of its lock) and E (Efficient study lock, R-450, d_out 16); no identical locks, so no dataset runs E only (R5)
+  datasets: the pilot P trio, in contract order; CNNProm E. coli sigma70 is RegulonDB-derived (training rows only, see data)
+  seeds: [42, 43, 44]
+  folds: train on four inner folds, select the epoch on the fifth, for each of the 5 folds
+  epoch_rule: from the study contracts (maximum 50 epochs, patience 15)
+  units: 18 (3 datasets x 2 arms x 3 seeds), each with its five inner folds
+  maximum_fits: 90
+  host: bioserver03 (RTX 3060), environment capsprom-py313-torch2130-cu126 (/mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126), the host and environment of the search
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1 (the search run folder, as the contract names it)
+  output_root: outputs/efficient_capsprom_dimension_readout_v1 inside the run folder (the contract default)
+  tracking_uri: sqlite:///outputs/efficient_capsprom_dimension_readout_v1/mlflow.db
+  run_order: plan order (dataset, then arm, then seed); one job at a time
+  start_condition: >-
+    no other job holds the RTX 3060: the G3 refit v3 epoch stage (R-671) and pilot Z (R-687) are
+    queued on this GPU first; the readout starts after them, or earlier only on the owner's order
+    once the GPU is free, and after the dry check below has passed
+  estimated_gpu_time: about 1 to 2 h for 90 fits, rough (the search ran 620 fits in 6.6 h on this GPU)
+  stop: the owner may stop the run at any time; it resumes with the same run command
+
+data:
+  rule: >-
+    No data leaves bioserver03 and none is sent to it. The six contract-v2 training files and fold
+    manifests already in the run folder, which passed check_materialized for the search, are the
+    files of both arms; materialized_inputs checks them again for both studies before the plan is
+    written, and prepare pins their hashes. No test file, acquired RegulonDB file, or other data
+    file is used.
+  regulondb: >-
+    CNNProm E. coli sigma70 training-partition rows only, on bioserver03 under the owner's
+    choices R-152, R-172, and R-175, as for the search; no acquired file
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false)
+    and extracted over the code of the search run folder after the search ended; outputs/, data/,
+    and logs/ are not touched. SNAPSHOT_COMMIT_READOUT in the run folder names the commit, and
+    every extracted file is verified by SHA-256 (logs/snapshot_readout_sha256.txt).
+  dry_check: >-
+    On the host, without training: load_dimension_readout passes (contract hash above, the five
+    pins, both studies and lock records, the lock trials, the parameter counts), no dataset is
+    identical, materialized_inputs passes for both studies, run refuses to start without a
+    release, the search ledgers are readable for the degenerate-fit rates, and CUDA sees the RTX
+    3060 once the GPU is free.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code_readout; the launch script is sent and checked by hash before it is started (R-460); a row in /mnt/nupeb/dprom/ops/resume_jobs.tsv for boot-time resume (R-448), removed when the run ends
+  command: >-
+    cd /mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1 &&
+    PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_dimension_readout.py prepare &&
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_dimension_readout.py run --release configs/efficient_capsprom_dimension_readout_v1_release_v1.yaml --device cuda
+  resume: prepare runs once (it refuses an existing plan); a resumed run repeats only the run command, and completed fits are never rerun
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 90 of 90 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, the job folders (per-epoch state, best checkpoints), and the MLflow store, in the run folder
+  returned_to_workstation: >-
+    plan_state.json, decide.json, norms.json, and the MLflow store, checksum-verified, under
+    outputs/remote_snapshots/efficient_capsprom_dimension_readout_v1/; checkpoints stay on the host
+    until the readout is logged
+  host_copy_of_training_rows: kept with the run folder until the readout is logged, then removed unless the owner decides otherwise
+
+analysis_after_return: >-
+  On the host, after completion: scripts/run_dimension_readout.py decide, saved as
+  outputs/efficient_capsprom_dimension_readout_v1/decide.json (the readings, reproduction checks,
+  and degenerate-fit rates of the refit and of the search ledgers); scripts/run_dimension_readout.py
+  norms --device cuda, saved as norms.json, rescores the validation rows of each fold from its
+  best checkpoint. Neither trains, and neither reads a test partition; no score is reported as
+  performance.
+
+execution_gates:
+  training_enabled: false
+  test_evaluation_enabled: false

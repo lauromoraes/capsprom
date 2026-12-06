@@ -54,3 +54,26 @@ def test_the_approved_design_opens_no_execution() -> None:
     assert config["contract"]["approval_log"] == "R-649"
     assert config["execution_gates"] == {"owner_design_approval": True, "training_enabled": False,
                                          "test_evaluation_enabled": False}
+
+
+def test_the_release_targets_the_contract_and_opens_only_training() -> None:
+    import pytest
+
+    from capsprom.final_fit_pilot import check_pilot_release
+
+    path = ROOT / "configs" / "efficient_capsprom_dimension_readout_v1_release_v1.yaml"
+    release, config = _load(path), _load(CONFIG)
+    digest = sha256_file(CONFIG)
+
+    assert release["scope"]["pilot_config_sha256"] == digest
+    assert release["scope"]["lock_record_sha256"] == config["inputs"]["lock_record_sha256"]
+    assert release["scope"]["maximum_fits"] == config["design"]["fits"] == 90
+    assert release["scope"]["run_folder"].startswith("/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1")
+    assert set(release["execution_gates"]) == {"training_enabled", "test_evaluation_enabled"}
+    assert release["execution_gates"]["test_evaluation_enabled"] is False
+    if release["release"]["status"] == "authorized":
+        assert check_pilot_release(path, digest) == sha256_file(path)
+    else:
+        assert release["execution_gates"]["training_enabled"] is False
+        with pytest.raises(ValueError, match="does not open training"):
+            check_pilot_release(path, digest)
