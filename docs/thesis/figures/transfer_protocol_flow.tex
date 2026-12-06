@@ -16,7 +16,8 @@ Data flows and training decisions of the cross-organism transfer protocol; its e
 and contrasts follow in Figure~\ref{fig:transfer-contrasts-flow}. $D$ is the target dataset; $C$, the dependency cluster to which $D$ belongs;
 $\theta_0(D, s, g)$, the pretrained checkpoint for target $D$, seed $s$, and model $g$, which
 is the tuned CapsProm or CNNProm. The protocol is symmetric between the two models: both
-follow the same paths, each with its own architecture. Solid blue arrows show the flow of data
+follow the same paths, each with its own architecture, selected in the local setting
+(Figure~\ref{fig:model-construction-flow}A). Solid blue arrows show the flow of data
 or trained models; hollow orange arrows, weight transfer; dashed purple arrows, the passing of
 a configuration or exclusion rule. Hatched bars mark barriers.
 \textbf{(A)}~\texttt{pool(C)} gathers the training partitions of the donor datasets outside

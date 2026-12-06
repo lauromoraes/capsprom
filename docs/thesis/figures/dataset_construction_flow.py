@@ -99,14 +99,15 @@ text(401, 440, "training: 5 inner folds", anchor="middle", color=GRAY)
 folds(339, 448, "D", NAVY, L_GRAY)
 lines(401, 482, ["seed 42; no edge", "links different", "partitions or folds"], anchor="middle", color=GRAY)
 
-data_flow([(476, 418), (490, 418)])
-data_flow([(476, 494), (490, 494)])
-box(490, 380, 132, 70, "Published", ["source-provided negatives", "local training,", "fine-tuning and test"])
-box(490, 458, 132, 74, "Reconstructed", ["positives + genomic", "GC-matched", "negatives"])
+data_flow([(476, 418), (484, 418)])
+data_flow([(476, 494), (484, 494)])
+box(484, 380, 132, 70, "Published", ["source-provided negatives", "local training,", "fine-tuning and test"])
+box(484, 458, 132, 74, "Reconstructed", ["positives + genomic", "GC-matched", "negatives"])
 
-# The audit runs last, on both variants of every dataset.
-data_flow([(556, 532), (556, 546)])
-rect(18, 546, 604, 40, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
+# The audit runs last, on both variants of every dataset: one rail collects both boxes.
+poly([(616, 495), (624, 495)], NAVY, 1.3, end=False)
+data_flow([(616, 415), (624, 415), (624, 566), (614, 566)])
+rect(18, 546, 596, 40, fill="#FFFFFF", stroke=BOX_LINE, rx=4)
 text(28, 562, "**Independent audit**, per dataset and variant: separate code recomputes provenance, exact loci "
               "and pairs", color=INK)
 text(28, 577, "across partitions or groups, reading no model output. **Eligibility:** alphabet, collisions, "

@@ -235,39 +235,7 @@ record in Table~\ref{tab:appendix-filtering-stage-counts}.
 
 The historical preprocessing workflow is summarized in Figure~\ref{fig:within-source-preprocessing-workflow}, which shows how heterogeneous source collections were transformed into validated, model-ready labeled sequence sets.
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[
-    node distance=0.85cm,
-    process/.style={rectangle, rounded corners, draw=black, align=center, minimum width=0.78\textwidth, minimum height=0.82cm, font=\small},
-    data/.style={trapezium, trapezium left angle=70, trapezium right angle=110, draw=black, align=center, minimum width=0.74\textwidth, minimum height=0.82cm, font=\small},
-    output/.style={rectangle, draw=black, align=center, minimum width=0.78\textwidth, minimum height=0.82cm, font=\small},
-    arrow/.style={-{Latex[length=2.4mm]}, thick}
-]
-\node[data] (sources) {Source studies $\mathcal{S}_{\mathrm{hist}}$\\Bhandari et al., CDBProm, CNNProm, and GraphPro};
-\node[process, below=of sources] (fasta) {Source normalization\\Map heterogeneous records to labeled sequence sets};
-\node[process, below=of fasta] (crop) {TSS-centered cropping\\Extract 81 bp windows: 60 bp upstream, TSS base, and 20 bp downstream};
-\node[process, below=of crop] (pair) {Class construction\\Use source negatives or declared Bhandari shuffles};
-\node[process, below=of pair] (collisions) {Cross-label collision filtering\\Remove every conflicting sequence from both classes};
-\node[process, below=of collisions] (deduplicate) {Within-class deduplication\\Retain one row per normalized sequence and label};
-\node[process, below=of deduplicate] (clean) {Alphabet filtering\\Retain only $x_i\in\Sigma_{\mathrm{DNA}}^{81}$};
-\node[process, below=of clean] (csv) {Partition definition\\Assign deterministic splits; keep exact-sequence groups indivisible};
-\node[process, below=of csv] (validate) {Constraint validation\\Check length, labels, class counts, duplicates, and overlap};
-\node[output, below=of validate] (ready) {Audited labeled partitions\\Harmonized sets proceeded to exploratory experiments};
-
-\draw[arrow] (sources) -- (fasta);
-\draw[arrow] (fasta) -- (crop);
-\draw[arrow] (crop) -- (pair);
-\draw[arrow] (pair) -- (collisions);
-\draw[arrow] (collisions) -- (deduplicate);
-\draw[arrow] (deduplicate) -- (clean);
-\draw[arrow] (clean) -- (csv);
-\draw[arrow] (csv) -- (validate);
-\draw[arrow] (validate) -- (ready);
-\end{tikzpicture}
-\caption{Historical preprocessing workflow used to construct the datasets of the earlier data scope. The diagram distinguishes source-provided non-promoters from the declared Bhandari shuffled-negative path, then summarizes cropping to 81 bp, bilateral removal of cross-label collisions, within-class deduplication, ACGT-only filtering, deterministic grouped splitting, and validation before feature encoding and model training. Each filtering stage records its input, removed, and remaining row counts in the filtering record.}
-\label{fig:within-source-preprocessing-workflow}
-\end{figure}
+\input{figures/historical_preprocessing_flow}
 
 
 The earlier processed Bhandari partitions are excluded from current model

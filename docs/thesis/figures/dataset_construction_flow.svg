@@ -132,20 +132,21 @@
 <text x="401" y="482.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >seed 42; no edge</text>
 <text x="401" y="495.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >links different</text>
 <text x="401" y="509.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >partitions or folds</text>
-<path d="M476,418 L490,418" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<path d="M476,494 L490,494" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<rect x="490" y="380" width="132" height="70" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
-<text x="556.0" y="398.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Published</text>
-<text x="556.0" y="412.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >source-provided negatives</text>
-<text x="556.0" y="426.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >local training,</text>
-<text x="556.0" y="439.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >fine-tuning and test</text>
-<rect x="490" y="458" width="132" height="74" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
-<text x="556.0" y="478.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Reconstructed</text>
-<text x="556.0" y="492.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >positives + genomic</text>
-<text x="556.0" y="506.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >GC-matched</text>
-<text x="556.0" y="519.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >negatives</text>
-<path d="M556,532 L556,546" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
-<rect x="18" y="546" width="604" height="40" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<path d="M476,418 L484,418" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M476,494 L484,494" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<rect x="484" y="380" width="132" height="70" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="550.0" y="398.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Published</text>
+<text x="550.0" y="412.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >source-provided negatives</text>
+<text x="550.0" y="426.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >local training,</text>
+<text x="550.0" y="439.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >fine-tuning and test</text>
+<rect x="484" y="458" width="132" height="74" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="550.0" y="478.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Reconstructed</text>
+<text x="550.0" y="492.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >positives + genomic</text>
+<text x="550.0" y="506.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >GC-matched</text>
+<text x="550.0" y="519.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >negatives</text>
+<path d="M616,495 L624,495" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M616,415 L624,415 L624,566 L614,566" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<rect x="18" y="546" width="596" height="40" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="28" y="562" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-weight="bold">Independent audit</tspan>, per dataset and variant: separate code recomputes provenance, exact loci and pairs</text>
 <text x="28" y="577" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >across partitions or groups, reading no model output. <tspan font-weight="bold">Eligibility:</tspan> alphabet, collisions, class semantics, organism, TSS anchor.</text>
 </g>

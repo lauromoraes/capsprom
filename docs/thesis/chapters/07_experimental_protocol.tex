@@ -119,7 +119,9 @@ Figure~\ref{fig:transfer-protocol-flow}. For each target dataset, the tuned
 CapsProm and CNNProm are pre-trained on the reconstructed datasets of every
 other dependency cluster, after the records that resemble the target cluster
 are removed (panel~A). Only the architecture, never a sample or weight from the
-target, passes into pre-training. Fine-tuning and local training then follow
+target, passes into pre-training; for the tuned CapsProm it is the configuration
+selected on the target's inner folds, whose search is shown in
+Figure~\ref{fig:model-construction-flow} (Section~\ref{sec:protocol-integrity}). Fine-tuning and local training then follow
 one recipe on the target's training partition (panel~B), so that
 Experiment~9 compares the tuned CapsProm with CNNProm when both are
 pre-trained and fine-tuned; local training of each model is reported
