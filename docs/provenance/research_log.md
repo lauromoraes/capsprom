@@ -17602,3 +17602,64 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Checks.** `make check-remote` on bioserver04: 1463 passed, 56 skipped, ruff clean.
 - **State.** No approved contract, release, dataset, or split changed. Nothing was trained.
   No test partition was read.
+
+## R-735 · 2026-12-06 · Primary-scale pilot: contract approved
+
+- **Decision (project owner, 2026-12-06, "Aprovo o contrato do piloto de escala primária").**
+  `configs/capsprom_primary_scale_pilot_v1.yaml` 0.1.0 is approved: status
+  `design_approved_execution_blocked`, `owner_design_approval` open; `training_enabled` and
+  `test_evaluation_enabled` stay closed. SHA-256 at approval:
+  `6abf4c6872c3d61bb59c617919543298ce6034ef803ca0eb984ac317c3ccc206`.
+- **What is approved.** 7 arms (b0, b0-pn, `bn_branch`, `identity_start` and `bottleneck` at
+  B = 2 with the lever, `identity_start-b2` without it and its F3 twin), 126 fits on the
+  recon pilot trio, fold 0, seeds 42 to 44, s20 and s47 with F1 at twice the E15 rate; rules
+  1 to 5 and 7 of the proposal; b0 first; bioserver03, behind its chains.
+- **Test.** `tests/test_primary_scale_pilot.py` now checks the approved gates and the refusal
+  to run without a release (22 passed).
+- **Next.** A bounded release for bioserver03, with the data check and a dry check, then the
+  queue entry behind the content-pooling stage 3 search.
+- **State.** No dataset, split, release, or run changed. Nothing was trained. No test
+  partition was read.
+
+## R-736 · 2026-12-06 · Primary-scale pilot: release drafted and bioserver03 prepared
+
+- **Request (project owner, 2026-12-06, "Sim, preparar").** Prepare the release and the queue
+  on bioserver03 for the approved contract (R-735).
+- **Release.** `configs/capsprom_primary_scale_pilot_v1_release_v1.yaml` 0.1.0, status
+  `draft`, every gate closed: it would open only `training_enabled` of contract `6abf4c68…`,
+  126 fits, b0 first, run folder `/mnt/nupeb/dprom/capsprom_primary_scale_pilot_v1`. A test
+  checks its pins and that it opens one gate once authorized (`tests/test_primary_scale_pilot.py`,
+  23 passed).
+- **Host data.** The training file and fold manifest of the three trio identities were
+  copied on bioserver03 from `/mnt/nupeb/dprom/capsprom_global_recon_v1` into the run folder
+  and match the materialization record (`logs/data_SHA256SUMS`). No test file was copied.
+- **Preliminary CPU dry check** (bioserver03, a temporary folder with HEAD 947b5d0 plus the
+  uncommitted contract, release and test, removed afterwards; script `dry_check_cpu.py`
+  `67c6b0a4…`): `load_pilot` passes with contract `6abf4c68…`, the six files match the
+  record, `run` refuses without a release, the draft release is refused, and the seven arms
+  build at both bases. Parameters: s20 b0 713,664, the lever adds 192; s47 b0 1,116,052, the
+  lever adds 616; the residual arms equal their v2 counts plus the lever.
+- **Prepared, not sent (scratchpad).** `run_py.sh` (`c93c6d39…`), the GPU check
+  `gpu_check_psp.py` (`5a4b6142…`, one training step of every arm at batch 32, peak below
+  90 % of the RTX 3060), and the waiter `ops/chain_psp.sh` (`639e629e…`), which waits for
+  `chain_s3.exit` with code zero (content-pooling stage 3, itself behind the G3 refit v3,
+  pilot Z and the T0 readout), then the free GPU and the GPU check. No other waiter on
+  bioserver03 waits for `chain_s3`.
+- **Next, after the owner authorizes the release.** Commit, the LF code snapshot of that
+  commit in the run folder, the final CPU dry check, the scripts sent and hash-checked, the
+  waiter started, the boot-time resume row of the waiter, and the registry entry.
+- **State.** No approved contract, dataset, or split changed. Nothing was trained. No test
+  partition was read.
+
+## R-737 · 2026-12-06 · Primary-scale pilot: release authorized
+
+- **Decision (project owner, 2026-12-06, "Autorizo a release").** The release drafted in
+  R-736 is authorized: `configs/capsprom_primary_scale_pilot_v1_release_v1.yaml` moves to
+  version 1.0.0, status `authorized`, with `authorized_on` and `authorization_source`;
+  `training_enabled` opens for this release only, against the approved contract `6abf4c68…`
+  (R-735). `test_evaluation_enabled` stays closed.
+- **Next.** The LF code snapshot of the commit that holds this release, the final CPU dry
+  check on bioserver03, the waiter queued behind `chain_s3`, its boot-time resume row, and the
+  registry entry.
+- **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
+  partition was read.

@@ -35,10 +35,12 @@ def test_pins_and_the_v2_design():
     assert PILOT["design"]["planned_fits"].startswith(f"{len(pilot.ARMS) * 2 * 3 * 3} ")  # 126
 
 
-def test_draft_with_every_gate_closed_refuses_to_run():
-    assert PILOT["contract"]["status"] == "draft_execution_blocked"
-    assert not any(PILOT["execution_gates"].values())
-    with pytest.raises(ValueError, match="not approved by the owner"):
+def test_approved_with_training_and_test_closed_refuses_to_run_without_a_release():
+    assert PILOT["contract"]["status"] == "design_approved_execution_blocked"
+    gates = PILOT["execution_gates"]
+    assert gates["owner_design_approval"] is True
+    assert not gates["training_enabled"] and not gates["test_evaluation_enabled"]
+    with pytest.raises(ValueError, match="training_enabled is closed"):
         pilot.run(CONTRACT, ROOT, release_path=None)
 
 
@@ -194,3 +196,26 @@ def test_rule_7_reads_the_anchor_and_its_twin(collapses, twin, decision):
 def test_rule_7_a_shift_of_the_other_fits_blocks_adoption():
     plans = _plans({pilot.TWIN: -0.05}, collapses=ANCHOR_COLLAPSES, twin=0.4)
     assert pilot.decide(plans)["f3"]["decision"] == "f3_neither_owner_decides"
+
+
+def test_release_targets_this_contract_and_opens_one_gate(tmp_path):
+    from capsprom.recon_global import check_release
+
+    path = ROOT / "configs/capsprom_primary_scale_pilot_v1_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    for key in ("contract", "training_contract", "materialization_record"):
+        assert hashlib.sha256((ROOT / scope[key]).read_bytes()).hexdigest() == scope[f"{key}_sha256"], key
+    assert scope["maximum_fits"].startswith("126 ")
+    digest = scope["contract_sha256"]
+    if release["release"]["status"] == "draft":
+        with pytest.raises(ValueError, match="does not open training_enabled"):
+            check_release(path, "contract_sha256", digest, "training_enabled")
+        release["execution_gates"]["training_enabled"] = True
+        path = tmp_path / "authorized.yaml"
+        path.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert check_release(path, "contract_sha256", digest, "training_enabled")
+    release["execution_gates"]["test_evaluation_enabled"] = True
+    (tmp_path / "both.yaml").write_text(yaml.safe_dump(release), encoding="utf-8")
+    with pytest.raises(ValueError, match="another gate"):
+        check_release(tmp_path / "both.yaml", "contract_sha256", digest, "training_enabled")
