@@ -63,6 +63,9 @@ git update-ref -m "commit_isolated" "$branch" "$new" "$parent"
 # is a file this commit adds. Anything else is another session's staged work.
 for p in "$@"; do
   staged=$(git ls-files -s -- "$p" | awk '{print $2; exit}')
+  # --verify --quiet because plain `git rev-parse` prints the unresolvable
+  # argument itself to stdout before exiting 128, so the capture would hold
+  # "<sha>:<path>" instead of an empty string and never compare equal.
   parent_blob=$(git rev-parse --verify --quiet "$parent:$p" || true)
   new_blob=$(git rev-parse --verify --quiet "$new:$p" || true)
   if [ "$staged" = "$parent_blob" ]; then
