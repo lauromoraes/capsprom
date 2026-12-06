@@ -43,6 +43,8 @@ def measure(model: CapsProm, one_hot: Tensor, batch_size: int = 64) -> dict[str,
     seen: dict[str, Tensor] = {}
     hooks = [model.primary_convolution.register_forward_hook(
         lambda _m, args, out: seen.update(stem_after=args[0].squeeze(2), primary=out))]
+    if cfg.primary_normalization == "batch":  # R-706; the squash reads the normalized output
+        hooks.append(model.primary_normalization.register_forward_hook(lambda _m, _a, out: seen.update(primary=out)))
     if cfg.stem_residual_blocks:
         hooks.append(model.stem_blocks.register_forward_hook(
             lambda _m, args, _out: seen.update(stem_before=args[0])))

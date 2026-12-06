@@ -3,10 +3,10 @@
 ## Status
 
 Drafted 2026-12-06 (log R-706) at the owner's request, after the residual block pilot v2
-readout (R-647). It is a draft and is not approved. It has no code, contract, release, or
-run. The questions in section 6 are open. Nothing approved or authorized changes because of
-this draft. The pilot runs on bioserver03, because no job goes to homegpu01 until further
-notice (owner, 2026-12-06).
+readout (R-647). The questions of section 6 are answered (R-727, R-731), and the code of
+the two levers is written (R-731). It has no contract, release, or run yet. Nothing approved
+or authorized changes because of this draft. The pilot runs on bioserver03, because no job
+goes to homegpu01 until further notice (owner, 2026-12-06).
 
 ## 1. Why
 
@@ -92,11 +92,19 @@ Same design as the residual block pilot v2, so that the readouts compare:
 | `bn_branch-b2-pn` | `bn_branch`, B = 2 | `batch` | does it rescue the variant closest to eligible (−0.015, no collapse) |
 | `identity_start-b2-pn` | `identity_start`, B = 2 | `batch` | mechanism check: is saturation the cause of the plain block's loss |
 | `bottleneck-b2-pn` | `bottleneck`, B = 2 | `batch` | does it carry the cheap block's s47 B = 1 result to B = 2 and to s20 |
+| `identity_start-b2` | `identity_start`, B = 2 | `none` | F3 anchor; same-host control of `identity_start-b2-pn` |
+| `identity_start-b2-f3` | `identity_start`, B = 2 | `none` | F3 twin: the anchor with `patience_floor_mcc` 0.05 (R-713) |
 
-- **Fits.** 5 arms × 2 bases × 3 datasets × 3 seeds = 90.
-- **Cost.** About 1 h on the RTX 3060, rough, from the v2 run (198 fits in about 2.5 h on
-  the GTX 1080). The pilot queues behind the chains already on bioserver03.
-- **Controls.** The no-normalization residual arms are not rerun. Their v2 scores on
+- **Fits.** 7 arms × 2 bases × 3 datasets × 3 seeds = 126.
+- **Cost.** About 1.5 h on the RTX 3060, rough, from the v2 run (198 fits in about 2.5 h on
+  the GTX 1080). The F3 twin can run longer, up to the 50-epoch cap. The pilot queues
+  behind the chains already on bioserver03.
+- **F3 twin (owner answers of R-713 and of 2026-12-06).** The anchor had 4 collapses in v2,
+  so the twin tests F3 where collapses are expected. The two arms share seeds, folds and
+  initial weights. Only the stale counter differs: it does not run while the best
+  validation MCC is below 0.05. The engine field `patience_floor_mcc` is absent from the
+  payload when off, so every other arm's training payload is unchanged.
+- **Controls.** The other no-normalization residual arms are not rerun. Their v2 scores on
   homegpu01 are read only descriptively, because the two hosts differ by up to 0.014 (R-462).
 - **Diagnostics.** The v2 capsule diagnostics (R-604) on every best checkpoint, on the host
   CPU.
@@ -121,9 +129,17 @@ seeds.
    pursued further for capsule stems without new evidence.
 6. **Mechanism reading (descriptive).**
    - Primary pre-squash norm and near-duplicate share per arm, against b0 and against the
-     v2 arms without the lever.
-   - If `identity_start-b2-pn` closes most of its v2 loss (−0.078) while its norm returns to
-     the b0 range, primary saturation is supported as the main cause.
+     v2 arms without the lever, and the class-capsule saturation share per arm (the
+     bottleneck moved to the class layer in the PGCaps synthetic stage v3, R-719).
+   - If `identity_start-b2-pn` closes most of the loss of `identity_start-b2` while its
+     norm returns to the b0 range, primary saturation is supported as the main cause.
+7. **F3 (rule of the collapse proposal, R-713), read on the anchor and its twin only.**
+   - F3 is adopted for its scope if it turns at least a quarter of the anchor's collapses
+     into fits with best validation MCC ≥ 0.05, and the paired median MCC of the fits that
+     did not collapse in the anchor moves by no more than 0.01.
+   - F3 is dropped if no collapse escapes by epoch 50.
+   - If the anchor has no collapse, F3 is not tested here, and the owner is told.
+   - Rules 1 to 5 do not read these two arms; the F3 reading does not change them.
 
 ## 4. What changes after the pilot
 
@@ -147,8 +163,12 @@ seeds.
   leave a loss. Rule 5 covers that case.
 - **Rate interaction.** All arms keep twice the E15 rate. A residual arm that needs its own
   rate is not separated here (question 2).
+- **Running statistics at the first evaluation.** BatchNorm's running variance starts at 1
+  (momentum 0.1). With blocks, the primary output scale can be far from 1. The first
+  evaluation comes after a full epoch of batches, so the running statistics have converged
+  by then; the per-epoch norm trace would show otherwise.
 
-## 6. Questions for the owner
+## 6. Questions for the owner (answered 2026-12-06)
 
 1. **The lever.** `batch` as defined in section 2, or a per-capsule LayerNorm over d_in? The
    LayerNorm fixes every capsule's norm before the affine scale, so the length can no longer
@@ -159,3 +179,18 @@ seeds.
 3. **SB2.** Add the learned per-class bias (R-593) to every arm, as in the G3 refit v3, or
    leave it out to keep the comparison with v2? Leaving it out is recommended.
 4. **Host.** bioserver03, queued behind its chains, is recommended.
+
+### Answered
+
+- **F3 twin (owner, 2026-12-06, "identity_start-b2 sem BN").** The F3 test that R-713
+  places in this pilot uses `identity_start-b2` without the lever as anchor, with its F3
+  twin (section 3, rule 7). The answer adds 2 arms and 36 fits (126 in all).
+- **Questions 1 to 4 (owner, 2026-12-06, "Aceito as quatro").** The recommendations are
+  adopted:
+  1. the lever is `batch` as defined in section 2; the per-capsule LayerNorm is dropped;
+  2. no rate arm;
+  3. no SB2 in any arm, to keep the comparison with v2;
+  4. bioserver03, queued behind its chains.
+- **Code (R-731).** `primary_normalization` in `CapsPromConfig` and `patience_floor_mcc` in
+  `NeuralTrainingConfig`, each absent from the training payload when off. The pilot
+  contract and its runner are still to be written.

@@ -99,6 +99,7 @@ class DynamicRoutingCapsules(nn.Module):
 STEM_NORMALIZATIONS = ("none", "batch_fixed")
 VOTE_SCALINGS = ("none", "inverse_sqrt")
 CLASS_BIASES = ("none", "learned")
+PRIMARY_NORMALIZATIONS = ("none", "batch")  # R-706; "batch" bounds the primary pre-squash norm
 CLASS_BIAS_INIT_STD = 0.1  # SB2 of the symmetry pilot (R-578)
 
 
@@ -111,6 +112,8 @@ def require_original_stem_and_votes(capsule: "CapsPromConfig", model: str) -> No
         raise ValueError(f"{model} has no stem dropout")
     if capsule.vote_init_gain != 1.0 or capsule.class_bias != "none":
         raise ValueError(f"{model} has no vote init gain or class bias")
+    if capsule.primary_normalization != "none":
+        raise ValueError(f"{model} has no primary normalization")
 
 
 @dataclass(frozen=True)
@@ -137,6 +140,7 @@ class CapsPromConfig:
     stem_dropout: float = 0.0  # R-525; Dropout2d on the stem output, 0.0 is the original model
     vote_init_gain: float = 1.0  # R-578 (SB1); the xavier_uniform_ gain of the vote transforms
     class_bias: str = "none"  # R-578 (SB2); "learned" adds a per-class bias to the coupled sum
+    primary_normalization: str = "none"  # R-706; "batch" is a BatchNorm on the primary output before the squash
 
     def __post_init__(self) -> None:
         positive = (
@@ -171,6 +175,8 @@ class CapsPromConfig:
             raise ValueError("vote_init_gain must be positive")
         if self.class_bias not in CLASS_BIASES:
             raise ValueError(f"class_bias must be one of {CLASS_BIASES}")
+        if self.primary_normalization not in PRIMARY_NORMALIZATIONS:
+            raise ValueError(f"primary_normalization must be one of {PRIMARY_NORMALIZATIONS}")
         if self.decoder_mode not in {"selected_vector", "masked_flatten", "disabled"}:
             raise ValueError(
                 "decoder_mode must be 'selected_vector', 'masked_flatten', or 'disabled'"
@@ -241,6 +247,9 @@ class CapsProm(nn.Module):
             kernel_size=(1, cfg.primary_kernel),
             stride=(1, cfg.primary_stride),
         )
+        # Weight 1 and bias 0 at start, no random draw, so the other layers keep their stream.
+        if cfg.primary_normalization == "batch":
+            self.primary_normalization = nn.BatchNorm2d(cfg.primary_channels * cfg.primary_dim)
         self.digit_capsules = DynamicRoutingCapsules(
             input_capsules=cfg.primary_capsules,
             input_dim=cfg.primary_dim,
@@ -285,6 +294,8 @@ class CapsProm(nn.Module):
         if self.config.stem_dropout:  # (batch, filters, 1, length): whole filter maps are dropped
             features = F.dropout2d(features, self.config.stem_dropout, self.training)
         primary = self.primary_convolution(features)
+        if self.config.primary_normalization == "batch":
+            primary = self.primary_normalization(primary)
         batch = primary.shape[0]
         primary = primary.reshape(
             batch,

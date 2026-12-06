@@ -133,6 +133,9 @@ class NeuralTrainingConfig:
     trim_fraction: float = 0.0
     trim_start_epoch: int = 1
     intergenic_negative_weight: float = 1.0
+    # F3 of the collapse proposal (R-713): patience does not count while the best validation MCC
+    # is below this floor; None is off.
+    patience_floor_mcc: float | None = None
 
     @property
     def robust_loss(self) -> bool:
@@ -173,6 +176,11 @@ class NeuralTrainingConfig:
             raise ValueError("trim_start_epoch must be positive and intergenic_negative_weight positive")
         if self.robust_loss and (self.reconstruction_weight != 0.0 or self.negative_class_weight != 1.0):
             raise ValueError("the pilot Z loss needs reconstruction_weight=0.0 and no negative_class_weight")
+        if self.patience_floor_mcc is not None:
+            if self.selection_metric != "validation_mcc":
+                raise ValueError("patience_floor_mcc needs selection_metric='validation_mcc'")
+            if not -1.0 < self.patience_floor_mcc < 1.0:
+                raise ValueError("patience_floor_mcc must be in (-1, 1)")
         if self.reconstruction_reduction not in {"mean", "sum_per_sample"}:
             raise ValueError(
                 "reconstruction_reduction must be 'mean' or 'sum_per_sample'"
@@ -580,7 +588,7 @@ def _run_training_tensors(
             best_epoch = epoch
             stale_epochs = 0
             _save_checkpoint_atomic(config.checkpoint_path, model, optimizer, epoch, scheduler=scheduler)
-        else:
+        elif config.patience_floor_mcc is None or best_mcc >= config.patience_floor_mcc:
             stale_epochs += 1
         if scheduler is not None and _per_batch(scheduler) is None:
             scheduler.step()
@@ -992,6 +1000,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
             payload["capsule"].pop("vote_init_gain")
         if payload["capsule"].get("class_bias") == "none":
             payload["capsule"].pop("class_bias")
+        if payload["capsule"].get("primary_normalization") == "none":  # R-706; absent when off, as above
+            payload["capsule"].pop("primary_normalization")
     if config.selection_metric == "validation_mcc":
         payload.pop("selection_metric")
     if config.weight_decay == 0.0:  # absent for Adam, so earlier state hashes stay valid
@@ -1003,6 +1013,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
             payload.pop(name)
     if config.trim_fraction == 0.0:
         payload.pop("trim_start_epoch")
+    if config.patience_floor_mcc is None:  # F3 (R-713); absent when off, as above
+        payload.pop("patience_floor_mcc")
     if config.contract_version == 2:
         payload.pop("contract_version")
         payload.pop("reconstruction_reduction")

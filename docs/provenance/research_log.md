@@ -17475,6 +17475,27 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   (`require_original_stem_and_votes`). It is lifted with its own test covering both, copying
   only the stem and the convolutions into the CNN, in the E4 contract's code.
 
+## R-727 · 2026-12-06 · Primary-scale pilot: the F3 twin added to the proposal
+
+- **Request (project owner, 2026-12-06).** "Atualize o contexto primeiro", then, on which arm
+  takes the F3 twin that R-713 places in this pilot, "identity_start-b2 sem BN".
+- **Context read.** Owner answer 2 of R-713 requires the F3 twin in this proposal and its
+  contract before approval. The PGCaps synthetic stage v3 (R-714 to R-719) normalized the
+  scale before one squash and moved the saturation to the class layer. bioserver03 runs the
+  G3 refit v3 epoch stage, with pilot Z, the T0 dimension readout and the content-pooling
+  stage 3 search queued behind it.
+- **Change.** `specs/primary_capsule_scale_proposal.md`:
+  - two arms, `identity_start-b2` without the lever (F3 anchor, and the same-host control of
+    `identity_start-b2-pn`) and its twin with `patience_floor_mcc` 0.05; 7 arms, 126 fits;
+  - rule 7, the F3 decision rule of the collapse proposal, read on those two arms only;
+  - the class-capsule saturation share added to the mechanism reading;
+  - a risk note on BatchNorm running statistics at the first evaluation.
+  - The glossary row is updated to the new count.
+- **Open.** Questions 1 to 4 of section 6. Question 1 (BatchNorm) was relayed from a side
+  chat and awaits the owner's confirmation in this session.
+- **State.** No code, contract, release, dataset, or split changed. Nothing was trained.
+  No test partition was read.
+
 ## R-728 · 2026-12-06 · E9 check of iPro-MP 15 against the D'Arrigo 2016 map (audit v5)
 
 - **Request.** The owner asked for the full E9 check of iPro-MP 15 (*P. putida* KT2440), the
@@ -17508,3 +17529,30 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** No label, dataset, split, contract or gate changed. Nothing was trained. No test
   partition was read as a partition; test records were used only by identity and coordinates,
   as in v4.
+
+## R-731 · 2026-12-06 · Primary-scale pilot: owner answers, code of the two levers, contract drafted
+
+- **Owner answers (2026-12-06, "Aceito as quatro").** The four recommendations of section 6
+  of `specs/primary_capsule_scale_proposal.md` are adopted: the lever is `batch` (the
+  per-capsule LayerNorm is dropped), no rate arm, no SB2, bioserver03. Question 1 had been
+  relayed from a side chat; this answer confirms it here.
+- **Code (uncommitted).**
+  - `CapsPromConfig.primary_normalization` ("none" default, "batch"): a `BatchNorm2d(C * d_in)`
+    on the primary convolution output before the squash, built after the primary convolution
+    with weight 1 and bias 0, so the other layers keep their random stream. Dropped from the
+    training payload when "none", so earlier state hashes stay valid.
+  - Models that build their own stem or class layer refuse it: `require_original_stem_and_votes`
+    (pilot Q, content pooling, matched CNN, routing coupling replay), the RC-equivariant
+    model, and pilot W.
+  - `capsule_diagnostics.measure` reads the normalized primary output when the lever is on.
+  - `NeuralTrainingConfig.patience_floor_mcc` (None default; F3 of R-713): the stale counter
+    does not run while the best validation MCC is below the floor; refused with accuracy
+    selection; dropped from the payload when off.
+  - `tests/test_primary_scale_levers.py`, 6 tests: the stream and the added parameters, the
+    pre-squash norm near sqrt(d_in) with a stem scaled by 10^3, the payload, the refusals,
+    and the patience trace with and without the floor.
+- **Contract.** `configs/capsprom_primary_scale_pilot_v1.yaml` 0.1.0, `draft_execution_blocked`,
+  every gate closed: 7 arms, 126 fits, the proposal's rules 1 to 7, b0 first, bioserver03.
+  Pending: the runner and readout, owner approval, a release.
+- **State.** No approved contract, release, dataset, or split changed. Nothing was trained.
+  No test partition was read.

@@ -1,0 +1,133 @@
+# Primary-scale pilot: a BatchNorm on the primary convolution output before the squash
+# (primary_normalization: batch), without blocks and with three residual block variants at B = 2,
+# plus the F3 patience floor on identity_start-b2 without the lever, on the recon pilot trio,
+# fold 0, three seeds (specs/primary_capsule_scale_proposal.md). Exploratory: it selects nothing
+# on test data. Draft: nothing runs until the owner approves it and a release opens the gate.
+contract:
+  name: capsprom-primary-scale-pilot-v1
+  version: 0.1.0
+  status: draft_execution_blocked
+  drafted_on: '2026-12-06'
+  research_log: R-647 (residual pilot v2 readout), R-706 (proposal), R-713 (F3), R-727 (F3 twin), R-731 (answers, code, this draft)
+  role: exploratory_architecture_pilot
+  confirmatory_use_enabled: false
+  state_file: none
+  why: >-
+    no residual block variant was eligible in the residual pilot v2 (R-647), and its capsule
+    diagnostics place the loss at the primary-capsule squash: the primary pre-squash norm grows
+    from 3 to 4 at b0 to 10^1 to 10^5 with blocks, and the log norm goes with the paired loss
+    (Spearman -0.34, p = 3e-6). The lever bounds that norm; the F3 twin tests the patience floor
+    that R-713 placed in this pilot
+
+inputs:
+  proposal: specs/primary_capsule_scale_proposal.md
+  proposal_sha256: 6c32aaf1024eb2f06d274b86c2964783e52e308e5ec6b729b4a2f16e83320419
+  collapse_proposal: specs/capsule_collapse_investigation_proposal.md
+  collapse_proposal_sha256: bcebb852b51e1efc58c753a7adba111398c57d98944b4839cf169cfba9a587e4
+  precedent: configs/capsprom_global_recon_residual_pilot_v2.yaml
+  precedent_sha256: abfa2265e6f11b574e4208e0aa6b1402961b6041f85a5c1916b9ce356512fc1d
+  precedent_readout: outputs/remote_snapshots/capsprom_global_recon_residual_pilot_v2/readout/readout.json
+  precedent_readout_sha256: ea19bbcd9da891cf773cf98f06b0d7d21fa8f98d5cd39254f1c7960a02f43e78
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  lever_code: src/capsprom/models/capsprom.py, the primary_normalization field (R-731)
+  f3_code: src/capsprom/neural_training.py, the patience_floor_mcc field (R-731)
+  partitions: inner folds of train(D) under the training contract; test partitions never read
+
+design:  # the residual pilot v2 design (R-624), so the readouts compare
+  datasets:  # the recon pilot trio, none RegulonDB-derived
+    - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3, training_rows: 642}
+    - {dataset_id: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3, training_rows: 1570}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3, training_rows: 10972}
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seeds: [42, 43, 44]
+  epoch_rule: maximum 50 epochs, patience 15; the score is the best fold-0 validation MCC at threshold 0.5; the F3 twin alone does not count patience while its best validation MCC is below 0.05
+  optimizer: Adam with no decay at each base configuration's fixed rate, twice the E15 rate (R-541); no dropout
+  planned_fits: 126 (7 arms x 2 bases x 3 datasets x 3 seeds)
+  cost_estimate: about 1.5 h on the RTX 3060 of bioserver03, rough, from the v2 run; the F3 twin can run to 50 epochs
+  pairing: (base, dataset, seed); every arm of a pair runs on the same host, from the same initial weights where the arms share their layers
+  not_in_this_pilot: SB2 (owner answer 3), a rate arm (owner answer 2), a per-capsule LayerNorm (owner answer 1)
+
+arms:  # set on each base configuration
+  b0: {stem_residual_blocks: 0, primary_normalization: none, role: control, rerun on bioserver03}
+  b0-pn: {stem_residual_blocks: 0, primary_normalization: batch, role: does the lever cost anything without blocks}
+  bn_branch-b2-pn: {stem_residual_blocks: 2, stem_residual_variant: bn_branch, primary_normalization: batch}
+  identity_start-b2-pn: {stem_residual_blocks: 2, stem_residual_variant: identity_start, primary_normalization: batch}
+  bottleneck-b2-pn: {stem_residual_blocks: 2, stem_residual_variant: bottleneck, primary_normalization: batch}
+  identity_start-b2: {stem_residual_blocks: 2, stem_residual_variant: identity_start, primary_normalization: none, role: F3 anchor and same-host control of identity_start-b2-pn}
+  identity_start-b2-f3: {stem_residual_blocks: 2, stem_residual_variant: identity_start, primary_normalization: none, patience_floor_mcc: 0.05, role: F3 twin}
+
+base_configurations:  # s20 and s47 of the residual pilot v2, unchanged
+  - id: s20
+    convolution_filters: 480
+    convolution_kernel: 13
+    primary_channels: 12
+    primary_dim: 8
+    primary_kernel: 11
+    primary_stride: 1
+    routing_iterations: 4
+    routing_gradient_mode: full
+    learning_rate: 0.001069  # 2 x 0.0005345
+    batch_size: 32
+    vote_scaling: inverse_sqrt
+  - id: s47
+    convolution_filters: 224
+    convolution_kernel: 13
+    primary_channels: 28
+    primary_dim: 11
+    primary_kernel: 7
+    primary_stride: 1
+    routing_iterations: 2
+    routing_gradient_mode: final_iteration
+    learning_rate: 0.0015308  # 2 x 0.0007654
+    batch_size: 32
+    vote_scaling: inverse_sqrt
+
+readout:
+  fixed_before_any_score: true
+  collapse_mcc: 0.05
+  paired_difference: for each base, dataset and arm, the mean over the three seeds of the paired difference against b0
+  noise_floor: median over the six (base, dataset) cells of the standard deviation of b0 across seeds
+  decision_rule:  # section 3 of the proposal
+    - "The lever is admissible if b0-pn has no collapse and its median seed-mean difference is at least -0.01. If it is not admissible, the residual arms are reported only descriptively, and the owner is told."
+    - "A residual arm with the lever is eligible if it has no collapse and its median seed-mean difference is at least -0.01."
+    - "A residual arm is a gain if it is eligible and its median exceeds b0-pn by more than the noise floor. If more than one arm is a gain, the higher median is named. In every case the owner decides what enters the E15 successor."
+    - "If an arm is eligible but is not a gain, the residual axis is neutral under the lever, and the owner is told."
+    - "If no residual arm is eligible, the owner is told; the residual axis is not pursued further for capsule stems without new evidence."
+    - "Mechanism reading, descriptive: primary pre-squash norm, near-duplicate share and class-capsule saturation share per arm; identity_start-b2-pn against identity_start-b2."
+    - "F3, read on identity_start-b2 and identity_start-b2-f3 only: adopted for its scope if at least a quarter of the anchor's collapses reach best validation MCC 0.05 or more and the paired median MCC of the anchor's other fits moves by no more than 0.01; dropped if no collapse escapes by epoch 50; not tested if the anchor has no collapse, and the owner is told."
+  reported:
+    - per arm, base and dataset, the seed-mean score, the best epoch, the epochs run and the wall time per fit
+    - the collapse and late-start counts of every arm (validation MCC first reaching 0.2 after epoch 5, or never; R-509)
+    - the v2 scores of the arms without the lever, from homegpu01, descriptive only (hosts differ by up to 0.014, R-462)
+  scores_reported_as_performance: never
+
+capsule_diagnostics:  # the v2 diagnostics (R-604), descriptive only
+  module: src/capsprom/capsule_diagnostics.py:measure; with the lever it reads the normalized primary output that enters the squash (R-731)
+  checkpoints: the best-epoch checkpoint of every fit, kept on the host until the diagnostics are logged
+  rows: 256 training rows of fold 0 (validation) per dataset, fixed by seed 0; no test file
+  host: bioserver03 CPU, after the fits
+
+execution:
+  host: bioserver03 (RTX 3060), queued behind the chains already there (owner answer 4); no job on homegpu01 (owner, 2026-12-06)
+  device: cuda
+  regulondb_limit: the three identities hold no RegulonDB-derived rows
+  data: the training files and fold manifests of the three identities from the E15 recon run folder on bioserver03, hash-checked against the materialization record; no test file is copied
+  gpu: never at the same time as another run on the same GPU
+  output_root: outputs/capsprom_primary_scale_pilot_v1
+  resume: one plan per (seed, arm), rewritten atomically after each fit; completed or failed fits are never rerun
+  stage_order: b0 first (18 fits); if a b0 fit collapses, the run stops and the owner is told before any other arm starts
+
+pending:
+  - the runner and readout (a successor of src/capsprom/residual_pilot_v2.py) and their tests
+  - owner approval of this contract
+  - a bounded release for bioserver03 with the data check and a dry check
+
+execution_gates:
+  owner_design_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false
