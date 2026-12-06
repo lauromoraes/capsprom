@@ -17108,3 +17108,9 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Decision (project owner, 2026-12-06, "Aceito as seis").** The six recommendations of R-702 for `configs/pgcaps_synthetic_stage_v2.yaml` are adopted and recorded in its `owner_answers` block (SHA-256 now `60939463…`): the corrections C1 to C3 together in both arms; no pairwise agreement and no bound on the C10 gain in v2; the ten v1 PG1 fits reused after the one-fit equivalence check; a one-seed, 10-epoch CPU probe of PG2v2 on bioserver04 before the 20 fits, under the standing CPU rule, with a redesign if Δ still does not move; ten seeds.
 - **Still open.** Contract approval; the v2 arms in code, the probe, the equivalence check, the per-epoch geometry trace, tests, and the release.
 - **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
+
+## R-705 · 2026-12-06 · PGCaps synthetic stage v2: contract approved
+
+- **Decision (project owner, 2026-12-06, "Aprovo").** `configs/pgcaps_synthetic_stage_v2.yaml` is approved with the answers of R-704: status `design_approved_execution_blocked`, design gate open, code and execution gates closed. SHA-256 `4475b206eb33dfd7fa0417814f9f4bc23717591df57c2782f1741e4035a42277`; from here the file is a fixed contract, and a change needs a new version.
+- **Next, none authorized.** The v2 arms (C1 to C3) in code with unit tests; the PG1 equivalence check; the per-epoch Δ and σ trace; the one-seed, 10-epoch probe of PG2v2 on bioserver04; `make check-remote`; the release for the 20 fits.
+- **State.** No code, dataset, split, release, or run changed. Nothing was trained.

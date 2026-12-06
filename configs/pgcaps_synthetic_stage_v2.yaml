@@ -1,17 +1,17 @@
 # Promoter-grammar capsule network (PGCaps), synthetic stage v2: the pose-agreement arms of v1 with
 # three corrections to the agreement layer, after neither PG2 nor PG2p passed the v1 gate (R-690).
-# Drafted R-702; owner answers R-704; not yet approved, every gate that runs anything is closed. Generator, training loop, PG1, readout
+# Drafted R-702; owner answers R-704; approved R-705; every gate that runs anything is closed. Generator, training loop, PG1, readout
 # and gate are those of v1 unless stated here.
 # Spec: specs/capsprom_consolidation_and_promoter_capsules_proposal.md sections 3.3 to 3.5 and 3.7.
 contract:
   name: pgcaps-synthetic-stage-v2
   version: 0.1.0
-  status: draft_execution_blocked
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-06'
-  approved_on: null
-  approved_by: null
-  approval_log: null
-  research_log: R-636, R-652, R-665, R-667, R-676, R-683, R-690, R-702, R-704
+  approved_on: '2026-12-06'
+  approved_by: project_owner
+  approval_log: R-705 ("Aprovo")
+  research_log: R-636, R-652, R-665, R-667, R-676, R-683, R-690, R-702, R-704, R-705
   specification: >-
     specs/capsprom_consolidation_and_promoter_capsules_proposal.md (section 3.3 architecture,
     3.5 stage 1 synthetic gate, 3.7 suggested improvements: wide sigma and spread delta start,
@@ -123,7 +123,7 @@ open_questions:  # answered R-704: every recommendation adopted (owner_answers)
     screen (proposal 3.7). Alternative: 20 seeds.
 
 gates:
-  design_approval: {status: closed, needs: 'owner approval of this contract'}
+  design_approval: {status: open, by: 'R-705'}
   code: {status: closed, needs: 'v2 arms, the equivalence check, the per-epoch geometry trace, unit tests, make check-remote'}
   execution: {status: closed, needs: 'code open and a release for bioserver04; contract hash recorded in the run'}
 
