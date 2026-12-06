@@ -244,3 +244,38 @@ def test_the_release_targets_the_approved_contract_and_opens_only_training():
             check_release(path, "pilot_contract_sha256", APPROVED_SHA256, "training_enabled")
     else:
         assert check_release(path, "pilot_contract_sha256", APPROVED_SHA256, "training_enabled")
+
+
+def test_diagnose_scores_each_fold_checkpoint_on_its_validation_rows(tmp_path, monkeypatch):
+    import capsprom.g3_seed_ensemble as ens
+    from capsprom.modeling_pilot_z import diagnose
+
+    pilot = _pilot(tmp_path)
+    labels = {}  # sequence -> label, so the fake model is a perfect classifier
+    seen = []
+
+    def fake_predictor(stage):
+        def predict(path, config, seed, sequences):
+            seen.append((path, len(sequences)))
+            return __import__("numpy").array([0.9 if labels[s] else 0.1 for s in sequences])
+
+        return predict
+
+    monkeypatch.setattr(ens, "checkpoint_predictor", fake_predictor)
+    pilot = dataclasses.replace(pilot, config={**pilot.config, "design": {**pilot.config["design"],
+                                                                          "datasets": pilot.datasets[4:5]}})  # fmt: skip
+    import csv
+
+    files = pilot.stage.study.fit(ROOT, device="cpu").datasets[pilot.datasets[0]]
+    with (ROOT / files["train_path"]).open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    labels.update({r["sequence"]: r["label"] == "1" for r in rows})
+    unit = {"dataset_id": pilot.datasets[0], "arm": "Z1", "seed": 13,
+            "jobs": {f"fold{k}": {"status": "completed"} for k in range(5)}}  # fmt: skip
+    report = diagnose(pilot, ROOT, {"units": [unit]})[pilot.datasets[0]]
+    assert report["Z2"] is None and report["Z3"] is None
+    for arm in ("Z0", "Z1"):
+        assert report[arm] == {"positive_recall": 1.0, "fpr_cds": 0.0, "fpr_intergenic": 0.0}
+    assert len(seen) == 15 + 5 and sum(n for _, n in seen[:5]) == len(rows)  # Z0: 3 seeds x 5 folds
+    assert all("capsprom_g3_local_final_v2/epochs/seed-" in p.as_posix() for p, _ in seen[:15])
+    assert all("units/Z1/seed-13" in p.as_posix() for p, _ in seen[15:])
