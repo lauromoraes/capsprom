@@ -126,8 +126,8 @@ NC3**, not a replacement, and it is the only alternative split with a justificat
 written into the project.
 
 The genomic controls carry positive-unlabeled uncertainty: absence from the TSS inventory
-does not prove inactivity (`specs/negative_control_protocol_v2.md` §8, F-189, larger in the
-10 datasets without a primary map). NC3p would therefore give the genomic family **less**
+does not prove inactivity (`specs/negative_control_protocol_v2.md` §8, F-189, F-232, larger in the
+9 datasets without a primary map). NC3p would therefore give the genomic family **less**
 weight than the source family — because it is the less reliable negative, never because it is
 the easier one — with the two negative shares fixed before any run. The reading is the paired
 difference NC3 − NC3p within each dataset and seed: it measures what that uncertainty costs,

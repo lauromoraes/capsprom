@@ -69,8 +69,8 @@ computer-science side's beyond those already listed.
    and is not in the thesis.
 
 6. **How do you know the TSS positions are right?**
-   For 26 of the 36 prokaryotic datasets the anchor was checked against an independent
-   TSS map, with verified fractions that vary by dataset. The other ten have no
+   For 27 of the 36 prokaryotic datasets the anchor was checked against an independent
+   TSS map, with verified fractions that vary by dataset. The other nine have no
    independent map, and a misplaced anchor there would go undetected; this is the first
    listed limitation (slide 27).
 
@@ -228,7 +228,7 @@ computer-science side's beyond those already listed.
 
 30. **Where do the TSS annotations come from, and how good are they?**
     From each source's curation; the anchor was checked against an independent TSS map
-    for 26 of 36 prokaryotic datasets (question 6). The thesis does not re-annotate
+    for 27 of 36 prokaryotic datasets (question 6). The thesis does not re-annotate
     TSSs; reconstructed datasets re-read the window from the genome at the declared
     coordinate.
 

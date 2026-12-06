@@ -181,7 +181,8 @@ def _load_map(
     checks = collections.Counter()
     skipped = collections.Counter()
     for table in spec["tables"]:
-        data = read_member(bundle, table["member"])
+        # a table acquired on its own (no zip bundle) has no member
+        data = read_member(bundle, table["member"]) if "member" in table else bundle
         if spec["kind"] == "gff":
             tss.extend(
                 parse_gff(
@@ -189,7 +190,8 @@ def _load_map(
                 )
             )
             continue
-        sheets = xls_rows(data) if table["member"].lower().endswith(".xls") else xlsx_rows(data)
+        name = table.get("member", spec["bundle"])
+        sheets = xls_rows(data) if name.lower().endswith(".xls") else xlsx_rows(data)
         rows = sheets[table["sheet"]]
         found, skip = parse_table(rows, table, with_base="base_column" in table)
         skipped.update(skip)

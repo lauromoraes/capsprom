@@ -17458,19 +17458,36 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** The v4 code (`PGCapsNetV4` in a new file, the runner stage, the added trace fields, unit tests, `make check-remote`), then P1 on bioserver04.
 - **State.** No code, run, dataset or split changed.
 
-## R-730 · 2026-12-06 · Matched CNN (G2a) learning rate under F1: the doubled lock rate
+## R-728 · 2026-12-06 · E9 check of iPro-MP 15 against the D'Arrigo 2016 map (audit v5)
 
-- **Decision (project owner, 2026-12-06, "A G2a herda o dobro da taxa do lock").** The matched
-  CNN (G2a) is trained at the learning rate of the G3 lock under M-20b, twice the selected
-  rate. The lock and G2a then differ only in the capsule part, as the held-constant table of
-  E4 requires (specs/modeling_methodology.md, Part 4).
-- **Recorded in** `specs/modeling_methodology.md`, M-20d and owner answer 4 of M-20, and the M-20
-  row of the decision table.
-- **Checks behind it (read only, side-chat results 4 and 5).** The D3 target
-  `_count(CapsProm(capsule))` counts every trainable parameter, so it includes the learned
-  per-class bias (SB2) of the v3 locks. `output_dim` is 16 in all 36 G3 locks
-  (`configs/capsprom_g3_frozen_space_v1.yaml`; v3 overrides neither field), so the bias is 32
-  parameters per lock, inside the 5% D3 tolerance.
-- **Still needed before G2a runs on v3.** `matched_cnn.d3_config` refuses F1 and SB2 today
-  (`require_original_stem_and_votes`). It is lifted with its own test covering both, copying
-  only the stem and the convolutions into the CNN, in the E4 contract's code.
+- **Request.** The owner asked for the full E9 check of iPro-MP 15 (*P. putida* KT2440), the
+  one v4 `no_map` dataset whose map has since been acquired (R-720), so that the "26 of 36"
+  count of the thesis and the defense can be updated if it passes.
+- **Contract.** `configs/prokaryotic_eligibility_audit_v5.yaml` (`90ed09f9…`), approved by the
+  owner in chat on 2026-12-06. It copies every v4 rule (±1 nt, statuses, precedence,
+  sensitivity thresholds) and scopes them to iPro-MP 15 with one map: D'Arrigo et al. 2016
+  Table S2 (`92c2da93…`), role `source`, since it is the PPD source study [143]. v4 and its
+  outputs are unchanged.
+- **Code.** `scripts/audit_tss_verification.py` now reads a table acquired on its own (no zip
+  bundle and no member); nothing else changed.
+- **Run.** bioserver04, `/mnt/data/dprom/e9v5`, 2026-12-06 17:36Z; `src` of 6d554e3 plus that
+  script change (a `git archive` snapshot, so the JSON shows an empty `code_commit`). Inputs
+  pinned by the config: the canonical table, the mapping v6 manifest and loci, the
+  GCF_000007565.1 assembly, and the table. No RegulonDB-derived file.
+  - Map check: 7,940 unique TSSs, all on NC_002947.3, no row skipped (`map_check.json`
+    `6c0f51b4…`).
+- **Result.** 6,881 positives (all partitions; identity, length and loci only):
+  - `extraction_verified` 6,667 (96.9%), every one at offset 0;
+  - `ambiguous_locus` 213 (3.1%, no single exact locus);
+  - `no_tss_in_tolerance` 1.
+  - Dataset JSON `76b6322c…`, records CSV `34142aa0…`, under
+    `outputs/reports/prokaryotic_eligibility_audit_v5/` (not committed).
+- **Finding F-232.** iPro-MP 15 moves from `no_map` to verified against its source study,
+  inside the v4 range of the other iPro-MP datasets (91.8–100%). E9 is now met for 27 of the 36
+  prokaryotic datasets; nine keep `no_map`.
+- **Consequences.** The R-163 primary sensitivity ("verified positives only") can include
+  iPro-MP 15; it has no independent map, so it stays out of the secondary one. The 26-of-36
+  count is updated in `docs/dataset_eligibility.md`, the thesis and the defense material.
+- **State.** No label, dataset, split, contract or gate changed. Nothing was trained. No test
+  partition was read as a partition; test records were used only by identity and coordinates,
+  as in v4.

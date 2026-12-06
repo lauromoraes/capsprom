@@ -1,0 +1,87 @@
+audit:
+  name: prokaryotic-eligibility-audit-v5
+  version: 5.0.0
+  status: design_approved
+  approved_by: project_owner
+  approved_on: '2026-12-06'
+  research_log: R-720 (map acquisition); this run's entry
+  scope_change_from_v4: >-
+    A new scope, not a revision: criterion E9 for iPro-MP 15 (P. putida
+    KT2440) only, the one dataset of the ten v4 `no_map` datasets for which a
+    map has since been acquired (D'Arrigo et al. 2016, Table S2; R-720).
+    Every rule below is copied from v4 unchanged; v4 and its outputs stand.
+    R-720 checked training positives only; this run checks every positive,
+    partition-blind, as v4 did.
+  purpose: >-
+    Assign each positive record of iPro-MP 15 one E9 status by comparing its
+    TSS index (index 60 of the native 81-nt window) with the TSSs of the
+    D'Arrigo 2016 map on the same strand. Reads the canonical table (identity,
+    length and class only), the mapping loci, the pinned assembly and the
+    acquired table. Reads no partition, no build, and no model output.
+    Changes no label, dataset, contract, or gate.
+  code_reuse: scripts/audit_tss_verification.py and capsprom.data.tss_maps, as in v4; the script also reads a table acquired on its own (no zip bundle, no member)
+  output_dir: outputs/reports/prokaryotic_eligibility_audit_v5
+  scope: positive_records_of_ipro_mp_15_partition_blind
+
+e9:
+  record_statuses:
+    independently_verified: TSS index within tolerance of a TSS in a map from a study other than the dataset's source.
+    extraction_verified: TSS index within tolerance of a TSS in the dataset's own source study (iPro-MP via PPD).
+    no_tss_in_tolerance: single locus, but no map TSS on the same strand within tolerance.
+    ambiguous_locus: no single exact locus, or the locus cannot be carried to the map assembly.
+    no_map: no map acquired for the organism.
+  record_status_precedence: [independently_verified, extraction_verified, no_tss_in_tolerance, ambiguous_locus, no_map]
+  decisions: {approved_by: owner, date: 2026-11-12, scope: D-T2-1 to D-T2-4, carried from v4}
+  position_tolerance_nt: 1
+  assembly_policy:
+    same_accession_other_version: coordinate offset between versions, confirmed by sequence
+    other_accession: carry a +-50 nt window around each map TSS to the record assembly by exact unique match
+    not_carried_uniquely: ambiguous_locus
+  sensitivity_use:
+    filter: positives only; negatives unchanged; no label changes
+    primary_sensitivity_statuses: [independently_verified, extraction_verified]
+    secondary_sensitivity_statuses: [independently_verified]
+    secondary_only_where_available: true
+    min_verified_fraction_per_dataset: 0.5
+    below_threshold: report the dataset and leave it out of the sensitivity with a declared reason
+  crops_under_test:
+    ipro_mp: {source_class: positive, record_length: 81, tss_index: 60}
+  known_risks:
+    - The source study is inferred from the PPD reference list ([143]) by organism and strain, as for every iPro-MP dataset in v4.
+    - The table is not open access; it stays local and git-ignored (manifests/provenance/darrigo2016_putida_tss_v1); only counts are recorded.
+  maps:
+  - map_id: darrigo2016-pputida
+    study: D'Arrigo et al. 2016, PMID 27111755 (PPD [143]); Table S2, TSSpredator calls in four conditions
+    role: source
+    kind: table
+    tables:
+    - sheet: Sheet1
+      header:
+      - Condition
+      - Position
+      - Strand
+      position: Position
+      strand: Strand
+      contig_value: NC_002947.3
+    bundle: data/acquired/darrigo2016_putida_tss/emi13326-sup-0008-suppinfo.xlsx
+    bundle_sha256: 92c2da93eba6bf3e3b923f4b7345f0c470f89d264cae0d46c2eb91934053896a
+  datasets:
+  - collection_id: ipro-mp-15-pseudomonas-putida-kt2440
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-15-pseudomonas-putida-kt2440.csv.gz
+      sha256: d7eae8fc0302ba22fae28a0ff6278d1f1287a8fa110a5513ae53705df4ad3d95
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_genomic.fna.gz
+    genome_fasta_sha256: 668dc1e806f6a6b6e00f3423219b4fdeaa5d826c9125051d80d2298f7b87c3e6
+    maps:
+    - darrigo2016-pputida
+
+execution_gates:
+  map_check_enabled: true
+  audit_enabled: true                   # owner instruction in chat, 2026-12-06 ("Run full E9 check")
+  acquisition_enabled: false
+  remote_execution_enabled: true        # bioserver04; no RegulonDB-derived file
