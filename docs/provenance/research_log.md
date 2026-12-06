@@ -17989,5 +17989,5 @@ The contract's pending list keeps only the bounded release.
   about 0.76, class-1 about 0.44–0.48, with none saturated. D and E do not differ in norms by more
   than the variation between seeds.
 - **Retention.** Checkpoints and the host copy of the training rows remain in the run folder. The
-  release removes them after this log entry unless the owner decides otherwise, so they await the
-  owner's decision.
+  release removes them after this log entry unless the owner decides otherwise. The owner chose to
+  keep them for now ("Keep them for now", 2026-12-06).
