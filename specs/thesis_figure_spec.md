@@ -440,7 +440,6 @@ the thesis:
 
 | Figure | Change needed |
 |---|---|
-| transfer protocol | Latin Modern, English, nomenclature, insertion, italic variables, the 7 pt floor, and the split into two figures done; the ✗ glyph still falls back to Segoe UI Symbol |
 | `promoter_dl_pipeline` | removed from chapter 7, where the model construction figure replaces it (it showed stratified folds and the fixed benchmark split, and printed at about 3.5 pt); rebuild on `schematic_svg.py` only if a generic overview is wanted again |
 | `dependency_clusters*.py` | replace xkcd mode with Template C if they enter the thesis |
 
@@ -455,5 +454,5 @@ Before a figure enters the thesis, verify in the compiled PDF that:
   (render it with `pdftoppm -gray -r 110 -png` and look);
 - `save()` of `schematic_svg.py` printed no `lint:` line (text below 7 pt,
   more than three light box fills, a dashed stroke that is neither purple nor red);
-- `pdffonts` on the figure PDF shows only embedded fonts;
+- `pdffonts` on the figure PDF shows only embedded Latin Modern fonts (LM Roman, LM Mono, Latin Modern Math); a symbol they lack, such as ✗, is drawn, not typed;
 - the generator, SVG (if any), and PDF are committed together.

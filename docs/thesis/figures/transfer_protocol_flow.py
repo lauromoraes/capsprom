@@ -38,7 +38,9 @@ panel(A0, A1, "A", "Pre-training outside the target cluster")
 
 box(18, 116, 154, 78, "Donor training",
     ["datasets outside *C* (of 36)", "reconstructed datasets", "+ genomic GC-matched", "negatives"])
-text(22, 211, "✗", size=BODY + 1, color=RED, weight="bold")
+# the cross is drawn, not typed: no Latin Modern font has the glyph
+for x1, x2 in ((22.5, 29.5), (29.5, 22.5)):
+    add(f'<line x1="{x1}" y1="203" x2="{x2}" y2="210" stroke="{RED}" stroke-width="1.6" stroke-linecap="round"/>')
 lines(34, 211, ["test partitions and", "source-provided negatives", "stay out of the pool"], color=GRAY,
       style="italic")
 
