@@ -16869,3 +16869,33 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Dry check (CPU, no training), passed.** `logs/dry_check.txt` (script `4cecaff8…`): contract `5cb3c9d4…`, release `7014e07d…`, 105 anchor jobs, run refused without a release, intergenic training rows per set (02 11,808; 10 4,864; 15 5,420; 17 12,285; 01 881; 09 2,395; 11 3,478, as in R-675), plan `20fbefe3…` with 63 units and the check job (iPro-MP 01, seed 13, fold 0; expected best epoch 26, validation MCC 0.786563).
 - **Queue.** Launcher `run_z.sh` (`023ad5fd…`) and waiter `/mnt/nupeb/dprom/ops/chain_z.sh` (`f2e0a289…`), started 2026-12-06T00:49:44Z, PID 28498, log `ops/chain_z.log`. The waiter waits for `chain_b3.sh` to exit with code zero (content-pooling stage 2, T0 search, G3 refit v3 epoch stage), checks the v3 epoch stage's zero exit, then starts pilot Z when the RTX 3060 is free; any non-zero exit stops it. Boot-time resume row `chain-z` added to `/mnt/nupeb/dprom/ops/resume_jobs.tsv` (backup `resume_jobs.tsv.bak-pilot-z`). Registry entry `modeling-pilot-z-v1`, status queued.
 - **State.** No fit has run. No test partition was read.
+
+## R-688 · 2026-12-06 · Pilot V: readout, augmentation is not a candidate
+
+- **Run.** Pilot V finished on homegpu01 at 01:28:05 UTC with exit code 0 (R-681, R-682).
+  - Both equivalence checks passed, so V0 and V3 are pilot U's U0 and U1.
+  - 150 of 150 V1 and V2 fold jobs completed, with no traceback after the resume.
+- **Returned files.** `decide` and `diagnose` ran on the host. These four files are under `outputs/remote_snapshots/modeling_pilot_v_v1/` and matched by SHA-256:
+  - `plan_state.json`: `ff3baa94…`
+  - `decide.json`: `21b03611…`
+  - `diagnose.json`: `be9cc603…`
+  - `mlflow.db`: `5b9758ea…`
+- **Rule (contract `78591167…`).** V1 is not a candidate: V1 − V0 does not reach +0.01 on any dataset and falls below −0.01 on two. The collapse guard holds everywhere, with no collapsed fold in any arm.
+
+  | Dataset | V1 − V0 | V2 − V3 | V2 − V1 |
+  | --- | --- | --- | --- |
+  | C. pneumoniae | −0.042 | −0.062 | −0.039 |
+  | E. coli | −0.031 | −0.022 | +0.000 |
+  | P. putida | −0.003 | −0.017 | −0.006 |
+
+  Median differences of validation MCC over 5 seeds × 5 inner folds.
+- **Secondary reading.** V2 − V3 falls below −0.01 on all three datasets, so the oriented head gains nothing from augmentation either.
+- **Training facts.** Per fold, on average, augmentation added 252, 510, and 4,186 negative rows and excluded 6.4, 26.4, and 203.2 divergent positives. The negative class weights were 0.51, 0.79, and 0.68. Late starts on C. pneumoniae stayed in the same range: V1 14 and V2 20, against V0 18 and V3 17. The other datasets had none.
+- **Diagnosis (validation rows, best checkpoints; no score is reported as performance).** The augmentation did what it was built to do: the models learned to reject the reverse complement of a positive. The median share of rejected positives went up in every dataset:
+  - C. pneumoniae: 0.48 (V0) → 0.92 (V1);
+  - E. coli: 0.63 → 0.92;
+  - P. putida: 0.85 → 0.90.
+
+  The positive-class score gap between strands about doubled on C. pneumoniae and E. coli. That strand discrimination did not carry over to the validation task, whose negatives are genomic background rather than flipped promoters. Instead it cost MCC, most on the smallest dataset.
+- **Conclusion.** Strand-swapped label augmentation does not go into the lock. `decision.promotes_to_lock` stays false, and no further pilot V stage is planned. The equivalence checks again confirm that pilot U's runs reproduce bit for bit on homegpu01.
+- **Host.** Checkpoints and the training rows stay on homegpu01 until the owner decides on deletion (release retention rule).

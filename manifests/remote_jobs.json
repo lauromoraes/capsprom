@@ -1990,22 +1990,25 @@
       ],
       "command": "./run_pv.sh (sha256 bff85770..., R-682): prepare once, then TORCH_DISABLE_NATIVE_JIT=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_modeling_pilot_v.py run --release configs/modeling_pilot_v_v1_release_v1.yaml --device cuda",
       "configuration": "configs/modeling_pilot_v_v1_release_v1.yaml",
+      "exit_code": 0,
       "exit_code_path": "logs/exit_code",
+      "finished_at_utc": "2026-12-06T01:28:05Z",
       "job_id": "modeling-pilot-v-v1",
-      "last_checked_at_utc": "2026-12-06T00:02:00Z",
+      "last_checked_at_utc": "2026-12-06T02:00:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_pv.log",
-      "notes": "R-680, R-681. Pilot V, contract 0.1.0 (78591167...), release v1 (f247c933...). Code commit 5f9c9f1 sent as an LF git archive and verified (1,252 files). Six pilot R trio training files, three exclusion lists and five pinned snapshots sent by scp and matched by SHA-256; CNNProm E. coli training rows under R-674. Dry check passed. Two equivalence checks (U0, U1; C. pneumoniae s42 fold 0) then 150 V1/V2 fold jobs; no test file. Reads pilot U run folder read only. Failed at 23:54:54Z with exit code 1 (R-681): both equivalence checks passed with the expected epoch and MCC, V1 C. pneumoniae s42 fold 0 completed, and fold 1 stopped in its first epoch. Its last training batch holds one row (769 = 12 x 64 + 1), so backward has an outer-product bmm that PyTorch 2.13 routes to a Triton kernel, and Triton finds no C compiler on the host. Infrastructure failure: no rerun before the owner decides. Owner approved the resume (R-682): run_pv.sh now sets TORCH_DISABLE_NATIVE_JIT=1 (sha256 bff85770...); attempt 1 kept as logs/run_pv.attempt1.log and logs/exit_code.attempt1. Resumed at 23:58:00Z without prepare; C. pneumoniae folds 1 and 4 then completed.",
+      "notes": "R-680, R-681. Pilot V, contract 0.1.0 (78591167...), release v1 (f247c933...). Code commit 5f9c9f1 sent as an LF git archive and verified (1,252 files). Six pilot R trio training files, three exclusion lists and five pinned snapshots sent by scp and matched by SHA-256; CNNProm E. coli training rows under R-674. Dry check passed. Two equivalence checks (U0, U1; C. pneumoniae s42 fold 0) then 150 V1/V2 fold jobs; no test file. Reads pilot U run folder read only. Failed at 23:54:54Z with exit code 1 (R-681): both equivalence checks passed with the expected epoch and MCC, V1 C. pneumoniae s42 fold 0 completed, and fold 1 stopped in its first epoch. Its last training batch holds one row (769 = 12 x 64 + 1), so backward has an outer-product bmm that PyTorch 2.13 routes to a Triton kernel, and Triton finds no C compiler on the host. Infrastructure failure: no rerun before the owner decides. Owner approved the resume (R-682): run_pv.sh now sets TORCH_DISABLE_NATIVE_JIT=1 (sha256 bff85770...); attempt 1 kept as logs/run_pv.attempt1.log and logs/exit_code.attempt1. Resumed at 23:58:00Z without prepare; C. pneumoniae folds 1 and 4 then completed. Completed at 01:28:05Z with exit code 0: both checks passed and 150 of 150 fold jobs completed. decide and diagnose ran on the host; the four results were returned and matched by SHA-256 (R-688). Readout: V1 is not a candidate (R-688).",
       "remote_process_id": 11120,
       "restarted_at_utc": "2026-12-05T23:58:00Z",
       "result_paths": [
         "outputs/modeling_pilot_v_v1/plan_state.json",
         "outputs/modeling_pilot_v_v1/units/<unit>/jobs/<config>/<dataset>/fold-<k>/state.json",
-        "outputs/modeling_pilot_v_v1/mlflow.db"
+        "outputs/modeling_pilot_v_v1/mlflow.db",
+        "outputs/remote_snapshots/modeling_pilot_v_v1/ (plan_state.json, decide.json, diagnose.json, mlflow.db; SHA256SUMS)"
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-05T23:54:12Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/home/lauro/capsprom_runs/modeling_pilot_v_v1"
     },
     {
