@@ -48,7 +48,8 @@ def draw(rows, n_datasets, stem, height=3.3):
     ax.barh(y, down, left=up, height=0.68, color=NON_PROMOTER, edgecolor="white", linewidth=0.6,
             label="more frequent in non-promoters")
     for yi, u, d in zip(y, up, down):
-        ax.text(u + d + 0.3, yi, f"{u} / {d}", va="center", fontsize=7, color=INK)
+        label = f"{u} / {d}" if u and d else str(u + d)  # one-sided bars: the bar color names the class
+        ax.text(u + d + 0.3, yi, label, va="center", fontsize=7, color=INK)
     ax.set_yticks(list(y), [rf"\texttt{{{k}}}" for k in kmers])
     ax.set_xlim(0, n_datasets)
     ax.set_xticks(range(0, n_datasets + 1, 5 if n_datasets > 15 else 1))

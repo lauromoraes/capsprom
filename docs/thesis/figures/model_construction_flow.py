@@ -70,7 +70,7 @@ box(480, 120, 142, 88, "Selection", ["fewest parameters", "within *δ* = 0.01", 
 
 config_flow([(492, 208), (492, 214), (399, 214), (399, 222)])
 config_flow([(551, 208), (551, 222)])
-box(332, 222, 134, 48, "Ablations", ["routing, repre-", "sentation and fusion"])
+box(332, 222, 134, 48, "Ablations", ["routing, representations,", "fusion"])
 box(480, 222, 142, 48, "Matched CNN", ["parameter-matched, same", "stem, no capsules"])
 
 # G0

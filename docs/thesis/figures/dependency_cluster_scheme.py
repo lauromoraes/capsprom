@@ -87,7 +87,7 @@ box(430, 96, 192, 66, "24 clusters", ["30 primary targets", "6 sensitivity colle
 
 box(18, 180, 262, 82, "Neighbor search across datasets",
     ["all pairs, in both dataset variants", "exact, reverse complement, Hamming ≤ 16",
-     "MMseqs2: identity and coverage ≥ 0.80"], fill="#FFFFFF", stroke=PURPLE, dash="5 3")
+     "MMseqs2: identity and coverage ≥ 0.80"], fill="#FFFFFF", stroke=BOX_LINE)  # an analysis, so solid: dashes mean configuration
 config_flow([(280, 221), (430, 221)])
 text(355, 214, "observed links", anchor="middle", color=PURPLE, style="italic")
 text(355, 236, "do not merge clusters", anchor="middle", color=PURPLE, style="italic")

@@ -189,7 +189,9 @@ Those series therefore always carry a distinct marker or a direct label.
   `#2CA02C`, C `#1F77B4`, G `#FF7F0E`, T `#D62728` (the logo convention of
   `scripts/generate_graphpro_dataset_logos.py`). T and G sit next to the red
   and orange roles, so no red or orange mark of Layer 2 lies on nucleotide
-  cells; the TSS tick stands above them.
+  cells; the TSS tick stands above them. A cell that carries its letter uses a
+  25 % tint of the color with ink text (TikZ `fig nuc`), so the letter keeps
+  its contrast; full color only on cells without a letter.
 - **Class enrichment** (a feature more frequent in promoters or in
   non-promoters): promoter `#00897B`, non-promoter `#8E5FC2`. Checked with the
   `dataviz` validator in light mode on 2026-12-06: all checks pass (CVD ΔE 11.3

@@ -269,8 +269,9 @@ Figure~\ref{fig:pseknc-feature-diagram} summarizes the two-branch structure of P
 \draw[fig data] (u0.south) -- (comp.north);
 \draw[fig data] (u4.south) -- (prop.north);
 \draw[fig data] (prop.south) -- (corr.north);
-\draw[fig data] (comp.south) -- (comp.south |- q.north) node[pos=0.5, left, fig label] {$4^k$ composition terms};
-\draw[fig data] (corr.south) -- (corr.south |- q.north) node[pos=0.5, right, fig label] {$\lambda$ sequence-order terms};
+% Both term counts sit in the gap between the branches, next to their arrows.
+\draw[fig data] (comp.south) -- (comp.south |- q.north) node[pos=0.5, right, fig label] {$4^k$ composition terms};
+\draw[fig data] (corr.south) -- (corr.south |- q.north) node[pos=0.5, left, fig label] {$\lambda$ sequence-order terms};
 \node[fig label, anchor=west] (lam) at (54, -31) {$\lambda$, number of lags};
 \node[fig label, anchor=west] (w) at (40, -49) {$w$, weight of the order terms};
 \draw[fig config] (lam.west) -- (corr.east);

@@ -70,8 +70,8 @@
 <path d="M551,208 L551,222" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#a-purple)"/>
 <rect x="332" y="222" width="134" height="48" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="399.0" y="235.95" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Ablations</text>
-<text x="399.0" y="250.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >routing, repre-</text>
-<text x="399.0" y="263.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >sentation and fusion</text>
+<text x="399.0" y="250.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >routing, representations,</text>
+<text x="399.0" y="263.95" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >fusion</text>
 <rect x="480" y="222" width="142" height="48" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="551.0" y="235.95" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >Matched CNN</text>
 <text x="551.0" y="250.45" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >parameter-matched, same</text>

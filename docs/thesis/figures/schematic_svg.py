@@ -282,7 +282,10 @@ def lint(svg_text, width):
     if len(fills) > 3:
         warnings.append(f"{len(fills)} light box fills, spec allows 3: {fills}")
     for el in re.findall(r"<[^>]*stroke-dasharray[^>]*>", svg_text):
-        dash = float(re.search(r'stroke-dasharray="([\d.]+)', el).group(1))
+        m = re.search(r'stroke-dasharray="([\d.]+)', el)
+        if not m:  # dash set in a style attribute (matplotlib) or "none": not a schematic dash
+            continue
+        dash = float(m.group(1))
         stroke = re.search(r'stroke="(#[0-9A-Fa-f]{6})"', el)
         stroke = stroke.group(1).upper() if stroke else "?"
         if dash > 2 and stroke not in (PURPLE.upper(), RED.upper()):  # dots (<= 2): guides, training only, hollow folds

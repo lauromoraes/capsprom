@@ -11,10 +11,10 @@ from pathlib import Path
 from schematic_svg import *  # noqa: F403  (drawing helpers and palette)
 
 HERE = Path(__file__).resolve().parent
-W, H = 640, 338
+W, H = 640, 344
 begin(W, H, "CapsProm: evaluation and contrasts of the transfer protocol")
-# Laid out in the coordinates of the former panel C of transfer_protocol_flow, moved up by 570.
-add('<g transform="translate(0,-570)">')
+# Laid out in the coordinates of the former panel C of transfer_protocol_flow, moved up by 564.
+add('<g transform="translate(0,-564)">')
 
 # Inputs from transfer_protocol_flow
 box(18, 596, 182, 36, "Local and fine-tuned models", ["final refits on `train(D)`"])
@@ -43,15 +43,16 @@ for i, g in enumerate(["CapsProm", "CNNProm"]):
 # (1) fine-tuning x local inside each row, badge on the column border
 for i in range(2):
     cy = MY + i * RH + RH / 2
-    poly([(MX + CW * 0.3, cy), (MX + CW * 1.45, cy)], INK, 1.2, start=True)
-    badge(MX + CW, cy, 1, INK)
+    poly([(MX + CW * 0.3, cy), (MX + CW * 1.45, cy)], GRAY, 1.2, start=True)
+    badge(MX + CW, cy, 1, GRAY)
 # (2) primary: CapsProm x CNNProm under fine-tuning, badge on the row border
 x2 = MX + CW * 1.75
 poly([(x2, MY + 4), (x2, MY + 2 * RH - 4)], NAVY, 2.2, start=True)
 badge(x2, MY + RH, 2, NAVY)
-# (3) secondary: leave-one-cluster-out column
-rect(MX + 2 * CW, MY, CW, 2 * RH, fill="none", stroke=TEAL, sw=2.2, rx=0)
-badge(MX + 2.5 * CW, MY + RH, 3, TEAL)
+# (3) secondary: CapsProm x CNNProm under leave-one-cluster-out, drawn like (2)
+x3 = MX + CW * 2.75
+poly([(x3, MY + 4), (x3, MY + 2 * RH - 4)], TEAL, 2.2, start=True)
+badge(x3, MY + RH, 3, TEAL)
 
 # Contrast table.
 TY = 764
@@ -59,7 +60,7 @@ add(f'<line x1="18" y1="{TY}" x2="390" y2="{TY}" stroke="{BOX_LINE}" stroke-widt
 text(22, TY - 6, "Contrast", weight="bold")
 text(176, TY - 6, "Scientific question", weight="bold")
 rows = [
-    (1, INK, ["**Descriptive:**", "fine-tuning × local,", "for each model"],
+    (1, GRAY, ["**Descriptive:**", "fine-tuning × local,", "for each model"],
      ["Does pre-training on other", "organisms add value to", "training on the target?"]),
     (2, NAVY, ["**Primary:**", "CapsProm × CNNProm,", "both fine-tuned"],
      ["Does CapsProm outperform", "CNNProm under the same", "transfer protocol?"]),
