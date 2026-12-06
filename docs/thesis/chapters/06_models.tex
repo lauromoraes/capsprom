@@ -72,7 +72,23 @@ models compared in Table~\ref{tab:protocol-experiments}.
 \section{SparseCapsProm}\label{sec:models-sparsecapsprom}
 
 SparseCapsProm is reserved for capsule-network variants designed to reduce
-model complexity or encourage sparse feature interactions. \pendingresults
+model complexity or encourage sparse feature interactions.
+
+One exploratory design of this family, the motif-capsule pilot, tests whether a
+capsule network can represent the distance between two promoter elements, a
+relation that no single primary capsule of the reference architecture spans.
+Figure~\ref{fig:motif-capsule-pilot} shows its design. A layer of motif capsules,
+routed from a window of primary capsules, sits between the primary and the
+class capsules, and the class layer pools its votes over the input capsules
+with either softmax or sparsemax~\citep{martins2016softmax}, which can give
+input capsules exactly zero weight. The pilot is trained on synthetic sequences
+in which only the spacing between two hexamers separates the classes, and its
+eight arms cross the motif layer, the pooling map, and a position coordinate
+added to each input capsule.
+
+\input{figures/motif_capsule_pilot}
+
+\pendingresults
 
 \section{Attention-Enhanced CapsProm}\label{sec:models-acapsprom}
 
