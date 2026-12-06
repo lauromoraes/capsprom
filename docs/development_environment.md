@@ -166,6 +166,34 @@ The `.venv/` directory is ignored by Git. Project dependencies should be added
 through a versioned dependency file before installing large machine learning or
 bioinformatics packages.
 
+## Committing while other sessions share the checkout
+
+Several agent sessions work in this checkout at once and share one git index, so
+a plain `git commit` takes whatever another session has staged. One such commit
+swept in another session's files and could not be undone (`c35e0a2`,
+2026-12-03).
+
+Commit through `scripts/commit_isolated.sh` instead:
+
+```sh
+scripts/commit_isolated.sh -m "subject line" path/one.md path/two.yaml
+scripts/commit_isolated.sh -F message.txt path/one.md
+```
+
+It builds the commit in a private index, reads every blob from one pinned parent
+commit, and guards the branch update with that parent, so a session committing
+in between makes the call fail instead of reverting that session's work. It then
+refreshes the shared index for the committed paths only, and leaves a path alone,
+with a warning, when the shared index holds a blob that is neither the parent's
+nor the one just committed, because that blob is another session's staged work.
+
+Without the refresh step the shared index keeps the pre-commit blobs of those
+paths and stages them as a revert of the commit, which the next plain
+`git commit` from any session would publish.
+
+Never `git add -A`, never a bare `git commit`, and never stash, reset or switch
+branches in this checkout.
+
 ## Remote GPU environment
 
 Synthetic accelerator feasibility is available on `bioserver03` through a
