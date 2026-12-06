@@ -120,9 +120,15 @@ which no panel of section 3 isolates.
   `sample_weights` and returns the weighted mean over rows; pilot V uses it through
   `negative_class_weight` (R-658), and Z3 already requires the row's negative family in the
   training batch.
-- **What it must not become.** The two shares are declared a priori. Deriving them from
-  measured difficulty would select a training policy by outcome, which
-  `specs/negative_control_protocol.md` forbids for mixture weighting.
+- **Where the shares may come from.** For NC3p they are declared a priori, so that the
+  paired difference against NC3 reads the PU argument alone. That is this arm's design, not
+  a limit of the protocol: `specs/negative_control_protocol.md` lists mixture weighting
+  among the steps that use **training data only**, and forbids a held-out outcome from
+  deciding anything. So a share derived inside the training partition — from row counts,
+  from a declared difficulty statistic recomputed within each inner fold, or from the
+  training loss itself — stays admissible; a share derived from a test panel does not. Any
+  such derivation must sit inside the fold, or it leaks across folds, and it is a different
+  arm from NC3p, with its own justification.
 - **Cost.** One extra training arm on the trio, so five arms instead of four.
 - **Blocking.** A weight split other than 50/25/25 changes the output policy, so it needs a
   successor of `specs/negative_control_protocol.md` with its own version and state path
