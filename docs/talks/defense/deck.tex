@@ -651,4 +651,23 @@
   \end{tikzpicture}
 \end{frame}
 
+\begin{frame}{Backup: smaller capsules keep MCC with fewer parameters}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}lrcc@{}}
+    \toprule
+    & Parameters, & \multicolumn{2}{c}{Median paired $\Delta$MCC} \\
+    Pilot dataset & smaller / earlier & seeds 42--44 & seeds 43--44 \\
+    \midrule
+    \textit{C.\ pneumoniae} & 360k / 559k (0.64) & $+0.003$ & $-0.008$ \\
+    \textit{E.\ coli} $\sigma^{70}$ & 171k / 306k (0.56) & $+0.012$ & $+0.013$ \\
+    \textit{P.\ putida} KT2440 & 87k / 235k (0.37) & $+0.014$ & $+0.014$ \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{3mm}
+  {\color{figgray} Efficient CapsProm. $\Delta$MCC: smaller minus earlier, validation MCC.\\
+  Smaller: fewest parameters within 0.01 of the best; 0 degenerate fits.}
+  \source{validation, inner folds of three pilot datasets; exploratory, no test partition read}
+\end{frame}
+
 \end{document}

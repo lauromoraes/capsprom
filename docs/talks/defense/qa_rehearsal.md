@@ -292,7 +292,7 @@ computer-science side's beyond those already listed.
     43 and 44 alone give -0.008 to +0.014, still within the 0.01 margin. None of the 90
     refits was a degenerate fit. No test partition was read, so this is a pilot reading,
     not a performance claim. **[pending: whether the definitive protocol adopts the smaller
-    capsules]**
+    capsules]** (B: capsule size)
 
 ## Delivery reminders
 
