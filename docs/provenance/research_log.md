@@ -18656,3 +18656,10 @@ The contract's pending list keeps only the bounded release.
 - **State.** No contract, build, release, dataset, split or run changed. The pilot's
   contract is still unwritten, so the fourth dataset has yet to be carried into one.
   Questions 2 to 6 of section 10 stay open.
+
+## R-802 · 2026-12-07 · F3 counterfactual: the collapse proposal the run used is the restored one
+
+- **Question.** `configs/capsprom_f3_counterfactual_v1.yaml` declares `inputs.collapse_proposal` without a SHA-256, while the primary-scale pilot contract pins the same file (`collapse_proposal_sha256` `bcebb852…`). After 5aee6b1 broke that pin and R-771 restored the file, it was open which version the R-779 run read.
+- **Check (2026-12-07, read only on homegpu01).** In `/home/lauro/capsprom_runs/capsprom_f3_counterfactual_v1` (`SNAPSHOT_COMMIT` 8f1ab85), `sha256sum -c logs/snapshot_sha256.txt` passes for all 1,354 files. The proposal there rehashes to `bcebb852…`, which matches the file at 8f1ab85 and the primary-scale pin. The run therefore used the restored text, not the 5aee6b1 version.
+- **Why the hash is absent.** `src/capsprom/f3_counterfactual.py` pins only `precedent`, `training_contract` and `materialization_record`. The proposal is cited for its F3 rule, like `f3_code` and `source_run_folder`, and is not read as an input. The omission is formal, not a traceability gap: the code snapshot fixes the file's state.
+- **State.** No contract, release, dataset or run changed. A later F3 contract version may pin the proposal if the owner wants it. The proposal's stale host sentences (lines 169-170 and 189) stay frozen under the primary-scale pin (R-771).
