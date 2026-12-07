@@ -2064,22 +2064,22 @@
       "working_directory": "/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1"
     },
     {
-      "command": "./run_py.sh (sha256 b1dc5c2e...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_efficient_local_study.py search --study configs/sparse_capsprom_search_study_v1.yaml --release configs/sparse_capsprom_search_study_v1_search_release_v1.yaml --device cuda",
-      "configuration": "configs/sparse_capsprom_search_study_v1_search_release_v1.yaml",
+      "command": "./run_py.sh (sha256 264be943...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_efficient_local_study.py search --study configs/sparse_capsprom_search_study_v1.yaml --release configs/sparse_capsprom_search_study_v1_search_release_v2.yaml --device cuda",
+      "configuration": "configs/sparse_capsprom_search_study_v1_search_release_v2.yaml",
       "exit_code_path": "logs/exit_code",
       "job_id": "sparse-capsprom-search-study-v1",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_py.log",
-      "notes": "R-694, R-695, R-700, R-707, R-708. Content-pooling stage 3, the T3 (sparsecapsprom) search, contract 2be22a7a..., release fc7914e7.... Code 296dda3 as an LF git archive, 1,270 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). The six contract-v2 training files copied from the G3 study copy (logs/data_SHA256SUMS); check_materialized passed. CPU dry check passed (logs/dry_check_cpu.txt, script 5ada1656...): loader with every pin, model sparsecapsprom, 11 axes ending in output_dim, the four corners decode, refusal without a release, release accepted. Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_s3.sh (d7a7ecee..., started 2026-12-06T14:10:36Z, PID 37295, boot-time resume row chain-s3, backup resume_jobs.tsv.bak-chain-s3; log ops/chain_s3.log). After the owner put the T0 dimension readout before pilot Z (2026-12-06 ~22:28Z, \"Sim, T0 antes de Z\"), the monitor session changed the waiter to wait for chain_z.exit (8933f5df..., backup chain_s3.sh.bak-reorder-20261206T223023Z) and restarted it at 22:30:25Z, PID 49823; the resume row is unchanged. It waits for chain_z.sh to exit with code zero (after the G3 refit v3 epoch stage, the T0 dimension readout, and pilot Z), then runs the GPU dry check (logs/gpu_check_s3.py b6764e82..., result in logs/dry_check_gpu.txt; a failure stops the queue), adds the resume row sparse-capsprom-search-study-v1, and starts this job when the RTX 3060 is free. started_at_utc and remote_process_id are filled when the chain starts the job.",
-      "remote_process_id": null,
+      "notes": "R-694, R-695, R-700, R-707, R-708, R-760, R-764. Content-pooling stage 3, the T3 (sparsecapsprom) search, contract 2be22a7a.... Moved from bioserver03 to homegpu01 at the owner's request (2026-12-07): release v2 643ac851... (R-760 drafted, R-764 authorized, with RegulonDB rule 3 extended to this search); release v1 fc7914e7... never started a fit. On bioserver03 the waiter ops/chain_s3.sh (PID 49823, waiting for pilot Z) was stopped at about 02:08Z and its resume row chain-s3 removed (backup resume_jobs.tsv.bak-chain-s3-move); the prepared folder /mnt/nupeb/dprom/sparse_capsprom_search_study_v1 holds code, the six training files and dry-check logs, no output. On homegpu01: code dd98000 as an LF git archive, 1,345 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT); the six contract-v2 training files copied from the pilot W run folder on the same host and matched to the materialization record (logs/data_SHA256SUMS). CPU dry check passed (logs/dry_check_cpu.py 58ddb80a..., logs/dry_check_cpu.txt with the draft, logs/dry_check_cpu_authorized.txt: release accepted); GPU dry check passed (logs/gpu_check_s3.py c41da164..., logs/dry_check_gpu.txt: GTX 1080, torch 2.13.0+cu126, peak 172 to 327 MiB of 8,192). Started with setsid nohup at 2026-12-07T02:09:55Z, python PID 6214; no boot-time resume on homegpu01, so after a host stop the same run_py.sh resumes from the ledgers.",
+      "remote_process_id": 6214,
       "result_paths": [
         "outputs/sparse_capsprom_search_study_v1/search/",
         "outputs/sparse_capsprom_search_study_v1/mlflow.db"
       ],
-      "server": "bioserver03",
-      "started_at_utc": null,
-      "status": "queued",
-      "working_directory": "/mnt/nupeb/dprom/sparse_capsprom_search_study_v1"
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-07T02:09:55Z",
+      "status": "running",
+      "working_directory": "/home/lauro/capsprom_runs/sparse_capsprom_search_study_v1"
     },
     {
       "command": "./run_py.sh: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_primary_scale_pilot.py run --release configs/capsprom_primary_scale_pilot_v1_release_v2.yaml --device cuda",
