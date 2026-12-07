@@ -18382,3 +18382,42 @@ The contract's pending list keeps only the bounded release.
   The full suite passed on bioserver04 (1,504 passed, 59 skipped). `make check-remote` stopped at ruff on another session's uncommitted `scripts/inventory_genomic_offset_admissibility.py`, so ruff and pytest were run directly there with that file excluded.
 - **Dry run.** `decide` with this code ran read-only on bioserver03 over the completed C. pneumoniae units of the running pilot (750 fits, scratch copy of the code). It worked on the real files. No reading is reported from it, and nothing was chosen.
 - **Use.** At the readout, this commit is extracted over the run folder's code and verified. Then `measure --device cuda` and `decide` run on the host. The running pilot keeps its code (`6814ee3`); training does not use this function.
+
+## R-777 · 2026-12-07 · Label-noise pilot readout (pilot Z, lever X5): no arm helps; the G3 loss stays as it is
+
+- **Run.** The job of R-687 started at 2026-12-06T23:43:25Z (after the owner's reorder put the T0 dimension readout first) and ended at 2026-12-07T03:13:26Z with exit code 0, about 3.5 h on the bioserver03 RTX 3060. The Z0 equivalence check (iPro-MP 01, seed 13, fold 0) reproduced the v2 inner fold exactly (best epoch 26, MCC 0.7865626068256112), and 315 of 315 fold jobs completed. `readout_z.sh` then ran decide and diagnose on the host CPU (exit 0). Returned to `outputs/remote_snapshots/modeling_pilot_z_v1/` (git-ignored) and verified against the host's `RETURN_SHA256SUMS`: `plan_state.json` `1561a2f1…`, `decide.json` `9671514e…`, `diagnose.json` `94aba411…`, `mlflow.db` `eb440da6…`, `run.log` `d186bb5b…`, `decide.log` `8bc0fad1…`, `diagnose.log` `664de22c…`. Registry entry completed; resume row `chain-z` removed (backup `resume_jobs.tsv.bak-pilot-z-done`). No test partition was read.
+- **Reading (contract rule, δ = 0.01): no arm helps.** Median over seeds of the paired difference Zk − Z0 of the five-fold mean best validation MCC:
+
+  | Dataset | Z0 MCC | Z1 smoothing | Z2 trimming | Z3 intergenic w 0.5 |
+  | --- | --- | --- | --- | --- |
+  | 02 *B. japonicum* (noisy) | 0.555 | −0.003 | −0.001 | −0.004 |
+  | 10 *E. coli* K-12 (noisy) | 0.558 | +0.001 | −0.004 | −0.005 |
+  | 15 *P. putida* (noisy) | 0.398 | −0.000 | −0.002 | −0.001 |
+  | 17 *S. meliloti* (noisy) | 0.501 | +0.002 | −0.001 | −0.004 |
+  | 01 *A. baumannii* (clean) | 0.815 | +0.003 | **−0.027** | −0.002 |
+  | 09 *C. glutamicum* (clean) | 0.911 | +0.001 | −0.006 | −0.002 |
+  | 11 *H. volcanii* (clean) | 0.903 | +0.001 | **−0.025** | −0.002 |
+
+  No arm reaches +0.01 on any noisy set. Z2 falls below −0.01 on two clean sets. No fold collapsed in any arm. Seed SD of the five-fold mean is at most 0.005.
+- **Descriptive (diagnose, validation rows of each fold from its best checkpoint, averaged).**
+  - Z1 leaves recall and both false-positive rates within about 0.01 of Z0 everywhere: label smoothing at ε = 0.1 is close to a no-op for the margin loss here.
+  - Z3 trades errors rather than removing them: positive recall rises on the noisy sets (02 0.656 → 0.689, 10 0.648 → 0.682, 15 0.481 → 0.526, 17 0.561 → 0.605), and the intergenic false-positive rate rises about as much (02 0.137 → 0.180, 10 0.140 → 0.186, 15 0.135 → 0.194, 17 0.110 → 0.155); the CDS rate moves little.
+  - Z2 lowers the intergenic false-positive rate on 02 and 15 but lowers recall with it, and costs the clean sets 0.025 to 0.027 MCC through recall and intergenic errors together.
+- **What follows.** None of the three predeclared losses raises the inner-validation MCC of the G3 lock on the sets with many suspect labels; the training loss stays as in G3 refit v2, and no successor contract on the 36 datasets is proposed. The noisy sets' low MCC is not recovered by down-weighting or dropping hard rows at these values. Reading limit (contract): validation labels carry the same noise, so the null is weaker evidence than a gain would have been, and three seeds with one value per arm give little power near δ. Host checkpoints may now be released under the retention rule.
+- **State.** No contract, dataset, split, or model changed. No test partition was read.
+
+## R-778 · 2026-12-07 · Dynamic-routing capsule dimension pilot: the mixed model of the readings implemented
+
+- **Gap.** The contract's readings include a linear mixed model of the five-fold mean MCC on log d_in, log d_out, log N, F1 and routing iterations, with the dataset as a random effect. R-746 left it out because statsmodels is not installed, and it is installed on neither bioserver03 nor bioserver04.
+- **Code.** `mixed_model` in `src/capsprom/dynamic_dimension_pilot.py` fits a random-intercept model by REML in numpy, with Wald 95% intervals.
+  - It finds the variance ratio on a log grid refined by golden section, and drops constant predictors, reporting them.
+  - It returns an explicit error for a rank-deficient design.
+  - `decide` now reports it under `mixed_model`. N is the number of primary capsules (the F1 scale). N does not vary with d_in or d_out, only across datasets, so log N is confounded with the dataset intercept; the readout states this.
+- **Tests.** `tests/test_dynamic_dimension_pilot.py` checks that the fit:
+  - recovers simulated fixed effects and the group variance;
+  - equals the ANOVA estimates in a balanced one-way layout;
+  - drops constant predictors and refuses a rank-deficient design.
+
+  The full suite passed on bioserver04 (1,504 passed, 59 skipped). `make check-remote` stopped at ruff on another session's uncommitted `scripts/inventory_genomic_offset_admissibility.py`, so ruff and pytest were run directly there with that file excluded.
+- **Dry run.** `decide` with this code ran read-only on bioserver03 over the completed C. pneumoniae units of the running pilot (750 fits, scratch copy of the code). It worked on the real files. No reading is reported from it, and nothing was chosen.
+- **Use.** At the readout, this commit is extracted over the run folder's code and verified. Then `measure --device cuda` and `decide` run on the host. The running pilot keeps its code (`6814ee3`); training does not use this function.
