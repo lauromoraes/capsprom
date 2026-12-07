@@ -18290,3 +18290,12 @@ The contract's pending list keeps only the bounded release.
 - **Registry.** Entry `capsprom-dynamic-dimension-pilot-v1`, status `queued`.
 - **Expected timing, rough.** Start about 06:00 to 10:00Z on 2026-12-07, then about 30 to 45 GPU hours.
 - **State.** Nothing trained yet. No test partition is read.
+
+## R-767 · 2026-12-06 · PGCaps synthetic stage v5, probe P1 passes: the TSS term anchors the agreement point at the TSS
+
+- **Request (project owner, 2026-12-06).** "Commite e rode o P1", after the v5 code (R-761).
+- **Run.** bioserver04, CPU, standing rule; `/mnt/data/dprom/pgcaps_v5_p1/`, code by `git archive` of 3b8485a (contract 88bbe5a7…, `pgcaps_synthetic.py` 8959119f…, `pgcaps_v4.py` 3012dc78…, as pinned); PG2v5 seed 0, 10 epochs; exit 0. Returned to `outputs/remote_snapshots/pgcaps_v5_p1/p1_PG2v5_seed0.json` (gitignored), sha256 c61fa71d…, equal on both hosts.
+- **Rule (design.probe_P1), at epoch 10.** BCE 0.490 (below 0.60); one-box rejection 0.749 (at least 0.5); validation TSS share within 2 nt 0.939 (at least 0.5). P1 passes.
+- **Readout.** Accuracy 0.750, MCC 0.504 (still rising: accuracy 0.53 at epoch 1, 0.75 at 10); TSS median absolute error 1 nt, signed median 0 (quantiles 5 and 95: −2 and +2; per spacer −1 to +1), decoy rows 0.902 within 2 nt; L_tss fell from 4.42 to 2.11 and BCE from 1.67 to 0.49; deltas −38.9, −14.8, 17.7, 44.3 nt, sigma 4.1 to 7.9; no class saturation, promoter saturation 0.006; decoy-positive acceptance 0.84. One seed, 10 epochs; a reading, not a test.
+- **Next.** The 30 fits and the PG1 equivalence check need the execution gate: a release for bioserver04 with the contract hash.
+- **State.** No contract, release, dataset or split changed.
