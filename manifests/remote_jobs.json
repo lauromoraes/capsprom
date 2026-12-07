@@ -2105,11 +2105,11 @@
       "configuration_sha256": "9e7925066386140ff130589ea4ae62aafc18314686413c55f849a54c078abd69",
       "exit_code_path": "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1/logs/exit_code_readout",
       "job_id": "efficient-capsprom-readout-v1",
-      "last_checked_at_utc": "2026-12-06T22:58:03Z",
+      "last_checked_at_utc": "2026-12-06T23:20:00Z",
       "launcher": "nohup_setsid",
       "log_path": "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1/logs/readout.log",
-      "notes": "R-453, R-455, R-748. Readout of the Efficient CapsProm local study: arm E (the rule-B S2g locks) refit on seeds 42-44 x 5 inner folds of the three pilot-P datasets, 45 fits, compared on the workstation with the Q0 units of pilot Q v2. Code 0eb5857 as an LF git archive (SNAPSHOT_COMMIT). New run folder (R3 of the release): the search run folder was absent at 22:35Z. The six contract-v2 training files and fold manifests sent from the workstation, sha256sum -c OK (logs/data.sha256); no test file; E. coli training rows only (R-357). Dry check (logs/dry_check.txt): prepare wrote plan_state.json (f1adf82e..., 9 units, arm E) and run refused without the release. Rough 45-60 min. Must not share the homegpu01 GPU.",
-      "progress": "started; 0 of 45 fold jobs at registration",
+      "notes": "R-453, R-455, R-748. Readout of the Efficient CapsProm local study: arm E (the rule-B S2g locks) refit on seeds 42-44 x 5 inner folds of the three pilot-P datasets, 45 fits, compared on the workstation with the Q0 units of pilot Q v2. Code 0eb5857 as an LF git archive (SNAPSHOT_COMMIT). New run folder (R3 of the release): the search run folder was absent at 22:35Z. The six contract-v2 training files and fold manifests sent from the workstation, sha256sum -c OK (logs/data.sha256); no test file; E. coli training rows only (R-357). Dry check (logs/dry_check.txt): prepare wrote plan_state.json (f1adf82e..., 9 units, arm E) and run refused without the release. Rough 45-60 min. Must not share the homegpu01 GPU. Finished 23:11:47Z with exit code 0; all 45 jobs completed (early stopping, hence 14 min). plan_state.json (3e5251cb...), mlflow.db (84a0b5fc...) and readout.log returned to outputs/remote_snapshots/efficient_capsprom_readout_v1, SHA-256 equal to the host copy. decide: E not promoted (R-751, F-234). Checkpoints and training rows stay in the run folder until the owner decides.",
+      "progress": "finished: 45 of 45 fold jobs completed; exit code 0",
       "remote_process_id": 1317,
       "result_paths": [
         "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1/outputs/efficient_capsprom_readout_v1/plan_state.json",
@@ -2117,8 +2117,9 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-06T22:57:43Z",
-      "status": "running",
-      "working_directory": "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1"
+      "status": "completed",
+      "working_directory": "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1",
+      "finished_at_utc": "2026-12-06T23:11:47Z"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

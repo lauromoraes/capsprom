@@ -17991,3 +17991,44 @@ The contract's pending list keeps only the bounded release.
 - **Retention.** Checkpoints and the host copy of the training rows remain in the run folder. The
   release removes them after this log entry unless the owner decides otherwise. The owner chose to
   keep them for now ("Keep them for now", 2026-12-06).
+
+## R-751 · 2026-12-06 · Efficient CapsProm readout: failed screen (exploratory null)
+
+- **Run.** Ran on homegpu01 under release `9e792506…` (R-748) from 22:57:43Z to 23:11:47Z,
+  exit code 0. All 45 fold jobs completed.
+  - Best epochs ran from 3 to 41 and every job stopped early. That is why the run took 14 min
+    rather than the 45 to 60 min estimate.
+  - Returned files, checksum-verified against the host, under
+    `outputs/remote_snapshots/efficient_capsprom_readout_v1/`: `plan_state.json` (`3e5251cb…`),
+    `mlflow.db` (`84a0b5fc…`) and `readout.log`.
+- **Readout.** `scripts/run_efficient_readout.py decide` ran on the workstation, with the Q0 anchor
+  of pilot Q v2 (`85a1e788…`) checked by `with_anchor`. Output:
+  `outputs/efficient_capsprom_readout_v1/decide.json` (`3660eae8…`). Inner-fold validation MCC,
+  mean over five folds:
+
+  | Dataset | E (42 / 43 / 44) | Q0 (42 / 43 / 44) | Median E − Q0 | Seeds 43–44 | Parameters E / Q0 |
+  | --- | --- | --- | --- | --- | --- |
+  | *C. pneumoniae* | 0.782 / 0.791 / 0.777 | 0.641 / 0.805 / 0.807 | −0.014 | −0.022 | 559,228 / 818,479 (0.68) |
+  | CNNProm *E. coli* | 0.791 / 0.774 / 0.775 | 0.808 / 0.810 / 0.815 | −0.036 | −0.038 | 305,964 / 1,172,096 (0.26) |
+  | *P. putida* | 0.384 / 0.387 / 0.382 | 0.403 / 0.392 / 0.396 | −0.014 | −0.009 | 235,190 / 1,294,456 (0.18) |
+
+  - **Rule.** No dataset reaches +0.01, and all three fall below −0.01, so E is not promoted.
+    The sensitivity on seeds 43 and 44 does not promote it either.
+  - **Parsimony reading.** No dataset has a median of at least −0.01, so the reading is empty.
+  - **Reproduction.** Seed 42 reproduces the search's lock-trial fold scores exactly: the
+    largest absolute difference is 0.0 in all three datasets. Under the release code, this is
+    an empirical confirmation of R1 (R-748).
+  - **C. pneumoniae.** Q0 seed 42 (0.641) is a low outlier. E wins that seed by +0.141 and loses
+    the other two, so the median is set by seeds 43 and 44.
+- **Finding F-234.** The Efficient lock (S2g with its rule-B search lock) does not reach the G3
+  lock on inner-fold validation MCC in any of the three pilot-P datasets. It is 0.014 to 0.036
+  below the lock while using 18% to 68% of its parameters. The search's selection scores at
+  seed 42 (0.782, 0.791, 0.384; R-450) reproduce exactly, so the gap is not a code or host
+  effect.
+- **Consequence.** Under the contract this is a failed screen, reported as an exploratory null
+  and not expanded. No successor study on the 36 datasets follows from it.
+- **State.**
+  - The registry entry `efficient-capsprom-readout-v1` is closed as completed.
+  - Checkpoints and the copy of the training rows stay in the homegpu01 run folder until the
+    owner decides to remove them (release retention).
+  - No test partition was read.
