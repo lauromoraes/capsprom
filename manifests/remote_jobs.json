@@ -2171,6 +2171,27 @@
       "started_at_utc": null,
       "status": "queued",
       "working_directory": "/mnt/nupeb/dprom/capsprom_dynamic_dimension_pilot_v1"
+    },
+    {
+      "command": "./launch.sh (sha256 cdaf217e...): PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_pgcaps_synthetic.py prepare --stage v5 (once), then nice -n 10 ... run --stage v5 --workers 6 --release configs/pgcaps_synthetic_stage_v5_release_v1.yaml --v1-root /mnt/data/dprom/pgcaps_synthetic_stage_v1/outputs, then readout",
+      "configuration": "configs/pgcaps_synthetic_stage_v5_release_v1.yaml",
+      "exit_code": null,
+      "exit_code_path": "exit_code",
+      "job_id": "pgcaps-synthetic-stage-v5",
+      "launcher": "nohup_setsid",
+      "log_path": "run.log",
+      "notes": "R-757, R-767, R-768, R-769. PGCaps synthetic stage v5 (TSS term C7): the PG1 equivalence check (PG1 seed 0 rerun, matched within 1e-12 to the v1 fit), 30 fits (PG2v5, PG2pv5, PG2v5m x seeds 0 to 9, 60 epochs, CPU, one thread each, 6 workers at nice 10) and the readout; synthetic data only. Contract 88bbe5a7..., release e9780e64... (authorized R-769, \"Autorizo e rode\"). Code 30a9c21 as an LF git archive (f40b8422...) in repo-30a9c21; contract and release hashes checked on the host. plan_state.json written by prepare at launch. Estimate about 6 h on the loaded host (P1: 9 min for 10 epochs).",
+      "remote_process_id": 566162,
+      "result_paths": [
+        "outputs/plan_state.json",
+        "outputs/fits/",
+        "outputs/readout.json",
+        "run.log"
+      ],
+      "server": "bioserver04",
+      "started_at_utc": "2026-12-07T02:26:46Z",
+      "status": "running",
+      "working_directory": "/mnt/data/dprom/pgcaps_synthetic_stage_v5"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
