@@ -107,12 +107,52 @@ No. & Question & Comparison & Label \\
 8 & Which window positions drive each model's predictions? & Substitution sensitivity of the tuned CapsProm, CNNProm, and the parameter-matched CNN & Exploratory \\
 9 & With pre-training on other organisms and fine-tuning on the target, does the tuned CapsProm outperform CNNProm? & Tuned CapsProm against CNNProm, both pre-trained and fine-tuned & Confirmatory (primary) \\
 10 & Does a pretrained model hold on an organism cluster absent from training? & Leave-one-cluster-out evaluation & Confirmatory (secondary) \\
-11 & Does one architecture serve every organism? & Global CapsProm against a tuned global CNN and CNNProm & Confirmatory (global) \\
+11 & Does one architecture serve every organism? & Global CapsProm against a tuned global CNN, CNNProm, and its parameter-matched CNN & Confirmatory (global) \\
 12 & Does a model trained on one study hold on another study of the same organism? & Cross-study scoring & Exploratory \\
 13 & Do the conclusions hold on 251-bp eukaryotic windows? & Tuned CapsProm against CNNProm at 251 bp & Exploratory \\
 14 & How do contextual and later architectures compare? & A-CapsProm, SparseCapsProm, and a fine-tuned DNA-BERT against the tuned CapsProm & Exploratory \\
 \end{longtable}
 \endgroup
+
+Table~\ref{tab:protocol-confirmatory-contrasts} lists the contrasts that carry
+a confirmatory test, with the research question of
+Section~\ref{sec:intro-hypothesis} they answer, the data condition of
+Section~\ref{sec:protocol-data-conditions}, and their Holm family. Every other
+comparison of Table~\ref{tab:protocol-experiments}, including the comparison of
+the tuned CapsProm with the reference architecture in Experiment~4, is
+reported as an effect with its cluster-bootstrap interval and read with the
+predeclared robustness criterion, without a $p$-value.
+
+\begin{table}[htbp]
+\centering
+\caption[Confirmatory contrasts]{Confirmatory contrasts. For each contrast,
+the effect of a dataset is the median over seeds of the paired MCC differences
+(Section~\ref{sec:protocol-statistics}), each dependency cluster contributes
+the median effect of its datasets, and the unit of inference is the cluster:
+24 clusters of the 30 primary prokaryotic datasets. The null hypothesis is that
+the cluster effects are distributed symmetrically about zero; it is tested with
+a two-sided Wilcoxon signed-rank test, with Holm correction within each family
+at a family-wise level of 0.05. RQ: research question of
+Section~\ref{sec:intro-hypothesis}.}
+\label{tab:protocol-confirmatory-contrasts}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\textwidth}c>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}}
+\toprule
+Family & RQ & Exp. & Contrast & Data condition \\
+\midrule
+Primary & 1 & 2 & Tuned CapsProm against CNNProm, each trained on the target & Published \\
+ & 3 & 9 & Tuned CapsProm against CNNProm, each pre-trained on the other clusters and fine-tuned on the target & Pre-training on reconstructed; fine-tuning and test on published \\
+\midrule
+Secondary & 1 & 3 & Tuned CapsProm against its parameter-matched CNN & Published \\
+ & 1 & 4 & Tuned CapsProm against the best classical baseline, chosen on the inner folds & Published \\
+ & 3 & 10 & Pre-trained tuned CapsProm against pre-trained CNNProm on the held-out cluster, without fine-tuning & Reconstructed test; published test as a sensitivity \\
+\midrule
+Global & 3 & 11 & Global CapsProm against the tuned global CNN & Reconstructed \\
+ & 3 & 11 & Global CapsProm against CNNProm in its usual architecture & Reconstructed \\
+ & 3 & 11 & Global CapsProm against its parameter-matched CNN & Reconstructed \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Experiments~9 and~10 share the cross-organism transfer protocol of
 Figure~\ref{fig:transfer-protocol-flow}. For each target dataset, the tuned
