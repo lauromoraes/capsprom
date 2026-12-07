@@ -18867,3 +18867,25 @@ The contract's pending list keeps only the bounded release.
 - **Pending.** A bounded release for homegpu01 (37 fits with the check, the data check on the
   v2 run folder, a dry check).
 - **State.** No contract, dataset, split, release or run changed. No test partition was read.
+
+## R-814 · 2026-12-07 · bn_branch rate pilot (residual pilot v3): release drafted for homegpu01
+
+- **Request (project owner, 2026-12-07, "Sim, preparar release").**
+- **Release.** `configs/capsprom_global_recon_residual_pilot_v3_release_v1.yaml`, status
+  `drafted_pending_authorization`, both gates false, so `check_release` refuses it until the
+  owner authorizes the launch. It pins the contract (`05c3382d…`), the v2 contract, the
+  training contract and the materialization record; code commit 2a8ec8c (R-813); at most 37
+  fits (the equivalence check, then 36); run folder
+  `/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v3`; about 0.5 GPU hour.
+- **Host check (read only, 2026-12-07).** The six trio files (training file and fold manifest
+  per identity) are in the residual pilot v2 run folder on homegpu01, and their SHA-256 values
+  match the materialization record. The release copies them on the host into the new run
+  folder. The GPU is held by the PGCaps trio pilot (PID 12625, about 3 h in), so the start
+  condition is not met yet.
+- **Test.** `tests/test_capsprom_global_recon_residual_pilot_v3_release.py` (2): the pins,
+  the drafted gate refused by `check_release`, and the same release accepted once the gate is
+  set.
+- **Pending.** The owner's authorization, then the code snapshot, data copy, dry check and
+  launch once the GPU is free, with a registry entry.
+- **State.** No contract, dataset, split or run changed. Nothing was sent to the host. No test
+  partition was read.
