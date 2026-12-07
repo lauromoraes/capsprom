@@ -18889,3 +18889,15 @@ The contract's pending list keeps only the bounded release.
   launch once the GPU is free, with a registry entry.
 - **State.** No contract, dataset, split or run changed. Nothing was sent to the host. No test
   partition was read.
+
+## R-815 · 2026-12-07 · bn_branch rate pilot (residual pilot v3): release authorized
+
+- **Authorization (project owner, 2026-12-07).** "Autorizo o lançamento", for
+  `configs/capsprom_global_recon_residual_pilot_v3_release_v1.yaml` as drafted in R-814.
+- **Release.** Status `authorized`, `training_enabled` true and `test_evaluation_enabled`
+  false; sha256 `97f776e05f6f664a9d5ec9d718e62a4ab3a67d496b4166abb8050cc0dc45af08`. The code snapshot sent to homegpu01 is the commit that holds this entry.
+- **Test.** `tests/test_capsprom_global_recon_residual_pilot_v3_release.py`: the pins, one gate
+  opened, a wrong contract and a second gate refused, and the runner loads the contract with it.
+- **Next.** Code snapshot, data copy and dry check on homegpu01; the launch waits until the
+  PGCaps trio pilot frees the GPU, then a registry entry.
+- **State.** No contract, dataset or split changed. No test partition was read.

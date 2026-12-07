@@ -1,4 +1,4 @@
-"""Training release of the bn_branch rate pilot (R-814): hashes, a drafted gate, and the runner."""
+"""Training release of the bn_branch rate pilot (R-814): hashes, one gate, and the runner."""
 
 from pathlib import Path
 
@@ -22,18 +22,34 @@ def test_release_pins_the_approved_contract_and_its_sources():
     assert scope["maximum_fits"].startswith("37 ")
 
 
-def test_drafted_release_opens_no_gate_until_authorized(tmp_path):
+def test_authorized_release_opens_training_alone(tmp_path):
     release = yaml.safe_load(RELEASE.read_text(encoding="utf-8"))
     digest = release["scope"]["contract_sha256"]
-    assert release["release"]["status"] == "drafted_pending_authorization"
+    assert release["release"]["status"] == "authorized"
     assert release["execution_gates"] == {
-        "training_enabled": False,
+        "training_enabled": True,
         "test_evaluation_enabled": False,
     }
-    with pytest.raises(ValueError, match="does not open"):
-        check_release(RELEASE, "contract_sha256", digest, "training_enabled")
-    release["execution_gates"]["training_enabled"] = True  # as the authorization will set it
-    (tmp_path / "authorized.yaml").write_text(yaml.safe_dump(release), encoding="utf-8")
-    assert check_release(
-        tmp_path / "authorized.yaml", "contract_sha256", digest, "training_enabled"
-    )
+    assert check_release(RELEASE, "contract_sha256", digest, "training_enabled")
+    with pytest.raises(ValueError, match="different contract"):
+        check_release(RELEASE, "contract_sha256", "0" * 64, "training_enabled")
+    release["execution_gates"]["test_evaluation_enabled"] = True
+    (tmp_path / "both.yaml").write_text(yaml.safe_dump(release), encoding="utf-8")
+    with pytest.raises(ValueError, match="another gate"):
+        check_release(tmp_path / "both.yaml", "contract_sha256", digest, "training_enabled")
+
+
+def test_the_runner_accepts_it_up_to_the_data(tmp_path):
+    from capsprom import residual_pilot_v3
+
+    def stop(pilot, root, adjusts, *, release_path, device, max_fits=None):
+        raise RuntimeError("reached the loop")
+
+    with pytest.raises(RuntimeError, match="reached the loop"):
+        residual_pilot_v3.run(
+            ROOT / "configs/capsprom_global_recon_residual_pilot_v3.yaml",
+            ROOT,
+            release_path=RELEASE,
+            output_root=tmp_path,
+            run_arms=stop,
+        )

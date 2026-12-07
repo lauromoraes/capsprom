@@ -1,14 +1,15 @@
 # Training release for configs/capsprom_global_recon_residual_pilot_v3.yaml version 0.1.0
-# (bn_branch rate pilot on homegpu01; logs R-809, R-811, R-812, R-813, R-814). Once authorized
-# it opens only training_enabled of that contract, through scripts/run_residual_pilot_v3.py run
-# --release <this file>. Drafted, not authorized: the gate below stays false until the owner
-# authorizes the launch, so check_release refuses it.
+# (bn_branch rate pilot on homegpu01; logs R-809, R-811, R-812, R-813, R-814, R-815). It opens
+# only training_enabled of that contract, through scripts/run_residual_pilot_v3.py run
+# --release <this file>. Drafted R-814; authorized R-815.
 release:
   name: capsprom-global-recon-residual-pilot-v3-release-v1
   version: 1.0.0
-  status: drafted_pending_authorization
+  status: authorized
   drafted_on: '2026-12-07'
-  research_log: R-814
+  authorized_on: '2026-12-07'
+  authorization_source: explicit_owner_instruction "Autorizo o lançamento" (R-815)
+  research_log: R-814, R-815
 
 scope:
   contract: configs/capsprom_global_recon_residual_pilot_v3.yaml
@@ -19,7 +20,7 @@ scope:
   training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
   materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
   materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
-  code_commit: 2a8ec8c  # the runner and readout (R-813); the snapshot sent is the commit that authorizes this release
+  code_commit: 2a8ec8c  # the runner and readout (R-813); the snapshot sent is the commit that authorizes this release (R-815)
   stage: the pilot only; validation of inner fold 0, no test evaluation; the owner decides
   arms: bn_branch-b1-e15 and bn_branch-b2-e15 (bn_branch at B = 1 and 2, F1, F3 with patience_floor_mcc 0.05, Adam with no decay, no dropout)
   configurations: s20 and s47 at the E15 rate (0.0005345 and 0.0007654), as in the contract
@@ -91,5 +92,5 @@ analysis_after_return: >-
   nothing here reads a test partition.
 
 execution_gates:
-  training_enabled: false  # true only once the owner authorizes the launch
+  training_enabled: true
   test_evaluation_enabled: false
