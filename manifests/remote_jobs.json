@@ -2200,9 +2200,27 @@
       "working_directory": "/mnt/data/dprom/pgcaps_synthetic_stage_v5",
       "finished_at_utc": "2026-12-07T06:15:09Z",
       "last_checked_at_utc": "2026-12-07T09:40:00Z"
+    },
+    {
+      "command": "logs/wait_f3.sh (sha256 78c845bb...) then ./run_py.sh (sha256 a0112409...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src bash scripts/run_with_exit_code.sh logs/exit_code -- /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_f3_counterfactual.py run --source-root /home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2 --release configs/capsprom_f3_counterfactual_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/capsprom_f3_counterfactual_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "capsprom-f3-counterfactual-v1",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_py.log",
+      "notes": "R-749, R-779. F3 counterfactual: the equivalence check (seed 42 post_add-b1 s47 C. pneumoniae retrained from scratch with F3, first 17 epochs matched to 1e-6) and then the 16 collapsed residual v2 fits resumed from their latest checkpoints with patience_floor_mcc 0.05 to epoch 50 (at most 444 epochs). Contract d568b777..., release 34088908... (authorized R-779, \"pode aprova-la e lanca-la quando for possivel\"). Code 8f1ab85 as an LF git archive, 1,354 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). No data sent: the two identities training files are read in place from the residual v2 run folder (read only), matched to the materialization record. CPU dry check passed (logs/dry_check_cpu.py c38be69a..., logs/dry_check_cpu.txt: 4 files, 16 states pinned and rebuilt, release accepted). Waiting: the GPU is held by sparse-capsprom-search-study-v1 (PID 6214); the waiter logs/wait_f3.sh (PID 8539, started 2026-12-07T10:13:57Z, log logs/wait_f3.log) starts run_py.sh once nvidia-smi shows no compute app on two checks a minute apart and the GPU dry check (logs/gpu_check_f3.py 888e5db6...) passes. remote_process_id is the waiter until the start. No boot-time resume: after a host stop the waiter or run_py.sh is started again by hand.",
+      "remote_process_id": 8539,
+      "result_paths": [
+        "outputs/capsprom_f3_counterfactual_v1/",
+        "outputs/capsprom_f3_counterfactual_v1/mlflow.db"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-07T10:13:57Z",
+      "status": "running",
+      "working_directory": "/home/lauro/capsprom_runs/capsprom_f3_counterfactual_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-07T09:55:00Z"
+  "updated_at_utc": "2026-12-07T10:20:00Z"
 }
