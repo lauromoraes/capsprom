@@ -18901,3 +18901,20 @@ The contract's pending list keeps only the bounded release.
 - **Next.** Code snapshot, data copy and dry check on homegpu01; the launch waits until the
   PGCaps trio pilot frees the GPU, then a registry entry.
 - **State.** No contract, dataset or split changed. No test partition was read.
+
+## R-816 · 2026-12-07 · bn_branch rate pilot (residual pilot v3): queued on homegpu01
+
+- **Run folder.** `/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v3`. Code
+  a01a222 (R-815) sent as an LF git archive; 1,391 files verified by SHA-256
+  (`logs/snapshot_sha256.txt`, `SNAPSHOT_COMMIT`). The six trio files were copied on the host
+  from the residual pilot v2 run folder; all six match the materialization record. No test file.
+- **Dry check (no training).** `logs/dry_check.py` (`cd280d93…`), output
+  `logs/dry_check.txt`: the archived `capsprom` is imported, the contract (`05c3382d…`) and
+  release (`97f776e0…`) are accepted, the data match, `run` refuses without a release, and
+  CUDA sees the GTX 1080.
+- **Queued.** The GPU is held by the PGCaps trio pilot (PID 12625). The waiter
+  `logs/wait_rp3.sh` (`4e2f0ef6…`, PID 14038, started 2026-12-07T20:30:54Z) starts
+  `logs/run_rp3.sh` (`5b5fcf24…`) once `nvidia-smi` shows no compute app on two checks a
+  minute apart. No other waiter was on the host. Registry entry
+  `capsprom-global-recon-residual-pilot-v3`, status `queued`.
+- **State.** No contract, dataset or split changed. No test partition was read.
