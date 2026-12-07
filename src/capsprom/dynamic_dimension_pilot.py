@@ -250,7 +250,7 @@ def checkpoint_measures(model, sequences: list[str], batch: int = 512) -> dict[s
     handle = layer.register_forward_pre_hook(lambda module, args: seen.append(args[0].detach()))
     try:
         with torch.no_grad():
-            outputs = [model(encode_one_hot(sequences[s : s + batch], model.config.sequence_length)).capsules
+            outputs = [model(encode_one_hot(sequences[s : s + batch], model.config.sequence_length).to(layer.weight.device)).capsules
                        for s in range(0, len(sequences), batch)]  # fmt: skip
     finally:
         handle.remove()
@@ -274,7 +274,7 @@ def checkpoint_measures(model, sequences: list[str], batch: int = 512) -> dict[s
         return float((-(c * c.clamp_min(1e-12).log()).sum(-1) / math.log(classes)).mean())
 
     primary_lengths = torch.linalg.vector_norm(primary, dim=-1)
-    quantiles = torch.quantile(primary_lengths.flatten()[:1_000_000], torch.tensor([0.1, 0.5, 0.9]))
+    quantiles = torch.quantile(primary_lengths.flatten()[:1_000_000], torch.tensor([0.1, 0.5, 0.9], device=primary_lengths.device))
     return {
         "rows": len(sequences),
         **{f"class{j}": {"pre_squash_norm_median": float(pre[:, j].median()),
@@ -292,7 +292,7 @@ def checkpoint_measures(model, sequences: list[str], batch: int = 512) -> dict[s
 
 def measure(pilot: PilotQ, root: Path, plan: Mapping[str, Any], output_dir: Path, *,
             fit_factory: Callable[..., Any] = make_dd_fit, device: str = "cpu") -> dict[str, int]:  # fmt: skip
-    """Write `measures.json` (best and final checkpoint) in each completed fold job that lacks one."""
+    """Write `measures.json` (best and final checkpoint) in each completed fold job that lacks one, on `device`."""
 
     import torch
 
@@ -319,9 +319,9 @@ def measure(pilot: PilotQ, root: Path, plan: Mapping[str, Any], output_dir: Path
             report = {}
             for name, path in (("best", settings.checkpoint_path), ("final", _latest_checkpoint_path(settings.checkpoint_path))):
                 model = build_neural_model(settings)
-                checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+                checkpoint = torch.load(path, map_location=device, weights_only=False)
                 model.load_state_dict(checkpoint["model_state"])
-                model.eval()
+                model.to(device).eval()
                 report[name] = {"epoch": int(checkpoint["epoch"]), **checkpoint_measures(model, sequences)}
             write_json_atomic(job / "measures.json", report)
             written += 1
