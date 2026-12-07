@@ -83,6 +83,28 @@ def dna_bert_kmer_text(sequence: str, k: int = 6) -> str:
     return " ".join(kmers)
 
 
+def token_embeddings(sequences, tokenizer, model, *, k: int = 6, batch_size: int = 256, device: str = "cpu"):
+    """Last hidden state of every k-mer token, `[CLS]` and `[SEP]` dropped: float32 [N, L - k + 1, H].
+
+    Every sequence must give the same number of tokens (no padding), or this raises."""
+
+    import numpy as np
+    import torch
+
+    texts = [dna_bert_kmer_text(sequence, k) for sequence in sequences]
+    blocks = []
+    for start in range(0, len(texts), batch_size):
+        encoded = tokenizer(texts[start : start + batch_size], return_tensors="pt", padding=False)
+        kmers = [len(sequence) - k + 1 for sequence in sequences[start : start + batch_size]]
+        if len(set(kmers)) != 1 or encoded["input_ids"].shape[1] != kmers[0] + 2:
+            raise ValueError("every sequence must give one token per k-mer plus [CLS] and [SEP]")
+        encoded = {key: value.to(device) for key, value in encoded.items()}
+        with torch.no_grad():
+            hidden = model(**encoded).last_hidden_state[:, 1:-1, :]
+        blocks.append(hidden.float().cpu().numpy())
+    return np.concatenate(blocks).astype(np.float32, copy=False)
+
+
 class DnaBertEncoder:
     """Encode DNA sequences with a DNABERT-style Hugging Face model."""
 

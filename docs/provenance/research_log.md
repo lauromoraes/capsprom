@@ -18790,3 +18790,15 @@ The contract's pending list keeps only the bounded release.
   needed.
 - **Glossary.** Row added.
 - **State.** No contract, release, dataset, split or run changed. No test partition was read.
+
+## R-810 · 2026-12-07 · Frozen-encoder capsule head pilot: runner and tests
+
+- **Request (project owner, 2026-12-07, "Yes, implement it").** The code of the approved contract (R-808).
+- **Code.**
+  - `src/capsprom/features/dna_bert.py`: `token_embeddings` returns the last hidden state of every k-mer token with `[CLS]` and `[SEP]` dropped, float32 [N, 76, 768], and refuses a batch whose sequences do not give one token per k-mer plus the two special tokens (no padding).
+  - `src/capsprom/models/frozen_encoder_heads.py`: `linear_probe`, `cnn_head` and `capsule_head`, with 769, 2,033,921 and 2,048,256 parameters as in the contract; the primary convolution is built first, so the same seed gives `cnn_head` and `capsule_head` the same initial weights. The capsule head reuses CapsProm's routing layer and margin loss, with F1.
+  - `src/capsprom/frozen_encoder_pilot.py` and `scripts/run_frozen_encoder_pilot.py` (extract, run, readout, diagnose). The runner refuses any contract but the approved one (sha256 930d4c90…) and any extraction or training without a release. Extraction checks the five encoder files against the register (section 6.1), runs two passes over the first batch and requires them bit-identical, checks shape and finiteness, and writes one cache and manifest per dataset atomically. A fit trains on folds 1 to 4 and keeps the epoch of best fold-0 validation MCC (lower loss on a tie), with patience 15 counted only once the best MCC reaches 0.05 (F3); the plan is rewritten after each fit, linear_probe first. `decide` applies R3 then R1 (δ = 0.01 on two of three datasets, none below −δ, no extra collapses), with R4 and, from the primary-scale pilot's returned plans, R2.
+- **Checks.** `tests/test_frozen_encoder_pilot.py` (13 tests: pins and parameter counts against the contract, head shapes and shared initialization, token handling, release and register gates, fold use, determinism, F3, plan order, R1 to R3, diagnostic rows). `make check-remote` on bioserver04: ruff clean, 1542 passed, 64 skipped.
+- **The approved contract is unchanged**, so its `code:` field still says none; the code is recorded here.
+- **Next.** A bounded release for homegpu01 (data check, dry check), then extraction and the 27 fits.
+- **State.** No dataset, split, contract, release or run changed. No test partition was read.
