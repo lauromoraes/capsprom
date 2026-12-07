@@ -5,26 +5,29 @@
 # and compared paired by (dataset, seed). Both searches have returned; their locks, trials, and
 # parameter counts are copied from the two lock records, and no refit has run. The arm letters
 # keep the code of the T0 readout (src/capsprom/dimension_readout.py, R-650): D is the lock under
-# readout, E its comparator. Training and test gates closed; the owner decisions R1 to R5 are open.
+# readout, E its comparator. The owner approved R1 to R5 (R-817); training and test gates closed.
 # tests/test_sparse_capsprom_search_readout_v1.py checks the pins and the rules.
 contract:
   name: sparse-capsprom-search-readout-v1
-  version: 0.2.0
-  status: draft_awaiting_owner_design_approval
+  version: 0.3.0
+  status: draft_design_approved_execution_blocked
   drafted_on: '2026-12-07'
-  research_log: R-694, R-695, R-783
+  design_approved_on: '2026-12-07'
+  approved_by: project_owner
+  approval_log: R-817
+  research_log: R-694, R-695, R-783, R-793, R-795, R-817
   specification: the readout block of the study contract; specs/sparse_capsprom_proposal.md (section 9a, stage 3)
   confirmatory_use_enabled: false
   state_file: none
   purpose: >-
     exploratory screen; does the T3 lock of the stage 3 search stay within delta of the T0
     dimension lock on inner-fold validation MCC, and with how many trainable parameters
-  owner_decisions:  # proposed; the owner approves or changes each
+  owner_decisions:  # approved by the owner (R-817)
     R1: >-
       host; homegpu01 in the stage 3 run folder, whose training files were copied from pilot W and
       checked against the materialization record (release v2, R-764), and whose search ledgers sit
       beside them (owner choice, 2026-12-07, R-795). The CNNProm E. coli rows there need an owner
-      extension of RegulonDB rule 3 to this readout before any release
+      extension of RegulonDB rule 3 to this readout, granted (R-817)
     R2: reading; the primary estimate and parsimony reading of the study contract, with the screen summary of the T0 readout (below); no promotion
     R3: degenerate fits; the M-20f rate per arm in the refit, next to every MCC and never a selection rule; the rate per (d_in, d_out) cell of the stage 3 search is already reported (zero in every cell, R-783) and is repeated from the ledgers in the run folder
     R4: norms; the class-capsule length and saturated share at each fold job's best checkpoint, as in pilot Y (threshold 0.95), descriptive. The support measures of pilots T and stage 2, also listed in the study contract, need code this runner lacks and are left out (alternative - add them)
@@ -76,7 +79,7 @@ design:
     device: cuda
     hosts: homegpu01 only, environment /home/lauro/.conda/envs/capsprom-py313 (torch 2.13.0+cu126), as the stage 3 search (R1)
     run_folder: /home/lauro/capsprom_runs/sparse_capsprom_search_study_v1, whose six training files passed check_materialized and are the files of both searches
-    regulondb_limit: only the CNNProm E. coli training-partition rows already in that run folder, under an owner extension of rule 3 to this readout (pending), never an acquired RegulonDB file
+    regulondb_limit: only the CNNProm E. coli training-partition rows already in that run folder, under the owner's extension of rule 3 to this readout (R-817), never an acquired RegulonDB file
     gpu_sharing: never with another run on the same GPU
 
 parameter_counts:  # trainable parameters from EfficientSearchSpace.parameter_count, as in both lock records
@@ -116,11 +119,9 @@ reading:  # nothing here is a promotion
 code_needed: []  # src/capsprom/dimension_readout.py and scripts/run_dimension_readout.py --config this file; identical() returns false for two models (this draft)
 
 pending:
-  - owner approval of R1 to R5
-  - an owner extension of RegulonDB rule 3 to this readout on homegpu01 (docs/regulondb_license_compliance.md)
   - an owner-authorized bounded release naming the commit and the host snapshot
 
 execution_gates:
-  owner_design_approval: false
+  owner_design_approval: true
   training_enabled: false
   test_evaluation_enabled: false

@@ -26,5 +26,5 @@ def test_the_rules_are_those_of_the_study_readout_block() -> None:
     assert config["design"]["fits"] == 90 and "seeds 42, 43, 44" in study["readout"]["refit"]
     assert config["reading"]["delta_mcc"] == 0.01 and "within 0.01" in study["lock"]["rule"]
     assert config["design"]["host"]["hosts"].startswith("homegpu01")  # R1, owner choice
-    assert config["execution_gates"] == {"owner_design_approval": False, "training_enabled": False,
+    assert config["execution_gates"] == {"owner_design_approval": True, "training_enabled": False,
                                          "test_evaluation_enabled": False}

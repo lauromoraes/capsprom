@@ -18918,3 +18918,12 @@ The contract's pending list keeps only the bounded release.
   minute apart. No other waiter was on the host. Registry entry
   `capsprom-global-recon-residual-pilot-v3`, status `queued`.
 - **State.** No contract, dataset or split changed. No test partition was read.
+
+## R-817 · 2026-12-07 · Content-pooling stage 3 readout: design approved, RegulonDB rule 3 extended
+
+- **Request (project owner, 2026-12-07, "Approve and extend").** The owner approved decisions R1 to R5 of the readout as drafted (R-793) with the host homegpu01 (R-795), and extended RegulonDB rule 3 to this readout.
+- **Contract.** `configs/sparse_capsprom_search_readout_v1.yaml` v0.3.0 (`ecc4e9d8…`), status draft_design_approved_execution_blocked, `owner_design_approval` true; training and test gates closed.
+- **RegulonDB.** `docs/regulondb_license_compliance.md` rule 3: the extension covers, on the same terms as R-764, the CNNProm *E. coli* training-partition rows already in the stage 3 run folder on homegpu01, for this readout only; no acquired file goes there.
+- **Test.** `tests/test_sparse_capsprom_search_readout_v1.py` pins the approved gates; 16 passed on bioserver04 with the dimension-readout and RegulonDB tests, ruff clean on `src` and the test.
+- **Next.** A bounded release for homegpu01 naming the commit and the host snapshot, then the owner's authorization.
+- **State.** No run, release, dataset, or split changed; nothing sent to a host. No test partition was read.
