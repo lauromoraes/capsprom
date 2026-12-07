@@ -2135,7 +2135,7 @@
       "job_id": "capsprom-g3-local-final-v3-final",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_final.log",
-      "notes": "R-759, R-762, R-763. G3 refit v3 final fits (strategy A, F1, twice the lock rate, SB2), 360 fits, release f31c8c22... (authorized R-762). Code a4980fb as an LF git archive (8beb3e46...), 1,344 files hashed (snapshot.sha256; the 1e294b7 list kept as snapshot_1e294b7.sha256), extracted over the epoch run folder; training code differs from 1e294b7 only by options off by default (R-762). Data and ledgers re-verified against copied.sha256; the three pinned readouts match. Plan state f2193086... unchanged. Dry check passed (logs/dry_check_final.txt): load_final_stage with ledgers checked, the release opens final_fits_enabled and refuses epoch_selection_enabled, the command without --release is refused. Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_g3f.sh (2a52b6af..., started 2026-12-07T02:07:06Z, PID 55818, boot-time resume row chain-g3f, backup resume_jobs.tsv.bak-chain-g3f; log ops/chain_g3f.log): it waits for chain_z (pilot Z) to exit 0, then for chain_s3 while its waiter is alive, then for a free RTX 3060 and the plan hash, adds the resume row capsprom-g3-local-final-v3-final and starts the launcher; any non-zero exit stops it. The finished epoch-stage resume row was removed. started_at_utc and remote_process_id are filled when the waiter starts the job.",
+      "notes": "R-759, R-762, R-763. G3 refit v3 final fits (strategy A, F1, twice the lock rate, SB2), 360 fits, release f31c8c22... (authorized R-762). Code a4980fb as an LF git archive (8beb3e46...), 1,344 files hashed (snapshot.sha256; the 1e294b7 list kept as snapshot_1e294b7.sha256), extracted over the epoch run folder; training code differs from 1e294b7 only by options off by default (R-762). Data and ledgers re-verified against copied.sha256; the three pinned readouts match. Plan state f2193086... unchanged. Dry check passed (logs/dry_check_final.txt): load_final_stage with ledgers checked, the release opens final_fits_enabled and refuses epoch_selection_enabled, the command without --release is refused. Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_g3f.sh (2a52b6af..., started 2026-12-07T02:07:06Z, PID 55818, boot-time resume row chain-g3f, backup resume_jobs.tsv.bak-chain-g3f; log ops/chain_g3f.log): it waits for chain_z (pilot Z) to exit 0, then for chain_s3 while its waiter is alive, then for a free RTX 3060 and the plan hash, adds the resume row capsprom-g3-local-final-v3-final and starts the launcher; any non-zero exit stops it. The finished epoch-stage resume row was removed. started_at_utc and remote_process_id are filled when the waiter starts the job. Started by chain_g3f at 2026-12-07T03:14:06Z after chain_z exited 0; chain_s3 had been stopped (stage 3 moved to homegpu01, R-760), so it was not waited for. Completed (R-772): exit code 0 at 04:31:06Z after 1 h 17 min; 360 of 360 final fits completed_final_fit_training, one attempt each, epochs trained equal to the selected epochs, every fit with class_bias learned and vote_scaling inverse_sqrt. plan_state.json (f391dbd6...), mlflow.db (b96fb480...), run_final.log, the dry check and the 360 final state files returned to outputs/remote_snapshots/capsprom_g3_local_final_v3/ and hash-matched against logs/FINAL_RETURN_SHA256SUMS; the 720 final checkpoints (6.4 GB) and fold checkpoints stay on the host. The python PID was not recorded.",
       "remote_process_id": null,
       "result_paths": [
         "outputs/capsprom_g3_local_final_v3/plan_state.json",
@@ -2143,9 +2143,12 @@
         "outputs/capsprom_g3_local_final_v3/mlflow.db"
       ],
       "server": "bioserver03",
-      "started_at_utc": null,
-      "status": "queued",
-      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3"
+      "started_at_utc": "2026-12-07T03:14:06Z",
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-07T04:31:06Z",
+      "integrity_status": "360_of_360_final_fits_and_365_returned_files_sha256_matched"
     },
     {
       "checkpoint_paths": [
