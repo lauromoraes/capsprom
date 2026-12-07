@@ -1,0 +1,88 @@
+# Training release for configs/capsprom_f3_counterfactual_v1.yaml version 0.1.0 (F3 counterfactual
+# on homegpu01; logs R-749, R-779). It opens only training_enabled of that contract, through
+# scripts/run_f3_counterfactual.py run --release <this file>. Authorized (R-779).
+release:
+  name: capsprom-f3-counterfactual-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-07'
+  authorization_source: explicit_owner_instruction "pode aprová-la e lançá-la quando for possível" (R-779)
+  drafted_on: '2026-12-07'
+  research_log: R-779
+
+scope:
+  contract: configs/capsprom_f3_counterfactual_v1.yaml
+  contract_sha256: d568b777e33d83d6b6c7fd1f9bd4b71bbf45afdfba4c4b6498da160c22a77526
+  precedent: configs/capsprom_global_recon_residual_pilot_v2.yaml
+  precedent_sha256: abfa2265e6f11b574e4208e0aa6b1402961b6041f85a5c1916b9ce356512fc1d
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  code_commit: 10921d4  # the runner and its test; the snapshot sent is the commit that authorizes this release
+  stage: the counterfactual only; validation of inner fold 0, no test evaluation; it reports, the owner decides
+  fits: >-
+    the 16 collapsed residual v2 fits pinned in the contract (15 on C. pneumoniae, 1 on
+    S. typhimurium), each resumed from its latest checkpoint with patience_floor_mcc 0.05 and
+    the stale counter at 0, up to epoch 50
+  equivalence_check: >-
+    first, the shortest fit (seed 42, post_add-b1, s47, C. pneumoniae) retrained from scratch with
+    F3; its first 17 epochs must match the returned history to 1e-6, or nothing is resumed and
+    the owner is told
+  maximum_epochs: 444 (at most 394 resumed epochs and at most 50 for the check)
+  host: homegpu01 (GTX 1080, 8 GB), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  source_run_folder: >-
+    /home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2 (code aba7361), read only:
+    the 16 state files, their best.pt and best.latest.pt, and the training file and fold manifest
+    of the two identities, which match the materialization record (checked 2026-12-07)
+  run_folder: /home/lauro/capsprom_runs/capsprom_f3_counterfactual_v1
+  output: >-
+    outputs/capsprom_f3_counterfactual_v1 inside the run folder: progress.json, equivalence/ and
+    resumed/ with one state.json and its checkpoints per fit, and the MLflow store mlflow.db
+  start_condition: >-
+    the homegpu01 GPU is held by the content-pooling stage 3 search (sparse-capsprom-search-study-v1,
+    PID 6214) at authorization. A waiter starts the run once nvidia-smi shows no compute app and
+    the GPU dry check passes; it never shares the GPU with another run
+  estimated_gpu_time: under 30 min, rough (about 34 s per 50-epoch fit on C. pneumoniae in the residual v2 run)
+  memory: the same models at batch 32 as the residual v2 run on this GPU; the GPU dry check measures one step of each
+
+transfer:
+  rule: >-
+    No data file is sent. The runner reads the two identities' training rows in place from the
+    source run folder on the same host, after checking their SHA-256 against the materialization
+    record. No test file, records.csv, build manifest, or acquired file is read. The two
+    identities hold no RegulonDB-derived rows.
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host, without training: the contract loads (hash above, pins, the residual v2
+    contract), the 4 files match the record, the 16 source states match their pins and the
+    current code rebuilds their contracts, run refuses to start without a release and accepts
+    this one; then, by the waiter once the GPU is free, CUDA sees the GTX 1080 and one training
+    step of each of the 16 fit models stays below 90 % of the card.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (homegpu01 worker)
+  launcher: setsid nohup through scripts/run_with_exit_code.sh, which writes the exit code atomically to logs/exit_code
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_f3_counterfactual.py run --source-root /home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2 --release configs/capsprom_f3_counterfactual_v1_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written when the waiter starts
+  resume: progress.json rewritten atomically after each fit and the trainer's state after each epoch; a stopped run resumes with the same command, and a completed or failed fit is never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, progress.json with the equivalence check and 16 fits completed or failed (or the check alone if it fails), and their hashes checked on return
+
+retention:
+  host_outputs: progress.json, the state files and checkpoints, and the MLflow store, in the run folder
+  checkpoints: stay on the host until the readout has run (it reads the original and the new best checkpoints)
+  returned_to_workstation: progress.json, the state files, the MLflow store, and the readout output, checksum-verified; checkpoints stay on the host
+  source_run_folder: untouched
+
+analysis_after_return: >-
+  scripts/run_f3_counterfactual.py readout on the host (CPU, it needs the checkpoints and 256
+  fold-0 rows per identity), with the readout and decision rule fixed in the contract. The
+  result goes to the owner next to R-754; nothing here reads a test partition.
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false
