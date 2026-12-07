@@ -100,7 +100,7 @@ Beside the arms, not rerun here: the CapsProm lock on the same datasets and seed
   pilot rule (`specs/consolidation_pilot_proposal.md`, δ = 0.01): at least +δ on two of the
   three datasets, none below −δ, and no more collapses than `cnn_head`.
 - **R2, representation.** `capsule_head` against the CapsProm lock on the same pairs.
-  Descriptive only: the encoder brings human-genome pretraining and about 110M frozen
+  Descriptive only: the encoder brings human-genome pretraining and about 89 M frozen
   parameters that the lock does not have (section 2).
 - **R3, floor.** `cnn_head` and `capsule_head` against `linear_probe`. If neither beats the
   probe, the frozen embeddings already carry what the heads can use, and R1 is reported but
@@ -114,14 +114,25 @@ Beside the arms, not rerun here: the CapsProm lock on the same datasets and seed
 
 - **Host.** homegpu01, for extraction and head training. bioserver04 is excluded: the
   trio's rows are RegulonDB-derived.
-- **Order.** After M-2 is decided, and after a dry run loads DNABERT-6 with `transformers`
-  on Python 3.13 and checks that 81-nt windows give 76 tokens. DNABERT-6 is a standard BERT,
-  so the Triton risk of DNABERT-2 does not apply.
-- **Cost (estimate, not measured).**
-  - **Extraction.** The trio has about 13,200 rows (642 + 1,570 + 10,972). One forward pass
-    of about 110 M parameters over 78 tokens is about 17 GFLOP per sequence, about
-    225 TFLOP in all: a few minutes on the GTX 1080, plus model loading. The cache is about
-    3.1 GB in fp32 (76 × 768 per row), or 1.5 GB in fp16.
+- **Order.** After M-2 is decided.
+- **Dry run (done 2026-12-07, homegpu01, synthetic windows only).** `transformers` 5.14.1,
+  `torch` 2.13.0+cu126 on the GTX 1080, Python 3.13. DNABERT-6 is a standard BERT, so the
+  Triton risk of DNABERT-2 does not apply.
+  - **Tokens.** Every one of 2,003 synthetic 81-nt windows gives 78 tokens, 76 6-mers plus
+    `[CLS]` and `[SEP]`, with no `[UNK]`. The tokenizer needs the k-mers split by spaces, as
+    `src/capsprom/features/dna_bert.py` does; an unsplit window gives 3 tokens.
+  - **Weights.** `AutoModel` loads 89,190,912 parameters in 10 s (686 MB in the Hugging Face
+    cache). The only unused keys are the masked-language-model head (`cls.predictions.*`),
+    as expected for an encoder.
+  - **Extraction.** 4,096 random windows, batches of 256: output 76 × 768 per row, all
+    finite, 186 rows/s in fp32 with a 1.1 GB peak on the GPU. fp16 is no faster on this
+    Pascal card (179 rows/s) and differs from fp32 by up to 0.13 against a standard
+    deviation of 0.99, so extraction runs in fp32.
+  - **Determinism.** Two passes over the same batch give bit-identical outputs.
+- **Cost.**
+  - **Extraction (measured rate).** The trio has about 13,200 rows (642 + 1,570 + 10,972):
+    about 71 s at 186 rows/s, plus model loading. The cache is about 3.1 GB in fp32
+    (76 × 768 per row).
   - **Heads.** The primary convolution over 34 positions is about 60 M multiply-adds per
     sequence, against about 20 M for a whole lock fit (stem and primary convolution over 33
     positions). So each `cnn_head` or `capsule_head` fit costs about three lock fits in
