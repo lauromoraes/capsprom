@@ -191,6 +191,14 @@ Without the refresh step the shared index keeps the pre-commit blobs of those
 paths and stages them as a revert of the commit, which the next plain
 `git commit` from any session would publish.
 
+Reading a stale index: when the shared index stages the deletion of files that
+a recent commit added, or the pre-commit blob of files it changed, that is this
+residue and not another session's work. The two cannot be told apart by
+comparing the staged blob with `HEAD`, because the residue is exactly the parent
+commit's blob. Clear it with `git reset -q HEAD -- <the committed paths>`, which
+leaves the worktree untouched. Three commits made by hand on 2026-12-06 left
+such residue (`1f4ed39`, `7e5a0ab`, `9a24018`).
+
 Never `git add -A`, never a bare `git commit`, and never stash, reset or switch
 branches in this checkout.
 
