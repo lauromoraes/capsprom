@@ -2223,6 +2223,24 @@
       "exit_code": 0,
       "finished_at_utc": "2026-12-07T12:38:52Z",
       "last_checked_at_utc": "2026-12-07T15:35:00Z"
+    },
+    {
+      "command": "./run_j.sh (sha256 4ac19ebd...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_modeling_pilot_j.py run --release configs/modeling_pilot_j_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/modeling_pilot_j_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "modeling-pilot-j-v1",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "R-785 to R-788, R-792, R-794. Pilot J (primary kernel 5 at the G3 refit v3 inner folds, six datasets, seeds 13, 29, 71), contract 9fdad626..., release df99f8ae... (authorized R-794). Code 947aa6f as an LF git archive (4c3b7e15...), 1,366 files verified (snapshot.sha256, SNAPSHOT_COMMIT). Training files and the G3 study search ledgers linked read only from /mnt/nupeb/dprom/capsprom_g3_local_final_v3 (its copied.sha256 rechecked); the v3 plan (f391dbd6...) and the three pinned readouts (F1 rate 04ebc213..., stem df0633e7..., symmetry 5df7a9b9...) copied and matched. Dry check passed (logs/dry_check.txt, 2026-12-07T15:37:48Z): load_pilot with the pins, 90 anchor jobs, the release opens training, prepare wrote the plan (18 units; check CDBProm K. pneumoniae seed 13 fold 0, expected best epoch 9, MCC 0.9112903666734768), run refused without a release, 7 pilot J tests passed on the host. Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_j.sh (b907b3f3..., started 2026-12-07T15:38:19Z, PID 69847, boot-time resume row chain-j, backup resume_jobs.tsv.bak-chain-j; log ops/chain_j.log): it waits for chain_dd (dynamic-routing capsule dimension pilot) to exit with code zero, then for a free RTX 3060, and starts run_j.sh; a non-zero chain_dd exit stops it. Queue set by the monitor session on the owner request to speed up the jobs: dd -> pilot J (the G3 v3 test not queued). started_at_utc and remote_process_id are filled when the waiter starts the job. Exit code of the waiter: ops/chain_j.exit.",
+      "result_paths": [
+        "outputs/modeling_pilot_j_v1/plan_state.json",
+        "outputs/modeling_pilot_j_v1/check/seed-13/jobs/<config>/<dataset>/fold-0/",
+        "outputs/modeling_pilot_j_v1/units/J1/seed-<seed>/jobs/<config>/<dataset>/fold-<k>/",
+        "outputs/modeling_pilot_j_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "status": "queued",
+      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_j_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
