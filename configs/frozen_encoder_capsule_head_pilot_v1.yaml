@@ -1,0 +1,132 @@
+# Frozen-encoder capsule head pilot: does a capsule head add anything over a convolutional head
+# of the same size when both read the same frozen DNABERT-6 token embeddings, on the recon pilot
+# trio, fold 0, three seeds (specs/pretrained_encoder_capsule_head_proposal.md). Exploratory: it
+# reads no test partition and selects nothing. Drafted, not approved: nothing runs.
+contract:
+  name: frozen-encoder-capsule-head-pilot-v1
+  version: 0.1.0
+  status: drafted
+  drafted_on: '2026-12-07'
+  research_log: R-789 (proposal), R-799 (DNABERT-6 dry run), R-804 and R-805 (M-2 decided, tier B)
+  role: exploratory_architecture_pilot
+  confirmatory_use_enabled: false
+  state_file: none
+  why: >-
+    attention was tried in CapsProm only inside the routing (pilots Q, S and T), where it never
+    became active. A pretrained transformer before the capsules was not tested. Holding the
+    encoder frozen and shared isolates the head: any difference between arms comes from the
+    capsule machinery, not from pretraining
+
+inputs:
+  proposal: specs/pretrained_encoder_capsule_head_proposal.md
+  proposal_sha256: 1d6256eb9f12ca995d038917628aa9de2e1047b5e7dd50869cd65b219ee679ff
+  pretrained_weights_decision: specs/external_baselines_proposal.md, section 9a (M-2, R-805)
+  pretrained_weights_decision_sha256: fa8ac71731124c40f88044af16184972044c60ec0e43b49035ab3c6c80554623
+  external_resource_register: docs/external_resource_leakage_finding.md, section 6.1 (cf49c83)
+  external_resource_register_sha256: a8a751df29a51ddea16f694031526881380d42d4873e0143ecf056d6011112ae
+  pretrained_weights_tier: B  # label-free pretraining on another species' genome (hg38); no trio record can be in it
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  comparator_contract: configs/capsprom_primary_scale_pilot_v1.yaml
+  comparator_contract_sha256: 6abf4c6872c3d61bb59c617919543298ce6034ef803ca0eb984ac317c3ccc206
+  comparator_readout: outputs/remote_snapshots/capsprom_primary_scale_pilot_v1/readout/readout.json
+  comparator_readout_sha256: 82218a257d679f872fe34fca5e3343be468a13b275d006c0578beb5c3a5fc5ae
+  partitions: inner folds of train(D) under the training contract; test partitions never read or embedded
+
+encoder:
+  model: zhihan1996/DNA_bert_6
+  revision: c56e67ea5827e0ddc67ef059addcf71569b1216e  # the revision cached on homegpu01; file hashes in docs/external_resource_leakage_finding.md section 6.1
+  revision_check: extraction stops unless the five files match the register's sha256; they are copied into the extraction manifest
+  license: none declared on the model card (register 6.1)
+  parameters: 89190912  # R-799
+  frozen: true  # evaluation mode, no dropout, no gradient
+  tokenization: overlapping 6-mers split by spaces (src/capsprom/features/dna_bert.py:dna_bert_kmer_text)
+  tokens_per_window: 78  # 76 6-mers plus [CLS] and [SEP], measured on 2,003 synthetic windows (R-799)
+  layer: last hidden state
+  kept_tokens: the 76 6-mer tokens; [CLS] and [SEP] dropped
+  output_shape: [76, 768]
+  precision: fp32  # fp16 is no faster on the GTX 1080 and differs by up to 0.13 (R-799)
+  check: every embedding finite; two passes over the first batch bit-identical, else stop
+
+embedding_cache:
+  rows: every training row of train(D), folds 0 to 4, of the three identities; no test row
+  storage: run folder on homegpu01 only; never committed, never copied to bioserver04 or elsewhere
+  manifest: per dataset, row count, input file sha256, encoder revision and file hashes, cache file sha256
+  size_estimate: about 3.1 GB in fp32 for about 13,200 rows
+
+design:
+  datasets:  # the recon pilot trio, none RegulonDB-derived
+    - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3, training_rows: 642}
+    - {dataset_id: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3, training_rows: 1570}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3, training_rows: 10972}
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seeds: [42, 43, 44]
+  epoch_rule: maximum 50 epochs, patience 15; the score is the best fold-0 validation MCC at threshold 0.5; patience is not counted while the best validation MCC is below 0.05 (F3, R-756)
+  optimizer: Adam with no decay at 0.002 for every arm (twice the base rate 0.001, M-20 under F1); batch 32; no dropout
+  planned_fits: 27 (3 arms x 3 datasets x 3 seeds)
+  parameter_gap: 0.7 %  # capsule_head over cnn_head; checked again on the built models before any fit
+  pairing: (dataset, seed); the arms of a pair read the same cached embeddings and run on the same host; cnn_head and capsule_head start from the same primary-convolution weights
+  cost_estimate: extraction about 71 s at the measured 186 rows/s plus loading; heads about 54 one-hot CapsProm fit equivalents; not measured
+
+arms:
+  linear_probe:
+    head: mean of the 76 token embeddings, then one linear layer 768 -> 1
+    loss: binary cross-entropy
+    parameters: 769
+    role: floor
+  cnn_head:
+    head: primary convolution 768 -> 256 channels, kernel 9, stride 2 over the token axis; ReLU; global max pooling over the 34 positions; dense 256 -> 1024 with ReLU; dense 1024 -> 1
+    loss: binary cross-entropy
+    parameters: 2033921
+    role: non-capsule control, matched in size
+  capsule_head:
+    head: CapsPromConfig defaults without the stem (input_channels 768 over 76 positions), with primary capsules 32 x 8, kernel 9, stride 2 (34 positions, 1,088 capsules); squash; dynamic routing, 3 iterations, final_iteration gradient, to 2 class capsules of 16 dimensions; vote_scaling inverse_sqrt (F1)
+    decoder_mode: disabled
+    loss: margin loss only
+    parameters: 2048256
+    role: tested arm
+
+comparators:  # read, not rerun
+  b0: the one-hot CapsProm controls b0 of bases s20 and s47 in the primary-scale pilot, same datasets, fold 0 and seeds 42 to 44, run on bioserver03
+  ipro_mp_retrained: G4, if it has run by then; descriptive only
+
+readout:
+  fixed_before_any_score: true
+  collapse_mcc: 0.05
+  score: per arm, dataset and seed, the best fold-0 validation MCC; per arm and dataset, the mean over the three seeds
+  decision_rule:  # section 5 of the proposal
+    - "R3 first, floor: if neither cnn_head nor capsule_head exceeds linear_probe in seed-mean MCC on at least two of the three datasets, R1 is reported but not read, and the owner is told."
+    - "R1, capsule head: per dataset, the seed-mean difference capsule_head minus cnn_head. The capsule head adds something if the difference is at least +0.01 on two of the three datasets, none is below -0.01, and capsule_head has no more collapses than cnn_head. Otherwise, on this frozen representation, capsules add nothing over a convolutional head, and no fine-tuned capsule variant is proposed."
+    - "R2, representation, descriptive only: capsule_head against b0 of s20 and of s47 on the same (dataset, seed); hosts and pretraining differ, so no rule applies."
+    - "R4, collapse, descriptive: the count of fits with best validation MCC below 0.05 per arm and dataset."
+  reported:
+    - per arm and dataset, the seed-mean score, the best epoch, the epochs run and the wall time per fit
+    - the built parameter count of every arm
+    - for capsule_head, the class-capsule saturation share and the primary pre-squash norm at the best epoch, on 256 fold-0 rows fixed by seed 0 (src/capsprom/capsule_diagnostics.py)
+  scores_reported_as_performance: never
+
+execution:
+  host: homegpu01 (GTX 1080), environment capsprom-py313
+  device: cuda
+  regulondb_limit: the three identities hold no RegulonDB-derived rows
+  data: the training files and fold manifests of the three identities, hash-checked against the materialization record; no test file is copied
+  gpu: never at the same time as another run on the same GPU
+  output_root: outputs/frozen_encoder_capsule_head_pilot_v1
+  resume: extraction writes one cache file per dataset atomically and skips a dataset whose manifest hash matches; one plan per (seed, arm), rewritten atomically after each fit; completed or failed fits are never rerun
+  stage_order: extraction and its checks first; then linear_probe (9 fits); then cnn_head and capsule_head paired by (dataset, seed)
+
+code: none yet  # a per-token output (pooling none) in src/capsprom/features/dna_bert.py; the three heads; a runner and its tests
+
+pending:
+  - owner approval of this contract and of the proposal's questions 2, 3 and 6
+  - the code and its tests, then make check-remote
+  - a bounded release for homegpu01 with the data check and a dry check
+
+execution_gates:
+  owner_design_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false

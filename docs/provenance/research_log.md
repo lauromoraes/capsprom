@@ -18748,3 +18748,15 @@ The contract's pending list keeps only the bounded release.
   - The class layers that solve the task (C10 and the built-in class layer behind the shortcut) have, by construction, a bias per class and input capsule (`bias="position"`), that is, per absolute position; a weight that grows with position solves the order task. The test therefore does not show that they read relative spacing rather than absolute position. Max-pose routing with appended positions also receives absolute position. A test that moves the motif pair to positions not seen in training would separate the two.
   - The shortcut does not help the capsule class layer start: while it is on, the capsule layer stays near chance (0.500 at epoch 5, 0.725 at epoch 10), and after it is removed the layer learns in about three epochs and ends at the same accuracy. Max-pose routing without a shortcut learned as fast in R-703.
 - **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
+
+## R-807 · 2026-12-07 · Frozen-encoder capsule head pilot: contract drafted
+
+- **Request (project owner, 2026-12-07).** "Yes, draft it", after M-2 was decided (R-805) and the ablation (R-789) became tier B; then "Yes, commit".
+- **Contract.** `configs/frozen_encoder_capsule_head_pilot_v1.yaml`, status drafted, every gate closed. It pins the proposal, the M-2 decision, the external-resource register (cf49c83, section 6.1), the recon training contract and its materialization record, and the primary-scale pilot contract and readout.
+  - **Encoder.** `zhihan1996/DNA_bert_6` at revision c56e67ea, frozen, fp32, last hidden state; the 76 6-mer tokens kept, `[CLS]` and `[SEP]` dropped; extraction stops unless the five files match the register's hashes. The cache holds only training rows of folds 0 to 4, stays on homegpu01, and is never committed.
+  - **Arms.** `linear_probe` (769 parameters), `cnn_head` (2,033,921) and `capsule_head` (2,048,256, CapsPromConfig defaults with F1, no stem, no decoder); the counts were rechecked on bioserver04.
+  - **Design.** Recon pilot trio, training folds 1 to 4, validation fold 0, seeds 42 to 44, 27 fits on homegpu01; at most 50 epochs, patience 15, F3; Adam 0.002 for every arm.
+  - **Readout.** R3 (floor) first, then R1 under the pilot rule (δ = 0.01); R2 against the one-hot `b0` controls (s20, s47) of the primary-scale pilot and R4 (collapses) descriptive.
+- **Proposal changes.** `specs/pretrained_encoder_capsule_head_proposal.md`: M-2 answered; "the lock" made precise as the CapsPromConfig defaults, because the G3 locks were searched over a one-hot stem; fold 0 only, so the primary-scale `b0` scores serve R2 without a rerun (135 fits become 27); one rate for all arms; the host note corrected, since the trio holds no RegulonDB-derived rows. New question 6 (fold and rate) for the owner.
+- **Pending.** Owner approval of the contract and of the proposal's questions 2, 3 and 6; the code and its tests; a release for homegpu01.
+- **State.** No dataset, split, release or run changed. No test partition was read.

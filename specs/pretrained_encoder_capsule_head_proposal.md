@@ -5,10 +5,10 @@
 Drafted 2026-12-07 at the owner's request ("rascunhe a proposta da ablação DNABERT-2
 congelado com cápsulas"). It has no contract, code, or run. On 2026-12-07 the owner chose
 DNABERT-6 as the encoder ("Vamos usar DNABERT-6"), against the draft's recommendation of
-DNABERT-2. The ablation still depends on the open decision M-2
-(`specs/external_baselines_proposal.md`), which fixes the rule for label-free pretrained
-weights. Each other question of section 8 has a recommended answer for the owner to accept
-or change.
+DNABERT-2. M-2 was decided on 2026-12-07 (R-805): DNABERT-6 on the prokaryotic trio is
+tier B (label-free pretraining on another species' genome), so the ablation may go ahead.
+Contract drafted: `configs/frozen_encoder_capsule_head_pilot_v1.yaml`. Each other question
+of section 8 has a recommended answer for the owner to accept or change.
 
 ## 1. Question
 
@@ -55,15 +55,20 @@ per-token output is the one change it needs.
 | Arm | Head |
 | --- | --- |
 | `linear_probe` | Mean of the token embeddings, then one linear layer. The floor. |
-| `cnn_head` | The primary convolution of the CapsProm lock over the token axis, ReLU, global max pooling, one hidden dense layer of 1,024 units with ReLU, one dense output. |
-| `capsule_head` | The CapsProm lock with its stem and its decoder removed (`decoder_mode: disabled`): the same primary convolution, squash, dynamic routing to two class capsules, margin loss only. |
+| `cnn_head` | The primary convolution of the original CapsProm over the token axis, ReLU, global max pooling, one hidden dense layer of 1,024 units with ReLU, one dense output. |
+| `capsule_head` | The original CapsProm with its stem and its decoder removed (`decoder_mode: disabled`): the same primary convolution, squash, dynamic routing to two class capsules, margin loss only. |
+
+"Original CapsProm" means the defaults of `CapsPromConfig` (`src/capsprom/models/capsprom.py`),
+with F1 (`vote_scaling: inverse_sqrt`, M-20). It is not a per-dataset G3 lock: those were
+searched over a one-hot stem, so their primary layer does not transfer to 768-dimensional
+inputs.
 
 `cnn_head` and `capsule_head` share the primary convolution and differ only in what follows
 it, so they differ in the capsule machinery alone. The decoder is off because reconstructing
 the one-hot window from frozen embeddings is a different task, and its 874 k parameters
 (32 → 512 → 1,024 → 324) would leave the heads about 50 % apart.
 
-Parameter counts, at the lock's defaults (32 primary channels × 8 dimensions, kernel 9,
+Parameter counts, at those defaults (32 primary channels × 8 dimensions, kernel 9,
 stride 2, two class capsules of 16 dimensions) over 76 tokens, which leave 34 primary
 positions:
 
@@ -76,22 +81,25 @@ positions:
 The two totals are 0.7 % apart. Without the hidden layer, `cnn_head` would have 1,769,985
 parameters, 14 % fewer than `capsule_head`, so the hidden layer is what matches them.
 
-Beside the arms, not rerun here: the CapsProm lock on the same datasets and seeds, and
-`ipro_mp_retrained` if G4 has run by then.
+Beside the arms, not rerun here: the one-hot CapsProm controls `b0` of bases s20 and s47
+from the primary-scale pilot, on the same trio, fold and seeds; and `ipro_mp_retrained` if
+G4 has run by then.
 
 ## 4. Data and training
 
-- **Datasets.** The recon pilot trio, as in the recent pilots; local setting, inner folds of
-  the active manifests.
+- **Datasets.** The recon pilot trio, as in the recent pilots, under
+  `configs/prokaryotic_recon_training_v1.yaml`: training folds 1 to 4, validation fold 0,
+  as in the primary-scale pilot, so that its `b0` scores serve R2 without a rerun.
 - **Seeds.** 42 to 44.
-- **Training.** The common neural rule (best inner-validation MCC per fold), with F1 and F3
-  as in the current CapsProm contracts. Only the head trains. Adam at the lock's learning
-  rate for `cnn_head` and `capsule_head`; `linear_probe` uses the same.
+- **Training.** Maximum 50 epochs, patience 15, best fold-0 validation MCC at threshold 0.5,
+  with the F3 patience floor (0.05). Only the head trains. Adam with no decay at 0.002 for
+  every arm: twice the base rate of 0.001, as M-20 asks for a dynamic-routing head under
+  F1. The same rate for all three arms keeps the comparison to the head alone. Batch 32.
 - **Embedding cache.** Derived data: it is not committed, and it is stored with the hash of
   its input build and of the model weights. Embeddings are computed in evaluation mode, with
   no dropout, so each sequence has one embedding.
-- **Size.** 3 arms × 3 datasets × 3 seeds × 5 inner folds = 135 head fits. Embedding
-  extraction runs once per dataset.
+- **Size.** 3 arms × 3 datasets × 3 seeds on fold 0 = 27 head fits. Embedding extraction
+  runs once per dataset, over the training rows of all five folds; no test row is embedded.
 
 ## 5. Readings (fixed before any run)
 
@@ -99,9 +107,10 @@ Beside the arms, not rerun here: the CapsProm lock on the same datasets and seed
   `capsule_head` minus `cnn_head`. The capsule head is read as adding something under the
   pilot rule (`specs/consolidation_pilot_proposal.md`, δ = 0.01): at least +δ on two of the
   three datasets, none below −δ, and no more collapses than `cnn_head`.
-- **R2, representation.** `capsule_head` against the CapsProm lock on the same pairs.
-  Descriptive only: the encoder brings human-genome pretraining and about 89 M frozen
-  parameters that the lock does not have (section 2).
+- **R2, representation.** `capsule_head` against the one-hot `b0` controls (s20, s47) of
+  the primary-scale pilot on the same dataset, fold and seed. Descriptive only: the encoder
+  brings human-genome pretraining and about 89 M frozen parameters that the one-hot models
+  do not have (section 2), and the runs come from different hosts.
 - **R3, floor.** `cnn_head` and `capsule_head` against `linear_probe`. If neither beats the
   probe, the frozen embeddings already carry what the heads can use, and R1 is reported but
   not read.
@@ -112,9 +121,10 @@ Beside the arms, not rerun here: the CapsProm lock on the same datasets and seed
 
 ## 6. Cost and execution
 
-- **Host.** homegpu01, for extraction and head training. bioserver04 is excluded: the
-  trio's rows are RegulonDB-derived.
-- **Order.** After M-2 is decided.
+- **Host.** homegpu01 (GTX 1080), for extraction and head training. The trio holds no
+  RegulonDB-derived rows.
+- **Order.** M-2 is decided (R-805). Before any run: the contract's approval, DNABERT-6 in
+  the external-resource register, the code, and a release.
 - **Dry run (done 2026-12-07, homegpu01, synthetic windows only).** `transformers` 5.14.1,
   `torch` 2.13.0+cu126 on the GTX 1080, Python 3.13. DNABERT-6 is a standard BERT, so the
   Triton risk of DNABERT-2 does not apply.
@@ -134,10 +144,11 @@ Beside the arms, not rerun here: the CapsProm lock on the same datasets and seed
     about 71 s at 186 rows/s, plus model loading. The cache is about 3.1 GB in fp32
     (76 × 768 per row).
   - **Heads.** The primary convolution over 34 positions is about 60 M multiply-adds per
-    sequence, against about 20 M for a whole lock fit (stem and primary convolution over 33
-    positions). So each `cnn_head` or `capsule_head` fit costs about three lock fits in
-    compute; the 45 `linear_probe` fits are negligible. The 90 other fits come to about 270
-    lock-fit equivalents, roughly twice the primary-scale pilot's 126 fits.
+    sequence, against about 20 M for a whole one-hot CapsProm fit (stem and primary
+    convolution over 33 positions). So each `cnn_head` or `capsule_head` fit costs about
+    three one-hot fits in compute; the 9 `linear_probe` fits are negligible. The 18 other
+    fits come to about 54 one-hot-fit equivalents, under half the primary-scale pilot's 126
+    fits.
 
 ## 7. Out of scope
 
@@ -152,7 +163,8 @@ Beside the arms, not rerun here: the CapsProm lock on the same datasets and seed
 2. **Datasets and seeds.** Recommended: the recon pilot trio, seeds 42 to 44, as a pilot.
    Extending to the 36 datasets only if R1 holds.
 3. **Rule for R1.** Recommended: the pilot rule with δ = 0.01, as in section 5.
-4. **Dependence on M-2.** Recommended: wait for M-2. Running before M-2 would apply a
-   pretrained-weights rule that has not been decided.
-5. **Contract.** Recommended: a versioned contract that fixes sections 3 to 5 before any
-   embedding is extracted.
+4. **Dependence on M-2.** Answered: M-2 decided (R-805); the ablation is tier B.
+5. **Contract.** Drafted: `configs/frozen_encoder_capsule_head_pilot_v1.yaml`, fixing
+   sections 3 to 5 before any embedding is extracted.
+6. **Fold and rate.** Recommended: fold 0 only, as in the primary-scale pilot, so R2 needs
+   no rerun; and one rate, 0.002, for all three arms (section 4).
