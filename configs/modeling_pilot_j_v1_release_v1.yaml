@@ -1,0 +1,91 @@
+# Training release for configs/modeling_pilot_j_v1.yaml (pilot J, primary kernel 5, on
+# bioserver03; logs R-785 to R-794). Once authorized it opens only the pilot's training gate,
+# through scripts/run_modeling_pilot_j.py run --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses any
+# release that opens another gate as well. The pilot contract keeps training_enabled false, and
+# its hash pins the design.
+# Authorized (R-794): training_enabled is open for this release only.
+release:
+  name: modeling-pilot-j-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-07'
+  authorization_source: explicit_owner_instruction "Autorizo" (authorize, send, dry check, queue behind the dynamic-routing capsule dimension pilot, chain_dd; R-794)
+  drafted_on: '2026-12-07'
+  research_log: R-785, R-786, R-787, R-788, R-792, R-794
+
+scope:
+  pilot_contract: configs/modeling_pilot_j_v1.yaml
+  pilot_contract_sha256: 9fdad626e4b3a35e1fe767d6e1337d076db0861827a750eeea0782d7b5c18596
+  stage: >-
+    the J0 equivalence-check fold job (CDBProm K. pneumoniae, seed 13, fold 0), then the
+    inner-fold fits of J1; no final fit, no other dataset, no test evaluation
+  units: 18 (6 datasets x 1 arm x 3 seeds), each with its five inner folds
+  maximum_fits: 91 (1 check job and 90 fold jobs)
+  run_order: the check first; the run stops if it differs from the v3 plan; then plan order (dataset, seed), one job at a time
+  host: bioserver03 (RTX 3060)
+  environment: >-
+    /home/lauro/.conda/envs/capsprom-py313, the interpreter of the G3 refit v3 epoch stage whose
+    inner folds are the anchor; the equivalence check needs the same interpreter and GPU
+  device: cuda
+  determinism: CUBLAS_WORKSPACE_CONFIG=:4096:8, as in the v3 epoch stage
+  estimated_gpu_time: 1 to 2 h, rough (the contract estimate); per-fit time is recorded in each job's state
+  memory: >-
+    kernel 5 lengthens the primary-capsule output by two positions at the v3 batch sizes this GPU
+    already trained; no separate check
+  code: >-
+    the commit that holds this release, or a later commit named in the log, sent as an LF git
+    archive (core.autocrlf=false; SNAPSHOT_COMMIT in the run folder) and verified file by file by
+    SHA-256. src/capsprom/modeling_pilot_j.py, src/capsprom/neural_training.py,
+    src/capsprom/models/capsprom.py, src/capsprom/g3_final.py, src/capsprom/recon_global.py, and
+    scripts/run_modeling_pilot_j.py run as committed (runner R-788, commit 953b0c1).
+  run_folder: /mnt/nupeb/dprom/modeling_pilot_j_v1
+  output_root: outputs/modeling_pilot_j_v1 inside the run folder (the contract default)
+  tracking_uri: sqlite:///outputs/modeling_pilot_j_v1/mlflow.db (the contract default)
+  inputs_on_host: >-
+    read only, by symbolic links from the run folder into /mnt/nupeb/dprom/capsprom_g3_local_final_v3
+    (data/ and the training files the v3 contract pins); a copy of the v3 plan as
+    outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json, matched by SHA-256
+    (f391dbd6...); nothing in the v3 run folder is written
+  data_sent: none; the training files already on the host are used through the links. No test row is read.
+  start_condition: >-
+    the dynamic-routing capsule dimension pilot (chain_dd) has exited with code zero, the dry check below has passed and the RTX 3060 is free; a
+    host-side waiter started at authorization holds the job until then, and a non-zero chain_dd exit stops the
+    wait and is reported to the owner
+  stop: the owner may stop the run at any time; a stopped run resumes at the next pending job
+
+dry_check: >-
+  On the host, without training, before the job or its waiter starts: load_pilot passes (contract
+  hash above, the v3 contract and plan pins, every lock at primary kernel 7 and stride 1), the v3
+  plan lists the 90 completed anchor jobs, prepare writes the plan (18 units, the check's expected
+  values), and run refuses to start without a release.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (bioserver03 worker)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code in the run folder; the launch and waiter scripts are sent and checked by hash before they are started (R-460)
+  command: >-
+    cd /mnt/nupeb/dprom/modeling_pilot_j_v1 &&
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python
+    scripts/run_modeling_pilot_j.py run --release configs/modeling_pilot_j_v1_release_v1.yaml --device cuda
+  resume: prepare runs once in the dry check (it refuses an existing plan); a resumed run repeats only the run command; a boot-time resume row goes to /mnt/nupeb/dprom/ops/resume_jobs.tsv
+  check_failure: >-
+    a failed equivalence check stops the run with a nonzero exit code before any J1 fit; it is
+    reported to the owner, and J0 is rerun only under a new contract version (design.anchor)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at launch (or when a waiter starts, status queued) and updated at the start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, the check passed and 90 of 90 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, per-job state and best checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: >-
+    plan_state.json, decide.json, the MLflow store and the run log, checksum-verified, under
+    outputs/remote_snapshots/modeling_pilot_j_v1/; checkpoints stay on the host until the readout
+    is logged
+
+analysis_after_return: >-
+  scripts/run_modeling_pilot_j.py decide applies the fixed rule of the contract (J1 - J0 >= +0.01
+  on at least two of the six datasets, below -0.01 on none, no added collapse). It does not train
+  and reads no test partition; no score is reported as performance.
+
+execution_gates:
+  training_enabled: true

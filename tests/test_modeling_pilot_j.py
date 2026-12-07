@@ -125,3 +125,20 @@ def test_run_refuses_without_a_release(tmp_path):
     prepare_plan(pilot, ROOT)
     with pytest.raises(ValueError):
         run(pilot, ROOT, fit_factory=lambda *a, **k: None)
+
+
+def test_the_release_targets_the_approved_contract_and_opens_only_training():
+    import yaml
+
+    from capsprom.recon_global import check_release
+
+    path = ROOT / "configs/modeling_pilot_j_v1_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    assert release["scope"]["pilot_contract_sha256"] == APPROVED_SHA256
+    assert set(release["execution_gates"]) == {"training_enabled"}
+    if release["release"]["status"] != "authorized":  # a draft never opens the gate
+        assert release["execution_gates"]["training_enabled"] is False
+        with pytest.raises(ValueError, match="does not open"):
+            check_release(path, "pilot_contract_sha256", APPROVED_SHA256, "training_enabled")
+    else:
+        assert check_release(path, "pilot_contract_sha256", APPROVED_SHA256, "training_enabled")
