@@ -18452,3 +18452,14 @@ The contract's pending list keeps only the bounded release.
   - The room is small. The criterion is a single-seed estimate whose between-seed SD reaches 0.06 (F-193), and best-trial gains over the lock are below δ by construction.
 - **What follows.** No new search contract is proposed from X4. If wanted, smaller kernels fit as one arm of the consolidation pilot (section 2.2) rather than a 36-dataset search. X4 is closed as descriptive.
 - **State.** No contract, dataset, split, or model changed. No test partition was read. Scratch analysis scripts were not committed.
+
+## R-781 · 2026-12-07 · Early collapse predictor: proposal drafted
+
+- **Request (project owner, 2026-12-07, "Redija a proposta do preditor precoce de colapso").** Draft the proposal recommended after the primary-scale pilot readout (R-754, R-756): can the first epochs of a CapsProm fit tell whether it will collapse (best validation MCC below 0.05)?
+- **Draft.** `specs/early_collapse_predictor_proposal.md`. It has no contract, code or run.
+  - **Data found.** Every returned fit history already records, per epoch, the validation MCC, the losses, the mean length of each class capsule, the correct-minus-incorrect margin and the confusion counts, so no new instrumentation is needed. On the workstation, 5,301 F1-era fits have a history (G3 local final v2 and v3, F1 rate pilot, residual v2, primary-scale, dropout, Efficient CapsProm readout); they hold 17 collapses (16 residual v2, 1 primary-scale) and 68 late starts (53 and 15). The 94 pre-F1 collapses of `capsule_mcc0_inventory_v1` sit in 7,563 fits whose fold histories are on the hosts; whether they still exist is not checked.
+  - **Design.** Six history features up to epoch 3; one-feature thresholds against an L2 logistic regression, chosen by cross-validation grouped by run; the threshold fixed at 2 % flagged non-collapsed development fits; everything frozen with a hash before the held-out set is read.
+  - **Held out.** The dynamic-routing capsule dimension pilot (running on bioserver03 since 04:31Z), whose H5 tests the early saturated share alone; the predictor is read against it (R3), and its F1 and `nf1` fits apart (R4).
+  - **Readings.** R1 at least 80 % of collapses flagged at epoch 3 with at most 2 % false flags; R2 late starters flagged reported apart, and no restart rule proposed above 10 %; if R1 fails, F3 stays the remedy (R-756).
+- **Open questions (section 8).** Development set, held-out set, acceptance, use, and a small contract to hash the freeze; each with a recommended answer.
+- **State.** No dataset, split, contract, release or run changed. No test partition was read.
