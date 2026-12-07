@@ -216,6 +216,151 @@ to G0's XGBoost; its released models were trained on bacteria that overlap this 
    then `ipro_mp_retrained`, then `dnabert2_ft`, after the G1 and G3 final fits, on
    homegpu01. Cost is not estimated; a dry run per model measures it.
 
+## 9a. Decision proposal (2026-12-07)
+
+Drafted at the owner's request ("redija a proposta de decisão do M-2"), three days after
+section 9. It recommends one answer per question and takes in what changed since: the
+frozen-encoder capsule head ablation (`specs/pretrained_encoder_capsule_head_proposal.md`)
+also waits for question 2, and the DNABERT-6 dry run on homegpu01 measured that model
+(R-799). Nothing is decided until the owner answers.
+
+### What changed since section 9
+
+- **A second use of pretrained weights.** The ablation reads a frozen DNABERT-6 encoder. So
+  the rule of question 2 must cover frozen encoders in ablations, not only fine-tuned
+  baselines.
+- **DNABERT-6 is measured.** 89.2 M parameters; an 81-nt window gives 76 6-mer tokens plus
+  `[CLS]` and `[SEP]`; forward extraction at 186 rows/s in fp32 on the GTX 1080, with a
+  1.1 GB peak (R-799). It loads under Python 3.13 with `transformers` 5.14.1.
+- **Table 11 read (2026-12-07).** See "Table 11 against the 36 datasets" below.
+- **Unchanged.** DNABERT-2's weights license is still *unverified*. Neither the Triton path nor plain-PyTorch attention of DNABERT-2 has been
+  tried on the GTX 1080.
+
+### The rule as it stands
+
+Protocol v6 (`configs/evaluation_protocol_v6.yaml`, `external_pretrained_weights`) says only:
+released pretrained weights are never evaluated on a test partition their training data
+overlap (F-108, F-109, F-185). Read literally, "training data" includes the unlabeled genome
+of a self-supervised pretraining. Then DNABERT-2 is barred from every dataset whose assembly
+is in its corpus, and DNABERT-6 from every human dataset of the 251-nt arm, because those
+windows are re-read from hg38 (`specs/eukaryotic_protocol.md`). The leakage finding left
+this exposure open on purpose: "Unsupervised DNABERT pretraining on the human genome is a
+separate exposure, not measured here" (`docs/external_resource_leakage_finding.md`,
+section 3, item 5).
+
+### Recommended answers
+
+1. **Outcome (question 1).** Accept section 1 as drafted: keep `ipro_mp_retrained` and
+   `dnabert2_ft`, add `deepromoter`, drop EDEN and the separate DNA_bert_6 classifier. G4
+   stays descriptive.
+
+2. **Pretrained weights (question 2): a rule in three tiers.** It separates what the weights
+   saw *with labels* from what they saw *without labels*:
+   - **Tier A, label-bearing overlap: barred.** Weights that were fine-tuned or trained
+     with labels on data that overlap a test partition are never evaluated there. This is
+     the v6 rule unchanged (released iPro-MP weights, GUE checkpoints).
+   - **Tier B, label-free pretraining on another species' genome: allowed, registered.**
+     The pretraining corpus cannot hold a record of the test set. Example: DNABERT-6
+     (human only) on the 36 prokaryotic datasets. The weights' corpus goes into the
+     external-resource register, and reports name the pretraining.
+   - **Tier C, label-free pretraining on a corpus that contains the test set's own
+     assembly: allowed only as a flagged, separate reading.** The model has seen the test
+     windows as unlabeled sequence, both classes alike. That cannot teach it the label, but
+     it can make the test windows familiar. Results on such datasets are reported apart,
+     never pooled with tier-B datasets in any summary, and never used to rank G4 against
+     G1 or G3. Examples: DNABERT-2 on any dataset whose assembly is in Table 11; DNABERT-6
+     on the human sets of the 251-nt arm.
+   - **Tiers of `dnabert2_ft`.** Table 11 gives no accession, so the tier is fixed by name
+     (see "Table 11 against the 36 datasets" below): a dataset is tier C when the corpus has
+     an entry of its genus whose species or strain is not given or is close to it, and tier
+     B otherwise. The owner kept this by-genus rule on 2026-12-07 ("mantenha a regra por
+     gênero"), because the corpus cannot be checked (below).
+   - **Out of scope.** The project's own pretraining on the recon pools (E6, E7, X6) uses
+     no external weights and stays under M-8.
+
+   Under this rule, the frozen-encoder ablation is tier B on the recon pilot trio and can
+   go ahead; `ipro_mp_retrained` is tier B on all 36 prokaryotic datasets.
+
+   *Alternatives.* **Strict:** the literal reading above. It drops `dnabert2_ft` on the
+   flagged datasets and DNABERT-6 from the human 251-nt sets, and keeps tier B. **Permissive:**
+   section 4 as drafted, with label-free pretraining allowed everywhere and only a flag. The
+   tiers sit between the two. They keep every run the permissive reading allows, but stop a
+   tier-C result from entering a comparison.
+
+3. **Epoch budget (question 3).** Ceiling 50 and patience 15 for `deepromoter`; ceiling 10
+   and patience 3 for the two transformers, confirmed by a fine-tuning dry run per model. A
+   backward pass costs about twice the forward, so DNABERT-6 should train at roughly 60
+   rows/s on the GTX 1080, about 3 minutes per 10,000 rows per epoch. That figure is an
+   estimate from R-799; it is not measured.
+
+4. **DeePromoter gaps (question 4).** Accept section 5 as drafted.
+
+5. **Order and host (question 5).** On homegpu01:
+   1. the frozen-encoder ablation, as soon as M-2 is decided: it reads inner validation
+      folds only, so it need not wait for the final fits (tier B, smallest, encoder already
+      measured);
+   2. after the G1 and G3 final fits, `deepromoter`;
+   3. `ipro_mp_retrained`;
+   4. `dnabert2_ft`, last, after its license and its install on the GTX 1080 are checked.
+
+### Table 11 against the 36 datasets
+
+Read on 2026-12-07 from the arXiv v2 PDF (ICLR 2024 version, appendix B.1). The table lists
+135 species: 100 bacteria, 11 fungi, 2 protozoa, 7 mammals (human and mouse among them), 10
+invertebrates and 5 vertebrates, with nucleotide counts. It has no archaea. It gives no
+accession or assembly, and the paper does not say where the genomes came from.
+
+No strain of the 36 datasets is named in the table. Eight groups share a genus with an
+entry whose species or strain is not given, or is close:
+
+| Datasets | Table 11 entries | Reading |
+| --- | --- | --- |
+| *S. meliloti* 1021 | Sinorhizobium (genus only) | could be *S. meliloti* itself |
+| *S.* Typhimurium (CDBProm) | Salmonella S096 02912, Salmonella Zj-F75 | strains, very likely *S. enterica* |
+| *P. putida* KT2440, *P. aeruginosa* (CDBProm) | four *Pseudomonas*, among them *P. promysalinigenes* | *P. promysalinigenes* is in the *P. putida* group |
+| *B. subtilis* 168, *B. amyloliquefaciens*, CNNProm Bacillus | Bacillus Bc15, Bacillus Bs3 2021 | species not given |
+| *S. aureus* MW2, *S. epidermidis* | Staphylococcus Gdq20D1P, Staphylococcus M0911 | species not given |
+| *S. coelicolor* | five *Streptomyces*, other strains or species | same genus |
+| *E. coli* (CNNProm, iPro-MP), *S. flexneri*, *K. pneumoniae* | Enterobacteriaceae Bacterium | family only |
+| *X. campestris* | Xanthomonadales Bacterium | order only |
+
+These are tier C. The other datasets have no corpus entry of their genus and are tier B:
+*Campylobacter* (four strains), *Helicobacter* (two), *Corynebacterium* (three),
+*Chlamydophila*, *Acinetobacter*, *Bradyrhizobium*, *Burkholderia*, *Mycobacterium*,
+*Nostoc* and *Anabaena*, *Synechocistis*, *Synechococcus*, *Paenibacillus*, and the archaea
+*Haloferax* and *Thermococcus*. Related genera in the corpus (*Mycolicibacter*,
+*Paraburkholderia*, *Agrobacterium*, *Mesorhizobium*, *Cyanobium*, *Prochlorococcus*) do not
+change this: their genomes cannot hold the project's windows, though they share
+composition.
+
+**Why the tiers are by genus, not by alignment.** An alignment of the tier-C test windows
+against the corpus would settle each case without accessions, since a window with a
+neighbour in the corpus was seen whatever its species. The corpus cannot be read:
+
+- The repository README (section 5) and the maintainer's reply in issue #100 (July 2024)
+  link it as a Google Drive file (`1dSXJfwGpDSJ59ry9KAp8SugQLK35V83f`).
+- On 2026-12-07 its view page answered HTTP 401 without a sign-in, and its download link
+  redirected to the Google sign-in page, so neither its size nor its contents could be
+  seen.
+- An open issue (#153, April 2026, no maintainer reply) says the file holds raw sequences
+  without species labels.
+- No accession list exists in the repository, its issues, or Hugging Face.
+
+The tiers above therefore stay by genus. A dataset may be put in tier B by alignment only if
+the corpus becomes readable.
+
+   The ablation goes first because it needs no fine-tuning and its result tells whether a
+   capsule head on DNABERT-6 is worth reporting next to `ipro_mp_retrained`.
+
+### What approval changes
+
+- **Protocol.** `external_pretrained_weights` gets tiers A to C in a new evaluation protocol
+  version (v6 stays immutable), with the register as a precondition for tiers B and C.
+- **Register.** DNABERT-6 (hg38) and DNABERT-2 (135 species) enter the external-resource
+  register of `docs/external_resource_leakage_finding.md`.
+- **Decision row.** M-2 of `specs/modeling_methodology.md` becomes decided, and
+  `specs/project_spec.md` changes as in section 10.
+
 ## 10. Next steps after approval
 
 1. Update `specs/project_spec.md` (baseline list) and the M-2 row.
