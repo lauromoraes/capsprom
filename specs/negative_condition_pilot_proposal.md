@@ -32,6 +32,10 @@ changed; CDBProm *S.* Typhimurium is added as a fourth dataset so that the motif
 runs on three datasets, and iPro-MP 15 *P. putida* keeps no motif panel and is read as
 the dataset-level control cell of the motif 2x2 (sections 2, 5 and 9).
 
+Owner decision of 2026-12-07: question 2 of section 10 is answered. The distance series is
+±200, ±300 and ±1000 nt, with each sign read apart, and the near step is 200 rather
+than 150 because 150 is inadmissible downstream by the protocol's own margin (section 5).
+
 The design direction and the condition list are approved. No contract, build, code, or run
 is. A data change needs a new versioned build and contract
 (`specs/data_provenance_policy.md`); every gate stays closed until the owner answers
@@ -100,7 +104,7 @@ Seven panels per arm:
 | `source` | The dataset's own negatives | The current reading |
 | `genomic_gc_matched` | Protocol v2 §3 | Genomic context at matched composition |
 | `dp_selfcomp` | The positive cut into 20 blocks, 12 substituted by sampling the positive's own bases | Everything except the positive's own composition |
-| `genomic_offset` | Same replicon and strand as the positive, window slid so the TSS leaves the anchor; distance series ±150, ±300, ±1000 nt | Positional specificity, with genomic context and local composition held |
+| `genomic_offset` | Same replicon and strand as the positive, window slid so the TSS leaves the anchor; distance series ±200, ±300, ±1000 nt, each sign a panel of its own | Positional specificity, with genomic context and local composition held |
 | `profile_sampled` | Each position sampled from the per-column base distribution of the training positives | First-order positional composition, and only that |
 | `motif_decoy` | Genomic windows with a strong motif by PWM but no TSS | Motif without promoter |
 | `motif_ablated` | The positive with only the motif hexamer substituted | Promoter without motif |
@@ -110,8 +114,9 @@ together answer whether the model does more than match a motif. They are the tra
 counterpart of what `specs/substitution_sensitivity_protocol.md` already reads as
 explainability (E11).
 
-An 81-nt window is disjoint from its positive at any `genomic_offset` shift above 81; the
-±150 step is the smallest in the series for that reason. The value of `genomic_offset` is a
+An 81-nt window is disjoint from its positive at any `genomic_offset` shift above 81, but
+disjointness is not the binding limit: the TSS margin is (section 5). The ±200 step is the
+nearest admissible one in both directions. The value of `genomic_offset` is a
 curve over distance, not one number.
 
 `profile_sampled` needs no genome and no annotation, so it is the cheapest panel of all. It
@@ -239,12 +244,32 @@ recover is bounded by those same small gaps. Two consequences for this section:
   statistic and this is the only use made of it here, which is why the reason is written
   down before the pilot runs. Its `source` negatives carry 7 records of 99 nt (F-034,
   F-035, an off-by-one in the authors' sampling), which the NC0 arm inherits.
-- **`genomic_offset` feasibility.** The machinery exists for all 36 datasets: build config
-  v3 produced every `recon` panel and audit v2 passed all 36 (F-202) using the 100-nt margin
-  around every positive locus and every E9 v4 map TSS. But a fixed offset removes the freedom
-  to re-draw a candidate, so admissibility must be measured per positive and per offset, the
-  way F-195 measured it for the GC-matched controls. That check reads coordinates only and is
-  cheap. It runs before the panel is built, and its result may cut the distance series.
+- **`genomic_offset` admissibility, and why the near step is 200 nt.** The machinery exists
+  for all 36 datasets: build config v3 produced every `recon` panel and audit v2 passed all
+  36 (F-202) using the 100-nt margin around every positive locus and every E9 v4 map TSS.
+  But a fixed offset removes the freedom to re-draw a candidate, so admissibility must be
+  measured per positive and per offset. The window is not centred on the TSS: it is 60 nt
+  upstream, the TSS, and 20 downstream, which is where the 100-nt margin comes from (60
+  upstream plus 40, R-036, control protocol v2 section 3.2). A window displaced by *d*
+  therefore spans [d - 60, d + 20] and must fall entirely outside [-100, +100], so the
+  admissible range is *d* > +160 downstream and *d* < -120 upstream. The proposed +150
+  fails: its window spans +90 to +170 and crosses the margin. -150 passes, with 29 nt to
+  spare. The series is therefore ±200 (39 nt of clearance downstream), ±300 and
+  ±1000. Verified in the code as well as in the protocol: `excluded_intervals` builds
+  [t - r, t + r + 1) around each TSS and `non_overlapping_slots` fits whole windows inside
+  the free runs, so the whole window must clear the margin.
+- **Two rules this panel needs before any build.**
+  - *Collision between neighbours.* Control protocol v2 section 3.2 rejects a window that
+    overlaps another selected control. At a fixed offset there is no redraw, and two
+    positives less than 81 nt apart produce overlapping windows. Declare the rule first:
+    drop both, drop one by a fixed order, or relax that exclusion for this panel and
+    report the overlap. Without it the admissibility check has no answer to give.
+  - *The statistic to report.* F-195 measured disjoint slots per positive under a free
+    search with the GC caliper (2.92 in iPro-MP 10 to 128 in CNNProm *B. subtilis*). At a
+    fixed offset there is one candidate per positive per offset, so the quantity is the
+    fraction of positives whose single window is admissible, per dataset, per replicon and
+    per offset. That check reads coordinates only, is cheap, runs before the panel is
+    built, and its result may still cut the series.
 - **The four TSS-only and the two archaeal groups** are out of scope here; they matter only
   if the pilot is ever extended past the four datasets of this section.
 
@@ -308,6 +333,12 @@ positive; without this rule any number it produces is leakage, not performance.
   a paired bootstrap on shared test indices.
 - The coding and non-coding strata, and the intragenic and intergenic positive split, of
   R-223.
+- **Each sign of `genomic_offset` is its own panel,** never pooled: downstream the window
+  lies in the 5' UTR and the CDS, upstream in the region above the promoter, where another
+  promoter may sit. iPro-MP 15 *P. putida* is read as a sensitivity on this panel and not
+  as part of the main curve, because the panel is defined by displacement from an anchor
+  and iPro-MP 15 is one of the four datasets with no TSS signature near index 60 (F-198,
+  anchor classes of control protocol v2 section 2; the same ground as the R-197 filter).
 - `genomic_offset` is not GC-matched by construction, so its residual GC gap is reported as
   a diagnostic only (R-066).
 - **Predeclared difficulty order,** so the pilot can confirm or refute it: `profile_sampled`
@@ -330,8 +361,9 @@ positive; without this rule any number it produces is leakage, not performance.
    keeps the -10 box for *E. coli* and the -35 box for *C. pneumoniae*, iPro-MP 15 keeps no
    motif panel, and CDBProm *S.* Typhimurium is added on the -10 box, so the pair runs on
    three datasets and the trio is unchanged. The pilot is 16 trainings (section 2).
-2. **Distance series.** ±150, ±300, ±1000 nt for `genomic_offset`, subject to the
-   admissibility check?
+2. **Distance series.** *Decided 2026-12-07: accepted with the near step moved to 200 nt.*
+   ±200, ±300 and ±1000 nt, each sign a panel of its own, still subject to the
+   admissibility check of section 5, which may cut the series further.
 3. **Arms.** Accept four training arms with the other four conditions as panels only
    (section 2), or promote any panel to a training arm?
 4. **PU-weighted arm.** Add NC3p beside NC3 (section 4.1), with the two negative shares
