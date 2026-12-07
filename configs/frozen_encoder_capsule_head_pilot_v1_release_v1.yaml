@@ -1,5 +1,5 @@
 # Training release for configs/frozen_encoder_capsule_head_pilot_v1.yaml version 0.1.0
-# (frozen-encoder capsule head pilot on homegpu01; logs R-807, R-808, R-810, R-820). Once authorized it
+# (frozen-encoder capsule head pilot on homegpu01; logs R-807, R-808, R-810, R-820 drafted, R-821 authorized). It
 # opens only the contract's training gate, through scripts/run_frozen_encoder_pilot.py extract and
 # run --release <this file>. capsprom.final_fit_pilot.check_pilot_release refuses it while the gate
 # below is false and refuses any release that opens another gate as well; the runner refuses any
@@ -9,9 +9,11 @@
 release:
   name: frozen-encoder-capsule-head-pilot-v1-release-v1
   version: 1.0.0
-  status: drafted
+  status: authorized
   drafted_on: '2026-12-07'
-  research_log: R-807, R-808, R-810, R-820
+  authorized_on: '2026-12-07'
+  authorization_source: explicit_owner_instruction "Authorize it" (R-821)
+  research_log: R-807, R-808, R-810, R-820, R-821
 
 scope:
   contract: configs/frozen_encoder_capsule_head_pilot_v1.yaml
@@ -109,5 +111,5 @@ analysis_after_return: >-
   descriptive. Nothing trains, nothing reads a test partition, and no score is reported as performance.
 
 execution_gates:
-  training_enabled: false  # opens only on the owner's authorization of this release
+  training_enabled: true
   test_evaluation_enabled: false

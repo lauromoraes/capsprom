@@ -18959,3 +18959,9 @@ The contract's pending list keeps only the bounded release.
   - per epoch on CPU, `capsule_head` costs about 2.4 times `cnn_head`.
 - **Next.** The owner's authorization of the release, then the transfer and the dry check on homegpu01.
 - **State.** No dataset, split, contract or run changed. No test partition was read.
+
+## R-821 · 2026-12-07 · Frozen-encoder capsule head pilot: release authorized
+
+- **Authorization (project owner, 2026-12-07, "Authorize it").** `configs/frozen_encoder_capsule_head_pilot_v1_release_v1.yaml` (R-820) moves to status authorized. Only `training_enabled` opens; `test_evaluation_enabled` stays false. Scope, host, data, code and checks are unchanged from R-820.
+- **Next.** The commit that holds this entry goes to homegpu01 as an LF git archive, checked file by file, together with the six trio files, checked against the materialization record. The CPU and GPU dry checks run on the host, the registry entry `frozen-encoder-capsule-head-pilot-v1` is written, and extraction starts, then the 27 fits.
+- **State.** No dataset, split, contract or run changed. No test partition was read.
