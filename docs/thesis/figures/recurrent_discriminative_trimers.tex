@@ -9,11 +9,11 @@ discriminative 3-mers in the 26 harmonized datasets of the historical scope
 (CDBProm, CNNProm, and GraphPro; the eukaryotic CNNProm windows cropped to
 81~bp). In each dataset, the 64 3-mers are ranked by the absolute difference
 between their frequencies in the promoter and non-promoter windows of the
-training partition. A bar counts the datasets in which a 3-mer is among the 25
-largest differences, split by the class in which it is more frequent; the label
-gives the two counts (promoter / non-promoter), or one count when the bar has a
-single class. The 18 most recurrent 3-mers are
-shown, ordered by count and then by mean absolute difference. Test partitions
+training partition. The bars count the datasets in which a 3-mer is among the 25
+largest differences: to the right of zero those in which it is more frequent in
+promoters, to the left those in which it is more frequent in non-promoters. The
+18 most recurrent 3-mers are shown, ordered by total count and then by mean
+absolute difference. Test partitions
 are not used. The datasets differ in organism and negative-set type, so the
 counts describe recurrence, not effect size.}
 \label{fig:historical-recurrent-trimers}

@@ -81,7 +81,7 @@ lines(176, 321, ["logistic regression: *C* ∈ {0.01, 0.1, 1, 10}", "XGBoost: 3 
                  "3-mer, GC, skew; mean inner MCC"], color=GRAY)
 pill(390, 346, "not reported")
 data_flow([(466, 334), (480, 334)])
-box(480, 306, 142, 58, "Selection per family", ["≤ 0.005, the cheapest;", "best member by", "inner MCC"],
+box(480, 306, 142, 58, "Selection per family", ["cheapest within 0.005", "of the best member,", "ranked by inner MCC"],
     fill=L_TEAL, stroke=TEAL)
 
 # G1

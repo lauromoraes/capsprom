@@ -44,15 +44,20 @@ def draw(rows, n_datasets, stem, height=3.3):
     kmers = [k for k, _, _ in rows]
     up = [u for _, u, _ in rows]
     down = [d for _, _, d in rows]
-    ax.barh(y, up, height=0.68, color=PROMOTER, edgecolor="white", linewidth=0.6, label="more frequent in promoters")
-    ax.barh(y, down, left=up, height=0.68, color=NON_PROMOTER, edgecolor="white", linewidth=0.6,
-            label="more frequent in non-promoters")
+    # diverging: promoter-enriched counts to the right of zero, non-promoter-enriched to the left
+    ax.barh(y, up, height=0.68, color=PROMOTER, label="more frequent in promoters")
+    ax.barh(y, [-d for d in down], height=0.68, color=NON_PROMOTER, label="more frequent in non-promoters")
     for yi, u, d in zip(y, up, down):
-        label = f"{u} / {d}" if u and d else str(u + d)  # one-sided bars: the bar color names the class
-        ax.text(u + d + 0.3, yi, label, va="center", fontsize=7, color=INK)
+        if u:
+            ax.text(u + 0.3, yi, str(u), va="center", ha="left", fontsize=7, color=INK)
+        if d:
+            ax.text(-d - 0.3, yi, str(d), va="center", ha="right", fontsize=7, color=INK)
+    ax.axvline(0, color=INK, linewidth=0.8)
     ax.set_yticks(list(y), [rf"\texttt{{{k}}}" for k in kmers])
-    ax.set_xlim(0, n_datasets)
-    ax.set_xticks(range(0, n_datasets + 1, 5 if n_datasets > 15 else 1))
+    ax.set_xlim(-n_datasets, n_datasets)
+    step = 5 if n_datasets > 15 else 2
+    ticks = [t for t in range(-n_datasets, n_datasets + 1) if t % step == 0]
+    ax.set_xticks(ticks, [str(abs(t)) for t in ticks])
     ax.xaxis.grid(True, color=GRID)
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0)

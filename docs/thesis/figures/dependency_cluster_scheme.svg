@@ -21,6 +21,8 @@
 <text x="288" y="24" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >hollow: sensitivity-only collection (not a target)</text>
 <text x="14" y="46" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" ><tspan font-style="italic">a</tspan>, <tspan font-style="italic">b</tspan>, <tspan font-style="italic">c</tspan></text>
 <text x="54" y="46" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >same genus in different clusters: link handled per record, clusters not merged</text>
+<path d="M452,42 L482,42" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#a-purple)"/>
+<text x="488" y="46" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >exclusion rule</text>
 <line x1="10" y1="56" x2="630" y2="56" stroke="#CDD5DD" stroke-width="1"/>
 <rect x="10" y="64" width="620" height="208" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
 <text x="20" y="83" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >A</text>

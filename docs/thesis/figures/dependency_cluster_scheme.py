@@ -71,6 +71,8 @@ dot(278, 20, "ipro", filled=False)
 text(288, 24, "hollow: sensitivity-only collection (not a target)")
 text(14, 46, "*a*, *b*, *c*", weight="bold", color=INK)
 text(54, 46, "same genus in different clusters: link handled per record, clusters not merged")
+config_flow([(452, 42), (482, 42)])
+text(488, 46, "exclusion rule")
 add(f'<line x1="10" y1="56" x2="630" y2="56" stroke="{PANEL_LINE}" stroke-width="1"/>')
 
 # ---------------------------------------------------------------- panel A

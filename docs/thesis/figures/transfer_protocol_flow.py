@@ -74,8 +74,7 @@ config_flow([(411, 270), (411, 242)])
 text(404, 260, "configuration only", color=PURPLE, style="italic", anchor="end")
 text(369, 340, "no sample or weight from D", color=PURPLE, style="italic", anchor="middle")
 
-lines(500, 228, ["Each of the 10", "seeds repeats the", "whole flow, pre-", "training included.", "Targets of C with",
-                 "equal selected", "configurations", "share θ_{0}."], color=MUTED, style="italic")
+lines(500, 228, ["whole flow repeated", "for each of 10 seeds"], color=MUTED, style="italic")  # sharing of θ0: caption
 
 # ---------------------------------------------------------------- panel B
 B0, B1 = 368, 600

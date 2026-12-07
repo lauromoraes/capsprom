@@ -86,14 +86,8 @@
 <path d="M411,270 L411,242" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#a-purple)"/>
 <text x="404" y="260" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6A4C93" font-weight="normal" font-style="italic" text-anchor="end" >configuration only</text>
 <text x="369" y="340" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6A4C93" font-weight="normal" font-style="italic" text-anchor="middle" >no sample or weight from D</text>
-<text x="500" y="228.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >Each of the 10</text>
-<text x="500" y="241.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >seeds repeats the</text>
-<text x="500" y="255.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >whole flow, pre-</text>
-<text x="500" y="268.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >training included.</text>
-<text x="500" y="282.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >Targets of C with</text>
-<text x="500" y="295.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >equal selected</text>
-<text x="500" y="309.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >configurations</text>
-<text x="500" y="322.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >share θ<tspan dy="2.94" font-size="7.56">0</tspan><tspan dy="-2.94">.</tspan></text>
+<text x="500" y="228.0" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >whole flow repeated</text>
+<text x="500" y="241.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >for each of 10 seeds</text>
 <rect x="10" y="368" width="588" height="232" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
 <text x="20" y="387" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >B</text>
 <text x="38" y="387" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Training on the target: local and fine-tuning</text>
