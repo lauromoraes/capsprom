@@ -18278,3 +18278,15 @@ The contract's pending list keeps only the bounded release.
 - **Queue.** The waiter `ops/chain_dd.sh` waits for `chain_g3f` to exit with code zero. `chain_g3f` holds the G3 refit v3 final fits (R-763) and runs after pilot Z, which started at 23:43Z. Content-pooling stage 3 moves to homegpu01 (R-764). The waiter then waits for a free RTX 3060 and runs `logs/gpu_check_dd.py`: the four corners at r5 under F1 at each lock's batch size, peak memory, and `checkpoint_measures` on CUDA. It then adds the resume row `capsprom-dynamic-dimension-pilot-v1` and starts `run_dd.sh`, which runs prepare once, then run, and writes `logs/exit_code` atomically. The code snapshot, the launch and the registry entry are recorded in the next entry.
 - **Estimate, rough.** About 30 to 45 GPU hours. Pilot Y ran the same grid on the trio at about 29 s per fit on this GPU, and so did the G3 refit v2. The d_out 32 cells, five routing iterations and the probe's gradient-norm reductions add time. The pilot should start around 06:00 to 10:00Z on 2026-12-07.
 - **Validation.** `make check-remote` on bioserver04 gave 1468 passed and 58 skipped. The 8 errors are in `tests/test_primary_scale_pilot.py`: commit 5aee6b1 (R-756) changed the pinned `specs/primary_capsule_scale_proposal.md`, and they are not related to this release. An earlier attempt fell back to a local `make check` on the workstation.
+
+## R-766 · 2026-12-07 · Dynamic-routing capsule dimension pilot: snapshot sent, waiter started on bioserver03
+
+- **Code.** The authorizing commit `6814ee3` (R-765) was sent as an LF git archive (`d2a21645…`) to `/mnt/nupeb/dprom/capsprom_dynamic_dimension_pilot_v1`. All 1,347 files were verified (`logs/snapshot.sha256`, `SNAPSHOT_COMMIT`). The release on the host hashes to `ce150fd4…`, the contract to `e44b0f42…`, and the twelve data files still match `logs/data_SHA256SUMS`.
+- **Check on the authorized snapshot** (`logs/dry_check_release.txt`): `load_pilot` and `materialized_inputs` pass, `check_pilot_release` accepts the release, and the output folder is free. The logic of `logs/gpu_check_dd.py` (`cee70b57…`) was run on bioserver04 with the CUDA calls removed: all 24 corners and `checkpoint_measures` passed. That check uses configurations only, no data rows.
+- **Queue.**
+  - Launcher `run_dd.sh` (`b226f211…`) writes its exit code atomically to `logs/exit_code`.
+  - The waiter `/mnt/nupeb/dprom/ops/chain_dd.sh` (`caaab685…`) was started with setsid nohup at 2026-12-07T02:11:40Z, PID 56532, log `ops/chain_dd.log`. Its boot-time resume row is `chain-dd` (backup `resume_jobs.tsv.bak-chain-dd`).
+  - It waits for `chain_g3f` (G3 refit v3 final fits, R-763, after pilot Z) to exit with code zero, then for a free RTX 3060. It runs the GPU dry check (`logs/dry_check_gpu.txt`), adds the resume row `capsprom-dynamic-dimension-pilot-v1`, and starts the launcher. Any non-zero exit stops it.
+- **Registry.** Entry `capsprom-dynamic-dimension-pilot-v1`, status `queued`.
+- **Expected timing, rough.** Start about 06:00 to 10:00Z on 2026-12-07, then about 30 to 45 GPU hours.
+- **State.** Nothing trained yet. No test partition is read.

@@ -2146,9 +2146,34 @@
       "started_at_utc": null,
       "status": "queued",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/capsprom_dynamic_dimension_pilot_v1/units/"
+      ],
+      "command": "./run_dd.sh (sha256 b226f211...): PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_dynamic_dimension_pilot.py prepare (once), then CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_dynamic_dimension_pilot.py run --release configs/capsprom_dynamic_dimension_pilot_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/capsprom_dynamic_dimension_pilot_v1_release_v1.yaml",
+      "exit_code": null,
+      "exit_code_path": "logs/exit_code",
+      "integrity_status": "snapshot_1347_files_and_12_training_files_sha256_matched",
+      "job_id": "capsprom-dynamic-dimension-pilot-v1",
+      "last_checked_at_utc": "2026-12-07T02:14:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_dd.log",
+      "notes": "R-729, R-746, R-765. Dynamic-routing capsule dimension pilot: d_in x d_out at each G3 lock under F1 (main grid, six datasets) and vote scaling x routing iterations (sub-grid, trio), 657 units, 3,285 inner-fold fits, seeds 42 to 44, no test file. Contract e44b0f42..., release ce150fd4... (authorized by the owner, \"Authorize on bioserver03\"). Code 6814ee3 as an LF git archive (d2a21645...), 1,347 files verified (logs/snapshot.sha256, SNAPSHOT_COMMIT). The twelve contract-v2 training files and fold manifests copied on the host from the G3 study copy and matched to the materialization record (logs/data_SHA256SUMS); CNNProm E. coli training rows under R-152, R-172, R-175. CPU dry check passed on the draft (logs/dry_check_cpu.txt: load_pilot, materialized_inputs, 219 arms built, 3,285 fits, run refused without a release and with the draft); on the authorized snapshot (logs/dry_check_release.txt) the release is accepted and the output folder is free. Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_dd.sh (caaab685..., started 2026-12-07T02:11:40Z, PID 56532, boot-time resume row chain-dd, backup resume_jobs.tsv.bak-chain-dd; log ops/chain_dd.log): it waits for chain_g3f (G3 refit v3 final fits, after pilot Z) to exit with code zero and for a free RTX 3060, runs the GPU dry check (logs/gpu_check_dd.py cee70b57..., result logs/dry_check_gpu.txt: corners at r5, peak memory, measure on CUDA), adds the resume row capsprom-dynamic-dimension-pilot-v1, and starts run_dd.sh; any non-zero exit stops it. Estimate about 30 to 45 GPU h. started_at_utc and remote_process_id are filled when the waiter starts the job.",
+      "remote_process_id": null,
+      "result_paths": [
+        "outputs/capsprom_dynamic_dimension_pilot_v1/plan_state.json",
+        "outputs/capsprom_dynamic_dimension_pilot_v1/units/",
+        "outputs/capsprom_dynamic_dimension_pilot_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": null,
+      "status": "queued",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_dynamic_dimension_pilot_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-07T01:30:00Z"
+  "updated_at_utc": "2026-12-07T02:14:00Z"
 }
