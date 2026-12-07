@@ -18320,3 +18320,18 @@ The contract's pending list keeps only the bounded release.
 - **Progress.** 921 of 3,285 fold jobs completed at 09:53Z, about 172 an hour, so the run should end at about 23:30Z, faster than the 30 to 45 h estimate. The job monitor session reported the start and will report when `logs/exit_code` appears.
 - **Registry.** `capsprom-dynamic-dimension-pilot-v1` is now `running`, with the start time and PID filled.
 - **Next.** After exit 0: `measure --device cuda` and `decide` on the host, the return under the release's retention rules, and the readout entry.
+
+## R-771 · 2026-12-07 · Primary-scale pilot: pinned specs restored after R-756
+
+- **Fault.** Commit 5aee6b1 (R-756) added the readout and the owner decision to
+  `specs/primary_capsule_scale_proposal.md` and `specs/capsule_collapse_investigation_proposal.md`.
+  Both files are pinned by hash in `configs/capsprom_primary_scale_pilot_v1.yaml`
+  (`proposal_sha256` 6c32aaf1..., `collapse_proposal_sha256` bcebb852...), a contract whose state
+  exists, so `load_pilot` refused the contract and `tests/test_primary_scale_pilot.py` failed to
+  collect (8 errors on bioserver04, reported by another session).
+- **Fix.** Both specs restored byte for byte to their pinned versions (5aee6b1^); their hashes
+  match the pins again, and the 24 pilot tests pass. The contract is unchanged.
+- **Where the decision lives.** R-754 (readout) and R-756 (owner decision) in this log, and the
+  glossary row. The "Records" bullet of R-756 is superseded: the two specs no longer carry the
+  outcome. A pinned spec is not edited while a contract that pins it is in use.
+- **State.** No dataset, split, contract or release changed. Nothing was trained.
