@@ -17,6 +17,64 @@ the number of homology groups and the sizes of the training and test
 partitions, the class counts of the reconstructed datasets, and the outcome of
 the eligibility audit.
 
+% Counts: stage_counts, partitions, and grouping.groups of the build ledgers and
+% manifests of grouped builds v3 (13 datasets) and v6 (23 iPro-MP datasets),
+% data/processed/assembled_datasets/grouped_domain_window_v{3,6}; the training
+% contract materialization record pins their files by hash. Primary and
+% sensitivity scope: analysis_scope of configs/prokaryotic_orig_common_training_v2.yaml.
+Table~\ref{tab:results-construction-stages} follows the records of the 36
+prokaryotic datasets through the construction stages of
+Section~\ref{sec:methods-harmonization}, summed by source and separately for
+the 30 primary datasets and the six iPro-MP collections that enter only
+sensitivity analyses. Each source loses at most 1.6\% of a class. The largest
+removals are 235 duplicate CDBProm promoters, 487 promoters of the primary
+iPro-MP datasets whose window could not be placed on a single locus of the
+declared assembly, and 122 records of each class of those datasets whose
+sequence occurred in both classes; the two CNNProm datasets lose no record.
+Homology partitioning then assigns each group as a whole to the test partition
+or to one of the five inner folds, and an independent audit of the grouped
+builds found no pair of related records across the test boundary or between
+inner folds in any of the 36 datasets.
+
+\begin{table}[htbp]
+\centering
+\caption[Records at each construction stage]{Records of the 36 prokaryotic
+datasets at each construction stage, summed by source, for the 30 primary
+datasets and the six sensitivity datasets; negatives (N) and promoters (P) are
+counted separately, and a dash marks a stage that removed no record. Input is
+the harmonized record table of each dataset. Excluded records are the
+CDBProm negatives whose length differs from the declared window and the
+iPro-MP promoters whose window does not map to a single locus of the declared
+assembly. Groups are the homology groups of
+Section~\ref{sec:methods-dataset-scope}.}
+\label{tab:results-construction-stages}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{6}{c}{Primary (30)} & \multicolumn{2}{c}{Sensitivity (6)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-9}
+ & \multicolumn{2}{c}{CDBProm (11)} & \multicolumn{2}{c}{CNNProm (2)} & \multicolumn{2}{c}{iPro-MP (17)} & \multicolumn{2}{c}{iPro-MP (6)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Stage & N & P & N & P & N & P & N & P \\
+\midrule
+Input & 15{,}656 & 15{,}656 & 4{,}000 & 1{,}212 & 145{,}960 & 72{,}980 & 68{,}612 & 34{,}306 \\
+Excluded & $-51$ & -- & -- & -- & -- & $-487$ & -- & $-2$ \\
+Label collision & $-2$ & $-2$ & -- & -- & $-122$ & $-122$ & $-49$ & $-49$ \\
+Duplicate & $-3$ & $-235$ & -- & -- & $-1$ & -- & $-1$ & -- \\
+ACGT-only filter & -- & $-3$ & -- & -- & -- & -- & $-3$ & $-5$ \\
+\midrule
+Final & 15{,}600 & 15{,}416 & 4{,}000 & 1{,}212 & 145{,}837 & 72{,}371 & 68{,}559 & 34{,}250 \\
+\quad training & 12{,}480 & 12{,}332 & 3{,}200 & 969 & 116{,}653 & 57{,}823 & 54{,}805 & 27{,}278 \\
+\quad test & 3{,}120 & 3{,}084 & 800 & 243 & 29{,}184 & 14{,}548 & 13{,}754 & 6{,}972 \\
+\midrule
+Homology groups & \multicolumn{2}{c}{28{,}626} & \multicolumn{2}{c}{1{,}924} & \multicolumn{2}{c}{87{,}201} & \multicolumn{2}{c}{35{,}238} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The class counts of the reconstructed datasets remain to be reported.
+
 \pendingresults
 
 The audits of the earlier data scope, which found exact train--test overlap,
