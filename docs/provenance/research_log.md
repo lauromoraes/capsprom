@@ -18154,3 +18154,24 @@ The contract's pending list keeps only the bounded release.
   checkpoints on homegpu01 were not touched.
 - **Registry.** The note of `capsprom-primary-scale-pilot-v1` records the deletion.
 - **State.** No dataset, split, contract or release changed. No test partition was read.
+
+## R-753 · 2026-12-06 · PGCaps synthetic stage v5 drafted: a TSS term in the training loss (C7)
+
+- **Request (project owner, 2026-12-06).** "Redija o v5", after the identifiability tests (R-750).
+- **Draft.** `configs/pgcaps_synthetic_stage_v5.yaml` (status draft_execution_blocked). The v4 arms with C7: the training loss is BCE + lambda * L_tss, with L_tss the cross-entropy of softmax over t of the promoter capsule length / tau at the generator's TSS, on the positive training rows only; lambda 1, tau 0.1. Arms PG2v5, PG2pv5 and PG2v5m (descriptive); `pgcaps_v4.py` unchanged, C7 lives in the runner's training step. P1: at epoch 10, BCE below 0.60, one-box rejection at least 0.5 and validation TSS share within 2 nt at least 0.5. Pins the v4 contract and model code and the probe snapshots of R-732, R-741, R-742 and R-750.
+- **Why this route.** R-750 showed the class loss does not identify the TSS: the anchor follows the seed and the delta start, so neither a shift-tolerant G3 (passes seed 0 only) nor a start at box-to-TSS offsets (collapsed) fixes it; a training signal is needed.
+- **Caveat recorded in the contract.** G3 now reads a trained quantity: it tests that the TSS learned on training rows holds on unseen rows of the same generator, not that it emerges from the class loss (open questions 3 and 4 offer a C7 limited to the first 10 epochs).
+- **Open questions (7).** Form of C7; lambda and tau; how long C7 acts; what G3 means now; the P1 rule; the project stage (a TSS term needs TSS positions on project rows, E9); seeds.
+- **State.** No run, release, dataset or split changed. Every gate of v5 is closed.
+
+## R-755 · 2026-12-06 · PGCaps synthetic stage v5: owner answers to the seven open questions
+
+- **Answer (project owner, 2026-12-06).** "Aceito as sete": every recommendation of R-753 adopted. C7 is the cross-entropy of softmax_t(|v_t| / tau) at the TSS on positive training rows, lambda 1 and tau 0.1 fixed, at every epoch; G3 kept as written, with the readout stating that it tests generalisation of a trained TSS; P1 as drafted (BCE below 0.60, one-box rejection at least 0.5, validation TSS share within 2 nt at least 0.5 at epoch 10); the project stage left to the trio pilot's contract; 10 seeds.
+- **Contract.** `configs/pgcaps_synthetic_stage_v5.yaml` records the answers under owner_answers; status stays draft_execution_blocked until approval.
+- **State.** No run, release, dataset or split changed. Every gate of v5 is closed.
+
+## R-757 · 2026-12-06 · PGCaps synthetic stage v5: design approved
+
+- **Approval (project owner, 2026-12-06).** "Aprovo", for `configs/pgcaps_synthetic_stage_v5.yaml` as drafted in R-753 with the answers of R-755.
+- **Contract.** Status design_approved_execution_blocked; sha256 88bbe5a72a055324c7840c2496da2f22b403c3b2b2d58de4210cbfebd2020039. The design gate is open; the code gate (v5 stage in the runner, C7 in the training step, the added trace fields, unit tests, make check-remote) and the execution gate (probe P1 passed and a release for bioserver04) stay closed.
+- **State.** No run, release, dataset or split changed.

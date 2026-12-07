@@ -1,0 +1,179 @@
+# Promoter-grammar capsule network (PGCaps), synthetic stage v5: the v4 arms with a TSS term in the
+# training loss (C7), after the v4 probes showed that the class loss classifies (MCC 0.71, R-741) but
+# does not identify the TSS: the agreement point lands where the seed and the delta start put it
+# (R-742, R-750). Drafted R-753; owner answers R-755; approved R-757; every gate that runs anything is closed.
+# Generator, training loop, PG1, readout and gate are those of v1 to v4 unless stated here.
+# Spec: specs/capsprom_consolidation_and_promoter_capsules_proposal.md sections 3.3 to 3.5 and 3.7.
+contract:
+  name: pgcaps-synthetic-stage-v5
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-06'
+  approved_on: '2026-12-06'
+  approved_by: project_owner
+  approval_log: R-757 ("Aprovo")
+  research_log: R-652, R-690, R-704, R-719, R-722, R-725, R-732, R-733, R-741, R-742, R-750, R-753, R-755, R-757
+  specification: >-
+    specs/capsprom_consolidation_and_promoter_capsules_proposal.md (section 3.3 architecture,
+    3.5 stage 1 synthetic gate); owner decision D3 (R-666) covers the synthetic stage only
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    exploratory screen on synthetic data: with a TSS term on the synthetic positives, do the
+    pose-agreement arms (PG2v5, PG2pv5) learn an agreement point at the TSS that holds on
+    validation rows, and do they still pass the v1 classification gate against PG1? A pass makes
+    an arm eligible for the trio pilot under its own contract and a separate owner decision; this
+    stage adopts nothing and no project MCC is read.
+  method_source: >-
+    v4 P1 (R-732, PG2v4 seed 0, 10 epochs) failed on loss alone (0.666; delta moved 3.46 nt,
+    one-box rejection 0.65, no saturation). The 60-epoch probe decided after P1 (R-733, R-741):
+    MCC 0.714 against PG1 seed 0 at 0.721, TSS within 2 nt 0.00, median error 32 nt. The offset
+    check (R-742): signed error median -32 nt, 82 % of rows within 2 nt of it, per-spacer medians
+    -32 to -33. The identifiability tests (R-750): the argmax follows a post-fit delta shift one
+    to one and the validation loss changes by about 0.1 over +-32 nt with no minimum at the TSS;
+    seeds 1 and 2 land at medians -32 (30 % within 2 nt) and -8 (20 %); a delta start shifted by
+    +20 nt moves the anchor by about +20; a start at guessed box-to-TSS offsets collapsed (MCC 0).
+    The class loss fixes the geometry only up to where it starts. One to five fits each; readings,
+    not tests.
+
+inputs:
+  v4_contract: configs/pgcaps_synthetic_stage_v4.yaml
+  v4_contract_sha256: 47f93c517c72bccc3d099f54a1b5d008d75e63f390457ddf074765ade0f988a8
+  v1_model_code: src/capsprom/models/pgcaps.py  # unchanged since the v1 run (a3b3f8e)
+  v1_model_code_sha256: bb442377041118e1141796627841168b721d372591ad56403f18df8ec9b0d5da
+  v2_model_code: src/capsprom/models/pgcaps_v2.py  # 36ed684
+  v2_model_code_sha256: ac0babae182af61cef93153ca1247887e19f05a2629dcffcc97ba55e39d4638f
+  v3_model_code: src/capsprom/models/pgcaps_v3.py  # 5e6f09f
+  v3_model_code_sha256: 7dd83c73c66a72daca86b6e61be293a9d387565ebf9d76a8e91973bf2a0c8f75
+  v4_model_code: src/capsprom/models/pgcaps_v4.py  # efa66a2, as probed in R-732 to R-750
+  v4_model_code_sha256: 3012dc783d3c5279deb7cc54416dae6c5ab16dcc659a8ad13da262563de12b13
+  head_code: src/capsprom/models/content_pool.py  # the C10 head, reused unchanged
+  head_code_sha256: 8cad8d92d422e990700a5c1735cc2de3ad3d84f5b10d5889ecf7558de86310d2
+  v1_readout_sha256: 908863022a32c979ff32267dcd7fe65bd731e1936bae651e12a0d1e8364fd394
+  v4_p1: outputs/remote_snapshots/pgcaps_v4_p1/p1_PG2v4_seed0.json  # R-732
+  v4_p1_sha256: 12ccdbc2aa8d0d7df1cd97fa9e0aa0f0ff55116b997e3ff7210f1de3e87d9abd
+  v4_probe60: outputs/remote_snapshots/pgcaps_v4_p1/probe60_PG2v4_seed0.json  # R-741
+  v4_probe60_sha256: 4cd27ce8345ee8e26055f01dbf9ad7e044526f93b89bd62b56feb1f633baa013
+  v4_offsets: outputs/remote_snapshots/pgcaps_v4_offsets/offsets_PG2v4_seed0.json  # R-742
+  v4_offsets_sha256: 4e8ea3c38f96855ff025b27dc7e365791c378ea423e4cd67e430009744a8ab3f
+  v4_anchor_tests:  # R-750
+    t1_seed0: 7a56592527bfa36809e4d79c9b6fab597d7e543d50166b16a21051e74f4fc65f
+    t2_seed1: 8d296fa99fb1c9a1ea2719f9ab7a300c399bf1b9fde49c1acc8da138428a28a6
+    t2_seed2: 66221f2e7b206877f56ff1f30c0fabf5dba58523d607edc8a1056db3e4252283
+    t3_grid_plus20: 5b7879deaf2bc8b00f1317caade7fa40a1703fb8562bd797d0c435605b61a1f5
+    t4_anchored: fa1903b9b1b3285971b85d81cbc99dd7452d03e9aa438168e93b00b58a6f380f
+  project_data: none
+
+unchanged_from_v4:
+  - generator, shared settings (stem, motif layer, Adam 0.01, batch 128, 60 fixed epochs, R-644 seeding, the v1 delta start grid)
+  - C1 to C3 of v2, C4 of v3, C5 and C6 of v4
+  - the Sabour squash at every layer; the C10 head code (content_pool.py) unchanged
+  - PG1 (the R-644 model) as the reference, reused from v1 after the one-fit equivalence check
+  - readout fields of v4 and the v1 gate (G1 collapse in at most 1 of 10, G2 +0.01 or -0.01 at the 0.97 ceiling, G3 TSS share within 2 nt 0.80)
+  - host bioserver04, CPU, one thread per fit; 10 seeds
+
+corrections:  # added to C1 to C6 in every v5 arm
+  C7_tss_term: >-
+    the training loss is BCE + lambda * L_tss, with L_tss the mean over the positive rows of the
+    batch of the cross-entropy between softmax_t(|v_t| / tau) and the generator's TSS position,
+    where |v_t| is the promoter capsule length at candidate t (after C4, C6 and the squash, the
+    quantity whose argmax is the TSS read-out). lambda = 1, tau = 0.1 (lengths lie in [0, 1), so
+    tau 0.1 spans about e^10 between a short and a full capsule). Negative rows, decoys included,
+    add no TSS term. Training rows only; validation rows are scored, never trained on. The
+    term reaches delta, sigma, the pose weights and the motif layer through |v_t|; the class head
+    is reached only through the shared layers
+  not_adopted:
+    shift_tolerant_g3: >-
+      reading G3 after one shift estimated on the training rows would pass seed 0 only: the
+      anchor and its sharpness change with the seed (R-750)
+    delta_start_at_offsets: >-
+      a start at box-to-TSS offsets collapsed and the anchor follows the start rather than the
+      TSS (R-750); a start is not a signal
+    tss_term_on_negatives: >-
+      negatives have no TSS; a term pushing their lengths flat would duplicate what the class
+      loss already asks of them
+
+design:
+  runner: capsprom.pgcaps_synthetic with stage v5 beside v1 to v4; not yet written
+  model_code: >-
+    the v4 model unchanged (pgcaps_v4.py byte-identical); C7 is a loss term, so it lives in the
+    runner's training step, reading the promoter lengths the model already records
+  output_root: outputs/pgcaps_synthetic_stage_v5
+  arms: [PG1, PG2v5, PG2pv5, PG2v5m]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  arm_definitions:
+    PG1: the v1 PG1 fits, reused after the equivalence check of v2
+    PG2v5: PG2v4 with C7
+    PG2pv5: PG2pv4 with C7
+    PG2v5m: PG2v4m with C7 (no C10); descriptive, as PG2v4m
+  probe_P1: >-
+    before the 30 fits, PG2v5 seed 0 for 10 epochs (standing CPU rule); the 30 fits run only if
+    at epoch 10 the class part of the training loss (BCE alone) is below 0.60, the one-box
+    rejection is at least 0.5 and the validation TSS share within 2 nt is at least 0.5; otherwise
+    the stage stops and is redrafted (pre-registered, so no owner call is needed to stop). The
+    v4 rule that some delta moves more than 2 nt is dropped: with a TSS target a start that is
+    already close need not move
+  fits: 30 new fits plus the one check fit
+  code_checks: >-
+    unit tests before any fit: L_tss is zero for a batch without positives and equals the
+    cross-entropy of softmax(|v| / tau) at the TSS for one positive row; lambda = 0 reproduces
+    the v4 fit of the same seed bit for bit on a short run; one forward and backward pass per arm
+    with nonzero gradient on delta_unit and sigma_unit from L_tss alone; the pinned files
+    unchanged
+
+readout:  # v4 fields, plus
+  added:
+    - BCE and L_tss apart, on the training rows at every epoch
+    - the signed TSS error on validation positives (median, share within 2 nt of the median, median by spacer), as the R-742 diagnostic, at the last epoch
+    - the share of validation positives within 2 nt of the TSS on decoy rows apart (decoy positives carry a second -35 box)
+  comparison: >-
+    PG2v5 - PG2 and PG2pv5 - PG2p per seed against the v1 fits; PG2v5m - PG2v5 per seed; all
+    descriptive (v4 ran no 10-seed stage, so there is no v4 counterpart per seed)
+
+gate: >-
+  same as v1, applied to PG2v5 and PG2pv5 against PG1. G3 now reads a quantity the arm is
+  trained on: it tests that the TSS learned on training rows holds on unseen validation rows of
+  the same generator, not that it emerges from the class loss. PG2v5m is read with the same
+  quantities, descriptively
+
+open_questions:  # answered R-755: every recommendation adopted (owner_answers)
+  1: >-
+    Form of C7. Recommended: cross-entropy of softmax_t(|v_t| / tau) at the TSS, as above.
+    Alternatives: a Gaussian target over t (width 2 nt, the G3 tolerance) in place of the one-hot;
+    or a margin loss, |v_TSS| above every |v_t| with |t - TSS| > 2 by 0.1.
+  2: >-
+    Weight and temperature. Recommended: lambda = 1, tau = 0.1, fixed. Alternative: lambda = 0.1,
+    so the class loss leads; or a lambda grid (0.1, 1), doubling the fits.
+  3: >-
+    How long C7 acts. Recommended: every epoch. Alternative: the first 10 epochs only, then BCE
+    alone, so G3 at epoch 60 also tests that the class loss keeps the anchor once placed (closer
+    to the emergence question of the proposal).
+  4: >-
+    What G3 means now. Recommended: keep G3 as written and state in the readout that it tests
+    generalisation of a trained TSS, not emergence. Alternative: add a descriptive arm PG2v5x
+    with C7 on the first 10 epochs only (if 3 stays at every epoch), 10 more fits.
+  5: >-
+    The P1 rule. Recommended: as design.probe_P1 (BCE below 0.60, one-box rejection at least
+    0.5, validation TSS share at least 0.5 at epoch 10). Alternative: the v4 rule plus the TSS
+    share.
+  6: >-
+    The project stage. A TSS term needs TSS positions on project rows; the TSS-anchored builds
+    (E9, R-740) have them for part of the sources. Recommended: out of scope here, settled by the
+    trio pilot's own contract. Alternative: record now that a pass binds the trio pilot to
+    TSS-anchored rows only.
+  7: >-
+    Seeds. Recommended: 10, as v1 to v4.
+
+gates:
+  design_approval: {status: open, by: 'R-757'}
+  code: {status: closed, needs: 'design approval; v5 stage in the runner, C7, the added trace fields, unit tests, make check-remote'}
+  execution: {status: closed, needs: 'code open, probe P1 passed and a release for bioserver04; contract hash recorded in the run'}
+
+owner_answers:  # R-755, "Aceito as sete" (the seven recommendations of R-753)
+  tss_term: cross-entropy of softmax_t(|v_t| / tau) at the generator's TSS, positive training rows only (C7)
+  weight_and_temperature: lambda = 1, tau = 0.1, fixed
+  duration: every epoch
+  g3: kept as written; the readout states that it tests generalisation of a trained TSS, not emergence
+  probe_rule: BCE below 0.60, one-box rejection at least 0.5 and validation TSS share within 2 nt at least 0.5 at epoch 10 (design.probe_P1)
+  project_stage: out of scope; settled by the trio pilot's own contract
+  seeds: 10, as v1 to v4
