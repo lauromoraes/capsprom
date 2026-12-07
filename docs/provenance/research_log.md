@@ -18299,3 +18299,17 @@ The contract's pending list keeps only the bounded release.
 - **Readout.** Accuracy 0.750, MCC 0.504 (still rising: accuracy 0.53 at epoch 1, 0.75 at 10); TSS median absolute error 1 nt, signed median 0 (quantiles 5 and 95: −2 and +2; per spacer −1 to +1), decoy rows 0.902 within 2 nt; L_tss fell from 4.42 to 2.11 and BCE from 1.67 to 0.49; deltas −38.9, −14.8, 17.7, 44.3 nt, sigma 4.1 to 7.9; no class saturation, promoter saturation 0.006; decoy-positive acceptance 0.84. One seed, 10 epochs; a reading, not a test.
 - **Next.** The 30 fits and the PG1 equivalence check need the execution gate: a release for bioserver04 with the contract hash.
 - **State.** No contract, release, dataset or split changed.
+
+## R-768 · 2026-12-07 · PGCaps synthetic stage v5: release v1 drafted for bioserver04
+
+- **Request (project owner, 2026-12-07).** "Redija o release", after P1 passed (R-767).
+- **Draft.** `configs/pgcaps_synthetic_stage_v5_release_v1.yaml` (status draft): opens training_enabled alone for the v5 contract (88bbe5a7…) on bioserver04, CPU, one thread per fit, 6 workers at nice 10 (host load average above 40). Work: the 30 fits, the PG1 equivalence check against the v1 run folder on the host (readout.json 90886302…, checked at drafting) and the readout. Cost: about 52 minutes per 60-epoch fit from P1's 9 minutes for 10 epochs, so about 6 hours.
+- **Code gate as recorded.** PGCaps tests v1 to v5 green; make check-remote had 1 failure and 8 errors, all in other sessions' uncommitted pilot files. The release states this; the owner decides whether it suffices.
+- **State.** Not authorized; nothing launched. No contract, dataset or split changed.
+
+## R-769 · 2026-12-07 · PGCaps synthetic stage v5: release v1 authorized; the 30 fits launched on bioserver04
+
+- **Authorization (project owner, 2026-12-07).** "Autorizo e rode", for `configs/pgcaps_synthetic_stage_v5_release_v1.yaml` as drafted in R-768, including its record of the code gate (PGCaps tests green; the tree's make check-remote failures are in other sessions' pilot files).
+- **Release.** Status authorized; sha256 e9780e648b97655329c4459b02f2f88a41cd20f88a98802e5d3ba2d6009548bb. It opens training_enabled alone for the v5 contract (88bbe5a7…).
+- **Launch.** The commit that holds the release, as an LF `git archive`, into `/mnt/data/dprom/pgcaps_synthetic_stage_v5/repo-<commit>`; prepare, then run with this release, the v1 run folder for the PG1 check, 6 workers at nice 10; registry entry `pgcaps-synthetic-stage-v5`.
+- **State.** No dataset or split changed. No test partition exists in this stage.

@@ -1,0 +1,43 @@
+# Release v1 of the PGCaps synthetic stage v5 (configs/pgcaps_synthetic_stage_v5.yaml, approved R-757).
+# It records the code gate (R-761) and probe P1 (R-767) as passed and opens training_enabled alone,
+# on bioserver04, CPU only. Drafted R-768; authorized by the project owner on 2026-12-07 ("Autorizo e rode", R-769).
+release:
+  name: pgcaps-synthetic-stage-v5-release-v1
+  version: 1.0.0
+  status: authorized
+  drafted_on: '2026-12-07'
+  authorized_on: '2026-12-07'
+  authorized_by: project_owner
+  research_log: R-757, R-761, R-767, R-768, R-769
+
+scope:
+  contract: configs/pgcaps_synthetic_stage_v5.yaml
+  contract_sha256: 88bbe5a72a055324c7840c2496da2f22b403c3b2b2d58de4210cbfebd2020039
+  code_gate: >-
+    passed for PGCaps: stage v5 and C7 in the runner (3b8485a, R-761) with their tests, and the
+    PGCaps tests v1 to v5 (44) green; make check-remote on the tree had 1 failure and 8 errors, all
+    in other sessions' uncommitted pilot files (test_primary_scale_pilot.py,
+    test_capsprom_dynamic_dimension_pilot_v1.py), none in code this stage runs
+  probe_P1: >-
+    passed (R-767): PG2v5 seed 0 at epoch 10, BCE 0.490, one-box rejection 0.749, validation TSS
+    share within 2 nt 0.939; snapshot sha256 c61fa71df643ef76cfd723f0111d0d2a23443dff8e95b0b014d4d247e99aabd2
+  work: >-
+    the 30 fits of the contract (PG2v5, PG2pv5, PG2v5m x seeds 0 to 9, 60 epochs each), the PG1
+    equivalence check (PG1 seed 0 rerun, matched within 1e-12 to the v1 fit, then the ten v1 PG1
+    fits copied) and the readout; synthetic data only
+  host: bioserver04
+  device: cpu
+  threads: 1 per fit
+  workers: 6, at nice 10, because the host is shared with other CPU runs (load average above 40 at drafting)
+  environment: /mnt/data/dprom/envs/capsprom-py313
+  run_folder: /mnt/data/dprom/pgcaps_synthetic_stage_v5
+  v1_run_folder: /mnt/data/dprom/pgcaps_synthetic_stage_v1/outputs (readout.json sha256 908863022a32c979ff32267dcd7fe65bd731e1936bae651e12a0d1e8364fd394, checked on the host at drafting)
+  code: the commit that holds this release, sent as `git -c core.autocrlf=false archive` into repo-<commit> and checked by the contract hash
+  inputs_on_host: none besides the v1 run folder; the generator builds every row from its seed
+  dry_check: prepare passes the contract hash; run refuses without this release; probe P1 already ran the v5 code on the host
+  returned_to_workstation: plan_state.json, fits/*.json, readout.json and the run log, into outputs/remote_snapshots/pgcaps_synthetic_stage_v5/, checksum-verified
+  cost_estimate: P1 (10 epochs, one fit) ran in about 9 minutes on the loaded host, so about 52 minutes per 60-epoch fit; 31 fits at 6 workers, about 6 hours if the load holds
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false
