@@ -27,6 +27,11 @@ Owner decisions of 2026-12-04 (side chat), carried here unchanged:
 Owner decision of 2026-12-06: a second matching caliper on the genomic controls is set
 aside in all three proposed forms, on the capacity measured in F-205 (section 8, R-689).
 
+Owner decision of 2026-12-07: question 1 of section 10 is answered. The trio is not
+changed; CDBProm *S.* Typhimurium is added as a fourth dataset so that the motif pair
+runs on three datasets, and iPro-MP 15 *P. putida* keeps no motif panel and is read as
+the dataset-level control cell of the motif 2x2 (sections 2, 5 and 9).
+
 The design direction and the condition list are approved. No contract, build, code, or run
 is. A data change needs a new versioned build and contract
 (`specs/data_provenance_policy.md`); every gate stays closed until the owner answers
@@ -66,7 +71,7 @@ other?** The object of interest is the full train-by-test matrix, not any single
 
 ## 2. Training arms
 
-Four arms, at the G3 lock with F1, on the pilot R trio:
+Four arms, at the G3 lock with F1, on the pilot R trio and on CDBProm *S.* Typhimurium:
 
 | Arm | Training negatives | Role |
 | --- | --- | --- |
@@ -78,6 +83,11 @@ Four arms, at the G3 lock with F1, on the pilot R trio:
 Training is what costs; panels are inference. Every other condition of section 3 therefore
 enters as an **evaluation panel only**, which gives the whole matrix for the price of four
 trainings. Making a panel into a training arm is a larger and separate commitment.
+
+The fourth dataset of the owner decision of 2026-12-07 carries the same four arms, so the
+pilot is 16 trainings and not 12. It is added for the motif pair, which needs a trained
+model of its own on that dataset; a panel cannot be read from a model trained elsewhere
+without turning the question into cross-dataset transfer.
 
 One generation seed is enough: seed spread of AUROC was at most 0.017 in the second round.
 
@@ -150,7 +160,8 @@ which no panel of section 3 isolates.
   training loss itself — stays admissible; a share derived from a test panel does not. Any
   such derivation must sit inside the fold, or it leaks across folds, and it is a different
   arm from NC3p, with its own justification.
-- **Cost.** One extra training arm on the trio, so five arms instead of four.
+- **Cost.** One extra training arm per dataset, so five arms instead of four: 20 trainings
+  over the four datasets of section 5.
 - **Blocking.** A weight split other than 50/25/25 changes the output policy, so it needs a
   successor of `specs/negative_control_protocol.md` with its own version and state path
   (`specs/data_provenance_policy.md`), not a parameter change inside this pilot. The nnPU
@@ -201,7 +212,8 @@ recover is bounded by those same small gaps. Two consequences for this section:
 ## 5. Scope
 
 - **Datasets.** The pilot R trio: CDBProm *C. pneumoniae*, CNNProm *E. coli*, iPro-MP 15
-  *P. putida*.
+  *P. putida*; and CDBProm *S.* Typhimurium, added by the owner decision of 2026-12-07 so
+  that the motif pair runs on three datasets.
 - **Motif panels do not cover the trio.** F-203 puts the largest positive-control
   per-position difference on the -10 box in 23 bacterial datasets, on the TSS in iPro-MP 08,
   09, 19 and 23, on the TATA region in the two archaea (iPro-MP 11, 21), and on the **-35
@@ -213,10 +225,20 @@ recover is bounded by those same small gaps. Two consequences for this section:
   | --- | --- |
   | CNNProm *E. coli* | -10 box |
   | CDBProm *C. pneumoniae* | -35 box (F-203), with -10 as a secondary read |
+  | CDBProm *S.* Typhimurium | -10 box |
   | iPro-MP 15 *P. putida* | **none; no motif panel** |
 
-  The motif panels therefore run on 2 of the 3 datasets. Question 1 of section 10 asks
-  whether to accept that or to change the trio.
+  The motif panels therefore run on 3 of the 4 datasets. Question 1 of section 10 is
+  decided: the trio stays and *S.* Typhimurium is added, rather than a dataset of the trio
+  being replaced. Declared before any run, as the reason for that choice: *S.* Typhimurium
+  is in none of the exception lists of F-203, so its largest positive-control difference
+  sits on the -10 box like the other 23 bacterial datasets; E9 audit v6 verified all 981
+  of its positives at offset 0 (F-233); it is already the third member of the recon pilot
+  trio (R-449); and it uses no RegulonDB row, so its build and its panels may both run on
+  bioserver03 (section 7 of the control protocol v2). F-203 is a training-only descriptive
+  statistic and this is the only use made of it here, which is why the reason is written
+  down before the pilot runs. Its `source` negatives carry 7 records of 99 nt (F-034,
+  F-035, an off-by-one in the authors' sampling), which the NC0 arm inherits.
 - **`genomic_offset` feasibility.** The machinery exists for all 36 datasets: build config
   v3 produced every `recon` panel and audit v2 passed all 36 (F-202) using the 100-nt margin
   around every positive locus and every E9 v4 map TSS. But a fixed offset removes the freedom
@@ -224,7 +246,7 @@ recover is bounded by those same small gaps. Two consequences for this section:
   way F-195 measured it for the GC-matched controls. That check reads coordinates only and is
   cheap. It runs before the panel is built, and its result may cut the distance series.
 - **The four TSS-only and the two archaeal groups** are out of scope here; they matter only
-  if the pilot is ever extended past the trio.
+  if the pilot is ever extended past the four datasets of this section.
 
 ## 6. Reusable code
 
@@ -292,13 +314,22 @@ positive; without this rule any number it produces is leakage, not performance.
   and `dp_selfcomp` hardest for the GC-only model; `genomic_offset` hardest for the full
   model; `source` easiest. If `genomic_offset` is not hardest for the full model, the signal
   learned is not positional, which contradicts what the null ladder suggests today.
+- **Predeclared expectation on the motif axis.** iPro-MP 15 *P. putida* has no usable -10
+  box (F-203 weak signal, F-198 purine 0.53), so it carries no motif panel and is read as
+  the control cell of the 2x2 at dataset level: if its models still beat the genomic
+  control there, the motif explanation is already insufficient without any decoy. A
+  motif panel built on a PWM that does not discriminate would collapse `motif_decoy`
+  into `genomic_gc_matched` and leave `motif_ablated` close to the positive, with no
+  warning in either number.
 - Exploratory. Outside every Holm family of M-16, no p-value, and never used to select a
   model, a threshold, or a configuration.
 
 ## 10. Questions for the owner
 
-1. **Motif scope.** Accept the motif panels on 2 of the 3 trio datasets (section 5), with
-   the -35 box for *C. pneumoniae*, or change the trio to cover all three?
+1. **Motif scope.** *Decided 2026-12-07: accepted, with a fourth dataset.* The motif pair
+   keeps the -10 box for *E. coli* and the -35 box for *C. pneumoniae*, iPro-MP 15 keeps no
+   motif panel, and CDBProm *S.* Typhimurium is added on the -10 box, so the pair runs on
+   three datasets and the trio is unchanged. The pilot is 16 trainings (section 2).
 2. **Distance series.** ±150, ±300, ±1000 nt for `genomic_offset`, subject to the
    admissibility check?
 3. **Arms.** Accept four training arms with the other four conditions as panels only
