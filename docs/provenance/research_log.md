@@ -18703,3 +18703,11 @@ The contract's pending list keeps only the bounded release.
 - **Table 11 read.** arXiv v2 PDF, appendix B.1: 135 species (100 bacteria, 11 fungi, 2 protozoa, 7 mammals, 10 invertebrates, 5 vertebrates), no archaea, no accession or assembly. No strain of the 36 datasets is named. By genus, 15 datasets are tier C for `dnabert2_ft` (Sinorhizobium, Salmonella, Pseudomonas, Bacillus, Staphylococcus, Streptomyces, Enterobacteriaceae, Xanthomonadales entries with species or strain not given or close) and 21 tier B.
 - **Corpus not checkable.** The README and issue #100 link the corpus as a Google Drive file; on 2026-12-07 it answered HTTP 401 without sign-in, so neither size nor contents could be seen. Issue #153 (open) says it holds raw sequences without species labels. No accession list exists. The owner kept the by-genus tiers; a dataset moves to tier B by alignment only if the corpus becomes readable. The weights license is still unverified.
 - **State.** No dataset, split, contract, release or run changed. No test partition was read. Nothing was downloaded.
+
+## R-805 · 2026-12-07 · Decision M-2: decided
+
+- **Request (project owner, 2026-12-07, "aprovo as respostas recomendadas da seção 9a").** Approve every recommended answer of section 9a of `specs/external_baselines_proposal.md` (R-804).
+- **Decided.** G4 holds `ipro_mp_retrained`, `dnabert2_ft` and `deepromoter`, descriptive in E14; EDEN and the separate DNA_bert_6 classifier are dropped. Pretrained weights follow the three tiers A to C; `dnabert2_ft` tiers are by genus (15 C, 21 B). Transformer budget ceiling 10, patience 3, to be confirmed by a dry run; DeePromoter gaps as in section 5. Order on homegpu01: the frozen-encoder ablation (R-789) first, then, after the G1 and G3 final fits, `deepromoter`, `ipro_mp_retrained`, `dnabert2_ft`.
+- **Changed.** M-2 row of `specs/modeling_methodology.md` decided; baseline list of `specs/project_spec.md`; G4 in `docs/glossary.md`; status of the proposal.
+- **Still to do (section 9a, "What approval changes").** A new evaluation protocol version with tiers A to C (v6 stays immutable); DNABERT-6 and DNABERT-2 in the external-resource register; one contract per G4 model and one for the ablation. The DNABERT-2 weights license is still unverified.
+- **State.** No dataset, split, contract, release or run changed. No test partition was read.

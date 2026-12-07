@@ -6,6 +6,10 @@ Drafted 2026-12-04 at the owner's request ("Sim, redigir M-2"), as the proposal 
 decision M-2 of `specs/modeling_methodology.md` (R-574; primary readout R-577). Nothing here is approved,
 versioned, implemented, or run. Every gate stays closed until the owner answers section 9.
 
+**Decided 2026-12-07 (R-805).** The owner approved every recommended answer of section 9a
+("aprovo as respostas recomendadas da seção 9a"). Implementation follows section 9a,
+"What approval changes", and section 10; no contract exists yet.
+
 The source review behind this draft (papers and repositories read on 2026-12-03 and
 2026-12-04) is summarized in section 8. Facts marked *unverified* there were not read in a
 primary source.

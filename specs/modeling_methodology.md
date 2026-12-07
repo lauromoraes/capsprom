@@ -1025,7 +1025,7 @@ these or needs a design that does not exist.
 | Id | Decision | Proposal |
 | --- | --- | --- |
 | M-1 | CNNProm `orig-pub` replay | **Decided (R-343):** one for the two prokaryotic Table 2 datasets, labeled not comparable with common-protocol results, run after the G1 and G3 test evaluations; contract approved (R-353) |
-| M-2 | Fine-tuned DNA-BERT, iPro-MP, EDEN | **Proposal drafted (R-574), decision proposal drafted (R-804, section 9a), not decided:** `specs/external_baselines_proposal.md` keeps iPro-MP retrained and fine-tuned DNABERT-2, adds DeePromoter, drops EDEN and the separate DNA_bert_6 classifier, as a descriptive group G4 in E14 |
+| M-2 | Fine-tuned DNA-BERT, iPro-MP, EDEN | **Decided (R-805), section 9a of the proposal (R-574):** `specs/external_baselines_proposal.md` keeps iPro-MP retrained and fine-tuned DNABERT-2, adds DeePromoter, drops EDEN and the separate DNA_bert_6 classifier, as a descriptive group G4 in E14 |
 | M-3 | Vocabulary | **Decided (R-329):** "multi-branch" in text; `multi_head` only as the existing configuration key; "multi-head" is kept only for attention |
 | M-4 | Rank of the physicochemical tables and subsets | **Decided (R-226), computed (F-212):** all 38 properties; rank 12, so A3 is a real constraint |
 | M-5 | Auxiliary output heads | None |

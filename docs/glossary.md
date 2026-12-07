@@ -17,7 +17,7 @@ readable names only; codes appear only in its traceability appendix.
 | G2a | Parameter-matched CNN | A CNN derived from the CapsProm lock with the same stem and parameter count (rule D3) |
 | G2b | Tuned CNN | A CNN in the CNNProm family searched under the same budget; revived as the global CNN of E16 (M-19) |
 | G3 | Tuned CapsProm | CapsProm searched per dataset over the frozen space |
-| G4 | External baselines (proposed) | iPro-MP retrained (`ipro_mp_retrained`), fine-tuned DNABERT-2 (`dnabert2_ft`), and DeePromoter (`deepromoter`) under the common protocol, descriptive in E14 (`specs/external_baselines_proposal.md`) |
+| G4 | External baselines (decided, M-2, R-805) | iPro-MP retrained (`ipro_mp_retrained`), fine-tuned DNABERT-2 (`dnabert2_ft`), and DeePromoter (`deepromoter`) under the common protocol, descriptive in E14 (`specs/external_baselines_proposal.md`) |
 | lock | Selected configuration | The configuration a search locks for a dataset |
 
 ## Experiments (`specs/modeling_methodology.md`, experiment matrix)

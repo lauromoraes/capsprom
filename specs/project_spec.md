@@ -133,9 +133,9 @@ Baseline models:
 
 - XGBoost.
 - CNNProm.
-- iPro-MP.
-- EDEN.
-- Fine-tuned DNA-BERT.
+- iPro-MP, retrained under the common protocol (G4, M-2).
+- Fine-tuned DNABERT-2 (G4, M-2).
+- DeePromoter (G4, M-2).
 
 Proposed models:
 
