@@ -12257,11 +12257,11 @@ the G3 locks as they are.
 - **State.** No test partition was read. No contract, release, gate, dataset or split
   changed. `manifests/remote_jobs.json` marks the job `completed`.
 
-## R-451 — 2026-12-01: Residual stem feasibility pilot approved
+## R-451 · 2026-12-01 · Residual stem feasibility pilot approved
 
 The owner approved `configs/capsprom_global_recon_residual_pilot_v1.yaml` (R-449) in chat; status `design_approved_execution_blocked`, `owner_study_approval: true`. No execution gate is open. Next: a bounded homegpu01 release covering the hash-verified transfer of the trio (C. pneumoniae, S. typhimurium, P. putida; no RegulonDB-derived data) from the bioserver03 run folder and a one-batch memory check. The pilot is descriptive only; the E15 screening stays paused (R-445).
 
-## R-452 — 2026-12-01: Residual stem feasibility pilot release drafted
+## R-452 · 2026-12-01 · Residual stem feasibility pilot release drafted
 
 At the owner's request (relayed from the fork that drafted R-449 and R-451: this session now leads the pilot), `configs/capsprom_global_recon_residual_pilot_v1_release_v1.yaml` was drafted, status `draft_pending_owner_authorization`, all gates false.
 
@@ -12370,7 +12370,7 @@ At the owner's request (relayed from the fork that drafted R-449 and R-451: this
       commit;
     - the S2g model, since `0de0f42`.
 
-## R-456 — 2026-12-01: Residual stem feasibility pilot release authorized
+## R-456 · 2026-12-01 · Residual stem feasibility pilot release authorized
 
 After the draft was committed (87c316f), the owner authorized `configs/capsprom_global_recon_residual_pilot_v1_release_v1.yaml` in chat ("Commit, then authorize"). Status `authorized`; it opens `screening_enabled` alone for the pilot contract `de9dadc2…`. Not launched. Before the launch: the hash-checked transfer of the trio's training files and fold manifests, the code archive, the dry check, and the one-batch memory check on homegpu01, then the registry entry and a launch entry here.
 
@@ -12432,7 +12432,7 @@ After the draft was committed (87c316f), the owner authorized `configs/capsprom_
 - **Pending.** Hypothesis 1 can be confirmed by measuring the coupling-coefficient entropy and the distance from 1/2 in D's kept checkpoints, by inference on training rows only. The E8 contract lists this as a conditional follow-up that needs its own contract, so it was not run.
 - **State.** No contract, release, gate, dataset or split changed. Nothing was trained.
 
-## R-460 — 2026-12-02: Residual stem feasibility pilot launched on homegpu01
+## R-460 · 2026-12-02 · Residual stem feasibility pilot launched on homegpu01
 
 On the owner's "Yes, launch it", under the release authorized in R-456 (`4514a364…`):
 
@@ -12478,7 +12478,7 @@ The pilot selects nothing. The E15 residual screening stays paused (R-445) until
 - **Reading.** At the local G3 locks, routing by agreement barely moves the couplings away from 1/2, because each of the hundreds of primary-capsule votes is small. This explains the E8 equivalence (R-457, R-459): arm U computes nearly the same function as D. A routing variant would have to change this regime, for example with fewer or stronger primary capsules or a temperature on the agreement logits, to matter. Any such variant needs its own contract.
 - **State.** No lock, contract, release, gate, dataset or split changed. Nothing was trained.
 
-## R-462 — 2026-12-02: Residual stem feasibility pilot finished and read
+## R-462 · 2026-12-02 · Residual stem feasibility pilot finished and read
 
 The pilot launched in R-460 finished on homegpu01 at 10:07:49Z with exit code 0: 30 of 30 fits completed, none failed, about 17 minutes. `plan.json` (`5cbd61c4…`) and `mlflow.db` (`5f24f397…`) were returned to `outputs/remote_snapshots/capsprom_global_recon_residual_pilot_v1/` with SHA-256 equal to the host copy. `scripts/analyze_e15_residual_pilot.py --mlflow …` wrote `readout.json` there (`a65b674c…`). Descriptive only; nothing is selected (R-449).
 
@@ -12546,7 +12546,7 @@ The pilot launched in R-460 finished on homegpu01 at 10:07:49Z with exit code 0:
 - **bioserver03 worker.** Not launched. The E16 screening (PID 9034, 15.5 h elapsed) still holds the GPU. It joins when E16 ends and has been returned.
 - **State.** Training of the pilot has started; no test partition is read. The test step and the E15 and E16 residual screenings stay paused (R-442, R-445).
 
-## R-465 — 2026-12-02: Revised residual stem block proposal drafted
+## R-465 · 2026-12-02 · Revised residual stem block proposal drafted
 
 At the owner's request ("Yes, draft it"), after a critical review of the feasibility pilot (R-462), `specs/residual_stem_block_v2_proposal.md` was drafted. It is not approved, and no code, contract, or run was made.
 
@@ -12556,13 +12556,13 @@ At the owner's request ("Yes, draft it"), after a critical review of the feasibi
 - **Consequences.** The E15 residual screening v1 release (R-427) would be superseded by a successor contract and release, never launched. E16 and D3 would take the same variant (R-416).
 - **Open questions.** Four for the owner: the pilot shape, splitting the bottleneck from the dilation, reuse of the trio, and waiting for the stem pilot.
 
-## R-466 — 2026-12-02: Revised residual block pilot shape decided
+## R-466 · 2026-12-02 · Revised residual block pilot shape decided
 
 - **Decision (project owner, 2026-12-02, "Avance com a opção B").** Question 1 of `specs/residual_stem_block_v2_proposal.md` (R-465) is closed: the block pilot runs both new variants, `identity_start` and `bottleneck`, against `post_add` and B = 0, with seeds 42 to 44: 7 arms per base and 126 fits.
 - **Reason.** One pilot answers both questions: whether an identity start is enough, and whether lower capacity and wider context help beyond it. A later third pilot would cost a full contract, release, and transfer cycle, far more than the extra 36 small fits. The decision rule of section 4 keeps `identity_start` as the default; `bottleneck` replaces it only if it wins by more than the measured seed noise.
 - **State.** Questions 2 to 4 are still open, and the proposal is not approved. No code, contract, or run exists. The pilot still waits for the stem normalization readout (R-463, R-464), unless question 4 is answered otherwise.
 
-## R-467 — 2026-12-02: Revised residual block: bottleneck and dilation split
+## R-467 · 2026-12-02 · Revised residual block: bottleneck and dilation split
 
 The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-465): the bottleneck and the dilation are separate variants ("Separados"), so the block pilot shows which one helps.
 
@@ -12797,7 +12797,7 @@ The owner answered question 2 of `specs/residual_stem_block_v2_proposal.md` (R-4
   (R-448) is added once the launcher is running.
 - **State.** Nothing trains yet. No test partition was read.
 
-## R-477 — 2026-12-02: Weight decay and one-cycle pilots proposed
+## R-477 · 2026-12-02 · Weight decay and one-cycle pilots proposed
 
 At the owner's request ("Desejo realizar 2 pilotos. Um para AdamW e outro para OneCycle (este com todas as 50 épocas)"), `specs/training_protocol_pilots_proposal.md` drafts two training protocol pilots.
 
@@ -12807,28 +12807,28 @@ At the owner's request ("Desejo realizar 2 pilotos. Um para AdamW e outro para O
 - **Decision rules.** Fixed in the spec before any score: a change is proposed for the protocol only if it has no collapse and its median seed-mean paired difference beats the seed noise floor; validation only, no test file.
 - **Open questions.** The order of the two pilots, and whether a combination pilot precedes adopting both. Nothing was approved, run, or committed.
 
-## R-478 — 2026-12-02: Weight decay pilot runs before the one-cycle pilot
+## R-478 · 2026-12-02 · Weight decay pilot runs before the one-cycle pilot
 
 The owner answered question 1 of `specs/training_protocol_pilots_proposal.md` (R-477) with "AdamW primeiro": the weight decay pilot runs first, then the one-cycle pilot, both after the stem normalization pilot readout (R-463, R-464). Question 2 (a combination pilot before adopting both) stays open. Nothing was approved, run, or committed.
 
-## R-479 — 2026-12-02: No combination pilot for weight decay and one-cycle
+## R-479 · 2026-12-02 · No combination pilot for weight decay and one-cycle
 
 The owner answered question 2 of `specs/training_protocol_pilots_proposal.md` (R-477) with "Não": if both the weight decay pilot and the one-cycle pilot pass, each change is adopted on its own result, without a combination pilot. Both questions of the spec are now decided (R-478, R-479). Nothing was approved, run, or committed.
 
-## R-480 — 2026-12-02: Revised residual block: reuse of the pilot trio accepted with a sensitivity readout
+## R-480 · 2026-12-02 · Revised residual block: reuse of the pilot trio accepted with a sensitivity readout
 
 The owner answered question 3 of `specs/residual_stem_block_v2_proposal.md` (R-465) with "Opção B": the block pilot keeps the recon pilot trio (C. pneumoniae, S. typhimurium, P. putida), whose fold 0 is validation and never test, and the successor of the E15 residual screening contract adds a sensitivity readout without the trio (27 datasets) that reports whether the admitted values of B change. It costs no fit. The reuse can bias the screening only slightly in favor of the chosen block: rule 2 picks `identity_start` without a score, and the trio is 3 of 30 datasets. Question 4 (wait for the stem normalization pilot) stays open. Nothing was approved, run, or committed.
 
-## R-481 — 2026-12-02: Revised residual block pilot waits for the stem normalization readout
+## R-481 · 2026-12-02 · Revised residual block pilot waits for the stem normalization readout
 
 The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-465) with "Sim, esperar": the block pilot runs only after the readout of the stem normalization pilot (R-463, R-464) and carries its stem choice (N0, F1, both, or neither) in every arm, B = 0 included, so it is never rerun because of that choice. All four questions of the spec are now decided (R-466, R-467, R-480, R-481). Nothing was approved, run, or committed.
 
-## R-482 — 2026-12-03: Residual stem feasibility pilot training rows removed from homegpu01
+## R-482 · 2026-12-03 · Residual stem feasibility pilot training rows removed from homegpu01
 
 - **Action (project owner, 2026-12-03, "Prossiga com as sugestões de apagar").** At 2026-12-03T00:37Z the host copy of the training rows of the residual stem feasibility pilot (R-452, R-456, R-462) was deleted, as its release prescribes once the readout ends: the 6 files (training file and fold manifest of C. pneumoniae, S. typhimurium, and P. putida, 2.9 MB) under `/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v1/data/interim/prokaryotic_recon_training_v1/`. The originals stay on bioserver03, pinned by the materialization record (`10056b10…`).
 - **Kept.** Checkpoints, per-fit results, `plan.json`, and the MLflow store in `outputs/` (1.5 GB) stay on the host until the stem normalization pilot readout (R-463, R-464), as material to diagnose the s20-res2 ×2 learning-rate collapse; the readout copies were already returned and verified (R-462). The `data/README.md` of the code archive stays.
 
-## R-483 — 2026-12-03: SparseCapsProm pilot (pilot T): base, sparse map, and rank-2 arms decided
+## R-483 · 2026-12-03 · SparseCapsProm pilot (pilot T): base, sparse map, and rank-2 arms decided
 
 - **Decisions (project owner, 2026-12-02, in a forked session).** "G3 lock + entmax": the SparseCapsProm pilot runs at the S2g form of the G3 lock of each dataset (D1), as pilot S did, and does not wait for the Efficient CapsProm readout (R-450, R-455); its sparse map is entmax-1.5 (D2). "Sim, T4 e T5": the rank-2 positional arms T5 (`capsprom_effcaps_rank2`) and T4 (`sparsecapsprom_rank2`) join the 2 × 2 factorial (D6). "Código + benchmark": the current step is code and a benchmark only. The owner confirmed in this session that the spec records these decisions ("Sim, atualizar").
 - **Code.** Commit `803493d`: exact entmax-1.5, shared votes, and rank-2 positional votes (`POSITIONAL_RANK = 2`, `U` initialized at zero) in `capsprom_efficient.py`, with tests.
