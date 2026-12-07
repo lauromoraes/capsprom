@@ -9,7 +9,7 @@
 # tests/test_sparse_capsprom_search_readout_v1.py checks the pins and the rules.
 contract:
   name: sparse-capsprom-search-readout-v1
-  version: 0.1.0
+  version: 0.2.0
   status: draft_awaiting_owner_design_approval
   drafted_on: '2026-12-07'
   research_log: R-694, R-695, R-783
@@ -21,14 +21,14 @@ contract:
     dimension lock on inner-fold validation MCC, and with how many trainable parameters
   owner_decisions:  # proposed; the owner approves or changes each
     R1: >-
-      host; bioserver03 in the T0 dimension search run folder, whose six training files passed
-      check_materialized and whose CNNProm E. coli rows are allowed there (R-152, R-172, R-175),
-      so no RegulonDB extension is needed (recommended). Alternative: homegpu01 in the stage 3 run
-      folder, which needs a new extension of rule 3 for this readout
+      host; homegpu01 in the stage 3 run folder, whose training files were copied from pilot W and
+      checked against the materialization record (release v2, R-764), and whose search ledgers sit
+      beside them (owner choice, 2026-12-07, R-795). The CNNProm E. coli rows there need an owner
+      extension of RegulonDB rule 3 to this readout before any release
     R2: reading; the primary estimate and parsimony reading of the study contract, with the screen summary of the T0 readout (below); no promotion
-    R3: degenerate fits; the M-20f rate per arm in the refit, next to every MCC and never a selection rule; the rate per (d_in, d_out) cell of the stage 3 search is already reported (zero in every cell, R-783) and is repeated only if its ledgers are on the readout host
+    R3: degenerate fits; the M-20f rate per arm in the refit, next to every MCC and never a selection rule; the rate per (d_in, d_out) cell of the stage 3 search is already reported (zero in every cell, R-783) and is repeated from the ledgers in the run folder
     R4: norms; the class-capsule length and saturated share at each fold job's best checkpoint, as in pilot Y (threshold 0.95), descriptive. The support measures of pilots T and stage 2, also listed in the study contract, need code this runner lacks and are left out (alternative - add them)
-    R5: seed 42 check; seed 42 repeats each lock trial of its search, on another host for D (homegpu01) or E (bioserver03) whichever R1 picks; the largest absolute fold difference from the ledger is reported as a host check and changes nothing
+    R5: seed 42 check; seed 42 repeats each lock trial of its search, on homegpu01; for D that is the search's own host (a reproduction check), for E a change of host from bioserver03 (a host check); the largest absolute fold difference from the ledger is reported and changes nothing
   forking_paths_note: >-
     T3 was kept by pilot T and stage 2 on these three datasets and its d_out values after pilot Y;
     the T0 lock comes from a space searched after pilot Y on the same datasets. A positive screen
@@ -71,12 +71,12 @@ design:
   seeds: [42, 43, 44]
   folds: [0, 1, 2, 3, 4]
   fits: 90  # 2 arms x 3 datasets x 3 seeds x 5 folds
-  cost_estimate: about 1 to 2 h on either GPU, rough (90 fits; the T0 readout plan had the same size, and stage 3 ran 639 fits in 10.4 h on the GTX 1080 of homegpu01)
+  cost_estimate: about 1 to 2 h on the GTX 1080 of homegpu01, rough (90 fits; the T0 readout plan had the same size, and stage 3 ran 639 fits in 10.4 h on the GTX 1080 of homegpu01)
   host:
     device: cuda
-    hosts: bioserver03 only, environment capsprom-py313-torch2130-cu126, as the T0 dimension search (R1)
-    run_folder: the T0 dimension search run folder, whose six training files passed check_materialized and are the files of both searches
-    regulondb_limit: only CNNProm E. coli training-partition rows on bioserver03 (R-152, R-172, R-175), never an acquired RegulonDB file
+    hosts: homegpu01 only, environment /home/lauro/.conda/envs/capsprom-py313 (torch 2.13.0+cu126), as the stage 3 search (R1)
+    run_folder: /home/lauro/capsprom_runs/sparse_capsprom_search_study_v1, whose six training files passed check_materialized and are the files of both searches
+    regulondb_limit: only the CNNProm E. coli training-partition rows already in that run folder, under an owner extension of rule 3 to this readout (pending), never an acquired RegulonDB file
     gpu_sharing: never with another run on the same GPU
 
 parameter_counts:  # trainable parameters from EfficientSearchSpace.parameter_count, as in both lock records
@@ -92,7 +92,7 @@ measures:
   degenerate_fits:  # M-20c, M-20f (R-638)
     threshold: best validation MCC below 0.05
     refit: share of fold jobs per (dataset, arm), over three seeds and five folds
-    search: per (dataset, d_in, d_out) cell of the stage 3 search ledger, already reported (R-783); repeated if the ledgers are on the host
+    search: per (dataset, d_in, d_out) cell of the stage 3 search ledger, already reported (R-783); repeated from the ledgers in the run folder
   descriptive:
     - lock dimensions, configurations, and boundary axes of both arms (lock records); P. putida's D lock has a learning rate near the lower bound (1.019e-4)
     - the lowest fold MCC of each lock in its ledger (study contract, collapse_note)
@@ -117,6 +117,7 @@ code_needed: []  # src/capsprom/dimension_readout.py and scripts/run_dimension_r
 
 pending:
   - owner approval of R1 to R5
+  - an owner extension of RegulonDB rule 3 to this readout on homegpu01 (docs/regulondb_license_compliance.md)
   - an owner-authorized bounded release naming the commit and the host snapshot
 
 execution_gates:

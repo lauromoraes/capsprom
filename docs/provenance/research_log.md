@@ -18585,3 +18585,10 @@ The contract's pending list keeps only the bounded release.
 - **Queue.** On bioserver03, behind the dynamic-routing capsule dimension pilot (chain_dd, RTX 3060 busy until about 2026-12-08T03:00Z). The G3 refit v3 test was not queued (its test gate is closed), so the pilot J waiter waits only for `/mnt/nupeb/dprom/ops/chain_dd.exit` = 0 and a free GPU; a non-zero exit stops the wait.
 - **Next.** Send the code as an LF git archive of the commit holding this entry, set up the run folder with read-only links to the v3 run folder, the dry check, then the waiter, a resume row and the registry entry.
 - **State.** No contract, dataset, split, or model changed. No test partition was read.
+
+## R-795 · 2026-12-07 · Content-pooling stage 3 readout: host changed to homegpu01
+
+- **Request (project owner, 2026-12-07, "Change host to homegpu01").** The owner picked the alternative of decision R1 of the readout draft (R-793).
+- **Contract.** `configs/sparse_capsprom_search_readout_v1.yaml` v0.2.0, still a draft with every gate closed: host homegpu01 (GTX 1080, `/home/lauro/.conda/envs/capsprom-py313`, torch 2.13.0+cu126) in the stage 3 run folder `/home/lauro/capsprom_runs/sparse_capsprom_search_study_v1`, whose training files were checked against the materialization record (R-764) and whose search ledgers sit beside them, so the M-20f cell rates are repeated from them. Seed 42 is now a reproduction check for D (its own host) and a host check for E (bioserver03 to homegpu01). Pending: owner approval of R1 to R5, an owner extension of RegulonDB rule 3 to this readout on homegpu01 (the CNNProm E. coli rows), then a bounded release.
+- **Test.** `tests/test_sparse_capsprom_search_readout_v1.py` pins the host; 16 passed on bioserver04 with the dimension-readout and RegulonDB tests, ruff clean on `src` and the test.
+- **State.** No run, release, dataset, or split changed; nothing sent to a host. No test partition was read.
