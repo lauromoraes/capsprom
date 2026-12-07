@@ -18115,3 +18115,26 @@ The contract's pending list keeps only the bounded release.
 - **Registry.** `capsprom-primary-scale-pilot-v1` closed: completed, exit code 0.
 - **State.** No dataset, split, contract or release changed. The owner decides what follows.
 
+
+## R-756 · 2026-12-07 · Primary-scale pilot: owner decision on b0, F3 and the residual axis
+
+- **Request (project owner, 2026-12-07, "Registre o item 1").** Record what the readout of
+  R-754 fixes, as proposed after it: b0 stays, F3 is adopted for later residual-block fits,
+  and the residual axis shows no gain.
+- **Decision.**
+  1. **b0 stays** the primary-capsule base. BatchNorm before the squash is rejected under
+     rule 1 (median paired difference -0.137 against b0, every cell negative).
+  2. **F3 at τ = 0.05 is adopted for later residual-block contracts** (rule 7: the anchor's
+     only collapse escaped; the other fits did not move). The other items of the proposed scope
+     in `specs/capsule_collapse_investigation_proposal.md` (PGCaps, normalized-pooling arms
+     outside the lock dimensions, other models with unbounded primary or stem scale) stay
+     proposed. The G3 locks and the reference configuration (E5) stay out. The evidence is one
+     collapse; the F3 counterfactual (R-749, 16 collapsed residual v2 fits) would test it on a
+     larger sample, and whether it still runs is open.
+  3. **The residual axis shows no gain.** `identity_start-b2` with F3 reaches a median of 0.454
+     against 0.572 for b0. The rule-4 decision of the residual pilot v2 stays open.
+- **Records.** `specs/primary_capsule_scale_proposal.md` (status and section 7),
+  `specs/capsule_collapse_investigation_proposal.md` (readout and decision under the F3 rule),
+  `docs/glossary.md` (primary-scale pilot row).
+- **State.** No contract, release, dataset or split changed. Nothing was trained. No test
+  partition was read.

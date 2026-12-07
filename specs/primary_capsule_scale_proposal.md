@@ -4,9 +4,9 @@
 
 Drafted 2026-12-06 (log R-706) at the owner's request, after the residual block pilot v2
 readout (R-647). The questions of section 6 are answered (R-727, R-731), and the code of
-the two levers is written (R-731). It has no contract, release, or run yet. Nothing approved
-or authorized changes because of this draft. The pilot runs on bioserver03, because no job
-goes to homegpu01 until further notice (owner, 2026-12-06).
+the two levers is written (R-731). The contract was approved (R-735) and the pilot ran on
+homegpu01 under release v2 (R-743, R-745) instead of bioserver03, after the owner reopened
+homegpu01. Readout R-754, owner decision R-756: see section 7.
 
 ## 1. Why
 
@@ -194,3 +194,15 @@ seeds.
 - **Code (R-731).** `primary_normalization` in `CapsPromConfig` and `patience_floor_mcc` in
   `NeuralTrainingConfig`, each absent from the training payload when off. The pilot
   contract and its runner are still to be written.
+
+## 7. Outcome (R-754, R-756)
+
+- **Run.** homegpu01 under release v2 (R-745); 126 of 126 fits completed, exit code 0.
+- **Rule 1.** The lever is not admissible: `b0-pn` has no collapse, but its median paired
+  difference to b0 is -0.137, and every cell is negative. Rules 2 to 5 stay descriptive;
+  the three residual arms with the lever lose about as much (-0.130 to -0.144).
+- **Rule 7.** F3 is adopted for its scope (one anchor collapse, escaped; shift 0.0).
+- **Owner decision (2026-12-07, R-756).** b0 stays the primary-capsule base. F3 is adopted
+  for later residual-block contracts. The residual axis shows no gain: `identity_start-b2`
+  with F3 reaches a median of 0.454 against 0.572 for b0. The rule-4 decision of the
+  residual pilot v2 stays open.

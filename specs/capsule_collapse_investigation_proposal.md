@@ -193,6 +193,19 @@ Read from the `state.json` histories already in `outputs/remote_snapshots/`:
 F3 stays a draft until that pilot reads out. The engine field is written only with the
 pilot's code.
 
+### Readout and owner decision (R-754, R-756)
+
+- **Readout (R-754).** In the primary-scale pilot the anchor `identity_start-b2` had one
+  collapse (s47, *C. pneumoniae*). Its F3 twin escaped it, and the other fits did not move
+  (median shift 0.0). Rule 7 reads "adopted for its scope". The evidence is one collapse.
+- **Owner decision (2026-12-07, R-756).** F3 at τ = 0.05 is adopted for later
+  residual-block contracts. The other items of the proposed scope (PGCaps, normalized-pooling
+  arms outside the lock dimensions, other models with unbounded primary or stem scale) stay
+  proposed. The G3 locks and the reference configuration (E5) stay out, as above.
+- **F3 counterfactual (R-749).** Its design was approved before this readout. It would test
+  F3 on the 16 collapsed residual v2 fits, a larger sample than the single collapse here;
+  whether it still runs is the owner's call.
+
 ## Consequences already visible
 
 - Pilot comparisons with 3 seeds are dominated by collapses: one collapse moves a seed mean by
