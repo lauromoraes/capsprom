@@ -87,7 +87,7 @@ box(480, 306, 142, 58, "Selection per family", ["cheapest within 0.005", "of the
 # G1
 stripe(380, 450, "CNNProm", "published architecture, no search")
 box(168, 402, 298, 40, None, ["the paper's Table 2 architecture for *D*, if listed;",
-                              "otherwise the architecture in its text"], fill="#FFFFFF", stroke=PURPLE)
+                              "otherwise the architecture in its text"])
 config_flow([(466, 422), (480, 422)])
 box(480, 402, 142, 40, "Fixed configuration", ["from the paper"], fill=L_TEAL, stroke=TEAL)
 

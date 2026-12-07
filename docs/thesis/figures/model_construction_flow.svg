@@ -93,7 +93,7 @@
 <text x="551.0" y="359.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >ranked by inner MCC</text>
 <rect x="160" y="380" width="462" height="70" rx="4" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="1" />
 <text x="168" y="395" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#1F3B5C" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-weight="bold">CNNProm</tspan>  ·  <tspan font-style="italic">published architecture, no search</tspan></text>
-<rect x="168" y="402" width="298" height="40" rx="4" fill="#FFFFFF" stroke="#6A4C93" stroke-width="1.0" />
+<rect x="168" y="402" width="298" height="40" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="317.0" y="417.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >the paper&#x27;s Table 2 architecture for <tspan font-style="italic">D</tspan>, if listed;</text>
 <text x="317.0" y="431.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >otherwise the architecture in its text</text>
 <path d="M466,422 L480,422" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#a-purple)"/>
