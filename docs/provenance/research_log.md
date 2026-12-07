@@ -18066,3 +18066,16 @@ The contract's pending list keeps only the bounded release.
   moves to `design_approved_execution_blocked` with `owner_design_approval` true; training and
   test evaluation stay closed.
 - **Pending.** The runner and its test, then a bounded release for homegpu01.
+
+## R-750 · 2026-12-06 · PGCaps v4 TSS identifiability: the anchor moves with the seed and the delta start, the loss barely prefers a shift, and a start at box-to-TSS offsets collapses
+
+- **Request (project owner, 2026-12-06, side chat, "os 4").** Test the reading of R-741 and R-742 that the class loss does not identify the TSS.
+- **Code.** `tss_offsets` gains `init_delta` (delta start in nt) and `shifts` (after the last epoch, every delta is shifted by k nt and the validation loss and median signed TSS error are recorded on all positives); `--init-delta` and `--shifts` in `scripts/run_pgcaps_synthetic.py`; one test. Committed by the main session with R-741 and R-742.
+- **Run.** bioserver04, CPU, standing rule; `/mnt/data/dprom/pgcaps_v4_anchor/` (`pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` 0863f209…); five PG2v4 fits of 60 epochs in parallel; results returned to `outputs/remote_snapshots/pgcaps_v4_anchor/` (gitignored): t1_seed0 7a565925…, t2_seed1 8d296fa9…, t2_seed2 66221f2e…, t3_grid_plus20 5b7879de…, t4_anchored fa1903b9….
+- **Readout.**
+  - Test 1, shift after training (seed 0; reproduces R-742: MCC 0.714, median −32, 82 % within 2 nt). The argmax follows the shift almost one to one (k = +10, +20, +32 → median −22, −12, 0). The validation loss is not flat but shows no preference for the TSS: 0.559 at k = 0, 0.488 at −20, 0.540 at −10, 0.586 at +20, 0.625 at +32 (the true TSS), 0.641 at −32. The head was trained for the k = 0 positions, so this bounds the invariance from above; it does not show the loss would prefer the TSS after retraining.
+  - Test 2, seeds. Seed 1: MCC 0.488, median −32 but only 30 % within 2 nt of it (per spacer −29.5 to −33). Seed 2: MCC 0.661, median −8, 20 % within 2 nt. The anchor and its sharpness change with the seed; seed 0 was the cleanest case.
+  - Test 3, delta start shifted +20 nt (seed 0): MCC 0.519, median +2.5 (against −32 from the v1 grid), 10 % within 2 nt; the final deltas keep about the +20 offset of their start (−20.9, 1.4, 37.6, 54.9). The anchor follows the start.
+  - Test 4, delta start at 10, 33, 10, 33 nt (seed 0): collapsed (accuracy 0.50, MCC 0.00, every positive accepted); median +6. Duplicated starts leave C6's second-largest length to two copies of the same offset, and the motif-centre to TSS offsets were guessed, not measured; a start at the offsets alone does not anchor the TSS.
+- **Reading.** The TSS position is not identified by the class loss: where the agreement point lands depends on the seed and on the delta start, and the loss changes by at most about 0.1 over ±32 nt without a minimum at the TSS. R-742's clean −32 shift is one seed's outcome, not a property of the design. A gate read up to a constant shift would pass seed 0 only. Anchoring needs a signal in training (a TSS term on synthetic rows), not only a start. Seed-to-seed classification spread is also wide (MCC 0.49 to 0.71 over three seeds).
+- **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).
