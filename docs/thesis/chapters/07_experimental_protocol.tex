@@ -207,6 +207,78 @@ by dependency cluster before any test (Section~\ref{sec:protocol-statistics}).
 
 \input{figures/model_evaluation_flow}
 
+Tables~\ref{tab:protocol-capsprom-space} and~\ref{tab:protocol-training-recipe}
+give the search space of the tuned CapsProm and the selection and training
+settings of the models of the local setting, so that each configuration can be
+rebuilt from the text. The global CapsProm and the tuned global CNN use the
+same sampler, budget, pruning, and choice rule as the tuned CapsProm, with the
+criterion of the global setting (Section~\ref{sec:models-tuned-global}); a
+pruning step waits until its fold has been trained on every dataset, and each
+of the two global searches has its own space, fixed by its own screening
+before the search. The configurations of the tuned CapsProm were selected
+without the vote scaling and the class bias of
+Section~\ref{sec:models-capsprom} and are trained with them at twice the
+selected learning rate; no new search was run, so a configuration that would
+win under the final model may have been missed.
+
+\begin{table}[htbp]
+\centering
+\caption[Search space of the tuned CapsProm]{Search space of the tuned
+CapsProm. The screening trained 64 configurations drawn from a scrambled Sobol
+sequence on the first inner fold of each of the 36 prokaryotic datasets. The
+search range of each axis is the range of the screened configurations whose
+median MCC lies within $\delta=0.01$ of the best; the primary-capsule stride
+of 2 was admitted by a separate screening of the stride. Continuous axes are
+sampled log-uniformly; the others list their allowed values. Every
+configuration has two class capsules of dimension 16, dynamic routing, and the
+decoder disabled.}
+\label{tab:protocol-capsprom-space}
+\small
+\begin{tabular}{lll}
+\toprule
+Axis & Screening range & Search range \\
+\midrule
+Convolution filters & 64--512, multiples of 32 & 224--480 \\
+Convolution kernel length & odd, 5--21 & 9, 11, 13 \\
+Primary-capsule channels & 8--64 & 12--43 \\
+Primary-capsule dimension & 4--16 & 8, 9, 10, 11 \\
+Primary-capsule kernel length & odd, 5--15 & 7, 9, 11, 13, 15 \\
+Primary-capsule stride & 1, 2, 3 & 1, 2 \\
+Routing iterations & 1--5 & 2, 3, 4 \\
+Routing gradient & final or all iterations & both \\
+Learning rate & $10^{-5}$--$10^{-3}$ & $5.345\times10^{-4}$--$7.654\times10^{-4}$ \\
+Batch size & 16, 32, 64, 128 & 32, 64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption[Selection and training settings of the local setting]{Selection and
+training settings of the models of the local setting. Every selection uses the
+five inner folds of the dataset, grouped by homology, and seed 42; MCC is
+computed at the threshold of 0.5. The parameter-matched CNN and the ablations
+inherit the selected configuration of the tuned CapsProm; the
+parameter-matched CNN also takes its doubled learning rate.}
+\label{tab:protocol-training-recipe}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}}
+\toprule
+ & Tuned CapsProm & Classical baselines & CNNProm \\
+\midrule
+Setup & Search over Table~\ref{tab:protocol-capsprom-space}, one per dataset & Exhaustive grid per dataset & Published architecture, no search \\
+Candidates & Tree-structured Parzen estimator, multivariate, sequential; 50 trials, of which the first 10 are random & Logistic regression: $C$ in powers of ten from $10^{-4}$ to 10 (6 values). XGBoost: depth 3, 4, or 6; 300 or 600 trees; learning rate 0.05 or 0.1 (12 combinations) & -- \\
+Pruning & After 2 and 4 folds, a trial below the median of the earlier trials stops; the first 10 are never pruned & None & -- \\
+Criterion & Mean inner MCC over the five folds & Mean inner MCC over the five folds & -- \\
+Choice & Fewest trainable parameters within 0.01 of the best; then the earlier trial & Logistic regression: best, then smaller $C$. XGBoost: smallest depth $\times$ trees within 0.005 of the best, then higher learning rate. Then the better of the two & -- \\
+Fixed settings & Margin loss; decoder disabled & Logistic regression: standardized inputs, balanced class weights, liblinear, 500 iterations. XGBoost: row and column subsampling 0.9, histogram trees & Learning rate 0.001, batch 16; no dropout, no class weighting \\
+Optimizer & Adam, fixed learning rate & -- & Adam \\
+Epochs & At most 50, patience 15; best inner MCC per fold; lower median of the five best epochs & -- & As the tuned CapsProm \\
+Final model & The selected configuration with the vote scaling and class bias of Section~\ref{sec:models-capsprom} and twice its learning rate; for each of ten seeds, the epoch rule on the five folds, then a refit on all training rows & Refit on all training rows; ten seeds for XGBoost & Refit on all training rows at the selected epoch; ten seeds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Data Conditions and Comparability}\label{sec:protocol-data-conditions}
 
 Two data conditions are distinguished, because they answer different

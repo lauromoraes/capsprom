@@ -93,6 +93,29 @@ enabled, the decoder receives both class capsules with the non-selected one set
 to zero, conditioned on the true class during training and on the predicted
 class during inference, and reconstructs the one-hot input.
 
+Two changes to the class capsules of Section~\ref{sec:bg-capsules} keep them
+out of saturation. Some fits ended as constant predictors because the
+unscaled vote sum drove the class capsules to lengths near one. In every
+CapsProm model compared here whose class capsules squash a dynamic-routing vote
+sum, that sum is divided by $\sqrt{N}$, where $N$ is the number of primary
+capsules; in a preliminary study this scaling removed every such fit without
+lowering the MCC, and it adds no parameter. The tuned CapsProm also adds, in
+the last routing iteration, a learned bias $\boldsymbol{\eta}_j$ to the input
+of each class capsule, which breaks the symmetry between the two class
+capsules at the start of training and, in a second preliminary study, removed
+most of the early epochs in which the network did not yet learn
+(32 parameters). In that iteration the
+class capsule is therefore
+\begin{equation}
+  \mathbf{v}_j=\operatorname{squash}\Bigl(N^{-1/2}\sum_i c_{ij}\,\hat{\mathbf{u}}_{j\mid i}+\boldsymbol{\eta}_j\Bigr),
+  \label{eq:models-scaled-class-capsule}
+\end{equation}
+with the squash of Equation~\eqref{eq:bg-squash}. Under the scaling, the tuned
+CapsProm is trained at twice the learning rate selected by its search
+(Table~\ref{tab:protocol-training-recipe}). The CapsProm reference
+configuration is run as published, without the scaling, and once more with
+it as a descriptive comparison.
+
 The published CapsProm of \citet{moraes2022capsprom} used a single class
 capsule. This published single-capsule CapsProm is retained only for
 reproduction under the unified
