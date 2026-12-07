@@ -67,6 +67,8 @@ the intended limit.
    exclusion list, which comes from the CNNProm headers and not from the acquisition (R-663).
    Log R-764 extends it, on the same terms, to the same rows for the content-pooling stage 3
    search (`configs/sparse_capsprom_search_study_v1.yaml`, release v2) on `homegpu01`.
+   Log R-801 extends it, on the same terms, to the same rows for the PGCaps trio pilot
+   (`configs/pgcaps_trio_pilot_v1.yaml`, release v1) on `homegpu01`.
    Log R-415 records the owner's release of the six files kept local (listed above) to
    `bioserver04` only, in the scratch copy that `make check-remote` keeps there. They
    hold row-level facts derived from the acquisition; no acquired file, placement

@@ -1,0 +1,84 @@
+# Training release for configs/pgcaps_trio_pilot_v1.yaml (PGCaps trio pilot on homegpu01; logs
+# R-775, R-790, R-791, R-797, R-798, R-801). Once authorized it opens only the pilot's training gate, through
+# scripts/run_pgcaps_trio.py check-anchor, probe and run --release <this file>.
+# capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is false, and refuses
+# any release that opens another gate as well. The runner refuses any contract but the approved one.
+# Drafted R-798; authorized R-801 with the owner's RegulonDB extension below.
+release:
+  name: pgcaps-trio-pilot-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  drafted_on: '2026-12-07'
+  authorized_on: '2026-12-07'
+  research_log: R-791, R-797, R-798, R-801
+
+scope:
+  pilot_config: configs/pgcaps_trio_pilot_v1.yaml
+  pilot_config_sha256: 0fb03d1f07385d22271392b2b67bc5706a5d7898ef846cdda16d5d242af35f28
+  stage: >-
+    the W0 equivalence job, a timing probe (PG2v5, seed 42, fold 0, 2 epochs per dataset, outside
+    the plan), and the inner-fold fits of PG1, PG2v5, PG2pv5 and PG2v5m; no final fit, no other
+    dataset, no test evaluation
+  host: homegpu01 (GTX 1080, 8 GB), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  units: 60 new (3 datasets x 4 arms x 5 seeds), each with its five inner folds; W0's 15 units come from the pinned pilot W plan
+  maximum_fits: 300 new fold jobs, plus 1 W0 equivalence job and 6 probe epochs
+  run_order: plan order (dataset, then arm, then seed); one job at a time
+  estimated_gpu_time: set by the timing probe before launch (contract cost_estimate); recorded in R-798's follow-up entry
+  code: >-
+    commit e1d8900 (runner R-797) or a later commit named in the log, sent as an LF git archive
+    (core.autocrlf=false; SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256
+  run_folder: /home/lauro/capsprom_runs/pgcaps_trio_pilot_v1
+  output_root: outputs/pgcaps_trio_pilot_v1 inside the run folder (the runner default)
+  start_condition: no other job holds the homegpu01 GPU; the probe and the W0 equivalence check have passed
+  host_availability: intermittent; plan_state.json is rewritten atomically after each fold job, and an interrupted run repeats only the running fold job
+  stop: the owner may stop the run at any time; a stopped run resumes at the next pending fold job
+
+regulondb_on_homegpu01:
+  status: extended
+  owner_answer: "'Estendo e autorizo' (project owner, 2026-12-07, R-801)"
+  extension: >-
+    extend rule 3 of docs/regulondb_license_compliance.md, on the terms of pilots Q v2, U, W, V and
+    the content-pooling stage 3 search (R-357, R-558, R-571, R-674, R-764), to this pilot: the
+    training-partition rows of cnnprom-ecoli-sigma70.orig-common-v1 only, no acquired file
+
+transfer:
+  rule: >-
+    Only the contract-v2 materialized training file and fold manifest of each pilot dataset go to
+    the host, at the same relative paths inside the run folder, checked against the
+    materialization record by materialized_inputs before the plan is written; plus the pinned
+    pilot W plan below. No test row, no acquired RegulonDB file, and no other data file is sent.
+    Files go from the workstation by scp and are checked by SHA-256 on the host.
+  sources: the six files of configs/modeling_pilot_w_v1_release_v1.yaml transfer.sources (same datasets, same hashes)
+  pinned_snapshots:
+    - path: outputs/remote_snapshots/modeling_pilot_w_v1/plan_state.json  # W0's 75 completed jobs
+      sha256: 686cdb42ef535995a2ecdf37d2723f4abe6b45bc03137748eb6fa52c5533967a
+  not_sent: outputs/remote_snapshots/pgcaps_synthetic_stage_v5/outputs/readout.json (the runner skips this pin when absent)
+  w0_checkpoints: read in place from /home/lauro/capsprom_runs/modeling_pilot_w_v1 by diagnose --anchor-output; nothing copied
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (homegpu01 worker)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code in the run folder; the launch script is sent and checked by hash before it is started (R-460)
+  sequence: >-
+    prepare; probe --epochs 2 (reported before the run; stop if far above the contract's
+    expectation); check-anchor (stops on any mismatch); run. Every Python call is
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python
+    scripts/run_pgcaps_trio.py <command> --release configs/pgcaps_trio_pilot_v1_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 300 of 300 PGCaps fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, per-job result.json and best.pt, anchor_check and timing_probe folders, in the run folder
+  returned_to_workstation: plan_state.json, result.json files, decide and diagnose outputs, checksum-verified, under outputs/remote_snapshots/pgcaps_trio_pilot_v1/; checkpoints stay on the host until the readout is logged
+  host_copy_of_training_rows: deleted after the readout is logged, unless the owner decides otherwise
+
+analysis_after_return: >-
+  On the host, decide applies the contract's labels (reaches or beats the lock at delta 0.01 on
+  C. pneumoniae and E. coli, the collapse guard on all three) and diagnose --anchor-output
+  /home/lauro/capsprom_runs/modeling_pilot_w_v1/outputs/modeling_pilot_w_v1 reads the TSS
+  estimate, geometry, saturations and the shift test from the best checkpoints. Neither trains,
+  and neither reads a test partition; no score is reported as performance.
+
+execution_gates:
+  training_enabled: true

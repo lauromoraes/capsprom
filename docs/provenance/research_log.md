@@ -18657,6 +18657,12 @@ The contract's pending list keeps only the bounded release.
   contract is still unwritten, so the fourth dataset has yet to be carried into one.
   Questions 2 to 6 of section 10 stay open.
 
+## R-801 · 2026-12-07 · PGCaps trio pilot: RegulonDB extension and release authorized
+
+- **Decision (project owner, 2026-12-07, "Estendo e autorizo").** Rule 3 of `docs/regulondb_license_compliance.md` is extended, on the terms of R-357, R-558, R-571, R-674 and R-764, to the training-partition rows of `cnnprom-ecoli-sigma70.orig-common-v1` for the PGCaps trio pilot (`configs/pgcaps_trio_pilot_v1.yaml`) on homegpu01; no acquired file goes there. The release drafted in R-798 is authorized.
+- **Release.** `configs/pgcaps_trio_pilot_v1_release_v1.yaml` now has status authorized and `training_enabled: true`; `check_pilot_release` accepts it against contract 0fb03d1f…. The sequence stays prepare, the 2-epoch timing probe, the W0 equivalence check, then the 300 fold jobs.
+- **State.** No dataset, split or contract changed. No test partition was read.
+
 ## R-802 · 2026-12-07 · F3 counterfactual: the collapse proposal the run used is the restored one
 
 - **Question.** `configs/capsprom_f3_counterfactual_v1.yaml` declares `inputs.collapse_proposal` without a SHA-256, while the primary-scale pilot contract pins the same file (`collapse_proposal_sha256` `bcebb852…`). After 5aee6b1 broke that pin and R-771 restored the file, it was open which version the R-779 run read.
