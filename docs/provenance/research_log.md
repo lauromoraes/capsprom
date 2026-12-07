@@ -18032,3 +18032,37 @@ The contract's pending list keeps only the bounded release.
   - Checkpoints and the copy of the training rows stay in the homegpu01 run folder until the
     owner decides to remove them (release retention).
   - No test partition was read.
+
+## R-749 · 2026-12-06 · F3 counterfactual: checkpoints found, contract drafted and design approved
+
+- **Requests (project owner, 2026-12-06, "Verifique se os checkpoints do residual v2 ainda
+  existem"; "Sim, redija").** The owner reopened homegpu01 at 22:15Z, which unblocks test 1 of the
+  F3 rule (R-713): resume the 16 collapsed residual v2 fits with F3 up to epoch 50.
+- **Check (read only, homegpu01).** The 16 fits with best validation MCC below 0.05 in the
+  returned snapshot (15 on *C. pneumoniae*, 1 on *S. typhimurium*; 15 on s47) each keep
+  `best.pt`, `best.latest.pt`, `state.json` and `result.json` in
+  `/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2`. Each `best.latest.pt`
+  loads with the model, optimizer, data-loader generator and RNG states, at the epoch equal to the
+  length of its history (17 to 37). The trio's training files and fold manifests are in the run
+  folder; the disk has 909 GB free. The GPU was at 38% at the check.
+- **Draft.** `configs/capsprom_f3_counterfactual_v1.yaml`, version 0.1.0, every gate closed. It
+  pins the 16 fits by their returned `state.json` hashes. Each fit's state is copied to a new
+  folder, given the F3 contract and a stale counter of 0, and resumed to epoch 50; the source
+  folders are never written. A from-scratch rerun of the shortest fit (17 epochs) must match its
+  returned history to 1e-6 before any resume. At most 394 resumed epochs, under 30 min, rough.
+- **Why it is exact.** Neither rule's stale counter changes a training step, and a fit that
+  reaches τ does so on an improved epoch, where both rules reset the counter. So F3 changes only
+  the fits today's rule stops below τ, and the second R-713 adoption condition holds by
+  construction on this run.
+- **Decision rule (proposed).** At least 4 escapes meets the R-713 adoption test on this run;
+  none meets the drop test; 1 to 3 is reported as is. The F3 decision stays after the
+  primary-scale pilot (R-713, owner answer 2), with both readings side by side.
+- **Also.** A glossary entry was added. The collapse proposal is left as it is: the approved
+  primary-scale contract pins its hash (`bcebb852…`), so this contract is named here and in the
+  glossary instead.
+  `tests/test_capsprom_f3_counterfactual_v1.py` checks the pins, the 16 fits against the
+  returned states, the epoch budget, and the closed gates.
+- **Approval (project owner, 2026-12-06, "Aprovo o desenho do contrafactual").** The contract
+  moves to `design_approved_execution_blocked` with `owner_design_approval` true; training and
+  test evaluation stay closed.
+- **Pending.** The runner and its test, then a bounded release for homegpu01.

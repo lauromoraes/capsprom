@@ -1,0 +1,104 @@
+# F3 counterfactual: the 16 collapsed fits of the residual block pilot v2, resumed from their
+# latest checkpoints on homegpu01 with the F3 patience floor (tau = 0.05) up to epoch 50
+# (specs/capsule_collapse_investigation_proposal.md, "F3 rule", test 1). Exploratory: it selects
+# nothing on test data. Approved (R-749): nothing runs until a release opens the
+# training gate.
+contract:
+  name: capsprom-f3-counterfactual-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-06'
+  approved_by: project_owner
+  approval_log: R-749 ("Aprovo o desenho do contrafactual")
+  drafted_on: '2026-12-06'
+  research_log: R-647 (residual pilot v2 readout), R-713 (F3 rule), R-749 (draft and approval)
+  role: exploratory_training_rule_check
+  confirmatory_use_enabled: false
+  state_file: none
+  why: >-
+    R-713 proposed this test first: the 16 residual v2 collapses were stopped by patience after 17
+    to 37 epochs, while 53 other fits of the same run escaped MCC 0 at epochs 16 to 48. It was set
+    aside while homegpu01 took no jobs; the owner reopened the host on 2026-12-06 (22:15Z), and the
+    16 latest checkpoints are still there, resumable, at the epoch of their returned histories
+    (checked 2026-12-06)
+
+inputs:
+  collapse_proposal: specs/capsule_collapse_investigation_proposal.md
+  precedent: configs/capsprom_global_recon_residual_pilot_v2.yaml
+  precedent_sha256: abfa2265e6f11b574e4208e0aa6b1402961b6041f85a5c1916b9ce356512fc1d
+  precedent_readout: outputs/remote_snapshots/capsprom_global_recon_residual_pilot_v2/readout/readout.json
+  precedent_readout_sha256: ea19bbcd9da891cf773cf98f06b0d7d21fa8f98d5cd39254f1c7960a02f43e78
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  f3_code: src/capsprom/neural_training.py, the patience_floor_mcc field (R-731)
+  source_run_folder: /home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2 on homegpu01 (code aba7361)
+  partitions: fold 0 of train(D) for validation, folds 1 to 4 for training; test partitions never read
+
+why_the_counterfactual_is_exact:
+  - "Today's rule and F3 differ only in the stale counter while the best validation MCC is below tau. Neither the counter nor the stop changes a training step, so up to the epoch where today's rule stopped, an F3 fit has the same weights, optimizer, data order and history."
+  - "A fit whose best MCC reached tau did so on an improved epoch, where both rules set the counter to 0, and both rules are equal from there. So F3 changes only the fits that today's rule stops below tau: exactly these 16. The second adoption condition of R-713 (the paired median of the other fits moves by no more than 0.01) holds by construction on this run: it moves by 0."
+  - "So each resumed fit starts from its own latest checkpoint at the epoch where it stopped, with the stale counter at 0, as an F3 run would have it, and continues to epoch 50 or to the stop of the rule once it reaches tau."
+
+design:
+  fits:  # the residual v2 fits with best validation MCC below 0.05, from the returned state files (R-647)
+    - {seed: 44, arm: post_add-b1, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 24, best_epoch: 9, best_validation_mcc: 0.0, state_sha256: 6121645e765ee3e2cb64b25764ebb010f0f645961c398b013ce9ef194ebd5836}
+    - {seed: 44, arm: identity_start-b1, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 24, best_epoch: 9, best_validation_mcc: 0.0, state_sha256: 296847e0789d1d40160b95f7f5eadd5fe68ee5b1daa4d6350071bfae15cd9d90}
+    - {seed: 44, arm: dilated-b2, base: s20, dataset: chlamydophila_pneumoniae, epochs_run: 23, best_epoch: 8, best_validation_mcc: 0.0, state_sha256: dd02753d0bf97ae8325fec5265785c502dc9422a50e7d6871a19d3cce938a717}
+    - {seed: 44, arm: dilated-b1, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 24, best_epoch: 9, best_validation_mcc: 0.0, state_sha256: 6c5d22adb919cf9281e86543860550b150e59745e82ddaac437ce524b172e707}
+    - {seed: 43, arm: post_add-b1, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 33, best_epoch: 18, best_validation_mcc: 0.0, state_sha256: c4cc2e231610fe2087d7f1e8cd8867451cdf504a2f831db861d4f2a6d676477f}
+    - {seed: 43, arm: identity_start-b1, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 33, best_epoch: 18, best_validation_mcc: 0.0, state_sha256: b30f22b0aa5dab47f9c5d8b97e111dcab0b0101ff9486d5f535fcee70282beb5}
+    - {seed: 43, arm: dilated-b2, base: s47, dataset: salmonella_typhimurium, epochs_run: 22, best_epoch: 7, best_validation_mcc: 0.0, state_sha256: 5b8cde471a679897fd77b105f5e3b350d9684e90d7230f89ce275f213f6d5a1c}
+    - {seed: 43, arm: dilated-b2, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 37, best_epoch: 22, best_validation_mcc: 0.0, state_sha256: 7ac4d122e647265c153f7beb7f179a91b1866d4a396392e5bbb51c66fbbc781e}
+    - {seed: 43, arm: dilated-b1, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 33, best_epoch: 18, best_validation_mcc: 0.0, state_sha256: eae2c63366fcc0e1831da24fdf8ef1b9dc7354cabda6d636917c13012926ecc3}
+    - {seed: 42, arm: post_add-b2, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 21, best_epoch: 6, best_validation_mcc: 0.0, state_sha256: a18235fc5cb4f61be87233dfda1789022ec7c8b3fccb5eb261a98a3dd75bfc6c}
+    - {seed: 42, arm: post_add-b1, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 17, best_epoch: 2, best_validation_mcc: 0.0, state_sha256: 7da7bf32fe73c14840338e2e2230c6e13f15d5a12f7fbb4fde68a77ea1be97ed}
+    - {seed: 42, arm: identity_start-b2, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 26, best_epoch: 11, best_validation_mcc: 0.0, state_sha256: 6665a1e54859a94197857925c96bb460e6b314f575d98d20788aedb880ba9350}
+    - {seed: 42, arm: identity_start-b1, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 21, best_epoch: 6, best_validation_mcc: 0.0, state_sha256: e3e25ac9c64cb4f1cd228dbd905a1f04114fdd8d5017cf3a8856b2c36b24696e}
+    - {seed: 42, arm: dilated-b2, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 26, best_epoch: 11, best_validation_mcc: 0.0, state_sha256: 5ac7a00920d0d92c996b8074b6f2463b9911e8d034050e68f7a2605f20f6879b}
+    - {seed: 42, arm: dilated-b1, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 21, best_epoch: 6, best_validation_mcc: 0.0, state_sha256: 0597d1a6301a02ed22e08f162c4fd7b8bd098703dc8f456855423972c4eb71b6}
+    - {seed: 42, arm: bottleneck-b2, base: s47, dataset: chlamydophila_pneumoniae, epochs_run: 21, best_epoch: 6, best_validation_mcc: 0.0, state_sha256: 8e0ffdfe921fc7efdf2c35e5e531561f4992cbb529a717192fbdfad6e5825138}
+  rule: "maximum 50 epochs, patience 15, patience_floor_mcc 0.05; everything else as in the residual v2 fit (model, rate, batch, optimizer, seed, fold)"
+  resume: "each fit's state.json, best.pt and best.latest.pt are copied to a new folder; the copy's state takes the F3 contract and its hash, and its stale counter is set to 0; the source folders are never written"
+  equivalence_check: >-
+    before any resume, the shortest fit (seed 42, post_add-b1, s47, C. pneumoniae, 17 epochs) is
+    retrained from scratch with F3 on the current code; its first 17 epochs must match the returned
+    history (training loss, validation loss, MCC) to 1e-6. If they do not, nothing is resumed and the
+    owner is told, because the current code would not continue the same trajectory
+  planned_epochs: at most 394 resumed epochs (16 x 50 minus 406 already run) plus up to 50 for the check
+  cost_estimate: under 30 min on the GTX 1080, rough, from the residual v2 run (C. pneumoniae has 642 training rows)
+  test_partitions_read: false
+
+readout:
+  fixed_before_any_score: true
+  collapse_mcc: 0.05
+  per_fit:
+    - escaped or not (best validation MCC reaching 0.05 by epoch 50), the epoch it first did, the best MCC and best epoch, the epochs run
+    - the type of the original collapse at its best checkpoint (M-20f, R-739): saturated, dead or neither, from the class-capsule pre-squash norm on the 256 fold-0 rows of the residual v2 diagnostics
+    - for an escaped fit, the same type at its new best checkpoint
+  decision_rule:
+    - "Escapes in at least 4 of the 16 fits (a quarter): F3 meets the R-713 adoption test on this run; the second condition holds by construction (see above)."
+    - "No escape by epoch 50: F3 meets the R-713 drop test on this run."
+    - "1 to 3 escapes: reported as is; neither test is met."
+    - "The F3 decision itself stays with the owner after the primary-scale pilot (R-713, owner answer 2); this run is reported next to the F3 twin there, and a disagreement is reported."
+  scores_reported_as_performance: never
+
+execution:
+  host: homegpu01 (GTX 1080), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313), the host of the residual v2 run (owner reopened it, 2026-12-06)
+  device: cuda
+  regulondb_limit: the trio holds no RegulonDB-derived rows
+  data: the training files and fold manifests already in the source run folder, hash-checked against the materialization record; no test file
+  gpu: never at the same time as another run on the same GPU
+  output_root: /home/lauro/capsprom_runs/capsprom_f3_counterfactual_v1
+  resume: one state per fit, written atomically after each epoch by the trainer; a completed fit is never rerun
+
+code_needed: a small runner that builds each residual v2 fit's training configuration with patience_floor_mcc 0.05, copies and rewrites its state as above, runs the equivalence check, and writes the readout; with a test
+
+pending:
+  - the runner and its test, then a bounded release for homegpu01 with the data check and a dry check
+
+execution_gates:
+  owner_design_approval: true
+  training_enabled: false
+  test_evaluation_enabled: false
