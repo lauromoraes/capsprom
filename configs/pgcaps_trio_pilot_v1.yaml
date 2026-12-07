@@ -1,0 +1,173 @@
+# Promoter-grammar capsule network (PGCaps), trio pilot v1: the arms that passed the synthetic stage
+# v5 (R-773) against the G3 lock under the refit v3 training (pilot W's W0) on the shared trio,
+# inner folds only. Stage 2 of the proposal's staged study (section 3.5). Exploratory: it selects
+# nothing on test data and promotes nothing to the lock. Drafted R-775; owner answers R-790;
+# approved R-791; every gate that runs anything is closed.
+contract:
+  name: pgcaps-trio-pilot-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-07'
+  approved_on: '2026-12-07'
+  approved_by: project_owner
+  approval_log: R-791 ("Aprovo")
+  research_log: R-655, R-662, R-666, R-753, R-755, R-757, R-773, R-775, R-790, R-791
+  specification: specs/capsprom_consolidation_and_promoter_capsules_proposal.md (sections 3.3 to 3.6)
+  role: exploratory_architecture_pilot
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    on project data, does a pose-agreement capsule network (PGCaps) with a TSS term reach the G3
+    lock, and does its geometry (motif offsets delta, widths sigma, a TSS estimate per row) stay
+    readable? A pass only supports a search and the wider dataset set under their own contracts
+    (proposal 3.5, step 3); this pilot adopts nothing.
+  owner_decision_needed: >-
+    proposal section 4, D3 (R-666) covered the synthetic stage only; the trio pilot needs its own
+    decision, which approval of this contract records
+  forking_paths_note: >-
+    the trio, its folds and the W0 anchor were chosen and read before PGCaps existed (pilots Q to
+    Y, proposal section 1); PGCaps was designed after seeing them (proposal 3.6). The settings
+    below come from the synthetic stage, not from any trio score, and nothing is tuned on the
+    trio. A pass is read with that caveat and confirmed only on held-out datasets.
+
+inputs:
+  proposal: specs/capsprom_consolidation_and_promoter_capsules_proposal.md
+  proposal_sha256: 2e39475cd26a38674e1854ba2a6f663e3c31e75c405c4415fffd9411558d39f2
+  synthetic_contract: configs/pgcaps_synthetic_stage_v5.yaml
+  synthetic_contract_sha256: 88bbe5a72a055324c7840c2496da2f22b403c3b2b2d58de4210cbfebd2020039
+  synthetic_readout: outputs/remote_snapshots/pgcaps_synthetic_stage_v5/outputs/readout.json  # R-773
+  synthetic_readout_sha256: 3bb28058d26234d13c06a01f0139768b107d184ec81e68421232e34a986256e7
+  model_code: src/capsprom/models/pgcaps_v4.py  # the v5 arms build this model; C7 is a loss term
+  model_code_sha256: 3012dc783d3c5279deb7cc54416dae6c5ab16dcc659a8ad13da262563de12b13
+  window_policy: specs/sequence_window_policy.md  # prokaryotic windows -60..+20, TSS at index 60
+  window_policy_sha256: 4d56c3f8db4ce5fa3d4aa21d2c0f29c1f3bd6166b680900c391de0c0b05c7548
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  anchor_contract: configs/modeling_pilot_w_v1.yaml
+  anchor_contract_sha256: a20bc266e8dd1967792a57236734dd821d90f33c698dfa7ee23c20aeedeead89
+  anchor_release: configs/modeling_pilot_w_v1_release_v1.yaml
+  anchor_release_sha256: 81557405e023336ef6099218ff7c273dc5e99a7c40ca63ed0f88cb1f0c7cadc3
+  anchor_plan: outputs/remote_snapshots/modeling_pilot_w_v1/plan_state.json
+  anchor_plan_sha256: 686cdb42ef535995a2ecdf37d2723f4abe6b45bc03137748eb6fa52c5533967a
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+tss_on_project_rows:  # why C7 cannot be copied from the synthetic stage as it is
+  fact: >-
+    every positive of the three trio datasets is a -60..+20 window with the TSS at index 60
+    (window policy; iPro-MP declared by the source, CNNProm native, CDBProm C. pneumoniae cut at
+    its verified index, F-154). The TSS target of C7 is therefore the same position in every
+    positive row.
+  consequence: >-
+    on aligned windows C7 asks for the promoter capsule to peak at index 60; that anchors delta
+    as on the synthetic rows, but a fixed positional template satisfies it equally, so it cannot
+    show that the geometry is learned from motif spacing rather than from absolute position
+    (the fixed-map behaviour of S2g and T3, R-610 to R-612). Open question 1.
+  verification: the declared index is verified for C. pneumoniae (F-154); iPro-MP 15 is declared, not verified (F-179); CNNProm windows are native
+
+design:
+  runner: >-
+    a new capsprom module on the pilot W pattern (prepare, run, decide, diagnose); a fold job
+    trains a PGCaps arm on four inner folds and selects the epoch on the fifth; not yet written
+  datasets:  # the pilot R, U and W trio, orig-common-v1
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, read: collapse only (ceiling; proposal 3.5)}
+  arms:
+    W0: {role: anchor, the G3 lock under F1 at twice the lock's rate (pilot W), reused after an equivalence check}
+    PG1: {role: reference, motif capsules and the C10 head without pose agreement (the R-644 model)}
+    PG2v5: {role: tested, PG2v4 with the TSS term C7}
+    PG2pv5: {role: tested, PG2pv4 with C7}
+    PG2v5m: {role: descriptive, PG2v4m (no C10 head) with C7}
+  seeds: [42, 43, 44, 45, 46]
+  folds: [0, 1, 2, 3, 4]
+  fits: 300  # 4 new arms x 3 datasets x 5 seeds x 5 folds; W0's 75 jobs reused
+  training_rules: from the G3 study contract (maximum 50 epochs, patience 15, best validation MCC at threshold 0.5)
+  pgcaps_settings:  # from the synthetic stage (open question 3); nothing tuned on the trio
+    optimizer: Adam, learning rate 0.01, batch 128
+    loss: BCE on the class logit, plus 1.0 x C7 with tau 0.1 on positive training rows, the target at index 60 moved with the shift below
+    training_shift: >-
+      each training window is shifted by s drawn uniformly from the integers -10..+10 (N-padded,
+      the same draw rule for positives and negatives, a fresh draw per window per epoch from the
+      fit's seed), and the C7 target is 60 + s; validation rows are never shifted except in the
+      shift test
+    motif_types: 4, the synthetic setting (open question 2)
+    corrections: C1 to C6 as in v4, C7 as in v5; pgcaps_v4.py unchanged
+  anchor_equivalence: >-
+    before any PGCaps job, one W0 fold job (C. pneumoniae, seed 42, fold 0) is rerun on the
+    pilot's host and must match the pinned plan's best epoch and validation MCC within 1e-12;
+    otherwise the run stops (pilot V pattern)
+  host:
+    all_datasets: homegpu01 (GTX 1080), the host of W0, so the pairing is same-host; never at the same time as another run on its GPU
+    device: cuda
+    regulondb_limit: only CNNProm E. coli training-partition rows go to the host, never an acquired RegulonDB file (R-152, R-172, R-175)
+  cost_estimate: not measured; the synthetic fits ran 52 min for 60 epochs on a loaded CPU, the GPU cost is unknown. A one-job timing probe per dataset replaces this estimate before the run
+
+measures:
+  primary: mean over the five folds of the best validation MCC per (dataset, arm, seed)
+  pairing: (dataset, seed), each arm against W0 and PG2v5 against PG1
+  secondary:
+    - collapses per arm (a fold whose best validation MCC is below 0.05, R-485), and late starts (validation MCC first at least 0.2 after epoch 5, R-509)
+    - per fold job at the best epoch, on its validation rows - the TSS estimate (argmax of the promoter capsule length) against index 60 on accepted positives (share within 2 nt, signed median), delta and sigma per motif type, agreement share, class and promoter saturation, BCE and L_tss apart
+    - shift test, descriptive (open question 4) - validation MCC and TSS estimate when every validation window is shifted by -10, -5, +5, +10 nt (N-padded), for every arm including W0
+    - trainable parameters, seconds per epoch, peak GPU memory
+
+decision:  # fixed before any score; descriptive, no significance test on three datasets
+  delta_mcc: 0.01
+  labels: >-
+    for PG2v5 and PG2pv5 against W0, read on C. pneumoniae and E. coli: "reaches the lock" when
+    the median over seeds of the paired difference is at least -delta on both; "beats the lock"
+    when it is at least +delta on both; otherwise "below the lock". The same labels for PG2v5
+    against PG1 ("pose agreement adds"). P. putida is read for collapses only. A difference equal
+    to a bound within 1e-12 reaches it.
+  collapse_guard: an arm with more collapses than W0 on any dataset is "below the lock" whatever its median
+  rule: >-
+    an arm that reaches or beats the lock, with the collapse guard met, supports a search and the
+    wider dataset set under separate contracts and a separate owner decision; otherwise the
+    PGCaps line stops on project data, and the owner is told
+  promotes_to_lock: false
+  scores_reported_as_performance: never
+
+open_questions:  # answered R-790: every recommendation adopted (owner_answers)
+  1: >-
+    The TSS term on aligned windows. Recommended: C7 at index 60 plus a random shift of each
+    training window by s in [-10, +10] nt (N-padded, the same draw for positives and negatives,
+    the target moving with the window), so the TSS position varies and absolute position is no
+    shortcut. Alternatives: C7 at index 60 without shifts (anchors delta, but a template
+    satisfies it); or no C7 (BCE only), which R-750 showed leaves the TSS unidentified.
+  2: >-
+    Motif types. Recommended: 4, the setting that passed the synthetic stage. Alternative: 8, as
+    the proposal's mitigation for several sigma factors and internal TSSs (3.6), with the delta
+    start grid spread over 8 types; this changes the model the synthetic stage validated.
+  3: >-
+    Training settings. Recommended: the synthetic ones (Adam 0.01, batch 128) inside the G3 fold
+    rules (50 epochs, patience 15, best validation MCC). Alternative: each dataset's lock batch
+    size and twice its rate, as W0.
+  4: >-
+    The shift test. Recommended: descriptive, as above; it is where pose agreement should differ
+    from a positional template. Alternative: leave it out.
+  5: >-
+    Arms. Recommended: W0, PG1, PG2v5, PG2pv5, PG2v5m. Alternatives: add PG0 (motif capsules,
+    max + linear) to read the C10 head on project data; or drop PG2v5m.
+  6: >-
+    Host. Recommended: homegpu01, the host of W0 (the ban was lifted 2026-12-06 22:15Z).
+    Alternative: bioserver03, rerunning W0 there (75 more jobs).
+  7: >-
+    Seeds. Recommended: 42 to 46, as pilot W.
+
+gates:
+  design_approval: {status: open, by: 'R-791'}
+  code: {status: closed, needs: 'design approval; the runner, the training shift, the TSS target from the window index, tests, make check-remote'}
+  execution: {status: closed, needs: 'code open, a timing probe, and a release for the host; contract hash recorded in the run'}
+
+owner_answers:  # R-790, "Aceito as sete" (the seven recommendations of R-775)
+  tss_term: C7 at index 60 with a random training shift of -10..+10 nt (design.pgcaps_settings.training_shift)
+  motif_types: 4
+  training_settings: Adam 0.01, batch 128, inside the G3 fold rules (50 epochs, patience 15, best validation MCC)
+  shift_test: descriptive, validation windows shifted by -10, -5, +5, +10 nt, every arm including W0
+  arms: W0, PG1, PG2v5, PG2pv5, PG2v5m
+  host: homegpu01, the host of W0
+  seeds: 42 to 46

@@ -18542,3 +18542,23 @@ The contract's pending list keeps only the bounded release.
   - **Readings.** R1 the capsule head against `cnn_head` under the pilot rule (δ = 0.01); R2 against the CapsProm lock, descriptive; R3 against the linear probe; R4 collapse rates.
 - **Open questions (section 8).** Datasets and seeds, the R1 rule, waiting for M-2, and a contract; each with a recommended answer.
 - **State.** No dataset, split, contract, release or run changed. No test partition was read.
+
+## R-775 · 2026-12-07 · PGCaps trio pilot drafted
+
+- **Request (project owner, 2026-12-07).** "Redija o contrato do piloto trio", after the synthetic stage v5 passed (R-773).
+- **Draft.** `configs/pgcaps_trio_pilot_v1.yaml` (status draft_execution_blocked). Arms W0 (the G3 lock under F1 at twice the rate, pilot W, reused after a one-job equivalence check), PG1 (motif capsules and C10, no pose agreement), PG2v5 and PG2pv5 (tested), PG2v5m (descriptive); the shared trio (C. pneumoniae, E. coli sigma70, P. putida KT2440 for collapse only), seeds 42 to 46, five inner folds, G3 fold rules; 300 new fits. Decision: "reaches the lock" when the median paired difference against W0 is at least -0.01 on C. pneumoniae and E. coli, "beats the lock" at +0.01 on both, with a collapse guard; a pass supports a search and the wider set under separate contracts only.
+- **Design issue raised.** Every trio positive has its TSS at index 60 of the -60..+20 window, so C7's target is constant on project rows: it anchors delta but a positional template satisfies it equally. Recommended (open question 1): C7 at index 60 with a random training shift of -10 to +10 nt (N-padded, same draw for both classes), plus a descriptive shift test on validation windows for every arm.
+- **Open questions (7).** The TSS term on aligned windows; motif types (4 or 8); training settings (synthetic or lock); the shift test; arms; host (homegpu01, W0's host, or bioserver03); seeds.
+- **State.** No run, release, dataset or split changed. Every gate is closed.
+
+## R-790 · 2026-12-07 · PGCaps trio pilot: owner answers
+
+- **Answer (project owner, 2026-12-07).** "Aceito as sete": every recommendation of R-775 is adopted and recorded under `owner_answers` in `configs/pgcaps_trio_pilot_v1.yaml`.
+- **Adopted.** C7 at index 60 with a random training shift of -10..+10 nt (N-padded, the same draw rule for both classes, a fresh draw per window per epoch from the fit's seed, target 60 + s; validation rows unshifted outside the shift test); 4 motif types; Adam 0.01, batch 128 inside the G3 fold rules; a descriptive shift test (-10, -5, +5, +10 nt) on every arm including W0; arms W0, PG1, PG2v5, PG2pv5, PG2v5m; homegpu01; seeds 42 to 46.
+- **State.** The contract stays a draft awaiting approval; every gate is closed. No run, release, dataset or split changed.
+
+## R-791 · 2026-12-07 · PGCaps trio pilot: design approved
+
+- **Approval (project owner, 2026-12-07).** "Aprovo", for `configs/pgcaps_trio_pilot_v1.yaml` as drafted in R-775 with the answers of R-790.
+- **Contract.** Status design_approved_execution_blocked; sha256 0fb03d1f07385d22271392b2b67bc5706a5d7898ef846cdda16d5d242af35f28. The design gate is open; the code gate (the runner, the training shift, the C7 target from the window index, tests, make check-remote) and the execution gate (a timing probe and a release for homegpu01) stay closed.
+- **State.** No run, release, dataset or split changed.
