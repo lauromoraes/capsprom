@@ -153,42 +153,62 @@ def test_the_two_collision_quantities_are_not_the_same_number():
     assert result["collisions"]["any_window"]["-300"] == 2
 
 
-def _negative(anchor: int, strand: str, index: int = 60) -> tuple[str, int, int, str]:
-    """A native-negative locus whose anchor sits at ``anchor``, by `anchor_tss`."""
+def _window(anchor: int, strand: str) -> tuple[str, int, int, str]:
+    """A native-negative locus that IS the 81-nt window, anchored at ``anchor``."""
 
-    start = anchor - index if strand == "+" else anchor - (WINDOW - 1 - index)
+    start = anchor - 60 if strand == "+" else anchor - (WINDOW - 1 - 60)
     return ("c", start, start + WINDOW, strand)
 
 
-def test_native_negative_offsets_read_the_nearest_positive_and_both_conventions():
-    # One positive on the minus strand: a negative at a higher coordinate is upstream of
-    # it in transcription order, so the two conventions disagree in sign.
+def test_native_negative_offsets_read_the_near_edge_in_both_conventions():
+    # One positive on the minus strand: the negative's 5' edge in the positive's
+    # transcription order is the negative's far end in genomic coordinates.
     exclusion = [("c", 10_000, "-")]
-    result = native_negative_offsets([_negative(10_200, "+")], exclusion, 60)
-    assert result["offset_nt"]["positive_strand"]["median"] == -200.0
-    assert result["offset_nt"]["own_strand"]["median"] == 200.0
+    result = native_negative_offsets([("c", 10_200, 10_300, "+")], exclusion, radius=100)
+    assert result["near_edge_offset_nt"]["positive_strand"]["median"] == -299.0
+    assert result["near_edge_offset_nt"]["own_strand"]["median"] == 200.0
     assert result["same_strand_as_nearest_positive"] == 0.0
+    assert result["length_nt"] == {"100": 1}
 
 
 def test_native_negative_offsets_pick_the_nearest_positive_and_count_the_bands():
     exclusion = [("c", 10_000, "+"), ("c", 50_000, "+")]
-    negatives = [_negative(10_050, "+"), _negative(49_600, "+"), _negative(20_000, "+")]
-    result = native_negative_offsets(negatives, exclusion, 60)
-    offsets = result["offset_nt"]["positive_strand"]
-    assert offsets["n"] == 3
-    # +50 from the first, -400 from the second, +10,000 from the first.
-    assert offsets["range"] == [-400, 10_000]
-    assert offsets["within_fraction"]["100"] == round(1 / 3, 4)
-    assert offsets["within_fraction"]["350"] == round(1 / 3, 4)
-    assert offsets["within_fraction"]["1000"] == round(2 / 3, 4)
-    assert result["without_positive_on_replicon"] == 0
+    negatives = [_window(10_050, "+"), _window(49_600, "+"), _window(20_000, "+")]
+    result = native_negative_offsets(negatives, exclusion, radius=100)
+    edges = result["near_edge_offset_nt"]["positive_strand"]
+    assert edges["n"] == 3
+    # Anchors at +50 from the first, -400 from the second, +10,000 from the first.
+    assert result["window_anchor_offset_nt"]["range"] == [-400, 10_000]
+    assert edges["range"] == [-460, 9_940]
+    assert result["length_nt"] == {str(WINDOW): 3}
+
+
+def test_the_exclusion_span_asked_of_the_negatives_is_the_asymmetric_one():
+    """Section 3.2 rejects a window for anchor offsets -120..+160, not for |d| <= 100."""
+
+    exclusion = [("c", 10_000, "+")]
+    # +130 is outside the symmetric 100-nt band and inside the real excluded span.
+    result = native_negative_offsets([_window(10_130, "+")], exclusion, radius=100)
+    anchor = result["window_anchor_offset_nt"]
+    assert anchor["excluded_span_nt"] == [-120, 160]
+    assert anchor["rejected_by_exclusion_fraction"] == 1.0
+    assert anchor["within_fraction"]["100"] == 0.0
+    # +161 is the first admissible downstream offset.
+    outside = native_negative_offsets([_window(10_161, "+")], exclusion, radius=100)
+    assert outside["window_anchor_offset_nt"]["rejected_by_exclusion_fraction"] == 0.0
+
+
+def test_a_negative_that_is_not_the_window_gets_no_anchor():
+    """The CDBProm negative record is 100 nt with no documented anchor; none is invented."""
+
+    result = native_negative_offsets([("c", 10_144, 10_244, "+")], [("c", 10_000, "+")], radius=100)
+    assert result["window_anchor_offset_nt"] == {"n": 0}
+    assert result["near_edge_offset_nt"]["positive_strand"]["median"] == 144.0
+    assert result["length_nt"] == {"100": 1}
 
 
 def test_native_negative_offsets_skip_a_replicon_without_positives():
-    result = native_negative_offsets([("other", 0, WINDOW, "+")], [("c", 10_000, "+")], 60)
-    assert result == {
-        "native_negative_loci": 1,
-        "without_positive_on_replicon": 1,
-        "same_strand_as_nearest_positive": None,
-        "offset_nt": {"positive_strand": {"n": 0}, "own_strand": {"n": 0}},
-    }
+    result = native_negative_offsets([("other", 0, WINDOW, "+")], [("c", 10_000, "+")], radius=100)
+    assert result["without_positive_on_replicon"] == 1
+    assert result["same_strand_as_nearest_positive"] is None
+    assert result["near_edge_offset_nt"]["positive_strand"] == {"n": 0}

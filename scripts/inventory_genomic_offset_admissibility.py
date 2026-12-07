@@ -27,7 +27,7 @@ from inventory_recon_capacity import _records  # same directory
 
 from capsprom.data.ecoli_genomic_pilot import admissible_windows
 from capsprom.data.loading import sha256_file
-from capsprom.data.recon_capacity import WINDOW, anchor_tss, classify_positives, domain_window
+from capsprom.data.recon_capacity import DOWNSTREAM, UPSTREAM, WINDOW, classify_positives, domain_window
 from capsprom.state import write_json_atomic
 
 DEFAULT_OFFSETS = (150, 300, 1000)
@@ -105,8 +105,21 @@ def _summary(values: list[int]) -> dict:
     }
 
 
-def native_negative_offsets(negatives, exclusion, tss_index: int) -> dict:
-    """Signed offset from the nearest positive TSS to each native negative's anchor.
+def _edges(start: int, end: int, strand: str, tss: int) -> tuple[int, int]:
+    """Signed offsets of an interval's two edges, in the transcription order of ``strand``."""
+
+    if strand == "+":
+        return start - tss, end - 1 - tss
+    return tss - (end - 1), tss - start
+
+
+def native_negative_offsets(negatives, exclusion, radius: int) -> dict:
+    """Where each native-negative interval sits relative to the nearest positive's TSS.
+
+    Measured on the mapped interval, not on an anchor: only a negative whose record is the
+    81-nt window carries the control geometry, and the CDBProm negative record is 100 nt
+    with no documented anchor, so an anchor there would be invented. ``near_edge_offset_nt``
+    is the 5'-most edge in transcription order, which with ``length_nt`` fixes the interval.
 
     Two sign conventions, because they answer different questions: ``positive_strand``
     reads the offset in the transcription order of the nearest positive, which is where the
@@ -121,30 +134,46 @@ def native_negative_offsets(negatives, exclusion, tss_index: int) -> dict:
     positions = {c: np.array([t for t, _ in sorted(v)], dtype=np.int64) for c, v in by_contig.items()}
     orientations = {c: [s for _, s in sorted(v)] for c, v in by_contig.items()}
 
-    offsets: dict[str, list[int]] = {"positive_strand": [], "own_strand": []}
+    near: dict[str, list[int]] = {"positive_strand": [], "own_strand": []}
+    anchors: list[int] = []
+    lengths: collections.Counter = collections.Counter()
     agree = unmatched = 0
     for contig, start, end, strand in negatives:
+        lengths[end - start] += 1
         if contig not in positions:
             unmatched += 1
             continue
-        anchor = anchor_tss(start, end, strand, tss_index)
         where = positions[contig]
-        i = int(np.searchsorted(where, anchor))
+        middle = (start + end - 1) // 2
+        i = int(np.searchsorted(where, middle))
         best = min(
             (j for j in (i - 1, i) if 0 <= j < where.size),
-            key=lambda j: (abs(int(where[j]) - anchor), int(where[j])),
+            key=lambda j: (abs(int(where[j]) - middle), int(where[j])),
         )
-        distance = anchor - int(where[best])
+        tss = int(where[best])
         nearest_strand = orientations[contig][best]
-        offsets["positive_strand"].append(distance if nearest_strand == "+" else -distance)
-        offsets["own_strand"].append(distance if strand == "+" else -distance)
+        near["positive_strand"].append(_edges(start, end, nearest_strand, tss)[0])
+        near["own_strand"].append(_edges(start, end, strand, tss)[0])
         agree += nearest_strand == strand
-    matched = len(offsets["positive_strand"])
+        if end - start == WINDOW:
+            # Only then is the record the control window itself, so its anchor is the
+            # window's own geometry and section 3.2 can be asked of the negative directly.
+            anchors.append(_edges(start, end, nearest_strand, tss)[0] + UPSTREAM)
+    matched = len(near["positive_strand"])
+    anchor_summary = _summary(anchors)
+    if anchors:
+        # A displaced window spans [d-60, d+20] and must clear +-radius of every positive.
+        array = np.array(anchors, dtype=np.int64)
+        inside = (array >= -(radius + DOWNSTREAM)) & (array <= radius + UPSTREAM)
+        anchor_summary["excluded_span_nt"] = [-(radius + DOWNSTREAM), radius + UPSTREAM]
+        anchor_summary["rejected_by_exclusion_fraction"] = round(float(np.mean(inside)), 4)
     return {
         "native_negative_loci": len(negatives),
         "without_positive_on_replicon": unmatched,
+        "length_nt": {str(k): v for k, v in sorted(lengths.items())},
         "same_strand_as_nearest_positive": round(agree / matched, 4) if matched else None,
-        "offset_nt": {k: _summary(v) for k, v in offsets.items()},
+        "near_edge_offset_nt": {k: _summary(v) for k, v in near.items()},
+        "window_anchor_offset_nt": anchor_summary,
     }
 
 
@@ -275,7 +304,6 @@ def main() -> None:
         anchors[collection] = {
             "positives": classify_positives(positives, crop["tss_index"]),
             "negatives": negatives,
-            "tss_index": crop["tss_index"],
         }
         by_assembly[dataset["genome_fasta_sha256"]].append(collection)
 
@@ -299,7 +327,7 @@ def main() -> None:
             genome, own["single"], exclusion + map_tss, blocked, radius, offsets
         )
         result["native_negative_placement"] = native_negative_offsets(
-            anchors[collection]["negatives"], own["exclusion"], anchors[collection]["tss_index"]
+            anchors[collection]["negatives"], own["exclusion"], radius
         )
         write_json_atomic(out / f"{collection}.json", {
             "collection_id": collection,
@@ -313,8 +341,9 @@ def main() -> None:
             "maps": map_info,
             **result,
         })
+        place = result["native_negative_placement"]
         print(collection, result["usable_fraction_per_magnitude"],
-              result["native_negative_placement"]["offset_nt"]["positive_strand"].get("median"))
+              place["length_nt"], place["near_edge_offset_nt"]["positive_strand"].get("median"))
 
 
 if __name__ == "__main__":
