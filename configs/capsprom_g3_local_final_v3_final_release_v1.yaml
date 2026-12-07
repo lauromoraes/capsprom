@@ -1,8 +1,7 @@
 # Final-fit release for configs/capsprom_g3_local_final_v3.yaml (G3 refit at the locks under
 # F1 at twice the lock rate with the learned per-class bias SB2; logs R-635, R-639, R-640,
-# R-668, R-759). Drafted, not authorized:
-# every gate below stays false until the owner authorizes it. Once authorized it opens only
-# final_fits_enabled of that contract, through
+# R-668, R-759, R-762). Authorized (R-762): final_fits_enabled is open for this release only. It
+# opens only final_fits_enabled of that contract, through
 # scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v3.yaml
 # --stage final --release <this file>. capsprom.recon_global.check_release refuses it while the
 # gate is false, and refuses any release that opens another gate as well. No test file is read:
@@ -10,9 +9,11 @@
 release:
   name: capsprom-g3-local-final-v3-final-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-06'
+  authorization_source: explicit_owner_instruction "Yes, authorize" to the question whether to authorize the G3 v3 final fits on bioserver03 in the next free slot (R-762)
   drafted_on: '2026-12-06'
-  research_log: R-635, R-640, R-759
+  research_log: R-635, R-640, R-759, R-762
 
 scope:
   final_contract: configs/capsprom_g3_local_final_v3.yaml
@@ -22,7 +23,7 @@ scope:
   epoch_selection_release: configs/capsprom_g3_local_final_v3_epochs_release_v1.yaml
   epoch_selection_release_sha256: d33d5fa907f19fc2fa33fa33c75f1357a709baeea82d09a4f70ff89af2c449da
   epoch_selection_plan_sha256: f2193086495b1ce024595928d92fd340d2d4fa1be0a19d9b695be32061fd8af6  # plan_state.json returned after the v3 epoch stage
-  code_commit: the commit that authorizes this release, named in the log
+  code_commit: the commit that authorizes this release, named in the log (R-762)
   stage: final fits only; no test evaluation
   training_change: F1 (vote_scaling inverse_sqrt), twice each lock's learning rate, and the learned per-class bias (class_bias learned, SB2) in every final fit, read from changes_from_v1 by capsprom.g3_final.training_adjust, as in the inner fits
   datasets: all 36 of training contract v2, in contract order, each with its rule-B lock
@@ -71,5 +72,5 @@ retention:
 
 execution_gates:
   epoch_selection_enabled: false
-  final_fits_enabled: false
+  final_fits_enabled: true
   test_evaluation_enabled: false

@@ -18212,3 +18212,10 @@ The contract's pending list keeps only the bounded release.
 - **Test.** `tests/test_sparse_capsprom_search_study_v1.py` checks both releases: pins, host, command, and that the draft opens nothing.
 - **Next.** Send this commit and the six training files to homegpu01, run the CPU and GPU dry checks, then ask the owner for the extension and the authorization. The bioserver03 waiter `ops/chain_s3.sh` is stopped and its resume row removed only after the authorization, before the first fit; until then it still waits for pilot Z.
 - **State.** Nothing sent to homegpu01, nothing trained.
+
+## R-762 · 2026-12-06 · G3 refit v3: final-fit release authorized
+
+- **Request (project owner, 2026-12-06, "Yes, authorize").** The question was whether to authorize the G3 v3 final fits on bioserver03, in the next free slot, after the epoch-stage readout (R-759).
+- **Release.** `configs/capsprom_g3_local_final_v3_final_release_v1.yaml` 1.0.0 is now `authorized` (`f31c8c22…`); only `final_fits_enabled` is open. It pins the contract (`6fb83c4a…`), the epoch release (`d33d5fa9…`) and the epoch plan (`f2193086…`). `tests/test_g3_local_final_v3.py` now checks that it opens the final fits and nothing else.
+- **Code.** The authorizing commit is sent to the run folder in place of `1e294b7`. The training code changed since then only by options that are off by default (`primary_normalization`, `negative_class_weight`, the pilot Z loss terms, `patience_floor_mcc`, an epoch probe, `prepare_train`); `margin_loss` computes the same mean. Under the v3 adjust the final fits run the code the inner fits ran.
+- **Queue.** On bioserver03 behind pilot Z. Content-pooling stage 3 is queued after Z by `chain_s3`, but its release v2 for homegpu01 is drafted (R-760); the final fits wait for `chain_s3` if its waiter is still alive and start when the RTX 3060 is free. The launch record and registry entry follow in the next entry.
