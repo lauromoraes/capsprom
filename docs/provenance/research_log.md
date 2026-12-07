@@ -18767,3 +18767,26 @@ The contract's pending list keeps only the bounded release.
 - **Changes.** The contract status is `design_approved_execution_blocked`, `owner_design_approval: true`, with the approval fields; its proposal hash is repinned after the proposal's status and section 8 recorded the answers. The glossary entry is marked approved.
 - **Still closed.** `training_enabled` and `test_evaluation_enabled` stay false. Before any run: the code (per-token DNABERT-6 output, the three heads, a runner) and its tests with `make check-remote`, then a bounded release for homegpu01.
 - **State.** No dataset, split, release or run changed. No test partition was read.
+
+## R-809 · 2026-12-07 · bn_branch rate pilot (residual pilot v3): proposal drafted
+
+- **Request (project owner, 2026-12-07, "Discutir bn_branch", then "Propor piloto curto").**
+  The rule-4 decision of the residual block pilot v2 (R-647) is still open; the owner asked
+  for a short pilot on `bn_branch` before deciding.
+- **Reading behind it (from the 54 b0 and `bn_branch` fits of v2, descriptive).** The
+  `bn_branch` loss sits in s20 *C. pneumoniae* (seed-mean difference −0.107 at B = 2, −0.138
+  at B = 1), in all three seeds; the other cells lie between −0.025 and 0.000 and none gains.
+  There `bn_branch` peaks at epochs 10 to 13 against 23 to 34 for b0, so it may be stepping
+  too far at twice the E15 rate (R-541). A hypothesis, not a result.
+- **Proposal.** `specs/bn_branch_rate_pilot_proposal.md`: `bn_branch` at B = 1 and 2 at the
+  E15 rate with F1 and F3, 36 new fits on homegpu01 (about 30 min), paired with reused
+  anchors on the same host (dropout pilot `none` arm for b0 at the E15 rate; v2 b0 and
+  `bn_branch` at twice the rate) after one equivalence-check job. F3 leaves the anchors
+  unchanged: in `neural_training.py` it only stops the stale count while the best MCC is
+  below 0.05, which changes a fit only if it would have stopped collapsed, and none of the 72
+  anchor fits did. Rule: the v2 eligibility rule against b0 at twice the rate (the block is
+  adopted with its rate or not at all); eligible means the owner decides; otherwise b0 stays
+  and the residual stem axis closes, and the global CNN residual screening (E16) is not
+  needed.
+- **Glossary.** Row added.
+- **State.** No contract, release, dataset, split or run changed. No test partition was read.
