@@ -18138,3 +18138,19 @@ The contract's pending list keeps only the bounded release.
   `docs/glossary.md` (primary-scale pilot row).
 - **State.** No contract, release, dataset or split changed. Nothing was trained. No test
   partition was read.
+
+## R-758 · 2026-12-07 · Primary-scale pilot: checkpoints deleted on homegpu01
+
+- **Request (project owner, 2026-12-07, "Apague os checkpoints do piloto no homegpu01", then
+  "Sim, registre e faça o commit").**
+- **Deleted.** The 252 checkpoints of the primary-scale pilot (`best.pt` and `best.latest.pt`
+  of each of the 126 fits, about 5.4 GB) in
+  `/home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1/outputs/capsprom_primary_scale_pilot_v1`,
+  at about 01:20Z. Before the deletion: no pilot process was running, and the capsule
+  diagnostics they were kept for had run and been returned (R-754). Not recoverable.
+- **Kept.** On the host, the other 274 files (plans, `state.json`, `result.json`, `mlflow.db`;
+  7.3 MB). The checksum-verified copy stays in
+  `outputs/remote_snapshots/capsprom_primary_scale_pilot_v1/`. The residual pilot v2
+  checkpoints on homegpu01 were not touched.
+- **Registry.** The note of `capsprom-primary-scale-pilot-v1` records the deletion.
+- **State.** No dataset, split, contract or release changed. No test partition was read.
