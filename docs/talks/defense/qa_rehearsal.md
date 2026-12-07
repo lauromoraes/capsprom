@@ -98,6 +98,13 @@ computer-science side's beyond those already listed.
    TSS map built from RNA sequencing confirms the positives as true start sites, most of
    them antisense or inside genes and without a σ70 signal; its low score reflects a
    mixed positive class, not mislabeled records. No test partition was read.
+   If asked whether noise-robust training helps: an exploratory pilot on the four noisy
+   and three clean iPro-MP datasets tried three predeclared losses (label smoothing,
+   dropping the highest-loss rows, half weight on intergenic negatives). None raised
+   inner-validation MCC by 0.01 on any noisy dataset; dropping rows cost two clean
+   datasets about 0.025, and half weight traded missed promoters for intergenic false
+   positives. Validation labels carry the same noise, so this null is weaker evidence
+   than a gain would have been (B: iPro-MP labels).
 
 10. **Why not compare with the released iPro-MP model?**
    80.3 % of the iPro-MP test records are in its released training data, so its score
@@ -225,7 +232,9 @@ computer-science side's beyond those already listed.
     The reconstructed negative lies more than 100 bp from any known TSS and outside the
     source negatives, which excludes annotated promoters but not unannotated ones. The
     label-noise diagnosis suggests unannotated promoters among intergenic iPro-MP
-    negatives (question 9). Overlapping positive windows fall in the same homology group
+    negatives (question 9); halving their training weight raised recall but raised their
+    false-positive rate about as much, so it moves the errors rather than removing them.
+    Overlapping positive windows fall in the same homology group
     through genome overlap, so they cannot straddle the split.
 
 30. **Where do the TSS annotations come from, and how good are they?**
