@@ -18480,3 +18480,31 @@ The contract's pending list keeps only the bounded release.
 - **M-20f.** No fit of any (d_in, d_out) cell fell below MCC 0.05 (0 of 206, 211 and 222). The TPE completed more d_out 32 trials on C. pneumoniae and E. coli (27 of 32, 27 of 35) and more d_out 16 on P. putida (23 of 38).
 - **Against the T0 dimension search locks (R-693), descriptive only.** The search criterion at seed 42 is not the readout: the T0 search ran on bioserver03 and this one on homegpu01, and these hosts differed by up to 0.014 MCC on the same fits (R-462). T3 lock minus T0 lock: +0.014, +0.028, +0.013, with parameter ratios 0.10, 0.36 and 0.73 (35,730 against 359,917; 61,939 against 171,378; 63,318 against 86,848). The paired test is the readout of D5: both locks refit on one host with seeds 42 to 44, under a contract written before it runs.
 - **Next.** The readout contract (D5) and its lock record, before any refit. No test partition was read.
+
+## R-784 · 2026-12-07 · Correction to R-780: the axis correlations were biased by tie ranking; the convolution-kernel lead does not hold
+
+- **Error.** The Spearman correlations of R-780 ranked tied axis values in the order of the trials sorted by descending criterion, which pushes every correlation toward negative. Recomputed with average ranks for ties (checked on a hand case), same ledgers and trials. The lock edge counts and the best-trial positions of R-780 did not use ranks and stand.
+- **Corrected table** (median Spearman over the 36 datasets; datasets below −0.3 / above +0.3):
+
+  | Axis | R-780 | Corrected |
+  | --- | --- | --- |
+  | Convolution kernel | −0.54 | −0.05 (12 / 11) |
+  | Primary kernel | −0.52 | −0.20 (15 / 4) |
+  | Primary dimension | −0.47 | −0.11 (14 / 7) |
+  | Routing iterations | −0.48 | −0.10 (12 / 8) |
+  | Convolution filters | −0.44 | −0.28 (15 / 3) |
+  | Primary channels | −0.04 | +0.03 (11 / 4) |
+  | Learning rate | −0.22 | −0.22 (16 / 6) |
+
+- **Corrected reading.** The convolution-kernel lead is gone: the best trial sits at kernel 9 in half the datasets, but the criterion does not trend with the kernel. A mild lean toward smaller primary kernels remains (15 datasets below −0.3, 4 above). On the shared trio it points the other way (*C. pneumoniae*, *E. coli* σ70 and *P. putida* all above +0.4 for the primary kernel). The primary-kernel lean is strongest where the lock already sits at the space minimum of 7: iPro-MP 17 *S. meliloti*, CDBProm *K. pneumoniae*, iPro-MP 18 *S. aureus*, iPro-MP 14 *P. riograndensis*, iPro-MP 04 *C. jejuni* RM1221 and CDBProm *S. Typhimurium* (−0.59 to −0.45).
+- **Consequence.** R-780's conclusion (no new search contract) stands. The kernel arm K5 of the consolidation pilot proposal (R-782) cites the R-780 lead: the convolution-kernel half has no support, and on the trio the primary-kernel half runs against the data. The owner chose to reduce the kernel test to the primary kernel ("Corrigir e reduzir").
+- **State.** No contract, dataset, split, or model changed. No test partition was read.
+
+## R-785 · 2026-12-07 · Primary-kernel pilot (pilot J) drafted
+
+- **Request (project owner, 2026-12-07).** "tenho interesse em explorar kernels menores", "aceito", then "Corrigir e reduzir" after R-784.
+- **Proposal.** `specs/primary_kernel_pilot_proposal.md`: J0, the G3 refit v3 inner folds reused with a one-job equivalence check; J1, the lock with primary kernel 5 (one step below the frozen space) and nothing else changed. Six datasets fixed by rule from the search ledgers (lock at primary kernel 7, strongest negative lean, −0.59 to −0.45): iPro-MP 17, 18, 14, 04, CDBProm *K. pneumoniae*, CDBProm *S.* Typhimurium. Seeds 13, 29, 71 (the search seed 42 left out). 90 fits and one check, about 1 to 2 h of one GPU.
+- **Rule (δ = 0.01).** J1 − J0 ≥ +δ on at least two of six, none below −δ, no added collapse; a helping J1 supports only a successor G3 contract.
+- **Relation to pilot K.** Replaces the kernel arm K5 of R-782, whose lead R-784 withdrew; the pilot K session was told.
+- **Code needed before a contract.** A runner on the pilot Z pattern and a check that the model contract accepts a primary kernel outside the frozen space.
+- **State.** Proposal only. No contract, dataset, split, or model changed. No test partition was read.
