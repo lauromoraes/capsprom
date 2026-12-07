@@ -18079,3 +18079,39 @@ The contract's pending list keeps only the bounded release.
   - Test 4, delta start at 10, 33, 10, 33 nt (seed 0): collapsed (accuracy 0.50, MCC 0.00, every positive accepted); median +6. Duplicated starts leave C6's second-largest length to two copies of the same offset, and the motif-centre to TSS offsets were guessed, not measured; a start at the offsets alone does not anchor the TSS.
 - **Reading.** The TSS position is not identified by the class loss: where the agreement point lands depends on the seed and on the delta start, and the loss changes by at most about 0.1 over ±32 nt without a minimum at the TSS. R-742's clean −32 shift is one seed's outcome, not a property of the design. A gate read up to a constant shift would pass seed 0 only. Anchoring needs a signal in training (a TSS term on synthetic rows), not only a start. Seed-to-seed classification spread is also wide (MCC 0.49 to 0.71 over three seeds).
 - **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).
+
+## R-754 · 2026-12-07 · Primary-scale pilot readout: BatchNorm before the squash is not admissible; F3 is adopted for its scope
+
+- **Run.** homegpu01, release v2 (R-745), code 84e1a86. The waiter started `run_py.sh` at
+  2026-12-06T23:12:32Z, after the Efficient CapsProm readout exited 0 and the GPU dry check passed
+  (peak 100.1 MiB). Exit code 0 at 2026-12-07T00:41:06Z (about 1 h 29 min). 21 plans, 126 of 126
+  fits completed, none failed. No test partition was read.
+- **Control (b0).** 18 of 18 fits ended, no collapse, no failure; passes.
+- **Return.** Plans, per-fit `state.json` and `result.json`, `mlflow.db` (238f01d7...), the
+  control, diagnose and readout JSON files (control.json 82218a25...; readout.json
+  e7d56fb7...; diagnose.json 84c3a338...) and the logs, in
+  `outputs/remote_snapshots/capsprom_primary_scale_pilot_v1/`; 294 files verified against
+  `readout/returned.sha256` (24ea178c...). Checkpoints stay on homegpu01. The host copies of the
+  six training files were removed on homegpu01 and in the unused bioserver03 run folder, as the
+  release says; the source copies stay.
+- **Medians of the best fold-0 validation MCC (18 fits each).** b0 0.572; b0-pn 0.326;
+  bn_branch-b2-pn 0.329; identity_start-b2-pn 0.336; bottleneck-b2-pn 0.318; identity_start-b2
+  0.432; identity_start-b2-f3 0.454.
+- **Rules (fixed in the contract).**
+  - Rule 1: the lever is not admissible. b0-pn has no collapse, but its median paired difference
+    to b0 is -0.137 (threshold -0.01); every cell is negative (-0.031 to -0.377).
+  - Rules 2 to 5: the residual reading is descriptive only. The three residual arms with the
+    lever lose about as much (medians -0.130 to -0.144). Decision: "b0 stays"; the owner is told.
+  - Rule 7: F3 is adopted for its scope. The anchor identity_start-b2 had one collapse
+    (s47, C. pneumoniae), the twin escaped it (cell difference -0.267 to -0.104), and the other
+    fits did not move (median shift 0.0).
+- **Mechanism (rule 6, descriptive; medians of 18 fits).** BatchNorm does what it was meant to
+  do on scale: the primary pre-squash norm falls from 191,553 in identity_start-b2 to 2.78 with
+  the lever, and the primary output stops saturating (mean length 1.000 to 0.830). It also
+  removes the prunable primary capsules of b0 (0.360 to 0.014) and raises the active vote-norm
+  ratio (0.145 to 0.212). No class capsule saturates in any arm (class_saturated_share 0). The
+  loss of about 0.14 MCC comes with the lever even in b0, whose pre-squash norm was already
+  modest (3.74), so the scale fix itself does not explain the drop.
+- **Registry.** `capsprom-primary-scale-pilot-v1` closed: completed, exit code 0.
+- **State.** No dataset, split, contract or release changed. The owner decides what follows.
+
