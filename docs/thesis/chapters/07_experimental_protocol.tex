@@ -401,6 +401,29 @@ the effective batch or loss weight, and the other half is divided equally among
 the available negative families; duplicating a positive once for each family is
 prohibited.
 
+Table~\ref{tab:protocol-negative-set-use} gives, for each negative set, where
+it is used for training, where it forms a test panel, and which experiments of
+Table~\ref{tab:protocol-experiments} read it. Every 81-bp test panel also
+reports a descriptive GC-only reference. No eligible dataset has a shuffle
+design.
+
+\begin{table}[htbp]
+\centering
+\caption[Negative sets and their use]{Negative sets, their use for training
+and as test panels, and the experiments that read them.}
+\label{tab:protocol-negative-set-use}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}}
+\toprule
+Negative set & Training & Test panel & Experiments \\
+\midrule
+Source-provided, prokaryotic & Local training and fine-tuning on the published datasets & Every local and fine-tuned model; sensitivity panel of the evaluation without fine-tuning & 1--9, 12; 10 as a sensitivity \\
+Genomic GC-matched & Pre-training pools of the other clusters; the global setting & Evaluation without fine-tuning; the global setting & 9 (pre-training), 10, 11 \\
+Gene fragments after the first exon (eukaryotic, source-provided) & The five eukaryotic datasets & The five eukaryotic datasets & 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 Validation and test sets remain separate panels, one per negative set, and their
 records are never concatenated to calculate one MCC. Consequently,
 paired prediction-level comparisons are made only within an identical test
