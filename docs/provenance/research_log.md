@@ -18802,3 +18802,29 @@ The contract's pending list keeps only the bounded release.
 - **The approved contract is unchanged**, so its `code:` field still says none; the code is recorded here.
 - **Next.** A bounded release for homegpu01 (data check, dry check), then extraction and the 27 fits.
 - **State.** No dataset, split, contract, release or run changed. No test partition was read.
+
+## R-811 · 2026-12-07 · bn_branch rate pilot (residual pilot v3): contract drafted
+
+- **Request (project owner, 2026-12-07, "Sim, escrever contrato").** From the proposal of R-809.
+- **Contract.** `configs/capsprom_global_recon_residual_pilot_v3.yaml`, version 0.1.0, status
+  `draft`, every gate closed. It pins the proposal, the v2 contract and readout, and the
+  dropout pilot contract and readout.
+  - New arms: `bn_branch-b1-e15` and `bn_branch-b2-e15`, the dropout pilot base configurations
+    (E15 rate, F1) with F3 (`patience_floor_mcc` 0.05); 36 fits on homegpu01, about 30 min.
+  - Anchors, reused: b0 at twice the rate (v2, the rule's comparator), b0 at the E15 rate
+    (dropout pilot `none`), and `bn_branch` B = 1 and 2 at twice the rate (v2), the last three
+    descriptive only.
+  - F3 leaves the anchors unchanged: it acts only on a fit whose final best validation MCC is
+    below 0.05, and the lowest best of the 72 anchor fits is 0.327 (checked on the returned
+    `state.json` files; the readout checks it again).
+  - Equivalence check first: the dropout pilot `none` fit with the fewest epochs (seed 42,
+    s47, *P. putida*, 18 epochs) retrained from scratch with no F3; best epoch equal and best
+    validation MCC within 1e-12, or the run stops.
+  - Rule: the v2 eligibility rule against b0 at twice the rate, noise floor 0.0118 from v2;
+    eligible means the owner decides, otherwise b0 stays and the residual stem axis closes.
+  - Capsule diagnostics on the 36 new best-epoch checkpoints, descriptive.
+- **Test.** `tests/test_capsprom_global_recon_residual_pilot_v3.py` checks the pins, the v2
+  design at the E15 rate, the arms with F3, the unchanged rule, and the closed gates.
+  `make check-remote` on bioserver04: 1,547 passed, 64 skipped.
+- **Pending.** Owner approval, then the runner and readout, then a release for homegpu01.
+- **State.** No dataset, split, release or run changed. No test partition was read.

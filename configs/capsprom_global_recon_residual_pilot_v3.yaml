@@ -1,0 +1,167 @@
+# bn_branch rate pilot (residual pilot v3): the bn_branch residual stem block at B = 1 and 2 at
+# the E15 rate, not twice it, with F1 and F3, on the recon pilot trio, fold 0, three seeds,
+# paired with reused anchors on the same host. Exploratory: it decides only whether bn_branch
+# with its rate replaces b0, and selects nothing on test data. Draft: every gate is closed.
+# tests/test_capsprom_global_recon_residual_pilot_v3.py checks the pins, the arms, and the gates.
+contract:
+  name: capsprom-global-recon-residual-pilot-v3
+  version: 0.1.0
+  status: draft
+  drafted_on: '2026-12-07'
+  research_log: R-647 (v2 readout, rule 4 open), R-756 (F3 adopted), R-796 (F3 counterfactual), R-809 (proposal), R-811 (draft)
+  role: exploratory_architecture_pilot
+  confirmatory_use_enabled: false
+  state_file: none
+  why: >-
+    residual pilot v2 found no eligible new variant (R-647). bn_branch was the only one with no
+    collapse and a stable stem scale, but its median at B = 2 was -0.015, the loss sitting in
+    s20 C. pneumoniae (-0.107, every seed), where it peaked at epochs 10 to 13 against 23 to 34
+    for b0. Every v2 arm ran at twice the E15 rate (R-541); this pilot reads bn_branch at the
+    E15 rate before the rule-4 decision is taken
+
+inputs:
+  proposal: specs/bn_branch_rate_pilot_proposal.md
+  proposal_sha256: b587b3a19a6a0e01a8de2567abbedd5b5de0fd2a8164d9a4dde942c0849a68bd
+  precedent: configs/capsprom_global_recon_residual_pilot_v2.yaml
+  precedent_sha256: abfa2265e6f11b574e4208e0aa6b1402961b6041f85a5c1916b9ce356512fc1d
+  precedent_readout: outputs/remote_snapshots/capsprom_global_recon_residual_pilot_v2/readout/readout.json
+  precedent_readout_sha256: ea19bbcd9da891cf773cf98f06b0d7d21fa8f98d5cd39254f1c7960a02f43e78
+  dropout_pilot: configs/capsprom_dropout_pilot_v1.yaml
+  dropout_pilot_sha256: 7cd9a6c3078b92f132fe7216962b5715f487a3ca4323a65a5f706eb3419bfa89
+  dropout_pilot_readout: outputs/remote_snapshots/capsprom_dropout_pilot_v1/readout.json
+  dropout_pilot_readout_sha256: 263bf9bcd4265dfad2424bca492c1f5dc683bc18b35eb26711f1f6507bcbe991
+  block_code: src/capsprom/models/residual.py, stem_residual_variant bn_branch (R-515)
+  f3_code: src/capsprom/neural_training.py, the patience_floor_mcc field (R-731)
+  partitions: inner folds of train(D) under the training contract; test partitions never read
+
+design:  # as residual pilot v2, except the rate and F3
+  datasets:  # the recon pilot trio (R-449), none RegulonDB-derived
+    - {dataset_id: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3, training_rows: 642}
+    - {dataset_id: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3, training_rows: 1570}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3, training_rows: 10972}
+  training_folds: [1, 2, 3, 4]
+  validation_fold: 0
+  test_partitions_read: false
+  seeds: [42, 43, 44]
+  epoch_rule: >-
+    the current one; maximum 50 epochs, patience 15; the score is the best fold-0 validation MCC
+    at threshold 0.5; F3 (patience_floor_mcc 0.05, R-756): patience is not counted while the
+    best validation MCC is below 0.05
+  optimizer: Adam with no decay (R-497, R-527) at each base configuration's fixed E15 rate (R-504); no dropout (R-540)
+  planned_fits: 36 (2 arms x 2 bases x 3 datasets x 3 seeds), plus one equivalence-check job
+  cost_estimate: about 30 min on the GTX 1080 of homegpu01, rough (about 34 s per fit in v2)
+  pairing: (base, dataset, seed); the new arms and every anchor ran or run on homegpu01
+
+arms:  # new fits; stem_residual_blocks, stem_residual_variant and patience_floor_mcc set on each base
+  bn_branch-b1-e15: {stem_residual_blocks: 1, stem_residual_variant: bn_branch, patience_floor_mcc: 0.05}
+  bn_branch-b2-e15: {stem_residual_blocks: 2, stem_residual_variant: bn_branch, patience_floor_mcc: 0.05}
+
+anchors:  # reused, never rerun; read from the returned snapshots of the inputs above
+  b0-2x:
+    source: residual pilot v2, arm b0 (18 fits, twice the E15 rate, F1, no F3)
+    role: the comparator of the decision rule (the current training, R-541)
+  b0-e15:
+    source: dropout pilot, arm none (18 fits, E15 rate, F1, no F3)
+    role: descriptive, the block effect at one rate
+  bn_branch-b1-2x:
+    source: residual pilot v2, arm bn_branch-b1 (18 fits)
+    role: descriptive, the rate effect on the block
+  bn_branch-b2-2x:
+    source: residual pilot v2, arm bn_branch-b2 (18 fits)
+    role: descriptive, the rate effect on the block
+  f3_equivalence: >-
+    F3 changes a fit only if it would stop while its best validation MCC is below 0.05, so
+    only a fit whose final best is below 0.05. The lowest best of the 72 anchor fits is 0.327
+    (checked on the returned state.json files, R-811); the readout checks it again and stops if
+    any anchor's best is below 0.05
+  equivalence_check: >-
+    before the new arms, one job retrains from scratch the dropout pilot none fit with the
+    fewest epochs (seed 42, s47, P. putida, 18 epochs, best epoch 3), with its stored contract
+    and no F3. Best epoch equal and best validation MCC within 1e-12 of the stored state, or
+    the run stops and the owner is told (as in pilots J and Z)
+
+base_configurations:  # s20 and s47 of the dropout pilot (E15 study at B = 0 with F1), at the E15 rate
+  - id: s20
+    convolution_filters: 480
+    convolution_kernel: 13
+    primary_channels: 12
+    primary_dim: 8
+    primary_kernel: 11
+    primary_stride: 1
+    routing_iterations: 4
+    routing_gradient_mode: full
+    learning_rate: 0.0005345
+    batch_size: 32
+    stem_residual_blocks: 0
+    vote_scaling: inverse_sqrt
+  - id: s47
+    convolution_filters: 224
+    convolution_kernel: 13
+    primary_channels: 28
+    primary_dim: 11
+    primary_kernel: 7
+    primary_stride: 1
+    routing_iterations: 2
+    routing_gradient_mode: final_iteration
+    learning_rate: 0.0007654
+    batch_size: 32
+    stem_residual_blocks: 0
+    vote_scaling: inverse_sqrt
+
+readout:
+  fixed_before_any_score: true
+  collapse_mcc: 0.05  # best validation MCC below it (R-436)
+  paired_difference: >-
+    for each base, dataset and arm, the mean over the three seeds of the paired difference
+    against anchor b0-2x
+  noise_floor: 0.0118, the v2 b0 floor (median over the six cells of the b0 standard deviation across seeds), not recomputed
+  decision_rule:  # section 4 of the proposal
+    - "Each bn_branch arm at the E15 rate is compared with b0 at twice the rate, the current training (R-541): the block is adopted together with its rate or not at all."
+    - "bn_branch is eligible if no fit of it collapses (best validation MCC below 0.05), and the median over the six cells of its seed-mean difference at B = 2 is at least -0.01 (the v2 rule, unchanged)."
+    - "If bn_branch is eligible, it is named with its median and the owner decides between it and b0. If it is not, b0 stays and the residual stem axis closes."
+    - "If the equivalence check fails or an anchor's best is below 0.05, no rule is applied and the owner is told."
+  scope: the pilot decides only bn_branch with its rate against b0; the values of B are still admitted by the screening's own rule (R-419)
+  reported:  # descriptive, never part of the rule
+    - per arm, base and dataset, the seed-mean score, the best epoch and the wall time per fit
+    - the B = 1 differences
+    - the same differences against b0-e15 (block effect at one rate) and against bn_branch-b1-2x and bn_branch-b2-2x (rate effect on the block)
+    - the s20 C. pneumoniae cell, which carried the v2 loss
+    - the collapse and late-start counts (validation MCC first reaching 0.2 after epoch 5, or never; R-509) of every arm and anchor
+    - whether F3 acted (a fit whose best stayed below 0.05 past 15 epochs)
+  consequence: >-
+    if b0 stays, the residual stem axis closes for E15, and the global CNN residual screening
+    (E16) is not needed: its v3 study contract proceeds without residual values. If the owner
+    adopts bn_branch, a successor of the E15 residual screening contract takes it with the E15
+    rate
+  scores_reported_as_performance: never
+
+capsule_diagnostics:  # as residual pilot v2 (R-604); descriptive only, never part of the decision rule
+  module: src/capsprom/capsule_diagnostics.py:measure
+  checkpoints: the best-epoch checkpoint of every new fit (36), kept on the host until the diagnostics are logged; the v2 diagnostics of its anchors are reused (R-647)
+  rows: 256 training rows of fold 0 (validation) per dataset, fixed by seed 0; no test file
+  reading: per arm, base and dataset, the seed mean of each measure, reported against the anchors; no threshold
+
+execution:
+  host: homegpu01 (GTX 1080), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313), the host of every anchor
+  device: cuda
+  policy: configs/capsprom_remote_usage_policy_v4.yaml
+  regulondb_limit: the three identities hold no RegulonDB-derived rows; no E. coli recon build is used
+  data: >-
+    the training files and fold manifests of the three identities, read in place from the
+    residual pilot v2 run folder on homegpu01 (as the F3 counterfactual did, R-779) and
+    hash-checked against the materialization record; no test file
+  availability: homegpu01 is not available around the clock; the plan is resumable, and a stop loses at most the running fit
+  gpu: never at the same time as another run on the same GPU
+  output_root: outputs/capsprom_global_recon_residual_pilot_v3
+  resume: one plan per (seed, arm), rewritten atomically after each fit; completed or failed fits are never rerun
+  stage_order: the equivalence check first, then the 36 new fits
+
+pending:
+  - owner approval of this contract
+  - the runner and readout (reusing src/capsprom/residual_pilot_v2.py where it fits) with tests, make check-remote
+  - a bounded release for homegpu01 with the data check and a dry check
+
+execution_gates:
+  owner_design_approval: false
+  training_enabled: false
+  test_evaluation_enabled: false
