@@ -2250,21 +2250,26 @@
       "configuration": "configs/pgcaps_trio_pilot_v1_release_v1.yaml",
       "exit_code_path": "logs/exit_code",
       "job_id": "pgcaps-trio-pilot-v1",
-      "last_checked_at_utc": "2026-12-07T17:27:11Z",
+      "last_checked_at_utc": "2026-12-07T22:30:00Z",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_trio.log",
-      "notes": "R-797, R-798, R-801. PGCaps trio pilot (PG1, PG2v5, PG2pv5, PG2v5m against W0), contract 0fb03d1f..., release v1 authorized R-801 with the owner's RegulonDB extension (training-partition rows of cnnprom-ecoli-sigma70 only). Code 269f284 as an LF git archive, 1,370 files hashed (logs/code_269f284.sha256); the six materialized files and the pinned pilot W plan (686cdb42...) verified on the host (data.sha256). prepare passed; timing probe (PG2v5, seed 42, fold 0, 2 epochs): 1.56 s/epoch C. pneumoniae (with warm-up), 0.80 E. coli, 4.04 P. putida, peak 340 MB, upper bound about 8.9 h for 300 fits at 50 epochs. W0 equivalence check passed (C. pneumoniae, seed 42, fold 0: best epoch 30, validation MCC 0.7906264115033665, equal to the pinned plan). 300 fold jobs, one at a time, plan order. remote_process_id is the python PID; launcher bash PID 12623.",
+      "notes": "R-797, R-798, R-801. PGCaps trio pilot (PG1, PG2v5, PG2pv5, PG2v5m against W0), contract 0fb03d1f..., release v1 authorized R-801 with the owner's RegulonDB extension (training-partition rows of cnnprom-ecoli-sigma70 only). Code 269f284 as an LF git archive, 1,370 files hashed (logs/code_269f284.sha256); the six materialized files and the pinned pilot W plan (686cdb42...) verified on the host (data.sha256). prepare passed; timing probe (PG2v5, seed 42, fold 0, 2 epochs): 1.56 s/epoch C. pneumoniae (with warm-up), 0.80 E. coli, 4.04 P. putida, peak 340 MB, upper bound about 8.9 h for 300 fits at 50 epochs. W0 equivalence check passed (C. pneumoniae, seed 42, fold 0: best epoch 30, validation MCC 0.7906264115033665, equal to the pinned plan). 300 fold jobs, one at a time, plan order. remote_process_id is the python PID; launcher bash PID 12623. Completed (R-818): exit code 0 at 22:06:43Z after 4 h 42 min; plan_state.json holds 300 of 300 PGCaps fold jobs completed plus W0's 75 pinned jobs, no error in run_trio.log. decide (stdout to logs/decide.log) and diagnose --anchor-output on the host, both exit 0 (diagnose ended 22:26:19Z). plan_state.json (0a4583f7...), diagnostics.json (02d48344...), the 300 result.json files, anchor_check, timing_probe and the logs returned to outputs/remote_snapshots/pgcaps_trio_pilot_v1/ and matched against logs/RETURN_SHA256SUMS (b9938815..., 315 files); the 300 best.pt checkpoints stay on the host until the readout is logged.",
       "remote_process_id": 12625,
       "result_paths": [
         "outputs/pgcaps_trio_pilot_v1/plan_state.json",
         "outputs/pgcaps_trio_pilot_v1/units/<unit>/fold-<k>/result.json",
         "outputs/pgcaps_trio_pilot_v1/anchor_check",
-        "outputs/pgcaps_trio_pilot_v1/timing_probe/timing.json"
+        "outputs/pgcaps_trio_pilot_v1/timing_probe/timing.json",
+        "outputs/pgcaps_trio_pilot_v1/diagnostics.json",
+        "logs/decide.log"
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-07T17:25:05Z",
-      "status": "running",
-      "working_directory": "/home/lauro/capsprom_runs/pgcaps_trio_pilot_v1"
+      "status": "completed",
+      "working_directory": "/home/lauro/capsprom_runs/pgcaps_trio_pilot_v1",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-07T22:06:43Z",
+      "integrity_status": "300_of_300_pgcaps_fold_jobs_and_315_returned_files_sha256_matched"
     },
     {
       "command": "logs/wait_rp3.sh (sha256 4e2f0ef6...) then logs/run_rp3.sh (sha256 5b5fcf24...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src bash scripts/run_with_exit_code.sh logs/exit_code -- /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_residual_pilot_v3.py run --release configs/capsprom_global_recon_residual_pilot_v3_release_v1.yaml --device cuda",
