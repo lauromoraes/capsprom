@@ -2210,16 +2210,19 @@
       "job_id": "capsprom-f3-counterfactual-v1",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_py.log",
-      "notes": "R-749, R-779. F3 counterfactual: the equivalence check (seed 42 post_add-b1 s47 C. pneumoniae retrained from scratch with F3, first 17 epochs matched to 1e-6) and then the 16 collapsed residual v2 fits resumed from their latest checkpoints with patience_floor_mcc 0.05 to epoch 50 (at most 444 epochs). Contract d568b777..., release 34088908... (authorized R-779, \"pode aprova-la e lanca-la quando for possivel\"). Code 8f1ab85 as an LF git archive, 1,354 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). No data sent: the two identities training files are read in place from the residual v2 run folder (read only), matched to the materialization record. CPU dry check passed (logs/dry_check_cpu.py c38be69a..., logs/dry_check_cpu.txt: 4 files, 16 states pinned and rebuilt, release accepted). Waiting: the GPU is held by sparse-capsprom-search-study-v1 (PID 6214); the waiter logs/wait_f3.sh (PID 8539, started 2026-12-07T10:13:57Z, log logs/wait_f3.log) starts run_py.sh once nvidia-smi shows no compute app on two checks a minute apart and the GPU dry check (logs/gpu_check_f3.py 888e5db6...) passes. remote_process_id is the waiter until the start. No boot-time resume: after a host stop the waiter or run_py.sh is started again by hand.",
-      "remote_process_id": 8539,
+      "notes": "R-749, R-779. F3 counterfactual: the equivalence check (seed 42 post_add-b1 s47 C. pneumoniae retrained from scratch with F3, first 17 epochs matched to 1e-6) and then the 16 collapsed residual v2 fits resumed from their latest checkpoints with patience_floor_mcc 0.05 to epoch 50 (at most 444 epochs). Contract d568b777..., release 34088908... (authorized R-779, \"pode aprova-la e lanca-la quando for possivel\"). Code 8f1ab85 as an LF git archive, 1,354 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). No data sent: the two identities training files are read in place from the residual v2 run folder (read only), matched to the materialization record. CPU dry check passed (logs/dry_check_cpu.py c38be69a..., logs/dry_check_cpu.txt: 4 files, 16 states pinned and rebuilt, release accepted). Waiting: the GPU is held by sparse-capsprom-search-study-v1 (PID 6214); the waiter logs/wait_f3.sh (PID 8539, started 2026-12-07T10:13:57Z, log logs/wait_f3.log) starts run_py.sh once nvidia-smi shows no compute app on two checks a minute apart and the GPU dry check (logs/gpu_check_f3.py 888e5db6...) passes. The waiter (PID 8539, 10:13:57Z) saw the GPU free at 12:36:06Z, the GPU dry check passed (logs/dry_check_gpu.txt) and run_py.sh started as PID 10519 at 12:36:10Z; exit 0 at 12:38:52Z. Equivalence passed (max abs difference 0.0 over 17 epochs); 16 of 16 fits completed. Readout on the host CPU (logs/readout.json 14040cec...; progress.json f3ea93ee...), fetched with matching checksums: 16 of 16 escaped the floor, decision adoption_test_met, collapse types 0 saturated, 0 dead, 16 neither.",
+      "remote_process_id": 10519,
       "result_paths": [
         "outputs/capsprom_f3_counterfactual_v1/",
         "outputs/capsprom_f3_counterfactual_v1/mlflow.db"
       ],
       "server": "homegpu01",
-      "started_at_utc": "2026-12-07T10:13:57Z",
-      "status": "running",
-      "working_directory": "/home/lauro/capsprom_runs/capsprom_f3_counterfactual_v1"
+      "started_at_utc": "2026-12-07T12:36:10Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/capsprom_runs/capsprom_f3_counterfactual_v1",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-07T12:38:52Z",
+      "last_checked_at_utc": "2026-12-07T15:35:00Z"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
