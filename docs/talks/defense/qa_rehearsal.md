@@ -24,7 +24,7 @@ other's vocabulary, so every answer defines its one technical term in a clause:
 | TSS | — | the first transcribed base; windows are placed relative to it |
 | GC-matched negative | — | a genomic window with the same G+C count as its promoter, so composition alone cannot separate the classes |
 
-Questions 25-31 below are the ones the biology side is most likely to raise; 32-36 the
+Questions 25-31 below are the ones the biology side is most likely to raise; 32-37 the
 computer-science side's beyond those already listed.
 
 ## Credibility: how do you know this is true?
@@ -280,6 +280,19 @@ computer-science side's beyond those already listed.
     counts only after the validation MCC leaves zero is being tested for the variants where
     the plateau remains. **[pending: the rate in the definitive runs; the patience rule]**
     (B: degenerate fits)
+
+37. **Are the capsules larger than they need to be?**
+    For the Efficient CapsProm variant, yes. A search over the size of the primary and
+    class capsules took the configuration with the fewest parameters whose validation MCC
+    was within 0.01 of the best. It was then refit against the earlier selected
+    configuration, paired by dataset and seed. Exploratory reading, from the inner folds of
+    the three pilot datasets with seeds 42 to 44: the smaller model has 36 to 63 % fewer
+    parameters, and the median paired difference in validation MCC, smaller minus earlier,
+    is +0.003 (*C. pneumoniae*), +0.012 (*E. coli* σ⁷⁰) and +0.014 (*P. putida*). Seeds
+    43 and 44 alone give -0.008 to +0.014, still within the 0.01 margin. None of the 90
+    refits was a degenerate fit. No test partition was read, so this is a pilot reading,
+    not a performance claim. **[pending: whether the definitive protocol adopts the smaller
+    capsules]**
 
 ## Delivery reminders
 
