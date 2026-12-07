@@ -18348,3 +18348,12 @@ The contract's pending list keeps only the bounded release.
 - **Meaning.** Under C1 to C7 the pose-agreement arms classify the synthetic task at least as well as PG1 and place the agreement point at the TSS. Per the contract, a pass makes the arms eligible for the trio pilot under its own contract and a separate owner decision; this stage adopts nothing. The project stage needs TSS positions on project rows (open question 6 of R-753, left to the trio pilot's contract).
 - **Registry.** `pgcaps-synthetic-stage-v5` closed as completed (exit 0).
 - **State.** No dataset, split or project MCC was read. No test partition exists in this stage.
+
+## R-774 · 2026-12-07 · G3 refit v3: final fits completed and returned
+
+- **Run.** The waiter `chain_g3f` (R-763) started the final fits on bioserver03 at 2026-12-07T03:14:06Z, when pilot Z's chain exited 0. The stage 3 waiter had been stopped (stage 3 moved to homegpu01, R-760), so it was not waited for. Exit code 0 at 04:31:06Z, after 1 h 17 min (estimate about 2 h).
+- **Plan.** 360 of 360 final-fit jobs `completed_final_fit_training`, one attempt each, no error in `run_final.log`; every job carries release `f31c8c22…`. In each final state file the epochs trained equal the job's selected epoch, and the capsule has `class_bias` `learned` and `vote_scaling` `inverse_sqrt`. `test_partitions_read` is false.
+- **Return.** Copied to `outputs/remote_snapshots/capsprom_g3_local_final_v3/` (not committed); all 365 files match the host list `logs/FINAL_RETURN_SHA256SUMS`: `plan_state.json` (`f391dbd6…`), `mlflow.db` (`b96fb480…`), `logs/run_final.log`, `logs/exit_code_final`, `logs/dry_check_final.txt`, and the 360 `final/<dataset>/seed-<seed>/state.json` files. The 720 final checkpoint files (6.4 GB) and the fold checkpoints stay on the host for test evaluation and sensitivity C.
+- **Host.** The resume rows `capsprom-g3-local-final-v3-final` and `chain-g3f` were removed (backup `resume_jobs.tsv.bak-g3f-done`).
+- **Number.** Commit `ece15dc` closed the registry entry citing R-772, which the PGCaps stage v5 readout holds; this entry is R-774, and the registry note now cites it.
+- **State.** Registry entry `capsprom-g3-local-final-v3-final` is completed. Nothing was evaluated on test: test scoring under v3 needs its own contract step, gate and release, and the driver still refuses test scoring for an adjusted contract (a predictor built with the same adjust is not implemented).
