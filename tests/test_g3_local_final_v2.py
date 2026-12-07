@@ -124,13 +124,6 @@ def test_the_driver_passes_the_v2_adjust_to_every_fit(monkeypatch, stage, fit):
 
 
 @needs_snapshots
-def test_the_driver_refuses_test_scoring_under_v2(monkeypatch):
-    _wire(monkeypatch, {})
-    with pytest.raises(ValueError, match="same adjust"):
-        main(["final", "--contract", str(V2.relative_to(ROOT)), "--stage", "test", "--device", "cpu"], root=ROOT)
-
-
-@needs_snapshots
 def test_final_release_draft_targets_v2_and_opens_only_final_fits_once_authorized(tmp_path):
     path = ROOT / "configs/capsprom_g3_local_final_v2_final_release_v1.yaml"
     release, contract = _load(path), _load(V2)

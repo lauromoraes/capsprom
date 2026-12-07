@@ -89,14 +89,13 @@ def final(args: argparse.Namespace, root: Path) -> dict[str, object]:
         if adjust is not None:  # the v2 fits differ from the search by design; no seed-42 check
             return g3_final.plan_report(plan)
         return {**g3_final.plan_report(plan), "seed_42": g3_final.seed_42_comparison(stage, plan)}
-    if args.stage.startswith("test") and adjust is not None:
-        raise ValueError("test scoring under v2 needs a predictor built with the same adjust; not implemented")
     if args.stage == "test":
         from capsprom import g3_test
 
         test_stage = g3_test.load_test_stage(stage, root, args.release)
         g3_final.prepare(stage, root)
-        predict = g3_test.checkpoint_predictor(g3_test.training_settings(stage, args.device), device=args.device)
+        predict = g3_test.checkpoint_predictor(g3_test.training_settings(stage, args.device), device=args.device,
+                                               adjust=adjust)
         plan = g3_test.run_test_scoring(test_stage, predict, max_jobs=args.max_fits)
         counts: dict[str, int] = {}
         for job in plan["jobs"]:

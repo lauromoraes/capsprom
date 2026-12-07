@@ -61,6 +61,7 @@ class TestStage:
     rule_ii_removed: frozenset[str] = frozenset()
     rule_ii_expected: Mapping[str, tuple[int, int]] = field(default_factory=dict)
     tracking_uri: str | None = None  # one MLflow run per scored job when set
+    experiment: str = "capsprom-g3-local-final-v1-test"  # the MLflow experiment, <contract name>-test
 
     @property
     def output_dir(self) -> Path:
@@ -130,6 +131,7 @@ def load_test_stage(stage: FinalStage, root: Path, release_path: Path | None) ->
         rule_ii_expected=expected,
         tracking_uri=None if tracking is None else tracking.replace(
             "sqlite:///outputs/", f"sqlite:///{(root / 'outputs').as_posix()}/"),
+        experiment=f"{stage.contract['contract']['name']}-test",
     )
 
 
@@ -349,7 +351,7 @@ def _log_mlflow(stage: TestStage, job: Mapping[str, Any]) -> str | None:
 
     mlflow.set_tracking_uri(stage.tracking_uri)
     client = MlflowClient()
-    experiment_id = _get_or_create_experiment(client, "capsprom-g3-local-final-v1-test", None)
+    experiment_id = _get_or_create_experiment(client, stage.experiment, None)
     key = f"{job['dataset']}/seed-{job['seed']}/{job['strategy']}/test"
     run_id = _get_or_create_mlflow_run(
         client, experiment_id, run_name=key, identity_tag="capsprom.fit_key", identity_value=key,
@@ -418,8 +420,13 @@ def test_report(stage: TestStage, plan: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def checkpoint_predictor(training: Mapping[str, Any], *, device: str, batch_size: int = 512) -> Predict:
-    """Positive relative capsule score of a CapsProm checkpoint, in batches, model loaded once per call."""
+def checkpoint_predictor(training: Mapping[str, Any], *, device: str, batch_size: int = 512,
+                         adjust: Callable[[Any], Any] | None = None) -> Predict:
+    """Positive relative capsule score of a CapsProm checkpoint, in batches, model loaded once per call.
+
+    `adjust` is the training change of the stage-3 contract (g3_final.training_adjust), applied to
+    the rebuilt engine config as in the fits, so the model has the layers its checkpoint holds.
+    """
 
     import torch
 
@@ -429,6 +436,8 @@ def checkpoint_predictor(training: Mapping[str, Any], *, device: str, batch_size
 
     def predict(path: Path, config: Mapping[str, Any], seed: int, sequences: Sequence[str]) -> np.ndarray:
         settings = _canonical_training_config(model_contract("capsprom", config, training), seed, path.parent)
+        if adjust is not None:
+            settings = adjust(settings)
         target = _resolve_device(device)
         model = build_neural_model(settings).to(target)
         state = torch.load(path, map_location=target, weights_only=False)

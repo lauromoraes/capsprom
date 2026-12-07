@@ -174,3 +174,83 @@ def test_final_release_targets_v3_and_opens_only_final_fits(tmp_path):
     closed.write_text(yaml.safe_dump(release), encoding="utf-8")
     with pytest.raises(ValueError, match="does not open"):
         stage.gate("final_fits_enabled", closed)
+
+
+TEST_RELEASE = ROOT / "configs/capsprom_g3_local_final_v3_test_release_v1.yaml"
+FINAL_PLAN = ROOT / "outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json"
+
+
+def test_test_release_draft_pins_the_v3_final_fits_and_keeps_every_gate_closed():
+    release, contract = _load(TEST_RELEASE), _load(V3)
+    scope = release["scope"]
+    assert scope["final_contract_sha256"] == g3_final.sha256_file(V3)
+    for key in ("lock_record", "materialization_record"):
+        assert scope[f"{key}_sha256"] == contract["inherits"][f"{key}_sha256"], key
+    assert scope["final_fit_release_sha256"] == g3_final.sha256_file(FINAL_RELEASE)
+    if FINAL_PLAN.exists():  # the returned plan state (R-774) is kept on the workstation only
+        assert scope["final_fit_plan_sha256"] == g3_final.sha256_file(FINAL_PLAN)
+    assert scope["evaluation_protocol_execution_sha256"] == g3_final.sha256_file(ROOT / scope["evaluation_protocol_execution"])
+    assert scope["seeds"] == contract["epoch_selection"]["seeds"]
+    assert release["release"]["status"] == "draft_pending_owner_authorization"
+    assert not any(release["execution_gates"].values())
+
+
+def test_test_release_opens_only_the_test_gate_once_authorized(tmp_path):
+    from capsprom.recon_global import check_release
+
+    release = _load(TEST_RELEASE)
+    sha = g3_final.sha256_file(V3)
+    with pytest.raises(ValueError, match="does not open"):
+        check_release(TEST_RELEASE, "final_contract_sha256", sha, "test_evaluation_enabled")
+    release["execution_gates"]["test_evaluation_enabled"] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    check_release(opened, "final_contract_sha256", sha, "test_evaluation_enabled")
+    with pytest.raises(ValueError, match="does not open"):
+        check_release(opened, "final_contract_sha256", sha, "final_fits_enabled")
+
+
+def test_the_test_predictor_rebuilds_the_v3_model_before_loading_its_checkpoint(tmp_path):
+    import json
+    import random
+
+    import torch
+
+    from capsprom import g3_test
+    from capsprom.canonical_neural import _canonical_training_config
+    from capsprom.neural_training import build_neural_model, predict_capsprom_checkpoint
+    from capsprom.recon_global import model_contract
+
+    locks = json.loads((ROOT / "manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json").read_text())
+    config = next(iter(locks["datasets"].values()))["config"]
+    training = {"runner_contract_version": 7, "device": "cpu", "maximum_epochs": 50, "patience": 15}
+    adjust = g3_final.training_adjust(_load(V3))
+    settings = adjust(_canonical_training_config(model_contract("capsprom", config, training), 13, tmp_path))
+    torch.manual_seed(0)
+    model = build_neural_model(settings)
+    with torch.no_grad():
+        model.digit_capsules.class_bias.add_(0.3)  # a bias away from its draw, so a dropped bias shows
+    torch.save({"model_state": model.state_dict()}, settings.checkpoint_path)
+    rng = random.Random(1)
+    sequences = ["".join(rng.choice("ACGT") for _ in range(81)) for _ in range(7)]
+    scores = g3_test.checkpoint_predictor(training, device="cpu", batch_size=3, adjust=adjust)(
+        settings.checkpoint_path, config, 13, sequences)
+    assert scores == pytest.approx(predict_capsprom_checkpoint(sequences, settings).positive_scores, abs=1e-6)
+    with pytest.raises(RuntimeError, match="class_bias"):  # the lock model alone has no class bias
+        g3_test.checkpoint_predictor(training, device="cpu")(settings.checkpoint_path, config, 13, sequences)
+
+
+@needs_readouts
+def test_the_driver_scores_the_test_stage_with_the_v3_adjust(monkeypatch):
+    from capsprom import g3_test
+    from scripts.run_g3_local_study import main
+
+    captured: dict = {}
+    real = g3_final.load_final_stage
+    monkeypatch.setattr(g3_final, "load_final_stage", lambda path, root: real(path, root, check_ledgers=False))
+    monkeypatch.setattr(g3_final, "prepare", lambda stage, root: None)
+    monkeypatch.setattr(g3_test, "load_test_stage", lambda stage, root, release: "test-stage")
+    monkeypatch.setattr(g3_test, "checkpoint_predictor", lambda training, **kw: captured.setdefault("kw", kw))
+    monkeypatch.setattr(g3_test, "run_test_scoring", lambda stage, predict, **kw: {"jobs": [], "test_partitions_read": False})
+    main(["final", "--contract", str(V3.relative_to(ROOT)), "--stage", "test", "--device", "cpu"], root=ROOT)
+    assert captured["kw"]["adjust"](_config()).capsule.class_bias == "learned"

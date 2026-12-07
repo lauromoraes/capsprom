@@ -1,0 +1,115 @@
+# Test-evaluation release for configs/capsprom_g3_local_final_v3.yaml (G3 refit at the locks under
+# F1 at twice the lock rate with the learned per-class bias SB2; final fits R-774). DRAFT: every
+# gate is closed. Once authorized it opens only test_evaluation_enabled of that contract, through
+# scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v3.yaml
+# --stage test --release <this file>. capsprom.recon_global.check_release refuses it while the
+# gate below is false, and refuses any release that opens another gate as well.
+# Scope: as the first v1 test release (configs/capsprom_g3_local_final_v1_test_release_v1.yaml,
+# R-324, R-330), for the v3 models: G3 scores on the 36 test panels, strategy A and sensitivity C,
+# with the rule (ii) sensitivity. Every model is rebuilt with the v3 training change before its
+# checkpoint is loaded. Authorizing this release does not start anything while a blocker below
+# is open.
+release:
+  name: capsprom-g3-local-final-v3-test-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-07'
+  research_log: R-324, R-330, R-774, R-776
+
+scope:
+  final_contract: configs/capsprom_g3_local_final_v3.yaml
+  final_contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  final_fit_release: configs/capsprom_g3_local_final_v3_final_release_v1.yaml
+  final_fit_release_sha256: f31c8c2225612f2bc669d45c6a1a99eb2b2566adb7b22a8eae0e671ba0219499
+  final_fit_plan_sha256: f391dbd6d1c788a43522c2105683655174e8995dac11cd55a6adc89954abffec  # plan_state.json returned in R-774
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v1.yaml
+  evaluation_protocol_execution_sha256: 85f1317475791949872593544a7b0fb5aa8d4c63c2b3b1ff83d79a4e7209776b
+  rule_ii_audit_state: manifests/provenance/cross_dataset_neighbor_exclusion_v3_residual_audit/audit_state.json
+  rule_ii_audit_state_sha256: 15023ada47ba469cefac5fd67b91602a7b734564df0e4050df60b6024c1c2907
+  rule_ii_removed_list: outputs/rule_ii/removed_orig-common-v1.txt  # staged in the run folder from the residual-audit host folder (removed/orig-common-v1.txt, R-221); must hash to the audit state's removed[orig-common-v1] digest (4ad483a1...)
+  stage: test scoring only; nothing is trained
+  model_rebuild: >-
+    Each checkpoint is loaded into the lock model rebuilt with the training change of the
+    contract (vote_scaling inverse_sqrt and class_bias learned, read from changes_from_v1 by
+    capsprom.g3_final.training_adjust), the same adjust as in the fits; a checkpoint does not
+    load into a model without the class bias.
+  datasets: all 36 of training contract v2, in contract order (30 primary, 6 sensitivity reported apart)
+  test_panels: the test file of each dataset in the materialization record, one panel per dataset, checked by SHA-256 before the first score
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  primary: >-
+    Strategy A. The 360 final models of the final-fit plan (36 datasets x 10 seeds), each
+    checked against its checkpoint hash in that plan, score every row of their dataset's
+    test panel once.
+  sensitivity_c: >-
+    The mean positive score of the five fold checkpoints of the same seed (R-189), from
+    the 1,800 kept fold checkpoints of the v3 epoch-selection plan; reported beside strategy A,
+    with no confirmatory reading.
+  prediction: the prediction block of the stage-3 training path (positive score, raw-score argmax decision, exact ties to class 0); primary threshold 0.5 as in training contract v2
+  outputs:
+    - row predictions of every model on every test row (persist_row_predictions of training contract v2)
+    - MCC per dataset and seed, with the homology-group bootstrap interval of protocol v6
+    - the rule (ii) sensitivity (R-182, F-209) - the same models without the 293 removed orig-common-v1 test records, with intervals; each dataset's removed positives and negatives must equal test_removal.csv
+    - the analysis scope of each dataset (primary or sensitivity) in the report
+    - one MLflow run per scored job (experiment capsprom-g3-local-final-v3-test, the v3 tracking store)
+  second_release: >-
+    The descriptive reports of training contract v2 (one-feature references, strata, the
+    per-source reading of protocol v6) read the row predictions this release returns and need
+    no GPU; they need a v3 counterpart of
+    configs/capsprom_g3_local_final_v1_test_descriptive_release_v1.yaml, not drafted yet.
+  maximum_scored_models: 2160 (360 final models + 1,800 fold checkpoints)
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313); the final and fold checkpoints are there
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_local_final_v3 (the v3 epoch and final-fit run folder)
+  output: outputs/capsprom_g3_local_final_v3/test inside the run folder (predictions, test_report.json, plan state, MLflow store)
+  start_condition: >-
+    no other job holds the RTX 3060, checked with the registry. The final-fit plan state on the
+    host must still hash to final_fit_plan_sha256 before the start.
+  estimated_gpu_hours: well under 1, rough (inference only)
+
+not_in_scope:
+  e3_contrast: >-
+    The G3 against local G1 contrast (MCC paired by seed, per dependency cluster, the
+    primary family of protocol v6) needs the G1 test scores under the G1 contracts' own
+    test releases, and confirmatory_ranking_enabled of the v6 execution successor. It is a
+    later step that reads the scores this release returns. The v3 contract keeps
+    confirmatory_use_enabled false.
+  v1_models: the v1 final models are superseded and are not scored here; their own test release stays a draft
+  selection: no model, lock, epoch, threshold, or feature is chosen or changed from these scores (selection_use_of_test_results forbidden)
+
+blockers:
+  - met (this draft) - the test stage rebuilds each model with the contract's training change (capsprom.g3_test.checkpoint_predictor with adjust), with tests
+  - test_evaluation_enabled of configs/evaluation_protocol_v6_execution_v1.yaml is false; it opens only by owner decision (R-293), through a new version of that successor or its own release
+  - the owner decision on the timing of test evaluation, shared with G1 (R-323), and on whether every protocol is set before any definitive run
+
+transfer:
+  rule: >-
+    The 36 test files of the materialization record are sent to the run folder only after
+    authorization and verified there by SHA-256; the CNNProm E. coli test panel may go to
+    bioserver03, never an acquired RegulonDB file (R-152, R-172). No records.csv or
+    acquired file is sent. The training files already in the run folder must match the
+    materialization record again. The rule (ii) removal list is copied on the host from the
+    residual-audit folder into outputs/rule_ii/ and checked against the audit state.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  dry_check: before the launch, load_test_stage on the host passes with every pin, and the command without --release is refused
+  launcher: disconnect-safe (setsid nohup), writing its exit code to logs/exit_code_test; the launch script is sent and checked by hash before it is started (R-460)
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v3.yaml --stage test --release configs/capsprom_g3_local_final_v3_test_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed score; an infrastructure failure may rerun the same score with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero, 360 strategy-A and 360 sensitivity-C score jobs completed, and test_partitions_read true only in this stage's plan state
+
+retention:
+  host_outputs: row predictions, plan state, and the MLflow store in the run folder
+  returned_to_workstation: the row predictions, test_report.json, plan state, and the MLflow store, checksum-verified
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false
