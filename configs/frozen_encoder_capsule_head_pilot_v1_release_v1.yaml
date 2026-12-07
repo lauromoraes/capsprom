@@ -1,0 +1,113 @@
+# Training release for configs/frozen_encoder_capsule_head_pilot_v1.yaml version 0.1.0
+# (frozen-encoder capsule head pilot on homegpu01; logs R-807, R-808, R-810, R-820). Once authorized it
+# opens only the contract's training gate, through scripts/run_frozen_encoder_pilot.py extract and
+# run --release <this file>. capsprom.final_fit_pilot.check_pilot_release refuses it while the gate
+# below is false and refuses any release that opens another gate as well; the runner refuses any
+# contract but the approved one (CONTRACT_SHA256). A host amendment to bioserver03 (0.2.0) was
+# drafted and withdrawn on 2026-12-07: the b0 controls of R2 ran on homegpu01 (release v2 of the
+# primary-scale pilot, R-745), so this host keeps R2 on one host.
+release:
+  name: frozen-encoder-capsule-head-pilot-v1-release-v1
+  version: 1.0.0
+  status: drafted
+  drafted_on: '2026-12-07'
+  research_log: R-807, R-808, R-810, R-820
+
+scope:
+  contract: configs/frozen_encoder_capsule_head_pilot_v1.yaml
+  pilot_config_sha256: 930d4c907ad1eec33ea15f44883b43f2ab005e829592673b44adc442061ac45b
+  training_contract: configs/prokaryotic_recon_training_v1.yaml
+  training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  code_commit: af9d224  # the runner and heads (R-810); the snapshot sent is the commit that authorizes this release
+  stage: >-
+    the embedding extraction of the training rows of the three identities, then the 27 head fits;
+    validation on inner fold 0 only, no test evaluation; it proposes, the owner decides
+  arms: linear_probe (769 parameters), cnn_head (2,033,921), capsule_head (2,048,256), on the frozen DNABERT-6 token embeddings
+  encoder: zhihan1996/DNA_bert_6 at revision c56e67ea5827e0ddc67ef059addcf71569b1216e, fp32, frozen; the five files checked against register 6.1 before extraction
+  datasets: the 3 recon pilot identities (C. pneumoniae, S. Typhimurium, P. putida KT2440), in contract order
+  folds: train on inner folds 1 to 4, score inner fold 0; no test file is copied or opened
+  seeds: [42, 43, 44]
+  epoch_rule: Adam 0.002, batch 32, maximum 50 epochs, patience 15 counted once the best validation MCC reaches 0.05 (F3); best epoch by fold-0 validation MCC, lower loss on a tie
+  stage_order: extraction and its checks first; then linear_probe (9 fits); then cnn_head and capsule_head paired by (dataset, seed)
+  maximum_fits: 27 (3 arms x 3 datasets x 3 seeds)
+  host: homegpu01 (GTX 1080, 8 GB), environment /home/lauro/.conda/envs/capsprom-py313 (Python 3.13, torch 2.13.0+cu126, transformers 5.14.1)
+  device: cuda
+  run_folder: /home/lauro/capsprom_runs/frozen_encoder_capsule_head_pilot_v1
+  output: >-
+    outputs/frozen_encoder_capsule_head_pilot_v1 inside the run folder (the contract's
+    output_root): embeddings/<dataset>/embeddings.npy and manifest.json, plan_state.json, and per
+    fit result.json and best.pt
+  start_condition: no other process holds the homegpu01 GPU, and the CPU and GPU dry checks below have passed
+  estimated_gpu_time: >-
+    extraction about 71 s at the measured 186 rows/s plus loading; heads about 54 one-hot CapsProm
+    fit equivalents (contract cost_estimate), under an hour by the primary-scale pilot's 48 s a
+    fit on this GPU; not measured
+  memory: >-
+    the embedding cache is about 3.1 GB in fp32 for the 13,184 rows, held on disk and read
+    memory-mapped; the encoder (686 MB) is loaded only for extraction; the GPU dry check measures
+    the peak of one training step of each head before the start
+  disk: about 3.1 GB of cache plus checkpoints; 907 GB free on the home volume (2026-12-07)
+
+transfer:
+  rule: >-
+    Only training rows are used. The training file and fold manifest of each of the 3 identities
+    are copied on homegpu01 from the residual pilot v2 run folder
+    (/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v2) into this run folder, at
+    the same relative path under data/interim/prokaryotic_recon_training_v1/, and their SHA-256
+    values are checked against the materialization record. No test file, no records.csv, no
+    build manifest and no acquired file is copied. The three identities hold no RegulonDB-derived
+    rows.
+  encoder_files: >-
+    read in place from the host's Hugging Face cache (snapshot c56e67ea…, present on
+    2026-12-07); nothing is downloaded during the run (local_files_only), and extraction stops
+    unless the five files match register 6.1
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host CPU, without training: load_pilot passes (contract hash and pins), the 6 files
+    match the record, check_weights passes on the cached snapshot, extract and run refuse without
+    a release and accept this one once authorized, and the three heads build with the contract's
+    parameter counts. On the GPU, when it is free: CUDA sees the GTX 1080, two encoder passes
+    over 256 synthetic windows are bit-identical, and one training step of each head at batch 32
+    fits under 90 % of its memory.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (homegpu01 worker)
+  launcher: >-
+    run_fe.sh started with setsid nohup once the start condition holds; it runs extract and then
+    run, and writes its exit code atomically to logs/exit_code. The script is sent and checked by
+    hash before it starts (R-460)
+  commands: >-
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python
+    scripts/run_frozen_encoder_pilot.py <extract|run> --release
+    configs/frozen_encoder_capsule_head_pilot_v1_release_v1.yaml --device cuda
+  registry: an entry frozen-encoder-capsule-head-pilot-v1 in manifests/remote_jobs.json with every required field, written at start
+  resume: >-
+    extraction skips a dataset whose manifest and cache hash match; plan_state.json is rewritten
+    atomically after each fit, so a stopped run is resumed with the same command and completed
+    or failed fits are never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 3 extraction manifests, 27 of 27 fits completed or failed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: the caches and manifests, plan_state.json, per-fit result.json and best.pt, in the run folder
+  checkpoints: the capsule_head best checkpoints stay on the host until diagnose has run and its result is logged
+  returned_to_workstation: >-
+    plan_state.json, the result.json files, the three extraction manifests and the readout and
+    diagnose outputs, checksum-verified, under outputs/remote_snapshots/frozen_encoder_capsule_head_pilot_v1/;
+    the caches and checkpoints stay on the host
+  host_copy_of_training_rows: deleted, with the caches, after the readout is logged, unless the owner decides otherwise
+
+analysis_after_return: >-
+  On the host CPU, diagnose reads the capsule geometry of the capsule_head best checkpoints on 256
+  fold-0 rows per dataset. On the workstation, readout applies R3 then R1 (δ = 0.01 on two of three
+  datasets, none below −δ, no extra collapses), with R4 and, with --comparator-root
+  outputs/remote_snapshots/capsprom_primary_scale_pilot_v1, R2 against the b0 controls; both are
+  descriptive. Nothing trains, nothing reads a test partition, and no score is reported as performance.
+
+execution_gates:
+  training_enabled: false  # opens only on the owner's authorization of this release
+  test_evaluation_enabled: false
