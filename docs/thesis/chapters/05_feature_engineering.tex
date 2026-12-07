@@ -57,6 +57,38 @@ Together, Tables~\ref{tab:feature-family-conceptual-summary} and~\ref{tab:featur
 
 The qualitative computational-cost labels in Table~\ref{tab:feature-family-methodological-criteria} must be interpreted under controlled values of $k$. For a fixed 81 bp sequence, let $L_k=L-k+1$ denote the number of overlapping k-mers in $x_i$. K-mer frequency vectors have $4^k$ components, one-hot k-mer matrices have $L_k\times4^k$ components, and PseKNC-style vectors include $4^k$ composition terms plus $\lambda$ sequence-order terms. This exponential growth can increase memory use, training time, and overfitting risk, especially when multiple feature blocks are concatenated. To keep experiments comparable and biologically interpretable, this thesis adopts explicit methodological restrictions: one-hot encoding uses $k=1$ as the primary ordered representation and may use $k=2$ only in controlled ablation experiments; k-mer frequency experiments are restricted to small values of $k$ selected a priori; physicochemical encodings are restricted to the available dinucleotide and trinucleotide reference tables; PseKNC is restricted to PseDNC ($k=2$) and PseTNC ($k=3$); and DNA-BERT uses the six-mer tokenization required by the pretrained model evaluated in this work. These restrictions prevent dimensionality from becoming an uncontrolled confounder in model comparison.
 
+Table~\ref{tab:feature-family-experiments} links each feature family to the
+models that use it and to the experiments of
+Table~\ref{tab:protocol-experiments}. One-hot input with $k=1$ is the input of
+every neural model; the other families enter as the fixed input of the
+classical baselines, as a replacement for the one-hot input of the tuned
+CapsProm, or as its second input. Families without an experiment are
+implemented as encoders but are not compared in this thesis.
+
+\begin{table}[htbp]
+\centering
+\caption[Feature families and the experiments that use them]{Feature
+families, the models that use them, and the experiments of
+Table~\ref{tab:protocol-experiments} in which they are compared. In
+Experiments~6 and~7, the configuration of the tuned CapsProm is kept and only
+its input changes.}
+\label{tab:feature-family-experiments}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}}
+\toprule
+Feature family & Use & Experiments \\
+\midrule
+One-hot, $k=1$ & Input of every neural model: CapsProm in all its forms, CNNProm, the parameter-matched and tuned global CNNs, and the later capsule variants & 2--5, 8--14; reference in 6 and 7 \\
+Learned token embedding, $k=1$ and $k=2$ (Section~\ref{sec:features-token-embedding}) & Replaces the one-hot input of the tuned CapsProm & 6 \\
+Physicochemical dinucleotide profile (all 38 properties) & Replaces the one-hot input of the tuned CapsProm & 6 \\
+K-mer frequency ($k=3$) with GC content and GC skew & Fixed input of the classical baselines; second input of the tuned CapsProm, fused with the one-hot branch & 1, 4; 7 \\
+Physicochemical trinucleotide profile & Not compared & -- \\
+PseDNC / PseTNC & Not compared & -- \\
+DNA-BERT embedding & Not compared as a feature; DNA-BERT is fine-tuned end to end on its own six-mer tokens & 14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{One-Hot Encodings}\label{sec:features-onehot}
 
 One-hot encodings preserve the original nucleotide order and are especially useful for neural architectures that learn local or hierarchical sequence patterns. For the strict alphabet $\Sigma_{\mathrm{DNA}}$, the basic one-hot mapping represents each nucleotide position as a four-dimensional indicator vector. Thus, an 81 bp sequence with $k=1$ becomes a matrix in $\{0,1\}^{L\times4}$. The same formulation can be generalized to k-mer tokens. Let $\mathcal{K}_k=\Sigma_{\mathrm{DNA}}^{k}$ be the ordered vocabulary of all possible k-mers and let $u_{it}^{(k)}=(x_{it},\ldots,x_{i,t+k-1})$ denote the $t$-th overlapping k-mer of $x_i$, for $t=1,\ldots,L_k$. The one-hot k-mer representation is
@@ -71,6 +103,23 @@ O_{i,t,a}^{(k)}=
 which produces $O_i^{(k)}\in\{0,1\}^{L_k\times4^k}$. This representation does not impose explicit biochemical assumptions, but it allows convolutional and capsule-based models to learn motif-like filters directly from ordered nucleotide or k-mer input, as used in promoter prediction models such as CNNProm and CapsProm~\citep{umarov2017recognition,moraes2022capsprom}.
 
 This encoding is therefore classified as an explicit sequence representation with full positional resolution. Each input value can be interpreted directly as the presence or absence of a nucleotide or k-mer token at a defined position, which explains its high interpretability. Its computational cost is low for $k=1$ and remains manageable for small k-mer tokens, but it grows exponentially with $k$ because the vocabulary size is $4^k$. Because it requires no external reference table or pretrained model, one-hot encoding also provides a useful baseline for evaluating whether more elaborate biologically informed or learned representations add predictive information beyond the primary sequence itself.
+
+\subsection{Learned token embeddings}\label{sec:features-token-embedding}
+
+A learned token embedding replaces the indicator vector of each token with a
+trainable vector. A table $E^{(k)}\in\mathbb{R}^{4^k\times d}$ assigns to each
+k-mer of $\mathcal{K}_k$ a row of dimension $d$, so that the input becomes
+$O_i^{(k)}E^{(k)}\in\mathbb{R}^{L_k\times d}$, and the table is trained with
+the rest of the network. Experiment~6 uses two such tables, without bias and
+with the default initialization of the framework: $k=1$ with $d=4$, and $k=2$
+with $d=16$. The two differ in what they can add. With $k=1$, an embedding
+without bias followed by a convolution is itself a convolution of the one-hot
+input, so the model can represent the same functions; only the
+parameterization, and with it the optimization, changes, and the arm is a
+control whose expected effect is null. With $k=2$, the first layer becomes a
+function of adjacent base pairs, which a convolution of the one-hot input
+cannot express before its nonlinearity, and the number of positions drops from
+$L$ to $L_2=L-1$.
 
 \section{K-mer Frequency Features}\label{sec:features-kmer}
 
