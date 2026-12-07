@@ -18523,3 +18523,11 @@ The contract's pending list keeps only the bounded release.
 - **Approval (project owner, 2026-12-07, "Aprovo o contrato").** `configs/modeling_pilot_j_v1.yaml` is `design_approved_execution_blocked`, SHA-256 `9fdad626e4b3a35e1fe767d6e1337d076db0861827a750eeea0782d7b5c18596`; the design is as drafted in R-786. Every gate stays closed.
 - **Next.** The runner `capsprom.modeling_pilot_j` with tests (on the pilot Z pattern, pinning this hash), then a training release for bioserver03.
 - **State.** No dataset, split, or model changed. No test partition was read.
+
+## R-788 · 2026-12-07 · Primary-kernel pilot (pilot J): runner and tests
+
+- **Request (project owner, 2026-12-07, "Sim, escrever").**
+- **Code.** `src/capsprom/modeling_pilot_j.py` and `scripts/run_modeling_pilot_j.py` (prepare, run, decide), on the pilot Z pattern (R-684): the v3 inner fit through `ReconFit` with `training_adjust` of the v3 contract (F1, twice the lock's rate, SB2); J1 sets `primary_kernel` 5 on the lock config and nothing else, so its jobs sit under their own config key. `load_pilot` checks the v3 contract and plan pins, the v3 class-bias change, and that each pilot lock has primary kernel 7 and stride 1; `prepare` refuses a contract whose expected check values differ from the v3 plan. The run reruns the J0 check first and stops on a mismatch; the plan is rewritten atomically after each fold job. No diagnose step: the contract asks for no family rates.
+- **Tests.** `tests/test_modeling_pilot_j.py`, 6 tests: the approved contract hash (`9fdad626…`, R-787); J1 changes only the primary kernel and the v3 engine builds and runs a forward pass at kernel 5 for all six locks; a fake run (check first, resume, 91 calls) and decide; a drop on one dataset blocks `helps`; a failed check stops the run; run refuses without a release. Locally 6 passed. On bioserver04 the suite gave 1,509 passed and 64 skipped (the pilot J tests skip there, as the v3 plan is git-ignored); `make check-remote` itself stopped at lint on another session's untracked `scripts/inventory_genomic_offset_admissibility.py` (an unused import), so the same ruff and pytest commands were run on the synced remote copy, with ruff limited to the pilot J files.
+- **Next.** A training release for bioserver03.
+- **State.** No contract, dataset, split, or model changed. No test partition was read.
