@@ -1,4 +1,4 @@
-"""Prepare, run, and read out the PGCaps synthetic stage, v1 to v4 (configs/pgcaps_synthetic_stage_v*.yaml).
+"""Prepare, run, and read out the PGCaps synthetic stage, v1 to v5 (configs/pgcaps_synthetic_stage_v*.yaml).
 
 Synthetic data only, on bioserver04 (CPU). `run` needs the release that opens training; one
 worker per fit, one thread each. v2 to v4 `run` and `readout` need `--v1-root`, the returned v1 run.
@@ -30,7 +30,7 @@ def main() -> None:
     parser.add_argument(
         "command", choices=("prepare", "run", "readout", "probe", "norms", "offsets")
     )
-    parser.add_argument("--stage", choices=("v1", "v2", "v3", "v4"), default="v1")
+    parser.add_argument("--stage", choices=("v1", "v2", "v3", "v4", "v5"), default="v1")
     parser.add_argument("--root", type=Path, default=None)
     parser.add_argument("--workers", type=int, default=10)
     parser.add_argument(

@@ -18232,3 +18232,11 @@ The contract's pending list keeps only the bounded release.
 - **Registry.** Entry `capsprom-g3-local-final-v3-final`, status `queued`; start time and PID are filled when the waiter starts the job.
 - **Expected timing, rough.** About 2 h once started; the start depends on pilot Z and on whether stage 3 stays on this host.
 - **State.** Nothing trained yet. No test partition is read.
+
+## R-761 · 2026-12-06 · PGCaps synthetic stage v5: code written, the PGCaps tests pass
+
+- **Request (project owner, 2026-12-06).** "Commite e comece", after the approval of R-757.
+- **Code.** `src/capsprom/pgcaps_synthetic.py`: stage v5 (contract sha256 88bbe5a7…), `tss_loss` (C7: cross-entropy of softmax_t(|v_t| / tau) at the TSS over the positive rows of the batch, zero without positives), and `train_fit` adds `TSS_WEIGHT` (1.0) times it for the v5 arms, which build the v4 model (`pgcaps_v4.py` unchanged); the promoter length is read from the C4 output through a forward hook. The trace records `bce` and `tss_loss` per epoch; the final evaluation adds `tss_signed_error` (median, share within 2 nt of the median, median by spacer), shared with the R-742 diagnostic. `--stage v5` in `scripts/run_pgcaps_synthetic.py`.
+- **Tests.** `tests/test_pgcaps_synthetic_v5.py` (9 with the parametrised cases): the TSS term against a hand computation and at zero without positives; lambda 0 reproduces the v4 fit exactly over two epochs; `tss_weight` refused outside v5; the TSS term alone gives nonzero gradient on delta and sigma in each arm; the trace sums the two loss parts; the contract and pins match the runner; the plan has 30 fits. The PGCaps tests (v1 to v5, 44) pass; ruff clean.
+- **Full suite.** `make check-remote`: 1467 passed, 58 skipped, 1 failed and 8 errors, all outside PGCaps and in other sessions' uncommitted files (`tests/test_primary_scale_pilot.py` on a changed pinned spec; `tests/test_capsprom_dynamic_dimension_pilot_v1.py` on an uncommitted contract).
+- **State.** The code gate needs the full suite green for the tree; the execution gate (probe P1 and a release for bioserver04) stays closed. No run, release, dataset or split changed.

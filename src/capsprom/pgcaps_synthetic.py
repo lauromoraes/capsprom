@@ -1,5 +1,5 @@
 """Runner of the PGCaps synthetic stage, v1 (configs/pgcaps_synthetic_stage_v1.yaml; R-665 to
-R-667) and v2 (configs/pgcaps_synthetic_stage_v2.yaml; R-702 to R-705).
+R-667) to v5 (configs/pgcaps_synthetic_stage_v5.yaml; R-753 to R-757, a TSS term in the loss).
 
 `prepare` writes the plan; `run` trains the pending (arm, seed) fits in worker processes, one
 thread each, and the parent rewrites plan_state.json atomically after each fit; `readout`
@@ -50,7 +50,15 @@ STAGES = {
         "descriptive": ("PG2v4m",),  # C6 without C10, not gated (owner answer, R-724)
         "v1_counterpart": {"PG2v4": "PG2", "PG2pv4": "PG2p"},
     },
+    "v5": {
+        "contract": Path("configs/pgcaps_synthetic_stage_v5.yaml"),
+        "sha256": "88bbe5a72a055324c7840c2496da2f22b403c3b2b2d58de4210cbfebd2020039",  # R-757
+        "tested": ("PG2v5", "PG2pv5"),
+        "descriptive": ("PG2v5m",),  # C7 on the arm without C10, not gated (owner answer, R-755)
+        "v1_counterpart": {"PG2v5": "PG2", "PG2pv5": "PG2p"},
+    },
 }
+TSS_WEIGHT, TSS_TEMPERATURE = 1.0, 0.1  # C7 of v5 (R-755)
 V1_READOUT_SHA256 = "908863022a32c979ff32267dcd7fe65bd731e1936bae651e12a0d1e8364fd394"  # R-690
 EQUIVALENCE_KEYS = ("accuracy", "mcc", "row_distance")
 SEEDS = tuple(range(10))
@@ -180,6 +188,8 @@ def _evaluate(model, x, labels: np.ndarray, records: dict[str, np.ndarray]) -> d
             float((decoy_error <= TSS_TOLERANCE).mean()) if decoy_hit.any() else 0.0
         )
         result["promoter_saturation"] = float((captured["head_inputs"] > 0.95).float().mean())
+        signed = model.last_tss.numpy()[hit] - records["tss"][hit]
+        result["tss_signed_error"] = _signed_summary(signed, records["spacer"][hit])
         result["delta"] = model.delta.detach().tolist()
         result["sigma"] = model.sigma().detach().tolist()
     if getattr(model, "last_presence", None) is not None:
@@ -189,13 +199,49 @@ def _evaluate(model, x, labels: np.ndarray, records: dict[str, np.ndarray]) -> d
     return result
 
 
+def _signed_summary(signed: np.ndarray, spacers: np.ndarray) -> dict[str, Any]:
+    """Median signed TSS error, the share within 2 nt of that median, and the median by spacer."""
+    summary: dict[str, Any] = {"rows": int(len(signed))}
+    if len(signed):
+        shift = float(np.median(signed))
+        summary |= {
+            "median": shift,
+            "quantiles_5_25_75_95": np.percentile(signed, [5, 25, 75, 95]).tolist(),
+            "share_within_2_of_median": float((np.abs(signed - shift) <= TSS_TOLERANCE).mean()),
+            "median_by_spacer": {
+                str(s): float(np.median(signed[spacers == s]))
+                for s in sorted(set(spacers.tolist()))
+            },
+        }
+    return summary
+
+
+def tss_loss(lengths, tss, positive, temperature: float = TSS_TEMPERATURE):
+    """C7 of v5: cross-entropy of softmax_t(|v_t| / tau) at the TSS, mean over positive rows."""
+    import torch
+
+    if not positive.any():
+        return lengths.sum() * 0.0
+    return torch.nn.functional.cross_entropy(lengths[positive] / temperature, tss[positive])
+
+
 def train_fit(
-    arm: str, seed: int, epochs: int = EPOCHS, sets: tuple = (TRAIN, VALIDATION), observe=None
+    arm: str,
+    seed: int,
+    epochs: int = EPOCHS,
+    sets: tuple = (TRAIN, VALIDATION),
+    observe=None,
+    tss_weight: float | None = None,
 ) -> dict[str, Any]:
-    """One fit with the R-644 loop: seed, build, seed, Adam, fixed epochs; epoch `epochs` is read."""
+    """One fit with the R-644 loop: seed, build, seed, Adam, fixed epochs; epoch `epochs` is read.
+
+    v5 arms (C7) add `tss_weight` (default TSS_WEIGHT) times the TSS term on the positive
+    training rows; the model is the v4 one. `tss_weight=0` gives the v4 fit of the same arm.
+    """
     import torch
     from torch import nn
 
+    from capsprom.models import pgcaps
     from capsprom.models.pgcaps import build_arm, sigma70_tss_set
     from capsprom.models.pgcaps_v2 import build_arm_v2
     from capsprom.models.pgcaps_v3 import build_arm_v3
@@ -204,29 +250,47 @@ def train_fit(
 
     torch.set_num_threads(1)
     (train_rows, train_seed), (valid_rows, valid_seed) = sets
-    train_sequences, train_labels, _ = sigma70_tss_set(train_rows, seed=train_seed)
+    train_sequences, train_labels, train_records = sigma70_tss_set(train_rows, seed=train_seed)
     valid_sequences, valid_labels, valid_records = sigma70_tss_set(valid_rows, seed=valid_seed)
     x, y = one_hot(train_sequences), torch.tensor(train_labels, dtype=torch.float32)
     xv = one_hot(valid_sequences)
+    tss = torch.tensor(train_records["tss"])
+    weight = None
+    if arm.endswith(("v5", "v5m")):  # C7 on the v4 model
+        weight = TSS_WEIGHT if tss_weight is None else tss_weight
+    elif tss_weight is not None:
+        raise ValueError("tss_weight is a v5 setting")
+    name = arm.replace("v5", "v4")
     torch.manual_seed(seed)
-    if arm.endswith(("v4", "v4m")):
-        model = build_arm_v4(arm)
-    elif arm.endswith(("v3", "v3m")):
-        model = build_arm_v3(arm)
+    if name.endswith(("v4", "v4m")):
+        model = build_arm_v4(name)
+    elif name.endswith(("v3", "v3m")):
+        model = build_arm_v3(name)
     else:
-        model = build_arm_v2(arm) if arm.endswith("v2") else build_arm(arm)
+        model = build_arm_v2(name) if name.endswith("v2") else build_arm(name)
     torch.manual_seed(seed)
     optimizer, loss = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE), nn.BCEWithLogitsLoss()
+    captured = {}
+    if weight is not None:  # the C4 output with its graph; |squash| of it is the promoter length
+        model.promoter_scale.register_forward_hook(
+            lambda module, inputs, output: captured.update(normalised=output)
+        )
     if observe:  # diagnostics only (R-710 D0); fits never pass it
         observe(model, 0)
     trace = []
     for epoch in range(1, epochs + 1):
-        order, total = torch.randperm(len(y)), 0.0
+        order, total, parts = torch.randperm(len(y)), 0.0, [0.0, 0.0]
         model.train()
         for start in range(0, len(y), BATCH):
             batch = order[start : start + BATCH]
             optimizer.zero_grad()
             value = loss(model(x[batch]), y[batch])
+            if weight is not None:
+                lengths = pgcaps.squash(captured["normalised"]).norm(dim=-1)
+                term = tss_loss(lengths, tss[batch], y[batch] > 0.5)
+                parts[0] += value.item() * len(batch)
+                parts[1] += term.item() * len(batch)
+                value = value + weight * term
             value.backward()
             optimizer.step()
             total += value.item() * len(batch)
@@ -234,6 +298,8 @@ def train_fit(
         evaluation = _evaluate(model, xv, valid_labels, valid_records)
         row = {"epoch": epoch, "loss": total / len(y), "accuracy": evaluation["accuracy"]}
         row["class_saturation"] = evaluation["class_saturation"]
+        if weight is not None:
+            row["bce"], row["tss_loss"] = parts[0] / len(y), parts[1] / len(y)
         for key in ("delta", "sigma", "promoter_saturation", "promoter_scale",
                     "raw_norm_quantiles", "normalised_norm_quantiles", "promoter_batch_scale",
                     "agreement_share", "class_scale", "class_batch_scale",
@@ -249,7 +315,10 @@ def train_fit(
     final["first_epoch_above_08"] = next(
         (row["epoch"] for row in trace if row["accuracy"] > 0.8), None
     )
-    return {"arm": arm, "seed": seed, "epochs": epochs, "final": final, "trace": trace}
+    result = {"arm": arm, "seed": seed, "epochs": epochs, "final": final, "trace": trace}
+    if weight is not None:
+        result["tss_weight"], result["tss_temperature"] = weight, TSS_TEMPERATURE
+    return result
 
 
 def _norm_snapshot(model, x) -> dict[str, list[float]]:
@@ -360,19 +429,9 @@ def tss_offsets(arm: str = "PG2v4", seed: int = 0, epochs: int = EPOCHS,
 
     fit = train_fit(arm, seed, epochs, sets, observe=observe)
     signed = np.array([row["predicted"] - row["tss"] for row in rows])
-    shift = float(np.median(signed)) if len(signed) else None
-    summary = {"rows": len(rows)}
+    summary = _signed_summary(signed, np.array([row["spacer"] for row in rows]))
     if len(signed):
-        summary |= {
-            "median": shift,
-            "quantiles_5_25_75_95": np.percentile(signed, [5, 25, 75, 95]).tolist(),
-            "share_within_2_of_median": float((np.abs(signed - shift) <= TSS_TOLERANCE).mean()),
-            "median_by_spacer": {
-                str(s): float(np.median(signed[[r["spacer"] == s for r in rows]]))
-                for s in sorted({r["spacer"] for r in rows})
-            },
-            "counts": {str(v): int(c) for v, c in zip(*np.unique(signed, return_counts=True))},
-        }
+        summary["counts"] = {str(v): int(c) for v, c in zip(*np.unique(signed, return_counts=True))}
     return {"arm": arm, "seed": seed, "epochs": epochs, "final": fit["final"],
             "signed_error": summary, "shift_test": shifted, "init_delta": init_delta, "rows": rows}  # fmt: skip
 
