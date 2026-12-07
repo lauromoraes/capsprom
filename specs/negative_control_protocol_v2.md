@@ -265,8 +265,14 @@ The other 34 datasets do not use RegulonDB and may run on bioserver03.
 ## 8. Limitations
 
 - **Unannotated promoters.** Controls carry positive-unlabeled uncertainty. Absence from the
-  TSS inventory does not prove inactivity. The uncertainty is larger in the 10 datasets
-  without a primary map (F-189), where the margin holds only the dataset's own positives.
+  TSS inventory does not prove inactivity. The uncertainty is larger in the six datasets
+  without a primary map, where the margin holds only the dataset's own positives. The count
+  was 10 under the E9 v4 audit (F-189). E9 audit v5 verified iPro-MP 15 *P. putida* against
+  its PPD source study and took it out of that set (F-232); E9 audit v6 then verified
+  iPro-MP 13 and CDBProm *Anabaena* against Mitschke et al. 2011b and CDBProm
+  *S.* Typhimurium against Kröger et al. 2012, all as source maps, leaving CDBProm
+  *H. pylori* and *B. amyloliquefaciens*, iPro-MP 12, 22, 23, and CNNProm *B. subtilis*
+  (F-233).
 - **Unverified anchors.** A declared anchor that is wrong by more than the margin would put
   the margin in the wrong place. E9 v4 bounds this where maps exist. Five datasets carry a
   known anchor limitation (R-197, F-198): CNNProm *B. subtilis* is shifted by +1, which the
