@@ -18508,3 +18508,18 @@ The contract's pending list keeps only the bounded release.
 - **Relation to pilot K.** Replaces the kernel arm K5 of R-782, whose lead R-784 withdrew; the pilot K session was told.
 - **Code needed before a contract.** A runner on the pilot Z pattern and a check that the model contract accepts a primary kernel outside the frozen space.
 - **State.** Proposal only. No contract, dataset, split, or model changed. No test partition was read.
+
+## R-786 · 2026-12-07 · Primary-kernel pilot (pilot J): contract drafted
+
+- **Request (project owner, 2026-12-07, "Escreva o contrato do piloto J").**
+- **Contract.** `configs/modeling_pilot_j_v1.yaml`, status `draft_awaiting_approval`, every gate closed. It follows `specs/primary_kernel_pilot_proposal.md` (R-785): J0 the G3 refit v3 inner folds as run, J1 primary kernel 5 at the lock; six datasets, seeds 13, 29, 71, five folds; 90 fits and one check job; rule δ = 0.01 (two of six up, none down, no added collapse).
+- **Pins.** v3 contract `6fb83c4a…`, v3 plan `f391dbd6…` (all 90 anchor fold jobs completed). Equivalence check: CDBProm *K. pneumoniae*, seed 13, fold 0, expected best epoch 9 and MCC 0.9112903666734768.
+- **Checks made.** `recon_global.model_contract` takes the architecture axes from the config and does not check the frozen space, so kernel 5 needs no engine change; the six locks use primary stride 1, so the primary output stays positive (two positions longer).
+- **Still needed before a release.** The runner `capsprom.modeling_pilot_j` with tests (on the pilot Z pattern), the contract hash pin, the owner's approval, then a release.
+- **State.** No dataset, split, or model changed. No test partition was read.
+
+## R-787 · 2026-12-07 · Primary-kernel pilot (pilot J): contract approved
+
+- **Approval (project owner, 2026-12-07, "Aprovo o contrato").** `configs/modeling_pilot_j_v1.yaml` is `design_approved_execution_blocked`, SHA-256 `9fdad626e4b3a35e1fe767d6e1337d076db0861827a750eeea0782d7b5c18596`; the design is as drafted in R-786. Every gate stays closed.
+- **Next.** The runner `capsprom.modeling_pilot_j` with tests (on the pilot Z pattern, pinning this hash), then a training release for bioserver03.
+- **State.** No dataset, split, or model changed. No test partition was read.

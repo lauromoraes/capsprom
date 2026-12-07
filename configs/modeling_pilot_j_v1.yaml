@@ -1,0 +1,96 @@
+# Modeling pilot J: primary-capsule kernel 5 at the G3 lock (from lever X4 of
+# specs/capsprom_consolidation_and_promoter_capsules_proposal.md section 2.3, as corrected by
+# R-784). The arm changes the primary kernel of the G3 refit v3 inner folds and nothing else.
+# Proposal R-785 (owner: "aceito", "Corrigir e reduzir"); contract drafted R-786 and
+# approved R-787 ("Aprovo o contrato"); every gate stays closed here, a release opens training.
+contract:
+  name: modeling-pilot-j-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-07'
+  approved_on: '2026-12-07'
+  approved_by: project_owner
+  approval_log: R-787 ("Aprovo o contrato")
+  research_log: R-780, R-784, R-785, R-786, R-787
+  specification: specs/primary_kernel_pilot_proposal.md (sections 3 to 5)
+  confirmatory_use_enabled: false
+  state_file: outputs/modeling_pilot_j_v1/plan_state.json
+  purpose: >-
+    exploratory screen: does a primary kernel one step below the frozen space (5 instead of 7)
+    raise the inner-validation MCC of the G3 lock on the datasets whose search criterion leans
+    toward small primary kernels? A helping arm supports only a successor G3 contract with a
+    widened primary-kernel axis; this pilot adopts nothing.
+  forking_paths_note: >-
+    the six datasets were chosen for their lean on the search ledgers (seed 42 inner folds,
+    R-784); seed 42 is left out of the pilot so the arm is not read on the noise it was
+    selected on. Regression to the mean still favours a null.
+
+inputs:
+  final_contract: configs/capsprom_g3_local_final_v3.yaml
+  final_contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  final_plan: outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json  # equals the v3 run folder's plan on bioserver03
+  final_plan_sha256: f391dbd6d1c788a43522c2105683655174e8995dac11cd55a6adc89954abffec
+  locks_and_training_files: >-
+    as pinned by the v3 contract (G3 study contract, lock record, frozen space, training
+    contract v2 and its materialization record), taken through it, not re-pinned
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: >-
+    capsprom.modeling_pilot_j (scripts/run_modeling_pilot_j.py prepare, run, decide), on the
+    pattern of capsprom.modeling_pilot_z; to be written and tested before a release
+  training: >-
+    the G3 refit v3 inner fit of each lock (F1 inverse_sqrt vote scaling, twice the lock's
+    learning rate, learned per-class bias SB2, Adam, at most 50 epochs, patience 15, epoch
+    chosen on validation MCC with a loss tie-break)
+  datasets:  # the six locks at primary kernel 7 with the strongest negative lean (R-784)
+    - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+    - cdbprom-klebisiella-pneumoniae.orig-common-v1
+    - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+    - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+    - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+    - cdbprom-salmonella-typhimurium.orig-common-v1
+  seeds: [13, 29, 71]  # v3 run seeds; 42, the search seed, left out
+  folds: [0, 1, 2, 3, 4]
+  arms: [J0, J1]
+  anchor:  # J0 is the v3 inner folds as run, not rerun
+    source: the inner-fold jobs of the pinned v3 plan for the pilot's datasets and seeds (90 fold results, all completed)
+    equivalence_check:  # rerun before any new fit; best epoch equal and best validation MCC within 1e-12, or the run stops
+      dataset: cdbprom-klebisiella-pneumoniae.orig-common-v1
+      seed: 13
+      fold: 0
+      expected: {best_epoch: 9, best_validation_mcc: 0.9112903666734768}
+  geometry: >-
+    all six locks use primary stride 1, so kernel 5 lengthens the primary-capsule output by
+    two positions; the model contract (recon_global.model_contract) does not check the frozen
+    space, and the runner sets primary_kernel 5 explicitly
+  fits: 90 new fold fits (6 datasets x 1 arm x 3 seeds x 5 folds) and one check job
+  host: >-
+    bioserver03 (RTX 3060), environment /home/lauro/.conda/envs/capsprom-py313, the interpreter
+    and GPU of the v3 epoch stage whose inner folds are the anchor; run folder
+    /mnt/nupeb/dprom/modeling_pilot_j_v1 with the data and the v3 run folder linked read only
+  cost_estimate: 1 to 2 h of one GPU, rough
+  output_root: outputs/modeling_pilot_j_v1
+
+arms:  # one predeclared value, no tuning
+  J0:
+    change: none (anchor)
+  J1:
+    change: primary_kernel 5 in place of the lock's 7; every other axis, the training, data and folds unchanged
+
+decision:  # predeclared; a reading, not a promotion
+  delta_mcc: 0.01
+  estimate: per dataset, the median over seeds of the paired difference (J1 - J0) of the five-fold mean best validation MCC
+  helps: >-
+    the difference is at least +delta on at least two of the six datasets and not below
+    -delta on any, with no more collapsed folds (best validation MCC below 0.05) than J0 in
+    any dataset
+  descriptive: per dataset, the seed SD, the best epoch, and the parameter count of J0 and J1
+  reading_limits: >-
+    one value only (kernel 3 and the stride interaction untested); three seeds give little
+    power near delta; the datasets were selected on the lean, so a null is the expected outcome
+    if it was noise
+
+execution_gates:
+  training_enabled: false
+  test_evaluation_enabled: false
