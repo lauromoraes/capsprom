@@ -18760,3 +18760,10 @@ The contract's pending list keeps only the bounded release.
 - **Proposal changes.** `specs/pretrained_encoder_capsule_head_proposal.md`: M-2 answered; "the lock" made precise as the CapsPromConfig defaults, because the G3 locks were searched over a one-hot stem; fold 0 only, so the primary-scale `b0` scores serve R2 without a rerun (135 fits become 27); one rate for all arms; the host note corrected, since the trio holds no RegulonDB-derived rows. New question 6 (fold and rate) for the owner.
 - **Pending.** Owner approval of the contract and of the proposal's questions 2, 3 and 6; the code and its tests; a release for homegpu01.
 - **State.** No dataset, split, release or run changed. No test partition was read.
+
+## R-808 · 2026-12-07 · Frozen-encoder capsule head pilot: contract approved
+
+- **Approval (project owner, 2026-12-07, "Approve as drafted").** The contract `configs/frozen_encoder_capsule_head_pilot_v1.yaml` as committed in 43579c6 (R-807), and the recommended answers to questions 2, 3 and 6 of `specs/pretrained_encoder_capsule_head_proposal.md`: the recon pilot trio and seeds 42 to 44; R1 under the pilot rule (δ = 0.01); fold 0 only and rate 0.002 for every arm.
+- **Changes.** The contract status is `design_approved_execution_blocked`, `owner_design_approval: true`, with the approval fields; its proposal hash is repinned after the proposal's status and section 8 recorded the answers. The glossary entry is marked approved.
+- **Still closed.** `training_enabled` and `test_evaluation_enabled` stay false. Before any run: the code (per-token DNABERT-6 output, the three heads, a runner) and its tests with `make check-remote`, then a bounded release for homegpu01.
+- **State.** No dataset, split, release or run changed. No test partition was read.

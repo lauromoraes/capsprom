@@ -7,8 +7,8 @@ congelado com cápsulas"). It has no contract, code, or run. On 2026-12-07 the o
 DNABERT-6 as the encoder ("Vamos usar DNABERT-6"), against the draft's recommendation of
 DNABERT-2. M-2 was decided on 2026-12-07 (R-805): DNABERT-6 on the prokaryotic trio is
 tier B (label-free pretraining on another species' genome), so the ablation may go ahead.
-Contract drafted: `configs/frozen_encoder_capsule_head_pilot_v1.yaml`. Each other question
-of section 8 has a recommended answer for the owner to accept or change.
+Contract `configs/frozen_encoder_capsule_head_pilot_v1.yaml` approved on 2026-12-07 (R-808),
+with every recommended answer of section 8; execution waits for the code and a release.
 
 ## 1. Question
 
@@ -160,11 +160,11 @@ G4 has run by then.
 
 1. **Encoder.** Decided by the owner on 2026-12-07: DNABERT-6 (`zhihan1996/DNA_bert_6`),
    for its position-aligned tokens and its human-only pretraining.
-2. **Datasets and seeds.** Recommended: the recon pilot trio, seeds 42 to 44, as a pilot.
-   Extending to the 36 datasets only if R1 holds.
-3. **Rule for R1.** Recommended: the pilot rule with δ = 0.01, as in section 5.
+2. **Datasets and seeds.** Approved (R-808): the recon pilot trio, seeds 42 to 44, as a
+   pilot. Extending to the 36 datasets only if R1 holds.
+3. **Rule for R1.** Approved (R-808): the pilot rule with δ = 0.01, as in section 5.
 4. **Dependence on M-2.** Answered: M-2 decided (R-805); the ablation is tier B.
-5. **Contract.** Drafted: `configs/frozen_encoder_capsule_head_pilot_v1.yaml`, fixing
-   sections 3 to 5 before any embedding is extracted.
-6. **Fold and rate.** Recommended: fold 0 only, as in the primary-scale pilot, so R2 needs
+5. **Contract.** Approved (R-808): `configs/frozen_encoder_capsule_head_pilot_v1.yaml`,
+   fixing sections 3 to 5 before any embedding is extracted.
+6. **Fold and rate.** Approved (R-808): fold 0 only, as in the primary-scale pilot, so R2 needs
    no rerun; and one rate, 0.002, for all three arms (section 4).

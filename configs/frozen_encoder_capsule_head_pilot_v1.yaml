@@ -1,13 +1,17 @@
 # Frozen-encoder capsule head pilot: does a capsule head add anything over a convolutional head
 # of the same size when both read the same frozen DNABERT-6 token embeddings, on the recon pilot
 # trio, fold 0, three seeds (specs/pretrained_encoder_capsule_head_proposal.md). Exploratory: it
-# reads no test partition and selects nothing. Drafted, not approved: nothing runs.
+# reads no test partition and selects nothing. Approved (R-808): nothing runs until a release
+# opens the training gate.
 contract:
   name: frozen-encoder-capsule-head-pilot-v1
   version: 0.1.0
-  status: drafted
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-07'
+  approved_by: project_owner
+  approval_log: R-808 ("Approve as drafted"), the contract as committed in 43579c6 and the proposal's questions 2, 3 and 6 (recon pilot trio and seeds 42 to 44; R1 under the pilot rule, δ = 0.01; fold 0 and rate 0.002)
   drafted_on: '2026-12-07'
-  research_log: R-789 (proposal), R-799 (DNABERT-6 dry run), R-804 and R-805 (M-2 decided, tier B)
+  research_log: R-789 (proposal), R-799 (DNABERT-6 dry run), R-804 and R-805 (M-2 decided, tier B), R-807 (contract drafted), R-808 (approval)
   role: exploratory_architecture_pilot
   confirmatory_use_enabled: false
   state_file: none
@@ -19,7 +23,7 @@ contract:
 
 inputs:
   proposal: specs/pretrained_encoder_capsule_head_proposal.md
-  proposal_sha256: 1d6256eb9f12ca995d038917628aa9de2e1047b5e7dd50869cd65b219ee679ff
+  proposal_sha256: 38ab5bbc30c5669d5c3ed49337ac812547c9864c2c2ae395ff090dd2067c5037
   pretrained_weights_decision: specs/external_baselines_proposal.md, section 9a (M-2, R-805)
   pretrained_weights_decision_sha256: fa8ac71731124c40f88044af16184972044c60ec0e43b49035ab3c6c80554623
   external_resource_register: docs/external_resource_leakage_finding.md, section 6.1 (cf49c83)
@@ -122,11 +126,10 @@ execution:
 code: none yet  # a per-token output (pooling none) in src/capsprom/features/dna_bert.py; the three heads; a runner and its tests
 
 pending:
-  - owner approval of this contract and of the proposal's questions 2, 3 and 6
   - the code and its tests, then make check-remote
   - a bounded release for homegpu01 with the data check and a dry check
 
 execution_gates:
-  owner_design_approval: false
+  owner_design_approval: true
   training_enabled: false
   test_evaluation_enabled: false
