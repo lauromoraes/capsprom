@@ -18463,3 +18463,20 @@ The contract's pending list keeps only the bounded release.
   - **Readings.** R1 at least 80 % of collapses flagged at epoch 3 with at most 2 % false flags; R2 late starters flagged reported apart, and no restart rule proposed above 10 %; if R1 fails, F3 stays the remedy (R-756).
 - **Open questions (section 8).** Development set, held-out set, acceptance, use, and a small contract to hash the freeze; each with a recommended answer.
 - **State.** No dataset, split, contract, release or run changed. No test partition was read.
+
+## R-783 · 2026-12-07 · Content-pooling stage 3 search (SparseCapsProm T3): returned, rule-B locks recorded
+
+- **Run.** `sparse-capsprom-search-study-v1` on homegpu01 under release v2 (R-764) ended with exit code 0 at 12:34:31Z, about 10.4 h after the start (02:09:55Z). Three TPE studies of 50 trials; 206, 211 and 222 fits; 32, 35 and 38 completed trials (18, 15 and 12 pruned); no failed trial.
+- **Return.** The report (`report.json` `5cdc4980…`, written on the host, CPU only), the three ledgers, the MLflow store (`5934117…`), `run_py.log` and the two dry-check results under `outputs/remote_snapshots/sparse_capsprom_search_study_v1/`, all matching `logs/RETURN_SHA256SUMS`. Checkpoints and the training rows stay on homegpu01 until the readout ends.
+- **Rule-B locks** (from the report; the fold scores from the ledger at seed 42):
+
+  | Dataset | Lock (trial, rank) | Criterion | Parameters | Best trial (criterion, parameters) | d_in, d_out | Lowest fold MCC | Boundary axes |
+  |---|---|---|---|---|---|---|---|
+  | C. pneumoniae | 48, rank 6 of 10 eligible | 0.7988 | 35,730 | 47 (0.8035, 43,969) | 5, 32 | 0.754 | filters 224, kernel 9, stride 1, batch 32, d_out 32 |
+  | E. coli σ70 | 24, rank 8 of 23 | 0.8156 | 61,939 | 28 (0.8179, 68,447) | 15, 16 | 0.773 | filters 224, kernel 9, primary kernel 7, stride 1, batch 32, d_out 16 |
+  | P. putida | 22, rank 25 of 27 | 0.4100 | 63,318 | 31 (0.4178, 90,638) | 12, 16 | 0.395 | kernel 9, stride 1, batch 64, d_out 16 |
+
+  Ledger hashes: `37815570…`, `05e8e1b8…`, `bb7c05fe…`. The P. putida lock's learning rate (1.019e-4) sits next to the lower end of the range (1e-4); the report lists only the discrete axes as boundary axes. Every lock has primary stride 1 (two of the three T0 locks did).
+- **M-20f.** No fit of any (d_in, d_out) cell fell below MCC 0.05 (0 of 206, 211 and 222). The TPE completed more d_out 32 trials on C. pneumoniae and E. coli (27 of 32, 27 of 35) and more d_out 16 on P. putida (23 of 38).
+- **Against the T0 dimension search locks (R-693), descriptive only.** The search criterion at seed 42 is not the readout: the T0 search ran on bioserver03 and this one on homegpu01, and these hosts differed by up to 0.014 MCC on the same fits (R-462). T3 lock minus T0 lock: +0.014, +0.028, +0.013, with parameter ratios 0.10, 0.36 and 0.73 (35,730 against 359,917; 61,939 against 171,378; 63,318 against 86,848). The paired test is the readout of D5: both locks refit on one host with seeds 42 to 44, under a contract written before it runs.
+- **Next.** The readout contract (D5) and its lock record, before any refit. No test partition was read.

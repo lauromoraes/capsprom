@@ -2073,7 +2073,7 @@
       "job_id": "sparse-capsprom-search-study-v1",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_py.log",
-      "notes": "R-694, R-695, R-700, R-707, R-708, R-760, R-764. Content-pooling stage 3, the T3 (sparsecapsprom) search, contract 2be22a7a.... Moved from bioserver03 to homegpu01 at the owner's request (2026-12-07): release v2 643ac851... (R-760 drafted, R-764 authorized, with RegulonDB rule 3 extended to this search); release v1 fc7914e7... never started a fit. On bioserver03 the waiter ops/chain_s3.sh (PID 49823, waiting for pilot Z) was stopped at about 02:08Z and its resume row chain-s3 removed (backup resume_jobs.tsv.bak-chain-s3-move); the prepared folder /mnt/nupeb/dprom/sparse_capsprom_search_study_v1 holds code, the six training files and dry-check logs, no output. On homegpu01: code dd98000 as an LF git archive, 1,345 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT); the six contract-v2 training files copied from the pilot W run folder on the same host and matched to the materialization record (logs/data_SHA256SUMS). CPU dry check passed (logs/dry_check_cpu.py 58ddb80a..., logs/dry_check_cpu.txt with the draft, logs/dry_check_cpu_authorized.txt: release accepted); GPU dry check passed (logs/gpu_check_s3.py c41da164..., logs/dry_check_gpu.txt: GTX 1080, torch 2.13.0+cu126, peak 172 to 327 MiB of 8,192). Started with setsid nohup at 2026-12-07T02:09:55Z, python PID 6214; no boot-time resume on homegpu01, so after a host stop the same run_py.sh resumes from the ledgers.",
+      "notes": "R-694, R-695, R-700, R-707, R-708, R-760, R-764. Content-pooling stage 3, the T3 (sparsecapsprom) search, contract 2be22a7a.... Moved from bioserver03 to homegpu01 at the owner's request (2026-12-07): release v2 643ac851... (R-760 drafted, R-764 authorized, with RegulonDB rule 3 extended to this search); release v1 fc7914e7... never started a fit. On bioserver03 the waiter ops/chain_s3.sh (PID 49823, waiting for pilot Z) was stopped at about 02:08Z and its resume row chain-s3 removed (backup resume_jobs.tsv.bak-chain-s3-move); the prepared folder /mnt/nupeb/dprom/sparse_capsprom_search_study_v1 holds code, the six training files and dry-check logs, no output. On homegpu01: code dd98000 as an LF git archive, 1,345 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT); the six contract-v2 training files copied from the pilot W run folder on the same host and matched to the materialization record (logs/data_SHA256SUMS). CPU dry check passed (logs/dry_check_cpu.py 58ddb80a..., logs/dry_check_cpu.txt with the draft, logs/dry_check_cpu_authorized.txt: release accepted); GPU dry check passed (logs/gpu_check_s3.py c41da164..., logs/dry_check_gpu.txt: GTX 1080, torch 2.13.0+cu126, peak 172 to 327 MiB of 8,192). Started with setsid nohup at 2026-12-07T02:09:55Z, python PID 6214; no boot-time resume on homegpu01, so after a host stop the same run_py.sh resumes from the ledgers. Completed with exit code 0 at 2026-12-07T12:34:31Z (about 10.4 h): 3 studies of 50 trials, 206, 211 and 222 fits, no failed trial. The report was written on the host after the end (CPU only, outputs/sparse_capsprom_search_study_v1/report.json); the 3 ledgers, report.json, mlflow.db, run_py.log and both dry-check results were returned to outputs/remote_snapshots/sparse_capsprom_search_study_v1/ and matched logs/RETURN_SHA256SUMS. Checkpoints and the training rows stay on homegpu01 until the readout ends.",
       "remote_process_id": 6214,
       "result_paths": [
         "outputs/sparse_capsprom_search_study_v1/search/",
@@ -2081,8 +2081,10 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-07T02:09:55Z",
-      "status": "running",
-      "working_directory": "/home/lauro/capsprom_runs/sparse_capsprom_search_study_v1"
+      "status": "completed",
+      "working_directory": "/home/lauro/capsprom_runs/sparse_capsprom_search_study_v1",
+      "finished_at_utc": "2026-12-07T12:34:31Z",
+      "exit_code": 0
     },
     {
       "command": "./run_py.sh: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_primary_scale_pilot.py run --release configs/capsprom_primary_scale_pilot_v1_release_v2.yaml --device cuda",
