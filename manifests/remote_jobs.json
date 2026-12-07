@@ -2241,6 +2241,30 @@
       "server": "bioserver03",
       "status": "queued",
       "working_directory": "/mnt/nupeb/dprom/modeling_pilot_j_v1"
+    },
+    {
+      "checkpoint_paths": [
+        "outputs/pgcaps_trio_pilot_v1/units/<unit>/fold-<k>/best.pt"
+      ],
+      "command": "./run_trio.sh (sha256 c29760a0...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_pgcaps_trio.py run --release configs/pgcaps_trio_pilot_v1_release_v1.yaml --device cuda",
+      "configuration": "configs/pgcaps_trio_pilot_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "pgcaps-trio-pilot-v1",
+      "last_checked_at_utc": "2026-12-07T17:27:11Z",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_trio.log",
+      "notes": "R-797, R-798, R-801. PGCaps trio pilot (PG1, PG2v5, PG2pv5, PG2v5m against W0), contract 0fb03d1f..., release v1 authorized R-801 with the owner's RegulonDB extension (training-partition rows of cnnprom-ecoli-sigma70 only). Code 269f284 as an LF git archive, 1,370 files hashed (logs/code_269f284.sha256); the six materialized files and the pinned pilot W plan (686cdb42...) verified on the host (data.sha256). prepare passed; timing probe (PG2v5, seed 42, fold 0, 2 epochs): 1.56 s/epoch C. pneumoniae (with warm-up), 0.80 E. coli, 4.04 P. putida, peak 340 MB, upper bound about 8.9 h for 300 fits at 50 epochs. W0 equivalence check passed (C. pneumoniae, seed 42, fold 0: best epoch 30, validation MCC 0.7906264115033665, equal to the pinned plan). 300 fold jobs, one at a time, plan order. remote_process_id is the python PID; launcher bash PID 12623.",
+      "remote_process_id": 12625,
+      "result_paths": [
+        "outputs/pgcaps_trio_pilot_v1/plan_state.json",
+        "outputs/pgcaps_trio_pilot_v1/units/<unit>/fold-<k>/result.json",
+        "outputs/pgcaps_trio_pilot_v1/anchor_check",
+        "outputs/pgcaps_trio_pilot_v1/timing_probe/timing.json"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-07T17:25:05Z",
+      "status": "running",
+      "working_directory": "/home/lauro/capsprom_runs/pgcaps_trio_pilot_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
