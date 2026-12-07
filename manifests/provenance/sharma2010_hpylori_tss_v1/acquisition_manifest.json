@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record": "Acquisition of the H. pylori 26695 TSS map of Sharma et al. 2010 (Supplementary Table 4) for E9 v7 (iPro-MP 12 and CDBProm H. pylori)",
+  "source": {
+    "publication": "Sharma CM et al. (2010). The primary transcriptome of the major human pathogen Helicobacter pylori. Nature 464(7286):250-255",
+    "doi": "10.1038/nature08756",
+    "pmid": "20164839",
+    "repository": "Springer Nature supplementary information",
+    "landing_page": "https://www.nature.com/articles/nature08756",
+    "license": "Paywalled article; the supplementary file is free to download without an open licence. Treated as copyrighted: kept local under data/acquired (git-ignored), never committed or redistributed; only derived counts are recorded"
+  },
+  "files": {
+    "supplementary_table_4": {
+      "path": "data/acquired/sharma2010_hpylori_tss/41586_2010_BFnature08756_MOESM209_ESM.xls",
+      "size_bytes": 595968,
+      "sha256": "dbc3db494f79ff5880cca7be62eb17db65559c734f4062c87956ba9fdf38501d",
+      "md5": "303d3e6c6797775f635a2636b38d3f12",
+      "git_blob_sha1": "92742651326060e2e1ab9afafd6c49cc3a3b540b",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature08756/MediaObjects/41586_2010_BFnature08756_MOESM209_ESM.xls",
+      "acquired_at": "2026-12-06T20:01-03:00",
+      "verified_against": "no upstream checksum is published; Content-Length of the URL (595,968 bytes) equals the local size (checked 2026-12-07)"
+    }
+  },
+  "content": {
+    "map_sheet": "sheet '2008_08_28_mastertable_04': seven caption rows, header row (TSS, Strand, Locus_tag, Name, Primary, Secondary, Internal, Antisense, Enriched, Location, Putative sRNA, Putative asRNA, Sequence -50 nt upstream + TSS (51nt), Comment), one row per TSS-gene association (a TSS can repeat)",
+    "coordinates": "1-based positions on the 26695 chromosome as annotated in 2010 (AE000511 / NC_000915); the declared 51-nt sequence ends at the TSS base"
+  },
+  "runs": [
+    {
+      "started_at": "2026-12-06T20:01-03:00 (approximate)",
+      "finished_at": "2026-12-06T20:01-03:00",
+      "tool": "downloaded in an earlier session of the same request (owner's machine), file left in data/acquired without a record; recorded here on 2026-12-07 after the size was checked against the publisher URL",
+      "authorization": "explicit owner instruction in chat, 2026-12-07 ('Sim, pode baixar')"
+    }
+  ]
+}

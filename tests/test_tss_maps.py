@@ -133,3 +133,12 @@ def test_classify_statuses_offsets_and_precedence():
     assert rows["far"]["status"] == "no_tss_in_tolerance"
     assert rows["multi"]["status"] == "ambiguous_locus"
     assert classify([("x", [("c", 0, 81, "+")])], {}, 60, 1)[0]["status"] == "no_map"
+
+
+def test_classify_wide_window_gives_descriptive_offsets():
+    # The E9 v7 descriptive report reuses classify with a wider window; the status tolerance stays 1.
+    records = [("plus", [("c", 100, 181, "+")]), ("minus", [("c", 100, 181, "-")])]  # anchors 160, 120
+    maps = {"independent": [("c", 175, "+"), ("c", 105, "-"), ("c", 400, "+")]}
+    assert {r["status"] for r in classify(records, maps, 60, 1)} == {"no_tss_in_tolerance"}
+    wide = {r["record_id"]: r["offset"] for r in classify(records, maps, 60, 22)}
+    assert wide == {"plus": 15, "minus": 15}

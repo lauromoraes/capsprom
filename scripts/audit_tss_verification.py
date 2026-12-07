@@ -118,9 +118,18 @@ def main() -> None:
         _write_csv_atomic(csv_path, rows, ["record_id", "status", "offset", "role"])
         counts = collections.Counter(row["status"] for row in rows)
         offsets = collections.Counter(str(row["offset"]) for row in rows if row["offset"] != "")
+        extra = {}
+        if window := dataset.get("descriptive_offset_window_nt"):
+            # Descriptive only: nearest map TSS within a wider window; statuses keep the tolerance.
+            wide = classify(records, maps, crop["tss_index"], window)
+            extra["descriptive_offsets"] = dict(
+                sorted(collections.Counter(int(r["offset"]) for r in wide if r["offset"] != "").items())
+            )
+            extra["descriptive_offset_window_nt"] = window
         write_json_atomic(
             target,
             {
+                **extra,
                 "collection_id": collection,
                 "config_sha256": config_sha,
                 "started_utc": started,

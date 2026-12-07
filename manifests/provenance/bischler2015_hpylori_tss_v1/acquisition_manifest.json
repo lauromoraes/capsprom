@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "record": "Acquisition of the H. pylori 26695 dRNA-seq TSS map of Bischler et al. 2015 for E9 v7 (iPro-MP 12, its PPD source [149], and CDBProm H. pylori)",
+  "source": {
+    "publication": "Bischler T et al. (2015). Differential RNA-seq (dRNA-seq) for annotation of transcriptional start sites and small RNAs in Helicobacter pylori. Methods 86:89-101",
+    "doi": "10.1016/j.ymeth.2015.06.012",
+    "pmid": "26091613",
+    "repository": "Elsevier supplementary files (ars.els-cdn.com)",
+    "landing_page": "https://www.sciencedirect.com/science/article/pii/S1046202315002546",
+    "license": "Paywalled Elsevier article; the supplementary files are served without login from the Elsevier CDN, with no open licence. Treated as copyrighted: kept local under data/acquired (git-ignored), never committed or redistributed; only derived counts are recorded"
+  },
+  "files": {
+    "mmc1.pdf": {
+      "path": "data/acquired/bischler2015_hpylori_tss/1-s2.0-S1046202315002546-mmc1.pdf",
+      "size_bytes": 14580,
+      "sha256": "50973203e262925639097e63a6c690d634acdbeefcfcc79e0bfe60da850b0df2",
+      "md5": "bd3f0bdad89940e86411faee5162f36d",
+      "git_blob_sha1": "7b5e1f8f90bfcba46b34a76fbee7dd02b262a284",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1046202315002546-mmc1.pdf",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc2.xlsx": {
+      "path": "data/acquired/bischler2015_hpylori_tss/1-s2.0-S1046202315002546-mmc2.xlsx",
+      "size_bytes": 14136,
+      "sha256": "c699a090a73867bd9825366b8b4081cfa2f19d4eb7d730b4b51d8a447f19f16e",
+      "md5": "b285da216647890d8221e3bb6a34aae9",
+      "git_blob_sha1": "0f1e07ebddfa49937f6912c7f747462d6412b0b8",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1046202315002546-mmc2.xlsx",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc3.xlsx": {
+      "path": "data/acquired/bischler2015_hpylori_tss/1-s2.0-S1046202315002546-mmc3.xlsx",
+      "size_bytes": 329727,
+      "sha256": "f064cd708ecbdb369fb3964e7115b3b79330670b6618d0d2253199cab7c10c68",
+      "md5": "c494e612a69141badf0411ff3e2d8cb4",
+      "git_blob_sha1": "d4edf92832c1e25c1fa6e0d45fbc48aad07cfd64",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1046202315002546-mmc3.xlsx",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    }
+  },
+  "content": {
+    "map_sheet": "mmc3.xlsx, sheet 'MasterTable' (Table S1, TSS map): header row (Pos, Strand, stepHeight, ..., Sequence -50 nt upstream + TSS (51nt), Original classification), 2,834 rows, one per TSS-class association; sheet 'Header description' defines the columns",
+    "coordinates": "1-based positions on the 26695 chromosome; the 'Original classification' column links TSSs to Sharma et al. 2010 within 3 nt, so the two maps share data"
+  },
+  "runs": [
+    {
+      "started_at": "2026-12-07T07:07-03:00",
+      "finished_at": "2026-12-07T07:12-03:00",
+      "tool": "curl from the workstation against ars.els-cdn.com mmcN URLs, found by probing the article PII (the ScienceDirect page showed a Cloudflare challenge and then only the abstract)",
+      "authorization": "explicit owner instruction in chat, 2026-12-07 ('Sim, pode baixar', 'tente novamente')"
+    }
+  ]
+}

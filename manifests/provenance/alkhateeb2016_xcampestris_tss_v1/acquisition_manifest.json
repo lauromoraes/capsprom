@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "record": "Acquisition of the X. campestris pv. campestris B100 TSS map of Alkhateeb et al. 2016 for E9 v7 (iPro-MP 22)",
+  "source": {
+    "publication": "Alkhateeb RS et al. (2016). Genome wide transcription start sites analysis of Xanthomonas campestris pv. campestris B100 with insights into the gum gene cluster directing the biosynthesis of the exopolysaccharide xanthan. J Biotechnol 225:18-28",
+    "doi": "10.1016/j.jbiotec.2016.03.020",
+    "pmid": "26975844",
+    "repository": "Elsevier supplementary files (ars.els-cdn.com)",
+    "landing_page": "https://www.sciencedirect.com/science/article/pii/S0168165616301274",
+    "license": "Paywalled Elsevier article; the supplementary files are served without login from the Elsevier CDN, with no open licence. Treated as copyrighted: kept local under data/acquired (git-ignored), never committed or redistributed; only derived counts are recorded"
+  },
+  "files": {
+    "mmc1.pdf": {
+      "path": "data/acquired/alkhateeb2016_xcampestris_tss/1-s2.0-S0168165616301274-mmc1.pdf",
+      "size_bytes": 388583,
+      "sha256": "d5b5152e9ed3fa92f012ecf2f6db788ff1c786d48b34b789f1571eb211ff4796",
+      "md5": "f8d1f3c4e06d1b436b2600b4c1445585",
+      "git_blob_sha1": "e6fe9e64f6c02283e344070e5177964c07a9f618",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0168165616301274-mmc1.pdf",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc2.xls": {
+      "path": "data/acquired/alkhateeb2016_xcampestris_tss/1-s2.0-S0168165616301274-mmc2.xls",
+      "size_bytes": 721408,
+      "sha256": "64d3fc69fe3971aac7604e3073a36403fded49cd35c9560e5218f11b2fc6b771",
+      "md5": "5350fc9d9446496b47bd2606f1a512af",
+      "git_blob_sha1": "6cb75b9a2eb3f62cab147fc48dd5034bee8a9de4",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0168165616301274-mmc2.xls",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc3.xls": {
+      "path": "data/acquired/alkhateeb2016_xcampestris_tss/1-s2.0-S0168165616301274-mmc3.xls",
+      "size_bytes": 261632,
+      "sha256": "fa8d1d3512170e6c6f217c6b1b895c8e7e29fe26d60b5d7f4061afa3f341a013",
+      "md5": "1bc1c9c190b06b0e7b85ea40eb3debd4",
+      "git_blob_sha1": "4bb13a81002425c1a2e49728714a780f8dc709fc",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0168165616301274-mmc3.xls",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc4.docx": {
+      "path": "data/acquired/alkhateeb2016_xcampestris_tss/1-s2.0-S0168165616301274-mmc4.docx",
+      "size_bytes": 15232,
+      "sha256": "af6b9e64a27f0808260ae3698e7a6d0cd9c89fd6e0d4888adce0286d9a2175ad",
+      "md5": "8c5052cf973c6760a11fe349c5d1e575",
+      "git_blob_sha1": "f167403e521f8381fc422d6454bd1c16d28cb288",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0168165616301274-mmc4.docx",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc5.docx": {
+      "path": "data/acquired/alkhateeb2016_xcampestris_tss/1-s2.0-S0168165616301274-mmc5.docx",
+      "size_bytes": 13903,
+      "sha256": "968ece8c291e8a6b9a7858769f51dc11982d03b2d9ee8d6c7e2463a2931ba414",
+      "md5": "afaf4a664b2244396d30954d533b0b2a",
+      "git_blob_sha1": "cdd8c656949b06f646a80fc135e65bfc1a106d82",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0168165616301274-mmc5.docx",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    }
+  },
+  "content": {
+    "map_sheet": "mmc2.xls, Sheet1: header row (Position, Type, Strand Fwd/Rev, Number of mappings, Feature name, Feature locus, Sequence, Gene product), 2,908 TSS rows; mmc3.xls lists 159 translation-start shifts (not used)",
+    "coordinates": "positions on the B100 chromosome (AM920689.1, the iPro-MP 22 accession); the Sequence column is to be checked against the assembly in the maps-only step"
+  },
+  "runs": [
+    {
+      "started_at": "2026-12-07T07:07-03:00",
+      "finished_at": "2026-12-07T07:12-03:00",
+      "tool": "curl from the workstation against ars.els-cdn.com mmcN URLs, found by probing the article PII (the ScienceDirect page showed a Cloudflare challenge and then only the abstract)",
+      "authorization": "explicit owner instruction in chat, 2026-12-07 ('Sim, pode baixar', 'tente novamente')"
+    }
+  ]
+}

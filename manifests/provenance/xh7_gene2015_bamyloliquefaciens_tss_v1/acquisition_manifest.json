@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "record": "Acquisition of the B. amyloliquefaciens XH7 TSS table of PMID 26133043 (Gene 2015) for E9 v7 (CDBProm B. amyloliquefaciens)",
+  "source": {
+    "publication": "The global transcriptional landscape of Bacillus amyloliquefaciens XH7 and high-throughput screening of strong promoters based on RNA-seq data. Gene 2015",
+    "doi": "10.1016/j.gene.2015.06.066",
+    "pmid": "26133043",
+    "repository": "Elsevier supplementary files (ars.els-cdn.com)",
+    "landing_page": "https://www.sciencedirect.com/science/article/pii/S0378111915007763",
+    "license": "Paywalled Elsevier article; the supplementary files are served without login from the Elsevier CDN, with no open licence. Treated as copyrighted: kept local under data/acquired (git-ignored), never committed or redistributed; only derived counts are recorded"
+  },
+  "files": {
+    "mmc1.docx": {
+      "path": "data/acquired/xh7_gene2015_bamyloliquefaciens_tss/1-s2.0-S0378111915007763-mmc1.docx",
+      "size_bytes": 18027,
+      "sha256": "1f688512549eaea8090995931bca0ce8297504e5f99eff51076ef8651ccc0489",
+      "md5": "856bba6d7b8e701fd17a6cf002ec7d2b",
+      "git_blob_sha1": "f6dffaa5c4944f272f781ea853de0aed1677a8dc",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0378111915007763-mmc1.docx",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc2.docx": {
+      "path": "data/acquired/xh7_gene2015_bamyloliquefaciens_tss/1-s2.0-S0378111915007763-mmc2.docx",
+      "size_bytes": 18234,
+      "sha256": "3734a000973d51e93d6dcdab703a11ce1c1a04937e5e5dc38f92eced965e61d8",
+      "md5": "9827108bba61dfa0014abc98b0648c9c",
+      "git_blob_sha1": "d79332e629221266b46ffb4ff94d8bd119ab3c24",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0378111915007763-mmc2.docx",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc3.docx": {
+      "path": "data/acquired/xh7_gene2015_bamyloliquefaciens_tss/1-s2.0-S0378111915007763-mmc3.docx",
+      "size_bytes": 14073,
+      "sha256": "04f500eebd8bdec8c481aae818647abab9dad62dd293b563ce3847b963eb6d09",
+      "md5": "7b68d773172ee23fe64de0bd0df5521d",
+      "git_blob_sha1": "9e8d58b4d06d6ca07db12c4151129d2795fd5636",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0378111915007763-mmc3.docx",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc4.docx": {
+      "path": "data/acquired/xh7_gene2015_bamyloliquefaciens_tss/1-s2.0-S0378111915007763-mmc4.docx",
+      "size_bytes": 463179,
+      "sha256": "ba2bc240ab2d923645107e8a1c85c554929d8bc722061edd9631d1ab302713e7",
+      "md5": "f383db748329dc5ef78dbdf061699e29",
+      "git_blob_sha1": "2794ef779153eb499ff7b03b294953c251448aca",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0378111915007763-mmc4.docx",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    },
+    "mmc5.xlsx": {
+      "path": "data/acquired/xh7_gene2015_bamyloliquefaciens_tss/1-s2.0-S0378111915007763-mmc5.xlsx",
+      "size_bytes": 581860,
+      "sha256": "b6a738f6b9de364e7c22532e7b76c3d85fa79fb999d140d62f6b9ee7fbbced26",
+      "md5": "f7fa5fa1727ead72e504877dfc34fcc8",
+      "git_blob_sha1": "153449dab413570ef5844e42cf20a82d5caa7d3d",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0378111915007763-mmc5.xlsx",
+      "acquired_at": "2026-12-07T07:10-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, size as downloaded"
+    }
+  },
+  "content": {
+    "map_sheet": "mmc5.xlsx, sheet 'Table s5' (Genome-wide TSS mapping): header row (Gene ID, Gene name, Gene or operon, Strand, Gene start, Gene end, TSS position, Transcription termination site, 5'-UTR length, 3'-UTR length), 1,729 rows, 'ND' where no TSS was called",
+    "coordinates": "positions on the XH7 chromosome (CP002927.1, the CDBProm accession); one TSS per gene or operon from RNA-seq coverage, so resolution may be coarser than dRNA-seq"
+  },
+  "runs": [
+    {
+      "started_at": "2026-12-07T07:07-03:00",
+      "finished_at": "2026-12-07T07:12-03:00",
+      "tool": "curl from the workstation against ars.els-cdn.com mmcN URLs, found by probing the article PII (the ScienceDirect page showed a Cloudflare challenge and then only the abstract)",
+      "authorization": "explicit owner instruction in chat, 2026-12-07 ('Sim, pode baixar', 'tente novamente')"
+    }
+  ]
+}

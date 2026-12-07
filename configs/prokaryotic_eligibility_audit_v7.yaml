@@ -1,0 +1,228 @@
+audit:
+  name: prokaryotic-eligibility-audit-v7
+  version: 7.0.0
+  status: design_approved
+  approved_by: project_owner
+  approved_on: '2026-12-07'
+  research_log: R-pending (acquisition and design)
+  scope_change_from_v6: >-
+    A new scope, not a revision: criterion E9 for the six v6 `no_map`
+    datasets, whose maps were acquired on 2026-12-07: iPro-MP 12 and CDBProm
+    H. pylori (Bischler et al. 2015, Sharma et al. 2010), iPro-MP 22
+    (Alkhateeb et al. 2016), CDBProm B. amyloliquefaciens (PMID 26133043),
+    iPro-MP 23 and CNNProm B. subtilis (Nicolas et al. 2012). Every rule is
+    copied from v4 to v6 unchanged. One addition, descriptive only: for the
+    two B. subtilis datasets the nearest map TSS within 22 nt is also
+    reported, because the Nicolas map has tiling-array resolution; it sets no
+    status. v4, v5, v6 and their outputs stand.
+  purpose: >-
+    Assign each positive record of the six datasets one E9 status by
+    comparing its TSS index with the TSSs of the acquired maps on the same
+    strand. Reads the canonical tables (identity, length and class only), the
+    mapping loci, the pinned assemblies and the acquired tables. Reads no
+    partition, no build, and no model output. Changes no label, dataset,
+    contract, or gate.
+  owner_decisions:
+    date: '2026-12-07'
+    hpylori_roles: Bischler 2015 and Sharma 2010 both source for iPro-MP 12 and CDBProm H. pylori ("Both source")
+    bsubtilis_tolerance: keep +-1 nt for the status; report offsets up to +-22 nt as descriptive only ("+-1 nt plus offsets")
+    dbtbs: not served any more; proceed without it, Nicolas 2012 the only B. subtilis map ("seguir sem DBTBS")
+    chance_baseline: for the +-22 nt descriptive offsets, report the chance rate of a strand-matched map position within the window, (2w+1) x map positions per strand / chromosome length, next to the observed rate; computed in the readout, no code ("Aprovar com sugestões")
+    xh7_role: independent, with an owner ruling after the run if the offsets show it is the source ("Independent, rule later")
+  code_reuse: scripts/audit_tss_verification.py and capsprom.data.tss_maps, as in v6, plus the descriptive_offset_window_nt report
+  output_dir: outputs/reports/prokaryotic_eligibility_audit_v7
+  scope: positive_records_of_six_datasets_partition_blind
+
+e9:
+  record_statuses:
+    independently_verified: TSS index within tolerance of a TSS in a map from a study other than the dataset's source.
+    extraction_verified: TSS index within tolerance of a TSS in the dataset's own source study (iPro-MP via PPD).
+    no_tss_in_tolerance: single locus, but no map TSS on the same strand within tolerance.
+    ambiguous_locus: no single exact locus, or the locus cannot be carried to the map assembly.
+    no_map: no map acquired for the organism.
+  record_status_precedence: [independently_verified, extraction_verified, no_tss_in_tolerance, ambiguous_locus, no_map]
+  decisions: {approved_by: owner, date: 2026-11-12, scope: D-T2-1 to D-T2-4, carried from v4}
+  position_tolerance_nt: 1
+  assembly_policy:
+    same_accession_other_version: coordinate offset between versions, confirmed by sequence
+    other_accession: carry a +-50 nt window around each map TSS to the record assembly by exact unique match
+    not_carried_uniquely: ambiguous_locus
+  sensitivity_use:
+    filter: positives only; negatives unchanged; no label changes
+    primary_sensitivity_statuses: [independently_verified, extraction_verified]
+    secondary_sensitivity_statuses: [independently_verified]
+    secondary_only_where_available: true
+    min_verified_fraction_per_dataset: 0.5
+    below_threshold: report the dataset and leave it out of the sensitivity with a declared reason
+  crops_under_test:
+    cdbprom: {source_class: positive, record_length: 1001, tss_index: 500}
+    ipro_mp: {source_class: positive, record_length: 81, tss_index: 60}
+    cnnprom: {source_class: positive, record_length: 81, tss_index: 60}
+  known_risks:
+    - The iPro-MP 12 and 22 source studies are inferred from the PPD reference list ([149], [146]) by organism and strain, as for every iPro-MP dataset since v4. iPro-MP 23 has no PPD genome-wide source; its records come from single-promoter papers, so Nicolas 2012 is independent.
+    - Sharma 2010 and Bischler 2015 come from one group and share data (Bischler's 'Original classification' column links TSSs to Sharma within 3 nt); both count as source and neither gives independent evidence for H. pylori.
+    - CDBProm cites H. pylori and B. amyloliquefaciens as 'Unpublished' or by genome paper only; v6 showed that CDBProm draws positives from the published map, so XH7 may prove to be the source (owner ruling after the run).
+    - In the released CDBProm DDS matrix only 53 of 200 sampled H. pylori positives aligned at the common offset (docs/dataset_reconstruction_sources.md); the audit reads the canonical 1,001-nt records, not the matrix, but a spread of offsets for CDBProm H. pylori would echo that finding and is reported as such.
+    - Nicolas 2012 positions are the 5' end of the first tiling-array probe with rising signal (about 22 bp probe spacing), not single-nucleotide TSSs; a low +-1 nt rate measures map resolution, not anchor error. The +-22 nt offsets are descriptive only.
+    - The PMID 26133043 table gives one RNA-seq TSS per gene or operon ('ND' rows skipped); its resolution is not stated.
+    - Sharma 2010 and Bischler 2015 declare the 51-nt sequence ending at the TSS and Alkhateeb 2016 the 71-nt sequence ending at the TSS (2,902 of 2,908 rows match NC_010688.1 that way, 2026-12-07); the maps-only check confirms the declared TSS base for all three.
+    - PMID 26133043 declares no TSS base. Its coordinates were checked instead against the RefSeq annotation of NC_017191.1 (2026-12-07): all 649 tagged gene rows agree in strand, 565 in both ends and 84 in the stop only (re-annotated starts), and every 5'-UTR length equals the TSS-to-start distance (557 of 557).
+    - CNNProm B. subtilis was drawn from DBTBS. Its download form leads to https://dbtbs.hgc.jp/dbtbs_050922.xml.gz, which returns HTTP 404 and has no Wayback Machine snapshot (checked 2026-12-07), so the source-study check is a declared limitation; Nicolas 2012 is the only map (owner decision 2026-12-07, "seguir sem DBTBS").
+    - None of the tables has an open licence; all stay local and git-ignored; only counts are recorded. On bioserver04 the run tree holds them only for the run and is removed afterwards, keeping the outputs (the maps-only tree was removed on 2026-12-07).
+  maps:
+  - map_id: bischler2015-hpylori
+    study: Bischler et al. 2015, Methods 86:89, PMID 26091613 (PPD [149]); Table S1 (mmc3), dRNA-seq TSS map of 26695
+    role: source
+    kind: table
+    tables:
+    - sheet: MasterTable
+      header: [Pos, Strand, stepHeight]
+      position: Pos
+      strand: Strand
+      contig_value: NC_000915.1
+      base_column: Sequence -50 nt upstream + TSS (51nt)
+      base_at: last
+    bundle: data/acquired/bischler2015_hpylori_tss/1-s2.0-S1046202315002546-mmc3.xlsx
+    bundle_sha256: f064cd708ecbdb369fb3964e7115b3b79330670b6618d0d2253199cab7c10c68
+  - map_id: sharma2010-hpylori
+    study: Sharma et al. 2010, Nature 464:250, PMID 20164839; Supplementary Table 4, dRNA-seq TSS map of 26695 (same group as Bischler 2015)
+    role: source
+    kind: table
+    tables:
+    - sheet: 2008_08_28_mastertable_04
+      header: [TSS, Strand, Locus_tag]
+      position: TSS
+      strand: Strand
+      contig_value: NC_000915.1
+      base_column: Sequence -50 nt upstream + TSS (51nt)
+      base_at: last
+    bundle: data/acquired/sharma2010_hpylori_tss/41586_2010_BFnature08756_MOESM209_ESM.xls
+    bundle_sha256: dbc3db494f79ff5880cca7be62eb17db65559c734f4062c87956ba9fdf38501d
+  - map_id: alkhateeb2016-xcampestris
+    study: Alkhateeb et al. 2016, J Biotechnol 225:18, PMID 26975844 (PPD [146]); mmc2, TSS list of B100
+    role: source
+    kind: table
+    tables:
+    - sheet: Sheet1
+      header: [Position, Type, Strand]
+      position: Position
+      strand: Strand
+      contig_value: NC_010688.1
+      base_column: Sequence
+      base_at: last
+    bundle: data/acquired/alkhateeb2016_xcampestris_tss/1-s2.0-S0168165616301274-mmc2.xls
+    bundle_sha256: 64d3fc69fe3971aac7604e3073a36403fded49cd35c9560e5218f11b2fc6b771
+  - map_id: xh7-gene2015-bamyloliquefaciens
+    study: PMID 26133043, Gene 2015; Table s5 (mmc5), RNA-seq TSS per gene or operon of XH7
+    role: independent
+    kind: table
+    tables:
+    - sheet: Table s5
+      header: [Gene ID, Strand, TSS position]
+      position: TSS position
+      strand: Strand
+      contig_value: NC_017191.1
+    bundle: data/acquired/xh7_gene2015_bamyloliquefaciens_tss/1-s2.0-S0378111915007763-mmc5.xlsx
+    bundle_sha256: b6a738f6b9de364e7c22532e7b76c3d85fa79fb999d140d62f6b9ee7fbbced26
+  - map_id: nicolas2012-bsubtilis
+    study: Nicolas et al. 2012, Science 335:1103, PMID 22383849; Table S4, promoter up-shifts on AL009126.3 (tiling array)
+    role: independent
+    kind: table
+    tables:
+    - sheet: Data
+      header: [id, strand, posV3]
+      position: posV3
+      strand: strand
+      strand_map: {'1': '+', '-1': '-'}
+      contig_value: NC_000964.3
+    bundle: data/acquired/nicolas2012_bsubtilis_tss/TableS4.xlsx
+    bundle_sha256: 4028eeb86b7c981db2ce06b164132d54feb996fc1923647666fdd753f8ab1a37
+  datasets:
+  - collection_id: ipro-mp-12-helicobacter-pylori-26695
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-12-helicobacter-pylori-26695.csv.gz
+      sha256: f68944a36868a61b49a55670de013088fa0f25d9d4e6bf6ca1c81a6ab484e12c
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-helicobacter-pylori-26695-1997/GCF_000008525.1_ASM852v1_genomic.fna.gz
+    genome_fasta_sha256: da612556546f9704dabaa8a394b6687bd75acbb2c631d2fb0bebbf489d537425
+    maps:
+    - bischler2015-hpylori
+    - sharma2010-hpylori
+  - collection_id: cdbprom-helicobacter-pylori
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-helicobacter-pylori.csv.gz
+      sha256: 427e2e842d702552f6b1a709ca17e8f0d00c14eb1e9f28dbe74fc13c5e20cad0
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v11/alt-helicobacter-pylori-26695-1997/GCF_000008525.1_ASM852v1_genomic.fna.gz
+    genome_fasta_sha256: da612556546f9704dabaa8a394b6687bd75acbb2c631d2fb0bebbf489d537425
+    maps:
+    - bischler2015-hpylori
+    - sharma2010-hpylori
+  - collection_id: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.csv.gz
+      sha256: 7ea2ba778126d87ae26a45ffbec5f3fc1daffe95989c2409579872242b37529e
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v15/ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_genomic.fna.gz
+    genome_fasta_sha256: 2624a4fbe4a14afc7af0c8dfefdf0722b8858d7ca33f287a7a615c32acb13f4d
+    maps:
+    - alkhateeb2016-xcampestris
+  - collection_id: cdbprom-bacillus-amyloliquefaciens
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-bacillus-amyloliquefaciens.csv.gz
+      sha256: c1fc6569affe1aa8767d71ca273391b3106333c8b90e6dd92816852f13a133d2
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-bacillus-amyloliquefaciens/GCF_000221645.1_ASM22164v1_genomic.fna.gz
+    genome_fasta_sha256: 39554a451cfbf2c2d7e9d415df185aba9abc903be47797cd0f89dfa159c28e91
+    maps:
+    - xh7-gene2015-bamyloliquefaciens
+  - collection_id: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+    crop: ipro_mp
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.csv.gz
+      sha256: 22d43a15f542e8936686c54fb00cf17a7a48a5077ef21c1deddc11dc96e6d2d8
+    mapping:
+      config: configs/reference_coordinate_mapping_v6.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v6
+      manifest_sha256: edd2e074128549ca7dfdbe04d2317fbe9a908fdc2338d7658c32cdecdbf3a4a6
+    genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.fna.gz
+    genome_fasta_sha256: 1a9e4f66533db783e9ecb6727355993a16a00ef36fa512dcac2de39eff1ae8c5
+    maps:
+    - nicolas2012-bsubtilis
+    descriptive_offset_window_nt: 22
+  - collection_id: cnnprom-bacillus-subtilis
+    crop: cnnprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cnnprom-bacillus-subtilis.csv.gz
+      sha256: 656d5e9ace9fee695595d7bda0f02694fd6449e61fb276c0d68068bde4f62d85
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.fna.gz
+    genome_fasta_sha256: 1a9e4f66533db783e9ecb6727355993a16a00ef36fa512dcac2de39eff1ae8c5
+    maps:
+    - nicolas2012-bsubtilis
+    descriptive_offset_window_nt: 22
+
+execution_gates:
+  map_check_enabled: true               # maps-only check reads no record
+  audit_enabled: true                   # owner instruction in chat, 2026-12-07 ("Aprovar com sugestões")
+  acquisition_enabled: false
+  remote_execution_enabled: true        # bioserver04; no RegulonDB-derived file

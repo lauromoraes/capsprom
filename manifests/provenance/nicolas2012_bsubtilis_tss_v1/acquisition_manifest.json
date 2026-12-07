@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record": "Acquisition of the B. subtilis 168 promoter up-shift table of Nicolas et al. 2012 (Table S4) for E9 v7 (iPro-MP 23 and CNNProm B. subtilis)",
+  "source": {
+    "publication": "Nicolas P et al. (2012). Condition-dependent transcriptome reveals high-level regulatory architecture in Bacillus subtilis. Science 335(6072):1103-1106",
+    "doi": "10.1126/science.1206848",
+    "pmid": "22383849",
+    "repository": "Authors' supplementary-table page at INRAE (linked from the Science SOM)",
+    "landing_page": "https://genome.jouy.inra.fr/basysbio/bsubtranscriptome/",
+    "license": "No licence stated on the page. Treated as copyrighted: kept local under data/acquired (git-ignored), never committed or redistributed; only derived counts are recorded"
+  },
+  "files": {
+    "table_s4": {
+      "path": "data/acquired/nicolas2012_bsubtilis_tss/TableS4.xlsx",
+      "size_bytes": 683471,
+      "sha256": "4028eeb86b7c981db2ce06b164132d54feb996fc1923647666fdd753f8ab1a37",
+      "md5": "f27743969736ef8a46234ba2e7a6cebf",
+      "git_blob_sha1": "b96477fd6fbeb83799cc911433745b7335c4b693",
+      "url": "https://genome.jouy.inra.fr/basysbio/bsubtranscriptome/TableS4.xlsx",
+      "acquired_at": "2026-12-07T06:55-03:00",
+      "verified_against": "no upstream checksum is published; HTTP 200, 683,471 bytes"
+    }
+  },
+  "content": {
+    "map_sheet": "sheet 'Data': header row (id, strand 1/-1, posV3, posV3min, posV3max, multdbtbs, comp, sig, ...), 3,242 up-shift rows; sheet 'Legend' describes the columns",
+    "coordinates": "positions on AL009126.3 (= NC_000964.3). posV3 is the average 5' end of the first tiling-array probe where the signal rises, not a single-nucleotide TSS; probe spacing is about 22 bp, and posV3min/posV3max give the spread across experiments (equal in 1,314 of 3,242 rows)",
+    "resolution_caveat": "a +-1 nt test against this map measures probe placement, not TSS placement; its use in E9 needs an owner decision on tolerance and status"
+  },
+  "runs": [
+    {
+      "started_at": "2026-12-07T06:55-03:00",
+      "finished_at": "2026-12-07T06:55-03:00",
+      "tool": "curl from the workstation (the page served the file without an anti-bot check); the Science landing page lists only the SOM PDF, which points to this page",
+      "authorization": "explicit owner instruction in chat, 2026-12-07 ('Sim, pode baixar')"
+    }
+  ]
+}
