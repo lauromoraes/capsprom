@@ -18531,3 +18531,14 @@ The contract's pending list keeps only the bounded release.
 - **Tests.** `tests/test_modeling_pilot_j.py`, 6 tests: the approved contract hash (`9fdad626…`, R-787); J1 changes only the primary kernel and the v3 engine builds and runs a forward pass at kernel 5 for all six locks; a fake run (check first, resume, 91 calls) and decide; a drop on one dataset blocks `helps`; a failed check stops the run; run refuses without a release. Locally 6 passed. On bioserver04 the suite gave 1,509 passed and 64 skipped (the pilot J tests skip there, as the v3 plan is git-ignored); `make check-remote` itself stopped at lint on another session's untracked `scripts/inventory_genomic_offset_admissibility.py` (an unused import), so the same ruff and pytest commands were run on the synced remote copy, with ruff limited to the pilot J files.
 - **Next.** A training release for bioserver03.
 - **State.** No contract, dataset, split, or model changed. No test partition was read.
+
+## R-789 · 2026-12-07 · Frozen-encoder capsule head ablation: proposal drafted
+
+- **Request (project owner, 2026-12-07).** After asking whether transformers could help capsules here ("há algum possível ganho em se usar transformer junto a cápsulas para o nosso problema?"), the owner asked for a draft of the ablation recommended in reply ("rascunhe a proposta da ablação DNABERT-2 congelado com cápsulas").
+- **Draft.** `specs/pretrained_encoder_capsule_head_proposal.md`. It has no contract, code or run.
+  - **Question.** With a frozen pretrained encoder fixed, does a capsule head add anything over a convolutional head of the same size? Attention was tried only inside the routing so far (pilots Q, S and T), never as an encoder before the capsules.
+  - **Encoder (owner decision, 2026-12-07, "Vamos usar DNABERT-6").** `zhihan1996/DNA_bert_6` instead of the drafted DNABERT-2: an 81-nt window gives 76 overlapping 6-mer tokens aligned to window positions, with no padding, and the model was pretrained on the human genome only, so no prokaryotic record can be in it.
+  - **Arms.** `linear_probe` (mean of token embeddings, one linear layer), `cnn_head` (the lock's primary convolution, max pooling, a 1,024-unit hidden layer), `capsule_head` (the lock without stem and decoder); the last two are 0.7 % apart in parameters. Recon pilot trio, seeds 42 to 44, 135 head fits on cached embeddings, on homegpu01.
+  - **Readings.** R1 the capsule head against `cnn_head` under the pilot rule (δ = 0.01); R2 against the CapsProm lock, descriptive; R3 against the linear probe; R4 collapse rates.
+- **Open questions (section 8).** Datasets and seeds, the R1 rule, waiting for M-2, and a contract; each with a recommended answer.
+- **State.** No dataset, split, contract, release or run changed. No test partition was read.
