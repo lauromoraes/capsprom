@@ -18240,3 +18240,14 @@ The contract's pending list keeps only the bounded release.
 - **Tests.** `tests/test_pgcaps_synthetic_v5.py` (9 with the parametrised cases): the TSS term against a hand computation and at zero without positives; lambda 0 reproduces the v4 fit exactly over two epochs; `tss_weight` refused outside v5; the TSS term alone gives nonzero gradient on delta and sigma in each arm; the trace sums the two loss parts; the contract and pins match the runner; the plan has 30 fits. The PGCaps tests (v1 to v5, 44) pass; ruff clean.
 - **Full suite.** `make check-remote`: 1467 passed, 58 skipped, 1 failed and 8 errors, all outside PGCaps and in other sessions' uncommitted files (`tests/test_primary_scale_pilot.py` on a changed pinned spec; `tests/test_capsprom_dynamic_dimension_pilot_v1.py` on an uncommitted contract).
 - **State.** The code gate needs the full suite green for the tree; the execution gate (probe P1 and a release for bioserver04) stays closed. No run, release, dataset or split changed.
+
+## R-764 · 2026-12-07 · Content-pooling stage 3 search: release v2 authorized, RegulonDB rows extended to it on homegpu01
+
+- **Decision (project owner, 2026-12-07, "Autorizo e estendo").** The owner authorized `configs/sparse_capsprom_search_study_v1_search_release_v2.yaml` (R-760), now `authorized` with `search_enabled` true, and extended rule 3 of `docs/regulondb_license_compliance.md` to this search on the same terms as pilots U, W and V: only the training-partition rows of `cnnprom-ecoli-sigma70.orig-common-v1` go to homegpu01, and no acquired RegulonDB file.
+- **Host preparation (done before the authorization, R-760).** Run folder `/home/lauro/capsprom_runs/sparse_capsprom_search_study_v1` on homegpu01:
+  - code 113d606 as an LF git archive, 1,344 files verified (`logs/snapshot_sha256.txt`); the authorized release file is sent again with this commit and the snapshot is checked once more;
+  - the six contract-v2 training files copied from the pilot W run folder on the same host and matched to the materialization record (`logs/data_SHA256SUMS`);
+  - CPU dry check passed (`logs/dry_check_cpu.py` `58ddb80a…`, result `logs/dry_check_cpu.txt`): study `2be22a7a…`, `check_materialized`, model `sparsecapsprom` with 11 axes, corners 115,600 to 402,324 parameters, gate refused without a release and with the draft;
+  - GPU dry check passed (`logs/gpu_check_s3.py` `c41da164…`, result `logs/dry_check_gpu.txt`): GTX 1080, torch 2.13.0+cu126, peak memory 172 to 327 MiB of 8,192 at batch 64;
+  - launcher `run_py.sh` `264be943…`.
+- **Next.** Stop the bioserver03 waiter `ops/chain_s3.sh` (still waiting for pilot Z) and remove its resume row `chain-s3`, then start `run_py.sh` on homegpu01 and move the registry entry there. The launch gets its own entry.

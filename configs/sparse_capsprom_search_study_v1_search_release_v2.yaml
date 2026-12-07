@@ -1,14 +1,16 @@
 # Search release v2 for configs/sparse_capsprom_search_study_v1.yaml (content-pooling stage 3, the
 # search study of SparseCapsProm T3, moved to homegpu01). Same contract, space, datasets, seeds,
 # trials and rules as release v1; only the host, run folder, environment, data source and start
-# condition change. It opens only search_enabled of that contract, through
+# condition change (R-760 drafted, R-764 authorized). It opens only search_enabled of that contract, through
 # scripts/run_efficient_local_study.py search --study <contract> --release <this file>. Release v1
 # is not used: its bioserver03 waiter (ops/chain_s3.sh) is stopped and its resume row chain-s3
 # removed before this release starts a fit.
 release:
   name: sparse-capsprom-search-study-v1-search-release-v2
   version: 2.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-07'
+  authorization_source: explicit_owner_instruction "Autorizo e estendo" (R-764), which also extends rule 3 of docs/regulondb_license_compliance.md to this search
   drafted_on: '2026-12-07'
   supersedes: configs/sparse_capsprom_search_study_v1_search_release_v1.yaml (never started a fit)
   reason: >-
@@ -63,8 +65,8 @@ transfer:
   regulondb: >-
     CNNProm E. coli sigma70 training-partition rows only, on homegpu01. Rule 3 of
     docs/regulondb_license_compliance.md covers homegpu01 job by job (pilot Q v2 R-357, pilot U
-    R-558, pilot W R-571); this release needs the owner to extend it to this search before it is
-    authorized. No acquired file goes there
+    R-558, pilot W R-571, pilot V R-674); the owner extended it to this search on the same terms
+    (R-764). No acquired file goes there
   code: >-
     The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
     SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
@@ -108,4 +110,4 @@ analysis_after_return: >-
   before any refit; nothing here reads a test partition.
 
 execution_gates:
-  search_enabled: false
+  search_enabled: true
