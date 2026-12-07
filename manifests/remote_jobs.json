@@ -2295,6 +2295,31 @@
       "working_directory": "/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v3",
       "code_commit": "a01a222",
       "last_checked_at_utc": "2026-12-07T22:45:00Z"
+    },
+    {
+      "command": "logs/run_fe.sh (sha256 f3901882...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src bash scripts/run_with_exit_code.sh logs/exit_code -- bash -c '<python> scripts/run_frozen_encoder_pilot.py extract --release configs/frozen_encoder_capsule_head_pilot_v1_release_v1.yaml --device cuda && <python> scripts/run_frozen_encoder_pilot.py run --release configs/frozen_encoder_capsule_head_pilot_v1_release_v1.yaml --device cuda', <python> = /home/lauro/.conda/envs/capsprom-py313/bin/python",
+      "configuration": "configs/frozen_encoder_capsule_head_pilot_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "frozen-encoder-capsule-head-pilot-v1",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "R-807, R-808, R-810, R-820, R-821, R-823. Frozen-encoder capsule head pilot: frozen DNABERT-6 (revision c56e67ea...) token embeddings, then linear_probe, cnn_head and capsule_head on the recon pilot trio, seeds 42 to 44, train folds 1 to 4, score fold 0; 27 fits, no test file. Contract 930d4c90... (0.1.0), release eda0eb8d... (authorized R-821, \"Authorize it\"). Code dc88aaa sent as an LF git archive, 1,392 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). The six trio files copied on the host from the residual pilot v2 run folder and matched to the materialization record (logs/data_SHA256SUMS). Encoder read from the host's Hugging Face cache, five files matched to register 6.1. Dry check passed (logs/dry_check.py 88689e62..., logs/dry_check.txt): contract, release and data accepted, extract and run refused without a release, head parameter counts 769 / 2,033,921 / 2,048,256, two GPU encoder passes over 256 synthetic windows bit-identical, one training step per head at batch 32 peaking at 71 / 111 / 117 MiB of 8,192. Started directly (GPU free) by setsid nohup.",
+      "remote_process_id": 17502,
+      "result_paths": [
+        "outputs/frozen_encoder_capsule_head_pilot_v1/plan_state.json",
+        "outputs/frozen_encoder_capsule_head_pilot_v1/embeddings/<dataset>/manifest.json",
+        "outputs/frozen_encoder_capsule_head_pilot_v1/<fit>/result.json"
+      ],
+      "checkpoint_paths": [
+        "outputs/frozen_encoder_capsule_head_pilot_v1/<fit>/best.pt",
+        "outputs/frozen_encoder_capsule_head_pilot_v1/embeddings/<dataset>/embeddings.npy"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-07T23:14:35Z",
+      "status": "running",
+      "working_directory": "/home/lauro/capsprom_runs/frozen_encoder_capsule_head_pilot_v1",
+      "code_commit": "dc88aaa",
+      "last_checked_at_utc": "2026-12-07T23:15:00Z"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

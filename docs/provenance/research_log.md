@@ -18965,3 +18965,16 @@ The contract's pending list keeps only the bounded release.
 - **Authorization (project owner, 2026-12-07, "Authorize it").** `configs/frozen_encoder_capsule_head_pilot_v1_release_v1.yaml` (R-820) moves to status authorized. Only `training_enabled` opens; `test_evaluation_enabled` stays false. Scope, host, data, code and checks are unchanged from R-820.
 - **Next.** The commit that holds this entry goes to homegpu01 as an LF git archive, checked file by file, together with the six trio files, checked against the materialization record. The CPU and GPU dry checks run on the host, the registry entry `frozen-encoder-capsule-head-pilot-v1` is written, and extraction starts, then the 27 fits.
 - **State.** No dataset, split, contract or run changed. No test partition was read.
+
+## R-823 · 2026-12-07 · Frozen-encoder capsule head pilot: started on homegpu01
+
+- **Transfer.** The run folder is `/home/lauro/capsprom_runs/frozen_encoder_capsule_head_pilot_v1`. Commit dc88aaa (R-821) was sent as an LF git archive, and its 1,392 files were verified (`logs/snapshot_sha256.txt`, `SNAPSHOT_COMMIT`). The six trio files were copied on the host from the residual pilot v2 run folder; each SHA-256 matches the materialization record (`logs/data_SHA256SUMS`). No test file was copied.
+- **Dry check passed** (`logs/dry_check.py` 88689e62…, `logs/dry_check.txt`):
+  - the contract (930d4c90…), the release (eda0eb8d…) and the data are accepted;
+  - extract and run refuse to start without a release;
+  - the heads have 769, 2,033,921 and 2,048,256 parameters;
+  - the five encoder files in the host's Hugging Face cache match register 6.1;
+  - two GPU encoder passes over 256 synthetic windows are bit-identical;
+  - one training step at batch 32 peaks at 71, 111 and 117 MiB of 8,192 on the GTX 1080.
+- **Start.** The GPU held no process, so `logs/run_fe.sh` (f3901882…) was started directly with setsid nohup at 2026-12-07T23:14:35Z (PID 17502). It runs extract, then run, and writes its exit code to `logs/exit_code`. Within a minute the C. pneumoniae and S. Typhimurium caches were written. Registry entry `frozen-encoder-capsule-head-pilot-v1`, status running.
+- **State.** No dataset, split or contract changed. No test partition was read.
