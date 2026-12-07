@@ -2127,6 +2127,25 @@
       "working_directory": "/home/lauro/capsprom_runs/efficient_capsprom_readout_v1",
       "remote_copy": "removed by the owner on 2026-12-07; whole run folder deleted from the host, its logs and per-fold results kept in outputs/remote_snapshots/efficient_capsprom_readout_v1/",
       "finished_at_utc": "2026-12-06T23:11:47Z"
+    },
+    {
+      "command": "./run_g3v3_final.sh (sha256 d983098a...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v3.yaml --stage final --release configs/capsprom_g3_local_final_v3_final_release_v1.yaml --device cuda",
+      "configuration": "configs/capsprom_g3_local_final_v3_final_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_final",
+      "job_id": "capsprom-g3-local-final-v3-final",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_final.log",
+      "notes": "R-759, R-762, R-763. G3 refit v3 final fits (strategy A, F1, twice the lock rate, SB2), 360 fits, release f31c8c22... (authorized R-762). Code a4980fb as an LF git archive (8beb3e46...), 1,344 files hashed (snapshot.sha256; the 1e294b7 list kept as snapshot_1e294b7.sha256), extracted over the epoch run folder; training code differs from 1e294b7 only by options off by default (R-762). Data and ledgers re-verified against copied.sha256; the three pinned readouts match. Plan state f2193086... unchanged. Dry check passed (logs/dry_check_final.txt): load_final_stage with ledgers checked, the release opens final_fits_enabled and refuses epoch_selection_enabled, the command without --release is refused. Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_g3f.sh (2a52b6af..., started 2026-12-07T02:07:06Z, PID 55818, boot-time resume row chain-g3f, backup resume_jobs.tsv.bak-chain-g3f; log ops/chain_g3f.log): it waits for chain_z (pilot Z) to exit 0, then for chain_s3 while its waiter is alive, then for a free RTX 3060 and the plan hash, adds the resume row capsprom-g3-local-final-v3-final and starts the launcher; any non-zero exit stops it. The finished epoch-stage resume row was removed. started_at_utc and remote_process_id are filled when the waiter starts the job.",
+      "remote_process_id": null,
+      "result_paths": [
+        "outputs/capsprom_g3_local_final_v3/plan_state.json",
+        "outputs/capsprom_g3_local_final_v3/final/",
+        "outputs/capsprom_g3_local_final_v3/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": null,
+      "status": "queued",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

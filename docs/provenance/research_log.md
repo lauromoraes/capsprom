@@ -18219,3 +18219,16 @@ The contract's pending list keeps only the bounded release.
 - **Release.** `configs/capsprom_g3_local_final_v3_final_release_v1.yaml` 1.0.0 is now `authorized` (`f31c8c22…`); only `final_fits_enabled` is open. It pins the contract (`6fb83c4a…`), the epoch release (`d33d5fa9…`) and the epoch plan (`f2193086…`). `tests/test_g3_local_final_v3.py` now checks that it opens the final fits and nothing else.
 - **Code.** The authorizing commit is sent to the run folder in place of `1e294b7`. The training code changed since then only by options that are off by default (`primary_normalization`, `negative_class_weight`, the pilot Z loss terms, `patience_floor_mcc`, an epoch probe, `prepare_train`); `margin_loss` computes the same mean. Under the v3 adjust the final fits run the code the inner fits ran.
 - **Queue.** On bioserver03 behind pilot Z. Content-pooling stage 3 is queued after Z by `chain_s3`, but its release v2 for homegpu01 is drafted (R-760); the final fits wait for `chain_s3` if its waiter is still alive and start when the RTX 3060 is free. The launch record and registry entry follow in the next entry.
+
+## R-763 · 2026-12-07 · G3 refit v3: final fits queued on bioserver03 behind pilot Z
+
+- **Code.** The authorizing commit `a4980fb` was sent as an LF git archive (`8beb3e46…`) and extracted over the epoch run folder `/mnt/nupeb/dprom/capsprom_g3_local_final_v3`; 1,344 files hashed in `snapshot.sha256`, the `1e294b7` list kept as `snapshot_1e294b7.sha256`. The release on the host hashes to `f31c8c22…`, the contract to `6fb83c4a…`.
+- **Checks.** The 72 training files and fold manifests and the 36 ledgers match `copied.sha256`; the three pinned readouts match (`df0633e7…`, `04ebc213…`, `5df7a9b9…`); `plan_state.json` still hashes to `f2193086…`. Dry check (`logs/dry_check_final.txt`): `load_final_stage` passes with the ledgers checked, the release opens `final_fits_enabled` and refuses `epoch_selection_enabled`, and the command without `--release` is refused.
+- **Queue.** Launcher `run_g3v3_final.sh` (`d983098a…`), exit code atomically to `logs/exit_code_final`. Waiter `/mnt/nupeb/dprom/ops/chain_g3f.sh` (`2a52b6af…`), started with setsid nohup at 2026-12-07T02:07:06Z, PID 55818, log `ops/chain_g3f.log`, boot-time resume row `chain-g3f` (backup `resume_jobs.tsv.bak-chain-g3f`).
+  - It waits for `chain_z` (pilot Z, running) to exit 0.
+  - If the stage 3 waiter `chain_s3` is still alive, it waits for its exit code (0 or stop); if that waiter is gone without one, as when stage 3 moves to homegpu01 (R-760), it goes on.
+  - It then waits for a free RTX 3060, checks the plan hash, adds the resume row `capsprom-g3-local-final-v3-final`, and starts the launcher. Any non-zero exit stops it (R-121 rule 1).
+  - The finished epoch-stage resume row was removed.
+- **Registry.** Entry `capsprom-g3-local-final-v3-final`, status `queued`; start time and PID are filled when the waiter starts the job.
+- **Expected timing, rough.** About 2 h once started; the start depends on pilot Z and on whether stage 3 stays on this host.
+- **State.** Nothing trained yet. No test partition is read.
