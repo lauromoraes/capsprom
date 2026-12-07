@@ -220,7 +220,7 @@ As pilots Q and S: the three pilot-P datasets (Chlamydophila, E. coli σ70, P. p
 under training contract v2; five inner folds; seeds 42, 43, 44; maximum 50 epochs, patience 15,
 validation MCC at threshold 0.5; the lock's stem, primary-capsule shape, and batch size, at
 twice the lock's learning rate (D7). 45 fold jobs per arm; 270 jobs for T0 to T5 on
-bioserver03 (D4). Contract: `configs/modeling_pilot_t_v1.yaml` (draft).
+bioserver03 (D4). Contract: `configs/modeling_pilot_t_v1.yaml` (approved R-596; read out R-609).
 
 Never read: any test partition.
 
@@ -535,6 +535,9 @@ Each stage needs its own contract and an owner release. Test partitions are neve
    - Drafted (R-694, `configs/sparse_capsprom_search_study_v1.yaml`) and approved with D1 to
      D5 as recommended (R-695): stage 2 kept no content arm (R-691), so T3 is searched with the protocol of the T0
      capsule-dimension search, d_in 4 to 16 and d_out 16 or 32, against that search's lock.
+   - Searched on homegpu01 (R-764); its rule-B locks are recorded (R-783, R-793), and the
+     readout that refits both locks is drafted as `configs/sparse_capsprom_search_readout_v1.yaml`
+     (R-793, R-795).
 4. **Optional robustness check.** Read the stage 2 models on validation windows shifted
    with real flanking sequence, not random fill. A content model should degrade less than a
    positional mask. This needs sequence context beyond the 81-nt windows and a data-policy
