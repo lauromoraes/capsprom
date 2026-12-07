@@ -18313,3 +18313,10 @@ The contract's pending list keeps only the bounded release.
 - **Release.** Status authorized; sha256 e9780e648b97655329c4459b02f2f88a41cd20f88a98802e5d3ba2d6009548bb. It opens training_enabled alone for the v5 contract (88bbe5a7…).
 - **Launch.** The commit that holds the release, as an LF `git archive`, into `/mnt/data/dprom/pgcaps_synthetic_stage_v5/repo-<commit>`; prepare, then run with this release, the v1 run folder for the PG1 check, 6 workers at nice 10; registry entry `pgcaps-synthetic-stage-v5`.
 - **State.** No dataset or split changed. No test partition exists in this stage.
+
+## R-770 · 2026-12-07 · Dynamic-routing capsule dimension pilot started on bioserver03
+
+- **Start.** `chain_g3f` exited 0 at 04:31:40Z. The waiter `chain_dd.sh` (R-766) then ran the GPU dry check: RTX 3060, peak 201.6 MiB of 11,910 MiB over the 24 corners at r5 under F1, `checkpoint_measures` on CUDA ok (`logs/dry_check_gpu.txt`). It added the resume row `capsprom-dynamic-dimension-pilot-v1` and started `run_dd.sh` (PID 57711) at 04:31:48Z; the Python run is PID 57753.
+- **Progress.** 921 of 3,285 fold jobs completed at 09:53Z, about 172 an hour, so the run should end at about 23:30Z, faster than the 30 to 45 h estimate. The job monitor session reported the start and will report when `logs/exit_code` appears.
+- **Registry.** `capsprom-dynamic-dimension-pilot-v1` is now `running`, with the start time and PID filled.
+- **Next.** After exit 0: `measure --device cuda` and `decide` on the host, the return under the release's retention rules, and the readout entry.
