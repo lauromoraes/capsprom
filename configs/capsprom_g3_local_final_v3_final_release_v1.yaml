@@ -1,0 +1,75 @@
+# Final-fit release for configs/capsprom_g3_local_final_v3.yaml (G3 refit at the locks under
+# F1 at twice the lock rate with the learned per-class bias SB2; logs R-635, R-639, R-640,
+# R-668, R-759). Drafted, not authorized:
+# every gate below stays false until the owner authorizes it. Once authorized it opens only
+# final_fits_enabled of that contract, through
+# scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v3.yaml
+# --stage final --release <this file>. capsprom.recon_global.check_release refuses it while the
+# gate is false, and refuses any release that opens another gate as well. No test file is read:
+# test evaluation needs its own contract step, gate, and release.
+release:
+  name: capsprom-g3-local-final-v3-final-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-06'
+  research_log: R-635, R-640, R-759
+
+scope:
+  final_contract: configs/capsprom_g3_local_final_v3.yaml
+  final_contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  epoch_selection_release: configs/capsprom_g3_local_final_v3_epochs_release_v1.yaml
+  epoch_selection_release_sha256: d33d5fa907f19fc2fa33fa33c75f1357a709baeea82d09a4f70ff89af2c449da
+  epoch_selection_plan_sha256: f2193086495b1ce024595928d92fd340d2d4fa1be0a19d9b695be32061fd8af6  # plan_state.json returned after the v3 epoch stage
+  code_commit: the commit that authorizes this release, named in the log
+  stage: final fits only; no test evaluation
+  training_change: F1 (vote_scaling inverse_sqrt), twice each lock's learning rate, and the learned per-class bias (class_bias learned, SB2) in every final fit, read from changes_from_v1 by capsprom.g3_final.training_adjust, as in the inner fits
+  datasets: all 36 of training contract v2, in contract order, each with its rule-B lock
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_final_fits: 360 (36 datasets x 10 seeds)
+  strategy: A (the lock on all training rows for the selected epoch count, the weights of the last epoch), the primary of the study contract
+  strategy_c: >-
+    Sensitivity C (the mean positive score of the five fold checkpoints of a seed, R-189)
+    trains nothing; it is computed at test evaluation from the fold checkpoints, which
+    therefore stay on the host.
+  epoch_source: the selected_epoch of each ready final-fit job in the plan state, lower_median_fold_best_epoch of its five folds; the driver refuses a job whose provenance is inconsistent
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313); the plan state and fold checkpoints are there
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_local_final_v3 (the epoch-selection run folder)
+  output: outputs/capsprom_g3_local_final_v3 inside the run folder (final/, plan_state.json, MLflow store mlflow.db)
+  start_condition: >-
+    nvidia-smi works on the host and no other job holds the RTX 3060, checked with the
+    registry; on 2026-12-06 the GPU went on to the T0 readout and then pilot Z, so this
+    stage takes the next free slot. The plan state on the host must still hash to
+    epoch_selection_plan_sha256 before the start.
+  estimated_gpu_hours: about 2, rough (the median selected epoch is 10, against 12 in v2 and 7 in v1)
+  checkpoints: the run may be stopped and resumed at any fit; the plan state is rewritten atomically after every fit
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. The 72 contract-v2 training files and fold
+    manifests already in the run folder must match the materialization record again before
+    the start, and the driver checks them before the first fit. The search ledgers must match
+    the lock record, and the three pinned readouts their hashes. No test file, records.csv, or
+    acquired file is used.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  dry_check: before the launch, load_final_stage on the host passes with the ledgers checked, and the command without --release is refused
+  launcher: disconnect-safe (setsid nohup), writing its exit code to logs/exit_code_final; the launch script is sent and checked by hash before it is started (R-460)
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v3.yaml --stage final --release configs/capsprom_g3_local_final_v3_final_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure (for example out of memory) may rerun the same fit with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero and 360 final-fit jobs completed_final_fit_training in plan_state.json
+
+retention:
+  host_outputs: final models, fold checkpoints (for sensitivity C), plan state, and the MLflow store, in the run folder; the v1 final models stay where they are, superseded
+  returned_to_workstation: plan_state.json and the MLflow store, checksum-verified; models and checkpoints stay on the host
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

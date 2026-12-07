@@ -18175,3 +18175,31 @@ The contract's pending list keeps only the bounded release.
 - **Approval (project owner, 2026-12-06).** "Aprovo", for `configs/pgcaps_synthetic_stage_v5.yaml` as drafted in R-753 with the answers of R-755.
 - **Contract.** Status design_approved_execution_blocked; sha256 88bbe5a72a055324c7840c2496da2f22b403c3b2b2d58de4210cbfebd2020039. The design gate is open; the code gate (v5 stage in the runner, C7 in the training step, the added trace fields, unit tests, make check-remote) and the execution gate (probe P1 passed and a release for bioserver04) stay closed.
 - **State.** No run, release, dataset or split changed.
+
+## R-759 · 2026-12-06 · G3 refit v3: epoch selection completed, compared with v1 and v2, final-fit release drafted
+
+- **Completion.** The epoch stage of `configs/capsprom_g3_local_final_v3.yaml` (R-635, release R-668) ended on bioserver03 at 2026-12-06T22:47:00Z with exit code 0, after 13 h 57 min (start 08:49:59Z, behind the T0 search in `chain_b3`).
+  - 1,800 of 1,800 inner folds completed; the run log has no retry or error. All 360 final-fit jobs are `ready_for_final_fit`. `test_partitions_read` is false.
+  - Every fold state file has `vote_scaling` `inverse_sqrt` and `class_bias` `learned`, at the same learning rate as its v2 fold (checked by the comparison script).
+- **Return.** Copied to `outputs/remote_snapshots/capsprom_g3_local_final_v3/` (not committed); all 3,608 files match the host list `logs/EPOCHS_RETURN_SHA256SUMS`:
+  - `plan_state.json` (`f2193086…`) and `mlflow.db` (`28b4f91c…`);
+  - `logs/epochs_stage_report.json` (`08e42794…`, the `--stage report` output), `run_epochs.log`, `exit_code_epochs`;
+  - the 3,600 per-fold `state.json` and `result.json` files;
+  - the descriptive comparison, run on the host: `logs/curves_v1_v2_v3.json` (`2cb7858f…`), `logs/comparison_v1_v2_v3.json` (`ff9d4b1a…`), and its printed table.
+
+  The fold checkpoints stay on the host.
+- **Selected epochs (rule A).** In the stage report, per dataset and seed. Median over the 360 units: 10 (v2: 12, v1: 7). Maximum: 30 (v2: 37, v1: 26).
+- **Descriptive comparison (inner validation only; nothing selected from it).** Definitions as in R-576; "below 0.2 at selection" is a fold whose MCC at its seed's rule A epoch is below 0.2. All 1,800 folds and 360 units of the three versions are compared.
+  - Late starts: v1 132, v2 133, v3 18. Matched by fold, against v2 118 disappear and 3 appear; against v1 128 disappear and 14 appear.
+  - First epoch reaching MCC 0.2: in v3 1,782 folds at epochs 1 to 5 and 18 at 6 to 8; none later and none never (v1 had 44 at 9 or later and 12 never).
+  - The sets v2 had moved into late starts recover: H. pylori (CDBProm) 39 → 3, S. typhimurium 29 → 2, C. pneumoniae 39 → 10 (v1: 21), A. baumannii 10 → 1, C. glutamicum (CDBProm) 16 → 2.
+  - Collapses: 11 / 0 / 0. Folds below 0.2 at selection: 36 / 0 / 0.
+  - Median paired best validation MCC, v3 − v2, per dataset: median 0.0004 over the 36; none lower or higher by more than 0.01 (largest 0.0100 in C. glutamicum, CDBProm; lowest −0.0023 in X. campestris). This matches the symmetry pilot (R-593), where SB2 left MCC within ±0.005.
+  - v3 − v1: median −0.0016 over the 36; lower by more than 0.01 in four sets (A. baumannii −0.017, Streptomyces −0.013, CNNProm B. subtilis −0.012, H. pylori 26695 −0.011) and higher in three (C. glutamicum CDBProm +0.020, S. elongatus +0.018, E. coli K-12 +0.011). These are the sets where v2 already differed from v1 (R-576); SB2 did not change them.
+  - Epochs run: 48,805 (v2 52,733; v1 43,968).
+  - Reading: the learned per-class bias removes the late-start plateau that F1 at twice the rate had moved to new sets, without changing best MCC; the remaining differences from v1 come from F1 and the rate, not from SB2.
+- **Final-fit release drafted.** `configs/capsprom_g3_local_final_v3_final_release_v1.yaml` 1.0.0 (`4ced05c1…`), `draft_pending_owner_authorization`, every gate closed.
+  - It pins the contract (`6fb83c4a…`), the epoch release (`d33d5fa9…`) and the plan (`f2193086…`), and applies the same adjust in the final fits.
+  - Host bioserver03, where the plan state and fold checkpoints are; the RTX 3060 now runs the T0 readout and then pilot Z, so the stage takes the next free slot. Estimate about 2 h.
+  - `tests/test_g3_local_final_v3.py` checks the pins, that the gates are closed, and that the release opens only `final_fits_enabled` once authorized.
+- **State.** Registry entry `capsprom-g3-local-final-v3-epochs` is completed. The final fits wait for owner authorization; the v2 final-fit draft stays withdrawn (R-635).
