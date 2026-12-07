@@ -18711,3 +18711,40 @@ The contract's pending list keeps only the bounded release.
 - **Changed.** M-2 row of `specs/modeling_methodology.md` decided; baseline list of `specs/project_spec.md`; G4 in `docs/glossary.md`; status of the proposal.
 - **Still to do (section 9a, "What approval changes").** A new evaluation protocol version with tiers A to C (v6 stays immutable); DNABERT-6 and DNABERT-2 in the external-resource register; one contract per G4 model and one for the ablation. The DNABERT-2 weights license is still unverified.
 - **State.** No dataset, split, contract, release or run changed. No test partition was read.
+
+## R-806 · 2026-12-07 · Motif-capsule prototype: long-range order task and a shortcut switched off during training
+
+- **Request (project owner, 2026-12-06, "Rodar os testes 1 e 3 no bioserver04").** Test 1: a task that a class layer blind to position cannot solve, to see which class layers over the dilated motif layer of R-703 read the arrangement of motifs. Test 3: the max-length shortcut of R-703 on for the first N epochs only, to see whether it helps the capsule class layer start.
+- **Run.** Motif layer, optimizer, batch order, seeds 0 to 9, 60 epochs and reading as in R-703 (validation accuracy each epoch, read at epoch 60, no epoch chosen; learned above 0.8; Wilson 95 % interval).
+  - Order task: 161-nt random sequences with both hexamers of R-346 (TTGACA, TATAAT), 40 to 60 nt apart, beyond the 38-nt receptive field; label 1 if TTGACA comes first. Both starts lie in [32, 123] so that no motif reaches a sequence edge: a first design without these margins leaked absolute position through the edges of the valid windows (max plus linear at 0.926 after one epoch) and was discarded before the run. 3,000 training rows (seed 1), 1,000 validation rows (seed 2), balanced. Eight arms: max plus linear (R-621); the same with the argmax positions of the four motif types added to the linear input; max-pose routing (R-654); the same with the position of each max pose appended to its pose; the shortcut arm of R-703, and the same with the argmax positions added to the shortcut; C10 with the squash; the CNN control.
+  - Shortcut switched off: the shortcut arm of R-703 on the spacing task of R-346, with the shortcut removed after epoch N = 5, 10 or 20.
+  - 110 fits on bioserver04, one thread each, code `aeb6cce` plus `next.py` (SHA-256 `334798f6…`), launcher `next_launch.sh` (`2ee1074a…`). Two fits (max plus linear seed 0, shortcut with positions seed 2) were killed by the system, so the launcher exited 123; both were rerun alone with the same code (`rerun.sh`, `7f778ff4…`) and completed. The cause of the kill was not checked. Scripts, traces and the killed partial traces: `outputs/motif_spacing_benchmark_v1/diagnosis/next/` (not committed).
+- **Result, order task.**
+
+  | Arm | Parameters | Learned | 95 % interval | Median accuracy at epoch 60 (minimum) | First epoch above 0.8 (median) |
+  |---|---|---|---|---|---|
+  | Max + linear | 10,165 | 0 of 10 | 0.00–0.28 | 0.504 | – |
+  | Max + linear with argmax positions | 10,169 | 0 of 10 | 0.00–0.28 | 0.516 | – |
+  | Max-pose routing | 10,673 | 0 of 10 | 0.00–0.28 | 0.500 | – |
+  | Max-pose routing with positions | 10,737 | 10 of 10 | 0.72–1.00 | 0.957 (0.907) | 2 |
+  | Shortcut, exp | 11,672 | 10 of 10 | 0.72–1.00 | 0.996 (0.993) | 6 |
+  | Shortcut with argmax positions, exp | 11,736 | 10 of 10 | 0.72–1.00 | 0.996 (0.994) | 4.5 |
+  | C10, squash | 11,685 | 10 of 10 | 0.72–1.00 | 0.996 (0.914) | 12.5 |
+  | CNN control | 8,881 | 0 of 10 | 0.00–0.28 | 0.500 | – |
+
+  With the shortcut switched off at evaluation, the capsule class layer of both shortcut arms scores 0.996 (median).
+- **Result, shortcut switched off** (spacing task; all three N learn in 10 of 10, 0.72–1.00).
+
+  | N | Accuracy with the shortcut at epoch N | Capsule layer alone at epoch N | Epoch N + 1 | Stays above 0.8 from epoch (median) | Epoch 60, median (minimum) |
+  |---|---|---|---|---|---|
+  | 5 | 0.934 | 0.500 | 0.520 | 8 | 0.992 (0.984) |
+  | 10 | 0.987 | 0.725 | 0.887 | 11 | 0.995 (0.993) |
+  | 20 | 0.994 | 0.979 | 0.988 | 21 | 0.996 (0.993) |
+
+  One seed settled only at epoch 40 (N = 5) and one at epoch 41 (N = 20). In R-703, max-pose routing without any shortcut stayed above 0.8 from epoch 3.5 (median).
+- **Reading.**
+  - The order task works as a control: every arm without access to position (max plus linear, max-pose routing, the CNN with global max) stays at chance in all seeds.
+  - Max plus linear with the argmax positions also stays at chance. A likely reason, not measured: the motif detectors receive a gradient only through the max lengths, which carry no class information on this task, so they never learn which motif is which and the positions given to the linear layer are noise.
+  - The class layers that solve the task (C10 and the built-in class layer behind the shortcut) have, by construction, a bias per class and input capsule (`bias="position"`), that is, per absolute position; a weight that grows with position solves the order task. The test therefore does not show that they read relative spacing rather than absolute position. Max-pose routing with appended positions also receives absolute position. A test that moves the motif pair to positions not seen in training would separate the two.
+  - The shortcut does not help the capsule class layer start: while it is on, the capsule layer stays near chance (0.500 at epoch 5, 0.725 at epoch 10), and after it is removed the layer learns in about three epochs and ends at the same accuracy. Max-pose routing without a shortcut learned as fast in R-703.
+- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
