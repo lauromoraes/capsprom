@@ -1,0 +1,111 @@
+# Search release v2 for configs/sparse_capsprom_search_study_v1.yaml (content-pooling stage 3, the
+# search study of SparseCapsProm T3, moved to homegpu01). Same contract, space, datasets, seeds,
+# trials and rules as release v1; only the host, run folder, environment, data source and start
+# condition change. It opens only search_enabled of that contract, through
+# scripts/run_efficient_local_study.py search --study <contract> --release <this file>. Release v1
+# is not used: its bioserver03 waiter (ops/chain_s3.sh) is stopped and its resume row chain-s3
+# removed before this release starts a fit.
+release:
+  name: sparse-capsprom-search-study-v1-search-release-v2
+  version: 2.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-07'
+  supersedes: configs/sparse_capsprom_search_study_v1_search_release_v1.yaml (never started a fit)
+  reason: >-
+    the owner lifted the homegpu01 rule (2026-12-06, 22:15Z) and asked, through the job monitor
+    session, to move stage 3 there ("Sim, mova o estágio 3 para homegpu01", 2026-12-07 ~00:45Z);
+    on bioserver03 the search waits behind pilot Z (4 to 8 h), while the GTX 1080 is free. This is
+    D4's alternative in the contract: the readout then refits both locks on one host
+
+scope:
+  study_contract: configs/sparse_capsprom_search_study_v1.yaml
+  study_contract_sha256: 2be22a7a1af61f33f68c791003e50c4b450115d86d25b0345eeeae15cc2b0962
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  code_commit: the commit that holds this release, named in the log; the search code is unchanged since release v1 (296dda3)
+  stage: search only; no refit, no readout, no test evaluation
+  model: sparsecapsprom (SparseCapsProm, T3)
+  datasets: cdbprom-chlamydophila-pneumoniae, cnnprom-ecoli-sigma70, ipro-mp-15-pseudomonas-putida-kt2440 (orig-common-v1), one TPE study each, in contract order
+  space: the T0 dimension search space with output_dims {16, 32} (primary_dims 4 to 16)
+  trials_per_study: 50, no starting trial, 10 unpruned start-up trials
+  maximum_fits: 750 (3 studies x 50 trials x 5 folds; pruning makes the actual count lower)
+  host: homegpu01 (GTX 1080, 8 GB), environment /home/lauro/.conda/envs/capsprom-py313
+  host_note: >-
+    the T0 dimension search, the comparator (D5), ran on bioserver03; the two searches differ in
+    host as well as in model and d_out. Only the locks are compared, and the readout refits both
+    on one host and environment, so no search score is contrasted across hosts
+  device: cuda
+  run_folder: /home/lauro/capsprom_runs/sparse_capsprom_search_study_v1
+  output: outputs/sparse_capsprom_search_study_v1 inside the run folder (ledgers under search/, MLflow store mlflow.db)
+  start_condition: no other process holds the GTX 1080, and the dry check below has passed
+  estimated_gpu_hours: >-
+    about 6 to 7, rough: the Efficient study search ran 603 fits in 5.7 h on this GTX 1080 and
+    the T0 dimension search 620 fits in 6.6 h on the RTX 3060; pruning lowers it
+  memory: >-
+    the largest corner (480 filters, kernel 9, primary kernel 7, stride 1, 43 channels, d_in 16,
+    d_out 32) at the largest N and batch 64; the GPU dry check records the peak memory of one
+    forward and backward pass of the four corners (d_in 4 and 16, d_out 16 and 32) and requires
+    it under 90 % of the GPU memory
+  stop: the owner may stop the run at any time; it resumes from the ledgers with the same command (homegpu01 went down twice on 2026-12-06)
+
+transfer:
+  rule: >-
+    Only training rows are used, and none leaves the owner's hosts. For each of the three
+    datasets, the contract-v2 materialized training file and fold manifest are copied on homegpu01
+    from the pilot W run folder (/home/lauro/capsprom_runs/modeling_pilot_w_v1, the same files)
+    to the same relative path in this run folder; their SHA-256 values are checked against the
+    materialization record, and the driver checks them again before the first fit
+    (check_materialized). No test file, acquired RegulonDB file, or other data file is used.
+  regulondb: >-
+    CNNProm E. coli sigma70 training-partition rows only, on homegpu01. Rule 3 of
+    docs/regulondb_license_compliance.md covers homegpu01 job by job (pilot Q v2 R-357, pilot U
+    R-558, pilot W R-571); this release needs the owner to extend it to this search before it is
+    authorized. No acquired file goes there
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host, without training: load_efficient_study passes (contract hash above, pins,
+    datasets, model, the axis_parity guard), the six data files pass check_materialized, the
+    space has 11 axes, its model is sparsecapsprom, and it decodes the corners, the search gate
+    refuses to open without a release, CUDA sees the GTX 1080, and the memory check above runs
+    on random one-hot input.
+
+operations:
+  launcher: >-
+    run_py.sh started with setsid nohup once the start condition holds; it writes its exit code
+    atomically to logs/exit_code. The script is sent and checked by hash before it starts. The
+    bioserver03 waiter ops/chain_s3.sh is stopped and its resume row chain-s3 removed first
+  command: >-
+    cd /home/lauro/capsprom_runs/sparse_capsprom_search_study_v1 &&
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python
+    scripts/run_efficient_local_study.py search --study configs/sparse_capsprom_search_study_v1.yaml
+    --release configs/sparse_capsprom_search_study_v1_search_release_v2.yaml --device cuda
+  resume: the same command; completed fits are never rerun (the ledger is rewritten atomically after each fit)
+  registry: the entry sparse-capsprom-search-study-v1 in manifests/remote_jobs.json moves to homegpu01, with the new command, folder and release
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  progress: scripts/run_efficient_local_study.py report --study configs/sparse_capsprom_search_study_v1.yaml on the host, on owner request
+  completion: process stopped, exit code zero, 3 ledgers with 50 trials each and none running, and the hashes of the returned files checked
+
+retention:
+  host_outputs: ledgers, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: the 3 ledgers, the report, and the MLflow store, checksum-verified, under outputs/remote_snapshots/sparse_capsprom_search_study_v1/; checkpoints stay on the host
+  host_copy_of_training_rows: kept with the run folder until the readout ends, then removed unless the owner decides otherwise
+  bioserver03_folder: >-
+    the prepared bioserver03 run folder (/mnt/nupeb/dprom/sparse_capsprom_search_study_v1) holds
+    code, the six training files and dry-check logs, and no output; its training files are
+    removed once this release starts
+
+analysis_after_return: >-
+  The rule-B lock of each study from the report (selected trial, rank, best score and size,
+  boundary axes including output_dim, ledger hash, lowest fold MCC of the lock), logged per
+  dataset. The degenerate-fit rate per (d_in, d_out) cell (M-20c, M-20f) and the comparison
+  with the rule-B lock of the T0 dimension search (D5) belong to the readout contract, written
+  before any refit; nothing here reads a test partition.
+
+execution_gates:
+  search_enabled: false

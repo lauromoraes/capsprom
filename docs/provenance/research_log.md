@@ -18203,3 +18203,12 @@ The contract's pending list keeps only the bounded release.
   - Host bioserver03, where the plan state and fold checkpoints are; the RTX 3060 now runs the T0 readout and then pilot Z, so the stage takes the next free slot. Estimate about 2 h.
   - `tests/test_g3_local_final_v3.py` checks the pins, that the gates are closed, and that the release opens only `final_fits_enabled` once authorized.
 - **State.** Registry entry `capsprom-g3-local-final-v3-epochs` is completed. The final fits wait for owner authorization; the v2 final-fit draft stays withdrawn (R-635).
+
+## R-760 · 2026-12-07 · Content-pooling stage 3 search: release v2 for homegpu01 drafted
+
+- **Request (project owner, relayed by the job monitor session, 2026-12-07 ~00:45Z, "Sim, mova o estágio 3 para homegpu01").** On bioserver03 the stage 3 search (R-708) waits behind pilot Z (4 to 8 h); the GTX 1080 of homegpu01 has been free since the primary-scale pilot ended (00:41Z). This is D4's alternative in the contract (R-695): the readout refits both locks on one host.
+- **Release.** `configs/sparse_capsprom_search_study_v1_search_release_v2.yaml` 2.0.0, `draft_pending_owner_authorization`, `search_enabled` false. It supersedes release v1 (R-707), which never started a fit. Same contract (`2be22a7a…`), space, datasets, trials and rules; only the host (homegpu01, environment `capsprom-py313`), run folder (`/home/lauro/capsprom_runs/sparse_capsprom_search_study_v1`), data source (the pilot W copy on homegpu01, checked against the materialization record) and start condition change. Estimate about 6 to 7 GPU hours (the Efficient study search ran 603 fits in 5.7 h on this GPU).
+- **Open item before authorization.** Rule 3 of `docs/regulondb_license_compliance.md` covers the CNNProm *E. coli* training-partition rows on homegpu01 job by job (R-357, R-558, R-571); the owner must extend it to this search.
+- **Test.** `tests/test_sparse_capsprom_search_study_v1.py` checks both releases: pins, host, command, and that the draft opens nothing.
+- **Next.** Send this commit and the six training files to homegpu01, run the CPU and GPU dry checks, then ask the owner for the extension and the authorization. The bioserver03 waiter `ops/chain_s3.sh` is stopped and its resume row removed only after the authorization, before the first fit; until then it still waits for pilot Z.
+- **State.** Nothing sent to homegpu01, nothing trained.
