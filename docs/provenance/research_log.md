@@ -18828,3 +18828,14 @@ The contract's pending list keeps only the bounded release.
   `make check-remote` on bioserver04: 1,547 passed, 64 skipped.
 - **Pending.** Owner approval, then the runner and readout, then a release for homegpu01.
 - **State.** No dataset, split, release or run changed. No test partition was read.
+
+## R-812 · 2026-12-07 · bn_branch rate pilot (residual pilot v3): contract approved
+
+- **Approval (project owner, 2026-12-07).** "Aprovar contrato", for
+  `configs/capsprom_global_recon_residual_pilot_v3.yaml` as drafted in R-811.
+- **Contract.** Status `design_approved_execution_blocked`; sha256
+  `05c3382d5e4cef79aafda8008abb916a0558c20c606f20891a04c0014f14729d`. The design gate is open;
+  `training_enabled` and `test_evaluation_enabled` stay false.
+- **Pending.** The runner and readout with tests (`make check-remote`), then a bounded release
+  for homegpu01 with the data check and a dry check.
+- **State.** No dataset, split, release or run changed. No test partition was read.

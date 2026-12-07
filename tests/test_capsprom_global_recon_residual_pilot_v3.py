@@ -42,7 +42,9 @@ def test_v2_eligibility_rule_unchanged():
     assert "median over the six cells of its seed-mean difference at B = 2 is at least -0.01" in PILOT["readout"]["decision_rule"][1]
 
 
-def test_draft_with_every_gate_closed():
-    assert PILOT["contract"]["status"] == "draft"
+def test_approved_with_training_and_test_closed():
+    assert PILOT["contract"]["status"] == "design_approved_execution_blocked"
     assert PILOT["design"]["test_partitions_read"] is False
-    assert not any(PILOT["execution_gates"].values())
+    gates = PILOT["execution_gates"]
+    assert gates["owner_design_approval"] is True
+    assert not gates["training_enabled"] and not gates["test_evaluation_enabled"]

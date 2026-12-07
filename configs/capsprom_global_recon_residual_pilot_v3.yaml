@@ -1,14 +1,17 @@
 # bn_branch rate pilot (residual pilot v3): the bn_branch residual stem block at B = 1 and 2 at
 # the E15 rate, not twice it, with F1 and F3, on the recon pilot trio, fold 0, three seeds,
 # paired with reused anchors on the same host. Exploratory: it decides only whether bn_branch
-# with its rate replaces b0, and selects nothing on test data. Draft: every gate is closed.
+# with its rate replaces b0, and selects nothing on test data. Approved (R-812): nothing runs until a release opens the gate.
 # tests/test_capsprom_global_recon_residual_pilot_v3.py checks the pins, the arms, and the gates.
 contract:
   name: capsprom-global-recon-residual-pilot-v3
   version: 0.1.0
-  status: draft
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-07'
+  approved_by: project_owner
+  approval_log: R-812 ("Aprovar contrato"), as drafted in R-811
   drafted_on: '2026-12-07'
-  research_log: R-647 (v2 readout, rule 4 open), R-756 (F3 adopted), R-796 (F3 counterfactual), R-809 (proposal), R-811 (draft)
+  research_log: R-647 (v2 readout, rule 4 open), R-756 (F3 adopted), R-796 (F3 counterfactual), R-809 (proposal), R-811 (draft), R-812 (approval)
   role: exploratory_architecture_pilot
   confirmatory_use_enabled: false
   state_file: none
@@ -157,11 +160,10 @@ execution:
   stage_order: the equivalence check first, then the 36 new fits
 
 pending:
-  - owner approval of this contract
   - the runner and readout (reusing src/capsprom/residual_pilot_v2.py where it fits) with tests, make check-remote
   - a bounded release for homegpu01 with the data check and a dry check
 
 execution_gates:
-  owner_design_approval: false
+  owner_design_approval: true
   training_enabled: false
   test_evaluation_enabled: false
