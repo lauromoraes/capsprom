@@ -18335,3 +18335,16 @@ The contract's pending list keeps only the bounded release.
   glossary row. The "Records" bullet of R-756 is superseded: the two specs no longer carry the
   outcome. A pinned spec is not edited while a contract that pins it is in use.
 - **State.** No dataset, split, contract or release changed. Nothing was trained.
+
+## R-773 · 2026-12-07 · PGCaps synthetic stage v5 readout: PG2v5 and PG2pv5 pass the v1 gate, with the TSS located within 2 nt in about 96 % of accepted positives
+
+- **Run.** bioserver04, release v1 (e9780e64…, R-769), code 30a9c21; started 2026-12-07T02:26:46Z, finished 06:15:09Z, exit 0, readout 0. PG1 check: seed 0 rerun matched the v1 fit exactly (gaps 0.0 in accuracy, MCC and row distance), then the ten v1 PG1 fits were copied. Returned to `outputs/remote_snapshots/pgcaps_synthetic_stage_v5/` (gitignored): 45 files, checksum-verified against the host (`returned.sha256`); `readout.json` sha256 3bb28058d26234d13c06a01f0139768b107d184ec81e68421232e34a986256e7.
+- **Gate (v1 rules, against PG1, median MCC 0.674).**
+  - PG2v5: no collapse in 10; median MCC gain +0.058 (bound 0.01); median TSS share within 2 nt 0.965 (bound 0.80). Pass.
+  - PG2pv5: no collapse; gain +0.064; TSS share 0.956. Pass.
+  - PG2v5m (descriptive, no C10 head): no collapse; gain +0.068; TSS share 0.984; would pass the same rules.
+- **Readout.** Median MCC: PG1 0.674, PG2v5 0.721, PG2pv5 0.733, PG2v5m 0.733. Per-seed MCC ranges: PG2v5 0.64 to 0.78, PG2pv5 0.69 to 0.79, PG2v5m 0.69 to 0.77. One-box rejection (median): PG1 0.85, PG2v5 0.89, PG2pv5 0.89, PG2v5m 0.91. Decoy-positive acceptance: 0.84, 0.84, 0.84, 0.90. Class saturation at or near 0. Median first epoch above 0.8 accuracy: 13.5, 17, 14.5, 14.
+- **Caveats.** (1) G3 now reads a trained quantity (C7, R-755): it shows the TSS learned on training rows holds on unseen rows of the same generator, not that it emerges from the class loss. (2) PG1 seeds 2 and 8 end at MCC 0.0 without meeting the collapse rule (accuracy at most 0.55 with a fixed map), so the PG1 median includes two dead fits; leaving them out of the paired gain, PG2v5's median gain is still about +0.04. (3) Synthetic data only; one generator, 10 seeds.
+- **Meaning.** Under C1 to C7 the pose-agreement arms classify the synthetic task at least as well as PG1 and place the agreement point at the TSS. Per the contract, a pass makes the arms eligible for the trio pilot under its own contract and a separate owner decision; this stage adopts nothing. The project stage needs TSS positions on project rows (open question 6 of R-753, left to the trio pilot's contract).
+- **Registry.** `pgcaps-synthetic-stage-v5` closed as completed (exit 0).
+- **State.** No dataset, split or project MCC was read. No test partition exists in this stage.
