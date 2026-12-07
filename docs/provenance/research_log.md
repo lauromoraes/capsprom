@@ -15542,6 +15542,7 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Test.** `tests/test_modeling_pilot_y.py` (8 passed): the arms skip each anchor; four corner cells build at each lock with the contract's parameter count and twice the lock rate; the load refuses a drift from pilot T; a faked full run (1,710 jobs) with faked anchors gives the expected smallest cells, reduction and start epochs; the anchor check refuses an unpinned or incomplete plan; `TimedFit` and `norms` run on a tiny dataset, anchors included.
 - **Pending.** Pin the pilot T plan after its readout; owner approval of the contract; a bounded release on bioserver03 once pilot T has freed the GPU.
 - **State.** Nothing was approved or run. No release, gate, dataset, or split changed. No test partition was read.
+
 ## R-606 · 2026-12-04 · Residual block pilot v2: control first, two added rules, runner and readout
 
 - **Decisions (project owner, 2026-12-04).**
@@ -16001,6 +16002,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Host.** The job folders and checkpoints stay in `/mnt/nupeb/dprom/modeling_pilot_y_v1`; no file was deleted.
 - **State.** No dataset, split, contract, or code changed. No test partition was read.
 
+## R-629 · 2026-12-05 · Capsule-dimension search of the dense base (T0) drafted
+
+- **Request (project owner, 2026-12-05, "Desenhe o contrato de busca com d_in e d_out para o T0").** The consequence of the accepted pilot Y readout (R-626, R-628): the reduction held for T0, so a search may add the two dimensions as axes under rule B of M-17, by its own contract.
+- **Contract.** `configs/efficient_capsprom_dimension_study_v1.yaml`, version 0.1.0, status `draft_pending_owner_approval`, every gate closed. It is the Efficient CapsProm local study (`configs/efficient_capsprom_local_study_v1.yaml`, R-421, R-422) with two axis changes:
+  - `primary_dims` from 8 to 11 widened to every integer from 4 to 16 (the G3 screening range);
+  - `output_dims` added, in {4, 8, 16, 32} (the pilot Y grid; fixed at 16 in every earlier contract).
+
+  Everything else is the Efficient study's: model S2g, the three pilot-P datasets, K = 50, S = 10, TPE seed 20261110, fold pruning at rungs 2 and 4, seed 42, training contract v2, learning rate 1e-4 to 1e-3, and the rule-B lock.
+- **Recommended owner decisions (pending).**
+  - D1, template: the Efficient study unchanged except the two axes.
+  - D2, axes: as above.
+  - D3, learning rate: the Efficient range, not pilot Y's doubled lock rate, to keep the comparator's range.
+  - D4, host: bioserver03, free since pilot Y ended; homegpu01 runs the residual block pilot v2 (R-627).
+  - D5, comparator: the Efficient study lock of each dataset (R-450), in a later readout contract that refits both locks with seeds 42 to 44 on one host.
+- **Declared.** The break of axis parity with the G3 and Efficient spaces; the forking path (axes and ranges chosen after pilot Y on the same three datasets); pilot Y's scope (a positional-mask model, T0 only).
+- **Code still needed.** An `output_dims` axis in the Efficient search space and its parameter count, the fit setting `output_dim` from the trial, and tests at the corners. CapsPromSearchSpace and the earlier study spaces stay unchanged.
+- **Cost.** At most 750 inner fits before pruning; about 6 to 12 h on bioserver03, rough (the Efficient study ran 603 fits in about 5.7 h on homegpu01, R-450).
+- **Test.** `tests/test_efficient_capsprom_dimension_study_v1.py` checks the pins, that only the two axes differ from the Efficient study, that the ranges cover the pilot Y grid, and that the draft opens nothing.
+- **State.** No dataset, split, gate, or code changed. No test partition was read.
+
 ## R-630 · 2026-12-05 · Residual block pilot v2: b0 passes; the run stopped on a folder-key bug, fixed
 
 - **Stop.** The run on homegpu01 (R-627) ended at 17:16:30Z with exit code 1, after the 18
@@ -16039,6 +16060,20 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Resume.** The same launch script (`db3a55cb…`, checked by hash) started at 17:27:19Z
   (PID 6589). The 18 b0 fits were not rerun; the control check passed and the run moved on to
   `post_add-b1`. 180 residual-arm fits remain; under 2 h, rough. Registry entry updated.
+
+## R-632 · 2026-12-05 · Review fixes: stale staged entry and the G3 stage-3 pin check
+
+- **Request (project owner, 2026-12-05, "Revise as últimas alterações do projeto", then
+  "Sim, corrigir").** Two problems from the review of the latest changes.
+- **Stale staged entry.** The shared git index had a version of
+  `docs/dataset_reconstruction_sources.md` from before R-555 staged. The working copy equals
+  HEAD. A plain `git commit` would have reverted the Bacillus row-count correction. The entry
+  was unstaged (`git reset -- <file>`), and only the index changed.
+- **Pin check.** In `g3_final.load_final_stage`, the hash loop had come to check only the
+  `inherits` keys that carry a `_sha256`. A contract without `lock_record_sha256` would pass
+  without its lock record being pinned. The loop now requires every key of `PINS` and also
+  checks the extra pins of v2. A test removes `lock_record_sha256` and expects a refusal. The
+  v1 and v2 contracts are unchanged and still load, so the running refit is not affected.
 
 ## R-633 · 2026-12-05 · Content-pooling stage 2: contract and runner drafted
 
@@ -16165,41 +16200,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
     but is not significant and has no set pattern.
   - No correction for multiple comparisons; no p is near 0.05.
 - **Limits.** No contract, release, gate, dataset or split changed. Not committed.
-
-## R-632 · 2026-12-05 · Review fixes: stale staged entry and the G3 stage-3 pin check
-
-- **Request (project owner, 2026-12-05, "Revise as últimas alterações do projeto", then
-  "Sim, corrigir").** Two problems from the review of the latest changes.
-- **Stale staged entry.** The shared git index had a version of
-  `docs/dataset_reconstruction_sources.md` from before R-555 staged. The working copy equals
-  HEAD. A plain `git commit` would have reverted the Bacillus row-count correction. The entry
-  was unstaged (`git reset -- <file>`), and only the index changed.
-- **Pin check.** In `g3_final.load_final_stage`, the hash loop had come to check only the
-  `inherits` keys that carry a `_sha256`. A contract without `lock_record_sha256` would pass
-  without its lock record being pinned. The loop now requires every key of `PINS` and also
-  checks the extra pins of v2. A test removes `lock_record_sha256` and expects a refusal. The
-  v1 and v2 contracts are unchanged and still load, so the running refit is not affected.
-
-
-## R-629 · 2026-12-05 · Capsule-dimension search of the dense base (T0) drafted
-
-- **Request (project owner, 2026-12-05, "Desenhe o contrato de busca com d_in e d_out para o T0").** The consequence of the accepted pilot Y readout (R-626, R-628): the reduction held for T0, so a search may add the two dimensions as axes under rule B of M-17, by its own contract.
-- **Contract.** `configs/efficient_capsprom_dimension_study_v1.yaml`, version 0.1.0, status `draft_pending_owner_approval`, every gate closed. It is the Efficient CapsProm local study (`configs/efficient_capsprom_local_study_v1.yaml`, R-421, R-422) with two axis changes:
-  - `primary_dims` from 8 to 11 widened to every integer from 4 to 16 (the G3 screening range);
-  - `output_dims` added, in {4, 8, 16, 32} (the pilot Y grid; fixed at 16 in every earlier contract).
-
-  Everything else is the Efficient study's: model S2g, the three pilot-P datasets, K = 50, S = 10, TPE seed 20261110, fold pruning at rungs 2 and 4, seed 42, training contract v2, learning rate 1e-4 to 1e-3, and the rule-B lock.
-- **Recommended owner decisions (pending).**
-  - D1, template: the Efficient study unchanged except the two axes.
-  - D2, axes: as above.
-  - D3, learning rate: the Efficient range, not pilot Y's doubled lock rate, to keep the comparator's range.
-  - D4, host: bioserver03, free since pilot Y ended; homegpu01 runs the residual block pilot v2 (R-627).
-  - D5, comparator: the Efficient study lock of each dataset (R-450), in a later readout contract that refits both locks with seeds 42 to 44 on one host.
-- **Declared.** The break of axis parity with the G3 and Efficient spaces; the forking path (axes and ranges chosen after pilot Y on the same three datasets); pilot Y's scope (a positional-mask model, T0 only).
-- **Code still needed.** An `output_dims` axis in the Efficient search space and its parameter count, the fit setting `output_dim` from the trial, and tests at the corners. CapsPromSearchSpace and the earlier study spaces stay unchanged.
-- **Cost.** At most 750 inner fits before pruning; about 6 to 12 h on bioserver03, rough (the Efficient study ran 603 fits in about 5.7 h on homegpu01, R-450).
-- **Test.** `tests/test_efficient_capsprom_dimension_study_v1.py` checks the pins, that only the two axes differ from the Efficient study, that the ranges cover the pilot Y grid, and that the draft opens nothing.
-- **State.** No dataset, split, gate, or code changed. No test partition was read.
 
 ## R-638 · 2026-12-05 · Scaled vote sum (F1) in capsule models: methodology decision M-20 decided
 
@@ -16342,28 +16342,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** The start condition holds: the run waits for the content-pooling stage 2 run (`sparse-content-stage2-v1`, R-641) to end on the RTX 3060 of bioserver03. Then the snapshot of the commit that holds this release, the data copy on the host, the dry check, the launch, and the registry entry, as the release says.
 - **State.** No dataset, split, contract, code, or run changed. No test partition was read.
 
-## R-648 · 2026-12-05 · Capsule-dimension search of the dense base (T0): readout contract drafted before the search
-
-- **Request (project owner, 2026-12-05, "Escreva o contrato do readout enquanto espera").** The readout the study contract requires before any refit (R-629), written while the search waits for the GPU of bioserver03 (R-646), so before any of its results exist.
-- **Contract.** `configs/efficient_capsprom_dimension_readout_v1.yaml`, version 0.1.0, status `draft_pending_owner_approval`, every gate closed. It follows the study's readout block and the Efficient readout (R-453):
-  - arms D (the dimension study lock) and E (the Efficient study lock, R-450), each refit with seeds 42 to 44 on the five inner folds by its own study's fit, on bioserver03 in the search run folder: 90 fits, about 1 to 2 h, rough;
-  - estimate: median over seeds of the paired difference (D - E) of the five-fold mean best validation MCC, per dataset, with the parameter ratio D / E;
-  - reading, not a promotion: the parsimony reading of the study contract (difference at least -0.01 and fewer parameters), a predeclared screen summary (positive when it holds in at least two datasets and no dataset is below -0.01), and the same readings on seeds 43 and 44;
-  - degenerate fits (M-20c, M-20f, R-638, R-643): the share of fold jobs with best validation MCC below 0.05 per (dataset, arm) in the refit and per (dataset, d_in, d_out) cell over the completed search fits, reported next to every difference;
-  - descriptive: lock dimensions and boundary axes, the search criterion by d_in and d_out, class-capsule norms and saturated share at each best checkpoint as in pilot Y (R-626), learning curves;
-  - seed 42 repeats each lock trial; for E it also changes host (homegpu01 to bioserver03), so its reproduction gap is read as a host check.
-- **Recommended owner decisions (pending).** R1, refit E on bioserver03 rather than reuse its homegpu01 refits; R2, the readings above with no promotion; R3, the degenerate-fit rates; R4, the norms; R5, a dataset whose D lock equals its E lock runs E only and reports a zero difference marked as identical.
-- **Pending by design.** The D lock record (`manifests/provenance/efficient_capsprom_dimension_study_v1_locks/locks.json`), its hash, the D lock trials and D parameter counts are null: they are filled mechanically from the returned search report, by the derivation of R-450, in a new version of the file. The code (a two-arm runner reusing `capsprom.modeling_pilot_q`, the degenerate-fit rates, the pilot Y norms) and a release come after approval.
-- **Test.** `tests/test_efficient_capsprom_dimension_readout_v1.py` checks the pins, that arm E is the R-450 lock with its trials and counts, that the rules match the study's readout block, and that the draft opens nothing.
-- **State.** No dataset, split, code, or run changed. No test partition was read.
-
-## R-649 · 2026-12-05 · Capsule-dimension search of the dense base (T0): readout design approved
-
-- **Request (project owner, 2026-12-05, "Aprovo R1 a R5").** The owner approved the five decisions of the readout draft (R-648) as recommended: R1, refit the Efficient lock on bioserver03 next to the D lock; R2, the parsimony reading and the screen summary, with no promotion; R3, the degenerate-fit rates per arm and per (d_in, d_out) cell; R4, class-capsule norms and saturated share as in pilot Y; R5, a dataset whose D lock equals its E lock runs E only and reports a zero difference marked as identical.
-- **Contract.** `configs/efficient_capsprom_dimension_readout_v1.yaml` moves to version 0.2.0, status `draft_design_approved_execution_blocked`, with `design_approved_on`, `approved_by`, and `approval_log: R-649`; `owner_design_approval` opens, `training_enabled` and `test_evaluation_enabled` stay closed. No rule changed. The D lock record, trials, and counts stay null until the search returns.
-- **Still pending.** The search (release authorized in R-646, waiting for the GPU), the D lock fields in a new version, the readout code with its tests, and an authorized release.
-- **State.** No dataset, split, code, or run changed. No test partition was read.
-
 ## R-647 · 2026-12-05 · Residual block pilot v2 readout: no new variant is eligible, b0 stays
 
 - **Request (project owner, 2026-12-05, "Esperar o piloto do bloco residual v2 terminar", then
@@ -16425,6 +16403,27 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Removing the training rows (trio) and the best-epoch checkpoints from homegpu01, now
     that the diagnostics are logged.
 
+## R-648 · 2026-12-05 · Capsule-dimension search of the dense base (T0): readout contract drafted before the search
+
+- **Request (project owner, 2026-12-05, "Escreva o contrato do readout enquanto espera").** The readout the study contract requires before any refit (R-629), written while the search waits for the GPU of bioserver03 (R-646), so before any of its results exist.
+- **Contract.** `configs/efficient_capsprom_dimension_readout_v1.yaml`, version 0.1.0, status `draft_pending_owner_approval`, every gate closed. It follows the study's readout block and the Efficient readout (R-453):
+  - arms D (the dimension study lock) and E (the Efficient study lock, R-450), each refit with seeds 42 to 44 on the five inner folds by its own study's fit, on bioserver03 in the search run folder: 90 fits, about 1 to 2 h, rough;
+  - estimate: median over seeds of the paired difference (D - E) of the five-fold mean best validation MCC, per dataset, with the parameter ratio D / E;
+  - reading, not a promotion: the parsimony reading of the study contract (difference at least -0.01 and fewer parameters), a predeclared screen summary (positive when it holds in at least two datasets and no dataset is below -0.01), and the same readings on seeds 43 and 44;
+  - degenerate fits (M-20c, M-20f, R-638, R-643): the share of fold jobs with best validation MCC below 0.05 per (dataset, arm) in the refit and per (dataset, d_in, d_out) cell over the completed search fits, reported next to every difference;
+  - descriptive: lock dimensions and boundary axes, the search criterion by d_in and d_out, class-capsule norms and saturated share at each best checkpoint as in pilot Y (R-626), learning curves;
+  - seed 42 repeats each lock trial; for E it also changes host (homegpu01 to bioserver03), so its reproduction gap is read as a host check.
+- **Recommended owner decisions (pending).** R1, refit E on bioserver03 rather than reuse its homegpu01 refits; R2, the readings above with no promotion; R3, the degenerate-fit rates; R4, the norms; R5, a dataset whose D lock equals its E lock runs E only and reports a zero difference marked as identical.
+- **Pending by design.** The D lock record (`manifests/provenance/efficient_capsprom_dimension_study_v1_locks/locks.json`), its hash, the D lock trials and D parameter counts are null: they are filled mechanically from the returned search report, by the derivation of R-450, in a new version of the file. The code (a two-arm runner reusing `capsprom.modeling_pilot_q`, the degenerate-fit rates, the pilot Y norms) and a release come after approval.
+- **Test.** `tests/test_efficient_capsprom_dimension_readout_v1.py` checks the pins, that arm E is the R-450 lock with its trials and counts, that the rules match the study's readout block, and that the draft opens nothing.
+- **State.** No dataset, split, code, or run changed. No test partition was read.
+
+## R-649 · 2026-12-05 · Capsule-dimension search of the dense base (T0): readout design approved
+
+- **Request (project owner, 2026-12-05, "Aprovo R1 a R5").** The owner approved the five decisions of the readout draft (R-648) as recommended: R1, refit the Efficient lock on bioserver03 next to the D lock; R2, the parsimony reading and the screen summary, with no promotion; R3, the degenerate-fit rates per arm and per (d_in, d_out) cell; R4, class-capsule norms and saturated share as in pilot Y; R5, a dataset whose D lock equals its E lock runs E only and reports a zero difference marked as identical.
+- **Contract.** `configs/efficient_capsprom_dimension_readout_v1.yaml` moves to version 0.2.0, status `draft_design_approved_execution_blocked`, with `design_approved_on`, `approved_by`, and `approval_log: R-649`; `owner_design_approval` opens, `training_enabled` and `test_evaluation_enabled` stay closed. No rule changed. The D lock record, trials, and counts stay null until the search returns.
+- **Still pending.** The search (release authorized in R-646, waiting for the GPU), the D lock fields in a new version, the readout code with its tests, and an authorized release.
+- **State.** No dataset, split, code, or run changed. No test partition was read.
 
 ## R-650 · 2026-12-05 · Capsule-dimension search of the dense base (T0): readout code
 
@@ -16439,6 +16438,32 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Tests.** `tests/test_dimension_readout.py`, on a synthetic D lock record built from the R-450 record (one dataset identical, one smaller, one at d_in 16 and d_out 32): the pending refusal, loading and R5, a count mismatch, the readings and screen summaries, the degenerate rates on a synthetic ledger, and a unit run with a stub fit (the trial carries its `output_dim`; a completed unit reruns nothing). `norms` is not covered by a test: it needs trained checkpoints, and its measurement is pilot Y's. `make check-remote` on bioserver04: ruff clean, 1,352 passed.
 - **Still pending.** The search (release R-646, waiting for the GPU), the D lock fields in a new version of the readout contract, and an authorized readout release.
 - **State.** No dataset, split, contract, or run changed. No test partition was read.
+
+## R-651 · 2026-12-05 · Strand-swapped label augmentation (pilot V) on the synthetic spacing benchmark
+
+- **Request (project owner, 2026-12-05, "Testar o piloto V no benchmark sintético").** An exploratory check of the pilot V construction (`specs/strand_label_augmentation_proposal.md`, R-530, R-543) on the synthetic spacing benchmark (R-346) before any contract. Not a contract arm; no project dataset is read.
+- **Design.** Training set `synthetic_spacing_set(3000, seed=1)`, validation `(1000, seed=2)`. V0 trains on the rows as given; V1 adds the reverse complement (RC) of each training positive labeled 0 (4,500 rows, positive share 1/3, unweighted loss as the spec drafts). Three models, seeds 0 to 4:
+  - `spacing`: `SpacingCapsules` (R-346), 40 epochs, lr 0.05;
+  - `motif_max`: the dilated motif-capsule layer (window 9, dilation 4) with max-pooled lengths and a linear head (the split test of R-623), 15 epochs, lr 0.01;
+  - `motif_c10`: the same layer with the C10 content head (R-623), 15 epochs, lr 0.01.
+
+  Readings: validation accuracy as given (primary), the share of RC'd validation positives scored negative (strand rejection), and positive recall.
+- **Run.** bioserver04, CPU, one thread per job, code of `aeb6cce` plus `pilot_v_synth.py`; exit code 0. Script and the 30 result lines in `outputs/motif_spacing_benchmark_v1/diagnosis/pilot_v_synth.{py,jsonl}` (git-ignored).
+- **Result.** Seeds reaching accuracy ≥ 0.9, with the accuracy and strand rejection of those seeds:
+
+  | Model | Arm | Seeds ≥ 0.9 | Accuracy | Strand rejection |
+  | --- | --- | --- | --- | --- |
+  | `spacing` | V0 | 5/5 | 0.915–0.989 | 0.40–0.96 |
+  | `spacing` | V1 | 3/5 | 0.928–0.998 | 0.994–0.998 |
+  | `motif_max` | V0 | 5/5 | 0.981–0.993 | 0.02–1.00 |
+  | `motif_max` | V1 | 2/5 | 0.950–0.956 | 0.992–0.998 |
+  | `motif_c10` | V0 | 3/5 | 0.955–0.983 | 0.19–0.80 |
+  | `motif_c10` | V1 | 2/5 | 0.976–0.986 | 0.992–0.996 |
+
+  The other V1 fits: `spacing` 0.787 and 0.588; `motif_max` three at 0.500 with recall 0 (the constant negative predictor); `motif_c10` 0.876, 0.497 and 0.512.
+- **Reading.** Exploratory and not binding. Without V1 the strand is not learned: rejection of the RC'd positives is arbitrary across seeds (0.02 to 1.00). With V1, every fit that trains rejects at least 0.99 of them at no cost in accuracy, which is what pilot V asks for. V1 also makes training less stable: `motif_max` falls from 5/5 to 2/5 by collapse to the constant negative predictor, and `spacing` loses two seeds. A likely cause, not verified, is the 1/3 positive share with an unweighted loss, the class balance risk of section 4 of the spec. The benchmark does not test the opposite-strand CDS shortcut of the CNNProm negatives (F-129).
+- **Next (not authorized).** V1 with the loss weighted to a balanced class share, to see whether the collapses go.
+- **State.** No contract, dataset, gate, or run of a contract changed. No test partition was read.
 
 ## R-652 · 2026-12-05 · Motif-capsule prototype: d_out sweep of the class heads (pilot Y saturation hypothesis)
 
@@ -16460,6 +16485,13 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Reading.** For this prototype the saturation hypothesis does not explain T3 and the plain mean: with motif capsules as inputs both heads are driven to zero output, consistent with dilution of the single informative input among 176 (R-623), and d_out from 4 to 32 does not change that. Saturation is real but belongs to the content heads: C10's rare failure mode (3 of 20, no dependence on d_out here) and C8's usual one. This does not test pilot Y's finding on project data, where the inputs are primary capsules and the d_in-to-d_out ratio differs.
 - **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
 
+## R-653 · 2026-12-05 · Pilot U: host copy of the training rows kept for now
+
+- **Decision (project owner, 2026-12-05, "Mantenha por ora").** The release retention rule of `configs/modeling_pilot_u_v1_release_v1.yaml` deletes the host copy of the training rows after the readout (R-565) is logged, unless the owner decides otherwise. The owner keeps it for now.
+- **What stays on `homegpu01`.** In `/home/lauro/capsprom_runs/modeling_pilot_u_v1`, the six materialized training and fold-manifest files of the pilot R trio, among them the CNNProm *E. coli* training-partition rows under the R-558 extension, and the per-job checkpoints. No acquired RegulonDB file and no test row is there.
+- **Context updated.** The pilot U glossary row now reads "run" with the R-565 outcome, the status of `specs/oriented_rc_capsule_proposal.md` records the runner, release, run, and readout, and the registry entry `modeling-pilot-u-v1` notes the kept rows.
+- **State.** No contract, release, gate, dataset or split changed. Deletion waits for a later owner decision.
+
 ## R-654 · 2026-12-05 · Motif-capsule prototype: max-pose routing and shortcut class layers
 
 - **Request (project owner, in a forked side chat, 2026-12-05, "Sim, rodar a comparação", then "Sim, copiar e enviar para a sessão original").** Compare other class layers on the dilated motif layer of R-621; the side chat ran it and this session logs it.
@@ -16471,14 +16503,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Reference, the split test of R-621 (max over positions + linear): 0.993, 0.992, 0.964.
 - **Reading.** Selecting the strongest pose per motif type before routing removes the blocker, with the decision still made by capsule routing (3 of 3 seeds). With the shortcut, the built-in class layer classifies on its own after training, which it never did without it; the likely mechanism (not measured) is that the shortcut gives the early gradient through which the motif layer learns, as in hypothesis 3 of R-617, rather than a fix of the pooling. C10 fails in all three seeds here, against 9 of 10 in R-644; the runs differ in the motif-layer nonlinearity (`exp` here, the Hinton squash in R-644), so that difference is the first candidate cause, but it was not tested.
 - **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
-
-## R-653 · 2026-12-05 · Pilot U: host copy of the training rows kept for now
-
-- **Decision (project owner, 2026-12-05, "Mantenha por ora").** The release retention rule of `configs/modeling_pilot_u_v1_release_v1.yaml` deletes the host copy of the training rows after the readout (R-565) is logged, unless the owner decides otherwise. The owner keeps it for now.
-- **What stays on `homegpu01`.** In `/home/lauro/capsprom_runs/modeling_pilot_u_v1`, the six materialized training and fold-manifest files of the pilot R trio, among them the CNNProm *E. coli* training-partition rows under the R-558 extension, and the per-job checkpoints. No acquired RegulonDB file and no test row is there.
-- **Context updated.** The pilot U glossary row now reads "run" with the R-565 outcome, the status of `specs/oriented_rc_capsule_proposal.md` records the runner, release, run, and readout, and the registry entry `modeling-pilot-u-v1` notes the kept rows.
-- **State.** No contract, release, gate, dataset or split changed. Deletion waits for a later owner decision.
-- **Owner decision D1 (2026-12-05, "Esperar os readouts").** The best version of Tuned CapsProm is not frozen yet. It waits for the content-pooling stage 2 readout (R-641) and the capsule-dimension study readout (R-648 to R-650); the G3 refit v3 (R-635) stays the recommended candidate. D2 to D4 remain open.
 
 ## R-655 · 2026-12-05 · Cross-pilot comparison on the trio, the best version of Tuned CapsProm, and a promoter-grammar capsule proposal
 
@@ -16496,19 +16520,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Owner decision D1 (2026-12-05, "Esperar os readouts").** The best version of Tuned CapsProm is not frozen yet. It waits for the content-pooling stage 2 readout (R-641) and the capsule-dimension study readout (R-648 to R-650); the G3 refit v3 (R-635) stays the recommended candidate. D2 to D4 remain open.
 - **Addition (2026-12-05, owner request "Sim, adicione como seção 2.3 na proposta").** Section 2.3 of the proposal lists further G3 levers, none run: X1 seed ensemble and weight averaging; X2 shift augmentation of ±1 to 3 nt; X3 exponential first-layer activation; X4 a descriptive check of lock boundary contact; X5 label-noise handling on low-MCC sets (F-227, F-228); X6 cross-organism pretraining with per-dataset fine-tuning. It also lists the levers already tested and not to be repeated.
 - **State.** No contract, gate, release, code, dataset, or split changed. No test partition was read.
-
-## R-657 · 2026-12-05 · Alternatives to the squash function: references checked
-
-- **Request (project owner, 2026-12-05, "verifique essas referências na web"; "registre essas referências").** Check the literature on capsule activations other than the Sabour et al. (2017) squash, and record the references.
-- **Checked against the primary sources (arXiv, NeurIPS, ICLR, the authors' code).**
-  - *Exponential squash.* `(1 − 1/e^{‖s‖}) · s/‖s‖` was proposed by Xi, Bing and Jin (2017, arXiv:1712.03480, section 3, "in place of the squash function"), who report it performed far below their baseline on CIFAR-10 in a model that also changed other components. Efficient-CapsNet (Mazzia et al. 2021, Eq. 2) adopts it and cites Xi et al. Pilot Q arm Q4 (`exp_squash`) tests this form: credit Xi et al. for it and Mazzia et al. for adopting it.
-  - *Matrix capsules with EM routing* (Hinton et al. 2018): a logistic presence unit and a 4×4 pose per capsule; no squash.
-  - *Self-routing* (Hahn et al. 2019, NeurIPS): no squash in the self-routing path. Read from the authors' code (github.com/coder3000/SR-CapsNet; the paper PDF was not readable): the parent activation is `a_j = Σ_i a_i r_ij / Σ_i a_i` with `r = softmax(W2·pose + b2)` over classes, so the class activations sum to one; the last layer has `pose_out=False`; every model returns `log(a)`; the loss is `NLLLoss`; the prediction is `argmax`. The SR path has no epsilon before the `log`.
-  - *Stacked capsule autoencoders* (Kosiorek et al. 2019, NeurIPS): explicit presence probabilities separate from poses; unsupervised, so a conceptual reference only.
-  - *Inverted dot-product attention routing* (Tsai et al. 2020, ICLR): no squash; `p_j = LayerNorm(Σ_i r_ij v_ij)`; a linear classifier on the class-capsule pose with cross-entropy (margin and spread losses were not better); adding capsule activations hurt in their ablation.
-- **Recorded.** `docs/thesis/references.bib`: new entries `xi2017capsule`, `hahn2019self`, `kosiorek2019stacked`, `tsai2020capsules`; `sabour2017dynamic`, `hinton2018matrix` and `mazzia2021efficient` were already there.
-- **Implication (no decision).** Replacing the squash curve alone keeps the length readout and the margin loss (pilot Q arm Q4). A separate presence scalar or a LayerNorm pose readout also changes the loss and the class head, and so needs a new versioned contract.
-- **State.** No contract, gate, release, code, dataset, or split changed. Nothing was trained.
 
 ## R-656 · 2026-12-05 · Pilot V: contract drafted
 
@@ -16529,6 +16540,19 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Not yet.** The exclusion lists, the runner and its tests, the contract test, the extension of the RegulonDB permission (R-558) to pilot V, and the release.
 - **State.** No dataset, split, gate, or run changed. Nothing was trained.
 
+## R-657 · 2026-12-05 · Alternatives to the squash function: references checked
+
+- **Request (project owner, 2026-12-05, "verifique essas referências na web"; "registre essas referências").** Check the literature on capsule activations other than the Sabour et al. (2017) squash, and record the references.
+- **Checked against the primary sources (arXiv, NeurIPS, ICLR, the authors' code).**
+  - *Exponential squash.* `(1 − 1/e^{‖s‖}) · s/‖s‖` was proposed by Xi, Bing and Jin (2017, arXiv:1712.03480, section 3, "in place of the squash function"), who report it performed far below their baseline on CIFAR-10 in a model that also changed other components. Efficient-CapsNet (Mazzia et al. 2021, Eq. 2) adopts it and cites Xi et al. Pilot Q arm Q4 (`exp_squash`) tests this form: credit Xi et al. for it and Mazzia et al. for adopting it.
+  - *Matrix capsules with EM routing* (Hinton et al. 2018): a logistic presence unit and a 4×4 pose per capsule; no squash.
+  - *Self-routing* (Hahn et al. 2019, NeurIPS): no squash in the self-routing path. Read from the authors' code (github.com/coder3000/SR-CapsNet; the paper PDF was not readable): the parent activation is `a_j = Σ_i a_i r_ij / Σ_i a_i` with `r = softmax(W2·pose + b2)` over classes, so the class activations sum to one; the last layer has `pose_out=False`; every model returns `log(a)`; the loss is `NLLLoss`; the prediction is `argmax`. The SR path has no epsilon before the `log`.
+  - *Stacked capsule autoencoders* (Kosiorek et al. 2019, NeurIPS): explicit presence probabilities separate from poses; unsupervised, so a conceptual reference only.
+  - *Inverted dot-product attention routing* (Tsai et al. 2020, ICLR): no squash; `p_j = LayerNorm(Σ_i r_ij v_ij)`; a linear classifier on the class-capsule pose with cross-entropy (margin and spread losses were not better); adding capsule activations hurt in their ablation.
+- **Recorded.** `docs/thesis/references.bib`: new entries `xi2017capsule`, `hahn2019self`, `kosiorek2019stacked`, `tsai2020capsules`; `sabour2017dynamic`, `hinton2018matrix` and `mazzia2021efficient` were already there.
+- **Implication (no decision).** Replacing the squash curve alone keeps the length readout and the margin loss (pilot Q arm Q4). A separate presence scalar or a LayerNorm pose readout also changes the loss and the class head, and so needs a new versioned contract.
+- **State.** No contract, gate, release, code, dataset, or split changed. Nothing was trained.
+
 ## R-658 · 2026-12-05 · Pilot V: owner answers to the contract questions
 
 - **Decision (project owner, 2026-12-05, "Aceito as cinco").** The five recommendations of R-656 for `configs/modeling_pilot_v_v1.yaml` are adopted and recorded in its `owner_answers` block (SHA-256 now `73b57c43…`):
@@ -16539,16 +16563,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   5. *Host.* homegpu01.
 - **Still open.** Contract approval, the exclusion lists, the runner and its tests, the contract test, the RegulonDB extension (R-558) to pilot V, and the release.
 - **State.** No dataset, split, gate, or run changed.
-
-## R-660 · 2026-12-05 · Pilot V: contract approved
-
-- **Decision (project owner, 2026-12-05, "Aprovo").** `configs/modeling_pilot_v_v1.yaml` is approved with the answers of R-658: status `design_approved_execution_blocked`, `owner_contract_approval` true, `training_enabled` and `test_evaluation_enabled` false. SHA-256 `78591167235913562aea0b6820dc1e3cee80ddfd2c801678aec81a7ef8618a3c`; from here the file is a fixed contract, and a change needs a new version.
-- **Next, none authorized.**
-  - the divergent-TSS exclusion lists and their provenance note;
-  - the runner, with the augmentation, the loss weighting, the reuse and its equivalence check, and its tests, plus the contract test;
-  - the extension of the RegulonDB permission (R-558) to pilot V;
-  - the homegpu01 release.
-- **State.** No dataset, split, release, or run changed. Nothing was trained.
 
 ## R-659 · 2026-12-05 · Seed-ensemble readout of the G3 refit inner folds (lever X1): contract draft and code
 
@@ -16562,6 +16576,16 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Code.** `src/capsprom/g3_seed_ensemble.py` (loader and pins, gate, fold rows with the hash checks of `ReconFit`, checkpoint predictor, resumable run, report) and `scripts/run_g3_seed_ensemble.py` (`run`, `readout`). `tests/test_g3_seed_ensemble.py`: pins and closed gates (skips where the v2 pins are absent, as on bioserver04), the k-ensemble arithmetic with the tie rule, a run with a stub predictor (resume, hash refusal, reproduction check), and the reading. Locally 4 passed; `make check-remote` on bioserver04: 1,355 passed, 49 skipped.
 - **Pending.** The owner's approval; a bounded release for bioserver03 that opens `scoring_enabled` alone, with a dry check that the plan and checkpoints match their pins; then the run and the readout.
 - **State.** No dataset, split, model, or run changed. No test partition was read.
+
+## R-660 · 2026-12-05 · Pilot V: contract approved
+
+- **Decision (project owner, 2026-12-05, "Aprovo").** `configs/modeling_pilot_v_v1.yaml` is approved with the answers of R-658: status `design_approved_execution_blocked`, `owner_contract_approval` true, `training_enabled` and `test_evaluation_enabled` false. SHA-256 `78591167235913562aea0b6820dc1e3cee80ddfd2c801678aec81a7ef8618a3c`; from here the file is a fixed contract, and a change needs a new version.
+- **Next, none authorized.**
+  - the divergent-TSS exclusion lists and their provenance note;
+  - the runner, with the augmentation, the loss weighting, the reuse and its equivalence check, and its tests, plus the contract test;
+  - the extension of the RegulonDB permission (R-558) to pilot V;
+  - the homegpu01 release.
+- **State.** No dataset, split, release, or run changed. Nothing was trained.
 
 ## R-661 · 2026-12-05 · Seed-ensemble readout (lever X1): contract approved, bioserver03 release authorized
 
@@ -16578,32 +16602,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Added.** `specs/capsprom_consolidation_and_promoter_capsules_proposal.md` section 3.4: arm PG2p, PG2 with a scalar presence `sigmoid(w·h + b)` per motif capsule and an unsquashed pose, votes weighted by presence (as in EM routing and stacked capsule autoencoders). The class layer stays C10, so PG2p − PG2 isolates the presence form. It runs beside PG2 in the synthetic stage under the same gate. Presence saturation is logged with the stability kit (R-636). Section 5 lists Kosiorek et al. 2019, Hahn et al. 2019 and Tsai et al. 2020. The glossary PGCaps entry names PG2p.
 - **Reasoning.** In PG2 the squash rescales the TSS offset that the pose-agreement layer reads. The exponential squash of pilot Q arm Q4 is more sensitive near zero but reaches length 0.95 at norm ≈ 3.0, against ≈ 4.36 for the Sabour squash, so it does not address the saturation of R-636. A linear readout of an unconstrained pose (Tsai et al.) would weaken the E4 contrast, so the class layer is not changed.
 - **State.** Proposal only; nothing approved, versioned, or run. No contract, gate, release, code, dataset, or split changed. No test partition was read.
-
-## R-665 · 2026-12-05 · PGCaps synthetic stage: contract drafted (PG1, PG2, PG2p)
-
-- **Request (project owner, 2026-12-05, "redija o contrato do PG2p na etapa sintética").** Draft the contract of the scalar-presence variant PG2p (R-662) at the synthetic stage of the PGCaps proposal.
-- **Draft.** `configs/pgcaps_synthetic_stage_v1.yaml` (SHA-256 `ff3d8b8f…`), status `draft_execution_blocked`, every gate closed. PG2p − PG2 needs PG2, and PG2's gate is read against PG1, so the contract has three arms:
-  - *PG1.* The R-644 model: dilated motif layer (window 9, dilation 4, 4 types) with the C10 head, Sabour squash, Adam 0.01, batch 128, 60 fixed epochs, BCE.
-  - *PG2.* PG1 with the pose-agreement layer: motif capsules vote for a TSS position `x_q + Δ_m` with a Gaussian kernel of learned width σ_m ≥ 1 nt; presence is the squashed length; the TSS estimate is the longest promoter capsule.
-  - *PG2p.* PG2 with a sigmoid presence and a LayerNorm pose per motif capsule.
-  - *Generator v2 (new code).* σ70-like boxes with 0.1 mutation per base; a known TSS 7 nt after the −10 box; negatives in equal thirds (wrong spacer, one box, background); lone decoy boxes in 0.3 of rows; 3,000 training and 1,000 validation rows (seeds 1 and 2).
-  - *Run.* Seeds 0 to 9, 30 fits, CPU on bioserver04; the epoch-60 model is read, so nothing is selected on the validation set. No project data.
-  - *Gate per arm (proposal 3.5 made exact).* Collapse in at most 1 of 10 seeds; median seed-paired MCC against PG1 at least +0.01, or at least −0.01 when PG1's median is 0.97 or more; median within-2-nt TSS share at least 0.80. A passing arm is eligible for the trio pilot; if both pass, PG2p − PG2 is descriptive and the owner chooses.
-- **Open questions (in the contract).** 1. D3 is still open; approving this contract would start Proposal B at the synthetic stage only. 2. PG2p pose normalization (LayerNorm recommended). 3. Generator difficulty. 4. Gate thresholds. 5. Stability kit (saturation logged, no SB2, recommended). 6. PG0 left out (recommended).
-- **Not yet.** Generator v2, the pose-agreement layer, the PG2p presence, the runner, unit tests, the contract test.
-- **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
-
-## R-666 · 2026-12-05 · PGCaps synthetic stage: owner answers to the contract questions; D3 taken
-
-- **Decision (project owner, 2026-12-05, "responda as perguntas abertas do contrato com as recomendações").** The six recommendations of R-665 for `configs/pgcaps_synthetic_stage_v1.yaml` are adopted and recorded in its `owner_answers` block (SHA-256 now `95ac64c5…`):
-  1. *D3.* Proposal B starts at the synthetic stage only (CPU, 30 fits, no project data). The trio pilot and later stages need their own decision. Recorded in the proposal's status and section 4.
-  2. *PG2p pose.* LayerNorm on the unsquashed pose (Tsai et al. 2020).
-  3. *Generator.* Mutation 0.1 per box base, negatives in equal thirds (wrong spacer, one box, background), decoys in 0.3 of rows.
-  4. *Gate.* As written: collapse in at most 1 of 10 seeds; median paired MCC against PG1 at least +0.01, or at least −0.01 when PG1's median is 0.97 or more; median within-2-nt TSS share at least 0.80.
-  5. *Stability kit.* Saturation logged; no learned class bias (SB2), so PG1 stays the R-644 model.
-  6. *PG0.* Not in this stage.
-- **Still open.** Contract approval; generator v2, the pose-agreement layer, the PG2p presence, the runner, unit tests, and the contract test.
-- **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
 
 ## R-663 · 2026-12-05 · Pilot V: divergent-TSS exclusion lists built
 
@@ -16628,6 +16626,40 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Validation.** `make check-remote` (bioserver04): 1,358 passed, 49 skipped. The build itself ran on the workstation, where the canonical tables and coordinate loci are.
 - **State.** No contract, dataset, split, gate, or run changed. The runner, its tests, the contract test, the RegulonDB extension (R-558) and the release are still to do.
 
+## R-665 · 2026-12-05 · PGCaps synthetic stage: contract drafted (PG1, PG2, PG2p)
+
+- **Request (project owner, 2026-12-05, "redija o contrato do PG2p na etapa sintética").** Draft the contract of the scalar-presence variant PG2p (R-662) at the synthetic stage of the PGCaps proposal.
+- **Draft.** `configs/pgcaps_synthetic_stage_v1.yaml` (SHA-256 `ff3d8b8f…`), status `draft_execution_blocked`, every gate closed. PG2p − PG2 needs PG2, and PG2's gate is read against PG1, so the contract has three arms:
+  - *PG1.* The R-644 model: dilated motif layer (window 9, dilation 4, 4 types) with the C10 head, Sabour squash, Adam 0.01, batch 128, 60 fixed epochs, BCE.
+  - *PG2.* PG1 with the pose-agreement layer: motif capsules vote for a TSS position `x_q + Δ_m` with a Gaussian kernel of learned width σ_m ≥ 1 nt; presence is the squashed length; the TSS estimate is the longest promoter capsule.
+  - *PG2p.* PG2 with a sigmoid presence and a LayerNorm pose per motif capsule.
+  - *Generator v2 (new code).* σ70-like boxes with 0.1 mutation per base; a known TSS 7 nt after the −10 box; negatives in equal thirds (wrong spacer, one box, background); lone decoy boxes in 0.3 of rows; 3,000 training and 1,000 validation rows (seeds 1 and 2).
+  - *Run.* Seeds 0 to 9, 30 fits, CPU on bioserver04; the epoch-60 model is read, so nothing is selected on the validation set. No project data.
+  - *Gate per arm (proposal 3.5 made exact).* Collapse in at most 1 of 10 seeds; median seed-paired MCC against PG1 at least +0.01, or at least −0.01 when PG1's median is 0.97 or more; median within-2-nt TSS share at least 0.80. A passing arm is eligible for the trio pilot; if both pass, PG2p − PG2 is descriptive and the owner chooses.
+- **Open questions (in the contract).** 1. D3 is still open; approving this contract would start Proposal B at the synthetic stage only. 2. PG2p pose normalization (LayerNorm recommended). 3. Generator difficulty. 4. Gate thresholds. 5. Stability kit (saturation logged, no SB2, recommended). 6. PG0 left out (recommended).
+- **Not yet.** Generator v2, the pose-agreement layer, the PG2p presence, the runner, unit tests, the contract test.
+- **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
+
+## R-664 · 2026-12-05 · Seed-ensemble readout (lever X1): launched on bioserver03
+
+- **Request (project owner, 2026-12-05, "Aprovo e autorizo").** The run authorized in R-661.
+- **Transfer.** Commit `69660ec` (contract, release, code, tests; R-659, R-661) as an LF git archive (`4d791b38…`) to the new run folder `/mnt/nupeb/dprom/g3_seed_ensemble_readout_v1`; 1,236 files verified by SHA-256 on the host (`logs/snapshot_files.sha256`). The v2 run folder is read through symbolic links (`data/interim/prokaryotic_orig_common_training_v2`, `outputs/capsprom_g3_local_final_v2`) and is not written; the two pilot readouts the v2 contract pins were copied and match (`df0633e7…`, `04ebc213…`).
+- **Dry check (`logs/dry_check.py`).** The loader passes with every pin and the plan `467ba21f…`; scoring is refused without the release and opened by it (`b2954c63…`); the 50 checkpoints of the first dataset (CDBProm *Anabaena*) match their plan hashes; the recomputed MCC of seed 13, fold 0 equals the plan's best validation MCC exactly (0.8659320380).
+- **Launch.** `run_x1.sh` (`be328352…`, run then readout, exit code written atomically) started with setsid nohup at 2026-12-05T23:01Z, PID 23051, CPU only with 8 threads; the GPU stays with content-pooling stage 2. Boot-time resume row added; registry entry `g3-seed-ensemble-readout-v1` in `manifests/remote_jobs.json`. 29 of 36 datasets were scored by 23:13Z.
+- **State.** No dataset, split, model, or contract changed. No test partition was read.
+
+## R-666 · 2026-12-05 · PGCaps synthetic stage: owner answers to the contract questions; D3 taken
+
+- **Decision (project owner, 2026-12-05, "responda as perguntas abertas do contrato com as recomendações").** The six recommendations of R-665 for `configs/pgcaps_synthetic_stage_v1.yaml` are adopted and recorded in its `owner_answers` block (SHA-256 now `95ac64c5…`):
+  1. *D3.* Proposal B starts at the synthetic stage only (CPU, 30 fits, no project data). The trio pilot and later stages need their own decision. Recorded in the proposal's status and section 4.
+  2. *PG2p pose.* LayerNorm on the unsquashed pose (Tsai et al. 2020).
+  3. *Generator.* Mutation 0.1 per box base, negatives in equal thirds (wrong spacer, one box, background), decoys in 0.3 of rows.
+  4. *Gate.* As written: collapse in at most 1 of 10 seeds; median paired MCC against PG1 at least +0.01, or at least −0.01 when PG1's median is 0.97 or more; median within-2-nt TSS share at least 0.80.
+  5. *Stability kit.* Saturation logged; no learned class bias (SB2), so PG1 stays the R-644 model.
+  6. *PG0.* Not in this stage.
+- **Still open.** Contract approval; generator v2, the pose-agreement layer, the PG2p presence, the runner, unit tests, and the contract test.
+- **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
+
 ## R-667 · 2026-12-05 · PGCaps synthetic stage: contract approved
 
 - **Decision (project owner, 2026-12-05, "Aprovo o contrato").** `configs/pgcaps_synthetic_stage_v1.yaml` is approved with the answers of R-666: status `design_approved_execution_blocked`, design gate open, code and execution gates closed. SHA-256 `80854507bc5b473328c3c5b9e56d31a7c8c420bd647211b33f29d6b796a65e6f`; from here the file is a fixed contract, and a change needs a new version.
@@ -16644,28 +16676,13 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** Run folders, data copies and dry checks for the T0 search (R-646) and this stage on bioserver03, then a host-side chain script: wait for `sparse-content-stage2-v1`, run the T0 search, then this stage, each with its exit code and registry entry.
 - **State.** No dataset, split, model, or contract changed. Nothing was trained. No test partition was read.
 
-## R-671 · 2026-12-05 · bioserver03 GPU queue: T0 search and G3 refit v3 epoch stage ready behind stage 2
+## R-669 · 2026-12-05 · Motif-capsule prototype: top-k pose pooling before class routing
 
-- **Request (project owner, 2026-12-05, "Finalize todas as pendências para deixar todos os jobs prontos para serem executados em bioserver03 um após o outro, sem ter que acionar do notebook"; "Autorizo, coloque o G3 v3 na fila depois da T0", R-668).**
-- **T0 capsule-dimension search (release R-646, `eae8970e…`).** The run folder `/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1` was already prepared at `cc45e8a` (snapshot hashes, the six training files copied from the G3 study folder, CPU dry check passed, launcher `run_py.sh` `0d4bf897…`). The GPU part of the dry check could not run while stage 2 holds the RTX 3060, so `logs/gpu_check_t0.py` (`d4fa94d8…`) runs it right before the start: CUDA sees the RTX 3060, and one forward and backward pass at the four d_in × d_out corners at the largest N (480 filters, kernel 9, primary kernel 7, stride 1, 43 channels) and batch 64 records its peak memory in `logs/dry_check_gpu.txt`; a peak above 90% of the card stops the queue.
-- **G3 refit v3 epoch stage (release R-640/R-668, `d33d5fa9…` as LF).** New run folder `/mnt/nupeb/dprom/capsprom_g3_local_final_v3`:
-  - code `1e294b7` as an LF git archive (`4b1eb08b…`), 1,241 files hashed in `snapshot.sha256`;
-  - the 72 contract-v2 training files and fold manifests and the 36 search ledgers copied from the v2 run folder and verified against its `copied.sha256`; no test file;
-  - the three pinned readouts copied and matched: stem normalization `df0633e7…` and F1 rate `04ebc213…` from the v2 folder, symmetry `5df7a9b9…` sent from the workstation (it was not on the host);
-  - dry check (`logs/dry_check.txt`): `load_final_stage` passes with the ledgers checked, the release opens `epoch_selection_enabled`, and the command without `--release` is refused;
-  - launcher `run_g3v3_epochs.sh` (`7cd2e0ad…`), exit code atomically to `logs/exit_code_epochs`.
-- **Chain.** `/mnt/nupeb/dprom/ops/chain_b3.sh` (`2c402f4c…`), started with setsid nohup at 2026-12-05T23:34:56Z, PID 25676, log `ops/chain_b3.log`. It waits for `sparse-content-stage2-v1` to write exit code zero, runs the T0 GPU check, starts the T0 search when no process holds the GPU, waits for its exit code zero, then starts the G3 v3 epoch stage. Each job gets its boot-time resume row when started; a step whose process is already running after a reboot is waited for, not started twice. Any non-zero exit stops the queue and is left for the owner (R-121 rule 1). The chain has its own resume row (`chain-b3`, backup `resume_jobs.tsv.bak-chain-b3`).
-- **Registry.** Two entries with status `queued` (`efficient-capsprom-dimension-study-v1`, `capsprom-g3-local-final-v3-epochs`); start time and PID are filled when the chain starts each job.
-- **Expected timing, rough.** Stage 2 ends about 01:00Z on 2026-12-06; T0 search 6 to 12 h; G3 v3 epoch stage 12 to 15 h.
-- **State.** No dataset, split, model, or contract changed. Nothing was trained. No test partition was read. Readouts, returns, and the stage-2 content and decide steps stay with their sessions.
-
-## R-664 · 2026-12-05 · Seed-ensemble readout (lever X1): launched on bioserver03
-
-- **Request (project owner, 2026-12-05, "Aprovo e autorizo").** The run authorized in R-661.
-- **Transfer.** Commit `69660ec` (contract, release, code, tests; R-659, R-661) as an LF git archive (`4d791b38…`) to the new run folder `/mnt/nupeb/dprom/g3_seed_ensemble_readout_v1`; 1,236 files verified by SHA-256 on the host (`logs/snapshot_files.sha256`). The v2 run folder is read through symbolic links (`data/interim/prokaryotic_orig_common_training_v2`, `outputs/capsprom_g3_local_final_v2`) and is not written; the two pilot readouts the v2 contract pins were copied and match (`df0633e7…`, `04ebc213…`).
-- **Dry check (`logs/dry_check.py`).** The loader passes with every pin and the plan `467ba21f…`; scoring is refused without the release and opened by it (`b2954c63…`); the 50 checkpoints of the first dataset (CDBProm *Anabaena*) match their plan hashes; the recomputed MCC of seed 13, fold 0 equals the plan's best validation MCC exactly (0.8659320380).
-- **Launch.** `run_x1.sh` (`be328352…`, run then readout, exit code written atomically) started with setsid nohup at 2026-12-05T23:01Z, PID 23051, CPU only with 8 threads; the GPU stays with content-pooling stage 2. Boot-time resume row added; registry entry `g3-seed-ensemble-readout-v1` in `manifests/remote_jobs.json`. 29 of 36 datasets were scored by 23:13Z.
-- **State.** No dataset, split, model, or contract changed. No test partition was read.
+- **Request (project owner, in a forked side chat, 2026-12-05, "Testar top-k da pose no lugar do máximo", then "Sim, enviar para a sessão original").** Follow-up of the max-pose class layer of R-654; the side chat ran it and this session logs it.
+- **Run.** The max-pose arm of R-654 (window 9, dilation 4, `nonlinearity="exp"`, softmax, no position factor; synthetic spacing benchmark of R-346; seeds 0 to 2, 15 epochs, Adam 0.01; workstation CPU in WSL) with the k longest poses of each motif type in place of the longest one; the 4k poses route (3 iterations) to the 2 class capsules, with one vote matrix per motif type shared over its k poses, so the parameter count does not depend on k. Script and results: `outputs/motif_spacing_benchmark_v1/diagnosis/topk.py` (SHA-256 `8008d309…`) and `topk.jsonl` (not committed).
+- **Validation accuracy (seeds 0, 1, 2).** k = 1 (R-654): 0.981, 0.991, 0.985. k = 2: 0.976, 0.988, 0.968. k = 4: 0.500, 0.498, 0.500. k = 8: 0.500, 0.500, 0.500.
+- **Reading (not measured).** The planted pair sits at one or two positions per row; from k = 4 on, background poses enter routing with the same starting coupling and dilute the signal, so training never leaves chance. The drop is abrupt, not gradual, like the collapse of R-617, and matches the dilution reading of R-623 and R-652. Selection has to be very sparse on this task (k ≤ 2); the right k on real promoters may differ. Not tested: k = 3, top-4 with the shortcut of R-654, poses weighted by their length.
+- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
 
 ## R-670 · 2026-12-05 · Seed-ensemble readout (lever X1): stability only; the gain sits on the low-MCC iPro-MP sets
 
@@ -16687,6 +16704,21 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Against the best single seed of each dataset (a selected value), the 10-seed ensemble is a median −0.002, above it in 14 of 36.
 - **What follows.** X1 does not raise the G3 lock overall; the gain is within δ except on noisy-label sets. A seed ensemble at the test stage would be a stability and noise-averaging choice, not an MCC gain, and needs its own final-fit contract if wanted. The concentration on the F-227 sets supports lever X5 (label noise) as the larger opportunity.
 - **State.** No contract, dataset, split, or model changed. No test partition was read.
+
+## R-671 · 2026-12-05 · bioserver03 GPU queue: T0 search and G3 refit v3 epoch stage ready behind stage 2
+
+- **Request (project owner, 2026-12-05, "Finalize todas as pendências para deixar todos os jobs prontos para serem executados em bioserver03 um após o outro, sem ter que acionar do notebook"; "Autorizo, coloque o G3 v3 na fila depois da T0", R-668).**
+- **T0 capsule-dimension search (release R-646, `eae8970e…`).** The run folder `/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1` was already prepared at `cc45e8a` (snapshot hashes, the six training files copied from the G3 study folder, CPU dry check passed, launcher `run_py.sh` `0d4bf897…`). The GPU part of the dry check could not run while stage 2 holds the RTX 3060, so `logs/gpu_check_t0.py` (`d4fa94d8…`) runs it right before the start: CUDA sees the RTX 3060, and one forward and backward pass at the four d_in × d_out corners at the largest N (480 filters, kernel 9, primary kernel 7, stride 1, 43 channels) and batch 64 records its peak memory in `logs/dry_check_gpu.txt`; a peak above 90% of the card stops the queue.
+- **G3 refit v3 epoch stage (release R-640/R-668, `d33d5fa9…` as LF).** New run folder `/mnt/nupeb/dprom/capsprom_g3_local_final_v3`:
+  - code `1e294b7` as an LF git archive (`4b1eb08b…`), 1,241 files hashed in `snapshot.sha256`;
+  - the 72 contract-v2 training files and fold manifests and the 36 search ledgers copied from the v2 run folder and verified against its `copied.sha256`; no test file;
+  - the three pinned readouts copied and matched: stem normalization `df0633e7…` and F1 rate `04ebc213…` from the v2 folder, symmetry `5df7a9b9…` sent from the workstation (it was not on the host);
+  - dry check (`logs/dry_check.txt`): `load_final_stage` passes with the ledgers checked, the release opens `epoch_selection_enabled`, and the command without `--release` is refused;
+  - launcher `run_g3v3_epochs.sh` (`7cd2e0ad…`), exit code atomically to `logs/exit_code_epochs`.
+- **Chain.** `/mnt/nupeb/dprom/ops/chain_b3.sh` (`2c402f4c…`), started with setsid nohup at 2026-12-05T23:34:56Z, PID 25676, log `ops/chain_b3.log`. It waits for `sparse-content-stage2-v1` to write exit code zero, runs the T0 GPU check, starts the T0 search when no process holds the GPU, waits for its exit code zero, then starts the G3 v3 epoch stage. Each job gets its boot-time resume row when started; a step whose process is already running after a reboot is waited for, not started twice. Any non-zero exit stops the queue and is left for the owner (R-121 rule 1). The chain has its own resume row (`chain-b3`, backup `resume_jobs.tsv.bak-chain-b3`).
+- **Registry.** Two entries with status `queued` (`efficient-capsprom-dimension-study-v1`, `capsprom-g3-local-final-v3-epochs`); start time and PID are filled when the chain starts each job.
+- **Expected timing, rough.** Stage 2 ends about 01:00Z on 2026-12-06; T0 search 6 to 12 h; G3 v3 epoch stage 12 to 15 h.
+- **State.** No dataset, split, model, or contract changed. Nothing was trained. No test partition was read. Readouts, returns, and the stage-2 content and decide steps stay with their sessions.
 
 ## R-672 · 2026-12-05 · Pilot V: runner, engine weight, and tests
 
@@ -16746,7 +16778,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Added.** `specs/capsprom_consolidation_and_promoter_capsules_proposal.md` section 3.7: a max shortcut from the start (R-654), sparse presence before the vote sum (R-669, R-652), a bounded class gain (R-652), pairwise agreement between motif types, wide-σ and spread-Δ initialization, a PG2 arm without C10, PG0 and the max-pose routing arm (R-654) in the synthetic stage, PG3 fixed after the fair comparison of class layers, generator sub-tasks, the TSS share on decoy rows, the seed count of the collapse gate, and notes for project data. First candidates: the shortcut, sparse presence, and pairwise agreement.
 - **State.** Suggestions only; nothing adopted or tested. The approved synthetic-stage contract `configs/pgcaps_synthetic_stage_v1.yaml` is unchanged; adopting any item needs a new version. No code, dataset, split, gate, or run changed.
 
-
 ## R-677 · 2026-12-05 · PGCaps synthetic stage: generator v2, PG2 and PG2p, runner, and tests
 
 - **Request (project owner, 2026-12-05, "Sim, comece aqui").** Write the code that the code gate of `configs/pgcaps_synthetic_stage_v1.yaml` (approved R-667) lists.
@@ -16795,12 +16826,17 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   The launch gets its own entry.
 - **State.** No run yet. The test step stays closed.
 
-## R-683 · 2026-12-05 · PGCaps synthetic stage: code gate passed, release authorized, run launched on bioserver04
+## R-684 · 2026-12-05 · Label-noise pilot (pilot Z): owner answers, engine loss options, runner, and draft contract
 
-- **Decision (project owner, 2026-12-05, "Abra o gate de código e rode no bioserver04").** The code gate of `configs/pgcaps_synthetic_stage_v1.yaml` (approved R-667) is passed and the 30 fits are authorized. The contract stays as approved; the opening is recorded in `configs/pgcaps_synthetic_stage_v1_release_v1.yaml`, which opens `training_enabled` alone, on bioserver04, CPU only.
-- **Code added for the release.** `run` now refuses unless a release opens `training_enabled` for the approved contract hash (the shared `recon_global.check_release`), and records the release hash in the plan; `prepare` takes the archived commit (`--code-commit`), since bioserver04 gets the code by `git archive`. A test checks the three refusals. `make check-remote`: 1,390 passed, 55 skipped.
-- **Launch.** The host was shared at launch (load about 37 on 16 threads: ten `fair.py` fits of another session and five other workers), so the release sets 6 workers at nice 10, one thread each. Run folder `/mnt/data/dprom/pgcaps_synthetic_stage_v1/`.
-- **State.** Synthetic data only; no project dataset, split, or test row is read.
+- **Owner answers (project owner, 2026-12-05, "Aceito as cinco").** D1 to D5 of `specs/label_noise_pilot_proposal.md` section 8 (R-675) take their recommended options: arms Z1, Z2, Z3; the four noisy and three clean iPro-MP sets of F-227; Z0 reused from the G3 refit v2 inner folds with the one-job equivalence check; seeds 13, 29, 42; bioserver03 after the G3 refit v3 epoch stage. Status lines of the proposal updated.
+- **Engine.** `src/capsprom/neural_training.py`: `label_smoothing`, `trim_fraction`, `trim_start_epoch`, `intergenic_negative_weight`, each absent from the state contract when off, so earlier state hashes (the queued G3 refit v3 runs, pilot V) stay valid. When any is on, training batches go through `_robust_capsule_loss`: training label 2 marks an intergenic negative (y = 0, weight w); smoothing mixes in the flipped-label margin loss; trimming zeroes the weights of the floor(r · n) highest per-row losses (detached ranking), from `trim_start_epoch` (`_epoch_config`, also in the fixed-epoch loop). Validation keeps the default loss and labels. The options need `reconstruction_weight` 0 and no `negative_class_weight`. `models/capsprom.py`: `margin_loss_rows`, the per-row loss of `margin_loss`, which now calls it (same operations).
+- **Runner.** `src/capsprom/modeling_pilot_z.py` and `scripts/run_modeling_pilot_z.py` (prepare, run, decide, diagnose): each fold job is the v2 inner fit (`ReconFit` with `training_adjust` of the v2 contract) plus the arm's engine fields; Z3 recodes intergenic training negatives through `ReconFit.prepare_train` from the training file's `negative_family`. `run` reruns the Z0 check job first and stops unless best epoch and validation MCC match the v2 plan within 1e-12; the plan is rewritten atomically after each fold job. `decide` reads Z0 from the pinned v2 plan; `diagnose` gives positive recall and the CDS and intergenic false-positive rates from each fold's best checkpoint on its validation rows. `g3_seed_ensemble.checkpoint_predictor` now takes the final-fit stage (its caller updated); the X1 readout is unchanged.
+- **Contract.** `configs/modeling_pilot_z_v1.yaml`, version 0.1.0, drafted, awaiting approval; `training_enabled` and `test_evaluation_enabled` false. Pins the v2 contract (`74189055…`) and the returned v2 plan (`467ba21f…`).
+- **Tests.** `tests/test_modeling_pilot_z.py` (10 tests): fields absent when off and checked, the loss formula per arm on fixed scores, validation unchanged, a one-epoch fit with label-2 training rows, intergenic recoding, family rates, the contract pins and engine configs per arm, a fake run (check first, resume, 315 jobs, decide), and the stop on a failed check.
+- **Checks.** `make check-remote` on bioserver04: 1,389 passed, 55 skipped (the three pilot Z tests that need the git-ignored v2 plan skip there; they passed on the workstation with the returned plan, together with the pilot V and seed-ensemble tests, 23 passed).
+- **Not done.** Late starts are not in `decide` (the proposal lists them as descriptive). Fit time was not measured.
+- **Test-file contact.** While checking the `negative_family` column, a shell loop over the iPro-MP 01 data folder also printed the header, the first row, and the label-by-family counts of its test file (positive 222, CDS 214, intergenic 230). No model, score, or choice used it; the pilot reads training files only.
+- **State.** No dataset, split, gate, release, or run changed.
 
 ## R-681 · 2026-12-05 · Pilot V: launch on homegpu01 and an infrastructure failure
 
@@ -16834,17 +16870,12 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Check.** By 00:02 UTC, 12 of 150 fold jobs had completed, including C. pneumoniae folds 1 and 4, which hold the one-row batches.
 - **State.** Running; registry entry `modeling-pilot-v-v1` updated. The readout gets its own entry.
 
-## R-684 · 2026-12-05 · Label-noise pilot (pilot Z): owner answers, engine loss options, runner, and draft contract
+## R-683 · 2026-12-05 · PGCaps synthetic stage: code gate passed, release authorized, run launched on bioserver04
 
-- **Owner answers (project owner, 2026-12-05, "Aceito as cinco").** D1 to D5 of `specs/label_noise_pilot_proposal.md` section 8 (R-675) take their recommended options: arms Z1, Z2, Z3; the four noisy and three clean iPro-MP sets of F-227; Z0 reused from the G3 refit v2 inner folds with the one-job equivalence check; seeds 13, 29, 42; bioserver03 after the G3 refit v3 epoch stage. Status lines of the proposal updated.
-- **Engine.** `src/capsprom/neural_training.py`: `label_smoothing`, `trim_fraction`, `trim_start_epoch`, `intergenic_negative_weight`, each absent from the state contract when off, so earlier state hashes (the queued G3 refit v3 runs, pilot V) stay valid. When any is on, training batches go through `_robust_capsule_loss`: training label 2 marks an intergenic negative (y = 0, weight w); smoothing mixes in the flipped-label margin loss; trimming zeroes the weights of the floor(r · n) highest per-row losses (detached ranking), from `trim_start_epoch` (`_epoch_config`, also in the fixed-epoch loop). Validation keeps the default loss and labels. The options need `reconstruction_weight` 0 and no `negative_class_weight`. `models/capsprom.py`: `margin_loss_rows`, the per-row loss of `margin_loss`, which now calls it (same operations).
-- **Runner.** `src/capsprom/modeling_pilot_z.py` and `scripts/run_modeling_pilot_z.py` (prepare, run, decide, diagnose): each fold job is the v2 inner fit (`ReconFit` with `training_adjust` of the v2 contract) plus the arm's engine fields; Z3 recodes intergenic training negatives through `ReconFit.prepare_train` from the training file's `negative_family`. `run` reruns the Z0 check job first and stops unless best epoch and validation MCC match the v2 plan within 1e-12; the plan is rewritten atomically after each fold job. `decide` reads Z0 from the pinned v2 plan; `diagnose` gives positive recall and the CDS and intergenic false-positive rates from each fold's best checkpoint on its validation rows. `g3_seed_ensemble.checkpoint_predictor` now takes the final-fit stage (its caller updated); the X1 readout is unchanged.
-- **Contract.** `configs/modeling_pilot_z_v1.yaml`, version 0.1.0, drafted, awaiting approval; `training_enabled` and `test_evaluation_enabled` false. Pins the v2 contract (`74189055…`) and the returned v2 plan (`467ba21f…`).
-- **Tests.** `tests/test_modeling_pilot_z.py` (10 tests): fields absent when off and checked, the loss formula per arm on fixed scores, validation unchanged, a one-epoch fit with label-2 training rows, intergenic recoding, family rates, the contract pins and engine configs per arm, a fake run (check first, resume, 315 jobs, decide), and the stop on a failed check.
-- **Checks.** `make check-remote` on bioserver04: 1,389 passed, 55 skipped (the three pilot Z tests that need the git-ignored v2 plan skip there; they passed on the workstation with the returned plan, together with the pilot V and seed-ensemble tests, 23 passed).
-- **Not done.** Late starts are not in `decide` (the proposal lists them as descriptive). Fit time was not measured.
-- **Test-file contact.** While checking the `negative_family` column, a shell loop over the iPro-MP 01 data folder also printed the header, the first row, and the label-by-family counts of its test file (positive 222, CDS 214, intergenic 230). No model, score, or choice used it; the pilot reads training files only.
-- **State.** No dataset, split, gate, release, or run changed.
+- **Decision (project owner, 2026-12-05, "Abra o gate de código e rode no bioserver04").** The code gate of `configs/pgcaps_synthetic_stage_v1.yaml` (approved R-667) is passed and the 30 fits are authorized. The contract stays as approved; the opening is recorded in `configs/pgcaps_synthetic_stage_v1_release_v1.yaml`, which opens `training_enabled` alone, on bioserver04, CPU only.
+- **Code added for the release.** `run` now refuses unless a release opens `training_enabled` for the approved contract hash (the shared `recon_global.check_release`), and records the release hash in the plan; `prepare` takes the archived commit (`--code-commit`), since bioserver04 gets the code by `git archive`. A test checks the three refusals. `make check-remote`: 1,390 passed, 55 skipped.
+- **Launch.** The host was shared at launch (load about 37 on 16 threads: ten `fair.py` fits of another session and five other workers), so the release sets 6 workers at nice 10, one thread each. Run folder `/mnt/data/dprom/pgcaps_synthetic_stage_v1/`.
+- **State.** Synthetic data only; no project dataset, split, or test row is read.
 
 ## R-685 · 2026-12-05 · Label-noise pilot (pilot Z): contract approved
 
@@ -17036,6 +17067,22 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Queue.** Launcher `run_readout.sh` (`0fe7957f…`: prepare once, run, exit code atomically to `logs/exit_code_readout`; after a zero exit, `decide` and `norms --device cuda` on the host, each with its own exit code) and waiter `/mnt/nupeb/dprom/ops/chain_t0r.sh` (`24ac7739…`), started 2026-12-06T13:13:36Z, PID 34955, log `ops/chain_t0r.log`. The waiter waits for `chain_z.sh` (G3 refit v3 epoch stage, then pilot Z) to exit with code zero, checks CUDA, and starts the readout when the RTX 3060 is free; any non-zero exit stops it. Boot-time resume row `chain-t0r` added (backup `resume_jobs.tsv.bak-chain-t0r`); the finished T0 search's row was removed. Registry entry `efficient-capsprom-dimension-readout-v1`, status queued.
 - **State.** No fit has run. No dataset, split, contract, or model changed. No test partition was read.
 
+## R-699 · 2026-12-06 · Dynamic-routing capsule dimension pilot: contract drafted
+
+- **Request (project owner, 2026-12-06, "Quero avaliar as variações de dimensões no CapsProm com roteamento dinâmico"; "Escreva o rascunho do contrato com trio mais três datasets"; "Preencha os pendentes e registre no log e glossário").** In CapsProm with dynamic routing (G3), `output_dim` was fixed at 16 in every contract and `primary_dim` was cut to 8 to 11 by rule A (R-274); only the Efficient and SparseCapsProm models had their dimensions varied (pilot Y, R-626; the T0 dimension search, R-693).
+- **Contract.** `configs/capsprom_dynamic_dimension_pilot_v1.yaml`, version 0.1.0, status `draft_pending_owner_approval`, every gate closed. Recommended owner decisions:
+  - D1, each dataset's G3 lock with F1 and twice the lock rate (M-20a, M-20b), only the dimension axes changed;
+  - D2, d_in in {4, 6, 8, 11, 16} by d_out in {4, 8, 16, 32}, the pilot Y grid, plus the lock cell where the lock d_in is off the grid (d_in 10 on the three new datasets);
+  - D3, the pilot P trio and three datasets never used in a pilot (checked against every pilot contract): CDBProm *Streptomyces coelicolor* (4,014 training rows), iPro-MP 19 *Staphylococcus epidermidis* (3,952), iPro-MP 21 *Thermococcus kodakarensis* (5,769);
+  - D4, a mechanistic sub-grid on the trio: six cells (four corners, the lock cell, d_in 8 with d_out 4) by vote scaling {none, F1} by routing iterations {1, 3, 5}, without F1 at the lock rate;
+  - D5, seeds 42 to 44 on the five inner folds with the G3 epoch rule; D6, the RTX 3060 of bioserver03 after the jobs already queued there; D7, readings fixed before execution, no promotion.
+- **Size.** 1,845 main-grid fits and 1,440 sub-grid fits (conditions equal to a main-grid cell are not rerun: 6 of 36 for C. pneumoniae and E. coli; none for P. putida, whose lock uses 2 routing iterations), 3,285 in all; about 25 to 40 h, rough, from the G3 refit v2 epoch stage (1,800 fits in 14.3 h on bioserver03).
+- **Instrumentation.** Margin-loss terms and per-block gradient norms per epoch; at the best and final checkpoints, class-capsule pre-squash norm, length, saturated and dead shares, coupling entropy and convergence per routing iteration, vote norms, and inactive primary capsules; per fit, start of learning, degenerate fit (M-20f), parameters, time, and memory.
+- **Hypotheses and readings (predeclared).** H1 saturation grows with N·d_in/d_out and F1 removes the N dependence; H2 d_out 4 loses and d_out 32 does not gain beyond delta; H3 a cell with d_in below 8 stays within 0.01 of the lock cell with fewer parameters; H4 more routing iterations raise saturation at small d_out; H5 late start and collapse share a cause predicted by early saturation. A G3 dimension search is drafted only if a parsimony region appears in at least four of the six datasets, two of them new, with no more collapse than the lock cell. A mixed model, a mediation reading of saturation, degenerate-fit rates, and trio against new-dataset agreement are descriptive.
+- **Test.** `tests/test_capsprom_dynamic_dimension_pilot_v1.py` checks the pins, that the new datasets appear in no other pilot contract, the lock and training-row figures against their records, the fit counts against the grid, and the closed gates.
+- **Pending.** Owner approval of D1 to D7; the code (an `output_dim` axis in the CapsProm path of the G3 fit, a vote-scaling override for the sub-grid, the instrumentation, a resumable runner); an authorized release.
+- **State.** No dataset, split, model, or run changed. No test partition was read.
+
 ## R-700 · 2026-12-06 · Content-pooling stage 3: the search release drafted
 
 - **Request (project owner, 2026-12-06, "Só redigir a release").** The bounded release for the search gate of `configs/sparse_capsprom_search_study_v1.yaml` (approved R-695), drafted only; no queue entry, snapshot, or launch.
@@ -17067,14 +17114,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Open questions (in the contract).** 1. Corrections together (recommended) or one arm each. 2. Pairwise agreement between types: not in v2 (recommended). 3. Bounding the C10 gain: not in v2 (recommended). 4. Reuse of the v1 PG1 fits (recommended). 5. A one-seed, 10-epoch CPU probe of PG2v2 on bioserver04 before the 20 fits, to see whether Δ moves (recommended). 6. Ten seeds, as v1 (recommended).
 - **Not yet.** The v2 arms in code, the equivalence check, the per-epoch geometry trace, tests, the release.
 - **State.** No code, dataset, split, gate, or run changed. Nothing was trained.
-
-## R-669 · 2026-12-05 · Motif-capsule prototype: top-k pose pooling before class routing
-
-- **Request (project owner, in a forked side chat, 2026-12-05, "Testar top-k da pose no lugar do máximo", then "Sim, enviar para a sessão original").** Follow-up of the max-pose class layer of R-654; the side chat ran it and this session logs it.
-- **Run.** The max-pose arm of R-654 (window 9, dilation 4, `nonlinearity="exp"`, softmax, no position factor; synthetic spacing benchmark of R-346; seeds 0 to 2, 15 epochs, Adam 0.01; workstation CPU in WSL) with the k longest poses of each motif type in place of the longest one; the 4k poses route (3 iterations) to the 2 class capsules, with one vote matrix per motif type shared over its k poses, so the parameter count does not depend on k. Script and results: `outputs/motif_spacing_benchmark_v1/diagnosis/topk.py` (SHA-256 `8008d309…`) and `topk.jsonl` (not committed).
-- **Validation accuracy (seeds 0, 1, 2).** k = 1 (R-654): 0.981, 0.991, 0.985. k = 2: 0.976, 0.988, 0.968. k = 4: 0.500, 0.498, 0.500. k = 8: 0.500, 0.500, 0.500.
-- **Reading (not measured).** The planted pair sits at one or two positions per row; from k = 4 on, background poses enter routing with the same starting coupling and dilute the signal, so training never leaves chance. The drop is abrupt, not gradual, like the collapse of R-617, and matches the dilution reading of R-623 and R-652. Selection has to be very sparse on this task (k ≤ 2); the right k on real promoters may differ. Not tested: k = 3, top-4 with the shortcut of R-654, poses weighted by their length.
-- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
 
 ## R-703 · 2026-12-06 · Motif-capsule prototype: fair comparison of class layers over the dilated motif layer
 
@@ -17115,14 +17154,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next, none authorized.** The v2 arms (C1 to C3) in code with unit tests; the PG1 equivalence check; the per-epoch Δ and σ trace; the one-seed, 10-epoch probe of PG2v2 on bioserver04; `make check-remote`; the release for the 20 fits.
 - **State.** No code, dataset, split, release, or run changed. Nothing was trained.
 
-## R-707 · 2026-12-06 · Content-pooling stage 3: the search release authorized
-
-- **Owner decision (2026-12-06, "Autorizo a release da etapa 3").** The search release drafted in R-700 is authorized.
-- **Release.** `configs/sparse_capsprom_search_study_v1_search_release_v1.yaml` moves to version 1.0.0, status `authorized` (`fc7914e7…`), with `authorized_on` and `authorization_source`; `search_enabled` opens for this release only, against the approved study contract `2be22a7a…` (R-695). `check_release` accepts it (the release test takes its authorized branch). `make check-remote` on bioserver04: 1,406 passed, 56 skipped, ruff clean.
-- **Host rule.** The owner's rule of 2026-12-06, relayed by the monitor session ("não mande jobs para homegpu01 até segunda ordem"), does not touch this release: it targets bioserver03 only (D4).
-- **Still pending.** Nothing is queued or launched. On the owner's request: the LF code snapshot of the commit that holds this release, the data copy and check on the host, the dry check, the launcher, the queue entry behind the bioserver03 chains, and the registry entry. The readout contract before any refit.
-- **State.** No dataset, split, approved contract, or run changed. No test partition was read.
-
 ## R-706 · 2026-12-06 · Primary-scale pilot: proposal drafted after the residual block pilot v2
 
 - **Request (project owner, 2026-12-06).** The owner asked whether anything in the stem or the
@@ -17159,6 +17190,14 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** No code, contract, release, gate, dataset, or split changed. Nothing was
   trained. No test partition was read. No job goes to homegpu01 (owner, 2026-12-06).
 
+## R-707 · 2026-12-06 · Content-pooling stage 3: the search release authorized
+
+- **Owner decision (2026-12-06, "Autorizo a release da etapa 3").** The search release drafted in R-700 is authorized.
+- **Release.** `configs/sparse_capsprom_search_study_v1_search_release_v1.yaml` moves to version 1.0.0, status `authorized` (`fc7914e7…`), with `authorized_on` and `authorization_source`; `search_enabled` opens for this release only, against the approved study contract `2be22a7a…` (R-695). `check_release` accepts it (the release test takes its authorized branch). `make check-remote` on bioserver04: 1,406 passed, 56 skipped, ruff clean.
+- **Host rule.** The owner's rule of 2026-12-06, relayed by the monitor session ("não mande jobs para homegpu01 até segunda ordem"), does not touch this release: it targets bioserver03 only (D4).
+- **Still pending.** Nothing is queued or launched. On the owner's request: the LF code snapshot of the commit that holds this release, the data copy and check on the host, the dry check, the launcher, the queue entry behind the bioserver03 chains, and the registry entry. The readout contract before any refit.
+- **State.** No dataset, split, approved contract, or run changed. No test partition was read.
+
 ## R-708 · 2026-12-06 · Content-pooling stage 3: the T3 search queued on bioserver03
 
 - **Request (project owner, 2026-12-06, "Sim, enfileirar").** Prepare the host and queue the stage 3 search (release R-700, R-707) behind the bioserver03 chains. Nothing goes to homegpu01 (owner rule of 2026-12-06).
@@ -17167,6 +17206,28 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Queue.** Waiter `/mnt/nupeb/dprom/ops/chain_s3.sh` (`d7a7ecee…`), started 2026-12-06T14:10:36Z (PID 37295), boot-time resume row `chain-s3` (backup `resume_jobs.tsv.bak-chain-s3`). It waits for `chain_t0r.sh` to exit with code zero (G3 refit v3 epoch stage, then pilot Z, then the T0 dimension readout), runs the GPU dry check when the RTX 3060 is free (`logs/gpu_check_s3.py`, `b6764e82…`: CUDA, peak memory of the four corners at batch 64, below 90 % of the card), adds the resume row of the search, and starts `run_py.sh` (`b1dc5c2e…`). Any non-zero exit stops the queue for the owner.
 - **Registry.** `sparse-capsprom-search-study-v1` in `manifests/remote_jobs.json`, status `queued`.
 - **State.** No dataset, split, contract, or result changed. No test partition was read.
+
+## R-709 · 2026-12-06 · PGCaps synthetic stage v2: code written; the probe finds Δ still does not move, so the 20 fits wait for a redesign
+
+- **Request (project owner, 2026-12-06, "Sim, comece").** Write the v2 code and run the probe of R-704 answer 5.
+- **Code (uncommitted at the time of the probe).** `src/capsprom/models/pgcaps_v2.py`: `PGCapsNetV2` subclasses the v1 `PGCapsNet`, with C1 folded into the kernel (divided by √176), Δ = 40·d and σ = 1 + 10·softplus(r) as properties over new parameters, σ starting at 8 nt; `pgcaps.py` stays byte-identical to the v1 run (its pin in the v2 contract is checked by a test). `src/capsprom/pgcaps_synthetic.py` gains stages (v1 by default, unchanged behaviour), the PG1 reuse with the seed-0 equivalence check against the v1 fit, a v1 run-folder check by the R-690 readout hash, per-epoch Δ, σ and saturation in the trace, the TSS share on decoy-bearing positives, the promoter-capsule saturation, and the per-seed comparison with v1. `scripts/run_pgcaps_synthetic.py` gains `--stage`, `--v1-root`, and `probe`. `tests/test_pgcaps_synthetic_v2.py`: 8 tests (20 with the v1 file, all passing).
+- **Probe (bioserver04, CPU, standing rule; working-tree code in `/mnt/data/dprom/pgcaps_v2_probe/`, no contract run).** PG2v2, seed 0, 10 epochs: the loss is log 2 (0.6931) from epoch 1 to 10 and accuracy 0.49 to 0.50; Δ moves 1 to 2 nt in epoch 1 (−40, −13.3, +13.3, +40 → −38.7, −15.1, +12.3, +41.2) and then stays; σ stays at 7.8 to 8.1. Class-capsule and promoter-capsule saturation are 0.0 at every epoch, against 1.0 in the collapsed v1 seeds.
+- **Reading (not a decision).** C1 removed the saturation but moved the promoter capsules to the other end: the scaled sums are small, so the Sabour squash (quadratic near zero) shrinks them further and the class head sees no signal; the fit sits at chance from the first epoch. By answer 5 the 20 fits wait. Options, none tested: normalise the vote sum by the kernel mass at each t (a weighted mean, whose scale is that of a vote) instead of √N; the exponential squash at the promoter layer, linear near zero (the `nonlinearity="exp"` option of the motif layer); or LayerNorm on the promoter pose. Each needs a v3 contract.
+- **State.** No contract, gate, release, dataset, or split changed. The v2 code gate is not opened; no release was drafted.
+
+## R-710 · 2026-12-06 · PGCaps synthetic stage v3 drafted: the exponential squash at the promoter layer, after a norm diagnostic
+
+- **Request (project owner, 2026-12-06, "Redija o contrato v3").** Redesign the stage after the v2 probe (R-709), as R-704 answer 5 requires.
+- **Draft.** `configs/pgcaps_synthetic_stage_v3.yaml`, status `draft_execution_blocked`, every gate closed. It keeps v2 (C1 to C3, generator, loop, PG1 reuse, readout, v1 gate, 10 seeds) and adds C4: the promoter pose uses the Efficient-CapsNet exponential squash (`capsprom_efficient.exp_squash`), linear near zero, in place of the Sabour squash; the motif layers and the C10 head are unchanged, so PG1 is untouched. Arms PG2v3 and PG2pv3. It pins the v2 contract, `pgcaps.py` and `pgcaps_v2.py` (ac0babae…, uncommitted at drafting).
+- **Correction to R-709.** Kernel-mass normalisation was listed there as an option; it shrinks the sum further (about 80 kernel-weighted positions at sigma 8 nt over four types, against sqrt(176) = 13.3), so the draft does not adopt it. LayerNorm on the promoter pose is not adopted because it equalises the lengths that carry the TSS read-out.
+- **Checks proposed in the draft.** Diagnostic D0 before approval: the pre-squash promoter norm, promoter and class lengths and the epoch-1 gradient on delta and sigma, on the v2 model (standing CPU rule); a median norm below 0.5 supports C4, above 2 sends the draft back. Probe P1 before the 20 fits, pre-registered: epoch-10 loss below 0.60 and a delta moved more than 2 nt, else the stage stops.
+- **Open questions (5), each with a recommendation.** D0 before approval (yes); a learned vote gain (not in v3); exp squash in the class head (no); the P1 threshold (loss and delta); seeds (10).
+- **State.** No contract approved, no code, run, dataset or split changed.
+
+## R-711 · 2026-12-06 · PGCaps synthetic stage v3: owner answers to the five open questions
+
+- **Answer (project owner, 2026-12-06, "Aceito as cinco").** Every recommendation of R-710 is adopted and recorded in `configs/pgcaps_synthetic_stage_v3.yaml` (`owner_answers`): diagnostic D0 runs before the approval decision; no learned vote gain; the C10 class head keeps the Sabour squash; probe P1 needs an epoch-10 loss below 0.60 and a delta moved more than 2 nt; 10 seeds.
+- **State.** The contract stays `draft_execution_blocked` with every gate closed; approval waits for D0. No code, run, dataset or split changed.
 
 ## R-712 · 2026-12-06 · Confident-learning diagnosis repeated with S2c out-of-fold scores
 
@@ -17257,31 +17318,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 
      The section of the proposal lists the counts per run.
 
-## R-709 · 2026-12-06 · PGCaps synthetic stage v2: code written; the probe finds Δ still does not move, so the 20 fits wait for a redesign
-
-- **Request (project owner, 2026-12-06, "Sim, comece").** Write the v2 code and run the probe of R-704 answer 5.
-- **Code (uncommitted at the time of the probe).** `src/capsprom/models/pgcaps_v2.py`: `PGCapsNetV2` subclasses the v1 `PGCapsNet`, with C1 folded into the kernel (divided by √176), Δ = 40·d and σ = 1 + 10·softplus(r) as properties over new parameters, σ starting at 8 nt; `pgcaps.py` stays byte-identical to the v1 run (its pin in the v2 contract is checked by a test). `src/capsprom/pgcaps_synthetic.py` gains stages (v1 by default, unchanged behaviour), the PG1 reuse with the seed-0 equivalence check against the v1 fit, a v1 run-folder check by the R-690 readout hash, per-epoch Δ, σ and saturation in the trace, the TSS share on decoy-bearing positives, the promoter-capsule saturation, and the per-seed comparison with v1. `scripts/run_pgcaps_synthetic.py` gains `--stage`, `--v1-root`, and `probe`. `tests/test_pgcaps_synthetic_v2.py`: 8 tests (20 with the v1 file, all passing).
-- **Probe (bioserver04, CPU, standing rule; working-tree code in `/mnt/data/dprom/pgcaps_v2_probe/`, no contract run).** PG2v2, seed 0, 10 epochs: the loss is log 2 (0.6931) from epoch 1 to 10 and accuracy 0.49 to 0.50; Δ moves 1 to 2 nt in epoch 1 (−40, −13.3, +13.3, +40 → −38.7, −15.1, +12.3, +41.2) and then stays; σ stays at 7.8 to 8.1. Class-capsule and promoter-capsule saturation are 0.0 at every epoch, against 1.0 in the collapsed v1 seeds.
-- **Reading (not a decision).** C1 removed the saturation but moved the promoter capsules to the other end: the scaled sums are small, so the Sabour squash (quadratic near zero) shrinks them further and the class head sees no signal; the fit sits at chance from the first epoch. By answer 5 the 20 fits wait. Options, none tested: normalise the vote sum by the kernel mass at each t (a weighted mean, whose scale is that of a vote) instead of √N; the exponential squash at the promoter layer, linear near zero (the `nonlinearity="exp"` option of the motif layer); or LayerNorm on the promoter pose. Each needs a v3 contract.
-- **State.** No contract, gate, release, dataset, or split changed. The v2 code gate is not opened; no release was drafted.
-
-
-## R-710 · 2026-12-06 · PGCaps synthetic stage v3 drafted: the exponential squash at the promoter layer, after a norm diagnostic
-
-- **Request (project owner, 2026-12-06, "Redija o contrato v3").** Redesign the stage after the v2 probe (R-709), as R-704 answer 5 requires.
-- **Draft.** `configs/pgcaps_synthetic_stage_v3.yaml`, status `draft_execution_blocked`, every gate closed. It keeps v2 (C1 to C3, generator, loop, PG1 reuse, readout, v1 gate, 10 seeds) and adds C4: the promoter pose uses the Efficient-CapsNet exponential squash (`capsprom_efficient.exp_squash`), linear near zero, in place of the Sabour squash; the motif layers and the C10 head are unchanged, so PG1 is untouched. Arms PG2v3 and PG2pv3. It pins the v2 contract, `pgcaps.py` and `pgcaps_v2.py` (ac0babae…, uncommitted at drafting).
-- **Correction to R-709.** Kernel-mass normalisation was listed there as an option; it shrinks the sum further (about 80 kernel-weighted positions at sigma 8 nt over four types, against sqrt(176) = 13.3), so the draft does not adopt it. LayerNorm on the promoter pose is not adopted because it equalises the lengths that carry the TSS read-out.
-- **Checks proposed in the draft.** Diagnostic D0 before approval: the pre-squash promoter norm, promoter and class lengths and the epoch-1 gradient on delta and sigma, on the v2 model (standing CPU rule); a median norm below 0.5 supports C4, above 2 sends the draft back. Probe P1 before the 20 fits, pre-registered: epoch-10 loss below 0.60 and a delta moved more than 2 nt, else the stage stops.
-- **Open questions (5), each with a recommendation.** D0 before approval (yes); a learned vote gain (not in v3); exp squash in the class head (no); the P1 threshold (loss and delta); seeds (10).
-- **State.** No contract approved, no code, run, dataset or split changed.
-
-
-## R-711 · 2026-12-06 · PGCaps synthetic stage v3: owner answers to the five open questions
-
-- **Answer (project owner, 2026-12-06, "Aceito as cinco").** Every recommendation of R-710 is adopted and recorded in `configs/pgcaps_synthetic_stage_v3.yaml` (`owner_answers`): diagnostic D0 runs before the approval decision; no learned vote gain; the C10 class head keeps the Sabour squash; probe P1 needs an epoch-10 loss below 0.60 and a delta moved more than 2 nt; 10 seeds.
-- **State.** The contract stays `draft_execution_blocked` with every gate closed; approval waits for D0. No code, run, dataset or split changed.
-
-
 ## R-714 · 2026-12-06 · PGCaps synthetic stage v3, diagnostic D0: the promoter sums sit deep in the squash dead zone, and so do the class capsules
 
 - **Request (project owner, 2026-12-06, "Sim, rode o D0").** Run diagnostic D0 of the v3 draft (R-710, R-711) before the approval decision.
@@ -17290,7 +17326,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Readout (validation rows; quantiles 5, 50, 95).** Pre-squash promoter norm: 0.0020, 0.0040, 0.0069 at initialisation; 0.0014 median at epochs 1 and 10. Promoter length after the Sabour squash: 1.6e-5 median at initialisation, 2e-6 later. Class-capsule length: 9.5e-9 median at initialisation, below 1e-11 later. Epoch-1 gradient norm on delta_unit: median 5.9e-11, max 4.3e-7; on sigma_unit: median 2.8e-11, max 2.6e-7. Delta moved 1 to 2 nt only because Adam normalises the step, not because the loss pointed anywhere.
 - **Reading against the pre-registered rule.** The median pre-squash norm (0.004) is far below 0.5, so the dead-zone reading of R-709 holds and, by R-710, C4 is the correction. The numbers add a caveat the rule did not foresee: the deficit is a factor of about 250 in scale, not only the curvature. With C4 the promoter lengths would be about 0.004 rather than 1.6e-5, and they then enter the C10 head, whose Sabour squash is quadratic again, so the class lengths may stay near 1e-5 and probe P1 may fail. Owner answer 3 (R-711) sends the draft back only if promoter lengths leave the dead zone while class lengths stay in it; with C4 alone the promoter lengths stay small, so the rule does not trigger, but the risk is the same. Options for the owner, none tested: approve v3 as drafted and let P1 decide; or amend before approval with a learned gain on the vote sum (open question 2) or the exponential squash in the class head as well (open question 3).
 - **State.** The v3 contract is unchanged (draft, every gate closed). No dataset, split or contract run changed.
-
 
 ## R-715 · 2026-12-06 · PGCaps synthetic stage v3 amended: promoter scale normalisation in place of the exponential squash, and an arm without C10
 
@@ -17303,12 +17338,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Open questions added.** 6, the form of C4 (recommended: per batch with a running mean; alternative per row). 7, the status of PG2v3m (recommended: descriptive; alternative: gated).
 - **State.** No approval, code, run, dataset or split changed.
 
-
 ## R-716 · 2026-12-06 · PGCaps synthetic stage v3: owner answers to questions 6 and 7
 
 - **Answer (project owner, 2026-12-06, "Aceito as duas").** Both recommendations of R-715 are adopted and recorded in `configs/pgcaps_synthetic_stage_v3.yaml` (`owner_answers`): C4 uses one scalar per batch with a running mean in evaluation; PG2v3m is read descriptively and the gate applies to PG2v3 and PG2pv3.
 - **State.** Every open question is answered. The contract stays `draft_execution_blocked` with every gate closed until the owner approves version 0.2.0. No code, run, dataset or split changed.
-
 
 ## R-717 · 2026-12-06 · PGCaps synthetic stage v3 approved (version 0.2.0)
 
@@ -17316,6 +17349,24 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **What is approved.** The v2 arms with C4, the promoter scale normalisation (one scalar per batch, running mean in evaluation), and PG2v3m without the C10 head, read descriptively; PG1 reused from v1 after the equivalence check; probe P1 (PG2v3 seed 0, 10 epochs, loss below 0.60 and a delta moved more than 2 nt) before the 30 fits; 10 seeds; the v1 gate on PG2v3 and PG2pv3.
 - **Next.** The v3 code (a `PGCapsNetV3` in a new file, the PG2v3m head, the runner stage, the norm trace, unit tests, `make check-remote`), then probe P1 on bioserver04, then a release.
 - **State.** No code, run, dataset or split changed.
+
+## R-718 · 2026-12-06 · PGCaps synthetic stage v3: code written, full suite passes
+
+- **Request (project owner, 2026-12-06, "Commite e comece").** Commit the pending v2, D0 and v3-contract work (36ed684, through a private index) and write the v3 code.
+- **Code (uncommitted).** `src/capsprom/models/pgcaps_v3.py`: `PGCapsNetV3` over `PGCapsNetV2` with C4 (one batch scalar r = sqrt(mean |s_t|^2 + 1e-6); running mean of r^2 with momentum 0.1 in evaluation, set from the first training batch instead of BatchNorm's start at 1, which is about 6e4 times the r^2 of D0) and `max_head=True` for PG2v3m (max over t of the promoter length, `Linear(1, 1)`; C10 and `log_scale` removed). `pgcaps.py` and `pgcaps_v2.py` are unchanged. `pgcaps_synthetic.py`: stage v3 (contract SHA 27ef4f28…, tested PG2v3 and PG2pv3, descriptive PG2v3m), 30 planned fits, evaluation without a class head (row distance and class saturation null; collapse then reads accuracy alone), per-epoch promoter scale and raw and normalised norm quantiles, and a readout section for the descriptive arm with its MCC minus PG2v3 per seed. v1 and v2 evaluation fields are unchanged. `scripts/run_pgcaps_synthetic.py` accepts `--stage v3`. `tests/test_pgcaps_synthetic_v3.py`: 10 tests.
+- **Observation.** The contract's epsilon (1e-6) is not small against the measured r^2: 2.1e-5 at initialisation (5 % of r^2) and, at the D0 epoch-1 median norm, about 2e-6, where the normalised root-mean-square norm would be about 0.8 rather than 1. It stays in the squash's working range at those values; if the sums shrank another tenfold the epsilon would dominate. Probe P1 and the per-epoch scale trace will show it.
+- **Checks.** 31 PGCaps tests pass; ruff clean; `make check-remote` 1425 passed, 56 skipped.
+- **State.** The contract file is unchanged; the code and execution gates stay closed. Next: probe P1 (PG2v3 seed 0, 10 epochs, bioserver04).
+
+## R-719 · 2026-12-06 · PGCaps synthetic stage v3, probe P1 fails: the promoter layer is now in range, but the C10 class capsules saturate from epoch 1
+
+- **Request (project owner, 2026-12-06, "Sim, rode o P1").** Run the pre-registered probe P1 of `configs/pgcaps_synthetic_stage_v3.yaml` (R-717).
+- **Run.** bioserver04, CPU, standing rule; working-tree code (R-718; `pgcaps_v3.py` 7dd83c73…, `pgcaps_synthetic.py` 92db21c6…, matching the workstation) in `/mnt/data/dprom/pgcaps_v3_p1/`; PG2v3 seed 0, 10 epochs; `p1_PG2v3_seed0.json` (sha256 f9fa13ad…, returned to `outputs/remote_snapshots/pgcaps_v3_p1/`, gitignored).
+- **Rule (pre-registered).** Epoch-10 training loss below 0.60 and some delta_m moved more than 2 nt. **Result: fail on both.** Loss 0.9346 at epoch 1, 0.6947 at epoch 2, 0.6927 at epoch 10; the largest delta move is 1.95 nt (−13.3 → −15.3), reached by epoch 3 and then flat; sigma stays at 7.8 to 8.2. Validation accuracy 0.50 to 0.55; at epoch 10 MCC 0.05, TSS share within 2 nt 0.15 (median error 11 nt), one-box rejection 0.92, decoy-positive acceptance 0.14, row distance 0.009, collapsed by the v1 rule.
+- **What C4 did.** It worked as designed. The normalised pre-squash promoter norm has a median of 1.0 (quantiles 0.68, 1.01, 1.26) from epoch 3 on, against 0.004 in D0, and the promoter capsules never saturate (share above 0.95: 0.0). The raw vote sums also grew about 150-fold in training (median 0.004 at D0 → 0.48 after epoch 1, 0.57 at epoch 10), and the scale r went from about 0.005 to 0.56. The epsilon concern of R-718 does not arise.
+- **What failed (reading, not tested).** The class-capsule saturation share is 1.0 at every epoch, the v1 failure mode (R-690). With 81 promoter capsules of length about 0.5 pooled by C10's sum over sqrt(k), the class sums leave the squash's working range at once; the near-zero row distance says the map is fixed, as in the R-652 saturated collapses. The bottleneck has moved from the promoter layer to the C10 head, whose gain was kept unbounded by owner answer 3 of v2 (R-704) and answer 3 of v3 (R-711).
+- **Consequence.** By the pre-registered rule the 30 fits do not run and the stage is redrafted; no release is prepared. Inputs to a redraft (none tested): the PG2v3m arm already written would show whether the geometry learns without C10 (a 10-epoch probe of it is one CPU fit under the standing rule); bounding or normalising the C10 class sum (proposal 3.7, "bound the class gain"); or the same scalar normalisation (C4) applied to the class sums.
+- **State.** The v3 contract is unchanged (approved, code and execution gates closed). No release, dataset or split changed. The v3 code (R-718) is uncommitted.
 
 ## R-720 · 2026-12-06 · iPro-MP 15 positives checked against the D'Arrigo 2016 TSS map
 
@@ -17374,26 +17425,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - Descriptive only; not used for model or feature selection.
 - **State.** No contract, dataset or split changed. Nothing in the builds changed.
 
-## R-718 · 2026-12-06 · PGCaps synthetic stage v3: code written, full suite passes
-
-- **Request (project owner, 2026-12-06, "Commite e comece").** Commit the pending v2, D0 and v3-contract work (36ed684, through a private index) and write the v3 code.
-- **Code (uncommitted).** `src/capsprom/models/pgcaps_v3.py`: `PGCapsNetV3` over `PGCapsNetV2` with C4 (one batch scalar r = sqrt(mean |s_t|^2 + 1e-6); running mean of r^2 with momentum 0.1 in evaluation, set from the first training batch instead of BatchNorm's start at 1, which is about 6e4 times the r^2 of D0) and `max_head=True` for PG2v3m (max over t of the promoter length, `Linear(1, 1)`; C10 and `log_scale` removed). `pgcaps.py` and `pgcaps_v2.py` are unchanged. `pgcaps_synthetic.py`: stage v3 (contract SHA 27ef4f28…, tested PG2v3 and PG2pv3, descriptive PG2v3m), 30 planned fits, evaluation without a class head (row distance and class saturation null; collapse then reads accuracy alone), per-epoch promoter scale and raw and normalised norm quantiles, and a readout section for the descriptive arm with its MCC minus PG2v3 per seed. v1 and v2 evaluation fields are unchanged. `scripts/run_pgcaps_synthetic.py` accepts `--stage v3`. `tests/test_pgcaps_synthetic_v3.py`: 10 tests.
-- **Observation.** The contract's epsilon (1e-6) is not small against the measured r^2: 2.1e-5 at initialisation (5 % of r^2) and, at the D0 epoch-1 median norm, about 2e-6, where the normalised root-mean-square norm would be about 0.8 rather than 1. It stays in the squash's working range at those values; if the sums shrank another tenfold the epsilon would dominate. Probe P1 and the per-epoch scale trace will show it.
-- **Checks.** 31 PGCaps tests pass; ruff clean; `make check-remote` 1425 passed, 56 skipped.
-- **State.** The contract file is unchanged; the code and execution gates stay closed. Next: probe P1 (PG2v3 seed 0, 10 epochs, bioserver04).
-
-
-## R-719 · 2026-12-06 · PGCaps synthetic stage v3, probe P1 fails: the promoter layer is now in range, but the C10 class capsules saturate from epoch 1
-
-- **Request (project owner, 2026-12-06, "Sim, rode o P1").** Run the pre-registered probe P1 of `configs/pgcaps_synthetic_stage_v3.yaml` (R-717).
-- **Run.** bioserver04, CPU, standing rule; working-tree code (R-718; `pgcaps_v3.py` 7dd83c73…, `pgcaps_synthetic.py` 92db21c6…, matching the workstation) in `/mnt/data/dprom/pgcaps_v3_p1/`; PG2v3 seed 0, 10 epochs; `p1_PG2v3_seed0.json` (sha256 f9fa13ad…, returned to `outputs/remote_snapshots/pgcaps_v3_p1/`, gitignored).
-- **Rule (pre-registered).** Epoch-10 training loss below 0.60 and some delta_m moved more than 2 nt. **Result: fail on both.** Loss 0.9346 at epoch 1, 0.6947 at epoch 2, 0.6927 at epoch 10; the largest delta move is 1.95 nt (−13.3 → −15.3), reached by epoch 3 and then flat; sigma stays at 7.8 to 8.2. Validation accuracy 0.50 to 0.55; at epoch 10 MCC 0.05, TSS share within 2 nt 0.15 (median error 11 nt), one-box rejection 0.92, decoy-positive acceptance 0.14, row distance 0.009, collapsed by the v1 rule.
-- **What C4 did.** It worked as designed. The normalised pre-squash promoter norm has a median of 1.0 (quantiles 0.68, 1.01, 1.26) from epoch 3 on, against 0.004 in D0, and the promoter capsules never saturate (share above 0.95: 0.0). The raw vote sums also grew about 150-fold in training (median 0.004 at D0 → 0.48 after epoch 1, 0.57 at epoch 10), and the scale r went from about 0.005 to 0.56. The epsilon concern of R-718 does not arise.
-- **What failed (reading, not tested).** The class-capsule saturation share is 1.0 at every epoch, the v1 failure mode (R-690). With 81 promoter capsules of length about 0.5 pooled by C10's sum over sqrt(k), the class sums leave the squash's working range at once; the near-zero row distance says the map is fixed, as in the R-652 saturated collapses. The bottleneck has moved from the promoter layer to the C10 head, whose gain was kept unbounded by owner answer 3 of v2 (R-704) and answer 3 of v3 (R-711).
-- **Consequence.** By the pre-registered rule the 30 fits do not run and the stage is redrafted; no release is prepared. Inputs to a redraft (none tested): the PG2v3m arm already written would show whether the geometry learns without C10 (a 10-epoch probe of it is one CPU fit under the standing rule); bounding or normalising the C10 class sum (proposal 3.7, "bound the class gain"); or the same scalar normalisation (C4) applied to the class sums.
-- **State.** The v3 contract is unchanged (approved, code and execution gates closed). No release, dataset or split changed. The v3 code (R-718) is uncommitted.
-
-
 ## R-721 · 2026-12-04 · The CNNProm reimplementation on the three negative conditions
 
 - **Question (project owner, 2026-12-04, side chat).** R-583 found that a positional one-hot model transfers across negative conditions where k-mer models do not. CNNProm is positional, so does the non-transfer survive the actual architecture?
@@ -17431,7 +17462,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   - In evaluation the normalised promoter norm swings between epochs (median 0.10 to 1.59) because the scale r changes fast (0.11 to 0.66) and the running mean lags; training uses the batch value and is not affected.
 - **State.** No contract, release, dataset or split changed. The v3 stage stays stopped by P1 (R-719); the next step is a redraft (v4).
 
-
 ## R-723 · 2026-12-06 · PGCaps synthetic stage v4 drafted: class-sum normalisation in C10 and pairwise agreement of motif types
 
 - **Request (project owner, 2026-12-06, "Redija o v4").** Redraft after v3 probe P1 failed (R-719) and the PG2v3m probe (R-722).
@@ -17444,12 +17474,10 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Open questions (7), each with a recommendation.** C5 form (batch scalar); C6 form (second largest); corrections together (yes, with PG2v4m as the head check); P1 rule (add one-box rejection); probe before approval (no); sigma bound (no); seeds (10).
 - **State.** No contract approved; no code, run, dataset or split changed.
 
-
 ## R-724 · 2026-12-06 · PGCaps synthetic stage v4: owner answers to the seven open questions
 
 - **Answer (project owner, 2026-12-06, "Aceito as sete").** Every recommendation of R-723 is adopted and recorded in `configs/pgcaps_synthetic_stage_v4.yaml` (`owner_answers`): C5 as one batch scalar over both classes; C6 as the second largest type length; C5 and C6 together, with PG2v4m as the head check; P1 with the v3 rule plus one-box rejection of at least 0.5; no probe before approval; no sigma bound; 10 seeds.
 - **State.** The contract stays `draft_execution_blocked` with every gate closed until the owner approves it. No code, run, dataset or split changed.
-
 
 ## R-725 · 2026-12-06 · PGCaps synthetic stage v4 approved
 
@@ -17458,22 +17486,12 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Next.** The v4 code (`PGCapsNetV4` in a new file, the runner stage, the added trace fields, unit tests, `make check-remote`), then P1 on bioserver04.
 - **State.** No code, run, dataset or split changed.
 
-## R-730 · 2026-12-06 · Matched CNN (G2a) learning rate under F1: the doubled lock rate
+## R-726 · 2026-12-06 · PGCaps synthetic stage v4: code written, full suite passes
 
-- **Decision (project owner, 2026-12-06, "A G2a herda o dobro da taxa do lock").** The matched
-  CNN (G2a) is trained at the learning rate of the G3 lock under M-20b, twice the selected
-  rate. The lock and G2a then differ only in the capsule part, as the held-constant table of
-  E4 requires (specs/modeling_methodology.md, Part 4).
-- **Recorded in** `specs/modeling_methodology.md`, M-20d and owner answer 4 of M-20, and the M-20
-  row of the decision table.
-- **Checks behind it (read only, side-chat results 4 and 5).** The D3 target
-  `_count(CapsProm(capsule))` counts every trainable parameter, so it includes the learned
-  per-class bias (SB2) of the v3 locks. `output_dim` is 16 in all 36 G3 locks
-  (`configs/capsprom_g3_frozen_space_v1.yaml`; v3 overrides neither field), so the bias is 32
-  parameters per lock, inside the 5% D3 tolerance.
-- **Still needed before G2a runs on v3.** `matched_cnn.d3_config` refuses F1 and SB2 today
-  (`require_original_stem_and_votes`). It is lifted with its own test covering both, copying
-  only the stem and the convolutions into the CNN, in the E4 contract's code.
+- **Request (project owner, 2026-12-06, "Commite e comece").** Commit the v4 contract (e005022, private index) and write the v4 code.
+- **Code (uncommitted).** `src/capsprom/models/pgcaps_v4.py` (sha256 3012dc78…): `BatchScale` (batch scalar in training, running mean from the first batch in evaluation, and the evaluation-batch value recorded beside it) and `PGCapsNetV4` over `PGCapsNetV3`. C4 runs through a `BatchScale` (the v3 buffer is removed); C5 replaces the C10 head's `squash` attribute with the squash of the batch-scaled sum, so `content_pool.py` is unchanged; C6 keeps the per-type vote sums, takes the second largest type length as the promoter length and the summed vote as its direction. PG2v4m has C6 and no C10 (no C5). `pgcaps_synthetic.py` (66f6e052…): stage v4 (contract SHA 47f93c51…, tested PG2v4 and PG2pv4, descriptive PG2v4m) and per-epoch `promoter_batch_scale`, `agreement_share` (top two type lengths within a factor of 2), `class_scale`, `class_batch_scale` and class norm quantiles before and after C5. `scripts/run_pgcaps_synthetic.py` accepts `--stage v4`. `tests/test_pgcaps_synthetic_v4.py`: 10 tests, including one type giving a short promoter capsule and two giving a long one.
+- **Checks.** 41 PGCaps tests pass; ruff clean; `make check-remote` 1435 passed, 56 skipped.
+- **State.** The contract file is unchanged; the code and execution gates stay closed. Next: probe P1 (PG2v4 seed 0, 10 epochs; loss below 0.60, a delta moved more than 2 nt, one-box rejection at least 0.5).
 
 ## R-727 · 2026-12-06 · Primary-scale pilot: the F3 twin added to the proposal
 
@@ -17530,6 +17548,27 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   partition was read as a partition; test records were used only by identity and coordinates,
   as in v4.
 
+## R-729 · 2026-12-06 · Dynamic-routing capsule dimension pilot: design approved
+
+The owner approved the recommended decisions D1 to D7 of the draft of R-699 ("Aprovo D1 a D7"). `configs/capsprom_dynamic_dimension_pilot_v1.yaml` moves to version 0.2.0, status `draft_design_approved_execution_blocked`, with `owner_pilot_approval` true; training and test evaluation stay disabled. Nothing in the design changed: 3,285 inner-fold fits on bioserver03, seeds 42 to 44, test partitions never read. Pending: the code listed in the contract with its tests, then an owner-authorized bounded release naming the commit and the bioserver03 snapshot. The test now checks the approved status and gates.
+
+## R-730 · 2026-12-06 · Matched CNN (G2a) learning rate under F1: the doubled lock rate
+
+- **Decision (project owner, 2026-12-06, "A G2a herda o dobro da taxa do lock").** The matched
+  CNN (G2a) is trained at the learning rate of the G3 lock under M-20b, twice the selected
+  rate. The lock and G2a then differ only in the capsule part, as the held-constant table of
+  E4 requires (specs/modeling_methodology.md, Part 4).
+- **Recorded in** `specs/modeling_methodology.md`, M-20d and owner answer 4 of M-20, and the M-20
+  row of the decision table.
+- **Checks behind it (read only, side-chat results 4 and 5).** The D3 target
+  `_count(CapsProm(capsule))` counts every trainable parameter, so it includes the learned
+  per-class bias (SB2) of the v3 locks. `output_dim` is 16 in all 36 G3 locks
+  (`configs/capsprom_g3_frozen_space_v1.yaml`; v3 overrides neither field), so the bias is 32
+  parameters per lock, inside the 5% D3 tolerance.
+- **Still needed before G2a runs on v3.** `matched_cnn.d3_config` refuses F1 and SB2 today
+  (`require_original_stem_and_votes`). It is lifted with its own test covering both, copying
+  only the stem and the convolutions into the CNN, in the E4 contract's code.
+
 ## R-731 · 2026-12-06 · Primary-scale pilot: owner answers, code of the two levers, contract drafted
 
 - **Owner answers (2026-12-06, "Aceito as quatro").** The four recommendations of section 6
@@ -17557,14 +17596,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **State.** No approved contract, release, dataset, or split changed. Nothing was trained.
   No test partition was read.
 
-## R-726 · 2026-12-06 · PGCaps synthetic stage v4: code written, full suite passes
-
-- **Request (project owner, 2026-12-06, "Commite e comece").** Commit the v4 contract (e005022, private index) and write the v4 code.
-- **Code (uncommitted).** `src/capsprom/models/pgcaps_v4.py` (sha256 3012dc78…): `BatchScale` (batch scalar in training, running mean from the first batch in evaluation, and the evaluation-batch value recorded beside it) and `PGCapsNetV4` over `PGCapsNetV3`. C4 runs through a `BatchScale` (the v3 buffer is removed); C5 replaces the C10 head's `squash` attribute with the squash of the batch-scaled sum, so `content_pool.py` is unchanged; C6 keeps the per-type vote sums, takes the second largest type length as the promoter length and the summed vote as its direction. PG2v4m has C6 and no C10 (no C5). `pgcaps_synthetic.py` (66f6e052…): stage v4 (contract SHA 47f93c51…, tested PG2v4 and PG2pv4, descriptive PG2v4m) and per-epoch `promoter_batch_scale`, `agreement_share` (top two type lengths within a factor of 2), `class_scale`, `class_batch_scale` and class norm quantiles before and after C5. `scripts/run_pgcaps_synthetic.py` accepts `--stage v4`. `tests/test_pgcaps_synthetic_v4.py`: 10 tests, including one type giving a short promoter capsule and two giving a long one.
-- **Checks.** 41 PGCaps tests pass; ruff clean; `make check-remote` 1435 passed, 56 skipped.
-- **State.** The contract file is unchanged; the code and execution gates stay closed. Next: probe P1 (PG2v4 seed 0, 10 epochs; loss below 0.60, a delta moved more than 2 nt, one-box rejection at least 0.5).
-
-
 ## R-732 · 2026-12-06 · PGCaps synthetic stage v4, probe P1 fails on the loss alone: no saturation, delta moves, one-box rows are rejected, but learning is slow
 
 - **Request (project owner, 2026-12-06, "Sim, rode o P1").** Run the pre-registered probe P1 of `configs/pgcaps_synthetic_stage_v4.yaml` (R-725).
@@ -17573,7 +17604,6 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
 - **Readout.** Loss 0.968, 0.717, 0.708, 0.694, 0.703, 0.701, 0.687, 0.689, 0.673, 0.666; validation accuracy 0.50 to 0.52 through epoch 7, then 0.585, 0.619, 0.631. At epoch 10: MCC 0.27, not collapsed (row distance 0.024), TSS share within 2 nt 0.09 (median error 10 nt), decoy-positive acceptance 0.72. Class-capsule saturation 0.0 at every epoch (P1 of v3: 1.0); the C5-normalised class norm has a median of 1.32 at epoch 1 and 0.68 at epoch 10. The normalised promoter norm sits at a median of 0.6 to 1.0. Delta moves steadily from epoch 6 (the −40 type to −43.5), sigma stays near 8 nt. The share of candidates where the top two types agree within a factor of 2 falls from 0.50 to 0.41.
 - **Reading (not tested, one seed, 10 of 60 epochs).** C5 removed the class saturation and C6 the box-presence shortcut (one-box rejection 0.65, against 0.09 for PG2v3m). This is the first PGCaps probe with every mechanism working; what remains is speed: the accuracy only leaves chance at epoch 8 and is still rising at epoch 10. The P1 threshold of 0.60 at epoch 10 was set before any probe had learned, and the fit itself runs 60 epochs; a probe of more epochs, or a relaxed threshold, would be a change made after seeing this result and needs an owner decision recorded as such.
 - **State.** No contract, release, dataset or split changed. The v4 code (R-726) and this entry are uncommitted.
-
 
 ## R-733 · 2026-12-06 · PGCaps synthetic stage v4: a 60-epoch probe, decided after P1 was seen
 
@@ -17750,6 +17780,65 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   it and the pitfall. `tests/test_run_with_exit_code.py` checks exit codes 0 and 3 and the
   refused call. `make check-remote`: 1,467 passed, 56 skipped. No run, contract or result changed.
 
+## R-741 · 2026-12-06 · PGCaps synthetic stage v4, 60-epoch probe: PG2v4 classifies as well as PG1, but its TSS read-out is 32 nt off
+
+- **Request.** The descriptive 60-epoch probe decided after P1 (R-733).
+- **Run.** bioserver04, same code as P1 (`pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` 66f6e052…, committed in efa66a2); PG2v4 seed 0, 60 epochs; `probe60_PG2v4_seed0.json` (sha256 4cd27ce8…, returned to `outputs/remote_snapshots/pgcaps_v4_p1/`, gitignored). Epochs 1 to 10 reproduce P1 exactly.
+- **Readout (the quantities fixed in R-733).**
+  - Epochs 10 / 30 / 60: training loss 0.666 / 0.326 / 0.101; validation accuracy 0.631 / 0.823 / 0.852; largest delta move 3.5 / 4.5 / 5.2 nt; class saturation 0.0 throughout; two-type agreement share 0.41 / 0.18 / 0.17. First epoch above 0.8 accuracy: 26 (v1 PG1 seed 0: 17). The loss passes 0.60 at about epoch 15.
+  - Epoch 60, gate quantities: MCC 0.714 against v1 PG1 seed 0 0.721 (difference −0.007; v1 PG2 and PG2p seed 0 had collapsed at 0.00 and 0.04); not collapsed (row distance 0.59); one-box rejection 0.93 (PG1 0.89); decoy-positive acceptance 0.74. TSS share within 2 nt **0.00**, median absolute error 32 nt, also 0.00 on decoy rows.
+  - Delta ends at −43.4, −14.8, +8.1, +43.2 nt; sigma at 6.2 to 7.8 nt.
+- **Reading (not tested; one seed).**
+  - For the first time a pose-agreement arm learns the classification and reaches the PG1 level at this seed; C5 and C6 together removed the saturation and the box-presence shortcut, and the remaining difference from P1 is speed (accuracy leaves chance at epoch 8 and reaches 0.8 at 26).
+  - G3 (TSS share 0.80) would fail by a wide margin. The class loss only asks the motif types to agree somewhere; shifting every delta by the same amount moves the agreement point without changing the loss, so nothing ties that point to the TSS. A 32-nt median error is the size of the distance from the -35 box to the TSS, which suggests the argmax sits on a consistent but shifted anchor; the probe did not save signed errors, so this is not shown. If so, the TSS read-out of the gate cannot be met without a signal that anchors the agreement point (a TSS term in the loss on synthetic rows, or a delta start fixed to the known box-to-TSS offsets), or G3 should read the TSS up to a learned constant shift.
+- **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).
+
+## R-742 · 2026-12-06 · PGCaps v4 TSS check: the error is a constant shift of −32 nt, tied to the TSS rather than to the -35 box
+
+- **Request (project owner, 2026-12-06, "Verificar antes").** Check whether the 32-nt TSS error of the 60-epoch probe (R-741) is a constant shift before redrafting.
+- **Code (uncommitted).** `pgcaps_synthetic.tss_offsets` and the `offsets` command of `scripts/run_pgcaps_synthetic.py`: retrain the fit and, at the last epoch, record per accepted validation positive the spacer, true TSS, argmax_t and decoy flag, with the signed-error median, quantiles, share within 2 nt of the median, per-spacer medians and counts. Two tests (one with a stub model shifted by 3 nt). 44 PGCaps tests pass; `make check-remote` 1469 passed, 56 skipped.
+- **Run.** bioserver04, CPU, standing rule; `/mnt/data/dprom/pgcaps_v4_offsets/` (`pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` a9d85e3b…); PG2v4 seed 0, 60 epochs; `offsets_PG2v4_seed0.json` (sha256 4e8ea3c3…, returned to `outputs/remote_snapshots/pgcaps_v4_offsets/`, gitignored). The fit reproduces R-741 exactly (MCC 0.7137, accuracy 0.852).
+- **Readout (385 accepted positives).** Signed error (argmax minus TSS): median −32 nt; quantiles 5/25/75/95 % at −35, −33, −31, −19.4; **81.6 % within 2 nt of the median**; median by spacer −32, −32, −32, −33, −33 for spacers 15 to 19; −33 on decoy rows and −32 on the others. Relative to the -10 box start the argmax sits at −20 ± 2 in most rows (mode −21, 28 %); relative to the -35 box start it spreads over 0 to 5 nt with the spacer (mode 19 %).
+- **Reading.** The agreement point is learned precisely but anchored 32 nt upstream of the TSS: it follows the TSS and the -10 box (spacer-independent), not the -35 box. The class loss fixes the geometry up to a common shift, as R-741 suspected. Read up to that constant shift, this seed would pass the G3 threshold (0.82 against 0.80); read as written it fails (0.00). For a v5: either anchor the agreement point (delta starts fixed to the box-to-TSS offsets, or a TSS term on synthetic rows), or read G3 after one shift estimated on the training rows (estimating it on the validation rows it is scored on would flatter it). Either is a gate or design change and needs a new contract.
+- **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).
+
+## R-743 · 2026-12-06 · Primary-scale pilot: release v2 drafted for homegpu01
+
+- **Request (project owner, 2026-12-06).** The owner lifted the homegpu01 rule at 22:15Z
+  (relayed by the job monitor session). Asked for a time estimate there, then "efficient
+  capsnet deve rodar antes" and "Sim, preparar a release v2". The bioserver03 queue still holds
+  four jobs ahead of the pilot (G3 refit v3 epochs, pilot Z, the T0 dimension readout, the
+  content-pooling stage 3 search; checked at 22:13Z).
+- **Estimate.** About 2 GPU hours (1h40 to 2h40) for the 126 fits on the GTX 1080, from residual
+  pilot v2 on the same host (198 fits in about 2h40, about 48 s a fit; weight decay v2 and
+  dropout v1 ran at about 31 s a fit). The F3 twin can run to 50 epochs. Rough, not measured on
+  this pilot.
+- **Release v2 (draft).** `configs/capsprom_primary_scale_pilot_v1_release_v2.yaml`, status
+  draft, `training_enabled` false. Same contract (6abf4c68...), arms, data, seeds, rules and
+  output policy as release v1; only the host (homegpu01, GTX 1080, environment
+  `/home/lauro/.conda/envs/capsprom-py313`), run folder
+  (`/home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1`), data source (the residual pilot
+  v2 run folder on homegpu01, checked against the materialization record), launcher and start
+  condition change. It starts after the Efficient CapsNet job the owner placed first on
+  homegpu01. Release v1 never started a fit; its bioserver03 waiter (`ops/chain_psp.sh`) and
+  resume row are removed before release v2 starts. The release test now covers both versions.
+- **Host.** SSH to homegpu01 was refused ("Connection reset by peer") after the reboot until
+  the owner logged on to its Windows session; it answered at 22:29Z. Run folder
+  `/home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1`: a preliminary LF archive of
+  6d76d2e with the release v2 draft overlaid (to be replaced by the commit that authorizes it);
+  the six trio files copied on the host from the residual pilot v2 run folder, all six matched
+  to `logs/data_SHA256SUMS` (the bioserver03 list, taken from the materialization record).
+- **Dry checks (preliminary).** CPU (`logs/dry_check_cpu.py`, 67a3798f...): contract
+  6abf4c68..., the six files match the record, run refuses without a release, the draft is
+  refused ("does not open training_enabled"), the 14 arm models build with the same parameter
+  counts as on bioserver03. GPU (`logs/gpu_check_psp.py`, 1f459dfd...; the GPU held no
+  process): GTX 1080, peak 100.1 MiB of 8,192 MiB for s20 bn_branch-b2-pn at batch 32.
+- **Next.** The owner's authorization; then the commit, the final snapshot and dry check, the
+  bioserver03 waiter stopped and its resume row removed, the registry entry moved, and the
+  start after the Efficient CapsNet job on homegpu01.
+- **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
+  partition was read. The bioserver03 waiter still runs.
+
 ## R-744 · 2026-12-06 · T0 dimension readout queued before pilot Z on bioserver03
 
 - **Owner reorder.** The owner put the T0 dimension readout (R-697, R-698) before pilot Z (R-687)
@@ -17766,65 +17855,26 @@ The owner answered question 4 of `specs/residual_stem_block_v2_proposal.md` (R-4
   The release's start condition is still met, since no other job holds the RTX 3060 when the
   readout starts. Only the registry note of `efficient-capsprom-dimension-readout-v1` changed.
 
-## R-747 · 2026-12-06 · T0 dimension readout started on bioserver03
+## R-745 · 2026-12-06 · Primary-scale pilot: release v2 authorized, bioserver03 waiter stopped
 
-- **Start.** The G3 refit v3 epoch stage exited 0 at 22:47:00Z and chain_b3 at 22:47:25Z. The
-  waiter `chain_t0r.sh` (R-744) passed the CUDA check (RTX 3060, `logs/dry_check_readout_gpu.txt`)
-  and started the T0 dimension readout (R-697, R-698) at 22:47:28Z. This session checked on the
-  host that `run_readout.sh` (PID 50676) and its Python run (PID 50718) are alive on the GPU and
-  that the MLflow store was created.
-- **Registry.** `efficient-capsprom-dimension-readout-v1` is now running, with the start time and
-  launcher PID filled. The return, the decide and norms readings, and the log entry follow when
-  the job exits.
-
-## R-748 · 2026-12-06 · Efficient CapsProm readout: release drafted and authorized
-
-- **Request.** The job monitor relayed that the owner lifted the homegpu01 job rule at 22:15Z
-  ("homegpu01 já pode ser utilizado"). The owner asked for the release ("Sim, redigir") and then
-  authorized it ("Autorizar").
-- **Release.** `configs/efficient_capsprom_readout_v1_release_v1.yaml` (`9e792506…`). It opens
-  only `training_enabled` of the readout contract (`ba3f5909…`; R-453, R-455). Scope: 45 fold
-  jobs of arm E on homegpu01, environment capsprom-py313-torch2130-cu126, then `decide` on the
-  workstation against the Q0 units of pilot Q v2.
-- **Equivalence (contract `anchor.equivalence`).** The diffs are recorded in the release.
-  - Engine path, 7697d68 to 2d3ba98: canonical_neural, modeling_pilot_q, models/capsprom,
-    neural_training and recon_global changed.
-  - S2g model, 0de0f42 to 2d3ba98: capsprom_efficient, efficient_local, g3_local and
-    search_spaces changed.
-  - Every change is either an option that is off at its default or the removal of unused code.
-    The Q0 and E locks set none of these options.
-- **Owner decisions (the draft's recommendations, accepted with "Autorizar").**
-  - R1: the reading that behavior is unchanged meets the clause that the code is unchanged.
-  - R2: the seed-42 reproduction stays report-only, as the contract fixes it.
-  - R3: a new run folder, `/home/lauro/capsprom_runs/efficient_capsprom_readout_v1`. The search
-    run folder named by the contract was absent from homegpu01 at 22:35Z, and no removal was
-    recorded. The six contract-v2 training files are sent again and checked against the
-    materialization record.
-- **Tests.** `tests/test_efficient_capsprom_readout_v1.py` checks that the release targets
-  this contract and opens only its training gate. `make check-remote` passed on the draft
-  (1,471 passed, 56 skipped).
-- **State.** No contract changed. No test partition is read. The launch, the registry entry
-  and the dry check follow and will be recorded.
-
-## R-699 · 2026-12-06 · Dynamic-routing capsule dimension pilot: contract drafted
-
-- **Request (project owner, 2026-12-06, "Quero avaliar as variações de dimensões no CapsProm com roteamento dinâmico"; "Escreva o rascunho do contrato com trio mais três datasets"; "Preencha os pendentes e registre no log e glossário").** In CapsProm with dynamic routing (G3), `output_dim` was fixed at 16 in every contract and `primary_dim` was cut to 8 to 11 by rule A (R-274); only the Efficient and SparseCapsProm models had their dimensions varied (pilot Y, R-626; the T0 dimension search, R-693).
-- **Contract.** `configs/capsprom_dynamic_dimension_pilot_v1.yaml`, version 0.1.0, status `draft_pending_owner_approval`, every gate closed. Recommended owner decisions:
-  - D1, each dataset's G3 lock with F1 and twice the lock rate (M-20a, M-20b), only the dimension axes changed;
-  - D2, d_in in {4, 6, 8, 11, 16} by d_out in {4, 8, 16, 32}, the pilot Y grid, plus the lock cell where the lock d_in is off the grid (d_in 10 on the three new datasets);
-  - D3, the pilot P trio and three datasets never used in a pilot (checked against every pilot contract): CDBProm *Streptomyces coelicolor* (4,014 training rows), iPro-MP 19 *Staphylococcus epidermidis* (3,952), iPro-MP 21 *Thermococcus kodakarensis* (5,769);
-  - D4, a mechanistic sub-grid on the trio: six cells (four corners, the lock cell, d_in 8 with d_out 4) by vote scaling {none, F1} by routing iterations {1, 3, 5}, without F1 at the lock rate;
-  - D5, seeds 42 to 44 on the five inner folds with the G3 epoch rule; D6, the RTX 3060 of bioserver03 after the jobs already queued there; D7, readings fixed before execution, no promotion.
-- **Size.** 1,845 main-grid fits and 1,440 sub-grid fits (conditions equal to a main-grid cell are not rerun: 6 of 36 for C. pneumoniae and E. coli; none for P. putida, whose lock uses 2 routing iterations), 3,285 in all; about 25 to 40 h, rough, from the G3 refit v2 epoch stage (1,800 fits in 14.3 h on bioserver03).
-- **Instrumentation.** Margin-loss terms and per-block gradient norms per epoch; at the best and final checkpoints, class-capsule pre-squash norm, length, saturated and dead shares, coupling entropy and convergence per routing iteration, vote norms, and inactive primary capsules; per fit, start of learning, degenerate fit (M-20f), parameters, time, and memory.
-- **Hypotheses and readings (predeclared).** H1 saturation grows with N·d_in/d_out and F1 removes the N dependence; H2 d_out 4 loses and d_out 32 does not gain beyond delta; H3 a cell with d_in below 8 stays within 0.01 of the lock cell with fewer parameters; H4 more routing iterations raise saturation at small d_out; H5 late start and collapse share a cause predicted by early saturation. A G3 dimension search is drafted only if a parsimony region appears in at least four of the six datasets, two of them new, with no more collapse than the lock cell. A mixed model, a mediation reading of saturation, degenerate-fit rates, and trio against new-dataset agreement are descriptive.
-- **Test.** `tests/test_capsprom_dynamic_dimension_pilot_v1.py` checks the pins, that the new datasets appear in no other pilot contract, the lock and training-row figures against their records, the fit counts against the grid, and the closed gates.
-- **Pending.** Owner approval of D1 to D7; the code (an `output_dim` axis in the CapsProm path of the G3 fit, a vote-scaling override for the sub-grid, the instrumentation, a resumable runner); an authorized release.
-- **State.** No dataset, split, model, or run changed. No test partition was read.
-
-## R-729 · 2026-12-06 · Dynamic-routing capsule dimension pilot: design approved
-
-The owner approved the recommended decisions D1 to D7 of the draft of R-699 ("Aprovo D1 a D7"). `configs/capsprom_dynamic_dimension_pilot_v1.yaml` moves to version 0.2.0, status `draft_design_approved_execution_blocked`, with `owner_pilot_approval` true; training and test evaluation stay disabled. Nothing in the design changed: 3,285 inner-fold fits on bioserver03, seeds 42 to 44, test partitions never read. Pending: the code listed in the contract with its tests, then an owner-authorized bounded release naming the commit and the bioserver03 snapshot. The test now checks the approved status and gates.
+- **Request (project owner, 2026-12-06).** "Autorizo a release v2", for the homegpu01 release
+  drafted in R-743.
+- **Release.** `configs/capsprom_primary_scale_pilot_v1_release_v2.yaml` set to status
+  authorized, `training_enabled` true; `test_evaluation_enabled` stays closed. Contract, arms,
+  data, seeds, rules and output policy are those of release v1. `make check-remote` passed
+  before the authorization edit (1,472 passed, 56 skipped; the release test covers v1 and v2).
+- **bioserver03.** The waiter `ops/chain_psp.sh` (PID 44345) was stopped by hand at 22:37Z and
+  the boot-time resume row `chain-psp` removed (backup `resume_jobs.tsv.bak-chain-psp-v2`); the
+  log `ops/chain_psp.log` records why. Release v1 never started a fit; the bioserver03 run folder
+  keeps code, the six training files and dry-check logs and holds no output. The other chains
+  (G3 refit v3, T0 readout, pilot Z, stage 3) still run or wait.
+- **Registry.** The entry `capsprom-primary-scale-pilot-v1` moves to homegpu01 with the release v2
+  command and run folder; status stays queued.
+- **Next.** The LF snapshot of the commit that holds this release and the final CPU dry check on
+  homegpu01; the start after the Efficient CapsNet readout the owner placed first there, once
+  `nvidia-smi` shows no compute app (the job monitor session reports its end).
+- **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
+  partition was read.
 
 ## R-746 · 2026-12-06 · Dynamic-routing capsule dimension pilot: runner and instrumentation
 
@@ -17872,166 +17922,45 @@ The owner asked for the pilot code ("Implemente o código do piloto"). `src/caps
 
 The contract's pending list keeps only the bounded release.
 
-## R-743 · 2026-12-06 · Primary-scale pilot: release v2 drafted for homegpu01
+## R-747 · 2026-12-06 · T0 dimension readout started on bioserver03
 
-- **Request (project owner, 2026-12-06).** The owner lifted the homegpu01 rule at 22:15Z
-  (relayed by the job monitor session). Asked for a time estimate there, then "efficient
-  capsnet deve rodar antes" and "Sim, preparar a release v2". The bioserver03 queue still holds
-  four jobs ahead of the pilot (G3 refit v3 epochs, pilot Z, the T0 dimension readout, the
-  content-pooling stage 3 search; checked at 22:13Z).
-- **Estimate.** About 2 GPU hours (1h40 to 2h40) for the 126 fits on the GTX 1080, from residual
-  pilot v2 on the same host (198 fits in about 2h40, about 48 s a fit; weight decay v2 and
-  dropout v1 ran at about 31 s a fit). The F3 twin can run to 50 epochs. Rough, not measured on
-  this pilot.
-- **Release v2 (draft).** `configs/capsprom_primary_scale_pilot_v1_release_v2.yaml`, status
-  draft, `training_enabled` false. Same contract (6abf4c68...), arms, data, seeds, rules and
-  output policy as release v1; only the host (homegpu01, GTX 1080, environment
-  `/home/lauro/.conda/envs/capsprom-py313`), run folder
-  (`/home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1`), data source (the residual pilot
-  v2 run folder on homegpu01, checked against the materialization record), launcher and start
-  condition change. It starts after the Efficient CapsNet job the owner placed first on
-  homegpu01. Release v1 never started a fit; its bioserver03 waiter (`ops/chain_psp.sh`) and
-  resume row are removed before release v2 starts. The release test now covers both versions.
-- **Host.** SSH to homegpu01 was refused ("Connection reset by peer") after the reboot until
-  the owner logged on to its Windows session; it answered at 22:29Z. Run folder
-  `/home/lauro/capsprom_runs/capsprom_primary_scale_pilot_v1`: a preliminary LF archive of
-  6d76d2e with the release v2 draft overlaid (to be replaced by the commit that authorizes it);
-  the six trio files copied on the host from the residual pilot v2 run folder, all six matched
-  to `logs/data_SHA256SUMS` (the bioserver03 list, taken from the materialization record).
-- **Dry checks (preliminary).** CPU (`logs/dry_check_cpu.py`, 67a3798f...): contract
-  6abf4c68..., the six files match the record, run refuses without a release, the draft is
-  refused ("does not open training_enabled"), the 14 arm models build with the same parameter
-  counts as on bioserver03. GPU (`logs/gpu_check_psp.py`, 1f459dfd...; the GPU held no
-  process): GTX 1080, peak 100.1 MiB of 8,192 MiB for s20 bn_branch-b2-pn at batch 32.
-- **Next.** The owner's authorization; then the commit, the final snapshot and dry check, the
-  bioserver03 waiter stopped and its resume row removed, the registry entry moved, and the
-  start after the Efficient CapsNet job on homegpu01.
-- **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
-  partition was read. The bioserver03 waiter still runs.
+- **Start.** The G3 refit v3 epoch stage exited 0 at 22:47:00Z and chain_b3 at 22:47:25Z. The
+  waiter `chain_t0r.sh` (R-744) passed the CUDA check (RTX 3060, `logs/dry_check_readout_gpu.txt`)
+  and started the T0 dimension readout (R-697, R-698) at 22:47:28Z. This session checked on the
+  host that `run_readout.sh` (PID 50676) and its Python run (PID 50718) are alive on the GPU and
+  that the MLflow store was created.
+- **Registry.** `efficient-capsprom-dimension-readout-v1` is now running, with the start time and
+  launcher PID filled. The return, the decide and norms readings, and the log entry follow when
+  the job exits.
 
-## R-745 · 2026-12-06 · Primary-scale pilot: release v2 authorized, bioserver03 waiter stopped
+## R-748 · 2026-12-06 · Efficient CapsProm readout: release drafted and authorized
 
-- **Request (project owner, 2026-12-06).** "Autorizo a release v2", for the homegpu01 release
-  drafted in R-743.
-- **Release.** `configs/capsprom_primary_scale_pilot_v1_release_v2.yaml` set to status
-  authorized, `training_enabled` true; `test_evaluation_enabled` stays closed. Contract, arms,
-  data, seeds, rules and output policy are those of release v1. `make check-remote` passed
-  before the authorization edit (1,472 passed, 56 skipped; the release test covers v1 and v2).
-- **bioserver03.** The waiter `ops/chain_psp.sh` (PID 44345) was stopped by hand at 22:37Z and
-  the boot-time resume row `chain-psp` removed (backup `resume_jobs.tsv.bak-chain-psp-v2`); the
-  log `ops/chain_psp.log` records why. Release v1 never started a fit; the bioserver03 run folder
-  keeps code, the six training files and dry-check logs and holds no output. The other chains
-  (G3 refit v3, T0 readout, pilot Z, stage 3) still run or wait.
-- **Registry.** The entry `capsprom-primary-scale-pilot-v1` moves to homegpu01 with the release v2
-  command and run folder; status stays queued.
-- **Next.** The LF snapshot of the commit that holds this release and the final CPU dry check on
-  homegpu01; the start after the Efficient CapsNet readout the owner placed first there, once
-  `nvidia-smi` shows no compute app (the job monitor session reports its end).
-- **State.** No dataset, split, or approved contract changed. Nothing was trained. No test
-  partition was read.
-
-
-## R-741 · 2026-12-06 · PGCaps synthetic stage v4, 60-epoch probe: PG2v4 classifies as well as PG1, but its TSS read-out is 32 nt off
-
-- **Request.** The descriptive 60-epoch probe decided after P1 (R-733).
-- **Run.** bioserver04, same code as P1 (`pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` 66f6e052…, committed in efa66a2); PG2v4 seed 0, 60 epochs; `probe60_PG2v4_seed0.json` (sha256 4cd27ce8…, returned to `outputs/remote_snapshots/pgcaps_v4_p1/`, gitignored). Epochs 1 to 10 reproduce P1 exactly.
-- **Readout (the quantities fixed in R-733).**
-  - Epochs 10 / 30 / 60: training loss 0.666 / 0.326 / 0.101; validation accuracy 0.631 / 0.823 / 0.852; largest delta move 3.5 / 4.5 / 5.2 nt; class saturation 0.0 throughout; two-type agreement share 0.41 / 0.18 / 0.17. First epoch above 0.8 accuracy: 26 (v1 PG1 seed 0: 17). The loss passes 0.60 at about epoch 15.
-  - Epoch 60, gate quantities: MCC 0.714 against v1 PG1 seed 0 0.721 (difference −0.007; v1 PG2 and PG2p seed 0 had collapsed at 0.00 and 0.04); not collapsed (row distance 0.59); one-box rejection 0.93 (PG1 0.89); decoy-positive acceptance 0.74. TSS share within 2 nt **0.00**, median absolute error 32 nt, also 0.00 on decoy rows.
-  - Delta ends at −43.4, −14.8, +8.1, +43.2 nt; sigma at 6.2 to 7.8 nt.
-- **Reading (not tested; one seed).**
-  - For the first time a pose-agreement arm learns the classification and reaches the PG1 level at this seed; C5 and C6 together removed the saturation and the box-presence shortcut, and the remaining difference from P1 is speed (accuracy leaves chance at epoch 8 and reaches 0.8 at 26).
-  - G3 (TSS share 0.80) would fail by a wide margin. The class loss only asks the motif types to agree somewhere; shifting every delta by the same amount moves the agreement point without changing the loss, so nothing ties that point to the TSS. A 32-nt median error is the size of the distance from the -35 box to the TSS, which suggests the argmax sits on a consistent but shifted anchor; the probe did not save signed errors, so this is not shown. If so, the TSS read-out of the gate cannot be met without a signal that anchors the agreement point (a TSS term in the loss on synthetic rows, or a delta start fixed to the known box-to-TSS offsets), or G3 should read the TSS up to a learned constant shift.
-- **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).
-
-## R-742 · 2026-12-06 · PGCaps v4 TSS check: the error is a constant shift of −32 nt, tied to the TSS rather than to the -35 box
-
-- **Request (project owner, 2026-12-06, "Verificar antes").** Check whether the 32-nt TSS error of the 60-epoch probe (R-741) is a constant shift before redrafting.
-- **Code (uncommitted).** `pgcaps_synthetic.tss_offsets` and the `offsets` command of `scripts/run_pgcaps_synthetic.py`: retrain the fit and, at the last epoch, record per accepted validation positive the spacer, true TSS, argmax_t and decoy flag, with the signed-error median, quantiles, share within 2 nt of the median, per-spacer medians and counts. Two tests (one with a stub model shifted by 3 nt). 44 PGCaps tests pass; `make check-remote` 1469 passed, 56 skipped.
-- **Run.** bioserver04, CPU, standing rule; `/mnt/data/dprom/pgcaps_v4_offsets/` (`pgcaps_v4.py` 3012dc78…, `pgcaps_synthetic.py` a9d85e3b…); PG2v4 seed 0, 60 epochs; `offsets_PG2v4_seed0.json` (sha256 4e8ea3c3…, returned to `outputs/remote_snapshots/pgcaps_v4_offsets/`, gitignored). The fit reproduces R-741 exactly (MCC 0.7137, accuracy 0.852).
-- **Readout (385 accepted positives).** Signed error (argmax minus TSS): median −32 nt; quantiles 5/25/75/95 % at −35, −33, −31, −19.4; **81.6 % within 2 nt of the median**; median by spacer −32, −32, −32, −33, −33 for spacers 15 to 19; −33 on decoy rows and −32 on the others. Relative to the -10 box start the argmax sits at −20 ± 2 in most rows (mode −21, 28 %); relative to the -35 box start it spreads over 0 to 5 nt with the spacer (mode 19 %).
-- **Reading.** The agreement point is learned precisely but anchored 32 nt upstream of the TSS: it follows the TSS and the -10 box (spacer-independent), not the -35 box. The class loss fixes the geometry up to a common shift, as R-741 suspected. Read up to that constant shift, this seed would pass the G3 threshold (0.82 against 0.80); read as written it fails (0.00). For a v5: either anchor the agreement point (delta starts fixed to the box-to-TSS offsets, or a TSS term on synthetic rows), or read G3 after one shift estimated on the training rows (estimating it on the validation rows it is scored on would flatter it). Either is a gate or design change and needs a new contract.
-- **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).
-
-## R-752 · 2026-12-06 · T0 dimension readout: the smaller capsules keep validation MCC in all three datasets
-
-- **Run.** The readout of the T0 capsule-dimension search (R-697, R-698, R-747) ran on bioserver03
-  (RTX 3060) from 22:47:28Z to 23:42:28Z. The run, decide and norms all exited 0, and 90 of 90
-  fold jobs completed. The files came back to
-  `outputs/remote_snapshots/efficient_capsprom_dimension_readout_v1/` and matched
-  `logs/RETURN_SHA256SUMS_READOUT`: plan_state e69e797b…, decide 1166d088…, norms 062d1ff3…,
-  mlflow.db 3b475d38…, run log aa2661d4…, GPU check ee7915b3…. The resume row chain-t0r was
-  removed.
-- **Reading (seeds 42 to 44).** Each number is the median over seeds of the mean validation MCC
-  over five inner folds. Arm D is the dimension-study lock and arm E is the Efficient lock (R-450).
-
-  | Dataset | D | E | median D − E | params D / E |
-  |---|---|---|---|---|
-  | C. pneumoniae (CDBProm) | 0.7826 | 0.7819 | +0.0029 | 359,917 / 559,228 (0.64) |
-  | E. coli σ70 (CNNProm) | 0.7880 | 0.7749 | +0.0120 | 171,378 / 305,964 (0.56) |
-  | P. putida KT2440 (iPro-MP) | 0.3970 | 0.3833 | +0.0137 | 86,848 / 235,190 (0.37) |
-
-  Under the contract's rule (δ = 0.01), parsimony holds in all three datasets and no difference is
-  below −δ, so the screen summary is **positive**. The seeds 43 and 44 sensitivity agrees: the
-  differences are −0.0083, +0.0126 and +0.0136, all three show parsimony, and the summary is
-  positive. The C. pneumoniae difference changes sign between the two seed sets but stays within
-  δ. This is a validation-only screen on the pilot P trio. No test partition was read, and no
-  score here is a performance claim.
-- **Checks.** Seed 42 reproduces the search ledgers exactly for arm D (difference 0.0 in all three
-  datasets). For arm E it differs by at most 0.0053 (E. coli) and 0.0021 (P. putida), and by 0.0 on
-  C. pneumoniae; the E lock comes from the earlier Efficient study (R-450). Degenerate fits (best
-  validation MCC < 0.05, M-20): 0 of 15 for every arm and dataset in the refit. Every sampled
-  dimension cell of the search ledgers has rate 0.0 (21, 19 and 22 cells).
-- **Class-capsule norms.** These are medians from the best checkpoints, taken over all validation
-  rows of both labels. C. pneumoniae: lengths about 0.57 to 0.62 for both capsules and both arms,
-  with none saturated. E. coli: class-0 capsule length about 0.86 with 1.0–3.3 % of rows above 0.95
-  (D 2.5 % on all seeds, E 1.0–3.3 %), and class-1 capsule length 0.17–0.20. P. putida: class-0
-  about 0.76, class-1 about 0.44–0.48, with none saturated. D and E do not differ in norms by more
-  than the variation between seeds.
-- **Retention.** Checkpoints and the host copy of the training rows remain in the run folder. The
-  release removes them after this log entry unless the owner decides otherwise. The owner chose to
-  keep them for now ("Keep them for now", 2026-12-06).
-
-## R-751 · 2026-12-06 · Efficient CapsProm readout: failed screen (exploratory null)
-
-- **Run.** Ran on homegpu01 under release `9e792506…` (R-748) from 22:57:43Z to 23:11:47Z,
-  exit code 0. All 45 fold jobs completed.
-  - Best epochs ran from 3 to 41 and every job stopped early. That is why the run took 14 min
-    rather than the 45 to 60 min estimate.
-  - Returned files, checksum-verified against the host, under
-    `outputs/remote_snapshots/efficient_capsprom_readout_v1/`: `plan_state.json` (`3e5251cb…`),
-    `mlflow.db` (`84a0b5fc…`) and `readout.log`.
-- **Readout.** `scripts/run_efficient_readout.py decide` ran on the workstation, with the Q0 anchor
-  of pilot Q v2 (`85a1e788…`) checked by `with_anchor`. Output:
-  `outputs/efficient_capsprom_readout_v1/decide.json` (`3660eae8…`). Inner-fold validation MCC,
-  mean over five folds:
-
-  | Dataset | E (42 / 43 / 44) | Q0 (42 / 43 / 44) | Median E − Q0 | Seeds 43–44 | Parameters E / Q0 |
-  | --- | --- | --- | --- | --- | --- |
-  | *C. pneumoniae* | 0.782 / 0.791 / 0.777 | 0.641 / 0.805 / 0.807 | −0.014 | −0.022 | 559,228 / 818,479 (0.68) |
-  | CNNProm *E. coli* | 0.791 / 0.774 / 0.775 | 0.808 / 0.810 / 0.815 | −0.036 | −0.038 | 305,964 / 1,172,096 (0.26) |
-  | *P. putida* | 0.384 / 0.387 / 0.382 | 0.403 / 0.392 / 0.396 | −0.014 | −0.009 | 235,190 / 1,294,456 (0.18) |
-
-  - **Rule.** No dataset reaches +0.01, and all three fall below −0.01, so E is not promoted.
-    The sensitivity on seeds 43 and 44 does not promote it either.
-  - **Parsimony reading.** No dataset has a median of at least −0.01, so the reading is empty.
-  - **Reproduction.** Seed 42 reproduces the search's lock-trial fold scores exactly: the
-    largest absolute difference is 0.0 in all three datasets. Under the release code, this is
-    an empirical confirmation of R1 (R-748).
-  - **C. pneumoniae.** Q0 seed 42 (0.641) is a low outlier. E wins that seed by +0.141 and loses
-    the other two, so the median is set by seeds 43 and 44.
-- **Finding F-234.** The Efficient lock (S2g with its rule-B search lock) does not reach the G3
-  lock on inner-fold validation MCC in any of the three pilot-P datasets. It is 0.014 to 0.036
-  below the lock while using 18% to 68% of its parameters. The search's selection scores at
-  seed 42 (0.782, 0.791, 0.384; R-450) reproduce exactly, so the gap is not a code or host
-  effect.
-- **Consequence.** Under the contract this is a failed screen, reported as an exploratory null
-  and not expanded. No successor study on the 36 datasets follows from it.
-- **State.**
-  - The registry entry `efficient-capsprom-readout-v1` is closed as completed.
-  - Checkpoints and the copy of the training rows stay in the homegpu01 run folder until the
-    owner decides to remove them (release retention).
-  - No test partition was read.
+- **Request.** The job monitor relayed that the owner lifted the homegpu01 job rule at 22:15Z
+  ("homegpu01 já pode ser utilizado"). The owner asked for the release ("Sim, redigir") and then
+  authorized it ("Autorizar").
+- **Release.** `configs/efficient_capsprom_readout_v1_release_v1.yaml` (`9e792506…`). It opens
+  only `training_enabled` of the readout contract (`ba3f5909…`; R-453, R-455). Scope: 45 fold
+  jobs of arm E on homegpu01, environment capsprom-py313-torch2130-cu126, then `decide` on the
+  workstation against the Q0 units of pilot Q v2.
+- **Equivalence (contract `anchor.equivalence`).** The diffs are recorded in the release.
+  - Engine path, 7697d68 to 2d3ba98: canonical_neural, modeling_pilot_q, models/capsprom,
+    neural_training and recon_global changed.
+  - S2g model, 0de0f42 to 2d3ba98: capsprom_efficient, efficient_local, g3_local and
+    search_spaces changed.
+  - Every change is either an option that is off at its default or the removal of unused code.
+    The Q0 and E locks set none of these options.
+- **Owner decisions (the draft's recommendations, accepted with "Autorizar").**
+  - R1: the reading that behavior is unchanged meets the clause that the code is unchanged.
+  - R2: the seed-42 reproduction stays report-only, as the contract fixes it.
+  - R3: a new run folder, `/home/lauro/capsprom_runs/efficient_capsprom_readout_v1`. The search
+    run folder named by the contract was absent from homegpu01 at 22:35Z, and no removal was
+    recorded. The six contract-v2 training files are sent again and checked against the
+    materialization record.
+- **Tests.** `tests/test_efficient_capsprom_readout_v1.py` checks that the release targets
+  this contract and opens only its training gate. `make check-remote` passed on the draft
+  (1,471 passed, 56 skipped).
+- **State.** No contract changed. No test partition is read. The launch, the registry entry
+  and the dry check follow and will be recorded.
 
 ## R-749 · 2026-12-06 · F3 counterfactual: checkpoints found, contract drafted and design approved
 
@@ -18080,6 +18009,95 @@ The contract's pending list keeps only the bounded release.
 - **Reading.** The TSS position is not identified by the class loss: where the agreement point lands depends on the seed and on the delta start, and the loss changes by at most about 0.1 over ±32 nt without a minimum at the TSS. R-742's clean −32 shift is one seed's outcome, not a property of the design. A gate read up to a constant shift would pass seed 0 only. Anchoring needs a signal in training (a TSS term on synthetic rows), not only a start. Seed-to-seed classification spread is also wide (MCC 0.49 to 0.71 over three seeds).
 - **State.** No contract, release, dataset or split changed. The v4 stage stays stopped by P1 (R-732).
 
+## R-751 · 2026-12-06 · Efficient CapsProm readout: failed screen (exploratory null)
+
+- **Run.** Ran on homegpu01 under release `9e792506…` (R-748) from 22:57:43Z to 23:11:47Z,
+  exit code 0. All 45 fold jobs completed.
+  - Best epochs ran from 3 to 41 and every job stopped early. That is why the run took 14 min
+    rather than the 45 to 60 min estimate.
+  - Returned files, checksum-verified against the host, under
+    `outputs/remote_snapshots/efficient_capsprom_readout_v1/`: `plan_state.json` (`3e5251cb…`),
+    `mlflow.db` (`84a0b5fc…`) and `readout.log`.
+- **Readout.** `scripts/run_efficient_readout.py decide` ran on the workstation, with the Q0 anchor
+  of pilot Q v2 (`85a1e788…`) checked by `with_anchor`. Output:
+  `outputs/efficient_capsprom_readout_v1/decide.json` (`3660eae8…`). Inner-fold validation MCC,
+  mean over five folds:
+
+  | Dataset | E (42 / 43 / 44) | Q0 (42 / 43 / 44) | Median E − Q0 | Seeds 43–44 | Parameters E / Q0 |
+  | --- | --- | --- | --- | --- | --- |
+  | *C. pneumoniae* | 0.782 / 0.791 / 0.777 | 0.641 / 0.805 / 0.807 | −0.014 | −0.022 | 559,228 / 818,479 (0.68) |
+  | CNNProm *E. coli* | 0.791 / 0.774 / 0.775 | 0.808 / 0.810 / 0.815 | −0.036 | −0.038 | 305,964 / 1,172,096 (0.26) |
+  | *P. putida* | 0.384 / 0.387 / 0.382 | 0.403 / 0.392 / 0.396 | −0.014 | −0.009 | 235,190 / 1,294,456 (0.18) |
+
+  - **Rule.** No dataset reaches +0.01, and all three fall below −0.01, so E is not promoted.
+    The sensitivity on seeds 43 and 44 does not promote it either.
+  - **Parsimony reading.** No dataset has a median of at least −0.01, so the reading is empty.
+  - **Reproduction.** Seed 42 reproduces the search's lock-trial fold scores exactly: the
+    largest absolute difference is 0.0 in all three datasets. Under the release code, this is
+    an empirical confirmation of R1 (R-748).
+  - **C. pneumoniae.** Q0 seed 42 (0.641) is a low outlier. E wins that seed by +0.141 and loses
+    the other two, so the median is set by seeds 43 and 44.
+- **Finding F-234.** The Efficient lock (S2g with its rule-B search lock) does not reach the G3
+  lock on inner-fold validation MCC in any of the three pilot-P datasets. It is 0.014 to 0.036
+  below the lock while using 18% to 68% of its parameters. The search's selection scores at
+  seed 42 (0.782, 0.791, 0.384; R-450) reproduce exactly, so the gap is not a code or host
+  effect.
+- **Consequence.** Under the contract this is a failed screen, reported as an exploratory null
+  and not expanded. No successor study on the 36 datasets follows from it.
+- **State.**
+  - The registry entry `efficient-capsprom-readout-v1` is closed as completed.
+  - Checkpoints and the copy of the training rows stay in the homegpu01 run folder until the
+    owner decides to remove them (release retention).
+  - No test partition was read.
+
+## R-752 · 2026-12-06 · T0 dimension readout: the smaller capsules keep validation MCC in all three datasets
+
+- **Run.** The readout of the T0 capsule-dimension search (R-697, R-698, R-747) ran on bioserver03
+  (RTX 3060) from 22:47:28Z to 23:42:28Z. The run, decide and norms all exited 0, and 90 of 90
+  fold jobs completed. The files came back to
+  `outputs/remote_snapshots/efficient_capsprom_dimension_readout_v1/` and matched
+  `logs/RETURN_SHA256SUMS_READOUT`: plan_state e69e797b…, decide 1166d088…, norms 062d1ff3…,
+  mlflow.db 3b475d38…, run log aa2661d4…, GPU check ee7915b3…. The resume row chain-t0r was
+  removed.
+- **Reading (seeds 42 to 44).** Each number is the median over seeds of the mean validation MCC
+  over five inner folds. Arm D is the dimension-study lock and arm E is the Efficient lock (R-450).
+
+  | Dataset | D | E | median D − E | params D / E |
+  |---|---|---|---|---|
+  | C. pneumoniae (CDBProm) | 0.7826 | 0.7819 | +0.0029 | 359,917 / 559,228 (0.64) |
+  | E. coli σ70 (CNNProm) | 0.7880 | 0.7749 | +0.0120 | 171,378 / 305,964 (0.56) |
+  | P. putida KT2440 (iPro-MP) | 0.3970 | 0.3833 | +0.0137 | 86,848 / 235,190 (0.37) |
+
+  Under the contract's rule (δ = 0.01), parsimony holds in all three datasets and no difference is
+  below −δ, so the screen summary is **positive**. The seeds 43 and 44 sensitivity agrees: the
+  differences are −0.0083, +0.0126 and +0.0136, all three show parsimony, and the summary is
+  positive. The C. pneumoniae difference changes sign between the two seed sets but stays within
+  δ. This is a validation-only screen on the pilot P trio. No test partition was read, and no
+  score here is a performance claim.
+- **Checks.** Seed 42 reproduces the search ledgers exactly for arm D (difference 0.0 in all three
+  datasets). For arm E it differs by at most 0.0053 (E. coli) and 0.0021 (P. putida), and by 0.0 on
+  C. pneumoniae; the E lock comes from the earlier Efficient study (R-450). Degenerate fits (best
+  validation MCC < 0.05, M-20): 0 of 15 for every arm and dataset in the refit. Every sampled
+  dimension cell of the search ledgers has rate 0.0 (21, 19 and 22 cells).
+- **Class-capsule norms.** These are medians from the best checkpoints, taken over all validation
+  rows of both labels. C. pneumoniae: lengths about 0.57 to 0.62 for both capsules and both arms,
+  with none saturated. E. coli: class-0 capsule length about 0.86 with 1.0–3.3 % of rows above 0.95
+  (D 2.5 % on all seeds, E 1.0–3.3 %), and class-1 capsule length 0.17–0.20. P. putida: class-0
+  about 0.76, class-1 about 0.44–0.48, with none saturated. D and E do not differ in norms by more
+  than the variation between seeds.
+- **Retention.** Checkpoints and the host copy of the training rows remain in the run folder. The
+  release removes them after this log entry unless the owner decides otherwise. The owner chose to
+  keep them for now ("Keep them for now", 2026-12-06).
+
+## R-753 · 2026-12-06 · PGCaps synthetic stage v5 drafted: a TSS term in the training loss (C7)
+
+- **Request (project owner, 2026-12-06).** "Redija o v5", after the identifiability tests (R-750).
+- **Draft.** `configs/pgcaps_synthetic_stage_v5.yaml` (status draft_execution_blocked). The v4 arms with C7: the training loss is BCE + lambda * L_tss, with L_tss the cross-entropy of softmax over t of the promoter capsule length / tau at the generator's TSS, on the positive training rows only; lambda 1, tau 0.1. Arms PG2v5, PG2pv5 and PG2v5m (descriptive); `pgcaps_v4.py` unchanged, C7 lives in the runner's training step. P1: at epoch 10, BCE below 0.60, one-box rejection at least 0.5 and validation TSS share within 2 nt at least 0.5. Pins the v4 contract and model code and the probe snapshots of R-732, R-741, R-742 and R-750.
+- **Why this route.** R-750 showed the class loss does not identify the TSS: the anchor follows the seed and the delta start, so neither a shift-tolerant G3 (passes seed 0 only) nor a start at box-to-TSS offsets (collapsed) fixes it; a training signal is needed.
+- **Caveat recorded in the contract.** G3 now reads a trained quantity: it tests that the TSS learned on training rows holds on unseen rows of the same generator, not that it emerges from the class loss (open questions 3 and 4 offer a C7 limited to the first 10 epochs).
+- **Open questions (7).** Form of C7; lambda and tau; how long C7 acts; what G3 means now; the P1 rule; the project stage (a TSS term needs TSS positions on project rows, E9); seeds.
+- **State.** No run, release, dataset or split changed. Every gate of v5 is closed.
+
 ## R-754 · 2026-12-07 · Primary-scale pilot readout: BatchNorm before the squash is not admissible; F3 is adopted for its scope
 
 - **Run.** homegpu01, release v2 (R-745), code 84e1a86. The waiter started `run_py.sh` at
@@ -18115,6 +18133,11 @@ The contract's pending list keeps only the bounded release.
 - **Registry.** `capsprom-primary-scale-pilot-v1` closed: completed, exit code 0.
 - **State.** No dataset, split, contract or release changed. The owner decides what follows.
 
+## R-755 · 2026-12-06 · PGCaps synthetic stage v5: owner answers to the seven open questions
+
+- **Answer (project owner, 2026-12-06).** "Aceito as sete": every recommendation of R-753 adopted. C7 is the cross-entropy of softmax_t(|v_t| / tau) at the TSS on positive training rows, lambda 1 and tau 0.1 fixed, at every epoch; G3 kept as written, with the readout stating that it tests generalisation of a trained TSS; P1 as drafted (BCE below 0.60, one-box rejection at least 0.5, validation TSS share within 2 nt at least 0.5 at epoch 10); the project stage left to the trio pilot's contract; 10 seeds.
+- **Contract.** `configs/pgcaps_synthetic_stage_v5.yaml` records the answers under owner_answers; status stays draft_execution_blocked until approval.
+- **State.** No run, release, dataset or split changed. Every gate of v5 is closed.
 
 ## R-756 · 2026-12-07 · Primary-scale pilot: owner decision on b0, F3 and the residual axis
 
@@ -18139,6 +18162,12 @@ The contract's pending list keeps only the bounded release.
 - **State.** No contract, release, dataset or split changed. Nothing was trained. No test
   partition was read.
 
+## R-757 · 2026-12-06 · PGCaps synthetic stage v5: design approved
+
+- **Approval (project owner, 2026-12-06).** "Aprovo", for `configs/pgcaps_synthetic_stage_v5.yaml` as drafted in R-753 with the answers of R-755.
+- **Contract.** Status design_approved_execution_blocked; sha256 88bbe5a72a055324c7840c2496da2f22b403c3b2b2d58de4210cbfebd2020039. The design gate is open; the code gate (v5 stage in the runner, C7 in the training step, the added trace fields, unit tests, make check-remote) and the execution gate (probe P1 passed and a release for bioserver04) stay closed.
+- **State.** No run, release, dataset or split changed.
+
 ## R-758 · 2026-12-07 · Primary-scale pilot: checkpoints deleted on homegpu01
 
 - **Request (project owner, 2026-12-07, "Apague os checkpoints do piloto no homegpu01", then
@@ -18154,27 +18183,6 @@ The contract's pending list keeps only the bounded release.
   checkpoints on homegpu01 were not touched.
 - **Registry.** The note of `capsprom-primary-scale-pilot-v1` records the deletion.
 - **State.** No dataset, split, contract or release changed. No test partition was read.
-
-## R-753 · 2026-12-06 · PGCaps synthetic stage v5 drafted: a TSS term in the training loss (C7)
-
-- **Request (project owner, 2026-12-06).** "Redija o v5", after the identifiability tests (R-750).
-- **Draft.** `configs/pgcaps_synthetic_stage_v5.yaml` (status draft_execution_blocked). The v4 arms with C7: the training loss is BCE + lambda * L_tss, with L_tss the cross-entropy of softmax over t of the promoter capsule length / tau at the generator's TSS, on the positive training rows only; lambda 1, tau 0.1. Arms PG2v5, PG2pv5 and PG2v5m (descriptive); `pgcaps_v4.py` unchanged, C7 lives in the runner's training step. P1: at epoch 10, BCE below 0.60, one-box rejection at least 0.5 and validation TSS share within 2 nt at least 0.5. Pins the v4 contract and model code and the probe snapshots of R-732, R-741, R-742 and R-750.
-- **Why this route.** R-750 showed the class loss does not identify the TSS: the anchor follows the seed and the delta start, so neither a shift-tolerant G3 (passes seed 0 only) nor a start at box-to-TSS offsets (collapsed) fixes it; a training signal is needed.
-- **Caveat recorded in the contract.** G3 now reads a trained quantity: it tests that the TSS learned on training rows holds on unseen rows of the same generator, not that it emerges from the class loss (open questions 3 and 4 offer a C7 limited to the first 10 epochs).
-- **Open questions (7).** Form of C7; lambda and tau; how long C7 acts; what G3 means now; the P1 rule; the project stage (a TSS term needs TSS positions on project rows, E9); seeds.
-- **State.** No run, release, dataset or split changed. Every gate of v5 is closed.
-
-## R-755 · 2026-12-06 · PGCaps synthetic stage v5: owner answers to the seven open questions
-
-- **Answer (project owner, 2026-12-06).** "Aceito as sete": every recommendation of R-753 adopted. C7 is the cross-entropy of softmax_t(|v_t| / tau) at the TSS on positive training rows, lambda 1 and tau 0.1 fixed, at every epoch; G3 kept as written, with the readout stating that it tests generalisation of a trained TSS; P1 as drafted (BCE below 0.60, one-box rejection at least 0.5, validation TSS share within 2 nt at least 0.5 at epoch 10); the project stage left to the trio pilot's contract; 10 seeds.
-- **Contract.** `configs/pgcaps_synthetic_stage_v5.yaml` records the answers under owner_answers; status stays draft_execution_blocked until approval.
-- **State.** No run, release, dataset or split changed. Every gate of v5 is closed.
-
-## R-757 · 2026-12-06 · PGCaps synthetic stage v5: design approved
-
-- **Approval (project owner, 2026-12-06).** "Aprovo", for `configs/pgcaps_synthetic_stage_v5.yaml` as drafted in R-753 with the answers of R-755.
-- **Contract.** Status design_approved_execution_blocked; sha256 88bbe5a72a055324c7840c2496da2f22b403c3b2b2d58de4210cbfebd2020039. The design gate is open; the code gate (v5 stage in the runner, C7 in the training step, the added trace fields, unit tests, make check-remote) and the execution gate (probe P1 passed and a release for bioserver04) stay closed.
-- **State.** No run, release, dataset or split changed.
 
 ## R-759 · 2026-12-06 · G3 refit v3: epoch selection completed, compared with v1 and v2, final-fit release drafted
 
@@ -18213,6 +18221,14 @@ The contract's pending list keeps only the bounded release.
 - **Next.** Send this commit and the six training files to homegpu01, run the CPU and GPU dry checks, then ask the owner for the extension and the authorization. The bioserver03 waiter `ops/chain_s3.sh` is stopped and its resume row removed only after the authorization, before the first fit; until then it still waits for pilot Z.
 - **State.** Nothing sent to homegpu01, nothing trained.
 
+## R-761 · 2026-12-06 · PGCaps synthetic stage v5: code written, the PGCaps tests pass
+
+- **Request (project owner, 2026-12-06).** "Commite e comece", after the approval of R-757.
+- **Code.** `src/capsprom/pgcaps_synthetic.py`: stage v5 (contract sha256 88bbe5a7…), `tss_loss` (C7: cross-entropy of softmax_t(|v_t| / tau) at the TSS over the positive rows of the batch, zero without positives), and `train_fit` adds `TSS_WEIGHT` (1.0) times it for the v5 arms, which build the v4 model (`pgcaps_v4.py` unchanged); the promoter length is read from the C4 output through a forward hook. The trace records `bce` and `tss_loss` per epoch; the final evaluation adds `tss_signed_error` (median, share within 2 nt of the median, median by spacer), shared with the R-742 diagnostic. `--stage v5` in `scripts/run_pgcaps_synthetic.py`.
+- **Tests.** `tests/test_pgcaps_synthetic_v5.py` (9 with the parametrised cases): the TSS term against a hand computation and at zero without positives; lambda 0 reproduces the v4 fit exactly over two epochs; `tss_weight` refused outside v5; the TSS term alone gives nonzero gradient on delta and sigma in each arm; the trace sums the two loss parts; the contract and pins match the runner; the plan has 30 fits. The PGCaps tests (v1 to v5, 44) pass; ruff clean.
+- **Full suite.** `make check-remote`: 1467 passed, 58 skipped, 1 failed and 8 errors, all outside PGCaps and in other sessions' uncommitted files (`tests/test_primary_scale_pilot.py` on a changed pinned spec; `tests/test_capsprom_dynamic_dimension_pilot_v1.py` on an uncommitted contract).
+- **State.** The code gate needs the full suite green for the tree; the execution gate (probe P1 and a release for bioserver04) stays closed. No run, release, dataset or split changed.
+
 ## R-762 · 2026-12-06 · G3 refit v3: final-fit release authorized
 
 - **Request (project owner, 2026-12-06, "Yes, authorize").** The question was whether to authorize the G3 v3 final fits on bioserver03, in the next free slot, after the epoch-stage readout (R-759).
@@ -18232,14 +18248,6 @@ The contract's pending list keeps only the bounded release.
 - **Registry.** Entry `capsprom-g3-local-final-v3-final`, status `queued`; start time and PID are filled when the waiter starts the job.
 - **Expected timing, rough.** About 2 h once started; the start depends on pilot Z and on whether stage 3 stays on this host.
 - **State.** Nothing trained yet. No test partition is read.
-
-## R-761 · 2026-12-06 · PGCaps synthetic stage v5: code written, the PGCaps tests pass
-
-- **Request (project owner, 2026-12-06).** "Commite e comece", after the approval of R-757.
-- **Code.** `src/capsprom/pgcaps_synthetic.py`: stage v5 (contract sha256 88bbe5a7…), `tss_loss` (C7: cross-entropy of softmax_t(|v_t| / tau) at the TSS over the positive rows of the batch, zero without positives), and `train_fit` adds `TSS_WEIGHT` (1.0) times it for the v5 arms, which build the v4 model (`pgcaps_v4.py` unchanged); the promoter length is read from the C4 output through a forward hook. The trace records `bce` and `tss_loss` per epoch; the final evaluation adds `tss_signed_error` (median, share within 2 nt of the median, median by spacer), shared with the R-742 diagnostic. `--stage v5` in `scripts/run_pgcaps_synthetic.py`.
-- **Tests.** `tests/test_pgcaps_synthetic_v5.py` (9 with the parametrised cases): the TSS term against a hand computation and at zero without positives; lambda 0 reproduces the v4 fit exactly over two epochs; `tss_weight` refused outside v5; the TSS term alone gives nonzero gradient on delta and sigma in each arm; the trace sums the two loss parts; the contract and pins match the runner; the plan has 30 fits. The PGCaps tests (v1 to v5, 44) pass; ruff clean.
-- **Full suite.** `make check-remote`: 1467 passed, 58 skipped, 1 failed and 8 errors, all outside PGCaps and in other sessions' uncommitted files (`tests/test_primary_scale_pilot.py` on a changed pinned spec; `tests/test_capsprom_dynamic_dimension_pilot_v1.py` on an uncommitted contract).
-- **State.** The code gate needs the full suite green for the tree; the execution gate (probe P1 and a release for bioserver04) stays closed. No run, release, dataset or split changed.
 
 ## R-764 · 2026-12-07 · Content-pooling stage 3 search: release v2 authorized, RegulonDB rows extended to it on homegpu01
 
@@ -18358,6 +18366,14 @@ The contract's pending list keeps only the bounded release.
 - **Number.** Commit `ece15dc` closed the registry entry citing R-772, which the PGCaps stage v5 readout holds; this entry is R-774, and the registry note now cites it.
 - **State.** Registry entry `capsprom-g3-local-final-v3-final` is completed. Nothing was evaluated on test: test scoring under v3 needs its own contract step, gate and release, and the driver still refuses test scoring for an adjusted contract (a predictor built with the same adjust is not implemented).
 
+## R-775 · 2026-12-07 · PGCaps trio pilot drafted
+
+- **Request (project owner, 2026-12-07).** "Redija o contrato do piloto trio", after the synthetic stage v5 passed (R-773).
+- **Draft.** `configs/pgcaps_trio_pilot_v1.yaml` (status draft_execution_blocked). Arms W0 (the G3 lock under F1 at twice the rate, pilot W, reused after a one-job equivalence check), PG1 (motif capsules and C10, no pose agreement), PG2v5 and PG2pv5 (tested), PG2v5m (descriptive); the shared trio (C. pneumoniae, E. coli sigma70, P. putida KT2440 for collapse only), seeds 42 to 46, five inner folds, G3 fold rules; 300 new fits. Decision: "reaches the lock" when the median paired difference against W0 is at least -0.01 on C. pneumoniae and E. coli, "beats the lock" at +0.01 on both, with a collapse guard; a pass supports a search and the wider set under separate contracts only.
+- **Design issue raised.** Every trio positive has its TSS at index 60 of the -60..+20 window, so C7's target is constant on project rows: it anchors delta but a positional template satisfies it equally. Recommended (open question 1): C7 at index 60 with a random training shift of -10 to +10 nt (N-padded, same draw for both classes), plus a descriptive shift test on validation windows for every arm.
+- **Open questions (7).** The TSS term on aligned windows; motif types (4 or 8); training settings (synthetic or lock); the shift test; arms; host (homegpu01, W0's host, or bioserver03); seeds.
+- **State.** No run, release, dataset or split changed. Every gate is closed.
+
 ## R-776 · 2026-12-07 · G3 refit v3: test evaluation prepared (code and draft release)
 
 - **Request (project owner, 2026-12-07, "prepare a avaliação no teste da v3").**
@@ -18366,22 +18382,6 @@ The contract's pending list keeps only the bounded release.
 - **Draft release.** `configs/capsprom_g3_local_final_v3_test_release_v1.yaml` 1.0.0 (`9907765d…`), `draft_pending_owner_authorization`, every gate closed. Same scope as the first v1 test release (R-324, R-330): strategy A on the 360 final models and sensitivity C on the 1,800 fold checkpoints, the rule (ii) sensitivity, homology-group bootstrap intervals of protocol v6, one MLflow run per job. It pins the contract (`6fb83c4a…`), the final-fit release (`f31c8c22…`), the final-fit plan (`f391dbd6…`, R-774), the materialization record, the v6 execution successor, and the rule (ii) audit state. Host bioserver03, run folder `/mnt/nupeb/dprom/capsprom_g3_local_final_v3`; inference only, well under 1 GPU hour.
 - **Open blockers.** `test_evaluation_enabled` of `configs/evaluation_protocol_v6_execution_v1.yaml` is false and opens only by owner decision (R-293); the timing of test evaluation, shared with G1 (R-323), is the owner's. The descriptive second release (one-feature references, strata, per-source reading) has no v3 counterpart yet.
 - **State.** Nothing scored; no test file was sent or read.
-
-## R-778 · 2026-12-07 · Dynamic-routing capsule dimension pilot: the mixed model of the readings implemented
-
-- **Gap.** The contract's readings include a linear mixed model of the five-fold mean MCC on log d_in, log d_out, log N, F1 and routing iterations, with the dataset as a random effect. R-746 left it out because statsmodels is not installed, and it is installed on neither bioserver03 nor bioserver04.
-- **Code.** `mixed_model` in `src/capsprom/dynamic_dimension_pilot.py` fits a random-intercept model by REML in numpy, with Wald 95% intervals.
-  - It finds the variance ratio on a log grid refined by golden section, and drops constant predictors, reporting them.
-  - It returns an explicit error for a rank-deficient design.
-  - `decide` now reports it under `mixed_model`. N is the number of primary capsules (the F1 scale). N does not vary with d_in or d_out, only across datasets, so log N is confounded with the dataset intercept; the readout states this.
-- **Tests.** `tests/test_dynamic_dimension_pilot.py` checks that the fit:
-  - recovers simulated fixed effects and the group variance;
-  - equals the ANOVA estimates in a balanced one-way layout;
-  - drops constant predictors and refuses a rank-deficient design.
-
-  The full suite passed on bioserver04 (1,504 passed, 59 skipped). `make check-remote` stopped at ruff on another session's uncommitted `scripts/inventory_genomic_offset_admissibility.py`, so ruff and pytest were run directly there with that file excluded.
-- **Dry run.** `decide` with this code ran read-only on bioserver03 over the completed C. pneumoniae units of the running pilot (750 fits, scratch copy of the code). It worked on the real files. No reading is reported from it, and nothing was chosen.
-- **Use.** At the readout, this commit is extracted over the run folder's code and verified. Then `measure --device cuda` and `decide` run on the host. The running pilot keeps its code (`6814ee3`); training does not use this function.
 
 ## R-777 · 2026-12-07 · Label-noise pilot readout (pilot Z, lever X5): no arm helps; the G3 loss stays as it is
 
@@ -18464,6 +18464,18 @@ The contract's pending list keeps only the bounded release.
 - **Open questions (section 8).** Development set, held-out set, acceptance, use, and a small contract to hash the freeze; each with a recommended answer.
 - **State.** No dataset, split, contract, release or run changed. No test partition was read.
 
+## R-782 · 2026-12-07 · Consolidation pilot (pilot K) drafted
+
+- **Request (project owner, 2026-12-07, "Desenhe o piloto de consolidação").**
+- **Proposal.** `specs/consolidation_pilot_proposal.md`: one predeclared change at a time on the G3 lock under the G3 refit v3 training (F1, SB2, twice the lock's rate), on the shared trio (*C. pneumoniae*, *E. coli* σ70, *P. putida*), seeds 13, 29, 42, 71, 101.
+  - Arms: K0, the v3 inner folds reused with a one-job equivalence check; K1, the pilot P 3-mer and GC second input (A4, R-239); K2, its permuted-vector control (A6); K3, shift augmentation of ±2 nt on training windows (X2); K4, exponential activation after the first convolution (X3, Koo and Ploenzke 2021). A kernel arm K5 (the R-780 lead) was dropped after R-784 corrected that lead.
+  - 300 fits and one check, about 2 to 3 h of one GPU, rough.
+  - Rule (δ = 0.01): at least +δ on two of three datasets, none below −δ, no added collapse; K1 also needs K1 − K2 ≥ +δ. A helping arm supports only a successor G3 contract on all 36 datasets.
+  - Out of scope: the SparseCapsProm head T3-i6-o16, arm combinations, pretraining (X6).
+- **Open owner decisions D1 to D6.** Arms, datasets, seeds, shift and kernel values, timing against the v3 test release (recommended: read this pilot before authorizing it), and host.
+- **Code needed before a contract.** K1 and K2 join `BranchCapsProm` to the G3 engine with F1 and SB2; K3 a training-only shift; K4 an activation option.
+- **State.** Proposal only. No contract, dataset, split, or model changed. No test partition was read.
+
 ## R-783 · 2026-12-07 · Content-pooling stage 3 search (SparseCapsProm T3): returned, rule-B locks recorded
 
 - **Run.** `sparse-capsprom-search-study-v1` on homegpu01 under release v2 (R-764) ended with exit code 0 at 12:34:31Z, about 10.4 h after the start (02:09:55Z). Three TPE studies of 50 trials; 206, 211 and 222 fits; 32, 35 and 38 completed trials (18, 15 and 12 pruned); no failed trial.
@@ -18543,14 +18555,6 @@ The contract's pending list keeps only the bounded release.
 - **Open questions (section 8).** Datasets and seeds, the R1 rule, waiting for M-2, and a contract; each with a recommended answer.
 - **State.** No dataset, split, contract, release or run changed. No test partition was read.
 
-## R-775 · 2026-12-07 · PGCaps trio pilot drafted
-
-- **Request (project owner, 2026-12-07).** "Redija o contrato do piloto trio", after the synthetic stage v5 passed (R-773).
-- **Draft.** `configs/pgcaps_trio_pilot_v1.yaml` (status draft_execution_blocked). Arms W0 (the G3 lock under F1 at twice the rate, pilot W, reused after a one-job equivalence check), PG1 (motif capsules and C10, no pose agreement), PG2v5 and PG2pv5 (tested), PG2v5m (descriptive); the shared trio (C. pneumoniae, E. coli sigma70, P. putida KT2440 for collapse only), seeds 42 to 46, five inner folds, G3 fold rules; 300 new fits. Decision: "reaches the lock" when the median paired difference against W0 is at least -0.01 on C. pneumoniae and E. coli, "beats the lock" at +0.01 on both, with a collapse guard; a pass supports a search and the wider set under separate contracts only.
-- **Design issue raised.** Every trio positive has its TSS at index 60 of the -60..+20 window, so C7's target is constant on project rows: it anchors delta but a positional template satisfies it equally. Recommended (open question 1): C7 at index 60 with a random training shift of -10 to +10 nt (N-padded, same draw for both classes), plus a descriptive shift test on validation windows for every arm.
-- **Open questions (7).** The TSS term on aligned windows; motif types (4 or 8); training settings (synthetic or lock); the shift test; arms; host (homegpu01, W0's host, or bioserver03); seeds.
-- **State.** No run, release, dataset or split changed. Every gate is closed.
-
 ## R-790 · 2026-12-07 · PGCaps trio pilot: owner answers
 
 - **Answer (project owner, 2026-12-07).** "Aceito as sete": every recommendation of R-775 is adopted and recorded under `owner_answers` in `configs/pgcaps_trio_pilot_v1.yaml`.
@@ -18563,14 +18567,6 @@ The contract's pending list keeps only the bounded release.
 - **Contract.** Status design_approved_execution_blocked; sha256 0fb03d1f07385d22271392b2b67bc5706a5d7898ef846cdda16d5d242af35f28. The design gate is open; the code gate (the runner, the training shift, the C7 target from the window index, tests, make check-remote) and the execution gate (a timing probe and a release for homegpu01) stay closed.
 - **State.** No run, release, dataset or split changed.
 
-## R-793 · 2026-12-07 · Content-pooling stage 3: readout contract drafted (D5)
-
-- **Request (project owner, 2026-12-07, "Sim, redija").**
-- **Lock record.** `manifests/provenance/sparse_capsprom_search_study_v1_locks/locks.json` (`c13dfb59…`), written from the returned `report.json` (`5cdc4980…`) with each ledger hash checked and the lock's five fold scores copied from its ledger, in the form of the T0 record (R-693): locks t48, t24, t22 (R-783).
-- **Contract.** `configs/sparse_capsprom_search_readout_v1.yaml`, status draft awaiting owner design approval, every gate closed. Arm D is the T3 lock, arm E the T0 dimension lock (D5); both refit with seeds 42 to 44 on the five inner folds, on one host, 90 fits; primary estimate the median over seeds of the paired difference D − E, with the parameter ratio (0.10, 0.36, 0.73); the parsimony reading and screen summary of the T0 readout (delta 0.01), sensitivity on seeds 43 and 44, M-20f rates, pilot Y norms; no promotion and no test evaluation. Open owner decisions: R1 host (bioserver03 in the T0 run folder, no RegulonDB extension, recommended; or homegpu01 with a new rule-3 extension), R2 reading, R3 degenerate fits, R4 norms without the support measures, R5 seed 42 as a host check.
-- **Code.** The T0 readout runner is reused (`scripts/run_dimension_readout.py --config`); `DimensionReadout.identical` now returns false when the arms' models differ, since the T0 dimension space searches `output_dim` and has no fixed value. `tests/test_sparse_capsprom_search_readout_v1.py` loads the contract through `load_dimension_readout` (pins, trials, counts); `make check-remote` path on bioserver04: 1512 passed, 64 skipped (ruff run on the changed files; the full ruff stops on another session's untracked script).
-- **State.** No run, release, dataset, or split changed. No test partition was read.
-
 ## R-792 · 2026-12-07 · Primary-kernel pilot (pilot J): training release drafted
 
 - **Request (project owner, 2026-12-07, "Sim, preparar").**
@@ -18578,6 +18574,14 @@ The contract's pending list keeps only the bounded release.
 - **Test.** `tests/test_modeling_pilot_j.py` gains a release test (pilot contract hash, only the training gate, a draft refused by `check_release`); 7 passed locally.
 - **Next.** Owner authorization; then send, dry check, and launch or queue behind the GPU's current job.
 - **State.** No contract, dataset, split, or model changed. No test partition was read. Nothing was sent to a host.
+
+## R-793 · 2026-12-07 · Content-pooling stage 3: readout contract drafted (D5)
+
+- **Request (project owner, 2026-12-07, "Sim, redija").**
+- **Lock record.** `manifests/provenance/sparse_capsprom_search_study_v1_locks/locks.json` (`c13dfb59…`), written from the returned `report.json` (`5cdc4980…`) with each ledger hash checked and the lock's five fold scores copied from its ledger, in the form of the T0 record (R-693): locks t48, t24, t22 (R-783).
+- **Contract.** `configs/sparse_capsprom_search_readout_v1.yaml`, status draft awaiting owner design approval, every gate closed. Arm D is the T3 lock, arm E the T0 dimension lock (D5); both refit with seeds 42 to 44 on the five inner folds, on one host, 90 fits; primary estimate the median over seeds of the paired difference D − E, with the parameter ratio (0.10, 0.36, 0.73); the parsimony reading and screen summary of the T0 readout (delta 0.01), sensitivity on seeds 43 and 44, M-20f rates, pilot Y norms; no promotion and no test evaluation. Open owner decisions: R1 host (bioserver03 in the T0 run folder, no RegulonDB extension, recommended; or homegpu01 with a new rule-3 extension), R2 reading, R3 degenerate fits, R4 norms without the support measures, R5 seed 42 as a host check.
+- **Code.** The T0 readout runner is reused (`scripts/run_dimension_readout.py --config`); `DimensionReadout.identical` now returns false when the arms' models differ, since the T0 dimension space searches `output_dim` and has no fixed value. `tests/test_sparse_capsprom_search_readout_v1.py` loads the contract through `load_dimension_readout` (pins, trials, counts); `make check-remote` path on bioserver04: 1512 passed, 64 skipped (ruff run on the changed files; the full ruff stops on another session's untracked script).
+- **State.** No run, release, dataset, or split changed. No test partition was read.
 
 ## R-794 · 2026-12-07 · Primary-kernel pilot (pilot J): training release authorized
 
@@ -18608,6 +18612,13 @@ The contract's pending list keeps only the bounded release.
 - **Checks.** `tests/test_pgcaps_trio.py` (11 tests: shift, fold job, patience, diagnostics, labels, collapse guard, hash and release gates). The full suite passes on bioserver04 (1523 passed, 64 skipped); `make check-remote` stopped at ruff on another session's untracked `scripts/inventory_genomic_offset_admissibility.py` (unused import), so ruff ran without that file. The contract loads at the workstation, its pins match, and a plan prepared in a temporary folder holds 15 W0 units and 60 PGCaps units (300 new fits).
 - **State.** The code gate can open; the execution gate still needs a timing probe and a release for homegpu01. No run, release, dataset or split changed. No test partition was read.
 
+## R-798 · 2026-12-07 · PGCaps trio pilot: release drafted, held on the RegulonDB extension
+
+- **Request.** Relayed by the job monitor session for the project owner ("sim, peça para implementar, rodar o probe e lançar"; earlier "pode criar as releases e liberá-las para execução"). The runner was committed as e1d8900 (R-797).
+- **Release.** `configs/pgcaps_trio_pilot_v1_release_v1.yaml`, status drafted, `training_enabled: false`. Run folder `/home/lauro/capsprom_runs/pgcaps_trio_pilot_v1` on homegpu01; sequence prepare, a 2-epoch timing probe per dataset, the W0 equivalence check, then the 300 fold jobs. Besides the six materialized files of pilot W, only the pinned pilot W plan goes to the host.
+- **Held.** Every homegpu01 run that took CNNProm *E. coli* training rows had its own owner extension of rule 3 (R-357, R-558, R-571, R-674, R-764). This pilot has none yet, and the relayed message names the usual limits without extending them, so nothing was sent and the release was not authorized. The owner's own answer opens it.
+- **State.** No file sent, no run, no dataset or split changed. No test partition was read.
+
 ## R-799 · 2026-12-07 · Frozen-encoder capsule head ablation: DNABERT-6 dry run on homegpu01
 
 - **Request (project owner, 2026-12-07, "meça os tokens do DNABERT-6 no homegpu01", then "faça o dry run com os pesos no homegpu01").** Measure what the draft (R-789) left estimated: the token count of an 81-nt window and the cost of extraction.
@@ -18617,3 +18628,31 @@ The contract's pending list keeps only the bounded release.
 - **Extraction.** 4,096 windows in batches of 256: 76 × 768 per row, all finite, 186 rows/s in fp32 with a 1.1 GB GPU peak; fp16 179 rows/s and up to 0.13 away from fp32 (output SD 0.99), so the proposal fixes fp32. Two passes over one batch are bit-identical. The trio's about 13,200 rows take about 71 s; the cache is about 3.1 GB.
 - **Proposal.** Section 6 of `specs/pretrained_encoder_capsule_head_proposal.md` now records the dry run; the only remaining precondition is M-2.
 - **State.** No dataset, split, contract, release or run changed. No test partition was read. The scratch script was not committed.
+
+## R-800 · 2026-12-07 · Negative-condition pilot: the motif scope answer adds a fourth dataset
+
+- **Decision (project owner, 2026-12-07).** Question 1 of section 10 of
+  `specs/negative_condition_pilot_proposal.md` is answered: the pilot R trio is not
+  changed, CDBProm *S.* Typhimurium is added as a fourth dataset so that the motif pair
+  (`motif_decoy`, `motif_ablated`) runs on three datasets, and iPro-MP 15 *P. putida*
+  keeps no motif panel and is read as the dataset-level control cell of the motif 2x2.
+  The proposal already carried the decision; this entry puts it in the trail.
+- **Why a fourth dataset instead of a replacement.** Declared before any run: CDBProm
+  *S.* Typhimurium is in none of the exception lists of F-203, so its largest
+  positive-control per-position difference sits on the -10 box as in the other 23
+  bacterial datasets; E9 audit v6 verified all 981 of its positives at offset 0 (F-233);
+  it is already the third member of the recon pilot trio (R-449); and it uses no
+  RegulonDB row, so its build and its panels may both run on bioserver03 (section 7 of
+  the control protocol v2). F-203 is a training-only descriptive statistic and this is
+  its only use here, which is why the reason is written down before the pilot runs. The
+  dataset's `source` negatives carry 7 records of 99 nt (F-034, F-035), inherited by the
+  NC0 arm.
+- **Precedent followed.** The dynamic-routing dimension pilot added three datasets never
+  used in a pilot beside the pilot P trio in `configs/capsprom_dynamic_dimension_pilot_v1.yaml`:
+  two declared lists, a written choice criterion, anchoring cells for the added datasets,
+  and a readout reported separately for the trio and the new datasets (R-699). The same
+  pattern is used here with one dataset instead of three.
+- **Cost.** Four training arms over four datasets: 16 trainings, up from 12.
+- **State.** No contract, build, release, dataset, split or run changed. The pilot's
+  contract is still unwritten, so the fourth dataset has yet to be carried into one.
+  Questions 2 to 6 of section 10 stay open.
