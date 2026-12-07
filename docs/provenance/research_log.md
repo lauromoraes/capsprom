@@ -18428,3 +18428,27 @@ The contract's pending list keeps only the bounded release.
 - **Data.** No file is sent. The runner reads the training file and fold manifest of *C. pneumoniae* and *S. typhimurium* in place from the residual v2 run folder on homegpu01; their SHA-256 values match the materialization record (checked 2026-12-07). No test file is read; neither identity holds RegulonDB-derived rows.
 - **Start.** The homegpu01 GPU is held by the content-pooling stage 3 search (PID 6214) at authorization, so a waiter on the host starts the run once `nvidia-smi` shows no compute app and the GPU dry check passes. The registry entry `capsprom-f3-counterfactual-v1` records the waiter and the start.
 - **State.** No contract changed; the readout and decision rule stay those fixed in the contract. The F3 decision itself was taken in R-754; this run reports next to it.
+
+## R-780 · 2026-12-07 · G3 lever X4: the locks sit on the frozen-space edges mostly through rule B; the search points only weakly past them
+
+- **Question (proposal section 2.3, X4; owner "Sim, fazer X4").** Do the 36 G3 locks, or the search criterion behind them, sit on a boundary of the frozen space (`configs/capsprom_g3_frozen_space_v1.yaml`), so that widening an axis could raise MCC? Descriptive, no training; read from the lock record (`manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json`, `50df756e…`) and the returned search ledgers (`outputs/remote_snapshots/capsprom_g3_local_study_v1/search/<dataset>/ledger.json`, completed trials only; seed-42 inner-validation MCC, the search criterion). No test partition was read.
+- **Locks.** Leaving out the two-valued axes (primary stride, batch size), a lock sits on a median of 3 edges (1 to 4). Edge counts: convolution kernel 33 of 36 (9 in 13, 13 in 20), routing iterations 20, primary dimension 18, primary kernel 12, convolution filters 6, primary channels 1. Only 1 of 36 locks is the best trial; rule B (the smallest configuration within δ = 0.01 of the best) accounts for the rest, best minus lock a median 0.007 (at most 0.0099). The lock edges are largely the parsimony rule, not the criterion.
+- **Search criterion.** The best completed trial of each dataset, and the median Spearman correlation of axis value with the criterion over the completed trials:
+
+  | Axis (range) | Best trial at low / mid / high | Spearman, median (n < −0.3 of 36) |
+  | --- | --- | --- |
+  | Convolution kernel (9 to 13) | 18 / 7 / 11 | −0.54 (19) |
+  | Primary kernel (7 to 15) | 12 / 22 / 2 | −0.52 (25) |
+  | Primary dimension (8 to 11) | 9 / 13 / 14 | −0.47 (28) |
+  | Routing iterations (2 to 4) | 11 / 13 / 12 | −0.48 (21) |
+  | Convolution filters (224 to 480) | 3 / 32 / 1 | −0.44 (24) |
+  | Primary channels (12 to 43) | 8 / 26 / 2 | −0.04 (11) |
+  | Learning rate (5.3e−4 to 7.7e−4) | 2 / 29 / 5 | −0.22 (16) |
+
+  (low and high: within 10 % of the range end.)
+- **Reading.**
+  - The correlations are negative on almost every axis, including those whose best trials sit in the middle; in a pruned TPE search the sampler concentrates trials and the larger configurations train less well in the short budget, so the correlations say "smaller trains better here" more than "the optimum lies past the edge". The primary dimension contradicts its own correlation (best trials lean high) and is the axis the T0 dimension study already examined (R-752).
+  - The one consistent lead is the kernel pair: the best trial sits at the smallest convolution kernel (9) in half the datasets and at the smallest primary kernel (7) in a third, with negative correlations on both. A smaller kernel (7 and 5) is the only widening the data points to.
+  - The room is small. The criterion is a single-seed estimate whose between-seed SD reaches 0.06 (F-193), and best-trial gains over the lock are below δ by construction.
+- **What follows.** No new search contract is proposed from X4. If wanted, smaller kernels fit as one arm of the consolidation pilot (section 2.2) rather than a 36-dataset search. X4 is closed as descriptive.
+- **State.** No contract, dataset, split, or model changed. No test partition was read. Scratch analysis scripts were not committed.
