@@ -36,6 +36,11 @@ Owner decision of 2026-12-07: question 2 of section 10 is answered. The distance
 ±200, ±300 and ±1000 nt, with each sign read apart, and the near step is 200 rather
 than 150 because 150 is inadmissible downstream by the protocol's own margin (section 5).
 
+Owner decision of 2026-12-07: question 3 of section 10 is answered. The four training
+arms stand and no panel is promoted; the rule by which a successor pilot could promote one
+is declared in section 2 and must be fixed before any panel column is read (sections 2
+and 9).
+
 The design direction and the condition list are approved. No contract, build, code, or run
 is. A data change needs a new versioned build and contract
 (`specs/data_provenance_policy.md`); every gate stays closed until the owner answers
@@ -87,6 +92,20 @@ Four arms, at the G3 lock with F1, on the pilot R trio and on CDBProm *S.* Typhi
 Training is what costs; panels are inference. Every other condition of section 3 therefore
 enters as an **evaluation panel only**, which gives the whole matrix for the price of four
 trainings. Making a panel into a training arm is a larger and separate commitment.
+
+**No panel is promoted (owner decision of 2026-12-07).** The four arms stand.
+`genomic_offset` is not GC-matched by construction, so its residual composition gap is a
+diagnostic only (section 9, R-066); training against it would train a composition detector
+in part, which is the confounder this protocol exists to avoid. The two motif conditions
+exist on three of the four datasets after the decision above, so a motif arm would be
+absent on the fourth and would break the pairing the pilot is read by. `profile_sampled` is
+the one clean candidate, and the question it raises is answered by reading its panel column
+under the four arms; promoting it would ask a different question, which is not this
+proposal's. R-721 also already identifies `dp_selfcomp`, which is NC2, as the most robust
+training condition of the three measured there, with `deepromoter` redundant for this
+model. A panel may become an arm only in a successor pilot, and only if its column shows
+that no arm reaches a threshold written down before that column is read; a promotion chosen
+after the reading is selection on the outcome.
 
 The fourth dataset of the owner decision of 2026-12-07 carries the same four arms, so the
 pilot is 16 trainings and not 12. It is added for the motif pair, which needs a trained
@@ -364,11 +383,14 @@ positive; without this rule any number it produces is leakage, not performance.
 2. **Distance series.** *Decided 2026-12-07: accepted with the near step moved to 200 nt.*
    ±200, ±300 and ±1000 nt, each sign a panel of its own, still subject to the
    admissibility check of section 5, which may cut the series further.
-3. **Arms.** Accept four training arms with the other four conditions as panels only
-   (section 2), or promote any panel to a training arm?
+3. **Arms.** *Decided 2026-12-07: four arms, no panel promoted.* The other conditions stay
+   evaluation panels, and the rule under which a successor pilot could promote one is
+   written in section 2, to be fixed before any column is read.
 4. **PU-weighted arm.** Add NC3p beside NC3 (section 4.1), with the two negative shares
    declared before any run, or keep 50/25/25 as the only split? Adding it needs a successor
-   of the negative-control protocol, not only a decision here.
+   of the negative-control protocol, not only a decision here. It shares the cost axis of
+   question 3: with the four arms now fixed, NC3p is a fifth arm and 20 trainings over the
+   four datasets.
 5. **Order.** The draft proposes this pilot after pilot W, since both want the GPU.
 6. **Host and budget.** Not estimated. A dry run measures the cost per arm before any gate
    opens.
