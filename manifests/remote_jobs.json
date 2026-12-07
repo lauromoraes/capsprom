@@ -2278,8 +2278,8 @@
       "job_id": "capsprom-global-recon-residual-pilot-v3",
       "launcher": "nohup_setsid",
       "log_path": "logs/run.log",
-      "notes": "R-809, R-811 to R-815. bn_branch rate pilot (residual pilot v3), contract 05c3382d..., release 97f776e0... (authorized R-815, \"Autorizo o lançamento\"). Code a01a222 sent as an LF git archive, 1,391 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). The six trio files copied on the host from the residual pilot v2 run folder and matched to the materialization record. Dry check passed (logs/dry_check.py cd280d93..., logs/dry_check.txt: contract and release accepted, data matched, run refused without a release, CUDA sees the GTX 1080). 37 fits on fold 0: the equivalence check (dropout pilot none, seed 42, s47, P. putida), then bn_branch B = 1 and 2 at the E15 rate with F1 and F3, seeds 42 to 44; no test file. Queued: the GPU is held by pgcaps-trio-pilot-v1 (PID 12625); the waiter logs/wait_rp3.sh (PID 14038, started 2026-12-07T20:30:54Z, log logs/wait.log) starts run_rp3.sh once nvidia-smi shows no compute app on two checks a minute apart.",
-      "remote_process_id": 14038,
+      "notes": "R-809, R-811 to R-815. bn_branch rate pilot (residual pilot v3), contract 05c3382d..., release 97f776e0... (authorized R-815, \"Autorizo o lançamento\"). Code a01a222 sent as an LF git archive, 1,391 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). The six trio files copied on the host from the residual pilot v2 run folder and matched to the materialization record. Dry check passed (logs/dry_check.py cd280d93..., logs/dry_check.txt: contract and release accepted, data matched, run refused without a release, CUDA sees the GTX 1080). 37 fits on fold 0: the equivalence check (dropout pilot none, seed 42, s47, P. putida), then bn_branch B = 1 and 2 at the E15 rate with F1 and F3, seeds 42 to 44; no test file. Queued: the GPU is held by pgcaps-trio-pilot-v1 (PID 12625); the waiter logs/wait_rp3.sh (PID 14038, started 2026-12-07T20:30:54Z, log logs/wait.log) starts run_rp3.sh once nvidia-smi shows no compute app on two checks a minute apart. Started 2026-12-07T22:07:57Z (PID 15301), exit code 0 at 22:36:42Z; 37 of 37 fits, equivalence passed exactly. diagnose ran on the host CPU (logs/diagnose.json). 98 files returned to outputs/remote_snapshots/capsprom_global_recon_residual_pilot_v3/ (logs/fetch_sha256.txt). Readout R-819: b0 stays, the residual stem axis closes. Checkpoints and trio copies remain on the host pending the owner.",
+      "remote_process_id": 15301,
       "result_paths": [
         "outputs/capsprom_global_recon_residual_pilot_v3/equivalence/seed-42/none/plan.json",
         "outputs/capsprom_global_recon_residual_pilot_v3/seed-<s>/<arm>/plan.json",
@@ -2291,10 +2291,10 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-07T20:30:54Z",
-      "status": "queued",
+      "status": "completed",
       "working_directory": "/home/lauro/capsprom_runs/capsprom_global_recon_residual_pilot_v3",
       "code_commit": "a01a222",
-      "last_checked_at_utc": "2026-12-07T20:31:30Z"
+      "last_checked_at_utc": "2026-12-07T22:45:00Z"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
