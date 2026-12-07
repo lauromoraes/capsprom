@@ -18839,3 +18839,31 @@ The contract's pending list keeps only the bounded release.
 - **Pending.** The runner and readout with tests (`make check-remote`), then a bounded release
   for homegpu01 with the data check and a dry check.
 - **State.** No dataset, split, release or run changed. No test partition was read.
+
+## R-813 · 2026-12-07 · bn_branch rate pilot (residual pilot v3): runner and readout written
+
+- **Request (project owner, 2026-12-07, "Sim, escrever runner").** For the contract approved in
+  R-812.
+- **Code.** `src/capsprom/residual_pilot_v3.py` and `scripts/run_residual_pilot_v3.py`
+  (commands `run`, `readout`, `diagnose`). They reuse residual pilot v2: the shared loop
+  (`weight_decay_pilot.run_arms`), job folders, block adjust, validation rows and capsule
+  diagnostics. The training contract and materialization record come from the v2 contract,
+  which the v3 contract pins and which pins them by hash.
+  - `run`: the equivalence check first (dropout pilot `none`, seed 42, s47, *P. putida*,
+    retrained from scratch in `equivalence/`; best epoch 3 and best validation MCC
+    0.3445211754706066 within 1e-12), never rerun once ended; the two new arms only if it
+    passes. `max_fits` counts the new arms.
+  - `readout`: the rule against b0 at twice the rate, with the anchors read from the returned
+    v2 and dropout pilot snapshots; no rule if the check failed or an anchor fit is below 0.05.
+    Descriptive: against b0 at the E15 rate, the rate effect on each B, late starts, best
+    epochs, and whether F3 acted.
+  - `diagnose`: capsule diagnostics of the new fits' best checkpoints, on CPU.
+- **Tests.** `tests/test_residual_pilot_v3_code.py` (13): the check fit trains exactly as the
+  dropout pilot `none` arm, a failed check stops before the arms, the rule's outcomes, F3
+  detection, and, on the local snapshots, the stored check values and an end-to-end readout
+  over the real anchors (noise floor 0.0118, late starts 6 for b0 at twice the rate and 8 at
+  the E15 rate, F3 acting on no anchor). `make check-remote` (run locally, bioserver04 not
+  reached from WSL): 1,623 passed, 1 skipped.
+- **Pending.** A bounded release for homegpu01 (37 fits with the check, the data check on the
+  v2 run folder, a dry check).
+- **State.** No contract, dataset, split, release or run changed. No test partition was read.
