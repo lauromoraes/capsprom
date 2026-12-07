@@ -58,7 +58,9 @@ class DimensionReadout:
     def identical(self, dataset: str) -> bool:
         """R5: the two locks agree on every axis, output_dim at the E space's fixed value included."""
 
-        fixed = dict(self.studies["E"].space().fixed_axes)["output_dim"]
+        if self.studies["D"].model_name != self.studies["E"].model_name:
+            return False  # the T3 readout compares two models; equal axes are still different arms
+        fixed = dict(self.studies["E"].space().fixed_axes).get("output_dim")
         d, e = self.locks[dataset]["D"], self.locks[dataset]["E"]
         return {**d, "output_dim": d.get("output_dim", fixed)} == {**e, "output_dim": e.get("output_dim", fixed)}
 
