@@ -123,7 +123,69 @@ comparisons are exploratory and must not influence model selection.
   Softberry server were not audited.
 - The upstream source of the shared promoters (F-110) is not established.
 
-## 6. References
+## 6. External-resource register
+
+Item 1 of section 4, opened 2026-12-07 after decision M-2 (R-805). One entry per external
+resource behind the weights of a model this project runs. The tier of each use follows the
+pretrained-weights rule of M-2 (`specs/external_baselines_proposal.md`, section 9a):
+A barred, B allowed and registered, C allowed only as a flagged, separate reading.
+
+### 6.1 DNABERT-6 (`zhihan1996/DNA_bert_6`)
+
+- **Used by.** The frozen-encoder capsule head ablation
+  (`specs/pretrained_encoder_capsule_head_proposal.md`) as a frozen encoder, and
+  `ipro_mp_retrained` (G4) as the starting weights of fine-tuning.
+- **Weights.** Hugging Face revision `c56e67ea5827e0ddc67ef059addcf71569b1216e` (last
+  modified 2025-06-30). The copy cached on homegpu01 for the dry run (R-799) is that
+  revision. SHA-256 of its files:
+
+  | File | Bytes | SHA-256 |
+  | --- | --- | --- |
+  | `pytorch_model.bin` | 359,199,902 | `e1688c3a3f881daff02a42b487e04612c4ec9ef33f1f02fa5f4e67d7b9865ca9` |
+  | `config.json` | 1,445 | `4263c6ae1df85a5d119bad7636a0a7701c17ad2bdd110a3bbbc801a5c5e6bd88` |
+  | `vocab.txt` | 28,703 | `d8f61c247fc10f9b8c7f6baf4d31876f30076d4aaf9f31ff47b9e68badd62e61` |
+  | `tokenizer_config.json` | 40 | `ec70da9a619641c3b56e62cb949b8a07f2fdafdb8389b2c72649fb235a5580b3` |
+  | `special_tokens_map.json` | 112 | `303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3` |
+
+- **Pretraining.** Masked-language modelling on the human reference genome, without
+  labels (Ji et al., 2021). No fine-tuning is part of these weights.
+- **Exposure.**
+  - **Tier B** for the 36 prokaryotic datasets: a human genome cannot hold their records.
+  - **Tier C** for the human sets of the 251-nt arm, whose windows are re-read from hg38.
+  - The mouse and *Arabidopsis* sets of that arm are tier B. Mouse windows are
+    conserved with human ones (F-112), so their reports name this.
+- **License.** The model card declares none (Hugging Face API, 2026-12-07).
+- **Audit.** No alignment is needed for tier B. Tier C is fixed by assembly, so no
+  alignment is needed either.
+
+### 6.2 DNABERT-2 (`zhihan1996/DNABERT-2-117M`)
+
+- **Used by.** `dnabert2_ft` (G4), fine-tuned from these weights.
+- **Weights.** Hugging Face revision `7bce263b15377fc15361f52cfab88f8b586abda0` (last
+  modified 2025-06-30). Not downloaded; file hashes are added when it is.
+- **Pretraining.** Masked-language modelling without labels on a multi-species corpus:
+  135 species, 32.49 billion nucleotides, 100 of the species bacteria (Zhou et al., 2024,
+  Table 11). The corpus is listed by name only, with no accession or assembly.
+- **Corpus availability.** The repository README and issue #100 link a Google Drive file.
+  On 2026-12-07 it answered HTTP 401 without a sign-in, so it was not read (R-804).
+- **Exposure.** By genus (M-2, section 9a):
+  - **Tier C**, 15 datasets: those of *Sinorhizobium*, *Salmonella*, *Pseudomonas* (2),
+    *Bacillus* (3), *Staphylococcus* (2), *Streptomyces*, *E. coli* (2), *Shigella*,
+    *Klebsiella* and *Xanthomonas*.
+  - **Tier B**, the other 21.
+  - The corpus also holds the human and mouse genomes, so the human and mouse sets of the
+    251-nt arm are tier C as well.
+- **License.** The repository is Apache-2.0; the model card declares no license (Hugging
+  Face API, 2026-12-07). Still to settle before `dnabert2_ft` runs.
+- **Audit.** None possible while the corpus cannot be read. A tier-C dataset moves to tier
+  B only by an alignment of its test windows against a readable corpus.
+
+### 6.3 Resources audited before the register
+
+Released iPro-MP weights and training split (F-185) and the GUE promoter sets (F-109) are
+tier A on the affected test sets and are not used (section 3).
+
+## 7. References
 
 - Ji, Y. et al. (2021). DNABERT: pre-trained bidirectional encoder
   representations from Transformers model for DNA-language in genome.
