@@ -365,6 +365,59 @@ def spearman(x: list[float], y: list[float]) -> float | None:
     return cov / var if var else None
 
 
+def mixed_model(rows: list[dict[str, Any]], predictors: tuple[str, ...]) -> dict[str, Any]:
+    """Random-intercept linear mixed model `y ~ predictors + (1 | group)` by REML; Wald 95% intervals.
+
+    `rows` hold "y", "group", and each predictor. Constant predictors are dropped (reported). The
+    variance ratio lam = var(group) / var(residual) is found on a log grid refined by golden section."""
+
+    import numpy as np
+
+    used = [p for p in predictors if len({float(r[p]) for r in rows}) > 1]
+    X = np.array([[1.0] + [float(r[p]) for p in used] for r in rows])
+    y = np.array([float(r["y"]) for r in rows])
+    groups = sorted({r["group"] for r in rows})
+    index = [np.array([i for i, r in enumerate(rows) if r["group"] == g]) for g in groups]
+    n, k = X.shape
+    if np.linalg.matrix_rank(X) < k:
+        return {"error": "rank-deficient design", "predictors": used}
+
+    def fit(lam: float):
+        # V_g / s2 = I + lam J; its inverse is I - lam / (1 + n_g lam) J
+        xwx, xwy, logdet = np.zeros((k, k)), np.zeros(k), 0.0
+        for idx in index:
+            c = lam / (1 + len(idx) * lam)
+            xg, yg = X[idx], y[idx]
+            sx, sy = xg.sum(0), yg.sum()
+            xwx += xg.T @ xg - c * np.outer(sx, sx)
+            xwy += xg.T @ yg - c * sx * sy
+            logdet += math.log1p(len(idx) * lam)
+        beta = np.linalg.solve(xwx, xwy)
+        r = y - X @ beta
+        rwr = sum(float(r[idx] @ r[idx]) - lam / (1 + len(idx) * lam) * float(r[idx].sum()) ** 2 for idx in index)
+        s2 = rwr / (n - k)
+        objective = (n - k) * math.log(max(s2, 1e-300)) + logdet + float(np.linalg.slogdet(xwx)[1])  # -2 REML log likelihood + const
+        return objective, beta, s2, xwx
+
+    grid = [0.0] + [10.0**e for e in np.arange(-6, 4.01, 0.25)]
+    best = min(range(len(grid)), key=lambda i: fit(grid[i])[0])
+    lo, hi = grid[max(best - 1, 0)], grid[min(best + 1, len(grid) - 1)]
+    golden = (math.sqrt(5) - 1) / 2
+    for _ in range(60):
+        a, b = hi - golden * (hi - lo), lo + golden * (hi - lo)
+        lo, hi = (lo, b) if fit(a)[0] <= fit(b)[0] else (a, hi)
+    lam = min((lo + hi) / 2, grid[best], key=lambda v: fit(v)[0])
+    _, beta, s2, xwx = fit(lam)
+    se = np.sqrt(np.diag(s2 * np.linalg.inv(xwx)))
+    names = ["intercept", *used]
+    return {
+        "n": n, "groups": len(groups), "dropped_constant": [p for p in predictors if p not in used],
+        "residual_variance": float(s2), "group_variance": float(lam * s2),
+        "coefficients": {name: {"estimate": float(b), "se": float(s), "ci95": [float(b - 1.96 * s), float(b + 1.96 * s)]}
+                         for name, b, s in zip(names, beta, se)},
+    }  # fmt: skip
+
+
 def decide(plan: Mapping[str, Any], config: Mapping[str, Any], fold_record: Callable[[Mapping[str, Any], int], Mapping[str, Any]]) -> dict[str, Any]:
     """The readings of the contract over a completed plan. `fold_record(unit, fold)` returns
     {"history": state.json history, "measures": measures.json or None} of a fold job."""
@@ -429,6 +482,13 @@ def decide(plan: Mapping[str, Any], config: Mapping[str, Any], fold_record: Call
                                        ["median_difference_vs_lock"]) for d in group] for g, group in (("trio", trio), ("new", new))}  # fmt: skip
             agreement[f"i{d_in}-o{d_out}"] = signs
     report["agreement"] = agreement
+    model_rows = []
+    for (dataset, arm, seed), value in mean_mcc.items():
+        d_in, d_out, f1, iterations = parse_arm(arm)
+        model_rows.append({"y": value, "group": dataset, "log_d_in": math.log(d_in), "log_d_out": math.log(d_out),
+                           "log_n": math.log(arm_capsule(locks[dataset], arm).primary_capsules), "f1": float(f1),
+                           "routing_iterations": float(iterations)})  # fmt: skip
+    report["mixed_model"] = mixed_model(model_rows, ("log_d_in", "log_d_out", "log_n", "f1", "routing_iterations"))
     measured = [f for f in fits if f["best_saturated"] is not None]
     early = [f for f in fits if f["early_saturated"] is not None]
     report["mediation"] = {

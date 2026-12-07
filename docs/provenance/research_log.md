@@ -18366,3 +18366,19 @@ The contract's pending list keeps only the bounded release.
 - **Draft release.** `configs/capsprom_g3_local_final_v3_test_release_v1.yaml` 1.0.0 (`9907765d…`), `draft_pending_owner_authorization`, every gate closed. Same scope as the first v1 test release (R-324, R-330): strategy A on the 360 final models and sensitivity C on the 1,800 fold checkpoints, the rule (ii) sensitivity, homology-group bootstrap intervals of protocol v6, one MLflow run per job. It pins the contract (`6fb83c4a…`), the final-fit release (`f31c8c22…`), the final-fit plan (`f391dbd6…`, R-774), the materialization record, the v6 execution successor, and the rule (ii) audit state. Host bioserver03, run folder `/mnt/nupeb/dprom/capsprom_g3_local_final_v3`; inference only, well under 1 GPU hour.
 - **Open blockers.** `test_evaluation_enabled` of `configs/evaluation_protocol_v6_execution_v1.yaml` is false and opens only by owner decision (R-293); the timing of test evaluation, shared with G1 (R-323), is the owner's. The descriptive second release (one-feature references, strata, per-source reading) has no v3 counterpart yet.
 - **State.** Nothing scored; no test file was sent or read.
+
+## R-778 · 2026-12-07 · Dynamic-routing capsule dimension pilot: the mixed model of the readings implemented
+
+- **Gap.** The contract's readings include a linear mixed model of the five-fold mean MCC on log d_in, log d_out, log N, F1 and routing iterations, with the dataset as a random effect. R-746 left it out because statsmodels is not installed, and it is installed on neither bioserver03 nor bioserver04.
+- **Code.** `mixed_model` in `src/capsprom/dynamic_dimension_pilot.py` fits a random-intercept model by REML in numpy, with Wald 95% intervals.
+  - It finds the variance ratio on a log grid refined by golden section, and drops constant predictors, reporting them.
+  - It returns an explicit error for a rank-deficient design.
+  - `decide` now reports it under `mixed_model`. N is the number of primary capsules (the F1 scale). N does not vary with d_in or d_out, only across datasets, so log N is confounded with the dataset intercept; the readout states this.
+- **Tests.** `tests/test_dynamic_dimension_pilot.py` checks that the fit:
+  - recovers simulated fixed effects and the group variance;
+  - equals the ANOVA estimates in a balanced one-way layout;
+  - drops constant predictors and refuses a rank-deficient design.
+
+  The full suite passed on bioserver04 (1,504 passed, 59 skipped). `make check-remote` stopped at ruff on another session's uncommitted `scripts/inventory_genomic_offset_admissibility.py`, so ruff and pytest were run directly there with that file excluded.
+- **Dry run.** `decide` with this code ran read-only on bioserver03 over the completed C. pneumoniae units of the running pilot (750 fits, scratch copy of the code). It worked on the real files. No reading is reported from it, and nothing was chosen.
+- **Use.** At the readout, this commit is extracted over the run folder's code and verified. Then `measure --device cuda` and `decide` run on the host. The running pilot keeps its code (`6814ee3`); training does not use this function.

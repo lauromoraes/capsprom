@@ -11,6 +11,7 @@ from test_recon_global import _contract
 
 from capsprom.canonical_neural import _canonical_training_config
 from capsprom.dynamic_dimension_pilot import (
+    mixed_model,
     ProbedFit,
     adjust_for,
     arm_name,
@@ -131,6 +132,37 @@ def test_decide_finds_the_parsimony_region_and_the_search_reading():
     assert collapsed["search_worth_a_contract"] == {"qualifying_datasets": ["t1", "t2", "n1"], "holds": False}
     assert collapsed["mediation"]["collapse_auc_of_early_saturated_share"] == 1.0
     assert collapsed["test_used_for_selection"] is False
+    assert {"f1", "routing_iterations"} <= set(report["mixed_model"]["dropped_constant"])
+    assert report["mixed_model"]["coefficients"]["log_d_out"]["estimate"] > 0  # d_out 4 loses at d_in 8
+
+
+def test_mixed_model_recovers_fixed_effects_and_the_group_variance():
+    import numpy as np
+
+    rng = np.random.default_rng(0)
+    rows = []
+    for g in range(6):
+        u = rng.normal(0, 0.1)
+        for _ in range(60):
+            a, b, c = rng.normal(), rng.normal(), 1.0
+            rows.append({"group": g, "a": a, "b": b, "c": c, "y": 0.5 + 0.1 * a - 0.2 * b + u + rng.normal(0, 0.02)})
+    fit = mixed_model(rows, ("a", "b", "c"))
+    assert fit["dropped_constant"] == ["c"] and fit["groups"] == 6 and fit["n"] == 360
+    for name, true in (("a", 0.1), ("b", -0.2)):
+        coefficient = fit["coefficients"][name]
+        assert abs(coefficient["estimate"] - true) < 3 * coefficient["se"] and coefficient["ci95"][0] < true < coefficient["ci95"][1]
+    assert fit["residual_variance"] == pytest.approx(0.02**2, rel=0.25)
+    assert 0.002 < fit["group_variance"] < 0.05
+    # balanced one-way layout: REML equals the ANOVA estimates (MSW, (MSB - MSW) / m)
+    groups = [[float(v) for v in rng.normal(rng.normal(0, 1), 0.5, 10)] for _ in range(5)]
+    anova = mixed_model([{"group": g, "y": v} for g, values in enumerate(groups) for v in values], ())
+    means = [sum(values) / 10 for values in groups]
+    msw = sum((v - m) ** 2 for values, m in zip(groups, means) for v in values) / (50 - 5)
+    msb = 10 * sum((m - sum(means) / 5) ** 2 for m in means) / 4
+    assert anova["residual_variance"] == pytest.approx(msw, rel=1e-4)
+    assert anova["group_variance"] == pytest.approx((msb - msw) / 10, rel=1e-3)
+    assert mixed_model([{"group": 0, "a": 1.0, "b": 2.0, "y": 1.0}, {"group": 1, "a": 2.0, "b": 4.0, "y": 2.0}],
+                       ("a", "b"))["error"] == "rank-deficient design"
 
 
 def test_rank_statistics():
