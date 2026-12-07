@@ -84,8 +84,13 @@ def main() -> None:
         print(collection, capacity["free_slots_per_positive"], capacity["positives_without_window_within_caliper"])
 
 
-def _records(dataset: dict, crop: dict) -> tuple[list, list]:
-    """Positive loci (matching crop length) and native-negative intervals, from mapping loci."""
+def _records(dataset: dict, crop: dict, negative_strand: bool = False) -> tuple[list, list]:
+    """Positive loci (matching crop length) and native-negative intervals, from mapping loci.
+
+    The exclusion set of protocol v2 section 3.2 blocks a native-negative interval on
+    either strand, so the negatives are three-tuples by default; ``negative_strand`` keeps
+    the fourth field for callers that measure where the negatives sit, not what they block.
+    """
 
     _pin(dataset["canonical_table"]["path"], dataset["canonical_table"]["sha256"])
     mapping = Path(dataset["mapping"]["output_dir"])
@@ -104,7 +109,8 @@ def _records(dataset: dict, crop: dict) -> tuple[list, list]:
         if row["source_class"] == crop["source_class"] and int(row["length"]) == crop["record_length"]:
             positives.append((row["record_id"], loci.get(row["record_id"], [])))
         elif row["source_class"].startswith("negative"):
-            negatives.extend((c, s, e) for c, s, e, _ in loci.get(row["record_id"], []))
+            found = loci.get(row["record_id"], [])
+            negatives.extend(found if negative_strand else [(c, s, e) for c, s, e, _ in found])
     return positives, negatives
 
 
