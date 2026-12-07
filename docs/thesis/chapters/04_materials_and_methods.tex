@@ -84,6 +84,37 @@ descriptive.
 
 \input{figures/dependency_cluster_scheme}
 
+Table~\ref{tab:methods-data-thresholds} collects the thresholds of
+Figures~\ref{fig:dataset-construction-flow} and~\ref{fig:dependency-cluster-scheme}
+by the data product that applies them. The audits in
+Appendix~\ref{app:historical-audits} used other values, such as two GC bases and
+eight substitutions, on earlier builds; none of them applies to the datasets
+analyzed here.
+
+\begin{table}[htbp]
+\centering
+\caption[Thresholds by data product]{Thresholds by data product. $L$ is the
+window length (81~nt for prokaryotes, 251~nt for eukaryotes); Hamming distances
+and alignments are searched on both strands.}
+\label{tab:methods-data-thresholds}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}}
+\toprule
+Data product & Rule & Threshold & Applies to \\
+\midrule
+Homology groups within a dataset & MMseqs2 alignment edge & Identity and coverage $\geq 0.80$ & Every dataset \\
+ & Hamming edge & $\leq \lfloor 0.20\,L \rfloor$: 16 at 81~nt, 50 at 251~nt & Every dataset \\
+ & Genomic overlap edge & At least 1 shared base; 176 (0.70\,$L$) between two eukaryotic negatives & Every dataset \\
+ & Largest group & $\leq 20\%$ of the dataset & Every dataset \\
+\addlinespace
+Genomic GC-matched negatives & GC difference from the positive & $\leq 4$ G or C bases & Reconstructed prokaryotic datasets \\
+ & Distance from any known TSS & $> 100$~nt & Reconstructed prokaryotic datasets \\
+\addlinespace
+Pre-training exclusion $E(C)$ & Neighbors across datasets & Exact match, reverse complement, Hamming $\leq 16$, or identity and coverage $\geq 0.80$ & Pre-training pools \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \input{data_acquisition_provenance}
 
 \section{Harmonization and Integrity Policies}\label{sec:methods-harmonization}
