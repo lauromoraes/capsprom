@@ -1,0 +1,85 @@
+audit:
+  name: prokaryotic-eligibility-audit-v7-1
+  version: 7.1.0
+  status: design_approved
+  approved_by: project_owner
+  approved_on: '2026-12-07'
+  research_log: R-pending (E9 v7 run and the XH7 role ruling)
+  scope_change_from_v7: >-
+    One dataset, one rule: the owner ruled the PMID 26133043 XH7 table
+    the source of CDBProm B. amyloliquefaciens after the v7 run put all
+    1,059 of its positives at offset 0 against it ("Source, via v7.1"),
+    as v6 ruled Mitschke 2011b and Kroger 2012. Everything else is copied
+    from v7 (commit 4e6480a, config SHA-256 a24558c9...). v7 stands for
+    the other five datasets; its CDBProm B. amyloliquefaciens result is
+    superseded by this version.
+  purpose: >-
+    Re-assign the E9 status of every positive of CDBProm B. amyloliquefaciens
+    with the XH7 table as a source map. Reads what v7 read for that dataset
+    and nothing else. Changes no label, dataset, contract, or gate.
+  code_reuse: scripts/audit_tss_verification.py and capsprom.data.tss_maps at commit 4e6480a, unchanged
+  output_dir: outputs/reports/prokaryotic_eligibility_audit_v7_1
+  scope: positive_records_of_one_dataset_partition_blind
+
+e9:
+  record_statuses:
+    independently_verified: TSS index within tolerance of a TSS in a map from a study other than the dataset's source.
+    extraction_verified: TSS index within tolerance of a TSS in the dataset's own source study (iPro-MP via PPD).
+    no_tss_in_tolerance: single locus, but no map TSS on the same strand within tolerance.
+    ambiguous_locus: no single exact locus, or the locus cannot be carried to the map assembly.
+    no_map: no map acquired for the organism.
+  record_status_precedence: [independently_verified, extraction_verified, no_tss_in_tolerance, ambiguous_locus, no_map]
+  decisions: {approved_by: owner, date: 2026-11-12, scope: D-T2-1 to D-T2-4, carried from v4}
+  position_tolerance_nt: 1
+  assembly_policy:
+    same_accession_other_version: coordinate offset between versions, confirmed by sequence
+    other_accession: carry a +-50 nt window around each map TSS to the record assembly by exact unique match
+    not_carried_uniquely: ambiguous_locus
+  sensitivity_use:
+    filter: positives only; negatives unchanged; no label changes
+    primary_sensitivity_statuses: [independently_verified, extraction_verified]
+    secondary_sensitivity_statuses: [independently_verified]
+    secondary_only_where_available: true
+    min_verified_fraction_per_dataset: 0.5
+    below_threshold: report the dataset and leave it out of the sensitivity with a declared reason
+  crops_under_test:
+    cdbprom: {source_class: positive, record_length: 1001, tss_index: 500}
+    ipro_mp: {source_class: positive, record_length: 81, tss_index: 60}
+    cnnprom: {source_class: positive, record_length: 81, tss_index: 60}
+  known_risks:
+    - The ruling follows the v7 offsets (1,059 of 1,059 at offset 0), as in v6; CDBProm cites only the XH7 genome paper, so the source link is inferred from the offsets.
+    - The table declares no TSS base; its coordinates were checked against the RefSeq annotation of NC_017191.1 (see v7).
+    - The table has no open licence; it stays local and git-ignored; only counts are recorded.
+  maps:
+  - map_id: xh7-gene2015-bamyloliquefaciens
+    study: PMID 26133043, Gene 2015; Table s5 (mmc5), RNA-seq TSS per gene or operon of XH7
+    role: source
+    kind: table
+    tables:
+    - sheet: Table s5
+      header: [Gene ID, Strand, TSS position]
+      position: TSS position
+      strand: Strand
+      contig_value: NC_017191.1
+    bundle: data/acquired/xh7_gene2015_bamyloliquefaciens_tss/1-s2.0-S0378111915007763-mmc5.xlsx
+    bundle_sha256: b6a738f6b9de364e7c22532e7b76c3d85fa79fb999d140d62f6b9ee7fbbced26
+  datasets:
+  - collection_id: cdbprom-bacillus-amyloliquefaciens
+    crop: cdbprom
+    canonical_table:
+      path: data/canonical/source_canonicalization_v1/cdbprom-bacillus-amyloliquefaciens.csv.gz
+      sha256: c1fc6569affe1aa8767d71ca273391b3106333c8b90e6dd92816852f13a133d2
+    mapping:
+      config: configs/reference_coordinate_mapping_v3.yaml
+      output_dir: data/coordinates/reference_coordinate_mapping_v3
+      manifest_sha256: 545fcc7ef032e4b07b44d9463543bb62a19db25070f1a5dcce2efa3b5923ef38
+    genome_fasta: data/acquired/reference_acquisition_v10/cdbprom-bacillus-amyloliquefaciens/GCF_000221645.1_ASM22164v1_genomic.fna.gz
+    genome_fasta_sha256: 39554a451cfbf2c2d7e9d415df185aba9abc903be47797cd0f89dfa159c28e91
+    maps:
+    - xh7-gene2015-bamyloliquefaciens
+
+execution_gates:
+  map_check_enabled: true               # maps-only check reads no record
+  audit_enabled: true                   # owner instruction in chat, 2026-12-07 ("Source, via v7.1")
+  acquisition_enabled: false
+  remote_execution_enabled: true        # bioserver04; no RegulonDB-derived file

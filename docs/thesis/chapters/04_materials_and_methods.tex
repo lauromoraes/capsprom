@@ -31,11 +31,15 @@ Figure~\ref{fig:dataset-construction-flow} shows how every dataset in this
 scope is built. Acquisition and harmonization keep the published files
 traceable (panel~A); mapping to the reference assembly confirms that each record
 occurs in it; and cleaning then removes records but never crops or pads them. The
-TSS anchor of the records was checked against a primary TSS map for 30 of
-the 36 prokaryotic datasets, with verified fractions that vary by dataset; for
-most of them the map is the source study's own, so the check confirms the
-extraction rather than the TSS, and only eight datasets also match a map from
-another study. The other six have no map to check against, a limitation of this
+TSS anchor of the records was checked against a primary TSS map for all 36
+prokaryotic datasets. For 34 of them the check is at single-nucleotide
+resolution, with verified fractions that vary by dataset; for most of them the
+map is the source study's own, so the check confirms the extraction rather than
+the TSS, and only eight datasets also match a map from another study. The two
+\textit{B.~subtilis} datasets have only a tiling-array map from another study,
+of about 22-nt resolution: about four in five of their positives lie within
+22~nt of a mapped promoter, against about 2\% by chance, so their anchor is
+placed at that resolution and not at the nucleotide, a limitation of this
 scope. Each
 dataset is then split by homology partitioning~\citep{teufel2023graphpart}
 (panel~B), so that no near-identical sequence crosses the test partition or the

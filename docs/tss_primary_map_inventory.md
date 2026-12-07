@@ -142,7 +142,7 @@ download and recorded with the SHA-256. Licences come from the article page;
 | D7 | Pfeifer-Sancar 2013 TSS table | PMID 24341750 supplement | to_confirm (BMC, CC BY) | iPro-MP 09, CDBProm |
 | D8 | Thomason 2015 TSS table | PMC4288677 | to_confirm | *E. coli* second source |
 | D9 | Babski 2016 TSS table (GEO GSE82206) | BMC / GEO | to_confirm | iPro-MP 11 |
-| D10 | Bischler 2015 and Sharma 2010 TSS tables | PMID 26091613; PMID 20164839 | to_confirm (neither OA in Europe PMC) | iPro-MP 12, CDBProm |
+| D10 | Bischler 2015 and Sharma 2010 TSS tables | PMID 26091613; PMID 20164839 | acquired 2026-12-07 (Elsevier CDN mmc3; Nature SI Table 4); no open licence; kept local (manifests/provenance/bischler2015_hpylori_tss_v1, sharma2010_hpylori_tss_v1, R-803, F-235) | iPro-MP 12, CDBProm |
 | D11 | Mitschke 2011b TSS table | PMC3250118 Dataset S1 | acquired 2026-12-06 through the owner's Chrome; free to read, no open licence; kept local (manifests/provenance/mitschke2011b_nostoc_tss_v1, R-740, F-233) | iPro-MP 13, CDBProm *Anabaena* (source of both) |
 | D12 | Brito 2017 TSS table | PMID 29100491 | to_confirm (BMC, CC BY) | iPro-MP 14 |
 | D13 | D'Arrigo 2016 TSS table | PMID 27111755 (Wiley, not OA) | acquired 2026-12-06 through the owner's browser session; no license stated, kept local under data/acquired, not redistributed (manifests/provenance/darrigo2016_putida_tss_v1, R-720, F-230) | iPro-MP 15 |
@@ -150,15 +150,15 @@ download and recorded with the SHA-256. Licences come from the article page;
 | D15 | Schlüter 2013 TSS table | PMC3616915 | to_confirm (BMC, CC BY) | iPro-MP 17 |
 | D16 | Vijayan 2011 TSS table | PMID 21612627 | to_confirm | iPro-MP 20 |
 | D17 | Jäger 2014 TSS table | PMC4247193 | to_confirm (BMC, CC BY) | iPro-MP 21 |
-| D18 | Alkhateeb 2016 TSS table | J Biotechnol 225:18 (Elsevier, not OA) | to_confirm; may need owner access | iPro-MP 22 |
-| D19 | Nicolas 2012 transcript/TSS table | PMID 22383849 (Science, not OA) | to_confirm | iPro-MP 23, CNNProm |
+| D18 | Alkhateeb 2016 TSS table | J Biotechnol 225:18 (Elsevier, not OA) | acquired 2026-12-07 from the Elsevier CDN (mmc2); no open licence; kept local (manifests/provenance/alkhateeb2016_xcampestris_tss_v1, R-803, F-235) | iPro-MP 22 |
+| D19 | Nicolas 2012 transcript/TSS table | PMID 22383849 (Science, not OA) | acquired 2026-12-07 (Table S4, up-shifts, authors' INRAE page); tiling-array resolution of about 22 nt; kept local (manifests/provenance/nicolas2012_bsubtilis_tss_v1, R-803, F-235) | iPro-MP 23, CNNProm |
 | D20 | Cortes 2013 TSS table | PMC of PMID 24268774 | to_confirm (Cell Rep, CC BY) | CDBProm *M. tuberculosis* |
 | D21 | Wurtzel 2012 TSS table | PMC3460626 | to_confirm (PLoS, CC BY) | CDBProm *P. aeruginosa* |
 | D22 | Kröger 2012 TSS table | PMC3356629 Dataset S2 | acquired 2026-12-06 through the owner's Chrome; free to read, no open licence; kept local (manifests/provenance/kroger2012_typhimurium_tss_v1, R-740, F-233) | CDBProm *S.* Typhimurium (source) |
 | D23 | Jeong 2016 TSS table | PMC4895711 | to_confirm (Nat Commun) | CDBProm *S. coelicolor* |
 | D24 | Mitschke 2011a and Kopf 2014 TSS tables | PMID 21245330; PMC4195498 | to_confirm | CDBProm *Synechocystis* |
 | D25 | Kim 2012 TSS table | PMC3415461 | to_confirm (PLoS, CC BY) | CDBProm *K. pneumoniae* |
-| D26 | PMID 26133043 supplement | Gene 2015 (not OA) | to_confirm | CDBProm *B. amyloliquefaciens* |
+| D26 | PMID 26133043 supplement | Gene 2015 (not OA) | acquired 2026-12-07 from the Elsevier CDN (mmc5, Table s5); no open licence; kept local (manifests/provenance/xh7_gene2015_bamyloliquefaciens_tss_v1, R-803, F-235) | CDBProm *B. amyloliquefaciens* |
 | D27 | Genome assemblies for liftover (map assemblies listed above) | NCBI Nucleotide | public | CDBProm liftover |
 
 No RegulonDB file is listed: RegulonDB is used only on this machine under its
