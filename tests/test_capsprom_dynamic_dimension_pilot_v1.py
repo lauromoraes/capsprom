@@ -26,7 +26,7 @@ def test_inherited_files_match_their_pins() -> None:
 def test_the_new_datasets_were_never_in_a_pilot_and_the_data_block_matches_the_records() -> None:
     pilot = _pilot()
     data, datasets = pilot["data"], pilot["data"]["trio"] + pilot["data"]["new"]
-    others = [p for p in (ROOT / "configs").glob("*pilot*.yaml") if p != PILOT]
+    others = [p for p in (ROOT / "configs").glob("*pilot*.yaml") if not p.name.startswith(PILOT.stem)]  # own releases
     assert not any(d in p.read_text(encoding="utf-8") for d in data["new"] for p in others)
     locks = json.loads((ROOT / pilot["inherits"]["g3_lock_record"]).read_text(encoding="utf-8"))["datasets"]
     materialized = json.loads(RECORD.read_text(encoding="utf-8"))["datasets"]

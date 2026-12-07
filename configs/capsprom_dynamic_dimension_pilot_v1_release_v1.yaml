@@ -1,0 +1,142 @@
+# Training release for configs/capsprom_dynamic_dimension_pilot_v1.yaml version 0.2.0 (the
+# dynamic-routing capsule dimension pilot on bioserver03; logs R-699, R-729, R-746). It opens only
+# training_enabled of that contract, through scripts/run_dynamic_dimension_pilot.py run --release
+# <this file>; capsprom.final_fit_pilot.check_pilot_release refuses a release that opens another
+# gate as well. The contract keeps training_enabled false, and its hash pins the design.
+# Authorized (R-765): training_enabled is open for this release only.
+release:
+  name: capsprom-dynamic-dimension-pilot-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-07'
+  authorization_source: explicit_owner_instruction "Authorize on bioserver03" (R-765)
+  drafted_on: '2026-12-06'
+  research_log: R-729, R-746, R-765
+
+scope:
+  pilot_config: configs/capsprom_dynamic_dimension_pilot_v1.yaml
+  pilot_config_sha256: e44b0f42234e1a2ab2adcb9fc712e10c371b3d2983fcbdcfff25b543b308389c
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  code_commit: the commit that holds this release and the runner of R-746; the snapshot sent is that commit
+  stage: inner-fold fits of the main grid and the mechanistic sub-grid only; no final fit, no other dataset, no test evaluation; nothing promotes a model
+  arms: >-
+    i{d_in}-o{d_out}-{f1|nf1}-r{iterations} on each dataset's G3 lock: the main grid (d_in in
+    {4, 6, 8, 11, 16} x d_out in {4, 8, 16, 32} under F1 at twice the lock rate and the lock's
+    routing iterations, plus the lock cell where the lock d_in is off the grid) on the six
+    datasets, and the sub-grid (six cells x vote scaling {none, F1} x routing iterations
+    {1, 3, 5}, none at the lock rate) on the trio, without rerunning a main-grid arm
+  datasets: the pilot P trio (C. pneumoniae, CNNProm E. coli sigma70, P. putida) and the three new datasets (S. coelicolor, S. epidermidis, T. kodakarensis), in contract order; E. coli is RegulonDB-derived (training rows only, see transfer)
+  seeds: [42, 43, 44]
+  folds: train on four inner folds, select the epoch on the fifth, for each of the 5 folds
+  epoch_rule: from the G3 study contract (maximum 50 epochs, patience 15, validation MCC at threshold 0.5)
+  units: 657 (50, 50 and 56 arms on the trio and 21 on each new dataset, x 3 seeds), each with its five inner folds
+  maximum_fits: 3285 (1845 main grid + 1440 sub-grid)
+  host: bioserver03 (RTX 3060, 12 GB), environment /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126, as decision D6 places it
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/capsprom_dynamic_dimension_pilot_v1
+  output_root: outputs/capsprom_dynamic_dimension_pilot_v1 inside the run folder (the contract default); MLflow store mlflow.db there
+  run_order: plan order (dataset by dataset as the contract lists them, then arm, then seed); one job at a time
+  start_condition: >-
+    queued behind the bioserver03 chains: pilot Z, then the G3 refit v3 final fits (chain_g3f,
+    R-763), which itself waits for the content-pooling stage 3 search while that stays on this host
+    (it moves to homegpu01, R-764); a waiter starts this pilot when chain_g3f exits with code zero,
+    the GPU holds no other process, and the GPU dry check has passed. A non-zero exit before it
+    stops the wait
+  estimated_gpu_time: >-
+    about 30 to 45 h, rough: pilot Y ran 1,710 fits of the same d_in x d_out grid on the trio in
+    13.9 h on this GPU (about 29 s per fit) and the G3 refit v2 ran 1,800 lock fits under F1 in
+    14.3 h (about 29 s per fit); here the d_out 32 cells are up to twice pilot Y's largest model,
+    the sub-grid adds five routing iterations, and the per-epoch probe adds per-batch gradient-norm
+    reductions (no extra pass), while the new datasets are smaller than P. putida (33 to 50 s per fit). Per-fit time is recorded in timing.json
+  memory: >-
+    the largest cell, i16-o32 on P. putida, has 3,314,224 parameters (the CPU dry check lists
+    every arm), about twice pilot Y's largest (1,673,860, peak 198 MiB on this GPU) and below s20
+    bn_branch-b2 (3,484,224), which trained at batch 32 on an 8 GB GTX 1080 (R-647); the GPU dry
+    check records the peak memory of one training step of the four corners at r5 on each lock
+    before the start
+  stop: the owner may stop the run at any time; it resumes with the same run command
+
+transfer:
+  rule: >-
+    No data leaves bioserver03 and none is sent to it. For each of the six datasets, only the
+    contract-v2 materialized training file and fold manifest are used, copied on the host from the
+    G3 study copy /mnt/nupeb/dprom/capsprom_g3_local_study_v1/data/interim/prokaryotic_orig_common_training_v2/<dataset>/
+    to the same relative path in the run folder; materialized_inputs checks them against the
+    materialization record before the plan is written, and prepare pins their hashes. No test
+    file, records.csv, build manifest, or acquired file is copied.
+  regulondb: >-
+    CNNProm E. coli sigma70 training-partition rows only, on bioserver03 under the owner's choices
+    R-152, R-172, and R-175 that cover the G3 study, whose copy is the source; no acquired file
+  sources:  # the materialization record's file names and hashes
+    cdbprom-chlamydophila-pneumoniae.orig-common-v1:
+      train: {file: cdbprom-chlamydophila-pneumoniae.orig-common-v1-p-323-n-323-train.csv, sha256: 4d53b89f0263f22c1a5cd5b77481e57e63f4701ad8d9d916bdb896acbd55c737}
+      fold_manifest: {file: cdbprom-chlamydophila-pneumoniae.orig-common-v1.folds.csv, sha256: 8a48f2a231c7acf428f22e85a8bc68538ca69510f34cce10bbfc3774e2b7eed8}
+    cnnprom-ecoli-sigma70.orig-common-v1:
+      train: {file: cnnprom-ecoli-sigma70.orig-common-v1-p-671-n-2400-train.csv, sha256: 06f7a0891a0e5286d5d081ecb0ef56f7fb854a016092ec8f9c37323c467a3cef}
+      fold_manifest: {file: cnnprom-ecoli-sigma70.orig-common-v1.folds.csv, sha256: 2b4781833bcc6f70ea3e5df477094dcff44d0cae6e73612f02b7a566d2f48342}
+    ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1:
+      train: {file: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1-p-5486-n-10991-train.csv, sha256: 216c2f7eacbb61ce829dbcaeaa38448e1d51b552aeb8529f9d16e0657f738009}
+      fold_manifest: {file: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1.folds.csv, sha256: 89c0d44d306da261f4a6fd3712e9807f0c9976ea4abc1bc690e3eab8430ba9f7}
+    cdbprom-streptomyces-coelicolor.orig-common-v1:
+      train: {file: cdbprom-streptomyces-coelicolor.orig-common-v1-p-1931-n-2083-train.csv, sha256: 4cc9d70e70a9335e1108aff7166ed230891290827e493edc0cc95e3cbaf35d0b}
+      fold_manifest: {file: cdbprom-streptomyces-coelicolor.orig-common-v1.folds.csv, sha256: 62e1d41181c5a0dfe7ea8a7c488e06b9e7e52cd058b3c9158eb43f1dda3a5044}
+    ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1:
+      train: {file: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1-p-1317-n-2635-train.csv, sha256: b9e34ce4c2e350aa1525f61494d4792ff710e5eb887a659cbb976b88aabf8c67}
+      fold_manifest: {file: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1.folds.csv, sha256: abbd0da31ba2c5fd116d30cb5c5b654a88966cecf552b88c11106b01b11215b6}
+    ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1:
+      train: {file: ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1-p-1915-n-3854-train.csv, sha256: bc67cb98959df6fb24ecf0a362273644cab63f94ff8c3959ca6ecc24e467f74a}
+      fold_manifest: {file: ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1.folds.csv, sha256: 1d7d3429eeeb4f543588d2b4417da1f4b838d7fe9e4622957ae9f2395441e701}
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host CPU, without training: load_pilot passes (contract hash above, four pins, locks
+    without F1, lock-cell sizes, 3,285 fits), materialized_inputs matches the twelve files to the
+    record, every arm of every dataset builds on CPU with its parameter count, run refuses to
+    start without a release, and run refuses this release while it is a draft. On the GPU, when
+    it is free: CUDA sees the RTX 3060, one training step of each corner fits in memory, and measure --device cuda
+    runs on a two-epoch fold of the smallest corner in a scratch output folder (its first CUDA run).
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the bioserver03 storage rule (/mnt/nupeb/dprom persists; ~/workspace is scratch)
+  launcher: >-
+    a waiter (ops/chain_dd.sh) waits for the start condition above, runs the GPU dry check,
+    adds the boot-time resume row (R-448), and starts run_dd.sh with setsid nohup; run_dd.sh runs
+    prepare once and then run, and writes its exit code atomically to logs/exit_code. Both
+    scripts are sent and checked by hash before they start (R-460)
+  command: >-
+    cd /mnt/nupeb/dprom/capsprom_dynamic_dimension_pilot_v1 &&
+    PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_dynamic_dimension_pilot.py prepare &&
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python
+    scripts/run_dynamic_dimension_pilot.py run --release configs/capsprom_dynamic_dimension_pilot_v1_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, status queued at the waiter's start
+  resume: prepare runs once (it refuses an existing plan); a resumed run repeats only the run command, the plan is rewritten atomically after each fold, and completed fits are never rerun
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, 3,285 of 3,285 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, the job folders (state.json with the per-epoch probe rows, timing.json, best and final checkpoints), and the MLflow store, in the run folder
+  checkpoints: the best and final checkpoint of every fold stay on the host until measure has run and the readout is logged
+  returned_to_workstation: >-
+    plan_state.json, every fold's state.json, timing.json and measures.json, decide.json, and the
+    MLflow store, checksum-verified, under outputs/remote_snapshots/capsprom_dynamic_dimension_pilot_v1/;
+    checkpoints stay on the host
+  host_copy_of_training_rows: kept until measure has run (it reads the validation rows), then removed
+
+analysis_after_return: >-
+  On the host, after completion: scripts/run_dynamic_dimension_pilot.py measure --device cuda
+  rescores each fold's validation rows from its best and final checkpoint into measures.json;
+  scripts/run_dynamic_dimension_pilot.py decide > outputs/capsprom_dynamic_dimension_pilot_v1/decide.json
+  applies the readings fixed in the contract (decide prints JSON and writes no file itself). Neither trains, neither reads a test partition, and
+  no score is reported as performance; the linear mixed model is fitted at the readout. The result
+  goes to the owner, who decides.
+
+execution_gates:
+  training_enabled: true
+  test_evaluation_enabled: false

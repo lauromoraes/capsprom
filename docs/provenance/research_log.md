@@ -18251,3 +18251,30 @@ The contract's pending list keeps only the bounded release.
   - GPU dry check passed (`logs/gpu_check_s3.py` `c41da164…`, result `logs/dry_check_gpu.txt`): GTX 1080, torch 2.13.0+cu126, peak memory 172 to 327 MiB of 8,192 at batch 64;
   - launcher `run_py.sh` `264be943…`.
 - **Next.** Stop the bioserver03 waiter `ops/chain_s3.sh` (still waiting for pilot Z) and remove its resume row `chain-s3`, then start `run_py.sh` on homegpu01 and move the registry entry there. The launch gets its own entry.
+
+## R-765 · 2026-12-07 · Dynamic-routing capsule dimension pilot: release v1 authorized, queued on bioserver03
+
+- **Request.** The job monitor session relayed the owner's wish to approve a release of the dynamic-routing capsule dimension pilot (R-729, R-746). The release was drafted, the host was prepared, and the owner then authorized it in this session, choosing the host D6 names ("Authorize on bioserver03", 2026-12-07).
+- **Release.** `configs/capsprom_dynamic_dimension_pilot_v1_release_v1.yaml` 1.0.0, `authorized`, opening only `training_enabled`.
+  - It pins the contract (`e44b0f42…`), the contract-v2 training contract, its materialization record (`40fc34b8…`) and the G3 lock record.
+  - It lists the twelve training files and fold manifests by name and hash.
+  - Scope: 657 units and 3,285 inner-fold fits, seeds 42 to 44, no test evaluation, host bioserver03 (RTX 3060).
+- **Review.** The runner's author reviewed the draft. Two wording fixes followed: `decide` output is redirected to `decide.json`, and the probe adds no extra forward pass. `measure --device cuda` now works (`ba84c61`), and the GPU dry check exercises that path.
+- **Test.** `tests/test_capsprom_dynamic_dimension_pilot_v1_release.py` checks:
+  - the four scope hashes and the fit count;
+  - the sources against the materialization record;
+  - that `check_pilot_release` accepts the release and refuses another contract hash or a release that also opens test evaluation.
+
+  The contract test's "never in a pilot" scan now skips this contract's own releases, which name the new datasets.
+- **Host.** Run folder `/mnt/nupeb/dprom/capsprom_dynamic_dimension_pilot_v1`.
+  - Data: the twelve files were copied on the host from the G3 study copy (`capsprom_g3_local_study_v1/data/interim/prokaryotic_orig_common_training_v2`). They match the release sources and the materialization record (`logs/data_SHA256SUMS`). No test file was copied.
+  - RegulonDB rule: the brief named the E15 recon run folder as the data source, but it holds recon files, not the contract-v2 files this pilot reads. CNNProm E. coli training rows are covered by R-152, R-172 and R-175, as in the G3 study. Nothing went to bioserver04.
+- **CPU dry check** (`logs/dry_check_cpu.txt`, on the draft):
+  - `load_pilot` passes and `materialized_inputs` matches all six datasets;
+  - all 219 arms build and score finite values, and they give 3,285 fits (per-arm parameter counts in `logs/dry_check_arm_parameters.json`);
+  - `run` refuses without a release and refuses the draft, and no plan was written.
+
+  The largest arm is i16-o32 on P. putida, with 3,314,224 parameters: about twice pilot Y's largest model.
+- **Queue.** The waiter `ops/chain_dd.sh` waits for `chain_g3f` to exit with code zero. `chain_g3f` holds the G3 refit v3 final fits (R-763) and runs after pilot Z, which started at 23:43Z. Content-pooling stage 3 moves to homegpu01 (R-764). The waiter then waits for a free RTX 3060 and runs `logs/gpu_check_dd.py`: the four corners at r5 under F1 at each lock's batch size, peak memory, and `checkpoint_measures` on CUDA. It then adds the resume row `capsprom-dynamic-dimension-pilot-v1` and starts `run_dd.sh`, which runs prepare once, then run, and writes `logs/exit_code` atomically. The code snapshot, the launch and the registry entry are recorded in the next entry.
+- **Estimate, rough.** About 30 to 45 GPU hours. Pilot Y ran the same grid on the trio at about 29 s per fit on this GPU, and so did the G3 refit v2. The d_out 32 cells, five routing iterations and the probe's gradient-norm reductions add time. The pilot should start around 06:00 to 10:00Z on 2026-12-07.
+- **Validation.** `make check-remote` on bioserver04 gave 1468 passed and 58 skipped. The 8 errors are in `tests/test_primary_scale_pilot.py`: commit 5aee6b1 (R-756) changed the pinned `specs/primary_capsule_scale_proposal.md`, and they are not related to this release. An earlier attempt fell back to a local `make check` on the workstation.
