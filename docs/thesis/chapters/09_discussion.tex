@@ -6,6 +6,46 @@ discusses how the models can be interpreted and their uncertainty expressed.
 
 \section{Interpretation of Results}\label{sec:discussion-interpretation}
 
+The main result is that the tuned CapsProm predicted promoters more accurately
+than CNNProm on the held-out test sets of the 30 primary prokaryotic datasets
+(Experiment~2), with every one of the 24 dependency clusters favouring it. The
+advantage is consistent but small: the median cluster effect was 0.033 MCC,
+with an interval of 0.021 to 0.041, against test MCCs near 0.8 for both models.
+The primary hypothesis of Section~\ref{sec:intro-hypothesis} is therefore
+supported in the form in which it was declared, and the size of the effect
+limits what it means in practice: a per-dataset search over a capsule
+architecture buys a few hundredths of MCC over a fixed convolutional network
+that is trained with the same data, seeds, and selection rules.
+
+The result does not say which part of the tuned CapsProm produces the
+advantage. The tuned models differ from CNNProm in their stem, their search over
+hyperparameters, and their capsule layers at once. The parameter-matched CNN of
+Experiment~3 keeps the stem and the search and removes the capsules; until it is
+read, the advantage cannot be attributed to the capsule layers. The near-uniform
+routing observed on the inner folds of Experiment~5 makes that attribution less
+likely than the hypothesis assumed, which is why Experiment~3 is stated as an
+open question in Chapter~\ref{chap:introduction}.
+
+The classical baselines were far weaker than both neural models (Experiments~1
+and~4): the gain of the tuned CapsProm over the classical baseline chosen on
+the inner folds was 0.327 MCC, ten times its gain over CNNProm. The gap is
+largest on the iPro-MP collections, whose classical MCCs stay below 0.53 while
+the neural models exceed 0.75 on most of them. Composition features such as
+$k$-mer frequencies, which separate promoters from shuffled sequences
+(Appendix~\ref{app:historical-baselines}), therefore capture little of what
+separates promoters from the genomic non-promoters of these sources; the
+positional patterns a convolution can learn carry most of it. That logistic
+regression was the chosen classical baseline on 22 of 30 datasets, and that
+XGBoost did not exceed it on most, points the same way: the nonlinear model
+gains little when the features themselves lack the signal.
+
+Both neural models were weakest on the same four iPro-MP datasets
+(\textit{P. putida}, \textit{S. meliloti}, \textit{B. japonicum}, and
+\textit{P. riograndensis}), where neither exceeded 0.63. The agreement suggests
+that the difficulty lies in these datasets, for instance in how their
+negatives were drawn or how sharply their promoters are defined, rather than in
+either architecture; this thesis does not test that explanation.
+
 The exploratory experiment on the deduplicated Bhandari split shows that the baseline models
 can distinguish authentic promoter windows from composition-preserving shuffled
 versions without relying on exact train--test duplication. XGBoost produced the
@@ -27,10 +67,18 @@ establish that either baseline transfers across organisms or source studies.
 
 \section{Comparison With Prior Work}\label{sec:discussion-prior-work}
 
-Results should distinguish the basic two-class-capsule CapsProm from the
-published single-capsule CapsProm and compare both with the
-physicochemical-property studies, as well as external baselines such as CNNProm
-and GraphPro when reproduced under compatible conditions.
+The scores of this thesis are not comparable with those published for the same
+sources. They were obtained under other partitions and evaluation rules,
+whereas every comparison here uses homology partitions in which no related
+record crosses the test boundary (Section~\ref{sec:protocol-integrity}), so the
+two kinds of score answer different questions. The comparison with CNNProm~\citep{umarov2017recognition} was
+therefore made by reimplementing it and training it under the same partitions,
+seeds, and selection rules as the tuned CapsProm, with the settings of its
+publication on its own two datasets. Under these conditions CNNProm remains a
+strong reference, with test MCCs of 0.777 and 0.734 on its own
+\textit{E. coli} $\sigma^{70}$ and \textit{B. subtilis} datasets and a median
+of 0.798 over the 30 datasets; the published single-capsule CapsProm and the
+physicochemical-property studies were not reproduced in this version.
 
 \section{Threats to Validity}\label{sec:discussion-threats}
 

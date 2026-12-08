@@ -10,8 +10,12 @@ historical exploratory ten-seed classical reference across 25 harmonized
 datasets with source-provided negatives, which precedes Experiment~1, with
 a median paired MCC advantage of 0.0574 for XGBoost over logistic regression.
 It contributes the local comparison of the tuned CapsProm with CNNProm and the
-classical baselines on held-out test sets (Experiments~2 and~4) and a
-preregistered protocol for the experiments this version leaves out. On the data side, it contributes a procedure for verifying the
+classical baselines on held-out test sets: on the 30 primary datasets, in 24
+dependency clusters, the tuned CapsProm exceeded CNNProm by a median of 0.033
+MCC per cluster (Experiment~2) and the best classical baseline by 0.327
+(Experiment~4), in every cluster, both confirmed at their declared levels. It
+also contributes a preregistered protocol for the experiments this version
+leaves out. On the data side, it contributes a procedure for verifying the
 identity of released benchmarks from evidence independent of their names, and
 rules that keep released, filtered, corrected, and reconstructed data apart.
 Applied to the Bhandari data, the procedure identified the distributed plant
@@ -21,12 +25,11 @@ procedure finds comparable problems in other sources, remains to be shown.
 
 \section{Limitations}\label{sec:conclusion-limitations}
 
-Current evidence is limited to classical baselines. In particular, Bhandari
-provides promoter sequences only, and its shuffled negatives cannot
-replace evaluation against genomic non-promoters. Repeated-seed uncertainty and
-paired statistical comparison are complete for the historical harmonized
-classical baseline, but Experiment~1 must still be run on the 30
-primary prokaryotic datasets of the eligible scope. The capsule-model
+The advantage of the tuned CapsProm over CNNProm is small, about three
+hundredths of MCC, and is measured on prokaryotic datasets of three sources
+only. The Bhandari collections provide promoter sequences only, and their
+shuffled negatives cannot replace evaluation against genomic non-promoters. The
+capsule-model
 evidence of this version is limited to the local comparisons on the held-out
 test sets (Experiments~2 and~4) and to inner-fold evidence on routing,
 representation, inputs, and later variants (Experiments~5 to~7 and~14).
