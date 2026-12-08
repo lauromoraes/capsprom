@@ -19102,3 +19102,10 @@ The contract's pending list keeps only the bounded release.
 - **Cost.** About 7,700 fits after pruning, some 110 to 180 GPU hours, rough: 3 to 4 days on two GPUs, 5 to 8 on bioserver03 alone.
 - **Test.** `tests/test_sparse_capsprom_local_study_v1.py` (loader, parity of model, search, training and lock with stage 3, closed gates); 12 passed on bioserver04 with the stage 3 tests, ruff clean.
 - **State.** No run, release, dataset, or split changed. No test partition was read.
+
+## R-830 · 2026-12-08 · Consolidation pilot (pilot K): sent to bioserver03, dry check passed, queued
+
+- **Host.** Run folder `/mnt/nupeb/dprom/modeling_pilot_k_v1`: code 1c95bbc as an LF git archive, 1,406 files verified by SHA-256 (`snapshot.sha256`, `SNAPSHOT_COMMIT`). Training files and the G3 study search ledgers linked read only from the v3 run folder; the v3 plan (f391dbd6…) and the three readouts the v3 contract pins copied from the pilot J run folder and matched.
+- **Dry check (`logs/dry_check.txt`, 2026-12-08T13:28:39Z).** `load_pilot` passed with the contract (dc91f0c2…) and the v3 pins; 75 anchor jobs; the release (991eac67…) opens training; `prepare` wrote the plan (60 units, check expected best epoch 27, MCC 0.7700513795421217); `run` refused without a release; 15 pilot K tests passed on the host.
+- **Queue.** Launcher `run_k.sh` (acf05651…) and waiter `ops/chain_k.sh` (0f1e85e3…, started 13:29:11Z, PID 133839, resume row chain-k, backup `resume_jobs.tsv.bak-chain-k`): the job starts once the RTX 3060 has been free at two checks five minutes apart. The GPU was free at queueing; no other job was waiting. Registry entry `modeling-pilot-k-v1`. The waiter started the job at 2026-12-08T13:34:11Z (PID 134545).
+- **State.** No dataset, split, or contract changed. No test partition was read.
