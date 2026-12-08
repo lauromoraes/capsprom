@@ -2265,8 +2265,12 @@
       "remote_process_id": 134545,
       "server": "bioserver03",
       "started_at_utc": "2026-12-08T13:34:11Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_k_v1"
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_k_v1",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T15:58:26Z",
+      "integrity_status": "check_passed_300_of_300_fold_jobs_and_5_returned_files_sha256_matched",
+      "last_checked_at_utc": "2026-12-08T16:04:09Z"
     },
     {
       "checkpoint_paths": [

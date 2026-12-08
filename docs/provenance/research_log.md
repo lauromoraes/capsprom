@@ -19165,3 +19165,16 @@ The contract's pending list keeps only the bounded release.
 - **Not read here.** H1 (saturated share against N x d_in / d_out) and H4 (routing iterations against saturation) need the per-fold measures, which are not summarized in `decide`.
 - **Guides.** Per the contract, H3 holding and the rule holding point to drafting a G3 search with dimension axes on its own contract. That decision is the owner's; this pilot promotes nothing. Scores are not reported as performance.
 - **State.** No dataset or split changed. Registry entry capsprom-dynamic-dimension-pilot-v1 is marked completed.
+
+## R-839 · 2026-12-08 · Consolidation pilot (pilot K): returned; no arm helps, none goes to a successor
+
+- **Run.** `modeling-pilot-k-v1` on bioserver03 (code 1c95bbc) ran from 2026-12-08T13:34:11Z to 15:58:26Z, exit code 0. The K0 equivalence check passed (CDBProm *C. pneumoniae*, seed 13, fold 0: best epoch 27, MCC 0.7700513795421217, equal to the v3 plan), which also confirms on the GPU that the CapsProm forward split of R-825 left the lock's computation unchanged; 300 of 300 fold jobs completed. `decide` ran on the host CPU. Returned to `outputs/remote_snapshots/modeling_pilot_k_v1/` and matched against `RETURN_SHA256SUMS`: plan_state 3559355b…, decide dffbce3e…, mlflow.db cdf3c783…, run.log 1b31ca8e…, decide.log c6353049…. Resume row chain-k removed (backup `resume_jobs.tsv.bak-pilot-k-done`); the checkpoints stay on the host.
+- **Result (rule, δ = 0.01).** Median paired difference Kk − K0 on *C. pneumoniae*, *E. coli* σ70, *P. putida*:
+  - K1 (3-mer and GC branch): −0.038, +0.012, +0.023; K1 − K2: +0.050, +0.026, +0.028. Up on two sets with the information control met, but down on *C. pneumoniae*: does not help.
+  - K2 (permuted control): −0.088, −0.011, −0.003.
+  - K3 (shift ±2 nt): −0.051, +0.005, −0.040.
+  - K4 (exponential stem): −0.099, −0.046, −0.007; median best epoch 47, 42 and 16 against 27, 15 and 5 for K0, so it trains slowly and near the 50-epoch cap.
+  - No collapsed fold in any arm. K0 seed SDs 0.012, 0.003, 0.003.
+- **Reading.** No arm is adopted, so no successor G3 contract follows from this pilot. K1 is the one descriptive lead: on the two larger sets the vector branch carries information beyond the one-hot input (K1 − K2 ≥ +0.026), while on the small *C. pneumoniae* set the extra branch costs more than it gives. Shift augmentation blurs the position signal the lock uses (the risk the proposal named), and the exponential activation does not train well under the lock's rate. Any further use of the K1 lead would be a new, separately approved question, read on GC-matched negatives (F-203).
+- **Timing (D5).** The pilot is read, so the G3 refit v3 test release no longer waits on it; the G3 v3 session is told this entry's number and decision.
+- **State.** No dataset, split, gate, or contract changed. No test partition was read.
