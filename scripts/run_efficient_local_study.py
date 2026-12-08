@@ -14,6 +14,7 @@ later stage with its own contract.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 from pathlib import Path
 
@@ -45,7 +46,9 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> dict[str, object]:
         hosted = yaml.safe_load(args.release.read_text(encoding="utf-8"))["scope"].get("datasets") if args.release else None
         if hosted is not None and args.dataset not in hosted:
             raise ValueError("this release names its datasets; give --dataset with one of them")
-        check_materialized(study, root, None if args.dataset is None else (args.dataset,))
+        if args.dataset is not None:  # a host holds only its datasets' files (S4), so read no other
+            study = dataclasses.replace(study, datasets=(args.dataset,))
+        check_materialized(study, root)
         space = study.space()
         fit = study.fit(root, device=args.device, release_sha256=release)
         remaining = args.max_fits

@@ -133,11 +133,11 @@ def load_local_study(study_path: Path, root: Path) -> LocalStudy:
     )
 
 
-def check_materialized(study: LocalStudy, root: Path, datasets: tuple[str, ...] | None = None) -> None:
-    """Every materialized training file and fold manifest (of `datasets`, default all) must match the record."""
+def check_materialized(study: LocalStudy, root: Path) -> None:
+    """Every materialized training file and fold manifest must match the materialization record."""
 
     record = json.loads((root / study.contract["inherits"]["materialization_record"]).read_text(encoding="utf-8"))
-    for dataset in study.datasets if datasets is None else datasets:
+    for dataset in study.datasets:
         files = materialized_files(study.training_contract, root, dataset)
         expected = record["datasets"][dataset]
         if files["train_sha256"] != expected["train"]["sha256"]:

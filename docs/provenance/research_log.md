@@ -19139,3 +19139,9 @@ The contract's pending list keeps only the bounded release.
 - **Change.** `check_materialized` takes an optional dataset tuple (default all, so every other caller is unchanged); `scripts/run_efficient_local_study.py search` checks only the `--dataset` it runs, and a release whose scope lists datasets refuses a call without `--dataset` or with a dataset it does not list. Test: the homegpu01 release refuses no dataset and a bioserver03 dataset. The search, the space, and the contract are unchanged.
 - **Validation.** Full suite on bioserver04: 1583 passed, 69 skipped, 1 failed (`tests/test_pgcaps_synthetic.py::test_contract_matches_the_runner`, a PGCaps pin outside this change); ruff clean on the changed files.
 - **State.** No run, dataset, or split changed. No test partition was read.
+
+## R-836 · 2026-12-08 · SparseCapsProm 36-dataset search: runner narrowed to the called dataset
+
+- **Failure.** The homegpu01 part started at 14:23:46Z and its first call (CDBProm *C. glutamicum*) exited 1 before any fit: `EfficientStudy.fit` resolves the training files of every study dataset, and homegpu01 holds only its 17 (S4). The R-835 change had narrowed only `check_materialized`. The failed call's log is kept (`logs/failed_20261208T1423Z/`); no ledger was written.
+- **Fix.** `scripts/run_efficient_local_study.py search --dataset` now narrows the loaded study to that dataset (`dataclasses.replace`), so the materialization check, the fit, and the report read only its files; the `check_materialized` parameter of R-835 is removed again. Search, space, and contract unchanged. Full suite on bioserver04: 1583 passed, 69 skipped, the same unrelated PGCaps failure as R-835; ruff clean.
+- **State.** No dataset or split changed. No test partition was read.
