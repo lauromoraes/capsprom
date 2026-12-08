@@ -154,6 +154,15 @@ Global & 3 & 11 & Global CapsProm against the tuned global CNN & Reconstructed \
 \end{tabular}
 \end{table}
 
+This version of the thesis runs Experiments~1, 2, and~4 on the held-out test
+sets and reports Experiments~5 to~7 and~14 on the inner validation folds as
+exploratory evidence; the other experiments keep the protocol given here and
+are not run. The primary family keeps both of its contrasts. Until
+Experiment~9 is run, the contrast of Experiment~2 is therefore read at the
+first Holm level of the family, $0.05/2=0.025$: a rejection at that level
+holds whatever the outcome of Experiment~9, and a $p$-value between $0.025$
+and $0.05$ is reported as not rejected.
+
 Experiments~9 and~10 share the cross-organism transfer protocol of
 Figure~\ref{fig:transfer-protocol-flow}. For each target dataset, the tuned
 CapsProm and CNNProm are pre-trained on the reconstructed datasets of every

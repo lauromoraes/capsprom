@@ -9,8 +9,9 @@ a leakage-controlled Bhandari workflow with shuffled negatives. It also establis
 historical exploratory ten-seed classical reference across 25 harmonized
 datasets with source-provided negatives, which precedes Experiment~1, with
 a median paired MCC advantage of 0.0574 for XGBoost over logistic regression.
-The capsule-model comparisons, Experiments~2 to~14, remain part of the planned
-experimental contribution. On the data side, it contributes a procedure for verifying the
+It contributes the local comparison of the tuned CapsProm with CNNProm and the
+classical baselines on held-out test sets (Experiments~2 and~4) and a
+preregistered protocol for the experiments this version leaves out. On the data side, it contributes a procedure for verifying the
 identity of released benchmarks from evidence independent of their names, and
 rules that keep released, filtered, corrected, and reconstructed data apart.
 Applied to the Bhandari data, the procedure identified the distributed plant
@@ -26,9 +27,13 @@ replace evaluation against genomic non-promoters. Repeated-seed uncertainty and
 paired statistical comparison are complete for the historical harmonized
 classical baseline, but Experiment~1 must still be run on the 30
 primary prokaryotic datasets of the eligible scope. The capsule-model
-experiments (Experiments~2 to~14), including cross-organism transfer and
-cross-study scoring (Experiments~9 and~12), also remain to be run; every
-dataset they use is split by homology partitioning.
+evidence of this version is limited to the local comparisons on the held-out
+test sets (Experiments~2 and~4) and to inner-fold evidence on routing,
+representation, inputs, and later variants (Experiments~5 to~7 and~14).
+Whether the capsule layers, rather than the convolutional stem, account for
+any advantage (Experiment~3) is not answered here, and cross-organism
+transfer, cross-study scoring, and the 251-bp windows (Experiments~9 to~13)
+remain to be run; every dataset they use is split by homology partitioning.
 The exact-identity correction and Hamming-distance sensitivity audit are
 complete for the 26 CDBProm, CNNProm, and GraphPro datasets of the earlier
 scope, but these do not by
@@ -40,7 +45,11 @@ curation contribution.
 \section{Future Work}\label{sec:conclusion-future-work}
 
 The fourteen experiments of Table~\ref{tab:protocol-experiments} bound the
-conclusions of this thesis. Work beyond them includes evaluation on sources
+conclusions of this thesis. The first work is to run the experiments that this
+version leaves out: the parameter-matched comparison of Experiment~3, which
+decides whether the capsule layers matter, the transfer and generalization
+experiments (Experiments~9 to~12), the 251-bp windows (Experiment~13), and the
+substitution sensitivity (Experiment~8). Work beyond them includes evaluation on sources
 excluded from the eligible scope, such as GraphPro, once their label semantics
 can be verified; homology auditing beyond the near-duplicate threshold used
 here; confirmatory tests of the exploratory comparisons of Experiments~13
