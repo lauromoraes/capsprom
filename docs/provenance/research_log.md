@@ -19044,3 +19044,11 @@ The contract's pending list keeps only the bounded release.
 - **Not verified.** Whether every v5 to v7_1 map already has its coordinate-mapping step; if
   one does not, the registry stops being a mechanical union. The materialized `recon` panel
   rows were not counted, the files being git-ignored and held on the hosts.
+
+## R-827 · 2026-12-08 · Content-pooling stage 3 readout: moved to bioserver03, release authorized
+
+- **Request (project owner, 2026-12-08).** Relayed by the monitor session (~11:25Z): "acelere o release e a execução destes jobs em bioserver03. tem minha aprovação para ambos"; homegpu01 answered ping but not SSH. Confirmed in this session by the owner's choice "bioserver03, authorize".
+- **Contract.** `configs/sparse_capsprom_search_readout_v1.yaml` v0.4.0 (`bc546694…`; no plan or state existed): host bioserver03 in the T0 dimension search run folder `/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1`, whose training files pass check_materialized against the materialization record both studies pin (`40fc34b8…`); RegulonDB under R-152, R-172, R-175, so the homegpu01 extension of R-817 goes unused. R5 now reads seed 42 as a reproduction check for E (its own host) and a host check for D (homegpu01 to bioserver03). The three stage 3 ledgers (scores and configurations, no rows) are sent for the M-20f cell rates. The design and the other decisions are unchanged.
+- **Release.** `configs/sparse_capsprom_search_readout_v1_release_v1.yaml` (`d46e6a01…`), authorized, opens only training: 90 fits on the RTX 3060, started by a host-side waiter after the G3 v3 test job (if launched) and a free GPU; exit code in `logs/exit_code_s3r`.
+- **Test.** `tests/test_sparse_capsprom_search_readout_v1.py` pins the host and checks the release with `check_pilot_release`; 17 passed on bioserver04, ruff clean.
+- **State.** No run yet; launch details follow in the job registry. No dataset or split changed. No test partition was read.
