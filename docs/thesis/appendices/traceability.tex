@@ -33,10 +33,10 @@ No. & Experiment & Code & Configuration family & Record \\
 \endhead
 \bottomrule
 \endfoot
-1 & Classical baselines & E1 & \texttt{g0\_local\_grid} & pending \\
-2 & Tuned CapsProm against CNNProm, with the preliminary screening of its search space & E3, E2 & \texttt{capsprom\_g3\_local\_study}, \texttt{capsprom\_g3\_local\_final}, \texttt{g1\_local\_cnnprom\_*}, \texttt{capsprom\_g3\_screening}, \texttt{capsprom\_g3\_frozen\_space} & pending \\
-3 & Capsules beyond the stem & E4 & no configuration yet & pending \\
-4 & Search gain and baseline gain & E5 & as Experiments~1 and~2 & pending \\
+1 & Classical baselines & E1 & \texttt{g0\_local\_grid} & Table~\ref{tab:appendix-traceability-records} \\
+2 & Tuned CapsProm against CNNProm, with the preliminary screening of its search space & E3, E2 & \texttt{capsprom\_g3\_local\_study}, \texttt{capsprom\_g3\_local\_final}, \texttt{g1\_local\_cnnprom\_*}, \texttt{capsprom\_g3\_screening}, \texttt{capsprom\_g3\_frozen\_space} & Table~\ref{tab:appendix-traceability-records} \\
+3 & Capsules beyond the stem & E4 & \texttt{capsprom\_g2a\_local\_final}, \texttt{confirmatory\_contrasts} & Table~\ref{tab:appendix-traceability-records} \\
+4 & Search gain and baseline gain & E5 & as Experiments~1 and~2, \texttt{confirmatory\_contrasts} & Table~\ref{tab:appendix-traceability-records} (baseline gain) \\
 5 & Routing ablation & E8 & \texttt{capsprom\_g3\_routing\_ablation} & pending \\
 6 & Token representation & E9 & no configuration yet & pending \\
 7 & Second input and fusion & E10 & no configuration yet & pending \\
@@ -56,6 +56,46 @@ No. & Experiment & Code & Configuration family & Record \\
 -- & Corrected Efficient-CapsNet routing study & Pilot S & \texttt{modeling\_pilot\_s} & pending \\
 -- & Stem normalization study & N0, F1 & \texttt{capsprom\_stem\_norm\_pilot} & pending \\
 -- & Capsule-dimension search of the attention-pooling CapsProm, with its base search and preliminary grid & T0, S2g, Pilot Y & \texttt{efficient\_capsprom\_local\_study}, \texttt{efficient\_capsprom\_readout}, \texttt{modeling\_pilot\_y}, \texttt{efficient\_capsprom\_dimension\_study}, \texttt{efficient\_capsprom\_dimension\_readout} & pending \\
+\end{longtable}
+\endgroup
+
+Table~\ref{tab:appendix-traceability-records} records the runs behind
+Experiments~1 to~4. For each stage it gives the configuration file that
+authorized it, the first eight hexadecimal digits of that file's SHA-256 hash,
+the commit of that version of the file, and the hash of the returned report. The test
+plan state returned with each test report lists the tracking run identifier of
+every scored model. The confirmatory contrasts ran under the execution version
+of the evaluation protocol that opened the confirmatory ranking
+(\texttt{evaluation\_protocol\_v6\_execution\_v3}, \texttt{7058f157}).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}p{0.09\linewidth}p{0.08\linewidth}p{0.09\linewidth}@{}}
+\caption{Records of the reported runs of Experiments~1 to~4: authorizing
+configuration file (in \texttt{configs/}), its SHA-256 prefix, the commit of that
+version, and the SHA-256 prefix of the returned report.}
+\label{tab:appendix-traceability-records}\\
+\toprule
+Exp. & Stage & Configuration file & Hash & Commit & Report \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\tablename\ \thetable\ continued from the previous page}\\
+\toprule
+Exp. & Stage & Configuration file & Hash & Commit & Report \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Classical test & \texttt{g0\_local\_grid\_v2\_test\_release\_v1} & \texttt{b84eac87} & \texttt{f9ca230} & \texttt{4b9a8f6d} \\
+1 & Inner-fold grid & \texttt{g0\_local\_grid\_v2} & \texttt{065b95c6} & \texttt{1ce426f} & \texttt{1c36695e} \\
+2 & CapsProm test & \texttt{capsprom\_g3\_local\_final\_v3\_test\_release\_v1} & \texttt{b6ea2c51} & \texttt{6261195} & \texttt{3c00408b} \\
+2 & CNNProm test, usual settings & \texttt{g1\_local\_cnnprom\_usual\_v1\_test\_release\_v1} & \texttt{7169c7e9} & \texttt{f9ca230} & \texttt{252bac4b} \\
+2 & CNNProm test, \textit{E.~coli} published settings & \texttt{g1\_local\_cnnprom\_table2\_ecoli\_v1\_test\_release\_v1} & \texttt{f4cca55c} & \texttt{f9ca230} & \texttt{9c9eea7b} \\
+2 & CNNProm test, \textit{B.~subtilis} published settings & \texttt{g1\_local\_cnnprom\_table2\_bacillus\_v1\_test\_release\_v1} & \texttt{71044f0c} & \texttt{f9ca230} & \texttt{363c7b87} \\
+2, 4 & Confirmatory contrasts & \texttt{confirmatory\_contrasts\_v1\_release\_v1} & \texttt{99ffdc91} & \texttt{3f2fbf2} & \texttt{9fed5337} \\
+3 & Matched CNN test & \texttt{capsprom\_g2a\_local\_final\_v1\_test\_release\_v1} & \texttt{381124ba} & \texttt{4cc5343} & \texttt{2fa7f4ed} \\
+3 & Confirmatory contrast & \texttt{confirmatory\_contrasts\_v2\_release\_v1} & \texttt{ff22395c} & \texttt{13082a1} & \texttt{228269c1} \\
 \end{longtable}
 \endgroup
 
