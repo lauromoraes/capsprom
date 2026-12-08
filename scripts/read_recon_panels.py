@@ -1,7 +1,7 @@
 """Read the orig-common-v1 -> recon drop of literature-trained models (configs/recon_panel_reading_v1.yaml).
 
 Reads returned row predictions only (strategy A): for each model, an `orig` and a `recon` test
-folder holding predictions/<dataset>/<file>. G3 and G1 files are seed-<s>-A.csv; G0 files are
+folder holding predictions/<dataset>/<file>. G3, G2a and G1 files are seed-<s>-A.csv; G0 files are
 <family>-seed-<s>.csv, read for each dataset's best member of the G0 grid report. Descriptive;
 no p-value, nothing selected.
 """
@@ -37,6 +37,7 @@ def _pairs(orig: Path, recon: Path, datasets: list[str], name) -> dict:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--g3", nargs=2, type=Path, metavar=("ORIG_TEST", "RECON_TEST"))
+    p.add_argument("--g2a", nargs=2, type=Path, metavar=("ORIG_TEST", "RECON_TEST"))
     p.add_argument("--g1", nargs=2, type=Path, action="append", default=[], metavar=("ORIG_TEST", "RECON_TEST"),
                    help="repeat per G1 contract; later pairs override earlier ones (table2 over usual)")
     p.add_argument("--g0", nargs=2, type=Path, metavar=("ORIG_TEST", "RECON_TEST"))
@@ -51,6 +52,8 @@ def main() -> None:
     a_file = lambda d, s: f"seed-{s}-A.csv"  # noqa: E731
     if args.g3:
         models["g3_v3"] = _pairs(*args.g3, datasets, a_file)
+    if args.g2a:
+        models["g2a"] = _pairs(*args.g2a, datasets, a_file)
     if args.g1:
         g1 = {}
         for pair in args.g1:

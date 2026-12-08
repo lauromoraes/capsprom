@@ -1,0 +1,99 @@
+# Recon-panel test release derived from configs/capsprom_g2a_local_final_v1_test_release_v1.yaml (381124ba894b...,
+# authorized). AUTHORIZED by the owner on 2026-12-08 ("quero liberar", R-861). It opens the same gate of
+# the same contract again, so the same G2a final models score the recon-genomic-v3 test panels
+# instead of the orig-common-v1 ones: capsprom.recon_test reads scope.recon_test below, writes one
+# recon panel per dataset from the hash-checked records.csv, and writes every output under
+# test_recon/ beside the existing test/ folder, which it never touches. The rule (ii) sensitivity
+# is defined for orig-common-v1 only and is not computed here. Reading: configs/recon_panel_reading_v1.yaml
+# (descriptive; the fourth model of R-856 and R-860, listed there as later).
+release:
+  name: capsprom-g2a-local-final-v1-recon-test-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorization_source: explicit owner instruction "quero liberar" in chat (2026-12-08) to the recon-panel release of the G2a models (R-861)
+  derived_from: configs/capsprom_g2a_local_final_v1_recon_test_release_v1.yaml
+  derived_from_sha256: 381124ba894ba40728643c15b2a3f829701eab634a5a9252b02c1e46b964c273
+  drafted_on: '2026-12-08'
+  research_log: R-850, R-853, R-854, R-856, R-861
+
+scope:
+  recon_test:
+    reading: configs/recon_panel_reading_v1.yaml
+    reading_sha256: a0043079be84f87e83f9f692fad3f9b50544b71ea3e921b8a356c2de0aae9436
+    orig_training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+    orig_training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+    recon_training_contract: configs/prokaryotic_recon_training_v1.yaml
+    recon_training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+    builds_root: data/processed/assembled_datasets/recon_genomic_v3_build_v3  # inside the run folder /mnt/nupeb/dprom/capsprom_g2a_local_final_v1
+    records_sha256:  # the two E. coli builds keep their manifest on the workstation (R-172, R-198); pins from configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml
+      cnnprom-prokaryotic-Ecoli.recon-genomic-v3: 677c073a39c0aceb866416f142506b62de88c2e646bbf8cbbbdc5dface238f5d
+      ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3: df73f697344968481c948c60721352a5fcc5cde4c438ca4723bb79520360f9b9
+    output: test_recon/ beside test/ in the output root of the contract (panels/, predictions/, plan_state.json, test_report.json)
+    transfer: >-
+      Only after authorization: the 36 recon-genomic-v3 records.csv and, where they exist, build
+      manifests are copied on bioserver03 from /mnt/nupeb/dprom/capsprom_global_recon_v1 into
+      builds_root of the run folder (the E. coli records under R-172); each is checked by
+      capsprom.recon_global.read_recon_records before any score.
+    command: the command of operations below with this release in place of the source release
+    gpu_sharing: never with another run, as the source release
+  final_contract: configs/capsprom_g2a_local_final_v1.yaml
+  final_contract_sha256: 9822106f2140441a77287c328b39daf0a1e2e6115c795f1008b6288add69e831
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  final_fit_release: configs/capsprom_g2a_local_final_v1_sharded_final_release_v2.yaml
+  final_fit_release_sha256: 9fa5d88d34090c4d04b577c10767bc8b8d7eea3ffcab46100ab55605cd7b4beb
+  final_fit_plan_sha256: 4a3b04466bcded7922c52d65b93554689a381f916d3d0ce179b77c990412b152  # plan_state.json written by capsprom.g3_final.merge_shards from the six shard plans
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v2.yaml
+  evaluation_protocol_execution_sha256: 32d31d9f82d0b5c759c47041d73eb922b73cad74364f31170034b7a4bb784b94
+  rule_ii_audit_state: manifests/provenance/cross_dataset_neighbor_exclusion_v3_residual_audit/audit_state.json
+  rule_ii_audit_state_sha256: 15023ada47ba469cefac5fd67b91602a7b734564df0e4050df60b6024c1c2907
+  rule_ii_removed_list: outputs/rule_ii/removed_orig-common-v1.txt  # copied on the host from the v3 run folder; must hash to the audit state's removed[orig-common-v1] digest
+  stage: test scoring only; nothing is trained
+  datasets: all 36 of training contract v2, in contract order (30 primary, 6 sensitivity reported apart)
+  test_panels: the 36 test files of the materialization record, copied on bioserver03 from the v3 run folder and checked by SHA-256 before the first score
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  primary: strategy A, the 360 final models of the merged plan, each checked against its checkpoint hash there
+  sensitivity_c: the mean positive score of the five fold checkpoints of the same seed, from the 1,800 fold checkpoints of the merged plan; no confirmatory reading
+  merge: >-
+    The six shard plans were merged into the plan of the v1 run folder by merge_shards; the job
+    folders of the b2, b3 and b4 shards were copied on bioserver03, and those of h1 and h2 were
+    streamed from homegpu01 (without best.latest.pt) and verified by SHA-256 against lists made
+    on homegpu01. Folders of non-b1 datasets left in the v1 folder by the v1 start were moved to
+    _superseded_v1_start, not used. Every checkpoint the plan names was hashed against it before
+    this release was pinned.
+  maximum_scored_models: 2160 (360 final models + 1,800 fold checkpoints)
+  host: bioserver03 (RTX 3060), environment capsprom-py313
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/capsprom_g2a_local_final_v1
+  output: outputs/capsprom_g2a_local_final_v1/test inside the run folder
+  start_condition: no other job holds the RTX 3060 (the contract's gpu_sharing rule), checked with the registry; the merged plan must still hash to final_fit_plan_sha256
+  estimated_gpu_hours: under 1, rough (inference only)
+
+not_in_scope:
+  e4_contrast: the G3 v3 against G2a contrast is a later step with its own contract (successor of configs/confirmatory_contrasts_v1.yaml) that reads the scores this release returns, at 0.05/3
+  selection: no model, lock, epoch, threshold, or feature is chosen or changed from these scores (selection_use_of_test_results forbidden)
+
+transfer:
+  rule: no file leaves the workstation; the test panels and the rule (ii) list are copied inside bioserver03 from the v3 run folder; the CNNProm E. coli panel stays on bioserver03
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  dry_check: before the launch, load_test_stage on the host passes with every pin, and the command without --release is refused
+  launcher: disconnect-safe (setsid nohup), writing logs/exit_code_test
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g2a_local_final_v1.yaml --stage test --release configs/capsprom_g2a_local_final_v1_recon_test_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed score; an infrastructure failure may rerun the same score with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json, written at start
+  completion: exit code zero, 360 strategy-A and 360 sensitivity-C score jobs completed
+
+retention:
+  host_outputs: row predictions, plan state, and the MLflow store in the run folder
+  returned_to_workstation: test_report.json, the test plan state and the row predictions, checksum-verified
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: true
