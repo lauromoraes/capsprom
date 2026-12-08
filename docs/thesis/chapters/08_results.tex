@@ -240,15 +240,57 @@ the CapsProm reference architecture, was not run in this version.
 
 \subsection{Experiment 5: Routing ablation}
 
-\pendingresults
+Experiments~5 to~7 and~14 are exploratory and are reported on the inner
+validation folds; no test partition was read for them, and each was read with
+the robustness criterion fixed before it ran, a margin of $\delta=0.01$ MCC.
+
+Experiment~5 replaced dynamic routing in the tuned CapsProm of every dataset
+with uniform routing, which gives every primary capsule the same weight toward
+each class capsule, and kept every other hyperparameter, seed, and fold. The
+median over the 30 primary datasets of the dynamic-minus-uniform difference in
+inner MCC was $+0.0006$, ranging from $-0.0026$ to $+0.0058$, with 21 datasets
+positive; on the six sensitivity datasets it was $+0.0003$. By the predeclared
+criterion the two forms of routing are equivalent. The reading is a strong one,
+because the hyperparameters were tuned with dynamic routing and the uniform arm
+inherits them without tuning of its own.
+
+A diagnostic of the routing coefficients explains the result. Over the 300
+trained models of the primary datasets, the median mean distance of a coupling
+coefficient from the uniform value of 1/2 was 0.0037, no coefficient moved more
+than 0.1 from it, and the class capsules computed with dynamic and with uniform
+coupling under the same weights had a median cosine similarity of 0.99998. The
+votes of the primary capsules are small, so the agreement step of routing has
+little to amplify, and the routing of the tuned models stays close to uniform.
+Dynamic routing, the mechanism that distinguishes capsule networks, is thus
+present but inactive in these models.
 
 \subsection{Experiment 6: Token representation}
 
-\pendingresults
+The token representations were compared in a preliminary study on the inner
+folds of three datasets, with three seeds, against the one-hot CapsProm.
+Neither learned nucleotide embeddings nor a frozen table of
+physicochemical properties improved on one-hot input by the criterion; a
+learned embedding with no capacity beyond one-hot input moved the MCC by
+$-0.014$ to $-0.031$, which bounds the noise of such differences at three seeds.
+No representation was promoted, so the ablation at the tuned model of each
+dataset was not run, and one-hot input remains the representation of the tuned
+CapsProm.
 
 \subsection{Experiment 7: Second input and fusion}
 
-\pendingresults
+In the same preliminary study, a multi-branch CapsProm that adds a branch for
+the 3-mer frequencies and GC content of Chapter~\ref{chap:feature-engineering}
+and fuses it with the one-hot branch at the capsule layer was the only variant
+to meet the criterion: it exceeded the one-hot model by $+0.010$ to $+0.030$
+MCC and an information control, in which the second input is permuted across
+records, by $-0.006$ to $+0.042$. Fusion at the decision level was below fusion
+at the capsule layer on all three datasets. A second preliminary study then
+added the same branch to the tuned model of three datasets, together with two
+other changes, and no variant was adopted: the branch exceeded its permuted
+control by at least $+0.026$ on the two larger datasets, so it carries
+information beyond the one-hot input there, but lowered the MCC of the smallest
+dataset, CDBProm \textit{C. pneumoniae}, by 0.038. The ablation at the tuned
+model of every dataset was not run.
 
 \subsection{Experiment 8: Substitution sensitivity}
 
@@ -278,7 +320,24 @@ the CapsProm reference architecture, was not run in this version.
 
 \section{Experiment 14: Contextual and Later Architectures}\label{sec:results-acapsprom}
 
-\pendingresults
+Three later designs were examined on the inner folds of three datasets. A
+capsule head on the frozen token embeddings of a pre-trained DNA language model
+reached roughly the level of the one-hot CapsProm, within 0.043 MCC on either
+side, and did not exceed it. It clearly exceeded a convolutional head on the
+same embeddings, by 0.30 to 0.52, but that control did not train: its loss
+diverged on two datasets and stayed at chance on the third, so the comparison
+does not measure what the capsule head adds. The likelier cause is the bound
+that the squash function places on the large embedding magnitudes, which the
+convolutional head lacks.
+
+SparseCapsProm exceeded its starting point in its preliminary study with 17\% to
+24\% of its parameters (Section~\ref{sec:models-sparsecapsprom}); its search on
+all 36 datasets was stopped after three datasets to free the GPUs for the
+experiments of this chapter, so it is not compared here. A study of the
+dimensions of the primary and class capsules found, on each of six datasets, a
+region of smaller capsules whose inner MCC stays within 0.01 of the tuned
+dimensions with 28\% to 42\% of the parameters. A-CapsProm was not run in this
+version.
 
 Chapter~\ref{chap:discussion} interprets these results, compares them with
 prior work, and examines the threats to their validity.
