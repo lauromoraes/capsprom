@@ -253,6 +253,62 @@ the classical models are strongest.
 The exploratory part of Experiment~4, the comparison of the tuned CapsProm with
 the CapsProm reference architecture, was not run in this version.
 
+\subsection{Other descriptive metrics}\label{sec:results-other-metrics}
+
+The hypotheses of Experiments~2 to~4 were declared and tested on MCC. To see
+which part of the classifier the MCC differences come from, the same test
+predictions were also scored with the threshold-free metrics AUROC and the area
+under the precision--recall curve (AUPRC), and with the class-wise rates at the
+primary threshold of 0.5 (Section~\ref{sec:protocol-metrics}). These figures
+were computed after the confirmatory contrasts, test nothing, and changed no
+model. Table~\ref{tab:results-other-metrics} gives, for each model, the median
+over the 30 primary datasets of the median over seeds.
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive test metrics on the 30 primary datasets: median over
+datasets of the median over seeds (strategy A, threshold 0.5). The prevalence of
+promoters in the test sets is 0.333. LR, logistic regression; Sens., sensitivity;
+Spec., specificity; Prec., precision; Bal.\ acc., balanced accuracy.}
+\label{tab:results-other-metrics}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & MCC & AUROC & AUPRC & Sens. & Spec. & Prec. & F1 & Bal.\ acc. \\
+\midrule
+Tuned CapsProm & \textbf{0.822} & 0.961 & 0.946 & \textbf{0.892} & \textbf{0.943} & \textbf{0.911} & \textbf{0.899} & \textbf{0.909} \\
+Matched CNN & 0.794 & \textbf{0.963} & 0.946 & 0.879 & 0.932 & \textbf{0.911} & 0.881 & 0.897 \\
+CNNProm & 0.798 & 0.961 & \textbf{0.949} & 0.874 & 0.927 & 0.893 & 0.875 & 0.898 \\
+LR & 0.483 & 0.826 & 0.700 & 0.732 & 0.752 & 0.589 & 0.669 & 0.751 \\
+XGBoost & 0.468 & 0.824 & 0.692 & 0.597 & 0.843 & 0.687 & 0.630 & 0.734 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three neural models rank the test sequences almost equally well: their
+median AUROCs lie between 0.961 and 0.963 and their median AUPRCs between 0.946
+and 0.949. Per dataset, the tuned CapsProm had the higher AUROC than CNNProm on
+19 of 30 datasets (median difference $+0.003$) and than the matched CNN on 17
+(median $+0.0005$), and the higher AUPRC than the matched CNN on only 11
+(median $-0.002$). The metrics taken at the threshold behave differently. The
+tuned CapsProm had the higher F1 and balanced accuracy than CNNProm on 29 of 30
+datasets and than the matched CNN on 27 and 26, with median gains of 0.020 and
+0.017 in F1 and balanced accuracy over CNNProm; both its sensitivity and its
+specificity were higher, by medians of 0.016 and 0.011 over CNNProm and 0.011
+and 0.005 over the matched CNN. The MCC advantages of Experiments~2 and~3
+therefore come from where the scores fall relative to the threshold of 0.5, not
+from a better ordering of promoters above non-promoters.
+
+The classical baselines are weaker on every metric: against the tuned CapsProm,
+the median per-dataset AUROC difference is 0.14 for both and the AUPRC
+difference 0.22 to 0.23, with the neural model ahead on all 30 datasets except
+one in AUROC against logistic regression. Logistic regression predicted
+positive for a median of 47\% of the test sequences against a prevalence of
+33\%, trading precision (0.589) for sensitivity, whereas XGBoost predicted
+positive for 29\% and had the higher specificity (0.843) and the lower
+sensitivity (0.597); their MCCs are nearly equal for these opposite reasons.
+
 \subsection{Negative-control reading on genomic negatives}\label{sec:results-negative-control}
 
 The test negatives of Experiments~1 to~4 are those of the sources. To see how

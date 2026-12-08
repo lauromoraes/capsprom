@@ -34,6 +34,26 @@ frozen-encoder study of Experiment~14, in which a bounded capsule head trained
 where an unbounded convolutional head did not, points the same way, but this
 thesis does not separate these parts.
 
+The other metrics (Section~\ref{sec:results-other-metrics}) locate the
+advantage more precisely. The tuned CapsProm, its matched CNN, and CNNProm rank
+promoters above non-promoters about equally well, with median AUROCs between
+0.961 and 0.963, and the tuned CapsProm is ahead only at the decision
+threshold, where its sensitivity and specificity are both higher and its F1 and
+balanced accuracy exceed those of CNNProm on 29 of 30 datasets. Its gain in MCC
+is thus a gain in where the scores fall relative to the fixed threshold of 0.5,
+not in how well they separate the classes. This fits the structure suggested
+above: the score of a capsule network is the length of a squashed vector,
+bounded and trained with a margin loss around fixed targets, which may place
+the two classes more consistently on either side of 0.5 than a sigmoid trained
+with cross-entropy. It also qualifies the result. A threshold chosen on
+out-of-fold training predictions, or a calibration, both admitted by the
+protocol as secondary analyses, could narrow the gap between the networks, so
+the advantage of the tuned CapsProm is best described as a better-placed
+decision at the declared threshold rather than as a better ranking of
+sequences. For a user who ranks candidate promoters by score, the three
+networks are practically interchangeable; for a user who takes the binary call
+at 0.5, the tuned CapsProm makes fewer errors of both kinds.
+
 The classical baselines were far weaker than both neural models (Experiments~1
 and~4): the gain of the tuned CapsProm over the classical baseline chosen on
 the inner folds was 0.327 MCC, ten times its gain over CNNProm. The gap is
