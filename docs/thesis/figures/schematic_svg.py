@@ -277,6 +277,7 @@ def lint(svg_text, width):
     if small:
         warnings.append(f"text below 7 pt: font-size {small} (floor {floor + 0.01:g})")
     skip = {"#FFFFFF", PANEL_BG.upper(), "#F7E4E4"}  # white, panel, test tag (spec, Rules)
+    skip |= {"#CAE7CA", "#C7DDEC", "#FFDFC3", "#F5C9C9"}  # 25 % nucleotide tints of lettered cells (spec, Layer 3)
     fills = {f.upper() for f in re.findall(r'<rect [^>]*fill="(#[0-9A-Fa-f]{6})"', svg_text)}
     fills = sorted(f for f in fills - skip if _light(f))
     if len(fills) > 3:

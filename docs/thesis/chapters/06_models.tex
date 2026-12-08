@@ -36,6 +36,10 @@ datasets have such an architecture. Every other dataset uses the architecture
 the study describes as usual, one layer of 200 filters of length 21 with
 pooling 2. Training hyperparameters that the study does not report were fixed
 by this project before any test result. No search is run for CNNProm.
+Figure~\ref{fig:cnnprom-architecture} shows the architecture and the blocks
+that each collection uses.
+
+\input{figures/cnnprom_architecture}
 
 \subsection{DNA-BERT}\label{sec:models-dnabert}
 
@@ -136,6 +140,10 @@ scores each configuration by the mean inner MCC over the datasets, with each
 dependency cluster given equal weight, and one model is then trained on each
 dataset. Both searches are described in
 Chapter~\ref{chap:experimental-protocol}.
+Figure~\ref{fig:capsprom-tuned-architecture} shows the tuned CapsProm as
+trained, with the axes of its search next to the reference architecture.
+
+\input{figures/capsprom_tuned_architecture}
 
 \subsection{Uniform Routing}\label{sec:models-uniform-routing}
 
@@ -164,13 +172,21 @@ A third preliminary study asked how small the capsules of the attention-pooling
 variant can be. This variant keeps the stem of the tuned CapsProm, forms the
 primary capsules with a depthwise-separable convolution, and replaces dynamic
 routing with one pass of attention pooling, followed by a learned gain per
-class; it keeps the two class capsules, the squash, and the margin loss. Its
+class; it keeps the two class capsules, the squash, and the margin loss. In that
+pass, the input of class capsule $j$ is the weighted sum
+$\mathbf{s}_j=\sum_i a_{ji}\,\hat{\mathbf{u}}_{j\mid i}$, where the pooling
+weights $a_{ji}$ are a softmax over the primary capsules $i$ of the dot product of
+each vote with the mean vote of class $j$, divided by $\sqrt{d_{\mathrm{out}}}$ for
+class capsules of dimension $d_{\mathrm{out}}$, plus a learned bias for each
+primary capsule; the class gain multiplies $\mathbf{s}_j$ before the squash
+(Figure~\ref{fig:attention-pooling-architecture}(A)). Its
 configuration was searched on the inner folds of the same three datasets with the
 search and choice rule of the tuned CapsProm
 (Table~\ref{tab:protocol-training-recipe}), first with the capsule dimensions of
 the tuned CapsProm (primary capsules of dimension 8 to 11, class capsules of
 dimension 16), then with the primary-capsule dimension widened to 4--16 and the
-class-capsule dimension searched over 4, 8, 16, and 32.
+class-capsule dimension searched over 4, 8, 16, and 32
+(Figure~\ref{fig:attention-pooling-architecture}(B)).
 Figure~\ref{fig:capsule-dimension-search-grid} shows the best validation MCC for
 each combination of the two dimensions, and
 Figure~\ref{fig:capsule-dimension-search-parsimony} the score of every trial
@@ -188,6 +204,7 @@ matches the tuned CapsProm. The two dimensions and their ranges were chosen
 after a preliminary grid on the same three datasets, and no test partition was
 read. Whether smaller capsules also hold under dynamic routing is under study.
 
+\input{figures/attention_pooling_architecture}
 \input{figures/capsule_dimension_search_heatmap}
 \input{figures/capsule_dimension_search_parsimony}
 
@@ -203,6 +220,10 @@ brings the total number of trainable parameters closest to that of the tuned
 CapsProm; a pair whose counts differ by more than 5\% is reported as
 descriptive. A dense layer of 128 units, as in CNNProm, is a predeclared
 sensitivity analysis. The training settings are those of the tuned CapsProm.
+Figure~\ref{fig:matched-cnn-architecture} shows the network and, on the
+reference architecture, how its parameters match layer by layer.
+
+\input{figures/matched_cnn_architecture}
 
 The tuned global CNN is the convolutional counterpart of the global CapsProm
 (Experiment~11). Its architecture and training hyperparameters are searched
@@ -221,6 +242,10 @@ Second, the vote transformation is shared across sequence positions, as in a
 convolution, rather than learned separately for each primary capsule. Its
 starting point is the attention-pooling form of the self-attention routing of
 Section~\ref{sec:models-self-attention-routing}.
+Figure~\ref{fig:sparsecapsprom-architecture} shows both changes and the search
+space.
+
+\input{figures/sparsecapsprom_architecture}
 
 In a preliminary study on the inner folds of three datasets, SparseCapsProm
 exceeded this starting point with 17\% to 24\% of its parameters, whereas

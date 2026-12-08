@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="129.75mm" viewBox="0 0 400 346">
+<title>CNNProm architecture</title>
+<defs>
+<style>@font-face{font-family:'LM Roman';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf')}@font-face{font-family:'LM Roman';font-weight:bold;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf')}@font-face{font-family:'LM Roman';font-weight:normal;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-italic.otf')}@font-face{font-family:'LM Roman';font-weight:bold;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bolditalic.otf')}@font-face{font-family:'LM Mono';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.otf')}@font-face{font-family:'LM Mono';font-weight:bold;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmonolt10-bold.otf')}@font-face{font-family:'LM Mono';font-weight:normal;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-italic.otf')}@font-face{font-family:'LM Math';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf')}</style>
+<marker id="a-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3B5C"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C25E12"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6A4C93"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9B2C2C"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A70"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E2833"/></marker>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4E5B68"/></marker>
+</defs>
+<rect x="0" y="0" width="400" height="346" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.0" />
+<rect x="10" y="6" width="380" height="138" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
+<text x="20" y="25" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >A</text>
+<text x="38" y="25" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Architecture, for any collection</text>
+<rect x="14" y="60" width="8" height="10" rx="0" fill="#F5C9C9" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="18.0" y="67.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >T</text>
+<rect x="22" y="60" width="8" height="10" rx="0" fill="#F5C9C9" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="26.0" y="67.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >T</text>
+<rect x="30" y="60" width="8" height="10" rx="0" fill="#FFDFC3" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="34.0" y="67.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >G</text>
+<rect x="38" y="60" width="8" height="10" rx="0" fill="#CAE7CA" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="42.0" y="67.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >A</text>
+<rect x="46" y="60" width="8" height="10" rx="0" fill="#C7DDEC" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="50.0" y="67.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >C</text>
+<rect x="54" y="60" width="8" height="10" rx="0" fill="#CAE7CA" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="58.0" y="67.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >A</text>
+<rect x="62" y="60" width="8" height="10" rx="0" fill="#CAE7CA" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="66.0" y="67.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >A</text>
+<rect x="70" y="60" width="8" height="10" rx="0" fill="#F5C9C9" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="74.0" y="67.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >T</text>
+<rect x="14" y="74" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="22" y="74" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="30" y="74" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="38" y="74" width="8" height="8" rx="0" fill="#2CA02C" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="46" y="74" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="54" y="74" width="8" height="8" rx="0" fill="#2CA02C" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="62" y="74" width="8" height="8" rx="0" fill="#2CA02C" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="70" y="74" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="14" y="82" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="22" y="82" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="30" y="82" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="38" y="82" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="46" y="82" width="8" height="8" rx="0" fill="#1F77B4" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="54" y="82" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="62" y="82" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="70" y="82" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="14" y="90" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="22" y="90" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="30" y="90" width="8" height="8" rx="0" fill="#FF7F0E" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="38" y="90" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="46" y="90" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="54" y="90" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="62" y="90" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="70" y="90" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="14" y="98" width="8" height="8" rx="0" fill="#D62728" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="22" y="98" width="8" height="8" rx="0" fill="#D62728" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="30" y="98" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="38" y="98" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="46" y="98" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="54" y="98" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="62" y="98" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="70" y="98" width="8" height="8" rx="0" fill="#D62728" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="13.2" y="73.2" width="25.6" height="33.6" rx="1" fill="none" stroke="#1E2833" stroke-width="1.2" />
+<text x="80" y="93" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >…</text>
+<text x="46" y="130" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-style="italic">x</tspan></tspan><tspan>: 4 × </tspan><tspan><tspan font-style="italic">L</tspan></tspan></text>
+<rect x="92" y="73.0" width="66" height="34" rx="9" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="125.0" y="88.5" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >conv, ReLU</text>
+<text x="125.0" y="101.5" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >max pool</text>
+<rect x="164" y="66" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="72" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="78" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="84" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="90" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="96" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="102" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="108" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="66" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="72" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="78" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="84" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="90" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="96" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="102" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="108" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="66" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="72" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="78" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="84" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="90" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="96" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="102" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="108" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="66" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="72" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="78" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="84" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="90" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="96" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="102" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="108" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="66" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="72" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="78" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="84" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="90" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="96" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="102" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="108" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<text x="179" y="130" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-style="italic">C</tspan></tspan><tspan> × </tspan><tspan><tspan font-style="italic">L</tspan></tspan><tspan>′</tspan></text>
+<path d="M92,58 v-5 H194 v5" fill="none" stroke="#4E5B68" stroke-width="1"/>
+<text x="143.0" y="48" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="italic" text-anchor="middle" >1 or 2 blocks</text>
+<rect x="200" y="73.0" width="44" height="34" rx="9" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="222.0" y="88.5" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >dense</text>
+<text x="222.0" y="101.5" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >ReLU</text>
+<rect x="250" y="69" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="75" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="81" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="87" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="93" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="99" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="105" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<text x="253" y="130" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >128</text>
+<rect x="262" y="79.5" width="44" height="21" rx="10.5" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="284.0" y="95.0" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >sigmoid</text>
+<text x="314" y="71" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >non-promoter</text>
+<rect x="314" y="74" width="70" height="7" rx="1" fill="#FFFFFF" stroke="#8C99A6" stroke-width="0.6" />
+<rect x="314" y="74" width="10.5" height="7" rx="1" fill="#8C99A6" stroke="none" stroke-width="1.0" />
+<text x="314" y="102" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >promoter</text>
+<rect x="314" y="105" width="70" height="7" rx="1" fill="#FFFFFF" stroke="#8C99A6" stroke-width="0.6" />
+<rect x="314" y="105" width="59.5" height="7" rx="1" fill="#4E5B68" stroke="none" stroke-width="1.0" />
+<text x="384" y="130" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >2 scores in [0, 1]</text>
+<path d="M88,90 L92,90" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M158,90 L164,90" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M194,90 L200,90" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M244,90 L250,90" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M256,90 L262,90" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M306,90 L313,90" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<rect x="10" y="152" width="380" height="188" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
+<text x="20" y="171" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >B</text>
+<text x="38" y="171" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Blocks by collection</text>
+<text x="20" y="184" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start"><tspan>Collection</tspan></text>
+<text x="148" y="184" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="end"><tspan>Window</tspan></text>
+<text x="158" y="184" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start"><tspan>Blocks²</tspan></text>
+<text x="322" y="184" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="end"><tspan><tspan font-style="italic">C</tspan></tspan><tspan> × </tspan><tspan><tspan font-style="italic">L</tspan></tspan><tspan>′</tspan></text>
+<text x="384" y="184" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="end"><tspan>Parameters</tspan></text>
+<line x1="18" y1="189" x2="386" y2="189" stroke="#8C99A6" stroke-width="0.8"/>
+<text x="20" y="201" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >usual architecture¹</text>
+<text x="148" y="201" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >81</text>
+<text x="158" y="201" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >200, 21, 2</text>
+<text x="322" y="201" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >200 × 30</text>
+<text x="384" y="201" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >785,386</text>
+<text x="20" y="214" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >usual architecture¹</text>
+<text x="148" y="214" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >251</text>
+<text x="158" y="214" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >200, 21, 2</text>
+<text x="322" y="214" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >200 × 115</text>
+<text x="384" y="214" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >2,961,386</text>
+<text x="20" y="227" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-style="italic">E. coli</tspan> σ70</text>
+<text x="148" y="227" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >81</text>
+<text x="158" y="227" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >100, 7, – / 150, 21, 12</text>
+<text x="322" y="227" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >150 × 4</text>
+<text x="384" y="227" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >395,236</text>
+<text x="20" y="240" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-style="italic">B. subtilis</tspan></text>
+<text x="148" y="240" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >81</text>
+<text x="158" y="240" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >100, 15, 2 / 250, 17, 2</text>
+<text x="322" y="240" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >250 × 8</text>
+<text x="384" y="240" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >687,736</text>
+<text x="20" y="253" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >human non-TATA</text>
+<text x="148" y="253" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >251</text>
+<text x="158" y="253" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >300, 21, 231</text>
+<text x="322" y="253" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >300 × 1</text>
+<text x="384" y="253" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >64,286</text>
+<text x="20" y="266" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >mouse TATA</text>
+<text x="148" y="266" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >251</text>
+<text x="158" y="266" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >200, 21, 6</text>
+<text x="322" y="266" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >200 × 38</text>
+<text x="384" y="266" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >990,186</text>
+<text x="20" y="279" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >mouse non-TATA</text>
+<text x="148" y="279" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >251</text>
+<text x="158" y="279" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >100, 15, 2 / 250, 21, 2</text>
+<text x="322" y="279" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >250 × 49</text>
+<text x="384" y="279" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >2,099,736</text>
+<text x="20" y="292" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-style="italic">Arabidopsis</tspan> TATA</text>
+<text x="148" y="292" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >251</text>
+<text x="158" y="292" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >200, 21, 4</text>
+<text x="322" y="292" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >200 × 57</text>
+<text x="384" y="292" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >1,476,586</text>
+<text x="20" y="305" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-style="italic">Arabidopsis</tspan> non-TATA</text>
+<text x="148" y="305" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >251</text>
+<text x="158" y="305" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >200, 21, 2</text>
+<text x="322" y="305" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >200 × 115</text>
+<text x="384" y="305" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >2,961,386</text>
+<text x="20" y="322" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >¹ every collection without a row in Table 2 of the CNNProm article</text>
+<text x="20" y="335" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >² filters, kernel width, max-pooling size per block; – no pooling</text>
+</svg>

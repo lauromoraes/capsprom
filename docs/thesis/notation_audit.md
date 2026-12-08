@@ -126,6 +126,8 @@ resamples). They should be confirmed before the corresponding text is written.
 | capsule routing | Sabour et al. symbols: $\mathbf{u}_i$, $\mathbf{W}_{ij}$, $\hat{\mathbf{u}}_{j\mid i}$, $b_{ij}$, $c_{ij}$, $\mathbf{s}_j$, $\mathbf{v}_j$, $\operatorname{squash}$, with the per-input convention of principle 2 |
 | CapsProm score | $f(\Phi(x);\boldsymbol{\theta})=\lVert\mathbf{v}_1\rVert/(\lVert\mathbf{v}_0\rVert+\lVert\mathbf{v}_1\rVert)$ |
 | routing iterations | $n_{\mathrm{iter}}$ (not $r$) |
+| capsule dimensions (approved 2026-12-08) | primary $d_{\mathrm{in}}$, class $d_{\mathrm{out}}$, as in the code and the glossary |
+| attention-pooling weights (approved 2026-12-08) | $a_{ji}$, weight of primary capsule $i$ in the input $\mathbf{s}_j=\sum_i a_{ji}\hat{\mathbf{u}}_{j\mid i}$ of class capsule $j$ (a softmax over $i$, unlike the coupling $c_{ij}$ of dynamic routing, a softmax over $j$) |
 | margin loss | $\mathcal{L}_{y'}=T_{y'}\max(0,m^{+}-\lVert\mathbf{v}_{y'}\rVert)^2+\beta(1-T_{y'})\max(0,\lVert\mathbf{v}_{y'}\rVert-m^{-})^2$, class $y'\in\mathcal{Y}$, $T_{y'}=\mathbf{1}[y=y']$; $\beta$ replaces Sabour's $\lambda$ (taken by PseKNC) |
 | reconstruction weight | $\beta_{\mathrm{rec}}=0.0005$ |
 | losses | calligraphic $\mathcal{L}$ for every loss and objective, never $L$ |

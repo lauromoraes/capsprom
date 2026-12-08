@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="153.75mm" viewBox="0 0 400 410">
+<title>Parameter-matched CNN architecture</title>
+<defs>
+<style>@font-face{font-family:'LM Roman';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf')}@font-face{font-family:'LM Roman';font-weight:bold;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf')}@font-face{font-family:'LM Roman';font-weight:normal;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-italic.otf')}@font-face{font-family:'LM Roman';font-weight:bold;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bolditalic.otf')}@font-face{font-family:'LM Mono';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.otf')}@font-face{font-family:'LM Mono';font-weight:bold;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmonolt10-bold.otf')}@font-face{font-family:'LM Mono';font-weight:normal;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-italic.otf')}@font-face{font-family:'LM Math';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf')}</style>
+<marker id="a-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3B5C"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C25E12"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6A4C93"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9B2C2C"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A70"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E2833"/></marker>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4E5B68"/></marker>
+</defs>
+<rect x="0" y="0" width="400" height="410" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.0" />
+<rect x="10" y="6" width="380" height="226" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
+<text x="20" y="25" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >A</text>
+<text x="38" y="25" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Architecture, derived from each tuned CapsProm</text>
+<rect x="14" y="40" width="8" height="10" rx="0" fill="#F5C9C9" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="18.0" y="47.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >T</text>
+<rect x="22" y="40" width="8" height="10" rx="0" fill="#F5C9C9" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="26.0" y="47.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >T</text>
+<rect x="30" y="40" width="8" height="10" rx="0" fill="#FFDFC3" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="34.0" y="47.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >G</text>
+<rect x="38" y="40" width="8" height="10" rx="0" fill="#CAE7CA" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="42.0" y="47.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >A</text>
+<rect x="46" y="40" width="8" height="10" rx="0" fill="#C7DDEC" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="50.0" y="47.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >C</text>
+<rect x="54" y="40" width="8" height="10" rx="0" fill="#CAE7CA" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="58.0" y="47.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >A</text>
+<rect x="62" y="40" width="8" height="10" rx="0" fill="#CAE7CA" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="66.0" y="47.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >A</text>
+<rect x="70" y="40" width="8" height="10" rx="0" fill="#F5C9C9" stroke="#FFFFFF" stroke-width="0.5" />
+<text x="74.0" y="47.7" font-family="'LM Roman', 'LM Math', serif" font-size="8" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >T</text>
+<rect x="14" y="54" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="22" y="54" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="30" y="54" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="38" y="54" width="8" height="8" rx="0" fill="#2CA02C" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="46" y="54" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="54" y="54" width="8" height="8" rx="0" fill="#2CA02C" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="62" y="54" width="8" height="8" rx="0" fill="#2CA02C" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="70" y="54" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="14" y="62" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="22" y="62" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="30" y="62" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="38" y="62" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="46" y="62" width="8" height="8" rx="0" fill="#1F77B4" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="54" y="62" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="62" y="62" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="70" y="62" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="14" y="70" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="22" y="70" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="30" y="70" width="8" height="8" rx="0" fill="#FF7F0E" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="38" y="70" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="46" y="70" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="54" y="70" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="62" y="70" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="70" y="70" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="14" y="78" width="8" height="8" rx="0" fill="#D62728" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="22" y="78" width="8" height="8" rx="0" fill="#D62728" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="30" y="78" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="38" y="78" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="46" y="78" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="54" y="78" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="62" y="78" width="8" height="8" rx="0" fill="#FFFFFF" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="70" y="78" width="8" height="8" rx="0" fill="#D62728" stroke="#CDD5DD" stroke-width="0.5" />
+<rect x="13.2" y="53.2" width="25.6" height="33.6" rx="1" fill="none" stroke="#1E2833" stroke-width="1.2" />
+<text x="80" y="73" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >…</text>
+<text x="46" y="110" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-style="italic">x</tspan></tspan><tspan>: 4 × </tspan><tspan><tspan font-style="italic">L</tspan></tspan></text>
+<rect x="92" y="59.5" width="66" height="21" rx="10.5" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="125.0" y="75.0" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >conv, ReLU</text>
+<rect x="164" y="46" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="52" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="58" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="64" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="70" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="76" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="82" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="164" y="88" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="46" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="52" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="58" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="64" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="70" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="76" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="82" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="170" y="88" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="46" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="52" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="58" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="64" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="70" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="76" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="82" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="176" y="88" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="46" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="52" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="58" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="64" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="70" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="76" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="82" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="182" y="88" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="46" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="52" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="58" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="64" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="70" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="76" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="82" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="188" y="88" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<text x="179" y="110" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-style="italic">C</tspan></tspan><tspan> × </tspan><tspan><tspan font-style="italic">L</tspan></tspan><tspan>′</tspan></text>
+<rect x="200" y="53.0" width="44" height="34" rx="9" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="222.0" y="68.5" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >conv</text>
+<text x="222.0" y="81.5" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >ReLU</text>
+<rect x="250" y="50" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="55" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="60" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="65" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="70" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="75" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="80" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="250" y="85" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="259" y="50" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="259" y="55" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="259" y="60" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="259" y="65" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="259" y="70" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="259" y="75" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="259" y="80" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="259" y="85" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="268" y="50" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="268" y="55" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="268" y="60" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="268" y="65" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="268" y="70" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="268" y="75" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="268" y="80" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="268" y="85" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="277" y="50" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="277" y="55" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="277" y="60" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="277" y="65" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="277" y="70" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="277" y="75" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="277" y="80" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="277" y="85" width="5" height="5" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<text x="286" y="74" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >…</text>
+<text x="258" y="110" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end"><tspan><tspan font-style="italic">N</tspan></tspan><tspan> × </tspan><tspan><tspan font-style="italic">d</tspan></tspan><tspan dy="3.22" font-size="8.28">in</tspan></text>
+<path d="M88,70 L92,70" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M158,70 L164,70" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M194,70 L200,70" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M244,70 L250,70" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M268,92 L268,120 L16,120 L16,176 L28,176" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<rect x="28" y="159.0" width="84" height="34" rx="9" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="70.0" y="174.5" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >flatten, dense</text>
+<text x="70.0" y="187.5" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >ReLU</text>
+<rect x="25" y="156.0" width="90" height="40" rx="11" fill="none" stroke="#1E2833" stroke-width="1.2" />
+<rect x="124" y="158" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="124" y="164" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="124" y="170" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="124" y="176" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="124" y="182" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<rect x="124" y="188" width="6" height="6" rx="0" fill="#EDF0F3" stroke="#8C99A6" stroke-width="0.5" />
+<text x="127" y="216" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >matched width</text>
+<rect x="140" y="165.5" width="50" height="21" rx="10.5" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="165.0" y="181.0" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >sigmoid</text>
+<text x="200" y="157" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start"><tspan>non-promoter</tspan></text>
+<rect x="200" y="160" width="64" height="7" rx="1" fill="#FFFFFF" stroke="#8C99A6" stroke-width="0.6" />
+<rect x="200" y="160" width="9.6" height="7" rx="1" fill="#8C99A6" stroke="none" stroke-width="1.0" />
+<text x="200" y="188" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start"><tspan>promoter</tspan></text>
+<rect x="200" y="191" width="64" height="7" rx="1" fill="#FFFFFF" stroke="#8C99A6" stroke-width="0.6" />
+<rect x="200" y="191" width="54.4" height="7" rx="1" fill="#4E5B68" stroke="none" stroke-width="1.0" />
+<text x="232" y="216" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >2 scores in [0, 1]</text>
+<path d="M115,176 L124,176" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M130,176 L140,176" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M190,176 L198,176" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<rect x="10" y="240" width="380" height="164" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
+<text x="20" y="259" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >B</text>
+<text x="38" y="259" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Layer by layer, on the reference architecture</text>
+<text x="20" y="274" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >Layer</text>
+<text x="330" y="274" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="end" >CapsProm</text>
+<text x="386" y="274" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="end" >CNN</text>
+<line x1="18" y1="279" x2="388" y2="279" stroke="#8C99A6" stroke-width="0.8"/>
+<text x="20" y="292" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >Stem convolution</text>
+<text x="330" y="292" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >9,472</text>
+<text x="386" y="292" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >9,472</text>
+<text x="28" y="304" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start"><tspan>256 filters, width 9  →  the same</tspan></text>
+<text x="20" y="322" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >Primary convolution</text>
+<text x="330" y="322" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >590,080</text>
+<text x="386" y="322" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >590,080</text>
+<text x="28" y="334" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start"><tspan>32·8 filters, width 9, stride 2, squash  →  the same with ReLU</tspan></text>
+<text x="20" y="352" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >Votes, routing, class capsules</text>
+<text x="330" y="352" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >270,336</text>
+<text x="386" y="352" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end" >270,434</text>
+<text x="28" y="364" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start"><tspan>1,056 × 2 vote matrices of 8 × 16  →  dense 32, ReLU; 2 sigmoid outputs</tspan></text>
+<line x1="18" y1="369" x2="388" y2="369" stroke="#8C99A6" stroke-width="0.6"/>
+<text x="20" y="382" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="start" >Total parameters</text>
+<text x="330" y="382" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="end" >869,888</text>
+<text x="386" y="382" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="end" >869,986</text>
+<text x="20" y="400" font-family="'LM Roman', 'LM Math', serif" font-size="9.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="start" >dense width chosen as the closest total; +0.01 % here, at most ±5 % by rule</text>
+</svg>
