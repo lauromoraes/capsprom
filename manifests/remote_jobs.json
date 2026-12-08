@@ -2446,6 +2446,49 @@
       "failure": "R-841: the first attempt exited 1 at 16:39:45Z; all 720 score jobs completed and their predictions persisted; test_report.json failed in the rule (ii) sensitivity because the removal list lines carry an '<audit dataset>.orig-common-v1:' prefix the panels lack (0 of 293 matched). Fixed in g3_test.load_rule_ii. The search was resumed by SIGCONT (chain_g3t.exit 1).",
       "completion": "R-842: with the owner's approval, code 337152b and run_g3v3_report.sh (02cd58de...) reran the stage on the CPU (17:01:03Z to 17:01:21Z, logs/exit_code_report 0); nothing was rescored, the test plan state kept 6064c62f..., and test_report.json (3c00408b...) was written. 728 files returned to outputs/remote_snapshots/capsprom_g3_local_final_v3/test_return/ and matched against logs/TEST_RETURN_SHA256SUMS (9c8eea2d...). Resume row chain-g3t removed (backup resume_jobs.tsv.bak-g3t-done); predictions, checkpoints and test panels stay on the host.",
       "integrity_status": "720_of_720_score_jobs_and_728_returned_files_sha256_matched"
+    },
+    {
+      "command": "./run_g0_test.sh (sha256 710b29f9...): PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_g0_test.py --contract configs/g0_local_grid_v2.yaml --release configs/g0_local_grid_v2_test_release_v1.yaml --g0-root /mnt/data/dprom/g0_local_grid_v2/outputs",
+      "configuration": "configs/g0_local_grid_v2_test_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_test",
+      "job_id": "g0-local-grid-v2-test",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_test.log",
+      "notes": "R-844. G0 v2 classical baseline test scoring (logistic regression and XGBoost final models on the test panels, decision at probability > 0.5, rule (ii) sensitivity); inference only, CPU. Release b84eac87... (authorized R-844) pins plan 103c3bba... and the protocol v6 execution successor v2 test gate. Code f9ca230 extracted to /mnt/data/dprom/g0_local_grid_v2/repo-f9ca230; installed numpy, scikit-learn and xgboost equal each job's recorded environment (check_libraries). Host decision (owner, 2026-12-08, \"G0 pode ir para bioserver04. Eu libero.\"): the CNNProm E. coli test panel is released to bioserver04 for this release only, an exception to the R-415 rule. Dry check passed (logs/dry_check_g0_test.txt). Started 2026-12-08T17:30:47Z; launcher PID 782326, python PID 784192.",
+      "remote_process_id": 784192,
+      "result_paths": [
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/test/plan_state.json",
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/test/predictions/",
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/test/test_report.json"
+      ],
+      "server": "bioserver04",
+      "started_at_utc": "2026-12-08T17:30:47Z",
+      "status": "completed",
+      "working_directory": "/mnt/data/dprom/g0_local_grid_v2/repo-f9ca230",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T17:31:13Z",
+      "completion": "R-847: 396 of 396 score jobs completed; test_report.json (4b9a8f6d...), plan_state.json (6ff0f3d9...) and 396 prediction files returned to outputs/remote_snapshots/g0_local_grid_v2/test_return/ and matched against logs/TEST_RETURN_SHA256SUMS (369503cf...). The E. coli test panel stays on bioserver04 under the owner's release.",
+      "integrity_status": "396_of_396_score_jobs_and_398_returned_files_sha256_matched"
+    },
+    {
+      "command": "ops/chain_g1t.sh (sha256 cc2970a9...) runs, for <l> in usual, table2_ecoli, table2_bacillus: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g1_test.py test --contract configs/g1_local_cnnprom_<l>_v1.yaml --release configs/g1_local_cnnprom_<l>_v1_test_release_v1.yaml --output-dir outputs/g1_local_v1/<l> --device cuda",
+      "configuration": "configs/g1_local_cnnprom_usual_v1_test_release_v1.yaml; configs/g1_local_cnnprom_table2_ecoli_v1_test_release_v1.yaml; configs/g1_local_cnnprom_table2_bacillus_v1_test_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_test_<label>; /mnt/nupeb/dprom/ops/chain_g1t.exit",
+      "job_id": "g1-local-cnnprom-v1-test",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_test_<label>.log; /mnt/nupeb/dprom/ops/chain_g1t.log",
+      "notes": "R-844. G1 local CNNProm test scoring for the three contracts (usual, table2 E. coli, table2 Bacillus): strategy A on the final fits, sensitivity C on the fold checkpoints (hashes pinned in manifests/provenance/g1_local_v1_fold_checkpoints/), rule (ii) sensitivity; inference only. Releases 7169c7e9..., f4cca55c..., 71044f0c... (authorized R-844). Code f9ca230, 1,424 files verified (CODE_COMMIT_TEST); test panels verified; rule (ii) list in outputs/rule_ii/. Dry check passed (logs/dry_check_g1_test.txt): 2,280 checkpoint paths, rule (ii) counts 293/2/0, the command without --release refused. GPU: by owner decision (2026-12-08, \"G1 em bioserver03. Pode pausar a outra execução\") the SparseCapsProm search (job sparse-capsprom-local-study-v1-bioserver03, python PID 141527) was frozen with SIGSTOP at 17:31:15Z; the waiter /mnt/nupeb/dprom/ops/chain_g1t.sh (PID 144951, resume row chain-g1t, backup resume_jobs.tsv.bak-chain-g1t) runs the three releases in sequence, stops at the first non-zero exit, sends SIGCONT to the search on exit whatever the outcome, and writes ops/chain_g1t.exit (0 only if all three exited 0). First python PID 144961 (usual, started 17:31:35Z).",
+      "remote_process_id": 144961,
+      "result_paths": [
+        "outputs/g1_local_v1/<label>/test/plan_state.json",
+        "outputs/g1_local_v1/<label>/test/predictions/",
+        "outputs/g1_local_v1/<label>/test/test_report.json",
+        "logs/test_result_<label>.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-08T17:31:15Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

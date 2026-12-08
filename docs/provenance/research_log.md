@@ -19255,3 +19255,16 @@ The contract's pending list keeps only the bounded release.
   - R2 shows that the frozen DNABERT-6 with a capsule head reaches roughly the one-hot b0 level (within ±0.043) and does not exceed it.
 - **Outcome.** Exploratory, nothing selected. The question the pilot asked (do capsules add over a CNN of the same size on frozen embeddings?) stays open, because its control failed. The frozen encoder showed no gain over one-hot CapsProm on the trio. Any follow-up (for example, a CNN control with a bounded input or a lower rate) needs a new contract and the owner's decision.
 - **State.** No dataset, split or contract changed. No test partition was read. Registry `frozen-encoder-capsule-head-pilot-v1`, status `completed`. The caches (about 3.1 GB), the checkpoints and the trio copies stay on homegpu01 until the owner decides.
+
+## R-847 · 2026-12-08 · G0 v2 classical baseline test: readout; G1 test started on bioserver03
+
+- **Run (release of R-844).** The G0 test ran on bioserver04 from 17:30:47Z to 17:31:13Z (CPU) and exited 0: 396 of 396 score jobs completed, the test partitions were read once.
+  - `test_report.json` (4b9a8f6d…), `plan_state.json` (6ff0f3d9…) and the 396 prediction files were returned to `outputs/remote_snapshots/g0_local_grid_v2/test_return/` and matched against `TEST_RETURN_SHA256SUMS` (369503cf…).
+  - The report records `selection_use` as forbidden; it pins the contract (065b95c6…) and the release.
+- **Seed-median MCC on the test panels, homology-group bootstrap (10,000 resamples).**
+  - 30 primary datasets: logistic regression median 0.483 (range 0.181 to 0.726); XGBoost median 0.468 (range 0.191 to 0.720). XGBoost is above logistic regression on 11 of 30.
+  - 6 sensitivity datasets: logistic regression median 0.308, XGBoost median 0.253.
+  - Rule (ii) removes records from 22 datasets; the MCC moves by at most 0.005 (XGBoost, X. campestris).
+- **Descriptive placement next to G3 (R-842).** The G3 refit v3 strategy A median is 0.822 on the same 30 primary datasets and is above the G0 XGBoost seed median on 29 of 30 (B. amyloliquefaciens: 0.713 against 0.720). This is a description, not the confirmatory contrast: that step needs `confirmatory_ranking_enabled` and the owner's decision.
+- **G1.** By the owner's decision of R-844, the SparseCapsProm search on bioserver03 (python PID 141527) was frozen with SIGSTOP at 17:31:15Z. The waiter `ops/chain_g1t.sh` (cc2970a9…, PID 144951, resume row `chain-g1t`, backup taken before the row was written through a temporary file) started the usual contract at 17:31:35Z; table2 E. coli and table2 Bacillus follow. It sends SIGCONT to the search when it exits, whatever the exit codes.
+- **State.** No dataset, split, lock, or selection changed. Registry `g0-local-grid-v2-test` completed; `g1-local-cnnprom-v1-test` running.
