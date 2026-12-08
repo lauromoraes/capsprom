@@ -204,7 +204,16 @@ on the same folds, by 0.014 to 0.036 in median MCC, so the study shows that
 the capsules of this variant can be made smaller, not that a smaller model
 matches the tuned CapsProm. The two dimensions and their ranges were chosen
 after a preliminary grid on the same three datasets, and no test partition was
-read. Whether smaller capsules also hold under dynamic routing is under study.
+read. A grid over the same two dimensions in the tuned CapsProm with dynamic
+routing, on the inner folds of six datasets, gave the same picture: every
+dataset had a region of cells within 0.01 of the tuned dimensions, each holding
+cells with primary capsules of dimension 4 or 6, with 28\% to 42\% of the
+parameters at its smallest and no more failed fits than at the tuned
+dimensions. Class capsules of dimension 4 fell more than 0.01 below the tuned
+cell in some cells, on \textit{C.~pneumoniae} and on the three datasets added
+for this grid, but never on \textit{E.~coli} or \textit{P.~putida}, so the
+smaller dimension that holds is that of the primary capsules. No configuration
+was changed from these grids.
 
 \input{figures/attention_pooling_architecture}
 \input{figures/capsule_dimension_search_heatmap}
