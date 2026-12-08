@@ -47,6 +47,18 @@ regression was the chosen classical baseline on 22 of 30 datasets, and that
 XGBoost did not exceed it on most, points the same way: the nonlinear model
 gains little when the features themselves lack the signal.
 
+The negative-control reading (Section~\ref{sec:results-negative-control})
+sharpens this contrast. Scored against genomic GC-matched negatives instead of
+the negatives of the sources, the classical baseline lost about half of its
+MCC, whereas the tuned CapsProm and CNNProm lost about 0.05. Much of what the
+composition features separate on the source panels is therefore a property of
+how those negatives were drawn, while the neural models rely on it far less.
+The two neural models lost about the same amount, so the reading does not
+distinguish them, and the advantage of the tuned CapsProm in Experiment~2 is not
+an artifact of the source negatives that CNNProm escapes. Because unannotated
+promoters among the genomic negatives count against every model, these drops
+are upper bounds.
+
 Both neural models were weakest on the same four iPro-MP datasets
 (\textit{P. putida}, \textit{S. meliloti}, \textit{B. japonicum}, and
 \textit{P. riograndensis}), where neither exceeded 0.63. The agreement suggests

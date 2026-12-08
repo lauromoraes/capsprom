@@ -14,9 +14,11 @@ classical baselines on held-out test sets: on the 30 primary datasets, in 24
 dependency clusters, the tuned CapsProm exceeded CNNProm by a median of 0.033
 MCC per cluster (Experiment~2) and the best classical baseline by 0.327
 (Experiment~4), in every cluster, and its own parameter-matched CNN by 0.017
-in 21 of 24 clusters (Experiment~3), each confirmed at its declared level. It
-also contributes a preregistered protocol for the experiments this version
-leaves out. On the data side, it contributes a procedure for verifying the
+in 21 of 24 clusters (Experiment~3), each confirmed at its declared level. Against
+genomic GC-matched negatives the same neural models lost about 0.05 MCC and the
+classical baseline about half of its score, which shows that the neural results
+do not rest on how the source negatives were drawn. It also contributes a
+preregistered protocol for the experiments this version leaves out. On the data side, it contributes a procedure for verifying the
 identity of released benchmarks from evidence independent of their names, and
 rules that keep released, filtered, corrected, and reconstructed data apart.
 Applied to the Bhandari data, the procedure identified the distributed plant
@@ -36,7 +38,9 @@ test sets (Experiments~2 to~4) and to inner-fold evidence on routing,
 representation, inputs, and later variants (Experiments~5 to~7 and~14).
 The advantage of the capsule layers over a matched dense head
 (Experiment~3) was measured with configurations searched for the capsule
-network, which favours it, and does not come from dynamic routing. Cross-organism
+network, which favours it, and does not come from dynamic routing. The
+negative-control reading is descriptive, bounds shortcut reliance only from
+above, and did not include the matched CNN. Cross-organism
 transfer, cross-study scoring, and the 251-bp windows (Experiments~9 to~13)
 remain to be run; every dataset they use is split by homology partitioning.
 The exact-identity correction and Hamming-distance sensitivity audit are
