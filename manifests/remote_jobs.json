@@ -2487,8 +2487,12 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-08T17:31:15Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/g1_local_v1"
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/g1_local_v1",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T17:53:28Z",
+      "completion": "R-848: usual 720 of 720 score jobs (17:31:35Z to 17:52:19Z), table2_ecoli 20 of 20, table2_bacillus 20 of 20, each exit 0; chain_g1t.exit 0 at 17:53:28Z and the SparseCapsProm search resumed (SIGCONT 141527, state Sl). 768 files returned to outputs/remote_snapshots/g1_local_v1/test_return/ and matched against logs/TEST_RETURN_SHA256SUMS (87de2e9f...). Resume row chain-g1t removed via temporary file (backup resume_jobs.tsv.bak-g1t-done); checkpoints and test panels stay on the host.",
+      "integrity_status": "760_of_760_score_jobs_and_768_returned_files_sha256_matched"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

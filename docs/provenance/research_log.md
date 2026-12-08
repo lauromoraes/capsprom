@@ -19307,3 +19307,25 @@ The contract's pending list keeps only the bounded release.
   - Correction to the R-806 reading of the switched-off shortcut: the shortcut does help the built-in layer, which learns at a median of epoch 34 without it (test 2) against epochs 8 to 11 when the shortcut is removed after epoch 5 to 10 (R-806). The likely route, consistent with test 3, is that the shortcut trains the motif detectors, after which the class layer learns in a few epochs; the claim of R-806 that max-pose routing without a shortcut learned as fast still holds.
 - **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
 
+
+## R-848 · 2026-12-08 · G1 local CNNProm test: readout
+
+- **Run (releases of R-844).** The waiter `ops/chain_g1t.sh` ran the three G1 test releases on bioserver03, each with exit 0:
+  - usual: 17:31:35Z to 17:52:19Z, 720 of 720 score jobs.
+  - table2 E. coli: 17:52:19Z to 17:52:54Z, 20 of 20.
+  - table2 Bacillus: 17:52:54Z to 17:53:28Z, 20 of 20.
+  - At 17:53:28Z it wrote `chain_g1t.exit` 0 and resumed the SparseCapsProm search (PID 141527, state Sl, confirmed by the monitor session and on the host). The resume row `chain-g1t` was removed through a temporary file (backup `resume_jobs.tsv.bak-g1t-done`); the other four rows are intact.
+  - 768 files (three test reports, three plan states, 760 prediction files, three result summaries) were returned to `outputs/remote_snapshots/g1_local_v1/test_return/` and matched against `logs/TEST_RETURN_SHA256SUMS` (87de2e9f…).
+  - Test reports: usual 252bac4b…, table2 E. coli 9c9eea7b…, table2 Bacillus 363c7b87…. Each records `selection_use` as forbidden.
+- **Seed-median MCC on the test panels, homology-group bootstrap.**
+  - Usual contract, 30 primary datasets: strategy A median 0.798 (range 0.345 to 0.889). Sensitivity C (mean of the fold checkpoints) median 0.798, above A on 25 of 30.
+  - Usual contract, 6 sensitivity datasets: strategy A median 0.799; C median 0.817, above A on 6 of 6.
+  - Table2 E. coli σ70: A 0.777 (0.724 to 0.830); C 0.791.
+  - Table2 Bacillus subtilis: A 0.734 (0.624 to 0.835); C 0.720.
+  - Rule (ii) removes records from 22 datasets of the usual contract and from table2 E. coli; the MCC moves by at most 0.002.
+- **Descriptive placement (not the confirmatory contrast).**
+  - On the 30 primary datasets, G3 refit v3 strategy A (R-842, median 0.822) is above G1 on 29. The exception is S. Typhimurium, 0.860 against 0.877.
+  - G1 is above the G0 XGBoost seed median (R-847) on 29 of 30.
+  - On the two CNNProm sets, G3 reaches 0.794 (E. coli σ70) and 0.771 (B. subtilis). G1 reaches 0.734 and 0.702 under the usual contract, and 0.777 and 0.734 under the table2 contracts.
+  - Any inference needs `confirmatory_ranking_enabled` and a contrast step, by the owner's decision.
+- **State.** No dataset, split, lock, or selection changed. Registry `g1-local-cnnprom-v1-test` completed. Checkpoints, predictions on the host and test panels stay on bioserver03.
