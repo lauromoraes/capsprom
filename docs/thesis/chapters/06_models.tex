@@ -81,12 +81,14 @@ Panel~A follows the box-and-arrow representation of capsule networks for biologi
 sequences~\citep{wang2019capsule,nguyen2019iprodna} and gives the tensor shape of every
 stage for both window lengths. Panel~B traces one primary capsule back to the 17
 nucleotides it depends on, which shows that each capsule summarizes a local region of the
-sequence with an eight-dimensional vector. Panel~C details the computation of the class
+sequence with an eight-dimensional vector.
+Figure~\ref{fig:capsprom-class-capsules}(A) details the computation of the class
 capsules in the form used by \citet{wang2019capsule} and \citet{nguyen2019iprodna}, and
-panel~D contrasts a convolution unit with a capsule, following the comparison of
-\citet{desousaribeiro2022learning}.
+Figure~\ref{fig:capsprom-class-capsules}(B) contrasts a convolution unit with a capsule,
+following the comparison of \citet{desousaribeiro2022learning}.
 
 \input{figures/capsprom_architecture}
+\input{figures/capsprom_class_capsules}
 
 Every CapsProm model compared in this thesis is trained with the margin loss
 alone: the reconstruction decoder, left out of

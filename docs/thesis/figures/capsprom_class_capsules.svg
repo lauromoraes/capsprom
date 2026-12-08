@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="111.00mm" viewBox="0 0 400 296">
+<title>CapsProm class capsules</title>
+<defs>
+<style>@font-face{font-family:'LM Roman';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf')}@font-face{font-family:'LM Roman';font-weight:bold;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf')}@font-face{font-family:'LM Roman';font-weight:normal;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-italic.otf')}@font-face{font-family:'LM Roman';font-weight:bold;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10-bolditalic.otf')}@font-face{font-family:'LM Mono';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.otf')}@font-face{font-family:'LM Mono';font-weight:bold;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmonolt10-bold.otf')}@font-face{font-family:'LM Mono';font-weight:normal;font-style:italic;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono10-italic.otf')}@font-face{font-family:'LM Math';font-weight:normal;font-style:normal;src:url('file:///C:/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf')}</style>
+<marker id="a-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3B5C"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C25E12"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6A4C93"/></marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9B2C2C"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A70"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E2833"/></marker>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4E5B68"/></marker>
+</defs>
+<rect x="0" y="0" width="400" height="296" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.0" />
+<rect x="10" y="6" width="380" height="172" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
+<text x="20" y="25" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >A</text>
+<text x="38" y="25" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >Class capsules of one primary capsule</text>
+<rect x="20" y="64" width="6" height="6" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="20" y="70" width="6" height="6" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="20" y="76" width="6" height="6" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="20" y="82" width="6" height="6" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="20" y="88" width="6" height="6" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="20" y="94" width="6" height="6" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="20" y="100" width="6" height="6" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="20" y="106" width="6" height="6" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="20" y="64" width="6" height="48" rx="0" fill="none" stroke="#1F7A70" stroke-width="1.6" />
+<text x="23" y="58" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">u</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">i</tspan></tspan></text>
+<path d="M28,88 L58,60" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<text x="42" y="50" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">W</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">i</tspan>0</tspan></text>
+<rect x="60" y="48" width="66" height="24" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="1.6" />
+<text x="93" y="64" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">û</tspan></tspan><tspan dy="3.22" font-size="8.28">0|<tspan font-style="italic">i</tspan></tspan></text>
+<text x="93" y="44" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan>1,056 votes</tspan></text>
+<text x="146" y="55" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-style="italic">c</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">i</tspan>0</tspan></text>
+<circle cx="172" cy="60" r="9" fill="#FFFFFF" stroke="#1E2833" stroke-width="1"/>
+<text x="172" y="64" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >Σ</text>
+<rect x="196" y="49.5" width="50" height="21" rx="10.5" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="221.0" y="65.0" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >squash</text>
+<text x="188" y="48" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">s</tspan></tspan><tspan dy="3.22" font-size="8.28">0</tspan></text>
+<rect x="256" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="260" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="264" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="268" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="272" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="276" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="280" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="284" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="288" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="292" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="296" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="300" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="304" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="308" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="312" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="316" y="57" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="256" y="57" width="64" height="4" rx="0" fill="none" stroke="#1F7A70" stroke-width="1.6" />
+<text x="288" y="52" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">v</tspan></tspan><tspan dy="3.22" font-size="8.28">0</tspan></text>
+<path d="M126,60 L163,60" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M181,60 L196,60" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M246,60 L254,60" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M322,60 L330,60" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<text x="330" y="52" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start"><tspan>non-promoter</tspan></text>
+<rect x="330" y="57" width="56" height="7" rx="1" fill="#FFFFFF" stroke="#8C99A6" stroke-width="0.6" />
+<rect x="330" y="57" width="8.4" height="7" rx="1" fill="#8C99A6" stroke="none" stroke-width="1.0" />
+<path d="M288,66 C288,88 146,88 146,66" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-dasharray="1.5 2.5" marker-end="url(#a-purple)"/>
+<path d="M28,88 L58,148" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<text x="42" y="166" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">W</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">i</tspan>1</tspan></text>
+<rect x="60" y="136" width="66" height="24" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="1.6" />
+<text x="93" y="152" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">û</tspan></tspan><tspan dy="3.22" font-size="8.28">1|<tspan font-style="italic">i</tspan></tspan></text>
+<text x="93" y="132" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan>1,056 votes</tspan></text>
+<text x="146" y="143" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-style="italic">c</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">i</tspan>1</tspan></text>
+<circle cx="172" cy="148" r="9" fill="#FFFFFF" stroke="#1E2833" stroke-width="1"/>
+<text x="172" y="152" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >Σ</text>
+<rect x="196" y="137.5" width="50" height="21" rx="10.5" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="221.0" y="153.0" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >squash</text>
+<text x="188" y="136" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">s</tspan></tspan><tspan dy="3.22" font-size="8.28">1</tspan></text>
+<rect x="256" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="260" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="264" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="268" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="272" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="276" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="280" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="284" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="288" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="292" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="296" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="300" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="304" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="308" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="312" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="316" y="145" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="256" y="145" width="64" height="4" rx="0" fill="none" stroke="#1F7A70" stroke-width="1.6" />
+<text x="288" y="140" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">v</tspan></tspan><tspan dy="3.22" font-size="8.28">1</tspan></text>
+<path d="M126,148 L163,148" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M181,148 L196,148" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M246,148 L254,148" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M322,148 L330,148" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<text x="330" y="140" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start"><tspan>promoter</tspan></text>
+<rect x="330" y="145" width="56" height="7" rx="1" fill="#FFFFFF" stroke="#8C99A6" stroke-width="0.6" />
+<rect x="330" y="145" width="47.6" height="7" rx="1" fill="#4E5B68" stroke="none" stroke-width="1.0" />
+<path d="M288,154 C288,176 146,176 146,154" fill="none" stroke="#6A4C93" stroke-width="1.3" stroke-dasharray="1.5 2.5" marker-end="url(#a-purple)"/>
+<text x="217" y="104" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#6A4C93" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-style="italic">b</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">ij</tspan></tspan><tspan dy="-3.22"> ← </tspan><tspan><tspan font-style="italic">b</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">ij</tspan></tspan><tspan dy="-3.22"> + <tspan font-weight="bold">û</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">j</tspan>|<tspan font-style="italic">i</tspan></tspan><tspan dy="-3.22"> · <tspan font-weight="bold">v</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">j</tspan></tspan></text>
+<text x="217" y="118" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#6A4C93" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-style="italic">c</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">ij</tspan></tspan><tspan dy="-3.22"> = softmax over </tspan><tspan><tspan font-style="italic">j</tspan></tspan><tspan> of </tspan><tspan><tspan font-style="italic">b</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">ij</tspan></tspan></text>
+<rect x="10" y="186" width="380" height="102" rx="6" fill="#F5F7F9" stroke="#CDD5DD" stroke-width="1" />
+<text x="20" y="205" font-family="'LM Roman', 'LM Math', serif" font-size="14.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >B</text>
+<text x="38" y="205" font-family="'LM Roman', 'LM Math', serif" font-size="13.0" fill="#1F3B5C" font-weight="bold" font-style="normal" text-anchor="start" >A convolution unit and a capsule</text>
+<text x="52" y="224" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end"><tspan>scalar</tspan></text>
+<text x="52" y="240" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end"><tspan>⋮</tspan></text>
+<text x="52" y="256" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="end"><tspan>scalar</tspan></text>
+<path d="M56,220 L80,240" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M56,252 L80,240" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<circle cx="90" cy="240" r="9" fill="#FFFFFF" stroke="#1E2833" stroke-width="1"/>
+<text x="90" y="244" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >Σ</text>
+<rect x="110" y="229.5" width="44" height="21" rx="10.5" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="132.0" y="245.0" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >ReLU</text>
+<path d="M99,240 L110,240" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M154,240 L162,240" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<text x="164" y="244" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="start" >scalar</text>
+<text x="20" y="280" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >scalars in, one scalar out</text>
+<line x1="200" y1="214" x2="200" y2="276" stroke="#CDD5DD" stroke-width="1"/>
+<text x="226" y="224" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="end"><tspan><tspan font-weight="bold">u</tspan></tspan><tspan dy="3.22" font-size="8.28">1</tspan></text>
+<text x="226" y="240" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="end"><tspan>⋮</tspan></text>
+<text x="226" y="256" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="end"><tspan><tspan font-weight="bold">u</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">N</tspan></tspan></text>
+<path d="M230,220 L256,240" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M230,252 L256,240" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<circle cx="266" cy="240" r="9" fill="#FFFFFF" stroke="#1E2833" stroke-width="1"/>
+<text x="266" y="244" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >Σ</text>
+<rect x="286" y="229.5" width="52" height="21" rx="10.5" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
+<text x="312.0" y="245.0" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle" >squash</text>
+<rect x="346" y="237" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="350" y="237" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="354" y="237" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="358" y="237" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="362" y="237" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="366" y="237" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="370" y="237" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="374" y="237" width="4" height="4" rx="0" fill="#E0F0EE" stroke="#1F7A70" stroke-width="0.5" />
+<rect x="346" y="237" width="32" height="4" rx="0" fill="none" stroke="#1F7A70" stroke-width="1.6" />
+<path d="M275,240 L286,240" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M338,240 L344,240" fill="none" stroke="#1F3B5C" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<text x="362" y="232" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="normal" font-style="normal" text-anchor="middle"><tspan><tspan font-weight="bold">v</tspan></tspan><tspan dy="3.22" font-size="8.28"><tspan font-style="italic">j</tspan></tspan></text>
+<text x="212" y="280" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="start" >vectors in, one vector out</text>
+</svg>

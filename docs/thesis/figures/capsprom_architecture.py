@@ -1,15 +1,15 @@
-"""CapsProm reference architecture: data flow with tensor shapes, the bases one primary capsule
-sees, a close-up of the class capsules, and a convolution unit beside a capsule.
+"""CapsProm reference architecture in the architecture-series style, as two figures.
 
-Panel A uses the box-and-arrow idiom of the capsule papers on biological sequences with the
-tensor shape of both windows under each block; panel B traces one primary capsule back to the
-input at a scale proportional to sequence positions; panel C follows the per-class computation
-diagrams of Wang et al. (2019) and Nguyen et al. (2019); panel D the neuron-versus-capsule
-comparison of De Sousa Ribeiro et al. (2022). Every dimension is read from the defaults of
-`CapsPromConfig` in src/capsprom/models/capsprom.py, so the figure follows the model code.
-Capsule blocks carry a heavier teal outline so they stay distinct from scalar maps in grayscale.
+capsprom_architecture: (A) the data flow with the reference shapes for 81-bp and 251-bp windows,
+(B) the 17 bases one primary capsule sees, block widths proportional to sequence positions.
+capsprom_class_capsules (its own generator imports this one): (A) the class capsules computed
+from one primary capsule, with the routing update, (B) a convolution unit beside a capsule.
+Panel A of the first figure follows the box-and-arrow figures of capsule networks for biological
+sequences (Wang et al. 2019; Nguyen et al. 2019); the class-capsule detail their per-class
+diagrams; the unit-versus-capsule panel the comparison of De Sousa Ribeiro et al. (2022).
+Every dimension is read from the defaults of `CapsPromConfig` and checked by asserts.
 
-Usage: python capsprom_architecture.py [--check]
+Usage: python capsprom_architecture.py
 """
 import ast
 import random
@@ -17,229 +17,187 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-from schematic_svg import *  # noqa: E402,F403  (helpers incl. mt() and vec())
+from architecture_series import *  # noqa: E402,F403
 
-SRC = Path(__file__).resolve().parents[3] / "src" / "capsprom" / "models" / "capsprom.py"
-
-
-def config_defaults():
-    tree = ast.parse(SRC.read_text(encoding="utf-8"))
-    cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "CapsPromConfig")
-    return {s.target.id: ast.literal_eval(s.value) for s in cls.body
-            if isinstance(s, ast.AnnAssign) and s.value is not None}
-
-
-CFG = config_defaults()
+src = (REPO / "src" / "capsprom" / "models" / "capsprom.py").read_text(encoding="utf-8")
+cls = next(n for n in ast.parse(src).body if isinstance(n, ast.ClassDef) and n.name == "CapsPromConfig")
+CFG = {s.target.id: ast.literal_eval(s.value) for s in cls.body if isinstance(s, ast.AnnAssign) and s.value is not None}
 
 
 def dims(length):
-    """Tensor sizes of the reference architecture for a window of `length` bp."""
     c = CFG
-    stem = length - c["convolution_kernel"] + 1  # CapsPromConfig.primary_positions, first step
+    stem = length - c["convolution_kernel"] + 1
     positions = (stem - c["primary_kernel"]) // c["primary_stride"] + 1
-    n = c["primary_channels"] * positions
-    return {
-        "L": length, "A": c["input_channels"], "F": c["convolution_filters"], "k": c["convolution_kernel"],
-        "stem": stem, "kp": c["primary_kernel"], "s": c["primary_stride"], "C": c["primary_channels"],
-        "d_in": c["primary_dim"], "P": positions, "N": n, "J": c["output_capsules"], "d_out": c["output_dim"],
-        "r": c["routing_iterations"], "hidden": c["decoder_hidden"], "recon": length * c["input_channels"],
-        "votes": n * c["output_capsules"] * c["primary_dim"] * c["output_dim"],
-        # bases of the input seen by one primary capsule: (kp - 1) stem steps plus one stem window
-        "field": c["primary_kernel"] - 1 + c["convolution_kernel"],
-    }
+    return {"L": length, "F": c["convolution_filters"], "k": c["convolution_kernel"], "stem": stem,
+            "kp": c["primary_kernel"], "s": c["primary_stride"], "C": c["primary_channels"], "d_in": c["primary_dim"],
+            "P": positions, "N": c["primary_channels"] * positions, "d_out": c["output_dim"],
+            "r": c["routing_iterations"], "field": c["primary_kernel"] - 1 + c["convolution_kernel"]}
 
 
-D81, D251 = dims(81), dims(251)
+d, e = dims(81), dims(251)
+assert (d["stem"], d["P"], d["N"], d["field"], e["stem"], e["P"], e["N"]) == (73, 33, 1056, 17, 243, 118, 3776)
+assert (d["F"], d["C"], d["d_in"], d["d_out"], d["r"]) == (256, 32, 8, 16, 3)
 
 
-D81, D251 = dims(81), dims(251)
-assert (D81["stem"], D81["P"], D81["N"]) == (73, 33, 1056), D81
-assert (D251["stem"], D251["P"], D251["N"]) == (243, 118, 3776), D251
-if "--check" in sys.argv:
-    print(D81, D251, sep=chr(10))
-    sys.exit(0)
-
-W, H = 640, 676
-PW = 620
-CAPS_SW = 1.6  # outline of capsule blocks: second cue besides the teal fill
-NUC = {"A": "#2CA02C", "C": "#1F77B4", "G": "#FF7F0E", "T": "#D62728"}
-d, e = D81, D251
-
-begin(W, H, "CapsProm reference architecture")
+def shapes(x, y, s81, s251, anchor="middle"):
+    mt(x, y, s81, size=T, anchor=anchor, color=GRAY)
+    mt(x, y + 13, s251, size=T, anchor=anchor, color=GRAY, style="italic")
 
 
-def mbox(x, y, w, h, head, rows, fill="#FFFFFF", stroke=BOX_LINE, dash=None):
-    """Box with a bold head and math-aware body lines, vertically centred."""
-    rect(x, y, w, h, fill=fill, stroke=stroke, dash=dash, sw=CAPS_SW if stroke == TEAL else 1.0)
-    y0 = y + (h - (HEAD + 3 + len(rows) * LEAD - 3)) / 2 + HEAD * 0.8
-    text(x + w / 2, y0, head, size=HEAD, weight="bold", anchor="middle")
-    for i, s in enumerate(rows):
-        mt(x + w / 2, y0 + HEAD + 3 + i * LEAD, s, anchor="middle", color=GRAY)
+def overview(top):
+    cy1, cy2 = top + 44, top + 162
+    xr, _ = dna_input(14, cy1 - 30)
+    shapes(46, cy1 + 40, f"4 × {d['L']}", f"4 × {e['L']}")
+    chip(xr, cy1, 66, ["conv, ReLU"])
+    cells(xr + 72, cy1 - 24, 5, 8)
+    shapes(xr + 87, cy1 + 40, f"{d['F']} × {d['stem']}", f"{e['F']} × {e['stem']}")
+    x = xr + 102
+    chip(x + 6, cy1, 44, ["conv", "squash"])
+    for i in range(4):
+        caps(x + 56 + i * 9, cy1 - 20, 1, 8, 5)
+    text(x + 92, cy1 + 4, "…", size=T, color=GRAY)
+    shapes(x + 72, cy1 + 40, f"{d['N']:,} × {d['d_in']}", f"{e['N']:,} × {e['d_in']}")
+    arrows(cy1, (xr - 4, xr), (xr + 66, xr + 72), (x, x + 6), (x + 50, x + 56))
+    poly([(x + 74, cy1 + 22), (x + 74, cy1 + 26), (x + 106, cy1 + 26), (x + 106, cy1 + 62), (16, cy1 + 62), (16, cy2), (28, cy2)], NAVY, 1.3)
+    chip(28, cy2, 84, ["votes", "**û**_{$j$|$i$} = **W**_{$ij$}**u**_{$i$}"], math=True)
+    for j in range(2):
+        caps(118 + j * 8, cy2 - 20, 1, 8, 5)
+    shapes(125, cy2 + 40, f"2 × {d['N']:,} × {d['d_out']}", f"2 × {e['N']:,} × {e['d_out']}")
+    chip(148, cy2, 100, ["Σ_{$i$} $c$_{$ij$}**û**_{$j$|$i$}", "squash"], math=True)
+    caps(270, cy2 - 12, 8, 1, 5)
+    caps(270, cy2 + 7, 8, 1, 5)
+    mt(267, cy2 - 7.5, "**v**_{0}", size=T, anchor="end")
+    mt(267, cy2 + 11.5, "**v**_{1}", size=T, anchor="end")
+    shapes(290, cy2 + 40, f"2 × {d['d_out']}", f"2 × {e['d_out']}")
+    score_bars(320, cy2, 60)
+    arrows(cy2, (112, 118), (132, 148), (248, 254), (312, 318))
+    routing_loop(290, 210, cy2 - 14, f"{d['r']} iterations", up=True)
+    mt(386, cy2 + 70, "score $f$ = ‖**v**_{1}‖ / (‖**v**_{0}‖ + ‖**v**_{1}‖)", size=T, anchor="end", color=GRAY)
+    text(28, cy2 + 70, "shapes: 81 bp,", size=T, color=GRAY)
+    text(104, cy2 + 70, "251 bp", size=T, color=GRAY, style="italic")
+    return cy2 + 76
 
 
-# ---------------------------------------------------------------- legend
-data_flow([(14, 20), (40, 20)])
-text(46, 24, "data")
-add(f'<path d="M102,24 a7,7 0 1 1 10,0" fill="none" stroke="{PURPLE}" stroke-width="1.2" '
-    f'stroke-dasharray="2 2" marker-end="url(#a-purple)"/>')
-text(126, 24, "routing iteration")
-rect(218, 14, 16, 11, fill=L_GRAY, stroke=BOX_LINE, rx=1)
-text(240, 24, "scalar maps")
-rect(316, 14, 16, 11, fill=L_TEAL, stroke=TEAL, sw=CAPS_SW, rx=1)
-text(338, 24, "capsules (vectors)")
+def field(top):
+    """One primary capsule traced back to its 17 input bases; widths proportional to positions."""
+    U, CH = 1.4, 7
+    mid = top + 56
+    x_in, w_in = 20, d["L"] * U
+    top_in = mid - 2 * CH
+    random.seed(7)
+    seq = "".join(random.choice("ACGT") for _ in range(d["L"]))
+    for q, b in enumerate(seq):
+        rect(x_in + q * U, top_in + "ACGT".index(b) * CH, U, CH, fill=NUC[b], stroke="none", rx=0)
+    rect(x_in, top_in, w_in, 4 * CH, fill="none", stroke=BOX_LINE, sw=0.8, rx=0)
+    x_st, w_st, h = x_in + w_in + 20, d["stem"] * U, 60
+    x_pc, w_pc = x_st + w_st + 20, d["P"] * U
+    tb = mid - h / 2
+    rect(x_st, tb, w_st, h, fill=L_GRAY, stroke=BOX_LINE, rx=0)
+    rect(x_pc, tb, w_pc, h, fill=L_TEAL, stroke=TEAL, sw=1.6, rx=0)
+    band = h / 8
+    for t in range(1, 8):  # 8 of the 32 capsule types drawn as bands
+        add(f'<line x1="{x_pc}" y1="{tb + t * band}" x2="{x_pc + w_pc}" y2="{tb + t * band}" stroke="{TEAL}" stroke-width="0.4"/>')
+    for cx, name, n in ((x_in + w_in / 2, "input", d["L"]), (x_st + w_st / 2, "stem", d["stem"]),
+                        (x_pc + w_pc / 2, "primary", d["P"])):
+        text(cx, tb - 8, name, size=T, anchor="middle")
+        text(cx, tb + h + 15, f"{n} positions", size=T, anchor="middle", color=GRAY)
+    arrows(mid, (x_in + w_in + 4, x_st - 4), (x_st + w_st + 4, x_pc - 4))
+    p = 12
+    cell_y, s0 = tb + 2 * band, p * d["s"]
+    rect(x_pc + p * U, cell_y, U, band, fill=INK, stroke=INK, sw=0.8, rx=0)
+    rect(x_st + s0 * U, tb, d["kp"] * U, h, fill="none", stroke=INK, sw=1.2, rx=0)
+    rect(x_in + s0 * U, top_in, d["field"] * U, 4 * CH, fill="none", stroke=INK, sw=1.2, rx=0)
+    for (xa, ya), (xb, yb) in [((x_pc + p * U, cell_y), (x_st + (s0 + d["kp"]) * U, tb)),
+                               ((x_pc + p * U, cell_y + band), (x_st + (s0 + d["kp"]) * U, tb + h)),
+                               ((x_st + s0 * U, tb), (x_in + (s0 + d["field"]) * U, top_in)),
+                               ((x_st + s0 * U, tb + h), (x_in + (s0 + d["field"]) * U, top_in + 4 * CH))]:
+        add(f'<line x1="{xa}" y1="{ya}" x2="{xb}" y2="{yb}" stroke="{INK}" stroke-width="0.6" stroke-dasharray="1.5 2"/>')
+    mt(x_in + (s0 + d["field"] / 2) * U, top_in + 4 * CH + 13, f"{d['field']} bp", size=T, anchor="middle")
+    vx = x_pc + w_pc + 16
+    caps(vx, tb + 6, 1, d["d_in"], 6)
+    add(f'<line x1="{x_pc + (p + 1) * U}" y1="{cell_y + band / 2}" x2="{vx - 2}" y2="{tb + 30}" stroke="{INK}" '
+        f'stroke-width="0.6" stroke-dasharray="1.5 2"/>')
+    mt(vx + 10, tb + 24, "**u**_{$i$}", size=T)
+    mt(vx + 10, tb + 40, "‖**u**_{$i$}‖ < 1", size=T, color=GRAY)
+    return tb + h + 22
 
-# ---------------------------------------------------------------- panel A
-panel(40, 182, "A", "Data flow and tensor shapes", width=PW)
-text(620, 59, "shapes: 81 bp, *251 bp*", anchor="end", color=GRAY)
-BX, BW, BY, BH = 20, 92, 68, 64
-blocks = [
-    ("Input", ["one-hot", "A, C, G, T"], "#FFFFFF", BOX_LINE,
-     (f"{d['A']} × {d['L']}", f"{e['A']} × {e['L']}")),
-    ("Stem", [f"{d['F']} filters", f"width {d['k']}, ReLU"], L_GRAY, BOX_LINE,
-     (f"{d['F']} × {d['stem']}", f"{e['F']} × {e['stem']}")),
-    ("Primary caps.", [f"{d['C']} types, $d$ = {d['d_in']}", f"width {d['kp']}, stride {d['s']}", "squash"],
-     L_TEAL, TEAL, (f"{d['N']:,} × {d['d_in']}", f"{e['N']:,} × {e['d_in']}")),
-    ("Votes", ["**W**_{$ij$}**u**_{$i$}", f"{d['d_in']} → {d['d_out']} per pair"], L_TEAL, TEAL,
-     (f"{d['J']} × {d['N']:,} × {d['d_out']}", f"{e['J']} × {e['N']:,} × {e['d_out']}")),
-    ("Class caps.", [f"{d['r']} routing", "iterations", "squash"], L_TEAL, TEAL,
-     (f"{d['J']} × {d['d_out']}", f"{e['J']} × {e['d_out']}")),
-    ("Score", ["‖**v**_{1}‖ relative to", "‖**v**_{0}‖ + ‖**v**_{1}‖"], "#FFFFFF", INK, ("1", "1")),
-]
-xs = [BX + i * (BW + 9.6) for i in range(len(blocks))]
-for x, (head, rows, fill, stroke, (s81, s251)) in zip(xs, blocks):
-    mbox(x, BY, BW, BH, head, rows, fill=fill, stroke=stroke)
-    text(x + BW / 2, BY + BH + 15, s81, anchor="middle")
-    text(x + BW / 2, BY + BH + 29, s251, anchor="middle", color=GRAY, style="italic")
-for a, b in zip(xs, xs[1:]):
-    data_flow([(a + BW + 1, BY + BH / 2), (b - 1, BY + BH / 2)])
-# No decoder drawn: it is disabled in every compared model (caption).
 
-# ---------------------------------------------------------------- panel B
-# Horizontal extent proportional to sequence positions (U units per position) in every block.
-Y0 = 190
-panel(Y0, Y0 + 160, "B", f"The {d['field']} bases one primary capsule sees (81-bp window)", width=PW)
-U, CH, MID = 2.0, 9, Y0 + 97
-x_in, w_in = 46, d["L"] * U
-top_in = MID - 2 * CH
-random.seed(7)
-seq = "".join(random.choice("ACGT") for _ in range(d["L"]))
-for q, base in enumerate(seq):
-    rect(x_in + q * U, top_in + "ACGT".index(base) * CH, U, CH, fill=NUC[base], stroke="none", rx=0)
-rect(x_in, top_in, w_in, 4 * CH, fill="none", stroke=BOX_LINE, sw=0.8, rx=0)
-for r, base in enumerate("ACGT"):
-    text(x_in - 4, top_in + r * CH + 7, base, anchor="end", color=GRAY)
-x_st, w_st, h_bl = x_in + w_in + 40, d["stem"] * U, 76
-x_pc, w_pc = x_st + w_st + 50, d["P"] * U
-top_bl = MID - h_bl / 2
-rect(x_st, top_bl, w_st, h_bl, fill=L_GRAY, stroke=BOX_LINE, rx=0)
-rect(x_pc, top_bl, w_pc, h_bl, fill=L_TEAL, stroke=TEAL, sw=CAPS_SW, rx=0)
-band = h_bl / 8
-for t in range(1, 8):  # 8 of the 32 capsule types drawn as bands
-    add(f'<line x1="{x_pc}" y1="{top_bl + t * band}" x2="{x_pc + w_pc}" y2="{top_bl + t * band}" '
-        f'stroke="{TEAL}" stroke-width="0.4"/>')
-for cx, top, name, sub, n in ((x_in + w_in / 2, top_bl, "Input", "one-hot", d["L"]),
-                              (x_st + w_st / 2, top_bl, "Stem", f"width {d['k']}", d["stem"]),
-                              (x_pc + w_pc / 2, top_bl, "Primary caps.", f"width {d['kp']}, stride {d['s']}", d["P"])):
-    text(cx, top - 18, name, size=HEAD, weight="bold", anchor="middle")
-    text(cx, top - 6, sub, anchor="middle", color=GRAY)
-    text(cx, top_bl + h_bl + 14, f"{n} positions", anchor="middle", color=GRAY)
-data_flow([(x_in + w_in + 6, MID), (x_st - 6, MID)])
-data_flow([(x_st + w_st + 6, MID), (x_pc - 6, MID)])
-# one capsule at position p of type band 2, its stem window and its input bases, in ink (red is the test role)
-p = 12
-cell_y = top_bl + 2 * band
-s0 = p * d["s"]
-rect(x_pc + p * U, cell_y, U, band, fill=INK, stroke=INK, sw=0.8, rx=0)
-rect(x_st + s0 * U, top_bl, d["kp"] * U, h_bl, fill="none", stroke=INK, sw=1.2, rx=0)
-rect(x_in + s0 * U, top_in, d["field"] * U, 4 * CH, fill="none", stroke=INK, sw=1.2, rx=0)
-for (xa, ya), (xb, yb) in [((x_pc + p * U, cell_y), (x_st + (s0 + d["kp"]) * U, top_bl)),
-                           ((x_pc + p * U, cell_y + band), (x_st + (s0 + d["kp"]) * U, top_bl + h_bl)),
-                           ((x_st + s0 * U, top_bl), (x_in + (s0 + d["field"]) * U, top_in)),
-                           ((x_st + s0 * U, top_bl + h_bl), (x_in + (s0 + d["field"]) * U, top_in + 4 * CH))]:
-    add(f'<line x1="{xa}" y1="{ya}" x2="{xb}" y2="{yb}" stroke="{INK}" stroke-width="0.6" stroke-dasharray="2 2"/>')
-mt(x_in + (s0 + d["field"] / 2) * U, top_in + 4 * CH + 14, f"{d['field']} bp", anchor="middle", color=GRAY)
-# that capsule is a vector of d_in values
-vx = x_pc + w_pc + 26
-vec(vx, top_bl + 2, d["d_in"], 9, L_TEAL)
-add(f'<line x1="{x_pc + (p + 1) * U}" y1="{cell_y + band / 2}" x2="{vx - 2}" y2="{top_bl + 38}" stroke="{INK}" '
-    f'stroke-width="0.6" stroke-dasharray="2 2"/>')
-mt(vx + 14, top_bl + 30, "**u**_{$i$} ∈ ℝ^{8}")
-mt(vx + 14, top_bl + 44, "‖**u**_{$i$}‖ < 1", color=GRAY)
+def inside(top):
+    """Class capsules from one primary capsule u_i: two vote rows, coupled sum, squash, length."""
+    ux, uy = 20, top + 34
+    caps(ux, uy, 1, d["d_in"], 6)
+    mt(ux + 3, uy - 6, "**u**_{$i$}", size=T, anchor="middle")
+    rows = [(top + 18, 0, "non-promoter", 0.15), (top + 106, 1, "promoter", 0.85)]
+    for ry, j, name, s in rows:
+        cy = ry + 12
+        data_flow([(ux + 8, uy + 24), (58, cy)])
+        mt(42, cy + (-10 if j == 0 else 18), f"**W**_{{$i${j}}}", size=T, anchor="middle", color=GRAY)
+        rect(60, ry, 66, 24, fill=L_TEAL, stroke=TEAL, sw=1.6, rx=0)
+        mt(93, cy + 4, f"**û**_{{{j}|$i$}}", size=T, anchor="middle")
+        mt(93, ry - 4, f"{d['N']:,} votes", size=T, anchor="middle", color=GRAY)
+        mt(146, cy - 5, f"$c$_{{$i${j}}}", size=T, anchor="middle", color=GRAY)
+        add(f'<circle cx="172" cy="{cy}" r="9" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
+        text(172, cy + 4, "Σ", size=T, anchor="middle")
+        h = chip(196, cy, 50, ["squash"])
+        mt(188, cy - 12, f"**s**_{{{j}}}", size=T, anchor="middle", color=GRAY)
+        caps(256, cy - 3, 16, 1, 4)
+        mt(288, cy - 8, f"**v**_{{{j}}}", size=T, anchor="middle")
+        arrows(cy, (126, 163), (181, 196), (246, 254), (322, 330))
+        mt(330, cy - 8, name, size=T, color=GRAY)
+        rect(330, cy - 3, 56, 7, fill="#FFFFFF", stroke=BOX_LINE, sw=0.6, rx=1)
+        rect(330, cy - 3, round(56 * s, 1), 7, fill=GRAY if j else BOX_LINE, stroke="none", rx=1)
+        add(f'<path d="M288,{cy + 6} C288,{cy + 28} 146,{cy + 28} 146,{cy + 6}" fill="none" stroke="{PURPLE}" '
+            f'stroke-width="1.3" stroke-dasharray="1.5 2.5" marker-end="url(#a-purple)"/>')
+    mid = top + 70
+    mt(217, mid + 4, "$b$_{$ij$} ← $b$_{$ij$} + **û**_{$j$|$i$} · **v**_{$j$}", size=T, anchor="middle", color=PURPLE)
+    mt(217, mid + 18, "$c$_{$ij$} = softmax over $j$ of $b$_{$ij$}", size=T, anchor="middle", color=PURPLE)
+    return top + 150
 
-add('<g transform="translate(0,128)">')
-# ---------------------------------------------------------------- panel C
-panel(230, 420, "C", "Inside the class capsules (one primary capsule shown)", width=PW)
-UX, UY, CS = 26, 290, 9
-vec(UX, UY, d["d_in"], CS, L_TEAL)
-mt(UX + CS / 2, UY - 8, "**u**_{$i$}", anchor="middle")
-mt(UX + CS / 2, UY + d["d_in"] * CS + 14, "ℝ^{8}", anchor="middle", color=GRAY)
-mt(UX - 2, UY + d["d_in"] * CS + 28, f"$i$ = 1, …, {d['N']:,}", color=GRAY)
-ROWS = [(276, 0, "non-promoter", 0.22), (356, 1, "promoter", 0.9)]
-for ry, j, name, length in ROWS:
-    data_flow([(UX + CS + 2, UY + 36), (104, ry + 14)])
-    mt(66 if j == 0 else 78, ry + (2 if j == 0 else 14), f"**W**_{{$i${j}}}", anchor="middle", color=GRAY)
-    # votes of all primary capsules for class j
-    rect(108, ry, 84, 30, fill=L_TEAL, stroke=TEAL, sw=CAPS_SW, rx=0)
-    for k in range(1, 4):
-        add(f'<line x1="108" y1="{ry + k * 7.5}" x2="192" y2="{ry + k * 7.5}" stroke="{TEAL}" stroke-width="0.4"/>')
-    mt(150, ry + 19, f"**û**_{{{j}|$i$}} ∈ ℝ^{{16}}", anchor="middle")
-    mt(150, ry - 5, f"{d['N']:,} votes", anchor="middle", color=GRAY)
-    data_flow([(194, ry + 15), (236, ry + 15)])
-    mt(215, ry + 9, f"× $c$_{{$i${j}}}", anchor="middle", color=GRAY)
-    add(f'<circle cx="248" cy="{ry + 15}" r="11" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
-    text(248, ry + 20, "Σ", size=HEAD, anchor="middle")
-    data_flow([(260, ry + 15), (290, ry + 15)])
-    mt(275, ry + 9, f"**s**_{{{j}}}", anchor="middle", color=GRAY)
-    rect(292, ry + 3, 58, 24, fill="#FFFFFF", stroke=INK, rx=12)
-    text(321, ry + 19, "squash", anchor="middle")
-    data_flow([(351, ry + 15), (378, ry + 15)])
-    vec(380, ry + 10, d["d_out"], 6, L_TEAL, horizontal=True)
-    mt(380 + 48, ry + 4, f"**v**_{{{j}}} ∈ ℝ^{{16}}", anchor="middle")
-    data_flow([(478, ry + 15), (500, ry + 15)])
-    rect(504, ry + 10, 70 * length, 10, fill=INK if j else GRAY, stroke="none", rx=1)
-    rect(504, ry + 10, 70, 10, fill="none", stroke=BOX_LINE, sw=0.6, rx=1)
-    mt(504, ry + 4, f"‖**v**_{{{j}}}‖, {name}", color=GRAY)
-    # routing feedback: agreement between votes and output updates the coupling
-    add(f'<path d="M428,{ry + 24} C428,{ry + 46} 215,{ry + 46} 215,{ry + 22}" fill="none" stroke="{PURPLE}" '
-        f'stroke-width="1.1" stroke-dasharray="2 2" marker-end="url(#a-purple)"/>')
-mt(366, 338, f"$b$_{{$ij$}} ← $b$_{{$ij$}} + **û**_{{$j$|$i$}} · **v**_{{$j$}},   $c$_{{$ij$}} = softmax over $j$ of $b$_{{$ij$}},   "
-   "$n$_{iter} iterations", anchor="middle", color=PURPLE)
-mt(612, 408, "lengths are illustrative", anchor="end", color=MUTED, style="italic")
 
-# ---------------------------------------------------------------- panel D
-panel(428, 540, "D", "A convolution unit and a capsule", width=PW)
-# neuron
-# words, not x_1..x_n, w_k, y: those symbols are taken in the thesis notation
-for k, lab in enumerate(("scalar", "⋮", "scalar")):
-    mt(47 if k != 1 else 38, 470 + k * 20, lab, anchor="end" if k != 1 else "middle", color=GRAY)
-    if k != 1:
-        data_flow([(50, 466 + k * 20), (92, 486)])
-add(f'<circle cx="104" cy="486" r="12" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
-text(104, 491, "Σ", size=HEAD, anchor="middle")
-mt(66, 462, "weights", anchor="middle", color=GRAY)
-data_flow([(116, 486), (146, 486)])
-rect(148, 474, 48, 24, fill=L_GRAY, stroke=BOX_LINE, rx=12)
-text(172, 490, "ReLU", anchor="middle")
-data_flow([(197, 486), (224, 486)])
-mt(230, 490, "one scalar", color=INK)
-mt(30, 530, "scalar in, scalar out: presence of a pattern", color=GRAY)
-add(f'<line x1="316" y1="448" x2="316" y2="532" stroke="{PANEL_LINE}" stroke-width="1"/>')
-# capsule
-for k, lab in enumerate(("**u**_{1}", "⋮", "**u**_{$N$}")):
-    mt(340, 470 + k * 20, lab, anchor="middle")
-    if k != 1:
-        data_flow([(352, 466 + k * 20), (398, 486)])
-mt(374, 462, "**W**_{$ij$}, $c$_{$ij$}", anchor="middle", color=GRAY)
-add(f'<circle cx="410" cy="486" r="12" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
-text(410, 491, "Σ", size=HEAD, anchor="middle")
-data_flow([(422, 486), (448, 486)])
-rect(450, 474, 54, 24, fill=L_TEAL, stroke=TEAL, rx=12)
-text(477, 490, "squash", anchor="middle")
-data_flow([(505, 486), (530, 486)])
-mt(536, 490, "**v**_{$j$} ∈ ℝ^{16}", color=INK)
-mt(340, 530, "vectors in, vector out: length = presence, ‖**v**_{$j$}‖ < 1", color=GRAY)
+def unit(top):
+    """A convolution unit (scalars in, one scalar out) beside a capsule (vectors in, one vector out)."""
+    cy = top + 30
+    for k, lab in enumerate(("scalar", "⋮", "scalar")):
+        mt(52, cy - 16 + k * 16, lab, size=T, anchor="end" if k != 1 else "end", color=GRAY)
+    for k in (0, 2):
+        data_flow([(56, cy - 20 + k * 16), (80, cy)])
+    add(f'<circle cx="90" cy="{cy}" r="9" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
+    text(90, cy + 4, "Σ", size=T, anchor="middle")
+    chip(110, cy, 44, ["ReLU"])
+    arrows(cy, (99, 110), (154, 162))
+    text(164, cy + 4, "scalar", size=T)
+    text(20, cy + 40, "scalars in, one scalar out", size=T, color=GRAY)
+    add(f'<line x1="200" y1="{top + 4}" x2="200" y2="{top + 66}" stroke="{PANEL_LINE}" stroke-width="1"/>')
+    for k, lab in enumerate(("**u**_{1}", "⋮", "**u**_{$N$}")):
+        mt(226, cy - 16 + k * 16, lab, size=T, anchor="end")
+    for k in (0, 2):
+        data_flow([(230, cy - 20 + k * 16), (256, cy)])
+    add(f'<circle cx="266" cy="{cy}" r="9" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
+    text(266, cy + 4, "Σ", size=T, anchor="middle")
+    chip(286, cy, 52, ["squash"])
+    caps(346, cy - 3, 8, 1, 4)
+    arrows(cy, (275, 286), (338, 344))
+    mt(362, cy - 8, "**v**_{$j$}", size=T, anchor="middle")
+    text(212, cy + 40, "vectors in, one vector out", size=T, color=GRAY)
+    return top + 80
 
-add("</g>")
 
-save(HERE, "capsprom_architecture", W, H, "CapsProm reference architecture")
+def figure(name, parts, title):
+    """Stack lettered panels (letter, title, drawing function, height) and save <name>.{svg,pdf} here."""
+    y, layout = 6, []
+    for letter, head, fn, height in parts:
+        layout.append((y, letter, head, fn, height))
+        y += height + 8
+    begin(W, y, title)
+    for y0, letter, head, fn, height in layout:
+        panel(y0, y0 + height, letter, head, width=W - 20)
+        fn(y0 + 24)
+    save(HERE, name, W, y, title)
+
+
+if __name__ == "__main__":
+    figure("capsprom_architecture", [("A", "Data flow and tensor shapes", overview, 262),
+                                     ("B", f"The {d['field']} bases one primary capsule sees", field, 128)],
+           "CapsProm reference architecture")
