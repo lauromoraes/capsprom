@@ -171,7 +171,7 @@ content. These studies are exploratory and are listed in
 Appendix~\ref{app:traceability}.
 
 A third preliminary study asked how small the capsules of the attention-pooling
-variant can be. This variant keeps the stem of the tuned CapsProm, forms the
+CapsProm can be. This variant keeps the stem of the tuned CapsProm, forms the
 primary capsules with a depthwise-separable convolution, and replaces dynamic
 routing with one pass of attention pooling, followed by a learned gain per
 class; it keeps the two class capsules, the squash, and the margin loss. In that
@@ -199,7 +199,7 @@ seeds, they changed the median validation MCC by $+0.003$, $+0.012$, and
 $+0.014$, and no fit failed to learn. The lowest cell of each dataset has class
 capsules of dimension 4, but that dimension was sampled in only two or three
 trials per dataset, and on \textit{P.~putida} one of them came within 0.01 of
-the best. The attention-pooling variant itself stayed below the tuned CapsProm
+the best. The attention-pooling CapsProm itself stayed below the tuned CapsProm
 on the same folds, by 0.014 to 0.036 in median MCC, so the study shows that
 the capsules of this variant can be made smaller, not that a smaller model
 matches the tuned CapsProm. The two dimensions and their ranges were chosen
@@ -242,7 +242,7 @@ entmax-1.5~\citep{peters2019sparse}, which can give most primary capsules
 exactly zero weight, in place of the coupling coefficients of dynamic routing.
 Second, the vote transformation is shared across sequence positions, as in a
 convolution, rather than learned separately for each primary capsule. Its
-starting point is the attention-pooling form of the self-attention routing of
+starting point is the attention-pooling CapsProm of
 Section~\ref{sec:models-self-attention-routing}.
 Figure~\ref{fig:sparsecapsprom-architecture} shows both changes and the search
 space.

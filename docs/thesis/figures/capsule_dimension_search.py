@@ -1,4 +1,4 @@
-"""Capsule-dimension search of the Efficient CapsProm (Template C): two figures.
+"""Capsule-dimension search of the attention-pooling CapsProm (Efficient CapsProm, S2g; Template C): two figures.
 
 Usage: python capsule_dimension_search.py [SEARCH_DIR]
 Input: the returned search ledgers (git-ignored) and the committed lock record, which
@@ -123,7 +123,7 @@ save(fig, "capsule_dimension_search_heatmap")
 
 # Figure 2: validation MCC against trainable parameters; the rule picks the smallest in the band.
 fig, axes = plt.subplots(1, 3, figsize=(FULL_WIDTH_IN, 2.35), gridspec_kw={"wspace": 0.32})
-fig.subplots_adjust(left=0.095, right=0.99, top=0.83, bottom=0.19)
+fig.subplots_adjust(left=0.095, right=0.99, top=0.80, bottom=0.19)
 TICKS = [1e5, 2e5, 5e5, 1e6, 2e6]
 for ax, letter, (key, trials) in zip(axes, "ABC", data.items()):
     best = max(t["value"] for t in trials)
@@ -135,7 +135,7 @@ for ax, letter, (key, trials) in zip(axes, "ABC", data.items()):
     sel = next(t for t in trials if t["number"] == SELECTED[key])
     ax.scatter([sel["parameters"]], [sel["value"]], s=70, facecolor="none", ec=INK, lw=1.2, zorder=4)
     cfg = sel["config"]
-    ax.text(0.97, 0.03, f"selected: primary {cfg['primary_dim']}, class {cfg['output_dim']}\n"
+    ax.text(0.97, 0.03, f"primary {cfg['primary_dim']}, class {cfg['output_dim']}\n"
             f"{sel['parameters'] / 1e3:.0f}k parameters\nMCC {sel['value']:.3f}",
             transform=ax.transAxes, ha="right", va="bottom", fontsize=7, color=INK,
             bbox=dict(fc="white", ec="none", pad=1.5), zorder=5)
@@ -145,7 +145,9 @@ for ax, letter, (key, trials) in zip(axes, "ABC", data.items()):
     ax.xaxis.set_major_locator(FixedLocator([t for t in TICKS if lo <= t <= hi]))
     ax.xaxis.set_minor_locator(NullLocator())
     ax.set_xticklabels([f"{t / 1e6:g}M" if t >= 1e6 else f"{t / 1e3:g}k" for t in TICKS if lo <= t <= hi])
-    ax.set_ylim(best - 0.105, best + 0.008)  # room below the lowest trial for the corner text
+    # Same MCC span in every panel; room below the lowest trial for the corner text.
+    assert y.min() > best - 0.065, key
+    ax.set_ylim(best - 0.08, best + 0.008)
     ax.set_xlabel("Trainable parameters")
     panel_title(ax, letter, key)
 axes[0].set_ylabel("Validation MCC")
