@@ -66,13 +66,10 @@ that the difficulty lies in these datasets, for instance in how their
 negatives were drawn or how sharply their promoters are defined, rather than in
 either architecture; this thesis does not test that explanation.
 
-The exploratory experiment on the deduplicated Bhandari split shows that the baseline models
-can distinguish authentic promoter windows from composition-preserving shuffled
-versions without relying on exact train--test duplication. XGBoost produced the
-stronger fixed-seed result, suggesting that nonlinear interactions among 3-mer
-composition and GC descriptors contribute to this controlled discrimination.
-This finding concerns sequence-order disruption and does not establish the
-ability to reject genomic non-promoter regions.
+Appendix~\ref{app:historical-baselines} reports an exploratory run on the
+deduplicated Bhandari split, in which the classical baselines separate promoter
+windows from composition-preserving shuffles; it concerns sequence-order
+disruption, not the rejection of genomic non-promoters.
 
 The historical comparison on harmonized datasets with source-provided negatives,
 which precedes Experiment~1, addresses this limitation more directly but is exploratory because it includes GraphPro.
