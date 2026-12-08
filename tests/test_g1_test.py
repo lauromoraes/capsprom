@@ -122,7 +122,7 @@ def test_the_cnnprom_predictor_returns_the_promoter_score_and_the_argmax(tmp_pat
 
 
 @pytest.mark.parametrize("label", ["usual", "table2_ecoli", "table2_bacillus"])
-def test_g1_test_release_drafts_pin_the_contract_plan_and_fold_manifest(tmp_path, label):
+def test_g1_test_releases_pin_the_contract_plan_and_fold_manifest(tmp_path, label):
     from capsprom.data.loading import sha256_file
     from capsprom.recon_global import check_release
 
@@ -142,14 +142,14 @@ def test_g1_test_release_drafts_pin_the_contract_plan_and_fold_manifest(tmp_path
     returned = ROOT / f"outputs/remote_snapshots/g1_local_v1/final/{label}/plan_state.json"
     if returned.exists():  # kept on the workstation only
         assert sha256_file(returned) == scope["final_fit_plan_sha256"]
-    assert release["release"]["status"] == "draft_pending_owner_authorization"
-    assert not any(release["execution_gates"].values())
+    assert release["release"]["status"] == "authorized"
+    assert [g for g, open_ in release["execution_gates"].items() if open_] == [g1_test.GATE]
     sha = sha256_file(contract_path)
+    check_release(release_path, g1_test.CONTRACT_KEY, sha, g1_test.GATE)
     with pytest.raises(ValueError, match="does not open"):
-        check_release(release_path, g1_test.CONTRACT_KEY, sha, g1_test.GATE)
-    release["execution_gates"][g1_test.GATE] = True
-    opened = tmp_path / "release.yaml"
-    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
-    check_release(opened, g1_test.CONTRACT_KEY, sha, g1_test.GATE)
+        check_release(release_path, g1_test.CONTRACT_KEY, sha, "final_fits_enabled")
+    release["execution_gates"][g1_test.GATE] = False
+    closed = tmp_path / "release.yaml"
+    closed.write_text(yaml.safe_dump(release), encoding="utf-8")
     with pytest.raises(ValueError, match="does not open"):
-        check_release(opened, g1_test.CONTRACT_KEY, sha, "final_fits_enabled")
+        check_release(closed, g1_test.CONTRACT_KEY, sha, g1_test.GATE)

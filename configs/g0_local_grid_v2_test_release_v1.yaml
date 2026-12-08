@@ -1,5 +1,5 @@
 # Test-evaluation release for configs/g0_local_grid_v2.yaml (G0: logistic regression and XGBoost;
-# final fits R-385). DRAFT: every gate is closed. Once authorized it opens only
+# final fits R-385). AUTHORIZED by the owner on 2026-12-08 (R-844); it opens only
 # test_evaluation_enabled of that contract, through scripts/run_g0_test.py --contract
 # configs/g0_local_grid_v2.yaml --release <this file> --g0-root <G0 output root>.
 # capsprom.recon_global.check_release refuses it while the gate below is false, and refuses any
@@ -10,9 +10,11 @@
 release:
   name: g0-local-grid-v2-test-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorized_by: project_owner
   drafted_on: '2026-12-08'
-  research_log: R-385, R-842, R-843
+  research_log: R-385, R-842, R-843, R-844
 
 scope:
   g0_contract: configs/g0_local_grid_v2.yaml
@@ -83,19 +85,18 @@ host_decision:
   issue: >-
     The G0 contract runs on bioserver04 (CPU), where the 396 models are, but the CNNProm E. coli
     test panel is derived from RegulonDB and RegulonDB-derived rows stay off bioserver04 (owner
-    rule; only the six files of R-415 are allowed there).
-  proposed: >-
-    Score all 36 datasets on bioserver03, CPU only, with the environment
-    /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126, whose numpy, scikit-learn and XGBoost
-    equal the lock and the final fits (2.5.1, 1.9.0, 3.3.0); the default capsprom-py313
-    environment there has newer versions and is not used. The final plan and the 396 models
-    (160 MB) are copied from bioserver04 through the workstation and checked against the plan
-    hashes; nothing else of bioserver04 is needed. The CNNProm E. coli test panel may go to
-    bioserver03 (R-152, R-172).
-  alternative: >-
-    35 datasets on bioserver04 and CNNProm E. coli alone on bioserver03 with its 11 models,
-    joined into one report afterwards; more moving parts for the same scores.
-  run_folder: /mnt/nupeb/dprom/g0_local_grid_v2_test (new; code, the 36 test panels, the G0 final plan and models, outputs/rule_ii)
+    rule; only the six files of R-415 were allowed there).
+  decision: >-
+    Owner, 2026-12-08 (R-844): "G0 pode ir para bioserver04. Eu libero." All 36 datasets are
+    scored on bioserver04, CPU only, and the owner releases the CNNProm E. coli test panel of
+    the materialization record to bioserver04 for this release; no acquired RegulonDB file goes
+    there. The bioserver03 option of the draft is not used.
+  host: bioserver04, CPU only (16 threads, 30 GB), environment /mnt/data/dprom/envs/capsprom-py313, whose numpy, scikit-learn and XGBoost equal the lock and the final fits (2.5.1, 1.9.0, 3.3.0)
+  run_folder: >-
+    /mnt/data/dprom/g0_local_grid_v2/repo-<authorizing commit> (new code tree beside repo-1ce426f;
+    the 36 test panels under its data/interim, outputs/rule_ii), reading the final plan and models
+    in place from /mnt/data/dprom/g0_local_grid_v2/outputs/final and writing to
+    /mnt/data/dprom/g0_local_grid_v2/outputs/test
 
 not_in_scope:
   e5_contrast: >-
@@ -105,21 +106,21 @@ not_in_scope:
   selection: no lock, threshold, or feature is chosen or changed from these scores (selection_use_of_test_results forbidden)
 
 blockers:
-  - the owner's authorization of this release
-  - the owner's choice of host (host_decision above)
+  - met (R-844) - the owner's authorization of this release and choice of host ("G0 pode ir para bioserver04. Eu libero.")
 
 transfer:
   rule: >-
     After authorization only: the 36 test files of the materialization record go to the run
-    folder and are verified there by SHA-256; never an acquired RegulonDB file. The G0 final plan
-    and models are copied as described above. The rule (ii) removal list is copied on the host
-    from the residual-audit folder into outputs/rule_ii/ and checked against the audit state.
+    folder and are verified there by SHA-256, the CNNProm E. coli panel included by the owner's
+    release (R-844); never an acquired RegulonDB file. The rule (ii) removal list (record ids
+    only) is copied from the residual-audit host folder on bioserver03 through the workstation
+    into outputs/rule_ii/ of the run folder and checked against the audit state.
   code: the committed tree that authorizes this release, sent as an LF git archive (core.autocrlf false) and verified file by file by SHA-256
 
 operations:
   dry_check: before the launch, load_g0_test_stage on the host passes with every pin and the library check, and the command without --release is refused
   launcher: disconnect-safe (setsid nohup), writing its exit code to logs/exit_code_test
-  command: PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_g0_test.py --contract configs/g0_local_grid_v2.yaml --release configs/g0_local_grid_v2_test_release_v1.yaml --g0-root outputs/g0_local_grid_v2
+  command: PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_g0_test.py --contract configs/g0_local_grid_v2.yaml --release configs/g0_local_grid_v2_test_release_v1.yaml --g0-root /mnt/data/dprom/g0_local_grid_v2/outputs
   failure_rule: the driver stops at the first failed score; an infrastructure failure may rerun the same score with the reason logged (R-121 rule 1)
   registry: an entry in manifests/remote_jobs.json, written at start
   completion: exit code zero, 396 of 396 score jobs completed, and test_report.json written
@@ -128,4 +129,4 @@ execution_gates:
   prokaryotic_grid_enabled: false
   eukaryotic_grid_enabled: false
   final_fits_enabled: false
-  test_evaluation_enabled: false
+  test_evaluation_enabled: true

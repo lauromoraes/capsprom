@@ -92,7 +92,7 @@ def test_a_changed_model_or_library_stops_the_stage(tmp_path):
         g0_test.check_libraries(plan)
 
 
-def test_the_release_draft_pins_the_v2_final_fits_and_keeps_every_gate_closed(tmp_path):
+def test_the_release_pins_the_v2_final_fits_and_opens_only_the_test_gate(tmp_path):
     from capsprom.data.loading import sha256_file
     from capsprom.recon_global import check_release
 
@@ -107,14 +107,14 @@ def test_the_release_draft_pins_the_v2_final_fits_and_keeps_every_gate_closed(tm
     if returned.exists():  # kept on the workstation only
         assert sha256_file(returned) == scope["final_fit_plan_sha256"]
     assert len(scope["datasets"]) == 36
-    assert release["release"]["status"] == "draft_pending_owner_authorization"
-    assert not any(release["execution_gates"].values())
+    assert release["release"]["status"] == "authorized"
+    assert [g for g, open_ in release["execution_gates"].items() if open_] == [g0_test.GATE]
     sha = sha256_file(CONTRACT)
+    check_release(RELEASE, g0_test.CONTRACT_KEY, sha, g0_test.GATE)
     with pytest.raises(ValueError, match="does not open"):
-        check_release(RELEASE, g0_test.CONTRACT_KEY, sha, g0_test.GATE)
-    release["execution_gates"][g0_test.GATE] = True
-    opened = tmp_path / "release.yaml"
-    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
-    check_release(opened, g0_test.CONTRACT_KEY, sha, g0_test.GATE)
+        check_release(RELEASE, g0_test.CONTRACT_KEY, sha, "final_fits_enabled")
+    release["execution_gates"][g0_test.GATE] = False
+    closed = tmp_path / "release.yaml"
+    closed.write_text(yaml.safe_dump(release), encoding="utf-8")
     with pytest.raises(ValueError, match="does not open"):
-        check_release(opened, g0_test.CONTRACT_KEY, sha, "final_fits_enabled")
+        check_release(closed, g0_test.CONTRACT_KEY, sha, g0_test.GATE)

@@ -1,5 +1,5 @@
 # Test-evaluation release for configs/g1_local_cnnprom_table2_ecoli_v1.yaml (G1, the published CNNProm,
-# configuration table2_ecoli; final fits R-299, R-302). DRAFT: every gate is closed. Once authorized it opens
+# configuration table2_ecoli; final fits R-299, R-302). AUTHORIZED by the owner on 2026-12-08 (R-844); it opens
 # only external_test_enabled of that contract, through scripts/run_g1_test.py test --contract
 # configs/g1_local_cnnprom_table2_ecoli_v1.yaml --release <this file> --output-dir outputs/g1_local_v1/table2_ecoli.
 # capsprom.recon_global.check_release refuses it while the gate below is false, and refuses any
@@ -10,9 +10,11 @@
 release:
   name: g1-local-cnnprom-table2_ecoli-v1-test-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorized_by: project_owner
   drafted_on: '2026-12-08'
-  research_log: R-302, R-842, R-843
+  research_log: R-302, R-842, R-843, R-844
 
 scope:
   execution_contract: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
@@ -55,7 +57,7 @@ scope:
   device: cuda
   run_folder: /mnt/nupeb/dprom/g1_local_v1 (the G1 inner and final-fit run folder)
   output: outputs/g1_local_v1/table2_ecoli/test inside the run folder
-  start_condition: no other job computes on the RTX 3060 (a job the owner freezes for it counts as not computing, R-840); the plan state still hashes to final_fit_plan_sha256
+  start_condition: no other job computes on the RTX 3060; by the owner's decision of 2026-12-08 (R-844) the SparseCapsProm search is frozen (SIGSTOP) for the three G1 test runs and resumed (SIGCONT) after them, as in R-840; the plan state still hashes to final_fit_plan_sha256
   estimated_gpu_hours: well under 1, rough (inference only)
 
 not_in_scope:
@@ -68,7 +70,7 @@ not_in_scope:
   selection: no model, epoch, threshold, or feature is chosen or changed from these scores (selection_use_of_test_results forbidden)
 
 blockers:
-  - the owner's authorization of this release
+  - met (R-844) - the owner's authorization of this release ("G1 em bioserver03. Pode pausar a outra execução")
   - the test panels sent to the run folder after authorization (transfer below)
 
 transfer:
@@ -91,4 +93,4 @@ operations:
 execution_gates:
   canonical_jobs_enabled: false
   final_fits_enabled: false
-  external_test_enabled: false
+  external_test_enabled: true
