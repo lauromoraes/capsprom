@@ -25,20 +25,44 @@ remains challenging. Datasets differ in sequence length, transcription start
 site annotation, organism group, negative-sample construction, and class balance.
 These differences motivate a reproducible experimental protocol in which preprocessing, feature construction, model comparison, and reporting are specified explicitly.
 
+The problem is also one of measurement. The released partitions of the 26
+CDBProm, CNNProm, and GraphPro datasets shared sequences between training and
+test, about half of the historical Bhandari test rows occurred as sequences in
+training, and a file distributed as a plant promoter set holds mouse sequences
+(Chapters~\ref{chap:materials-methods} and~\ref{chap:discussion}). Scores
+measured on such data cannot separate what a model learns from what it
+recalls, so a comparison of architectures needs a benchmark whose integrity is
+verified before any model is compared on it.
+
 \section{Hypothesis}\label{sec:intro-hypothesis}
 
 The central hypothesis of this thesis is that a capsule network tuned for each
 dataset, the tuned CapsProm, predicts promoters more accurately than the
-convolutional network CNNProm under the same protocol. Accuracy is measured by
-the Matthews correlation coefficient (MCC) on held-out test sets and compared
+published convolutional network CNNProm when both are trained on the target
+dataset under the same protocol (Experiment~2). Accuracy is measured by the
+Matthews correlation coefficient (MCC) on held-out test sets and compared
 across dependency clusters of related datasets
-(Chapter~\ref{chap:experimental-protocol}). The hypothesis is tested in two
-settings: training on the target dataset alone (Experiment~2) and
-pre-training on other organisms followed by fine-tuning on the target
-(Experiment~9). A secondary hypothesis attributes any advantage to the capsule
-layers rather than to the convolutional layers that precede them, by comparing
-the tuned CapsProm with a convolutional network of matched parameter count
-(Experiment~3).
+(Chapter~\ref{chap:experimental-protocol}). This hypothesis was fixed before
+any test set was read, and it is reported as declared.
+
+The hypothesis compares a model selected by a search with a published
+architecture used as released. A confirmation would therefore show that the
+tuned CapsProm is a stronger promoter predictor than the published reference;
+it would not show that the capsule layers are the reason. That attribution is
+the question of the secondary hypothesis: the tuned CapsProm outperforms a
+convolutional network with the same convolutional stem and a matched parameter
+count (Experiment~3). On the inner validation folds, dynamic routing in the
+tuned CapsProm stays close to uniform coupling and performs like uniform
+routing (Experiment~5), which makes this attribution an open question rather
+than an expectation, and the thesis treats it as such.
+
+The full protocol of Chapter~\ref{chap:experimental-protocol} also declares a
+transfer setting, in which both models are pre-trained on other organisms and
+fine-tuned on the target (Experiment~9). Its cost places it outside the present
+version, and no transfer result has been produced. The primary family keeps
+both contrasts as declared, so until Experiment~9 is run, Experiment~2 is read
+at the stricter Holm level of 0.025, which stays valid whatever the outcome of
+Experiment~9.
 
 The fourteen experiments of the thesis, listed in
 Table~\ref{tab:protocol-experiments}, answer five research questions:
@@ -56,22 +80,28 @@ Table~\ref{tab:protocol-experiments}, answer five research questions:
     \item How do later capsule variants and a fine-tuned DNA language model
     compare with the tuned CapsProm (Experiment~14)?
 \end{enumerate}
+This version answers the first question on held-out test sets, except for
+Experiment~3, and the second on the inner validation folds only, as
+exploratory evidence. Questions three to five keep their protocol in
+Chapter~\ref{chap:experimental-protocol} and are part of the future work of
+Section~\ref{sec:conclusion-future-work}.
 
 \section{Objectives}\label{sec:intro-objectives}
 
-The general objective is to develop, evaluate, and document reproducible machine
-learning approaches for promoter prediction in DNA sequences, with emphasis on
-CapsProm-derived architectures.
+The general objective is to establish a leakage-controlled benchmark for
+promoter prediction and to use it to evaluate whether capsule networks derived
+from CapsProm predict promoters better than classical and convolutional
+models, and why.
 
 The specific objectives are:
 
 \begin{enumerate}
-    \item Define a reproducible preprocessing and validation protocol for the active promoter datasets.
-    \item Evaluate multiple DNA sequence representations, including one-hot, k-mer, and physicochemical encodings (Experiments~6 and~7).
-    \item Reproduce and organize baseline experiments under a unified protocol (Experiments~1 and~2).
-    \item Develop and evaluate capsule-based architectures for promoter prediction (Experiments~2 to~5).
-    \item Assess generalization across organisms, studies, and window lengths (Experiments~9 to~13).
-    \item Evaluate attention-based and sparse capsule variants (Experiment~14) and characterize, by substitution sensitivity, which window positions drive each model's predictions (Experiment~8).
+    \item Build and audit a benchmark of prokaryotic promoter datasets whose provenance, partitions, and dependency clusters are verified before any model comparison, and document how the inherited datasets inflate measured performance.
+    \item Reproduce the classical baselines and the published CNNProm under a unified protocol (Experiments~1 and~2).
+    \item Tune CapsProm per dataset and compare it with these references on held-out test sets (Experiments~2 and~4).
+    \item Test whether the capsule layers, rather than the convolutional stem, account for any advantage (Experiments~3 and~5).
+    \item Characterize which representations, inputs, and capsule variants change performance, as exploratory evidence (Experiments~6, 7, and~14).
+    \item Define the protocols for generalization across organisms, studies, and window lengths, and for positional sensitivity (Experiments~8 to~13).
 \end{enumerate}
 
 \section{Thesis Organization}\label{sec:intro-organization}
