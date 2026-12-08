@@ -2333,7 +2333,7 @@
       "job_id": "frozen-encoder-capsule-head-pilot-v1",
       "launcher": "nohup_setsid",
       "log_path": "logs/run.log",
-      "notes": "R-807, R-808, R-810, R-820, R-821, R-823. Frozen-encoder capsule head pilot: frozen DNABERT-6 (revision c56e67ea...) token embeddings, then linear_probe, cnn_head and capsule_head on the recon pilot trio, seeds 42 to 44, train folds 1 to 4, score fold 0; 27 fits, no test file. Contract 930d4c90... (0.1.0), release eda0eb8d... (authorized R-821, \"Authorize it\"). Code dc88aaa sent as an LF git archive, 1,392 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). The six trio files copied on the host from the residual pilot v2 run folder and matched to the materialization record (logs/data_SHA256SUMS). Encoder read from the host's Hugging Face cache, five files matched to register 6.1. Dry check passed (logs/dry_check.py 88689e62..., logs/dry_check.txt): contract, release and data accepted, extract and run refused without a release, head parameter counts 769 / 2,033,921 / 2,048,256, two GPU encoder passes over 256 synthetic windows bit-identical, one training step per head at batch 32 peaking at 71 / 111 / 117 MiB of 8,192. Started directly (GPU free) by setsid nohup.",
+      "notes": "R-807, R-808, R-810, R-820, R-821, R-823, R-845. Frozen-encoder capsule head pilot: frozen DNABERT-6 (revision c56e67ea...) token embeddings, then linear_probe, cnn_head and capsule_head on the recon pilot trio, seeds 42 to 44, train folds 1 to 4, score fold 0; 27 fits, no test file. Contract 930d4c90... (0.1.0), release eda0eb8d... (authorized R-821, \"Authorize it\"). Code dc88aaa sent as an LF git archive, 1,392 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT). The six trio files copied on the host from the residual pilot v2 run folder and matched to the materialization record (logs/data_SHA256SUMS). Encoder read from the host's Hugging Face cache, five files matched to register 6.1. Dry check passed (logs/dry_check.py 88689e62..., logs/dry_check.txt): contract, release and data accepted, extract and run refused without a release, head parameter counts 769 / 2,033,921 / 2,048,256, two GPU encoder passes over 256 synthetic windows bit-identical, one training step per head at batch 32 peaking at 71 / 111 / 117 MiB of 8,192. Started directly (GPU free) by setsid nohup. Ended 2026-12-07T23:30:52Z, exit 0, 27 of 27 fits. diagnose and readout ran on the host CPU (readout/diagnose.json, readout/readout.json; R2 from the host's primary-scale b0 plans, hashes equal to the workstation snapshot). 43 files returned to outputs/remote_snapshots/frozen_encoder_capsule_head_pilot_v1/ (readout/returned.sha256 af5772e4...). Readout R-845: R3 passes, R1 'capsules add something' but the cnn_head control did not train, so the gap is not read as a capsule effect; R2 within 0.043 of one-hot b0. Caches, checkpoints and trio copies stay on the host until the owner decides.",
       "remote_process_id": 17502,
       "result_paths": [
         "outputs/frozen_encoder_capsule_head_pilot_v1/plan_state.json",
@@ -2346,10 +2346,13 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-07T23:14:35Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/home/lauro/capsprom_runs/frozen_encoder_capsule_head_pilot_v1",
       "code_commit": "dc88aaa",
-      "last_checked_at_utc": "2026-12-07T23:15:00Z"
+      "last_checked_at_utc": "2026-12-08T17:45:00Z",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-07T23:30:52Z",
+      "integrity_status": "27_of_27_fits_and_43_returned_files_sha256_matched"
     },
     {
       "command": "./run_s3r.sh (sha256 037b57ce...): PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_dimension_readout.py prepare --config configs/sparse_capsprom_search_readout_v1.yaml (once), then CUBLAS_WORKSPACE_CONFIG=:4096:8 ... run --config configs/sparse_capsprom_search_readout_v1.yaml --release configs/sparse_capsprom_search_readout_v1_release_v1.yaml --device cuda; after a zero exit, decide and norms --device cuda on the host",

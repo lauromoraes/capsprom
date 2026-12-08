@@ -19230,3 +19230,28 @@ The contract's pending list keeps only the bounded release.
 - **G0.** The G0 test release is authorized and opens only `test_evaluation_enabled` of `configs/g0_local_grid_v2.yaml`. By the owner's release, all 36 datasets are scored on bioserver04 (CPU, environment `/mnt/data/dprom/envs/capsprom-py313`, versions equal to the final fits), and the CNNProm E. coli test panel of the materialization record may go to bioserver04 for this release. This is an exception to the rule that keeps RegulonDB-derived rows off bioserver04 (only the six files of R-415 were allowed); no acquired RegulonDB file goes there.
 - **Tests.** The release tests now check the authorized state: each release opens only its test gate, and a copy with the gate closed is refused (12 passed).
 - **State.** No dataset, split, lock, or other gate changed. No test partition was read yet.
+
+## R-845 · 2026-12-08 · Frozen-encoder capsule head pilot: readout, R1 passes but the CNN control did not train
+
+- **Request (project owner, 2026-12-08, "Yes, read it out").** The return, diagnose and readout of the run started in R-823.
+- **Run.** It ended on 2026-12-07 at 23:30:52Z with exit 0, 16 minutes after the start: three caches, 27 of 27 fits completed, none failed, no traceback.
+  - diagnose and readout ran on the host CPU (`readout/diagnose.json`, `readout/readout.json`).
+  - R2 read the b0 plans of the primary-scale pilot in its homegpu01 run folder. Their three SHA-256 values match the workstation snapshot.
+  - 43 files were returned to `outputs/remote_snapshots/frozen_encoder_capsule_head_pilot_v1/` and verified against `readout/returned.sha256` (af5772e4…). Caches and checkpoints stay on the host.
+- **Seed means, fold-0 validation MCC (C. pneumoniae, S. Typhimurium, P. putida).**
+  - `linear_probe`: 0.195, 0.392, 0.160.
+  - `cnn_head`: 0.244, 0.277, 0.062.
+  - `capsule_head`: 0.600, 0.799, 0.363.
+- **Rules as fixed in the contract.**
+  - **R3 passes:** `capsule_head` beats the probe on 3 of 3 datasets, `cnn_head` on 1.
+  - **R1 gives "capsules add something":** capsule minus CNN is +0.356, +0.521 and +0.301, and the capsule head has no extra collapses.
+  - **R4:** `cnn_head` collapses in 2 of 3 P. putida fits; the other arms never collapse.
+  - **R2 (descriptive), `capsule_head` minus one-hot b0:** −0.011, −0.041 and +0.011 against s20; +0.029, −0.043 and +0.011 against s47.
+- **Reading.** R1 passes, but its margin does not measure what capsules add. The CNN control did not train:
+  - On C. pneumoniae and S. Typhimurium, its first-epoch training loss is above ln 2 (1.05, 0.88). It then goes to zero, while the validation loss rises from the first epoch (0.69 to 2.7; 0.88 to 2.95).
+  - On P. putida, the seed 42 fit stays at loss 0.693 for all 50 epochs.
+  - The capsule diagnostics show a median pre-squash norm of primary capsules of 34 to 106 and no saturated class capsule. The token embeddings therefore have large magnitudes. The squash bounds them before routing, and the CNN head, with ReLU, max pooling and two dense layers at the shared rate 0.002, has no such bound.
+  - The likeliest account of the gap is that this normalization, and not routing, is what separates the two heads. The pilot cannot separate the two.
+  - R2 shows that the frozen DNABERT-6 with a capsule head reaches roughly the one-hot b0 level (within ±0.043) and does not exceed it.
+- **Outcome.** Exploratory, nothing selected. The question the pilot asked (do capsules add over a CNN of the same size on frozen embeddings?) stays open, because its control failed. The frozen encoder showed no gain over one-hot CapsProm on the trio. Any follow-up (for example, a CNN control with a bounded input or a lower rate) needs a new contract and the owner's decision.
+- **State.** No dataset, split or contract changed. No test partition was read. Registry `frozen-encoder-capsule-head-pilot-v1`, status `completed`. The caches (about 3.1 GB), the checkpoints and the trio copies stay on homegpu01 until the owner decides.
