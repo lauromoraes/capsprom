@@ -13,7 +13,8 @@ It contributes the local comparison of the tuned CapsProm with CNNProm and the
 classical baselines on held-out test sets: on the 30 primary datasets, in 24
 dependency clusters, the tuned CapsProm exceeded CNNProm by a median of 0.033
 MCC per cluster (Experiment~2) and the best classical baseline by 0.327
-(Experiment~4), in every cluster, both confirmed at their declared levels. It
+(Experiment~4), in every cluster, and its own parameter-matched CNN by 0.017
+in 21 of 24 clusters (Experiment~3), each confirmed at its declared level. It
 also contributes a preregistered protocol for the experiments this version
 leaves out. On the data side, it contributes a procedure for verifying the
 identity of released benchmarks from evidence independent of their names, and
@@ -31,10 +32,11 @@ only. The Bhandari collections provide promoter sequences only, and their
 shuffled negatives cannot replace evaluation against genomic non-promoters. The
 capsule-model
 evidence of this version is limited to the local comparisons on the held-out
-test sets (Experiments~2 and~4) and to inner-fold evidence on routing,
+test sets (Experiments~2 to~4) and to inner-fold evidence on routing,
 representation, inputs, and later variants (Experiments~5 to~7 and~14).
-Whether the capsule layers, rather than the convolutional stem, account for
-any advantage (Experiment~3) is not answered here, and cross-organism
+The advantage of the capsule layers over a matched dense head
+(Experiment~3) was measured with configurations searched for the capsule
+network, which favours it, and does not come from dynamic routing. Cross-organism
 transfer, cross-study scoring, and the 251-bp windows (Experiments~9 to~13)
 remain to be run; every dataset they use is split by homology partitioning.
 The exact-identity correction and Hamming-distance sensitivity audit are
@@ -49,10 +51,12 @@ curation contribution.
 
 The fourteen experiments of Table~\ref{tab:protocol-experiments} bound the
 conclusions of this thesis. The first work is to run the experiments that this
-version leaves out: the parameter-matched comparison of Experiment~3, which
-decides whether the capsule layers matter, the transfer and generalization
+version leaves out: the transfer and generalization
 experiments (Experiments~9 to~12), the 251-bp windows (Experiment~13), and the
-substitution sensitivity (Experiment~8). Work beyond them includes evaluation on sources
+substitution sensitivity (Experiment~8). A search of the matched CNN's own
+configuration would remove the tuning advantage from Experiment~3, and ablations
+of the squash and of the vector grouping would locate what the capsule layers
+contribute. Work beyond them includes evaluation on sources
 excluded from the eligible scope, such as GraphPro, once their label semantics
 can be verified; homology auditing beyond the near-duplicate threshold used
 here; confirmatory tests of the exploratory comparisons of Experiments~13

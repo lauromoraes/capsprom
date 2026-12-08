@@ -10,9 +10,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(".")
-contract = yaml.safe_load((ROOT / "configs/confirmatory_contrasts_v1.yaml").read_text())
+contract = yaml.safe_load((ROOT / "configs/confirmatory_contrasts_v2.yaml").read_text())  # v1 inputs plus the matched CNN
 inputs = {k: json.loads((ROOT / v["path"]).read_text()) for k, v in contract["inputs"].items()}
-contrast = json.loads((ROOT / contract["output"]).read_text())["contrasts"]
+contrast = json.loads((ROOT / "outputs/confirmatory_contrasts_v1/report.json").read_text())["contrasts"]
 training = yaml.safe_load((ROOT / "configs/prokaryotic_orig_common_training_v2.yaml").read_text())
 
 SOURCE = {"cdbprom": "CDBProm", "cnnprom": "CNNProm", "ipro": "iPro-MP"}
@@ -55,13 +55,14 @@ for entry in training["data"]["established"]["datasets"]:
     c = entry["collection_id"]
     src = f"iPro-MP {c.split('-')[2]}" if c.startswith("ipro") else SOURCE[c.split("-")[0]]
     rows.append((src, organism(entry["collection_id"]),
-                 lr, xgb, "LR" if best == "logistic_regression" else "XGB", g1_mcc(d), g3["mcc"],
+                 lr, xgb, "LR" if best == "logistic_regression" else "XGB", g1_mcc(d),
+                 inputs["g2a"]["datasets"][d]["strategies"]["A"]["seed_median"]["mcc"], g3["mcc"],
                  contrast["e3"]["dataset_effects"][d], contrast["e5"]["dataset_effects"][d]))  # fmt: skip
 
 lines = []
-for src, org, lr, xgb, best, g1, g3, e3, e5 in rows:
+for src, org, lr, xgb, best, g1, g2a, g3, e3, e5 in rows:
     lr_s, xgb_s = (rf"\textbf{{{v:.3f}}}" if tag == best else f"{v:.3f}" for v, tag in ((lr, "LR"), (xgb, "XGB")))
-    lines.append(f"{src} & {org} & {lr_s} & {xgb_s} & {g1:.3f} & {g3:.3f} & ${e3:+.3f}$ & ${e5:+.3f}$ \\\\")
+    lines.append(f"{src} & {org} & {lr_s} & {xgb_s} & {g1:.3f} & {g2a:.3f} & {g3:.3f} & ${e3:+.3f}$ & ${e5:+.3f}$ \\\\")
 
 print("\n".join(lines))
 

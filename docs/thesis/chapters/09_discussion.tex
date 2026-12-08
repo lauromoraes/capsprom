@@ -17,14 +17,22 @@ limits what it means in practice: a per-dataset search over a capsule
 architecture buys a few hundredths of MCC over a fixed convolutional network
 that is trained with the same data, seeds, and selection rules.
 
-The result does not say which part of the tuned CapsProm produces the
-advantage. The tuned models differ from CNNProm in their stem, their search over
+The tuned models differ from CNNProm in their stem, their search over
 hyperparameters, and their capsule layers at once. The parameter-matched CNN of
-Experiment~3 keeps the stem and the search and removes the capsules; until it is
-read, the advantage cannot be attributed to the capsule layers. The near-uniform
-routing observed on the inner folds of Experiment~5 makes that attribution less
-likely than the hypothesis assumed, which is why Experiment~3 is stated as an
-open question in Chapter~\ref{chap:introduction}.
+Experiment~3 keeps the stem, the search, and the training, and replaces only the
+capsule layers; the tuned CapsProm exceeded it by a median of 0.017 MCC per
+cluster, in 21 of 24 clusters, so about half of the advantage over CNNProm
+remains when only the capsule layers differ. The secondary hypothesis is
+therefore supported, with two limits. The configurations were searched for the
+capsule network and inherited by the matched CNN, so part of the remaining
+advantage may reflect tuning. And the remaining advantage cannot come from
+dynamic routing, which stayed near uniform and performed like uniform routing
+on the inner folds (Experiment~5). What the capsule layers contribute is more
+likely their structure: the grouping of features into vectors, the squash that
+bounds their length, and the class capsules whose length is the score. The
+frozen-encoder study of Experiment~14, in which a bounded capsule head trained
+where an unbounded convolutional head did not, points the same way, but this
+thesis does not separate these parts.
 
 The classical baselines were far weaker than both neural models (Experiments~1
 and~4): the gain of the tuned CapsProm over the classical baseline chosen on
