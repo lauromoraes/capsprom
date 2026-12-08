@@ -19064,7 +19064,7 @@ The contract's pending list keeps only the bounded release.
   | *E. coli* σ70 | +0.0211 | 61,939 / 171,378 (0.36) | holds |
   | *P. putida* | +0.0164 | 63,318 / 86,848 (0.73) | holds |
 
-  Screen summary: **positive** (parsimony in three of three, no median below −0.01). Sensitivity on seeds 43 and 44: +0.0100, +0.0166, +0.0178, also positive. D is above E at every seed of *E. coli* and *P. putida*; on *C. pneumoniae* the difference is under 0.01 at each seed.
+  Screen summary: **positive** (parsimony in three of three, no median below −0.01). Sensitivity on seeds 43 and 44: +0.0100, +0.0166, +0.0178, also positive. D is above E at every seed of *E. coli* and *P. putida*; on *C. pneumoniae* the per-seed differences are +0.007, +0.010, and +0.010.
 - **Seed 42 checks (R5).** E reproduces its T0 search ledger exactly on its own host (largest fold difference 0.0). D differs from its homegpu01 ledger by up to 0.014 (*C. pneumoniae*), 0.013 (*E. coli*), 0.001 (*P. putida*), the cross-host size of R-462; the paired contrast shares one host.
 - **Degenerate fits (M-20f).** None: rate 0 for both arms on every dataset in the refit (15 fits each), and 0 in every (d_in, d_out) cell of the stage 3 search ledgers.
 - **Descriptive.** Class-capsule lengths at the best checkpoints match between arms (medians 0.18 to 0.86), with at most 4% of lengths above 0.95. On *P. putida* most fold jobs of both arms run to the 50-epoch cap with best epochs in the 40s, and the D lock's learning rate sits at the lower bound (1.019e-4): its MCC there is a lower bound of what the lock could reach.

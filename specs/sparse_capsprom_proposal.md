@@ -537,7 +537,9 @@ Each stage needs its own contract and an owner release. Test partitions are neve
      capsule-dimension search, d_in 4 to 16 and d_out 16 or 32, against that search's lock.
    - Searched on homegpu01 (R-764); its rule-B locks are recorded (R-783, R-793), and the
      readout that refits both locks is drafted as `configs/sparse_capsprom_search_readout_v1.yaml`
-     (R-793, R-795).
+     (R-793, R-795). Run on bioserver03 (R-827); screen positive: the T3 lock keeps or exceeds
+     the T0 lock (median D − E +0.010, +0.021, +0.016) with 0.10 to 0.73 of its parameters, no
+     degenerate fit; exploratory, no promotion (R-828).
 4. **Optional robustness check.** Read the stage 2 models on validation windows shifted
    with real flanking sequence, not random fill. A content model should degrade less than a
    positional mask. This needs sequence context beyond the 81-nt windows and a data-policy
