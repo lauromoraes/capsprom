@@ -1,0 +1,24 @@
+# Release for configs/confirmatory_contrasts_v2.yaml: E4 (thesis Exp 3, G3 refit v3 against its
+# D3 parameter-matched CNN G2a, alpha 0.05/3).
+# Authorized (R-859). It opens only confirmatory_ranking_enabled of that contract, through
+# scripts/run_confirmatory_contrasts.py --release <this file>; capsprom.recon_global.check_release
+# refuses it for another contract or with another gate open.
+release:
+  name: confirmatory-contrasts-v2-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorization_source: explicit_owner_instruction "Autorizo" to the question whether to authorize the release of the Exp 3 contrast (configs/confirmatory_contrasts_v2.yaml), read at 0.05/3 under the gate opened in R-855, with the G2a test report pinned by hash once returned (R-859)
+  research_log: R-850, R-855, R-858, R-859
+
+scope:
+  contract_sha256: 1d04f3e9e831d0f015b966cee5dd27801786f728b1ad554dee6fa394e4754717
+  protocol_execution: configs/evaluation_protocol_v6_execution_v3.yaml
+  protocol_execution_sha256: 7058f15763248d18b07f2366c84b12ac22b2b0a083a0763806d31f64a950f206
+  inputs: the seven returned test and grid reports pinned by the contract; aggregate metrics only, no data rows
+  host: bioserver04 (CPU), environment capsprom-py313, scratch folder; the report returns to this workstation
+  command: PYTHONPATH=src python scripts/run_confirmatory_contrasts.py --contract configs/confirmatory_contrasts_v2.yaml --release configs/confirmatory_contrasts_v2_release_v1.yaml
+  selection_use: forbidden
+
+execution_gates:
+  confirmatory_ranking_enabled: true

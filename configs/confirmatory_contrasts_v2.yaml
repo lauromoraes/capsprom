@@ -1,0 +1,58 @@
+# Successor of configs/confirmatory_contrasts_v1.yaml (R-855) for E4 (thesis Exp 3): G3 refit v3
+# against its D3 parameter-matched CNN (G2a, R-850), secondary family, read at 0.05/3 as fixed in
+# the G2a contract (E7 not run; Bonferroni, which Holm always rejects). E3 and E5 are in v1 and
+# are not recomputed here. Same unit, statistics, seeds, and pins as v1; the G2a test report is
+# added. Nothing read here feeds a lock, epoch, threshold, feature, or model choice.
+contract:
+  name: capsprom-confirmatory-contrasts-v2
+  version: 2.0.0
+  status: approved
+  approved_on: '2026-12-08'
+  approved_by: project_owner
+  research_log: R-850, R-855, R-858, R-859
+
+inherits:
+  protocol: {path: configs/evaluation_protocol_v6.yaml, sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4}
+  protocol_execution: {path: configs/evaluation_protocol_v6_execution_v3.yaml, sha256: 7058f15763248d18b07f2366c84b12ac22b2b0a083a0763806d31f64a950f206}
+  training_contract: {path: configs/prokaryotic_orig_common_training_v2.yaml, sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94}
+  dependency_manifest: {path: configs/dataset_dependency_manifest_v5.yaml, sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15}
+
+inputs:  # returned test reports, local snapshots; paths relative to the repository root
+  g3_v3: {path: outputs/remote_snapshots/capsprom_g3_local_final_v3/test_return/outputs/capsprom_g3_local_final_v3/test/test_report.json, sha256: 3c00408beb20fcf1fc814725096bae906f3dcf10d961302c047905b30a622fbe}
+  g1_usual: {path: outputs/remote_snapshots/g1_local_v1/test_return/outputs/g1_local_v1/usual/test/test_report.json, sha256: 252bac4b6ad2f1ccd51939c47501fa57682bd1cf1a4864628007d3928d40be5c}
+  g1_table2_ecoli: {path: outputs/remote_snapshots/g1_local_v1/test_return/outputs/g1_local_v1/table2_ecoli/test/test_report.json, sha256: 9c9eea7b78e17fe2a28a7f1d3f756392a3201c1e64685a3c8b72f883f80ea068}
+  g1_table2_bacillus: {path: outputs/remote_snapshots/g1_local_v1/test_return/outputs/g1_local_v1/table2_bacillus/test/test_report.json, sha256: 363c7b870f068449db8e84f1487b8de942cedb69de4317fc1938a973d5421d67}
+  g0_test: {path: outputs/remote_snapshots/g0_local_grid_v2/test_return/test_report.json, sha256: 4b9a8f6dd2630e3b712b3ee2114bfe8e2a0a2497898189a1917ebc92188af200}
+  g2a: {path: outputs/remote_snapshots/capsprom_g2a_local_final_v1/test_return/test_report.json, sha256: 2fa7f4ed8bc83c3e2739912369785ad989b17fbd39e05a290fe0219c2517e31a}
+  g0_grid: {path: outputs/remote_snapshots/g0_local_grid_v2/outputs/grid/report.json, sha256: 1c36695e6327dd65106042386805321cf75e2f6a5f1828cfae91ab40c14309d9}
+
+models:
+  g3_v3: {kind: stochastic, reports: [g3_v3]}
+  # G1 primary: CNNProm Table 2 settings on its own two datasets, usual settings elsewhere (later reports override)
+  g1: {kind: stochastic, reports: [g1_usual, g1_table2_ecoli, g1_table2_bacillus]}
+  # logistic regression is deterministic (seed 42) and is subtracted from every G3 seed; XGBoost pairs by seed
+  g2a: {kind: stochastic, reports: [g2a]}
+  g0_best: {kind: g0_best_member, test_report: g0_test, grid_report: g0_grid}
+
+seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+metric: test MCC at threshold 0.5, final-fit strategy A
+
+contrasts:
+  e4:
+    experiment: E4
+    thesis_experiment: Exp 3
+    family: secondary (Bonferroni over E4, E5, E7 as declared; E7 not run)
+    model_a: g3_v3
+    model_b: g2a
+    alpha: 0.016666666666666666
+
+uncertainty:
+  minimum_clusters: 10
+  confidence: 0.95
+  resamples: 10000
+  seed: 20260715
+
+output: outputs/confirmatory_contrasts_v2/report.json
+
+execution_gates:
+  confirmatory_ranking_enabled: false
