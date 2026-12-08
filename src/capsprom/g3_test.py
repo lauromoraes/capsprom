@@ -36,8 +36,9 @@ GATE = "test_evaluation_enabled"
 STRATEGIES = ("A", "C")
 COLUMNS = ("record_id", "sequence", "label", "group", "negative_family")
 PREDICTION_COLUMNS = ["record_id", "group", "negative_family", "label", "y_score", "y_pred"]
-# checkpoint path, lock config, seed, sequences -> positive scores (relative capsule score)
-Predict = Callable[[Path, Mapping[str, Any], int, Sequence[str]], np.ndarray]
+# checkpoint path, lock config, seed, sequences -> positive scores (relative capsule score),
+# or (positive scores, decisions)
+Predict = Callable[[Path, Mapping[str, Any], int, Sequence[str]], Any]
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -62,6 +63,7 @@ class TestStage:
     rule_ii_expected: Mapping[str, tuple[int, int]] = field(default_factory=dict)
     tracking_uri: str | None = None  # one MLflow run per scored job when set
     experiment: str = "capsprom-g3-local-final-v1-test"  # the MLflow experiment, <contract name>-test
+    model: str = "capsprom"  # the capsprom.model tag of the MLflow runs
 
     @property
     def output_dir(self) -> Path:
@@ -282,11 +284,16 @@ def run_test_scoring(stage: TestStage, predict: Predict, *, max_jobs: int | None
                     plan["test_partitions_read"] = True
             panel = panels[dataset]
             config = stage.locks[dataset]["config"]
-            scores = np.mean([np.asarray(predict(path, config, seed, panel["sequence"]), dtype=float)
-                              for path, _ in checkpoints], axis=0)  # fmt: skip
+            outputs = [predict(path, config, seed, panel["sequence"]) for path, _ in checkpoints]
+            # a predictor may return (scores, decisions) when its decision is not the score above 0.5
+            # exactly (the CNNProm argmax, G1); the mean of several checkpoints is always decided on the score
+            given = outputs[0][1] if len(outputs) == 1 and isinstance(outputs[0], tuple) else None
+            scores = np.mean([np.asarray(o[0] if isinstance(o, tuple) else o, dtype=float) for o in outputs], axis=0)
             if scores.shape != (len(panel["label"]),) or not np.all(np.isfinite(scores)):
                 raise ValueError("predict returned scores of the wrong shape or non-finite values")
-            decisions = decide(scores)
+            decisions = decide(scores) if given is None else np.asarray(given, dtype=int)
+            if decisions.shape != scores.shape:
+                raise ValueError("predict returned decisions of the wrong shape")
             out = stage.output_dir / "predictions" / dataset / f"seed-{seed}-{strategy}.csv"
             predictions_sha256 = _write_predictions(out, panel, scores, decisions)
         except Exception as exc:
@@ -359,7 +366,7 @@ def _log_mlflow(stage: TestStage, job: Mapping[str, Any]) -> str | None:
     key = f"{job['dataset']}/seed-{job['seed']}/{job['strategy']}/test"
     run_id = _get_or_create_mlflow_run(
         client, experiment_id, run_name=key, identity_tag="capsprom.fit_key", identity_value=key,
-        extra_tags={"capsprom.model": "capsprom", "capsprom.run_role": "test_scoring",
+        extra_tags={"capsprom.model": stage.model, "capsprom.run_role": "test_scoring",
                     "capsprom.final_contract_sha256": stage.contract_sha256,
                     "capsprom.release_sha256": stage.release_sha256},
     )  # fmt: skip

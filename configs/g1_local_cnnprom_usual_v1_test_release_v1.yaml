@@ -1,0 +1,129 @@
+# Test-evaluation release for configs/g1_local_cnnprom_usual_v1.yaml (G1, the published CNNProm,
+# configuration usual; final fits R-299, R-302). DRAFT: every gate is closed. Once authorized it opens
+# only external_test_enabled of that contract, through scripts/run_g1_test.py test --contract
+# configs/g1_local_cnnprom_usual_v1.yaml --release <this file> --output-dir outputs/g1_local_v1/usual.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses any
+# release that opens another gate as well.
+# Scope: as the G3 refit v3 test release (configs/capsprom_g3_local_final_v3_test_release_v1.yaml,
+# R-840, R-842), for the G1 models: strategy A and sensitivity C with the same scoring, prediction
+# files, report, and rule (ii) sensitivity (capsprom.g1_test reuses capsprom.g3_test).
+release:
+  name: g1-local-cnnprom-usual-v1-test-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-08'
+  research_log: R-302, R-842, R-843
+
+scope:
+  execution_contract: configs/g1_local_cnnprom_usual_v1.yaml
+  execution_contract_sha256: c78f03dc30f4348486ef806eacfcc2e816fa58ca93dc206e67c77b80fb320891
+  configuration_label: cnnprom_usual
+  role: coverage_rule_c1 on the 34 CDBProm and iPro-MP datasets; sensitivity_s1 on the 2 CNNProm datasets
+  final_fit_plan_sha256: 7547d91df0a5a35cae674243efc9bd06380ecc8a872c11a48ecd47bc8bfe269a  # outputs/g1_local_v1/usual/plan_state.json on the host, returned in R-299/R-302
+  fold_checkpoint_manifest: manifests/provenance/g1_local_v1_fold_checkpoints/usual.json
+  fold_checkpoint_manifest_sha256: 60566a3acd74a3e9cae95442a6a01218be84087d54cb409bb00124d03d3b8ed1  # the 1800 inner-fold best checkpoints, hashed on the host before any test file was there
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v2.yaml
+  evaluation_protocol_execution_sha256: 32d31d9f82d0b5c759c47041d73eb922b73cad74364f31170034b7a4bb784b94
+  rule_ii_audit_state: manifests/provenance/cross_dataset_neighbor_exclusion_v3_residual_audit/audit_state.json
+  rule_ii_audit_state_sha256: 15023ada47ba469cefac5fd67b91602a7b734564df0e4050df60b6024c1c2907
+  rule_ii_removed_list: outputs/rule_ii/removed_orig-common-v1.txt  # staged in the run folder from the residual-audit host folder (R-221); must hash to 4ad483a1...
+  stage: test scoring only; nothing is trained
+  dataset_ids:
+      - cdbprom-anabaena-sp.orig-common-v1
+      - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+      - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      - cdbprom-corynebacterium-glutamicum.orig-common-v1
+      - cdbprom-helicobacter-pylori.orig-common-v1
+      - cdbprom-klebisiella-pneumoniae.orig-common-v1
+      - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+      - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+      - cdbprom-salmonella-typhimurium.orig-common-v1
+      - cdbprom-streptomyces-coelicolor.orig-common-v1
+      - cdbprom-synechocistis.orig-common-v1
+      - cnnprom-bacillus-subtilis.orig-common-v1
+      - cnnprom-ecoli-sigma70.orig-common-v1
+      - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+      - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+      - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+      - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+      - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+      - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+      - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+      - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+      - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+      - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+      - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+      - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+      - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+      - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+      - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+      - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+      - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+      - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+      - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+      - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+      - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+      - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  test_panels: the test file of each dataset in the materialization record, checked by SHA-256 before the first score
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  primary: >-
+    Strategy A. The 360 final models of the plan, each checked against its checkpoint hash
+    in that plan, score every row of their dataset's test panel once.
+  sensitivity_c: >-
+    The mean positive score of the five inner-fold best checkpoints of the same seed (R-189), each
+    checked against the fold checkpoint manifest; reported beside strategy A, with no confirmatory
+    reading.
+  prediction: >-
+    capsprom.neural_training.predict_cnnprom_checkpoint, the prediction block of the contract
+    (promoter sigmoid over the sigmoid sum; decision the raw-score argmax, exact ties to class 0);
+    sensitivity C decides the mean score above 0.5
+  outputs:
+    - row predictions of every model on every test row
+    - MCC per dataset and seed, with the homology-group bootstrap interval of protocol v6
+    - the rule (ii) sensitivity (R-182, F-209) on the datasets of this contract
+    - one MLflow run per scored job (experiment g1-local-cnnprom-usual-v1-test, the G1 store)
+  maximum_scored_models: 2160 (360 final models + 1800 fold checkpoints)
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313); the G1 checkpoints are there
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/g1_local_v1 (the G1 inner and final-fit run folder)
+  output: outputs/g1_local_v1/usual/test inside the run folder
+  start_condition: no other job computes on the RTX 3060 (a job the owner freezes for it counts as not computing, R-840); the plan state still hashes to final_fit_plan_sha256
+  estimated_gpu_hours: well under 1, rough (inference only)
+
+not_in_scope:
+  e3_contrast: >-
+    The G3 against local G1 contrast reads these scores and the G3 refit v3 scores (R-842) under
+    confirmatory_ranking_enabled of the v6 execution successor, still closed; per dataset the G1
+    comparator is cnnprom_table2 on the two CNNProm datasets and cnnprom_usual on the other 34
+    (training contract v2, models.g1_cnnprom), with cnnprom_usual on the CNNProm datasets as
+    sensitivity S1.
+  selection: no model, epoch, threshold, or feature is chosen or changed from these scores (selection_use_of_test_results forbidden)
+
+blockers:
+  - the owner's authorization of this release
+  - the test panels sent to the run folder after authorization (transfer below)
+
+transfer:
+  rule: >-
+    The test files of this contract's datasets in the materialization record are sent to the run
+    folder only after authorization and verified there by SHA-256; the CNNProm E. coli test panel
+    may go to bioserver03, never an acquired RegulonDB file (R-152, R-172). The rule (ii) removal
+    list is copied on the host from the residual-audit folder into outputs/rule_ii/ and checked
+    against the audit state.
+  code: the committed tree that authorizes this release, sent as an LF git archive, verified file by file by SHA-256, and extracted beside the G1 run folder's code
+
+operations:
+  dry_check: before the launch, load_g1_test_stage on the host passes with every pin, and the command without --release is refused
+  launcher: disconnect-safe (setsid nohup), the three G1 test releases run one after another, each writing its exit code to logs/exit_code_test_usual
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g1_test.py test --contract configs/g1_local_cnnprom_usual_v1.yaml --release configs/g1_local_cnnprom_usual_v1_test_release_v1.yaml --output-dir outputs/g1_local_v1/usual --device cuda
+  failure_rule: the driver stops at the first failed score; an infrastructure failure may rerun the same score with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json, written at start
+  completion: exit code zero, every strategy-A and sensitivity-C score job completed, and test_report.json written
+
+execution_gates:
+  canonical_jobs_enabled: false
+  final_fits_enabled: false
+  external_test_enabled: false
