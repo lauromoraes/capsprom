@@ -192,3 +192,28 @@ def test_rule_ii_counts_must_match_the_audit(tmp_path):
     stage = dataclasses.replace(_stage(tmp_path), rule_ii_removed=frozenset({"d1-test-r1"}), rule_ii_expected={"d1": (0, 1)})
     with pytest.raises(ValueError, match=r"rule \(ii\) removes"):
         g3_test.run_test_scoring(stage, _predict)
+
+
+def test_rule_ii_list_lines_lose_their_dataset_prefix(tmp_path):
+    """The audit's removal list prefixes each record with its audit dataset and identity (R-221)."""
+
+    audit = tmp_path / "audit"
+    audit.mkdir()
+    removal = audit / "test_removal.csv"
+    removal.write_text("dataset,identity,test_positives,removed_positives,test_negatives,removed_negatives\n"
+                       "a_one,orig-common-v1,5,1,5,1\na_one,recon,5,0,5,0\n", encoding="utf-8")  # fmt: skip
+    listed = tmp_path / "removed.txt"
+    listed.write_text("a_one.orig-common-v1:src:rec-1\na_one.orig-common-v1:src:rec-2\n", encoding="utf-8")
+    state = audit / "audit_state.json"
+    state.write_text(json.dumps({"reports": {"test_removal.csv": {"sha256": _sha(removal)}},
+                                 "removed": {"orig-common-v1": {"sha256": _sha(listed), "records": 2}}}),
+                     encoding="utf-8")  # fmt: skip
+    scope = {"rule_ii_audit_state": "audit/audit_state.json", "rule_ii_audit_state_sha256": _sha(state),
+             "rule_ii_removed_list": "removed.txt"}  # fmt: skip
+    removed, expected = g3_test.load_rule_ii(tmp_path, scope, {"a_one": "d1"})
+    assert removed == {"src:rec-1", "src:rec-2"} and expected == {"d1": (1, 1)}
+    listed.write_text("src:rec-1\nsrc:rec-2\n", encoding="utf-8")
+    state.write_text(state.read_text(encoding="utf-8").replace(json.loads(state.read_text())["removed"]["orig-common-v1"]["sha256"], _sha(listed)), encoding="utf-8")
+    scope["rule_ii_audit_state_sha256"] = _sha(state)
+    with pytest.raises(ValueError, match="prefix"):
+        g3_test.load_rule_ii(tmp_path, scope, {"a_one": "d1"})

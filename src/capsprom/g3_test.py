@@ -177,7 +177,11 @@ def load_rule_ii(root: Path, scope: Mapping[str, Any], dataset_ids: Mapping[str,
     list_path = root / scope["rule_ii_removed_list"]
     if sha256_file(list_path) != listed["sha256"]:
         raise ValueError("the rule (ii) removal list differs from the residual audit state")
-    removed = frozenset(line for line in list_path.read_text(encoding="utf-8").splitlines() if line)
+    # each line is "<audit dataset>.orig-common-v1:<record_id>"; the panels hold the bare record_id
+    lines = [line for line in list_path.read_text(encoding="utf-8").splitlines() if line]
+    if not all(line.split(":", 1)[0].endswith(".orig-common-v1") for line in lines):
+        raise ValueError("a rule (ii) removal line lacks the orig-common-v1 dataset prefix")
+    removed = frozenset(line.split(":", 1)[1] for line in lines)
     if len(removed) != int(listed["records"]):
         raise ValueError("the rule (ii) removal list does not hold the audited record count")
     expected = {}

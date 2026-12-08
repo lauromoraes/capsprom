@@ -2436,8 +2436,11 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-08T16:16:36Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3"
+      "status": "failed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3",
+      "exit_code": 1,
+      "finished_at_utc": "2026-12-08T16:39:45Z",
+      "failure": "R-841: all 720 score jobs completed and their predictions persisted; test_report.json failed in the rule (ii) sensitivity because the removal list lines carry an '<audit dataset>.orig-common-v1:' prefix the panels lack (0 of 293 matched). Fixed in g3_test.load_rule_ii; the report-only rerun waits for the owner. The search was resumed by SIGCONT (chain_g3t.exit 1)."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
