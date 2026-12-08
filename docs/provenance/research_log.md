@@ -19052,3 +19052,21 @@ The contract's pending list keeps only the bounded release.
 - **Release.** `configs/sparse_capsprom_search_readout_v1_release_v1.yaml` (`d46e6a01…`), authorized, opens only training: 90 fits on the RTX 3060, started by a host-side waiter after the G3 v3 test job (if launched) and a free GPU; exit code in `logs/exit_code_s3r`.
 - **Test.** `tests/test_sparse_capsprom_search_readout_v1.py` pins the host and checks the release with `check_pilot_release`; 17 passed on bioserver04, ruff clean.
 - **State.** No run yet; launch details follow in the job registry. No dataset or split changed. No test partition was read.
+
+## R-828 · 2026-12-08 · Content-pooling stage 3 readout: T3 lock against the T0 dimension lock (screen positive)
+
+- **Run.** `configs/sparse_capsprom_search_readout_v1.yaml` (`bc546694…`), release `d46e6a01…` (R-827), code fc588e5, bioserver03 RTX 3060. Started by the waiter at 11:47:34Z, exit 0 at 13:04:34Z (1.3 h); decide and norms exit 0; 90 of 90 fold jobs. Returned to `outputs/remote_snapshots/sparse_capsprom_search_readout_v1/` and checked against `logs/RETURN_SHA256SUMS_S3R` (`6b194486…`): plan_state `beaa9ade…`, decide `202d2c97…`, norms `c5d6d551…`, mlflow.db `505cdfbe…`. No test partition was read; no score is performance.
+- **Primary (median over seeds 42 to 44 of D − E, mean best validation MCC over five inner folds).**
+
+  | Dataset | D − E | Parameters D / E | Parsimony reading |
+  |---|---|---|---|
+  | *C. pneumoniae* | +0.0098 | 35,730 / 359,917 (0.10) | holds |
+  | *E. coli* σ70 | +0.0211 | 61,939 / 171,378 (0.36) | holds |
+  | *P. putida* | +0.0164 | 63,318 / 86,848 (0.73) | holds |
+
+  Screen summary: **positive** (parsimony in three of three, no median below −0.01). Sensitivity on seeds 43 and 44: +0.0100, +0.0166, +0.0178, also positive. D is above E at every seed of *E. coli* and *P. putida*; on *C. pneumoniae* the difference is under 0.01 at each seed.
+- **Seed 42 checks (R5).** E reproduces its T0 search ledger exactly on its own host (largest fold difference 0.0). D differs from its homegpu01 ledger by up to 0.014 (*C. pneumoniae*), 0.013 (*E. coli*), 0.001 (*P. putida*), the cross-host size of R-462; the paired contrast shares one host.
+- **Degenerate fits (M-20f).** None: rate 0 for both arms on every dataset in the refit (15 fits each), and 0 in every (d_in, d_out) cell of the stage 3 search ledgers.
+- **Descriptive.** Class-capsule lengths at the best checkpoints match between arms (medians 0.18 to 0.86), with at most 4% of lengths above 0.95. On *P. putida* most fold jobs of both arms run to the 50-epoch cap with best epochs in the 40s, and the D lock's learning rate sits at the lower bound (1.019e-4): its MCC there is a lower bound of what the lock could reach.
+- **Reading.** Within this exploratory screen, the T3 lock (SparseCapsProm with a positional-mask pooling) keeps or exceeds the inner-fold validation MCC of the T0 dimension lock with 10% to 73% of its parameters on the pilot P trio. Per the contract this changes no lock, contract, or the thesis protocol; it supports only a successor study on the 36 datasets, which needs its own contract. The trio was reused across pilots T, Y, and stages 1 to 3 (forking-paths note).
+- **Host.** Resume row chain-s3r removed (backup `resume_jobs.tsv.bak-chain-s3r-done`); checkpoints and job folders stay in the run folder until the owner decides.
