@@ -1,0 +1,19 @@
+% !TEX root = ../main.tex
+% Generator: capsule_dimension_search.py (Template C); data: search ledgers of the
+% capsule-dimension search, inner folds only, seed 42.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/capsule_dimension_search_heatmap.pdf}
+\caption[Validation MCC by capsule dimension in the attention-pooling variant]{Best
+validation MCC for each combination of primary- and class-capsule dimension in the
+search of the attention-pooling variant (Section~\ref{sec:models-self-attention-routing}),
+as the mean over the five inner folds, seed 42.
+\textbf{(A)}~\textit{C.~pneumoniae} (CDBProm); \textbf{(B)}~\textit{E.~coli} $\sigma^{70}$
+(CNNProm); \textbf{(C)}~\textit{P.~putida} KT2440 (iPro-MP). The color bins the gap
+between the cell and the best trial of the dataset; $n$ is the number of completed trials
+in the cell. The search is sequential, so the other hyperparameters vary between trials,
+and a cell with more trials had more chances to score high. White cells were not sampled.
+The outlined cell holds the selected configuration, the one with the fewest parameters
+within $\delta=0.01$ of the best. Test partitions are not used.}
+\label{fig:capsule-dimension-search-grid}
+\end{figure}

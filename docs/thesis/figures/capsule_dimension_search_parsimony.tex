@@ -1,0 +1,17 @@
+% !TEX root = ../main.tex
+% Generator: capsule_dimension_search.py (Template C); data: search ledgers of the
+% capsule-dimension search, inner folds only, seed 42.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/capsule_dimension_search_parsimony.pdf}
+\caption[Validation MCC against model size in the capsule-dimension search]{Validation
+MCC against the number of trainable parameters for every completed trial of the search of
+Figure~\ref{fig:capsule-dimension-search-grid}, as the mean over the five inner folds,
+seed 42; the parameter axis is logarithmic. Panels and datasets as in
+Figure~\ref{fig:capsule-dimension-search-grid}. The shaded band spans the trials within
+$\delta=0.01$ of the best, and the ring marks the selected configuration, the one with the
+fewest parameters inside the band; the text in each panel gives its primary- and
+class-capsule dimensions, its parameter count, and its MCC. Pruned trials, which were not
+trained on all five folds, are not shown. Test partitions are not used.}
+\label{fig:capsule-dimension-search-parsimony}
+\end{figure}

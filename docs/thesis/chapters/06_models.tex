@@ -160,6 +160,37 @@ weights were later found not to depend on the input
 content. These studies are exploratory and are listed in
 Appendix~\ref{app:traceability}.
 
+A third preliminary study asked how small the capsules of the attention-pooling
+variant can be. This variant keeps the stem of the tuned CapsProm, forms the
+primary capsules with a depthwise-separable convolution, and replaces dynamic
+routing with one pass of attention pooling, followed by a learned gain per
+class; it keeps the two class capsules, the squash, and the margin loss. Its
+configuration was searched on the inner folds of the same three datasets with the
+search and choice rule of the tuned CapsProm
+(Table~\ref{tab:protocol-training-recipe}), first with the capsule dimensions of
+the tuned CapsProm (primary capsules of dimension 8 to 11, class capsules of
+dimension 16), then with the primary-capsule dimension widened to 4--16 and the
+class-capsule dimension searched over 4, 8, 16, and 32.
+Figure~\ref{fig:capsule-dimension-search-grid} shows the best validation MCC for
+each combination of the two dimensions, and
+Figure~\ref{fig:capsule-dimension-search-parsimony} the score of every trial
+against its number of parameters. The configurations selected with the wider
+space have primary capsules of dimension 4 to 6 and 37\% to 64\% of the
+parameters of those selected with the fixed dimensions; refitted with three
+seeds, they changed the median validation MCC by $+0.003$, $+0.012$, and
+$+0.014$, and no fit failed to learn. The lowest cell of each dataset has class
+capsules of dimension 4, but that dimension was sampled in only two or three
+trials per dataset, and on \textit{P.~putida} one of them came within 0.01 of
+the best. The attention-pooling variant itself stayed below the tuned CapsProm
+on the same folds, by 0.014 to 0.036 in median MCC, so the study shows that
+the capsules of this variant can be made smaller, not that a smaller model
+matches the tuned CapsProm. The two dimensions and their ranges were chosen
+after a preliminary grid on the same three datasets, and no test partition was
+read. Whether smaller capsules also hold under dynamic routing is under study.
+
+\input{figures/capsule_dimension_search_heatmap}
+\input{figures/capsule_dimension_search_parsimony}
+
 \section{Convolutional Controls}\label{sec:models-cnn-controls}
 
 The parameter-matched CNN asks whether the capsule layers of the tuned CapsProm
