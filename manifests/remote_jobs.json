@@ -2493,6 +2493,123 @@
       "finished_at_utc": "2026-12-08T17:53:28Z",
       "completion": "R-848: usual 720 of 720 score jobs (17:31:35Z to 17:52:19Z), table2_ecoli 20 of 20, table2_bacillus 20 of 20, each exit 0; chain_g1t.exit 0 at 17:53:28Z and the SparseCapsProm search resumed (SIGCONT 141527, state Sl). 768 files returned to outputs/remote_snapshots/g1_local_v1/test_return/ and matched against logs/TEST_RETURN_SHA256SUMS (87de2e9f...). Resume row chain-g1t removed via temporary file (backup resume_jobs.tsv.bak-g1t-done); checkpoints and test panels stay on the host.",
       "integrity_status": "760_of_760_score_jobs_and_768_returned_files_sha256_matched"
+    },
+    {
+      "command": "chain_shard.sh (sha256 b30d08a3...) in each run folder: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g2a_local_final_v1.yaml --stage epochs --release configs/capsprom_g2a_local_final_v1_sharded_epochs_release_v2.yaml --datasets <SHARD_DATASETS> --device cuda, then --stage final with the sharded final release when epochs exit 0",
+      "configuration": "configs/capsprom_g2a_local_final_v1.yaml; configs/capsprom_g2a_local_final_v1_shards_v2.yaml; configs/capsprom_g2a_local_final_v1_sharded_epochs_release_v2.yaml; configs/capsprom_g2a_local_final_v1_sharded_final_release_v2.yaml",
+      "exit_code_path": "logs/exit_code_epochs; logs/exit_code_final (each run folder)",
+      "job_id": "capsprom-g2a-local-final-v1-bioserver03-shards",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_epochs_v2.log; logs/run_final_v2.log (each run folder)",
+      "notes": "R-850, R-853, R-854. Matched CNN (G2a) for E4, shards b1 to b4 of the shard map (b9103aea...), four processes on the RTX 3060. Code c591f7b as an LF git archive; training files, fold manifests and search ledgers copied from the v3 run folder and verified (copied.sha256); dry check passed per shard. The v1 single-process chain started 18:47:54Z in the b1 folder was stopped about 19:10Z; b1 resumes from its plan.",
+      "result_paths": [
+        "outputs/capsprom_g2a_local_final_v1/plan_state.json",
+        "outputs/capsprom_g2a_local_final_v1/mlflow.db",
+        "outputs/capsprom_g2a_local_final_v1/epochs/",
+        "outputs/capsprom_g2a_local_final_v1/final/"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-08T19:11:45Z",
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g2a_local_final_v1{,_b2,_b3,_b4}",
+      "finished_at_utc": "2026-12-08T21:41:49Z"
+    },
+    {
+      "command": "chain_shard.sh (sha256 b30d08a3...) in each run folder, as for the bioserver03 shards, with --datasets <SHARD_DATASETS>",
+      "configuration": "configs/capsprom_g2a_local_final_v1.yaml; configs/capsprom_g2a_local_final_v1_shards_v2.yaml; configs/capsprom_g2a_local_final_v1_sharded_epochs_release_v2.yaml; configs/capsprom_g2a_local_final_v1_sharded_final_release_v2.yaml",
+      "exit_code_path": "logs/exit_code_epochs; logs/exit_code_final (each run folder)",
+      "job_id": "capsprom-g2a-local-final-v1-homegpu01-shards",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_epochs_v2.log; logs/run_final_v2.log (each run folder)",
+      "notes": "R-853, R-854. Matched CNN (G2a) for E4, shards h1 and h2 on the GTX 1080. First start on c591f7b failed at once (the fit builder read all 36 materialized files; logs kept in logs/failed_c591f7b); relaunched on f701b90 at about 19:18Z after the dry check. Training files copied from the SparseCapsProm search run folder (datasets held there under R-834 only); search ledgers relayed from the bioserver03 v3 run folder.",
+      "result_paths": [
+        "outputs/capsprom_g2a_local_final_v1/plan_state.json",
+        "outputs/capsprom_g2a_local_final_v1/mlflow.db",
+        "outputs/capsprom_g2a_local_final_v1/epochs/",
+        "outputs/capsprom_g2a_local_final_v1/final/"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-08T19:18:10Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/dprom/capsprom_g2a_local_final_v1_h1; /home/lauro/dprom/capsprom_g2a_local_final_v1_h2",
+      "finished_at_utc": "2026-12-08T21:47:52Z"
+    },
+    {
+      "command": "run_g0_recon_test.sh (sha256 ad7049d19905cff3...): scripts/run_g0_test.py --contract configs/g0_local_grid_v2.yaml --release configs/g0_local_grid_v2_recon_test_release_v1.yaml --g0-root /mnt/data/dprom/g0_local_grid_v2/outputs",
+      "configuration": "configs/recon_panel_reading_v1.yaml; configs/g0_local_grid_v2.yaml; configs/g0_local_grid_v2_recon_test_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_recon_test",
+      "job_id": "g0-local-grid-v2-recon-test-bioserver04",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_recon_test.log",
+      "notes": "R-856. G0 final models scored on the recon-genomic-v3 test panels (negative-control reading), CPU, nice 5. Code e0a3419 as an LF git archive (tar 73835c8b...); recon records.csv and build manifests relayed from bioserver03 (tar c12d4591..., RegulonDB-derived E. coli records included by the owner release of 2026-12-08); orig test panels and rule (ii) list copied from repo-f9ca230. Dry check passed (36 recon panels, command without release refused).",
+      "result_paths": [
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/test_recon/plan_state.json",
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/test_recon/test_report.json",
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/test_recon/predictions/",
+        "/mnt/data/dprom/g0_local_grid_v2/outputs/test_recon/panels/"
+      ],
+      "server": "bioserver04",
+      "started_at_utc": "2026-12-08T20:02:56Z",
+      "completed_at_utc": "2026-12-08T20:04:00Z",
+      "exit_code": 0,
+      "status": "completed",
+      "working_directory": "/mnt/data/dprom/g0_local_grid_v2/repo-e0a3419"
+    },
+    {
+      "command": "chain_recon.sh (sha256 973910f34d9e0fdb...): G3 v3 test stage, then scripts/run_g1_test.py test for usual, table2_ecoli, table2_bacillus, each with its *_recon_test_release_v1.yaml",
+      "configuration": "configs/recon_panel_reading_v1.yaml; configs/capsprom_g3_local_final_v3_recon_test_release_v1.yaml; configs/g1_local_cnnprom_{usual,table2_ecoli,table2_bacillus}_v1_recon_test_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_recon_test_g3; logs/exit_code_recon_test_g1_<contract>; logs/exit_code_recon_chain (all in the G3 v3 run folder)",
+      "job_id": "g3-g1-recon-test-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_recon_test_g3.log; logs/run_recon_test_g1_<contract>.log (G3 v3 run folder)",
+      "notes": "R-856. G3 refit v3 and G1 final models scored on the recon-genomic-v3 test panels on the RTX 3060, after the G2a shards b1-b4 exited 0 (21:41:49Z). Code e0a3419 (LF tar 73835c8b...) extracted over both run folders (CODE_COMMIT_RECON); recon records.csv and manifests copied on the host from capsprom_global_recon_v1. Command without release refused. First G3 python PID 150065. The G2a test may share the GPU later.",
+      "result_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_local_final_v3/outputs/capsprom_g3_local_final_v3/test_recon/",
+        "/mnt/nupeb/dprom/g1_local_v1/outputs/g1_local_v1/{usual,table2_ecoli,table2_bacillus}/test_recon/"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-08T21:42:55Z",
+      "completed_at_utc": "2026-12-08T22:28:16Z",
+      "exit_code": 0,
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3; /mnt/nupeb/dprom/g1_local_v1"
+    },
+    {
+      "command": "run_test.sh (sha256 3c9f7a31...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g2a_local_final_v1.yaml --stage test --release configs/capsprom_g2a_local_final_v1_test_release_v1.yaml --device cuda",
+      "configuration": "configs/capsprom_g2a_local_final_v1.yaml; configs/capsprom_g2a_local_final_v1_test_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_test",
+      "job_id": "capsprom-g2a-local-final-v1-test",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_test.log",
+      "notes": "R-858. Matched CNN (G2a) test, thesis Exp 3: merged plan 4a3b0446..., code 4cc5343 as an LF git archive verified file by file; dry check passed and the command without the release is refused. Started after the recon-panel chain ended; GPU not shared. Exit 0, 720 of 720 score jobs; returned and read out in R-859.",
+      "pid": 153104,
+      "result_paths": [
+        "outputs/capsprom_g2a_local_final_v1/test/test_report.json",
+        "outputs/capsprom_g2a_local_final_v1/test/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-08T22:31:29Z",
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g2a_local_final_v1",
+      "finished_at_utc": "2026-12-08T22:47:44Z"
+    },
+    {
+      "command": "run_g2a_recon_test.sh (sha256 69e01ebbb138b382...): scripts/run_g3_local_study.py final --contract configs/capsprom_g2a_local_final_v1.yaml --stage test --release configs/capsprom_g2a_local_final_v1_recon_test_release_v1.yaml --device cuda",
+      "configuration": "configs/recon_panel_reading_v1.yaml; configs/capsprom_g2a_local_final_v1_recon_test_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_recon_test",
+      "job_id": "g2a-recon-test-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_recon_test.log",
+      "notes": "R-861. Matched CNN (G2a) final models scored on the recon-genomic-v3 test panels, alone on the RTX 3060 (gpu_sharing never). Code 23344e7 (LF tar 361f2db1...) extracted over the G2a b1 run folder (CODE_COMMIT_RECON); recon records copied on the host. Command without release refused. Python PID 154536.",
+      "result_paths": [
+        "/mnt/nupeb/dprom/capsprom_g2a_local_final_v1/outputs/capsprom_g2a_local_final_v1/test_recon/"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-08T23:09:38Z",
+      "completed_at_utc": "2026-12-08T23:25:55Z",
+      "exit_code": 0,
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g2a_local_final_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
