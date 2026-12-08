@@ -108,13 +108,15 @@ def final(args: argparse.Namespace, root: Path) -> dict[str, object]:
         return {"datasets": len(report["datasets"]), "per_source": report["per_source"]}
     gate = "epoch_selection_enabled" if args.stage == "epochs" else "final_fits_enabled"
     release = stage.gate(gate, args.release)
-    g3_final.prepare(stage, root)
+    # a shard of a run split by dataset across processes (R-853); without it, every dataset
+    shard = {"datasets": tuple(args.datasets.split(","))} if args.datasets else {}
+    g3_final.prepare(stage, root, *shard.values())
     if args.stage == "epochs":
         fit = g3_final.recon_inner_fit(stage, root, device=args.device, release_sha256=release, adjust=adjust)
-        plan = g3_final.run_epoch_selection(stage, fit, release_sha256=release, max_fits=args.max_fits)
+        plan = g3_final.run_epoch_selection(stage, fit, release_sha256=release, max_fits=args.max_fits, **shard)
     else:
         fit = g3_final.recon_final_fit(stage, root, device=args.device, release_sha256=release, adjust=adjust)
-        plan = g3_final.run_final_fits(stage, fit, release_sha256=release, max_fits=args.max_fits)
+        plan = g3_final.run_final_fits(stage, fit, release_sha256=release, max_fits=args.max_fits, **shard)
     return g3_final.plan_report(plan)
 
 
@@ -139,6 +141,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> dict[str, object]:
     stage3.add_argument("--stage", choices=("epochs", "final", "report", "test", "test-descriptive"), required=True)
     stage3.add_argument("--release", type=Path)
     stage3.add_argument("--max-fits", type=int)
+    stage3.add_argument("--datasets", help="comma-separated shard of the epochs or final stage (R-853)")
     stage3.add_argument("--device", default="cuda")
     commands.add_parser("report").add_argument("--study", type=Path, default=STUDY)
     args = parser.parse_args(argv)

@@ -1,0 +1,34 @@
+# Sharded final release for configs/capsprom_g2a_local_final_v1.yaml (G2a, E4). Authorized (R-853);
+# it opens only final_fits_enabled, for the six shards of the pinned shard
+# map, each through scripts/run_g3_local_study.py final --stage final --datasets <its shard>. It
+# supersedes the v1 final release for the shards that have not run under it (R-853).
+release:
+  name: capsprom-g2a-local-final-v1-sharded-final-release-v2
+  version: 2.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorization_source: explicit_owner_instruction "Autorizo" to the question whether to authorize the sharded v2 releases on bioserver03 (four processes) and homegpu01 (two) (R-853)
+  drafted_on: '2026-12-08'
+  research_log: R-850, R-853
+
+scope:
+  final_contract: configs/capsprom_g2a_local_final_v1.yaml
+  final_contract_sha256: 9822106f2140441a77287c328b39daf0a1e2e6115c795f1008b6288add69e831
+  shard_map: configs/capsprom_g2a_local_final_v1_shards_v2.yaml
+  shard_map_sha256: b9103aea5cfb9e48642588a1d4aaddebbd3d4da2a7a2f5a1a83f80313298f9d6
+  code_commit: the commit that authorizes this release, named in the log
+  stage: final only, per shard; no test evaluation
+  deviation_from_contract_execution: >-
+    The contract names bioserver03 and no GPU sharing. Here four shards share the bioserver03
+    RTX 3060 (about 35% busy with one process) and two run on the homegpu01 GTX 1080. Every fit,
+    seed, fold, rule and plan entry is unchanged; fits on the two GPU models are not bit-identical,
+    and each fit's device is in its MLflow run. Timing per fit is not comparable across shards.
+  regulondb_limit: CNNProm E. coli stays on bioserver03; homegpu01 receives only datasets it already holds under the SparseCapsProm search release (R-834)
+  merge: after every shard's final fits exit 0, capsprom.g3_final.merge_shards writes the plan of the v1 run folder from the six shard plans, and the shards' job folders are copied into it; each shard keeps its MLflow store (mlflow_<shard>.db) and the plan's run_id resolves there
+  launcher: one disconnect-safe chain per shard (epochs, then final fits when epochs exit 0), exit codes in each run folder's logs
+  estimated_wall_hours: about 3 to 4 for both stages, rough
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: true
+  test_evaluation_enabled: false

@@ -1,0 +1,33 @@
+# Sharded epoch and final-fit execution for configs/capsprom_g2a_local_final_v1.yaml (G2a, E4).
+# It replaces the single-process plan of the v1 releases, which would take about 15 GPU h for the
+# epoch stage alone (R-853), by six processes, each running the two stages for a fixed shard of
+# datasets in its own run folder through --datasets, then merged by capsprom.g3_final.merge_shards.
+# Fits, seeds, folds, rules and the plan are those of the contract; only where each fit runs changes.
+# The epoch gate and the final gate each have their own release file, which pin this shard map:
+#   configs/capsprom_g2a_local_final_v1_sharded_epochs_release_v2.yaml
+#   configs/capsprom_g2a_local_final_v1_sharded_final_release_v2.yaml
+shards:
+  bioserver03-b1:
+    host: bioserver03
+    run_folder: /mnt/nupeb/dprom/capsprom_g2a_local_final_v1  # the v1 run folder, already started (R-853)
+    datasets: [ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1, ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1, ipro-mp-12-helicobacter-pylori-26695.orig-common-v1, ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1, cdbprom-anabaena-sp.orig-common-v1]
+  bioserver03-b2:
+    host: bioserver03
+    run_folder: /mnt/nupeb/dprom/capsprom_g2a_local_final_v1_b2
+    datasets: [ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1, ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1, ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1, ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1, cdbprom-mycrobacterium-tuberculosis.orig-common-v1]
+  bioserver03-b3:
+    host: bioserver03
+    run_folder: /mnt/nupeb/dprom/capsprom_g2a_local_final_v1_b3
+    datasets: [ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1, ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1, ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1, cnnprom-ecoli-sigma70.orig-common-v1, cdbprom-synechocistis.orig-common-v1, cdbprom-bacillus-amyloliquefaciens.orig-common-v1, cdbprom-salmonella-typhimurium.orig-common-v1, cnnprom-bacillus-subtilis.orig-common-v1, cdbprom-chlamydophila-pneumoniae.orig-common-v1]
+  bioserver03-b4:
+    host: bioserver03
+    run_folder: /mnt/nupeb/dprom/capsprom_g2a_local_final_v1_b4
+    datasets: [ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1, ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1]
+  homegpu01-h1:  # datasets already held on homegpu01 under the SparseCapsProm search release (R-834)
+    host: homegpu01
+    run_folder: ~/dprom/capsprom_g2a_local_final_v1_h1
+    datasets: [ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1, ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1]
+  homegpu01-h2:
+    host: homegpu01
+    run_folder: ~/dprom/capsprom_g2a_local_final_v1_h2
+    datasets: [ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1, ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1, ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1, ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1, cdbprom-streptomyces-coelicolor.orig-common-v1, ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1, cdbprom-pseudonomas-aeruginosa.orig-common-v1, ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1, cdbprom-klebisiella-pneumoniae.orig-common-v1, ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1, cdbprom-helicobacter-pylori.orig-common-v1, cdbprom-corynebacterium-glutamicum.orig-common-v1]

@@ -22,7 +22,7 @@ import re
 import statistics
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Mapping, Sequence
 
 import yaml
 
@@ -187,13 +187,18 @@ def _refresh_readiness(plan: dict[str, Any], dataset: str, seed: int) -> None:
 
 
 def run_epoch_selection(stage: FinalStage, fit: InnerFit, *, release_sha256: str | None = None,
-                        max_fits: int | None = None) -> dict[str, Any]:  # fmt: skip
-    """Run the pending inner folds in contract order; stop at the first failure."""
+                        max_fits: int | None = None, datasets: Sequence[str] | None = None) -> dict[str, Any]:  # fmt: skip
+    """Run the pending inner folds in contract order; stop at the first failure.
+
+    `datasets` limits the run to one shard of a run split by dataset across processes (R-853).
+    """
 
     plan = load_or_create_plan(stage)
     done = 0
     for job in plan["jobs"]:
         if job["stage"] != "inner_fold" or job["status"] == "completed":
+            continue
+        if datasets is not None and job["dataset"] not in datasets:
             continue
         if max_fits is not None and done >= max_fits:
             break
@@ -214,13 +219,15 @@ def run_epoch_selection(stage: FinalStage, fit: InnerFit, *, release_sha256: str
 
 
 def run_final_fits(stage: FinalStage, fit: FinalFit, *, release_sha256: str | None = None,
-                   max_fits: int | None = None) -> dict[str, Any]:  # fmt: skip
-    """Train every ready final fit in contract order; stop at the first failure."""
+                   max_fits: int | None = None, datasets: Sequence[str] | None = None) -> dict[str, Any]:  # fmt: skip
+    """Train every ready final fit in contract order (of a shard when `datasets` is given)."""
 
     plan = load_or_create_plan(stage)
     done = 0
     for job in plan["jobs"]:
         if job["stage"] != "final_fit" or job["status"] != "ready_for_final_fit":
+            continue
+        if datasets is not None and job["dataset"] not in datasets:
             continue
         if max_fits is not None and done >= max_fits:
             break
@@ -378,7 +385,41 @@ def recon_final_fit(stage: FinalStage, root: Path, *, device: str, release_sha25
     return fit
 
 
-def prepare(stage: FinalStage, root: Path) -> None:
-    """Checks before the first fit of either stage: materialized training files only."""
+def prepare(stage: FinalStage, root: Path, datasets: Sequence[str] | None = None) -> None:
+    """Checks before the first fit of either stage: materialized training files only, of a shard
+    when `datasets` is given."""
 
-    check_materialized(stage.study, root)
+    if datasets is not None and not set(datasets) <= set(stage.study.datasets):
+        raise ValueError("a shard lists a dataset outside the study")
+    check_materialized(stage.study, root, datasets)
+
+
+def merge_shards(stage: FinalStage, shards: Mapping[Path, Sequence[str]]) -> dict[str, Any]:
+    """The plan of a run split by dataset (R-853): each job from the shard plan that owns its dataset.
+
+    The shards must cover every study dataset once and belong to this contract. Their job folders
+    are copied into the output root apart from this; each shard keeps its own MLflow store.
+    """
+
+    owners: dict[str, Path] = {}
+    for path, datasets in shards.items():
+        for dataset in datasets:
+            if dataset in owners:
+                raise ValueError(f"{dataset} is in two shards")
+            owners[dataset] = path
+    if set(owners) != set(stage.study.datasets):
+        raise ValueError("the shards do not cover the study datasets")
+    plans = {path: json.loads(path.read_text(encoding="utf-8")) for path in shards}
+    if any(plan["contract_sha256"] != stage.sha256 for plan in plans.values()):
+        raise ValueError("a shard plan belongs to another contract")
+    merged = dict(next(iter(plans.values())))
+    jobs = []
+    for index, job in enumerate(merged["jobs"]):
+        owned = plans[owners[job["dataset"]]]["jobs"][index]
+        if [owned.get(k) for k in ("stage", "dataset", "seed", "fold")] != [job.get(k) for k in ("stage", "dataset", "seed", "fold")]:
+            raise ValueError("the shard plans list their jobs in different orders")
+        jobs.append(owned)
+    merged["jobs"] = jobs
+    merged["test_partitions_read"] = any(plan["test_partitions_read"] for plan in plans.values())
+    write_json_atomic(stage.plan_path, merged)
+    return merged

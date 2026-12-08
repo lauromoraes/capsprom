@@ -116,3 +116,48 @@ def test_each_release_targets_the_contract_and_opens_its_gate_alone(stage_name, 
     other = "final_fits_enabled" if gate == "epoch_selection_enabled" else "epoch_selection_enabled"
     with pytest.raises(ValueError, match="does not open"):
         stage.gate(other, release_path)
+
+
+def _fake_fit(config, dataset, seed, fold):
+    return {"best_validation_mcc": 0.5, "best_epoch": 3 + fold, "epochs_completed": 9,
+            "checkpoint_sha256": f"{dataset}-{seed}-{fold}", "run_id": "r"}  # fmt: skip
+
+
+def test_shards_run_only_their_datasets_and_merge_into_the_full_plan(tmp_path):
+    stage = g3_final.load_final_stage(G2A, ROOT, check_ledgers=False)
+    datasets = list(stage.study.datasets)
+    halves = {tmp_path / "a": datasets[::2], tmp_path / "b": datasets[1::2]}
+    for folder, shard in halves.items():
+        part = dataclasses.replace(stage, output_root=folder)
+        plan = g3_final.run_epoch_selection(part, _fake_fit, datasets=shard)
+        done = {j["dataset"] for j in plan["jobs"] if j["status"] in ("completed", "ready_for_final_fit")}
+        assert done == set(shard)
+    merged_stage = dataclasses.replace(stage, output_root=tmp_path / "main")
+    merged = g3_final.merge_shards(merged_stage, {folder / "plan_state.json": shard for folder, shard in halves.items()})
+    assert all(j["status"] == "completed" for j in merged["jobs"] if j["stage"] == "inner_fold")
+    assert all(j["status"] == "ready_for_final_fit" and j["selected_epoch"] == 5 for j in merged["jobs"] if j["stage"] == "final_fit")
+    assert json.loads((tmp_path / "main/plan_state.json").read_text()) == merged
+    with pytest.raises(ValueError, match="do not cover"):
+        g3_final.merge_shards(merged_stage, {tmp_path / "a/plan_state.json": halves[tmp_path / "a"]})
+    with pytest.raises(ValueError, match="outside the study"):
+        g3_final.prepare(stage, ROOT, ["not-a-dataset"])
+
+
+def test_the_shard_map_covers_each_dataset_once_and_keeps_restricted_rows_off_homegpu01():
+    shards = _load(ROOT / "configs/capsprom_g2a_local_final_v1_shards_v2.yaml")["shards"]
+    listed = [d for shard in shards.values() for d in shard["datasets"]]
+    stage = g3_final.load_final_stage(G2A, ROOT, check_ledgers=False)
+    assert sorted(listed) == sorted(stage.study.datasets)
+    held = set(_load(ROOT / "configs/sparse_capsprom_local_study_v1_search_release_homegpu01_v1.yaml")["scope"]["datasets"])
+    for shard in shards.values():
+        if shard["host"] == "homegpu01":
+            assert set(shard["datasets"]) <= held
+
+
+@pytest.mark.parametrize("stage_name, gate", [("epochs", "epoch_selection_enabled"), ("final", "final_fits_enabled")])
+def test_each_sharded_release_pins_the_map_and_opens_its_gate_alone(stage_name, gate):
+    path = ROOT / f"configs/capsprom_g2a_local_final_v1_sharded_{stage_name}_release_v2.yaml"
+    scope = _load(path)["scope"]
+    assert scope["shard_map_sha256"] == g3_final.sha256_file(ROOT / scope["shard_map"])
+    stage = g3_final.load_final_stage(G2A, ROOT, check_ledgers=False)
+    stage.gate(gate, path)

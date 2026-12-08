@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 import yaml
 
@@ -133,11 +133,14 @@ def load_local_study(study_path: Path, root: Path) -> LocalStudy:
     )
 
 
-def check_materialized(study: LocalStudy, root: Path) -> None:
-    """Every materialized training file and fold manifest must match the materialization record."""
+def check_materialized(study: LocalStudy, root: Path, datasets: Sequence[str] | None = None) -> None:
+    """Every materialized training file and fold manifest must match the materialization record.
+
+    `datasets` limits the check to a shard of a run split by dataset (G2a, R-853); default all.
+    """
 
     record = json.loads((root / study.contract["inherits"]["materialization_record"]).read_text(encoding="utf-8"))
-    for dataset in study.datasets:
+    for dataset in study.datasets if datasets is None else datasets:
         files = materialized_files(study.training_contract, root, dataset)
         expected = record["datasets"][dataset]
         if files["train_sha256"] != expected["train"]["sha256"]:
