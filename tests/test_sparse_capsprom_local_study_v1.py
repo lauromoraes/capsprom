@@ -55,3 +55,18 @@ def test_the_two_host_releases_partition_the_36_datasets_and_open_only_search() 
         check_release(path, "study_contract_sha256", release["scope"]["study_contract_sha256"], "search_enabled")
     assert sorted(parts["bioserver03"] + parts["homegpu01"]) == sorted(datasets)
     assert "cnnprom-ecoli-sigma70.orig-common-v1" in parts["bioserver03"]  # S4, RegulonDB
+
+
+def test_a_host_release_runs_only_its_own_datasets() -> None:
+    import importlib.util
+
+    import pytest
+
+    spec = importlib.util.spec_from_file_location("run_els", ROOT / "scripts" / "run_efficient_local_study.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    release = ROOT / "configs" / "sparse_capsprom_local_study_v1_search_release_homegpu01_v1.yaml"
+    base = ["search", "--study", str(STUDY), "--release", str(release), "--device", "cpu"]
+    for extra in ([], ["--dataset", "cnnprom-ecoli-sigma70.orig-common-v1"]):  # none, or a bioserver03 dataset
+        with pytest.raises(ValueError, match="names its datasets"):
+            module.main(base + extra, root=ROOT)

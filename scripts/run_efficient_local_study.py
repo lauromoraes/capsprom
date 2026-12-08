@@ -17,6 +17,8 @@ import argparse
 import json
 from pathlib import Path
 
+import yaml
+
 from capsprom.efficient_local import load_efficient_study
 from capsprom.g3_local import check_materialized, study_report
 from capsprom.search import run_search
@@ -37,9 +39,13 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> dict[str, object]:
     study = load_efficient_study(root / args.study, root)
     if args.command == "search":
         release = study.gate("search_enabled", args.release)
-        check_materialized(study, root)
         if args.dataset is not None and args.dataset not in study.datasets:
             raise ValueError(f"{args.dataset} is not a dataset of the study")
+        # a host release lists its share of the datasets (S4 of the 36-dataset search); others run nothing else
+        hosted = yaml.safe_load(args.release.read_text(encoding="utf-8"))["scope"].get("datasets") if args.release else None
+        if hosted is not None and args.dataset not in hosted:
+            raise ValueError("this release names its datasets; give --dataset with one of them")
+        check_materialized(study, root, None if args.dataset is None else (args.dataset,))
         space = study.space()
         fit = study.fit(root, device=args.device, release_sha256=release)
         remaining = args.max_fits

@@ -19132,3 +19132,10 @@ The contract's pending list keeps only the bounded release.
 - **Releases.** bioserver03 (`1403b011…`, 19 datasets) and homegpu01 (`bcb8470d…`, 17 datasets), v1.0.0, status authorized, `search_enabled` true for each release only; the contract (R-832) is unchanged. Test updated (both open the search gate through `check_release`); 14 passed on bioserver04, ruff clean.
 - **Hosts at 14:12Z.** bioserver03: RTX 3060 held by pilot K (`chain_k`), so its part queues behind it. homegpu01: reachable again, GTX 1080 nearly idle. Launch details follow in the job registry.
 - **State.** No dataset or split changed. No test partition was read.
+
+## R-835 · 2026-12-08 · SparseCapsProm 36-dataset search: host guard in the search runner
+
+- **Why.** On homegpu01 the runner's `check_materialized` would check all 36 training files, but the host holds only its 17 (S4), and nothing stopped a host release from running another host's dataset.
+- **Change.** `check_materialized` takes an optional dataset tuple (default all, so every other caller is unchanged); `scripts/run_efficient_local_study.py search` checks only the `--dataset` it runs, and a release whose scope lists datasets refuses a call without `--dataset` or with a dataset it does not list. Test: the homegpu01 release refuses no dataset and a bioserver03 dataset. The search, the space, and the contract are unchanged.
+- **Validation.** Full suite on bioserver04: 1583 passed, 69 skipped, 1 failed (`tests/test_pgcaps_synthetic.py::test_contract_matches_the_runner`, a PGCaps pin outside this change); ruff clean on the changed files.
+- **State.** No run, dataset, or split changed. No test partition was read.
