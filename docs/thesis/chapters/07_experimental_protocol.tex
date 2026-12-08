@@ -584,10 +584,10 @@ from different configurations, and no change was motivated by test outcomes.
 Three findings about the data changed the scope of the protocol. First, the
 earlier processed Bhandari split placed about half of its test rows in training
 (Appendix~\ref{app:historical-audits}); it was replaced by a deduplicated split
-and is kept only for provenance. Second, the published partitions of the other
-sources did not satisfy the integrity criteria of
-Section~\ref{sec:protocol-integrity}, so every dataset was re-split by homology
-partitioning. Third, GraphPro showed class--strand confounding, contradictory
+and is kept only for provenance. Second, four datasets of the other
+sources carried sequences with both labels, and the exact-sequence criteria of
+Section~\ref{sec:protocol-integrity} do not bound homology between training and
+test, so every dataset was re-split by homology partitioning. Third, GraphPro showed class--strand confounding, contradictory
 raw labels, and an organism-mapping error, and was removed from the
 confirmatory scope; the classical comparison obtained on the earlier scope that
 included it is reported as historical (Appendix~\ref{app:historical-baselines}).

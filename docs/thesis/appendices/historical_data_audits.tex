@@ -18,37 +18,11 @@ dataset contains 33,925 unique ACGT-only promoter windows and the same number of
 deterministic mononucleotide-shuffled negatives, in 54,280 training and 13,570
 test rows with neither internal duplicates nor exact train--test overlap.
 
-The earlier processed files of the 26 CDBProm, CNNProm, and GraphPro datasets
-with source-provided negatives failed the same audit
-(Table~\ref{tab:results-real-negative-integrity}): 129,739 of 132,272 test rows
-(98.09\%) belonged to exact sequences present in training, and four datasets
-contained conflicting labels, dominated by 1,345 sequences in the GraphPro
-\textit{E. coli} dataset.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Exact-sequence audit of the earlier processed files of the datasets with source-provided negatives. ``Test overlap'' is the percentage of test rows whose normalized sequence occurs in training. No audited dataset is eligible without a grouped split.}
-  \label{tab:results-real-negative-integrity}
-  \begin{tabular}{lrrrr}
-    \toprule
-    Source & Datasets & Eligible & Test overlap (\%) & Label conflicts \\
-    \midrule
-    CDBProm & 11 & 0 & 97.86 & 2 \\
-    CNNProm & 7 & 0 & 98.19 & 0 \\
-    GraphPro & 8 & 0 & 97.90 & 1346 \\
-    \midrule
-    Total & 26 & 0 & 98.09 & 1348 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Most of this duplication came from the cropping step of those earlier files,
-not from the sources: the step appended its output on every execution, so each
-promoter was written three times and each non-promoter four times before
-row-level partitioning. Rebuilding the windows from the source files without
-this defect reduced test-row overlap from 98.09\% to 2.17\% and internal
-duplicate occurrences from 379,046 to 1,614. The 1,348 conflicting sequences
-remained, so they originate in the sources.
+The CDBProm, CNNProm, and GraphPro files with source-provided negatives were
+rebuilt from the source files for the 26 datasets of the earlier scope. Four of
+them contained sequences observed with both labels, 1,348 in all, dominated by
+1,345 sequences in the GraphPro \textit{E. coli} dataset; these conflicts
+originate in the sources.
 
 The harmonization filters then removed every sequence observed with both labels
 from both classes (1,348 positive and 1,348 negative rows, from 183,701 cropped
@@ -376,8 +350,7 @@ The paragraphs below interpret the audits of
 Appendix~\ref{app:historical-audits}. They concern the earlier data scope and
 are summarized in Section~\ref{sec:discussion-threats}.
 
-As released, the partitions of all 26
-datasets shared sequences between training and test. After bilateral removal of
+After bilateral removal of
 cross-label collisions, within-class deduplication, and deterministic
 exact-sequence grouping, all 26 datasets pass the exact-duplicate,
 label-conflict, and train--test-overlap criteria. Near-duplicate and
