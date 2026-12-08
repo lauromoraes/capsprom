@@ -2369,6 +2369,50 @@
       "started_at_utc": "2026-12-08T11:47:34Z",
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1"
+    },
+    {
+      "command": "./run_search.sh (sha256 9908831f...): for each of 17 datasets, CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_efficient_local_study.py search --study configs/sparse_capsprom_local_study_v1.yaml --release configs/sparse_capsprom_local_study_v1_search_release_homegpu01_v1.yaml --dataset <d> --device cuda",
+      "configuration": "configs/sparse_capsprom_local_study_v1_search_release_homegpu01_v1.yaml",
+      "exit_code": null,
+      "exit_code_path": "logs/exit_code",
+      "finished_at_utc": null,
+      "integrity_status": "snapshot_launch_script_and_17_datasets_training_files_sha256_verified_on_host",
+      "job_id": "sparse-capsprom-local-study-v1-homegpu01",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_search.log",
+      "notes": "R-831 to R-836, R-837. SparseCapsProm 36-dataset search (configs/sparse_capsprom_local_study_v1.yaml bb4b26b2..., approved R-832), split by dataset between two hosts (S4). Code 47c7b6b as an LF git archive, 1,386 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT); CPU dry check passed (logs/dry_check_cpu_47c7b6b.txt: loader with pins, release opens only search, the host's training files match the materialization record, no ledger yet). run_search.sh runs the release's datasets one at a time with run_efficient_local_study.py search --dataset; a failing dataset stops the loop; exit code in logs/exit_code; per-dataset report in logs/search_<dataset>.json. homegpu01 part: 17 datasets, release bcb8470d..., GTX 1080, about 72 GPU h rough. Training files of the 17 streamed from the bioserver03 G3 refit v3 run folder (never stored on the workstation) and checked against copied.sha256 (logs/data_sha256.txt, 34 files). GPU memory check of the space corners passed (logs/dry_check_gpu.txt, peak 279 MiB). A first start at 14:23:46Z failed before any fit (the runner resolved all 36 datasets' files; fixed in R-836, log kept in logs/failed_20261208T1423Z/). Started 14:30:18Z, run_search.sh PID 1772.",
+      "remote_process_id": 1772,
+      "result_paths": [
+        "outputs/sparse_capsprom_local_study_v1/search/<dataset>/ledger.json",
+        "outputs/sparse_capsprom_local_study_v1/mlflow.db",
+        "logs/search_<dataset>.json"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-08T14:30:18Z",
+      "status": "running",
+      "working_directory": "/home/lauro/capsprom_runs/sparse_capsprom_local_study_v1"
+    },
+    {
+      "command": "./run_search.sh (sha256 ff15236b...): for each of 19 datasets, CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_efficient_local_study.py search --study configs/sparse_capsprom_local_study_v1.yaml --release configs/sparse_capsprom_local_study_v1_search_release_bioserver03_v1.yaml --dataset <d> --device cuda",
+      "configuration": "configs/sparse_capsprom_local_study_v1_search_release_bioserver03_v1.yaml",
+      "exit_code": null,
+      "exit_code_path": "logs/exit_code",
+      "finished_at_utc": null,
+      "integrity_status": "snapshot_and_launch_scripts_sha256_verified_on_host",
+      "job_id": "sparse-capsprom-local-study-v1-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_search.log",
+      "notes": "R-831 to R-836, R-837. SparseCapsProm 36-dataset search (configs/sparse_capsprom_local_study_v1.yaml bb4b26b2..., approved R-832), split by dataset between two hosts (S4). Code 47c7b6b as an LF git archive, 1,386 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT); CPU dry check passed (logs/dry_check_cpu_47c7b6b.txt: loader with pins, release opens only search, the host's training files match the materialization record, no ledger yet). run_search.sh runs the release's datasets one at a time with run_efficient_local_study.py search --dataset; a failing dataset stops the loop; exit code in logs/exit_code; per-dataset report in logs/search_<dataset>.json. bioserver03 part: 19 datasets including CNNProm E. coli, release 1403b011..., RTX 3060, about 72 GPU h rough. Training files linked read only from /mnt/nupeb/dprom/capsprom_g3_local_final_v3 (copied.sha256 rechecked). Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_s36.sh (sha256 cbb7c256..., PID 137427, log ops/chain_s36.log, resume row chain-s36, backup resume_jobs.tsv.bak-chain-s36; exit ops/chain_s36.exit): it waits for ops/chain_k.exit (pilot K), then for the RTX 3060 to be free at two checks five minutes apart, checks CUDA (logs/dry_check_gpu.txt) and starts run_search.sh; a non-zero pilot K exit does not block it. started_at_utc and remote_process_id are filled at start.",
+      "remote_process_id": 137427,
+      "result_paths": [
+        "outputs/sparse_capsprom_local_study_v1/search/<dataset>/ledger.json",
+        "outputs/sparse_capsprom_local_study_v1/mlflow.db",
+        "logs/search_<dataset>.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": null,
+      "status": "queued",
+      "working_directory": "/mnt/nupeb/dprom/sparse_capsprom_local_study_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

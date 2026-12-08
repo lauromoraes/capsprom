@@ -19145,3 +19145,10 @@ The contract's pending list keeps only the bounded release.
 - **Failure.** The homegpu01 part started at 14:23:46Z and its first call (CDBProm *C. glutamicum*) exited 1 before any fit: `EfficientStudy.fit` resolves the training files of every study dataset, and homegpu01 holds only its 17 (S4). The R-835 change had narrowed only `check_materialized`. The failed call's log is kept (`logs/failed_20261208T1423Z/`); no ledger was written.
 - **Fix.** `scripts/run_efficient_local_study.py search --dataset` now narrows the loaded study to that dataset (`dataclasses.replace`), so the materialization check, the fit, and the report read only its files; the `check_materialized` parameter of R-835 is removed again. Search, space, and contract unchanged. Full suite on bioserver04: 1583 passed, 69 skipped, the same unrelated PGCaps failure as R-835; ruff clean.
 - **State.** No dataset or split changed. No test partition was read.
+
+## R-837 · 2026-12-08 · SparseCapsProm 36-dataset search: homegpu01 running, bioserver03 queued
+
+- **homegpu01 (17 datasets).** Code 47c7b6b verified (1,386 files); the 17 datasets' training files streamed from the bioserver03 G3 refit v3 run folder without a workstation copy and matched (34 files); CPU dry check and the GPU memory check of the space corners passed (peak 279 MiB of 8,192). `run_search.sh` started at 14:30:18Z (PID 1772) after the failed first start of R-836.
+- **bioserver03 (19 datasets).** Same code; training files linked read only from the G3 refit v3 run folder; CPU dry check passed. Queued by `ops/chain_s36.sh` (PID 137427, resume row chain-s36) behind pilot K (`chain_k.exit`), then a free RTX 3060.
+- **Registry.** Entries sparse-capsprom-local-study-v1-homegpu01 (running) and -bioserver03 (queued) in `manifests/remote_jobs.json`.
+- **State.** No dataset or split changed. No test partition was read.
