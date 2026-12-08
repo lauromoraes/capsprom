@@ -26,6 +26,9 @@ inputs:
   eukaryotic:
     - {protocol: configs/eukaryotic_evaluation_protocol_v1.yaml, sha256: 8bc32fa3a7807315a76801e160be04e5637be423acd8ac8bed368df94039daf8, datasets: 5}
   dependency_manifest: {path: configs/dataset_dependency_manifest_v5.yaml, sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15}
+  # Added before any run: the per-collection assemblies of the recon build frame (recon build v3 pins this file).
+  assembly_sources: {path: configs/prokaryotic_eligibility_audit_v4.yaml, sha256: 212008844b470ae67500dd4950fd60a5e0a82c56a6f0561a30a991bbf3f3f746}
+  annotation_rule: for each genome FASTA of the build frame and of the recon frame, its RefSeq GFF (sibling or any acquired copy by file name), else its GenBank flat file; every file used is hashed in inputs.csv
   build_manifest_rule: per-dataset build_manifest_sha256 inherited from the pinned files above; any mismatch stops the run
 
 positional_profile:  # analysis A
