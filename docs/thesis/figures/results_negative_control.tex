@@ -1,0 +1,17 @@
+% !TEX root = ../main.tex
+% Generator: results_experiments.py (Template C); data: the recon-panel readouts,
+% test partitions, strategy A; descriptive.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/results_negative_control.pdf}
+\caption[MCC drop on genomic negatives]{Drop in test MCC when the negatives of the
+published test sets are replaced by genomic GC-matched negatives for the same
+positives. Each hollow marker is one of the 24 dependency clusters of the 30 primary
+datasets, the median over its datasets of the median drop over seeds; its vertical
+offset only separates overlapping markers. The short bar marks the median cluster drop
+and the capped line its cluster-bootstrap 95\% interval; the text gives the median and
+the number of clusters whose MCC dropped. The classical baseline is the one chosen on
+the inner folds of each dataset. The reading is descriptive and bounds shortcut
+reliance from above (Section~\ref{sec:results-negative-control}).}
+\label{fig:results-negative-control}
+\end{figure}

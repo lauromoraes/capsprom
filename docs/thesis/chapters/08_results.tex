@@ -169,13 +169,16 @@ Median & & 0.483 & 0.468 & 0.798 & 0.794 & 0.822 & $+0.034$ & $+0.327$ \\
 \end{tabular}
 \end{table}
 
+\input{figures/results_local_mcc}
+
 \section{Local Comparisons (Experiments 2 to 4)}\label{sec:results-capsprom}
 
 \subsection{Experiment 2: Tuned CapsProm against CNNProm}
 
 The tuned CapsProm reached a median test MCC of 0.822 on the primary datasets
 (range 0.373 to 0.923), and CNNProm a median of 0.798 (0.345 to 0.889). The
-tuned CapsProm was above CNNProm on 29 of the 30 datasets; the exception was
+tuned CapsProm was above CNNProm on 29 of the 30 datasets
+(Figure~\ref{fig:results-local-mcc}); the exception was
 CDBProm \textit{S. typhimurium}, with a dataset effect of $-0.013$. The effects
 were small on most datasets: the median dataset effect was $+0.034$, and the
 largest were CDBProm \textit{C. pneumoniae} ($+0.115$), iPro-MP
@@ -185,7 +188,8 @@ Both models found the same datasets hard: the four iPro-MP datasets of
 \textit{P. riograndensis} stay below 0.63 for both.
 
 The confirmatory contrast of Table~\ref{tab:protocol-confirmatory-contrasts}
-gave a median cluster effect of $+0.033$ MCC, with a cluster-bootstrap 95\%
+gave a median cluster effect of $+0.033$ MCC
+(Figure~\ref{fig:results-contrasts}A), with a cluster-bootstrap 95\%
 interval of 0.021 to 0.041. The effect was positive in all 24 dependency
 clusters, and the two-sided Wilcoxon signed-rank test gave $p=1.2\times10^{-7}$,
 below the level of 0.025 at which Experiment~2 is read in this version
@@ -195,6 +199,8 @@ datasets the tuned CapsProm predicts promoters more accurately than CNNProm.
 With 24 clusters that are all positive, this $p$-value is the smallest the
 exact test can give, so it reports the consistency of the sign; the size of the
 advantage is given by the interval, about three hundredths of MCC.
+
+\input{figures/results_contrasts}
 
 Three readings fixed before the test support the result without changing it.
 On the six sensitivity datasets, the tuned CapsProm reached a median of 0.845
@@ -218,7 +224,7 @@ reached a median test MCC of 0.794 on the primary datasets (range 0.359 to
 0.905), close to CNNProm (Table~\ref{tab:results-local-comparison}).
 
 The tuned CapsProm was above its matched CNN in 21 of the 24 dependency
-clusters. The median cluster effect was $+0.017$ MCC, with a cluster-bootstrap
+clusters (Figure~\ref{fig:results-contrasts}A). The median cluster effect was $+0.017$ MCC, with a cluster-bootstrap
 95\% interval of 0.010 to 0.025, and the Wilcoxon test gave
 $p=5.1\times10^{-6}$, below the level of $0.05/3$ of the secondary family; the
 null hypothesis is rejected. The median dataset effect was $+0.021$. The effect
@@ -242,7 +248,8 @@ classical baseline chosen on the inner folds of each dataset. The median
 dataset effect was $+0.327$ MCC, and the tuned CapsProm was above the chosen
 baseline on 29 of 30 datasets; the exception was CDBProm
 \textit{B. amyloliquefaciens} ($-0.013$), where logistic regression reached
-0.726. The median cluster effect was $+0.327$, with a cluster-bootstrap 95\%
+0.726. The median cluster effect was $+0.327$ (Figure~\ref{fig:results-contrasts}B),
+with a cluster-bootstrap 95\%
 interval of 0.248 to 0.390, positive in all 24 clusters; the Wilcoxon test gave
 $p=1.2\times10^{-7}$, below the level of $0.05/3$ of the secondary family. The
 null hypothesis is rejected. The gain is largest on the iPro-MP collections,
@@ -345,7 +352,8 @@ Classical baseline & 0.227 (0.190--0.302) & 0.151 (0.127--0.201) & 24 of 24 & 0.
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:results-negative-control} gives the result. The three neural
+Table~\ref{tab:results-negative-control} and
+Figure~\ref{fig:results-negative-control} give the result. The three neural
 models kept most of their performance: the tuned CapsProm lost a median of
 0.054 MCC, its matched CNN 0.043, and CNNProm 0.050, with AUROC drops below
 0.02, while the classical baseline lost
@@ -358,6 +366,8 @@ the tuned CapsProm, 0.029 for the matched CNN, 0.022 for CNNProm, and 0.164 for
 the classical baseline. Unannotated promoters among the genomic negatives would be
 scored as false positives, so each drop is an upper bound on how much a model
 relies on properties of the source negatives.
+
+\input{figures/results_negative_control}
 
 
 \section{Components and Inputs (Experiments 5 to 8)}\label{sec:results-features}
