@@ -19125,3 +19125,10 @@ The contract's pending list keeps only the bounded release.
 - **Test.** `tests/test_sparse_capsprom_local_study_v1.py`: the two lists partition the 36 in contract order, E. coli on bioserver03, both drafts refused by `check_release`; 14 passed on bioserver04 with the stage 3 and RegulonDB tests, ruff clean.
 - **Next.** Owner authorization; then snapshot, data transfer to homegpu01, dry checks, and launch behind the jobs already queued on each GPU.
 - **State.** No run, dataset, or split changed; nothing sent to a host. No test partition was read.
+
+## R-834 · 2026-12-08 · SparseCapsProm 36-dataset search: both host releases authorized
+
+- **Answer (project owner, 2026-12-08, "Authorize both").**
+- **Releases.** bioserver03 (`1403b011…`, 19 datasets) and homegpu01 (`bcb8470d…`, 17 datasets), v1.0.0, status authorized, `search_enabled` true for each release only; the contract (R-832) is unchanged. Test updated (both open the search gate through `check_release`); 14 passed on bioserver04, ruff clean.
+- **Hosts at 14:12Z.** bioserver03: RTX 3060 held by pilot K (`chain_k`), so its part queues behind it. homegpu01: reachable again, GTX 1080 nearly idle. Launch details follow in the job registry.
+- **State.** No dataset or split changed. No test partition was read.

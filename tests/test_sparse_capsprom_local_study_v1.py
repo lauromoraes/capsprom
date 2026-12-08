@@ -39,9 +39,7 @@ def test_the_draft_opens_no_execution() -> None:
     assert study["execution"]["output_root"] == f"outputs/{STUDY.stem}"
 
 
-def test_the_two_host_releases_partition_the_36_datasets_and_stay_closed() -> None:
-    import pytest
-
+def test_the_two_host_releases_partition_the_36_datasets_and_open_only_search() -> None:
     from capsprom.recon_global import check_release
 
     datasets = _load(STUDY)["data"]["datasets"]
@@ -53,8 +51,7 @@ def test_the_two_host_releases_partition_the_36_datasets_and_stay_closed() -> No
         assert release["scope"]["host"].startswith(host)
         parts[host] = release["scope"]["datasets"]
         assert parts[host] == [d for d in datasets if d in parts[host]]  # contract order
-        assert release["execution_gates"] == {"search_enabled": False}
-        with pytest.raises(ValueError, match="does not open"):
-            check_release(path, "study_contract_sha256", release["scope"]["study_contract_sha256"], "search_enabled")
+        assert release["execution_gates"] == {"search_enabled": True} and release["release"]["status"] == "authorized"
+        check_release(path, "study_contract_sha256", release["scope"]["study_contract_sha256"], "search_enabled")
     assert sorted(parts["bioserver03"] + parts["homegpu01"]) == sorted(datasets)
     assert "cnnprom-ecoli-sigma70.orig-common-v1" in parts["bioserver03"]  # S4, RegulonDB

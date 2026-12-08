@@ -2,13 +2,15 @@
 # search), homegpu01 part of the owner's S4 split (R-832, R-833). It opens only search_enabled of that
 # contract, through scripts/run_efficient_local_study.py search --study <contract> --release <this
 # file> --dataset <one of the datasets below>. The bioserver03 release holds the other datasets; the two
-# lists partition the 36 and no dataset's study runs on both hosts. Draft: the gate stays closed.
+# lists partition the 36 and no dataset's study runs on both hosts. Authorized (R-834): search_enabled is open for this release only.
 release:
   name: sparse-capsprom-local-study-v1-search-release-homegpu01-v1
-  version: 0.1.0
-  status: draft
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorization_source: explicit_owner_instruction "Authorize both" (R-834)
   drafted_on: '2026-12-08'
-  research_log: R-833
+  research_log: R-833, R-834
 
 scope:
   study_contract: configs/sparse_capsprom_local_study_v1.yaml
@@ -92,4 +94,4 @@ analysis_after_return: >-
   before any refit; nothing here reads a test partition.
 
 execution_gates:
-  search_enabled: false
+  search_enabled: true
