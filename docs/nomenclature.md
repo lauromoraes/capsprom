@@ -30,6 +30,7 @@ the thesis uses. Internal codes never appear in the thesis text (see `AGENTS.md`
 | CNN searched under the CapsProm budget | tuned CNN (global CNN when one configuration serves all) | Never labeled CNNProm |
 | Logistic regression and XGBoost on k-mer and GC features | classical baselines | Not "floor" |
 | New capsule variants proposed in the thesis | A-CapsProm, SparseCapsProm | Named contributions; spell out at first use ("attention-enhanced CapsProm (A-CapsProm)"); no collision found in the literature |
+| CapsProm with the tuned stem, depthwise-separable primary capsules, one-pass attention pooling over the primary capsules in place of dynamic routing, and a learned gain per class (part of the changes of Mazzia et al., 2021) | attention-pooling CapsProm | Descriptive name (owner decision, 2026-12-08); define once at first use. The repository's "Efficient CapsProm" (S2g) is the same model; not used in the thesis, where it would suggest an efficiency claim and a faithful Efficient-CapsNet |
 | Ablation arms and pilot variants | Described by the change: "CapsProm with uniform routing", "CapsProm with self-attention routing (Mazzia et al., 2021)" | No coined names for arms |
 
 ## Capsule and network components
