@@ -1,0 +1,55 @@
+# Epoch-selection release for configs/capsprom_g2a_local_final_v1.yaml (the D3 matched CNN,
+# G2a, of the 36 G3 refit v3 locks, for E4). Authorized (R-850); before that nothing opened until the owner authorized
+# it. It opens only epoch_selection_enabled of that contract, through
+# scripts/run_g3_local_study.py final --contract configs/capsprom_g2a_local_final_v1.yaml
+# --stage epochs --release <this file>. capsprom.recon_global.check_release refuses it while
+# the gate is false, and refuses any release that opens another gate as well.
+release:
+  name: capsprom-g2a-local-final-v1-epochs-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorization_source: explicit_owner_instruction "Aprovo e autorizo" to the question whether to approve the G2a contract, authorize its epoch and final-fit releases, and pause the SparseCapsProm search on bioserver03 (R-850)
+  drafted_on: '2026-12-08'
+  research_log: R-730, R-850
+
+scope:
+  final_contract: configs/capsprom_g2a_local_final_v1.yaml
+  final_contract_sha256: 9822106f2140441a77287c328b39daf0a1e2e6115c795f1008b6288add69e831
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  code_commit: the commit that authorizes this release, named in the log
+  stage: epoch selection only; no final fit, no test evaluation
+  training_change: the v3 change (F1, twice each lock's learning rate, SB2) read by capsprom.g3_final.training_adjust, then the lock swapped for its D3 matched CNN (matched_cnn d3_primary); F1 and SB2 act only on the parameter target
+  datasets: all 36 of training contract v2, in contract order
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_fits: 1800 (36 datasets x 10 seeds x 5 inner folds)
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/capsprom_g2a_local_final_v1 (new)
+  output: outputs/capsprom_g2a_local_final_v1 inside the run folder
+  start_condition: no other job on the RTX 3060; the SparseCapsProm 36-dataset search of the host is paused with SIGSTOP before the start and resumed with SIGCONT after the final fits exit, as for the v3 test (R-841)
+  estimated_gpu_hours: about 2 to 5 for this stage, rough
+  checkpoints: the run may be stopped and resumed at any fit; the plan state is rewritten atomically after every fit
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. Inside bioserver03, from the v3 run folder
+    /mnt/nupeb/dprom/capsprom_g3_local_final_v3 into the new run folder: the 72 contract-v2
+    training files and fold manifests (checked by the driver against the materialization
+    record) and the 36 search ledgers (checked against the lock record). No test file.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  dry_check: before the launch, load_final_stage on the host passes with the ledgers checked, and the command without --release is refused
+  launcher: disconnect-safe (setsid nohup) chain that runs this stage, then the final-fit stage under its own release when this one exits 0, writing logs/exit_code_epochs and logs/exit_code_final
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g2a_local_final_v1.yaml --stage epochs --release configs/capsprom_g2a_local_final_v1_epochs_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json, written at start
+  completion: exit code zero, 1800 inner folds completed, and 360 final-fit jobs ready_for_final_fit
+
+execution_gates:
+  epoch_selection_enabled: true
+  final_fits_enabled: false
+  test_evaluation_enabled: false

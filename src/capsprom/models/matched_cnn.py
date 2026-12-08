@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .capsprom import CapsProm, CapsPromConfig, require_original_stem_and_votes
+from .capsprom import CapsProm, CapsPromConfig
 from .cnnprom import CnnPromLayered, CnnPromLayeredConfig
 
 TOLERANCE = 0.05
@@ -29,10 +29,24 @@ def _count(model) -> int:
     return sum(p.numel() for p in model.parameters() if p.requires_grad)
 
 
+def _require_plain_stem(capsule: CapsPromConfig) -> None:
+    """Refuse stem changes the CNN does not build. The capsule-side changes (F1 vote scaling,
+    vote init gain, the learned class bias SB2) stay with the capsules and are dropped (R-730)."""
+
+    if capsule.stem_normalization != "none":
+        raise ValueError("the D3 matched CNN has no stem normalization")
+    if capsule.stem_dropout:
+        raise ValueError("the D3 matched CNN has no stem dropout")
+    if capsule.primary_normalization != "none":
+        raise ValueError("the D3 matched CNN has no primary normalization")
+    if capsule.stem_activation != "relu":
+        raise ValueError("the D3 matched CNN has no stem activation other than ReLU")
+
+
 def d3_config(capsule: CapsPromConfig, dense_units: int) -> CnnPromLayeredConfig:
     """The D3 architecture of `capsule` with the given dense width."""
 
-    require_original_stem_and_votes(capsule, "the D3 matched CNN")
+    _require_plain_stem(capsule)
 
     return CnnPromLayeredConfig(
         layers=(

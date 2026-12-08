@@ -124,6 +124,9 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
     bias = changes.get("class_bias")  # v3 (R-635): SB2 of the symmetry pilot (R-593); absent in v2
     if bias is not None and str(bias).split()[0] != "learned":
         raise ValueError("changes_from_v1.class_bias must be learned (SB2)")
+    swap = contract.get("matched_cnn")  # G2a of E4 (R-730): the D3 matched CNN of the adjusted lock
+    if swap is not None and str(swap).split()[0] != "d3_primary":
+        raise ValueError("matched_cnn must be d3_primary")
 
     from .f1_rate_pilot import arm_capsule
 
@@ -133,7 +136,14 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
         capsule = arm_capsule(config.capsule)
         if bias is not None:
             capsule = replace(capsule, class_bias="learned")
-        return replace(config, capsule=capsule, learning_rate=config.learning_rate * factor)
+        adjusted = replace(config, capsule=capsule, learning_rate=config.learning_rate * factor)
+        if swap is None:
+            return adjusted
+        from .models.matched_cnn import matched_cnn
+
+        # the lock's stem and primary convolution under a dense head matched to the lock's
+        # parameter count, class bias included; the lock rate factor applies as for the lock (R-730)
+        return replace(adjusted, model_name="cnnprom_layered", cnnprom_layered=matched_cnn(capsule).config)
 
     return adjust
 

@@ -449,6 +449,12 @@ def checkpoint_predictor(training: Mapping[str, Any], *, device: str, batch_size
         settings = _canonical_training_config(model_contract("capsprom", config, training), seed, path.parent)
         if adjust is not None:
             settings = adjust(settings)
+        if settings.model_name == "cnnprom_layered":  # G2a (E4): CNN score and argmax, as for G1
+            from dataclasses import replace
+
+            from .neural_training import predict_cnnprom_checkpoint
+
+            return predict_cnnprom_checkpoint(list(sequences), replace(settings, checkpoint_path=path, device=device))
         target = _resolve_device(device)
         model = build_neural_model(settings).to(target)
         state = torch.load(path, map_location=target, weights_only=False)

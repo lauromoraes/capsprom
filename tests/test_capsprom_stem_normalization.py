@@ -93,5 +93,8 @@ def test_models_with_their_own_stem_refuse_the_arms(capsule):
             CapsPromRCConfig(**rc_fields)
     with pytest.raises(ValueError, match="no stem normalization"):
         check_efficient("capsprom_effcaps", capsule)
-    with pytest.raises(ValueError, match="no stem normalization"):
-        d3_config(capsule, 128)
+    if capsule is F1:  # F1 is capsule-side; the matched CNN keeps the stem and drops it (R-730)
+        assert d3_config(capsule, 128).layers == d3_config(CAPSULE, 128).layers
+    else:
+        with pytest.raises(ValueError, match="no stem normalization"):
+            d3_config(capsule, 128)

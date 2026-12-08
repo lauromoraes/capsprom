@@ -1,0 +1,121 @@
+# Matched CNN (G2a) of the 36 G3 refit v3 locks for Experiment E4 ("do capsules add anything
+# beyond their stem?", secondary family of protocol v6, M-16). Each G2a model is the rule D3
+# matched CNN of its v3 lock (configs/cnn_global_recon_study_v3.yaml, matched_cnn_rule_d3;
+# M-7, R-263, R-264): the lock's stem and primary convolution as plain ReLU convolutions and a
+# dense head whose width brings the total parameter count closest to the lock's, SB2 bias
+# included. It is trained exactly as the v3 lock (data, folds, seeds, epoch rule, final-fit
+# strategy, batch size, twice the lock's learning rate, M-20d, R-730), so the two differ only
+# in the capsule part. Approved (R-850): nothing runs until a release opens a gate.
+contract:
+  name: capsprom-g2a-local-final-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-08'
+  approved_by: project_owner
+  approval_log: R-850 ("Aprovo e autorizo")
+  drafted_on: '2026-12-08'
+  research_log: R-730, R-849, R-850
+  experiment: E4
+  setting: local
+  group: G2a
+  executes: the stage-3 driver of configs/capsprom_g3_local_final_v3.yaml with the model swapped for its D3 matched CNN
+  confirmatory_use_enabled: false
+
+inherits:  # the v3 pins, so the locks, data and training are those of the G3 arm it is paired with
+  study_contract: configs/capsprom_g3_local_study_v1.yaml
+  study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  g3_counterpart: configs/capsprom_g3_local_final_v3.yaml
+  g3_counterpart_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  d3_rule: configs/cnn_global_recon_study_v3.yaml
+
+changes_from_v1:  # read by capsprom.g3_final.training_adjust exactly as in v3, then the model swap below
+  vote_scaling: inverse_sqrt (F1, R-485); a capsule-side change, dropped by the swap and kept only for the parameter target
+  learning_rate: 2 x the lock's learning rate (F1-x2, R-538; G2a inherits it, M-20d, R-730)
+  class_bias: learned (SB2, R-593); counted in the D3 parameter target (32 parameters per lock), not built in the CNN
+  unchanged: locks, every other hyperparameter, data, inner folds, seeds, epoch rule, maximum epochs, patience, final-fit strategy
+
+matched_cnn: d3_primary  # capsprom.models.matched_cnn.matched_cnn of the adjusted lock capsule
+
+model:
+  name: cnnprom_layered
+  layer_1: the lock's stem (convolution_filters, convolution_kernel, stride 1, no pooling), with the lock's residual stem blocks (none in the 36 locks)
+  layer_2: the lock's primary-capsule convolution as a ReLU convolution with primary_channels x primary_dim filters, primary_kernel, primary_stride, no pooling
+  head: one ReLU dense layer and a two-way output, trained with the CNNProm loss of G1 (cross-entropy over two logits); no reconstruction, as in the lock
+  dense_width: the integer width whose total trainable parameters are closest to the v3 lock's (ties to the smaller width)
+  matching: the pair is matched when the totals differ by at most 5% (D3); an unmatched dataset is reported descriptively and counted, never dropped
+  sensitivity_dense_128: not run under this contract (it would double the fits); a later version may add it
+  prediction: the promoter score and the argmax decision of the G1 predictor (capsprom.neural_training.predict_cnnprom_checkpoint), so G2a is decided as G1 is
+
+locks:
+  source: the 36 dataset entries of the lock record, the same entries v3 refits
+  changes_allowed: none
+
+data:
+  datasets: all 36 of the training contract, in its order (30 primary, 6 sensitivity reported apart)
+  inner_folds: [0, 1, 2, 3, 4]
+  training_rows: the materialized contract-v2 training file of each dataset, checked against the materialization record before the first fit
+  test_partitions_read: false
+
+epoch_selection:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # the v3 run seeds, so G3 and G2a pair by seed
+  unit: one dataset, its matched CNN, one seed
+  fits: 5 inner folds through recon_global.ReconFit, as in v3
+  maximum_epochs: 50
+  patience: 15
+  rule: lower_median_fold_best_epoch of the five folds (rule A, as in v3)
+  checkpoints: each fold's best-MCC checkpoint is kept, for sensitivity C
+
+final_fits:
+  unit: one dataset, its matched CNN, one seed
+  strategy: A, primary; trained on all training rows for the selected epoch count, keeping the weights of the last epoch, as in v3
+  sensitivity_c: the mean positive score of the five fold checkpoints of the same seed, computed at test evaluation
+  validation_data: none
+
+plan:
+  inner_fits: 1800 (36 datasets x 10 seeds x 5 folds)
+  final_fits: 360 (36 datasets x 10 seeds)
+  total_fits: 2160
+  resume: a plan state rewritten atomically after each fit; a rerun skips completed fits
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121)
+
+readout:
+  fixed_before_execution: true
+  inner: descriptive per dataset (five-fold mean best validation MCC of G3 v3 against G2a, median over seeds of the paired difference; degenerate-fit rate, best validation MCC below 0.05, M-20f); it selects nothing
+  test: >-
+    E4 of protocol v6 through its own test release and contrast step: per dataset the median
+    over seeds of the paired MCC difference G3 v3 - G2a (strategy A; C as sensitivity), the
+    dependency cluster as the unit, two-sided Wilcoxon signed-rank in the secondary Holm family
+    (E4, E5 against the best G0 member, E7; M-16). E7 is not run in this version, so E4 is
+    rejected only when its p-value is below 0.05/3, the Bonferroni level, which Holm always
+    rejects whatever the missing p-value.
+  bias_note: >-
+    The locks were searched as capsule networks, so every axis they fix suits the capsules; the
+    matched CNN inherits that tuning and its learning rate. The comparison favours G3: a G2a
+    result at or above G3 is a strong reading, while a G3 win may partly reflect tuning.
+
+cost_estimate:
+  gpu_hours: about 3 to 6 on one RTX 3060, rough and not measured (the CNN fits skip routing; the E8 uniform arm of the same plan took about 4 GPU h of inner folds and 1 GPU h of final fits, R-457)
+
+execution:
+  host: bioserver03
+  run_folder: /mnt/nupeb/dprom/capsprom_g2a_local_final_v1 (new; training files, fold manifests, search ledgers and pinned readouts copied from the v3 run folder and checked by the driver)
+  output_root: outputs/capsprom_g2a_local_final_v1
+  tracking_uri: sqlite:///outputs/capsprom_g2a_local_final_v1/mlflow.db
+  policy: configs/capsprom_remote_usage_policy_v4.yaml
+  gpu_sharing: never with another run; the SparseCapsProm 36-dataset search on the host is paused (SIGSTOP) for the duration and resumed after, as for the v3 test (R-841), if the owner authorizes it
+  returned_to_workstation: the plan state, the stage report, the per-fold state files and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+  known_limitation: the final-fit MLflow runs carry the tag capsprom.model=capsprom set by the shared driver; the model is identified by this contract's hash and the logged config
+
+execution_gates:
+  owner_contract_approval: true
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false
