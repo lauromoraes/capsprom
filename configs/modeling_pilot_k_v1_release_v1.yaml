@@ -1,0 +1,98 @@
+# Training release for configs/modeling_pilot_k_v1.yaml (pilot K, consolidation arms, on
+# bioserver03; logs R-782, R-825, R-829). Once authorized it opens only the pilot's training gate,
+# through scripts/run_modeling_pilot_k.py run --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses any
+# release that opens another gate as well. The pilot contract keeps training_enabled false, and
+# its hash pins the design.
+# Authorized (R-829): training_enabled is open for this release only.
+release:
+  name: modeling-pilot-k-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorization_source: >-
+    explicit_owner_instruction "Aprovo" (approve the contract, write and authorize the release,
+    dry check and queue on bioserver03; R-829), after the owner's "Autorizado o release e a
+    execução do piloto k" in the G3 v3 session
+  drafted_on: '2026-12-08'
+  research_log: R-782, R-825, R-829
+
+scope:
+  pilot_contract: configs/modeling_pilot_k_v1.yaml
+  pilot_contract_sha256: dc91f0c27b092a6b53df6661c342742dd8249257001d789450ef3f3b4da3eefb
+  stage: >-
+    the K0 equivalence-check fold job (CDBProm C. pneumoniae, seed 13, fold 0), then the
+    inner-fold fits of K1 to K4; no final fit, no other dataset, no test evaluation
+  units: 60 (3 datasets x 4 arms x 5 seeds), each with its five inner folds
+  maximum_fits: 301 (1 check job and 300 fold jobs)
+  run_order: the check first; the run stops if it differs from the v3 plan; then plan order (dataset, arm, seed), one job at a time
+  host: bioserver03 (RTX 3060)
+  environment: >-
+    /home/lauro/.conda/envs/capsprom-py313, the interpreter of the G3 refit v3 epoch stage whose
+    inner folds are the anchor; the equivalence check needs the same interpreter and GPU
+  device: cuda
+  determinism: CUBLAS_WORKSPACE_CONFIG=:4096:8, as in the v3 epoch stage
+  estimated_gpu_time: 2 to 3 h, rough (the contract estimate); per-fit time is recorded in each job's state
+  memory: >-
+    K1 and K2 add 8 vector capsules and a 66-input branch; K3 and K4 add nothing; the v3 batch
+    sizes already trained on this GPU; no separate check
+  code: >-
+    the commit that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+    src/capsprom/modeling_pilot_k.py, src/capsprom/neural_training.py,
+    src/capsprom/models/capsprom.py, src/capsprom/models/capsprom_variants.py,
+    src/capsprom/g3_final.py, src/capsprom/recon_global.py, and scripts/run_modeling_pilot_k.py
+    run as committed (R-825, R-829)
+  run_folder: /mnt/nupeb/dprom/modeling_pilot_k_v1
+  output_root: outputs/modeling_pilot_k_v1 inside the run folder (the contract default)
+  tracking_uri: sqlite:///outputs/modeling_pilot_k_v1/mlflow.db (the contract default)
+  inputs_on_host: >-
+    read only, by symbolic links from the run folder into /mnt/nupeb/dprom/capsprom_g3_local_final_v3
+    (the training files the v3 contract pins and the G3 study search ledgers); a copy of the v3
+    plan as outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json, matched by
+    SHA-256 (f391dbd6...), and the three readouts the v3 contract pins, as in pilot J; nothing in
+    the v3 run folder is written
+  data_sent: none; the training files already on the host are used through the links. No test row is read.
+  start_condition: >-
+    the dry check below has passed and the RTX 3060 has been free at two checks five minutes
+    apart; a host-side waiter started at authorization holds the job until then
+  stop: the owner may stop the run at any time; a stopped run resumes at the next pending job
+
+dry_check: >-
+  On the host, without training, before the job or its waiter starts: load_pilot passes (contract
+  hash above, the v3 contract and plan pins), the v3 plan lists the 75 completed anchor jobs,
+  prepare writes the plan (60 units, the check's expected values), run refuses to start without a
+  release, and the pilot K tests pass on the host.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (bioserver03 worker)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code in the run folder; the launch and waiter scripts are sent and checked by hash before they are started (R-460)
+  command: >-
+    cd /mnt/nupeb/dprom/modeling_pilot_k_v1 &&
+    CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python
+    scripts/run_modeling_pilot_k.py run --release configs/modeling_pilot_k_v1_release_v1.yaml --device cuda
+  resume: prepare runs once in the dry check (it refuses an existing plan); a resumed run repeats only the run command; a boot-time resume row goes to /mnt/nupeb/dprom/ops/resume_jobs.tsv
+  check_failure: >-
+    a failed equivalence check stops the run with a nonzero exit code before any K1 to K4 fit; it
+    is reported to the owner, and K0 is rerun only under a new contract version (design.anchor).
+    The check also confirms on this GPU that the CapsProm forward split (R-825) left the lock's
+    computation unchanged
+  registry: an entry in manifests/remote_jobs.json with every required field, written when the waiter starts (status queued) and updated at the start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, the check passed and 300 of 300 fold jobs completed in plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, per-job state and best checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: >-
+    plan_state.json, decide.json, the MLflow store and the run log, checksum-verified, under
+    outputs/remote_snapshots/modeling_pilot_k_v1/; checkpoints stay on the host until the readout
+    is logged
+
+analysis_after_return: >-
+  scripts/run_modeling_pilot_k.py decide applies the fixed rule of the contract (Kk - K0 >= +0.01
+  on at least two of the three datasets, below -0.01 on none, no added collapse; K1 also K1 - K2
+  >= +0.01 where it gains). It does not train and reads no test partition; no score is reported
+  as performance.
+
+execution_gates:
+  training_enabled: true

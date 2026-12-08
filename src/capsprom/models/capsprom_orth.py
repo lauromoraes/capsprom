@@ -163,6 +163,8 @@ def build_orth(model_name: str, capsule: CapsPromConfig) -> CapsProm:
         raise ValueError("pilot W arms keep the lock's vote initialization and no class bias")
     if capsule.primary_normalization != "none":
         raise ValueError("pilot W arms have no primary normalization")
+    if capsule.stem_activation != "relu":
+        raise ValueError("pilot W arms keep the ReLU stem")
     model = CapsProm(capsule)
     old = model.digit_capsules
     sizes = (capsule.primary_capsules, capsule.primary_dim, capsule.output_capsules, capsule.output_dim)

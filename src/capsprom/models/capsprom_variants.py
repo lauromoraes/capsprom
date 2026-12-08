@@ -40,6 +40,8 @@ from .capsprom import (
 TOKEN_MODELS = ("capsprom_embed_k1", "capsprom_embed_k2", "capsprom_physchem_dinuc", "capsprom_embed_k2_fast")
 BRANCH_MODELS = ("capsprom_branch_capsule", "capsprom_branch_decision", "capsprom_branch_capsule_permuted")
 VARIANT_MODELS = TOKEN_MODELS + BRANCH_MODELS
+# Pilot K (K1, K2): the A4 branch on the whole CapsProm of a G3 lock, F1 and SB2 included.
+LOCK_BRANCH_MODELS = ("capsprom_lock_branch", "capsprom_lock_branch_permuted")
 VECTOR_BLOCKS = (
     {"name": "kmer_frequency_3", "encoding": "kmer_frequency", "k": 3, "normalize": True},
     {"name": "gc_content_skew", "encoding": "gc_content_skew", "include_global": True, "include_skew": True},
@@ -70,6 +72,14 @@ class CapsPromVariantConfig:
 def check_variant(model_name: str, variant: CapsPromVariantConfig | None, capsule: CapsPromConfig) -> None:
     """Fail early when the variant block does not fit the named arm."""
 
+    if model_name in LOCK_BRANCH_MODELS:
+        if variant is None or variant.vector_size is None:
+            raise ValueError(f"{model_name} requires a capsprom_variant with vector_size")
+        if (model_name == "capsprom_lock_branch_permuted") != (variant.permutation_seed is not None):
+            raise ValueError("permutation_seed belongs to capsprom_lock_branch_permuted only")
+        if capsule.decoder_mode != "disabled" or capsule.sequence_length != 81 or capsule.input_channels != 4:
+            raise ValueError("the lock branch models read 81 nt one-hot input and train without the decoder")
+        return
     if (model_name in VARIANT_MODELS) != (variant is not None):
         raise ValueError("capsprom_variant belongs to the pilot P variant models only")
     if variant is None:
@@ -211,8 +221,52 @@ class BranchCapsProm(nn.Module):
         return squash(primary)
 
 
+class LockBranchCapsProm(CapsProm):
+    """Pilot K (K1, K2): A4's vector capsules routed with the primary capsules of the whole CapsProm.
+
+    The stem, F1 vote scaling and SB2 class bias of the lock apply; F1 divides by the square root of
+    the widened input count. Reads the packed input of `pack_branch_inputs`.
+    """
+
+    def __init__(self, capsule: CapsPromConfig, variant: CapsPromVariantConfig) -> None:
+        super().__init__(capsule)
+        cfg = self.config
+        assert variant.vector_size is not None
+        self.variant = variant
+        inputs = cfg.primary_capsules + variant.vector_capsules
+        bias = self.digit_capsules._parameters.get("class_bias")
+        self.vector_hidden = nn.Linear(variant.vector_size, variant.vector_hidden)
+        self.vector_capsules = nn.Linear(variant.vector_hidden, variant.vector_capsules * cfg.primary_dim)
+        self.digit_capsules = DynamicRoutingCapsules(
+            input_capsules=inputs,
+            input_dim=cfg.primary_dim,
+            output_capsules=cfg.output_capsules,
+            output_dim=cfg.output_dim,
+            routing_iterations=cfg.routing_iterations,
+            routing_mode=cfg.routing_mode,
+            routing_gradient_mode=cfg.routing_gradient_mode,
+            vote_scale=inputs**-0.5 if cfg.vote_scaling == "inverse_sqrt" else 1.0,
+            vote_init_gain=cfg.vote_init_gain,
+        )
+        if bias is not None:
+            self.digit_capsules.class_bias = bias
+
+    def forward(self, packed: Tensor, labels: Tensor | None = None) -> CapsPromOutput:
+        cfg = self.config
+        width = cfg.sequence_length * cfg.input_channels
+        if packed.ndim != 2 or packed.shape[1] != width + self.variant.vector_size:
+            raise ValueError("lock branch models read packed [batch, one-hot + vector] input")
+        one_hot = packed[:, :width].reshape(-1, cfg.sequence_length, cfg.input_channels)
+        hidden = F.relu(self.vector_hidden(packed[:, width:]))
+        extra = squash(self.vector_capsules(hidden).reshape(-1, self.variant.vector_capsules, cfg.primary_dim))
+        capsules = self.digit_capsules(torch.cat([self.primary_capsules(one_hot), extra], dim=1))
+        return CapsPromOutput(torch.linalg.vector_norm(capsules, dim=-1), None, capsules)
+
+
 def build_variant(model_name: str, capsule: CapsPromConfig, variant: CapsPromVariantConfig) -> nn.Module:
     check_variant(model_name, variant, capsule)
+    if model_name in LOCK_BRANCH_MODELS:
+        return LockBranchCapsProm(capsule, variant)
     if model_name in TOKEN_MODELS:
         return TokenCapsProm(model_name, capsule, variant)
     return BranchCapsProm(model_name, capsule, variant)

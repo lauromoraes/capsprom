@@ -100,6 +100,7 @@ STEM_NORMALIZATIONS = ("none", "batch_fixed")
 VOTE_SCALINGS = ("none", "inverse_sqrt")
 CLASS_BIASES = ("none", "learned")
 PRIMARY_NORMALIZATIONS = ("none", "batch")  # R-706; "batch" bounds the primary pre-squash norm
+STEM_ACTIVATIONS = ("relu", "exp")  # pilot K (K4, Koo and Ploenzke 2021); "exp" replaces the stem ReLU
 CLASS_BIAS_INIT_STD = 0.1  # SB2 of the symmetry pilot (R-578)
 
 
@@ -114,6 +115,8 @@ def require_original_stem_and_votes(capsule: "CapsPromConfig", model: str) -> No
         raise ValueError(f"{model} has no vote init gain or class bias")
     if capsule.primary_normalization != "none":
         raise ValueError(f"{model} has no primary normalization")
+    if capsule.stem_activation != "relu":
+        raise ValueError(f"{model} has no stem activation other than ReLU")
 
 
 @dataclass(frozen=True)
@@ -141,6 +144,7 @@ class CapsPromConfig:
     vote_init_gain: float = 1.0  # R-578 (SB1); the xavier_uniform_ gain of the vote transforms
     class_bias: str = "none"  # R-578 (SB2); "learned" adds a per-class bias to the coupled sum
     primary_normalization: str = "none"  # R-706; "batch" is a BatchNorm on the primary output before the squash
+    stem_activation: str = "relu"  # pilot K (K4); "exp" is an exponential after the first convolution
 
     def __post_init__(self) -> None:
         positive = (
@@ -177,6 +181,8 @@ class CapsPromConfig:
             raise ValueError(f"class_bias must be one of {CLASS_BIASES}")
         if self.primary_normalization not in PRIMARY_NORMALIZATIONS:
             raise ValueError(f"primary_normalization must be one of {PRIMARY_NORMALIZATIONS}")
+        if self.stem_activation not in STEM_ACTIVATIONS:
+            raise ValueError(f"stem_activation must be one of {STEM_ACTIVATIONS}")
         if self.decoder_mode not in {"selected_vector", "masked_flatten", "disabled"}:
             raise ValueError(
                 "decoder_mode must be 'selected_vector', 'masked_flatten', or 'disabled'"
@@ -284,11 +290,31 @@ class CapsProm(nn.Module):
             )
 
     def forward(self, one_hot: Tensor, labels: Tensor | None = None) -> CapsPromOutput:
+        primary = self.primary_capsules(one_hot)
+        batch = primary.shape[0]
+        capsules = self.digit_capsules(primary)
+        scores = torch.linalg.vector_norm(capsules, dim=-1)
+        reconstruction = None
+        if self.decoder is not None:
+            decoder_capsule = self._mask_decoder_capsules(capsules, scores, labels)
+            reconstruction = self.decoder(decoder_capsule).reshape(
+                batch, self.config.sequence_length, self.config.input_channels
+            )
+        return CapsPromOutput(scores=scores, reconstruction=reconstruction, capsules=capsules)
+
+    def stem_activation(self, features: Tensor) -> Tensor:
+        """ReLU, or the exponential of pilot K (K4)."""
+
+        return torch.exp(features) if self.config.stem_activation == "exp" else F.relu(features)
+
+    def primary_capsules(self, one_hot: Tensor) -> Tensor:
+        """Squashed primary capsules `[batch, primary_capsules, primary_dim]`."""
+
         x = self._channels_first(one_hot)
         features = self.convolution(x)
         if self.config.stem_normalization == "batch_fixed":
             features = self.stem_normalization(features)
-        features = F.relu(features)
+        features = self.stem_activation(features)
         if self.config.stem_residual_blocks:
             features = self.stem_blocks(features.squeeze(2)).unsqueeze(2)
         if self.config.stem_dropout:  # (batch, filters, 1, length): whole filter maps are dropped
@@ -306,16 +332,7 @@ class CapsProm(nn.Module):
         primary = primary.permute(0, 1, 3, 2).reshape(
             batch, self.config.primary_capsules, self.config.primary_dim
         )
-        primary = squash(primary)
-        capsules = self.digit_capsules(primary)
-        scores = torch.linalg.vector_norm(capsules, dim=-1)
-        reconstruction = None
-        if self.decoder is not None:
-            decoder_capsule = self._mask_decoder_capsules(capsules, scores, labels)
-            reconstruction = self.decoder(decoder_capsule).reshape(
-                batch, self.config.sequence_length, self.config.input_channels
-            )
-        return CapsPromOutput(scores=scores, reconstruction=reconstruction, capsules=capsules)
+        return squash(primary)
 
     def _mask_decoder_capsules(
         self, capsules: Tensor, scores: Tensor, labels: Tensor | None

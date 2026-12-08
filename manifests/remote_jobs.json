@@ -2239,8 +2239,13 @@
         "outputs/modeling_pilot_j_v1/mlflow.db"
       ],
       "server": "bioserver03",
-      "status": "queued",
-      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_j_v1"
+      "started_at_utc": "2026-12-08T08:12:20Z",
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/modeling_pilot_j_v1",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T09:01:04Z",
+      "integrity_status": "check_passed_90_of_90_fold_jobs_and_5_returned_files_sha256_matched",
+      "last_checked_at_utc": "2026-12-08T11:20:24Z"
     },
     {
       "checkpoint_paths": [

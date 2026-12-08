@@ -1,0 +1,119 @@
+# Modeling pilot K: consolidation arms on the G3 lock (section 2.2 of
+# specs/capsprom_consolidation_and_promoter_capsules_proposal.md, with levers X2 and X3 of
+# section 2.3). Each arm changes one thing on the G3 refit v3 inner folds. Proposal R-782; the
+# kernel arm K5 dropped after R-784; owner answers D1 to D6 R-825 ("Aceito as seis"). Approved R-829
+# ("Aprovo"); every gate stays closed here, a release opens training.
+# tests/test_modeling_pilot_k.py checks the pins, the arms, and the runner.
+contract:
+  name: modeling-pilot-k-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-07'
+  approved_on: '2026-12-08'
+  approved_by: project_owner
+  approval_log: R-829 ("Aprovo")
+  research_log: R-782, R-784, R-825, R-829
+  specification: specs/consolidation_pilot_proposal.md (sections 3 to 6, with the owner answers of section 8)
+  confirmatory_use_enabled: false
+  state_file: outputs/modeling_pilot_k_v1/plan_state.json
+  purpose: >-
+    exploratory screen: does one predeclared change to the input or the first layer of the G3
+    lock raise its inner-validation MCC on two of the three shared pilot datasets without costing
+    the third? A helping arm supports only a successor G3 contract on all 36 datasets; this pilot
+    adopts nothing.
+  forking_paths_note: >-
+    the arms come from earlier results on the same trio (A4 of pilot P, R-239) or from the
+    literature (shift augmentation, exponential activation); the rule is fixed here before any
+    pilot K score, and a gain needs the 36-dataset successor
+  timing: >-
+    D5: read before the G3 refit v3 test release is authorized (R-776); once a v3 test score is
+    seen, a pilot K gain can enter only a successor, never v3
+
+inputs:
+  final_contract: configs/capsprom_g3_local_final_v3.yaml
+  final_contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  final_plan: outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json  # equals the v3 run folder's plan on bioserver03
+  final_plan_sha256: f391dbd6d1c788a43522c2105683655174e8995dac11cd55a6adc89954abffec
+  locks_and_training_files: >-
+    as pinned by the v3 contract (G3 study contract, lock record, frozen space, training
+    contract v2 and its materialization record), taken through it, not re-pinned
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: capsprom.modeling_pilot_k (scripts/run_modeling_pilot_k.py prepare, run, decide)
+  training: >-
+    the G3 refit v3 inner fit of each lock (F1 inverse_sqrt vote scaling, twice the lock's
+    learning rate, learned per-class bias SB2, Adam, at most 50 epochs, patience 15, epoch
+    chosen on validation MCC with a loss tie-break)
+  datasets:  # D2: the shared trio of pilots Q to Y
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  seeds: [13, 29, 42, 71, 101]  # D3: the first five run seeds of the v3 contract
+  folds: [0, 1, 2, 3, 4]
+  arms: [K0, K1, K2, K3, K4]  # D1: K5 dropped (R-784)
+  anchor:  # K0 is the v3 inner folds as run, not rerun
+    source: the inner-fold jobs of the pinned v3 plan for the pilot's datasets and seeds (75 fold results, all completed)
+    equivalence_check:  # rerun before any new fit; best epoch equal and best validation MCC within 1e-12, or the run stops
+      dataset: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      seed: 13
+      fold: 0
+      expected: {best_epoch: 27, best_validation_mcc: 0.7700513795421217}
+  validation: original windows, every row, no shift; the arm's change acts on the model or on training rows only
+  fits: 300 new fold fits (3 datasets x 4 arms x 5 seeds x 5 folds) and one check job
+  host: >-
+    D6: bioserver03 (RTX 3060), environment /home/lauro/.conda/envs/capsprom-py313, the
+    interpreter and GPU of the v3 epoch stage whose inner folds are the anchor (the equivalence
+    check needs both); run folder /mnt/nupeb/dprom/modeling_pilot_k_v1 with the data and the v3
+    run folder linked read only
+  cost_estimate: 2 to 3 h of one GPU, rough
+  output_root: outputs/modeling_pilot_k_v1
+
+arms:  # one predeclared value each, no tuning (D4)
+  K0:
+    change: none (anchor)
+  K1:
+    change: >-
+      second input: the standardized 66-value vector of pilot P (G0 blocks kmer_frequency_3 and
+      gc_content_skew; mean and SD of each fold's training rows) through a 64-unit hidden layer
+      into 8 vector capsules of the lock's primary dimension, routed with the primary capsules;
+      F1 divides by the square root of the widened input count; SB2 kept
+    source: A4 of pilot P (R-239), on the whole lock model (capsprom.models.capsprom_variants.LockBranchCapsProm)
+    engine: {model_name: capsprom_lock_branch, vector_hidden: 64, vector_capsules: 8}
+  K2:
+    change: >-
+      information control for K1: the same model, with the vector rows of the training and of the
+      validation set each permuted once per fold job (seed 1000 x seed + fold, as A6)
+    source: A6 of pilot P (R-226)
+    engine: {model_name: capsprom_lock_branch_permuted, vector_hidden: 64, vector_capsules: 8}
+  K3:
+    change: >-
+      shift augmentation: each training row of each batch moves by a uniform shift in {-2, ..., +2}
+      nt, vacated positions zero; draws from the global random stream the checkpoint keeps
+    source: lever X2 of the consolidation proposal section 2.3
+    engine: {shift_augmentation: 2}
+  K4:
+    change: exponential in place of the ReLU after the first convolution
+    literature: Koo and Ploenzke 2021, Nature Machine Intelligence 3, 258-266
+    engine: {stem_activation: exp}
+
+decision:  # predeclared; a reading, not a promotion
+  delta_mcc: 0.01
+  estimate: per (dataset, arm), the median over seeds of the paired difference (Kk - K0) of the five-fold mean best validation MCC
+  helps: >-
+    the difference is at least +delta on at least two of the three datasets and not below -delta
+    on any, with no more collapsed folds (best validation MCC below 0.05) than K0 in any dataset;
+    K1 also needs K1 - K2 (the same estimate) of at least +delta on each dataset where K1 gains
+  descriptive: >-
+    per (dataset, arm), the seed SD and the best epoch (decide); at readout, from the fold
+    histories and best checkpoints: late starts, parameter counts, fit time per arm, and for K3
+    and K4 the match of first-layer filters to the sigma70 -10 and -35 boxes
+  reading_limits: >-
+    five seeds give little power near delta; three datasets are a narrow base; P. putida sits at
+    a label-noise ceiling (F-227, R-777), so in practice an arm must gain on the two others; the
+    vector carries GC, which the reconstructed negatives equalize (F-203), so a K1 gain may not
+    transfer to GC-matched test negatives
+
+execution_gates:
+  training_enabled: false
+  test_evaluation_enabled: false

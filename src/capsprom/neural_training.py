@@ -42,6 +42,7 @@ from .models.cnnprom import (
 )
 from .models.capsprom_variants import (
     BRANCH_MODELS,
+    LOCK_BRANCH_MODELS,
     TOKEN_MODELS,
     VARIANT_MODELS,
     CapsPromVariantConfig,
@@ -137,6 +138,9 @@ class NeuralTrainingConfig:
     # F3 of the collapse proposal (R-713): patience does not count while the best validation MCC
     # is below this floor; None is off.
     patience_floor_mcc: float | None = None
+    # Shift augmentation of pilot K (K3): each training row of each batch moves by a uniform shift in
+    # {-s, ..., +s} nt, vacated positions zero. Validation rows unshifted; 0 is off.
+    shift_augmentation: int = 0
 
     @property
     def robust_loss(self) -> bool:
@@ -177,6 +181,10 @@ class NeuralTrainingConfig:
             raise ValueError("trim_start_epoch must be positive and intergenic_negative_weight positive")
         if self.robust_loss and (self.reconstruction_weight != 0.0 or self.negative_class_weight != 1.0):
             raise ValueError("the pilot Z loss needs reconstruction_weight=0.0 and no negative_class_weight")
+        if self.shift_augmentation < 0:
+            raise ValueError("shift_augmentation must be non-negative")
+        if self.shift_augmentation and MODEL_ADAPTERS[self.model_name].encode is not None:
+            raise ValueError("shift_augmentation needs a model that reads the one-hot tensor")
         if self.patience_floor_mcc is not None:
             if self.selection_metric != "validation_mcc":
                 raise ValueError("patience_floor_mcc needs selection_metric='validation_mcc'")
@@ -468,7 +476,7 @@ def predict_capsprom_checkpoint(
     features = encode_one_hot(sequences, config.capsule.sequence_length).to(device)
     model.eval()
     with torch.no_grad():
-        convolution = torch.relu(model.convolution(model._channels_first(features)))
+        convolution = model.stem_activation(model.convolution(model._channels_first(features)))
         output = model(features)
         positive_scores, predictions = binary_capsule_predictions(output.scores)
     return NeuralPredictionResult(
@@ -686,6 +694,17 @@ def _shuffled_batches(
     return DataLoader(dataset, sampler=sampler, batch_size=None, generator=generator)
 
 
+def shift_windows(features: Tensor, shifts: Tensor) -> Tensor:
+    """Row i of `[batch, length, channels]` moved by `shifts[i]` positions (positive: downstream);
+    positions shifted in from outside the window are zero."""
+
+    length = features.shape[1]
+    source = torch.arange(length, device=features.device) - shifts.to(features.device)[:, None]
+    inside = (source >= 0) & (source < length)
+    moved = features.gather(1, source.clamp(0, length - 1)[..., None].expand_as(features))
+    return moved * inside[..., None].to(features.dtype)
+
+
 def _epoch_config(config: NeuralTrainingConfig, epoch: int) -> NeuralTrainingConfig:
     """The config of one training epoch: trimming is off before `trim_start_epoch` (pilot Z)."""
 
@@ -707,6 +726,9 @@ def _train_epoch(
     model.train()
     losses: list[tuple[Tensor, int]] = []
     for batch_features, batch_labels in loader:
+        if config.shift_augmentation:  # pilot K (K3); draws from the global stream the checkpoint keeps
+            shifts = torch.randint(-config.shift_augmentation, config.shift_augmentation + 1, (len(batch_labels),))
+            batch_features = shift_windows(batch_features, shifts)
         optimizer.zero_grad(set_to_none=True)
         loss, _ = adapter.loss(model, batch_features, batch_labels, config)
         loss.backward()
@@ -866,6 +888,14 @@ for _name in BRANCH_MODELS:
     )
 assert set(VARIANT_MODELS) <= set(MODEL_ADAPTERS)
 
+# Pilot K (K1, K2): the A4 branch on a G3 lock (LockBranchCapsProm), on the capsule loss.
+for _name in LOCK_BRANCH_MODELS:
+    register_model(
+        _name,
+        ModelAdapter(build=_variant_build, loss=_capsule_loss, decide=_capsule_decide,
+                     validation_extras=_capsule_extras, encode=_branch_encode),
+    )
+
 # Pilot Q: Efficient-CapsNet arms on the stem of a G3 lock (capsprom_efficient.py).
 for _name in EFFICIENT_MODELS:
     register_model(
@@ -1012,6 +1042,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
             payload["capsule"].pop("class_bias")
         if payload["capsule"].get("primary_normalization") == "none":  # R-706; absent when off, as above
             payload["capsule"].pop("primary_normalization")
+        if payload["capsule"].get("stem_activation") == "relu":  # pilot K (K4); absent when off, as above
+            payload["capsule"].pop("stem_activation")
     if config.selection_metric == "validation_mcc":
         payload.pop("selection_metric")
     if config.weight_decay == 0.0:  # absent for Adam, so earlier state hashes stay valid
@@ -1025,6 +1057,8 @@ def _serializable_contract(config: NeuralTrainingConfig) -> dict[str, object]:
         payload.pop("trim_start_epoch")
     if config.patience_floor_mcc is None:  # F3 (R-713); absent when off, as above
         payload.pop("patience_floor_mcc")
+    if config.shift_augmentation == 0:  # pilot K (K3); absent when off, as above
+        payload.pop("shift_augmentation")
     if config.contract_version == 2:
         payload.pop("contract_version")
         payload.pop("reconstruction_reduction")

@@ -74,6 +74,8 @@ class CapsPromRCConfig(CapsPromConfig):
             raise ValueError("the RC-equivariant CapsProm has no vote init gain or class bias")
         if self.primary_normalization != "none":
             raise ValueError("the RC-equivariant CapsProm has no primary normalization")
+        if self.stem_activation != "relu":
+            raise ValueError("the RC-equivariant CapsProm has only the ReLU stem")
         if self.head not in RC_HEADS:
             raise ValueError(f"head must be one of {RC_HEADS}")
         if self.head == "signed":
