@@ -1,0 +1,97 @@
+# Search release for configs/sparse_capsprom_local_study_v1.yaml (SparseCapsProm 36-dataset
+# search), bioserver03 part of the owner's S4 split (R-832, R-833). It opens only search_enabled of that
+# contract, through scripts/run_efficient_local_study.py search --study <contract> --release <this
+# file> --dataset <one of the datasets below>. The homegpu01 release holds the other datasets; the two
+# lists partition the 36 and no dataset's study runs on both hosts. Draft: the gate stays closed.
+release:
+  name: sparse-capsprom-local-study-v1-search-release-bioserver03-v1
+  version: 0.1.0
+  status: draft
+  drafted_on: '2026-12-08'
+  research_log: R-833
+
+scope:
+  study_contract: configs/sparse_capsprom_local_study_v1.yaml
+  study_contract_sha256: bb4b26b23f2f2f839a274be364cff0c248051f4e0e04d052411ee674dcf0b626
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  code_commit: the commit that holds this release, named in the log
+  stage: search only; no refit, no readout, no test evaluation
+  model: sparsecapsprom (SparseCapsProm, T3)
+  datasets:  # 19 of the 36, in contract order, one TPE study each
+    - cdbprom-anabaena-sp.orig-common-v1
+    - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+    - cdbprom-salmonella-typhimurium.orig-common-v1
+    - cdbprom-synechocistis.orig-common-v1
+    - cnnprom-bacillus-subtilis.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+    - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+    - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+    - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+    - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+    - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+    - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+    - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+    - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+    - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+    - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+  split_rule: >-
+    datasets assigned largest first to the host with fewer estimated hours, CNNProm E. coli fixed
+    on bioserver03 (S4); hours from training rows at the stage 3 rate (72 h here)
+  trials_per_study: 50, no starting trial, 10 unpruned start-up trials
+  maximum_fits: 4750 (19 studies x 50 trials x 5 folds; pruning makes the actual count lower)
+  host: bioserver03 (RTX 3060, 12 GB), environment /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/sparse_capsprom_local_study_v1
+  output: outputs/sparse_capsprom_local_study_v1 inside the run folder (ledgers under search/, MLflow store mlflow.db)
+  start_condition: the owner's authorization, the dry check below, and no other process on the GPU
+  estimated_gpu_hours: about 72, rough (stage 3 rate scaled by training rows; small sets carry a fixed cost the scaling misses)
+  stop: the owner may stop the run at any time; it resumes from the ledgers with the same command
+
+transfer:
+  rule: >-
+    Only training rows are used, and none leaves the owner's hosts; the contract-v2 training files and fold manifests of these datasets are linked read only from the G3 refit v3 run folder (/mnt/nupeb/dprom/capsprom_g3_local_final_v3), whose copies pilot J rechecked (R-794); their SHA-256 values are checked against the materialization record before the first fit (check_materialized). No test file,
+    acquired RegulonDB file, or other data file is used.
+  regulondb: >-
+    CNNProm E. coli sigma70 training-partition rows only, on bioserver03 under the owner's choices R-152, R-172, and R-175; no acquired file
+  code: >-
+    The committed tree that holds this release, sent as an LF git archive (core.autocrlf=false;
+    SNAPSHOT_COMMIT in the run folder) and verified file by file by SHA-256.
+  dry_check: >-
+    On the host, without training: load_efficient_study passes (contract hash above, pins, the 36
+    datasets, model, axis_parity), the files of this release's datasets pass check_materialized,
+    the search gate refuses to open without a release, and CUDA sees the GPU; on homegpu01 the
+    stage 3 memory check of the space corners is repeated.
+
+operations:
+  launcher: >-
+    run_search.sh started with setsid nohup once the start condition holds; it runs the datasets
+    above one at a time, in order, and writes its exit code atomically to logs/exit_code. The
+    script is sent and checked by hash before it starts; a boot-time resume row where the host has one
+  command: >-
+    for each dataset above: cd /mnt/nupeb/dprom/sparse_capsprom_local_study_v1 && CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src
+    /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_efficient_local_study.py search --study configs/sparse_capsprom_local_study_v1.yaml
+    --release configs/sparse_capsprom_local_study_v1_search_release_bioserver03_v1.yaml --dataset <dataset> --device cuda
+  resume: the same command; completed fits are never rerun (each ledger is rewritten atomically after each fit)
+  registry: an entry sparse-capsprom-local-study-v1-bioserver03 in manifests/remote_jobs.json, written at start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  completion: process stopped, exit code zero, one ledger per dataset above with 50 trials and none running, and the hashes of the returned files checked
+
+retention:
+  host_outputs: ledgers, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: the ledgers and the MLflow store, checksum-verified, under outputs/remote_snapshots/sparse_capsprom_local_study_v1/bioserver03/; checkpoints stay on the host
+  host_copy_of_training_rows: kept with the run folder until the readout ends, then removed unless the owner decides otherwise
+
+analysis_after_return: >-
+  The report and the rule-B locks are computed once the 36 ledgers of both hosts are gathered
+  (scripts/run_efficient_local_study.py report), and the lock record names each dataset's host.
+  The comparison with the G3 refit v3 locks (S3, S6) belongs to the readout contract, written
+  before any refit; nothing here reads a test partition.
+
+execution_gates:
+  search_enabled: false

@@ -19116,3 +19116,12 @@ The contract's pending list keeps only the bounded release.
 - **Contract.** `configs/sparse_capsprom_local_study_v1.yaml` v0.2.0 (`bb4b26b2…`), status design_approved_execution_blocked, `owner_study_approval` true; search and test gates closed. Test updated; 12 passed on bioserver04, ruff clean.
 - **Next.** A bounded release per host, naming the commit, the snapshot, and the datasets of each host; then the readout contract before any refit.
 - **State.** No run, release, dataset, or split changed. No test partition was read.
+
+## R-833 · 2026-12-08 · SparseCapsProm 36-dataset search: two host releases drafted
+
+- **Request (project owner, 2026-12-08, "Yes, draft them").**
+- **Releases (draft, `search_enabled` false).** `configs/sparse_capsprom_local_study_v1_search_release_bioserver03_v1.yaml` (19 datasets, RTX 3060, run folder `/mnt/nupeb/dprom/sparse_capsprom_local_study_v1`, training files linked read only from the G3 refit v3 run folder) and `configs/sparse_capsprom_local_study_v1_search_release_homegpu01_v1.yaml` (17 datasets, GTX 1080, `/home/lauro/capsprom_runs/sparse_capsprom_local_study_v1`, training files copied from bioserver03 through the workstation and hash-checked). Both pin the approved contract (R-832) and open only the search gate once authorized; each runs its datasets one at a time with `run_efficient_local_study.py search --dataset`.
+- **Split (S4).** Largest datasets first to the host with fewer estimated hours, CNNProm E. coli fixed on bioserver03, so no RegulonDB-derived dataset goes to homegpu01 and rule 3 is not used there. Estimate from training rows at the stage 3 rate: about 72 GPU hours on each host (143 in total), rough; the largest sets (iPro-MP 02, 17, 13, 16, 03) take 11 to 18 h each.
+- **Test.** `tests/test_sparse_capsprom_local_study_v1.py`: the two lists partition the 36 in contract order, E. coli on bioserver03, both drafts refused by `check_release`; 14 passed on bioserver04 with the stage 3 and RegulonDB tests, ruff clean.
+- **Next.** Owner authorization; then snapshot, data transfer to homegpu01, dry checks, and launch behind the jobs already queued on each GPU.
+- **State.** No run, dataset, or split changed; nothing sent to a host. No test partition was read.
