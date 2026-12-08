@@ -3,14 +3,17 @@
 # The stage 3 readout was a positive screen on the pilot P trio (R-828): the T3 lock kept or
 # exceeded the T0 dimension lock with 0.10 to 0.73 of its parameters. Its contract says a positive
 # screen supports only a successor on the 36 datasets with its own contract; this is that
-# contract. Drafted R-831; the owner decisions S1 to S6 below are open, and every gate is closed.
+# contract. Drafted R-831; the owner approved S1 to S6 as recommended (R-832); every gate is closed.
 # tests/test_sparse_capsprom_local_study_v1.py checks the pins and the parity with stage 3.
 study:
   name: sparse-capsprom-local-study-v1
-  version: 0.1.0
-  status: draft_awaiting_owner_design_approval
+  version: 0.2.0
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-08'
-  research_log: R-828, R-831
+  approved_on: '2026-12-08'
+  approved_by: project_owner
+  approval_log: R-832
+  research_log: R-828, R-831, R-832
   specification: specs/sparse_capsprom_proposal.md (section 9a, after stage 3)
   setting: local
   confirmatory_use_enabled: false
@@ -18,7 +21,7 @@ study:
     exploratory screen on the 36 datasets; with the stage 3 search unchanged, how many trainable
     parameters does the rule-B lock of SparseCapsProm (T3) need per dataset, and, in a later
     readout, does it stay within delta of the G3 CapsProm lock of the thesis protocol (E3)
-  owner_decisions:  # proposed; the first option of each is recommended
+  owner_decisions:  # the owner approved the recommended (first) option of each (R-832)
     S1: >-
       scope; all 36 datasets, one K = 50 study each (M-11 parity with the G3 local study), the 30
       primary datasets read first and the 6 sensitivity datasets apart (recommended). Alternatives:
@@ -219,11 +222,10 @@ execution:
   gpu_sharing: never with another run
 
 pending:
-  - owner approval of S1 to S6
   - an authorized bounded release per host, naming the commit and the host snapshot
   - the readout contract before any refit runs
 
 execution_gates:
-  owner_study_approval: false
+  owner_study_approval: true
   search_enabled: false
   test_evaluation_enabled: false

@@ -32,8 +32,8 @@ def test_the_search_lock_and_training_equal_stage_3() -> None:
 
 def test_the_draft_opens_no_execution() -> None:
     study = _load(STUDY)
-    assert study["study"]["status"] == "draft_awaiting_owner_design_approval"
+    assert study["study"]["status"] == "design_approved_execution_blocked"
     assert set(study["study"]["owner_decisions"]) == {"S1", "S2", "S3", "S4", "S5", "S6"}
-    assert study["execution_gates"] == {"owner_study_approval": False, "search_enabled": False,
+    assert study["execution_gates"] == {"owner_study_approval": True, "search_enabled": False,
                                         "test_evaluation_enabled": False}
     assert study["execution"]["output_root"] == f"outputs/{STUDY.stem}"

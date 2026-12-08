@@ -19109,3 +19109,10 @@ The contract's pending list keeps only the bounded release.
 - **Dry check (`logs/dry_check.txt`, 2026-12-08T13:28:39Z).** `load_pilot` passed with the contract (dc91f0c2…) and the v3 pins; 75 anchor jobs; the release (991eac67…) opens training; `prepare` wrote the plan (60 units, check expected best epoch 27, MCC 0.7700513795421217); `run` refused without a release; 15 pilot K tests passed on the host.
 - **Queue.** Launcher `run_k.sh` (acf05651…) and waiter `ops/chain_k.sh` (0f1e85e3…, started 13:29:11Z, PID 133839, resume row chain-k, backup `resume_jobs.tsv.bak-chain-k`): the job starts once the RTX 3060 has been free at two checks five minutes apart. The GPU was free at queueing; no other job was waiting. Registry entry `modeling-pilot-k-v1`. The waiter started the job at 2026-12-08T13:34:11Z (PID 134545).
 - **State.** No dataset, split, or contract changed. No test partition was read.
+
+## R-832 · 2026-12-08 · SparseCapsProm 36-dataset search: design approved
+
+- **Answer (project owner, 2026-12-08, "Approve S1 to S6").** Every recommended option of R-831: all 36 datasets at K = 50 with the sensitivity datasets apart (S1); the stage 3 protocol unchanged, with boundary locks and epoch-cap fold jobs counted (S2); the G3 refit v3 lock as the readout comparator at seeds 13, 29, 71 on bioserver03, training differences declared (S3); datasets split between bioserver03 and homegpu01, CNNProm E. coli on bioserver03 only (S4); exploratory role (S5); the readout rule over the 30 primary datasets (S6).
+- **Contract.** `configs/sparse_capsprom_local_study_v1.yaml` v0.2.0 (`bb4b26b2…`), status design_approved_execution_blocked, `owner_study_approval` true; search and test gates closed. Test updated; 12 passed on bioserver04, ruff clean.
+- **Next.** A bounded release per host, naming the commit, the snapshot, and the datasets of each host; then the readout contract before any refit.
+- **State.** No run, release, dataset, or split changed. No test partition was read.
