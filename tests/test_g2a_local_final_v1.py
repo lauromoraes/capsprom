@@ -161,3 +161,13 @@ def test_each_sharded_release_pins_the_map_and_opens_its_gate_alone(stage_name, 
     assert scope["shard_map_sha256"] == g3_final.sha256_file(ROOT / scope["shard_map"])
     stage = g3_final.load_final_stage(G2A, ROOT, check_ledgers=False)
     stage.gate(gate, path)
+
+
+def test_a_shard_fit_reads_only_its_own_materialized_files(monkeypatch):
+    from capsprom import g3_local
+
+    seen = []
+    monkeypatch.setattr(g3_local, "materialized_files", lambda contract, root, d: seen.append(d) or {})
+    stage = g3_final.load_final_stage(G2A, ROOT, check_ledgers=False)
+    shard = list(stage.study.datasets)[:2]
+    assert set(stage.study.fit(ROOT, device="cpu", datasets=shard).datasets) == set(shard) and seen == shard

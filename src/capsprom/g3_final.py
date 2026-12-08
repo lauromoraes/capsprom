@@ -286,13 +286,13 @@ def seed_42_comparison(stage: FinalStage, plan: Mapping[str, Any]) -> dict[str, 
 
 
 def recon_inner_fit(stage: FinalStage, root: Path, *, device: str, release_sha256: str | None,
-                    adjust: Callable[[Any], Any] | None = None) -> InnerFit:  # fmt: skip
+                    adjust: Callable[[Any], Any] | None = None, datasets: Sequence[str] | None = None) -> InnerFit:  # fmt: skip
     """Inner folds through `ReconFit`, the training path of the search, one run seed at a time.
 
     `adjust` changes the engine config after it is built (ablation E8, R-339).
     """
 
-    base = stage.study.fit(root, device=device, release_sha256=release_sha256)
+    base = stage.study.fit(root, device=device, release_sha256=release_sha256, datasets=datasets)
     name = stage.contract["contract"]["name"]
 
     def fit(config: Mapping[str, Any], dataset: str, seed: int, fold: int) -> dict[str, Any]:
@@ -320,7 +320,7 @@ def recon_inner_fit(stage: FinalStage, root: Path, *, device: str, release_sha25
 
 
 def recon_final_fit(stage: FinalStage, root: Path, *, device: str, release_sha256: str | None,
-                    adjust: Callable[[Any], Any] | None = None) -> FinalFit:  # fmt: skip
+                    adjust: Callable[[Any], Any] | None = None, datasets: Sequence[str] | None = None) -> FinalFit:  # fmt: skip
     """Strategy A: the lock on all training rows for the selected epochs; no validation data."""
 
     import mlflow
@@ -333,7 +333,7 @@ def recon_final_fit(stage: FinalStage, root: Path, *, device: str, release_sha25
     from .recon_global import materialized_files
     from .tracking import log_run_environment
 
-    base = stage.study.fit(root, device=device, release_sha256=release_sha256)
+    base = stage.study.fit(root, device=device, release_sha256=release_sha256, datasets=datasets)
     name = stage.contract["contract"]["name"]
 
     def fit(config: Mapping[str, Any], dataset: str, seed: int, epochs: int,

@@ -112,10 +112,10 @@ def final(args: argparse.Namespace, root: Path) -> dict[str, object]:
     shard = {"datasets": tuple(args.datasets.split(","))} if args.datasets else {}
     g3_final.prepare(stage, root, *shard.values())
     if args.stage == "epochs":
-        fit = g3_final.recon_inner_fit(stage, root, device=args.device, release_sha256=release, adjust=adjust)
+        fit = g3_final.recon_inner_fit(stage, root, device=args.device, release_sha256=release, adjust=adjust, **shard)
         plan = g3_final.run_epoch_selection(stage, fit, release_sha256=release, max_fits=args.max_fits, **shard)
     else:
-        fit = g3_final.recon_final_fit(stage, root, device=args.device, release_sha256=release, adjust=adjust)
+        fit = g3_final.recon_final_fit(stage, root, device=args.device, release_sha256=release, adjust=adjust, **shard)
         plan = g3_final.run_final_fits(stage, fit, release_sha256=release, max_fits=args.max_fits, **shard)
     return g3_final.plan_report(plan)
 

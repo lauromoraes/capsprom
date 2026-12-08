@@ -77,7 +77,8 @@ class LocalStudy:
     def ledger_path(self, dataset: str) -> Path:
         return self.output_root / "search" / dataset / "ledger.json"
 
-    def fit(self, root: Path, *, device: str = "cuda", release_sha256: str | None = None) -> ReconFit:
+    def fit(self, root: Path, *, device: str = "cuda", release_sha256: str | None = None,
+            datasets: Sequence[str] | None = None) -> ReconFit:  # datasets: a shard (R-853), default all
         training = self.contract["training"]
         tags = {
             "capsprom.study_contract_sha256": self.sha256,
@@ -88,7 +89,8 @@ class LocalStudy:
             model="capsprom",
             root=root,
             output_dir=self.output_root / "search",
-            datasets={d: materialized_files(self.training_contract, root, d) for d in self.datasets},
+            datasets={d: materialized_files(self.training_contract, root, d)
+                      for d in (self.datasets if datasets is None else datasets)},
             training={
                 "runner_contract_version": RUNNER_CONTRACT_VERSION,
                 "device": device,
