@@ -1,0 +1,63 @@
+analysis:
+  name: eda-eligible-scope-v1
+  version: 1.0.0
+  status: approved_by_owner  # 2026-12-08, chat "Approve"; execution needs a release
+  specification: specs/eda_feature_interpretability_v2.md
+  research_log: pending  # number taken right before commit
+  review_findings: [R36, R37, R39]
+  script: pending  # step 2
+  output_dir: outputs/reports/eda_eligible_scope_v1
+  model_training_enabled: false
+  used_for_selection: false
+  host: bioserver04
+  regulondb_rows_on_host: permitted_by_owner_2026-12-08
+
+partition_policy:
+  sequence_content_analyses: non_test_partitions_only
+  test_partition: record_and_group_membership_counts_only
+  relaxation_from_r076: group sizes over all partitions, test included, enter analysis C; construction metadata only, no test content  # owner 2026-12-08: accepted
+
+inputs:
+  published_prokaryotic:
+    - {manifest: configs/dataset_eligibility_manifest_v4.yaml, sha256: 273d10026b8c3f52db090ca68db7e78f7219c54a8104eaa50553a1a90307dcf7, datasets: 13}
+    - {manifest: configs/dataset_eligibility_manifest_v5.yaml, sha256: 47dc35ffa6a4f5e3b64d4a029b6b5a845ff013fc5aa1c7967f18d1aa52244073, datasets: 23}
+  reconstructed_prokaryotic:
+    - {contract: configs/prokaryotic_recon_training_v1.yaml, sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1, datasets: 36}
+  eukaryotic:
+    - {protocol: configs/eukaryotic_evaluation_protocol_v1.yaml, sha256: 8bc32fa3a7807315a76801e160be04e5637be423acd8ac8bed368df94039daf8, datasets: 5}
+  dependency_manifest: {path: configs/dataset_dependency_manifest_v5.yaml, sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15}
+  build_manifest_rule: per-dataset build_manifest_sha256 inherited from the pinned files above; any mismatch stops the run
+
+positional_profile:  # analysis A
+  identities: published_prokaryotic
+  labels: [1]
+  pooled_by: source
+  coordinates: [-60, 20]
+  logo_scale: shannon_information_bits
+  motifs:
+    minus_10: {consensus: TATAAT, coordinates: [-15, -5]}
+    minus_35: {consensus: TTGACA, coordinates: [-40, -30]}
+
+composition:  # analysis B
+  covariates: [gc_fraction, coding_fraction]
+  coding_call: fraction_of_window_inside_any_annotated_cds_either_strand
+  coding_source: the GFF annotation of each dataset's assembly, read for every dataset  # owner 2026-12-08: "Leia"
+  separation: auroc_of_raw_covariate_no_fitting
+  eukaryotic_covariates: [gc_fraction, cpg_observed_to_expected]
+
+redundancy:  # analysis C
+  group_column: group
+  random_split_test_fraction: 0.2
+  expected_cross_split_homolog_rule: analytic_from_group_sizes
+
+heterogeneity:  # analysis D
+  by: [dataset, dependency_cluster]
+  statistics: [training_size, class_ratio, mean_gc_by_class]
+
+recurrent_trimers:  # analysis E
+  identities: published_prokaryotic
+  k: 3
+  top_per_dataset: 25
+  rank_by: absolute_promoter_minus_non_promoter_frequency
+
+excluded: [physicochemical_profiles, projections, sampling, models, test_content]
