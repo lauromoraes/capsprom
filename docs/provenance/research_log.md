@@ -19408,3 +19408,13 @@ The contract's pending list keeps only the bounded release.
 - **Returned** to `outputs/remote_snapshots/g0_local_grid_v2/test_recon_return/` (plan state, test report, readout, row predictions; checksums in `TEST_RECON_RETURN_SHA256SUMS`).
 - **Next.** G3 refit v3 and the three G1 contracts on the bioserver03 RTX 3060 after the G2a shards and the G2a test. The positive-unlabeled caveat of the reading applies: the drop bounds shortcut reliance from above.
 - Nothing is selected from these scores.
+
+## R-858 · 2026-12-08 · Matched CNN (G2a): shards merged, test release authorized
+
+- **Shards.** All six chains ended with exit 0 for both stages (bioserver03 b1 to b4 by 21:41:49Z, homegpu01 h1 and h2 by 21:47:52Z; monitor session).
+- **Transfer.** The h1 and h2 output folders were streamed from homegpu01 to bioserver03 (`_h1`, `_h2` folders next to the others) without `best.latest.pt`, and checked there by SHA-256 against lists made on homegpu01: 181 and 721 files (best checkpoints and plan), all matched; 2.3 GB in about 5 min and about 9 GB in 14 min.
+- **Merge** (`capsprom.g3_final.merge_shards`, the step named in the sharded final release). The b1 plan was kept as `plan_state.b1.json` and the six shard plans merged into the v1 run folder's `plan_state.json`: 2160 jobs, 1800 inner folds `completed` and 360 final fits `completed_final_fit_training`. The job folders of the other five shards were copied in; folders of non-b1 datasets left by the v1 start were moved to `_superseded_v1_start`, not deleted and not used. Each shard's MLflow store is kept as `mlflow_<shard>.db`. Every checkpoint the merged plan names (2160) matched its hash; merged plan `4a3b0446…`.
+- **Test staging.** The 36 test panels and the rule (ii) removal list (`4ad483a1…`, the audit state's digest) were copied inside bioserver03 from the v3 run folder; the panel hashes are checked by the driver before the first score.
+- **Decision (project owner, 2026-12-08, "Autorizo").** The test release `configs/capsprom_g2a_local_final_v1_test_release_v1.yaml` is authorized, with the merged plan hash pinned after the merge. It opens only `test_evaluation_enabled` of the G2a contract, under execution version 2 of protocol v6 (test gate opened in R-840). The contract forbids sharing the GPU at test time, so the run starts after the recon-panel chain (R-856, R-857) ended.
+- **Next.** The E4 contrast (thesis Exp 3) through `configs/confirmatory_contrasts_v2.yaml`, drafted, which pins the G2a test report once returned.
+- **State.** No dataset, split, lock, seed, or rule changed. No test partition was read before this entry.
