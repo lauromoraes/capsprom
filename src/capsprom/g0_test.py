@@ -52,10 +52,11 @@ class G0TestStage:
     uncertainty: Mapping[str, Any]
     rule_ii_removed: frozenset[str] = frozenset()
     rule_ii_expected: Mapping[str, tuple[int, int]] = field(default_factory=dict)
+    test_dir: str = "test"  # "test_recon" when capsprom.recon_test retargets the panels
 
     @property
     def output_dir(self) -> Path:
-        return self.g0_root / "test"
+        return self.g0_root / self.test_dir
 
     @property
     def plan_path(self) -> Path:

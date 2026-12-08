@@ -1,0 +1,63 @@
+# Literature-trained models scored on the recon test panels: the negative-control reading
+# (thesis objective proposed 2026-12-08; owner "Quero", side chat of R-849). Descriptive only:
+# it was decided after the orig-common-v1 test reports existed, so it joins no Holm family and
+# carries no confirmatory p-value (protocol v6, comparison.across_datasets.below_minimum style
+# reading: median paired difference with a cluster bootstrap interval and win/tie/loss).
+# Checked on bioserver03 before drafting (R-856): on all 36 datasets every recon test positive is
+# an orig-common-v1 test positive (iPro-MP builds drop up to 101 positives without an admissible
+# control), the recon test holds exactly one genomic_gc_matched control per positive, and no
+# recon test sequence occurs in the orig-common-v1 training file; 34 build manifests match the
+# recon training contract, the two E. coli records files match the materialization release.
+contract:
+  name: recon-panel-reading-v1
+  version: 1.0.0
+  status: approved
+  approved_on: '2026-12-08'
+  approved_by: project_owner
+  approval_source: owner "Quero" (prepare this reading) and "autorizo" (its five releases), side chat of 2026-12-08 (R-856)
+  research_log: R-856
+  confirmatory_use_enabled: false
+
+question: >-
+  How much of the test performance that literature-trained models reach on the published
+  negatives survives when the same positives are scored against genomic controls matched for
+  GC content? The drop from the orig-common-v1 panel to the recon panel bounds how much of that
+  performance came from properties of the source negatives (composition beyond GC, context,
+  construction artifacts) rather than from promoter signal.
+
+inherits:
+  evaluation_protocol: {path: configs/evaluation_protocol_v6.yaml, sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4}
+  protocol_execution: {path: configs/evaluation_protocol_v6_execution_v2.yaml, sha256: 32d31d9f82d0b5c759c47041d73eb922b73cad74364f31170034b7a4bb784b94}
+  orig_training_contract: {path: configs/prokaryotic_orig_common_training_v2.yaml, sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94}
+  recon_training_contract: {path: configs/prokaryotic_recon_training_v1.yaml, sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1}
+  dependency_manifest: {path: configs/dataset_dependency_manifest_v5.yaml, sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15}
+  negative_control_protocol: specs/negative_control_protocol_v2.md
+
+models:  # the final models already scored on orig-common-v1; nothing is trained
+  g3_v3: {contract: configs/capsprom_g3_local_final_v3.yaml, release: configs/capsprom_g3_local_final_v3_recon_test_release_v1.yaml}
+  g1_usual: {contract: configs/g1_local_cnnprom_usual_v1.yaml, release: configs/g1_local_cnnprom_usual_v1_recon_test_release_v1.yaml}
+  g1_table2_ecoli: {contract: configs/g1_local_cnnprom_table2_ecoli_v1.yaml, release: configs/g1_local_cnnprom_table2_ecoli_v1_recon_test_release_v1.yaml}
+  g1_table2_bacillus: {contract: configs/g1_local_cnnprom_table2_bacillus_v1.yaml, release: configs/g1_local_cnnprom_table2_bacillus_v1_recon_test_release_v1.yaml}
+  g0: {contract: configs/g0_local_grid_v2.yaml, release: configs/g0_local_grid_v2_recon_test_release_v1.yaml}
+  g2a: later, by a release of its own once its orig-common-v1 test exists
+
+panels:
+  recon: test partition of each dataset's recon-genomic-v3 build, written by capsprom.recon_test from the hash-checked records.csv
+  orig: the orig-common-v1 test panel already scored (returned test reports)
+  shared_positives: the reading pairs the two panels on the recon positives; the orig-common-v1 MCC is recomputed on the rows whose positive is in the recon panel, with all orig negatives, from the returned row predictions
+
+readout:
+  metrics: MCC at the model's own decision rule (primary threshold 0.5) and AUROC, per dataset and seed, strategy A
+  dataset_effect: median over seeds of (orig MCC on shared positives - recon MCC); the same for AUROC; logistic regression of G0 is deterministic (one value)
+  aggregation: median over the datasets of each dependency cluster, then the median over clusters with the percentile cluster bootstrap of protocol v6 execution v2 (statistical_detail), win/tie/loss
+  scope: 30 primary datasets read together; 6 sensitivity datasets reported apart
+  per_model: G3 v3, G1 (primary settings per dataset as in E3), G0 best member, each read on its own; differences between models in the drop reported descriptively
+  p_values: none
+  strata: intragenic and intergenic positives on both panels (specs/negative_control_protocol_v2.md, R-223), AUROC and recall only
+  caveat: >-
+    The genomic controls carry positive-unlabeled uncertainty (specs/negative_control_protocol_v2.md
+    section 8): an unannotated active promoter among them lowers the recon score without any
+    shortcut, so the drop is an upper bound on shortcut reliance, not a measure of it. The recon
+    panel is 1:1 while some orig panels are not, so MCC is read beside AUROC.
+
+selection_use_of_test_results: forbidden

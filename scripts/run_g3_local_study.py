@@ -92,7 +92,9 @@ def final(args: argparse.Namespace, root: Path) -> dict[str, object]:
     if args.stage == "test":
         from capsprom import g3_test
 
-        test_stage = g3_test.load_test_stage(stage, root, args.release)
+        from capsprom import recon_test
+
+        test_stage = recon_test.apply(g3_test.load_test_stage(stage, root, args.release), root, args.release)
         g3_final.prepare(stage, root)
         predict = g3_test.checkpoint_predictor(g3_test.training_settings(stage, args.device), device=args.device,
                                                adjust=adjust)

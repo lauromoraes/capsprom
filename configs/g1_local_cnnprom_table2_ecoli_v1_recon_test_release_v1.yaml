@@ -1,0 +1,113 @@
+# Recon-panel test release derived from configs/g1_local_cnnprom_table2_ecoli_v1_test_release_v1.yaml (f4cca55cfbc6...,
+# authorized). AUTHORIZED by the owner on 2026-12-08 (R-856). It opens the same gate of the
+# same contract again, so the same final models score the recon-genomic-v3 test panels instead of
+# the orig-common-v1 ones: capsprom.recon_test reads scope.recon_test below, writes one recon
+# panel per dataset from the hash-checked records.csv, and writes every output under test_recon/
+# beside the existing test/ folder, which it never touches. The rule (ii) sensitivity is defined
+# for orig-common-v1 only and is not computed here. Reading: configs/recon_panel_reading_v1.yaml (descriptive, R-856).
+release:
+  name: g1-local-cnnprom-table2_ecoli-v1-recon-test-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorized_by: project_owner
+  authorization_source: explicit owner instruction "autorizo" in chat (2026-12-08) to the five recon-panel test releases of configs/recon_panel_reading_v1.yaml (R-856)
+  derived_from: configs/g1_local_cnnprom_table2_ecoli_v1_recon_test_release_v1.yaml
+  derived_from_sha256: f4cca55cfbc6294d2a01a45f11b988515ada44c74eeb64ba5e460c91717a63ce
+  drafted_on: '2026-12-08'
+  research_log: R-302, R-842, R-843, R-844, R-856
+
+scope:
+  recon_test:
+    reading: configs/recon_panel_reading_v1.yaml
+    reading_sha256: a0043079be84f87e83f9f692fad3f9b50544b71ea3e921b8a356c2de0aae9436
+    orig_training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+    orig_training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+    recon_training_contract: configs/prokaryotic_recon_training_v1.yaml
+    recon_training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+    builds_root: data/processed/assembled_datasets/recon_genomic_v3_build_v3  # inside the run folder /mnt/nupeb/dprom/g1_local_v1
+    records_sha256:  # the two E. coli builds keep their manifest on the workstation (R-172, R-198); pins from configs/prokaryotic_recon_training_v1_materialization_release_v1.yaml
+      cnnprom-prokaryotic-Ecoli.recon-genomic-v3: 677c073a39c0aceb866416f142506b62de88c2e646bbf8cbbbdc5dface238f5d
+      ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3: df73f697344968481c948c60721352a5fcc5cde4c438ca4723bb79520360f9b9
+    output: test_recon/ beside test/ in the output root of the contract (panels/, predictions/, plan_state.json, test_report.json)
+    transfer: >-
+      Only after authorization: the 36 recon-genomic-v3 build folders (records.csv and, where it
+      exists, build_manifest.json) are copied into builds_root of the run folder, on bioserver03 from /mnt/nupeb/dprom/capsprom_global_recon_v1 on the same host (the E. coli records under R-172); each is checked by capsprom.recon_global.read_recon_records before any score.
+    command: the command of operations below with this release in place of the source release
+  execution_contract: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
+  execution_contract_sha256: 13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953
+  configuration_label: cnnprom_table2_ecoli
+  role: table2_row_on_its_own_collection
+  final_fit_plan_sha256: 741441218cd6b6d5cbfe392727ecb78a0bfe66bba6ea7077a3de69ee1031a349  # outputs/g1_local_v1/table2_ecoli/plan_state.json on the host, returned in R-299/R-302
+  fold_checkpoint_manifest: manifests/provenance/g1_local_v1_fold_checkpoints/table2_ecoli.json
+  fold_checkpoint_manifest_sha256: 7f61ccda0e581121febc12cd6c823d1098f73c59d7507054d8cc519ec2109c30  # the 50 inner-fold best checkpoints, hashed on the host before any test file was there
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v2.yaml
+  evaluation_protocol_execution_sha256: 32d31d9f82d0b5c759c47041d73eb922b73cad74364f31170034b7a4bb784b94
+  rule_ii_audit_state: manifests/provenance/cross_dataset_neighbor_exclusion_v3_residual_audit/audit_state.json
+  rule_ii_audit_state_sha256: 15023ada47ba469cefac5fd67b91602a7b734564df0e4050df60b6024c1c2907
+  rule_ii_removed_list: outputs/rule_ii/removed_orig-common-v1.txt  # staged in the run folder from the residual-audit host folder (R-221); must hash to 4ad483a1...
+  stage: test scoring only; nothing is trained
+  dataset_ids:
+    - cnnprom-ecoli-sigma70.orig-common-v1
+  test_panels: the test file of each dataset in the materialization record, checked by SHA-256 before the first score
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  primary: >-
+    Strategy A. The 10 final models of the plan, each checked against its checkpoint hash
+    in that plan, score every row of their dataset's test panel once.
+  sensitivity_c: >-
+    The mean positive score of the five inner-fold best checkpoints of the same seed (R-189), each
+    checked against the fold checkpoint manifest; reported beside strategy A, with no confirmatory
+    reading.
+  prediction: >-
+    capsprom.neural_training.predict_cnnprom_checkpoint, the prediction block of the contract
+    (promoter sigmoid over the sigmoid sum; decision the raw-score argmax, exact ties to class 0);
+    sensitivity C decides the mean score above 0.5
+  outputs:
+    - row predictions of every model on every test row
+    - MCC per dataset and seed, with the homology-group bootstrap interval of protocol v6
+    - the rule (ii) sensitivity (R-182, F-209) on the datasets of this contract
+    - one MLflow run per scored job (experiment g1-local-cnnprom-table2_ecoli-v1-test, the G1 store)
+  maximum_scored_models: 60 (10 final models + 50 fold checkpoints)
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313); the G1 checkpoints are there
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/g1_local_v1 (the G1 inner and final-fit run folder)
+  output: outputs/g1_local_v1/table2_ecoli/test inside the run folder
+  start_condition: no other job computes on the RTX 3060; by the owner's decision of 2026-12-08 (R-844) the SparseCapsProm search is frozen (SIGSTOP) for the three G1 test runs and resumed (SIGCONT) after them, as in R-840; the plan state still hashes to final_fit_plan_sha256
+  estimated_gpu_hours: well under 1, rough (inference only)
+
+not_in_scope:
+  e3_contrast: >-
+    The G3 against local G1 contrast reads these scores and the G3 refit v3 scores (R-842) under
+    confirmatory_ranking_enabled of the v6 execution successor, still closed; per dataset the G1
+    comparator is cnnprom_table2 on the two CNNProm datasets and cnnprom_usual on the other 34
+    (training contract v2, models.g1_cnnprom), with cnnprom_usual on the CNNProm datasets as
+    sensitivity S1.
+  selection: no model, epoch, threshold, or feature is chosen or changed from these scores (selection_use_of_test_results forbidden)
+
+blockers:
+  - met (R-844) - the owner's authorization of this release ("G1 em bioserver03. Pode pausar a outra execução")
+  - the test panels sent to the run folder after authorization (transfer below)
+
+transfer:
+  rule: >-
+    The test files of this contract's datasets in the materialization record are sent to the run
+    folder only after authorization and verified there by SHA-256; the CNNProm E. coli test panel
+    may go to bioserver03, never an acquired RegulonDB file (R-152, R-172). The rule (ii) removal
+    list is copied on the host from the residual-audit folder into outputs/rule_ii/ and checked
+    against the audit state.
+  code: the committed tree that authorizes this release, sent as an LF git archive, verified file by file by SHA-256, and extracted beside the G1 run folder's code
+
+operations:
+  dry_check: before the launch, load_g1_test_stage on the host passes with every pin, and the command without --release is refused
+  launcher: disconnect-safe (setsid nohup), the three G1 test releases run one after another, each writing its exit code to logs/exit_code_test_table2_ecoli
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g1_test.py test --contract configs/g1_local_cnnprom_table2_ecoli_v1.yaml --release configs/g1_local_cnnprom_table2_ecoli_v1_recon_test_release_v1.yaml --output-dir outputs/g1_local_v1/table2_ecoli --device cuda
+  failure_rule: the driver stops at the first failed score; an infrastructure failure may rerun the same score with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json, written at start
+  completion: exit code zero, every strategy-A and sensitivity-C score job completed, and test_report.json written
+
+execution_gates:
+  canonical_jobs_enabled: false
+  final_fits_enabled: false
+  external_test_enabled: true

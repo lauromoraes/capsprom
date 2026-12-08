@@ -11,7 +11,7 @@ import argparse
 import json
 from pathlib import Path
 
-from capsprom import g0_test
+from capsprom import g0_test, recon_test
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -22,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-jobs", type=int)
     args = parser.parse_args(argv)
     stage = g0_test.load_g0_test_stage(args.contract, Path.cwd(), args.release, args.g0_root)
+    stage = recon_test.apply(stage, Path.cwd(), args.release)
     plan = g0_test.run_g0_test_scoring(stage, max_jobs=args.max_jobs)
     counts: dict[str, int] = {}
     for job in plan["jobs"]:

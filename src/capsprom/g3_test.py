@@ -64,10 +64,11 @@ class TestStage:
     tracking_uri: str | None = None  # one MLflow run per scored job when set
     experiment: str = "capsprom-g3-local-final-v1-test"  # the MLflow experiment, <contract name>-test
     model: str = "capsprom"  # the capsprom.model tag of the MLflow runs
+    test_dir: str = "test"  # "test_recon" when capsprom.recon_test retargets the panels
 
     @property
     def output_dir(self) -> Path:
-        return self.final_root / "test"
+        return self.final_root / self.test_dir
 
     @property
     def plan_path(self) -> Path:

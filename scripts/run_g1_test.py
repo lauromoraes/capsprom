@@ -14,7 +14,7 @@ import argparse
 import json
 from pathlib import Path
 
-from capsprom import g1_test, g3_test
+from capsprom import g1_test, g3_test, recon_test
 from capsprom.state import write_json_atomic
 
 
@@ -38,7 +38,8 @@ def main(argv: list[str] | None = None) -> int:
         write_json_atomic(args.manifest, manifest)
         result = {"contract": manifest["contract"], "checkpoints": len(manifest["checkpoints"])}
     else:
-        stage = g1_test.load_g1_test_stage(args.contract, root, args.release, args.output_dir)
+        stage = recon_test.apply(g1_test.load_g1_test_stage(args.contract, root, args.release, args.output_dir),
+                                 root, args.release)
         import yaml
 
         contract = yaml.safe_load(args.contract.read_text(encoding="utf-8"))
