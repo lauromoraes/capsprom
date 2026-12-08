@@ -18994,3 +18994,53 @@ The contract's pending list keeps only the bounded release.
   - one training step at batch 32 peaks at 71, 111 and 117 MiB of 8,192 on the GTX 1080.
 - **Start.** The GPU held no process, so `logs/run_fe.sh` (f3901882…) was started directly with setsid nohup at 2026-12-07T23:14:35Z (PID 17502). It runs extract, then run, and writes its exit code to `logs/exit_code`. Within a minute the C. pneumoniae and S. Typhimurium caches were written. Registry entry `frozen-encoder-capsule-head-pilot-v1`, status running.
 - **State.** No dataset, split or contract changed. No test partition was read.
+
+## R-824 · 2026-12-07 · The exclusion machinery is pinned to E9 v4, so the admissibility table's four columns were measured with different rulers
+
+- **Why this was read.** The decision of 2026-12-07 fixed the `genomic_offset` distance
+  series at ±200, ±300 and ±1000 nt with each sign read apart, and the admissibility
+  inventory of R-822 then measured how many positives have an admissible window at every
+  offset: CNNProm *E. coli* 109 of 837 (13.0%), CDBProm *C. pneumoniae* 286 of 404 (70.8%),
+  CDBProm *S.* Typhimurium 816 of 981 (83.2%), iPro-MP 15 *P. putida* 3,336 of 6,668
+  (50.0%). A coverage floor for the negative-condition pilot (NC) was about to be fixed on
+  that table. Coordinates only; no control generated, no partition read.
+- **The anchor sets were not comparable.** `configs/recon_capacity_inventory_v1.yaml`
+  (`9fb9cc06…`, the `config_sha256` of the reports) pins
+  `e9_config: configs/prokaryotic_eligibility_audit_v4.yaml` (`21200884…`). In E9 v4,
+  CDBProm *S.* Typhimurium and iPro-MP 15 both carry `maps: []`, and the reports agree with
+  `map_tss: 0` and `"maps": {}`. Their maps were acquired later: `darrigo2016-pputida` in v5
+  (F-232), `kroger2012-typhimurium` in v6 (F-233). So 83.2% and 50.0% are upper bounds, not
+  measurements, and the only column measured against its complete anchor set is the one that
+  looks catastrophic — for *E. coli* the TSS margin alone blocks 735 of 837 at −200 against
+  34,397 RegulonDB map TSSs. The reading that *E. coli* is the problem dataset is in part an
+  artefact of how much annotation each dataset had when v4 was written. F-236.
+- **No config holds the complete map list.** The E9 audit configs are incremental, not
+  cumulative: v4 holds most definitions, v5 adds `darrigo2016-pputida`, v6 adds
+  `mitschke2011b-nostoc` and `kroger2012-typhimurium`, v7 covers six datasets and v7_1 adds
+  `xh7-gene2015-bamyloliquefaciens`. Verified by reading the five configs.
+- **The same pin is in the protocol text and in the builds.** §3.2 of
+  `specs/negative_control_protocol_v2.md` binds the margin to "every TSS of the primary maps
+  acquired for that organism in E9 v4"; `recon_genomic_build_v1`, `v2` and `v3` pin v4 as
+  `per_dataset_sources`, and `negative_control_evaluation_v3` pins it as `tss_audit`. The
+  `recon` panels already built are the NC1 arm's data, and two of that pilot's four datasets
+  had no map in v4. The builds comply with the protocol as written, because the protocol
+  names v4: the defect is the protocol's, for freezing a version and so ceasing to mean
+  "every TSS known". Repairing the text is both fairer and far cheaper than declaring the
+  builds invalid.
+- **What is missing is a transition rule.** Each new map acquisition silently invalidates
+  what was built before it, and no document says what to do about that. Proposed, for §3.2
+  in the same pass as its §8: an artefact built under an earlier map set stays valid as
+  built, carries the label of the set it used, and is rebuilt only when a decision depends
+  on the difference.
+- **What was recorded, and what was not decided.** §12 of
+  `specs/negative_condition_pilot_proposal.md` carries the table, both findings, and the
+  order of work they imply: a consolidated map registry (the union of the five configs,
+  hashed), the §3.2 amendment with the transition rule, a re-inventory against the registry,
+  and only then the coverage floor — with the *E. coli* part staying on the workstation
+  because it reads RegulonDB coordinates while the other three go to bioserver04, the one
+  point where the project's two standing rules meet. No floor was fixed, no panel promoted,
+  no `recon` panel rebuilt, and no contract opened. The NC1 data question needs the residual
+  margin violation quantified against the registry before it can be answered at all.
+- **Not verified.** Whether every v5 to v7_1 map already has its coordinate-mapping step; if
+  one does not, the registry stops being a mechanical union. The materialized `recon` panel
+  rows were not counted, the files being git-ignored and held on the hosts.

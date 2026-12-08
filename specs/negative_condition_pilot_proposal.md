@@ -41,6 +41,11 @@ arms stand and no panel is promoted; the rule by which a successor pilot could p
 is declared in section 2 and must be fixed before any panel column is read (sections 2
 and 9).
 
+Recorded 2026-12-07: the `genomic_offset` admissibility inventory has run on the four
+datasets, and section 12 carries its table, the two findings that keep it from fixing a
+coverage floor, and the order of work they imply. Those findings are the control protocol's
+to answer, not this pilot's; nothing in section 12 is approved.
+
 The design direction and the condition list are approved. No contract, build, code, or run
 is. A data change needs a new versioned build and contract
 (`specs/data_provenance_policy.md`); every gate stays closed until the owner answers
@@ -160,8 +165,8 @@ NC3**, not a replacement, and it is the only alternative split with a justificat
 written into the project.
 
 The genomic controls carry positive-unlabeled uncertainty: absence from the TSS inventory
-does not prove inactivity (`specs/negative_control_protocol_v2.md` §8, F-189, F-232, larger in the
-9 datasets without a primary map). NC3p would therefore give the genomic family **less**
+does not prove inactivity (`specs/negative_control_protocol_v2.md` §8, F-189, F-232; the `no_map` chain itself is closed,
+every prokaryotic dataset having a primary map since E9 audit v7 and v7_1, F-235, R-803). NC3p would therefore give the genomic family **less**
 weight than the source family — because it is the less reliable negative, never because it is
 the easier one — with the two negative shares fixed before any run. The reading is the paired
 difference NC3 − NC3p within each dataset and seed: it measures what that uncertainty costs,
@@ -288,7 +293,9 @@ recover is bounded by those same small gaps. Two consequences for this section:
     fixed offset there is one candidate per positive per offset, so the quantity is the
     fraction of positives whose single window is admissible, per dataset, per replicon and
     per offset. That check reads coordinates only, is cheap, runs before the panel is
-    built, and its result may still cut the series.
+    built, and its result may still cut the series. Measured on 2026-12-07 for the four
+    datasets of this section (R-822): section 12 carries the table and the reason it cannot
+    yet fix a coverage floor.
 - **The four TSS-only and the two archaeal groups** are out of scope here; they matter only
   if the pilot is ever extended past the four datasets of this section.
 
@@ -382,7 +389,8 @@ positive; without this rule any number it produces is leakage, not performance.
    three datasets and the trio is unchanged. The pilot is 16 trainings (section 2).
 2. **Distance series.** *Decided 2026-12-07: accepted with the near step moved to 200 nt.*
    ±200, ±300 and ±1000 nt, each sign a panel of its own, still subject to the
-   admissibility check of section 5, which may cut the series further.
+   admissibility check of section 5, which may cut the series further. That check has now
+   run (section 12), and the downstream halves of +200 and +300 are the part at risk.
 3. **Arms.** *Decided 2026-12-07: four arms, no panel promoted.* The other conditions stay
    evaluation panels, and the rule under which a successor pilot could promote one is
    written in section 2, to be fixed before any column is read.
@@ -397,9 +405,135 @@ positive; without this rule any number it produces is leakage, not performance.
 
 ## 11. Next steps after approval
 
-1. The per-positive, per-offset admissibility check for `genomic_offset` (coordinates only,
-   no build).
+1. The per-positive, per-offset admissibility check for `genomic_offset` has run on the
+   four datasets (section 12, R-822); what is left is the re-inventory against the
+   consolidated map registry (step 3 of section 12.4), still coordinates only, with
+   no build.
 2. `dp_selfcomp` and `profile_sampled` generation inside `src/capsprom/`, with the
    inheritance rule of section 7 and its test.
 3. The -35 offset range beside `build_pwm`.
 4. One versioned contract with its own state path, then the build, then the release.
+
+## 12. The map registry, and what it costs this pilot
+
+Written 2026-12-07 after the `genomic_offset` admissibility inventory was read (R-822,
+F-236, R-824).
+Nothing in this section is approved. It is recorded here because the pilot cannot set a
+coverage floor, and cannot defend the NC1 arm's data, until the question it raises is
+answered, and because the answer belongs to the control protocol rather than to this pilot.
+
+### 12.1 What the inventory measured
+
+Four datasets, the three offsets of the decision of 2026-12-07, admissibility per positive
+and per offset on coordinates only (no build, no control generated). The fraction below is
+the share of positives whose single window is admissible at **every** offset of the series.
+
+| Dataset | Map TSS in the run | Usable at every offset |
+| --- | --- | --- |
+| CNNProm *E. coli* sigma70 | 34397 (RegulonDB) | 109 / 837 = **13.0%** |
+| CDBProm *C. pneumoniae* | 570 (graphpro) | 286 / 404 = 70.8% |
+| CDBProm *S.* Typhimurium | **0** | 816 / 981 = 83.2% |
+| iPro-MP 15 *P. putida* | **0** | 3336 / 6668 = 50.0% |
+
+For *E. coli* the TSS margin alone blocks 735 of 837 at -200. The `verdict` of the
+inventory is a waterfall — outside contig, invalid DNA, TSS margin, native-negative
+overlap, in that order — so every count after the first is conditional on clearing the
+ones before it, and the four are never four independent mechanisms. Any reading of the
+table has to say which rejection it means.
+
+### 12.2 Finding A: the four columns were measured with different rulers
+
+The inventory pins `e9_config: configs/prokaryotic_eligibility_audit_v4.yaml`
+(`configs/recon_capacity_inventory_v1.yaml`). In E9 v4, CDBProm *S.* Typhimurium and
+iPro-MP 15 *P. putida* both carry `maps: []`, and the reports confirm it with `map_tss: 0`.
+Their map definitions were acquired later: `darrigo2016-pputida` in v5,
+`kroger2012-typhimurium` in v6.
+
+So 83.2% and 50.0% are **upper bounds, not measurements**, and the only column measured
+against its complete anchor set is the one that looks catastrophic. The natural reading of
+the table — that *E. coli* is the problem dataset — is in part an artefact of how much
+annotation each dataset had when v4 was written. A coverage floor fixed on this table would
+apply one ruler to four columns measured with different ones (F-236).
+
+The floor therefore stays unfixed here. Two further rules for when it is fixed: it is fixed
+**before** the column it governs is read, by the same argument section 2 makes about
+promoting a panel; and because the table above has already been read, the proposal must
+record that the floor was fixed with this table known.
+
+### 12.3 Finding B: the same pin is in the protocol text, and the NC1 arm inherits it
+
+`specs/negative_control_protocol_v2.md` §3.2 binds the margin to "every TSS of the primary
+maps acquired for that organism in E9 v4". The E9 audit configs are **incremental, not
+cumulative**: v4 holds most definitions, v5 adds `darrigo2016-pputida`, v6 adds
+`mitschke2011b-nostoc` and `kroger2012-typhimurium`, v7 covers six datasets and v7_1 adds
+`xh7-gene2015-bamyloliquefaciens`. **No config holds the complete list.** The same v4 pin
+is in `recon_genomic_build_v1`, `v2` and `v3` and in `negative_control_evaluation_v3`.
+
+The consequence for this pilot is direct: the `recon` panels already built — which are the
+NC1 arm's data — were built against an anchor set from a time when ten datasets had no
+primary map, and two of this pilot's four datasets are among them. The builds **comply with
+the protocol as written**, because the protocol names v4. The defect is the protocol's, for
+freezing a version and so ceasing to mean "every TSS known". That is both fairer and far
+cheaper to repair than declaring the builds invalid.
+
+Underneath both findings is one missing rule. The exclusion machinery is bound to a
+snapshot of knowledge the project has since improved four times, with the pins spread over
+five configs and no union anywhere. Every negative-control artefact downstream inherits
+that snapshot, and today each new map acquisition silently invalidates what was built
+before it. The project has no transition rule, and that gap is larger than any question
+this pilot asks.
+
+### 12.4 Proposed order of work
+
+Steps 1, 2, 5 and 6 touch no GPU and need no new contract; step 3 is a CPU run. This is the
+second reason for the answer to question 5 of section 10: the critical path of this pilot
+was never the GPU.
+
+1. **A consolidated map registry.** One new config that is only the union, per dataset, of
+   the map definitions of E9 v4, v5, v6, v7 and v7_1, hashed. No re-audit, no new
+   acquisition, no model. Mechanical, and the artefact that unblocks the rest. Not verified:
+   whether every v5 to v7_1 map already has its coordinate-mapping step, without which this
+   step stops being mechanical.
+2. **Amend §3.2 of the control protocol in the same pass as its §8**, which already awaits
+   the owner. Two changes: the margin binds to the registry instead of to "E9 v4"; and the
+   transition rule the project lacks is written down — *an artefact built under an earlier
+   map set stays valid as built, carries the label of the set it used, and is rebuilt only
+   when a decision depends on the difference*. Without that sentence the next acquisition
+   repeats all of this.
+3. **Re-inventory admissibility against the registry**, same four datasets, same offsets.
+   Only then does the owner fix the coverage floor. One rule collision to declare here: the
+   *E. coli* part reads RegulonDB coordinates and so must stay on the workstation, while
+   the other three go to bioserver04. It is the one point where the project's two standing
+   rules meet.
+4. **Decide the NC1 arm's data.** Either accept the `recon` panels as built under the v4
+   set, labelled, with the residual margin violation **quantified** against the registry (a
+   coordinate check, no rebuild); or rebuild the panels of the two affected datasets. The
+   first, with the quantification, is the recommendation, and a rebuild only if the count is
+   material. The decision cannot be taken today because that number does not exist.
+5. **The pilot's own corrections** in one pass over this proposal: the NC0 ratio rule in
+   section 4, the order of the motif argument in section 2, and the metric and aggregation
+   of the promotion rule.
+6. **Provenance.** R-822 records the admissibility and placement work; what is left is the
+   F-number for the admissibility measurement itself.
+
+**Not now:** do not fix the floor; do not promote a panel; do not open a successor of the
+control protocol for NC3p alone (question 4 of section 10); and do not rebuild the `recon`
+panels before the quantification of step 4.
+
+### 12.5 One correction already made, kept here for the reader
+
+A first pass of the inventory placed the CDBProm native negatives about 465 nt too far
+downstream, by applying the positive crop's `tss_index: 500` to negative records of 100 nt.
+Corrected in R-822, which measures the mapped interval instead of an anchor and asks §3.2 of
+a negative only where its record is the 81-nt window. The admissibility counts of section
+12.1 were never affected. The corrected placement matters to this pilot for one reason: on
+CDBProm *S.* Typhimurium the median native negative starts at +189 nt with quartiles at +93
+and +291, and the +200 window spans +140 to +221, so on the median positive the downstream
+offset panel is the `source` negative's own neighbourhood rather than an independent
+condition. The +300 window (+240 to +321) is still inside the third quartile. Only the
+1000-nt magnitude is clear of it, and by a maximum rather than a percentile: the furthest
+paired negative starts at +402 (*S.* Typhimurium) and +399 (*C. pneumoniae*), so its
+interval ends by +501 while the +1000 window starts at +940. The reading rule of section 9
+that each sign is its own panel therefore has a measured reason; the two downstream steps of
+the CDBProm datasets must either leave the series or be reported with the overlap declared
+and the panel's independence denied in writing.
