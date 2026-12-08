@@ -19093,3 +19093,12 @@ The contract's pending list keeps only the bounded release.
 - **Timing (D5).** The owner holds the G3 refit v3 test release until this pilot is read; the readout goes to the G3 v3 session with its R number and decision.
 - **Tests.** The contract hash and the release are pinned in `tests/test_modeling_pilot_k.py` (15 tests pass on the workstation).
 - **State.** No dataset, split, or other gate changed. No test partition was read.
+
+## R-831 · 2026-12-08 · SparseCapsProm 36-dataset search: study contract drafted
+
+- **Request (project owner, 2026-12-08, "Redija").** Draft the successor that the positive stage 3 readout allows (R-828).
+- **Contract.** `configs/sparse_capsprom_local_study_v1.yaml` (`cda26474…`), status draft awaiting owner design approval, every gate closed. The stage 3 search unchanged (model T3, space, TPE K = 50 and S = 10, pruning, epoch rule, rule-B lock), one study per dataset on all 36 datasets of training contract v2, with the 6 sensitivity datasets listed apart; inner folds only, no test partition. `load_efficient_study` accepts it; no new code is needed (`run_efficient_local_study.py search --dataset` runs one dataset per call).
+- **Open owner decisions (first option recommended).** S1 scope (all 36 at K = 50; or 30 primary; or K = 25). S2 protocol (stage 3 unchanged; or a lower learning-rate bound and 100 epochs, since P. putida hit both limits). S3 comparator for the later readout (the G3 refit v3 lock, inner folds as run at seeds 13, 29, 71, against T3 refit at the same seeds on bioserver03, with the training differences F1, 2x learning rate and SB2 declared; or also run the T0 dimension protocol on 36). S4 hosts (split by dataset between bioserver03 and homegpu01, CNNProm E. coli on bioserver03 only; or bioserver03 alone). S5 role (exploratory; a positive readout supports only an amendment naming SparseCapsProm as a candidate group). S6 readout rule (median over the 30 primary datasets of T3 − G3 v3 at least −0.01 and parsimony on at least 20 of 30).
+- **Cost.** About 7,700 fits after pruning, some 110 to 180 GPU hours, rough: 3 to 4 days on two GPUs, 5 to 8 on bioserver03 alone.
+- **Test.** `tests/test_sparse_capsprom_local_study_v1.py` (loader, parity of model, search, training and lock with stage 3, closed gates); 12 passed on bioserver04 with the stage 3 tests, ruff clean.
+- **State.** No run, release, dataset, or split changed. No test partition was read.

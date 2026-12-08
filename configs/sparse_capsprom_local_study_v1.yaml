@@ -1,0 +1,229 @@
+# Study contract of the SparseCapsProm 36-dataset search: the stage 3 search protocol
+# (configs/sparse_capsprom_search_study_v1.yaml) run on every dataset of training contract v2.
+# The stage 3 readout was a positive screen on the pilot P trio (R-828): the T3 lock kept or
+# exceeded the T0 dimension lock with 0.10 to 0.73 of its parameters. Its contract says a positive
+# screen supports only a successor on the 36 datasets with its own contract; this is that
+# contract. Drafted R-831; the owner decisions S1 to S6 below are open, and every gate is closed.
+# tests/test_sparse_capsprom_local_study_v1.py checks the pins and the parity with stage 3.
+study:
+  name: sparse-capsprom-local-study-v1
+  version: 0.1.0
+  status: draft_awaiting_owner_design_approval
+  drafted_on: '2026-12-08'
+  research_log: R-828, R-831
+  specification: specs/sparse_capsprom_proposal.md (section 9a, after stage 3)
+  setting: local
+  confirmatory_use_enabled: false
+  purpose: >-
+    exploratory screen on the 36 datasets; with the stage 3 search unchanged, how many trainable
+    parameters does the rule-B lock of SparseCapsProm (T3) need per dataset, and, in a later
+    readout, does it stay within delta of the G3 CapsProm lock of the thesis protocol (E3)
+  owner_decisions:  # proposed; the first option of each is recommended
+    S1: >-
+      scope; all 36 datasets, one K = 50 study each (M-11 parity with the G3 local study), the 30
+      primary datasets read first and the 6 sensitivity datasets apart (recommended). Alternatives:
+      the 30 primary datasets only; or K = 25 per dataset, which halves the cost but breaks parity
+    S2: >-
+      protocol; the stage 3 search unchanged (space, sampler, pruning, epoch rule, lock rule B),
+      so every lock is chosen as the trio locks were (recommended); the readout counts locks on a
+      boundary and fold jobs at the 50-epoch cap. Alternative: lower the learning-rate bound to
+      3e-5 and raise maximum epochs to 100, since on P. putida the lock sat at 1.019e-4 and most
+      readout jobs ran to the cap (R-828); that makes it a different protocol from the trio
+    S3: >-
+      comparator of the later readout; the G3 refit v3 lock of each dataset (the CapsProm of E3),
+      read from its inner folds as run on bioserver03 at run seeds 13, 29, 71 (as pilots J and K
+      do), against the T3 lock refit at the same seeds on the same host (recommended). The two
+      arms differ in training (G3 v3 adds F1, twice the lock learning rate, and SB2), and every
+      contrast says so. Alternative: run the T0 dimension protocol on the 36 datasets as well and
+      compare T3 with it, as the trio readout did; this doubles the cost
+    S4: >-
+      hosts; split by dataset between bioserver03 (RTX 3060, the G3 v3 run folder whose 36
+      training files passed check_materialized) and homegpu01 (GTX 1080) when it is reachable,
+      each dataset's whole study on one host and the host recorded in the lock record; the
+      CNNProm E. coli set on bioserver03 only (recommended). Alternative: bioserver03 only, about
+      twice the wall time
+    S5: >-
+      role; exploratory, as stage 3; no change to E3, its locks, or the thesis protocol. A positive
+      readout would support an amendment that names SparseCapsProm as a candidate group, with its
+      own approval (recommended)
+    S6: >-
+      readout rule (fixed in the readout contract before any refit): per dataset the median over
+      the three seeds of (T3 - G3 v3), with the parameter ratio; positive when the median of those
+      differences over the 30 primary datasets is at least -delta and the parsimony reading (at
+      least -delta and fewer parameters) holds on at least 20 of them (recommended)
+  axis_parity: >-
+    declared break, as in stage 3: the G3 frozen space fixes output_dim at 16 and primary_dim at
+    8 to 11; this space searches d_in from 4 to 16 and d_out in {16, 32}. Every contrast with the
+    G3 lock reports the break next to every number, with the training differences of S3
+  forking_paths_note: >-
+    T3 and its search space were chosen on the pilot P trio (pilots T and Y, stages 1 to 3), which
+    is part of the 36; the readout reports the trio apart from the other 33 datasets
+
+inherits:
+  template_contract: configs/efficient_capsprom_dimension_study_v1.yaml
+  template_contract_sha256: bbe94d0fc4b2fa9e6e5cdbbf75d7a8830f5fcd26d766ceeab73b2c0562747a70
+  efficient_study_contract: configs/efficient_capsprom_local_study_v1.yaml
+  efficient_study_contract_sha256: 89b91d08a4931f2bb583cb782e7e9959ebfaaeba2e7e8eeb9fef91e1d56d6930
+  pilot_t_contract: configs/modeling_pilot_t_v1.yaml
+  pilot_t_contract_sha256: eaa04b101a56a7b3c8fb3c082126a142b1fa36c82504a85aaf1cb3a10b30bf4f
+  pilot_y_contract: configs/modeling_pilot_y_v1.yaml
+  pilot_y_contract_sha256: 05ad227cba603b5a8426f4689f1be2038e2bc747adc9c7019b1f58253d66bc3e
+  stage2_contract: configs/sparse_content_stage2_v1.yaml
+  stage2_contract_sha256: 19554ee17f3ebeb1e898e203558a6aca954c6fe6a1907a374b9067059e770cb7
+  stage2_decide_sha256: df0eaf59aca1e8cb22b0525b6239e8cae3cde0d6c0cdf3f20056442e90a9d4c0  # outputs/remote_snapshots/sparse_content_stage2_v1/decide.json (R-691), git-ignored
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+
+  predecessor: configs/sparse_capsprom_search_study_v1.yaml
+  predecessor_sha256: 2be22a7a1af61f33f68c791003e50c4b450115d86d25b0345eeeae15cc2b0962
+  predecessor_readout: configs/sparse_capsprom_search_readout_v1.yaml
+  predecessor_readout_sha256: bc546694cfe91b3fc190db1c7ba851381f765033bdabf564ebb1028bf2317207
+  predecessor_lock_record: manifests/provenance/sparse_capsprom_search_study_v1_locks/locks.json
+  predecessor_lock_record_sha256: c13dfb5913adee95cf877352bd1061596dbbff6fa1416577c4f10fd24592bf83
+  g3_final_contract: configs/capsprom_g3_local_final_v3.yaml
+  g3_final_contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+
+model:
+  name: sparsecapsprom
+  arm: T3 of pilot T (R-609) and stage 2 (R-691)
+  code: src/capsprom/models/capsprom_efficient.py
+  reason: the SparseCapsProm that passed pilot T against T0 with 0.17 to 0.24 of its parameters, and that no content arm beat in stage 2
+  fixed: lock stem form (unpadded convolution and ReLU), separable primary capsules, entmax-1.5 pooling over the input capsules, votes shared across positions, 2 class capsules, margin loss, decoder disabled, reconstruction weight 0, gain initialized at log(N / J); the dot-product logits are divided by sqrt(d_out)
+
+data:
+  datasets:  # the 36 of training contract v2, in its order
+    - cdbprom-anabaena-sp.orig-common-v1
+    - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cdbprom-corynebacterium-glutamicum.orig-common-v1
+    - cdbprom-helicobacter-pylori.orig-common-v1
+    - cdbprom-klebisiella-pneumoniae.orig-common-v1
+    - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+    - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+    - cdbprom-salmonella-typhimurium.orig-common-v1
+    - cdbprom-streptomyces-coelicolor.orig-common-v1
+    - cdbprom-synechocistis.orig-common-v1
+    - cnnprom-bacillus-subtilis.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+    - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+    - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+    - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+    - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+    - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+    - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+    - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+    - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+    - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+    - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+    - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+    - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+    - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+    - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+    - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+    - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+    - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+    - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+    - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+    - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+    - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  sensitivity_datasets:  # analysis_scope sensitivity in training contract v2; read apart
+    - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+    - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+    - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+    - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+    - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+    - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  inner_folds: [0, 1, 2, 3, 4]
+  test_partitions_read_by_the_search: false
+  regulondb_limit: only CNNProm E. coli training-partition rows, on bioserver03 (R-152, R-172, R-175), never an acquired RegulonDB file
+
+search:
+  space:  # the T0 dimension search space with output_dims cut to {16, 32} (D2)
+    convolution_filters: [224, 480]
+    convolution_kernels: [9, 11, 13]
+    primary_channels: [12, 43]
+    primary_dims: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    output_dims: [16, 32]
+    primary_kernels: [7, 9, 11, 13, 15]
+    primary_strides: [1, 2]
+    routing_iterations: [3]
+    routing_gradient_modes: [final_iteration]
+    learning_rate: [0.0001, 0.001]
+    batch_sizes: [32, 64]
+  space_note: >-
+    every axis equals the T0 dimension search's except output_dims, cut to the two values where
+    T3 did not collapse in pilot Y or stage 2 (D2). The routing axes are fixed and unread by
+    self-attention models. d_in 16 at d_out 16 lost 0.12 to 0.16 in pilot Y; it stays in the
+    space, since the search runs each configuration at its own learning rate.
+  sampler: optuna_tpe
+  multivariate: true
+  sampler_seed: 20261110
+  workers: 1
+  trials_k: 50
+  startup_trials_s: 10
+  starting_trials: []
+  trial_unit: one configuration trained on inner folds 0 to 4 of one dataset, seed 42, full epoch rule
+  criterion: mean inner-validation MCC at threshold 0.5 over the folds evaluated so far
+  pruning:
+    resource: folds, in the fixed order 0 to 4; epochs are never pruned (F-150)
+    rungs: [2, 4, 5]
+    rule: at rungs 2 and 4, a trial numbered S or later stops if its criterion is below the median criterion of the earlier trials of the same study at that rung
+  failed_trial: reported and kept in the ledger, not rerun under the same number; an infrastructure failure may be rerun under R-121 rule 1
+  core: src/capsprom/search.py through src/capsprom/efficient_local.py (scripts/run_efficient_local_study.py search), with no new code
+
+training:
+  from: training contract v2 (neural block), as the G3 local study
+  selection_seed: 42
+  maximum_epochs: 50
+  patience: 15
+
+lock:
+  rule: rule B of M-17; the completed five-fold trial with the fewest trainable parameters (of the T3 model at its own d_in and d_out) within 0.01 of the study's best criterion; ties to the lower trial number
+  record: selected trial, its rank, best trial score and size, ledger hash, and whether any axis of the lock sits on a boundary of the space (d_in 4 or 16, d_out 16 or 32 included)
+  collapse_note: a collapsed fold lowers its trial's five-fold mean by a fifth of that fold's MCC (about 0.08 to 0.16 on these datasets), so such a trial rarely falls within 0.01 of the best; the rule is not changed, and the readout states the lock's lowest fold MCC from the ledger
+  test_used_for_selection: false
+
+
+readout:  # a later stage with its own contract, written before its run (S3, S6)
+  comparator: the G3 refit v3 lock of each dataset, inner folds as run at run seeds 13, 29, 71 (S3)
+  refit: the T3 lock of each dataset with seeds 13, 29, 71 on the five inner folds, on bioserver03 in the G3 v3 environment
+  primary: per dataset, the median over seeds of the paired difference (T3 lock - G3 v3 lock) of the mean best validation MCC over five folds, with the parameter ratio
+  summary: S6, over the 30 primary datasets; the 6 sensitivity datasets and the pilot P trio reported apart
+  descriptive: lock dimensions and boundary axes per dataset; fold jobs at the epoch cap; degenerate-fit rate by d_in and d_out over the search fits (M-20f); class-capsule norms at the best checkpoints
+  test_evaluation: never in this study
+
+code_needed: []  # scripts/run_efficient_local_study.py search --dataset runs one dataset's study per call; report runs where the 36 ledgers are gathered, and the lock record names each dataset's host
+
+cost_estimate:
+  inner_fits_before_pruning: 9000 (36 datasets x 50 trials x 5 folds); stage 3 completed 639 of 750 after pruning
+  hours: >-
+    stage 3 ran 639 fits on the trio in 10.4 h on the GTX 1080 of homegpu01 (R-783), about one
+    minute a fit on mixed sizes; at that rate about 7,700 fits take some 110 to 180 GPU hours,
+    rough, so about 3 to 4 days on two GPUs (S4) or 5 to 8 days on bioserver03 alone
+
+execution:
+  hosts: S4
+  output_root: outputs/sparse_capsprom_local_study_v1
+  tracking_uri: sqlite:///outputs/sparse_capsprom_local_study_v1/mlflow.db
+  resume: the search ledger is rewritten atomically after each fit (search.py)
+  gpu_sharing: never with another run
+
+pending:
+  - owner approval of S1 to S6
+  - an authorized bounded release per host, naming the commit and the host snapshot
+  - the readout contract before any refit runs
+
+execution_gates:
+  owner_study_approval: false
+  search_enabled: false
+  test_evaluation_enabled: false
