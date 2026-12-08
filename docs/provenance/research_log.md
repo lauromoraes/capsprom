@@ -19347,3 +19347,12 @@ The contract's pending list keeps only the bounded release.
 - **Releases** (authorized): epochs `2a3d1c71…`, final fits `18a30635…`, each opening its gate alone; the final-fit release is authorized ahead and runs in the same host chain when the epoch stage exits 0, its epoch plan hash to be recorded at return.
 - **Tests.** `tests/test_g2a_local_final_v1.py` (contract against v3, the swap on three locks, matching and the SB2 count on all 36, the test predictor against `predict_cnnprom_checkpoint`, the stem guard, the rule, the two releases); `tests/test_capsprom_stem_normalization.py` now expects `d3_config` to accept F1. Focused tests on bioserver04: 52 passed, 8 skipped; ruff clean. The full suite (`make check-remote` before the release update): 1,602 passed, 1 failed in another session's test (PGCaps synthetic, `motif_layer_code` pin).
 - **State.** No dataset, split, lock, or gate of another contract changed. No test partition was read.
+
+## R-851 · 2026-12-08 · SparseCapsProm 36-dataset search: bioserver03 part stopped by the owner
+
+- **Order (project owner, 2026-12-08, through the monitor session).** "Pode parar o experimento SparseCapsProm em bioserver03 e retirar da GPU. A prioridade agora é resolver os experimentos da sessão 'Experimentos da tese'."
+- **Done by the monitor session at 18:46Z.** SIGTERM to the waiter `ops/chain_s36.sh`, then to `run_search.sh` and its Python process; both ended on TERM. The GPU is free; the resume row chain-s36 was removed (backup `resume_jobs.tsv.bak-chain-s36-stopped`). The run had started at 16:04:56Z and was paused twice by the G3 session (16:16Z and 17:31Z) for the G3 refit v3 and G1 tests.
+- **State.** No dataset finished. The first study (CDBProm *Anabaena*) has a ledger with 146 fits: 26 completed and 6 pruned trials, and 1 trial interrupted mid-fit. The ledger is rewritten after each fit, so a later run resumes from it; the interrupted trial is handled by the search's resume. The 18 other datasets have no ledger. Registry entry sparse-capsprom-local-study-v1-bioserver03 set to stopped.
+- **homegpu01.** Its 17 datasets keep running (PID 1772); the order was about bioserver03 only.
+- **Next.** Nothing on bioserver03 without a new owner order. The 36-dataset readout needs all 36 locks, so the 19 bioserver03 datasets stay pending.
+- No test partition was read.
