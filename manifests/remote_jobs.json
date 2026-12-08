@@ -2418,6 +2418,26 @@
       "started_at_utc": null,
       "status": "queued",
       "working_directory": "/mnt/nupeb/dprom/sparse_capsprom_local_study_v1"
+    },
+    {
+      "command": "./run_g3v3_test.sh (sha256 0e248057...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v3.yaml --stage test --release configs/capsprom_g3_local_final_v3_test_release_v1.yaml --device cuda",
+      "configuration": "configs/capsprom_g3_local_final_v3_test_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_test",
+      "job_id": "capsprom-g3-local-final-v3-test",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_test.log",
+      "notes": "R-840. G3 refit v3 test scoring: strategy A on the 360 final models, sensitivity C on the 1,800 fold checkpoints, and the rule (ii) sensitivity, on the 36 test panels; inference only. Release b6ea2c51... (authorized R-840) pins the protocol v6 execution successor v2 (32d31d9f..., test gate opened by the owner). Code 6261195 as an LF git archive (6d7eae97...), 1,411 files verified (tmp/snapshot_6261195.sha256, SNAPSHOT_COMMIT), extracted over the v3 run folder. The 36 test panels sent after authorization (tmp/panels.tar 5debef8f...) and matched to the materialization record; the 108 training files match copied.sha256; the rule (ii) list copied from the residual-audit host folder to outputs/rule_ii/ (4ad483a1..., 293 records); the final plan state hashes to f391dbd6.... Dry check passed (logs/dry_check_test.txt): load_test_stage with every pin, panels hashed, all 2,160 checkpoint paths present, the command without --release refused. GPU: by owner decision (2026-12-08, \"Freeze the search\") the SparseCapsProm search on bioserver03 (job sparse-capsprom-local-study-v1-bioserver03, python PID 141527) was frozen with SIGSTOP at 16:16:16Z for this job; the waiter /mnt/nupeb/dprom/ops/chain_g3t.sh (bc7740c9..., PID 142531, resume row chain-g3t, backup resume_jobs.tsv.bak-chain-g3t, log ops/chain_g3t.log) started run_g3v3_test.sh and sends SIGCONT to the search when logs/exit_code_test appears, whatever its value; it then writes ops/chain_g3t.exit.",
+      "remote_process_id": 142547,
+      "result_paths": [
+        "outputs/capsprom_g3_local_final_v3/test/plan_state.json",
+        "outputs/capsprom_g3_local_final_v3/test/predictions/",
+        "outputs/capsprom_g3_local_final_v3/test/test_report.json",
+        "outputs/capsprom_g3_local_final_v3/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-08T16:16:36Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
