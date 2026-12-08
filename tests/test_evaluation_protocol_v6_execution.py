@@ -82,3 +82,14 @@ def test_approval_opens_the_evidenced_gates_and_keeps_ranking_and_test_closed() 
         assert gates[gate] is item["proposed"], gate
     detail = successor["statistical_detail"]["below_minimum_interval"]
     assert detail["implementation"] == "capsprom.statistical_comparison.cluster_median_bootstrap_interval"
+
+
+def test_version_2_opens_only_the_test_gate_of_version_1() -> None:
+    v1, v2 = _load(SUCCESSOR), _load(Path("configs/evaluation_protocol_v6_execution_v2.yaml"))
+    assert v2["protocol"]["test_evaluation_approval_log"] == "R-840"
+    assert v2["execution_gates"] == {**v1["execution_gates"], "test_evaluation_enabled": True}
+    assert v2["execution_gates"]["confirmatory_ranking_enabled"] is False
+    for key in ("statistical_detail", "gate_evidence"):
+        assert v2[key] == v1[key], key
+    assert {k: v for k, v in v2["protocol"].items() if k in v1["protocol"] and k not in ("version", "status")} == {
+        k: v for k, v in v1["protocol"].items() if k not in ("version", "status")}

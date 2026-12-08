@@ -1,0 +1,89 @@
+# Execution successor of configs/evaluation_protocol_v6.yaml (DEP-6 of
+# specs/modeling_methodology.md, log R-292). Protocol v6 is a hash-locked contract, so its
+# execution gates are not edited there; as for the v4 gates in R-056, they are set here,
+# each with its evidence. No inference rule of v6 changes. The one detail added is the
+# interval of the descriptive mode below the cluster minimum, which v6 names but does not
+# specify (statistical_detail below).
+# Approved in design (R-293); the eight evidenced gates are open. Version 2 (R-840) changes
+# one thing from version 1: the owner opened test_evaluation_enabled on 2026-12-08, in the
+# owner's own words in chat, to run the G3 refit v3 test release now. Confirmatory ranking stays
+# closed. Each test evaluation still needs its own contract gate and an authorized release
+# that pins this file; opening this gate starts nothing by itself, and no test score may
+# feed back into a lock, epoch, threshold, feature, or model choice.
+protocol:
+  name: capsprom-confirmatory-evaluation-v6-execution
+  version: 2.0.0
+  status: approved_test_evaluation_opened
+  approved_on: '2026-11-24'
+  approved_by: project_owner
+  approval_log: R-293
+  test_evaluation_approved_on: '2026-12-08'
+  test_evaluation_approval_log: R-840
+  supersedes: configs/evaluation_protocol_v6_execution_v1.yaml (hash-pinned by earlier releases and studies; unchanged)
+  research_log: R-292
+  executes: configs/evaluation_protocol_v6.yaml
+  executes_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  inference_rules_changed: false
+
+statistical_detail:
+  below_minimum_interval:
+    rule_in_v6: comparison.across_datasets.below_minimum (descriptive median paired difference with interval and win/tie/loss, no confirmatory p-value)
+    interval: percentile bootstrap over dependency clusters of the median cluster effect
+    implementation: capsprom.statistical_comparison.cluster_median_bootstrap_interval
+    confidence_level: from uncertainty.confidence_level of v6 (0.95)
+    resamples: from uncertainty.bootstrap_resamples of v6 (10000)
+    seed: from uncertainty.resampling_seed of v6 (20260715)
+    applies_to: any cross-dataset reading with fewer clusters than comparison.across_datasets.minimum_clusters_for_inference (10)
+    primary_analysis_affected: false (24 clusters)
+
+gate_evidence:
+  eligibility_manifest_v5_approved:
+    proposed: true
+    evidence: configs/dataset_eligibility_manifest_v5.yaml, status reviewed, approved 2026-11-11 (R-162)
+    sha256: 47dc35ffa6a4f5e3b64d4a029b6b5a845ff013fc5aa1c7967f18d1aa52244073
+  dependency_manifest_complete:
+    proposed: true
+    evidence: configs/dataset_dependency_manifest_v5.yaml, approved (R-158), pinned by v6; every one of the 36 eligible datasets has a dependency cluster; the entries pending eligibility are GraphPro candidates outside v6
+    sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15
+  grouped_domain_window_build_v3_complete:
+    proposed: true
+    evidence: build R-105, independent audit R-106
+    build_sha256: 7b61ca03d8fefef57901b6b3a179aa4c27137d2e1eb6a38ca8932588e6669549
+    audit_sha256: fdbaa83b8920e70e288274bdc5c341454e8056ff4d4a04042939eb9b2257cd8b
+  grouped_domain_window_build_v6_complete:
+    proposed: true
+    evidence: build R-142, independent audit R-144
+    build_sha256: 50ffab68670e3318445c22c0ddd3b4dceb79407b9206440e87b1350f0eaaf6d0
+    audit_sha256: 1241475b02c7efc24f3eaa6e9e6272d8924d96e1b94c05ebe115b022f86570f4
+  record_level_cross_dataset_exclusion_complete:
+    proposed: true
+    evidence: exclusion contract v3 over the 36 datasets, pooled search, ledger, and residual test-dependence audit (R-214 to R-221; F-207 to F-209); the extension to iPro-MP that R-162 asked for
+    contract_sha256: bde9d1a558a003a900f4a1ebc5b065a515df7db12724fde811a6d6228c08283e
+    records: [manifests/provenance/cross_dataset_neighbor_exclusion_v3_search, manifests/provenance/cross_dataset_neighbor_exclusion_v3_ledger, manifests/provenance/cross_dataset_neighbor_exclusion_v3_residual_audit]
+  source_label_semantics_review_complete:
+    proposed: true
+    evidence: docs/source_label_semantics_audit.md for the 13 datasets of eligibility manifest v4; criterion E6 recorded as pass for each of the 23 iPro-MP datasets in eligibility manifest v5 (R-118)
+    audit_sha256: da45e585a81046b435e38ec34db3ce9ff2fd275851f5447f16201d3158dd1c70
+  group_bootstrap_fixture_validated:
+    proposed: true
+    evidence: tests/test_statistical_comparison.py group-bootstrap fixtures (R-056); paired_stratified_bootstrap_mcc unchanged since
+  statistical_aggregation_fixture_validated:
+    proposed: true
+    evidence: docs/statistical_aggregation_fixture_report.md (the v3 rules, unchanged in v6) and the v6 additions tested in tests/test_statistical_comparison.py (cluster minimum read from v6, no Wilcoxon below it, win/tie/loss, the cluster interval above, clusters not datasets as units) (R-292)
+    report_sha256: 6f53f21238160ce209f6aa1c2c6e135ae95cd5c0a2f72e80b9f80cec6f02fd6b
+  confirmatory_ranking_enabled:
+    proposed: false
+    reason: opens only after the E3 locks, the final fits, and an owner decision to evaluate the test partitions
+
+execution_gates:
+  owner_approval: true
+  eligibility_manifest_v5_approved: true
+  dependency_manifest_complete: true
+  grouped_domain_window_build_v3_complete: true
+  grouped_domain_window_build_v6_complete: true
+  record_level_cross_dataset_exclusion_complete: true
+  source_label_semantics_review_complete: true
+  group_bootstrap_fixture_validated: true
+  statistical_aggregation_fixture_validated: true
+  confirmatory_ranking_enabled: false
+  test_evaluation_enabled: true

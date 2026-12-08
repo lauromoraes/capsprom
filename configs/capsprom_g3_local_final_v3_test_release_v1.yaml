@@ -1,6 +1,6 @@
 # Test-evaluation release for configs/capsprom_g3_local_final_v3.yaml (G3 refit at the locks under
-# F1 at twice the lock rate with the learned per-class bias SB2; final fits R-774). DRAFT: every
-# gate is closed. Once authorized it opens only test_evaluation_enabled of that contract, through
+# F1 at twice the lock rate with the learned per-class bias SB2; final fits R-774). AUTHORIZED by
+# the owner on 2026-12-08 (R-840); it opens only test_evaluation_enabled of that contract, through
 # scripts/run_g3_local_study.py final --contract configs/capsprom_g3_local_final_v3.yaml
 # --stage test --release <this file>. capsprom.recon_global.check_release refuses it while the
 # gate below is false, and refuses any release that opens another gate as well.
@@ -12,9 +12,11 @@
 release:
   name: capsprom-g3-local-final-v3-test-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorized_by: project_owner
   drafted_on: '2026-12-07'
-  research_log: R-324, R-330, R-774, R-776
+  research_log: R-324, R-330, R-774, R-776, R-840
 
 scope:
   final_contract: configs/capsprom_g3_local_final_v3.yaml
@@ -26,8 +28,8 @@ scope:
   final_fit_plan_sha256: f391dbd6d1c788a43522c2105683655174e8995dac11cd55a6adc89954abffec  # plan_state.json returned in R-774
   materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
   materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
-  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v1.yaml
-  evaluation_protocol_execution_sha256: 85f1317475791949872593544a7b0fb5aa8d4c63c2b3b1ff83d79a4e7209776b
+  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v2.yaml
+  evaluation_protocol_execution_sha256: 32d31d9f82d0b5c759c47041d73eb922b73cad74364f31170034b7a4bb784b94
   rule_ii_audit_state: manifests/provenance/cross_dataset_neighbor_exclusion_v3_residual_audit/audit_state.json
   rule_ii_audit_state_sha256: 15023ada47ba469cefac5fd67b91602a7b734564df0e4050df60b6024c1c2907
   rule_ii_removed_list: outputs/rule_ii/removed_orig-common-v1.txt  # staged in the run folder from the residual-audit host folder (removed/orig-common-v1.txt, R-221); must hash to the audit state's removed[orig-common-v1] digest (4ad483a1...)
@@ -83,8 +85,8 @@ not_in_scope:
 
 blockers:
   - met (this draft) - the test stage rebuilds each model with the contract's training change (capsprom.g3_test.checkpoint_predictor with adjust), with tests
-  - test_evaluation_enabled of configs/evaluation_protocol_v6_execution_v1.yaml is false; it opens only by owner decision (R-293), through a new version of that successor or its own release
-  - the owner decision on the timing of test evaluation, shared with G1 (R-323), and on whether every protocol is set before any definitive run
+  - met (R-840) - the owner opened test_evaluation_enabled in configs/evaluation_protocol_v6_execution_v2.yaml, the new version of the execution successor
+  - met (R-840) - the owner decided to run this test evaluation now (2026-12-08); after the pilot K readout (R-839) that D5 of R-825 required; the G1 timing (R-323) is not decided here
 
 transfer:
   rule: >-
@@ -112,4 +114,4 @@ retention:
 execution_gates:
   epoch_selection_enabled: false
   final_fits_enabled: false
-  test_evaluation_enabled: false
+  test_evaluation_enabled: true

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from capsprom import g3_final
+from capsprom import g3_final, g3_test
 from capsprom.models.capsprom import CapsPromConfig
 from capsprom.neural_training import NeuralTrainingConfig
 
@@ -180,7 +180,7 @@ TEST_RELEASE = ROOT / "configs/capsprom_g3_local_final_v3_test_release_v1.yaml"
 FINAL_PLAN = ROOT / "outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json"
 
 
-def test_test_release_draft_pins_the_v3_final_fits_and_keeps_every_gate_closed():
+def test_test_release_pins_the_v3_final_fits_and_the_opened_protocol_successor():
     release, contract = _load(TEST_RELEASE), _load(V3)
     scope = release["scope"]
     assert scope["final_contract_sha256"] == g3_final.sha256_file(V3)
@@ -191,23 +191,25 @@ def test_test_release_draft_pins_the_v3_final_fits_and_keeps_every_gate_closed()
         assert scope["final_fit_plan_sha256"] == g3_final.sha256_file(FINAL_PLAN)
     assert scope["evaluation_protocol_execution_sha256"] == g3_final.sha256_file(ROOT / scope["evaluation_protocol_execution"])
     assert scope["seeds"] == contract["epoch_selection"]["seeds"]
-    assert release["release"]["status"] == "draft_pending_owner_authorization"
-    assert not any(release["execution_gates"].values())
+    assert release["release"]["status"] == "authorized"
+    assert scope["evaluation_protocol_execution"] == "configs/evaluation_protocol_v6_execution_v2.yaml"
+    assert g3_test.open_protocol(ROOT, scope)["bootstrap_resamples"] == 10000  # the pinned successor opens the test gate
 
 
-def test_test_release_opens_only_the_test_gate_once_authorized(tmp_path):
+def test_test_release_opens_only_the_test_gate(tmp_path):
     from capsprom.recon_global import check_release
 
     release = _load(TEST_RELEASE)
     sha = g3_final.sha256_file(V3)
+    assert [gate for gate, open_ in release["execution_gates"].items() if open_] == ["test_evaluation_enabled"]
+    check_release(TEST_RELEASE, "final_contract_sha256", sha, "test_evaluation_enabled")
     with pytest.raises(ValueError, match="does not open"):
-        check_release(TEST_RELEASE, "final_contract_sha256", sha, "test_evaluation_enabled")
-    release["execution_gates"]["test_evaluation_enabled"] = True
-    opened = tmp_path / "release.yaml"
-    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
-    check_release(opened, "final_contract_sha256", sha, "test_evaluation_enabled")
+        check_release(TEST_RELEASE, "final_contract_sha256", sha, "final_fits_enabled")
+    release["execution_gates"]["test_evaluation_enabled"] = False
+    closed = tmp_path / "release.yaml"
+    closed.write_text(yaml.safe_dump(release), encoding="utf-8")
     with pytest.raises(ValueError, match="does not open"):
-        check_release(opened, "final_contract_sha256", sha, "final_fits_enabled")
+        check_release(closed, "final_contract_sha256", sha, "test_evaluation_enabled")
 
 
 def test_the_test_predictor_rebuilds_the_v3_model_before_loading_its_checkpoint(tmp_path):
