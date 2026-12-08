@@ -19268,3 +19268,42 @@ The contract's pending list keeps only the bounded release.
 - **Descriptive placement next to G3 (R-842).** The G3 refit v3 strategy A median is 0.822 on the same 30 primary datasets and is above the G0 XGBoost seed median on 29 of 30 (B. amyloliquefaciens: 0.713 against 0.720). This is a description, not the confirmatory contrast: that step needs `confirmatory_ranking_enabled` and the owner's decision.
 - **G1.** By the owner's decision of R-844, the SparseCapsProm search on bioserver03 (python PID 141527) was frozen with SIGSTOP at 17:31:15Z. The waiter `ops/chain_g1t.sh` (cc2970a9…, PID 144951, resume row `chain-g1t`, backup taken before the row was written through a temporary file) started the usual contract at 17:31:35Z; table2 E. coli and table2 Bacillus follow. It sends SIGCONT to the search when it exits, whatever the exit codes.
 - **State.** No dataset, split, lock, or selection changed. Registry `g0-local-grid-v2-test` completed; `g1-local-cnnprom-v1-test` running.
+
+## R-846 · 2026-12-08 · Motif-capsule prototype: shifted order task, class layers without the position bias, and frozen pretrained detectors
+
+- **Request (project owner, 2026-12-07, "Rodar os testes 1, 2 e 3 no bioserver04", then "Pode utilizar bioserver02 também").** Three follow-ups of R-806: (1) whether the class layers that solve the order task read the relative arrangement of the motifs or their absolute positions; (2) whether the class layers need their per-position bias on the spacing task; (3) whether max plus linear with argmax positions failed in R-806 because its motif detectors receive no useful gradient.
+- **Run.** Motif layer, optimizer, batch order, seeds 0 to 9, 60 epochs and reading as in R-703 and R-806 (validation accuracy each epoch, read at epoch 60, no epoch chosen; learned above 0.8; Wilson 95 % interval).
+  - Test 1, shifted order task: the order task of R-806 on 211 nt, with the first motif starting in [32, 52] for the 3,000 training rows (seed 1) and the 1,000 in-range validation rows (seed 2), and in [82, 102] for 1,000 shifted validation rows (seed 3); distances 40 to 60 nt, edge margin 32 as in R-806. Arms: C10 with the squash; C10 without the per-position bias (`bias="none"`); the shortcut arm of R-703 and R-806 (`exp_squash`), also scored with the shortcut removed; max-pose routing with the absolute position appended (R-806); max-pose routing with each max pose's position relative to the length-weighted centre of the four max poses, which is unchanged when the whole sequence shifts.
+  - Test 2, spacing task of R-346: C10 without the per-position bias; the built-in class layer with `gain_init=0` and no shortcut at any epoch, with its per-position bias and with the bias held at zero.
+  - Test 3: max plus linear with argmax positions (R-806) whose motif layer is first trained for 30 epochs on a motif-identity task (161 nt, one hexamer per row away from the edges, label 1 if TTGACA; 3,000 training rows, seed 4; 1,000 validation rows, seed 5) through a linear layer on the max lengths, then frozen; only a new readout is trained for 60 epochs on the order task of R-806. Control: the same frozen detectors with a linear layer on the max lengths only.
+  - 100 fits, one thread each, code `aeb6cce` plus `shift.py` (SHA-256 `a13a4ea6…`) and launcher `shift_launch.sh` (`10d74a92…`): 55 on bioserver04 (test 1 seeds 0 to 6, test 3) and 45 on bioserver02 in the lock image (test 1 seeds 7 to 9, test 2). Ten fits on bioserver04 were killed by the system in the first pass (cause not checked) and rerun once by the launcher, which then exited 0; the launcher's empty retry on bioserver02 produced a stray empty trace, removed. A one-epoch smoke test on both hosts gave identical losses for most arms and differences in the fourth decimal for C10 and the shortcut arm. Scripts, job lists, summary script `summ_shift.py` (`1c0b8347…`) and traces: `outputs/motif_spacing_benchmark_v1/diagnosis/shift/` (not committed).
+- **Result, test 1 (shifted order task).**
+
+  | Arm | Parameters | Learned in range | 95 % interval | In-range accuracy at epoch 60, median (range) | Shifted accuracy at epoch 60, median (range) | Above 0.8 when shifted |
+  |---|---|---|---|---|---|---|
+  | C10, squash | 12,085 | 10 of 10 | 0.72–1.00 | 0.998 (0.992–1.000) | 0.222 (0.012–0.489) | 0 of 10 |
+  | C10 without the position bias | 10,693 | 0 of 10 | 0.00–0.28 | 0.500 (0.483–0.514) | 0.500 (0.477–0.518) | 0 of 10 |
+  | Shortcut, exp | 12,072 | 10 of 10 | 0.72–1.00 | 0.999 (0.995–1.000) | 0.071 (0.034–0.132) | 0 of 10 |
+  | Max-pose routing, absolute position | 10,737 | 6 of 10 | 0.31–0.83 | 0.873 (0.480–0.983) | 0.501 (0.198–0.587) | 0 of 10 |
+  | Max-pose routing, relative position | 10,737 | 3 of 10 | 0.11–0.60 | 0.534 (0.499–0.985) | 0.522 (0.498–0.989) | 3 of 10 |
+
+  - With the shortcut removed, the capsule class layer of the shortcut arm scores 0.999 in range and 0.071 shifted (medians).
+  - The three relative-position fits that learned keep their accuracy when shifted (0.954, 0.985, 0.958 in range; 0.938, 0.989, 0.914 shifted); the other seven stay near chance on both sets (one at 0.735 and 0.720).
+- **Result, test 2 (spacing task).**
+
+  | Arm | Parameters | Learned | 95 % interval | Accuracy at epoch 60, median (range) | First epoch above 0.8 (median) |
+  |---|---|---|---|---|---|
+  | C10 without the position bias | 10,693 | 9 of 10 | 0.60–0.98 | 0.988 (0.547–0.996) | 9 |
+  | Built-in layer, no shortcut | 11,027 | 8 of 10 | 0.49–0.94 | 0.985 (0.516–0.997) | 34 |
+  | Built-in layer, no shortcut, bias held at zero | 10,675 | 7 of 10 | 0.40–0.89 | 0.955 (0.500–0.994) | 36 |
+
+  For reference, C10 with the bias learned in 9 of 10 (first epoch 6) and the shortcut arm in 10 of 10 (first epoch 4) in R-703.
+- **Result, test 3 (frozen pretrained detectors, order task).** Identity accuracy after 30 epochs of pretraining: 0.980 median (minimum 0.921). With the detectors frozen, max plus linear with argmax positions (9 trained parameters) learned in 10 of 10 (0.72–1.00), 0.973 median (0.959–0.994), above 0.8 from the first epoch; the control without positions (5 trained parameters) stayed at 0.500 in all ten seeds (0 of 10, 0.00–0.28).
+- **Reading.**
+  - The class layers with the per-position bias solve the order task by absolute position: C10 and the built-in layer score 0.07 to 0.22 on the shifted set, below chance, so the rule they learned inverts there (in training, the positions of the shifted first motif held the second one). Without the bias, C10 cannot solve the order task at all. The order result of R-806 for these layers therefore does not show that they read the relative arrangement.
+  - Max-pose routing with the absolute position also fails to transfer. With the relative position, the fits that learn transfer intact, so a pose-relative readout is the only one here that reads the arrangement; it learns in only 3 of 10 seeds, which is now an optimisation question for that head.
+  - On the spacing task the per-position bias is not needed: C10 learns in 9 of 10 without it, as with it in R-703. The built-in layer without any shortcut learns late (median first epoch 34 to 36) and fails in 2 or 3 seeds, with or without the bias.
+  - Test 3 confirms the R-806 hypothesis: with detectors that already tell the two hexamers apart, a linear layer on the max lengths and argmax positions solves the order task from the first epoch, and without positions it cannot. The failure of max plus linear with positions in R-806 is a missing training signal for the detectors, not a lack of capacity.
+  - Correction to the R-806 reading of the switched-off shortcut: the shortcut does help the built-in layer, which learns at a median of epoch 34 without it (test 2) against epochs 8 to 11 when the shortcut is removed after epoch 5 to 10 (R-806). The likely route, consistent with test 3, is that the shortcut trains the motif detectors, after which the class layer learns in a few epochs; the claim of R-806 that max-pose routing without a shortcut learned as fast still holds.
+- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
+
