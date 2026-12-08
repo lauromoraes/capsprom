@@ -1035,7 +1035,7 @@ Current state:
   the E15 and E16 study contracts, and the eukaryotic manifests, exclusion contract, 251-nt
   control build, M-13 reference, and 251-nt screening, each authorized separately.
 
-## Thesis Experiment Status (2026-12-08, through R-847)
+## Thesis Experiment Status (2026-12-08, through R-861)
 
 One row per experiment of the matrix in `specs/modeling_methodology.md`, in thesis
 order (chapter 7 numbering, `docs/glossary.md`). The research log stays the record;
@@ -1046,19 +1046,20 @@ this table only summarizes it.
 | – | E. coli pilot replication (E0) | Inner folds and 40 final fits done (R-099); test not run. |
 | 1 | Classical baselines (E1, G0) | Done through test: 396 G0 v2 final models scored once (R-847); primary median MCC 0.483 (logistic regression), 0.468 (XGBoost). |
 | 2 | CapsProm screening (E2) | Done (screening v1, R-273); frozen space v1 (R-279). |
-| 2 | CapsProm versus CNNProm, local (E3, primary) | G3 refit v3 tested (R-842): primary median MCC 0.822 over 30 datasets. G1 test running on bioserver03 (R-847). The confirmatory contrast waits for `confirmatory_ranking_enabled` (owner). |
-| 3 | Capsules beyond the stem (E4, G2a) | Learning rate decided (R-730); `d3_config` must accept F1 and SB2; no E4 contract yet. |
-| 4 | Search gain and floor gain (E5) | Floor gain descriptive only so far (G3 above G0 XGBoost on 29 of 30, R-847); reference-arm final fits not run. |
+| 2 | CapsProm versus CNNProm, local (E3, primary) | Done: G3 refit v3 and G1 tested (R-842, R-847); gate opened by the owner, contrast rejected at 0.025: median cluster effect +0.033 MCC (95% interval 0.021 to 0.041), 24 of 24 clusters (R-855). |
+| 3 | Capsules beyond the stem (E4, G2a) | Done: matched CNN contract, run and test (R-850 to R-859); contrast rejected at 0.05/3: +0.017 MCC (0.010 to 0.025), 21 of 24 clusters (R-859). |
+| 4 | Search gain and floor gain (E5) | Floor gain rejected at 0.05/3: +0.327 MCC (0.248 to 0.390), 24 of 24 clusters (R-855); search gain descriptive only, reference-arm final fits not run. |
 | 5 | Routing ablation (E8) | Inner folds run on the pre-refit locks, reading "equivalent" (R-457 to R-461); final fits and test not run. |
 | 6 | Token representation (E9) | Pilot P read out (A4 promoted, R-239); ablation at the locks not run. |
 | 7 | Second input and fusion (E10) | As E9; pilot K adopted no arm, K1 a descriptive lead only (R-839). |
-| 8 | Substitution sensitivity (E11) | Design only; waits for E3 and E4. |
+| 8 | Substitution sensitivity (E11) | Design only; E3 and E4 are done, so it now waits only for its own contract and release. |
 | 9 | Cross-organism transfer (E6, primary) | Design approved (R-163, R-188); nothing run; largest compute item. |
 | 10 | Leave-one-cluster-out (E7) | Waits for E6. |
 | 11 | Global CapsProm and global CNN (E15, E16) | Frozen spaces approved (R-406, R-470); study contracts v3 drafted (R-429, R-431); the residual stem axis closed at B = 0 (R-819); neither study run. |
-| 12 | Cross-study scoring (E12) | Audit done (R-160); inference after the E3 test. |
+| 12 | Cross-study scoring (E12) | Audit done (R-160); the E3 test is done, no inference contract yet. |
 | 13 | 251-nt eukaryotic windows (E13) | Protocol approved (R-260); manifests, exclusion, control build, M-13 reference and screening pending. |
-| 14 | Contextual and later models (E14, G4) | M-2 decided (R-805); frozen-encoder pilot read out, its CNN control did not train (R-845); SparseCapsProm 36-dataset search running on homegpu01 and bioserver03 (R-834, R-837). |
+| 14 | Contextual and later models (E14, G4) | M-2 decided (R-805); frozen-encoder pilot read out, its CNN control did not train (R-845); SparseCapsProm 36-dataset search stopped by the owner (R-851, R-852). |
+| – | Negative-control reading on the recon panels | Done, descriptive (R-856 to R-861): median MCC drop G3 0.054, G2a 0.043, G1 0.050, G0 0.227; 23, 23, 22 and 24 of 24 clusters drop. |
 
 ## Phase 5: Interpretability and Thesis Artifacts
 
