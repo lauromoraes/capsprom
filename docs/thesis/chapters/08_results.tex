@@ -257,7 +257,8 @@ the CapsProm reference architecture, was not run in this version.
 
 The test negatives of Experiments~1 to~4 are those of the sources. To see how
 much of each model's score depends on how those negatives were drawn, the final
-models of the tuned CapsProm, CNNProm, and the chosen classical baseline scored,
+models of the tuned CapsProm, its parameter-matched CNN, CNNProm, and the
+chosen classical baseline scored,
 unchanged, the test panels of the reconstructed datasets, in which the same
 test promoters are paired with genomic GC-matched negatives
 (Section~\ref{sec:protocol-negative-controls}). The reading compares, for each
@@ -281,24 +282,26 @@ Model & MCC drop & AUROC drop & Clusters & MCC, source & MCC, genomic \\
  & (95\% interval) & (95\% interval) & dropping & negatives & negatives \\
 \midrule
 Tuned CapsProm & 0.054 (0.030--0.101) & 0.016 (0.010--0.036) & 23 of 24 & 0.823 & 0.782 \\
+Matched CNN & 0.043 (0.027--0.089) & 0.015 (0.010--0.033) & 23 of 24 & 0.794 & 0.750 \\
 CNNProm & 0.050 (0.035--0.101) & 0.018 (0.010--0.037) & 22 of 24 & 0.798 & 0.731 \\
 Classical baseline & 0.227 (0.190--0.302) & 0.151 (0.127--0.201) & 24 of 24 & 0.440 & 0.173 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:results-negative-control} gives the result. Both neural models
-kept most of their performance: the tuned CapsProm lost a median of 0.054 MCC
-and CNNProm 0.050, with AUROC drops below 0.02, while the classical baseline lost
+Table~\ref{tab:results-negative-control} gives the result. The three neural
+models kept most of their performance: the tuned CapsProm lost a median of
+0.054 MCC, its matched CNN 0.043, and CNNProm 0.050, with AUROC drops below
+0.02, while the classical baseline lost
 0.227 MCC, about half of its score, and 0.151 AUROC, and dropped in every
-cluster. The largest drops of both neural models were on CNNProm
-\textit{E.~coli} $\sigma^{70}$ (0.33 and 0.35) and CDBProm
-\textit{B.~amyloliquefaciens} (0.30 and 0.32); a few iPro-MP datasets gained
-slightly. On the six sensitivity datasets the median MCC drops were 0.025,
-0.022, and 0.164. Unannotated promoters among the genomic negatives would be
+cluster. The largest drops of the neural models were on CNNProm
+\textit{E.~coli} $\sigma^{70}$ (0.33 to 0.35) and CDBProm
+\textit{B.~amyloliquefaciens} (0.30 to 0.32); a few iPro-MP datasets gained
+slightly. On the six sensitivity datasets the median MCC drops were 0.025 for
+the tuned CapsProm, 0.029 for the matched CNN, 0.022 for CNNProm, and 0.164 for
+the classical baseline. Unannotated promoters among the genomic negatives would be
 scored as false positives, so each drop is an upper bound on how much a model
-relies on properties of the source negatives. The parameter-matched CNN of
-Experiment~3 was not scored on these panels.
+relies on properties of the source negatives.
 
 
 \section{Components and Inputs (Experiments 5 to 8)}\label{sec:results-features}
