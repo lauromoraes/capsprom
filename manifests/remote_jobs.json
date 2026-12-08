@@ -2320,6 +2320,30 @@
       "working_directory": "/home/lauro/capsprom_runs/frozen_encoder_capsule_head_pilot_v1",
       "code_commit": "dc88aaa",
       "last_checked_at_utc": "2026-12-07T23:15:00Z"
+    },
+    {
+      "command": "./run_s3r.sh (sha256 037b57ce...): PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_dimension_readout.py prepare --config configs/sparse_capsprom_search_readout_v1.yaml (once), then CUBLAS_WORKSPACE_CONFIG=:4096:8 ... run --config configs/sparse_capsprom_search_readout_v1.yaml --release configs/sparse_capsprom_search_readout_v1_release_v1.yaml --device cuda; after a zero exit, decide and norms --device cuda on the host",
+      "configuration": "configs/sparse_capsprom_search_readout_v1_release_v1.yaml",
+      "exit_code": null,
+      "exit_code_path": "logs/exit_code_s3r",
+      "finished_at_utc": null,
+      "integrity_status": "snapshot_and_launch_scripts_sha256_verified_on_host",
+      "job_id": "sparse-capsprom-search-readout-v1",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_s3r.log",
+      "notes": "R-793, R-795, R-817, R-827. Readout of the content-pooling stage 3 search: arm D (T3 lock) and arm E (T0 dimension lock) refit with seeds 42 to 44 on the five inner folds of the pilot-P trio, 18 units, 90 fold fits; contract bc546694..., release d46e6a01..., D lock record c13dfb59.... Moved from homegpu01 (no SSH) to bioserver03 by the owner on 2026-12-08. Code fc588e5 as an LF git archive extracted over the T0 search run folder's code (outputs/, data/, logs/ untouched), 1,376 files verified (logs/snapshot_s3r_sha256.txt, SNAPSHOT_COMMIT_S3R); the three stage 3 ledgers sent to outputs/sparse_capsprom_search_study_v1/search/ and hash-checked. CPU dry check passed (logs/dry_check_s3r_cpu.txt). Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_s3r.sh (sha256 b932d824..., PID 127136, log ops/chain_s3r.log, resume row chain-s3r, backup resume_jobs.tsv.bak-chain-s3r; a first waiter, PID 126913, was stopped because its pgrep matched the launch shell). Held by ops/chain_s3r.after until the monitor session writes the G3 v3 test exit path there (or touches ops/chain_s3r.release); then it starts run_s3r.sh after the RTX 3060 is free at two checks five minutes apart.",
+      "remote_process_id": 127136,
+      "result_paths": [
+        "outputs/sparse_capsprom_search_readout_v1/plan_state.json",
+        "outputs/sparse_capsprom_search_readout_v1/decide.json",
+        "outputs/sparse_capsprom_search_readout_v1/norms.json",
+        "outputs/sparse_capsprom_search_readout_v1/units/<dataset>--<arm>--s<seed>/jobs/<config>/<dataset>/fold-<k>/",
+        "outputs/sparse_capsprom_search_readout_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": null,
+      "status": "queued",
+      "working_directory": "/mnt/nupeb/dprom/efficient_capsprom_dimension_study_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
