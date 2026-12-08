@@ -2383,12 +2383,12 @@
       "configuration": "configs/sparse_capsprom_local_study_v1_search_release_homegpu01_v1.yaml",
       "exit_code": null,
       "exit_code_path": "logs/exit_code",
-      "finished_at_utc": null,
+      "finished_at_utc": "2026-12-08T18:48:13Z",
       "integrity_status": "snapshot_launch_script_and_17_datasets_training_files_sha256_verified_on_host",
       "job_id": "sparse-capsprom-local-study-v1-homegpu01",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_search.log",
-      "notes": "R-831 to R-836, R-837. SparseCapsProm 36-dataset search (configs/sparse_capsprom_local_study_v1.yaml bb4b26b2..., approved R-832), split by dataset between two hosts (S4). Code 47c7b6b as an LF git archive, 1,386 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT); CPU dry check passed (logs/dry_check_cpu_47c7b6b.txt: loader with pins, release opens only search, the host's training files match the materialization record, no ledger yet). run_search.sh runs the release's datasets one at a time with run_efficient_local_study.py search --dataset; a failing dataset stops the loop; exit code in logs/exit_code; per-dataset report in logs/search_<dataset>.json. homegpu01 part: 17 datasets, release bcb8470d..., GTX 1080, about 72 GPU h rough. Training files of the 17 streamed from the bioserver03 G3 refit v3 run folder (never stored on the workstation) and checked against copied.sha256 (logs/data_sha256.txt, 34 files). GPU memory check of the space corners passed (logs/dry_check_gpu.txt, peak 279 MiB). A first start at 14:23:46Z failed before any fit (the runner resolved all 36 datasets' files; fixed in R-836, log kept in logs/failed_20261208T1423Z/). Started 14:30:18Z, run_search.sh PID 1772.",
+      "notes": "R-831 to R-836, R-837. SparseCapsProm 36-dataset search (configs/sparse_capsprom_local_study_v1.yaml bb4b26b2..., approved R-832), split by dataset between two hosts (S4). Code 47c7b6b as an LF git archive, 1,386 files verified (logs/snapshot_sha256.txt, SNAPSHOT_COMMIT); CPU dry check passed (logs/dry_check_cpu_47c7b6b.txt: loader with pins, release opens only search, the host's training files match the materialization record, no ledger yet). run_search.sh runs the release's datasets one at a time with run_efficient_local_study.py search --dataset; a failing dataset stops the loop; exit code in logs/exit_code; per-dataset report in logs/search_<dataset>.json. homegpu01 part: 17 datasets, release bcb8470d..., GTX 1080, about 72 GPU h rough. Training files of the 17 streamed from the bioserver03 G3 refit v3 run folder (never stored on the workstation) and checked against copied.sha256 (logs/data_sha256.txt, 34 files). GPU memory check of the space corners passed (logs/dry_check_gpu.txt, peak 279 MiB). A first start at 14:23:46Z failed before any fit (the runner resolved all 36 datasets' files; fixed in R-836, log kept in logs/failed_20261208T1423Z/). Started 14:30:18Z, run_search.sh PID 1772. Stopped at 18:48Z by the monitor session on the owner's order (\"Quero em homegpu01 também\", after the bioserver03 stop for the thesis experiments): SIGTERM to the run_search.sh group (pgid 1772, Python 3083), ended on TERM; GPU free; no waiter or resume row existed; no logs/exit_code. State: 3 studies finished with exit 0 (CDBProm C. glutamicum 226 fits, 40 completed and 10 pruned trials; H. pylori 214 fits, 34 and 16; K. pneumoniae 206 fits, 32 and 18); the 4th, CDBProm P. aeruginosa, started 18:34:34Z and was interrupted (18 fits, 3 completed trials, 1 interrupted); 13 datasets not started. Not to be relaunched without a new owner order (R-852).",
       "remote_process_id": 1772,
       "result_paths": [
         "outputs/sparse_capsprom_local_study_v1/search/<dataset>/ledger.json",
@@ -2397,7 +2397,7 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-08T14:30:18Z",
-      "status": "running",
+      "status": "stopped",
       "working_directory": "/home/lauro/capsprom_runs/sparse_capsprom_local_study_v1"
     },
     {

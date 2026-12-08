@@ -19356,3 +19356,11 @@ The contract's pending list keeps only the bounded release.
 - **homegpu01.** Its 17 datasets keep running (PID 1772); the order was about bioserver03 only.
 - **Next.** Nothing on bioserver03 without a new owner order. The 36-dataset readout needs all 36 locks, so the 19 bioserver03 datasets stay pending.
 - No test partition was read.
+
+## R-852 · 2026-12-08 · SparseCapsProm 36-dataset search: homegpu01 part stopped by the owner
+
+- **Order (project owner, 2026-12-08, through the monitor session).** "Quero em homegpu01 também", after the bioserver03 stop of R-851, to free the GPU for the thesis experiments.
+- **Done by the monitor session at 18:48Z.** SIGTERM to the `run_search.sh` process group (PID 1772); it ended on TERM. The GPU is free. No waiter or resume row existed on homegpu01; there is no `logs/exit_code`.
+- **State.** Three studies finished with exit 0 and are complete (50 trials each): CDBProm *C. glutamicum* (226 fits; 40 completed, 10 pruned), *H. pylori* (214; 34, 16), *K. pneumoniae* (206; 32, 18). The fourth, CDBProm *P. aeruginosa*, started 18:34:34Z and was interrupted (18 fits, 3 completed trials, 1 interrupted); 13 datasets did not start. With R-851, 3 of 36 studies are complete and 2 are partial; the ledgers stay on the hosts and a later run resumes from them. Registry entry sparse-capsprom-local-study-v1-homegpu01 set to stopped.
+- **Next.** Nothing on either host without a new owner order; no lock or readout is computed from 3 of 36 studies.
+- No test partition was read.
