@@ -2436,11 +2436,13 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-08T16:16:36Z",
-      "status": "failed",
+      "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_local_final_v3",
-      "exit_code": 1,
-      "finished_at_utc": "2026-12-08T16:39:45Z",
-      "failure": "R-841: all 720 score jobs completed and their predictions persisted; test_report.json failed in the rule (ii) sensitivity because the removal list lines carry an '<audit dataset>.orig-common-v1:' prefix the panels lack (0 of 293 matched). Fixed in g3_test.load_rule_ii; the report-only rerun waits for the owner. The search was resumed by SIGCONT (chain_g3t.exit 1)."
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T17:01:21Z",
+      "failure": "R-841: the first attempt exited 1 at 16:39:45Z; all 720 score jobs completed and their predictions persisted; test_report.json failed in the rule (ii) sensitivity because the removal list lines carry an '<audit dataset>.orig-common-v1:' prefix the panels lack (0 of 293 matched). Fixed in g3_test.load_rule_ii. The search was resumed by SIGCONT (chain_g3t.exit 1).",
+      "completion": "R-842: with the owner's approval, code 337152b and run_g3v3_report.sh (02cd58de...) reran the stage on the CPU (17:01:03Z to 17:01:21Z, logs/exit_code_report 0); nothing was rescored, the test plan state kept 6064c62f..., and test_report.json (3c00408b...) was written. 728 files returned to outputs/remote_snapshots/capsprom_g3_local_final_v3/test_return/ and matched against logs/TEST_RETURN_SHA256SUMS (9c8eea2d...). Resume row chain-g3t removed (backup resume_jobs.tsv.bak-g3t-done); predictions, checkpoints and test panels stay on the host.",
+      "integrity_status": "720_of_720_score_jobs_and_728_returned_files_sha256_matched"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
