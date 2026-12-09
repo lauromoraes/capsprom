@@ -191,6 +191,64 @@ Invalid DNA & Length differs from the declared window or symbols fall outside $\
 \end{tabular}
 \end{table}
 
+\section{Characterization of the Eligible Datasets}\label{sec:methods-eligible-characterization}
+
+Before any model is fitted, the eligible datasets are described along three
+axes: the positional signal of their promoters, the composition that separates
+their classes without a model, and the redundancy that the grouped split must
+absorb. The description reads the training partitions only, except that the
+size of each homology group counts every window; it selects no feature, model,
+or hyperparameter.
+
+The promoter windows carry the expected $\sigma^{70}$ signal around the $-10$
+element (Figure~\ref{fig:eligible-positional-signal}). In every source the most
+informative position is $-11$, and the $-10$ consensus \texttt{TATAAT} occurs
+within one mismatch in a median 35\% of the promoter windows of a dataset,
+against 2\% of the non-promoter windows (panel~B). The $-35$ element is weak:
+only CNNProm shows information there (panel~A), and \texttt{TTGACA} matches
+6\% of the promoter windows against 3\% of the non-promoter windows. The
+iPro-MP profile is the flattest, which the mix of organisms in its pooled
+windows can explain. A model that separates the classes therefore has a
+positional motif to find, but mostly at one element.
+
+Composition alone also separates the classes
+(Figure~\ref{fig:eligible-composition-redundancy}(A)). In the published
+datasets, GC content gives a median AUROC of 0.29, so non-promoters are richer
+in GC, and the coding fraction gives 0.29, falling below 0.5 in 33 of the 36
+datasets. The genomic GC-matched negatives of the reconstructed datasets remove
+the GC difference, with every AUROC between 0.49 and 0.50, but not the coding
+one: the coding fraction still gives a median of 0.25 and falls below 0.5 in
+every dataset, because the matched negatives mostly lie in genes: coding
+sequence covers a median 86\% of a negative window, against 40\% of a
+promoter window. In the
+eukaryotic datasets, GC content and the CpG observed-to-expected ratio separate
+the classes in both directions, with AUROCs from 0.26 to 0.90, as expected when
+promoters are contrasted with gene bodies. These covariates are the confounds
+that Section~\ref{sec:protocol-negative-controls} measures; a high score on any
+of these datasets does not by itself show that a model learned the promoter.
+
+The homology groups matter most where the source sampled closely related
+windows (Figure~\ref{fig:eligible-composition-redundancy}(B)). Under a random
+80/20 split, a median 56\% of the test windows of a published dataset would
+have a homolog in training, from 9\% in CDBProm to 85\% in iPro-MP, and 85\%
+in a reconstructed dataset, whose positives and matched negatives come from
+the same genome. In four of the five eukaryotic datasets the fraction is at
+most 17\%; human non-TATA reaches 61\%. The grouped split removes this
+leakage by construction.
+
+Figure~\ref{fig:eligible-scope-recurrent-trimers} counts the 3-mers that most
+often separate the classes. A- and T-only 3-mers are more frequent in
+promoters, \texttt{ATA} and \texttt{AAT} in 34 of the 36 datasets, and
+GC-rich 3-mers in non-promoters, \texttt{GGC} and \texttt{AGC} in 27; no 3-mer
+shown changes direction across datasets. The pattern agrees with the AT-rich
+$-10$ element and with the GC difference of panel~A of
+Figure~\ref{fig:eligible-composition-redundancy}, so 3-mer frequencies mix
+motif and composition signal.
+
+\input{figures/eligible_positional_signal}
+\input{figures/eligible_composition_redundancy}
+\input{figures/eligible_scope_recurrent_trimers}
+
 \section{Reproducible Experimental Protocol}\label{sec:methods-protocol-overview}
 
 The experimental protocol separates data validation, feature construction, model training, evaluation, and reporting. Each experiment is specified formally by the configuration tuple defined in Section~\ref{sec:protocol-configuration}, which separates the dataset, the representation, the model, its learned parameters, its hyperparameter configuration, the evaluation outcomes, and the random seed.

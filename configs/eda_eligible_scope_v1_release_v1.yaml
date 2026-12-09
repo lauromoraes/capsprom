@@ -1,0 +1,70 @@
+# Execution release for configs/eda_eligible_scope_v1.yaml (approved by the owner on 2026-12-08).
+# AUTHORIZED by the owner on 2026-12-08 ("Authorize" in chat).
+release:
+  name: eda-eligible-scope-v1-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorized_by: project_owner
+  authorization_source: explicit owner instruction "Authorize" in chat (2026-12-08)
+  drafted_on: '2026-12-08'
+  research_log: pending  # number taken right before commit
+  contract: configs/eda_eligible_scope_v1.yaml
+  contract_sha256: d921af5482a52754c4b78da9fdbf5bab5eeb8b1e21cd8259c1ccb3f50608f0fc  # as committed in 4d27100
+
+scope:
+  stage: descriptive EDA only; no model is trained, scored, or loaded
+  identities: 36 published prokaryotic, 36 reconstructed prokaryotic, and 10 eukaryotic (5 reconstructed v3, 5 published v5), as the contract enumerates them
+  partitions: content statistics on non-test rows only; group sizes over all rows (owner decision, 2026-12-08)
+  outputs: the eight CSV files of the contract under outputs/reports/eda_eligible_scope_v1 of the run folder
+  estimated_cpu: minutes, rough (the local smoke on 38 identities took about ten minutes on the workstation)
+
+host:
+  host: bioserver04, CPU only (owner decision, 2026-12-05), environment /mnt/data/dprom/envs/capsprom-py313
+  run_folder: /mnt/data/dprom/eda_eligible_scope_v1/repo-<authorizing commit>
+  regulondb_rows: >-
+    The owner released the RegulonDB-derived rows to bioserver04 for this EDA on 2026-12-08
+    ("libero as linhas derivadas do RegulonDB"). This covers the build folders of CNNProm E. coli
+    and iPro-MP 10 (published and reconstructed). No acquired RegulonDB file (TSS map or
+    download) goes to the host.
+
+transfer:
+  rule: >-
+    After authorization only. Every file is checked by SHA-256 on arrival; the script checks
+    each build_manifest.json against its pin and each records.csv against its manifest before
+    any statistic, and stops at the first mismatch.
+  code: the committed tree that authorizes this release, as an LF git archive (core.autocrlf false), verified file by file
+  published_builds: >-
+    From the workstation: build_manifest.json, records.csv, and loci.csv of the 13 folders of
+    data/processed/assembled_datasets/grouped_domain_window_v3 and the 23 of
+    grouped_domain_window_v6, to the same paths in the run folder.
+  reconstructed_builds: >-
+    build_manifest.json, records.csv, and pair_ledger.csv of the 36 recon-genomic-v3 folders, to
+    data/processed/assembled_datasets/recon_genomic_v3_build_v3 in the run folder: the two E. coli
+    folders from the workstation, the other 34 from bioserver03
+    (~/workspace/capsprom_recon_v3/data/processed/assembled_datasets/recon_genomic_v3_build_v3, R-268)
+    through the workstation.
+  eukaryotic_builds: >-
+    build_manifest.json and records.csv of the five datasets of grouped_domain_window_v5 and of
+    cnnprom_eukaryotic_reconstructed_v3, from bioserver03 (~/workspace/capsprom_build_v5)
+    through the workstation, to the output_root paths of their build configs.
+  annotations: >-
+    The RefSeq GFF or GenBank file that the annotation rule of the contract selects for each
+    prokaryotic dataset, from data/acquired on the workstation to the same path in the run folder;
+    the run writes the path and SHA-256 of each one into inputs.csv.
+
+operations:
+  dry_check: on the host, the script with --smoke on one identity per source passes before the full launch
+  launcher: disconnect-safe (setsid nohup) from a remote script file, writing its exit code to logs/exit_code
+  command: PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_eligible_scope_eda.py --config configs/eda_eligible_scope_v1.yaml --root <run folder>
+  registry: an entry in manifests/remote_jobs.json, written at start
+  completion: exit code zero and the line "wrote ... (82 identities)"
+  return: the eight CSV files to outputs/remote_snapshots/eda_eligible_scope_v1/ on the workstation, verified by SHA-256; they are not committed
+
+not_in_scope:
+  selection: no model, feature, threshold, or hyperparameter of any experiment is chosen or changed from these outputs
+  thesis: figures follow specs/thesis_figure_spec.md in a later step, shown as drafts before insertion
+
+blockers:
+  - met - the owner's authorization of this release ("Authorize", 2026-12-08)
+  - the research-log entry (the log holds other sessions' uncommitted edits)

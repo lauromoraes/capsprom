@@ -2610,6 +2610,24 @@
       "exit_code": 0,
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g2a_local_final_v1"
+    },
+    {
+      "command": "logs/launch.sh: PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_eligible_scope_eda.py --config configs/eda_eligible_scope_v1.yaml",
+      "configuration": "configs/eda_eligible_scope_v1.yaml (d921af54...); configs/eda_eligible_scope_v1_release_v1.yaml",
+      "exit_code_path": "logs/exit_code",
+      "job_id": "eda-eligible-scope-v1-bioserver04",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run.log",
+      "notes": "Research log pending. Descriptive EDA of 82 identities, CPU only, no model. Code 4d27100 (LF git archive, verified by SHA-256); 146 workstation files and 122 bioserver03 build files verified by SHA-256 on arrival; RegulonDB-derived build rows released by the owner (2026-12-08). Host smoke passed on one identity of each source. Python PID 870248.",
+      "result_paths": [
+        "/mnt/data/dprom/eda_eligible_scope_v1/repo-4d27100/outputs/reports/eda_eligible_scope_v1/"
+      ],
+      "server": "bioserver04",
+      "started_at_utc": "2026-12-08T23:54:35Z",
+      "completed_at_utc": "2026-12-08T23:55:10Z",
+      "exit_code": 0,
+      "status": "completed",
+      "working_directory": "/mnt/data/dprom/eda_eligible_scope_v1/repo-4d27100"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

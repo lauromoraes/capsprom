@@ -1,0 +1,24 @@
+% !TEX root = ../main.tex
+% Generator: eligible_composition_redundancy.py (Template C); data: eligible-scope
+% exploratory analysis, 36 published, 36 reconstructed, and 5 eukaryotic datasets.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/eligible_composition_redundancy.pdf}
+\caption[Composition covariates and homology redundancy of the eligible
+datasets]{Composition covariates and homology redundancy of the eligible
+datasets. One dot per dataset; the marker shows the source (circle CNNProm,
+square CDBProm, triangle iPro-MP; hollow for the iPro-MP collections used only
+in sensitivity analyses), and the navy bar marks the median of each row. The
+eukaryotic rows show the published datasets; their reconstructed counterparts
+differ by at most 0.012 in panel~A and 0.06 in panel~B.
+\textbf{A}~AUROC obtained by ranking the training windows of a dataset by one
+raw covariate, without any model: GC content; the coding fraction, the share of
+the window covered by an annotated coding sequence of the reference assembly on
+either strand; and, for the eukaryotic datasets, the CpG observed-to-expected
+ratio (CpG o/e). A value of 0.5 means no separation; values below 0.5 mean that
+the covariate is higher in non-promoters.
+\textbf{B}~Expected fraction of test windows that would have a homolog in
+training if the homology groups of the dataset were ignored and its windows
+split at random, 80\% to training and 20\% to test.}
+\label{fig:eligible-composition-redundancy}
+\end{figure}

@@ -1,0 +1,21 @@
+% !TEX root = ../main.tex
+% Generator: eligible_positional_signal.py (Template C); data: eligible-scope
+% exploratory analysis, training partitions of the 36 published prokaryotic datasets.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/eligible_positional_signal.pdf}
+\caption[Positional signal of the published prokaryotic datasets]{Positional
+signal of the promoter windows in the training partitions of the 36 published
+prokaryotic datasets. Positions run from $-60$ to $+20$ relative to the TSS;
+the shaded bands are the $-35$ ($-40$ to $-30$) and $-10$ ($-15$ to $-5$)
+search windows, and the red line marks the TSS. Markers distinguish the
+sources: circle CNNProm, square CDBProm, triangle iPro-MP.
+\textbf{A}~Information content of each position, $2+\sum_{b} f_b\log_2 f_b$
+bits, where $f_b$ is the frequency of base $b$ among the promoter windows of a
+source pooled over its datasets.
+\textbf{B}~Fraction of the windows of each dataset that contain the consensus
+hexamer within its search window with at most one mismatch, for promoter
+(left) and non-promoter (right) windows; one dot per dataset, horizontal bar at
+the median.}
+\label{fig:eligible-positional-signal}
+\end{figure}
