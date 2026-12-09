@@ -239,7 +239,7 @@ __marimo__/
 /outputs/feasibility/
 /outputs/gpu_resume_equivalence*/
 /outputs/reports/capsprom_basic_feasibility_v1/
-/outputs/exploratory_dp_negatives/
+/outputs/exploratory_dp_negatives/*.csv
 /tmp/
 *.parquet
 *.h5
