@@ -2646,6 +2646,24 @@
       "started_at_utc": "2026-12-09T01:39:17Z",
       "status": "running",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2"
+    },
+    {
+      "command": "waiter.sh (sha256 4e148d18...) waits for PID 157568 (E8 v2 chain) to exit and no process on the GPU, then execs chain.sh (sha256 a0e9fb81...): scripts/run_g3_local_study.py final --contract configs/capsprom_g3_reference_arm_v1.yaml --stage epochs --release configs/capsprom_g3_reference_arm_v1_epochs_release_v1.yaml --device cuda, then --stage final --release configs/capsprom_g3_reference_arm_v1_final_release_v1.yaml when the first exits 0",
+      "configuration": "configs/capsprom_g3_reference_arm_v1.yaml; configs/capsprom_g3_reference_arm_v1_epochs_release_v1.yaml; configs/capsprom_g3_reference_arm_v1_final_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_epochs; logs/exit_code_final",
+      "job_id": "capsprom-g3-reference-arm-v1-chain",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/waiter.out; logs/run_epochs.log; logs/run_final.log",
+      "notes": "R-865. CapsProm reference arm (E5, thesis Exp 4 exploratory part), published form, on the 36 datasets with the G3 refit v3 protocol: 1800 inner folds then 360 final fits, about 5 to 7 GPU h. Code 6d5b3c8 as an LF git archive; training files and ledgers copied from the v3 run folder and checked; dry check passed and the command without a release is refused. Queued: the waiter (PID 158117, started 2026-12-09T01:44:12Z) execs the chain, so the chain keeps that PID; logs/started_at records the real start.",
+      "pid": 158117,
+      "result_paths": [
+        "outputs/capsprom_g3_reference_arm_v1/plan_state.json",
+        "outputs/capsprom_g3_reference_arm_v1/mlflow.db"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-09T01:44:12Z",
+      "status": "queued",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
