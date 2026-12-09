@@ -3,8 +3,8 @@
 ## Status
 
 Drafted 2026-12-03 at the owner's request ("Rascunhe a proposta desse piloto de dados"), from
-the option set aside in `specs/oriented_rc_capsule_proposal.md` section 10.4. Nothing here is
-approved, versioned, built, or run.
+the option set aside in `specs/oriented_rc_capsule_proposal.md` section 10.4. The design, the
+contract, and a release were approved in turn (below), and the pilot has run and been read out.
 
 Owner decisions of 2026-12-03 (R-543, "Aceito as recomendações da seção 8"): the pilot R
 trio; seeds 42 to 46; the divergent-TSS exclusion as drafted; all four arms as drafted; the
@@ -14,6 +14,15 @@ pilot runs after pilot U. The design is approved. A data change needs a new vers
 The contract, `configs/modeling_pilot_v_v1.yaml`, is approved (R-660; drafted R-656); the owner answered its five questions (R-658):
 the source of the opposite-strand TSS annotations, loss weighting (R-651 saw collapses at an
 unweighted loss), reuse of pilot U's U0 and U1 as V0 and V3, a collapse guard, and the host.
+
+Run and readout. The release (`configs/modeling_pilot_v_v1_release_v1.yaml`, R-680) ran on
+homegpu01: both equivalence checks against pilot U passed, and 150 of 150 fold jobs completed
+after one infrastructure restart (R-681, R-682). Readout (R-688): V1 is not a candidate.
+V1 − V0 reaches +0.01 on no dataset and falls below −0.01 on C. pneumoniae (−0.042) and E. coli
+(−0.031); V2 − V3 falls below −0.01 on all three datasets, and no arm has a collapsed fold. The
+models learned to reject the reverse complement of positives (median share 0.48 → 0.92 on
+C. pneumoniae), and that cost validation MCC. The augmentation does not go into the lock, and no
+further stage is planned.
 
 ## 1. Question
 
