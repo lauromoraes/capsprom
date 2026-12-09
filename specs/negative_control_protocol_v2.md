@@ -190,7 +190,9 @@ It ignores competition between positives, so real failures are counted at constr
   negatives never enter it.
 - **Zero-shot test panels** (R-185):
   - **Secondary result:** the `recon` test panel.
-  - **Sensitivity:** the `orig-common-v1` test panel.
+  - **Sensitivity:** the `orig-common-v1` test panel. Its negatives follow four different
+    constructions across the collectors, so every report of this panel names the construction
+    of each dataset (§8).
   - **Comparison:** the two are compared only on the positives that have a valid pair in
     both.
 - **Metrics.** MCC is reported per panel and never on concatenated panels. AUROC is reported
@@ -283,6 +285,24 @@ The other 34 datasets do not use RegulonDB and may run on bioserver03.
   the GraphPro v3 panels, so their GC gaps are not compared as one rule.
 - **Composition across replicons.** Controls stay on their positive's replicon, so plasmid
   positives get plasmid controls.
+- **The source panel is not one condition.** The source canonicalization contract
+  (`configs/source_canonicalization_v1.yaml`) declares four distinct native-negative
+  constructions across the 36 datasets: `negative_downstream`, one per positive, in the
+  CDBProm datasets; `negative_opposite_strand_cds` in the two CNNProm datasets; and
+  `negative_cds` plus `negative_intergenic`, one of each per positive, in the iPro-MP
+  datasets. In the CDBProm datasets the source condition is therefore a paired
+  downstream-window condition, so a positive read against its source negative is in part a
+  promoter read against a downstream region. This is declared in the contract, not inferred
+  from a result. Two consequences for reports that use source negatives. First, any figure
+  aggregated over collectors has no single referent: the positional one-hot advantage over
+  k-mers on source negatives (+0.062) was measured over 13 datasets described as
+  opposite-strand CDS, which the contract supports for two of them (R-582), and the 70 of 81
+  positions that exceed the permutation limit against native negatives are not broken out by
+  dataset (F-141). Second, the per-dataset effect is unmeasured, so the share of source-panel
+  discrimination that the construction explains is unknown. Controls built by this protocol
+  are unaffected: they carry no proximity bias to their positives over the 36
+  `recon-genomic-v3` panels (F-203). Whenever source negatives are reported, the construction
+  is named per collector.
 
 ## 9. Execution gates (in order)
 
