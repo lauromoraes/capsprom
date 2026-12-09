@@ -5,8 +5,8 @@ Table~\ref{tab:protocol-experiments}. It opens with the data products of the
 eligible scope and then gives the experiments by group: the classical
 baselines, the local comparisons, the components and inputs of the tuned
 CapsProm, generalization across organisms and studies, the eukaryotic windows,
-and the later architectures. Sections whose experiments have not yet run are
-marked as pending; the historical runs on earlier data scopes are in
+and the later architectures. Sections whose experiments were not executed in
+this version say so and state what was prepared for them; the historical runs on earlier data scopes are in
 Appendix~\ref{app:historical-baselines}.
 
 \section{Dataset Validation Results}\label{sec:results-validation}
@@ -73,9 +73,11 @@ Homology groups & \multicolumn{2}{c}{28{,}626} & \multicolumn{2}{c}{1{,}924} & \
 \end{tabular}
 \end{table}
 
-The class counts of the reconstructed datasets remain to be reported.
-
-\pendingresults
+The reconstructed datasets are used in this version only for the
+negative-control reading of Section~\ref{sec:results-negative-control}: each
+reconstructed test panel holds the test promoters of its source dataset that could
+be placed on the reference genome, each paired with exactly one genomic GC-matched
+negative, so its two classes have equal size. No model was trained on them.
 
 The audits of the earlier data scope, which found exact train--test overlap,
 conflicting labels, and unverified negative classes in the previously processed
@@ -437,29 +439,46 @@ model of every dataset was not run.
 
 \subsection{Experiment 8: Substitution sensitivity}
 
-\pendingresults
+This experiment was not executed in this version of the thesis. Its protocol and configuration, window substitution
+as the primary measure and single-base in-silico mutagenesis as a secondary one,
+are written, and the final models of Experiments~2 and~3 that it would read now
+exist; its execution was not authorized in time for this version.
 
 \section{Generalization (Experiments 9 to 12)}\label{sec:results-generalization}
 
 \subsection{Experiment 9: Cross-organism transfer}
 
-\pendingresults
+This experiment was not executed in this version of the thesis. Its design is approved and the list of records with
+close neighbours in other datasets, which the transfer must exclude, is built; the
+transfer configuration and the training runs, the largest computational item of
+the protocol, were not.
 
 \subsection{Experiment 10: Leave-one-cluster-out evaluation}
 
-\pendingresults
+This experiment was not executed in this version of the thesis. It reuses the design and the exclusions of
+Experiment~9 and waits for it.
 
 \subsection{Experiment 11: Global CapsProm against a tuned global CNN}
 
-\pendingresults
+This experiment was not executed in this version of the thesis. The search spaces of the global CapsProm and of
+the global CNN are fixed and their study configurations drafted, but neither search
+was run.
 
 \subsection{Experiment 12: Cross-study scoring}
 
-\pendingresults
+This experiment was not executed in this version of the thesis. The audit of the records shared between studies,
+which decides which test records each model may score, is complete; the scoring
+itself, which needs the final models of Experiment~2, was not configured in time.
 
 \section{Experiment 13: 251-bp Eukaryotic Windows}\label{sec:results-eukaryotic}
 
-\pendingresults
+This experiment was not executed in this version of the thesis. Its evaluation protocol for the 251-bp windows of
+the eukaryotic datasets is fixed (Section~\ref{sec:protocol-experiments}), but the
+dataset manifests, the exclusion of cross-dataset neighbours, the build of the
+genomic control sequences, the reference model, and the screening of the search
+space that it requires were not completed. The eukaryotic results of earlier data
+scopes are historical in the sense of Section~\ref{sec:protocol-configuration} and
+are not reported as results of this protocol.
 
 \section{Experiment 14: Contextual and Later Architectures}\label{sec:results-acapsprom}
 

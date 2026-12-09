@@ -262,11 +262,11 @@ In a preliminary study on the inner folds of three datasets, SparseCapsProm
 exceeded this starting point with 17\% to 24\% of its parameters, whereas
 sparse pooling alone and shared votes alone did not. Its pooling map, however,
 turned out not to depend on the input: it acts as a learned, fixed mask over
-positions. A version whose pooling depends on the sequence content is under
-study, and the final form of SparseCapsProm and its comparison in
-Experiment~14 are pending.
-
-\pendingresults
+positions. A version whose pooling depends on the sequence content was
+being studied when its search on all 36 datasets was stopped to free the GPUs
+for the experiments of Chapter~\ref{chap:results}; the final form of
+SparseCapsProm and its comparison in Experiment~14 are therefore left to future
+work.
 
 A related exploratory design, the motif-capsule pilot, tests whether a
 capsule network can represent the distance between two promoter elements, a
