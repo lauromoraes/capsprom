@@ -75,6 +75,14 @@ the intended limit.
    `bioserver04` only, in the scratch copy that `make check-remote` keeps there. They
    hold row-level facts derived from the acquisition; no acquired file, placement
    ledger, or exclusion interval goes there, and no other host receives them.
+   Log R-844 widens that release to one panel: the CNNProm *E. coli* test panel of the
+   materialization record may go to `bioserver04` for the G0 grid v2 test release
+   (`configs/g0_local_grid_v2.yaml`, `test_evaluation_enabled`).
+   Log R-856 widens it again to the RegulonDB-derived CNNProm *E. coli* `recon` rows, for
+   the recon-panel reading on `bioserver04`
+   (`configs/g0_local_grid_v2_recon_test_release_v1.yaml`). Both are panel rows; the two
+   *E. coli* build manifests stay on this machine (R-172, R-198), and no acquired file,
+   placement ledger, or exclusion interval goes to `bioserver04`.
 4. `tests/test_regulondb_restricted.py` fails if a restricted file becomes tracked.
 
 ## Owner actions
