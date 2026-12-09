@@ -2692,7 +2692,7 @@
       "job_id": "capsprom-g3-routing-ablation-v2-test",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_test.log",
-      "notes": "R-870. Routing ablation (E8 v2, thesis Exp 5) test on the CPU (8 threads), beside the reference-arm chain on the GPU, which it does not touch. Release 19518782... copied into the run folder (code 8d541a5, whose test path is unchanged at 2cb93f0); the 36 test panels and the rule (ii) list copied from the v3 run folder; dry check passed and the command without the release is refused.",
+      "notes": "R-870. Routing ablation (E8 v2, thesis Exp 5) test on the CPU (8 threads), beside the reference-arm chain on the GPU, which it does not touch. Release 19518782... copied into the run folder (code 8d541a5, whose test path is unchanged at 2cb93f0); the 36 test panels and the rule (ii) list copied from the v3 run folder; dry check passed and the command without the release is refused. Exit 0 at 20:28Z, 720 score jobs; returned and read out in R-871.",
       "pid": 170163,
       "result_paths": [
         "outputs/capsprom_g3_routing_ablation_v2/test/test_report.json",
@@ -2700,8 +2700,9 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-09T19:56:24Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2"
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2",
+      "finished_at_utc": "2026-12-09T20:28:00Z"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
