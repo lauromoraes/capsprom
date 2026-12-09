@@ -332,6 +332,19 @@ positive; without this rule any number it produces is leakage, not performance.
   needs the divergent-TSS exclusion of `specs/strand_label_augmentation_proposal.md` §4
   (Warman et al. 2021: 19% of *E. coli* TSSs have an opposite-strand TSS at 7 to 25 bp,
   mostly 18).
+  - **That window is bacterial and does not carry to the two archaeal datasets.** The same
+    paper puts the divergent offset at 17 to 19 bp in proteobacteria and actinobacteria,
+    15 to 17 bp in *H. pylori*, and 10 to 12 bp in *B. subtilis* and *B. amyloliquefaciens*,
+    all inside 25 bp; in archaea it is tens of bp, its extended data giving 34 to 62 bp for
+    *H. volcanii* (iPro-MP 11) and a predominant 52 bp, less often 36 bp, for
+    *T. kodakarensis* (iPro-MP 21). A 25-bp exclusion would find no divergent partner in
+    either archaeal dataset and would silently exclude nothing. If this condition, or any
+    other reuse of that exclusion, ever covers them, the window is set per taxon and
+    recorded before the run. Pilot V ran on bacteria only, so no result of its is affected
+    (R-688).
+  - **Citation caution.** The paper's discussion assigns 34 bp and 36 bp to *H. volcanii*
+    and *T. kodakarensis* in the reverse order from its results, so an archaeal number is
+    taken from the typeset article and not from the author manuscript read here.
 - **A second matching caliper on the genomic controls** (owner decision, 2026-12-06, R-689),
   in any of the three forms proposed: CpG observed/expected, soft-masked repeat fraction, or
   genic fraction. F-205 measured the capacity of controls matched on GC (caliper 4) **and** on CDS
