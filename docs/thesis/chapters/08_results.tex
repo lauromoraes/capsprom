@@ -293,7 +293,8 @@ XGBoost & 0.468 & 0.824 & 0.692 & 0.597 & 0.843 & 0.687 & 0.630 & 0.734 \\
 \end{tabular}
 \end{table}
 
-The three neural models rank the test sequences almost equally well: their
+The three neural models rank the test sequences almost equally well
+(Figure~\ref{fig:results-other-metrics}): their
 median AUROCs lie between 0.961 and 0.963 and their median AUPRCs between 0.946
 and 0.949. Per dataset, the tuned CapsProm had the higher AUROC than CNNProm on
 19 of 30 datasets (median difference $+0.003$) and than the matched CNN on 17
@@ -301,11 +302,13 @@ and 0.949. Per dataset, the tuned CapsProm had the higher AUROC than CNNProm on
 (median $-0.002$). The metrics taken at the threshold behave differently. The
 tuned CapsProm had the higher F1 and balanced accuracy than CNNProm on 29 of 30
 datasets and than the matched CNN on 27 and 26, with median gains of 0.020 and
-0.017 in F1 and balanced accuracy over CNNProm; both its sensitivity and its
+0.016 in F1 and balanced accuracy over CNNProm; both its sensitivity and its
 specificity were higher, by medians of 0.016 and 0.011 over CNNProm and 0.011
 and 0.005 over the matched CNN. The MCC advantages of Experiments~2 and~3
 therefore come from where the scores fall relative to the threshold of 0.5, not
 from a better ordering of promoters above non-promoters.
+
+\input{figures/results_other_metrics}
 
 The classical baselines are weaker on every metric: against the tuned CapsProm,
 the median per-dataset AUROC difference is 0.14 for both and the AUPRC

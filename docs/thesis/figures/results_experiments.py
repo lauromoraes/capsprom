@@ -178,8 +178,50 @@ def negative_control_figure():
     save(fig, "results_negative_control")
 
 
+def other_metrics_figure():
+    """Per-dataset differences in descriptive metrics (Table tab:results-other-metrics); no interval, no test."""
+    metrics = json.loads((REPO / "outputs/descriptive_test_metrics_v1.json").read_text())
+    rows_ = [("AUROC", "AUROC"), ("AUPRC", "AUPRC"), ("Sens", "Sensitivity"), ("Spec", "Specificity"),
+             ("F1", "F1"), ("BAcc", "Balanced accuracy"), ("MCC", "MCC")]
+    # Ranking metrics at the top, threshold metrics below with a gap between the groups.
+    ypos = {key: -(i + (0.6 if i >= 2 else 0)) for i, (key, _) in enumerate(rows_)}
+    expected = {("CNNProm", "AUROC"): 0.003, ("CNNProm", "Sens"): 0.016, ("CNNProm", "Spec"): 0.011,
+                ("CNNProm", "F1"): 0.020, ("CNNProm", "BAcc"): 0.016, ("Matched CNN", "AUPRC"): -0.002,
+                ("Matched CNN", "Sens"): 0.011, ("Matched CNN", "Spec"): 0.005}
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_WIDTH_IN, 2.9), layout="constrained", sharey=True, sharex=True)
+    rng = np.random.default_rng(13)
+    caps = metrics["CapsProm"]
+    assert len(caps) == 30
+    for ax, (other, title, color, marker), letter in zip(
+            axes, [("CNNProm", "vs CNNProm", CNN, "s"), ("Matched CNN", "vs matched CNN", MATCHED, "D")], "AB"):
+        for key, _ in rows_:
+            diff = np.array([caps[d][key] - metrics[other][d][key] for d in caps])
+            med = float(np.median(diff))
+            if (other, key) in expected:
+                assert round(med, 3) == expected[(other, key)], (other, key, med)
+            y = ypos[key]
+            ax.scatter(diff, y + rng.uniform(-0.2, 0.2, diff.size), s=10, marker=marker, facecolor="white",
+                       edgecolor=color, linewidth=0.7, alpha=0.75, zorder=2)
+            ax.plot([med, med], [y - 0.32, y + 0.32], color=INK, linewidth=1.6, zorder=3)
+            ax.text(0.99, y, f"{int((diff > 0).sum())}/30", transform=ax.get_yaxis_transform(), ha="right",
+                    va="center", fontsize=7, color=GRAY)
+        ax.axvline(0, color=MUTED, linewidth=0.6, zorder=1)
+        ax.axhline(-1.8, color=GRID, linewidth=0.6, zorder=1)
+        ax.grid(axis="x")
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="y", length=0)
+        ax.set_title(letter + r"\quad " + title, loc="left", color=NAVY)
+        ax.set_xlabel(r"Difference, tuned CapsProm $-$ comparator")
+    axes[0].set_yticks(list(ypos.values()), [label for _, label in rows_])
+    axes[0].set_xlim(-0.04, 0.135)
+    axes[0].set_ylim(min(ypos.values()) - 0.5, 0.5)
+    assert abs(fig.get_size_inches()[0] - FULL_WIDTH_IN) < 1e-9
+    save(fig, "results_other_metrics")
+
+
 if __name__ == "__main__":
     apply_style()
     contrasts_figure()
     local_mcc_figure()
     negative_control_figure()
+    other_metrics_figure()
