@@ -135,8 +135,10 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
     routing = contract.get("routing_ablation")  # E8 U arm: the adjusted lock with uniform routing
     if routing is not None and str(routing).split()[0] != "uniform":
         raise ValueError("routing_ablation must be uniform")
-    if routing is not None and swap is not None:
+    token = contract.get("token_arm")  # E9 (R-867): the adjusted lock read through a token layer of pilot P
+    if sum(x is not None for x in (swap, routing, token)) > 1:
         raise ValueError("a contract swaps the model or ablates its routing, not both")
+    variant = token_variant(token) if token is not None else None
 
     from .f1_rate_pilot import arm_capsule
 
@@ -149,6 +151,8 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
         if routing is not None:
             capsule = replace(capsule, routing_mode="uniform")
         adjusted = replace(config, capsule=capsule, learning_rate=config.learning_rate * factor)
+        if variant is not None:
+            return replace(adjusted, model_name=token["model_name"], capsprom_variant=variant)
         if swap is None:
             return adjusted
         from .models.matched_cnn import matched_cnn
@@ -158,6 +162,24 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
         return replace(adjusted, model_name="cnnprom_layered", cnnprom_layered=matched_cnn(capsule).config)
 
     return adjust
+
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def token_variant(token: Mapping[str, Any]) -> Any:
+    """The pilot P token layer of one E9 arm (R-226): A1 or A2 by embedding size, A3 by the hashed table."""
+
+    from .modeling_pilot import property_table
+    from .models.capsprom_variants import LOCK_TOKEN_MODELS, CapsPromVariantConfig
+
+    name = token["model_name"]
+    if name not in LOCK_TOKEN_MODELS:
+        raise ValueError(f"token_arm.model_name must be one of {LOCK_TOKEN_MODELS}")
+    if name == "capsprom_physchem_dinuc":
+        return CapsPromVariantConfig(property_table=property_table(
+            REPO_ROOT / token["property_table"], token["property_table_sha256"]))
+    return CapsPromVariantConfig(embedding_dim=int(token["embedding_dim"]))
 
 
 REFERENCE_CAPSULE_KEYS = ("convolution_filters", "convolution_kernel", "primary_channels", "primary_dim",

@@ -21,7 +21,7 @@ read a packed tensor `[batch, 81 * 4 + V]` (one-hot, then the standardized vecto
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import NamedTuple
 
 import torch
@@ -40,6 +40,7 @@ from .capsprom import (
 TOKEN_MODELS = ("capsprom_embed_k1", "capsprom_embed_k2", "capsprom_physchem_dinuc", "capsprom_embed_k2_fast")
 BRANCH_MODELS = ("capsprom_branch_capsule", "capsprom_branch_decision", "capsprom_branch_capsule_permuted")
 VARIANT_MODELS = TOKEN_MODELS + BRANCH_MODELS
+LOCK_TOKEN_MODELS = TOKEN_MODELS[:3]  # the fast A2 builds its own stem, so it keeps the refusal
 # Pilot K (K1, K2): the A4 branch on the whole CapsProm of a G3 lock, F1 and SB2 included.
 LOCK_BRANCH_MODELS = ("capsprom_lock_branch", "capsprom_lock_branch_permuted")
 VECTOR_BLOCKS = (
@@ -86,6 +87,8 @@ def check_variant(model_name: str, variant: CapsPromVariantConfig | None, capsul
         return
     if capsule.stem_residual_blocks:
         raise ValueError("the pilot P variants have no residual stem blocks")
+    if model_name in LOCK_TOKEN_MODELS:  # E9 at the v3 locks: the CapsProm trunk applies F1 and SB2 itself
+        capsule = replace(capsule, vote_scaling="none", class_bias="none")
     require_original_stem_and_votes(capsule, "the pilot P variants")
     if capsule.decoder_mode != "disabled":
         raise ValueError("pilot P variants train without the decoder")

@@ -1,0 +1,55 @@
+# Epoch-selection release for configs/capsprom_g3_token_ablation_a3_v1.yaml (arm A3 of E9,
+# thesis Experiment 6, at the 36 G3 refit v3 locks). Authorized (R-867). It opens only
+# epoch_selection_enabled of that contract, through scripts/run_g3_local_study.py final
+# --contract configs/capsprom_g3_token_ablation_a3_v1.yaml --stage epochs --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate is false, and refuses any
+# release that opens another gate as well.
+release:
+  name: capsprom-g3-token-ablation-a3-v1-epochs-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorization_source: explicit_owner_instruction "Aprovo e autorizo" to the E9 arm design (A1, A2, A3 of pilot P on the full v3 lock, F1, SB2, twice the lock rate, 10 seeds, descriptive readout, three sibling contracts queued on homegpu01, test later) after "Descritivo, 3 braços" (R-867)
+  drafted_on: '2026-12-08'
+  research_log: R-867
+
+scope:
+  final_contract: configs/capsprom_g3_token_ablation_a3_v1.yaml
+  final_contract_sha256: 865e6d627410968da724baedcb6d7f7adbde658a55711ff5b67655c99d7f33b6
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  code_commit: the commit that authorizes this release, named in the log
+  stage: epoch selection only; no final fit, no test evaluation
+  training_change: each v3 lock read through capsprom_physchem_dinuc (capsprom.g3_final.token_variant)
+  datasets: all 36 of training contract v2, in contract order
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_fits: 1800 (36 datasets x 10 seeds x 5 inner folds)
+  host: homegpu01 (homegpu01 GPU), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_token_ablation_a3_v1 (new)
+  output: outputs/capsprom_g3_token_ablation_a3_v1 inside the run folder
+  start_condition: the previous arm's chain exited and no process holds the homegpu01 GPU, checked by the waiter
+  estimated_gpu_hours: about 4, rough
+  checkpoints: the run may be stopped and resumed at any fit; the plan state is rewritten atomically after every fit
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. Inside homegpu01, from the v3 run folder
+    /mnt/nupeb/dprom/capsprom_g3_local_final_v3 into the new run folder: the 72 contract-v2
+    training files and fold manifests (checked by the driver against the materialization
+    record) and the 36 search ledgers (checked against the lock record). No test file.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  dry_check: before the launch, load_final_stage on the host passes with the ledgers checked, and the command without --release is refused
+  launcher: disconnect-safe (setsid nohup) chain that runs this stage, then the final-fit stage under its own release when this one exits 0, writing logs/exit_code_epochs and logs/exit_code_final
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_token_ablation_a3_v1.yaml --stage epochs --release configs/capsprom_g3_token_ablation_a3_v1_epochs_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json, written at start
+  completion: exit code zero, 1800 inner folds completed, and 360 final-fit jobs ready_for_final_fit
+
+execution_gates:
+  epoch_selection_enabled: true
+  final_fits_enabled: false
+  test_evaluation_enabled: false

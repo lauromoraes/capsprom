@@ -1,0 +1,115 @@
+# Token-representation ablation (E9, thesis Experiment 6), arm A3 at the 36 G3 refit v3 locks:
+# each v3 lock (F1, SB2, twice the lock rate) read through the frozen table of 38 normalized dinucleotide physicochemical properties (rank 12 of 16 rows, F-212), 80 positions,
+# trained exactly as the v3 lock (data, folds, seeds, epoch rule, final-fit strategy). The
+# reference is G3 refit v3 itself (configs/capsprom_g3_local_final_v3.yaml), not retrained.
+# Pilot P promoted no token arm (R-239); the owner chose to run A1 to A3 as a descriptive
+# ablation outside every Holm family ("Descritivo, 3 braços", R-867).
+contract:
+  name: capsprom-g3-token-ablation-a3-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-08'
+  approved_by: project_owner
+  approval_log: R-867 ("Descritivo, 3 braços"; "Aprovo e autorizo")
+  drafted_on: '2026-12-08'
+  research_log: R-226, R-239, R-867
+  experiment: E9 arm A3 (descriptive, outside every Holm family, M-16; no promoted arm, R-239)
+  setting: local
+  group: G3 token arm A3
+  executes: the stage-3 driver of configs/capsprom_g3_local_final_v3.yaml with the lock read through capsprom_physchem_dinuc
+  confirmatory_use_enabled: false
+  purpose: ablation at the lock; it selects nothing and changes no lock, contrast, or Holm family
+
+inherits:  # the v3 pins, so the locks, data and training are those of the G3 arm it is paired with
+  study_contract: configs/capsprom_g3_local_study_v1.yaml
+  study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  g3_counterpart: configs/capsprom_g3_local_final_v3.yaml
+  g3_counterpart_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+
+changes_from_v1:  # read by capsprom.g3_final.training_adjust exactly as in v3, then the token layer below
+  vote_scaling: inverse_sqrt (F1, R-485)
+  learning_rate: 2 x the lock's learning rate (F1-x2, R-538)
+  class_bias: learned (SB2, R-593)
+  unchanged: locks, every other hyperparameter, data, inner folds, seeds, epoch rule, maximum epochs, patience, final-fit strategy
+
+token_arm:  # read by capsprom.g3_final.token_variant; the CapsProm trunk is the adjusted lock
+  model_name: capsprom_physchem_dinuc
+  property_table: data/raw/references/normalized-dinuc.tsv
+  property_table_sha256: 6aa11cc3f01b8487410752d02435745ad39fe47561d26d74b9f4faff33b7a5fa
+
+arms:
+  G3:
+    role: reference, G3 refit v3 (one-hot input)
+    source: the returned v3 epoch plan, final fits and test report; not retrained
+  A3:
+    role: ablation
+    effect: the frozen table of 38 normalized dinucleotide physicochemical properties (rank 12 of 16 rows, F-212), 80 positions; the trunk input length and channels follow the token layer, every other lock axis is kept
+
+locks:
+  source: the 36 dataset entries of the lock record, the same entries v3 refits
+  changes_allowed: none
+
+data:
+  datasets: all 36 of the training contract, in its order (30 primary, 6 sensitivity reported apart)
+  inner_folds: [0, 1, 2, 3, 4]
+  training_rows: the materialized contract-v2 training file of each dataset, checked against the materialization record before the first fit
+  test_partitions_read: false
+
+epoch_selection:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # the v3 run seeds, so G3 and A3 pair by seed
+  unit: one dataset, its A3 arm, one seed
+  fits: 5 inner folds through recon_global.ReconFit, as in v3
+  maximum_epochs: 50
+  patience: 15
+  rule: lower_median_fold_best_epoch of the five folds (rule A, as in v3)
+  checkpoints: each fold's best-MCC checkpoint is kept, for sensitivity C
+
+final_fits:
+  unit: one dataset, its A3 arm, one seed
+  strategy: A, primary; trained on all training rows for the selected epoch count, keeping the weights of the last epoch, as in v3
+  sensitivity_c: the mean positive score of the five fold checkpoints of the same seed, computed at test evaluation
+  validation_data: none
+
+plan:
+  inner_fits: 1800 (36 datasets x 10 seeds x 5 folds)
+  final_fits: 360 (36 datasets x 10 seeds)
+  total_fits: 2160
+  resume: a plan state rewritten atomically after each fit; a rerun skips completed fits
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121)
+
+readout:
+  fixed_before_execution: true
+  inner: descriptive per dataset (five-fold mean best validation MCC of G3 against A3, median over seeds of the paired difference; degenerate-fit rate, best validation MCC below 0.05); it selects nothing
+  test: >-
+    Through its own test release: per dataset the median over seeds of the paired test MCC
+    difference G3 - A3 (strategy A; C as sensitivity), the dependency cluster as the unit, with the
+    cluster-bootstrap 95% interval and sign counts, as in the confirmatory contrasts but
+    descriptive: no p-value enters a Holm family (M-16).
+  bias_note: the locks were searched with one-hot input, so every axis they fix suits G3; a token arm at or above G3 is a strong reading
+
+cost_estimate:
+  gpu_hours: about 5 on the homegpu01 GPU for epochs and final fits (as one v3-sized arm), under 1 for the test
+
+execution:
+  host: homegpu01
+  run_folder: /home/lauro/dprom/capsprom_g3_token_ablation_a3_v1 (new; training files, fold manifests and search ledgers copied from the v3 run folder on bioserver03 (its copied.sha256), plus the hashed property table, and checked by the driver)
+  output_root: outputs/capsprom_g3_token_ablation_a3_v1
+  tracking_uri: sqlite:///outputs/capsprom_g3_token_ablation_a3_v1/mlflow.db
+  policy: configs/capsprom_remote_usage_policy_v4.yaml
+  gpu_sharing: never with another run; the three arms run one after another (A1, A2, A3), each started by a waiter after the previous exits and no process holds the GPU
+  returned_to_workstation: the plan state, the stage report, the per-fold state files and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+  known_limitation: the MLflow runs carry the tags of the shared driver; the arm is identified by this contract's hash and the logged config
+
+execution_gates:
+  owner_contract_approval: true
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false
