@@ -35,7 +35,9 @@ TSS anchor of the records was checked against a primary TSS map for all 36
 prokaryotic datasets. For 34 of them the check is at single-nucleotide
 resolution, with verified fractions that vary by dataset; for most of them the
 map is the source study's own, so the check confirms the extraction rather than
-the TSS, and only eight datasets also match a map from another study. The two
+the TSS, and only eight datasets also match a map that their source does not
+name as its origin. Seven of the eight are CDBProm datasets, and CDBProm names
+no TSS source, so for them that map may still come from the same study. The two
 \textit{B.~subtilis} datasets have only a tiling-array map from another study,
 of about 22-nt resolution: about four in five of their positives lie within
 22~nt of a mapped promoter, against about 2\% by chance, so their anchor is
@@ -52,7 +54,9 @@ The two variants answer different questions
 The source-provided negatives differ in construction between sources. The
 bacterial CNNProm non-promoters are fragments of protein-coding genes taken
 from the opposite strand~\citep{umarov2017recognition}. CDBProm samples its
-negatives downstream of the curated promoters~\citep{martinez2024cdbprom}.
+negatives downstream of the curated promoters~\citep{martinez2024cdbprom} as
+100-nt windows; the 81-nt window is this project's choice, the first 81~nt of
+each published negative.
 iPro-MP takes its positives from the Prokaryotic Promoter Database as windows
 from $-60$ to $+20$, reduced with CD-HIT at 0.8 identity, and draws twice as
 many negatives, in equal numbers from coding sequences longer than 2,000~bp and
