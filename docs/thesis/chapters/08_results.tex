@@ -388,9 +388,11 @@ relies on properties of the source negatives.
 
 \subsection{Experiment 5: Routing ablation}
 
-Experiments~5 to~7 and~14 are exploratory and are reported on the inner
-validation folds; no test partition was read for them, and each was read with
-the robustness criterion fixed before it ran, a margin of $\delta=0.01$ MCC.
+Experiments~5 to~7 and~14 are exploratory. Each was first read on the inner
+validation folds with the robustness criterion fixed before it ran, a margin of
+$\delta=0.01$ MCC; Experiment~5 was then repeated on the final tuned CapsProm
+and scored on the test partitions, as a descriptive reading with no hypothesis
+test.
 
 Experiment~5 replaced dynamic routing in the tuned CapsProm of every dataset
 with uniform routing, which gives every primary capsule the same weight toward
@@ -412,6 +414,20 @@ little to amplify, and the routing of the tuned models stays close to uniform.
 Dynamic routing, the mechanism that distinguishes capsule networks, is thus
 present but inactive in these models.
 
+The test reading confirms this on the final models. The uniform arm was
+retrained exactly as the final tuned CapsProm of each dataset, with the same
+training changes, seeds, epoch rule, and final fits, and scored on the same test
+partitions. The median over the 24 dependency clusters of the
+dynamic-minus-uniform difference in test MCC was $-0.0007$, with a 95\%
+cluster-bootstrap interval from $-0.0019$ to $+0.0000$; dynamic routing was ahead
+in 8 of the 24 clusters and in 9 of the 30 primary datasets, whose differences
+ranged from $-0.014$ to $+0.011$. Scored with the mean of the five fold models
+instead of the final model, the difference was $-0.0010$ (interval $-0.0029$ to
+$-0.0001$). No run of either arm collapsed to an MCC of zero. On the test
+partitions, uniform routing matches dynamic routing: the interval does not
+exclude zero on the positive side, so the experiment gives no evidence that
+routing contributes to the tuned CapsProm.
+
 \subsection{Experiment 6: Token representation}
 
 The token representations were compared in a preliminary study on the inner
@@ -420,9 +436,8 @@ Neither learned nucleotide embeddings nor a frozen table of
 physicochemical properties improved on one-hot input by the criterion; a
 learned embedding with no capacity beyond one-hot input moved the MCC by
 $-0.014$ to $-0.031$, which bounds the noise of such differences at three seeds.
-No representation was promoted, so the ablation at the tuned model of each
-dataset was not run, and one-hot input remains the representation of the tuned
-CapsProm.
+No representation was promoted, and one-hot input remains the representation
+of the tuned CapsProm.
 
 \subsection{Experiment 7: Second input and fusion}
 

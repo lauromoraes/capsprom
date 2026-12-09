@@ -19561,3 +19561,16 @@ The contract's pending list keeps only the bounded release.
 - **Final fits.** The E8 v2 chain (R-864) exited 0 in both stages by 16:19Z, about 14.6 h after its start; the estimate of about 5 GPU h was low by a factor of three. The final plan state hashes to `fc57bef9…` (the epoch plan to `3b82a991…`). The reference arm (R-865) started from its waiter at 16:17:11Z.
 - **Decision (project owner, 2026-12-09, "Autorizo, CPU agora").** Authorize the E8 test release with the final plan pinned and run it now on the CPU of bioserver03, since the bioserver03 GPU holds the reference arm and the homegpu01 GPU holds E9; the contract's no-GPU-sharing rule is kept.
 - **Release** `configs/capsprom_g3_routing_ablation_v2_test_release_v1.yaml`, from the matched-CNN test release (R-854) without the shard merge: it opens only `test_evaluation_enabled`, pins the contract (`1955cb0e…`), the final-fit release (`e652a6e0…`), the final plan (`fc57bef9…`), protocol execution v2 and the rule (ii) audit, and scores the 360 final models (strategy A) and 1,800 fold checkpoints (sensitivity C) with `--device cpu`. A test in `tests/test_g3_routing_ablation_v2.py` checks the pins and that it opens the test gate alone. The readout G3 v3 - U per dependency cluster is descriptive and follows.
+
+## R-871 · 2026-12-09 · Routing ablation (E8 v2) test returned and read out: uniform routing matches dynamic routing on the test partitions
+
+- **Run.** The CPU test (R-870) exited 0 at 20:28Z (about 32 min), with 720 score jobs (360 strategy A, 360 sensitivity C). Returned to `outputs/remote_snapshots/capsprom_g3_routing_ablation_v2/test_return/`: the test report (`1ccc6f48…`), the test plan state and the final plan state (`fc57bef9…`), all checked against `RETURN_TEST_SHA256SUMS`; the 720 row-prediction files checked against a list made on the host. The report's `final_plan_sha256` is the content digest of the plan, not the file hash the release pins, as in the matched-CNN report.
+- **Readout** (`docs/thesis/tables/routing_ablation_readout.py`, writing `outputs/routing_ablation_readout_v1.json`). It uses the unit, seeds, pins, cluster map and bootstrap settings of `configs/confirmatory_contrasts_v2.yaml` (`confirmatory_contrasts.contrast`), with G3 refit v3 as model A and the U arm as model B, and drops the p-value (descriptive, M-16).
+  - Strategy A: the median cluster effect of G3 v3 minus U is −0.0007, 95% interval −0.0019 to +0.0000. G3 is ahead in 8 of 24 clusters and in 9 of 30 primary datasets; dataset effects range from −0.014 to +0.011.
+  - Sensitivity C: −0.0010, interval −0.0029 to −0.0001.
+  - No seed run of either arm has an MCC of 0.
+- **Reading.** By the contract's rule (routing works only if the interval excludes zero on the positive side), the test partitions give no evidence that routing contributes to the tuned CapsProm. This agrees with the inner-fold E8 v1 reading and the coupling diagnostic.
+- **Thesis.**
+  - Chapter 8, Experiment 5: the test reading is added and the exploratory-reading sentence is revised. The Experiment 6 sentence saying the ablation "was not run" is removed, since E9 now runs (R-867).
+  - Chapter 9 and chapter 10 now name the test reading of routing.
+  - A traceability row for the test release is added.
