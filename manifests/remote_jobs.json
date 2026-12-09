@@ -2636,7 +2636,7 @@
       "job_id": "capsprom-g3-routing-ablation-v2-chain",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_epochs.log; logs/run_final.log",
-      "notes": "R-864. Routing ablation (E8, thesis Exp 5) U arm at the 36 G3 refit v3 locks: 1800 inner folds then 360 final fits, about 5 GPU h. Code 8d541a5 as an LF git archive; training files and ledgers copied from the v3 run folder and checked (copied.sha256); dry check passed and the command without a release is refused. GPU not shared. The test release is drafted after the final fits.",
+      "notes": "R-864. Routing ablation (E8, thesis Exp 5) U arm at the 36 G3 refit v3 locks: 1800 inner folds then 360 final fits, about 5 GPU h. Code 8d541a5 as an LF git archive; training files and ledgers copied from the v3 run folder and checked (copied.sha256); dry check passed and the command without a release is refused. GPU not shared. The test release is drafted after the final fits. Exit 0 in both stages by 16:19Z (about 14.6 h); final plan fc57bef9...; test under R-870.",
       "pid": 157568,
       "result_paths": [
         "outputs/capsprom_g3_routing_ablation_v2/plan_state.json",
@@ -2644,8 +2644,9 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-09T01:39:17Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2"
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2",
+      "finished_at_utc": "2026-12-09T16:19:00Z"
     },
     {
       "command": "waiter.sh (sha256 4e148d18...) waits for PID 157568 (E8 v2 chain) to exit and no process on the GPU, then execs chain.sh (sha256 a0e9fb81...): scripts/run_g3_local_study.py final --contract configs/capsprom_g3_reference_arm_v1.yaml --stage epochs --release configs/capsprom_g3_reference_arm_v1_epochs_release_v1.yaml --device cuda, then --stage final --release configs/capsprom_g3_reference_arm_v1_final_release_v1.yaml when the first exits 0",
@@ -2654,7 +2655,7 @@
       "job_id": "capsprom-g3-reference-arm-v1-chain",
       "launcher": "nohup_setsid",
       "log_path": "logs/waiter.out; logs/run_epochs.log; logs/run_final.log",
-      "notes": "R-865. CapsProm reference arm (E5, thesis Exp 4 exploratory part), published form, on the 36 datasets with the G3 refit v3 protocol: 1800 inner folds then 360 final fits, about 5 to 7 GPU h. Code 6d5b3c8 as an LF git archive; training files and ledgers copied from the v3 run folder and checked; dry check passed and the command without a release is refused. Queued: the waiter (PID 158117, started 2026-12-09T01:44:12Z) execs the chain, so the chain keeps that PID; logs/started_at records the real start.",
+      "notes": "R-865. CapsProm reference arm (E5, thesis Exp 4 exploratory part), published form, on the 36 datasets with the G3 refit v3 protocol: 1800 inner folds then 360 final fits, about 5 to 7 GPU h. Code 6d5b3c8 as an LF git archive; training files and ledgers copied from the v3 run folder and checked; dry check passed and the command without a release is refused. Queued: the waiter (PID 158117, started 2026-12-09T01:44:12Z) execs the chain, so the chain keeps that PID; logs/started_at records the real start. The waiter started the chain at 16:17:11Z (logs/started_at).",
       "pid": 158117,
       "result_paths": [
         "outputs/capsprom_g3_reference_arm_v1/plan_state.json",
@@ -2662,7 +2663,7 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-09T01:44:12Z",
-      "status": "queued",
+      "status": "running",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1"
     },
     {
@@ -2683,6 +2684,24 @@
       "started_at_utc": "2026-12-09T09:57:45Z",
       "status": "running",
       "working_directory": "/home/lauro/dprom"
+    },
+    {
+      "command": "e8t_run.sh (sha256 67a0cfcf...): OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 CUDA_VISIBLE_DEVICES= CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_routing_ablation_v2.yaml --stage test --release configs/capsprom_g3_routing_ablation_v2_test_release_v1.yaml --device cpu",
+      "configuration": "configs/capsprom_g3_routing_ablation_v2.yaml; configs/capsprom_g3_routing_ablation_v2_test_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_test",
+      "job_id": "capsprom-g3-routing-ablation-v2-test",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_test.log",
+      "notes": "R-870. Routing ablation (E8 v2, thesis Exp 5) test on the CPU (8 threads), beside the reference-arm chain on the GPU, which it does not touch. Release 19518782... copied into the run folder (code 8d541a5, whose test path is unchanged at 2cb93f0); the 36 test panels and the rule (ii) list copied from the v3 run folder; dry check passed and the command without the release is refused.",
+      "pid": 170163,
+      "result_paths": [
+        "outputs/capsprom_g3_routing_ablation_v2/test/test_report.json",
+        "outputs/capsprom_g3_routing_ablation_v2/test/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-09T19:56:24Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
