@@ -75,7 +75,8 @@ completed construction stage. Partition assignment does not remove rows.
   \centering
   \caption{Aggregate class counts through the corrected CDBProm, CNNProm, and GraphPro construction pipeline. Removed counts are relative to the immediately preceding stage.}
   \label{tab:results-filtering-stage-counts}
-  \begin{tabular}{lrrrrr}
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.28\textwidth}rrrrr}
     \toprule
     Stage & Positive & Negative & Total & Removed P & Removed N \\
     \midrule
@@ -263,6 +264,8 @@ contained that TSS directly.
   \centering
   \caption{Class-specific counts for the historical EPD downstream-negative treatment. TSS removals affect only invalid negatives; valid positives are not downsampled to impose balance.}
   \label{tab:results-epd-downstream-treatment}
+  \small
+  \setlength{\tabcolsep}{5pt}
   \begin{tabular}{lrrrrrr}
     \toprule
     Organism & Input $+$ & Input $-$ & RC removed $+$ & TSS removed $-$ & Final $+$ & Final $-$ \\

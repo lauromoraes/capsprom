@@ -123,7 +123,7 @@ save(fig, "capsule_dimension_search_heatmap")
 
 # Figure 2: validation MCC against trainable parameters; the rule picks the smallest in the band.
 fig, axes = plt.subplots(1, 3, figsize=(FULL_WIDTH_IN, 2.35), gridspec_kw={"wspace": 0.32})
-fig.subplots_adjust(left=0.095, right=0.99, top=0.80, bottom=0.19)
+fig.subplots_adjust(left=0.095, right=0.975, top=0.80, bottom=0.19)  # room for the 2M tick label
 TICKS = [1e5, 2e5, 5e5, 1e6, 2e6]
 for ax, letter, (key, trials) in zip(axes, "ABC", data.items()):
     best = max(t["value"] for t in trials)
