@@ -16,7 +16,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "tables"))
-from plot_style import FULL_WIDTH_IN, GRAY, GRID, INK, MODEL, MUTED, NAVY, apply_style, save  # noqa: E402
+from plot_style import FULL_WIDTH_IN, GRID, INK, MODEL, MUTED, NAVY, apply_style, save  # noqa: E402
 
 REPO = HERE.parents[2]
 contract = yaml.safe_load((REPO / "configs/confirmatory_contrasts_v2.yaml").read_text())
@@ -79,6 +79,11 @@ assert round(float(np.median([r["g3"] for r in rows])), 3) == 0.822
 assert round(float(np.median([r["g1"] for r in rows])), 3) == 0.798
 
 
+def panel_title(ax, letter, title):
+    ax.set_title(rf"{{\fontsize{{10}}{{12}}\selectfont\textbf{{{letter}}}}}\enspace\textbf{{{title}}}",
+                 color=NAVY, fontsize=9, loc="left")
+
+
 def contrasts_figure():
     spec = [  # (label, contrast, comparator color, marker)
         ("vs CNNProm\n(Experiment 2)", c1["e3"], CNN, "s"),
@@ -94,7 +99,8 @@ def contrasts_figure():
     fig, axes = plt.subplots(1, 2, figsize=(FULL_WIDTH_IN, 2.1), layout="constrained",
                              gridspec_kw={"width_ratios": [1.45, 1]})
     rng = np.random.default_rng(7)
-    for ax, part, letter in ((axes[0], spec[:2], "A"), (axes[1], spec[2:], "B")):
+    for ax, part, letter, title in ((axes[0], spec[:2], "A", "Neural comparators"),
+                                    (axes[1], spec[2:], "B", "Classical baseline")):
         for y, (label, con, color, marker) in enumerate(reversed(part)):
             eff = np.array(list(con["cluster_effects"].values()))
             jitter = rng.uniform(-0.17, 0.17, eff.size)
@@ -104,8 +110,8 @@ def contrasts_figure():
             ax.errorbar(med, y, xerr=[[med - lo], [hi - med]], fmt="|", markersize=14, markeredgewidth=1.6,
                         color=INK, ecolor=INK, elinewidth=1.0, capsize=3, zorder=3)
             s = con["summary"]
-            ax.text(0.98, y + 0.27, rf"median ${med:+.3f}$; {s['wins']} of {s['cluster_count']} positive",
-                    transform=ax.get_yaxis_transform(), ha="right", va="bottom", fontsize=7, color=GRAY)
+            ax.text(0.98, y + 0.27, rf"\textit{{median}} ${med:+.3f}$\textit{{; {s['wins']} of {s['cluster_count']} positive}}",
+                    transform=ax.get_yaxis_transform(), ha="right", va="bottom", fontsize=7, color=MUTED)
         ax.set_yticks(range(len(part)), [p[0] for p in reversed(part)])
         ax.set_ylim(-0.45, len(part) - 0.2)
         ax.axvline(0, color=MUTED, linewidth=0.6, zorder=1)
@@ -113,7 +119,7 @@ def contrasts_figure():
         ax.set_axisbelow(True)
         ax.tick_params(axis="y", length=0)
         ax.set_xlabel(r"$\Delta$MCC (tuned CapsProm $-$ comparator)" if letter == "A" else r"$\Delta$MCC")
-        ax.set_title(letter, loc="left", fontweight="bold", color=NAVY)
+        panel_title(ax, letter, title)
     axes[0].set_xlim(-0.02, 0.14)
     axes[1].set_xlim(-0.05, 0.75)
     assert abs(fig.get_size_inches()[0] - FULL_WIDTH_IN) < 1e-9
@@ -165,15 +171,16 @@ def negative_control_figure():
         med, (lo, hi) = p["median_effect"], p["interval"]
         ax.errorbar(med, y, xerr=[[med - lo], [hi - med]], fmt="|", markersize=14, markeredgewidth=1.6,
                     color=INK, ecolor=INK, elinewidth=1.0, capsize=3, zorder=3)
-        ax.annotate(rf"${med:.3f}$; {p['drops_positive']} of {p['cluster_count']} clusters drop", (hi, y + 0.3),
-                    xytext=(4, 0), textcoords="offset points", ha="left", va="bottom", fontsize=7, color=GRAY)
+        ax.annotate(rf"${med:.3f}$\textit{{; {p['drops_positive']} of {p['cluster_count']} clusters drop}}",
+                    (hi, y + 0.3), xytext=(4, 2), textcoords="offset points", ha="left", va="bottom", fontsize=7,
+                    color=MUTED)
     ax.set_yticks(range(len(spec)), [s[0] for s in reversed(spec)])
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(-0.6, len(spec) - 0.3)
     ax.axvline(0, color=MUTED, linewidth=0.6, zorder=1)
     ax.grid(axis="x")
     ax.set_axisbelow(True)
-    ax.set_xlabel(r"MCC drop (source negatives $-$ genomic negatives)")
+    ax.set_xlabel(r"MCC drop (MCC with source negatives $-$ MCC with genomic negatives)")
     assert abs(fig.get_size_inches()[0] - FULL_WIDTH_IN) < 1e-9
     save(fig, "results_negative_control")
 
@@ -204,13 +211,13 @@ def other_metrics_figure():
                        edgecolor=color, linewidth=0.7, alpha=0.75, zorder=2)
             ax.plot([med, med], [y - 0.32, y + 0.32], color=INK, linewidth=1.6, zorder=3)
             ax.text(0.99, y, f"{int((diff > 0).sum())}/30", transform=ax.get_yaxis_transform(), ha="right",
-                    va="center", fontsize=7, color=GRAY)
+                    va="center", fontsize=7, color=MUTED)
         ax.axvline(0, color=MUTED, linewidth=0.6, zorder=1)
         ax.axhline(-1.8, color=GRID, linewidth=0.6, zorder=1)
         ax.grid(axis="x")
         ax.set_axisbelow(True)
         ax.tick_params(axis="y", length=0)
-        ax.set_title(letter + r"\quad " + title, loc="left", color=NAVY)
+        panel_title(ax, letter, title)
         ax.set_xlabel(r"Difference, tuned CapsProm $-$ comparator")
     axes[0].set_yticks(list(ypos.values()), [label for _, label in rows_])
     axes[0].set_xlim(-0.04, 0.135)
