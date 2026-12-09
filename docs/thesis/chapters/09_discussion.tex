@@ -40,17 +40,29 @@ promoters above non-promoters about equally well, with median AUROCs between
 0.961 and 0.963, and the tuned CapsProm is ahead only at the decision
 threshold, where its sensitivity and specificity are both higher and its F1 and
 balanced accuracy exceed those of CNNProm on 29 of 30 datasets. Its gain in MCC
-is thus a gain in where the scores fall relative to the fixed threshold of 0.5,
-not in how well they separate the classes. This fits the structure suggested
+therefore does not come from a better overall ranking of the sequences. This fits the structure suggested
 above: the score of a capsule network is the length of a squashed vector,
 bounded and trained with a margin loss around fixed targets, which may place
 the two classes more consistently on either side of 0.5 than a sigmoid trained
-with cross-entropy. It also qualifies the result. A threshold chosen on
-out-of-fold training predictions, or a calibration, both admitted by the
-protocol as secondary analyses, could narrow the gap between the networks, so
-the advantage of the tuned CapsProm is best described as a better-placed
-decision at the declared threshold rather than as a better ranking of
-sequences. For a user who ranks candidate promoters by score, the three
+with cross-entropy. A descriptive check made after the contrasts, on the
+test predictions of the 30 primary datasets, supports this reading and bounds
+it. The median score of the tuned CapsProm was 0.86 for test promoters and 0.11
+for non-promoters, near its margin targets, whereas the scores of the matched
+CNN and CNNProm saturate near 1 and 0 (medians of at least 0.994 and at most
+0.004). When each model was given the threshold that maximizes its MCC on the
+test set itself, a ceiling that selects nothing, the best threshold of the
+tuned CapsProm lay a median of 0.03 from 0.5, against 0.07 for the matched CNN
+and 0.11 for CNNProm, and it lost less MCC to the fixed threshold on 21 and 23
+of the 30 datasets. At those thresholds its median cluster advantage fell from
+0.017 to 0.011 over the matched CNN and from 0.033 to 0.023 over CNNProm. About
+a third of each advantage therefore comes from where the threshold falls, and
+the rest remains when every model gets its best threshold, a gain in how well
+the scores separate the classes near the decision boundary that the
+threshold-free AUROC, which averages over all thresholds, does not show. A
+threshold chosen on out-of-fold training predictions, or a calibration, both
+admitted by the protocol as secondary analyses, could thus narrow the gap
+between the networks by up to that third but would not be expected to close
+it. For a user who ranks candidate promoters by score, the three
 networks are practically interchangeable; for a user who takes the binary call
 at 0.5, the tuned CapsProm makes fewer errors of both kinds.
 

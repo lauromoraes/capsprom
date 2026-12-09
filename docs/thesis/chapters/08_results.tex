@@ -232,7 +232,13 @@ was negative on four datasets, CDBProm \textit{S. typhimurium} ($-0.024$) and
 the iPro-MP datasets of \textit{T. kodakarensis}, \textit{B. japonicum}, and
 \textit{S. meliloti} (at most $-0.005$), and largest on CDBProm
 \textit{C. pneumoniae} ($+0.128$) and \textit{C. glutamicum} ($+0.104$). Averaging
-the five fold models raised the median of the matched CNN to 0.816.
+the five fold models raised the median of the matched CNN to 0.816. Eight of
+the 300 final models of the matched CNN on the primary datasets, one seed each
+on eight datasets, predicted every test sequence as a non-promoter (MCC 0),
+whereas no final model of the tuned CapsProm or CNNProm did; the protocol
+scores such runs as they are. Read without these eight runs, the median
+cluster effect is $+0.016$, again positive in 21 of 24 clusters, so the
+contrast does not rest on them.
 
 Two qualifications bound this result. The configuration of each dataset was
 searched for the capsule network, and the matched CNN inherits it, including
