@@ -127,6 +127,11 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
     swap = contract.get("matched_cnn")  # G2a of E4 (R-730): the D3 matched CNN of the adjusted lock
     if swap is not None and str(swap).split()[0] != "d3_primary":
         raise ValueError("matched_cnn must be d3_primary")
+    routing = contract.get("routing_ablation")  # E8 U arm: the adjusted lock with uniform routing
+    if routing is not None and str(routing).split()[0] != "uniform":
+        raise ValueError("routing_ablation must be uniform")
+    if routing is not None and swap is not None:
+        raise ValueError("a contract swaps the model or ablates its routing, not both")
 
     from .f1_rate_pilot import arm_capsule
 
@@ -136,6 +141,8 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
         capsule = arm_capsule(config.capsule)
         if bias is not None:
             capsule = replace(capsule, class_bias="learned")
+        if routing is not None:
+            capsule = replace(capsule, routing_mode="uniform")
         adjusted = replace(config, capsule=capsule, learning_rate=config.learning_rate * factor)
         if swap is None:
             return adjusted

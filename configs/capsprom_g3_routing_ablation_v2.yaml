@@ -1,0 +1,120 @@
+# Routing ablation (E8, thesis Experiment 5) at the 36 G3 refit v3 locks: the U arm is each v3
+# lock with uniform routing, trained exactly as the v3 lock (data, folds, seeds, epoch rule,
+# final-fit strategy, batch size, F1, twice the lock's learning rate, SB2), so the pair differs
+# only in routing. The D arm is G3 refit v3 itself (configs/capsprom_g3_local_final_v3.yaml),
+# not retrained. Successor of configs/capsprom_g3_routing_ablation_v1.yaml, whose U arm was
+# trained at the pre-refit locks (R-457 to R-461) and never reached final fits or test.
+# Approved by the owner ("Aprovo e autorizo", 2026-12-08): nothing runs until a release opens a gate.
+contract:
+  name: capsprom-g3-routing-ablation-v2
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-08'
+  approved_by: project_owner
+  approval_log: R-864 ("Aprovo e autorizo")
+  drafted_on: '2026-12-08'
+  research_log: R-339, R-457, R-461, R-864
+  experiment: E8
+  setting: local
+  group: G3 U arm
+  executes: the stage-3 driver of configs/capsprom_g3_local_final_v3.yaml with routing_mode uniform
+  supersedes: configs/capsprom_g3_routing_ablation_v1.yaml
+  confirmatory_use_enabled: false
+  purpose: ablation at the lock; it selects nothing and changes no lock, contrast, or Holm family
+
+inherits:  # the v3 pins, so the locks, data and training are those of the D arm it is paired with
+  study_contract: configs/capsprom_g3_local_study_v1.yaml
+  study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  g3_counterpart: configs/capsprom_g3_local_final_v3.yaml
+  g3_counterpart_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  predecessor: configs/capsprom_g3_routing_ablation_v1.yaml
+
+changes_from_v1:  # read by capsprom.g3_final.training_adjust exactly as in v3, then the routing change below
+  vote_scaling: inverse_sqrt (F1, R-485)
+  learning_rate: 2 x the lock's learning rate (F1-x2, R-538)
+  class_bias: learned (SB2, R-593)
+  unchanged: locks, every other hyperparameter, data, inner folds, seeds, epoch rule, maximum epochs, patience, final-fit strategy
+
+routing_ablation: uniform  # capsule routing_mode dynamic -> uniform in capsprom.g3_final.training_adjust
+
+arms:
+  D:
+    role: reference, G3 refit v3 (dynamic routing with the lock's iterations and gradient mode)
+    source: the returned v3 epoch plan, final fits and test report; not retrained
+  U:
+    role: ablation
+    effect: >-
+      one pass with zero routing logits, so every coupling coefficient is 1/2 (softmax over the two
+      class capsules) and v_j = squash(sum_i u_j|i / 2 + bias_j); routing_iterations and
+      routing_gradient_mode are not read (models/capsprom.py)
+    parameters: identical to the v3 lock (the transformation matrices and the SB2 bias are kept)
+
+locks:
+  source: the 36 dataset entries of the lock record, the same entries v3 refits
+  changes_allowed: none
+
+data:
+  datasets: all 36 of the training contract, in its order (30 primary, 6 sensitivity reported apart)
+  inner_folds: [0, 1, 2, 3, 4]
+  training_rows: the materialized contract-v2 training file of each dataset, checked against the materialization record before the first fit
+  test_partitions_read: false
+
+epoch_selection:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # the v3 run seeds, so D and U pair by seed
+  unit: one dataset, its U arm, one seed
+  fits: 5 inner folds through recon_global.ReconFit, as in v3
+  maximum_epochs: 50
+  patience: 15
+  rule: lower_median_fold_best_epoch of the five folds (rule A, as in v3)
+  checkpoints: each fold's best-MCC checkpoint is kept, for sensitivity C
+
+final_fits:
+  unit: one dataset, its U arm, one seed
+  strategy: A, primary; trained on all training rows for the selected epoch count, keeping the weights of the last epoch, as in v3
+  sensitivity_c: the mean positive score of the five fold checkpoints of the same seed, computed at test evaluation
+  validation_data: none
+
+plan:
+  inner_fits: 1800 (36 datasets x 10 seeds x 5 folds)
+  final_fits: 360 (36 datasets x 10 seeds)
+  total_fits: 2160
+  resume: a plan state rewritten atomically after each fit; a rerun skips completed fits
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121)
+
+readout:
+  fixed_before_execution: true
+  inner: descriptive per dataset (five-fold mean best validation MCC of D against U, median over seeds of the paired difference; degenerate-fit rate, best validation MCC below 0.05); it selects nothing
+  test: >-
+    Through its own test release: per dataset the median over seeds of the paired test MCC
+    difference D - U (strategy A; C as sensitivity), the dependency cluster as the unit, with the
+    cluster-bootstrap 95% interval and sign counts, as in the confirmatory contrasts but
+    descriptive: no p-value enters a Holm family, and the result is read as "routing does work"
+    only if the interval excludes zero on the positive side.
+  bias_note: the locks were searched with dynamic routing, so every axis they fix suits D; a U result at or above D is a strong reading
+
+cost_estimate:
+  gpu_hours: about 5 on one RTX 3060 for epochs and final fits (the v1 U arm took about 4 GPU h of inner folds and 1 GPU h of final fits, R-457), under 1 for the test
+
+execution:
+  host: bioserver03
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2 (new; training files, fold manifests and search ledgers copied from the v3 run folder and checked by the driver)
+  output_root: outputs/capsprom_g3_routing_ablation_v2
+  tracking_uri: sqlite:///outputs/capsprom_g3_routing_ablation_v2/mlflow.db
+  policy: configs/capsprom_remote_usage_policy_v4.yaml
+  gpu_sharing: never with another run
+  returned_to_workstation: the plan state, the stage report, the per-fold state files and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+  known_limitation: the MLflow runs carry the tags of the shared driver; the arm is identified by this contract's hash and the logged config
+
+execution_gates:
+  owner_contract_approval: true
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

@@ -1,0 +1,55 @@
+# Epoch-selection release for configs/capsprom_g3_routing_ablation_v2.yaml (the U arm of E8,
+# thesis Experiment 5, at the 36 G3 refit v3 locks). Authorized (R-864). It opens only
+# epoch_selection_enabled of that contract, through scripts/run_g3_local_study.py final
+# --contract configs/capsprom_g3_routing_ablation_v2.yaml --stage epochs --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate is false, and refuses any
+# release that opens another gate as well.
+release:
+  name: capsprom-g3-routing-ablation-v2-epochs-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorization_source: explicit_owner_instruction "Aprovo e autorizo" to the question whether to draft the E8 v2 contract (uniform routing at the final locks, with epoch selection, final fits and test) and authorize its release on the bioserver03 RTX 3060 (R-864)
+  drafted_on: '2026-12-08'
+  research_log: R-864
+
+scope:
+  final_contract: configs/capsprom_g3_routing_ablation_v2.yaml
+  final_contract_sha256: 1955cb0ef41e50531dad0aa3a28074c85c280be741b7be54990c36b2cce86321
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  code_commit: the commit that authorizes this release, named in the log
+  stage: epoch selection only; no final fit, no test evaluation
+  training_change: the v3 change (F1, twice each lock's learning rate, SB2) read by capsprom.g3_final.training_adjust, then routing_mode uniform
+  datasets: all 36 of training contract v2, in contract order
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_fits: 1800 (36 datasets x 10 seeds x 5 inner folds)
+  host: bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  device: cuda
+  gpu_workers: 1
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2 (new)
+  output: outputs/capsprom_g3_routing_ablation_v2 inside the run folder
+  start_condition: no other job on the RTX 3060, checked with the registry and nvidia-smi
+  estimated_gpu_hours: about 4, rough
+  checkpoints: the run may be stopped and resumed at any fit; the plan state is rewritten atomically after every fit
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. Inside bioserver03, from the v3 run folder
+    /mnt/nupeb/dprom/capsprom_g3_local_final_v3 into the new run folder: the 72 contract-v2
+    training files and fold manifests (checked by the driver against the materialization
+    record) and the 36 search ledgers (checked against the lock record). No test file.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  dry_check: before the launch, load_final_stage on the host passes with the ledgers checked, and the command without --release is refused
+  launcher: disconnect-safe (setsid nohup) chain that runs this stage, then the final-fit stage under its own release when this one exits 0, writing logs/exit_code_epochs and logs/exit_code_final
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_routing_ablation_v2.yaml --stage epochs --release configs/capsprom_g3_routing_ablation_v2_epochs_release_v1.yaml --device cuda
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json, written at start
+  completion: exit code zero, 1800 inner folds completed, and 360 final-fit jobs ready_for_final_fit
+
+execution_gates:
+  epoch_selection_enabled: true
+  final_fits_enabled: false
+  test_evaluation_enabled: false
