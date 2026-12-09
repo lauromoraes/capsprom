@@ -98,7 +98,14 @@ Both neural models were weakest on the same four iPro-MP datasets
 \textit{P. riograndensis}), where neither exceeded 0.63. The agreement suggests
 that the difficulty lies in these datasets, for instance in how their
 negatives were drawn or how sharply their promoters are defined, rather than in
-either architecture; this thesis does not test that explanation.
+either architecture; this thesis does not test that explanation. The
+characterization of Section~\ref{sec:methods-eligible-characterization} is
+consistent with the second reading: in \textit{P. putida}, \textit{S. meliloti},
+and \textit{B. japonicum}, the $-10$ consensus occurs within one mismatch in at
+most 5\% of the promoter windows, against a median of 35\% over the published
+datasets. Matches as rare occur in datasets the models handle well, such as the
+two archaeal collections, so a weak $-10$ consensus alone does not explain the
+difficulty.
 
 Appendix~\ref{app:historical-baselines} reports an exploratory run on the
 deduplicated Bhandari split, in which the classical baselines separate promoter
@@ -152,7 +159,14 @@ the opposite strand, regions downstream of promoters, and coding and convergent
 intergenic regions (Section~\ref{sec:methods-dataset-scope}). GC matching
 reduces an obvious composition shortcut but does not prove that a random
 genomic window is biologically inactive, while CDS-derived negatives define a
-different background.
+different background. GC matching also leaves a coding contrast: in every
+reconstructed dataset, the share of the window covered by coding sequence alone
+separates the classes, because the matched negatives mostly lie in genes
+(Section~\ref{sec:methods-eligible-characterization}). A model that keeps its
+score against genomic GC-matched negatives may therefore still separate
+intergenic from coding sequence rather than promoter from non-promoter; the
+coding and non-coding strata of Section~\ref{sec:protocol-negative-controls}
+separate the two readings.
 
 The resulting protocol therefore treats negative construction as a controlled
 factor rather than selecting one universally ``best'' negative set. Models
