@@ -1,0 +1,41 @@
+# Final-fit release for configs/capsprom_g3_reference_arm_v1.yaml (the CapsProm reference arm of E5).
+# Authorized (R-865). It opens only final_fits_enabled of that contract, through
+# scripts/run_g3_local_study.py final --contract configs/capsprom_g3_reference_arm_v1.yaml
+# --stage final --release <this file>. It is authorized ahead of the epoch stage so the host
+# chain can start it when that stage exits 0; the epoch plan it runs on is recorded in the log.
+release:
+  name: capsprom-g3-reference-arm-v1-final-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-08'
+  authorization_source: explicit_owner_instruction "Aprovo e autorizo" to the question whether to approve the reference-arm contract (the published CapsProm on the 36 datasets, epoch selection and final fits, test later) and authorize its epoch and final-fit releases, queued behind the routing ablation (R-865)
+  drafted_on: '2026-12-08'
+  research_log: R-865
+
+scope:
+  final_contract: configs/capsprom_g3_reference_arm_v1.yaml
+  final_contract_sha256: 504a12baebbadeeb3f6e6f9c95cef7e1fe5561731bf2611d44230897eb780d12
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  epoch_selection_release: configs/capsprom_g3_reference_arm_v1_epochs_release_v1.yaml
+  epoch_selection_plan: the plan_state.json the epoch stage of this run folder writes, its hash recorded in the log when the stage exits 0
+  code_commit: the commit that authorizes this release, named in the log
+  stage: final fits only; no test evaluation
+  datasets: all 36 of training contract v2, in contract order
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_final_fits: 360 (36 datasets x 10 seeds)
+  host: bioserver03 (RTX 3060), environment capsprom-py313
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_reference_arm_v1 (the epoch-selection run folder)
+  start_condition: the epoch stage of the same chain exited 0 with 1800 of 1800 inner folds
+  estimated_gpu_hours: about 1, rough
+
+operations:
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_reference_arm_v1.yaml --stage final --release configs/capsprom_g3_reference_arm_v1_final_release_v1.yaml --device cuda
+  completion: exit code zero and 360 final fits completed
+  returned_to_workstation: plan_state.json, the stage report, the per-fold state files and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: true
+  test_evaluation_enabled: false

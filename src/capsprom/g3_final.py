@@ -113,6 +113,11 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
     """
 
     changes = contract.get("changes_from_v1")
+    reference = contract.get("reference_arm")  # E5 reference arm (M-12, M-20d): one fixed config for every lock
+    if reference is not None:
+        if changes is not None:
+            raise ValueError("the reference arm takes no lock change")
+        return reference_adjust(reference)
     if changes is None:
         return None
     if str(changes["vote_scaling"]).split()[0] != "inverse_sqrt":
@@ -151,6 +156,29 @@ def training_adjust(contract: Mapping[str, Any]) -> Callable[[Any], Any] | None:
         # the lock's stem and primary convolution under a dense head matched to the lock's
         # parameter count, class bias included; the lock rate factor applies as for the lock (R-730)
         return replace(adjusted, model_name="cnnprom_layered", cnnprom_layered=matched_cnn(capsule).config)
+
+    return adjust
+
+
+REFERENCE_CAPSULE_KEYS = ("convolution_filters", "convolution_kernel", "primary_channels", "primary_dim",
+                          "primary_kernel", "primary_stride", "routing_iterations", "routing_gradient_mode")
+
+
+def reference_adjust(reference: Mapping[str, Any]) -> Callable[[Any], Any]:
+    """Replace each lock by the reference configuration, as published (no F1, no SB2, its own rate)."""
+
+    if str(reference.get("form", "")).split()[0] != "published":
+        raise ValueError("reference_arm.form must be published")
+    config_ref = reference["config"]
+    if set(config_ref) != {*REFERENCE_CAPSULE_KEYS, "batch_size", "learning_rate"}:
+        raise ValueError("reference_arm.config must give exactly the lock-config keys")
+
+    def adjust(config: Any) -> Any:
+        if config.model_name != "capsprom_basic":
+            raise ValueError("the reference arm replaces a locked CapsProm")
+        capsule = replace(config.capsule, **{k: config_ref[k] for k in REFERENCE_CAPSULE_KEYS})
+        return replace(config, capsule=capsule, learning_rate=float(config_ref["learning_rate"]),
+                       batch_size=int(config_ref["batch_size"]))
 
     return adjust
 
