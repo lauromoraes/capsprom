@@ -11,6 +11,42 @@ the thesis studies.
 \section{Promoters and Transcription Initiation}\label{sec:bg-promoters}
 \label{sec:bg-functional-annotation}
 
+Gene expression begins with transcription, in which an RNA polymerase copies one
+strand of a gene into RNA. The promoter is the DNA region that directs the start
+of this process: the polymerase and its initiation factors recognize it, open
+the double helix around the start site, and begin RNA
+synthesis~\citep{paget2015bacterial}. A promoter acts on the gene next to it,
+and its sequence fixes where transcription starts and on which strand.
+Initiation is also a point of control. In bacteria, alternative $\sigma$
+factors redirect the polymerase to distinct sets of promoters, and with them
+coordinate responses such as those to stress~\citep{paget2015bacterial}.
+
+The first promoter sequences were read in the 1970s. Sequencing the DNA that
+RNA polymerase protects at a promoter of phage T7, \citet{pribnow1975nucleotide}
+found a seven-base-pair sequence, apparently common to all promoters, that is
+involved in the tight binding of the polymerase. That element, now called the
+Pribnow box or $-10$ hexamer, and a second element near $-35$ are still the two
+landmarks by which bacterial promoters are described; their names give their
+positions upstream of the start site~\citep{paget2015bacterial}
+(Section~\ref{sec:bg-bacterial-promoters}).
+
+Promoters are harder to annotate than the genes they control. Maps of
+transcription start sites across a genome come from sequencing experiments:
+differential RNA sequencing (dRNA-seq), for example, separates primary
+transcripts, which carry a 5$'$ triphosphate, from processed
+ones~\citep{thomason2015global}. Such maps show that a start site is not fixed
+by the genome alone. In \textit{E.~coli}, start sites also lie inside annotated
+genes and antisense to them, genes can have secondary start sites, and part of
+the start sites are detected under only one of several growth
+conditions~\citep{thomason2015global}. A map therefore labels the promoters
+active under the conditions of its experiment. Predicting promoters from
+sequence complements such maps, and it is difficult for the same reasons the
+maps are needed: the signal is a short, degenerate pattern at an approximately
+fixed distance from the start site, embedded in sequence that may itself be
+transcribed. In the terms of Section~\ref{sec:bg-formulation}, the task is to
+decide whether a fixed-length window anchored at a candidate start site
+contains such a pattern.
+
 Functional annotation assigns biological meaning to genomic regions. In this
 thesis, the annotation target is the promoter: the DNA region where RNA
 polymerase binds and starts transcribing a gene. The first transcribed base is
@@ -18,7 +54,89 @@ the transcription start site (TSS), numbered $+1$; positions upstream of it
 are negative and positions downstream positive, with no position zero. The TSS
 is the coordinate reference for every window used in this thesis, so a window
 written $-60$ to $+20$ spans 60~bp upstream of the TSS, the TSS itself, and
-20~bp downstream.
+20~bp downstream. Figure~\ref{fig:promoter-elements} places the promoter
+elements of the three domains, described below, and the windows of this thesis
+on that coordinate axis.
+
+\begin{figure}[tbp]
+\centering
+% x unit: 1 bp = 1.0833 mm, so -77..+61 bp spans 149.5 mm (\textwidth); y unit: 1 mm.
+\begin{tikzpicture}[x=1.0833mm, y=1mm]
+\newcommand{\peElem}[5]{% x1, x2, y of DNA line, label, fill
+  \node[fig box, rounded corners=1pt, fill=#5, minimum height=4.5mm, inner sep=0pt,
+    minimum width={(#2-#1)*1.0833mm}] at ({(#1+#2)/2}, #3) {#4};}
+\newcommand{\peDna}[1]{\draw[figgray, line width=1pt] (-74, #1) -- (58, #1);}
+\newcommand{\peTss}[1]{%
+  \draw[figred, line width=0.9pt, -{Latex[length=1.6mm]}] (1, #1) -- (1, {#1+6}) -- (6, {#1+6});
+  \node[fig label, text=figred, anchor=south] at (1, {#1+6.3}) {TSS, $+1$};}
+\newcommand{\pePanel}[4]{% y top, y bottom, letter, title
+  \node[fig panel, minimum width=149.5mm, minimum height={(#1-#2)*1mm}, anchor=north west]
+    at (-77, #1) {};
+  \node[fig panel letter] at (-76, {#1-1.2}) {#3};
+  \node[fig panel title] at (-71.5, {#1-1.5}) {#4};}
+\newcommand{\peWindow}[6]{% x1, x2, y, label, fill, outline
+  \node[rectangle, draw=#6, fill=#5, line width=0.4pt, minimum height=3.6mm,
+    inner sep=0pt, minimum width={(#2-#1)*1.0833mm}, font=\scriptsize, text=figink]
+    at ({(#1+#2)/2}, #3) {#4};}
+% A: bacterial sigma70 promoter
+\pePanel{106}{74}{A}{Bacterial promoter ($\sigma^{70}$)}
+\peDna{90}
+\peTss{90}
+\peElem{-60}{-40}{90}{UP element}{white}
+\peElem{-36}{-30}{90}{$-35$}{figlgray}
+\peElem{-15}{-12}{90}{}{white}
+\peElem{-12}{-6}{90}{$-10$}{figlgray}
+\draw[decorate, decoration={brace, amplitude=1.5mm}, figgray, line width=0.6pt]
+  (-30, 93.5) -- (-12, 93.5) node[midway, above=1.7mm, fig label] {17-bp spacer};
+\node[fig label, anchor=north] at (-13.5, 87) {extended $-10$};
+\peWindow{-60}{20}{79}{81-bp window, $-60$ to $+20$}{figlteal}{figteal}
+% B: archaeal promoter
+\pePanel{72}{42}{B}{Archaeal promoter}
+\peDna{58}
+\peTss{58}
+\peElem{-38.5}{-31.5}{58}{BRE}{figlgray}
+\peElem{-31}{-22}{58}{TATA}{figlgray}
+\peWindow{-60}{20}{47}{81-bp window, $-60$ to $+20$}{figlteal}{figteal}
+% C: eukaryotic core promoter
+\pePanel{40}{0}{C}{Eukaryotic core promoter}
+\peDna{16}
+\peTss{16}
+\peElem{-33}{-24}{16}{TATA}{figlgray}
+\peElem{-3}{5}{16}{Inr}{figlgray}
+\draw[decorate, decoration={brace, amplitude=1.5mm}, figgray, line width=0.6pt]
+  (-50, 27) -- (50, 27) node[midway, above=1.7mm, fig label] {core promoter, about $-50$ to $+50$};
+% 251-bp window: open left end and an axis break, since it continues to -200
+\fill[figlgray] (-74, 3.2) rectangle (50, 6.8);
+\draw[fignavy, line width=0.4pt] (-74, 3.2) -- (50, 3.2) -- (50, 6.8) -- (-74, 6.8);
+\node[fig label] at (-12, 5) {251-bp window, $-200$ to $+50$};
+\fill[figpanel] (-72.6, 2.4) -- (-71.6, 7.6) -- (-70.8, 7.6) -- (-71.8, 2.4) -- cycle;
+\draw[figgray, line width=0.6pt] (-72.6, 2.4) -- (-71.6, 7.6) (-71.8, 2.4) -- (-70.8, 7.6);
+% shared position axis
+\draw[figink, line width=0.6pt] (-74, -2) -- (58, -2);
+\foreach \t/\l in {-60/{-60}, -50/{-50}, -35/{-35}, -10/{-10}, 1/{+1}, 20/{+20}, 50/{+50}} {
+  \draw[figink, line width=0.6pt] (\t, -2) -- (\t, -3.2);
+  \node[fig label, anchor=north] at (\t, -3.3) {$\l$};}
+\node[fig label, anchor=north] at (-8, -7.5) {position relative to the TSS (bp)};
+\end{tikzpicture}
+\caption[Promoter elements and windows on the TSS axis]{Promoter elements of
+the three domains and the windows of this thesis, on one axis of positions
+relative to the TSS ($+1$; there is no position zero). The drawing is
+schematic: positions are approximate and element lengths illustrative. Gray
+boxes are core elements, white boxes elements that modulate initiation; the red
+bent arrow marks the TSS and the direction of transcription. Teal bars are the
+81-bp prokaryotic windows and the navy-outlined bar the 251-bp eukaryotic
+window, whose open left end and break mark show that it continues to $-200$.
+\textbf{(A)}~Bacterial $\sigma^{70}$ promoter: the $-35$ and $-10$ hexamers,
+separated by a spacer of about 17~bp, with the extended $-10$ motif and the
+AT-rich UP element as modulating elements~\citep{browning2004regulation}.
+\textbf{(B)}~Archaeal promoter: the TATA box, about 25~bp upstream of the TSS,
+and the B recognition element (BRE) immediately upstream of
+it~\citep{gehring2016transcription}. \textbf{(C)}~Eukaryotic core promoter,
+about $-50$ to $+50$: the TATA box, about 30~bp upstream of the TSS, and the
+initiator (Inr) overlapping the TSS; most promoters lack a TATA
+box~\citep{haberle2018eukaryotic}.}
+\label{fig:promoter-elements}
+\end{figure}
 
 \subsection{Bacterial Promoters}\label{sec:bg-bacterial-promoters}
 

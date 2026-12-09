@@ -126,6 +126,47 @@ exploit~\citep{gonzalez2025negative,krutzfeldt2020impact}.
 
 \section{Positioning of This Thesis}\label{sec:rw-positioning}
 
+Table~\ref{tab:rw-method-comparison} sets the promoter studies of this chapter
+side by side, as each publication describes its data and evaluation.
+
+\begin{table}[htbp]
+\centering
+\caption[Promoter prediction studies compared]{Promoter prediction studies:
+organisms, window, negative set, data split, and reported metrics, as stated in
+each publication. Sn, sensitivity; Sp, specificity; Acc, accuracy; CC,
+correlation coefficient; AUROC and AUPRC, areas under the ROC and
+precision--recall curves.}
+\label{tab:rw-method-comparison}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}}
+\toprule
+Study & Organisms & Window & Negatives & Split & Metrics \\
+\midrule
+CNNProm\newline\citep{umarov2017recognition} & \textit{E.~coli}, \textit{B.~subtilis}, human, mouse, \textit{Arabidopsis} & 81~nt (bacteria), 251~nt (eukaryotes) & Opposite strand of coding-gene fragments (bacteria); gene fragments after the first exon (eukaryotes) & 20\% test, the rest 70/10 for training and validation; no redundancy filter stated & Sn, Sp, Acc, CC \\
+\addlinespace
+iPromoter-2L\newline\citep{liu2018ipromoter2l} & \textit{E.~coli} (RegulonDB) & 81~bp & Middles of long coding sequences and convergent intergenic regions & Five-fold cross-validation, no separate test set; CD-HIT at 0.8 & Sn, Sp, Acc, MCC \\
+\addlinespace
+Dee\-Promoter\newline\citep{oubounyt2019deepromoter} & Human, mouse & 300~bp ($-249$ to $+50$) & Positives with 12 of 20 segments randomized; random non-coding regions in a first experiment & Five-fold cross-validation (three folds training, one validation, one test); no redundancy filter stated & Precision, recall, MCC \\
+\addlinespace
+Promotech\newline\citep{chevezguardado2021promotech} & Nine bacterial species; four more held out & 40~nt ($-39$ to $0$) & Random genomic positions not overlapping a positive; 1:10 in training & Random 75/25; held-out species; no redundancy filter stated & AUPRC, AUROC; MCC and Acc on \textit{E.~coli} \\
+\addlinespace
+CDBProm\newline\citep{martinez2024cdbprom} & Eleven bacterial species & $-60$ to $+1$\textsuperscript{a} & Same-length window 1 to 500~nt downstream of each promoter & Random 80/20 and ten-fold cross-validation; external \textit{E.~coli} sets; no redundancy filter stated & Acc, precision, recall, Sp, AUROC \\
+\addlinespace
+iPro-MP\newline\citep{su2025ipro} & 23 prokaryotic species & 81~bp ($-60$ to $+20$) & Coding sequences longer than 2,000~bp and convergent intergenic regions; 1:2 & Random 4:1 with five-fold cross-validation; cross-species tests; CD-HIT at 0.8 & Sn, Sp, Acc, MCC, AUROC \\
+\addlinespace
+iPro2L-Kresidual\newline\citep{li2025ipro2lkresidual} & \textit{E.~coli} (RegulonDB) & 81~bp & Not stated (earlier benchmark) & Five-fold cross-validation; independent \textit{E.~coli} set; CD-HIT at 0.85 on promoters & Sn, Sp, Acc, MCC \\
+\midrule
+This thesis & 36 prokaryotic and five eukaryotic datasets & 81~bp ($-60$ to $+20$); 251~bp ($-200$ to $+50$) & Source-provided; genomic GC-matched & Homology partitioning, 20\% test and five inner folds; inference across dependency clusters & MCC (primary) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\raggedright
+\textsuperscript{a}~The released CDBProm code and training matrix use the window
+from $-60$ to $+20$.
+\end{minipage}
+\end{table}
+
 The studies above differ in data, negative sets, splits, and metrics, so their
 reported scores cannot be compared directly, and none of the capsule studies
 compares capsules with a convolutional network under homology-aware splits,
