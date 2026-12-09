@@ -19488,3 +19488,42 @@ The contract's pending list keeps only the bounded release.
 - **Contract** `configs/capsprom_g3_reference_arm_v1.yaml` (`504a12ba…`). Every lock is replaced by the reference configuration of `configs/capsprom_basic_canonical_gpu_execution_v4.yaml` (256 filters, kernel 9, 32 x 8 primary capsules, kernel 9, stride 2, three routing iterations with final-iteration gradient, batch 64, learning rate 1e-4; no F1, no SB2), trained with the data, folds, seeds, epoch rule and final-fit strategy of G3 refit v3. Descriptive (M-16): the later test readout is G3 v3 - reference per dependency cluster with the bootstrap interval and the degenerate-fit rate.
 - **Code.** `capsprom.g3_final.reference_adjust`, called by `training_adjust` when a contract has `reference_arm`; it refuses a contract that also carries `changes_from_v1` and any form other than published. Tests in `tests/test_g3_reference_arm_v1.py` (the config equals the published architecture and training, v3 protocol and seed pairing, every lock maps to the same engine config as the reference built directly, refusals, each release opens its gate alone); with the E8 tests 12 of 12 pass.
 - **Releases** (authorized): `configs/capsprom_g3_reference_arm_v1_epochs_release_v1.yaml` and `..._final_release_v1.yaml`, in the new run folder `/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1`, started by a waiter after the E8 chain exits and no process holds the RTX 3060.
+
+## R-866 · 2026-12-09 · Motif-capsule prototype: optimisation of the pose-relative order head, and two probes of its dead seeds
+
+- **Request (project owner, 2026-12-08, "Sim", to running four arms against the R-846 reference on both hosts; then "Não, esperar o lote", declining two extra `exp_squash` arms).** The pose-relative head of R-846 is the only head that kept its accuracy on the shifted order task, but it learned in 3 of 10 seeds. Test four changes aimed at that learned share. Two probes run by a side chat of this session (owner question "Porque há 4 tipos de motivo? Foram testados outros valores?") are recorded here as well, as that chat asked.
+- **Run.** Shifted order task, motif layer, optimizer, batch order, seeds 0 to 9, 60 epochs and reading as in R-846 (in-range and shifted validation accuracy each epoch, read at epoch 60, no epoch chosen; learned above 0.8; Wilson 95 % interval). Arms:
+  - soft position: pose and position of each motif type are softmax averages over positions with weights `softmax(length / tau)`, `tau` learned from 0.1, so the position term carries a gradient to the detectors;
+  - pairwise offsets: each max pose gets its position offsets to all four types, scaled by both lengths, in place of the offset to the length-weighted centre;
+  - soft position and pairwise offsets together;
+  - identity-pretrained detectors: the identity pretraining of R-846 test 3 (30 epochs, here on 211 nt), then the R-846 relative head trained with every parameter free.
+  - The R-846 relative arm is reused as the reference after an equivalence check. `opt.py` with the reference arm reproduced the R-846 seed-0 trace exactly over two epochs on bioserver04 (same loss and accuracies).
+  - 40 fits, one thread each, code `aeb6cce` plus `opt.py` (SHA-256 `5f3243e0…`) and launcher `opt_launch.sh` (`f1ad3521…`): 20 on bioserver04 and 20 on bioserver02 (soft position on bioserver04, both-together on bioserver02, the other two arms split by seed, 0 to 4 and 5 to 9). No fit was killed; both launchers exited 0. Scripts, job lists and traces: `outputs/motif_spacing_benchmark_v1/diagnosis/opt/` (not committed).
+- **Result.**
+
+  | Arm | Parameters | Learned in range | 95 % interval | In-range accuracy at epoch 60, median (range) | Shifted accuracy at epoch 60, median (range) | Above 0.8 when shifted |
+  |---|---|---|---|---|---|---|
+  | Relative, R-846 reference | 10,737 | 3 of 10 | 0.11–0.60 | 0.534 (0.499–0.985) | 0.522 (0.498–0.989) | 3 of 10 |
+  | Soft position | 10,738 | 0 of 10 | 0.00–0.28 | 0.500 (0.500–0.518) | 0.500 (0.499–0.500) | 0 of 10 |
+  | Pairwise offsets | 10,929 | 0 of 10 | 0.00–0.28 | 0.500 (0.478–0.510) | 0.500 (0.487–0.524) | 0 of 10 |
+  | Soft position and pairwise offsets | 10,930 | 0 of 10 | 0.00–0.28 | 0.500 (0.490–0.502) | 0.500 (0.488–0.505) | 0 of 10 |
+  | Identity-pretrained, all parameters free | 10,737 | 4 of 10 | 0.17–0.69 | 0.776 (0.558–0.948) | 0.726 (0.534–0.925) | 4 of 10 |
+
+  - Identity pretraining reached 0.978 (median; minimum 0.938). In the pretrained arm every seed leaves chance. Six seeds are at 0.955 to 0.969 after the first epoch and then lose accuracy while training continues; their training loss at epoch 60 is 0.14 to 0.67. The other four start at 0.57 to 0.79. The epoch-60 shifted accuracy is 0.01 to 0.15 below the in-range accuracy (median 0.02).
+- **Side-chat probes** (scripts `probe_types.py` `a7cdbc21…` and `probe_grad.py` `65cc5d59…`, traces copied to `diagnosis/opt/probes/`). The figures below are as the side chat reported them; this session did not recompute them.
+  - **Probe 1, per-type readout.** The R-846 relative arm on bioserver04, seeds 0, 5, 8 (learned in R-846) and 1, 2, 3 (failed).
+    - In the failed seeds every motif type has a maximum length of 0.001 to 0.017, no type tracks either hexamer, and argmax positions are spread as for random positions.
+    - In the learned seeds all four types are saturated (0.92 to 0.99), so the length-weighted centre is a plain mean; the extra types become duplicate or mixed detectors.
+    - Seed 8, learned in R-846 on bioserver02, did not learn on bioserver04 (0.635 in range).
+  - **Probe 2, per-epoch gradients.** Seeds 0, 5, 1, 2, 3 for 20 epochs, with the initial motif weights scaled by 1 and by 3; one run (seed 3, scale 3) wrote nothing.
+    - Every run's motif lengths shrink in the first epoch, and the mean gradient norm drops about tenfold by epoch 2.
+    - Learning runs escape this plateau abruptly at epochs 3 to 10; the others stay with gradients falling to 1e-5 to 1e-6.
+    - The motif-layer squash slope is not small in the dead runs (0.08 to 0.27).
+    - Scaling the initial motif weights by 3 changes which seeds learn (seed 1 learns, seed 5 dies) without raising the share.
+- **Reading.**
+  - The failure of the relative head is an optimisation plateau after a first-epoch collapse of the motif capsules, not noise from unused motif types: in the failed seeds the capsules are dead and the head sits at loss log 2.
+  - Soft position and pairwise offsets do not help and remove the three lucky seeds. A plausible reason, not measured: with near-zero capsule lengths the softmax weights are nearly uniform, and the pairwise term scales with the product of two lengths, so both make the position signal smaller still at the start.
+  - Detectors that already tell the hexamers apart solve the shifted order task with the relative head from the first epoch, in range and shifted: the head itself generalizes. With every parameter left free at learning rate 0.01, most seeds then lose that solution, so the R-846 test 3 setting (detectors frozen) is the stable one.
+  - Initial weight scaling is not a lever. The remaining candidates are a gradient path that survives small norms (`exp_squash`, a normalized pose before the class layer) and an early signal for the detectors (a shortcut, an auxiliary loss, or frozen or slower pretrained detectors); none was run here.
+  - Host caveat, which also applies to R-846: the two hosts differ in the fourth decimal of the loss for some arms, enough to flip a borderline seed (seed 8 of the R-846 relative arm), so learned shares that mix hosts carry host noise of about one seed in ten.
+- **State.** Exploratory prototype on synthetic data; no project dataset, contract, or run changed. No test partition was read.
