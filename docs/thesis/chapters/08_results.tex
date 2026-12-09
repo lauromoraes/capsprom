@@ -75,9 +75,12 @@ Homology groups & \multicolumn{2}{c}{28{,}626} & \multicolumn{2}{c}{1{,}924} & \
 
 The reconstructed datasets are used in this version only for the
 negative-control reading of Section~\ref{sec:results-negative-control}: each
-reconstructed test panel holds the test promoters of its source dataset that could
-be placed on the reference genome, each paired with exactly one genomic GC-matched
-negative, so its two classes have equal size. No model was trained on them.
+reconstructed test panel holds the test promoters of its source dataset, each
+paired with exactly one genomic GC-matched negative, so its two classes have equal
+size. Over the 30 primary datasets the panels hold 17{,}650 promoters and as many
+negatives, 225 fewer promoters than the source test partitions, because some
+iPro-MP promoters found no admissible control; the six sensitivity datasets hold
+6{,}863 of each class. No model was trained on them.
 
 The audits of the earlier data scope, which found exact train--test overlap,
 conflicting labels, and unverified negative classes in the previously processed
@@ -466,9 +469,10 @@ was run.
 
 \subsection{Experiment 12: Cross-study scoring}
 
-This experiment was not executed in this version of the thesis. The audit of the records shared between studies,
-which decides which test records each model may score, is complete; the scoring
-itself, which needs the final models of Experiment~2, was not configured in time.
+This experiment was not executed in this version of the thesis. The audit of the overlap between the iPro-MP test
+partitions and the external resources of their study, which decides which released
+models may be scored on which test records, is complete; the scoring itself was not
+configured in time.
 
 \section{Experiment 13: 251-bp Eukaryotic Windows}\label{sec:results-eukaryotic}
 
