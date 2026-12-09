@@ -46,7 +46,7 @@ per = {}
 for model, sources in MODELS.items():
     per[model] = {}
     for key, folder in sources:
-        report = json.loads((ROOT / contract["inputs"][key.replace("g1_", "g1_")]["path"]).read_text())
+        report = json.loads((ROOT / contract["inputs"][key]["path"]).read_text())
         for d in primary:
             if d not in report["datasets"]:
                 continue
