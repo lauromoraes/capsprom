@@ -19555,3 +19555,9 @@ The contract's pending list keeps only the bounded release.
 - **Checks.** v1 at seed 42 reproduces the search value of every lock (36 of 36, largest difference 1.1e-16); the recomputed v3 rule A epochs equal the stage report in all 360 units; no v3 fold ended before its rule A epoch.
 - **Result.** F-237.
 - **Selection use.** Forbidden. The test scores were already read for the confirmatory contrasts (R-855); nothing here changes a lock, epoch, threshold, contrast or the thesis protocol.
+
+## R-870 · 2026-12-09 · Routing ablation (E8 v2): final fits done; test release authorized, run on the bioserver03 CPU
+
+- **Final fits.** The E8 v2 chain (R-864) exited 0 in both stages by 16:19Z, about 14.6 h after its start; the estimate of about 5 GPU h was low by a factor of three. The final plan state hashes to `fc57bef9…` (the epoch plan to `3b82a991…`). The reference arm (R-865) started from its waiter at 16:17:11Z.
+- **Decision (project owner, 2026-12-09, "Autorizo, CPU agora").** Authorize the E8 test release with the final plan pinned and run it now on the CPU of bioserver03, since the bioserver03 GPU holds the reference arm and the homegpu01 GPU holds E9; the contract's no-GPU-sharing rule is kept.
+- **Release** `configs/capsprom_g3_routing_ablation_v2_test_release_v1.yaml`, from the matched-CNN test release (R-854) without the shard merge: it opens only `test_evaluation_enabled`, pins the contract (`1955cb0e…`), the final-fit release (`e652a6e0…`), the final plan (`fc57bef9…`), protocol execution v2 and the rule (ii) audit, and scores the 360 final models (strategy A) and 1,800 fold checkpoints (sensitivity C) with `--device cpu`. A test in `tests/test_g3_routing_ablation_v2.py` checks the pins and that it opens the test gate alone. The readout G3 v3 - U per dependency cluster is descriptive and follows.

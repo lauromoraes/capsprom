@@ -1,0 +1,75 @@
+# Test-evaluation release for configs/capsprom_g3_routing_ablation_v2.yaml (the U arm of the routing
+# ablation, E8, thesis Experiment 5, at the 36 G3 refit v3 locks). Authorized by the owner
+# ("Autorizo, CPU agora", 2026-12-09). It opens only test_evaluation_enabled of that contract, through
+# scripts/run_g3_local_study.py final --contract configs/capsprom_g3_routing_ablation_v2.yaml
+# --stage test --release <this file>. capsprom.recon_global.check_release refuses it while the
+# gate below is false, and refuses any release that opens another gate as well.
+# Scope as the v3 test release (configs/capsprom_g3_local_final_v3_test_release_v1.yaml, R-840),
+# for the U models: scores on the 36 test panels, strategy A and sensitivity C, with the
+# rule (ii) sensitivity. Each checkpoint is loaded into the uniform-routing CapsProm rebuilt by
+# capsprom.g3_final.training_adjust and scored by capsprom.g3_test.checkpoint_predictor.
+# Run on the CPU of bioserver03, because both GPUs are busy (the reference arm and E9).
+release:
+  name: capsprom-g3-routing-ablation-v2-test-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-09'
+  authorization_source: explicit_owner_instruction "Autorizo, CPU agora" to the question whether to authorize the E8 v2 test release with the final plan hash pinned, and where it runs
+  drafted_on: '2026-12-09'
+  research_log: R-864, R-870
+
+scope:
+  final_contract: configs/capsprom_g3_routing_ablation_v2.yaml
+  final_contract_sha256: 1955cb0ef41e50531dad0aa3a28074c85c280be741b7be54990c36b2cce86321
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  final_fit_release: configs/capsprom_g3_routing_ablation_v2_final_release_v1.yaml
+  final_fit_release_sha256: e652a6e09857fb45c39d2927a3fbb70a0821fa28b9f13d4fd13a3009e47fd391
+  final_fit_plan_sha256: fc57bef9ffe757f3b1b8d66a2ab1059023450e6f4eb4cde13f239329e7ed3a49  # plan_state.json after the final fits (exit 0, 2026-12-09)
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v2.yaml
+  evaluation_protocol_execution_sha256: 32d31d9f82d0b5c759c47041d73eb922b73cad74364f31170034b7a4bb784b94
+  rule_ii_audit_state: manifests/provenance/cross_dataset_neighbor_exclusion_v3_residual_audit/audit_state.json
+  rule_ii_audit_state_sha256: 15023ada47ba469cefac5fd67b91602a7b734564df0e4050df60b6024c1c2907
+  rule_ii_removed_list: outputs/rule_ii/removed_orig-common-v1.txt  # copied on the host from the v3 run folder; must hash to the audit state's removed[orig-common-v1] digest
+  stage: test scoring only; nothing is trained
+  datasets: all 36 of training contract v2, in contract order (30 primary, 6 sensitivity reported apart)
+  test_panels: the 36 test files of the materialization record, copied on bioserver03 from the v3 run folder and checked by SHA-256 before the first score
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  primary: strategy A, the 360 final models of the plan, each checked against its checkpoint hash there
+  sensitivity_c: the mean positive score of the five fold checkpoints of the same seed, from the 1,800 fold checkpoints of the plan; no confirmatory reading
+  merge: none; one run folder, no shards
+  maximum_scored_models: 2160 (360 final models + 1,800 fold checkpoints)
+  host: bioserver03, environment capsprom-py313
+  device: cpu (the GPU is held by the reference arm, R-865; the contract's gpu_sharing rule is kept)
+  gpu_workers: 0
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2
+  output: outputs/capsprom_g3_routing_ablation_v2/test inside the run folder
+  start_condition: the final-fit plan must still hash to final_fit_plan_sha256; CPU only, the GPU is not touched
+  estimated_cpu_hours: 1 to 3, rough (inference only)
+
+not_in_scope:
+  e8_readout: the descriptive G3 v3 - U readout per dependency cluster is a later step that reads the scores this release returns; no p-value enters a Holm family
+  selection: no model, lock, epoch, threshold, or feature is chosen or changed from these scores (selection_use_of_test_results forbidden)
+
+transfer:
+  rule: no file leaves the workstation; the test panels and the rule (ii) list are copied inside bioserver03 from the v3 run folder; nothing is copied off the host
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  dry_check: before the launch, load_test_stage on the host passes with every pin, and the command without --release is refused
+  launcher: disconnect-safe (setsid nohup), writing logs/exit_code_test
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_routing_ablation_v2.yaml --stage test --release configs/capsprom_g3_routing_ablation_v2_test_release_v1.yaml --device cpu
+  failure_rule: the driver stops at the first failed score; an infrastructure failure may rerun the same score with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json, written at start
+  completion: exit code zero, 360 strategy-A and 360 sensitivity-C score jobs completed
+
+retention:
+  host_outputs: row predictions, plan state, and the MLflow store in the run folder
+  returned_to_workstation: test_report.json, the test plan state and the row predictions, checksum-verified
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: true

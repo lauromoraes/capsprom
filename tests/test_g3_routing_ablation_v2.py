@@ -100,3 +100,17 @@ def test_each_release_targets_the_contract_and_opens_its_gate_alone(stage_name, 
     other = "final_fits_enabled" if gate == "epoch_selection_enabled" else "epoch_selection_enabled"
     with pytest.raises(ValueError, match="does not open"):
         stage.gate(other, release_path)
+
+
+def test_the_test_release_pins_the_contract_and_the_final_release_and_opens_only_the_test_gate():
+    release_path = ROOT / "configs/capsprom_g3_routing_ablation_v2_test_release_v1.yaml"
+    scope = _load(release_path)["scope"]
+    assert scope["final_contract_sha256"] == g3_final.sha256_file(U)
+    final = ROOT / "configs/capsprom_g3_routing_ablation_v2_final_release_v1.yaml"
+    assert scope["final_fit_release_sha256"] == g3_final.sha256_file(final)
+    assert scope["device"].split()[0] == "cpu"  # R-870: both GPUs busy, the GPU is not touched
+    stage = g3_final.load_final_stage(U, ROOT, check_ledgers=False)
+    stage.gate("test_evaluation_enabled", release_path)
+    for other in ("epoch_selection_enabled", "final_fits_enabled"):
+        with pytest.raises(ValueError, match="does not open"):
+            stage.gate(other, release_path)
