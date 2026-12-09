@@ -2664,6 +2664,25 @@
       "started_at_utc": "2026-12-09T01:44:12Z",
       "status": "queued",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1"
+    },
+    {
+      "command": "e9_waiter.sh (sha256 28a27a56...) runs, for arm in a1 a2 a3 one after another on the free GPU, capsprom_g3_token_ablation_<arm>_v1/chain.sh (sha256 01f89fca...): scripts/run_g3_local_study.py final --contract configs/capsprom_g3_token_ablation_<arm>_v1.yaml --stage epochs --release ..._epochs_release_v1.yaml --device cuda, then --stage final --release ..._final_release_v1.yaml; a failed arm stops the queue",
+      "configuration": "configs/capsprom_g3_token_ablation_{a1,a2,a3}_v1.yaml and their epochs and final releases",
+      "exit_code_path": "<arm folder>/logs/exit_code_epochs; <arm folder>/logs/exit_code_final; e9_queue.log (one line per arm: arm, exit code, time)",
+      "job_id": "capsprom-g3-token-ablation-v1-queue",
+      "launcher": "nohup_setsid",
+      "log_path": "e9_waiter.out; <arm folder>/logs/run_epochs.log; <arm folder>/logs/run_final.log",
+      "notes": "R-867. Token-representation ablation (E9, thesis Exp 6), descriptive arms A1, A2, A3 at the 36 G3 refit v3 locks: 2160 fits per arm, about 5 GPU h each on the GTX 1080. Code b2bad6c as an LF git archive; v3 training files, ledgers and the property table copied and checked by hash; dry check passed in each arm folder and the command without a release is refused. A1 started 2026-12-09T09:57:45Z (chain PID 1516, driver PID 1519); each arm's logs/started_at records its start.",
+      "pid": 1509,
+      "result_paths": [
+        "capsprom_g3_token_ablation_a1_v1/outputs/capsprom_g3_token_ablation_a1_v1/plan_state.json",
+        "capsprom_g3_token_ablation_a2_v1/outputs/capsprom_g3_token_ablation_a2_v1/plan_state.json",
+        "capsprom_g3_token_ablation_a3_v1/outputs/capsprom_g3_token_ablation_a3_v1/plan_state.json"
+      ],
+      "server": "homegpu01",
+      "started_at_utc": "2026-12-09T09:57:45Z",
+      "status": "running",
+      "working_directory": "/home/lauro/dprom"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
