@@ -19632,3 +19632,38 @@ The contract's pending list keeps only the bounded release.
   - Gu et al. 2021: the affNIST column is Aff-CapsNet without routing and with a shared transformation matrix; the MultiMNIST column is CapsNet with dynamic routing. On MultiMNIST, removing reconstruction (90.17) costs about as much as removing routing (90.07).
   - Qin et al. 2020: Table 1 numbers replace the curve-only reading. Undetected rates of white-box Carlini-Wagner attacks on MNIST are 2% targeted and 19% untargeted for CapsNet, against 47% and 63% for a CNN with unmasked reconstruction of the same size.
 - **State.** Documentation only. No contract, config, dataset, split, gate, or run changed.
+
+## R-877 · 2026-12-10 · Motif-capsule prototype: stability of the pose-relative order head (A1)
+
+- **Request (project owner, 2026-12-09, "bioserver04: A1, com no máximo 12 processos em paralelo e a referência da R-846 refeita lá", then "Autorizo o release e o lançamento"; readout asked with "Faça a leitura do A1 primeiro", 2026-12-10).** Test A1 of the motif-capsule architecture review (`docs/motif_capsule_architecture_review.md`, section 5): the pose-relative order head of R-846 keeps its accuracy on the shifted order task when it learns, but it learned in 3 of 10 seeds, and the four changes of R-866 did not raise that share. R-866 probe 2 placed the failure in an early plateau where the motif lengths shrink and the gradient vanishes. A1 tests five changes aimed at that plateau against the R-846 reference rerun on one host.
+- **Run.** Shifted order task, motif layer (`window=9`, `dilation=4`), optimizer, batch order, seeds 0 to 9, 60 epochs and reading as in R-846 and R-866 (in-range and shifted validation accuracy each epoch, read at epoch 60, no epoch chosen; learned above 0.8; Wilson 95 % interval). Arms:
+  - reference: the R-846 relative head with the squash, rerun on bioserver04 for all ten seeds;
+  - learning-rate warm-up: the rate rises linearly per batch from 0.0005 to 0.01 over the first 5 epochs;
+  - restart rule: if the training loss is still at or above 0.69 (log 2 = 0.693) after epoch 10, the fit is rebuilt once with seed + 1000 and trained for 60 epochs; the rule reads the training loss only;
+  - unit-norm pose: the class votes see each max pose divided by its norm, its offset to the plain mean position of the four max poses, and its length as a separate scalar presence (10,801 parameters);
+  - exponential squash: the reference with `exp_squash` in the primary and motif layers (`nonlinearity: exp`);
+  - slower pretrained detectors: the identity pretraining of R-846 test 3 and R-866 (30 epochs, 211 nt), then the reference head at learning rate 0.01 and the detectors at 0.001; R-866 trained every parameter at 0.01.
+  - 60 fits, one thread each, 12 in parallel, all on bioserver04: code `aeb6cce` plus `a1.py` (SHA-256 `b0b20ff2…`, the reference code copied from `opt.py` of R-866) and launcher `a1_launch.sh` (`478f68f9…`). The launcher waited for a side chat's job on the same host to finish, so the fits ran from 2026-12-09 11:24Z to 2026-12-10 03:55Z (about 16.5 h). No fit was killed; first pass and the empty retry exited 0. Scripts, summary script `summ_a1.py` (`8152e47f…`) and traces: `outputs/motif_spacing_benchmark_v1/diagnosis/a1/` (not committed).
+  - The reference reproduces R-846 exactly in seeds 0 to 6, which ran on bioserver04 in both studies (same epoch-60 accuracies). Seeds 7 to 9 ran on bioserver02 in R-846 and differ here: seed 8 learned there (0.958) and not here (0.635, as R-866 probe 1 found on bioserver04), and seed 9 learned here (0.965) and not there (0.735). The count is 3 of 10 on both hosts.
+- **Result.**
+
+  | Arm | Parameters | Learned in range | 95 % interval | In-range accuracy at epoch 60, median (range) | Shifted accuracy at epoch 60, median (range) | Above 0.8 when shifted |
+  |---|---|---|---|---|---|---|
+  | Reference (R-846 rerun) | 10,737 | 3 of 10 | 0.11–0.60 | 0.532 (0.499–0.985) | 0.522 (0.500–0.989) | 3 of 10 |
+  | Learning-rate warm-up | 10,737 | 4 of 10 | 0.17–0.69 | 0.687 (0.500–0.918) | 0.659 (0.494–0.911) | 3 of 10 |
+  | Restart rule | 10,737 | 6 of 10 | 0.31–0.83 | 0.955 (0.500–0.985) | 0.938 (0.500–0.989) | 6 of 10 |
+  | Unit-norm pose | 10,801 | 0 of 10 | 0.00–0.28 | 0.579 (0.474–0.680) | 0.540 (0.487–0.593) | 0 of 10 |
+  | Exponential squash | 10,737 | 8 of 10 | 0.49–0.94 | 0.964 (0.740–0.986) | 0.928 (0.629–0.974) | 7 of 10 |
+  | Slower pretrained detectors | 10,737 | 6 of 10 | 0.31–0.83 | 0.970 (0.527–0.985) | 0.937 (0.530–0.985) | 6 of 10 |
+
+  - Exponential squash: every seed passes 0.8 in range at some epoch (first at epochs 6 to 21). Seeds 7 and 8 end at 0.75 and 0.74; seed 5 ends at 0.82 in range and 0.73 shifted.
+  - Restart rule: the rule fired in seeds 1, 2, 3, 4, 6 and 7. The restarted fits of seeds 1, 2 and 7 learned (0.96); seeds 3 and 4 stayed at chance and seed 6 ended at 0.65. Seeds 0, 5, 8 and 9 did not restart and match the reference. The gain comes from a second initialisation, not from a change to the head.
+  - Slower pretrained detectors: identity pretraining reached 0.938 to 0.980 (median 0.978). Six seeds are at 0.95 to 0.97 after the first order-task epoch; five keep it to epoch 60 (0.97 to 0.98) and seed 1 falls to 0.68. In R-866, with every parameter at 0.01, six seeds started at 0.955 to 0.969 and then lost accuracy, and 4 of 10 ended learned. Seed 5 starts at 0.72 and passes 0.8 at epoch 27; seeds 3, 4 and 8 end at 0.53 to 0.75.
+  - Learning-rate warm-up: the four learned seeds end at 0.83 to 0.92 in range, below the 0.95 to 0.99 of the other arms' learned seeds.
+  - Unit-norm pose: one seed passes 0.8 at epoch 36 and ends at 0.63; the other nine never pass it.
+  - In every arm the shifted accuracy of the learned seeds stays close to their in-range accuracy (largest drop 0.09, exponential squash seed 5).
+- **Reading.** Exploratory; synthetic data only; one host; ten seeds, so the intervals of the reference and of the exponential squash still overlap (0.11–0.60 and 0.49–0.94).
+  - The exponential squash, which keeps a gradient through short capsules, is the largest single gain and agrees with the plateau of R-866 probe 2: the failing seeds are those whose motif lengths collapse before the detectors find the hexamers.
+  - Restarting a stuck fit and slowing the pretrained detectors each double the learned share, by different routes: a second draw of the initial weights, and keeping most of what pretraining found.
+  - Dividing the pose by its norm removes the length that tells the head which detectors are alive; no seed learns.
+  - Combinations (exponential squash with the restart rule or with the slower pretrained detectors) were not tested. The exponential squash is the relative head of the dilation study launched on 2026-12-10, whose control arm reproduced this arm's seed-0 first epoch exactly.
