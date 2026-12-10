@@ -260,6 +260,7 @@ docs/thesis/*.pdf
 docs/thesis/*.synctex.gz
 docs/thesis/*.toc
 docs/thesis/drafts/build/
+docs/talks/defense/deck.pdf
 docs/thesis/drafts/**/_aux/
 
 # RegulonDB-derived row-level facts stay local (EULA, docs/regulondb_license_compliance.md)
