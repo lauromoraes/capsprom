@@ -19667,3 +19667,13 @@ The contract's pending list keeps only the bounded release.
   - Restarting a stuck fit and slowing the pretrained detectors each double the learned share, by different routes: a second draw of the initial weights, and keeping most of what pretraining found.
   - Dividing the pose by its norm removes the length that tells the head which detectors are alive; no seed learns.
   - Combinations (exponential squash with the restart rule or with the slower pretrained detectors) were not tested. The exponential squash is the relative head of the dilation study launched on 2026-12-10, whose control arm reproduced this arm's seed-0 first epoch exactly.
+
+## R-878 · 2026-12-10 · Reference arm (E5) test returned and read out: the search buys at most about 0.01 MCC over the reference
+
+- **Run.** The GPU test (R-875) exited 0 at 18:38Z (about 18 min), with 720 score jobs (360 strategy A, 360 sensitivity C). Returned to `outputs/remote_snapshots/capsprom_g3_reference_arm_v1/test_return/`: the test outputs, row predictions and the final plan state (`b29ef23a…`, unchanged), all 723 files checked against `logs/RETURN_TEST_SHA256SUMS` made on the host. Test report `4ec45a88…`.
+- **Readout** (`docs/thesis/tables/reference_arm_readout.py`, writing `outputs/reference_arm_readout_v1.json`), with the unit, seeds, pins, cluster map and bootstrap settings of `configs/confirmatory_contrasts_v2.yaml`, G3 refit v3 as model A and the reference as model B, no p-value (M-16).
+  - Strategy A: median cluster effect of G3 v3 minus reference +0.0041, 95% interval −0.0039 to +0.0146; G3 ahead in 13 of 24 clusters and 18 of 30 primary datasets; dataset effects from −0.047 (CDBProm S. typhimurium) to +0.105 (CDBProm C. glutamicum). Reference median test MCC 0.804 (range 0.372 to 0.908) against 0.822. Sensitivity datasets: median effect +0.001.
+  - Sensitivity C: +0.0111, interval +0.0017 to +0.0189, 18 of 24 clusters.
+  - No seed run of either arm has an MCC of 0.
+- **Reading.** The search (with the v3 training changes, which the reference does not take) buys at most about one hundredth of MCC over the published reference, concentrated in a few datasets; the strategy-A interval includes zero. Nothing is selected from it.
+- **Thesis.** Chapter 8, Experiment 4: the exploratory paragraph replaces "was not run". Chapter 9, internal validity: the search share of the CNNProm advantage is bounded by this reading. Traceability: new row for the test release.

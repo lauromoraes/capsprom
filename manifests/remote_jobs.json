@@ -2712,7 +2712,7 @@
       "job_id": "capsprom-g3-reference-arm-v1-test",
       "launcher": "nohup_setsid",
       "log_path": "logs/run_test.log",
-      "notes": "R-875. Reference arm (E5, thesis Exp 4 exploratory part) test on the bioserver03 GPU. Release 305607aa... (commit 9cdfd4f) copied into the run folder (code 6d5b3c8, whose test path is unchanged at 9cdfd4f); the 36 test panels and the rule (ii) list copied from the v3 run folder; dry check passed and the command without the release is refused.",
+      "notes": "R-875. Reference arm (E5, thesis Exp 4 exploratory part) test on the bioserver03 GPU. Release 305607aa... (commit 9cdfd4f) copied into the run folder (code 6d5b3c8, whose test path is unchanged at 9cdfd4f); the 36 test panels and the rule (ii) list copied from the v3 run folder; dry check passed and the command without the release is refused. Exit 0 at 18:38Z (about 18 min), 720 score jobs; returned and read out in R-878.",
       "pid": 179696,
       "result_paths": [
         "outputs/capsprom_g3_reference_arm_v1/test/test_report.json",
@@ -2720,8 +2720,9 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-10T18:20:43Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1"
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1",
+      "finished_at_utc": "2026-12-10T18:38:00Z"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

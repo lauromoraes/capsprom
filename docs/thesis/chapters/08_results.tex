@@ -268,8 +268,26 @@ where the classical models stay below 0.53 and the tuned CapsProm exceeds 0.75
 on 12 of 17 datasets, and smallest on the CDBProm and CNNProm datasets, where
 the classical models are strongest.
 
-The exploratory part of Experiment~4, the comparison of the tuned CapsProm with
-the CapsProm reference architecture, was not run in this version.
+The exploratory part of Experiment~4 compares the tuned CapsProm with the
+CapsProm reference architecture, as published and not searched, trained on the
+same datasets, inner folds, seeds, epoch rule, and final fits as the tuned model
+and scored on the same test partitions. It is descriptive and carries no
+$p$-value. The reference architecture reached a median test MCC of 0.804 on the
+primary datasets (range 0.372 to 0.908), against 0.822 for the tuned CapsProm.
+The median over the 24 dependency clusters of the tuned-minus-reference
+difference was $+0.004$ MCC, with a 95\% cluster-bootstrap interval from
+$-0.004$ to $+0.015$; the tuned CapsProm was ahead in 13 of the 24 clusters and in
+18 of the 30 primary datasets, whose differences ranged from $-0.047$
+(CDBProm \textit{S.~typhimurium}) to $+0.105$ (CDBProm
+\textit{C.~glutamicum}). On the six sensitivity datasets the median difference
+was $+0.001$. Scored with the mean of the five fold models instead of the final
+model, the difference was $+0.011$ (interval $+0.002$ to $+0.019$), ahead in 18 of
+24 clusters. No run of either arm collapsed to an MCC of zero. The search
+therefore buys at most about one hundredth of MCC over the reference
+architecture: the interval of the final models includes zero, and the gain is
+concentrated in a few datasets. Because the reference was fixed before these data
+and keeps its own training settings, the difference also includes the training
+changes of the tuned model, not the search alone.
 
 \subsection{Other descriptive metrics}\label{sec:results-other-metrics}
 
