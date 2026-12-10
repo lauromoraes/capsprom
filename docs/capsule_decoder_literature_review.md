@@ -3,7 +3,7 @@
 Date: 2026-12-10. Scope: panorama only. This document answers three questions
 about reconstruction decoders and auxiliary heads in capsule networks and in DNA
 sequence models. It makes no recommendation about the CapsProm decoder and
-proposes no experiment. Research log entry: R-874.
+proposes no experiment. Research log entries: R-874, R-876 (tables checked).
 
 ## 1. How the review was done
 
@@ -21,10 +21,11 @@ proposes no experiment. Research log entry: R-874.
     section;
   - **[A]** the authors' interpretation or stated purpose;
   - **[R]** the reviewer's own reading, not stated by the authors.
-- **Tables read from PDF text.** Several result tables were rebuilt from PDF
-  text extraction (noted per row). Their column mapping follows the authors'
-  prose, but the numbers should be checked against the rendered table before
-  they are quoted elsewhere.
+- **Tables checked against the rendered PDF.** The tables first rebuilt from PDF
+  text extraction (Efficient-CapsNet Tables 2 and 4, Gu et al. 2021 Tables 2
+  and 4, VideoCapsuleNet Table 2, Qin et al. 2020 Tables 1 and 2) were checked
+  against images of the arXiv PDF pages. Every number quoted here matched the
+  rendered table.
 - **AI assistance.** The search, reading and drafting were done with Claude
   (Anthropic), using the ARS deep-research skill in literature-review mode, with
   three parallel search-and-verification passes. The project owner has not yet
@@ -96,14 +97,16 @@ that it does not dominate the margin loss [A, §4.1]. The layer sizes
   was found [R].
 - Efficient-CapsNet (Mazzia et al., 2021). Dense decoder with a mean L2 loss
   weighted 0.392, which equals 0.0005 x 784 [M/A]. MNIST error with and without
-  reconstruction [M, Table 2, rebuilt from PDF text]:
-  - their CNN baseline: 0.48 without, 0.40 with;
+  reconstruction [M, Table 2, single values without spread]:
+  - their CNN baseline: 0.48 without, 0.4 with;
   - Base-CapsNet: 0.54 without, 0.39 with.
 
-  On smallNORB [M, Table 4, rebuilt from PDF text], the CNN goes from 5.9 to
-  4.59 and Base-CapsNet from 4.58 to 4.33. [R] The decoder helps the CNN as
-  much as the capsule network. Efficient-CapsNet itself is reported only with
-  the decoder.
+  On smallNORB [M, Table 4], the CNN goes from 5.9 to 4.59 and Base-CapsNet
+  from 4.58 to 4.33. [R] The decoder lowers the error of the CNN too: by less
+  than for Base-CapsNet on MNIST (0.08 against 0.15 points), by more on
+  smallNORB (1.31 against 0.25). Efficient-CapsNet itself is reported only with
+  the decoder. The same table gives the authors' own rerun of the original
+  CapsNet as 0.36 ± 0.04, against the 0.25 published by Sabour et al. [M].
 - HitNet (Deliège et al., 2018). Dense decoder, MSE weighted 0.392. The decoder
   is also used to build class prototypes and to generate training data.
   Training on decoder-augmented data gave 0.33% and 0.30% MNIST error over 20
@@ -138,8 +141,20 @@ perturbation figures.
   reconstruction-aware attack defeats it [A].
 - Qin et al. (2020). Class-conditional reconstructions detect adversarial
   images, with a threshold at the 95th percentile of validation distances [M].
-  Masked CapsNet detects better than an unmasked CapsNet [M, Fig. 3, curves
-  only], and the class-conditional information adds robustness [A].
+  The three models have the same parameter count. Undetected rate of
+  successful white-box Carlini-Wagner attacks on MNIST [M, Table 1]:
+
+  | Model | targeted (%) | untargeted (%) |
+  |---|---|---|
+  | CapsNet, class-conditional | 2 | 19 |
+  | CNN, class-conditional reconstruction (CNN+CR) | 8 | 28 |
+  | CNN, unmasked reconstruction (CNN+R) | 47 | 63 |
+
+  On Corrupted MNIST the undetected rates are mostly near zero for all three,
+  and CapsNet has the highest error on several corruptions, for example 92.0%
+  against 72.0% (CNN+CR) under contrast [M, Table 2]. Masked CapsNet detects
+  better than an unmasked CapsNet [M, Fig. 3, curves only], and the
+  class-conditional information adds robustness [A].
   Undetected attacks often look like the target class [A].
 
 **Generation and data augmentation.** HitNet and TextCaps (Jayasundara et al.,
@@ -187,7 +202,9 @@ describes them.
 
 **Component analyses.**
 - Gu, Tresp and Hu (2021) compare class-conditional, unmasked and no
-  reconstruction [M, Tables 2 and 4, rebuilt from PDF text]:
+  reconstruction [M, Tables 2 and 4]. The affNIST column is Aff-CapsNet (no
+  routing, shared transformation matrix); the MultiMNIST column is CapsNet with
+  dynamic routing and unshared matrices. Both are test accuracy in %:
 
   | Decoder | affNIST test (%) | MultiMNIST test (%) |
   |---|---|---|
@@ -195,6 +212,8 @@ describes them.
   | unmasked | 95.09 ± 0.56 | 93.19 ± 0.30 |
   | none | 93.49 ± 0.46 | 90.17 ± 0.26 |
 
+  [R] On MultiMNIST, removing reconstruction (90.17) costs about as much as
+  removing routing (90.07) in the same table.
   Their reading [A]: reconstruction makes no difference to affine robustness;
   it helps with overlapping digits but need not be class-conditional; and both
   reconstruction and squashing transfer to ordinary CNNs, so the decoder is an
@@ -202,7 +221,7 @@ describes them.
 - Gu and Tresp (2020). Without routing, test reconstruction loss is lower
   [M, Fig. 5, curves only], and perturbation semantics survive [A].
 - VideoCapsuleNet (Duarte et al., 2018), UCF-101 classification accuracy [M,
-  Table 2, column mapping from PDF text]:
+  Table 2]:
 
   | Losses | Accuracy |
   |---|---|
@@ -367,13 +386,13 @@ class-independent.
 | EM-routing capsules | none (spread loss) | - | M: smallNORB 1.8% without any decoder | Hinton et al. 2018 |
 | CapsNet on CIFAR-10 | dense, cc, scale varied | regularizer | M: 69.21 vs 70.34% by scale; A: blurry reconstructions | Xi et al. 2017 |
 | DeepCaps | deconvolutional, ci, BCE | regularizer, consistent dimension semantics | A only; no ablation found | Rajasegaran et al. 2019 |
-| Efficient-CapsNet | dense 512-1024, weight 0.392 | regularizer | M: decoder helps CNN and Base-CapsNet alike (Tables 2, 4) | Mazzia et al. 2021 |
+| Efficient-CapsNet | dense 512-1024, weight 0.392 | regularizer | M: decoder lowers the error of both the CNN and Base-CapsNet (Tables 2, 4) | Mazzia et al. 2021 |
 | HitNet | dense 512-1024, cc, weight 0.392 | regularizer, prototypes, data generation | M: 0.30% MNIST with decoder-generated data | Deliège et al. 2018 |
 | TextCaps | 1 dense + 5 deconvolution, cc | data generation | M qualitative; loss comparison | Jayasundara et al. 2019 |
 | SegCaps | 1x1 conv, masked-input reconstruction | regularizer against collapse | M: Dice 88.58 vs 88.92, within 1 SD | LaLonde & Bagci 2018; LaLonde et al. 2021 |
 | VideoCapsuleNet | transposed 3-D conv localization; optional video reconstruction | localization; reconstruction dropped | M: 79.0% without vs 73.6% with reconstruction | Duarte et al. 2018 |
 | DARCCC | dense, cc | adversarial detection | M: threshold on reconstruction distance | Frosst et al. 2018 |
-| Class-conditional reconstruction detector | dense, cc | adversarial and OOD detection | M: masked beats unmasked (curves) | Qin et al. 2020 |
+| Class-conditional reconstruction detector | dense, cc | adversarial and OOD detection | M: undetected CW attacks 2/19% (CapsNet) vs 47/63% (unmasked CNN), Table 1 | Qin et al. 2020 |
 | Aff-CapsNet component study | cc, unmasked, none | ablation | M: none 90.17 vs cc 93.26 on MultiMNIST; no gain on affNIST | Gu, Tresp & Hu 2021 |
 | No-routing capsules | none in main model | - | M: 99.7741 vs 99.7740% with reconstruction, not significant | Byerly et al. 2021 |
 | Inverted dot-product routing | none | - | no reason given | Tsai et al. 2020 |
@@ -511,9 +530,8 @@ verified; **code** = public code read, paper not.
 
 - Only arXiv versions were read for papers whose publisher pages were blocked;
   camera-ready numbers may differ.
-- Tables rebuilt from PDF text (Efficient-CapsNet, Gu et al. 2021,
-  VideoCapsuleNet, Qin et al. 2020) have their column mapping inferred from the
-  prose.
+- Tables were checked against the rendered arXiv PDF only for the four papers
+  named in §1. Other numbers come from the text of the PDFs or HTML pages.
 - Europe PMC returned 278 hits; 100 titles were screened. Supplements were not
   read, and splice-site capsule models were not found.
 - The review is narrative, not systematic: there was no protocol, no second
@@ -530,7 +548,7 @@ These are gaps in the literature as read, not proposals.
 2. Measured effects of the decoder on classification are small and often within
    run-to-run variation (Sabour Table 1, SegCaps, Byerly et al.), large only in a
    few settings (VideoCapsuleNet without localization labels, CAP-m7G,
-   MultiMNIST in Gu et al.), and in Efficient-CapsNet equal for CNNs. What
+   MultiMNIST in Gu et al.), and in Efficient-CapsNet present for CNNs as well. What
    separates the settings where it matters is not established.
 3. Several studies (Gu et al. 2021, Efficient-CapsNet, DARCCC, Qin et al.) find
    that reconstruction acts on CNNs as well. Whether any decoder effect is
