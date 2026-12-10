@@ -2655,7 +2655,7 @@
       "job_id": "capsprom-g3-reference-arm-v1-chain",
       "launcher": "nohup_setsid",
       "log_path": "logs/waiter.out; logs/run_epochs.log; logs/run_final.log",
-      "notes": "R-865. CapsProm reference arm (E5, thesis Exp 4 exploratory part), published form, on the 36 datasets with the G3 refit v3 protocol: 1800 inner folds then 360 final fits, about 5 to 7 GPU h. Code 6d5b3c8 as an LF git archive; training files and ledgers copied from the v3 run folder and checked; dry check passed and the command without a release is refused. Queued: the waiter (PID 158117, started 2026-12-09T01:44:12Z) execs the chain, so the chain keeps that PID; logs/started_at records the real start. The waiter started the chain at 16:17:11Z (logs/started_at).",
+      "notes": "R-865. CapsProm reference arm (E5, thesis Exp 4 exploratory part), published form, on the 36 datasets with the G3 refit v3 protocol: 1800 inner folds then 360 final fits, about 5 to 7 GPU h. Code 6d5b3c8 as an LF git archive; training files and ledgers copied from the v3 run folder and checked; dry check passed and the command without a release is refused. Queued: the waiter (PID 158117, started 2026-12-09T01:44:12Z) execs the chain, so the chain keeps that PID; logs/started_at records the real start. The waiter started the chain at 16:17:11Z (logs/started_at). Exit 0 in both stages (epochs 07:33Z, final 10:07Z on 2026-12-10, about 17.8 h); final plan b29ef23a...; test under R-875.",
       "pid": 158117,
       "result_paths": [
         "outputs/capsprom_g3_reference_arm_v1/plan_state.json",
@@ -2663,8 +2663,9 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-09T01:44:12Z",
-      "status": "running",
-      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1"
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1",
+      "finished_at_utc": "2026-12-10T10:07:00Z"
     },
     {
       "command": "e9_waiter_v2.sh (sha256 73943c19..., v1 28a27a56... plus CC) runs, for arm in a1 a2 a3 one after another on the free GPU, capsprom_g3_token_ablation_<arm>_v1/chain.sh (sha256 01f89fca...): scripts/run_g3_local_study.py final --contract configs/capsprom_g3_token_ablation_<arm>_v1.yaml --stage epochs --release ..._epochs_release_v1.yaml --device cuda, then --stage final --release ..._final_release_v1.yaml; a failed arm stops the queue",
@@ -2703,6 +2704,24 @@
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_routing_ablation_v2",
       "finished_at_utc": "2026-12-09T20:28:00Z"
+    },
+    {
+      "command": "reft_run.sh (sha256 5df03b40...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_reference_arm_v1.yaml --stage test --release configs/capsprom_g3_reference_arm_v1_test_release_v1.yaml --device cuda",
+      "configuration": "configs/capsprom_g3_reference_arm_v1.yaml; configs/capsprom_g3_reference_arm_v1_test_release_v1.yaml",
+      "exit_code_path": "logs/exit_code_test",
+      "job_id": "capsprom-g3-reference-arm-v1-test",
+      "launcher": "nohup_setsid",
+      "log_path": "logs/run_test.log",
+      "notes": "R-875. Reference arm (E5, thesis Exp 4 exploratory part) test on the bioserver03 GPU. Release 305607aa... (commit 9cdfd4f) copied into the run folder (code 6d5b3c8, whose test path is unchanged at 9cdfd4f); the 36 test panels and the rule (ii) list copied from the v3 run folder; dry check passed and the command without the release is refused.",
+      "pid": 179696,
+      "result_paths": [
+        "outputs/capsprom_g3_reference_arm_v1/test/test_report.json",
+        "outputs/capsprom_g3_reference_arm_v1/test/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-10T18:20:43Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
