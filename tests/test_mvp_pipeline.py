@@ -162,3 +162,29 @@ def test_data_audit_detects_duplicates_and_partition_overlap(tmp_path):
     assert report["test_duplicate_rows"] == 8
     assert report["train_test_overlap_unique_sequences"] == 2
     assert report["train_test_conflicting_label_sequences"] == 0
+
+
+def test_mcc_at_own_prevalence_matches_the_measured_mcc():
+    from capsprom.evaluation import mcc_at_prevalence
+
+    labels = [1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+    predictions = [1, 1, 0, 0, 0, 1, 0, 0, 0, 0]
+    measured = calculate_metrics(
+        ["recall", "specificity", "matthews_corrcoef"], labels, predictions, [0.5] * 10
+    )
+    rebuilt = mcc_at_prevalence(
+        measured["recall"], measured["specificity"], sum(labels) / len(labels)
+    )
+
+    assert rebuilt == pytest.approx(measured["matthews_corrcoef"])
+    # Rebalancing an imbalanced panel moves MCC; that shift is the thing being measured.
+    assert mcc_at_prevalence(measured["recall"], measured["specificity"], 0.5) != pytest.approx(
+        measured["matthews_corrcoef"]
+    )
+
+
+def test_mcc_at_prevalence_rejects_values_outside_the_unit_interval():
+    from capsprom.evaluation import mcc_at_prevalence
+
+    with pytest.raises(ValueError, match="prevalence"):
+        mcc_at_prevalence(0.9, 0.9, 1.5)

@@ -76,3 +76,35 @@ def confusion_counts(labels: Sequence[int], predictions: Sequence[int]) -> dict[
         "false_negative": int(fn),
         "true_positive": int(tp),
     }
+
+
+def mcc_at_prevalence(sensitivity: float, specificity: float, prevalence: float) -> float:
+    """Recompute MCC at a chosen positive prevalence.
+
+    Sensitivity and specificity do not depend on prevalence, MCC does, so panels
+    built at different positive:negative ratios are only comparable on MCC once
+    they are placed at a common prevalence.
+    """
+    import math
+
+    for name, value in (
+        ("sensitivity", sensitivity),
+        ("specificity", specificity),
+        ("prevalence", prevalence),
+    ):
+        if not 0.0 <= value <= 1.0:
+            raise ValueError(f"{name} must be between 0 and 1")
+
+    true_positive = prevalence * sensitivity
+    false_negative = prevalence * (1.0 - sensitivity)
+    true_negative = (1.0 - prevalence) * specificity
+    false_positive = (1.0 - prevalence) * (1.0 - specificity)
+    denominator = math.sqrt(
+        (true_positive + false_positive)
+        * (true_positive + false_negative)
+        * (true_negative + false_positive)
+        * (true_negative + false_negative)
+    )
+    if denominator == 0.0:
+        return 0.0
+    return (true_positive * true_negative - false_positive * false_negative) / denominator
