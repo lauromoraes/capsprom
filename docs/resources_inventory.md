@@ -160,7 +160,13 @@ with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
 |---|---|---|---|---|
 | `bioserver03:/mnt/nupeb/dprom` | `/share/Backups/capsprom/bioserver03/` | run records and `data/` folders of every campaign without a running or queued job | 162,440 files, 8.0 GB | 2026-12-11 13:40 UTC: every file matches `SHA256SUMS.bioserver03.20261211` |
 | same | same | final `best.pt` of routing ablation v2, reference arm, G3 local final v1 and v3, G2a local final (three folders), and G1 local | 2,390 files, 22.9 GB | 2026-12-11 14:23 UTC: every file matches `SHA256SUMS.bioserver03.finals.20261211` |
+| `bioserver04:/mnt/data/dprom/external_code` | `/share/Backups/capsprom/external_code/` | third-party code cited in the thesis, kept for literature checks: `calico__basenji@06ce5d3` (Apache-2.0) and `kundajelab__bpnet@f4593ee` (MIT) | 607 files, 165 MB | 2026-12-11 21:02 UTC: every file matches the `SHA256SUMS` of its folder, and the two `SHA256SUMS` files match the source |
 
+- `external_code` (owner, 2026-12-11) holds one read-only folder per repository and
+  commit, `<owner>__<repo>@<commit>`, with `SOURCE.txt` (URL, full commit, clone
+  time, license) and `SHA256SUMS`; the `.git` folder is not kept. The session that
+  runs the literature check writes the folder; other checks record only the URL,
+  commit, and file line in `docs/literature_screening/`.
 - Left out: checkpoints (`*.pt`), `envs/`, `install/`, and the folders with a running
   or queued job on 2026-12-11 (`capsprom_g3_token_ablation_a1_v1`, `_a2_v1`,
   `_a3_v1`, `substitution_sensitivity_v2_probe`, `e9b_files`).
