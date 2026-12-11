@@ -19954,6 +19954,19 @@ The contract's pending list keeps only the bounded release.
   - The difference is the logit offset. In healthy G2a and in G1, o0 and o1 sit mostly negative (medians -2 to -15), so the sigmoids stay unsaturated. In the ceiling folds, o0 drifts to medians of +9.6 to +16. In the Klebsiella double saturation, both outputs drift positive.
   - The Synechococcus dead network died in the convolution stack: its dense input is all zero. Dead dense units are common everywhere and are not the cause.
   - Why G2a sometimes drifts positive (initialization, the learning rate inherited from CapsProm, a narrow 32-unit dense layer over 8k to 14k inputs) is untested. Diagnostic only.
+- **Cause test (same side conversation; bioserver04 CPU scratch, validation only).** Setup: chlamydophila, 10 seeds x 5 inner folds x 4 variants, 20 epochs.
+  - The effective learning rate is the main factor. G2a trains at 0.0014 because it inherits the v3 training adjust, which doubles the locked 0.0007.
+
+    | Variant | Stalled folds |
+    |---|---|
+    | Base | 5/50 (reproduces the original seed-101 failures) |
+    | Rate x0.5 (no doubling) | 1/50 |
+    | Rate x0.25 | 0/50 |
+    | Dense 128 at the base rate | 1/50 |
+
+  - Every stalled run has a logit median above +5, so stall and drift are the same event. Median validation MCC is unchanged across variants (0.770 to 0.772). Initialization alone does not explain it.
+  - Caveats: one dataset, the most stall-prone; small counts, not tested; 20 epochs instead of 50 with patience 15; the G1 rate not compared.
+  - Validation-only: it reopens no closed arm and changes no reading. It bears on how fair the G2a comparison is: G2a ran at a learning rate tuned for CapsProm. Recorded for the thesis text and as a candidate for a future contract.
 - **Bearing on E11.** G2a checkpoints at the 0.5 ceiling give a flat substitution profile. The stage 1a/1b readouts report them through the `flat_profile` flag and the unperturbed MCC, and exclude nothing.
 
 ## R-894 · 2026-12-11 · XA1 and XA2 contracts approved
