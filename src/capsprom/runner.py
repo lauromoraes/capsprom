@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import shutil
 import time
 from dataclasses import dataclass
@@ -141,10 +142,12 @@ def write_predictions(
 ) -> None:
     if len({len(row_ids), len(labels), len(probabilities), len(predictions)}) != 1:
         raise ValueError("prediction columns must have equal lengths")
-    with path.open("w", encoding="utf-8", newline="") as handle:
+    temporary = path.with_name(f".{path.name}.tmp")  # same folder, so os.replace is atomic
+    with temporary.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["row_id", "y_true", "y_score", "y_pred"])
         writer.writerows(zip(row_ids, labels, probabilities, predictions, strict=True))
+    os.replace(temporary, path)
 
 
 def write_fold_manifest(

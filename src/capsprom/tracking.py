@@ -9,6 +9,8 @@ from typing import Any
 
 from .config import ExperimentConfig
 
+PACKAGE_DIR = Path(__file__).resolve().parent
+
 
 def resolve_tracking_uri(config: ExperimentConfig) -> str:
     raw = config.tracking.tracking_uri
@@ -52,7 +54,8 @@ def log_run_environment(client: Any, run_id: str, device: str) -> None:
         "capsprom.cuda_runtime": str(torch.version.cuda),
         "capsprom.python": platform.python_version(),
         "capsprom.library_versions": " ".join(f"{name}=={version(name)}" for name in libraries),
-        "capsprom.git_commit": _first_line(("git", "rev-parse", "HEAD")),
+        # Ask the checkout that holds this code, not the job's working directory.
+        "capsprom.git_commit": _first_line(("git", "-C", str(PACKAGE_DIR), "rev-parse", "HEAD")),
     }
     for name, value in tags.items():
         client.set_tag(run_id, name, value)

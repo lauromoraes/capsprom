@@ -1140,6 +1140,14 @@ def _get_or_create_mlflow_run(
     if len(matches) > 1:
         raise ValueError(f"multiple MLflow runs share {identity_tag}={identity_value}")
     if matches:
+        # A run of another contract or parent with the same key must not be reused (CodeSteward B5).
+        found = matches[0].data.tags
+        for name, value in extra_tags.items():
+            pinned = name == "mlflow.parentRunId" or name.endswith(("contract_sha256", "protocol_sha256"))
+            if pinned and name in found and found[name] != value:
+                raise ValueError(
+                    f"MLflow run {identity_tag}={identity_value} belongs to {name}={found[name]}, not {value}"
+                )
         return matches[0].info.run_id
     tags = {"mlflow.runName": run_name, identity_tag: identity_value, **extra_tags}
     return client.create_run(experiment_id, tags=tags).info.run_id

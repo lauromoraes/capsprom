@@ -248,3 +248,56 @@ def test_worker_runs_a_whole_campaign_through_the_protocol(camp: dict[str, Path]
     assert (output / "units/d2--B--s1/fold1/result.json").exists()
     assert (tmp / "w1/camp/root/configs/synthetic.json").exists()
     assert c.status(root, "camp")["live_leases"] == []
+
+
+class _FlakyCoordinator:
+    """Fails the first heartbeat, as an ssh blip would, then answers."""
+
+    def __init__(self) -> None:
+        self.calls: list[str] = []
+
+    def call(self, *args: str, stdin: bytes | None = None) -> dict:
+        self.calls.append(args[0])
+        if args[0] == "heartbeat" and self.calls.count("heartbeat") == 1:
+            raise RuntimeError("coordinator heartbeat failed: connection reset")
+        return {"expires_at": 9e12} if args[0] == "heartbeat" else {"status": "accepted"}
+
+
+def _flaky_worker(tmp_path: Path, expires_at: float):
+    import argparse
+    import time
+
+    from capsprom.distributed.worker import Worker
+
+    job = tmp_path / "job.sh"  # stands in for `python -m capsprom.distributed.unit ...`
+    job.write_text("#!/bin/sh\nmkdir -p units/u && echo done > units/u/result.json && sleep 0.6\n")
+    job.chmod(0o755)
+    args = argparse.Namespace(coordinator="local:unused", name="w1", workdir=tmp_path, campaign="camp",
+                              python=str(job), heartbeat_seconds=0.1, poll_seconds=0.05)  # fmt: skip
+    worker = Worker(args)
+    worker.coordinator = _FlakyCoordinator()
+    worker.out.mkdir(parents=True)
+    worker.lease_expires_at = time.time() + expires_at
+    return worker
+
+
+def test_a_failed_heartbeat_is_retried_while_the_lease_has_margin(tmp_path: Path) -> None:
+    worker = _flaky_worker(tmp_path, expires_at=3600)
+    unit = {"key": "u", "jobs": {"fold0": {"status": "pending"}}}
+
+    entry = worker.run_job("L1", {"config_sha256": "cfg"}, unit, "fold0", {"runner": "synthetic", "config": "c"})
+
+    assert entry == {"status": "pending"} and worker.coordinator.calls.count("heartbeat") >= 2
+    assert worker.coordinator.calls[-1] == "return"
+    assert "units/u/result.json" in worker.scanned  # the next job's scan starts from this one
+
+
+def test_a_failed_heartbeat_near_expiry_gives_the_lease_up(tmp_path: Path) -> None:
+    from capsprom.distributed.worker import LeaseLost
+
+    worker = _flaky_worker(tmp_path, expires_at=0.05)
+    unit = {"key": "u", "jobs": {"fold0": {"status": "pending"}}}
+
+    with pytest.raises(LeaseLost, match="connection reset"):
+        worker.run_job("L1", {"config_sha256": "cfg"}, unit, "fold0", {"runner": "synthetic", "config": "c"})
+    assert "return" not in worker.coordinator.calls

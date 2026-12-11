@@ -7,23 +7,6 @@ import json
 from pathlib import Path
 from typing import Sequence
 
-from .config import load_experiment_config
-from .canonical_neural import (
-    prepare_canonical_neural_plan,
-    refresh_canonical_final_fit_readiness,
-    run_canonical_external_inference_job,
-    run_canonical_final_fit_job,
-    run_canonical_inner_fold_job,
-)
-from .data.batch_audit import audit_dataset_directory
-from .experiment import audit_dataset_pair, run_experiment, validate_dataset
-from .pilot_classical import prepare_classical_plan, run_classical_stage
-from .pilot_inference import run_panel_inference
-from .project_status import collect_project_status, write_status_snapshot
-from .neural_experiment import load_neural_experiment_config, run_tracked_neural_training
-from .feasibility import run_feasibility_suite
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="capsprom", description="Run reproducible CapsProm experiments.")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -86,15 +69,21 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         if args.command == "status":
+            from .project_status import collect_project_status, write_status_snapshot
+
             report = write_status_snapshot(args.write) if args.write else collect_project_status()
             print(json.dumps(report, indent=2))
             return 0
         if args.command == "audit-datasets":
             sources = tuple(args.sources or ("cdbprom", "cnnprom", "graphpro"))
+            from .data.batch_audit import audit_dataset_directory
+
             report = audit_dataset_directory(args.input_dir, args.output_dir, sources=sources)
             print(json.dumps(report, indent=2))
             return 0
         if args.command == "train-neural":
+            from .neural_experiment import load_neural_experiment_config, run_tracked_neural_training
+
             result = run_tracked_neural_training(load_neural_experiment_config(args.config))
             print(json.dumps({
                 "run_id": result.run_id,
@@ -103,6 +92,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             }, indent=2))
             return 0
         if args.command == "prepare-neural-canonical":
+            from .canonical_neural import prepare_canonical_neural_plan
+
             report = prepare_canonical_neural_plan(args.config, args.output_dir)
             print(
                 json.dumps(
@@ -121,6 +112,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             return 0
         if args.command == "run-neural-canonical-fold":
+            from .canonical_neural import run_canonical_inner_fold_job
+
             report = run_canonical_inner_fold_job(
                 args.config,
                 args.output_dir,
@@ -132,12 +125,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps(report, indent=2))
             return 0
         if args.command == "refresh-neural-canonical-readiness":
+            from .canonical_neural import refresh_canonical_final_fit_readiness
+
             report = refresh_canonical_final_fit_readiness(
                 args.config, args.output_dir
             )
             print(json.dumps(report, indent=2))
             return 0
         if args.command == "run-neural-canonical-final-fit":
+            from .canonical_neural import run_canonical_final_fit_job
+
             report = run_canonical_final_fit_job(
                 args.config,
                 args.output_dir,
@@ -148,6 +145,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps(report, indent=2))
             return 0
         if args.command == "run-neural-canonical-external-inference":
+            from .canonical_neural import run_canonical_external_inference_job
+
             report = run_canonical_external_inference_job(
                 args.config,
                 args.output_dir,
@@ -158,22 +157,33 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps(report, indent=2))
             return 0
         if args.command == "prepare-pilot-classical":
+            from .pilot_classical import prepare_classical_plan
+
             print(json.dumps(prepare_classical_plan(args.config, args.output_dir), indent=2))
             return 0
         if args.command == "run-pilot-classical":
+            from .pilot_classical import run_classical_stage
+
             report = run_classical_stage(
                 args.config, args.output_dir, args.stage, release_path=args.release
             )
             print(json.dumps(report, indent=2))
             return 0
         if args.command == "run-pilot-panel-inference":
+            from .pilot_inference import run_panel_inference
+
             report = run_panel_inference(args.config, args.output_dir, release_path=args.release)
             print(json.dumps(report, indent=2))
             return 0
         if args.command == "measure-neural-feasibility":
+            from .feasibility import run_feasibility_suite
+
             report = run_feasibility_suite(args.config)
             print(json.dumps(report, indent=2))
             return 0
+        from .config import load_experiment_config
+        from .experiment import audit_dataset_pair, run_experiment, validate_dataset
+
         config = load_experiment_config(args.config)
         if args.command == "validate-config":
             print(f"Valid configuration: {config.path}")

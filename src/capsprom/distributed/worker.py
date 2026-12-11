@@ -173,6 +173,8 @@ class Worker:
         self.out = self.base / "out"
         self.python = args.python or sys.executable
         self.environment: dict[str, Any] = {}
+        self.lease_expires_at = 0.0  # coordinator wall clock, renewed by each heartbeat reply
+        self.scanned: dict[str, Any] = {}  # last scan of self.out, so unchanged files are not rehashed
 
     def log(self, message: str) -> None:
         print(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {message}", flush=True)
@@ -213,6 +215,7 @@ class Worker:
     def run_lease(self, grant: dict[str, Any]) -> None:
         lease, unit, header, run = grant["lease"], grant["unit"], grant["plan_header"], grant["run"]
         lease_id = lease["lease_id"]
+        self.lease_expires_at = float(lease["expires_at"])
         self.start_store(lease_id)
         self.log(f"lease {lease_id} unit {unit['key']}")
         for name in list(unit["jobs"]):
@@ -230,7 +233,7 @@ class Worker:
                 run: dict[str, Any]) -> dict[str, Any]:
         plan_path = self.out / "plan_state.json"
         write_json_atomic(plan_path, masked_plan(header, unit, name))
-        before = scan(self.out)
+        before = scan(self.out, self.scanned)
         command = [self.python, "-m", "capsprom.distributed.unit", "--runner", run["runner"],
                    "--config", str(self.root / run["config"]), "--root", str(self.root),
                    "--output-dir", str(self.out), "--key", unit["key"]]
@@ -251,16 +254,22 @@ class Worker:
                 time.sleep(self.args.poll_seconds)
                 if time.monotonic() - last_beat >= self.args.heartbeat_seconds:
                     try:
-                        self.coordinator.call("heartbeat", self.args.campaign, lease_id)
+                        reply = self.coordinator.call("heartbeat", self.args.campaign, lease_id)
                     except RuntimeError as error:
+                        # A transient failure (an ssh blip) is retried at each poll while the lease
+                        # keeps a heartbeat interval of margin; past that the lease is given up.
+                        if time.time() < self.lease_expires_at - self.args.heartbeat_seconds:
+                            self.log(f"heartbeat failed, retrying: {error}")
+                            continue
                         process.terminate()
                         process.wait()
                         raise LeaseLost(str(error)) from error
+                    self.lease_expires_at = float(reply.get("expires_at", self.lease_expires_at))
                     last_beat = time.monotonic()
         if process.returncode != 0:
             raise SystemExit(f"job {unit['key']} {name} failed with exit code {process.returncode}; see {log_path}")
         entry = json.loads(plan_path.read_text(encoding="utf-8"))["units"][0]["jobs"][name]
-        after = scan(self.out, before)
+        after = self.scanned = scan(self.out, before)
         changed = returned_files(before, after)
         with tempfile.TemporaryDirectory(dir=self.base) as temporary:
             store = backup_store(self.out / "mlflow.db", Path(temporary) / "store.db")
