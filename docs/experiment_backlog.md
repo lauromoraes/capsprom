@@ -13,13 +13,13 @@ Updated 2026-12-11 (through R-881).
 | Item (code) | Origin | State | Dependencies | Next step | Decides |
 | --- | --- | --- | --- | --- | --- |
 | Token representation ablation, Exp 6 (E9: arms A1 to A3) | R-867, R-868, R-879 | Running on bioserver03 since 2026-12-11 11:26Z under v2 releases, A1 from zero, then A2 and A3 (about 16 to 18 h per arm). The homegpu01 run stopped when the host went down and is kept as a record only | None | Test release per arm when it finishes; descriptive readout against G3 refit v3; chapter 8, Exp 6 | Owner (test releases) |
+| Substitution sensitivity, Exp 8 (E11), stage 1a | R-882, R-883, R-885, R-886 | Contract v2 approved; stage 1a (inner-fold calibration of R, run once at R=50, prefixes 10/20/50 read afterwards) running on the bioserver03 CPU since 2026-12-11 15:02Z, 8 shards, 1620 jobs, about 46 h | None | Repetition readout; then the stage 1b release (test promoters, window 6 and ISM, final models of seeds 13, 29, 42) | Owner (stage 1b release) |
 | Relative binding in PGCaps (rel_pg, correction round rel2) | session "btw: Regra C6 e voto por tipo" | rel_pg: no arm passed; rel2 running on bioserver02, owned by that session | None | Readout and log entry by its session | That session; owner for any promotion |
 
 ## Ready for a contract or release
 
 | Item (code) | Origin | State | Dependencies | Next step | Decides |
 | --- | --- | --- | --- | --- | --- |
-| Substitution sensitivity, Exp 8 (E11) | `specs/substitution_sensitivity_protocol.md`, `configs/substitution_sensitivity_v1.yaml` | v1 (18 datasets, Holm) superseded; contract v2 drafted 2026-12-11 (`configs/substitution_sensitivity_v2.yaml`): staged, stage 1 = G3 v3, G2a, G1 at 3 seeds on CPU, descriptive (M-16); later stages declared (other seeds, classical, window lengths, non-promoter ISM, uniform composition, arrangement, PGCaps). No perturber code yet | Final models and fold checkpoints of G3 v3, G2a, G1 on bioserver03 | Owner approves v2; then implementation with tests; then the stage 1a release | Owner |
 | CNNProm published-protocol replay (M-1) | R-343, R-348, R-352, R-353 | Contract approved; to run after the G1 and G3 tests, which are done; not run | None | Draft the run release; label results not comparable with the common protocol | Owner |
 | Second input and fusion at the locks, Exp 7 (E10) | R-239, R-839 | Pilots only (P promoted A4; K adopted no arm); the ablation at the 36 locks has no contract | G3 refit v3 locks | Decide: draft a descriptive contract (M-16) like E9, or close Exp 7 as preliminary in this version | Owner |
 | Cross-study scoring, Exp 12 (E12) | R-160, M-9 | Overlap audit done; no inference contract | The E3 test (done) | Draft the inference contract (descriptive) | Owner |
