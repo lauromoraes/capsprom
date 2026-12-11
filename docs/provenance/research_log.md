@@ -19874,3 +19874,10 @@ The contract's pending list keeps only the bounded release.
   - The readings run where the checkpoints are (bioserver03), as the ResourcesManager confirms. The cost of XA1 is still an estimate; the Experiments session measures it before the release.
 - **Timing.** E11 stage 1a has run since 2026-12-11 15:02Z, with its end estimated near 2026-12-13 13:00Z. The owner's approval of 4.D is needed before the stage 1b release, or 4.D is exploratory.
 - **State.** No spec, contract, gate or run changed.
+
+## R-889 · 2026-12-11 · Explainability: XA1 and XA2 approved by the owner
+
+- **Decision (project owner, 2026-12-11, "Aprovo os dois").** The capsule internals reading (XA1) and the corrected attribution reading (XA2) are approved as revised in R-888, decision 1 of section 7 of `specs/capsule_internals_and_attribution_proposal.md`. That includes the 4.D agreement rule with the E11 v2 stage 1b mutagenesis, now fixed before stage 1b opens.
+- **Still open.** Decision 2, the explainability protocol changes of section 6 as a new protocol version. The host comes from the ResourcesManager and the code review from the CodeSteward.
+- **Next.** The Experiments session drafts the contracts and releases. Nothing runs before each release is authorized.
+- **State.** The spec status and the glossary rows now record the approval. No contract, gate or run changed.

@@ -1,11 +1,11 @@
 # Capsule Internals and Corrected Attribution Readings (proposal)
 
-Status: **draft, not approved** (Explainability session, 2026-12-11; revised the same day after the
-Experiments session review). Nothing here changes
-`specs/explainability_protocol.md`, `specs/substitution_sensitivity_protocol.md`, or
-`configs/substitution_sensitivity_v2.yaml`. If approved, the method changes listed in
-section 6 become a new versioned explainability protocol, and each reading gets its own
-contract and release through the Experiments session. Every run is exploratory until all
+Status: **XA1 and XA2 approved by the project owner on 2026-12-11** ("Aprovo os dois"), as
+revised after the Experiments session review (R-888), including the agreement rule of section
+4.D; nothing runs until each reading has its own contract and release through the Experiments
+session. Still open: section 7 decision 2, the protocol changes of section 6 as a new protocol
+version. Nothing here changes `specs/explainability_protocol.md`,
+`specs/substitution_sensitivity_protocol.md`, or `configs/substitution_sensitivity_v2.yaml`. Every run is exploratory until all
 protocols are closed.
 
 Codes: capsule internals reading (XA1); corrected attribution reading (XA2).
