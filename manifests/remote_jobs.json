@@ -2743,6 +2743,44 @@
       "started_at_utc": "2026-12-11T11:26:14Z",
       "status": "running",
       "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
+      "command": "dil_a1_launch.sh (sha256 3a82ec1a...): dil_a1.py (f609923d...) shift <arm> <seed> 60 for arms dcls, exp, hdc, multi, control x seeds 0-9, xargs -P12, OMP_NUM_THREADS=1; dil_arms.py f3bbf656...",
+      "configuration": "none (scratch scripts; arms in dil_arms.py docstring)",
+      "exit_code_path": "/mnt/data/dprom/motif_spacing_c10/dil/exit_code",
+      "job_id": "motif-dilation-study-a1-bioserver04",
+      "launcher": "nohup_setsid",
+      "log_path": "/mnt/data/dprom/motif_spacing_c10/dil_launch.log; per fit /mnt/data/dprom/motif_spacing_c10/dil/<arm>_s<seed>.jsonl",
+      "notes": "Exploratory synthetic study, no contract or release (CPU, owner approval 2026-12-10 in chat); research log pending. MotifCaps half of the dilation study: relative head with exp_squash on the A1 shifted order task (211 nt); 50 fits. Unit check: all arms 174 motif positions, translation gate 0.0; control reproduces A1 rel_exp seed 0 epoch 1 exactly. Launcher PID 996608. Estimate 15-20 h. Exit 'first 0 retry 0 (0 jobs)', 50 fits; read out 2026-12-11 (log entry pending); traces copied to outputs/motif_spacing_benchmark_v1/diagnosis/dil/.",
+      "pid": 996608,
+      "result_paths": [
+        "/mnt/data/dprom/motif_spacing_c10/dil/"
+      ],
+      "server": "bioserver04",
+      "started_at_utc": "2026-12-10T18:22:36Z",
+      "status": "completed",
+      "finished_at_utc": "2026-12-11T04:38:09Z",
+      "exit_code": 0,
+      "working_directory": "/mnt/data/dprom/motif_spacing_c10/repo-aeb6cce"
+    },
+    {
+      "command": "dil_pg_launch.sh (sha256 9750ce1f...): dil_pg.py (2a7f9e58...) <arm> <seed> for arms dcls, exp, hdc, multi, control x seeds 0-9, 60 epochs, xargs -P8, OMP_NUM_THREADS=1, Docker python ~/dprom/bin/python; dil_arms.py f3bbf656...",
+      "configuration": "none (scratch scripts; code commit 30a9c21 as git archive)",
+      "exit_code_path": "~/dprom/pgcaps_shift/dil/exit_code",
+      "job_id": "pgcaps-dilation-study-bioserver02",
+      "launcher": "nohup_setsid",
+      "log_path": "~/dprom/pgcaps_shift/dil_launch.log; per fit ~/dprom/pgcaps_shift/dil/<arm>_s<seed>.json and .err",
+      "notes": "Exploratory synthetic study, no contract or release (CPU, owner approval 2026-12-10 in chat); research log pending. PGCaps half of the dilation study: PG2v5m with |delta| <= 15 and exp_squash on the pgshift2 design (offsets 10-16 vs 25-31); 50 fits. Smoke of one epoch per arm passed; translation gate 0.0 in every arm. Launcher PID 28074. Estimate 6-9 h. Exit 'first 0 retry 0 (0)', 50 fits; read out 2026-12-11 (log entry pending); traces copied to outputs/remote_snapshots/pgcaps_synthetic_stage_v5/dilation_study/.",
+      "pid": 28074,
+      "result_paths": [
+        "~/dprom/pgcaps_shift/dil/"
+      ],
+      "server": "bioserver02",
+      "started_at_utc": "2026-12-10T18:22:42Z",
+      "status": "completed",
+      "finished_at_utc": "2026-12-10T22:30:31Z",
+      "exit_code": 0,
+      "working_directory": "~/dprom/pgcaps_shift/repo-30a9c21"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

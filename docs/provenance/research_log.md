@@ -19721,3 +19721,65 @@ The contract's pending list keeps only the bounded release.
   - The translation test on the promoter profile still fails in every arm (at 15 nt: maximum mismatch 0.73 to 1.00, decision flips 4 to 63 %).
 - **Reading.** PGCaps v5 learns its TSS band as an absolute position on this design: both the edge of the motif-centre range and the spread of Δ contribute, and training on a narrow offset range lets the model use any positional cue. Neither bound nor pad alone removes it. Dynamic routing is used only inside the motif layer, which is equivariant; the motif-to-TSS step is a fixed Gaussian vote, and routing there was not tested. On project data every trio positive has its TSS at index 60 and training shifts it by only ±10 nt, so PGCaps may use the same template there; the R-818 shift test does not settle it (review section 3.3). Not tested yet: bound and pad together, training over all offsets 0 to 41, and an agreement step in place of the Gaussian kernel. The dilation study launched on 2026-12-10 uses PG2v5m with |Δ| ≤ 15 as its PGCaps control.
 - **Records.** Scripts, launchers, summary scripts and traces from both hosts: `outputs/remote_snapshots/pgcaps_synthetic_stage_v5/position_diagnosis/` (gitignored; the side chat's under `side_chat_bioserver04/`).
+
+## R-881 · 2026-12-11 · Motif-layer dilation study (MotifCaps and PGCaps): no arm beats the dilation-4 window
+
+- **Request (project owner, 2026-12-10).** In side chat "btw: Estratégias de dilatação" the owner asked for a prompt on dilation strategies for the motif layer, drafted with the Prompt Helper session and sent here for execution in two stages. Stage 1 (references, arms, a predeclared rule, the host plan) came back in chat; the owner approved stage 2 with "Aprovar 5 braços".
+- **Stage 1, references checked at the source.**
+  - WaveNet (van den Oord et al. 2016, arXiv:1609.03499): dilations doubled from 1 to 512 and repeated; each block covers 1024 samples.
+  - Basenji (Kelley et al. 2018, Genome Res 28:739, doi:10.1101/gr.227819.117): seven dilated layers, **densely connected, not residual**; the doubling schedule and the about 32 kb field were not verified verbatim.
+  - BPNet (Avsec et al. 2021, Nat Genet 53:354, doi:10.1038/s41588-021-00782-6): nine dilated layers with residual skip connections and exponential dilation, 1 kb field; the rates were not verified verbatim.
+  - HDC (Wang et al. 2018, WACV, arXiv:1702.08502): gridding; rates in a group should share no common factor, with the M₂ ≤ K condition (K = 3: 1,2,5 passes, 1,2,9 fails).
+  - DeepLab (Chen et al., arXiv:1606.00915; arXiv:1706.05587): parallel atrous branches; at very large rates a 3×3 filter degenerates to 1×1.
+  - DCLS (Khalfaoui-Hassani et al. 2023, ICLR, arXiv:2112.03740): kernel positions learned through interpolation, input-independent, the same at every location.
+  - Deformable convolution (Dai et al. 2017, arXiv:1703.06211): offsets come from a convolution over the input and vary per location and input. Being produced by a convolution, they keep equivariance to integer shifts away from the edges (our inference); the prompt's claim that they break it was corrected.
+  - Reading against the problem: with the receptive field held near 38 nt, every arm keeps the motif-centre range of the control (18.5 to 61.5 for 81 nt), and the current layer has no gridding because the kernel-6 stem covers the dilation-4 gaps. Stage 1 therefore predicted that no arm would remove the PGCaps shift dependence (R-880).
+- **Arms** (`dil_arms.py`, SHA-256 `f3bbf656…`), all with a 38-nt receptive field (DCLS at most 38) and the control's motif positions:
+  - control: window 9, dilation 4 (R-644);
+  - exponential: a valid residual tower on the stem (kernel 3, rates 1, 2, 4, 8, no padding), then a routed window-3, dilation-1 motif layer;
+  - HDC: the same tower with rates 1, 2, 5, 7;
+  - multi-rate: motif types 0 and 1 at window 9, dilation 4 and types 2 and 3 at window 9, dilation 2, cropped to the common centres, routing within each branch;
+  - DCLS: nine continuous tap positions in [0, 32], starting at 0, 4, …, 32 (identical to the control at the start), shared across positions, by linear interpolation of the input; minimal in-repo version, no new dependency.
+  - Detector parameters: 10,160 (control, multi-rate), 10,169 (DCLS) and 7,152 (the two towers, about 70 %, as declared).
+- **Fixed in every arm.** `exp_squash` in the stem and motif layers; on PGCaps, PG2v5m with |Δ| ≤ 15 (R-880); on MotifCaps, the relative head of A1 (R-877).
+- **Predeclared rule (stage 1, before any run).**
+  - Gate: on the trained model, shift the input by k = 1, 5 and 15 nt (prepend random bases, drop the last k) and compare the motif capsules at q + k with the original at q; a relative mismatch above 1e-5 marks a bug, and the arm is set aside until fixed.
+  - PGCaps: learned if in-range MCC ≥ 0.5; an arm passes with median shifted MCC ≥ 0.5, median gap (shifted − in range) ≥ −0.15 and at least 7 of 10 seeds with shifted MCC ≥ 0.5; secondary, the offset sweep 0 to 39.
+  - MotifCaps: learned if in-range accuracy > 0.8 at epoch 60; an arm passes with ≥ 8 of 10 learned and a median gap ≥ −0.05 among learned seeds; the control must reproduce A1 within 2 seeds.
+  - With 10 seeds, a difference of fewer than 5 learned seeds counts as no difference; 3 to 4 is suggestive only.
+- **Run.** Unit check on bioserver04: all arms give the control's motif positions (174 at 211 nt, 44 at 81 nt), gate 0.0 untrained, and DCLS at its start equals the control exactly. One-epoch smoke on both hosts; the MotifCaps control reproduced the A1 seed-0 first epoch exactly.
+  - PGCaps half: `dil_pg.py` (`2a7f9e58…`, the `pgshift2.py` design, code `30a9c21`), launcher `dil_pg_launch.sh` (`9750ce1f…`), bioserver02 in Docker, 5 arms × seeds 0 to 9, 60 epochs, 8 in parallel; 2026-12-10 18:22Z to 22:30Z, exit 0, no retry.
+  - MotifCaps half: `dil_a1.py` (`f609923d…`, the A1 shifted order task, code `aeb6cce`), launcher `dil_a1_launch.sh` (`3a82ec1a…`), bioserver04, 5 arms × seeds 0 to 9, 60 epochs, 12 in parallel; 2026-12-10 18:22Z to 2026-12-11 04:38Z, exit 0, no retry.
+  - Registry entries `pgcaps-dilation-study-bioserver02` and `motif-dilation-study-a1-bioserver04`. Summary script `summ_dil.py` (`3caa4b3f…`). Traces: `outputs/remote_snapshots/pgcaps_synthetic_stage_v5/dilation_study/` (gitignored) and `outputs/motif_spacing_benchmark_v1/diagnosis/dil/` (not committed).
+- **Checks.**
+  - The MotifCaps control reproduces A1's exponential-squash arm exactly in all 10 seeds (same epoch-60 accuracy).
+  - The PGCaps control equals, seed by seed, the control of the side chat's relative-binding batch on the same host (same in-range MCC).
+  - The gate is 0.0 in every fit that stayed finite.
+  - The two tower arms diverged to NaN in part of their fits: PGCaps exponential 5 of 10, HDC 6 of 10; MotifCaps exponential 2 of 10, HDC 4 of 10. Under the rule they are set aside. Their finite fits did not learn either (PGCaps in-range MCC up to 0.48; MotifCaps accuracy 0.50 to 0.65, except one HDC seed at 0.95). An unnormalised residual tower feeding the exponential squash is the likely cause; not tested.
+- **Result, MotifCaps half (shifted order task, epoch 60).**
+
+  | Arm | Parameters | Learned in range | 95 % interval | In-range accuracy, median (range) | Shifted accuracy, median (range) | Above 0.8 when shifted | Passes |
+  |---|---|---|---|---|---|---|---|
+  | Control | 10,737 | 8 of 10 | 0.49–0.94 | 0.964 (0.740–0.986) | 0.928 (0.629–0.974) | 7 of 10 | yes |
+  | DCLS | 10,746 | 7 of 10 | 0.40–0.89 | 0.971 (0.670–0.993) | 0.946 (0.585–0.983) | 7 of 10 | no |
+  | Multi-rate | 10,737 | 3 of 10 | 0.11–0.60 | 0.580 (0.511–0.982) | 0.569 (0.485–0.978) | 2 of 10 | no |
+  | HDC (set aside) | 7,729 | 1 of 10 | — | 0.500 (0.500–0.955) | 0.500 (0.500–0.930) | 1 of 10 | — |
+  | Exponential (set aside) | 7,729 | 0 of 10 | — | 0.500 (0.500–0.645) | 0.500 (0.500–0.613) | 0 of 10 | — |
+
+  - DCLS: every seed passes 0.8 at some epoch, as in the control, but some oscillate late (seed 7 goes 0.98, 0.63, 0.98, 0.67). Its tap positions end within about 1 nt of their start, so the learned spacing was not used.
+- **Result, PGCaps half (`pgshift2.py` design).**
+
+  | Arm | Parameters | Learned (in-range MCC ≥ 0.5) | In-range MCC, median (range) | Shifted MCC, median (range) | Shifted ≥ 0.5 | Sweep offsets with median MCC ≥ 0.5 | Passes |
+  |---|---|---|---|---|---|---|---|
+  | Control | 10,426 | 3 of 10 | 0.45 (−0.03–0.58) | −0.05 (−0.48–0.46) | 0 of 10 | 1 of 14 | no |
+  | DCLS | 10,435 | 6 of 10 | 0.52 (−0.22–0.59) | −0.09 (−0.19–0.52) | 1 of 10 | 2 of 14 | no |
+  | Multi-rate | 10,426 | 4 of 10 | 0.46 (−0.12–0.57) | −0.09 (−0.32–0.39) | 0 of 10 | 0 of 14 | no |
+  | Exponential, HDC (set aside) | 7,418 | 0 of 10 | 0.00 | 0.00 | 0 of 10 | 0 of 14 | — |
+
+  - Sweep: offsets 0 to 15 keep median MCC 0.35 to 0.53 in the control, DCLS and multi-rate (the left side recovered by |Δ| ≤ 15, R-880); from offset 21 on, every arm is near 0.
+  - DCLS taps moved here, in several seeds clustering in the middle of the window (about 12 to 20 nt).
+  - DCLS against the control, 6 against 3 learned seeds, is suggestive only under the rule.
+- **Reading.** Exploratory; synthetic data only; one host per half; ten seeds.
+  - No dilation strategy passes on either half; window 9 with dilation 4 stays the motif layer. As predicted in stage 1, holding the field at 38 nt leaves the PGCaps shift dependence where R-880 placed it.
+  - With `exp_squash` the PGCaps control learned in only 3 of 10 seeds (median in-range MCC 0.45), below the |Δ| ≤ 15 arm with the plain squash in R-880 (median about 0.68 over five seeds). `exp_squash` helps the MotifCaps relative head (R-877) but appears to hurt PGCaps, so the PGCaps half compared its arms on a weakened base.
+  - The tower arms are not read; a fixed version (normalisation or clipping inside the tower) would need a new run.
