@@ -117,6 +117,14 @@ PGCaps learns on real windows may be a positional template rather than the motif
 R-818 shift test is not a clean check, because the PGCaps arms were trained with the shift and
 W0 was not.
 
+Measured since on the synthetic v5 generator (R-880): PGCaps v5 does learn its TSS band as an
+absolute position. Trained on block offsets 10 to 16, it scores MCC 0.69 to 0.80 in range and
+about 0 on offsets 25 to 31, with or without the C10 bias. The stem, primary and motif layers
+are exactly translation equivariant; position enters at the motif-to-TSS kernel, where the
+finite motif-centre range (18.5 to 61.5) and the spread of the learned offsets Δ leave C6 only
+a narrow band of t where two types can agree. Bounding |Δ| ≤ 15 restores offsets 0 to 15 but
+not the right side; padding the input lets Δ grow past the block and anchor on the padding.
+
 What the literature uses instead of absolute bias is relative position: Enformer's attention
 depends on the distance between positions, not on their indices, and translation-invariant
 attention is reported to help language models. For our heads this means a bias that depends on
@@ -221,6 +229,10 @@ only).** This is the four-arm batch proposed on 2026-12-09, extended by one arm:
 
 Reading: learned share in range, transfer when shifted, and the escape epoch.
 
+Result (R-877): `exp_squash` learned in 8 of 10 seeds (reference 3), the restart rule and the
+slower pretrained detectors in 6, warm-up in 4, the unit-norm pose in 0; learned seeds keep
+their accuracy when shifted. Combinations were not tested.
+
 **A2. Does PGCaps use absolute position?** On the PGCaps v5 generator, train with candidate
 positions restricted to one range and validate with the promoter shifted beyond it, as in R-846.
 Compare three arms:
@@ -230,6 +242,9 @@ Compare three arms:
 
 This directly tests the hypothesis of 3.3, reuses the v5 code, and is the most informative
 single run for PGCaps.
+
+Result (R-880): all three arms reject shifted positives (shifted MCC about 0), so the template
+is not the C10 bias; see 3.3 for where position enters and the fixes tried.
 
 **A3. Grammar heads against a non-capsule control.** On the same shifted PGCaps generator,
 compare:
