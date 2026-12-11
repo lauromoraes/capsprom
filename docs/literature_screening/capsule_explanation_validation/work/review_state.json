@@ -1,0 +1,14 @@
+{
+ "ta": {
+  "review_id": "183546c0-21cd-4076-9bec-2e8ee53e46ad",
+  "dataset": "f5d290ca95540d49d50a03306f583b737b2090e8463dac0ff3577fa84ea1bab0",
+  "stage": "ta",
+  "protocol_hash": "c7dff52dd54ac3f37d4fe9a3abc80266d3e52a26c2c5b4c0a9165b40a64aab68",
+  "config_hash": "c52e264f84aa8bcea322ad8018054be929df3dc72a04a71156a297b20776ad46",
+  "content_id": "06d27d40ebb5f46266dba9600be6dead8fee7d9bbe21460eff6aee347ff49230",
+  "config_scope": "stage-v1",
+  "revision": 1,
+  "protocol_path": "D:\\workspace\\capsprom\\docs\\literature_screening\\capsule_explanation_validation\\screening_protocol.md",
+  "context_id": "90a4d93e4abe77068acf391297f570bd3bdefd210658589c08aff2ac9e154c10"
+ }
+}

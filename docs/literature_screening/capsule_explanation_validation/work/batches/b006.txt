@@ -1,0 +1,733 @@
+BATCH b006 -- 50 records: R00251 .. R00300
+
+### R00251 | 2026 | Unpublished | Lang: n/a
+TI: A Dynamical Mechanism for Irreversibility in Cyclically Driven Amorphous Solids
+AB: Amorphous solids subjected to athermal quasistatic oscillatory shear undergo a transition from periodic reversible dynamics to irreversible
+    diffusive dynamics at yielding. How irreversibility arises in such deterministic, strongly dissipative systems remains unclear. Here we directly
+    test the proposal that post-yield irreversibility originates from chaotic dynamics and exponential sensitivity to initial conditions. Contrary to
+    this interpretation, perturbations initially contract rather than grow, even in the irreversible regime, with nearby trajectories remaining close
+    for extended periods. Separation occurs only through rare branching events, after which the distance grows diffusively at the rate expected for
+    independent trajectories. The waiting times to branching are exponentially distributed, defining a steady-state branching rate that vanishes in
+    trained reversible limit cycles and becomes finite above yielding. A mean-field soft-spot model reproduces these branching statistics and reveals
+    their microscopic origin: a small perturbation can reverse the activation order of two nearly degenerate plastic instabilities, altering the
+    subsequent sequence of plastic events. These results show how local stability and global irreversibility can coexist in a dissipative many-body
+    system and identify instability-selection-induced branching as a distinct dynamical route to irreversibility in driven amorphous solids.
+
+### R00252 | 2026 | Unpublished | Lang: n/a
+TI: MLLM-Routed Heterogeneous Ensembles for Robust Cross-Dataset Image Classification
+AB: Modern image classification models excel when trained on single task-specific datasets but often struggle to generalize across domains and
+    difficulty levels. We propose ARMDIL, an Adaptive Router for Multi-Domain Image Classification with LLMs. ARMDIL is an ensemble that uses a
+    multimodal large language model (MLLM) agent to dynamically route each image to the most suitable vision backbone. Our diverse ensemble employs
+    convolutional neural networks (ResNets), self-supervised representation learners (SSL), and vision language models (VLMs), each trained on a
+    unified label space constructed from multiple image datasets with differing distributions and characteristics. Empirical evaluations illuminate
+    the distinct capabilities and vulnerabilities of each architecture across disparate visual domains. Crucially, we show that ARMDIL effectively
+    navigates these tradeoffs, performing competitively with specialized training-based routers. Furthermore, it drastically improves adaptability by
+    allowing new information to be integrated via simple prompt modifications, while enhancing interpretability through natural language reasoning
+    traces. These advances in cross-dataset image classification pave the way for more reliable general-purpose vision systems such as AI assistants
+    and autonomous robots.
+
+### R00253 | 2026 | Unpublished | Lang: n/a
+TI: D2-ScaleAgent: Dual-Dimensional Scaling for Long Document Understanding
+AB: Multi-modal retrieval-augmented generation (RAG) is a key technique for visually rich long document understanding. Existing multi-modal RAG
+    methods are progressively advancing toward multi-agent systems: they first retrieve relevant pages based on a query, and then iteratively
+    understand information within those pages. However, these methods typically rely on fixed workflows and lack the ability to dynamically scale
+    computation at test time, often leading to insufficient evidence. To address this, we propose D2-ScaleAgent, an agentic framework that introduces
+    a dual-dimensional scaling paradigm for retrieval and reasoning. The core of D2-ScaleAgent is a Verifier agent-driven dynamic routing loop based
+    on the intrinsic difficulty of the query, centered around a continuously updated evidence bank that serves as the agent's dynamic working memory:
+    when retrieval needs to be expanded, the agent routes outward (retrieval scaling), decomposing the query into attributes and performing parallel
+    page retrieval, followed by adaptive pruning to ensure comprehensive evidence coverage. When fine-grained reasoning is required, the agent routes
+    inward (reasoning scaling), dynamically selecting sub-agents with varying granularity and count to extract evidence from pages. Finally,
+    D2-ScaleAgent achieves logical closure over the evidence chain. Extensive experiments demonstrate that D2-ScaleAgent is effective on long and
+    visually rich document benchmarks like MMLongBench-Doc, LongDocURL, etc.
+
+### R00254 | 2026 | Unpublished | Lang: n/a
+TI: Multi-Scale Fruit Capsules: Dilated Convolutions and Dynamic Routing for In-the-Wild Explainable Fruit Recognition
+AB: The same fruit appears in a bunch, unpicked, peeled, bagged in plastic, or sliced on a dish, so automated fruit classification in the wild (AFCW)
+    must absorb wide intra- class and narrow inter-class variability in shape, size, colour and texture. Convolutional networks route information
+    through pooling, which discards the pose and location of the region of interest and therefore generalises poorly across these presentations. We
+    propose FruitCapsNet, a capsule network whose Fruit Capsules replace the standard convolutional front end with dilated convolutions: the receptive
+    field grows exponentially at constant parameter cost, so each capsule encodes multi-scale context before dynamic routing resolves part whole
+    spatial agreement. Hyper-parameters, including the dilation factor, are selected by Bayesian optimisation rather than grid search. On three public
+    datasets (SMP, FruitsGB, Fruits-360) and a new 19-class, 10,639-image in-the-wild dataset (PD-19), FruitCapsNet exceeds ten fine-tuned
+    transfer-learning backbones at one-third the depth, with the largest margin (+2.7% over the nearest competitor) on the hardest set. Grad-CAM
+    saliency propagated from the DigitCaps layer shows that the improvement comes from attributing decisions to whole-fruit regions rather than to
+    object edges, giving post-hoc evidence that the gain is not a dataset artefact.
+
+### R00255 | 2026 | Unpublished | Lang: n/a
+TI: Advanced LLM-Enhanced Intent-Based 5G Network Management using Dynamic Semantic Routes
+AB: As the use of Artificial Intelligence (AI) and Large Language Models (LLMs) is becoming common in everyday applications, their ability to
+    interpret natural language has increased significantly. An emerging application of AI is integration with network management and orchestration
+    practices. An instance of this integration is LLM-enhanced intent-based networking, where network operators will control a network using natural
+    language. This work presents the use of dynamic routes with a semantic router to identify an intent from a network operator's prompt and extract
+    necessary details for intent fulfillment in intent-based 5G+ core networks. Furthermore, the performance of static route selection is assessed by
+    evaluating multiple encoders and dynamic route detail extraction accuracy against a series of realistic operator prompts. The presented results
+    show that static and dynamic routes are successful in detail extraction and schema formatting.
+
+### R00256 | 2026 | Unpublished | Lang: n/a
+TI: Bridging Adversarial and Collaborative Learning for AI-Generated Image Quality Assessment
+AB: AI-generated image quality assessment (AIGIQA) requires jointly reasoning about perceptual fidelity and prompt alignment, two quality dimensions
+    that are often treated as independent in existing AIGIQA models. However, by re-examining human ratings, we uncover a previously overlooked
+    phenomenon: the two dimensions are interdependent and exhibit both competitive and cooperative interactions during human rating. This observation
+    suggests that a unified model should neither collapse the two dimensions nor rigidly separate them, but rather adaptively negotiate their
+    interplay. Motivated by this insight, we introduce an interaction-aware learning framework that models perception-alignment relations through
+    adversarial and collaborative inference pathways. Instead of designing a rigid dual-branch architecture, our method employs a gated interaction
+    module that dynamically routes features according to the inferred relationship between the two dimensions. Task-aware prompts further modulate the
+    gating behaviour, enabling the model to switch between competition and cooperation when necessary. Experiments across multiple AIGIQA benchmarks
+    demonstrate that our approach not only achieves state-of-the-art accuracy but also yields interpretable interaction patterns, offering a more
+    faithful approximation of human judgment. The codes are available at https://github.com/LQAMEI/ACL-IQA.
+
+### R00257 | 2026 | Unpublished | Lang: n/a
+TI: Towards Expert Financial QA via Self-Improving RAG
+AB: Expert-level financial question answering requires both grounded verification to catch numeric hallucinations and audit trails for regulatory
+    compliance, attributes that standard single-pass RAG systems lack. We take a step toward this goal with Self-Improving RAG, a framework that
+    decomposes document QA into three specialized agents (Retrieval, Reasoning, and Judge) coordinated by an orchestrator with feedback-driven
+    self-correction. When the Judge Agent scores an answer below a dynamic threshold, the system triggers retry with escalated strategies: broader
+    retrieval, more careful prompting, and relaxed acceptance criteria. We evaluate on FinanceBench (SEC filing QA), where Self-Improving RAG achieves
+    86% oracle-guided accuracy (measuring agreement with gold answers) with a 36.4% Lazarus Rate, recovering nearly 4 in 10 initially incorrect
+    answers through targeted retry. A key finding is that a fixed retrieval pipeline with judge-driven retry achieves strong results without dynamic
+    routing, providing full interpretability. Every decision is logged with confidence scores, enabling the audit trails required for regulated
+    financial applications.
+
+### R00258 | 2026 | Unpublished | Lang: n/a
+TI: LED-ML: Causal Lens of Layer-wise Energy Dissipation in LLM
+AB: This paper presents an observability mechanism for LLM internals that simultaneously captures forward activations and Vector-Jacobian Products
+    (VJPs) of target output logits. It provides lightweight, hook based implementation designed to extract runtime tensors and target gradients safely
+    across layers. A down-sampled subset of these captured tensors are rendered into text based visual maps and Graphics Interchange Format(GIF)
+    animations. This framework provides an illustrative and intuitive interface for analyzing the internal states and semantic interpretations of deep
+    models, enabling architecture debugging, training diagnostics, and dynamic routing.
+
+### R00259 | 2026 | Unpublished | Lang: n/a
+TI: Multimodal Adaptive Expert Selection with Text Routing and Ordinal Prototype Optimization for Sentiment Analysis
+AB: Multimodal Sentiment Analysis (MSA) is a fundamental component of affective computing that aims to decipher complex emotional states by
+    integrating verbal content with non-verbal cues including vocal intonation and facial micro-expressions. While recent disentanglement-based
+    approaches have advanced the field, their potential is hindered by two methodological challenges. First, static computation graphs process all
+    samples indiscriminately regardless of semantic complexity, which leads to suboptimal representation for diverse emotional expressions and
+    contextual scenarios. Second, generic contrastive objectives often neglect the intrinsic ordinal hierarchy of sentiment intensities. To
+    systematically address these limitations, we introduce Multimodal Adaptive Expert Selection with Text Routing and Ordinal prototype optimization
+    (MAESTRO), a novel framework designed to dynamically orchestrate and refine multimodal representations. Drawing inspiration from an orchestra
+    conductor, we design a Text-Guided Hybrid Mixture-of-Experts (MoE) mechanism. Unlike static fusion, this module utilizes linguistic context as a
+    routing signal to dynamically activate specific audio-visual experts, thereby resolving cross-modal ambiguity through adaptive feature
+    enhancement. Furthermore, to capture fine-grained sentiment gradations, we propose an Ordinal-aware Prototype Contrastive Learning (O-PCL). By
+    incorporating distance-based penalties into the prototype learning objective, O-PCL enforces a structured latent space that preserves the natural
+    order of emotion. Extensive experiments on the CMU-MOSI and CMU-MOSEI benchmarks demonstrate that MAESTRO achieves state-of-the-art performance,
+    and qualitative analysis further confirms the interpretability of our dynamic routing paradigm.
+
+### R00260 | 2026 | Unpublished | Lang: n/a
+TI: TIO-Former: Ultra-Lightweight 6-Directional ToF-Inertial Odometry for Nano-UAVs via a Streaming Causal Transformer
+AB: Autonomous nano-UAV navigation requires accurate ego-motion estimation under stringent size, weight, power, and computing (SWaP-C) constraints,
+    where visual sensors and LiDARs exceed payload limits, optical flow degrades in low-texture scenes, and inertial-only state estimation is
+    susceptible to accumulated drift. While multi-zone time-of-flight (ToF) arrays provide a lightweight metric complement, 6-DoF estimation from
+    merely 384 ranges per frame is challenged by invalid returns, anisotropic observability, and temporal computational scaling. We propose
+    TIO-FORMER, a camera-free, optical-flow-free, and mapless range-inertial odometry framework driven by an IMU and an ultra-lightweight (15 g)
+    payload of six orthogonal 8 x 8 ToF arrays. Our frontend pairs consecutive range grids with a bilateral gated difference, while IMU-guided
+    cross-attention dynamically routes directional features conditioned on platform kinematics. A Streaming Causal Transformer couples an uncompressed
+    Local KV cache with compressed Chunk-FIFO memory, maintaining bounded inference cost and memory footprint independent of flight duration. In
+    real-flight evaluations, TIO-FORMER reduces open-loop position error by 54.4% compared to nano-UAV optical flow and by 66.4%-89.1% over learned
+    inertial baselines. We also evaluate performance across multiple environments and robustness under severe sensing degradation. Deployed on an edge
+    RISC-V companion computer, TIO-FORMER achieves a P95 latency of 10.466 ms and peak resident memory of 6.324 MiB (less than 5 percent system RAM),
+    demonstrating that sparse range sensing provides practical geometric anchoring for resource-constrained micro-aerial robots. Code is available at
+    https://github.com/Ly041021/TIO-Former.
+
+### R00261 | 2026 | Unpublished | Lang: n/a
+TI: SEEK: Skill-Routed Evaluation with Evolvable Knowledge for Industrial Search
+AB: Search quality evaluation provides essential supervision and diagnostic signals for the development and iteration of industrial search systems.
+    Although large language models (LLMs) offer a scalable alternative to manual assessment, reliable automatic evaluation remains challenging: users
+    experience search results at the page level, while the applicable evaluation criteria are multi-dimensional and continuously evolving. Packing all
+    evaluation criteria into a unified prompt introduces irrelevant context and potential criterion interference, whereas internalizing them through
+    post-training tightly couples rule updates with costly model retraining cycles. To address these issues, we propose Skill-routed Evaluation with
+    Evolvable Knowledge (SEEK). Specifically, SEEK externalizes specific search evaluation criteria into a skill bank, dynamically routes relevant
+    skills for each query-result list pair, and employs a task-adapted listwise evaluator to produce page-level judgments and failure mode
+    attribution. A two-stage training pipeline teaches the evaluator to align evaluation criteria with human preferences, while a replay-gated skill
+    bank allows recurring evaluation knowledge gaps to be incorporated without model retraining. Experiments on industrial short-video search show
+    that SEEK improves listwise quality evaluation accuracy and achieves significant progress in attribution diagnosis. SEEK has been deployed at
+    Kuaishou, a short-video platform with over 400 million daily active users, significantly improving the scale and quality of online search
+    evaluation.
+
+### R00262 | 2026 | Unpublished | Lang: n/a
+TI: Resolution as a First-Class Decision: Task-Conditioned Routing for Efficient Multimodal Large Language Models
+AB: The inference efficiency of Multimodal Large Language Models (MLLMs) is severely constrained by massive visual token sequences induced by
+    high-resolution inputs, with computational cost scaling quadratically. Existing approaches primarily focus on downstream token compression, while
+    overlooking a fundamental upstream inefficiency: input resolution is treated as a static, task-agnostic hyperparameter. We propose
+    Task-Conditioned Resolution Routing (TCRR), which formulates visual compression as a task-conditioned decision and employs a lightweight
+    cross-modal router that conditions backbone visual representations on textual semantics via feature-wise modulation and cross-attention to predict
+    the minimal sufficient compression level per query. To support this, we curate a dataset of 500k samples across 12 task categories, labeled via a
+    teacher-oracle pipeline to approximate Pareto-optimal compression scales. Extensive experiments across diverse architectures show that TCRR
+    achieves a superior efficiency frontier, specifically reducing visual FLOPs by 40.9% and latency by 53.7% on Qwen3-VL-8B while preserving
+    competitive performance. Further analysis of scaling behavior confirms that dynamically routing visual compression enables optimal resource
+    allocation without modifying the MLLM backbone.
+
+### R00263 | 2026 | Unpublished | Lang: n/a
+TI: Cross-attention encoding models reveal dynamic spatiotemporal routing across human higher visual cortex
+AB: Understanding how the brain parses actions and events from time-varying natural inputs is a central challenge in neuroscience. Recent work has
+    used deep neural network (DNN) models to build stimulus-computable fMRI encoding models that predict single-voxel responses to complex natural
+    videos. However, the majority of video-computable encoding models predict responses using simple linear mappings from model tokens, overlooking
+    the spatiotemporal structure shared by video representations and neural responses. Recent cross-attention encoding models address this limitation
+    for static images, enabling flexible stimulus-dependent weighting of image content across space. Here, we extend this framework to naturalistic
+    video, using per-parcel cross-attention to dynamically route features from a self-supervised video model (V-JEPA-2) across both space and time,
+    fitting this model to fMRI responses to short video clips. We compare joint spatiotemporal attention with factorized and selectively constrained
+    alternatives, and find that joint routing improves predictions of brain responses to held-out videos across higher visual regions, most
+    consistently in lateral and dorsal visual areas associated with dynamic motion perception. Moreover, our method provides interpretable,
+    stimulus-specific attention maps that dynamically follow moving objects, revealing which locations and temporal moments contribute to each neural
+    response. We further show that attention maps from parcels in different category-selective networks (face-, body-, scene-selective) differentially
+    weight content in accordance with expected semantic selectivity. Together, this work provides a new computational framework for understanding how
+    visual information is adaptively weighted by cortical populations during dynamic visual perception.
+
+### R00264 | 2026 | Unpublished | Lang: n/a
+TI: dattri-LLM: A Unified and Efficient Library for Training Data Attribution at LLM Scale
+AB: Training data attribution (TDA) estimates the contribution of individual training examples to model outputs. Most scalable TDA methods rely on
+    per-example gradients, whose computation and use at LLM scale pose challenges in efficiency, compatibility, and extensibility. We introduce
+    dattri-LLM, a TDA library that makes gradient-based attribution more practical at scale. For efficiency, dattri-LLM uses compact gradient
+    representations and dynamically routes gradient operations based on a cost model. For compatibility, its capture mechanism collects per-example
+    gradients from existing training loops that call backward(), without requiring changes to the loop or its configuration. This includes distributed
+    training with DDP and FSDP and pipelines built with HuggingFace Transformers, TRL, and OLMo. For extensibility, dattri-LLM exposes reusable
+    gradient operations and training-time callbacks for implementing attribution methods and applications. These interfaces support a variety of
+    attribution methods, including gradient similarity, curvature-based influence, and trajectory-based methods, as well as applications that act on
+    gradients during training, such as online data selection. On the same hardware and workload, dattri-LLM achieves 3.2x the throughput of the
+    fastest competing library on average, scales multiple attribution methods to 110B-parameter models across four H200 GPUs, and offers superior
+    attribution fidelity-cost trade-offs across a range of models with different model families and scales. The source code of dattri-LLM is available
+    at https://github.com/TRAIS-Lab/dattri-llm.
+
+### R00265 | 2026 | Unpublished | Lang: n/a
+TI: InstMoE: Adaptive Multimodal Routing with Specialized Experts
+AB: Multimodal inputs are inherently heterogeneous, not only across modalities but also in the information pathways required for effective prediction.
+    To address this limitation, we propose InstMoE, an adaptive expert routing framework for multimodal learning. InstMoE dynamically routes each
+    input to specialized unimodal and cross-modal experts, allowing the model to adapt its information pathways to the characteristics of the input.
+    However, routing can be misled when modality-specific variations obscure task-relevant semantics. Such irrelevant variations may distort routing
+    decisions, causing inputs to be assigned to inappropriate experts. We therefore introduce a Contrastive Semantic Alignment module, which
+    encourages semantically similar inputs to share task-relevant representations while suppressing irrelevant modality-specific variations.
+    Experiments on multimodal sentiment analysis benchmarks demonstrate that InstMoE achieves state-of-the-art performance on CMU-MOSEI and CH-SIMS v2
+    while using substantially fewer parameters than competitive baselines. Further analysis shows that different inputs exhibit distinct expert
+    preferences, demonstrating that InstMoE moves beyond fixed fusion toward adaptive multimodal computation.
+
+### R00266 | 2026 | Unpublished | Lang: n/a
+TI: RoMod: Temporal Routing Modulation via Mixture-of-Experts for Video Anomaly Detection
+AB: Intermediate-layer features from multimodal large language models have shown strong potential for video anomaly detection (VAD), yet the origin of
+    their discriminative power remains unclear. We study this question using sparse mixture-of-experts (MoE) models, whose explicit expert structure
+    and sparse activation make their internal computation easier to inspect. With a fully frozen backbone and no additional training, we find that
+    anomaly-related evidence is concentrated in a small set of experts. These experts recur across layers, spontaneously specialize in different
+    anomaly types, and together form a dynamic routing subnetwork. We further show that the output channels most strongly influenced by these experts
+    are also the hidden dimensions that contain the most anomaly-relevant information. Routing statistics can therefore serve as an internal anomaly
+    cue that complements semantic features.Based on these findings, we propose RoMod, an efficient VAD framework trained with only \(5\%\) of weakly
+    labeled videos. RoMod includes a Routing-Modulated Fusion module, RoMF, and a Routing-aware Temporal Network, RoTN. RoMF uses routing signals to
+    adaptively recalibrate hidden semantic channels. Its design also prevents the routing branch from bypassing semantic features and making
+    predictions on its own. RoTN captures the temporal evolution of anomalies from onset to persistence and termination. Experiments on three
+    benchmarks show that RoMod achieves state-of-the-art performance while running substantially faster than dense backbones of comparable size.
+
+### R00267 | 2026 | Unpublished | Lang: n/a
+TI: Trustworthy Domain-Specific AI for Structured Knowledge Retrieval and Reasoning
+AB: This dissertation presents a scalable architecture for transforming unstructured, domain-specific text into structured knowledge for retrieval and
+    reasoning. It integrates semi-automatic corpus curation, semantic structuring, retrieval, and inference into an interpretable pipeline. The
+    research introduces Binary Bleed, an adapted binary search method that reduces low-rank search complexity for Non-negative Matrix Factorization
+    (NMF), and Hierarchical NMF with automatic latent feature selection (HNMFk), a depth-adaptive topic modeling method that produces interpretable
+    taxonomies guided by subject matter experts. These representations populate a typed Knowledge Graph and a semantically aligned Vector Store
+    containing extracted latent features, synchronized through an event-driven substrate. Tensor-Structured Retrieval-Augmented Generation (T-SRAG)
+    dynamically routes queries across retrieval paths. Contrastive alignment maps document and query embeddings to hierarchical topic structures to
+    improve semantic fidelity and reduce hallucinations. Beyond retrieval, tensor-based link prediction identifies and completes missing links in the
+    Knowledge Graph, supporting inference grounded in citation structure. Applications across cybersecurity, law, materials science, and healthcare
+    demonstrate improvements in retrieval precision, early trend detection, hypothesis generation, and hallucination mitigation. The dissertation
+    provides a deployable, modular foundation for trustworthy, domain-specific AI systems that retrieve and reason over structured knowledge.
+
+### R00268 | 2026 | Unpublished | Lang: n/a
+TI: CARRS: A Constraint-Aware, Real-Time Routing System for Emergency Vehicles in Urban Environments
+AB: Emergency vehicles such as police vehicles, fire engines, and ambulances require a stable and efficient route optimization to reach life-critical
+    events in the shortest times possible. However, the dynamic nature of urban traffic makes this ideal scenario much more challenging, causing
+    critical life-threatening delays. Traditional civilian navigation systems cannot account for real-time traffic changes alongside vehicle-specific
+    constraints, creating inadequate routing scenarios. This research presents the Constraint-Aware Real-Time Routing System (CARRS), a unified
+    software architecture tailored for emergency coordination. The CARRS architecture is engineered to fuse together classical pathfinding algorithms
+    such as A*, Dijkstra, and Bidirectional A*, with Constraint Satisfaction Problem methodologies. The Design Science Research Methodology is the
+    research framework, and prototyping is the iterative process. The artifact was empirically evaluated using OpenStreetMap data for major
+    metropolitan road networks, combined with simulated dynamic traffic scenarios. Performance metrics focused on route optimality, constraint
+    adherence, rerouting responsiveness, and the potential for future system scalability. Findings revealed the system's capability to generate
+    optimal routes for operationally relevant subgraphs in under 35 seconds, with incremental rerouting responsiveness below 20 seconds. Furthermore,
+    the system achieved more than 90% adherence to vehicle-specific constraints, making the CARRS architecture viable for real-time dynamic routing
+    requirements. This study delivers a routing platform that bridges artificial intelligence-driven optimization with software engineering
+    operational compliance, presenting a practical transformative step toward adaptive emergency vehicle coordination in dynamic urban environments.
+
+### R00269 | 2026 | Unpublished | Lang: n/a
+TI: CertMoE: Robustness Certification for Mixture-of-Experts LLMs via Routing-Aware Smoothing
+AB: Provable robustness is a cornerstone of trustworthy machine learning, aiming to guarantee model predictions under adversarial perturbations.
+    Existing certification frameworks, inspired by abstract interpretation or symbolic execution, typically assume a fixed computation graph, where
+    input perturbations or variations affect only model outputs but not the underlying execution path. This assumption, however, is violated in
+    Mixture-of-Experts (MoE) Large Language Models (LLMs), whose input-dependent routing induces discrete and dynamic execution paths. Crucially, this
+    dynamic computation changes the certified object from a single fixed function to a composition of input-dependent sub-functions, leading to
+    unreliable certification guarantees. This paper presents \textsc{CertMoE}, the first routing-aware robustness certification framework for MoE
+    LLMs, which explicitly accounts for input-induced routing dynamics in certification. Specifically, we introduce a relaxed routing-containment
+    criterion, which certifies that perturbed Top-$K$ routing is contained within a larger certified expert pool. Based on this guarantee,
+    \textsc{CertMoE} then constructs the corresponding induced sub-network and certifies its prediction consistency. This hierarchical certification
+    procedure yields a joint probabilistic guarantee over routing containment and sub-network robustness, providing sufficient conditions under which
+    the original prediction remains invariant. Extensive experiments across recent MoE LLMs demonstrate that dynamic routing makes certificates issued
+    by existing methods frequently violated, while \textsc{CertMoE} reduces the empirical violation rate with routing-aware guarantees, e.g., from
+    more than $30\%$ to $0$, yielding certificates that more faithfully reflect the robustness of MoE models.
+
+### R00270 | 2026 | Unpublished | Lang: n/a
+TI: FocusVLA: Future-Intent Guided Dynamic View Routing for Vision-Language-Action Models
+AB: Vision-language-action (VLA) models have become an important paradigm for robotic manipulation by unifying visual perception, language
+    understanding, and action generation. Since reliable manipulation requires sufficient observation of objects, end-effectors, and their spatial
+    relationships, multi-view inputs are widely used to provide complementary spatial information. However, our experiments show that existing VLA
+    models do not fully exploit such multi-view complementarity. The policy tends to persistently rely on the wrist view, lacking the ability to
+    dynamically adjust global-local view dependency across manipulation stages, which limits stage adaptability and robustness. To address this issue,
+    we propose FocusVLA, a stage-aware multi-view routing framework. FocusVLA predicts future interaction intent from historical actions and uses it
+    to guide dynamic view routing during action generation. By adaptively coordinating global and local observations across different task stages,
+    FocusVLA improves multi-view utilization. On RoboTwin 2.0, FocusVLA improves the average success rate over the strongest baseline $π_{0.5}$ by
+    10.10 pp. In real-world evaluation, FocusVLA improves the success rate from 71.7\% to 85.0\%, achieving a 13.3\% gain over $π_{0.5}$. Moreover,
+    the intent prediction and dynamic routing modules of FocusVLA can be integrated into existing VLA frameworks without modifying their core
+    architectures.
+
+### R00271 | 2026 | Unpublished | Lang: n/a
+TI: Beyond Causal Masks: Auditing and Localizing Hidden Future-Token Leakage in Adaptive Sequence Models
+AB: Hidden future-token leakage can create false architectural gains: an autoregressive model may appear substantially better under teacher-forced
+    evaluation while its free-running generation deteriorates. We investigate this failure in an adaptive residual-routing decoder whose
+    sequence-level routing summary exposes prefix positions to future tokens despite a correct causal attention mask. An anomalous 24-layer checkpoint
+    reduces validation loss from the baseline's 3.5958 to 1.4259, yet it fails a prefix-invariance audit and has substantially higher reference-model
+    perplexity during generation. Layer-wise diagnostics and implementation inspection trace the violation to a full-sequence summary broadcast
+    through the dynamic routing-query path. Two independently trained 12-layer causal repairs eliminate detectable leakage and return validation loss
+    and reference perplexity to the control scale, removing the large apparent advantage. As diagnostic tools, we use the established
+    prefix-invariance contract, maximum prefix-output discrepancy (LeakScore), complementary behavioral metrics, and layer-wise profiles. Supporting
+    experiments cover six synthetic implementation pairs spanning five module families, clean pretrained controls, controlled fault injection, and
+    cache consistency across numerical precisions. These results illustrate how hidden future-token access can produce misleading claims of
+    architectural progress and why lower teacher-forced loss should be interpreted together with whole-model causal checks and free-running
+    evaluation.
+
+### R00272 | 2026 | Unpublished | Lang: n/a
+TI: Multi-Objective Reinforcement Learning Using Routed Ensembles and Trajectory Attribution
+AB: Multi-objective reinforcement learning is a fundamental problem for modern AI, with applications spanning post-training, reasoning models, and
+    robotic control. A central challenge is to learn policies that balance competing objectives, such as helpfulness versus honesty in safety and
+    alignment, or speed versus energy in robotics. The optimal policy can vary sharply with objective-weighting combinations, and the extent of this
+    variation depends crucially on the degree of conflict among objectives, making per-preference policy learning sample-inefficient. In this paper,
+    we introduce objective-conflict coefficients and derive near-optimal regret bounds for online settings using this measure, thereby quantifying the
+    impact of misalignment on learning efficiency. Then, we design routed ensemble policy learning, an algorithm that maintains a small set of basis
+    policies and dynamically routes trajectories to the policy with the highest potential reward. Finally, we consider trajectory selection as another
+    approach to mitigate objective conflict, and design a kernel surrogate trajectory attribution algorithm that estimates how feedback signals from a
+    set of trajectories influence policy learning on other trajectories. The kernel can capture nonlinear interactions such as synergy and antagonism
+    between trajectories. We evaluate our approach across diverse environments and benchmarks: routed ensembles improve average performance by 4.3%
+    over baselines for online environments from Meta-World and MO-Gymnasium, and kernel surrogate attribution improves correlation with leave-one-out
+    analysis over existing baselines by 50%. When applied to trajectory selection, kernel-based attribution yields a 27% improvement in reward over
+    baseline attribution methods.
+
+### R00273 | 2026 | Unpublished | Lang: n/a
+TI: VEvo-Harness: Causally-Guarded Self-Evolving Harness for Agentic Image Generation
+AB: The central bottleneck in visual generation and editing has migrated from achieving pixel-level fidelity to satisfying densely constrained user
+    specifications through increasingly agentic workflows. Prevailing agentic generation pipelines remain shallow generate-verify-rewrite loops
+    treating VLM judgments as coarse visual feedback, either discarding repair experience or admitting ungated updates that poison skill library. With
+    memorize and govern periods left open, they degrade into ungoverned iterators of repeated trial-and-error rather than continual self-evolving
+    harness. Towards this issue, we present \textbf{VEvo-Harness}, the first causally-guarded continual self-evolving harness system for agentic
+    visual generation. VEvo-Harness introduces four coupled innovations: (1) \textit{a visual traceback} that densifies sparse judgments into
+    root-cause attributions with a hierarchical verification tree; (2) \textit{a visual continual governance} that admits only causally valid skill
+    patches through counterfactual dual-arm image generation replay; (3) \textit{a lifecycle-managed harness state} that hierarchically distills
+    root-cause-anchored episodes across working, experience, and pattern tiers into a persistent skill library of routable and causally verified
+    capabilities; (4) \textit{a heterogeneous sandbox policy} that orchestrates a diverse action space of repair primitives, dynamically routing
+    cost-aware interventions based on root causes to select the most effective strategy. VEvo-Harness surpasses state-of-the-art agentic methods and
+    rivals proprietary generators (\textit{e.g.}, GPT-Image, Nano-Pro) while maintaining the continual harness evolution and generalization.
+
+### R00274 | 2026 | Unpublished | Lang: n/a
+TI: PRISM-Net: Dynamic Routing Network with VLM-Guided Disentangled Attribute Distillation for Explainable Fine-Grained Product Retrieval
+AB: Fine-grained visual product retrieval in large-scale e-commerce multimedia systems demands discriminative representations capable of
+    simultaneously resolving macro-level category semantics and micro-level visual attributes such as structural contour (line) and chromatic
+    appearance (color). However, conventional backbones including convolutional neural networks (CNNs) and vision Transformers (ViTs) inherently
+    suffer from feature entanglement and shortcut learning. To learn the micro-level visual attributes without costly manual attribute annotations, we
+    propose phase-routed interpretable semantic mixture-of-experts network (PRISM-Net), an explainable multi-expert architecture that disentangles
+    holistic visual features into disentangled line and color expert pathways governed by a conditional meta-router. In phase 1, we introduce an
+    external VLM-Guided sigmoid semantic distillation mechanism with gradient-detached routing gates, utilizing zero-shot text prompts from SigLIP to
+    supervise specialized structural and chromatic experts. In phase 2, the disentangled expert embeddings are adaptively fused with macro base
+    features via a learned meta-router gate to calibrate category boundaries. Extensive 5-fold cross-validation across 275,454 e-commerce images (18
+    categories) and full-scale retrieval benchmarks (55,091 queries against a 220,363-image gallery) across SwinV2, ConvNeXt-V2, and DINOv3
+    demonstrate substantial gains. On SwinV2, PRISM-Net boosts full-fold product mAP@10 from 80.98% to 83.90% (+2.92%), line mAP@10 by +5.74%, and
+    color mAP@10 by +9.12%. Furthermore, unsupervised distribution analysis of the meta-router gate reveals that both ViT and CNN backbones emergently
+    allocate up to 6.8x higher structural line weights to rigid appliances and hardware while dedicating >96% chromatic weight to clothing.
+
+### R00275 | 2026 | Unpublished | Lang: n/a
+TI: DGC-Net: Cross-Modal Dynamic Routing with Global-Guided Compensation in Multimodal Sentiment Analysis
+AB: User-generated videos, including opinion vlogs and video reviews, provide a rich source of people's attitudes toward products, services, and
+    social topics. Understanding the sentiment expressed by speakers is important for analyzing online opinions, as transcripts alone may not capture
+    the attitude and intensity conveyed through vocal tone and facial expressions. Multimodal sentiment analysis (MSA) addresses this need by
+    integrating textual, acoustic, and visual cues. However, these cues are often subtle, noisy, and inconsistent across modalities. Existing local
+    affective cue modeling methods typically operate within individual modalities and overlook global contexts from other modalities. This may cause
+    cross-modal affective cue inconsistency. Hierarchical global-local fusion methods integrate global semantics with fine-grained local affective
+    cues. However, they commonly determine the relative contributions of the two representations implicitly, preventing the global-local contributions
+    from adapting to the sample-dependent reliability of local cues and resulting in either insufficient use of informative local cues or excessive
+    interference from unreliable ones. To address these issues, we propose DGC-Net, a Dynamic Gating and Global-Guided Compensation Network for MSA.
+    DGC-Net mitigates cross-modal affective cue inconsistency through cross-modal contribution-aware dynamic expert routing. This mechanism uses
+    auxiliary global contexts to guide local expert selection. Moreover, global-guided dynamic compensation fusion alleviates sample-dependent
+    global-local contribution imbalance while preserving global semantic as the primary anchor and adaptively incorporating expert-refined local cues.
+    Experiments on five multimodal benchmark datasets demonstrate the effectiveness and general applicability of DGC-Net, and ablation studies verify
+    the contribution of each proposed component.
+
+### R00276 | 2026 | Unpublished | Lang: n/a
+TI: Preserving Cultural Records: A Large-Scale Benchmark and Visual-Prior Routing Network for Ancient Book Image Restoration
+AB: Ancient books preserve invaluable cultural heritage, yet their images often suffer from complex degradations caused by long-term ageing,
+    environmental exposure, and physical damage. Existing ancient book image restoration benchmarks are limited in scale and rely on simplified
+    degradation simulations, which cannot fully represent real-world degradation patterns and restrict the generalization ability of restoration
+    models. To address these challenges, we introduce AncBench, a large-scale synthetic paired benchmark containing 100K aligned clean-degraded image
+    pairs. AncBench models realistic composite degradations through a comprehensive degradation pipeline that considers material ageing, paper texture
+    variation, blur, staining, water-induced geometric distortion, and local occlusion. Furthermore, we propose AncRestore, a degradation-aware
+    visual-prior routing network for ancient book image restoration. AncRestore first learns degradation representations from degraded images and then
+    dynamically selects and integrates suitable visual priors according to different degradation characteristics. Guided by these degradation cues, a
+    dynamic routing mechanism combines expert-wise and region-wise routing strategies adaptively adjusts the contribution of these priors across
+    different regions, enabling the model to recover both global appearance and local text details. Extensive experiments show that AncRestore
+    effectively suppresses composite degradations while preserving text structures and enhancing restoration quality against other methods,
+    highlighting its application potential for intelligent ancient book image restoration in cultural heritage preservation.
+
+### R00277 | 2026 | Unpublished | Lang: n/a
+TI: MoSTE: Mixture of Spatio-Temporal Experts for Deepfake Detection in Videos
+AB: Generalizable deepfake video detection remains challenging because forgery artifacts vary substantially across manipulation types and often
+    combine diverse spatial and temporal inconsistencies. Existing parameter-efficient adaptation methods typically rely on a single shared
+    representation, rendering them prone to manipulation-specific bias and limiting transfer to unseen forgeries. To address this challenge, we
+    propose Mixture Of Spatio-Temporal Experts (MoSTE), an adaptation framework that enables conditional specialization of forensic representations.
+    Instead of forcing one adapter to model all forgery patterns, MoSTE decomposes adaptation into parallel spatial and temporal expert pools and
+    dynamically routes tokens to the most relevant experts through an unsupervised token-level routing mechanism. This allows experts to naturally
+    specialize in complementary forgery cues without requiring explicit manipulation labels or multi-stage training, while effectively transferring
+    representations from CLIP to the video domain. Extensive experiments across cross-dataset and cross-manipulation benchmarks demonstrate that MoSTE
+    sets a new state of the art in average generalization while preserving strong performance across diverse manipulation families. Additional
+    analysis of expert routing and attention behavior reveals the emergence of expert diversity, suggesting that MoSTE learns complementary
+    spatio-temporal forensic features. Code is available at https://github.com/charbelyah/MoSTE
+
+### R00278 | 2026 | Unpublished | Lang: n/a
+TI: Packet-wise multi-hop quantum routing of hybrid quantum-classical packets
+AB: The ability to dynamically route quantum information across multiple nodes is a key requirement for realizing versatile and scalable quantum
+    networks. Quantum routers are devices to achieve packet-level routing beyond static point-to-point connections by handling hybrid packets
+    combining classical headers and quantum payloads. Previously proposed methods have selectively accessed the classical and quantum components of
+    the packets utilizing wavelength splitters and optical switches, and repacked the hybrid packets before transmission through the outgoing link
+    with regenerating classical headers. This work reports a novel optical-fiber-based quantum router that minimizes the disturbance and latency on
+    the hybrid packets through more transparent operation. We experimentally demonstrate double-hop routing via two cascaded routers to three distinct
+    receivers without regeneration of the headers. As a practical application, quantum key distribution packets based on time-bin qubits and a BB84
+    protocol with a two-decoy-state method are successfully delivered to the three receivers achieving nonzero secret key rates. These results
+    demonstrate the feasibility of extensive quantum networks interconnected by multiple-step router nodes.
+
+### R00279 | 2026 | Unpublished | Lang: n/a
+TI: Plug-and-Play Multi-Licensee Robust Watermarking for Mixture-of-Experts LLMs
+AB: Mixture-of-Experts (MoE) architectures enable high-capacity large language models (LLMs) with high sparse computation, making them attractive for
+    deployment on private hardware. However, distributing model weights exposes valuable intellectual property (IP) to leakage and unauthorized
+    redistribution, creating an urgent need to both verify model ownership and trace leaked copies to individual licensees. Existing
+    model-watermarking techniques are ill-suited for meeting this need because they are fragile under MoE's dynamic routing or require costly
+    retraining to embed a distinct watermark for each licensee, thus making scalable distribution difficult. To address these challenges, we present
+    PPMoE, the first plug-and-play multi-licensee watermarking framework for MoE LLMs. Rather than training a separate model per user, PPMoE trains a
+    compact set of mergeable incremental weight modules that steer the MoE router toward distinct, mutually compatible routing patterns. During model
+    distribution, the model owner selectively merges unique combinations of these pre-trained, mutually compatible modules into the base model on the
+    fly, embedding a licensee-specific watermark without additional training. PPMoE supports reliable multi-licensee attribution under both white- and
+    black-box threat models. In the white-box setting, attribution is done by inspecting triggered routing decisions or the merged weight modules
+    responsible for these decisions, whereas in the black-box setting, attribution relies on analyzing output token likelihood ratios. Extensive
+    experiments across five state-of-the-art MoE models, seven benchmark datasets, and varying number of licensees show that PPMoE achieves very high
+    attribution accuracy while preserving base model utility and maintaining strong robustness to various adaptive watermark-removal attacks.
+
+### R00280 | 2026 | Unpublished | Lang: n/a
+TI: MusicSTAR: Structure-Aware Temporal Attention Routing for Song Generation from a Single Long Caption
+AB: Controllable song generation requires specifying not only a song's overall characteristics, but also how they evolve over time. A single long
+    caption offers a natural way to express this evolution by organizing global characteristics and ordered section-level descriptions into one
+    structured temporal specification. Yet such a description does not by itself ensure reliable temporal control: during autoregressive generation,
+    the model can access conditions from different sections, leading to temporal condition misrouting. Motivated by this observation, we propose
+    MusicSTAR, a structure-aware framework for temporal attention routing from a single long caption. MusicSTAR factorizes section-level conditions
+    and dynamically routes attention to the relevant section while preserving access to acoustic history, with a temporal scheduler adaptively
+    controlling transitions between successive conditions without explicit timestamps or durations. We further introduce local-to-global preference
+    optimization, progressing from section-level controllability to whole-song musicality. Experiments show that MusicSTAR substantially improves
+    fine-grained temporal instruction following while maintaining strong overall song quality, demonstrating that effective temporal control depends
+    not only on what is specified, but also on how that information is accessed during generation.
+
+### R00281 | 2026 | Unpublished | Lang: n/a
+TI: Tiny Dreamer: Lightweight World Models for RGB UAV Control
+AB: Vision-based UAV control requires temporal reasoning within limited onboard computing budgets, while actuator mismatch complicates the prediction
+    of action outcomes. We present Tiny Dreamer, a lightweight world-model framework designed to reduce online computation and improve policy learning
+    under actuator variation. A Dynamic Routing Network (DRNet) adaptively activates directional, local, and spectral branches with low-rank channel
+    mixing, while a causal Transformer summarizes RGB and command history. Actuator-Conditioned Imagination (ACI) conditions a few-step latent
+    generator on thrust gain, response lag, and command delay, keeping the actuator domain fixed throughout each imagined rollout. We use imagined
+    rollouts from the world model to train the actor and critic. During flight, the visual encoder and causal Transformer process RGB and command
+    history, and the actor issues commands to the low-level flight controller, which stabilizes the UAV. Experiments show that routing reduces active
+    computation and inference latency while retaining competitive control performance. Actuator conditioning improves long-horizon prediction and
+    reduces tracking error under the evaluated shifts, with zero-shot trajectory tracking demonstrated on a physical UAV. Dynamic routing reduces
+    active computation by 32.1% and P95 inference latency by 13.9% relative to all-branch execution, and scheduled ACI reduces zero-shot tracking RMSE
+    on the P450 by 17.0% relative to unconditioned actuator randomization.
+
+### R00282 | 2026 | Unpublished | Lang: n/a
+TI: Adaptive Token Selection via Dynamic Routing Tree for Video Large Language Models
+AB: While Video Large Language Models (Video LLMs) have demonstrated remarkable capabilities in video understanding, they face significant
+    computational bottlenecks due to overwhelming amount of video tokens. Existing token compression methods, whether applying uniform compression or
+    distributing varying budgets across segments, remain constrained by a predetermined global budget. Consequently, they fail to adapt to the diverse
+    video content, resulting in either redundancy or information loss. Motivated by rate-distortion theory, we propose AdaInfoSelector, a novel
+    training-free, adaptive token compression framework. Specifically, to adaptively capture key visual information, we design a top-down
+    Information-Density-based Dynamic Routing Tree (DRT) to partition video tokens into subsets of descending priority. We further develop an
+    Information-Theory-Guided Adaptive Selection strategy (IAS), which dynamically constructs a compact and representative token subset across the
+    prioritized subsets within a prescribed information loss tolerance. Finally, the remaining unselected tokens are merged into the subset based on
+    feature similarity, substantially eliminating spatiotemporal redundancy. Extensive experiments demonstrate that AdaInfoSelector achieves superior
+    performance across representative Video LLMs and comprehensive video benchmarks, including VideoMME, MLVU, LongVideoBench, and EgoSchema. Notably,
+    AdaInfoSelector retains 96.1% of the original performance on Qwen2.5-VL while compressing tokens by 92.2%. Furthermore, it preserves 95.2%
+    relative accuracy on Qwen3-VL with 90.3% token reduction.
+
+### R00283 | 2026 | Unpublished | Lang: n/a
+TI: ALEX: Adaptive Legal RAG via Complexity-Aware Routing and Coherence-Driven Evidence Optimization
+AB: Legal retrieval-augmented generation (RAG) has become an effective paradigm for answering domain-grounded legal questions. However, existing legal
+    RAG systems remain limited in two aspects: (i) reasoning follows a query-agnostic workflow, which results in mismatched reasoning depth and
+    degrades the accuracy--efficiency trade-off; and (ii) retrieval selects top-k passages by query--passage relevance without enforcing set-level
+    coherence, so incoherent evidence can overwhelm and mislead downstream legal reasoning. To address these limitations, we propose ALEX, an Adaptive
+    Legal EXecutor framework that unifies complexity-aware workflow routing with coherence-driven evidence optimization. ALEX includes (1) a
+    complexity classifier that assigns questions to three complexity levels via multi-metric assessment and confidence-driven pseudo-labeling, (2) a
+    dynamic routing mechanism that directs queries to specialized reasoning workflows based on predicted complexity, and (3) a coherence-driven
+    evidence optimization module that evaluates set-level quality beyond relevance and transforms fragmented evidence into a structured reasoning
+    chain via targeted supplementation and pruning. On two legal RAG benchmarks, ALEX outperforms the best baseline by 8.95 and 5.49 percentage points
+    in accuracy and by 8.97 and 7.67 percentage points in weighted F1, respectively.
+
+### R00284 | 2026 | Unpublished | Lang: n/a
+TI: MoG: Exploring Efficient 3D Gaussian Splatting with Mixture of Gaussians via Dynamic Routing
+AB: 3D Gaussian Splatting (3DGS) enables real-time novel view synthesis with high visual quality, but its large number of Gaussians leads to
+    substantial GPU memory consumption and rendering cost. Existing pruning methods typically produce a static set of Gaussians, despite the fact that
+    a Gaussian's contribution can vary significantly across views. In this paper, we propose MoG, a view-adaptive routing framework that dynamically
+    selects Gaussians during rendering. MoG augments each Gaussian with a lightweight 16-byte routing attribute and uses a straight-through estimator
+    to update routing parameters even for suppressed Gaussians, allowing their selection to be revised during training. Experiments show that MoG
+    reduces the average active Gaussians per view by 63% while preserving or even slightly improving rendering quality. Coupled with a
+    memory-efficient runtime design, MoG reduces peak GPU memory usage by 60% compared to vanilla 3DGS, enabling high-quality real-time rendering on
+    resource-constrained hardware.
+
+### R00285 | 2026 | Journal article | Lang: n/a
+TI: Comprehensive Evaluation and Explainable Interpretation of Peptide-HLA Binding Prediction Tools.
+AB: Accurate prediction of peptide binding to human leukocyte antigen class I (HLA-I) molecules is critical for advancing immunological research,
+    particularly in vaccine design and immunotherapy. However, limitations in model performance, interpretability, and dataset quality impede the
+    widespread adoption of existing predictive tools. Here, we present a comprehensive evaluation of 17 HLA-I peptide binding prediction models,
+    utilizing a meticulously curated dataset comprising over 290,000 peptides spanning 44 HLA-I alleles. We assessed model accuracy, robustness, and
+    interpretability, employing explainability techniques such as SHAP (SHapley Additive exPlanations) and LIME (Local Interpretable Model-agnostic
+    Explanations) to elucidate underlying prediction mechanisms. Our results reveal substantial performance disparities, with self-attention-based
+    models, including STMHCpan and BigMHC, exhibiting superior accuracy. Notably, the capsule network model CapsNet-MHC_AN demonstrated robust
+    performance. Models trained on eluted ligand datasets outperformed those relying on binding affinity data, underscoring the critical role of
+    high-quality training data. Ensemble and multi-algorithm approaches further improved prediction reliability. These findings highlight the need for
+    ongoing innovation in model architecture, integration of diverse and high-quality datasets, and incorporation of structural predictors to develop
+    more accurate, interpretable, and clinically applicable HLA-I peptide binding prediction tools.
+
+### R00286 | 2027 | Journal article | Lang: n/a
+TI: Dual-boosted capsule networks: Attention-enhanced routing and feedback learning for leaf disease classification on heterogeneous datasets.
+AB: Identifying the complex leaf disease is a major challenge in crop production. Traditional Capsule Networks face challenges in capturing the
+    complex features associated with various plant diseases, even though they can effectively retain spatial hierarchies. To overcome challenges, this
+    research presents a novel Capsule Networks framework for the identification of leaf disease and its classification. The research proposes a
+    Feedback-Enabled Capsule Routing and a Capsule-Level Attention mechanism. The Feedback-Enabled Capsule Routing method that refines classification
+    outcomes also introduces top-down contextual signals, whereas the Capsule-Level Attention mechanism dynamically weighs capsule outputs based on
+    their relevance. Incorporating this, we also integrated Primary Capsule Squashing and Dynamic Routing. All methods are grounded in formal
+    mathematical definitions. The XAI techniques are integrated to visualize the model's decision-making process for transparency. Empirical
+    evaluations demonstrate the model's effectiveness in achieving classification accuracies of 98.97% and 98.49% in the PlantVillage and the PLD
+    datasets, respectively. This framework addresses the trust gap in AI-driven agricultural diagnostics, allowing for a transparent and reliable
+    method of disease detection in agricultural applications.
+
+### R00287 | 2025 | Unpublished | Lang: n/a
+TI: Hybrid Framework for Interpretable Deepfake Video Detection Using CapsNet and Transformer Encoders
+AB: <title>Abstract</title>  <p>In an era increasingly shaped by synthetic media, deepfake videos pose significant threats to public trust, media
+    integrity, and digital security. To address the limitations of current detection models, particularly their lack of interpretability and poor
+    cross-dataset generalizability, we propose a novel hybrid framework that integrates EfficientNetB7, Capsule Networks (CapsNet), and Transformer
+    Encoder. This architecture uses EfficientNetB7 for high-resolution spatial feature extraction, CapsNet for part-whole relational modeling via
+    dynamic routing, and Transformers for capturing long-range temporal inconsistencies across video frames. A distinguishing feature of our approach
+    is its emphasis on explainability, realized through the integration of Grad-CAM to produce visual attributions for classification decisions. Our
+    model was trained and validated on benchmark datasets Google DeepFakeDetection (DFD)and both original and manipulated subsets of FF++, and
+    evaluated under intra-dataset and cross-dataset conditions. It achieved 93.00% accuracy and an F1-score of 0.9619 on DFD, and 87.64% accuracy on
+    FF++, outperforming several state-of-the-art baselines. In cross-dataset testing, our model demonstrated superior generalization, achieving 89.36%
+    accuracy when trained on FF++ and tested on DFD, outperforming recent methodologies. By combining explainable AI with a computationally efficient
+    and temporally-aware hybrid model, this work offers a powerful, interpretable, and deployable solution for deepfake detection in real-world
+    environments.</p>
+
+### R00288 | 2026 | Unpublished | Lang: n/a
+TI: Explainable Early Alzheimer's Disease Detection Using a Hybrid Capsule and Vision Transformer-Based Framework with LIME
+AB: <title>Abstract</title>  <p>Alzheimer's disease (AD) is a degenerative neurological disorder that results in important cognitive impairment. Early
+    and accurate diagnosis is important for timely intervention and enhanced patient consequences. Traditional deep learning (DL) approaches employed
+    in medical imaging, on the other hand, usually fail to capture hierarchical and spatial feature representations accurately. To address these
+    limitations, this study introduces a new hybrid diagnostic framework known as the Multi-Level Capsule Network with Multi-Vision Transformer
+    Attention (MCN-MVT) for early-stage Alzheimer's disease diagnosis utilizing neuroimaging data. The proposed model employs capsule networks to
+    preserve spatial hierarchies and extract correct local information, while Vision Transformers (ViT) are employed to replicate long-distance
+    dependencies and global contextual relationships among brain areas. Furthermore, Local Interpretable Model-Agnostic Explanations (LIME) progress
+    model transparency and clinical interpretability by offering post-hoc explanations for predictions. The MCN-MVT framework was tested on a publicly
+    available Alzheimer's MRI dataset and achieved 98.80% accuracy, 89.64% precision, 80.10% recall, and an AUC of 0.982. Comparative analysis reveals
+    that the suggested technique outperforms cutting-edge models such as 3D-CNN, MCAD, and LDM-DDPM. These results display that the proposed technique
+    is a reliable, interpretable, and high-performance solution for early Alzheimer's disease diagnosis, with promising real-world clinical
+    applications.</p>
+
+### R00289 | 2026 | Unpublished | Lang: n/a
+TI: Adversarial Robustness of Capsule Networks for Medical Image Classification
+AB: <h4>Purpose: </h4> Deep learning models are increasingly being used in medical diagnostics, but their vulnerability to adversarial perturbations
+    raises concerns about their reliability in clinical applications. Capsule networks (CapsNets) are a promising architecture for medical imaging
+    tasks, given their ability to model spatial relationships and learn from smaller amounts of data. Although previous studies have focused on
+    adversarial training approaches to improve robustness, exploring alternative architectures is an underexplored direction for combating poor
+    adversarial stability. Prior work has suggested that CapsNets may exhibit improved robustness to adversarial perturbations compared to
+    convolutional neural networks (CNNs), but performance on adversarial images has not been studied systematically in clinical environments. We
+    evaluated the robustness of CapsNets compared to CNNs and vision transformers (ViTs) across multiple medical image classification tasks.
+    <h4>Methods:</h4> We trained two CNNs (ResNet-18 and ResNet-50), one ViT (MedViT), and two CapsNets (BP-CapsNet and DR-CapsNet) on four distinct
+    medical imaging datasets (PneumoniaMNIST, BreastMNIST, NoduleMNIST3D, and BloodMNIST) and one natural image dataset (MNIST). Models were evaluated
+    on adversarial examples generated by projected gradient descent (PGD), fast gradient sign method (FGSM), a customized AutoAttack ensemble, Carlini
+    & Wagner (CW), and black-box transfer attacks. Models also underwent PGD adversarial fine-tuning to assess whether architectural differences
+    persisted after adversarial training. Interpretability experiments, including latent space and gradient-weighted class activation mapping
+    (Grad-CAM) analyses, were conducted to better understand model stability on adversarial inputs. <h4>Results:</h4> Under standard training,
+    CapsNets demonstrated superior robustness under adversarial perturbations compared to CNNs and ViTs across all medical imaging datasets and the
+    natural image dataset. Latent space and Grad-CAM visualizations revealed that CapsNets maintained more consistent feature representations and
+    attention maps after adversarial perturbations compared to CNNs and ViTs, suggesting that advantages in CapsNet robustness may be supported, at
+    least in part, by more stable feature encodings. PGD adversarial fine-tuning improved robustness across models, with MedViT exhibiting the largest
+    gains and thereby narrowing the performance gap. <h4>Conclusion:</h4> CapsNets exhibit advantages in adversarial robustness over CNN- and
+    ViT-based models on medical imaging tasks. These findings suggest that capsule-based architectures may be a promising direction for robust medical
+    image classification. Future work should validate CapsNet robustness across more complex medical imaging tasks, independent external datasets, and
+    broader sources of real-world imaging variability.
+
+### R00290 | 2026 | Unpublished | Lang: n/a
+TI: Double Transfer Learning-Based Capsule Network for Multi-Crop Plant Disease Classification Using Heterogeneous Leaf Image Datasets
+AB: <title>Abstract</title>  <p>Crop disease is a major worldwide problem in agricultural production and food security, adversely affecting yield and
+    quality for a variety of plant species. To overcome these drawbacks, this research provides a Double Transfer Learning-based Capsule Network
+    (DTL-CapsNet) approach for automated plant disease classification with multiple crops. Based on the image pre-processing, segmentation, double
+    transfer learning, and Capsule Networks technologies, the proposed framework extracts discriminative features of the diseases and maintains
+    spatial relations between the leaves symptoms effectively. This double transfer learning approach involves extracting general visual features from
+    pre-trained deep learning models and then fine-tuning these features to classify plant diseases. Capsule Networks then leverage the visual
+    similarity of disease patterns to make the recognition more robust, while simultaneously adding hierarchical part–whole relationships in leaf
+    structures, thereby improving the feature representation. Experiments were performed on a heterogeneous data set consisting of 21,927 leaf images
+    belonging to 17 different healthy and diseased classes of apple, chilli, cotton, corn and potato crops. The experimental results proposed
+    DTL-CapsNet framework is more accurate compared to the traditional CNN-based models and conventional transfer learning models. The proposed method
+    of double transfer learning and Capsule Networks offers an efficient and scalable approach for intelligent plant disease diagnosis, offering
+    significant potential in precision agriculture and real-time crop monitoring systems.</p>
+
+### R00291 | 2026 | Journal article | Lang: n/a
+TI: RareCapsNet: An explainable capsule network enables robust discovery of rare cell populations from large-scale single-cell transcriptomics.
+AB: Large-scale single-cell RNA sequencing has created new opportunities for computational identification of rare cell populations from complex
+    transcriptomic data. Improvements in sequencing throughput now enable the profiling of tens of thousands of cells, increasing the likelihood of
+    capturing rare cell types. We develop RareCapsNet, a rare cell identification technique through capsule network in large single cell RNA-seq data.
+    RareCapsNet aiming to leverage the landmark advantages of capsule networks in single cell domain, by identifying rare, poorly represented, or
+    putative rare cell populations through markers genes explained from human-mind-friendly interpretation of lower-level (primary) capsules. We
+    demonstrate the explainability of capsule network for identifying capsule-associated markers that are act as signature of certain cell population
+    of rare type. A comprehensive evaluation in simulated and real life single cell data demonstrate the efficacy of RareCapsNet for finding out rare
+    population in large scRNA-seq data. RareCapsNet outperforms the other state-of-the-art not only in specificity and selectivity for identifying
+    rare cell types, it can also successfully extract transcriptomic signature of the cell population. We demonstrate RareCapsNet to the dataset of
+    multiple batch, where the model can store the knowledge of one batch which can be transferred to find out rare cells of other batch without
+    training the model. Availability and Implementation: RareCapsNet is available at: https://github.com/sumantaray/RareCapsNet.
+
+### R00292 | 2025 | Journal article | Lang: n/a
+TI: MentalRoBERTa-Caps: A capsule-enhanced transformer model for mental health classification.
+AB: In recent years, the dominance of Large Language Models (LLMs) such as BERT and RoBERTa has led to remarkable improvements in NLP tasks, including
+    mental illness detection from social media text. However, these models are often computationally intensive, requiring significant processing time
+    and resources, which limits their applicability in real-time or resource-constrained environments. This paper proposes a lightweight yet effective
+    hybrid model that integrates a 6-layer RoBERTa encoder with a capsule network architecture to balance performance, interpretability, and
+    computational efficiency. The contextual embeddings generated by RoBERTa are transformed into primary capsules, and dynamic routing is employed to
+    generate class capsule outputs that capture high-level abstractions. To validate performance and explainability, we employ LIME (Local
+    Interpretable Model-Agnostic Explanations) to provide insights into feature contributions and model decisions. Experimental results on benchmark
+    mental health datasets demonstrate that our approach achieves high accuracy while significantly reducing inference time, making it suitable for
+    deployment in real-world mental health monitoring systems.1.To design a computationally efficient architecture for mental illness detection using
+    a lightweight RoBERTa encoder integrated with capsule networks.2.To perform a detailed time complexity analysis highlighting the trade-offs
+    between performance and efficiency.3.To enhance model interpretability through LIME-based feature attribution, supporting transparent and ex-
+    plainable predictions.
+
+### R00293 | 2025 | Journal article | Lang: n/a
+TI: Capsule graph networks for accurate and interpretable crystalline materials property prediction.
+AB: Accurate and interpretable modeling of crystalline materials is essential for understanding the structure-property relationships in materials
+    critical in accelerating materials discovery. While recent graph neural networks (GNNs) have achieved high predictive accuracy, they often
+    struggle to provide physical interpretability and fail to explicitly model the hierarchical and symmetrical nature of crystals. In this work, we
+    introduce Capsule Graph Networks with E(3)-Equivariance (CGN-e3), a novel deep learning framework that integrates equivariant message passing with
+    capsule networks to capture both geometric symmetries and hierarchical motif structures. CGN-e3 leverages E(3)-equivariant message passing to
+    learn physically consistent features and organize them into capsule representations that can disentangle local motifs, such as polyhedral
+    environments, and connects them to global properties. We validate the effectiveness of our framework on bandgap and formation energy prediction,
+    as well as material classification using Materials Project and Matbench datasets. Our model achieves a MAE of 0.054 eV/atom and 0.379 eV on
+    formation energy and bandgap prediction, respectively, outperforming CGCNN and matching the performance of MEGNet on the same dataset, while also
+    providing insightful interpretations of the learned capsule representations.Scientific contribution: We present the first integration of
+    E(3)-equivariant graph neural networks with capsule networks for modeling crystalline materials. This unified architecture captures both the
+    fundamental physical symmetries of 3D space; rotation, translation, reflection and the intrinsic hierarchical part-whole relationships e.g., atoms
+    to polyhedra to extended motifs found in crystal structures. The framework provides an unsupervised pathway for interpretable motif discovery. The
+    dynamic routing-by-agreement mechanism identifies and aggregates structurally significant local environments such as the TiO6 octahedra into
+    higher-order graph-level capsules. This process yields human-intelligible insights by explicitly quantifying the contribution of specific
+    structural motifs to target material properties, moving beyond "black-box" predictions. We validate our framework on key property prediction tasks
+    and provide capsule-level interpretation of the results.
+
+### R00294 | 2025 | Journal article | Lang: n/a
+TI: Divide-and-conquer routing for learning heterogeneous individualized capsules.
+AB: Capsule Networks (CapsNets) have demonstrated an enhanced ability to capture spatial relationships and preserve hierarchical feature
+    representations compared to Convolutional Neural Networks (CNNs). However, the dynamic routing mechanism in CapsNets introduces substantial
+    computational costs and limits scalability. In this paper, we propose a divide-and-conquer routing algorithm that groups primary capsules,
+    enabling the model to leverage independent feature subspaces for more precise and efficient feature learning. By partitioning the primary
+    capsules, the initialization of coupling coefficients is aligned with the hierarchical structure of the capsules, addressing the limitations of
+    existing initialization strategies that either disrupt feature aggregation or lead to excessively small activation values. Additionally, the
+    grouped routing mechanism simplifies the iterative process, reducing computational overhead and improving scalability. Extensive experiments on
+    benchmark image classification datasets demonstrate that our approach consistently outperforms the original dynamic routing algorithm as well as
+    other state-of-the-art routing strategies, resulting in improved feature learning and classification accuracy. Our code is available at:
+    https://github.com/rqfzpy/DC-CapsNet.
+
+### R00295 | 2026 | Journal article | Lang: n/a
+TI: Quantifying the imputation paradox and XAI inconsistency in multi-source diabetes prediction: a 353,680-record leakage-free stacking ensemble with
+    dynamic routing architecture.
+AB: Diabetes affects 537 million adults globally, a figure projected to reach 783 million by 2045. Despite over 4,200 ML prediction studies, clinical
+    translation remains hindered by an over-reliance on benchmark datasets, unmeasured information costs of multi-source fusion, and untested XAI
+    convergence assumptions. We address these issues by evaluating 353,680 records (from 455,446 candidates) across a Clinical-Biomarker Set (CBS) and
+    a Lifestyle-Survey Set (LSS) using a strict leakage-free protocol. Under this protocol, normalisation, imputation, and SMOTE synthesis were fitted
+    exclusively on training data. We formally define the Imputation Paradox as the AUC loss that occurs when critical diagnostic biomarkers are
+    median-imputed under structural MNAR missingness. An Optuna-tuned stacking ensemble (Random Forest, XGBoost, LightGBM) achieves an AUC-ROC of
+    0.8481 on a held-out 70,736-sample test set. While a simple average baseline marginally exceeded stacking on pure discrimination (AUC 0.8521),
+    stacking was retained for its superior precision (0.3439) and interpretable meta-learner trust weights, yielding a cross-validation AUC of
+    0.8491 ± 0.0014 and a Wilcoxon-significant improvement over baselines (<i>p</i> < 0.001, <i>n</i> = 1,000 replicates). A CBS sub-model trained on
+    complete HbA1c and glucose data achieves an AUC of 0.9781. The resulting 0.130-unit gap quantifies this fusion-induced information cost. To
+    recover this, our end-to-end dynamic routing pipeline routes 28.1% of patients to the CBS sub-model and 71.9% to the stacking ensemble, achieving
+    a blended AUC of 0.8496. At a 0.30 mass screening threshold, the model identifies ~16,600 additional diabetic patients per million screened, with
+    decision curve analysis confirming net benefit across the 5-30% threshold range. XAI conflict analysis yields Spearman correlations of
+    <i>r</i> = -0.4561 (SHAP/permutation, <i>p</i> = 0.141), <i>r</i> = +0.2417 (SHAP/LIME, <i>p</i> = 0.737), and <i>r</i> = +0.1494
+    (permutation/LIME, <i>p</i> = 0.350). While non-significant at <i>n</i> = 12 features (critical <i>r</i> = ±0.576, <i>α</i> = 0.05), this provides
+    preliminary directional evidence that these methods capture structurally different aspects of feature relevance.
+
+### R00296 | 2025 | Journal article | Lang: n/a
+TI: Interpretable capsule networks via self attention routing on spatially invariant feature surfaces.
+AB: The accurate and efficient evaluation and classification of situational images is fundamental to making informed and effective decisions. However,
+    current classification approaches based on convolutional neural networks often suffer from limited generalization and robustness, particularly
+    when processing data characterized by abstract class features and pronounced spatial attributes. Additionally, the "black-box" nature of deep
+    neural network architectures poses significant challenges to their application in fields with stringent security requirements. To address these
+    limitations, this paper introduces a novel Spatially Invariant Self-Attention Capsule Network (SISA-CapsNet), designed to encode interpretable
+    spatial features for classification tasks. SISA-CapsNet employs capsules to encode spatial features from specific image regions and classifies
+    these features through a self-attention routing mechanism. Specifically, spatially invariant feature surfaces with dimensions identical to the
+    input image are generated and stacked to form feature capsules, each encoding spatial features from distinct regions. The self-attention mechanism
+    calculates coupling coefficients, clustering feature capsules into class capsules. This architecture integrates a spatially invariant feature
+    extraction structure, facilitating pixel-level encoding of regional spatial features, and leverages self-attention to effectively capture the
+    relative importance of different spatial regions for classification. Together, these two mechanisms constitute an interpretable classification
+    framework. Experimental validation on benchmark datasets and battlefield situational image datasets with pronounced spatial characteristics
+    demonstrates that the proposed method not only achieves superior classification performance but also offers interpretability closely aligned with
+    human cognitive processes. Furthermore, comparative analyses with existing visual interpretability method underscore the enhanced interpretability
+    of SISA-CapsNet.
+
+### R00297 | 2025 | Journal article | Lang: n/a
+TI: IDF-Net: Interpretable Dynamic Fusion Network for Colorectal Cancer Diagnosis Using Cross-Modal Imaging.
+AB: <b>Background/Objectives</b>: Colorectal cancer (CRC) is a leading cause of cancer deaths worldwide, underscoring the need for diagnostic tools
+    that early, accurate, and clinically interpretable. Current artificial intelligence (AI) models are predominantly unimodal and lack sufficient
+    interpretability, which restricts their clinical adoption. <b>Methods</b>: We propose IDF-Net, an interpretable dynamic fusion framework that
+    integrates endoscopy, computed tomography (CT), and histopathology using modality-specific encoders, a dual-stage adaptive gating mechanism, and
+    cross-modal attention. We conducted stratified 5-fold cross-validation and assessed interpretability using spatial heatmaps and modality
+    attribution. We also quantified the results using the intersection-over-union metric for saliency alignment. <b>Results</b>: IDF-Net achieved a
+    state-of-the-art accuracy of 0.920 (0.907-0.936) and area under the curve (AUC) of 0.991 (95% CI: 0.965-0.997), significantly outperforming
+    unimodal and static-fusion baselines (<i>p</i> < 0.05). Interpretability analysis of IDF-Net demonstrated a strong alignment between
+    Gradient-weighted Class Activation Mapping++ heatmaps and expert-annotated lesions, as well as case-specific modality contributions via SHapley
+    Additive exPlanations values. Ablation studies confirmed the contribution of each component, with dynamic routing and cross-attention fusion
+    improving AUC by 0.038 and 0.046, respectively. <b>Conclusions</b>: IDF-Net introduces a dynamically fused, multimodal diagnostic framework with
+    integrated quantitative interpretability, demonstrating superior accuracy and strong potential for clinical translation in CRC diagnosis. The
+    model's adaptive design allows it to function robustly even when CT data is unavailable, aligning with common clinical pathways while leveraging
+    additional imaging when present for comprehensive staging.
+
+### R00298 | 2026 | Unpublished | Lang: n/a
+TI: RareCapsNet: An explainable capsule networks enable robust discovery of rare cell populations from large-scale single-cell transcriptomics
+AB: <h4>ABSTRACT</h4>  In-silico analysis of single cell data (downstream analysis) seeks considerable attention to the machine learning researchers
+    in the last few years. Recent technological advances and increases in throughput capabilities open up great new chances to discover rare cell
+    types. We develop RareCapsNet, a rare cell identification technique through capsule network in large single cell RNA-seq data. RareCapsNet aiming
+    to leverage the landmark advantages of capsule networks in single cell domain, by identifying novel rare cell population through markers genes
+    explained from human-mind-friendly interpretation of lower-level (primary) capsules. We demonstrate the explainability of capsule network for
+    identifying novel markers that are act as signature of certain cell population of rare type. A comprehensive evaluation in simulated and real life
+    single cell data demonstrate the efficacy of RareCapsNet for finding out rare population in large scRNA-seq data. RareCapsNet outperforms the
+    other state-of-the-art not only in specificity and selectivity for identifying rare cell types, it can also successfully extract transcriptomic
+    signature of the cell population. We demonstrate RareCapsNet to the dataset of multiple batch, where the model can store the knowledge of one
+    batch which can be transferred to find out rare cells of other batch without training the model. <h4>Availability and Implementation</h4>
+    RareCapsNet is available at:  https://github.com/sumantaray/RareCapsNet .
+
+### R00299 | 2025 | Journal article | Lang: n/a
+TI: Advancing Medical Decision-Making with AI: A Comprehensive Exploration of the Evolution from Convolutional Neural Networks to Capsule Networks.
+AB: In this paper, we propose a literature review regarding two deep learning architectures, namely Convolutional Neural Networks (CNNs) and Capsule
+    Networks (CapsNets), applied to medical images, in order to analyze them to help in medical decision support. CNNs demonstrate their capacity in
+    the medical diagnostic field; however, their reliability decreases when there is slight spatial variability, which can affect diagnosis,
+    especially since the anatomical structure of the human body can differ from one patient to another. In contrast, CapsNets encode not only feature
+    activation but also spatial relationships, hence improving the reliability and stability of model generalization. This paper proposes a structured
+    comparison by reviewing studies published from 2018 to 2025 across major databases, including IEEE Xplore, ScienceDirect, SpringerLink, and MDPI.
+    The applications in the reviewed papers are based on the benchmark datasets BraTS, INbreast, ISIC, and COVIDx. This paper review compares the core
+    architectural principles, performance, and interpretability of both architectures. To conclude the paper, we underline the complementary roles of
+    these two architectures in medical decision-making and propose future directions toward hybrid, explainable, and computationally efficient deep
+    learning systems for real clinical environments, thereby increasing survival rates by helping prevent diseases at an early stage.
+
+### R00300 | 2026 | Journal article | Lang: n/a
+TI: EF-Gated 3D Capsule Networks with Spatially Decoupled Routing for Clinical Phenotyping of Heart Failure Subtypes in Cardiac MRI.
+AB: Addressing the challenge of geometric feature modeling for heart failure subtype classification in cardiac magnetic resonance imaging (MRI), this
+    study proposes an Ejection Fraction (EF) Gated 3D Capsule Network (EG3D-CapsNet). Traditional 3D convolutional neural networks (e.g., Res3DNet-50)
+    achieve only 46.00% (±9.75%) classification accuracy on the Automated Cardiac Diagnosis Challenge (ACDC) dataset due to parameter redundancy and
+    inability to integrate clinical indicators. The method of this study breaks through this performance bottleneck via three core innovations: (1) a
+    spatially decoupled dynamic routing mechanism that independently processes feature interactions at each anatomical location, enhancing local
+    geometric modeling capability; (2) an EF-gated attention module that achieves fine-grained alignment of imaging features and clinical indicators
+    through a learnable biomarker scaling strategy; (3) an orthogonal initialization scheme for capsule transformation matrices, improving routing
+    stability in high-dimensional feature spaces. Experiments on 150 five-class cardiac MRI cases show that EG3D-CapsNet achieves an average accuracy
+    of 65.33% (±6.53%) with a 91% reduction in parameters, representing an absolute improvement of 19.33 percentage points over the baseline model.
+    Ablation studies confirm the EF gating mechanism contributes an 18.04% accuracy gain, and visualization analysis reveals high correlation between
+    capsule activation regions and myocardial pathological features. This method provides a new paradigm for cardiac imaging-assisted diagnosis that
+    is high-precision, lightweight, and interpretable.
+
+=== END OF BATCH b006 (50 records) ===

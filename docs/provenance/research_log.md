@@ -20172,3 +20172,14 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **R52.** Two passages cite Zhang et al. 2022, checked against the PDF. `sec:rw-evaluation`: the authors note that DNA comparisons below 80% identity may not be effective; the thesis uses the same 0.80 identity and coverage level (chapter 4) but keeps each linked group within one partition. `sec:rw-positioning`: the benchmark ranked Depicter above CNNProm on A. thaliana, but the tools ran as published, trained on different data, and five benchmark authors also developed Depicter, so it does not isolate the architecture.
 - **Bibliography.** `zhu2021depicter` and `zhang2022critical`, checked against Crossref by the LiteratureCheck side chat. The volume and issue of Zhang et al. (23(2)) come from Crossref only, not from the advance-article PDF.
 - **Scope.** Text only. The thesis compiles with no undefined citations.
+
+## R-909 · 2026-12-11 · Explainability: scoping-review screening folder committed
+
+- **Request (project owner, 2026-12-11, "Sim, commite").** Commit `docs/literature_screening/capsule_explanation_validation/`, the scoping review on validating explanations drawn from capsule-network internals. Another Explainability-theme session ("Explicabilidade CapsProm") built it and left it uncommitted; no other session claimed it.
+- **Content.** 31 files, about 4.5 MB:
+  - protocol v1.0, with an empty amendment log, plus the screening configuration and the boundary cases;
+  - search log, rerun script, and raw arXiv and Europe PMC exports from 2026-12-11, with SHA-256 values in `run.json`;
+  - identification counts: 408 raw records, 404 unique after 4 duplicates, in 9 batches;
+  - the pilot workflow and an empty pilot label sheet.
+- **Checks.** No personal data, credentials or tokens; the request URLs carry no contact address.
+- **State.** Screening stopped before the owner's pilot labels; no record has been screened yet. No method, contract or run changed.

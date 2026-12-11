@@ -1,0 +1,27 @@
+[
+ {
+  "label": "Shahroudnejad 2018, arXiv (relevance path by agreement)",
+  "id": "R00006",
+  "matched_on": "doi"
+ },
+ {
+  "label": "Tawalbeh and Oramas, arXiv 2305.05349 / Neurocomputing",
+  "id": "R00123",
+  "matched_on": "title"
+ },
+ {
+  "label": "Peer 2018, arXiv (gamma-capsules)",
+  "id": "R00020",
+  "matched_on": "doi"
+ },
+ {
+  "label": "Li 2025, Sci Rep 15:13026 (SISA-CapsNet)",
+  "id": "R00296",
+  "matched_on": "doi"
+ },
+ {
+  "label": "Ray and Lall 2026, PLoS Comput Biol 22:e1013962 (RareCapsNet)",
+  "id": "R00291",
+  "matched_on": "doi"
+ }
+]

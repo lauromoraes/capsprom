@@ -1,0 +1,36 @@
+{
+ "tool": "sr-screener 1.0.0",
+ "files": [
+  {
+   "file": "arxiv.ris",
+   "format": "ris",
+   "records": 284,
+   "databases": {
+    "arXiv": 284
+   }
+  },
+  {
+   "file": "europepmc.ris",
+   "format": "ris",
+   "records": 124,
+   "databases": {
+    "Europe PMC": 124
+   }
+  }
+ ],
+ "by_database": {
+  "arXiv": 284,
+  "Europe PMC": 124
+ },
+ "raw_total": 408,
+ "unique_total": 404,
+ "duplicates_removed": 4,
+ "no_abstract": 0,
+ "overlap": {
+  "arXiv": 280,
+  "arXiv + Europe PMC": 4,
+  "Europe PMC": 120
+ },
+ "batches": 9,
+ "max_record_lines": 28
+}

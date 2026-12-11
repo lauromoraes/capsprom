@@ -1,0 +1,183 @@
+BATCH b009 -- 12 records: R00393 .. R00404
+
+### R00393 | 2018 | Unpublished | Lang: n/a
+TI: scCapsNet: a deep learning classifier with the capability of interpretable feature extraction, applicable for single cell RNA data analysis
+AB: Recently deep learning methods have been applied to process biological data and greatly pushed the development of the biological research forward.
+    However, the interpretability of the deep learning methods still needs to improve. Here for the first time, we present scCapsNet, a totally
+    interpretable deep learning model adapted from CapsNet. The scCapsNet model retains the capsule parts of CapsNet but replaces the part of
+    convolutional neural networks with several parallel fully connected neural networks. We apply scCapsNet to scRNA-seq data. The results show that
+    scCapsNet performs well as a classifier and also that the parallel fully connected neural networks function like feature extractors as we
+    supposed. The scCapsNet model provides contribution of each extracted feature to the cell type recognition. Evidences show that some extracted
+    features are nearly orthogonal to each other. After training, through analysis of the internal weights of each neural network connected inputs and
+    primary capsule, and with the information about the contribution of each extracted feature to the cell type recognition, the scCapsNet model could
+    relate gene sets from inputs to cell types. The specific gene set is responsible for the identification of its corresponding cell types but does
+    not affect the recognition of other cell types by the model. Many well-studied cell type markers are in the gene set with corresponding cell type.
+    The internal weights of neural network for those well-studied cell type markers are different for different primary capsules. The internal weights
+    of neural network connected to a primary capsule could be viewed as an embedding for genes, convert genes to real value low dimensional vectors.
+    Furthermore, we mix the RNA expression data of two cells with different cell types and then use the scCapsNet model trained with non-mixed data to
+    predict the cell types in the mixed data. Our scCapsNet model could predict cell types in a cell mixture with high accuracy.
+
+### R00394 | 2023 | Journal article | Lang: n/a
+TI: GCCN: Graph Capsule Convolutional Network for Progressive Mild Cognitive Impairment Prediction and Pathogenesis Identification Based on Imaging
+    Genetic Data.
+AB: In this study, we proposed a novel method called the graph capsule convolutional network (GCCN) to predict the progression from mild cognitive
+    impairment to dementia and identify its pathogenesis. First, we proposed a novel risk gene discovery component to indirectly target genes with
+    higher interactions with others. These risk genes and brain regions were collected as nodes to construct heterogeneous pathogenic information
+    association graphs. Second, the graph capsules were established by projecting heterogeneous pathogenic information into a set of disentangled
+    latent components. The orientation and length of capsules are representations of the format and intensity of pathogenic information. Third, graph
+    capsule convolution network was used to model the information flows among pathogenic factors and elaborates the convergence of primary capsules to
+    advanced capsules. The advanced capsule is a concept that organizes pathogenic information based on its consistency, and the synergistic effects
+    of advanced capsules directed the development of the disease. Finally, discriminative pathogenic information flows were captured by a
+    straightforward built-in interpretation mechanism, i.e., the dynamic routing mechanism, and applied to the identification of pathogenesis. GCCN
+    has been experimentally shown to be significantly advanced on public datasets. Further experiments have shown that the pathogenic factors
+    identified by GCCN are evidential and closely related to progressive mild cognitive impairment.
+
+### R00395 | 2021 | Journal article | Lang: n/a
+TI: MethylSPWNet and MethylCapsNet: Biologically Motivated Organization of DNAm Neural Networks, Inspired by Capsule Networks.
+AB: DNA methylation (DNAm) alterations have been heavily implicated in carcinogenesis and the pathophysiology of diseases through upstream regulation
+    of gene expression. DNAm deep-learning approaches are able to capture features associated with aging, cell type, and disease progression, but lack
+    incorporation of prior biological knowledge. Here, we present modular, user-friendly deep-learning methodology and software, MethylCapsNet and
+    MethylSPWNet, that group CpGs into biologically relevant capsules-such as gene promoter context, CpG island relationship, or user-defined
+    groupings-and relate them to diagnostic and prognostic outcomes. We demonstrate these models' utility on 3,897 individuals in the classification
+    of central nervous system (CNS) tumors. MethylCapsNet and MethylSPWNet provide an opportunity to increase DNAm deep-learning analyses'
+    interpretability by enabling a flexible organization of DNAm data into biologically relevant capsules.
+
+### R00396 | 2019 | Unpublished | Lang: n/a
+TI: MultiCapsNet: a interpretable deep learning classifier integrate data from multiple sources
+AB: Recent advances in experimental biology have generated huge amount of data. Due to differences present in detection targets and detection
+    mechanisms, the produced data comes with different formats and lengths. There is an urgent call for computational methods to integrate these
+    diverse data. Deep learning model is an ideal tool to cope with complex datasets, but its inherent ‘black box’ nature needs more interpretability.
+    Here, we present MultiCapsNet, a deep learning model built on CapsNet and scCapsNet. The MultiCapsNet model possesses the merits of both easier
+    data integration and higher model interpretability. In the first example, we use the labeled variant call dataset, which is originally used to
+    test the models for automating somatic variant refinement. We divide the 71 features listed in the dataset into eight groups according to data
+    source and data property. Then, the data from those eight groups with different formats and lengths are integrated by our MultiCapsNet to predict
+    the labels associated with each variant call. The performance of our MultiCapsNet matches the previous deep learning model well, given much less
+    parameters than those needed by the previous model. After training, the MultiCapsNet model provides importance scores for each data source
+    directly, while the previous deep learning model needs an extra importance determination step to do so. Despite that our MultiCapsNet model is
+    substantially different from the previous deep learning model and the source importance measuring methods are also different, the importance score
+    correlation between these two models is very high. In the second example, the prior knowledge, including information for protein-protein
+    interactions and protein-DNA interactions, is used to determine the structure of MultiCapsNet model. The single cell RNA sequence data are
+    decoupled into multiple parts according to the structure of MultiCapsNet model that has been integrated with prior knowledge, with each part
+    represents genes influenced by a transcription factor or involved in a protein-protein interaction network and then could be viewed as a data
+    source. The MultiCapsNet model could classify cells with high accuracy as well as reveal the contribution of each data source for cell type
+    recognition. The high ranked contributors are often relevant to the contributed cell type.
+
+### R00397 | 2020 | Unpublished | Lang: n/a
+TI: MethylSPWNet and MethylCapsNet: Biologically Motivated Organization of DNAm Neural Network, Inspired by Capsule Networks
+AB: DNA methylation (DNAm) alterations have been heavily implicated in carcinogenesis and the pathophysiology of diseases through upstream regulation
+    of gene expression. DNAm deep-learning approaches are able to capture features associated with aging, cell type, and disease progression, but lack
+    incorporation of prior biological knowledge. Here, we present modular, user-friendly deep learning methodology and software,  MethylCapsNet and
+    MethylSPWNet , that group CpGs into biologically relevant capsules – such as gene promoter context, CpG island relationship, or user-defined
+    groupings – and relate them to diagnostic and prognostic outcomes. We demonstrate these models’ utility on 3,897 individuals in the classification
+    of central nervous system (CNS) tumors.  MethylCapsNet and  MethylSPWNet provide an opportunity to increase DNAm deep learning analyses’
+    interpretability by enabling a flexible organization of DNAm data into biologically relevant capsules.
+
+### R00398 | 2021 | Journal article | Lang: n/a
+TI: Complexity Assessment of Chronic Pain in Elderly Knee Osteoarthritis Based on Neuroimaging Recognition Techniques.
+AB: The chronic pain of knee osteoarthritis in the elderly is investigated in detail in this paper, as well as the complexity of chronic pain
+    utilising neuroimaging recognition techniques. Chronic pain in knee osteoarthritis (KOA) has a major effect on patients' quality of life and
+    functional activities; therefore, understanding the causes of KOA pain and the analgesic advantages of different therapies is important. In recent
+    years, neuroimaging techniques have become increasingly important in basic and clinical pain research. Thanks to the application and development
+    of neuroimaging techniques in the study of chronic pain in KOA, researchers have found that chronic pain in KOA contains both injury-receptive and
+    neuropathic pain components. The neuropathic pain mechanism that causes KOA pain is complicated, and it may be produced by peripheral or central
+    sensitization, but it has not gotten enough attention in clinical practice, and there is no agreement on how to treat combination neuropathic pain
+    KOA. As a result, using neuroimaging techniques such as magnetic resonance imaging (MRI), electroencephalography (EEG), magnetoencephalography
+    (MEG), and near-infrared spectroscopy (NIRS), this review examines the changes in brain pathophysiology-related regions caused by KOA pain,
+    compares the latest results in pain assessment and prediction, and clarifies the central brain analgesic mechanistic. The capsule network model is
+    introduced in this paper from the perspective of deep learning network structure to construct an information-complete and reversible image
+    low-level feature bridge using isotropic representation, predict the corresponding capsule features from MRI voxel responses, and then, complete
+    the accurate reconstruction of simple images using inverse transformation. The proposed model improves the structural similarity index by about
+    10%, improves the reconstruction performance of low-level feature content in simple images by about 10%, and achieves feature interpretation and
+    analysis of low-level visual cortical fMRI voxels by visualising capsule features, according to the experimental results.
+
+### R00399 | 2019 | Journal article | Lang: n/a
+TI: Prenatal prediction of survival in congenital diaphragmatic hernia: An audit of postnatal outcomes.
+AB: <h4>Purpose</h4>Effective antenatal counseling in congenital diaphragmatic hernia (CDH) relies on proper measurement of prognostic indices. This
+    quality initiative audited the accuracy of prenatal imaging with postnatal outcomes at two tertiary pediatric referral
+    centers.<h4>Methods</h4>Prenatal lung-head ratio (LHR) and total fetal lung volume (TFLV) for CDH patients treated between 2006 and 2017 were
+    retrieved. Study inclusion required at least one LHR or TFLV measurement between 24 and 32 weeks gestational age. Postnatal outcomes [mortality,
+    extracorporeal life support (ECLS) need, patch repair, persistent pulmonary hypertension, oxygen requirement at 28 days] were abstracted from the
+    Canadian Pediatric Surgery Network (CAPSNet) database and local chart review. Univariate and descriptive analyses were
+    conducted.<h4>Results</h4>Eighty-two of 121 eligible CDH patients (68%) were included. Overall mortality, ECLS rates, and patch repair were 33%,
+    12.5%, and 45%, respectively. Lower LHR values correlated with increased rates of each outcome and persisted despite multiple measurements. Values
+    obtained were higher than those in published schemata. LHR values >45% were most associated with survival, avoidance of ECLS, and primary repair.
+    TFLV values only correlated with mortality and patch repair.<h4>Conclusions</h4>This audit confirms that LHR and TFLV values predict CDH outcomes.
+    However, absolute values obtained require careful interpretation and internal review.<h4>Level of evidence</h4>IV.
+
+### R00400 | 2021 | Journal article | Lang: n/a
+TI: Application of deep learning upon spinal radiographs to predict progression in adolescent idiopathic scoliosis at first clinic visit.
+AB: <h4>Background</h4>Prediction of curve progression risk in adolescent idiopathic scoliosis (AIS) remains elusive. Prior studies have revealed the
+    potential for three-dimensional (3D) morphological parameters to prognosticate progression, but these require specialized biplanar imaging
+    equipment and labor-intensive software reconstruction. This study aimed to formulate a deep learning model with standing posteroanterior (PA)
+    X-rays at first clinic visit to differentiate between progressive (P) and non-progressive (NP) curves.<h4>Methods</h4>For this retrospective
+    cohort study, we identified patients presenting with AIS between October 2015 to April 2020 at our tertiary referral centre. Patients with mild
+    curvatures (11 - 30<sup>o</sup>) who were skeletally immature (Risser sign of ≤2) were recruited. Patients receiving biplanar X-ray radiographs
+    (EOS™) were divided between a training-cross-validation cohort (328 patients) and independent testing cohort (110 patients). Another 52 patients
+    receiving standard PA spinal X-rays were recruited for cross-platform validation. Following 3D reconstruction, we designated the major curve apex
+    upon PA X-rays as the region of interest (ROI) for machine learning. A self-attentive capsule network was constructed to differentiate between
+    curves manifesting P and NP trajectories. A two-stage transfer learning strategy was introduced to pre-train and fine-tune the model. Model
+    performance (accuracy, sensitivity, specificity) was compared to that of traditional convolutional neural networks (CNNs) and a clinical
+    parameter-based logistic regression model.<h4>Findings</h4>3D reconstruction identified that apical rotation of the major curve and torsion were
+    significantly different between P and NP curve trajectories. Our predictive model utilizing an ROI centered on the major curve apex achieved an
+    accuracy of 76.6%, a sensitivity of 75.2% and a specificity of 80.2% upon independent testing. Cross-platform performance upon standard standing
+    PA X-rays yielded an accuracy of 77.1%, a sensitivity of 73.5% and a specificity of 81.0%. Errors in prediction occurred when the degree of apical
+    rotation / torsion was discrepant from that of the subsequent curve trajectory but could be rectified by considering serial X-rays. Performance
+    was superior to that of traditional CNNs as well as clinical parameter-based regression models.<h4>Interpretation</h4>This is the first report of
+    automated prediction of AIS curve progression based on radiomics and deep learning, towards directing treatment strategy at first visit. Patients
+    predicted to be at-risk of progression may be counselled to receive early bracing with enforcement of treatment compliance. Over-treatment may be
+    avoided in curves deemed to be non-progressive. Results need to be consolidated in larger sample populations of different
+    ethnicities.<h4>Funding</h4>The Society for the Relief of Disabled Children (SRDC)<i>.</i>
+
+### R00401 | 2010 | Journal article | Lang: n/a
+TI: Direct visualization by cryo-EM of the mycobacterial capsular layer: a labile structure containing ESX-1-secreted proteins.
+AB: The cell envelope of mycobacteria, a group of Gram positive bacteria, is composed of a plasma membrane and a Gram-negative-like outer membrane
+    containing mycolic acids. In addition, the surface of the mycobacteria is coated with an ill-characterized layer of extractable, non-covalently
+    linked glycans, lipids and proteins, collectively known as the capsule, whose occurrence is a matter of debate. By using plunge freezing
+    cryo-electron microscopy technique, we were able to show that pathogenic mycobacteria produce a thick capsule, only present when the cells were
+    grown under unperturbed conditions and easily removed by mild detergents. This detergent-labile capsule layer contains arabinomannan, alpha-glucan
+    and oligomannosyl-capped glycolipids. Further immunogenic and proteomic analyses revealed that Mycobacterium marinum capsule contains high amounts
+    of proteins that are secreted via the ESX-1 pathway. Finally, cell infection experiments demonstrated the importance of the capsule for binding to
+    cells and dampening of pro-inflammatory cytokine response. Together, these results show a direct visualization of the mycobacterial capsular layer
+    as a labile structure that contains ESX-1-secreted proteins.
+
+### R00402 | 2009 | Journal article | Lang: n/a
+TI: A cortical framework for invariant object categorization and recognition.
+AB: In this paper we present a new model for invariant object categorization and recognition. It is based on explicit multi-scale features: lines,
+    edges and keypoints are extracted from responses of simple, complex and end-stopped cells in cortical area V1, and keypoints are used to construct
+    saliency maps for Focus-of-Attention. The model is a functional but dichotomous one, because keypoints are employed to model the "where" data
+    stream, with dynamic routing of features from V1 to higher areas to obtain translation, rotation and size invariance, whereas lines and edges are
+    employed in the "what" stream for object categorization and recognition. Furthermore, both the "where" and "what" pathways are dynamic in that
+    information at coarse scales is employed first, after which information at progressively finer scales is added in order to refine the processes,
+    i.e., both the dynamic feature routing and the categorization level. The construction of group and object templates, which are thought to be
+    available in the prefrontal cortex with "what" and "where" components in PF46d and PF46v, is also illustrated. The model was tested in the
+    framework of an integrated and biologically plausible architecture.
+
+### R00403 | 2012 | Journal article | Lang: n/a
+TI: Switching neuronal inputs by differential modulations of gamma-band phase-coherence.
+AB: Receptive fields (RFs) of cortical sensory neurons increase in size along consecutive processing stages. When multiple stimuli are present in a
+    large visual RF, a neuron typically responds to an attended stimulus as if only that stimulus were present. However, the mechanism by which a
+    neuron selectively responds to a subset of its inputs while discarding all others is unknown. Here, we show that neurons can switch between
+    subsets of their afferent inputs by highly specific modulations of interareal gamma-band phase-coherence (PC). We measured local field potentials,
+    single- and multi-unit activity in two male macaque monkeys (Macaca mulatta) performing an attention task. Two small stimuli were placed on a
+    screen; the stimuli were driving separate local V1 populations, while both were driving the same local V4 population. In each trial, we cued one
+    of the two stimuli to be attended. We found that gamma-band PC of the local V4 population with multiple subpopulations of its V1 input was
+    differentially modulated. It was high with the input subpopulation representing the attended stimulus, while simultaneously it was very low
+    between the same V4 population and the other input-providing subpopulation representing the irrelevant stimulus. These differential modulations,
+    which depend on stimulus relevance, were also found in the locking of spikes from V4 neurons to the gamma-band oscillations of the V1 input
+    subpopulations. This rapid, highly specific interareal locking provides neurons with a powerful dynamic routing mechanism to select and process
+    only the currently relevant signals.
+
+### R00404 | 1993 | Journal article | Lang: n/a
+TI: A neurobiological model of visual attention and invariant pattern recognition based on dynamic routing of information.
+AB: We present a biologically plausible model of an attentional mechanism for forming position- and scale-invariant representations of objects in the
+    visual world. The model relies on a set of control neurons to dynamically modify the synaptic strengths of intracortical connections so that
+    information from a windowed region of primary visual cortex (V1) is selectively routed to higher cortical areas. Local spatial relationships
+    (i.e., topography) within the attentional window are preserved as information is routed through the cortex. This enables attended objects to be
+    represented in higher cortical areas within an object-centered reference frame that is position and scale invariant. We hypothesize that the
+    pulvinar may provide the control signals for routing information through the cortex. The dynamics of the control neurons are governed by simple
+    differential equations that could be realized by neurobiologically plausible circuits. In preattentive mode, the control neurons receive their
+    input from a low-level "saliency map" representing potentially interesting regions of a scene. During the pattern recognition phase, control
+    neurons are driven by the interaction between top-down (memory) and bottom-up (retinal input) sources. The model respects key neurophysiological,
+    neuroanatomical, and psychophysical data relating to attention, and it makes a variety of experimentally testable predictions.
+
+=== END OF BATCH b009 (12 records) ===

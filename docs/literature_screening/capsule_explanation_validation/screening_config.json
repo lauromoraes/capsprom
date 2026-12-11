@@ -1,0 +1,40 @@
+{
+  "review_title": "Validation of explanations from capsule-network internals (scoping)",
+  "exclusion_codes": [
+    {"code": "E1", "short": "publication type", "label": "Publication type (editorial, comment, erratum, tutorial without original analysis, patent, thesis, conference abstract without paper, review or survey)"},
+    {"code": "E2", "short": "not capsule network", "label": "Not a capsule network ('capsule' in another sense, or no capsule model)"},
+    {"code": "E3", "short": "no capsule-internal explanation", "label": "Capsule network used without any explanation, interpretation or analysis of capsule internals"},
+    {"code": "E9", "short": "other", "label": "Other (explained)"}
+  ],
+  "core_criteria": ["capsule network (vector or matrix capsules with routing)", "explanation or interpretation from capsule internals (routing/coupling coefficients, lengths/norms, poses, routing masks)"],
+  "personas": {
+    "A": "You are REVIEWER A, a machine-learning researcher with expertise in capsule networks and routing algorithms.",
+    "B": "You are REVIEWER B, a scoping-review methodologist experienced in explainable-AI evaluation (sanity checks, faithfulness, attribution methods)."
+  },
+  "conflict_policy": "adjudicate",
+  "qc": {
+    "near_miss": {
+      "capsule": ["\\bcapsule", "\\bcapsnet", "dynamic routing", "\\bEM routing", "routing[- ]by[- ]agreement"],
+      "explanation": ["interpretab", "explainab", "explanation", "\\bXAI\\b", "attribution", "saliency", "relevance", "visuali[sz]", "coupling coefficient", "routing (coefficient|weight)", "part[- ]whole", "parse[- ]tree", "transparen"]
+    },
+    "random_exclusion_sample": 100,
+    "random_seed": 2026,
+    "policy": "advance"
+  },
+  "seeds": [
+    {"label": "Shahroudnejad 2018, arXiv (relevance path by agreement)", "doi": "10.48550/arXiv.1802.10204", "pmid": "", "title": "Improved Explainability of Capsule Networks: Relevance Path by Agreement"},
+    {"label": "Tawalbeh and Oramas, arXiv 2305.05349 / Neurocomputing", "doi": "10.48550/arXiv.2305.05349", "pmid": "", "title": "Towards the Characterization of Representations Learned via Capsule-based Network Architectures"},
+    {"label": "Peer 2018, arXiv (gamma-capsules)", "doi": "10.48550/arXiv.1812.09707", "pmid": "", "title": "Increasing the adversarial robustness and explainability of capsule networks with gamma-capsules"},
+    {"label": "Li 2025, Sci Rep 15:13026 (SISA-CapsNet)", "doi": "10.1038/s41598-025-96903-w", "pmid": "40234510", "title": "Interpretable capsule networks via self attention routing on spatially invariant feature surfaces"},
+    {"label": "Ray and Lall 2026, PLoS Comput Biol 22:e1013962 (RareCapsNet)", "doi": "10.1371/journal.pcbi.1013962", "pmid": "", "title": "RareCapsNet: An explainable capsule network enables robust discovery of rare cell populations from large-scale single-cell transcriptomics"}
+  ],
+  "languages_allowed": ["English"],
+  "models": {"A": "sonnet", "B": "sonnet", "ADJ": "sonnet", "QC": "sonnet", "FTA": "sonnet", "FTB": "sonnet", "FTADJ": "sonnet"},
+  "model_labels": {
+    "A": "[TO COMPLETE]", "B": "[TO COMPLETE]", "ADJ": "[TO COMPLETE]", "QC": "[TO COMPLETE]",
+    "FTA": "[TO COMPLETE]", "FTB": "[TO COMPLETE]", "FTADJ": "[TO COMPLETE]"
+  },
+  "agent_type": "academic-research-skills:screening_reviewer_agent",
+  "batching": {"max_records": 50, "max_chars": 90000, "wrap": 150},
+  "dedup": {"doi_title_guard": true}
+}

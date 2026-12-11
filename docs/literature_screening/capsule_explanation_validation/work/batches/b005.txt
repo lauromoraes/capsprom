@@ -1,0 +1,714 @@
+BATCH b005 -- 50 records: R00201 .. R00250
+
+### R00201 | 2025 | Unpublished | Lang: n/a
+TI: Domain-Partitioned Hybrid RAG for Legal Reasoning: Toward Modular and Explainable Legal AI for India
+AB: Legal research in India involves navigating long and heterogeneous documents spanning statutes, constitutional provisions, penal codes, and
+    judicial precedents, where purely keyword-based or embedding-only retrieval systems often fail to support structured legal reasoning. Recent
+    retrieval augmented generation (RAG) approaches improve grounding but struggle with multi-hop reasoning, citation chaining, and cross-domain
+    dependencies inherent to legal texts. We propose a domain partitioned hybrid RAG and Knowledge Graph architecture designed specifically for Indian
+    legal research. The system integrates three specialized RAG pipelines covering Supreme Court case law, statutory and constitutional texts, and the
+    Indian Penal Code, each optimized for domain specific retrieval. To enable relational reasoning beyond semantic similarity, we construct a Neo4j
+    based Legal Knowledge Graph capturing structured relationships among cases, statutes, IPC sections, judges, and citations. An LLM driven agentic
+    orchestrator dynamically routes queries across retrieval modules and the knowledge graph, fusing evidence into grounded and citation aware
+    responses. We evaluate the system using a 40 question synthetic legal question answer benchmark curated from authoritative Indian legal sources
+    and assessed via an LLM as a Judge framework. Results show that the hybrid architecture achieves a 70 percent pass rate, substantially
+    outperforming a RAG only baseline at 37.5 percent, with marked improvements in completeness and legal reasoning quality. These findings
+    demonstrate that combining domain partitioned retrieval with structured relational knowledge provides a scalable and interpretable foundation for
+    advanced legal AI systems in the Indian judicial context.
+
+### R00202 | 2025 | Unpublished | Lang: n/a
+TI: YOLO-Master: MOE-Accelerated with Specialized Transformers for Enhanced Real-time Detection
+AB: Existing Real-Time Object Detection (RTOD) methods commonly adopt YOLO-like architectures for their favorable trade-off between accuracy and
+    speed. However, these models rely on static dense computation that applies uniform processing to all inputs, misallocating representational
+    capacity and computational resources such as over-allocating on trivial scenes while under-serving complex ones. This mismatch results in both
+    computational redundancy and suboptimal detection performance. To overcome this limitation, we propose YOLO-Master, a novel YOLO-like framework
+    that introduces instance-conditional adaptive computation for RTOD. This is achieved through a Efficient Sparse Mixture-of-Experts (ES-MoE) block
+    that dynamically allocates computational resources to each input according to its scene complexity. At its core, a lightweight dynamic routing
+    network guides expert specialization during training through a diversity enhancing objective, encouraging complementary expertise among experts.
+    Additionally, the routing network adaptively learns to activate only the most relevant experts, thereby improving detection performance while
+    minimizing computational overhead during inference. Comprehensive experiments on five large-scale benchmarks demonstrate the superiority of
+    YOLO-Master. On MS COCO, our model achieves 42.4% AP with 1.62ms latency, outperforming YOLOv13-N by +0.8% mAP and 17.8% faster inference.
+    Notably, the gains are most pronounced on challenging dense scenes, while the model preserves efficiency on typical inputs and maintains real-time
+    inference speed. Code will be available.
+
+### R00203 | 2026 | Unpublished | Lang: n/a
+TI: Addressing Overthinking in Large Vision-Language Models via Gated Perception-Reasoning Optimization
+AB: Large Vision-Language Models (LVLMs) have exhibited strong reasoning capabilities through chain-of-thought mechanisms that generate step-by-step
+    rationales. However, such slow-thinking approaches often lead to overthinking, where models produce excessively verbose responses even for simple
+    queries, resulting in test-time inefficiency and even degraded accuracy. Prior work has attempted to mitigate this issue via adaptive reasoning
+    strategies, but these methods largely overlook a fundamental bottleneck: visual perception failures. We argue that stable reasoning critically
+    depends on low-level visual grounding, and that reasoning errors often originate from imperfect perception rather than insufficient deliberation.
+    To address this limitation, we propose Gated Perception-Reasoning Optimization (GPRO), a meta-reasoning controller that dynamically routes
+    computation among three decision paths at each generation step: a lightweight fast path, a slow perception path for re-examining visual inputs,
+    and a slow reasoning path for internal self-reflection. To learn this distinction, we derive large-scale failure attribution supervision from
+    approximately 790k samples, using teacher models to distinguish perceptual hallucinations from reasoning errors. We then train the controller with
+    multi-objective reinforcement learning to optimize the trade-off between task accuracy and computational cost under uncertainty. Experiments on
+    five benchmarks demonstrate that GPRO substantially improves both accuracy and efficiency, outperforming recent slow-thinking methods while
+    generating significantly shorter responses.
+
+### R00204 | 2026 | Unpublished | Lang: n/a
+TI: Router-Suggest: Dynamic Routing for Multimodal Auto-Completion in Visually-Grounded Dialogs
+AB: Real-time multimodal auto-completion is essential for digital assistants, chatbots, design tools, and healthcare consultations, where user inputs
+    rely on shared visual context. We introduce Multimodal Auto-Completion (MAC), a task that predicts upcoming characters in live chats using
+    partially typed text and visual cues. Unlike traditional text-only auto-completion (TAC), MAC grounds predictions in multimodal context to better
+    capture user intent. To enable this task, we adapt MMDialog and ImageChat to create benchmark datasets. We evaluate leading vision-language models
+    (VLMs) against strong textual baselines, highlighting trade-offs in accuracy and efficiency. We present Router-Suggest, a router framework that
+    dynamically selects between textual models and VLMs based on dialog context, along with a lightweight variant for resource-constrained
+    environments. Router-Suggest achieves a 2.3x to 10x speedup over the best-performing VLM. A user study shows that VLMs significantly excel over
+    textual models on user satisfaction, notably saving user typing effort and improving the quality of completions in multi-turn conversations. These
+    findings underscore the need for multimodal context in auto-completions, leading to smarter, user-aware assistants.
+
+### R00205 | 2026 | Unpublished | Lang: n/a
+TI: Transformer based Multi-task Fusion Network for Food Spoilage Detection and Shelf life Forecasting
+AB: Food wastage is one of the critical challenges in the agricultural supply chain, and accurate and effective spoilage detection can help to reduce
+    it. Further, it is highly important to forecast the spoilage information. This aids the longevity of the supply chain management in the
+    agriculture field. This motivated us to propose fusion based architectures by combining CNN with LSTM and DeiT transformer for the following
+    multi-tasks simultaneously: (i) vegetable classification, (ii) food spoilage detection, and (iii) shelf life forecasting. We developed a dataset
+    by capturing images of vegetables from their fresh state until they were completely spoiled. From the experimental analysis it is concluded that
+    the proposed fusion architectures CNN+CNN-LSTM and CNN+DeiT Transformer outperformed several deep learning models such as CNN, VGG16, ResNet50,
+    Capsule Networks, and DeiT Transformers. Overall, CNN + DeiT Transformer yielded F1-score of 0.98 and 0.61 in vegetable classification and
+    spoilage detection respectively and mean squared error (MSE) and symmetric mean absolute percentage error (SMAPE) of 3.58, and 41.66% respectively
+    in spoilage forecasting. Further, the reliability of the fusion models was validated on noisy images and integrated with LIME to visualize the
+    model decisions.
+
+### R00206 | 2026 | Unpublished | Lang: n/a
+TI: GRIP: Algorithm-Agnostic Machine Unlearning for Mixture-of-Experts via Geometric Router Constraints
+AB: Machine unlearning in Mixture-of-Experts (MoE) large language models presents a critical yet under-explored challenge. Current unlearning methods
+    applied to MoE architectures often exploit dynamic routing as an optimization shortcut: rather than genuinely erasing knowledge from expert
+    parameters, they manipulate routers to redirect queries away from the originally assigned experts. This not only causes severe utility degradation
+    but also leaves hazardous knowledge intact. Consequently, adversaries can bypass the router to recover sensitive information directly from dormant
+    experts. In this study, we propose Geometric Routing Invariance Preservation (GRIP), an algorithm-agnostic framework that resolves these failure
+    modes by enforcing hard geometric constraints on router updates. By projecting router gradient updates into the null space of the retain set's
+    routing matrix, GRIP suppresses routing manipulation without freezing the router entirely, thereby directing the unlearning pressure into the
+    expert parameters themselves across all relevant experts. GRIP offers two complementary variants: training-time stochastic projection and a
+    post-training closed-form analytical correction. Extensive experiments on two MoE models across hazardous knowledge removal and copyright
+    unlearning benchmarks demonstrate that GRIP restores routing stability from 0.21 to >0.94, improves retain accuracy by up to 89%, and reduces
+    white-box adversarial knowledge recovery from 11% to just 3% while in line with dense-architecture unlearning under black-box prompt attack,
+    establishing geometric constraints as a principled solution for genuine unlearning in sparse MoE architectures.
+
+### R00207 | 2026 | Unpublished | Lang: n/a
+TI: PISHYAR: A Socially Intelligent Smart Cane for Indoor Social Navigation and Multimodal Human-Robot Interaction for Visually Impaired People
+AB: This paper presents PISHYAR, a socially intelligent smart cane designed by our group to combine socially aware navigation with multimodal human-AI
+    interaction to support both physical mobility and interactive assistance. The system consists of two components: (1) a social navigation framework
+    implemented on a Raspberry Pi 5 that integrates real-time RGB-D perception using an OAK-D Lite camera, YOLOv8-based object detection,
+    COMPOSER-based collective activity recognition, D* Lite dynamic path planning, and haptic feedback via vibration motors for tasks such as locating
+    a vacant seat; and (2) an agentic multimodal LLM-VLM interaction framework that integrates speech recognition, vision language models, large
+    language models, and text-to-speech, with dynamic routing between voice-only and vision-only modes to enable natural voice-based communication,
+    scene description, and object localization from visual input. The system is evaluated through a combination of simulation-based tests, real-world
+    field experiments, and user-centered studies. Results from simulated and real indoor environments demonstrate reliable obstacle avoidance and
+    socially compliant navigation, achieving an overall system accuracy of approximately 80% under different social conditions. Group activity
+    recognition further shows robust performance across diverse crowd scenarios. In addition, a preliminary exploratory user study with eight visually
+    impaired and low-vision participants evaluates the agentic interaction framework through structured tasks and a UTAUT-based questionnaire reveals
+    high acceptance and positive perceptions of usability, trust, and perceived sociability during our experiments. The results highlight the
+    potential of PISHYAR as a multimodal assistive mobility aid that extends beyond navigation to provide socially interactive support for such users.
+
+### R00208 | 2026 | Unpublished | Lang: n/a
+TI: CARL-CXR: Continual Adapter-Based Routing for Task-Unknown Chest Radiograph Classification
+AB: Clinical deployment of chest radiograph classifiers requires models that can be updated as new datasets become available without retraining on
+    previously observed data or degrading validated performance. We study a task-incremental continual learning setting for chest radiograph
+    classification under task-unknown inference, where heterogeneous chest X-ray datasets arrive sequentially and task identity is unavailable at
+    deployment time. We propose CARL-CXR, a continual adapter-based routing framework that maintains a fixed high-capacity backbone while
+    incrementally introducing lightweight task-specific adapters and classifier heads. A latent task selector operates on adapter-conditioned features
+    to dynamically route each input to the most relevant task pathway, leveraging compact task prototypes and feature-level experience replay to
+    preserve task identity across sequential updates without storing raw images. Experiments on MIMIC-CXR and CheXpert two large-scale datasets with
+    distinct patient populations, imaging devices, and annotation pipelines demonstrate that CARL-CXR achieves minimal catastrophic forgetting (0.012
+    AUROC drop), representing a 6X and 11X reduction over established continual learning baselines LwF and EWC respectively, while maintaining
+    competitive diagnostic performance (AUROC 0.74). Under task unknown deployment, CARL-CXR outperforms joint training by 12.5 points in routing
+    accuracy (75.0% vs. 62.5%): unlike LwF and EWC, which require explicit task identifiers at inference and provide no routing mechanism.
+
+### R00209 | 2026 | Unpublished | Lang: n/a
+TI: CoLoGen: Progressive Learning of Concept-Localization Duality for Unified Image Generation
+AB: Unified conditional image generation remains difficult because different tasks depend on fundamentally different internal representations. Some
+    require conceptual understanding for semantic synthesis, while others rely on localization cues for spatial precision. Forcing these heterogeneous
+    tasks to share a single representation leads to concept-localization representational conflict. To address this issue, we propose CoLoGen, a
+    unified diffusion framework that progressively learns and reconciles this concept-localization duality. CoLoGen uses a staged curriculum that
+    first builds core conceptual and localization abilities, then adapts them to diverse visual conditions, and finally refines their synergy for
+    complex instruction-driven tasks. Central to this process is the Progressive Representation Weaving (PRW) module, which dynamically routes
+    features to specialized experts and stably integrates their outputs across stages. Experiments on editing, controllable generation, and customized
+    generation show that CoLoGen achieves competitive or superior performance, offering a principled representational perspective for unified image
+    generation.
+
+### R00210 | 2026 | Unpublished | Lang: n/a
+TI: ODAR: Principled Adaptive Routing for LLM Reasoning via Active Inference
+AB: The paradigm of large language model (LLM) reasoning is shifting from parameter scaling to test-time compute scaling, yet many existing approaches
+    still rely on uniform brute-force sampling (for example, fixed best-of-N or self-consistency) that is costly, hard to attribute, and can trigger
+    overthinking with diminishing returns. We propose ODAR-Expert, an adaptive routing framework that optimizes the accuracy-efficiency trade-off via
+    principled resource allocation. ODAR uses a difficulty estimator grounded in amortized active inference to dynamically route queries between a
+    heuristic Fast Agent and a deliberative Slow Agent. We further introduce a free-energy-principled, risk-sensitive fusion mechanism that selects
+    answers by minimizing a variational free energy objective, balancing log-likelihood with epistemic uncertainty (varentropy) as a principled
+    alternative to ad hoc voting over heterogeneous candidates. Extensive evaluation across 23 benchmarks shows strong and consistent gains, including
+    98.2% accuracy on MATH and 54.8% on Humanity's Last Exam (HLE), while improving the compute-accuracy frontier under compute-matched settings. We
+    also validate reproducibility on a fully open-source stack (Llama 4 + DeepSeek), where ODAR surpasses homogeneous sampling strategies while
+    reducing computational costs by 82%. Overall, our results suggest that thinking-optimal scaling requires adaptive resource allocation with
+    free-energy-based decision-making rather than simply increasing test-time compute.
+
+### R00211 | 2026 | Unpublished | Lang: n/a
+TI: Crab$^{+}$: A Scalable and Unified Audio-Visual Scene Understanding Model with Explicit Cooperation
+AB: Developing Audio-Visual Large Language Models (AV-LLMs) for unified scene understanding is pivotal in multimodal intelligence. While instruction
+    tuning enables pre-trained models with multi-task abilities, we observe that conventional multi-task unification methods often suffer from severe
+    negative transfer, where nearly 55% of tasks degrade compared to single-task training. We attribute this phenomenon to audio-visual task
+    heterogeneity, characterized by disparate task granularity and divergent capability demands, which lead to negative interference under joint
+    training. To tackle this, we present Crab$^{+}$, a scalable and unified audio-visual scene understanding model that addresses task heterogeneity
+    through explicit cooperation from both data and model perspectives. On the data side, we introduce AV-UIE v2, a comprehensive Audio-Visual Unified
+    Instruction-tuning dataset with Explicit reasoning processes. It contains approximately 222K samples spanning 17 datasets and 7 tasks, enabling
+    the model to capture cross-task relationships at different levels of granularity. On the model side, we design a unified interface to align
+    heterogeneous task formulations, and propose Interaction-aware LoRA (I-LoRA), which explicitly models inter-task relationships via dynamic routing
+    to coordinate distinct audio-visual interaction patterns, mitigating parameter interference. Extensive experiments show Crab$^{+}$ covers broader
+    tasks than existing unified models while outperforming specialized models on various benchmarks. We successfully reverse the negative transfer
+    trend, achieving positive transfer where multi-task learning surpasses single-task baselines in nearly 88% of tasks. These results hold across
+    diverse AV-LLM paradigms and are validated through in-depth visualization, positioning Crab$^{+}$ as a robust step towards holistic audio-visual
+    scene understanding.
+
+### R00212 | 2026 | Unpublished | Lang: n/a
+TI: Act, Think or Abstain: Complexity-Aware Adaptive Inference for Vision-Language-Action Models
+AB: Current research on Vision-Language-Action (VLA) models predominantly focuses on enhancing generalization through reasoning techniques. While
+    effective, these improvements increase computational complexity and inference latency. Furthermore, these mechanisms are typically applied
+    indiscriminately, wasting resources on trivial tasks while failing to provide the uncertainty estimation necessary to prevent catastrophic failure
+    on out-of-distribution scenarios. Inspired by human cognition, we propose an adaptive framework that dynamically routes VLA execution based on the
+    complexity of the perceived state. Our approach transforms the VLA's vision-language backbone into an active detection tool by projecting latent
+    embeddings into a set of parametric and non-parametric estimators. This allows the system to execute known tasks immediately (Act), reason about
+    ambiguous scenarios (Think), and preemptively halt execution when encountering physical or semantic anomalies (Abstain). We find that a Gaussian
+    Mixture Model fitted to fused vision-language embeddings provides the most reliable task-complexity signal, combining visual novelty with
+    instruction context and cross-modal compatibility. Evaluated on the LIBERO and LIBERO-PRO benchmarks as well as on a real robot, our fused
+    configuration achieves up to 87.5% F1-score across two VLA backbones (SmolVLA and $π_0$), retains 83% with as little as 5% of training data, and
+    surpasses state-of-the-art failure detectors.
+
+### R00213 | 2026 | Unpublished | Lang: n/a
+TI: Critic in the Loop: A Tri-System VLA Framework for Robust Long-Horizon Manipulation
+AB: Balancing high-level semantic reasoning with low-level reactive control remains a core challenge in visual robotic manipulation. While
+    Vision-Language Models (VLMs) excel at cognitive planning, their inference latency precludes real-time execution. Conversely, fast
+    Vision-Language-Action (VLA) models often lack the semantic depth required for complex, long-horizon tasks. To bridge this gap, we introduce
+    Critic in the Loop, an adaptive hierarchical framework driven by dynamic VLM-Expert scheduling. At its core is a bionic Tri-System architecture
+    comprising a VLM brain for global reasoning, a VLA cerebellum for reactive execution, and a lightweight visual Critic. By continuously monitoring
+    the workspace, the Critic dynamically routes control authority. It sustains rapid closed-loop execution via the VLA for routine subtasks, and
+    adaptively triggers the VLM for replanning upon detecting execution anomalies such as task stagnation or failures. Furthermore, our architecture
+    seamlessly integrates human-inspired rules to intuitively break infinite retry loops. This visually-grounded scheduling minimizes expensive VLM
+    queries, while substantially enhancing system robustness and autonomy in out-of-distribution (OOD) scenarios. Comprehensive experiments on
+    challenging, long-horizon manipulation benchmarks reveal that our approach achieves state-of-the-art performance.
+
+### R00214 | 2026 | Unpublished | Lang: n/a
+TI: MoE-ACT: Scaling Multi-Task Bimanual Manipulation with Sparse Task-Conditioned Mixture-of-Experts Transformers
+AB: Developing a unified policy for multi-task robotic manipulation remains challenging due to policy degradation from task interference and negative
+    transfer. In this work, we propose Mixture-of-Experts-Enhanced Action Chunking Transformer (MoE-ACT), a parameter-efficient multi-task visuomotor
+    framework tailored for bimanual manipulation. MoE-ACT incorporates sparse MoE layers into the ACT encoder, dynamically routing image tokens to
+    selected experts based on task context, visual observations, and proprioceptive states. Furthermore, the framework incorporates task-conditioned
+    Feature-wise Linear Modulation (FiLM) in the action decoder alongside multi-scale cross-attention, ensuring precise task grounding and capturing
+    fine-grained spatial cues. Extensive evaluations on the RoboTwin 2.0 benchmark across 16 challenging bimanual tasks demonstrate that MoE-ACT
+    achieves an average success rate of 62.0%, outperforming standard ACT by 17.4 percentage points. Crucially, with only 195M activated parameters,
+    MoE-ACT surpasses the 16-fold larger foundation model $π$0 (3.24B) by 5.1 percentage points, exhibiting substantial gains in parameter efficiency
+    and deployment feasibility. Real-robot dual-arm experiments consistently confirm its superior multi-task execution capabilities. Our open-source
+    project page can be found at https://j3k7.github.io/MoE-ACT/.
+
+### R00215 | 2026 | Unpublished | Lang: n/a
+TI: LLM-Powered Flood Depth Estimation from Social Media Imagery: A Vision-Language Model Framework with Mechanistic Interpretability for
+    Transportation Resilience
+AB: Urban flooding poses an escalating threat to transportation network continuity, yet no operational system currently provides real-time,
+    street-level flood depth information at the centimeter resolution required for dynamic routing, electric vehicle (EV) safety, and autonomous
+    vehicle (AV) operations. This study presents FloodLlama, a fine-tuned open-source vision-language model (VLM) for continuous flood depth
+    estimation from single street-level images, supported by a multimodal sensing pipeline using TikTok data. A synthetic dataset of approximately
+    190000 images was generated, covering seven vehicle types, four weather conditions, and 41 depth levels (0-40 cm at 1 cm resolution). Progressive
+    curriculum training enabled coarse-to-fine learning, while LLaMA 3.2-11B Vision was fine-tuned using QLoRA. Evaluation across 34797 trials reveals
+    a depth-dependent prompt effect: simple prompts perform better for shallow flooding, whereas chain-of-thought (CoT) reasoning improves performance
+    at greater depths. FloodLlama achieves a mean absolute error (MAE) below 0.97 cm and Acc@5cm above 93.7% for deep flooding, exceeding 96.8% for
+    shallow depths. A five-phase mechanistic interpretability framework identifies layer L23 as the critical depth-encoding transition and enables
+    selective fine-tuning that reduces trainable parameters by 76-80% while maintaining accuracy. The Tier 3 configuration achieves 98.62% accuracy on
+    real-world data and shows strong robustness under visual occlusion. A TikTok-based data pipeline, validated on 676 annotated flood frames from
+    Detroit, demonstrates the feasibility of real-time, crowd-sourced flood sensing. The proposed framework provides a scalable, infrastructure-free
+    solution with direct implications for EV safety, AV deployment, and resilient transportation management.
+
+### R00216 | 2026 | Unpublished | Lang: n/a
+TI: IBCapsNet: Information Bottleneck Capsule Network for Noise-Robust Representation Learning
+AB: Capsule networks (CapsNets) are superior at modeling hierarchical spatial relationships but suffer from two critical limitations: high
+    computational cost due to iterative dynamic routing and poor robustness under input corruptions. To address these issues, we propose IBCapsNet, a
+    novel capsule architecture grounded in the Information Bottleneck (IB) principle. Instead of iterative routing, IBCapsNet employs a one-pass
+    variational aggregation mechanism, where primary capsules are first compressed into a global context representation and then processed by
+    class-specific variational autoencoders (VAEs) to infer latent capsules regularized by the KL divergence. This design enables efficient inference
+    while inherently filtering out noise. Experiments on MNIST, Fashion-MNIST, SVHN and CIFAR-10 show that IBCapsNet matches CapsNet in clean-data
+    accuracy (achieving 99.41% on MNIST and 92.01% on SVHN), yet significantly outperforms it under four types of synthetic noise - demonstrating
+    average improvements of +17.10% and +14.54% for clamped additive and multiplicative noise, respectively. Moreover, IBCapsNet achieves 2.54x faster
+    training and 3.64x higher inference throughput compared to CapsNet, while reducing model parameters by 4.66%. Our work bridges
+    information-theoretic representation learning with capsule networks, offering a principled path toward robust, efficient, and interpretable deep
+    models. Code is available at https://github.com/cxiang26/IBCapsnet
+
+### R00217 | 2026 | Unpublished | Lang: n/a
+TI: Distilled Large Language Model-Driven Dynamic Sparse Expert Activation Mechanism
+AB: High inter-class similarity, extreme scale variation, and limited computational budgets hinder reliable visual recognition across diverse
+    real-world data. Existing vision-centric and cross-modal approaches often rely on rigid fusion mechanisms and heavy annotation pipelines, leading
+    to sub-optimal generalization. We propose the Distilled Large Language Model (LLM)-Driven Sparse Mixture-of-Experts (DS-MoE) framework, which
+    integrates text-guided dynamic routing and lightweight multi-scale comprehension. The DS-MoE framework dynamically aligns textual semantics with
+    defect-specific visual patterns through a sparse MoE architecture, where task-relevant experts are adaptively activated based on semantic
+    relevance, resolving inter-class ambiguity. A lightweight MobileSAM encoder enables real-time inference while preserving multi-scale defect
+    details. Extensive experiments on PCB, aluminum foil, and mold defect datasets demonstrate that our framework achieves superior performance
+    compared to existing pure vision models. \textbf{DS-MoE} surpasses YOLOv8/YOLOX with gains of +13.9, +1.4, and +2.0 pp mAP@ 0.5:0.95 on BBMP,
+    aluminum, and PCB, respectively, while also improving precision and recall.
+
+### R00218 | 2026 | Unpublished | Lang: n/a
+TI: GeoRouter: Dynamic Paradigm Routing for Worldwide Image Geolocalization
+AB: Worldwide image geolocalization aims to predict precise GPS coordinates for images captured anywhere on Earth, which is challenging due to the
+    large visual and geographic diversity. Recent methods mainly follow two paradigms: retrieval-based approaches that match queries against a
+    reference database, and generation-based approaches that directly predict coordinates using Large Vision-Language Models (LVLMs). However, we
+    observe distinct error profiles between them: retrieval excels at fine-grained instance matching, while generation offers robust semantic
+    reasoning. This complementary heterogeneity suggests that no single paradigm is universally superior. To harness this potential, we propose
+    GeoRouter, a dynamic routing framework that adaptively assigns each query to the optimal paradigm. GeoRouter leverages an LVLM backbone to analyze
+    visual content and provide routing decisions. To optimize GeoRouter, we introduce a distance-aware preference objective that converts the distance
+    gap between paradigms into a continuous supervision signal, explicitly reflecting relative performance differences. Furthermore, we construct
+    GeoRouting, the first large-scale dataset tailored for training routing policies with independent paradigm predictions. Extensive experiments on
+    IM2GPS3k and YFCC4k demonstrate that GeoRouter significantly outperforms state-of-the-art baselines.
+
+### R00219 | 2026 | Unpublished | Lang: n/a
+TI: MuDD: A Multimodal Deception Detection Dataset and GSR-Guided Progressive Distillation for Non-Contact Deception Detection
+AB: Non-contact automatic deception detection remains challenging because visual and auditory deception cues often lack stable cross-subject patterns.
+    In contrast, galvanic skin response (GSR) provides more reliable physiological cues and has been widely used in contact-based deception detection.
+    In this work, we leverage stable deception-related knowledge in GSR to guide representation learning in non-contact modalities through cross-modal
+    knowledge distillation. A key obstacle, however, is the lack of a suitable dataset for this setting. To address this, we introduce MuDD, a
+    large-scale Multimodal Deception Detection dataset containing recordings from 130 participants over 690 minutes. In addition to video, audio, and
+    GSR, MuDD also provides Photoplethysmography, heart rate, and personality traits, supporting broader scientific studies of deception. Based on
+    this dataset, we propose GSR-guided Progressive Distillation (GPD), a cross-modal distillation framework for mitigating the negative transfer
+    caused by the large modality mismatch between GSR and non-contact signals. The core innovation of GPD is the integration of progressive
+    feature-level and digit-level distillation with dynamic routing, which allows the model to adaptively determine how teacher knowledge should be
+    transferred during training, leading to more stable cross-modal knowledge transfer. Extensive experiments and visualizations show that GPD
+    outperforms existing methods and achieves state-of-the-art performance on both deception detection and concealed-digit identification.
+
+### R00220 | 2026 | Unpublished | Lang: n/a
+TI: Mixture-of-Experts in Remote Sensing: A Survey
+AB: Remote sensing data analysis and interpretation present unique challenges due to the diversity in sensor modalities and spatiotemporal dynamics of
+    Earth observation data. Mixture-of-Experts (MoE) model has emerged as a powerful paradigm that addresses these challenges by dynamically routing
+    inputs to specialized experts designed for different aspects of a task. However, despite rapid progress, the community still lacks a comprehensive
+    review of MoE for remote sensing. This survey provides the first systematic overview of MoE applications in remote sensing, covering fundamental
+    principles, architectural designs, and key applications across a variety of remote sensing tasks. The survey also outlines future trends to
+    inspire further research and innovation in applying MoE to remote sensing.
+
+### R00221 | 2026 | Unpublished | Lang: n/a
+TI: VersaVogue: Visual Expert Orchestration and Preference Alignment for Unified Fashion Synthesis
+AB: Diffusion models have driven remarkable advancements in fashion image generation, yet prior works usually treat garment generation and virtual
+    dressing as separate problems, limiting their flexibility in real-world fashion workflows. Moreover, fashion image synthesis under multi-source
+    heterogeneous conditions remains challenging, as existing methods typically rely on simple feature concatenation or static layer-wise injection,
+    which often causes attribute entanglement and semantic interference. To address these issues, we propose VersaVogue, a unified framework for
+    multi-condition controllable fashion synthesis that jointly supports garment generation and virtual dressing, corresponding to the design and
+    showcase stages of the fashion lifecycle. Specifically, we introduce a trait-routing attention (TA) module that leverages a mixture-of-experts
+    mechanism to dynamically route condition features to the most compatible experts and generative layers, enabling disentangled injection of visual
+    attributes such as texture, shape, and color. To further improve realism and controllability, we develop an automated multi-perspective preference
+    optimization (MPO) pipeline that constructs preference data without human annotation or task-specific reward models. By combining evaluators of
+    content fidelity, textual alignment, and perceptual quality, MPO identifies reliable preference pairs, which are then used to optimize the model
+    via direct preference optimization (DPO). Extensive experiments on both garment generation and virtual dressing benchmarks demonstrate that
+    VersaVogue consistently outperforms existing methods in visual fidelity, semantic consistency, and fine-grained controllability.
+
+### R00222 | 2026 | Unpublished | Lang: n/a
+TI: From Query to Counsel: Structured Reasoning with a Multi-Agent Framework and Dataset for Legal Consultation
+AB: Legal consultation question answering (Legal CQA) presents unique challenges compared to traditional legal QA tasks, including the scarcity of
+    high-quality training data, complex task composition, and strong contextual dependencies. To address these, we construct JurisCQAD, a large-scale
+    dataset of over 43,000 real-world Chinese legal queries annotated with expert-validated positive and negative responses, and design a structured
+    task decomposition that converts each query into a legal element graph integrating entities, events, intents, and legal issues. We further propose
+    JurisMA, a modular multi-agent framework supporting dynamic routing, statutory grounding, and stylistic optimization. Combined with the element
+    graph, the framework enables strong context-aware reasoning, effectively capturing dependencies across legal facts, norms, and procedural logic.
+    Trained on JurisCQAD and evaluated on a refined LawBench, our system significantly outperforms both general-purpose and legal-domain LLMs across
+    multiple lexical and semantic metrics, demonstrating the benefits of interpretable decomposition and modular collaboration in Legal CQA.
+
+### R00223 | 2026 | Unpublished | Lang: n/a
+TI: Representation over Routing: Diagnosing Temporal Routing Pathologies in Multi-Timescale PPO
+AB: Temporal credit assignment in reinforcement learning is often approached by introducing value estimates at multiple discount factors. A natural
+    next step is to let the actor dynamically route among these temporal heads, using either differentiable attention or heuristic uncertainty
+    weights. This paper argues that such routing can create a numerical shortcut rather than a reliable temporal abstraction. We study this issue in a
+    controlled PPO setting on LunarLander-v2, using the environment as a visual sandbox for diagnosing failure modes. First, we formalize Surrogate
+    Objective Hacking: a differentiable softmax router exposed to the PPO surrogate receives a direct gradient toward advantage heads that are
+    numerically favorable for the current update, even when this routing change does not correspond to improved physical control. Because unnormalized
+    advantages at different discount factors have different effective scales, this creates a scale-discrepancy vulnerability. Second, we identify the
+    Paradox of Temporal Uncertainty in gradient-free error-based routing: short-horizon heads can receive the largest routing share because their
+    prediction targets are easier, even when they are less aligned with delayed task success. As a structural response, we study Target Decoupling:
+    the critic may retain multi-timescale auxiliary heads, but the actor is updated only with the long-horizon advantage. Target Decoupling is not
+    presented as a broad performance booster; in this run set it removes the exploitable actor-side routing pathway and improves the observed
+    worst-seed return. Code is available at https://github.com/ben-dlwlrma/Representation-Over-Routing.
+
+### R00224 | 2026 | Unpublished | Lang: n/a
+TI: SpaceMind: A Modular and Self-Evolving Embodied Vision-Language Agent Framework for Autonomous On-orbit Servicing
+AB: Autonomous on-orbit servicing demands embodied agents that perceive through visual sensors, reason about 3D spatial situations, and execute
+    multi-phase tasks over extended horizons. We present SpaceMind, a modular and self-evolving vision-language model (VLM) agent framework that
+    decomposes knowledge, tools, and reasoning into three independently extensible dimensions: skill modules with dynamic routing, Model Context
+    Protocol (MCP) tools with configurable profiles, and injectable reasoning-mode skills. An MCP-Redis interface layer enables the same codebase to
+    operate across simulation and physical hardware without modification, and a Skill Self-Evolution mechanism distills operational experience into
+    persistent skill files without model fine-tuning. We validate SpaceMind through 192 closed-loop runs across five satellites, three task types, and
+    two environments, a UE5 simulation and a physical laboratory, deliberately including degraded conditions to stress-test robustness. Under nominal
+    conditions all modes achieve 90--100% navigation success; under degradation, the Prospective mode uniquely succeeds in search-and-approach tasks
+    where other modes fail. A self-evolution study shows that the agent recovers from failure in four of six groups from a single failed episode,
+    including complete failure to 100% success and inspection scores improving from 12 to 59 out of 100. Real-world validation confirms
+    zero-code-modification transfer to a physical robot with 100% rendezvous success. Code: https://github.com/wuaodi/SpaceMind
+
+### R00225 | 2026 | Unpublished | Lang: n/a
+TI: SceneSelect: Selective Learning for Trajectory Scene Classification and Expert Scheduling
+AB: Accurate trajectory prediction is fundamentally challenging due to high scene heterogeneity - the severe variance in motion velocity, spatial
+    density, and interaction patterns across different real-world environments. However, most existing approaches typically train a single unified
+    model, expecting a fixed-capacity architecture to generalize universally across all possible scenarios. This conventional model-centric paradigm
+    is fundamentally flawed when confronting such extreme heterogeneity, inevitably leading to a severe generalization gap, degraded accuracy, and
+    massive computational waste. To overcome this bottleneck, rather than refining restricted model-centric architectures, we propose selective
+    learning, a novel scene-centric paradigm. It explicitly analyzes the characteristics of the underlying scene to dynamically route inputs to the
+    most appropriate expert models. As a concrete implementation of this paradigm, we introduce SceneSelect. Specifically, SceneSelect utilizes
+    unsupervised clustering on interpretable geometric and kinematic features to discover a latent scene taxonomy. A highly decoupled classification
+    module is then trained to assign real-time inputs to these scene categories, and a highly extensible, plug-and-play scheduling policy
+    automatically dispatches the trajectory sequence to the optimal expert predictor. Crucially, this decoupled design ensures excellent
+    generalization capabilities, allowing seamless integration with different off-the-shelf models and robust adaptation across new datasets without
+    requiring computationally expensive joint retraining. Extensive experiments on three public benchmarks (ETH-UCY, SDD, and NBA) demonstrate that
+    our method consistently outperforms strong single-model and ensemble baselines, achieving an average improvement of 10.5%, showcasing the
+    effectiveness of scene-aware selective learning.
+
+### R00226 | 2026 | Unpublished | Lang: n/a
+TI: Multiple Additive Neural Networks for Structured and Unstructured Data
+AB: This paper extends and explains the Multiple Additive Neural Networks (MANN) methodology, an enhancement to the traditional Gradient Boosting
+    framework, utilizing nearly shallow neural networks instead of decision trees as base learners. This innovative approach leverages neural network
+    architectures, notably Convolutional Neural Networks (CNNs) and Capsule Neural Networks, to extend its application to both structured data and
+    unstructured data such as images and audio. For structured data the advantages of capsule neural networks as feature extractors are used and
+    combined with MANN as a classifier. MANN's unique architecture promotes continuous learning and integrates advanced heuristics to combat
+    overfitting, ensuring robustness and reducing sensitivity to hyperparameter settings like learning rate and iterations. Our empirical studies
+    reveal that MANN surpasses traditional methods such as Extreme Gradient Boosting (XGB) in accuracy across well-known datasets. This research
+    demonstrates MANN's superior precision and generalizability, making it a versatile tool for diverse data types and complex learning environments.
+
+### R00227 | 2026 | Unpublished | Lang: n/a
+TI: Graph Transformers and Stabilized Reinforcement Learning for Large-Scale Dynamic Routing Modulation and Spectrum Allocation in Elastic Optical
+    Networks
+AB: Reinforcement learning (RL) has been widely applied to dynamic routing, modulation and spectrum assignment (RMSA) in optical networks, yet no
+    prior work has trained a transformer model for this task. We attribute this to the high data and compute requirements of transformers and
+    potential training instabilities with RL. We address this gap by combining recent advances from the machine learning literature (rotary positional
+    encodings for graph-structured data, off-policy invalid action masking, and valid mass regularization) with GPU-accelerated simulation to achieve,
+    for the first time, stable RL training of a transformer for dynamic RMSA. We demonstrate, through systematic benchmarking against previous RL
+    methods and heuristic algorithms, that ours is the first RL method to exceed all benchmarks, increasing the supportable traffic load by up to 13%.
+    To demonstrate the scalability of our approach, we train on real network topologies from the TopologyBench database up to 143 nodes and 362 links,
+    with 320 x 12.5 GHz frequency slot units per link, and 100 Gbps traffic requests. To our knowledge, these are the largest dynamic RMSA problems to
+    which RL has been applied. We find up to 4% increased traffic load can be supported at low blocking probability (<0.1%) with our method compared
+    to the best available benchmark algorithm. We present an ablation study of the components of our training algorithm, the dynamics of the loss
+    function during training, and analyze the allocation decisions of the trained models. We make all code used to produce this paper openly available
+    for reproduction and future benchmarking: https://github.com/micdoh/XLRON.
+
+### R00228 | 2026 | Unpublished | Lang: n/a
+TI: Stream-T1: Test-Time Scaling for Streaming Video Generation
+AB: While Test-Time Scaling (TTS) offers a promising direction to enhance video generation without the surging costs of training, current test-time
+    video generation methods based on diffusion models suffer from exorbitant candidate exploration costs and lack temporal guidance. To address these
+    structural bottlenecks, we propose shifting the focus to streaming video generation. We identify that its chunk-level synthesis and few denoising
+    steps are intrinsically suited for TTS, significantly lowering computational overhead while enabling fine-grained temporal control. Driven by this
+    insight, we introduced Stream-T1, a pioneering comprehensive TTS framework exclusively tailored for streaming video generation. Specifically,
+    Stream-T1 is composed of three units: (1) Stream -Scaled Noise Propagation, which actively refines the initial latent noise of the generating
+    chunk using historically proven, high-quality previous chunk noise, effectively establishes temporal dependency and utilizing the historical
+    Gaussian prior to guide the current generation; (2) Stream -Scaled Reward Pruning, which comprehensively evaluates generated candidates to strike
+    an optimal balance between local spatial aesthetics and global temporal coherence by integrating immediate short-term assessments with
+    sliding-window-based long-term evaluations; (3) Stream-Scaled Memory Sinking, which dynamically routes the context evicted from KV-cache into
+    distinct updating pathways guided by the reward feedback, ensuring that previously generated visual information effectively anchors and guides the
+    subsequent video stream. Evaluated on both 5s and 30s comprehensive video benchmarks, Stream-T1 demonstrates profound superiority, significantly
+    improving temporal consistency, motion smoothness, and frame-level visual quality.
+
+### R00229 | 2026 | Unpublished | Lang: n/a
+TI: CapsID: Soft-Routed Variable-Length Semantic IDs for Generative Recommendation
+AB: Generative recommendation maps each item to a sequence of Semantic IDs (SIDs) and recasts retrieval as autoregressive token generation. In this
+    paradigm the main bottleneck is the tokenizer rather than the Transformer: residual vector quantization with a hard nearest-neighbor assignment at
+    every layer collapses multi-faceted item semantics at cluster boundaries and propagates early errors to later SID positions. A common workaround
+    is to append a dense vector or attribute prefix to the SID, but this dual-representation design inflates inference cost and gives up the
+    simplicity of a generative interface. We address the bottleneck at the tokenizer itself. CAPSID replaces hard residual quantization with capsule
+    routing: at each layer an item probabilistically routes to several semantic capsules, the residual is updated by the routed reconstruction rather
+    than by a single winning code, and the SID terminates once the active capsule's confidence is high enough. On top of CAPSID, SEMANTICBPE composes
+    adjacent SID tokens into reusable subwords by combining their co-occurrence with their embedding compatibility. On Amazon Beauty, Sports, Toys,
+    and a 35M-item proprietary industrial catalog, CAPSID+SEMANTICBPE improves Recall at 10 by 9.6% on average over ReSID, the strongest
+    single-representation baseline, and matches or exceeds a COBRA-style sparse-dense system on every public benchmark while running at 51% of its
+    inference latency. Ablations show that soft routing, iterative agreement, and confidence-driven length each contribute independently, and the
+    gains are largest on tail items where boundary semantics dominate.
+
+### R00230 | 2026 | Unpublished | Lang: n/a
+TI: Beyond LoRA vs. Full Fine-Tuning: Gradient-Guided Optimizer Routing for LLM Adaptation
+AB: Recent literature on fine-tuning Large Language Models highlights a fundamental debate. While Full Fine-Tuning (FFT) provides greater
+    representational plasticity, Low-Rank Adaptation (LoRA) can match or surpass FFT performance while constraining updates to a low-rank space and
+    potentially benefiting from additional regularization. Through empirical evaluation across diverse tasks (SQL, Medical QA, and Counterfactual
+    Knowledge) and varying language models (Gemma-3-1B, Qwen2.5-1.5B, and Qwen2.5-3B), we observe both trends and find that the better static
+    architecture depends on the task and model. Spectral and truncation analyses further show that endpoint compressibility alone does not explain
+    these task differences, suggesting task-score sensitivity and constrained optimization trajectories as possible explanations. To address this
+    challenge, we propose a Mixture of LoRA and Full (MoLF) Fine-Tuning, a unified framework that enables continuous navigation between both training
+    regimes. MoLF dynamically routes updates between FFT and LoRA at the optimizer level to ensure that exact gradient signals are available to both
+    experts throughout training, while only selected experts update their weights. For memory-constrained environments, we also introduce
+    MoLF-Efficient, which freezes base weights and only routes updates among a pair of LoRA experts of potentially varying rank. Our evaluations show
+    that MoLF either improves on or stays within $1.5$ percentage points of the better of FFT and LoRA across the nine tested settings, while
+    MoLF-Efficient outperforms both AdaLoRA and AdaMix in eight of nine settings, with gains over the stronger baseline of up to $11.70$ percentage
+    points on Fact, $3.13$ on Med, and $2.98$ on SQL.
+
+### R00231 | 2026 | Unpublished | Lang: n/a
+TI: FAVOR: Efficient Filter-Agnostic Vector ANNS Based on Selectivity-Aware Exclusion Distances
+AB: Modern retrieval systems increasingly require integrating approximate nearest neighbor search (ANNS) with complex attribute filtering to handle
+    hybrid queries in applications such as recommendation systems and retrieval-augmented generation (RAG). While HNSW-based inline-filtering methods
+    show promise, existing approaches struggle to deliver high throughput under low-selectivity scenarios while balancing search efficiency, filtering
+    generality, and index connectivity. To address these challenges, we propose FAVOR, an efficient filter-agnostic vector ANNS that supports
+    arbitrary filtering conditions while maintaining stable performance across varying selectivity levels. FAVOR introduces three novel features: (1)
+    an integrated architecture that unifies selectivity estimation and filtered ANNS execution, providing a cohesive solution for hybrid
+    vector-attribute queries; (2) a HNSW-based inline-filtering algorithm that introduces an exclusion distance mechanism to dynamically reshape the
+    vector distance distribution, pushing non-target vectors away from the query while promoting valid candidates toward the query, thus improving
+    search efficiency without compromising generality or graph connectivity; and (3) a selectivity-driven search selector that estimates query
+    selectivity and dynamically routes queries between a pre-filtering brute-force algorithm for low-selectivity cases and an optimized HNSW-based
+    search algorithm for other scenarios, ensuring consistent performance. Extensive experiments on real-world datasets demonstrate that FAVOR
+    achieves a 1.3-5$\times$ higher QPS at $Recall@10 = 95\%$ compared to state-of-the-art methods for arbitrary filtering conditions, while
+    maintaining competitive performance even against tailored solutions in some filtering conditions.
+
+### R00232 | 2026 | Unpublished | Lang: n/a
+TI: GazeVLM: Active Vision via Internal Attention Control for Multimodal Reasoning
+AB: Human visual reasoning is governed by active vision, a process where meta-cognitive control drives top-down goal-directed attention, dynamically
+    routing foveal focus toward task-relevant details while maintaining peripheral awareness of the global scene. In contrast, modern Vision-Language
+    Models (VLMs) process visual information passively, relying on the static accumulation of massive token contexts that dilute the visual evidence
+    as the reasoning chain grows. Here we propose GazeVLM, a VLM that learns to exert this oversight over its attention resources by generating gaze
+    actions in its reasoning chain, in the form of <LOOK> tags specifying the coordinates of the region to inspect. During training, each <LOOK> block
+    triggers a continuous suppression bias on the attention logits that dampens features outside the regions gazed at so far, and that lifts at the
+    end of the block, restoring the global view. The model is trained with this bias as a teaching signal, first by Supervised Fine-Tuning on curated
+    gaze-reasoning traces, then through Group Relative Policy Optimization (GRPO) with rewards for correct answers and valid grounding. At deployment,
+    the external suppression is removed and the model, running its unmodified forward pass, steers its own attention to the regions indicated by the
+    <LOOK> blocks, retaining most of the effect of the bias and emulating top-down control of spatial attention. This model thus transitions between
+    global spatial awareness and localized focal reasoning without relying on external agentic tools like cropping, and without adding visual tokens
+    from re-encoded patches. Applied to 4B-parameter backbones, GazeVLM demonstrates strong high-resolution multimodal reasoning on HRBench-4k and
+    HRBench-8k, surpassing its base models by about 4 points, and outperforming agentic multimodal pipelines built around thinking with images by 5 to
+    12 points.
+
+### R00233 | 2026 | Unpublished | Lang: n/a
+TI: Dynamic Cross-Modal Prompt Generation for Multimodal Continual Instruction Tuning
+AB: Multimodal Large Language Models (MLLMs) achieve strong performance through instruction tuning, yet real-world deployment often requires continual
+    capability expansion across sequential tasks. In such scenarios, Multimodal Continual Instruction Tuning (MCIT) aims to acquire new capabilities
+    while limiting catastrophic forgetting. Existing methods mainly follow a module-composition paradigm: they maintain task-level prompts or LoRA
+    experts and dynamically route or aggregate a subset of them at inference. However, samples within the same task can still differ substantially in
+    visual scenes, question intents, and reasoning demands. This motivates instance-level adaptation to individual query-image pairs rather than only
+    selecting or combining task-level modules. To this end, we propose DRAPE (Dynamic Cross-Modal Prompt Generation), a prompt-learning framework that
+    synthesizes continuous instance-specific soft prompts for MCIT. Instead of selecting prompts from a fixed pool, DRAPE derives prompt queries from
+    the textual instruction and cross-attends to visual patch features, producing prompts conditioned on query-image pairs that are prepended to the
+    frozen LLM. To mitigate forgetting during sequential updates, DRAPE applies null-space gradient projection to the shared projector and uses
+    CLIP-based prototype routing for task-label-free generator selection at inference. Extensive experiments on MCIT benchmarks show that DRAPE
+    achieves state-of-the-art performance among representative prompt-based and LoRA-based continual-learning baselines. Code is available at:
+    https://github.com/LAMDA-CL/NeurIPS2026-Drape.
+
+### R00234 | 2026 | Unpublished | Lang: n/a
+TI: SynCB: A Synergy Concept-Based Model with Dynamic Routing Between Concepts and Complementary Neural Branches
+AB: Concept-based (CB) models provide interpretability and support test-time human intervention, while standard neural networks (NN) offer strong task
+    performance but little transparency. Prior work has explored hybrid formulations that integrate concepts and additional representations to improve
+    accuracy, often at the cost of human interventions. We introduce the \emph{Synergy Concept-Based Model (SynCB)} framework, that combines a CB
+    branch with a complementary neural branch, and a trainable routing module that dynamically selects which branch to use for each input. Unlike
+    prior models, which fuse residual and concept-based predictions, SynCB keeps the two branches distinct and coordinates them through the routing
+    module. Moreover, both branches are learned jointly, allowing information sharing between the complementary neural branch and CB branches through
+    their common backbone. To improve responsiveness to interventions, we further introduce a test-time intervention policy and a corresponding loss.
+    Across five datasets and CB benchmarks, SynCB consistently achieves higher task accuracy while remaining more responsive to human interventions,
+    surpassing the full neural baseline by up to 3.9 percentage points and exceeding the strongest competitor in intervention performance by up to
+    6.43 percentage points.
+
+### R00235 | 2026 | Unpublished | Lang: n/a
+TI: MESA: Improving MoE Safety Alignment via Decentralized Expertise
+AB: Mixture-of-Experts (MoE) architectures scale Large Language Models (LLMs) efficiently, enabling greater capacity with reduced computational cost
+    by dynamically routing inputs to relevant experts, yet introduce a critical vulnerability: Safety Sparsity, where safety capabilities concentrate
+    in few experts, making them susceptible to adversarial bypassing. Meanwhile, conventional alignment methods uniformly adapt all parameters,
+    ignoring their functional differences and inadvertently degrading performances. To address these challenges, we propose MESA (MoE Safety
+    Alignment), a targeted alignment framework for MoE-based LLMs that strategically decentralizes safety responsibility to maximize coverage while
+    minimizing interference with utility. Based on Optimal Transport (OT) theory, MESA operates through two mechanisms: (1) Expert Capacity
+    Reallocation uses a transport cost matrix to distribute safety duties to the most cost-effective experts, and (2) Dynamic Routing Refinement
+    constrains the router to precisely activate these decentralized modules. Experiments show that MESA achieves robust defensive performance against
+    varied harmful benchmarks while preserving helpfulness. Code is available at https://github.com/lorraine021/MESA.
+
+### R00236 | 2026 | Unpublished | Lang: n/a
+TI: Agentic Neuro-Symbolic Planning and Commissioning for Human-in-the-Loop Industrial Robotics with Digital Twins
+AB: Flexible robotic automation requires systems that interpret operator intent, verify physical feasibility, and recover from execution failures
+    across both the planning and execution stages. This paper proposes an agentic neuro-symbolic framework for human-in-the-loop industrial robotics,
+    in which LLMs are used for tasks that require language understanding or contextual reasoning, while all verification, sequencing, and execution
+    remain deterministic. The framework adapts the Planner-Generator-Evaluator (PGE) harness pattern from software engineering into a
+    Specifier-Designer-Inspector (SDI) architecture for industrial robotics, combined with LangGraph-based dynamic routing for failure recovery. A
+    two-tier recovery mechanism addresses structure-level replanning through context-aware orchestration and execution-level geometric failures
+    through deterministic recovery skills. A Unity3D digital twin supports human inspection, modification, and re-verification prior to physical
+    execution. Evaluated on natural-language commands across multiple difficulty levels against ten baselines, the proposed method achieves the
+    highest task success. Ablation results confirm that structured command expansion, symbolic verification, selective LLM routing, and recovery
+    skills are each individually necessary.
+
+### R00237 | 2026 | Unpublished | Lang: n/a
+TI: Look Less, Reason More: Block-wise Attention Skipping for Efficient Multimodal LLMs
+AB: Multimodal Large Language Models (MLLMs) face a significant inference bottleneck due to the quadratic computational cost of self-attention over
+    long visual token sequences. However, we identify a critical inefficiency in current architectures: Visual Attention Saturation. Our analysis
+    reveals that visual tokens rapidly establish their spatial structure and intra-modal relationships in early layers, rendering visual-to-visual
+    self-attention in deeper layers computationally redundant. Conversely, Feed-Forward Networks (FFNs) in these layers remain essential for
+    projecting visual features into the evolving textual semantic space. Leveraging this insight, we present Visual-Skip (V-Skip), a training-free
+    inference paradigm that decouples spatial interaction from semantic evolution. Rather than discarding tokens, V-Skip imposes block-wise structured
+    sparsity by selectively bypassing saturated visual self-attention modules. Furthermore, recognizing that varying downstream tasks demand distinct
+    reasoning depths, V-Skip employs a lightweight, few-shot calibration to dynamically route the task-optimal sparsity path. Extensive experiments
+    demonstrate that V-Skip effectively bypasses redundant vision attention to achieve block-wise sparsity, maintaining a 94.16% to 100.31%
+    performance retention across diverse MLLMs. Ultimately, we prove that to reason more effectively, models do not need to discard what they see --
+    they simply need to "look less" at the right depth.
+
+### R00238 | 2026 | Unpublished | Lang: n/a
+TI: HW-Router: Hardware-Aware Routing for Scalable Multi-LLM Serving
+AB: Modern large language model (LLM) serving platforms deploy multiple models across different GPUs, requiring routers to direct incoming queries to
+    appropriate LLMs. However, existing routing approaches primarily rely on static model attributes such as size or FLOPs to estimate serving costs.
+    This static cost modeling fails to capture the dynamic behavior of real deployments, where the same model can exhibit vastly different inference
+    latencies depending on hardware type (e.g., H100 vs. V100), current system load (e.g., running and waiting queue lengths), and resource contention
+    (e.g., KV-cache usage and GPU utilization). Such hardware-agnostic routing leads to suboptimal decisions, resulting in SLO violations, queue
+    buildup, and underutilized GPUs. To address these challenges, we present HW-Router, a dynamic routing framework that integrates real-time hardware
+    signals into model selection to enable accurate latency prediction and intelligent, SLO-aware routing decisions. Our approach incorporates
+    model-specific features (architecture, size, input length) alongside hardware metrics including queue lengths, KV-cache utilization, and recent
+    TTFT/TPOT performance, and uses a lightweight latency predictor to estimate per-model-per-GPU serving time. Evaluations across diverse workloads
+    show that HW-Router achieves 3.4-3.9x lower end-to-end latency, 46-48 percentage points higher SLO attainment, 6-8x lower GPU load skew, and a
+    3.1-3.4x reduction in waiting-queue fraction compared to state-of-the-art router baselines, CARROT and IRT, with only ~200 us of additional
+    routing overhead and no loss in output quality. These results highlight the importance of real-time hardware feedback for scalable, predictable,
+    and well-balanced multi-LLM serving. Code is available at https://github.com/UCF-ML-Research/HW-Router.
+
+### R00239 | 2026 | Unpublished | Lang: n/a
+TI: Task-Differentiated Atomic Skill Expansion and Routing for Continual Learning Across Highly Heterogeneous Tasks
+AB: Continual learning (CL) is commonly studied under the assumption that sequential tasks are semantically related or structurally similar. However,
+    in highly heterogeneous settings, where tasks differ substantially in reasoning patterns and input-output formats, existing methods often suffer
+    from catastrophic forgetting and inefficient capacity allocation. To address this challenge, we propose Task-differentiated Atomic Skill Expansion
+    and Routing (\texttt{TASER}), a CL framework that jointly determines how many new atomic skills to introduce for each task and which skills to
+    activate. The framework first uses atomic skill incremental learning to dynamically expand capacity based on task divergence and model
+    uncertainty. It then applies orthogonality-enhanced skill detection to ensure these skills remain semantically distinct and independently
+    reusable. Finally, a skill dynamic routing mechanism composes task-relevant skills through lightweight task-conditioned gating. We further
+    introduce \texttt{HeteroCLBench}, a highly heterogeneous benchmark for CL, comprising 19 diverse tasks across 9 cognitive dimensions under a
+    standardized sequential protocol. Experiments on \texttt{HeteroCLBench} show that \texttt{TASER} consistently outperforms strong baselines by
+    improving plasticity and reducing catastrophic forgetting.
+
+### R00240 | 2026 | Unpublished | Lang: n/a
+TI: MG-RWKV: Multi-Grained Context-Aware RWKV for Temporal Forgery Localization
+AB: Driven by Artificial Intelligence-Generated Content (AIGC), the authenticity of audio-visual content is facing severe challenges. Temporal Forgery
+    Localization (TFL) aims to precisely identify manipulated segments within untrimmed sequences. However, existing methods are limited by CNNs'
+    local receptive fields or Transformers' quadratic complexity, while emerging linear models often struggle to balance global authentic context
+    compression with local abrupt forgery perception. To address this, we propose MG-RWKV, a multi-granularity framework that leverages the
+    data-dependent state evolution of RWKV to achieve efficient full-sequence processing with O(T) complexity. Our framework features three core
+    innovations: (1) a Bidirectional RWKV architecture that captures bidirectional temporal contexts without quadratic overhead; (2) a
+    Multi-Granularity Mixture of Experts (MG-MoE) that performs dynamic routing over explicit temporal receptive fields, adaptively selecting
+    granularities based on forgery duration to significantly enhance decision interpretability; and (3) Cross-Granularity Consistency (CGC), which
+    aligns adjacent feature pyramid levels through hierarchical scale-wise pairing and spatial boundary-aware weighting, effectively reducing false
+    positives in authentic regions. Extensive experiments on Lav-DF, TVIL, and Psynd datasets demonstrate that MG-RWKV achieves state-of-the-art
+    performance with low computational cost.
+
+### R00241 | 2026 | Unpublished | Lang: n/a
+TI: MedTVL: Harnessing Vision and Language for Medical Time Series Classification
+AB: Recent advancements in multimodal learning for medical time series (MedTS) classification highlight the benefits of integrating complementary
+    modalities for clinical decision. However, existing methods typically focus on bi-modal interactions (e.g., time series and text), leaving the
+    tri-modal synergy between time series, vision, and language largely unexplored. Inspired by diagnostic practice synergizing numerical assessment,
+    visual inspection and clinical context, we introduce MedTVL, a text-guided dual-pathway architecture tailored for MedTS classification.
+    Specifically, it synergizes a convolution-based temporal pathway for fine-grained temporal dynamics from raw numerical sequences and a
+    transformer-based visual pathway for holistic morphological structures from time-series-derived images. Such combination of cross-modal and
+    architectural heterogeneity provides a comprehensive diagnostic perspective. To further resolve potential diagnostic ambiguity, both pathways are
+    guided by adaptive medical textual semantics. Finally, a Mixture-of-Experts mechanism dynamically routes each instance to specialized fusion
+    experts, capturing instance-specific reliance on the temporal and visual pathway outputs. In addition, MedTVL supports multimodal contrastive
+    learning to mitigate the clinical label scarcity challenge. Extensive experiments across multiple medical datasets and tasks, spanning supervised,
+    few-shot, and contrastive learning settings, demonstrate the superiority and transferability of MedTVL, highlighting its potential for robust
+    clinical decision support.
+
+### R00242 | 2026 | Unpublished | Lang: n/a
+TI: TSRouter: Dynamic Modality-Model Selection for Time Series Reasoning
+AB: Time series reasoning is essential for real-world problem-solving. While both Large Language Models (LLMs) and Vision-Language Models (VLMs) can
+    reason about time-series data, their capabilities are complementary: LLMs process time series as text sequences and thus preserve exact numerical
+    understanding, but struggle with global patterns, whereas VLMs efficiently capture these patterns by visualizing time series but may lose
+    fine-grained details. Moreover, models vary significantly in task-specific expertise and inference costs. Dynamically selecting the most suitable
+    modality and model for each query is therefore crucial, yet challenging because it requires modeling the complex interactions among tasks,
+    queries, modalities, and models, which carry rich contextual signals. To this end, we introduce TSRouter, a graph-based dynamic routing framework.
+    TSRouter constructs a heterogeneous graph of task, query, modality, and model nodes to contextualize the interactions among query characteristics,
+    modality attributes, and model capabilities. TSRouter formulates routing as a candidate scoring problem, where each modality-model pair is
+    evaluated based on user-defined performance-cost preferences to select the optimal candidate. Comprehensive evaluations on 4 distinct time series
+    reasoning tasks reveal that TSRouter substantially outperforms diverse baselines with 16\% to 46\% relative improvements. Furthermore, TSRouter
+    demonstrates robust zero-shot plug-and-play generalization to unseen models and novel tasks and preserves high performance while reducing
+    computational overhead through cost-aware optimization. Our code is available at https://github.com/tianyi-lab/TSRouter.
+
+### R00243 | 2026 | Unpublished | Lang: n/a
+TI: LightMem-Ego: Your AI Memory for Everyday Life
+AB: Personal AI assistants on mobile and wearable devices continuously perceive users' daily lives through visual and audio streams. However,
+    answering queries about past experiences requires lightweight multimodal memory that can continuously accumulate, organize, and retrieve long-term
+    experiences, which remains challenging. To address this challenge, we present LightMem-Ego, a lightweight streaming multimodal memory system for
+    everyday-life assistance. The system continuously captures egocentric visual and audio streams, aligns them on a shared timeline, and organizes
+    them into a hierarchical memory consisting of current, short-term, and long-term memory. Given a user query, LightMem-Ego dynamically routes
+    retrieval to the appropriate memory level and generates answers grounded in multimodal evidence. The demonstration can be deployed on smartphones
+    and AI glasses, supporting object finding, conversation recall, life summarization, routine discovery, and personalized assistance. Code is
+    available at https://github.com/zjunlp/LightMem-Ego.
+
+### R00244 | 2026 | Unpublished | Lang: n/a
+TI: From Global to Factor-Wise Expert Composition in Discrete Diffusion Models
+AB: Discrete diffusion models offer a powerful framework for solving complex reasoning tasks, particularly through compositional generation, which
+    combines multiple pre-trained experts to generalize beyond their individual training data. Recent theoretical corrections introduce time-dependent
+    mixing weights to better align composed diffusion dynamics with the intended target. However, these methods are fundamentally limited by working
+    on a per-sample basis, treating each generated state monolithically and ignoring the potential spatial or functional specializations of different
+    experts. In this work, we address this limitation by proposing FactorDiff - a factor-wise composition framework for diffusion models. We posit
+    that samples can be further decomposed into smaller factors, and propose a sampling process that dynamically routes each factor to the most
+    relevant expert. We instantiate this framework with spatial/pixel-level compositions and validate it on the ARC-AGI benchmark, demonstrating that
+    simple factor-specific routing consistently outperforms complex global scalar weighting schemes on tasks that require logical consistency and
+    spatial disentanglement.
+
+### R00245 | 2026 | Unpublished | Lang: n/a
+TI: Instance-Enriched Semantic Maps for Visual Language Navigation
+AB: Visual Language Navigation (VLN) aims to enable an embodied agent to navigate complex environments by following natural language instructions.
+    Recent approaches build semantic spatial maps and leverage Large Language Models (LLMs) for reasoning and decision making. Despite these advances,
+    existing systems lack instance-level object detail and robustness to diverse user queries, limiting reliable navigation in complex indoor
+    environments. To address these limitations, we propose Instance-Enriched Semantic Maps, a unified framework with three key contributions: (1)
+    Instance-level two-and-a-half-dimensional (2.5D) rich information mapping that constructs maps from color and depth observations via
+    open-vocabulary panoptic segmentation, preserving vertical distinctions and capturing small objects, while storing diverse semantic attributes and
+    natural language captions enriched with room-level context. (2) Robust query processing via LLM-based target selection, which dynamically routes
+    queries across type-specialized experts and integrates their outputs through score-level fusion, enabling consistent goal selection across diverse
+    query formulations. (3) Storage-efficient semantic representation that achieves approximately 96% reduction compared to three-dimensional (3D)
+    scene-graph approaches while preserving sufficient spatial information for navigation. The proposed 2.5D representation outperforms the 3D
+    baseline by over 27% in prediction-normalized Area Under the Curve (AUC). In navigation experiments, our method achieves over 17% improvement in
+    object retrieval and over 23% in navigation success compared to the baseline across diverse query types. The project page is available at
+    https://rcilab.github.io/iesm_vln.
+
+### R00246 | 2026 | Unpublished | Lang: n/a
+TI: DORS: Dynamic Attention Routing for Diffusion-based Object Removal in Dense Scenes
+AB: Object removal aims to eliminate target objects specified by a mask while preserving visual consistency with the surrounding regions. Existing
+    methods typically rely on contextual information from surrounding regions. However, in dense scenes where the surrounding regions contain
+    instances visually similar to the removal target, such reliance often leads to semantic interference, resulting in incomplete removal. This
+    problem arises from erroneous information propagation in the attention space, where masked queries tend to align with such instances due to global
+    similarity matching in self-attention. To address this challenge, we propose a Diffusion-based Object Removal framework for dense Scenes, dubbed
+    DORS, built upon a Dynamic Attention Routing mechanism comprising two complementary components: Instance-Filtered Attention (IFA), which
+    suppresses misleading semantic information from similar instances through dynamically constructed mask-guided attention constraints, and
+    Context-Guided Routing (CGR), which dynamically routes complementary scene information to maintain visual consistency. We further introduce
+    DOR-Bench, a benchmark tailored for object removal in dense scenes. Extensive experiments demonstrate that DORS outperforms state-of-the-art
+    methods, particularly in reducing incomplete removal and duplicate artifacts. The code will be available at https://github.com/httang1224/DORS.
+
+### R00247 | 2026 | Unpublished | Lang: n/a
+TI: AdaHome: An Adaptive Smart Home Assistant using Local Small Language Models
+AB: Smart home assistants interpret a wide range of user commands, from explicit device control to underspecified and preference dependent requests.
+    While recent systems based on Large Language Models (LLMs) improve this capability, they often rely on heavyweight reasoning pipelines and
+    cloud-based deployment, limiting their efficiency and suitability for resource-constrained environments, and raising privacy concerns. In
+    addition, existing approaches provide limited support for stable long-term personalization. To address these issues, we present AdaHome, an
+    adaptive smart home assistant designed for locally deployed small language models in smart home environments. Rather than applying complex
+    reasoning uniformly, AdaHome introduces an intent-aware planning framework that dynamically routes commands either to straightforward prompt-based
+    or lightweight reasoning-based components. For commands requiring interpretation, we adopt a Chain-of-Draft strategy to enable efficient and
+    stable decision-making. To support personalization, we further propose a preference adaptation mechanism that learns from user feedback over time
+    without requiring prompt augmentation or model retraining. We evaluate AdaHome against representative LLM-based baselines under a unified small
+    model setting. AdaHome achieves substantially higher accuracy on direct commands (86.7%) while reducing latency by up to 3$\times$. Furthermore,
+    it maintains competitive performance on ambiguous inputs with lower computational cost. In multi-turn scenarios, AdaHome achieves 88% preference
+    consistency, compared to 52.5% for a prompt augmentation baseline.
+
+### R00248 | 2026 | Unpublished | Lang: n/a
+TI: Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification
+AB: Diffusion transformers are essential for high-fidelity video generation, but long token sequences make attention a dominant inference bottleneck.
+    Training-free dynamic sparse attention alleviates this bottleneck by computing only selected key-value blocks, yet existing methods struggle to
+    sparsify attention both efficiently and accurately for two reasons: (1) Rigid, unpredictable, and costly routing: selecting a fixed fraction of
+    top-ranked blocks by proxy score imposes fixed budgets, whereas retaining blocks to reach a target cumulative proxy probability mass yields
+    dynamic but potentially imbalanced budgets; both incur non-negligible overhead from computing and materializing proxy scores. (2) Lossy
+    keep-or-drop sparsification: unselected blocks are discarded entirely, degrading accuracy under aggressive sparsity. These limitations motivate
+    cheaper dynamic-budget routing while limiting accuracy degradation. In this paper, we introduce training-free Sol-Attn (Sparsifying online
+    attention), which unifies dynamic routing, sparse computation, and approximation correction in a single online-softmax pass, achieving a better
+    accuracy-efficiency trade-off in sparse attention. The core of Sol-Attn is on-the-fly block thresholding with proxy-score reuse, which selects
+    critical blocks by comparing block proxy scores against a threshold during online softmax. This design enables dynamic yet controllable block
+    budgets without materializing the proxy map, while directly reusing the proxy scores of unselected blocks to approximate their contribution.
+    Experiments across image and video generation tasks show that Sol-Attn advances the quality-efficiency frontier of training-free sparse attention,
+    delivering 2.1 times and 2.3 times end-to-end speedups for video generation and editing, respectively, while preserving visual quality.
+
+### R00249 | 2026 | Unpublished | Lang: n/a
+TI: MoRoute: Dynamic Routing for In-Context Multimodal Video Generation
+AB: Multimodal video generation aims to generate and edit videos conditioned on arbitrary combinations of text, images, and videos within a single
+    model, allowing diverse tasks to share complementary data and generative priors. Unifying these tasks requires multimodal understanding of diverse
+    conditions, which is typically provided by a pretrained vision-language model (VLM). A key challenge is how to connect the VLM's hierarchical
+    multimodal representations with a pretrained video diffusion transformer (DiT). Existing methods either inject features from only the final or a
+    few manually selected VLM layers, or jointly train architecture-matched understanding and generation streams, making it difficult to reuse
+    heterogeneous pretrained backbones. We introduce MoRoute, a unified multimodal video generation framework that formulates a frozen VLM and a
+    pretrained video DiT with different architectures as heterogeneous experts connected through dynamic layer routing. For each input, a lightweight
+    block-wise router enables every DiT block to select the VLM layer most relevant to its generation stage, thereby learning an adaptive
+    correspondence between multimodal understanding and video synthesis. MoRoute further incorporates reference images and source videos directly into
+    the DiT token sequence through unified in-context conditioning, preserving fine-grained visual details across diverse generation and editing
+    tasks. Experiments on IntelligentVBench, OpenVE-Bench, and RefVIE-Bench show that MoRoute consistently surpasses the best competing method on each
+    benchmark, improving the average score by 0.15, 0.18, and 0.34 on a 1-5 scale, respectively.
+
+### R00250 | 2026 | Unpublished | Lang: n/a
+TI: Talk2Sensors: 3D Visual Grounding in Autonomous Driving via Sensor-Adaptive Physical Cue Matching
+AB: As a key capability for embodied intelligence, 3D visual grounding (3DVG) has been predominantly studied in indoor scenes with RGB-D or
+    point-cloud inputs, while existing outdoor extensions largely rely on monocular images alone. Both settings fall short of real-world outdoor
+    perception, where heterogeneous sensors capture complementary yet distinct physical properties, such as visual texture, 3D geometry, and object
+    kinematics, that are indispensable for flexible and robust query-adaptive grounding but remain under-exploited. To bridge this gap, we introduce
+    Talk2Sensors, the first multi-sensor 3D visual grounding dataset built upon camera, LiDAR, and 4D radar. It contains 8,682 language instructions
+    and 20,558 referred objects, with diverse prompts explicitly aligned with sensor-specific physical cues. Furthermore, we propose TSFormer, a
+    unified Transformer-based framework for language-guided 3D visual grounding in autonomous driving. TSFormer adopts a coarse-to-fine property-aware
+    fusion strategy: the Language-Routed Property Sampler first performs coarse text-conditioned feature retrieval by modulating sensor sampling
+    weights with query-level linguistic cues, while the subsequent Sparse-Preserving Modality Arbiter module conducts fine-grained modality
+    arbitration and text-guided refinement to determine the precise referred spatial location. This design enables dynamic routing of appearance,
+    geometry, and motion cues according to the semantic requirements of each prompt, preventing dense modalities from overwhelming sparse but critical
+    sensor signals. Extensive experiments demonstrate that TSFormer achieves state-of-the-art performance across multiple benchmarks: it improves over
+    the strongest baseline by 8.05 mAP on Talk2Sensors, and transfers to the monocular Mono3DRefer benchmark with 53.05\% Acc@0.5.
+
+=== END OF BATCH b005 (50 records) ===

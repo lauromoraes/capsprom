@@ -1,0 +1,602 @@
+BATCH b001 -- 50 records: R00001 .. R00050
+
+### R00001 | 2010 | Unpublished | Lang: n/a
+TI: A Novel Solution to the Dynamic Routing and Wavelength Assignment Problem in Transparent Optical Networks
+AB: We present an evolutionary programming algorithm for solving the dynamic routing and wavelength assignment (DRWA) problem in optical
+    wavelength-division multiplexing (WDM) networks under wavelength continuity constraint. We assume an ideal physical channel and therefore neglect
+    the blocking of connection requests due to the physical impairments. The problem formulation includes suitable constraints that enable the
+    algorithm to balance the load among the individuals and thus results in a lower blocking probability and lower mean execution time than the
+    existing bio-inspired algorithms available in the literature for the DRWA problems. Three types of wavelength assignment techniques, such as First
+    fit, Random, and Round Robin wavelength assignment techniques have been investigated here. The ability to guarantee both low blocking probability
+    without any wavelength converters and small delay makes the improved algorithm very attractive for current optical switching networks.
+
+### R00002 | 2017 | Unpublished | Lang: n/a
+TI: SkipNet: Learning Dynamic Routing in Convolutional Networks
+AB: While deeper convolutional networks are needed to achieve maximum accuracy in visual perception tasks, for many inputs shallower networks are
+    sufficient. We exploit this observation by learning to skip convolutional layers on a per-input basis. We introduce SkipNet, a modified residual
+    network, that uses a gating network to selectively skip convolutional blocks based on the activations of the previous layer. We formulate the
+    dynamic skipping problem in the context of sequential decision making and propose a hybrid learning algorithm that combines supervised learning
+    and reinforcement learning to address the challenges of non-differentiable skipping decisions. We show SkipNet reduces computation by 30-90% while
+    preserving the accuracy of the original model on four benchmark datasets and outperforms the state-of-the-art dynamic networks and static
+    compression methods. We also qualitatively evaluate the gating policy to reveal a relationship between image scale and saliency and the number of
+    layers skipped.
+
+### R00003 | 2017 | Unpublished | Lang: n/a
+TI: Priority Rules on ATN (PRT) Intersections
+AB: In Autonomous Transit Networks some basic elements influence the throughput: network structure, maximum velocity, number of vehicles etc. Other
+    parameters like station structure, dynamic routing or vehicle behavior on intersections play minor role. Yet in highly congested nets, when
+    vehicles interfere in the traffic, some subtle decisions may influence overall system ridership. We tested the impact of intersection priority
+    rules on passenger waiting time, which measures the throughput. The dependence occurred its relevance in a crowded network.
+
+### R00004 | 2018 | Unpublished | Lang: n/a
+TI: Accurate reconstruction of image stimuli from human fMRI based on the decoding model with capsule network architecture
+AB: In neuroscience, all kinds of computation models were designed to answer the open question of how sensory stimuli are encoded by neurons and
+    conversely, how sensory stimuli can be decoded from neuronal activities. Especially, functional Magnetic Resonance Imaging (fMRI) studies have
+    made many great achievements with the rapid development of the deep network computation. However, comparing with the goal of decoding orientation,
+    position and object category from activities in visual cortex, accurate reconstruction of image stimuli from human fMRI is a still challenging
+    work. In this paper, the capsule network (CapsNet) architecture based visual reconstruction (CNAVR) method is developed to reconstruct image
+    stimuli. The capsule means containing a group of neurons to perform the better organization of feature structure and representation, inspired by
+    the structure of cortical mini column including several hundred neurons in primates. The high-level capsule features in the CapsNet includes
+    diverse features of image stimuli such as semantic class, orientation, location and so on. We used these features to bridge between human fMRI and
+    image stimuli. We firstly employed the CapsNet to train the nonlinear mapping from image stimuli to high-level capsule features, and from
+    high-level capsule features to image stimuli again in an end-to-end manner. After estimating the serviceability of each voxel by encoding
+    performance to accomplish the selecting of voxels, we secondly trained the nonlinear mapping from dimension-decreasing fMRI data to high-level
+    capsule features. Finally, we can predict the high-level capsule features with fMRI data, and reconstruct image stimuli with the CapsNet. We
+    evaluated the proposed CNAVR method on the dataset of handwritten digital images, and exceeded about 10% than the accuracy of all existing
+    state-of-the-art methods on the structural similarity index (SSIM).
+
+### R00005 | 2018 | Unpublished | Lang: n/a
+TI: Brain Tumor Type Classification via Capsule Networks
+AB: Brain tumor is considered as one of the deadliest and most common form of cancer both in children and in adults. Consequently, determining the
+    correct type of brain tumor in early stages is of significant importance to devise a precise treatment plan and predict patient's response to the
+    adopted treatment. In this regard, there has been a recent surge of interest in designing Convolutional Neural Networks (CNNs) for the problem of
+    brain tumor type classification. However, CNNs typically require large amount of training data and can not properly handle input transformations.
+    Capsule networks (referred to as CapsNets) are brand new machine learning architectures proposed very recently to overcome these shortcomings of
+    CNNs, and posed to revolutionize deep learning solutions. Of particular interest to this work is that Capsule networks are robust to rotation and
+    affine transformation, and require far less training data, which is the case for processing medical image datasets including brain Magnetic
+    Resonance Imaging (MRI) images. In this paper, we focus to achieve the following four objectives: (i) Adopt and incorporate CapsNets for the
+    problem of brain tumor classification to design an improved architecture which maximizes the accuracy of the classification problem at hand; (ii)
+    Investigate the over-fitting problem of CapsNets based on a real set of MRI images; (iii) Explore whether or not CapsNets are capable of providing
+    better fit for the whole brain images or just the segmented tumor, and; (iv) Develop a visualization paradigm for the output of the CapsNet to
+    better explain the learned features. Our results show that the proposed approach can successfully overcome CNNs for the brain tumor classification
+    problem.
+
+### R00006 | 2018 | Unpublished | Lang: n/a
+TI: Improved Explainability of Capsule Networks: Relevance Path by Agreement
+AB: Recent advancements in signal processing and machine learning domains have resulted in an extensive surge of interest in deep learning models due
+    to their unprecedented performance and high accuracy for different and challenging problems of significant engineering importance. However, when
+    such deep learning architectures are utilized for making critical decisions such as the ones that involve human lives (e.g., in medical
+    applications), it is of paramount importance to understand, trust, and in one word "explain" the rational behind deep models' decisions.
+    Currently, deep learning models are typically considered as black-box systems, which do not provide any clue on their internal processing actions.
+    Although some recent efforts have been initiated to explain behavior and decisions of deep networks, explainable artificial intelligence (XAI)
+    domain is still in its infancy. In this regard, we consider capsule networks (referred to as CapsNets), which are novel deep structures; recently
+    proposed as an alternative counterpart to convolutional neural networks (CNNs), and posed to change the future of machine intelligence. In this
+    paper, we investigate and analyze structures and behaviors of the CapsNets and illustrate potential explainability properties of such networks.
+    Furthermore, we show possibility of transforming deep learning architectures in to transparent networks via incorporation of capsules in different
+    layers instead of convolution layers of the CNNs.
+
+### R00007 | 2018 | Unpublished | Lang: n/a
+TI: Comparing Generative Adversarial Network Techniques for Image Creation and Modification
+AB: Generative adversarial networks (GANs) have demonstrated to be successful at generating realistic real-world images. In this paper we compare
+    various GAN techniques, both supervised and unsupervised. The effects on training stability of different objective functions are compared. We add
+    an encoder to the network, making it possible to encode images to the latent space of the GAN. The generator, discriminator and encoder are
+    parameterized by deep convolutional neural networks. For the discriminator network we experimented with using the novel Capsule Network, a
+    state-of-the-art technique for detecting global features in images. Experiments are performed using a digit and face dataset, with various
+    visualizations illustrating the results. The results show that using the encoder network it is possible to reconstruct images. With the
+    conditional GAN we can alter visual attributes of generated or encoded images. The experiments with the Capsule Network as discriminator result in
+    generated images of a lower quality, compared to a standard convolutional neural network.
+
+### R00008 | 2018 | Unpublished | Lang: n/a
+TI: Capsules for Object Segmentation
+AB: Convolutional neural networks (CNNs) have shown remarkable results over the last several years for a wide range of computer vision tasks. A new
+    architecture recently introduced by Sabour et al., referred to as a capsule networks with dynamic routing, has shown great initial results for
+    digit recognition and small image classification. The success of capsule networks lies in their ability to preserve more information about the
+    input by replacing max-pooling layers with convolutional strides and dynamic routing, allowing for preservation of part-whole relationships in the
+    data. This preservation of the input is demonstrated by reconstructing the input from the output capsule vectors. Our work expands the use of
+    capsule networks to the task of object segmentation for the first time in the literature. We extend the idea of convolutional capsules with
+    locally-connected routing and propose the concept of deconvolutional capsules. Further, we extend the masked reconstruction to reconstruct the
+    positive input class. The proposed convolutional-deconvolutional capsule network, called SegCaps, shows strong results for the task of object
+    segmentation with substantial decrease in parameter space. As an example application, we applied the proposed SegCaps to segment pathological
+    lungs from low dose CT scans and compared its accuracy and efficiency with other U-Net-based architectures. SegCaps is able to handle large image
+    sizes (512 x 512) as opposed to baseline capsules (typically less than 32 x 32). The proposed SegCaps reduced the number of parameters of U-Net
+    architecture by 95.4% while still providing a better segmentation accuracy.
+
+### R00009 | 2018 | Unpublished | Lang: n/a
+TI: Deformable Part Networks
+AB: In this paper we propose novel Deformable Part Networks (DPNs) to learn {\em pose-invariant} representations for 2D object recognition. In
+    contrast to the state-of-the-art pose-aware networks such as CapsNet \cite{sabour2017dynamic} and STN \cite{jaderberg2015spatial}, DPNs can be
+    naturally {\em interpreted} as an efficient solver for a challenging detection problem, namely Localized Deformable Part Models (LDPMs) where
+    localization is introduced to DPMs as another latent variable for searching for the best poses of objects over all pixels and (predefined) scales.
+    In particular we construct DPNs as sequences of such LDPM units to model the semantic and spatial relations among the deformable parts as
+    hierarchical composition and spatial parsing trees. Empirically our 17-layer DPN can outperform both CapsNets and STNs significantly on affNIST
+    \cite{sabour2017dynamic}, for instance, by 19.19\% and 12.75\%, respectively, with better generalization and better tolerance to affine
+    transformations.
+
+### R00010 | 2018 | Unpublished | Lang: n/a
+TI: Generative Adversarial Network Architectures For Image Synthesis Using Capsule Networks
+AB: In this paper, we propose Generative Adversarial Network (GAN) architectures that use Capsule Networks for image-synthesis. Based on the principal
+    of positional-equivariance of features, Capsule Network's ability to encode spatial relationships between the features of the image helps it
+    become a more powerful critic in comparison to Convolutional Neural Networks (CNNs) used in current architectures for image synthesis. Our
+    proposed GAN architectures learn the data manifold much faster and therefore, synthesize visually accurate images in significantly lesser number
+    of training samples and training epochs in comparison to GANs and its variants that use CNNs. Apart from analyzing the quantitative results
+    corresponding the images generated by different architectures, we also explore the reasons for the lower coverage and diversity explored by the
+    GAN architectures that use CNN critics.
+
+### R00011 | 2018 | Unpublished | Lang: n/a
+TI: Group Equivariant Capsule Networks
+AB: We present group equivariant capsule networks, a framework to introduce guaranteed equivariance and invariance properties to the capsule network
+    idea. Our work can be divided into two contributions. First, we present a generic routing by agreement algorithm defined on elements of a group
+    and prove that equivariance of output pose vectors, as well as invariance of output activations, hold under certain conditions. Second, we connect
+    the resulting equivariant capsule networks with work from the field of group convolutional networks. Through this connection, we provide
+    intuitions of how both methods relate and are able to combine the strengths of both approaches in one deep neural network architecture. The
+    resulting framework allows sparse evaluation of the group convolution operator, provides control over specific equivariance and invariance
+    properties, and can use routing by agreement instead of pooling operations. In addition, it is able to provide interpretable and equivariant
+    representation vectors as output capsules, which disentangle evidence of object existence from its pose.
+
+### R00012 | 2018 | Unpublished | Lang: n/a
+TI: Dynamic Routing on Deep Neural Network for Thoracic Disease Classification and Sensitive Area Localization
+AB: We present and evaluate a new deep neural network architecture for automatic thoracic disease detection on chest X-rays. Deep neural networks have
+    shown great success in a plethora of visual recognition tasks such as image classification and object detection by stacking multiple layers of
+    convolutional neural networks (CNN) in a feed-forward manner. However, the performance gain by going deeper has reached bottlenecks as a result of
+    the trade-off between model complexity and discrimination power. We address this problem by utilizing the recently developed routing-by agreement
+    mechanism in our architecture. A novel characteristic of our network structure is that it extends routing to two types of layer connections (1)
+    connection between feature maps in dense layers, (2) connection between primary capsules and prediction capsules in final classification layer. We
+    show that our networks achieve comparable results with much fewer layers in the measurement of AUC score. We further show the combined benefits of
+    model interpretability by generating Gradient-weighted Class Activation Mapping (Grad-CAM) for localization. We demonstrate our results on the NIH
+    chestX-ray14 dataset that consists of 112,120 images on 30,805 unique patients including 14 kinds of lung diseases.
+
+### R00013 | 2018 | Unpublished | Lang: n/a
+TI: Capsule Networks for Protein Structure Classification and Prediction
+AB: Capsule Networks have great potential to tackle problems in structural biology because of their attention to hierarchical relationships. This
+    paper describes the implementation and application of a Capsule Network architecture to the classification of RAS protein family structures on
+    GPU-based computational resources. The proposed Capsule Network trained on 2D and 3D structural encodings can successfully classify HRAS and KRAS
+    structures. The Capsule Network can also classify a protein-based dataset derived from a PSI-BLAST search on sequences of KRAS and HRAS mutations.
+    Our results show an accuracy improvement compared to traditional convolutional networks, while improving interpretability through visualization of
+    activation vectors.
+
+### R00014 | 2018 | Unpublished | Lang: n/a
+TI: Generalized Capsule Networks with Trainable Routing Procedure
+AB: CapsNet (Capsule Network) was first proposed by~\citet{capsule} and later another version of CapsNet was proposed by~\citet{emrouting}. CapsNet
+    has been proved effective in modeling spatial features with much fewer parameters. However, the routing procedures in both papers are not well
+    incorporated into the whole training process. The optimal number of routing procedure is misery which has to be found manually. To overcome this
+    disadvantages of current routing procedures in CapsNet, we embed the routing procedure into the optimization procedure with all other parameters
+    in neural networks, namely, make coupling coefficients in the routing procedure become completely trainable. We call it Generalized CapsNet
+    (G-CapsNet). We implement both "full-connected" version of G-CapsNet and "convolutional" version of G-CapsNet. G-CapsNet achieves a similar
+    performance in the dataset MNIST as in the original papers. We also test two capsule packing method (cross feature maps or with feature maps) from
+    previous convolutional layers and see no evident difference. Besides, we also explored possibility of stacking multiple capsule layers. The code
+    is shared on \hyperlink{https://github.com/chenzhenhua986/CAFFE-CapsNet}{CAFFE-CapsNet}.
+
+### R00015 | 2018 | Unpublished | Lang: n/a
+TI: Cognitive Consistency Routing Algorithm of Capsule-network
+AB: Artificial Neural Networks (ANNs) are computational models inspired by the central nervous system (especially the brain) of animals and are used
+    to estimate or generate unknown approximation functions relied on large amounts of inputs. Capsule Neural Network (Sabour S, et al.[2017]) is a
+    novel structure of Convolutional Neural Networks which simulates the visual processing system of human brain. In this paper, we introduce
+    psychological theories which called Cognitive Consistency to optimize the routing algorithm of Capsnet to make it more close to the work pattern
+    of human brain. It has been shown in the experiment that a progress had been made compared with the baseline.
+
+### R00016 | 2018 | Unpublished | Lang: n/a
+TI: A Context-aware Capsule Network for Multi-label Classification
+AB: Recently proposed Capsule Network is a brain inspired architecture that brings a new paradigm to deep learning by modelling input domain
+    variations through vector based representations. Despite being a seminal contribution, CapsNet does not explicitly model structured relationships
+    between the detected entities and among the capsule features for related inputs. Motivated by the working of cortical network in human visual
+    system, we seek to resolve CapsNet limitations by proposing several intuitive modifications to the CapsNet architecture. We introduce, (1) a novel
+    routing weight initialization technique, (2) an improved CapsNet design that exploits semantic relationships between the primary capsule
+    activations using a densely connected Conditional Random Field and (3) a Cholesky transformation based correlation module to learn a general
+    priority scheme. Our proposed design allows CapsNet to scale better to more complex problems, such as the multi-label classification task, where
+    semantically related categories co-exist with various interdependencies. We present theoretical bases for our extensions and demonstrate
+    significant improvements on ADE20K scene dataset.
+
+### R00017 | 2018 | Unpublished | Lang: n/a
+TI: Polyphonic Sound Event Detection by using Capsule Neural Networks
+AB: Artificial sound event detection (SED) has the aim to mimic the human ability to perceive and understand what is happening in the surroundings.
+    Nowadays, Deep Learning offers valuable techniques for this goal such as Convolutional Neural Networks (CNNs). The Capsule Neural Network
+    (CapsNet) architecture has been recently introduced in the image processing field with the intent to overcome some of the known limitations of
+    CNNs, specifically regarding the scarce robustness to affine transformations (i.e., perspective, size, orientation) and the detection of
+    overlapped images. This motivated the authors to employ CapsNets to deal with the polyphonic-SED task, in which multiple sound events occur
+    simultaneously. Specifically, we propose to exploit the capsule units to represent a set of distinctive properties for each individual sound
+    event. Capsule units are connected through a so-called "dynamic routing" that encourages learning part-whole relationships and improves the
+    detection performance in a polyphonic context. This paper reports extensive evaluations carried out on three publicly available datasets, showing
+    how the CapsNet-based algorithm not only outperforms standard CNNs but also allows to achieve the best results with respect to the state of the
+    art algorithms.
+
+### R00018 | 2018 | Unpublished | Lang: n/a
+TI: Forecasting Transportation Network Speed Using Deep Capsule Networks with Nested LSTM Models
+AB: Accurate and reliable traffic forecasting for complicated transportation networks is of vital importance to modern transportation management. The
+    complicated spatial dependencies of roadway links and the dynamic temporal patterns of traffic states make it particularly challenging. To address
+    these challenges, we propose a new capsule network (CapsNet) to extract the spatial features of traffic networks and utilize a nested LSTM (NLSTM)
+    structure to capture the hierarchical temporal dependencies in traffic sequence data. A framework for network-level traffic forecasting is also
+    proposed by sequentially connecting CapsNet and NLSTM. On the basis of literature review, our study is the first to adopt CapsNet and NLSTM in the
+    field of traffic forecasting. An experiment on a Beijing transportation network with 278 links shows that the proposed framework with the
+    capability of capturing complicated spatiotemporal traffic patterns outperforms multiple state-of-the-art traffic forecasting baseline models. The
+    superiority and feasibility of CapsNet and NLSTM are also demonstrated, respectively, by visualizing and quantitatively evaluating the
+    experimental results.
+
+### R00019 | 2018 | Unpublished | Lang: n/a
+TI: Towards Linear Time Neural Machine Translation with Capsule Networks
+AB: In this study, we first investigate a novel capsule network with dynamic routing for linear time Neural Machine Translation (NMT), referred as
+    \textsc{CapsNMT}. \textsc{CapsNMT} uses an aggregation mechanism to map the source sentence into a matrix with pre-determined size, and then
+    applys a deep LSTM network to decode the target sequence from the source representation. Unlike the previous work \cite{sutskever2014sequence} to
+    store the source sentence with a passive and bottom-up way, the dynamic routing policy encodes the source sentence with an iterative process to
+    decide the credit attribution between nodes from lower and higher layers. \textsc{CapsNMT} has two core properties: it runs in time that is linear
+    in the length of the sequences and provides a more flexible way to select, represent and aggregates the part-whole information of the source
+    sentence. On WMT14 English-German task and a larger WMT14 English-French task, \textsc{CapsNMT} achieves comparable results with the
+    state-of-the-art NMT systems. To the best of our knowledge, this is the first work that capsule networks have been empirically investigated for
+    sequence to sequence problems.
+
+### R00020 | 2018 | Unpublished | Lang: n/a
+TI: Increasing the adversarial robustness and explainability of capsule networks with $γ$-capsules
+AB: In this paper we introduce a new inductive bias for capsule networks and call networks that use this prior $γ$-capsule networks. Our inductive
+    bias that is inspired by TE neurons of the inferior temporal cortex increases the adversarial robustness and the explainability of capsule
+    networks. A theoretical framework with formal definitions of $γ$-capsule networks and metrics for evaluation are also provided. Under our
+    framework we show that common capsule networks do not necessarily make use of this inductive bias. For this reason we introduce a novel routing
+    algorithm and use a different training algorithm to be able to implement $γ$-capsule networks. We then show experimentally that $γ$-capsule
+    networks are indeed more transparent and more robust against adversarial attacks than regular capsule networks.
+
+### R00021 | 2018 | Unpublished | Lang: n/a
+TI: State representation learning with recurrent capsule networks
+AB: Unsupervised learning of compact and relevant state representations has been proved very useful at solving complex reinforcement learning tasks.
+    In this paper, we propose a recurrent capsule network that learns such representations by trying to predict the future observations in an agent's
+    trajectory.
+
+### R00022 | 2018 | Unpublished | Lang: n/a
+TI: Predicting Group Cohesiveness in Images
+AB: The cohesiveness of a group is an essential indicator of the emotional state, structure and success of a group of people. We study the factors
+    that influence the perception of group-level cohesion and propose methods for estimating the human-perceived cohesion on the group cohesiveness
+    scale. In order to identify the visual cues (attributes) for cohesion, we conducted a user survey. Image analysis is performed at a group-level
+    via a multi-task convolutional neural network. For analyzing the contribution of facial expressions of the group members for predicting the Group
+    Cohesion Score (GCS), a capsule network is explored. We add GCS to the Group Affect database and propose the `GAF-Cohesion database'. The proposed
+    model performs well on the database and is able to achieve near human-level performance in predicting a group's cohesion score. It is interesting
+    to note that group cohesion as an attribute, when jointly trained for group-level emotion prediction, helps in increasing the performance for the
+    later task. This suggests that group-level emotion and cohesion are correlated.
+
+### R00023 | 2019 | Unpublished | Lang: n/a
+TI: TraceCaps: A Capsule-based Neural Network for Semantic Segmentation
+AB: In this paper, we propose a capsule-based neural network model to solve the semantic segmentation problem. By taking advantage of the extractable
+    part-whole dependencies available in capsule layers, we derive the probabilities of the class labels for individual capsules through a recursive,
+    layer-by-layer procedure. We model this procedure as a traceback pipeline and take it as a central piece to build an end-to-end segmentation
+    network. Under the proposed framework, image-level class labels and object boundaries are jointly sought in an explicit manner, which poses a
+    significant advantage over the state-of-the-art fully convolutional network (FCN) solutions. With the capability to extracted part-whole
+    information, our traceback pipeline can potentially be utilized as the building blocks to design interpretable neural networks. Experiments
+    conducted on modified MNIST and neuroimages demonstrate that our model considerably enhance the segmentation performance compared to the leading
+    FCN variants.
+
+### R00024 | 2019 | Unpublished | Lang: n/a
+TI: An Effective Hit-or-Miss Layer Favoring Feature Interpretation as Learned Prototypes Deformations
+AB: Neural networks designed for the task of classification have become a commodity in recent years. Many works target the development of more
+    effective networks, which results in a complexification of their architectures with more layers, multiple sub-networks, or even the combination of
+    multiple classifiers, but this often comes at the expense of producing uninterpretable black boxes. In this paper, we redesign a simple capsule
+    network to enable it to synthesize class-representative samples, called prototypes, by replacing the last layer with a novel Hit-or-Miss layer.
+    This layer contains activated vectors, called capsules, that we train to hit or miss a fixed target capsule by tailoring a specific centripetal
+    loss function. This possibility allows to develop a data augmentation step combining information from the data space and the feature space,
+    resulting in a hybrid data augmentation process. We show that our network, named HitNet, is able to reach better performances than those
+    reproduced with the initial CapsNet on several datasets, while allowing to visualize the nature of the features extracted as deformations of the
+    prototypes, which provides a direct insight into the feature representation learned by the network .
+
+### R00025 | 2019 | Unpublished | Lang: n/a
+TI: TCDCaps: Visual Tracking via Cascaded Dense Capsules
+AB: The critical challenge in tracking-by-detection framework is how to avoid drift problem during online learning, where the robust features for a
+    variety of appearance changes are difficult to be learned and a reasonable intersection over union (IoU) threshold that defines the true/false
+    positives is hard to set. This paper presents the TCDCaps method to address the problems above via a cascaded dense capsule architecture. To get
+    robust features, we extend original capsules with dense-connected routing, which are referred as DCaps. Depending on the preservation of
+    part-whole relationships in the Capsule Networks, our dense-connected capsules can capture a variety of appearance variations. In addition, to
+    handle the issue of IoU threshold, a cascaded DCaps model (CDCaps) is proposed to improve the quality of candidates, it consists of sequential
+    DCaps trained with increasing IoU thresholds so as to sequentially improve the quality of candidates. Extensive experiments on 3 popular
+    benchmarks demonstrate the robustness of the proposed TCDCaps.
+
+### R00026 | 2019 | Unpublished | Lang: n/a
+TI: Capsule Networks with Max-Min Normalization
+AB: Capsule Networks (CapsNet) use the Softmax function to convert the logits of the routing coefficients into a set of normalized values that signify
+    the assignment probabilities between capsules in adjacent layers. We show that the use of Softmax prevents capsule layers from forming optimal
+    couplings between lower and higher-level capsules. Softmax constrains the dynamic range of the routing coefficients and leads to probabilities
+    that remain mostly uniform after several routing iterations. Instead, we propose the use of Max-Min normalization. Max-Min performs a
+    scale-invariant normalization of the logits that allows each lower-level capsule to take on an independent value, constrained only by the bounds
+    of normalization. Max-Min provides consistent improvement in test accuracy across five datasets and allows more routing iterations without a
+    decrease in network performance. A single CapsNet trained using Max-Min achieves an improved test error of 0.20% on the MNIST dataset. With a
+    simple 3-model majority vote, we achieve a test error of 0.17% on MNIST.
+
+### R00027 | 2019 | Unpublished | Lang: n/a
+TI: Reducing the dilution: An analysis of the information sensitiveness of capsule network with a practical improvement method
+AB: Capsule network has shown various advantages over convolutional neural network (CNN). It keeps more precise spatial information than CNN and uses
+    equivariance instead of invariance during inference and highly potential to be a new effective tool for visual tasks. However, the current capsule
+    networks have incompatible performance with CNN when facing datasets with background and complex target objects and are lacking in universal and
+    efficient regularization method. We analyze a main reason of the incompatible performance as the conflict between information sensitiveness of
+    capsule network and unreasonably higher activation value distribution of capsules in primary capsule layer. Correspondingly, we propose a
+    practical improvement method by restraining the activation value of capsules in primary capsule layer to suppress non-informative capsules and
+    highlight discriminative capsules. In the experiments, the method has achieved better performances on various mainstream datasets. In addition,
+    the proposed improvement methods can be seen as a suitable, simple and efficient regularization method that can be generally used in capsule
+    network.
+
+### R00028 | 2019 | Unpublished | Lang: n/a
+TI: Cumulative Prospect Theory Based Dynamic Pricing for Shared Mobility on Demand Services
+AB: Cumulative Prospect Theory (CPT) is a modeling tool widely used in behavioral economics and cognitive psychology that captures subjective decision
+    making of individuals under risk or uncertainty. In this paper, we propose a dynamic pricing strategy for Shared Mobility on Demand Services
+    (SMoDSs) using a passenger behavioral model based on CPT. This dynamic pricing strategy together with dynamic routing via a constrained
+    optimization algorithm that we have developed earlier, provide a complete solution customized for SMoDS of multi-passenger transportation. The
+    basic principles of CPT and the derivation of the passenger behavioral model in the SMoDS context are described in detail. The implications of CPT
+    on dynamic pricing of the SMoDS are delineated using computational experiments involving passenger preferences. These implications include
+    interpretation of the classic fourfold pattern of risk attitudes, strong risk aversion over mixed prospects, and behavioral preferences of self
+    reference. Overall, it is argued that the use of the CPT framework corresponds to a crucial building block in designing socio-technical systems by
+    allowing quantification of subjective decision making under risk or uncertainty that is perceived to be otherwise qualitative.
+
+### R00029 | 2019 | Unpublished | Lang: n/a
+TI: Assessing Capsule Networks With Biased Data
+AB: Machine learning based methods achieves impressive results in object classification and detection. Utilizing representative data of the visual
+    world during the training phase is crucial to achieve good performance with such data driven approaches. However, it not always possible to access
+    bias-free datasets thus, robustness to biased data is a desirable property for a learning system. Capsule Networks have been introduced recently
+    and their tolerance to biased data has received little attention. This paper aims to fill this gap and proposes two experimental scenarios to
+    assess the tolerance to imbalanced training data and to determine the generalization performance of a model with unfamiliar affine transformations
+    of the images. This paper assesses dynamic routing and EM routing based Capsule Networks and proposes a comparison with Convolutional Neural
+    Networks in the two tested scenarios. The presented results provide new insights into the behaviour of capsule networks.
+
+### R00030 | 2019 | Unpublished | Lang: n/a
+TI: Fast Inference in Capsule Networks Using Accumulated Routing Coefficients
+AB: We present a method for fast inference in Capsule Networks (CapsNets) by taking advantage of a key insight regarding the routing coefficients that
+    link capsules between adjacent network layers. Since the routing coefficients are responsible for assigning object parts to wholes, and an object
+    whole generally contains similar intra-class and dissimilar inter-class parts, the routing coefficients tend to form a unique signature for each
+    object class. For fast inference, a network is first trained in the usual manner using examples from the training dataset. Afterward, the routing
+    coefficients associated with the training examples are accumulated offline and used to create a set of "master" routing coefficients. During
+    inference, these master routing coefficients are used in place of the dynamically calculated routing coefficients. Our method effectively replaces
+    the for-loop iterations in the dynamic routing procedure with a single matrix multiply operation, providing a significant boost in inference
+    speed. Compared with the dynamic routing procedure, fast inference decreases the test accuracy for the MNIST, Background MNIST, Fashion MNIST, and
+    Rotated MNIST datasets by less than 0.5% and by approximately 5% for CIFAR10.
+
+### R00031 | 2019 | Unpublished | Lang: n/a
+TI: Multi-Interest Network with Dynamic Routing for Recommendation at Tmall
+AB: Industrial recommender systems usually consist of the matching stage and the ranking stage, in order to handle the billion-scale of users and
+    items. The matching stage retrieves candidate items relevant to user interests, while the ranking stage sorts candidate items by user interests.
+    Thus, the most critical ability is to model and represent user interests for either stage. Most of the existing deep learning-based models
+    represent one user as a single vector which is insufficient to capture the varying nature of user's interests. In this paper, we approach this
+    problem from a different view, to represent one user with multiple vectors encoding the different aspects of the user's interests. We propose the
+    Multi-Interest Network with Dynamic routing (MIND) for dealing with user's diverse interests in the matching stage. Specifically, we design a
+    multi-interest extractor layer based on capsule routing mechanism, which is applicable for clustering historical behaviors and extracting diverse
+    interests. Furthermore, we develop a technique named label-aware attention to help learn a user representation with multiple vectors. Through
+    extensive experiments on several public benchmarks and one large-scale industrial dataset from Tmall, we demonstrate that MIND can achieve
+    superior performance than state-of-the-art methods for recommendation. Currently, MIND has been deployed for handling major online traffic at the
+    homepage on Mobile Tmall App.
+
+### R00032 | 2019 | Unpublished | Lang: n/a
+TI: Question Guided Modular Routing Networks for Visual Question Answering
+AB: This paper studies the task of Visual Question Answering (VQA), which is topical in Multimedia community recently. Particularly, we explore two
+    critical research problems existed in VQA: (1) efficiently fusing the visual and textual modalities; (2) enabling the visual reasoning ability of
+    VQA models in answering complex questions. To address these challenging problems, a novel Question Guided Modular Routing Networks (QGMRN) has
+    been proposed in this paper. Particularly, The QGMRN is composed of visual, textual and routing network. The visual and textual network serve as
+    the backbones for the generic feature extractors of visual and textual modalities. QGMRN can fuse the visual and textual modalities at multiple
+    semantic levels. Typically, the visual reasoning is facilitated by the routing network in a discrete and stochastic way by using Gumbel-Softmax
+    trick for module selection. When the input reaches a certain modular layer, routing network newly proposed in this paper, dynamically selects a
+    portion of modules from that layer to process the input depending on the question features generated by the textual network. It can also learn to
+    reason by routing between the generic modules without additional supervision information or expert knowledge. Benefiting from the dynamic routing
+    mechanism, QGMRN can outperform the previous classical VQA methods by a large margin and achieve the competitive results against the
+    state-of-the-art methods. Furthermore, attention mechanism is integrated into our QGMRN model and thus can further boost the model performance.
+    Empirically, extensive experiments on the CLEVR and CLEVR-Humans datasets validate the effectiveness of our proposed model, and the
+    state-of-the-art performance has been achieved.
+
+### R00033 | 2019 | Unpublished | Lang: n/a
+TI: DeepCaps: Going Deeper with Capsule Networks
+AB: Capsule Network is a promising concept in deep learning, yet its true potential is not fully realized thus far, providing sub-par performance on
+    several key benchmark datasets with complex data. Drawing intuition from the success achieved by Convolutional Neural Networks (CNNs) by going
+    deeper, we introduce DeepCaps1, a deep capsule network architecture which uses a novel 3D convolution based dynamic routing algorithm. With
+    DeepCaps, we surpass the state-of-the-art results in the capsule network domain on CIFAR10, SVHN and Fashion MNIST, while achieving a 68%
+    reduction in the number of parameters. Further, we propose a class-independent decoder network, which strengthens the use of reconstruction loss
+    as a regularization term. This leads to an interesting property of the decoder, which allows us to identify and control the physical attributes of
+    the images represented by the instantiation parameters.
+
+### R00034 | 2019 | Unpublished | Lang: n/a
+TI: Dynamic Past and Future for Neural Machine Translation
+AB: Previous studies have shown that neural machine translation (NMT) models can benefit from explicitly modeling translated (Past) and untranslated
+    (Future) to groups of translated and untranslated contents through parts-to-wholes assignment. The assignment is learned through a novel variant
+    of routing-by-agreement mechanism (Sabour et al., 2017), namely {\em Guided Dynamic Routing}, where the translating status at each decoding step
+    {\em guides} the routing process to assign each source word to its associated group (i.e., translated or untranslated content) represented by a
+    capsule, enabling translation to be made from holistic context. Experiments show that our approach achieves substantial improvements over both
+    RNMT and Transformer by producing more adequate translations. Extensive analysis demonstrates that our method is highly interpretable, which is
+    able to recognize the translated and untranslated contents as expected.
+
+### R00035 | 2019 | Unpublished | Lang: n/a
+TI: Self-Attention Capsule Networks for Object Classification
+AB: We propose a novel architecture for object classification, called Self-Attention Capsule Networks (SACN). SACN is the first model that
+    incorporates the Self-Attention mechanism as an integral layer within the Capsule Network (CapsNet). While the Self-Attention mechanism supplies a
+    long-range dependencies, results in selecting the more dominant image regions to focus on, the CapsNet analyzes the relevant features and their
+    spatial correlations inside these regions only. The features are extracted in the convolutional layer. Then, the Self-Attention layer learns to
+    suppress irrelevant regions based on features analysis and highlights salient features useful for a specific task. The attention map is then fed
+    into the CapsNet primary layer that is followed by a classification layer. The proposed SACN model was designed to solve two main limitations of
+    the baseline CapsNet - analysis of complex data and significant computational load. In this work, we use a shallow CapsNet architecture and
+    compensates for the absence of a deeper network by using the Self-Attention module to significantly improve the results. The proposed
+    Self-Attention CapsNet architecture was extensively evaluated on six different datasets, mainly on three different medical sets, in addition to
+    the natural MNIST, SVHN and CIFAR10. The model was able to classify images and their patches with diverse and complex backgrounds better than the
+    baseline CapsNet. As a result, the proposed Self-Attention CapsNet significantly improved classification performance within and across different
+    datasets and outperformed the baseline CapsNet, ResNet-18 and DenseNet-40 not only in classification accuracy but also in robustness.
+
+### R00036 | 2019 | Unpublished | Lang: n/a
+TI: Representation Quality Of Neural Networks Links To Adversarial Attacks and Defences
+AB: Neural networks have been shown vulnerable to a variety of adversarial algorithms. A crucial step to understanding the rationale for this lack of
+    robustness is to assess the potential of the neural networks' representation to encode the existing features. Here, we propose a method to
+    understand the representation quality of the neural networks using a novel test based on Zero-Shot Learning, entitled Raw Zero-Shot. The principal
+    idea is that, if an algorithm learns rich features, such features should be able to interpret "unknown" classes as an aggregate of previously
+    learned features. This is because unknown classes usually share several regular features with recognised classes, given the features learned are
+    general enough. We further introduce two metrics to assess these learned features to interpret unknown classes. One is based on inter-cluster
+    validation technique (Davies-Bouldin Index), and the other is based on the distance to an approximated ground-truth. Experiments suggest that
+    adversarial defences improve the representation of the classifiers, further suggesting that to improve the robustness of the classifiers, one has
+    to improve the representation quality also. Experiments also reveal a strong association (a high Pearson Correlation and low p-value) between the
+    metrics and adversarial attacks. Interestingly, the results indicate that dynamic routing networks such as CapsNet have better representation
+    while current deeper neural networks are trading off representation quality for accuracy. Code available at http://bit.ly/RepresentationMetrics.
+
+### R00037 | 2019 | Unpublished | Lang: n/a
+TI: CapsNets Continuing the Convolutional Quest
+AB: Capsule networks are ideal tools to combine event-level and subjet information at the LHC. After benchmarking our capsule network against standard
+    convolutional networks, we show how multi-class capsules extract a resonance decaying to top quarks from both, QCD di-jet and the top continuum
+    backgrounds. We then show how its results can be easily interpreted. Finally, we use associated top-Higgs production to demonstrate that capsule
+    networks can work on overlaying images to go beyond calorimeter information.
+
+### R00038 | 2019 | Unpublished | Lang: n/a
+TI: A Capsule Network for Recommendation and Explaining What You Like and Dislike
+AB: User reviews contain rich semantics towards the preference of users to features of items. Recently, many deep learning based solutions have been
+    proposed by exploiting reviews for recommendation. The attention mechanism is mainly adopted in these works to identify words or aspects that are
+    important for rating prediction. However, it is still hard to understand whether a user likes or dislikes an aspect of an item according to what
+    viewpoint the user holds and to what extent, without examining the review details. Here, we consider a pair of a viewpoint held by a user and an
+    aspect of an item as a logic unit. Reasoning a rating behavior by discovering the informative logic units from the reviews and resolving their
+    corresponding sentiments could enable a better rating prediction with explanation. To this end, in this paper, we propose a capsule network based
+    model for rating prediction with user reviews, named CARP. For each user-item pair, CARP is devised to extract the informative logic units from
+    the reviews and infer their corresponding sentiments. The model firstly extracts the viewpoints and aspects from the user and item review
+    documents respectively. Then we derive the representation of each logic unit based on its constituent viewpoint and aspect. A sentiment capsule
+    architecture with a novel Routing by Bi-Agreement mechanism is proposed to identify the informative logic unit and the sentiment based
+    representations in user-item level for rating prediction. Extensive experiments are conducted over seven real-world datasets with diverse
+    characteristics. Our results demonstrate that the proposed CARP obtains substantial performance gain over recently proposed state-of-the-art
+    models in terms of prediction accuracy. Further analysis shows that our model can successfully discover the interpretable reasons at a finer level
+    of granularity.
+
+### R00039 | 2019 | Unpublished | Lang: n/a
+TI: Attention routing between capsules
+AB: In this paper, we propose a new capsule network architecture called Attention Routing CapsuleNet (AR CapsNet). We replace the dynamic routing and
+    squash activation function of the capsule network with dynamic routing (CapsuleNet) with the attention routing and capsule activation. The
+    attention routing is a routing between capsules through an attention module. The attention routing is a fast forward-pass while keeping spatial
+    information. On the other hand, the intuitive interpretation of the dynamic routing is finding a centroid of the prediction capsules. Thus, the
+    squash activation function and its variant focus on preserving a vector orientation. However, the capsule activation focuses on performing a
+    capsule-scale activation function. We evaluate our proposed model on the MNIST, affNIST, and CIFAR-10 classification tasks. The proposed model
+    achieves higher accuracy with fewer parameters (x0.65 in the MNIST, x0.82 in the CIFAR-10) and less training time than CapsuleNet (x0.19 in the
+    MNIST, x0.35 in the CIFAR-10). These results validate that designing a capsule-scale operation is a key factor to implement the capsule concept.
+    Also, our experiment shows that our proposed model is transformation equivariant as CapsuleNet. As we perturb each element of the output capsule,
+    the decoder attached to the output capsules shows global variations. Further experiments show that the difference in the capsule features caused
+    by applying affine transformations on an input image is significantly aligned in one direction.
+
+### R00040 | 2019 | Unpublished | Lang: n/a
+TI: Detecting and Diagnosing Adversarial Images with Class-Conditional Capsule Reconstructions
+AB: Adversarial examples raise questions about whether neural network models are sensitive to the same visual features as humans. In this paper, we
+    first detect adversarial examples or otherwise corrupted images based on a class-conditional reconstruction of the input. To specifically attack
+    our detection mechanism, we propose the Reconstructive Attack which seeks both to cause a misclassification and a low reconstruction error. This
+    reconstructive attack produces undetected adversarial examples but with much smaller success rate. Among all these attacks, we find that CapsNets
+    always perform better than convolutional networks. Then, we diagnose the adversarial examples for CapsNets and find that the success of the
+    reconstructive attack is highly related to the visual similarity between the source and target class. Additionally, the resulting perturbations
+    can cause the input image to appear visually more like the target class and hence become non-adversarial. This suggests that CapsNets use features
+    that are more aligned with human perception and have the potential to address the central issue raised by adversarial examples.
+
+### R00041 | 2019 | Unpublished | Lang: n/a
+TI: Training capsules as a routing-weighted product of expert neurons
+AB: Capsules are the multidimensional analogue to scalar neurons in neural networks, and because they are multidimensional, much more complex routing
+    schemes can be used to pass information forward through the network than what can be used in traditional neural networks. This work treats
+    capsules as collections of neurons in a fully connected neural network, where sub-networks connecting capsules are weighted according to the
+    routing coefficients determined by routing by agreement. An energy function is designed to reflect this model, and it follows that capsule
+    networks with dynamic routing can be formulated as a product of expert neurons. By alternating between dynamic routing, which acts to both find
+    subnetworks within the overall network as well as to mix the model distribution, and updating the parameters by the gradient of the contrastive
+    divergence, a bottom-up, unsupervised learning algorithm is constructed for capsule networks with dynamic routing. The model and its training
+    algorithm are qualitatively tested in the generative sense, and is able to produce realistic looking images from standard vision datasets.
+
+### R00042 | 2019 | Unpublished | Lang: n/a
+TI: Recognizing Image Objects by Relational Analysis Using Heterogeneous Superpixels and Deep Convolutional Features
+AB: Superpixel-based methodologies have become increasingly popular in computer vision, especially when the computation is too expensive in time or
+    memory to perform with a large number of pixels or features. However, rarely is superpixel segmentation examined within the context of deep
+    convolutional neural network architectures. This paper presents a novel neural architecture that exploits the superpixel feature space. The visual
+    feature space is organized using superpixels to provide the neural network with a substructure of the images. As the superpixels associate the
+    visual feature space with parts of the objects in an image, the visual feature space is transformed into a structured vector representation per
+    superpixel. It is shown that it is feasible to learn superpixel features using capsules and it is potentially beneficial to perform image analysis
+    in such a structured manner. This novel deep learning architecture is examined in the context of an image classification task, highlighting
+    explicit interpretability (explainability) of the network's decision making. The results are compared against a baseline deep neural model, as
+    well as among superpixel capsule networks with a variety of hyperparameter settings.
+
+### R00043 | 2019 | Unpublished | Lang: n/a
+TI: Building Deep, Equivariant Capsule Networks
+AB: Capsule networks are constrained by the parameter-expensive nature of their layers, and the general lack of provable equivariance guarantees. We
+    present a variation of capsule networks that aims to remedy this. We identify that learning all pair-wise part-whole relationships between
+    capsules of successive layers is inefficient. Further, we also realise that the choice of prediction networks and the routing mechanism are both
+    key to equivariance. Based on these, we propose an alternative framework for capsule networks that learns to projectively encode the manifold of
+    pose-variations, termed the space-of-variation (SOV), for every capsule-type of each layer. This is done using a trainable, equivariant function
+    defined over a grid of group-transformations. Thus, the prediction-phase of routing involves projection into the SOV of a deeper capsule using the
+    corresponding function. As a specific instantiation of this idea, and also in order to reap the benefits of increased parameter-sharing, we use
+    type-homogeneous group-equivariant convolutions of shallower capsules in this phase. We also introduce an equivariant routing mechanism based on
+    degree-centrality. We show that this particular instance of our general model is equivariant, and hence preserves the compositional representation
+    of an input under transformations. We conduct several experiments on standard object-classification datasets that showcase the increased
+    transformation-robustness, as well as general performance, of our model to several capsule baselines.
+
+### R00044 | 2019 | Unpublished | Lang: n/a
+TI: Encoding Visual Attributes in Capsules for Explainable Medical Diagnoses
+AB: Convolutional neural network based systems have largely failed to be adopted in many high-risk application areas, including healthcare, military,
+    security, transportation, finance, and legal, due to their highly uninterpretable "black-box" nature. Towards solving this deficiency, we teach a
+    novel multi-task capsule network to improve the explainability of predictions by embodying the same high-level language used by human-experts. Our
+    explainable capsule network, X-Caps, encodes high-level visual object attributes within the vectors of its capsules, then forms predictions based
+    solely on these human-interpretable features. To encode attributes, X-Caps utilizes a new routing sigmoid function to independently route
+    information from child capsules to parents. Further, to provide radiologists with an estimate of model confidence, we train our network on a
+    distribution of expert labels, modeling inter-observer agreement and punishing over/under confidence during training, supervised by human-experts'
+    agreement. X-Caps simultaneously learns attribute and malignancy scores from a multi-center dataset of over 1000 CT scans of lung cancer screening
+    patients. We demonstrate a simple 2D capsule network can outperform a state-of-the-art deep dense dual-path 3D CNN at capturing
+    visually-interpretable high-level attributes and malignancy prediction, while providing malignancy prediction scores approaching that of
+    non-explainable 3D CNNs. To the best of our knowledge, this is the first study to investigate capsule networks for making predictions based on
+    radiologist-level interpretable attributes and its applications to medical image diagnosis. Code is publicly available at
+    https://github.com/lalonderodney/X-Caps .
+
+### R00045 | 2019 | Unpublished | Lang: n/a
+TI: Capsule and convolutional neural network-based SAR ship classification in Sentinel-1 data
+AB: Synthetic Aperture Radar (SAR) constitutes a fundamental asset for wide-areas monitoring with high-resolution requirements. The first SAR sensors
+    have given rise to coarse coastal and maritime monitoring applications, including oil spill, ship and ice floes detection. With the upgrade to
+    very high-resolution sensors in the recent years, with relatively new SAR missions such as Sentinel-1, a great deal of data providing a stronger
+    information content has been released, enabling more refined studies on general targets features and thus permitting complex classifications, as
+    for ship classification, which has become increasingly relevant given the growing need for coastal surveillance in commercial and military
+    segments. In the last decade, several works focused on this topic have been presented, generally based on radiometric features processing;
+    furthermore, in the very recent years a significant amount of research works have focused on emerging deep learning techniques, in particular on
+    Convolutional Neural Networks (CNN). Recently Capsule Neural Networks (CapsNets) have been presented, demonstrating a notable improvement in
+    capturing the properties of given entities, improving the use of spatial informations, in particular of spatial dependence between features, a
+    severely lacking feature in CNNs. In fact, CNNs pooling operations have been criticized for losing spatial relations, thus special capsules, along
+    with a new iterative routing-by-agreement mechanism, have been proposed. In this work a comparison between Capsule and CNNs potential in the ship
+    classification application domain is shown, by leveraging the OpenSARShip, a SAR Sentinel-1 ship chips dataset; in particular, a performance
+    comparison between capsule and various convolutional architectures is built, demonstrating better performances of CapsNet in classifying ships
+    within a small dataset.
+
+### R00046 | 2019 | Unpublished | Lang: n/a
+TI: TreeCaps: Tree-Structured Capsule Networks for Program Source Code Processing
+AB: Program comprehension is a fundamental task in software development and maintenance processes. Software developers often need to understand a
+    large amount of existing code before they can develop new features or fix bugs in existing programs. Being able to process programming language
+    code automatically and provide summaries of code functionality accurately can significantly help developers to reduce time spent in code
+    navigation and understanding, and thus increase productivity. Different from natural language articles, source code in programming languages often
+    follows rigid syntactical structures and there can exist dependencies among code elements that are located far away from each other through
+    complex control flows and data flows. Existing studies on tree-based convolutional neural networks (TBCNN) and gated graph neural networks (GGNN)
+    are not able to capture essential semantic dependencies among code elements accurately. In this paper, we propose novel tree-based capsule
+    networks (TreeCaps) and relevant techniques for processing program code in an automated way that encodes code syntactical structures and captures
+    code dependencies more accurately. Based on evaluation on programs written in different programming languages, we show that our TreeCaps-based
+    approach can outperform other approaches in classifying the functionalities of many programs.
+
+### R00047 | 2019 | Unpublished | Lang: n/a
+TI: Use of a Capsule Network to Detect Fake Images and Videos
+AB: The revolution in computer hardware, especially in graphics processing units and tensor processing units, has enabled significant advances in
+    computer graphics and artificial intelligence algorithms. In addition to their many beneficial applications in daily life and business,
+    computer-generated/manipulated images and videos can be used for malicious purposes that violate security systems, privacy, and social trust. The
+    deepfake phenomenon and its variations enable a normal user to use his or her personal computer to easily create fake videos of anybody from a
+    short real online video. Several countermeasures have been introduced to deal with attacks using such videos. However, most of them are targeted
+    at certain domains and are ineffective when applied to other domains or new attacks. In this paper, we introduce a capsule network that can detect
+    various kinds of attacks, from presentation attacks using printed images and replayed videos to attacks using fake videos created using deep
+    learning. It uses many fewer parameters than traditional convolutional neural networks with similar performance. Moreover, we explain, for the
+    first time ever in the literature, the theory behind the application of capsule networks to the forensics problem through detailed analysis and
+    visualization.
+
+### R00048 | 2019 | Unpublished | Lang: n/a
+TI: An Algorithm for Routing Capsules in All Domains
+AB: Building on recent work on capsule networks, we propose a new, general-purpose form of "routing by agreement" that activates output capsules in a
+    layer as a function of their net benefit to use and net cost to ignore input capsules from earlier layers. To illustrate the usefulness of our
+    routing algorithm, we present two capsule networks that apply it in different domains: vision and language. The first network achieves new
+    state-of-the-art accuracy of 99.1% on the smallNORB visual recognition task with fewer parameters and an order of magnitude less training than
+    previous capsule models, and we find evidence that it learns to perform a form of "reverse graphics." The second network achieves new
+    state-of-the-art accuracies on the root sentences of the Stanford Sentiment Treebank: 58.5% on fine-grained and 95.6% on binary labels with a
+    single-task model that routes frozen embeddings from a pretrained transformer as capsules. In both domains, we train with the same regime. Code is
+    available at https://github.com/glassroom/heinsen_routing along with replication instructions.
+
+### R00049 | 2019 | Unpublished | Lang: n/a
+TI: Multi-Perspective Inferrer: Reasoning Sentences Relationship from Holistic Perspective
+AB: Natural Language Inference (NLI) aims to determine the logic relationships (i.e., entailment, neutral and contradiction) between a pair of premise
+    and hypothesis. Recently, the alignment mechanism effectively helps NLI by capturing the aligned parts (i.e., the similar segments) in the
+    sentence pairs, which imply the perspective of entailment and contradiction. However, these aligned parts will sometimes mislead the judgment of
+    neutral relations. Intuitively, NLI should rely more on multiple perspectives to form a holistic view to eliminate bias. In this paper, we propose
+    the Multi-Perspective Inferrer (MPI), a novel NLI model that reasons relationships from multiple perspectives associated with the three
+    relationships. The MPI determines the perspectives of different parts of the sentences via a routing-by-agreement policy and makes the final
+    decision from a holistic view. Additionally, we introduce an auxiliary supervised signal to ensure the MPI to learn the expected perspectives.
+    Experiments on SNLI and MultiNLI show that 1) the MPI achieves substantial improvements on the base model, which verifies the motivation of
+    multi-perspective inference; 2) visualized evidence verifies that the MPI learns highly interpretable perspectives as expected; 3) more
+    importantly, the MPI is architecture-free and compatible with the powerful BERT.
+
+### R00050 | 2019 | Unpublished | Lang: n/a
+TI: Grouping Capsules Based Different Types
+AB: Capsule network was introduced as a new architecture of neural networks, it encoding features as capsules to overcome the lacking of equivariant
+    in the convolutional neural networks. It uses dynamic routing algorithm to train parameters in different capsule layers, but the dynamic routing
+    algorithm need to be improved. In this paper, we propose a novel capsule network architecture and discussed the effect of initialization method of
+    the coupling coefficient $c_{ij}$ on the model. First, we analyze the rate of change of the initial value of $c_{ij}$ when the dynamic routing
+    algorithm iterates. The larger the initial value of $c_{ij}$, the better effect of the model. Then, we proposed improvement that training
+    different types of capsules by grouping capsules based different types. And this improvement can adjust the initial value of $c_{ij}$ to make it
+    more suitable. We experimented with our improvements on some computer vision datasets and achieved better results than the original capsule
+    network
+
+=== END OF BATCH b001 (50 records) ===
