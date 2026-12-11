@@ -68,7 +68,8 @@ attribution:
 sanity_check:  # calibration stage
   scope: seed 13, fold 0, at most 500 validation promoters per dataset (the first 500 in row order)
   method: cascade randomization from the class layer down to the stem (Adebayo et al. 2018), reinitialized by each contract's initializer with a seed derived from (dataset_id, model, layer, "xa2-sanity")
-  reported: the Spearman correlation of each randomized map with the original, at each step
+  vote_decomposition: at every cascade step, the G3 vote decomposition is recomputed on the same promoters (one forward pass per step); protocol v2 requires the randomized-weights control for every internal-unit reading
+  reported: the Spearman correlation of each randomized IG map and of each randomized vote profile with its original, at each step
 
 agreement_4d:  # descriptive; reads returned aggregates only, opens no gate
   inputs: the XA2 test maps and the E11 v2 stage 1b profile.npz of the same final models, as E11 returns them

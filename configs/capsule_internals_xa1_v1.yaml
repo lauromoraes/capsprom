@@ -52,8 +52,11 @@ units:  # pairs of equal depth (rule D3 builds G2a from the lock's stem and prim
 
 discovery:
   windows_per_sequence_and_unit: 1  # the maximum-response window
-  threshold: the 99th percentile of the unit's response on control C2 of the same checkpoint
-  maximum_windows_per_unit: 500  # ranked by response
+  threshold:  # per unit, from the response on the C2 (shuffled) input of the same fold-training promoters
+    real: the 99th percentile of the trained model's response on the C2 input
+    c1: the 99th percentile of the C1 (randomized-weights) model's response on the same C2 input
+    c2: the trained model's own threshold on the C2 input, so about 1% of sequences pass by construction; expected and reported
+  maximum_windows_per_unit: 500  # ranked by response, in every condition
   pseudocount: 0.25  # per base, for the PPM
   outputs: PFM, PPM and information content per unit, one npz per checkpoint and condition (real, C1, C2); the candidate table stays on the host
 
