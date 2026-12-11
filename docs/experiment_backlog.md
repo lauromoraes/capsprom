@@ -6,21 +6,20 @@ Status"), which govern where they differ. Thesis numbers follow chapter 7; codes
 `docs/glossary.md`. "Owner" is the project owner; nothing runs without the owner's
 explicit authorization of each contract and release.
 
-Updated 2026-12-11 (through R-878).
+Updated 2026-12-11 (through R-881).
 
 ## In flight
 
 | Item (code) | Origin | State | Dependencies | Next step | Decides |
 | --- | --- | --- | --- | --- | --- |
 | Token representation ablation, Exp 6 (E9: arms A1 to A3) | R-867, R-868, R-879 | Running on bioserver03 since 2026-12-11 11:26Z under v2 releases, A1 from zero, then A2 and A3 (about 16 to 18 h per arm). The homegpu01 run stopped when the host went down and is kept as a record only | None | Test release per arm when it finishes; descriptive readout against G3 refit v3; chapter 8, Exp 6 | Owner (test releases) |
-| Motif-capsule prototype, pose-relative order head (A1 stability, dilation study) | R-877; registry `motif-dilation-study-a1-bioserver04` | Running on bioserver04, owned by the motif-capsule session | None | Readout by its session | That session; owner for any promotion |
-| PGCaps dilation study | registry `pgcaps-dilation-study-bioserver02` | Running on bioserver02, owned by the PGCaps session | None | Readout by its session | That session; owner for any promotion |
+| Relative binding in PGCaps (rel_pg, correction round rel2) | session "btw: Regra C6 e voto por tipo" | rel_pg: no arm passed; rel2 running on bioserver02, owned by that session | None | Readout and log entry by its session | That session; owner for any promotion |
 
 ## Ready for a contract or release
 
 | Item (code) | Origin | State | Dependencies | Next step | Decides |
 | --- | --- | --- | --- | --- | --- |
-| Substitution sensitivity, Exp 8 (E11) | `specs/substitution_sensitivity_protocol.md`, `configs/substitution_sensitivity_v1.yaml` | Design locked, every gate closed | The final models of E3 and E4 (G3 refit v3, G2a), which exist | Draft the release that opens inner validation and test scoring for G3 v3 against G2a | Owner |
+| Substitution sensitivity, Exp 8 (E11) | `specs/substitution_sensitivity_protocol.md`, `configs/substitution_sensitivity_v1.yaml` | v1 (18 datasets, Holm) superseded; contract v2 drafted 2026-12-11 (`configs/substitution_sensitivity_v2.yaml`): staged, stage 1 = G3 v3, G2a, G1 at 3 seeds on CPU, descriptive (M-16); later stages declared (other seeds, classical, window lengths, non-promoter ISM, uniform composition, arrangement, PGCaps). No perturber code yet | Final models and fold checkpoints of G3 v3, G2a, G1 on bioserver03 | Owner approves v2; then implementation with tests; then the stage 1a release | Owner |
 | CNNProm published-protocol replay (M-1) | R-343, R-348, R-352, R-353 | Contract approved; to run after the G1 and G3 tests, which are done; not run | None | Draft the run release; label results not comparable with the common protocol | Owner |
 | Second input and fusion at the locks, Exp 7 (E10) | R-239, R-839 | Pilots only (P promoted A4; K adopted no arm); the ablation at the 36 locks has no contract | G3 refit v3 locks | Decide: draft a descriptive contract (M-16) like E9, or close Exp 7 as preliminary in this version | Owner |
 | Cross-study scoring, Exp 12 (E12) | R-160, M-9 | Overlap audit done; no inference contract | The E3 test (done) | Draft the inference contract (descriptive) | Owner |
@@ -36,6 +35,9 @@ Updated 2026-12-11 (through R-878).
 | Early collapse predictor | R-781, `specs/early_collapse_predictor_proposal.md` | Proposal, no contract | None | Owner approves or drops | Owner |
 | Consolidation proposal, decisions D2 and D4 | R-655, `specs/capsprom_consolidation_and_promoter_capsules_proposal.md` | Open | None | Owner settles D2 and D4 | Owner |
 | A-CapsProm, Exp 14 (M-14) | M-14 | No spec | None | A spec before any code, if kept | Owner |
+| MotifCaps: exp_squash combined with the restart rule or with slower pretrained detectors | R-877 (MotifCaps/PGCaps session) | Candidate, synthetic shifted-order task; exp_squash alone learns in 8 of 10 seeds (reference 3 of 10), restart and slow detectors 6 of 10 each; combinations untested | None | Owner decides whether the session runs it | Owner |
+| PGCaps: |Delta| bound with padding and training on every shift 0 to 41, normal squash | R-880, R-881 (MotifCaps/PGCaps session) | Candidate; PGCaps v5 learns the TSS band as an absolute position (shifted MCC about 0); the dilation study passed no arm and keeps window 9 with dilation 4; exp_squash seems to hurt PGCaps | None | Owner decides whether the session runs it | Owner |
+| Normalized dilation towers for the motif layer | R-881 | Optional; the unnormalized towers diverged to NaN | None | Only if still of interest | Owner |
 
 ## Blocked or deferred
 
@@ -49,6 +51,8 @@ Updated 2026-12-11 (through R-878).
 | E. coli pilot replication, test (E0) | R-099 | Inner folds and final fits done; test not run; historical | None | None unless the owner wants it | Owner |
 
 ## Done (for reference)
+
+MotifCaps A1 stability (R-877), PGCaps v5 shift diagnosis (R-880) and motif-layer dilation study (R-881), all synthetic and exploratory; review in docs/motif_capsule_architecture_review.md.
 
 Exp 1 (G0 test, R-847); Exp 2 (E3, R-855); Exp 3 (E4, R-859); Exp 4 confirmatory part
 (R-855) and reference arm (R-878); Exp 5 routing ablation (R-871); negative-control
