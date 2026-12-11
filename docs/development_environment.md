@@ -48,7 +48,8 @@ Override the interpreter with `make check PYTHON=...` when needed.
   that git does not ignore (outside `outputs/` and `data/`), `.git`, and the local data
   folders listed in the script (about 360 MB, incremental after the first run).
   Other git-ignored files are not sent. The six RegulonDB-derived files kept local go
-  to `bioserver04` only, by owner decision (R-415); no other host receives them. The remote
+  to project servers only (bioserver01 to bioserver04, bionas01, homegpu01; R-884), never
+  to another host. The remote
   copy is the scratch folder `~/workspace/capsprom-check`, and files deleted locally
   are deleted there. Override with `CHECK_REMOTE_HOST`, `CHECK_REMOTE_DIR`,
   `CHECK_REMOTE_PYTHON`, `CHECK_REMOTE_DATA`, and `PYTEST_WORKERS`.

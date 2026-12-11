@@ -18,17 +18,17 @@ DATA=${CHECK_REMOTE_DATA:-.git data/raw/references
   data/processed/assembled_datasets/intra_regenerated_v3_strict_dna
   outputs/reports/xgboost_ten_seed_replication_v2}
 
-# RegulonDB-derived files that git ignores (docs/regulondb_license_compliance.md). The
-# owner released these six to bioserver04 only (R-415); no other host receives them.
+# RegulonDB-derived files that git ignores (docs/regulondb_license_compliance.md). Since
+# R-884 they may sit on any project server, so they go to those hosts only, never elsewhere.
 RESTRICTED=
-if [ "$HOST" = bioserver04 ]; then
+case "$HOST" in bioserver01|bioserver02|bioserver03|bioserver04|bionas01|homegpu01)
   RESTRICTED="configs/cnnprom_ecoli_genomic_control_pilot_v1.yaml
     configs/cnnprom_ecoli_genomic_control_pilot_v2.yaml
     configs/cnnprom_ecoli_genomic_pilot_manual_review_v1.yaml
     manifests/provenance/cnnprom_ecoli_genomic_control_pilot_v1/placement_summary.json
     manifests/provenance/cnnprom_ecoli_genomic_control_pilot_v2/placement_summary.json
-    docs/provenance/manual_review_ecoli_genomic_pilot/review_sheet.csv"
-fi
+    docs/provenance/manual_review_ecoli_genomic_pilot/review_sheet.csv" ;;
+esac
 
 cd "$(dirname "$0")/.."
 fallback() {
