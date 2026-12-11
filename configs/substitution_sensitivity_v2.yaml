@@ -1,0 +1,137 @@
+# Substitution sensitivity v2 (E11, thesis Experiment 8). Approved by the owner ("Aprovo o v2",
+# 2026-12-11); nothing runs until a release opens one stage. It supersedes
+# configs/substitution_sensitivity_v1.yaml (d8416741...; 18 datasets, earlier model names, two Holm
+# contrasts), which never ran and has no state. Scope decided by the owner on 2026-12-11 (side
+# conversation relayed to the Experiments session): a reduced stage now, every later evaluation
+# declared here as a stage of its own so that none needs a v3.
+# Method: specs/substitution_sensitivity_protocol.md (window substitution after Umarov and Solovyev
+# 2017, single-base in-silico mutagenesis as complement); the protocol's sections on regions,
+# diagnostics and data separation apply unchanged; its inference section is replaced by the
+# descriptive reading below (M-16 keeps E11 outside every Holm family).
+contract:
+  name: capsprom-substitution-sensitivity-v2
+  version: 2.0.0
+  status: approved_execution_blocked
+  approved_on: '2026-12-11'
+  approved_by: project_owner
+  approval_source: explicit_owner_instruction "Aprovo o v2"
+  drafted_on: '2026-12-11'
+  supersedes: configs/substitution_sensitivity_v1.yaml
+  specification: specs/substitution_sensitivity_protocol.md
+  experiment: E11 (thesis Experiment 8); descriptive, outside every Holm family (M-16)
+  evidence_level: prediction_attribution
+  modifies_active_confirmatory_scope: false
+  selection_use: none  # no profile, test or inner, selects or changes a model, lock, epoch, threshold or feature
+
+data:
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  datasets: all 36, in contract order; 30 primary read in 24 dependency clusters, 6 sensitivity reported apart
+  cluster_map: the dependency clusters of configs/confirmatory_contrasts_v2.yaml
+  sequence_length: 81
+  tss_index: 60  # 0-based; the TSS-anchor audits (R-164 to R-803) checked every prokaryotic dataset
+  inner_partitions: the five homology-grouped inner validation folds of each dataset (stage 1a only)
+  test_partitions: the 36 test panels of the materialization record (stage 1b and later), each checked by SHA-256 before use
+
+models:  # each read through its own pinned contract and checkpoints; nothing is retrained
+  tuned_capsprom:
+    contract: configs/capsprom_g3_local_final_v3.yaml
+    contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+    run_folder: /mnt/nupeb/dprom/capsprom_g3_local_final_v3 (bioserver03)
+  matched_cnn:
+    contract: configs/capsprom_g2a_local_final_v1.yaml
+    contract_sha256: 9822106f2140441a77287c328b39daf0a1e2e6115c795f1008b6288add69e831
+    run_folder: /mnt/nupeb/dprom/capsprom_g2a_local_final_v1 (bioserver03)
+  cnnprom:
+    contract: configs/g1_local_cnnprom_usual_v1.yaml (common settings), with configs/g1_local_cnnprom_table2_ecoli_v1.yaml and configs/g1_local_cnnprom_table2_bacillus_v1.yaml on their two datasets, as in the primary contrast of Experiment 2
+    contract_sha256: c78f03dc30f4348486ef806eacfcc2e816fa58ca93dc206e67c77b80fb320891
+    run_folder: /mnt/nupeb/dprom/g1_local_v1 and the Table 2 run folders (bioserver03)
+  scorer: >-
+    One generic scorer interface: sequence batch (81-nt strings) -> the model's own promoter score
+    through its complete prediction pipeline. Neural models load each checkpoint into the model
+    rebuilt by its contract (capsprom.g3_test.checkpoint_predictor for G3 v3; the matching loaders
+    for G2a and G1). A later model joins by implementing the same interface, with no change to the
+    perturbation code. The unperturbed pass must reproduce the stored test predictions of each
+    model exactly (within float32 rounding on the device of the stored run), or the stage stops.
+
+perturbation:
+  window_substitution:
+    stride: 1
+    edge_policy: full_windows_only
+    per_base_aggregation: mean_of_covering_windows_with_coverage
+    replacement_distribution: training_partition_mononucleotide_composition (per dataset)
+    repetition_candidates: [10, 20, 50]
+    repetition_rule: smallest candidate whose Monte Carlo standard error of the primary metric is at or below the limit at every window start, pooled over the inner folds of stage 1a, over the three models
+    monte_carlo_se_limit: 0.01
+    seed_key: [dataset_id, model, model_seed, fold_or_final, window_length, start, repetition]
+  in_silico_mutagenesis:
+    alternatives_per_position: 3
+    positional_summaries: [mean, max]
+    inferential_use: false
+  arrangement:  # motifs kept intact, the grammar perturbed; offsets and orders fixed here, before any profile
+    elements: {minus_35: [-36, -29], minus_10: [-13, -6]}
+    spacer_shifts_nt: [-4, -2, 2, 4]  # the -35 block moved relative to the -10 block; vacated positions drawn from the replacement distribution
+    order_swap: true  # the -35 and -10 blocks exchanged in place
+    repetitions: the R fixed in stage 1a
+
+metrics:
+  primary: relative_mean_score_drop_on_promoters
+  secondary: [absolute_mean_score_drop_on_promoters, sensitivity_drop_at_fixed_threshold, mean_score_change_on_nonpromoters]
+  decision_threshold: 0.5
+  regions: as specs/substitution_sensitivity_protocol.md (sigma70 -35 at -36..-29 and -10 at -13..-6, applied to every prokaryotic dataset; reported as approximations for non-sigma70 organisms and for the iPro-MP collections)
+  diagnostics: [flat_profile (min relative drop 0.05), edge_dominant (within the first or last window-length starts)]
+
+reading:
+  inference: descriptive (M-16); no p-value, no Holm family
+  unit: the regional summary per dataset as the median over seeds, then the median over the datasets of each dependency cluster
+  intervals: cluster bootstrap with the seed and resample count of configs/confirmatory_contrasts_v2.yaml
+  comparisons: [tuned_capsprom - matched_cnn (main), tuned_capsprom - cnnprom]
+  profiles: all models, all datasets, with across-seed ranges, peak location and height, and overlap with the regions
+  use_of_inner_profiles: exploratory diagnostics only; test profiles never inform the design of any model
+
+stages:  # each opens with its own release, authorized by the owner; R fixed in 1a holds for every stage
+  1a_inner_calibration:
+    purpose: fix R from the inner validation folds; nothing on the test partitions
+    models: [tuned_capsprom, matched_cnn, cnnprom]
+    seeds: [13, 29, 42]  # the first three of the contract seed list
+    checkpoints: the fold checkpoints of those seeds
+    perturbations: window substitution at length 6 on promoters
+    host: CPU of bioserver04 or bioserver02, as the ResourcesManager session assigns; RegulonDB-derived rows only where the project rules allow
+  1b_test_reduced:
+    purpose: the reduced reading of this thesis version
+    models: [tuned_capsprom, matched_cnn, cnnprom]
+    seeds: [13, 29, 42]
+    checkpoints: the final model of each seed (strategy A)
+    perturbations: window substitution at length 6 and in-silico mutagenesis, on test promoters
+    host: as 1a
+  2_remaining_seeds:
+    seeds: [71, 101, 137, 173, 211, 251, 293]
+    perturbations: as 1b
+    host: a GPU, after E9 releases it
+  3_classical_baseline:
+    models: [chosen_classical_baseline]  # the G0 member chosen on the inner folds of each dataset; k-mer features recomputed for every perturbed sequence
+    seeds: as stages 1b and 2 (logistic regression has one)
+  4_window_lengths: {window_lengths: [3, 12]}
+  5_nonpromoter_mutagenesis: {perturbations: in-silico mutagenesis on test non-promoters}
+  6_uniform_composition: {replacement_distribution: uniform}
+  7_arrangement: {perturbations: the arrangement block above, on test promoters}
+  8_pgcaps_optional:
+    models: [pgcaps]
+    condition: a PGCaps version trained on the 36 datasets under its own approved contract exists; it joins through the scorer interface
+
+artifacts:
+  per_run: per-start per-repetition scores, aggregated window profile, per-base profile with coverage, ISM effect matrix and positional summaries, regional summaries and diagnostic flags, random-draw seeds and replacement composition, with dataset, configuration and checkpoint hashes and the MLflow run identifier
+  returned_to_workstation: aggregated profiles, regional summaries and flags, checksum-verified; per-repetition scores stay on the host
+
+execution_gates:
+  implementation_validated: false
+  stage_1a_enabled: false
+  stage_1b_enabled: false
+  stage_2_enabled: false
+  stage_3_enabled: false
+  stage_4_enabled: false
+  stage_5_enabled: false
+  stage_6_enabled: false
+  stage_7_enabled: false
+  stage_8_enabled: false

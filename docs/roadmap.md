@@ -1052,7 +1052,7 @@ this table only summarizes it.
 | 5 | Routing ablation (E8) | Inner folds run on the pre-refit locks, reading "equivalent" (R-457 to R-461); final fits and test not run. |
 | 6 | Token representation (E9) | Pilot P read out (A4 promoted, R-239); ablation at the locks not run. |
 | 7 | Second input and fusion (E10) | As E9; pilot K adopted no arm, K1 a descriptive lead only (R-839). |
-| 8 | Substitution sensitivity (E11) | Design only; E3 and E4 are done, so it now waits only for its own contract and release. |
+| 8 | Substitution sensitivity (E11) | Contract v2 approved (R-882): staged, descriptive; implementation and the stage 1a release next. |
 | 9 | Cross-organism transfer (E6, primary) | Design approved (R-163, R-188); nothing run; largest compute item. |
 | 10 | Leave-one-cluster-out (E7) | Waits for E6. |
 | 11 | Global CapsProm and global CNN (E15, E16) | Frozen spaces approved (R-406, R-470); study contracts v3 drafted (R-429, R-431); the residual stem axis closed at B = 0 (R-819); neither study run. |
@@ -1073,9 +1073,9 @@ Goals:
 - Measure positional model dependence with window substitution (primary) and
   single-base in-silico mutagenesis for every compared model, under
   `specs/substitution_sensitivity_protocol.md` and
-  `configs/substitution_sensitivity_v1.yaml`. Design only: all execution gates
-  are closed, and the primary CapsProm versus matched-CNN contrast waits for
-  the matched CNN contract.
+  `configs/substitution_sensitivity_v2.yaml` (approved 2026-12-11, R-882):
+  staged and descriptive; stage 1 reads the tuned CapsProm, the matched CNN and
+  CNNProm at three seeds. Every stage gate is closed until its release.
 
 Exit criteria:
 

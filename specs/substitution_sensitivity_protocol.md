@@ -8,8 +8,11 @@ window. It extends the random substitution method of Umarov and Solovyev
 (2017) from CNNProm to every model compared in this thesis and adds
 single-base in-silico mutagenesis (ISM) as a higher-resolution complement.
 
-Status: design only. No implementation, state file, MLflow run, or result
-exists. The versioned contract is `configs/substitution_sensitivity_v1.yaml`.
+Status: contract v2 approved (2026-12-11), staged and descriptive; it replaces the
+v1 contract, which never ran. The versioned contract is
+`configs/substitution_sensitivity_v2.yaml`; where it differs from this text (36
+datasets, the three neural models in stage 1, descriptive reading under M-16 instead of
+the Holm contrasts below, later stages), the contract governs.
 
 ## Evidence level
 

@@ -19783,3 +19783,14 @@ The contract's pending list keeps only the bounded release.
   - No dilation strategy passes on either half; window 9 with dilation 4 stays the motif layer. As predicted in stage 1, holding the field at 38 nt leaves the PGCaps shift dependence where R-880 placed it.
   - With `exp_squash` the PGCaps control learned in only 3 of 10 seeds (median in-range MCC 0.45), below the |Δ| ≤ 15 arm with the plain squash in R-880 (median about 0.68 over five seeds). `exp_squash` helps the MotifCaps relative head (R-877) but appears to hurt PGCaps, so the PGCaps half compared its arms on a weakened base.
   - The tower arms are not read; a fixed version (normalisation or clipping inside the tower) would need a new run.
+
+## R-882 · 2026-12-11 · Substitution sensitivity (E11, thesis Exp 8): contract v2 approved, staged and descriptive
+
+- **Why v2.** Contract v1 (`d8416741…`) predates the current scope: 18 datasets of manifest v1, earlier model names, and two Holm contrasts that M-16 (R-379) no longer allows for E11. It has no implementation, state, or run, and is superseded.
+- **Decision (project owner, 2026-12-11).** In a side conversation relayed to the Experiments session, the owner asked for a reduced scope now and the other evaluations later, all declared in one contract so that none needs a v3; then approved the draft here ("Aprovo o v2").
+- **Contract** `configs/substitution_sensitivity_v2.yaml` (`9fed9ce7…`). The 36 datasets of training contract v2, the test panels of the materialization record, and the dependency clusters of confirmatory contrasts v2. Models: G3 refit v3, G2a, and G1 (the usual settings, with Table 2 on its two datasets), read through their pinned checkpoints behind one generic scorer interface. The unperturbed pass must reproduce the stored predictions. The reading is descriptive (M-16): regional summaries per cluster with cluster-bootstrap intervals, comparing G3 v3 with G2a (main) and with G1.
+  - Stage 1a: fixes the repetition count R on the inner folds at seeds 13, 29, 42 (window length 6, promoters).
+  - Stage 1b: the reduced test reading at the same seeds (window length 6 and in-silico mutagenesis on promoters), on CPU.
+  - Declared later stages: 2, the other seven seeds on a GPU; 3, the chosen classical baseline with k-mers recomputed; 4, window lengths 3 and 12; 5, mutagenesis on non-promoters; 6, uniform composition; 7, arrangement (the −35 block shifted by −4, −2, +2, +4 nt and swapped with the −10 block); 8, PGCaps, optional, once a 36-dataset version exists under its own contract.
+  - Every gate closed. No profile selects anything; test profiles never inform model design.
+- **Updated.** The protocol spec's status points to v2. The roadmap (status table and Phase 5) and the E11 row of `specs/modeling_methodology.md` now name v2. Next: the perturber with tests, then the stage 1a release for the owner.
