@@ -34,9 +34,20 @@ Notes:
   workstation (WSL) reaches it and `bionas01` with the RSA key
   `~/.ssh/capsprom_bioserver01` and `PubkeyAcceptedAlgorithms +ssh-rsa`; `bionas01`
   is reached only through `bioserver01` (`ProxyJump`).
-- `bionas01` keeps its data volume on software RAID with snapshots (nine snapshot
-  mounts). Deleted files keep using space until their snapshot expires. Shared
-  folders, the account quota, and the snapshot retention were not checked.
+- `bionas01` has one 16 TB disk (`sda`); its RAID 1 arrays have a single member, so
+  the data volume has no redundancy. A copy there is a second copy, not an archive.
+- Shares on `bionas01`: `Backups` (holds `DriveBkp`, owned by the project account),
+  `Public`, and `homes`. The account is in the administrators group, can write to
+  the three, and has no disk quota.
+- Of the 9.5 TB used on `bionas01`, 9.6 TB (as `du` counts it) is one folder,
+  `Backups/DriveBkp/sto4data-7`; `Public` and `homes` are empty.
+- Route: `bionas01` (192.168.0.150) is on the internal network of `bioserver01`.
+  `bioserver03` and `bioserver04` reach `bioserver01` on port 4444 but not the NAS
+  directly, so a copy to the NAS goes through `bioserver01` as an SSH jump. The NAS
+  has rsync 3.0.7 and `sha256sum`, and no `timeout` command.
+- `bionas01` takes a snapshot of the data volume daily at 01:00, with smart
+  retention (24 hourly, 7 daily, 4 weekly, 12 monthly); 14 snapshots exist. A file
+  deleted there can keep using space for up to twelve months.
 - `/mnt` on `bioserver03` is an LVM volume (`vg0-Users`) shared with other users of
   the host; no software RAID is visible (`/proc/mdstat` is empty). Hardware
   redundancy was not checked.
@@ -103,9 +114,27 @@ by design, 1 interrupted.
 
 ## Backups
 
-No backup of any run folder was found. `bionas01` is the approved backup destination
-(owner, 2026-12-11), reached through `bioserver01`. It has 3.2 TB free, against
-904 GB of project data on `bioserver03`. No backup folder exists there yet.
+`bionas01` is the approved backup destination (owner, 2026-12-11), reached through
+`bioserver01`. It has 3.2 TB free, against 904 GB of project data on `bioserver03`.
+
+| Source | Destination on `bionas01` | Content | Size | Verified |
+|---|---|---|---|---|
+| `bioserver03:/mnt/nupeb/dprom` | `/share/Backups/capsprom/bioserver03/` | run records and `data/` folders of every campaign without a running or queued job | 162,440 files, 8.0 GB | 2026-12-11 13:40 UTC: every file matches `SHA256SUMS.bioserver03.20261211` |
+
+- Left out: checkpoints (`*.pt`), `envs/`, `install/`, and the folders with a running
+  or queued job on 2026-12-11 (`capsprom_g3_token_ablation_a1_v1`, `_a2_v1`,
+  `_a3_v1`, `substitution_sensitivity_v2_probe`, `e9b_files`).
+- The script, its log, and the manifest are in
+  `bioserver03:/mnt/nupeb/dprom/_backup/20261211/`. The copy ran from `bioserver03`
+  with `rsync` through the `bioserver01` jump, using a forwarded SSH agent; no
+  private key was placed on a server.
+- No final checkpoint is backed up yet, and no other host has a backup.
+- RegulonDB-derived data may be stored on every project server (owner, 2026-12-11),
+  so the `data/` folders are included.
+
+Owner rule (2026-12-11): before space is freed for an experiment, data worth keeping
+must exist on more than one server; when space does not allow it, the owner is asked
+for permission to go without redundancy.
 
 ## What may be cleaned (each needs owner approval)
 
