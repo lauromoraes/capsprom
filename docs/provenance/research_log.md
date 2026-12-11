@@ -19939,3 +19939,11 @@ The contract's pending list keeps only the bounded release.
 - **Stalled-training rate.** The rate is the same in folds (9/1800) and finals (2/360). Six stalled folds stand alone in their seed and did not affect the final model.
 - **Follow-up on the nine stalled folds (same side conversation; validation histories only).** Four are log-2 stalls: the three chlamydophila seed-101 folds and Klebsiella seed 293 fold 4, at 0.693 for all 25 epochs. Four are the 0.5 ceiling, with validation MCC 0 at every epoch while validation loss falls well below log 2 (0.26 to 0.44): E. coli sigma70 seed 42 fold 0, Acinetobacter seed 211 fold 2, Campylobacter 07 seed 251 fold 4, and Synechocystis seed 293 fold 0. One is partial: Synechococcus seed 173 fold 2, plateaued at 0.637. In these folds the best epoch is picked by validation loss, because MCC is tied at 0.
 - **Bearing on E11.** G2a checkpoints at the 0.5 ceiling give a flat substitution profile. The stage 1a/1b readouts report them through the `flat_profile` flag and the unperturbed MCC, and exclude nothing.
+
+## R-894 · 2026-12-11 · XA1 and XA2 contracts approved
+
+- **Decision (project owner, 2026-12-11, "Aprovo os dois").** The owner approved the two contracts as revised in 872bbd17, which added the XA1 thresholds per condition and the vote decomposition in the XA2 sanity check:
+  - `configs/capsule_internals_xa1_v1.yaml`;
+  - `configs/corrected_attribution_xa2_v1.yaml`.
+  Both are now `approved_execution_blocked`, with every gate closed. Their hashes are fixed from this commit on; any change makes a v2.
+- **Next.** The Explainability session writes the code, after confirming with the owner, and the CodeSteward reviews it. Then the Experiments session runs a dry check and a cost measurement on the host and drafts the releases, each needing the owner's authorization: XA1; XA2 calibration; XA2 test maps.

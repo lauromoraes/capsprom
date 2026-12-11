@@ -1,13 +1,16 @@
 # Corrected attribution reading XA2 v1 (evidence level 2). Drafted by the Experiments session from the
 # design the owner approved on 2026-12-11 ("Aprovo os dois", R-889), section 4 of
 # specs/capsule_internals_and_attribution_proposal.md, under explainability protocol v2 (R-891).
-# Nothing runs until the owner approves this contract and authorizes a release that opens one gate.
+# Approved by the owner ("Aprovo os dois", 2026-12-11, R-894). Nothing runs until the owner authorizes a release that opens one gate.
 # Two stages: calibration on inner validation folds (fixes the step count, runs the sanity check),
 # then the test maps of the final models. The agreement readout (4.D) only reads returned aggregates.
 contract:
   name: corrected-attribution-xa2
   version: 1.0.0
-  status: drafted_awaiting_owner_approval
+  status: approved_execution_blocked
+  approved_on: '2026-12-11'
+  approved_by: project_owner
+  approval_source: explicit_owner_instruction "Aprovo os dois" (the two contracts, R-894)
   drafted_on: '2026-12-11'
   specification: specs/capsule_internals_and_attribution_proposal.md
   specification_sha256: c8ab4d7048c93383796454fbcfc7dff11f52c6962324be0dd9f3abc68aa60c14
