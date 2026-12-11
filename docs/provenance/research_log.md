@@ -20094,3 +20094,12 @@ The contract's pending list keeps only the bounded release.
   - Ray and Schönhuth (bioRxiv 2020, MarkerCapsule) compare coupling coefficients with CellMarker marker genes using Fisher exact tests, on single-cell expression.
   - Either source contradicts a claim that capsule explanations have never been validated.
 - **Recorded.** A LaTeX comment in `docs/thesis/chapters/09_discussion.tex`, section Interpretability and Uncertainty, holds the planned wording: tested by masking on images and against marker genes on single-cell expression, but not validated against known motifs in genomic sequence models, nor with randomization and shuffled-input controls. Nothing new is rendered in the thesis. Both sources still need bibliography entries through the LiteratureCheck session before they are cited.
+
+## R-905 · 2026-12-11 · Explainability: bibliography entries for the capsule-explanation validation claim
+
+- The LiteratureCheck session verified the two sources behind the chapter 9 claim scope (R-904) against Crossref, and MarkerCapsule also against the bioRxiv API, on 2026-12-11.
+- `docs/thesis/references.bib` gains `bondarenko2025matrixcapsules` and `ray2020markercapsule`.
+  - The Bondarenko entry leaves out the CCIS volume and the editors, which Crossref does not give.
+  - The second author's surname follows Crossref ("Tawalbeh"; the author copy reads "AL-Tawalbeh").
+  - MarkerCapsule has no published journal version.
+- The chapter 9 comment now names the keys. Neither key is cited yet, so nothing new renders.
