@@ -14,7 +14,8 @@ inference across groups of related datasets.
 | `search/exports_<date>/` | raw API pages, RIS exports and `run.json` (UTC time, request URLs, SHA-256) |
 | `work/prepare_records.py` | de-duplicates the exports into `work/records.csv` and `work/duplicates.csv` |
 | `work/screening.csv` | title/abstract decision for every unique record |
-| `work/extraction.csv` | full-text extraction for the nucleotide-sequence studies |
+| `work/extraction.csv` | full-text extraction for the nucleotide-sequence studies (Tier A) |
+| `work/extraction_tier_b.csv` | full-text extraction for the protein and peptide studies (Tier B) |
 | `results.md` | counts, findings and the verdict on the claim |
 
 Full texts are read through open routes only (Europe PMC full-text API, arXiv). Articles behind a

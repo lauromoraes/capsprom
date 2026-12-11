@@ -1,0 +1,44 @@
+id,study,fulltext,cnn_comparator,split,threshold,negatives,cross_dataset_inference,location,note
+C0233,GAC-BiT-CNN (Int J Mol Sci 2026),PMC13764292,none,redundancy_reduced,CD-HIT 40% on positives and negatives separately (inherited benchmark); CD-HIT-2D and BLASTp check test vs train,"NCBI non-methyltransferase proteins, random to balance; one set",none (z-tests within one dataset),"Sec. 2.3, 2.7, 4.1; Tables 5, 7",no CNN-only arm
+C0242,GAC-BiTCNN-AMP (Sci Rep 2026),PMC13128923,trained (plain CNN on the same features and folds),redundancy_reduced,CD-HIT 40% on the combined set; BLASTp check between sets,UniProt peptides excluding antimicrobial terms; one set,none,"Datasets; Tables 3-4, 6, 9-12",split description inconsistent (temporal vs 80/20)
+C0245,CapsNet+CBAM peptide detectability (Int J Mol Sci 2021),PMC8584443,published (released 1D-2C-CNN model),random,not stated,GPMDB labels; one set,none,"Sec. 2.3, 4.1; Table 2, Figs. 3-4",
+C0247,Caps-Ubi (Front Plant Sci 2022),PMC9175003,trained (capsule layers swapped for conv and FC),"redundancy_reduced (proteins), then random site split",CD-HIT 40% on proteins; CD-HIT-2D 50% negatives vs positives,non-ubiquitinated lysines from the same proteins; one set,none,"Dataset, Tables 1, 3, 5",windows from one protein can fall in both sets
+C0249,ACP-CapsPred (Brief Bioinform 2024),PMC11410379,published,random,not stated,"two benchmark negative sets (non-anticancer AMPs; random Swiss-Prot), reported separately",none,"Dataset preparation; Tables 2-3, 5-6",only study with alternative negative sets; ablation uses an MLP
+C0253,DeepBP (BMC Bioinformatics 2024),PMC11556071,trained (CNN base classifier on the same splits),random,not stated,inherited sets; one per task,none,Datasets; Tables 1-4,
+C0256,CapsNet-SSP (BMC Bioinformatics 2020),PMC7285745,trained (convolution-only ablation; DeepSig CNN retrained),redundancy_reduced,"CD-HIT 30% on positives and negatives separately, before the split","Pfam families without positives, 3 per family; one set",none (paired t-tests over bagging runs on one test set),"Data collection; Tables 3-4, Figs. 4-5",trained CNN plus within-class 30% filter
+C0258,EcapsP (Biomolecules 2022),PMC9775645,"trained (CNN variant, small-data experiment only; DeepPhos retrained)",redundancy_reduced,CD-HIT 70% on phosphorylated proteins,"unannotated S/T/Y sites, EasyEnsemble; one set",none,"Sec. 2.3-2.5, 3.2; Tables 3, 7; Fig. 3",
+C0267,SecProCT (Int J Mol Sci 2021),PMC8396571,trained (DeepSig CNN retrained on the same splits),redundancy_reduced,"CD-HIT 30% on positives and negatives separately, before the split","Pfam families without positives, 3 per family; one set",none,"Sec. 2.1-2.2, 4.1; Tables 4-5, 7-8",trained CNN plus within-class 30% filter
+C0268,Capsule network for transcription factors (Front Microbiol 2022),PMC9763301,none,redundancy_reduced,"CD-HIT 25% (inherited), then 8:2 split",UniProt non-TFs; one set,none,"Data; Tables 1, 3",
+C0269,CapsNh-Kcr (CSBJ 2022),PMC9735261,published (nhKcr run from released code and server),redundancy_reduced,CD-HIT 30% (inherited) before the train/test split,non-Kcr lysines from the same proteins; one set,none,"Dataset; Table 2, Fig. 3",
+C0271,ICNN membrane protein types (Sci Rep 2024),PMC11282086,none,random (dataset 1); redundancy_reduced (datasets 2-3),CD-HIT 40% on datasets 2-3,multi-class task,none,"Dataset (Table 11); Tables 1-3, 10",
+C0273,MDCapsUbi (PeerJ 2022),PMC9745908,trained (MDCNN: capsule module replaced by a matched CNN; DeepUbi retrained),"redundancy_reduced (proteins), then random site split",CD-HIT 40% on proteins; CD-HIT-2D 50% negatives vs positives,non-ubiquitinated lysines from the same proteins; one set,none,"Dataset; Fig. 5, Fig. 8; Table 4",windows from one protein can fall in both sets
+C0284,GOCAPGAN (PeerJ Comput Sci 2022),PMC9454774,published,random,not stated,multi-label task,none,Details of dataset; Table 5,
+C0287,CapBM-DTI (Int J Mol Sci 2023),PMC10531393,published,"random pair split; new-protein split by identity, not similarity",none,experimentally validated non-interactions,none,"2.1-2.2, 4.1; Tables 1-4",
+C0012,Improving Protein Gamma-Turn Prediction Using Inception Capsule Networks,open text available; extraction stopped by a model safeguard on 2026-12-11,,,,,,,
+C0130,ResCap-DBP: A Lightweight Residual-Capsule Network for Accurate DNA-Binding Protein Predic,open text available; extraction stopped by a model safeguard on 2026-12-11,,,,,,,
+C0210,AMP-CapsNet: a multi-view feature fusion approach for antimicrobial peptide prediction usi,open text available; extraction stopped by a model safeguard on 2026-12-11,,,,,,,
+C0211,Deep capsule neural network for identifying anticancer peptides using sequence to image tr,open text available; extraction stopped by a model safeguard on 2026-12-11,,,,,,,
+C0214,pNPs-CapsNet: Predicting Neuropeptides Using Protein Language Models and FastText Encoding,open text available; extraction stopped by a model safeguard on 2026-12-11,,,,,,,
+C0215,Identifying protein succinylation sites using generative transformer and a two-dimensional,open text available; extraction stopped by a model safeguard on 2026-12-11,,,,,,,
+C0226,Contrastive representation learning and capsule networks enable accurate identification of,open text available; extraction stopped by a model safeguard on 2026-12-11,,,,,,,
+C0230,CapsNet-MHC predicts peptide-MHC class I binding based on capsule neural networks.,open text available; extraction stopped by a model safeguard on 2026-12-11,,,,,,,
+C0231,iProDNA-CapsNet: identifying protein-DNA binding residues using capsule neural networks.,open text available; extraction stopped by a model safeguard on 2026-12-11,,,,,,,
+C0217,Comprehensive Evaluation and Explainable Interpretation of Peptide-HLA Binding Prediction ,pending PDF (10.1093/gpbjnl/qzag096),,,,,,,
+C0225,Spatial Hierarchical Protein-Protein Interaction Site Prediction Using Squeeze-and-Excitat,pending PDF (10.1109/tcbbio.2025.3638901),,,,,,,
+C0227,CCMPIP: Cross-attention and capsule network-based multi-feature fusion for proinflammatory,pending PDF (10.1016/j.compbiolchem.2025.108846),,,,,,,
+C0232,Cancer-ACPNet: A Two-Stage ESM-2 and Capsule Network Framework for Anticancer Peptide Scre,pending PDF (10.1109/jbhi.2026.3733410),,,,,,,
+C0235,An Explainable Deep Learning Model for Clathrin Protein Prediction Using a DCT-Enhanced Po,pending PDF (10.2174/0113894501400875251113072024),,,,,,,
+C0236,Accelerating Prediction of Antiviral Peptides Using Genetic Algorithm-Based Weighted Multi,pending PDF (10.1021/acs.jcim.5c01777),,,,,,,
+C0240,SCN-MLTPP: A Multi-Label Classifier for Predicting Therapeutic Properties of Peptides Usin,pending PDF (10.1109/tcbb.2023.3315330),,,,,,,
+C0243,Comprehensive evaluation and interpretative insights of peptide-HLA binding prediction too,pending PDF (10.1101/2025.04.10.648169),,,,,,,
+C0244,BiCaps-DBP: Predicting DNA-binding proteins from protein sequences using Bi-LSTM and a 1D-,pending PDF (10.1016/j.compbiomed.2023.107241),,,,,,,
+C0246,CNNCaps-DBP: Leveraging protein language models with attention-augmented convolution for D,pending PDF (10.1016/j.neunet.2025.108261),,,,,,,
+C0251,Species-specific model based on sequence and structural information for ubiquitination sit,pending PDF (10.1016/j.jmb.2024.168781),,,,,,,
+C0252,A prediction model for blood-brain barrier penetrating peptides based on masked peptide tr,pending PDF (10.1093/bib/bbad399),,,,,,,
+C0255,DeepCap-Kcr: accurate identification and investigation of protein lysine crotonylation sit,pending PDF (10.1093/bib/bbab492),,,,,,,
+C0257,Capsule network for protein post-translational modification site prediction.,pending PDF (10.1093/bioinformatics/bty977),,,,,,,
+C0261,DICCA-DTA: Diffusion and Contextualized Capsule Attention guided Factorized Cross-Pooling ,pending PDF (10.1016/j.compbiolchem.2025.108472),,,,,,,
+C0262,EDLMPPI: Learning the Protein Language of Proteome-wide Protein-protein Binding Sites via ,pending PDF (10.21203/rs.3.rs-1775089/v1),,,,,,,
+C0281,Capsule network for protein ubiquitination site prediction,pending PDF (10.1101/2021.01.07.425697),,,,,,,
+C0299,TSNAPred: predicting type-specific nucleic acid binding residues via an ensemble approach.,pending PDF (10.1093/bib/bbac244),,,,,,,
+C0303,Improved Peptide Retention Time Prediction in Liquid Chromatography through Deep Learning.,pending PDF (10.1021/acs.analchem.8b02386),,,,,,,

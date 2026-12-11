@@ -9,7 +9,7 @@
 | Screened on title and abstract | 341 |
 | Excluded: E1 not primary 6, E2 no capsule model 3, E3 no sequence input 32, E4 outside the domain 232 | 273 |
 | Included, Tier A (nucleotide input) | 25 records, 24 studies (DNABERT-Cap has a preprint and a journal record) |
-| Included, Tier B (protein or peptide input), not extracted yet | 43 |
+| Included, Tier B (protein or peptide input) | 43 |
 | Tier A full texts read (Europe PMC full-text API or arXiv) | 10 studies |
 | Tier A full texts not readable by an open route (pending PDF) | 14 studies |
 
@@ -32,6 +32,26 @@ Decisions per record: `work/screening.csv`; extraction: `work/extraction.csv`.
   datasets (Table 1), under random splits and a fixed shuffled-negative set.
 - No study compares alternative negative sets.
 
+## Tier B extraction (protein and peptide input, 2026-12-11)
+
+`work/extraction_tier_b.csv`. Of 43 studies, 24 had open full texts: 15 were extracted, and 9 were not,
+because a model safeguard stopped the extraction agent (the texts are on disk; a rerun with another model
+or session is needed). 19 have no open full text. The 15 extractions were made by two subagents reading
+the local full texts under the protocol items and have not yet been spot-checked sentence by sentence.
+
+- A trained CNN together with CD-HIT filtering before the split appears in five studies:
+  - CapsNet-SSP (10.1186/s12859-020-03579-2; PMC7285745) and SecProCT (PMC8396571): 30% within each
+    class, DeepSig CNN retrained on the same splits;
+  - Caps-Ubi (PMC9175003) and MDCapsUbi (PMC9745908): 40% on proteins, then random site splits;
+  - EcapsP (PMC9775645): 70%, CNN variant only in a small-data experiment;
+  - GAC-BiTCNN-AMP (PMC13128923): 40% on the combined set, with an inconsistent split description.
+- None uses a homology partition proper, and none runs a statistical test across several datasets.
+- One study, ACP-CapsPred (PMC11410379), reports two alternative negative sets, under random splits and
+  without a trained CNN.
+
+So condition (a) is met in a weaker form (redundancy reduction plus a trained CNN) by protein studies,
+while the conjunction of all three conditions is still not met.
+
 ## Verdict on the thesis claim (V-139, T30)
 
 Pending. The claim holds for the 10 studies read, but it cannot be marked verified until the 14 pending
@@ -40,10 +60,10 @@ the wording is accurate; the thesis could add that single conditions are met sep
 CapsProm, circRB, Capsule-LPI, PseUdeep and Hyb4mC; similarity filtering in Hyb4mC, CAP-m7G and
 CapsEnhancer; a test across datasets in circRB), which makes the claim harder to dispute.
 
-Tier B (protein and peptide models) is outside the promoter scope of the claim as worded ("the capsule
-studies" in a chapter on promoter and sequence models). Protein studies often use CD-HIT at 25-40% across
-training and test sets, so if the thesis means all biological sequences, Tier B must be extracted before
-the claim can stand.
+If the claim is read over all biological sequences, the Tier B findings above matter: a reviewer could
+point to CapsNet-SSP or SecProCT as a capsule-versus-CNN comparison on similarity-filtered data. The
+conjunction still holds, but the wording should not suggest that no capsule study ever used similarity
+filtering with a CNN comparator.
 
 ## Pending PDFs (owner download into `literature/pdfs/`)
 
