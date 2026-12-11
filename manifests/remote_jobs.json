@@ -2836,6 +2836,23 @@
       "started_at_utc": "2026-12-11T12:39:56Z",
       "status": "completed",
       "working_directory": "/mnt/data/dprom/motif_spacing_c10/repo-aeb6cce"
+    },
+    {
+      "command": "pg_decay_launch.sh (sha256 6da6114a...): pg_decay.py (96f196e5...) exp_decay and sq_decay x seeds 0-9, sq x seeds 5-9, 60 epochs, xargs -P8, OMP_NUM_THREADS=1",
+      "configuration": "none (scratch script; cosine learning-rate decay on PG2v5m with |delta| <= 15, pgshift2 design)",
+      "exit_code_path": "/home/lauro/dprom/pgcaps_shift/pgdecay/exit_code",
+      "job_id": "pgcaps-cosine-decay-bioserver02",
+      "launcher": "nohup_setsid",
+      "log_path": "/home/lauro/dprom/pgcaps_shift/pgdecay_launch.log; per fit /home/lauro/dprom/pgcaps_shift/pgdecay/<arm>_s<seed>.json",
+      "notes": "Exploratory synthetic follow-up of R-906 on PGCaps, owner request 2026-12-11 in chat. Controls: the dilation-study control (exp_squash, R-881) and the R-880 bound arm (plain squash, seeds 0-4; sq seed 0 reproduced it exactly over 3 epochs). Launcher PID 21311. Estimate about 2.5 h; research log pending.",
+      "pid": 21311,
+      "result_paths": [
+        "/home/lauro/dprom/pgcaps_shift/pgdecay/"
+      ],
+      "server": "bioserver02",
+      "started_at_utc": "2026-12-11T19:55:53Z",
+      "status": "running",
+      "working_directory": "/home/lauro/dprom/pgcaps_shift/repo-30a9c21"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
