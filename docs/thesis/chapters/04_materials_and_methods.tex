@@ -202,7 +202,9 @@ axes: the positional signal of their promoters, the composition that separates
 their classes without a model, and the redundancy that the grouped split must
 absorb. The description reads the training partitions only, except that the
 size of each homology group counts every window; it selects no feature, model,
-or hyperparameter.
+or hyperparameter. Positions in this section count the TSS as 0, as the
+window builds do: upstream positions agree with the $+1$ numbering of
+Figure~\ref{fig:promoter-elements}, and a downstream position is one less.
 
 The promoter windows carry the expected $\sigma^{70}$ signal around the $-10$
 element (Figure~\ref{fig:eligible-positional-signal}). In every source the most
@@ -212,7 +214,11 @@ against 2\% of the non-promoter windows (panel~B). The $-35$ element is weak:
 only CNNProm shows information there (panel~A), and \texttt{TTGACA} matches
 6\% of the promoter windows against 3\% of the non-promoter windows. The
 iPro-MP profile is the flattest, which the mix of organisms in its pooled
-windows can explain. A model that separates the classes therefore has a
+windows can explain. The TSS itself carries a second signal: in CDBProm a
+purine occupies it in 82\% of the promoter windows (A 49\%, G 33\%) and a
+pyrimidine the position before it in 70\%, almost as informative as $-11$;
+iPro-MP shows the same pair more weakly, and CNNProm hardly at all. A model
+that separates the classes therefore has a
 positional motif to find, but mostly at one element. The logo reads each
 position on its own, and the windows are aligned on the TSS: since the spacer
 between the two elements varies from about 15 to 19~bp
@@ -229,6 +235,16 @@ windows, 20\% of the spacers are 17~bp and 44\% lie between 16 and 18~bp. The
 to the 9\% and 27\% of an even spread over the eleven lengths. A spacing
 relation between the two elements is therefore present in the data, but in a
 minority of the promoter windows.
+
+The eukaryotic promoter windows carry their signal at the TSS and, in the TATA
+datasets, about 30~bp upstream (Figure~\ref{fig:eligible-eukaryotic-logos}). In
+all five datasets a purine occupies the TSS in 87\% to 94\% of the promoter
+windows and a pyrimidine the position before it in 78\% to 94\%. The mouse and
+\textit{Arabidopsis} TATA datasets show the TATA box between $-31$ and $-26$,
+up to 1.0~bit per position, and the human and mouse non-TATA datasets show
+nothing there (at most 0.08~bit). The \textit{Arabidopsis} non-TATA dataset
+still shows a weak TATA-like signal near $-31$ (at most 0.26~bit), so its label
+does not describe every window.
 
 Composition alone also separates the classes
 (Figure~\ref{fig:eligible-composition-redundancy}(A)). In the published
@@ -266,6 +282,7 @@ motif and composition signal.
 
 \input{figures/eligible_positional_signal}
 \input{figures/eligible_spacer_profile}
+\input{figures/eligible_eukaryotic_logos}
 \input{figures/eligible_composition_redundancy}
 \input{figures/eligible_scope_recurrent_trimers}
 

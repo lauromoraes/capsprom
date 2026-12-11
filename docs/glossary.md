@@ -102,6 +102,7 @@ Thesis numbering (Table `tab:protocol-experiments`, chapter 7): E1 → Experimen
 | F1 to F5 | Candidate fixes for capsule collapse | `specs/capsule_collapse_investigation_proposal.md` |
 | Eligible-scope EDA (`eda_eligible_scope_v1`) | Descriptive characterization of the 82 eligible identities (36 published and 36 reconstructed prokaryotic, 10 eukaryotic): positional signal, composition covariates with their raw AUROC, homology redundancy, and recurrent 3-mers, on training partitions; selects nothing; thesis Section 4.5 (R-862) | `specs/eda_feature_interpretability_v2.md` |
 | Spacer profile (`eda_spacer_profile_v1`) | Add-on to the eligible-scope EDA: per window, the spacer between a `TTGACA` (at most 2 mismatches) and a `TATAAT` (at most 1, in the -10 search window) at 12 to 22 bp, best total mismatches, ties between spacers dropped; non-promoters as the chance baseline; training partitions of the 36 published datasets; thesis Figure 5 | `scripts/run_spacer_profile.py` |
+| Eukaryotic profile (`eda_eukaryotic_profile_v1`) | Add-on to the eligible-scope EDA: positional base frequencies and information of the promoter windows of the five eukaryotic datasets (published identity, training partitions), TSS at 0; thesis Figure 6 | `scripts/run_eukaryotic_profile.py` |
 
 ## Inputs (`specs/modeling_methodology.md`, representations)
 

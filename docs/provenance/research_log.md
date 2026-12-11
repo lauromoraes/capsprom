@@ -20031,3 +20031,12 @@ The contract's pending list keeps only the bounded release.
   - Fold MCC is reproduced exactly by all three models.
   - 30 of 36 locks use `final_iteration`. On one of them the completeness error at 64 steps drops from 0.018 to 0.002 with the full routing gradient (2e211163).
 - **State.** No contract, gate or run changed.
+
+## R-899 · 2026-12-11 · Eukaryotic logos, TSS signal and coordinate convention in thesis section 4.5
+
+- **Decisions (project owner, 2026-12-11).** The four suggestions of the thesis review are accepted ("Aceito as 4 novas sugestões"): state the TSS-at-0 coordinate convention (review finding R47), describe the TSS signal of the prokaryotic logos, cite Figure 5 in chapter 6, and add a eukaryotic logo; the eukaryotic draft accepted ("Accept the draft").
+- **Run.** `scripts/run_eukaryotic_profile.py` on bioserver04, in `/mnt/data/dprom/eda_spacer_profile_v1/repo` (R-896 folder): promoter windows of the training partitions of the five eukaryotic datasets, published identity (`orig-common-v1`) that `configs/eda_eligible_scope_v1.yaml` (`d921af54…`, unchanged) verifies; positions from the TSS at 0 (`tss_index` 200 of `configs/eukaryotic_evaluation_protocol_v1.yaml`). Output `positional_profile.csv`, sha `d0e296e4a6bfb542fcf39f1c3e40e885e62ae884915bda0c16bde348d2481d3c`, snapshot in `outputs/remote_snapshots/eda_eukaryotic_profile_v1/` (not committed). No registry entry (workstation-sized CPU run).
+- **Readout.** All five datasets: purine at the TSS in 87-94% of the promoter windows, pyrimidine at -1 in 78-94%. TATA box (-32 to -24) up to 0.83 bit in mouse TATA and 1.02 bit in Arabidopsis TATA, at most 0.08 bit in human and mouse non-TATA, and 0.26 bit in Arabidopsis non-TATA. Prokaryotic logos (R-862 profile): CDBProm has a purine at the TSS in 82% (A 49%, G 33%) and a pyrimidine at -1 in 70%.
+- **Thesis.** Section 4.5: coordinate-convention sentence, TSS-signal sentence, eukaryotic paragraph and Figure 6 (`docs/thesis/figures/eligible_eukaryotic_logos.*`); chapter 6: the R41 sentence cites Figure 5 with the CNNProm share. Glossary row "Eukaryotic profile".
+- **Tests.** `make check-remote`: 1711 passed, 69 skipped, 1 failed, the known `test_pgcaps_synthetic::test_contract_matches_the_runner`.
+- **State.** Descriptive only; selects nothing and reads no test row. Chapter 2 (TSS = +1 in the promoter figure) left unchanged: it has another session's uncommitted edits.
