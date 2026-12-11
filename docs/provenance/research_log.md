@@ -20085,3 +20085,12 @@ The contract's pending list keeps only the bounded release.
 - **Authorization.** The owner, in this session: "Autorizo as duas" (the XA1 release and the XA2 calibration release). `configs/capsule_internals_xa1_v1_release_v1.yaml` (`a9f1a43be761483c73e46dfef67d3b5291ff65c0e0df351285da3929346c7411`) opens only `inner_reading_enabled`; `configs/corrected_attribution_xa2_v1_calibration_release_v1.yaml` (`bed23067429e92a50b7da659d39b12ae9c42a48b462e81b2ac40497221e1706b`) opens only `calibration_enabled`; `test_maps_enabled` stays false. The code is this commit.
 - **Host plan.** bioserver03 CPU beside E11 stage 1a (8 processes) and the E9 GPU run; load about 9 of 20 threads before launch. XA1 runs first (4 shards), then the XA2 calibration (8 shards) through one chained launcher, so at most 16 CPU processes run at once.
 - **Tests.** `tests/test_explainability_contracts.py`: each release opens its gate alone and is refused with it closed. `make check-remote`: only the known `test_pgcaps_synthetic::test_contract_matches_the_runner` fails (one transient error in another session's tests on a first run, gone on rerun).
+
+## R-904 · 2026-12-11 · Explainability: scope of the capsule-explanation validation claim recorded for chapter 9
+
+- **Request (project owner, 2026-12-11, "Registre essa redação para o cap. 9").** Record the narrowed wording of the claim on the validation of capsule explanations for the interpretability section of chapter 9.
+- **Basis.** The LiteratureCheck session read two sources in full, and their content checks are recorded in `docs/literature_pending.md`:
+  - Bondarenko, Tawalbeh and Oramas (CCIS 2025) validate an importance measure computed from EM routing coefficients by masking capsules, on MNIST.
+  - Ray and Schönhuth (bioRxiv 2020, MarkerCapsule) compare coupling coefficients with CellMarker marker genes using Fisher exact tests, on single-cell expression.
+  - Either source contradicts a claim that capsule explanations have never been validated.
+- **Recorded.** A LaTeX comment in `docs/thesis/chapters/09_discussion.tex`, section Interpretability and Uncertainty, holds the planned wording: tested by masking on images and against marker genes on single-cell expression, but not validated against known motifs in genomic sequence models, nor with randomization and shuffled-input controls. Nothing new is rendered in the thesis. Both sources still need bibliography entries through the LiteratureCheck session before they are cited.
