@@ -2674,7 +2674,7 @@
       "job_id": "capsprom-g3-token-ablation-v1-queue",
       "launcher": "nohup_setsid",
       "log_path": "e9_waiter.out; e9_waiter_v2.out; <arm folder>/logs/run_epochs.log; <arm folder>/logs/run_final.log",
-      "notes": "R-867. Token-representation ablation (E9, thesis Exp 6), descriptive arms A1, A2, A3 at the 36 G3 refit v3 locks: 2160 fits per arm, about 5 GPU h each on the GTX 1080. Code b2bad6c as an LF git archive; v3 training files, ledgers and the property table copied and checked by hash; dry check passed in each arm folder and the command without a release is refused. A1 started 2026-12-09T09:57:45Z (chain PID 1516, driver PID 1519); each arm's logs/started_at records its start. A1 exited 1 at 11:39:02Z after 350 inner fits: no C compiler for the PyTorch outer-product bmm Triton kernel; gcc installed in the env and the queue resumed by e9_waiter_v2.sh at 12:25:40Z (PID 2458, chain 2465, driver 2468), R-868.",
+      "notes": "R-867. Token-representation ablation (E9, thesis Exp 6), descriptive arms A1, A2, A3 at the 36 G3 refit v3 locks: 2160 fits per arm, about 5 GPU h each on the GTX 1080. Code b2bad6c as an LF git archive; v3 training files, ledgers and the property table copied and checked by hash; dry check passed in each arm folder and the command without a release is refused. A1 started 2026-12-09T09:57:45Z (chain PID 1516, driver PID 1519); each arm's logs/started_at records its start. A1 exited 1 at 11:39:02Z after 350 inner fits: no C compiler for the PyTorch outer-product bmm Triton kernel; gcc installed in the env and the queue resumed by e9_waiter_v2.sh at 12:25:40Z (PID 2458, chain 2465, driver 2468), R-868. homegpu01 went down at about 01:44Z on 2026-12-10 (no error logged) with A1 at 1,380 of 1,800 inner fits; no exit code written; A2 and A3 never started. Superseded by capsprom-g3-token-ablation-v1-bioserver03-queue (R-879); these folders are kept as a record only.",
       "pid": 2458,
       "result_paths": [
         "capsprom_g3_token_ablation_a1_v1/outputs/capsprom_g3_token_ablation_a1_v1/plan_state.json",
@@ -2683,8 +2683,9 @@
       ],
       "server": "homegpu01",
       "started_at_utc": "2026-12-09T09:57:45Z",
-      "status": "running",
-      "working_directory": "/home/lauro/dprom"
+      "status": "failed",
+      "working_directory": "/home/lauro/dprom",
+      "finished_at_utc": "2026-12-10T01:44:00Z"
     },
     {
       "command": "e8t_run.sh (sha256 67a0cfcf...): OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 CUDA_VISIBLE_DEVICES= CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_routing_ablation_v2.yaml --stage test --release configs/capsprom_g3_routing_ablation_v2_test_release_v1.yaml --device cpu",
@@ -2723,6 +2724,25 @@
       "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/capsprom_g3_reference_arm_v1",
       "finished_at_utc": "2026-12-10T18:38:00Z"
+    },
+    {
+      "command": "e9b_waiter.sh (sha256 230b4970...) runs, for arm in a1 a2 a3 one after another on the free GPU, capsprom_g3_token_ablation_<arm>_v1/chain.sh (sha256 daf80f16...): scripts/run_g3_local_study.py final --contract configs/capsprom_g3_token_ablation_<arm>_v1.yaml --stage epochs --release ..._epochs_release_v2.yaml --device cuda, then --stage final --release ..._final_release_v2.yaml; CC=/usr/bin/gcc; a failed arm stops the queue",
+      "configuration": "configs/capsprom_g3_token_ablation_{a1,a2,a3}_v1.yaml and their v2 epochs and final releases",
+      "exit_code_path": "<arm folder>/logs/exit_code_epochs; <arm folder>/logs/exit_code_final; e9b_queue.log (one line per arm)",
+      "job_id": "capsprom-g3-token-ablation-v1-bioserver03-queue",
+      "launcher": "nohup_setsid",
+      "log_path": "e9b_waiter.out; <arm folder>/logs/run_epochs.log; <arm folder>/logs/run_final.log",
+      "notes": "R-879. Token-representation ablation (E9, thesis Exp 6), arms A1, A2, A3 at the 36 G3 refit v3 locks, moved from homegpu01 to bioserver03 by the owner; A1 from zero. 2160 fits per arm, about 16 to 18 GPU h each (about 2 days in all). Code 268b959 as an LF git archive; v3 training files and ledgers copied from the v3 run folder and checked by hash, the property table checked; dry check passed in each arm folder and the command without a release is refused. A1 started 2026-12-11T11:26:14Z (waiter PID 182835, chain 182842, driver 182845); each arm's logs/started_at records its start.",
+      "pid": 182835,
+      "result_paths": [
+        "capsprom_g3_token_ablation_a1_v1/outputs/capsprom_g3_token_ablation_a1_v1/plan_state.json",
+        "capsprom_g3_token_ablation_a2_v1/outputs/capsprom_g3_token_ablation_a2_v1/plan_state.json",
+        "capsprom_g3_token_ablation_a3_v1/outputs/capsprom_g3_token_ablation_a3_v1/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-11T11:26:14Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
