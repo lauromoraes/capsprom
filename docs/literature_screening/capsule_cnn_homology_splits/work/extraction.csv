@@ -12,10 +12,10 @@ C0315,"GuideHOM (Nucleic Acids Res, 10.1093/nar/gkab1065)",PMC8789050,published 
 C0212,CapsBAM-ac4C: An Attention Mechanism-Enhanced Capsule Networks for RNA N4-Acetylcytidine S,pending PDF (10.1021/acs.jcim.6c00070),,,,,,,
 C0218,An Interpretable Deep Learning Framework Leveraging RNA Foundation Model and Capsule Netwo,pending PDF (10.1021/acs.jcim.6c01274),,,,,,,
 C0221,CapsNet-TIS: Predicting translation initiation site based on multi-feature fusion and impr,pending PDF (10.1016/j.gene.2024.148598),,,,,,,
-C0237,iPromoter-CLA: Identifying promoters and their strength by deep capsule networks with bidi,pending PDF (10.1016/j.cmpb.2022.107087),,,,,,,
+C0237,iPromoter-CLA (Comput Methods Programs Biomed 2022),owner PDF (literature/pdfs/zhang2022_ipromotercla.pdf),trained (CNN+Bi-LSTM versus CapsNet+Bi-LSTM on the same folds),redundancy_reduced then random five-fold CV,CD-HIT 0.85 on the whole benchmark (inherited),"iPSW(2L)-PseKNC benchmark, one set",none,"§2.1, §2.3, §3.2.1, Table 2",no independent test; hyperparameters searched on random 4:1 splits of the same data
 C0239,AC-Caps: Attention Based Capsule Network for Predicting RBP Binding Sites of LncRNA.,pending PDF (10.1007/s12539-020-00379-3),,,,,,,
 C0248,Multi-Scale Capsule Network for Predicting DNA-Protein Binding Sites.,pending PDF (10.1109/tcbb.2020.3025579),,,,,,,
-C0254,Computational identification of eukaryotic promoters based on cascaded deep capsule neural,pending PDF (10.1093/bib/bbaa299),,,,,,,
+C0254,Depicter (Brief Bioinform 2021),owner PDF (literature/pdfs/zhu2021_depicter.pdf),"published (CNNProm, DeePromoter and others run on the independent test sets)",redundancy_reduced then random 9:1,CD-HIT-EST 0.8 on positives and negatives,"exons or introns matched in number to the positives, one set",none,"Data (Table 1), Architecture design, Performance comparison on the independent test",separate margin loss; no decoder
 C0263,PSAC-6mA: 6mA site identifier using self-attention capsule network based on sequence-posit,pending PDF (10.1016/j.compbiomed.2024.108129),,,,,,,
 C0265,MD-MLI: Prediction of miRNA-lncRNA Interaction by Using Multiple Features and Hierarchical,pending PDF (10.1109/tcbb.2020.3034922),,,,,,,
 C0274,Capsule Network for Predicting RNA-Protein Binding Preferences Using Hybrid Feature.,pending PDF (10.1109/tcbb.2019.2943465),,,,,,,

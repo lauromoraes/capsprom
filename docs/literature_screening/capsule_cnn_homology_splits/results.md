@@ -10,8 +10,8 @@
 | Excluded: E1 not primary 6, E2 no capsule model 3, E3 no sequence input 32, E4 outside the domain 232 | 273 |
 | Included, Tier A (nucleotide input) | 25 records, 24 studies (DNABERT-Cap has a preprint and a journal record) |
 | Included, Tier B (protein or peptide input) | 43 |
-| Tier A full texts read (Europe PMC full-text API or arXiv) | 10 studies |
-| Tier A full texts not readable by an open route (pending PDF) | 14 studies |
+| Tier A full texts read (Europe PMC full-text API, arXiv, or owner PDFs) | 12 studies |
+| Tier A full texts not yet read (pending PDF) | 12 studies |
 
 Decisions per record: `work/screening.csv`; extraction: `work/extraction.csv`.
 
@@ -31,6 +31,17 @@ Decisions per record: `work/screening.csv`; extraction: `work/extraction.csv`.
 - Inference across datasets appears once: circRB reports one p-value per comparator across its seven RBP
   datasets (Table 1), under random splits and a fixed shuffled-negative set.
 - No study compares alternative negative sets.
+
+## Tier A additions from owner PDFs (2026-12-11)
+
+- iPromoter-CLA (P4): CNN+Bi-LSTM versus CapsNet+Bi-LSTM trained on the same five folds of a benchmark
+  filtered with CD-HIT at 0.85, with random cross-validation and no independent test (§2.1, §3.2.1,
+  Table 2). With CapsProm, it is one of two promoter studies with a trained CNN comparator. It meets
+  condition (a) only in the weak form (redundancy reduction at 85%, not a homology partition).
+- Depicter (P5): CD-HIT-EST 0.8 on positives and negatives, then a random 9:1 split; CNN tools are
+  compared only as released tools on the independent test sets.
+
+The conjunction still holds for the 12 Tier A studies read.
 
 ## Tier B extraction (protein and peptide input, 2026-12-11)
 
@@ -54,10 +65,10 @@ while the conjunction of all three conditions is still not met.
 
 ## Verdict on the thesis claim (V-139, T30)
 
-Pending. The claim holds for the 10 studies read, but it cannot be marked verified until the 14 pending
+Pending. The claim holds for the 12 studies read, but it cannot be marked verified until the 12 pending
 Tier A full texts are read and the subscription databases are searched. If the conjunction still holds,
 the wording is accurate; the thesis could add that single conditions are met separately (a CNN arm in
-CapsProm, circRB, Capsule-LPI, PseUdeep and Hyb4mC; similarity filtering in Hyb4mC, CAP-m7G and
+CapsProm, iPromoter-CLA, circRB, Capsule-LPI, PseUdeep and Hyb4mC; similarity filtering in Hyb4mC, CAP-m7G and
 CapsEnhancer; a test across datasets in circRB), which makes the claim harder to dispute.
 
 If the claim is read over all biological sequences, the Tier B findings above matter: a reviewer could
@@ -72,10 +83,8 @@ filtering with a CNN comparator.
 | C0212 | 10.1021/acs.jcim.6c00070 | CapsBAM-ac4C |
 | C0218 | 10.1021/acs.jcim.6c01274 | RNA foundation model and capsules for 2'-O-methylation |
 | C0221 | 10.1016/j.gene.2024.148598 | CapsNet-TIS |
-| C0237 | 10.1016/j.cmpb.2022.107087 | iPromoter-CLA (also P4) |
 | C0239 | 10.1007/s12539-020-00379-3 | AC-Caps |
 | C0248 | 10.1109/tcbb.2020.3025579 | Multi-scale capsule network, DNA-protein binding sites |
-| C0254 | 10.1093/bib/bbaa299 | Depicter (also P5; free on PMC8522485) |
 | C0263 | 10.1016/j.compbiomed.2024.108129 | PSAC-6mA |
 | C0265 | 10.1109/tcbb.2020.3034922 | MD-MLI |
 | C0274 | 10.1109/tcbb.2019.2943465 | Capsule network, RNA-protein binding preferences |

@@ -44,7 +44,7 @@ One row per article. The owner downloads; LiteratureCheck does not bypass paywal
 | P15 | PPD article (PMID 33539888) | PubMed 33539888 | paid | data-provenance work | `docs/tss_primary_map_inventory.md:55-56` | Read via an Internet Archive snapshot, not the publisher | low | |
 | P16 | Thomason 2015; Mitschke 2011a (supplements) | PMC (free to read, unlicensed) | open (unlicensed) | main session R-165 | R-165 (line 4141) | Supplements never obtained | low | data supplements, not article content |
 | P17 | Articles whose supplements were obtained but text never read: Sharma 2010, Bischler 2015, Alkhateeb 2016, Nicolas 2012, PMID 26133043 (Gene 2015, XH7) | PubMed IDs in `docs/tss_primary_map_inventory.md` | paid | main session R-165, R-803 | R-165, R-803; `docs/tss_primary_map_inventory.md:84-161` | Only if a claim about their methods (TSS resolution, strain) is made; several rows still `to_confirm` | low | |
-| P18 | 14 nucleotide-input capsule studies from the T30 search (list in `docs/literature_screening/capsule_cnn_homology_splits/results.md`, Pending PDFs) | DOIs in that list | mostly paid; Depicter and csORF-finder free on PMC but blocked for automated reads | LiteratureCheck (T30) | T30; V-139 | Split method, CNN comparator and negative set must be read in the full text | high | Includes P4 (iPromoter-CLA) and P5 (Depicter) |
+| P18 | 12 nucleotide-input capsule studies from the T30 search (list in `docs/literature_screening/capsule_cnn_homology_splits/results.md`, Pending PDFs) | DOIs in that list | mostly paid; csORF-finder free on PMC but blocked for automated reads | LiteratureCheck (T30) | T30; V-139 | Split method, CNN comparator and negative set must be read in the full text | high | P4 (iPromoter-CLA) and P5 (Depicter) were read on 2026-12-11 and left this list |
 
 ## Table 2. References to verify
 
@@ -84,7 +84,7 @@ Crossref/PubMed record).
 | T27 | Martins & Astudillo 2016, Sparsemax | arXiv 1602.02068 | sparsemax gives exactly zero weight (ch. 6; V-066) | EDA `local_f49ea079` | content | yes | low | entry uncited in bib |
 | T28 | González et al. 2025; Krützfeldt et al. 2020 | in bib | negative selection alters performance and shortcuts (ch. 3:125, ch. 7:382, ch. 9:184; V-088) | EDA `local_f49ea079` | content + metadata (issue 12 vs 8) | yes | medium | |
 | T29 | Wagenmakers 2012; Nosek 2018; Dietterich 1998; Demšar 2006; Bischl 2023 | in bib | preregistration; correlated CV; comparisons (ch. 7:33,242,474,554; V-089) | EDA `local_f49ea079` | content | yes | low | |
-| T30 | Capsule genomics literature (targeted search, round 1 done 2026-12-11) | — | "none of the capsule studies compares capsules with a CNN under homology-aware splits ..." (ch. 3, Positioning; V-139) | EDA `local_f49ea079` | `docs/literature_screening/capsule_cnn_homology_splits/` | partly | high | Holds for the 10 nucleotide-input capsule studies read; 14 more wait for PDFs (P18) and the subscription databases are not searched. See `results.md` there |
+| T30 | Capsule genomics literature (targeted search, round 1 done 2026-12-11) | — | "none of the capsule studies compares capsules with a CNN under homology-aware splits ..." (ch. 3, Positioning; V-139) | EDA `local_f49ea079` | `docs/literature_screening/capsule_cnn_homology_splits/` | partly | high | Holds for the 12 nucleotide-input capsule studies read; 12 more wait for PDFs (P18) and the subscription databases are not searched. See `results.md` there |
 | T31 | Bhandari et al. 2021 | DOI missing in bib | about 41,671 *A. thaliana* regions, -700..+300, araTha1 (`data_acquisition_provenance.tex`; V-039) | EDA `local_f49ea079` | content (journal version) | see P13 | medium | |
 | T32 | Martinez et al. 2024, CDBProm, NAR Genom Bioinform 6(1) | 10.1093/nargab/lqae018 (in findings register, not in bib) | CDBProm source (ch. 3:154, ch. 4:57) | — | metadata: author list "Martinez and others", no pages, no DOI | yes | medium | |
 | T33 | Paget 2015; Pribnow 1975; Thomason 2015; Shiraki 2003; Dreos 2013 | in bib | background on promoters and TSS mapping (`02_background.tex:18-48`) | unknown | metadata + content | yes | low | `references.bib` has no record of ever being checked |
@@ -176,7 +176,7 @@ Identification and metadata of Table 1 items (2026-12-11); content claims stay p
 | P1 | Crossref 10.1007/978-3-031-74630-7_5; imec repository record; author copy on the University of Antwerp server | verified (identified) | Bondarenko, Tawalbeh & Oramas; CCIS (ECML PKDD 2023 workshops), Springer 2025, pp. 59-74. Any future bib entry should cite the CCIS chapter |
 | P2 | bioRxiv API; Crossref search | verified | Ray & Schönhuth, bioRxiv 10.1101/2020.09.22.307512, v1 2020-09-22; bioRxiv records no published version |
 | P3 | Crossref 10.1021/acs.jcim.4c00546; PMC ID converter | verified | Yao et al. (9 authors), J Chem Inf Model 64(14):5725-5736, 2024; PMC11267569, PMID 38946113 |
-| P4 | Crossref 10.1016/j.cmpb.2022.107087; PMC ID converter | verified | Metadata verified 2026-12-11 (Crossref). **Read 2026-12-11** (`literature/pdfs/zhang2022_ipromotercla.pdf`, downloaded by the owner); see Content checks |
+| P4 | Crossref 10.1016/j.cmpb.2022.107087; PMC ID converter | verified | Zhang, Zhao, Wei & Zheng, Comput Methods Programs Biomed 226:107087, November 2022; not in PMC. Full text read 2026-12-11 (`literature/pdfs/zhang2022_ipromotercla.pdf`); see Content checks of iPromoter-CLA |
 | P5 | Crossref 10.1093/bib/bbaa299; PMC ID converter | verified (identified) | Zhu et al. (6 authors), Brief Bioinform 22(4):bbaa299; online 2020-11-24; PMC8522485, PMID 33227813 |
 
 ### Content checks of Table 1 items (2026-12-11)
@@ -229,3 +229,17 @@ which owns the thesis text.
 | Code availability ("no code found") | verified | No code or data availability statement in the article |
 | (context for T30, capsule vs CNN) | note | **It does compare capsules with a CNN.** CNN+Bi-LSTM against CapsNet+Bi-LSTM, first-layer MCC 0.6952 versus 0.7159 (§3.2.1, Table 2). The comparison is one five-fold CV on the iPSW(2L)-PseKNC benchmark (RegulonDB, 3382 promoters and 3382 non-promoters, CD-HIT at 0.85 on the whole set, §2.1). There is no independent test, no parameter matching, no repeated seeds and no statistical test. Hyperparameters are searched on random 4:1 splits of the same data (§2.3, Table 1). By the thesis's own standard (ch. 3 calls the iPro2L-Kresidual benchmark, CD-HIT 0.85 plus random CV, "without homology-aware grouping"), this is not a homology-aware split, so the ch. 3 claim holds. Still, ch. 3 should cite this as the one capsule-versus-CNN comparison in promoter work and say why it differs. Comparisons with other tools reuse published numbers on the same benchmark (Table 5) and on Liu et al.'s set (Table 6) |
 | Internal consistency | note | Table 2 rows are misprinted (CapsNet+Bi-LSTM appears under "Second layer"), and its capsule first-layer MCC (0.7159) differs from the full model (0.7211) because the full model adds self-attention (Table 3) |
+
+Review of the iPromoter-CLA checks (LiteratureCheck, 2026-12-11). The section above was committed by
+another session (81c35b0d). Every row was re-read against the PDF and matches: architecture (§2.2,
+Fig. 2), cross-entropy loss with Adam (§2.3), no decoder, no reverse-complement handling, the
+first-layer and second-layer scores (§3.1), Table 2 (MCC 0.6952 versus 0.7159), and the benchmark (3382
+promoters and 3382 non-promoters, CD-HIT 0.85, five-fold CV, §2.1). Corrections:
+
+- "the one capsule-versus-CNN comparison in promoter work" overstates it. CapsProm (arXiv 2112.03710,
+  §4.2) also trains a CNN on the same folds. Proposed wording: "together with CapsProm, one of two
+  capsule-versus-CNN comparisons in promoter work, both under random cross-validation".
+- "Comparisons with other tools reuse published numbers" is not settled by the text. §2.3 says the
+  model was trained on the same dataset partition as the existing models, which does not say whether
+  the other tools were re-run.
+- The article itself names the model both iPromoter-CLA (title) and iPro2L-CLA (body and Table 4).
