@@ -1,0 +1,342 @@
+id,decision,tier,reason,title
+C0001,E4,,outside the domain (title and abstract),An Energy-Aware On-Demand Routing Protocol for Ad-Hoc Wireless Networks
+C0002,E4,,outside the domain (title and abstract),Enhanced Authentication and Locality Aided - Destination Mobility in Dynamic Routing Protocol for MANET
+C0003,E4,,outside the domain (title and abstract),Routing Physarum with electrical flow/current
+C0004,E4,,outside the domain (title and abstract),Feasibility study on distributed simulations of BGP
+C0005,E4,,outside the domain (title and abstract),Cache Discovery Policies of MANET
+C0006,E4,,outside the domain (title and abstract),Chiral spin superfluidity and spontaneous spin Hall effect of interacting bosons
+C0007,E4,,outside the domain (title and abstract),Distributed Cross-layer Dynamic Route Selection in Wireless Multiuser Multihop Networks
+C0008,E4,,outside the domain (title and abstract),"Exact, Dynamically Routable Current Propagation in Pulse-Gated Synfire Chains"
+C0009,E4,,outside the domain (title and abstract),Dynamic information routing in complex networks
+C0010,E4,,outside the domain (title and abstract),Coefficient of Restitution based Cross Layer Interference Aware Routing Protocol in Wireless Mesh Networks
+C0011,E3,,graphs,Graph Capsule Convolutional Neural Networks
+C0012,include,B,protein or peptide sequence input,Improving Protein Gamma-Turn Prediction Using Inception Capsule Networks
+C0013,E3,,protein 3D structures,Capsule Networks for Protein Structure Classification and Prediction
+C0014,E4,,outside the domain (title and abstract),SECaps: A Sequence Enhanced Capsule Model for Charge Prediction
+C0015,E4,,outside the domain (title and abstract),TraceCaps: A Capsule-based Neural Network for Semantic Segmentation
+C0016,E4,,outside the domain (title and abstract),Integrated Access and Backhaul Optimization for Millimeter Wave Heterogeneous Networks
+C0017,E4,,outside the domain (title and abstract),Path Capsule Networks
+C0018,E3,,graphs,Capsule Neural Networks for Graph Classification using Explicit Tensorial Graph Representations
+C0019,E4,,outside the domain (title and abstract),GeoCapsNet: Aerial to Ground view Image Geo-localization using Capsule Network
+C0020,E4,,outside the domain (title and abstract),Towards Scalable and Reliable Capsule Networks for Challenging NLP Applications
+C0021,E4,,outside the domain (title and abstract),A Hybrid of Adaptation and Dynamic Routing based on SDN for Improving QoE in HTTP Adaptive VBR Video Streaming
+C0022,E4,,outside the domain (title and abstract),Enhancing Context Modeling with a Query-Guided Capsule Network for Document-level Translation
+C0023,E4,,outside the domain (title and abstract),Enabling Highly Efficient Capsule Networks Processing Through A PIM-Based Architecture Design
+C0024,E4,,outside the domain (title and abstract),E2-Capsule Neural Networks for Facial Expression Recognition Using AU-Aware Attention
+C0025,E4,,outside the domain (title and abstract),Diagnosing Colorectal Polyps in the Wild with Capsule Networks
+C0026,E4,,outside the domain (title and abstract),Dynamic Memory Induction Networks for Few-Shot Text Classification
+C0027,E4,,outside the domain (title and abstract),Fine-grained Language Identification with Multilingual CapsNet Model
+C0028,E4,,outside the domain (title and abstract),Dynamic Context-guided Capsule Network for Multimodal Machine Translation
+C0029,E4,,outside the domain (title and abstract),COVID-FACT: A Fully-Automated Capsule Network-based Framework for Identification of COVID-19 Cases from Chest CT scans
+C0030,E4,,outside the domain (title and abstract),CT-CAPS: Feature Extraction-based Automated Framework for COVID-19 Disease Identification from Chest CT Scans using Capsule Networks
+C0031,E4,,outside the domain (title and abstract),Time-Series Regeneration with Convolutional Recurrent Generative Adversarial Network for Remaining Useful Life Estimation
+C0032,E4,,outside the domain (title and abstract),Dynamical reciprocity in interacting games: numerical results and mechanism analysis
+C0033,E4,,outside the domain (title and abstract),Utility of Traffic Information in Dynamic Routing: Is Sharing Information Always Useful?
+C0034,E4,,outside the domain (title and abstract),Capsule Network is Not More Robust than Convolutional Network
+C0035,E4,,outside the domain (title and abstract),Human-level COVID-19 Diagnosis from Low-dose CT Scans Using a Two-stage Time-distributed Capsule Network
+C0036,E4,,outside the domain (title and abstract),WideCaps: A Wide Attention based Capsule Network for Image Classification
+C0037,E4,,outside the domain (title and abstract),Spiking CapsNet: A Spiking Neural Network With A Biologically Plausible Routing Rule Between Capsules
+C0038,E4,,outside the domain (title and abstract),SpeechMoE2: Mixture-of-Experts Model with Improved Routing
+C0039,include,A,nucleotide sequence input,CapsProm: A Capsule Network For Promoter Prediction
+C0040,E4,,outside the domain (title and abstract),Quantum Capsule Networks
+C0041,E4,,outside the domain (title and abstract),ME-CapsNet: A Multi-Enhanced Capsule Networks with Routing Mechanism
+C0042,E4,,outside the domain (title and abstract),Capsule Networks Do Not Need to Model Everything
+C0043,E4,,outside the domain (title and abstract),fakeWeather: Adversarial Attacks for Deep Neural Networks Emulating Weather Conditions on the Camera Lens of Autonomous Systems
+C0044,E4,,outside the domain (title and abstract),Sentiment Analysis of Online Travel Reviews Based on Capsule Network and Sentiment Lexicon
+C0045,E4,,outside the domain (title and abstract),Breast Cancer Classification Based on Histopathological Images Using a Deep Learning Capsule Network
+C0046,E4,,outside the domain (title and abstract),Coarse-to-Fine Knowledge-Enhanced Multi-Interest Learning Framework for Multi-Behavior Recommendation
+C0047,E4,,outside the domain (title and abstract),Exploring and Exploiting Multi-Granularity Representations for Machine Reading Comprehension
+C0048,E4,,outside the domain (title and abstract),Towards Efficient Capsule Networks
+C0049,E4,,outside the domain (title and abstract),Hybrid Gromov-Wasserstein Embedding for Capsule Learning
+C0050,E4,,outside the domain (title and abstract),A Modeling of TSRCG and Resource Optimization for Multi-task Delivery Guarantee Algorithm Based on CGR Strategy in LEO Satellite Network
+C0051,E4,,outside the domain (title and abstract),Single Image Super-Resolution Based on Capsule Neural Networks
+C0052,E4,,outside the domain (title and abstract),Correlating sparse sensing for large-scale traffic speed estimation: A Laplacian-enhanced low-rank tensor kriging approach
+C0053,E4,,outside the domain (title and abstract),UW-CVGAN: UnderWater Image Enhancement with Capsules Vectors Quantization
+C0054,E4,,outside the domain (title and abstract),GUESR: A Global Unsupervised Data-Enhancement with Bucket-Cluster Sampling for Sequential Recommendation
+C0055,E4,,outside the domain (title and abstract),Galaxy Morphology Classification Using Multi-Scale Convolution Capsule Network
+C0056,E4,,outside the domain (title and abstract),A Dynamic Feature Interaction Framework for Multi-task Visual Perception
+C0057,E4,,outside the domain (title and abstract),ProtoCaps: A Fast and Non-Iterative Capsule Network Routing Method
+C0058,E4,,outside the domain (title and abstract),A Model-Agnostic Framework for Recommendation via Interest-aware Item Embeddings
+C0059,E4,,outside the domain (title and abstract),On the Optimization and Stability of Sectorized Wireless Networks
+C0060,E4,,outside the domain (title and abstract),Flip: Data-Centric Edge CGRA Accelerator
+C0061,include,A,nucleotide sequence input,Predicting Transcription Factor Binding Sites using Transformer based Capsule Network
+C0062,E4,,outside the domain (title and abstract),CapST: Leveraging Capsule Networks and Temporal Attention for Accurate Model Attribution in Deep-fake Videos
+C0063,E4,,outside the domain (title and abstract),HistoSegCap: Capsules for Weakly-Supervised Semantic Segmentation of Histological Tissue Type in Whole Slide Images
+C0064,E4,,outside the domain (title and abstract),HyperMoE: Towards Better Mixture of Experts via Transferring Among Experts
+C0065,E4,,outside the domain (title and abstract),Masked Capsule Autoencoders
+C0066,E4,,outside the domain (title and abstract),DyRoNet: Dynamic Routing and Low-Rank Adapters for Autonomous Driving Streaming Perception
+C0067,E4,,outside the domain (title and abstract),Harder Tasks Need More Experts: Dynamic Routing in MoE Models
+C0068,E4,,outside the domain (title and abstract),CardioCaps: Attention-based Capsule Network for Class-Imbalanced Echocardiogram Classification
+C0069,E4,,outside the domain (title and abstract),Integrating Physics Inspired Features with Graph Convolution
+C0070,E4,,outside the domain (title and abstract),Leveraging Spatial and Semantic Feature Extraction for Skin Cancer Diagnosis with Capsule Networks and Graph Neural Networks
+C0071,E4,,outside the domain (title and abstract),Remembering Transformer for Continual Learning
+C0072,E4,,outside the domain (title and abstract),S3Editor: A Sparse Semantic-Disentangled Self-Training Framework for Face Video Editing
+C0073,E4,,outside the domain (title and abstract),Optimizing Satellite Network Infrastructure: A Joint Approach to Gateway Placement and Routing
+C0074,E4,,outside the domain (title and abstract),MoGU: A Framework for Enhancing Safety of Open-Sourced LLMs While Preserving Their Usability
+C0075,E4,,outside the domain (title and abstract),Hierarchical Object-Centric Learning with Capsule Networks
+C0076,E4,,outside the domain (title and abstract),OpticGAI: Generative AI-aided Deep Reinforcement Learning for Optical Networks Optimization
+C0077,E4,,outside the domain (title and abstract),A New Benchmark Dataset and Mixture-of-Experts Language Models for Adversarial Natural Language Inference in Vietnamese
+C0078,E4,,outside the domain (title and abstract),MaskMoE: Boosting Token-Level Learning via Routing Mask in Mixture-of-Experts
+C0079,E4,,outside the domain (title and abstract),SENTINEL: Securing Indoor Localization against Adversarial Attacks with Capsule Neural Networks
+C0080,E4,,outside the domain (title and abstract),Shaded Route Planning Using Active Segmentation and Identification of Satellite Images
+C0081,E4,,outside the domain (title and abstract),MambaCapsule: Towards Transparent Cardiac Disease Diagnosis with Electrocardiography Using Mamba Capsule Network
+C0082,E4,,outside the domain (title and abstract),"Shaping Rewards, Shaping Routes: On Multi-Agent Deep Q-Networks for Routing in Satellite Constellation Networks"
+C0083,E4,,outside the domain (title and abstract),Employing Vector Field Techniques on the Analysis of Memristor Cellular Nonlinear Networks Cell Dynamics
+C0084,E4,,outside the domain (title and abstract),TensorOpera Router: A Multi-Model Router for Efficient LLM Inference
+C0085,E1,,survey,Towards General Industrial Intelligence: A Survey of Continual Large Models in Industrial IoT
+C0086,E4,,outside the domain (title and abstract),SLIM: Let LLM Learn More and Forget Less with Soft LoRA and Identity Mixture
+C0087,E4,,outside the domain (title and abstract),Mitigating Vanishing Activations in Deep CapsNets Using Channel Pruning
+C0088,E4,,outside the domain (title and abstract),Enhancing Brain Tumor Classification Using TrAdaBoost and Multi-Classifier Deep Learning Approaches
+C0089,E4,,outside the domain (title and abstract),ParseCaps: An Interpretable Parsing Capsule Network for Medical Image Diagnosis
+C0090,E4,,outside the domain (title and abstract),SALOVA: Segment-Augmented Long Video Assistant for Targeted Retrieval and Routing in Long-Form Video Analysis
+C0091,E4,,outside the domain (title and abstract),SEUF: Is Unlearning One Expert Enough for Mixture-of-Experts LLMs?
+C0092,E4,,outside the domain (title and abstract),CAD-Unet: A Capsule Network-Enhanced Unet Architecture for Accurate Segmentation of COVID-19 Lung Infections from CT Images
+C0093,E1,,survey,A Survey on Inference Optimization Techniques for Mixture of Experts Models
+C0094,E4,,outside the domain (title and abstract),Graph-Driven Models for Gas Mixture Identification and Concentration Estimation on Heterogeneous Sensor Array Signals
+C0095,E4,,outside the domain (title and abstract),Robustness Evaluation of a Physical Internet-based Intermodal Logistic Network
+C0096,E1,,review,Two-echelon Electric Vehicle Routing Problem in Parcel Delivery: A Literature Review
+C0097,E1,,survey,Cognitive Edge Computing: A Comprehensive Survey on Optimizing Large Models and AI Agents for Pervasive Deployment
+C0098,E4,,outside the domain (title and abstract),Each Rank Could be an Expert: Single-Ranked Mixture of Experts LoRA for Multi-Task Learning
+C0099,E4,,outside the domain (title and abstract),AdaMCoT: Rethinking Cross-Lingual Factual Reasoning through Adaptive Multilingual Chain-of-Thought
+C0100,E4,,outside the domain (title and abstract),MixLLM: Dynamic Routing in Mixed Large Language Models
+C0101,E4,,outside the domain (title and abstract),FedPalm: A General Federated Learning Framework for Closed- and Open-Set Palmprint Verification
+C0102,E4,,outside the domain (title and abstract),Dynamic Cross-Modal Feature Interaction Network for Hyperspectral and LiDAR Data Classification
+C0103,E4,,outside the domain (title and abstract),Improving Medical Waste Classification with Hybrid Capsule Networks
+C0104,E4,,outside the domain (title and abstract),Routing Guidance for Emerging Transportation Systems with Improved Dynamic Trip Equity
+C0105,E4,,outside the domain (title and abstract),Recommendation System in Advertising and Streaming Media: Unsupervised Data Enhancement Sequence Suggestions
+C0106,E4,,outside the domain (title and abstract),KernelDNA: Dynamic Kernel Sharing via Decoupled Naive Adapters
+C0107,E4,,outside the domain (title and abstract),ToVE: Efficient Vision-Language Learning via Knowledge Transfer from Vision Experts
+C0108,E4,,outside the domain (title and abstract),Unveiling Hidden Collaboration within Mixture-of-Experts in Large Language Models
+C0109,E4,,outside the domain (title and abstract),MoxE: Mixture of xLSTM Experts with Entropy-Aware Routing for Efficient Language Modeling
+C0110,E4,,outside the domain (title and abstract),MoEQuant: Enhancing Quantization for Mixture-of-Experts Large Language Models via Expert-Balanced Sampling and Affinity Guidance
+C0111,E4,,outside the domain (title and abstract),Adaptive Branch Specialization in Spectral-Spatial Graph Neural Networks for Certified Robustness
+C0112,E4,,outside the domain (title and abstract),Automatic Task Detection and Heterogeneous LLM Speculative Decoding
+C0113,E4,,outside the domain (title and abstract),PWC-MoE: Privacy-Aware Wireless Collaborative Mixture of Experts
+C0114,E4,,outside the domain (title and abstract),"U-SAM: An audio language Model for Unified Speech, Audio, and Music Understanding"
+C0115,E4,,outside the domain (title and abstract),MoE-Gyro: Self-Supervised Over-Range Reconstruction and Denoising for MEMS Gyroscopes
+C0116,E4,,outside the domain (title and abstract),EvoMoE: Expert Evolution in Mixture of Experts for Multimodal Large Language Models
+C0117,E4,,outside the domain (title and abstract),Mixpert: Mitigating Multimodal Learning Conflicts with Efficient Mixture-of-Vision-Experts
+C0118,E4,,outside the domain (title and abstract),Whispers of Many Shores: Cultural Alignment through Collaborative Cultural Expertise
+C0119,E4,,outside the domain (title and abstract),MidPO: Dual Preference Optimization for Safety and Helpfulness in Large Language Models via a Mixture of Experts Framework
+C0120,E4,,outside the domain (title and abstract),DoTA-RAG: Dynamic of Thought Aggregation RAG
+C0121,E4,,outside the domain (title and abstract),EAQuant: Enhancing Post-Training Quantization for MoE Models via Expert-Aware Optimization
+C0122,E4,,outside the domain (title and abstract),Exploiting Lightweight Hierarchical ViT and Dynamic Framework for Efficient Visual Tracking
+C0123,E4,,outside the domain (title and abstract),MedPrompt: LLM-CNN Fusion with Weight Routing for Medical Image Segmentation and Classification
+C0124,E4,,outside the domain (title and abstract),TableMoE: Neuro-Symbolic Routing for Structured Expert Reasoning in Multimodal Table Understanding
+C0125,E4,,outside the domain (title and abstract),Capsule Network-Based Semantic Intent Modeling for Human-Computer Interaction
+C0126,E4,,outside the domain (title and abstract),UGG-ReID: Uncertainty-Guided Graph Model for Multi-Modal Object Re-Identification
+C0127,E4,,outside the domain (title and abstract),DRAE: Dynamic Retrieval-Augmented Expert Networks for Lifelong Learning and Task Adaptation in Robotics
+C0128,E4,,outside the domain (title and abstract),Adaptive Slimming for Scalable and Efficient Speech Enhancement
+C0129,E4,,outside the domain (title and abstract),GASPnet: Global Agreement to Synchronize Phases
+C0130,include,B,protein or peptide sequence input,ResCap-DBP: A Lightweight Residual-Capsule Network for Accurate DNA-Binding Protein Prediction Using Global ProteinBERT Embeddings
+C0131,E4,,outside the domain (title and abstract),DynaSwarm: Dynamically Graph Structure Selection for LLM-based Multi-agent System
+C0132,E4,,outside the domain (title and abstract),Investigation on deep learning-based galaxy image translation models
+C0133,E4,,outside the domain (title and abstract),LLM-empowered Dynamic Prompt Routing for Vision-Language Models Tuning under Long-Tailed Distributions
+C0134,E4,,outside the domain (title and abstract),Dynamic rerouting and interruption resilience of quantum communication via single-photon-based resynchronization
+C0135,E4,,outside the domain (title and abstract),CapsBeam: Accelerating Capsule Network based Beamformer for Ultrasound Non-Steered Plane Wave Imaging on Field Programmable Gate Array
+C0136,E4,,outside the domain (title and abstract),Dynamic Adaptive Shared Experts with Grouped Multi-Head Attention Mixture of Experts
+C0137,E4,,outside the domain (title and abstract),Topology-Aware Graph Reinforcement Learning for Dynamic Routing in Cloud Networks
+C0138,E4,,outside the domain (title and abstract),MoSE: Unveiling Structural Patterns in Graphs via Mixture of Subgraph Experts
+C0139,E3,,small molecules,Enhancing Antimicrobial Molecule Prediction via Dynamic Routing Capsule Networks and Multi-Source Molecular Embeddings
+C0140,E4,,outside the domain (title and abstract),STCast: Adaptive Boundary Alignment for Global and Regional Weather Forecasting
+C0141,E4,,outside the domain (title and abstract),MIXRAG : Mixture-of-Experts Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering
+C0142,E4,,outside the domain (title and abstract),"A Synergy of Computing Power Networks and Low-Altitude Economy Intelligent Communications: Challenges, Design Principles, and Research Directions"
+C0143,E4,,outside the domain (title and abstract),Uni-NTFM: A Unified Foundation Model for EEG Signal Representation Learning
+C0144,E4,,outside the domain (title and abstract),Reasoning-Aware Prompt Orchestration: A Foundation Model for Multi-Agent Language Model Coordination
+C0145,E4,,outside the domain (title and abstract),Quick-CapsNet (QCN): A fast alternative to Capsule Networks
+C0146,E4,,outside the domain (title and abstract),CATS-Linear: Classification Auxiliary Linear Model for Time Series Forecasting
+C0147,E4,,outside the domain (title and abstract),Nash Flows Over Time with Tolls
+C0148,E4,,outside the domain (title and abstract),Contextual Attention Modulation: Towards Efficient Multi-Task Adaptation in Large Language Models
+C0149,E4,,outside the domain (title and abstract),BitSkip: An Empirical Analysis of Quantization and Early Exit Composition in Transformers
+C0150,E4,,outside the domain (title and abstract),NanoVLA: Routing Decoupled Vision-Language Understanding for Nano-sized Generalist Robotic Policies
+C0151,E4,,outside the domain (title and abstract),MoRE: 3D Visual Geometry Reconstruction Meets Mixture-of-Experts
+C0152,E4,,outside the domain (title and abstract),RoME: Domain-Robust Mixture-of-Experts for MILP Solution Prediction across Domains
+C0153,E4,,outside the domain (title and abstract),Improving Multimodal Sentiment Analysis via Modality Optimization and Dynamic Primary Modality Selection
+C0154,E4,,outside the domain (title and abstract),LE-CapsNet: A Light and Enhanced Capsule Network
+C0155,E4,,outside the domain (title and abstract),AnyExperts: On-Demand Expert Allocation for Multimodal Language Models with Mixture of Expert
+C0156,E3,,graphs,PR-CapsNet: Pseudo-Riemannian Capsule Network with Adaptive Curvature Routing for Graph Learning
+C0157,E4,,outside the domain (title and abstract),Astra: General Interactive World Model with Autoregressive Denoising
+C0158,E4,,outside the domain (title and abstract),Intention Chain-of-Thought Prompting with Dynamic Routing for Code Generation
+C0159,E4,,outside the domain (title and abstract),A Distributed Hierarchical Spatio-Temporal Edge-Enhanced Graph Neural Network for City-Scale Dynamic Logistics Routing
+C0160,E4,,outside the domain (title and abstract),How Many Experts Are Enough? Towards Optimal Semantic Specialization for Mixture-of-Experts
+C0161,E4,,outside the domain (title and abstract),YOLO-Master: MOE-Accelerated with Specialized Transformers for Enhanced Real-time Detection
+C0162,E4,,outside the domain (title and abstract),MMPG: MoE-based Adaptive Multi-Perspective Graph Fusion for Protein Representation Learning
+C0163,E4,,outside the domain (title and abstract),Resilient Routing: Risk-Aware Dynamic Routing in Smart Logistics via Spatiotemporal Graph Learning
+C0164,E4,,outside the domain (title and abstract),Attention-MoA: Enhancing Mixture-of-Agents via Inter-Agent Semantic Attention and Deep Residual Synthesis
+C0165,E4,,outside the domain (title and abstract),AI Agent for Reverse-Engineering Legacy Finite-Difference Code and Translating to Devito
+C0166,E3,,histology images,MoLF: Mixture-of-Latent-Flow for Pan-Cancer Spatial Gene Expression Prediction from Histology
+C0167,E4,,outside the domain (title and abstract),LAER-MoE: Load-Adaptive Expert Re-layout for Efficient Mixture-of-Experts Training
+C0168,E4,,outside the domain (title and abstract),GeneZip: Region-Aware Compression for Long Context DNA Modeling
+C0169,E4,,outside the domain (title and abstract),RPDR: A Round-trip Prediction-Based Data Augmentation Framework for Long-Tail Question Answering
+C0170,E4,,outside the domain (title and abstract),Lag-Induced Critical Transitions to Extinction in Replicating Systems
+C0171,E4,,outside the domain (title and abstract),"Act, Think or Abstain: Complexity-Aware Adaptive Inference for Vision-Language-Action Models"
+C0172,E4,,outside the domain (title and abstract),Critic in the Loop: A Tri-System VLA Framework for Robust Long-Horizon Manipulation
+C0173,E4,,outside the domain (title and abstract),PolyGLU: State-Conditional Activation Routing in Transformer Feed-Forward Networks
+C0174,E4,,outside the domain (title and abstract),AdaFuse: Accelerating Dynamic Adapter Inference via Token-Level Pre-Gating and Fused Kernel Optimization
+C0175,E4,,outside the domain (title and abstract),A Physically-Grounded Attack and Adaptive Defense Framework for Real-World Low-Light Image Enhancement
+C0176,E4,,outside the domain (title and abstract),MoE-ACT: Scaling Multi-Task Bimanual Manipulation with Sparse Task-Conditioned Mixture-of-Experts Transformers
+C0177,E4,,outside the domain (title and abstract),Improving Joint Audio-Video Generation with Cross-Modal Context Learning
+C0178,E4,,outside the domain (title and abstract),MetaKube: An Experience-Aware LLM Framework for Kubernetes Failure Diagnosis
+C0179,E4,,outside the domain (title and abstract),BraiNCA: brain-inspired neural cellular automata and applications to morphogenesis and motor control
+C0180,E4,,outside the domain (title and abstract),MBGR: Multi-Business Prediction for Generative Recommendation at Meituan
+C0181,E4,,outside the domain (title and abstract),The Blind Spot of Adaptation: Quantifying and Mitigating Forgetting in Fine-tuned Driving Models
+C0182,E4,,outside the domain (title and abstract),DeferredSeg:A Multi-Expert Deferral Framework for Medical Image Segmentation
+C0183,E4,,outside the domain (title and abstract),WILD-SAM: Phase-Aware Expert Adaptation of SAM for Landslide Detection in Wrapped InSAR Interferograms
+C0184,E4,,outside the domain (title and abstract),Multiple Additive Neural Networks for Structured and Unstructured Data
+C0185,E4,,outside the domain (title and abstract),GEM: Graph-Enhanced Mixture-of-Experts with ReAct Agents for Dialogue State Tracking
+C0186,E4,,outside the domain (title and abstract),Stream-T1: Test-Time Scaling for Streaming Video Generation
+C0187,E4,,outside the domain (title and abstract),FAVOR: Efficient Filter-Agnostic Vector ANNS Based on Selectivity-Aware Exclusion Distances
+C0188,E4,,outside the domain (title and abstract),BEAM: Binary Expert Activation Masking for Dynamic Routing in MoE
+C0189,E4,,outside the domain (title and abstract),Solvita: Enhancing Large Language Models for Competitive Programming via Agentic Evolution
+C0190,E4,,outside the domain (title and abstract),Dynamic Deployment of Mobile Charging Trucks During Natural Disaster Evacuation: An Offline-to-Online Framework
+C0191,E4,,outside the domain (title and abstract),Hierarchically Decoupled Mixture-of-Experts for Robust Traffic Sign Recognition in Complex Driving Scenarios
+C0192,E4,,outside the domain (title and abstract),Task-Differentiated Atomic Skill Expansion and Routing for Continual Learning Across Highly Heterogeneous Tasks
+C0193,E4,,outside the domain (title and abstract),MG-RWKV: Multi-Grained Context-Aware RWKV for Temporal Forgery Localization
+C0194,E4,,outside the domain (title and abstract),MMA-Former: Multi-Window Mixture-of-Head Attention Transformer for Adaptive PNI Prediction in 3D MRI
+C0195,E4,,outside the domain (title and abstract),Uncertainty-Guided LLM Semantic Augmentation for Heterogeneous Treatment Effect Estimation
+C0196,E4,,outside the domain (title and abstract),Enhancing Social Intelligence in LLMs with Hierarchical Reasoning and Utterance-Level Goal Rewarding
+C0197,E4,,outside the domain (title and abstract),AoI-Guaranteed Dynamic Route Planning for Connected Vehicles
+C0198,E4,,outside the domain (title and abstract),MLLM-Routed Heterogeneous Ensembles for Robust Cross-Dataset Image Classification
+C0199,E4,,outside the domain (title and abstract),Advanced LLM-Enhanced Intent-Based 5G Network Management using Dynamic Semantic Routes
+C0200,E4,,outside the domain (title and abstract),HiRS-Agent: A Hierarchical Multi-Agent System for Reliable Long-Horizon Remote Sensing Task Solving
+C0201,E4,,outside the domain (title and abstract),Multimodal Adaptive Expert Selection with Text Routing and Ordinal Prototype Optimization for Sentiment Analysis
+C0202,E4,,outside the domain (title and abstract),AURA: Uncertainty-Routed Activation Editing for Acoustic Grounding in Speech Foundation Models
+C0203,E4,,outside the domain (title and abstract),Text-Anchored Modality Experts with Uncertainty-Guided Routing for Multimodal Sentiment Analysis
+C0204,E4,,outside the domain (title and abstract),MAPO: Mixture of Experts with Alternating Policy Optimization for Universal Humanoid Motion Tracking
+C0205,E4,,outside the domain (title and abstract),DGC-Net: Cross-Modal Dynamic Routing with Global-Guided Compensation in Multimodal Sentiment Analysis
+C0206,E4,,outside the domain (title and abstract),Motion-Induced Polaron Resonance beyond the Orthogonality Catastrophe
+C0207,E4,,outside the domain (title and abstract),Preserving Cultural Records: A Large-Scale Benchmark and Visual-Prior Routing Network for Ancient Book Image Restoration
+C0208,E4,,outside the domain (title and abstract),DLF-EEND: Dynamic Layer Fusion for End-to-End Speaker Diarization
+C0209,E4,,outside the domain (title and abstract),SCORE: Turning Quantization Perturbations into Multimodal Alignment Gains through Dynamic Routing
+C0210,include,B,protein or peptide sequence input,AMP-CapsNet: a multi-view feature fusion approach for antimicrobial peptide prediction using capsule networks.
+C0211,include,B,protein or peptide sequence input,Deep capsule neural network for identifying anticancer peptides using sequence to image transformation-based local embedded features.
+C0212,include,A,nucleotide sequence input,CapsBAM-ac4C: An Attention Mechanism-Enhanced Capsule Networks for RNA N4-Acetylcytidine Site Prediction.
+C0213,E4,,outside the domain (title and abstract),Dominant-Aware Dynamic Routing and Multi-Center Enhancement Network for Multimodal Sentiment Analysis
+C0214,include,B,protein or peptide sequence input,pNPs-CapsNet: Predicting Neuropeptides Using Protein Language Models and FastText Encoding-Based Weighted Multi-View Feature Integration with Deep Capsule Neural Network.
+C0215,include,B,protein or peptide sequence input,Identifying protein succinylation sites using generative transformer and a two-dimensional representation with a deep capsule network.
+C0216,include,A,nucleotide sequence input,CapsNetYY1: identifying YY1-mediated chromatin loops based on a capsule network architecture.
+C0217,include,B,protein or peptide sequence input,Comprehensive Evaluation and Explainable Interpretation of Peptide-HLA Binding Prediction Tools.
+C0218,include,A,nucleotide sequence input,An Interpretable Deep Learning Framework Leveraging RNA Foundation Model and Capsule Networks for Accurate Prediction of RNA 2'-O-Methylation Sites.
+C0219,E3,,expression matrices,RareCapsNet: An explainable capsule network enables robust discovery of rare cell populations from large-scale single-cell transcriptomics.
+C0220,E3,,association network,CapsNet-LDA: predicting lncRNA-disease associations using attention mechanism and capsule network based on multi-view data.
+C0221,include,A,nucleotide sequence input,CapsNet-TIS: Predicting translation initiation site based on multi-feature fusion and improved capsule network.
+C0222,include,A,nucleotide sequence input,CapsEnhancer: An Effective Computational Framework for Identifying Enhancers Based on Chaos Game Representation and Capsule Network.
+C0223,E3,,association network,Topology-aware relational learning on heterogeneous networks for lncRNA-disease association prediction.
+C0224,E3,,association network,CCLDA: prediction of lncRNA-disease associations based on Convolutional Block Attention Module and Capsule Network.
+C0225,include,B,protein or peptide sequence input,Spatial Hierarchical Protein-Protein Interaction Site Prediction Using Squeeze-and-Excitation Capsule Networks.
+C0226,include,B,protein or peptide sequence input,Contrastive representation learning and capsule networks enable accurate identification of ferroptosis-related proteins.
+C0227,include,B,protein or peptide sequence input,CCMPIP: Cross-attention and capsule network-based multi-feature fusion for proinflammatory peptide prediction.
+C0228,E3,,expression matrices,RareCapsNet: An explainable capsule networks enable robust discovery of rare cell populations from large-scale single-cell transcriptomics
+C0229,include,A,nucleotide sequence input,CAP-m7G: A capsule network-based framework for specific RNA N7-methylguanosine site identification using image encoding and reconstruction layers.
+C0230,include,B,protein or peptide sequence input,CapsNet-MHC predicts peptide-MHC class I binding based on capsule neural networks.
+C0231,include,B,protein or peptide sequence input,iProDNA-CapsNet: identifying protein-DNA binding residues using capsule neural networks.
+C0232,include,B,protein or peptide sequence input,Cancer-ACPNet: A Two-Stage ESM-2 and Capsule Network Framework for Anticancer Peptide Screening and Cancer-Type Activity Prediction.
+C0233,include,B,protein or peptide sequence input,GAC-BiT-CNN: A Hybrid Generative Adversarial Capsule-Transformer-CNN Model with Fused Protein Language Model Embeddings for Methyltransferase Prediction.
+C0234,E3,,drug structures,Research on drug-drug interaction prediction using capsule neural network based on self-attention mechanism.
+C0235,include,B,protein or peptide sequence input,An Explainable Deep Learning Model for Clathrin Protein Prediction Using a DCT-Enhanced Position-Specific Scoring Matrix.
+C0236,include,B,protein or peptide sequence input,Accelerating Prediction of Antiviral Peptides Using Genetic Algorithm-Based Weighted Multiperspective Descriptors with Self-Normalized Deep Networks.
+C0237,include,A,nucleotide sequence input,iPromoter-CLA: Identifying promoters and their strength by deep capsule networks with bidirectional long short-term memory.
+C0238,include,A,nucleotide sequence input,Identifying the sequence specificities of circRNA-binding proteins based on a capsule network architecture.
+C0239,include,A,nucleotide sequence input,AC-Caps: Attention Based Capsule Network for Predicting RBP Binding Sites of LncRNA.
+C0240,include,B,protein or peptide sequence input,SCN-MLTPP: A Multi-Label Classifier for Predicting Therapeutic Properties of Peptides Using the Stacked Capsule Network.
+C0241,E2,,promoter model; capsule methods only as comparators,iPro-CSAF: identification of promoters based on convolutional spiking neural networks and spiking attention mechanism.
+C0242,include,B,protein or peptide sequence input,A generative explainable model for antimicrobial peptide prediction using bidirectional temporal convolutional neural network.
+C0243,include,B,protein or peptide sequence input,Comprehensive evaluation and interpretative insights of peptide-HLA binding prediction tools using explainable artificial intelligence
+C0244,include,B,protein or peptide sequence input,BiCaps-DBP: Predicting DNA-binding proteins from protein sequences using Bi-LSTM and a 1D-capsule network.
+C0245,include,B,protein or peptide sequence input,Prediction of Peptide Detectability Based on CapsNet and Convolutional Block Attention Module.
+C0246,include,B,protein or peptide sequence input,CNNCaps-DBP: Leveraging protein language models with attention-augmented convolution for DNA-binding protein prediction.
+C0247,include,B,protein or peptide sequence input,A Caps-Ubi Model for Protein Ubiquitination Site Prediction.
+C0248,include,A,nucleotide sequence input,Multi-Scale Capsule Network for Predicting DNA-Protein Binding Sites.
+C0249,include,B,protein or peptide sequence input,ACP-CapsPred: an explainable computational framework for identification and functional prediction of anticancer peptides based on capsule network.
+C0250,include,A,nucleotide sequence input,Predicting Transcription Factor Binding Sites with Deep Learning.
+C0251,include,B,protein or peptide sequence input,Species-specific model based on sequence and structural information for ubiquitination sites prediction.
+C0252,include,B,protein or peptide sequence input,A prediction model for blood-brain barrier penetrating peptides based on masked peptide transformers with dynamic routing.
+C0253,include,B,protein or peptide sequence input,DeepBP: Ensemble deep learning strategy for bioactive peptide prediction.
+C0254,include,A,nucleotide sequence input,Computational identification of eukaryotic promoters based on cascaded deep capsule neural networks.
+C0255,include,B,protein or peptide sequence input,DeepCap-Kcr: accurate identification and investigation of protein lysine crotonylation sites based on capsule network.
+C0256,include,B,protein or peptide sequence input,CapsNet-SSP: multilane capsule network for predicting human saliva-secretory proteins.
+C0257,include,B,protein or peptide sequence input,Capsule network for protein post-translational modification site prediction.
+C0258,include,B,protein or peptide sequence input,A Novel Capsule Network with Attention Routing to Identify Prokaryote Phosphorylation Sites.
+C0259,E1,,review,Artificial intelligence in protein-based detection and inhibition of AMR pathways.
+C0260,E2,,capsule tool only as comparator,ESMpHLA: Evolutionary Scale Model-Based Deep Learning Prediction of HLA Class I Binding Peptides.
+C0261,include,B,protein or peptide sequence input,DICCA-DTA: Diffusion and Contextualized Capsule Attention guided Factorized Cross-Pooling for Drug-Target Affinity prediction.
+C0262,include,B,protein or peptide sequence input,EDLMPPI: Learning the Protein Language of Proteome-wide Protein-protein Binding Sites via Explainable Ensemble Deep Learning
+C0263,include,A,nucleotide sequence input,PSAC-6mA: 6mA site identifier using self-attention capsule network based on sequence-positioning.
+C0264,E4,,outside the domain (title and abstract),Learning Equivariant Object Recognition and its Reverse Application to Imagery
+C0265,include,A,nucleotide sequence input,MD-MLI: Prediction of miRNA-lncRNA Interaction by Using Multiple Features and Hierarchical Deep Learning.
+C0266,include,A,nucleotide sequence input,Capsule-LPI: a LncRNA-protein interaction predicting tool based on a capsule network.
+C0267,include,B,protein or peptide sequence input,SecProCT: In Silico Prediction of Human Secretory Proteins Based on Capsule Network and Transformer.
+C0268,include,B,protein or peptide sequence input,A capsule network-based method for identifying transcription factors.
+C0269,include,B,protein or peptide sequence input,CapsNh-Kcr: Capsule network-based prediction of lysine crotonylation sites in human non-histone proteins.
+C0270,E1,,review,"Convolutional Neural Networks: Biological Foundations, Hidden Limitations, and Future Directions"
+C0271,include,B,protein or peptide sequence input,Hybrid framework for membrane protein type prediction based on the PSSM.
+C0272,E3,,genotype arrays,Towards a diagnostic test for sporadic ALS utilising deep learning and SNP microarrays
+C0273,include,B,protein or peptide sequence input,Multi-dimensional feature recognition model based on capsule network for ubiquitination site prediction.
+C0274,include,A,nucleotide sequence input,Capsule Network for Predicting RNA-Protein Binding Preferences Using Hybrid Feature.
+C0275,include,A,nucleotide sequence input,i6mA-Caps: a CapsuleNet-based framework for identifying DNA N6-methyladenine sites.
+C0276,include,A,nucleotide sequence input,RPI-EDLCN: An Ensemble Deep Learning Framework Based on Capsule Network for ncRNA-Protein Interaction Prediction.
+C0277,E3,,molecular graphs,Hierarchical Graph Capsule Networks for Molecular Function Classification With Disentangled Representations.
+C0278,E4,,outside the domain (title and abstract),A lightweight capsule network architecture for detection of COVID-19 from lung CT scans.
+C0279,E4,,outside the domain (title and abstract),IRCM-Caps: An X-ray image detection method for COVID-19.
+C0280,E3,,genotype to ECG,Empowering genetic discoveries and cardiovascular risk assessment by predicting electrocardiograms from genotype.
+C0281,include,B,protein or peptide sequence input,Capsule network for protein ubiquitination site prediction
+C0282,E2,,no capsule model in title or abstract (graph model on structures),TCRLens: structure-aware equivariant graph learning for TCR-pMHC-I recognition and immunogenic epitope discovery.
+C0283,E3,,text,Attention guided capsule networks for chemical-protein interaction extraction.
+C0284,include,B,protein or peptide sequence input,Gene Ontology Capsule GAN: an improved architecture for protein function prediction.
+C0285,E3,,images,Fluorescence microscopy image classification of 2D HeLa cells based on the CapsNet neural network.
+C0286,E3,,images,Transferable deep learning with coati optimization algorithm based mitotic nuclei segmentation and classification model.
+C0287,include,B,protein or peptide sequence input,A Robust Drug-Target Interaction Prediction Framework with Capsule Network and Transfer Learning.
+C0288,E4,,outside the domain (title and abstract),What Is the Impact of Soil Amendment With Biochar‐Filled Hydrogel on the Molecular Characteristics of Wheat (Triticum aestivum) Seedlings in Drought Stress Conditions?
+C0289,E4,,outside the domain (title and abstract),A Biological Immunity-Based Neuro Prototype for Few-Shot Anomaly Detection with Character Embedding.
+C0290,E3,,molecular graphs,Graph Convolutional Capsule Regression (GCCR): A Model for Accelerated Filtering of Novel Potential Candidates for SARS-CoV-2 based on Binding Affinity.
+C0291,E3,,images,Complementary performances of convolutional and capsule neural networks on classifying microfluidic images of dividing yeast cells.
+C0292,E3,,expression matrices,scCNC: a method based on capsule network for clustering scRNA-seq data.
+C0293,include,A,nucleotide sequence input,PseUdeep: RNA Pseudouridine Site Identification with Deep Learning Algorithm.
+C0294,E3,,genotype profiles,Predicting the prevalence of complex genetic diseases from individual genotype profiles using capsule networks
+C0295,E3,,methylation arrays,"MethylSPWNet and MethylCapsNet: Biologically Motivated Organization of DNAm Neural Networks, Inspired by Capsule Networks."
+C0296,E3,,association network,Predicting mutation-disease associations through protein interactions via deep learning
+C0297,include,A,nucleotide sequence input,csORF-finder: an effective ensemble learning framework for accurate identification of multi-species coding short open reading frames.
+C0298,E4,,outside the domain (title and abstract),Polyproline Peptide Aggregation with Klebsiella pneumoniae Extracellular Polysaccharides Exposes Biofilm Associated Bacteria.
+C0299,include,B,protein or peptide sequence input,TSNAPred: predicting type-specific nucleic acid binding residues via an ensemble approach.
+C0300,include,A,nucleotide sequence input,Hyb4mC: a hybrid DNA2vec-based model for DNA N4-methylcytosine sites prediction.
+C0301,include,A,nucleotide sequence input,Caps-ac4C: An effective computational framework for identifying N4-acetylcytidine sites in human mRNA based on deep learning.
+C0302,E3,,methylation arrays,"MethylSPWNet and MethylCapsNet: Biologically Motivated Organization of DNAm Neural Network, Inspired by Capsule Networks"
+C0303,include,B,protein or peptide sequence input,Improved Peptide Retention Time Prediction in Liquid Chromatography through Deep Learning.
+C0304,E3,,omics matrices,MultiCapsNet: A General Framework for Data Integration and Interpretable Classification.
+C0305,E3,,omics matrices,Capsule Network Based Modeling of Multi-omics Data for Discovery of Breast Cancer-Related Genes.
+C0306,E3,,expression matrices,scCapsNet-mask: an updated version of scCapsNet with extended applicability in functional analysis related to scRNA-seq data
+C0307,E4,,outside the domain (title and abstract),Characterization of the Active Ingredients and Prediction of the Potential Anticolitis Mechanism of the Feng-Liao-Chang-Wei-Kang Capsule via Mass Spectrometry and Network Pharmacology.
+C0308,E4,,outside the domain (title and abstract),Loss of a Branch Sugar in the Acinetobacter baumannii K3-Type Capsular Polysaccharide Due To Frameshifts in the <i>gtr6</i> Glycosyltransferase Gene Leads To Susceptibility To Phage APK37.1.
+C0309,E4,,outside the domain (title and abstract),Kehuang capsule inhibits MAPK and AKT signaling pathways to mitigate CCl&lt;sub&gt;4&lt;/sub&gt;-induced acute liver injury.
+C0310,E4,,outside the domain (title and abstract),Optically Programmable Living Microrouter in Vivo.
+C0311,E4,,outside the domain (title and abstract),The capsule of Bacillus anthracis protects it from the bactericidal activity of human defensins and other cationic antimicrobial peptides.
+C0312,E4,,outside the domain (title and abstract),Contribution of Surface Adhesins of <i>Lacticaseibacillus paracasei</i> <i>S</i>-NB to Its Intestinal Adhesion and Colonization.
+C0313,E3,,protein structures; no capsule,Protein model quality assessment using 3D oriented convolutional neural networks.
+C0314,E3,,expression matrices,"scCapsNet: a deep learning classifier with the capability of interpretable feature extraction, applicable for single cell RNA data analysis"
+C0315,include,A,nucleotide sequence input,Uncertainty-aware and interpretable evaluation of Cas9-gRNA and Cas12a-gRNA specificity for fully matched and partially mismatched targets with Deep Kernel Learning.
+C0316,E4,,outside the domain (title and abstract),Promising whole-cell vaccines against cryptococcosis.
+C0317,E4,,outside the domain (title and abstract),Cryptococcus gattii evades CD11b-mediated fungal recognition by coating itself with capsular polysaccharides.
+C0318,E3,,omics matrices,MultiCapsNet: a interpretable deep learning classifier integrate data from multiple sources
+C0319,E4,,outside the domain (title and abstract),How Egg Case Proteins Can Protect Cuttlefish Offspring?
+C0320,E4,,outside the domain (title and abstract),Artificial Intelligence Driven Biomedical Image Classification for Robust Rheumatoid Arthritis Classification.
+C0321,E3,,expression matrices,scCapsNet-mask: an automatic version of scCapsNet
+C0322,E4,,outside the domain (title and abstract),A Tenon's capsule/bulbar conjunctiva interface biomimetic to model fibrosis and local drug delivery.
+C0323,E4,,outside the domain (title and abstract),Unraveling the Structure of the Mycobacterial Envelope.
+C0324,E4,,outside the domain (title and abstract),"Identification of a wza-like gene involved in capsule biosynthesis, pathogenicity and biofilm formation in Riemerella anatipestifer."
+C0325,E4,,outside the domain (title and abstract),A nanomechanical study of the effects of colistin on the Klebsiella pneumoniae AJ218 capsule.
+C0326,E4,,outside the domain (title and abstract),The ESX-5 System of Pathogenic Mycobacteria Is Involved In Capsule Integrity and Virulence through Its Substrate PPE10.
+C0327,E4,,outside the domain (title and abstract),Direct visualization by cryo-EM of the mycobacterial capsular layer: a labile structure containing ESX-1-secreted proteins.
+C0328,E4,,outside the domain (title and abstract),Time Course of Brain Network Reconfiguration Supporting Inhibitory Control.
+C0329,E4,,outside the domain (title and abstract),"Genes, neurons and codes: remarks on biological communication."
+C0330,E4,,outside the domain (title and abstract),"Abrogation of neuraminidase reduces biofilm formation, capsule biosynthesis, and virulence of Porphyromonas gingivalis."
+C0331,E4,,outside the domain (title and abstract),Vascular tissue engineering: from in vitro to in situ.
+C0332,E4,,outside the domain (title and abstract),Modeling the response time of an in vivo glucose affinity sensor.
+C0333,E4,,outside the domain (title and abstract),Seamless capsule for synthesizing biopolymer and method for producing the same
+C0334,E4,,outside the domain (title and abstract),Staphylococcus aureus strains that express serotype 5 or serotype 8 capsular polysaccharides differ in virulence.
+C0335,E4,,outside the domain (title and abstract),Non-capsule exopolysaccharide from Zoogloea ramigera
+C0336,E4,,outside the domain (title and abstract),A novel approach for detecting an immunodominant antigen of Porphyromonas gingivalis in diagnosis of adult periodontitis.
+C0337,E4,,outside the domain (title and abstract),Zoogloea transformation using exopoly saccharide non-capsule producing strains
+C0338,E4,,outside the domain (title and abstract),Direct chemical measurement of DNA synthesis and net rates of differentiation of rat lens epithelial cells in vivo: applied to the selenium cataract.
+C0339,E4,,outside the domain (title and abstract),Morphological and physical characterization of the capsular layer of Vibrio cholerae O139.
+C0340,E4,,outside the domain (title and abstract),Histochemical differentiation of four species of the genus Trichinella from days 10-40 of their development in muscles of experimentally infected mice.
+C0341,E4,,outside the domain (title and abstract),Further morphological and electrophysiological studies on snake muscle spindles.

@@ -1,0 +1,25 @@
+id,study,fulltext,cnn_comparator,split,threshold,negatives,cross_dataset_inference,location,note
+C0039,"CapsProm (Moraes et al., arXiv 2112.03710)",arXiv,trained,random,none stated,source-provided (CNNPromoter data),none,"§3.5, §4.2, Table 3",CNNProm reimplemented and trained on the same five stratified folds
+C0061; C0250,"DNABERT-Cap (Ghosh et al., arXiv 2310.15202; IJMS 25:4990)",arXiv; PMC11084193,"trained (DNABERT+CNN+BiLSTM without capsule, Baseline-2); published (DeepBind, CNN-Zeng, DeepTF, DeepARC)",random; held-out cell lines,none stated,dinucleotide-preserving shuffles of positives,none,"§2.2-2.3, Table 1 (journal)",preprint and journal version of one study
+C0216,"CapsNetYY1 (Zhang et al., BMC Genomics 2023)",PMC10410878,published (DeepYY1 scores on the same independent sets),random 7:3 (inherited from DeepYY1),none stated,HiChIP pairs with confidence 0,none,"Datasets, Table 1, Table 8","ablation removes modules, no CNN-only arm"
+C0222,"CapsEnhancer (Yao et al., JCIM 2024)",PMC11267569,"published (13 tools, some CNN-based)",redundancy_reduced (inherited benchmark),CD-HIT 20% similarity,benchmark of Liu et al.,none,"Benchmark Data Set, Tables 3-5",ablation replaces capsules with an MLP
+C0229,"CAP-m7G (Xie et al., CSBJ 2025)",PMC11919597,published (tools); ablation without CapsNet (replacement not stated in main text),redundancy_reduced then random 8:2,CD-HIT 0.8,random genomic regions,none,"§2.1, §3.3, Fig. 3",
+C0238,"circRB (Wang & Lei, BMC Bioinformatics 2021)",PMC7792089,"trained (a CNN on the same datasets, plus CRIP and circSLNN)",random 80/20 with 5-fold CV,none (overlapping sites removed),dinucleotide-shuffled binding sites,yes: one p-value per comparator across the seven RBP datasets,"Results, Fig. 5, Table 1; Datasets",
+C0266,"Capsule-LPI (BMC Bioinformatics 2021, 10.1186/s12859-021-04171-y)",PMC8120853,"trained (FC, CNN, LSTM architectures on the same features)",random 10-fold CV,none stated,as LncADeep for one comparison,none,"Table 1, Table 3",
+C0293,"PseUdeep (Zhuang et al., Front Genet 2021)",PMC8637112,"trained (CNN, CNN+Capsule, CNN+Attention)","random 10-fold CV; inherited independent sets H-200, S-200",none stated in this article,inherited benchmarks,none,Tables 1-3,
+C0300,"Hyb4mC (Liang et al., BMC Bioinformatics 2022)",PMC9241225,"trained (Hyb_Conv text-CNN subnet on the same data); published (4mCCNN, Deep4mC web servers)",redundancy_reduced (positives) then independent test by modQV score,CD-HIT 0.7 on candidate positives,"random non-4mC cytosines, balanced",none (cross-species validation reported),Dataset construction; Figs. 2-7,"closest to condition (a): CNN arm and a similarity filter, but negatives not filtered and test chosen by quality score"
+C0315,"GuideHOM (Nucleic Acids Res, 10.1093/nar/gkab1065)",PMC8789050,published or reproduced CNN/RNN models from earlier studies,random hold-out and 10-fold CV,none stated,regression task (cleavage efficiency),none,"Table 1, Supplementary Table S7",Hit-or-Miss capsules plus a Gaussian process
+C0212,CapsBAM-ac4C: An Attention Mechanism-Enhanced Capsule Networks for RNA N4-Acetylcytidine S,pending PDF (10.1021/acs.jcim.6c00070),,,,,,,
+C0218,An Interpretable Deep Learning Framework Leveraging RNA Foundation Model and Capsule Netwo,pending PDF (10.1021/acs.jcim.6c01274),,,,,,,
+C0221,CapsNet-TIS: Predicting translation initiation site based on multi-feature fusion and impr,pending PDF (10.1016/j.gene.2024.148598),,,,,,,
+C0237,iPromoter-CLA: Identifying promoters and their strength by deep capsule networks with bidi,pending PDF (10.1016/j.cmpb.2022.107087),,,,,,,
+C0239,AC-Caps: Attention Based Capsule Network for Predicting RBP Binding Sites of LncRNA.,pending PDF (10.1007/s12539-020-00379-3),,,,,,,
+C0248,Multi-Scale Capsule Network for Predicting DNA-Protein Binding Sites.,pending PDF (10.1109/tcbb.2020.3025579),,,,,,,
+C0254,Computational identification of eukaryotic promoters based on cascaded deep capsule neural,pending PDF (10.1093/bib/bbaa299),,,,,,,
+C0263,PSAC-6mA: 6mA site identifier using self-attention capsule network based on sequence-posit,pending PDF (10.1016/j.compbiomed.2024.108129),,,,,,,
+C0265,MD-MLI: Prediction of miRNA-lncRNA Interaction by Using Multiple Features and Hierarchical,pending PDF (10.1109/tcbb.2020.3034922),,,,,,,
+C0274,Capsule Network for Predicting RNA-Protein Binding Preferences Using Hybrid Feature.,pending PDF (10.1109/tcbb.2019.2943465),,,,,,,
+C0275,i6mA-Caps: a CapsuleNet-based framework for identifying DNA N6-methyladenine sites.,pending PDF (10.1093/bioinformatics/btac434),,,,,,,
+C0276,RPI-EDLCN: An Ensemble Deep Learning Framework Based on Capsule Network for ncRNA-Protein ,pending PDF (10.1021/acs.jcim.3c00377),,,,,,,
+C0297,csORF-finder: an effective ensemble learning framework for accurate identification of mult,pending PDF (10.1093/bib/bbac392),,,,,,,
+C0301,Caps-ac4C: An effective computational framework for identifying N4-acetylcytidine sites in,pending PDF (10.1016/j.jmb.2025.168961),,,,,,,

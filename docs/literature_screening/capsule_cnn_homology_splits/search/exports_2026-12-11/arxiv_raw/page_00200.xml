@@ -1,0 +1,242 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Sr1+TPJ/XVHA88H1309GEyLFpWY</id>
+  <title>arXiv Query: search_query=(ti:"capsule network" OR abs:"capsule network" OR ti:"capsule networks" OR abs:"capsule networks" OR ti:"capsule neural network" OR abs:"capsule neural network" OR ti:"capsule neural networks" OR abs:"capsule neural networks" OR ti:capsnet OR abs:capsnet OR ti:capsnets OR abs:capsnets OR ti:"dynamic routing" OR abs:"dynamic routing" OR ti:"routing by agreement" OR abs:"routing by agreement" OR ti:"em routing" OR abs:"em routing" OR ti:"capsule layer" OR abs:"capsule layer") AND (ti:dna OR abs:dna OR ti:rna OR abs:rna OR ti:protein OR abs:protein OR ti:proteins OR abs:proteins OR ti:peptide OR abs:peptide OR ti:peptides OR abs:peptides OR ti:genome OR abs:genome OR ti:genomes OR abs:genomes OR ti:genomic OR abs:genomic OR ti:genomics OR abs:genomics OR ti:promoter OR abs:promoter OR ti:promoters OR abs:promoters OR ti:enhancer OR abs:enhancer OR ti:enhancers OR abs:enhancers OR ti:nucleotide OR abs:nucleotide OR ti:nucleotides OR abs:nucleotides OR ti:"amino acid" OR abs:"amino acid" OR ti:"amino acids" OR abs:"amino acids" OR ti:methylation OR abs:methylation OR ti:"binding site" OR abs:"binding site" OR ti:"binding sites" OR abs:"binding sites" OR ti:mirna OR abs:mirna OR ti:lncrna OR abs:lncrna OR ti:circrna OR abs:circrna OR ti:transcription OR abs:transcription OR ti:chromatin OR abs:chromatin OR ti:"post-translational" OR abs:"post-translational" OR ti:bioinformatics OR abs:bioinformatics OR ti:biological OR abs:biological)&amp;id_list=&amp;start=200&amp;max_results=200</title>
+  <updated>2026-12-11T19:30:05Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(ti:%22capsule+network%22+OR+(abs:%22capsule+network%22+OR+(ti:%22capsule+networks%22+OR+(abs:%22capsule+networks%22+OR+(ti:%22capsule+neural+network%22+OR+(abs:%22capsule+neural+network%22+OR+(ti:%22capsule+neural+networks%22+OR+(abs:%22capsule+neural+networks%22+OR+(ti:capsnet+OR+(abs:capsnet+OR+(ti:capsnets+OR+(abs:capsnets+OR+(ti:%22dynamic+routing%22+OR+(abs:%22dynamic+routing%22+OR+(ti:%22routing+by+agreement%22+OR+(abs:%22routing+by+agreement%22+OR+(ti:%22em+routing%22+OR+(abs:%22em+routing%22+OR+(ti:%22capsule+layer%22+OR+abs:%22capsule+layer%22)))))))))))))))))))+AND+(ti:dna+OR+(abs:dna+OR+(ti:rna+OR+(abs:rna+OR+(ti:protein+OR+(abs:protein+OR+(ti:proteins+OR+(abs:proteins+OR+(ti:peptide+OR+(abs:peptide+OR+(ti:peptides+OR+(abs:peptides+OR+(ti:genome+OR+(abs:genome+OR+(ti:genomes+OR+(abs:genomes+OR+(ti:genomic+OR+(abs:genomic+OR+(ti:genomics+OR+(abs:genomics+OR+(ti:promoter+OR+(abs:promoter+OR+(ti:promoters+OR+(abs:promoters+OR+(ti:enhancer+OR+(abs:enhancer+OR+(ti:enhancers+OR+(abs:enhancers+OR+(ti:nucleotide+OR+(abs:nucleotide+OR+(ti:nucleotides+OR+(abs:nucleotides+OR+(ti:%22amino+acid%22+OR+(abs:%22amino+acid%22+OR+(ti:%22amino+acids%22+OR+(abs:%22amino+acids%22+OR+(ti:methylation+OR+(abs:methylation+OR+(ti:%22binding+site%22+OR+(abs:%22binding+site%22+OR+(ti:%22binding+sites%22+OR+(abs:%22binding+sites%22+OR+(ti:mirna+OR+(abs:mirna+OR+(ti:lncrna+OR+(abs:lncrna+OR+(ti:circrna+OR+(abs:circrna+OR+(ti:transcription+OR+(abs:transcription+OR+(ti:chromatin+OR+(abs:chromatin+OR+(ti:%22post-translational%22+OR+(abs:%22post-translational%22+OR+(ti:bioinformatics+OR+(abs:bioinformatics+OR+(ti:biological+OR+abs:biological)))))))))))))))))))))))))))))))))))))))))))))))))))))))))&amp;start=200&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>209</opensearch:totalResults>
+  <opensearch:startIndex>200</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2608.30726v1</id>
+    <title>Multimodal Adaptive Expert Selection with Text Routing and Ordinal Prototype Optimization for Sentiment Analysis</title>
+    <updated>2026-08-31T12:59:37Z</updated>
+    <link href="https://arxiv.org/abs/2608.30726v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.30726v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal Sentiment Analysis (MSA) is a fundamental component of affective computing that aims to decipher complex emotional states by integrating verbal content with non-verbal cues including vocal intonation and facial micro-expressions. While recent disentanglement-based approaches have advanced the field, their potential is hindered by two methodological challenges. First, static computation graphs process all samples indiscriminately regardless of semantic complexity, which leads to suboptimal representation for diverse emotional expressions and contextual scenarios. Second, generic contrastive objectives often neglect the intrinsic ordinal hierarchy of sentiment intensities. To systematically address these limitations, we introduce Multimodal Adaptive Expert Selection with Text Routing and Ordinal prototype optimization (MAESTRO), a novel framework designed to dynamically orchestrate and refine multimodal representations. Drawing inspiration from an orchestra conductor, we design a Text-Guided Hybrid Mixture-of-Experts (MoE) mechanism. Unlike static fusion, this module utilizes linguistic context as a routing signal to dynamically activate specific audio-visual experts, thereby resolving cross-modal ambiguity through adaptive feature enhancement. Furthermore, to capture fine-grained sentiment gradations, we propose an Ordinal-aware Prototype Contrastive Learning (O-PCL). By incorporating distance-based penalties into the prototype learning objective, O-PCL enforces a structured latent space that preserves the natural order of emotion. Extensive experiments on the CMU-MOSI and CMU-MOSEI benchmarks demonstrate that MAESTRO achieves state-of-the-art performance, and qualitative analysis further confirms the interpretability of our dynamic routing paradigm.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-31T12:59:37Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Xiaode Chen</name>
+    </author>
+    <author>
+      <name>Jiakang Yu</name>
+    </author>
+    <author>
+      <name>Hongtao Deng</name>
+    </author>
+    <author>
+      <name>Huina Qu</name>
+    </author>
+    <author>
+      <name>Xun Zhu</name>
+    </author>
+    <author>
+      <name>Yinxia Lou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.23979v1</id>
+    <title>AURA: Uncertainty-Routed Activation Editing for Acoustic Grounding in Speech Foundation Models</title>
+    <updated>2026-09-21T01:21:01Z</updated>
+    <link href="https://arxiv.org/abs/2609.23979v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.23979v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Attention encoder-decoder (AED) Speech Foundation Models achieve strong ASR performance but can generate acoustically unsupported text when inputs contain no speech, weak acoustic evidence, or unreliable transcription. We propose AURA: Activation-editing with Uncertainty-Routed Adaptation, an ultra-efficient representation-editing method that freezes the pretrained model and applies sparse scale-and-shift edits to decoder cross-attention heads. AURA dynamically routes edits using cross-attention uncertainty features that capture over-concentration, diffuse attention, and abrupt frame shifts. We evaluate AURA on four datasets spanning non-speech hallucination and speech grounding stressors, including imperfect-label child speech, imperfect-label adult speech, and disfluent speech. On non-speech audio, AURA reduces hallucination rate from 89.18% to 1.94% without prior hallucination-head identification. On imperfect-label corpora, AURA approaches LoRA WER while using roughly 500x fewer trainable parameters. Sensitivity analysis and qualitative cross-attention examples are consistent with AURA's uncertainty-routed editing behavior, supporting dynamic activation editing as a practical path for grounding AED speech models.</summary>
+    <category term="eess.AS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-21T01:21:01Z</published>
+    <arxiv:comment>Accepted to IEEE SLT 2026</arxiv:comment>
+    <arxiv:primary_category term="eess.AS"/>
+    <author>
+      <name>Natarajan Balaji Shankar</name>
+    </author>
+    <author>
+      <name>Zilai Wang</name>
+    </author>
+    <author>
+      <name>Zihan Wang</name>
+    </author>
+    <author>
+      <name>Mohan Shi</name>
+    </author>
+    <author>
+      <name>Kaiyuan Zhang</name>
+    </author>
+    <author>
+      <name>Abeer Alwan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.27571v2</id>
+    <title>Text-Anchored Modality Experts with Uncertainty-Guided Routing for Multimodal Sentiment Analysis</title>
+    <updated>2026-10-21T02:07:53Z</updated>
+    <link href="https://arxiv.org/abs/2610.27571v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.27571v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal sentiment analysis (MSA) aims to understand user-generated videos by integrating multiple modalities. Existing methods often treat modalities as symmetric, overlooking the fact that language provides a dominant semantic prior while nonverbal signals are complementary and noise-prone. To address this, we propose a Text-Anchored Modality Experts with Uncertainty-Guided Routing, termed TAME, that reformulates MSA as an uncertainty-guided refinement paradigm, where the language prior is calibrated and enhanced by selectively trusted nonverbal evidence. Specifically, TAME adopts an asymmetric Mixture-of-Modality-Experts framework, in which textual features act as a fixed and always-activated shared expert, while audio-textual and video-textual cross-modal branches serve as dynamically routed auxiliary experts. Furthermore, we introduce lightweight Prophet Heads to quantify the sample-level predictive uncertainty of each individual modality, and this uncertainty metric is further incorporated into the modality router to realize reliability-aware expert aggregation and fusion. Experiments on CMU-MOSI, CMU-MOSEI, and CH-SIMS datasets demonstrate that TAME achieves state-of-the-art performance on the majority of metrics while reducing parameter count by up to 78.7% and FLOPs by up to 41.2% over the mixture-of-expert baseline.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-20T03:39:51Z</published>
+    <arxiv:comment>10 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Xiaohua Huang</name>
+    </author>
+    <author>
+      <name>Bingrui Lei</name>
+    </author>
+    <author>
+      <name>Xiuyan Shao</name>
+    </author>
+    <author>
+      <name>Ling Zhou</name>
+    </author>
+    <author>
+      <name>Yuan Zong</name>
+    </author>
+    <author>
+      <name>Wenming Zheng</name>
+    </author>
+    <author>
+      <name>Guoying Zhao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.02613v1</id>
+    <title>MAPO: Mixture of Experts with Alternating Policy Optimization for Universal Humanoid Motion Tracking</title>
+    <updated>2026-11-02T06:40:14Z</updated>
+    <link href="https://arxiv.org/abs/2611.02613v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.02613v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Universal humanoid motion tracking is essential for enabling humanoid robots to perform diverse tasks in human environments. To capture the wide diversity of human motions, mixture-of-experts (MoE) policies have been widely adopted, leveraging dynamic routing to enhance policy expressiveness. However, we identify that divergence between old and updated policies can be misestimated during policy-gradient updates of MoE policies, due to their dynamic routing. Because most policy-gradient algorithms regulate policy updates based on the divergence, this misestimation can lead to either overly conservative or excessively large updates, which can yield a suboptimal policy. In this paper, we propose Mixture of Experts with Alternating Policy Optimization (MAPO), which alternately optimizes the router and the experts to avoid the divergence misestimation. MAPO consistently tracks 182 motions that PPO with MoE fails to track, whereas PPO with MoE tracks only one motion that MAPO fails to track. MAPO also attains the highest tracking success rate among the compared methods and the lowest tracking error across most error metrics, demonstrating its superior performance. Videos can be found on the project website: https://mapo-corl2026.github.io/MAPO/</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-02T06:40:14Z</published>
+    <arxiv:comment>21 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Seonghyeon Lim</name>
+    </author>
+    <author>
+      <name>Hyeonwoo Lee</name>
+    </author>
+    <author>
+      <name>Mincheol Kim</name>
+    </author>
+    <author>
+      <name>Kimin Lee</name>
+    </author>
+    <author>
+      <name>Hyun Myung</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.04841v1</id>
+    <title>DGC-Net: Cross-Modal Dynamic Routing with Global-Guided Compensation in Multimodal Sentiment Analysis</title>
+    <updated>2026-11-03T13:07:03Z</updated>
+    <link href="https://arxiv.org/abs/2611.04841v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.04841v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>User-generated videos, including opinion vlogs and video reviews, provide a rich source of people's attitudes toward products, services, and social topics. Understanding the sentiment expressed by speakers is important for analyzing online opinions, as transcripts alone may not capture the attitude and intensity conveyed through vocal tone and facial expressions. Multimodal sentiment analysis (MSA) addresses this need by integrating textual, acoustic, and visual cues. However, these cues are often subtle, noisy, and inconsistent across modalities. Existing local affective cue modeling methods typically operate within individual modalities and overlook global contexts from other modalities. This may cause cross-modal affective cue inconsistency. Hierarchical global-local fusion methods integrate global semantics with fine-grained local affective cues. However, they commonly determine the relative contributions of the two representations implicitly, preventing the global-local contributions from adapting to the sample-dependent reliability of local cues and resulting in either insufficient use of informative local cues or excessive interference from unreliable ones. To address these issues, we propose DGC-Net, a Dynamic Gating and Global-Guided Compensation Network for MSA. DGC-Net mitigates cross-modal affective cue inconsistency through cross-modal contribution-aware dynamic expert routing. This mechanism uses auxiliary global contexts to guide local expert selection. Moreover, global-guided dynamic compensation fusion alleviates sample-dependent global-local contribution imbalance while preserving global semantic as the primary anchor and adaptively incorporating expert-refined local cues. Experiments on five multimodal benchmark datasets demonstrate the effectiveness and general applicability of DGC-Net, and ablation studies verify the contribution of each proposed component.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-03T13:07:03Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Linan Zhu</name>
+    </author>
+    <author>
+      <name>Huaijing Wu</name>
+    </author>
+    <author>
+      <name>Xiao Han</name>
+    </author>
+    <author>
+      <name>Yuhao Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.09390v1</id>
+    <title>Motion-Induced Polaron Resonance beyond the Orthogonality Catastrophe</title>
+    <updated>2026-11-06T12:29:27Z</updated>
+    <link href="https://arxiv.org/abs/2611.09390v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.09390v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the spectroscopic response of a repulsively interacting, infinitely heavy impurity moving at constant velocity $v$ through a one-dimensional ideal Fermi gas. Using an exact functional-determinant approach, we calculate the Ramsey response and spectral function, fully accounting for many-body particle-hole excitations. We uncover a strongly nonmonotonic dependence on impurity velocity: decoherence is enhanced around the Fermi velocity, whereas sufficiently rapid motion restores a narrow, long-lived polaron resonance. A long-time wave-packet analysis yields analytical expressions for the polaron energy and decay rate over the full velocity range and quantitatively captures the numerical results. At high velocity, the polaron energy approaches the mean-field value, the decay rate vanishes as $1/v$, and the spectral weight approaches unity. Thus, rapid prescribed motion provides a dynamical route to suppressing the orthogonality catastrophe and restoring polaron coherence even for an infinitely heavy impurity, where recoil is entirely absent.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-06T12:29:27Z</published>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <author>
+      <name>Jia Wang</name>
+    </author>
+    <author>
+      <name>Xia-Ji Liu</name>
+    </author>
+    <author>
+      <name>Hui Hu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.13010v1</id>
+    <title>Preserving Cultural Records: A Large-Scale Benchmark and Visual-Prior Routing Network for Ancient Book Image Restoration</title>
+    <updated>2026-11-09T03:10:29Z</updated>
+    <link href="https://arxiv.org/abs/2611.13010v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.13010v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ancient books preserve invaluable cultural heritage, yet their images often suffer from complex degradations caused by long-term ageing, environmental exposure, and physical damage. Existing ancient book image restoration benchmarks are limited in scale and rely on simplified degradation simulations, which cannot fully represent real-world degradation patterns and restrict the generalization ability of restoration models. To address these challenges, we introduce AncBench, a large-scale synthetic paired benchmark containing 100K aligned clean-degraded image pairs. AncBench models realistic composite degradations through a comprehensive degradation pipeline that considers material ageing, paper texture variation, blur, staining, water-induced geometric distortion, and local occlusion. Furthermore, we propose AncRestore, a degradation-aware visual-prior routing network for ancient book image restoration. AncRestore first learns degradation representations from degraded images and then dynamically selects and integrates suitable visual priors according to different degradation characteristics. Guided by these degradation cues, a dynamic routing mechanism combines expert-wise and region-wise routing strategies adaptively adjusts the contribution of these priors across different regions, enabling the model to recover both global appearance and local text details. Extensive experiments show that AncRestore effectively suppresses composite degradations while preserving text structures and enhancing restoration quality against other methods, highlighting its application potential for intelligent ancient book image restoration in cultural heritage preservation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-09T03:10:29Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Shumin Fan</name>
+    </author>
+    <author>
+      <name>Tianyu Song</name>
+    </author>
+    <author>
+      <name>Hongming Chen</name>
+    </author>
+    <author>
+      <name>Xiaodong Zhou</name>
+    </author>
+    <author>
+      <name>Xiang Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01778v1</id>
+    <title>DLF-EEND: Dynamic Layer Fusion for End-to-End Speaker Diarization</title>
+    <updated>2026-12-01T13:24:19Z</updated>
+    <link href="https://arxiv.org/abs/2612.01778v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.01778v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this study, we propose Dynamic Layer Fusion for EEND (DLF-EEND), a novel approach for integrating Transformer layer information in end-to-end speaker diarization. The model introduces an auxiliary branch during training, using dynamic routing to adaptively fuse multi-resolution representations at each time step. Applying Permutation-Invariant Training (PIT) loss to the fused features enhances hierarchical learning, from low-level acoustic cues to high-level speaker separation. This preserves distinct layer-specific information and improves diarization accuracy, particularly in overlapping speech and speaker transitions. During inference, only the main branch is used, reducing computation while maintaining inter-layer fusion benefits. Experiments show DLF-EEND reduces Diarization Error Rate (DER) by 59.18% on simulated datasets and improves CALLHOME performance by 14.26%, outperforming SA-EEND.</summary>
+    <category term="eess.AS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T13:24:19Z</published>
+    <arxiv:comment>Accepted at Interspeech 2025</arxiv:comment>
+    <arxiv:primary_category term="eess.AS"/>
+    <arxiv:journal_ref>Proc. Interspeech 2025, pp. 1688-1692</arxiv:journal_ref>
+    <author>
+      <name>Bongsu Jung</name>
+    </author>
+    <author>
+      <name>Wooil Kim</name>
+    </author>
+    <arxiv:doi>10.21437/Interspeech.2025-1059</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.21437/Interspeech.2025-1059" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.02106v1</id>
+    <title>SCORE: Turning Quantization Perturbations into Multimodal Alignment Gains through Dynamic Routing</title>
+    <updated>2026-12-01T15:57:46Z</updated>
+    <link href="https://arxiv.org/abs/2612.02106v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.02106v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal alignment connects vision and language through shared semantic representations, providing a foundation for multimodal retrieval and understanding. Quantization offers an effective approach to deploying multimodal models under different storage and computational constraints. However, existing quantization methods often overlook the accumulation of quantization errors across successive network blocks, which can distort semantic flow trajectories and disrupt cross-modal alignment. Moreover, the semantic flows at the outputs of different blocks vary substantially in their sensitivity to quantization precision, making it difficult for static quantization strategies to exploit this input dependence. To address these challenges, we propose SCORE, a semantic-flow-correction-driven dynamic mixed-precision routing framework that integrates adaptive precision allocation, flow-matching-based blockwise semantic correction, and alignment-risk optimization under precision constraints. Specifically, SCORE dynamically selects blockwise computation paths with different bitwidths for individual queries and introduces bitwidth-conditioned flow matching to correct quantized representations at each block, thereby mitigating the accumulation and propagation of quantization errors through subsequent blocks. Through dynamic routing, SCORE transforms quantization perturbations that would otherwise impair semantic representations into input-adaptive computational flexibility, creating richer semantic trajectories under shared weights and unlocking the representational potential of low-precision models to enhance cross-modal semantic expressiveness. Experiments across diverse vision-language models show that SCORE consistently preserves cross-modal semantic alignment under precision budgets ranging from 2 to 7 bits.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T15:57:46Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Guoqiang Yang</name>
+    </author>
+    <author>
+      <name>Yuedong Tan</name>
+    </author>
+  </entry>
+</feed>
