@@ -19861,3 +19861,16 @@ The contract's pending list keeps only the bounded release.
 - **What it does not use.** Routing coefficients are not read again: the Experiment 5 coupling diagnostic (R-871) already places them at the uniform value. The draft names that already-seen result. No E11 profile was read; stage 1a was authorized in R-886.
 - **References checked at the source** (Adebayo et al. 2018; Kindermans et al. 2017; Majdandzic et al. 2023; Koo and Eddy 2019; Paik et al. 2019; Sabour et al. 2017). Sundararajan et al. 2017 is cited from the protocol and was not checked again.
 - **State.** No spec, contract, gate or run changed. The glossary gains XA1 and XA2. Next: the Experiments session receives the draft, and the owner decides section 7.
+
+## R-888 · 2026-12-11 · Explainability: XA1 and XA2 draft revised after the Experiments session review
+
+- **Review (Experiments session, 2026-12-11; not an approval).** Seven points on the R-887 draft.
+- **Changes to `specs/capsule_internals_and_attribution_proposal.md`, still a draft and not approved.**
+  - XA1 compares layers of equal depth, using rule D3. The stem maps of G3 v3 are read against G2a layer 1. The primary-capsule lengths are read against the L2 norm of the matching `primary_dim` groups of G2a layer 2. There is no comparison across depths.
+  - The C1 reinitialization uses one seed per checkpoint, derived by a fixed rule. The 95% match threshold pools the C1 logos of a dataset, model and pair.
+  - PFM, PPM and information content go to one `npz` per checkpoint and condition. SVG logos are drawn only for a subset fixed by a predeclared rule.
+  - The XA2 step count: candidates 32, 64 and 128 (maximum 128), median completeness error at or below 0.01. If none reaches it, 128 is used and its error is reported.
+  - The 4.D agreement uses only what E11 v2 stage 1b saves. The primary metric is signed IG against `mutagenesis_mean`. The secondary metric is the sum of |IG| against `mutagenesis_max`.
+  - The readings run where the checkpoints are (bioserver03), as the ResourcesManager confirms. The cost of XA1 is still an estimate; the Experiments session measures it before the release.
+- **Timing.** E11 stage 1a has run since 2026-12-11 15:02Z, with its end estimated near 2026-12-13 13:00Z. The owner's approval of 4.D is needed before the stage 1b release, or 4.D is exploratory.
+- **State.** No spec, contract, gate or run changed.

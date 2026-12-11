@@ -1,6 +1,7 @@
 # Capsule Internals and Corrected Attribution Readings (proposal)
 
-Status: **draft, not approved** (Explainability session, 2026-12-11). Nothing here changes
+Status: **draft, not approved** (Explainability session, 2026-12-11; revised the same day after the
+Experiments session review). Nothing here changes
 `specs/explainability_protocol.md`, `specs/substitution_sensitivity_protocol.md`, or
 `configs/substitution_sensitivity_v2.yaml`. If approved, the method changes listed in
 section 6 become a new versioned explainability protocol, and each reading gets its own
@@ -39,22 +40,27 @@ claims biological correspondence (level 3); that needs a separate predeclared co
   does) and checked by hash. Nothing is written into a run folder.
 - Each job first reproduces the recorded fold MCC (inner) or the stored test predictions
   (test), as E11 does, or it stops.
-- RegulonDB-derived rows and per-sequence tables stay on the host where they are read; only
-  aggregates (matrices, logos, profiles, summaries) return to the workstation.
+- Both readings run where the checkpoints are (bioserver03), as the ResourcesManager confirms.
+  RegulonDB-derived rows and per-sequence tables stay on that host; only aggregates (matrices,
+  logos, profiles, summaries) return to the workstation.
 
 ## 3. Capsule internals reading (XA1), level 1
 
 **Question.** Do the primary capsules of G3 v3 respond to local sequence patterns that are
-stable across folds and seeds, and how do those patterns compare with the first-layer
-filters of the matched CNN?
+stable across folds and seeds, and how do those patterns compare with the layers of the
+matched CNN at the same depth?
 
-**Units read.**
-- G3 v3: the length of each primary capsule, `primary_capsules()` in
-  `capsprom.models.capsprom`, read as a map over capsule type (channel) and position. Each
-  position maps to the input interval given by the receptive field of the stem and primary
-  convolutions of that dataset's lock, computed from the contract, not assumed.
-- G2a: the post-activation first-layer filter maps.
-- All types and all filters are read; none is hand-picked.
+**Units read, in pairs of equal depth.** Rule D3 builds G2a from the lock's stem (layer 1) and
+the lock's primary convolution as a ReLU convolution with `primary_channels x primary_dim`
+filters (layer 2), so each G3 layer has a G2a layer at the same depth:
+- Pair S (stem): the post-activation stem filter maps of G3 v3 and of G2a layer 1.
+- Pair P (primary): in G3 v3, the length of each primary capsule (`primary_capsules()` in
+  `capsprom.models.capsprom`), a map over capsule type and position; in G2a, the L2 norm of
+  each group of `primary_dim` layer-2 outputs that a capsule type would occupy, at each position.
+  The groups follow the channel order of the G3 reshape.
+- Each position maps to the input interval given by the receptive field of that layer in the
+  dataset's lock, computed from the contract, not assumed.
+- All units of both pairs are read; none is hand-picked.
 
 **Discovery.** For each dataset, model, seed and fold, the discovery set is the fold-training
 partition (promoters only). As in the protocol's activation-logo rule:
@@ -62,12 +68,19 @@ partition (promoters only). As in the protocol's activation-logo rule:
 - a unit's threshold is the 99th percentile of its response on the shuffled-input control (C2);
 - at most 500 windows per unit, ranked by response;
 - windows are the unit's receptive field in the original 81-nt sequence; PFM, PPM (pseudocount
-  0.25 per base), information content, and an SVG logo, with the full candidate table.
+  0.25 per base) and information content, stored in one `npz` per checkpoint and condition, with
+  the full candidate table (on the host).
+- SVG logos only for a subset fixed by this rule before any logo is looked at: per dependency
+  cluster, model and pair, the three units with the highest median information content among
+  those matched (stability rule below) in at least 8 of the 15 fold-seed fits, plus the same
+  units under C1 and C2.
 
 **Controls, fixed before any real logo is computed.**
 - C1, randomized weights: the same architecture rebuilt by its contract with the stem and
-  primary layers reinitialized (fixed seed, the contract's initializer); logos computed by the
-  same rule. Random filters still pick up composition, which is what C1 measures.
+  primary layers reinitialized by the contract's initializer, one seed per checkpoint derived
+  deterministically from (dataset, model, model seed, fold) by the same rule for every
+  checkpoint; logos computed by the same rule. Random filters still pick up composition, which is
+  what C1 measures.
 - C2, shuffled input: each fold-training promoter dinucleotide-shuffled (fixed seed, one shuffle
   per sequence), keeping composition and destroying arrangement.
 
@@ -75,17 +88,19 @@ partition (promoters only). As in the protocol's activation-logo rule:
 - Per unit: total information content, real against C1 and against C2.
 - Stability: logos are aligned across the five folds and three seeds by the Pearson
   correlation of PPM columns at the best ungapped offset (overlap at least 4 columns). A pair
-  matches when its similarity exceeds the 95th percentile of the similarity among C1 logos of
-  the same dataset. Reported: matched-pattern frequency, similarity, positional displacement
-  in input coordinates, and units with no stable match.
-- G3 against G2a: the distributions of stability and information content per dependency
-  cluster, side by side.
+  matches when its similarity exceeds the 95th percentile of the similarity among the C1 logos
+  of the same dataset, model and pair, pooled over its 15 fold-seed fits. Reported:
+  matched-pattern frequency, similarity, positional displacement in input coordinates, and units
+  with no stable match.
+- G3 against G2a, within each pair (S and P), never across pairs: the distributions of stability
+  and information content per dependency cluster, side by side.
 - Not read: routing coefficients (Experiment 5 already did), class-capsule pose dimensions
   (no positional map).
 
 **Cost.** One forward pass per checkpoint over its fold-training promoters, plus C1 and C2:
 three passes, against the 76 x R passes per sequence of E11 stage 1a. Estimated under 1 h of
-CPU from the R-885 throughput (an estimate, not measured).
+CPU from the R-885 throughput (an estimate, not measured); the Experiments session measures it
+on the host before the release.
 
 ## 4. Corrected attribution reading (XA2), level 2
 
@@ -103,9 +118,11 @@ attribution agree with single-base mutagenesis?
 - Baseline fixed now: every position at the dataset's training mononucleotide composition (the
   replacement distribution of E11 v2). The all-zero baseline is reported as a sensitivity
   reading only, because integrated gradients depend on the reference (Kindermans et al.).
-- Steps: the smallest of 32, 64, 128 whose median completeness error,
-  `|sum(attr) - (f(x) - f(b))| / |f(x) - f(b)|`, is at or below 0.05 on the inner validation
-  promoters, pooled over models; fixed then for every later run. Nothing else is tuned.
+- Steps: the smallest of the candidates 32, 64 and 128 (128 is the maximum) whose median
+  completeness error, `|sum(attr) - (f(x) - f(b))| / |f(x) - f(b)|`, is at or below 0.01 on the
+  inner validation promoters, pooled over models. If no candidate reaches 0.01, 128 is used and
+  its median error is reported with every result. The count is then fixed for every later run.
+  Nothing else is tuned.
 
 **B. Capsule vote decomposition (G3 only).** Before the squash, the positive class capsule is
 `s = sum_i c_i u_i` (plus a bias where the lock has one). Each primary capsule's
@@ -119,11 +136,17 @@ randomization from the class layer down to the stem (Adebayo et al. 2018); the S
 correlation of each randomized map with the original is reported at each step.
 
 **D. Agreement with E11 mutagenesis, fixed before stage 1b opens.**
-- Inputs: XA2's test maps and the stage 1b mutagenesis matrices of the same final models, read
-  only from E11's returned aggregates.
-- Metric: per dataset, model and seed, the Spearman correlation between the per-position mean
-  |IG| and the per-position mean mutagenesis effect over test promoters, and the Jaccard overlap
-  of their top 10 positions; the same for the vote decomposition against IG.
+- Inputs: XA2's test maps and the stage 1b `profile.npz` of the same final models, read only from
+  E11's returned aggregates; E11 v2 artifacts are used as they are. They hold, per position,
+  `mutagenesis_mean` (the signed drop, original minus mutated score, averaged over test promoters
+  and the three alternatives) and `mutagenesis_max` (the mean over promoters of each sequence's
+  largest drop).
+- Primary metric: per dataset, model and seed, the Spearman correlation between the per-position
+  signed IG score averaged over test promoters and `mutagenesis_mean`, with the Jaccard overlap of
+  their top 10 positions. Both are signed and positive where a base supports the score.
+- Secondary metric: the same with the per-position sum of |IG| over nucleotides, averaged over
+  promoters, against `mutagenesis_max`.
+- The vote decomposition is compared with signed IG by the primary metric.
 - Descriptive only. It selects no method, changes nothing in E11 v2, and is not confirmatory. If
   stage 1b opens before this rule is approved, D becomes exploratory and says so.
 
@@ -140,7 +163,7 @@ is one forward pass.
 Dataset identifier, model, configuration hash, seed, fold or final, checkpoint hash, release
 hash, MLflow run identifier, partition, and sequence identifiers (identifiers stay on the host
 for RegulonDB-derived datasets). Per unit or map: the candidate table, PFM, PPM, information
-content and logo (XA1); attribution arrays, positional profiles, completeness errors and
+content in `npz`, and SVG logos for the subset of section 3 (XA1); attribution arrays, positional profiles, completeness errors and
 sanity-check correlations (XA2); stability tables, including units with no stable pattern.
 
 ## 6. Changes this would make to the explainability protocol (new version)
