@@ -37,6 +37,7 @@ def _fake_run(tmp_path, stage_id, *, stored_shift=0.0, fold_mcc=None):
     checkpoint.write_text("weights")
     digest = sha256_file(checkpoint)
     stage = SimpleNamespace(
+        contract_sha256="c" * 64,
         locks={"d1": {"config": {}}},
         final_plan={"jobs": [{"dataset": "d1", "seed": 13, "fold": k, "stage": "inner_fold", "best_validation_mcc": fold_mcc}
                              for k in range(5)]},  # fmt: skip
@@ -48,7 +49,7 @@ def _fake_run(tmp_path, stage_id, *, stored_shift=0.0, fold_mcc=None):
     contract = yaml.safe_load((ROOT / sr.CONTRACT).read_text(encoding="utf-8"))
     scope = {"stage": stage_id, "seeds": [13], "datasets": ["d1"], "models": {"tuned_capsprom": []},
              "window_length": 6, "repetitions": 3, "mutagenesis": stage_id == "1b",
-             "unperturbed_tolerance": 1e-6, "unperturbed_mcc_tolerance": 0.002}  # fmt: skip
+             "unperturbed_tolerance": 1e-6, "unperturbed_mcc_tolerance": 0.002, "tracking": False}  # fmt: skip
     run = sr.Run(tmp_path, "release", scope, contract, {"tuned_capsprom": [source]}, tmp_path / "out")
     return run, seqs, labels, stored_shift
 
@@ -72,8 +73,11 @@ def test_stage_1a_scores_the_folds_and_reads_no_test(tmp_path, patched):
     assert [j["status"] for j in plan["jobs"]] == ["completed"] * 5 and not plan["test_partitions_read"]
     summary = plan["jobs"][0]["summary"]
     assert summary["regional"]["minus_10"] > summary["regional"]["minus_35"] == 0
-    readout = sr.repetition_readout(plan, 3, 0.01)
-    assert readout["max_monte_carlo_se"] >= 0 and set(readout) == {"repetitions", "max_monte_carlo_se", "limit", "passes"}
+    assert summary["unperturbed"]["fold_mcc_difference"] == 0
+    readout = sr.repetition_readout(run.output_dir, [plan], [2, 3], 1.0)
+    first = readout["candidates"][2]
+    assert readout["chosen"] == 2 and 0 <= first["pooled_max_se"] <= first["per_job_max_se"]
+    assert sr.repetition_readout(run.output_dir, [plan], [2, 3], 0.0)["chosen"] is None
     again = sr.run_stage(run)  # resumable: nothing left to do
     assert again["jobs"] == plan["jobs"]
 
@@ -108,3 +112,33 @@ def test_a_release_with_its_gate_closed_opens_no_stage(tmp_path):
                                        "execution_gates": gates}), encoding="utf-8")  # fmt: skip
     with pytest.raises(ValueError, match="does not open stage_1a_enabled"):
         sr.open_stage(ROOT, release, "1a", "cpu")
+
+
+def test_shards_split_the_jobs_and_keep_their_own_plans(tmp_path, patched):
+    run, seqs, labels, shift = _fake_run(tmp_path, "1a")
+    patched(seqs, labels, shift)
+    run.scope["tracking"] = True  # each shard writes its own MLflow store
+    plans = []
+    for index in range(2):
+        run.shard = (index, 2)
+        plans.append(sr.run_stage(run))
+    assert [len(p["jobs"]) for p in plans] == [3, 2]
+    assert sorted(j["fold"] for p in plans for j in p["jobs"]) == [0, 1, 2, 3, 4]
+    assert sorted(f.name for f in run.output_dir.glob("plan_state*.json")) == [
+        "plan_state_shard-0-of-2.json", "plan_state_shard-1-of-2.json"]
+    assert len(list(run.output_dir.glob("mlflow_shard-*.db"))) == 2 and all(j["run_id"] for p in plans for j in p["jobs"])
+    assert sr.repetition_readout(run.output_dir, plans, [3], 1.0)["chosen"] == 3
+
+
+def test_stage_1a_release_pins_and_partitions():
+    release = yaml.safe_load((ROOT / "configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml").read_text(encoding="utf-8"))
+    scope = release["scope"]
+    assert scope["contract_sha256"] == sha256_file(ROOT / sr.CONTRACT) and scope["stage"] == "1a"
+    assert len(scope["datasets"]) == len(set(scope["datasets"])) == 36 and scope["repetitions"] == 50
+    for entries in scope["models"].values():
+        for entry in entries:
+            assert sha256_file(ROOT / entry["test_release"]) == entry["test_release_sha256"]
+    usual, ecoli, bacillus = scope["models"]["cnnprom"]
+    assert sorted(usual["datasets"] + ["cnnprom-bacillus-subtilis.orig-common-v1", "cnnprom-ecoli-sigma70.orig-common-v1"]) \
+        == sorted(scope["datasets"])
+    assert [name for name, open_ in release["execution_gates"].items() if open_] in ([], ["stage_1a_enabled"])

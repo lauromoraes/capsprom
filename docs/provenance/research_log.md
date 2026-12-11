@@ -19836,3 +19836,20 @@ The contract's pending list keeps only the bounded release.
   - In the dry check, G2a was ~2.1x and G1 ~4.6x faster than G3.
 - **Volume and estimate.** Stage 1a scores 98,402 training promoters, over 3 seeds and 3 models. At 8 processes that is ~9 h at R=10 and ~46 h at R=50. The ResourcesManager recommends 8 processes on bioserver03 alone.
 - **Monte Carlo SE.** The per-job maximum Monte Carlo SE was 0.005-0.008 for G3 on anabaena at R=10. It was 0.02-0.05 at R=2 across models, with the smallest datasets the noisiest.
+
+## R-886 · 2026-12-11 · Substitution sensitivity (E11): stage 1a release authorized; shards, prefix readout and per-job tracking
+
+- **Decisions (project owner, 2026-12-11).**
+  - "R=50, ler prefixos": stage 1a runs once at R=50. Because the seed key includes the repetition index, the first R repetitions of that run are the R-repetition run, so the readout evaluates the candidates 10, 20 and 50 on their prefixes.
+  - "Autorizo a release do estágio 1a": authorizes `configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml`. It opens `stage_1a_enabled` alone.
+  - The release states the reading of the contract's repetition rule. Per dataset and seed, the relative drop is averaged over the 5 folds × 3 models at each start and repetition. Its Monte Carlo SE over the first R repetitions must be at or below 0.01 at every start, dataset and seed. The per-job SE is reported as a diagnostic and selects nothing.
+- **Release scope.**
+  - Models: G3 v3, G2a and G1, each through its own authorized test release, with G1 usual on 34 datasets and the Table 2 settings on their two.
+  - 36 datasets, seeds 13, 29 and 42, the five inner folds: 1,620 jobs.
+  - Unperturbed fold-MCC tolerance 0.02. That is about one decision flip on the smallest inner fold, since this is CPU scoring against the CUDA runs that recorded the MCC. Each difference is recorded per job.
+  - Host and settings: bioserver03 CPU, assigned by the ResourcesManager. The contract names bioserver04 or bioserver02; RegulonDB data may now be on any project server (R-884). 8 shards, one thread each, nice 10, no GPU. Estimated at about 46 h.
+- **Code.**
+  - `substitution_run`: `--shard i/n` runs every n-th job, with each shard keeping its own plan state and MLflow store, so no SQLite file is shared between processes.
+  - One MLflow run per job, tagged with the release, the E11 contract and the model contract hashes. The job summary records the checkpoint hash, the lock configuration key, the training composition and the unperturbed difference.
+  - `repetition_readout` merges the shard plans and reads the prefixes from each `profile.npz`.
+  - Tests cover the shards, the prefix readout and the release pins. `make check-remote` passes except the known `test_pgcaps_synthetic::test_contract_matches_the_runner`.

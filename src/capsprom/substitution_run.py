@@ -126,29 +126,36 @@ class Run:
     contract: Mapping[str, Any]
     sources: Mapping[str, list[Source]]
     output_dir: Path
+    shard: tuple[int, int] = (0, 1)  # (index, count): this process runs every count-th job from index
+    contract_sha256: str = ""
 
     @property
     def plan_path(self) -> Path:
-        return self.output_dir / "plan_state.json"
+        index, count = self.shard
+        return self.output_dir / ("plan_state.json" if count == 1 else f"plan_state_shard-{index}-of-{count}.json")
 
 
-def open_stage(root: Path, release: Path, stage_id: str, device: str) -> Run:
+def open_stage(root: Path, release: Path, stage_id: str, device: str, shard: tuple[int, int] = (0, 1)) -> Run:
     contract_path = root / CONTRACT
     contract = _load(contract_path)
-    release_sha256 = check_release(release, "contract_sha256", sha256_file(contract_path), GATES[stage_id])
+    contract_sha256 = sha256_file(contract_path)
+    release_sha256 = check_release(release, "contract_sha256", contract_sha256, GATES[stage_id])
     scope = _load(release)["scope"]
     if scope["stage"] != stage_id:
         raise ValueError("the release names another stage")
+    if not 0 <= shard[0] < shard[1]:
+        raise ValueError("shard index out of range")
     return Run(root, release_sha256, scope, contract, load_sources(root, scope, device),
-               root / scope["output"])  # fmt: skip
+               root / scope["output"], shard, contract_sha256)  # fmt: skip
 
 
 def plan_jobs(run: Run) -> list[dict[str, Any]]:
     seeds = [int(s) for s in run.scope["seeds"]]
     datasets = list(run.scope["datasets"])
     folds = list(range(5)) if run.scope["stage"] == "1a" else ["final"]
+    index, count = run.shard
     return [{"model": m, "dataset": d, "seed": s, "fold": f, "status": "pending", "attempts": 0, "error": None}
-            for m in run.scope["models"] for d in datasets for s in seeds for f in folds]  # fmt: skip
+            for m in run.scope["models"] for d in datasets for s in seeds for f in folds][index::count]  # fmt: skip
 
 
 def load_or_create_plan(run: Run) -> dict[str, Any]:
@@ -157,7 +164,7 @@ def load_or_create_plan(run: Run) -> dict[str, Any]:
         if plan["release_sha256"] != run.release_sha256:
             raise ValueError("the plan state belongs to another release")
         return plan
-    plan = {"schema_version": 1, "release_sha256": run.release_sha256, "stage": run.scope["stage"],
+    plan = {"schema_version": 1, "release_sha256": run.release_sha256, "stage": run.scope["stage"], "shard": list(run.shard),
             "test_partitions_read": False, "jobs": plan_jobs(run)}  # fmt: skip
     write_json_atomic(run.plan_path, plan)
     return plan
@@ -192,11 +199,14 @@ def run_job(run: Run, job: Mapping[str, Any], plan: dict[str, Any]) -> dict[str,
         got = score(sequences)
         if np.max(np.abs(got - stored)) > float(run.scope["unperturbed_tolerance"]):
             raise ValueError(f"the unperturbed pass differs from the stored test scores by {np.max(np.abs(got - stored))}")
+        unperturbed = {"max_score_difference": float(np.max(np.abs(got - stored)))}
     else:
         sequences, labels, _ = fold_rows(run.root, training_contract, dataset, int(fold))
         mcc = float(matthews_corrcoef(labels, source.decisions(path, dataset, seed, sequences)))
-        if abs(mcc - source.fold_mcc(dataset, seed, int(fold))) > float(run.scope["unperturbed_mcc_tolerance"]):
-            raise ValueError(f"the unperturbed fold MCC {mcc} differs from the recorded one")
+        difference = mcc - source.fold_mcc(dataset, seed, int(fold))
+        if abs(difference) > float(run.scope["unperturbed_mcc_tolerance"]):
+            raise ValueError(f"the unperturbed fold MCC {mcc} differs from the recorded one by {difference}")
+        unperturbed = {"fold_mcc_difference": difference}
     promoters = [s for s, y in zip(sequences, labels) if y == 1]
     length = int(run.scope["window_length"])
     profile = sub.window_profile(promoters, score, length=length, repetitions=int(run.scope["repetitions"]),
@@ -205,7 +215,13 @@ def run_job(run: Run, job: Mapping[str, Any], plan: dict[str, Any]) -> dict[str,
     out_dir.mkdir(parents=True, exist_ok=True)
     arrays = {**profile, "probabilities": probabilities}
     drop = sub.relative_drop(profile).mean(axis=1)
-    summary = {"promoters": len(promoters), "max_monte_carlo_se": float(sub.monte_carlo_se(profile).max()),
+    from .recon_global import config_key
+
+    config = source.stage.locks[dataset]["config"] if source.stage.locks else None
+    summary = {"promoters": len(promoters), "unperturbed": unperturbed,
+               "model_contract_sha256": source.stage.contract_sha256, "checkpoint_sha256": sha256_file(path),
+               "config_key": None if config is None else config_key(config),
+               "training_composition": [float(p) for p in probabilities], "max_monte_carlo_se": float(sub.monte_carlo_se(profile).max()),
                "regional": sub.regional_summary(drop, run.contract["perturbation"]["arrangement"]["elements"], length=length,
                                                 width=WIDTH, tss_index=int(run.contract["data"]["tss_index"])),
                "flags": sub.flags(drop, length=length)}  # fmt: skip
@@ -221,6 +237,40 @@ def _stored_scores(source: Source, dataset: str, seed: int) -> np.ndarray:
     path = source.stage.output_dir / "predictions" / dataset / f"seed-{seed}-A.csv"
     with path.open(encoding="utf-8", newline="") as handle:
         return np.array([float(row["y_score"]) for row in csv.DictReader(handle)])
+
+
+def _log_mlflow(run: Run, job: Mapping[str, Any]) -> str | None:
+    """One MLflow run per job in this shard's own store (no SQLite shared between processes)."""
+
+    if not run.scope.get("tracking", True):
+        return None
+    from mlflow import MlflowClient
+
+    from .canonical_neural import _get_or_create_experiment, _get_or_create_mlflow_run
+
+    index, count = run.shard
+    client = MlflowClient(f"sqlite:///{(run.output_dir / f'mlflow_shard-{index}-of-{count}.db').as_posix()}")
+    experiment_id = _get_or_create_experiment(client, f"substitution-sensitivity-v2-{run.scope['stage']}", None)
+    key = f"{job['model']}/{job['dataset']}/seed-{job['seed']}/{job['fold']}"
+    summary = job["summary"]
+    run_id = _get_or_create_mlflow_run(
+        client, experiment_id, run_name=key, identity_tag="capsprom.fit_key", identity_value=key,
+        extra_tags={"capsprom.run_role": "substitution_sensitivity", "capsprom.release_sha256": run.release_sha256,
+                    "capsprom.e11_contract_sha256": run.contract_sha256,
+                    "capsprom.model_contract_sha256": summary["model_contract_sha256"]},
+    )  # fmt: skip
+    logged = client.get_run(run_id).data.params
+    params = {"model": job["model"], "dataset": job["dataset"], "seed": job["seed"], "fold": job["fold"],
+              "checkpoint_sha256": summary["checkpoint_sha256"], "profile_sha256": summary["profile_sha256"],
+              "repetitions": run.scope["repetitions"], "window_length": run.scope["window_length"]}  # fmt: skip
+    for name, value in params.items():
+        if name not in logged:
+            client.log_param(run_id, name, value)
+    for name, value in summary["regional"].items():
+        client.log_metric(run_id, f"relative_drop_{name}", value)
+    client.log_metric(run_id, "max_monte_carlo_se", summary["max_monte_carlo_se"])
+    client.set_terminated(run_id, status="FINISHED")
+    return run_id
 
 
 def run_stage(run: Run, *, max_jobs: int | None = None) -> dict[str, Any]:
@@ -239,14 +289,34 @@ def run_stage(run: Run, *, max_jobs: int | None = None) -> dict[str, Any]:
             job["error"] = f"{type(exc).__name__}: {exc}"
             write_json_atomic(run.plan_path, plan)
             raise
+        job["run_id"] = _log_mlflow(run, job)
         job.update(status="completed", error=None)
         write_json_atomic(run.plan_path, plan)
         done += 1
     return plan
 
 
-def repetition_readout(plan: Mapping[str, Any], repetitions: int, limit: float) -> dict[str, Any]:
-    """Stage 1a readout: the largest Monte Carlo SE over every job; R holds if it is within the limit."""
+def repetition_readout(output_dir: Path, plans: Sequence[Mapping[str, Any]], candidates: Sequence[int],
+                       limit: float) -> dict[str, Any]:
+    """Stage 1a readout from the first R repetitions of each job (the seed key makes them the R-repetition run).
 
-    worst = max(job["summary"]["max_monte_carlo_se"] for job in plan["jobs"])
-    return {"repetitions": repetitions, "max_monte_carlo_se": worst, "limit": limit, "passes": worst <= limit}
+    Pooled (the rule): per dataset and seed, the relative drop averaged over its inner folds and the
+    three models at each start and repetition, then its Monte Carlo SE; the largest over starts,
+    datasets and seeds must be within the limit. Per job (diagnostic only): the same per job.
+    """
+
+    groups: dict[tuple[str, int], list[np.ndarray]] = {}
+    jobs = [job for plan in plans for job in plan["jobs"]]
+    if any(job["status"] != "completed" for job in jobs):
+        raise ValueError("stage 1a is not complete")
+    for job in jobs:
+        arrays = np.load(output_dir / "jobs" / job["model"] / job["dataset"] / f"seed-{job['seed']}-{job['fold']}" / "profile.npz")
+        groups.setdefault((job["dataset"], job["seed"]), []).append(sub.relative_drop(arrays))
+    out = {"limit": limit, "candidates": {}}
+    for r in sorted(candidates):
+        se = lambda drops: drops[:, :r].std(axis=1, ddof=1) / np.sqrt(r)  # noqa: E731
+        pooled = max(float(se(np.mean(g, axis=0)).max()) for g in groups.values())
+        per_job = max(float(se(d).max()) for g in groups.values() for d in g)
+        out["candidates"][r] = {"pooled_max_se": pooled, "per_job_max_se": per_job}
+    out["chosen"] = next((r for r in sorted(candidates) if out["candidates"][r]["pooled_max_se"] <= limit), None)
+    return out
