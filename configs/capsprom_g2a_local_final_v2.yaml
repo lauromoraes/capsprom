@@ -5,14 +5,17 @@
 # behind most stalled and collapsed G2a fits. Everything else is v1. An exploratory sensitivity
 # reading of E4, outside every Holm family: the confirmatory E4 result (v1) stands as read. The
 # motivation includes collapses first seen on the v1 test, so no v2 result is confirmatory.
-# Drafted for owner approval; nothing runs until a release opens a gate.
+# Approved by the owner ("Aprovo o contrato G2a v2", 2026-12-11, R-901); nothing runs until a release opens a gate.
 contract:
   name: capsprom-g2a-local-final-v2
   version: 0.2.0
-  status: drafted_awaiting_owner_approval
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-11'
+  approved_by: project_owner
+  approval_log: R-901 ("Aprovo o contrato G2a v2")
   drafted_on: '2026-12-11'
   requested_by: project_owner ("o contrato G2a v2", 2026-12-11)
-  research_log: R-730, R-850, R-893, R-897
+  research_log: R-730, R-850, R-893, R-897, R-901
   supersedes: none; v1 (configs/capsprom_g2a_local_final_v1.yaml, 9822106f2140441a77287c328b39daf0a1e2e6115c795f1008b6288add69e831) and its confirmatory E4 reading stay as they are
   experiment: E4 sensitivity (exploratory)
   setting: local
@@ -118,7 +121,7 @@ execution:
   known_limitation: the final-fit MLflow runs carry the tag capsprom.model=capsprom set by the shared driver; the model is identified by this contract's hash and the logged config
 
 execution_gates:
-  owner_contract_approval: false
+  owner_contract_approval: true
   epoch_selection_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false

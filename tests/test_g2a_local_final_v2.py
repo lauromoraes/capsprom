@@ -27,7 +27,7 @@ def test_v2_differs_from_v1_only_in_the_learning_rate():
     assert {k: v for k, v in v2["changes_from_v1"].items() if k not in ("learning_rate", "unchanged")} == \
         {k: v for k, v in v1["changes_from_v1"].items() if k not in ("learning_rate", "unchanged")}
     assert v2["changes_from_v1"]["learning_rate"].startswith("1 x the lock's learning rate")
-    assert not any(v2["execution_gates"].values())
+    assert [g for g, open_ in v2["execution_gates"].items() if open_] == ["owner_contract_approval"]
     assert v2["execution"]["output_root"] == "outputs/capsprom_g2a_local_final_v2"
 
 
