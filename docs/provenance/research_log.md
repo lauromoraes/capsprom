@@ -19972,6 +19972,24 @@ The contract's pending list keeps only the bounded release.
   - G1's rate lies between the diagnostic's two arms yet G1 never stalls, so its architecture also protects it (dense 128, pooling or batch 16; not separated).
   - The x2 rate came paired with the capsule-side vote scaling (F1, inverse_sqrt, R-538), which the swap drops in G2a (M-20d, R-730). G2a therefore keeps the doubled rate without the change that motivated it.
   - A limitation of the capsule-against-matched-CNN comparison, to state in the text. Fixing it needs a new contract; closed arms stay as they are.
+- **Architecture factors (same side conversation; validation only, CPU on bioserver04, files in /mnt/data/dprom/scratch/g2a_drift_diag).**
+  - Chlamydophila, G2a at rate 0.0014, 10 seeds x 5 folds, 20 epochs; each variant swaps one G2a factor for the G1 one. Stalled runs out of 50 (median validation MCC):
+
+    | Variant | Stalled | Median MCC |
+    |---|---|---|
+    | Base G2a | 5 | 0.772 |
+    | Batch 16 | 3 | 0.768 |
+    | Pool 2 after convolution 1 | 3 | 0.788 |
+    | Single convolution 288x11, no pool | 3 | 0.752 |
+    | Dense 128 | 1 | 0.770 |
+    | Rate x0.5 | 1 | 0.772 |
+    | Rate x0.25 | 0 | 0.771 |
+    | G1 convolution block (200x21, pool 2), dense 32, batch 32 | 0 | 0.759 |
+    | Full G1 architecture | 0 | 0.767 |
+
+  - Every stalled run has a median output logit offset above +5, the saturation mode found earlier.
+  - Reading: the G1 convolution block as a whole protects most; its parts alone reduce stalls to 3 of 50; the dense width is a second factor. The second convolution and the dense 32 of G2a come from the D3 parameter matching, so the fragility belongs to the matching rule plus the inherited x2 rate, not to CNNs in general. The G2a v2 contract (R-897, R-901) removes only the rate.
+  - Caveats: one dataset, 50 runs per variant (only 5 against 0 is suggestive), 20 epochs, filters and kernel not separated, dense input size untested. Selects nothing; no test outcome used.
 - **Bearing on E11.** G2a checkpoints at the 0.5 ceiling give a flat substitution profile. The stage 1a/1b readouts report them through the `flat_profile` flag and the unperturbed MCC, and exclude nothing.
 
 ## R-894 · 2026-12-11 · XA1 and XA2 contracts approved
