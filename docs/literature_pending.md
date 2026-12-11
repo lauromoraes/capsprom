@@ -243,3 +243,16 @@ promoters and 3382 non-promoters, CD-HIT 0.85, five-fold CV, §2.1). Corrections
   model was trained on the same dataset partition as the existing models, which does not say whether
   the other tools were re-run.
 - The article itself names the model both iPromoter-CLA (title) and iPro2L-CLA (body and Table 4).
+
+### Content check: Pribnow 1975, chapter 2 (2026-12-11)
+
+`pribnow1975nucleotide` (PNAS 72(3):784-788, doi:10.1073/pnas.72.3.784, PMC432404). Metadata match
+Crossref. PDF at `literature/pdfs/pribnow1975_t7promoter.pdf`, downloaded by the owner. Text checked:
+`docs/thesis/chapters/02_background.tex:24-29`, as committed in 005b3c70.
+
+| Clause | State | What the source says (location) |
+|---|---|---|
+| Sequenced the DNA that RNA polymerase protects at a T7 promoter | verified | Polymerase bound at the early T7 A3 promoter protects 41-43 bp from DNase I; the fragment and its mRNA are sequenced (Abstract; Results) |
+| Compared it with five other promoters of known sequence | verified | fd, SV40, lambda PL, *E. coli* Tyr-tRNA and lac are aligned with T7 A3 at their initiation points (Discussion; Fig. 4) |
+| A homologous seven-base sequence, TATPuATG, upstream of the initiation points | verified | A homologous 7-base sequence, 5' T-A-T-Pu-A-T-G 3', lies to the left of (upstream of) the initiation points (Discussion; Fig. 4). The abstract calls it "apparently common to all promoters". "Every" is the thesis's word, and "a few bases" upstream is read from Fig. 4, not stated in the text |
+| Proposed to be involved in tight polymerase binding | verified | Implicated in forming a tight binary complex with RNA polymerase (Abstract; Discussion) |
