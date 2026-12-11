@@ -36,3 +36,19 @@ def test_runs_are_matched_by_artifact_or_file_hash_and_logged_once(tmp_path):
     assert counts["points_logged"] == 3 + 4
     assert [m.step for m in client.get_metric_history(by_checkpoint, "training_loss")] == [1, 2, 3, 4]
     assert backfill(uri, tmp_path / "out", apply=True)["points_logged"] == 0
+
+
+def test_runs_are_matched_by_fit_key_unless_two_folders_end_with_it(tmp_path):
+    uri = f"sqlite:///{(tmp_path / 'mlflow.db').as_posix()}"
+    client = MlflowClient(tracking_uri=uri)
+    experiment = client.create_experiment("e", artifact_location=(tmp_path / "artifacts").as_uri())
+    unique = client.create_run(experiment, tags={"capsprom.fit_key": "abc/d1/fold-0"}).info.run_id
+    client.create_run(experiment, tags={"capsprom.fit_key": "abc/d1/fold-1"})
+    _state(tmp_path / "out/study/jobs/abc/d1/fold-0", 2)
+    _state(tmp_path / "out/study/jobs/abc/d1/fold-1", 2)
+    _state(tmp_path / "out/copy/jobs/abc/d1/fold-1", 2)
+
+    counts = backfill(uri, tmp_path / "out", apply=True)
+
+    assert counts == {"matched": 1, "ambiguous": 1, "points_logged": 2}
+    assert [m.step for m in client.get_metric_history(unique, "training_loss")] == [1, 2]
