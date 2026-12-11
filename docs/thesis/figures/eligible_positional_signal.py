@@ -1,4 +1,4 @@
-"""Positional information and consensus matches of the eligible prokaryotic datasets (Template C).
+"""Sequence logos and consensus matches of the eligible prokaryotic datasets (Template C).
 
 Usage: python eligible_positional_signal.py [EDA_DIR]
 Input: positional_profile.csv and motif_matches.csv of the eligible-scope EDA
@@ -11,17 +11,31 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.font_manager import FontProperties
+from matplotlib.patches import PathPatch
+from matplotlib.textpath import TextPath
+from matplotlib.transforms import Affine2D
 
-from plot_style import FULL_WIDTH_IN, GRAY, GRID, INK, MUTED, NAVY, RED, SOURCE_MARKER, apply_style, save
+from plot_style import FULL_WIDTH_IN, GRAY, GRID, INK, NAVY, NUC, RED, SOURCE_MARKER, apply_style, save
 
 DEFAULT = Path(__file__).resolve().parents[3] / "outputs/remote_snapshots/eda_eligible_scope_v1"
 PROMOTER, NON_PROMOTER = "#00897B", "#8E5FC2"  # class-enrichment pair, spec Layer 3
-SOURCE = {"cdbprom": "CDBProm", "cnnprom": "CNNProm", "ipro": "iPro-MP"}
-SHADE = {"CDBProm": INK, "CNNProm": GRAY, "iPro-MP": MUTED}
+SOURCE = {"cnnprom": "CNNProm", "cdbprom": "CDBProm", "ipro": "iPro-MP"}
+LO, HI = -45, 5
+FONT = FontProperties(family="DejaVu Sans", weight="bold")
 
 
 def title(ax, letter, text):
     ax.set_title(rf"\textbf{{{letter}}}\quad {text}", loc="left", fontsize=9, color=NAVY)
+
+
+def glyph(ax, n, x, y, height):
+    if height <= 1e-4:
+        return
+    path = TextPath((0, 0), n, size=1, prop=FONT)
+    ext = path.get_extents()
+    move = Affine2D().translate(-ext.xmin, -ext.ymin).scale(0.86 / ext.width, height / ext.height).translate(x - 0.43, y)
+    ax.add_patch(PathPatch(move.transform_path(path), facecolor=NUC[n], edgecolor="none", zorder=2))
 
 
 def main(data):
@@ -31,32 +45,43 @@ def main(data):
     assert motifs.identity.nunique() == 36
 
     apply_style()
-    fig, (a, b) = plt.subplots(1, 2, figsize=(FULL_WIDTH_IN, 2.6), layout="constrained", width_ratios=[1.6, 1])
-    for lo, hi, name in ((-40, -30, r"$-35$"), (-15, -5, r"$-10$")):
-        a.axvspan(lo - 0.5, hi + 0.5, color="#EDF0F3", lw=0)
-        a.text((lo + hi) / 2, 0.39, name, ha="center", va="bottom", fontsize=7, color=GRAY)
-    for key, label in SOURCE.items():
-        rows = profile[profile.source == key]
-        a.plot(rows.position, rows.information_bits, color=SHADE[label], marker=SOURCE_MARKER[label],
-               markevery=10, ms=3.5, label=label)
-    a.axvline(0, color=RED, lw=0.8)
-    a.text(0.8, 0.39, "TSS", fontsize=7, color=RED, va="bottom")
-    a.set(xlim=(-60, 20), ylim=(0, 0.42), xlabel="Position relative to the TSS (bp)", ylabel="Information content (bits)")
-    a.yaxis.grid(True, color=GRID)
-    a.set_axisbelow(True)
-    a.legend(loc="upper left", bbox_to_anchor=(0, 0.88), fontsize=7, handlelength=1.6)  # below the -35 label
-    title(a, "A", "Positional information of promoter windows")
+    fig = plt.figure(figsize=(FULL_WIDTH_IN, 3.1), layout="constrained")
+    left, right = fig.subfigures(1, 2, width_ratios=[1.75, 1])
+    rows = left.subplots(3, 1, sharex=True)
+    for ax, (key, label) in zip(rows, SOURCE.items()):
+        part = profile[(profile.source == key) & profile.position.between(LO, HI)]
+        for lo, hi in ((-40, -30), (-15, -5)):
+            ax.axvspan(lo - 0.5, hi + 0.5, color="#EDF0F3", lw=0, zorder=0)
+        for _, r in part.iterrows():
+            heights = {n: r[n] * r.information_bits for n in "ACGT"}
+            base = 0.0
+            for n in sorted(heights, key=heights.get):  # tallest letter on top
+                glyph(ax, n, r.position, base, heights[n])
+                base += heights[n]
+        ax.axvline(0, ymin=0.9, color=RED, lw=1.0, zorder=1)  # tick above the letters (spec: TSS tick)
+        ax.set(xlim=(LO - 0.6, HI + 0.6), ylim=(0, 0.42), yticks=[0, 0.2, 0.4])
+        ax.yaxis.grid(True, color=GRID)
+        ax.set_axisbelow(True)
+        ax.plot([0.012], [0.88], marker=SOURCE_MARKER[label], ms=3.5, color=INK, transform=ax.transAxes, clip_on=False)
+        ax.text(0.03, 0.88, label, fontsize=7, color=INK, va="center", transform=ax.transAxes)
+    for x, name in ((-35, r"$-35$"), (-10, r"$-10$")):
+        rows[-1].text(x, 0.30, name, ha="center", va="bottom", fontsize=7, color=GRAY)
+    rows[-1].text(0.7, 0.36, "TSS", fontsize=7, color=RED, va="bottom")
+    rows[-1].set_xlabel("Position relative to the TSS (bp)")
+    rows[1].set_ylabel("Information (bits)")
+    title(rows[0], "A", "Sequence logos of promoter windows")
 
+    b = right.subplots()
     rng = np.random.default_rng(0)
     for column, motif in enumerate(("minus_10", "minus_35")):
         for offset, label, color in ((-0.17, 1, PROMOTER), (0.17, 0, NON_PROMOTER)):
-            rows = motifs[(motifs.motif == motif) & (motifs.label == label)]
+            sel = motifs[(motifs.motif == motif) & (motifs.label == label)]
             for key, src in SOURCE.items():
-                part = rows[rows.dataset_id.str.startswith(key)]
-                x = column + offset + rng.uniform(-0.06, 0.06, len(part))  # jitter only separates dots
+                part = sel[sel.dataset_id.str.startswith(key)]
+                x = column + offset + rng.uniform(-0.06, 0.06, len(part))
                 b.scatter(x, part.fraction_within_one, s=9, marker=SOURCE_MARKER[src], facecolor=color,
                           edgecolor="white", linewidth=0.3, zorder=3)
-            median = rows.fraction_within_one.median()
+            median = sel.fraction_within_one.median()
             b.plot([column + offset - 0.12, column + offset + 0.12], [median, median], color=INK, lw=1.2, zorder=4)
     b.set_xticks([0, 1], [r"$-10$ \texttt{TATAAT}", r"$-35$ \texttt{TTGACA}"])
     b.set(xlim=(-0.5, 1.5), ylim=(0, 1), ylabel=r"Windows with a match, $\leq 1$ mismatch")
