@@ -72,7 +72,8 @@ Notes:
 
 `bioserver03`, durable storage `/mnt/nupeb/dprom`: 373 GB at 14:25 UTC, after the
 cleanup below (446 GB on 2026-12-01, 626 GB on 2026-12-06, 904 GB at 12:35 UTC,
-about 50 GB a day over the five days before).
+about 50 GB a day over the five days before). At 20:07 UTC it holds 389 GB; the
+table below is the 14:25 UTC state.
 
 | Campaign folder | Size |
 |---|---|
@@ -111,6 +112,33 @@ by design, 1 interrupted.
 |---|---|---|
 | `bioserver03` | `capsprom-g3-token-ablation-v1-bioserver03-queue` | `run_g3_local_study.py final`, epoch stage, behind `chain.sh` and `e9b_waiter.sh`, 1 h 04 min elapsed |
 | `bioserver02` | `pgcaps-relative-binding-fix-bioserver02` | eight `rel2_pg.py` processes at 100% CPU, 15 min elapsed |
+
+## CPU jobs on `bioserver03` at 20:07 UTC
+
+Three CPU campaigns share the host with the GPU job above. Every CPU process runs
+with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
+`~/.conda/envs/capsprom-py313` environment; the GPU job runs at nice 0.
+
+| Campaign | Run folder under `/mnt/nupeb/dprom` | Processes | Started (UTC) | Jobs done | Size |
+|---|---|---|---|---|---|
+| Substitution sensitivity, stage 1a (E11) | `substitution_sensitivity_v2` | 8 | 15:02 | 135 of 1,620 | 55 MB |
+| Capsule internals reading (XA1) | `explainability_xa1_v1` | 4 | 19:47 | 310 of 1,080 | 2.4 GB |
+| Corrected attribution, calibration (XA2) | `corrected_attribution_xa2_v1` | 8, after XA1 ends | not started | 0 of 1,620 | 46 MB |
+
+- Host at 20:07 UTC: load 13.7 of 20 threads, 44 GB of RAM available, no swap
+  activity. With XA2 running, 16 CPU processes and the GPU job use 17 of 20 threads,
+  so no further CPU work fits on `bioserver03` until these end; `bioserver04` is idle.
+- XA1 and XA2 are chained by `explainability_xa1_v1/xa_chain.sh` (R-903).
+- Every write stays in the campaign's own output folder: shard plan states (the
+  atomic write keeps its temporary file in the same folder), per-job `.npz` files
+  under `jobs/` and `host_only/`, and one MLflow SQLite store per shard, with no
+  artifact folder. Nothing goes to the root volume (`scripts/run_explainability.py`,
+  `src/capsprom/xa_run.py`; the copies on the host match the repository by SHA-256).
+- The XA run folders link to the data and outputs of G3 local final v3, G2a local
+  final, and G1 local. The code only reads through the links; the links themselves
+  are writable.
+- XA1 output grows about 8 MB per job, nearly all under `host_only/`, which projects
+  to about 8 GB for the 1,080 jobs. The XA2 output size is not measured yet.
 
 ## Backups
 
