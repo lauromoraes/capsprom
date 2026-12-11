@@ -2745,6 +2745,24 @@
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
+      "command": "launch.sh: 8 shards of PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_substitution_sensitivity.py --stage 1a --release configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml --device cpu --shard <i>/8, with CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
+      "configuration": "configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml (contract configs/substitution_sensitivity_v2.yaml 9fed9ce7...)",
+      "exit_code_path": "substitution_sensitivity_v2/logs/exit_code_shard-<i>",
+      "job_id": "substitution-sensitivity-v2-stage-1a-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "substitution_sensitivity_v2/logs/shard-<i>.log; logs/started_at, logs/finished_at",
+      "notes": "R-886. Substitution sensitivity (E11, thesis Exp 8), stage 1a: inner-fold calibration of R, run once at R=50 (prefixes 10, 20, 50 read afterwards). 1620 jobs (G3 v3, G2a, G1 x 36 datasets x seeds 13, 29, 42 x 5 inner folds) on the bioserver03 CPU in 8 shards, 1 thread each, nice 10, no GPU (E9 holds it). No test file read. Code 5e242ee6 as an LF git archive, verified file by file; data and model outputs linked read-only from the G3 v3, G2a and G1 run folders; dry check passed and the command without a valid release is refused. Started 2026-12-11T15:02:22Z (launcher PID 241350); estimated end about 2026-12-13T13:00Z (about 46 h, R-885).",
+      "pid": 241350,
+      "result_paths": [
+        "substitution_sensitivity_v2/outputs/substitution_sensitivity_v2/stage_1a/plan_state_shard-<i>-of-8.json",
+        "substitution_sensitivity_v2/outputs/substitution_sensitivity_v2/stage_1a/jobs/"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-11T15:02:22Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
       "command": "dil_a1_launch.sh (sha256 3a82ec1a...): dil_a1.py (f609923d...) shift <arm> <seed> 60 for arms dcls, exp, hdc, multi, control x seeds 0-9, xargs -P12, OMP_NUM_THREADS=1; dil_arms.py f3bbf656...",
       "configuration": "none (scratch scripts; arms in dil_arms.py docstring)",
       "exit_code_path": "/mnt/data/dprom/motif_spacing_c10/dil/exit_code",
