@@ -20040,3 +20040,13 @@ The contract's pending list keeps only the bounded release.
 - **Thesis.** Section 4.5: coordinate-convention sentence, TSS-signal sentence, eukaryotic paragraph and Figure 6 (`docs/thesis/figures/eligible_eukaryotic_logos.*`); chapter 6: the R41 sentence cites Figure 5 with the CNNProm share. Glossary row "Eukaryotic profile".
 - **Tests.** `make check-remote`: 1711 passed, 69 skipped, 1 failed, the known `test_pgcaps_synthetic::test_contract_matches_the_runner`.
 - **State.** Descriptive only; selects nothing and reads no test row. Chapter 2 (TSS = +1 in the promoter figure) left unchanged: it has another session's uncommitted edits.
+
+## R-900 · 2026-12-11 · Explainability XA1 and XA2: dry check, cost, and two releases drafted
+
+- **Dry check** (owner-authorized, "Sim", 2026-12-11), on bioserver03 CPU in a probe folder with the R-885 read-only links, code b9aaec43, no release gate, no test file. The probe called the `xa_run` job functions directly for one inner fold of anabaena, seed 13.
+  - The G2a settings carry the lock's primary_channels and primary_dim; the fold MCC was reproduced with difference 0 for G3, G2a and G1.
+  - routing_gradient_mode in the 36 locks: 30 final_iteration, 6 full. On a final_iteration lock (B. amyloliquefaciens, 64 steps, 100 promoters) the median completeness error is 0.018 in the lock's mode and 0.002 in full, so the full-gradient score (2e211163) is needed; on a full lock both modes agree.
+  - `xa_run.entry_for` made each G1 Table 2 entry claim every scope dataset; fixed by the Explainability session in 6599a08f (R-898).
+- **Cost per job** (one thread, about 400 validation promoters): XA1 9 s (G3), 7 s (G2a), about 1.2 GB RAM; XA2 calibration 188 s (G3), 81 s (G2a), 47 s (G1), 563 s for G3 with the cascade sanity check. Median completeness at 32, 64 and 128 steps: G3 0.0068, 0.0036, 0.0019; G2a 0.0055, 0.0026, 0.0014; G1 0.0081, 0.0041, 0.0019. One fold; the step rule is the calibration readout's.
+- **Releases drafted**, each gate false until the owner authorizes it: `configs/capsule_internals_xa1_v1_release_v1.yaml` (1080 jobs, 4 shards, about 2 to 3 CPU h) and `configs/corrected_attribution_xa2_v1_calibration_release_v1.yaml` (1620 jobs, 8 shards, about 65 to 70 CPU h, about 9 h wall). Both carry the E11 v2 model entries, the 36 datasets, seeds 13, 29 and 42, and the eight implementation readings. The test-maps release waits for the calibration readout's step count.
+- **Tests.** `tests/test_explainability_contracts.py`: each release pins its contract and is refused while closed. `make check-remote`: 1713 passed, 69 skipped, 1 failed, the known `test_pgcaps_synthetic::test_contract_matches_the_runner`.

@@ -31,3 +31,29 @@ def test_xa2_step_rule_and_table2_pins():
     pins = contract["models"]["cnnprom"]["table2_sha256"]
     assert sha256_file(ROOT / "configs/g1_local_cnnprom_table2_ecoli_v1.yaml") == pins["ecoli"]
     assert sha256_file(ROOT / "configs/g1_local_cnnprom_table2_bacillus_v1.yaml") == pins["bacillus"]
+
+
+RELEASES = [("configs/capsule_internals_xa1_v1_release_v1.yaml", "xa1", "inner_reading_enabled"),
+            ("configs/corrected_attribution_xa2_v1_calibration_release_v1.yaml", "xa2-calibration", "calibration_enabled")]
+
+
+@pytest.mark.parametrize("path,stage,gate", RELEASES)
+def test_drafted_release_pins_its_contract_and_stays_closed(path, stage, gate, tmp_path):
+    from capsprom import xa_run
+    from capsprom.recon_global import check_release
+
+    release = yaml.safe_load((ROOT / path).read_text(encoding="utf-8"))
+    contract_path, contract_gate = xa_run.STAGES[stage]
+    assert contract_gate == gate and release["scope"]["stage"] == stage
+    sha = sha256_file(ROOT / contract_path)
+    assert release["scope"]["contract_sha256"] == sha
+    with pytest.raises(Exception):
+        check_release(ROOT / path, "contract_sha256", sha, gate)
+    release["execution_gates"][gate] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    check_release(opened, "contract_sha256", sha, gate)
+    e11 = yaml.safe_load((ROOT / "configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml").read_text(encoding="utf-8"))
+    for name, entries in release["scope"]["models"].items():
+        assert entries == e11["scope"]["models"][name]
+    assert len(release["scope"]["datasets"]) == 36 and len(release["scope"]["implementation_readings"]) == 8
