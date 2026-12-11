@@ -19916,3 +19916,25 @@ The contract's pending list keeps only the bounded release.
   - Both check the unperturbed fold MCC within 0.02, as E11 stage 1a; the XA2 test stage checks the stored test scores within 1e-6.
 - **Tests.** `tests/test_explainability_contracts.py` checks the pins and that every gate is closed.
 - **Next.** Owner approval of the two contracts. The Explainability session writes the code; the CodeSteward reviews it; the Experiments session measures the cost on the host before each release, with the host from the ResourcesManager.
+
+## R-893 · 2026-12-11 · Observation: final model without validation (strategy A) against fold average (C), from existing test outputs
+
+- **Source and status.** A side conversation ("btw: Treinamento sem validação") read the existing test reports, predictions and bioserver03 checkpoints, read-only, and the owner asked for it to be passed on. The Experiments session records it as an observation only. These are test results: they select nothing and change no model, rule or readout.
+- **C - A test MCC, median per dataset (36 datasets x 10 seeds).**
+
+  | Model | C - A | Datasets with C > A |
+  |---|---|---|
+  | G2a | +0.015 | 34/36 |
+  | G1 | +0.011 | 32/36 |
+  | G3 v3 | +0.006 | 30/36 |
+  | Uniform routing | +0.006 | 31/36 |
+  | Reference arm | +0.000 | 19/36 |
+
+  The strategy-A gap between the capsule model and G2a is therefore about 0.009 wider than the strategy-C gap. Chapter 8 keeps C beside A.
+- **Training size.** C - A rises weakly with training size (Spearman: G3 v3 +0.36, uniform routing +0.21, G1 +0.25, G2a +0.16, reference arm +0.07).
+- **Negative tail.** The negative tail of G3 v3 (-0.075) and of uniform routing (-0.082) is cnnprom-bacillus-subtilis alone. A and C have equal AUC and equal best-threshold MCC there, and C has about 9 more false positives at 0.5. That points to calibration, not generalization.
+- **G2a final runs with MCC 0 (11, one per dataset).**
+  - Nine sit at a score ceiling of exactly 0.500 with normal AUC. The score is sigmoid(o1)/(sigmoid(o0)+sigmoid(o1)); when o0 >= o1 and both sigmoids saturate, the score ties at 0.5, and ties go to class 0. This was read from the code and not checked on raw logits.
+  - The other two: chlamydophila seed 101, where 3 of 5 folds stalled, the lower-median epoch rule gave 2 epochs and the final fit underfit; and corynebacterium-glutamicum seed 13, where the final fit sat at loss log 2.
+- **Stalled-training rate.** The rate is the same in folds (9/1800) and finals (2/360). Six stalled folds stand alone in their seed and did not affect the final model.
+- **Bearing on E11.** G2a checkpoints at the 0.5 ceiling give a flat substitution profile. The stage 1a/1b readouts report them through the `flat_profile` flag and the unperturbed MCC, and exclude nothing.
