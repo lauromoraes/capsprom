@@ -271,3 +271,6 @@ docs/thesis/drafts/**/_aux/
 /manifests/provenance/cnnprom_ecoli_genomic_control_pilot_v2/placement_summary.json
 /docs/provenance/manual_review_ecoli_genomic_pilot/review_sheet.csv
 /outputs/cnnprom_ecoli_pilot_v3/
+
+# Article PDFs for literature checks (never committed)
+/literature/pdfs/
