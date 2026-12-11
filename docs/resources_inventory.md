@@ -128,6 +128,17 @@ with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
 - Host at 20:07 UTC: load 13.7 of 20 threads, 44 GB of RAM available, no swap
   activity. With XA2 running, 16 CPU processes and the GPU job use 17 of 20 threads,
   so no further CPU work fits on `bioserver03` until these end; `bioserver04` is idle.
+- `bioserver03` has 10 physical cores (i9-10850K, two threads each). With more
+  than 9 CPU processes beside the GPU job, the GPU job shares a physical core, and
+  nice 10 does not prevent that.
+- Measured effect on the token ablation job (E9) at 20:15 UTC: on the one dataset
+  that spans the XA1 start (`ipro-mp-10`), the median time per epoch went from
+  1.78 s (29 fits before 19:48 UTC) to 2.19 s (21 fits after), 23% slower. Its main
+  thread uses 90 to 100% of one core and the GPU stays at 42 to 53% (60 s sample),
+  so the job is bound by one CPU thread, not by the GPU. No slowdown showed while
+  only the eight E11 processes ran. Limits: one dataset, different seeds before and
+  after, and time per fit taken from consecutive `result.json` times. Only the wall
+  time changes; the Experiments session was told.
 - XA1 and XA2 are chained by `explainability_xa1_v1/xa_chain.sh` (R-903).
 - Every write stays in the campaign's own output folder: shard plan states (the
   atomic write keeps its temporary file in the same folder), per-job `.npz` files
