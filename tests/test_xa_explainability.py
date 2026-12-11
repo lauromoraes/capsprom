@@ -128,6 +128,21 @@ def test_integrated_gradients_run_on_capsprom():
     assert np.isfinite(error).all()
 
 
+def test_score_function_takes_the_full_routing_gradient_of_a_final_iteration_checkpoint():
+    trained = _capsprom(routing_iterations=3, routing_gradient_mode="final_iteration")
+    full = _capsprom(routing_iterations=3, routing_gradient_mode="full")
+    x = encode_one_hot(_sequences(4), 81)
+    with torch.no_grad():
+        before = trained(x).scores
+    grads = []
+    for net in (trained, full):
+        z = x.clone().requires_grad_(True)
+        grads.append(torch.autograd.grad(x2.score_function(net)(z).sum(), z)[0])
+    with torch.no_grad():
+        assert torch.equal(trained(x).scores, before)
+    assert torch.equal(grads[0], grads[1])  # the dropped path is small on an untrained net
+
+
 def test_vote_decomposition_adds_to_the_positive_capsule_length():
     net = _capsprom(vote_scaling="inverse_sqrt", class_bias="learned")
     with torch.no_grad():

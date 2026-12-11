@@ -25,6 +25,9 @@ def score_function(net: Any) -> Callable[[Any], Any]:
     from .models.cnnprom import cnnprom_log_probabilities
 
     if isinstance(net, CapsProm):
+        # The forward is the same in both modes; "full" keeps the routing path in the gradient,
+        # which a final_iteration checkpoint would otherwise drop from the IG integrand.
+        net.digit_capsules.routing_gradient_mode = "full"
         return lambda x: binary_capsule_predictions(net(x).scores)[0]
     return lambda x: cnnprom_log_probabilities(net(x))[:, 1].exp()
 
