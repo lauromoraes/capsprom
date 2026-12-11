@@ -1,0 +1,94 @@
+# Capsule internals reading XA1 v1 (evidence level 1). Drafted by the Experiments session from the
+# design the owner approved on 2026-12-11 ("Aprovo os dois", R-889), section 3 of
+# specs/capsule_internals_and_attribution_proposal.md, under explainability protocol v2 (R-891).
+# Nothing runs until the owner approves this contract and authorizes a release that opens its gate.
+# It reads training partitions and inner-fold checkpoints only: no test file, no stage of E11.
+contract:
+  name: capsule-internals-xa1
+  version: 1.0.0
+  status: drafted_awaiting_owner_approval
+  drafted_on: '2026-12-11'
+  specification: specs/capsule_internals_and_attribution_proposal.md
+  specification_sha256: c8ab4d7048c93383796454fbcfc7dff11f52c6962324be0dd9f3abc68aa60c14
+  protocol: specs/explainability_protocol_v2.md
+  protocol_sha256: 99b7012115627be4648ac5cde2aeda6abc6e92a681d3b9421ab5defa78953f9b
+  design_approval: R-889 (owner, "Aprovo os dois")
+  evidence_level: learned_patterns  # level 1; no attribution, no biological correspondence
+  modifies_active_confirmatory_scope: false
+  selection_use: none  # no logo, unit or stability figure selects or changes a model, lock, epoch, threshold or feature
+  inference: descriptive (M-16), no p-value
+  status_of_runs: exploratory until every protocol is closed
+
+data:
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  datasets: all 36 of training contract v2, in contract order
+  cluster_map: the dependency clusters of configs/confirmatory_contrasts_v2.yaml
+  sequence_length: 81
+  discovery_set: the fold-training partition (the four folds a checkpoint was trained on), promoters only
+  test_partitions: never read
+
+models:  # read-only, through the loader of each model's authorized test release, every checkpoint checked by hash
+  tuned_capsprom:
+    contract: configs/capsprom_g3_local_final_v3.yaml
+    contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  matched_cnn:
+    contract: configs/capsprom_g2a_local_final_v1.yaml
+    contract_sha256: 9822106f2140441a77287c328b39daf0a1e2e6115c795f1008b6288add69e831
+  seeds: [13, 29, 42]
+  checkpoints: the five inner-fold best.pt of each model, dataset and seed (540 per model)
+  unperturbed_check: each job first reproduces the recorded fold MCC within 0.02 (CPU against the CUDA run, as E11 stage 1a), or stops
+
+units:  # pairs of equal depth (rule D3 builds G2a from the lock's stem and primary convolution)
+  pair_s:
+    tuned_capsprom: post-activation stem filter maps
+    matched_cnn: post-activation layer-1 filter maps
+  pair_p:
+    tuned_capsprom: length of each primary capsule (capsprom.models.capsprom primary_capsules), per capsule type and position
+    matched_cnn: L2 norm of each group of primary_dim layer-2 outputs that a capsule type occupies, groups in the channel order of the G3 reshape
+  receptive_field: computed per dataset from the lock (stem and primary kernel, stride, dilation, padding), mapped to the original 81-nt window
+  all_units: true  # none hand-picked
+  comparisons: G3 against G2a within a pair only, never across pairs
+
+discovery:
+  windows_per_sequence_and_unit: 1  # the maximum-response window
+  threshold: the 99th percentile of the unit's response on control C2 of the same checkpoint
+  maximum_windows_per_unit: 500  # ranked by response
+  pseudocount: 0.25  # per base, for the PPM
+  outputs: PFM, PPM and information content per unit, one npz per checkpoint and condition (real, C1, C2); the candidate table stays on the host
+
+controls:  # fixed before any real logo is computed
+  c1_randomized_weights:
+    what: the architecture rebuilt by its contract with the stem and primary layers reinitialized by the contract's initializer
+    seed: one per checkpoint, the first 8 bytes of SHA-256 of repr((dataset_id, model, model_seed, fold, "xa1-c1")) as an unsigned integer
+  c2_shuffled_input:
+    what: each fold-training promoter dinucleotide-shuffled, one shuffle per sequence
+    seed: the first 8 bytes of SHA-256 of repr((dataset_id, model_seed, fold, row_id, "xa1-c2")) as an unsigned integer
+
+readout:
+  per_unit: total information content, real against C1 and against C2
+  stability:
+    alignment: Pearson correlation of PPM columns at the best ungapped offset, overlap at least 4 columns
+    match: similarity above the 95th percentile of the similarity among the C1 logos of the same dataset, model and pair, pooled over its 15 fold-seed fits
+    reported: matched-pattern frequency, similarity, positional displacement in input coordinates, and units with no stable match
+  model_comparison: per dependency cluster and pair, the distributions of stability and information content of G3 and G2a side by side
+  svg_logos: >-
+    Only for this subset, fixed before any logo is looked at: per dependency cluster, model and
+    pair, the three units with the highest median information content among those matched in at
+    least 8 of the 15 fold-seed fits, plus the same units under C1 and C2.
+  not_read: routing coefficients (Experiment 5, R-871), class-capsule pose dimensions
+
+artifacts:
+  per_job: dataset, model, configuration key, seed, fold, checkpoint hash, release hash, MLflow run identifier, partition, the npz of each condition with its hash
+  stays_on_host: candidate tables and sequence identifiers
+  returned_to_workstation: the npz files, stability tables and the SVG subset, checksum-verified
+
+execution:
+  host: as the ResourcesManager session assigns (expected bioserver03 CPU, where the checkpoints are); RegulonDB data may be on any project server (R-884)
+  device: cpu
+  cost: measured by the Experiments session on the host before the release (the proposal's estimate, under 1 h of CPU, is not a measurement)
+  resumable: one job per checkpoint; the plan state is rewritten atomically after each job
+
+execution_gates:
+  implementation_validated: false
+  inner_reading_enabled: false

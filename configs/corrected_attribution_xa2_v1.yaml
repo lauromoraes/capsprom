@@ -1,0 +1,105 @@
+# Corrected attribution reading XA2 v1 (evidence level 2). Drafted by the Experiments session from the
+# design the owner approved on 2026-12-11 ("Aprovo os dois", R-889), section 4 of
+# specs/capsule_internals_and_attribution_proposal.md, under explainability protocol v2 (R-891).
+# Nothing runs until the owner approves this contract and authorizes a release that opens one gate.
+# Two stages: calibration on inner validation folds (fixes the step count, runs the sanity check),
+# then the test maps of the final models. The agreement readout (4.D) only reads returned aggregates.
+contract:
+  name: corrected-attribution-xa2
+  version: 1.0.0
+  status: drafted_awaiting_owner_approval
+  drafted_on: '2026-12-11'
+  specification: specs/capsule_internals_and_attribution_proposal.md
+  specification_sha256: c8ab4d7048c93383796454fbcfc7dff11f52c6962324be0dd9f3abc68aa60c14
+  protocol: specs/explainability_protocol_v2.md
+  protocol_sha256: 99b7012115627be4648ac5cde2aeda6abc6e92a681d3b9421ab5defa78953f9b
+  design_approval: R-889 (owner, "Aprovo os dois"), including the agreement rule 4.D, fixed before the E11 v2 stage 1b release
+  evidence_level: prediction_attribution  # level 2; no biological correspondence
+  modifies_active_confirmatory_scope: false
+  selection_use: none  # no map selects or changes a model, lock, epoch, threshold or feature; only the step count is fixed, on inner validation
+  inference: descriptive (M-16), no p-value
+  status_of_runs: exploratory until every protocol is closed
+
+data:
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  datasets: all 36 of training contract v2, in contract order
+  cluster_map: the dependency clusters of configs/confirmatory_contrasts_v2.yaml
+  sequence_length: 81
+  calibration_partitions: the inner validation folds, promoters only
+  test_partitions: the 36 test panels of the materialization record, promoters, each checked by SHA-256 (test stage only)
+
+models:  # read-only, through the loader of each model's authorized test release, every checkpoint checked by hash
+  tuned_capsprom:
+    contract: configs/capsprom_g3_local_final_v3.yaml
+    contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  matched_cnn:
+    contract: configs/capsprom_g2a_local_final_v1.yaml
+    contract_sha256: 9822106f2140441a77287c328b39daf0a1e2e6115c795f1008b6288add69e831
+  cnnprom:
+    contract: configs/g1_local_cnnprom_usual_v1.yaml (34 datasets), with configs/g1_local_cnnprom_table2_ecoli_v1.yaml and configs/g1_local_cnnprom_table2_bacillus_v1.yaml on their two, as in Experiment 2
+    contract_sha256: c78f03dc30f4348486ef806eacfcc2e816fa58ca93dc206e67c77b80fb320891
+    table2_sha256:
+      ecoli: 13c7efb3393be93a9c0f6c9b53bc64cc8d2d3d180d49fd3c1be934c588224953
+      bacillus: a3a7357849a05a5142f0ca57de6cb4404e851193905d5433a58c29433e02f3a5
+  seeds: [13, 29, 42]
+  target: the score of each model's E11 v2 scorer (G3, the relative positive capsule score of binary_capsule_predictions; G2a and G1, their positive score)
+  unperturbed_check: >-
+    Calibration jobs first reproduce the recorded fold MCC within 0.02; test jobs first reproduce
+    the stored test scores within 1e-6. Otherwise the job stops.
+
+attribution:
+  method: integrated gradients on the continuous relaxation of the one-hot matrix
+  gradient_correction: at every step, subtract from the gradient its mean over the four nucleotides at each position (Majdandzic et al. 2023)
+  attribution: (x - b) * mean corrected gradient along the path; positional score = sum over nucleotides
+  baseline: every position at the dataset's training mononucleotide composition (the E11 v2 replacement distribution)
+  baseline_sensitivity: the all-zero baseline, reported as a sensitivity reading only
+  step_candidates: [32, 64, 128]
+  step_rule: >-
+    The smallest candidate whose median completeness error |sum(attr) - (f(x) - f(b))| / |f(x) - f(b)|
+    is at or below 0.01 on the inner validation promoters, pooled over the three models, seeds and
+    folds. If none reaches 0.01, 128, with its median error reported beside every result. Fixed
+    from then on; nothing else is tuned.
+  vote_decomposition:  # G3 only, no gradient
+    what: the projection of each primary capsule's c_i u_i on the unit vector of the positive class capsule s before the squash; the contributions add to |s| minus any bias term
+    positions: mapped by the receptive field of the lock and summed over capsule types
+    stated_limit: the squash and the relative score after it are not decomposed
+
+sanity_check:  # calibration stage
+  scope: seed 13, fold 0, at most 500 validation promoters per dataset (the first 500 in row order)
+  method: cascade randomization from the class layer down to the stem (Adebayo et al. 2018), reinitialized by each contract's initializer with a seed derived from (dataset_id, model, layer, "xa2-sanity")
+  reported: the Spearman correlation of each randomized map with the original, at each step
+
+agreement_4d:  # descriptive; reads returned aggregates only, opens no gate
+  inputs: the XA2 test maps and the E11 v2 stage 1b profile.npz of the same final models, as E11 returns them
+  primary: per dataset, model and seed, the Spearman correlation between the per-position signed IG score averaged over test promoters and mutagenesis_mean, with the Jaccard overlap of their top 10 positions
+  secondary: the same between the per-position sum of |IG| over nucleotides, averaged over promoters, and mutagenesis_max
+  vote_decomposition: compared with signed IG by the primary metric
+  status: fixed before the E11 v2 stage 1b release opened (R-889); confirmatory status none, descriptive only
+
+stages:
+  calibration:
+    gate: calibration_enabled
+    checkpoints: the five inner-fold best.pt of each model, dataset and seed
+    computes: completeness errors at every step candidate, the step count, the sanity check
+  test_maps:
+    gate: test_maps_enabled
+    checkpoints: the final model of each seed (strategy A)
+    computes: IG maps at the fixed step count and composition baseline, the all-zero sensitivity, the G3 vote decomposition, on test promoters
+    requires: the calibration readout committed
+
+artifacts:
+  per_job: dataset, model, configuration key, seed, fold or final, checkpoint hash, release hash, MLflow run identifier, partition, completeness errors, positional profiles and the vote decomposition, with their hashes
+  stays_on_host: per-sequence attribution arrays and sequence identifiers
+  returned_to_workstation: positional profiles averaged over promoters, completeness summaries, sanity-check correlations and the 4.D table, checksum-verified
+
+execution:
+  host: as the ResourcesManager session assigns (expected bioserver03 CPU, where the checkpoints are); RegulonDB data may be on any project server (R-884)
+  device: cpu
+  cost: measured on the host before each release (about 3 x steps forward-equivalents per sequence; an estimate)
+  resumable: one job per checkpoint; the plan state is rewritten atomically after each job
+
+execution_gates:
+  implementation_validated: false
+  calibration_enabled: false
+  test_maps_enabled: false

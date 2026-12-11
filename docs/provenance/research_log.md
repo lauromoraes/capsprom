@@ -19898,3 +19898,21 @@ The contract's pending list keeps only the bounded release.
 - **Decision (project owner, 2026-12-11, "Aprovo o v2").** The text of `specs/explainability_protocol_v2.md` (R-890) is approved. It governs every explainability reading whose contract is drafted from 2026-12-11 on, starting with the XA1 and XA2 contracts. Version 1 (`specs/explainability_protocol.md`, `8f590e15…`) stays unchanged as the record.
 - **Not changed.** Contract E11 v2 and the specs that cite version 1 (`specs/substitution_sensitivity_protocol.md`, `specs/capsprom_canonical_experiment.md`) are not edited. Their next versions cite version 2.
 - **State.** No contract, gate or run changed.
+
+## R-892 · 2026-12-11 · XA1 and XA2 contracts drafted
+
+- **Request.** The owner said "Sim, pode começar" after agreeing that XA1 and XA2 need not wait for the E11 stage 1b. XA1 reads no E11 output. XA2 calibrates on inner validation folds; its test maps can be computed before or after stage 1b, and only the 4.D agreement readout reads the stage 1b aggregates.
+- **Contracts, both `drafted_awaiting_owner_approval`, all gates closed.** Each pins the approved specification (`c8ab4d70…`, R-889), explainability protocol v2 (`99b70121…`, R-891), training contract v2 and each model contract.
+  - `configs/capsule_internals_xa1_v1.yaml`: G3 v3 and G2a in pairs of equal depth (stem with layer 1; primary capsule length with the L2 norm of the layer-2 groups). It reads fold-training promoters of the 540 fold checkpoints per model, seeds 13, 29 and 42.
+    - Controls C1 (randomized weights) and C2 (dinucleotide-shuffled input) use seeds derived from SHA-256 of the job key.
+    - Stability is judged against C1. SVG logos are drawn only for the predeclared subset. It reads no test file.
+    - Gate: `inner_reading_enabled`.
+  - `configs/corrected_attribution_xa2_v1.yaml`: integrated gradients with the one-hot correction for G3 v3, G2a and G1 (usual on 34 datasets, Table 2 on two).
+    - The baseline is the training composition, with the all-zero baseline as a sensitivity reading.
+    - The step count is the smallest of 32, 64 and 128 with a median completeness error of at most 0.01 on inner validation, pooled; otherwise 128, with the error reported.
+    - Also: the G3 vote decomposition, and the cascade-randomization sanity check on seed 13, fold 0, at most 500 promoters.
+    - The 4.D rule is as approved and opens no gate.
+    - Gates: `calibration_enabled`, then `test_maps_enabled`.
+  - Both check the unperturbed fold MCC within 0.02, as E11 stage 1a; the XA2 test stage checks the stored test scores within 1e-6.
+- **Tests.** `tests/test_explainability_contracts.py` checks the pins and that every gate is closed.
+- **Next.** Owner approval of the two contracts. The Explainability session writes the code; the CodeSteward reviews it; the Experiments session measures the cost on the host before each release, with the host from the ResourcesManager.
