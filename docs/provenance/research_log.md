@@ -19949,6 +19949,11 @@ The contract's pending list keeps only the bounded release.
   - Every one of its 720 test prediction files crosses 0.5 and predicts some positives.
   - So the head alone does not cause the saturation. It appears with the deeper G2a stem and training settings; the cause is unverified. Diagnostic only.
   - The G1 Table 2 sets are also free of these failures. table2_ecoli: 0 of 50 folds with validation MCC below 0.1 (minimum 0.721), 0 of 20 test files without positives. table2_bacillus: 0 of 50 folds (minimum 0.660), 0 of 20 files. In all, G1 shows no failure in 1900 folds and 760 test files, so the saturation is specific to G2a.
+- **Pre-head activations (same side conversation; bioserver03 CPU, read-only; one case per failure type, one healthy G2a seed and G1 seed 13 on the same validation sequences).**
+  - The scale hypothesis is refuted. Dense-layer norms (median 27 to 61) and max |logit| (15 to 28) are alike in failing G2a, healthy G2a and G1.
+  - The difference is the logit offset. In healthy G2a and in G1, o0 and o1 sit mostly negative (medians -2 to -15), so the sigmoids stay unsaturated. In the ceiling folds, o0 drifts to medians of +9.6 to +16. In the Klebsiella double saturation, both outputs drift positive.
+  - The Synechococcus dead network died in the convolution stack: its dense input is all zero. Dead dense units are common everywhere and are not the cause.
+  - Why G2a sometimes drifts positive (initialization, the learning rate inherited from CapsProm, a narrow 32-unit dense layer over 8k to 14k inputs) is untested. Diagnostic only.
 - **Bearing on E11.** G2a checkpoints at the 0.5 ceiling give a flat substitution profile. The stage 1a/1b readouts report them through the `flat_profile` flag and the unperturbed MCC, and exclude nothing.
 
 ## R-894 · 2026-12-11 · XA1 and XA2 contracts approved
