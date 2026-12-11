@@ -19948,6 +19948,7 @@ The contract's pending list keeps only the bounded release.
   - No inner fold has validation MCC below 0.1 (minimum 0.34 across 1800 folds).
   - Every one of its 720 test prediction files crosses 0.5 and predicts some positives.
   - So the head alone does not cause the saturation. It appears with the deeper G2a stem and training settings; the cause is unverified. Diagnostic only.
+  - The G1 Table 2 sets are also free of these failures. table2_ecoli: 0 of 50 folds with validation MCC below 0.1 (minimum 0.721), 0 of 20 test files without positives. table2_bacillus: 0 of 50 folds (minimum 0.660), 0 of 20 files. In all, G1 shows no failure in 1900 folds and 760 test files, so the saturation is specific to G2a.
 - **Bearing on E11.** G2a checkpoints at the 0.5 ceiling give a flat substitution profile. The stage 1a/1b readouts report them through the `flat_profile` flag and the unperturbed MCC, and exclude nothing.
 
 ## R-894 · 2026-12-11 · XA1 and XA2 contracts approved
