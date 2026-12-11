@@ -20103,3 +20103,25 @@ The contract's pending list keeps only the bounded release.
   - The second author's surname follows Crossref ("Tawalbeh"; the author copy reads "AL-Tawalbeh").
   - MarkerCapsule has no published journal version.
 - The chapter 9 comment now names the keys. Neither key is cited yet, so nothing new renders.
+
+## R-906 · 2026-12-11 · Motif-capsule prototype: cosine learning-rate decay on the exponential-squash relative head (A1 follow-up)
+
+- **Request (project owner, 2026-12-11, "Rodar exp_squash com reinício no MotifCaps", then "Trocar por decaimento"; readout asked with "Sim, ler agora").** In A1 (R-877) the exponential squash learned in 8 of 10 seeds, but three seeds lost accuracy late: seed 5 fell from 0.968 to 0.822 in range, seed 7 from 0.990 to 0.752 and seed 8 from 0.992 to 0.740. The owner first asked to combine it with the A1 restart rule. Checked against the A1 traces, that rule (training loss at or above 0.69 after epoch 10) would fire only in seed 2 (0.694), which learns anyway, and none of the three failing seeds (losses below 0.1 at epoch 10). The owner chose a learning-rate decay instead, aimed at the late losses.
+- **Run.** The A1 exponential-squash arm unchanged (shifted order task, motif layer `window=9`, `dilation=4`, `exp_squash` in the primary and motif layers, optimizer, batch order, seeds 0 to 9, 60 epochs, in-range and shifted validation accuracy each epoch, read at epoch 60, no epoch chosen), except that at the start of epoch e every learning rate is set to 0.5 · 0.01 · (1 + cos(π (e − 1) / 60)), so epoch 1 runs at 0.01 like A1 and the rate falls toward zero by epoch 60. The schedule is the standard cosine form, not tuned on the A1 traces.
+  - Control: the A1 exponential-squash arm itself, not rerun; it reproduced exactly in A1 (R-877) and in the dilation-study control (R-881). Smoke: seed 0 epoch 1 gives the A1 loss to every printed digit (0.7598626952171326) and the same accuracies.
+  - Rule, fixed before launch: the decay resolves the late losses if at least 9 of 10 seeds are learned (above 0.8 in range at epoch 60), at most one seed ends 0.10 or more below its own peak in-range accuracy (A1: three), and the median shifted-minus-in-range gap is at least −0.05. With ten seeds the reading is descriptive.
+  - 10 fits, one thread each, all in parallel on bioserver04: code `aeb6cce` plus `a1d.py` (SHA-256 `20926391…`, `a1.py` of R-877 with the schedule and the arm `decay_rel_exp`) and launcher `a1d_launch.sh` (`c642dfc2…`). Ran 2026-12-11 12:39Z to 15:23Z (2 h 43 min); no fit was killed; first pass and the empty retry exited 0. Scripts and traces: `outputs/motif_spacing_benchmark_v1/diagnosis/a1/decay/` (not committed).
+- **Result.**
+
+  | Arm | Learned in range | 95 % interval | Ended 0.10 or more below peak | In-range accuracy at epoch 60, median (range) | Shifted accuracy at epoch 60, median (range) | Shifted minus in-range, median (range) |
+  |---|---|---|---|---|---|---|
+  | Exponential squash (A1, R-877) | 8 of 10 | 0.49–0.94 | 3 | 0.964 (0.740–0.986) | 0.928 (0.629–0.974) | −0.026 (−0.123 to −0.009) |
+  | Exponential squash with cosine decay | 10 of 10 | 0.72–1.00 | 0 | 0.980 (0.875–0.992) | 0.953 (0.808–0.975) | −0.024 (−0.067 to −0.012) |
+
+  - The rule passes on all three criteria.
+  - Seeds 5, 7 and 8, which lost accuracy in A1, end at 0.958, 0.987 and 0.992 in range. The trajectories differ from A1 from epoch 2, because the rate already differs there, so this is not the same fit with the late losses removed.
+  - Seed 9 is the weakest: peak 0.969 at epoch 10, a fall to 0.72 at epochs 24 and 25 (rate about 0.0065), then 0.82 to 0.90 to the end, which is 0.875 (0.094 below the peak, just under the 0.10 threshold). Seed 0 peaks at 0.986 at epoch 12, falls to 0.695 at epoch 25, is back at 0.845 at epoch 26 and ends at 0.954. Sudden losses still occur while the rate is high; under the decay the fits recover or stop falling as the rate shrinks.
+  - Every seed passes 0.8 in range at some epoch (first at epochs 6 to 22).
+- **Reading.** Exploratory; synthetic data only; one host; ten seeds, so the intervals of A1 and of the decay still overlap (0.49–0.94 and 0.72–1.00).
+  - The late losses of the exponential-squash head are an optimization effect of the constant learning rate, not a limit of the head: lowering the rate late in training keeps the accuracy the fits reach. The shifted gap does not change (median −0.026 and −0.024), so the decay stabilizes training and leaves the generalization to shifted positions as it was.
+  - The decay was tested only on MotifCaps. Whether it helps PGCaps, where the exponential squash appeared to hurt (R-881), was not tested.

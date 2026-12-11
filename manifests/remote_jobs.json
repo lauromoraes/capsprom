@@ -2817,6 +2817,25 @@
       "finished_at_utc": "2026-12-10T22:30:31Z",
       "exit_code": 0,
       "working_directory": "~/dprom/pgcaps_shift/repo-30a9c21"
+    },
+    {
+      "command": "a1d_launch.sh (sha256 c642dfc2...): a1d.py (20926391...) shift decay_rel_exp <seed> 60 for seeds 0-9, xargs -P10, OMP_NUM_THREADS=1",
+      "configuration": "none (scratch script; cosine learning-rate decay on A1's rel_exp arm)",
+      "exit_code_path": "/mnt/data/dprom/motif_spacing_c10/a1_decay/exit_code",
+      "job_id": "motif-a1-cosine-decay-bioserver04",
+      "launcher": "nohup_setsid",
+      "log_path": "/mnt/data/dprom/motif_spacing_c10/a1_decay_launch.log; per fit /mnt/data/dprom/motif_spacing_c10/a1_decay/decay_rel_exp_s<seed>.jsonl",
+      "notes": "Exploratory synthetic follow-up of A1 (R-877), owner approval 2026-12-11 in chat ('Trocar por decaimento', replacing the restart arm, whose rule would fire only in seed 2). Control: A1 rel_exp, reproduced exactly twice (R-877, R-881). Smoke: seed 0 epoch 1 identical to rel_exp. Launcher PID 1016460. Estimate about 2 h; research log R-906.",
+      "pid": 1016460,
+      "result_paths": [
+        "/mnt/data/dprom/motif_spacing_c10/a1_decay/"
+      ],
+      "finished_at_utc": "2026-12-11T15:23:17Z",
+      "exit_code": 0,
+      "server": "bioserver04",
+      "started_at_utc": "2026-12-11T12:39:56Z",
+      "status": "completed",
+      "working_directory": "/mnt/data/dprom/motif_spacing_c10/repo-aeb6cce"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
