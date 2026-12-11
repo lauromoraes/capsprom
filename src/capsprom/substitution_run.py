@@ -102,14 +102,20 @@ def fold_rows(root: Path, training_contract: Mapping[str, Any], dataset: str, fo
     """Validation sequences and labels of one inner fold, and the whole training partition."""
 
     from .canonical_neural import _read_fold_assignments
+    from .config import DataConfig
+    from .data.loading import read_dataset
     from .recon_global import materialized_files
 
     files = materialized_files(training_contract, root, dataset)
+    train_path = root / files["train_path"]
     assignments = _read_fold_assignments(root / files["fold_manifest"])
-    with (root / files["train_path"]).open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
-    valid = [r for r in rows if assignments[r["row_id"]] == fold]
-    return [r["sequence"] for r in valid], [int(r["label"]) for r in valid], [r["sequence"] for r in rows]
+    config = DataConfig(train_csv=train_path, test_csv=train_path, sequence_column="sequence", label_column="label",
+                        sequence_length=81, alphabet=("A", "C", "G", "T"), max_train_samples=None,
+                        max_test_samples=None, random_seed=0)  # fmt: skip
+    split = read_dataset(train_path, config, max_samples=None)  # the reader the inner fits used (ReconFit)
+    valid = [assignments[r] == fold for r in split.row_ids]
+    return ([x for x, v in zip(split.sequences, valid) if v], [int(y) for y, v in zip(split.labels, valid) if v],
+            list(split.sequences))
 
 
 @dataclass

@@ -19816,3 +19816,23 @@ The contract's pending list keeps only the bounded release.
 - **Unchanged.** No value of a named record in a tracked file, log, test, figure, or report (rules 1 and 2); nothing on a cloud or external service; `tests/test_regulondb_restricted.py`. `scripts/check_remote.sh` still sends the six local files to `bioserver04` only; its behaviour was not changed.
 - **Limitation.** The decision is the owner's statement. No agreement from CCG-UNAM is recorded, and owner actions 1 to 3 of the compliance note (agreement date, use of the controls, publication of aggregates) remain open.
 - **Changed files.** `AGENTS.md` (Required Validation) and rule 3 of `docs/regulondb_license_compliance.md`.
+
+## R-885 · 2026-12-11 · Substitution sensitivity (E11): dry check and CPU throughput on bioserver03
+
+- **Authorization.** The owner authorized "Autorizo a medição": a short probe on the bioserver03 CPU. It opened no gate and read no test file.
+- **Setup.** Commit 8b9af1c was extracted as an LF archive to `/mnt/nupeb/dprom/substitution_sensitivity_v2_probe`. The run folders' `outputs/` and `data/{interim,processed}` were linked read-only. The probe drove `substitution_run.run_job` directly, on one inner fold, through each model's own test-release loader, with `CUDA_VISIBLE_DEVICES=` and one thread per process under nice 10.
+- **Dry check (seed 13, fold 0, R=2).** G3 v3, G2a and G1 usual ran on cdbprom-anabaena-sp, and G1 Table 2 on cnnprom-ecoli-sigma70. All four loaded with every pin. Each reproduced its recorded fold MCC on the unperturbed pass, with `test_partitions_read` false.
+  - The probe found a bug: the fold reader parsed the materialized CSV directly, and that CSV has no `row_id` column. It now uses `read_dataset`, the reader the inner fits used (`ReconFit`).
+- **Throughput (G3, anabaena, R=10, 13:00-13:12Z).**
+
+  | Processes | Time per job | Aggregate scores/s |
+  |---|---|---|
+  | 4 | 138-149 s | ~8.6k |
+  | 8 | 199-218 s | ~11.7k |
+  | 12 | 266-330 s | ~12.8k |
+
+  - Each process used 0.8-0.9 GB of RAM. Each job wrote ~7.5 KB at R=10.
+  - The E9 A1 fits on the same host showed no visible slowdown in MLflow.
+  - In the dry check, G2a was ~2.1x and G1 ~4.6x faster than G3.
+- **Volume and estimate.** Stage 1a scores 98,402 training promoters, over 3 seeds and 3 models. At 8 processes that is ~9 h at R=10 and ~46 h at R=50. The ResourcesManager recommends 8 processes on bioserver03 alone.
+- **Monte Carlo SE.** The per-job maximum Monte Carlo SE was 0.005-0.008 for G3 on anabaena at R=10. It was 0.02-0.05 at R=2 across models, with the smallest datasets the noisiest.
