@@ -20126,3 +20126,41 @@ The contract's pending list keeps only the bounded release.
 - **Reading.** Exploratory; synthetic data only; one host; ten seeds, so the intervals of A1 and of the decay still overlap (0.49–0.94 and 0.72–1.00).
   - The late losses of the exponential-squash head are an optimization effect of the constant learning rate, not a limit of the head: lowering the rate late in training keeps the accuracy the fits reach. The shifted gap does not change (median −0.026 and −0.024), so the decay stabilizes training and leaves the generalization to shifted positions as it was.
   - The decay was tested only on MotifCaps. Whether it helps PGCaps, where the exponential squash appeared to hurt (R-881), was not tested.
+
+## R-907 · 2026-12-11 · Pose-agreement capsule network (PGCaps): relative pair binding in place of pairwise type agreement (C6) on the shifted design
+
+- **Question.** On the shifted PGCaps design (a 40-nt v5 block placed at offsets 10 to 16 of an 81-nt window for training, 25 to 31 for the shifted check), PG2v5m rejects shifted positives (R-880). Part of the cause is C6: a promoter is long only where two motif types vote for the same absolute TSS position t. Each type reaches t only within its motif centres (18.5 to 61.5) plus its offset Δ, so with spread offsets the two ranges overlap only in a narrow band of t. Test whether binding motif pairs by their distance, which does not change when the block moves, removes the dependence. Exploratory, synthetic data only; approved by the project owner in chat on 2026-12-10 ("Sim, escreva o script e rode o smoke"; "Sim, aceito o portão novo e prepare o lote") and 2026-12-11 ("Sim, testar correção").
+- **Arms.** All arms are PG2v5m with |Δ| ≤ 15 (15 tanh(40u/15)) and the exponential squash in the stem and motif layers, so only the step from motif capsules to promoter capsules differs:
+  - control: C6 as in v5.
+  - rel: C6 replaced by the pair strength s_b(q′) = c_b(q′) Σ_{a≠b} Σ_{d=0..40} c_a(q′ − d) softplus(w_ab(d)), with c the motif-capsule length and w a learned distance table (656 parameters). The pair votes, with the pose of type b at q′, for t = centre(q′) + Δ_b; promoter length is then normalised (C4) and squashed as before, and the class head is the max over t plus a linear unit.
+  - rel_flat: rel with w fixed at softplus(w) = 1.
+  - Fix round: rel_max and rel_max25 take the max over d of c_a(q′ − d) w_ab(d) instead of the sum, with d up to 40 and up to 25 motif positions.
+- **Gate (owner-approved change before any run, 2026-12-10).** The planned gate, the promoter length profile matching to 1e-6 under a shift of the input, cannot hold even in a correct model, because the Gaussian vote tails and the 41-position pair window reach the ends of the 44-position motif map. It was replaced by: two motifs d positions apart give the same pair strength wherever they sit (d = 0, 7, 23 and 40; deviation ≤ 1e-6). The fix round adds a second gate on 200 random sequences: pair strength at full-window positions shifted by k = 1, 2, 3 matches to 1e-6. The profile mismatch is reported without a threshold. Pass rule, as for the dilation study: median shifted MCC ≥ 0.5, median shifted-minus-in-range gap ≥ −0.15, and at least 7 of 10 seeds (4 of 5 in the fix round) with shifted MCC ≥ 0.5; secondary, median MCC ≥ 0.5 at 10 or more of the 14 fixed offsets 0 to 39.
+- **Run.** Code `30a9c21` (git archive) on bioserver02, Docker Python, one thread per fit, 8 in parallel, 60 epochs, `pgcaps_synthetic.train_fit` unchanged. First batch: `rel_pg.py` (SHA-256 `dfbeb7d1…`), launcher `rel_launch.sh` (`339ae7be…`), queued behind the dilation study; 30 fits (3 arms × seeds 0 to 9) from 2026-12-10 22:30:52Z to 2026-12-11 01:42:50Z (3 h 12 min), exit 0, no retries. A two-epoch smoke on bioserver04 passed the gate in every arm. Registry `pgcaps-relative-binding-bioserver02`. Outputs `~/dprom/pgcaps_shift/rel/` on bioserver02 (not committed).
+- **Result, first batch.**
+
+  | Arm | Learned (in-range MCC ≥ 0.5) | In-range MCC, median | Shifted MCC, median | Gap, median | Shifted MCC ≥ 0.5 | Offsets with median MCC ≥ 0.5 | TSS within 2 nt, in range / shifted |
+  |---|---|---|---|---|---|---|---|
+  | control | 3 of 10 | 0.45 | −0.05 | −0.40 | 0 of 10 | 1 of 14 | 0.92 / 0.00 |
+  | rel | 4 of 10 | 0.37 | −0.12 | −0.58 | 0 of 10 | 0 of 14 | 0.96 / 0.00 |
+  | rel_flat | 4 of 10 | 0.40 | 0.20 | −0.32 | 0 of 10 | 0 of 14 | 0.96 / 0.00 |
+
+  - The gate passed in every fit (0.0 before and after training).
+  - The distance tables of rel are peaked (maximum 2 to 4 times the mean), and the pair from type 0 to type 1 peaks at d = 31 to 32 in every seed read, not at the 21 to 25 positions of a 15 to 19 nt spacer.
+  - Wrong-spacer rejection, median: rel 0.52 in range and 0.67 shifted; rel_flat 0.31 and 0.70.
+  - The predicted TSS is right in range and never right when shifted: the argmax of the promoter profile stays at a fixed position.
+  - The control learned less than the |Δ| ≤ 15 arm of the R-880 fix batch (in-range MCC 0.37 to 0.78 over 5 seeds, with the Sabour squash); the comparison with the control of the dilation study, same model, is left to that readout.
+- **Diagnosis (fix-round smoke, bioserver02, one epoch per arm).** The sum over d gives positions near the left end of the motif map fewer partners, because the window is zero-padded there, and motif capsules on background sequence are never of length zero. Background pair strength therefore grows with absolute position: on 200 random sequences, the mean pair strength over the right half of the map is 2.89 times that over the left half before training and 2.81 after one epoch. The pair-distance gate did not catch this because it tested an isolated pair without background.
+  - Dividing the sum by the number of in-map partners removes the background trend but makes an isolated pair near the left end stronger than the same pair in the middle (pair-distance gate 0.33), so the mean-normalised arms (rel_mean, rel_mean25) were dropped before the batch.
+  - The max over d keeps the pair-distance gate at 0.0 and lowers the ratio to 1.08 (untrained) and 1.075 (after one epoch).
+- **Fix round.** `rel2_pg.py` (`86b352ff…`), launcher `rel2_launch.sh` (`6d2434db…`), rel_max and rel_max25 × seeds 0 to 4, compared with control and rel seeds 0 to 4 of the first batch (same code). Started 2026-12-11 12:14:58Z; registry `pgcaps-relative-binding-fix-bioserver02`; outputs `~/dprom/pgcaps_shift/rel2/`. Finished 13:37Z, exit 0 (about 1 h 22 min). Neither arm passed (medians over seeds 0 to 4):
+
+| Arm | In-range MCC | Shifted MCC | Gap | Shifted ≥ 0.5 | Sweep | TSS within 2 nt, in / shift | Wrong-spacer rejection, in / shift | Trained edge leak |
+|---|---|---|---|---|---|---|---|---|
+| control | 0.48 | 0.00 | −0.02 | 0/5 | 2/14 | 0.94 / 0.00 | 0.60 / 0.63 | – |
+| rel | 0.36 | −0.24 | −0.56 | 0/5 | 0/14 | 0.96 / 0.00 | 0.52 / 0.73 | – |
+| rel_max | 0.46 | −0.29 | −0.65 | 0/5 | 0/14 | 0.98 / 0.00 | 0.76 / 0.52 | 0.83–2.77 |
+| rel_max25 | 0.30 | 0.17 | −0.13 | 0/5 | 0/14 | 0.97 / 0.67 | 0.30 / 0.25 | 1.30–2.41 |
+
+The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut to 1.08 before training rose to 0.8–2.8 after training. rel_max learns the planted 0→1 spacing (peak d = 31–32) and still fails on shifted windows, like rel. rel_max25 is the only arm that places the TSS on shifted windows (0.67 within 2 nt) and meets the gap bound, but its reach of 25 is shorter than the planted spacing (its tables saturate at d = 25), so it barely rejects wrong spacers and its MCC stays low.
+- **Reading.** Relative pair binding, in either form, does not remove the shift dependence of PGCaps on this design. The leak through the pair window's edge is a cue training can recover, even when the untrained model hides it, so a translation gate on the untrained model is not enough; it must be rerun after training on realistic background. The one arm that generalises in position does so by not seeing the spacing, which trades the shift problem for the spacing problem. No further arm is proposed from this round.
