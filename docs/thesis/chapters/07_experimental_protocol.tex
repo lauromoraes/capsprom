@@ -271,7 +271,14 @@ before the search. The configurations of the tuned CapsProm were selected
 without the vote scaling and the class bias of
 Section~\ref{sec:models-capsprom} and are trained with them at twice the
 selected learning rate; no new search was run, so a configuration that would
-win under the final model may have been missed.
+win under the final model may have been missed. The parameter-matched CNN
+inherits the doubled rate without the vote scaling that came with it, so the
+comparison of Experiment~3 may disadvantage the CNN: its training stalled in 9
+of 1,800 inner-fold fits and 2 of 360 final fits, whereas CNNProm, at a fixed
+rate of 0.001, stalled in none of its 1,900 inner-fold fits. The confirmatory
+reading of Experiment~3 stands as declared; a rerun of the parameter-matched
+CNN at the selected rate would be reported only as an exploratory effect, and
+a fair rate for the CNN would need a search of its own.
 
 \begin{table}[htbp]
 \centering

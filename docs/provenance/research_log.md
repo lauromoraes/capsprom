@@ -20073,3 +20073,9 @@ The contract's pending list keeps only the bounded release.
 
 - **Approval.** The owner approved the contract in this session: "Aprovo o contrato G2a v2". `configs/capsprom_g2a_local_final_v2.yaml` now has status design_approved_execution_blocked and `owner_contract_approval: true`; SHA-256 `ac567fbbb707d82b6ebfc5f42c990e10ac17b0725c7bc0323584fb4625a264b5` (the R-897 draft hash is superseded by this one). Epoch selection, final fits and test evaluation stay closed until a release opens each gate.
 - **Next.** The shard and release files, drafted when E9 frees the bioserver03 GPU, each authorized apart. `tests/test_g2a_local_final_v2.py` now checks that only the approval gate is open. `make check-remote`: 1713 passed, 69 skipped, 1 failed, the known `test_pgcaps_synthetic::test_contract_matches_the_runner`.
+
+## R-902 · 2026-12-11 · Thesis chapter 7: the matched CNN's inherited learning rate
+
+- **Request.** The owner accepted review finding R49 ("Sim, aplique R49"): the training-recipe table of chapter 7 presented the parameter-matched CNN (G2a) taking the doubled learning rate of the tuned CapsProm as a neutral inheritance.
+- **Change.** One passage in `docs/thesis/chapters/07_experimental_protocol.tex`, after the paragraph on the selection without vote scaling: G2a inherits the x2 rate without the vote scaling that came with it (R-538, R-893), so Experiment 3 may disadvantage it. The passage gives the stall counts of R-893, G2a 9 of 1,800 inner-fold fits and 2 of 360 final fits, against none in the 1,900 inner-fold fits of CNNProm (G1) at a fixed 0.001. It also says the confirmatory reading of Experiment 3 stands, that a rerun at the selected rate would be exploratory only (R-897, R-901), and that a fair CNN rate would need its own search.
+- **Scope.** Text only; no number or reading changes. The thesis compiles with no undefined references.
