@@ -1,0 +1,441 @@
+# Release of configs/coding_reference_v1.yaml (review finding R40). It opens only descriptive_reading_enabled,
+# which stays false until the owner approves the contract and authorizes this release. Generated from the
+# training contracts, the EDA inputs table (R-862) and the plan states of the returned test predictions.
+release:
+  name: coding-reference-v1-release-v1
+  version: 1.0.0
+  status: drafted_awaiting_owner_authorization
+  drafted_on: '2026-12-11'
+  research_log: R-211, R-223, R-862
+scope:
+  contract_sha256: a21bdc7b6607ee93f274ec63c3e645d84a9a97073b09ac5349cc16e29f788220
+  code_commit: the commit that authorizes this release, named in the log
+  evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v2.yaml
+  evaluation_protocol_execution_sha256: 32d31d9f82d0b5c759c47041d73eb922b73cad74364f31170034b7a4bb784b94
+  output: outputs/coding_reference_v1
+  host: bioserver04 CPU, in a new run folder with the EDA builds and annotations and the returned predictions copied and checked by SHA-256
+  command: PYTHONPATH=src nice -n 10 <env python> scripts/run_coding_reference.py --release configs/coding_reference_v1_release_v1.yaml
+  return: coding_reference_report.json only (aggregates); covariate tables stay on the host
+  models:
+    tuned_capsprom:
+      orig:
+      - plan_state: outputs/remote_snapshots/capsprom_g3_local_final_v3/test_return/outputs/capsprom_g3_local_final_v3/test/plan_state.json
+        plan_state_sha256: 6064c62fae81d966699faf678c712724736fdc5343eae77407c948b18c79056b
+        predictions: outputs/remote_snapshots/capsprom_g3_local_final_v3/test_return/outputs/capsprom_g3_local_final_v3/test/predictions
+      recon:
+      - plan_state: outputs/remote_snapshots/capsprom_g3_local_final_v3/test_recon_return/capsprom_g3_local_final_v3/test_recon/plan_state.json
+        plan_state_sha256: 8f31fd1f1e977946effe87295a7e7d49935bfa8e27d1af78bd12cb056005a009
+        predictions: outputs/remote_snapshots/capsprom_g3_local_final_v3/test_recon_return/capsprom_g3_local_final_v3/test_recon/predictions
+    matched_cnn:
+      orig:
+      - plan_state: outputs/remote_snapshots/capsprom_g2a_local_final_v1/test_return/plan_state.json
+        plan_state_sha256: f462364b289d96f2fba0fe78ffe82985e741f280452fbd8c297a87fbdfc1e050
+        predictions: outputs/remote_snapshots/capsprom_g2a_local_final_v1/test_predictions_return/predictions
+      recon:
+      - plan_state: outputs/remote_snapshots/capsprom_g2a_local_final_v1/test_recon_return/capsprom_g2a_local_final_v1/test_recon/plan_state.json
+        plan_state_sha256: 64548ab9994a85aa53ae5e2d3ffecee9830a672ecb08b1176e67c58b0ca61064
+        predictions: outputs/remote_snapshots/capsprom_g2a_local_final_v1/test_recon_return/capsprom_g2a_local_final_v1/test_recon/predictions
+    cnnprom:
+      orig:
+      - plan_state: outputs/remote_snapshots/g1_local_v1/test_return/outputs/g1_local_v1/usual/test/plan_state.json
+        plan_state_sha256: 912eee4c179493be02988c35bdc728abbd045f52ad3a035f5d9233ef54dad34a
+        predictions: outputs/remote_snapshots/g1_local_v1/test_return/outputs/g1_local_v1/usual/test/predictions
+        datasets: &id001
+        - cdbprom-anabaena-sp.orig-common-v1
+        - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+        - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+        - cdbprom-corynebacterium-glutamicum.orig-common-v1
+        - cdbprom-helicobacter-pylori.orig-common-v1
+        - cdbprom-klebisiella-pneumoniae.orig-common-v1
+        - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+        - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+        - cdbprom-salmonella-typhimurium.orig-common-v1
+        - cdbprom-streptomyces-coelicolor.orig-common-v1
+        - cdbprom-synechocistis.orig-common-v1
+        - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+        - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+        - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+        - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+        - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+        - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+        - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+        - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+        - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+        - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+        - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+        - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+        - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+        - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+        - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+        - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+        - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+        - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+        - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+        - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+        - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+        - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+        - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+      - plan_state: outputs/remote_snapshots/g1_local_v1/test_return/outputs/g1_local_v1/table2_ecoli/test/plan_state.json
+        plan_state_sha256: 224e40bb3dd364ce821916a0253a1641bd70534f8e4fc44eddb82a0ba61fd0d4
+        predictions: outputs/remote_snapshots/g1_local_v1/test_return/outputs/g1_local_v1/table2_ecoli/test/predictions
+        datasets:
+        - cnnprom-ecoli-sigma70.orig-common-v1
+      - plan_state: outputs/remote_snapshots/g1_local_v1/test_return/outputs/g1_local_v1/table2_bacillus/test/plan_state.json
+        plan_state_sha256: 85daeb86f7339af6a0042da331fc27bac525082e4a5c72191599c887c867d314
+        predictions: outputs/remote_snapshots/g1_local_v1/test_return/outputs/g1_local_v1/table2_bacillus/test/predictions
+        datasets:
+        - cnnprom-bacillus-subtilis.orig-common-v1
+      recon:
+      - plan_state: outputs/remote_snapshots/g1_local_v1/test_recon_return/usual/test_recon/plan_state.json
+        plan_state_sha256: 209cc04171869a46e95dead20e142630d96d98279b65134d091f505f654d3750
+        predictions: outputs/remote_snapshots/g1_local_v1/test_recon_return/usual/test_recon/predictions
+        datasets: *id001
+      - plan_state: outputs/remote_snapshots/g1_local_v1/test_recon_return/table2_ecoli/test_recon/plan_state.json
+        plan_state_sha256: 337d1b9a377e857f25711512cc9d48851f443b3bb4426b92b602748bdb842281
+        predictions: outputs/remote_snapshots/g1_local_v1/test_recon_return/table2_ecoli/test_recon/predictions
+        datasets:
+        - cnnprom-ecoli-sigma70.orig-common-v1
+      - plan_state: outputs/remote_snapshots/g1_local_v1/test_recon_return/table2_bacillus/test_recon/plan_state.json
+        plan_state_sha256: 824c95e01ff7638ba4e69541c885c48a1ccfef47afd32484986ae91219369530
+        predictions: outputs/remote_snapshots/g1_local_v1/test_recon_return/table2_bacillus/test_recon/predictions
+        datasets:
+        - cnnprom-bacillus-subtilis.orig-common-v1
+    classical:
+      orig:
+      - plan_state: outputs/remote_snapshots/g0_local_grid_v2/test_return/plan_state.json
+        plan_state_sha256: 6ff0f3d97134e9d42233cf4a0e0d21966ab5976e12c9651b4aab9cb030a8f71a
+        predictions: outputs/remote_snapshots/g0_local_grid_v2/test_return/predictions
+      recon:
+      - plan_state: outputs/remote_snapshots/g0_local_grid_v2/test_recon_return/plan_state.json
+        plan_state_sha256: 87f924cb22fd414eca6aaa0f166ee954f018cfc13d5f9c7d38076adade597df4
+        predictions: outputs/remote_snapshots/g0_local_grid_v2/test_recon_return/predictions
+  datasets:
+  - dataset: cdbprom-anabaena-sp.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-anabaena_sp
+    orig_records_sha256: 49565c248c9a4355afe3b0478ddbe16fcff7f1a3f524ec70ecfb43943a168e58
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-anabaena_sp.recon-genomic-v3
+    recon_build_manifest_sha256: 95389882c5c9b96fbcd590a9b742afdc39868c25acb4dc2e27b3b0b0c2a4a1e9
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.gff.gz
+      sha256: 5d5d75fbc31935446356c3118983ed51045ff1d0b9eaa0e3ee5647cc05d3d3ef
+  - dataset: cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-bacillus_amyloliquefaciens
+    orig_records_sha256: 7be26d1f0d2de2061cef302eb3ba0c06384aa65ccd00622a9e10ac7a0fc0eae8
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-bacillus_amyloliquefaciens.recon-genomic-v3
+    recon_build_manifest_sha256: 7f697c118efbc4841e49e52df5964ba818dc1cf6616a71b1452f6e9dca730469
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cdbprom-bacillus-amyloliquefaciens/GCF_000221645.1_ASM22164v1_genomic.gff.gz
+      sha256: 27fcbd4d6f2aaff0cc1acfb9aa5600357cd2fb05edeec023aca5a4feed88044a
+  - dataset: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-chlamydophila_pneumoniae
+    orig_records_sha256: 97e7d9ab99505767352a5dc34f0ac42f5ae856c8251a5600905d2387356d4050
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3
+    recon_build_manifest_sha256: 4485e000a7e6c60bc7cbedb98df8fd3c9cf0727d75597ced19d0bd3336dc556d
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cdbprom-chlamydophila-pneumoniae/GCF_000008745.1_ASM874v1_genomic.gff.gz
+      sha256: d884b9156585fb6f9cce68cc2855fa4d12ee4e0b13a4fdb65cfccb67e943d9d3
+  - dataset: cdbprom-corynebacterium-glutamicum.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-corynebacterium_glutamicum
+    orig_records_sha256: ad1cf4c69523ebc84b64e335ec97f24e9aee86e64f8e9f9eefba9733e2bc8c59
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-corynebacterium_glutamicum.recon-genomic-v3
+    recon_build_manifest_sha256: 5f5ee651d57f6a80e6715f3569051ef6ea807a3dd1ef7c04628c1a14033378ba
+    annotations:
+    - path: data/acquired/reference_acquisition_v16/refseq-corynebacterium-glutamicum-atcc-13032-gff/GCF_000196335.1_ASM19633v1_genomic.gff.gz
+      sha256: 028d438ff7a156e201a6a5e2547504824dbf47bc946f9abbcc57ef6897d4f870
+  - dataset: cdbprom-helicobacter-pylori.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-helicobacter_pylori
+    orig_records_sha256: 4c40d344dd7aed4b26993dc581bddbdc43a70275161eaa1fd31daba66a08efde
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3
+    recon_build_manifest_sha256: 8e8f1fe36e475aa0c07c4589cbb1a9b470a3d4c3b46078c28c915e0282143f52
+    annotations:
+    - path: data/acquired/reference_acquisition_v16/refseq-helicobacter-pylori-26695-gff/GCF_000008525.1_ASM852v1_genomic.gff.gz
+      sha256: 6541a3aa5e4636fa58c31f339fbc603e2719620d24918f24881568c8adc0036b
+  - dataset: cdbprom-klebisiella-pneumoniae.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-klebisiella_pneumoniae
+    orig_records_sha256: a9bbc6985fa876fc797661d3d4f1b7e940842fe230a3a7e363aeae3b9477495a
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-klebisiella_pneumoniae.recon-genomic-v3
+    recon_build_manifest_sha256: f8777e2736a37c75ad900869e6fd3989a72a9128bffd0f610d5b35444a5d2265
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cdbprom-klebsiella-pneumoniae/GCF_000016305.1_ASM1630v1_genomic.gff.gz
+      sha256: d2b4bf27bc40e6451b23d85bff907064a9d20afb7b9cc7accfa4c18b84b62a12
+  - dataset: cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-mycrobacterium_tuberculosis
+    orig_records_sha256: 0c03381a28fa4def24c589b027635cbb23a1cf6ee34e2cd8d2dbd9db8d09edd7
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-mycrobacterium_tuberculosis.recon-genomic-v3
+    recon_build_manifest_sha256: 1cc3c0955bcc5846cf068f15063441c1c6768ef657343bdc8be63401d433338f
+    annotations:
+    - path: data/acquired/reference_acquisition_v16/refseq-mycobacterium-tuberculosis-h37rv-gff/GCF_000195955.2_ASM19595v2_genomic.gff.gz
+      sha256: fbd1a13d212e1d042059de7e44dfe5d7dbd96bcc71a53f2e5040ea0e50a4a2ed
+  - dataset: cdbprom-pseudonomas-aeruginosa.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-pseudonomas_aeruginosa
+    orig_records_sha256: bc01f67dd6169c3a9ac579d5a837b25cb0446bcedaeb8909439fffe460f5a471
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-pseudonomas_aeruginosa.recon-genomic-v3
+    recon_build_manifest_sha256: ccc9ce7990e44d25fc14acee0791dffe35a2694a61287d97c2998f3eca8acca5
+    annotations:
+    - path: data/acquired/reference_acquisition_v16/refseq-pseudomonas-aeruginosa-pa14-gff/GCF_000014625.1_ASM1462v1_genomic.gff.gz
+      sha256: a6ebd37c2e047cc80d5787b64972546ec8794e4842cd023a3e837718013e6dc3
+  - dataset: cdbprom-salmonella-typhimurium.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-salmonella_typhimurium
+    orig_records_sha256: 2dbb34f899c9b344413d2f47f6384fd0c8a3ca7b876e47e5d38e8bd5f69cbd7a
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3
+    recon_build_manifest_sha256: de378a7cc6a1e84eb424454d9bcd25c1518d09e2ff347f9e49c9140cd29ea65d
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cdbprom-salmonella-typhimurium/GCF_000210855.2_ASM21085v2_genomic.gff.gz
+      sha256: 1862317305c4a4cdf529b22ff1c86a6fd4b7c8e6416f4f110a56189e81975c89
+  - dataset: cdbprom-streptomyces-coelicolor.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-streptomyces_coelicolor
+    orig_records_sha256: d52ae0dd72adb73eab35ce8e60104992a9723d856b86ad8252821fdfa092c58b
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-streptomyces_coelicolor.recon-genomic-v3
+    recon_build_manifest_sha256: 77ba4d22a938bb9a37e617f18860da1021ccceb3586de79295aa666ef4f1045d
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cdbprom-streptomyces-coelicolor/GCF_000203835.1_ASM20383v1_genomic.gff.gz
+      sha256: 6d8404c3612106385c1d51728ba38abc4bbee622ffb2671b26590f1cf85b9035
+  - dataset: cdbprom-synechocistis.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cdbprom-prokaryotic-synechocistis
+    orig_records_sha256: 7ee6a232c76dc2f33162ba63a6f561c23236a014504c8bc9ed34f97d5375805b
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cdbprom-prokaryotic-synechocistis.recon-genomic-v3
+    recon_build_manifest_sha256: 816365a70e2d7809079bdaf4fe4aced5fe11a3d6bae869f00cab1da6b5b0b219
+    annotations:
+    - path: data/acquired/reference_acquisition_v16/refseq-synechocystis-pcc-6803-gff/GCF_000009725.1_ASM972v1_genomic.gff.gz
+      sha256: 8e220cc9a09d679470dc8036ed8004c4e51903a676316e8fb67a7fc2cb909687
+  - dataset: cnnprom-bacillus-subtilis.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cnnprom-prokaryotic-Bacillus
+    orig_records_sha256: 27bef4df80363afc8d1becaddfc5d2af2cb04ef1b3139cafae5a0501a5359580
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cnnprom-prokaryotic-Bacillus.recon-genomic-v3
+    recon_build_manifest_sha256: f6673ec1f381c5f77755891442fad44feabc68b6365876ddb108518d9a474b1d
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.gff.gz
+      sha256: a3e6d29c34ac0d4b7581e17902f9efc1d7737726ec3d5c1896d8ed40eaa0a881
+  - dataset: cnnprom-ecoli-sigma70.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v3/cnnprom-prokaryotic-Ecoli
+    orig_records_sha256: 5b565b9f76b771ad503f8e95db316531b30305d212c0fb12555f0879e2489b5d
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/cnnprom-prokaryotic-Ecoli.recon-genomic-v3
+    recon_build_manifest_sha256: 03397e9aa8b8149c3571d30ed4eac3f1b0fe8b073d4b14bff695383d0b82409b
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.gff.gz
+      sha256: afdf03dc1d06e423d874ee29d9e0df14f5d32baf893f4da9f93aa721eb5f495e
+    - path: data/acquired/reference_acquisition_v17/ncbi-ecoli-k12-nc000913-2-genbank-with-parts/NC_000913.2.gbwithparts.gb
+      sha256: 8eef83796ea371e09b6f689a478398c4040a23a8d5525c518ccc01cec80aa841
+  - dataset: ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-01-acinetobacter-baumannii-atcc-17978
+    orig_records_sha256: c394971410dacc6638fd455d00f59f0c9ce42aae23a2c5b3056f28e826eb5ab5
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3
+    recon_build_manifest_sha256: 167c9d5239be635bcc21b9c796783f540bd44d1ad4ad19117b5fb7727c9ecfdc
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-01-acinetobacter-baumannii-atcc-17978/GCF_000015425.1_ASM1542v1_genomic.gff.gz
+      sha256: e98c2b58722b251564cbafd2a93e0c4a0ddc6911e34a486c5203fba1680305b6
+  - dataset: ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-02-bradyrhizobium-japonicum-usda-110
+    orig_records_sha256: 07d81492dacb0d6159f9e549b4193bc825c31dfc41b80d7cac396a8b496e0141
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3
+    recon_build_manifest_sha256: bfa8895cc07732f8a7a349089a7fdb67f2e319438a4d63bdae59d3c8dbf27f54
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-02-bradyrhizobium-japonicum-usda-110/GCF_000011365.1_ASM1136v1_genomic.gff.gz
+      sha256: 4da5aeb88705000cc6854398d7fb00e143ba647b9907b704ca28669d4bbbd257
+  - dataset: ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-03-burkholderia-cenocepacia-j2315
+    orig_records_sha256: 85d3a18be62b61a1196ffd5a7ed4f53d0e533c41366a1ed70694473f3f447861
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-03-burkholderia-cenocepacia-j2315.recon-genomic-v3
+    recon_build_manifest_sha256: bdad23f6854b0b82b159d7407584449ec66f73052872ae427e03e37f955853b0
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-03-burkholderia-cenocepacia-j2315/GCF_000009485.1_ASM948v1_genomic.gff.gz
+      sha256: 8641ca83227977d28e456ebcb474278d3dd4b19f742732598b456d4b269e44cf
+  - dataset: ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-04-campylobacter-jejuni-rm1221
+    orig_records_sha256: afc97d8e60e079c4a8ba2bf93c5a0f82f8d4a255df534bdf44489c168f7caeb9
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-04-campylobacter-jejuni-rm1221.recon-genomic-v3
+    recon_build_manifest_sha256: d9d2cd8bcd2c00afe8618774dcf3db54597e448da9f3be423a3236a0e4aac6d4
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-04-campylobacter-jejuni-rm1221/GCF_000011865.1_ASM1186v1_genomic.gff.gz
+      sha256: 667bcee52fed5be277f8313a1fd82f3b18fbff9b4ac8a84de8664c3236093468
+  - dataset: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116
+    orig_records_sha256: 776c527b47752d400143074a4971f21d173f584555ff945b203f944ca2862143
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.recon-genomic-v3
+    recon_build_manifest_sha256: 87061d0879a4c6b5eeea82845794b2fade0c2ca288e6e21350af2e5c1937987c
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-05-campylobacter-jejuni-81116/GCF_000017905.1_ASM1790v1_genomic.gff.gz
+      sha256: be1bb4268883128ee96a9ebef5b367bdb455ade09ad4f037388f4d7b11ef7d9f
+  - dataset: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176
+    orig_records_sha256: 79d83640e813c6e9b5cf625c29134abaa7bda8a4a743a4b25d3d48e2bd0dc588
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.recon-genomic-v3
+    recon_build_manifest_sha256: 058e93b24a3ae99ac6fbdf99d1553f411483496e032c4e025aa22b5c9adb8196
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-06-campylobacter-jejuni-81-176/GCF_000015525.1_ASM1552v1_genomic.gff.gz
+      sha256: e44e8e7699195f4757db2250daf0ac446087d20bb619a7215547c5d474c3a462
+  - dataset: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168
+    orig_records_sha256: 18b6da0a402bcc7492e19984f0973dcf6e9cd40dbc84cf194a79d77196c7094f
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.recon-genomic-v3
+    recon_build_manifest_sha256: 6fc619c58d03e68c03f45759fb29714c86eff5f29465de4a1ca7436a74ba1f97
+    annotations:
+    - path: data/acquired/reference_acquisition_v12/refseq-campylobacter-jejuni-nctc11168/GCF_000009085.1_ASM908v1_genomic.gff.gz
+      sha256: 592fae15135b0ca61d29b40c06f21fcc0f16bb1e37dbb85da78ecb6760b8a7e1
+  - dataset: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129
+    orig_records_sha256: a91179cf6476820adcb65fcf3f44a8157b08451ebcb08a82f54913bd24347c8c
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.recon-genomic-v3
+    recon_build_manifest_sha256: f3a3967966fa2629d41d6ff784bb5b6748952b99b398803d77b2d0166f42ba98
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-08-corynebacterium-diphtheriae-nctc-13129/GCF_000195815.1_ASM19581v1_genomic.gff.gz
+      sha256: a9423401010bb7798a1cbe3be67a43b30e1c6ed30beff5e2a0bd4d47822670b8
+  - dataset: ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+    analysis_scope: sensitivity
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-09-corynebacterium-glutamicum-atcc-13032
+    orig_records_sha256: ed62976d64852a77c215b0c47842eb8acf861df55326d99b325cfa9d6b0c69fb
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-09-corynebacterium-glutamicum-atcc-13032.recon-genomic-v3
+    recon_build_manifest_sha256: 26620304e4cc5dc7e68d6ad36ab62d28a6882d64e967bd753bff28c08e4eb886
+    annotations:
+    - path: data/acquired/reference_acquisition_v16/refseq-corynebacterium-glutamicum-atcc-13032-gff/GCF_000196335.1_ASM19633v1_genomic.gff.gz
+      sha256: 028d438ff7a156e201a6a5e2547504824dbf47bc946f9abbcc57ef6897d4f870
+  - dataset: ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+    analysis_scope: sensitivity
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-10-escherichia-coli-k-12-mg1655
+    orig_records_sha256: d3e82eabca40ebf7dd0722a460e12722eb4f17916a515cfce614bfc672ea9400
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3
+    recon_build_manifest_sha256: e273662d13386716948d632fdf1348f0f7a27735f5a1aa1969d6137a0265e40b
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cnnprom-ecoli-k12/GCF_000005845.2_ASM584v2_genomic.gff.gz
+      sha256: afdf03dc1d06e423d874ee29d9e0df14f5d32baf893f4da9f93aa721eb5f495e
+  - dataset: ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-11-haloferax-volcanii-ds2
+    orig_records_sha256: 41f35649eb4aa2310f964bf04fe47ff2ee52303f1f3e17aca22fe44cdd79d593
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3
+    recon_build_manifest_sha256: 53eb53e0433f038601e3ddfe9b0c6dba17b2277d88613c76812c2c7f1ef6ea2f
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-11-haloferax-volcanii-ds2/GCF_000025685.1_ASM2568v1_genomic.gff.gz
+      sha256: c9f8b0fa5910361e0fe0bb045dd4a3e92358600800d14f5908546fb171ce5474
+  - dataset: ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+    analysis_scope: sensitivity
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-12-helicobacter-pylori-26695
+    orig_records_sha256: 7d6ec6211acdcc7edcb9128704daaea1963d8cb00f28cf37f90735a85fcb6dff
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-12-helicobacter-pylori-26695.recon-genomic-v3
+    recon_build_manifest_sha256: 3970e8dd74ec2952132684f662e7a1230b081211373312bb1f60e385c78d8fec
+    annotations:
+    - path: data/acquired/reference_acquisition_v16/refseq-helicobacter-pylori-26695-gff/GCF_000008525.1_ASM852v1_genomic.gff.gz
+      sha256: 6541a3aa5e4636fa58c31f339fbc603e2719620d24918f24881568c8adc0036b
+  - dataset: ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+    analysis_scope: sensitivity
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-13-nostoc-sp-pcc-7120
+    orig_records_sha256: 24c1676553d5086511f674ef997e338f7f0e9b4b9299d4622a74769142f43f94
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-13-nostoc-sp-pcc-7120.recon-genomic-v3
+    recon_build_manifest_sha256: 6e71003e3de3412d04c6a2164dba440b97f724e2d347ee7926bad82c4fea7909
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cdbprom-anabaena-sp/GCF_000009705.1_ASM970v1_genomic.gff.gz
+      sha256: 5d5d75fbc31935446356c3118983ed51045ff1d0b9eaa0e3ee5647cc05d3d3ef
+  - dataset: ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-14-paenibacillus-riograndensis-sbr5
+    orig_records_sha256: 54d3ed46c38a532728aa312d01279d29a295ec2305fc6dcd77b108009e24fcaf
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-14-paenibacillus-riograndensis-sbr5.recon-genomic-v3
+    recon_build_manifest_sha256: 110b932803666622d32e63079a0aac1ecdd7a2f345ea25f2969bc1403f04fe61
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-14-paenibacillus-riograndensis-sbr5/GCF_000981585.1_SBR5_T__genomic.gff.gz
+      sha256: 62dc6798f088834918c78d15ac98c7a3b1ae4a1091baaa1f6f292b141a9f89a4
+  - dataset: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-15-pseudomonas-putida-kt2440
+    orig_records_sha256: 5af0831f8ad68450b8beb381615956a886a0328641c359f68a874fcc3940a9a2
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3
+    recon_build_manifest_sha256: e2e4778dda583bd9cf5ac674445ecd76ae337cb68cbea11ebbb70f7d3cdfb815
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-15-pseudomonas-putida-kt2440/GCF_000007565.1_ASM756v1_genomic.gff.gz
+      sha256: 4e06a46c9866e1fa6bcc7472c40628d57b221a2c351a3820f8bb2f3b95a4aed3
+  - dataset: ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+    analysis_scope: sensitivity
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-16-shigella-flexneri-5a-m90t
+    orig_records_sha256: 740649657dfc7501bb95547f7c881c042f9fc9daf98b1191878424e4756fa159
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-16-shigella-flexneri-5a-m90t.recon-genomic-v3
+    recon_build_manifest_sha256: f13e56c55e125d653202ea34878ff80bf537371a294cc8f158046c99e04f24bf
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-16-shigella-flexneri-5a-m90t/GCF_004799585.1_ASM479958v1_genomic.gff.gz
+      sha256: 3b333f78cfa69b24c43c879757c43e9afdc930824141076db0dcd701ae30c930
+  - dataset: ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-17-sinorhizobium-meliloti-1021
+    orig_records_sha256: ef21c70e4f05319c3fb3fe349edfd30dd3107a3a036c4749a793435225125bb2
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-17-sinorhizobium-meliloti-1021.recon-genomic-v3
+    recon_build_manifest_sha256: 60fd1ea8c104509e5db9f9f406c89ea43afa7d90ce71eee4367b2e179e0003a4
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-17-sinorhizobium-meliloti-1021/GCF_000006965.1_ASM696v1_genomic.gff.gz
+      sha256: c7aa91ff6f1e2439dd4275c93b6cca4a655aad34b63cd5be08141d32f1020dbc
+  - dataset: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2
+    orig_records_sha256: b8a98452b6408120c02b34df689f678cd8599fe2f6a41c6e8e13098b9e27fe8b
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.recon-genomic-v3
+    recon_build_manifest_sha256: 82ae10099efb527971c8bacd3c0a1bc863774685c09e7986b694c36a1f370165
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-18-staphylococcus-aureus-mw2/GCF_000011265.1_ASM1126v1_genomic.gff.gz
+      sha256: b495aa0eaeb8919aad1148c3bae971c7892a19b3c8f4b2cc51214c6c1dfd0ba5
+  - dataset: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-19-staphylococcus-epidermidis-atcc-12228
+    orig_records_sha256: 54ad2e0543af11761370bea4ac2a52862e418f003e60189356e66f38e715be2f
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3
+    recon_build_manifest_sha256: e61d7d80f2452b84936660c7053b184f0a5bf5f7f3d9c5c9c68956eff8f51838
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-19-staphylococcus-epidermidis-atcc-12228/GCF_000007645.1_ASM764v1_genomic.gff.gz
+      sha256: 19c9e969ccfe29cd091ff200ef9cd926bbe1e100b0d481c1b35777ac3b0c2562
+  - dataset: ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-20-synechococcus-elongatus-pcc-7942
+    orig_records_sha256: 94d380cd7221bb685ceb71d0ef64e09dceb0fc3be465b8205ba69a8f53999e6f
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3
+    recon_build_manifest_sha256: e12327c8a93811e393bbaf16a2b23b388eb7999a4b0018b13d95c3689743d746
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-20-synechococcus-elongatus-pcc-7942/GCF_000012525.1_ASM1252v1_genomic.gff.gz
+      sha256: eb26d58bcd1f1448d16c5c2566e405edd559d198e79e33831fc945c559382c40
+  - dataset: ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-21-thermococcus-kodakarensis-kod1
+    orig_records_sha256: b595926f73d69a3bcb078cf2ad31b3b2209b3ff878b8c4625c5cbbc79a1f9964
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-21-thermococcus-kodakarensis-kod1.recon-genomic-v3
+    recon_build_manifest_sha256: 4bbb7b7dfa37d2f52eaba608d3e4e6e1584228b8face244a0cae83bf588b31b1
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-21-thermococcus-kodakarensis-kod1/GCF_000009965.1_ASM996v1_genomic.gff.gz
+      sha256: 9ca014e96473316dcea1747c7a88a40bf81bf7d098104e780d1629ef8bc9ef6e
+  - dataset: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+    analysis_scope: primary
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-22-xanthomonas-campestris-pv-campestris-b100
+    orig_records_sha256: cd6a52cf176333198c295f064408fdffd60c5d46b25dffb23e35274a547e381a
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.recon-genomic-v3
+    recon_build_manifest_sha256: 54f58d548f712b88c97e0a709aa756a2c016a7b496e480769fb415249a2cda8c
+    annotations:
+    - path: data/acquired/reference_acquisition_v15/ipro-mp-22-xanthomonas-campestris-b100/GCF_000070605.1_ASM7060v1_genomic.gff.gz
+      sha256: bf4a583f772172bdfbeb1b285e4557f1a53697e7b1023e50d4e80a7f4ed69294
+  - dataset: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+    analysis_scope: sensitivity
+    orig_build: data/processed/assembled_datasets/grouped_domain_window_v6/ipro-mp-23-bacillus-subtilis-subsp-subtilis-168
+    orig_records_sha256: 52fddbf24ed5715a3957b27fe6479f596986208dd174b2481236afaad5d2dc4b
+    recon_build: data/processed/assembled_datasets/recon_genomic_v3_build_v3/ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.recon-genomic-v3
+    recon_build_manifest_sha256: 5f8fa278fb4a17678ea6a83e4decef5d23e82fc25382fadcd23b6cd47b54cd8e
+    annotations:
+    - path: data/acquired/reference_acquisition_v10/cnnprom-bacillus-subtilis-168/GCF_000009045.1_ASM904v1_genomic.gff.gz
+      sha256: a3e6d29c34ac0d4b7581e17902f9efc1d7737726ec3d5c1896d8ed40eaa0a881
+execution_gates:
+  owner_contract_approval: false
+  descriptive_reading_enabled: false

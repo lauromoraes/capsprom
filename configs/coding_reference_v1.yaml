@@ -1,0 +1,65 @@
+# Coding-fraction reference and coding strata of the local final models (review finding R40).
+# Thesis chapter 7 promises "a coding-fraction reference and coding and non-coding strata reported
+# beside every model"; chapter 8 has neither. The rules were fixed before any test result in
+# specs/negative_control_protocol_v2.md section 6 (R-211, R-223); capsprom.g3_test_descriptive
+# implements them for G3 v1, whose release never ran. This contract applies the same rules to the
+# final models of G3 refit v3, G2a, G1 and G0 on both test panels. It trains and scores nothing:
+# it reads the row predictions the authorized test releases returned. Nothing runs until the owner
+# approves this contract and authorizes a release that opens its gate.
+contract:
+  name: coding-reference-v1
+  version: 0.1.0
+  status: drafted_awaiting_owner_approval
+  drafted_on: '2026-12-11'
+  requested_by: project_owner ("Sim, construa", 2026-12-11, after the thesis review handed over R40)
+  research_log: R-211, R-223, R-862
+  specification: specs/negative_control_protocol_v2.md
+  specification_sha256: 20b31a073834ff1f167d3e847152a59af4e015dbad2a09d00302a3336f5c31e7
+  code: capsprom.coding_reference, scripts/run_coding_reference.py
+  confirmatory_use_enabled: false
+
+data:
+  orig_training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  orig_training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  recon_training_contract: configs/prokaryotic_recon_training_v1.yaml
+  recon_training_contract_sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  datasets: all 36 of the orig training contract, each with its recon identity (30 primary, 6 sensitivity reported apart)
+  annotations: per dataset, the RefSeq GFF3 (else GenBank) files that the eligible-scope EDA resolved and hashed (R-862, configs/eda_eligible_scope_v1.yaml annotation_rule)
+  test_partitions_read: only the returned row predictions and the labels, groups and coordinates of the test rows
+
+models:  # the row predictions of each authorized test release, every file checked against its plan state
+  tuned_capsprom: G3 refit v3 (configs/capsprom_g3_local_final_v3.yaml), strategies A and C, 10 seeds
+  matched_cnn: G2a (configs/capsprom_g2a_local_final_v1.yaml), strategies A and C, 10 seeds
+  cnnprom: G1, usual settings on 34 datasets and the Table 2 settings on their two, as in Experiment 2, strategies A and C, 10 seeds
+  classical: G0 grid v2 (logistic regression and XGBoost), its seeds
+
+rules:  # specs/negative_control_protocol_v2.md section 6; capsprom.g3_test_descriptive
+  coding_locus: at least 41 of the 81 bases in a merged CDS on either strand
+  record_stratum: coding when every locus is coding, non-coding when none is, mixed otherwise
+  covariates: CDS-only, the mean CDS base fraction over the record's loci; GC-only, the GC fraction of its sequence
+  loci: >-
+    orig panel, the loci of the orig build; recon panel, the positives' orig-build loci and each
+    genomic control's own window from the recon build's pair ledger
+  references: >-
+    one-feature logistic regressions with intercept and no penalty, fitted on the train:0 to
+    train:4 partitions of the panel's own build (orig build for the orig panel, recon build for
+    the recon panel), decided positive only above 0.5
+  outputs: >-
+    per model, panel and dataset, on the whole panel and on the coding, non-coding and mixed
+    strata: MCC with the homology-group interval of protocol v6 and AUROC of each member (seed
+    median and per seed) and of both references, and the paired margin of each member's seed
+    median over each reference; intragenic and intergenic positives each against all negatives,
+    AUROC and recall only; the intragenic fraction of positives; medians over datasets by
+    analysis scope and source family
+  minimum: a stratum or subset with fewer than 30 positives or 30 negatives gets counts only
+  status_of_results: descriptive; outside every Holm family; no p-value; never used for model, feature or threshold selection
+
+execution:
+  host: bioserver04 CPU (owner decision 2026-12-05); RegulonDB rows may be on any project server (R-884)
+  inputs_on_host: the builds and annotations of the eligible-scope EDA run folder (/mnt/data/dprom/eda_eligible_scope_v1/repo-4d27100, verified by SHA-256 in R-862) and the returned test predictions, copied and checked
+  returned: the report JSON only (aggregates, no record identifiers); the covariate tables stay on the host
+  cost: minutes of one CPU core
+
+execution_gates:
+  owner_contract_approval: false
+  descriptive_reading_enabled: false
