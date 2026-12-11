@@ -77,10 +77,11 @@ def test_the_contract_refuses_a_second_change_and_an_unknown_arm():
         g3_final.training_adjust(contract)
 
 
+@pytest.mark.parametrize("version", ["v1", "v2"])  # v2 moves the arms to bioserver03
 @pytest.mark.parametrize("key", ARMS)
 @pytest.mark.parametrize("stage_name, gate", [("epochs", "epoch_selection_enabled"), ("final", "final_fits_enabled")])
-def test_each_release_targets_its_contract_and_opens_its_gate_alone(key, stage_name, gate):
-    release_path = ROOT / f"configs/capsprom_g3_token_ablation_{key}_v1_{stage_name}_release_v1.yaml"
+def test_each_release_targets_its_contract_and_opens_its_gate_alone(key, stage_name, gate, version):
+    release_path = ROOT / f"configs/capsprom_g3_token_ablation_{key}_v1_{stage_name}_release_{version}.yaml"
     release = _load(release_path)
     assert release["scope"]["final_contract_sha256"] == g3_final.sha256_file(_contract(key))
     assert release["release"]["status"] == "authorized"  # R-867
