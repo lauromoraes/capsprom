@@ -19892,3 +19892,9 @@ The contract's pending list keeps only the bounded release.
   - matrix rows for primary-capsule lengths (level 1) and the capsule vote decomposition (level 2), with comparisons across models only at layers of equal depth;
   - the routing perturbation test only where the model's own coupling diagnostic departs from uniform, by a departure fixed in the contract before the diagnostic is read.
 - **State.** No other spec, contract, gate or run changed. Specs that cite version 1 keep citing it until the approval.
+
+## R-891 · 2026-12-11 · Explainability protocol version 2 approved
+
+- **Decision (project owner, 2026-12-11, "Aprovo o v2").** The text of `specs/explainability_protocol_v2.md` (R-890) is approved. It governs every explainability reading whose contract is drafted from 2026-12-11 on, starting with the XA1 and XA2 contracts. Version 1 (`specs/explainability_protocol.md`, `8f590e15…`) stays unchanged as the record.
+- **Not changed.** Contract E11 v2 and the specs that cite version 1 (`specs/substitution_sensitivity_protocol.md`, `specs/capsprom_canonical_experiment.md`) are not edited. Their next versions cite version 2.
+- **State.** No contract, gate or run changed.

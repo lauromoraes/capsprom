@@ -2,10 +2,10 @@
 
 Status: drafted 2026-12-11 by the Explainability session. The owner decided on 2026-12-11 to
 turn section 6 of `specs/capsule_internals_and_attribution_proposal.md` into a new protocol
-version ("Sim, redija o v2", R-890). This text needs the owner's approval before it governs.
-It supersedes `specs/explainability_protocol.md` (version 1, sha256
+version ("Sim, redija o v2", R-890) and approved this text on 2026-12-11 ("Aprovo o v2",
+R-891). It supersedes `specs/explainability_protocol.md` (version 1, sha256
 `8f590e15062c71fe3f8306023d008d0464e475abc09c73de6951182068d0ebfe`) for every reading
-whose contract is drafted after that approval. Version 1 stays unchanged as the record.
+whose contract is drafted from 2026-12-11 on. Version 1 stays unchanged as the record.
 
 Changes from version 1:
 1. one-hot gradient correction;
