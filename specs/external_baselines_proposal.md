@@ -196,10 +196,15 @@ version, whether a negative stays in its positive's fold, homology reduction.
 ### 8.4 iPromoter-CLA (not proposed)
 
 *Comput. Methods Programs Biomed.* 226:107087 (2022), DOI 10.1016/j.cmpb.2022.107087,
-PMID 36099675. Paywalled; only the abstract was read (three convolutions, a convolutional
-capsule layer and class capsules, a BiLSTM, self-attention; 86% cross-validation accuracy).
-No code repository was found. A reimplementation could not be checked against the original,
-so it stays related work unless the full text is obtained.
+PMID 36099675. Full text read on 2026-12-11 (literature check, commit 81c35b0d; owner-approved
+update). One-hot 81 x 4 input, three 1-D convolutions, 1-D primary capsules and digit capsules
+with dynamic routing, then a BiLSTM (32) and self-attention (32); a two-layer predictor (its
+section 2.2, Fig. 2). Cross-entropy loss and Adam, no decoder (section 2.3); no reverse-complement
+handling. First layer: accuracy 0.86 and MCC 0.7211 in 5-fold cross-validation on the
+iPSW(2L)-PseKNC benchmark (CD-HIT 0.85), with no independent test (sections 2.1, 3.1). The
+article gives no code or data availability statement, and no public code was found (checked
+2026-12-11). A reimplementation could not be checked against the original, so it stays related
+work.
 
 ### 8.5 Promotech (not proposed)
 

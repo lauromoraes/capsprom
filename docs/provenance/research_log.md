@@ -20184,3 +20184,8 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
   - the pilot workflow and an empty pilot label sheet.
 - **Checks.** No personal data, credentials or tokens; the request URLs carry no contact address.
 - **State.** Screening stopped before the owner's pilot labels; no record has been screened yet. No method, contract or run changed.
+
+## R-910 · 2026-12-11 · External baselines spec: iPromoter-CLA section updated from the full text
+
+- **Approval.** The owner approved the update in this session ("Aprovo"), proposed by the literature check after reading the full text (`literature/pdfs/zhang2022_ipromotercla.pdf`, not in git; details in `docs/literature_pending.md`, commit 81c35b0d).
+- **Change.** `specs/external_baselines_proposal.md` section 8.4: the abstract-only description is replaced by the confirmed architecture (three 1-D convolutions, primary and digit capsules with dynamic routing, BiLSTM, self-attention; cross-entropy, Adam, no decoder, no reverse-complement handling), the reported first-layer result (5-fold CV, MCC 0.7211, no independent test) and the absence of code or data availability. The decision is unchanged: related work only, not an external baseline (M-2, R-805).
