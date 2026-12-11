@@ -19794,3 +19794,17 @@ The contract's pending list keeps only the bounded release.
   - Declared later stages: 2, the other seven seeds on a GPU; 3, the chosen classical baseline with k-mers recomputed; 4, window lengths 3 and 12; 5, mutagenesis on non-promoters; 6, uniform composition; 7, arrangement (the −35 block shifted by −4, −2, +2, +4 nt and swapped with the −10 block); 8, PGCaps, optional, once a 36-dataset version exists under its own contract.
   - Every gate closed. No profile selects anything; test profiles never inform model design.
 - **Updated.** The protocol spec's status points to v2. The roadmap (status table and Phase 5) and the E11 row of `specs/modeling_methodology.md` now name v2. Next: the perturber with tests, then the stage 1a release for the owner.
+
+## R-883 · 2026-12-11 · Substitution sensitivity (E11): perturber and stage driver implemented
+
+- **Core** (`src/capsprom/substitution.py`), model-agnostic. Every function takes a scorer: a list of 81-nt sequences in, the model's own promoter scores out.
+  - Window substitution with full windows only and draws from the dataset's training composition. Each draw is seeded from the contract's seed key, so repetition prefixes coincide.
+  - The relative and absolute drops, the Monte Carlo SE and the repetition rule.
+  - Per-base profiles with coverage, regional summaries over the starts that overlap a region by at least half the window, and the two diagnostic flags.
+  - Single-base in-silico mutagenesis with mean and max positional summaries.
+- **Driver** (`src/capsprom/substitution_run.py`, `scripts/run_substitution_sensitivity.py`). Each model is read through the loader of its own authorized test release, which pins the contract, plan, checkpoints and panels: `g3_test` for G3 v3 and G2a, `g1_test` for G1 with the Table 2 sources on their datasets. Each checkpoint is checked by hash.
+  - The unperturbed pass is checked before any perturbation. In stage 1a the fold MCC must match the recorded `best_validation_mcc`; in stage 1b the test scores must match the stored predictions, within tolerances the release sets.
+  - Stage 1a reads no test file. Jobs are resumable, with the plan state written atomically and one `profile.npz` per job.
+  - A release must open the stage's gate alone (`check_release`). The arrangement stage (7) and the later stages are not implemented; they come with their releases.
+- **Tests.** `tests/test_substitution.py` and `tests/test_substitution_run.py` use a fake motif model: the peak falls at the motif, draws are reproducible, the repetition rule and region starts behave as declared, the unperturbed checks stop a job, stage 1a reads no test file, and a closed gate is refused. `make check-remote`: all pass except the known `test_pgcaps_synthetic::test_contract_matches_the_runner`.
+- **Next.** A dry check on the host against the real checkpoints: load every source and run the unperturbed pass of one fold per model. Then the stage 1a release for the owner, with the host from the ResourcesManager.
