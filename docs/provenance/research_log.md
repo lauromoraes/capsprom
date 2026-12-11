@@ -19958,3 +19958,22 @@ The contract's pending list keeps only the bounded release.
   - `configs/corrected_attribution_xa2_v1.yaml`.
   Both are now `approved_execution_blocked`, with every gate closed. Their hashes are fixed from this commit on; any change makes a v2.
 - **Next.** The Explainability session writes the code, after confirming with the owner, and the CodeSteward reviews it. Then the Experiments session runs a dry check and a cost measurement on the host and drafts the releases, each needing the owner's authorization: XA1; XA2 calibration; XA2 test maps.
+
+## R-895 · 2026-12-11 · Explainability (XA1, XA2): stage code implemented for review
+
+- **Request (project owner, 2026-12-11, "Sim, escreva").** Write the code of the approved XA1 and XA2 contracts (R-894) for the CodeSteward to review. The Experiments session keeps the releases, the dry check and the cost measurement.
+- **Code.**
+  - `src/capsprom/xa1_internals.py`: the contracts' seed rule; the dinucleotide shuffle (Altschul-Erickson); the receptive fields of conv chains; the pair S and pair P unit maps (G3 stem and primary-capsule lengths; G2a layers 1 and 2, with layer 2 grouped by `primary_dim` in the G3 reshape order); maximum windows inside the sequence; C2-derived thresholds; PFM, PPM and IC; best ungapped alignment; stability against the C1 null; the logo subset rule.
+  - `src/capsprom/xa2_attribution.py`: integrated gradients with the per-position one-hot correction and completeness; the G3 vote decomposition, which adds to the positive capsule length with the bias projection; the per-base spread; the cascade layers and reinitialization; the 4.D agreement; the step rule.
+  - `src/capsprom/xa_run.py` and `scripts/run_explainability.py`: stages `xa1`, `xa2-calibration` and `xa2-test`. They reuse the E11 source loaders and checkpoint hash checks and run the unperturbed checks of the contracts. A release must open its gate alone. Jobs are resumable, one MLflow run per job and shard. Per-sequence arrays go under `host_only/`. There are three readouts.
+- **Choices the contracts leave open, made in code and sent to the Experiments session.**
+  - The vote profile is spread evenly over each primary capsule's receptive field.
+  - Thresholds use each sequence's maximum response.
+  - A constant PPM column contributes correlation 0.
+  - A unit's median IC is taken over the unit and its matched counterparts.
+  - The sanity check uses 128 IG steps and reports the median per-sequence Spearman.
+  - The completeness of the zero baseline is reported; it is not expected to vanish under the correction.
+  - The G2a group size is read from the rebuilt engine config.
+  - SVG logos are not drawn by this code: the readout lists the subset and MakeFigs draws it.
+- **Tests.** `tests/test_xa_explainability.py`, on small synthetic CapsProm and CNN models: 17 pass on bioserver04. `make check-remote` passes except the known `test_pgcaps_synthetic::test_contract_matches_the_runner`.
+- **State.** No contract, gate or run changed. Next: CodeSteward review, then the Experiments session's dry check against the real checkpoints.
