@@ -19944,6 +19944,10 @@ The contract's pending list keeps only the bounded release.
   - Synechococcus seed 173 fold 2 is not partial but a dead network: a constant output (score 0.334, the class prior, AUC 0.50).
   - This corrects the earlier reading: the ceiling is mostly asymptotic, not exact ties. The two constant-output final collapses fit the stall pattern, judged from their score medians and SDs; their checkpoints were not opened.
   - Diagnostic only. For E11, these checkpoints are expected to give near-flat profiles; the readout reports them, through the flags and the unperturbed MCC, and excludes nothing.
+- **G1 for comparison (same side conversation).** CNNProm (G1, usual settings) has the same normalized-sigmoid head but shows none of these failures.
+  - No inner fold has validation MCC below 0.1 (minimum 0.34 across 1800 folds).
+  - Every one of its 720 test prediction files crosses 0.5 and predicts some positives.
+  - So the head alone does not cause the saturation. It appears with the deeper G2a stem and training settings; the cause is unverified. Diagnostic only.
 - **Bearing on E11.** G2a checkpoints at the 0.5 ceiling give a flat substitution profile. The stage 1a/1b readouts report them through the `flat_profile` flag and the unperturbed MCC, and exclude nothing.
 
 ## R-894 · 2026-12-11 · XA1 and XA2 contracts approved
