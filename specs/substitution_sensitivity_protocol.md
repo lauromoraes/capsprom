@@ -194,12 +194,12 @@ MLflow run identifier:
 
 ## Dependencies and gates
 
-- The CNN matched to the CapsProm stem and parameter count does not yet exist;
-  the primary contrast is blocked until its contract is frozen and trained
-  under the same datasets, folds, seeds, selection rule, and budget.
-- Inner-fold evaluation needs the per-fold best checkpoints. Their retention
-  after the v4 resume-checkpoint pruning must be verified; classical inner-fold
-  models may need refitting under unchanged hashes.
+- State on 2026-12-11 (contract v2, R-882): the matched CNN exists (G2a,
+  `configs/capsprom_g2a_local_final_v1.yaml`), trained under the same datasets,
+  folds, seeds, selection rule and budget as G3 v3.
+- The per-fold best checkpoints of G3 v3, G2a and G1 are retained on bioserver03
+  and were checked by hash in the stage 1a dry check (R-885, R-886). Classical
+  inner-fold models (stage 3) may still need refitting under unchanged hashes.
 - External-test execution requires authorized and completed final fits.
 
 ## References
