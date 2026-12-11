@@ -197,3 +197,22 @@ Each finding gives the location in the source; text is paraphrased.
 | P5 | Depicter has no decoder (`docs/capsule_decoder_literature_review.md:333,417`) | verified | Two 1-D conv layers, a 1-D convolutional capsule layer and a classification capsule; trained with Adam and the separate margin loss ("Deep capsule neural network training"); no decoder described |
 | P5 | No RC structure (`specs/oriented_rc_capsule_proposal.md:238-239`) | verified | One-hot input, no reverse-complement handling or augmentation described (One-hot encoding, Architecture design). The spec's "(abstracts)" is stale: the full text has now been read |
 | P5 | (context for T30) | note | EPD promoters of four species, 300 bp (-249 to +50); negatives are exons or introns (Data, Table 1). CD-HIT-EST at 0.8 on positives and negatives, then a random 9:1 split into training and independent test, so training and test share at most 80% identity (redundancy reduction, not a grouped partition). CNNProm, DeePromoter and others are compared as published tools or web servers on the independent test, not retrained on the same splits ("Performance comparison on the independent test datasets"); the only model retrained on the same data is an attention model (Table 2). Interpretation is t-SNE only (Fig. 2D) |
+
+### New source: Zhang et al. 2022, promoter tool assessment (2026-12-11)
+
+Zhang M, Jia C, Li F, Li C, Zhu Y, Akutsu T, Webb GI, Zou Q, Coin LJM, Song J. Critical assessment of
+computational tools for prokaryotic and eukaryotic promoter prediction. Brief Bioinform 23(2):bbab551,
+2022. doi:10.1093/bib/bbab551. Metadata verified against Crossref. PDF at
+`literature/pdfs/zhang2022_promoter_tools_assessment.pdf`, downloaded by the owner. Not yet cited in the
+repository. Proposed for chapter 3 (positioning and evaluation practice); the proposal was sent to EDA,
+which owns the thesis text.
+
+| Point | State | What the source says (location) |
+|---|---|---|
+| Scope | verified | Reviews 106 promoter predictors published from 2000 (40 prokaryotic, 61 eukaryotic, 5 both) and benchmarks the 19 with working servers or tools on 58 curated test sets for seven species (Abstract) |
+| Test-set construction | verified | Test sets are built by cross-referencing databases and removing sequences that overlap the compared tools' training data ("Construction of independent test datasets"). For *E. coli* and *B. subtilis*, sequences above 80% identity to those training sets are removed with CD-HIT-EST. For the eukaryotic sets (EPDnew, 251 bp, -200 to +50), only an 80% redundancy removal within each set is described |
+| 80% threshold for DNA | verified | The authors note that four-letter DNA makes high similarity between unrelated sequences possible, so comparing DNA below 80% identity may not be effective (same section) |
+| Capsule versus CNN | verified | On *A. thaliana*, Depicter (capsule) ranks first, with MCC 0.977 for TATA-containing and 0.876 for TATA-less promoters, and CNNProm second (Fig. 5A). On *D. melanogaster*, Depicter ranks first, with MCC 0.962 and 0.909; CNNProm is not in that comparison (Fig. 5B). The tools run as published, not retrained on common splits |
+| Authorship overlap | note | Five Depicter authors (Zhu, Li, Akutsu, Song, Jia) co-author this assessment |
+| Table 2 (tool list) | pending | Columns are misaligned in text extraction (the "CNN and capsule network" cell lands on the wrong row); check it in the PDF before citing any row |
+| Negative sets and reproducibility | verified | Negatives are mostly coding and convergent intergenic regions, and random negative selection should be repeated and averaged (Discussion). Many tool web servers are no longer maintained (Fig. 3D, Discussion) |
