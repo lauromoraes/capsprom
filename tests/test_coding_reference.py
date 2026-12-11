@@ -145,22 +145,24 @@ def test_the_g1_table2_entries_own_their_datasets():
     not (ROOT / "outputs/remote_snapshots/g0_local_grid_v2").exists(),
     reason="returned test outputs are local",
 )
-def test_the_drafted_release_pins_the_contract_and_stays_closed():
+def test_the_authorized_release_pins_the_contract_and_opens_its_gate_alone():
     contract = ROOT / "configs/coding_reference_v1.yaml"
     release = yaml.safe_load(
         (ROOT / "configs/coding_reference_v1_release_v1.yaml").read_text(encoding="utf-8")
     )
     assert release["scope"]["contract_sha256"] == _sha(contract)
-    assert not any(release["execution_gates"].values())
-    assert not any(yaml.safe_load(contract.read_text(encoding="utf-8"))["execution_gates"].values())
+    assert release["release"]["status"] == "authorized"
+    assert {k for k, v in release["execution_gates"].items() if v} == {cr.GATE}
+    gates = yaml.safe_load(contract.read_text(encoding="utf-8"))["execution_gates"]
+    assert {k for k, v in gates.items() if v} == {"owner_contract_approval"}
     assert len(release["scope"]["datasets"]) == 36
     for model in release["scope"]["models"].values():
         for panel in cr.PANELS:
             for source in model[panel]:
                 assert _sha(ROOT / source["plan_state"]) == source["plan_state_sha256"]
-    with pytest.raises(ValueError):
-        cr.open_stage(
-            ROOT,
-            Path("configs/coding_reference_v1.yaml"),
-            ROOT / "configs/coding_reference_v1_release_v1.yaml",
-        )
+    stage = cr.open_stage(
+        ROOT,
+        Path("configs/coding_reference_v1.yaml"),
+        ROOT / "configs/coding_reference_v1_release_v1.yaml",
+    )
+    assert stage.contract_sha256 == _sha(contract)

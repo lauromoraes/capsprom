@@ -1,14 +1,17 @@
 # Release of configs/coding_reference_v1.yaml (review finding R40). It opens only descriptive_reading_enabled,
-# which stays false until the owner approves the contract and authorizes this release. Generated from the
+# opened by the owner ("Aprovo e autorizo", R-914). Generated from the
 # training contracts, the EDA inputs table (R-862) and the plan states of the returned test predictions.
 release:
   name: coding-reference-v1-release-v1
   version: 1.0.0
-  status: drafted_awaiting_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-11'
+  authorization_source: explicit_owner_instruction "Aprovo e autorizo" (the contract and this release), 2026-12-11
+  authorization_log: R-914
   drafted_on: '2026-12-11'
   research_log: R-211, R-223, R-862
 scope:
-  contract_sha256: a21bdc7b6607ee93f274ec63c3e645d84a9a97073b09ac5349cc16e29f788220
+  contract_sha256: 0ee5dfe49a1f848b59da0c04700719fc39bb299e608531e47f66a1c63ef7c7e7
   code_commit: the commit that authorizes this release, named in the log
   evaluation_protocol_execution: configs/evaluation_protocol_v6_execution_v2.yaml
   evaluation_protocol_execution_sha256: 32d31d9f82d0b5c759c47041d73eb922b73cad74364f31170034b7a4bb784b94
@@ -438,4 +441,4 @@ scope:
       sha256: a3e6d29c34ac0d4b7581e17902f9efc1d7737726ec3d5c1896d8ed40eaa0a881
 execution_gates:
   owner_contract_approval: false
-  descriptive_reading_enabled: false
+  descriptive_reading_enabled: true

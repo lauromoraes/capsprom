@@ -9,7 +9,10 @@
 contract:
   name: coding-reference-v1
   version: 0.1.0
-  status: drafted_awaiting_owner_approval
+  status: approved
+  approved_on: '2026-12-11'
+  approval_source: explicit_owner_instruction "Aprovo e autorizo" (the contract and its release v1), 2026-12-11
+  approval_log: R-914
   drafted_on: '2026-12-11'
   requested_by: project_owner ("Sim, construa", 2026-12-11, after the thesis review handed over R40)
   research_log: R-211, R-223, R-862
@@ -61,5 +64,5 @@ execution:
   cost: minutes of one CPU core
 
 execution_gates:
-  owner_contract_approval: false
+  owner_contract_approval: true
   descriptive_reading_enabled: false
