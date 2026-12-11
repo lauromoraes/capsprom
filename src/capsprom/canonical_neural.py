@@ -35,7 +35,7 @@ from .neural_training import (
 from .runner import write_fold_manifest
 from .remote_operations import resolve_failure_event, write_failure_event
 from .state import write_json_atomic
-from .tracking import log_run_environment
+from .tracking import log_history, log_run_environment
 
 
 def prepare_canonical_neural_plan(config_path: Path, output_dir: Path) -> dict[str, Any]:
@@ -427,6 +427,7 @@ def _run_canonical_inner_fold_job_locked(
         client.log_metric(child_run_id, "best_inner_validation_mcc", result.best_validation_mcc)
         client.log_metric(child_run_id, "best_epoch", float(result.best_epoch))
         client.log_metric(child_run_id, "epochs_completed", float(result.epochs_completed))
+        log_history(client, child_run_id, training_config.state_path)
         client.log_artifact(child_run_id, str(training_config.state_path), "provenance")
         client.log_artifact(child_run_id, str(manifest_path), "provenance")
         client.set_terminated(child_run_id, status="FINISHED")
@@ -679,6 +680,7 @@ def run_canonical_final_fit_job(
             **({"release_sha256": release_sha256} if release_sha256 else {}),
         }.items():
             client.log_param(run_id, name, value)
+        log_history(client, run_id, training_config.state_path)
         client.log_artifact(run_id, str(training_config.state_path), "provenance")
         client.set_terminated(run_id, status="FINISHED")
         return _update_final_job(

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-import json
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -13,7 +12,7 @@ from .config import DataConfig
 from .data.loading import read_dataset, sha256_file
 from .models.capsprom import CapsPromConfig, LegacyCapsProm1CConfig
 from .neural_training import NeuralTrainingConfig, NeuralTrainingResult, run_training_only
-from .tracking import resolve_tracking_uri
+from .tracking import log_history, resolve_tracking_uri
 
 
 @dataclass(frozen=True)
@@ -236,21 +235,7 @@ def run_tracked_neural_training(config: NeuralExperimentConfig) -> TrackedNeural
                 "epochs_completed": float(result.epochs_completed),
             }
         )
-        state = json.loads(config.training.state_path.read_text(encoding="utf-8"))
-        for epoch_metrics in state.get("history", []):
-            epoch = int(epoch_metrics["epoch"])
-            trace = {
-                key: float(value)
-                for key, value in epoch_metrics.items()
-                if key.startswith("validation_capsule_")
-                or key.startswith("validation_correct_")
-                or key.startswith("validation_incorrect_")
-                or key.startswith("validation_true_")
-                or key == "validation_predicted_positive_fraction"
-                or key == "learning_rate"
-            }
-            if trace:
-                mlflow.log_metrics(trace, step=epoch)
+        log_history(mlflow.MlflowClient(), run_id, config.training.state_path)
         mlflow.log_artifact(str(config.path), artifact_path="provenance")
         mlflow.log_artifact(str(config.training.state_path), artifact_path="provenance")
         mlflow.log_artifact(str(config.training.checkpoint_path), artifact_path="checkpoints")

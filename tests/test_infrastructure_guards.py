@@ -1,4 +1,5 @@
 import csv
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -72,3 +73,35 @@ def test_the_cli_loads_no_heavy_library_until_a_command_needs_it():
                             env={"PYTHONPATH": str(src), "PATH": ""})  # fmt: skip
 
     assert result.stdout.strip() == "[]"
+
+
+class _HistoryClient:
+    def __init__(self):
+        self.tags, self.batches = {}, []
+
+    def get_run(self, run_id):
+        return SimpleNamespace(data=SimpleNamespace(tags=self.tags))
+
+    def log_batch(self, run_id, metrics):
+        self.batches.append(metrics)
+
+    def set_tag(self, run_id, name, value):
+        self.tags[name] = value
+
+
+def test_log_history_logs_finite_numbers_per_epoch_once(tmp_path):
+    pytest.importorskip("mlflow")
+    rows = [{"epoch": e, "training_loss": 1.0 / e, "validation_mcc": float("nan") if e == 2 else 0.1 * e,
+             "flag": True, "note": "x"} for e in range(1, 601)]  # fmt: skip
+    state = tmp_path / "state.json"
+    state.write_text(json.dumps({"history": rows}))
+    client = _HistoryClient()
+
+    assert tracking.log_history(client, "run", state) == 600 + 599
+    points = [m for batch in client.batches for m in batch]
+    assert [len(batch) for batch in client.batches] == [1000, 199]
+    assert {m.key for m in points} == {"training_loss", "validation_mcc"}
+    assert (points[0].key, points[0].value, points[0].step) == ("training_loss", 1.0, 1)
+    assert not any(m.key == "validation_mcc" and m.step == 2 for m in points)
+    assert client.tags[tracking.HISTORY_TAG] == "600"
+    assert tracking.log_history(client, "run", state) == 0 and len(client.batches) == 2

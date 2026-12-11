@@ -26,7 +26,7 @@ from .data.common_training import materialized_dataset_id
 from .data.loading import read_dataset, sha256_file
 from .neural_training import run_training_with_validation
 from .state import write_json_atomic
-from .tracking import log_run_environment
+from .tracking import log_history, log_run_environment
 
 ARCHITECTURE_AXES = (
     "convolution_filters",
@@ -309,6 +309,7 @@ def run_screening_job(
         client.log_metric(run_id, "best_validation_mcc", result.best_validation_mcc)
         client.log_metric(run_id, "best_epoch", float(result.best_epoch))
         client.log_metric(run_id, "epochs_completed", float(result.epochs_completed))
+        log_history(client, run_id, training_config.state_path)
         client.set_terminated(run_id, status="FINISHED")
         return _update_job(
             plan_path,

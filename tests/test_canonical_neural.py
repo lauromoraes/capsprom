@@ -234,6 +234,10 @@ def test_fold_job_resume_reuses_mlflow_run_and_matches_continuous(tmp_path: Path
             "fixture-source-organism.csv",
             "state.json",
         }
+        history = json.loads(next(output.rglob("fold-0/state.json")).read_text())["history"]
+        curve = client.get_metric_history(child.info.run_id, "validation_mcc")
+        assert [(m.step, m.value) for m in curve] == [(r["epoch"], r["validation_mcc"]) for r in history]
+        assert child.data.tags["capsprom.history_epochs"] == str(len(history))
         results.append((result["best_epoch"], result["best_validation_mcc"]))
         run_counts.append(len(runs))
 
