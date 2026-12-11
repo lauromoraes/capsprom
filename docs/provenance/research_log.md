@@ -20189,3 +20189,10 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 
 - **Approval.** The owner approved the update in this session ("Aprovo"), proposed by the literature check after reading the full text (`literature/pdfs/zhang2022_ipromotercla.pdf`, not in git; details in `docs/literature_pending.md`, commit 81c35b0d).
 - **Change.** `specs/external_baselines_proposal.md` section 8.4: the abstract-only description is replaced by the confirmed architecture (three 1-D convolutions, primary and digit capsules with dynamic routing, BiLSTM, self-attention; cross-entropy, Adam, no decoder, no reverse-complement handling), the reported first-layer result (5-fold CV, MCC 0.7211, no independent test) and the absence of code or data availability. The decision is unchanged: related work only, not an external baseline (M-2, R-805).
+
+## R-911 · 2026-12-11 · Thesis chapter 3: iPromoter-CLA in the positioning paragraph
+
+- **Request.** The owner accepted review finding R54 ("Sim, aplique R54"). The proposal came from the LiteratureCheck side chat.
+- **Change.** `docs/thesis/chapters/03_related_work.tex`, `sec:rw-positioning`, before the Zhang et al. 2022 sentence (R-908): iPromoter-CLA (Zhang et al. 2022, Computer Methods and Programs in Biomedicine 226:107087) compares its capsule layers with a CNN plus Bi-LSTM counterpart (Table 2, first layer MCC 0.6952 against 0.7159). It does so under five-fold cross-validation of a benchmark filtered with CD-HIT at 0.85, with no reported parameter matching or statistical test. Table 2, CD-HIT 0.85 and the five folds were checked against the PDF. "No reported" is used because the CNN details sit in supplementary Table S3, which was not opened. "Only" was dropped from the proposal, so the sentence makes no claim that nothing else exists. The thesis's statement that no capsule study uses homology-aware splits still holds.
+- **Bibliography.** `zhang2022ipromotercla`, checked against Crossref by the LiteratureCheck side chat.
+- **Scope.** Text only. The thesis compiles with no undefined citations.

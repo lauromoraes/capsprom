@@ -181,6 +181,10 @@ The studies above differ in data, negative sets, splits, and metrics, so their
 reported scores cannot be compared directly, and none of the capsule studies
 compares capsules with a convolutional network under homology-aware splits,
 controlled negative sets, and inference across groups of related datasets.
+iPromoter-CLA compares its capsule layers with a convolutional-recurrent
+counterpart, but under five-fold cross-validation of a benchmark filtered at
+85\% identity, with no reported parameter matching or statistical
+test~\citep{zhang2022ipromotercla}.
 The closest third-party comparison is the benchmark of
 \citet{zhang2022critical}, which ranked Depicter above CNNProm on
 \textit{A.~thaliana} test sets filtered at 80\% identity; the tools ran as
