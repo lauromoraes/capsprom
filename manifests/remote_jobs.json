@@ -2763,6 +2763,24 @@
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
+      "command": "xa_chain.sh: stage xa1 in 4 shards, then stage xa2-calibration in 8 shards, each PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_explainability.py --release <release> --stage <stage> --device cpu --shard <i>/<n>, with CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
+      "configuration": "configs/capsule_internals_xa1_v1_release_v1.yaml (contract e91e4c1a...), then configs/corrected_attribution_xa2_v1_calibration_release_v1.yaml (contract ac15744f...)",
+      "exit_code_path": "explainability_xa1_v1/logs/exit_code_shard-<i>; corrected_attribution_xa2_v1/logs/exit_code_shard-<i>",
+      "job_id": "explainability-xa1-xa2-calibration-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "explainability_xa1_v1/logs/shard-<i>.log and corrected_attribution_xa2_v1/logs/shard-<i>.log; logs/started_at, logs/finished_at in each folder; chain log explainability_xa1_v1/logs/chain.out",
+      "notes": "R-903. Explainability XA1 (capsule internals, 1080 jobs: G3 v3 and G2a x 36 datasets x seeds 13, 29, 42 x 5 inner folds) then XA2 calibration (corrected attribution, 1620 jobs, also G1), on the bioserver03 CPU beside E11 stage 1a; 1 thread per shard, nice 10, no GPU. No test file read. Code b8a38403 as an LF git archive, verified file by file (1599 files) in both folders; data and model outputs linked read-only; dry check passed and a closed release is refused. Started 2026-12-11T19:47:57Z; XA1 estimated under 1 h, XA2 calibration about 9 h after it, estimated end about 2026-12-12T06:00Z.",
+      "pid": 247819,
+      "result_paths": [
+        "explainability_xa1_v1/outputs/explainability_xa1_v1/plan_state_shard-<i>-of-4.json",
+        "corrected_attribution_xa2_v1/outputs/corrected_attribution_xa2_v1/calibration/plan_state_shard-<i>-of-8.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-11T19:47:57Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
       "command": "dil_a1_launch.sh (sha256 3a82ec1a...): dil_a1.py (f609923d...) shift <arm> <seed> 60 for arms dcls, exp, hdc, multi, control x seeds 0-9, xargs -P12, OMP_NUM_THREADS=1; dil_arms.py f3bbf656...",
       "configuration": "none (scratch scripts; arms in dil_arms.py docstring)",
       "exit_code_path": "/mnt/data/dprom/motif_spacing_c10/dil/exit_code",
