@@ -113,7 +113,7 @@ by design, 1 interrupted.
 | `bioserver03` | `capsprom-g3-token-ablation-v1-bioserver03-queue` | `run_g3_local_study.py final`, epoch stage, behind `chain.sh` and `e9b_waiter.sh`, 1 h 04 min elapsed |
 | `bioserver02` | `pgcaps-relative-binding-fix-bioserver02` | eight `rel2_pg.py` processes at 100% CPU, 15 min elapsed |
 
-## CPU jobs on `bioserver03` at 20:07 UTC
+## CPU jobs on `bioserver03` at 21:33 UTC
 
 Three CPU campaigns share the host with the GPU job above. Every CPU process runs
 with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
@@ -121,13 +121,13 @@ with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
 
 | Campaign | Run folder under `/mnt/nupeb/dprom` | Processes | Started (UTC) | Jobs done | Size |
 |---|---|---|---|---|---|
-| Substitution sensitivity, stage 1a (E11) | `substitution_sensitivity_v2` | 8 | 15:02 | 135 of 1,620 | 55 MB |
-| Capsule internals reading (XA1) | `explainability_xa1_v1` | 4 | 19:47 | 310 of 1,080 | 2.4 GB |
-| Corrected attribution, calibration (XA2) | `corrected_attribution_xa2_v1` | 8, after XA1 ends | not started | 0 of 1,620 | 46 MB |
+| Substitution sensitivity, stage 1a (E11) | `substitution_sensitivity_v2` | 8 | 15:02 | 135 of 1,620 (20:07) | 55 MB (20:07) |
+| Capsule internals reading (XA1) | `explainability_xa1_v1` | 4; ended 21:12, every shard exit 0; readout running | 19:47 | 1,080 of 1,080 | 11.6 GB |
+| Corrected attribution, calibration (XA2) | `corrected_attribution_xa2_v1` | 4 (shards 0 to 3 of 8) | 21:12 | 23 of 1,620 | 5 MB of output |
 
-- Host at 20:07 UTC: load 13.7 of 20 threads, 44 GB of RAM available, no swap
-  activity. With XA2 running, 16 CPU processes and the GPU job use 17 of 20 threads,
-  so no further CPU work fits on `bioserver03` until these end; `bioserver04` is idle.
+- Host at 21:33 UTC: load 14.1 of 20 threads, 50 GB of RAM available. Twelve CPU
+  processes and the GPU job run, plus the XA1 readout; no further CPU work fits on
+  `bioserver03` until these end, and `bioserver04` is idle.
 - `bioserver03` has 10 physical cores (i9-10850K, two threads each). With more
   than 9 CPU processes beside the GPU job, the GPU job shares a physical core, and
   nice 10 does not prevent that.
@@ -139,7 +139,8 @@ with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
   only the eight E11 processes ran. Limits: one dataset, different seeds before and
   after, and time per fit taken from consecutive `result.json` times. Only the wall
   time changes; the Experiments session was told.
-- XA1 and XA2 are chained by `explainability_xa1_v1/xa_chain.sh` (R-903).
+- XA1 was launched by `explainability_xa1_v1/xa_chain.sh` (R-903), which no longer
+  runs.
 - Every write stays in the campaign's own output folder: shard plan states (the
   atomic write keeps its temporary file in the same folder), per-job `.npz` files
   under `jobs/` and `host_only/`, and one MLflow SQLite store per shard, with no
@@ -148,8 +149,15 @@ with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
 - The XA run folders link to the data and outputs of G3 local final v3, G2a local
   final, and G1 local. The code only reads through the links; the links themselves
   are writable.
-- XA1 output grows about 8 MB per job, nearly all under `host_only/`, which projects
-  to about 8 GB for the 1,080 jobs. The XA2 output size is not measured yet.
+- XA1 ended with 11.6 GB, nearly all under `host_only/` (about 11 MB per job), in
+  1 h 24 min. The XA2 output is small: after 23 jobs, all of the tuned CapsProm,
+  the per-job `.npz` files have a median of 2.7 kB and `host_only/` is empty, so
+  the 1,620 jobs project to under 50 MB, MLflow stores included. The other two
+  models are not measured yet.
+- XA2 runs in two waves of four shards (owner, 2026-12-11, R-903), to leave a
+  physical core to the GPU job: `corrected_attribution_xa2_v1/xa_waves.sh` starts
+  shards 4 to 7 when shards 0 to 3 exit. The Experiments session expects the end
+  near 15:00 UTC on 2026-12-12.
 
 ## Backups
 
