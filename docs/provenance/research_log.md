@@ -19967,6 +19967,11 @@ The contract's pending list keeps only the bounded release.
   - Every stalled run has a logit median above +5, so stall and drift are the same event. Median validation MCC is unchanged across variants (0.770 to 0.772). Initialization alone does not explain it.
   - Caveats: one dataset, the most stall-prone; small counts, not tested; 20 epochs instead of 50 with patience 15; the G1 rate not compared.
   - Validation-only: it reopens no closed arm and changes no reading. It bears on how fair the G2a comparison is: G2a ran at a learning rate tuned for CapsProm. Recorded for the thesis text and as a candidate for a future contract.
+- **Learning rates compared, from the contracts and locks (same side conversation; no new training).**
+  - G1 trains at a fixed rate of 0.001 (batch 16, one convolution with pooling, dense 128) and has no stalls in 1900 folds. G2a trains at 0.0011 to 0.0015 (median about 0.0013), each CapsProm lock's rate x2 (batch 32/64, two convolutions without pooling, dense 32), and has 9 stalls in 1800 folds.
+  - G1's rate lies between the diagnostic's two arms yet G1 never stalls, so its architecture also protects it (dense 128, pooling or batch 16; not separated).
+  - The x2 rate came paired with the capsule-side vote scaling (F1, inverse_sqrt, R-538), which the swap drops in G2a (M-20d, R-730). G2a therefore keeps the doubled rate without the change that motivated it.
+  - A limitation of the capsule-against-matched-CNN comparison, to state in the text. Fixing it needs a new contract; closed arms stay as they are.
 - **Bearing on E11.** G2a checkpoints at the 0.5 ceiling give a flat substitution profile. The stage 1a/1b readouts report them through the `flat_profile` flag and the unperturbed MCC, and exclude nothing.
 
 ## R-894 · 2026-12-11 · XA1 and XA2 contracts approved
