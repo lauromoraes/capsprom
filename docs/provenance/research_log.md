@@ -20010,3 +20010,24 @@ The contract's pending list keeps only the bounded release.
 - **Thesis.** Section 4.5: two sentences on why the TSS-aligned logo understates the -35, and a paragraph on the spacer profile; new Figure 5 (`docs/thesis/figures/eligible_spacer_profile.*`). Glossary row "Spacer profile".
 - **Tests.** `make check-remote`: 1707 passed, 69 skipped, 1 failed, the known `test_pgcaps_synthetic::test_contract_matches_the_runner`, unrelated to these files.
 - **State.** Descriptive only; selects no feature, model or hyperparameter, and reads no test row.
+
+## R-897 · 2026-12-11 · Matched CNN (G2a) v2 contract drafted: the lock's own learning rate
+
+- **Request.** The owner asked for a G2a v2 contract ("o contrato G2a v2") after the R-893 learning-rate diagnosis.
+- **Contract.** `configs/capsprom_g2a_local_final_v2.yaml` (`21a4bfa299e5da9f94378590bb1e02d5badd5243ad94c9a03dedadb642969d2c`), status drafted, every gate closed, owner approval pending. It is v1 (`9822106f…`) with one change: each model trains at 1 x the lock's learning rate instead of 2 x. The x2 of v1 came paired with the capsule-side vote scaling (F1, R-538), which the swap drops. Locks, D3 matching, batch size, seeds, folds, epoch rule and final-fit strategy are those of v1.
+- **Reading.** Exploratory and descriptive, outside every Holm family: the cluster median of G3 v3 - G2a v2 with its cluster-bootstrap interval and no p-value, beside v1, plus the stalled-fit and MCC-0 counts of v1 and v2. The confirmatory E4 reading of v1 stands. The motivation includes collapses first seen on the v1 test, so no v2 result can be confirmatory.
+- **Remaining bias.** The lock's own rate was also searched for the capsule network; a fair CNN rate would need its own inner-fold search, which this contract does not run.
+- **Cost.** About 3 wall hours on the bioserver03 RTX 3060 in four shards, from v1 (R-854, R-858), plus the test; after E9 frees the GPU, in the ResourcesManager order.
+- **Test.** `tests/test_g2a_local_final_v2.py`: v2 equals v1 outside the rate, and `g3_final.training_adjust` gives the lock rate with the same matched CNN (15 passed with the v1 tests).
+- **Next.** Owner approval of the contract; then the shard and release files, each authorized apart.
+
+## R-898 · 2026-12-11 · Explainability (XA1, XA2): entry lookup follows the sources
+
+- **Bug (found by the Experiments session in the authorized dry check on bioserver03).** `xa_run.entry_for` matched a dataset against each scope entry's `datasets`, or all the scope's datasets when the entry lists none. The G1 Table 2 entries list none, as in the E11 release. Every dataset therefore fell into three cnnprom entries and the job stopped.
+- **Fix.** `entry_for` now takes the entry of the source that owns the dataset (`substitution_run.source_for`). `load_sources` keeps the entry order and reads each entry's datasets from its own test stage. A new test covers an entry with no datasets.
+- **Checks.** `make check-remote`: 1709 passed; the one failure is the known `test_pgcaps_synthetic::test_contract_matches_the_runner`.
+- **Dry check so far (Experiments session, read here).**
+  - The G2a engine config carries the lock's `primary_channels` and `primary_dim`.
+  - Fold MCC is reproduced exactly by all three models.
+  - 30 of 36 locks use `final_iteration`. On one of them the completeness error at 64 steps drops from 0.018 to 0.002 with the full routing gradient (2e211163).
+- **State.** No contract, gate or run changed.

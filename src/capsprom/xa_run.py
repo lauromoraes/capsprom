@@ -70,11 +70,12 @@ def load_or_create_plan(run: sr.Run) -> dict[str, Any]:
 
 
 def entry_for(run: sr.Run, model: str, dataset: str) -> Mapping[str, Any]:
-    entries = run.scope["models"][model]
-    owners = [e for e in entries if dataset in (e.get("datasets") or run.scope["datasets"])]
-    if len(owners) != 1:
-        raise ValueError(f"{dataset} must belong to exactly one {model} entry")
-    return owners[0]
+    """The scope entry of the source that owns this dataset (load_sources keeps the entry order and
+    takes each entry's datasets from its own test stage when the scope lists none)."""
+
+    source = sr.source_for(run.sources[model], dataset)
+    index = next(i for i, s in enumerate(run.sources[model]) if s is source)
+    return run.scope["models"][model][index]
 
 
 def model_settings(run: sr.Run, model: str, dataset: str, seed: int, path: Path, device: str) -> Any:

@@ -211,3 +211,13 @@ def test_plan_jobs_split_by_stage():
     assert len(xa_run.plan_jobs(run)) == 40
     run.shard = (1, 4)
     assert len(xa_run.plan_jobs(run)) == 10
+
+
+def test_entry_for_follows_the_sources_when_an_entry_lists_no_datasets():
+    usual = SimpleNamespace(datasets=("d1", "d2"))
+    table2 = SimpleNamespace(datasets=("d3",))
+    run = SimpleNamespace(sources={"cnnprom": [usual, table2]},
+                          scope={"datasets": ["d1", "d2", "d3"],
+                                 "models": {"cnnprom": [{"kind": "g1", "datasets": ["d1", "d2"]}, {"kind": "g1", "contract": "t2"}]}})  # fmt: skip
+    assert xa_run.entry_for(run, "cnnprom", "d3")["contract"] == "t2"
+    assert xa_run.entry_for(run, "cnnprom", "d1")["kind"] == "g1"
