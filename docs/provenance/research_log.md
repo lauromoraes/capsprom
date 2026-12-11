@@ -19938,6 +19938,12 @@ The contract's pending list keeps only the bounded release.
   - The other two: chlamydophila seed 101, where 3 of 5 folds stalled, the lower-median epoch rule gave 2 epochs and the final fit underfit; and corynebacterium-glutamicum seed 13, where the final fit sat at loss log 2.
 - **Stalled-training rate.** The rate is the same in folds (9/1800) and finals (2/360). Six stalled folds stand alone in their seed and did not affect the final model.
 - **Follow-up on the nine stalled folds (same side conversation; validation histories only).** Four are log-2 stalls: the three chlamydophila seed-101 folds and Klebsiella seed 293 fold 4, at 0.693 for all 25 epochs. Four are the 0.5 ceiling, with validation MCC 0 at every epoch while validation loss falls well below log 2 (0.26 to 0.44): E. coli sigma70 seed 42 fold 0, Acinetobacter seed 211 fold 2, Campylobacter 07 seed 251 fold 4, and Synechocystis seed 293 fold 0. One is partial: Synechococcus seed 173 fold 2, plateaued at 0.637. In these folds the best epoch is picked by validation loss, because MCC is tied at 0.
+- **Raw outputs of the stalled G2a folds (same side conversation; bioserver03 CPU, read-only, validation folds only).** Every failure comes from saturation of the normalized-sigmoid head, score = sigmoid(o1)/(sigmoid(o0)+sigmoid(o1)).
+  - Ceiling (4 folds): o0 is large on every row (median 10 to 16) and o1 - o0 < 0 always. The score approaches 0.5 asymptotically, mostly without exact ties, and ranks well (AUC 0.95 to 0.98).
+  - Log-2 stall (Klebsiella seed 293 fold 4, chlamydophila seed 101 fold 3): both outputs saturate, so the score is about 0.5 on every row (128 of 130 exact ties in chlamydophila) with zero gradient.
+  - Synechococcus seed 173 fold 2 is not partial but a dead network: a constant output (score 0.334, the class prior, AUC 0.50).
+  - This corrects the earlier reading: the ceiling is mostly asymptotic, not exact ties. The two constant-output final collapses fit the stall pattern, judged from their score medians and SDs; their checkpoints were not opened.
+  - Diagnostic only. For E11, these checkpoints are expected to give near-flat profiles; the readout reports them, through the flags and the unperturbed MCC, and excludes nothing.
 - **Bearing on E11.** G2a checkpoints at the 0.5 ceiling give a flat substitution profile. The stage 1a/1b readouts report them through the `flat_profile` flag and the unperturbed MCC, and exclude nothing.
 
 ## R-894 · 2026-12-11 · XA1 and XA2 contracts approved
