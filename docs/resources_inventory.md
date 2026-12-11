@@ -14,7 +14,7 @@ project key on both.
 
 | Host | CPU, RAM | GPU | Compiler | Disk (used, free) | Load at 12:30 UTC |
 |---|---|---|---|---|---|
-| `bioserver03` | 20 threads, 62 GB | RTX 3060 12 GB, driver 580.196.07 | gcc 11.4.0 | `/` 438 GB, 87%, 57 GB free; `/mnt` 7.3 TB, 48%, 3.6 TB free | 1.2; one GPU job |
+| `bioserver03` | 20 threads, 62 GB | RTX 3060 12 GB, driver 580.196.07 | gcc 11.4.0 | `/` 438 GB, 87%, 57 GB free; `/mnt` 7.3 TB, 41%, 4.1 TB free (14:25 UTC, after the cleanup) | 1.2; one GPU job |
 | `bioserver04` | 16 threads, 30 GB | none | none | `/` 246 GB, 45%, 131 GB free; `/mnt/data` 6.9 TB, 30%, 4.6 TB free | 0.0; idle |
 | `bioserver02` | 8 threads, 62 GB | none | gcc 7.5.0 | `/` 2.7 TB, 78%, 585 GB free | 8.1; eight CPU processes |
 | `homegpu01` | 8 threads, 7 GB (WSL) | GTX 1080 8 GB, driver 582.66 | none | `/` 1007 GB, 11%, 859 GB free | 0.1; idle, up 1 h 24 min |
@@ -28,8 +28,8 @@ Notes:
   only after the Windows user logs on (R-433).
 - `bioserver02` mounts `bioserver04:/mnt/data` read-write at `/mnt/bio04` (sshfs).
   Files under `/mnt/data/dprom` are therefore readable and writable from
-  `bioserver02`. Whether this fits the RegulonDB placement rules is an open question
-  for the owner.
+  `bioserver02`. RegulonDB-derived data may be stored on every project server
+  (owner, 2026-12-11), so the mount breaks no placement rule.
 - `bioserver01` runs Ubuntu 12.04 with OpenSSH 5.9, which accepts no ed25519 key. The
   workstation (WSL) reaches it and `bionas01` with the RSA key
   `~/.ssh/capsprom_bioserver01` and `PubkeyAcceptedAlgorithms +ssh-rsa`; `bionas01`
@@ -70,26 +70,26 @@ Notes:
 
 ## Run folders and disk use
 
-`bioserver03`, durable storage `/mnt/nupeb/dprom`: 904 GB (446 GB on 2026-12-01,
-626 GB on 2026-12-06), about 50 GB a day over the last five days.
+`bioserver03`, durable storage `/mnt/nupeb/dprom`: 373 GB at 14:25 UTC, after the
+cleanup below (446 GB on 2026-12-01, 626 GB on 2026-12-06, 904 GB at 12:35 UTC,
+about 50 GB a day over the five days before).
 
 | Campaign folder | Size |
 |---|---|
-| `capsprom_g3_local_study_v1` | 262 GB |
 | `capsprom_dynamic_dimension_pilot_v1` | 75 GB |
-| `g1_local_v1` | 63 GB |
-| `capsprom_global_recon_v1` | 56 GB |
-| `capsprom_g3_reference_arm_v1` | 43 GB |
-| `capsprom_g3_routing_ablation_v1`, `_v2` | 39 GB each |
 | `capsprom_g3_local_final_v3` | 39 GB |
+| `g1_local_v1` | 32 GB |
 | `capsprom_stem_norm_pilot_v1` | 32 GB |
-| `capsprom_g3_local_final_v2` | 32 GB |
-| `capsprom_g3_screening_v2` | 31 GB |
-| `capsprom_g2a_local_final_v1` | 31 GB |
-| other folders (each below 20 GB) | about 160 GB |
+| `capsprom_g3_local_study_v1` | 25 GB |
+| `capsprom_g2a_local_final_v1` | 20 GB |
+| `capsprom_symmetry_pilot_v1` | 19 GB |
+| `capsprom_f1_rate_pilot_v1` | 18 GB |
+| `capsprom_worker` | 17 GB |
+| other folders (each below 12 GB) | about 96 GB |
 
-- In `capsprom_g3_local_study_v1`, 19,718 checkpoint files (`*.pt`, `*.pth`, `*.ckpt`)
-  hold 279.7 GB (decimal), which is the whole folder.
+- Checkpoints are 353 GiB of the 373 GB: 26,433 `best.pt` files (best epoch,
+  222.9 GiB) and 15,825 `best.latest.pt` files (resume state, 129.6 GiB). Each fit
+  keeps these two files and rewrites them every epoch.
 - Scratch on the root volume of `bioserver03`: `~/workspace` 37 GB
   (`capsprom_b3_v1` 15 GB, `capsprom` 13 GB), `~/.cache` 8.1 GB.
 
@@ -120,6 +120,7 @@ by design, 1 interrupted.
 | Source | Destination on `bionas01` | Content | Size | Verified |
 |---|---|---|---|---|
 | `bioserver03:/mnt/nupeb/dprom` | `/share/Backups/capsprom/bioserver03/` | run records and `data/` folders of every campaign without a running or queued job | 162,440 files, 8.0 GB | 2026-12-11 13:40 UTC: every file matches `SHA256SUMS.bioserver03.20261211` |
+| same | same | final `best.pt` of routing ablation v2, reference arm, G3 local final v1 and v3, G2a local final (three folders), and G1 local | 2,390 files, 22.9 GB | 2026-12-11 14:23 UTC: every file matches `SHA256SUMS.bioserver03.finals.20261211` |
 
 - Left out: checkpoints (`*.pt`), `envs/`, `install/`, and the folders with a running
   or queued job on 2026-12-11 (`capsprom_g3_token_ablation_a1_v1`, `_a2_v1`,
@@ -128,7 +129,7 @@ by design, 1 interrupted.
   `bioserver03:/mnt/nupeb/dprom/_backup/20261211/`. The copy ran from `bioserver03`
   with `rsync` through the `bioserver01` jump, using a forwarded SSH agent; no
   private key was placed on a server.
-- No final checkpoint is backed up yet, and no other host has a backup.
+- No other host has a backup, and fold checkpoints have a single copy.
 - RegulonDB-derived data may be stored on every project server (owner, 2026-12-11),
   so the `data/` folders are included.
 
@@ -136,14 +137,35 @@ Owner rule (2026-12-11): before space is freed for an experiment, data worth kee
 must exist on more than one server; when space does not allow it, the owner is asked
 for permission to go without redundancy.
 
+## Cleanup of 2026-12-11
+
+The owner approved three blocks of checkpoint removal on `bioserver03`; the
+Experiments session confirmed that no approved contract or backlog draft reads the
+files. Only `best.pt` and `best.latest.pt` under `outputs/` were removed, between
+14:04 and 14:25 UTC; plans, logs, ledgers, locks, and MLflow stores stay.
+
+| Block | Removed | Files | Size |
+|---|---|---|---|
+| 1 | every checkpoint of the G3 local study search, the global recon screening, G3 screening v1 to v3, routing ablation v1, and G3 local final v2 | 35,510 | 393.4 GiB |
+| 2 | routing ablation v2 and reference arm: resume state and fold checkpoints; the final `best.pt` stay | 7,920 | 73.4 GiB |
+| 3 | G1 local and G2a local final: resume state only; every `best.pt` stays | 4,123 | 34.9 GiB |
+| 3 | G3 local final v1, epoch-floor sensitivity, and epoch-rule comparison (inside the G3 local study and G1 folders): resume state only | 3,964 | 34.5 GiB |
+
+- Total: 51,517 files, 536 GiB. Free space on `/mnt` went from 3,659 GB to 4,194 GB.
+- Kept on purpose: `logs/*_mtb_corrupted_checkpoint` of G3 screening v1 and the
+  `equivalence` folder of routing ablation v1.
+- A campaign without its `best.latest.pt` cannot be resumed: training fails when the
+  state file exists and the resume checkpoint does not (`neural_training.py`).
+- The lists of removed files and the log are in
+  `bioserver03:/mnt/nupeb/dprom/_cleanup/20261211/`.
+
 ## What may be cleaned (each needs owner approval)
 
-Nothing here was touched. Sizes are upper bounds until the Experiments session
-confirms which checkpoints no approved contract or backlog draft reads.
+Nothing here was touched.
 
 | Item | Host | Size | Condition |
 |---|---|---|---|
-| Checkpoints of finished campaigns | `bioserver03` | up to several hundred GB | Experiments confirms that no contract reads them |
+| Checkpoints of pilots owned by other sessions (dynamic dimension, symmetry, stem normalization, F1 rate, pilots Y, K, Z, efficient dimension study, `capsprom_worker`) | `bioserver03` | about 188 GiB | the owning session or the owner confirms that nothing reads them |
 | `~/workspace` scratch trees | `bioserver03`, root volume | 37 GB | no job runs from them |
 | `~/.cache` | `bioserver03`, root volume | 8.1 GB | none |
 | `~/install/wheels` | `homegpu01` | 6.7 GB | environment rebuild not planned |
