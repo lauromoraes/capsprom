@@ -19808,3 +19808,11 @@ The contract's pending list keeps only the bounded release.
   - A release must open the stage's gate alone (`check_release`). The arrangement stage (7) and the later stages are not implemented; they come with their releases.
 - **Tests.** `tests/test_substitution.py` and `tests/test_substitution_run.py` use a fake motif model: the peak falls at the motif, draws are reproducible, the repetition rule and region starts behave as declared, the unperturbed checks stop a job, stage 1a reads no test file, and a closed gate is refused. `make check-remote`: all pass except the known `test_pgcaps_synthetic::test_contract_matches_the_runner`.
 - **Next.** A dry check on the host against the real checkpoints: load every source and run the unperturbed pass of one fold per model. Then the stage 1a release for the owner, with the host from the ResourcesManager.
+
+## R-884 · 2026-12-11 · RegulonDB data may be stored on every project server (owner decision)
+
+- **Decision.** Asked whether backups to `bionas01` may carry RegulonDB-derived rows, the owner stated on 2026-12-11 that all servers have permission to store RegulonDB data. From this entry on, RegulonDB data, acquired or derived, may be placed on any project server: `bioserver01` to `bioserver04`, `bionas01`, and `homegpu01`.
+- **Supersedes.** The per-host limits of rule 3 in `docs/regulondb_license_compliance.md`: the release of six files to `bioserver04` only (R-415) and its extensions (R-844, R-856), the per-run releases to `bioserver03` and `homegpu01`, and the exclusion of `bioserver02`. Those entries stay as history.
+- **Unchanged.** No value of a named record in a tracked file, log, test, figure, or report (rules 1 and 2); nothing on a cloud or external service; `tests/test_regulondb_restricted.py`. `scripts/check_remote.sh` still sends the six local files to `bioserver04` only; its behaviour was not changed.
+- **Limitation.** The decision is the owner's statement. No agreement from CCG-UNAM is recorded, and owner actions 1 to 3 of the compliance note (agreement date, use of the controls, publication of aggregates) remain open.
+- **Changed files.** `AGENTS.md` (Required Validation) and rule 3 of `docs/regulondb_license_compliance.md`.

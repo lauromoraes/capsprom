@@ -44,8 +44,14 @@ the intended limit.
 
 1. Never commit a value read from the acquired RegulonDB files for a named record.
 2. Never put such a value in a log, finding, test, figure, or report that is tracked.
-3. Keep the acquired data off remote servers unless UNAM agrees, since clause 3.1
-   covers servers and networks. Log R-085 records one owner decision: pilot training
+3. Current rule (owner decision of 2026-12-11, R-884): RegulonDB data, acquired or
+   derived, may be stored on any project server (`bioserver01` to `bioserver04`,
+   `bionas01`, `homegpu01`). It may not go to a cloud or external service, and rules 1
+   and 2 still hold. This replaces the per-host limits recorded below, which stay as
+   history. The decision is the owner's statement; no agreement from UNAM is recorded
+   here, and owner actions 1 to 3 below remain open.
+   Earlier rule: keep the acquired data off remote servers unless UNAM agrees, since
+   clause 3.1 covers servers and networks. Log R-085 records one owner decision: pilot training
    panels, which hold no acquired file but used the exclusion set, went to bioserver03
    for inner folds while owner action 2 is unanswered. The owner removed them after those
    folds (R-087). Log R-091 records a second owner decision that resent the same training
