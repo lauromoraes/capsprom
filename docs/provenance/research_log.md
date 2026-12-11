@@ -20229,3 +20229,8 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Change.** In `chapters/03_related_work.tex`, section on positioning, the sentence on iPromoter-CLA (R-911) now also states that the published CapsProm compares itself with a reimplemented CNNProm on the same random five folds, with no redundancy filter stated, and that neither work reports parameter matching or a statistical test. Each claim carries its own citation (`zhang2022ipromotercla`, `moraes2022capsprom`).
 - **Sources.** Sections 3.5, 4.1 and 4.2 of the CapsProm arXiv text (`docs/literature_screening/capsule_cnn_homology_splits/work/fulltext/C0039_arxiv.txt`) were checked by the review; the absence of a redundancy filter and of a statistical test across the whole article comes from the LiteratureCheck reading.
 - **Scope.** Text only. The thesis compiles with no undefined references.
+
+## R-916 · 2026-12-11 · PGCaps trio pilot: host copy kept on homegpu01
+
+- **Decision (project owner, 2026-12-11, "Mantenha tudo").** The release of the PGCaps trio pilot (`configs/pgcaps_trio_pilot_v1_release_v1.yaml`, retention) deletes the host copy of the training rows after the readout unless the owner decides otherwise. The owner keeps everything: the six materialized files (the CNNProm *E. coli* training rows included, under the R-801 extension and R-884) and the 300 PGCaps best checkpoints stay in `/home/lauro/capsprom_runs/pgcaps_trio_pilot_v1` on homegpu01 (85 MB in all). The workstation keeps the originals.
+- **State.** Nothing deleted or changed on the host; no dataset, split, contract or run changed.
