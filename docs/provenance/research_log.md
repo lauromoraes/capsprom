@@ -20221,3 +20221,10 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Decision.** The owner, in the Experiments chat: "Aprovo e autorizo" (the contract `configs/coding_reference_v1.yaml` and its release v1, drafted in R-913).
 - **Change.** Contract status approved, `owner_contract_approval: true`; new contract SHA-256 `0ee5dfe49a1f848b59da0c04700719fc39bb299e608531e47f66a1c63ef7c7e7`, pinned in the release. Release status authorized, `descriptive_reading_enabled: true`, every other gate false. The release test now checks that the release opens its gate alone and that `open_stage` accepts it. The code commit is the one that records this entry.
 - **Next.** The run on bioserver04 (a new run folder with the EDA builds and annotations of R-862 and the returned predictions, all checked by SHA-256); only the aggregate report returns; the readout goes to the thesis review.
+
+## R-915 · 2026-12-11 · Thesis review finding R56: the CapsProm comparison joins the iPromoter-CLA sentence in chapter 3
+
+- **Request.** The owner accepted review finding R56 ("Sim, aplique R56").
+- **Change.** In `chapters/03_related_work.tex`, section on positioning, the sentence on iPromoter-CLA (R-911) now also states that the published CapsProm compares itself with a reimplemented CNNProm on the same random five folds, with no redundancy filter stated, and that neither work reports parameter matching or a statistical test. Each claim carries its own citation (`zhang2022ipromotercla`, `moraes2022capsprom`).
+- **Sources.** Sections 3.5, 4.1 and 4.2 of the CapsProm arXiv text (`docs/literature_screening/capsule_cnn_homology_splits/work/fulltext/C0039_arxiv.txt`) were checked by the review; the absence of a redundancy filter and of a statistical test across the whole article comes from the LiteratureCheck reading.
+- **Scope.** Text only. The thesis compiles with no undefined references.
