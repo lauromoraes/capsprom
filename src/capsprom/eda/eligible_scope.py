@@ -133,3 +133,37 @@ def coding_fraction(intervals: tuple[list[int], list[int]], start: int, end: int
         covered += max(0, min(end, ends[index]) - max(start, starts[index]))
         index += 1
     return covered / (end - start)
+
+
+def spacer_lengths(
+    codes: np.ndarray,
+    minus_10: tuple[int, int],
+    spacers: tuple[int, int],
+    max_mismatches: tuple[int, int] = (1, 2),
+) -> np.ndarray:
+    """Spacer between the -35 and -10 hexamers of each window, or -1 when none or ambiguous.
+
+    minus_10 bounds the window indices the -10 hexamer may cover (both inclusive); the -35
+    hexamer ends `spacer` bases before the -10 start, for spacer in the inclusive range.
+    Pairs within the mismatch limits (-10, -35) compete on total mismatches; a window keeps
+    its spacer only when every best pair shares one spacer value.
+    """
+
+    ten = np.array([pa._CODE[base] for base in "TATAAT"], dtype=np.int8)
+    five = np.array([pa._CODE[base] for base in "TTGACA"], dtype=np.int8)
+    best = np.full(len(codes), 99)
+    found = np.full(len(codes), -1)
+    for start10 in range(minus_10[0], minus_10[1] - 4):
+        mm10 = (codes[:, start10 : start10 + 6] != ten).sum(axis=1)
+        for spacer in range(spacers[0], spacers[1] + 1):
+            start35 = start10 - spacer - 6
+            if start35 < 0:
+                continue
+            mm35 = (codes[:, start35 : start35 + 6] != five).sum(axis=1)
+            ok = (mm10 <= max_mismatches[0]) & (mm35 <= max_mismatches[1])
+            total = np.where(ok, mm10 + mm35, 99)
+            tie = (total == best) & (total < 99) & (found != spacer)
+            better = total < best
+            found = np.where(better, spacer, np.where(tie, -2, found))
+            best = np.minimum(best, total)
+    return np.where(found == -2, -1, found)

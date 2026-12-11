@@ -69,3 +69,12 @@ def test_genbank_cds_parser_handles_complement_join_and_wrapped_locations(tmp_pa
         encoding="utf-8",
     )
     assert es.read_cds_intervals_genbank(gb) == {"NC_1.2": ([10, 30, 50], [20, 40, 60])}
+
+
+def test_spacer_lengths_reads_the_best_pair_and_drops_ties() -> None:
+    background = "C" * 40
+    seventeen = "CC" + "TTGACA" + "G" * 17 + "TATAAT" + "C" * 9  # -35 ends 17 bp before -10
+    tied = "CC" + "TTGACA" + "G" * 2 + "TTGACA" + "G" * 9 + "TATAAT" + "C" * 9  # spacers 17 and 9
+    codes = pa.encode([seventeen, background, tied])
+    lengths = es.spacer_lengths(codes, minus_10=(25, 30), spacers=(8, 22))
+    assert lengths.tolist() == [17, -1, -1]

@@ -101,6 +101,7 @@ Thesis numbering (Table `tab:protocol-experiments`, chapter 7): E1 → Experimen
 | Corrected attribution reading (XA2, proposal) | Level-2 integrated gradients with the per-position one-hot gradient correction for the tuned CapsProm, the matched CNN and CNNProm, a capsule vote decomposition for the tuned CapsProm, a cascade-randomization sanity check, and a predeclared agreement rule with the in-silico mutagenesis of substitution sensitivity v2; descriptive; approved 2026-12-11 (R-889), no contract yet | `specs/capsule_internals_and_attribution_proposal.md` |
 | F1 to F5 | Candidate fixes for capsule collapse | `specs/capsule_collapse_investigation_proposal.md` |
 | Eligible-scope EDA (`eda_eligible_scope_v1`) | Descriptive characterization of the 82 eligible identities (36 published and 36 reconstructed prokaryotic, 10 eukaryotic): positional signal, composition covariates with their raw AUROC, homology redundancy, and recurrent 3-mers, on training partitions; selects nothing; thesis Section 4.5 (R-862) | `specs/eda_feature_interpretability_v2.md` |
+| Spacer profile (`eda_spacer_profile_v1`) | Add-on to the eligible-scope EDA: per window, the spacer between a `TTGACA` (at most 2 mismatches) and a `TATAAT` (at most 1, in the -10 search window) at 12 to 22 bp, best total mismatches, ties between spacers dropped; non-promoters as the chance baseline; training partitions of the 36 published datasets; thesis Figure 5 | `scripts/run_spacer_profile.py` |
 
 ## Inputs (`specs/modeling_methodology.md`, representations)
 
