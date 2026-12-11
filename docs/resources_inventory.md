@@ -7,6 +7,8 @@ carries the UTC time of its measurement. Earlier states are in
 Measured on 2026-12-11 between 12:29 and 12:40 UTC by read-only queries (`df`, `du`,
 `free`, `nvidia-smi`, `ps`, `find`); nothing was written on a remote host. Repository
 at commit `4c63cc9`. Job states come from `manifests/remote_jobs.json` and `ps`.
+`bioserver01` and `bionas01` were measured at 13:00 UTC, after the owner installed a
+project key on both.
 
 ## Hosts
 
@@ -16,8 +18,8 @@ at commit `4c63cc9`. Job states come from `manifests/remote_jobs.json` and `ps`.
 | `bioserver04` | 16 threads, 30 GB | none | none | `/` 246 GB, 45%, 131 GB free; `/mnt/data` 6.9 TB, 30%, 4.6 TB free | 0.0; idle |
 | `bioserver02` | 8 threads, 62 GB | none | gcc 7.5.0 | `/` 2.7 TB, 78%, 585 GB free | 8.1; eight CPU processes |
 | `homegpu01` | 8 threads, 7 GB (WSL) | GTX 1080 8 GB, driver 582.66 | none | `/` 1007 GB, 11%, 859 GB free | 0.1; idle, up 1 h 24 min |
-| `bioserver01` | not measured | not measured | not measured | not measured | SSH refused the key (`Permission denied`) |
-| `bionas01` | not measured | not measured | not measured | not measured | unreachable: its route is through `bioserver01` |
+| `bioserver01` | 8 threads, 23 GB | none | gcc 4.6.3 | `/` 184 GB, 48%, 92 GB free | 0.0; idle. Gateway only |
+| `bionas01` | QNAP NAS (Linux 5.10.60-qnap) | none | n/a | `/share/CACHEDEV1_DATA` 12.8 TB, 75%, 3.2 TB free | backup destination |
 | workstation | not measured here | none used | n/a | not measured here | shared by all sessions |
 
 Notes:
@@ -28,6 +30,13 @@ Notes:
   Files under `/mnt/data/dprom` are therefore readable and writable from
   `bioserver02`. Whether this fits the RegulonDB placement rules is an open question
   for the owner.
+- `bioserver01` runs Ubuntu 12.04 with OpenSSH 5.9, which accepts no ed25519 key. The
+  workstation (WSL) reaches it and `bionas01` with the RSA key
+  `~/.ssh/capsprom_bioserver01` and `PubkeyAcceptedAlgorithms +ssh-rsa`; `bionas01`
+  is reached only through `bioserver01` (`ProxyJump`).
+- `bionas01` keeps its data volume on software RAID with snapshots (nine snapshot
+  mounts). Deleted files keep using space until their snapshot expires. Shared
+  folders, the account quota, and the snapshot retention were not checked.
 - `/mnt` on `bioserver03` is an LVM volume (`vg0-Users`) shared with other users of
   the host; no software RAID is visible (`/proc/mdstat` is empty). Hardware
   redundancy was not checked.
@@ -95,8 +104,8 @@ by design, 1 interrupted.
 ## Backups
 
 No backup of any run folder was found. `bionas01` is the approved backup destination
-(owner, 2026-12-11), reached through `bioserver01`; neither accepted the project keys
-on 2026-12-11.
+(owner, 2026-12-11), reached through `bioserver01`. It has 3.2 TB free, against
+904 GB of project data on `bioserver03`. No backup folder exists there yet.
 
 ## What may be cleaned (each needs owner approval)
 
