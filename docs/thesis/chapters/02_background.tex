@@ -57,11 +57,13 @@ contains such a pattern.
 Functional annotation assigns biological meaning to genomic regions. In this
 thesis, the annotation target is the promoter: the DNA region where RNA
 polymerase binds and starts transcribing a gene. The first transcribed base is
-the transcription start site (TSS), numbered $+1$; positions upstream of it
-are negative and positions downstream positive, with no position zero. The TSS
-is the coordinate reference for every window used in this thesis, so a window
-written $-60$ to $+20$ spans 60~bp upstream of the TSS, the TSS itself, and
-20~bp downstream. Figure~\ref{fig:promoter-elements} places the promoter
+the transcription start site (TSS), numbered $+1$ in the biological
+literature; positions upstream of it are negative and positions downstream
+positive, with no position zero. The TSS is the coordinate reference for every
+window used in this thesis, but the window builds count it as position 0, so a
+window written $-60$ to $+20$ spans 60~bp upstream of the TSS, the TSS itself,
+and 20~bp downstream, 81~bp in all. Upstream positions agree in the two
+conventions; a downstream position is one less than in the $+1$ numbering. Figure~\ref{fig:promoter-elements} places the promoter
 elements of the three domains, described below, and the windows of this thesis
 on that coordinate axis.
 
@@ -127,7 +129,8 @@ on that coordinate axis.
 \end{tikzpicture}
 \caption[Promoter elements and windows on the TSS axis]{Promoter elements of
 the three domains and the windows of this thesis, on one axis of positions
-relative to the TSS ($+1$; there is no position zero). The drawing is
+relative to the TSS ($+1$, with no position zero; the window builds count the
+TSS as 0, as stated in the text). The drawing is
 schematic: positions are approximate and element lengths illustrative. Gray
 boxes are core elements, white boxes elements that modulate initiation; the red
 bent arrow marks the TSS and the direction of transcription. Teal bars are the
