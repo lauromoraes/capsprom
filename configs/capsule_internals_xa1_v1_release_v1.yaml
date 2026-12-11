@@ -1,11 +1,13 @@
 # Release of configs/capsule_internals_xa1_v1.yaml (XA1, the capsule internals reading): inner folds only,
-# no test file. It opens only inner_reading_enabled, which stays false until the owner authorizes it.
+# no test file. It opens only inner_reading_enabled, opened by the owner's authorization.
 release:
   name: capsule-internals-xa1-v1-release-v1
   version: 1.0.0
-  status: drafted_awaiting_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-11'
+  authorization_source: explicit_owner_instruction "Autorizo as duas (the XA1 and XA2 calibration releases), 2026-12-11"
   drafted_on: '2026-12-11'
-  research_log: R-894, R-898, R-900
+  research_log: R-894, R-898, R-900, R-903
 scope:
   contract_sha256: e91e4c1aeb2165d66d90662e06517fc673151d17e78731e4d5f977d30b1a491a
   stage: xa1
@@ -97,4 +99,4 @@ scope:
   return: plan states, the readout and the per-job npz (PFM, PPM, IC), checksum-verified; candidate tables
     and MLflow stores stay on the host
 execution_gates:
-  inner_reading_enabled: false
+  inner_reading_enabled: true

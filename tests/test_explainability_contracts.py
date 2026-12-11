@@ -38,7 +38,7 @@ RELEASES = [("configs/capsule_internals_xa1_v1_release_v1.yaml", "xa1", "inner_r
 
 
 @pytest.mark.parametrize("path,stage,gate", RELEASES)
-def test_drafted_release_pins_its_contract_and_stays_closed(path, stage, gate, tmp_path):
+def test_authorized_release_pins_its_contract_and_opens_its_gate_alone(path, stage, gate, tmp_path):
     from capsprom import xa_run
     from capsprom.recon_global import check_release
 
@@ -47,12 +47,14 @@ def test_drafted_release_pins_its_contract_and_stays_closed(path, stage, gate, t
     assert contract_gate == gate and release["scope"]["stage"] == stage
     sha = sha256_file(ROOT / contract_path)
     assert release["scope"]["contract_sha256"] == sha
+    assert release["release"]["status"] == "authorized"
+    assert [g for g, open_ in release["execution_gates"].items() if open_] == [gate]
+    check_release(ROOT / path, "contract_sha256", sha, gate)
+    release["execution_gates"][gate] = False
+    closed = tmp_path / "release.yaml"
+    closed.write_text(yaml.safe_dump(release), encoding="utf-8")
     with pytest.raises(Exception):
-        check_release(ROOT / path, "contract_sha256", sha, gate)
-    release["execution_gates"][gate] = True
-    opened = tmp_path / "release.yaml"
-    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
-    check_release(opened, "contract_sha256", sha, gate)
+        check_release(closed, "contract_sha256", sha, gate)
     e11 = yaml.safe_load((ROOT / "configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml").read_text(encoding="utf-8"))
     for name, entries in release["scope"]["models"].items():
         assert entries == e11["scope"]["models"][name]

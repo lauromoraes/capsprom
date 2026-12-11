@@ -1,12 +1,14 @@
 # Calibration release of configs/corrected_attribution_xa2_v1.yaml (XA2, corrected attribution): inner folds
-# only, no test file. It opens only calibration_enabled, which stays false until the owner authorizes it.
+# only, no test file. It opens only calibration_enabled, opened by the owner's authorization.
 # The test-maps release is drafted after this readout fixes the step count.
 release:
   name: corrected-attribution-xa2-v1-calibration-release-v1
   version: 1.0.0
-  status: drafted_awaiting_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-11'
+  authorization_source: explicit_owner_instruction "Autorizo as duas (the XA1 and XA2 calibration releases), 2026-12-11"
   drafted_on: '2026-12-11'
-  research_log: R-894, R-898, R-900
+  research_log: R-894, R-898, R-900, R-903
 scope:
   contract_sha256: ac15744fea588994577b0ea4f222fd7867d5be12fa752805f79ad719ceb2ddca
   stage: xa2-calibration
@@ -150,5 +152,5 @@ scope:
   return: plan states, the readout and the per-job npz (completeness errors, sanity profiles), checksum-verified;
     MLflow stores stay on the host
 execution_gates:
-  calibration_enabled: false
+  calibration_enabled: true
   test_maps_enabled: false
