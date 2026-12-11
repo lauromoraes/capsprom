@@ -19881,3 +19881,14 @@ The contract's pending list keeps only the bounded release.
 - **Still open.** Decision 2, the explainability protocol changes of section 6 as a new protocol version. The host comes from the ResourcesManager and the code review from the CodeSteward.
 - **Next.** The Experiments session drafts the contracts and releases. Nothing runs before each release is authorized.
 - **State.** The spec status and the glossary rows now record the approval. No contract, gate or run changed.
+
+## R-890 · 2026-12-11 · Explainability protocol version 2 drafted
+
+- **Decision (project owner, 2026-12-11, "Sim, redija o v2").** Asked whether the section 6 changes of `specs/capsule_internals_and_attribution_proposal.md` should become a new protocol version, the owner said yes and asked for the draft.
+- **Draft** `specs/explainability_protocol_v2.md`. It needs the owner's approval of the text before it governs. It supersedes `specs/explainability_protocol.md` (version 1, sha256 `8f590e15…`, unchanged) for readings whose contracts are drafted after that approval. Changes:
+  - the one-hot gradient correction for every gradient method (Majdandzic et al. 2023);
+  - the integrated-gradients baseline and step rule fixed per reading in its contract, on inner validation only;
+  - mandatory randomized-weights and shuffled-input controls, with match thresholds taken from the randomized-weights control;
+  - matrix rows for primary-capsule lengths (level 1) and the capsule vote decomposition (level 2), with comparisons across models only at layers of equal depth;
+  - the routing perturbation test only where the model's own coupling diagnostic departs from uniform, by a departure fixed in the contract before the diagnostic is read.
+- **State.** No other spec, contract, gate or run changed. Specs that cite version 1 keep citing it until the approval.
