@@ -419,7 +419,8 @@ def tss_summary(estimates, target: int) -> dict[str, Any]:
             "signed_median": statistics.median(signed)}  # fmt: skip
 
 
-def pgcaps_job_diagnostics(model, valid: list[tuple[str, int]], device: str = "cpu") -> dict[str, Any]:
+def pgcaps_job_diagnostics(model, valid: list[tuple[str, int]], device: str = "cpu",
+                           shifts: tuple[int, ...] = SHIFT_TEST) -> dict[str, Any]:  # fmt: skip
     """At the best epoch, on validation rows: MCC, TSS estimate, geometry, saturation, BCE and L_tss,
     and the shift test."""
 
@@ -437,7 +438,7 @@ def pgcaps_job_diagnostics(model, valid: list[tuple[str, int]], device: str = "c
         hooks.append(model.head.register_forward_hook(lambda m, i, out: head_lengths.append(out.norm(dim=-1))))
     model.eval()
     out: dict[str, Any] = {"rows": len(valid)}
-    for shift in (0, *SHIFT_TEST):
+    for shift in (0, *shifts):
         moved = torch.full((len(x),), shift, dtype=torch.long, device=device)
         head_lengths.clear()
         logits, lengths = _scores(model, shift_windows(x, moved), captured=captured if c7 else None)
@@ -465,7 +466,8 @@ def pgcaps_job_diagnostics(model, valid: list[tuple[str, int]], device: str = "c
     return out
 
 
-def w0_job_diagnostics(model, model_name: str, valid: list[tuple[str, int]], device: str = "cpu") -> dict[str, Any]:
+def w0_job_diagnostics(model, model_name: str, valid: list[tuple[str, int]], device: str = "cpu",
+                       shifts: tuple[int, ...] = SHIFT_TEST) -> dict[str, Any]:  # fmt: skip
     """The shift test for a W0 checkpoint (validation MCC only; W0 has no TSS estimate)."""
 
     import torch
@@ -477,7 +479,7 @@ def w0_job_diagnostics(model, model_name: str, valid: list[tuple[str, int]], dev
     adapter = MODEL_ADAPTERS[model_name]
     model.eval()
     out: dict[str, Any] = {"rows": len(valid), "shift_test": {}}
-    for shift in (0, *SHIFT_TEST):
+    for shift in (0, *shifts):
         moved = shift_windows(x, torch.full((len(x),), shift, dtype=torch.long)).transpose(1, 2)
         with torch.no_grad():
             decided = torch.cat([adapter.decide(model(moved[s : s + BATCH])) for s in range(0, len(moved), BATCH)])
