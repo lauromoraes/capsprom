@@ -20234,3 +20234,23 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 
 - **Decision (project owner, 2026-12-11, "Mantenha tudo").** The release of the PGCaps trio pilot (`configs/pgcaps_trio_pilot_v1_release_v1.yaml`, retention) deletes the host copy of the training rows after the readout unless the owner decides otherwise. The owner keeps everything: the six materialized files (the CNNProm *E. coli* training rows included, under the R-801 extension and R-884) and the 300 PGCaps best checkpoints stay in `/home/lauro/capsprom_runs/pgcaps_trio_pilot_v1` on homegpu01 (85 MB in all). The workstation keeps the originals.
 - **State.** Nothing deleted or changed on the host; no dataset, split, contract or run changed.
+
+## R-917 · 2026-12-11 · PGCaps shift control drafted: W0 with the trio's training shift (W0s)
+
+- **Request (project owner, 2026-12-11, "Rascunhe o controle").** The R-818 shift test compared PGCaps arms trained with a random -10..+10 nt shift against W0 trained without one, so it mixes training regime and architecture; on synthetic rows PGCaps v5 holds only inside its training offset range (R-880).
+- **Draft.** `configs/pgcaps_shift_control_v1.yaml`, status drafted, every gate closed. One new arm, W0s: pilot W's W0 with the engine's existing `shift_augmentation` (pilot K's K3 mechanism, R-825) set to 10, on the trio, seeds 42 to 46, inner folds only; 75 fits on homegpu01, where W0, the trio checkpoints and the six data files already are (R-916; RegulonDB allowed there, R-884). A W0 equivalence job (shift off) runs first. The shift test is widened to -20..+20 nt in steps of 5 for all 375 best checkpoints of W0, W0s, PG1, PG2v5 and PG2pv5, so it reaches shifts no arm trained on.
+- **Reading, fixed before any fit.** Retention = validation MCC at a shift minus at none, averaged inside (+-5, +-10) and outside (+-15, +-20) the training range. On C. pneumoniae and E. coli: "the training shift explains the robustness" if PG2v5 retains at most 0.02 more than W0s on both, "PGCaps adds robustness" if more than 0.02 on both, else "mixed"; the same for PG2pv5. Descriptive; only "PGCaps adds robustness" outside the range would reopen a question for the owner.
+- **Known before drafting.** K3 (+-2 nt) lowered the G3 refit v3 lock's validation MCC (-0.051, +0.005, -0.040; R-839), so W0s is expected to cost MCC unshifted; the draft measures that cost and selects nothing from it.
+- **Open questions (6).** Shift range of W0s; the widened test; the engine mechanism against the trio's per-epoch generator; a PG2v5 arm without the shift (left out); host and seeds; the reading margin (0.02).
+- **Estimated cost.** Under 2 h on homegpu01 (75 W0 fits took about 1 h in pilot W; the widened test about twice the trio's 20-min diagnose).
+- **State.** No code, dataset, split, run or other contract changed. No test partition was read.
+
+## R-918 · 2026-12-11 · PGCaps shift control: owner answers
+
+- **Decision (project owner, 2026-12-11, "Aceito as seis").** The six recommendations of R-917 are adopted: W0s trains with the trio's -10..+10 nt shift; the shift test runs -20..+20 nt in steps of 5 on all five arms from the kept checkpoints; the engine's `shift_augmentation` is the mechanism; no PG2v5 arm without the shift; homegpu01 with seeds 42 to 46; reading margin 0.02 on the retention. Recorded in `owner_answers` of `configs/pgcaps_shift_control_v1.yaml`, which stays drafted until the design is approved.
+- **State.** No code, dataset, split or run changed. No test partition was read.
+
+## R-919 · 2026-12-11 · PGCaps shift control: design approved
+
+- **Decision (project owner, 2026-12-11, "Aprovo").** `configs/pgcaps_shift_control_v1.yaml` is approved: status design_approved_execution_blocked, SHA-256 6226076176d2b158…. The design gate is open; the code gate (the W0s runner on the pilot W pattern with the engine's `shift_augmentation` at 10, the widened shift test, tests, `make check-remote`, the engine hash pinned) and the execution gate (a timing probe and a release for homegpu01) stay closed.
+- **State.** No code, dataset, split or run changed. No test partition was read.

@@ -1,0 +1,166 @@
+# Shift control of the PGCaps trio pilot v1: is the shift robustness of the PGCaps arms (R-818) a
+# property of the architecture or of the training shift they were given? W0, the pilot W anchor,
+# trained with the same -10..+10 nt training shift (arm W0s) on the same trio, inner folds only, and
+# a shift test widened past the training range for every kept checkpoint. Exploratory: it selects
+# nothing on test data and promotes nothing to the lock. Drafted R-917; owner answers R-918;
+# approved R-919; every gate that runs anything is closed.
+contract:
+  name: pgcaps-shift-control-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-11'
+  approved_on: '2026-12-11'
+  approved_by: project_owner
+  approval_log: R-919 ("Aprovo")
+  research_log: R-818, R-839, R-880, R-907, R-916, R-917, R-918, R-919
+  specification: this file (no proposal section; follows from R-818 and R-880)
+  role: exploratory_control
+  confirmatory_use_enabled: false
+  state_file: none
+  purpose: >-
+    the PGCaps trio pilot read a descriptive shift test (R-818): with the validation windows shifted
+    by up to 10 nt, W0 lost about half its validation MCC and PG2v5 10 to 20 %. The PGCaps arms were
+    trained with a random shift of -10..+10 nt and W0 was not, so the comparison mixes training
+    regime and architecture. On synthetic rows PGCaps v5 holds only inside its training offset
+    range (R-880). This control trains W0 with the same shift and widens the test to shifts the
+    training never saw.
+  owner_decision_needed: approval of this contract (open questions below)
+  forking_paths_note: >-
+    designed after the R-818 shift test was read; the question comes from that reading. Nothing
+    here is tuned on the trio: the shift range is the PGCaps trio's, and the reading rule below is
+    fixed before any W0s fit. Pilot K's K3 (shift +-2 nt on the G3 refit v3 lock) lowered the
+    validation MCC (-0.051, +0.005, -0.040; R-839), so W0s is expected to cost MCC unshifted; that
+    cost is measured, not used to choose anything.
+
+inputs:
+  trio_contract: configs/pgcaps_trio_pilot_v1.yaml
+  trio_contract_sha256: 0fb03d1f07385d22271392b2b67bc5706a5d7898ef846cdda16d5d242af35f28
+  trio_release: configs/pgcaps_trio_pilot_v1_release_v1.yaml
+  trio_release_sha256: fafbfcb092fb9fe0f58d13e0f94c8bb066c1c8cd23777b8edad77f29b98f079c
+  trio_plan: outputs/remote_snapshots/pgcaps_trio_pilot_v1/outputs/pgcaps_trio_pilot_v1/plan_state.json  # R-818
+  trio_plan_sha256: 0a4583f706f17c03658c98cf11a30f121ff57b3241020a594078cf1de857e086
+  trio_diagnostics: outputs/remote_snapshots/pgcaps_trio_pilot_v1/outputs/pgcaps_trio_pilot_v1/diagnostics.json  # R-818
+  trio_diagnostics_sha256: 02d483447363f6d024b2c810b836da0909b321bbbff67a2628215b7fdefac09a
+  anchor_contract: configs/modeling_pilot_w_v1.yaml
+  anchor_contract_sha256: a20bc266e8dd1967792a57236734dd821d90f33c698dfa7ee23c20aeedeead89
+  anchor_plan: outputs/remote_snapshots/modeling_pilot_w_v1/plan_state.json
+  anchor_plan_sha256: 686cdb42ef535995a2ecdf37d2723f4abe6b45bc03137748eb6fa52c5533967a
+  shift_precedent: configs/modeling_pilot_k_v1.yaml  # K3, engine shift_augmentation (R-825, R-839)
+  shift_precedent_sha256: dc91f0c27b092a6b53df6661c342742dd8249257001d789450ef3f3b4da3eefb
+  g3_study_contract: configs/capsprom_g3_local_study_v1.yaml
+  g3_study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  g3_lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  g3_lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  window_policy: specs/sequence_window_policy.md  # prokaryotic windows -60..+20, TSS at index 60
+  window_policy_sha256: 4d56c3f8db4ce5fa3d4aa21d2c0f29c1f3bd6166b680900c391de0c0b05c7548
+  engine_code: src/capsprom/neural_training.py, pinned by hash at the code gate (other sessions edit it)
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: >-
+    a thin capsprom module on the pilot W pattern: W0s is make_w_fit for W0 with the engine's
+    shift_augmentation set to 10 (the pilot K mechanism, already in neural_training); the shift
+    test reuses the PGCaps trio diagnose path on each kept best checkpoint. Not yet written
+  datasets:  # the PGCaps trio, orig-common-v1
+    - {dataset_id: cdbprom-chlamydophila-pneumoniae.orig-common-v1, size_class: small}
+    - {dataset_id: cnnprom-ecoli-sigma70.orig-common-v1, size_class: medium}
+    - {dataset_id: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, size_class: large, read: descriptive only (ceiling, as the trio)}
+  arms:
+    W0: {role: anchor, pilot W's W0 (the G3 lock under F1 at twice the lock rate), reused from the pinned plan and checkpoints, no new fit}
+    W0s: {role: control, W0 with each training row moved by a uniform shift in -10..+10 nt per batch, vacated positions zero (N), the same rule for both classes; validation rows unshifted}
+    PG1: {role: read only, the trio pilot's kept checkpoints, no new fit}
+    PG2v5: {role: read only, the trio pilot's kept checkpoints, no new fit}
+    PG2pv5: {role: read only, the trio pilot's kept checkpoints, no new fit}
+  seeds: [42, 43, 44, 45, 46]
+  folds: [0, 1, 2, 3, 4]
+  fits: 75  # W0s only: 3 datasets x 5 seeds x 5 folds
+  training_rules: W0's, unchanged (G3 study contract - maximum 50 epochs, patience 15, best validation MCC at threshold 0.5; the lock's batch and twice its rate)
+  shift_draws: >-
+    from the engine's global random stream, seeded by the fit's seed and kept in the checkpoint (pilot
+    K). The PGCaps trio drew one shift per window per epoch from a generator of its own; both give
+    every training row a uniform shift in -10..+10 once per epoch, so the distributions match, the
+    streams do not
+  equivalence: >-
+    before any W0s job, one W0 fold job (C. pneumoniae, seed 42, fold 0) is rerun on the host with
+    the shift off and must match the pinned plan's best epoch and validation MCC within 1e-12, as in
+    the trio pilot, so the new module leaves W0 unchanged
+  shift_test: >-
+    for every best checkpoint of W0, W0s, PG1, PG2v5 and PG2pv5 (375 checkpoints), validation MCC
+    with every validation window shifted by -20, -15, -10, -5, +5, +10, +15, +20 nt (N-padded);
+    -10..+10 lies inside the PGCaps and W0s training range, +-15 and +-20 outside it. At +20 the TSS
+    sits at index 80, the last position; at -20 the upstream 20 nt leave the window. For the PGCaps
+    arms also the TSS estimate (share within 2 nt of the shifted TSS)
+  host:
+    all: homegpu01 (GTX 1080), the host of W0 and of the trio checkpoints (kept there, R-916), so the pairing is same-host
+    device: cuda
+    data: the six trio files already on the host (R-916); RegulonDB rows allowed there (R-884)
+  cost_estimate: >-
+    75 W0 fits took about 1 h of pilot W's 375-job run; the shift test reads 375 checkpoints at 8
+    shifts, about the trio diagnose (20 min) twice. Under 2 h in all; a timing probe replaces this
+    before the run
+
+measures:
+  primary: >-
+    retention per (dataset, arm, seed): mean over the five folds of the validation MCC at a shift,
+    minus the same at no shift; read as the mean over -10, -5, +5, +10 (inside) and over -20, -15,
+    +15, +20 (outside)
+  secondary:
+    - unshifted validation MCC, W0s against W0 (the cost of the shift), median paired difference over seeds
+    - collapses (best validation MCC below 0.05, R-485) and late starts (R-509) of W0s
+    - per shift, the full MCC curve per arm; for the PGCaps arms the TSS estimate within 2 nt
+  pairing: (dataset, seed) - W0s against W0, and PG2v5 against W0s
+
+decision:  # fixed before any W0s fit; descriptive, no significance test on three datasets
+  delta_mcc: 0.02
+  read_datasets: [cdbprom-chlamydophila-pneumoniae.orig-common-v1, cnnprom-ecoli-sigma70.orig-common-v1]
+  readings: >-
+    inside the training range: "the training shift explains the robustness" when the median over
+    seeds of (PG2v5 retention - W0s retention) is at most +delta on both read datasets; "PGCaps adds
+    robustness" when it is above +delta on both; otherwise "mixed". Outside the range: the same
+    three labels on the outside retention. The same readings for PG2pv5. A difference equal to a
+    bound within 1e-12 counts as within it.
+  use: >-
+    descriptive; it reopens nothing by itself. "PGCaps adds robustness" outside the range would
+    contradict R-880 on project rows and would go to the owner as a question for the PGCaps line;
+    any other reading closes the R-818 shift question
+  promotes_to_lock: false
+  scores_reported_as_performance: never
+
+open_questions:  # answered R-918: every recommendation adopted (owner_answers)
+  1: >-
+    The shift of W0s. Recommended: -10..+10 nt, the PGCaps trio's range, so only the architecture
+    differs. Alternative: also a +-2 nt arm, as K3; K3 already measured that cost on the G3 refit v3
+    lock (R-839).
+  2: >-
+    The widened shift test. Recommended: -20..+20 in steps of 5 for all five arms, from the kept
+    checkpoints. Alternative: keep R-818's -10..+10 only, which cannot tell a wider positional band
+    from invariance.
+  3: >-
+    The shift mechanism. Recommended: the engine's shift_augmentation (pilot K), which needs no new
+    training code; its draws come from the global stream rather than a generator of its own (design
+    shift_draws). Alternative: port the trio's per-epoch generator into the W path, which changes the
+    engine.
+  4: >-
+    PGCaps without the training shift. Recommended: not in this control. A PG2v5 arm trained without
+    the shift would ask the converse question (does PGCaps lose its robustness), at 75 more PGCaps
+    fits (about 3 h on homegpu01).
+  5: >-
+    Host and seeds. Recommended: homegpu01, seeds 42 to 46, as W0 and the trio.
+  6: >-
+    The reading margin. Recommended: delta 0.02 on the retention, twice the trio's 0.01, because
+    retention is a difference of two MCC means. Alternative: 0.01.
+
+gates:
+  design_approval: {status: open, by: 'R-919'}
+  code: {status: closed, needs: 'design approval; the runner, the widened shift test, tests, make check-remote; engine hash pinned'}
+  execution: {status: closed, needs: 'code open, a timing probe, and a release for homegpu01; contract hash recorded in the run'}
+
+owner_answers:  # "Aceito as seis" (project owner, 2026-12-11), the six recommendations
+  w0s_shift: -10..+10 nt, the PGCaps trio's range
+  shift_test: -20..+20 nt in steps of 5, all five arms, from the kept checkpoints
+  mechanism: the engine's shift_augmentation (pilot K), draws from the global stream
+  pgcaps_without_shift: not in this control
+  host_and_seeds: homegpu01, seeds 42 to 46
+  reading_margin: delta 0.02 on the retention
