@@ -121,7 +121,7 @@ with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
 
 | Campaign | Run folder under `/mnt/nupeb/dprom` | Processes | Started (UTC) | Jobs done | Size |
 |---|---|---|---|---|---|
-| Substitution sensitivity, stage 1a (E11) | `substitution_sensitivity_v2` | 8 | 15:02 | 135 of 1,620 (20:07) | 55 MB (20:07) |
+| Substitution sensitivity, stage 1a (E11) | `substitution_sensitivity_v2` | 8 | 15:02 | 188 of 1,620 (23:01) | 55 MB, 15 MB of it output (23:01) |
 | Capsule internals reading (XA1) | `explainability_xa1_v1` | 4; ended 21:12, every shard exit 0; readout running | 19:47 | 1,080 of 1,080 | 11.6 GB |
 | Corrected attribution, calibration (XA2) | `corrected_attribution_xa2_v1` | 4 (shards 0 to 3 of 8) | 21:12 | 23 of 1,620 | 5 MB of output |
 
@@ -139,6 +139,13 @@ with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
   only the eight E11 processes ran. Limits: one dataset, different seeds before and
   after, and time per fit taken from consecutive `result.json` times. Only the wall
   time changes; the Experiments session was told.
+- E11 stage 1a at 23:01 UTC: 188 jobs done in 8 h, all of the tuned CapsProm, none
+  failed; 10 to 25 jobs an hour over the last six hours, 22 on average. The 352
+  CapsProm jobs left take about 16 h at that pace. The 1,080 jobs of the two CNN
+  models have not run; if they are faster in the proportion the XA2 release
+  measured (43% and 25% of the CapsProm time), the stage ends during 2026-12-13.
+  That proportion comes from another experiment, and the size of the remaining
+  datasets was not measured.
 - XA1 was launched by `explainability_xa1_v1/xa_chain.sh` (R-903), which no longer
   runs.
 - Every write stays in the campaign's own output folder: shard plan states (the
