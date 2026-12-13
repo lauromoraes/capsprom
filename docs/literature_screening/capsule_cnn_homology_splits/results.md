@@ -34,7 +34,7 @@ Decisions per record: `work/screening.csv`; extraction: `work/extraction.csv`.
 
 ## Tier A additions from owner PDFs (2026-12-11)
 
-- iPromoter-CLA (P4): CNN+Bi-LSTM versus CapsNet+Bi-LSTM trained on the same five folds of a benchmark
+- iPromoter-CLA (P4): CNN+Bi-LSTM versus CapsNet+Bi-LSTM on one benchmark (shared folds not stated)
   filtered with CD-HIT at 0.85, with random cross-validation and no independent test (§2.1, §3.2.1,
   Table 2). With CapsProm, it is one of two promoter studies with a trained CNN comparator. It meets
   condition (a) only in the weak form (redundancy reduction at 85%, not a homology partition).
