@@ -20510,3 +20510,9 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Scope check.** The Explainability session compared the draft with the contract and found it consistent; it has no methodological objection to the tolerance. It did not check the host, the estimate or the promoter count.
 - **Readout.** The 4.D agreement waits for E11 stage 1b; the per-job profiles are returned when the jobs end, without waiting for it.
 - **Tests.** `make check-remote`: 1731 passed, 70 skipped, 1 failed (`test_pgcaps_synthetic::test_contract_matches_the_runner`, known). The frozen-encoder failure of R-926 is gone after R-936.
+
+## R-941 · 2026-12-13 · Corrected attribution (XA2): test-maps release authorized, with the 1e-5 tolerance
+
+- **Decision (project owner, 2026-12-13, in the Experiments chat).** "Autorizo com 1e-5", to the question naming the XA2 test-maps release and its deviation from the contract (unperturbed test scores reproduced within 1e-5 instead of 1e-6; reasons in R-940).
+- **Release.** `configs/corrected_attribution_xa2_v1_test_maps_release_v1.yaml`, SHA-256 `148674cd8a2971bd6563e4876406f2870f639d34b7461ed9b6a92e919a3a07a1`, `test_maps_enabled` open alone. Scope, steps, models and baselines as drafted in R-940.
+- **Run.** bioserver03 CPU, 4 processes, beside the running A3; code from the commit that records this entry. Returned per job when it ends, without waiting for E11 stage 1b.

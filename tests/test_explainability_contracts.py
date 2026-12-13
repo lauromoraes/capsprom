@@ -76,7 +76,7 @@ def test_xa1_release_v2_recomputes_release_v1_and_opens_its_gate():
     check_release(second, "contract_sha256", b["contract_sha256"], "inner_reading_enabled")
 
 
-def test_xa2_test_maps_draft_keeps_the_calibrated_models_and_stays_closed():
+def test_xa2_test_maps_release_keeps_the_calibrated_models_and_opens_its_gate_alone():
     from capsprom import xa_run
     from capsprom.recon_global import check_release
 
@@ -89,6 +89,6 @@ def test_xa2_test_maps_draft_keeps_the_calibrated_models_and_stays_closed():
         assert b[key] == a["scope"][key], key
     assert b["steps"] == 32 and b["steps_source"]["calibration_release_sha256"] == sha256_file(calibration)
     assert b["unperturbed_tolerance"] == 1e-5 and "contract_deviation" in b
-    assert b["output"] != a["scope"]["output"] and not any(release["execution_gates"].values())
-    with pytest.raises(ValueError):
-        check_release(draft, "contract_sha256", b["contract_sha256"], gate)
+    assert b["output"] != a["scope"]["output"] and release["release"]["status"] == "authorized"
+    assert [g for g, open_ in release["execution_gates"].items() if open_] == [gate]
+    check_release(draft, "contract_sha256", b["contract_sha256"], gate)

@@ -1,10 +1,13 @@
 # Test-maps release of configs/corrected_attribution_xa2_v1.yaml (XA2, corrected attribution): the final models on
-# the test promoters, at the 32 steps fixed by the calibration (R-924). It opens only test_maps_enabled, which stays
-# false until the owner authorizes this release. The maps select nothing and change no model, threshold or feature.
+# the test promoters, at the 32 steps fixed by the calibration (R-924). It opens only test_maps_enabled, opened by the
+# owner's authorization (R-941). The maps select nothing and change no model, threshold or feature.
 release:
   name: corrected-attribution-xa2-v1-test-maps-release-v1
   version: 1.0.0
-  status: drafted_awaiting_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-13'
+  authorization_source: explicit_owner_instruction "Autorizo com 1e-5" (this release and its contract_deviation), 2026-12-13
+  authorization_log: R-941
   drafted_on: '2026-12-13'
   research_log: R-894, R-924, R-929, R-940
 scope:
@@ -126,7 +129,7 @@ scope:
   test_partitions: the 36 test panels, each checked by SHA-256 before use; only promoters are mapped. The same panels
     were already scored by these models under their own test releases
   unperturbed_tolerance: 1.0e-05
-  contract_deviation:  # needs the owner's explicit approval
+  contract_deviation:  # approved by the owner by name (R-941)
     item: the contract asks each job to reproduce the stored test scores within 1e-6; this release uses 1e-5
     reason: the stored scores were written by a GPU and this stage runs on the CPU. On inner validation rows (seed 13,
       fold 0, 9 datasets, no test row) float32 and float64 CPU scores already differ by up to 2.4e-6 (G2a), 1.2e-6 (G1)
@@ -161,4 +164,4 @@ scope:
     per-sequence attribution arrays stay on the host under host_only/, and so do the MLflow stores
 execution_gates:
   calibration_enabled: false
-  test_maps_enabled: false
+  test_maps_enabled: true
