@@ -20443,3 +20443,21 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Change.** `specs/external_baselines_proposal.md` is back to its version before R-910, SHA-256 `fa8ac71731124c40f88044af16184972044c60ec0e43b49035ab3c6c80554623`, the one pinned by the approved contract `configs/frozen_encoder_capsule_head_pilot_v1.yaml` (R-808). Only section 8.4 differs; no decision changes.
 - **Where the full-text reading is.** `docs/literature_pending.md`, "Content checks of iPromoter-CLA", already held every fact of the R-910 text; a note there records the decision and why section 8.4 stays older.
 - **Check.** `tests/test_frozen_encoder_pilot.py` passes again. It corrects the failure recorded in R-926.
+
+## R-937 · 2026-12-13 · Capsule internals reading (XA1): recomputation finished, readout returned
+
+- **Run.** Release `configs/capsule_internals_xa1_v1_release_v2.yaml` (`9d82c708...`, R-934) on the bioserver03 CPU, code bb80a8fb. Jobs 2026-12-13T21:18:57Z to 21:35:37Z (16 min 40 s, four shards), readout finished 21:54:53Z (about 19 min); five exit codes 0; 1080 of 1080 jobs completed. No model was run and no test partition was read.
+- **Release v1 output unchanged.** One hash over its jobs, plan states and readout is the same before and after the run (`33fc9984...`).
+- **Output.** Returned to `outputs/remote_snapshots/explainability_xa1_v1_recompute_v1/` (not in git): `readout.json` (SHA-256 `4f7f39f20f91990eb722f9c708cc600796b9832aecbc3f167e9ede1dd84e27ff`), four plan states and 3,240 per-job npz, all checked against host sums (list `517d9b58...`).
+- **Counts against release v1 (bookkeeping; the reading belongs to the Explainability session).** Stable means matched in at least 8 of 15 fits; pair S is the stem maps and pair P the primary capsule lengths (G2a: the matching layer-2 groups).
+
+| Pair, model | Units v1 / v2 | Stable v1 / v2 | Share v2 | Dataset median v2 | Datasets with none v2 | Logo units v1 / v2 (shared) |
+|---|---|---|---|---|---|---|
+| S, G2a | 166,994 / 166,987 | 4,675 / 4,675 | 2.8% | 2.8% | 0 of 36 | 72 / 72 (72) |
+| S, G3 | 167,102 / 167,087 | 6,570 / 6,570 | 3.9% | 3.6% | 1 of 36 | 72 / 72 (72) |
+| P, G2a | 9,730 / 7,651 | 2,644 / 379 | 5.0% | 2.6% | 7 of 36 | 68 / 61 (38) |
+| P, G3 | 9,747 / 9,747 | 1,798 / 1,798 | 18.4% | 3.4% | 10 of 36 | 53 / 53 (53) |
+
+- **Against the recount of R-923.** That recount dropped every G2a pair P unit with threshold 0 (7,208 units, 5.1% stable); the rule of R-928 keeps the windows where such a unit responds above zero, so 443 more units remain and the share is 5.0%. The other three rows keep the stable counts and the logo units of release v1.
+- **Use.** This readout replaces the one of R-922, whose pair P figures for G2a and logo subset must not be used. Logos are drawn only after the Explainability reading.
+- **Next.** Explainability reads it; `host_only/` of release v1 stays on bioserver03 until that reading is closed. The registry entry of the XA1 and XA2 calibration chain is also closed now (both had finished, R-922 and R-924).
