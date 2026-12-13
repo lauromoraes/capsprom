@@ -401,6 +401,91 @@ relies on properties of the source negatives.
 
 \input{figures/results_negative_control}
 
+\subsection{Coding-fraction reference}\label{sec:results-coding-reference}
+
+Genomic GC-matched negatives mostly lie in genes, so the share of a window
+covered by coding sequence separates the classes by itself
+(Section~\ref{sec:methods-eligible-characterization}). To see how much of each
+score this shortcut could explain, a logistic regression with the coding
+fraction as its only feature was fitted on the training partition of each panel
+and scored on the same test records as the models
+(Section~\ref{sec:protocol-negative-controls}). The margin of a model is its MCC
+minus that of this reference. The reading is descriptive, carries no $p$-value,
+and changed no model.
+
+\begin{table}[htbp]
+\centering
+\caption[Coding-fraction reference]{Test MCC beside the coding-fraction
+reference: medians over the 30 primary datasets. The margin is the median over
+datasets of the model's MCC minus the reference's; above and below count the
+datasets whose 95\% bootstrap interval for the margin, over homology groups,
+lies entirely above or below zero. A window is coding when at least 41 of its
+81 bases are in a coding sequence; the stratum columns use the datasets with at
+least 30 promoters and 30 non-promoters in the stratum (23 and 23 for the
+source negatives, 23 and 21 for the genomic ones).}
+\label{tab:results-coding-reference}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Datasets} & \multicolumn{2}{c}{MCC by stratum} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & MCC & Margin & above & below & coding & non-coding \\
+\midrule
+\multicolumn{7}{l}{\textit{Source negatives}} \\
+Coding fraction only & 0.467 & & & & & \\
+Tuned CapsProm & 0.822 & $+0.346$ & 25 & 2 & 0.795 & 0.791 \\
+Matched CNN & 0.794 & $+0.332$ & 25 & 2 & 0.787 & 0.758 \\
+CNNProm & 0.798 & $+0.320$ & 23 & 2 & 0.755 & 0.747 \\
+Logistic regression & 0.483 & $+0.013$ & 12 & 12 & 0.286 & 0.270 \\
+XGBoost & 0.468 & $+0.003$ & 13 & 12 & 0.288 & 0.267 \\
+\midrule
+\multicolumn{7}{l}{\textit{Genomic GC-matched negatives}} \\
+Coding fraction only & 0.475 & & & & & \\
+Tuned CapsProm & 0.782 & $+0.204$ & 23 & 3 & 0.777 & 0.703 \\
+Matched CNN & 0.750 & $+0.193$ & 23 & 3 & 0.754 & 0.689 \\
+CNNProm & 0.731 & $+0.162$ & 21 & 3 & 0.714 & 0.639 \\
+Logistic regression & 0.170 & $-0.267$ & 0 & 30 & 0.068 & 0.033 \\
+XGBoost & 0.163 & $-0.268$ & 0 & 30 & 0.043 & 0.056 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The coding fraction alone was about as strong on both panels, with a median
+AUROC of 0.732 on the source negatives and 0.752 on the genomic ones. A
+reference on GC content alone gave 0.727 and 0.500, as the GC matching intends.
+The three neural models exceeded the coding-fraction reference on most datasets
+(Table~\ref{tab:results-coding-reference}), by a median of 0.32 to 0.35 MCC on
+the source negatives and 0.16 to 0.20 on the genomic ones. On eight datasets the
+reference had an MCC of zero on the source negatives, so the margin there is the
+whole MCC of the model. The neural models did not exceed
+the reference everywhere: on CDBProm \textit{B.~amyloliquefaciens} and CNNProm
+\textit{E.~coli} $\sigma^{70}$ all three fell below it on both panels, and on
+iPro-MP \textit{S.~elongatus} on the genomic one, with intervals below zero. The
+classical models were level with the reference on the source negatives in the
+median, above it on about as many datasets as below, and fell below it on every
+dataset on the genomic ones. On that panel the reference was fitted
+with genomic negatives, whereas every model was trained with the source
+negatives, which favours the reference.
+
+Within a stratum every window has the same coding status. The neural
+models kept a similar MCC in the coding and non-coding strata of the source
+panel. On the genomic panel their MCC was lower in the non-coding stratum,
+where negatives are few (2,515 against 8,572 promoters), although their median
+AUROC was about the same in both (0.936 and 0.932 for the tuned CapsProm).
+Windows whose loci disagree on coding status were too few to read (13 on the
+source panel and 5 on the genomic one).
+
+A median of 33\% of the test promoters of a dataset are intragenic (4\% to
+73\%). At its threshold the coding-fraction reference recovered almost none of
+them, with a median recall of 0.00 on the source panel and 0.06 on the genomic
+one, against 0.93 and 1.00 for intergenic promoters. Against all negatives of
+the panel, in the 23 datasets with at least 30 intragenic promoters, the neural models ranked intragenic promoters with median AUROCs of
+0.939 to 0.945 on the source negatives and 0.921 to 0.932 on the genomic ones,
+and recovered a median of 82\% to 84\% of them. Logistic regression and XGBoost
+gave AUROCs of 0.684 and 0.717 on the source negatives and 0.508 and 0.501 on
+the genomic ones.
+
 
 \section{Components and Inputs (Experiments 5 to 8)}\label{sec:results-features}
 

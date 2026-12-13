@@ -93,6 +93,21 @@ escape. Because unannotated
 promoters among the genomic negatives count against every model, these drops
 are upper bounds.
 
+The coding-fraction reference (Section~\ref{sec:results-coding-reference}) asks
+whether what remains is a separation of intergenic from coding sequence. For
+the neural models it mostly is not: they exceeded the reference on most datasets
+of both panels, separated the classes within the coding and the non-coding
+strata, and recovered most intragenic promoters, which the reference misses. The
+classical models show no such margin, so on the source panels the coding
+fraction alone does as well as their composition features. The answer does not
+hold for every dataset. On CDBProm \textit{B.~amyloliquefaciens} and CNNProm
+\textit{E.~coli} $\sigma^{70}$, and on iPro-MP \textit{S.~elongatus} with genomic
+negatives, no neural model reached the reference, so their scores there are not
+evidence of promoter signal beyond coding status. The first two are also the
+datasets on which the neural models lost most with genomic negatives. The
+reference shows what the coding fraction could explain, not what a model uses,
+and it does not distinguish the three neural models.
+
 Both neural models were weakest on the same four iPro-MP datasets
 (\textit{P. putida}, \textit{S. meliloti}, \textit{B. japonicum}, and
 \textit{P. riograndensis}), where neither exceeded 0.63. The agreement suggests
@@ -164,9 +179,11 @@ reconstructed dataset, the share of the window covered by coding sequence alone
 separates the classes, because the matched negatives mostly lie in genes
 (Section~\ref{sec:methods-eligible-characterization}). A model that keeps its
 score against genomic GC-matched negatives may therefore still separate
-intergenic from coding sequence rather than promoter from non-promoter; the
-coding and non-coding strata of Section~\ref{sec:protocol-negative-controls}
-separate the two readings.
+intergenic from coding sequence rather than promoter from non-promoter. The
+coding-fraction reference and the coding and non-coding strata
+(Section~\ref{sec:results-coding-reference}) make this reading unlikely for the
+neural models on most datasets, but not on those where they do not clearly
+exceed the reference. For the classical models, the threat stands.
 
 The resulting protocol therefore treats negative construction as a controlled
 factor rather than selecting one universally ``best'' negative set. Models

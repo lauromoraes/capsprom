@@ -20404,3 +20404,12 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Checks.** The run folder was rebuilt in a temporary workstation folder from an LF archive of HEAD, the draft and the listed files, without training: the code pins and the eight file hashes match, `prepare` gives 30 units (15 W0, 15 W0s), and probe, check-anchor and run refuse the draft. A temporary copy with the training gate open is accepted by the gate check. Not checked: the host. homegpu01 timed out on SSH on 2026-12-13, so the presence of its files and checkpoints is unconfirmed.
 - **Next.** Owner authorization, then the host checks of the release's start condition once homegpu01 answers.
 - **State.** No run started; no code, dataset, split or contract changed. No test partition was read.
+
+## R-932 · 2026-12-13 · Thesis review finding R40: the coding-fraction reference enters chapters 8 and 9
+
+- **Request.** The owner approved the draft text ("Sim, insira").
+- **Change.** `chapters/08_results.tex` gains the section "Coding-fraction reference" with one table, after the negative-control reading. `chapters/09_discussion.tex` gains a paragraph in the interpretation of results, and the sentence in the threats to validity that announced the strata now gives their result.
+- **Numbers.** Strategy A, the primary of the thesis tables, recomputed by the review from `coding_reference_report.json` (SHA-256 `ee61b443...`, R-921); the readout in R-921 gives strategy C, so its neural medians differ slightly (tuned CapsProm on the source panel: 0.822 under A, 0.830 under C). Medians over the 30 primary datasets. No analysis was rerun.
+- **Limits stated in the text.** All three neural models fall below the reference, with intervals below zero, on CDBProm *B. amyloliquefaciens* and CNNProm *E. coli* sigma70 on both panels and on iPro-MP *S. elongatus* on the genomic panel. On the genomic panel the reference is fitted with genomic negatives and the models with source negatives, which favours the reference.
+- **Left out.** The correlation follow-up of R-921, which exists for strategy C only.
+- **Scope.** Text only; descriptive, outside Holm. The thesis compiles with no undefined references.
