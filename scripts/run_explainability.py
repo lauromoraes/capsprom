@@ -2,6 +2,8 @@
 
   --release <file> --stage xa1|xa2-calibration|xa2-test [--shard i/n]: run the jobs of one stage, or
   every n-th job from i; the release must open that stage's gate alone.
+  An xa1 release whose scope names recompute_from and recompute_release_sha256 rebuilds the matrices
+  from the responses that earlier release stored, without running any model.
   --readout: the stage readout over every shard plan, once all jobs are done (xa1: stability and
   logo subset; xa2-calibration: step rule and sanity tables; xa2-test: the 4.D agreement, which
   needs --e11-dir, the returned E11 v2 stage 1b output).

@@ -170,6 +170,14 @@ def _maps(net: Any, sequences: Sequence[str], settings: Any) -> dict[str, tuple[
     return {pair: (np.concatenate(arrays), fields[pair]) for pair, arrays in parts.items()}
 
 
+def _discovery_inputs(discovery: Sequence[tuple[str, str]], dataset: str, seed: int, fold: int) -> tuple[list[str], list[str]]:
+    """The fold-training promoters and their C2 (dinucleotide-shuffled) copies."""
+
+    shuffled = [x1.dinucleotide_shuffle(s, np.random.default_rng(x1.derived_seed((dataset, seed, fold, r, "xa1-c2"))))
+                for s, r in discovery]  # fmt: skip
+    return [s for s, _ in discovery], shuffled
+
+
 def run_xa1(run: sr.Run, job: Mapping[str, Any], device: str) -> dict[str, Any]:
     """Pairs S and P of one fold checkpoint under the real, C1 and C2 conditions."""
 
@@ -182,9 +190,7 @@ def run_xa1(run: sr.Run, job: Mapping[str, Any], device: str) -> dict[str, Any]:
     validation = [(s, y) for s, r, y in zip(sequences, row_ids, labels) if folds[r] == fold]
     unperturbed = _check_fold(run, source, path, dataset, seed, fold, [s for s, _ in validation], [y for _, y in validation])
     discovery = [(s, r) for s, r, y in zip(sequences, row_ids, labels) if folds[r] != fold and y == 1]
-    real = [s for s, _ in discovery]
-    shuffled = [x1.dinucleotide_shuffle(s, np.random.default_rng(x1.derived_seed((dataset, seed, fold, r, "xa1-c2"))))
-                for s, r in discovery]  # fmt: skip
+    real, shuffled = _discovery_inputs(discovery, dataset, seed, fold)
     settings = model_settings(run, model, dataset, seed, path, device)
     trained = load_net(settings, path)
     torch.manual_seed(x1.derived_seed((dataset, model, seed, fold, "xa1-c1")))
@@ -212,6 +218,47 @@ def run_xa1(run: sr.Run, job: Mapping[str, Any], device: str) -> dict[str, Any]:
         _save(host_dir / f"{condition}_candidates.npz", row_id=np.array([r for _, r in discovery]), **candidates)
     return {"discovery_promoters": len(real), "unperturbed": unperturbed, "checkpoint_sha256": sha256_file(path),
             "model_contract_sha256": source.stage.contract_sha256, "npz_sha256": hashes, "windows": windows}  # fmt: skip
+
+
+def recompute_xa1(run: sr.Run, job: Mapping[str, Any]) -> dict[str, Any]:
+    """The matrices of one fold checkpoint from the responses an earlier XA1 release stored, without
+    running the model. A unit none of whose responses equals its threshold must keep its matrix."""
+
+    source_dir = run.root / run.scope["recompute_from"]
+    plans = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(source_dir.glob("plan_state*.json"))]
+    if any(p["release_sha256"] != run.scope["recompute_release_sha256"] for p in plans):
+        raise ValueError("the stored responses belong to another release")
+    keys = ("model", "dataset", "seed", "fold")
+    [source] = [j for j in _completed(plans) if all(j[k] == job[k] for k in keys)]
+    tail = Path(job["model"]) / job["dataset"] / f"seed-{job['seed']}-{job['fold']}"
+    sequences, labels, row_ids, folds = split(run, job["dataset"])
+    discovery = [(s, r) for s, r, y in zip(sequences, row_ids, labels) if folds[r] != int(job["fold"]) and y == 1]
+    real, shuffled = _discovery_inputs(discovery, job["dataset"], job["seed"], int(job["fold"]))
+    cfg = run.contract["discovery"]
+    cap, pseudocount = int(cfg["maximum_windows_per_unit"]), float(cfg["pseudocount"])
+    hashes, windows = {}, {}
+    for condition, seq in {"real": real, "c1": real, "c2": shuffled}.items():
+        stored = source_dir / "jobs" / tail / f"{condition}.npz"
+        if sha256_file(stored) != source["summary"]["npz_sha256"][condition]:
+            raise ValueError(f"{stored} differs from its recorded hash")
+        with np.load(stored) as z:
+            old = dict(z)
+        with np.load(source_dir / "host_only" / tail / f"{condition}_candidates.npz") as z:
+            candidates = dict(z)
+        if candidates["row_id"].tolist() != [r for _, r in discovery]:
+            raise ValueError(f"{tail}: the stored responses cover other sequences")
+        arrays = {}
+        for pair in ("s", "p"):
+            best, threshold, rf = candidates[f"{pair}_response"], old[f"{pair}_threshold"], old[f"{pair}_receptive_field"]
+            new = x1.unit_matrices(seq, best, candidates[f"{pair}_start"], threshold, int(rf[0]), cap=cap, pseudocount=pseudocount)
+            untied = ~(best == threshold).any(axis=0)
+            if not np.array_equal(new["pfm"][untied], old[f"{pair}_pfm"][untied]):
+                raise ValueError(f"{tail} {condition} {pair}: an unaffected unit changed")
+            arrays |= {f"{pair}_{k}": v for k, v in new.items()} | {f"{pair}_threshold": threshold, f"{pair}_receptive_field": rf}
+            windows[f"{condition}_{pair}"] = int(new["windows"].sum())
+        hashes[condition] = _save(_job_dir(run, job) / f"{condition}.npz", **arrays)
+    kept = {k: source["summary"][k] for k in ("discovery_promoters", "unperturbed", "checkpoint_sha256", "model_contract_sha256")}
+    return kept | {"npz_sha256": hashes, "windows": windows, "source_npz_sha256": source["summary"]["npz_sha256"]}
 
 
 def _ig(net: Any, sequences: Sequence[str], baseline_row: Any, steps: int) -> tuple[np.ndarray, np.ndarray]:
@@ -331,7 +378,12 @@ def run_stage(run: sr.Run, device: str, *, max_jobs: int | None = None) -> dict[
         job["attempts"] += 1
         write_json_atomic(run.plan_path, plan)
         try:
-            job["summary"] = run_xa1(run, job, device) if run.scope["stage"] == "xa1" else run_xa2(run, job, plan, device)
+            if run.scope["stage"] != "xa1":
+                job["summary"] = run_xa2(run, job, plan, device)
+            elif "recompute_from" in run.scope:
+                job["summary"] = recompute_xa1(run, job)
+            else:
+                job["summary"] = run_xa1(run, job, device)
         except Exception as exc:
             job["error"] = f"{type(exc).__name__}: {exc}"
             write_json_atomic(run.plan_path, plan)
