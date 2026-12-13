@@ -20461,3 +20461,35 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Against the recount of R-923.** That recount dropped every G2a pair P unit with threshold 0 (7,208 units, 5.1% stable); the rule of R-928 keeps the windows where such a unit responds above zero, so 443 more units remain and the share is 5.0%. The other three rows keep the stable counts and the logo units of release v1.
 - **Use.** This readout replaces the one of R-922, whose pair P figures for G2a and logo subset must not be used. Logos are drawn only after the Explainability reading.
 - **Next.** Explainability reads it; `host_only/` of release v1 stays on bioserver03 until that reading is closed. The registry entry of the XA1 and XA2 calibration chain is also closed now (both had finished, R-922 and R-924).
+
+## R-938 · 2026-12-13 · Capsule internals reading (XA1): methodological reading of the recomputed readout, and the logo list
+
+- **Request (project owner, "Sim, os dois").** Record the reading of the recomputed XA1 readout (R-937, `readout.json` SHA-256 `4f7f39f2…`) and send the logo list to the MakeFigs session. This entry replaces the figures and the reading of R-923. Pair S is the stem maps and pair P the primary capsule lengths (G2a: the matching layer-2 groups).
+- **Check.** The counts of R-937 were recomputed from the returned matrices and agree.
+
+| Pair, model | Stable (at least 8 of 15 fits) | Dataset median | Maximum | Median IC, stable / other (bits) | Units without windows |
+|---|---|---|---|---|---|
+| S, G2a | 4,675 (2.8%) | 2.8% | 6.7% | 12.4 / 10.6 | 1,493 |
+| S, G3 | 6,570 (3.9%) | 3.6% | 11.4% | 12.5 / 10.6 | 1,393 |
+| P, G2a | 379 (5.0%) | 2.6% | 38.6% | 13.6 / 10.9 | 2,114 |
+| P, G3 | 1,798 (18.4%) | 3.4% | 84.9% | 10.1 / 8.1 | 18 |
+
+- **Reading (level 1, model behaviour only; descriptive, no between-model test was planned; exploratory like every run so far).**
+  - In the typical dataset about 3% of the units are stable, in both models and both pairs. Stable patterns are the exception; 7 (G2a) and 10 (G3) of 36 datasets have none in pair P.
+  - The pooled pair P share of G3 (18.4%) does not show that its capsules learn more distinct patterns. Five datasets hold 55% of the stable units in each model (G3: *C. glutamicum* 85%, *Nostoc* 75% and *K. pneumoniae* 61% of their units).
+  - G2a layer-2 groups that stay silent are now listed as units without windows, not as stable.
+- **Two further measures, made after seeing the results (exploratory, not in the contract).**
+  - Redundancy inside one network: 1,559 of the 1,798 stable G3 capsules (87%) have another unit of the same fit more similar than the match threshold, against 213 of 379 (56%) in G2a. Over all pair P units the shares are 30% and 10%. Part of the G3 share is therefore several capsules of one network repeating one pattern.
+  - Support: 263 of the 1,798 stable G3 units and 28 of the 379 G2a units rest on fewer than 10 windows (10 and 4 on a single window).
+- **Logo list.** The contract's subset is kept unchanged: 258 units. `xa1_logo_list.csv` (SHA-256 `169c7b2c…`, beside the readout, not in git) gives for each unit the job folder, seed, fold, the hashes and window counts of the three conditions, and the two flags below.
+
+| Pair, model | Logos | Fewer than 10 windows | One window | Same network, similar to an earlier logo of its cluster |
+|---|---|---|---|---|
+| S, G2a | 72 | 8 | 3 | 0 |
+| S, G3 | 72 | 14 | 3 | 0 |
+| P, G2a | 61 | 6 | 1 | 1 |
+| P, G3 | 53 | 17 | 2 | 6 |
+
+- **Conditions for drawing.** Every logo shows its window count, and those with fewer than 10 windows carry a visible mark. The C1 and C2 logos of the same unit are drawn with the same information-content axis. A selection for the thesis text takes only logos with at least 10 windows and states that this cut was set after seeing the results.
+- **Held.** The three logos of `cnnprom-ecoli-sigma70` (pair P, G3) are not drawn until the owner decides. Two rest on one window and would print a fragment of a single record of a RegulonDB-derived dataset (rule 2 of `docs/regulondb_license_compliance.md`, applied here as a precaution); the third rests on 9.
+- **State.** The XA1 reading is closed. No code, contract or run changed; no test partition was read.
