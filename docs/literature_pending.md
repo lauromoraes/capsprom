@@ -230,6 +230,11 @@ which owns the thesis text.
 | (context for T30, capsule vs CNN) | note | **It does compare capsules with a CNN.** CNN+Bi-LSTM against CapsNet+Bi-LSTM, first-layer MCC 0.6952 versus 0.7159 (§3.2.1, Table 2). The comparison is one five-fold CV on the iPSW(2L)-PseKNC benchmark (RegulonDB, 3382 promoters and 3382 non-promoters, CD-HIT at 0.85 on the whole set, §2.1). There is no independent test, no parameter matching, no repeated seeds and no statistical test. Hyperparameters are searched on random 4:1 splits of the same data (§2.3, Table 1). By the thesis's own standard (ch. 3 calls the iPro2L-Kresidual benchmark, CD-HIT 0.85 plus random CV, "without homology-aware grouping"), this is not a homology-aware split, so the ch. 3 claim holds. Still, ch. 3 should cite this as the one capsule-versus-CNN comparison in promoter work and say why it differs. Comparisons with other tools reuse published numbers on the same benchmark (Table 5) and on Liu et al.'s set (Table 6) |
 | Internal consistency | note | Table 2 rows are misprinted (CapsNet+Bi-LSTM appears under "Second layer"), and its capsule first-layer MCC (0.7159) differs from the full model (0.7211) because the full model adds self-attention (Table 3) |
 
+Decision kept (M-2, R-805): iPromoter-CLA is related work only, not an external baseline, because
+without code a reimplementation could not be checked against the original. This section is the current
+reading; `specs/external_baselines_proposal.md` section 8.4 keeps its earlier abstract-only text because
+the approved frozen-encoder pilot contract pins that file by hash (R-936).
+
 Review of the iPromoter-CLA checks (LiteratureCheck, 2026-12-11). The section above was committed by
 another session (81c35b0d). Every row was re-read against the PDF and matches: architecture (§2.2,
 Fig. 2), cross-entropy loss with Adam (§2.3), no decoder, no reverse-complement handling, the

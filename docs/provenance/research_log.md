@@ -20436,3 +20436,10 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Line endings.** `reference_acquisition_v10.yaml` and `reference_acquisition_v11.yaml` are pinned in `reference_coordinate_mapping_v6.yaml` by the hash of their CRLF copies (`5a6f9296`, `1cd5ed86`); the files in git have LF endings and hash to `94dfe1e5` and `386a762d`. The content is the same. The appendix gives the repository hashes.
 - **Chapter 2.** EPDnew "admits an annotated promoter mainly when its TSS" lies near a peak, instead of "admits most annotated promoters when their TSS", which overstated its coverage (Dreos et al., 2013).
 - **Scope.** Text only. The thesis compiles with no undefined references.
+
+## R-936 · 2026-12-13 · External baselines spec restored to the bytes pinned by the frozen-encoder pilot
+
+- **Decision (project owner, 2026-12-13).** "Restaure a spec e faça push de tudo".
+- **Change.** `specs/external_baselines_proposal.md` is back to its version before R-910, SHA-256 `fa8ac71731124c40f88044af16184972044c60ec0e43b49035ab3c6c80554623`, the one pinned by the approved contract `configs/frozen_encoder_capsule_head_pilot_v1.yaml` (R-808). Only section 8.4 differs; no decision changes.
+- **Where the full-text reading is.** `docs/literature_pending.md`, "Content checks of iPromoter-CLA", already held every fact of the R-910 text; a note there records the decision and why section 8.4 stays older.
+- **Check.** `tests/test_frozen_encoder_pilot.py` passes again. It corrects the failure recorded in R-926.
