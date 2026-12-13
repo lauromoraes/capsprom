@@ -99,4 +99,4 @@ def test_xa2_test_maps_release_v2_changes_only_the_check_and_the_output_and_stay
               for n in (1, 2))  # fmt: skip
     changed = {k for k in v1["scope"] | v2["scope"] if v1["scope"].get(k) != v2["scope"].get(k)}
     assert changed == {"unperturbed_tolerance", "contract_deviation", "output", "run_folder", "command"}
-    assert v2["scope"]["unperturbed_tolerance"] == 1e-3 and not any(v2["execution_gates"].values())
+    assert v2["scope"]["unperturbed_tolerance"] == 5e-3 and not any(v2["execution_gates"].values())

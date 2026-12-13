@@ -126,16 +126,20 @@ scope:
     the all-zero baseline (sensitivity only) and, for G3, the vote decomposition, on every test promoter
   test_partitions: the 36 test panels, each checked by SHA-256 before use; only promoters are mapped. The same panels
     were already scored by these models under their own test releases
-  unperturbed_tolerance: 1.0e-03
+  unperturbed_tolerance: 5.0e-03
   contract_deviation:  # needs the owner's explicit approval
-    item: the contract asks each job to reproduce the stored test scores within 1e-6; this release uses 1e-3
+    item: the contract asks each job to reproduce the stored test scores within 1e-6; this release uses 5e-3
     reason: the stored scores were written on an RTX 3060, where cuDNN convolutions use TF32 (10-bit mantissa) by
       default; the CPU uses float32. On inner validation rows, TF32 emulated on the CPU changes the scores by 3.9e-5 to
       5.9e-4 (6 datasets per model); the four stopped jobs of release v1 differed by 7.5e-5 to 1.5e-4. The GPU itself
       was not used for this check
     still_detects: a wrong checkpoint. On inner validation rows, the fold 0 models of seeds 13 and 29 differ by at least
       0.17 in some score, in all 36 datasets and the three models; every checkpoint is also checked by SHA-256
-    set: after the v1 stop and before any test map was computed; no test outcome was used. A job above 1e-3 stops its
+    value: about 8 times the largest emulated TF32 change (5.9e-4) and about 34 times below the smallest difference between
+      two seeds (0.17), so that the extreme of 324 jobs does not stop a correct run
+    record: max_score_difference is returned for every job; every job above 1e-3 is listed in the run record and looked
+      at before its maps are read
+    set: after the v1 stop and before any test map was computed; no test outcome was used. A job above 5e-3 stops its
       shard, and the owner is asked
   implementation_readings:
   - the vote contribution of a primary capsule is spread uniformly over its receptive field
