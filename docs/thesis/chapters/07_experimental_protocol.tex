@@ -408,9 +408,22 @@ negatives, do not represent genomic non-promoters, and enter the definitive
 comparisons only where the source design is itself a shuffle. CDS-derived
 negatives ask whether a model separates promoters from coding sequence;
 non-overlapping coding capacity restricts them to the few datasets whose TSS
-inventories leave enough of it, so for the remaining datasets coding status is
-handled at evaluation instead, through a coding-fraction reference and coding
+inventories leave enough of it, so coding status is handled at evaluation
+instead, for every dataset, through a coding-fraction reference and coding
 and non-coding strata reported beside every model.
+
+The rules of that reading were fixed before any test result. The covariate of a
+window is the fraction of its 81 bases that lie in an annotated coding sequence
+on either strand of its exact assembly. The reference is a logistic regression
+with this covariate as its only feature, fitted on the training partition of the
+panel it is read on and scored at threshold 0.5. A window is coding when at
+least 41 of its bases are, and a record with several loci is assigned to a
+stratum only if all of them agree. Promoters are also split by the same rule into
+intragenic and intergenic ones, each set read against all negatives of the panel
+by AUROC and recall only, because MCC would need a set of negatives that the
+split does not define. A stratum or subset with fewer than 30 promoters or 30
+non-promoters is reported by its counts alone. The reading is descriptive, enters
+no family of tests, and selects nothing.
 
 Multi-negative training, in which a model sees more than one negative family
 without any family being redefined as ground truth, is declared but not

@@ -36,9 +36,9 @@ No. & Experiment & Code & Configuration family & Record \\
 1 & Classical baselines & E1 & \texttt{g0\_local\_grid} & Table~\ref{tab:appendix-traceability-records} \\
 2 & Tuned CapsProm against CNNProm, with the preliminary screening of its search space & E3, E2 & \texttt{capsprom\_g3\_local\_study}, \texttt{capsprom\_g3\_local\_final}, \texttt{g1\_local\_cnnprom\_*}, \texttt{capsprom\_g3\_screening}, \texttt{capsprom\_g3\_frozen\_space} & Table~\ref{tab:appendix-traceability-records} \\
 3 & Capsules beyond the stem & E4 & \texttt{capsprom\_g2a\_local\_final}, \texttt{confirmatory\_contrasts} & Table~\ref{tab:appendix-traceability-records} \\
-4 & Search gain and baseline gain & E5 & as Experiments~1 and~2, \texttt{confirmatory\_contrasts} & Table~\ref{tab:appendix-traceability-records} (baseline gain) \\
-5 & Routing ablation & E8 & \texttt{capsprom\_g3\_routing\_ablation} & pending \\
-6 & Token representation & E9 & no configuration yet & pending \\
+4 & Search gain and baseline gain & E5 & as Experiments~1 and~2, \texttt{capsprom\_g3\_reference\_arm}, \texttt{confirmatory\_contrasts} & Table~\ref{tab:appendix-traceability-records} \\
+5 & Routing ablation & E8 & \texttt{capsprom\_g3\_routing\_ablation} & Table~\ref{tab:appendix-traceability-records} \\
+6 & Token representation & E9 & \texttt{capsprom\_g3\_token\_ablation} & pending \\
 7 & Second input and fusion & E10 & no configuration yet & pending \\
 8 & Substitution sensitivity & E11 & \texttt{substitution\_sensitivity} & pending \\
 9 & Cross-organism transfer & E6 & \texttt{cross\_dataset\_neighbor\_exclusion}; transfer configuration not yet written & pending \\
@@ -47,6 +47,10 @@ No. & Experiment & Code & Configuration family & Record \\
 12 & Cross-study scoring & E12 & no configuration yet & pending \\
 13 & 251-bp eukaryotic windows & E13 & \texttt{eukaryotic\_evaluation\_protocol} & pending \\
 14 & Contextual and later architectures, including A-CapsProm & E14 & no configuration yet & pending \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Descriptive readings of Experiments~1 to~4}}\\
+-- & Negative-control reading on genomic negatives & -- & \texttt{recon\_panel\_reading} & Table~\ref{tab:appendix-traceability-records} \\
+-- & Coding-fraction reference & -- & \texttt{coding\_reference} & Table~\ref{tab:appendix-traceability-records} \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{Preliminary studies}}\\
 -- & \textit{E.~coli} pilot study of the initial hypotheses & E0 & \texttt{cnnprom\_ecoli\_pilot\_*} & pending \\
@@ -60,7 +64,7 @@ No. & Experiment & Code & Configuration family & Record \\
 \endgroup
 
 Table~\ref{tab:appendix-traceability-records} records the runs behind
-Experiments~1 to~4. For each stage it gives the configuration file that
+Experiments~1 to~5 and the descriptive readings of Experiments~1 to~4. For each stage it gives the configuration file that
 authorized it, the first eight hexadecimal digits of that file's SHA-256 hash,
 the commit of that version of the file, and the hash of the returned report. The test
 plan state returned with each test report lists the tracking run identifier of
@@ -72,7 +76,8 @@ of the evaluation protocol that opened the confirmatory ranking
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}p{0.11\linewidth}p{0.10\linewidth}p{0.11\linewidth}@{}}
-\caption{Records of the reported runs of Experiments~1 to~4: authorizing
+\caption{Records of the reported runs of Experiments~1 to~5 and of the
+descriptive readings on genomic negatives: authorizing
 configuration file (in \texttt{configs/}), its SHA-256 prefix, the commit of that
 version, and the SHA-256 prefix of the returned report.}
 \label{tab:appendix-traceability-records}\\
@@ -98,16 +103,25 @@ Exp. & Stage & Configuration file & Hash & Commit & Report \\
 3 & Confirmatory contrast & \texttt{confirmatory\_\allowbreak{}contrasts\_\allowbreak{}v2\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{ff22395c} & \texttt{13082a1} & \texttt{228269c1} \\
 4 & Reference architecture test & \texttt{capsprom\_\allowbreak{}g3\_\allowbreak{}reference\_\allowbreak{}arm\_\allowbreak{}v1\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{305607aa} & \texttt{9cdfd4f} & \texttt{4ec45a88} \\
 5 & Routing ablation test & \texttt{capsprom\_\allowbreak{}g3\_\allowbreak{}routing\_\allowbreak{}ablation\_\allowbreak{}v2\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{19518782} & \texttt{2cb93f0} & \texttt{1ccc6f48} \\
+1--4 & Genomic negatives, classical test & \texttt{g0\_\allowbreak{}local\_\allowbreak{}grid\_\allowbreak{}v2\_\allowbreak{}recon\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{629f8ae0} & \texttt{e0a3419} & \texttt{fcad8008} \\
+1--4 & Genomic negatives, CapsProm test & \texttt{capsprom\_\allowbreak{}g3\_\allowbreak{}local\_\allowbreak{}final\_\allowbreak{}v3\_\allowbreak{}recon\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{44ef781f} & \texttt{e0a3419} & \texttt{ecbf21c0} \\
+1--4 & Genomic negatives, matched CNN test & \texttt{capsprom\_\allowbreak{}g2a\_\allowbreak{}local\_\allowbreak{}final\_\allowbreak{}v1\_\allowbreak{}recon\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{02f45061} & \texttt{23344e7} & \texttt{71e7b716} \\
+1--4 & Genomic negatives, CNNProm test, usual settings & \texttt{g1\_\allowbreak{}local\_\allowbreak{}cnnprom\_\allowbreak{}usual\_\allowbreak{}v1\_\allowbreak{}recon\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{67291368} & \texttt{e0a3419} & \texttt{d0950317} \\
+1--4 & Genomic negatives, CNNProm test, \textit{E.~coli} published settings & \texttt{g1\_\allowbreak{}local\_\allowbreak{}cnnprom\_\allowbreak{}table2\_\allowbreak{}ecoli\_\allowbreak{}v1\_\allowbreak{}recon\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{ce349bfb} & \texttt{e0a3419} & \texttt{37782aed} \\
+1--4 & Genomic negatives, CNNProm test, \textit{B.~subtilis} published settings & \texttt{g1\_\allowbreak{}local\_\allowbreak{}cnnprom\_\allowbreak{}table2\_\allowbreak{}bacillus\_\allowbreak{}v1\_\allowbreak{}recon\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{06a17cc9} & \texttt{e0a3419} & \texttt{1245e2ba} \\
+1--4 & Coding-fraction reference & \texttt{coding\_\allowbreak{}reference\_\allowbreak{}v1\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{57fac06c} & \texttt{24f17cf} & \texttt{ee61b443} \\
 \end{longtable}
 \endgroup
 
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}p{0.12\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
 \caption{Data products read by the experiments, in pipeline order, and the
 configuration families that produce them. Each stage records the hash of its input,
-so the chain from source acquisition to model-ready partitions is verifiable.}
+so the chain from source acquisition to model-ready partitions is verifiable.
+``Record'' gives the configuration versions behind the prokaryotic datasets of the
+reported runs and the SHA-256 prefix of each file as stored in the repository.}
 \label{tab:appendix-traceability-data}\\
 \toprule
 Data product (thesis name) & Configuration family & Record \\
@@ -120,16 +134,17 @@ Data product (thesis name) & Configuration family & Record \\
 \endhead
 \bottomrule
 \endfoot
-Source acquisition & \texttt{source\_acquisition} & pending \\
-Source harmonization & \texttt{source\_canonicalization} & pending \\
-Reference genome acquisition & \texttt{reference\_acquisition} & pending \\
-Coordinate mapping & \texttt{reference\_coordinate\_mapping} & pending \\
-Homology grouping & \texttt{homology\_grouping} & pending \\
-Reconstructed datasets with genomic GC-matched negatives & \texttt{recon\_genomic\_build}, \texttt{recon\_genomic\_audit} & pending \\
-Original published datasets, common scope & \texttt{prokaryotic\_orig\_common\_training} & pending \\
-Training partitions of the reconstructed datasets & \texttt{prokaryotic\_recon\_training} & pending \\
-Dataset eligibility & \texttt{dataset\_eligibility\_manifest} & pending \\
-Cross-dataset exclusion list & \texttt{cross\_dataset\_neighbor\_exclusion} & pending \\
-Evaluation protocol & \texttt{evaluation\_protocol} & pending \\
+Source acquisition & \texttt{source\_acquisition} & v1, \texttt{8e08e614} \\
+Source harmonization & \texttt{source\_canonicalization} & v1, \texttt{eb5460a0} \\
+Reference genome acquisition & \texttt{reference\_acquisition} & v10, \texttt{94dfe1e5}\newline v11, \texttt{386a762d}\newline v12, \texttt{2417f194}\newline v15, \texttt{baea9fe1} \\
+Coordinate mapping & \texttt{reference\_coordinate\_mapping} & v3, \texttt{a10a4c20}\newline v4, \texttt{b9c4140e}\newline v6, \texttt{314fc2c0} \\
+Homology grouping & \texttt{homology\_grouping} & v2, \texttt{27209155} \\
+Homology-partitioned datasets & \texttt{grouped\_domain\_window\_build} & v3, \texttt{7b61ca03}\newline v6, \texttt{50ffab68} \\
+Reconstructed datasets with genomic GC-matched negatives & \texttt{recon\_genomic\_build}, \texttt{recon\_genomic\_audit} & build v3, \texttt{f0f2ce43}\newline audit v2, \texttt{68254a17} \\
+Original published datasets, common scope & \texttt{prokaryotic\_orig\_common\_training} & v2, \texttt{a40f7634} \\
+Training partitions of the reconstructed datasets & \texttt{prokaryotic\_recon\_training} & v1, \texttt{0d8d3e19} \\
+Dataset eligibility & \texttt{dataset\_eligibility\_manifest} & v5, \texttt{47dc35ff}\newline v7, \texttt{4cbb6425} \\
+Cross-dataset exclusion list & \texttt{cross\_dataset\_neighbor\_exclusion} & v3, \texttt{bde9d1a5} \\
+Evaluation protocol & \texttt{evaluation\_protocol} & v6, \texttt{20452007} \\
 \end{longtable}
 \endgroup
