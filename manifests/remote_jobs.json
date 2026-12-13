@@ -2796,6 +2796,23 @@
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
+      "command": "corrected_attribution_xa2_v1_test_maps/run.sh (sha256 dcaa83bd...): 4 shards of scripts/run_explainability.py --stage xa2-test --release configs/corrected_attribution_xa2_v1_test_maps_release_v1.yaml --device cpu --shard <i>/4 (1 thread each, nice 10, no GPU)",
+      "configuration": "configs/corrected_attribution_xa2_v1_test_maps_release_v1.yaml (148674cd...)",
+      "exit_code_path": "corrected_attribution_xa2_v1_test_maps/logs/exit_code_shard-<i>",
+      "job_id": "corrected-attribution-xa2-v1-test-maps-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "corrected_attribution_xa2_v1_test_maps/logs/shard-<i>.log; logs/started_at, logs/finished_at",
+      "notes": "R-941, R-942. XA2 test maps, release v1. Stopped by its own score check at 2026-12-13T23:40:23Z, exit code 1 in the four shards, 0 of 324 jobs: CPU scores differ from the stored GPU scores by up to 1.5e-4 (TF32). Not resumed; release v2 is drafted and closed.",
+      "pid": 277775,
+      "result_paths": [
+        "corrected_attribution_xa2_v1_test_maps/outputs/corrected_attribution_xa2_v1/test_maps/plan_state_shard-<i>-of-4.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-13T23:40:17Z",
+      "status": "failed",
+      "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
       "command": "launch.sh: 8 shards of PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_substitution_sensitivity.py --stage 1a --release configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml --device cpu --shard <i>/8, with CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
       "configuration": "configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml (contract configs/substitution_sensitivity_v2.yaml 9fed9ce7...)",
       "exit_code_path": "substitution_sensitivity_v2/logs/exit_code_shard-<i>",

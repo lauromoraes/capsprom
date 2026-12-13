@@ -92,3 +92,11 @@ def test_xa2_test_maps_release_keeps_the_calibrated_models_and_opens_its_gate_al
     assert b["output"] != a["scope"]["output"] and release["release"]["status"] == "authorized"
     assert [g for g, open_ in release["execution_gates"].items() if open_] == [gate]
     check_release(draft, "contract_sha256", b["contract_sha256"], gate)
+
+
+def test_xa2_test_maps_release_v2_changes_only_the_check_and_the_output_and_stays_closed():
+    v1, v2 = (yaml.safe_load((ROOT / f"configs/corrected_attribution_xa2_v1_test_maps_release_v{n}.yaml").read_text(encoding="utf-8"))
+              for n in (1, 2))  # fmt: skip
+    changed = {k for k in v1["scope"] | v2["scope"] if v1["scope"].get(k) != v2["scope"].get(k)}
+    assert changed == {"unperturbed_tolerance", "contract_deviation", "output", "run_folder", "command"}
+    assert v2["scope"]["unperturbed_tolerance"] == 1e-3 and not any(v2["execution_gates"].values())
