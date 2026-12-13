@@ -176,6 +176,14 @@ with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
   days of epochs (791 of 1,800 fits), with A3 after it; E11 stage 1a has 418 of
   1,620 jobs and keeps eight CPU processes until about 2026-12-17 (rough
   projection), which replaces the earlier estimate of an end during 2026-12-13.
+- E11 stage 1a measured at 21:14 UTC on 2026-12-13, after 54 h 12 min: 420 of
+  1,620 jobs done, all of the tuned CapsProm, none failed; 120 CapsProm jobs and
+  the 1,080 jobs of the two CNN models are left. The pace fell to 46 jobs in the
+  last 12 h (about 4 an hour, against 22 an hour on 2026-12-11), so the remaining
+  CapsProm jobs take about 31 h. With the CNN models at 43% and 25% of the
+  CapsProm time (a proportion from another experiment), the stage ends around
+  2026-12-17. Eight processes at 99.8% of a core, 1.0 to 1.4 GB each; run folder
+  66 MB; load 9.4 of 20 threads, 50 GB of RAM available.
 - GPU change at 21:02 UTC on 2026-12-13 (owner decision, R-930): the token
   ablation A2 job was stopped and A3 (`capsprom_g3_token_ablation_a3_v1`) started,
   which supersedes the GPU outlook above. The Experiments session expects A3 to
