@@ -20276,3 +20276,27 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Readout.** `scripts/run_explainability.py --stage xa1 --readout` on the host. A first attempt under a 25 min timeout was killed without output; the detached rerun wrote `readout.json`. Returned to `outputs/remote_snapshots/explainability_xa1_v1/` (not in git): the readout (SHA-256 `667395ee3354d1c0804645e26aeb4c9105f833d70526f62eb6f6d926f2295564`), the four plan states and the 3,240 per-job npz, all checked against host SHA-256 sums. `host_only/` (11.6 GB) stays on the host, as the release says.
 - **First counts (bookkeeping only; reading and figures belong to the Explainability session).** 15 fits per dataset and model throughout. Primary capsule units (s): about 167,000 per model, 2.8% (G2a) and 3.9% (G3 v3) matched in at least 8 of 15 fits; median null threshold 0.978. Class-capsule pathway units (p): about 9,700 per model, 27.2% (G2a) and 18.4% (G3 v3) matched in at least 8 fits (per-dataset medians 0.299 and 0.034); median threshold 0.86. The predeclared logo subset has up to 3 units per dataset cluster for both models and pairs. Descriptive; selects nothing.
 - **Next.** The readout location goes to the Explainability session; XA2 calibration continues in two waves of 4 (wave 1 since about 21:12Z).
+
+## R-923 · 2026-12-13 · Capsule internals reading (XA1): methodological reading, and a threshold defect that counts silent units as stable
+
+- **Request (project owner, "Sim, registre").** Record the reading of the XA1 readout (R-922). The reading first given to the owner in chat explained the flat stable units of the matched CNN as base composition at a fixed position. A check of the per-job matrices before this entry showed that explanation to be wrong; this entry records the corrected reading.
+- **Labels.** Pair S is the stem maps and pair P the primary capsule lengths (G2a: the matching layer-2 groups). R-922 names them differently ("primary capsule units (s)", "class-capsule pathway units (p)"); its counts are right.
+- **Defect.** `xa1_internals.unit_matrices` selects windows with response `>=` threshold. A unit that is zero on the shuffled input has threshold 0, so every sequence passes, its window falls on position 0, and up to 500 arbitrary windows give a nearly flat matrix. These matrices resemble each other across fits and pass the match rule.
+  - Pair P, G2a: 2,522 of 9,765 units (26%) have threshold 0, and they are 2,055 of the 2,644 units counted as stable. Pair P, G3: none.
+  - Pair S: 9 (G2a) and 22 (G3) of 168,480 units, none counted as stable. C1 models: 1 and 3 units in pair S, none in pair P.
+  - Logo subset: 4 of the 68 G2a pair P units are silent; the other three lists hold none.
+- **Recount of pair P.** Same npz files and `stability` function, with units of threshold 0 treated as having no window; the unmodified computation first reproduced the readout exactly. It is a sensitivity analysis made after seeing the results, not a replacement readout.
+
+| Pair, model | Units | Stable (at least 8 of 15 fits) | Dataset median | Datasets with none | Median IC, stable / other (bits) |
+|---|---|---|---|---|---|
+| S, G2a (readout) | 166,994 | 2.8% | 2.8% | 0 of 36 | 12.4 / 10.6 |
+| S, G3 (readout) | 167,102 | 3.9% | 3.6% | 1 of 36 | 12.5 / 10.6 |
+| P, G2a (readout, affected) | 9,730 | 27.2% | 29.9% | 1 of 36 | 1.7 / 10.6 |
+| P, G2a (silent units out) | 7,208 | 5.1% | 2.7% | 7 of 36 | 13.6 / 10.9 |
+| P, G3 (readout, unaffected) | 9,747 | 18.4% | 3.4% | 10 of 36 | 10.1 / 8.1 |
+
+- **Reading (level 1, model behaviour only; descriptive, no between-model test was planned; exploratory like every run so far).**
+  - Stem: the randomized-weights null already gives very similar matrices (median match threshold 0.978), and few filters of either model exceed it.
+  - Primary level: in the typical dataset of either model about 3% of the units are stable. The pooled G3 share is higher because a few datasets concentrate it (up to 85% of the units, in *C. glutamicum*); ten datasets have no stable G3 unit.
+  - A quarter of the G2a layer-2 groups are silent on at least 99% of the shuffled sequences. That is a property of the trained matched CNN and is reported on its own, not as stability.
+- **Open, for the owner.** Correct the comparison to `>` and recompute the matrices and the readout from the stored candidate responses on bioserver03, without rerunning any model. Until then the pair P figures of G2a and the logo subset are not used, and no logo is drawn. No code, contract or run changed here.
