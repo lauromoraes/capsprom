@@ -1,11 +1,14 @@
 # Second release of configs/capsule_internals_xa1_v1.yaml (XA1, the capsule internals reading): rebuilds the
 # matrices and the readout from the responses release v1 stored, after the silent-unit fix (R-923, R-925, R-928).
-# No model runs and no test file is read. It opens only inner_reading_enabled, which stays false until the
-# owner authorizes this release (CodeSteward review of the fix done on 83b9e426).
+# No model runs and no test file is read. It opens only inner_reading_enabled, opened by the
+# owner's authorization (R-934; CodeSteward review of the fix done on 83b9e426).
 release:
   name: capsule-internals-xa1-v1-release-v2
   version: 1.0.0
-  status: drafted_awaiting_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-13'
+  authorization_source: explicit_owner_instruction "Autorizo os dois" (the XA1 recomputation release v2, and the E9 A2 v2 contract with its two releases), 2026-12-13
+  authorization_log: R-934
   drafted_on: '2026-12-13'
   research_log: R-894, R-903, R-922, R-923, R-925, R-926, R-928
 scope:
@@ -103,4 +106,4 @@ scope:
   return: plan states, the readout and the per-job npz (PFM, PPM, IC), checksum-verified; candidate tables
     and MLflow stores stay on the host
 execution_gates:
-  inner_reading_enabled: false
+  inner_reading_enabled: true

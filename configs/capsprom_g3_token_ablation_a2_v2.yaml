@@ -7,11 +7,14 @@
 # Version 2 changes only the implementation of the stem: capsprom_embed_k2_fast computes the same function
 # with the same parameters and initialization as capsprom_embed_k2 (R-256), whose 2D stem gradient is very
 # slow under deterministic cuDNN. Version 1 was stopped at 792 of 1800 inner fits (owner, 2026-12-13);
-# its fits are a record only. Nothing runs until the owner approves this contract and its releases.
+# its fits are a record only. Approved (R-934); nothing runs until a release opens its gate.
 contract:
   name: capsprom-g3-token-ablation-a2-v2
   version: 0.2.0
-  status: drafted_awaiting_owner_approval
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-13'
+  approved_by: project_owner
+  approval_log: R-934 ("Autorizo os dois")
   supersedes: configs/capsprom_g3_token_ablation_a2_v1.yaml (stopped before its epoch stage ended; no fit of it is read)
   drafted_on: '2026-12-13'
   research_log: R-226, R-239, R-256, R-867, R-879, R-927, R-930
@@ -111,7 +114,7 @@ execution:
   known_limitation: the MLflow runs carry the tags of the shared driver; the arm is identified by this contract's hash and the logged config
 
 execution_gates:
-  owner_contract_approval: false
+  owner_contract_approval: true
   epoch_selection_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false

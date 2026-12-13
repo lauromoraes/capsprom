@@ -120,7 +120,7 @@ def _leaves(node, path=()):
     return {path: node}
 
 
-def test_the_a2_v2_draft_changes_only_the_stem_implementation_and_stays_closed():
+def test_a2_v2_changes_only_the_stem_implementation_and_each_release_opens_its_gate_alone():
     v1, v2 = _leaves(_load(_contract("a2"))), _leaves(_load(ROOT / "configs/capsprom_g3_token_ablation_a2_v2.yaml"))
     changed = {p for p in v1.keys() | v2.keys() if v1.get(p) != v2.get(p)}
     assert {p for p in changed if p[0] not in ("contract", "execution", "cost_estimate", "execution_gates")} == {
@@ -128,11 +128,13 @@ def test_the_a2_v2_draft_changes_only_the_stem_implementation_and_stays_closed()
     path = ROOT / "configs/capsprom_g3_token_ablation_a2_v2.yaml"
     stage = g3_final.load_final_stage(path, ROOT, check_ledgers=False)
     assert stage.output_root == ROOT / "outputs/capsprom_g3_token_ablation_a2_v2"
-    assert not any(_load(path)["execution_gates"].values())
+    assert [g for g, open_ in _load(path)["execution_gates"].items() if open_] == ["owner_contract_approval"]
     for name, gate in (("epochs", "epoch_selection_enabled"), ("final", "final_fits_enabled")):
         release_path = ROOT / f"configs/capsprom_g3_token_ablation_a2_v2_{name}_release_v1.yaml"
         release = _load(release_path)
         assert release["scope"]["final_contract_sha256"] == g3_final.sha256_file(path)
-        assert not any(release["execution_gates"].values())
-        with pytest.raises(ValueError):
-            stage.gate(gate, release_path)
+        assert release["release"]["status"] == "authorized"
+        stage.gate(gate, release_path)
+        other = "final_fits_enabled" if name == "epochs" else "epoch_selection_enabled"
+        with pytest.raises(ValueError, match="does not open"):
+            stage.gate(other, release_path)

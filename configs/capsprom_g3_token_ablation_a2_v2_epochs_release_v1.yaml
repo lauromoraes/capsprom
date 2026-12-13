@@ -1,16 +1,19 @@
 # Epoch-selection release v1 for configs/capsprom_g3_token_ablation_a2_v2.yaml (arm A2 of E9 with the fast stem, thesis Experiment 6).
-# It opens only epoch_selection_enabled of that contract, which stays false until the owner approves the contract and
-# authorizes this release.
+# It opens only epoch_selection_enabled of that contract, opened by the owner's authorization
+# (R-934).
 release:
   name: capsprom-g3-token-ablation-a2-v2-epochs-release-v1
   version: 1.0.0
-  status: drafted_awaiting_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-13'
+  authorization_source: explicit_owner_instruction "Autorizo os dois" (the XA1 recomputation release v2, and the E9 A2 v2 contract with its two releases), 2026-12-13
+  authorization_log: R-934
   drafted_on: '2026-12-13'
   research_log: R-256, R-867, R-927, R-930
 
 scope:
   final_contract: configs/capsprom_g3_token_ablation_a2_v2.yaml
-  final_contract_sha256: b71448df41032c01607b352a8adb16f5b9cbeaa8c19b49765c59e4cbf36fe283
+  final_contract_sha256: b349b311d6c03538b646b58a591881ca954ae54174ecbfb92c1e9d8e3694ad9e
   lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
   lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
   code_commit: the commit that authorizes this release, named in the log
@@ -45,6 +48,6 @@ operations:
   completion: exit code zero, 1800 inner folds completed, and 360 final-fit jobs ready_for_final_fit
 
 execution_gates:
-  epoch_selection_enabled: false
+  epoch_selection_enabled: true
   final_fits_enabled: false
   test_evaluation_enabled: false

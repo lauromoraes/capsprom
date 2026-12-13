@@ -20419,3 +20419,10 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Decision (project owner, 2026-12-13, "Autorizo").** The release drafted in R-931 is authorized: `configs/pgcaps_shift_control_v1_release_v1.yaml`, status authorized, `training_enabled: true`, SHA-256 56696c52…. `check_pilot_release` accepts it against contract 62260761…. Its scope is unchanged from the draft: the 2-epoch timing probe, the W0 equivalence job, the 75 W0s fold jobs, the shift test and the decision.
 - **Pending.** homegpu01 does not answer SSH (timed out again on 2026-12-13), so nothing was sent. Once it answers: the start condition (free GPU, the six training files, the W0 and PGCaps checkpoints), then prepare and the probe, reported to the owner before the run.
 - **State.** No run started; no code, dataset, split or contract changed. No test partition was read.
+
+## R-934 · 2026-12-13 · XA1 recomputation (release v2) and E9 A2 v2 authorized
+
+- **Decision (project owner, 2026-12-13, in the Experiments chat).** "Autorizo os dois", to the question naming the XA1 recomputation and the A2 v2 contract with its two releases.
+- **XA1 release v2.** `configs/capsule_internals_xa1_v1_release_v2.yaml`, SHA-256 `9d82c70908a808a778deca04c4d53af9d1d688cc1a43dcfebe0a82c1aa9f7eb0`, `inner_reading_enabled` open alone. Recomputation from the responses stored by release v1 with the rule of R-928; CodeSteward review done on 83b9e426.
+- **E9 A2 v2.** Contract `configs/capsprom_g3_token_ablation_a2_v2.yaml` approved (`b349b311d6c03538b646b58a591881ca954ae54174ecbfb92c1e9d8e3694ad9e`); epochs release `cad19124...` and final-fit release `65f7451c...` authorized, each opening its gate alone. It starts when the A3 chain exits with code 0 and the bioserver03 GPU is free, with the pace check of the contract after the first dataset.
+- **Code commit.** The commit that records this entry. Tests: `make check-remote` 1729 passed, 70 skipped, the two failures of R-926.
