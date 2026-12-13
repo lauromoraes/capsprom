@@ -1,5 +1,5 @@
 # Second release of configs/capsule_internals_xa1_v1.yaml (XA1, the capsule internals reading): rebuilds the
-# matrices and the readout from the responses release v1 stored, after the silent-unit fix (R-923, R-925).
+# matrices and the readout from the responses release v1 stored, after the silent-unit fix (R-923, R-925, R-928).
 # No model runs and no test file is read. It opens only inner_reading_enabled, which stays false until the
 # CodeSteward review of the fix is done and the owner authorizes this release.
 release:
@@ -7,7 +7,7 @@ release:
   version: 1.0.0
   status: drafted_awaiting_owner_authorization
   drafted_on: '2026-12-13'
-  research_log: R-894, R-903, R-922, R-923, R-925
+  research_log: R-894, R-903, R-922, R-923, R-925, R-926, R-928
 scope:
   contract_sha256: e91e4c1aeb2165d66d90662e06517fc673151d17e78731e4d5f977d30b1a491a
   stage: xa1
@@ -78,7 +78,7 @@ scope:
   - completeness with the zero baseline is reported, not expected to be zero
   - SVG logos are drawn by the MakeFigs session, only for the listed subset
   - matched_fits counts the unit's own fit, so 8 of 15 means at least 7 of the other 14
-  - a window counts only with a response strictly above the threshold; a unit without any response has no window and is listed under units_without_windows
+  - a window counts when its response is at or above the threshold and above zero; a unit without any response has no window and is listed under units_without_windows
   host: bioserver03 CPU, the only host that holds the stored responses
   device: cpu, with CUDA_VISIBLE_DEVICES empty
   environment: capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
@@ -89,11 +89,11 @@ scope:
     in manifests/remote_jobs.json at start
   failure_rule: a shard stops at its first failed job; an infrastructure failure may rerun the same job
     with the reason logged (R-121 rule 1). A failed check of the recomputation (other release, changed npz
-    hash, other sequences, an unaffected unit changed) stops the run and goes back to the owner.
+    hash, other sequences, a unit with a positive threshold changed) stops the run and goes back to the owner.
   processes: 4 shards (--shard i/4), one thread each, nice 10
   run_folder: /mnt/nupeb/dprom/explainability_xa1_v1_recompute_v1 (new)
-  estimated_cost: 'not measured; no model runs, so the jobs are expected to take less than the 1 h 24 min wall
-    of release v1, and the readout more than 25 min (a 25 min limit killed the first v1 readout)'
+  estimated_cost: 'a few minutes for the jobs (the CodeSteward review read and rebuilt 216 of them twice in 134 s in
+    one process); the readout is apart and takes more than 25 min (a 25 min limit killed the first v1 readout)'
   command: CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src nice -n 10 <env python>
     scripts/run_explainability.py --stage xa1 --release configs/capsule_internals_xa1_v1_release_v2.yaml
     --shard <i>/4

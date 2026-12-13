@@ -20339,6 +20339,7 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Cause of the second failure.** `test_frozen_encoder_pilot::test_contract_pins_and_design` fails because the approved frozen-encoder pilot contract (R-808) pins `specs/external_baselines_proposal.md` at `fa8ac717...`, and the update of section 8.4 by this session (R-910, fc486c7b) changed the file to `c4067318...`. R-913 blamed another session's uncommitted edits; that was wrong and is corrected there. The pinned decision (section 9a, M-2) did not change, but the pilot's loader refuses to run until the pin holds again.
 - **Open, for the owner.** Either restore the pinned file and keep the iPromoter-CLA text in a separate document (recommended; the approved contract stays untouched), or issue a new contract version with the new hash. Nothing changed here in the spec or in the contract.
 - The other failure, `test_pgcaps_synthetic::test_contract_matches_the_runner`, is the known one.
+- **Update after R-928 (2026-12-13).** The release draft now carries the corrected threshold rule (a window counts at or above the threshold and above zero) and the cost of the review; gate still closed, new SHA-256 `330e26421b56e279d556703239eb1bbdef99c947b4e64ecc8de064f179faf086`. It replaces the draft above and waits for the CodeSteward confirmation of 83b9e426.
 
 ## R-927 · 2026-12-13 · Token ablation (E9): why arm A2 is slow, and the XA1 fix review
 
