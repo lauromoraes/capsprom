@@ -59,3 +59,19 @@ def test_authorized_release_pins_its_contract_and_opens_its_gate_alone(path, sta
     for name, entries in release["scope"]["models"].items():
         assert entries == e11["scope"]["models"][name]
     assert len(release["scope"]["datasets"]) == 36 and len(release["scope"]["implementation_readings"]) == 8
+
+
+def test_xa1_release_v2_recomputes_release_v1_and_stays_closed():
+    from capsprom.recon_global import check_release
+
+    first, second = (ROOT / f"configs/capsule_internals_xa1_v1_release_v{n}.yaml" for n in (1, 2))
+    v1, v2 = (yaml.safe_load(p.read_text(encoding="utf-8")) for p in (first, second))
+    a, b = v1["scope"], v2["scope"]
+    assert b["recompute_from"] == a["output"] != b["output"]
+    assert b["recompute_release_sha256"] == sha256_file(first)
+    for key in ("contract_sha256", "stage", "seeds", "datasets", "models", "unperturbed_mcc_tolerance"):
+        assert b[key] == a[key], key
+    assert b["implementation_readings"][:-1] == a["implementation_readings"]
+    assert v2["execution_gates"] == {"inner_reading_enabled": False}
+    with pytest.raises(ValueError):
+        check_release(second, "contract_sha256", b["contract_sha256"], "inner_reading_enabled")
