@@ -1,7 +1,7 @@
 # Second release of configs/capsule_internals_xa1_v1.yaml (XA1, the capsule internals reading): rebuilds the
 # matrices and the readout from the responses release v1 stored, after the silent-unit fix (R-923, R-925, R-928).
 # No model runs and no test file is read. It opens only inner_reading_enabled, which stays false until the
-# CodeSteward review of the fix is done and the owner authorizes this release.
+# owner authorizes this release (CodeSteward review of the fix done on 83b9e426).
 release:
   name: capsule-internals-xa1-v1-release-v2
   version: 1.0.0
@@ -92,8 +92,9 @@ scope:
     hash, other sequences, a unit with a positive threshold changed) stops the run and goes back to the owner.
   processes: 4 shards (--shard i/4), one thread each, nice 10
   run_folder: /mnt/nupeb/dprom/explainability_xa1_v1_recompute_v1 (new)
-  estimated_cost: 'a few minutes for the jobs (the CodeSteward review read and rebuilt 216 of them twice in 134 s in
-    one process); the readout is apart and takes more than 25 min (a 25 min limit killed the first v1 readout)'
+  estimated_cost: 'about 11 min of one process for the 1080 jobs (655 s in the CodeSteward check, which wrote nothing),
+    plus the npz and MLflow writes; the readout is apart and takes more than 25 min (a 25 min limit killed
+    the first v1 readout)'
   command: CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src nice -n 10 <env python>
     scripts/run_explainability.py --stage xa1 --release configs/capsule_internals_xa1_v1_release_v2.yaml
     --shard <i>/4
