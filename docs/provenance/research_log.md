@@ -20357,3 +20357,31 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Recomputation check.** Every unit with a positive threshold must now keep all five stored arrays (counts, probabilities, information content, window count, median start); the earlier check exempted the tied units.
 - **Checks.** One new test (windows tied at a positive threshold). `make check-remote`: 1727 passed; the same two failures as in R-925. The review found the rebuilt C2 inputs identical bit for bit in its 216 jobs.
 - **Next.** CodeSteward confirms this commit; the Experiments session updates the threshold reading in release v2 (R-926, gate closed) before the owner decides.
+
+## R-929 · 2026-12-13 · Corrected attribution (XA2) calibration: methodological reading
+
+- **Request (project owner, "Sim, registre").** Record the reading of the XA2 calibration readout (R-924, `readout.json` SHA-256 `931e91e6…`). Validation promoters only; no test partition read.
+- **Steps.** The contract rule is pooled and fixes 32. G3 alone has a median completeness error of 0.0110 at 32 steps, slightly above the 0.01 limit, so its error is reported beside its maps.
+- **Sanity check, absolute correlations.** The signed median hides maps that stay similar with the sign reversed, so this reading also uses |rho|. Each value is the median per-sequence Spearman correlation of one dataset (seed 13, fold 0; 36 datasets). The 0.3 cut is descriptive and was chosen after seeing the results; the contract sets no pass limit.
+
+| Map, model | Randomized from the class layer down to | Median \|rho\| | Maximum \|rho\| | Datasets with \|rho\| at least 0.3 |
+|---|---|---|---|---|
+| IG, G3 | class capsules | 0.12 | 0.44 | 4 |
+| IG, G3 | primary layer | 0.03 | 0.12 | 0 |
+| IG, G3 | stem (whole network) | 0.03 | 0.13 | 0 |
+| IG, G2a | output layer | 0.63 | 0.99 | 31 |
+| IG, G2a | dense layer | 0.07 | 0.24 | 0 |
+| IG, G2a | whole network | 0.02 | 0.07 | 0 |
+| IG, G1 | output layer | 0.56 | 0.93 | 29 |
+| IG, G1 | dense layer | 0.03 | 0.41 | 1 |
+| IG, G1 | whole network | 0.02 | 0.16 | 0 |
+| Votes, G3 | class capsules | 0.20 | 0.55 | 11 |
+| Votes, G3 | primary layer | 0.06 | 0.44 | 4 |
+| Votes, G3 | stem (whole network) | 0.17 | 0.66 | 8 |
+
+- **Reading (level 2 for IG; exploratory like every run so far).**
+  - IG depends on the learned weights in the three models: its similarity to the original is near zero from the second randomized layer on.
+  - In both CNNs the IG maps depend little on the output layer alone; about half of the datasets keep a similar map with the sign reversed. The G3 maps already change at the class capsules.
+  - The G3 vote profile is weak evidence: with every weight randomized, 8 of 36 datasets keep |rho| of at least 0.3. Part of the profile may come from the architecture; the cause was not tested.
+- **Recommendation for the test maps (not a rule change).** Read IG first. Show the vote profile only beside its randomized control and never as evidence on its own.
+- **State.** No code, contract or run changed. The test-maps release still has to be drafted by the Experiments session and authorized by the owner.
