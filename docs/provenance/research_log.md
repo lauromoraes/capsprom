@@ -20551,3 +20551,25 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Window count and information content.** With the 0.25 pseudocount a fully conserved position reaches 0.45 bits at one window, 1.26 at 5 and 1.50 at 9, while random windows give 0.45, 0.32 and 0.21. Heights of logos below 10 windows are therefore not compared. Dropping the units below 10 windows keeps the contrast of R-938 in median IC, stable against other: S 12.7 / 11.0 (G2a) and 12.8 / 11.0 (G3); P 13.5 / 10.8 (G2a) and 9.9 / 7.5 (G3).
 - **Use.** Any thesis figure or text with these logos states this point in its caption. Resemblance to known promoter elements is not claimed; it would need a separate level 3 comparison.
 - **State.** No code, contract or run changed; no test partition was read.
+
+## R-945 · 2026-12-13 · Why non-coding negatives score higher: sequence composition, not a consistent response to the reading frame
+
+- **Request (project owner, "Sim, registre").** Record the intervention follow-up to the coding-fraction reference (R-921), run by a side session and checked here. Descriptive, exploratory, no formal test; it selects nothing and reads no test row.
+- **Design.** Inner-fold checkpoints of the tuned CapsProm (G3 refit v3), the matched CNN (G2a) and CNNProm (G1), seeds 13, 29 and 71, each scoring only its own validation fold of the orig builds. Up to 200 windows per class and fold, 5 random replicates. Classes: negatives inside one CDS (frame from the annotation), negatives with no CDS, positives with no CDS, at least 20 of each. Usable: 22 primary and 6 sensitivity datasets of 36. Unit: percentile points of the fold's original negatives; median over fold and seed per dataset, then over datasets.
+
+| Primary datasets (22) | G3 | G2a | G1 |
+|---|---|---|---|
+| Non-coding minus coding negatives, original | +6.38 (22) | +7.24 (22) | +9.46 (22) |
+| The same after a dinucleotide-preserving shuffle of both | +6.69 (22) | +6.93 (22) | +7.05 (22) |
+| Frame: dinucleotide shuffle minus in-frame codon shuffle of coding negatives | +0.04 (12) | +0.02 (11) | +1.00 (14) |
+| Recall of positives, coding minus non-coding donor flanks around the kept -40 to +1 core (pp) | -0.68 (6) | -0.71 (7) | -1.14 (5) |
+
+In parentheses, the datasets above zero. Shuffling whole positives lowers positive calls by 73.2, 72.4 and 69.2 pp, so the assay detects the loss of a signal the models use. The sensitivity datasets keep the direction of the composition gap.
+
+- **Reading.**
+  - Mono- and dinucleotide composition reproduces the whole coding to non-coding gap in G3 and G2a and about three quarters of it in G1.
+  - There is no consistent response to the reading frame in the typical dataset, but two respond strongly in every fold and seed: `cdbprom-pseudonomas-aeruginosa` (+13.0, +9.0, +15.9) and `cdbprom-streptomyces-coelicolor` (+6.2, +8.1, +16.7). `ipro-mp-17-sinorhizobium-meliloti` is negative in every one (-3.5, -2.2, -2.9). "The models do not use codon structure" must therefore not be written as a general claim.
+  - The cause in those datasets is open. High GC alone does not explain it: three other sets with GC of 0.66 to 0.68 stay between -1.9 and +1.5, and the Spearman correlation of the frame effect with GC over the 28 datasets is +0.06, -0.04 and -0.17 (values of the side session, not recomputed here). The two strong sets are both CDBProm and the other sets with GC of at least 0.63 are iPro-MP, so source and GC are confounded. The 3-base periodicity was not tested.
+- **Limits.** The frame depends on the annotation: in-frame stops are at most 3% of windows in most datasets, but 4 to 14% in three *C. jejuni* sets, *H. pylori* 26695 and *S. flexneri*. Codon shuffling also changes the dinucleotides at codon junctions. The classical models were not tested.
+- **Check here.** The medians, counts and per-dataset frame effects were recomputed from the result file and match. The fold MCCs are reproduced within 0.0025 (G3), 0.0005 (G2a) and exactly (G1).
+- **Run and files.** bioserver04 CPU, 2026-12-13T21:28:58Z to about 21:54Z. `/mnt/data/dprom/scratch/coding_use_diag/`: `interv.py` (SHA-256 `c68d1fa510acc182115d452a7bfd7540210c1f4987373b0d439b63175d272728`), `interv_results.json` (`175e5f4a8798ca8c08cd0ce78e83e1d64fa110175ac26f1cfb8194d680a24e50`) and `interv.log`; second copy in `outputs/remote_snapshots/coding_use_interventions/` (not in git). Two derived checkpoint copies (4.8 GB each, bioserver04 `ckpt/` and bioserver03 `scratch_coding_use_export/`) stay until the owner decides.
