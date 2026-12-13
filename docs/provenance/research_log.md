@@ -20500,3 +20500,13 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Conditions kept.** They rest on 9, 1 and 1 windows, so they carry the few-window mark and stay outside the selection for the thesis text (at least 10 windows).
 - **Where the files stay.** The decision covers drawing, not a change to the rules on tracked files (rules 1 and 2 of `docs/regulondb_license_compliance.md`). Until the owner says otherwise, any figure with these three logos is written under `outputs/`, outside git.
 - **State.** The logo list and its hash are unchanged; nothing was drawn at this entry.
+
+## R-940 · 2026-12-13 · Corrected attribution (XA2): test-maps release drafted, with one deviation for the owner
+
+- **Draft, gate closed.** `configs/corrected_attribution_xa2_v1_test_maps_release_v1.yaml` (SHA-256 `82b426f94a057204f901d930ba7435442602d8c633915708cd6e03cdd7348723`): the final models of G3 refit v3, G2a and G1 on the test promoters of the 36 datasets, seeds 13, 29 and 42, 324 jobs, at the 32 steps fixed by the calibration (R-924). Composition baseline, all-zero baseline as a sensitivity reading, and the G3 vote decomposition. The presentation conditions of R-929 are in the file. Nothing runs until the owner authorizes it.
+- **Deviation from the contract, for the owner to decide by name.** The contract asks each job to reproduce the stored test scores within 1e-6; the draft uses 1e-5. The stored scores were written on a GPU and this stage runs on the CPU. The GPU to CPU difference was not measured. As an indication, float32 against float64 CPU scores on inner validation rows (seed 13, fold 0, 9 datasets, at most 600 rows each) differ by up to 2.4e-6 (G2a), 1.2e-6 (G1) and 1.3e-7 (G3), so 1e-6 would probably stop correct jobs. The check only guards that the right model is loaded and enters no map; a job above 1e-5 still stops.
+- **Host check (bioserver03).** The 324 final checkpoints match their pinned hashes, the 36 panels match theirs, and the stored score files exist. No test score was compared and no test map was computed.
+- **Cost.** About 12 CPU h, 3 to 4 h wall with 4 processes, from the calibration time per promoter and step on the same host.
+- **Scope check.** The Explainability session compared the draft with the contract and found it consistent; it has no methodological objection to the tolerance. It did not check the host, the estimate or the promoter count.
+- **Readout.** The 4.D agreement waits for E11 stage 1b; the per-job profiles are returned when the jobs end, without waiting for it.
+- **Tests.** `make check-remote`: 1731 passed, 70 skipped, 1 failed (`test_pgcaps_synthetic::test_contract_matches_the_runner`, known). The frozen-encoder failure of R-926 is gone after R-936.

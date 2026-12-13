@@ -74,3 +74,21 @@ def test_xa1_release_v2_recomputes_release_v1_and_opens_its_gate():
     assert b["implementation_readings"][:-1] == a["implementation_readings"]
     assert v2["release"]["status"] == "authorized" and v2["execution_gates"] == {"inner_reading_enabled": True}
     check_release(second, "contract_sha256", b["contract_sha256"], "inner_reading_enabled")
+
+
+def test_xa2_test_maps_draft_keeps_the_calibrated_models_and_stays_closed():
+    from capsprom import xa_run
+    from capsprom.recon_global import check_release
+
+    calibration, draft = (ROOT / f"configs/corrected_attribution_xa2_v1_{n}_release_v1.yaml" for n in ("calibration", "test_maps"))
+    a, release = (yaml.safe_load(p.read_text(encoding="utf-8")) for p in (calibration, draft))
+    b = release["scope"]
+    contract_path, gate = xa_run.STAGES[b["stage"]]
+    assert gate == "test_maps_enabled" and b["contract_sha256"] == sha256_file(ROOT / contract_path)
+    for key in ("seeds", "datasets", "models"):
+        assert b[key] == a["scope"][key], key
+    assert b["steps"] == 32 and b["steps_source"]["calibration_release_sha256"] == sha256_file(calibration)
+    assert b["unperturbed_tolerance"] == 1e-5 and "contract_deviation" in b
+    assert b["output"] != a["scope"]["output"] and not any(release["execution_gates"].values())
+    with pytest.raises(ValueError):
+        check_release(draft, "contract_sha256", b["contract_sha256"], gate)

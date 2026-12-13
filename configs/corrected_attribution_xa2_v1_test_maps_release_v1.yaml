@@ -1,0 +1,164 @@
+# Test-maps release of configs/corrected_attribution_xa2_v1.yaml (XA2, corrected attribution): the final models on
+# the test promoters, at the 32 steps fixed by the calibration (R-924). It opens only test_maps_enabled, which stays
+# false until the owner authorizes this release. The maps select nothing and change no model, threshold or feature.
+release:
+  name: corrected-attribution-xa2-v1-test-maps-release-v1
+  version: 1.0.0
+  status: drafted_awaiting_owner_authorization
+  drafted_on: '2026-12-13'
+  research_log: R-894, R-924, R-929, R-940
+scope:
+  contract_sha256: ac15744fea588994577b0ea4f222fd7867d5be12fa752805f79ad719ceb2ddca
+  stage: xa2-test
+  code_commit: the commit that authorizes this release, named in the log
+  steps: 32
+  steps_source:  # the contract asks for the calibration readout before this stage
+    calibration_release_sha256: bed23067429e92a50b7da659d39b12ae9c42a48b462e81b2ac40497221e1706b
+    calibration_readout_sha256: 931e91e63bcf8483b1019e7adb3acb84a63a3cad22b985e945d646eb799b19ca
+    rule: the smallest candidate with a pooled median completeness error at or below 0.01 (0.0071 at 32 steps; R-924)
+  seeds:
+  - 13
+  - 29
+  - 42
+  datasets:
+  - cdbprom-anabaena-sp.orig-common-v1
+  - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+  - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+  - cdbprom-corynebacterium-glutamicum.orig-common-v1
+  - cdbprom-helicobacter-pylori.orig-common-v1
+  - cdbprom-klebisiella-pneumoniae.orig-common-v1
+  - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+  - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+  - cdbprom-salmonella-typhimurium.orig-common-v1
+  - cdbprom-streptomyces-coelicolor.orig-common-v1
+  - cdbprom-synechocistis.orig-common-v1
+  - cnnprom-bacillus-subtilis.orig-common-v1
+  - cnnprom-ecoli-sigma70.orig-common-v1
+  - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+  - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+  - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+  - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+  - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+  - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+  - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+  - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+  - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+  - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+  - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+  - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+  - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+  - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+  - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+  - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+  - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+  - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+  - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+  - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+  - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+  - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  models:
+    tuned_capsprom:
+    - kind: g3
+      contract: configs/capsprom_g3_local_final_v3.yaml
+      test_release: configs/capsprom_g3_local_final_v3_test_release_v1.yaml
+      test_release_sha256: b6ea2c511ef5becc5e4146caabdfd5e2a085f312a186384c86d02c5dbe2b52fd
+    matched_cnn:
+    - kind: g3
+      contract: configs/capsprom_g2a_local_final_v1.yaml
+      test_release: configs/capsprom_g2a_local_final_v1_test_release_v1.yaml
+      test_release_sha256: 381124ba894ba40728643c15b2a3f829701eab634a5a9252b02c1e46b964c273
+    cnnprom:
+    - kind: g1
+      contract: configs/g1_local_cnnprom_usual_v1.yaml
+      test_release: configs/g1_local_cnnprom_usual_v1_test_release_v1.yaml
+      test_release_sha256: 7169c7e965aa699bcbec27bc824ae070544374eb507d523f116ee3d94c15dc03
+      output_dir: outputs/g1_local_v1/usual
+      datasets:
+      - cdbprom-anabaena-sp.orig-common-v1
+      - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+      - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      - cdbprom-corynebacterium-glutamicum.orig-common-v1
+      - cdbprom-helicobacter-pylori.orig-common-v1
+      - cdbprom-klebisiella-pneumoniae.orig-common-v1
+      - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+      - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+      - cdbprom-salmonella-typhimurium.orig-common-v1
+      - cdbprom-streptomyces-coelicolor.orig-common-v1
+      - cdbprom-synechocistis.orig-common-v1
+      - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+      - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+      - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+      - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+      - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+      - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+      - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+      - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+      - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+      - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+      - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+      - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+      - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+      - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+      - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+      - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+      - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+      - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+      - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+      - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+      - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+      - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+    - kind: g1
+      contract: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
+      test_release: configs/g1_local_cnnprom_table2_ecoli_v1_test_release_v1.yaml
+      test_release_sha256: f4cca55cfbc6294d2a01a45f11b988515ada44c74eeb64ba5e460c91717a63ce
+      output_dir: outputs/g1_local_v1/table2_ecoli
+    - kind: g1
+      contract: configs/g1_local_cnnprom_table2_bacillus_v1.yaml
+      test_release: configs/g1_local_cnnprom_table2_bacillus_v1_test_release_v1.yaml
+      test_release_sha256: 71044f0c4b72e0d3e2cb78e796db2c1da154ba7a2ec613269ae840ff444c4572
+      output_dir: outputs/g1_local_v1/table2_bacillus
+  output: outputs/corrected_attribution_xa2_v1/test_maps
+  jobs: 324 (3 models x 36 datasets x 3 seeds, the final model of each seed, strategy A)
+  computes: per job, IG with the corrected gradient at 32 steps from the training-composition baseline, the same from
+    the all-zero baseline (sensitivity only) and, for G3, the vote decomposition, on every test promoter
+  test_partitions: the 36 test panels, each checked by SHA-256 before use; only promoters are mapped. The same panels
+    were already scored by these models under their own test releases
+  unperturbed_tolerance: 1.0e-05
+  contract_deviation:  # needs the owner's explicit approval
+    item: the contract asks each job to reproduce the stored test scores within 1e-6; this release uses 1e-5
+    reason: the stored scores were written by a GPU and this stage runs on the CPU. On inner validation rows (seed 13,
+      fold 0, 9 datasets, no test row) float32 and float64 CPU scores already differ by up to 2.4e-6 (G2a), 1.2e-6 (G1)
+      and 1.3e-7 (G3), so 1e-6 would stop correct jobs for rounding alone
+    set: before any test map was computed; a job above 1e-5 still stops its shard, and the owner is asked
+  implementation_readings:
+  - the vote contribution of a primary capsule is spread uniformly over its receptive field
+  - completeness with the zero baseline is reported, not expected to be zero
+  presentation_conditions:  # R-929
+  - the G3 completeness error is shown beside its maps (its calibration median at 32 steps is 0.0110, above 0.01)
+  - the G3 vote profile is shown only beside its randomized-network correlation, never as evidence on its own
+  host: bioserver03 CPU, as the ResourcesManager session assigns; the final checkpoints, the panels and the stored
+    scores are there, all checked by hash on 2026-12-13
+  device: cpu, with CUDA_VISIBLE_DEVICES empty
+  environment: capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  transfer: No data file leaves the workstation. The same read-only links as the calibration run folder. The code is
+    the committed tree, sent as an LF git archive and verified file by file by SHA-256.
+  launcher: disconnect-safe (setsid nohup) waiter per shard, writing logs/exit_code_shard-<i>; an entry
+    in manifests/remote_jobs.json at start
+  failure_rule: a shard stops at its first failed job; an infrastructure failure may rerun the same job
+    with the reason logged (R-121 rule 1)
+  processes: 4 shards (--shard i/4), one thread each, nice 10
+  run_folder: /mnt/nupeb/dprom/corrected_attribution_xa2_v1_test_maps (new)
+  estimated_cost: about 12 CPU h, 3 to 4 h wall at 4 processes (G3 8.4 h, G2a 3.2 h, G1 0.4 h), from the calibration
+    time per promoter and step on the same loaded host, 24847 test promoters, 2 baselines of 32 steps, 3 seeds
+  command: CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src nice -n 10 <env python>
+    scripts/run_explainability.py --stage xa2-test --release configs/corrected_attribution_xa2_v1_test_maps_release_v1.yaml
+    --shard <i>/4
+  readout: 'scripts/run_explainability.py --stage xa2-test --release <this file> --readout --e11-dir <E11 v2 stage 1b
+    output>: the 4.D agreement table; it waits for E11 stage 1b, which has its own release'
+  return: plan states and the per-job npz (profiles averaged over promoters, vote profile), checksum-verified;
+    per-sequence attribution arrays stay on the host under host_only/, and so do the MLflow stores
+execution_gates:
+  calibration_enabled: false
+  test_maps_enabled: false
