@@ -1,9 +1,9 @@
 # Training release for configs/pgcaps_shift_control_v1.yaml (shift control of the PGCaps trio pilot,
-# arm W0s, on homegpu01; logs R-917 to R-920, R-931, R-932). Once authorized it opens only this contract's
+# arm W0s, on homegpu01; logs R-917 to R-920, R-931, R-933). Once authorized it opens only this contract's
 # training gate, through scripts/run_pgcaps_shift_control.py check-anchor, probe and run --release
 # <this file>. capsprom.final_fit_pilot.check_pilot_release refuses it while the gate below is
 # false, and refuses any release that opens another gate as well. The runner refuses any contract
-# but the approved one. Drafted R-931; authorized R-932.
+# but the approved one. Drafted R-931; authorized R-933.
 release:
   name: pgcaps-shift-control-v1-release-v1
   version: 1.0.0
@@ -11,8 +11,8 @@ release:
   drafted_on: '2026-12-13'
   authorized_on: '2026-12-13'
   authorized_by: project_owner
-  authorization_log: R-932 ("Autorizo")
-  research_log: R-917, R-918, R-919, R-920, R-931, R-932
+  authorization_log: R-933 ("Autorizo")
+  research_log: R-917, R-918, R-919, R-920, R-931, R-933
 
 scope:
   pilot_config: configs/pgcaps_shift_control_v1.yaml

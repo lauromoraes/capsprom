@@ -20414,8 +20414,8 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Left out.** The correlation follow-up of R-921, which exists for strategy C only.
 - **Scope.** Text only; descriptive, outside Holm. The thesis compiles with no undefined references.
 
-## R-932 · 2026-12-13 · PGCaps shift control: release for homegpu01 authorized
+## R-933 · 2026-12-13 · PGCaps shift control: release for homegpu01 authorized
 
-- **Decision (project owner, 2026-12-13, "Autorizo").** The release drafted in R-931 is authorized: `configs/pgcaps_shift_control_v1_release_v1.yaml`, status authorized, `training_enabled: true`, SHA-256 c153aa99…. `check_pilot_release` accepts it against contract 62260761…. Its scope is unchanged from the draft: the 2-epoch timing probe, the W0 equivalence job, the 75 W0s fold jobs, the shift test and the decision.
+- **Decision (project owner, 2026-12-13, "Autorizo").** The release drafted in R-931 is authorized: `configs/pgcaps_shift_control_v1_release_v1.yaml`, status authorized, `training_enabled: true`, SHA-256 56696c52…. `check_pilot_release` accepts it against contract 62260761…. Its scope is unchanged from the draft: the 2-epoch timing probe, the W0 equivalence job, the 75 W0s fold jobs, the shift test and the decision.
 - **Pending.** homegpu01 does not answer SSH (timed out again on 2026-12-13), so nothing was sent. Once it answers: the start condition (free GPU, the six training files, the W0 and PGCaps checkpoints), then prepare and the probe, reported to the owner before the run.
 - **State.** No run started; no code, dataset, split or contract changed. No test partition was read.
