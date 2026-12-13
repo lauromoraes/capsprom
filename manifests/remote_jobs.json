@@ -2762,6 +2762,40 @@
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
+      "command": "explainability_xa1_v1_recompute_v1/run.sh: 4 shards of scripts/run_explainability.py --stage xa1 --release configs/capsule_internals_xa1_v1_release_v2.yaml --device cpu --shard <i>/4 (1 thread each, nice 10, no GPU), then --readout when all exit 0",
+      "configuration": "configs/capsule_internals_xa1_v1_release_v2.yaml (9d82c708...)",
+      "exit_code_path": "explainability_xa1_v1_recompute_v1/logs/exit_code_shard-<i>; explainability_xa1_v1_recompute_v1/logs/exit_code_readout",
+      "job_id": "explainability-xa1-v1-recompute-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "explainability_xa1_v1_recompute_v1/logs/shard-<i>.log; logs/readout.log; logs/started_at, logs/finished_at, logs/readout_finished_at",
+      "notes": "R-934. XA1 release v2: rebuilds the matrices of the 1080 jobs from the responses release v1 stored (rule of R-928), no model run, no test file. Code bb80a8fb as an LF git archive, 1646 files verified; the v1 output is linked and only read. Started 2026-12-13T21:18:58Z; about 5 to 15 min of jobs, then a readout of more than 25 min.",
+      "pid": 273807,
+      "result_paths": [
+        "explainability_xa1_v1_recompute_v1/outputs/explainability_xa1_v1_recompute_v1/readout.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-13T21:18:58Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
+      "command": "e9d_a2v2.sh (sha256 30d91c83...) waits for 'a3 0' in e9b_queue.log and a free GPU, then runs capsprom_g3_token_ablation_a2_v2/chain.sh (sha256 376fab27...): epochs, then final fits; CC=/usr/bin/gcc; e9d_pace.py (62bff83f...) stops the arm if the first dataset runs above 2 times the pace of A1",
+      "configuration": "configs/capsprom_g3_token_ablation_a2_v2.yaml (b349b311...) and its v1 epochs and final releases",
+      "exit_code_path": "capsprom_g3_token_ablation_a2_v2/logs/exit_code_epochs; capsprom_g3_token_ablation_a2_v2/logs/exit_code_final; e9b_queue.log (line a2_v2)",
+      "job_id": "capsprom-g3-token-ablation-a2-v2-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "e9d_a2v2.out; capsprom_g3_token_ablation_a2_v2/logs/run_epochs.log; capsprom_g3_token_ablation_a2_v2/logs/run_final.log; capsprom_g3_token_ablation_a2_v2/logs/pace_check",
+      "notes": "R-934. E9 arm A2 with the fast stem (contract v2), from zero: 2160 fits, about 18 to 22 h. The waiter runs since 2026-12-13T21:19Z; the fits start after A3 exits 0 (logs/started_at records it). Code bb80a8fb verified file by file; training files, ledgers and property table copied and checked by hash; dry check passed and the command without a release is refused. A queue line 'a2_v2 stopped_pace' means the pace check stopped it: ask the owner.",
+      "pid": 273894,
+      "result_paths": [
+        "capsprom_g3_token_ablation_a2_v2/outputs/capsprom_g3_token_ablation_a2_v2/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-13T21:19:16Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
       "command": "launch.sh: 8 shards of PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_substitution_sensitivity.py --stage 1a --release configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml --device cpu --shard <i>/8, with CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
       "configuration": "configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml (contract configs/substitution_sensitivity_v2.yaml 9fed9ce7...)",
       "exit_code_path": "substitution_sensitivity_v2/logs/exit_code_shard-<i>",
