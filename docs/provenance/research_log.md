@@ -20533,3 +20533,21 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Check.** `/mnt/nupeb/dprom/tf32_check/tf32_check.py` (`f400cded...`) on bioserver03: the scores of the fold 0, seed 13 models of G3, G2a and G1 on up to 600 inner validation rows of each of the 36 datasets, on the CPU and on the RTX 3060 with cuDNN TF32 on (the default) and off. No test row is read and nothing is trained. The CPU scores are done (108 models, 50 s); the comparison code was run once without a GPU.
 - **Reading rule, set before the result.** TF32 is the cause if, in all 108 models, the maximum difference to the CPU is at or below 1e-5 with TF32 off and the differences with TF32 on are of the order seen in R-942 (up to about 1e-3). Then release v2 goes to the owner with its 5e-3 limit. Otherwise the cause and the limit are reviewed first.
 - **When.** The A3 contract forbids sharing the GPU (`gpu_sharing`), and homegpu01 does not answer. The check runs right after A3 exits with code 0 and before A2 v2 starts, with a 10 min limit, and cannot stop A2 v2. The A2 v2 waiter was replaced for this: `e9d_a2v2.sh` (PID 273894) stopped before it had started anything, `e9e_a2v2.sh` (`f586123b...`, PID 278654) started at 2026-12-13T23:50Z; two lines differ. Contract, releases, code and pace check of A2 v2 are unchanged.
+
+## R-944 · 2026-12-13 · Capsule internals reading (XA1): stable logos show unit preference, often not a promoter signal
+
+- **Request (project owner, "Sim, registre").** Record a finding made while reviewing the logo atlas of the MakeFigs session (`outputs/reports/xa1_logo_atlas/`, not in git). It complements the reading of R-938, which stands.
+- **Measure (exploratory, chosen after seeing the logos; not in the contract).** For the 213 units of the logo list with at least 10 windows on real promoters: the alignment similarity of the real logo with the logos of its two controls, and the number of windows on real promoters over the number on dinucleotide-shuffled promoters. Both sets hold one sequence per training promoter of the fold. The 1.5 cut is descriptive. Source: `xa1_logo_list.csv` (`169c7b2c…`) and its npz files.
+
+| Pair, model | Units | Similarity to shuffled (median) | Similarity to randomized weights (median) | Windows, real / shuffled (median) | Units with ratio at most 1.5 |
+|---|---|---|---|---|---|
+| S, G2a | 64 | 0.96 | 0.49 | 1.1 | 48 |
+| S, G3 | 58 | 0.95 | 0.41 | 1.3 | 34 |
+| P, G2a | 55 | 0.83 | 0.52 | 2.1 | 17 |
+| P, G3 | 36 | 0.80 | 0.47 | 1.3 | 22 |
+
+- **Reading (level 1).** A logo that stays similar on shuffled promoters is expected: it shows the sequence the trained unit prefers. The threshold lets about 1% of the shuffled promoters pass by construction, so a ratio near 1 means that the unit does not respond above it more often on real promoters. That is the case for 121 of the 213 units (57%). A stable logo is therefore not, by itself, evidence that the unit separates promoters from shuffled sequence.
+- **Limits.** Only the units of the logo list were measured, which were selected by information content, so the shares do not describe all stable units, and the two models are not compared. The ratio concerns responses above one high threshold; it does not measure the use of the unit in the classification. Counts near 10 make the ratio imprecise.
+- **Window count and information content.** With the 0.25 pseudocount a fully conserved position reaches 0.45 bits at one window, 1.26 at 5 and 1.50 at 9, while random windows give 0.45, 0.32 and 0.21. Heights of logos below 10 windows are therefore not compared. Dropping the units below 10 windows keeps the contrast of R-938 in median IC, stable against other: S 12.7 / 11.0 (G2a) and 12.8 / 11.0 (G3); P 13.5 / 10.8 (G2a) and 9.9 / 7.5 (G3).
+- **Use.** Any thesis figure or text with these logos states this point in its caption. Resemblance to known promoter elements is not claimed; it would need a separate level 3 comparison.
+- **State.** No code, contract or run changed; no test partition was read.
