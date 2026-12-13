@@ -20526,3 +20526,10 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Alternative.** Run only this check on the GPU and keep a strict limit; it needs new code and the GPU that A3 and A2 v2 hold.
 - **Also affected.** E11 stage 1b has the same check on the CPU (`substitution_run.run_job`); its release must use the same limit and reasoning.
 - **Next.** Owner decision on release v2.
+
+## R-943 · 2026-12-13 · TF32 check on the GPU queued between E9 A3 and A2 v2
+
+- **Decision (project owner, 2026-12-13).** "Conferir na GPU antes", to the question on XA2 test-maps release v2 (R-942). The release stays closed until this check is read.
+- **Check.** `/mnt/nupeb/dprom/tf32_check/tf32_check.py` (`f400cded...`) on bioserver03: the scores of the fold 0, seed 13 models of G3, G2a and G1 on up to 600 inner validation rows of each of the 36 datasets, on the CPU and on the RTX 3060 with cuDNN TF32 on (the default) and off. No test row is read and nothing is trained. The CPU scores are done (108 models, 50 s); the comparison code was run once without a GPU.
+- **Reading rule, set before the result.** TF32 is the cause if, in all 108 models, the maximum difference to the CPU is at or below 1e-5 with TF32 off and the differences with TF32 on are of the order seen in R-942 (up to about 1e-3). Then release v2 goes to the owner with its 5e-3 limit. Otherwise the cause and the limit are reviewed first.
+- **When.** The A3 contract forbids sharing the GPU (`gpu_sharing`), and homegpu01 does not answer. The check runs right after A3 exits with code 0 and before A2 v2 starts, with a 10 min limit, and cannot stop A2 v2. The A2 v2 waiter was replaced for this: `e9d_a2v2.sh` (PID 273894) stopped before it had started anything, `e9e_a2v2.sh` (`f586123b...`, PID 278654) started at 2026-12-13T23:50Z; two lines differ. Contract, releases, code and pace check of A2 v2 are unchanged.

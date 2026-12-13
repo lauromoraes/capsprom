@@ -2779,19 +2779,19 @@
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
-      "command": "e9d_a2v2.sh (sha256 30d91c83...) waits for 'a3 0' in e9b_queue.log and a free GPU, then runs capsprom_g3_token_ablation_a2_v2/chain.sh (sha256 376fab27...): epochs, then final fits; CC=/usr/bin/gcc; e9d_pace.py (62bff83f...) stops the arm if the first dataset runs above 2 times the pace of A1",
+      "command": "e9e_a2v2.sh (sha256 f586123b...) waits for 'a3 0' in e9b_queue.log and a free GPU, runs tf32_check/run.sh cuda (under 1 min expected, 10 min limit, R-943), then runs capsprom_g3_token_ablation_a2_v2/chain.sh (sha256 376fab27...): epochs, then final fits; CC=/usr/bin/gcc; e9d_pace.py (62bff83f...) stops the arm if the first dataset runs above 2 times the pace of A1",
       "configuration": "configs/capsprom_g3_token_ablation_a2_v2.yaml (b349b311...) and its v1 epochs and final releases",
       "exit_code_path": "capsprom_g3_token_ablation_a2_v2/logs/exit_code_epochs; capsprom_g3_token_ablation_a2_v2/logs/exit_code_final; e9b_queue.log (line a2_v2)",
       "job_id": "capsprom-g3-token-ablation-a2-v2-bioserver03",
       "launcher": "nohup_setsid",
-      "log_path": "e9d_a2v2.out; capsprom_g3_token_ablation_a2_v2/logs/run_epochs.log; capsprom_g3_token_ablation_a2_v2/logs/run_final.log; capsprom_g3_token_ablation_a2_v2/logs/pace_check",
-      "notes": "R-934. E9 arm A2 with the fast stem (contract v2), from zero: 2160 fits, about 18 to 22 h. The waiter runs since 2026-12-13T21:19Z; the fits start after A3 exits 0 (logs/started_at records it). Code bb80a8fb verified file by file; training files, ledgers and property table copied and checked by hash; dry check passed and the command without a release is refused. A queue line 'a2_v2 stopped_pace' means the pace check stopped it: ask the owner.",
-      "pid": 273894,
+      "log_path": "e9e_a2v2.out; tf32_check/cuda.log; capsprom_g3_token_ablation_a2_v2/logs/run_epochs.log; capsprom_g3_token_ablation_a2_v2/logs/run_final.log; capsprom_g3_token_ablation_a2_v2/logs/pace_check",
+      "notes": "R-934. E9 arm A2 with the fast stem (contract v2), from zero: 2160 fits, about 18 to 22 h. The waiter runs since 2026-12-13T23:50Z (it replaced e9d_a2v2.sh, PID 273894, R-943); the fits start after A3 exits 0 (logs/started_at records it). Code bb80a8fb verified file by file; training files, ledgers and property table copied and checked by hash; dry check passed and the command without a release is refused. A queue line 'a2_v2 stopped_pace' means the pace check stopped it: ask the owner.",
+      "pid": 278654,
       "result_paths": [
         "capsprom_g3_token_ablation_a2_v2/outputs/capsprom_g3_token_ablation_a2_v2/plan_state.json"
       ],
       "server": "bioserver03",
-      "started_at_utc": "2026-12-13T21:19:16Z",
+      "started_at_utc": "2026-12-13T23:50:53Z",
       "status": "running",
       "working_directory": "/mnt/nupeb/dprom"
     },
