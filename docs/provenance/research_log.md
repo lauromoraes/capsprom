@@ -20493,3 +20493,10 @@ The gate stayed 0.0 in every fit, but the edge leak that max-over-distance cut t
 - **Conditions for drawing.** Every logo shows its window count, and those with fewer than 10 windows carry a visible mark. The C1 and C2 logos of the same unit are drawn with the same information-content axis. A selection for the thesis text takes only logos with at least 10 windows and states that this cut was set after seeing the results.
 - **Held.** The three logos of `cnnprom-ecoli-sigma70` (pair P, G3) are not drawn until the owner decides. Two rest on one window and would print a fragment of a single record of a RegulonDB-derived dataset (rule 2 of `docs/regulondb_license_compliance.md`, applied here as a precaution); the third rests on 9.
 - **State.** The XA1 reading is closed. No code, contract or run changed; no test partition was read.
+
+## R-939 · 2026-12-13 · Capsule internals reading (XA1): the three held *E. coli* logos may be drawn
+
+- **Decision (project owner, "Pode desenhar").** The three logos of `cnnprom-ecoli-sigma70` (pair P, G3) held in R-938 may be drawn. The owner was told that two of them rest on one window and would show a fragment of a single record of a RegulonDB-derived dataset.
+- **Conditions kept.** They rest on 9, 1 and 1 windows, so they carry the few-window mark and stay outside the selection for the thesis text (at least 10 windows).
+- **Where the files stay.** The decision covers drawing, not a change to the rules on tracked files (rules 1 and 2 of `docs/regulondb_license_compliance.md`). Until the owner says otherwise, any figure with these three logos is written under `outputs/`, outside git.
+- **State.** The logo list and its hash are unchanged; nothing was drawn at this entry.
