@@ -222,7 +222,7 @@ def run_xa1(run: sr.Run, job: Mapping[str, Any], device: str) -> dict[str, Any]:
 
 def recompute_xa1(run: sr.Run, job: Mapping[str, Any]) -> dict[str, Any]:
     """The matrices of one fold checkpoint from the responses an earlier XA1 release stored, without
-    running the model. A unit none of whose responses equals its threshold must keep its matrix."""
+    running the model. Every unit with a positive threshold must keep its matrices."""
 
     source_dir = run.root / run.scope["recompute_from"]
     plans = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(source_dir.glob("plan_state*.json"))]
@@ -251,8 +251,8 @@ def recompute_xa1(run: sr.Run, job: Mapping[str, Any]) -> dict[str, Any]:
         for pair in ("s", "p"):
             best, threshold, rf = candidates[f"{pair}_response"], old[f"{pair}_threshold"], old[f"{pair}_receptive_field"]
             new = x1.unit_matrices(seq, best, candidates[f"{pair}_start"], threshold, int(rf[0]), cap=cap, pseudocount=pseudocount)
-            untied = ~(best == threshold).any(axis=0)
-            if not np.array_equal(new["pfm"][untied], old[f"{pair}_pfm"][untied]):
+            live = threshold > 0
+            if any(not np.array_equal(v[live], old[f"{pair}_{k}"][live], equal_nan=True) for k, v in new.items()):
                 raise ValueError(f"{tail} {condition} {pair}: an unaffected unit changed")
             arrays |= {f"{pair}_{k}": v for k, v in new.items()} | {f"{pair}_threshold": threshold, f"{pair}_receptive_field": rf}
             windows[f"{condition}_{pair}"] = int(new["windows"].sum())

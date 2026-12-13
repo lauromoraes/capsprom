@@ -155,7 +155,7 @@ def unit_matrices(sequences: Sequence[str], responses: np.ndarray, starts: np.nd
     count = np.zeros(units, dtype=int)
     median_start = np.full(units, np.nan)
     for u in range(units):
-        above = np.flatnonzero(responses[:, u] > threshold[u])  # strict: a silent unit has threshold 0
+        above = np.flatnonzero((responses[:, u] >= threshold[u]) & (responses[:, u] > 0))  # a silent unit has threshold 0
         chosen = above[np.argsort(-responses[above, u], kind="stable")][:cap]
         count[u] = len(chosen)
         if not len(chosen):

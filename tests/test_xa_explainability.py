@@ -259,3 +259,9 @@ def test_recompute_xa1_drops_silent_units_and_keeps_the_others(tmp_path, monkeyp
         assert z["p_windows"].tolist() == [3, 0]
     with pytest.raises(ValueError, match="another release"):
         xa_run.recompute_xa1(SimpleNamespace(**{**vars(run), "scope": {**scope, "recompute_release_sha256": "y"}}), job)
+
+
+def test_unit_matrices_keep_windows_tied_at_a_positive_threshold():
+    responses = np.array([[1.0], [3.0], [3.0]])  # the best k-mer recurs, so the threshold is the maximum response
+    m = x1.unit_matrices(_sequences(3, planted=False), responses, np.zeros((3, 1), dtype=int), np.array([3.0]), 6)
+    assert m["windows"].tolist() == [2]
