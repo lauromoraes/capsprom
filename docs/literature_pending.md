@@ -256,3 +256,23 @@ Crossref. PDF at `literature/pdfs/pribnow1975_t7promoter.pdf`, downloaded by the
 | Compared it with five other promoters of known sequence | verified | fd, SV40, lambda PL, *E. coli* Tyr-tRNA and lac are aligned with T7 A3 at their initiation points (Discussion; Fig. 4) |
 | A homologous seven-base sequence, TATPuATG, upstream of the initiation points | verified | A homologous 7-base sequence, 5' T-A-T-Pu-A-T-G 3', lies to the left of (upstream of) the initiation points (Discussion; Fig. 4). The abstract calls it "apparently common to all promoters". "Every" is the thesis's word, and "a few bases" upstream is read from Fig. 4, not stated in the text |
 | Proposed to be involved in tight polymerase binding | verified | Implicated in forming a tight binary complex with RNA polymerase (Abstract; Discussion) |
+
+## Targeted check: positional features and ensembles for classical models (2026-12-13)
+
+Asked by the Experiments side chat. Targeted search (Europe PMC, web), not systematic. "Full text"
+means the cited sections were consulted.
+
+| Source | Read | Finding |
+| --- | --- | --- |
+| Abbas, Mohie-Eldin & El-Manzalawy 2015, 10.1371/journal.pone.0119721 | full text | *E. coli* σ70, 81 nt, similarity above 45% removed. Naive Bayes on positional dinucleotides versus 4-mers, independent tests: mean AUC 0.82 versus 0.69 (Table 3); 0.89 versus 0.88 on coding negatives. Averaging with a structure-based random forest: 0.84 |
+| Promotech 2021, 10.1186/s13059-021-02514-9 | full text | Random forest, 40 nt. One-hot versus 4-mer frequencies: AUPRC 0.802 versus 0.593 on held-out training data (Table 3); 0.720 versus 0.732 on four unseen species (Table 8) |
+| 70ProPred 2018, 10.1186/s12918-018-0570-1 | full text | PSTNPss with SVM: jackknife MCC 0.90 (Table 4); about 0.62 in the third-party test of 10.1093/bib/bbab551 (read from the bars of Fig. 4A) |
+| iProEP 2019, 10.1016/j.omtn.2019.05.028 | full text | *E. coli* accuracy 80.7% with PseKNC alone (Table 1), 92.1% with a positional score added (Table 2), cross-validation |
+| iPro70-FMWin 2019, 10.1007/s00438-018-1487-5 | abstract | Multi-window features; best σ70 tool in 10.1093/bib/bbab551 (MCC 0.733). Pending PDF |
+| SELECTOR 2021, 10.1093/bib/bbaa049 | abstract | Stacking of five tree models; lowest MCC of eight tools in 10.1093/bib/bbab551 (Fig. 4B). Pending PDF |
+| iPromoter-FSEn 2019, 10.1016/j.ygeno.2018.07.011 | abstract | Voting ensemble, AUC 0.9319, below iPro70-FMWin. Pending PDF |
+
+Not found: a source that documents label leakage from PSTNP computed before cross-validation (treat it
+as a methodological inference); a controlled comparison of −35/−10 PWM and spacer features with k-mers
+in logistic regression or XGBoost; homology-group partitions or GC-matched genomic negatives in the
+sources consulted.
