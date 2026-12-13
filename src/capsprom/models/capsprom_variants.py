@@ -40,7 +40,7 @@ from .capsprom import (
 TOKEN_MODELS = ("capsprom_embed_k1", "capsprom_embed_k2", "capsprom_physchem_dinuc", "capsprom_embed_k2_fast")
 BRANCH_MODELS = ("capsprom_branch_capsule", "capsprom_branch_decision", "capsprom_branch_capsule_permuted")
 VARIANT_MODELS = TOKEN_MODELS + BRANCH_MODELS
-LOCK_TOKEN_MODELS = TOKEN_MODELS[:3]  # the fast A2 builds its own stem, so it keeps the refusal
+LOCK_TOKEN_MODELS = TOKEN_MODELS  # F1 and SB2 live in the trunk's digit capsules, which the fast A2 stem also calls
 # Pilot K (K1, K2): the A4 branch on the whole CapsProm of a G3 lock, F1 and SB2 included.
 LOCK_BRANCH_MODELS = ("capsprom_lock_branch", "capsprom_lock_branch_permuted")
 VECTOR_BLOCKS = (

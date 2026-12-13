@@ -2732,7 +2732,7 @@
       "job_id": "capsprom-g3-token-ablation-v1-bioserver03-queue",
       "launcher": "nohup_setsid",
       "log_path": "e9b_waiter.out; <arm folder>/logs/run_epochs.log; <arm folder>/logs/run_final.log",
-      "notes": "R-879. Token-representation ablation (E9, thesis Exp 6), arms A1, A2, A3 at the 36 G3 refit v3 locks, moved from homegpu01 to bioserver03 by the owner; A1 from zero. 2160 fits per arm, about 16 to 18 GPU h each (about 2 days in all). Code 268b959 as an LF git archive; v3 training files and ledgers copied from the v3 run folder and checked by hash, the property table checked; dry check passed in each arm folder and the command without a release is refused. A1 started 2026-12-11T11:26:14Z (waiter PID 182835, chain 182842, driver 182845); each arm's logs/started_at records its start.",
+      "notes": "R-879. Token-representation ablation (E9, thesis Exp 6), arms A1, A2, A3 at the 36 G3 refit v3 locks, moved from homegpu01 to bioserver03 by the owner; A1 from zero. 2160 fits per arm, about 16 to 18 GPU h each (about 2 days in all). Code 268b959 as an LF git archive; v3 training files and ledgers copied from the v3 run folder and checked by hash, the property table checked; dry check passed in each arm folder and the command without a release is refused. A1 started 2026-12-11T11:26:14Z (waiter PID 182835, chain 182842, driver 182845); each arm's logs/started_at records its start. A1 finished 2026-12-12T05:22:23Z, exit 0. A2 was stopped by the owner's decision at 2026-12-13T21:02:01Z with 792 of 1800 inner fits (slow stem gradient, R-927); its folder is kept as a record and is not resumed. A3 runs under its own entry (R-930).",
       "pid": 182835,
       "result_paths": [
         "capsprom_g3_token_ablation_a1_v1/outputs/capsprom_g3_token_ablation_a1_v1/plan_state.json",
@@ -2741,6 +2741,23 @@
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-11T11:26:14Z",
+      "status": "stopped",
+      "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
+      "command": "e9c_a3.sh (sha256 bd862700...) runs capsprom_g3_token_ablation_a3_v1/chain.sh (sha256 daf80f16...): epochs, then final fits, under the v2 releases; CC=/usr/bin/gcc",
+      "configuration": "configs/capsprom_g3_token_ablation_a3_v1.yaml and its v2 epochs and final releases",
+      "exit_code_path": "capsprom_g3_token_ablation_a3_v1/logs/exit_code_epochs; capsprom_g3_token_ablation_a3_v1/logs/exit_code_final; e9b_queue.log (line a3)",
+      "job_id": "capsprom-g3-token-ablation-a3-v1-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "e9c_a3.out; capsprom_g3_token_ablation_a3_v1/logs/run_epochs.log; capsprom_g3_token_ablation_a3_v1/logs/run_final.log",
+      "notes": "R-930. E9 arm A3 ahead of A2 (owner, 2026-12-13, 'Sim, troque'), under its v2 releases (R-879); 2160 fits, about 18 to 21 h, estimated end about 2026-12-14T15:00Z to 18:00Z. Started 2026-12-13T21:02:04Z (waiter PID 271817, chain 271820, driver 271823).",
+      "pid": 271817,
+      "result_paths": [
+        "capsprom_g3_token_ablation_a3_v1/outputs/capsprom_g3_token_ablation_a3_v1/plan_state.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-13T21:02:04Z",
       "status": "running",
       "working_directory": "/mnt/nupeb/dprom"
     },

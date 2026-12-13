@@ -1,0 +1,37 @@
+# Final-fit release v1 for configs/capsprom_g3_token_ablation_a2_v2.yaml (arm A2 of E9 with the fast stem, thesis Experiment 6).
+# It opens only final_fits_enabled of that contract, which stays false until the owner approves the contract and
+# authorizes this release.
+release:
+  name: capsprom-g3-token-ablation-a2-v2-final-release-v1
+  version: 1.0.0
+  status: drafted_awaiting_owner_authorization
+  drafted_on: '2026-12-13'
+  research_log: R-256, R-867, R-927, R-930
+
+scope:
+  final_contract: configs/capsprom_g3_token_ablation_a2_v2.yaml
+  final_contract_sha256: b71448df41032c01607b352a8adb16f5b9cbeaa8c19b49765c59e4cbf36fe283
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  epoch_selection_release: configs/capsprom_g3_token_ablation_a2_v2_epochs_release_v1.yaml
+  epoch_selection_plan: the plan_state.json the epoch stage of this run folder writes, its hash recorded in the log when the stage exits 0
+  code_commit: the commit that authorizes this release, named in the log
+  stage: final fits only; no test evaluation
+  datasets: all 36 of training contract v2, in contract order
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  maximum_final_fits: 360 (36 datasets x 10 seeds)
+  host: bioserver03 (RTX 3060, the GPU of the G3 refit v3 fits), environment capsprom-py313
+  device: cuda
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_token_ablation_a2_v2 (the epoch-selection run folder)
+  start_condition: the A3 chain exited and no process holds the bioserver03 GPU, checked by the waiter
+  estimated_gpu_hours: about 1.5 to 2, from the pace of A1 (R-927) and F-217
+
+operations:
+  command: CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py final --contract configs/capsprom_g3_token_ablation_a2_v2.yaml --stage final --release configs/capsprom_g3_token_ablation_a2_v2_final_release_v1.yaml --device cuda
+  completion: exit code zero and 360 final fits completed
+  returned_to_workstation: plan_state.json, the stage report, the per-fold state files and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+
+execution_gates:
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

@@ -72,9 +72,30 @@ def test_the_contract_refuses_a_second_change_and_an_unknown_arm():
     with pytest.raises(ValueError, match="not both"):
         g3_final.training_adjust(contract)
     contract = _load(_contract("a2"))
-    contract["token_arm"]["model_name"] = "capsprom_embed_k2_fast"  # builds its own stem: F1 not applied
+    contract["token_arm"]["model_name"] = "capsprom_branch_capsule"  # a branch model, not a token layer
     with pytest.raises(ValueError, match="model_name"):
         g3_final.training_adjust(contract)
+
+
+def test_the_fast_a2_equals_a2_at_every_lock(tmp_path):
+    """F1 and SB2 included: same parameters; scores and gradients equal up to summation order (float64)."""
+
+    slow, fast = _load(_contract("a2")), _load(_contract("a2"))
+    fast["token_arm"]["model_name"] = "capsprom_embed_k2_fast"
+    for lock in json.loads(LOCKS.read_text(encoding="utf-8"))["datasets"].values():
+        one_hot = torch.eye(4, dtype=torch.float64)[torch.randint(0, 4, (4, 81))]
+        results = []
+        for contract in (slow, fast):
+            torch.manual_seed(3)
+            model = build_neural_model(_settings(lock["config"], contract, tmp_path / "job")).double()
+            assert model.trunk.digit_capsules.class_bias.requires_grad
+            scores = model(one_hot).scores
+            scores[:, 1].sum().backward()
+            results.append((model.state_dict(), scores, [p.grad for p in model.parameters()]))
+        (a, scores_a, grads_a), (b, scores_b, grads_b) = results
+        assert a.keys() == b.keys() and all(torch.equal(a[k], b[k]) for k in a)
+        assert torch.allclose(scores_a, scores_b, rtol=1e-10, atol=1e-12)
+        assert all(torch.allclose(x, y, rtol=1e-9, atol=1e-12) for x, y in zip(grads_a, grads_b, strict=True))
 
 
 @pytest.mark.parametrize("version", ["v1", "v2"])  # v2 moves the arms to bioserver03
@@ -91,3 +112,27 @@ def test_each_release_targets_its_contract_and_opens_its_gate_alone(key, stage_n
     other = "final_fits_enabled" if gate == "epoch_selection_enabled" else "epoch_selection_enabled"
     with pytest.raises(ValueError, match="does not open"):
         stage.gate(other, release_path)
+
+
+def _leaves(node, path=()):
+    if isinstance(node, dict):
+        return {k: v for key, child in node.items() for k, v in _leaves(child, (*path, key)).items()}
+    return {path: node}
+
+
+def test_the_a2_v2_draft_changes_only_the_stem_implementation_and_stays_closed():
+    v1, v2 = _leaves(_load(_contract("a2"))), _leaves(_load(ROOT / "configs/capsprom_g3_token_ablation_a2_v2.yaml"))
+    changed = {p for p in v1.keys() | v2.keys() if v1.get(p) != v2.get(p)}
+    assert {p for p in changed if p[0] not in ("contract", "execution", "cost_estimate", "execution_gates")} == {
+        ("token_arm", "model_name")}
+    path = ROOT / "configs/capsprom_g3_token_ablation_a2_v2.yaml"
+    stage = g3_final.load_final_stage(path, ROOT, check_ledgers=False)
+    assert stage.output_root == ROOT / "outputs/capsprom_g3_token_ablation_a2_v2"
+    assert not any(_load(path)["execution_gates"].values())
+    for name, gate in (("epochs", "epoch_selection_enabled"), ("final", "final_fits_enabled")):
+        release_path = ROOT / f"configs/capsprom_g3_token_ablation_a2_v2_{name}_release_v1.yaml"
+        release = _load(release_path)
+        assert release["scope"]["final_contract_sha256"] == g3_final.sha256_file(path)
+        assert not any(release["execution_gates"].values())
+        with pytest.raises(ValueError):
+            stage.gate(gate, release_path)
