@@ -138,3 +138,23 @@ def test_a2_v2_changes_only_the_stem_implementation_and_each_release_opens_its_g
         other = "final_fits_enabled" if name == "epochs" else "epoch_selection_enabled"
         with pytest.raises(ValueError, match="does not open"):
             stage.gate(other, release_path)
+
+
+@pytest.mark.parametrize("arm, final", [("a1_v1", "v2"), ("a2_v2", "v1"), ("a3_v1", "v2")])
+def test_each_test_release_pins_its_contract_and_final_release_and_stays_closed(arm, final):
+    base = ROOT / f"configs/capsprom_g3_token_ablation_{arm}"
+    contract = base.with_name(base.name + ".yaml")
+    release_path = base.with_name(base.name + "_test_release_v1.yaml")
+    release = _load(release_path)
+    scope = release["scope"]
+    assert scope["final_contract_sha256"] == g3_final.sha256_file(contract)
+    final_release = base.with_name(f"{base.name}_final_release_{final}.yaml")
+    assert ROOT / scope["final_fit_release"] == final_release
+    assert scope["final_fit_release_sha256"] == g3_final.sha256_file(final_release)
+    assert scope["run_folder"].endswith(base.name) and base.name in release["operations"]["command"]
+    v3 = _load(ROOT / "configs/capsprom_g3_local_final_v3_test_release_v1.yaml")["scope"]
+    for key in ("evaluation_protocol_execution_sha256", "rule_ii_audit_state_sha256", "materialization_record_sha256"):
+        assert scope[key] == v3[key]  # scored under the same protocol as G3
+    assert not any(release["execution_gates"].values())  # R-950, waits for the owner
+    with pytest.raises(ValueError, match="does not open"):
+        g3_final.load_final_stage(contract, ROOT, check_ledgers=False).gate("test_evaluation_enabled", release_path)

@@ -20678,3 +20678,36 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
   - One-hot closes more than half of the gap to G3 on the trio. This is about the input, not about capsules: the contrast that isolates them stays G3 against G2a.
 - **Limits.** Three datasets give a direction, not an estimate for the 36. Exploratory, motivated by test results already known, no p-value. The logistic regression of PF1 chose C = 0.0001, the lower edge of the grid, in every fold of two cells, so its scores may be slightly low. No network has inner-fold scores on `recon` for this comparison.
 - **Next.** The owner decides on the 36 datasets (a new contract; about 2.5 h of CPU, extrapolated from the trio). Nothing is selected and G0 does not change.
+
+## R-950 · 2026-12-14 · E9: the three token arms are trained; inner reading done, test releases drafted
+
+- **A2 v2 finished.** Started 2026-12-14T11:07:24Z; epochs exit 0 at 22:48:09Z, final fits exit 0 at 23:40:28Z (12 h 33 min). 1,800 of 1,800 inner fits and 360 of 360 final fits, no errors. With A1 (R-927) and A3 (R-946) the token-representation ablation (E9, thesis Experiment 6) is trained. All three plans record no test partition read.
+- **Return.** `outputs/remote_snapshots/capsprom_g3_token_ablation_{a1_v1,a2_v2,a3_v1}/training_return/`: plan, per-fold state files, MLflow store and logs, 3,962 files per arm, all checksums OK, MLflow integrity ok. The checkpoints stay on bioserver03.
+
+| Arm | Plan state SHA-256 | MLflow store SHA-256 |
+| --- | --- | --- |
+| A1 | `23f4c00d4b79eab3c4fb821dfc2b57eafb11b7a125f14f97dabb90f9f70bbd54` | `6d2231a6…` |
+| A2 v2 | `d54f08b6c8bf8fdb0896ddded7052f4c2a211621e13ba979988b9f40f1326cd8` | `abc53e03…` |
+| A3 | `0aa351a074aae58ff4e63a94500e2508a0c3b964f1682dfa52fc8590b458a5e9` | `7949445d…` |
+
+- **Inner reading, as the contracts fixed it.** Per dataset, the median over the 10 seeds of the paired difference G3 refit v3 − arm in the five-fold mean best validation MCC; then over the 30 primary datasets. Descriptive, no test data, selects nothing. G3 plan state `f391dbd6…`.
+
+| Arm | Input | Median G3 − arm | Range | G3 higher / arm higher | Beyond 0.01: G3 / arm | Median, 6 sensitivity datasets |
+| --- | --- | --- | --- | --- | --- | --- |
+| A1 | learned base embedding, k = 1 | 0.0082 | 0.0012 to 0.0384 | 30 / 0 | 10 / 0 | 0.0046 |
+| A2 v2 | learned dinucleotide embedding, k = 2 | 0.0244 | 0.0036 to 0.0891 | 30 / 0 | 26 / 0 | 0.0120 |
+| A3 | fixed dinucleotide properties | 0.0180 | −0.0102 to 0.0725 | 28 / 2 | 26 / 1 | 0.0114 |
+
+  - No arm had a degenerate fit (best validation MCC below 0.05), and neither had G3.
+  - On the inner folds one-hot input is at least as good as every token arm in nearly every primary dataset. The locks were searched with one-hot input, so every axis they fix suits G3 (the contracts' bias note); the gap is not evidence that tokens are worse when tuned.
+  - Best-epoch validation MCC is optimistic for all arms alike. The test reading is separate.
+- **Test releases drafted, gates closed.** One per arm, modeled on the reference-arm test release (R-875): 36 test panels, strategy A and sensitivity C, 2,160 models scored, on the bioserver03 GPU as G3 was, so both sides are scored under the same TF32 setting (R-946). About 0.3 GPU h per arm, one after another.
+
+| Arm | Release | SHA-256 |
+| --- | --- | --- |
+| A1 | `configs/capsprom_g3_token_ablation_a1_v1_test_release_v1.yaml` | `5e034345883c5bfeae6c27dd2c691977194a8dd6ad82edb215fb7b534ac93638` |
+| A2 v2 | `configs/capsprom_g3_token_ablation_a2_v2_test_release_v1.yaml` | `f8a0fbba450bd8904bacea110cffb35e84b21aa77203febd1ed0c691ccee0e74` |
+| A3 | `configs/capsprom_g3_token_ablation_a3_v1_test_release_v1.yaml` | `7ea7fa3fff6f8e774ee6b7d16de4fc7526e451b694a57681a154d4a819c486ac` |
+
+- **Checks.** The scoring code loads one final model of each arm and scores it on 600 training rows (CPU, `cdbprom-anabaena-sp`, seed 13). The test-scoring path is unchanged between the code of the fits (268b959, bb80a8fb) and HEAD; `canonical_neural.py` differs only in MLflow logging. `tests/test_g3_token_ablation_v1.py`: 24 passed. The full suite was not run.
+- **Next.** The owner decides on the three test releases.
