@@ -5,9 +5,11 @@
 release:
   name: positional-classical-features-pilot-v1-grid-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
+  authorized_on: '2026-12-14'
+  authorization_source: explicit_owner_instruction "Sim, autorizo" (R-949), to the local commit, the data copy, and the trio run
   drafted_on: '2026-12-14'
-  research_log: R-948
+  research_log: R-948, R-949
 
 scope:
   pilot_contract: configs/positional_classical_features_pilot_v1.yaml
@@ -19,7 +21,10 @@ scope:
   stage: grid only, the recon pilot trio; no final fit and no test evaluation
   maximum_fits: 2160 (3 datasets x 2 conditions x 4 arms x 18 configurations x 5 inner folds; the grid is exhaustive)
   host: bioserver04, CPU only
-  code: pending; the commit that holds the runner, the contract, and the tests, copied as an LF git archive whose SHA-256 is written here before authorization
+  code: >-
+    commit 3dfac784c985e14a6d58332162ba52fcd05fafb5, as an LF git archive (SHA-256
+    015cfb636861963074e9d178b288b0416a1e95e531b43ba482e0bbd0d7e95f26)
+    in /mnt/data/dprom/positional_classical_features_pilot_v1/repo-3dfac78; this file is copied next to it and its hash is checked on the host before start
   environment: /mnt/data/dprom/envs/capsprom-py313 (R-354)
   data: >-
     six training files and six fold manifests, checked by hash against the records above: the
@@ -49,4 +54,4 @@ analysis_after_return: >-
   to P5. The readout informs the owner's decision on the 36 datasets and selects nothing.
 
 execution_gates:
-  trio_grid_enabled: false
+  trio_grid_enabled: true

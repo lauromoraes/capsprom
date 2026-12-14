@@ -7,7 +7,8 @@ Drafted 2026-12-13 at the owner's request (side chat of the Experiments session)
 pilot has two stages (section 4), and then approved the rule and the name of section 10
 ("Sim, aprovo"). The stage 1 contract
 (`configs/positional_classical_features_pilot_v1.yaml`) was approved on 2026-12-14 (R-948). Its
-code, tests, and a draft grid release exist; the execution gate is closed and nothing has run.
+grid ran on 2026-12-14 under release v1 and is read in R-949: one-hot passes the stage 1 rule
+for both models in both conditions. Stage 2 waits for the owner.
 
 ## 1. Question
 
@@ -236,4 +237,4 @@ and had other search budgets. The contrast that isolates the capsules stays G3 a
 3. **Name.** Approved 2026-12-13: "classical models with positional features" for PF1 to PF3;
    "classical baselines" stays for G0 (`docs/nomenclature.md`).
 4. **Contract.** Approved 2026-12-14 (R-948): `configs/positional_classical_features_pilot_v1.yaml`.
-   Open: the authorization of its grid release.
+   Grid release authorized the same day (R-949).

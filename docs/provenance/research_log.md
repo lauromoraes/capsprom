@@ -20608,3 +20608,73 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Full suite (check-remote, 2026-12-13, before the approval edits).** 1,739 passed, 71 skipped, 1 failed: `test_pgcaps_synthetic.py::test_contract_matches_the_runner`, because an uncommitted change of another session to `src/capsprom/models/motif_caps.py` differs from the hash pinned by `configs/pgcaps_synthetic_stage_v1.yaml`.
 - **State.** The grid release `configs/positional_classical_features_pilot_v1_grid_release_v1.yaml` is a draft with its gate closed. Nothing has run.
 - **Next.** Commit the code, write its archive hash in the release, and ask the owner to authorize it.
+
+## R-949 · 2026-12-14 · Positional-feature pilot: trio grid authorized, run, and read
+
+- **Authorization (project owner, side chat, 2026-12-14, "Sim, autorizo").** Local commit of the pilot files, copy of the data, and the trio run. Release `configs/positional_classical_features_pilot_v1_grid_release_v1.yaml` (`85d042c1…`), code `3dfac784` (archive `015cfb63…`).
+- **Run.** bioserver04 CPU, 2026-12-14T12:52:41Z to 13:05:35Z, exit code 0, 2,160 of 2,160 fold fits; 616 s in the fits. Only training files and fold manifests of the trio were on the host. Registry entry `positional-classical-features-pilot-v1-grid`.
+- **Return.** `outputs/remote_snapshots/positional_classical_features_pilot_v1/`: ledger `3256727b…`, MLflow store `56f2c790…` (integrity ok, 432 runs), log and exit code, all checksums OK. Report `6197f68f…`, written on the workstation.
+- **Equivalence check passed.** PF0 on `orig-common-v1` reproduces the fold MCCs of the G0 ledgers exactly (54 trials).
+- **Scores, MCC / AUROC, inner folds, configuration chosen on the other four folds.**
+
+| Model | Condition | Arm | *C. pneumoniae* | *S.* Typhimurium | *P. putida* |
+| --- | --- | --- | --- | --- | --- |
+| LR | `recon` | PF0 | 0.121 / 0.626 | 0.298 / 0.704 | 0.121 / 0.581 |
+| LR | `recon` | PF1 | 0.581 / 0.864 | 0.678 / 0.917 | 0.301 / 0.702 |
+| LR | `recon` | PF2 | 0.459 / 0.793 | 0.573 / 0.875 | 0.216 / 0.651 |
+| LR | `recon` | PF3 | 0.558 / 0.868 | 0.675 / 0.923 | 0.309 / 0.712 |
+| LR | `orig-common-v1` | PF0 | 0.575 / 0.873 | 0.570 / 0.858 | 0.217 / 0.661 |
+| LR | `orig-common-v1` | PF1 | 0.742 / 0.929 | 0.801 / 0.960 | 0.318 / 0.724 |
+| LR | `orig-common-v1` | PF2 | 0.698 / 0.926 | 0.731 / 0.936 | 0.285 / 0.705 |
+| LR | `orig-common-v1` | PF3 | 0.723 / 0.931 | 0.797 / 0.961 | 0.357 / 0.750 |
+| XGBoost | `recon` | PF0 | 0.153 / 0.601 | 0.279 / 0.686 | 0.115 / 0.584 |
+| XGBoost | `recon` | PF1 | 0.596 / 0.877 | 0.767 / 0.956 | 0.329 / 0.712 |
+| XGBoost | `recon` | PF2 | 0.421 / 0.784 | 0.566 / 0.866 | 0.188 / 0.636 |
+| XGBoost | `recon` | PF3 | 0.561 / 0.862 | 0.775 / 0.956 | 0.345 / 0.730 |
+| XGBoost | `orig-common-v1` | PF0 | 0.558 / 0.861 | 0.543 / 0.843 | 0.230 / 0.676 |
+| XGBoost | `orig-common-v1` | PF1 | 0.747 / 0.936 | 0.857 / 0.976 | 0.356 / 0.741 |
+| XGBoost | `orig-common-v1` | PF2 | 0.640 / 0.912 | 0.742 / 0.933 | 0.272 / 0.695 |
+| XGBoost | `orig-common-v1` | PF3 | 0.735 / 0.943 | 0.857 / 0.974 | 0.391 / 0.769 |
+
+- **Predeclared contrasts, MCC gain.**
+
+| Reading | Model | Condition | Contrast | *C. pneumoniae* | *S.* Typhimurium | *P. putida* | Helps |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P1 | LR | `recon` | PF1 − PF0 | +0.459 | +0.380 | +0.181 | yes |
+| P2 | LR | `orig-common-v1` | PF1 − PF0 | +0.167 | +0.231 | +0.101 | yes |
+| P3 | LR | `recon` | PF2 − PF1 | −0.122 | −0.105 | −0.085 | no |
+| P3 | LR | `orig-common-v1` | PF2 − PF1 | −0.044 | −0.070 | −0.033 | no |
+| P3 | LR | `recon` | PF3 − PF1 | −0.022 | −0.003 | +0.008 | no |
+| P3 | LR | `orig-common-v1` | PF3 − PF1 | −0.019 | −0.004 | +0.039 | no |
+| P1 | XGBoost | `recon` | PF1 − PF0 | +0.443 | +0.488 | +0.214 | yes |
+| P2 | XGBoost | `orig-common-v1` | PF1 − PF0 | +0.189 | +0.314 | +0.127 | yes |
+| P3 | XGBoost | `recon` | PF2 − PF1 | −0.175 | −0.201 | −0.141 | no |
+| P3 | XGBoost | `orig-common-v1` | PF2 − PF1 | −0.107 | −0.115 | −0.084 | no |
+| P3 | XGBoost | `recon` | PF3 − PF1 | −0.035 | +0.008 | +0.016 | no |
+| P3 | XGBoost | `orig-common-v1` | PF3 − PF1 | −0.011 | +0.000 | +0.035 | no |
+
+- **P4: AUROC drop of the models trained on `orig-common-v1` when read on `recon`.**
+
+| Model | Arm | *C. pneumoniae* | *S.* Typhimurium | *P. putida* |
+| --- | --- | --- | --- | --- |
+| LR | PF0 | 0.344 | 0.257 | 0.149 |
+| LR | PF1 | 0.149 | 0.081 | 0.031 |
+| XGBoost | PF0 | 0.318 | 0.228 | 0.160 |
+| XGBoost | PF1 | 0.105 | 0.031 | 0.040 |
+
+- **P5: share of the gap to the networks closed by PF1 on `orig-common-v1`.** Approximate: network scores are at the best epoch of the same fold, and G3 had a larger search.
+
+| Model | Network | *C. pneumoniae* | *S.* Typhimurium | *P. putida* |
+| --- | --- | --- | --- | --- |
+| LR | G3 | 0.79 of 0.212 | 0.75 of 0.306 | 0.56 of 0.180 |
+| LR | G1 | 0.92 of 0.181 | 0.88 of 0.262 | 0.67 of 0.149 |
+| XGBoost | G3 | 0.82 of 0.230 | 0.94 of 0.333 | 0.76 of 0.168 |
+| XGBoost | G1 | 0.95 of 0.198 | 1.08 of 0.289 | 0.93 of 0.137 |
+
+- **Reading.**
+  - P1 and P2 hold for both models. One-hot raises the inner MCC on every dataset and every fold, and the gain is larger against genomic GC-matched negatives than against the inherited ones in all six cells. The outcome in which the gain is only a property of the inherited negatives is not what the trio shows.
+  - The sub-window 3-mers (PF2) gain over PF0 but stay below one-hot everywhere. Adding the G0 features to one-hot (PF3) does not pass the rule; it adds 0.035 to 0.039 on *P. putida* under `orig-common-v1` only.
+  - The AUROC drop from one panel to the other is smaller with one-hot in all six cells, which supports the reading that much of the G0 loss in R-857 came from features blind to position.
+  - One-hot closes more than half of the gap to G3 on the trio. This is about the input, not about capsules: the contrast that isolates them stays G3 against G2a.
+- **Limits.** Three datasets give a direction, not an estimate for the 36. Exploratory, motivated by test results already known, no p-value. The logistic regression of PF1 chose C = 0.0001, the lower edge of the grid, in every fold of two cells, so its scores may be slightly low. No network has inner-fold scores on `recon` for this comparison.
+- **Next.** The owner decides on the 36 datasets (a new contract; about 2.5 h of CPU, extrapolated from the trio). Nothing is selected and G0 does not change.
