@@ -2751,14 +2751,14 @@
       "job_id": "capsprom-g3-token-ablation-a3-v1-bioserver03",
       "launcher": "nohup_setsid",
       "log_path": "e9c_a3.out; capsprom_g3_token_ablation_a3_v1/logs/run_epochs.log; capsprom_g3_token_ablation_a3_v1/logs/run_final.log",
-      "notes": "R-930. E9 arm A3 ahead of A2 (owner, 2026-12-13, 'Sim, troque'), under its v2 releases (R-879); 2160 fits, about 18 to 21 h, estimated end about 2026-12-14T15:00Z to 18:00Z. Started 2026-12-13T21:02:04Z (waiter PID 271817, chain 271820, driver 271823).",
+      "notes": "R-930. E9 arm A3 ahead of A2 (owner, 2026-12-13, 'Sim, troque'), under its v2 releases (R-879); 2160 fits, about 18 to 21 h, estimated end about 2026-12-14T15:00Z to 18:00Z. Started 2026-12-13T21:02:04Z (waiter PID 271817, chain 271820, driver 271823). Finished 2026-12-14T11:06:12Z, both exit codes 0, 1800 inner and 360 final fits (R-946).",
       "pid": 271817,
       "result_paths": [
         "capsprom_g3_token_ablation_a3_v1/outputs/capsprom_g3_token_ablation_a3_v1/plan_state.json"
       ],
       "server": "bioserver03",
       "started_at_utc": "2026-12-13T21:02:04Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
@@ -2785,7 +2785,7 @@
       "job_id": "capsprom-g3-token-ablation-a2-v2-bioserver03",
       "launcher": "nohup_setsid",
       "log_path": "e9e_a2v2.out; tf32_check/cuda.log; capsprom_g3_token_ablation_a2_v2/logs/run_epochs.log; capsprom_g3_token_ablation_a2_v2/logs/run_final.log; capsprom_g3_token_ablation_a2_v2/logs/pace_check",
-      "notes": "R-934. E9 arm A2 with the fast stem (contract v2), from zero: 2160 fits, about 18 to 22 h. The waiter runs since 2026-12-13T23:50Z (it replaced e9d_a2v2.sh, PID 273894, R-943); the fits start after A3 exits 0 (logs/started_at records it). Code bb80a8fb verified file by file; training files, ledgers and property table copied and checked by hash; dry check passed and the command without a release is refused. A queue line 'a2_v2 stopped_pace' means the pace check stopped it: ask the owner.",
+      "notes": "R-934. E9 arm A2 with the fast stem (contract v2), from zero: 2160 fits, about 18 to 22 h. The waiter runs since 2026-12-13T23:50Z (it replaced e9d_a2v2.sh, PID 273894, R-943); the fits start after A3 exits 0 (logs/started_at records it). Code bb80a8fb verified file by file; training files, ledgers and property table copied and checked by hash; dry check passed and the command without a release is refused. A queue line 'a2_v2 stopped_pace' means the pace check stopped it: ask the owner. Fits started 2026-12-14T11:07:24Z; pace check passed, ratio 0.70 (R-946).",
       "pid": 278654,
       "result_paths": [
         "capsprom_g3_token_ablation_a2_v2/outputs/capsprom_g3_token_ablation_a2_v2/plan_state.json"

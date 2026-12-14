@@ -20573,3 +20573,19 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Limits.** The frame depends on the annotation: in-frame stops are at most 3% of windows in most datasets, but 4 to 14% in three *C. jejuni* sets, *H. pylori* 26695 and *S. flexneri*. Codon shuffling also changes the dinucleotides at codon junctions. The classical models were not tested.
 - **Check here.** The medians, counts and per-dataset frame effects were recomputed from the result file and match. The fold MCCs are reproduced within 0.0025 (G3), 0.0005 (G2a) and exactly (G1).
 - **Run and files.** bioserver04 CPU, 2026-12-13T21:28:58Z to about 21:54Z. `/mnt/data/dprom/scratch/coding_use_diag/`: `interv.py` (SHA-256 `c68d1fa510acc182115d452a7bfd7540210c1f4987373b0d439b63175d272728`), `interv_results.json` (`175e5f4a8798ca8c08cd0ce78e83e1d64fa110175ac26f1cfb8194d680a24e50`) and `interv.log`; second copy in `outputs/remote_snapshots/coding_use_interventions/` (not in git). Two derived checkpoint copies (4.8 GB each, bioserver04 `ckpt/` and bioserver03 `scratch_coding_use_export/`) stay until the owner decides.
+
+## R-946 · 2026-12-14 · TF32 confirmed as the CPU/GPU score difference; E9 A3 finished and A2 v2 running
+
+- **TF32 check (R-943).** Ran on the bioserver03 RTX 3060 after A3 exited, 25 s, exit code 0 at 2026-12-14T11:07:24Z. Inner validation rows only, 108 models (3 models x 36 datasets, seed 13, fold 0). Maximum score difference to the CPU, per model over the datasets:
+
+| Model | TF32 on: median (maximum) | TF32 off: median (maximum) |
+|---|---|---|
+| G3 refit v3 | 7.3e-5 (2.4e-4) | 1.2e-7 (3.0e-7) |
+| G2a | 1.3e-4 (6.7e-4) | 6.0e-7 (3.8e-6) |
+| G1 | 4.5e-7 (2.0e-4) | 4.2e-7 (1.5e-6) |
+
+- **Reading, by the rule set in R-943.** Met: with TF32 off all 108 models are within 1e-5, and with TF32 on the differences are of the order that stopped release v1. TF32 is the cause. In G1 most datasets show no TF32 effect; why was not looked into. `tf32_check/result.json` SHA-256 `ed8309ffcdc691d6b1b1e7265f7a1af1ab6a65afff71e9ade178a80db3246f49`.
+- **XA2 test-maps release v2.** Its deviation text now cites this measurement; the 5e-3 limit and everything else stay. New SHA-256 `2d3e6d59fb0b1d38067c86798d33cbda2d1bf6c9f6d02312c7d06afc1bbffda1`, gate closed, with the owner.
+- **E9 A3 finished.** Started 2026-12-13T21:02:04Z; epochs exit 0 at 2026-12-14T10:01:45Z, final fits exit 0 at 11:06:12Z (14 h 04 min). 1,800 of 1,800 inner fits and 360 of 360 final fits; the plan records no test partition read. Plan state SHA-256 `0aa351a074aae58ff4e63a94500e2508a0c3b964f1682dfa52fc8590b458a5e9`.
+- **E9 A2 v2 running.** Started 2026-12-14T11:07:24Z. The pace check passed on the first dataset: 0.759 s per epoch against 1.090 for A1 (ratio 0.70; the stopped v1 had 4.55). 169 of 1,800 inner fits at 11:46Z, none failed.
+- **Next.** Owner decision on XA2 release v2; the E9 test releases are drafted when the three arms are finished.
