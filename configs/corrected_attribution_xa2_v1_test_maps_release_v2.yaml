@@ -131,7 +131,7 @@ scope:
     item: the contract asks each job to reproduce the stored test scores within 1e-6; this release uses 5e-3
     reason: the stored scores were written on an RTX 3060, where cuDNN convolutions use TF32 (10-bit mantissa) by
       default; the CPU uses float32. Confirmed on that GPU (R-946), on inner validation rows of the 36 datasets and the
-      three models (108 models): against the CPU, the largest difference is 3.8e-6 with TF32 off and 6.7e-4 with it on.
+      three models (108 models). Against the CPU, the largest difference is 3.8e-6 with TF32 off and 6.7e-4 with it on.
       The four stopped jobs of release v1 differed by 7.5e-5 to 1.5e-4
     still_detects: a wrong checkpoint. On inner validation rows, the fold 0 models of seeds 13 and 29 differ by at least
       0.17 in some score, in all 36 datasets and the three models; every checkpoint is also checked by SHA-256

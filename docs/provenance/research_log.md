@@ -20585,7 +20585,7 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 | G1 | 4.5e-7 (2.0e-4) | 4.2e-7 (1.5e-6) |
 
 - **Reading, by the rule set in R-943.** Met: with TF32 off all 108 models are within 1e-5, and with TF32 on the differences are of the order that stopped release v1. TF32 is the cause. In G1 most datasets show no TF32 effect; why was not looked into. `tf32_check/result.json` SHA-256 `ed8309ffcdc691d6b1b1e7265f7a1af1ab6a65afff71e9ade178a80db3246f49`.
-- **XA2 test-maps release v2.** Its deviation text now cites this measurement; the 5e-3 limit and everything else stay. New SHA-256 `2d3e6d59fb0b1d38067c86798d33cbda2d1bf6c9f6d02312c7d06afc1bbffda1`, gate closed, with the owner.
+- **XA2 test-maps release v2.** Its deviation text now cites this measurement; the 5e-3 limit and everything else stay. New SHA-256 `9150514355c240530a264acdf2cd0e349ef40b49b7160cc6941287186feb6042`, gate closed, with the owner.
 - **E9 A3 finished.** Started 2026-12-13T21:02:04Z; epochs exit 0 at 2026-12-14T10:01:45Z, final fits exit 0 at 11:06:12Z (14 h 04 min). 1,800 of 1,800 inner fits and 360 of 360 final fits; the plan records no test partition read. Plan state SHA-256 `0aa351a074aae58ff4e63a94500e2508a0c3b964f1682dfa52fc8590b458a5e9`.
 - **E9 A2 v2 running.** Started 2026-12-14T11:07:24Z. The pace check passed on the first dataset: 0.759 s per epoch against 1.090 for A1 (ratio 0.70; the stopped v1 had 4.55). 169 of 1,800 inner fits at 11:46Z, none failed.
 - **Next.** Owner decision on XA2 release v2; the E9 test releases are drafted when the three arms are finished.
