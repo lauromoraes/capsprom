@@ -81,19 +81,42 @@ def sliding_kmers(sequence: str, k: int) -> list[str]:
 
 
 class KmerFrequencyEncoder:
-    """Encode a sequence as normalized k-mer frequencies."""
+    """Encode a sequence as normalized k-mer frequencies, over the whole sequence or per sub-window."""
 
-    def __init__(self, k: int, normalize: bool = True, name: str | None = None) -> None:
+    def __init__(
+        self,
+        k: int,
+        normalize: bool = True,
+        name: str | None = None,
+        window_size: int | None = None,
+        step: int | None = None,
+    ) -> None:
+        if window_size is not None and window_size < k:
+            raise ValueError("window_size must be >= k")
+        if step is not None and (window_size is None or step < 1):
+            raise ValueError("step must be >= 1 and needs window_size")
         self.k = k
         self.normalize = normalize
         self.name = name or f"kmer_frequency_k{self.k}"
         self.vocabulary = kmers_for_k(k)
+        self.window_size = window_size
+        self.step = step or window_size
+
+    def _windows(self, sequence: str) -> list[str]:
+        if self.window_size is None:
+            return [sequence]
+        last = len(sequence) - self.window_size
+        if last < 0 or last % self.step:
+            raise ValueError("sub-windows do not cover the sequence exactly")
+        return [sequence[start : start + self.window_size] for start in range(0, last + 1, self.step)]
 
     def encode(self, sequence: str) -> FeatureBlock:
-        observed = sliding_kmers(sequence, self.k)
-        counts = Counter(observed)
-        denominator = len(observed) if self.normalize and observed else 1
-        values = [counts.get(kmer, 0) / denominator for kmer in self.vocabulary]
+        values: list[float] = []
+        for window in self._windows(validate_dna_sequence(sequence)):
+            observed = sliding_kmers(window, self.k)
+            counts = Counter(observed)
+            denominator = len(observed) if self.normalize and observed else 1
+            values.extend(counts.get(kmer, 0) / denominator for kmer in self.vocabulary)
         return FeatureBlock(
             name=self.name,
             values=values,

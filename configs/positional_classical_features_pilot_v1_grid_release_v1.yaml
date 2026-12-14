@@ -1,0 +1,52 @@
+# Grid release for configs/positional_classical_features_pilot_v1.yaml (R-948). Once authorized it
+# opens only trio_grid_enabled of that contract, through
+# scripts/run_positional_pilot.py grid --release <this file>. capsprom.positional_pilot.gate
+# refuses it while the gate below is false, and refuses any release that opens another gate.
+release:
+  name: positional-classical-features-pilot-v1-grid-release-v1
+  version: 1.0.0
+  status: draft
+  drafted_on: '2026-12-14'
+  research_log: R-948
+
+scope:
+  pilot_contract: configs/positional_classical_features_pilot_v1.yaml
+  pilot_contract_sha256: 57db4b3407bd07e2dc777fb92f02f09af0775c1f11f103a7cbb94985f2b6a444
+  orig_materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  orig_materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  recon_materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  recon_materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  stage: grid only, the recon pilot trio; no final fit and no test evaluation
+  maximum_fits: 2160 (3 datasets x 2 conditions x 4 arms x 18 configurations x 5 inner folds; the grid is exhaustive)
+  host: bioserver04, CPU only
+  code: pending; the commit that holds the runner, the contract, and the tests, copied as an LF git archive whose SHA-256 is written here before authorization
+  environment: /mnt/data/dprom/envs/capsprom-py313 (R-354)
+  data: >-
+    six training files and six fold manifests, checked by hash against the records above: the
+    orig-common-v1 ones copied on the host from /mnt/data/dprom/g0_local_grid_v2/repo-1ce426f,
+    the recon ones from bioserver03
+    (/mnt/nupeb/dprom/capsprom_global_recon_v1/data/interim/prokaryotic_recon_training_v1);
+    no test file is copied
+  output_root: /mnt/data/dprom/positional_classical_features_pilot_v1/outputs (the contract default)
+  tracking_uri: sqlite:////mnt/data/dprom/positional_classical_features_pilot_v1/mlflow.db (the contract default)
+  workers: one job at a time; XGBoost uses 8 threads, logistic regression one
+  estimated_time: roughly half an hour (contract, cost); longer if another CPU job shares the host
+  checkpoints: the grid may be stopped and resumed at any fold fit
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml, and the storage rule for bioserver04 (/mnt/data/dprom persists)
+  launcher: disconnect-safe (setsid nohup), writing its exit code to logs/exit_code in the run folder
+  command: >-
+    PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_positional_pilot.py grid
+    --release configs/positional_classical_features_pilot_v1_grid_release_v1.yaml
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero, 2,160 fold fits in the ledger with none pending, and the hashes of the returned files checked
+  returned_to_workstation: the ledger, the MLflow store, and the log, under outputs/remote_snapshots/positional_classical_features_pilot_v1/
+
+analysis_after_return: >-
+  scripts/run_positional_pilot.py report on the workstation. It stops unless PF0 on
+  orig-common-v1 reproduces the G0 ledgers exactly; then it writes the predeclared readings P1
+  to P5. The readout informs the owner's decision on the 36 datasets and selects nothing.
+
+execution_gates:
+  trio_grid_enabled: false

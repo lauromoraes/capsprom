@@ -167,7 +167,15 @@ def build_feature_set(spec: FeatureEngineeringSpec) -> FeatureSetBuilder:
     encoders = []
     for block in spec.blocks:
         if block.encoding == "kmer_frequency":
-            encoders.append(KmerFrequencyEncoder(k=block.k, normalize=block.normalize, name=block.name))
+            encoders.append(
+                KmerFrequencyEncoder(
+                    k=block.k,
+                    normalize=block.normalize,
+                    name=block.name,
+                    window_size=block.window_size,
+                    step=block.step,
+                )
+            )
         elif block.encoding == "one_hot":
             encoders.append(OneHotEncoder(k=block.k, name=block.name))
         elif block.encoding == "physicochemical":

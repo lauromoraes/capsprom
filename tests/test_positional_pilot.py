@@ -1,0 +1,186 @@
+"""Positional-feature pilot: contract pins and closed gates, encoder, and runner on synthetic data."""
+
+import csv
+import dataclasses
+import hashlib
+import json
+import random
+from pathlib import Path
+
+import numpy as np
+import pytest
+import yaml
+
+from capsprom import positional_pilot as pf
+from capsprom.features import KmerFrequencyEncoder, build_feature_set_from_mapping
+
+ROOT = Path(__file__).resolve().parents[1]
+PATH = ROOT / "configs/positional_classical_features_pilot_v1.yaml"
+CONTRACT = yaml.safe_load(PATH.read_text(encoding="utf-8"))
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_the_contract_loads_with_the_g0_input_and_grids():
+    pilot = pf.load_pilot(PATH, ROOT)  # checks every inherited pin
+    v1, v2 = (yaml.safe_load((ROOT / f"configs/g0_local_grid_{v}.yaml").read_text(encoding="utf-8")) for v in ("v1", "v2"))
+    assert pilot.arms["PF0"] == v2["features"]
+    assert CONTRACT["models"]["logistic_regression"]["grid"] == v2["models"]["logistic_regression"]["grid"]
+    assert CONTRACT["models"]["xgboost"]["grid"] == v1["models"]["xgboost"]["grid"]
+    for family, source in (("logistic_regression", v2), ("xgboost", v1)):
+        assert pilot.fixed[family] == source["models"][family]["fixed"]
+    trials = pf._new_ledger(pilot, None)["trials"]
+    assert len(trials) * 5 == CONTRACT["cost"]["fits"] == 2160
+    assert not any("test.csv" in f for c in pilot.datasets.values() for files in c.values() for f in files.values())
+
+
+def test_only_a_release_for_this_contract_opens_the_grid(tmp_path):
+    assert CONTRACT["execution_gates"][pf.GATE] is False
+    with pytest.raises(ValueError, match="closed"):
+        pf.gate(PATH, None)
+    release = tmp_path / "release.yaml"
+    for sha, ok in ((_sha(PATH), True), ("0" * 64, False)):
+        release.write_text(yaml.safe_dump({"scope": {"pilot_contract_sha256": sha}, "execution_gates": {pf.GATE: True}}))
+        if ok:
+            assert pf.gate(PATH, release) == _sha(release)
+        else:
+            with pytest.raises(ValueError, match="different contract"):
+                pf.gate(PATH, release)
+
+
+def test_the_grid_release_pins_the_contract_and_opens_only_the_grid(tmp_path):
+    path = ROOT / "configs/positional_classical_features_pilot_v1_grid_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    for key in ("pilot_contract", "orig_materialization_record", "recon_materialization_record"):
+        assert _sha(ROOT / scope[key]) == scope[f"{key}_sha256"], key
+    assert list(release["execution_gates"]) == [pf.GATE]
+    if release["release"]["status"] == "draft":
+        with pytest.raises(ValueError, match="does not open"):
+            pf.gate(PATH, path)
+    release["execution_gates"][pf.GATE] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert pf.gate(PATH, opened)
+
+
+def test_arm_sizes_and_sub_windows():
+    sequence = "".join(random.Random(0).choice("ACGT") for _ in range(81))
+    for arm in CONTRACT["arms"].values():
+        assert len(build_feature_set_from_mapping(arm["features"]).encode(sequence).as_flat_vector()) == arm["values"]
+    whole = KmerFrequencyEncoder(3).encode(sequence).values
+    assert KmerFrequencyEncoder(3, window_size=81).encode(sequence).values == whole
+    windows = KmerFrequencyEncoder(3, window_size=17, step=8).encode(sequence).values
+    assert windows[64:128] == KmerFrequencyEncoder(3).encode(sequence[8:25]).values
+    with pytest.raises(ValueError, match="cover"):
+        KmerFrequencyEncoder(3, window_size=17, step=9).encode(sequence)
+
+
+def _write(root: Path, name: str, rows: list[tuple[str, int, int]]) -> dict[str, str]:
+    train, folds = root / f"{name}-train.csv", root / f"{name}.folds.csv"
+    with train.open("w", newline="") as t, folds.open("w", newline="") as f:
+        tw, fw = csv.writer(t), csv.writer(f)
+        tw.writerow(["record_id", "sequence", "label"])
+        fw.writerow(["row_id", "label", "fold"])
+        for i, (sequence, label, fold) in enumerate(rows, start=1):
+            tw.writerow([i, sequence, label])
+            fw.writerow([f"row-{i:09d}", label, fold])
+    return {"identity": name, "train_path": train.name, "train_sha256": _sha(train),
+            "fold_manifest": folds.name, "fold_manifest_sha256": _sha(folds)}  # fmt: skip
+
+
+def _pilot(root: Path) -> pf.Pilot:
+    """Same base composition in both classes; only the position of an A-tract differs."""
+
+    rng = random.Random(1)
+
+    def row(label: int) -> str:
+        noise = "".join(rng.choice("CGT") for _ in range(57))
+        at = 10 if label else 40
+        return noise[:at] + "AAAAAA" + "".join(rng.choice("ACGT") for _ in range(18)) + noise[at:]
+
+    datasets = {}
+    for d in ("d1", "d2", "d3"):
+        positives = [(row(1), 1, i % 5) for i in range(40)]
+        datasets[d] = {
+            pf.ORIG: _write(root, f"{d}.orig", [*positives, *((row(0), 0, i % 5) for i in range(40))]),
+            pf.RECON: _write(root, f"{d}.recon", [*positives[:35], *((row(0), 0, i % 5) for i in range(35))]),
+        }
+    models = {"logistic_regression": {"grid": {"C": [0.01, 1]}},
+              "xgboost": {"grid": {"max_depth": [2], "n_estimators": [10], "learning_rate": [0.1]}}}  # fmt: skip
+    fixed = {**{f: CONTRACT["models"][f]["fixed"] for f in pf.FAMILIES}}
+    return pf.Pilot(
+        contract_sha256="c" * 64, datasets=datasets, arms={a: v["features"] for a, v in CONTRACT["arms"].items()},
+        reference_arm="PF0", contrasts=(("P1_P2", "PF1", "PF0"),), delta=0.01, minimum_gap=0.01,
+        configs=tuple(pf.grid_configurations(models)),
+        fixed={**fixed, "xgboost": {**fixed["xgboost"], "n_jobs": 1}}, output_root=root / "out", root=root,
+    )  # fmt: skip
+
+
+def test_grid_resumes_and_the_report_reads_position(tmp_path):
+    pilot = _pilot(tmp_path)
+    assert pf.run_grid(pilot, max_fits=7)["fits_completed"] == 7
+    with pytest.raises(ValueError, match="not complete"):
+        pf.report(pilot, {}, {})
+    ledger = pf.run_grid(dataclasses.replace(pilot, _cache={}))
+    assert ledger["fits_completed"] == 3 * 2 * 4 * 3 * 5
+    reference = {"trials": [{**t, "dataset": pilot.datasets[t["dataset"]][pf.ORIG]["identity"]}
+                            for t in ledger["trials"] if t["arm"] == "PF0" and t["condition"] == pf.ORIG]}  # fmt: skip
+    references = dict.fromkeys(pf.FAMILIES, reference)
+    jobs = [{"dataset": f"{d}.orig", "seed": s, "fold": k, "stage": "inner_fold", "status": "completed",
+             "best_validation_mcc": 1.0} for d in pilot.datasets for s in (1, 2, 3) for k in range(5)]  # fmt: skip
+    network = {"N": {"jobs": [*jobs, {"stage": "final_fit", "status": "completed"}]}}
+    result = pf.report(pilot, references, network)
+    assert result["reference_trials_reproduced"] == 3 * 3
+    contrast = next(c for c in result["contrasts"] if c["family"] == "logistic_regression" and c["condition"] == pf.RECON)
+    assert contrast["helps"] and all(v["mcc_gain"] > 0.1 for v in contrast["datasets"].values())
+    assert len(result["transfer"]) == 2 * 3 * 4 and all(0 <= g["share"] for g in result["gap_share"] if g["share"])
+    changed = json.loads(json.dumps(reference))
+    changed["trials"][0]["folds"]["0"]["mcc"] += 1e-9
+    with pytest.raises(ValueError, match="does not reproduce"):
+        pf.report(pilot, dict.fromkeys(pf.FAMILIES, changed), network)
+
+
+def test_shared_rows_refuses_a_fold_mismatch_and_a_training_row():
+    def panel(*rows):
+        return pf.Panel(tuple(r[0] for r in rows), np.asarray([r[1] for r in rows]), np.asarray([r[2] for r in rows]))
+
+    orig = panel(("AA", 1, 0), ("AC", 1, 1), ("GG", 0, 0))
+    assert pf.shared_rows(orig, panel(("AA", 1, 0), ("TT", 0, 0))).tolist() == [True, False, True]
+    with pytest.raises(ValueError, match="another fold"):
+        pf.shared_rows(orig, panel(("AA", 1, 1)))
+    with pytest.raises(ValueError, match="training row"):
+        pf.shared_rows(orig, panel(("AA", 1, 0), ("GG", 0, 1)))
+
+
+def test_the_configuration_is_chosen_without_the_fold_it_is_read_on():
+    def trial(c, index, scores):
+        return {"family": "logistic_regression", "config": f"C={c}", "params": {"C": c}, "index": index,
+                "folds": {str(k): {"mcc": s} for k, s in enumerate(scores)}}  # fmt: skip
+
+    low, high = trial(0.1, 0, [0.5] * 5), trial(1, 1, [1.0, 0.4, 0.4, 0.4, 0.4])
+    picked = pf.cross_fitted([high, low])
+    assert picked[0]["mcc"] == 0.5  # the best fold-0 score is not what chooses on fold 0
+    assert picked[1]["config"] == "C=1"
+    assert {p["config"] for p in pf.cross_fitted([trial(1, 1, [0.5] * 5), low])} == {"C=0.1"}
+
+
+def test_pilot_rule():
+    assert pf.pilot_rule([0.02, 0.01, -0.01], 0.01)
+    assert not pf.pilot_rule([0.02, 0.02, -0.02], 0.01)
+    assert not pf.pilot_rule([0.5, 0.0, 0.0], 0.01)
+
+
+@pytest.mark.skipif(
+    not all((ROOT / p["path"]).exists() for k in ("g0_ledgers", "networks") for p in CONTRACT["report_inputs"][k].values()),
+    reason="the returned ledgers are not on this machine",
+)
+def test_report_inputs_match_their_pins_and_cover_the_trio():
+    ledgers, networks = pf.read_inputs(PATH, ROOT)
+    identities = {d["identities"][pf.ORIG] for d in CONTRACT["datasets"]}
+    for family, ledger in ledgers.items():
+        assert identities <= {t["dataset"] for t in ledger["trials"] if t["family"] == family}
+    for plan in networks.values():
+        assert identities <= set(pf.network_scores(plan))

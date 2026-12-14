@@ -1,0 +1,177 @@
+# Stage 1 contract of the positional-feature pilot for the classical baselines (PF): logistic
+# regression and XGBoost with and without positional features, on the inner folds of the recon
+# pilot trio. Descriptive and exploratory: its motivation uses test results already known
+# (R-857, R-860). It selects nothing, reads no test partition, and does not change G0.
+# tests/test_positional_pilot.py checks the pins, the arms, the grid, and the closed gates.
+study:
+  name: positional-classical-features-pilot-v1
+  version: 1.0.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-13'
+  approved_on: '2026-12-14'
+  approved_by: project_owner
+  approval_log: R-948
+  specification: specs/positional_classical_features_pilot_proposal.md
+  setting: local
+  confirmatory_use_enabled: false
+  owner_decisions:
+    stage: the recon pilot trio first; the 36 datasets only by a later decision (2026-12-13)
+    rule: the pilot rule with delta 0.01 (2026-12-13)
+    name: classical models with positional features, for arms PF1 to PF3 (2026-12-13)
+
+inherits:
+  g0_grid:
+    path: configs/g0_local_grid_v2.yaml
+    sha256: 065b95c629f3e9ff756b9db55b16c39e81d68f68f95d2e855b028ab3e53eb6c9
+  g0_grid_xgboost:
+    path: configs/g0_local_grid_v1.yaml
+    sha256: 07d7501bcb6b561b2f1237b8d194a2530331c610b2b16e3805d63a2ec79d4dba
+  orig_training_contract:
+    path: configs/prokaryotic_orig_common_training_v2.yaml
+    sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  orig_materialization_record:
+    path: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+    sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  recon_training_contract:
+    path: configs/prokaryotic_recon_training_v1.yaml
+    sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  recon_materialization_record:
+    path: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+    sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+
+conditions:
+  orig-common-v1:
+    materialization_record: orig_materialization_record
+    materialized_root: data/interim/prokaryotic_orig_common_training_v2
+  recon:
+    materialization_record: recon_materialization_record
+    materialized_root: data/interim/prokaryotic_recon_training_v1
+
+datasets:  # the recon pilot trio (R-449); no RegulonDB-derived row
+  - name: cdbprom-chlamydophila-pneumoniae
+    source_negatives: downstream window, one per positive
+    identities:
+      orig-common-v1: cdbprom-chlamydophila-pneumoniae.orig-common-v1
+      recon: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3
+  - name: cdbprom-salmonella-typhimurium
+    source_negatives: downstream window, one per positive
+    identities:
+      orig-common-v1: cdbprom-salmonella-typhimurium.orig-common-v1
+      recon: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3
+  - name: ipro-mp-15-pseudomonas-putida-kt2440
+    source_negatives: CDS and intergenic windows, one of each per positive
+    identities:
+      orig-common-v1: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+      recon: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3
+
+partitions:
+  inner_folds: [0, 1, 2, 3, 4]  # homology-grouped; recon positives keep their orig-common-v1 fold
+  test_partitions_read: false
+  orig_to_recon_separation: >-
+    the recon build already removes every control linked by alignment, Hamming distance, or
+    genomic overlap to a native record of another partition (protocol v2, recon build v3), so
+    fold k of recon has no homology edge to the orig-common-v1 training rows that score it; the
+    runner also refuses an exact sequence match and a positive whose fold differs
+
+arms:
+  PF0:  # the G0 input, unchanged
+    values: 66
+    features:
+      combination_mode: concatenate
+      blocks:
+        - {name: kmer_frequency_3, encoding: kmer_frequency, k: 3, normalize: true}
+        - {name: gc_content_skew, encoding: gc_content_skew, include_global: true, include_skew: true}
+  PF1:
+    values: 324
+    features:
+      combination_mode: concatenate
+      blocks:
+        - {name: one_hot, encoding: one_hot, k: 1}
+  PF2:  # nine windows starting at -60, -52, ..., +4 relative to the TSS
+    values: 576
+    features:
+      combination_mode: concatenate
+      blocks:
+        - {name: kmer_frequency_3_windows, encoding: kmer_frequency, k: 3, normalize: true, window_size: 17, step: 8}
+  PF3:  # PF0 and PF1
+    values: 390
+    features:
+      combination_mode: concatenate
+      blocks:
+        - {name: kmer_frequency_3, encoding: kmer_frequency, k: 3, normalize: true}
+        - {name: gc_content_skew, encoding: gc_content_skew, include_global: true, include_skew: true}
+        - {name: one_hot, encoding: one_hot, k: 1}
+
+models:  # the G0 grids: logistic regression of v2, XGBoost of v1
+  logistic_regression:
+    preprocessing: standard_scaler fitted on the training rows of each fit only
+    fixed: {solver: liblinear, max_iter: 500, class_weight: balanced, random_state: 42}
+    grid:
+      C: [0.0001, 0.001, 0.01, 0.1, 1, 10]
+  xgboost:
+    preprocessing: none
+    fixed: {subsample: 0.9, colsample_bytree: 0.9, tree_method: hist, n_jobs: 8}
+    grid:
+      max_depth: [3, 4, 6]
+      n_estimators: [300, 600]
+      learning_rate: [0.05, 0.1]
+
+selection:
+  seed: 42
+  scores_per_fold: MCC at probability above 0.5, and AUROC
+  configuration_read_on_fold_k: highest mean MCC over the other four folds; an exact tie to the cheaper, then the grid order
+  selects_for_other_studies: nothing
+  test_used_for_selection: false
+
+readings:  # predeclared; no p-value; families and conditions read apart
+  reference_arm: PF0
+  delta: 0.01
+  rule: an arm helps when its MCC gain is at least +delta on two of the three datasets and below -delta on none
+  contrasts:
+    - {reading: P1_P2, arm: PF1, baseline: PF0}  # P1 on recon (primary), P2 on orig-common-v1
+    - {reading: P3, arm: PF2, baseline: PF1}
+    - {reading: P3, arm: PF3, baseline: PF1}
+  transfer_P4: models trained on orig-common-v1 without fold k score fold k of recon; AUROC drop from the shared-positive orig-common-v1 fold
+  gap_share_P5: (arm - PF0) / (network - PF0) on orig-common-v1, MCC
+  minimum_gap: 0.01  # no share is computed below it
+  stage_1_limit: three datasets give a direction, not an estimate for the 36; a failed P1 closes nothing
+
+report_inputs:  # read on the workstation by `report`, never by the grid
+  g0_ledgers:  # PF0 on orig-common-v1 must reproduce these fold MCCs exactly, or nothing is read
+    logistic_regression:
+      path: outputs/remote_snapshots/g0_local_grid_v2/outputs/grid/ledger.json
+      sha256: a377224aef8c5306815f7ca78205b7ed0835a07c50b5ccdb2c9fae50bfcdab9a
+    xgboost:
+      path: outputs/remote_snapshots/g0_local_grid_v1/outputs/grid/ledger.json
+      sha256: 9727dc2286362af7d8935c435b3496ae4c1183173c80cd3834078d34eba00c85
+  networks:  # inner-fold jobs only: median over ten seeds of the mean best validation MCC
+    G3:
+      path: outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json
+      sha256: f391dbd6d1c788a43522c2105683655174e8995dac11cd55a6adc89954abffec
+    G1:
+      path: outputs/remote_snapshots/g1_local_v1/usual/plan_state.json
+      sha256: ca6f241741d1c529bc2c735d40ad2f26528457585b175eb4bbf772d09b15f559
+
+cost:
+  fits: 2160  # 3 datasets x 2 conditions x 4 arms x 18 configurations x 5 folds
+  time: >-
+    roughly half an hour, from random sequences of the trio's smallest and largest training
+    sizes on bioserver04 (2026-12-13: 0.01 to 0.43 s per fit at 514 rows, 0.14 to 2.8 s at
+    13,182 rows); wall and CPU time are recorded per fit and give the estimate for the 36 datasets
+
+execution:
+  host: bioserver04, CPU only
+  environment: /mnt/data/dprom/envs/capsprom-py313 (R-354), the one of the G0 grids
+  data: >-
+    training files and fold manifests of the six identities only, checked by hash: the
+    orig-common-v1 ones are on the host (G0), the recon ones are copied from bioserver03; no
+    test file goes to the run folder
+  workers: one job at a time; XGBoost uses 8 threads, logistic regression one
+  output_root: /mnt/data/dprom/positional_classical_features_pilot_v1/outputs
+  tracking_uri: sqlite:////mnt/data/dprom/positional_classical_features_pilot_v1/mlflow.db
+  resume: the ledger is rewritten atomically after each fold fit
+  runner: src/capsprom/positional_pilot.py and scripts/run_positional_pilot.py; release scope key pilot_contract_sha256
+
+execution_gates:
+  owner_study_approval: true
+  trio_grid_enabled: false
