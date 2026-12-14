@@ -51,6 +51,7 @@ No. & Experiment & Code & Configuration family & Record \\
 \multicolumn{5}{@{}l}{\textit{Descriptive readings of Experiments~1 to~4}}\\
 -- & Negative-control reading on genomic negatives & -- & \texttt{recon\_panel\_reading} & Table~\ref{tab:appendix-traceability-records} \\
 -- & Coding-fraction reference & -- & \texttt{coding\_reference} & Table~\ref{tab:appendix-traceability-records} \\
+-- & Composition and reading-frame check on validation folds & -- & no configuration; exploratory script & R-945 \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{Preliminary studies}}\\
 -- & \textit{E.~coli} pilot study of the initial hypotheses & E0 & \texttt{cnnprom\_ecoli\_pilot\_*} & pending \\
@@ -71,6 +72,10 @@ plan state returned with each test report lists the tracking run identifier of
 every scored model. The confirmatory contrasts ran under the execution version
 of the evaluation protocol that opened the confirmatory ranking
 (\texttt{evaluation\_protocol\_v6\_execution\_v3}, \texttt{7058f157}).
+The composition and reading-frame check ran without a configuration file; entry
+R-945 of the research log (\texttt{docs/provenance/research\_log.md}) records its
+design, its script (SHA-256 prefix \texttt{c68d1fa5}), and its result file
+(\texttt{175e5f4a}).
 
 \begingroup
 \footnotesize

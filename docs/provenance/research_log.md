@@ -20589,3 +20589,11 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **E9 A3 finished.** Started 2026-12-13T21:02:04Z; epochs exit 0 at 2026-12-14T10:01:45Z, final fits exit 0 at 11:06:12Z (14 h 04 min). 1,800 of 1,800 inner fits and 360 of 360 final fits; the plan records no test partition read. Plan state SHA-256 `0aa351a074aae58ff4e63a94500e2508a0c3b964f1682dfa52fc8590b458a5e9`.
 - **E9 A2 v2 running.** Started 2026-12-14T11:07:24Z. The pace check passed on the first dataset: 0.759 s per epoch against 1.090 for A1 (ratio 0.70; the stopped v1 had 4.55). 169 of 1,800 inner fits at 11:46Z, none failed.
 - **Next.** Owner decision on XA2 release v2; the E9 test releases are drafted when the three arms are finished.
+
+## R-947 · 2026-12-14 · Thesis review findings R62 and R63: capsule comparison claim and the composition check
+
+- **Request.** The owner accepted review findings R62 and R63 ("Sim, os dois").
+- **R62.** `chapters/03_related_work.tex`: about iPromoter-CLA and the published CapsProm, "neither reports parameter matching or a statistical test" is now "neither article reports a statistical test or states that the two models were matched in parameters", because the iPromoter-CLA supplement (Tables S2 and S3, model settings) was not available. The closing sentence names the comparison again. `references.bib`: DOI 10.1016/j.compbiomed.2022.105627 added to `moraes2022capsprom`, checked on Crossref.
+- **R63.** `chapters/09_discussion.tex`: new paragraph with the composition and reading-frame check (R-945), stated as exploratory, on inner validation folds, without a formal test and for 22 of the 30 primary datasets. `appendices/traceability.tex`: its row and record. The percentile medians, the counts and the per-dataset frame effects were recomputed from the result file (`175e5f4a`) and match R-945. For the matched CNN the shuffled gap is 6.93 of 7.24 points, so the thesis says "nearly all or all" where R-945 says "the whole".
+- **Open.** The CapsProm statement rests on the arXiv preprint; the journal version was not checked.
+- **Scope.** Text only. The thesis compiles with no undefined references or citations.

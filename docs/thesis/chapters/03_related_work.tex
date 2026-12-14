@@ -185,13 +185,13 @@ iPromoter-CLA compares its capsule layers with a convolutional-recurrent
 counterpart under five-fold cross-validation of a benchmark filtered at 85\%
 identity~\citep{zhang2022ipromotercla}, and the published CapsProm compares
 itself with a reimplemented CNNProm on the same random five folds, with no
-redundancy filter stated~\citep{moraes2022capsprom}; neither reports parameter
-matching or a statistical test.
+redundancy filter stated~\citep{moraes2022capsprom}; neither article reports a
+statistical test or states that the two models were matched in parameters.
 The closest third-party comparison is the benchmark of
 \citet{zhang2022critical}, which ranked Depicter above CNNProm on
 \textit{A.~thaliana} test sets filtered at 80\% identity; the tools ran as
 published, trained on different data, and five of the benchmark's authors also
 developed Depicter, so the comparison does not isolate the architecture.
-This thesis makes that comparison: it tests a tuned capsule network against
-CNNProm and a parameter-matched convolutional network under one preregistered
-protocol (Chapter~\ref{chap:experimental-protocol}).
+This thesis makes the controlled comparison those studies lack: it tests a tuned
+capsule network against CNNProm and a parameter-matched convolutional network
+under one preregistered protocol (Chapter~\ref{chap:experimental-protocol}).

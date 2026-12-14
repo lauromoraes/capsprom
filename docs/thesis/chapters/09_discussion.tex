@@ -108,6 +108,18 @@ datasets on which the neural models lost most with genomic negatives. The
 reference shows what the coding fraction could explain, not what a model uses,
 and it does not distinguish the three neural models.
 
+An exploratory check on the inner validation folds, without a formal test, gives
+partial evidence on what the models use. It covers the 22 of the 30 primary
+datasets with enough windows of each kind. In all of them the neural models
+scored non-coding negatives above coding ones. Shuffling each window while
+preserving its mononucleotide and dinucleotide composition kept nearly all or all of the median
+difference for the matched CNN and the tuned CapsProm, and about three quarters
+of it for CNNProm, so sequence composition is enough to produce most of it. The
+response to the reading frame was not consistent across datasets, but it was
+strong for all three models on CDBProm \textit{P.~aeruginosa} and
+\textit{S.~coelicolor}, for a reason that remains open. The check therefore does
+not show that the models ignore codon structure.
+
 Both neural models were weakest on the same four iPro-MP datasets
 (\textit{P. putida}, \textit{S. meliloti}, \textit{B. japonicum}, and
 \textit{P. riograndensis}), where neither exceeded 0.63. The agreement suggests
