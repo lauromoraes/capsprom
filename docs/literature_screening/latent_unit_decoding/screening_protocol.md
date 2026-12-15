@@ -137,7 +137,30 @@ called "disentangled", "meaningful" or "interpretable" without saying how that w
   no lookups.
 - Judge content, not language. Use the publication type in the record header for E1.
 
+## Decision on the pilot's seed exclusions (owner, 2026-12-15)
+
+The pilot excluded two seed studies under E3, Sabour et al. 2017 and Lenssen et al. 2018,
+because neither abstract names the decoder its paper uses. The owner's decision, after the three
+options were set out in `pilot_calibration.md`, was **to accept the limit and leave the criteria
+unchanged** ("aceitar o limite"). Three consequences are fixed here, before the remaining
+records are screened:
+
+1. The title/abstract stage does not settle strand A. For capsule networks it measures how often
+   a decoder reading is disclosed in the abstract; it does not establish who has done it.
+2. Any negative statement about strand A rests on the hand search named in section 5 of the
+   search log - the 99 sources verified in `docs/capsule_decoder_literature_review.md` and the
+   reference lists of the records excluded under E1 - and must say so.
+3. The two excluded seeds are reported as excluded, with this reason, in the PRISMA flow and in
+   the methods text. They are not quietly advanced.
+
+The amendment that was considered and rejected would have advanced a capsule record as unclear
+when its abstract reports any reading or ablation of capsule dimensions, poses or instantiation
+parameters. It was rejected because it would have advanced Sabour but not Lenssen, so it would
+not have restored the seed check that blocked the full run, while costing a re-screen of the 447
+decided records and an unmeasured widening of the unclear set.
+
 ## Amendment log
 
 | Date | Change | Reason | Records to re-screen |
 |------|--------|--------|----------------------|
+| 2026-12-15 | None. Criteria left unchanged after two seed studies were excluded in the pilot. | Owner decision, see the section above. | None |

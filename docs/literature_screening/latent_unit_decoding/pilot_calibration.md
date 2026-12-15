@@ -71,7 +71,19 @@ options, with their measured costs:
 Option 1 is the honest minimum and the one this report recommends, because the complement it
 relies on - the hand search - was already part of the protocol before any record was read, and
 because the measured invisibility of the decoder in abstracts is itself a result worth
-reporting. The decision is the owner's.
+reporting.
+
+A fact that settles the choice, added after the options were first written: **option 2 does not
+restore the seed check**. The rule that blocked the full run is "a seed excluded in the pilot
+means the rules are wrong"; under the amended wording Lenssen would still be excluded, because
+its abstract reports equivariance and routing and no reading of capsule dimensions. Option 2
+therefore buys sensitivity at the cost of a full re-screen while staying blocked by the same
+rule. Only option 3 would clear it.
+
+**Owner's decision, 2026-12-15: option 1, accept the limit** ("aceitar o limite"). The criteria
+are unchanged, the two seeds stay excluded and are reported as such, and the consequences are
+written into the protocol under "Decision on the pilot's seed exclusions". Nothing is
+re-screened.
 
 ## A result the pilot already produced
 
@@ -109,7 +121,7 @@ are the counts of any report built from them.
 1. The owner labels `pilot_labels.csv` (or a subset of it); `merge_decisions.py --pilot-labels`
    then compares, and the full run stays blocked until the AI excluded no record the owner
    advanced.
-2. The owner decides the amendment above, which goes in the protocol's amendment log; records it
-   could affect are re-screened.
+2. ~~The owner decides the amendment above~~ - decided on 2026-12-15: option 1, criteria
+   unchanged, nothing re-screened.
 3. Only then: 46 remaining batches, about 92 reviewer calls, plus adjudication and the QC
    recheck.

@@ -21107,3 +21107,35 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **What the snapshot covers, found by the FeatureLab session while checking R-977.** `manifests/current_status.json` lists only the entries whose `status` is `running`. That is why the repair of R-977 recovered `pgcaps-combined-position-bioserver02` whole, which was running, and could not recover the two relative-binding entries, which had already finished. The consequence is the opposite of the intuition: **an entry is covered by the snapshot exactly while its job is still going, and loses that cover the moment the job ends.** A finished job's entry has no second copy anywhere except the commit and the research log.
 - **Practice.** Commit a registry entry when its job finishes, in the same step as the readout, rather than leaving it in the working tree; and write in the log everything that would rebuild it — scripts and their hashes, code archive, host, arms, seeds, start and end — which is what let R-907 repair the registry in R-977. The same session also confirmed, by scanning all 1,466 blobs of the repository, that the two lost entries were never hashed into any object: the log was the only source that existed.
 - **One word corrected.** The entry `corrected-attribution-xa2-v1-test-maps-v2-bioserver03` carried `status: "finished"`, the only one in the file against 112 `completed` at the parent commit. A filter on `completed` would have missed that run. It now reads `completed`, with nothing else in the entry touched.
+
+## R-979 - Owner accepts the title/abstract limit of the latent-unit decoding screening (2026-12-15)
+
+- **Decision (owner).** After the three options of `pilot_calibration.md` were set out: "aceitar
+  o limite". The screening criteria of
+  `docs/literature_screening/latent_unit_decoding/screening_protocol.md` are left unchanged, the
+  two seed studies excluded in the pilot stay excluded and are reported as such, and nothing is
+  re-screened. Recorded in the protocol under "Decision on the pilot's seed exclusions" and as a
+  "no change" row in its amendment log.
+- **What the screening may now conclude.** For strand B (nucleotide-sequence models) the
+  title/abstract stage answers the question: the pilot advanced Killoran et al. 2017 and
+  included BindVAE and Decode-gLM. For strand A (capsule networks) it measures how often a
+  decoder reading is disclosed in an abstract and does **not** establish who has done it; any
+  negative statement about capsules rests on the hand search of section 5 of the search log - the
+  99 sources verified in `docs/capsule_decoder_literature_review.md` and the reference lists of
+  the records excluded under E1 - and must say so in the thesis.
+- **Why the amendment was rejected.** The wording considered would have advanced a capsule record
+  as unclear when its abstract reports any reading or ablation of capsule dimensions, poses or
+  instantiation parameters. Checked against the two abstracts: it advances Sabour et al. 2017,
+  whose abstract states what the dimensions represent, but not Lenssen et al. 2018, whose
+  abstract reports only equivariance, routing and the link to group convolutions. It therefore
+  would not have restored the seed check that blocked the full run, while costing a re-screen of
+  the 447 decided records and an unmeasured widening of the unclear set. Point first raised by
+  the Decoder literature-review session (R-975), which noted that the E3 criterion reintroduces
+  at screening the requirement dropped from the strand A search string in R-959; the owner then
+  placed the decision in this session.
+- **Still blocking the full run.** `pilot_labels.csv` (447 records) is not labelled, so the
+  comparison that sr-screener requires before screening the remaining 2,257 records has not been
+  made. The required QC recheck of joint exclusions is drawn only once screening is complete, so
+  every count so far stays provisional.
+- **State.** Documentation and screening only. No contract, no release, no code, nothing trained
+  or evaluated.
