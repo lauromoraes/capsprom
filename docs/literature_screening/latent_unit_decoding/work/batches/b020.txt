@@ -1,0 +1,694 @@
+BATCH b020 -- 50 records: R00951 .. R01000
+
+### R00951 | 2026 | Unpublished | Lang: n/a
+TI: Advanced LLM-Enhanced Intent-Based 5G Network Management using Dynamic Semantic Routes
+AB: As the use of Artificial Intelligence (AI) and Large Language Models (LLMs) is becoming common in everyday applications, their ability to
+    interpret natural language has increased significantly. An emerging application of AI is integration with network management and orchestration
+    practices. An instance of this integration is LLM-enhanced intent-based networking, where network operators will control a network using natural
+    language. This work presents the use of dynamic routes with a semantic router to identify an intent from a network operator's prompt and extract
+    necessary details for intent fulfillment in intent-based 5G+ core networks. Furthermore, the performance of static route selection is assessed by
+    evaluating multiple encoders and dynamic route detail extraction accuracy against a series of realistic operator prompts. The presented results
+    show that static and dynamic routes are successful in detail extraction and schema formatting.
+
+### R00952 | 2026 | Unpublished | Lang: n/a
+TI: Bridging Adversarial and Collaborative Learning for AI-Generated Image Quality Assessment
+AB: AI-generated image quality assessment (AIGIQA) requires jointly reasoning about perceptual fidelity and prompt alignment, two quality dimensions
+    that are often treated as independent in existing AIGIQA models. However, by re-examining human ratings, we uncover a previously overlooked
+    phenomenon: the two dimensions are interdependent and exhibit both competitive and cooperative interactions during human rating. This observation
+    suggests that a unified model should neither collapse the two dimensions nor rigidly separate them, but rather adaptively negotiate their
+    interplay. Motivated by this insight, we introduce an interaction-aware learning framework that models perception-alignment relations through
+    adversarial and collaborative inference pathways. Instead of designing a rigid dual-branch architecture, our method employs a gated interaction
+    module that dynamically routes features according to the inferred relationship between the two dimensions. Task-aware prompts further modulate the
+    gating behaviour, enabling the model to switch between competition and cooperation when necessary. Experiments across multiple AIGIQA benchmarks
+    demonstrate that our approach not only achieves state-of-the-art accuracy but also yields interpretable interaction patterns, offering a more
+    faithful approximation of human judgment. The codes are available at https://github.com/LQAMEI/ACL-IQA.
+
+### R00953 | 2026 | Unpublished | Lang: n/a
+TI: Towards Expert Financial QA via Self-Improving RAG
+AB: Expert-level financial question answering requires both grounded verification to catch numeric hallucinations and audit trails for regulatory
+    compliance, attributes that standard single-pass RAG systems lack. We take a step toward this goal with Self-Improving RAG, a framework that
+    decomposes document QA into three specialized agents (Retrieval, Reasoning, and Judge) coordinated by an orchestrator with feedback-driven
+    self-correction. When the Judge Agent scores an answer below a dynamic threshold, the system triggers retry with escalated strategies: broader
+    retrieval, more careful prompting, and relaxed acceptance criteria. We evaluate on FinanceBench (SEC filing QA), where Self-Improving RAG achieves
+    86% oracle-guided accuracy (measuring agreement with gold answers) with a 36.4% Lazarus Rate, recovering nearly 4 in 10 initially incorrect
+    answers through targeted retry. A key finding is that a fixed retrieval pipeline with judge-driven retry achieves strong results without dynamic
+    routing, providing full interpretability. Every decision is logged with confidence scores, enabling the audit trails required for regulated
+    financial applications.
+
+### R00954 | 2026 | Unpublished | Lang: n/a
+TI: LED-ML: Causal Lens of Layer-wise Energy Dissipation in LLM
+AB: This paper presents an observability mechanism for LLM internals that simultaneously captures forward activations and Vector-Jacobian Products
+    (VJPs) of target output logits. It provides lightweight, hook based implementation designed to extract runtime tensors and target gradients safely
+    across layers. A down-sampled subset of these captured tensors are rendered into text based visual maps and Graphics Interchange Format(GIF)
+    animations. This framework provides an illustrative and intuitive interface for analyzing the internal states and semantic interpretations of deep
+    models, enabling architecture debugging, training diagnostics, and dynamic routing.
+
+### R00955 | 2026 | Unpublished | Lang: n/a
+TI: HiRS-Agent: A Hierarchical Multi-Agent System for Reliable Long-Horizon Remote Sensing Task Solving
+AB: Recent advances in large language models and multimodal models have pushed remote sensing (RS) processing from simple perception models to agentic
+    systems designed to tackle complex, long-horizon RS tasks. However, existing systems often rely on monolithic decision-making frameworks, which
+    fail to accommodate the multi-stage, interdependent nature of RS tasks. This centralized approach leads to challenges such as unstable task
+    execution, incorrect tool usage, and error propagation across stages. To address these issues, we propose HiRS-Agent, a hierarchical multi-agent
+    system for long-horizon RS task solving. HiRS-Agent adopts a two-level collaborative architecture: the Manager Layer handles dynamic routing,
+    step-level verification, replanning, and termination control, while the Specialist Layer organizes domain-specific tools according to the RS
+    workflow and is responsible for subtask reasoning and tool execution. To further enhance the system's capability, we introduce a two-stage
+    supervised tuning strategy and a verification-guided hierarchical reinforcement learning stage to jointly optimize coordination and tool-use
+    policies. Experiments on Earth-Agent Benchmark and ThinkGeo show that HiRS-Agent substantially improves long-horizon tool-use capability and
+    final-task correctness, demonstrating the effectiveness of structured multi-agent collaboration for reliable RS agents. The code is publicly
+    available at https://github.com/IntelliSensing/HiRS-Agent.
+
+### R00956 | 2026 | Unpublished | Lang: n/a
+TI: Multimodal Adaptive Expert Selection with Text Routing and Ordinal Prototype Optimization for Sentiment Analysis
+AB: Multimodal Sentiment Analysis (MSA) is a fundamental component of affective computing that aims to decipher complex emotional states by
+    integrating verbal content with non-verbal cues including vocal intonation and facial micro-expressions. While recent disentanglement-based
+    approaches have advanced the field, their potential is hindered by two methodological challenges. First, static computation graphs process all
+    samples indiscriminately regardless of semantic complexity, which leads to suboptimal representation for diverse emotional expressions and
+    contextual scenarios. Second, generic contrastive objectives often neglect the intrinsic ordinal hierarchy of sentiment intensities. To
+    systematically address these limitations, we introduce Multimodal Adaptive Expert Selection with Text Routing and Ordinal prototype optimization
+    (MAESTRO), a novel framework designed to dynamically orchestrate and refine multimodal representations. Drawing inspiration from an orchestra
+    conductor, we design a Text-Guided Hybrid Mixture-of-Experts (MoE) mechanism. Unlike static fusion, this module utilizes linguistic context as a
+    routing signal to dynamically activate specific audio-visual experts, thereby resolving cross-modal ambiguity through adaptive feature
+    enhancement. Furthermore, to capture fine-grained sentiment gradations, we propose an Ordinal-aware Prototype Contrastive Learning (O-PCL). By
+    incorporating distance-based penalties into the prototype learning objective, O-PCL enforces a structured latent space that preserves the natural
+    order of emotion. Extensive experiments on the CMU-MOSI and CMU-MOSEI benchmarks demonstrate that MAESTRO achieves state-of-the-art performance,
+    and qualitative analysis further confirms the interpretability of our dynamic routing paradigm.
+
+### R00957 | 2026 | Unpublished | Lang: n/a
+TI: CRISP: Cliff-awaRe Input-adaptive Sparse Prefilling with Structural-Mass-Motivated Routing
+AB: The attention prefilling phase of long-context LLM inference scales quadratically, making self-attention a severe computational bottleneck.
+    Traditional sparse attention methods mitigate this through fixed patterns or offline profiling, but lack the flexibility to adapt to
+    input-dependent attention structure. Recent dynamic methods address this by routing heads to sparse patterns in real-time, but rely on indirect
+    routing proxies with overhead and budget allocation mechanisms that overlook the post-softmax mass hierarchy. We present CRISP (Cliff-awaRe
+    Input-adaptive Sparse Prefilling), which identifies and addresses two structural challenges in this dynamic routing paradigm. First, we show that
+    the routing decision can be read directly off the structure of the proxy attention map. We replace the Jensen-Shannon Divergence (JSD) routing
+    with C_struct, a structural proxy that measures mass at Vertical-Slash compatible positions and reproduces JSD's routing decisions while
+    eliminating both the pooled matmul and subsequent KL divergence overhead. Second, we formalize the post-softmax mass cliff and demonstrate
+    theoretically that strictly cumulative coverage thresholds accumulate O(n) background noise at long contexts. CRISP navigates this via a
+    sink-aware threshold grounded in the noise floor. Empirically, across InfiniteBench, RULER and LongBench on two model families, CRISP is the
+    strongest sparse method overall and matches or exceeds exact dense attention on retrieval-heavy benchmarks, recovering up to +28.0 pp on retrieval
+    tasks over baselines and achieving up to a 5.30x attention speedup at 512k tokens, driven primarily by our O(n) noise elimination during selection
+    while preserving structural integrity.
+
+### R00958 | 2026 | Unpublished | Lang: n/a
+TI: Graph Machine: Towards Better Pretraining via Edges
+AB: We introduce the Graph Machine (GM), an architecture that maintains an $O(n)$-sized state and accesses it through sparse, dynamic routing. Unlike
+    methods with fixed-size states or sparse but static routing, GM preserves $O(n)$ complexity in its sparse layers without restricting the
+    potentially accessible state size to $O(1)$. Instead, GM uses edges - pointer-like objects updated differentiably by a referral mechanism
+    resembling pointer chasing. We replace 75% of the dense Transformer layers in Qwen3-0.6B with GM sparse layers and pretrain from scratch on 15.7B
+    tokens. With only 2 of 4,096 tokens retrieved per KV head in each sparse layer, loss degrades only slightly; with 4, the best model marginally
+    improves loss.
+
+### R00959 | 2026 | Unpublished | Lang: n/a
+TI: Solution for UCF UrbanTwin LUMPI Track: Sim-to-Real Urban LiDAR 3D Object Detection
+AB: We present our solution to the LUMPI track of the UCF UrbanTwin Sim2Real LiDAR Challenge at the 6th DriveX Workshop, ECCV 2026. The detector must
+    be trained only on synthetic data and is evaluated on 50 held-out real LiDAR frames; a separate 50-frame synthetic submission is evaluated for
+    point-cloud realism. Our method addresses the Sim2Real gap at three levels. First, we align synthetic scans to the 50k-point test density and
+    build a 30k-record training pool using UT-LUMPI geometry, RangeLDM-based sampling diversification, rare-class copy-paste, and pedestrian-oriented
+    augmentation. Second, complementary DSVT detectors and Car/Bus PointPillars specialists are trained under the same synthetic-only constraint.
+    Third, predictions are integrated by class-aware routing, asymmetric agreement fusion, constrained residual-recall supplementation, class-coverage
+    auditing, and selective box-size calibration. The realism branch is optimized independently with radial-density matching, weak affine calibration,
+    and calibrated set mixing. The final submission obtains a Combined Score of 0.4692, a Detection Score of 0.1797, a Realism Score of 0.9035, and 3D
+    mAP@0.5 of 0.1258.
+
+### R00960 | 2026 | Unpublished | Lang: n/a
+TI: Do Dynamic Routers Need Memory? HeRo: History-Aware Routing for Efficient LLM Inference
+AB: Dynamic layer routing reduces the inference cost of Large Language Models (LLMs) by learning to skip layers for individual tokens. Existing
+    methods, however, treat each routing decision as a local operation conditioned solely on the current hidden state which is a formulation that
+    overlooks the sequential, path-dependent nature of routing across depth: earlier decisions shape the representations seen by downstream routers,
+    and the layer-usage objective couples all decisions jointly. We propose History-Aware Routing (HeRo), a dynamic routing framework that resolves
+    this mismatch by introducing a router memory mechanism to maintain an explicit routing state across model depth. The memory is constructed via
+    linear attention, incrementally aggregating preceding routing scores and their induced residual updates into a compact history representation. At
+    each routed layer, the router conditions jointly on this accumulated state and the current hidden representation to select the executed branch.
+    Instantiated for token-wise FFN routing, HeRo trains only lightweight routers and adapters on a frozen backbone, requiring no modification to
+    pretrained parameters. Across Llama 3.1-8B, Llama 2-7B, and Llama 2-13B, HeRo consistently achieves the highest aggregate performance retention
+    among ten baselines. On Llama 3.1-8B, it bypasses 26.87% of model parameters while achieving 100.24% of dense model performance across seven
+    benchmarks, and retains 97.01% while bypassing 38.82% of model parameters under a tighter computation budget. Ablation studies confirm that
+    removing routing history consistently degrades performance, most notably on multistep reasoning and code generation, validating that explicit
+    routing memory enables more accurate and adaptive dynamic routing than solely conditioning on hidden state.
+
+### R00961 | 2026 | Unpublished | Lang: n/a
+TI: HDA-MoE: Hybrid Parallelism and Dynamic, Adaptive Scheduling for Mixture-of-Experts with 3D Near-Memory Processing
+AB: Mixture-of-Experts (MoE) architectures have become a key technique for scaling Large Language Models (LLMs), enabling high model capacity with
+    reduced computational cost. However, this efficiency comes at the expense of increased memory capacity and bandwidth demands. Recent 3D
+    Near-Memory Processing (NMP) architectures, which vertically integrate memory and compute through hybrid bonding, provide high internal bandwidth
+    and energy efficiency, making them attractive for accelerating MoE inference. Nevertheless, the distributed memory and compute organization of NMP
+    systems introduces new challenges for mapping MoE workloads. Existing parallelization strategies, such as Tensor Parallelism (TP) and Expert
+    Parallelism (EP), suffer from either high communication costs or unbalanced computation utilization, leading to inferior efficiency. In addition,
+    the dynamic routing behavior of MoE models further complicates efficient deployment. To address these challenges, we present HDA-MoE, a framework
+    that optimizes MoE execution on NMP architectures through hybrid parallel deployment and runtime scheduling. HDA-MoE integrates an offline hybrid
+    parallel mapping algorithm with an online dynamic and adaptive scheduling mechanism to reduce communication overhead while improving computation
+    utilization. Experimental results show that HDA-MoE achieves a speedup of 1.1x--3.4x over TP, 1.1x--1.5x over EP, 1.1x--3.7x over the Hybrid TP-EP
+    compute-balanced baseline, and 1.1x--1.3x over HD-MoE. Source code is available at https://github.com/PKU-SEC-Lab/HDA-MoE-TCAD26.
+
+### R00962 | 2026 | Unpublished | Lang: n/a
+TI: A Multi-Resolution Multi-Domain Pre-Training Framework for Universal Traffic Forecasting
+AB: Spatio-temporal traffic data are central to intelligent transportation systems, yet their heterogeneity poses significant challenges for
+    large-scale modeling. Existing pre-trained models often rely on a homogeneous modeling paradigm to handle highly heterogeneous traffic data. This
+    fundamental mismatch not only limits model generalization but also leads to computationally expensive and parameter-inefficient designs. To this
+    end, we propose FlexST, a novel pre-training framework that introduces modularity and adaptivity for traffic modeling. Specifically, we first
+    propose a multi-resolution spatio-temporal diffusion module that captures both short-term fluctuations and long-range trends, effectively
+    reconciling inputs with divergent temporal and spatial resolutions. After that, we construct a domain-adaptive mixture-of-experts that dynamically
+    routes data to specialized sub-networks, enabling selective knowledge transfer while preventing negative interference across diverse domains.
+    Moreover, we devise a unified periodic encoding strategy that injects resolution- and domain-aware inductive biases to harmonize periodic
+    inconsistencies across datasets. Extensive experiments on 23 real-world traffic datasets demonstrate that FlexST significantly outperforms
+    state-of-the-art baselines in zero- and few-shot settings, showcasing superior generalization, adaptability and efficiency. This work offers a new
+    direction for building general-purpose pre-trained models capable of handling the complexity and variability of urban traffic systems.
+
+### R00963 | 2026 | Unpublished | Lang: n/a
+TI: T-LoopFormer: Token-Level Elastic-Depth Looped Transformers with Dynamic Routing
+AB: Looped Transformers have recently demonstrated strong performance in both reasoning and language tasks by reusing a shared set of parameters
+    across multiple iterations, achieving parameter efficiency without sacrificing representational power. Besides, looped Transformers perform
+    inference directly in the latent space (latent reasoning) to reduce the number of tokens consumed during inference, thereby achieving improved
+    sample efficiency. However, these models typically apply a fixed recursion depth uniformly to every token, leading to suboptimal compute
+    allocation and leaving significant efficiency gains on the table. In this work, we propose \textbf{t}oken-level elastic-depth \textbf{looped
+    transformers}: T-LoopFormer. T-LoopFormer uses \textbf{dynamic token-choice routing}, which enables each token to adaptively determine its own
+    number of loop iterations based on its hidden state, which could improve the token generation accuracy. Moreover, we further introduce
+    recursion-wise KV cache, which maintains an independent key-value cache for each recursion loop of active tokens; this design ensures that tokens
+    at different depths only attend to their corresponding cached states, effectively enabling faster autoregressive decoding. Extensive experiments
+    show that T-LoopFormer achieves robust performance on a wide range of language modeling and zero-shot reasoning tasks, and our model could reach
+    the lowest decoding latency, which validates the effectiveness of token-choice router and recursion-wise KV cache. Code is available at
+    https://github.com/YuMingQian1234/T-LoopFormer
+
+### R00964 | 2026 | Unpublished | Lang: n/a
+TI: TIO-Former: Ultra-Lightweight 6-Directional ToF-Inertial Odometry for Nano-UAVs via a Streaming Causal Transformer
+AB: Autonomous nano-UAV navigation requires accurate ego-motion estimation under stringent size, weight, power, and computing (SWaP-C) constraints,
+    where visual sensors and LiDARs exceed payload limits, optical flow degrades in low-texture scenes, and inertial-only state estimation is
+    susceptible to accumulated drift. While multi-zone time-of-flight (ToF) arrays provide a lightweight metric complement, 6-DoF estimation from
+    merely 384 ranges per frame is challenged by invalid returns, anisotropic observability, and temporal computational scaling. We propose
+    TIO-FORMER, a camera-free, optical-flow-free, and mapless range-inertial odometry framework driven by an IMU and an ultra-lightweight (15 g)
+    payload of six orthogonal 8 x 8 ToF arrays. Our frontend pairs consecutive range grids with a bilateral gated difference, while IMU-guided
+    cross-attention dynamically routes directional features conditioned on platform kinematics. A Streaming Causal Transformer couples an uncompressed
+    Local KV cache with compressed Chunk-FIFO memory, maintaining bounded inference cost and memory footprint independent of flight duration. In
+    real-flight evaluations, TIO-FORMER reduces open-loop position error by 54.4% compared to nano-UAV optical flow and by 66.4%-89.1% over learned
+    inertial baselines. We also evaluate performance across multiple environments and robustness under severe sensing degradation. Deployed on an edge
+    RISC-V companion computer, TIO-FORMER achieves a P95 latency of 10.466 ms and peak resident memory of 6.324 MiB (less than 5 percent system RAM),
+    demonstrating that sparse range sensing provides practical geometric anchoring for resource-constrained micro-aerial robots. Code is available at
+    https://github.com/Ly041021/TIO-Former.
+
+### R00965 | 2026 | Unpublished | Lang: n/a
+TI: From Reversible Quantum Dynamics to Statistical Probability: A dynamical solution to the origin of probability and Hilbert's sixth problem
+AB: Hilbert's sixth problem placed probability and mechanics at the center of the axiomatization of physics. It asks how irreversible statistical
+    probability and thermodynamics can follow from the reversible, deterministic dynamics of a system. Building on an exact open quantum system theory
+    developed in the past two decades, we construct a dynamical route from the reversible quantum dynamics to reduced statistics. For quadratic
+    bosonic and fermionic systems bilinearly coupled to arbitrary environments, we derive the exact reduced density operator determined completely by
+    a dissipative propagator u and a fluctuation correlation function v of the system. For continuous spectral densities with no bound-state pole, u
+    vanishes in the long-time limit, information about the system initial states is lost completely, and the reduced density operator of systems
+    approaches a thermal Gibbs state. Gapped spectral densities with localized bound states instead preserve long-time memory and prevent
+    thermalization. We then remove the usual assumption of an initially thermal, mixed environment, start from a product of pure states for the system
+    and environment, unitary evolution first generates system-environment entanglement and a periodic quasi-Gibbs reduced state for a finite
+    environment. When the number of environmental degrees of freedom tends to infinity, the spectrum becomes continuous, the recurrence disappears,
+    the exact reduced density operator converges to a thermal Gibbs state. The total entropy remains zero, whereas the system entropy becomes
+    entanglement entropy and reaches its maximum. Probability is therefore not an additional random postulate imposed on unitary dynamics, it is the
+    objective statistical structure of an open system in a composite. These results provide an exact, testable dynamical solution of the determinism
+    to statistics.
+
+### R00966 | 2026 | Unpublished | Lang: n/a
+TI: SpecQuant: Speculative Decoding with Multi-Parent Quantization for Adaptive LLM Inference
+AB: Running large language models (LLMs) locally continues to be limited by restrictions of compute and memory on consumer hardware. The popular
+    acceleration technologies, such as quantization, speculative decoding, and adaptive inferencing, offer substantial speed boosts but usually
+    necessitate retraining, per architecture tuning, or draft models. SpecQuant is a trainingfree framework, that combines speculative decoding with
+    multiparent quantization to perform adaptive, efficient inference of LLMs. SpecQuant derives multiple quantized variants (INT4, FP8, FP16) from a
+    shared base model, and dynamically routes queries based on predicted complexity; lightweight variants are used for simple or factual tasks, and
+    full-precision models are used for complex reasoning tasks or long-context inputs. The shared-weight design of SpecQuant ensures sufficient token
+    acceptance for speculative decoding without compatibility issues using separate draft parent models. We evaluate SpecQuant on Qwen2.5 based models
+    on the MMLU, AlpacaEval, and GSM8K datasets, or benchmarks, demonstrating 35-43% speedups without degrading accuracy greater than 2%, substantial
+    within the LLM community. SpecQuant enables practical on-device LLM deployment across diverse hardware without special infrastructure or
+    expertise.
+
+### R00967 | 2026 | Unpublished | Lang: n/a
+TI: AURA: Uncertainty-Routed Activation Editing for Acoustic Grounding in Speech Foundation Models
+AB: Attention encoder-decoder (AED) Speech Foundation Models achieve strong ASR performance but can generate acoustically unsupported text when inputs
+    contain no speech, weak acoustic evidence, or unreliable transcription. We propose AURA: Activation-editing with Uncertainty-Routed Adaptation, an
+    ultra-efficient representation-editing method that freezes the pretrained model and applies sparse scale-and-shift edits to decoder
+    cross-attention heads. AURA dynamically routes edits using cross-attention uncertainty features that capture over-concentration, diffuse
+    attention, and abrupt frame shifts. We evaluate AURA on four datasets spanning non-speech hallucination and speech grounding stressors, including
+    imperfect-label child speech, imperfect-label adult speech, and disfluent speech. On non-speech audio, AURA reduces hallucination rate from 89.18%
+    to 1.94% without prior hallucination-head identification. On imperfect-label corpora, AURA approaches LoRA WER while using roughly 500x fewer
+    trainable parameters. Sensitivity analysis and qualitative cross-attention examples are consistent with AURA's uncertainty-routed editing
+    behavior, supporting dynamic activation editing as a practical path for grounding AED speech models.
+
+### R00968 | 2026 | Unpublished | Lang: n/a
+TI: Towards Omni-dimensional GUI Agent Navigation with Masked Trajectory Prediction
+AB: Graphical User Interface (GUI) Agents autonomously interact with software to fulfill user requests, where GUI navigation stands out as the most
+    critical and challenging capability. Mastering this capability demands a complex synergy of step-wise decision-making, state-action alignment, and
+    long-horizon planning. While directly mixing these corresponding navigation tasks seems intuitive to simultaneously acquire these skills, such a
+    direct combination is severely bottlenecked by inconsistent optimization objectives and profound data heterogeneity. To overcome these barriers,
+    we propose the MaP (stands for ``\textbf{M}asked Tr\textbf{a}jectory \textbf{P}rediction''), a unified framework that seamlessly harmonizes
+    divergent GUI navigation tasks. By modeling multi-turn GUI interactions as a trajectory and defining training objectives through component masking
+    and prediction, MaP shifts the optimization from task-specific marginal distributions to a consistent objective. Furthermore, to handle the data
+    heterogeneity across multiple navigation tasks, we design a role-aware adapter learning module that dynamically routes each token to a specialized
+    representation space. Extensive experiments on five representative GUI navigation benchmarks demonstrate that MaP effectively mitigates gradient
+    conflicts and significantly outperforms the direct mixture training, establishing a robust paradigm for multi-task GUI navigation.
+
+### R00969 | 2026 | Unpublished | Lang: n/a
+TI: Asymmetric Dynamic Routing: Balancing Reasoning Depth and Computational Efficiency in Hypergraph RAG
+AB: While graph-based and hypergraph-based Retrieval-Augmented Generation (RAG) significantly mitigate hallucinations in Large Language Models (LLMs),
+    existing structure-based RAG systems typically adopt static traversal strategies regardless of the query complexity. We identify this ``static
+    retrieval fallacy'' as a primary source of computational redundancy for simple queries and cognitive context gaps for complex reasoning tasks. To
+    balance reasoning quality and inference efficiency, we propose Asymmetric Dynamic Routing (ADR), an intent-conditioned retrieval framework
+    operating over hierarchical knowledge graphs. ADR employs a lightweight structured classifier to dynamically dispatch queries among three
+    asymmetric topological traversal operators: localized fact anchoring, bottom-up adjacency diffusion, and top-down insight grounding, which
+    collectively enable bidirectional information flow across hierarchical knowledge layers. Extensive empirical evaluations across five
+    domain-specific corpora demonstrate that ADR maintains strong reasoning performance while reducing prompt token consumption by up to 48.7\% and
+    end-to-end query latency by 45.3\%, yielding a favorable quality--efficiency trade-off for query-adaptive Hypergraph RAG.
+
+### R00970 | 2026 | Unpublished | Lang: n/a
+TI: SEEK: Skill-Routed Evaluation with Evolvable Knowledge for Industrial Search
+AB: Search quality evaluation provides essential supervision and diagnostic signals for the development and iteration of industrial search systems.
+    Although large language models (LLMs) offer a scalable alternative to manual assessment, reliable automatic evaluation remains challenging: users
+    experience search results at the page level, while the applicable evaluation criteria are multi-dimensional and continuously evolving. Packing all
+    evaluation criteria into a unified prompt introduces irrelevant context and potential criterion interference, whereas internalizing them through
+    post-training tightly couples rule updates with costly model retraining cycles. To address these issues, we propose Skill-routed Evaluation with
+    Evolvable Knowledge (SEEK). Specifically, SEEK externalizes specific search evaluation criteria into a skill bank, dynamically routes relevant
+    skills for each query-result list pair, and employs a task-adapted listwise evaluator to produce page-level judgments and failure mode
+    attribution. A two-stage training pipeline teaches the evaluator to align evaluation criteria with human preferences, while a replay-gated skill
+    bank allows recurring evaluation knowledge gaps to be incorporated without model retraining. Experiments on industrial short-video search show
+    that SEEK improves listwise quality evaluation accuracy and achieves significant progress in attribution diagnosis. SEEK has been deployed at
+    Kuaishou, a short-video platform with over 400 million daily active users, significantly improving the scale and quality of online search
+    evaluation.
+
+### R00971 | 2026 | Unpublished | Lang: n/a
+TI: Programs-of-Layers in LLMs through the Lens of Cortical Areas
+AB: Inference in LLMs is conventionally a fixed-depth, fixed-order forward pass through every layer, regardless of how difficult the input is. The
+    human brain does not work this way. Using the thalamus as a central hub, it routes information flexibly to all regions of the cortex according to
+    demand. Li et al. (2026) recently showed, with program-of-layers (PoLar), that transformers can be given an analogous flexibility if their layers
+    are treated as a library of functions rather than a fixed sequence. Performance improves over the standard forward pass when each input is
+    dynamically routed through an adaptive sequence of skipped or repeated contiguous layer blocks. Reconstructing PoLar's diagnostic Monte Carlo Tree
+    Search in more detail across 6 models, we reproduce several of its findings: skipping outperforms the standard pass, repeating outperforms
+    skipping, and combining both outperforms either alone. Shorter programs suffice for easier questions, while harder questions require more layer
+    repeats. For their main claim, the learned router's gain, we find what drives it. Under their setup, the router gains by repairing the format of
+    the model's answers, which a single fixed program, selected on validation questions, does better. In our setup, with a prompt that already fixes
+    the format, a larger data split and our search, its top prediction collapses to the standard pass on every model, although its top-5 programs
+    together still gain. Beyond reproduction, we find in our setup that a small fixed menu of programs solves far more questions than the standard
+    pass, and that programs which correct errors are brittle: undoing a single edit typically breaks the correction. PoLar mirrors principles of
+    thalamo-cortical coordination between cortical-area-like transformer layers, although a working thalamus analogue, a router that picks a better
+    program per input, remains to be found.
+
+### R00972 | 2026 | Unpublished | Lang: n/a
+TI: Function Over Form: Distributional Orthogonalization in Mixture-of-Experts with Replica Expert Mechanism
+AB: The scaling of LLMs increasingly relies on MoE architectures to decouple active computation from total parameter count. However, the efficacy of
+    MoE is often constrained by expert collapse and representation redundancy, both leading to underutilization of model capacity. To address these
+    challenges, this paper proposes Distributional Orthogonalization Loss (DO-loss), an auxiliary regularization that shifts the focus from static
+    weight diversity to dynamic routing behavior. By representing each expert's token assignment history as a high-dimensional binary load signature,
+    DO-loss penalizes signature overlap to prevent expert collapse while encouraging functional specialization. To align this algorithmic design with
+    system efficiency, we further introduce the Replica Expert Mechanism (REM), which improves load balancing through a two-tiered strategy: adjusting
+    replica expert placement at the global-batch level and performing real-time token dispatching at the micro-batch level. Empirical evaluations
+    demonstrate that our method outperforms the evaluated routing algorithms on downstream tasks for both 4.8BA0.5B and 30BA3B MoE models, while
+    maintaining comparable training efficiency.
+
+### R00973 | 2026 | Unpublished | Lang: n/a
+TI: DEALS: Decentralized Expertise-Aware Load Serving for Multi-Agent LLM Systems
+AB: Multi-agent systems (MAS) have recently emerged as an effective approach for coordinating large language model (LLM)-based agents to solve complex
+    tasks through structured interactions. In practice, MASs often handle a stream of heterogeneous and complex tasks, requiring agents to decompose
+    each task and then self-organize and self-evolve to adapt to incoming tasks while sharing execution resources. However, most early approaches to
+    MASs rely on centralized controllers or fixed coordination patterns, which can limit scalability or adaptability. In contrast, existing
+    decentralized and dynamic MASs often require training dedicated routers or invoking LLMs for agent selection, resulting in substantial
+    computational costs and coordination overhead. To address these challenges and enable efficient task-level self-organization and self-evolution
+    for task- and workload-level collaboration, we propose Decentralized Expertise-Aware Load Serving (DEALS), a decentralized and low-complexity
+    framework that enables agents to self-organize and dynamically route concurrent tasks for processing. Specifically, each agent maintains local
+    queues of incoming tasks, and its router decides whether to process a task locally or forward it to a neighbor based on differences in backlog and
+    success rate. Meanwhile, executors process independent tasks concurrently within and across agents, and partially solved tasks can be resumed by
+    other agents. Experiments show that DEALS not only improves performance along multiple dimensions (e.g., answer accuracy and task throughput) in
+    both homogeneous and heterogeneous agent pools, but also balances agent expertise and workload in a self-organized manner, enabling effective
+    decentralized coordination.
+
+### R00974 | 2026 | Unpublished | Lang: n/a
+TI: Resolution as a First-Class Decision: Task-Conditioned Routing for Efficient Multimodal Large Language Models
+AB: The inference efficiency of Multimodal Large Language Models (MLLMs) is severely constrained by massive visual token sequences induced by
+    high-resolution inputs, with computational cost scaling quadratically. Existing approaches primarily focus on downstream token compression, while
+    overlooking a fundamental upstream inefficiency: input resolution is treated as a static, task-agnostic hyperparameter. We propose
+    Task-Conditioned Resolution Routing (TCRR), which formulates visual compression as a task-conditioned decision and employs a lightweight
+    cross-modal router that conditions backbone visual representations on textual semantics via feature-wise modulation and cross-attention to predict
+    the minimal sufficient compression level per query. To support this, we curate a dataset of 500k samples across 12 task categories, labeled via a
+    teacher-oracle pipeline to approximate Pareto-optimal compression scales. Extensive experiments across diverse architectures show that TCRR
+    achieves a superior efficiency frontier, specifically reducing visual FLOPs by 40.9% and latency by 53.7% on Qwen3-VL-8B while preserving
+    competitive performance. Further analysis of scaling behavior confirms that dynamically routing visual compression enables optimal resource
+    allocation without modifying the MLLM backbone.
+
+### R00975 | 2026 | Unpublished | Lang: n/a
+TI: TopoEP: Topology-Aware Load Balancing for Expert-Parallel MoE Training
+AB: Dynamic routing creates severe load imbalance in large-scale expert-parallel Mixture-of-Experts (MoE) training, turning GPUs that host hot experts
+    into stragglers. As each MoE layer waits for its slowest rank, these stragglers prolong the expert-parallel stage and reduce overall training
+    efficiency. Existing expert-parallelism load-balancing (EPLB) systems commonly compute load-balancing plans on the CPU, incurring device--host
+    data transfers and cross-rank synchronization that make scheduling at every layer and microbatch expensive. Their planning formulations also
+    overlook the hierarchical communication costs of modern scale-up and scale-out GPU clusters. We present \textit{TopoEP}, a GPU-native,
+    topology-aware load-balancing system for large-scale MoE training. At each MoE layer and training microbatch, \textit{TopoEP} converts the current
+    routing result into hot-expert replication and token-rerouting decisions and executes the resulting plan without data-dependent host
+    synchronization, reducing critical-path overhead. To generate these decisions, \textit{TopoEP} uses a deterministic GPU solver that performs
+    inter-node placement followed by intra-node refinement, allowing all ranks to independently produce bitwise-identical plans. On a 32-GPU NVIDIA
+    H800 cluster, integrating \textit{TopoEP} with Megatron-LM improves end-to-end training throughput by 6.2\%--11.4\% across three representative
+    MoE models.
+
+### R00976 | 2026 | Unpublished | Lang: n/a
+TI: Cross-attention encoding models reveal dynamic spatiotemporal routing across human higher visual cortex
+AB: Understanding how the brain parses actions and events from time-varying natural inputs is a central challenge in neuroscience. Recent work has
+    used deep neural network (DNN) models to build stimulus-computable fMRI encoding models that predict single-voxel responses to complex natural
+    videos. However, the majority of video-computable encoding models predict responses using simple linear mappings from model tokens, overlooking
+    the spatiotemporal structure shared by video representations and neural responses. Recent cross-attention encoding models address this limitation
+    for static images, enabling flexible stimulus-dependent weighting of image content across space. Here, we extend this framework to naturalistic
+    video, using per-parcel cross-attention to dynamically route features from a self-supervised video model (V-JEPA-2) across both space and time,
+    fitting this model to fMRI responses to short video clips. We compare joint spatiotemporal attention with factorized and selectively constrained
+    alternatives, and find that joint routing improves predictions of brain responses to held-out videos across higher visual regions, most
+    consistently in lateral and dorsal visual areas associated with dynamic motion perception. Moreover, our method provides interpretable,
+    stimulus-specific attention maps that dynamically follow moving objects, revealing which locations and temporal moments contribute to each neural
+    response. We further show that attention maps from parcels in different category-selective networks (face-, body-, scene-selective) differentially
+    weight content in accordance with expected semantic selectivity. Together, this work provides a new computational framework for understanding how
+    visual information is adaptively weighted by cortical populations during dynamic visual perception.
+
+### R00977 | 2026 | Unpublished | Lang: n/a
+TI: Forensic-Aware Continual Adaptation for Image Forgery Localization
+AB: The rapid evolution of image manipulation techniques has raised growing public security concerns. Existing Image Forgery Localization (IFL)
+    methods can accurately localize manipulated regions but are often unable to adapt to newly emerging forgeries. In real-world forensic scenarios,
+    data typically arrive sequentially, yet continual model adaptation remains largely unexplored in IFL. To bridge this gap, we introduce the first
+    continual learning framework for IFL and establish a comprehensive benchmark under two realistic data-evolution protocols: cross-dataset and
+    cross-content continual learning. Evaluations of representative state-of-the-art IFL and continual learning methods reveal substantial performance
+    degradation, highlighting two key challenges: (1) adaptively capturing intrinsic forensic traces from incoming data across unseen domains, and (2)
+    preserving previously acquired forensic knowledge during sequential adaptation. To address these challenges, we propose a forensic-aware continual
+    adaptation framework. First, a forensic trace mining module employs Spatial Mixture-of-Forensic-Experts (SMoFE) to dynamically route complementary
+    forensic cues across spatial locations, together with Forensic Evidence-Guided Dense Prompting (FEGDP) to transform low-level forensic traces into
+    structured localization evidence for SAM. Second, Fisher-weighted LoRA Gradient (FLAG) surgery identifies old-task-sensitive adaptation directions
+    and suppresses conflicting updates, mitigating catastrophic forgetting while preserving plasticity for emerging forgery domains. Extensive
+    experiments demonstrate state-of-the-art performance in both pixel-level forgery localization and image-level forgery detection across diverse
+    continual learning scenarios.
+
+### R00978 | 2026 | Unpublished | Lang: n/a
+TI: Social Choice Foundations for Simulation-Augmented Generation
+AB: Simulation-augmented generation (SAGE) is a recent technical proposal in which models simulate individuals' viewpoints at inference time in order
+    to provide more representative answers to contentious user queries. A core challenge for SAGE is making inference-time simulation efficient
+    without sacrificing representation quality. We introduce the first formalization of this problem, based upon an axiom from proportional clustering
+    known as metric proportional justified representation+ (mPJR+) which is the strongest proportionality axiom known to always be satisfiable by
+    centroid-based clustering. We prove that to proportionally represent the viewpoints of a population of $n_H$ humans on a given prompt, we need
+    only create simulations of $n \ll n_H$ individuals, and at inference time, need only dynamically route to $k \ll n$ of those simulations based
+    upon the prompt. This twofold reduction still yields approximate proportional representation guarantees for the entire population. Empirically,
+    across two domains-political questions and personal advice-our proposed routing algorithm achieves higher mPJR+ satisfaction rates than
+    $k$-means-based or random selection baselines.
+
+### R00979 | 2026 | Unpublished | Lang: n/a
+TI: dattri-LLM: A Unified and Efficient Library for Training Data Attribution at LLM Scale
+AB: Training data attribution (TDA) estimates the contribution of individual training examples to model outputs. Most scalable TDA methods rely on
+    per-example gradients, whose computation and use at LLM scale pose challenges in efficiency, compatibility, and extensibility. We introduce
+    dattri-LLM, a TDA library that makes gradient-based attribution more practical at scale. For efficiency, dattri-LLM uses compact gradient
+    representations and dynamically routes gradient operations based on a cost model. For compatibility, its capture mechanism collects per-example
+    gradients from existing training loops that call backward(), without requiring changes to the loop or its configuration. This includes distributed
+    training with DDP and FSDP and pipelines built with HuggingFace Transformers, TRL, and OLMo. For extensibility, dattri-LLM exposes reusable
+    gradient operations and training-time callbacks for implementing attribution methods and applications. These interfaces support a variety of
+    attribution methods, including gradient similarity, curvature-based influence, and trajectory-based methods, as well as applications that act on
+    gradients during training, such as online data selection. On the same hardware and workload, dattri-LLM achieves 3.2x the throughput of the
+    fastest competing library on average, scales multiple attribution methods to 110B-parameter models across four H200 GPUs, and offers superior
+    attribution fidelity-cost trade-offs across a range of models with different model families and scales. The source code of dattri-LLM is available
+    at https://github.com/TRAIS-Lab/dattri-llm.
+
+### R00980 | 2026 | Unpublished | Lang: n/a
+TI: Dynamic Routing as a New Dimension for Test-time Versatility of LLMs
+AB: Beyond scaling their parameters and data, large language models currently gain versatility on new problems along a single axis: the tokens they
+    spend on chain-of-thought (CoT). We investigate whether dynamic routing programs, which execute a subset of the model's layers or iterate some of
+    them, can open a second axis of test-time adaptation, complementary to CoT and free of any gradient update. Prior work showed that such programs
+    exist and bring accuracy and efficiency gains on problems similar to those they were trained on; we ask whether they can also be identified
+    rapidly, from a handful of demonstrations (3 or 10), by a strategy that transfers across models and tasks without training. First, we find that
+    strategies that select programs by the probability they assign to the demonstrations' labels, arbitrated by the model's own confidence, bring
+    consistent gains: on average over the 49 tasks of MMLU and substantially on four of seven models, and most of all on far out-of-distribution tasks
+    such as ARC-AGI, where programs double the accuracy of a 7B model whose CoT fails. Second, on MMLU across the seven post-trained models, routing
+    complements CoT in practice: the two succeed on different queries, and their composition exceeds CoT alone. Despite these gains, our analyses show
+    that confidence-based selection leaves much of the potential untapped, in two places in particular: (1) in surfacing the routing potential that is
+    already present early in pre-training but becomes harder to select after post-training, and (2) in making models robust to the refinements routing
+    introduces, since unsuccessful routes tend to drive the residual stream out of the distribution that the following layers expect. Together, our
+    results point to dynamic routing as a paradigm for extending the plasticity of existing and future LLMs in rapid test-time adaptation.
+
+### R00981 | 2026 | Unpublished | Lang: n/a
+TI: InstMoE: Adaptive Multimodal Routing with Specialized Experts
+AB: Multimodal inputs are inherently heterogeneous, not only across modalities but also in the information pathways required for effective prediction.
+    To address this limitation, we propose InstMoE, an adaptive expert routing framework for multimodal learning. InstMoE dynamically routes each
+    input to specialized unimodal and cross-modal experts, allowing the model to adapt its information pathways to the characteristics of the input.
+    However, routing can be misled when modality-specific variations obscure task-relevant semantics. Such irrelevant variations may distort routing
+    decisions, causing inputs to be assigned to inappropriate experts. We therefore introduce a Contrastive Semantic Alignment module, which
+    encourages semantically similar inputs to share task-relevant representations while suppressing irrelevant modality-specific variations.
+    Experiments on multimodal sentiment analysis benchmarks demonstrate that InstMoE achieves state-of-the-art performance on CMU-MOSEI and CH-SIMS v2
+    while using substantially fewer parameters than competitive baselines. Further analysis shows that different inputs exhibit distinct expert
+    preferences, demonstrating that InstMoE moves beyond fixed fusion toward adaptive multimodal computation.
+
+### R00982 | 2026 | Unpublished | Lang: n/a
+TI: RoMod: Temporal Routing Modulation via Mixture-of-Experts for Video Anomaly Detection
+AB: Intermediate-layer features from multimodal large language models have shown strong potential for video anomaly detection (VAD), yet the origin of
+    their discriminative power remains unclear. We study this question using sparse mixture-of-experts (MoE) models, whose explicit expert structure
+    and sparse activation make their internal computation easier to inspect. With a fully frozen backbone and no additional training, we find that
+    anomaly-related evidence is concentrated in a small set of experts. These experts recur across layers, spontaneously specialize in different
+    anomaly types, and together form a dynamic routing subnetwork. We further show that the output channels most strongly influenced by these experts
+    are also the hidden dimensions that contain the most anomaly-relevant information. Routing statistics can therefore serve as an internal anomaly
+    cue that complements semantic features.Based on these findings, we propose RoMod, an efficient VAD framework trained with only \(5\%\) of weakly
+    labeled videos. RoMod includes a Routing-Modulated Fusion module, RoMF, and a Routing-aware Temporal Network, RoTN. RoMF uses routing signals to
+    adaptively recalibrate hidden semantic channels. Its design also prevents the routing branch from bypassing semantic features and making
+    predictions on its own. RoTN captures the temporal evolution of anomalies from onset to persistence and termination. Experiments on three
+    benchmarks show that RoMod achieves state-of-the-art performance while running substantially faster than dense backbones of comparable size.
+
+### R00983 | 2026 | Unpublished | Lang: n/a
+TI: Trustworthy Domain-Specific AI for Structured Knowledge Retrieval and Reasoning
+AB: This dissertation presents a scalable architecture for transforming unstructured, domain-specific text into structured knowledge for retrieval and
+    reasoning. It integrates semi-automatic corpus curation, semantic structuring, retrieval, and inference into an interpretable pipeline. The
+    research introduces Binary Bleed, an adapted binary search method that reduces low-rank search complexity for Non-negative Matrix Factorization
+    (NMF), and Hierarchical NMF with automatic latent feature selection (HNMFk), a depth-adaptive topic modeling method that produces interpretable
+    taxonomies guided by subject matter experts. These representations populate a typed Knowledge Graph and a semantically aligned Vector Store
+    containing extracted latent features, synchronized through an event-driven substrate. Tensor-Structured Retrieval-Augmented Generation (T-SRAG)
+    dynamically routes queries across retrieval paths. Contrastive alignment maps document and query embeddings to hierarchical topic structures to
+    improve semantic fidelity and reduce hallucinations. Beyond retrieval, tensor-based link prediction identifies and completes missing links in the
+    Knowledge Graph, supporting inference grounded in citation structure. Applications across cybersecurity, law, materials science, and healthcare
+    demonstrate improvements in retrieval precision, early trend detection, hypothesis generation, and hallucination mitigation. The dissertation
+    provides a deployable, modular foundation for trustworthy, domain-specific AI systems that retrieve and reason over structured knowledge.
+
+### R00984 | 2026 | Unpublished | Lang: n/a
+TI: SLDR: Defending Against Malicious Fine-tuning via Selective Layers Recovery and Dynamic Routing
+AB: Fine-tuning-as-a-service enables users to adapt aligned large language models (LLMs) to specialized tasks, but malicious fine-tuning can erode
+    refusal behavior while preserving task performance on legitimate inputs. We revisit recent layer-wise safety diagnostics and find that safety
+    sensitivity is signed: scaling different layers can strengthen refusal, weaken it, or have little effect. Motivated by this observation, we
+    propose SLDR, a post-fine-tuning defense based on Selective Layers Recovery and Dynamic Routing. SLDR trains a LoRA recovery adapter only on the
+    layers with the maximum and minimum sensitivity scores in the signed spectrum, and uses representation-based dynamic routing inference to activate
+    the adapter only for malicious queries. Across four model architectures, five downstream tasks, and four harmful benchmarks, SLDR substantially
+    reduces harmful outputs while preserving downstream utility. On Llama3.1/SST2, SLDR reduces the average harmful score from 11.54 to 0.08 while
+    maintaining downstream accuracy, and the harmful score remains near zero under poisoning ratios up to 0.9. The code is available at
+    https://github.com/Stardust457/SLDR.
+
+### R00985 | 2026 | Unpublished | Lang: n/a
+TI: Constructing Pareto Frontiers of Optimal Reasoning Termination Methods for Overthinking in Reasoning Models
+AB: Reasoning models can benefit from test-time scaling, but continued reasoning may become ineffective or harmful, a phenomenon termed overthinking.
+    Evaluations against full thinking compare accuracy and token usage but lack references for overthinking severity and strategies' theoretical
+    mitigation potential. To characterize overthinking at the model-task level, we first introduce Step-wise Truncation Probing (STP), repeatedly
+    generating answers from multiple retained prefixes along each fixed sampled reasoning trajectory. Using each trajectory's earliest measured
+    position attaining maximum empirical accuracy as a reference, we define Overthinking Ratio and Accuracy Degradation as the fraction of thinking
+    tokens generated afterward and the accuracy decrease from this reference to full thinking, respectively. Secondly, we then formulate dynamic
+    routing, fixed budgets, and dynamic early exit within a unified framework to quantify the theoretical mitigation potential of different
+    termination strategies. Based on this unified framework, we use the complete STP measurements to construct a token-accuracy Pareto frontier for
+    each strategy under a common normalized thinking-token budget. We further develop OTBench, a reusable benchmark built from the STP process, which
+    produced 70.5B reasoning tokens and the corresponding probing measurements across six models and four benchmark groups.
+
+### R00986 | 2026 | Unpublished | Lang: n/a
+TI: Refine Actions If Needed: Adaptive Action Chunk Refinement for Robot Manipulation
+AB: Computationally lightweight manipulation policies predict executable actions with low inference latency, but prediction errors can limit task
+    success. Iterative generative policies can achieve higher task success rates, but repeated network evaluations increase inference latency.
+    Refining action proposals from computationally lightweight policies can combine these strengths, but the amount of refinement needed varies across
+    states. We introduce RAIN (Refine Actions If Needed), a framework that predicts action errors at different refinement levels to decide whether and
+    how much to refine each executable proposal, before performing any refinement. We train an ensemble to predict these errors by comparing action
+    proposals and their refined versions with expert actions from offline demonstrations, without requiring explicit labels of refinement needs.
+    Calibration balances uncertainty, computation, and temporal consistency. We evaluate RAIN on eight ManiSkill tasks and four real-robot tasks. In
+    simulation, our policy achieves 66.6% success, approaching the best evaluated diffusion-policy success rate with 5.71 times lower policy latency.
+    On the real robot, success increases from 55.0% with Action Chunking with Transformers (ACT) to 72.5%, with comparable average successful
+    completion time. Matched controls show that dynamic routing maintains the strongest observed fixed-refinement success level with 26.6% fewer
+    refiner evaluations. Project page: https://rain-policy.github.io/.
+
+### R00987 | 2026 | Unpublished | Lang: n/a
+TI: CARRS: A Constraint-Aware, Real-Time Routing System for Emergency Vehicles in Urban Environments
+AB: Emergency vehicles such as police vehicles, fire engines, and ambulances require a stable and efficient route optimization to reach life-critical
+    events in the shortest times possible. However, the dynamic nature of urban traffic makes this ideal scenario much more challenging, causing
+    critical life-threatening delays. Traditional civilian navigation systems cannot account for real-time traffic changes alongside vehicle-specific
+    constraints, creating inadequate routing scenarios. This research presents the Constraint-Aware Real-Time Routing System (CARRS), a unified
+    software architecture tailored for emergency coordination. The CARRS architecture is engineered to fuse together classical pathfinding algorithms
+    such as A*, Dijkstra, and Bidirectional A*, with Constraint Satisfaction Problem methodologies. The Design Science Research Methodology is the
+    research framework, and prototyping is the iterative process. The artifact was empirically evaluated using OpenStreetMap data for major
+    metropolitan road networks, combined with simulated dynamic traffic scenarios. Performance metrics focused on route optimality, constraint
+    adherence, rerouting responsiveness, and the potential for future system scalability. Findings revealed the system's capability to generate
+    optimal routes for operationally relevant subgraphs in under 35 seconds, with incremental rerouting responsiveness below 20 seconds. Furthermore,
+    the system achieved more than 90% adherence to vehicle-specific constraints, making the CARRS architecture viable for real-time dynamic routing
+    requirements. This study delivers a routing platform that bridges artificial intelligence-driven optimization with software engineering
+    operational compliance, presenting a practical transformative step toward adaptive emergency vehicle coordination in dynamic urban environments.
+
+### R00988 | 2026 | Unpublished | Lang: n/a
+TI: Text-Anchored Modality Experts with Uncertainty-Guided Routing for Multimodal Sentiment Analysis
+AB: Multimodal sentiment analysis (MSA) aims to understand user-generated videos by integrating multiple modalities. Existing methods often treat
+    modalities as symmetric, overlooking the fact that language provides a dominant semantic prior while nonverbal signals are complementary and
+    noise-prone. To address this, we propose a Text-Anchored Modality Experts with Uncertainty-Guided Routing, termed TAME, that reformulates MSA as
+    an uncertainty-guided refinement paradigm, where the language prior is calibrated and enhanced by selectively trusted nonverbal evidence.
+    Specifically, TAME adopts an asymmetric Mixture-of-Modality-Experts framework, in which textual features act as a fixed and always-activated
+    shared expert, while audio-textual and video-textual cross-modal branches serve as dynamically routed auxiliary experts. Furthermore, we introduce
+    lightweight Prophet Heads to quantify the sample-level predictive uncertainty of each individual modality, and this uncertainty metric is further
+    incorporated into the modality router to realize reliability-aware expert aggregation and fusion. Experiments on CMU-MOSI, CMU-MOSEI, and CH-SIMS
+    datasets demonstrate that TAME achieves state-of-the-art performance on the majority of metrics while reducing parameter count by up to 78.7% and
+    FLOPs by up to 41.2% over the mixture-of-expert baseline.
+
+### R00989 | 2026 | Unpublished | Lang: n/a
+TI: CertMoE: Robustness Certification for Mixture-of-Experts LLMs via Routing-Aware Smoothing
+AB: Provable robustness is a cornerstone of trustworthy machine learning, aiming to guarantee model predictions under adversarial perturbations.
+    Existing certification frameworks, inspired by abstract interpretation or symbolic execution, typically assume a fixed computation graph, where
+    input perturbations or variations affect only model outputs but not the underlying execution path. This assumption, however, is violated in
+    Mixture-of-Experts (MoE) Large Language Models (LLMs), whose input-dependent routing induces discrete and dynamic execution paths. Crucially, this
+    dynamic computation changes the certified object from a single fixed function to a composition of input-dependent sub-functions, leading to
+    unreliable certification guarantees. This paper presents \textsc{CertMoE}, the first routing-aware robustness certification framework for MoE
+    LLMs, which explicitly accounts for input-induced routing dynamics in certification. Specifically, we introduce a relaxed routing-containment
+    criterion, which certifies that perturbed Top-$K$ routing is contained within a larger certified expert pool. Based on this guarantee,
+    \textsc{CertMoE} then constructs the corresponding induced sub-network and certifies its prediction consistency. This hierarchical certification
+    procedure yields a joint probabilistic guarantee over routing containment and sub-network robustness, providing sufficient conditions under which
+    the original prediction remains invariant. Extensive experiments across recent MoE LLMs demonstrate that dynamic routing makes certificates issued
+    by existing methods frequently violated, while \textsc{CertMoE} reduces the empirical violation rate with routing-aware guarantees, e.g., from
+    more than $30\%$ to $0$, yielding certificates that more faithfully reflect the robustness of MoE models.
+
+### R00990 | 2026 | Unpublished | Lang: n/a
+TI: FocusVLA: Future-Intent Guided Dynamic View Routing for Vision-Language-Action Models
+AB: Vision-language-action (VLA) models have become an important paradigm for robotic manipulation by unifying visual perception, language
+    understanding, and action generation. Since reliable manipulation requires sufficient observation of objects, end-effectors, and their spatial
+    relationships, multi-view inputs are widely used to provide complementary spatial information. However, our experiments show that existing VLA
+    models do not fully exploit such multi-view complementarity. The policy tends to persistently rely on the wrist view, lacking the ability to
+    dynamically adjust global-local view dependency across manipulation stages, which limits stage adaptability and robustness. To address this issue,
+    we propose FocusVLA, a stage-aware multi-view routing framework. FocusVLA predicts future interaction intent from historical actions and uses it
+    to guide dynamic view routing during action generation. By adaptively coordinating global and local observations across different task stages,
+    FocusVLA improves multi-view utilization. On RoboTwin 2.0, FocusVLA improves the average success rate over the strongest baseline $π_{0.5}$ by
+    10.10 pp. In real-world evaluation, FocusVLA improves the success rate from 71.7\% to 85.0\%, achieving a 13.3\% gain over $π_{0.5}$. Moreover,
+    the intent prediction and dynamic routing modules of FocusVLA can be integrated into existing VLA frameworks without modifying their core
+    architectures.
+
+### R00991 | 2026 | Unpublished | Lang: n/a
+TI: Beyond Causal Masks: Auditing and Localizing Hidden Future-Token Leakage in Adaptive Sequence Models
+AB: Hidden future-token leakage can create false architectural gains: an autoregressive model may appear substantially better under teacher-forced
+    evaluation while its free-running generation deteriorates. We investigate this failure in an adaptive residual-routing decoder whose
+    sequence-level routing summary exposes prefix positions to future tokens despite a correct causal attention mask. An anomalous 24-layer checkpoint
+    reduces validation loss from the baseline's 3.5958 to 1.4259, yet it fails a prefix-invariance audit and has substantially higher reference-model
+    perplexity during generation. Layer-wise diagnostics and implementation inspection trace the violation to a full-sequence summary broadcast
+    through the dynamic routing-query path. Two independently trained 12-layer causal repairs eliminate detectable leakage and return validation loss
+    and reference perplexity to the control scale, removing the large apparent advantage. As diagnostic tools, we use the established
+    prefix-invariance contract, maximum prefix-output discrepancy (LeakScore), complementary behavioral metrics, and layer-wise profiles. Supporting
+    experiments cover six synthetic implementation pairs spanning five module families, clean pretrained controls, controlled fault injection, and
+    cache consistency across numerical precisions. These results illustrate how hidden future-token access can produce misleading claims of
+    architectural progress and why lower teacher-forced loss should be interpreted together with whole-model causal checks and free-running
+    evaluation.
+
+### R00992 | 2026 | Unpublished | Lang: n/a
+TI: SkillQR: Agentic Skill Discovery for Reason-Intensive Query Rewriting
+AB: Dense retrievers provide grounded evidence that mitigates hallucinations in outputs from Large Language Models (LLMs). Real-world queries are
+    often verbose, ambiguously framed, or require multi-step reasoning, introducing irrelevant details that weaken semantic matching for dense
+    retrievers. Query rewriting is a widely adopted pre-retrieval technique that leverages LLMs to reformulate queries and bridge the semantic gap
+    between such queries and the retrieval target. Existing rewriting approaches either rely on expensive proprietary models, substantial training
+    data, or iterative retrieval and rewriting, while largely applying a uniform rewriting strategy regardless of the retrieval corpus. We observe
+    that effective query rewriting instructions are not universal: the optimal strategy depends on the retrieval target, rather than the model alone.
+    We introduce SkillQR, a query rewriting framework that automatically discovers reasoning strategy sets from the retrieval target and dynamically
+    routes a query to the appropriate rewriting strategy at inference time. Without relying on training data, SkillQR achieves competitive performance
+    compared to fine-tuned rewriting models on the BRIGHT and R2MED benchmarks, while also providing lower inference latency than iterative rewriting
+    approaches.
+
+### R00993 | 2026 | Unpublished | Lang: n/a
+TI: CoPE-CGL: Community-aware Prototype Extraction for Replay-Free Continual Graph Learning
+AB: Continual graph learning (CGL) maintains models as graphs evolve without retraining from scratch, while mitigating catastrophic forgetting.
+    Existing methods typically target either transductive or inductive settings and often store past subgraphs or require task identifiers at
+    inference. We propose Community-aware Prototype Extraction for Continual Graph Learning (CoPE-CGL), a replay-free framework that uses a
+    parameter-free structural prior, precomputed by multi-hop Laplacian smoothing, to anchor learning, memory, and inference. CoPE-CGL combines
+    topology-infused bottleneck adaptation, community-level prototypes, and dynamic routing by majority vote over node-to-prototype matches. The
+    default protocol assumes each test graph comes from one learned task; a node-level variant handles mixed-task graphs. Each task adds at most a
+    constant amount of storage, with no past graph data retained. At equal storage and without task identifiers, CoPE-CGL matches the strongest replay
+    baseline even when it receives true task identifiers: average performance (AP) is 95.17% and 95.72% versus 94.28% and 95.82% on Arxiv and
+    CoraFull, respectively, with 5.9-14.0 times faster runtime and zero forgetting. Across four transductive and three inductive benchmarks and mixed
+    streams, CoPE-CGL exceeds the second-best of up to eleven baselines by up to 1.41, 6.32, and 9.33 AP percentage points, respectively. It runs
+    1.3-7.9 times faster end-to-end than the most accurate competitor on each benchmark and scales to the largest benchmark graph. On graphs mixing
+    two tasks, its node-level variant achieves the best AP among CGL methods. The design targets homophilic graphs with community structure.
+
+### R00994 | 2026 | Unpublished | Lang: n/a
+TI: Multi-Objective Reinforcement Learning Using Routed Ensembles and Trajectory Attribution
+AB: Multi-objective reinforcement learning is a fundamental problem for modern AI, with applications spanning post-training, reasoning models, and
+    robotic control. A central challenge is to learn policies that balance competing objectives, such as helpfulness versus honesty in safety and
+    alignment, or speed versus energy in robotics. The optimal policy can vary sharply with objective-weighting combinations, and the extent of this
+    variation depends crucially on the degree of conflict among objectives, making per-preference policy learning sample-inefficient. In this paper,
+    we introduce objective-conflict coefficients and derive near-optimal regret bounds for online settings using this measure, thereby quantifying the
+    impact of misalignment on learning efficiency. Then, we design routed ensemble policy learning, an algorithm that maintains a small set of basis
+    policies and dynamically routes trajectories to the policy with the highest potential reward. Finally, we consider trajectory selection as another
+    approach to mitigate objective conflict, and design a kernel surrogate trajectory attribution algorithm that estimates how feedback signals from a
+    set of trajectories influence policy learning on other trajectories. The kernel can capture nonlinear interactions such as synergy and antagonism
+    between trajectories. We evaluate our approach across diverse environments and benchmarks: routed ensembles improve average performance by 4.3%
+    over baselines for online environments from Meta-World and MO-Gymnasium, and kernel surrogate attribution improves correlation with leave-one-out
+    analysis over existing baselines by 50%. When applied to trajectory selection, kernel-based attribution yields a 27% improvement in reward over
+    baseline attribution methods.
+
+### R00995 | 2026 | Unpublished | Lang: n/a
+TI: An Optimal Seed Reveals the Dynamical Route to Spontaneous Splitting of Turbulent Puffs
+AB: The localized turbulence in pipe flow, known as puffs, is sustained by their proliferation. This process is crucial to the subcritical
+    laminar-turbulent transition, a century-old fundamental problem related to a wide range of natural and engineered systems. Here, we leverage the
+    nonlinear nonmodal analysis of a reduced-order model to capture the full Navier-Stokes dynamics of the splitting process: from the splitting seed
+    through the edge state to successful splitting, even when the pre-edge evolution is obscured by the puff's intrinsic chaotic fluctuations.
+    Moreover, the optimized evolution provides a splitting-progress coordinate to frame a phase-space representation of the proliferation, resolving
+    the temporal desynchronization among chaotic realizations and thereby enabling dynamically aligned ensemble averaging to uncover the underlying
+    splitting dynamics. The splitting seed is characterized by a strong velocity inflection, and its energy threshold exhibits a power-law scaling
+    with the Reynolds number, giving the optimal solution direct physical consistency in spontaneous puff splitting.
+
+### R00996 | 2026 | Unpublished | Lang: n/a
+TI: VEvo-Harness: Causally-Guarded Self-Evolving Harness for Agentic Image Generation
+AB: The central bottleneck in visual generation and editing has migrated from achieving pixel-level fidelity to satisfying densely constrained user
+    specifications through increasingly agentic workflows. Prevailing agentic generation pipelines remain shallow generate-verify-rewrite loops
+    treating VLM judgments as coarse visual feedback, either discarding repair experience or admitting ungated updates that poison skill library. With
+    memorize and govern periods left open, they degrade into ungoverned iterators of repeated trial-and-error rather than continual self-evolving
+    harness. Towards this issue, we present \textbf{VEvo-Harness}, the first causally-guarded continual self-evolving harness system for agentic
+    visual generation. VEvo-Harness introduces four coupled innovations: (1) \textit{a visual traceback} that densifies sparse judgments into
+    root-cause attributions with a hierarchical verification tree; (2) \textit{a visual continual governance} that admits only causally valid skill
+    patches through counterfactual dual-arm image generation replay; (3) \textit{a lifecycle-managed harness state} that hierarchically distills
+    root-cause-anchored episodes across working, experience, and pattern tiers into a persistent skill library of routable and causally verified
+    capabilities; (4) \textit{a heterogeneous sandbox policy} that orchestrates a diverse action space of repair primitives, dynamically routing
+    cost-aware interventions based on root causes to select the most effective strategy. VEvo-Harness surpasses state-of-the-art agentic methods and
+    rivals proprietary generators (\textit{e.g.}, GPT-Image, Nano-Pro) while maintaining the continual harness evolution and generalization.
+
+### R00997 | 2026 | Unpublished | Lang: n/a
+TI: Turing LLM Post-Training: Calibrated Distillation and Efficient Dynamic-MoE Execution
+AB: We study post-training for dynamically routed mixture-of-experts (MoE) models, focusing on integrating independently optimized specialists while
+    keeping consolidation efficient. Our approach combines calibrated multi-teacher on-policy distillation (C-MOPD), which matches each selected
+    teacher on a local Top-$K$ support with teacher-wise loss normalization and clipping, with an execution path that uses post-capacity bounded-width
+    dispatch, final-route replay, and asynchronous rollout--training overlap. On Turing-20B-A2B, the selected model achieves a four-domain normalized
+    integration score of 0.9988 and retains at least 90.16\% of the measured specialist gain in every domain. At matched $K=32$, the full calibration
+    objective scores 0.9962, compared with 0.9724 without calibration and 0.9834 without clipping. At a matched 8K response cap, the model exceeds
+    both shared SFT and Qwen3-8B on all four reasoning-enabled mathematics and code benchmarks (unweighted mean: 85.92, versus 80.33 for Qwen3-8B and
+    74.21 for SFT), and improves over SFT on ten of twelve broader evaluation metrics. In a PPU-based profile, the combined execution configuration
+    reduces consolidation step time from 398.7 to 139.3 seconds, an observed 2.86$\times$ speedup over serial execution. These results demonstrate
+    strong specialist integration alongside more efficient consolidation, while reflecting the complete training and execution framework rather than
+    any single component.
+
+### R00998 | 2026 | Unpublished | Lang: n/a
+TI: Ordered Chaos: Towards Adaptive Multipath Load Balancing with Precise Fast Loss Detection
+AB: Load balancing in best-effort datacenter fabrics faces a tradeoff. Order-preserving schemes such as Equal-Cost Multipath (ECMP) retain loss
+    semantics but use path diversity coarsely, while packet spraying balances load well but removes the ordering signals needed for fast, precise loss
+    detection. We present Ordered Chaos, an end-host design that preserves enough structure for reliable loss detection without giving up fine-grained
+    multipath routing. Reactive Subflow Spraying (RSS) divides each flow into ordered, dynamically routed subflows. Precise Fast Loss Detection (PFLD)
+    combines this ordering with probes to distinguish reordering from congestion, corruption, tail, and retransmission losses within one RTT. Across
+    simulations, AI and HPC workloads, and a DPU prototype, RSS+PFLD improves tail flow completion time by up to $3\times$, eliminates up to 99% of
+    timeout-based recoveries, and accelerates collective and training communication by up to 35%.
+
+### R00999 | 2026 | Unpublished | Lang: n/a
+TI: PRISM-Net: Dynamic Routing Network with VLM-Guided Disentangled Attribute Distillation for Explainable Fine-Grained Product Retrieval
+AB: Fine-grained visual product retrieval in large-scale e-commerce multimedia systems demands discriminative representations capable of
+    simultaneously resolving macro-level category semantics and micro-level visual attributes such as structural contour (line) and chromatic
+    appearance (color). However, conventional backbones including convolutional neural networks (CNNs) and vision Transformers (ViTs) inherently
+    suffer from feature entanglement and shortcut learning. To learn the micro-level visual attributes without costly manual attribute annotations, we
+    propose phase-routed interpretable semantic mixture-of-experts network (PRISM-Net), an explainable multi-expert architecture that disentangles
+    holistic visual features into disentangled line and color expert pathways governed by a conditional meta-router. In phase 1, we introduce an
+    external VLM-Guided sigmoid semantic distillation mechanism with gradient-detached routing gates, utilizing zero-shot text prompts from SigLIP to
+    supervise specialized structural and chromatic experts. In phase 2, the disentangled expert embeddings are adaptively fused with macro base
+    features via a learned meta-router gate to calibrate category boundaries. Extensive 5-fold cross-validation across 275,454 e-commerce images (18
+    categories) and full-scale retrieval benchmarks (55,091 queries against a 220,363-image gallery) across SwinV2, ConvNeXt-V2, and DINOv3
+    demonstrate substantial gains. On SwinV2, PRISM-Net boosts full-fold product mAP@10 from 80.98% to 83.90% (+2.92%), line mAP@10 by +5.74%, and
+    color mAP@10 by +9.12%. Furthermore, unsupervised distribution analysis of the meta-router gate reveals that both ViT and CNN backbones emergently
+    allocate up to 6.8x higher structural line weights to rigid appliances and hardware while dedicating >96% chromatic weight to clothing.
+
+### R01000 | 2026 | Unpublished | Lang: n/a
+TI: Near-extremal critical dynamics driven by a phantom field in Einstein-Maxwell-scalar theory
+AB: We investigate the fully nonlinear dynamics of Einstein-Maxwell-scalar black holes in the low-mass, near-extremal region of the solution space,
+    which is difficult to access with conventional positive-energy perturbations. An independent phantom field is introduced as a controllable
+    negative-energy channel, and its initial amplitude is varied while the remaining parameters of the initial data are held fixed. The phantom
+    contribution is concentrated during the early-time infall and reduces the quasi-local mass in the black-hole region at fixed electric charge,
+    thereby allowing the evolution to approach near-extremal configurations. Near a critical amplitude $p_\ast$, evolutions on both sides of the
+    threshold enter the same long-lived scalarized intermediate stage before separating toward either a near-extremal Reissner-Nordstrom black hole or
+    a nonextremal hairy black hole. The residence time near this intermediate stage obeys the logarithmic scaling law of Type I critical behavior, and
+    the growth rate extracted from the departure is consistent with the inverse lifetime coefficient. The intermediate stage is characterized by a
+    small horizon surface gravity and finite horizon curvature, with no curvature blow-up resolved at the horizon during the simulated interval. These
+    results demonstrate that phantom-assisted negative-energy transport provides a dynamical route into the near-extremal sector of the EMS solution
+    space and reveals a threshold-mediated transition between bald and hairy black-hole end states.
+
+=== END OF BATCH b020 (50 records) ===

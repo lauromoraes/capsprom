@@ -1,0 +1,677 @@
+BATCH b050 -- 50 records: R02437 .. R02486
+
+### R02437 | 2025 | Journal article | Lang: n/a
+TI: LOCAS: multilabel mRNA localization with supervised contrastive learning.
+AB: The subcellular localization of messenger RNAs (mRNAs) plays a crucial role in gene regulation, ensuring precise spatial and temporal control of
+    protein synthesis. Traditional computational approaches for mRNA localization have primarily relied on single-label classification models, which
+    fail to capture the inherent multi-label nature of mRNA localization. Recent advancements have introduced deep learning-based multi-label
+    prediction frameworks; however, existing methods often lack an effective way to model the relationships between multiple localizations. In this
+    paper, we propose Localization with Supervised Contrastive Learning (LOCAS), a novel approach for multi-label mRNA subcellular localization
+    prediction. LOCAS integrates an RNA language model (RiNALMo) to generate high-quality sequence embeddings and employs supervised contrastive
+    learning (SCL) to refine the embedding space, ensuring biologically meaningful clustering of RNA sequences. To handle overlapping labels, we
+    introduce an overlap-threshold-based similarity measure during contrastive training. Finally, we leverage an ML-Decoder, which utilizes a
+    cross-attention mechanism to enhance multi-label classification performance. We evaluate LOCAS on two benchmark datasets, RNALocate and RNALocate
+    V2.0, demonstrating state-of-the-art performance across all evaluation metrics. Extensive ablation studies validate the effectiveness of our
+    approach, highlighting the contributions of contrastive learning and ML-decoder in improving multi-label classification. Our results suggest that
+    integrating RNA sequence representation learning with SCL offers a powerful and scalable solution for mRNA localization prediction.
+
+### R02438 | 2022 | Journal article | Lang: n/a
+TI: Generative Adversarial Networks for Creating Synthetic Nucleic Acid Sequences of Cat Genome.
+AB: Nucleic acids are the basic units of deoxyribonucleic acid (DNA) sequencing. Every organism demonstrates different DNA sequences with specific
+    nucleotides. It reveals the genetic information carried by a particular DNA segment. Nucleic acid sequencing expresses the evolutionary changes
+    among organisms and revolutionizes disease diagnosis in animals. This paper proposes a generative adversarial networks (GAN) model to create
+    synthetic nucleic acid sequences of the cat genome tuned to exhibit specific desired properties. We obtained the raw sequence data from Illumina
+    next generation sequencing. Various data preprocessing steps were performed using Cutadapt and DADA2 tools. The processed data were fed to the GAN
+    model that was designed following the architecture of Wasserstein GAN with gradient penalty (WGAN-GP). We introduced a predictor and an evaluator
+    in our proposed GAN model to tune the synthetic sequences to acquire certain realistic properties. The predictor was built for extracting samples
+    with a promoter sequence, and the evaluator was built for filtering samples that scored high for motif-matching. The filtered samples were then
+    passed to the discriminator. We evaluated our model based on multiple metrics and demonstrated outputs for latent interpolation, latent
+    complementation, and motif-matching. Evaluation results showed our proposed GAN model achieved 93.7% correlation with the original data and
+    produced significant outcomes as compared to existing models for sequence generation.
+
+### R02439 | 2024 | Journal article | Lang: n/a
+TI: Diffusion-Based Generative Network for de Novo Synthetic Promoter Design.
+AB: Computer-aided promoter design is a major development trend in synthetic promoter engineering. Various deep learning models have been used to
+    evaluate or screen synthetic promoters, but there have been few works on de novo promoter design. To explore the potential ability of generative
+    models in promoter design, we established a diffusion-based generative model for promoter design in <i>Escherichia coli</i>. The model was
+    completely driven by sequence data and could study the essential characteristics of natural promoters, thus generating synthetic promoters similar
+    to natural promoters in structure and component. We also improved the calculation method of FID indicator, using a convolution layer to extract
+    the feature matrix of the promoter sequence instead. As a result, we got an FID equal to 1.37, which meant synthetic promoters have a distribution
+    similar to that of natural ones. Our work provides a fresh approach to de novo promoter design, indicating that a completely data-driven
+    generative model is feasible for promoter design.
+
+### R02440 | 2025 | Unpublished | Lang: n/a
+TI: Uncovering the Genomic Manifold via Scalable Learning from the Global Microbiome
+AB: <h4>ABSTRACT</h4>  Functional genomic sequences occupy an infinitesimal fraction of the astronomically large DNA sequence space, implying that
+    evolution explores a low-dimensional manifold shaped by universal biochemical and evolutionary constraints. To investigate this underexplored
+    Genomic Manifold Hypothesis using scalable, data-driven evidence, we developed  GenomeOcean , a 4-billion-parameter generative model trained on
+    219 TB of diverse, co-assembled global environmental metagenomic data using an optimized transformer. The model captures both universal
+    phylogenetic syntax and protein-coding fidelity. Furthermore, we validate the embeddings’ intrinsic low dimensionality. Crucially, comparisons
+    with the independently trained Evo 2 model demonstrate a strong linear correspondence between their embedding spaces and convergent generative
+    behaviors. These results suggest that the genomic manifold represents a fundamental biological principle, offering a unified framework for
+    understanding evolutionary constraints and guiding synthetic biology.
+
+### R02441 | 2026 | Unpublished | Lang: n/a
+TI: SpatialJEPA: Graph-context distillation enables spatially grounded single-cell representations across molecular assays
+AB: Spatial multiomics links chromatin, transcriptomic, and metabolic states to tissue organization, but large single-cell atlases typically lack
+    spatial coordinates and matched metabolite measurements. We introduce SpatialJEPA, a framework inspired by joint-embedding predictive
+    architectures that distills tissue-neighborhood context into molecular representations usable without coordinates. A teacher receives spatial
+    multiomic profiles and their neighborhood graph, whereas a student predicts its latent representations from the same profiles with neighborhood
+    connections masked. With MultiGATE for spatial RNA–ATAC integration, the student preserves cross-modal matching and spatially organized programs.
+    Applied without retraining to independent dissociated 10x Multiome nuclei, it supports more consistent spatial-reference placement of paired RNA
+    and ATAC profiles than non-spatial baselines. Extending SpatialJEPA to a graph-augmented SpatialMETA backbone for spatial transcriptome–metabolome
+    data, the student preserves broad tissue organization in sections from held-out mice. A source-defined dopamine-associated component transfers to
+    RNA–ATAC targets lacking measured metabolites, recovering a concordant striatal transcriptional program and chromatin weights enriched for D2
+    medium spiny neuron regulatory elements. Finally, we apply a model trained on human spatial RNA–MSI data to 714,534 caudate-head nuclei from 42
+    donors in the Seattle Alzheimer’s Disease Brain Cell Atlas. A component with dopamine among its strongest inferred metabolite weights
+    distinguishes medium spiny neurons from oligodendrocytes, consistent with caudate gray–white organization in Xenium tissue. By using spatial
+    multiomics as supervision rather than only as a mapping reference, SpatialJEPA carries tissue context into representations of atlas-scale
+    dissociated cells, a step toward spatially grounded multimodal models of cellular state.
+
+### R02442 | 2024 | Journal article | Lang: n/a
+TI: De novo prediction of RNA 3D structures with deep generative models.
+AB: We present a Deep Learning approach to predict 3D folding structures of RNAs from their nucleic acid sequence. Our approach combines an
+    autoregressive Deep Generative Model, Monte Carlo Tree Search, and a score model to find and rank the most likely folding structures for a given
+    RNA sequence. We show that RNA de novo structure prediction by deep learning is possible at atom resolution, despite the low number of
+    experimentally measured structures that can be used for training. We confirm the predictive power of our approach by achieving competitive results
+    in a retrospective evaluation of the RNA-Puzzles prediction challenges, without using structural contact information from multiple sequence
+    alignments or additional data from chemical probing experiments. Blind predictions for recent RNA-Puzzle challenges under the name "Dfold" further
+    support the competitive performance of our approach.
+
+### R02443 | 2025 | Journal article | Lang: n/a
+TI: CRISPRa-mediated disentanglement of the Dux-MERVL axis in the 2C-like state, totipotency, and cell death.
+AB: Transposable elements (TEs) are powerful cis-regulatory drivers of gene expression, particularly during early development when many TEs become
+    de-repressed. MERVL elements are transiently up-regulated in mouse totipotent two-cell (2C) embryos during major zygotic genome activation (ZGA)
+    and 2C-like cells in vitro. One of the most powerful activators of MERVL is the pioneer transcription factor, Dux. However, apparent differences
+    lie in the requirement for Dux versus MERVL activation in embryos. Moreover, sustained Dux activation causes cell toxicity, which may or may not
+    be linked to MERVL. Using a CRISPR activation system, we unpick the relative role of Dux and MERVL in ZGA, totipotent-like characteristics, and
+    cell toxicity. We find that MERVL activation drives a portion of the Dux-dependent transcriptome, sufficient for expanded fate potential, but not
+    other totipotency features. Conversely, Dux-induced pathology is independent of MERVL activation and involves the proapoptotic factor, Noxa. Our
+    study highlights the complexity of the Dux-MERVL transcriptional network and uncovers a previously unknown player in Dux-driven pathology.
+
+### R02444 | 2025 | Unpublished | Lang: n/a
+TI: Genomic Perception Fusion: A Lightweight, Interpretable Kernel for Protein Functional Tuning
+AB: Protein design has been transformed by deep generative models—but at the cost of interpretability, accessibility, and integration with sparse
+    experimental feedback. Here, we introduce  Genomic Perception Fusion (GPF) , a biologically inspired algorithm that treats DNA not as inert code,
+    but as a linear signal awaiting perceptual reconstruction. GPF transforms nucleotide sequences—augmented with non-coding regulatory context—into a
+    high-order functional representation that predicts stability, solubility, and expression. Built from physicochemical first principles and
+    literature-derived parameters, GPF runs on a laptop in under a second, yet accurately forecasts the effects of surface mutations in green
+    fluorescent protein (GFP). Validated against computational benchmarks, GPF offers a frugal, transparent alternative to black-box design for rapid
+    protein engineering.
+
+### R02445 | 2026 | Journal article | Lang: n/a
+TI: Pocket contrastive learning and conformation fusion for robust structure-conditioned 3D molecular generation under receptor conformational
+    variation.
+AB: <h4>Motivation</h4>Pocket-conditioned molecular generation incorporates the three-dimensional (3D) geometry and chemical environment of protein
+    binding sites into molecular design. However, receptor conformational variation can introduce distribution shifts between training and inference,
+    particularly under cross-docking conditions. Existing approaches often do not fully exploit the correspondence between related receptor
+    conformations during training.<h4>Results</h4>We propose a structure-conditioned 3D molecular generation framework that combines pocket-level
+    contrastive learning with reference-conformation feature fusion. Built on a stepwise constructive generative model, these training-stage
+    components encourage stable pocket representations across related conformations while preserving single-pocket inference without requiring a
+    reference conformation. Evaluation on CrossDocked2020 and three external datasets, ASB-E, DUD-E, and APObind, demonstrates improvements in
+    generation success, structural validity, and docking-related performance, particularly under cross-dock evaluation. These results support improved
+    robustness of pocket-conditioned molecular generation under receptor conformational variation.<h4>Availability and implementation</h4>The source
+    code and reproduction instructions are available at https://github.com/LHHHHuan/MTMGen. Pretrained models and an archival code snapshot are
+    available at https://doi.org/10.5281/zenodo.21944857.
+
+### R02446 | 2024 | Journal article | Lang: n/a
+TI: REDalign: accurate RNA structural alignment using residual encoder-decoder network.
+AB: <h4>Background</h4>RNA secondary structural alignment serves as a foundational procedure in identifying conserved structural motifs among RNA
+    sequences, crucially advancing our understanding of novel RNAs via comparative genomic analysis. While various computational strategies for RNA
+    structural alignment exist, they often come with high computational complexity. Specifically, when addressing a set of RNAs with unknown
+    structures, the task of simultaneously predicting their consensus secondary structure and determining the optimal sequence alignment requires an
+    overwhelming computational effort of O ( L 6 )  for each RNA pair. Such an extremely high computational complexity makes these methods impractical
+    for large-scale analysis despite their accurate alignment capabilities.<h4>Results</h4>In this paper, we introduce REDalign, an innovative
+    approach based on deep learning for RNA secondary structural alignment. By utilizing a residual encoder-decoder network, REDalign can efficiently
+    capture consensus structures and optimize structural alignments. In this learning model, the encoder network leverages a hierarchical pyramid to
+    assimilate high-level structural features. Concurrently, the decoder network, enhanced with residual skip connections, integrates multi-level
+    encoded features to learn detailed feature hierarchies with fewer parameter sets. REDalign significantly reduces computational complexity compared
+    to Sankoff-style algorithms and effectively handles non-nested structures, including pseudoknots, which are challenging for traditional alignment
+    methods. Extensive evaluations demonstrate that REDalign provides superior accuracy and substantial computational
+    efficiency.<h4>Conclusion</h4>REDalign presents a significant advancement in RNA secondary structural alignment, balancing high alignment accuracy
+    with lower computational demands. Its ability to handle complex RNA structures, including pseudoknots, makes it an effective tool for large-scale
+    RNA analysis, with potential implications for accelerating discoveries in RNA research and comparative genomics.
+
+### R02447 | 2026 | Journal article | Lang: n/a
+TI: D-Flow: Multimodal Flow Matching for D-Peptide Design.
+AB: Proteins are crucial to biological processes, and therapeutic peptides are emerging as promising pharmaceutical agents. Among these, D-peptides
+    are resistant to proteolysis, exhibit greater in vivo stability, and are easier to synthesize. Despite advances in deep learning for peptide
+    discovery, the scarcity of natural D-protein data limits the transfer of existing generative models to the D-peptide chemical space. We propose
+    D-Flow, a full-atom flow-based framework for de novo D-peptide design. Conditioned on receptor binding, D-Flow uses structural representations
+    incorporating backbone frames, side-chain angles, and discrete amino acid types. A mirror-image algorithm is implemented to address the lack of
+    training data for D-proteins by converting the chirality of L-receptors. Furthermore, we enhance D-Flow's capacity by integrating protein language
+    models (PLMs) with structural awareness through a lightweight structural adapter that injects structural representations into PLM embeddings. This
+    enables D-Flow to learn conformational priors in the D-peptide chemical space and to accommodate the chiral selectivity of binding sites, thereby
+    mitigating the scarcity of D-peptide data. A two-stage training pipeline and a control toolkit enable D-Flow to transition from general protein
+    design to targeted binder design while preserving pre-training knowledge. Results on the PepMerge benchmark show D-Flow's effectiveness.
+    D-peptides generated by D-Flow align more closely with native sequences and structures, with sequence identity improving by 10.2% over the best
+    baseline and the top affinity score reaching 24.31%. Overall, D-Flow shows potential for D-peptide design, facilitating the development of
+    bioorthogonal and stable molecular tools and diagnostics.
+
+### R02448 | 2026 | Journal article | Lang: n/a
+TI: GRaSP: multi-relation gene regulatory network inference from single-cell multi-omics without experimental edge supervision.
+AB: Reconstructing gene regulatory networks from single-cell expression and chromatin accessibility requires linking transcription factors (TFs),
+    regulatory elements (REs), and target genes (TGs) despite sparse experimental evidence. We introduce GRaSP, a framework that infers TF-RE, RE-TG,
+    and TF-TG associations without experimentally validated regulatory-edge supervision. Motif-supported TF-RE pairs and RE-TG pairs within 1 Mb of a
+    transcription start site define the sparse candidate space in which GRaSP estimates context-dependent association strength. Two predictive
+    branches learn complementary expression mappings through shared chromatin representations, and a relation-specific decoder combines
+    rank-normalized attributions and latent interactions. Evaluation spans paired PBMC, K562, and A549 measurements and independently sampled BMMC
+    modalities connected by shared cell-type labels. GRaSP achieves mean relation-level AUROCs of 0.792 in K562 and 0.756 in A549 and wins 162 of 213
+    prespecified dataset-relation-TF tasks against the original prespecified comparators. Distance-stratified evaluation supports RE-TG ranking beyond
+    genomic proximity: in the 500-1000 kb K562 bin, the full-universe AUPR Ratio is 3.21 for GRaSP, 1.51 for controlled SMOGT, and 0.82 for inverse
+    distance. Additional comparisons with scTFBridge retain higher GRaSP population-level AUROC. Self-input masking, fixed-checkpoint fusion, and
+    sample-size-matched temporal controls characterize the contributions and limits of the predictive design. GRaSP provides a framework for
+    prioritizing multi-layer regulatory hypotheses when context-matched experimental regulatory graphs are limited.
+
+### R02449 | 2026 | Unpublished | Lang: n/a
+TI: Zero-Shot Generation of Protein Conformational Ensembles Through AlphaFold Latent Flooding
+AB: <title>Abstract</title>  <p>Despite transformative advances in protein structure prediction, generating conformational ensembles directly from
+    sequence in an efficient and accessible manner remains a central challenge. We introduce a heuristic importance sampling framework for the
+    zero-shot prediction of functionally relevant, conformationally diverse structures, bypassing the need for extensive physics-based modeling or
+    prior domain knowledge. Guided by an analysis of massive activations in AlphaFold (AF), we develop a latent flooding algorithm that enables
+    adversarial exploration of the latent space while preserving local geometric integrity. We show that the AF latent flooding (AFLF) method robustly
+    recovers experimental structural fluctuations, captures function-relevant conformational states, and reveals cryptic binding sites across diverse
+    protein systems. These results suggest that AF latent features implicitly encode the biophysical principles of protein thermodynamics, which AFLF
+    exploits. Finally, we show that AFLF is computationally accessible and interoperable, offering a test-time generalization of AF for investigating
+    protein dynamics and accelerating structure-based ligand discovery.</p>
+
+### R02450 | 2025 | Journal article | Lang: n/a
+TI: Generating Artificial Ribozymes Using Sparse Coevolutionary Models.
+AB: RNA ribozyme (Walter Engelke, Biologist (London, England) 49:199-203, 2002) datasets typically contain from a few hundred to a few thousand
+    naturally occurring sequences. However, the potential sequence space of RNA is huge. For example, the number of possible RNA sequences of length
+    150 nucleotides is approximately 1090 , a figure that far surpasses the estimated number of atoms in the known universe, which is around 1080 .
+    This disparity highlights a vast realm of sequence variability that remains unexplored by natural evolution. In this context, generative models
+    emerge as a powerful tool. Learning from existing natural instances, these models can create artificial variants that extend beyond the currently
+    known sequences. In this chapter, we will go through the use of a generative model based on direct coupling analysis (DCA) (Russ et al., Science
+    369:440-445, 2020; Trinquier et al., Nat Commun 12:5800, 2021; Calvanese et al., Nucleic Acids Res 52(10):5465-5477, 2024) applied to the twister
+    ribozyme RNA family with three key applications: generating artificial twister ribozymes, designing potentially functional mutations of a natural
+    wild type, and predicting mutational effects.
+
+### R02451 | 2024 | Unpublished | Lang: n/a
+TI: scooby: Modeling multi-modal genomic profiles from DNA sequence at single-cell resolution
+AB: Understanding how regulatory DNA elements shape gene expression across individual cells is a fundamental challenge in genomics. Joint RNA-seq and
+    epigenomic profiling provides opportunities to build unifying models of gene regulation capturing sequence determinants across steps of gene
+    expression. However, current models, developed primarily for bulk omics data, fail to capture the cellular heterogeneity and dynamic processes
+    revealed by single-cell multi-modal technologies. Here, we introduce scooby, the first framework to model scRNA-seq coverage and scATAC-seq
+    insertion profiles along the genome from sequence at single-cell resolution. For this, we leverage the pre-trained multi-omics profile predictor
+    Borzoi as a foundation model, equip it with a cell-specific decoder, and fine-tune its sequence embeddings. Specifically, we condition the decoder
+    on the cell position in a precomputed single-cell embedding resulting in strong generalization capability. Applied to a hematopoiesis dataset,
+    scooby recapitulates cell-specific expression levels of held-out genes, and identifies regulators and their putative target genes through in
+    silico motif deletion. Moreover, accurate variant effect prediction with scooby allows for breaking down bulk eQTL effects into single-cell
+    effects and delineating their impact on chromatin accessibility and gene expression. We anticipate scooby to aid unraveling the complexities of
+    gene regulation at the resolution of individual cells.
+
+### R02452 | 2021 | Unpublished | Lang: n/a
+TI: BindVAE: Dirichlet variational autoencoders for  <i>de novo</i>  motif discovery from accessible chromatin
+AB: We present a novel unsupervised deep learning approach called BindVAE, based on Dirichlet variational autoencoders, for jointly decoding multiple
+    TF binding signals from open chromatin regions. BindVAE can disentangle an input DNA sequence into distinct latent factors that encode cell-type
+    specific  in vivo binding signals for individual TFs, composite patterns for TFs involved in cooperative binding, and genomic context surrounding
+    the binding sites. For the task of retrieving motifs of expressed TFs for a given cell type, we find that BindVAE has a higher precision, albeit
+    lower recall, compared to other motif discovery approaches.
+
+### R02453 | 2024 | Unpublished | Lang: n/a
+TI: Deep generative models generate mRNA sequences with enhanced translation capacity and stability
+AB: Despite the tremendous success of messenger RNA (mRNA) COVID-19 vaccines, the extension of this modality to a broader spectrum of diseases
+    necessitates substantial enhancements, particularly in the design of mRNAs with elevated expression levels and extended durability. Here we
+    present GEMORNA, a deep generative model designed to generate novel mRNA coding sequences (CDSs) and untranslated regions (UTRs) with superior
+    translation capacity, comparable to the sophisticated task of language translation and free-form poetry composition with accurate grammar and
+    semantics. Our AI model was trained on an extensive collection of RNA sequences from diverse families, further enhanced with labeled data to
+    refine its performance. Remarkably, we demonstrate that our AI-generated mRNAs exhibited 8.2-fold and 15.9-fold increases in firefly luciferase
+    expression compared to benchmark mRNAs in two different cell types. Additionally, Our AI- designed COVID-19 mRNA vaccine elicited a 4-fold
+    increase in anti-COVID antibody titer in mice relative to BNT162b2. Furthermore, GEMORNA’s versatility extends to circular mRNA design, which we
+    facilitated a 27-fold increase in human erythropoietin protein expression  in vivo than a systematically optimized benchmark sequence. We also
+    created circular mRNAs with substantial improvements in expression levels, durability and anti-tumor cell cytotoxicity in mRNA-transduced CAR-T
+    cells compared with an experimentally validated benchmark. In summary, GEMORNA generates novel mRNA sequences with significant performance
+    improvements and has the potential to enable a wide range of therapeutic and vaccine applications.
+
+### R02454 | 2026 | Journal article | Lang: n/a
+TI: &lt;i&gt;Cis&lt;/i&gt;-regulation and natural selection in the evolution of human DNA methylation.
+AB: The vast collection of human-specific traits-such as our unique morphology, cognition, behavior, and diseases-has long been attributed to gene
+    expression divergence between us and our closest living relatives, chimpanzees. Theory suggests that changes to <i>cis</i>-regulatory elements
+    such as promoters and enhancers may drive evolutionary adaptation, and DNA methylation is a key factor in transcriptional <i>cis</i>-regulation.
+    However, we still lack an understanding of (1) how species-specific methylation patterns arise; (2) their downstream effects; and (3) whether they
+    are a common target of natural selection. In this study, we investigated these three questions. By combining a novel hypothesis testing framework
+    with DNA methylation data from six human and chimpanzee cell types, as well as fused interspecies hybrid cells, we disentangled <i>cis</i>- vs.
+    <i>trans</i>-acting methylation divergence across the genome. Across cell types, we found that methylation divergence is primarily driven in
+    <i>cis</i>, which can be linked in some cases to nearby sequence variants such as CpG gains and losses. Although less common, regions with
+    <i>trans</i>-acting methylation divergence were enriched for specific transcription factor (TF) binding motifs, suggesting a role of TFs such as
+    FOXM1 in these differences. Having established these causes of methylation divergence, we then examined the functional consequences of
+    differential methylation. Although methylation lacks a consistent relationship with transcription, we observed that associations between
+    methylation and gene expression are stronger for genes with <i>cis</i>-regulatory divergence. Moreover, we identified lineage-specific selection
+    shaping promoter methylation at the level of entire pathways, including those associated with human-specific traits such as speech, cognition, and
+    susceptibility to infection with hepatitis C. Collectively, our findings provide a mechanistic framework suggesting that DNA methylation may
+    occupy a key position, mediating the effects of both <i>cis</i>- and <i>trans</i>-acting factors on transcriptional networks, including those
+    contributing to human-specific traits.
+
+### R02455 | 2026 | Journal article | Lang: n/a
+TI: Robust annotation and discovery of novel cell types in single-cell ATAC-seq data through cross-modal reference alignment.
+AB: Accurate cell-type annotation is essential for revealing the dynamic, cell-type-specific accessibility of regulatory elements from single-cell
+    assay for transposase-accessible chromatin using sequencing (scATAC-seq) data. However, unlike the more mature single-cell RNA-sequencing
+    (scRNA-seq) cell-type annotation workflows, scATAC-seq cell-type annotation remains challenging owing to extreme sparsity, high dimensionality,
+    the scarcity of labeled scATAC references, and pronounced batch effects across data sets. To enable annotation without relying on extensive scATAC
+    labels, we introduce CARA, a cross-modal Bayesian framework that transfers cell-type knowledge from scRNA-seq to scATAC-seq. CARA simultaneously
+    enables cell-type annotation, batch correction, and detection of cell types absent from the reference by combining pretraining on scRNA-seq data
+    and semisupervised learning on target scATAC-seq data, along with distribution alignment, dynamic class weighting, and novel cell-type detection.
+    Across diverse benchmark data sets, CARA consistently outperforms baseline methods, remaining robust to batch effects. CARA's cross-modal
+    alignment and robust annotation strategy preserve fine-grained lineage structure, enabling reconstruction of the hematopoietic differentiation
+    trajectory. Through multidimensional uncertainty and latent-space clustering, CARA identifies novel, rare, or aberrant populations outside the
+    reference cell-type space, providing candidates for further biological validation and perturbation. Using an omic-specific generative framework
+    and distribution alignment, CARA delivers accurate knowledge transfer and detects novel cell types in single-cell DNA methylation data,
+    demonstrating generalization capability to gene-centric modalities. Ultimately, CARA offers a powerful and flexible solution for cross-modal
+    cell-type annotation in complex single-cell settings, facilitating the discovery of novel cell types and mechanistic insight into
+    cell-type-specific regulation across diverse analyses.
+
+### R02456 | 2025 | Unpublished | Lang: n/a
+TI: Population genomics of four-dimensional cardiac motion reveals non-myocyte regulatory programmes
+AB: Genome-wide studies of cardiac structure and function have relied on global imaging metrics that fail to capture the full complexity of myocardial
+    behaviour, leaving the genetic and environmental architecture of motion largely unexplored. Here we show, using unsupervised deep learning applied
+    to four-dimensional cardiac imaging data in 78,113 adult participants, that latent representations of left-ventricular motion reveal 39 genetic
+    loci, two-thirds undetected by conventional indices, exposing a diversity of cell-type specificity validated across single-cell transcriptional
+    atlases of the human heart. Conventional traits resolve to cardiomyocyte and conduction-system regulatory elements, while motion-specific variants
+    converge on non-myocyte programmes encompassing autonomic neuronal, endocardial, fibroblast, and endothelial compartments. All of Us, FinnGen and
+    GPMap data provided locus-level corroboration. Motion-specific traits further implicate environmental exposures including smoking and air
+    pollution linked to motion profiles, and unsupervised clustering stratifies participants by genetic burden and clinical risk, uncovering
+    disease-relevant endophenotypes invisible to standard clinical assessment.
+
+### R02457 | 2024 | Journal article | Lang: n/a
+TI: Turbo autoencoders for the DNA data storage channel with Autoturbo-DNA.
+AB: DNA, with its high storage density and long-term stability, is a potential candidate for a next-generation storage device. The DNA data storage
+    channel, composed of synthesis, amplification, storage, and sequencing, exhibits error probabilities and error profiles specific to the components
+    of the channel. Here, we present Autoturbo-DNA, a PyTorch framework for training error-correcting, overcomplete autoencoders specifically tailored
+    for the DNA data storage channel. It allows training different architecture combinations and using a wide variety of channel component models for
+    noise generation during training. It further supports training the encoder to generate DNA sequences that adhere to user-defined constraints.
+    Autoturbo-DNA exhibits error-correction capabilities close to non-neural-network state-of-the-art error correction and constrained codes for DNA
+    data storage. Our results indicate that neural-network-based codes can be a viable alternative to traditionally designed codes for the DNA data
+    storage channel.
+
+### R02458 | 2026 | Unpublished | Lang: n/a
+TI: From Latent Manifolds to Functional Probes: An Interpretable, Kinome-Scale Generative Machine Learning Framework for Family-Targeted Kinase
+    Inhibitor Design
+AB: The design of selective kinase inhibitors remains a formidable challenge due to the high structural conservation of the ATP-binding site across
+    the kinome. While modern generative AI has enabled rapid exploration of chemical space, many advanced models operate as black boxes, obscuring the
+    chemical rationale behind design choices and limiting interpretability. To explore these bottlenecks, we present a modular, generative framework
+    for  de novo design of SRC kinase inhibitors, integrating ChemVAE-based latent space modeling, a chemically interpretable Kinase Inhibition
+    Likelihood (KIL) scoring function, Bayesian optimization, and cluster-guided local neighborhood sampling. The results demonstrate that kinase
+    inhibitors spontaneously organize into a coherent, low-dimensional manifold in latent space, with SRC acting as a structural “hub” that enables
+    rational scaffold transformation. Our local neighborhood sampling-based approach successfully converts inhibitors from other kinase families
+    (notably LCK) into novel SRC-like chemotypes, with LCK-derived molecules accounting for ∼40% of high-similarity outputs. Critically, we expose a
+    fundamental representation gap: despite aromatic ring count being a top KIL feature, SMILES-based generation systematically fails to access
+    multi-ring pharmacophores characteristic of clinical kinase inhibitors. This limitation cannot be overcome by scoring refinement alone, demanding
+    topology-aware representations. Our framework also demonstrates that unbiased exploration paired with cluster-guided sampling outperforms
+    active-biased optimization, which traps search in narrow local optima. By exposing representational gaps and showcasing scaffold-aware navigation
+    of latent space, this study argues for hybrid systems that combine the diagnostic transparency of interpretable machine learning frameworks with
+    the generative power of modern architectures.
+
+### R02459 | 2023 | Unpublished | Lang: n/a
+TI: A long-context language model for deciphering and generating bacteriophage genomes
+AB: <h4>  Abstract </h4>  Inspired by the success of large language models, we develop a long-context generative model for genomes. Our multiscale
+    transformer model was pre-trained on unannotated bacteriophage genomes with byte-level tokenization. We demonstrate the foundational capabilities
+    of our model including the prediction of essential genes, genetic variant effects, regulatory element activity and taxonomy of unannotated
+    sequences. Furthermore, it generates  de novo sequences up to 96K base pairs, which contain functional regulatory elements and novel proteins with
+    phage-related functions.
+
+### R02460 | 2023 | Journal article | Lang: n/a
+TI: GNet: An integrated context-aware neural framework for transcription factor binding signal at single nucleotide resolution prediction.
+AB: Transcription factors (TFs) are important factors that regulate gene expression. Revealing the mechanism affecting the binding specificity of TFs
+    is the key to understanding gene regulation. Most of the previous studies focus on TF-DNA binding sites at the sequence level, and they seldom
+    utilize the contextual features of DNA sequences. In this paper, we develop an integrated spatiotemporal context-aware neural network framework,
+    named GNet, for predicting TF-DNA binding signal at single nucleotide resolution by achieving three tasks: single nucleotide resolution signal
+    prediction, identification of binding regions at the sequence level, and TF-DNA binding motif prediction. GNet extracts implicit spatial
+    contextual information with a gated highway neural mechanism, which captures large context multi-level patterns using linear shortcut connections,
+    and the idea of it permeates the encoder and decoder parts of GNet. The improved dual external attention mechanism, which learns implicit
+    relationships both within and among samples, and improves the performance of the model. Experimental results on 53 human TF ChIP-seq datasets and
+    6 chromatin accessibility ATAC-seq datasets shows that GNet outperforms the state-of-the-art methods in the three tasks, and the results of
+    cross-species studies on 15 human and 18 mouse TF datasets of the corresponding TF families indicate that GNet also shows the best performance in
+    cross-species prediction over the competitive methods.
+
+### R02461 | 2025 | Unpublished | Lang: n/a
+TI: codonGPT: Reinforcement learning on a generative language model optimizes RNA sequences under biological constraints
+AB: Emerging generative models for biology focus on DNA, non-coding RNA, or proteins, ignoring information hidden in mRNA. Additionally, in protein
+    engineering and mRNA therapeutics the design of mRNA sequences is still a challenge, lacking a clear framework. Here, we introduce and rigorously
+    evaluate two novel methods: a foundational model for mRNA and a reinforcement learning mRNA design framework built on such a model. codonGPT is
+    the first generative foundational language model trained directly on coding mRNA sequences. To solve the problem of synonymous constraints that
+    are only unique to mRNA, we introduce a novel method of inference-time masking, along with house-keeping genes evaluation. For the first time, we
+    also rigorously demonstrate, that for precise mRNA therapeutics design, reinforcement learning on such a model provides a clear framework for
+    biological optimization. Our study introduces a novel foundational model for mRNA and a new reinforcement learning based paradigm for mRNA
+    sequence design.
+
+### R02462 | 2022 | Unpublished | Lang: n/a
+TI: SeATAC: a tool for exploring the chromatin landscape and the role of pioneer factors
+AB: The position of the nucleosome and chromatin packaging in eukaryotic genomes govern gene regulation and cellular functions. Assay for
+    Transposase-Accessible Chromatin using sequencing (ATAC-seq) is an efficient and precise method for revealing chromatin accessibility across the
+    genome. However, there is no method that is specifically designed for detecting differential chromatin accessibility using ATAC-seq datasets. In
+    this study, we developed a bioinformatics tool called SeATAC, that used a conditional variational autoencoder (CVAE) model to learn the latent
+    representation of ATAC-seq V-plots, and to estimate the statistically differential chromatin accessibility. We demonstrated that SeATAC
+    outperformed MACS2 and NucleoATAC on four separate tasks including: (1) detection of differential V-plots; (2) definition of nucleosome positions;
+    (3) detection of nucleosome changes and (4) designation of transcriptional factor binding sites (TFBS) with differential chromatin accessibility.
+    By applying SeATAC to several pioneer factor induced differentiation or reprogramming ATAC-seq datasets, we found that induction of these pioneer
+    factors not only relaxed the closed chromatin but also decreased the chromatin accessibility of 20% - 30% of their target sites. These two groups
+    of TF binding sites were characterized by different genomic distribution and histone marks. Here, we present SeATAC as a novel tool to accurately
+    reveal the genomic regions with differential chromatin accessibility from ATAC-seq data.
+
+### R02463 | 2026 | Journal article | Lang: n/a
+TI: Deep learning unlocks sequence-divergent synthetic promoters to empower Streptomyces natural product engineering.
+AB: Streptomyces are renowned for their unparalleled capacity to produce bioactive natural products, making them prime candidates for industrial
+    antibiotic manufacturing. However, Streptomyces lags behind E. coli and yeast in genetic tool development, as its promoters often constrained by
+    narrow strength ranges, poor availability, and minimal diversity, hindering advanced synthetic biology applications. Deep learning-powered
+    sequence design revolutionizes genetic part engineering, offering unprecedented control over promoter performance. Leveraging a deep generative
+    model, we computationally designed one billion promoter sequences, from which the 100 candidates were experimentally validated, with 92%
+    exhibiting activity across an impressive 17,100% dynamic range (0.08 to 17.10-fold relative to the ermE∗p reference), including seven variants
+    outperforming the strong kasO∗p benchmark. Notably, these synthetic promoters maintained robust functionality across four phylogenetically
+    distinct Streptomyces hosts while displaying negligible sequence homology to native genome. Most significantly, their implementation dramatically
+    enhanced titers of high-value compounds: a 28.6-fold increase for antifungal polycyclic tetramate macrolactams, 25.7-fold improvement for
+    antibiotic daptomycin, and 6.1-fold boost for immunosuppressant rapamycin, demonstrating their transformative potential for metabolic engineering.
+    This study established the first AI-generated promoter library for Streptomyces, underscore how machine learning can simultaneously achieve
+    unprecedented design efficiency, extensive sequence diversification, and precision performance tuning.
+
+### R02464 | 2026 | Unpublished | Lang: n/a
+TI: Direct Detection and Atomic Modeling of Ligands in Cryo-EM Maps Using Deep Learning
+AB: Cryogenic electron microscopy (cryo-EM) has become an increasingly important for structure-based drug discovery by enabling characterization of
+    interactions between macromolecules and small-molecule ligands. However, computational interpretation of ligand density remains challenging,
+    particularly when ligand locations are unknown or local map resolution is limited. Existing methods generally require well-resolved macromolecular
+    structures and predefined binding sites, limiting their applicability during early-stage structure determination. To date, no approach has been
+    able to both reliably detect ligand density and subsequently reconstruct ligand atomic structures directly from experimental cryo-EM maps. Here,
+    we present Emap2lig, a two-stage deep learning framework for automated ligand detection and atomic modeling directly from cryo-EM maps.
+    Emap2lig-Find identifies ligand-associated densities and remains effective for maps at resolutions as low as ∼5 Å. Emap2lig-Build subsequently
+    uses a diffusion-based generative model to build atomic ligand structures. Together, Emap2lig provides a unified framework for ligand discovery
+    and modeling across a broad range of resolutions.
+
+### R02465 | 2023 | Journal article | Lang: n/a
+TI: Enhancing Taxonomic Categorization of DNA Sequences with Deep Learning: A Multi-Label Approach.
+AB: The application of deep learning for taxonomic categorization of DNA sequences is investigated in this study. Two deep learning architectures,
+    namely the Stacked Convolutional Autoencoder (SCAE) with Multilabel Extreme Learning Machine (MLELM) and the Variational Convolutional Autoencoder
+    (VCAE) with MLELM, have been proposed. These designs provide precise feature maps for individual and inter-label interactions within DNA
+    sequences, capturing their spatial and temporal properties. The collected features are subsequently fed into MLELM networks, which yield soft
+    classification scores and hard labels. The proposed algorithms underwent thorough training and testing on unsupervised data, whereby one or more
+    labels were concurrently taken into account. The introduction of the clade label resulted in improved accuracy for both models compared to the
+    class or genus labels, probably owing to the occurrence of large clusters of similar nucleotides inside a DNA strand. In all circumstances, the
+    VCAE-MLELM model consistently outperformed the SCAE-MLELM model. The best accuracy attained by the VCAE-MLELM model when the clade and family
+    labels were combined was 94%. However, accuracy ratings for single-label categorization using either approach were less than 65%. The approach's
+    effectiveness is based on MLELM networks, which record connected patterns across classes for accurate label categorization. This study advances
+    deep learning in biological taxonomy by emphasizing the significance of combining numerous labels for increased classification accuracy.
+
+### R02466 | 2026 | Unpublished | Lang: n/a
+TI: Structure-derived synthetic sequences guide a protein language model toward metalloproteins
+AB: <h4>Motivation</h4>  Protein language models (pLMs) capture evolutionary sequence constraints but are limited in modeling underrepresented
+    functional classes due to training data imbalance. Metalloproteins constitute a fundamental but sparsely represented class in sequence databases.
+    We therefore assess whether structure-conditioned synthetic sequences can be used to specialize pLMs toward metal-binding functionality.
+    <h4>Results</h4>  We fine-tuned the generalist model ProtGPT2 on synthetic sequences generated by the inverse-folding model ProteinMPNN,
+    constructing training sets with controlled variation in size and diversity. Fine-tuning increased recovery of canonical metal-binding motifs from
+    43% in the baseline model to 91% in the fine-tuned models. Generated sequences retained high predicted structural confidence and structural
+    similarity to known folds, despite low sequence identity. Analysis of latent representations from ProtGPT2 indicated that fine-tuned models occupy
+    distinct regions of embedding space relative to both the baseline model and structure-conditioned sequences, consistent with partial incorporation
+    of structural constraints while preserving sequence diversity. A multi-step filtering pipeline applied to sequences lacking canonical motifs
+    identified candidate metal-binding sites in four-helical bundle topologies not detected in a non-redundant subset of Protein Data Bank structures
+    or in AlphaFold-predicted proteomes. <h4>Availability and implementation</h4>  Code, trained models, and datasets are available at:
+    https://doi.org/10.5281/zenodo.18672158 and  https://huggingface.co/gsgueglia .
+
+### R02467 | 2024 | Unpublished | Lang: n/a
+TI: InterPLM: Discovering Interpretable Features in Protein Language Models via Sparse Autoencoders
+AB: <h4>  A  bstract </h4>  Protein language models (PLMs) have demonstrated remarkable success in protein modeling and design, yet their internal
+    mechanisms for predicting structure and function remain poorly understood. Here we present a systematic approach to extract and analyze
+    interpretable features from PLMs using sparse autoencoders (SAEs). By training SAEs on embeddings from the PLM ESM-2, we identify thousands of
+    human-interpretable latent features per layer that highlight hundreds of known biological concepts such as binding sites, structural motifs, and
+    functional domains. In contrast, examining individual neurons in ESM-2 reveals significantly less conceptual alignment, suggesting that PLMs
+    represent most concepts in superposition. We further demonstrate that a larger PLM (ESM-2 with 650M parameters) captures substantially more
+    interpretable concepts than a smaller PLM (ESM-2 with 8M parameters). Beyond capturing known annotations, we show that ESM-2 learns coherent
+    concepts that do not map onto existing annotations and propose a pipeline using language models to automatically interpret novel latent features
+    learned by the SAEs. As practical applications, we demonstrate how these latent features can fill in missing annotations in protein databases and
+    enable targeted steering of protein sequence generation. Our results demonstrate that PLMs encode rich, interpretable representations of protein
+    biology and we propose a systematic framework to uncover and understand these latent features. In the process, we recover both known biology and
+    potentially new protein motifs. As community resources, we introduce InterPLM (interPLM.ai), an interactive visualization platform for
+    investigating learned PLM features, and release code for training and analysis at github.com/ElanaPearl/interPLM.
+
+### R02468 | 2023 | Unpublished | Lang: n/a
+TI: Autoturbo-DNA: Turbo-Autoencoders for the DNA data storage channel
+AB: DNA, with its high storage density and long-term stability, is a potential candidate for a next-generation storage device. The DNA data storage
+    channel, comprised of synthesis, amplification, storage, and sequencing, exhibits error probabilities and error profiles specific to the
+    components of the channel. Here, we present Autoturbo-DNA, a PyTorch framework for training error-correcting, overcomplete autoencoders
+    specifically tailored for the DNA data storage channel. It allows training different architecture combinations and using a wide variety of channel
+    component models for noise generation during training. It further supports training the encoder to generate DNA sequences that adhere to
+    user-defined constraints.
+
+### R02469 | 2020 | Journal article | Lang: n/a
+TI: Discovering protein-binding RNA motifs with a generative model of RNA sequences.
+AB: Recent advances in high-throughput experimental technologies have generated a huge amount of data on interactions between proteins and nucleic
+    acids. Motivated by the big experimental data, several computational methods have been developed either to predict binding sites in a sequence or
+    to determine if an interaction exists between protein and nucleic acid sequences. However, most of the methods cannot be used to discover new
+    nucleic acid sequences that bind to a target protein because they are classifiers rather than generators. In this paper we propose a generative
+    model for constructing protein-binding RNA sequences and motifs using a long short-term memory (LSTM) neural network. Testing the model for
+    several target proteins showed that RNA sequences generated by the model have high binding affinity and specificity for their target proteins and
+    that the protein-binding motifs derived from the generated RNA sequences are comparable to the motifs from experimentally validated
+    protein-binding RNA sequences. The results are promising and we believe this approach will help design more efficient in vitro or in vivo
+    experiments by suggesting potential RNA aptamers for a target protein.
+
+### R02470 | 2025 | Journal article | Lang: n/a
+TI: Transforming Drug Therapy with Deep Learning: The Future of Personalized Medicine.
+AB: Personalized medicine represents a paradigm shift in healthcare, aiming to tailor treatment strategies to the unique genetic, environmental, and
+    lifestyle characteristics of individual patients. This approach holds immense potential for improving therapeutic efficacy and minimizing adverse
+    drug reactions. With the rapid advancement of artificial intelligence, deep learning has emerged as a transformative tool in pharmacology,
+    enabling precise modeling of complex biological data and uncovering hidden patterns in patient-specific information. This study investigates the
+    application of deep learning techniques - such as Convolutional Neural Networks (CNNs), Recurrent Neural Networks (RNNs), Transformer
+    architectures, and Generative Adversarial Networks (GANs) - in optimizing personalized treatment strategies. Using a diverse dataset comprising
+    electronic health records (EHRs), genomic sequences, and clinical indicators, we developed and trained deep learning models for tasks including
+    drug response prediction, biomarker identification, and adverse drug reaction (ADR) forecasting. Among the models evaluated, Transformer-based
+    architectures demonstrated superior performance, achieving an accuracy of 91.2% and an AUC-ROC of 0.92 in drug response prediction tasks.
+    Moreover, the integration of deep learning models into the treatment pipeline resulted in a 20-30% improvement in drug-patient matching efficiency
+    compared to traditional statistical methods. The findings underscore the potential of AI-powered systems to enhance clinical decision-making and
+    enable precision pharmacotherapy. However, challenges such as data privacy, model interpretability, and regulatory compliance remain critical
+    barriers to widespread adoption. The study also explores future directions, including the implementation of explainable AI (XAI) and federated
+    learning, to address these limitations and facilitate the integration of deep learning into routine clinical practice.
+
+### R02471 | 2026 | Journal article | Lang: n/a
+TI: More Accurate Binding Affinity Prediction Using Protein Homology and Ligand-Based Transfer Learning.
+AB: Accurate and rapid prediction of protein-ligand binding affinities is critical for drug discovery, particularly when evaluating large chemical
+    libraries or new drug molecules from high-throughput generative models. We present UCBbind, a hybrid framework that combines a similarity-based
+    transfer module with a deep-learning-based prediction module, to efficiently estimate binding affinities of small molecules to target proteins.
+    For each query protein-ligand pair, UCBbind transfers experimental data from highly similar reference pairs when available and applies the
+    prediction module when no sufficiently similar reference exists. We benchmarked UCBbind on multiple datasets, including the CASF-2016 set, the
+    HiQBind dataset post 2020, and the COVID Moonshot database. Our results show that UCBbind achieves state-of-the-art predictive performance,
+    particularly for test entries with high similarity to well-characterized reference proteins and ligands, and can support downstream tasks such as
+    binding site prediction and binder/nonbinder classification.
+
+### R02472 | 2026 | Journal article | Lang: n/a
+TI: seqLens: Optimizing Language Models for Genomic Predictions.
+AB: Understanding evolutionary variation in genomic sequences through the lens of language modeling has the potential to revolutionize biological
+    research. Yet to maximize the utility of language modeling in genomics, we must overcome computational challenges in tokenization and model
+    architecture adapted to diverse genomic features across evolutionary timescales. In this study, we investigated key elements in genomic language
+    modeling (gLM), including tokenization, pretraining datasets, fine-tuning approaches, pooling methods, and domain adaptation, and applied the
+    language models to diverse genomic data. We gathered two evolutionarily distinct pretraining datasets: one consisting of 19,551 reference genomes,
+    including over 18,000 prokaryotic genomes (115 B nucleotides) and the remainder eukaryotic genomes, and another more balanced dataset with 1,354
+    genomes, including 1,166 prokaryotic and 188 eukaryotic reference genomes (180 B nucleotides). We trained five byte-pair encoding tokenizers and
+    pretrained 52 gLMs, systematically comparing different architectures, hyperparameters, and classification heads. We introduce seqLens, a family of
+    models based on disentangled attention with relative positional encoding, which outperforms relatively similar-sized models in 13 of 19
+    benchmarking phenotypic predictions. We further explore continual pretraining, domain adaptation, and parameter-efficient fine-tuning methods to
+    assess trade-offs between computational efficiency and accuracy. Our findings demonstrate that relevant pretraining data significantly boost
+    performance, alternative pooling techniques can enhance classification, tokenizers with larger vocabulary sizes negatively impact generalization,
+    and gLMs are capable of understanding evolutionary relationships. These insights provide a foundation for optimizing genomic language models for
+    identifying diverse evolutionary genomic features and improving genome annotations.
+
+### R02473 | 2025 | Journal article | Lang: n/a
+TI: Generative Modeling of RNA Sequence Families with Restricted Boltzmann Machines.
+AB: In this chapter, we discuss the potential application of Restricted Boltzmann machines (RBM) to model sequence families of structured RNA
+    molecules. RBMs are a simple two-layer machine learning model able to capture intricate sequence dependencies induced by secondary and tertiary
+    structure, as well as mechanisms of structural flexibility, resulting in a model that can be successfully used for the design of allosteric RNA
+    such as riboswitches. They have recently been experimentally validated as generative models for the SAM-I riboswitch aptamer domain sequence
+    family. We introduce RBM mathematically and practically, providing self-contained code examples to download the necessary training sequence data,
+    train the RBM, and sample novel sequences. We present in detail the implementation of algorithms necessary to use RBMs, focusing on applications
+    in biological sequence modeling.
+
+### R02474 | 2026 | Unpublished | Lang: n/a
+TI: Topological Deep Learning Identifies Polygenic Variant Clusters Across Familial Multimorbid Disorders
+AB: Whole-genome sequencing comprehensively captures coding, non-coding and structural variation in families with suspected inherited disorders, yet
+    its clinical utility remains constrained by an interpretation bottleneck: selecting a handful of relevant variants from millions of candidates.
+    Current rule-based pipelines, anchored in ACMG/AMP criteria, excel at identifying highly penetrant Mendelian alleles but frequently miss variants
+    of low-to-moderate penetrance, non-coding alterations and germline-somatic interactions. Here we introduce PolyCLIP-T, a topology-guided
+    multimodal framework that transforms variant selection from a classification problem into a geometric discovery task. By contrastively aligning
+    DNA-sequence embeddings with functional annotations, PolyCLIP-T constructs a unified latent space in which the displacement between reference and
+    alternate embeddings quantifies the molecular perturbation induced by each variant. Persistent homology then identifies stable topological
+    components - coherent variant groups shared among affected relatives - that transcend single-variant scoring logic. Applied to six families with
+    multi-morbid cancer, autoimmune and cardiovascular disease, PolyCLIP-T recovered non-coding and structural candidates overlooked by conventional
+    pipelines and revealed pleiotropic networks spanning disease categories. This approach provides an interpretable, scalable solution for
+    genome-first investigations of disorders driven by polygenic architectures that evade single-variant analysis. The framework was developed and
+    benchmarked on deeply characterised familial cohorts selected for transgenerational multimorbidity; validation in larger, independent populations
+    will be essential to establish its generalisability. An interactive web tool is freely available at https://www.polyclip-t.uma.es/.
+
+### R02475 | 2026 | Unpublished | Lang: n/a
+TI: Unlocking diverse molecular binding modes using latent feature sampling
+AB: <title>Abstract</title>  <p>Deep learning has revolutionized the prediction of biomolecular structures, yet accurately identifying diverse
+    intermolecular binding sites remains a persistent challenge. Current state-of-the-art models often stagnate in dominant local minima determined by
+    co-evolutionary biases, failing to sample biologically critical alternative conformations. Here we present DynaHelix, a framework that actively
+    steers the generative process to unlock diverse binding modes encoded within the latent space of structure prediction models. Unlike methods
+    relying on stochastic perturbations of multiple sequence alignments, DynaHelix analyzes intermediate pairwise feature to identify potential
+    interaction hotspots. These are converted into targeted geometric constraints that drive the diffusion model to explore specific,
+    under-represented interfaces. We demonstrate that DynaHelix significantly outperforms leading open-source models including Protenix, Chai-1, and
+    Boltz-1 across comprehensive benchmarks FoldBench and challenging targets from CASP15 and CASP16. Notably, our approach achieves superior
+    structural accuracy for complex antigen–antibody and protein–DNA interactions while reducing the computational sampling budget by an order of
+    magnitude. By enabling deterministic control over the sampling landscape, DynaHelix offers a generalizable pathway for resolving high-ambiguity
+    molecular interactions essential for mechanistic biology and drug discovery.</p>
+
+### R02476 | 2025 | Unpublished | Lang: n/a
+TI: Alignment-driven Cross-Graph Modeling for 3D RNA Inverse Folding
+AB: The 3D RNA inverse folding task aims to design RNA sequences that can fold into a target tertiary structure. This task is complicated by the
+    inherent structural complexity and flexibility of RNA molecules. Considering that conserved RNA structures often exhibit sequence similarity, we
+    present AlignIF, a pipeline designed to generate RNA sequences conditioned on the target RNA 3D structure and its multiple structure alignment
+    (MStA), explicitly incorporating structural evolutionary conservation. AlignIF introduces a novel MStA backbone encoder designed to model multiple
+    geometric graphs derived from MStA, which can better capture meaningful information from MStA structures. Additionally, AlignIF uses a
+    random-ordered autoregressive sequence decoder to generate candidate RNA sequences. In our constructed benchmark dataset, AlignIF achieves a
+    perplexity of 2.32 and a recovery rate of 57. 08%, respectively, a relative improvement of 17.8% and 11.8% over the state- of-the-art methods. In
+    addition, AlignIF excels in diversity and ranking capability. We further demonstrate the added value of the incorporated MStA structures along
+    with the proposed encoder architecture.
+
+### R02477 | 2026 | Unpublished | Lang: n/a
+TI: Efficient search brings accessible protein design to the laptop
+AB: <h4>Design: </h4> ing proteins with new functions could transform biology, medicine and biotechnology, but the computational resources and
+    technical expertise required remain barriers to widespread use. We sought to address both barriers by making protein design efficient enough to
+    run on a laptop and, by focusing on M-series Macs, integrating these methods into a single application, iProteinStudio, with an intuitive
+    graphical interface that requires no programming experience. We reasoned that existing state-of-the-art generative models could be used more
+    efficiently by treating their outputs as starting points for further refinement. By iteratively redesigning sequences, predicting the resulting
+    structures and advancing several of the highest-scoring candidates at each round (beam search), we substantially increased the throughput of
+    protein design. Combining RFdiffusion4 (RFD4-Proteina) with ESMFold2-Full in this way increased design throughput per GPU-hour by a geometric mean
+    of 7.4-fold over native RFD4 sampling across 4 protein targets, as assessed by both ESMFold2-Full and AlphaFold 3 (AF3). Our beam search also
+    outperformed BindCraft2, BoltzGen and Proteina-Complexa by 24–457-fold in AF3-confirmed design throughput. Beam search also proved useful for
+    challenging design problems, yielding 18 candidate minibinders against the TNFα trimer that passed both predictors, whereas RFD4’s native beam
+    search and the three other pipelines yielded none. This efficiency enabled us to obtain 241 candidate PD-L1 binders per workflow hour on a MacBook
+    Pro that passed both predictors, outperforming the AF3-confirmed native output of BindCraft2 and BoltzGen on NVIDIA RTX 5090 GPUs by 25.8- and
+    38.2-fold, respectively. We could even design 23 candidate nanobodies against α-bungarotoxin on the laptop that passed both predictors, whereas
+    native sampling, fixed-backbone redesign and iterative refinement yielded none. As our search relies solely on forward passes through pretrained
+    models, the models and selection criteria can be readily exchanged to suit different design problems. We exploited this modularity to design
+    candidate binders against flexible peptide tags, specific allergen epitopes and small molecules, and to investigate binding-site preorganisation.
+    iProteinStudio combines efficient search, an integrated graphical interface and AI-assisted tools to support protein design on a laptop.
+
+### R02478 | 2025 | Journal article | Lang: n/a
+TI: IceQream: Quantitative chromosome accessibility analysis using physical TF models.
+AB: Single-cell mapping of chromosomal accessibility patterns has recently led to improved predictive modelling of epigenomic activity from sequence.
+    However, quantitative models explaining the epigenome using directly interpretable components are still lacking. Here we develop IceQream (IQ), a
+    modelling strategy and inference algorithm for regressing accessibility from sequences using physical models of transcription factor (TF) binding.
+    IQ uses spatial integration of sequences over a range of TF-DNA affinities and localization relative to the target locus. It infers TF effective
+    concentrations as latent variables that activate or repress regulatory elements in a non-linear fashion. These are supplemented with synergistic
+    and antagonistic pairwise interactions between TFs. Analysis of both human and mouse data shows that IQ derives similar, and in some cases, better
+    performance compared to state-of-the-art deep neural network models. IQ provides an essential mechanistic and explicable baseline for further
+    developments toward understanding gene and genome regulation from sequence.
+
+### R02479 | 2023 | Journal article | Lang: n/a
+TI: Engineering an AI-based forward-reverse platform for the design of cross-ribosome binding sites of a transcription factor biosensor.
+AB: A cross-ribosome binding site (cRBS) adjusts the dynamic range of transcription factor-based biosensors (TFBs) by controlling protein expression
+    and folding. The rational design of a cRBS with desired TFB dynamic range remains an important issue in TFB forward and reverse engineering. Here,
+    we report a novel artificial intelligence (AI)-based forward-reverse engineering platform for TFB dynamic range prediction and <i>de novo</i> cRBS
+    design with selected TFB dynamic ranges. The platform demonstrated superior in processing unbalanced minority-class datasets and was guided by
+    sequence characteristics from trained cRBSs. The platform identified correlations between cRBSs and dynamic ranges to mimic bidirectional design
+    between these factors based on Wasserstein generative adversarial network (GAN) with a gradient penalty (GP) (WGAN-GP) and balancing GAN with GP
+    (BAGAN-GP). For forward and reverse engineering, the predictive accuracy was up to 98% and 82%, respectively. Collectively, we generated an
+    AI-based method for the rational design of TFBs with desired dynamic ranges.
+
+### R02480 | 2020 | Journal article | Lang: n/a
+TI: Deep learning of immune cell differentiation.
+AB: Although we know many sequence-specific transcription factors (TFs), how the DNA sequence of cis-regulatory elements is decoded and orchestrated
+    on the genome scale to determine immune cell differentiation is beyond our grasp. Leveraging a granular atlas of chromatin accessibility across 81
+    immune cell types, we asked if a convolutional neural network (CNN) could learn to infer cell type-specific chromatin accessibility solely from
+    regulatory DNA sequences. With a tailored architecture and an ensemble approach to CNN parameter interpretation, we show that our trained network
+    ("AI-TAC") does so by rediscovering ab initio the binding motifs for known regulators and some unknown ones. Motifs whose importance is learned
+    virtually as functionally important overlap strikingly well with positions determined by chromatin immunoprecipitation for several TFs. AI-TAC
+    establishes a hierarchy of TFs and their interactions that drives lineage specification and also identifies stage-specific interactions, like
+    Pax5/Ebf1 vs. Pax5/Prdm1, or the role of different NF-κB dimers in different cell types. AI-TAC assigns Spi1/Cebp and Pax5/Ebf1 as the drivers
+    necessary for myeloid and B lineage fates, respectively, but no factors seemed as dominantly required for T cell differentiation, which may
+    represent a fall-back pathway. Mouse-trained AI-TAC can parse human DNA, revealing a strikingly similar ranking of influential TFs and providing
+    additional support that AI-TAC is a generalizable regulatory sequence decoder. Thus, deep learning can reveal the regulatory syntax predictive of
+    the full differentiative complexity of the immune system.
+
+### R02481 | 2024 | Journal article | Lang: n/a
+TI: On leveraging self-supervised learning for accurate HCV genotyping.
+AB: Hepatitis C virus (HCV) is a major global health concern, affecting millions of individuals worldwide. While existing literature predominantly
+    focuses on disease classification using clinical data, there exists a critical research gap concerning HCV genotyping based on genomic sequences.
+    Accurate HCV genotyping is essential for patient management and treatment decisions. While the neural models excel at capturing complex patterns,
+    they still face challenges, such as data scarcity, that exist a lot in computational genomics. To overcome this challenges, this paper introduces
+    an advanced deep learning approach for HCV genotyping based on the graphical representation of nucleotide sequences that outperforms classical
+    approaches. Notably, it is effective for both partial and complete HCV genomes and addresses challenges associated with imbalanced datasets. In
+    this work, ten HCV genotypes: 1a, 1b, 2a, 2b, 2c, 3a, 3b, 4, 5, and 6 were used in the analysis. This study utilizes Chaos Game Representation for
+    2D mapping of genomic sequences, employing self-supervised learning using convolutional autoencoder for deep feature extraction, resulting in an
+    outstanding performance for HCV genotyping compared to various machine learning and deep learning models. This baseline provides a benchmark
+    against which the performance of the proposed approach and other models can be evaluated. The experimental results showcase a remarkable
+    classification accuracy of over 99%, outperforming traditional deep learning models. This performance demonstrates the capability of the proposed
+    model to accurately identify HCV genotypes in both partial and complete sequences and in dealing with data scarcity for certain genotypes. The
+    results of the proposed model are compared to NCBI genotyping tool.
+
+### R02482 | 2021 | Journal article | Lang: n/a
+TI: Structure-based &lt;i&gt;de novo&lt;/i&gt; drug design using 3D deep generative models.
+AB: Deep generative models are attracting much attention in the field of <i>de novo</i> molecule design. Compared to traditional methods, deep
+    generative models can be trained in a fully data-driven way with little requirement for expert knowledge. Although many models have been developed
+    to generate 1D and 2D molecular structures, 3D molecule generation is less explored, and the direct design of drug-like molecules inside target
+    binding sites remains challenging. In this work, we introduce DeepLigBuilder, a novel deep learning-based method for <i>de novo</i> drug design
+    that generates 3D molecular structures in the binding sites of target proteins. We first developed Ligand Neural Network (L-Net), a novel graph
+    generative model for the end-to-end design of chemically and conformationally valid 3D molecules with high drug-likeness. Then, we combined L-Net
+    with Monte Carlo tree search to perform structure-based <i>de novo</i> drug design tasks. In the case study of inhibitor design for the main
+    protease of SARS-CoV-2, DeepLigBuilder suggested a list of drug-like compounds with novel chemical structures, high predicted affinity, and
+    similar binding features to those of known inhibitors. The current version of L-Net was trained on drug-like compounds from ChEMBL, which could be
+    easily extended to other molecular datasets with desired properties based on users' demands and applied in functional molecule generation. Merging
+    deep generative models with atomic-level interaction evaluation, DeepLigBuilder provides a state-of-the-art model for structure-based <i>de
+    novo</i> drug design and lead optimization.
+
+### R02483 | 2025 | Journal article | Lang: n/a
+TI: Accelerating promoter identification and design by deep learning.
+AB: Promoters are DNA sequences that govern the location, direction, and strength of gene transcription, playing a pivotal role in cellular growth and
+    lifespan. Engineered promoters facilitate precise control of recombinant protein expression and metabolic pathway modulation for natural product
+    biosynthesis. Traditional methods such as rational design and directed evolution have established the foundation for promoter engineering, and
+    recent advances in deep learning (DL) have revolutionized the field. This review highlights the application of DL techniques for promoter
+    identification, strength prediction, and de novo design using generative models. We describe how these tools are used and the impact of database
+    quality, feature extraction, and model architecture on predictive accuracy. We discuss challenges and perspectives in developing robust models for
+    promoter engineering.
+
+### R02484 | 2024 | Unpublished | Lang: n/a
+TI: MolSnapper: Conditioning Diffusion for Structure Based Drug Design
+AB: Generative models have emerged as potentially powerful methods for molecular design, yet challenges persist in generating molecules that
+    effectively bind to the intended target. The ability to control the design process and incorporate prior knowledge would be highly beneficial for
+    better tailoring molecules to fit specific binding sites. In this paper, we introduce MolSnapper, a novel tool that is able to condition diffusion
+    models for structure-based drug design by seamlessly integrating expert knowledge in the form of 3D pharmacophores. We demonstrate through
+    comprehensive testing on both CrossDocked and Binding MOAD datasets, that our method generates molecules better tailored to fit a given binding
+    site, achieving high structural and chemical similarity to the original molecules. It also, when compared to alternative methods, yields
+    approximately twice as many valid molecules.
+
+### R02485 | 2025 | Journal article | Lang: n/a
+TI: AI and Machine Learning in Biology: From Genes to Proteins.
+AB: Artificial intelligence (AI) and machine learning (ML), especially deep learning, have profoundly transformed biology by enabling precise
+    interpretation of complex genomic and proteomic data. This review presents a comprehensive overview of cutting-edge AI methodologies spanning from
+    foundational neural networks to advanced transformer architectures and large language models (LLMs). These tools have revolutionized our ability
+    to predict gene function, identify genetic variants, and accurately determine protein structures and interactions, exemplified by landmark
+    milestones such as AlphaFold and DeepBind. We elaborate on the synergistic integration of genomics and protein structure prediction through AI,
+    highlighting recent breakthroughs in generative models capable of designing novel proteins and genomic sequences at unprecedented scale and
+    accuracy. Furthermore, the fusion of multi-omics data using graph neural networks and hybrid AI frameworks has provided nuanced insights into
+    cellular heterogeneity and disease mechanisms, propelling personalized medicine and drug discovery. This review also discusses ongoing challenges
+    including data quality, model interpretability, ethical concerns, and computational demands. By synthesizing current progress and emerging
+    frontiers, we provide insights to guide researchers in harnessing AI's transformative power across the biological spectrum from genes to
+    functional proteins.
+
+### R02486 | 2026 | Journal article | Lang: n/a
+TI: Fine-Tuning DiffDock-L for Allosteric Kinase Docking.
+AB: Allosteric kinase inhibitors are an important modality for overcoming resistance and achieving selectivity, yet most structure-based docking and
+    deep generative models are trained predominantly on orthosteric protein-ligand complexes. As a result, current methods often misplace allosteric
+    kinase ligands into the adenosine triphosphate (ATP)-binding site and fail to recover the correct binding mode. Here we curate AlloSet, a
+    kinome-wide, time-split data set of kinase-ligand complexes annotated by binding mode, to systematically evaluate and fine-tune the
+    diffusion-based docking model DiffDock-L for allosteric pose prediction. We explore several fine-tuning strategies, including increased dropout,
+    freezing of torsion parameters with translation/rotation-only fine-tuning, and molecular dynamics-based supersampling of receptor conformations
+    and ligand poses. The resulting DiffDock-L-Allo model is found to markedly improve pose-recovery metrics for Type III/IV allosteric binders while
+    preserving the performance on ATP-site ligands. Binding-mode-resolved evaluations and comparisons with cofolding models such as AlphaFold3 and
+    Boltz-2 highlight how targeted retraining reshapes the generative model's sampling distribution, offering practical guidance for adapting
+    AI-driven docking to challenging, low-data binding modes in kinase structure-based drug design.
+
+=== END OF BATCH b050 (50 records) ===

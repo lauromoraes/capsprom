@@ -1,0 +1,600 @@
+BATCH b022 -- 50 records: R01051 .. R01100
+
+### R01051 | 2013 | Unpublished | Lang: n/a
+TI: Tree split probabilities determine the branch lengths
+AB: The evolution of aligned DNA sequence sites is generally modeled by a Markov process operating along the edges of a phylogenetic tree. It is well
+    known that the probability distribution on the site patterns at the tips of the tree determines the tree and its branch lengths. However, the
+    number of patterns is typically much larger than the number of edges, suggesting considerable redundancy in the branch length estimation. In this
+    paper we ask whether the probabilities of just the `edge-specific' patterns (the ones that correspond to a change of state on a single edge)
+    suffice to recover the branch lengths of the tree, under a symmetric 2-state Markov process. We first show that this holds provided the branch
+    lengths are sufficiently short, by applying the inverse function theorem. We then consider whether this restriction to short branch lengths is
+    necessary, and show that for trees with up to four leaves it can be lifted. This leaves open the interesting question of whether this holds in
+    general.
+
+### R01052 | 2013 | Unpublished | Lang: n/a
+TI: Improved annotation of 3-prime untranslated regions and complex loci by combination of strand-specific Direct RNA Sequencing, RNA-seq and ESTs
+AB: The reference annotations made for a genome sequence provide the framework for all subsequent analyses of the genome. Correct annotation is
+    particularly important when interpreting the results of RNA-seq experiments where short sequence reads are mapped against the genome and assigned
+    to genes according to the annotation. Inconsistencies in annotations between the reference and the experimental system can lead to incorrect
+    interpretation of the effect on RNA expression of an experimental treatment or mutation in the system under study. Until recently, the genome-wide
+    annotation of 3-prime untranslated regions received less attention than coding regions and the delineation of intron/exon boundaries. In this
+    paper, data produced for samples in Human, Chicken and A. thaliana by the novel single-molecule, strand-specific, Direct RNA Sequencing technology
+    from Helicos Biosciences which locates 3-prime polyadenylation sites to within +/- 2 nt, were combined with archival EST and RNA-Seq data. Nine
+    examples are illustrated where this combination of data allowed: (1) gene and 3-prime UTR re-annotation (including extension of one 3-prime UTR by
+    5.9 kb); (2) disentangling of gene expression in complex regions; (3) clearer interpretation of small RNA expression and (4) identification of
+    novel genes. While the specific examples displayed here may become obsolete as genome sequences and their annotations are refined, the principles
+    laid out in this paper will be of general use both to those annotating genomes and those seeking to interpret existing publically available
+    annotations in the context of their own experimental data
+
+### R01053 | 2014 | Unpublished | Lang: n/a
+TI: Deception with Side Information in Biometric Authentication Systems
+AB: In this paper, we study the probability of successful deception of an uncompressed biometric authentication system with side information at the
+    adversary. It represents the scenario where the adversary may have correlated side information, e.g.,~a partial finger print or a DNA sequence of
+    a relative of the legitimate user. We find the optimal exponent of the deception probability by proving both the achievability and the converse.
+    Our proofs are based on the connection between the problem of deception with side information and the rate distortion problem with side
+    information at both the encoder and decoder.
+
+### R01054 | 2014 | Unpublished | Lang: n/a
+TI: Tackling drug resistant infection outbreaks of global pandemic Escherichia coli ST131 using evolutionary and epidemiological genomics
+AB: High-throughput molecular screening is required to investigate the origin and diffusion of antimicrobial resistance in pathogen outbreaks. The
+    most frequent cause of human infection is Escherichia coli, which is dominated by sequence type 131 (ST131), a set of rapidly radiating pandemic
+    clones. The highly infectious clades of ST131 originated firstly by a mutation enhancing virulence and adhesion. Secondly, single-nucleotide
+    polymorphisms occurred enabling fluoroquinolone-resistance, which is near-fixed in all ST131. Thirdly, broader resistance through beta-lactamases
+    has been gained and lost frequently, symptomatic of conflicting environmental selective effects. This flexible approach to gene exchange is
+    worrying and supports the proposition that ST131 will develop an even wider range of plasmid and chromosomal elements promoting antimicrobial
+    resistance. To stymie ST131, deep genome sequencing is required to understand the origin, evolution and spread of antimicrobial resistance genes.
+    Phylogenetic methods that decipher past events can predict future patterns of virulence and transmission based on genetic signatures of adaptation
+    and gene exchange. Both the effect of partial antimicrobial exposure and cell dormancy caused by variation in gene expression may accelerate the
+    development of resistance. High-throughput sequencing can decode measurable evolution of cell populations within patients associated with
+    systems-wide changes in gene expression during treatments. A multi-faceted approach can enhance assessment of antimicrobial resistance in E. coli
+    ST131 by examining transmission dynamics between hosts to achieve a goal of pre-empting resistance before it emerges by optimising antimicrobial
+    treatment protocols.
+
+### R01055 | 2014 | Unpublished | Lang: n/a
+TI: Nonlinearity arising from noncooperative transcription factor binding enhances negative feedback and promotes genetic oscillations
+AB: We study the effects of multiple binding sites in the promoter of a genetic oscillator. We evaluate the regulatory function of a promoter with
+    multiple binding sites in the absence of cooperative binding, and consider different hypotheses for how the number of bound repressors affects
+    transcription rate. Effective Hill exponents of the resulting regulatory functions reveal an increase in the nonlinearity of the feedback with the
+    number of binding sites. We identify optimal configurations that maximize the nonlinearity of the feedback. We use a generic model of a
+    biochemical oscillator to show that this increased nonlinearity is reflected in enhanced oscillations, with larger amplitudes over wider
+    oscillatory ranges. Although the study is motivated by genetic oscillations in the zebrafish segmentation clock, our findings may reveal a general
+    principle for gene regulation.
+
+### R01056 | 2015 | Unpublished | Lang: n/a
+TI: Estimating phylogenetic trees from genome-scale data
+AB: As researchers collect increasingly large molecular data sets to reconstruct the Tree of Life, the heterogeneity of signals in the genomes of
+    diverse organisms poses challenges for traditional phylogenetic analysis. A class of phylogenetic methods known as "species tree methods" have
+    been proposed to directly address one important source of gene tree heterogeneity, namely the incomplete lineage sorting or deep coalescence that
+    occurs when evolving lineages radiate rapidly, resulting in a diversity of gene trees from a single underlying species tree. Although such methods
+    are gaining in popularity, they are being adopted with caution in some quarters, in part because of an increasing number of examples of strong
+    phylogenetic conflict between concatenation or supermatrix methods and species tree methods. Here we review theory and empirical examples that
+    help clarify these conflicts. Thinking of concatenation as a special case of the more general model provided by the multispecies coalescent can
+    help explain a number of differences in the behavior of the two methods on phylogenomic data sets. Recent work suggests that species tree methods
+    are more robust than concatenation approaches to some of the classic challenges of phylogenetic analysis, including rapidly evolving sites in DNA
+    sequences, base compositional heterogeneity and long branch attraction. We show that approaches such as binning, designed to augment the signal in
+    species tree analyses, can distort the distribution of gene trees and are inconsistent. Computationally efficient species tree methods that
+    incorporate biological realism are a key to phylogenetic analysis of whole genome data.
+
+### R01057 | 2015 | Unpublished | Lang: n/a
+TI: Dependent Multinomial Models Made Easy: Stick Breaking with the Pólya-Gamma Augmentation
+AB: Many practical modeling problems involve discrete data that are best represented as draws from multinomial or categorical distributions. For
+    example, nucleotides in a DNA sequence, children's names in a given state and year, and text documents are all commonly modeled with multinomial
+    distributions. In all of these cases, we expect some form of dependency between the draws: the nucleotide at one position in the DNA strand may
+    depend on the preceding nucleotides, children's names are highly correlated from year to year, and topics in text may be correlated and dynamic.
+    These dependencies are not naturally captured by the typical Dirichlet-multinomial formulation. Here, we leverage a logistic stick-breaking
+    representation and recent innovations in Pólya-gamma augmentation to reformulate the multinomial distribution in terms of latent variables with
+    jointly Gaussian likelihoods, enabling us to take advantage of a host of Bayesian inference techniques for Gaussian models with minimal overhead.
+
+### R01058 | 2015 | Unpublished | Lang: n/a
+TI: A Provable Smoothing Approach for High Dimensional Generalized Regression with Applications in Genomics
+AB: In many applications, linear models fit the data poorly. This article studies an appealing alternative, the generalized regression model. This
+    model only assumes that there exists an unknown monotonically increasing link function connecting the response $Y$ to a single index $X^Tβ^*$ of
+    explanatory variables $X\in\mathbb{R}^d$. The generalized regression model is flexible and covers many widely used statistical models. It fits the
+    data generating mechanisms well in many real problems, which makes it useful in a variety of applications where regression models are regularly
+    employed. In low dimensions, rank-based M-estimators are recommended to deal with the generalized regression model, giving root-$n$ consistent
+    estimators of $β^*$. Applications of these estimators to high dimensional data, however, are questionable. This article studies, both
+    theoretically and practically, a simple yet powerful smoothing approach to handle the high dimensional generalized regression model.
+    Theoretically, a family of smoothing functions is provided, and the amount of smoothing necessary for efficient inference is carefully calculated.
+    Practically, our study is motivated by an important and challenging scientific problem: decoding gene regulation by predicting transcription
+    factors that bind to cis-regulatory elements. Applying our proposed method to this problem shows substantial improvement over the state-of-the-art
+    alternative in real data.
+
+### R01059 | 2016 | Unpublished | Lang: n/a
+TI: Modular non-repeating codes for DNA storage
+AB: We describe a strategy for constructing codes for DNA-based information storage by serial composition of weighted finite-state transducers. The
+    resulting state machines can integrate correction of substitution errors; synchronization by interleaving watermark and periodic marker signals;
+    conversion from binary to ternary, quaternary or mixed-radix sequences via an efficient block code; encoding into a DNA sequence that avoids
+    homopolymer, dinucleotide, or trinucleotide runs and other short local repeats; and detection/correction of errors (including local duplications,
+    burst deletions, and substitutions) that are characteristic of DNA sequencing technologies. We present software implementing these codes,
+    available at github.com/ihh/dnastore, with simulation results demonstrating that the generated DNA is free of short repeats and can be accurately
+    decoded even in the presence of substitutions, short duplications and deletions.
+
+### R01060 | 2016 | Unpublished | Lang: n/a
+TI: Rates of DNA Sequence Profiles for Practical Values of Read Lengths
+AB: A recent study by one of the authors has demonstrated the importance of profile vectors in DNA-based data storage. We provide exact values and
+    lower bounds on the number of profile vectors for finite values of alphabet size $q$, read length $\ell$, and word length $n$.Consequently, we
+    demonstrate that for $q\ge 2$ and $n\le q^{\ell/2-1}$, the number of profile vectors is at least $q^{κn}$ with $κ$ very close to one.In addition
+    to enumeration results, we provide a set of efficient encoding and decoding algorithms for each of two particular families of profile vectors.
+
+### R01061 | 2016 | Unpublished | Lang: n/a
+TI: Large scale modeling of antimicrobial resistance with interpretable classifiers
+AB: Antimicrobial resistance is an important public health concern that has implications in the practice of medicine worldwide. Accurately predicting
+    resistance phenotypes from genome sequences shows great promise in promoting better use of antimicrobial agents, by determining which antibiotics
+    are likely to be effective in specific clinical cases. In healthcare, this would allow for the design of treatment plans tailored for specific
+    individuals, likely resulting in better clinical outcomes for patients with bacterial infections. In this work, we present the recent work of
+    Drouin et al. (2016) on using Set Covering Machines to learn highly interpretable models of antibiotic resistance and complement it by providing a
+    large scale application of their method to the entire PATRIC database. We report prediction results for 36 new datasets and present the Kover AMR
+    platform, a new web-based tool allowing the visualization and interpretation of the generated models.
+
+### R01062 | 2017 | Unpublished | Lang: n/a
+TI: Models and information-theoretic bounds for nanopore sequencing
+AB: Nanopore sequencing is an emerging new technology for sequencing DNA, which can read long fragments of DNA (~50,000 bases) in contrast to most
+    current short-read sequencing technologies which can only read hundreds of bases. While nanopore sequencers can acquire long reads, the high error
+    rates (20%-30%) pose a technical challenge. In a nanopore sequencer, a DNA is migrated through a nanopore and current variations are measured. The
+    DNA sequence is inferred from this observed current pattern using an algorithm called a base-caller. In this paper, we propose a mathematical
+    model for the "channel" from the input DNA sequence to the observed current, and calculate bounds on the information extraction capacity of the
+    nanopore sequencer. This model incorporates impairments like (non-linear) inter-symbol interference, deletions, as well as random response. These
+    information bounds have two-fold application: (1) The decoding rate with a uniform input distribution can be used to calculate the average size of
+    the plausible list of DNA sequences given an observed current trace. This bound can be used to benchmark existing base-calling algorithms, as well
+    as serving a performance objective to design better nanopores. (2) When the nanopore sequencer is used as a reader in a DNA storage system, the
+    storage capacity is quantified by our bounds.
+
+### R01063 | 2017 | Unpublished | Lang: n/a
+TI: A deep generative model for gene expression profiles from single-cell RNA sequencing
+AB: We propose a probabilistic model for interpreting gene expression levels that are observed through single-cell RNA sequencing. In the model, each
+    cell has a low-dimensional latent representation. Additional latent variables account for technical effects that may erroneously set some
+    observations of gene expression levels to zero. Conditional distributions are specified by neural networks, giving the proposed model enough
+    flexibility to fit the data well. We use variational inference and stochastic optimization to approximate the posterior distribution. The
+    inference procedure scales to over one million cells, whereas competing algorithms do not. Even for smaller datasets, for several tasks, the
+    proposed procedure outperforms state-of-the-art methods like ZIFA and ZINB-WaVE. We also extend our framework to account for batch effects and
+    other confounding factors, and propose a Bayesian hypothesis test for differential expression that outperforms DESeq2.
+
+### R01064 | 2017 | Unpublished | Lang: n/a
+TI: A deep generative model for single-cell RNA sequencing with application to detecting differentially expressed genes
+AB: We propose a probabilistic model for interpreting gene expression levels that are observed through single-cell RNA sequencing. In the model, each
+    cell has a low-dimensional latent representation. Additional latent variables account for technical effects that may erroneously set some
+    observations of gene expression levels to zero. Conditional distributions are specified by neural networks, giving the proposed model enough
+    flexibility to fit the data well. We use variational inference and stochastic optimization to approximate the posterior distribution. The
+    inference procedure scales to over one million cells, whereas competing algorithms do not. Even for smaller datasets, for several tasks, the
+    proposed procedure outperforms state-of-the-art methods like ZIFA and ZINB-WaVE. We also extend our framework to take into account batch effects
+    and other confounding factors and propose a natural Bayesian hypothesis framework for differential expression that outperforms tradition DESeq2.
+
+### R01065 | 2017 | Unpublished | Lang: n/a
+TI: Training GANs with Optimism
+AB: We address the issue of limit cycling behavior in training Generative Adversarial Networks and propose the use of Optimistic Mirror Decent (OMD)
+    for training Wasserstein GANs. Recent theoretical results have shown that optimistic mirror decent (OMD) can enjoy faster regret rates in the
+    context of zero-sum games. WGANs is exactly a context of solving a zero-sum game with simultaneous no-regret dynamics. Moreover, we show that
+    optimistic mirror decent addresses the limit cycling problem in training WGANs. We formally show that in the case of bi-linear zero-sum games the
+    last iterate of OMD dynamics converges to an equilibrium, in contrast to GD dynamics which are bound to cycle. We also portray the huge
+    qualitative difference between GD and OMD dynamics with toy examples, even when GD is modified with many adaptations proposed in the recent
+    literature, such as gradient penalty or momentum. We apply OMD WGAN training to a bioinformatics problem of generating DNA sequences. We observe
+    that models trained with OMD achieve consistently smaller KL divergence with respect to the true underlying distribution, than models trained with
+    GD variants. Finally, we introduce a new algorithm, Optimistic Adam, which is an optimistic variant of Adam. We apply it to WGAN training on
+    CIFAR10 and observe improved performance in terms of inception score as compared to Adam.
+
+### R01066 | 2017 | Unpublished | Lang: n/a
+TI: Generating and designing DNA with deep generative models
+AB: We propose generative neural network methods to generate DNA sequences and tune them to have desired properties. We present three approaches:
+    creating synthetic DNA sequences using a generative adversarial network; a DNA-based variant of the activation maximization ("deep dream") design
+    method; and a joint procedure which combines these two approaches together. We show that these tools capture important structures of the data and,
+    when applied to designing probes for protein binding microarrays, allow us to generate new sequences whose properties are estimated to be superior
+    to those found in the training data. We believe that these results open the door for applying deep generative models to advance genomics research.
+
+### R01067 | 2017 | Unpublished | Lang: n/a
+TI: Analysis of Inducer and Operator Binding for Cyclic-AMP Receptor Protein Mutants
+AB: Allosteric transcription factors undergo binding events both at their inducer binding sites as well as at distinct DNA binding domains, and it is
+    often difficult to disentangle the structural and functional consequences of these two classes of interactions. In this work, we compare the
+    ability of two statistical mechanical models - the Monod-Wyman-Changeux (MWC) and the Koshland-Némethy-Filmer (KNF) models of protein
+    conformational change - to characterize the multi-step activation mechanism of the broadly acting cyclic-AMP receptor protein (CRP). We first
+    consider the allosteric transition resulting from cyclic-AMP binding to CRP, then analyze how CRP binds to its operator, and finally investigate
+    the ability of CRP to activate gene expression. In light of these models, we examine data from a beautiful recent experiment that created a
+    single-chain version of the CRP homodimer, thereby enabling each subunit to be mutated separately. Using this construct, six mutants were created
+    using all possible combinations of the wild type subunit, a D53H mutant subunit, and an S62F mutant subunit. We demonstrate that both the MWC and
+    KNF models can explain the behavior of all six mutants using a small, self-consistent set of parameters. In comparing the results, we find that
+    the MWC model slightly outperforms the KNF model in the quality of its fits, but more importantly the parameters inferred by the MWC model are
+    more in line with structural knowledge of CRP. In addition, we discuss how the conceptual framework developed here for CRP enables us to not
+    merely analyze data retrospectively, but has the predictive power to determine how combinations of mutations will interact, how double mutants
+    will behave, and how each construct would regulate gene expression.
+
+### R01068 | 2018 | Unpublished | Lang: n/a
+TI: MAGAN: Aligning Biological Manifolds
+AB: It is increasingly common in many types of natural and physical systems (especially biological systems) to have different types of measurements
+    performed on the same underlying system. In such settings, it is important to align the manifolds arising from each measurement in order to
+    integrate such data and gain an improved picture of the system. We tackle this problem using generative adversarial networks (GANs). Recently,
+    GANs have been utilized to try to find correspondences between sets of samples. However, these GANs are not explicitly designed for proper
+    alignment of manifolds. We present a new GAN called the Manifold-Aligning GAN (MAGAN) that aligns two manifolds such that related points in each
+    measurement space are aligned together. We demonstrate applications of MAGAN in single-cell biology in integrating two different measurement types
+    together. In our demonstrated examples, cells from the same tissue are measured with both genomic (single-cell RNA-sequencing) and proteomic (mass
+    cytometry) technologies. We show that the MAGAN successfully aligns them such that known correlations between measured markers are improved
+    compared to other recently proposed models.
+
+### R01069 | 2018 | Unpublished | Lang: n/a
+TI: A Likelihood-Free Inference Framework for Population Genetic Data using Exchangeable Neural Networks
+AB: An explosion of high-throughput DNA sequencing in the past decade has led to a surge of interest in population-scale inference with whole-genome
+    data. Recent work in population genetics has centered on designing inference methods for relatively simple model classes, and few scalable
+    general-purpose inference techniques exist for more realistic, complex models. To achieve this, two inferential challenges need to be addressed:
+    (1) population data are exchangeable, calling for methods that efficiently exploit the symmetries of the data, and (2) computing likelihoods is
+    intractable as it requires integrating over a set of correlated, extremely high-dimensional latent variables. These challenges are traditionally
+    tackled by likelihood-free methods that use scientific simulators to generate datasets and reduce them to hand-designed, permutation-invariant
+    summary statistics, often leading to inaccurate inference. In this work, we develop an exchangeable neural network that performs summary
+    statistic-free, likelihood-free inference. Our framework can be applied in a black-box fashion across a variety of simulation-based tasks, both
+    within and outside biology. We demonstrate the power of our approach on the recombination hotspot testing problem, outperforming the
+    state-of-the-art.
+
+### R01070 | 2018 | Unpublished | Lang: n/a
+TI: Feedback GAN (FBGAN) for DNA: a Novel Feedback-Loop Architecture for Optimizing Protein Functions
+AB: Generative Adversarial Networks (GANs) represent an attractive and novel approach to generate realistic data, such as genes, proteins, or drugs,
+    in synthetic biology. Here, we apply GANs to generate synthetic DNA sequences encoding for proteins of variable length. We propose a novel
+    feedback-loop architecture, called Feedback GAN (FBGAN), to optimize the synthetic gene sequences for desired properties using an external
+    function analyzer. The proposed architecture also has the advantage that the analyzer need not be differentiable. We apply the feedback-loop
+    mechanism to two examples: 1) generating synthetic genes coding for antimicrobial peptides, and 2) optimizing synthetic genes for the secondary
+    structure of their resulting peptides. A suite of metrics demonstrate that the GAN generated proteins have desirable biophysical properties. The
+    FBGAN architecture can also be used to optimize GAN-generated datapoints for useful properties in domains beyond genomics.
+
+### R01071 | 2018 | Unpublished | Lang: n/a
+TI: Information Constraints on Auto-Encoding Variational Bayes
+AB: Parameterizing the approximate posterior of a generative model with neural networks has become a common theme in recent machine learning research.
+    While providing appealing flexibility, this approach makes it difficult to impose or assess structural constraints such as conditional
+    independence. We propose a framework for learning representations that relies on Auto-Encoding Variational Bayes and whose search space is
+    constrained via kernel-based measures of independence. In particular, our method employs the $d$-variable Hilbert-Schmidt Independence Criterion
+    (dHSIC) to enforce independence between the latent representations and arbitrary nuisance factors. We show how to apply this method to a range of
+    problems, including the problems of learning invariant representations and the learning of interpretable representations. We also present a
+    full-fledged application to single-cell RNA sequencing (scRNA-seq). In this setting the biological signal is mixed in complex ways with sequencing
+    errors and sampling effects. We show that our method out-performs the state-of-the-art in this domain.
+
+### R01072 | 2018 | Unpublished | Europe PMC: Journal article | Lang: n/a
+TI: Design of metalloproteins and novel protein folds using variational autoencoders
+AB: The design of novel proteins has many applications but remains an attritional process with success in isolated cases. Meanwhile, deep learning
+    technologies have exploded in popularity in recent years and are increasingly applicable to biology due to the rise in available data. We attempt
+    to link protein design and deep learning by using variational autoencoders to generate protein sequences conditioned on desired properties.
+    Potential copper and calcium binding sites are added to non-metal binding proteins without human intervention and compared to a hidden Markov
+    model. In another use case, a grammar of protein structures is developed and used to produce sequences for a novel protein topology. One candidate
+    structure is found to be stable by molecular dynamics simulation. The ability of our model to confine the vast search space of protein sequences
+    and to scale easily has the potential to assist in a variety of protein design tasks.
+
+### R01073 | 2018 | Unpublished | Lang: n/a
+TI: A colloid approach to self-assembling antibodies
+AB: Concentrated solutions of monoclonal antibodies have attracted considerable attention due to their importance in pharmaceutical formulations, yet
+    their tendency to aggregate and the resulting high solution viscosity has posed considerable problems. It remains a very difficult task to
+    understand and predict the phase behavior and stability of such solutions. Here we present a systematic study of the concentration dependence of
+    the structural and dynamic properties of monoclonal antibodies using a combination of different scattering methods and microrheological
+    experiments. To interpret these data, we use a colloid-inspired approach based on a simple patchy model, which explicitly takes into account the
+    anisotropic shape and the charge distribution of the molecules. Combining theory, simulations and experiments, we are able to disentangle
+    self-assembly and intermolecular interactions and to quantitatively describe the concentration dependence of structural and dynamic quantities
+    such as the osmotic compressibility, the collective diffusion coefficient and the zero shear viscosity over the entire range of investigated
+    concentrations. This simple patchy model not only allows us to consistently describe the thermodynamic and dynamic behavior of mAb solutions, but
+    also provides a robust estimate of the attraction between their binding sites. It will thus be an ideal starting point for future work on antibody
+    formulations, as it provides a quantitative assessment of the effects of additional excipients or chemical modifications on antibody interactions,
+    and a prediction of their effect on solution viscosity.
+
+### R01074 | 2018 | Unpublished | Lang: n/a
+TI: Towards the Latent Transcriptome
+AB: In this work we propose a method to compute continuous embeddings for kmers from raw RNA-seq data, without the need for alignment to a reference
+    genome. The approach uses an RNN to transform kmers of the RNA-seq reads into a 2 dimensional representation that is used to predict abundance of
+    each kmer. We report that our model captures information of both DNA sequence similarity as well as DNA sequence abundance in the embedding latent
+    space, that we call the Latent Transcriptome. We confirm the quality of these vectors by comparing them to known gene sub-structures and report
+    that the latent space recovers exon information from raw RNA-Seq data from acute myeloid leukemia patients. Furthermore we show that this latent
+    space allows the detection of genomic abnormalities such as translocations as well as patient-specific mutations, making this representation space
+    both useful for visualization as well as analysis.
+
+### R01075 | 2018 | Unpublished | Lang: n/a
+TI: Design by adaptive sampling
+AB: We present a probabilistic modeling framework and adaptive sampling algorithm wherein unsupervised generative models are combined with black box
+    predictive models to tackle the problem of input design. In input design, one is given one or more stochastic "oracle" predictive functions, each
+    of which maps from the input design space (e.g. DNA sequences or images) to a distribution over a property of interest (e.g. protein fluorescence
+    or image content). Given such stochastic oracles, the problem is to find an input that is expected to maximize one or more properties, or to
+    achieve a specified value of one or more properties, or any combination thereof. We demonstrate experimentally that our approach substantially
+    outperforms other recently presented methods for tackling a specific version of this problem, namely, maximization when the oracle is assumed to
+    be deterministic and unbiased. We also demonstrate that our method can tackle more general versions of the problem.
+
+### R01076 | 2018 | Unpublished | Lang: n/a
+TI: Online Markov Decoding: Lower Bounds and Near-Optimal Approximation Algorithms
+AB: We resolve the fundamental problem of online decoding with general $n^{th}$ order ergodic Markov chain models. Specifically, we provide
+    deterministic and randomized algorithms whose performance is close to that of the optimal offline algorithm even when latency is small. Our
+    algorithms admit efficient implementation via dynamic programs, and readily extend to (adversarial) non-stationary or time-varying settings. We
+    also establish lower bounds for online methods under latency constraints in both deterministic and randomized settings, and show that no online
+    algorithm can perform significantly better than our algorithms. Empirically, just with latency one, our algorithm outperforms the online step
+    algorithm by over 30\% in terms of decoding agreement with the optimal algorithm on genome sequence data.
+
+### R01077 | 2018 | Unpublished | Lang: n/a
+TI: Tropical Modeling of Weighted Transducer Algorithms on Graphs
+AB: Weighted Finite State Transducers (WFSTs) are versatile data structures that can model a great number of problems, ranging from Automatic Speech
+    Recognition to DNA sequencing. Traditional computer science algorithms are employed when working with these structures in order to optimise their
+    size, but also the runtime of decoding algorithms. However, these algorithms are not unified under a common framework that would allow for their
+    treatment as a whole. Moreover, the inherent geometrical representation of WFSTs, coupled with the topology-preserving algorithms that operate on
+    them make the structures ideal for tropical analysis. The benefits of such analysis have a twofold nature; first, matrix operations offer a
+    connection to nonlinear vector space and spectral theory, and, second, tropical algebra offers a connection to tropical geometry. In this work we
+    model some of the most frequently used algorithms in WFSTs by using tropical algebra; this provides a theoretical unification and allows us to
+    also analyse aspects of their tropical geometry. Further, we provide insights via numerical examples.
+
+### R01078 | 2018 | Unpublished | Lang: n/a
+TI: Reconstructing probabilistic trees of cellular differentiation from single-cell RNA-seq data
+AB: Until recently, transcriptomics was limited to bulk RNA sequencing, obscuring the underlying expression patterns of individual cells in favor of a
+    global average. Thanks to technological advances, we can now profile gene expression across thousands or millions of individual cells in parallel.
+    This new type of data has led to the intriguing discovery that individual cell profiles can reflect the imprint of time or dynamic processes.
+    However, synthesizing this information to reconstruct dynamic biological phenomena from data that are noisy, heterogenous, and sparse---and from
+    processes that may unfold asynchronously---poses a complex computational and statistical challenge. Here, we develop a full generative model for
+    probabilistically reconstructing trees of cellular differentiation from single-cell RNA-seq data. Specifically, we extend the framework of the
+    classical Dirichlet diffusion tree to simultaneously infer branch topology and latent cell states along continuous trajectories over the full
+    tree. In tandem, we construct a novel Markov chain Monte Carlo sampler that interleaves Metropolis-Hastings and message passing to leverage model
+    structure for efficient inference. Finally, we demonstrate that these techniques can recover latent trajectories from simulated single-cell
+    transcriptomes. While this work is motivated by cellular differentiation, we derive a tractable model that provides flexible densities for any
+    data (coupled with an appropriate noise model) that arise from continuous evolution along a latent nonparametric tree.
+
+### R01079 | 2018 | Unpublished | Lang: n/a
+TI: Enhancing Blood Glucose Prediction with Meal Absorption and Physical Exercise Information
+AB: Objective: Numerous glucose prediction algorithm have been proposed to empower type 1 diabetes (T1D) management. Most of these algorithms only
+    account for input such as glucose, insulin and carbohydrate, which limits their performance. Here, we present a novel glucose prediction algorithm
+    which, in addition to standard inputs, accounts for meal absorption and physical exercise information to enhance prediction accuracy. Methods: a
+    compartmental model of glucose-insulin dynamics combined with a deconvolution technique for state estimation is employed for glucose prediction.
+    In silico data corresponding from the 10 adult subjects of UVa-Padova simulator, and clinical data from 10 adults with T1D were used. Finally, a
+    comparison against a validated glucose prediction algorithm based on a latent variable with exogenous input (LVX) model is provided. Results: For
+    a prediction horizon of 60 minutes, accounting for meal absorption and physical exercise improved glucose forecasting accuracy. In particular,
+    root mean square error (mg/dL) went from 26.68 to 23.89, p<0.001 (in silico data); and from 37.02 to 35.96, p<0.001 (clinical data - only meal
+    information). Such improvement in accuracy was translated into significant improvements on hypoglycaemia and hyperglycaemia prediction. Finally,
+    the performance of the proposed algorithm is statistically superior to that of the LVX algorithm (26.68 vs. 32.80, p<0.001 (in silico data); 37.02
+    vs. 49.17, p<0.01 (clinical data). Conclusion: Taking into account meal absorption and physical exercise information improves glucose prediction
+    accuracy.
+
+### R01080 | 2018 | Unpublished | Lang: n/a
+TI: A Method to Facilitate Cancer Detection and Type Classification from Gene Expression Data using a Deep Autoencoder and Neural Network
+AB: With the increased affordability and availability of whole-genome sequencing, large-scale and high-throughput gene expression is widely used to
+    characterize diseases, including cancers. However, establishing specificity in cancer diagnosis using gene expression data continues to pose
+    challenges due to the high dimensionality and complexity of the data. Here we present models of deep learning (DL) and apply them to gene
+    expression data for the diagnosis and categorization of cancer. In this study, we have developed two DL models using messenger ribonucleic acid
+    (mRNA) datasets available from the Genomic Data Commons repository. Our models achieved 98% accuracy in cancer detection, with false negative and
+    false positive rates below 1.7%. In our results, we demonstrated that 18 out of 32 cancer-typing classifications achieved more than 90% accuracy.
+    Due to the limitation of a small sample size (less than 50 observations), certain cancers could not achieve a higher accuracy in typing
+    classification, but still achieved high accuracy for the cancer detection task. To validate our models, we compared them with traditional
+    statistical models. The main advantage of our models over traditional cancer detection is the ability to use data from various cancer types to
+    automatically form features to enhance the detection and diagnosis of a specific cancer type.
+
+### R01081 | 2019 | Unpublished | Lang: n/a
+TI: AnomiGAN: Generative adversarial networks for anonymizing private medical data
+AB: Typical personal medical data contains sensitive information about individuals. Storing or sharing the personal medical data is thus often risky.
+    For example, a short DNA sequence can provide information that can not only identify an individual, but also his or her relatives. Nonetheless,
+    most countries and researchers agree on the necessity of collecting personal medical data. This stems from the fact that medical data, including
+    genomic data, are an indispensable resource for further research and development regarding disease prevention and treatment. To prevent personal
+    medical data from being misused, techniques to reliably preserve sensitive information should be developed for real world application. In this
+    paper, we propose a framework called anonymized generative adversarial networks (AnomiGAN), to improve the maintenance of privacy of personal
+    medical data, while also maintaining high prediction performance. We compared our method to state-of-the-art techniques and observed that our
+    method preserves the same level of privacy as differential privacy (DP), but had better prediction results. We also observed that there is a
+    trade-off between privacy and performance results depending on the degree of preservation of the original data. Here, we provide a mathematical
+    overview of our proposed model and demonstrate its validation using UCI machine learning repository datasets in order to highlight its utility in
+    practice. Experimentally, our approach delivers a better performance compared to that of the DP approach.
+
+### R01082 | 2019 | Unpublished | Lang: n/a
+TI: A data-driven proxy to Stoke's flow in porous media
+AB: The objective for this work is to develop a data-driven proxy to high-fidelity numerical flow simulations using digital images. The proposed model
+    can capture the flow field and permeability in a large verity of digital porous media based on solid grain geometry and pore size distribution by
+    detailed analyses of the local pore geometry and the local flow fields. To develop the model, the detailed pore space geometry and simulation runs
+    data from 3500 two-dimensional high-fidelity Lattice Boltzmann simulation runs are used to train and to predict the solutions with a high accuracy
+    in much less computational time. The proposed methodology harness the enormous amount of generated data from high-fidelity flow simulations to
+    decode the often under-utilized patterns in simulations and to accurately predict solutions to new cases. The developed model can truly capture
+    the physics of the problem and enhance prediction capabilities of the simulations at a much lower cost. These predictive models, in essence, do
+    not spatio-temporally reduce the order of the problem. They, however, possess the same numerical resolutions as their Lattice Boltzmann
+    simulations equivalents do with the great advantage that their solutions can be achieved by significant reduction in computational costs (speed
+    and memory).
+
+### R01083 | 2019 | Unpublished | Lang: n/a
+TI: A joint model of unpaired data from scRNA-seq and spatial transcriptomics for imputing missing gene expression measurements
+AB: Spatial studies of transcriptome provide biologists with gene expression maps of heterogeneous and complex tissues. However, most experimental
+    protocols for spatial transcriptomics suffer from the need to select beforehand a small fraction of genes to be quantified over the entire
+    transcriptome. Standard single-cell RNA sequencing (scRNA-seq) is more prevalent, easier to implement and can in principle capture any gene but
+    cannot recover the spatial location of the cells. In this manuscript, we focus on the problem of imputation of missing genes in spatial
+    transcriptomic data based on (unpaired) standard scRNA-seq data from the same biological tissue. Building upon domain adaptation work, we propose
+    gimVI, a deep generative model for the integration of spatial transcriptomic data and scRNA-seq data that can be used to impute missing genes.
+    After describing our generative model and an inference procedure for it, we compare gimVI to alternative methods from computational biology or
+    domain adaptation on real datasets and outperform Seurat Anchors, Liger and CORAL to impute held-out genes.
+
+### R01084 | 2019 | Unpublished | Lang: n/a
+TI: Likelihood Ratios for Out-of-Distribution Detection
+AB: Discriminative neural networks offer little or no performance guarantees when deployed on data not generated by the same process as the training
+    distribution. On such out-of-distribution (OOD) inputs, the prediction may not only be erroneous, but confidently so, limiting the safe deployment
+    of classifiers in real-world applications. One such challenging application is bacteria identification based on genomic sequences, which holds the
+    promise of early detection of diseases, but requires a model that can output low confidence predictions on OOD genomic sequences from new bacteria
+    that were not present in the training data. We introduce a genomics dataset for OOD detection that allows other researchers to benchmark progress
+    on this important problem. We investigate deep generative model based approaches for OOD detection and observe that the likelihood score is
+    heavily affected by population level background statistics. We propose a likelihood ratio method for deep generative models which effectively
+    corrects for these confounding background statistics. We benchmark the OOD detection performance of the proposed method against existing
+    approaches on the genomics dataset and show that our method achieves state-of-the-art performance. We demonstrate the generality of the proposed
+    method by showing that it significantly improves OOD detection when applied to deep generative models of images.
+
+### R01085 | 2019 | Unpublished | Lang: n/a
+TI: Unsupervised Representation Learning of DNA Sequences
+AB: Recently several deep learning models have been used for DNA sequence based classification tasks. Often such tasks require long and variable
+    length DNA sequences in the input. In this work, we use a sequence-to-sequence autoencoder model to learn a latent representation of a fixed
+    dimension for long and variable length DNA sequences in an unsupervised manner. We evaluate both quantitatively and qualitatively the learned
+    latent representation for a supervised task of splice site classification. The quantitative evaluation is done under two different settings. Our
+    experiments show that these representations can be used as features or priors in closely related tasks such as splice site classification.
+    Further, in our qualitative analysis, we use a model attribution technique Integrated Gradients to infer significant sequence signatures
+    influencing the classification accuracy. We show the identified splice signatures resemble well with the existing knowledge.
+
+### R01086 | 2019 | Unpublished | Lang: n/a
+TI: Bayesian Gamma-Negative Binomial Modeling of Single-Cell RNA Sequencing Data
+AB: Background: Single-cell RNA sequencing (scRNA-seq) is a powerful profiling technique at the single-cell resolution. Appropriate analysis of
+    scRNA-seq data can characterize molecular heterogeneity and shed light into the underlying cellular process to better understand development and
+    disease mechanisms. The unique analytic challenge is to appropriately model highly over-dispersed scRNA-seq count data with prevalent dropouts
+    (zero counts), making zero-inflated dimensionality reduction techniques popular for scRNA-seq data analyses. Employing zero-inflated
+    distributions, however, may place extra emphasis on zero counts, leading to potential bias when identifying the latent structure of the data.
+    Results: In this paper, we propose a fully generative hierarchical gamma-negative binomial (hGNB) model of scRNA-seq data, obviating the need for
+    explicitly modeling zero inflation. At the same time, hGNB can naturally account for covariate effects at both the gene and cell levels to
+    identify complex latent representations of scRNA-seq data, without the need for commonly adopted pre-processing steps such as normalization.
+    Efficient Bayesian model inference is derived by exploiting conditional conjugacy via novel data augmentation techniques. Conclusion: Experimental
+    results on both simulated data and several real-world scRNA-seq datasets suggest that hGNB is a powerful tool for cell cluster discovery as well
+    as cell lineage inference.
+
+### R01087 | 2019 | Unpublished | Lang: n/a
+TI: Enhancing Traffic Scene Predictions with Generative Adversarial Networks
+AB: We present a new two-stage pipeline for predicting frames of traffic scenes where relevant objects can still reliably be detected. Using a recent
+    video prediction network, we first generate a sequence of future frames based on past frames. A second network then enhances these frames in order
+    to make them appear more realistic. This ensures the quality of the predicted frames to be sufficient to enable accurate detection of objects,
+    which is especially important for autonomously driving cars. To verify this two-stage approach, we conducted experiments on the Cityscapes
+    dataset. For enhancing, we trained two image-to-image translation methods based on generative adversarial networks, one for blind motion
+    deblurring and one for image super-resolution. All resulting predictions were quantitatively evaluated using both traditional metrics and a
+    state-of-the-art object detection network showing that the enhanced frames appear qualitatively improved. While the traditional image comparison
+    metrics, i.e., MSE, PSNR, and SSIM, failed to confirm this visual impression, the object detection evaluation resembles it well. The best
+    performing prediction-enhancement pipeline is able to increase the average precision values for detecting cars by about 9% for each prediction
+    step, compared to the non-enhanced predictions.
+
+### R01088 | 2019 | Unpublished | Lang: n/a
+TI: Mixture-of-Experts Variational Autoencoder for Clustering and Generating from Similarity-Based Representations on Single Cell Data
+AB: Clustering high-dimensional data, such as images or biological measurements, is a long-standingproblem and has been studied extensively. Recently,
+    Deep Clustering has gained popularity due toits flexibility in fitting the specific peculiarities of complex data. Here we introduce the
+    Mixture-of-Experts Similarity Variational Autoencoder (MoE-Sim-VAE), a novel generative clustering model.The model can learn multi-modal
+    distributions of high-dimensional data and use these to generaterealistic data with high efficacy and efficiency. MoE-Sim-VAE is based on a
+    Variational Autoencoder(VAE), where the decoder consists of a Mixture-of-Experts (MoE) architecture. This specific architecture allows for various
+    modes of the data to be automatically learned by means of the experts.Additionally, we encourage the lower dimensional latent representation of
+    our model to follow aGaussian mixture distribution and to accurately represent the similarities between the data points. Weassess the performance
+    of our model on the MNIST benchmark data set and challenging real-worldtasks of clustering mouse organs from single-cell RNA-sequencing
+    measurements and defining cellsubpopulations from mass cytometry (CyTOF) measurements on hundreds of different datasets.MoE-Sim-VAE exhibits
+    superior clustering performance on all these tasks in comparison to thebaselines as well as competitor methods.
+
+### R01089 | 2019 | Unpublished | Lang: n/a
+TI: Class-Conditional VAE-GAN for Local-Ancestry Simulation
+AB: Local ancestry inference (LAI) allows identification of the ancestry of all chromosomal segments in admixed individuals, and it is a critical step
+    in the analysis of human genomes with applications from pharmacogenomics and precision medicine to genome-wide association studies. In recent
+    years, many LAI techniques have been developed in both industry and academic research. However, these methods require large training data sets of
+    human genomic sequences from the ancestries of interest. Such reference data sets are usually limited, proprietary, protected by privacy
+    restrictions, or otherwise not accessible to the public. Techniques to generate training samples that resemble real haploid sequences from
+    ancestries of interest can be useful tools in such scenarios, since a generalized model can often be shared, but the unique human sample sequences
+    cannot. In this work we present a class-conditional VAE-GAN to generate new human genomic sequences that can be used to train local ancestry
+    inference (LAI) algorithms. We evaluate the quality of our generated data by comparing the performance of a state-of-the-art LAI method when
+    trained with generated versus real data.
+
+### R01090 | 2020 | Unpublished | Lang: n/a
+TI: Decision-Making with Auto-Encoding Variational Bayes
+AB: To make decisions based on a model fit with auto-encoding variational Bayes (AEVB), practitioners often let the variational distribution serve as
+    a surrogate for the posterior distribution. This approach yields biased estimates of the expected risk, and therefore leads to poor decisions for
+    two reasons. First, the model fit with AEVB may not equal the underlying data distribution. Second, the variational distribution may not equal the
+    posterior distribution under the fitted model. We explore how fitting the variational distribution based on several objective functions other than
+    the ELBO, while continuing to fit the generative model based on the ELBO, affects the quality of downstream decisions. For the probabilistic
+    principal component analysis model, we investigate how importance sampling error, as well as the bias of the model parameter estimates, varies
+    across several approximate posteriors when used as proposal distributions. Our theoretical results suggest that a posterior approximation distinct
+    from the variational distribution should be used for making decisions. Motivated by these theoretical results, we propose learning several
+    approximate proposals for the best model and combining them using multiple importance sampling for decision-making. In addition to toy examples,
+    we present a full-fledged case study of single-cell RNA sequencing. In this challenging instance of multiple hypothesis testing, our proposed
+    approach surpasses the current state of the art.
+
+### R01091 | 2020 | Unpublished | Lang: n/a
+TI: Efficient Compression of Long Arbitrary Sequences with No Reference at the Encoder
+AB: In a distributed information application an encoder compresses an arbitrary vector while a similar reference vector is available to the decoder as
+    side information. For the Hamming-distance similarity measure, and when guaranteed perfect reconstruction is required, we present two
+    contributions to the solution of this problem. One result shows that when a set of potential reference vectors is available to the encoder, lower
+    compression rates can be achieved when the set satisfies a certain clustering property. Another result reduces the best known decoding complexity
+    from exponential in the vector length $n$ to $O(n^{1.5})$ by generalized concatenation of inner coset codes and outer error-correcting codes. One
+    potential application of the results is the compression of DNA sequences, where similar (but not identical) reference vectors are shared among
+    senders and receivers.
+
+### R01092 | 2020 | Unpublished | Lang: n/a
+TI: Knowledge synthesis from 100 million biomedical documents augments the deep expression profiling of coronavirus receptors
+AB: The COVID-19 pandemic demands assimilation of all available biomedical knowledge to decode its mechanisms of pathogenicity and transmission.
+    Despite the recent renaissance in unsupervised neural networks for decoding unstructured natural languages, a platform for the real-time synthesis
+    of the exponentially growing biomedical literature and its comprehensive triangulation with deep omic insights is not available. Here, we present
+    the nferX platform for dynamic inference from over 45 quadrillion possible conceptual associations extracted from unstructured biomedical text,
+    and their triangulation with Single Cell RNA-sequencing based insights from over 25 tissues. Using this platform, we identify intersections
+    between the pathologic manifestations of COVID-19 and the comprehensive expression profile of the SARS-CoV-2 receptor ACE2. We find that tongue
+    keratinocytes and olfactory epithelial cells are likely under-appreciated targets of SARS-CoV-2 infection, correlating with reported loss of sense
+    of taste and smell as early indicators of COVID-19 infection, including in otherwise asymptomatic patients. Airway club cells, ciliated cells and
+    type II pneumocytes in the lung, and enterocytes of the gut also express ACE2. This study demonstrates how a holistic data science platform can
+    leverage unprecedented quantities of structured and unstructured publicly available data to accelerate the generation of impactful biological
+    insights and hypotheses.
+
+### R01093 | 2020 | Unpublished | Lang: n/a
+TI: Helix: Algorithm/Architecture Co-design for Accelerating Nanopore Genome Base-calling
+AB: Nanopore genome sequencing is the key to enabling personalized medicine, global food security, and virus surveillance. The state-of-the-art
+    base-callers adopt deep neural networks (DNNs) to translate electrical signals generated by nanopore sequencers to digital DNA symbols. A
+    DNN-based base-caller consumes $44.5\%$ of total execution time of a nanopore sequencing pipeline. However, it is difficult to quantize a
+    base-caller and build a power-efficient processing-in-memory (PIM) to run the quantized base-caller. In this paper, we propose a novel
+    algorithm/architecture co-designed PIM, Helix, to power-efficiently and accurately accelerate nanopore base-calling. From algorithm perspective,
+    we present systematic error aware training to minimize the number of systematic errors in a quantized base-caller. From architecture perspective,
+    we propose a low-power SOT-MRAM-based ADC array to process analog-to-digital conversion operations and improve power efficiency of prior DNN PIMs.
+    Moreover, we revised a traditional NVM-based dot-product engine to accelerate CTC decoding operations, and create a SOT-MRAM binary comparator
+    array to process read voting. Compared to state-of-the-art PIMs, Helix improves base-calling throughput by $6\times$, throughput per Watt by
+    $11.9\times$ and per $mm^2$ by $7.5\times$ without degrading base-calling accuracy.
+
+### R01094 | 2020 | Unpublished | Lang: n/a
+TI: Generating 3D Molecular Structures Conditional on a Receptor Binding Site with Deep Generative Models
+AB: Deep generative models have been applied with increasing success to the generation of two dimensional molecules as SMILES strings and molecular
+    graphs. In this work we describe for the first time a deep generative model that can generate 3D molecular structures conditioned on a
+    three-dimensional (3D) binding pocket. Using convolutional neural networks, we encode atomic density grids into separate receptor and ligand
+    latent spaces. The ligand latent space is variational to support sampling of new molecules. A decoder network generates atomic densities of novel
+    ligands conditioned on the receptor. Discrete atoms are then fit to these continuous densities to create molecular structures. We show that valid
+    and unique molecules can be readily sampled from the variational latent space defined by a reference `seed' structure and generated structures
+    have reasonable interactions with the binding site. As structures are sampled farther in latent space from the seed structure, the novelty of the
+    generated structures increases, but the predicted binding affinity decreases. Overall, we demonstrate the feasibility of conditional 3D molecular
+    structure generation and provide a starting point for methods that also explicitly optimize for desired molecular properties, such as high binding
+    affinity.
+
+### R01095 | 2020 | Unpublished | Lang: n/a
+TI: Concatenated Codes for Recovery From Multiple Reads of DNA Sequences
+AB: Decoding sequences that stem from multiple transmissions of a codeword over an insertion, deletion, and substitution channel is a critical
+    component of efficient deoxyribonucleic acid (DNA) data storage systems. In this paper, we consider a concatenated coding scheme with an outer
+    low-density parity-check code and either an inner convolutional code or a block code. We propose two new decoding algorithms for inference from
+    multiple received sequences, both combining the inner code and channel to a joint hidden Markov model to infer symbolwise a posteriori
+    probabilities (APPs). The first decoder computes the exact APPs by jointly decoding the received sequences, whereas the second decoder
+    approximates the APPs by combining the results of separately decoded received sequences. Using the proposed algorithms, we evaluate the
+    performance of decoding multiple received sequences by means of achievable information rates and Monte-Carlo simulations. We show significant
+    performance gains compared to a single received sequence.
+
+### R01096 | 2020 | Unpublished | Lang: n/a
+TI: A deep learning classifier for local ancestry inference
+AB: Local ancestry inference (LAI) identifies the ancestry of each segment of an individual's genome and is an important step in medical and
+    population genetic studies of diverse cohorts. Several techniques have been used for LAI, including Hidden Markov Models and Random Forests. Here,
+    we formulate the LAI task as an image segmentation problem and develop a new LAI tool using a deep convolutional neural network with an
+    encoder-decoder architecture. We train our model using complete genome sequences from 982 unadmixed individuals from each of five continental
+    ancestry groups, and we evaluate it using simulated admixed data derived from an additional 279 individuals selected from the same populations. We
+    show that our model is able to learn admixture as a zero-shot task, yielding ancestry assignments that are nearly as accurate as those from the
+    existing gold standard tool, RFMix.
+
+### R01097 | 2021 | Unpublished | Lang: n/a
+TI: A Coding Theory Perspective on Multiplexed Molecular Profiling of Biological Tissues
+AB: High-throughput and quantitative experimental technologies are experiencing rapid advances in the biological sciences. One important recent
+    technique is multiplexed fluorescence in situ hybridization (mFISH), which enables the identification and localization of large numbers of
+    individual strands of RNA within single cells. Core to that technology is a coding problem: with each RNA sequence of interest being a codeword,
+    how to design a codebook of probes, and how to decode the resulting noisy measurements? Published work has relied on assumptions of uniformly
+    distributed codewords and binary symmetric channels for decoding and to a lesser degree for code construction. Here we establish that both of
+    these assumptions are inappropriate in the context of mFISH experiments and substantial decoding performance gains can be obtained by using more
+    appropriate, less classical, assumptions. We propose a more appropriate asymmetric channel model that can be readily parameterized from data and
+    use it to develop a maximum a posteriori (MAP) decoders. We show that false discovery rate for rare RNAs, which is the key experimental metric, is
+    vastly improved with MAP decoders even when employed with the existing sub-optimal codebook. Using an evolutionary optimization methodology, we
+    further show that by permuting the codebook to better align with the prior, which is an experimentally straightforward procedure, significant
+    further improvements are possible.
+
+### R01098 | 2021 | Unpublished | Lang: n/a
+TI: Enhancing Sequence-to-Sequence Neural Lemmatization with External Resources
+AB: We propose a novel hybrid approach to lemmatization that enhances the seq2seq neural model with additional lemmas extracted from an external
+    lexicon or a rule-based system. During training, the enhanced lemmatizer learns both to generate lemmas via a sequential decoder and copy the
+    lemma characters from the external candidates supplied during run-time. Our lemmatizer enhanced with candidates extracted from the Apertium
+    morphological analyzer achieves statistically significant improvements compared to baseline models not utilizing additional lemma information,
+    achieves an average accuracy of 97.25% on a set of 23 UD languages, which is 0.55% higher than obtained with the Stanford Stanza model on the same
+    set of languages. We also compare with other methods of integrating external data into lemmatization and show that our enhanced system performs
+    considerably better than a simple lexicon extension method based on the Stanza system, and it achieves complementary improvements w.r.t. the data
+    augmentation method.
+
+### R01099 | 2021 | Unpublished | Lang: n/a
+TI: Visualizing hierarchies in scRNA-seq data using a density tree-biased autoencoder
+AB: Motivation: Single cell RNA sequencing (scRNA-seq) data makes studying the development of cells possible at unparalleled resolution. Given that
+    many cellular differentiation processes are hierarchical, their scRNA-seq data is expected to be approximately tree-shaped in gene expression
+    space. Inference and representation of this tree-structure in two dimensions is highly desirable for biological interpretation and exploratory
+    analysis.Results:Our two contributions are an approach for identifying a meaningful tree structure from high-dimensional scRNA-seq data, and a
+    visualization method respecting the tree-structure. We extract the tree structure by means of a density based minimum spanning tree on a vector
+    quantization of the data and show that it captures biological information well. We then introduce DTAE, a tree-biased autoencoder that emphasizes
+    the tree structure of the data in low dimensional space. We compare to other dimension reduction methods and demonstrate the success of our method
+    both qualitatively and quantitatively on real and toy data.Availability: Our implementation relying on PyTorch and Higra is available at
+    https://github.com/hci-unihd/DTAE.
+
+### R01100 | 2021 | Unpublished | Lang: n/a
+TI: Contrastive latent variable modeling with application to case-control sequencing experiments
+AB: High-throughput RNA-sequencing (RNA-seq) technologies are powerful tools for understanding cellular state. Often it is of interest to quantify and
+    summarize changes in cell state that occur between experimental or biological conditions. Differential expression is typically assessed using
+    univariate tests to measure gene-wise shifts in expression. However, these methods largely ignore changes in transcriptional correlation.
+    Furthermore, there is a need to identify the low-dimensional structure of the gene expression shift to identify collections of genes that change
+    between conditions. Here, we propose contrastive latent variable models designed for count data to create a richer portrait of differential
+    expression in sequencing data. These models disentangle the sources of transcriptional variation in different conditions, in the context of an
+    explicit model of variation at baseline. Moreover, we develop a model-based hypothesis testing framework that can test for global and gene
+    subset-specific changes in expression. We test our model through extensive simulations and analyses with count-based gene expression data from
+    perturbation and observational sequencing experiments. We find that our methods can effectively summarize and quantify complex transcriptional
+    changes in case-control experimental sequencing data.
+
+=== END OF BATCH b022 (50 records) ===

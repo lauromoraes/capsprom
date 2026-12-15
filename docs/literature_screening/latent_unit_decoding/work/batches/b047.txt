@@ -1,0 +1,735 @@
+BATCH b047 -- 49 records: R02289 .. R02337
+
+### R02289 | 2026 | Journal article | Lang: n/a
+TI: Multi-task adversarial autoencoder for functional genomic element generation with preserved biophysical properties.
+AB: Generative modeling of genomic sequences presents a stringent test for deep learning, requiring the capture of long-range dependencies and
+    functional constraints beyond local nucleotide statistics. Existing architectures frequently collapse to limited modes or reproduce shallow
+    nucleotide distributions without encoding functional semantics. We introduce the Multi-Task Adversarial Autoencoder (MT-AAE), a hybrid generative
+    framework that integrates adversarial regularization with auxiliary functional and biophysical objectives to enforce structured latent
+    representations. Evaluated on an empirical human gene corpus, MT-AAE achieved a Train-on-Synthetic-Test-on-Real (TRTS) accuracy of 74.7%, compared
+    with 41.0% for a standard GAN baseline. Stratified analysis further showed that functional discriminability increased to 89.3% when sequence
+    lengths aligned with the model's architectural window. Importantly, the learned representations exhibited emergent biological structure: synthetic
+    sequences spontaneously preserved cis-regulatory syntax, including canonical TATA-box motifs recovered across 100% of generated promoter sequences
+    without explicit rule encoding, though positional placement relative to the TSS was not statistically significant (KS [Formula: see text]), and
+    the high occurrence rate is partly attributable to the AT-rich composition of the generated sequences. Representation-level validation using
+    frozen DNABERT-2 and DNABERT-S embeddings confirmed that the generated sequences retained functional information beyond shallow k-mer statistics.
+    Cross-species evaluation on Mus musculus sequences further demonstrated species-specific learning consistent with known human-mouse regulatory
+    divergence. The framework also mitigated mode collapse, maintaining near-uniform generation across functional classes ([Formula: see text]),
+    including rare categories such as tRNAs ([Formula: see text] of the dataset). These findings position MT-AAE as an effective framework for
+    biologically constrained genomic sequence generation.
+
+### R02290 | 2026 | Journal article | Lang: n/a
+TI: RNAGEN: A Generative Adversarial Network-Based Model to Generate Synthetic RNA Sequences to Target Proteins.
+AB: <h4>Background</h4>RNA-protein binding plays an important role in regulating protein activity by affecting localization and stability. While
+    proteins are usually targeted via small molecules or other proteins, easy-to-design and synthesize small RNAs are a rather unexplored and
+    promising venue. The problem is the lack of methods to generate RNA molecules that have the potential to bind to certain
+    proteins.<h4>Results</h4>Here, we propose a method based on generative adversarial networks that learn to generate short RNA sequences with
+    natural RNA-like properties such as GC content and free energy. Using an optimization technique, we fine-tune these sequences to have them bind to
+    a target protein. We use RNA-protein binding prediction models from the literature to guide the model. We show that even if there is no available
+    guide model trained specifically for the target protein, we can use models trained for similar proteins, such as proteins from the same family, to
+    successfully generate a binding RNA molecule to the target protein. Using this approach, we generated piRNAs that are tailored to bind to SOX2
+    protein using models trained for its relative (SOX15, SOX14, and SOX7) and experimentally validated in vitro that the top-2 molecules we generated
+    specifically bind to SOX2.<h4>Conclusions</h4>We demonstrate that our generative model matched with the gradient-based optimization method is
+    capable of generating piRNA sequences with high expected binding scores to the target protein. State-of-the-art RNA-Protein binding prediction
+    models validate our results.
+
+### R02291 | 2026 | Journal article | Lang: n/a
+TI: Autoencoders for genomic variation analysis.
+AB: Modern biobanks are providing numerous high-resolution genomic sequences of diverse populations. In order to account for diverse and admixed
+    populations, new algorithmic tools are needed in order to properly capture the genetic composition of populations. Here, we explore deep learning
+    techniques, namely, variational autoencoders (VAEs), to process genomic data from a population perspective. We show the power of VAEs for a
+    variety of tasks relating to the interpretation, compression, classification, and simulation of genomic data with several worldwide whole genome
+    data sets from both humans and canids, and evaluate the performance of the proposed applications with and without ancestry conditioning. The
+    unsupervised setting of autoencoders allows for the detection and learning of granular population structure and inferring of informative latent
+    factors. The learned latent spaces of VAEs are able to capture and represent differentiated Gaussian-like clusters of samples with similar genetic
+    composition on a fine scale from single nucleotide polymorphisms (SNPs), enabling applications in dimensionality reduction and data simulation.
+    These individual genotype sequences can then be decomposed into latent representations and reconstruction errors (residuals), which provide a
+    sparse representation useful for lossless compression. We show that different populations have differentiated compression ratios and
+    classification accuracies. Additionally, we analyze the entropy of the SNP data, its effect on compression across populations, and its relation to
+    historical migrations, and we show how to introduce autoencoders into existing compression pipelines.
+
+### R02292 | 2025 | Journal article | Lang: n/a
+TI: CREATE: cell-type-specific cis-regulatory element identification via discrete embedding.
+AB: Cis-regulatory elements (CREs), including enhancers, silencers, promoters and insulators, play pivotal roles in orchestrating gene regulatory
+    mechanisms that drive complex biological traits. However, current approaches for CRE identification are predominantly sequence-based and typically
+    focus on individual CRE types, limiting insights into their cell-type-specific functions and regulatory dynamics. Here, we present CREATE, a
+    multimodal deep learning framework based on Vector Quantized Variational AutoEncoder, tailored for comprehensive CRE identification and
+    characterization. CREATE integrates genomic sequences, chromatin accessibility, and chromatin interaction data to generate discrete CRE
+    embeddings, enabling accurate multi-class classification and robust characterization of CREs. CREATE excels in identifying cell-type-specific
+    CREs, and provides quantitative and interpretable insights into CRE-specific features, uncovering the underlying regulatory codes. By facilitating
+    large-scale prediction of CREs in specific cell types, CREATE enhances the recognition of disease- or phenotype-associated biological
+    variabilities of CREs, thus advancing our understanding of gene regulatory landscapes and their roles in health and disease.
+
+### R02293 | 2026 | Unpublished | Lang: n/a
+TI: RIFT-VAE: grammar-conditioned pretraining and latent-space optimization for RNA inverse folding
+AB: <h4>Background</h4>  RNA inverse folding designs nucleotide sequences expected to adopt a prescribed secondary structure. Search-based solvers can
+    optimize folding-model objectives effectively, but difficult targets can require extensive sampling, and structural optimization alone does not
+    explicitly preserve the sequence distributions or conserved motifs of natural RNA families. <h4>Methods</h4>  We developed RIFT-VAE, a
+    Transformer-based conditional variational autoencoder that receives a context-free grammar parse-tree representation of a target secondary
+    structure and generates nucleotide labels on the corresponding tree. The framework combines progressively richer grammar rules, self-refinement
+    learning from generated structure-sequence pairs, and cross-entropy-method optimization in the learned latent space. We evaluated RNAfold
+    minimum-free-energy agreement on an RNAcentral-derived test set and the EteRNA100 benchmark, compared the method with four search-based solvers
+    under matched total time budgets, and examined GC-content control and covariance-model family annotation. <h4>Results</h4>  The complete pipeline
+    achieved RNAfold-Correct/RNAfold-MCC values of 0.833/0.994 on the RNAcentral-derived test set and 0.760/0.977 on EteRNA100. Latent-space
+    optimization accounted for the largest increase in exact structural recovery. Under a 3,600-s total budget on EteRNA100, sequences generated by
+    RIFT-VAE improved the exact-match rate of every tested downstream search method when used as warm starts; the largest change was observed for
+    RNAInverse (Correct, 0.297 to 0.803; MCC, 0.505 to 0.985). The pretrained model also produced sequences with measurable correct-family
+    covariance-model hits and supported explicit GC-content conditioning. <h4>Conclusions</h4>  RIFT-VAE is best interpreted as a hybrid
+    generative-search framework: pretraining supplies a structure- and family-informed proposal distribution, whereas latent optimization concentrates
+    evaluations in high-scoring regions. The reported structural scores are specific to RNAfold minimum-free-energy validation and do not establish
+    biochemical function. Orthogonal folding predictors, stricter homology-controlled splits, diversity-aware evaluation, architecture-matched
+    dot-bracket ablations, and experimental assays remain priorities for validation.
+
+### R02294 | 2024 | Unpublished | Lang: n/a
+TI: Functional Yeast Promoter Sequence Design Using Autoregressive Generative Models
+AB: Functional promoter sequence design plays a crucial role in accurately controlling gene expression processes that are one of the most fundamental
+    mechanisms in biological systems. Thanks to the recent community effort, we are now able to elucidate the associations between yeast promoter
+    sequences and their corresponding expression levels using advanced deep learning methods. This milestone boosts the further development of many
+    downstream biological sequence research tasks including synthetic DNA sequence design. In this work, we propose a novel synthetic promoter
+    sequence generation method, namely Gen-DNA-TCN, which exploits a pre-trained sequence-to-expression predictive model to facilitate its
+    autoregressive generative model training. A large-scale evaluation confirms that Gen-DNA-TCN successfully generates a large number of unique,
+    diverse and functional synthetic yeast promoter sequences that also encode similar transcription factor binding site distributions compared with
+    real yeast promoter sequences.
+
+### R02295 | 2025 | Journal article | Lang: n/a
+TI: Deep Generative Model-Driven Design of Microbial Synthetic Promoters.
+AB: A synthetic promoter is an artificially designed DNA sequence based on naturally occurring promoter elements, enabling more precise control of
+    gene expression than natural promoters. Design of synthetic promoters with tunable expression levels is key to precise genetic regulation in
+    microbes, supporting metabolic engineering, natural product biosynthesis, and diverse biotechnological applications. Recent advances in deep
+    learning have made it possible to generate functional synthetic promoters using deep generative models (DGMs). Such approaches dramatically
+    accelerate the traditionally labor-intensive and time-consuming process of experimental promoter design, enabling the efficient discovery of
+    synthetic promoters. In synthetic promoter generation, three major types of DGMs have been predominantly employed: variational autoencoders
+    (VAEs), generative adversarial networks (GANs), and diffusion models. VAEs reconstruct promoters through latent feature learning, GANs create
+    realistic promoter sequences via adversarial training, and diffusion models iteratively denoise random inputs to generate high-fidelity synthetic
+    promoters. This review outlines deep learning-based strategies for synthetic promoter design, encompassing data acquisition, promoter generation,
+    and validation of promoters generated by DGMs.
+
+### R02296 | 2026 | Journal article | Lang: n/a
+TI: Generative AI-based design of transcriptional activator proteins with hybrid DNA-binding specificity.
+AB: Transcriptional control arises from the specific recognition of promoter DNA by transcription factors (TFs), forming the basis of cellular
+    information processing and gene regulation. In synthetic biology, TF-promoter interactions are assembled into genetic circuits to program cellular
+    behaviors. To ensure expected circuit performance, most synthetic genetic circuits rely on combinations of well-characterized and orthogonal
+    transcriptional regulations. This reliance minimizes cross talk but constrains circuit complexity and information integration. Engineering
+    transcriptional regulators with programmable or hybrid promoter-recognition properties, so that a single regulatory element can address multiple
+    promoters, could therefore expand the design space of synthetic regulatory systems. However, it remains unclear whether hybrid functions can be
+    created by mixing amino-acid sequences. Here, we show that a variational autoencoder (VAE) trained on LuxR-family DNA-binding domains can generate
+    transcriptional activators with hybrid and partially novel promoter-recognition properties. By sampling intermediate regions of the VAE-learned
+    latent space, we designed hybrid DNA-binding proteins that activate both the lux and las promoters. Sort-seq assays together with individual in
+    vivo assays revealed that a subset of functional variants exhibited dual promoter activation while maintaining sequence-selective DNA recognition.
+    Together, these results provide a data-driven strategy for exploring functional intermediate sequences between closely related proteins.
+
+### R02297 | 2024 | Unpublished | Lang: n/a
+TI: CREATE: cell-type-specific cis-regulatory elements identification via discrete embedding
+AB: Identifying cis-regulatory elements (CREs) within non-coding genomic regions—such as enhancers, silencers, promoters, and insulators—is pivotal
+    for elucidating the intricate gene regulatory mechanisms underlying complex biological traits. The current prevalent sequence-based methods often
+    focus on singular CRE types, limiting insights into cell-type-specific biological implications. Here, we introduce CREATE, a multimodal deep
+    learning model based on the Vector Quantized Variational AutoEncoder framework, designed to extract discrete CRE embeddings and classify multiple
+    CRE classes using genomic sequences, chromatin accessibility, and chromatin interaction data. CREATE excels in accurate CRE identification and
+    exhibits strong effectiveness and robustness. We showcase CREATE’s capability in generating comprehensive CRE-specific feature spectrum, offering
+    quantitative and interpretable insights into CRE specificity. By enabling large-scale prediction of CREs in specific cell types, CREATE
+    facilitates the recognition of disease- or phenotype-related biological variabilities of CREs, thereby expanding our understanding of gene
+    regulation landscapes.
+
+### R02298 | 2025 | Journal article | Lang: n/a
+TI: Protein Binding Site Representation in Latent Space.
+AB: Interpretability and reliability of deep learning models are important for computer-based drug discovery. Aiming to understand feature perception
+    by such a model, we investigate a graph neural network for affinity prediction of protein-ligand complexes. We assess a latent representation of
+    ligand binding sites and investigate underlying geometric structure in this latent space and its relation to protein function. We introduce an
+    automated computational pipeline for dimensionality reduction, clustering, hypothesis testing, and visualization of latent space. The results
+    indicate that the learned protein latent space is inherently structured and not randomly distributed. Several of the identified protein binding
+    site clusters in latent space correspond to functional protein families. Ligand size was found to be a determinant of cluster geometry. The
+    computational pipeline proved applicable to latent space analysis and interpretation and can be adapted to work for different datasets and deep
+    learning models.
+
+### R02299 | 2026 | Unpublished | Lang: n/a
+TI: Discovery of microbial intergenic features with genomic language modeling and multimodal search
+AB: Systematic characterization of microbial noncoding regions is limited by two distinct challenges: discovery of conserved sequence features without
+    predefined motifs and functional interpretation of newly identified elements. We address these challenges by training a sparse autoencoder (SAE)
+    on genomic language model (gLM2) representations to identify intergenic sequence features without prior annotation, and by jointly searching SAE
+    features, protein sequences, and protein and RNA families to generate functional hypotheses from conserved genomic associations. Through targeted
+    searches and automated screening, this framework identified divergent and previously uncharacterized intergenic elements, including candidate
+    regulatory DNA sequences and structured RNAs not captured by existing annotation models.
+
+### R02300 | 2026 | Journal article | Lang: n/a
+TI: DreamFold: A World Model to efficiently generate protein folding pathways in the latent space.
+AB: While there is an abundance of static data for the structure of biological macromolecules, the data regarding their folding mechanisms and
+    dynamics is scarce, posing a challenge to the training of AI models. The World Model approach, which has been very successful in robotics, can
+    come in handy in this regard. From limited data, it can build a latent, approximated representation of the spatio-temporal folding environment
+    that can be used to train downstream AI models. Here, we developed DreamFold, a World Model-based generative framework to perform biomolecular
+    simulations. DreamFold encodes protein structures and dihedral angle moves into latent vectors using variational autoencoders. Then, it uses
+    another neural network to rapidly predict the next latent structure after a latent move, allowing the model to develop its own understanding of
+    protein dynamics. Finally, in a "hallucinated" latent environment, an agent learns, through evolutionary algorithms, a policy to drive folding
+    simulations toward a target. Latent configurations can then be decoded back into atomistic structures. DreamFold can compute protein folding
+    pathways four orders of magnitude faster than molecular dynamics (MD), up to ~30,000×. Furthermore, for the monomeric proteins tested here (up to
+    449 aa), the computational cost scales linearly with the number of atoms (N) as O(N) (in comparison, MD scales as O(NlogN)). We have validated our
+    results against established MD benchmarks and other available experimental data. Finally, we show how DreamFold allows us to identify folding
+    intermediates with cryptic binding sites that are therapeutically valuable. Overall, DreamFold facilitates the study of protein dynamics by
+    generative AI with applications in structure-based drug discovery.
+
+### R02301 | 2025 | Journal article | Lang: n/a
+TI: Omnireg-gpt: a high-efficiency foundation model for comprehensive genomic sequence understanding.
+AB: The human genome contains a sophisticated array of elements that regulate gene activity and organismal functions. Developing a large window
+    foundation model capable of efficiently processing long sequence inputs is essential yet challenging for decoding the multi-layered and complex
+    landscape of the cis-regulatory elements. Here, we introduce OmniReg-GPT, a generative foundation model designed for the low-resource pretraining
+    of long genomic sequences by optimized attention mechanism. During pretraining, OmniReg-GPT captures the complete distribution of regulatory
+    elements across nucleotide to megabase scales with efficient training speed and memory usage. We demonstrate exceptional performance in downstream
+    regulotary applications spanning the entire spectrum of genomic scales, including various cis-regulatory elements identification, context
+    dependent gene expression prediction, single-cell chromatin accessibility analysis, and 3D chromatin contact modeling. As a generative model,
+    OmniReg-GPT also holds the potential to generate candidate cell-type-specific enhancers through prompt engineering. Overall, OmniReg-GPT extends
+    the boundaries of foundation models in the genomic field, and provides a valuable pretraining model resource which can be extensively applied for
+    genomic researches.
+
+### R02302 | 2026 | Unpublished | Lang: n/a
+TI: Solvation Shapes the Conformational Landscape of a Therapeutically Relevant SMN2 Splice-Site Defect
+AB: The SMN2 exon 7 5’ splice-site/U1 snRNA duplex contains an A  −1 bulge that weakens splice-site recognition and represents a therapeutically
+    relevant RNA connectivity defect, yet its conformational landscape and coupling to solvation remain poorly understood. Here, we performed
+    enhanced-sampling Hamiltonian replica-exchange molecular dynamics simulations of the SMN2 splice-site duplex using four explicit-solvent models
+    (OPC, TIP4P-Ew, TIP3P, and SPC/E) and characterized the sampled ensemble using linear and machine-learned latent representations.  Across
+    representations, the A  −1 defect consistently populated three metastable conformational states distinguished by local duplex geometry, base
+    stacking, hydrogen-bonding patterns, and solvent exposure. The relative populations of these states, together with first-shell hydration and Na  +
+    distributions around the defect, varied substantially across water models, demonstrating that hydration and ion organization actively shape the
+    equilibrium between locally accommodated and solvent-exposed conformations of the SMN2 splice-site bulge.  Our results shed light on the
+    conformational components of this therapeutic RNA target and highlight the impact of solvation model as an important consideration for molecular
+    simulations of RNA splice-site recognition and small-molecule repair.
+
+### R02303 | 2026 | Unpublished | Lang: n/a
+TI: What Do Biological Foundation Models Compute? Sparse Autoencoders from Feature Recovery to Mechanistic Interpretability
+AB: Foundation models trained on protein and DNA sequences are increasingly used to interpret variants, design drugs, and predict gene regulation.
+    Existing methods can reveal what biological information these models encode, leaving open how that information shapes their predictions. Sparse
+    autoencoders decompose model activations into features, with only a small subset active for a given input. Some of these features align with
+    recognizable biological concepts. We review studies of sparse dictionary learning published or posted from 2024 to 2026. They cover protein and
+    genomic language models, pathology vision transformers, single-cell foundation models, and protein structure generators. Studies using different
+    architectures and evaluation methods have recovered features associated with protein secondary structure, functional domains, and genomic
+    regulatory elements such as transcription factor binding sites. Matching features to annotations can introduce circularity when the annotations
+    and training sequences come from the same resources. We assess three aspects of the evidence for SAE features. Annotation matching measures their
+    association with known biological properties. Interventions test whether changing a feature’s activation affects the model’s predictions.
+    Comparisons with independent experimental data test whether predictions based on a feature agree with measured biological effects. We identify
+    randomized baselines, reproducibility checks, and prospective experiments as priorities for connecting feature recovery to biological
+    understanding. This framework clarifies when a recovered feature can help explain a model’s predictions and when it can guide an experiment in
+    biology.
+
+### R02304 | 2026 | Unpublished | Lang: n/a
+TI: Hi-cGAN: Prediction of Hi-C interaction matrices with conditional generative adversarial networks
+AB: <h4>Background</h4>  The three-dimensional organization of the genome is a fundamental aspect of its function and regulation. High-throughput
+    chromosome conformation capture techniques, such as Hi-C, have revolutionized our understanding of spatial genome organization. However, 3C-based
+    methods are resource-intensive and technically demanding. This has driven the development of computational approaches for predicting Hi-C
+    interaction matrices. Hi-cGAN, a novel approach based on conditional generative adversarial networks, offers a computational alternative to
+    extensive wet-lab work by predicting Hi-C interaction matrices. This computational approach contributes to a broader exploration and understanding
+    of genome architecture. <h4>Findings</h4>  The network pairs a convolutional generator with a convolutional discriminator, evaluated across bin
+    sizes, inputs and cell types. It predicts a whole genome as a cool file at bin sizes from 2 to 25 kb, where Akita, C.Origami and Epiphany emit
+    fixed windows of 1 Mb, 2 Mb and 990 kb. With the input chosen on a validation chromosome, agreement approaches Epiphany’s and stays below the
+    sequence-based C.Origami and Akita: over Akita’s 411 held-out windows the mean correlation is 0.238 against 0.506. Boundary and loop calls agree
+    less closely, placing the maps at the domain scale. <h4>Conclusions</h4>  Chromatin factor occupancy determines a substantial part of contact
+    structure, and two tracks capture most of it. The most informative track depends on the resolution: CTCF and the cohesin subunits at 5 to 10 kb,
+    active histone marks at 25 kb. Transfer to an unseen cell type costs about 0.12 SCC, and which method leads depends on the measure. <h4>Key
+    points</h4>  Hi-cGAN predicts Hi-C interaction matrices with a conditional generative adversarial network from chromatin factor occupancy alone,
+    without DNA sequence. The same architecture learns raw contact counts, genomic-distance z-scores and observed/ expected normalized data. On
+    held-out data Hi-cGAN reaches matrix-level agreement slightly below Epiphany’s, when the input configuration is chosen on a validation chromosome
+    rather than the chromosomes scored, and well below C.Origami’s and Akita’s, which read DNA sequence. Which method is better depends on the measure
+    used, and boundary and loop recovery does not follow the matrix-level scores. A ridge regression on the same single track reaches 0.691 against
+    Hi-cGAN’s 0.715 on HiCRep, while its predicted matrix shows stripes but no domains, so that measure alone does not establish what the network
+    contributes. Bin sizes of 2 to 25 kb are evaluated and freely configurable, whole chromosomes are predicted, and the result is written as a cool
+    file, whereas the sequence-based methods emit a single fixed window.
+
+### R02305 | 2026 | Unpublished | Lang: n/a
+TI: Regulatory Logic in Larger Single-Cell Foundation Models: A Sparse Autoencoder Comparison of scFoundation and Geneformer
+AB: The emergence of large-scale single-cell foundation models (scFMs) such as scFoundation and Geneformer offers unprecedented potential to decode
+    the regulatory logic of gene expression. However, the internal representations these models learn—particularly whether they disentangle
+    interpretable regulatory programs—remain largely unexamined. Here, we systematically compare the regulatory logic encoded by scFoundation (a
+    100-million-parameter model pretrained on over 50 million human single-cell transcriptomes) and Geneformer (a chromatin-focused, attention-based
+    model pretrained on approximately 30 million cells). Using sparse autoencoders (SAEs), we extract and evaluate latent regulatory features from
+    both models’ embedding spaces, focusing on three criteria: (1) monosemanticity (feature alignment with known biological pathways), (2) sparsity
+    (minimal overlapping activation across genes), and (3) causal consistency (feature activation upon transcription factor perturbation). Our
+    analysis yields four key findings. First, scFoundation learns substantially more interpretable regulatory features than Geneformer, with 72% of
+    SAE-learned features corresponding to validated gene regulatory modules (e.g., cell cycle, p53 pathway, interferon response) compared to 41% for
+    Geneformer. Second, Geneformer’s features exhibit higher polysemanticity, frequently combining opposing regulatory programs (e.g., apoptosis and
+    proliferation) within the same latent dimension, suggesting entanglement of context-dependent states. Third, scFoundation’s regulatory features
+    show stronger sparsity and tissue-specific specialization, enabling accurate identification of cis-regulatory logic (AUROC = 0.89 for predicting
+    transcription factor binding sites from feature activations). Fourth, only scFoundation’s SAE features consistently recover known directional
+    regulatory relationships (e.g., TP53 → CDKN1A activation) when applied to perturbation datasets, while Geneformer shows attenuated or mixed
+    signals. Collectively, these results reveal that despite both models achieving high zero-shot performance on downstream tasks, their underlying
+    regulatory representations differ fundamentally. scFoundation encodes a more decomposed, biologically faithful regulatory grammar, whereas
+    Geneformer learns more compressed, context-blended features. Our work establishes SAE-based comparative analysis as a critical methodology for
+    auditing interpretability in large-scale single-cell models and provides concrete guidelines for model selection in regulatory network inference.
+
+### R02306 | 2026 | Unpublished | Lang: n/a
+TI: Regulatory Logic in Larger Single-Cell Foundation Models: A Sparse Autoencoder Comparison of scFoundation and Geneformer
+AB: The emergence of large-scale single-cell foundation models (scFMs) such as scFoundation and Geneformer offers unprecedented potential to decode
+    the regulatory logic of gene expression. However, the internal representations these models learn—particularly whether they disentangle
+    interpretable regulatory programs—remain largely unexamined. Here, we systematically compare the regulatory logic encoded by scFoundation (a
+    100-million-parameter model pretrained on over 50 million human single-cell transcriptomes) and Geneformer (a chromatin-focused, attention-based
+    model pretrained on approximately 30 million cells). Using sparse autoencoders (SAEs), we extract and evaluate latent regulatory features from
+    both models’ embedding spaces, focusing on three criteria: (1) monosemanticity (feature alignment with known biological pathways), (2) sparsity
+    (minimal overlapping activation across genes), and (3) causal consistency (feature activation upon transcription factor perturbation). Our
+    analysis yields four key findings. First, scFoundation learns substantially more interpretable regulatory features than Geneformer, with 72% of
+    SAE-learned features corresponding to validated gene regulatory modules (e.g., cell cycle, p53 pathway, interferon response) compared to 41% for
+    Geneformer. Second, Geneformer’s features exhibit higher polysemanticity, frequently combining opposing regulatory programs (e.g., apoptosis and
+    proliferation) within the same latent dimension, suggesting entanglement of context-dependent states. Third, scFoundation’s regulatory features
+    show stronger sparsity and tissue-specific specialization, enabling accurate identification of cis-regulatory logic (AUROC = 0.89 for predicting
+    transcription factor binding sites from feature activations). Fourth, only scFoundation’s SAE features consistently recover known directional
+    regulatory relationships (e.g., TP53 → CDKN1A activation) when applied to perturbation datasets, while Geneformer shows attenuated or mixed
+    signals. Collectively, these results reveal that despite both models achieving high zero-shot performance on downstream tasks, their underlying
+    regulatory representations differ fundamentally. scFoundation encodes a more decomposed, biologically faithful regulatory grammar, whereas
+    Geneformer learns more compressed, context-blended features. Our work establishes SAE-based comparative analysis as a critical methodology for
+    auditing interpretability in large-scale single-cell models and provides concrete guidelines for model selection in regulatory network inference.
+
+### R02307 | 2026 | Unpublished | Lang: n/a
+TI: Findings from Sparse Autoencoders for DNA Sequence Models: Motif Detectors, Reading-Frame Features, and the Scarcity of Regulatory Logic
+AB: <title>Abstract</title>  <p>Sparse autoencoders (SAEs) have become the standard tool for decomposing the internal activations of language models
+    into human-interpretable features, but their behaviour on DNA sequence models— transformers and long-convolution models pretrained on
+    genomes—remains largely uncharted. Rather than train an exhaustive suite, we present a deliberately narrow study: we fit top-𝐾 SAEs to the
+    residual stream at a sweep of layers of Nucleotide Transformer v2 (500M) and HyenaDNA, and dissect the resulting features against a curated panel
+    of genomic annotations (GENCODE splice sites and reading frames, ENCODE transcription-factor peaks, CpG islands, promoter elements, and repeats).
+    Four findings emerge. First, SAE features are far more monosemantic than raw neurons: at the most interpretable layer, 62% of alive SAE features
+    receive a confident label versus 18% of neurons, and the fraction aligning with a genomic annotation at AUROC>0.8 rises from 5% to 21%. Second,
+    interpretability is strongly layer-dependent, peaking near 0.6 relative depth and collapsing in the final layers. Third, the recovered vocabulary
+    is dominated by local sequence grammar—single-motif detectors (splice donor GT, start codon ATG, poly-A signals, TATA boxes, individual TF
+    motifs), GC/CpG composition, and reading-frame period-3 features that fire selectively in coding sequence. Fourth, and in contrast, features
+    encoding regulatory logic—combinatorial or context-conditional computation not reducible to a single motif—are rare (1.4% of features by a
+    conditional-selectivity test) and weak. Cross-model matching is high for simple motifs and near chance for combinatorial features, and causal
+    ablation confirms that the interpretable features are genuinely used downstream. These results mirror recent single-cell findings that foundation
+    models encode organized biological knowledge but little regulatory logic, and suggest that SAEs on current DNA models recover a genomic dictionary
+    more than a genomic grammar engine. Code and trained SAEs are released.</p>
+
+### R02308 | 2025 | Journal article | Lang: n/a
+TI: OneProt: Towards multi-modal protein foundation models via latent space alignment of sequence, structure, binding sites and text encoders.
+AB: Recent advances in Artificial Intelligence have enabled multi-modal systems to model and translate diverse information spaces. Extending beyond
+    text and vision, we introduce OneProt, a multi-modal Deep Learning model for proteins that integrates structural, sequence, text, and binding site
+    data. Using the ImageBind framework, OneProt aligns the latent spaces of protein modality encoders in a lightweight fine-tuning scheme that
+    focuses on pairwise alignment with sequence data, rather than requiring full matches. This novel approach comprises a mix of Graph Neural Networks
+    and transformer architectures. It demonstrates good performance in retrieval tasks and showcases the efficacy of multi-modal systems in Protein
+    Machine Learning through a broad spectrum of downstream baselines, including enzyme function prediction and binding site analysis. Furthermore,
+    OneProt enables the transfer of representational information from specialized encoders to the sequence encoder, enhancing capabilities for
+    distinguishing evolutionarily related and unrelated sequences and exhibiting representational properties where evolutionarily related proteins
+    align in similar directions within the latent space. In addition, we extensively investigate modality ablations to identify the encoders that
+    contribute the most to predictive performance, highlighting the significance of the binding site encoder, which has not been used in similar
+    models previously. This work expands the horizons of multi-modal protein models, paving the way for transformative applications in drug discovery,
+    biocatalytic reaction planning, and protein engineering.
+
+### R02309 | 2026 | Journal article | Lang: n/a
+TI: GenoME: a MoE-based generative model for individualized, multimodal prediction and perturbation of genomic profiles.
+AB: The non-coding genome operates through a complex, multiscale regulatory system where regulated gene expressions are closely associated with
+    cell-type-specific histone modifications, transcription factor binding, and 3D conformation. Developing computational models that can integrate
+    these patterns to predict and interpret the regulatory system remains challenging. Here, we present GenoME, a Mixture of Experts (MoE)-based
+    generative model that uses DNA sequence and cell-type-specific ATAC-seq signals to predict a unified genomic profiles encompassing epigenomics,
+    transcriptomics, and chromatin architecture at base-pair to kilobase resolutions. GenoME enables multiscale predictions for held-out genomic
+    regions and, critically, generalizes to predict the full regulatory landscape of unseen or individualized cell types from a single ATAC-seq input.
+    We equip GenoME with an in silico perturbation framework that accurately forecasts the multimodal consequences of genetic perturbations and
+    identifies functional enhancer-promoter connections, outperforming specialized models like Activity-by-Contact. These predictions can also be used
+    to decipher the transcription factor grammar of cell-type-specific enhancers. GenoME thus provides a versatile, all-in-one platform for generative
+    modeling, cross-cell-type generalization, and causal mechanistic investigation of the multiscale regulatory genome.
+
+### R02310 | 2025 | Journal article | Lang: n/a
+TI: scTFBridge: a disentangled deep generative model informed by TF-motif binding for gene regulation inference in single-cell multi-omics.
+AB: The interplay between transcription factors (TFs) and regulatory elements (REs) drives gene transcription, forming gene regulatory networks
+    (GRNs). Advances in single-cell technologies now enable simultaneous measurement of RNA expression and chromatin accessibility, offering
+    unprecedented opportunities for GRN inference at single-cell resolution. However, heterogeneity across omics layers complicates regulatory feature
+    extraction. We present scTFBridge, a multi-omics deep generative model for GRN inference. scTFBridge disentangles latent spaces into shared and
+    specific components across omics layers. By integrating TF-motif binding knowledge, scTFBridge aligns shared embeddings with specific TF
+    regulatory activities, enhancing biological interpretability. Using explainability methods, scTFBridge computes regulatory scores for REs and TFs,
+    enabling robust GRN inference. Our results further demonstrate that scTFBridge can identify cell-type-specific susceptibility genes and distinct
+    regulatory programs, providing insights into gene regulation mechanisms at the single-cell level.
+
+### R02311 | 2026 | Journal article | Lang: n/a
+TI: Genomic language models (gLMs): Emerging applications, challenges, and future directions in computational genomics.
+AB: Genomic language models (gLMs) are rapidly becoming important tools for learning biological information directly from sequence data. By adapting
+    concepts from natural language processing, these models aim to capture contextual dependencies, regulatory grammar, evolutionary constraint, and
+    sequence-level functional patterns that may be difficult to detect using alignment-based, motif-based, or conventional supervised methods alone.
+    This systematic review evaluates recent model-development studies of genomic, RNA, nucleotide, codon-level, and regulatory DNA language models,
+    with emphasis on model architecture, tokenization, training objective, biological task, benchmarking strategy, and reported limitations. A
+    structured search of PubMed, Scopus, and Web of Science identified 469 records. After duplicate removal, screening, and full-text eligibility
+    assessment, 58 studies met the strict inclusion criteria for primary model development or substantial model adaptation. The included studies
+    covered diverse applications, including regulatory sequence prediction, variant-effect modeling, genome annotation, microbial and viral genome
+    analysis, RNA splicing and regulation, codon optimization, mRNA design, and generative design of regulatory or RNA sequences. Across the included
+    studies, stronger evidence for gLM utility was generally associated with biologically informed or task-aligned model design, including
+    evolutionary alignments, motif-aware objectives, long-context architectures, RNA structural priors, population-aware representations, and
+    domain-specific pretraining. However, the evidence was heterogeneous and did not support a general claim of superiority over established
+    bioinformatics tools or specialized supervised models. In several regulatory genomics tasks, specialized supervised models, k-mer-based
+    approaches, or conventional deep-learning baselines remained competitive or superior to pretrained language-model representations. Generative
+    models showed growing promise for RNA, codon, viral genome, and cis-regulatory element design, although many were evaluated mainly in silico.
+    Overall, the field is advancing quickly, but broader impact will require standardized benchmarks, clearer reporting, stronger external validation,
+    improved interpretability, and experimental confirmation of predicted or generated biological functions.
+
+### R02312 | 2024 | Journal article | Lang: n/a
+TI: Synthetic promoter design in <i>Escherichia coli</i> based on multinomial diffusion model.
+AB: Generative design of promoters has enhanced the efficiency of <i>de novo</i> creation of functional sequences. Though several deep generative
+    models have been employed in biological sequence generation, including variational autoencoder (VAE) or Wasserstein generative adversarial network
+    (WGAN), these models might struggle with mode collapse and low sample diversity. In this study, we introduce the multinomial diffusion model (MDM)
+    for promoter sequence design and propose a structured set of criteria for effectively comparing the performance of generative models. <i>In
+    silico</i> experiments demonstrate that MDM outperforms existing generative AI approaches. MDM demonstrates superior performance in various
+    computational evaluations, remains robust during the training process, and exhibits a strong ability in capturing weak signals. In addition, we
+    experimentally validated that the majority of our model designed promoters have expression activities <i>in vivo</i>, indicating the practicality
+    and potential of MDM for bioengineering.
+
+### R02313 | 2026 | Unpublished | Lang: n/a
+TI: seqMAE: a sequence-based multiomics autoencoder reveals cellular transcription factor binding landscapes
+AB: Single-cell multi-omics (scMultiomics) technologies with paired transcriptome and chromatin accessibility bring great promise to identify the
+    master regulators of cellular differentiation or disease occurrence. However, existing methods for inferring cellular activity landscapes of
+    transcription factors (TF) are hindered by the high data sparsity and incompleteness of annotated sequence motifs. Here, we introduce seqMAE, a
+    DNA sequence-based deep learning method that utilizes TF’s RNAs and chromatin accessibility in scMultiomics to decode the binding of hundreds of
+    TFs in each cell and each region. After achieving accurate reconstruction, we derived multiple TF-predictive features and demonstrated that the
+    inferred TF activities can effectively represent cellular states in multiple scMultiomics datasets. With bulk ChIP-seq data, we further validated
+    the high prediction performance of our sequence model in identifying TF bindings across genomic regions, demonstrating its ability to capture TF
+    binding patterns. Overall, our model may contribute to regulatory analysis for broad biological systems.
+
+### R02314 | 2026 | Journal article | Lang: n/a
+TI: From randomness to recognition: modeling the evolution of DNA sequence information during enrichment for binding.
+AB: <h4>Motivation</h4>Enrichment of random nucleic acid libraries for binding to a target can result in a specific aptamer sequence, but quantitative
+    models describing the detailed evolution of molecular information during such processes are still lacking.<h4>Results</h4>A masked language model
+    (MLM) trained on unlabeled DNA sequences after partial enrichment to multiple targets was used to create an encoder that generates latent space
+    sequence representations encompassing the attributes of binding enriched libraries. Independent replicate enrichments against the same target
+    converged to nearly identical latent representations despite containing no overlapping sequences, demonstrating that the representation captured
+    the functional characteristics of the library specific to the target. The degree of divergence of enriched libraries from the original unenriched
+    library strongly correlated with experimental binding, and classifier performance based on latent embeddings captured target specificity,
+    including single amino acid differences. These results show that latent space models provide a quantitative measure of molecular information
+    evolution during enrichment and can provide evidence of binding outcomes, offering both conceptual insight into the evolution of molecular
+    information and practical strategies for designing more effective initial libraries and enrichment processes.<h4>Availability</h4>The datasets and
+    code are available on Zenodo: https://doi.org/10.5281/zenodo.14941815.
+
+### R02315 | 2025 | Journal article | Lang: n/a
+TI: PTF-Vāc: An explainable and generative deep co-learning encoder-decoder system for ab initio discovery of plant transcription factor binding
+    sites.
+AB: Discovery of transcription factor (TF) binding sites (TFBSs) and their motifs in plants poses significant challenges due to high cross-species
+    variability. The interactions between TFs and their binding sites are highly specific and context dependent. Most existing TFBS-finding tools are
+    not sufficiently accurate to discover these binding sites in plants. They fail to capture cross-species variability, interdependence between TF
+    structures and corresponding TFBSs, and the context specificity of binding. Because they are coupled to a predefined TF-specific model/matrix,
+    they are strongly influenced by the volume and quality of data provided to build the motifs. All these software applications make the assumption
+    that the user input is specific to a particular TF, limiting their use for practical applications such as genomic annotation of newly sequenced
+    species. Here, we report PTF-Vāc, an explainable deep-learning encoder-decoder generative system. PTF-Vāc is based on PTFSpot, a universal model
+    of deep co-learning on variability in binding sites and TF structure, making it completely free from the bottlenecks described above. PTF-Vāc
+    decouples the process of TFBS discovery from the prior step of motif finding and the requirement for TF-specific motif models. Because it is
+    guided by a universal model for TF-DNA interactions, it can discover binding motifs irrespective of data volume and species and without reference
+    to TF-specific models. In a comprehensive benchmarking study across an extremely high volume of experimental data, PTF-Vāc outperformed most
+    advanced motif-finding deep-learning algorithms. PTF-Vāc thus opens a completely new chapter in ab initio TFBS discovery through generative AI.
+
+### R02316 | 2022 | Journal article | Lang: n/a
+TI: Accelerating the discovery of anticancer peptides targeting lung and breast cancers with the Wasserstein autoencoder model and PSO algorithm.
+AB: In the development of targeted drugs, anticancer peptides (ACPs) have attracted great attention because of their high selectivity, low toxicity
+    and minimal non-specificity. In this work, we report a framework of ACPs generation, which combines Wasserstein autoencoder (WAE) generative model
+    and Particle Swarm Optimization (PSO) forward search algorithm guided by attribute predictive model to generate ACPs with desired properties. It
+    is well known that generative models based on Variational AutoEncoder (VAE) and Generative Adversarial Networks (GAN) are difficult to be used for
+    de novo design due to the problems of posterior collapse and difficult convergence of training. Our WAE-based generative model trains more
+    successfully (lower perplexity and reconstruction loss) than both VAE and GAN-based generative models, and the semantic connections in the latent
+    space of WAE accelerate the process of forward controlled generation of PSO, while VAE fails to capture this feature. Finally, we validated our
+    pipeline on breast cancer targets (HIF-1) and lung cancer targets (VEGR, ErbB2), respectively. By peptide-protein docking, we found candidate
+    compounds with the same binding sites as the peptides carried in the crystal structure but with higher binding affinity and novel structures,
+    which may be potent antagonists that interfere with these target-mediated signaling.
+
+### R02317 | 2024 | Journal article | Lang: n/a
+TI: Discovery of Vascular Endothelial Growth Factor Receptor 2 Inhibitors Employing Junction Tree Variational Autoencoder with Bayesian Optimization
+    and Gradient Ascent.
+AB: In the development of anticancer medications, vascular endothelial growth factor receptor 2 (VEGFR-2), which belongs to the protein tyrosine
+    kinase family, emerges as one of the most significant targets of interest. The ongoing Food and Drug Administration (FDA) approval of novel
+    therapeutic medicines toward VEGFR-2 emphasizes the urgent need to discover sophisticated molecular structures that are capable of reliably
+    limiting VEGFR-2 activity. Recognizing the huge potential of deep-learning-based molecular model advancements, we focused our study on exploring
+    the chemical space to find small molecules potentially inhibiting VEGFR-2. To achieve this goal, we utilized the junction tree variational
+    autoencoder in combination with two optimization approaches on the latent space: the local Bayesian optimization on the initial data set and the
+    gradient ascent on nine FDA-approved drugs targeting VEGFR-2. The optimization results yielded a set of 493 uncharted small molecules.
+    Quantitative structure-activity relationship (QSAR) models and molecular docking were used to assess the generated molecules for their inhibitory
+    potential using their predicted pIC<sub>50</sub> and binding affinity. The QSAR model constructed on RDK7 fingerprints using the CatBoost
+    algorithm achieved remarkable coefficients of determination (<i>R</i> <sup>2</sup>) of 0.792 ± 0.075 and 0.859 with respect to internal and
+    external validation. Molecular docking was implemented using the 4ASD complex with optimistic retrospective control results (the ROC-AUC value was
+    0.710 and the binding activity threshold was -7.90 kcal/mol). Newly generated molecules possessing acceptable results corresponding to both
+    assessments were shortlisted and checked for interactions with the protein at the binding site on important residues, including Cys919, Asp1046,
+    and Glu885.
+
+### R02318 | 2024 | Journal article | Lang: n/a
+TI: GenCoder: A Novel Convolutional Neural Network Based Autoencoder for Genomic Sequence Data Compression.
+AB: Revolutionary advances in DNA sequencing technologies fundamentally change the nature of genomics. Today's sequencing technologies have opened
+    into an outburst in genomic data volume. These data can be used in various applications where long-term storage and analysis of genomic sequence
+    data are required. Data-specific compression algorithms can effectively manage a large volume of data. In recent times, deep learning has achieved
+    great success in many compression tools and is gradually being used in genomic sequence compression. Significantly, autoencoder has been applied
+    in dimensionality reduction, compact representations of data, and generative model learning. It can use convolutional layers to learn essential
+    features from input data, which is better for image and series data. Autoencoder reconstructs the input data with some loss of information. Since
+    accuracy is critical in genomic data, compressed genomic data must be decompressed without any information loss. We introduce a new scheme to
+    address the loss incurred in the decompressed data of the autoencoder. This paper proposes a novel algorithm called GenCoder for reference-free
+    compression of genomic sequences using a convolutional autoencoder and regenerating the genomic sequences from a latent code produced by the
+    autoencoder, and retrieving original data losslessly. Performance evaluation is conducted on various genomes and benchmarked datasets. The
+    experimental results on the tested data demonstrate that the deep learning model used in the proposed compression algorithm generalizes well for
+    genomic sequence data and achieves a compression gain of 27% over the best state-of-the-art method.
+
+### R02319 | 2026 | Journal article | Lang: n/a
+TI: Generative design of synthetic gene circuits for functional and evolutionary properties.
+AB: In the past decades, a wide suite of design tools for biological systems has been developed, but using these to create biotechnologies that
+    achieve reliable and predictable behaviour remains challenging. Modelling approaches have enabled researchers to traverse the vast search space of
+    genetic circuits more efficiently, while machine learning has proven useful for designing parts and predicting their function or evolutionary
+    properties. Generative algorithms have the potential to leverage these features to design entire genetic circuits from the sequence level, but
+    have only recently begun to be applied to synthetic biological applications. Here, we show that even simple generative models like the conditional
+    variational autoencoder (CVAE) can produce novel genetic circuits that match complex dynamic functions such as signal adaptation. Using in silico
+    RNA simulation, we construct a dataset of RNA sequences and convert them to circuits via RNA interaction predictors, allowing us to estimate
+    functional features alongside evolutionary stability and interpret model-learned features. Our model generates diverse distributions of circuits
+    that match their target adaptation specification well, even when limited to small training data sets. Structures in the embedding space correspond
+    to motifs previously identified as crucial for adaptation and reflect the design rules for adaptable circuits. Framing adaptation as a single
+    design objective outperforms other input representations, reflecting the importance of choosing the correct data encoding for generating genetic
+    circuits. Finally, we show that functional and evolutionary properties can be prompted simultaneously, providing a proof-of-concept for the
+    combined design of phenotype and evotype.
+
+### R02320 | 2026 | Unpublished | Lang: n/a
+TI: PALR-DNA: A Probability-Aware Latent Recovery Framework for Error-Resilient Image Storage in DNA
+AB: <title>Abstract</title>  <p>In DNA-based image storage, base errors inevitably degrade image reconstruction quality. Existing deep-learning
+    methods are effective in correcting base errors while often overlooking uncertainty encoded in low-probability predictions, thereby limiting
+    reconstruction quality. To address this issue, PALR-DNA, a probability-aware latent recovery framework for error-resilient image storage in DNA,
+    is proposed in this study. It represents images as spatially indexed latent vectors and exploits byte-level probability distributions for recovery
+    from noisy DNA sequences. Specifically, a DNA-to-latent recovery transformer is developed to map variable length noisy sequences directly to byte
+    probability distributions. Top-K candidate beam search is employed to explore high-probability candidates and select sequences with valid spatial
+    indices passing cyclic redundancy checks. Bytewise maximum-probability estimation approximates unresolved latent vectors from the remaining
+    probability information. Reconstruction results for 543 images demonstrate that PALR-DNA outperforms the baseline methods across 1–5% error rates,
+    with larger gains at higher rates. At 5%, it achieves a latent-vector recovery accuracy of 93.61%, peak signal-to-noise ratio of 27.45 dB, and
+    multiscale structural similarity index measure of 0.918, while remaining stable across error compositions. Overall, PALR-DNA provides a new
+    approach to error-resilient image reconstruction in DNA storage by retaining byte-level probability information.</p>
+
+### R02321 | 2024 | Journal article | Lang: n/a
+TI: Deep-learning-based design of synthetic orthologs of SH3 signaling domains.
+AB: Evolution-based deep generative models represent an exciting direction in understanding and designing proteins. An open question is whether such
+    models can learn specialized functional constraints that control fitness in specific biological contexts. Here, we examine the ability of
+    generative models to produce synthetic versions of Src-homology 3 (SH3) domains that mediate signaling in the Sho1 osmotic stress response pathway
+    of yeast. We show that a variational autoencoder (VAE) model produces artificial sequences that experimentally recapitulate the function of
+    natural SH3 domains. More generally, the model organizes all fungal SH3 domains such that locality in the model latent space (but not simply
+    locality in sequence space) enriches the design of synthetic orthologs and exposes non-obvious amino acid constraints distributed near and far
+    from the SH3 ligand-binding site. The ability of generative models to design ortholog-like functions in vivo opens new avenues for engineering
+    protein function in specific cellular contexts and environments.
+
+### R02322 | 2026 | Unpublished | Lang: n/a
+TI: Mitigating Family Effects in RNA Secondary-Structure Prediction with Latent-Space Continual Learning
+AB: Accurate RNA secondary-structure prediction remains difficult despite decades of thermodynamics-based algorithms and the advent of deep-learning
+    architectures (convolutional networks, Transformers, diffusion models). In fact, the datasets that pair RNA sequences with secondary-structure
+    labels are often low-quality, noisy, and family-imbalanced, which limits out-of-distribution generalization and exacerbates catastrophic
+    forgetting when new data regimes are introduced. We propose a continual-learning approach based on Lifelong Bayesian Optimization (LBO), RNAFOLBO,
+    that treats each class of RNAs obtained from latent-space clustering as a sequential task and jointly orchestrates training and hyperparameter
+    selection of heterogeneous models (UFold, RNA-FM, RNADiffFold), while preserving prior knowledge. Concretely, we apply LBO to 15 clusters obtained
+    by clustering RNAStrAlign in the latent space of RNAGenesis, a model specialized in contextual representation learning and latent-space
+    structuring, achieving a mean  F 1 per cluster of 0.931 (with a range of 0.177). These results surpass the strongest one-shot baseline and
+    mitigate forgetting without full retraining. The gains persist as additional clusters are introduced. Overall, RNAFOLBO delivers higher and more
+    stable performance and practical scalability for integrating new RNA clusters or families, enabling more robust and transferable RNA
+    secondary-structure prediction.
+
+### R02323 | 2024 | Unpublished | Lang: n/a
+TI: DNA-Diffusion: Leveraging Generative Models for Controlling Chromatin Accessibility and Gene Expression via Synthetic Regulatory Elements
+AB: The challenge of systematically modifying and optimizing regulatory elements for precise gene expression control is central to modern genomics and
+    synthetic biology. Advancements in generative AI have paved the way for designing synthetic sequences with the aim of safely and accurately
+    modulating gene expression. We leverage diffusion models to design context-specific DNA regulatory sequences, which hold significant potential
+    toward enabling novel therapeutic applications requiring precise modulation of gene expression. Our framework uses a cell type-specific diffusion
+    model to generate synthetic 200 bp regulatory elements based on chromatin accessibility across different cell types. We evaluate the generated
+    sequences based on key metrics to ensure they retain properties of endogenous sequences: transcription factor binding site composition, potential
+    for cell type-specific chromatin accessibility, and capacity for sequences generated by DNA diffusion to activate gene expression in different
+    cell contexts using state-of-the-art prediction models. Our results demonstrate the ability to robustly generate DNA sequences with cell
+    type-specific regulatory potential. DNA-Diffusion paves the way for revolutionizing a regulatory modulation approach to mammalian synthetic
+    biology and precision gene therapy.
+
+### R02324 | 2026 | Unpublished | Lang: n/a
+TI: RNAProfile-Q: an RNA foundation model for post-transcriptional regulation
+AB: RNA function emerges from the interplay between sequence and cellular context, yet experimental measurements of post-transcriptional regulation
+    remain largely modelled in isolation. Here we present RNAProfile-Q, an RNA foundation model in which a shared encoder reads the RNA sequence and
+    each experiment is a composable query of biological and assay-specific factors that conditions only the decoders. RNAProfile-Q predicts protein
+    binding, structure, modification, polyadenylation, splicing and translation at nucleotide resolution. Our model outperforms specialist models for
+    polyadenylation and N⁶-methyladenosine modification while matching SpliceAI performance on splice-site prediction. Without variant-specific
+    supervision, it ranks splice-disrupting variants across six genes (mean AUROC, 0.837 versus 0.530 before functional training), while retaining
+    general-purpose RNA representations on BEACON. For withheld protein-cell combinations, the query composed for the correct cell predicts binding
+    more accurately than the protein's query from its other cell line. This query-based framework enables learning across diverse post-transcriptional
+    assays and extends RNA regulatory predictions beyond observed experimental contexts.
+
+### R02325 | 2026 | Unpublished | Lang: n/a
+TI: A method to disentangle enhancer-gene interactions from latent factors in single-cell multi-omics data
+AB: Mapping regulatory elements to their target genes in the cell types relevant to disease is essential for interpreting non-coding variants
+    identified by genome-wide association studies. Single-cell multiome data, which simultaneously measure accessible chromatin and gene expression
+    per cell, allow such peak–gene links to be inferred within individual cell types. However, shared technical and biological variation across genes
+    and peaks, such as cell cycle, cell quality, and inter-sample differences, creates spurious links, while including sample covariates to control
+    for this variation inadvertently removes true genotype-driven links. To address this trade-off, we developed CREMAP (  C ovariance-of-  R
+    esiduals-based  E nhancer-gene  Map ping), a statistical method that estimates shared variation as latent factors from the data and adjusts for
+    them before testing each peak–gene pair. Using CRISPRi perturbation experiments and fine-mapped eQTLs as validation benchmarks, we demonstrate
+    that CREMAP improves the accuracy of inferred peak–gene links compared with existing methods across two cell lines and 13 cell types from human
+    bone marrow, brain, and kidney. In kidney proximal tubule cells, CREMAP retains eQTL- supported and allele-specific links that standard approaches
+    miss when samples are included as covariates. Furthermore, its latent factors capture previously unrecognized global signatures, including a
+    tubular injury program. CREMAP thus enables accurate cell-type-specific peak–gene mapping from single-cell multiome data while preserving genuine
+    genetic regulatory effects.
+
+### R02326 | 2026 | Unpublished | Lang: n/a
+TI: B-RANKO: An ncRNA Foundation Model with Bidirectional Decoder-Only Architecture
+AB: Ribonucleic acid (RNA) plays central roles in gene expression, regulation and catalysis, and has emerged as an important target for therapeutic
+    design. While recent RNA foundation models have achieved strong performance on representation learning tasks, relatively few approaches support
+    both native sequence generation and transferable representation learning within a single framework. We present  B-RANKO , a 150M-parameter
+    bidirectional decoder-only ncRNA foundation model that introduces a novel bidirectional autoregressive attention mechanism, enabling a single
+    architecture to support both  de novo sequence generation and representation learning. Pretrained on a large corpus derived from RNAcentral, Rfam
+    and GARNET, B-RANKO generates biologically plausible and thermodynamically realistic RNA sequences that exhibit strong novelty relative to their
+    closest matches in the pretraining corpus. We further show that B-RANKO can be efficiently fine-tuned for aptamer generation and achieves
+    competitive performance on BEACON, with particularly strong results on RNA engineering tasks. B-RANKO is publicly available on GitHub at
+    filipvucenik/B-RANKO, together with usage examples and instructions for downloading model weights and datasets.
+
+### R02327 | 2025 | Unpublished | Lang: n/a
+TI: scTFBridge: A Disentangled Deep Generative Model Informed by TF-Motif Binding for Gene Regulation Inference in Single-Cell Multi-Omics
+AB: <title>Abstract</title>  <p>The interplay between transcription factors (TFs) and regulatory elements (REs) drives gene transcription, forming
+    gene regulatory networks (GRNs). Advances in single-cell technologies now enable simultaneous measurement of RNA expression and chromatin
+    accessibility, offering unprecedented opportunities for GRN inference at single-cell resolution. However, heterogeneity across omics layers
+    complicates regulatory feature extraction. We present scTFBridge, a multi-omics deep generative model for GRN inference. scTFBridge disentangles
+    latent spaces into shared and specific components across omics layers. By integrating TF-motif binding knowledge, scTFBridge aligns shared
+    embeddings with specific TF regulatory activities, enhancing biological interpretability. Using explainability methods, scTFBridge computes
+    regulatory scores for REs and TFs, enabling robust GRN inference. It consistently outperformed baseline methods in both cis- and trans-regulation
+    inference tasks. Our results demonstrate that scTFBridge can uncover cell-type-specific susceptibility genes and distinct regulatory programs,
+    offering new insights into gene regulation mechanisms at single-cell resolution.</p>
+
+### R02328 | 2026 | Unpublished | Lang: n/a
+TI: Carbon: Decoding the Language of Life
+AB: <h4>  A  bstract </h4>  Genomic foundation models have emerged alongside the rapid progress of large language models, offering a promising
+    framework for learning general-purpose sequence priors for DNA understanding, generation, and design. This connection to LLMs creates a major
+    opportunity: modern architectures, scaling infrastructure, autoregressive training, and token-based modeling provide powerful tools for genomic
+    sequence modeling. At the same time, DNA differs fundamentally from natural language. Genomic sequences are noisy, redundant, sparsely
+    constrained, unevenly annotated, and shaped by evolutionary rather than communicative pressures. As a result, key components of the standard LLM
+    recipe, including data construction, tokenization, and training objectives, must be reconsidered in the biological sequence setting. A central
+    challenge in DNA modeling is reconciling single-nucleotide resolution with long-context reasoning. Single-nucleotide resolution is essential for
+    variant effect prediction, splice-site analysis, and codon-level reasoning. Long-context modeling is equally important, as many genomic mechanisms
+    depend on distal regulatory elements, gene neighborhoods, and long-range evolutionary constraints. However, the most direct path to
+    nucleotide-level reasoning, single-nucleotide tokenization, makes genomic sequences extremely long and imposes substantial computational cost on
+    Transformer models. We present C  arbon , a family of efficient generative DNA language models designed as a practical reference point for this
+    setting. C  arbon includes 3B- and 8B-parameter decoder-only autoregressive models using non-overlapping 6-mer tokenization. C  arbon -3B supports
+    a maximum context length of 65,536 tokens, corresponding to approximately 393 kbp of DNA; C  arbon -8B supports up to 131,072 tokens, roughly 786
+    kbp. This simple and controlled setup helps isolate a central question for DNA language modeling: whether current progress is limited primarily by
+    model architecture and nominal context length, or by more basic alignment between data, tokenization, objectives, evaluation, and the biological
+    structure of genomic sequence. In our training-free evaluation suite, C  arbon -3B is competitive with Evo2-7B despite having less than half the
+    parameters. C  arbon -8B improves on C  arbon -3B on every training-free task, with the largest gain on long-context retrieval. Both models
+    deliver tens-fold faster inference under comparable settings. The C  arbon recipe combines annotation-aware data curation, deterministic 6-mer
+    tokenization, and a staged CE-to-FNS objective schedule, adapting the LLM recipe to the statistical and biological properties of DNA rather than
+    directly transplanting it. We release the models, data, training code, and evaluation suite, including new training-free probes for sequence-level
+    perturbation and DNA long-context retrieval. C  arbon is intended as an open recipe for efficient generative DNA modeling rather than an argument
+    for any specific architecture, tokenization strategy, or objective design as the optimal solution. Its strong performance provides grounded
+    evidence that substantial room remains for domain-aware model design carefully aligned with the genomic sequence itself.
+
+### R02329 | 2023 | Journal article | Lang: n/a
+TI: Design of synthetic promoters for cyanobacteria with generative deep-learning model.
+AB: Deep generative models, which can approximate complex data distribution from large datasets, are widely used in biological dataset analysis. In
+    particular, they can identify and unravel hidden traits encoded within a complicated nucleotide sequence, allowing us to design genetic parts with
+    accuracy. Here, we provide a deep-learning based generic framework to design and evaluate synthetic promoters for cyanobacteria using generative
+    models, which was in turn validated with cell-free transcription assay. We developed a deep generative model and a predictive model using a
+    variational autoencoder and convolutional neural network, respectively. Using native promoter sequences of the model unicellular cyanobacterium
+    Synechocystis sp. PCC 6803 as a training dataset, we generated 10 000 synthetic promoter sequences and predicted their strengths. By position
+    weight matrix and k-mer analyses, we confirmed that our model captured a valid feature of cyanobacteria promoters from the dataset. Furthermore,
+    critical subregion identification analysis consistently revealed the importance of the -10 box sequence motif in cyanobacteria promoters.
+    Moreover, we validated that the generated promoter sequence can efficiently drive transcription via cell-free transcription assay. This approach,
+    combining in silico and in vitro studies, will provide a foundation for the rapid design and validation of synthetic promoters, especially for
+    non-model organisms.
+
+### R02330 | 2025 | Unpublished | Lang: n/a
+TI: scTFBridge: A Disentangled Deep Generative Model Informed by TF-Motif Binding for Gene Regulation Inference in Single-Cell Multi-Omics
+AB: The interplay between transcription factors (TFs) and regulatory elements (REs) drives gene transcription, forming gene regulatory networks
+    (GRNs). Advances in single-cell technologies now enable simultaneous measurement of RNA expression and chromatin accessibility, offering
+    unprecedented opportunities for GRN inference at single-cell resolution. However, heterogeneity across omics layers complicates regulatory feature
+    extraction. We present scTFBridge, a multi-omics deep generative model for GRN inference. scTFBridge disentangles latent spaces into shared and
+    specific components across omics layers. By integrating TF-motif binding knowledge, scTFBridge aligns shared embeddings with specific TF
+    regulatory activities, enhancing biological interpretability. Using explainability methods, scTFBridge computes regulatory scores for REs and TFs,
+    enabling robust GRN inference. It consistently outperformed baseline methods in both cis- and trans-regulation inference tasks. Our results
+    demonstrate that scTFBridge can uncover cell-type-specific susceptibility genes and distinct regulatory programs, offering new insights into gene
+    regulation mechanisms at single-cell resolution.
+
+### R02331 | 2025 | Unpublished | Lang: n/a
+TI: Nona: A unifying multimodal masking framework for functional genomics
+AB: The non-coding genome encodes complex regulatory logic that orchestrates gene expression and cell identity. While machine learning models for
+    functional genomics have advanced our understanding of the cis-regulatory code, sequence-to-function models, DNA language models, and generative
+    models have evolved as separate paradigms despite probing the same underlying regulatory biology. We introduce Nona, a multimodal masked modeling
+    framework that unifies these paradigms by learning jointly from DNA sequence and base-resolution functional genomics data. Beyond unifying
+    existing modeling paradigms, Nona enables entirely new modeling objectives. We demonstrate its versatility through three applications: (1) a
+    context-aware sequence-to-function model that improves local predictions by up to 13% by correcting systematic errors in sequence-to-function
+    predictions; (2) a functional language model that integrates functional data into language modeling, learns relevant regulatory sequence motifs,
+    and enables regulatory element design through masked discrete diffusion; (3) functional genotyping, which reveals an unrecognized privacy
+    vulnerability in processed ATAC-seq data and re-identifies individuals from genetic databases with perfect accuracy. Together, these results
+    establish masking as a universal interface for integrated modeling of functional genomics data, unifying disparate approaches while opening new
+    directions for understanding and engineering the regulatory genome.
+
+### R02332 | 2026 | Journal article | Lang: n/a
+TI: ScrambleBench: a workflow for comparative assessment of structure-based de novo generative models.
+AB: Generative artificial intelligence (AI) has rapidly advanced over the past decade in the field of drug discovery, particularly for the de novo
+    design of small molecules based on target protein structures. While generative AI has the potential to complement traditional structure-based drug
+    design (SBDD) to discover novel hits, their performance is often assessed using non-standardized evaluation criteria. As the number of generative
+    AI models continue to grow, it becomes increasingly important to determine whether these tools are sufficiently robust and reliable for
+    integration into medicinal chemistry workflow. Here, we propose ScrambleBench, a benchmarking workflow designed to evaluate structure-based
+    generative AI models that align with medicinal chemists' practical objectives to identify chemically diverse, drug-like hit candidates that adopt
+    plausible binding conformations and exhibit favourable docking affinities. Using six representative models (Pocket2Mol, PocketFlow, Lingo3DMol,
+    DiffSBDD, PMDM, and Chemistry42), we systematically assessed performance across diverse target classes, including two GPCRs, two kinases, and two
+    hydrolases. While some generative models show superior performance for particular evaluation endpoints, none demonstrates overall dominance across
+    all evaluated criteria. Notably, despite benchmarked proteins (e.g., CDK2, GSK3β) being present in the training datasets, the models still show
+    limited generalization to target binding sites, which resulted in high redocking RMSD values and low virtual hit rates. Our results highlight the
+    importance of evaluating chemical diversity explicitly and using the recently proposed metrics such as Hamiltonian Diversity (HamDiv) which assess
+    both quantity and dissimilarity of a molecular set. Furthermore, as many generated ligands fail to meaningfully engage the target active site, we
+    propose that future generative frameworks incorporate improved loss functions that place greater emphasis on drug-like physicochemical properties
+    and correct pharmacophore recognition.Scientific contributionWhile numerous de novo generative models have been proposed for structure-based
+    molecular design, objective comparison between methods remains challenging due to inconsistent benchmarking practices and heterogeneous evaluation
+    criteria. ScrambleBench introduces a unified and reproducible benchmarking workflow that integrates diversity analysis, conformational validity
+    assessment, docking reproducibility, pharmacophore matching, and virtual hit rate evaluation within a single framework. By systematically
+    comparing representative generative models using common datasets and standardized assessment criteria, this work advances the field by enabling
+    transparent evaluation model performance and practical applicability. Overall, ScrambleBench provides a holistic medicinal chemistry-oriented
+    framework that identifies methodological strengths, limitations, and opportunities for future model development.
+
+### R02333 | 2026 | Unpublished | Lang: n/a
+TI: Hidden State Genomics:  <i>Graph-Based Analysis of Sparse Auto-Encoder Feature Activity in Genomic Language Models</i>
+AB: Pre-trained genomic language model (gLM) representations have been anticipated to enable enhanced deep learning predictions on several genomics
+    tasks, but current benchmarking has led to questions over what they actually encode. We studied this with mechanistic interpretability on
+    InstaDeep’s Nucleotide Transformer v2 (500M), training sparse autoencoders across all 24 encoder layers to probe latent features.
+    Correlation-based annotation against reference regulatory tracks was inconsistent across layers and insufficient for causal interpretation. We
+    therefore built typed sequence-to-feature knowledge graphs to explore the SAE feature space and compared cisplatin-binding versus non-binding
+    genomic DNA sequence communities by PageRank centrality, validating candidate features with decoder-based interventions and a CNN binding
+    classifier. Interventions showed asymmetric effects: suppressive features could collapse predictive signal, while binding-associated features
+    shifted predictions cumulatively with the presence of other binding-associated signals. Dependency maps further indicated strong local feature
+    sensitivity within sequences. Together, these results provide evidence that gLM representations encode highly granular sequence syntax and
+    conservation patterns, aligning more strongly with tightly coupled molecular interactions and local biophysical constraints than with complex,
+    distributed regulatory logic. Within the scope of our intervention setting, this pattern is consistent with stronger performance on selected
+    molecular tasks and weaker performance on broader regulatory inference, motivating scalable methods for causal feature annotation.
+
+### R02334 | 2025 | Unpublished | Lang: n/a
+TI: GenoME: a MoE-based generative model for individualized, multimodal prediction and perturbation of genomic profiles
+AB: The non-coding genome operates through a complex, multiscale regulatory system where regulated gene expressions are closely associated with
+    cell-type-specific histone modifications, transcription factor binding and 3D conformation. Developing computational models that can integrate
+    these patterns to predict and interpret the regulatory system remains challenging. Here, we present GenoME, a Mixture of Experts (MoE)-based
+    generative model that uses DNA sequence and cell-type-specific ATAC-seq signals to predict a unified genomic profile encompassing epigenomics,
+    transcriptomics, and chromatin architecture at base-pair to kilobase resolutions. GenoME enables multiscale predictions for held-out genomic
+    regions and, critically, generalizes to predict the full regulatory landscape of unseen or individualized cell types from a single ATAC-seq input.
+    We equip GenoME with an  in silico perturbation framework that accurately forecasts the multimodal consequences of genetic perturbations and
+    identifies functional enhancer-promoter connections, outperforming specialized models like Activity-by-Contact. These predictions can also be used
+    to decipher the transcription factor grammar of cell-type-specific enhancers. GenoME thus provides a versatile, all-in-one platform for generative
+    modeling, cross-cell-type generalization, and causal mechanistic investigation of the multiscale regulatory genome.
+
+### R02335 | 2024 | Journal article | Lang: n/a
+TI: Leveraging attention-enhanced variational autoencoders: Novel approach for investigating latent space of aptamer sequences.
+AB: Aptamers are increasingly recognized as potent alternatives to antibodies for diagnostic and therapeutic applications. The application of deep
+    learning, particularly attention-based models, for aptamer (DNA/RNA) sequences is an innovative field. The ongoing advancements in aptamer
+    sequencing technologies coupled with machine learning algorithms have resulted in novel developments. Further research is required to investigate
+    the full potential of deep learning models and address the challenges associated with the generation of sequences, like the large search space of
+    possible sequences. In this study, we propose a workflow that integrates an attention mechanism within a framework of a generative variational
+    autoencoder, to generate novel sequences by expanding latent memory. They show 100 % novelty compared with the dataset, and approximately 88 % of
+    them show negative values for the minimum free energy, which may indicate the likelihood of an RNA sequence folding into a functional structure.
+    Because the field of aptamer discovery is affected by data scarcity, advanced strategies that facilitate the generation of diverse and superior
+    sequences are necessitated. The utilization of our workflow can result in novel aptamers. Thus, investigations such as the present study can
+    address the abovementioned challenge. Our research is anticipated to facilitate further discoveries and advancements in aptamer fields.
+
+### R02336 | 2026 | Journal article | Lang: n/a
+TI: An extensible deep learning framework for multi-type chromatin interaction prediction through hierarchical adaptation strategies.
+AB: Three-dimensional chromatin interactions play essential roles in gene regulation, yet computational prediction of diverse interaction types
+    remains largely dependent on specialized, single-task models. Here, we present UniLoopNet, a multi-task deep learning framework that predicts
+    multiple types of chromatin interactions including enhancer-promoter interactions, enhancer-enhancer interactions, CTCF-mediated loops, and
+    stripe-associated interactions from DNA sequences. UniLoopNet employs a shared encoder-decoder architecture with hierarchical adaptation
+    strategies, integrating multi-task, transfer, and continual learning based on task semantic similarity. Comprehensive benchmarking across multiple
+    cell lines demonstrates that UniLoopNet outperforms existing specialized and multi-task approaches, with AUROCs exceeding 0.90 in most tasks.
+    Under stringent evaluation settings, including chromosome-matched, distance-matched, realistic imbalanced, and locus-disjoint tests, AUROCs range
+    from 0.8934 to 0.9366. In the realistic 1:5 class-imbalance setting, the AUPRCs for enhancer-promoter and enhancer-enhancer interaction prediction
+    are 0.7956 and 0.6935, respectively. Cross-cell-line transfer experiments further show that applying UniLoopNet to another cell line requires
+    adaptation by supervised fine-tuning on target-cell-line data, after which performance is comparable to that of within-cell-line training.
+    Notably, the framework exhibits data efficiency in experiments with substantially reduced training data. Interpretability analyses reveal that the
+    learned sequence features are associated with known transcription factor binding sites and uncover differential regulatory effects of
+    disease-associated variants. UniLoopNet provides a versatile and data-efficient framework for sequence-based prediction and interpretation of
+    diverse 3D genome interactions, complementing existing sequence-to-map approaches while improving the understanding of sequence-encoded regulatory
+    potential.
+
+### R02337 | 2024 | Unpublished | Lang: n/a
+TI: Designing DNA With Tunable Regulatory Activity Using Discrete Diffusion
+AB: <h4>ABSTRACT</h4>  <h4>Design: </h4> ing regulatory DNA with tunable and context-specific activity is a major goal in biotechnology and medicine.
+    Deep generative models offer a promising route for sequence design, yet it remains unclear whether synthetic sequences faithfully recapitulate the
+    motif organization and functional specificity of natural regulatory DNA. Here we present DNA Discrete Diffusion (D3), a generative model that
+    designs regulatory DNA through an iterative nucleotide-substitution process. Across computational benchmarks, D3 improves regulatory sequence
+    generation relative to matched diffusion baselines, producing sequences that more closely match target activity, activity distributions, and
+    sequence composition. In K562 lentiMPRA experiments, D3-designed sequences retained measurable regulatory activity and more closely recapitulated
+    the activity distribution of genomic regulatory sequences than matched diffusion baselines. D3 performs robustly with limited training data and
+    generates sequences informative enough to improve predictive models when labeled data are scarce. When trained without activity labels on
+    task-specific regulatory sequence sets, D3 learns frozen sequence representations that are predictive of enhancer activity and compare favorably
+    to several off-the-shelf genomic language model embeddings. Analysis of the sampling process identifies reproducible phases of sequence
+    exploration, compositional refinement, and motif-associated convergence, providing an interpretable view of how D3 constructs regulatory
+    sequences. These results establish D3 as a practical framework for designing synthetic regulatory DNA and studying sequence features associated
+    with context-specific regulatory activity.
+
+=== END OF BATCH b047 (49 records) ===

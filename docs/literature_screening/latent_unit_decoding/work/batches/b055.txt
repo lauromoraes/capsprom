@@ -1,0 +1,311 @@
+BATCH b055 -- 23 records: R02682 .. R02704
+
+### R02682 | 2012 | Journal article | Lang: n/a
+TI: Simplex Factor Models for Multivariate Unordered Categorical Data.
+AB: Gaussian latent factor models are routinely used for modeling of dependence in continuous, binary, and ordered categorical data. For unordered
+    categorical variables, Gaussian latent factor models lead to challenging computation and complex modeling structures. As an alternative, we
+    propose a novel class of simplex factor models. In the single-factor case, the model treats the different categorical outcomes as independent with
+    unknown marginals. The model can characterize flexible dependence structures parsimoniously with few factors, and as factors are added, any
+    multivariate categorical data distribution can be accurately approximated. Using a Bayesian approach for computation and inferences, a Markov
+    chain Monte Carlo (MCMC) algorithm is proposed that scales well with increasing dimension, with the number of factors treated as unknown. We
+    develop an efficient proposal for updating the base probability vector in hierarchical Dirichlet models. Theoretical properties are described, and
+    we evaluate the approach through simulation examples. Applications are described for modeling dependence in nucleotide sequences and prediction
+    from high-dimensional categorical features.
+
+### R02683 | 2020 | Journal article | Lang: n/a
+TI: Structure and solvation of confined water and water-ethanol clusters within microporous Brønsted acids and their effects on ethanol dehydration
+    catalysis.
+AB: Aqueous-phase reactions within microporous Brønsted acids occur at active centers comprised of water-reactant-clustered hydronium ions, solvated
+    within extended hydrogen-bonded water networks that tend to stabilize reactive intermediates and transition states differently. The effects of
+    these diverse clustered and networked structures were disentangled here by measuring turnover rates of gas-phase ethanol dehydration to diethyl
+    ether (DEE) on H-form zeolites as water pressure was increased to the point of intrapore condensation, causing protons to become solvated in
+    larger clusters that subsequently become solvated by extended hydrogen-bonded water networks, according to <i>in situ</i> IR spectra. Measured
+    first-order rate constants in ethanol quantify the stability of S<sub>N</sub>2 transition states that eliminate DEE relative to
+    (C<sub>2</sub>H<sub>5</sub>OH)(H<sup>+</sup>)(H<sub>2</sub>O) <sub><i>n</i></sub> clusters of increasing molecularity, whose structures were
+    respectively determined using metadynamics and <i>ab initio</i> molecular dynamics simulations. At low water pressures (2-10 kPa H<sub>2</sub>O),
+    rate inhibition by water (-1 reaction order) reflects the need to displace one water by ethanol in the cluster en route to the DEE-formation
+    transition state, which resides at the periphery of water-ethanol clusters. At higher water pressures (10-75 kPa H<sub>2</sub>O), water-ethanol
+    clusters reach their maximum stable size ((C<sub>2</sub>H<sub>5</sub>OH)(H<sup>+</sup>)(H<sub>2</sub>O)<sub>4-5</sub>), and water begins to form
+    extended hydrogen-bonded networks; concomitantly, rate inhibition by water (up to -3 reaction order) becomes stronger than expected from the
+    molecularity of the reaction, reflecting the more extensive disruption of hydrogen bonds at DEE-formation transition states that contain an
+    additional solvated non-polar ethyl group compared to the relevant reactant cluster, as described by non-ideal thermodynamic formalisms of
+    reaction rates. Microporous voids of different hydrophilic binding site density (Beta; varying H<sup>+</sup> and Si-OH density) and different size
+    and shape (Beta, MFI, TON, CHA, AEI, FAU), influence the relative extents to which intermediates and transition states disrupt their confined
+    water networks, which manifest as different kinetic orders of inhibition at high water pressures. The confinement of water within sub-nanometer
+    spaces influences the structures and dynamics of the complexes and extended networks formed, and in turn their ability to accommodate the
+    evolution in polarity and hydrogen-bonding capacity as reactive intermediates become transition states in Brønsted acid-catalyzed reactions.
+
+### R02684 | 2016 | Journal article | Lang: n/a
+TI: Predicting DNA Methylation State of CpG Dinucleotide Using Genome Topological Features and Deep Networks.
+AB: The hypo- or hyper-methylation of the human genome is one of the epigenetic features of leukemia. However, experimental approaches have only
+    determined the methylation state of a small portion of the human genome. We developed deep learning based (stacked denoising autoencoders, or
+    SdAs) software named "DeepMethyl" to predict the methylation state of DNA CpG dinucleotides using features inferred from three-dimensional genome
+    topology (based on Hi-C) and DNA sequence patterns. We used the experimental data from immortalised myelogenous leukemia (K562) and healthy
+    lymphoblastoid (GM12878) cell lines to train the learning models and assess prediction performance. We have tested various SdA architectures with
+    different configurations of hidden layer(s) and amount of pre-training data and compared the performance of deep networks relative to support
+    vector machines (SVMs). Using the methylation states of sequentially neighboring regions as one of the learning features, an SdA achieved a blind
+    test accuracy of 89.7% for GM12878 and 88.6% for K562. When the methylation states of sequentially neighboring regions are unknown, the accuracies
+    are 84.82% for GM12878 and 72.01% for K562. We also analyzed the contribution of genome topological features inferred from Hi-C. DeepMethyl can be
+    accessed at http://dna.cs.usm.edu/deepmethyl/.
+
+### R02685 | 2005 | Journal article | Lang: n/a
+TI: GenXHC: a probabilistic generative model for cross-hybridization compensation in high-density genome-wide microarray data.
+AB: <h4>Motivation</h4>Microarray designs containing millions to hundreds of millions of probes that tile entire genomes are currently being released.
+    Within the next 2 months, our group will release a microarray data set containing over 12,000,000 microarray measurements taken from 37 mouse
+    tissues. A problem that will become increasingly significant in the upcoming era of genome-wide exon-tiling microarray experiments is the removal
+    of cross-hybridization noise. We present a probabilistic generative model for cross-hybridization in microarray data and a corresponding
+    variational learning method for cross-hybridization compensation, GenXHC, that reduces cross-hybridization noise by taking into account multiple
+    sources for each mRNA expression level measurement, as well as prior knowledge of hybridization similarities between the nucleotide sequences of
+    microarray probes and their target cDNAs.<h4>Results</h4>The algorithm is applied to a subset of an exon-resolution genome-wide Agilent microarray
+    data set for chromosome 16 of Mus musculus and is found to produce statistically significant reductions in cross-hybridization noise. The denoised
+    data is found to produce enrichment in multiple gene ontology-biological process (GO-BP) functional groups. The algorithm is found to outperform
+    robust multi-array analysis, another method for cross-hybridization compensation.
+
+### R02686 | 2016 | Journal article | Lang: n/a
+TI: Nomenclature for the Nameless: A Proposal for an Integrative Molecular Taxonomy of Cryptic Diversity Exemplified by Planktonic Foraminifera.
+AB: Investigations of biodiversity, biogeography, and ecological processes rely on the identification of "species" as biologically significant,
+    natural units of evolution. In this context, morphotaxonomy only provides an adequate level of resolution if reproductive isolation matches
+    morphological divergence. In many groups of organisms, morphologically defined species often disguise considerable genetic diversity, which may be
+    indicative of the existence of cryptic species. The diversity hidden by morphological species can be disentangled through genetic surveys, which
+    also provide access to data on the ecological distribution of genetically circumscribed units. These units can be identified by unique DNA
+    sequence motifs and allow studies of evolutionary and ecological processes at different levels of divergence. However, the nomenclature of
+    genetically circumscribed units within morphological species is not regulated and lacks stability. This represents a major obstacle to efforts to
+    synthesize and communicate data on genetic diversity for multiple stakeholders. We have been confronted with such an obstacle in our work on
+    planktonic foraminifera, where the stakeholder community is particularly diverse, involving geochemists, paleoceanographers, paleontologists, and
+    biologists, and the lack of stable nomenclature beyond the level of formal morphospecies prevents effective transfer of knowledge. To circumvent
+    this problem, we have designed a stable, reproducible, and flexible nomenclature system for genetically circumscribed units, analogous to the
+    principles of a formal nomenclature system. Our system is based on the definition of unique DNA sequence motifs collocated within an individual,
+    their typification (in analogy with holotypes), utilization of their hierarchical phylogenetic structure to define levels of divergence below that
+    of the morphospecies, and a set of nomenclature rules assuring stability. The resulting molecular operational taxonomic units remain outside the
+    domain of current nomenclature codes, but are linked to formal morphospecies as regulated by the codes. Subsequently, we show how this system can
+    be applied to classify genetically defined units using the SSU rDNA marker in planktonic foraminifera and we highlight its potential use for other
+    groups of organisms where similarly high levels of connectivity between molecular and formal taxonomies can be achieved.
+
+### R02687 | 2010 | Journal article | Lang: n/a
+TI: HARNESSING HIGH THROUGHPUT SEQUENCING FOR MULTIPLEXED SPECIMEN ANALYSIS
+AB: A method of associating a DNA sequence with a specimen pooled among a plurality of specimens, where the specimens may be pooled according to any
+    number of pooling schemes, including the Chinese Remainder Theorem, random pool selection, shifted transversal design, and Chinese Remainder
+    Sieve. A unique identifier is associated with each specimen according to the pooling scheme such that a decoder may associate a DNA sequence with
+    each specimen after next-generation sequencing according to the unique identifier and the chosen pooling scheme.
+
+### R02688 | 2016 | Journal article | Lang: n/a
+TI: Quantitative structure-retention relationships of flavonoids unraveled by immobilized artificial membrane chromatography.
+AB: The pharmacokinetic properties of flavonoids with differing degrees of lipophilicity were investigated using immobilized artificial membranes
+    (IAMs) as the stationary phase in high performance liquid chromatography (HPLC). For each flavonoid compound, we investigated whether the type of
+    column used affected the correlation between the retention factors and the calculated octanol/water partition (log Poct). Three-dimensional (3D)
+    molecular descriptors were calculated from the molecular structure of each compound using i) VolSurf software, ii) the GRID method (computational
+    procedure for determining energetically favorable binding sites in molecules of known structure using a probe for calculating the 3D molecular
+    interaction fields, between the probe and the molecule), and iii) the relationship between partition and molecular structure, analyzed in terms of
+    physicochemical descriptors. The VolSurf built-in Caco-2 model was used to estimate compound permeability. The extent to which the datasets
+    obtained from different columns differ both from each other and from both the calculated log Poct and the predicted permeability in Caco-2 cells
+    was examined by principal component analysis (PCA). The immobilized membrane partition coefficients (kIAM) were analyzed using molecular
+    descriptors in partial least square regression (PLS) and a quantitative structure-retention relationship was generated for the chromatographic
+    retention in the cholesterol column. The cholesterol column provided the best correlation with the permeability predicted by the Caco-2 cell model
+    and a good fit model with great prediction power was obtained for its retention data (R(2)=0.96 and Q(2)=0.85 with four latent variables).
+
+### R02689 | 2008 | Journal article | Lang: n/a
+TI: Model-based deconvolution of genome-wide DNA binding.
+AB: <h4>Motivation</h4>Chromatin immunoprecipitation followed by hybridization to a genomic tiling microarray (ChIP-chip) is a routinely used protocol
+    for localizing the genomic targets of DNA-binding proteins. The resolution to which binding sites in this assay can be identified is commonly
+    considered to be limited by two factors: (1) the resolution at which the genomic targets are tiled in the microarray and (2) the large and
+    variable lengths of the immunoprecipitated DNA fragments.<h4>Results</h4>We have developed a generative model of binding sites in ChIP-chip data
+    and an approach, MeDiChI, for efficiently and robustly learning that model from diverse data sets. We have evaluated MeDiChI's performance using
+    simulated data, as well as on several diverse ChIP-chip data sets collected on widely different tiling array platforms for two different organisms
+    (Saccharomyces cerevisiae and Halobacterium salinarium NRC-1). We find that MeDiChI accurately predicts binding locations to a resolution greater
+    than that of the probe spacing, even for overlapping peaks, and can increase the effective resolution of tiling array data by a factor of 5x or
+    better. Moreover, the method's performance on simulated data provides insights into effectively optimizing the experimental design for increased
+    binding site localization accuracy and efficacy.<h4>Availability</h4>MeDiChI is available as an open-source R package, including all data, from
+    http://baliga.systemsbiology.net/medichi.
+
+### R02690 | 2004 | Journal article | Lang: n/a
+TI: A comparative method for finding and folding RNA secondary structures within protein-coding regions.
+AB: Existing computational methods for RNA secondary-structure prediction tacitly assume RNA to only encode functional RNA structures. However,
+    experimental studies have revealed that some RNA sequences, e.g. compact viral genomes, can simultaneously encode functional RNA structures as
+    well as proteins, and evidence is accumulating that this phenomenon may also be found in Eukaryotes. We here present the first comparative method,
+    called RNA-DECODER, which explicitly takes the known protein-coding context of an RNA-sequence alignment into account in order to predict
+    evolutionarily conserved secondary-structure elements, which may span both coding and non-coding regions. RNA-DECODER employs a stochastic
+    context-free grammar together with a set of carefully devised phylogenetic substitution-models, which can disentangle and evaluate the different
+    kinds of overlapping evolutionary constraints which arise. We show that RNA-DECODER's parameters can be automatically trained to successfully fold
+    known secondary structures within the HCV genome. We scan the genomes of HCV and polio virus for conserved secondary-structure elements, and
+    analyze performance as a function of available evolutionary information. On known secondary structures, RNA-DECODER shows a sensitivity similar to
+    the programs MFOLD, PFOLD and RNAALIFOLD. When scanning the entire genomes of HCV and polio virus for structure elements, RNA-DECODER's results
+    indicate a markedly higher specificity than MFOLD, PFOLD and RNAALIFOLD.
+
+### R02691 | 2015 | Journal article | Lang: n/a
+TI: Calcium binding properties of calcium dependent protein kinase 1 (CaCDPK1) from Cicer arietinum.
+AB: Calcium plays a crucial role as a secondary messenger in all aspects of plant growth, development and survival. Calcium dependent protein kinases
+    (CDPKs) are the major calcium decoders, which couple the changes in calcium level to an appropriate physiological response. The mechanism by which
+    calcium regulates CDPK protein is not well understood. In this study, we investigated the interactions of Ca(2+) ions with the CDPK1 isoform of
+    Cicer arietinum (CaCDPK1) using a combination of biophysical tools. CaCDPK1 has four different EF hands as predicted by protein sequence analysis.
+    The fluorescence emission spectrum of CaCDPK1 showed quenching with a 5 nm red shift upon addition of calcium, indicating conformational changes
+    in the tertiary structure. The plot of changes in intensity against calcium concentrations showed a biphasic curve with binding constants of 1.29
+    μM and 120 μM indicating two kinds of binding sites. Isothermal calorimetric (ITC) titration with CaCl2 also showed a biphasic curve with two
+    binding constants of 0.027 μM and 1.7 μM. Circular dichroism (CD) spectra showed two prominent peaks at 208 and 222 nm indicating that CaCDPK1 is
+    a α-helical rich protein. Calcium binding further increased the α-helical content of CaCDPK1 from 75 to 81%. Addition of calcium to CaCDPK1 also
+    increased fluorescence of 8-anilinonaphthalene-1-sulfonic acid (ANS) indicating exposure of hydrophobic surfaces. Thus, on the whole this study
+    provides evidence for calcium induced conformational changes, exposure of hydrophobic surfaces and heterogeneity of EF hands in CaCDPK1.
+
+### R02692 | 2008 | Journal article | Lang: n/a
+TI: A genomic imprinting test for ordinal traits in pedigree data.
+AB: Genomic imprinting can lead maternally and paternally derived alleles with identical nucleotide sequences to function differently and has been
+    found to affect the complex inheritance of a variety of human disorders. Statistical methods that differentiate the parent-of-origin effects on
+    human diseases are available for binary traits and continuous traits. However, numerous common diseases are measured on discrete ordinal scales.
+    Imprinting may also contribute to the complex genetic basis of these traits. In a previous study, we proposed a latent variable model and
+    developed computationally efficient score statistic to test linkage of ordinal traits for any size pedigree while adjusting for non-genetic
+    covariates. In this study, we extend the latent variable model to incorporate parent-of-origin information and further develop a score statistic
+    for testing the imprinting effect in linkage analysis. We evaluated the properties of our test statistic using simulations. We then applied our
+    method to the Collaborative Study on the Genetics of Alcoholism and found a novel locus on chromosome 18 that shows a strong signal for
+    imprinting. In addition, we identified two loci on chromosomes 3 and 4 significantly (p<0.0001) linked with alcoholism.
+
+### R02693 | 2014 | Journal article | Lang: n/a
+TI: e-RNA: a collection of web servers for comparative RNA structure prediction and visualisation.
+AB: e-RNA offers a free and open-access collection of five published RNA sequence analysis tools, each solving specific problems not readily addressed
+    by other available tools. Given multiple sequence alignments, Transat detects all conserved helices, including those expected in a final
+    structure, but also transient, alternative and pseudo-knotted helices. RNA-Decoder uses unique evolutionary models to detect conserved RNA
+    secondary structure in alignments which may be partly protein-coding. SimulFold simultaneously co-estimates the potentially pseudo-knotted
+    conserved structure, alignment and phylogenetic tree for a set of homologous input sequences. CoFold predicts the minimum-free energy structure
+    for an input sequence while taking the effects of co-transcriptional folding into account, thereby greatly improving the prediction accuracy for
+    long sequences. R-chie is a program to visualise RNA secondary structures as arc diagrams, allowing for easy comparison and analysis of conserved
+    base-pairs and quantitative features. The web site server dispatches user jobs to a cluster, where up to 100 jobs can be processed in parallel.
+    Upon job completion, users can retrieve their results via a bookmarked or emailed link. e-RNA is located at http://www.e-rna.org.
+
+### R02694 | 2013 | Journal article | Lang: n/a
+TI: Bayesian factor models in characterizing molecular adaptation.
+AB: Assessing the selective influence of amino acid properties is important in understanding evolution at the molecular level. A collection of methods
+    and models has been developed in recent years to determine if amino acid sites in a given DNA sequence alignment display substitutions that are
+    altering or conserving a prespecified set of amino acid properties. Residues showing an elevated number of substitutions that favorably alter a
+    physicochemical property are considered targets of positive natural selection. Such approaches usually perform independent analyses for each amino
+    acid property under consideration, without taking into account the fact that some of the properties may be highly correlated. We propose a
+    Bayesian hierarchical regression model with latent factor structure that allows us to determine which sites display substitutions that conserve or
+    radically change a set of amino acid properties, while accounting for the correlation structure that may be present across such properties. We
+    illustrate our approach by analyzing simulated data sets and an alignment of lysin sperm DNA.
+
+### R02695 | 2007 | Journal article | Lang: n/a
+TI: Protein evolution constraints and model-based techniques to study them.
+AB: There have been substantial improvements in statistical tools for assessing the evolutionary roles of mutation and natural selection from
+    interspecific sequence data. The importance of having the rate at which a point mutation occurs depend on the DNA sequence at sites surrounding
+    the mutation is now better appreciated and can be accommodated in probabilistic models of protein evolution. To quantify the evolutionary impact
+    of some aspect of phenotype, one promising strategy is to develop a system for predicting phenotype from the DNA sequence and to then infer how
+    the evolutionary rates of sequence change are affected by the predicted phenotypic consequences of the changes. Although statistical tools for
+    characterizing protein evolution are improving, the list of candidate phenomena that can affect rates of protein evolution is long and the
+    relative contributions of these phenomena are only beginning to be disentangled.
+
+### R02696 | 2016 | Journal article | Lang: n/a
+TI: Correlation analysis between ApoM gene-promoter polymorphisms and coronary heart disease.
+AB: <h4>Objectives</h4>Apolipoprotein M (ApoM), a 25-kDa plasma protein belonging to the lipocalin protein family, is predominantly associated with
+    high-density lipoprotein cholesterol (HDL-C). Studies have suggested ApoM to be important for the formation of pre-β-HDL and to increase
+    cholesterol efflux from macrophage foam cells. The aim of this study was to explore the association of single-nucleotide polymorphisms (SNPs) in
+    the ApoM promoter with coronary atherosclerotic disease (CAD), and the contribution of latent factors.<h4>Methods</h4>ApoM was measured in samples
+    from two separate case-control studies, of whom 88 patients developed CAD and 88 were controls. Whole-blood samples from subjects were genotyped
+    by PCR-restriction fragment length polymorphism (PCR-RFLP). Luciferase activities were measured for HepG2 cells with two SNPs, rs805296 (T-778C)
+    and rs940494 (T-855C), and after interfering with or overexpressing the predicted transcription factors. The ability of the SNPs to combine with
+    nucleoproteins was analysed by electrophoretic mobility shift assay (EMSA).<h4>Results</h4>Mean plasma ApoM concentrations in the CAD and non-CAD
+    groups were 9.58 ± 4.30 and 12.22 ± 6.59 µg/ ml, respectively. Correlation studies of ApoM concentrations with several analytes showed a marked
+    positive correlation with HDL-C, fasting plasma glucose and triglyceride levels. The CC genotype showed lower luciferase activities compared to
+    the TC and TT genotypes. The ApoM-855 mutant-type could bind to the AP-2α. Interference and overexpression of AP-2 increased and decreased
+    luciferase activities of the wild and mutant types to different degrees.<h4>Conclusion</h4>ApoM may be a biomarker of CAD. ApoM-855 T→C
+    substitution provides binding sites for AP-2α and reduces ApoM transcription activity.
+
+### R02697 | 2013 | Journal article | Lang: n/a
+TI: Gene- and protein-delivered zinc finger-staphylococcal nuclease hybrid for inhibition of DNA replication of human papillomavirus.
+AB: Previously, we reported that artificial zinc-finger proteins (AZPs) inhibited virus DNA replication in planta and in mammalian cells by blocking
+    binding of a viral replication protein to its replication origin. However, the replication mechanisms of viruses of interest need to be
+    disentangled for the application. To develop more widely applicable methods for antiviral therapy, we explored the feasibility of inhibition of
+    HPV-18 replication as a model system by cleaving its viral genome. To this end, we fused the staphylococcal nuclease cleaving DNA as a monomer to
+    an AZP that binds to the viral genome. The resulting hybrid nuclease (designated AZP-SNase) cleaved its target DNA plasmid efficiently and
+    sequence-specifically in vitro. Then, we confirmed that transfection with a plasmid expressing AZP-SNase inhibited HPV-18 DNA replication in
+    transient replication assays using mammalian cells. Linker-mediated PCR analysis revealed that the AZP-SNase cleaved an HPV-18 ori plasmid around
+    its binding site. Finally, we demonstrated that the protein-delivered AZP-SNase inhibited HPV-18 DNA replication as well and did not show any
+    significant cytotoxicity. Thus, both gene- and protein-delivered hybrid nucleases efficiently inhibited HPV-18 DNA replication, leading to
+    development of a more universal antiviral therapy for human DNA viruses.
+
+### R02698 | 2006 | Journal article | Lang: n/a
+TI: Wax plants disentangled: a phylogeny of Hoya (Marsdenieae, Apocynaceae) inferred from nuclear and chloroplast DNA sequences.
+AB: Hoya (Marsdenieae, Apocynaceae) includes at least 200 species distributed from India to the Pacific Islands. We here infer major species groups in
+    the genus based on combined sequences from the chloroplast atpB-rbcL spacer, the trnL region, and nuclear ribosomal DNA ITS region for 42 taxa of
+    Hoya and close relatives. To assess levels of ITS polymorphism, ITS sequences for a third of the accessions were obtained by cloning. Most ITS
+    clones grouped by species, indicating that speciation in Hoya usually predates ITS duplication. One ITS sequence of H. carnosa, however, grouped
+    with a sequence of the morphologically similar H. pubicalyx, pointing to recent hybridization or the persistence of paralogous copies through a
+    speciation event. The topology resulting from the combined chloroplast and nuclear data recovers some morphology-based sections, such as
+    Acanthostemma and Eriostemma, as well as a well-supported Australian/New Guinean clade. The combined data also suggest that morphological
+    adaptations for ant-symbiosis evolved at least three times within Hoya.
+
+### R02699 | 2011 | Journal article | Lang: n/a
+TI: The architecture of gene regulatory variation across multiple human tissues: the MuTHER study.
+AB: While there have been studies exploring regulatory variation in one or more tissues, the complexity of tissue-specificity in multiple primary
+    tissues is not yet well understood. We explore in depth the role of cis-regulatory variation in three human tissues: lymphoblastoid cell lines
+    (LCL), skin, and fat. The samples (156 LCL, 160 skin, 166 fat) were derived simultaneously from a subset of well-phenotyped healthy female twins
+    of the MuTHER resource. We discover an abundance of cis-eQTLs in each tissue similar to previous estimates (858 or 4.7% of genes). In addition, we
+    apply factor analysis (FA) to remove effects of latent variables, thus more than doubling the number of our discoveries (1,822 eQTL genes). The
+    unique study design (Matched Co-Twin Analysis--MCTA) permits immediate replication of eQTLs using co-twins (93%-98%) and validation of the
+    considerable gain in eQTL discovery after FA correction. We highlight the challenges of comparing eQTLs between tissues. After verifying previous
+    significance threshold-based estimates of tissue-specificity, we show their limitations given their dependency on statistical power. We propose
+    that continuous estimates of the proportion of tissue-shared signals and direct comparison of the magnitude of effect on the fold change in
+    expression are essential properties that jointly provide a biologically realistic view of tissue-specificity. Under this framework we demonstrate
+    that 30% of eQTLs are shared among the three tissues studied, while another 29% appear exclusively tissue-specific. However, even among the shared
+    eQTLs, a substantial proportion (10%-20%) have significant differences in the magnitude of fold change between genotypic classes across tissues.
+    Our results underline the need to account for the complexity of eQTL tissue-specificity in an effort to assess consequences of such variants for
+    complex traits.
+
+### R02700 | 2011 | Journal article | Lang: n/a
+TI: Functional analysis of conserved sequences within a temporally restricted neural precursor cell enhancer.
+AB: Many of the key regulators of Drosophila CNS neural identity are expressed in defined temporal orders during neuroblast (NB) lineage development.
+    To begin to understand the structural and functional complexity of enhancers that regulate ordered NB gene expression programs, we have undertaken
+    the mutational analysis of the temporally restricted nerfin-1 NB enhancer. Our previous studies have localized the enhancer to a region just
+    proximal to the nerfin-1 transcription start site. Analysis of this enhancer, using the phylogenetic footprint program EvoPrinter, reveals the
+    presence of multiple sequence blocks that are conserved among drosophilids. cis-Decoder alignments of these conserved sequence blocks (CSBs) has
+    identified shorter elements that are conserved in other Drosophila NB enhancers. Mutagenesis of the enhancer reveals that although each CSB is
+    required for wild-type expression, neither position nor orientation of the CSBs within the enhancer is crucial for enhancer function; removal of
+    less-conserved or non-conserved sequences flanking CSB clusters also does not significantly alter enhancer activity. While all three conserved
+    E-box transcription factor (TF) binding sites (CAGCTG) are required for full function, adding an additional site at different locations within
+    non-conserved sequences interferes with enhancer activity. Of particular note, none of the mutations resulted in ectopic reporter expression
+    outside of the early NB expression window, suggesting that the temporally restricted pattern is defined by transcriptional activators and not by
+    direct DNA binding repressors. Our work also points to an unexpectedly large number of TFs required for optimal enhancer function - mutant TF
+    analysis has identified at least four that are required for full enhancer regulation.
+
+### R02701 | 2000 | Journal article | Lang: n/a
+TI: Statistical analysis on a series of glycine antagonists.
+AB: Quantitative structure-activity relationships of two series of glycine antagonists, pyrido[2,3-b]pyrazines and pyrido[2,3-b]pyrazine N-oxides, was
+    performed using PLS (Projection on Latent Variables) and traditional physico-chemical and topological descriptors. The effect of substitution on
+    the heteroaromatic ring was investigated with the aim of further improving the affinity (expressed as pKi) of these derivatives towards the
+    strychnine-insensitive glycine binding site associated with the NMDA receptor. A significant model was obtained for both series of compounds.
+    Structure-activity implications are discussed.
+
+### R02702 | 2004 | Journal article | Lang: n/a
+TI: Coding theory based models for protein translation initiation in prokaryotic organisms.
+AB: Our research explores the feasibility of using communication theory, error control (EC) coding theory specifically, for quantitatively modeling
+    the protein translation initiation mechanism. The messenger RNA (mRNA) of Escherichia coli K-12 is modeled as a noisy (errored), encoded signal
+    and the ribosome as a minimum Hamming distance decoder, where the 16S ribosomal RNA (rRNA) serves as a template for generating a set of valid
+    codewords (the codebook). We tested the E. coli based coding models on 5' untranslated leader sequences of prokaryotic organisms of varying
+    taxonomical relation to E. coli including: Salmonella typhimurium LT2, Bacillus subtilis, and Staphylococcus aureus Mu50. The model identified
+    regions on the 5' untranslated leader where the minimum Hamming distance values of translated mRNA sub-sequences and non-translated genomic
+    sequences differ the most. These regions correspond to the Shine-Dalgarno domain and the non-random domain. Applying the EC coding-based models to
+    B. subtilis, and S. aureus Mu50 yielded results similar to those for E. coli K-12. Contrary to our expectations, the behavior of S. typhimurium
+    LT2, the more taxonomically related to E. coli, resembled that of the non-translated sequence group.
+
+### R02703 | 2003 | Journal article | Lang: n/a
+TI: CDS annotation in full-length cDNA sequence.
+AB: The identification of coding sequences (CDS) is an important step in the functional annotation of genes. CDS prediction for mammalian genes from
+    genomic sequence is complicated by the vast abundance of intergenic sequence in the genome, and provides little information about how different
+    parts of potential CDS regions are expressed. In contrast, mammalian gene CDS prediction from cDNA sequence offers obvious advantages, yet
+    encounters a different set of complexities when performed on high-throughput cDNA (HTC) sequences, such as the set of 60,770 cDNAs isolated from
+    full-length enriched libraries of the FANTOM2 project. We developed a CDS annotation strategy that uses a variety of different CDS prediction
+    programs to annotate the CDS regions of FANTOM2 cDNAs. These include rsCDS, which uses sequence similarity to known proteins; ProCrest;
+    Longest-ORF and Truncated-ORF, which are ab initio based predictors; and finally, DECODER and NCBI CDS predictor, which use a combination of both
+    principles. Aided by graphical displays of these CDS prediction results in the context of other sequence similarity results for each cDNA, FANTOM2
+    CDS inspection by curators and follow-up quality control procedures resulted in high quality CDS predictions for a total of 14,345 FANTOM2 clones.
+
+### R02704 | 1995 | Journal article | Lang: n/a
+TI: Prolactin-mediated gene activation in mammary epithelial cells.
+AB: Mammary epithelial cells grow and develop with the onset of sexual maturity. In addition, lobular alveolar structures are formed during pregnancy,
+    and quiescent differentiated cells secrete high levels of milk proteins after parturition. These events are governed by multiple hormones and
+    growth factors and involve the sequential and synergistic action of functionally distinct signal transduction pathways. Milk protein genes have
+    been analyzed and composite response elements have been identified in the promoter sequences. Transcription factors, which relay the hormonal
+    signals, bind to these sequences. The factor that confers prolactin simulation to milk protein gene transcription has recently been identified.
+    MGF/Stat5 is a latent transcription factor that becomes activated by a tyrosine-specific protein kinase, Jak2, associated with the prolactin
+    receptor. Tyrosine phosphorylation converts the latent factor into one with DNA-binding and transcriptional activation potential. The regulation
+    of MGF/Stat5 in vitro and in vivo indicates that it is a central component of the lactogenic hormone signaling pathway. Involvement of MGF/Stat5
+    in the signaling by other cytokines indicates that the same factor might be involved in regulation of growth-promoting genes, primarily in
+    hematopoietic cells.
+
+=== END OF BATCH b055 (23 records) ===

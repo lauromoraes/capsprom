@@ -1,0 +1,728 @@
+BATCH b033 -- 49 records: R01597 .. R01645
+
+### R01597 | 2022 | Journal article | Lang: n/a
+TI: Detection of bladder cancer with feature fusion, transfer learning and CapsNets.
+AB: This paper confronts two approaches to classify bladder lesions shown in white light cystoscopy images when using small datasets: the classical
+    one, where handcrafted-based features feed pattern recognition systems and the modern deep learning-based (DL) approach. In between, there are
+    alternative DL models that had not received wide attention from the scientific community, even though they can be more appropriate for small
+    datasets such as the human brain motivated capsule neural networks (CapsNets). However, CapsNets have not yet matured hence presenting lower
+    performances than the most classic DL models. These models require higher computational resources, more computational skills from the physician
+    and are more prone to overfitting, making them sometimes prohibitive in the routine of clinical practice. This paper shows that carefully
+    handcrafted features used with more robust models can reach similar performances to the conventional DL-based models and deep CapsNets, making
+    them more useful for clinical applications. Concerning feature extraction, it is proposed a new feature fusion approach for Ta and T1 bladder
+    tumor detection by using decision fusion from multiple classifiers in a scheme known as stacking of classifiers. Three Neural Networks perform
+    classification on three different feature sets, namely: Covariance of Color Histogram of Oriented Gradients, proposed in the ambit of this paper;
+    Local Binary Patterns and Wavelet Coefficients taken from lower scales. Data diversity is ensured by a fourth Neural Network, which is used for
+    decision fusion by combining the outputs of the ensemble elements to produce the classifier output. Both Feed Forward Neural Networks and Radial
+    Basis Functions are used in the experiments. Contrarily, DL-based models extract automatically the best features at the cost of requiring huge
+    amounts of training data, which in turn can be alleviated by using the Transfer Learning (TL) strategy. In this paper VGG16 and ResNet-34
+    pretrained in ImageNet were used for TL, slightly outperforming the proposed ensemble. CapsNets may overcome CNNs given their ability to deal with
+    objects rotational invariance and spatial relationships. Therefore, they can be trained from scratch in applications using small amounts of data,
+    which was beneficial for the current case, improving accuracy from 94.6% to 96.9%.
+
+### R01598 | 2023 | Journal article | Lang: n/a
+TI: Slow-Varying Dynamics-Assisted Temporal Capsule Network for Machinery Remaining Useful Life Estimation.
+AB: Capsule network (CapsNet) acts as a promising alternative to the typical convolutional neural network, which is the dominant network to develop
+    the remaining useful life (RUL) estimation models for mechanical equipment. Although CapsNet comes with an impressive ability to represent
+    entities' hierarchical relationships through a high-dimensional vector embedding, it fails to capture the long-term temporal correlation of
+    run-to-failure time series measured from degraded mechanical equipment. On the other hand, the slow-varying dynamics, which reveals the
+    low-frequency information hidden in mechanical dynamical behavior, is overlooked in the existing RUL estimation models (including CapsNet),
+    limiting the utmost ability of advanced networks. To address the aforementioned concerns, we propose a slow-varying dynamics-assisted temporal
+    CapsNet (SD-TemCapsNet) to simultaneously learn the slow-varying dynamics and temporal dynamics from measurements for accurate RUL estimation.
+    First, in light of the sensitivity of fault evolution, slow-varying features are decomposed from normal raw data to convey the low-frequency
+    components corresponding to the system dynamics. Next, the long short-term memory (LSTM) mechanism is introduced into CapsNet to capture the
+    temporal correlation of time series. To this end, experiments conducted on an aircraft engine and a milling machine verify that the proposed
+    SD-TemCapsNet outperforms the mainstream methods. In comparison with CapsNet, the estimation accuracy of the aircraft engine with four different
+    scenarios has been improved by 10.17%, 24.97%, 3.25%, and 13.03% about the index root mean squared error, respectively. Similarly, the estimation
+    accuracy of the milling machine has been improved by 23.57% compared to LSTM and 19.54% compared to CapsNet.
+
+### R01599 | 2021 | Journal article | Lang: n/a
+TI: Scene Recognition Using Deep Softpool Capsule Network Based on Residual Diverse Branch Block.
+AB: With the improvement of the quality and resolution of remote sensing (RS) images, scene recognition tasks have played an important role in the RS
+    community. However, due to the special bird's eye view image acquisition mode of imaging sensors, it is still challenging to construct a
+    discriminate representation of diverse and complex scenes to improve RS image recognition performance. Capsule networks that can learn the spatial
+    relationship between the features in an image has a good image classification performance. However, the original capsule network is not suitable
+    for images with a complex background. To address the above issues, this paper proposes a novel end-to-end capsule network termed DS-CapsNet, in
+    which a new multi-scale feature enhancement module and a new Caps-SoftPool method are advanced by aggregating the advantageous attributes of the
+    residual convolution architecture, Diverse Branch Block (DBB), Squeeze and Excitation (SE) block, and the Caps-SoftPool method. By using the
+    residual DBB, multiscale features can be extracted and fused to recover a semantic strong feature representation. By adopting SE, the informative
+    features are emphasized, and the less salient features are weakened. The new Caps-SoftPool method can reduce the number of parameters that are
+    needed in order to prevent an over-fitting problem. The novel DS-CapsNet achieves a competitive and promising performance for RS image recognition
+    by using high-quality and robust capsule representation. The extensive experiments on two challenging datasets, AID and NWPU-RESISC45, demonstrate
+    the robustness and superiority of the proposed DS-CapsNet in scene recognition tasks.
+
+### R01600 | 2023 | Unpublished | Lang: n/a
+TI: 2D Capsule Networks Detect Perceived Changes in Infant∼Environment Relationship Reflected in 3D Movement Dynamics
+AB: Can infant exploration and causal discovery be detected using Artificial Intelligence (AI)? A recent experiment probed how purposeful action
+    emerges in early life by manipulating infants’ functional connection to an object in the environment (i.e., tethering one foot to a colorful
+    mobile). Vicon motion capture data from multiple infant joints were used here to create Histograms of Joint Displacements (HJDs) to generate
+    pose-based descriptors for 3D infant spatial trajectories. Using HJDs as inputs, machine and deep learning systems were tasked with classifying
+    the experimental state from which snippets of movement data were sampled. The architectures tested included k-Nearest Neighbour (kNN), Linear
+    Discriminant Analysis (LDA), Fully connected network (FCNet), 1D-Convolutional Neural Network (1D-Conv), 1D-Capsule Network (1D-CapsNet), 2D-Conv
+    and 2D-CapsNet. Sliding window scenarios were used for temporal analysis to search for topological changes in infant movement related to
+    functional context. kNN and LDA achieved higher classification accuracy with single joint features, while deep learning approaches, particularly
+    2D-CapsNet, achieved higher accuracy on full-body features. For each AI architecture tested, measures of foot activity displayed the most distinct
+    and coherent pattern alterations across different experimental stages (reflected in the highest classification accuracy rate), indicating that
+    interaction with the world impacts the infant behaviour most at the site of organism∼world connection. Pairing theory-driven experimentation with
+    AI tools thus opens a path to developing functionally-relevant assessments of infant behaviour that are likely to be useful in clinical settings.
+
+### R01601 | 2026 | Journal article | Lang: n/a
+TI: Siamese Capsule Network (SNNCap): Cognitive Analysis for Alzheimer's Disease Classification From MRI Data.
+AB: Alzheimer's Disease (AD) detection is essential for timely treatment and better patient care. Magnetic Resonance Imaging (MRI) is a technique in
+    which radio waves and magnetic fields are used to capture high-resolution, multi-dimensional representations of brain structures. This
+    high-resolution imaging capability makes MRI a key tool for diagnosing neurological disorders such as Alzheimer's disease. However, the problem is
+    to correctly classify the fresh MRI scans of patients. Researchers have proposed a deep learning-based method for Alzheimer's disease diagnosis
+    using a Siamese Convolutional Neural Network (SCNN) with three ResNet-34 branches trained on structural MRI data. However, this method relies
+    solely on ResNet34 for feature extraction which struggles to preserve spatial relationship due to pooling operations, causing loss of positional
+    information. Other researchers have explored methods like attention mechanisms and 3D convolutional networks to capture spatial dependencies.
+    However, these methods underperform by missing brain complexity or needing high resources without consistent accuracy. In this study, we propose a
+    cognitively inspired approach for classifying MRI images as Non Demented, Very Mild Demented, Mild Demented and Moderate Demented using Siamese
+    Capsule Network (SNNCap). SNNCap uses ResNet-18 for feature extraction and capsule layers to preserve spatial and part-whole relationships in the
+    images. It compares a test image against a few known reference examples per class. This reference-based validation closely mimics cognitive
+    reasoning, improving the system's generalizability. The model achieves strong results on unseen data and demonstrates its effectiveness through
+    classification reports and confusion matrices.
+
+### R01602 | 2023 | Journal article | Lang: n/a
+TI: KHGCN: Knowledge-Enhanced Recommendation with Hierarchical Graph Capsule Network.
+AB: Knowledge graphs as external information has become one of the mainstream directions of current recommendation systems. Various
+    knowledge-graph-representation methods have been proposed to promote the development of knowledge graphs in related fields.
+    Knowledge-graph-embedding methods can learn entity information and complex relationships between the entities in knowledge graphs. Furthermore,
+    recently proposed graph neural networks can learn higher-order representations of entities and relationships in knowledge graphs. Therefore, the
+    complete presentation in the knowledge graph enriches the item information and alleviates the cold start of the recommendation process and
+    too-sparse data. However, the knowledge graph's entire entity and relation representation in personalized recommendation tasks will introduce
+    unnecessary noise information for different users. To learn the entity-relationship presentation in the knowledge graph while effectively removing
+    noise information, we innovatively propose a model named knowledge-enhanced hierarchical graph capsule network (KHGCN), which can extract node
+    embeddings in graphs while learning the hierarchical structure of graphs. Our model eliminates noisy entities and relationship representations in
+    the knowledge graph by the entity disentangling for the recommendation and introduces the attentive mechanism to strengthen the knowledge-graph
+    aggregation. Our model learns the presentation of entity relationships by an original graph capsule network. The capsule neural networks represent
+    the structured information between the entities more completely. We validate the proposed model on real-world datasets, and the validation results
+    demonstrate the model's effectiveness.
+
+### R01603 | 2022 | Journal article | Lang: n/a
+TI: Small-Data-Driven Temporal Convolutional Capsule Network for Locomotion Mode Recognition of Robotic Prostheses.
+AB: Locomotion mode recognition has been shown to substantially contribute to the precise control of robotic lower-limb prostheses under different
+    walking conditions. In this study, we proposed a temporal convolutional capsule network (TCCN) which integrates the spatial-temporal-based,
+    dilation-convolution-based, dyna- mic routing and vector-based features for recognizing locomotion mode recognition with small data rather than
+    big-data-based neural networks for robotic prostheses. TCCN proposed in this study has four characteristics, which extracts the (1)
+    spatial-temporal information in the data and then makes (2) dilated convolution to deal with small data, and uses (3) dynamic routing, which
+    produces some similarities to the human brain to process the data as a (4) vector, which is different from other scalar-based networks, such as
+    convolutional neural network (CNN). By comparison with a traditional machine learning, e.g., support vector machine(SVM) and big-data-driven
+    neural networks, e.g., CNN, recurrent neural network(RNN), temporal convolutional network(TCN) and capsule network(CN). The accuracy of TCCN is
+    4.1% higher than CNN under 5-fold cross-validation of three-locomotion-mode and 5.2% higher under the 5-fold cross-validation of five-locomotion
+    modes. The main confusion we found appears in the transition state. The results indicate that TCCN may handle small data balancing global and
+    local information which is closer to the way how the human brain works, and the capsule layer allows for better processing vector information and
+    retains not only magnitude information, but also direction information.
+
+### R01604 | 2022 | Journal article | Lang: n/a
+TI: Active disease-related compound identification based on capsule network.
+AB: Pneumonia, especially corona virus disease 2019 (COVID-19), can lead to serious acute lung injury, acute respiratory distress syndrome, multiple
+    organ failure and even death. Thus it is an urgent task for developing high-efficiency, low-toxicity and targeted drugs according to pathogenesis
+    of coronavirus. In this paper, a novel disease-related compound identification model-based capsule network (CapsNet) is proposed. According to
+    pneumonia-related keywords, the prescriptions and active components related to the pharmacological mechanism of disease are collected and
+    extracted in order to construct training set. The features of each component are extracted as the input layer of capsule network. CapsNet is
+    trained and utilized to identify the pneumonia-related compounds in Qingre Jiedu injection. The experiment results show that CapsNet can identify
+    disease-related compounds more accurately than SVM, RF, gcForest and forgeNet.
+
+### R01605 | 2019 | Journal article | Lang: n/a
+TI: Dynamic Routing Capsule Networks for Mild Cognitive Impairment Diagnosis.
+AB: Alzheimer's disease (AD) is a chronic neurodegenerative disease that could cause severe cognitive damage to the patients. Diagnosis of AD at its
+    preclinical stage, i.e., mild cognitive impairment (MCI), could help to prevent or slow down AD progression. With machine learning, automatic MCI
+    diagnosis could be achieved. Most of the previous studies mainly share a similar framework, i.e., building a classifier based on the features
+    extracted from static or dynamic functional connectivity. Recently, inspired by the great successes achieved by deep learning in other areas of
+    medical image analysis, researchers have introduced neural network models for MCI diagnosis. In this paper, we propose dynamic routing capsule
+    networks for MCI diagnosis. Our proposed methods are based on a novel neural network fashion of <i>capsule net</i>. Two variants of capsule net
+    are designed and discussed, which respectively uses the intra-ROIs and inter-ROIs dynamic routing to obtain functional representation. More
+    importantly, we design a learnable dynamic functional connectivity metric in our inter-ROIs dynamic model, in which the functional connectivity is
+    dynamically learned during network training. To the best of our knowledge, it's the first time to propose dynamic routing capsule networks for MCI
+    diagnosis. Compared with other machine learning methods and deep learning model, our method can achieve superior performance from various aspects
+    of evaluations.
+
+### R01606 | 2022 | Journal article | Lang: n/a
+TI: A Novel Capsule Network with Attention Routing to Identify Prokaryote Phosphorylation Sites.
+AB: By denaturing proteins and promoting the formation of multiprotein complexes, protein phosphorylation has important effects on the activity of
+    protein functional molecules and cell signaling. The regulation of protein phosphorylation allows microbes to respond rapidly and reversibly to
+    specific environmental stimuli or niches, which is closely related to the molecular mechanisms of bacterial drug resistance. Accurate prediction
+    of phosphorylation sites (p-site) of prokaryotes can contribute to addressing bacterial resistance and providing new perspectives for developing
+    novel antibacterial drugs. Most existing studies focus on human phosphorylation sites, while tools targeting phosphorylation site identification
+    of prokaryotic proteins are still relatively scarce. This study designs a capsule network-based prediction technique for p-site in prokaryotes. To
+    address the poor scalability and unreliability of dynamic routing processes in the output space of capsule networks, a more reliable way is
+    introduced to learn the consistency between capsules. We incorporate a self-attention mechanism into the routing algorithm to capture the global
+    information of the capsule, reducing the computational effort while enriching the representation capability of the capsule. Aiming at the weak
+    robustness of the model, EcapsP improves the prediction accuracy and stability by introducing shortcuts and unconditional reconfiguration. In
+    addition, the study compares and analyzes the prediction performance based on word vectors, physicochemical properties, and mixing characteristics
+    in predicting serine (Ser/S), threonine (Thr/T), and tyrosine (Tyr/Y) p-site. The comprehensive experimental results show that the accuracy of the
+    developed technique is close to 70% for the identification of the three phosphorylation sites in prokaryotes. Importantly, in side-by-side
+    comparisons with other state-of-the-art predictors, our method improves the Matthews correlation coefficient (MCC) by approximately 7%. The
+    results demonstrate the superiority of EcapsP in terms of high performance and reliability.
+
+### R01607 | 2026 | Journal article | Lang: n/a
+TI: ARMOR: Pareto-Aware Dynamic Routing for Energy-Efficient Heterogeneous Multimodal Perception in Autonomous Driving.
+AB: Modern autonomous driving systems are constrained by the tension between high-fidelity perception and stringent onboard energy conservation. We
+    propose adaptive routing of multimodal onboard reasoning (ARMOR), an end-to-end heterogeneous mixture-of-experts framework that dynamically routes
+    inputs between computationally efficient pure-vision experts and robust radar-vision fusion experts. A lightweight context-aware gating network,
+    the multimodal adaptive routing sentinel (MARS), integrates temporal context and environmental priors to select appropriate experts. ARMOR was
+    optimized using a unified cost-conditioned multiobjective loss, enabling a single model to learn routing policies across an empirical
+    cost-performance trade-off frontier and adapt to different operational preferences. To improve reliability in high-uncertainty scenarios, an
+    evidential-learning-based sentry mechanism was used to trigger fallback to a high-fidelity fusion expert. Experiments on the simulation-generated
+    CARLA-SUMO multimodal object detection dataset (CSODD) showed that ARMOR-safety retains 98.1% of the mean average precision of the strongest
+    fusion baseline while reducing average floating-point operations per second (FLOPs), latency, and the profiled GPU-side inference-energy proxy by
+    66.3%, 64.4%, and 65.8%, respectively. In adverse weather, it improved mean average precision by 58.3% over high-performance pure-vision models
+    and reduced the critical-object miss rate by more than 50%. These results provide controlled framework-level evidence, but do not establish
+    cross-dataset generalization or real-road deployment performance.
+
+### R01608 | 2022 | Journal article | Lang: n/a
+TI: A novel CapsNet neural network based on MobileNetV2 structure for robot image classification.
+AB: Image classification indicates that it classifies the images into a certain category according to the information in the image. Therefore,
+    extracting image feature information is an important research content in image classification. Traditional image classification mainly uses
+    machine learning methods to extract features. With the continuous development of deep learning, various deep learning algorithms are gradually
+    applied to image classification. However, traditional deep learning-based image classification methods have low classification efficiency and long
+    convergence time. The training networks are prone to over-fitting. In this paper, we present a novel CapsNet neural network based on the
+    MobileNetV2 structure for robot image classification. Aiming at the problem that the lightweight network will sacrifice classification accuracy,
+    the MobileNetV2 is taken as the base network architecture. CapsNet is improved by optimizing the dynamic routing algorithm to generate the feature
+    graph. The attention module is introduced to increase the weight of the saliency feature graph learned by the convolutional layer to improve its
+    classification accuracy. The parallel input of spatial information and channel information reduces the computation and complexity of network.
+    Finally, the experiments are carried out in CIFAR-100 dataset. The results show that the proposed model is superior to other robot image
+    classification models in terms of classification accuracy and robustness.
+
+### R01609 | 2023 | Unpublished | Lang: n/a
+TI: Learning Equivariant Object Recognition and its Reverse Application to Imagery
+AB: To investigate the relationship of perception and imagery, we model the visual ventral stream with an encoder and decoder part with the help of
+    capsule networks. The proposed network consists of V1 and V2 from CorNet-Z, as well as the Capsule Network architecture with the routing by
+    agreement algorithm for V4 and IT. The decoder reverses this architecture to model the feedback activation patterns of the visual ventral stream.
+    The model was trained using EMNIST (letters H, S, C, T). Resulting classification performance was high with good generalization performance to
+    different sizes, positions, and rotations. Contextual information was used for occluded stimuli in the feedback path for reconstructions resulting
+    in high classification performance. Additionally, a pre-trained network was used to reconstruct remapped fMRI activation patterns from higher
+    visual areas. Reconstructions of single-trial imagery data showed significant correlations to physical letter stimuli. The fMRI activation
+    patterns of V1 and V2 and their reconstructions with population receptive field mapping and an autoencoder were related to activation patterns of
+    the network to test biological plausibility. Representational Similarity Analysis and spatial correlations indicated an overlap of information
+    content between the capsule network and the fMRI activations. Due to the capsule networks’ high generalization performance and the implemented
+    feedback connections, the proposed network is a promising approach to improve current modelling efforts of perception and imagery. Further
+    research is needed to compare the presented network to established networks that model the visual ventral stream.
+
+### R01610 | 2020 | Journal article | Lang: n/a
+TI: 3D-MCN: A 3D Multi-scale Capsule Network for Lung Nodule Malignancy Prediction.
+AB: Despite the advances in automatic lung cancer malignancy prediction, achieving high accuracy remains challenging. Existing solutions are mostly
+    based on Convolutional Neural Networks (CNNs), which require a large amount of training data. Most of the developed CNN models are based only on
+    the main nodule region, without considering the surrounding tissues. Obtaining high sensitivity is challenging with lung nodule malignancy
+    prediction. Moreover, the interpretability of the proposed techniques should be a consideration when the end goal is to utilize the model in a
+    clinical setting. Capsule networks (CapsNets) are new and revolutionary machine learning architectures proposed to overcome shortcomings of CNNs.
+    Capitalizing on the success of CapsNet in biomedical domains, we propose a novel model for lung tumor malignancy prediction. The proposed
+    framework, referred to as the 3D Multi-scale Capsule Network (3D-MCN), is uniquely designed to benefit from: (i) 3D inputs, providing information
+    about the nodule in 3D; (ii) Multi-scale input, capturing the nodule's local features, as well as the characteristics of the surrounding tissues,
+    and; (iii) CapsNet-based design, being capable of dealing with a small number of training samples. The proposed 3D-MCN architecture predicted lung
+    nodule malignancy with a high accuracy of 93.12%, sensitivity of 94.94%, area under the curve (AUC) of 0.9641, and specificity of 90% when tested
+    on the LIDC-IDRI dataset. When classifying patients as having a malignant condition (i.e., at least one malignant nodule is detected) or not, the
+    proposed model achieved an accuracy of 83%, and a sensitivity and specificity of 84% and 81% respectively.
+
+### R01611 | 2021 | Journal article | Lang: n/a
+TI: Medical code prediction via capsule networks and ICD knowledge.
+AB: <h4>Background</h4>Clinical notes record the health status, clinical manifestations and other detailed information of each patient. The
+    International Classification of Diseases (ICD) codes are important labels for electronic health records. Automatic medical codes assignment to
+    clinical notes through the deep learning model can not only improve work efficiency and accelerate the development of medical informatization but
+    also facilitate the resolution of many issues related to medical insurance. Recently, neural network-based methods have been proposed for the
+    automatic medical code assignment. However, in the medical field, clinical notes are usually long documents and contain many complex sentences,
+    most of the current methods cannot effective in learning the representation of potential features from document text.<h4>Methods</h4>In this
+    paper, we propose a hybrid capsule network model. Specifically, we use bi-directional LSTM (Bi-LSTM) with forwarding and backward directions to
+    merge the information from both sides of the sequence. The label embedding framework embeds the text and labels together to leverage the label
+    information. We then use a dynamic routing algorithm in the capsule network to extract valuable features for medical code prediction
+    task.<h4>Results</h4>We applied our model to the task of automatic medical codes assignment to clinical notes and conducted a series of
+    experiments based on MIMIC-III data. The experimental results show that our method achieves a micro F1-score of 67.5% on MIMIC-III dataset, which
+    outperforms the other state-of-the-art methods.<h4>Conclusions</h4>The proposed model employed the dynamic routing algorithm and label embedding
+    framework can effectively capture the important features across sentences. Both Capsule networks and domain knowledge are helpful for medical code
+    prediction task.
+
+### R01612 | 2024 | Journal article | Lang: n/a
+TI: EEG-fNIRS-Based Emotion Recognition Using Graph Convolution and Capsule Attention Network.
+AB: Electroencephalogram (EEG) and functional near-infrared spectroscopy (fNIRS) can objectively reflect a person's emotional state and have been
+    widely studied in emotion recognition. However, the effective feature fusion and discriminative feature learning from EEG-fNIRS data is
+    challenging. In order to improve the accuracy of emotion recognition, a graph convolution and capsule attention network model (GCN-CA-CapsNet) is
+    proposed. Firstly, EEG-fNIRS signals are collected from 50 subjects induced by emotional video clips. And then, the features of the EEG and fNIRS
+    are extracted; the EEG-fNIRS features are fused to generate higher-quality primary capsules by graph convolution with the Pearson correlation
+    adjacency matrix. Finally, the capsule attention module is introduced to assign different weights to the primary capsules, and higher-quality
+    primary capsules are selected to generate better classification capsules in the dynamic routing mechanism. We validate the efficacy of the
+    proposed method on our emotional EEG-fNIRS dataset with an ablation study. Extensive experiments demonstrate that the proposed GCN-CA-CapsNet
+    method achieves a more satisfactory performance against the state-of-the-art methods, and the average accuracy can increase by 3-11%.
+
+### R01613 | 2025 | Unpublished | Lang: n/a
+TI: Intelligent Time Series Anomaly Detection in IoT Using Feature Extraction and Hybrid Classification
+AB: IoT cyberattacks are becoming more frequent and complicated, threatening individuals and organizations. IoT networks are vulnerable to internal
+    and external cyberattacks because to their openness and self-configuration. DoS attacks are particularly destructive, stopping genuine users from
+    accessing key services. Traditional anomaly detection approaches fail to identify complex temporal correlations and are inaccurate and not robust.
+    This study introduces a feature extraction-based VGGNet model for time series anomaly detection using the Artificial Butterfly Optimization (ABO)
+    algorithm for feature selection and a hybrid Capsule Network (CapsNet) deep learning model for accurate attack classification. VGGNet extracts
+    hierarchical temporal features to improve representation quality, whereas ABO effectively picks the most relevant features to reduce computing
+    cost. The hybrid CapsNet classifier captures spatial and hierarchical connections among selected characteristics to improve anomaly detection
+    accuracy. Experimental results on MSL and PSM time series datasets show high classification accuracy, reduced false alarms, and improved
+    precision-recall metrics, exceeding conventional methods. This scalable, adaptable approach detects anomalies in real time, enabling deep
+    learning-driven cybersecurity solutions.
+
+### R01614 | 2020 | Journal article | Lang: n/a
+TI: Automated Classification of Apoptosis in Phase Contrast Microscopy Using Capsule Network.
+AB: Automatic and accurate classification of apoptosis, or programmed cell death, will facilitate cell biology research. The state-of-the-art
+    approaches in apoptosis classification use deep convolutional neural networks (CNNs). However, these networks are not efficient in encoding the
+    part-whole relationships, thus requiring a large number of training samples to achieve robust generalization. This paper proposes an efficient
+    variant of capsule networks (CapsNets) as an alternative to CNNs. Extensive experimental results demonstrate that the proposed CapsNets achieve
+    competitive performances in target cell apoptosis classification, while significantly outperforming CNNs when the number of training samples is
+    small. To utilize temporal information within microscopy videos, we propose a recurrent CapsNet constructed by stacking a CapsNet and a
+    bi-directional long short-term recurrent structure. Our experiments show that when considering temporal constraints, the recurrent CapsNet
+    achieves 93.8% accuracy and makes significantly more consistent prediction than NNs.
+
+### R01615 | 2023 | Journal article | Lang: n/a
+TI: SCN-MLTPP: A Multi-Label Classifier for Predicting Therapeutic Properties of Peptides Using the Stacked Capsule Network.
+AB: Identifying the function of therapeutic peptides is an important issue in the development of novel drugs. To reduce the time and labor costs
+    required to identify therapeutic peptides, computational methods are increasingly required. However, most of the existing peptide therapeutic
+    function prediction models are used for predicting a single therapeutic function, ignoring the fact that a bioactive peptide might simultaneously
+    consist of multi-activities. Furthermore, in the few existing multi-label classification models, the feature extraction procedures are still
+    rough. We propose a multi-label framework, called SCN-MLTPP, with a stacked capsule network for predicting the therapeutic properties of peptides.
+    Instead of using peptide sequence vectors alone, SCN-MLTPP extracts different view representation vectors from the therapeutic peptides and learns
+    the contributions of different views to the properties of therapeutic peptides based on the dynamic routing mechanism. Benchmarking results show
+    that as compared with existing multi-label predictors, SCN-MLTPP achieves better and more robust performance for different peptides. In addition,
+    some visual analyses and case studies also demonstrate the model can reliably capture features from multi-view data and predict different
+    peptides.
+
+### R01616 | 2022 | Journal article | Lang: n/a
+TI: Brain Tumor Segmentation Using Deep Capsule Network and Latent-Dynamic Conditional Random Fields.
+AB: Because of the large variabilities in brain tumors, automating segmentation remains a difficult task. We propose an automated method to segment
+    brain tumors by integrating the deep capsule network (CapsNet) and the latent-dynamic condition random field (LDCRF). The method consists of three
+    main processes to segment the brain tumor-pre-processing, segmentation, and post-processing. In pre-processing, the N4ITK process involves
+    correcting each MR image's bias field before normalizing the intensity. After that, image patches are used to train CapsNet during the
+    segmentation process. Then, with the CapsNet parameters determined, we employ image slices from an axial view to learn the LDCRF-CapsNet. Finally,
+    we use a simple thresholding method to correct the labels of some pixels and remove small 3D-connected regions from the segmentation outcomes. On
+    the BRATS 2015 and BRATS 2021 datasets, we trained and evaluated our method and discovered that it outperforms and can compete with
+    state-of-the-art methods in comparable conditions.
+
+### R01617 | 2025 | Journal article | Lang: n/a
+TI: Comparative analysis of multiple deep learning models with mitigation-driven approaches for enhanced Alzheimer's disease classification.
+AB: Alzheimer's disease diagnosis from structural MRI remains challenging in clinical practice. While deep learning shows promise for automated
+    dementia detection, comprehensive comparisons of different neural network approaches are lacking. It analyzed T1-weighted MRI scans comprised
+    14,983 2D grid images derived from 1346 unique patients. Ten coronal brain slices spaced 2mm apart were arranged in 512 × 512-pixel grids using
+    our 2D coronal-10 slicing sMRI methodology to preserve anatomical relationships while reducing computational demands. Ten deep learning
+    architectures were systematically compared, including traditional CNNs, Vision Transformers, and Capsule Networks. Patient-level data splitting
+    prevented information leakage. ECAResNet269 achieved the highest balanced accuracy (63%), with mild performance across all classes: dementia (38%
+    sensitivity/77% specificity), MCI (72% sensitivity/66% specificity), and healthy controls (44% sensitivity/90% specificity). Class imbalance
+    mitigation strategies substantially improved model performance, with combined SMOTE, cost-sensitive learning, and focal loss approaches achieving
+    74% balanced accuracy and (78% CN, 76%MCI, 69% AD) sensitivity in the ECAResNet269 model. Pretrained CNNs architectures substantially outperformed
+    advanced methods-Vision Transformer and CapsNets showed complete classification failure. The 2D grid method retained 96% of diagnostic information
+    compared to 3D approaches while providing 4.2 × faster processing. Traditional CNNs architectures remain most effective for medical neuroimaging
+    classification. ECAResNet269 achieved clinically relevant performance suitable for dementia screening applications. The 2D grid methodology
+    successfully balances diagnostic accuracy with computational efficiency, enabling deployment on standard clinical hardware.
+
+### R01618 | 2026 | Journal article | Lang: n/a
+TI: Accurate Lung Cancer Prediction From CT Scans Using Advanced Deep Learning Methods.
+AB: <h4>Objectives</h4>Accurate lung cancer prediction from CT scans using advanced deep learning methods is crucial for improving early diagnosis and
+    treatment outcomes, as it harnesses innovative algorithms to enhance the detection and classification of malignant lesions in imaging data. The
+    comprehensive approach for accurate lung cancer prediction from CT scans using advanced deep learning methods. Lung cancer remains one of the
+    leading causes of cancer-related deaths globally, emphasizing the need for early and precise diagnosis.<h4>Methods</h4>They propose a multistage
+    framework that integrates state-of-the-art techniques, including hybrid Graph Convolutional Networks (GCNs) and Conditional Random Fields (CRFs)
+    for image segmentation, followed by an innovative feature extraction pipeline utilizing Capsule Networks (CapsNets), Siamese Neural Networks, and
+    Hybrid Deep Autoencoders. This combination allows for the effective identification of lung regions and the detection of potential lesions,
+    ensuring high segmentation accuracy and robustness against noise.<h4>Results</h4>The feature extraction implements a refined classification
+    strategy that merges a Hybrid CNN-Transformer Model with Graph Neural Networks (GNNs). This dual approach leverages CNNs for capturing local
+    patterns and transformers for modelling long-range dependencies, enhancing the ability to recognize subtle features indicative of malignancies.
+    GNNs further contribute by modelling spatial and relational information among extracted features, facilitating a deeper understanding of the
+    lung's complex anatomic structures.<h4>Conclusions</h4>The proposed technique also leads with 91%, compared with LSTM's 80%, FNN's 70%, and RNN's
+    70%, highlighting its ability to minimize false positives, implemented using Python software. The future scope for accurate lung cancer prediction
+    from CT scans using advanced deep learning methods includes the development of more sophisticated algorithms that integrate multimodal imaging
+    data, enhancing diagnostic precision, and personalization of treatment plans.
+
+### R01619 | 2025 | Journal article | Lang: n/a
+TI: CAD-Unet: A capsule network-enhanced Unet architecture for accurate segmentation of COVID-19 lung infections from CT images.
+AB: Since the outbreak of the COVID-19 pandemic in 2019, medical imaging has emerged as a primary modality for diagnosing COVID-19 pneumonia. In
+    clinical settings, the segmentation of lung infections from computed tomography images enables rapid and accurate quantification and diagnosis of
+    COVID-19. Segmentation of COVID-19 infections in the lungs poses a formidable challenge, primarily due to the indistinct boundaries and limited
+    contrast presented by ground glass opacity manifestations. Moreover, the confounding similarity among infiltrates, lung tissues, and lung walls
+    further complicates this segmentation task. To address these challenges, this paper introduces a novel deep network architecture, called CAD-Unet,
+    for segmenting COVID-19 lung infections. In this architecture, capsule networks are incorporated into the existing Unet framework. Capsule
+    networks represent a novel type of network architecture that differs from traditional convolutional neural networks. They utilize vectors for
+    information transfer among capsules, facilitating the extraction of intricate lesion spatial information. Additionally, we design a capsule
+    encoder path and establish a coupling path between the unet encoder and the capsule encoder. This design maximizes the complementary advantages of
+    both network structures while achieving efficient information fusion. Finally, extensive experiments are conducted on four publicly available
+    datasets, encompassing binary segmentation tasks and multi-class segmentation tasks. The experimental results demonstrate the superior
+    segmentation performance of the proposed model. The code has been released at: https://github.com/AmanoTooko-jie/CAD-Unet.
+
+### R01620 | 2025 | Journal article | Lang: n/a
+TI: CEAF: Capsule network enhanced feature fusion architecture for Chinese Named Entity Recognition.
+AB: Chinese Named Entity Recognition (NER) is a fundamental task in the field of natural language processing, where achieving deep semantic mining of
+    nested entities and accurate disambiguation of character-level boundary ambiguities stands as its core challenge. Existing methods, mostly based
+    on the BiLSTM-CRF sequence labeling framework or Transformer attention mechanisms, have inherent limitations in modeling the hierarchical
+    structural dependencies of nested entities and resolving semantic conflicts in overlapping character spans. To address challenges such as the lack
+    of morphological markers, propagation of boundary ambiguities, and insufficient geometric modeling in the feature space, we propose a novel
+    multi-stage neural architecture-the CEAF model, a specialized neural framework tailored for Chinese NER tasks. The architecture leverages
+    BERT-derived subword embeddings to capture character-level contextual representation and incorporates BiLSTM to model position-sensitive
+    sequential patterns. Meanwhile, to effectively tackle the complex challenges of boundary uncertainty and nested entity composition, the CEAF model
+    innovatively introduces the Deep Context Feature Attention Module (DCAM). This module pioneeringly integrates capsule routing protocols with
+    position-aware attention mechanisms, processing information through dual parallel paths: on one hand, it leverages the powerful spatial
+    relationship modeling capability of capsule networks to clearly parse the hierarchical structure and part-whole relationships between entities; on
+    the other hand, it utilizes position-aware attention to focus on key positional information, dynamically adjust the attention to different
+    positional information, accurately locate entity boundaries, effectively resolve boundary ambiguity, and achieve efficient and accurate modeling
+    of nested entity structures. In addition, the Adaptive Feature Fusion Network (AFFN) effectively bridges the semantic gap between global
+    contextual coherence and local boundary precision by selecting more discriminative fusion features. Generalization experiments on three Chinese
+    benchmark datasets and one English dataset demonstrate that the CEAF model outperforms baseline models. Visualization analysis further verifies
+    the modeling capability of the CEAF model, providing new insights into geometric deep learning approaches for Chinese NER.
+
+### R01621 | 2026 | Journal article | Lang: n/a
+TI: Leveraging the internet of things and optimized deep residual networks for improved foliar disease detection in apple orchards.
+AB: Plant diseases significantly threaten food security by reducing the quantity and quality of agricultural products. This paper presents a deep
+    learning approach for classifying foliar diseases in apple plants using the Tunicate Swarm Sine Cosine Algorithm-based Deep Residual Network
+    (TSSCA-based DRN). Cluster heads in simulated Internet of Things (IoT) networks are selected by Fractional Lion Optimization (FLION), and images
+    are pre-processed with a Gaussian filter and segmented using the DeepJoint model. The TSSCA, combining the Tunicate Swarm Algorithm (TSA) and Sine
+    Cosine Algorithm (SCA), enhances the classifier's effectiveness. Moreover, Plant Pathology 2020 - FGVC7 dataset is used in this work. This dataset
+    is designed for the classification of foliar diseases in apple trees. The TSSCA-based DRN outperforms other methods, achieving 97% accuracy,
+    94.666% specificity, 96.888% sensitivity, and 0.0442J maximal energy, with significant improvements over existing approaches. Additionally, the
+    proposed model demonstrates superior accuracy, outperforming other methods by 8.97%, 6.58%, 2.07%, 1.71%, 1.14%, 1.07%, 0.93%, and 0.64% over
+    Multidimensional Feature Compensation Residual neural network (MDFC - ResNet), Convolutional Neural Network (CNN), Multi-Context Fusion Network
+    (MCFN), Advanced Segmented Dimension Extraction (ASDE), and DRN, fuzzy deep convolutional neural network (FCDCNN), ResNet9-SE, Capsule Neural
+    Network (CapsNet), IoT-based scrutinizing model, and Multi-Model Fusion Network (MMF-Net).
+
+### R01622 | 2025 | Journal article | Lang: n/a
+TI: Robust Industrial Surface Defect Detection Using Statistical Feature Extraction and Capsule Network Architectures.
+AB: Automated quality control is critical in modern manufacturing, especially for metallic cast components, where fast and accurate surface defect
+    detection is required. This study evaluates classical Machine Learning (ML) algorithms using extracted statistical parameters and deep learning
+    (DL) architectures including ResNet50, Capsule Networks, and a 3D Convolutional Neural Network (CNN3D) using 3D image inputs. Using the Dataset
+    Original, ML models with the selected parameters achieved high performance: RF reached 99.4 ± 0.2% precision and 99.4 ± 0.2% sensitivity, GB 96.0
+    ± 0.2% precision and 96.0 ± 0.2% sensitivity. ResNet50 trained with extracted parameters reached 98.0 ± 1.5% accuracy and 98.2 ± 1.7% F1-score.
+    Capsule-based architectures achieved the best results, with ConvCapsuleLayer reaching 98.7 ± 0.2% accuracy and 100.0 ± 0.0% precision for the
+    normal class, and 98.9 ± 0.2% F1-score for the affected class. CNN3D applied on 3D image inputs reached 88.61 ± 1.01% accuracy and 90.14 ± 0.95%
+    F1-score. Using the Dataset Expanded with ML and PCA-selected features, Random Forest achieved 99.4 ± 0.2% precision and 99.4 ± 0.2% sensitivity,
+    K-Nearest Neighbors 99.2 ± 0.0% precision and 99.2 ± 0.0% sensitivity, and SVM 99.2 ± 0.0% precision and 99.2 ± 0.0% sensitivity, demonstrating
+    consistent high performance. All models were evaluated using repeated train-test splits to calculate averages of standard metrics (accuracy,
+    precision, recall, F1-score), and processing times were measured, showing very low per-image execution times (as low as 3.69×10-4 s/image),
+    supporting potential real-time industrial application. These results indicate that combining statistical descriptors with ML and DL architectures
+    provides a robust and scalable solution for automated, non-destructive surface defect detection, with high accuracy and reliability across both
+    the original and expanded datasets.
+
+### R01623 | 2022 | Journal article | Lang: n/a
+TI: TongueCaps: An Improved Capsule Network Model for Multi-Classification of Tongue Color.
+AB: Tongue color is an important part of tongue diagnosis. The change of tongue color is affected by pathological state of body, blood rheology, and
+    other factors. Therefore, physicians can understand a patient's condition by observing tongue color. Currently, most studies use machine learning,
+    which is time consuming and labor intensive. Other studies use deep learning based on convolutional neural network (CNN), but the affine
+    transformation of CNN is less robust and easily loses the spatial relationship between features. Recently, Capsule Networks (CapsNet) have been
+    proposed to overcome these problems. In our work, CapsNet is used for tongue color research for the first time, and improved model TongueCaps is
+    proposed, which combines the advantage of CapsNet and residual block structure to achieve end to end tongue color classification. We conduct
+    experiments on 1371 tongue images; TongueCaps achieve accuracy is 0.8456, sensitivity is 0.8474, and specificity is 0.9586. In addition, the size
+    of TongueCaps is 8.11 M, and FLOPs is 1,335,342, which are smaller than CNN in comparison models. Experiments have confirmed that the CapsNet can
+    be used for tongue color research, and improved model TongueCaps, in this paper, is superior to other comparison models in terms of accuracy,
+    specificity and sensitivity, computational complexity, and size of model.
+
+### R01624 | 2025 | Journal article | Lang: n/a
+TI: Innovative novel regularized memory graph attention capsule network for financial fraud detection.
+AB: Financial fraud detection (FFD) is crucial for ensuring the safety and efficiency of financial transactions. This article presents the Regularised
+    Memory Graph Attention Capsule Network (RMGACNet), an original architecture aiming at improving fraud detection using Bidirectional Long
+    Short-Term Memory (BiLSTM) networks combined with advanced feature extraction and classification algorithms. The model is tested on two reliable
+    datasets: the European Cardholder (ECH) transactions dataset, which contains 284,807 transactions and 492 fraud instances, and the IEEE-CIS
+    dataset, which has more than 1 million transactions. Our approach enhances comparison to existing methods of feature selection and classification
+    accuracy. On the ECH dataset, RMGACNet achieves an accuracy of 0.9772, a precision of 0.9768, and an F1 score of 0.9770 measures; on the IEEE-CIS
+    dataset, it achieves an accuracy of 0.9882, a precision of 0.9876 and an F1 score of 0.9879. The findings indicate that RMGACNet routinely
+    surpasses existing models' efficiency and accuracy while ensuring strong execution time performance, especially when handling large-scale
+    datasets. The suggested model demonstrates scalability and stability, making it suitable for real-time financial systems.
+
+### R01625 | 2020 | Journal article | Lang: n/a
+TI: Capsule networks as recurrent models of grouping and segmentation.
+AB: Classically, visual processing is described as a cascade of local feedforward computations. Feedforward Convolutional Neural Networks (ffCNNs)
+    have shown how powerful such models can be. However, using visual crowding as a well-controlled challenge, we previously showed that no classic
+    model of vision, including ffCNNs, can explain human global shape processing. Here, we show that Capsule Neural Networks (CapsNets), combining
+    ffCNNs with recurrent grouping and segmentation, solve this challenge. We also show that ffCNNs and standard recurrent CNNs do not, suggesting
+    that the grouping and segmentation capabilities of CapsNets are crucial. Furthermore, we provide psychophysical evidence that grouping and
+    segmentation are implemented recurrently in humans, and show that CapsNets reproduce these results well. We discuss why recurrence seems needed to
+    implement grouping and segmentation efficiently. Together, we provide mutually reinforcing psychophysical and computational evidence that a
+    recurrent grouping and segmentation process is essential to understand the visual system and create better models that harness global shape
+    computations.
+
+### R01626 | 2024 | Journal article | Lang: n/a
+TI: Classification of cervical cancer using Dense CapsNet with Seg-UNet and denoising autoencoders.
+AB: Cervical cancer is one of the deadly diseases that affects women, which requires periodic examinations to identify and treat any cancerous tumors
+    at a preliminary stage. The most prevalent examination tool for cervical cancer prompt identification is the cervical smear (Pap smear) testing;
+    however, due to human negligence, this examination method has an elevated probability of negative findings. Cervical cancer classification using
+    machine learning (ML) and deep learning (DL) has been extensively studied to enhance the conventional diagnostic process. Robust classification
+    results were achieved through the pre-segmented imagery in most current investigations. Conversely, cellular grouping makes reliable cervical
+    cellular segmentation difficult. Additionally, the deep learning methods used in the existing works perform poorly on a multiclass classification
+    when the data distribution is skewed, which is common in the cervical cancer dataset. To mitigate these restrictions in cervical cancer research,
+    this proposed work uses a combination of four different deep-learning methods in various phases of this research. The proposed work is segregated
+    into five phases: pre-processing, data augmentation, segmentation, feature extraction, and classification. Contrast maximization is performed in
+    the pre-processing phase, and the images are augmented using Multi-modal Generative Adversarial Networks (m-GAN) in the second phase. In the third
+    phase, cervical cancer images are segmented using the Seg-UNet model, which is forwarded to the feature extraction phase that employs denoising
+    autoencoders. Finally, the classification is implemented using the Dense CapsNet model and applied to the SIPaKMeD dataset to categorize between
+    normal, abnormal, and benign classes. The proposed system achieves an accuracy of 99.65%, which is higher than the other works in the literature.
+
+### R01627 | 2025 | Journal article | Lang: n/a
+TI: Dynamic Routing and Knowledge Re-Learning for Data-Free Black-Box Attack.
+AB: Deep learning models have emerged as strong and efficient tools that can be applied to a broad spectrum of complex learning problems and many
+    real-world applications. However, more and more works show that deep models are vulnerable to adversarial examples. Compared to vanilla attack
+    settings, this paper advocates a more practical setting of data-free black-box attack, for which the attackers can completely not access the
+    structures and parameters of the target model, as well as the intermediate features and any training data associated with the model. To tackle
+    this task, previous methods generate transferable adversarial examples from a transparent substitute model to the target model. However, we found
+    that these works have the limitations of taking static substitute model structure for different targets, only using hard synthesized examples
+    once, and still relying on data statistics of the target model. This may potentially harm the performance of attacking the target model. To this
+    end, we propose a novel Dynamic Routing and Knowledge Re-Learning framework (DraKe) to effectively learn a dynamic substitute model from the
+    target model. Specifically, given synthesized training samples, a dynamic substitute structure learning strategy is proposed to adaptively
+    generate optimal substitute model structure via a policy network according to different target models and tasks. To facilitate the substitute
+    training, we present a graph-based structure information learning to capture the structural knowledge learned from the target model. For the
+    inherent limitation that online data generation can only be learned once, a dynamic knowledge re-learning strategy is proposed to adjust the
+    weights of optimization objectives and re-learn hard samples. Extensive experiments on four public image classification datasets and one face
+    recognition benchmark are conducted to evaluate the efficacy of our Drake. We can obtain significant improvement compared with state-of-the-art
+    competitors. More importantly, our DraKe consistently achieves attack superiority for different target models (e.g., residual networks, and vision
+    transformers), showing great potential for complex real-world applications.
+
+### R01628 | 2021 | Journal article | Lang: n/a
+TI: Convolutional capsule network for COVID-19 detection using radiography images.
+AB: Novel corona virus COVID-19 has spread rapidly all over the world. Due to increasing COVID-19 cases, there is a dearth of testing kits. Therefore,
+    there is a severe need for an automatic recognition system as a solution to reduce the spreading of the COVID-19 virus. This work offers a
+    decision support system based on the X-ray image to diagnose the presence of the COVID-19 virus. A deep learning-based computer-aided decision
+    support system will be capable to differentiate between COVID-19 and pneumonia. Recently, convolutional neural network (CNN) is designed for the
+    diagnosis of COVID-19 patients through <i>chest radiography</i> (or <i>chest X-ray</i>, CXR) images. However, due to the usage of CNN, there are
+    some limitations with these decision support systems. These systems suffer with the problem of view-invariance and loss of information due to
+    down-sampling. In this paper, the capsule network (CapsNet)-based system named visual geometry group capsule network (VGG-CapsNet) for the
+    diagnosis of COVID-19 is proposed. Due to the usage of capsule network (CapsNet), the authors have succeeded in removing the drawbacks found in
+    the CNN-based decision support system for the detection of COVID-19. Through simulation results, it is found that VGG-CapsNet has performed better
+    than the CNN-CapsNet model for the diagnosis of COVID-19. The proposed VGG-CapsNet-based system has shown 97% accuracy for COVID-19 versus
+    non-COVID-19 classification, and 92% accuracy for COVID-19 versus normal versus viral pneumonia classification. Proposed VGG-CapsNet-based system
+    available at https://github.com/shamiktiwari/COVID19_Xray can be used to detect the existence of COVID-19 virus in the human body through chest
+    radiographic images.
+
+### R01629 | 2020 | Journal article | Lang: n/a
+TI: CapsNet-SSP: multilane capsule network for predicting human saliva-secretory proteins.
+AB: <h4>Background</h4>Compared with disease biomarkers in blood and urine, biomarkers in saliva have distinct advantages in clinical tests, as they
+    can be conveniently examined through noninvasive sample collection. Therefore, identifying human saliva-secretory proteins and further detecting
+    protein biomarkers in saliva have significant value in clinical medicine. There are only a few methods for predicting saliva-secretory proteins
+    based on conventional machine learning algorithms, and all are highly dependent on annotated protein features. Unlike conventional machine
+    learning algorithms, deep learning algorithms can automatically learn feature representations from input data and thus hold promise for predicting
+    saliva-secretory proteins.<h4>Results</h4>We present a novel end-to-end deep learning model based on multilane capsule network (CapsNet) with
+    differently sized convolution kernels to identify saliva-secretory proteins only from sequence information. The proposed model CapsNet-SSP
+    outperforms existing methods based on conventional machine learning algorithms. Furthermore, the model performs better than other state-of-the-art
+    deep learning architectures mostly used to analyze biological sequences. In addition, we further validate the effectiveness of CapsNet-SSP by
+    comparison with human saliva-secretory proteins from existing studies and known salivary protein biomarkers of cancer.<h4>Conclusions</h4>The main
+    contributions of this study are as follows: (1) an end-to-end model based on CapsNet is proposed to identify saliva-secretory proteins from the
+    sequence information; (2) the proposed model achieves better performance and outperforms existing models; and (3) the saliva-secretory proteins
+    predicted by our model are statistically significant compared with existing cancer biomarkers in saliva. In addition, a web server of CapsNet-SSP
+    is developed for saliva-secretory protein identification, and it can be accessed at the following URL: http://www.csbg-jlu.info/CapsNet-SSP/. We
+    believe that our model and web server will be useful for biomedical researchers who are interested in finding salivary protein biomarkers,
+    especially when they have identified candidate proteins for analyzing diseased tissues near or distal to salivary glands using transcriptome or
+    proteomics.
+
+### R01630 | 2025 | Journal article | Lang: n/a
+TI: GCapNet-FSD: A heterogeneous Graph Capsule Network for Few-Shot object Detection.
+AB: Few-shot object detection is a challenging task that aims to quickly adapt detectors to detect novel objects with only a minimal number of
+    annotated examples. Although promising results have been achieved, performance still declines significantly when the number of shots decreases
+    sharply. We argue that this shot sensitivity is due to the critical under-utilization of both internal few-shot data and external common knowledge
+    bases. Therefore, the key insight is how to extract more discriminative notions to compensate for the insufficient task-specific information from
+    the limited novel dataset. We propose a novel heterogeneous Graph Capsule Network for Few-Shot object Detection, named GCapNet-FSD. Specifically,
+    we design a heterogeneous graph to combine the high-level visual capsule neurons from internal few-shot data and the stable semantic embeddings
+    from the external easily available corpus for more discriminative task-specific representations. As a result, our proposed GCapNet-FSD is stable
+    and robust for various settings of the shots. Our design outperforms current works in 1-shot of any split, with up to +3.7% on PASCAL VOC07&12 and
+    +0.4% on challenging COCO benchmark, and extensive experiments on both PASCAL VOC07&12 and MS COCO benchmarks demonstrate that our GCapNet-FSD
+    shows shot-stable detection performance and achieves significantly better performance at lower shots.
+
+### R01631 | 2026 | Journal article | Lang: n/a
+TI: An optimized hierarchical attention assisted deep learning model for brain tissue classification.
+AB: <h4>Background & objective</h4>Precise differentiation of brain tissue from Magnetic Resonance Imaging is a vital constraint in various medical
+    applications. Several studies have conducted on brain tissue classification and segmentation, which offer limitations due to the inconsistency of
+    brain tissues caused by different scanner types and acquisition procedures. Image segmentation is a critical task due to the complex structures of
+    tissues. As a result, this paper developed an effective, optimized hierarchical deep learning method for detecting brain tissue
+    anomalies.<h4>Method</h4>This research was initiated with pre-processing of MRI images using min-max normalization. Furthermore, a novel hybrid
+    segmentation approach named Residual fused accumulated U-net bridge module (ResFAU-net) is used, which combines residual blocks, attention gates,
+    and the Fused Accumulation Bridge module. After segmentation, the Hierarchical Attention-Based Modified Convolutional Cascaded Capsule Network
+    (HAMC<sup>3</sup>) is used for classification.<h4>Comparison with existing methods</h4>This model integrates the benefits of cascaded capsule
+    networks, convolutional neural networks (CNN), and the hierarchical attention mechanism. To reduce complexity, the parameters are modified using
+    the Coati optimization algorithm. The demanding assessment of model functioning is carried out with the BRATS2020
+    dataset.<h4>Results</h4>Experimental findings of the proposed model on the BRATS2020 dataset are validated with a wide range of performance
+    indicators such as dice score, Intersection over Union (IoU), accuracy, precision, sensitivity, specificity, and F1-score.<h4>Conclusions</h4>The
+    proposed model performs well, with an IoU score of 96.29 % and an accuracy of 99.03 %. This evaluation was mainly used to detect brain tissue
+    abnormalities by segmenting and classifying the abnormal brain tissue region.
+
+### R01632 | 2022 | Unpublished | Lang: n/a
+TI: Ensemble of Deep Capsule Neural Networks: An Application to Pneumonia Prediction
+AB: <title>Abstract</title>  <p>Pneumonia is the primary cause of death in children under the age of 5 years. Faster and more accurate laboratory
+    testing aids in the prescription of appropriate treatment for children suspected of having pneumonia, lowering mortality. In this work, we
+    implement a deep neural network model to efficiently evaluate pediatric pneumonia from chest radio graph images. Our network uses a combination of
+    convolutional and capsule layers to capture abstract details as well as low level hidden features from the the radio graphic images, allowing the
+    model to generate more generic predictions. Furthermore, we combine several capsule networks by stacking them together and connected them with
+    dense layers. The joint model is trained as a single model using joint loss and the weights of the capsule layers are updated using the dynamic
+    routing algorithm. The proposed model is evaluated using benchmark pneumonia dataset\cite{kermany2018identifying}, and the outcomes of our
+    experimental studies indicate that the capsules employed in the network enhance the learning of disease level features that are essential in
+    diagnosing pneumonia. According to our comparison studies, the proposed model with Convolution base from InceptionV3 attached with Capsule layers
+    at the end surpasses several existing models by achieving an accuracy of 94.84\%. The proposed model is superior in terms of various performance
+    measures such as accuracy and recall, and is well suited to real-time pediatric pneumonia diagnosis, substituting manual chest radiography
+    examination.</p>
+
+### R01633 | 2021 | Journal article | Lang: n/a
+TI: Melanoma Recognition by Fusing Convolutional Blocks and Dynamic Routing between Capsules.
+AB: Skin cancer is one of the most common types of cancers in the world, with melanoma being the most lethal form. Automatic melanoma diagnosis from
+    skin images has recently gained attention within the machine learning community, due to the complexity involved. In the past few years,
+    convolutional neural network models have been commonly used to approach this issue. This type of model, however, presents disadvantages that
+    sometimes hamper its application in real-world situations, e.g., the construction of transformation-invariant models and their inability to
+    consider spatial hierarchies between entities within an image. Recently, Dynamic Routing between Capsules architecture (CapsNet) has been proposed
+    to overcome such limitations. This work is aimed at proposing a new architecture which combines convolutional blocks with a customized CapsNet
+    architecture, allowing for the extraction of richer abstract features. This architecture uses high-quality 299×299×3 skin lesion images, and a
+    hyper-tuning of the main parameters is performed in order to ensure effective learning under limited training data. An extensive experimental
+    study on eleven image datasets was conducted where the proposal significantly outperformed several state-of-the-art models. Finally, predictions
+    made by the model were validated through the application of two modern model-agnostic interpretation tools.
+
+### R01634 | 2025 | Unpublished | Lang: n/a
+TI: A Smart Multimodal Framework based on Squeeze Excitation Capsule Network (SECNet) model for Disease Diagnosis using Dissimilar Medical Images
+AB: <title>Abstract</title>  <p>Computer-aided diagnosis has emerged as one of the main areas of study for radiology diagnosis and medical imaging in
+    recent years. Also, developing a single prediction methodology for handling multiple types of medical images is remains one of the most
+    significant issues in recent times. For handling various kinds of medical images, this research presents Smart Multimodal Disease Detection
+    (SMD<sub>2</sub>), an innovative and powerful automated method. The proposed framework's contribution is the ability to use various kinds of
+    medical images to carry out an accurate and efficient disease diagnosis. The Woodpecker Mating Optimization Algorithm (WpMO) approach is used to
+    optimally choose the most important features from the provided inputs, simplifying the classification process. In addition, the innovative Squeeze
+    Excitation Capsule Network (SECNet) model is used to accurately identify and classify the disease class with a reduced computational time and
+    complexity. A range of various medical imaging datasets, including X-ray, CT, and MRI, are considered for study in order to validate the
+    performance outcomes of the proposed model. The results of the investigation indicate that the loss value of the proposed approach has dropped to
+    1.3, but its average accuracy has grown by 99%.</p>
+
+### R01635 | 2024 | Journal article | Lang: n/a
+TI: An improved biometric stress monitoring solution for working employees using heart rate variability data and Capsule Network model.
+AB: Biometric stress monitoring has become a critical area of research in understanding and managing health problems resulting from stress. One of the
+    fields that emerged in this area is biometric stress monitoring, which provides continuous or real-time information about different anxiety levels
+    among people by analyzing physiological signals and behavioral data. In this paper, we propose a new approach based on the CapsNets model for
+    continuously monitoring psychophysiological stress. In the new model, streams of biometric data, including physiological signals and behavioral
+    patterns, are taken up for analysis. In testing using the Swell multiclass dataset, it performed with an accuracy of 92.76%. Further testing of
+    the WESAD dataset reveals an even better accuracy at 96.76%. The accuracy obtained for binary classification of stress and no stress class is
+    applied to the Swell dataset, where this model obtained an outstanding accuracy of 98.52% in this study and on WESAD, 99.82%. Comparative analysis
+    with other state-of-the-art models underlines the superior performance; it achieves better results than all of its competitors. The developed
+    model is then rigorously subjected to 5-fold cross-validation, which proved very significant and proved that the proposed model could be effective
+    and efficient in biometric stress monitoring.
+
+### R01636 | 2022 | Journal article | Lang: n/a
+TI: DeepCap-Kcr: accurate identification and investigation of protein lysine crotonylation sites based on capsule network.
+AB: Lysine crotonylation (Kcr) is a posttranslational modification widely detected in histone and nonhistone proteins. It plays a vital role in human
+    disease progression and various cellular processes, including cell cycle, cell organization, chromatin remodeling and a key mechanism to increase
+    proteomic diversity. Thus, accurate information on such sites is beneficial for both drug development and basic research. Existing computational
+    methods can be improved to more effectively identify Kcr sites in proteins. In this study, we proposed a deep learning model, DeepCap-Kcr, a
+    capsule network (CapsNet) based on a convolutional neural network (CNN) and long short-term memory (LSTM) for robust prediction of Kcr sites on
+    histone and nonhistone proteins (mammals). The proposed model outperformed the existing CNN architecture Deep-Kcr and other well-established tools
+    in most cases and provided promising outcomes for practical use; in particular, the proposed model characterized the internal hierarchical
+    representation as well as the important features from multiple levels of abstraction automatically learned from a small number of samples. The
+    trained model was well generalized in other species (papaya). Moreover, we showed the features and properties generated by the internal capsule
+    layer that can explore the internal data distribution related to biological significance (as a motif detector). The source code and data are
+    freely available at https://github.com/Jhabindra-bioinfo/DeepCap-Kcr.
+
+### R01637 | 2022 | Journal article | Lang: n/a
+TI: Multiclass Classification of Chest X-Ray Images for the Prediction of COVID-19 Using Capsule Network.
+AB: It is critical to establish a reliable method for detecting people infected with COVID-19 since the pandemic has numerous harmful consequences
+    worldwide. If the patient is infected with COVID-19, a chest X-ray can be used to determine this. In this work, an X-ray showing a COVID-19
+    infection is classified by the capsule neural network model we trained to recognise. 6310 chest X-ray pictures were used to train the models,
+    separated into three categories: normal, pneumonia, and COVID-19. This work is considered an improved deep learning model for the classification
+    of COVID-19 disease through X-ray images. Viewpoint invariance, fewer parameters, and better generalisation are some of the advantages of CapsNet
+    compared with the classic convolutional neural network (CNN) models. The proposed model has achieved an accuracy greater than 95% during the
+    model's training, which is better than the other state-of-the-art algorithms. Furthermore, to aid in detecting COVID-19 in a chest X-ray, the
+    model could provide extra information.
+
+### R01638 | 2023 | Journal article | Lang: n/a
+TI: Diabetic Retinopathy Prediction Based on Wavelet Decomposition and Modified Capsule Network.
+AB: Diabetic retinopathy (DR) is one of the most common consequences of diabetes. It affects the retina, causing blood vessel damage which can lead to
+    loss of vision. Saving patients from losing their sight or at least slowing the progress of this disease depends mainly on the early detection of
+    this pathology, on top of the detection of its specific stage. Furthermore, the early detection of diabetic retinopathy and the follow-up of the
+    patient's condition remains an arduous task, whether for an experienced expert ophthalmologist or a computer-aided diagnosis technician. In this
+    paper, we aim to propose a new automatic diabetic retinopathy severity level detection method. The proposed approach merges the pyramid hierarchy
+    of the discrete wavelet transform of the retina fundus image with the modified capsule network and the modified inception block proposed, in
+    addition to a new deep hybrid model that concatenates the inception block with capsule networks. The performance of our proposed approach has been
+    validated on the APTOS dataset, as it achieved a high training accuracy of 97.71% and a high testing accuracy score of 86.54%, which is considered
+    one of the best scores achieved in this field using the same dataset.
+
+### R01639 | 2024 | Journal article | Lang: n/a
+TI: Artificial intelligence detects awareness of functional relation with the environment in 3 month old babies.
+AB: A recent experiment probed how purposeful action emerges in early life by manipulating infants' functional connection to an object in the
+    environment (i.e., tethering an infant's foot to a colorful mobile). Vicon motion capture data from multiple infant joints were used here to
+    create Histograms of Joint Displacements (HJDs) to generate pose-based descriptors for 3D infant spatial trajectories. Using HJDs as inputs,
+    machine and deep learning systems were tasked with classifying the experimental state from which snippets of movement data were sampled. The
+    architectures tested included k-Nearest Neighbour (kNN), Linear Discriminant Analysis (LDA), Fully connected network (FCNet), 1D-Convolutional
+    Neural Network (1D-Conv), 1D-Capsule Network (1D-CapsNet), 2D-Conv and 2D-CapsNet. Sliding window scenarios were used for temporal analysis to
+    search for topological changes in infant movement related to functional context. kNN and LDA achieved higher classification accuracy with single
+    joint features, while deep learning approaches, particularly 2D-CapsNet, achieved higher accuracy on full-body features. For each AI architecture
+    tested, measures of foot activity displayed the most distinct and coherent pattern alterations across different experimental stages (reflected in
+    the highest classification accuracy rate), indicating that interaction with the world impacts the infant behaviour most at the site of
+    organism~world connection.
+
+### R01640 | 2025 | Journal article | Lang: n/a
+TI: CACNN: Capsule Attention Convolutional Neural Networks for 3D Object Recognition.
+AB: Recently, view-based approaches, which recognize a 3D object through its projected 2-D images, have been extensively studied and have achieved
+    considerable success in 3D object recognition. Nevertheless, most of them use a pooling operation to aggregate viewwise features, which usually
+    leads to the visual information loss. To tackle this problem, we propose a novel layer called capsule attention layer (CAL) by using attention
+    mechanism to fuse the features expressed by capsules. In detail, instead of dynamic routing algorithm, we use an attention module to transmit
+    information from the lower level capsules to higher level capsules, which obviously improves the speed of capsule networks. In particular, the
+    view pooling layer of multiview convolutional neural network (MVCNN) becomes a special case of our CAL when the trainable weights are chosen on
+    some certain values. Furthermore, based on CAL, we propose a capsule attention convolutional neural network (CACNN) for 3D object recognition.
+    Extensive experimental results on three benchmark datasets demonstrate the efficiency of our CACNN and show that it outperforms many
+    state-of-the-art methods.
+
+### R01641 | 2022 | Journal article | Lang: n/a
+TI: An Improved Convolutional Capsule Network for Compound Fault Diagnosis of RV Reducers.
+AB: In fault diagnosis research, compound faults are often regarded as an isolated fault mode, while the association between compound faults and
+    single faults is ignored, resulting in the inability to make accurate and effective diagnoses of compound faults in the absence of compound fault
+    training data. In an examination of the rotate vector (RV) reducer, a core component of industrial robots, this paper proposes a compound fault
+    identification method that is based on an improved convolutional capsule network for compound fault diagnosis of RV reducers. First,
+    one-dimensional convolutional neural networks are used as feature learners to deeply mine the feature information of a single fault from a
+    one-dimensional time-domain signal. Then, a capsule network with a two-layer stack structure is designed and a dynamic routing algorithm is used
+    to decouple and identify the single fault characteristics for compound faults to undertake the diagnosis of compound faults of RV reducers. The
+    proposed method is verified on the RV reducer fault simulation experimental bench, the experimental results show that the method can not only
+    diagnose a single fault, but it is also possible to diagnose the compound fault that is composed of two types of single faults through the
+    learning of two types of single faults of the RV reducer when the training data of the compound faults of the RV reducer are missing. At the same
+    time, the proposed method is used for compound fault diagnosis of bearings, and the experimental results confirm its applicability.
+
+### R01642 | 2025 | Journal article | Lang: n/a
+TI: A capsule network-based public health prediction system for chronic diseases: clinical and community implications.
+AB: <h4>Objective</h4>To observe the role of a public health chronic disease prediction method based on capsule network and information system in
+    clinical treatment and public health management.<h4>Methods</h4>Patients with hypertension, diabetes, and asthma admitted from May 2022 to October
+    2023 were incorporated into the research. They were grouped into hypertension group (<i>n</i> = 341), diabetes group (<i>n</i> = 341), and asthma
+    group (<i>n</i> = 341). The established chronic disease prediction method was used to diagnose these types of public health chronic diseases. The
+    key influencing factors obtained by the prediction method were compared with the regression analysis results. In addition, its diagnostic accuracy
+    and specificity were analyzed, and the clinical diagnostic value of this method was explored. This method was applied to public health management
+    and the management approach was improved based on the distribution and prevalence of chronic diseases. The effectiveness and residents' acceptance
+    of public health management before and after improvement were compared, and the application value of this method in public health management was
+    explored.<h4>Results</h4>The key factors affecting the three diseases obtained by the application of prediction methods were found to be
+    significantly correlated with disease occurrence after regression analysis (<i>p</i> < 0.05). Compared with before application, the diagnostic
+    accuracy, specificity and sensitivity values of the method were 88.6, 89 and 92%, respectively, which were higher than the empirical diagnostic
+    methods of doctors (<i>p</i> < 0.05). Compared with other existing AI-based chronic disease prediction methods, the AUC value of the proposed
+    method was significantly higher than theirs (<i>p</i> < 0.05). This indicates that the diagnostic method proposed in this study has higher
+    accuracy. After applying this method to public health management, the wellbeing of individuals with chronic conditions in the community was
+    notably improved, and the incidence rate was notably reduced (<i>p</i> < 0.05). The acceptance level of residents toward the management work of
+    public health management departments was also notably raised (<i>p</i> < 0.05).<h4>Conclusion</h4>The public health chronic disease prediction
+    method based on information systems and capsule network has high clinical value in diagnosis and can help physicians accurately diagnose patients'
+    conditions. In addition, this method has high application value in public health management. Management departments can adjust management
+    strategies in a timely manner through predictive analysis results and propose targeted management measures based on the characteristics of
+    residents in the management community.
+
+### R01643 | 2023 | Journal article | Lang: n/a
+TI: Multilingual deep learning framework for fake news detection using capsule neural network.
+AB: Fake news detection is an essential task; however, the complexity of several languages makes fake news detection challenging. It requires drawing
+    many conclusions about the numerous people involved to comprehend the logic behind some fake stories. Existing works cannot collect more semantic
+    and contextual characteristics from documents in a particular multilingual text corpus. To bridge these challenges and deal with multilingual fake
+    news detection, we present a semantic approach to the identification of fake news based on relational variables like sentiment, entities, or facts
+    that may be directly derived from the text. Our model outperformed the state-of-the-art methods by approximately 3.97% for English to English,
+    1.41% for English to Hindi, 5.47% for English to Indonesian, 2.18% for English to Swahili, and 2.88% for English to Vietnamese language reviews on
+    TALLIP fake news dataset. To the best of our knowledge, our paper is the first study that uses a capsule neural network for multilingual fake news
+    detection.
+
+### R01644 | 2021 | Journal article | Lang: n/a
+TI: Accurate Automatic Glioma Segmentation in Brain MRI images Based on CapsNet.
+AB: Glioma is a highly invasive type of brain tumor with an irregular morphology and blurred infiltrative borders that may affect different parts of
+    the brain. Therefore, it is a challenging task to identify the exact boundaries of the tumor in an MR image. In recent years, deep learning-based
+    Convolutional Neural Networks (CNNs) have gained popularity in the field of image processing and have been utilized for accurate image
+    segmentation in medical applications. However, due to the inherent constraints of CNNs, tens of thousands of images are required for training, and
+    collecting and annotating such a large number of images poses a serious challenge for their practical implementation. Here, for the first time, we
+    have optimized a network based on the capsule neural network called SegCaps, to achieve accurate glioma segmentation on MR images. We have
+    compared our results with a similar experiment conducted using the commonly utilized U-Net. Both experiments were performed on the BraTS2020
+    challenging dataset. For U-Net, network training was performed on the entire dataset, whereas a subset containing only 20% of the whole dataset
+    was used for the SegCaps. To evaluate the results of our proposed method, the Dice Similarity Coefficient (DSC) was used. SegCaps and U-Net
+    reached DSC of 87.96% and 85.56% on glioma tumor core segmentation, respectively. The SegCaps uses convolutional layers as the basic components
+    and has the intrinsic capability to generalize novel viewpoints. The network learns the spatial relationship between features using dynamic
+    routing of capsules. These capabilities of the capsule neural network have led to a 3% improvement in results of glioma segmentation with fewer
+    data while it contains 95.4% fewer parameters than U-Net.
+
+### R01645 | 2026 | Journal article | Lang: n/a
+TI: Metaheuristic optimization based improved neural network for the timely prediction of paddy leaf diseases.
+AB: Rice is a fundamental dietary staple that embodies cultural identity, culinary diversity, food security and economic stability, providing a
+    significant portion of daily caloric intake for considerable portion of world populace. However, vulnerability of rice crops to various leaf
+    diseases poses a considerable concern to its productivity and quality, which in turnemphasizes the need for an effective disease prediction
+    technique. This research focuses on prompt detection of pathogenic threats to paddy leaves through image analysis. The inputs are pre-processed
+    using an Adaptive Gabor Filter (AGF), for improving the quality and reducing the noise from the image. Subsequently, using a Histogram of Oriented
+    Gradient (HOG), the extraction of relevant disease-related information is assured. For the classification stage, an OptimizedCapsule Networks
+    (CapsNet) is employed for identifying diseases affecting paddy foliage with high accuracy. The proposed CapsNet achieves improved generalization
+    and robustness by integrating the Glow Worm Swarm Algorithm (GWSA) for parameter optimization. In addition to disease prediction, the proposed
+    system integrates a Fertilizer-Based Disease Management (FBDM) approach, which suggests precise fertilization strategies based on the identified
+    disease. By analysing disease symptoms, the system recommends optimal nutrient applicationssuited to enhance plant resistance and recovery. This
+    integration of disease prediction with precision agriculture techniques enables site-specific fertilizer application, preventing overuse and
+    reducing environmental impact.
+
+=== END OF BATCH b033 (49 records) ===

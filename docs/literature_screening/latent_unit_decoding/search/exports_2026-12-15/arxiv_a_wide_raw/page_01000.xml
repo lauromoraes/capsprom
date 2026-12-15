@@ -1,0 +1,825 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/xvF0uwu0AjFq6nGjlp5XUNIWnp8</id>
+  <title>arXiv Query: search_query=(ti:"capsule network" OR abs:"capsule network" OR ti:"capsule networks" OR abs:"capsule networks" OR ti:"capsule neural network" OR abs:"capsule neural network" OR ti:"capsule neural networks" OR abs:"capsule neural networks" OR ti:capsnet OR abs:capsnet OR ti:capsnets OR abs:capsnets OR ti:"dynamic routing" OR abs:"dynamic routing" OR ti:"routing by agreement" OR abs:"routing by agreement" OR ti:"em routing" OR abs:"em routing" OR ti:"capsule layer" OR abs:"capsule layer" OR ti:"matrix capsules" OR abs:"matrix capsules" OR ti:"capsule autoencoder" OR abs:"capsule autoencoder" OR ti:"capsule autoencoders" OR abs:"capsule autoencoders")&amp;id_list=&amp;start=1000&amp;max_results=200</title>
+  <updated>2026-12-15T12:55:58Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22capsule+network%22+OR+(abs:%22capsule+network%22+OR+(ti:%22capsule+networks%22+OR+(abs:%22capsule+networks%22+OR+(ti:%22capsule+neural+network%22+OR+(abs:%22capsule+neural+network%22+OR+(ti:%22capsule+neural+networks%22+OR+(abs:%22capsule+neural+networks%22+OR+(ti:capsnet+OR+(abs:capsnet+OR+(ti:capsnets+OR+(abs:capsnets+OR+(ti:%22dynamic+routing%22+OR+(abs:%22dynamic+routing%22+OR+(ti:%22routing+by+agreement%22+OR+(abs:%22routing+by+agreement%22+OR+(ti:%22em+routing%22+OR+(abs:%22em+routing%22+OR+(ti:%22capsule+layer%22+OR+(abs:%22capsule+layer%22+OR+(ti:%22matrix+capsules%22+OR+(abs:%22matrix+capsules%22+OR+(ti:%22capsule+autoencoder%22+OR+(abs:%22capsule+autoencoder%22+OR+(ti:%22capsule+autoencoders%22+OR+abs:%22capsule+autoencoders%22))))))))))))))))))))))))&amp;start=1000&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>1032</opensearch:totalResults>
+  <opensearch:startIndex>1000</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.00792v1</id>
+    <title>Near-extremal critical dynamics driven by a phantom field in Einstein-Maxwell-scalar theory</title>
+    <updated>2026-10-31T10:10:54Z</updated>
+    <link href="https://arxiv.org/abs/2611.00792v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.00792v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the fully nonlinear dynamics of Einstein-Maxwell-scalar black holes in the low-mass, near-extremal region of the solution space, which is difficult to access with conventional positive-energy perturbations. An independent phantom field is introduced as a controllable negative-energy channel, and its initial amplitude is varied while the remaining parameters of the initial data are held fixed. The phantom contribution is concentrated during the early-time infall and reduces the quasi-local mass in the black-hole region at fixed electric charge, thereby allowing the evolution to approach near-extremal configurations. Near a critical amplitude $p_\ast$, evolutions on both sides of the threshold enter the same long-lived scalarized intermediate stage before separating toward either a near-extremal Reissner-Nordstrom black hole or a nonextremal hairy black hole. The residence time near this intermediate stage obeys the logarithmic scaling law of Type I critical behavior, and the growth rate extracted from the departure is consistent with the inverse lifetime coefficient. The intermediate stage is characterized by a small horizon surface gravity and finite horizon curvature, with no curvature blow-up resolved at the horizon during the simulated interval. These results demonstrate that phantom-assisted negative-energy transport provides a dynamical route into the near-extremal sector of the EMS solution space and reveals a threshold-mediated transition between bald and hairy black-hole end states.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-31T10:10:54Z</published>
+    <arxiv:comment>10 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Zhen-Kun Jia</name>
+    </author>
+    <author>
+      <name>Lang Zhao</name>
+    </author>
+    <author>
+      <name>Lin Chen</name>
+    </author>
+    <author>
+      <name>Peng-Cheng Li</name>
+    </author>
+    <author>
+      <name>Cheng-Yong Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.02613v1</id>
+    <title>MAPO: Mixture of Experts with Alternating Policy Optimization for Universal Humanoid Motion Tracking</title>
+    <updated>2026-11-02T06:40:14Z</updated>
+    <link href="https://arxiv.org/abs/2611.02613v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.02613v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Universal humanoid motion tracking is essential for enabling humanoid robots to perform diverse tasks in human environments. To capture the wide diversity of human motions, mixture-of-experts (MoE) policies have been widely adopted, leveraging dynamic routing to enhance policy expressiveness. However, we identify that divergence between old and updated policies can be misestimated during policy-gradient updates of MoE policies, due to their dynamic routing. Because most policy-gradient algorithms regulate policy updates based on the divergence, this misestimation can lead to either overly conservative or excessively large updates, which can yield a suboptimal policy. In this paper, we propose Mixture of Experts with Alternating Policy Optimization (MAPO), which alternately optimizes the router and the experts to avoid the divergence misestimation. MAPO consistently tracks 182 motions that PPO with MoE fails to track, whereas PPO with MoE tracks only one motion that MAPO fails to track. MAPO also attains the highest tracking success rate among the compared methods and the lowest tracking error across most error metrics, demonstrating its superior performance. Videos can be found on the project website: https://mapo-corl2026.github.io/MAPO/</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-02T06:40:14Z</published>
+    <arxiv:comment>21 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Seonghyeon Lim</name>
+    </author>
+    <author>
+      <name>Hyeonwoo Lee</name>
+    </author>
+    <author>
+      <name>Mincheol Kim</name>
+    </author>
+    <author>
+      <name>Kimin Lee</name>
+    </author>
+    <author>
+      <name>Hyun Myung</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.04075v1</id>
+    <title>Runtime Compilation for Quantum Circuits with PQF-Enabled $R_z$ Synthesis</title>
+    <updated>2026-11-02T23:39:10Z</updated>
+    <link href="https://arxiv.org/abs/2611.04075v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.04075v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In Fault-Tolerant Quantum Computing (FTQC) using surface codes, reducing $T$-count is critical for efficient computation due to the high cost of $T$-state distillation. Probabilistic Quantum Circuit with Fallback (PQF) synthesis significantly lowers $T$-counts compared to standard protocols like Gridsynth, but introduces high circuit dynamism through extra gates inserted at runtime. This dynamism invalidates static compile-time routing, as these new $T$ gates require dynamic lattice surgery routing to establish non-intersecting ancilla paths to $T$-state factories while minimizing total execution time.
+  To address this, we introduce $\text{R}^2$-PQF, a Runtime Routing protocol for PQF-synthesized quantum circuits. $\text{R}^2$-PQF dynamically routes gates layer-by-layer, computing paths during the execution of the previous logical timestep. To satisfy the strict computational window of $\sim t_{lattice\_surgery} + t_{reaction}$ and non-intersectionality constraints, we implement a Wavefront Breadth-First Search (W-BFS) and synthesise it on a 500MHz FPGA and 2 GHz ASIC. For a clock cycle of 2GHz, we achieve a median logical time-step of $1.51 μs$ for a 300 qubit Ising Hamiltonian circuit, demonstrating that $\text{R}^2$-PQF successfully resolves the vast majority of paths (with rare exceptions) within the execution window and enables the $T$-count benefits of PQF without latency penalties. Compared to a baseline stalling-based solution (the only no-runtime-recomputation solution), $\text{R}^2$-PQF speeds up circuit execution by $1.34\times$ on average and up to $1.76 \times$.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-02T23:39:10Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Siddharth Dangwal</name>
+    </author>
+    <author>
+      <name>Christopher Kang</name>
+    </author>
+    <author>
+      <name>Jad Habhab</name>
+    </author>
+    <author>
+      <name>Ritvik Sharma</name>
+    </author>
+    <author>
+      <name>Frederic T. Chong</name>
+    </author>
+    <author>
+      <name>Gokul Subramanian Ravi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.04841v1</id>
+    <title>DGC-Net: Cross-Modal Dynamic Routing with Global-Guided Compensation in Multimodal Sentiment Analysis</title>
+    <updated>2026-11-03T13:07:03Z</updated>
+    <link href="https://arxiv.org/abs/2611.04841v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.04841v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>User-generated videos, including opinion vlogs and video reviews, provide a rich source of people's attitudes toward products, services, and social topics. Understanding the sentiment expressed by speakers is important for analyzing online opinions, as transcripts alone may not capture the attitude and intensity conveyed through vocal tone and facial expressions. Multimodal sentiment analysis (MSA) addresses this need by integrating textual, acoustic, and visual cues. However, these cues are often subtle, noisy, and inconsistent across modalities. Existing local affective cue modeling methods typically operate within individual modalities and overlook global contexts from other modalities. This may cause cross-modal affective cue inconsistency. Hierarchical global-local fusion methods integrate global semantics with fine-grained local affective cues. However, they commonly determine the relative contributions of the two representations implicitly, preventing the global-local contributions from adapting to the sample-dependent reliability of local cues and resulting in either insufficient use of informative local cues or excessive interference from unreliable ones. To address these issues, we propose DGC-Net, a Dynamic Gating and Global-Guided Compensation Network for MSA. DGC-Net mitigates cross-modal affective cue inconsistency through cross-modal contribution-aware dynamic expert routing. This mechanism uses auxiliary global contexts to guide local expert selection. Moreover, global-guided dynamic compensation fusion alleviates sample-dependent global-local contribution imbalance while preserving global semantic as the primary anchor and adaptively incorporating expert-refined local cues. Experiments on five multimodal benchmark datasets demonstrate the effectiveness and general applicability of DGC-Net, and ablation studies verify the contribution of each proposed component.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-03T13:07:03Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Linan Zhu</name>
+    </author>
+    <author>
+      <name>Huaijing Wu</name>
+    </author>
+    <author>
+      <name>Xiao Han</name>
+    </author>
+    <author>
+      <name>Yuhao Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.09390v1</id>
+    <title>Motion-Induced Polaron Resonance beyond the Orthogonality Catastrophe</title>
+    <updated>2026-11-06T12:29:27Z</updated>
+    <link href="https://arxiv.org/abs/2611.09390v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.09390v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the spectroscopic response of a repulsively interacting, infinitely heavy impurity moving at constant velocity $v$ through a one-dimensional ideal Fermi gas. Using an exact functional-determinant approach, we calculate the Ramsey response and spectral function, fully accounting for many-body particle-hole excitations. We uncover a strongly nonmonotonic dependence on impurity velocity: decoherence is enhanced around the Fermi velocity, whereas sufficiently rapid motion restores a narrow, long-lived polaron resonance. A long-time wave-packet analysis yields analytical expressions for the polaron energy and decay rate over the full velocity range and quantitatively captures the numerical results. At high velocity, the polaron energy approaches the mean-field value, the decay rate vanishes as $1/v$, and the spectral weight approaches unity. Thus, rapid prescribed motion provides a dynamical route to suppressing the orthogonality catastrophe and restoring polaron coherence even for an infinitely heavy impurity, where recoil is entirely absent.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-06T12:29:27Z</published>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <author>
+      <name>Jia Wang</name>
+    </author>
+    <author>
+      <name>Xia-Ji Liu</name>
+    </author>
+    <author>
+      <name>Hui Hu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.13010v1</id>
+    <title>Preserving Cultural Records: A Large-Scale Benchmark and Visual-Prior Routing Network for Ancient Book Image Restoration</title>
+    <updated>2026-11-09T03:10:29Z</updated>
+    <link href="https://arxiv.org/abs/2611.13010v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.13010v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ancient books preserve invaluable cultural heritage, yet their images often suffer from complex degradations caused by long-term ageing, environmental exposure, and physical damage. Existing ancient book image restoration benchmarks are limited in scale and rely on simplified degradation simulations, which cannot fully represent real-world degradation patterns and restrict the generalization ability of restoration models. To address these challenges, we introduce AncBench, a large-scale synthetic paired benchmark containing 100K aligned clean-degraded image pairs. AncBench models realistic composite degradations through a comprehensive degradation pipeline that considers material ageing, paper texture variation, blur, staining, water-induced geometric distortion, and local occlusion. Furthermore, we propose AncRestore, a degradation-aware visual-prior routing network for ancient book image restoration. AncRestore first learns degradation representations from degraded images and then dynamically selects and integrates suitable visual priors according to different degradation characteristics. Guided by these degradation cues, a dynamic routing mechanism combines expert-wise and region-wise routing strategies adaptively adjusts the contribution of these priors across different regions, enabling the model to recover both global appearance and local text details. Extensive experiments show that AncRestore effectively suppresses composite degradations while preserving text structures and enhancing restoration quality against other methods, highlighting its application potential for intelligent ancient book image restoration in cultural heritage preservation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-09T03:10:29Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Shumin Fan</name>
+    </author>
+    <author>
+      <name>Tianyu Song</name>
+    </author>
+    <author>
+      <name>Hongming Chen</name>
+    </author>
+    <author>
+      <name>Xiaodong Zhou</name>
+    </author>
+    <author>
+      <name>Xiang Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.12443v1</id>
+    <title>MoSTE: Mixture of Spatio-Temporal Experts for Deepfake Detection in Videos</title>
+    <updated>2026-11-09T14:02:42Z</updated>
+    <link href="https://arxiv.org/abs/2611.12443v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.12443v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Generalizable deepfake video detection remains challenging because forgery artifacts vary substantially across manipulation types and often combine diverse spatial and temporal inconsistencies. Existing parameter-efficient adaptation methods typically rely on a single shared representation, rendering them prone to manipulation-specific bias and limiting transfer to unseen forgeries. To address this challenge, we propose Mixture Of Spatio-Temporal Experts (MoSTE), an adaptation framework that enables conditional specialization of forensic representations. Instead of forcing one adapter to model all forgery patterns, MoSTE decomposes adaptation into parallel spatial and temporal expert pools and dynamically routes tokens to the most relevant experts through an unsupervised token-level routing mechanism. This allows experts to naturally specialize in complementary forgery cues without requiring explicit manipulation labels or multi-stage training, while effectively transferring representations from CLIP to the video domain. Extensive experiments across cross-dataset and cross-manipulation benchmarks demonstrate that MoSTE sets a new state of the art in average generalization while preserving strong performance across diverse manipulation families. Additional analysis of expert routing and attention behavior reveals the emergence of expert diversity, suggesting that MoSTE learns complementary spatio-temporal forensic features. Code is available at https://github.com/charbelyah/MoSTE</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-09T14:02:42Z</published>
+    <arxiv:comment>Accepted to IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Charbel Yahchouchi</name>
+    </author>
+    <author>
+      <name>Nabyl Quignon</name>
+    </author>
+    <author>
+      <name>Noemi Roggero</name>
+    </author>
+    <author>
+      <name>Laurent Saroul</name>
+    </author>
+    <author>
+      <name>Antitza Dantcheva</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.13625v1</id>
+    <title>Packet-wise multi-hop quantum routing of hybrid quantum-classical packets</title>
+    <updated>2026-11-10T06:10:38Z</updated>
+    <link href="https://arxiv.org/abs/2611.13625v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.13625v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The ability to dynamically route quantum information across multiple nodes is a key requirement for realizing versatile and scalable quantum networks. Quantum routers are devices to achieve packet-level routing beyond static point-to-point connections by handling hybrid packets combining classical headers and quantum payloads. Previously proposed methods have selectively accessed the classical and quantum components of the packets utilizing wavelength splitters and optical switches, and repacked the hybrid packets before transmission through the outgoing link with regenerating classical headers. This work reports a novel optical-fiber-based quantum router that minimizes the disturbance and latency on the hybrid packets through more transparent operation. We experimentally demonstrate double-hop routing via two cascaded routers to three distinct receivers without regeneration of the headers. As a practical application, quantum key distribution packets based on time-bin qubits and a BB84 protocol with a two-decoy-state method are successfully delivered to the three receivers achieving nonzero secret key rates. These results demonstrate the feasibility of extensive quantum networks interconnected by multiple-step router nodes.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-10T06:10:38Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Tae Yeong Park</name>
+    </author>
+    <author>
+      <name>Youn Chang Jeong</name>
+    </author>
+    <author>
+      <name>Myeong Soo Kang</name>
+    </author>
+    <author>
+      <name>Kwang Yong Song</name>
+    </author>
+    <author>
+      <name>Paul G. Kwiat</name>
+    </author>
+    <author>
+      <name>Hee Su Park</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.19324v1</id>
+    <title>MARS: Dynamic Routing of Reinforcement-Learned Atomic Skills for Multi-Stage Robotic Manipulation</title>
+    <updated>2026-11-14T10:40:17Z</updated>
+    <link href="https://arxiv.org/abs/2611.19324v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.19324v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language-Action (VLA) models have demonstrated strong capabilities in multi-task robotic manipulation. However, they still face limitations in control precision and execution stability during critical manipulation stages, such as object grasping, alignment and insertion. To combine general-purpose manipulation capabilities with task-specific fine-grained control, while enabling effective coordination between generalist and specialized policies throughout multi-stage manipulation tasks, this paper proposes MARS (Modular Atomic-skill Routing System), a dynamic routing framework for reinforcement learning-based atomic skills. MARS integrates a frozen generalist VLA policy with multiple independently trained atomic skill policies. Using a shared RL Token state representation and the reference action of VLA, specialized control policies are optimized through reinforcement learning for different cr`itical manipulation stages. For high-level policy selection, we develop a dynamic router that integrates temporal context and skill semantics. The router employs Mamba-based recurrent encoding and a historical feature window to capture state evolution during manipulation. Skill descriptions of candidate policies are encoded into semantic queries, and attention mechanisms are used to establish correspondences between skill semantics and temporal state features. Experimental results show that MARS achieves an average Macro-F1 score of 90.47% across four LIBERO task suites under fixed-trajectory evaluation, outperforming an MLP-based router by 7.08 percentage points. In the simulated Tube Transport task, the full-task success rate increases from 20.04% to 85.67%. These results demonstrate that stage-specific reinforcement learning and temporal state-aware dynamic policy routing can improve multi-policy coordination and overall task execution performance in multi-stage robotic manipulation.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-14T10:40:17Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Zequan Zeng</name>
+    </author>
+    <author>
+      <name>Junqin Yang</name>
+    </author>
+    <author>
+      <name>Kai Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.22569v1</id>
+    <title>Critical heavy traffic and diffusion limits for shortest-of-d dynamic routing</title>
+    <updated>2026-11-17T10:56:33Z</updated>
+    <link href="https://arxiv.org/abs/2611.22569v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.22569v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study shortest-of-$d$ routing, with fixed $d\ge2$, in $N$ parallel queues with independent finite-state Markov service environments switching at rate $κ_N$. At the critical load $ρ_N=1-1/N$, the empirical measure of the centered queue lengths, under stationarity, converges in distribution to a random probability measure determined by its mean. We identify the mean's density and the conditional independence of fixed finite collections of centered queues in the limit. On time scales of order $N$, the centered empirical mean converges to a diffusion with explicit drift and constant diffusion coefficient. These limits hold when $κ_N/N\to\infty$, along subsequences with convergent lattice phase. The diffusion limit extends to centered initial empirical measures tight in the first Wasserstein topology, with means converging in law. A short initial layer prepares the limiting family while preserving the limiting mean. Empirical approximation holds in time-integrated Wasserstein distance.</summary>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T10:56:33Z</published>
+    <arxiv:primary_category term="math.PR"/>
+    <author>
+      <name>Elmira Yu. Kalimulina</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.23838v1</id>
+    <title>Plug-and-Play Multi-Licensee Robust Watermarking for Mixture-of-Experts LLMs</title>
+    <updated>2026-11-18T04:45:07Z</updated>
+    <link href="https://arxiv.org/abs/2611.23838v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.23838v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mixture-of-Experts (MoE) architectures enable high-capacity large language models (LLMs) with high sparse computation, making them attractive for deployment on private hardware. However, distributing model weights exposes valuable intellectual property (IP) to leakage and unauthorized redistribution, creating an urgent need to both verify model ownership and trace leaked copies to individual licensees. Existing model-watermarking techniques are ill-suited for meeting this need because they are fragile under MoE's dynamic routing or require costly retraining to embed a distinct watermark for each licensee, thus making scalable distribution difficult. To address these challenges, we present PPMoE, the first plug-and-play multi-licensee watermarking framework for MoE LLMs. Rather than training a separate model per user, PPMoE trains a compact set of mergeable incremental weight modules that steer the MoE router toward distinct, mutually compatible routing patterns. During model distribution, the model owner selectively merges unique combinations of these pre-trained, mutually compatible modules into the base model on the fly, embedding a licensee-specific watermark without additional training. PPMoE supports reliable multi-licensee attribution under both white- and black-box threat models. In the white-box setting, attribution is done by inspecting triggered routing decisions or the merged weight modules responsible for these decisions, whereas in the black-box setting, attribution relies on analyzing output token likelihood ratios. Extensive experiments across five state-of-the-art MoE models, seven benchmark datasets, and varying number of licensees show that PPMoE achieves very high attribution accuracy while preserving base model utility and maintaining strong robustness to various adaptive watermark-removal attacks.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-18T04:45:07Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Jianshuo Liu</name>
+    </author>
+    <author>
+      <name>Kang G. Shin</name>
+    </author>
+    <author>
+      <name>Haining Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26268v1</id>
+    <title>Accelerating Mixture of Block Attention via Dynamic Routing, KV-Centric Execution and Runtime Pipelining</title>
+    <updated>2026-11-19T15:38:08Z</updated>
+    <link href="https://arxiv.org/abs/2611.26268v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26268v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mixture of Block Attention (MoBA) reduces long-context computation by selecting key-value (KV) blocks for each query. FlashMoBA implements MoBA efficiently but retains a fixed Top-k budget and query-centric schedule. Fixed Top-k applies one budget across different score distributions and couples routing to task granularity; query-range ownership fragments K/V reuse when several ranges select the same column. We present LightningMoBA, which co-designs selection and execution through dynamic routing, KV-centric ownership, and runtime pipelining. Dynamic routing thresholds MoBA's per-query block scores and directly emits variable-cardinality sparse metadata. KV-centric ownership groups selected rows by (query head, KV block) column, splits high-fanout columns into bounded tasks, and reuses each task's loaded KV tile. On Hopper, pipelining overlaps regular K/V transfers and irregular query gathers with Tensor Core computation. Together, these mechanisms decouple retention from GPU scheduling granularity. At matched Top-16 retention across five checkpoints, LightningMoBA accelerates end-to-end generation by 1.20 to 1.60x while raising mean RULER score from 74.42 to 75.28.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T15:38:08Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Yingqi Shi</name>
+    </author>
+    <author>
+      <name>Junru Lu</name>
+    </author>
+    <author>
+      <name>Yun Liu</name>
+    </author>
+    <author>
+      <name>Di Yin</name>
+    </author>
+    <author>
+      <name>Xing Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.27091v1</id>
+    <title>Mode Recommendation and Dynamic Routing Guidance for Improved Trip Quality in Mixed Traffic Networks</title>
+    <updated>2026-11-20T04:07:07Z</updated>
+    <link href="https://arxiv.org/abs/2611.27091v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.27091v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Urban mixed traffic networks provide diverse mobility options, yet conventional routing guidance with fixed travel modes leaves the benefits of coordinating travel modes and route planning largely unexploited. This paper proposes an integrated mode recommendation and dynamic routing guidance framework for urban mixed traffic networks comprising private vehicles, autonomous vehicles, and buses. We formulate a dynamic trip index (DTX) that incorporates mode-specific travel time, monetary cost, and convenience, enabling consistent evaluation of trip quality across travel modes. Using this measure, we develop a mode recommendation method that selects feasible autonomous vehicle or bus services based on predicted DTX for travelers without private vehicles, while preserving service capacity for travelers with known demand. We integrate this method with dynamic routing guidance for private and autonomous vehicles to improve the average trip quality of all travelers. Simulation studies involving $1{,}500$ travelers on a real-world road network in Shanghai, China, show that the proposed framework increases the mean realized DTX by $13.01\%$ compared with dynamic routing guidance alone and by $19.68\%$ compared with fixed travel modes with preplanned routes, highlighting the value of mode flexibility in improving trip quality beyond route adaptation.</summary>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-20T04:07:07Z</published>
+    <arxiv:primary_category term="eess.SY"/>
+    <author>
+      <name>Jin Zhang</name>
+    </author>
+    <author>
+      <name>Andreas A. Malikopoulos</name>
+    </author>
+    <author>
+      <name>Ting Bai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29711v1</id>
+    <title>Learning-Augmented QUBO for Time-Expanded Multi-Commodity Flow</title>
+    <updated>2026-11-22T19:22:02Z</updated>
+    <link href="https://arxiv.org/abs/2611.29711v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29711v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study energy-aware multi-commodity flow on time-expanded graphs, a problem that captures dynamic routing in layered networks and is NP-hard in general. We formulate the problem as a quadratic unconstrained binary optimization problem, give an explicit penalty coefficient that provably guarantees feasibility, and show that it is smaller than the standard bound by a factor of roughly the number of active links. The layered structure of the time-expanded graph yields three structural results: a treewidth bound that gives a fixed-parameter tractable exact algorithm in the bag size, a matrix-product-operator representation of small bond dimension, and a proof that the annealing gap of the associated Ising Hamiltonian is strictly positive for every instance with a unique optimum, uniformly over bounded windows. For learning-augmented routing, we bound the Hamming distance between a predicted and an optimal flow by the flow error, and prove a consistency guarantee: a hybrid algorithm that keeps the better of the prediction and the solver output returns a flow whose cost exceeds the optimum by a factor that grows linearly with the prediction error. The results are exact statements about the QUBO and its associated Ising Hamiltonian, and they hold for any physical implementation.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T19:22:02Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Aikaterini Nikolidaki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.30719v1</id>
+    <title>Learning and Dynamic Route Recommendation Under Unknown Traveler Compliance and Road Conditions</title>
+    <updated>2026-11-23T14:01:30Z</updated>
+    <link href="https://arxiv.org/abs/2611.30719v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.30719v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Route planning during evacuations and other large-scale egress operations is inherently dynamic: the planner's recommendations affect future congestion on the roads, influence whether travelers accept their guidance, and determine what the planner can learn from the travelers' actual route choices. In this paper, we consider stochastic dynamic route recommendation to many travelers over a finite horizon under uncertain compliance and road conditions. In each period, a planner assigns routes that lead different origins' traveler groups to safe destinations, and travelers either follow the recommendation or revert to a preferred route. We model compliance using a logistic model and learn its unknown coefficients from observed route travel. We also filter the state of road conditions from noisy telemetry, and use a performance state to capture how the quality of past route recommendation affects travelers' future compliance. To determine the route assignment policy, we formulate a finite-horizon, belief-state dynamic program, show that the information state is sufficient for optimal Markov control, and develop an approximation that combines compliance beliefs with proximal policy optimization (PPO) using a Dirichlet actor over feasible route shares. We conduct numerical studies on instances of Eastern Massachusetts highway network data under different uncertain road conditions and compliance behavior. We demonstrate the efficiency and effectiveness of the PPO method and the value of dynamic adaptive solutions, against static routes. Our solutions reduce the mean and upper-tail costs of all travelers relative to myopic policy benchmarks, even when these benchmarks know the true compliance coefficients. Moreover, updating beliefs and the performance state dynamically also reduces the total cost under accurate, biased, and diffuse priors.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T14:01:30Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Yanru Guo</name>
+    </author>
+    <author>
+      <name>Siqian Shen</name>
+    </author>
+    <author>
+      <name>Ruiwei Jiang</name>
+    </author>
+    <author>
+      <name>Xi Jessie Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.32576v1</id>
+    <title>Accelerating Dynamic Route Re-solving via Robust Solver Evolution in Automatic Heuristic Design</title>
+    <updated>2026-11-24T13:18:42Z</updated>
+    <link href="https://arxiv.org/abs/2611.32576v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.32576v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-goal route planning uses spatial data on service locations and pairwise travel costs to determine a visiting order that minimizes total travel cost. This task can be formulated as the traveling salesman problem (TSP) and has benefited from large language model-based automatic heuristic design (AHD) for constructing effective solvers. Despite their effectiveness in static settings, existing methods exhibit substantial re-solving inefficiency when location changes, new requests, or request cancellations alter the underlying request data during execution. Our empirical analysis suggests that ``static-overfitting'' contributes to this inefficiency, as evolved solvers may repeatedly direct search toward overlapping local neighborhoods after dynamic changes. We further find that this ``overfitting'' is associated with limitations in existing evolutionary processes, where lower objective values on some instances coincide with longer solving times. In this paper, we therefore propose ERDR, a plug-and-play framework that integrates two strategies into existing AHD pipelines to guide evolution toward solvers that re-solve dynamically changed instances faster. Specifically, 1) ERDR uses validation-guided reselection to reevaluate candidates on instances excluded from routine evolution, reducing specialization to fixed training instances. 2) ERDR applies runtime robustness-augmented evaluation, supplementing the original evaluation objective of AHD methods with inter-group variability and tail risk in solving time to discourage costly and uneven search. Experiments across multiple TSP scales and dynamic scenarios show that ERDR achieves average re-solving speedups of $2.2\times$ under guided local search and $4.4\times$ under iterated local search.</summary>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-24T13:18:42Z</published>
+    <arxiv:primary_category term="cs.NE"/>
+    <author>
+      <name>Yizhuo Ma</name>
+    </author>
+    <author>
+      <name>Haoran Sun</name>
+    </author>
+    <author>
+      <name>Shuang Liang</name>
+    </author>
+    <author>
+      <name>Muquan Li</name>
+    </author>
+    <author>
+      <name>Qizhi Chen</name>
+    </author>
+    <author>
+      <name>Renzhong Wang</name>
+    </author>
+    <author>
+      <name>Nan Chen</name>
+    </author>
+    <author>
+      <name>Lunxu Liu</name>
+    </author>
+    <author>
+      <name>Ke Qin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.34327v2</id>
+    <title>MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems</title>
+    <updated>2026-11-26T08:42:51Z</updated>
+    <link href="https://arxiv.org/abs/2611.34327v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.34327v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-agent systems (MAS) built on large language models (LLMs) outperform single-agent systems, but inter-agent communication incurs substantial token overhead. While assigning a large LLM to every agent is common, it results in inefficient resource utilization, leaving the system far from the Pareto frontier. The cost of answering a query is set jointly by how many agents are recruited, the role and LLM assigned to each, and communication topology among them. Most existing routers treat cost only implicitly rather than as an explicit optimization constraint. A fixed accuracy-cost preference also cannot express how much a caller is willing to pay for a particular query. We introduce MeterRouter, a budget-aware dynamic router that incrementally synthesizes a collaboration graph by selecting each agent's role, LLM, incoming connections, and termination conditioned on the query and a per-query monetary budget. We initialize the router by imitating successful execution graphs, then jointly refine its decisions with a variant of Group Relative Policy Optimization (GRPO) whose reward favors correct answers and penalizes spending and budget overruns. Across five benchmarks and a three-tier LLM pool, MeterRouter is (1) accurate, achieving performance comparable to the strongest MAS; (2) economical, reaching that accuracy at 82% lower cost than the strongest MAS router and extending the accuracy-cost frontier beyond the ceiling of single-agent systems; and (3) controllable, adapting its spending to the specified budget while rarely exceeding it.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-25T13:09:13Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yue Xu</name>
+    </author>
+    <author>
+      <name>Leikun Yin</name>
+    </author>
+    <author>
+      <name>Ruiming Min</name>
+    </author>
+    <author>
+      <name>Yufeng Lai</name>
+    </author>
+    <author>
+      <name>Justin Andrew Johnson</name>
+    </author>
+    <author>
+      <name>Sitao Luan</name>
+    </author>
+    <author>
+      <name>Xiaotong Shen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.37719v1</id>
+    <title>MusicSTAR: Structure-Aware Temporal Attention Routing for Song Generation from a Single Long Caption</title>
+    <updated>2026-11-27T16:37:47Z</updated>
+    <link href="https://arxiv.org/abs/2611.37719v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.37719v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Controllable song generation requires specifying not only a song's overall characteristics, but also how they evolve over time. A single long caption offers a natural way to express this evolution by organizing global characteristics and ordered section-level descriptions into one structured temporal specification. Yet such a description does not by itself ensure reliable temporal control: during autoregressive generation, the model can access conditions from different sections, leading to temporal condition misrouting. Motivated by this observation, we propose MusicSTAR, a structure-aware framework for temporal attention routing from a single long caption. MusicSTAR factorizes section-level conditions and dynamically routes attention to the relevant section while preserving access to acoustic history, with a temporal scheduler adaptively controlling transitions between successive conditions without explicit timestamps or durations. We further introduce local-to-global preference optimization, progressing from section-level controllability to whole-song musicality. Experiments show that MusicSTAR substantially improves fine-grained temporal instruction following while maintaining strong overall song quality, demonstrating that effective temporal control depends not only on what is specified, but also on how that information is accessed during generation.</summary>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-27T16:37:47Z</published>
+    <arxiv:primary_category term="cs.SD"/>
+    <author>
+      <name>Fan Wang</name>
+    </author>
+    <author>
+      <name>Yutang Feng</name>
+    </author>
+    <author>
+      <name>Jiatao Chen</name>
+    </author>
+    <author>
+      <name>Shun Lei</name>
+    </author>
+    <author>
+      <name>Jiehui Luo</name>
+    </author>
+    <author>
+      <name>Mingyu Zhao</name>
+    </author>
+    <author>
+      <name>Dapeng Wu</name>
+    </author>
+    <author>
+      <name>Zijian Lin</name>
+    </author>
+    <author>
+      <name>Jinchao Zhang</name>
+    </author>
+    <author>
+      <name>Zhiyong Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.38471v1</id>
+    <title>Tiny Dreamer: Lightweight World Models for RGB UAV Control</title>
+    <updated>2026-11-28T03:17:44Z</updated>
+    <link href="https://arxiv.org/abs/2611.38471v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.38471v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-based UAV control requires temporal reasoning within limited onboard computing budgets, while actuator mismatch complicates the prediction of action outcomes. We present Tiny Dreamer, a lightweight world-model framework designed to reduce online computation and improve policy learning under actuator variation. A Dynamic Routing Network (DRNet) adaptively activates directional, local, and spectral branches with low-rank channel mixing, while a causal Transformer summarizes RGB and command history. Actuator-Conditioned Imagination (ACI) conditions a few-step latent generator on thrust gain, response lag, and command delay, keeping the actuator domain fixed throughout each imagined rollout. We use imagined rollouts from the world model to train the actor and critic. During flight, the visual encoder and causal Transformer process RGB and command history, and the actor issues commands to the low-level flight controller, which stabilizes the UAV. Experiments show that routing reduces active computation and inference latency while retaining competitive control performance. Actuator conditioning improves long-horizon prediction and reduces tracking error under the evaluated shifts, with zero-shot trajectory tracking demonstrated on a physical UAV. Dynamic routing reduces active computation by 32.1% and P95 inference latency by 13.9% relative to all-branch execution, and scheduled ACI reduces zero-shot tracking RMSE on the P450 by 17.0% relative to unconditioned actuator randomization.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-28T03:17:44Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Mengzhao Li</name>
+    </author>
+    <author>
+      <name>Zijing Zhang</name>
+    </author>
+    <author>
+      <name>Ruixin Wang</name>
+    </author>
+    <author>
+      <name>Muhan Lyu</name>
+    </author>
+    <author>
+      <name>Jifeng Hu</name>
+    </author>
+    <author>
+      <name>Jinwu Gao</name>
+    </author>
+    <author>
+      <name>Huajun Chen</name>
+    </author>
+    <author>
+      <name>Yi Chang</name>
+    </author>
+    <author>
+      <name>Hechang Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01154v1</id>
+    <title>Adaptive Token Selection via Dynamic Routing Tree for Video Large Language Models</title>
+    <updated>2026-12-01T07:15:22Z</updated>
+    <link href="https://arxiv.org/abs/2612.01154v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.01154v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While Video Large Language Models (Video LLMs) have demonstrated remarkable capabilities in video understanding, they face significant computational bottlenecks due to overwhelming amount of video tokens. Existing token compression methods, whether applying uniform compression or distributing varying budgets across segments, remain constrained by a predetermined global budget. Consequently, they fail to adapt to the diverse video content, resulting in either redundancy or information loss. Motivated by rate-distortion theory, we propose AdaInfoSelector, a novel training-free, adaptive token compression framework. Specifically, to adaptively capture key visual information, we design a top-down Information-Density-based Dynamic Routing Tree (DRT) to partition video tokens into subsets of descending priority. We further develop an Information-Theory-Guided Adaptive Selection strategy (IAS), which dynamically constructs a compact and representative token subset across the prioritized subsets within a prescribed information loss tolerance. Finally, the remaining unselected tokens are merged into the subset based on feature similarity, substantially eliminating spatiotemporal redundancy. Extensive experiments demonstrate that AdaInfoSelector achieves superior performance across representative Video LLMs and comprehensive video benchmarks, including VideoMME, MLVU, LongVideoBench, and EgoSchema. Notably, AdaInfoSelector retains 96.1% of the original performance on Qwen2.5-VL while compressing tokens by 92.2%. Furthermore, it preserves 95.2% relative accuracy on Qwen3-VL with 90.3% token reduction.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T07:15:22Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yixin Li</name>
+    </author>
+    <author>
+      <name>Yue Wu</name>
+    </author>
+    <author>
+      <name>Shuhui Wang</name>
+    </author>
+    <author>
+      <name>Qingming Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01778v1</id>
+    <title>DLF-EEND: Dynamic Layer Fusion for End-to-End Speaker Diarization</title>
+    <updated>2026-12-01T13:24:19Z</updated>
+    <link href="https://arxiv.org/abs/2612.01778v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.01778v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this study, we propose Dynamic Layer Fusion for EEND (DLF-EEND), a novel approach for integrating Transformer layer information in end-to-end speaker diarization. The model introduces an auxiliary branch during training, using dynamic routing to adaptively fuse multi-resolution representations at each time step. Applying Permutation-Invariant Training (PIT) loss to the fused features enhances hierarchical learning, from low-level acoustic cues to high-level speaker separation. This preserves distinct layer-specific information and improves diarization accuracy, particularly in overlapping speech and speaker transitions. During inference, only the main branch is used, reducing computation while maintaining inter-layer fusion benefits. Experiments show DLF-EEND reduces Diarization Error Rate (DER) by 59.18% on simulated datasets and improves CALLHOME performance by 14.26%, outperforming SA-EEND.</summary>
+    <category term="eess.AS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T13:24:19Z</published>
+    <arxiv:comment>Accepted at Interspeech 2025</arxiv:comment>
+    <arxiv:primary_category term="eess.AS"/>
+    <arxiv:journal_ref>Proc. Interspeech 2025, pp. 1688-1692</arxiv:journal_ref>
+    <author>
+      <name>Bongsu Jung</name>
+    </author>
+    <author>
+      <name>Wooil Kim</name>
+    </author>
+    <arxiv:doi>10.21437/Interspeech.2025-1059</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.21437/Interspeech.2025-1059" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.02106v1</id>
+    <title>SCORE: Turning Quantization Perturbations into Multimodal Alignment Gains through Dynamic Routing</title>
+    <updated>2026-12-01T15:57:46Z</updated>
+    <link href="https://arxiv.org/abs/2612.02106v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.02106v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal alignment connects vision and language through shared semantic representations, providing a foundation for multimodal retrieval and understanding. Quantization offers an effective approach to deploying multimodal models under different storage and computational constraints. However, existing quantization methods often overlook the accumulation of quantization errors across successive network blocks, which can distort semantic flow trajectories and disrupt cross-modal alignment. Moreover, the semantic flows at the outputs of different blocks vary substantially in their sensitivity to quantization precision, making it difficult for static quantization strategies to exploit this input dependence. To address these challenges, we propose SCORE, a semantic-flow-correction-driven dynamic mixed-precision routing framework that integrates adaptive precision allocation, flow-matching-based blockwise semantic correction, and alignment-risk optimization under precision constraints. Specifically, SCORE dynamically selects blockwise computation paths with different bitwidths for individual queries and introduces bitwidth-conditioned flow matching to correct quantized representations at each block, thereby mitigating the accumulation and propagation of quantization errors through subsequent blocks. Through dynamic routing, SCORE transforms quantization perturbations that would otherwise impair semantic representations into input-adaptive computational flexibility, creating richer semantic trajectories under shared weights and unlocking the representational potential of low-precision models to enhance cross-modal semantic expressiveness. Experiments across diverse vision-language models show that SCORE consistently preserves cross-modal semantic alignment under precision budgets ranging from 2 to 7 bits.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T15:57:46Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Guoqiang Yang</name>
+    </author>
+    <author>
+      <name>Yuedong Tan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.05171v1</id>
+    <title>Generative Multi-Label Image Classification Using a Fixed-Routing Mixture of Experts</title>
+    <updated>2026-12-03T07:48:04Z</updated>
+    <link href="https://arxiv.org/abs/2612.05171v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.05171v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-Label Image Classification (MLIC) aims to predict multiple semantic labels for a given image. Existing methods typically model label dependencies within a unified parameter space using graph-based or attention-based architectures. However, diverse label co-occurrence patterns exhibit distinct semantic structures and statistical properties, making them difficult to capture within a single shared parameter space. To address this issue, we propose a generative MLIC framework based on Fixed-Routing Mixture-of-Experts (FR-MoE), which explicitly models label co-occurrence through expert specialization. Specifically, we replace Feed-Forward Network layers in the Transformer with multiple independent experts and pre-assign correlated labels to the same expert according to label co-occurrence statistics. Unlike conventional Mixture-of-Experts (MoE) methods relying on learnable dynamic routing, FR-MoE adopts a deterministic routing strategy defined before training, avoiding routing instability and eliminating the need for auxiliary load-balancing losses. This design improves optimization stability while maintaining strong modeling capability. Furthermore, we investigate the influence of expert scale and model capacity in generative MLIC. Results show that increasing expert capacity significantly improves performance on datasets with large label spaces, demonstrating the effectiveness of MoE in modeling complex label co-occurrence patterns. Based on this observation, we design an expert configuration to balance model capacity and computational efficiency. Experiments on four benchmarks, including VOC, COCO, NUS-WIDE, and VG500, demonstrate that FR-MoE achieves competitive performance across all datasets and improves the modeling of complex label dependencies.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T07:48:04Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Heng Tian</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.05672v1</id>
+    <title>Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets</title>
+    <updated>2026-12-03T13:23:02Z</updated>
+    <link href="https://arxiv.org/abs/2612.05672v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.05672v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the widespread deployment of large language models (LLMs) in long-sequence generation, the core optimization objective is shifting from solely improving model quality to balancing generation performance with autoregressive decoding efficiency. Existing self-speculative decoding methods address this challenge by reusing the target model as its own drafter; however, most designs rely on coarse-grained depth or module shortcuts, leaving substantial fine-grained computational redundancy on the draft side underutilized. To this end, we propose training-free bi-grained self-speculative decoding(Bi-SSD), a framework that achieves fine-grained optimization of draft-side computation by searching for verifier-aligned draft subnets within the unchanged target model. Specifically, we first perform analysis at both the block level and the MLP channel level to evaluate their impact on verifier acceptance rate and actual inference latency, based on which we construct draft subnets. Bi-SSD then jointly searches and materializes candidate draft subnets, determines whether to enable compensation based on validation set performance, and selects effective subnets according to the actual acceptance rate and inference speed observed during draft-verification processes. Finally, we introduce probe aware dynamic routing (PADR), which adaptively selects among candidate dynamic draft subnets, and integrates it with exact batched verification to improve inference throughput while preserving the output distribution of the target model. Experimental results demonstrate that Bi-SSD effectively reduces redundant computation on the draft side and improves practical inference throughput, achieving exact verification with the full target model without requiring additional training or introducing an independent draft model.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T13:23:02Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xinxin Zhang</name>
+    </author>
+    <author>
+      <name>Pu Zhao</name>
+    </author>
+    <author>
+      <name>Cheng Ji</name>
+    </author>
+    <author>
+      <name>Chao Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.14550v1</id>
+    <title>ALEX: Adaptive Legal RAG via Complexity-Aware Routing and Coherence-Driven Evidence Optimization</title>
+    <updated>2026-12-09T08:20:02Z</updated>
+    <link href="https://arxiv.org/abs/2612.14550v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.14550v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Legal retrieval-augmented generation (RAG) has become an effective paradigm for answering domain-grounded legal questions. However, existing legal RAG systems remain limited in two aspects: (i) reasoning follows a query-agnostic workflow, which results in mismatched reasoning depth and degrades the accuracy--efficiency trade-off; and (ii) retrieval selects top-k passages by query--passage relevance without enforcing set-level coherence, so incoherent evidence can overwhelm and mislead downstream legal reasoning. To address these limitations, we propose ALEX, an Adaptive Legal EXecutor framework that unifies complexity-aware workflow routing with coherence-driven evidence optimization. ALEX includes (1) a complexity classifier that assigns questions to three complexity levels via multi-metric assessment and confidence-driven pseudo-labeling, (2) a dynamic routing mechanism that directs queries to specialized reasoning workflows based on predicted complexity, and (3) a coherence-driven evidence optimization module that evaluates set-level quality beyond relevance and transforms fragmented evidence into a structured reasoning chain via targeted supplementation and pruning. On two legal RAG benchmarks, ALEX outperforms the best baseline by 8.95 and 5.49 percentage points in accuracy and by 8.97 and 7.67 percentage points in weighted F1, respectively.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-09T08:20:02Z</published>
+    <arxiv:comment>Accepted to AAAI 2027 (Main Track). Full version with appendix: https://github.com/mossatelier/ALEX-LegalQA</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Shiyuan Liu</name>
+    </author>
+    <author>
+      <name>Ao Sun</name>
+    </author>
+    <author>
+      <name>Beibei Hu</name>
+    </author>
+    <author>
+      <name>Xiaoyang Wang</name>
+    </author>
+    <author>
+      <name>Ying Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.19180v1</id>
+    <title>CoQMoE-FS: Towards Full-Stack Acceleration of Mixture-of-Experts Vision Transformers on FPGA via Deep Algorithm-Hardware Co-Design</title>
+    <updated>2026-12-10T03:18:31Z</updated>
+    <link href="https://arxiv.org/abs/2612.19180v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.19180v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mixture-of-Experts Vision Transformers (MoE-ViTs) improve model capacity by sparsely routing tokens to selected experts, but the resulting dynamic token-to-expert assignment introduces irregular workloads that are difficult to execute efficiently on FPGA accelerators. Existing MoE optimization methods are largely developed for decoder-style Transformers, where expert invocation frequency is closely tied to off-chip loading cost. In contrast, encoder-style MoE-ViTs process tokens in parallel and exhibit a fundamentally different execution pattern, making frequency-driven optimization insufficient for jointly capturing quantization sensitivity and hardware cost. In this paper, we propose CoQMoE-FS, a full-stack FPGA acceleration framework for encoder-style MoE-ViTs. On the algorithm side, we build a reparameterization-based post-training quantization pipeline, introduce an expert-wise hybrid sensitivity metric for mixed-precision expert quantization, and further develop a confidence-aware dynamic Top-1/Top-2 routing policy. On the hardware side, we design an Expert-Centric Scheduling (ECS) strategy with a decoupled accelerator architecture, featuring expert-batched execution, fused streaming attention, and hardware-friendly low-bit execution support. As a complete co-designed system, under the MoE-ViT workload, CoQMoE-FS achieves up to 29.8 GOPS/W on U280 and 38.639 GOPS/W on ZCU102, delivering 1.54x-3.25x higher energy efficiency than GPU baselines and 7.99x over prior accelerators. On top of this full-stack baseline, the mixed-precision and dynamic-routing extensions further reduce the MoE workload by about 30% with less than 5% accuracy degradation. Our implementation will be open-sourced.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-10T03:18:31Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Jiale Dong</name>
+    </author>
+    <author>
+      <name>Wenqi Lou</name>
+    </author>
+    <author>
+      <name>Hao Wu</name>
+    </author>
+    <author>
+      <name>Zihao Wang</name>
+    </author>
+    <author>
+      <name>Zhendong Zheng</name>
+    </author>
+    <author>
+      <name>Teng Wang</name>
+    </author>
+    <author>
+      <name>Lei Gong</name>
+    </author>
+    <author>
+      <name>Chao Wang</name>
+    </author>
+    <author>
+      <name>Xuehai Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.16644v1</id>
+    <title>Implicit Orthogonal Routing in LoRA Merging</title>
+    <updated>2026-12-10T12:24:52Z</updated>
+    <link href="https://arxiv.org/abs/2612.16644v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.16644v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Low-Rank Adaptation (LoRA) makes it cheap to fine-tune a language model for many separate tasks, but serving all those adapters requires storing every adapter and routing each request. Merging them into one static LoRA removes this overhead, yet existing mergers lose accuracy as more tasks are added. We analyze this interference and show how activation-space Gram merging resolves it by using input directions that every solo adapter ignores as implicit linear filters, while keeping its update inside their shared output space. From this analysis, we introduce SLR-Merge, a gradient-free method that calibrates on prompts and short self-generated answers and compresses directly in that output space into one LoRA of any target rank. Across three language models and twelve tasks, SLR-Merge achieves state-of-the-art performance for static single-LoRA merging and outperforms data-free dynamic routing, while closely approaching separate per-task adapters at a fraction of their storage.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-10T12:24:52Z</published>
+    <arxiv:comment>26 pages, 6 figures, 12 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Gal Aharoni</name>
+    </author>
+    <author>
+      <name>Lior Wolf</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.16948v1</id>
+    <title>MoG: Exploring Efficient 3D Gaussian Splatting with Mixture of Gaussians via Dynamic Routing</title>
+    <updated>2026-12-10T15:39:15Z</updated>
+    <link href="https://arxiv.org/abs/2612.16948v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.16948v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>3D Gaussian Splatting (3DGS) enables real-time novel view synthesis with high visual quality, but its large number of Gaussians leads to substantial GPU memory consumption and rendering cost. Existing pruning methods typically produce a static set of Gaussians, despite the fact that a Gaussian's contribution can vary significantly across views. In this paper, we propose MoG, a view-adaptive routing framework that dynamically selects Gaussians during rendering. MoG augments each Gaussian with a lightweight 16-byte routing attribute and uses a straight-through estimator to update routing parameters even for suppressed Gaussians, allowing their selection to be revised during training. Experiments show that MoG reduces the average active Gaussians per view by 63% while preserving or even slightly improving rendering quality. Coupled with a memory-efficient runtime design, MoG reduces peak GPU memory usage by 60% compared to vanilla 3DGS, enabling high-quality real-time rendering on resource-constrained hardware.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-10T15:39:15Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Bainian Liu</name>
+    </author>
+    <author>
+      <name>Haomin Li</name>
+    </author>
+    <author>
+      <name>Fangxin Liu</name>
+    </author>
+    <author>
+      <name>Bowen Zhu</name>
+    </author>
+    <author>
+      <name>Zongwu Wang</name>
+    </author>
+    <author>
+      <name>Chenyang Guan</name>
+    </author>
+    <author>
+      <name>Li Jiang</name>
+    </author>
+    <author>
+      <name>Haibing Guan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.17814v1</id>
+    <title>Artificial Intelligence and Machine Learning in Emergency Evacuation Systems: State-of-Art, Challenges and Opportunities</title>
+    <updated>2026-12-11T00:52:12Z</updated>
+    <link href="https://arxiv.org/abs/2612.17814v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.17814v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Emergency evacuations are increasingly difficult to manage due to dynamic hazards, dense urban transportation networks, and complex human behavior, which limit the effectiveness of traditional static evacuation plans. Rapid changes in road conditions, congestion, and population movement require evacuation strategies that can adapt in real time. This review examines recent research on artificial intelligence and machine learning for emergency evacuation and transportation management, with a focus on data-driven approaches that support dynamic routing, congestion mitigation, and operational decision support.The paper synthesizes work across building, urban, and regional evacuation contexts, highlighting how intelligent systems combine transportation networks, sensor data, and human mobility information to improve evacuation efficiency and safety. The review also discusses key challenges that affect real-world deployment, including limited operational validation, data availability and privacy concerns, interoperability across transportation and emergency systems, and issues related to human trust and compliance. By consolidating current knowledge and identifying critical gaps, this work provides practical insights for advancing intelligent transportation systems that support safer, more responsive, and more reliable evacuation planning and operations.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-11T00:52:12Z</published>
+    <arxiv:comment>Review Paper</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Fahmina Binte Ibrahim</name>
+    </author>
+    <author>
+      <name>Tanzim Hayat</name>
+    </author>
+    <author>
+      <name>Sadia Islam Ritu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.18648v1</id>
+    <title>Entropy-Regularized Static-Dynamic Routing of Multi-Atlas Riemannian Connectomes for Multisite RS-FMRI Classification</title>
+    <updated>2026-12-11T15:06:12Z</updated>
+    <link href="https://arxiv.org/abs/2612.18648v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.18648v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Static functional connectivity (FC) provides stable whole-scan representations, whereas dynamic FC captures transient network reconfiguration but is more sensitive to temporal scale and estimation variability. Yet current static--dynamic and multi-atlas approaches address these dimensions separately: they do not explicitly learn a subject- and atlas-specific branch preference between whole-scan and multiscale dynamic Riemannian representations. We propose RESDAR, a Riemannian Entropy-Regularized Static--Dynamic Adaptive Routing framework that maps shrinkage covariance states to fold-specific Log-Euclidean coordinates, initializes the dynamic encoder by masked multiscale self-supervision, and learns entropy-regularized routing before adaptive multi-atlas fusion. This formulation permits dynamic evidence to be used selectively across heterogeneous subjects and parcellations. Under five-fold site- and diagnosis-stratified evaluation, RESDAR achieves 72.08% accuracy and 77.44% AUC on ABIDE, and 69.52% accuracy and 75.35% AUC on REST-meta-MDD. Ablations support complementary contributions from pretraining, adaptive routing, and entropy regularization, while held-out analyses reveal cohort-dependent routing patterns and FDR-supported regional evidence.</summary>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-11T15:06:12Z</published>
+    <arxiv:comment>5 pages, 2 figures, conference</arxiv:comment>
+    <arxiv:primary_category term="eess.SP"/>
+    <author>
+      <name>Fuad Noman</name>
+    </author>
+    <author>
+      <name>Raphael C. -W. Phan</name>
+    </author>
+    <author>
+      <name>Hernando Ombao</name>
+    </author>
+    <author>
+      <name>Chee-Ming Ting</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.19616v1</id>
+    <title>LegoMPS: Transparent Multi-Tenant GPU Sharing with CUDA-Error Isolation and Elastic Resource Reallocation</title>
+    <updated>2026-12-12T03:56:07Z</updated>
+    <link href="https://arxiv.org/abs/2612.19616v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.19616v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Consolidating latency-sensitive (LS) inference alongside best-effort (BE) batch workloads on one GPU cuts infrastructure cost only if SM capacity adjusts to demand spikes within seconds and one tenant's CUDA faults never disrupt peers. Existing NVIDIA primitives force a binary trade-off: dynamic multiplexing places clients inside one shared failure domain, whereas spatial partitioning locks SM splits permanently.
+  This conflict arises because CUDA contexts couple resource ownership with execution fate. We present LegoMPS, a transparent GPU-sharing system built on split-context execution: each application preserves a private non-MPS host context for buffers and handles, while kernels execute inside replaceable executor contexts spanning pre-warmed SP-MPS tiers. Reallocating SMs becomes zero-copy user-space routing across tiers without GPU-kernel edits, needing at most a minimal (&lt;10 LOC) host SLO hook for burst-aware scheduling. To eliminate RPC overhead and per-tier code duplication, LegoMPS writes packets directly to exported executor queues, shares one globals heap beside a single read-only instruction buffer across tiers, and coordinates transitions via two-phase drains. To close escaping faults, LegoMPS applies load-time SASS sealing, separates DMA copy queues, extends nvidia-uvm across Open-Module GPUs, and pairs executors with raw-syscall guardians.
+  On A100, LegoMPS tracks native CUDA Graphs within 1% and runs eager PyTorch at 0.91-1.01x native (versus 1.28-3.57x forwarding over legacy-cuDNN native, up to 5.71x default native), holding code memory flat across tiers. Untuned dynamic routing sustains 95.7-98.5% burst SLO attainment, while live inference survives 18/18 faults and kills on each of A100, RTX 4500 Ada, and RTX 3090 with zero corrupted outputs.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-12T03:56:07Z</published>
+    <arxiv:comment>15 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Yongkang Zhang</name>
+    </author>
+    <author>
+      <name>Hongyi Lu</name>
+    </author>
+    <author>
+      <name>Fengwei Zhang</name>
+    </author>
+    <author>
+      <name>Xiaowen Chu</name>
+    </author>
+    <author>
+      <name>Shuai Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.21082v1</id>
+    <title>Whadro: Weather-Uncertainty-Aware, Hotel-Anchored Dynamic Route Optimization for One-Day Tourist Itineraries</title>
+    <updated>2026-12-13T19:15:40Z</updated>
+    <link href="https://arxiv.org/abs/2612.21082v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.21082v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study one-day itinerary planning as a time-dependent orienteering problem with time windows that starts and ends at the traveler's hotel, includes an optional mid-day hotel break that resets fatigue, and takes weather uncertainty from ensemble forecast scenarios. Attraction scores are discounted by a weather-sensitivity factor and aggregated as a convex mix of expected value and lower-tail CVaR. We solve the problem with an adaptive large neighborhood search (ALNS) that includes a joint "attraction plus break" insertion move, and we add event-triggered replanning with a plan-stability penalty. We expose the planner to LLM agents through a typed tool layer and an MCP server. On 180 synthetic instances (15-60 candidate attractions, three weather regimes) WHADRO improves the objective by 20.7% over an identical ALNS that ignores weather, by 28.6% over the same planner without the hotel break, and by 12.3% over a genetic algorithm at n=60, with paired Wilcoxon p &lt; 0.001. Against an exact solver on 6-10 attractions, ALNS is within 0.37% of the optimum on average (optimal on 130 of 150 instances). We also report negative findings: the weather-aware search operators and the CVaR term give no significant benefit over a mean-weather variant in our setting, and adaptive replanning reduces lateness (5.6 to 0.7 minutes) but not realized utility. All experiments use synthetic data; code and results are released for reproduction.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-13T19:15:40Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Santanam Wishal</name>
+    </author>
+    <author>
+      <name>Charlene Silver</name>
+    </author>
+  </entry>
+</feed>

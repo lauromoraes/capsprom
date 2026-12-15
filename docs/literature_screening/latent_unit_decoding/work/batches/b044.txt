@@ -1,0 +1,720 @@
+BATCH b044 -- 50 records: R02139 .. R02188
+
+### R02139 | 2022 | Journal article | Lang: n/a
+TI: Blockchain and homomorphic encryption based privacy-preserving model aggregation for medical images.
+AB: Medical healthcare centers are envisioned as a promising paradigm to handle the massive volume of data for COVID-19 patients using artificial
+    intelligence (AI). Traditionally, AI techniques require centralized data collection and training models within a single organization. This
+    practice can be considered a weakness as it leads to several privacy and security concerns related to raw data communication. To overcome this
+    weakness and secure raw data communication, we propose a blockchain-based federated learning framework that provides a solution for collaborative
+    data training. The proposed framework enables the coordination of multiple hospitals to train and share encrypted federated models while
+    preserving data privacy. Blockchain ledger technology provides decentralization of federated learning models without relying on a central server.
+    Moreover, the proposed homomorphic encryption scheme encrypts and decrypts the gradients of the model to preserve privacy. More precisely, the
+    proposed framework: (i) train the local model by a novel capsule network for segmentation and classification of COVID-19 images, (ii) furthermore,
+    we use the homomorphic encryption scheme to secure the local model that encrypts and decrypts the gradients, (iii) finally, the model is shared
+    over a decentralized platform through the proposed blockchain-based federated learning algorithm. The integration of blockchain and federated
+    learning leads to a new paradigm for medical image data sharing over the decentralized network. To validate our proposed model, we conducted
+    comprehensive experiments and the results demonstrate the superior performance of the proposed scheme.
+
+### R02140 | 2022 | Journal article | Lang: n/a
+TI: Artificial Intelligence Driven Biomedical Image Classification for Robust Rheumatoid Arthritis Classification.
+AB: Recently, artificial intelligence (AI) including machine learning (ML) and deep learning (DL) models has been commonly employed for the automated
+    disease diagnosis process. AI in biological and biomedical imaging is an emerging area and will be a future trend in the field. At the same time,
+    biomedical images can be used for the classification of Rheumatoid arthritis (RA) diseases. RA is an autoimmune illness that affects the
+    musculoskeletal system causing systemic, inflammatory and chronic effects. The disease frequently becomes progressive and decreases physical
+    function, causing articular damage, suffering, and fatigue. After a time, RA causes harm to the cartilage of the joints and bones, weakens the
+    tendons and joints, and finally causes joint destruction. Sensors (thermal infrared camera sensor, accelerometers and wearable sensors) are more
+    commonly employed to collect data for RA. This study develops an Automated Rheumatoid Arthritis Classification using an Arithmetic Optimization
+    Algorithm with Deep Learning (ARAC-AOADL) model. The goal of the presented ARAC-AOADL technique lies in the classification of health disorders
+    depending upon RA and orthopaedics. Primarily, the presented ARAC-AOADL technique pre-processes the input images by median filtering (MF)
+    technique. Then, the ARAC-AOADL technique uses AOA with an enhanced capsule network (ECN) model to produce feature vectors. For RA classification,
+    the ARAC-AOADL technique uses a multi-kernel extreme learning machine (MKELM) model. The experimental result analysis of the ARAC-AOADL technique
+    on a benchmark dataset reported a maximum accuracy of 98.57%. Therefore, the ARAC-AOADL technique can be employed for accurate and timely RA
+    classification.
+
+### R02141 | 2022 | Unpublished | Lang: n/a
+TI: EDLMPPI: Learning the Protein Language of Proteome-wide Protein-protein Binding Sites via Explainable Ensemble Deep Learning
+AB: Protein-protein interactions (PPIs) govern cellular pathways and processes, by significantly influencing the functional expression of proteins.
+    Therefore, accurate identification of protein-protein interaction binding sites has become a key step in the functional analysis of proteins. We
+    develop an ensemble deep learning model (EDLMPPI)-based protein-protein interaction site identification method. In particular, we propose to apply
+    a transformer structure-based dynamic word embedding model (ProtT5) to extract potential associations between protein primary structures,
+    capturing their functional and structural properties from readily available sequence data alone. After that, EDLMPPI is based on BiLSTM in order
+    to sufficiently learn the contextual associations between features and to preserve the contextual information through a capsule network to further
+    improve the generalization performance. To address the unbalanced dataset, we employ ensemble learning to train multiple models and then integrate
+    them to further enhance the performance of the algorithm. Evaluation results show that EDLMPPI can achieve the best results on all datasets.
+    Meanwhile, we compared EDLMPPI with other PPI site prediction models and observed that EDLMPPI outperformed the state-of-the-art models by nearly
+    10% in terms of average accuracy. In addition, the biological and interpretable analyses provide new insights into proteins binding site
+    identification and characterization mechanisms from different perspectives.
+
+### R02142 | 2023 | Journal article | Lang: n/a
+TI: Selenium nanoparticles coated bacterial polysaccharide with potent antimicrobial and anti-lung cancer activities.
+AB: Bacterial exopolysaccharides are homopolymeric or heteropolymeric polysaccharides with large molecular weights (10-1000 kDa). Exopolysaccharides'
+    functional uses and potential have revolutionized the industrial and medicinal industries. Hence, the aim of the present study was to optimize the
+    production of bacterial exopolysaccharide and apply it as a capping agent for selenium nanoparticles synthesis. Exopolysaccharide (EPS) producing
+    Lactic acid bacteria (LAB) were isolated from dairy products then biochemically characterized and assessed for their potential antimicrobial
+    effect. The most potent EPS producer was identified as Lactiplantibacillus plantarum strain A2 with accession number OP218384 using 16S rRNA
+    sequencing. Overall, FTIR data of the extracted EPS revealed similarity with amylopectin spectrum. <sup>1</sup>H NMR spectrum revealed an
+    α-anomeric configuration of the glycosidic linkage pattern in the polysaccharides while the <sup>13</sup>C NMR spectrum can also be separated into
+    two main portions, the anomeric carbons region (δ 98-102 ppm) and the non-anomeric carbons region (δ 60-81 ppm). Antimicrobial activity of the
+    produced EPS showed maximum activity against Staphylococcus aureus, MRSA, Enterobacter aerogenes, Klebsiella pneumoniae and Candida albicans
+    respectively. The EPS capsule layer surrounding the bacterial cells was detected by TEM study. Optimization of EPS production was evaluated using
+    Taguchi design, trial 23 reported the highest biomass yield and EPS output (6.5 and 27.12 g/L respectively) with 2.4 and 3.3 folds increase (from
+    the basal media) respectively. The optimized exopolysaccharide was used as a capping and stabilizing agent for selenium nanoparticles (EPS-SeNPs)
+    synthesis. Zeta potential, size and PDI of the synthesized nanoparticles were - 19.7 mV, 45-65 nm and 0.446 respectively with strong bactericidal
+    and fungicidal effect against the tested pathogens. Complete microbial growth eradication was recorded after 6, 8 and 10 h against Staphylococcus
+    aureus, Candida albicans and Klebsiella pneumoniae respectively. EPS-SeNPs showed a potent antioxidant effect reached 97.4% and anticancer effect
+    against A549 lung cancer cell line (IC<sub>50</sub> reached 5.324 µg/mL). EPS-SeNPs inhibited cancerous cell growth at S phase. Moreover,
+    molecular studies revealed the anti-apoptotic activity of Bcl2's was inhibited and Bax was activated. The present investigation successfully
+    synthesized selenium nanoparticles through bacterial EPS with significantly high antimicrobial and anticancer activity.
+
+### R02143 | 2018 | Journal article | Lang: n/a
+TI: Programmable optical transport of particles in knot circuits and networks.
+AB: A freestyle single-beam laser trap allows for multi-particle optical transport along arbitrary open or closed trajectories with independent
+    control of the all-optical confinement and propulsion forces exerted over the particles. Here, exploiting this manipulation tool, we propose and
+    experimentally demonstrate an optical dynamic routing technique to assist multi-particle transport in knot circuits and networks exhibiting
+    multiple crossing paths. This new functionality for optical transport enables the particle circulation in such complex systems handling traffic
+    jams and making possible particle separation/mixing in them. It is important for the development of programmable particle delivery and other
+    automated optical transport operations of interest in colloidal physics, optofluidics, biophysics, etc.
+
+### R02144 | 2020 | Journal article | Lang: n/a
+TI: Towards Robust and Accurate Detection of Abnormalities in Musculoskeletal Radiographs with a Multi-Network Model.
+AB: This study proposes a novel multi-network architecture consisting of a multi-scale convolution neural network (MSCNN) with fully connected graph
+    convolution network (GCN), named MSCNN-GCN, for the detection of musculoskeletal abnormalities via musculoskeletal radiographs. To obtain both
+    detailed and contextual information for a better description of the characteristics of the radiographs, the designed MSCNN contains three
+    subnetwork sequences (three different scales). It maintains high resolution in each sub-network, while fusing features with different resolutions.
+    A GCN structure was employed to demonstrate global structure information of the images. Furthermore, both the outputs of MSCNN and GCN were fused
+    through the concat of the two feature vectors from them, thus making the novel framework more discriminative. The effectiveness of this model was
+    verified by comparing the performance of radiologists and three popular CNN models (DenseNet169, CapsNet, and MSCNN) with three evaluation metrics
+    (Accuracy, F1 score, and Kappa score) using the MURA dataset (a large dataset of bone X-rays). Experimental results showed that the proposed
+    framework not only reached the highest accuracy, but also demonstrated top scores on both F1 metric and kappa metric. This indicates that the
+    proposed model achieves high accuracy and strong robustness in musculoskeletal radiographs, which presents strong potential for a feasible scheme
+    with intelligent medical cases.
+
+### R02145 | 2022 | Journal article | Lang: n/a
+TI: Early Prediction of Lung Cancers Using Deep Saliency Capsule and Pre-Trained Deep Learning Frameworks.
+AB: Lung cancer is the cellular fission of abnormal cells inside the lungs that leads to 72% of total deaths worldwide. Lung cancer are also
+    recognized to be one of the leading causes of mortality, with a chance of survival of only 19%. Tumors can be diagnosed using a variety of
+    procedures, including X-rays, CT scans, biopsies, and PET-CT scans. From the above techniques, Computer Tomography (CT) scan technique is
+    considered to be one of the most powerful tools for an early diagnosis of lung cancers. Recently, machine and deep learning algorithms have picked
+    up peak energy, and this aids in building a strong diagnosis and prediction system using CT scan images. But achieving the best performances in
+    diagnosis still remains on the darker side of the research. To solve this problem, this paper proposes novel saliency-based capsule networks for
+    better segmentation and employs the optimized pre-trained transfer learning for the better prediction of lung cancers from the input CT images.
+    The integration of capsule-based saliency segmentation leads to the reduction and eventually reduces the risk of computational complexity and
+    overfitting problem. Additionally, hyperparameters of pretrained networks are tuned by the whale optimization algorithm to improve the prediction
+    accuracy by sacrificing the complexity. The extensive experimentation carried out using the LUNA-16 and LIDC Lung Image datasets and various
+    performance metrics such as accuracy, precision, recall, specificity, and F1-score are evaluated and analyzed. Experimental results demonstrate
+    that the proposed framework has achieved the peak performance of 98.5% accuracy, 99.0% precision, 98.8% recall, and 99.1% F1-score and
+    outperformed the DenseNet, AlexNet, Resnets-50, Resnets-100, VGG-16, and Inception models.
+
+### R02146 | 2018 | Unpublished | Lang: n/a
+TI: scCapsNet: a deep learning classifier with the capability of interpretable feature extraction, applicable for single cell RNA data analysis
+AB: Recently deep learning methods have been applied to process biological data and greatly pushed the development of the biological research forward.
+    However, the interpretability of the deep learning methods still needs to improve. Here for the first time, we present scCapsNet, a totally
+    interpretable deep learning model adapted from CapsNet. The scCapsNet model retains the capsule parts of CapsNet but replaces the part of
+    convolutional neural networks with several parallel fully connected neural networks. We apply scCapsNet to scRNA-seq data. The results show that
+    scCapsNet performs well as a classifier and also that the parallel fully connected neural networks function like feature extractors as we
+    supposed. The scCapsNet model provides contribution of each extracted feature to the cell type recognition. Evidences show that some extracted
+    features are nearly orthogonal to each other. After training, through analysis of the internal weights of each neural network connected inputs and
+    primary capsule, and with the information about the contribution of each extracted feature to the cell type recognition, the scCapsNet model could
+    relate gene sets from inputs to cell types. The specific gene set is responsible for the identification of its corresponding cell types but does
+    not affect the recognition of other cell types by the model. Many well-studied cell type markers are in the gene set with corresponding cell type.
+    The internal weights of neural network for those well-studied cell type markers are different for different primary capsules. The internal weights
+    of neural network connected to a primary capsule could be viewed as an embedding for genes, convert genes to real value low dimensional vectors.
+    Furthermore, we mix the RNA expression data of two cells with different cell types and then use the scCapsNet model trained with non-mixed data to
+    predict the cell types in the mixed data. Our scCapsNet model could predict cell types in a cell mixture with high accuracy.
+
+### R02147 | 2022 | Journal article | Lang: n/a
+TI: i6mA-Caps: a CapsuleNet-based framework for identifying DNA N6-methyladenine sites.
+AB: <h4>Motivation</h4>DNA N6-methyladenine (6mA) has been demonstrated to have an essential function in epigenetic modification in eukaryotic species
+    in recent research. 6mA has been linked to various biological processes. It's critical to create a new algorithm that can rapidly and reliably
+    detect 6mA sites in genomes to investigate their biological roles. The identification of 6mA marks in the genome is the first and most important
+    step in understanding the underlying molecular processes, as well as their regulatory functions.<h4>Results</h4>In this article, we proposed a
+    novel computational tool called i6mA-Caps which CapsuleNet based a framework for identifying the DNA N6-methyladenine sites. The proposed
+    framework uses a single encoding scheme for numerical representation of the DNA sequence. The numerical data is then used by the set of
+    convolution layers to extract low-level features. These features are then used by the capsule network to extract intermediate-level and later
+    high-level features to classify the 6mA sites. The proposed network is evaluated on three datasets belonging to three genomes which are Rosaceae,
+    Rice and Arabidopsis thaliana. Proposed method has attained an accuracy of 96.71%, 94% and 86.83% for independent Rosaceae dataset, Rice dataset
+    and A.thaliana dataset respectively. The proposed framework has exhibited improved results when compared with the existing top-of-the-line
+    methods.<h4>Availability and implementation</h4>A user-friendly web-server is made available for the biological experts which can be accessed at:
+    http://nsclbio.jbnu.ac.kr/tools/i6mA-Caps/.<h4>Supplementary information</h4>Supplementary data are available at Bioinformatics online.
+
+### R02148 | 2022 | Journal article | Lang: n/a
+TI: The capsule of Bacillus anthracis protects it from the bactericidal activity of human defensins and other cationic antimicrobial peptides.
+AB: During infection, Bacillus anthracis bacilli encounter potent antimicrobial peptides (AMPs) such as defensins. We examined the role that B.
+    anthracis capsule plays in protecting bacilli from defensins and other cationic AMPs by comparing their effects on a fully virulent encapsulated
+    wild type (WT) strain and an isogenic capsule-deficient capA mutant strain. We identified several human defensins and non-human AMPs that were
+    capable of killing B. anthracis. The human alpha defensins 1-6 (HNP-1-4, HD-5-6), the human beta defensins 1-4 (HBD-1-4), and the non-human AMPs,
+    protegrin, gramicidin D, polymyxin B, nisin, and melittin were all capable of killing both encapsulated WT and non-encapsulated capA mutant B.
+    anthracis. However, non-encapsulated capA mutant bacilli were significantly more susceptible than encapsulated WT bacilli to killing by nearly all
+    of the AMPs tested. We demonstrated that purified capsule bound HBD-2, HBD-3, and HNP-1 in an electrophoretic mobility shift assay. Furthermore,
+    we determined that the capsule layer enveloping WT bacilli bound and trapped HBD-3, substantially reducing the amount reaching the cell wall. To
+    assess whether released capsule might also play a protective role, we pre-incubated HBD-2, HBD-3, or HNP-1 with purified capsule before their
+    addition to non-encapsulated capA mutant bacilli. We found that free capsule completely rescued the capA mutant bacilli from killing by HBD-2 and
+    -3 while killing by HNP-1 was reduced to the level observed with WT bacilli. Together, these results suggest an immune evasion mechanism by which
+    the capsule, both that enveloping the bacilli and released fragments, contributes to virulence by binding to and inhibiting the antimicrobial
+    activity of cationic AMPs.
+
+### R02149 | 2021 | Journal article | Lang: n/a
+TI: DRISTI: a hybrid deep neural network for diabetic retinopathy diagnosis.
+AB: Diabetic retinopathy (DR) is a significant reason for the global increase in visual loss. Studies show that timely treatment can significantly
+    bring down such incidents. Hence, it is essential to distinguish the stages and severity of DR to recommend needed medical attention. In this
+    view, this paper presents DRISTI (Diabetic Retinopathy classIfication by analySing reTinal Images), where a hybrid deep learning model composed of
+    VGG16 and capsule network is proposed, which yields statistically significant performance improvement over the state of the art. To validate our
+    claim, we have reported detailed experimental and ablation studies. We have also created an augmented dataset to increase the APTOS dataset's size
+    and check how robust the model is. The five-class training and validation accuracy for the expanded dataset is 99.21 %  and 75.50 %  . The
+    two-class training and validation accuracy on augmented APTOS is 99.96 %  and 97.05 %  . Extending the two-class model for the mixed dataset, we
+    get a training and validation accuracy of 99.92 %  and 91.43 %  , respectively. We have also performed cross-dataset and mixed dataset testing to
+    demonstrate the efficiency of DRISTI.
+
+### R02150 | 2018 | Journal article | Lang: n/a
+TI: Pose-Invariant Face Detection by Replacing Deep Neurons with Capsules for Thermal Imagery in Telemedicine.
+AB: The aim of this work was to examine the potential of thermal imaging as a cost-effective tool for convenient, nonintrusive remote monitoring of
+    elderly people in different possible head orientations, without imposing specific behavior on users, e.g., looking toward the camera. Illumination
+    and pose invariant head tracking is important for many medical applications as it can provide information, e.g., about vital signs, sensory
+    experiences, injuries, wellbeing. In the performed experiments, we investigated the influence of different modifications of images (rotation,
+    displacement of facial features, and displacement of facial quarters) on the prediction accuracy. Specifically, two models were tested on the set
+    of collected low-resolution thermal images: Inception V3 Convolutional Neural Network (CNN) and Hinton's Capsule Network. The preliminary results
+    confirm that the prediction ability of the model based on capsules can deal with different head orientations much better than CNN (for the 45°
+    head rotation Capsule Network achieved ~% accuracy while CNN only 9.5%).
+
+### R02151 | 2020 | Journal article | Lang: n/a
+TI: CapsCarcino: A novel sparse data deep learning tool for predicting carcinogens.
+AB: Determining chemical carcinogenicity in the early stages of drug discovery is fundamentally important to prevent the adverse effect of carcinogens
+    on human health. There has been a recent surge of interest in developing computational approaches to predict chemical carcinogenicity. However,
+    the predictive power of many existing approaches is limited, and there is plenty of room for improvement. Here, we develop a new deep learning
+    architecture, termed CapsCarcino, to distinguish between carcinogens and noncarcinogens. CapsCarcino is constructed based on a dynamic routing
+    algorithm that requires less data, extracts more comprehensive information, and does not require feature selection. We find that CapsCarcino
+    provides a significantly improved predictive and generalization ability over, and outperforms five other machine learning models. Specifically,
+    the best model of CapsCarcino achieves an accuracy of 85.0% on an external validation dataset. In addition, we discover that the enhanced
+    predictive capability of CapsCarcino over that of the other methods is robust and can be achieved using sparse datasets. Training on merely 20% of
+    the dataset, CapsCarcino performs comparably to the other methods based on the full training dataset. Further mechanism analysis indicates that
+    CapsCarcino could efficiently learn the characteristics of carcinogens even if structural alerts are insufficiently represented. The results
+    indicate that CapsCarcino should be helpful for carcinogen risk assessment.
+
+### R02152 | 2008 | Journal article | Lang: n/a
+TI: Interpenetrated nano-capsule networks based on the alkali metal assisted assembly of p-carboxylatocalix[4]arene-O-methyl ether.
+AB: Reaction of p-carboxylatocalix[4]arene-O-methyl ether with either rubidium or caesium hydroxide results in the formation of interpenetrated
+    nano-capsule networks with the calixarene in the 1,3-alternate conformation.
+
+### R02153 | 2023 | Journal article | Lang: n/a
+TI: Loss of a Branch Sugar in the Acinetobacter baumannii K3-Type Capsular Polysaccharide Due To Frameshifts in the <i>gtr6</i> Glycosyltransferase
+    Gene Leads To Susceptibility To Phage APK37.1.
+AB: The type of capsular polysaccharide (CPS) on the cell surface of Acinetobacter baumannii can determine the specificity of lytic bacteriophage
+    under consideration for therapeutic use. Here, we report the isolation of a phage on an extensively antibiotic resistant ST2 A. baumannii isolate
+    AB5001 that carries the KL3 CPS biosynthesis gene cluster predicting a K3-type CPS. As the phage did not infect isolates carrying KL3 or KL22 and
+    known to produce K3 CPS, the structure of the CPS isolated from A. baumannii AB5001 was determined. AB5001 produced a variant CPS form, K3-v1,
+    that lacks the β-d-Glс<i>p</i>NAc side chain attached to the d-Gal<i>p</i> residue in the K3 structure. Inspection of the KL3 sequence in the
+    genomes of AB5001 and other phage-susceptible isolates with a KL3 locus revealed single-base deletions in <i>gtr6</i>, causing loss of the Gtr6
+    glycosyltransferase that adds the missing d-Glс<i>p</i>NAc side chain to the K3 CPS. Hence, the presence of this sugar profoundly restricts the
+    ability of the phage to digest the CPS. The 41-kb linear double-stranded DNA (dsDNA) phage genome was identical to the genome of a phage isolated
+    on a K37-producing isolate and thus was named APK37.1. APK37.1 also infected isolates carrying KL116. Consistent with this, K3-v1 resembles the
+    K37 and K116 structures. APK37.1 is a <i>Friunavirus</i> belonging to the <i>Autographiviridae</i> family. The phage-encoded tail spike
+    depolymerase DpoAPK37.1 was not closely related to Dpo encoded by other sequenced <i>Friunaviruses</i>, including APK37 and APK116.
+    <b>IMPORTANCE</b> Lytic bacteriophage have potential for the treatment of otherwise untreatable extensively antibiotic-resistant bacteria. For
+    Acinetobacter baumannii, most phage exhibit specificity for the type of capsular polysaccharide (CPS) produced on the cell surface. However,
+    resistance can arise via mutations in CPS genes that abolish this phage receptor. Here, we show that single-base deletions in a CPS gene result in
+    alteration of the final structure rather than deletion of the capsule layer and hence affect the ability of a newly reported podophage to infect
+    strains producing the K3 CPS.
+
+### R02154 | 2017 | Journal article | Lang: n/a
+TI: Age-dependent arthrosonographic reference values of the hip joint in healthy children and adolescents - a cross-sectional multicenter ultrasound
+    study.
+AB: <h4>Background</h4>Musculoskeletal US is a noninvasive imaging method for diagnosing and monitoring inflammatory rheumatic
+    diseases.<h4>Objectives</h4>To develop age- and gender-related arthrosonographic reference intervals for the hip joint of healthy children and
+    adolescents.<h4>Materials and methods</h4>In a cross-sectional US study, we examined both hip joints of 445 children and adolescents with an age
+    range of 1 year to 18 years. We measured the distance between the bone surface and the outer margin of the joint capsule to define the
+    bone-capsule distance, the joint capsule and cartilage thickness, and the capsule layer thickness. Reference values were calculated. The shape of
+    the joint capsule and bone-capsule junction zone were analyzed qualitatively. An intraobserver analysis was performed.<h4>Results</h4>Bone-capsule
+    distance, capsule thickness and the anterior capsule layer increase with age. In contrast, joint cartilage decreases. The posterior capsule layer
+    exhibited constant thickness across all age groups. The difference between both body sides and gender was collectively less than 0.5 mm. The
+    intraobserver variations were within the calculated reference intervals. The insertion of the capsule to the bone was mostly a peaked one. The
+    capsule shape had a convex or straight configuration in a neutral position and a concave position during outward rotation. The intraobserver
+    analysis revealed good to very good concordance.<h4>Conclusion</h4>We propose age- and gender-related reference intervals for the bone-capsule
+    distance, joint capsule and cartilage thickness of the hip.
+
+### R02155 | 2008 | Journal article | Lang: n/a
+TI: Formulation of sustained-release verapamil HCl and diltiazem HCl semisolid matrix capsules.
+AB: Semisolid matrix capsule formulations of verapamil HCl and diltiazem HCl prepared by hot-melt capsule filling are an especially appealing and
+    simple way to make sustained-release formulations. Semisolid matrices of Gelucire 50/13 and stearic acid combination eroded and disintegrated at
+    various rates, depending on the combination of waxes, and drug release rates were dependent on storage time (2.5 years) and temperature. Semisolid
+    matrices of combinations of only Gelucire 50/13 and cetyl alcohol eroded at a rate much less than combinations of Gelucire 50/13 and stearic acid.
+    The drug release mechanism from Gelucire 50/13: stearic acid matrices involved diffusion and erosion, whereas Gelucire 50/13 and cetyl alcohol
+    matrices exhibited a diffusion mechanism only. A combination of Gelucire 50/13 with cetyl alcohol is more effective than stearic acid in
+    appropriately extending verapamil HCl release from semisolid matrix capsules. The semisolid matrix formulations studied are sensitive to
+    dissolution stirring speeds.
+
+### R02156 | 2019 | Journal article | Lang: n/a
+TI: Energy Efficient Routing Algorithm with Mobile Sink Support for Wireless Sensor Networks.
+AB: Recently, wireless sensor network (WSN) has drawn wide attention. It can be viewed as a network with lots of sensors that are autonomously
+    organized and cooperate with each other to collect, process, and transmit data around targets to some remote administrative center. As such,
+    sensors may be deployed in harsh environments where it is impossible for battery replacement. Therefore, energy efficient routing is crucial for
+    applications that introduce WSNs. In this paper, we present an energy efficient routing schema combined with clustering and sink mobility
+    technology. We first divide the whole sensor field into sectors and each sector elects a Cluster Head (CH) by calculating its members' weight.
+    Member nodes calculate energy consumption of different routing paths to choose the optimal scenario. Then CHs are connected into a chain using the
+    greedy algorithm for intercluster communication. Simulation results prove the presented schema outperforms some similar work such as Cluster-Chain
+    Mobile Agent Routing (CCMAR) and Energy-efficient Cluster-based Dynamic Routing Algorithm (ECDRA). Additionally, we explore the influence of
+    different network parameters on the performance of the network and further enhance its performance.
+
+### R02157 | 2020 | Journal article | Lang: n/a
+TI: Absence of lymphatic vessels in non-functioning bleb capsules of glaucoma drainage devices.
+AB: <h4>Purpose</h4>To evaluate the presence and appearance of blood and lymphatic vessels in non-functioning bleb capsules of glaucoma drainage
+    devices (GDD).<h4>Materials and methods</h4>Non-functioning (n=14) GDD-bleb capsules of 12 patients were analyzed by immunohistochemistry for
+    blood vessels (CD31, vascular endothelium), lymphatic vessels (lymphatic vessel endothelial hyaluronan receptor-1 [LYVE-1] and podoplanin) and
+    macrophages (CD68).<h4>Results</h4>CD31+++ blood vessels and CD68+ macrophages were detected in the outer layer of all specimens. LYVE-1
+    immunoreactivity was registered in single non-endothelial cells in 8 out of 14 (57%) bleb capsule specimens. Podoplanin-immunoreactivity was
+    detected in all cases, located in cells and profiles of the collagen tissue network of the outer and/or the inner capsule layer. However, a
+    colocalization of LYVE-1 and podoplanin as evidence for lymphatic vessels was not detected.<h4>Conclusions</h4>We demonstrate the presence of
+    blood-vessels but absence of lymphatic vessels in non-functioning bleb capsules after GDD-implantation. While the absence of lymphatic vessels
+    might indicate a possible reason for drainage device failure, this needs to be confirmed in upcoming studies, including animal experiments.
+
+### R02158 | 2021 | Journal article | Lang: n/a
+TI: When size matters: the first comprehensive anatomical study of a species of "Condylocardiidae", an extremely miniaturized bivalve.
+AB: 'Miniaturization' is a widespread phenomenon among the Metazoa. In the molluscan class Bivalvia, records of miniaturization are numerous. Among
+    the Archiheterodonta, <i>Warrana besnardi</i> (Klappenbach, 1963) has attracted attention for its tiny size, which does not exceed 1.5 mm in shell
+    length, and because it belongs to a group with limited anatomical information and often-debated status, the "Condylocardiidae" (which recent
+    molecular studies place deeply nested within the family Carditidae). All species of <i>Warrana</i> Laseron, 1953 are small-bodied, and so
+    miniaturization presumably occurred from a large-bodied ancestor within the Carditidae <i><i>sensu</i> lato</i>. South American <i>W. besnardi</i>
+    is here studied in detail. Its small size and the enlargement of the anterodorsal region during growth, reflects (and likely led) to infaunal
+    habit, living as a burrowing bivalve that passively feeds on deposit particles entering the pallial cavity anteriorly. Mantle glands, previously
+    reported as a common feature of other archiheterodonts, are missing in <i>W. besnardi</i>, but spongiform tissue in the antero-ventral portion of
+    the mantle lobes presumably represents a blood sinus that might compensate for the great reduction of the ctenidia. Lecithotrophy is reported,
+    with yolky oocytes bearing a thick non-cellular capsule layer; brooding was not observed, and it is here hypothesized that the extreme
+    miniaturization, with the great reduction of ctenidia, is responsible for a shift in the reproductive mode of condylocardiids, contrasting with
+    the commonly reported ovoviviparity of the carditids.
+
+### R02159 | 2022 | Journal article | Lang: n/a
+TI: Postoperative Cognitive Behavioral Intervention in Patients with Coronary Heart Disease Based on the Effect of Nursing Process Reengineering.
+AB: With the development of society and economy, patients with coronary heart disease increasingly hope to receive more humanized services after
+    surgery, and the reengineering of the nursing process is precisely based on humanized management. In order to create a nursing intervention that
+    helps in boosting total nursing gains and lowering disasters, the primary element of the nursing business process reengineering is to reintegrate
+    or condense the creative work flow that was fragmented by specialization into a whole job. The "patient" is positioned in the center of nursing
+    process reengineering, with service quality as the main guiding principle. It follows the management principles of continuous regulation and
+    innovation, and cultivates and promotes the development of the nursing field from the perspective of "sublation." In the method part, this article
+    introduces and supplements related information on nursing process reengineering, coronary heart disease, and postoperative cognitive behavioral
+    intervention. Algorithmically, this paper proposes 3D RPN structure, loss function, capsule network, and improved activation function algorithm
+    for coronary heart disease region extraction. In the part of experiment and results, this article collects general data of patients and compares
+    memory ability, grades of self-management behaviors of patients treated with coronary heart disease, scores of quality control standards before
+    and after nursing process reengineering, scores of patients' mental state, and comparison of postoperative physical indicators. According to the
+    test results, the test group's diastolic and systolic blood pressure declined by more than 20, their total cholesterol dropped from 6.23 to 5.28,
+    and their triglyceride levels dropped from 1.82 to 1.39 after the stent was implanted. Triglycerides reduced from 1.82 to 1.39, and total
+    cholesterol dropped from 6.15 to 5.98. It indicates postoperative memory in patients with coronary heart disease. Abilities, including
+    recognition, number, touch memory, and associative memory, decline significantly, but it can be improved after receiving the nursing process
+    reengineering. It can be seen that nursing process reengineering can play a positive role in the postoperative cognitive behavior of patients with
+    coronary heart disease.
+
+### R02160 | 2015 | Journal article | Lang: n/a
+TI: Dynamic routing of task-relevant signals for decision making in dorsolateral prefrontal cortex.
+AB: Neurons in the dorsolateral prefrontal cortex (DLPFC) encode a diverse array of sensory and mnemonic signals, but little is known about how this
+    information is dynamically routed during decision making. We analyzed the neuronal activity in the DLPFC of monkeys performing a probabilistic
+    reversal task where information about the probability and magnitude of reward was provided by the target color and numerical cues, respectively.
+    The location of the target of a given color was randomized across trials and therefore was not relevant for subsequent choices. DLPFC neurons
+    encoded signals related to both task-relevant and irrelevant features, but only task-relevant mnemonic signals were encoded congruently with
+    choice signals. Furthermore, only the task-relevant signals related to previous events were more robustly encoded following rewarded outcomes.
+    Thus, multiple types of neural signals are flexibly routed in the DLPFC so as to favor actions that maximize reward.
+
+### R02161 | 2020 | Journal article | Lang: n/a
+TI: Toward high degree flexible routing in collision-free FMSs through automated guided vehicles' dynamic strategy: A simulation metamodel.
+AB: The present study proposes a simulation-based model of high degree flexible routing to prevent collisions and deadlocks in flexible manufacturing
+    systems (FMSs). High degree flexible routing concurrently involves classical routing strategies (specifies the destination and static/dynamic
+    routing between origin and destination) with routing flexibility (considers alternatives to select as destination). A new approach named
+    Tandem-Queue-Link with a look-ahead (TQL-A) is proposed in which the look-ahead mechanism supports deadlock prevention. The TQL-A performs a
+    collision-free status for automated guided vehicles (AGVs) routing with flexible dynamic strategy. The main contribution of the present study is
+    to implement the routing flexible levels (RFLs) by dynamic flexible routing (DFR) as a high degree flexible routing strategy. The most efficient
+    parameters of this highly complex FMS are designed using a multi-objective nonlinear programming model extracted from simulation metamodels based
+    on different hypotheses. Results support some of the considered hypotheses and show the complicated relationship between different values of FMS
+    design parameters and different levels of routing flexibility. Metamodel validity through a typical case study defines that the higher values of
+    velocity and acceleration/deceleration can compensate the level of routing flexibility but other parameters that are influenced by the active
+    parameter (i.e. those related to loading/unloading time) have not any sensible influence on the output.
+
+### R02162 | 2019 | Journal article | Lang: n/a
+TI: Runtime Network Routing for Efficient Image Classification.
+AB: In this paper, we propose a generic Runtime Network Routing (RNR) framework for efficient image classification, which selects an optimal path
+    inside the network. Unlike existing static neural network acceleration methods, our method preserves the full ability of the original large
+    network and conducts dynamic routing at runtime according to the input image and current feature maps. The routing is performed in a bottom-up,
+    layer-by-layer manner, where we model it as a Markov decision process and use reinforcement learning for training. The agent determines the
+    estimated reward of each sub-path and conducts routing conditioned on different samples, where a faster path is taken when the image is easier for
+    the task. Since the ability of network is fully preserved, the balance point is easily adjustable according to the available resources. We test
+    our method on both multi-path residual networks and incremental convolutional channel pruning, and show that RNR consistently outperforms static
+    methods at the same computation complexity on both the CIFAR and ImageNet datasets. Our method can also be applied to off-the-shelf neural network
+    structures and easily extended to other application scenarios.
+
+### R02163 | 2020 | Unpublished | Lang: n/a
+TI: scCapsNet-mask: an automatic version of scCapsNet
+AB: <h4>Summary</h4>  Recently we developed scCapsNet, an interpretable deep learning cell type classifier for single cell RNA sequencing data, based
+    on capsule network. However, the running process of scCapsNet is not fully automatic, in which a manual intervention is required for getting the
+    final results. Here we present scCapsNet-mask, an updated version of scCapsNet that utilizes a mask to fully automate the running process of
+    scCapsNet. scCapsNet-mask could constrain the internal parameter coupling coefficients and result in a one to one correspondence between the
+    primary capsule and type capsule. Based on those bijective mapping between primary capsule and type capsule, the model could automatically extract
+    the cell type related genes according to weight matrix connecting input and primary capsule, without a need for manual inspection of the
+    relationship between primary capsules and type capsules. The scCapsNet-mask is evaluated on two single cell RNA sequence datasets. The results
+    show that scCapsNet-mask not only retains the merits of the original scCapsNet with high classification accuracy and high interpretability, but
+    also has the virtue of automatic processing.
+
+### R02164 | 2023 | Journal article | Lang: n/a
+TI: A topic-based hierarchical publish/subscribe messaging middleware for COVID-19 detection in X-ray image and its metadata.
+AB: Putting real-time medical data processing applications into practice comes with some challenges such as scalability and performance. Processing
+    medical images from different collaborators is an example of such applications, in which chest X-ray data are processed to extract knowledge. It
+    is not easy to process data and get the required information in real time using central processing techniques when data get very large in size. In
+    this paper, real-time data are filtered and forwarded to the right processing node by using the proposed topic-based hierarchical
+    publish/subscribe messaging middleware in the distributed scalable network of collaborating computation nodes instead of classical approaches of
+    centralized computation. This enables processing streaming medical data in near real time and makes a warning system possible. End users have the
+    capability of filtering/searching. The returned search results can be images (COVID-19 or non-COVID-19) and their meta-data are gender and age.
+    Here, COVID-19 is detected using a novel capsule network-based model from chest X-ray images. This middleware allows for a smaller search space as
+    well as shorter times for obtaining search results.
+
+### R02165 | 2018 | Journal article | Lang: n/a
+TI: High frequency neurons determine effective connectivity in neuronal networks.
+AB: The emergence of flexible information channels in brain networks is a fundamental question in neuroscience. Understanding the mechanisms of
+    dynamic routing of information would have far-reaching implications in a number of disciplines ranging from biology and medicine to information
+    technologies and engineering. In this work, we show that the presence of a node firing at a higher frequency in a network with local connections,
+    leads to reliable transmission of signals and establishes a preferential direction of information flow. Thus, by raising the firing rate a low
+    degree node can behave as a functional hub, spreading its activity patterns polysynaptically in the network. Therefore, in an otherwise
+    homogeneous and undirected network, firing rate is a tunable parameter that introduces directionality and enhances the reliability of signal
+    transmission. The intrinsic firing rate across neuronal populations may thus determine preferred routes for signal transmission that can be easily
+    controlled by changing the firing rate in specific nodes. We show that the results are generic and the same mechanism works in the networks with
+    more complex topology.
+
+### R02166 | 2019 | Journal article | Lang: n/a
+TI: Unraveling the Structure of the Mycobacterial Envelope.
+AB: The mycobacterial cell envelope consists of a typical plasma membrane of lipid and protein surrounded by a complex cell wall composed of
+    carbohydrate and lipid. In pathogenic species, such as <i>Mycobacterium tuberculosis</i>, an outermost "capsule" layer surrounds the cell wall.
+    This wall embraces a fundamental, covalently linked "cell-wall skeleton" composed of peptidoglycan, solidly attached to arabinogalactan, whose
+    penta-saccharide termini are esterified by very-long-chain fatty acids (mycolic acids). These fatty acids form the inner leaflet of an outer
+    membrane, called the mycomembrane, whose outer leaflet consists of a great variety of non-covalently linked lipids and glycolipids. The thickness
+    of the mycomembrane, which is similar to that of the plasma membrane, is surprising in view of the length of mycoloyl residues, suggesting
+    dedicated conformations of these fatty acids. Finally, a periplasmic space also exists in mycobacteria, between the plasma membrane and the
+    peptidoglycan. This article provides a comprehensive overview of this biologically important and structurally unique mycobacterial cell
+    compartment.
+
+### R02167 | 2022 | Journal article | Lang: n/a
+TI: Polyproline Peptide Aggregation with Klebsiella pneumoniae Extracellular Polysaccharides Exposes Biofilm Associated Bacteria.
+AB: Klebsiella pneumoniae produces a thick capsule layer composed of extracellular polysaccharides protecting the bacterial cells from clearance by
+    innate host immunity during infection. Here we characterize the interactions of a structurally diverse set of host defense peptides with K.
+    pneumoniae extracellular polysaccharides. Remarkably, we found that all host defense peptides were active against a diverse set of K. pneumoniae
+    strains, including hypermucoviscous strains with extensive capsule production, and aggregated with extracted capsule. Interestingly, the
+    polyproline peptide bac7 (1-35), was the most potent antimicrobial and induced the most capsule aggregation. In addition to capsule aggregation,
+    we found that bac7 (1-35) could also disrupt pre-formed hypermucoviscous K. pneumoniae biofilm. Further analysis using scanning electron
+    microscopy revealed the biofilm matrix of a hypermucoviscous strain is removed by bac7 (1-35) exposing associated bacterial cells. This is the
+    first description of a host defense peptide interacting with capsular and biofilm extracellular polysaccharides to expose cells from a K.
+    pneumoniae biofilm matrix and suggests that features of polyproline peptides may be uniquely suited for extracellular polysaccharide interactions.
+    <b>IMPORTANCE</b> Klebsiella pneumoniae bacterial infections are a major threat to human health as mortality rates are steadily on the rise. A
+    defining characteristic of K. pneumoniae is the robust polysaccharide capsule that aids in resistance to the human immune system. We have
+    previously discovered that a synthetic peptide could aggregate with capsule polysaccharides and disrupt the capsule of K. pneumoniae. Here we
+    describe that host defense peptides also aggregate with capsule produced from hypermucoviscous K. pneumoniae, revealing this mechanism is shared
+    by natural peptides. We found the polyproline peptide bac7 (1-35) had the greatest antimicrobial activity and caused the most capsule aggregation.
+    Interestingly, bac7 (1-35) also removed the biofilm matrix of hypermucoviscous K. pneumoniae exposing the associated bacterial cells. This is the
+    first description of a polyproline peptide interacting with capsular and biofilm polysaccharides to expose cells from a K. pneumoniae biofilm
+    matrix.
+
+### R02168 | 2021 | Journal article | Lang: n/a
+TI: Complexity Assessment of Chronic Pain in Elderly Knee Osteoarthritis Based on Neuroimaging Recognition Techniques.
+AB: The chronic pain of knee osteoarthritis in the elderly is investigated in detail in this paper, as well as the complexity of chronic pain
+    utilising neuroimaging recognition techniques. Chronic pain in knee osteoarthritis (KOA) has a major effect on patients' quality of life and
+    functional activities; therefore, understanding the causes of KOA pain and the analgesic advantages of different therapies is important. In recent
+    years, neuroimaging techniques have become increasingly important in basic and clinical pain research. Thanks to the application and development
+    of neuroimaging techniques in the study of chronic pain in KOA, researchers have found that chronic pain in KOA contains both injury-receptive and
+    neuropathic pain components. The neuropathic pain mechanism that causes KOA pain is complicated, and it may be produced by peripheral or central
+    sensitization, but it has not gotten enough attention in clinical practice, and there is no agreement on how to treat combination neuropathic pain
+    KOA. As a result, using neuroimaging techniques such as magnetic resonance imaging (MRI), electroencephalography (EEG), magnetoencephalography
+    (MEG), and near-infrared spectroscopy (NIRS), this review examines the changes in brain pathophysiology-related regions caused by KOA pain,
+    compares the latest results in pain assessment and prediction, and clarifies the central brain analgesic mechanistic. The capsule network model is
+    introduced in this paper from the perspective of deep learning network structure to construct an information-complete and reversible image
+    low-level feature bridge using isotropic representation, predict the corresponding capsule features from MRI voxel responses, and then, complete
+    the accurate reconstruction of simple images using inverse transformation. The proposed model improves the structural similarity index by about
+    10%, improves the reconstruction performance of low-level feature content in simple images by about 10%, and achieves feature interpretation and
+    analysis of low-level visual cortical fMRI voxels by visualising capsule features, according to the experimental results.
+
+### R02169 | 2018 | Journal article | Lang: n/a
+TI: The Histological Composition of Capsular Contracture Focussed on the Inner Layer of the Capsule: An Intra-Donor Baker-I Versus Baker-IV
+    Comparison.
+AB: <h4>Background</h4>Capsular contracture remains one of the major complications after breast implantation surgery. The extent of capsular
+    contraction is scored using the Baker scale. The aim of this study was to compare intra-individual Baker-I with Baker-IV capsules, and in
+    particular the prevalence and histological properties of the inner capsule layer.<h4>Methods</h4>Twenty capsules from ten patients were included
+    after bilateral explantation surgery due to unilateral capsular contracture (Baker-IV) after cosmetic augmentation with textured implants. All
+    capsules underwent (immune-)histochemical analysis: haematoxylin-eosin (morphology), CD68 (macrophages), cytokeratin (epithelial cells) and
+    vimentin (fibroblasts), and were visually scored for cell density and the presence of an inner layer and measured for
+    thickness.<h4>Results</h4>Baker-IV (n = 10) capsules were significantly thicker compared to Baker-I (n = 10) capsules (P = 0.004). An inner layer
+    was present in 8 Baker-I capsules. All Baker-I capsules were vimentin and CD68-positive and cytokeratin-negative. Positive vimentin was seen
+    throughout the inner layer, and CD-68 staining was observed adjacent to the intermediate capsule layer. In contrast, only 2 Baker-IV capsules had
+    an inner layer, of which only 1 showed the same profile as Baker-I capsules (P = 0.016). No cytokeratin positivity was seen in any capsule. In
+    Baker-IV capsules, outer layers showed more positivity for both vimentin and CD68.<h4>Conclusion</h4>The inner layer is morphologically consistent
+    with synovial metaplasia and is more prevalent in healthy, uncontracted Baker-I capsules. This inverse relation between the presence of the inner
+    layer and higher Baker classification or pathological contracture could indicate a protective role of the inner layer against capsular contracture
+    formation.<h4>Level of evidence iii</h4>This journal requires that authors assign a level of evidence to each article. For a full description of
+    these Evidence-Based Medicine ratings, please refer to the Table of Contents or the online Instructions to Authors www.springer.com/00266 .
+
+### R02170 | 2018 | Journal article | Lang: n/a
+TI: Dynamic rerouting of a fleet of vehicles in agricultural operations through a Dynamic Multiple Depot Vehicle Routing Problem representation
+AB: Agricultural field work within even a single field is a dynamic, complex process, and farm managers are often forced to deviate from their initial
+    plans for working a field as work proceeds. Unexpected field conditions or machinery management challenges can require reallocation and
+    rescheduling of the paths that create the in-field route for each vehicle. The goal of this project was to develop a method for applying the
+    Vehicle Routing Problem (VRP) that enables dynamic recalculation of the routes. To that end, a combination of Dynamic VRP and Multi-Depot VRP was
+    employed to represent the state of field, available vehicles in the fleet working the field, and the current progress of the field work. This
+    dynamic routing method was then tested in simulations of various common scenarios that would often require rerouting of vehicles. The results
+    revealed the impact of the new routes is dependent on the specifics of the event that necessitated the rerouting. When a vehicle was added to the
+    fleet working the field, the updating procedure was able to use that vehicle to reduce completion times. When vehicles operate at unexpectedly
+    fast or slow rates, recalculating the routes can improve field work parameters, but only if the change in work rates caused a significant
+    deviation in field work progress. The procedure handled increases in the area coverage with most field work parameters varying only slightly from
+    initial levels. This work illustrated the possibility to update field routes for a fleet of vehicles during field operations.
+
+### R02171 | 2019 | Journal article | Lang: n/a
+TI: Protein model quality assessment using 3D oriented convolutional neural networks.
+AB: <h4>Motivation</h4>Protein model quality assessment (QA) is a crucial and yet open problem in structural bioinformatics. The current best methods
+    for single-model QA typically combine results from different approaches, each based on different input features constructed by experts in the
+    field. Then, the prediction model is trained using a machine-learning algorithm. Recently, with the development of convolutional neural networks
+    (CNN), the training paradigm has changed. In computer vision, the expert-developed features have been significantly overpassed by automatically
+    trained convolutional filters. This motivated us to apply a three-dimensional (3D) CNN to the problem of protein model QA.<h4>Results</h4>We
+    developed Ornate (Oriented Routed Neural network with Automatic Typing)-a novel method for single-model QA. Ornate is a residue-wise scoring
+    function that takes as input 3D density maps. It predicts the local (residue-wise) and the global model quality through a deep 3D CNN.
+    Specifically, Ornate aligns the input density map, corresponding to each residue and its neighborhood, with the backbone topology of this residue.
+    This circumvents the problem of ambiguous orientations of the initial models. Also, Ornate includes automatic identification of atom types and
+    dynamic routing of the data in the network. Established benchmarks (CASP 11 and CASP 12) demonstrate the state-of-the-art performance of our
+    approach among single-model QA methods.<h4>Availability and implementation</h4>The method is available at
+    https://team.inria.fr/nano-d/software/Ornate/. It consists of a C++ executable that transforms molecular structures into volumetric density maps,
+    and a Python code based on the TensorFlow framework for applying the Ornate model to these maps.<h4>Supplementary information</h4>Supplementary
+    data are available at Bioinformatics online.
+
+### R02172 | 2019 | Journal article | Lang: n/a
+TI: Prenatal prediction of survival in congenital diaphragmatic hernia: An audit of postnatal outcomes.
+AB: <h4>Purpose</h4>Effective antenatal counseling in congenital diaphragmatic hernia (CDH) relies on proper measurement of prognostic indices. This
+    quality initiative audited the accuracy of prenatal imaging with postnatal outcomes at two tertiary pediatric referral
+    centers.<h4>Methods</h4>Prenatal lung-head ratio (LHR) and total fetal lung volume (TFLV) for CDH patients treated between 2006 and 2017 were
+    retrieved. Study inclusion required at least one LHR or TFLV measurement between 24 and 32 weeks gestational age. Postnatal outcomes [mortality,
+    extracorporeal life support (ECLS) need, patch repair, persistent pulmonary hypertension, oxygen requirement at 28 days] were abstracted from the
+    Canadian Pediatric Surgery Network (CAPSNet) database and local chart review. Univariate and descriptive analyses were
+    conducted.<h4>Results</h4>Eighty-two of 121 eligible CDH patients (68%) were included. Overall mortality, ECLS rates, and patch repair were 33%,
+    12.5%, and 45%, respectively. Lower LHR values correlated with increased rates of each outcome and persisted despite multiple measurements. Values
+    obtained were higher than those in published schemata. LHR values >45% were most associated with survival, avoidance of ECLS, and primary repair.
+    TFLV values only correlated with mortality and patch repair.<h4>Conclusions</h4>This audit confirms that LHR and TFLV values predict CDH outcomes.
+    However, absolute values obtained require careful interpretation and internal review.<h4>Level of evidence</h4>IV.
+
+### R02173 | 2020 | Journal article | Lang: n/a
+TI: A Tenon's capsule/bulbar conjunctiva interface biomimetic to model fibrosis and local drug delivery.
+AB: Glaucoma filtration surgery is one of the most effective methods for lowering intraocular pressure in glaucoma. The surgery efficiently reduces
+    intra-ocular pressure but the most common cause of failure is scarring at the incision site. This occurs in the conjunctiva/Tenon's capsule layer
+    overlying the scleral coat of the eye. Currently used antimetabolite treatments to prevent post-surgical scarring are non-selective and are
+    associated with potentially blinding side effects. Developing new treatments to target scarring requires both a better understanding of wound
+    healing and scarring in the conjunctiva, and new means of delivering anti-scarring drugs locally and sustainably. By combining plastic compression
+    of collagen gels with a soft collagen-based layer, we have developed a physiologically relevant model of the sub-epithelial bulbar
+    conjunctiva/Tenon's capsule interface, which allows a more holistic approach to the understanding of subconjunctival tissue behaviour and local
+    drug delivery. The biomimetic tissue hosts both primary human conjunctival fibroblasts and an immune component in the form of macrophages,
+    morphologically and structurally mimicking the mechanical proprieties and contraction kinetics of ex vivo porcine conjunctiva. We show that our
+    model is suitable for the screening of drugs targeting scarring and/or inflammation, and amenable to the study of local drug delivery devices that
+    can be inserted in between the two layers of the biomimetic. We propose that this multicellular-bilayer engineered tissue will be useful to study
+    complex biological aspects of scarring and fibrosis, including the role of inflammation, with potentially significant implications for the
+    management of scarring following glaucoma filtration surgery and other anterior ocular segment scarring conditions. Crucially, it uniquely allows
+    the evaluation of new means of local drug delivery within a physiologically relevant tissue mimetic, mimicking intraoperative drug delivery in
+    vivo.
+
+### R02174 | 2018 | Unpublished | Lang: n/a
+TI: Protein model quality assessment using 3D oriented convolutional neural networks
+AB: Protein model quality assessment (QA) is a crucial and yet open problem in structural bioinformatics. The current best methods for single-model QA
+    typically combine results from different approaches, each based on different input features constructed by experts in the field. Then, the
+    prediction model is trained using a machine-learning algorithm. Recently, with the development of convolutional neural networks (CNN), the
+    training paradigm has changed. In computer vision, the expert-developed features have been significantly overpassed by automatically trained
+    convolutional filters. This motivated us to apply a three-dimensional (3D) CNN to the problem of protein model QA. We developed a novel method for
+    single-model QA called Ornate. Ornate (Oriented Routed Neural network with Automatic Typing) is a residue-wise scoring function that takes as
+    input 3D density maps. It predicts the local (residue-wise) and the global model quality through a deep 3D CNN. Specifically, Ornate aligns the
+    input density map, corresponding to each residue and its neighborhood, with the backbone topology of this residue. This circumvents the problem of
+    ambiguous orientations of the initial models. Also, Ornate includes automatic identification of atom types and dynamic routing of the data in the
+    network. Established benchmarks (CASP 11 and CASP 12) demonstrate the state-of-the-art performance of our approach among singlemodel QA methods.
+    The method is available at  https://team.inria.fr/nanod/software/Ornate/ . It consists of a C++ executable that transforms molecular structures
+    into volumetric density maps, and a Python code based on the TensorFlow framework for applying the Ornate model to these maps.
+
+### R02175 | 2020 | Journal article | Lang: n/a
+TI: Standardizing congenital diaphragmatic hernia care in Canada: Implementing national clinical practice guidelines.
+AB: <h4>Purpose</h4>We sought to identify implementation barriers and opportunities to increase utilization of the Canadian Congenital Diaphragmatic
+    Hernia (CDH) Collaborative's clinical practice guideline.<h4>Methods</h4>A validated readiness assessment was sent via SurveyMonkey™ to CAPSNet
+    site coordinators and local CDH stakeholders. The survey was open from 11/2018 to 02/2019. Data and responses were analyzed using descriptive
+    statistics (REB 2019-4753).<h4>Results</h4>Eighty-six responses were received, of which 65% (n = 56/86) were fully completed. The greatest number
+    of responses came from neonatology (n = 27), pediatric surgery (n = 25), and respiratory therapy (n = 10). Seventy-eight percent (n = 67/86) of
+    respondents were aware of the CDH guideline, and 63% (n = 54/86) used the entire guideline, while 23% (n = 20/86) used only certain sections.
+    Besides recommendations pertaining to fetal intervention and ECLS, interdisciplinary long-term surveillance and prenatal diagnosis were considered
+    most difficult to implement owing to funding limitations. Most respondents (n = 49/56; 87.5%) felt they could implement >75% of the
+    recommendations. Establishing common team goals [i.e., minimize care variations] (n = 33/58;57%), provider buy-in [commitment of all health
+    professionals to the guideline] (n = 28/58;48%), and regular compliance assessment (n = 23/58;40%) would increase uptake.<h4>Conclusion</h4>There
+    is national awareness of the CDH guideline. Implementation strategies ensuring common team goals, provider buy-in, and regular compliance
+    assessment should increase guideline uptake/utilization. Consolidating funding for interdisciplinary long-term surveillance and prenatal diagnosis
+    is necessary for any site-specific implementation strategy.<h4>Level of evidence</h4>Level 4 qualitative, survey.
+
+### R02176 | 2020 | Journal article | Lang: n/a
+TI: Identification of benign and malignant pulmonary nodules on chest CT using improved 3D U-Net deep learning framework.
+AB: <h4>Purpose</h4>To accurately distinguish benign from malignant pulmonary nodules with CT based on partial structures of 3D U-Net integrated with
+    Capsule Networks (CapNets) and provide a reference for the early diagnosis of lung cancer.<h4>Method</h4>The dataset consisted of 1177 samples
+    (benign/malignant: 414/763) from 997 patients provided by collaborating hospital. All nodules were biopsy or surgery proven, and pathologic
+    results were regarded as the "golden standard". This study utilized partial U-Net to capture the low-level (edge, corner, etc.) information and
+    CapNets to preserve high-level (semantic information) information of nodules. For CapNets, each capsule had a 4 × 4 matrix representing the pose
+    and an activation probability representing the presence of an object. Furthermore, we chose accuracy (ACC), area under the curve (AUC),
+    sensitivity (SE) and specificity (SP) to evaluate the generalization of the proposed architecture and compared its identification performance with
+    3D U-Net and experienced radiologists.<h4>Results</h4>The AUC of our architecture (0.84) was superior to that (0.81) of the original 3D U-Net (p =
+    0.04, DeLong's test). Moreover, ACC (84.5 %) and SE (92.9 %) of our model were clearly higher than radiologists' ACC (81.0 %) and SE (84.3 %) at
+    the optimal operating point. However, SP (70 %) of our model was slightly lower than radiologists' SP (75 %), which might be the result of class
+    imbalance with limited benign samples involved for algorithm training.<h4>Conclusions</h4>Our architecture showed a high performance for
+    identifying benign and malignant pulmonary nodules, indicating the improved model has a promising application in clinic.
+
+### R02177 | 2021 | Journal article | Lang: n/a
+TI: An imageomics and multi-network based deep learning model for risk assessment of liver transplantation for hepatocellular cancer.
+AB: <h4>Introduction</h4>Liver transplantation (LT) is an effective treatment for hepatocellular carcinoma (HCC), the most common type of primary
+    liver cancer. Patients with small HCC (<5 cm) are given priority over others for transplantation due to clinical allocation policies based on
+    tumor size. Attempting to shift from the prevalent paradigm that successful transplantation and longer disease-free survival can only be achieved
+    in patients with small HCC to expanding the transplantation option to patients with HCC of the highest tumor burden (>5 cm), we developed a
+    convergent artificial intelligence (AI) model that combines transient clinical data with quantitative histologic and radiomic features for more
+    objective risk assessment of liver transplantation for HCC patients.<h4>Methods</h4>Patients who received a LT for HCC between 2008-2019 were
+    eligible for inclusion in the analysis. All patients with post-LT recurrence were included, and those without recurrence were randomly selected
+    for inclusion in the deep learning model. Pre- and post-transplant magnetic resonance imaging (MRI) scans and reports were compressed using
+    CapsNet networks and natural language processing, respectively, as input for a multiple feature radial basis function network. We applied a
+    histological image analysis algorithm to detect pathologic areas of interest from explant tissue of patients who recurred. The multilayer
+    perceptron was designed as a feed-forward, supervised neural network topology, with the final assessment of recurrence risk. We used area under
+    the curve (AUC) and F-1 score to assess the predictability of different network combinations.<h4>Results</h4>A total of 109 patients were included
+    (87 in the training group, 22 in the testing group), of which 20 were positive for cancer recurrence. Seven models (AUC; F-1 score) were
+    generated, including clinical features only (0.55; 0.52), magnetic resonance imaging (MRI) only (0.64; 0.61), pathological images only (0.64;
+    0.61), MRI plus pathology (0.68; 0.65), MRI plus clinical (0.78, 0.75), pathology plus clinical (0.77; 0.73), and a combination of clinical, MRI,
+    and pathology features (0.87; 0.84). The final combined model showed 80 % recall and 89 % precision. The total accuracy of the implemented model
+    was 82 %.<h4>Conclusion</h4>We validated that the deep learning model combining clinical features and multi-scale histopathologic and radiomic
+    image features can be used to discover risk factors for recurrence beyond tumor size and biomarker analysis. Such a predictive, convergent AI
+    model has the potential to alter the LT allocation system for HCC patients and expand the transplantation treatment option to patients with HCC of
+    the highest tumor burden.
+
+### R02178 | 2018 | Journal article | Lang: n/a
+TI: FACSCaps: Pose-Independent Facial Action Coding with Capsules.
+AB: Most automated facial expression analysis methods treat the face as a 2D object, flat like a sheet of paper. That works well provided images are
+    frontal or nearly so. In real- world conditions, moderate to large head rotation is common and system performance to recognize expression
+    degrades. Multi-view Convolutional Neural Networks (CNNs) have been proposed to increase robustness to pose, but they require greater model sizes
+    and may generalize poorly across views that are not included in the training set. We propose FACSCaps architecture to handle multi-view and
+    multi-label facial action unit (AU) detection within a single model that can generalize to novel views. Additionally, FACSCaps's ability to
+    synthesize faces enables insights into what is leaned by the model. FACSCaps models video frames using matrix capsules, where hierarchical pose
+    relationships between face parts are built into internal representations. The model is trained by jointly optimizing a multi-label loss and the
+    reconstruction accuracy. FACSCaps was evaluated using the FERA 2017 facial expression dataset that includes spontaneous facial expressions in a
+    wide range of head orientations. FACSCaps outperformed both state-of-the-art CNNs and their temporal extensions.
+
+### R02179 | 2014 | Journal article | Lang: n/a
+TI: Efficient immobilization of mushroom tyrosinase utilizing whole cells from Agaricus bisporus and its application for degradation of bisphenol A.
+AB: A simple and efficient procedure for preparation and immobilization of tyrosinase enzyme was developed utilizing whole cells from the edible
+    mushroom Agaricus bisporus, without the need for enzyme purification. Tyrosinase activity in the cell preparation remained constant during storage
+    at 21 °C for at least six months. The cells were entrapped in chitosan and alginate matrix capsules and characterized with respect to their
+    resulting tyrosinase activity. A modification of the alginate with colloidal silica enhanced the activity due to retention of both cells and
+    tyrosinase from fractured cells, which otherwise leached from matrix capsules. The observed activity was similar to the activity that was obtained
+    with immobilized isolated tyrosinase in the same material. Mushroom cells in water were susceptible to rapid inactivation, whereas the immobilized
+    cells maintained 73% of their initial activity after 30 days of storage in water. Application in repeated batch experiments resulted in almost
+    100% conversion of endocrine disrupting bisphenol A (BPA) for 11 days, under stirring conditions, and 50-60% conversion after 20 days, without
+    stirring under continuous usage. The results represent the longest yet reported application of immobilized tyrosinase for degradation of BPA in
+    environmental water samples.
+
+### R02180 | 2014 | Journal article | Lang: n/a
+TI: Is the antioxidative effectiveness of a bilberry extract influenced by encapsulation?
+AB: BACKGROUND: Bilberries (Vaccinium myrtillus L.) have been suggested to have preventive properties against diseases associated with oxidative
+    stress such as colon cancer or inflammatory bowel diseases. Therefore the gastrointestinal tract is regarded as a potential target for prevention.
+    In this study the antioxidative properties of a commercially available anthocyanin‐rich bilberry extract (BE) were investigated in comparison with
+    four different BE‐loaded microcapsule systems. As markers to describe the antioxidant status in this cellular system, intracellular reactive
+    oxygen species (ROS) levels, oxidative DNA damage and total glutathione (tGSH) levels were monitored. RESULTS: Incubations with the BE‐loaded
+    capsule systems showed an increase in cellular glutathione levels and reduction of ROS levels at high BE concentrations (100–500 µg mL⁻¹) and a
+    positive effect on the formation of DNA strand breaks (5–10 µg mL⁻¹ BE). The biological properties of BE‐loaded pectin amide core‐shell capsules,
+    whey protein matrix capsules and coated apple pectin matrix capsules were comparable to those of the non‐encapsulated BE. CONCLUSION: Overall, the
+    BE and the encapsulated BE types tested have antioxidative activity under the studied assay conditions in terms of the prevention of oxidative DNA
+    damage, the reduction of intracellular ROS and the enhancement of cellular tGSH. © 2014 Society of Chemical Industry
+
+### R02181 | 2010 | Journal article | Lang: n/a
+TI: Stress-induced dynamic routing of hippocampal connectivity: a hypothesis.
+AB: Recent observations have caused a drastic shift in the conception of the hippocampus as a homogeneous structure that subserves cognitive
+    functions, either spatial maps or short term episodic memory, to a structure that is associated with both cognitive and emotional functions. In
+    fact, the assignment of cognitive functions to the hippocampus is restricted to its dorsal sector. In contrast, the ventral hippocampus (VH)
+    appears to be associated with control of behavioral inhibition, stress and emotional memory, but not with strictly cognitive functions. Curiously,
+    the VH but not the dorsal hippocampus (DH) is associated with the development of affective disorders. In line with these collective observations,
+    we and others have found that the ability to evoke a sustained long term potentiation (LTP), a cellular correlate of learning and memory, is much
+    lower in the VH compared to the DH. Strikingly, acute stress as well as direct exposure to corticosterone affect DH and VH in an opposite manner;
+    causing facilitation of LTP in the VH and its suppression in the DH. This double dissociative action results from activation of different steroid
+    receptor species in the DH and VH. Since the DH and VH differ in efferent connectivity, and since the strength of LTP can be considered as an
+    indicator of strength of synaptic connectivity, these results suggest that stress regulates the routes by which the hippocampus is functionally
+    linked to the rest of the brain such that under stress, the ventral route to the amygdala is enabled while the dorsal route to the neocortex is
+    suppressed. This selective routing may underlie the complex outcome of stress on hippocampal and amygdala physiology and behavior.
+
+### R02182 | 2001 | Journal article | Lang: n/a
+TI: Distributed-information neural control: the case of dynamic routing in traffic networks.
+AB: Large-scale traffic networks can be modeled as graphs in which a set of nodes are connected through a set of links that cannot be loaded above
+    their traffic capacities. Traffic flows may vary over time. Then the nodes may be requested to modify the traffic flows to be sent to their
+    neighboring nodes. In this case, a dynamic routing problem arises. The decision makers are realistically assumed 1) to generate their routing
+    decisions on the basis of local information and possibly of some data received from other nodes, typically, the neighboring ones and 2) to
+    cooperate on the accomplishment of a common goal, that is, the minimization of the total traffic cost. Therefore, they can be regarded as the
+    cooperating members of informationally distributed organizations, which, in control engineering and economics, are called team organizations. Team
+    optimal control problems cannot be solved analytically unless special assumptions on the team model are verified. In general, this is not the case
+    with traffic networks. An approximate resolutive method is then proposed, in which each decision maker is assigned a fixed-structure routing
+    function where some parameters have to be optimized. Among the various possible fixed-structure functions, feedforward neural networks have been
+    chosen for their powerful approximation capabilities. The routing functions can also be computed (or adapted) locally at each node. Concerning
+    traffic networks, we focus attention on store-and-forward packet switching networks, which exhibit the essential peculiarities and difficulties of
+    other traffic networks. Simulations performed on complex communication networks point out the effectiveness of the proposed method.
+
+### R02183 | 2016 | Journal article | Lang: n/a
+TI: Comparison of Histological Characteristics of Acellular Dermal Matrix Capsules to Surrounding Breast Capsules in Acellular Dermal Matrix-Assisted
+    Breast Reconstruction.
+AB: <h4>Introduction</h4>Despite the widespread adaptation of acellular dermal matrix (ADM) to breast reconstruction, we are just now exploring how
+    these materials integrate and perform in vivo. The goal of this study was to compare the histological characteristics between expander capsules to
+    an area without the ADM.<h4>Methods</h4>Women undergoing implant-based breast reconstruction at the University of Virginia Health System using a
+    decellularized regenerative dermal matrix were enrolled in this prospective, evaluator-blinded, institutional review board-approved study.
+    Twenty-four non-ADM and 24 ADM breast capsule biopsy specimens were collected from 15 women and analyzed for the histological parameters of
+    inflammation, vascular proliferation, capsule fibrosis, foreign body giant cell inflammatory reaction, and myofibroblasts using a previously
+    described semiquantitative scoring system. The pathologist evaluating the specimens was blinded to the tissue source and biopsy
+    location.<h4>Results</h4>There was significantly less inflammation and fewer myofibroblasts in the ADM capsule biopsy samples compared with the
+    no-ADM capsule biopsy samples (inflammation: ADM, 0.83; no-ADM, 1.83; P = 0.001; myofibroblasts: ADM, 0.79; no-ADM, 1.46; P = 0.024).
+    Significantly less vascular proliferation in the ADM samples was seen compared with the no-ADM samples (ADM, 0.75; no-ADM, 1.42; P = 0.036). No
+    statistical difference in the presence of an inflammatory capsule was observed in the no-ADM biopsy samples compared with the ADM capsule biopsy
+    samples (P = 0.060).<h4>Conclusions</h4>When used for staged breast reconstruction, this unique, sterile ADM seems to induce less inflammation.
+    Moreover, the significantly decreased presence of myofibroblasts in this material supports the observed clinical findings of decreased capsular
+    contracture in ADM-assisted breast reconstruction.
+
+### R02184 | 2017 | Journal article | Lang: n/a
+TI: Hetereogeneity in Neuronal Intrinsic Properties: A Possible Mechanism for Hub-Like Properties of the Rat Anterior Cingulate Cortex during Network
+    Activity.
+AB: The anterior cingulate cortex (ACC) is vital for a range of brain functions requiring cognitive control and has highly divergent inputs and
+    outputs, thus manifesting as a hub in connectomic analyses. Studies show diverse functional interactions within the ACC are associated with
+    network oscillations in the β (20-30 Hz) and γ (30-80 Hz) frequency range. Oscillations permit dynamic routing of information within cortex, a
+    function that depends on bandpass filter-like behavior to selectively respond to specific inputs. However, a putative hub region such as ACC needs
+    to be able to combine inputs from multiple sources rather than select a single input at the expense of others. To address this potential
+    functional dichotomy, we modeled local ACC network dynamics in the rat in vitro. Modal peak oscillation frequencies in the β- and γ-frequency band
+    corresponded to GABA<sub>A</sub>ergic synaptic kinetics as seen in other regions; however, the intrinsic properties of ACC principal neurons were
+    highly diverse. Computational modeling predicted that this neuronal response diversity broadened the bandwidth for filtering rhythmic inputs and
+    supported combination-rather than selection-of different frequencies within the canonical γ and β electroencephalograph bands. These findings
+    suggest that oscillating neuronal populations can support either response selection (routing) or combination, depending on the interplay between
+    the kinetics of synaptic inhibition and the degree of heterogeneity of principal cell intrinsic conductances.
+
+### R02185 | 2019 | Journal article | Lang: n/a
+TI: [Study of exogenous uniconazole on alleviating low-temperatuer stress of coix seedlings].
+AB: The aim of the study is to explore exogenous S3307 on alleviating low-temperature stress of coix seedlings. The coix cultivar, "No 5 Yiliao", was
+    selected as the plant material, through nutrient solution cultivating in greenhouse, the effect of different S3307 concentrations(1, 3, 5, 7, 9
+    mg·L~(-1)) on coix seedlings traits and physiological indicators were explored under low-temperature stress. The results showed, under
+    low-temperature 5 mg·L~(-1) S3307 could significantly increase coix seedlings stem diameter and biomass, which stem diameter and above-ground
+    biomass, low-ground biomass separately were enhanced 11.90%, 13.59%, 10.99%. Leaf width and lateral root number separately were enhanced 7.63%,
+    37.52%. Meanwhile, addition of 5 mg·L~(-1) S3307 could significantly reduce relative conductivity and MDA, separately being reduced 23.33%, 17.42%
+    compared to CKL. S3307 could also significantly increase soluble sugar and proline content, which leaf soluble sugar and proline content
+    separately were enhanced 17.16%, 11.87%, which root soluble sugar and proline content separately were enhanced 20.00%, 33.42%. Additionally, S3307
+    could alleviate the cells destroy in ultra-structure level by improving cell membrane structure and chloroplast capsule layer structure. 5
+    mg·L~(-1) S3307 could enhance the low temperature tolerance of coix seedlings by regulating the growth and physiological indexes, and thus
+    alleviate the damage caused by low-temperature to the coix seedlings.
+
+### R02186 | 2017 | Journal article | Lang: n/a
+TI: Identification of a wza-like gene involved in capsule biosynthesis, pathogenicity and biofilm formation in Riemerella anatipestifer.
+AB: Duck infectious serositis is the most serious bacterial disease of ducks. It is caused by Riemerella anatipestifer (RA) infection. The capsule
+    plays an important role in virulence of many pathogenic bacteria. In addition, the capsule has some key biological features. However, few studies
+    have explored the characteristics of the RA capsule. In this study, we mainly constructed a capsular mutants of RA by inactivating the wza gene
+    using homologous recombination. We found that the mutant was failed to produce a capsule layer. The mutant was less resistant to killing by the
+    host complement or by desiccation and oxidative stress. Furthermore, the mutant strain was more hydrophobic, more able to auto-aggregate and
+    underwent increased biofilm formation. Moreover, the mutant was less virulent than the wild-type in vivo studies. In summary, we found that the RA
+    capsule was involved in the desiccation and oxidative stress, surface hydrophobicity, complement-mediated killing, biofilm formation, and
+    virulence.
+
+### R02187 | 2013 | Journal article | Lang: n/a
+TI: Dynamic source routing strategy for two-level flows on scale-free networks.
+AB: Packets transmitting in real communication networks such as the Internet can be classified as time-sensitive or time-insensitive. To better
+    support the real-time and time-insensitive applications, we propose a two-level flow traffic model in which packets are labeled as level-1 or
+    level-2, and those with level-1 have higher priority to be transmitted. In order to enhance the traffic capacity of the two-level flow traffic
+    model, we expand the global dynamic routing strategy and propose a new dynamic source routing which supports no routing-flaps, high traffic
+    capacity, and diverse traffic flows. As shown in this paper, the proposed dynamic source routing can significantly enhance the traffic capacity
+    and quality of time-sensitive applications compared with the global shortest path routing strategy.
+
+### R02188 | 1995 | Journal article | Lang: n/a
+TI: A multiscale dynamic routing circuit for forming size- and position-invariant object representations.
+AB: We describe a neural model for forming size- and position-invariant representations of visual objects. The model is based on a previously proposed
+    dynamic routing circuit that remaps selected portions of an input array into an object-centered reference frame. Here, we show how a multiscale
+    representation may be incorporated at the input stage of the model, and we describe the control architecture and dynamics for a hierarchical,
+    multistage routing circuit. Specific neurobiological substrates and mechanisms for the model are proposed, and a number of testable predictions
+    are described.
+
+=== END OF BATCH b044 (50 records) ===

@@ -1,0 +1,680 @@
+BATCH b028 -- 50 records: R01351 .. R01400
+
+### R01351 | 2026 | Unpublished | Lang: n/a
+TI: dnaHNet: A Scalable and Hierarchical Foundation Model for Genomic Sequence Learning
+AB: Genomic foundation models have the potential to decode DNA syntax, yet face a fundamental tradeoff in their input representation. Standard
+    fixed-vocabulary tokenizers fragment biologically meaningful motifs such as codons and regulatory elements, while nucleotide-level models preserve
+    biological coherence but incur prohibitive computational costs for long contexts. We introduce dnaHNet, a state-of-the-art tokenizer-free
+    autoregressive model that segments and models genomic sequences end-to-end. Using a differentiable dynamic chunking mechanism, dnaHNet compresses
+    raw nucleotides into latent tokens adaptively, balancing compression with predictive accuracy. Pretrained on prokaryotic genomes, dnaHNet
+    outperforms leading architectures including StripedHyena2 in scaling and efficiency. This recursive chunking yields quadratic FLOP reductions,
+    enabling $>3 \times$ inference speedup over Transformers. On zero-shot tasks, dnaHNet achieves superior performance in predicting protein variant
+    fitness and gene essentiality, while automatically discovering hierarchical biological structures without supervision. These results establish
+    dnaHNet as a scalable, interpretable framework for next-generation genomic modeling.
+
+### R01352 | 2026 | Unpublished | Lang: n/a
+TI: Integrating Unsupervised and Supervised Learning for the Prediction of Defensive Schemes in American football
+AB: Anticipating defensive coverage schemes is a crucial yet challenging task for offenses in American football. Because defenders' assignments are
+    intentionally disguised before the snap, they remain difficult to recognize in real time. To address this challenge, we develop a statistical
+    framework that integrates supervised and unsupervised learning using player tracking data. Our goal is to forecast the defensive coverage scheme
+    -- man or zone -- through elastic net logistic regression and gradient-boosted decision trees with incrementally derived features. We first use
+    features from the pre-motion situation, then incorporate players' trajectories during motion in a naive way, and finally include features derived
+    from a hidden Markov model (HMM). Based on player movements, the non-homogeneous HMM infers latent defensive assignments between offensive and
+    defensive players during motion and transforms decoded state sequences into informative features for the supervised models. These HMM-based
+    features enhance predictive performance and are significantly associated with coverage outcomes. Moreover, estimated random effects offer
+    interpretable insights into how different defenses and positions adjust their coverage responsibilities.
+
+### R01353 | 2026 | Unpublished | Lang: n/a
+TI: Bounds and Constructions of Codes for Ordered Composite DNA Sequences
+AB: This paper studies the $q$-ary $k$-resolution ordered composite DNA channel. In this model, a codeword is a $k\times n$ matrix over
+    $\{0,\ldots,q-1\}$ with nondecreasing columns. Each row is transmitted through a separate channel that may introduce substitutions or deletions.
+    An $(e_1,\ldots,e_k)$-composite-error correcting code (CECC) corrects at most $e_i$ substitutions in row $i$ for every $i$, whereas an $e$-CECC
+    corrects at most $e$ substitutions in total across the $k$ rows. The corresponding $(e_1,\ldots,e_k)$- and $e$-composite-deletion correcting codes
+    (CDCCs) correct exactly $e_i$ deletions in each row $i$ and exactly $e$ deletions in total, respectively. In addition to these four models, we
+    introduce the $t$-$(e_1,\ldots,e_t)$-composite-error and composite-deletion models for $1\le t\le k$. In these models, $t$ rows are selected, but
+    their indices are not specified in advance. In increasing order of row index, the $i$-th selected row undergoes at most $e_i$ substitutions or
+    exactly $e_i$ deletions, respectively, and all other rows are error-free. For arbitrary fixed $q,k\ge2$ and error parameters, we derive upper
+    bounds on code sizes in all six models. We also construct $t$-$(1,\ldots,1)$-CECCs and $t$-$(1,\ldots,1)$-CDCCs for every $1\le t\le k$. Taking
+    $t=1$ gives $1$-CECCs and $1$-CDCCs, which also serve as $(1,0,\ldots,0)$-CECCs and CDCCs; taking $t=k$ gives $(1,\ldots,1)$-CECCs and CDCCs. The
+    redundancies of these constructions have optimal leading terms as $n\to\infty$. For the CECCs and for the CDCCs with $t<k$, the redundancies match
+    the corresponding lower bounds up to an additive constant. These constructions have explicit encoding and decoding algorithms, and the CECC
+    encoders are systematic. Finally, we provide explicit message encoding and decoding algorithms for the binary $(1,0,\ldots,0)$-CECC constructed by
+    Dollma \emph{et al}.
+
+### R01354 | 2026 | Unpublished | Lang: n/a
+TI: Simple models outperform single-cell foundation models on downstream benchmarks
+AB: Single-cell RNA sequencing (scRNA-seq) data exhibit strong and reproducible statistical structure. This has motivated the development of
+    large-scale foundation models, such as TranscriptFormer, that use transformer-based architectures to learn a generative model for gene expression
+    by embedding genes into a latent vector space. These embeddings have been used to obtain state-of-the-art (SOTA) performance on downstream tasks
+    such as cell-type classification, disease-state prediction, and cross-species learning. Here, we ask whether similar performance can be achieved
+    without utilizing computationally intensive deep learning-based representations. Using simple, interpretable pipelines that rely on careful
+    normalization and linear methods, we obtain SOTA or near SOTA performance across multiple benchmarks commonly used to evaluate single-cell
+    foundation models, including outperforming foundation models on out-of-distribution tasks involving novel cell types and organisms absent from the
+    training data. Our findings highlight the need for rigorous benchmarking and suggest that the biology of cell identity can be captured by simple
+    linear representations of single cell gene expression data.
+
+### R01355 | 2026 | Unpublished | Lang: n/a
+TI: Count Bridges enable Modeling and Deconvolving Transcriptomic Data
+AB: Many modern biological assays, including RNA sequencing, yield integer-valued counts that reflect the number of molecules detected. These
+    measurements are often not at the desired resolution: while the unit of interest is typically a single cell, many measurement technologies produce
+    counts aggregated over sets of cells. Although recent generative frameworks such as diffusion and flow matching have been extended to
+    non-Euclidean and discrete settings, it remains unclear how best to model integer-valued data or how to systematically deconvolve aggregated
+    observations. We introduce Count Bridges, a stochastic bridge process on the integers that provides an exact, tractable analogue of
+    diffusion-style models for count data, with closed-form conditionals for efficient training and sampling. We extend this framework to enable
+    direct training from aggregated measurements via an Expectation-Maximization-style approach that treats unit-level counts as latent variables. We
+    demonstrate state-of-the-art performance on integer distribution matching benchmarks, comparing against flow matching and discrete flow matching
+    baselines across various metrics. We then apply Count Bridges to two large-scale problems in biology: modeling single-cell gene expression data at
+    the nucleotide resolution, with applications to deconvolving bulk RNA-seq, and resolving multicellular spatial transcriptomic spots into
+    single-cell count profiles. Our methods offer a principled foundation for generative modeling and deconvolution of biological count data across
+    scales and modalities.
+
+### R01356 | 2026 | Unpublished | Lang: n/a
+TI: How Private Are DNA Embeddings? Inverting Foundation Model Representations of Genomic Sequences
+AB: Genomic foundation models are increasingly used to share dense representations rather than raw DNA sequences. This is particularly pursued for
+    mean-pooled representations that are later used for downstream prediction tasks. Whether this practice protects the privacy of the underlying
+    sequence is largely unknown. We evaluated model-inversions against zero-shot embeddings from DNABERT-2, Evo 2, and Nucleotide Transformer v2
+    (NTv2). Substantial reconstruction remains possible: a single multi-length Length-Conditioned Query Decoder reconstructed NTv2 sequences with mean
+    Levenshtein similarity from 0.98 at 10 nucleotides to 0.68 at 100, and Evo 2 sequences from nearly 1.00 at 15 nucleotides to 0.67 at 100.
+    DNABERT-2 showed higher resistance (0.56 to 0.51), although it remained above the random baseline at short lengths. Therefore, we further
+    evaluated, whether a linkage attack similar to Homer's attack is possible based on the mean-pooled representations of human DNA sequences. At
+    SNP-enriched length-25 loci and known coordinates, Evo 2 and NTv2 reached 99\% identification at 32 loci and DNABERT-2 at 256 loci. With
+    alignment-based coordinate recovery, the corresponding 99\% budgets were 64 and 128 loci for Evo 2 and NTv2, while DNABERT-2 did not reach the
+    reported identification thresholds. Random loci required larger budgets. These findings show that mean-pooled embeddings can leak sequence and
+    identity, with risk depending on sequence length, representation, locus informativeness, and coordinate information.
+
+### R01357 | 2026 | Unpublished | Lang: n/a
+TI: Adversarial Domain Adaptation Enables Knowledge Transfer Across Heterogeneous RNA-Seq Datasets
+AB: Accurate phenotype prediction from RNA sequencing (RNA-seq) data is essential for diagnosis, biomarker discovery, and personalized medicine. Deep
+    learning models have demonstrated strong potential to outperform classical machine learning approaches, but their performance relies on large,
+    well-annotated datasets. In transcriptomics, such datasets are frequently limited, leading to over-fitting and poor generalization. Knowledge
+    transfer from larger, more general datasets can alleviate this issue. However, transferring information across RNA-seq datasets remains
+    challenging due to heterogeneous preprocessing pipelines and differences in target phenotypes. In this study, we propose a deep learning-based
+    domain adaptation framework that enables effective knowledge transfer from a large general dataset to a smaller one for cancer type
+    classification. The method learns a domain-invariant latent space by jointly optimizing classification and domain alignment objectives. To ensure
+    stable training and robustness in data-scarce scenarios, the framework is trained with an adversarial approach with appropriate regularization.
+    Both supervised and unsupervised approach variants are explored, leveraging labeled or unlabeled target samples. The framework is evaluated on
+    three large-scale transcriptomic datasets (TCGA, ARCHS4, GTEx) to assess its ability to transfer knowledge across cohorts. Experimental results
+    demonstrate consistent improvements in cancer and tissue type classification accuracy compared to non-adaptive baselines, particularly in low-data
+    scenarios. Overall, this work highlights domain adaptation as a powerful strategy for data-efficient knowledge transfer in transcriptomics,
+    enabling robust phenotype prediction under constrained data conditions.
+
+### R01358 | 2026 | Unpublished | Lang: n/a
+TI: DT-BEHRT: Disease Trajectory-aware Transformer for Interpretable Patient Representation Learning
+AB: The growing adoption of electronic health record (EHR) systems has provided unprecedented opportunities for predictive modeling to guide clinical
+    decision making. Structured EHRs contain longitudinal observations of patients across hospital visits, where each visit is represented by a set of
+    medical codes. While sequence-based, graph-based, and graph-enhanced sequence approaches have been developed to capture rich code interactions
+    over time or within the same visits, they often overlook the inherent heterogeneous roles of medical codes arising from distinct clinical
+    characteristics and contexts. To this end, in this study we propose the Disease Trajectory-aware Transformer for EHR (DT-BEHRT), a graph-enhanced
+    sequential architecture that disentangles disease trajectories by explicitly modeling diagnosis-centric interactions within organ systems and
+    capturing asynchronous progression patterns. To further enhance the representation robustness, we design a tailored pre-training methodology that
+    combines trajectory-level code masking with ontology-informed ancestor prediction, promoting semantic alignment across multiple modeling modules.
+    Extensive experiments on multiple benchmark datasets demonstrate that DT-BEHRT achieves strong predictive performance and provides interpretable
+    patient representations that align with clinicians' disease-centered reasoning. The source code is publicly accessible at
+    https://github.com/GatorAIM/DT-BEHRT.git.
+
+### R01359 | 2026 | Unpublished | Lang: n/a
+TI: Multi-Task Genetic Algorithm with Multi-Granularity Encoding for Protein-Nucleotide Binding Site Prediction
+AB: Accurate identification of protein-nucleotide binding sites is fundamental to deciphering molecular mechanisms and accelerating drug discovery.
+    However, current computational methods often struggle with suboptimal performance due to inadequate feature representation and rigid fusion
+    mechanisms, which hinder the effective exploitation of cross-task information synergy. To bridge this gap, we propose MTGA-MGE, a framework that
+    integrates a Multi-Task Genetic Algorithm with Multi-Granularity Encoding to enhance binding site prediction. Specifically, we develop a
+    Multi-Granularity Encoding (MGE) network that synergizes multi-scale convolutions and self-attention mechanisms to distill discriminative signals
+    from high-dimensional, redundant biological data. To overcome the constraints of static fusion, a genetic algorithm is employed to adaptively
+    evolve task-specific fusion strategies, thereby effectively improving model generalization. Furthermore, to catalyze collaborative learning, we
+    introduce an External-Neighborhood Mechanism (ENM) that leverages biological similarities to facilitate targeted information exchange across
+    tasks. Extensive evaluations on fifteen nucleotide datasets demonstrate that MTGA-MGE not only establishes a new state-of-the-art in
+    data-abundant, high-resource scenarios but also maintains a robust competitive edge in rare, low-resource regimes, presenting a highly adaptive
+    scheme for decoding complex protein-ligand interactions in the post-genomic era.
+
+### R01360 | 2026 | Unpublished | Lang: n/a
+TI: Causal Discovery on Dependent Mixed Data with Applications to Gene Regulatory Network Inference
+AB: Causal discovery aims to infer causal relationships among variables from observational data, typically represented by a directed acyclic graph
+    (DAG). Most existing methods assume independent and identically distributed observations, an assumption often violated in modern applications. In
+    addition, many datasets contain a mixture of continuous and discrete variables, which further complicates causal modeling when dependence across
+    samples is present. To address these challenges, we propose a de-correlation framework for causal discovery from dependent mixed data. Our
+    approach formulates a structural equation model with latent variables that accommodates both continuous and discrete variables while allowing
+    correlated Gaussian errors across units. We estimate the dependence structure among samples via a pairwise maximum likelihood estimator for the
+    covariance matrix and develop an EM algorithm to impute latent variables underlying discrete observations. A de-correlation transformation of the
+    recovered latent data enables the use of standard causal discovery algorithms to learn the underlying causal graph. Simulation studies demonstrate
+    that the proposed method substantially improves causal graph recovery compared with applying standard methods directly to the original dependent
+    data. We apply our approach to single-cell RNA sequencing data to infer gene regulatory networks governing embryonic stem cell differentiation.
+    The inferred regulatory networks show significantly improved predictive likelihood on test data, and many high-confidence edges are supported by
+    known regulatory interactions reported in the literature.
+
+### R01361 | 2026 | Unpublished | Lang: n/a
+TI: Algorithms of self-synchronizing single-deletion-correcting codes
+AB: This study explores the self-synchronization problem in DNA coding, specifically addressing single-deletion errors without using delimiters
+    between codewords. We aim to identify the beginning of each codeword without using delimiters, enhancing the transmission efficiency. The
+    motivation arises from the inefficiency of adding meaningless symbols as delimiters, decreasing the information rate. In addition, the historical
+    context in biology, specifically Francis Crick's proposal of ``codes without commas'' for DNA sequences, inspires this investigation. We introduce
+    a novel approach for correcting single-deletion errors in continuous transmissions without delimiters, distinguishing the beginning and end of
+    each codeword. This approach is based on the properties of {\it complementary information set codes}, which is used to present an algorithm for
+    {\it single-deletion correcting codes} with self-synchronizing capability. Accordingly, we present encoding and decoding algorithms for
+    self-synchronizing single-deletion correcting DNA codes with concrete examples.
+
+### R01362 | 2026 | Unpublished | Lang: n/a
+TI: Decoding Dopant-Induced Electronic Modulation in Graphene via Region-Resolved Machine Learning of XANES
+AB: Revealing how heteroatom doping alters the local electronic structure of graphene is crucial for understanding and controlling its functional
+    properties. In this study, we combine density functional theory (DFT) and machine learning (ML) to interpret how boron (B) and nitrogen (N)
+    dopants influence the local electronic environments of graphene. A dataset of 415 DFT-simulated XANES spectra from 91 distinct configurations was
+    analyzed using a region-specific approach by decomposing each spectrum into pi*, sigma*, and post-edge regions. Random forest models trained on
+    these spectral segments identified the pi* region as the most informative for predicting key local electronic descriptors, particularly the Bader
+    charge and mean dopant-carbon bond length. The Bader charge quantifies dopant-induced charge redistribution and local bonding polarity, directly
+    reflecting the degree of electronic perturbation introduced by heteroatom substitution. The enhanced predictive power of the pi* region arises
+    from its strong coupling to the perturbed pi-electron network, which captures these charge-transfer and hybridization effects more effectively
+    than sigma* or post-edge regions. These findings establish Bader charge as a robust and physically meaningful descriptor for quantifying
+    dopant-induced electronic modulation and demonstrate that region-resolved ML analysis of XANES spectra provides a powerful pathway to uncover
+    structure-property relationships in doped graphene and related materials.
+
+### R01363 | 2026 | Unpublished | Lang: n/a
+TI: RAE-AR: Taming Autoregressive Models with Representation Autoencoders
+AB: The latent space of generative modeling is long dominated by the VAE encoder. The latents from the pretrained representation encoders (e.g., DINO,
+    SigLIP, MAE) are previously considered inappropriate for generative modeling. Recently, RAE method lights the hope and reveals that the
+    representation autoencoder can also achieve competitive performance as the VAE encoder. However, the integration of representation autoencoder
+    into continuous autoregressive (AR) models, remains largely unexplored. In this work, we investigate the challenges of employing high-dimensional
+    representation autoencoders within the AR paradigm, denoted as \textit{RAE-AR}. We focus on the unique properties of AR models and identify two
+    primary hurdles: complex token-wise distribution modeling and the high-dimensionality amplified training-inference gap (exposure bias). To address
+    these, we introduce token simplification via distribution normalization to ease modeling difficulty and improve convergence. Furthermore, we
+    enhance prediction robustness by incorporating Gaussian noise injection during training to mitigate exposure bias. Our empirical results
+    demonstrate that these modifications substantially bridge the performance gap, enabling representation autoencoder to achieve results comparable
+    to traditional VAEs on AR models. This work paves the way for a more unified architecture across visual understanding and generative modeling.
+
+### R01364 | 2026 | Unpublished | Lang: n/a
+TI: PhageBench: Can LLMs Understand Raw Bacteriophage Genomes?
+AB: Bacteriophages, often referred to as the dark matter of the biosphere, play a critical role in regulating microbial ecosystems and in antibiotic
+    alternatives. Thus, accurate interpretation of their genomes holds significant scientific and practical value. While general-purpose Large
+    Language Models (LLMs) excel at understanding biological texts, their ability to directly interpret raw nucleotide sequences and perform
+    biological reasoning remains underexplored. To address this, we introduce PhageBench, the first benchmark designed to evaluate phage genome
+    understanding by mirroring the workflow of bioinformatics experts. The dataset contains 5,600 high-quality samples covering five core tasks across
+    three stages: Screening, Quality Control, and Phenotype Annotation. Our evaluation of eight LLMs reveals that general-purpose reasoning models
+    significantly outperform random baselines in phage contig identification and host prediction, demonstrating promising potential for genomic
+    understanding. However, they exhibit significant limitations in complex reasoning tasks involving long-range dependencies and fine-grained
+    functional localization. These findings highlight the necessity of developing next-generation models with enhanced reasoning capabilities for
+    biological sequences.
+
+### R01365 | 2026 | Unpublished | Lang: n/a
+TI: EvoLen: Evolution-Guided Tokenization for DNA Language Model
+AB: Tokens serve as the basic units of representation in DNA language models (DNALMs), yet their design remains underexplored. Unlike natural
+    language, DNA lacks inherent token boundaries or predefined compositional rules, making tokenization a fundamental modeling decision rather than a
+    naturally specified one. While existing approaches like byte-pair encoding (BPE) excel at capturing token structures that reflect human-generated
+    linguistic regularities, DNA is organized by biological function and evolutionary constraint rather than linguistic convention. We argue that DNA
+    tokenization should prioritize functional sequence patterns like regulatory motifs-short, recurring segments under evolutionary constraint and
+    typically preserved across species. We incorporate evolutionary information directly into the tokenization process through EvoLen, a tokenizer
+    that combines evolutionary stratification with length-aware decoding to better preserve motif-scale functional sequence units. EvoLen uses
+    cross-species evolutionary signals to group DNA sequences, trains separate BPE tokenizers on each group, merges the resulting vocabularies via a
+    rule prioritizing preserved patterns, and applies length-aware decoding with dynamic programming. Through controlled experiments, EvoLen improves
+    the preservation of functional sequence patterns, differentiation across genomic contexts, and alignment with evolutionary constraint, while
+    matching or outperforming standard BPE across diverse DNALM benchmarks. These results demonstrate that tokenization introduces a critical
+    inductive bias and that incorporating evolutionary information yields more biologically meaningful and interpretable sequence representations.
+    Code, pretrained and fine-tuned checkpoints, and tokenizer files are available at https://github.com/HN020719/EvoLen and
+    https://huggingface.co/EvoLenTokenizer.
+
+### R01366 | 2026 | Unpublished | Lang: n/a
+TI: Beyond Sequential Prediction: Learning Financial Market Dynamics in Volatile and Non-Stationary Environments through Sentiment-Conditioned
+    Generative Modelling
+AB: The problem of time-series forecasting in non-stationary and complex environments is a challenging task in machine learning, especially with
+    heterogeneous numerical and textual data present. Traditional statistical models like AutoRegressive Integrated Moving Average (ARIMA) are based
+    on the assumptions of linearity and stationarity, whereas recurrent neural networks like Long Short-Term Memory (LSTM) models do not necessarily
+    represent distributional properties in highly volatile settings. This paper proposes a hybrid model that combines Generative Adversarial Networks
+    (GANs) with Natural Language Processing (NLP)-based sentiment analysis to enable sentiment-conditioned time-series prediction. The model
+    integrates adversarial learning on numerical sequences with contextual sentiment representations derived from unstructured text, enabling them to
+    be jointly modelled to capture temporal dynamics and exogenous information. These results demonstrate the promise of hybrid generative and
+    language-aware methods to enhance prediction robustness in non-stationary environments.
+
+### R01367 | 2026 | Unpublished | Lang: n/a
+TI: Partner-aware Peptide-Protein Interaction Prediction and Target-conditioned Peptide Generation
+AB: Motivation: Peptide-protein interactions (PepPIs) are central to cellular regulation and peptide therapeutics, but experimental characterization
+    remains too slow for large-scale screening. Existing methods usually emphasize either interaction prediction or peptide generation, leaving
+    candidate prioritization, residue-level interpretation, and target-conditioned expansion insufficiently integrated. Results: We present an
+    integrated framework for early-stage peptide screening that combines a partner-aware prediction and localization model (ConGA-PepPI) with a
+    target-conditioned generative model (TC-PepGen). ConGA-PepPI uses asymmetric encoding, bidirectional cross-attention, and progressive transfer
+    from pair prediction to binding-site localization, while TC-PepGen preserves target information throughout autoregressive decoding via layerwise
+    conditioning. In five-fold cross-validation, ConGA-PepPI achieved 0.839 accuracy and 0.921 AUROC, with binding-site AUPR values of 0.601 on the
+    protein side and 0.950 on the peptide side, and remained competitive on external benchmarks. Under a controlled length-conditioned benchmark,
+    40.39% of TC-PepGen peptides exceeded native templates in AlphaFold 3 ipTM, and unconstrained generation retained evidence of target-conditioned
+    signal.
+
+### R01368 | 2026 | Unpublished | Lang: n/a
+TI: Synthetic Flight Data Generation Using Generative Models
+AB: The increasing adoption of synthetic data in aviation research offers a promising solution to data scarcity and confidentiality challenges. This
+    study investigates the potential of generative models to produce realistic synthetic flight data and evaluates their quality through a
+    comprehensive four-stage assessment framework. The need for synthetic flight data arises from their potential to serve as an alternative to
+    confidential real-world records and to augment rare events in historical datasets. These enhanced datasets can then be used to train machine
+    learning models that predict critical events, such as flight delays, cancellations, diversions, and turnaround times. Two generative models,
+    Tabular Variational Autoencoder (TVAE) and Gaussian Copula (GC), are adapted to generate synthetic flight information and compared based on their
+    ability to preserve statistical similarity, fidelity, diversity, and predictive utility. Results indicate that while GC achieves higher
+    statistical similarity and fidelity, its computational cost hinders its applicability to large datasets. In contrast, TVAE efficiently handles
+    large datasets and enables scalable synthetic data generation. The findings demonstrate that synthetic data can support flight delay prediction
+    models with accuracy comparable to those trained on real data. These results pave the way for leveraging synthetic flight data to enhance
+    predictive modeling in air transportation.
+
+### R01369 | 2026 | Unpublished | Lang: n/a
+TI: Designing Cell-Type-Specific Regulatory DNA with Guided Discrete Diffusion
+AB: AI-driven design of DNA with cell-type-specific regulatory activity is broadly relevant for cell engineering and gene therapy. DNA elements such
+    as promoters and enhancers have gene-regulatory functions that are defined by their DNA sequence and follow a characteristic regulatory grammar.
+    Deep learning models can effectively predict DNA regulatory activity across cell types, but current generative methods often produce DNA sequences
+    that deviate from the native regulatory grammar, increasing the risk of unexpected behavior and off-target effects in real-world applications.
+    Here, we introduce DNA-CRAFT, a method for designing regulatory DNA with high predicted cell-type-specific activity while preserving naturalness.
+    DNA-CRAFT formulates regulatory sequence design as a guided search over a generative model pre-trained on millions of naturally occurring
+    regulatory elements from the human and mouse genomes. Our method enables targeted exploration of the DNA sequence space, efficient evaluation of
+    candidate designs, and explicit suppression of unwanted activity. Across benchmarks spanning human cell lines and primary immune cells, DNA-CRAFT
+    combines high predicted cell-type specificity with strong motif and sequence-composition adherence, achieving favorable results across the
+    evaluated DNA design tasks.
+
+### R01370 | 2026 | Unpublished | Lang: n/a
+TI: MIMIC: A Generative Multimodal Foundation Model for Biomolecules
+AB: Biological function emerges from coupled constraints across sequence, structure, regulation, evolution, and cellular context, yet most biological
+    foundation models are trained on one modality or for a fixed forward task. We trained MIMIC, a generative multimodal foundation model, on LORE,
+    our newly curated dataset aligning nucleic acid, protein, evolutionary, structural, regulatory, and semantic/contextual modalities in partially
+    observed biomolecular states. From any subset of observed modalities, its split-track encoder-decoder reconstructs or generates missing state
+    components across the genome, transcriptome, and proteome. Multimodal inputs consistently improve sequence reconstruction over sequence-only
+    inputs. MIMIC's learned representations enable state-of-the-art results on downstream RNA and protein tasks. Its joint generative model enables
+    isoform-aware inference, improving on its state-of-the-art splicing predictions. It accurately predicts nucleotide-specific DMS reactivity and
+    guides RNA secondary structure prediction, outperforming conventional minimum free-energy folding. MIMIC uses evolutionary and structural signals
+    to identify corrective edits for a clinically relevant splice-disrupting HBB mutation. In vitro splicing assays validate MIMIC-designed sequences
+    that restore wild-type splicing while retaining the pathogenic mutation, consistent with RNA structural context and established splice-site
+    scoring. For PD-L1 and hACE2, binding-site shape and surface chemistry jointly guide design of diverse, high-confidence protein sequences with
+    strong in silico support for target binding. MIMIC models assay-dependent RNA chemical probing with experimental context as semantic input rather
+    than a fixed output. MIMIC's aligned generative approach offers a strong foundation for unifying representation learning, conditional prediction,
+    and constrained biomolecular design in one model.
+
+### R01371 | 2026 | Unpublished | Lang: n/a
+TI: Donor-Aware scRNA-seq Benchmarks for IBD Classification
+AB: Donor-level disease classification from single-cell RNA sequencing (scRNA-seq) requires strict donor-aware cross-validation: naive pipelines that
+    split cells randomly conflate training and test donors, inflating reported performance through pseudoreplication. We present a donor-aware
+    benchmark evaluating three feature representations across two independent IBD cohorts: centered log-ratio (CLR) transformed cell-type composition,
+    GatedStructuralCFN dependency embeddings, and scVI variational autoencoder latent embeddings. The cohorts are the SCP259 ulcerative colitis atlas
+    (UC vs. Healthy, n=30 donors, 51 cell types) and the Kong 2023 Crohn's disease atlas (CD vs. Healthy, n=71 donors, 55-68 cell types across three
+    intestinal regions). Compartment-stratified CLR composition achieves AUROC 0.956 +/- 0.061 on SCP259; GatedStructuralCFN on the same features
+    achieves 0.978 +/- 0.050. In the Kong cohort, CFN achieves its best performance in the colon region (0.960 +/- 0.055 after feature filtering),
+    exceeding linear CLR (0.900 +/- 0.100), while terminal ileum classification is dominated by linear models (CatBoost CLR 0.967 +/- 0.075 vs. CFN
+    0.811 +/- 0.164). Cross-dataset transfer (CD->UC, four shared cell types) achieves AUC 0.833 with XGBoost CLR; the reverse direction performs at
+    chance. CFN edge stability analysis shows that compartment-wise composition eliminates spurious unit-sum-induced instability present in global
+    composition (Jaccard 0.026 vs. top-20 recurrence 1.0). CFN shows a consistent numerical advantage over linear models in the colon region of CD
+    (AUROC 0.960 vs. 0.900), though no inter-method comparison reached statistical significance at n<=34 donors per region. Compartment-aware feature
+    construction is critical for both classification performance and structural interpretability. Code:
+    https://github.com/Jonathan-321/sfn-scrna-study
+
+### R01372 | 2026 | Unpublished | Lang: n/a
+TI: GoForth: Language Models for RNA Design under Structure, Sequence, and Coding Constraints
+AB: RNA inverse sequence design has broad biological and engineering applications, but computational methods for practical design queries remain
+    limited. Such queries may impose several constraints at once, including target folds or motifs, fixed bases, and coding restrictions, while
+    leaving arbitrary sequence and structure in unspecified regions. Because these constraints may permit many acceptable sequences, we study RNA
+    design as a conditional generative modeling problem. The basic object is a conditional law over RNA sequences given a user-specified condition,
+    with full inverse folding as a special case. We introduce GoForth, a forward-trained RNA language model that conditions on structure, sequence,
+    and coding targets. The formulation separates three ingredients that are often entangled in RNA design: a sequence prior, a forward folding
+    sampler, and a reward or likelihood oracle. We train encoder-decoder models on witnessed folds rather than on outputs from an inverse-design
+    teacher and validate our methodology on full inverse-folding benchmarks, as well as tasks involving constraints on structure, sequence, and
+    coding. The resulting models achieve fast and high-quality candidate generation for mixed RNA design specifications. Moreover they furnish useful
+    semantic embeddings of design tasks and a robust learned notion of designability.
+
+### R01373 | 2026 | Unpublished | Lang: n/a
+TI: Flow Matching for Count Data
+AB: High-dimensional count data arise in applications such as single-cell RNA sequencing and neural spike trains, where mappings between distributions
+    across successive batches or time points form critical components of data analysis. The recent success of diffusion- and flow-based deep
+    generative models for images, video, and text motivates extending these ideas to count-valued settings, but many existing methods either treat
+    each count as a categorical state or transform counts into a continuous space, neither of which is natural or efficient when the count range is
+    large. We propose count-FM, a flow-matching framework for count data based on a continuous-time birth-death process with local unit jumps.
+    Count-FM learns marginal transitions efficiently in count space through simulation-free training of conditional transition rates, allowing
+    transport between arbitrary count-distributed source and target populations. In simulation, count-FM variants achieve strong sample quality while
+    using substantially fewer parameters. We further apply count-FM to scRNA-seq and neural spike-train data for unconditional generation, transport,
+    and conditional generation. Across these tasks, count-FM yields improved sample quality, greater modeling efficiency, and interpretable transport
+    paths.
+
+### R01374 | 2026 | Unpublished | Lang: n/a
+TI: Structural Interpretations of Protein Language Model Representations via Differentiable Graph Partitioning
+AB: Protein language models such as ESM-2 learn rich residue representations that achieve strong performance on protein function prediction, but their
+    features remain difficult to interpret as structural $\&$ evolutionary signals are encoded in dense latent spaces. We propose a plug-$\&$-play
+    framework that projects ESM-2 representations onto protein contact graphs $\&$ applies $\textbf{SoftBlobGIN}$, a lightweight Graph Isomorphism
+    Network with differentiable Gumbel-softmax substructure pooling, to perform structure-aware message passing $\&$ learn coarse functional
+    substructures for downstream prediction tasks. Across enzyme classification, SoftBlobGIN achieves 92.8\% accuracy $\&$ 0.898 macro-F1. Unlike post
+    hoc analysis of protein language models alone, our method produces directly auditable structural explanations: GNNExplainer recovers biologically
+    meaningful active-site residues, spatially localized functional clusters, $\&$ catalytic contact patterns. On binding-site detection, SoftBlobGIN
+    improves residue AUROC from $0.885$ using an ESM-2 linear probe to $0.983$, indicating that these structural explanations are not recoverable from
+    language-model features alone. Learned blob partitions provide an additional layer of interpretability by automatically grouping residues into
+    functional substructures, with blobs containing annotated active-site residues showing $1.85\times$ higher importance than other blobs
+    ($ρ{=}0.339$, $p{=}0.009$), without any active-site supervision. Our framework requires no retraining of the language model, adds only $\sim$1.1M
+    parameters, $\&$ generalises across ProteinShake tasks, achieving $F_{\max}$ of $0.733$ on Gene Ontology prediction $\&$ AUROC of $0.969$ on
+    binding-site detection. We position this as an interpretable structural companion to protein language models that makes their predictions more
+    transparent $\&$ auditable.
+
+### R01375 | 2026 | Unpublished | Lang: n/a
+TI: FedMM: Federated Collaborative Signal Quantization for Multi-Market CTR Prediction
+AB: Online platforms such as Amazon and Netflix serve users across multiple countries and regions, underscoring the importance of multi-market
+    recommendation (MMR). Most MMR methods adopt a pre-training and fine-tuning paradigm, in which a unified model is first trained on centralized,
+    global data and subsequently adapted to specific markets. However, this approach ignores the privacy of market data. While traditional federated
+    learning preserves privacy, it typically aims to obtain a global model by aggregating model parameters and does not account for significant market
+    heterogeneity. Additionally, because ID spaces are disjoint across markets, embedding-based aggregation strategies become ineffective. To overcome
+    these challenges, we propose a federated collaborative signal quantization (FedMM) method for multi-market click-through rate (CTR) prediction.
+    Our core idea leverages a discrete codebook mechanism to achieve privacy-preserving transmission and align disjoint ID spaces. We further employ a
+    hierarchical codebook structure to capture cross-market shared patterns and market-specific characteristics. Specifically, we deploy a residual
+    quantized variational autoencoder (RQ-VAE) with a dual-layer codebook mechanism for each market to quantize collaborative embeddings. The first
+    layer utilizes a global federated codebook, updated via aggregation to capture universally shared collaborative patterns, while the second layer
+    maintains a local codebook to learn market-specific semantics. Finally, the learned discrete codes, which integrate both general and specific
+    collaborative signals, are incorporated into downstream CTR models to enhance prediction accuracy across all markets. Extensive experiments on
+    benchmark datasets demonstrate that FedMM significantly improves recommendation performance with privacy guarantees.
+
+### R01376 | 2026 | Unpublished | Lang: n/a
+TI: RNA-FM: Flow-Matching Generative Model for Genome-wide RNA-Seq Prediction
+AB: Histopathology whole-slide images (WSIs) are routinely acquired in clinical practice and contain rich tissue morphology but lack direct molecular
+    architecture and functional programs defining pathological states, whereas RNA sequencing (RNA-seq) provides genome-wide transcriptional profiles
+    at substantial cost, thereby motivating WSI-based genome-wide transcriptomic prediction. Existing approaches for predicting gene expression from
+    WSIs predominantly rely on deterministic regression with one-to-one mapping, limiting their ability to capture biological heterogeneity and
+    predictive uncertainty. We propose RNA-FM, a flow-matching generative framework for genome-wide bulk RNA-seq prediction from WSIs. RNA-FM
+    formulates transcriptomic prediction as a continuous-time conditional transport problem, learning a velocity field that maps a simple prior to the
+    target gene expression distribution conditioned on morphologies. By integrating pathway-level structure, RNA-FM enables scalable and biologically
+    interpretable genome-wide gene expression imputation. Extensive experiments demonstrate that RNA-FM consistently outperforms state-of-the-art
+    approaches while maintaining biological meaningfulness. Code is available at https://github.com/YXSong000/RNA-FM.
+
+### R01377 | 2026 | Unpublished | Lang: n/a
+TI: Set-Aggregated Genome Embeddings for Microbiome Abundance Prediction
+AB: Microbiome functions are encoded within the genes of the community-wide metagenome. A natural question is whether properties of a microbial
+    community can be predicted just from knowing the raw DNA sequences of its members. In this work, we employ set-aggregated genome embeddings (SAGE)
+    to predict community-level abundance profiles, exploiting the few-shot learning capabilities of genomic language models (GLMs). We benchmark this
+    approach to show improved generalization on novel genomes compared to classical bioinformatics approaches. Model ablation shows that
+    community-level latent representations directly result in improved performance. Lastly, we demonstrate the benefits of intermediate
+    transformations between latent representations and demonstrate the differences between GLM embedding choices.
+
+### R01378 | 2026 | Unpublished | Lang: n/a
+TI: Learning with Shallow Neural Networks on Cluster-Structured Features
+AB: The success of deep learning in high-dimensional settings is often attributed to the presence of low-dimensional structure in real-world data.
+    While standard theoretical models typically assume that this structure lies in the target function, projecting unstructured inputs onto a
+    low-dimensional subspace, data such as images, text or genomic sequences exhibit strong spatial correlations within the input space itself. In
+    this paper, we propose a tractable model to study how these correlations affect the sample complexity of learning with gradient descent on shallow
+    neural networks. Specifically, we consider targets that depend on a small number of latent Boolean variables, and input features grouped into
+    clusters and correlated with the latent variables. Under an identifiability assumption, we show that for a layerwise gradient-descent variant, the
+    sample complexity scales with the number of hidden variables and, when the signal-to-noise ratio is sufficiently high, is independent of the input
+    dimension, up to logarithmic terms. We empirically test our theoretical findings on both synthetic and real data.
+
+### R01379 | 2026 | Unpublished | Lang: n/a
+TI: scHelix: Asymmetric Dual-Stream Integration via Explicit Gene-Level Disentanglement
+AB: A critical challenge in single-cell RNA sequencing (scRNA-seq) integration is resolving the tension between eliminating batch effects and
+    maintaining biological fidelity. While recent evidence indicates that batch effects manifest heterogeneously across genes, most existing methods
+    process the transcriptome uniformly, frequently resulting in over-correction and loss of subtle biological signals. To address this, we present
+    scHelix, a dataset-adaptive framework that fundamentally changes how features are processed by explicitly partitioning genes into domain-invariant
+    Anchors and domain-sensitive Variants at the input level. scHelix utilizes a dual-stream sparse diffusion encoder equipped with stop-gradient
+    graph caching to efficiently learn multi-scale structural representations. The core of our approach is a novel asymmetric Align-Refine-Fuse
+    protocol: the unstable Variant stream is first aligned to the robust topology of the Anchor stream, followed by a conservative refinement phase
+    where the Anchor stream absorbs denoised details via bounded residual gating. This divide-and-conquer architecture prevents shortcut learning and
+    ensures robust batch removal without compromising the integrity of biological clusters. Extensive benchmarking demonstrates that scHelix
+    outperforms state-of-the-art methods.
+
+### R01380 | 2026 | Unpublished | Lang: n/a
+TI: Modeling Temporal scRNA-seq Data with Latent Gaussian Process and Optimal Transport
+AB: Single-cell RNA sequencing provides insights into gene expression at single-cell resolution, yet inferring temporal processes from these static
+    snapshot measurements remains a fundamental challenge. Current approaches utilizing neural differential equations and flows are sensitive to
+    overfitting and lack careful considerations of biological variability. In this work, we propose a generative framework that models population
+    trends using a latent heteroscedastic Gaussian process (GP) approximated by Hilbert space methods. To address the absence of genuine cell
+    trajectories, we leverage an optimal transport (OT) objective that aligns generated and observed population distributions. Our method explicitly
+    captures biological heterogeneity by incorporating cell-specific latent time and cell type conditioning to disentangle temporal asynchrony and
+    trajectories to different cell types. We demonstrate state-of-the-art performance on complex interpolation and extrapolation benchmarks and
+    introduce a novel gradient-based strategy for inferring perturbation trajectories.
+
+### R01381 | 2026 | Unpublished | Lang: n/a
+TI: From Snapshots to Trajectories: Learning Single-Cell Gene Expression Dynamics via Conditional Flow Matching
+AB: Single-cell RNA sequencing (scRNA-seq) provides high-dimensional profiles of cellular states, enabling data-driven modeling of cellular dynamics
+    over time. In practice, time-resolved scRNA-seq is collected at only a few discrete time points as unpaired snapshot populations, leaving
+    substantial temporal gaps. This motivates trajectory inference at unmeasured time points. Existing methods mainly follow two directions,
+    optimal-transport (OT) alignment provides distribution-level matching between observed snapshots, while continuous-time generative models support
+    forecasting via learned dynamics. However, two challenges remain: (i) unpaired snapshots render local transitions between adjacent time points
+    ambiguous, leading to unstable supervision; and (ii) long-horizon prediction relies on repeated integration, where small modeling errors compound
+    and cause distribution drift. To address these challenges, we propose single-cell Flow Matching (scFM), a latent generative framework based on
+    coupling-conditioned flow matching. First, we compute entropically regularized OT couplings between adjacent snapshots and use them to construct
+    soft, weighted flow-matching targets for learning time-dependent velocity fields. Second, we learn bidirectional velocity fields and leverage
+    their consistency to refine couplings and improve temporal coherence under sparse supervision. Third, we introduce distribution-level alignment
+    and latent dynamic regularization to anchor long rollouts and mitigate drift. Experiments on real-world time-series scRNA-seq datasets show that
+    scFM consistently improves distributional prediction performance for both temporal interpolation and extrapolation. Moreover, scFM yields more
+    accurate trajectory reconstruction and temporally coherent visualizations where intermediate time points are absent, indicating a more faithful
+    recovery of underlying temporal gene expression dynamics.
+
+### R01382 | 2026 | Unpublished | Lang: n/a
+TI: C3P: Contrastive promoter-protein pretraining yields representations capturing bacterial gene regulation
+AB: Despite the increasing scale of genome language models (gLMs), their ability to decode the function of regulatory sequences remains unclear. gLM
+    pretraining relies on sequence reconstruction, which may struggle due to the noisy, rapidly evolving nature of regulatory DNA. Self-supervised
+    contrastive approaches provide a promising alternative. Inspired by language-image architectures like CLIP, we introduce contrastive
+    promoter-protein pretraining (C3P). By learning to align promoters to their corresponding proteins, we leverage the rich representations of
+    proteins learned by protein language models as supervisory signal for the learning of promoter representations. After training on 88 million
+    bacterial promoter-protein pairs, we evaluate the predictive power of C3P-learned promoter representations for inference of curated regulatory
+    annotations, finding multi-fold improvement over leading gLMs. We also introduce zero-shot co-regulated gene retrieval, the ability to find
+    co-regulated genes in a genome using no experimental data. We find that compared to a randomly initialized baseline, C3P training consistently
+    provides significant zero-shot performance gains, unlike gLMs. Scaling analysis reveals the potential for further improvement as well as the
+    efficiency of C3P, which achieved strong performance at a fraction of the training cost of leading gLMs. In addition to demonstrating that C3P
+    training is effective for learning representations of bacterial regulatory sequences, our strong zero-shot co-regulated gene retrieval performance
+    suggests the possibility of decoding gene regulation for millions of bacteria from their genomes alone.
+
+### R01383 | 2026 | Unpublished | Lang: n/a
+TI: MolLingo: Molecule-Native Representations for LLM-Powered Scientific Agents
+AB: We present MolLingo, a multi-agent system that emulates the reasoning process of a chemist to automate molecular design. Existing LLM-based
+    approaches either operate as standalone generative models without access to external tools or lack the multi-agent coordination and shared memory
+    needed for iterative, evidence-driven reasoning across the molecular design pipeline. MolLingo addresses this by coordinating a Literature Agent,
+    a Chemist Agent, and an Orchestrator through a shared memory module, with each agent equipped with domain-specific tools. To enable effective
+    molecular reasoning, we introduce BRICS-based Fragment Enumeration (BFE), a synthesis-aware molecular fragmentation method that decomposes
+    molecules into chemically meaningful building blocks represented as block-based SMILES paired with common chemical names. This representation
+    bridges molecular structure and LLM semantic space, enabling block-level reasoning and editing that is difficult with raw SMILES alone. As a case
+    study in early-stage therapeutic design, MolLingo further grounds the Chemist Agent's reasoning in binding site geometry and residue-level protein
+    context derived from molecular docking to optimize molecules for stronger target binding. Across four benchmarks, MolLingo consistently
+    outperforms frontier LLMs and specialized baselines, including a fourfold docking score improvement over GPT-5.4 despite using the same underlying
+    model, consistent drug property optimization gains across multiple LLM backbones, and state-of-the-art results on TOMG-Bench, surpassing both
+    frontier LLMs and the RL-based optimization method RePO. Our results suggest that LLMs are already capable molecular design assistants when guided
+    through chemically meaningful representations and biologically grounded structural context. Code is available at:
+    https://anonymous.4open.science/status/MolLingo-7450.
+
+### R01384 | 2026 | Unpublished | Lang: n/a
+TI: Effective Biological Representation Learning by Masking Gene Expression
+AB: RNA sequencing produces rich and diverse datasets of gene expression, offering compelling insights into cellular state and function that have many
+    applications in drug discovery. Modeling such data is challenging due to inherent technical noise and experimental batch effects, as evidenced by
+    many existing transcriptomic foundation models (FMs) underperforming relative to linear baselines. Such results raise the question of whether deep
+    representation learning provides a distinct advantage over the direct use of raw transcript counts. Our work explores this by developing a new
+    self-supervised model, TxFM, with a focus on inductive representation learning evaluations. TxFM employs a masked autoencoding approach tailored
+    to diverse RNA-seq count data, and our ablation study empirically identifies crucial architecture configurations required for strong transfer
+    performance. Additionally, we curate a public training corpus, DiverseRNA-1.4M, and find that TxFM trained on this curated dataset yields
+    high-fidelity gene representations that outperform FMs trained on atlas-scale corpora over 100x larger. Overall, our results indicate that
+    inductive self-supervised learning is a viable modeling approach for transcriptomics representation, provided a careful synthesis of model
+    architecture and training data curation.
+
+### R01385 | 2026 | Unpublished | Lang: n/a
+TI: Generative Modeling of Discrete Latent Structures via Dynamic Policy Gradients
+AB: Many scientific problems require inferring unobserved mechanistic latent states from indirect observations. While classical approaches, including
+    expectation maximization, do not scale to combinatorially large spaces, deep learning approaches such as variational autoencoders typically form
+    artificial latent states rather than reconstructing the mechanistic ground-truth states. Here, we introduce GReinSS, a policy learning framework
+    that uses dynamically rescaled rewards to learn latent state distributions that maximize the observed data likelihood. We show that GReinSS
+    accurately reconstructs simulated latent sets and latent graphs, outperforming alternative policy learning and generative modeling baselines.
+    Additionally, GReinSS reconstructs isoforms from real short-read RNA sequencing data that better match isoforms detected by orthogonal long-read
+    sequencing than the standard RSEM algorithm. Overall, GReinSS is a principled and practically effective approach for generative modeling and
+    inference of combinatorial latent states from indirect observations.
+
+### R01386 | 2026 | Unpublished | Lang: n/a
+TI: scCBGM: Interpretable Single-Cell Counterfactual Editing
+AB: Understanding cellular phenotypes and how they respond to perturbations is critical for disease biology and therapeutic design. Single-cell RNA
+    sequencing enables characterization at cellular resolution, yet the combinatorial space of conditions makes exhaustive experimental mapping
+    infeasible. We introduce single-cell Concept Bottleneck Generative Models (scCBGM), a framework for interpretable and precise counterfactual
+    editing of individual cells. scCBGM adapts concept bottleneck architectures for single-cell data through decoder skip connections and a
+    cross-covariance penalty that promotes disentanglement without dimensional constraints. We extend the framework to flow matching models, enabling
+    concept-guided editing in both encoding-decoding and generation regimes. To enable rigorous evaluation, we develop a synthetic benchmark with
+    ground-truth counterfactuals. Across multiple real datasets, scCBGM demonstrates superior performance in combinatorial generalization and
+    counterfactual prediction, supported by cell-level validation on synthetic data and population-level benchmarks on real datasets.
+
+### R01387 | 2026 | Unpublished | Lang: n/a
+TI: Flexible Flows for Biological Sequence Design
+AB: Designing functional biological sequences requires navigating vast discrete spaces under strict evolutionary and biophysical constraints. Discrete
+    Flow Matching (DFM) offers a generative framework over such spaces, but existing approaches rely on biologically uninformative couplings and offer
+    limited flexibility for variable-length sequence generation and fine-grained control. We propose a structured coupling that encodes
+    domain-specific preferences among sequence elements, biasing the source distribution toward plausible regions without modifying the flow objective
+    or training procedure. Building on this, we introduce a latent edit-based rate parameterization that models variable-length generation via edit
+    operations conditioned on a shared global latent, akin to a latent variable model, while remaining tractable. We further introduce a latent
+    classifier-free guidance mechanism that steers generation coherently in continuous latent space, along with Dirichlet-prior temperature scaling
+    for test-time control over edit operations. Our method achieves state-of-the-art performance across diverse biological sequence tasks, including
+    density estimation, unconditional and conditional DNA sequence generation, and peptide sequence generation. Our code is available at
+    https://github.com/Aalto-QuML/FlexFlow.
+
+### R01388 | 2026 | Unpublished | Lang: n/a
+TI: m6A-FORM: An m6A-focused Foundation Model for Decoding m6A Regulatory Function
+AB: N6-methyladenosine (m6A) regulates mRNA fate through site-specific methylation, reader recognition and downstream effects on RNA stability and
+    decay. However, current computational approaches focus mainly on site prediction, leaving unresolved the broader challenge of inferring m6A
+    regulatory context and function from epitranscriptomic profiles. Here we present m6A-FORM, an m6A-focused foundation model for for regulatory
+    discovery. Pretrained on 24.9 million RNA sequence windows from 22.5 million MeRIP-seq regions across 143 human studies, m6A-FORM learns reusable
+    representations of m6A-associated transcript contexts. We adapt this encoder to single-nucleotide m6A discovery, regulator-binding prediction,
+    YTHDF2-associated decay prediction and tissue-scale epitranscriptomic mapping. m6A-FORM predicts binding of 19 m6A readers, writers and erasers
+    and identifies sequence and RBP-context features associated with YTHDF2-mediated RNA degradation. Applied to 67 datasets from 24 human tissues, it
+    identifies tissue-conserved m6A sites linked to stronger methylation, reader binding, RBP occupancy and decay propensity.
+
+### R01389 | 2026 | Unpublished | Lang: n/a
+TI: scLLM-DSC: LLM-Knowledge Enhanced Cross-Modal Deep Structural Clustering for Single-Cell RNA Sequencing
+AB: Clustering is fundamental to scRNA-seq analysis, serving as a cornerstone for identifying cell populations and resolving tissue heterogeneity.
+    However, existing methods focus on mining numerical statistical patterns, suffering from semantic agnosticism by neglecting the intrinsic
+    biological functions encoded by genes. While Large Language Models (LLMs) offer promising semantic capabilities, their direct adaptation to cell
+    clustering is hindered by the structural mismatch between generative pre-training objectives and discriminative downstream tasks. To bridge this
+    gap, we propose scLLM-DSC, a novel LLM-Knowledge Enhanced Cross-Modal Deep Structural Clustering framework. Diverging from data-driven paradigms,
+    scLLM-DSC establishes a semantically-grounded representation by synergizing two views: a Knowledge-Driven Semantic View derived from NCBI gene
+    priors and contextualized Cell2Sentence embeddings, and a Structure-Aware Topological View extracted via a graph-guided encoder. Crucially, we
+    introduce a cross-modal contrastive alignment mechanism to enforce consistency between biological semantics and transcriptomic features within a
+    unified latent space. Extensive benchmarks demonstrate that scLLM-DSC significantly outperforms eleven state-of-the-art baselines in clustering
+    accuracy.
+
+### R01390 | 2026 | Unpublished | Lang: n/a
+TI: Asymptotically Optimal Codes for Correcting Burst Deletions and Insertions in Labeled DNA Sequences
+AB: Fluorescent labeling is a cornerstone of DNA visualization and a key enabler of random access in DNA-based data storage. However, the stochastic
+    nature of biochemical processes, including synthesis, hybridization, and optical readout, induces \emph{burst} synchronization errors within the
+    resulting labeling sequences. To address this critical challenge, we formally introduce \emph{burst $t$-deletion/insertion $\mathcal{A}$-labeling
+    codes,} designed to correct a single burst of $t$ deletions or insertions in the label domain. Our contributions are threefold. \begin{itemize}
+    \item \textbf{Fundamental limit.} We establish an information-theoretic lower bound of $\log_4 n + \mathcal{O}(1)$ on the redundancy of any such
+    code for all $t \ge 1$ with $t \mid n$. To the best of our knowledge, this resolves the first information-theoretic lower bound even for the
+    single-error case \(t=1\). \item \textbf{Explicit construction.} For $t \ge 2$, $t \mid n$, and $n \ge 7t + 3$, we propose explicit encoding and
+    decoding algorithms, both running in $\mathcal{O}(n^2)$ time. A novel generalized Run-Length Limited (RLL) constraint is introduced to bridge the
+    structural mismatch between the DNA encoding domain and the label error domain. \item \textbf{Asymptotic optimality.} The proposed scheme achieves
+    redundancy $\log_4 n + (t-1)\log_4 \log_{8/3} n + \mathcal{O}(1)$, matching the dominant term of the lower bound up to a small
+    $\mathcal{O}(\log\log n)$ overhead, rendering the construction asymptotically optimal for fixed $t$. \end{itemize}
+
+### R01391 | 2026 | Unpublished | Lang: n/a
+TI: PepLLM: ESM-Guided Llama for Structured Protein-Peptide Binding Interface Analysis
+AB: Protein-peptide interactions are central to cellular regulation and peptide-based drug discovery, yet existing computational methods mainly focus
+    on interaction classification, binding-site prediction, or peptide binder generation. These formulations provide limited insight into the
+    physicochemical mechanisms that determine how a peptide binds to a protein. In this work, we introduce \textbf{PepLLM}, an instruction-tuned
+    framework for structured protein-peptide interface understanding. Given protein-peptide sequences, PepLLM generates a machine-readable JSON
+    annotation describing multiple interface properties, including peptide burial state, hydrogen-bond density, salt-bridge presence, hotspot
+    residues, hydrophobicity, and electrostatic complementarity. To support this task, we construct a new protein-peptide interface dataset by
+    integrating structural interface analysis, solvent-accessible surface area computation, hydrophobic burial estimation, electrostatic potential
+    calculation, and redundancy-aware data splitting. PepLLM connects a pretrained ESM encoder with a LLaMA decoder through a nonlinear modality
+    adapter. The adapted ESM residue embeddings are injected into the LLaMA prompt as continuous soft tokens via placeholder-token replacement,
+    enabling the decoder to generate structured interface annotations under instruction tuning. By moving beyond single-label prediction toward
+    multi-property and mechanism-aware generation, PepLLM establishes a new task and modeling paradigm for interpretable protein-peptide interface
+    analysis.
+
+### R01392 | 2026 | Unpublished | Lang: n/a
+TI: Information from coincidences
+AB: We prove a single algebraic mixed coincidence identity that unifies a broad swath of information-theoretic variational results. For any family of
+    priors $\{π_i\}$ and real exponents $\{ α_i \}$, the log of the mixed count $E_{x\simν}\!\left[\prod_{i=1}^W π_i^{α_i}(x)\right]$ is
+    simultaneously a Boltzmann coincidence weight, an exponential-family normalizer, a maximum-entropy value, and a KL-barycenter optimum. The
+    identity yields a unified derivation of classical cornerstones of information theory: concentration of empirical distributions (Sanov-type
+    decompositions and Gibbs conditioning), hypothesis-testing error exponents (Chernoff information and its multi-way analogue), change-of-measure
+    inequalities (Donsker-Varadhan and PAC-Bayes), and laws governing rare-pattern coincidences (Erdos-Renyi run-length, iterative guesswork,
+    rate-distortion, and birthday thresholds). Each is recovered as a specialization of the same algebraic equality. It strictly generalizes the
+    classical Renyi entropy and divergence variational formulas (one and two priors respectively) to a $W$-prior simplex, and holds for unnormalized
+    and continuum-indexed priors. Among its consequences are an exact multi-prior PAC-Bayes penalty that subtracts an explicit "coincidence bonus"
+    from the usual single-prior posterior penalty, and the asymptotic MAP error exponent for $W$-ary hypothesis testing as an edge-restricted simplex
+    optimum. We demonstrate the calculus at scale on two large alphabets encoding richly modeled sequential languages: on language-model next-token
+    predictives where we recover contrastive decoding, and on human genomic regulatory sequence where it separates correlated from diverse prior
+    families along a sliding-window trace.
+
+### R01393 | 2026 | Unpublished | Lang: n/a
+TI: Data-Driven Duration Management -- Term Structure Forecasting Using Machine Learning
+AB: This paper compares different methods for forecasting the term structure of U.S. and European zero-coupon government bonds using both traditional
+    econometric and Machine Learning (ML) approaches. We compare classical models (e.g., Dynamic Nelson-Siegel (DNS) and Principal Component Analysis
+    (PCA)) with different Neural Network (NN) architectures, including those inspired by the classical models, on the U.S. Treasury market and bonds
+    issued by the European Central Bank (ECB). To enhance predictive performance, macroeconomic variables are incorporated. The findings for both
+    markets are separately analyzed and compared. To this end, we propose a robust model evaluation framework combining statistical accuracy metrics -
+    such as RMSE, MAE, and directional accuracy - with the economic relevance of a quantitative bond trading strategy. Results show that NNs
+    consistently outperform traditional models in both forecasting accuracy and portfolio performance. For the U.S., the most effective approach is a
+    direct-forecasting NN that incorporates DNS factors to reduce the dimensionality of zero-rate data and an Autoencoder (AE) to extract
+    macroeconomic features, while for Europe, the optimal model is a factor-based NN using PCA-derived zero-rate factors without the integration of
+    macroeconomic variables. Overall, the paper demonstrates how combining traditional modeling approaches with modern ML techniques and evaluation
+    can improve yield curve forecasts and support applications in fixed-income portfolio construction.
+
+### R01394 | 2026 | Unpublished | Lang: n/a
+TI: scKDGM: KAN-guided Dynamic Graph Masked Learning for Single-Cell RNA-seq Clustering
+AB: Single-cell RNA sequencing (scRNA-seq) clustering is essential for identifying cell types, but high dimensionality, sparsity, dropout, and
+    technical noise hinder robust expression representation and cell graph construction. Existing masked autoencoders mainly use expression recovery
+    for feature reconstruction, while graph clustering methods usually depend on fixed KNN graphs and do not feed recovered expression back into graph
+    optimization. We propose scKDGM, a KAN-guided dynamic graph masked learning framework for scRNA-seq clustering. scKDGM uses graph-aware
+    distribution preserving gene masking (GDP-Mask) to perturb cell identity, a KAN-based TAKGCN encoder to learn masked-view representations,
+    mask-guided expression recovery to construct a dynamic graph, and cross-view contrastive learning to transfer recovery signals into topology
+    updates. A ZINB loss models overdispersion and zero inflation. Experiments on 12 real scRNA-seq datasets show that scKDGM outperforms 10 baselines
+    in average NMI and ARI.
+
+### R01395 | 2026 | Unpublished | Lang: n/a
+TI: DNA Language Models: An Assessment of Pre-Training for Fine-Tuning Tasks
+AB: Recent breakthroughs in foundation models and Large Language Models (LLMs) have introduced new opportunities for studying and decoding genomic
+    sequences. Several state-of-the-art approaches, such as DNABERT2, rely on transformer-based architectures, while others, such as ConvNova, still
+    build upon more conventional convolutional models. However, systematic benchmark comparisons across these methods remain scarce. Given that
+    transformer-based models require extensive and costly pretraining, it is crucial to evaluate whether their performance gains justify this
+    overhead. Moreover, LLMs such as DNABERT2 typically rely on Byte Pair Encoding (BPE) tokenization, whose relevance for DNA sequence representation
+    is still debated within the genomics community. In this work, we investigate three key questions: (i) do transformer-based models provide
+    sufficient improvements on fine-tuning tasks upon heavy pretraining, (ii) what is the actual contribution of pretraining in this setting, and
+    (iii) how does BPE tokenization impact performance on genomics-related tasks?
+
+### R01396 | 2026 | Unpublished | Lang: n/a
+TI: Resolving superposition in AI for interpretability and cross-modal alignment in patient-neuronal images
+AB: Artificial intelligence is transforming our capability to solve biological challenges. In dimensionality bottleneck regimes exacerbated by
+    high-dimensional biological data, neural networks force distinct concepts into the lower dimensions known as superposition. Although this
+    superposition is widely known to hinder interpretability, its impact on corrupting the geometry of latent spaces remains critically overlooked.
+    Here, we utilized sparse autoencoders (SAEs) trained on over 100,000 multiplexed images of patient-derived Parkinson's disease and healthy neurons
+    to resolve superposition. This approach bypasses the mathematical non-uniqueness of feature attribution by shifting to interpretable latent
+    representation analysis. We theoretically and empirically demonstrate that superposition contaminates representational metric spaces, and thereby
+    SAEs successfully recover geometric fidelity. By treating these geometrically purified representations as single-cell state vectors, we adapted
+    single-cell RNA sequencing (scRNA-seq) data analysis methodologies directly to the image domain. Finally, we introduce GW-map, utilizing
+    Gromov-Wasserstein optimal transport to align these image representations with authentic scRNA-seq data de novo. This coupling reconstructs
+    hierarchical neuronal pathology pathways such as Calcium-AIS scaffold, without reference spatial transcriptomics, establishing a scalable
+    foundation for spatial biology. Code is available at https://github.com/jijihihi/Bio\_superposition
+
+### R01397 | 2026 | Unpublished | Lang: n/a
+TI: Causal dictionary learning reveals and validates transcription-factor binding features in genomic language models
+AB: Genomic language models achieve strong performance across regulatory-genomics tasks, yet what these models internally represent remains opaque,
+    and the field lacks a principled procedure for verifying that an apparent ``concept'' inside a model is real rather than an artifact of sequence
+    composition. We introduce a framework that combines sparse dictionary learning with causal intervention to extract, validate, and causally test
+    interpretable features in genomic foundation models. Training top-$k$ sparse autoencoders on the hidden activations of two architecturally
+    distinct models, Nucleotide Transformer ($6$-mer tokenization) and DNABERT-2 (byte-pair encoding), we recover thousands of monosemantic features
+    that map to transcription-factor (TF) sequence motifs. We show that the naive validation of such features against position weight matrices is
+    severely confounded by GC composition and repetitive elements, producing hundreds of spurious ``TF features'', and we develop a
+    composition-matched, binding-resolved protocol that removes these confounds. Critically, we move beyond correlation: by ablating individual
+    dictionary directions during the model's forward pass and measuring the induced shift in the model's own predictive distribution, we establish
+    that specific features are \emph{causally} used to represent cell-type-specific TF binding, not merely motif presence. Across three transcription
+    factors (CTCF, GATA1, REST) and both architectures, causally validated binding features emerge reproducibly ($7$--$14$ of $15$ tested features per
+    condition), while two classes of negative control, scrambled binding labels and randomly selected features, yield no detectable signal. The
+    framework is purely computational, uses only public data, and provides a reusable standard for interpretability claims in genomic deep learning.
+
+### R01398 | 2026 | Unpublished | Lang: n/a
+TI: Zero-Cost Virtual RNA: Approximating Immunotherapy Signatures via Cross-Modal WSI Retrieval
+AB: Identifying the ``Inflamed'' immunophenotype in Gastric Adenocarcinoma predicts immunotherapy response but requires an expensive 10-gene RNA
+    signature. While deep learning on standard H\&E slides offers a scalable alternative, conventional binary classifiers oversimplify continuous RNA
+    data and introduce label noise. To resolve this, we propose VITA (VIrtual Transcriptomic Approximation). By aligning H\&E and RNA into a joint
+    latent space during training, VITA requires only standard H\&E at inference to retrieve morphologically similar historical cases and approximate
+    the continuous RNA signature. Achieving 0.72 classification accuracy and a 0.66 Spearman correlation, VITA provides a cost-effective ``virtual
+    transcriptomics'' pre-screening tool that preserves the continuous phenotypic spectrum without requiring genomic sequencing.
+
+### R01399 | 2026 | Unpublished | Lang: n/a
+TI: Decoding Phenotypes: A Framework for Fusing Genomic Language Models and Neuroimaging
+AB: Neuroimaging and genetic testing are two important clinical references for nervous system diseases, offering complementary diagnostic information.
+    However, integrating genomic and neuroimaging data for precise disease diagnosis is challenging due to cross-modality heterogeneity. Existing
+    imaging-genetics approaches mainly encode genetic information as hard-coded labels, which lose the local sequence context around
+    disease-associated variants. To address this limitation, we propose GeneFuse, a multimodal learning framework that aligns genetic representations
+    from pre-trained Genomic Language Models (GLMs) with features extracted from images. GeneFuse integrates two components: (1) Genotype-Conditioned
+    Feature Modulation (GCFM), a FiLM-inspired module that uses genomic embeddings to modulate image feature maps; and (2) Uncertainty-aware Genomic
+    Residual Fusion (U-GRF), a fusion strategy that uses imaging-derived predictive uncertainty to gate the contribution of genotypic features. We
+    evaluate GeneFuse on early cognitive decline identification (NC vs. MCI) and dementia screening (NC vs. AD). In the APOE-centered setting,
+    GeneFuse achieves AUROCs of 0.77 and 0.83, outperforming existing imaging-genetics fusion methods. These results indicate that GLM-derived genomic
+    embeddings provide additional information to imaging.
+
+### R01400 | 2026 | Unpublished | Lang: n/a
+TI: Physics-Aligned Deep Learning Enables SERS Resolving and Sequencing of Dynamic Single-Molecule DNA Oligomers in Plasmonic Nanocavity
+AB: Single-molecule surface-enhanced Raman spectroscopy (SM-SERS) captures dynamic molecular behavior with ultrahigh sensitivity, but its biopolymer
+    analysis is hindered by strong spectral heterogeneity, transient hotspot sampling, and background interference. Here, we develop a physics-aligned
+    deep learning framework integrating contrastive attention-based multiple-instance learning (CAMIL), a tri-channel multi-kernel CNN classifier, and
+    trajectory-level transition-guided sequence reconstruction to decode single-molecule DNA oligomer dynamics in a plasmonic nanocavity. In this
+    work, CAMIL mines informative spectra enriched with chain-embedded nucleotide and dinucleotide signatures from contrastive positive and negative
+    DNA trajectory bags, generating a single-molecule DNA-segment spectral-states library. This library trains a 12-class CNN to assign query
+    time-resolved DNA SM-SERS frames to high-confidence DNA-segment states, enabling trajectory-level analysis of state composition, dwell length,
+    entropy, switching frequency, and transition matrix. The transition matrix is further converted into state-transition-edge evidence for candidate
+    sequence scoring, enabling asymmetric DNA sequences inference from confined stochastic sampling dynamics. This framework transforms SM-SERS
+    heterogeneity into quantitative analytical information, advancing dynamic single-molecule decoding.
+
+=== END OF BATCH b028 (50 records) ===

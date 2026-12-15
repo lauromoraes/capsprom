@@ -1,0 +1,52 @@
+{
+ "tool": "sr-screener 1.0.0",
+ "files": [
+  {
+   "file": "arxiv_a_wide.ris",
+   "format": "ris",
+   "records": 1032,
+   "databases": {
+    "arXiv": 1032
+   }
+  },
+  {
+   "file": "arxiv_b.ris",
+   "format": "ris",
+   "records": 393,
+   "databases": {
+    "arXiv": 393
+   }
+  },
+  {
+   "file": "europepmc_a_wide.ris",
+   "format": "ris",
+   "records": 882,
+   "databases": {
+    "Europe PMC": 882
+   }
+  },
+  {
+   "file": "europepmc_b.ris",
+   "format": "ris",
+   "records": 432,
+   "databases": {
+    "Europe PMC": 432
+   }
+  }
+ ],
+ "by_database": {
+  "arXiv": 1425,
+  "Europe PMC": 1314
+ },
+ "raw_total": 2739,
+ "unique_total": 2704,
+ "duplicates_removed": 35,
+ "no_abstract": 9,
+ "overlap": {
+  "arXiv": 1396,
+  "arXiv + Europe PMC": 27,
+  "Europe PMC": 1281
+ },
+ "batches": 55,
+ "max_record_lines": 38
+}

@@ -1,0 +1,599 @@
+BATCH b005 -- 50 records: R00201 .. R00250
+
+### R00201 | 2019 | Unpublished | Lang: n/a
+TI: Using dynamic routing to extract intermediate features for developing scalable capsule networks
+AB: Capsule networks have gained a lot of popularity in short time due to its unique approach to model equivariant class specific properties as
+    capsules from images. However the dynamic routing algorithm comes with a steep computational complexity. In the proposed approach we aim to create
+    scalable versions of the capsule networks that are much faster and provide better accuracy in problems with higher number of classes. By using
+    dynamic routing to extract intermediate features instead of generating output class specific capsules, a large increase in the computational speed
+    has been observed. Moreover, by extracting equivariant feature capsules instead of class specific capsules, the generalization capability of the
+    network has also increased as a result of which there is a boost in accuracy.
+
+### R00202 | 2019 | Unpublished | Lang: n/a
+TI: Exploring Deep Anomaly Detection Methods Based on Capsule Net
+AB: In this paper, we develop and explore deep anomaly detection techniques based on the capsule network (CapsNet) for image data. Being able to
+    encoding intrinsic spatial relationship between parts and a whole, CapsNet has been applied as both a classifier and deep autoencoder. This
+    inspires us to design a prediction-probability-based and a reconstruction-error-based normality score functions for evaluating the "outlierness"
+    of unseen images. Our results on three datasets demonstrate that the prediction-probability-based method performs consistently well, while the
+    reconstruction-error-based approach is relatively sensitive to the similarity between labeled and unlabeled images. Furthermore, both of the
+    CapsNet-based methods outperform the principled benchmark methods in many cases.
+
+### R00203 | 2019 | Unpublished | Lang: n/a
+TI: The Statistical Analysis of the Live TV Bit Rate
+AB: This paper studies the statistical nature of TV channels streaming variable bit rate distribution and allocation. The goal of the paper is to
+    derive the best-fit rate distribution to describe TV streaming bandwidth allocation, which can reveal traffic demands of users. Our analysis uses
+    multiplexers channel bandwidth allocation (PID) data of 13 TV live channels. We apply 17 continuous and 3 discrete distributions to determine the
+    best-fit distribution function for each individual channel and for the whole set of channels. We found that the generalized extreme distribution
+    fitting most of our channels most precisely according to the Bayesian information criterion. By the same criterion tlocationscale distribution
+    matches best for the whole system. We use these results to propose parameters for streaming server queuing model. Results are useful for streaming
+    servers scheduling policy design process targeting to improve limited infrastructural resources, traffic engineering through dynamic routing at
+    CDN, SDN.
+
+### R00204 | 2020 | Unpublished | Europe PMC: Journal article | Lang: n/a
+TI: Analog Forecasting of Extreme-Causing Weather Patterns Using Deep Learning.
+AB: Numerical weather prediction models require ever-growing computing time and resources but, still, have sometimes difficulties with predicting
+    weather extremes. We introduce a data-driven framework that is based on analog forecasting (prediction using past similar patterns) and employs a
+    novel deep learning pattern-recognition technique (capsule neural networks, CapsNets) and an impact-based autolabeling strategy. Using data from a
+    large-ensemble fully coupled Earth system model, CapsNets are trained on midtropospheric large-scale circulation patterns (Z500) labeled 0-4
+    depending on the existence and geographical region of surface temperature extremes over North America several days ahead. The trained networks
+    predict the occurrence/region of cold or heat waves, only using Z500, with accuracies (recalls) of 69-45% (77-48%) or 62-41% (73-47%) 1-5 days
+    ahead. Using both surface temperature and Z500, accuracies (recalls) with CapsNets increase to ∼ 80% (88%). In both cases, CapsNets outperform
+    simpler techniques such as convolutional neural networks and logistic regression, and their accuracy is least affected as the size of the training
+    set is reduced. The results show the promises of multivariate data-driven frameworks for accurate and fast extreme weather predictions, which can
+    potentially augment numerical weather prediction efforts in providing early warnings.
+
+### R00205 | 2019 | Unpublished | Lang: n/a
+TI: Training capsules as a routing-weighted product of expert neurons
+AB: Capsules are the multidimensional analogue to scalar neurons in neural networks, and because they are multidimensional, much more complex routing
+    schemes can be used to pass information forward through the network than what can be used in traditional neural networks. This work treats
+    capsules as collections of neurons in a fully connected neural network, where sub-networks connecting capsules are weighted according to the
+    routing coefficients determined by routing by agreement. An energy function is designed to reflect this model, and it follows that capsule
+    networks with dynamic routing can be formulated as a product of expert neurons. By alternating between dynamic routing, which acts to both find
+    subnetworks within the overall network as well as to mix the model distribution, and updating the parameters by the gradient of the contrastive
+    divergence, a bottom-up, unsupervised learning algorithm is constructed for capsule networks with dynamic routing. The model and its training
+    algorithm are qualitatively tested in the generative sense, and is able to produce realistic looking images from standard vision datasets.
+
+### R00206 | 2019 | Unpublished | Lang: n/a
+TI: Training products of expert capsules with mixing by dynamic routing
+AB: This study develops an unsupervised learning algorithm for products of expert capsules with dynamic routing. Analogous to binary-valued neurons in
+    Restricted Boltzmann Machines, the magnitude of a squashed capsule firing takes values between zero and one, representing the probability of the
+    capsule being on. This analogy motivates the design of an energy function for capsule networks. In order to have an efficient sampling procedure
+    where hidden layer nodes are not connected, the energy function is made consistent with dynamic routing in the sense of the probability of a
+    capsule firing, and inference on the capsule network is computed with the dynamic routing between capsules procedure. In order to optimize the
+    log-likelihood of the visible layer capsules, the gradient is found in terms of this energy function. The developed unsupervised learning
+    algorithm is used to train a capsule network on standard vision datasets, and is able to generate realistic looking images from its learned
+    distribution.
+
+### R00207 | 2022 | Unpublished | Europe PMC: Journal article | Lang: n/a
+TI: Multikernel Capsule Network for Schizophrenia Identification.
+AB: Schizophrenia seriously affects the quality of life. To date, both simple (e.g., linear discriminant analysis) and complex (e.g., deep neural
+    network) machine-learning methods have been utilized to identify schizophrenia based on functional connectivity features. The existing simple
+    methods need two separate steps (i.e., feature extraction and classification) to achieve the identification, which disables simultaneous tuning
+    for the best feature extraction and classifier training. The complex methods integrate two steps and can be simultaneously tuned to achieve
+    optimal performance, but these methods require a much larger amount of data for model training. To overcome the aforementioned drawbacks, we
+    proposed a multikernel capsule network (MKCapsnet), which was developed by considering the brain anatomical structure. Kernels were set to match
+    partition sizes of the brain anatomical structure in order to capture interregional connectivities at the varying scales. With the inspiration of
+    the widely used dropout strategy in deep learning, we developed capsule dropout in the capsule layer to prevent overfitting of the model. The
+    comparison results showed that the proposed method outperformed the state-of-the-art methods. Besides, we compared performances using different
+    parameters and illustrated the routing process to reveal characteristics of the proposed method. MKCapsnet is promising for schizophrenia
+    identification. Our study first utilized the capsule neural network for analyzing functional connectivity of magnetic resonance imaging (MRI) and
+    proposed a novel multikernel capsule structure with the consideration of brain anatomical parcellation, which could be a new way to reveal brain
+    mechanisms. In addition, we provided useful information in the parameter setting, which is informative for further studies using a capsule network
+    for other neurophysiological signal classification.
+
+### R00208 | 2019 | Unpublished | Lang: n/a
+TI: Capsule Networks Need an Improved Routing Algorithm
+AB: In capsule networks, the routing algorithm connects capsules in consecutive layers, enabling the upper-level capsules to learn higher-level
+    concepts by combining the concepts of the lower-level capsules. Capsule networks are known to have a few advantages over conventional neural
+    networks, including robustness to 3D viewpoint changes and generalization capability. However, some studies have reported negative experimental
+    results. Nevertheless, the reason for this phenomenon has not been analyzed yet. We empirically analyzed the effect of five different routing
+    algorithms. The experimental results show that the routing algorithms do not behave as expected and often produce results that are worse than
+    simple baseline algorithms that assign the connection strengths uniformly or randomly. We also show that, in most cases, the routing algorithms do
+    not change the classification result but polarize the link strengths, and the polarization can be extreme when they continue to repeat without
+    stopping. In order to realize the true potential of the capsule network, it is essential to develop an improved routing algorithm.
+
+### R00209 | 2019 | Unpublished | Lang: n/a
+TI: Recognizing Image Objects by Relational Analysis Using Heterogeneous Superpixels and Deep Convolutional Features
+AB: Superpixel-based methodologies have become increasingly popular in computer vision, especially when the computation is too expensive in time or
+    memory to perform with a large number of pixels or features. However, rarely is superpixel segmentation examined within the context of deep
+    convolutional neural network architectures. This paper presents a novel neural architecture that exploits the superpixel feature space. The visual
+    feature space is organized using superpixels to provide the neural network with a substructure of the images. As the superpixels associate the
+    visual feature space with parts of the objects in an image, the visual feature space is transformed into a structured vector representation per
+    superpixel. It is shown that it is feasible to learn superpixel features using capsules and it is potentially beneficial to perform image analysis
+    in such a structured manner. This novel deep learning architecture is examined in the context of an image classification task, highlighting
+    explicit interpretability (explainability) of the network's decision making. The results are compared against a baseline deep neural model, as
+    well as among superpixel capsule networks with a variety of hyperparameter settings.
+
+### R00210 | 2019 | Unpublished | Lang: n/a
+TI: Building Deep, Equivariant Capsule Networks
+AB: Capsule networks are constrained by the parameter-expensive nature of their layers, and the general lack of provable equivariance guarantees. We
+    present a variation of capsule networks that aims to remedy this. We identify that learning all pair-wise part-whole relationships between
+    capsules of successive layers is inefficient. Further, we also realise that the choice of prediction networks and the routing mechanism are both
+    key to equivariance. Based on these, we propose an alternative framework for capsule networks that learns to projectively encode the manifold of
+    pose-variations, termed the space-of-variation (SOV), for every capsule-type of each layer. This is done using a trainable, equivariant function
+    defined over a grid of group-transformations. Thus, the prediction-phase of routing involves projection into the SOV of a deeper capsule using the
+    corresponding function. As a specific instantiation of this idea, and also in order to reap the benefits of increased parameter-sharing, we use
+    type-homogeneous group-equivariant convolutions of shallower capsules in this phase. We also introduce an equivariant routing mechanism based on
+    degree-centrality. We show that this particular instance of our general model is equivariant, and hence preserves the compositional representation
+    of an input under transformations. We conduct several experiments on standard object-classification datasets that showcase the increased
+    transformation-robustness, as well as general performance, of our model to several capsule baselines.
+
+### R00211 | 2019 | Unpublished | Lang: n/a
+TI: Efficiency and Scalability of Multi-Lane Capsule Networks (MLCN)
+AB: Some Deep Neural Networks (DNN) have what we call lanes, or they can be reorganized as such. Lanes are paths in the network which are
+    data-independent and typically learn different features or add resilience to the network. Given their data-independence, lanes are amenable for
+    parallel processing. The Multi-lane CapsNet (MLCN) is a proposed reorganization of the Capsule Network which is shown to achieve better accuracy
+    while bringing highly-parallel lanes. However, the efficiency and scalability of MLCN had not been systematically examined. In this work, we study
+    the MLCN network with multiple GPUs finding that it is 2x more efficient than the original CapsNet when using model-parallelism. Further, we
+    present the load balancing problem of distributing heterogeneous lanes in homogeneous or heterogeneous accelerators and show that a simple greedy
+    heuristic can be almost 50% faster than a naive random approach.
+
+### R00212 | 2019 | Unpublished | Lang: n/a
+TI: Image Colorization By Capsule Networks
+AB: In this paper, a simple topology of Capsule Network (CapsNet) is investigated for the problem of image colorization. The generative and
+    segmentation capabilities of the original CapsNet topology, which is proposed for image classification problem, is leveraged for the colorization
+    of the images by modifying the network as follows:1) The original CapsNet model is adapted to map the grayscale input to the output in the CIE Lab
+    colorspace, 2) The feature detector part of the model is updated by using deeper feature layers inherited from VGG-19 pre-trained model with
+    weights in order to transfer low-level image representation capability to this model, 3) The margin loss function is modified as Mean Squared
+    Error (MSE) loss to minimize the image-to-imagemapping. The resulting CapsNet model is named as Colorizer Capsule Network (ColorCapsNet).The
+    performance of the ColorCapsNet is evaluated on the DIV2K dataset and promising results are obtained to investigate Capsule Networks further for
+    image colorization problem.
+
+### R00213 | 2019 | Unpublished | Lang: n/a
+TI: Optimizing Inter-Datacenter Tail Flow Completion Times using Best Worst-case Routing
+AB: Flow routing over inter-datacenter networks is a well-known problem where the network assigns a path to a newly arriving flow potentially
+    according to the network conditions and the properties of the new flow. An essential system-wide performance metric for a routing algorithm is the
+    flow completion times, which affect the performance of applications running across multiple datacenters. Current static and dynamic routing
+    approaches do not take advantage of flow size information in routing, which is practical in a controlled environment such as inter-datacenter
+    networks that are managed by the datacenter operators. In this paper, we discuss Best Worst-case Routing (BWR), which aims at optimizing the tail
+    completion times of long-running flows over inter-datacenter networks with non-uniform link capacities. Since finding the path with the best
+    worst-case completion time for a new flow is NP-Hard, we investigate two heuristics, BWRH and BWRHF, which use two different upper bounds on the
+    worst-case completion times for routing. We evaluate BWRH and BWRHF against several real WAN topologies and multiple traffic patterns. Although
+    BWRH better models the BWR problem, BWRH and BWRHF show negligible difference across various system-wide performance metrics, while BWRHF being
+    significantly faster. Furthermore, we show that compared to other popular routing heuristics, BWRHF can reduce the mean and tail flow completion
+    times by over $1.5\times$ and $2\times$, respectively.
+
+### R00214 | 2019 | Unpublished | Lang: n/a
+TI: A Hybrid of Adaptation and Dynamic Routing based on SDN for Improving QoE in HTTP Adaptive VBR Video Streaming
+AB: Recently, HTTP Adaptive Streaming HAS has received significant attention from both industry and academia based on its ability to enhancing media
+    streaming services over the Internet. Recent research solutions that have tried to improve HAS by adaptation at the client side only may not be
+    completely effective without interacting with routing decisions in the upper layers. In this paper, we address the aforementioned issue by
+    proposing a dynamic bandwidth allocation and management architecture for streaming video flows to improve users satisfaction. We also introduce an
+    initial cross layer hybrid method that combines quality adaptation of variable bitrate video streaming over the HTTP protocol at the client side
+    and SDN based dynamical routing. This scheme is enabled by the Software Defined Networking architecture that is now being considered as an
+    emerging paradigm that disassociates the forwarding process from the routing process. SDN brings flexibility and the ability to flexibly change
+    routing solutions, in turn resulting in dynamically improving the services provided in the application layer. Our experimental results show that
+    the proposed solution offers significantly higher overall bitrates as well as smoother viewing experience than existing methods.
+
+### R00215 | 2019 | Unpublished | Lang: n/a
+TI: Fashion Image Retrieval with Capsule Networks
+AB: In this study, we investigate in-shop clothing retrieval performance of densely-connected Capsule Networks with dynamic routing. To achieve this,
+    we propose Triplet-based design of Capsule Network architecture with two different feature extraction methods. In our design,
+    Stacked-convolutional (SC) and Residual-connected (RC) blocks are used to form the input of capsule layers. Experimental results show that both of
+    our designs outperform all variants of the baseline study, namely FashionNet, without relying on the landmark information. Moreover, when compared
+    to the SOTA architectures on clothing retrieval, our proposed Triplet Capsule Networks achieve comparable recall rates only with half of
+    parameters used in the SOTA architectures.
+
+### R00216 | 2019 | Unpublished | Lang: n/a
+TI: Dual Directed Capsule Network for Very Low Resolution Image Recognition
+AB: Very low resolution (VLR) image recognition corresponds to classifying images with resolution 16x16 or less. Though it has widespread
+    applicability when objects are captured at a very large stand-off distance (e.g. surveillance scenario) or from wide angle mobile cameras, it has
+    received limited attention. This research presents a novel Dual Directed Capsule Network model, termed as DirectCapsNet, for addressing VLR digit
+    and face recognition. The proposed architecture utilizes a combination of capsule and convolutional layers for learning an effective VLR
+    recognition model. The architecture also incorporates two novel loss functions: (i) the proposed HR-anchor loss and (ii) the proposed targeted
+    reconstruction loss, in order to overcome the challenges of limited information content in VLR images. The proposed losses use high resolution
+    images as auxiliary data during training to "direct" discriminative feature learning. Multiple experiments for VLR digit classification and VLR
+    face recognition are performed along with comparisons with state-of-the-art algorithms. The proposed DirectCapsNet consistently showcases
+    state-of-the-art results; for example, on the UCCS face database, it shows over 95\% face recognition accuracy when 16x16 images are matched with
+    80x80 images.
+
+### R00217 | 2020 | Unpublished | Europe PMC: Journal article | Lang: n/a
+TI: Point2SpatialCapsule: Aggregating Features and Spatial Relationships of Local Regions on Point Clouds using Spatial-aware Capsules.
+AB: Learning discriminative shape representation directly on point clouds is still challenging in 3D shape analysis and understanding. Recent studies
+    usually involve three steps: first splitting a point cloud into some local regions, then extracting the corresponding feature of each local
+    region, and finally aggregating all individual local region features into a global feature as shape representation using simple max-pooling.
+    However, such pooling-based feature aggregation methods do not adequately take the spatial relationships (e.g. the relative locations to other
+    regions) between local regions into account, which greatly limits the ability to learn discriminative shape representation. To address this issue,
+    we propose a novel deep learning network, named Point2SpatialCapsule, for aggregating features and spatial relationships of local regions on point
+    clouds, which aims to learn more discriminative shape representation. Compared with the traditional max-pooling based feature aggregation
+    networks, Point2SpatialCapsule can explicitly learn not only geometric features of local regions but also the spatial relationships among them.
+    Point2SpatialCapsule consists of two main modules. To resolve the disorder problem of local regions, the first module, named geometric feature
+    aggregation, is designed to aggregate the local region features into the learnable cluster centers, which explicitly encodes the spatial locations
+    from the original 3D space. The second module, named spatial relationship aggregation, is proposed for further aggregating the clustered features
+    and the spatial relationships among them in the feature space using the spatial-aware capsules developed in this paper. Compared to the previous
+    capsule network based methods, the feature routing on the spatial-aware capsules can learn more discriminative spatial relationships among local
+    regions for point clouds, which establishes a direct mapping between log priors and the spatial locations through feature clusters. Experimental
+    results demonstrate that Point2SpatialCapsule outperforms the state-of-the-art methods in the 3D shape classification, retrieval and segmentation
+    tasks under the well-known ModelNet and ShapeNet datasets.
+
+### R00218 | 2019 | Unpublished | Lang: n/a
+TI: Improving Multi-Head Attention with Capsule Networks
+AB: Multi-head attention advances neural machine translation by working out multiple versions of attention in different subspaces, but the neglect of
+    semantic overlapping between subspaces increases the difficulty of translation and consequently hinders the further improvement of translation
+    performance. In this paper, we employ capsule networks to comb the information from the multiple heads of the attention so that similar
+    information can be clustered and unique information can be reserved. To this end, we adopt two routing mechanisms of Dynamic Routing and EM
+    Routing, to fulfill the clustering and separating. We conducted experiments on Chinese-to-English and English-to-German translation tasks and got
+    consistent improvements over the strong Transformer baseline.
+
+### R00219 | 2019 | Unpublished | Lang: n/a
+TI: Enhancing Context Modeling with a Query-Guided Capsule Network for Document-level Translation
+AB: Context modeling is essential to generate coherent and consistent translation for Document-level Neural Machine Translations. The widely used
+    method for document-level translation usually compresses the context information into a representation via hierarchical attention networks.
+    However, this method neither considers the relationship between context words nor distinguishes the roles of context words. To address this
+    problem, we propose a query-guided capsule networks to cluster context information into different perspectives from which the target translation
+    may concern. Experiment results show that our method can significantly outperform strong baselines on multiple data sets of different domains.
+
+### R00220 | 2019 | Unpublished | Lang: n/a
+TI: Image anomaly detection with capsule networks and imbalanced datasets
+AB: Image anomaly detection consists in finding images with anomalous, unusual patterns with respect to a set of normal data. Anomaly detection can be
+    applied to several fields and has numerous practical applications, e.g. in industrial inspection, medical imaging, security enforcement, etc..
+    However, anomaly detection techniques often still rely on traditional approaches such as one-class Support Vector Machines, while the topic has
+    not been fully developed yet in the context of modern deep learning approaches. In this paper, we propose an image anomaly detection system based
+    on capsule networks under the assumption that anomalous data are available for training but their amount is scarce.
+
+### R00221 | 2019 | Unpublished | Lang: n/a
+TI: Learning How to Dynamically Route Autonomous Vehicles on Shared Roads
+AB: Road congestion induces significant costs across the world, and road network disturbances, such as traffic accidents, can cause highly congested
+    traffic patterns. If a planner had control over the routing of all vehicles in the network, they could easily reverse this effect. In a more
+    realistic scenario, we consider a planner that controls autonomous cars, which are a fraction of all present cars. We study a dynamic routing
+    game, in which the route choices of autonomous cars can be controlled and the human drivers react selfishly and dynamically. As the problem is
+    prohibitively large, we use deep reinforcement learning to learn a policy for controlling the autonomous vehicles. This policy indirectly
+    influences human drivers to route themselves in such a way that minimizes congestion on the network. To gauge the effectiveness of our learned
+    policies, we establish theoretical results characterizing equilibria and empirically compare the learned policy results with best possible
+    equilibria. We prove properties of equilibria on parallel roads and provide a polynomial-time optimization for computing the most efficient
+    equilibrium. Moreover, we show that in the absence of these policies, high demand and network perturbations would result in large congestion,
+    whereas using the policy greatly decreases the travel times by minimizing the congestion. To the best of our knowledge, this is the first work
+    that employs deep reinforcement learning to reduce congestion by indirectly influencing humans' routing decisions in mixed-autonomy traffic.
+
+### R00222 | 2019 | Unpublished | Lang: n/a
+TI: Encoding Visual Attributes in Capsules for Explainable Medical Diagnoses
+AB: Convolutional neural network based systems have largely failed to be adopted in many high-risk application areas, including healthcare, military,
+    security, transportation, finance, and legal, due to their highly uninterpretable "black-box" nature. Towards solving this deficiency, we teach a
+    novel multi-task capsule network to improve the explainability of predictions by embodying the same high-level language used by human-experts. Our
+    explainable capsule network, X-Caps, encodes high-level visual object attributes within the vectors of its capsules, then forms predictions based
+    solely on these human-interpretable features. To encode attributes, X-Caps utilizes a new routing sigmoid function to independently route
+    information from child capsules to parents. Further, to provide radiologists with an estimate of model confidence, we train our network on a
+    distribution of expert labels, modeling inter-observer agreement and punishing over/under confidence during training, supervised by human-experts'
+    agreement. X-Caps simultaneously learns attribute and malignancy scores from a multi-center dataset of over 1000 CT scans of lung cancer screening
+    patients. We demonstrate a simple 2D capsule network can outperform a state-of-the-art deep dense dual-path 3D CNN at capturing
+    visually-interpretable high-level attributes and malignancy prediction, while providing malignancy prediction scores approaching that of
+    non-explainable 3D CNNs. To the best of our knowledge, this is the first study to investigate capsule networks for making predictions based on
+    radiologist-level interpretable attributes and its applications to medical image diagnosis. Code is publicly available at
+    https://github.com/lalonderodney/X-Caps .
+
+### R00223 | 2019 | Unpublished | Lang: n/a
+TI: Resilience of Dynamic Routing in the Face of Recurrent and Random Sensing Faults
+AB: Feedback dynamic routing is a commonly used control strategy in transportation systems. This class of control strategies relies on real-time
+    information about the traffic state in each link. However, such information may not always be observable due to temporary sensing faults. In this
+    article, we consider dynamic routing over two parallel routes, where the sensing on each link is subject to recurrent and random faults. The
+    faults occur and clear according to a finite-state Markov chain. When the sensing is faulty on a link, the traffic state on that link appears to
+    be zero to the controller. Building on the theories of Markov processes and monotone dynamical systems, we derive lower and upper bounds for the
+    resilience score, i.e. the guaranteed throughput of the network, in the face of sensing faults by establishing stability conditions for the
+    network. We use these results to study how a variety of key parameters affect the resilience score of the network. The main conclusions are: (i)
+    Sensing faults can reduce throughput and destabilize a nominally stable network; (ii) A higher failure rate does not necessarily reduce
+    throughput, and there may exist a worst rate that minimizes throughput; (iii) Higher correlation between the failure probabilities of two links
+    leads to greater throughput; (iv) A large difference in capacity between two links can result in a drop in throughput.
+
+### R00224 | 2019 | Unpublished | Lang: n/a
+TI: Learning to compute inner consensus: A novel approach to modeling agreement between Capsules
+AB: This project considers Capsule Networks, a recently introduced machine learning model that has shown promising results regarding generalization
+    and preservation of spatial information with few parameters. The Capsule Network's inner routing procedures thus far proposed, a priori, establish
+    how the routing relations are modeled, which limits the expressiveness of the underlying model. In this project, we propose two distinct ways in
+    which the routing procedure can be learned like any other network parameter.
+
+### R00225 | 2019 | Unpublished | Lang: n/a
+TI: CapsuleVOS: Semi-Supervised Video Object Segmentation Using Capsule Routing
+AB: In this work we propose a capsule-based approach for semi-supervised video object segmentation. Current video object segmentation methods are
+    frame-based and often require optical flow to capture temporal consistency across frames which can be difficult to compute. To this end, we
+    propose a video based capsule network, CapsuleVOS, which can segment several frames at once conditioned on a reference frame and segmentation
+    mask. This conditioning is performed through a novel routing algorithm for attention-based efficient capsule selection. We address two challenging
+    issues in video object segmentation: 1) segmentation of small objects and 2) occlusion of objects across time. The issue of segmenting small
+    objects is addressed with a zooming module which allows the network to process small spatial regions of the video. Apart from this, the framework
+    utilizes a novel memory module based on recurrent networks which helps in tracking objects when they move out of frame or are occluded. The
+    network is trained end-to-end and we demonstrate its effectiveness on two benchmark video object segmentation datasets; it outperforms current
+    offline approaches on the Youtube-VOS dataset while having a run-time that is almost twice as fast as competing methods. The code is publicly
+    available at https://github.com/KevinDuarte/CapsuleVOS.
+
+### R00226 | 2019 | Unpublished | Lang: n/a
+TI: Towards Dynamic Pricing for Shared Mobility on Demand using Markov Decision Processes and Dynamic Programming
+AB: In a Shared Mobility on Demand Service (SMoDS), dynamic pricing plays an important role in the form of an incentive for the decision of the
+    empowered passenger on the ride offer. Strategies for determining the dynamic tariff should be suitably designed so that the incurred demand and
+    supply are balanced and therefore economic efficiency is achieved. In this manuscript, we formulate a discrete time Markov Decision Process (MDP)
+    to determine the probability desired by the SMoDS platform corresponding to the acceptance rate of each empowered passenger at each state of the
+    system. We use Estimated Waiting Time (EWT) as the metric for the balance between demand and supply, with the goal that EWT be regulated around a
+    target value. We then develop a Dynamic Programming (DP) algorithm to derive the optimal policy of the MDP that regulates EWT around the target
+    value. Computational experiments are conducted that demonstrate the regulation of EWT is effective, through various scenarios. The overall
+    demonstration is carried out offline. The MDP formulation together with the DP algorithm can be utilized to an online determination of the dynamic
+    tariff by integrating with our earlier works on Cumulative Prospect Theory based passenger behavioral modeling and the AltMin dynamic routing
+    algorithm, and form the subject of future works.
+
+### R00227 | 2019 | Unpublished | Lang: n/a
+TI: Capturing Argument Interaction in Semantic Role Labeling with Capsule Networks
+AB: Semantic role labeling (SRL) involves extracting propositions (i.e. predicates and their typed arguments) from natural language sentences.
+    State-of-the-art SRL models rely on powerful encoders (e.g., LSTMs) and do not model non-local interaction between arguments. We propose a new
+    approach to modeling these interactions while maintaining efficient inference. Specifically, we use Capsule Networks: each proposition is encoded
+    as a tuple of \textit{capsules}, one capsule per argument type (i.e. role). These tuples serve as embeddings of entire propositions. In every
+    network layer, the capsules interact with each other and with representations of words in the sentence. Each iteration results in updated
+    proposition embeddings and updated predictions about the SRL structure. Our model substantially outperforms the non-refinement baseline model on
+    all 7 CoNLL-2019 languages and achieves state-of-the-art results on 5 languages (including English) for dependency SRL. We analyze the types of
+    mistakes corrected by the refinement procedure. For example, each role is typically (but not always) filled with at most one argument. Whereas
+    enforcing this approximate constraint is not useful with the modern SRL system, iterative procedure corrects the mistakes by capturing this
+    intuition in a flexible and context-sensitive way.
+
+### R00228 | 2019 | Unpublished | Lang: n/a
+TI: Capsule and convolutional neural network-based SAR ship classification in Sentinel-1 data
+AB: Synthetic Aperture Radar (SAR) constitutes a fundamental asset for wide-areas monitoring with high-resolution requirements. The first SAR sensors
+    have given rise to coarse coastal and maritime monitoring applications, including oil spill, ship and ice floes detection. With the upgrade to
+    very high-resolution sensors in the recent years, with relatively new SAR missions such as Sentinel-1, a great deal of data providing a stronger
+    information content has been released, enabling more refined studies on general targets features and thus permitting complex classifications, as
+    for ship classification, which has become increasingly relevant given the growing need for coastal surveillance in commercial and military
+    segments. In the last decade, several works focused on this topic have been presented, generally based on radiometric features processing;
+    furthermore, in the very recent years a significant amount of research works have focused on emerging deep learning techniques, in particular on
+    Convolutional Neural Networks (CNN). Recently Capsule Neural Networks (CapsNets) have been presented, demonstrating a notable improvement in
+    capturing the properties of given entities, improving the use of spatial informations, in particular of spatial dependence between features, a
+    severely lacking feature in CNNs. In fact, CNNs pooling operations have been criticized for losing spatial relations, thus special capsules, along
+    with a new iterative routing-by-agreement mechanism, have been proposed. In this work a comparison between Capsule and CNNs potential in the ship
+    classification application domain is shown, by leveraging the OpenSARShip, a SAR Sentinel-1 ship chips dataset; in particular, a performance
+    comparison between capsule and various convolutional architectures is built, demonstrating better performances of CapsNet in classifying ships
+    within a small dataset.
+
+### R00229 | 2019 | Unpublished | Lang: n/a
+TI: TreeCaps: Tree-Structured Capsule Networks for Program Source Code Processing
+AB: Program comprehension is a fundamental task in software development and maintenance processes. Software developers often need to understand a
+    large amount of existing code before they can develop new features or fix bugs in existing programs. Being able to process programming language
+    code automatically and provide summaries of code functionality accurately can significantly help developers to reduce time spent in code
+    navigation and understanding, and thus increase productivity. Different from natural language articles, source code in programming languages often
+    follows rigid syntactical structures and there can exist dependencies among code elements that are located far away from each other through
+    complex control flows and data flows. Existing studies on tree-based convolutional neural networks (TBCNN) and gated graph neural networks (GGNN)
+    are not able to capture essential semantic dependencies among code elements accurately. In this paper, we propose novel tree-based capsule
+    networks (TreeCaps) and relevant techniques for processing program code in an automated way that encodes code syntactical structures and captures
+    code dependencies more accurately. Based on evaluation on programs written in different programming languages, we show that our TreeCaps-based
+    approach can outperform other approaches in classifying the functionalities of many programs.
+
+### R00230 | 2019 | Unpublished | Lang: n/a
+TI: Use of a Capsule Network to Detect Fake Images and Videos
+AB: The revolution in computer hardware, especially in graphics processing units and tensor processing units, has enabled significant advances in
+    computer graphics and artificial intelligence algorithms. In addition to their many beneficial applications in daily life and business,
+    computer-generated/manipulated images and videos can be used for malicious purposes that violate security systems, privacy, and social trust. The
+    deepfake phenomenon and its variations enable a normal user to use his or her personal computer to easily create fake videos of anybody from a
+    short real online video. Several countermeasures have been introduced to deal with attacks using such videos. However, most of them are targeted
+    at certain domains and are ineffective when applied to other domains or new attacks. In this paper, we introduce a capsule network that can detect
+    various kinds of attacks, from presentation attacks using printed images and replayed videos to attacks using fake videos created using deep
+    learning. It uses many fewer parameters than traditional convolutional neural networks with similar performance. Moreover, we explain, for the
+    first time ever in the literature, the theory behind the application of capsule networks to the forensics problem through detailed analysis and
+    visualization.
+
+### R00231 | 2019 | Unpublished | Lang: n/a
+TI: An Algorithm for Routing Capsules in All Domains
+AB: Building on recent work on capsule networks, we propose a new, general-purpose form of "routing by agreement" that activates output capsules in a
+    layer as a function of their net benefit to use and net cost to ignore input capsules from earlier layers. To illustrate the usefulness of our
+    routing algorithm, we present two capsule networks that apply it in different domains: vision and language. The first network achieves new
+    state-of-the-art accuracy of 99.1% on the smallNORB visual recognition task with fewer parameters and an order of magnitude less training than
+    previous capsule models, and we find evidence that it learns to perform a form of "reverse graphics." The second network achieves new
+    state-of-the-art accuracies on the root sentences of the Stanford Sentiment Treebank: 58.5% on fine-grained and 95.6% on binary labels with a
+    single-task model that routes frozen embeddings from a pretrained transformer as capsules. In both domains, we train with the same regime. Code is
+    available at https://github.com/glassroom/heinsen_routing along with replication instructions.
+
+### R00232 | 2019 | Unpublished | Lang: n/a
+TI: Enabling Highly Efficient Capsule Networks Processing Through A PIM-Based Architecture Design
+AB: In recent years, the CNNs have achieved great successes in the image processing tasks, e.g., image recognition and object detection.
+    Unfortunately, traditional CNN's classification is found to be easily misled by increasingly complex image features due to the usage of pooling
+    operations, hence unable to preserve accurate position and pose information of the objects. To address this challenge, a novel neural network
+    structure called Capsule Network has been proposed, which introduces equivariance through capsules to significantly enhance the learning ability
+    for image segmentation and object detection. Due to its requirement of performing a high volume of matrix operations, CapsNets have been generally
+    accelerated on modern GPU platforms that provide highly optimized software library for common deep learning tasks. However, based on our
+    performance characterization on modern GPUs, CapsNets exhibit low efficiency due to the special program and execution features of their routing
+    procedure, including massive unshareable intermediate variables and intensive synchronizations, which are very difficult to optimize at software
+    level. To address these challenges, we propose a hybrid computing architecture design named \textit{PIM-CapsNet}. It preserves GPU's on-chip
+    computing capability for accelerating CNN types of layers in CapsNet, while pipelining with an off-chip in-memory acceleration solution that
+    effectively tackles routing procedure's inefficiency by leveraging the processing-in-memory capability of today's 3D stacked memory. Using routing
+    procedure's inherent parallellization feature, our design enables hierarchical improvements on CapsNet inference efficiency through minimizing
+    data movement and maximizing parallel processing in memory.
+
+### R00233 | 2019 | Unpublished | Lang: n/a
+TI: Multi-Perspective Inferrer: Reasoning Sentences Relationship from Holistic Perspective
+AB: Natural Language Inference (NLI) aims to determine the logic relationships (i.e., entailment, neutral and contradiction) between a pair of premise
+    and hypothesis. Recently, the alignment mechanism effectively helps NLI by capturing the aligned parts (i.e., the similar segments) in the
+    sentence pairs, which imply the perspective of entailment and contradiction. However, these aligned parts will sometimes mislead the judgment of
+    neutral relations. Intuitively, NLI should rely more on multiple perspectives to form a holistic view to eliminate bias. In this paper, we propose
+    the Multi-Perspective Inferrer (MPI), a novel NLI model that reasons relationships from multiple perspectives associated with the three
+    relationships. The MPI determines the perspectives of different parts of the sentences via a routing-by-agreement policy and makes the final
+    decision from a holistic view. Additionally, we introduce an auxiliary supervised signal to ensure the MPI to learn the expected perspectives.
+    Experiments on SNLI and MultiNLI show that 1) the MPI achieves substantial improvements on the base model, which verifies the motivation of
+    multi-perspective inference; 2) visualized evidence verifies that the MPI learns highly interpretable perspectives as expected; 3) more
+    importantly, the MPI is architecture-free and compatible with the powerful BERT.
+
+### R00234 | 2019 | Unpublished | Lang: n/a
+TI: Grouping Capsules Based Different Types
+AB: Capsule network was introduced as a new architecture of neural networks, it encoding features as capsules to overcome the lacking of equivariant
+    in the convolutional neural networks. It uses dynamic routing algorithm to train parameters in different capsule layers, but the dynamic routing
+    algorithm need to be improved. In this paper, we propose a novel capsule network architecture and discussed the effect of initialization method of
+    the coupling coefficient $c_{ij}$ on the model. First, we analyze the rate of change of the initial value of $c_{ij}$ when the dynamic routing
+    algorithm iterates. The larger the initial value of $c_{ij}$, the better effect of the model. Then, we proposed improvement that training
+    different types of capsules by grouping capsules based different types. And this improvement can adjust the initial value of $c_{ij}$ to make it
+    more suitable. We experimented with our improvements on some computer vision datasets and achieved better results than the original capsule
+    network
+
+### R00235 | 2019 | Unpublished | Lang: n/a
+TI: A Capsule Network-based Model for Learning Node Embeddings
+AB: In this paper, we focus on learning low-dimensional embeddings for nodes in graph-structured data. To achieve this, we propose Caps2NE -- a new
+    unsupervised embedding model leveraging a network of two capsule layers. Caps2NE induces a routing process to aggregate feature vectors of context
+    neighbors of a given target node at the first capsule layer, then feed these features into the second capsule layer to infer a plausible embedding
+    for the target node. Experimental results show that our proposed Caps2NE obtains state-of-the-art performances on benchmark datasets for the node
+    classification task. Our code is available at: \url{https://github.com/daiquocnguyen/Caps2NE}.
+
+### R00236 | 2019 | Unpublished | Lang: n/a
+TI: Improving the Robustness of Capsule Networks to Image Affine Transformations
+AB: Convolutional neural networks (CNNs) achieve translational invariance by using pooling operations. However, the operations do not preserve the
+    spatial relationships in the learned representations. Hence, CNNs cannot extrapolate to various geometric transformations of inputs. Recently,
+    Capsule Networks (CapsNets) have been proposed to tackle this problem. In CapsNets, each entity is represented by a vector and routed to
+    high-level entity representations by a dynamic routing algorithm. CapsNets have been shown to be more robust than CNNs to affine transformations
+    of inputs. However, there is still a huge gap between their performance on transformed inputs compared to untransformed versions. In this work, we
+    first revisit the routing procedure by (un)rolling its forward and backward passes. Our investigation reveals that the routing procedure
+    contributes neither to the generalization ability nor to the affine robustness of the CapsNets. Furthermore, we explore the limitations of capsule
+    transformations and propose affine CapsNets (Aff-CapsNets), which are more robust to affine transformations. On our benchmark task, where models
+    are trained on the MNIST dataset and tested on the AffNIST dataset, our Aff-CapsNets improve the benchmark performance by a large margin (from 79%
+    to 93.21%), without using any routing mechanism.
+
+### R00237 | 2019 | Unpublished | Lang: n/a
+TI: Crowd Counting via Segmentation Guided Attention Networks and Curriculum Loss
+AB: Automatic crowd behaviour analysis is an important task for intelligent transportation systems to enable effective flow control and dynamic route
+    planning for varying road participants. Crowd counting is one of the keys to automatic crowd behaviour analysis. Crowd counting using deep
+    convolutional neural networks (CNN) has achieved encouraging progress in recent years. Researchers have devoted much effort to the design of
+    variant CNN architectures and most of them are based on the pre-trained VGG16 model. Due to the insufficient expressive capacity, the backbone
+    network of VGG16 is usually followed by another cumbersome network specially designed for good counting performance. Although VGG models have been
+    outperformed by Inception models in image classification tasks, the existing crowd counting networks built with Inception modules still only have
+    a small number of layers with basic types of Inception modules. To fill in this gap, in this paper, we firstly benchmark the baseline Inception-v3
+    model on commonly used crowd counting datasets and achieve surprisingly good performance comparable with or better than most existing crowd
+    counting models. Subsequently, we push the boundary of this disruptive work further by proposing a Segmentation Guided Attention Network (SGANet)
+    with Inception-v3 as the backbone and a novel curriculum loss for crowd counting. We conduct thorough experiments to compare the performance of
+    our SGANet with prior arts and the proposed model can achieve state-of-the-art performance with MAE of 57.6, 6.3 and 87.6 on ShanghaiTechA,
+    ShanghaiTechB and UCF\_QNRF, respectively.
+
+### R00238 | 2019 | Unpublished | Lang: n/a
+TI: Adaptive Routing Between Capsules
+AB: Capsule network is the most recent exciting advancement in the deep learning field and represents positional information by stacking features into
+    vectors. The dynamic routing algorithm is used in the capsule network, however, there are some disadvantages such as the inability to stack
+    multiple layers and a large amount of computation. In this paper, we propose an adaptive routing algorithm that can solve the problems mentioned
+    above. First, the low-layer capsules adaptively adjust their direction and length in the routing algorithm and removing the influence of the
+    coupling coefficient on the gradient propagation, so that the network can work when stacked in multiple layers. Then, the iterative process of
+    routing is simplified to reduce the amount of computation and we introduce the gradient coefficient $λ$. Further, we tested the performance of our
+    proposed adaptive routing algorithm on CIFAR10, Fashion-MNIST, SVHN and MNIST, while achieving better results than the dynamic routing algorithm.
+
+### R00239 | 2019 | Unpublished | Lang: n/a
+TI: TimeCaps: Capturing Time Series Data With Capsule Networks
+AB: Capsule networks excel in understanding spatial relationships in 2D data for vision related tasks. Even though they are not designed to capture 1D
+    temporal relationships, with TimeCaps we demonstrate that given the ability, capsule networks excel in understanding temporal relationships. To
+    this end, we generate capsules along the temporal and channel dimensions creating two temporal feature detectors which learn contrasting
+    relationships. TimeCaps surpasses the state-of-the-art results by achieving 96.21% accuracy on identifying 13 Electrocardiogram (ECG) signal beat
+    categories, while achieving on-par results on identifying 30 classes of short audio commands. Further, the instantiation parameters inherently
+    learnt by the capsule networks allow us to completely parameterize 1D signals which opens various possibilities in signal processing.
+
+### R00240 | 2019 | Unpublished | Lang: n/a
+TI: ReD-CaNe: A Systematic Methodology for Resilience Analysis and Design of Capsule Networks under Approximations
+AB: Recent advances in Capsule Networks (CapsNets) have shown their superior learning capability, compared to the traditional Convolutional Neural
+    Networks (CNNs). However, the extremely high complexity of CapsNets limits their fast deployment in real-world applications. Moreover, while the
+    resilience of CNNs have been extensively investigated to enable their energy-efficient implementations, the analysis of CapsNets' resilience is a
+    largely unexplored area, that can provide a strong foundation to investigate techniques to overcome the CapsNets' complexity challenge. Following
+    the trend of Approximate Computing to enable energy-efficient designs, we perform an extensive resilience analysis of the CapsNets inference
+    subjected to the approximation errors. Our methodology models the errors arising from the approximate components (like multipliers), and analyze
+    their impact on the classification accuracy of CapsNets. This enables the selection of approximate components based on the resilience of each
+    operation of the CapsNet inference. We modify the TensorFlow framework to simulate the injection of approximation noise (based on the models of
+    the approximate components) at different computational operations of the CapsNet inference. Our results show that the CapsNets are more resilient
+    to the errors injected in the computations that occur during the dynamic routing (the softmax and the update of the coefficients), rather than
+    other stages like convolutions and activation functions. Our analysis is extremely useful towards designing efficient CapsNet hardware
+    accelerators with approximate components. To the best of our knowledge, this is the first proof-of-concept for employing approximations on the
+    specialized CapsNet hardware.
+
+### R00241 | 2019 | Unpublished | Lang: n/a
+TI: E2-Capsule Neural Networks for Facial Expression Recognition Using AU-Aware Attention
+AB: Capsule neural network is a new and popular technique in deep learning. However, the traditional capsule neural network does not extract features
+    sufficiently before the dynamic routing between the capsules. In this paper, the one Double Enhanced Capsule Neural Network (E2-Capsnet) that uses
+    AU-aware attention for facial expression recognition (FER) is proposed. The E2-Capsnet takes advantage of dynamic routing between the capsules,
+    and has two enhancement modules which are beneficial for FER. The first enhancement module is the convolutional neural network with AU-aware
+    attention, which can help focus on the active areas of the expression. The second enhancement module is the capsule neural network with multiple
+    convolutional layers, which enhances the ability of the feature representation. Finally, squashing function is used to classify the facial
+    expression. We demonstrate the effectiveness of E2-Capsnet on the two public benchmark datasets, RAF-DB and EmotioNet. The experimental results
+    show that our E2-Capsnet is superior to the state-of-the-art methods. Our implementation will be publicly available online.
+
+### R00242 | 2019 | Unpublished | Lang: n/a
+TI: Geometric Capsule Autoencoders for 3D Point Clouds
+AB: We propose a method to learn object representations from 3D point clouds using bundles of geometrically interpretable hidden units, which we call
+    geometric capsules. Each geometric capsule represents a visual entity, such as an object or a part, and consists of two components: a pose and a
+    feature. The pose encodes where the entity is, while the feature encodes what it is. We use these capsules to construct a Geometric Capsule
+    Autoencoder that learns to group 3D points into parts (small local surfaces), and these parts into the whole object, in an unsupervised manner.
+    Our novel Multi-View Agreement voting mechanism is used to discover an object's canonical pose and its pose-invariant feature vector. Using the
+    ShapeNet and ModelNet40 datasets, we analyze the properties of the learned representations and show the benefits of having multiple votes agree.
+    We perform alignment and retrieval of arbitrarily rotated objects -- tasks that evaluate our model's object identification and canonical pose
+    recovery capabilities -- and obtained insightful results.
+
+### R00243 | 2019 | Unpublished | Lang: n/a
+TI: Capsule-Based Persian/Arabic Robust Handwritten Digit Recognition Using EM Routing
+AB: In this paper, the problem of handwritten digit recognition has been addressed. However, the underlying language is Persian/Arabic, and the system
+    with which this task is a capsule network (CapsNet) has recently emerged as a more advanced architecture than its ancestor, namely CNN
+    (Convolutional Neural Network). The training of the architecture is performed using the Hoda dataset, which has been provided for Persian/Arabic
+    handwritten digits. The output of the system clearly outperforms the results achieved by its ancestors, as well as other previously presented
+    recognition algorithms.
+
+### R00244 | 2019 | Unpublished | Lang: n/a
+TI: An Efficient Approach for Using Expectation Maximization Algorithm in Capsule Networks
+AB: Capsule Networks (CapsNets) are brand-new architectures that have shown ground-breaking results in certain areas of Computer Vision (CV). In 2017,
+    Hinton and his team introduced CapsNets with routing-by-agreement in "Sabour et al" and in a more recent paper "Matrix Capsules with EM Routing"
+    they proposed a more complete architecture with Expectation-Maximization (EM) algorithm. Unlike the traditional convolutional neural networks
+    (CNNs), this architecture is able to preserve the pose of the objects in the picture. Due to this characteristic, it has been able to beat the
+    previous state-of-theart results on the smallNORB dataset, which includes samples with various view points. Also, this architecture is more robust
+    to white box adversarial attacks. However, CapsNets have two major drawbacks. They can't perform as well as CNNs on complex datasets and, they
+    need a huge amount of time for training. We try to mitigate these shortcomings by finding optimum settings of EM routing iterations for training
+    CapsNets. Unlike the past studies, we use un-equal numbers of EM routing iterations for different stages of the CapsNet. For our research, we use
+    three datasets: Yale face dataset, Belgium Traffic Sign dataset, and Fashion-MNIST dataset.
+
+### R00245 | 2019 | Unpublished | Europe PMC: Journal article | Lang: n/a
+TI: Capsule Attention for Multimodal EEG-EOG Representation Learning with Application to Driver Vigilance Estimation
+AB: Driver vigilance estimation is an important task for transportation safety. Wearable and portable brain-computer interface devices provide a
+    powerful means for real-time monitoring of the vigilance level of drivers to help with avoiding distracted or impaired driving. In this paper, we
+    propose a novel multimodal architecture for in-vehicle vigilance estimation from Electroencephalogram and Electrooculogram. To enable the system
+    to focus on the most salient parts of the learned multimodal representations, we propose an architecture composed of a capsule attention mechanism
+    following a deep Long Short-Term Memory (LSTM) network. Our model learns hierarchical dependencies in the data through the LSTM and capsule
+    feature representation layers. To better explore the discriminative ability of the learned representations, we study the effect of the proposed
+    capsule attention mechanism including the number of dynamic routing iterations as well as other parameters. Experiments show the robustness of our
+    method by outperforming other solutions and baseline techniques, setting a new state-of-the-art. We then provide an analysis on different
+    frequency bands and brain regions to evaluate their suitability for driver vigilance estimation. Lastly, an analysis on the role of capsule
+    attention, multimodality, and robustness to noise is performed, highlighting the advantages of our approach.
+
+### R00246 | 2019 | Unpublished | Lang: n/a
+TI: P-CapsNets: a General Form of Convolutional Neural Networks
+AB: We propose Pure CapsNets (P-CapsNets) which is a generation of normal CNNs structurally. Specifically, we make three modifications to current
+    CapsNets. First, we remove routing procedures from CapsNets based on the observation that the coupling coefficients can be learned implicitly.
+    Second, we replace the convolutional layers in CapsNets to improve efficiency. Third, we package the capsules into rank-3 tensors to further
+    improve efficiency. The experiment shows that P-CapsNets achieve better performance than CapsNets with varied routing procedures by using
+    significantly fewer parameters on MNIST\&CIFAR10. The high efficiency of P-CapsNets is even comparable to some deep compressing models. For
+    example, we achieve more than 99\% percent accuracy on MNIST by using only 3888 parameters. We visualize the capsules as well as the corresponding
+    correlation matrix to show a possible way of initializing CapsNets in the future. We also explore the adversarial robustness of P-CapsNets
+    compared to CNNs.
+
+### R00247 | 2019 | Unpublished | Lang: n/a
+TI: Random CapsNet Forest Model for Imbalanced Malware Type Classification Task
+AB: Behavior of a malware varies with respect to malware types. Therefore,knowing type of a malware affects strategies of system protection softwares.
+    Many malware type classification models empowered by machine and deep learning achieve superior accuracies to predict malware types.Machine
+    learning based models need to do heavy feature engineering and feature engineering is dominantly effecting performance of models.On the other
+    hand, deep learning based models require less feature engineering than machine learning based models. However, traditional deep learning
+    architectures and components cause very complex and data sensitive models. Capsule network architecture minimizes this complexity and data
+    sensitivity unlike classical convolutional neural network architectures. This paper proposes an ensemble capsule network model based on bootstrap
+    aggregating technique. The proposed method are tested on two malware datasets, whose the-state-of-the-art results are well-known.
+
+### R00248 | 2019 | Unpublished | Lang: n/a
+TI: Discovering Protagonist of Sentiment with Aspect Reconstructed Capsule Network
+AB: Most recent existing aspect-term level sentiment analysis (ATSA) approaches combined various neural network models with delicately carved
+    attention mechanisms built upon given aspect and context to generate refined sentence representations for better predictions. In these methods,
+    aspect terms are always provided in both training and testing process which may degrade aspect-level analysis into sentence-level prediction.
+    However, the annotated aspect term might be unavailable in real-world scenarios which may challenge the applicability of the existing methods. In
+    this paper, we aim to improve ATSA by discovering the potential aspect terms of the predicted sentiment polarity when the aspect terms of a test
+    sentence are unknown. We access this goal by proposing a capsule network based model named CAPSAR. In CAPSAR, sentiment categories are denoted by
+    capsules and aspect term information is injected into sentiment capsules through a sentiment-aspect reconstruction procedure during the training.
+    As a result, coherent patterns between aspects and sentimental expressions are encapsulated by these sentiment capsules. Experiments on three
+    widely used benchmarks demonstrate these patterns have potential in exploring aspect terms from test sentence when only feeding the sentence to
+    the model. Meanwhile, the proposed CAPSAR can clearly outperform SOTA methods in standard ATSA tasks.
+
+### R00249 | 2019 | Unpublished | Lang: n/a
+TI: Quaternion Equivariant Capsule Networks for 3D Point Clouds
+AB: We present a 3D capsule module for processing point clouds that is equivariant to 3D rotations and translations, as well as invariant to
+    permutations of the input points. The operator receives a sparse set of local reference frames, computed from an input point cloud and establishes
+    end-to-end transformation equivariance through a novel dynamic routing procedure on quaternions. Further, we theoretically connect dynamic routing
+    between capsules to the well-known Weiszfeld algorithm, a scheme for solving \emph{iterative re-weighted least squares} (IRLS) problems with
+    provable convergence properties. It is shown that such group dynamic routing can be interpreted as robust IRLS rotation averaging on capsule
+    votes, where information is routed based on the final inlier scores. Based on our operator, we build a capsule network that disentangles geometry
+    from pose, paving the way for more informative descriptors and a structured latent space. Our architecture allows joint object classification and
+    orientation estimation without explicit supervision of rotations. We validate our algorithm empirically on common benchmark datasets.
+
+### R00250 | 2020 | Unpublished | Lang: n/a
+TI: Optimal dynamic information provision in traffic routing
+AB: We consider a two-road dynamic routing game where the state of one of the roads (the "risky road") is stochastic and may change over time. This
+    generates room for experimentation. A central planner may wish to induce some of the (finite number of atomic) agents to use the risky road even
+    when the expected cost of travel there is high in order to obtain accurate information about the state of the road. Since agents are strategic, we
+    show that in order to generate incentives for experimentation the central planner however needs to limit the number of agents using the risky road
+    when the expected cost of travel on the risky road is low. In particular, because of congestion, too much use of the risky road when the state is
+    favorable would make experimentation no longer incentive compatible. We characterize the optimal incentive compatible recommendation system, first
+    in a two-stage game and then in an infinite-horizon setting. In both cases, this system induces only partial, rather than full, information
+    sharing among the agents (otherwise there would be too much exploitation of the risky road when costs there are low).
+
+=== END OF BATCH b005 (50 records) ===

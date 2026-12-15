@@ -1,0 +1,619 @@
+BATCH b006 -- 50 records: R00251 .. R00300
+
+### R00251 | 2020 | Unpublished | Lang: n/a
+TI: Diagnosing Colorectal Polyps in the Wild with Capsule Networks
+AB: Colorectal cancer, largely arising from precursor lesions called polyps, remains one of the leading causes of cancer-related death worldwide.
+    Current clinical standards require the resection and histopathological analysis of polyps due to test accuracy and sensitivity of optical biopsy
+    methods falling substantially below recommended levels. In this study, we design a novel capsule network architecture (D-Caps) to improve the
+    viability of optical biopsy of colorectal polyps. Our proposed method introduces several technical novelties including a novel capsule
+    architecture with a capsule-average pooling (CAP) method to improve efficiency in large-scale image classification. We demonstrate improved
+    results over the previous state-of-the-art convolutional neural network (CNN) approach by as much as 43%. This work provides an important
+    benchmark on the new Mayo Polyp dataset, a significantly more challenging and larger dataset than previous polyp studies, with results stratified
+    across all available categories, imaging devices and modalities, and focus modes to promote future direction into AI-driven colorectal cancer
+    screening systems. Code is publicly available at https://github.com/lalonderodney/D-Caps .
+
+### R00252 | 2020 | Unpublished | Lang: n/a
+TI: No Routing Needed Between Capsules
+AB: Most capsule network designs rely on traditional matrix multiplication between capsule layers and computationally expensive routing mechanisms to
+    deal with the capsule dimensional entanglement that the matrix multiplication introduces. By using Homogeneous Vector Capsules (HVCs), which use
+    element-wise multiplication rather than matrix multiplication, the dimensions of the capsules remain unentangled. In this work, we study HVCs as
+    applied to the highly structured MNIST dataset in order to produce a direct comparison to the capsule research direction of Geoffrey Hinton, et
+    al. In our study, we show that a simple convolutional neural network using HVCs performs as well as the prior best performing capsule network on
+    MNIST using 5.5x fewer parameters, 4x fewer training epochs, no reconstruction sub-network, and requiring no routing mechanism. The addition of
+    multiple classification branches to the network establishes a new state of the art for the MNIST dataset with an accuracy of 99.87% for an
+    ensemble of these models, as well as establishing a new state of the art for a single model (99.83% accurate).
+
+### R00253 | 2020 | Unpublished | Lang: n/a
+TI: Examining the Benefits of Capsule Neural Networks
+AB: Capsule networks are a recently developed class of neural networks that potentially address some of the deficiencies with traditional
+    convolutional neural networks. By replacing the standard scalar activations with vectors, and by connecting the artificial neurons in a new way,
+    capsule networks aim to be the next great development for computer vision applications. However, in order to determine whether these networks
+    truly operate differently than traditional networks, one must look at the differences in the capsule features. To this end, we perform several
+    analyses with the purpose of elucidating capsule features and determining whether they perform as described in the initial publication. First, we
+    perform a deep visualization analysis to visually compare capsule features and convolutional neural network features. Then, we look at the ability
+    for capsule features to encode information across the vector components and address what changes in the capsule architecture provides the most
+    benefit. Finally, we look at how well the capsule features are able to encode instantiation parameters of class objects via visual
+    transformations.
+
+### R00254 | 2020 | Unpublished | Lang: n/a
+TI: Self-attention-based BiGRU and capsule network for named entity recognition
+AB: Named entity recognition(NER) is one of the tasks of natural language processing(NLP). In view of the problem that the traditional character
+    representation ability is weak and the neural network method is unable to capture the important sequence information. An self-attention-based
+    bidirectional gated recurrent unit(BiGRU) and capsule network(CapsNet) for NER is proposed. This model generates character vectors through
+    bidirectional encoder representation of transformers(BERT) pre-trained model. BiGRU is used to capture sequence context features, and
+    self-attention mechanism is proposed to give different focus on the information captured by hidden layer of BiGRU. Finally, we propose to use
+    CapsNet for entity recognition. We evaluated the recognition performance of the model on two datasets. Experimental results show that the model
+    has better performance without relying on external dictionary information.
+
+### R00255 | 2020 | Unpublished | Lang: n/a
+TI: Detecting Fake News with Capsule Neural Networks
+AB: Fake news is dramatically increased in social media in recent years. This has prompted the need for effective fake news detection algorithms.
+    Capsule neural networks have been successful in computer vision and are receiving attention for use in Natural Language Processing (NLP). This
+    paper aims to use capsule neural networks in the fake news detection task. We use different embedding models for news items of different lengths.
+    Static word embedding is used for short news items, whereas non-static word embeddings that allow incremental up-training and updating in the
+    training phase are used for medium length or large news statements. Moreover, we apply different levels of n-grams for feature extraction. Our
+    proposed architectures are evaluated on two recent well-known datasets in the field, namely ISOT and LIAR. The results show encouraging
+    performance, outperforming the state-of-the-art methods by 7.8% on ISOT and 3.1% on the validation set, and 1% on the test set of the LIAR
+    dataset.
+
+### R00256 | 2020 | Unpublished | Lang: n/a
+TI: Subspace Capsule Network
+AB: Convolutional neural networks (CNNs) have become a key asset to most of fields in AI. Despite their successful performance, CNNs suffer from a
+    major drawback. They fail to capture the hierarchy of spatial relation among different parts of an entity. As a remedy to this problem, the idea
+    of capsules was proposed by Hinton. In this paper, we propose the SubSpace Capsule Network (SCN) that exploits the idea of capsule networks to
+    model possible variations in the appearance or implicitly defined properties of an entity through a group of capsule subspaces instead of simply
+    grouping neurons to create capsules. A capsule is created by projecting an input feature vector from a lower layer onto the capsule subspace using
+    a learnable transformation. This transformation finds the degree of alignment of the input with the properties modeled by the capsule subspace. We
+    show that SCN is a general capsule network that can successfully be applied to both discriminative and generative models without incurring
+    computational overhead compared to CNN during test time. Effectiveness of SCN is evaluated through a comprehensive set of experiments on
+    supervised image classification, semi-supervised image classification and high-resolution image generation tasks using the generative adversarial
+    network (GAN) framework. SCN significantly improves the performance of the baseline models in all 3 tasks.
+
+### R00257 | 2020 | Unpublished | Lang: n/a
+TI: Capsule Network Performance with Autonomous Navigation
+AB: Capsule Networks (CapsNets) have been proposed as an alternative to Convolutional Neural Networks (CNNs). This paper showcases how CapsNets are
+    more capable than CNNs for autonomous agent exploration of realistic scenarios. In real world navigation, rewards external to agents may be rare.
+    In turn, reinforcement learning algorithms can struggle to form meaningful policy functions. This paper's approach Capsules Exploration Module
+    (Caps-EM) pairs a CapsNets architecture with an Advantage Actor Critic algorithm. Other approaches for navigating sparse environments require
+    intrinsic reward generators, such as the Intrinsic Curiosity Module (ICM) and Augmented Curiosity Modules (ACM). Caps-EM uses a more compact
+    architecture without need for intrinsic rewards. Tested using ViZDoom, the Caps-EM uses 44% and 83% fewer trainable network parameters than the
+    ICM and Depth-Augmented Curiosity Module (D-ACM), respectively, for 1141% and 437% average time improvement over the ICM and D-ACM, respectively,
+    for converging to a policy function across "My Way Home" scenarios.
+
+### R00258 | 2020 | Unpublished | Lang: n/a
+TI: Capsules with Inverted Dot-Product Attention Routing
+AB: We introduce a new routing algorithm for capsule networks, in which a child capsule is routed to a parent based only on agreement between the
+    parent's state and the child's vote. The new mechanism 1) designs routing via inverted dot-product attention; 2) imposes Layer Normalization as
+    normalization; and 3) replaces sequential iterative routing with concurrent iterative routing. When compared to previously proposed routing
+    algorithms, our method improves performance on benchmark datasets such as CIFAR-10 and CIFAR-100, and it performs at-par with a powerful CNN
+    (ResNet-18) with 4x fewer parameters. On a different task of recognizing digits from overlayed digit images, the proposed capsule model performs
+    favorably against CNNs given the same number of layers and neurons per layer. We believe that our work raises the possibility of applying capsule
+    networks to complex real-world tasks. Our code is publicly available at: https://github.com/apple/ml-capsules-inverted-attention-routing An
+    alternative implementation is available at: https://github.com/yaohungt/Capsules-Inverted-Attention-Routing/blob/master/README.md
+
+### R00259 | 2020 | Unpublished | Lang: n/a
+TI: Facial Attribute Capsules for Noise Face Super Resolution
+AB: Existing face super-resolution (SR) methods mainly assume the input image to be noise-free. Their performance degrades drastically when applied to
+    real-world scenarios where the input image is always contaminated by noise. In this paper, we propose a Facial Attribute Capsules Network (FACN)
+    to deal with the problem of high-scale super-resolution of noisy face image. Capsule is a group of neurons whose activity vector models different
+    properties of the same entity. Inspired by the concept of capsule, we propose an integrated representation model of facial information, which
+    named Facial Attribute Capsule (FAC). In the SR processing, we first generated a group of FACs from the input LR face, and then reconstructed the
+    HR face from this group of FACs. Aiming to effectively improve the robustness of FAC to noise, we generate FAC in semantic, probabilistic and
+    facial attributes manners by means of integrated learning strategy. Each FAC can be divided into two sub-capsules: Semantic Capsule (SC) and
+    Probabilistic Capsule (PC). Them describe an explicit facial attribute in detail from two aspects of semantic representation and probability
+    distribution. The group of FACs model an image as a combination of facial attribute information in the semantic space and probabilistic space by
+    an attribute-disentangling way. The diverse FACs could better combine the face prior information to generate the face images with fine-grained
+    semantic attributes. Extensive benchmark experiments show that our method achieves superior hallucination results and outperforms state-of-the-art
+    for very low resolution (LR) noise face image super resolution.
+
+### R00260 | 2020 | Unpublished | Lang: n/a
+TI: Deflecting Adversarial Attacks
+AB: There has been an ongoing cycle where stronger defenses against adversarial attacks are subsequently broken by a more advanced defense-aware
+    attack. We present a new approach towards ending this cycle where we "deflect'' adversarial attacks by causing the attacker to produce an input
+    that semantically resembles the attack's target class. To this end, we first propose a stronger defense based on Capsule Networks that combines
+    three detection mechanisms to achieve state-of-the-art detection performance on both standard and defense-aware attacks. We then show that
+    undetected attacks against our defense often perceptually resemble the adversarial target class by performing a human study where participants are
+    asked to label images produced by the attack. These attack images can no longer be called "adversarial'' because our network classifies them the
+    same way as humans do.
+
+### R00261 | 2020 | Unpublished | Lang: n/a
+TI: Multitask Learning with Capsule Networks for Speech-to-Intent Applications
+AB: Voice controlled applications can be a great aid to society, especially for physically challenged people. However this requires robustness to all
+    kinds of variations in speech. A spoken language understanding system that learns from interaction with and demonstrations from the user, allows
+    the use of such a system in different settings and for different types of speech, even for deviant or impaired speech, while also allowing the
+    user to choose a phrasing. The user gives a command and enters its intent through an interface, after which the model learns to map the speech
+    directly to the right action. Since the effort of the user should be as low as possible, capsule networks have drawn interest due to potentially
+    needing little training data compared to deeper neural networks. In this paper, we show how capsules can incorporate multitask learning, which
+    often can improve the performance of a model when the task is difficult. The basic capsule network will be expanded with a regularisation to
+    create more structure in its output: it learns to identify the speaker of the utterance by forcing the required information into the capsule
+    vectors. To this end we move from a speaker dependent to a speaker independent setting.
+
+### R00262 | 2020 | Unpublished | Europe PMC: Journal article | Lang: n/a
+TI: Hybrid deep learning for detecting lung diseases from X-ray images.
+AB: Lung disease is common throughout the world. These include chronic obstructive pulmonary disease, pneumonia, asthma, tuberculosis, fibrosis, etc.
+    Timely diagnosis of lung disease is essential. Many image processing and machine learning models have been developed for this purpose. Different
+    forms of existing deep learning techniques including convolutional neural network (CNN), vanilla neural network, visual geometry group based
+    neural network (VGG), and capsule network are applied for lung disease prediction. The basic CNN has poor performance for rotated, tilted, or
+    other abnormal image orientation. Therefore, we propose a new hybrid deep learning framework by combining VGG, data augmentation and spatial
+    transformer network (STN) with CNN. This new hybrid method is termed here as <i>VGG Data STN</i> with <i>CNN</i> (VDSNet). As implementation
+    tools, Jupyter Notebook, Tensorflow, and Keras are used. The new model is applied to NIH chest X-ray image dataset collected from Kaggle
+    repository. Full and sample versions of the dataset are considered. For both full and sample datasets, VDSNet outperforms existing methods in
+    terms of a number of metrics including precision, recall, F0.5 score and validation accuracy. For the case of full dataset, VDSNet exhibits a
+    validation accuracy of 73%, while vanilla gray, vanilla RGB, hybrid CNN and VGG, and modified capsule network have accuracy values of 67.8%, 69%,
+    69.5% and 63.8%, respectively. When sample dataset rather than full dataset is used, VDSNet requires much lower training time at the expense of a
+    slightly lower validation accuracy. Hence, the proposed VDSNet framework will simplify the detection of lung disease for experts as well as for
+    doctors.
+
+### R00263 | 2020 | Unpublished | Lang: n/a
+TI: Ultrafast Dynamical Lifshitz Transition
+AB: Fermi surface is at the heart of our understanding of metals and strongly correlated many-body systems. An abrupt change in the Fermi surface
+    topology, also called Lifshitz transition, can lead to the emergence of fascinating phenomena like colossal magnetoresistance and
+    superconductivity. While Lifshitz transitions have been demonstrated for a broad range of materials by equilibrium tuning of macroscopic
+    parameters such as strain, doping, pressure and temperature, a non-equilibrium dynamical route toward ultrafast modification of the Fermi surface
+    topology has not been experimentally demonstrated. Combining time-resolved multidimensional photoemission spectroscopy with state-of-the-art
+    TDDFT+$U$ simulations, we introduce a novel scheme for driving an ultrafast Lifshitz transition in the correlated type-II Weyl semimetal
+    T$\mathrm{_{d}}$-MoTe$_{2}$. We demonstrate that this non-equilibrium topological electronic transition finds its microscopic origin in the
+    dynamical modification of the effective electronic correlations. These results shed light on a novel ultrafast scheme for controlling the Fermi
+    surface topology in correlated quantum materials.
+
+### R00264 | 2020 | Unpublished | Lang: n/a
+TI: Capsule GAN Using Capsule Network for Generator Architecture
+AB: This paper presents Capsule GAN, a Generative adversarial network using Capsule Network not only in the discriminator but also in the generator.
+    Recently, Generative adversarial networks (GANs) has been intensively studied. However, generating images by GANs is difficult. Therefore, GANs
+    sometimes generate poor quality images. These GANs use convolutional neural networks (CNNs). However, CNNs have the defect that the relational
+    information between features of the image may be lost. Capsule Network, proposed by Hinton in 2017, overcomes the defect of CNNs. Capsule GAN
+    reported previously uses Capsule Network in the discriminator. However, instead of using Capsule Network, Capsule GAN reported in previous studies
+    uses CNNs in generator architecture like DCGAN. This paper introduces two approaches to use Capsule Network in the generator. One is to use
+    DigitCaps layer from the discriminator as the input to the generator. DigitCaps layer is the output layer of Capsule Network. It has the features
+    of the input images of the discriminator. The other is to use the reverse operation of recognition process in Capsule Network in the generator. We
+    compare Capsule GAN proposed in this paper with conventional GAN using CNN and Capsule GAN which uses Capsule Network in the discriminator only.
+    The datasets are MNIST, Fashion-MNIST and color images. We show that Capsule GAN outperforms the GAN using CNN and the GAN using Capsule Network
+    in the discriminator only. The architecture of Capsule GAN proposed in this paper is a basic architecture using Capsule Network. Therefore, we can
+    apply the existing improvement techniques for GANs to Capsule GAN.
+
+### R00265 | 2020 | Unpublished | Lang: n/a
+TI: Linguistically Driven Graph Capsule Network for Visual Question Reasoning
+AB: Recently, studies of visual question answering have explored various architectures of end-to-end networks and achieved promising results on both
+    natural and synthetic datasets, which require explicitly compositional reasoning. However, it has been argued that these black-box approaches lack
+    interpretability of results, and thus cannot perform well on generalization tasks due to overfitting the dataset bias. In this work, we aim to
+    combine the benefits of both sides and overcome their limitations to achieve an end-to-end interpretable structural reasoning for general images
+    without the requirement of layout annotations. Inspired by the property of a capsule network that can carve a tree structure inside a regular
+    convolutional neural network (CNN), we propose a hierarchical compositional reasoning model called the "Linguistically driven Graph Capsule
+    Network", where the compositional process is guided by the linguistic parse tree. Specifically, we bind each capsule in the lowest layer to bridge
+    the linguistic embedding of a single word in the original question with visual evidence and then route them to the same capsule if they are
+    siblings in the parse tree. This compositional process is achieved by performing inference on a linguistically driven conditional random field
+    (CRF) and is performed across multiple graph capsule layers, which results in a compositional reasoning process inside a CNN. Experiments on the
+    CLEVR dataset, CLEVR compositional generation test, and FigureQA dataset demonstrate the effectiveness and composition generalization ability of
+    our end-to-end model.
+
+### R00266 | 2020 | Unpublished | Lang: n/a
+TI: Learning Dynamic Routing for Semantic Segmentation
+AB: Recently, numerous handcrafted and searched networks have been applied for semantic segmentation. However, previous works intend to handle inputs
+    with various scales in pre-defined static architectures, such as FCN, U-Net, and DeepLab series. This paper studies a conceptually new method to
+    alleviate the scale variance in semantic representation, named dynamic routing. The proposed framework generates data-dependent routes, adapting
+    to the scale distribution of each image. To this end, a differentiable gating function, called soft conditional gate, is proposed to select scale
+    transform paths on the fly. In addition, the computational cost can be further reduced in an end-to-end manner by giving budget constraints to the
+    gating function. We further relax the network level routing space to support multi-path propagations and skip-connections in each forward,
+    bringing substantial network capacity. To demonstrate the superiority of the dynamic property, we compare with several static architectures, which
+    can be modeled as special cases in the routing space. Extensive experiments are conducted on Cityscapes and PASCAL VOC 2012 to illustrate the
+    effectiveness of the dynamic framework. Code is available at https://github.com/yanwei-li/DynamicRouting.
+
+### R00267 | 2020 | Unpublished | Lang: n/a
+TI: An Efficient Agreement Mechanism in CapsNets By Pairwise Product
+AB: Capsule networks (CapsNets) are capable of modeling visual hierarchical relationships, which is achieved by the "routing-by-agreement" mechanism.
+    This paper proposes a pairwise agreement mechanism to build capsules, inspired by the feature interactions of factorization machines (FMs). The
+    proposed method has a much lower computation complexity. We further proposed a new CapsNet architecture that combines the strengths of residual
+    networks in representing low-level visual features and CapsNets in modeling the relationships of parts to wholes. We conduct comprehensive
+    experiments to compare the routing algorithms, including dynamic routing, EM routing, and our proposed FM agreement, based on both architectures
+    of original CapsNet and our proposed one, and the results show that our method achieves both excellent performance and efficiency under a variety
+    of situations.
+
+### R00268 | 2020 | Unpublished | Lang: n/a
+TI: Imbalanced Data Learning by Minority Class Augmentation using Capsule Adversarial Networks
+AB: The fact that image datasets are often imbalanced poses an intense challenge for deep learning techniques. In this paper, we propose a method to
+    restore the balance in imbalanced images, by coalescing two concurrent methods, generative adversarial networks (GANs) and capsule network. In our
+    model, generative and discriminative networks play a novel competitive game, in which the generator generates samples towards specific classes
+    from multivariate probabilities distribution. The discriminator of our model is designed in a way that while recognizing the real and fake
+    samples, it is also requires to assign classes to the inputs. Since GAN approaches require fully observed data during training, when the training
+    samples are imbalanced, the approaches might generate similar samples which leading to data overfitting. This problem is addressed by providing
+    all the available information from both the class components jointly in the adversarial training. It improves learning from imbalanced data by
+    incorporating the majority distribution structure in the generation of new minority samples. Furthermore, the generator is trained with feature
+    matching loss function to improve the training convergence. In addition, prevents generation of outliers and does not affect majority class space.
+    The evaluations show the effectiveness of our proposed methodology; in particular, the coalescing of capsule-GAN is effective at recognizing
+    highly overlapping classes with much fewer parameters compared with the convolutional-GAN.
+
+### R00269 | 2020 | Unpublished | Lang: n/a
+TI: COVID-CAPS: A Capsule Network-based Framework for Identification of COVID-19 cases from X-ray Images
+AB: Novel Coronavirus disease (COVID-19) has abruptly and undoubtedly changed the world as we know it at the end of the 2nd decade of the 21st
+    century. COVID-19 is extremely contagious and quickly spreading globally making its early diagnosis of paramount importance. Early diagnosis of
+    COVID-19 enables health care professionals and government authorities to break the chain of transition and flatten the epidemic curve. The common
+    type of COVID-19 diagnosis test, however, requires specific equipment and has relatively low sensitivity. Computed tomography (CT) scans and X-ray
+    images, on the other hand, reveal specific manifestations associated with this disease. Overlap with other lung infections makes human-centered
+    diagnosis of COVID-19 challenging. Consequently, there has been an urgent surge of interest to develop Deep Neural Network (DNN)-based diagnosis
+    solutions, mainly based on Convolutional Neural Networks (CNNs), to facilitate identification of positive COVID-19 cases. CNNs, however, are prone
+    to lose spatial information between image instances and require large datasets. The paper presents an alternative modeling framework based on
+    Capsule Networks, referred to as the COVID-CAPS, being capable of handling small datasets, which is of significant importance due to sudden and
+    rapid emergence of COVID-19. Our results based on a dataset of X-ray images show that COVID-CAPS has advantage over previous CNN-based models.
+    COVID-CAPS achieved an Accuracy of 95.7%, Sensitivity of 90%, Specificity of 95.8%, and Area Under the Curve (AUC) of 0.97, while having far less
+    number of trainable parameters in comparison to its counterparts. To further improve diagnosis capabilities of the COVID-CAPS, pre-training based
+    on a new dataset constructed from an external dataset of X-ray images. Pre-training with a dataset of similar nature further improved accuracy to
+    98.3% and specificity to 98.6%.
+
+### R00270 | 2020 | Unpublished | Lang: n/a
+TI: Decomposing Word Embedding with the Capsule Network
+AB: Word sense disambiguation tries to learn the appropriate sense of an ambiguous word in a given context. The existing pre-trained language methods
+    and the methods based on multi-embeddings of word did not explore the power of the unsupervised word embedding sufficiently. In this paper, we
+    discuss a capsule network-based approach, taking advantage of capsule's potential for recognizing highly overlapping features and dealing with
+    segmentation. We propose a Capsule network-based method to Decompose the unsupervised word Embedding of an ambiguous word into context specific
+    Sense embedding, called CapsDecE2S. In this approach, the unsupervised ambiguous embedding is fed into capsule network to produce its multiple
+    morpheme-like vectors, which are defined as the basic semantic language units of meaning. With attention operations, CapsDecE2S integrates the
+    word context to reconstruct the multiple morpheme-like vectors into the context-specific sense embedding. To train CapsDecE2S, we propose a sense
+    matching training method. In this method, we convert the sense learning into a binary classification that explicitly learns the relation between
+    senses by the label of matching and non-matching. The CapsDecE2S was experimentally evaluated on two sense learning tasks, i.e., word in context
+    and word sense disambiguation. Results on two public corpora Word-in-Context and English all-words Word Sense Disambiguation show that, the
+    CapsDecE2S model achieves the new state-of-the-art for the word in context and word sense disambiguation tasks.
+
+### R00271 | 2020 | Unpublished | Lang: n/a
+TI: Capsule Networks -- A Probabilistic Perspective
+AB: 'Capsule' models try to explicitly represent the poses of objects, enforcing a linear relationship between an object's pose and that of its
+    constituent parts. This modelling assumption should lead to robustness to viewpoint changes since the sub-object/super-object relationships are
+    invariant to the poses of the object. We describe a probabilistic generative model which encodes such capsule assumptions, clearly separating the
+    generative parts of the model from the inference mechanisms. With a variational bound we explore the properties of the generative model
+    independently of the approximate inference scheme, and gain insights into failures of the capsule assumptions and inference amortisation. We
+    experimentally demonstrate the applicability of our unified objective, and demonstrate the use of test time optimisation to solve problems
+    inherent to amortised inference in our model.
+
+### R00272 | 2020 | Unpublished | Lang: n/a
+TI: Capsules for Biomedical Image Segmentation
+AB: Our work expands the use of capsule networks to the task of object segmentation for the first time in the literature. This is made possible via
+    the introduction of locally-constrained routing and transformation matrix sharing, which reduces the parameter/memory burden and allows for the
+    segmentation of objects at large resolutions. To compensate for the loss of global information in constraining the routing, we propose the concept
+    of "deconvolutional" capsules to create a deep encoder-decoder style network, called SegCaps. We extend the masked reconstruction regularization
+    to the task of segmentation and perform thorough ablation experiments on each component of our method. The proposed convolutional-deconvolutional
+    capsule network, SegCaps, shows state-of-the-art results while using a fraction of the parameters of popular segmentation networks. To validate
+    our proposed method, we perform experiments segmenting pathological lungs from clinical and pre-clinical thoracic computed tomography (CT) scans
+    and segmenting muscle and adipose (fat) tissue from magnetic resonance imaging (MRI) scans of human subjects' thighs. Notably, our experiments in
+    lung segmentation represent the largest-scale study in pathological lung segmentation in the literature, where we conduct experiments across five
+    extremely challenging datasets, containing both clinical and pre-clinical subjects, and nearly 2000 computed-tomography scans. Our newly developed
+    segmentation platform outperforms other methods across all datasets while utilizing less than 5% of the parameters in the popular U-Net for
+    biomedical image segmentation. Further, we demonstrate capsules' ability to generalize to unseen rotations/reflections on natural images.
+
+### R00273 | 2020 | Unpublished | Lang: n/a
+TI: Q-CapsNets: A Specialized Framework for Quantizing Capsule Networks
+AB: Capsule Networks (CapsNets), recently proposed by the Google Brain team, have superior learning capabilities in machine learning tasks, like image
+    classification, compared to the traditional CNNs. However, CapsNets require extremely intense computations and are difficult to be deployed in
+    their original form at the resource-constrained edge devices. This paper makes the first attempt to quantize CapsNet models, to enable their
+    efficient edge implementations, by developing a specialized quantization framework for CapsNets. We evaluate our framework for several benchmarks.
+    On a deep CapsNet model for the CIFAR10 dataset, the framework reduces the memory footprint by 6.2x, with only 0.15% accuracy loss. We will
+    open-source our framework at https://git.io/JvDIF in August 2020.
+
+### R00274 | 2020 | Unpublished | Lang: n/a
+TI: Radiologist-Level COVID-19 Detection Using CT Scans with Detail-Oriented Capsule Networks
+AB: Radiographic images offer an alternative method for the rapid screening and monitoring of Coronavirus Disease 2019 (COVID-19) patients. This
+    approach is limited by the shortage of radiology experts who can provide a timely interpretation of these images. Motivated by this challenge, our
+    paper proposes a novel learning architecture, called Detail-Oriented Capsule Networks (DECAPS), for the automatic diagnosis of COVID-19 from
+    Computed Tomography (CT) scans. Our network combines the strength of Capsule Networks with several architecture improvements meant to boost
+    classification accuracies. First, DECAPS uses an Inverted Dynamic Routing mechanism which increases model stability by preventing the passage of
+    information from non-descriptive regions. Second, DECAPS employs a Peekaboo training procedure which uses a two-stage patch crop and drop strategy
+    to encourage the network to generate activation maps for every target concept. The network then uses the activation maps to focus on regions of
+    interest and combines both coarse and fine-grained representations of the data. Finally, we use a data augmentation method based on conditional
+    generative adversarial networks to deal with the issue of data scarcity. Our model achieves 84.3% precision, 91.5% recall, and 96.1% area under
+    the ROC curve, significantly outperforming state-of-the-art methods. We compare the performance of the DECAPS model with three experienced,
+    well-trained thoracic radiologists and show that the architecture significantly outperforms them. While further studies on larger datasets are
+    required to confirm this finding, our results imply that architectures like DECAPS can be used to assist radiologists in the CT scan mediated
+    diagnosis of COVID-19.
+
+### R00275 | 2020 | Unpublished | Lang: n/a
+TI: Gaze-Net: Appearance-Based Gaze Estimation using Capsule Networks
+AB: Recent studies on appearance based gaze estimation indicate the ability of Neural Networks to decode gaze information from facial images
+    encompassing pose information. In this paper, we propose Gaze-Net: A capsule network capable of decoding, representing, and estimating gaze
+    information from ocular region images. We evaluate our proposed system using two publicly available datasets, MPIIGaze (200,000+ images in the
+    wild) and Columbia Gaze (5000+ images of users with 21 gaze directions observed at 5 camera angles/positions). Our model achieves a Mean Absolute
+    Error (MAE) of 2.84$^\circ$ for Combined angle error estimate within dataset for MPI-IGaze dataset. Further, model achieves a MAE of 10.04$^\circ$
+    for across dataset gaze estimation error for Columbia gaze dataset. Through transfer learning, the error is reduced to 5.9$^\circ$. The results
+    show this approach is promising with implications towards using commodity webcams to develop low-cost multi-user gaze tracking systems.
+
+### R00276 | 2020 | Unpublished | Lang: n/a
+TI: STDPG: A Spatio-Temporal Deterministic Policy Gradient Agent for Dynamic Routing in SDN
+AB: Dynamic routing in software-defined networking (SDN) can be viewed as a centralized decision-making problem. Most of the existing deep
+    reinforcement learning (DRL) agents can address it, thanks to the deep neural network (DNN)incorporated. However, fully-connected feed-forward
+    neural network (FFNN) is usually adopted, where spatial correlation and temporal variation of traffic flows are ignored. This drawback usually
+    leads to significantly high computational complexity due to large number of training parameters. To overcome this problem, we propose a novel
+    model-free framework for dynamic routing in SDN, which is referred to as spatio-temporal deterministic policy gradient (STDPG) agent. Both the
+    actor and critic networks are based on identical DNN structure, where a combination of convolutional neural network (CNN) and long short-term
+    memory network (LSTM) with temporal attention mechanism, CNN-LSTM-TAM, is devised. By efficiently exploiting spatial and temporal features,
+    CNNLSTM-TAM helps the STDPG agent learn better from the experience transitions. Furthermore, we employ the prioritized experience replay (PER)
+    method to accelerate the convergence of model training. The experimental results show that STDPG can automatically adapt for current network
+    environment and achieve robust convergence. Compared with a number state-ofthe-art DRL agents, STDPG achieves better routing solutions in terms of
+    the average end-to-end delay.
+
+### R00277 | 2020 | Unpublished | Lang: n/a
+TI: Continuous sign language recognition from wearable IMUs using deep capsule networks and game theory
+AB: Sign Language is used by the deaf community all over world. The work presented here proposes a novel one-dimensional deep capsule network
+    (CapsNet) architecture for continuous Indian Sign Language recognition by means of signals obtained from a custom designed wearable IMU system.
+    The performance of the proposed CapsNet architecture is assessed by altering dynamic routing between capsule layers. The proposed CapsNet yields
+    improved accuracy values of 94% for 3 routings and 92.50% for 5 routings in comparison with the convolutional neural network (CNN) that yields an
+    accuracy of 87.99%. Improved learning of the proposed architecture is also validated by spatial activations depicting excited units at the
+    predictive layer. Finally, a novel non-cooperative pick-and-predict competition is designed between CapsNet and CNN. Higher value of Nash
+    equilibrium for CapsNet as compared to CNN indicates the suitability of the proposed approach.
+
+### R00278 | 2020 | Unpublished | Lang: n/a
+TI: Capsule-Transformer for Neural Machine Translation
+AB: Transformer hugely benefits from its key design of the multi-head self-attention network (SAN), which extracts information from various
+    perspectives through transforming the given input into different subspaces. However, its simple linear transformation aggregation strategy may
+    still potentially fail to fully capture deeper contextualized information. In this paper, we thus propose the capsule-Transformer, which extends
+    the linear transformation into a more general capsule routing algorithm by taking SAN as a special case of capsule network. So that the resulted
+    capsule-Transformer is capable of obtaining a better attention distribution representation of the input sequence via information aggregation among
+    different heads and words. Specifically, we see groups of attention weights in SAN as low layer capsules. By applying the iterative capsule
+    routing algorithm they can be further aggregated into high layer capsules which contain deeper contextualized information. Experimental results on
+    the widely-used machine translation datasets show our proposed capsule-Transformer outperforms strong Transformer baseline significantly.
+
+### R00279 | 2020 | Unpublished | Lang: n/a
+TI: Multi-Objective Eco-Routing for Dynamic Control of Connected & Automated Vehicles
+AB: The advent of intelligent vehicles that can communicate with infrastructure as well as automate the movement provides a range of new options to
+    address key urban traffic issues such as congestion and pollution, without the need for centralized traffic control. Furthermore, the advances in
+    the information, communication, and sensing technologies have provided access to real-time traffic and emission data. Leveraging these
+    advancements, a dynamic multi-objective eco-routing strategy for connected & automated vehicles (CAVs) is proposed and implemented in a
+    distributed traffic management system. It is applied to the road network of downtown Toronto in an in-house agent-based traffic simulation
+    platform. The performance of the proposed system is compared to various single-objective optimizations. Simulation results show the significance
+    of incorporating real-time emission and traffic state into the dynamic routing, along with considering the expected delays at the downstream
+    intersections. The proposed multi-objective eco-routing has the potential of reducing GHG and NOx emissions by 43% and 18.58%, respectively, while
+    reducing average travel time by 40%.
+
+### R00280 | 2020 | Unpublished | Lang: n/a
+TI: Commonsense Evidence Generation and Injection in Reading Comprehension
+AB: Human tackle reading comprehension not only based on the given context itself but often rely on the commonsense beyond. To empower the machine
+    with commonsense reasoning, in this paper, we propose a Commonsense Evidence Generation and Injection framework in reading comprehension, named
+    CEGI. The framework injects two kinds of auxiliary commonsense evidence into comprehensive reading to equip the machine with the ability of
+    rational thinking. Specifically, we build two evidence generators: the first generator aims to generate textual evidence via a language model; the
+    other generator aims to extract factual evidence (automatically aligned text-triples) from a commonsense knowledge graph after graph completion.
+    Those evidences incorporate contextual commonsense and serve as the additional inputs to the model. Thereafter, we propose a deep contextual
+    encoder to extract semantic relationships among the paragraph, question, option, and evidence. Finally, we employ a capsule network to extract
+    different linguistic units (word and phrase) from the relations, and dynamically predict the optimal option based on the extracted units.
+    Experiments on the CosmosQA dataset demonstrate that the proposed CEGI model outperforms the current state-of-the-art approaches and achieves the
+    accuracy (83.6%) on the leaderboard.
+
+### R00281 | 2020 | Unpublished | Lang: n/a
+TI: Deep Medical Image Analysis with Representation Learning and Neuromorphic Computing
+AB: We explore three representative lines of research and demonstrate the utility of our methods on a classification benchmark of brain cancer MRI
+    data. First, we present a capsule network that explicitly learns a representation robust to rotation and affine transformation. This model
+    requires less training data and outperforms both the original convolutional baseline and a previous capsule network implementation. Second, we
+    leverage the latest domain adaptation techniques to achieve a new state-of-the-art accuracy. Our experiments show that non-medical images can be
+    used to improve model performance. Finally, we design a spiking neural network trained on the Intel Loihi neuromorphic chip (Fig. 1 shows an
+    inference snapshot). This model consumes much lower power while achieving reasonable accuracy given model reduction. We posit that more research
+    in this direction combining hardware and learning advancements will power future medical imaging (on-device AI, few-shot prediction, adaptive
+    scanning).
+
+### R00282 | 2020 | Unpublished | Lang: n/a
+TI: Dynamic Memory Induction Networks for Few-Shot Text Classification
+AB: This paper proposes Dynamic Memory Induction Networks (DMIN) for few-shot text classification. The model utilizes dynamic routing to provide more
+    flexibility to memory-based few-shot learning in order to better adapt the support sets, which is a critical capacity of few-shot classification
+    models. Based on that, we further develop induction models with query information, aiming to enhance the generalization ability of meta-learning.
+    The proposed model achieves new state-of-the-art results on the miniRCV1 and ODIC dataset, improving the best performance (accuracy) by 2~4%.
+    Detailed analysis is further performed to show the effectiveness of each component.
+
+### R00283 | 2020 | Unpublished | Lang: n/a
+TI: iCapsNets: Towards Interpretable Capsule Networks for Text Classification
+AB: Many text classification applications require models with satisfying performance as well as good interpretability. Traditional machine learning
+    methods are easy to interpret but have low accuracies. The development of deep learning models boosts the performance significantly. However, deep
+    learning models are typically hard to interpret. In this work, we propose interpretable capsule networks (iCapsNets) to bridge this gap. iCapsNets
+    use capsules to model semantic meanings and explore novel methods to increase interpretability. The design of iCapsNets is consistent with human
+    intuition and enables it to produce human-understandable interpretation results. Notably, iCapsNets can be interpreted both locally and globally.
+    In terms of local interpretability, iCapsNets offer a simple yet effective method to explain the predictions for each data sample. On the other
+    hand, iCapsNets explore a novel way to explain the model's general behavior, achieving global interpretability. Experimental studies show that our
+    iCapsNets yield meaningful local and global interpretation results, without suffering from significant performance loss compared to
+    non-interpretable methods.
+
+### R00284 | 2020 | Unpublished | Lang: n/a
+TI: Joint Training Capsule Network for Cold Start Recommendation
+AB: This paper proposes a novel neural network, joint training capsule network (JTCN), for the cold start recommendation task. We propose to mimic the
+    high-level user preference other than the raw interaction history based on the side information for the fresh users. Specifically, an attentive
+    capsule layer is proposed to aggregate high-level user preference from the low-level interaction history via a dynamic routing-by-agreement
+    mechanism. Moreover, JTCN jointly trains the loss for mimicking the user preference and the softmax loss for the recommendation together in an
+    end-to-end manner. Experiments on two publicly available datasets demonstrate the effectiveness of the proposed model. JTCN improves other
+    state-of-the-art methods at least 7.07% for CiteULike and 16.85% for Amazon in terms of Recall@100 in cold start recommendation.
+
+### R00285 | 2020 | Unpublished | Lang: n/a
+TI: CoDiNet: Path Distribution Modeling with Consistency and Diversity for Dynamic Routing
+AB: Dynamic routing networks, aimed at finding the best routing paths in the networks, have achieved significant improvements to neural networks in
+    terms of accuracy and efficiency. In this paper, we see dynamic routing networks in a fresh light, formulating a routing method as a mapping from
+    a sample space to a routing space. From the perspective of space mapping, prevalent methods of dynamic routing didn't consider how inference paths
+    would be distributed in the routing space. Thus, we propose a novel method, termed CoDiNet, to model the relationship between a sample space and a
+    routing space by regularizing the distribution of routing paths with the properties of consistency and diversity. Specifically, samples with
+    similar semantics should be mapped into the same area in routing space, while those with dissimilar semantics should be mapped into different
+    areas. Moreover, we design a customizable dynamic routing module, which can strike a balance between accuracy and efficiency. When deployed upon
+    ResNet models, our method achieves higher performance and effectively reduces average computational cost on four widely used datasets.
+
+### R00286 | 2020 | Unpublished | Lang: n/a
+TI: G5: A Universal GRAPH-BERT for Graph-to-Graph Transfer and Apocalypse Learning
+AB: The recent GRAPH-BERT model introduces a new approach to learning graph representations merely based on the attention mechanism. GRAPH-BERT
+    provides an opportunity for transferring pre-trained models and learned graph representations across different tasks within the same graph
+    dataset. In this paper, we will further investigate the graph-to-graph transfer of a universal GRAPH-BERT for graph representation learning across
+    different graph datasets, and our proposed model is also referred to as the G5 for simplicity. Many challenges exist in learning G5 to adapt the
+    distinct input and output configurations for each graph data source, as well as the information distributions differences. G5 introduces a
+    pluggable model architecture: (a) each data source will be pre-processed with a unique input representation learning component; (b) each output
+    application task will also have a specific functional component; and (c) all such diverse input and output components will all be conjuncted with
+    a universal GRAPH-BERT core component via an input size unification layer and an output representation fusion layer, respectively. The G5 model
+    removes the last obstacle for cross-graph representation learning and transfer. For the graph sources with very sparse training data, the G5 model
+    pre-trained on other graphs can still be utilized for representation learning with necessary fine-tuning. What's more, the architecture of G5 also
+    allows us to learn a supervised functional classifier for data sources without any training data at all. Such a problem is also named as the
+    Apocalypse Learning task in this paper. Two different label reasoning strategies, i.e., Cross-Source Classification Consistency Maximization
+    (CCCM) and Cross-Source Dynamic Routing (CDR), are introduced in this paper to address the problem.
+
+### R00287 | 2020 | Unpublished | Lang: n/a
+TI: Exploiting Contextual Information with Deep Neural Networks
+AB: Context matters! Nevertheless, there has not been much research in exploiting contextual information in deep neural networks. For most part, the
+    entire usage of contextual information has been limited to recurrent neural networks. Attention models and capsule networks are two recent ways of
+    introducing contextual information in non-recurrent models, however both of these algorithms have been developed after this work has started. In
+    this thesis, we show that contextual information can be exploited in 2 fundamentally different ways: implicitly and explicitly. In the DeepScore
+    project, where the usage of context is very important for the recognition of many tiny objects, we show that by carefully crafting convolutional
+    architectures, we can achieve state-of-the-art results, while also being able to implicitly correctly distinguish between objects which are
+    virtually identical, but have different meanings based on their surrounding. In parallel, we show that by explicitly designing algorithms
+    (motivated from graph theory and game theory) that take into considerations the entire structure of the dataset, we can achieve state-of-the-art
+    results in different topics like semi-supervised learning and similarity learning. To the best of our knowledge, we are the first to integrate
+    graph-theoretical modules, carefully crafted for the problem of similarity learning and that are designed to consider contextual information, not
+    only outperforming the other models, but also gaining a speed improvement while using a smaller number of parameters.
+
+### R00288 | 2020 | Unpublished | Lang: n/a
+TI: A Novel BGCapsule Network for Text Classification
+AB: Several text classification tasks such as sentiment analysis, news categorization, multi-label classification and opinion classification are
+    challenging problems even for modern deep learning networks. Recently, Capsule Networks (CapsNets) are proposed for image classification. It has
+    been shown that CapsNets have several advantages over Convolutional Neural Networks (CNNs), while their validity in the domain of text has been
+    less explored. In this paper, we propose a novel hybrid architecture viz., BGCapsule, which is a Capsule model preceded by an ensemble of
+    Bidirectional Gated Recurrent Units (BiGRU) for several text classification tasks. We employed an ensemble of Bidirectional GRUs for feature
+    extraction layer preceding the primary capsule layer. The hybrid architecture, after performing basic pre-processing steps, consists of five
+    layers: an embedding layer based on GloVe, a BiGRU based ensemble layer, a primary capsule layer, a flatten layer and fully connected ReLU layer
+    followed by a fully connected softmax layer. In order to evaluate the effectiveness of BGCapsule, we conducted extensive experiments on five
+    benchmark datasets (ranging from 10,000 records to 700,000 records) including Movie Review (MR Imdb 2005), AG News dataset, Dbpedia ontology
+    dataset, Yelp Review Full dataset and Yelp review polarity dataset. These benchmarks cover several text classification tasks such as news
+    categorization, sentiment analysis, multiclass classification, multi-label classification and opinion classification. We found that our proposed
+    architecture (BGCapsule) achieves better accuracy compared to the existing methods without the help of any external linguistic knowledge such as
+    positive sentiment keywords and negative sentiment keywords. Further, BGCapsule converged faster compared to other extant techniques.
+
+### R00289 | 2020 | Unpublished | Lang: n/a
+TI: Using Capsule Neural Network to predict Tuberculosis in lens-free microscopic images
+AB: Tuberculosis, caused by a bacteria called Mycobacterium tuberculosis, is one of the most serious public health problems worldwide. This work seeks
+    to facilitate and automate the prediction of tuberculosis by the MODS method and using lens-free microscopy, which is easy to use by untrained
+    personnel. We employ the CapsNet architecture in our collected dataset and show that it has a better accuracy than traditional CNN architectures.
+
+### R00290 | 2020 | Unpublished | Lang: n/a
+TI: ARC-Net: Activity Recognition Through Capsules
+AB: Human Activity Recognition (HAR) is a challenging problem that needs advanced solutions than using handcrafted features to achieve a desirable
+    performance. Deep learning has been proposed as a solution to obtain more accurate HAR systems being robust against noise. In this paper, we
+    introduce ARC-Net and propose the utilization of capsules to fuse the information from multiple inertial measurement units (IMUs) to predict the
+    activity performed by the subject. We hypothesize that this network will be able to tune out the unnecessary information and will be able to make
+    more accurate decisions through the iterative mechanism embedded in capsule networks. We provide heatmaps of the priors, learned by the network,
+    to visualize the utilization of each of the data sources by the trained network. By using the proposed network, we were able to increase the
+    accuracy of the state-of-the-art approaches by 2%. Furthermore, we investigate the directionality of the confusion matrices of our results and
+    discuss the specificity of the activities based on the provided data.
+
+### R00291 | 2020 | Unpublished | Lang: n/a
+TI: Quaternion Capsule Networks
+AB: Capsules are grouping of neurons that allow to represent sophisticated information of a visual entity such as pose and features. In the view of
+    this property, Capsule Networks outperform CNNs in challenging tasks like object recognition in unseen viewpoints, and this is achieved by
+    learning the transformations between the object and its parts with the help of high dimensional representation of pose information. In this paper,
+    we present Quaternion Capsules (QCN) where pose information of capsules and their transformations are represented by quaternions. Quaternions are
+    immune to the gimbal lock, have straightforward regularization of the rotation representation for capsules, and require less number of parameters
+    than matrices. The experimental results show that QCNs generalize better to novel viewpoints with fewer parameters, and also achieve on-par or
+    better performances with the state-of-the-art Capsule architectures on well-known benchmarking datasets.
+
+### R00292 | 2020 | Unpublished | Lang: n/a
+TI: DECAPS: Detail-Oriented Capsule Networks
+AB: Capsule Networks (CapsNets) have demonstrated to be a promising alternative to Convolutional Neural Networks (CNNs). However, they often fall
+    short of state-of-the-art accuracies on large-scale high-dimensional datasets. We propose a Detail-Oriented Capsule Network (DECAPS) that combines
+    the strength of CapsNets with several novel techniques to boost its classification accuracies. First, DECAPS uses an Inverted Dynamic Routing
+    (IDR) mechanism to group lower-level capsules into heads before sending them to higher-level capsules. This strategy enables capsules to
+    selectively attend to small but informative details within the data which may be lost during pooling operations in CNNs. Second, DECAPS employs a
+    Peekaboo training procedure, which encourages the network to focus on fine-grained information through a second-level attention scheme. Finally,
+    the distillation process improves the robustness of DECAPS by averaging over the original and attended image region predictions. We provide
+    extensive experiments on the CheXpert and RSNA Pneumonia datasets to validate the effectiveness of DECAPS. Our networks achieve state-of-the-art
+    accuracies not only in classification (increasing the average area under ROC curves from 87.24% to 92.82% on the CheXpert dataset) but also in the
+    weakly-supervised localization of diseased areas (increasing average precision from 41.7% to 80% for the RSNA Pneumonia detection dataset).
+
+### R00293 | 2021 | Unpublished | Europe PMC: Journal article | Lang: n/a
+TI: Blockchain-Federated-Learning and Deep Learning Models for COVID-19 Detection Using CT Imaging.
+AB: With the increase of COVID-19 cases worldwide, an effective way is required to diagnose COVID-19 patients. The primary problem in diagnosing
+    COVID-19 patients is the shortage and reliability of testing kits, due to the quick spread of the virus, medical practitioners are facing
+    difficulty in identifying the positive cases. The second real-world problem is to share the data among the hospitals globally while keeping in
+    view the privacy concerns of the organizations. Building a collaborative model and preserving privacy are the major concerns for training a global
+    deep learning model. This paper proposes a framework that collects a small amount of data from different sources (various hospitals) and trains a
+    global deep learning model using blockchain-based federated learning. Blockchain technology authenticates the data and federated learning trains
+    the model globally while preserving the privacy of the organization. First, we propose a data normalization technique that deals with the
+    heterogeneity of data as the data is gathered from different hospitals having different kinds of Computed Tomography (CT) scanners. Secondly, we
+    use Capsule Network-based segmentation and classification to detect COVID-19 patients. Thirdly, we design a method that can collaboratively train
+    a global model using blockchain technology with federated learning while preserving privacy. Additionally, we collected real-life COVID-19
+    patients' data open to the research community. The proposed framework can utilize up-to-date data which improves the recognition of CT images.
+    Finally, we conducted comprehensive experiments to validate the proposed method. Our results demonstrate better performance for detecting COVID-19
+    patients.
+
+### R00294 | 2020 | Unpublished | Lang: n/a
+TI: Fine-grained Language Identification with Multilingual CapsNet Model
+AB: Due to a drastic improvement in the quality of internet services worldwide, there is an explosion of multilingual content generation and
+    consumption. This is especially prevalent in countries with large multilingual audience, who are increasingly consuming media outside their
+    linguistic familiarity/preference. Hence, there is an increasing need for real-time and fine-grained content analysis services, including language
+    identification, content transcription, and analysis. Accurate and fine-grained spoken language detection is an essential first step for all the
+    subsequent content analysis algorithms. Current techniques in spoken language detection may lack on one of these fronts: accuracy, fine-grained
+    detection, data requirements, manual effort in data collection \& pre-processing. Hence in this work, a real-time language detection approach to
+    detect spoken language from 5 seconds' audio clips with an accuracy of 91.8\% is presented with exiguous data requirements and minimal
+    pre-processing. Novel architectures for Capsule Networks is proposed which operates on spectrogram images of the provided audio snippets. We use
+    previous approaches based on Recurrent Neural Networks and iVectors to present the results. Finally we show a ``Non-Class'' analysis to further
+    stress on why CapsNet architecture works for LID task.
+
+### R00295 | 2020 | Unpublished | Lang: n/a
+TI: Wasserstein Routed Capsule Networks
+AB: Capsule networks offer interesting properties and provide an alternative to today's deep neural network architectures. However, recent approaches
+    have failed to consistently achieve competitive results across different image datasets. We propose a new parameter efficient capsule
+    architecture, that is able to tackle complex tasks by using neural networks trained with an approximate Wasserstein objective to dynamically
+    select capsules throughout the entire architecture. This approach focuses on implementing a robust routing scheme, which can deliver improved
+    results using little overhead. We perform several ablation studies verifying the proposed concepts and show that our network is able to
+    substantially outperform other capsule approaches by over 1.2 % on CIFAR-10, using fewer parameters.
+
+### R00296 | 2020 | Unpublished | Lang: n/a
+TI: Sequential Routing Framework: Fully Capsule Network-based Speech Recognition
+AB: Capsule networks (CapsNets) have recently gotten attention as a novel neural architecture. This paper presents the sequential routing framework
+    which we believe is the first method to adapt a CapsNet-only structure to sequence-to-sequence recognition. Input sequences are capsulized then
+    sliced by a window size. Each slice is classified to a label at the corresponding time through iterative routing mechanisms. Afterwards, losses
+    are computed by connectionist temporal classification (CTC). During routing, the required number of parameters can be controlled by the window
+    size regardless of the length of sequences by sharing learnable weights across the slices. We additionally propose a sequential dynamic routing
+    algorithm to replace traditional dynamic routing. The proposed technique can minimize decoding speed degradation caused by the routing iterations
+    since it can operate in a non-iterative manner without dropping accuracy. The method achieves a 1.1% lower word error rate at 16.9% on the Wall
+    Street Journal corpus compared to bidirectional long short-term memory-based CTC networks. On the TIMIT corpus, it attains a 0.7% lower phone
+    error rate at 17.5% compared to convolutional neural network-based CTC networks (Zhang et al., 2016).
+
+### R00297 | 2020 | Unpublished | Lang: n/a
+TI: An Improvement for Capsule Networks using Depthwise Separable Convolution
+AB: Capsule Networks face a critical problem in computer vision in the sense that the image background can challenge its performance, although they
+    learn very well on training data. In this work, we propose to improve Capsule Networks' architecture by replacing the Standard Convolution with a
+    Depthwise Separable Convolution. This new design significantly reduces the model's total parameters while increases stability and offers
+    competitive accuracy. In addition, the proposed model on $64\times64$ pixel images outperforms standard models on $32\times32$ and $64\times64$
+    pixel images. Moreover, we empirically evaluate these models with Deep Learning architectures using state-of-the-art Transfer Learning networks
+    such as Inception V3 and MobileNet V1. The results show that Capsule Networks can perform comparably against Deep Learning models. To the best of
+    our knowledge, we believe that this is the first work on the integration of Depthwise Separable Convolution into Capsule Networks.
+
+### R00298 | 2020 | Unpublished | Lang: n/a
+TI: A Neural-Symbolic Framework for Mental Simulation
+AB: We present a neural-symbolic framework for observing the environment and continuously learning visual semantics and intuitive physics to reproduce
+    them in an interactive simulation. The framework consists of five parts, a neural-symbolic hybrid network based on capsules for inverse graphics,
+    an episodic memory to store observations, an interaction network for intuitive physics, a meta-learning agent that continuously improves the
+    framework and a querying language that acts as the framework's interface for simulation. By means of lifelong meta-learning, the capsule network
+    is expanded and trained continuously, in order to better adapt to its environment with each iteration. This enables it to learn new semantics
+    using a few-shot approach and with minimal input from an oracle over its lifetime. From what it learned through observation, the part for
+    intuitive physics infers all the required physical properties of the objects in a scene, enabling predictions. Finally, a custom query language
+    ties all parts together, which allows to perform various mental simulation tasks, such as navigation, sorting and simulation of a game
+    environment, with which we illustrate the potential of our novel approach.
+
+### R00299 | 2020 | Unpublished | Lang: n/a
+TI: MIXCAPS: A Capsule Network-based Mixture of Experts for Lung Nodule Malignancy Prediction
+AB: Lung diseases including infections such as Pneumonia, Tuberculosis, and novel Coronavirus (COVID-19), together with Lung Cancer are significantly
+    widespread and are, typically, considered life threatening. In particular, lung cancer is among the most common and deadliest cancers with a low
+    5-year survival rate. Timely diagnosis of lung cancer is, therefore, of paramount importance as it can save countless lives. In this regard, deep
+    learning radiomics solutions have the promise of extracting the most useful features on their own in an end-to-end fashion without having access
+    to the annotated boundaries. Among different deep learning models, Capsule Networks are proposed to overcome shortcomings of the Convolutional
+    Neural Networks (CNN) such as their inability to recognize detailed spatial relations. Capsule networks have so far shown satisfying performance
+    in medical imaging problems. Capitalizing on their success, in this study, we propose a novel capsule network-based mixture of experts, referred
+    to as the MIXCAPS. The proposed MIXCAPS architecture takes advantage of not only the capsule network's capabilities to handle small datasets, but
+    also automatically splitting dataset through a convolutional gating network. MIXCAPS enables capsule network experts to specialize on different
+    subsets of the data. Our results show that MIXCAPS outperforms a single capsule network and a mixture of CNNs, with an accuracy of 92.88%,
+    sensitivity of 93.2%, specificity of 92.3% and area under the curve of 0.963. Our experiments also show that there is a relation between the gate
+    outputs and a couple of hand-crafted features, illustrating explainable nature of the proposed MIXCAPS. To further evaluate generalization
+    capabilities of the proposed MIXCAPS architecture, additional experiments on a brain tumor dataset are performed showing potentials of MIXCAPS for
+    detection of tumors related to other organs.
+
+### R00300 | 2020 | Unpublished | Lang: n/a
+TI: NASCaps: A Framework for Neural Architecture Search to Optimize the Accuracy and Hardware Efficiency of Convolutional Capsule Networks
+AB: Deep Neural Networks (DNNs) have made significant improvements to reach the desired accuracy to be employed in a wide variety of Machine Learning
+    (ML) applications. Recently the Google Brain's team demonstrated the ability of Capsule Networks (CapsNets) to encode and learn spatial
+    correlations between different input features, thereby obtaining superior learning capabilities compared to traditional (i.e., non-capsule based)
+    DNNs. However, designing CapsNets using conventional methods is a tedious job and incurs significant training effort. Recent studies have shown
+    that powerful methods to automatically select the best/optimal DNN model configuration for a given set of applications and a training dataset are
+    based on the Neural Architecture Search (NAS) algorithms. Moreover, due to their extreme computational and memory requirements, DNNs are employed
+    using the specialized hardware accelerators in IoT-Edge/CPS devices. In this paper, we propose NASCaps, an automated framework for the
+    hardware-aware NAS of different types of DNNs, covering both traditional convolutional DNNs and CapsNets. We study the efficacy of deploying a
+    multi-objective Genetic Algorithm (e.g., based on the NSGA-II algorithm). The proposed framework can jointly optimize the network accuracy and the
+    corresponding hardware efficiency, expressed in terms of energy, memory, and latency of a given hardware accelerator executing the DNN inference.
+    Besides supporting the traditional DNN layers, our framework is the first to model and supports the specialized capsule layers and dynamic routing
+    in the NAS-flow. We evaluate our framework on different datasets, generating different network configurations, and demonstrate the tradeoffs
+    between the different output metrics. We will open-source the complete framework and configurations of the Pareto-optimal architectures at
+    https://github.com/ehw-fit/nascaps.
+
+=== END OF BATCH b006 (50 records) ===

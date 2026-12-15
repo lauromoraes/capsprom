@@ -1,0 +1,32 @@
+[
+ {
+  "label": "Sabour, Frosst & Hinton 2017 (capsule dimension perturbation decoded)",
+  "id": "R00057",
+  "matched_on": "doi"
+ },
+ {
+  "label": "Lenssen, Fey & Libuschewski 2018 (MLP decoder appended to check disentanglement)",
+  "id": "R00094",
+  "matched_on": "doi"
+ },
+ {
+  "label": "Gu, Tresp & Hu 2021 (perturbation of 160 activations, ConvNet-CR/-R controls)",
+  "id": "R00351",
+  "matched_on": "doi"
+ },
+ {
+  "label": "Kosiorek, Sabour, Teh & Hinton 2019 (stacked capsule autoencoders)",
+  "id": "R00195",
+  "matched_on": "doi"
+ },
+ {
+  "label": "Killoran et al. 2017 (latent interpolation of generated DNA)",
+  "id": "R01066",
+  "matched_on": "doi"
+ },
+ {
+  "label": "BindVAE 2022, Genome Biology (each latent dimension read as a k-mer distribution)",
+  "id": "R02412",
+  "matched_on": "doi"
+ }
+]

@@ -1,0 +1,684 @@
+BATCH b012 -- 50 records: R00551 .. R00600
+
+### R00551 | 2024 | Unpublished | Lang: n/a
+TI: Hierarchical Object-Centric Learning with Capsule Networks
+AB: Capsule networks (CapsNets) were introduced to address convolutional neural networks limitations, learning object-centric representations that are
+    more robust, pose-aware, and interpretable. They organize neurons into groups called capsules, where each capsule encodes the instantiation
+    parameters of an object or one of its parts. Moreover, a routing algorithm connects capsules in different layers, thereby capturing hierarchical
+    part-whole relationships in the data. This thesis investigates the intriguing aspects of CapsNets and focuses on three key questions to unlock
+    their full potential. First, we explore the effectiveness of the routing algorithm, particularly in small-sized networks. We propose a novel
+    method that anneals the number of routing iterations during training, enhancing performance in architectures with fewer parameters. Secondly, we
+    investigate methods to extract more effective first-layer capsules, also known as primary capsules. By exploiting pruned backbones, we aim to
+    improve computational efficiency by reducing the number of capsules while achieving high generalization. This approach reduces CapsNets memory
+    requirements and computational effort. Third, we explore part-relationship learning in CapsNets. Through extensive research, we demonstrate that
+    capsules with low entropy can extract more concise and discriminative part-whole relationships compared to traditional capsule networks, even with
+    reasonable network sizes. Lastly, we showcase how CapsNets can be utilized in real-world applications, including autonomous localization of
+    unmanned aerial vehicles, quaternion-based rotations prediction in synthetic datasets, and lung nodule segmentation in biomedical imaging. The
+    findings presented in this thesis contribute to a deeper understanding of CapsNets and highlight their potential to address complex computer
+    vision challenges.
+
+### R00552 | 2024 | Unpublished | Lang: n/a
+TI: Model Adaptation for Time Constrained Embodied Control
+AB: When adopting a deep learning model for embodied agents, it is required that the model structure be optimized for specific tasks and operational
+    conditions. Such optimization can be static such as model compression or dynamic such as adaptive inference. Yet, these techniques have not been
+    fully investigated for embodied control systems subject to time constraints, which necessitate sequential decision-making for multiple tasks, each
+    with distinct inference latency limitations. In this paper, we present MoDeC, a time constraint-aware embodied control framework using the modular
+    model adaptation. We formulate model adaptation to varying operational conditions on resource and time restrictions as dynamic routing on a
+    modular network, incorporating these conditions as part of multi-task objectives. Our evaluation across several vision-based embodied environments
+    demonstrates the robustness of MoDeC, showing that it outperforms other model adaptation methods in both performance and adherence to time
+    constraints in robotic manipulation and autonomous driving applications
+
+### R00553 | 2024 | Unpublished | Lang: n/a
+TI: OpticGAI: Generative AI-aided Deep Reinforcement Learning for Optical Networks Optimization
+AB: Deep Reinforcement Learning (DRL) is regarded as a promising tool for optical network optimization. However, the flexibility and efficiency of
+    current DRL-based solutions for optical network optimization require further improvement. Currently, generative models have showcased their
+    significant performance advantages across various domains. In this paper, we introduce OpticGAI, the AI-generated policy design paradigm for
+    optical networks. In detail, it is implemented as a novel DRL framework that utilizes generative models to learn the optimal policy network.
+    Furthermore, we assess the performance of OpticGAI on two NP-hard optical network problems, Routing and Wavelength Assignment (RWA) and dynamic
+    Routing, Modulation, and Spectrum Allocation (RMSA), to show the feasibility of the AI-generated policy paradigm. Simulation results have shown
+    that OpticGAI achieves the highest reward and the lowest blocking rate of both RWA and RMSA problems. OpticGAI poses a promising direction for
+    future research on generative AI-enhanced flexible optical network optimization.
+
+### R00554 | 2024 | Unpublished | Lang: n/a
+TI: A New Benchmark Dataset and Mixture-of-Experts Language Models for Adversarial Natural Language Inference in Vietnamese
+AB: Existing Vietnamese Natural Language Inference (NLI) datasets lack adversarial complexity, limiting their ability to evaluate model robustness
+    against challenging linguistic phenomena. In this article, we address the gap in robust Vietnamese NLI resources by introducing ViANLI, the first
+    adversarial NLI dataset for Vietnamese, and propose NLIMoE, a Mixture-of-Experts model to tackle its complexity. We construct ViANLI using an
+    adversarial human-and-machine-in-the-loop approach with rigorous verification. NLIMoE integrates expert subnetworks with a learned dynamic routing
+    mechanism on top of a shared transformer encoder. ViANLI comprises over 10,000 premise-hypothesis pairs and challenges state-of-the-art models,
+    with XLM-R Large achieving only 45.5% accuracy, while NLIMoE reaches 47.3%. Training with ViANLI improves performance on other benchmark
+    Vietnamese NLI datasets including ViNLI, VLSP2021-NLI, and VnNewsNLI. ViANLI is released for enhancing research into model robustness and
+    enriching resources for future Vietnamese and multilingual NLI research.
+
+### R00555 | 2024 | Unpublished | Lang: n/a
+TI: MaskMoE: Boosting Token-Level Learning via Routing Mask in Mixture-of-Experts
+AB: Scaling the size of a model enhances its capabilities but significantly increases computation complexity. Mixture-of-Experts models (MoE) address
+    the issue by allowing model size to scale up without substantially increasing training or inference costs. In MoE, there is an important module
+    called the router, which is used to distribute each token to the experts. Currently, the mainstream routing methods include dynamic routing and
+    fixed routing. Despite their promising results, MoE models encounter several challenges. Primarily, for dynamic routing methods, the dispersion of
+    training tokens across multiple experts can lead to underfitting, particularly for infrequent tokens. Additionally, though fixed routing methods
+    can mitigate that issue, they compromise on the diversity of representations. In this paper, we propose \textbf{MaskMoE}, a method designed to
+    enhance token-level learning by employing a routing \textbf{mask}ing technique within the \textbf{M}ixture-\textbf{o}f-\textbf{E}xperts model.
+    MaskMoE is capable of maintaining representation diversity while achieving more comprehensive training. Experimental results demonstrate that our
+    method outperforms previous dominant Mixture-of-Experts models in terms of both perplexity (PPL) and downstream task performance.
+
+### R00556 | 2024 | Unpublished | Lang: n/a
+TI: Spatio-temporal breather dynamics in microcomb soliton crystals
+AB: Solitons, the distinct balance between nonlinearity and dispersion, provide a route toward ultrafast electromagnetic pulse shaping, high-harmonic
+    generation, real-time image processing, and RF photonic communications. Here we newly explore and observe the spatio-temporal breather dynamics of
+    optical soliton crystals in frequency microcombs, examining spatial breathers, chaos transitions, and dynamical deterministic switching in
+    nonlinear measurements and theory. To understand the breather solitons, we describe their dynamical routes and two example transitional maps of
+    the ensemble spatial breathers, with and without chaos initiation. We elucidate the physical mechanisms of the breather dynamics in the soliton
+    crystal microcombs, in the interaction plane limit cycles and in the domain-wall understanding with parity symmetry breaking from third order
+    dispersion. We present maps of the accessible nonlinear regions, the breather frequency dependences on third order dispersion and avoided mode
+    crossing strengths, and the transition between the collective breather spatiotemporal states. Our range of measurements matches well with our
+    first-principles theory and nonlinear modeling. To image these soliton ensembles and their breathers, we further constructed panoramic temporal
+    imaging for simultaneous fast and slow axis two dimensional mapping of the breathers. In the phase differential sampling, we present two
+    dimensional evolution maps of soliton crystal breathers, including with defects, in both stable breathers and breathers with drift. Our
+    fundamental studies contribute to the understanding of nonlinear dynamics in soliton crystal complexes, their spatiotemporal dependences, and
+    their stability-existence zones.
+
+### R00557 | 2024 | Unpublished | Lang: n/a
+TI: SENTINEL: Securing Indoor Localization against Adversarial Attacks with Capsule Neural Networks
+AB: With the increasing demand for edge device powered location-based services in indoor environments, Wi-Fi received signal strength (RSS)
+    fingerprinting has become popular, given the unavailability of GPS indoors. However, achieving robust and efficient indoor localization faces
+    several challenges, due to RSS fluctuations from dynamic changes in indoor environments and heterogeneity of edge devices, leading to diminished
+    localization accuracy. While advances in machine learning (ML) have shown promise in mitigating these phenomena, it remains an open problem.
+    Additionally, emerging threats from adversarial attacks on ML-enhanced indoor localization systems, especially those introduced by malicious or
+    rogue access points (APs), can deceive ML models to further increase localization errors. To address these challenges, we present SENTINEL, a
+    novel embedded ML framework utilizing modified capsule neural networks to bolster the resilience of indoor localization solutions against
+    adversarial attacks, device heterogeneity, and dynamic RSS fluctuations. We also introduce RSSRogueLoc, a novel dataset capturing the effects of
+    rogue APs from several real-world indoor environments. Experimental evaluations demonstrate that SENTINEL achieves significant improvements, with
+    up to 3.5x reduction in mean error and 3.4x reduction in worst-case error compared to state-of-the-art frameworks using simulated adversarial
+    attacks. SENTINEL also achieves improvements of up to 2.8x in mean error and 2.7x in worst-case error compared to state-of-the-art frameworks when
+    evaluated with the real-world RSSRogueLoc dataset.
+
+### R00558 | 2024 | Unpublished | Lang: n/a
+TI: Shaded Route Planning Using Active Segmentation and Identification of Satellite Images
+AB: Heatwaves pose significant health risks, particularly due to prolonged exposure to high summer temperatures. Vulnerable groups, especially
+    pedestrians and cyclists on sun-exposed sidewalks, motivate the development of a route planning method that incorporates somatosensory temperature
+    effects through shade ratio consideration. This paper is the first to introduce a pipeline that utilizes segmentation foundation models to extract
+    shaded areas from high-resolution satellite images. These areas are then integrated into a multi-layered road map, enabling users to customize
+    routes based on a balance between distance and shade exposure, thereby enhancing comfort and health during outdoor activities. Specifically, we
+    construct a graph-based representation of the road map, where links indicate connectivity and are updated with shade ratio data for dynamic route
+    planning. This system is already implemented online, with a video demonstration, and will be specifically adapted to assist travelers during the
+    2024 Olympic Games in Paris.
+
+### R00559 | 2024 | Unpublished | Lang: n/a
+TI: MambaCapsule: Towards Transparent Cardiac Disease Diagnosis with Electrocardiography Using Mamba Capsule Network
+AB: Cardiac arrhythmia, a condition characterized by irregular heartbeats, often serves as an early indication of various heart ailments. With the
+    advent of deep learning, numerous innovative models have been introduced for diagnosing arrhythmias using Electrocardiogram (ECG) signals.
+    However, recent studies solely focus on the performance of models, neglecting the interpretation of their results. This leads to a considerable
+    lack of transparency, posing a significant risk in the actual diagnostic process. To solve this problem, this paper introduces MambaCapsule, a
+    deep neural networks for ECG arrhythmias classification, which increases the explainability of the model while enhancing the accuracy.Our model
+    utilizes Mamba for feature extraction and Capsule networks for prediction, providing not only a confidence score but also signal features. Akin to
+    the processing mechanism of human brain, the model learns signal features and their relationship between them by reconstructing ECG signals in the
+    predicted selection. The model evaluation was conducted on MIT-BIH and PTB dataset, following the AAMI standard. MambaCapsule has achieved a total
+    accuracy of 99.54% and 99.59% on the test sets respectively. These results demonstrate the promising performance of under the standard test
+    protocol.
+
+### R00560 | 2024 | Unpublished | Lang: n/a
+TI: MIMNet: Multi-Interest Meta Network with Multi-Granularity Target-Guided Attention for Cross-domain Recommendation
+AB: Cross-domain recommendation (CDR) plays a critical role in alleviating the sparsity and cold-start problem and substantially boosting the
+    performance of recommender systems. Existing CDR methods prefer to either learn a common preference bridge shared by all users or a personalized
+    preference bridge tailored for each user to transfer user preference from the source domain to the target domain. Although these methods
+    significantly improve the recommendation performance, there are still some limitations. First, these methods usually assume a user only has a
+    unique interest, while ignoring the fact that a user may interact with items with different interest preferences. Second, they learn transformed
+    preference representation mainly relies on the source domain signals, while neglecting the rich information available in the target domain. To
+    handle these issues, in this paper, we propose a novel method named Multi-interest Meta Network with Multi-granularity Target-guided Attention
+    (MIMNet) for cross-domain recommendation. To be specific, we employ the capsule network to learn user multiple interests in the source domain,
+    which will be fed into a meta network to generate multiple interest-level preference bridges. Then, we transfer user representations from the
+    source domain to the target domain based on these multi-interest bridges. In addition, we introduce both fine-grained and coarse-grained target
+    signals to aggregate user transformed interest-level representations by incorporating a novel multi-granularity target-guided attention network.
+    We conduct extensive experimental results on three real-world CDR tasks, and the results show that our proposed approach MIMNet consistently
+    outperforms all baseline methods. The source code of MIMNet is released at https://github.com/marqu22/MIMNet.
+
+### R00561 | 2024 | Unpublished | Lang: n/a
+TI: Shaping Rewards, Shaping Routes: On Multi-Agent Deep Q-Networks for Routing in Satellite Constellation Networks
+AB: Effective routing in satellite mega-constellations has become crucial to facilitate the handling of increasing traffic loads, more complex network
+    architectures, as well as the integration into 6G networks. To enhance adaptability as well as robustness to unpredictable traffic demands, and to
+    solve dynamic routing environments efficiently, machine learning-based solutions are being considered. For network control problems, such as
+    optimizing packet forwarding decisions according to Quality of Service requirements and maintaining network stability, deep reinforcement learning
+    techniques have demonstrated promising results. For this reason, we investigate the viability of multi-agent deep Q-networks for routing in
+    satellite constellation networks. We focus specifically on reward shaping and quantifying training convergence for joint optimization of latency
+    and load balancing in static and dynamic scenarios. To address identified drawbacks, we propose a novel hybrid solution based on centralized
+    learning and decentralized control.
+
+### R00562 | 2024 | Unpublished | Lang: n/a
+TI: Multi-level Traffic-Responsive Tilt Camera Surveillance through Predictive Correlated Online Learning
+AB: In urban traffic management, the primary challenge of dynamically and efficiently monitoring traffic conditions is compounded by the insufficient
+    utilization of thousands of surveillance cameras along the intelligent transportation system. This paper introduces the multi-level
+    Traffic-responsive Tilt Camera surveillance system (TTC-X), a novel framework designed for dynamic and efficient monitoring and management of
+    traffic in urban networks. By leveraging widely deployed pan-tilt-cameras (PTCs), TTC-X overcomes the limitations of a fixed field of view in
+    traditional surveillance systems by providing mobilized and 360-degree coverage. The innovation of TTC-X lies in the integration of advanced
+    machine learning modules, including a detector-predictor-controller structure, with a novel Predictive Correlated Online Learning (PiCOL)
+    methodology and the Spatial-Temporal Graph Predictor (STGP) for real-time traffic estimation and PTC control. The TTC-X is tested and evaluated
+    under three experimental scenarios (e.g., maximum traffic flow capture, dynamic route planning, traffic state estimation) based on a simulation
+    environment calibrated using real-world traffic data in Brooklyn, New York. The experimental results showed that TTC-X captured over 60\% total
+    number of vehicles at the network level, dynamically adjusted its route recommendation in reaction to unexpected full-lane closure events, and
+    reconstructed link-level traffic states with best MAE less than 1.25 vehicle/hour. Demonstrating scalability, cost-efficiency, and adaptability,
+    TTC-X emerges as a powerful solution for urban traffic management in both cyber-physical and real-world environments.
+
+### R00563 | 2024 | Unpublished | Lang: n/a
+TI: Employing Vector Field Techniques on the Analysis of Memristor Cellular Nonlinear Networks Cell Dynamics
+AB: This paper introduces an innovative graphical analysis tool for investigating the dynamics of Memristor Cellular Nonlinear Networks (M-CNNs)
+    featuring 2nd-order processing elements, known as M-CNN cells. In the era of specialized hardware catering to the demands of intelligent
+    autonomous systems, the integration of memristors within Cellular Nonlinear Networks (CNNs) has emerged as a promising paradigm due to their
+    exceptional characteristics. However, the standard Dynamic Route Map (DRM) analysis, applicable to 1st-order systems, fails to address the
+    intricacies of 2nd-order M-CNN cell dynamics, as well the 2nd-order DRM (DRM2) exhibits limitations on the graphical illustration of local
+    dynamical properties of the M-CNN cells, e.g. state derivative's magnitude. To address this limitation, we propose a novel integration of M-CNN
+    cell vector field into the cell's phase portrait, enhancing the analysis efficacy and enabling efficient M-CNN cell design. A comprehensive
+    exploration of M-CNN cell dynamics is presented, showcasing the utility of the proposed graphical tool for various scenarios, including bistable
+    and monostable behavior, and demonstrating its superior ability to reveal subtle variations in cell behavior. Through this work, we offer a
+    refined perspective on the analysis and design of M-CNNs, paving the way for advanced applications in edge computing and specialized hardware.
+
+### R00564 | 2024 | Unpublished | Lang: n/a
+TI: TensorOpera Router: A Multi-Model Router for Efficient LLM Inference
+AB: With the rapid growth of Large Language Models (LLMs) across various domains, numerous new LLMs have emerged, each possessing domain-specific
+    expertise. This proliferation has highlighted the need for quick, high-quality, and cost-effective LLM query response methods. Yet, no single LLM
+    exists to efficiently balance this trilemma. Some models are powerful but extremely costly, while others are fast and inexpensive but
+    qualitatively inferior. To address this challenge, we present TO-Router, a non-monolithic LLM querying system that seamlessly integrates various
+    LLM experts into a single query interface and dynamically routes incoming queries to the most high-performant expert based on query's
+    requirements. Through extensive experiments, we demonstrate that when compared to standalone expert models, TO-Router improves query efficiency by
+    up to 40\%, and leads to significant cost reductions of up to 30%, while maintaining or enhancing model performance by up to 10%.
+
+### R00565 | 2024 | Unpublished | Lang: n/a
+TI: Learning-Based Adaptive Dynamic Routing with Stability Guarantee for a Single-Origin-Single-Destination Network
+AB: We consider learning-based adaptive dynamic routing for a single-origin-single-destination queuing network with stability guarantees.
+    Specifically, we study a class of generalized shortest path policies that can be parameterized by only two constants via a piecewise-linear
+    function. Using the Foster-Lyapunov stability theory, we develop a criterion on the parameters to ensure mean boundedness of the traffic state.
+    Then, we develop a policy iteration algorithm that learns the parameters from realized sample paths. Importantly, the piecewise-linear function is
+    both integrated into the Lyapunov function for stability analysis and used as a proxy of the value function for policy iteration; hence, stability
+    is inherently ensured for the learned policy. Finally, we demonstrate via a numerical example that the proposed algorithm learns a near-optimal
+    routing policy with an acceptable optimality gap but significantly higher computational efficiency compared with a standard neural network-based
+    algorithm.
+
+### R00566 | 2024 | Unpublished | Lang: n/a
+TI: Towards General Industrial Intelligence: A Survey of Continual Large Models in Industrial IoT
+AB: Industrial AI is transitioning from traditional deep learning models to large-scale transformer-based architectures, with the Industrial Internet
+    of Things (IIoT) playing a pivotal role. IIoT evolves from a simple data pipeline to an intelligent infrastructure, enabling and enhancing these
+    advanced AI systems. This survey explores the integration of IIoT with large models (LMs) and their potential applications in industrial
+    environments. We focus on four primary types of industrial LMs: language-based, vision-based, time-series, and multimodal models. The lifecycle of
+    LMs is segmented into four critical phases: data foundation, model training, model connectivity, and continuous evolution. First, we analyze how
+    IIoT provides abundant and diverse data resources, supporting the training and fine-tuning of LMs. Second, we discuss how IIoT offers an efficient
+    training infrastructure in low-latency and bandwidth-optimized environments. Third, we highlight the deployment advantages of LMs within IIoT,
+    emphasizing IIoT's role as a connectivity nexus fostering emergent intelligence through modular design, dynamic routing, and model merging to
+    enhance system scalability and adaptability. Finally, we demonstrate how IIoT supports continual learning mechanisms, enabling LMs to adapt to
+    dynamic industrial conditions and ensure long-term effectiveness. This paper underscores IIoT's critical role in the evolution of industrial
+    intelligence with large models, offering a theoretical framework and actionable insights for future research.
+
+### R00567 | 2024 | Unpublished | Lang: n/a
+TI: Three Pillars Towards Next-Generation Routing System
+AB: The routing results are playing an increasingly important role in transportation efficiency, but they could generate traffic congestion
+    unintentionally. This is because the traffic condition and routing system are disconnected components in the current routing paradigm. In this
+    paper, we propose a next-generation routing paradigm that could reduce traffic congestion by considering the influence of the routing results in
+    real-time. Specifically, we regard the routing results as the root cause of the future traffic flow, which at the same time is identified as the
+    root cause of traffic conditions. To implement such a system, we identify three essential components: 1) the traffic condition simulation that
+    establishes the relation between traffic flow and traffic condition with guaranteed accuracy; 2) the future route management that supports
+    efficient simulation with dynamic route update; 3) the global routing optimization that improves the overall transportation system efficiency.
+    Preliminary design and experimental results will be presented, and the corresponding challenges and research directions will also be discussed.
+
+### R00568 | 2024 | Unpublished | Lang: n/a
+TI: Duo-LLM: A Framework for Studying Adaptive Computation in Large Language Models
+AB: Large Language Models (LLMs) typically generate outputs token by token using a fixed compute budget, leading to inefficient resource utilization.
+    To address this shortcoming, recent advancements in mixture of expert (MoE) models, speculative decoding, and early exit strategies leverage the
+    insight that computational demands can vary significantly based on the complexity and nature of the input. However, identifying optimal routing
+    patterns for dynamic execution remains an open challenge, limiting the full potential of these adaptive methods. To address this need, we study
+    adaptive computation in LLMs more systematically. We propose a novel framework that integrates smaller auxiliary modules within each Feed-Forward
+    Network layer of the LLM. This design enables dynamic routing of tokens based on task complexity: tokens can be processed by either the small or
+    big modules at each layer, or even bypass certain layers entirely. This allows us to introduce a novel notion of a token's difficulty, defined by
+    its potential to benefit from additional computational resources. Importantly, by employing oracles to identify optimal patterns of adaptive
+    computations, we gain valuable insights into the internal workings of LLMs and the routing processes in a simplified heterogeneous MoE setup. We
+    show that trained routers operate differently from oracles and often yield suboptimal solutions. Notably, activating a large module in just one
+    layer outperforms models that use large modules across all layers, underscoring the gap between practical implementations of routing in MoE models
+    and theoretical optima for adaptive computation.
+
+### R00569 | 2024 | Unpublished | Lang: n/a
+TI: Mamba Capsule Routing Towards Part-Whole Relational Camouflaged Object Detection
+AB: The part-whole relational property endowed by Capsule Networks (CapsNets) has been known successful for camouflaged object detection due to its
+    segmentation integrity. However, the previous Expectation Maximization (EM) capsule routing algorithm with heavy computation and large parameters
+    obstructs this trend. The primary attribution behind lies in the pixel-level capsule routing. Alternatively, in this paper, we propose a novel
+    mamba capsule routing at the type level. Specifically, we first extract the implicit latent state in mamba as capsule vectors, which abstract
+    type-level capsules from pixel-level versions. These type-level mamba capsules are fed into the EM routing algorithm to get the high-layer mamba
+    capsules, which greatly reduce the computation and parameters caused by the pixel-level capsule routing for part-whole relationships exploration.
+    On top of that, to retrieve the pixel-level capsule features for further camouflaged prediction, we achieve this on the basis of the low-layer
+    pixel-level capsules with the guidance of the correlations from adjacent-layer type-level mamba capsules. Extensive experiments on three widely
+    used COD benchmark datasets demonstrate that our method significantly outperforms state-of-the-arts. Code has been available on
+    https://github.com/Liangbo-Cheng/mamba\_capsule.
+
+### R00570 | 2024 | Unpublished | Lang: n/a
+TI: SLIM: Let LLM Learn More and Forget Less with Soft LoRA and Identity Mixture
+AB: Although many efforts have been made, it is still a challenge to balance the training budget, downstream performance, and the general capabilities
+    of the LLMs in many applications. Training the whole model for downstream tasks is expensive, and could easily result in catastrophic forgetting.
+    By introducing parameter-efficient fine-tuning (PEFT), the training cost could be reduced, but it still suffers from forgetting, and limits the
+    learning on the downstream tasks. To efficiently fine-tune the LLMs with less limitation to their downstream performance while mitigating the
+    forgetting of general capabilities, we propose a novel mixture of expert (MoE) framework based on Soft LoRA and Identity Mixture (SLIM), that
+    allows dynamic routing between LoRA adapters and skipping connection, enables the suppression of forgetting. We adopt weight-yielding with sliding
+    clustering for better out-of-domain distinguish to enhance the routing. We also propose to convert the mixture of low-rank adapters to the model
+    merging formulation and introduce fast dynamic merging of LoRA adapters to keep the general capabilities of the base model. Extensive experiments
+    demonstrate that the proposed SLIM is comparable to the state-of-the-art PEFT approaches on the downstream tasks while achieving the leading
+    performance in mitigating catastrophic forgetting.
+
+### R00571 | 2024 | Unpublished | Lang: n/a
+TI: Bending beams for 6G near-field communications
+AB: Future wireless connectivity is envisioned to accommodate functionalities far beyond broadband data transmission over point-to-point direct links,
+    enabling novel scenarios, such as communication behind blockers and around corners, and innovative concepts, such as situational awareness,
+    localization and joint communications and sensing. In this landscape, beams that are able to propagate on bent paths are ideal candidates for
+    dynamic blockage avoidance, interference management in selected regions, and user connectivity on curved trajectories. In this work, we study beam
+    shaping for applications in near-field wireless connectivity. We explain the underlying mechanism of beam bending and we present the design
+    principles for tailoring the curvature of the propagation trajectory. We discuss design aspects for generation of such beams with large arrays and
+    analyze the impact of several parameters on their performance, including the beam's footprint shape, the aperture size, the inter-element spacing,
+    the sub-array selection of active elements, the available phase levels of the array elements and the operating frequency. We introduce the concept
+    of near-field virtual routing (NFVR) and we demonstrate that such beams are able to address challenges of high frequency communications, such as
+    dynamic routing, blockage avoidance and energy-efficiency, more efficiently than conventional beamforming.
+
+### R00572 | 2024 | Unpublished | Lang: n/a
+TI: Mixture of Scale Experts for Alignment-free RGBT Video Object Detection and A Unified Benchmark
+AB: Existing RGB-Thermal Video Object Detection (RGBT VOD) methods predominantly rely on the manual alignment of image pairs, that is both
+    labor-intensive and time-consuming. This dependency significantly restricts the scalability and practical applicability of these methods in
+    real-world scenarios. To address this critical limitation, we propose a novel framework termed the Mixture of Scale Experts Network (MSENet).
+    MSENet integrates multiple experts trained at different perceptual scales, enabling the capture of scale discrepancies between RGB and thermal
+    image pairs without the need for explicit alignment. Specifically, to address the issue of unaligned scales, MSENet introduces a set of experts
+    designed to perceive the correlation between RGBT image pairs across various scales. These experts are capable of identifying and quantifying the
+    scale differences inherent in the image pairs. Subsequently, a dynamic routing mechanism is incorporated to assign adaptive weights to each
+    expert, allowing the network to dynamically select the most appropriate experts based on the specific characteristics of the input data.
+    Furthermore, to address the issue of weakly unaligned positions, we integrate deformable convolution into the network. Deformable convolution is
+    employed to learn position displacements between the RGB and thermal modalities, thereby mitigating the impact of spatial misalignment. To provide
+    a comprehensive evaluation platform for alignment-free RGBT VOD, we introduce a new benchmark dataset. This dataset includes eleven common object
+    categories, with a total of 60,988 images and 271,835 object instances. The dataset encompasses a wide range of scenes from both daily life and
+    natural environments, ensuring high content diversity and complexity.
+
+### R00573 | 2024 | Unpublished | Lang: n/a
+TI: Seeing Through VisualBERT: A Causal Adventure on Memetic Landscapes
+AB: Detecting offensive memes is crucial, yet standard deep neural network systems often remain opaque. Various input attribution-based methods
+    attempt to interpret their behavior, but they face challenges with implicitly offensive memes and non-causal attributions. To address these
+    issues, we propose a framework based on a Structural Causal Model (SCM). In this framework, VisualBERT is trained to predict the class of an input
+    meme based on both meme input and causal concepts, allowing for transparent interpretation. Our qualitative evaluation demonstrates the
+    framework's effectiveness in understanding model behavior, particularly in determining whether the model was right due to the right reason, and in
+    identifying reasons behind misclassification. Additionally, quantitative analysis assesses the significance of proposed modelling choices, such as
+    de-confounding, adversarial learning, and dynamic routing, and compares them with input attribution methods. Surprisingly, we find that input
+    attribution methods do not guarantee causality within our framework, raising questions about their reliability in safety-critical applications.
+    The project page is at: https://newcodevelop.github.io/causality_adventure/
+
+### R00574 | 2024 | Unpublished | Lang: n/a
+TI: Part-Whole Relational Fusion Towards Multi-Modal Scene Understanding
+AB: Multi-modal fusion has played a vital role in multi-modal scene understanding. Most existing methods focus on cross-modal fusion involving two
+    modalities, often overlooking more complex multi-modal fusion, which is essential for real-world applications like autonomous driving, where
+    visible, depth, event, LiDAR, etc., are used. Besides, few attempts for multi-modal fusion, \emph{e.g.}, simple concatenation, cross-modal
+    attention, and token selection, cannot well dig into the intrinsic shared and specific details of multiple modalities. To tackle the challenge, in
+    this paper, we propose a Part-Whole Relational Fusion (PWRF) framework. For the first time, this framework treats multi-modal fusion as part-whole
+    relational fusion. It routes multiple individual part-level modalities to a fused whole-level modality using the part-whole relational routing
+    ability of Capsule Networks (CapsNets). Through this part-whole routing, our PWRF generates modal-shared and modal-specific semantics from the
+    whole-level modal capsules and the routing coefficients, respectively. On top of that, modal-shared and modal-specific details can be employed to
+    solve the issue of multi-modal scene understanding, including synthetic multi-modal segmentation and visible-depth-thermal salient object
+    detection in this paper. Experiments on several datasets demonstrate the superiority of the proposed PWRF framework for multi-modal scene
+    understanding. The source code has been released on https://github.com/liuyi1989/PWRF.
+
+### R00575 | 2024 | Unpublished | Lang: n/a
+TI: Mitigating Vanishing Activations in Deep CapsNets Using Channel Pruning
+AB: Capsule Networks outperform Convolutional Neural Networks in learning the part-whole relationships with viewpoint invariance, and the credit goes
+    to their multidimensional capsules. It was assumed that increasing the number of capsule layers in the capsule networks would enhance the model
+    performance. However, recent studies found that Capsule Networks lack scalability due to vanishing activations in the capsules of deeper layers.
+    This paper thoroughly investigates the vanishing activation problem in deep Capsule Networks. To analyze this issue and understand how increasing
+    capsule dimensions can facilitate deeper networks, various Capsule Network models are constructed and evaluated with different numbers of
+    capsules, capsule dimensions, and intermediate layers for this paper. Unlike traditional model pruning, which reduces the number of model
+    parameters and expedites model training, this study uses pruning to mitigate the vanishing activations in the deeper capsule layers. In addition,
+    the backbone network and capsule layers are pruned with different pruning ratios to reduce the number of inactive capsules and achieve better
+    model accuracy than the unpruned models.
+
+### R00576 | 2024 | Unpublished | Lang: n/a
+TI: Enhancing Brain Tumor Classification Using TrAdaBoost and Multi-Classifier Deep Learning Approaches
+AB: Brain tumors pose a serious health threat due to their rapid growth and potential for metastasis. While medical imaging has advanced
+    significantly, accurately identifying and characterizing these tumors remains a challenge. This study addresses this challenge by leveraging the
+    innovative TrAdaBoost methodology to enhance the Brain Tumor Segmentation (BraTS2020) dataset, aiming to improve the efficiency and accuracy of
+    brain tumor classification. Our approach combines state-of-the-art deep learning algorithms, including the Vision Transformer (ViT), Capsule
+    Neural Network (CapsNet), and convolutional neural networks (CNNs) such as ResNet-152 and VGG16. By integrating these models within a
+    multi-classifier framework, we harness the strengths of each approach to achieve more robust and reliable tumor classification. A novel decision
+    template is employed to synergistically combine outputs from different algorithms, further enhancing classification accuracy. To augment the
+    training process, we incorporate a secondary dataset, "Brain Tumor MRI Dataset," as a source domain, providing additional data for model training
+    and improving generalization capabilities. Our findings demonstrate a high accuracy rate in classifying tumor versus non-tumor images, signifying
+    the effectiveness of our approach in the medical imaging domain. This study highlights the potential of advanced machine learning techniques to
+    contribute significantly to the early and accurate diagnosis of brain tumors, ultimately improving patient outcomes.
+
+### R00577 | 2024 | Unpublished | Lang: n/a
+TI: ParseCaps: An Interpretable Parsing Capsule Network for Medical Image Diagnosis
+AB: Deep learning has excelled in medical image classification, but its clinical application is limited by poor interpretability. Capsule networks,
+    known for encoding hierarchical relationships and spatial features, show potential in addressing this issue. Nevertheless, traditional capsule
+    networks often underperform due to their shallow structures, and deeper variants lack hierarchical architectures, thereby compromising
+    interpretability. This paper introduces a novel capsule network, ParseCaps, which utilizes the sparse axial attention routing and parse
+    convolutional capsule layer to form a parse-tree-like structure, enhancing both depth and interpretability. Firstly, sparse axial attention
+    routing optimizes connections between child and parent capsules, as well as emphasizes the weight distribution across instantiation parameters of
+    parent capsules. Secondly, the parse convolutional capsule layer generates capsule predictions aligning with the parse tree. Finally, based on the
+    loss design that is effective whether concept ground truth exists or not, ParseCaps advances interpretability by associating each dimension of the
+    global capsule with a comprehensible concept, thereby facilitating clinician trust and understanding of the model's classification results.
+    Experimental results on CE-MRI, PH$^2$, and Derm7pt datasets show that ParseCaps not only outperforms other capsule network variants in
+    classification accuracy, redundancy reduction and robustness, but also provides interpretable explanations, regardless of the availability of
+    concept labels.
+
+### R00578 | 2024 | Unpublished | Lang: n/a
+TI: Collective Model Intelligence Requires Compatible Specialization
+AB: In this work, we explore the limitations of combining models by averaging intermediate features, referred to as model merging, and propose a new
+    direction for achieving collective model intelligence through what we call compatible specialization. Current methods for model merging, such as
+    parameter and feature averaging, struggle to effectively combine specialized models due to representational divergence during fine-tuning. As
+    models specialize to their individual domains, their internal feature representations become increasingly incompatible, leading to poor
+    performance when attempting to merge them for new tasks. We analyze this phenomenon using centered kernel alignment (CKA) and show that as models
+    specialize, the similarity in their feature space structure diminishes, hindering their capacity for collective use. To address these challenges,
+    we investigate routing-based merging strategies, which offer more flexible methods for combining specialized models by dynamically routing across
+    different layers. This allows us to improve on existing methods by combining features from multiple layers rather than relying on fixed,
+    layer-wise combinations. However, we find that these approaches still face limitations when layers within models are representationally
+    incompatible. Our findings highlight the importance of designing new approaches for model merging that operate on well-defined input and output
+    spaces, similar to how humans communicate through language rather than intermediate neural activations.
+
+### R00579 | 2024 | Unpublished | Lang: n/a
+TI: Loop Quantum Photonic Chip for Coherent Multi-Time-Step Evolution
+AB: Quantum evolution is crucial for the understanding of complex quantum systems. However, current implementations of time evolution on quantum
+    photonic platforms are limited by both low photon generation efficiency and high propagation loss, making photon detection difficult. Furthermore,
+    the single-layer complexity of most implementations cannot support multi-step quantum simulations. In this work, we present a loop quantum
+    photonic chip (Loop-QPC) designed to efficiently simulate quantum dynamics over multiple time steps in a single chip. Our approach employs a
+    recirculating loop structure to reuse computational resources and eliminate the need for multiple quantum tomography steps or chip
+    reconfigurations. A cycle-or-measure circuit at the input and output stages allows dynamic routing of photons between evolution and measurement,
+    enabling efficient control over the simulation loop and minimizing loss. We experimentally demonstrate the dynamics of the spin-boson model on a
+    low-loss Silicon Nitride integrated photonic chip. The Loop-QPC achieves a three-step unitary evolution closely matching the theoretical
+    predictions. These results establish the Loop-QPC as a promising method for efficient and scalable quantum simulation, advancing the development
+    of quantum simulation on programmable photonic circuits.
+
+### R00580 | 2024 | Unpublished | Lang: n/a
+TI: NumCoKE: Ordinal-Aware Numerical Reasoning over Knowledge Graphs with Mixture-of-Experts and Contrastive Learning
+AB: Knowledge graphs (KGs) serve as a vital backbone for a wide range of AI applications, including natural language understanding and recommendation.
+    A promising yet underexplored direction is numerical reasoning over KGs, which involves inferring new facts by leveraging not only symbolic
+    triples but also numerical attribute values (e.g., length, weight). However, existing methods fall short in two key aspects: (1) Incomplete
+    semantic integration: Most models struggle to jointly encode entities, relations, and numerical attributes in a unified representation space,
+    limiting their ability to extract relation-aware semantics from numeric information. (2) Ordinal indistinguishability: Due to subtle differences
+    between close values and sampling imbalance, models often fail to capture fine-grained ordinal relationships (e.g., longer, heavier), especially
+    in the presence of hard negatives. To address these challenges, we propose NumCoKE, a numerical reasoning framework for KGs based on
+    Mixture-of-Experts and Ordinal Contrastive Embedding. To overcome (C1), we introduce a Mixture-of-Experts Knowledge-Aware (MoEKA) encoder that
+    jointly aligns symbolic and numeric components into a shared semantic space, while dynamically routing attribute features to relation-specific
+    experts. To handle (C2), we propose Ordinal Knowledge Contrastive Learning (OKCL), which constructs ordinal-aware positive and negative samples
+    using prior knowledge, enabling the model to better discriminate subtle semantic shifts. Extensive experiments on three public KG benchmarks
+    demonstrate that NumCoKE consistently outperforms competitive baselines across diverse attribute distributions, validating its superiority in both
+    semantic integration and ordinal reasoning.
+
+### R00581 | 2024 | Unpublished | Lang: n/a
+TI: Static and Dynamic Routing, Fiber, Modulation Format, and Spectrum Allocation in Hybrid ULL Fiber-SSMF Elastic Optical Networks
+AB: Traditional standard single-mode fibers (SSMF) are unable to satisfy the future long-distance and high-speed optical channel transmission
+    requirement due to their relatively large signal losses. To address this issue, the ultra-low loss and large effective area (ULL) fibers are
+    successfully manufactured and expected to deployed in the existing optical networks. For such ULL fiber deployment, network operators prefer
+    adding ULL fibers to each link rather than replace existing SSMFs, resulting in a scenario where both of SSMF and ULL fiber coexist on the same
+    link. In this paper, we investigated the routing, fiber, modulation format, and spectrum allocation (RFMSA) problem in the context of an elastic
+    optical network (EON) where ULL fiber and SSMF coexisting on each link under both the static and dynamic traffic demands. We formulated this RFMSA
+    problem as a node-arc based Mixed Integer Linear Programming (MILP) model and developed Spectrum Window Plane (SWP)-based heuristic algorithms
+    based on different fiber selection strategies, including spectrum usage based (SU), optical signal-to-noise ratio (OSNR) aware, ULL fiber first
+    (UFF), and random strategies. Simulation results show that in the static traffic demand situation, the RFMSA algorithm based on the OSNR-aware
+    (OA) strategy exhibits optimal performance, attaining a performance similar to that of the MILP model regarding the maximum number of frequency
+    slots (FSs) used in the entire network. Moreover, in the dynamic traffic demand scenario, the SU strategy remarkably surpasses the other
+    strategies in terms of the lightpath blocking probability.
+
+### R00582 | 2024 | Unpublished | Lang: n/a
+TI: SALOVA: Segment-Augmented Long Video Assistant for Targeted Retrieval and Routing in Long-Form Video Analysis
+AB: Despite advances in Large Multi-modal Models, applying them to long and untrimmed video content remains challenging due to limitations in context
+    length and substantial memory overhead. These constraints often lead to significant information loss and reduced relevance in the model responses.
+    With the exponential growth of video data across web platforms, understanding long-form video is crucial for advancing generalized intelligence.
+    In this paper, we introduce SALOVA: Segment-Augmented LOng Video Assistant, a novel video-LLM framework designed to enhance the comprehension of
+    lengthy video content through targeted retrieval process. We address two main challenges to achieve it: (i) We present the SceneWalk dataset, a
+    high-quality collection of 87.8K long videos, each densely captioned at the segment level to enable models to capture scene continuity and
+    maintain rich descriptive context. (ii) We develop robust architectural designs integrating dynamic routing mechanism and spatio-temporal
+    projector to efficiently retrieve and process relevant video segments based on user queries. Our framework mitigates the limitations of current
+    video-LMMs by allowing for precise identification and retrieval of relevant video segments in response to queries, thereby improving the
+    contextual relevance of the generated responses. Through extensive experiments, SALOVA demonstrates enhanced capability in processing complex
+    long-form videos, showing significant capability to maintain contextual integrity across extended sequences.
+
+### R00583 | 2024 | Unpublished | Lang: n/a
+TI: SEUF: Is Unlearning One Expert Enough for Mixture-of-Experts LLMs?
+AB: Recent advancements in LLMs unlearning have shown remarkable success in removing unwanted data-model influences while preserving the model's
+    utility for legitimate knowledge. Despite these strides, sparse Mixture-of-Experts (MoE) LLMs--a key subset of the LLM family--have remained
+    unexplored in the context of unlearning. As MoE LLMs are celebrated for their exceptional performance, we ask:How can unlearning be performed
+    effectively and efficiently on MoE LLMs? Our pilot study shows that the dynamic routing nature of MoE LLMs introduces unique challenges, leading
+    to excessive forgetting, uncontrolled knowledge erasure and substantial utility drops when existing unlearning methods are applied. To address
+    this, we propose a novel Selected-Expert Unlearning Framework (SEUF). Through expert attribution, unlearning is concentrated on the most actively
+    engaged experts for the specified knowledge. Concurrently, an anchor loss is applied to the router to stabilize the active state of this targeted
+    expert, ensuring focused and controlled unlearning. SEUF is compatible with various standard unlearning algorithms. Extensive experiments
+    demonstrate that SEUF enhances both forget quality up to 5% and model utility by 35% on MoE LLMs across various benchmarks and LLM architectures
+    (compared to standard unlearning algorithms), while only unlearning 0.06% of the model parameters.
+
+### R00584 | 2024 | Unpublished | Lang: n/a
+TI: CAD-Unet: A Capsule Network-Enhanced Unet Architecture for Accurate Segmentation of COVID-19 Lung Infections from CT Images
+AB: Since the outbreak of the COVID-19 pandemic in 2019, medical imaging has emerged as a primary modality for diagnosing COVID-19 pneumonia. In
+    clinical settings, the segmentation of lung infections from computed tomography images enables rapid and accurate quantification and diagnosis of
+    COVID-19. Segmentation of COVID-19 infections in the lungs poses a formidable challenge, primarily due to the indistinct boundaries and limited
+    contrast presented by ground glass opacity manifestations. Moreover, the confounding similarity between infiltrates, lung tissues, and lung walls
+    further complicates this segmentation task. To address these challenges, this paper introduces a novel deep network architecture, called CAD-Unet,
+    for segmenting COVID-19 lung infections. In this architecture, capsule networks are incorporated into the existing Unet framework. Capsule
+    networks represent a novel network architecture that differs from traditional convolutional neural networks. They utilize vectors for information
+    transfer among capsules, facilitating the extraction of intricate lesion spatial information. Additionally, we design a capsule encoder path and
+    establish a coupling path between the unet encoder and the capsule encoder. This design maximizes the complementary advantages of both network
+    structures while achieving efficient information fusion. \noindent Finally, extensive experiments are conducted on four publicly available
+    datasets, encompassing binary segmentation tasks and multi-class segmentation tasks. The experimental results demonstrate the superior
+    segmentation performance of the proposed model. The code has been released at: https://github.com/AmanoTooko-jie/CAD-Unet.
+
+### R00585 | 2024 | Unpublished | Lang: n/a
+TI: RMCSA Algorithm for Congestion-Aware and Service Latency Aware Dynamic Service Provisioning in Software-Defined SDM-EONs
+AB: The implementation of 5G and the future deployment of 6G necessitate the utilization of optical networks that possess substantial capacity and
+    exhibit minimal latency. The dynamic arrival and departure of connection requests in optical networks result in particular central links
+    experiencing more traffic and congestion than non-central links. The occurrence of congested links leads to service blocking despite the
+    availability of resources within the network, restricting the efficient utilization of network resources. The available algorithms in the
+    literature that aim to balance load among network links offer a trade-off between blocking performance and algorithmic complexity, thus increasing
+    service provisioning time. This work proposes a dynamic routing-based congestion-aware routing, modulation, core, and spectrum assignment (RMCSA)
+    algorithm for space division multiplexing elastic optical networks (SDM-EONs). The algorithm finds alternative candidate paths based on real-time
+    link occupancy metrics to minimize blocking due to link congestion under dynamic traffic scenarios. As a result, the algorithm reduces the
+    formation of congestion hotspots in the network owing to link-betweenness centrality. We have performed extensive simulations using two realistic
+    network topologies to compare the performance of the proposed algorithm with relevant RMCSA algorithms available in the literature. The simulation
+    results verify the superior performance of our proposed algorithm compared to the benchmark Yen's K-shortest paths and K-Disjoint shortest paths
+    RMCSA algorithms in connection blocking ratio and spectrum utilization efficiency. To expedite the route-finding process, we present a novel
+    caching strategy that allows the proposed algorithm to demonstrate a much-reduced service delay time compared to the recently developed adaptive
+    link weight-based load-balancing RMCSA algorithm.
+
+### R00586 | 2024 | Unpublished | Lang: n/a
+TI: Memory Efficient Matting with Adaptive Token Routing
+AB: Transformer-based models have recently achieved outstanding performance in image matting. However, their application to high-resolution images
+    remains challenging due to the quadratic complexity of global self-attention. To address this issue, we propose MEMatte, a
+    \textbf{m}emory-\textbf{e}fficient \textbf{m}atting framework for processing high-resolution images. MEMatte incorporates a router before each
+    global attention block, directing informative tokens to the global attention while routing other tokens to a Lightweight Token Refinement Module
+    (LTRM). Specifically, the router employs a local-global strategy to predict the routing probability of each token, and the LTRM utilizes efficient
+    modules to simulate global attention. Additionally, we introduce a Batch-constrained Adaptive Token Routing (BATR) mechanism, which allows each
+    router to dynamically route tokens based on image content and the stages of attention block in the network. Furthermore, we construct an ultra
+    high-resolution image matting dataset, UHR-395, comprising 35,500 training images and 1,000 test images, with an average resolution of
+    $4872\times6017$. This dataset is created by compositing 395 different alpha mattes across 11 categories onto various backgrounds, all with
+    high-quality manual annotation. Extensive experiments demonstrate that MEMatte outperforms existing methods on both high-resolution and real-world
+    datasets, significantly reducing memory usage by approximately 88% and latency by 50% on the Composition-1K benchmark. Our code is available at
+    https://github.com/linyiheng123/MEMatte.
+
+### R00587 | 2024 | Unpublished | Lang: n/a
+TI: A Survey on Inference Optimization Techniques for Mixture of Experts Models
+AB: The emergence of large-scale Mixture of Experts (MoE) models represents a significant advancement in artificial intelligence, offering enhanced
+    model capacity and computational efficiency through conditional computation. However, deploying and running inference on these models presents
+    significant challenges in computational resources, latency, and energy efficiency. This comprehensive survey analyzes optimization techniques for
+    MoE models across the entire system stack. We first establish a taxonomical framework that categorizes optimization approaches into model-level,
+    system-level, and hardware-level optimizations. At the model level, we examine architectural innovations including efficient expert design,
+    attention mechanisms, various compression techniques such as pruning, quantization, and knowledge distillation, as well as algorithm improvement
+    including dynamic routing strategies and expert merging methods. At the system level, we investigate distributed computing approaches, load
+    balancing mechanisms, and efficient scheduling algorithms that enable scalable deployment. Furthermore, we delve into hardware-specific
+    optimizations and co-design strategies that maximize throughput and energy efficiency. This survey provides both a structured overview of existing
+    solutions and identifies key challenges and promising research directions in MoE inference optimization. To facilitate ongoing updates and the
+    sharing of cutting-edge advances in MoE inference optimization research, we have established a repository accessible at
+    https://github.com/MoE-Inf/awesome-moe-inference/.
+
+### R00588 | 2024 | Unpublished | Lang: n/a
+TI: Graph-Driven Models for Gas Mixture Identification and Concentration Estimation on Heterogeneous Sensor Array Signals
+AB: Accurately identifying gas mixtures and estimating their concentrations are crucial across various industrial applications using gas sensor
+    arrays. However, existing models face challenges in generalizing across heterogeneous datasets, which limits their scalability and practical
+    applicability. To address this problem, this study develops two novel deep-learning models that integrate temporal graph structures for enhanced
+    performance: a Graph-Enhanced Capsule Network (GraphCapsNet) employing dynamic routing for gas mixture classification and a Graph-Enhanced
+    Attention Network (GraphANet) leveraging self-attention for concentration estimation. Both models were validated on datasets from the University
+    of California, Irvine (UCI) Machine Learning Repository and a custom dataset, demonstrating superior performance in gas mixture identification and
+    concentration estimation compared to recent models. In classification tasks, GraphCapsNet achieved over 98.00% accuracy across multiple datasets,
+    while in concentration estimation, GraphANet attained an R2 score exceeding 0.96 across various gas components. Both GraphCapsNet and GraphANet
+    exhibited significantly higher accuracy and stability, positioning them as promising solutions for scalable gas analysis in industrial settings.
+
+### R00589 | 2024 | Unpublished | Lang: n/a
+TI: Robustness Evaluation of a Physical Internet-based Intermodal Logistic Network
+AB: The Physical Internet (PI) paradigm, which has gained attention in research and academia in recent years, leverages advanced logistics and
+    interconnected networks to revolutionize the way goods are transported and delivered, thereby enhancing efficiency, reducing costs and delays, and
+    minimizing environmental impact. Within this system, PI-hubs function similarly to cross-docks enabling the splitting of PI-containers into
+    smaller modules to be delivered through a network of interconnected hubs, allowing dynamic routing optimization and efficient consolidation of
+    PI-containers. Nevertheless, the impact of the system parameters and of the relevant uncertainties on the performance of this innovative logistics
+    framework is still unclear. For this reason, this work proposes a robustness analysis to understand how the PI logistic framework is affected by
+    how PI-containers are handled, consolidated, and processed at the PI-hubs. To this end, the considered PI logistic system is represented via a
+    mathematical programming model that determines the best allocation of PI-containers in an intermodal setting with different transportation modes.
+    In doing so, four Key Performance Indicators (KPIs) are separately considered to investigate different aspects of the PI system's performance and
+    the relevant robustness is assessed with respect to the PI-hubs' processing times and the number of modules per PI-container. In particular, a
+    Global Sensitivity Analysis (GSA) is considered to evaluate, by means of a case study, the individual relevance of each input parameter on the
+    resulting performance.
+
+### R00590 | 2024 | Unpublished | Lang: n/a
+TI: Layer- and Timestep-Adaptive Differentiable Token Compression Ratios for Efficient Diffusion Transformers
+AB: Diffusion Transformers (DiTs) have achieved state-of-the-art (SOTA) image generation quality but suffer from high latency and memory inefficiency,
+    making them difficult to deploy on resource-constrained devices. One major efficiency bottleneck is that existing DiTs apply equal computation
+    across all regions of an image. However, not all image tokens are equally important, and certain localized areas require more computation, such as
+    objects. To address this, we propose DiffCR, a dynamic DiT inference framework with differentiable compression ratios, which automatically learns
+    to dynamically route computation across layers and timesteps for each image token, resulting in efficient DiTs. Specifically, DiffCR integrates
+    three features: (1) A token-level routing scheme where each DiT layer includes a router that is fine-tuned jointly with model weights to predict
+    token importance scores. In this way, unimportant tokens bypass the entire layer's computation; (2) A layer-wise differentiable ratio mechanism
+    where different DiT layers automatically learn varying compression ratios from a zero initialization, resulting in large compression ratios in
+    redundant layers while others remain less compressed or even uncompressed; (3) A timestep-wise differentiable ratio mechanism where each denoising
+    timestep learns its own compression ratio. The resulting pattern shows higher ratios for noisier timesteps and lower ratios as the image becomes
+    clearer. Extensive experiments on text-to-image and inpainting tasks show that DiffCR effectively captures dynamism across token, layer, and
+    timestep axes, achieving superior trade-offs between generation quality and efficiency compared to prior works. The project website is available
+    at https://www.haoranyou.com/diffcr.
+
+### R00591 | 2024 | Unpublished | Lang: n/a
+TI: Two-echelon Electric Vehicle Routing Problem in Parcel Delivery: A Literature Review
+AB: Multi-echelon parcel delivery systems using electric vehicles (EVs) are crucial for managing urban logistics complexity and promoting
+    sustainability. In multi-echelon systems, particularly within two-stage systems, larger vehicles transport parcels from a central depot to
+    satellite hubs, where smaller EVs pick up the parcels and carry out last-mile deliveries. This system could increase efficiency, reduce emissions,
+    and improve service reliability. The two-echelon electric vehicle routing problem (2E-EVRP), an extension of the traditional two-echelon vehicle
+    routing problem (2E-VRP), addresses EV-specific challenges such as battery constraints and recharging stations to tackle environmental impacts,
+    urban congestion, and e-commerce demands. While effectively reducing costs, energy use, and emissions, the 2E-EVRP faces modeling challenges due
+    to multi-echelon structures, EV limitations, and recharging station selection. This paper systematically reviews 2E-EVRP literature, analyzing key
+    studies. It proposes a classification scheme to categorize the papers based on the problem variants, objectives, constraints, and solution
+    methods. It identifies gaps such as delivery tardiness, environmental trade-offs, multi-objective optimization, multiple depots, split deliveries,
+    and time-dependent travel conditions. Future research directions include aligning models with urban policies, integrating parcel lockers, enabling
+    same-day delivery, and incorporating advanced technologies like autonomous vehicles. Methodological advancements suggest using machine learning,
+    reinforcement learning, and simulation-based approaches to enhance dynamic routing and real-time decision-making. These directions aim to expand
+    the 2E-EVRP applicability, addressing theoretical and practical challenges in sustainable urban logistics for future works.
+
+### R00592 | 2024 | Unpublished | Lang: n/a
+TI: RFPPO: Motion Dynamic RRT based Fluid Field - PPO for Dynamic TF/TA Routing Planning
+AB: Existing local dynamic route planning algorithms, when directly applied to terrain following/terrain avoidance, or dynamic obstacle avoidance for
+    large and medium-sized fixed-wing aircraft, fail to simultaneously meet the requirements of real-time performance, long-distance planning, and the
+    dynamic constraints of large and medium-sized aircraft. To deal with this issue, this paper proposes the Motion Dynamic RRT based Fluid Field -
+    PPO for dynamic TF/TA routing planning. Firstly, the action and state spaces of the proximal policy gradient algorithm are redesigned using
+    disturbance flow fields and artificial potential field algorithms, establishing an aircraft dynamics model, and designing a state transition
+    process based on this model. Additionally, a reward function is designed to encourage strategies for obstacle avoidance, terrain following,
+    terrain avoidance, and safe flight. Experimental results on real DEM data demonstrate that our algorithm can complete long-distance flight tasks
+    through collision-free trajectory planning that complies with dynamic constraints, without the need for prior global planning.
+
+### R00593 | 2025 | Unpublished | Lang: n/a
+TI: A Novel Approach using CapsNet and Deep Belief Network for Detection and Identification of Oral Leukopenia
+AB: Oral cancer constitutes a significant global health concern, resulting in 277,484 fatalities in 2023, with the highest prevalence observed in low-
+    and middle-income nations. Facilitating automation in the detection of possibly malignant and malignant lesions in the oral cavity could result in
+    cost-effective and early disease diagnosis. Establishing an extensive repository of meticulously annotated oral lesions is essential. In this
+    research photos are being collected from global clinical experts, who have been equipped with an annotation tool to generate comprehensive
+    labelling. This research presents a novel approach for integrating bounding box annotations from various doctors. Additionally, Deep Belief
+    Network combined with CAPSNET is employed to develop automated systems that extracted intricate patterns to address this challenging problem. This
+    study evaluated two deep learning-based computer vision methodologies for the automated detection and classification of oral lesions to facilitate
+    the early detection of oral cancer: image classification utilizing CAPSNET. Image classification attained an F1 score of 94.23% for detecting
+    photos with lesions 93.46% for identifying images necessitating referral. Object detection attained an F1 score of 89.34% for identifying lesions
+    for referral. Subsequent performances are documented about classification based on the sort of referral decision. Our preliminary findings
+    indicate that deep learning possesses the capability to address this complex problem.
+
+### R00594 | 2025 | Unpublished | Lang: n/a
+TI: Cognitive Edge Computing: A Comprehensive Survey on Optimizing Large Models and AI Agents for Pervasive Deployment
+AB: This article surveys Cognitive Edge Computing as a practical and methodical pathway for deploying reasoning-capable Large Language Models (LLMs)
+    and autonomous AI agents on resource-constrained devices at the network edge. We present a unified, cognition-preserving framework spanning: (1)
+    model optimization (quantization, sparsity, low-rank adaptation, distillation) aimed at retaining multi-step reasoning under tight memory/compute
+    budgets; (2) system architecture (on-device inference, elastic offloading, cloud-edge collaboration) that trades off latency, energy, privacy, and
+    capacity; and (3) adaptive intelligence (context compression, dynamic routing, federated personalization) that tailors computation to task
+    difficulty and device constraints. We synthesize advances in efficient Transformer design, multimodal integration, hardware-aware compilation,
+    privacy-preserving learning, and agentic tool use, and map them to edge-specific operating envelopes. We further outline a standardized evaluation
+    protocol covering latency, throughput, energy per token, accuracy, robustness, privacy, and sustainability, with explicit measurement assumptions
+    to enhance comparability. Remaining challenges include modality-aware reasoning benchmarks, transparent and reproducible energy reporting,
+    edge-oriented safety/alignment evaluation, and multi-agent testbeds. We conclude with practitioner guidelines for cross-layer co-design of
+    algorithms, runtime, and hardware to deliver reliable, efficient, and privacy-preserving cognitive capabilities on edge devices.
+
+### R00595 | 2025 | Unpublished | Lang: n/a
+TI: The Convergence of Dynamic Routing between Capsules
+AB: Capsule networks(CapsNet) are recently proposed neural network models with new processing layers, specifically for entity representation and
+    discovery of images. It is well known that CapsNet have some advantages over traditional neural networks, especially in generalization capability.
+    At the same time, some studies report negative experimental results. The causes of this contradiction have not been thoroughly analyzed. The
+    preliminary experimental results show that the behavior of routing algorithms does not always produce good results as expected, and in most cases,
+    different routing algorithms do not change the classification results, but simply polarize the link strength, especially when they continue to
+    repeat without stopping. To realize the true potential of the CapsNet, deep mathematical analysis of the routing algorithms is crucial. In this
+    paper, we will give the objective function that is minimized by the dynamic routing algorithm, which is a concave function. The dynamic routing
+    algorithm can be regarded as nonlinear gradient method to solving an optimization algorithm under linear constraints, and its convergence can be
+    strictly proved mathematically. Furthermore, the mathematically rigorous proof of the convergence is given for this class of iterative routing
+    procedures. We analyze the relation between the objective function and the constraints solved by the dynamic routing algorithm in detail, and
+    perform the corresponding routing experiment to analyze the effect of our convergence proof.
+
+### R00596 | 2025 | Unpublished | Lang: n/a
+TI: Discrete Wavelet Transform-Based Capsule Network for Hyperspectral Image Classification
+AB: Hyperspectral image (HSI) classification is a crucial technique for remote sensing to build large-scale earth monitoring systems. HSI contains
+    much more information than traditional visual images for identifying the categories of land covers. One recent feasible solution for HSI is to
+    leverage CapsNets for capturing spectral-spatial information. However, these methods require high computational requirements due to the full
+    connection architecture between stacked capsule layers. To solve this problem, a DWT-CapsNet is proposed to identify partial but important
+    connections in CapsNet for a effective and efficient HSI classification. Specifically, we integrate a tailored attention mechanism into a Discrete
+    Wavelet Transform (DWT)-based downsampling layer, alleviating the information loss problem of conventional downsampling operation in feature
+    extractors. Moreover, we propose a novel multi-scale routing algorithm that prunes a large proportion of connections in CapsNet. A capsule pyramid
+    fusion mechanism is designed to aggregate the spectral-spatial relationships in multiple levels of granularity, and then a self-attention
+    mechanism is further conducted in a partially and locally connected architecture to emphasize the meaningful relationships. As shown in the
+    experimental results, our method achieves state-of-the-art accuracy while keeping lower computational demand regarding running time, flops, and
+    the number of parameters, rendering it an appealing choice for practical implementation in HSI classification.
+
+### R00597 | 2025 | Unpublished | Lang: n/a
+TI: AutoCBT: An Autonomous Multi-agent Framework for Cognitive Behavioral Therapy in Psychological Counseling
+AB: Traditional in-person psychological counseling remains primarily niche, often chosen by individuals with psychological issues, while online
+    automated counseling offers a potential solution for those hesitant to seek help due to feelings of shame. Cognitive Behavioral Therapy (CBT) is
+    an essential and widely used approach in psychological counseling. The advent of large language models (LLMs) and agent technology enables
+    automatic CBT diagnosis and treatment. However, current LLM-based CBT systems use agents with a fixed structure, limiting their self-optimization
+    capabilities, or providing hollow, unhelpful suggestions due to redundant response patterns. In this work, we utilize Quora-like and YiXinLi
+    single-round consultation models to build a general agent framework that generates high-quality responses for single-turn psychological
+    consultation scenarios. We use a bilingual dataset to evaluate the quality of single-response consultations generated by each framework. Then, we
+    incorporate dynamic routing and supervisory mechanisms inspired by real psychological counseling to construct a CBT-oriented autonomous
+    multi-agent framework, demonstrating its general applicability. Experimental results indicate that AutoCBT can provide higher-quality automated
+    psychological counseling services.
+
+### R00598 | 2025 | Unpublished | Lang: n/a
+TI: Dynamic Routing in Space-Ground Integrated Quantum Networks
+AB: Quantum networks emerge as fundamental frameworks for addressing various large-scale problems. There are two primary architectures: space-based
+    quantum networks, which deploy satellites with free space channels to interconnect users, and ground-based quantum networks, which utilize optical
+    fibers to interconnect users. In this paper, we explore space-ground integrated quantum networks that incorporate both satellites and optical
+    fibers into the infrastructure. This integrated network features three forms of communication: using only free space links, only ground links, or
+    a hybrid usage of free space and ground links. We formulate the routing problem in space-ground integrated quantum networks as an integer
+    programming and propose two solutions: using a linear relaxation and a greedy algorithm. The linear relaxation algorithm allows timely scheduling
+    of additional entanglement purification, whereas the greedy algorithm enables quick scheduling. Simulation results demonstrate their effective
+    balancing between network throughput and communication fidelity.
+
+### R00599 | 2025 | Unpublished | Lang: n/a
+TI: MoGERNN: An Inductive Traffic Predictor for Unobserved Locations
+AB: Given a partially observed road network, how can we predict the traffic state of interested unobserved locations? Traffic prediction is crucial
+    for advanced traffic management systems, with deep learning approaches showing exceptional performance. However, most existing approaches assume
+    sensors are deployed at all locations of interest, which is impractical due to financial constraints. Furthermore, these methods are typically
+    fragile to structural changes in sensing networks, which require costly retraining even for minor changes in sensor configuration. To address
+    these challenges, we propose MoGERNN, an inductive spatio-temporal graph model with two key components: (i) a Mixture of Graph Experts (MoGE) with
+    sparse gating mechanisms that dynamically route nodes to specialized graph aggregators, capturing heterogeneous spatial dependencies efficiently;
+    (ii) a graph encoder-decoder architecture that leverages these embeddings to capture both spatial and temporal dependencies for comprehensive
+    traffic state prediction. Experiments on two real-world datasets show MoGERNN consistently outperforms baseline methods for both observed and
+    unobserved locations. MoGERNN can accurately predict congestion evolution even in areas without sensors, offering valuable information for traffic
+    management. Moreover, MoGERNN is adaptable to the changes of sensor network, maintaining competitive performance even compared to its retrained
+    counterpart. Tests performed with different numbers of available sensors confirm its consistent superiority, and ablation studies validate the
+    effectiveness of its key modules. The code of this work is publicly available at: https://github.com/ZJU-TSELab/MoGERNN.
+
+### R00600 | 2025 | Unpublished | Lang: n/a
+TI: Each Rank Could be an Expert: Single-Ranked Mixture of Experts LoRA for Multi-Task Learning
+AB: Low-Rank Adaptation (LoRA) is widely used for adapting large language models (LLMs) to specific domains due to its efficiency and modularity.
+    Meanwhile, vanilla LoRA struggles with task conflicts in multi-task scenarios. Recent works adopt Mixture of Experts (MoE) by treating each LoRA
+    module as an expert, thereby mitigating task interference through multiple specialized LoRA modules. While effective, these methods often isolate
+    knowledge within individual tasks, failing to fully exploit the shared knowledge across related tasks. In this paper, we establish a connection
+    between single LoRA and multi-LoRA MoE, integrating them into a unified framework. We demonstrate that the dynamic routing of multiple LoRAs is
+    functionally equivalent to rank partitioning and block-level activation within a single LoRA. We further empirically demonstrate that
+    finer-grained LoRA partitioning, within the same total and activated parameter constraints, leads to better performance gains across heterogeneous
+    tasks. Building on these findings, we propose Single-ranked Mixture of Experts LoRA (\textbf{SMoRA}), which embeds MoE into LoRA by
+    \textit{treating each rank as an independent expert}. With a \textit{dynamic rank-wise activation} mechanism, SMoRA promotes finer-grained
+    knowledge sharing while mitigating task conflicts. Experiments demonstrate that SMoRA activates fewer parameters yet achieves better performance
+    in multi-task scenarios.
+
+=== END OF BATCH b012 (50 records) ===

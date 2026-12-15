@@ -1,0 +1,662 @@
+BATCH b014 -- 50 records: R00651 .. R00700
+
+### R00651 | 2025 | Unpublished | Lang: n/a
+TI: MetricHMSR:Metric Human Mesh and Scene Recovery from Monocular Images
+AB: We introduce MetricHMSR, a novel framework for recovering metric human meshes and 3D scenes from a single monocular image. Existing methods
+    struggle to recover metric scale due to monocular scale ambiguity and weak-perspective camera assumptions. Moreover, their fully coupled feature
+    representations make it difficult to disentangle local pose from global translation, often requiring multi-stage pipelines that introduce
+    accumulated errors. To address these challenges, we propose MetricHMR (Metric Human Mesh Recovery), which incorporates a bounding camera ray map
+    representation to provide explicit metric cues for human reconstruction,together with a Human Mixture-of-Experts (HumanMoE) that dynamically
+    routes image features to specialized experts, enabling the disentangled perception of local human pose and global metric position. Leveraging the
+    recovered metric human as a geometric anchor, we further refine monocular metric depth estimation to achieve more accurate 3D alignment between
+    humans and scenes.Comprehensive experiments demonstrate that our method achieves state-of-the-art performance on both human mesh recovery and
+    metric human-scene reconstruction. Project Page: https://Metaverse-AI-Lab-THU.github.io/MetricHMSR.
+
+### R00652 | 2025 | Unpublished | Lang: n/a
+TI: DoTA-RAG: Dynamic of Thought Aggregation RAG
+AB: In this paper, we introduce DoTA-RAG (Dynamic-of-Thought Aggregation RAG), a retrieval-augmented generation system optimized for high-throughput,
+    large-scale web knowledge indexes. Traditional RAG pipelines often suffer from high latency and limited accuracy over massive, diverse datasets.
+    DoTA-RAG addresses these challenges with a three-stage pipeline: query rewriting, dynamic routing to specialized sub-indexes, and multi-stage
+    retrieval and ranking. We further enhance retrieval by evaluating and selecting a superior embedding model, re-embedding the large FineWeb-10BT
+    corpus. Moreover, we create a diverse Q&A dataset of 500 questions generated via the DataMorgana setup across a broad range of WebOrganizer topics
+    and formats. DoTA-RAG improves the answer correctness score from 0.752 (baseline, using LiveRAG pre-built vector store) to 1.478 while maintaining
+    low latency, and it achieves a 0.929 correctness score on the Live Challenge Day. These results highlight DoTA-RAG's potential for practical
+    deployment in domains requiring fast, reliable access to large and evolving knowledge sources.
+
+### R00653 | 2025 | Unpublished | Lang: n/a
+TI: SymRAG: Efficient Neuro-Symbolic Retrieval Through Adaptive Query Routing
+AB: Current Retrieval-Augmented Generation systems use uniform processing, causing inefficiency as simple queries consume resources similar to complex
+    multi-hop tasks. We present SymRAG, a framework that introduces adaptive query routing via real-time complexity and load assessment to select
+    symbolic, neural, or hybrid pathways. SymRAG's neuro-symbolic approach adjusts computational pathways based on both query characteristics and
+    system load, enabling efficient resource allocation across diverse query types. By combining linguistic and structural query properties with
+    system load metrics, SymRAG allocates resources proportional to reasoning requirements. Evaluated on 2,000 queries across HotpotQA (multi-hop
+    reasoning) and DROP (discrete reasoning) using Llama-3.2-3B and Mistral-7B models, SymRAG achieves competitive accuracy (97.6--100.0% exact match)
+    with efficient resource utilization (3.6--6.2% CPU utilization, 0.985--3.165s processing). Disabling adaptive routing increases processing time by
+    169--1151%, showing its significance for complex models. These results suggest adaptive computation strategies are more sustainable and scalable
+    for hybrid AI systems that use dynamic routing and neuro-symbolic frameworks.
+
+### R00654 | 2025 | Unpublished | Lang: n/a
+TI: ADAM-Dehaze: Adaptive Density-Aware Multi-Stage Dehazing for Improved Object Detection in Foggy Conditions
+AB: Adverse weather conditions, particularly fog, pose a significant challenge to autonomous vehicles, surveillance systems, and other safety-critical
+    applications by severely degrading visual information. We introduce ADAM-Dehaze, an adaptive, density-aware dehazing framework that jointly
+    optimizes image restoration and object detection under varying fog intensities. A lightweight Haze Density Estimation Network (HDEN) classifies
+    each input as light, medium, or heavy fog. Based on this score, the system dynamically routes the image through one of three CORUN branches:
+    Light, Medium, or Complex, each tailored to its haze regime. A novel adaptive loss balances physical-model coherence and perceptual fidelity,
+    ensuring both accurate defogging and preservation of fine details. On Cityscapes and the real-world RTTS benchmark, ADAM-Dehaze improves PSNR by
+    up to 2.1 dB, reduces FADE by 30 percent, and increases object detection mAP by up to 13 points, while cutting inference time by 20 percent. These
+    results highlight the importance of intensity-specific processing and seamless integration with downstream vision tasks. Code available at:
+    https://github.com/talha-alam/ADAM-Dehaze.
+
+### R00655 | 2025 | Unpublished | Lang: n/a
+TI: EAQuant: Enhancing Post-Training Quantization for MoE Models via Expert-Aware Optimization
+AB: Mixture-of-Experts (MoE) models enable scalable computation and performance in large-scale deep learning but face quantization challenges due to
+    sparse expert activation and dynamic routing. Existing post-training quantization (PTQ) methods fail to address activation outliers, routing
+    instability, and sparse expert calibration, leading to significant performance degradation. To address this, we propose EAQuant, a PTQ framework
+    tailored for MoE architectures. Our method introduces three expert-aware innovations: (1) smoothing aggregation to suppress activation outliers,
+    (2) routing consistency alignment to preserve expert selection post-quantization, and (3) calibration data balance to optimize sparsely activated
+    experts. These strategies collectively enable robust, high-precision quantization of MoE models under ultra-low-bit constraints.Extensive
+    experiments across several extreme quantization settings (e.g., W4A4/W3A4/W3A3/W2A4) demonstrate that EAQuant significantly outperforms existing
+    methods, achieving average accuracy improvements of 1.15 - 13.81% across three diverse MoE architectures, with particularly pronounced gains in
+    reasoning tasks and robust performance retention under aggressive quantization. By integrating these innovations, EAQuant establishes a new
+    state-of-the-art for high-precision, efficient MoE model compression.Our code is available at https://github.com/darren-fzq1/EAQuant.
+
+### R00656 | 2025 | Unpublished | Lang: n/a
+TI: The Effect of State Representation on LLM Agent Behavior in Dynamic Routing Games
+AB: Large Language Models (LLMs) have shown promise as decision-makers in dynamic settings, but their stateless nature necessitates creating a natural
+    language representation of history. We present a unifying framework for systematically constructing natural language "state" representations for
+    prompting LLM agents in repeated multi-agent games. Previous work on games with LLM agents has taken an ad hoc approach to encoding game history,
+    which not only obscures the impact of state representation on agents' behavior, but also limits comparability between studies. Our framework
+    addresses these gaps by characterizing methods of state representation along three axes: action informativeness (i.e., the extent to which the
+    state representation captures actions played); reward informativeness (i.e., the extent to which the state representation describes rewards
+    obtained); and prompting style (or natural language compression, i.e., the extent to which the full text history is summarized). We apply this
+    framework to a dynamic selfish routing game, chosen because it admits a simple equilibrium both in theory and in human subject experiments
+    \cite{rapoport_choice_2009}. Despite the game's relative simplicity, we find that there are key dependencies of LLM agent behavior on the natural
+    language state representation. In particular, we observe that representations which provide agents with (1) summarized, rather than complete,
+    natural language representations of past history; (2) information about regrets, rather than raw payoffs; and (3) limited information about
+    others' actions lead to behavior that more closely matches game theoretic equilibrium predictions, and with more stable game play by the agents.
+    By contrast, other representations can exhibit either large deviations from equilibrium, higher variation in dynamic game play over time, or both.
+
+### R00657 | 2025 | Unpublished | Lang: n/a
+TI: SecureFed: A Two-Phase Framework for Detecting Malicious Clients in Federated Learning
+AB: Federated Learning (FL) protects data privacy while providing a decentralized method for training models. However, because of the distributed
+    schema, it is susceptible to adversarial clients that could alter results or sabotage model performance. This study presents SecureFed, a
+    two-phase FL framework for identifying and reducing the impact of such attackers. Phase 1 involves collecting model updates from participating
+    clients and applying a dimensionality reduction approach to identify outlier patterns frequently associated with malicious behavior. Temporary
+    models constructed from the client updates are evaluated on synthetic datasets to compute validation losses and support anomaly scoring. The idea
+    of learning zones is presented in Phase 2, where weights are dynamically routed according to their contribution scores and gradient magnitudes.
+    High-value gradient zones are given greater weight in aggregation and contribute more significantly to the global model, while lower-value
+    gradient zones, which may indicate possible adversarial activity, are gradually removed from training. Until the model converges and a strong
+    defense against poisoning attacks is possible, this training cycle continues Based on the experimental findings, SecureFed considerably improves
+    model resilience without compromising model performance.
+
+### R00658 | 2025 | Unpublished | Lang: n/a
+TI: SynDaCaTE: A Synthetic Dataset For Evaluating Part-Whole Hierarchical Inference
+AB: Learning to infer object representations, and in particular part-whole hierarchies, has been the focus of extensive research in computer vision,
+    in pursuit of improving data efficiency, systematic generalisation, and robustness. Models which are \emph{designed} to infer part-whole
+    hierarchies, often referred to as capsule networks, are typically trained end-to-end on supervised tasks such as object classification, in which
+    case it is difficult to evaluate whether such a model \emph{actually} learns to infer part-whole hierarchies, as claimed. To address this
+    difficulty, we present a SYNthetic DAtaset for CApsule Testing and Evaluation, abbreviated as SynDaCaTE, and establish its utility by (1)
+    demonstrating the precise bottleneck in a prominent existing capsule model, and (2) demonstrating that permutation-equivariant self-attention is
+    highly effective for parts-to-wholes inference, which motivates future directions for designing effective inductive biases for computer vision.
+
+### R00659 | 2025 | Unpublished | Lang: n/a
+TI: Incorporating Rather Than Eliminating: Achieving Fairness for Skin Disease Diagnosis Through Group-Specific Expert
+AB: AI-based systems have achieved high accuracy in skin disease diagnostics but often exhibit biases across demographic groups, leading to
+    inequitable healthcare outcomes and diminished patient trust. Most existing bias mitigation methods attempt to eliminate the correlation between
+    sensitive attributes and diagnostic prediction, but those methods often degrade performance due to the lost of clinically relevant diagnostic
+    cues. In this work, we propose an alternative approach that incorporates sensitive attributes to achieve fairness. We introduce FairMoE, a
+    framework that employs layer-wise mixture-of-experts modules to serve as group-specific learners. Unlike traditional methods that rigidly assign
+    data based on group labels, FairMoE dynamically routes data to the most suitable expert, making it particularly effective for handling cases near
+    group boundaries. Experimental results show that, unlike previous fairness approaches that reduce performance, FairMoE achieves substantial
+    accuracy improvements while preserving comparable fairness metrics.
+
+### R00660 | 2025 | Unpublished | Lang: n/a
+TI: Exploiting Lightweight Hierarchical ViT and Dynamic Framework for Efficient Visual Tracking
+AB: Transformer-based visual trackers have demonstrated significant advancements due to their powerful modeling capabilities. However, their
+    practicality is limited on resource-constrained devices because of their slow processing speeds. To address this challenge, we present HiT, a
+    novel family of efficient tracking models that achieve high performance while maintaining fast operation across various devices. The core
+    innovation of HiT lies in its Bridge Module, which connects lightweight transformers to the tracking framework, enhancing feature representation
+    quality. Additionally, we introduce a dual-image position encoding approach to effectively encode spatial information. HiT achieves an impressive
+    speed of 61 frames per second (fps) on the NVIDIA Jetson AGX platform, alongside a competitive AUC of 64.6% on the LaSOT benchmark, outperforming
+    all previous efficient trackers.Building on HiT, we propose DyHiT, an efficient dynamic tracker that flexibly adapts to scene complexity by
+    selecting routes with varying computational requirements. DyHiT uses search area features extracted by the backbone network and inputs them into
+    an efficient dynamic router to classify tracking scenarios. Based on the classification, DyHiT applies a divide-and-conquer strategy, selecting
+    appropriate routes to achieve a superior trade-off between accuracy and speed. The fastest version of DyHiT achieves 111 fps on NVIDIA Jetson AGX
+    while maintaining an AUC of 62.4% on LaSOT.Furthermore, we introduce a training-free acceleration method based on the dynamic routing architecture
+    of DyHiT. This method significantly improves the execution speed of various high-performance trackers without sacrificing accuracy. For instance,
+    our acceleration method enables the state-of-the-art tracker SeqTrack-B256 to achieve a 2.68 times speedup on an NVIDIA GeForce RTX 2080 Ti GPU
+    while maintaining the same AUC of 69.9% on the LaSOT.
+
+### R00661 | 2025 | Unpublished | Lang: n/a
+TI: MedPrompt: LLM-CNN Fusion with Weight Routing for Medical Image Segmentation and Classification
+AB: Current medical image analysis systems are typically task-specific, requiring separate models for classification and segmentation, and lack the
+    flexibility to support user-defined workflows. To address these challenges, we introduce MedPrompt, a unified framework that combines a few-shot
+    prompted Large Language Model (Llama-4-17B) for high-level task planning with a modular Convolutional Neural Network (DeepFusionLab) for low-level
+    image processing. The LLM interprets user instructions and generates structured output to dynamically route task-specific pretrained weights. This
+    weight routing approach avoids retraining the entire framework when adding new tasks-only task-specific weights are required, enhancing
+    scalability and deployment. We evaluated MedPrompt across 19 public datasets, covering 12 tasks spanning 5 imaging modalities. The system achieves
+    a 97% end-to-end correctness in interpreting and executing prompt-driven instructions, with an average inference latency of 2.5 seconds, making it
+    suitable for near real-time applications. DeepFusionLab achieves competitive segmentation accuracy (e.g., Dice 0.9856 on lungs) and strong
+    classification performance (F1 0.9744 on tuberculosis). Overall, MedPrompt enables scalable, prompt-driven medical imaging by combining the
+    interpretability of LLMs with the efficiency of modular CNNs.
+
+### R00662 | 2025 | Unpublished | Lang: n/a
+TI: TableMoE: Neuro-Symbolic Routing for Structured Expert Reasoning in Multimodal Table Understanding
+AB: Multimodal understanding of tables in real-world contexts is challenging due to the complexity of structure, symbolic density, and visual
+    degradation (blur, skew, watermarking, incomplete structures or fonts, multi-span or hierarchically nested layouts). Existing multimodal large
+    language models (MLLMs) struggle with such WildStruct conditions, resulting in limited performance and poor generalization. To address these
+    challenges, we propose TableMoE, a neuro-symbolic Mixture-of-Connector-Experts (MoCE) architecture specifically designed for robust, structured
+    reasoning over multimodal table data. TableMoE features an innovative Neuro-Symbolic Routing mechanism, which predicts latent semantic token roles
+    (e.g., header, data cell, axis, formula) and dynamically routes table elements to specialized experts (Table-to-HTML, Table-to-JSON,
+    Table-to-Code) using a confidence-aware gating strategy informed by symbolic reasoning graphs. To facilitate effective alignment-driven
+    pretraining, we introduce the large-scale TableMoE-Align dataset, consisting of 1.2M table-HTML-JSON-code quadruples across finance, science,
+    biomedicine and industry, utilized exclusively for model pretraining. For evaluation, we curate and release four challenging WildStruct
+    benchmarks: WMMFinQA, WMMTatQA, WMMTabDialog, and WMMFinanceMath, designed specifically to stress-test models under real-world multimodal
+    degradation and structural complexity. Experimental results demonstrate that TableMoE significantly surpasses existing state-of-the-art models.
+    Extensive ablation studies validate each core component, emphasizing the critical role of Neuro-Symbolic Routing and structured expert alignment.
+    Through qualitative analyses, we further showcase TableMoE's interpretability and enhanced robustness, underscoring the effectiveness of
+    integrating neuro-symbolic reasoning for multimodal table understanding.
+
+### R00663 | 2025 | Unpublished | Lang: n/a
+TI: On Bell's dynamical route to special relativity
+AB: This paper develops the approach to special relativity put forward by John S. Bell. The classical dynamics of an electron orbiting a nucleus in
+    uniform motion is solved analytically and compared to numerical simulations for an accelerated nucleus. The relativistic phenomena of length
+    contraction and time dilation are shown to result from the electric and magnetic forces on the electron when its motion is analyzed in a single
+    frame of reference. The relevance of these results for understanding the theory of special relativity is discussed.
+
+### R00664 | 2025 | Unpublished | Lang: n/a
+TI: Capsule Network-Based Semantic Intent Modeling for Human-Computer Interaction
+AB: This paper proposes a user semantic intent modeling algorithm based on Capsule Networks to address the problem of insufficient accuracy in intent
+    recognition for human-computer interaction. The method represents semantic features in input text through a vectorized capsule structure. It uses
+    a dynamic routing mechanism to transfer information across multiple capsule layers. This helps capture hierarchical relationships and part-whole
+    structures between semantic entities more effectively. The model uses a convolutional feature extraction module as the low-level encoder. After
+    generating initial semantic capsules, it forms high-level abstract intent representations through an iterative routing process. To further enhance
+    performance, a margin-based mechanism is introduced into the loss function. This improves the model's ability to distinguish between intent
+    classes. Experiments are conducted using a public natural language understanding dataset. Multiple mainstream models are used for comparison.
+    Results show that the proposed model outperforms traditional methods and other deep learning structures in terms of accuracy, F1-score, and intent
+    detection rate. The study also analyzes the effect of the number of dynamic routing iterations on model performance. A convergence curve of the
+    loss function during training is provided. These results verify the stability and effectiveness of the proposed method in semantic modeling.
+    Overall, this study presents a new structured modeling approach to improve intent recognition under complex semantic conditions.
+
+### R00665 | 2025 | Unpublished | Lang: n/a
+TI: SynapseRoute: An Auto-Route Switching Framework on Dual-State Large Language Model
+AB: With the widespread adoption of large language models (LLMs) in practical applications, selecting an appropriate model requires balancing not only
+    performance but also operational cost. The emergence of reasoning-capable models has further widened the cost gap between "thinking" (high
+    reasoning) and "non-thinking" (fast, low-cost) modes. In this work, we reveal that approximately 58% of medical questions can be accurately
+    answered by the non-thinking mode alone, without requiring the high-cost reasoning process. This highlights a clear dichotomy in problem
+    complexity and suggests that dynamically routing queries to the appropriate mode based on complexity could optimize accuracy, cost-efficiency, and
+    overall user experience. Based on this, we further propose SynapseRoute, a machine learning-based dynamic routing framework that intelligently
+    assigns input queries to either thinking or non-thinking modes. Experimental results on several medical datasets demonstrate that SynapseRoute not
+    only improves overall accuracy (0.8390 vs. 0.8272) compared to the thinking mode alone but also reduces inference time by 36.8% and token
+    consumption by 39.66%. Importantly, qualitative analysis indicates that over-reasoning on simpler queries can lead to unnecessary delays and even
+    decreased accuracy, a pitfall avoided by our adaptive routing. Finally, this work further introduces the Accuracy-Inference-Token (AIT) index to
+    comprehensively evaluate the trade-offs among accuracy, latency, and token cost.
+
+### R00666 | 2025 | Unpublished | Lang: n/a
+TI: Neural Inhibition Improves Dynamic Routing and Mixture of Experts
+AB: To be effective, efficient, and diverse, deep learning models need to dynamically choose its architecture based on signals from a population of
+    neurons. We hypothesize dynamic routing models can be improved with neural inhibition in those neural populations. This means signals commonly
+    shared among the various modes of data statistics can be inhibited so that the routing model can choose a specialized expert path for each data
+    sample. Only through inhibition is the routing mechanism able to effectively select neural pathways. We believe this is an under-studied and
+    under-verified implementation methodology for Mixture-of-Experts, dynamic routing, and transformer language models. We provide experimental
+    evidence that the neural inhibition algorithm significantly boosts the performance of general tasks and motivates more effort to be invested in
+    this research direction.
+
+### R00667 | 2025 | Unpublished | Lang: n/a
+TI: UGG-ReID: Uncertainty-Guided Graph Model for Multi-Modal Object Re-Identification
+AB: Multi-modal object Re-IDentification (ReID) has gained considerable attention with the goal of retrieving specific targets across cameras using
+    heterogeneous visual data sources. At present, multi-modal object ReID faces two core challenges: (1) learning robust features under fine-grained
+    local noise caused by occlusion, frame loss, and other disruptions; and (2) effectively integrating heterogeneous modalities to enhance
+    multi-modal representation. To address the above challenges, we propose a robust approach named Uncertainty-Guided Graph model for multi-modal
+    object ReID (UGG-ReID). UGG-ReID is designed to mitigate noise interference and facilitate effective multi-modal fusion by estimating both local
+    and sample-level aleatoric uncertainty and explicitly modeling their dependencies. Specifically, we first propose the Gaussian patch-graph
+    representation model that leverages uncertainty to quantify fine-grained local cues and capture their structural relationships. This process
+    boosts the expressiveness of modal-specific information, ensuring that the generated embeddings are both more informative and robust.
+    Subsequently, we design an uncertainty-guided mixture of experts strategy that dynamically routes samples to experts exhibiting low uncertainty.
+    This strategy effectively suppresses noise-induced instability, leading to enhanced robustness. Meanwhile, we design an uncertainty-guided routing
+    to strengthen the multi-modal interaction, improving the performance. UGG-ReID is comprehensively evaluated on five representative multi-modal
+    object ReID datasets, encompassing diverse spectral modalities. Experimental results show that the proposed method achieves excellent performance
+    on all datasets and is significantly better than current methods in terms of noise immunity. Our code is available at
+    https://github.com/wanxixi11/UGG-ReID.
+
+### R00668 | 2025 | Unpublished | Lang: n/a
+TI: DRAE: Dynamic Retrieval-Augmented Expert Networks for Lifelong Learning and Task Adaptation in Robotics
+AB: We introduce Dynamic Retrieval-Augmented Expert Networks (DRAE), a groundbreaking architecture that addresses the challenges of lifelong learning,
+    catastrophic forgetting, and task adaptation by combining the dynamic routing capabilities of Mixture-of-Experts (MoE); leveraging the
+    knowledge-enhancement power of Retrieval-Augmented Generation (RAG); incorporating a novel hierarchical reinforcement learning (RL) framework; and
+    coordinating through ReflexNet-SchemaPlanner-HyperOptima (RSHO).DRAE dynamically routes expert models via a sparse MoE gating mechanism, enabling
+    efficient resource allocation while leveraging external knowledge through parametric retrieval (P-RAG) to augment the learning process. We propose
+    a new RL framework with ReflexNet for low-level task execution, SchemaPlanner for symbolic reasoning, and HyperOptima for long-term context
+    modeling, ensuring continuous adaptation and memory retention. Experimental results show that DRAE significantly outperforms baseline approaches
+    in long-term task retention and knowledge reuse, achieving an average task success rate of 82.5% across a set of dynamic robotic manipulation
+    tasks, compared to 74.2% for traditional MoE models. Furthermore, DRAE maintains an extremely low forgetting rate, outperforming state-of-the-art
+    methods in catastrophic forgetting mitigation. These results demonstrate the effectiveness of our approach in enabling flexible, scalable, and
+    efficient lifelong learning for robotics.
+
+### R00669 | 2025 | Unpublished | Lang: n/a
+TI: Adaptive Slimming for Scalable and Efficient Speech Enhancement
+AB: Speech enhancement (SE) enables robust speech recognition, real-time communication, hearing aids, and other applications where speech quality is
+    crucial. However, deploying such systems on resource-constrained devices involves choosing a static trade-off between performance and
+    computational efficiency. In this paper, we introduce dynamic slimming to DEMUCS, a popular SE architecture, making it scalable and
+    input-adaptive. Slimming lets the model operate at different utilization factors (UF), each corresponding to a different performance/efficiency
+    trade-off, effectively mimicking multiple model sizes without the extra storage costs. In addition, a router subnet, trained end-to-end with the
+    backbone, determines the optimal UF for the current input. Thus, the system saves resources by adaptively selecting smaller UFs when additional
+    complexity is unnecessary. We show that our solution is Pareto-optimal against individual UFs, confirming the benefits of dynamic routing. When
+    training the proposed dynamically-slimmable model to use 10% of its capacity on average, we obtain the same or better speech quality as the
+    equivalent static 25% utilization while reducing MACs by 29%.
+
+### R00670 | 2025 | Unpublished | Lang: n/a
+TI: AgentMaster: A Multi-Agent Conversational Framework Using A2A and MCP Protocols for Multimodal Information Retrieval and Analysis
+AB: The rise of Multi-Agent Systems (MAS) in Artificial Intelligence (AI), especially integrated with Large Language Models (LLMs), has greatly
+    facilitated the resolution of complex tasks. However, current systems are still facing challenges of inter-agent communication, coordination, and
+    interaction with heterogeneous tools and resources. Most recently, the Model Context Protocol (MCP) by Anthropic and Agent-to-Agent (A2A)
+    communication protocol by Google have been introduced, and to the best of our knowledge, very few applications exist where both protocols are
+    employed within a single MAS framework. We present a pilot study of AgentMaster, a novel modular multi-protocol MAS framework with
+    self-implemented A2A and MCP, enabling dynamic coordination, flexible communication, and rapid development with faster iteration. Through a
+    unified conversational interface, the system supports natural language interaction without prior technical expertise and responds to multimodal
+    queries for tasks including information retrieval, question answering, and image analysis. The experiments are validated through both human
+    evaluation and quantitative metrics, including BERTScore F1 (96.3%) and LLM-as-a-Judge G-Eval (87.1%). These results demonstrate robust automated
+    inter-agent coordination, query decomposition, task allocation, dynamic routing, and domain-specific relevant responses. Overall, our proposed
+    framework contributes to the potential capabilities of domain-specific, cooperative, and scalable conversational AI powered by MAS.
+
+### R00671 | 2025 | Unpublished | Lang: n/a
+TI: ECORE: Energy-Conscious Optimized Routing for Deep Learning Models at the Edge
+AB: Edge computing enables data processing closer to the source, significantly reducing latency, an essential requirement for real-time vision-based
+    analytics such as object detection in surveillance and smart city environments. However, these tasks place substantial demands on
+    resource-constrained edge devices, making the joint optimization of energy consumption and detection accuracy critical. To address this challenge,
+    we propose ECORE, a framework that integrates multiple dynamic routing strategies, including a novel estimation-based techniques and an innovative
+    greedy selection algorithm, to direct image processing requests to the most suitable edge device-model pair. ECORE dynamically balances energy
+    efficiency and detection performance based on object characteristics. We evaluate our framework through extensive experiments on real-world
+    datasets, comparing against widely used baseline techniques. The evaluation leverages established object detection models (YOLO, SSD,
+    EfficientDet) and diverse edge platforms, including Jetson Orin Nano, Raspberry Pi 4 and 5, and TPU accelerators. Results demonstrate that our
+    proposed context-aware routing strategies can reduce energy consumption and latency by 35% and 49%, respectively, while incurring only a 2% loss
+    in detection accuracy compared to accuracy-centric methods.
+
+### R00672 | 2025 | Unpublished | Lang: n/a
+TI: Capsule-ConvKAN: A Hybrid Neural Approach to Medical Image Classification
+AB: This study conducts a comprehensive comparison of four neural network architectures: Convolutional Neural Network, Capsule Network, Convolutional
+    Kolmogorov-Arnold Network, and the newly proposed Capsule-Convolutional Kolmogorov-Arnold Network. The proposed Capsule-ConvKAN architecture
+    combines the dynamic routing and spatial hierarchy capabilities of Capsule Network with the flexible and interpretable function approximation of
+    Convolutional Kolmogorov-Arnold Networks. This novel hybrid model was developed to improve feature representation and classification accuracy,
+    particularly in challenging real-world biomedical image data. The architectures were evaluated on a histopathological image dataset, where
+    Capsule-ConvKAN achieved the highest classification performance with an accuracy of 91.21%. The results demonstrate the potential of the newly
+    introduced Capsule-ConvKAN in capturing spatial patterns, managing complex features, and addressing the limitations of traditional convolutional
+    models in medical image classification.
+
+### R00673 | 2025 | Unpublished | Lang: n/a
+TI: RankMixer: Scaling Up Ranking Models in Industrial Recommenders
+AB: Recent progress on large language models (LLMs) has spurred interest in scaling up recommendation systems, yet two practical obstacles remain.
+    First, training and serving cost on industrial Recommenders must respect strict latency bounds and high QPS demands. Second, most human-designed
+    feature-crossing modules in ranking models were inherited from the CPU era and fail to exploit modern GPUs, resulting in low Model Flops
+    Utilization (MFU) and poor scalability. We introduce RankMixer, a hardware-aware model design tailored towards a unified and scalable
+    feature-interaction architecture. RankMixer retains the transformer's high parallelism while replacing quadratic self-attention with multi-head
+    token mixing module for higher efficiency. Besides, RankMixer maintains both the modeling for distinct feature subspaces and cross-feature-space
+    interactions with Per-token FFNs. We further extend it to one billion parameters with a Sparse-MoE variant for higher ROI. A dynamic routing
+    strategy is adapted to address the inadequacy and imbalance of experts training. Experiments show RankMixer's superior scaling abilities on a
+    trillion-scale production dataset. By replacing previously diverse handcrafted low-MFU modules with RankMixer, we boost the model MFU from 4.5\%
+    to 45\%, and scale our ranking model parameters by 100x while maintaining roughly the same inference latency. We verify RankMixer's universality
+    with online A/B tests across two core application scenarios (Recommendation and Advertisement). Finally, we launch 1B Dense-Parameters RankMixer
+    for full traffic serving without increasing the serving cost, which improves user active days by 0.3\% and total in-app usage duration by 1.08\%.
+
+### R00674 | 2025 | Unpublished | Lang: n/a
+TI: GASPnet: Global Agreement to Synchronize Phases
+AB: In recent years, Transformer architectures have revolutionized most fields of artificial intelligence, relying on an attentional mechanism based
+    on the agreement between keys and queries to select and route information in the network. In previous work, we introduced a novel, brain-inspired
+    architecture that leverages a similar implementation to achieve a global 'routing by agreement' mechanism. Such a system modulates the network's
+    activity by matching each neuron's key with a single global query, pooled across the entire network. Acting as a global attentional system, this
+    mechanism improves noise robustness over baseline levels but is insufficient for multi-classification tasks. Here, we improve on this work by
+    proposing a novel mechanism that combines aspects of the Transformer attentional operations with a compelling neuroscience theory, namely, binding
+    by synchrony. This theory proposes that the brain binds together features by synchronizing the temporal activity of neurons encoding those
+    features. This allows the binding of features from the same object while efficiently disentangling those from distinct objects. We drew
+    inspiration from this theory and incorporated angular phases into all layers of a convolutional network. After achieving phase alignment via
+    Kuramoto dynamics, we use this approach to enhance operations between neurons with similar phases and suppresses those with opposite phases. We
+    test the benefits of this mechanism on two datasets: one composed of pairs of digits and one composed of a combination of an MNIST item
+    superimposed on a CIFAR-10 image. Our results reveal better accuracy than CNN networks, proving more robust to noise and with better
+    generalization abilities. Overall, we propose a novel mechanism that addresses the visual binding problem in neural networks by leveraging the
+    synergy between neuroscience and machine learning.
+
+### R00675 | 2025 | Unpublished | Lang: n/a
+TI: Adapt, But Don't Forget: Fine-Tuning and Contrastive Routing for Lane Detection under Distribution Shift
+AB: Lane detection models are often evaluated in a closed-world setting, where training and testing occur on the same dataset. We observe that, even
+    within the same domain, cross-dataset distribution shifts can cause severe catastrophic forgetting during fine-tuning. To address this, we first
+    train a base model on a source distribution and then adapt it to each new target distribution by creating separate branches, fine-tuning only
+    selected components while keeping the original source branch fixed. Based on a component-wise analysis, we identify effective fine-tuning
+    strategies for target distributions that enable parameter-efficient adaptation. At inference time, we propose using a supervised contrastive
+    learning model to identify the input distribution and dynamically route it to the corresponding branch. Our framework achieves near-optimal
+    F1-scores while using significantly fewer parameters than training separate models for each distribution.
+
+### R00676 | 2025 | Unpublished | Lang: n/a
+TI: ResCap-DBP: A Lightweight Residual-Capsule Network for Accurate DNA-Binding Protein Prediction Using Global ProteinBERT Embeddings
+AB: DNA-binding proteins (DBPs) are integral to gene regulation and cellular processes, making their accurate identification essential for
+    understanding biological functions and disease mechanisms. Experimental methods for DBP identification are time-consuming and costly, driving the
+    need for efficient computational prediction techniques. In this study, we propose a novel deep learning framework, ResCap-DBP, that combines a
+    residual learning-based encoder with a one-dimensional Capsule Network (1D-CapsNet) to predict DBPs directly from raw protein sequences. Our
+    architecture incorporates dilated convolutions within residual blocks to mitigate vanishing gradient issues and extract rich sequence features,
+    while capsule layers with dynamic routing capture hierarchical and spatial relationships within the learned feature space. We conducted
+    comprehensive ablation studies comparing global and local embeddings from ProteinBERT and conventional one-hot encoding. Results show that
+    ProteinBERT embeddings substantially outperform other representations on large datasets. Although one-hot encoding showed marginal advantages on
+    smaller datasets, such as PDB186, it struggled to scale effectively. Extensive evaluations on four pairs of publicly available benchmark datasets
+    demonstrate that our model consistently outperforms current state-of-the-art methods. It achieved AUC scores of 98.0% and 89.5% on
+    PDB14189andPDB1075, respectively. On independent test sets PDB2272 and PDB186, the model attained top AUCs of 83.2% and 83.3%, while maintaining
+    competitive performance on larger datasets such as PDB20000. Notably, the model maintains a well balanced sensitivity and specificity across
+    datasets. These results demonstrate the efficacy and generalizability of integrating global protein representations with advanced deep learning
+    architectures for reliable and scalable DBP prediction in diverse genomic contexts.
+
+### R00677 | 2025 | Unpublished | Lang: n/a
+TI: DynaSwarm: Dynamically Graph Structure Selection for LLM-based Multi-agent System
+AB: Current multi-agent systems (MAS) frameworks often rely on manually designed and static collaboration graph structures, limiting adaptability and
+    performance. To address these limitations, we propose DynaSwarm, a dynamic framework that enhances LLM-based MAS through two key innovations: (1)
+    an actor-critic reinforcement learning (A2C) mechanism to optimize graph structures with improved stability over prior RL methods, and (2) a
+    dynamic graph selector that adaptively chooses the optimal graph structure for each input sample via parameter-efficient LLM fine-tuning.
+    DynaSwarm eliminates the need for rigid, one-fits-all graph architectures, instead leveraging sample-specific idiosyncrasies to dynamically route
+    queries through specialized agent networks. (c) We propose to fine-tune the demonstration retriever to fully exploit the power of in-context
+    learning (ICL). Extensive experiments on question answering, mathematical reasoning, and coding tasks demonstrate that DynaSwarm consistently
+    outperforms state-of-the-art single-agent and MAS baselines across multiple LLM backbones. Our findings highlight the importance of sample-aware
+    structural flexibility in LLM MAS designs.
+
+### R00678 | 2025 | Unpublished | Lang: n/a
+TI: Shape Distribution Matters: Shape-Specific Mixture-of-Experts for Amodal Segmentation Under Diverse Occlusions
+AB: Amodal segmentation aims to predict complete object masks covering both visible and occluded regions, serving as a critical foundation for robust
+    multimedia scene understanding and interactive media editing. This task poses significant challenges in complex visual media due to severe
+    occlusions and extreme shape variation, ranging from rigid furniture to highly deformable clothing. Existing one-size-fits-all approaches struggle
+    to reason about diverse amodal shapes in multimedia content due to limited representation capacity. While a mixture-of-experts framework is a
+    natural solution, naively applying it without considering the underlying shape distribution leads to mismatched routing and redundant experts. To
+    address these issues, we introduce ShapeMoE, a shape-specific sparse mixture-of-experts framework designed for complex visual scene parsing. The
+    key idea is to learn a latent shape distribution space and dynamically route each object to a lightweight expert tailored to its geometric
+    characteristics. Specifically, ShapeMoE encodes each object into a compact Gaussian embedding that captures key shape features. A Shape-Aware
+    Sparse Router then maps the object to the most suitable expert, enabling precise shape-aware routing. Each expert is lightweight and specializes
+    in recovering occluded regions for specific shape patterns. ShapeMoE is designed for shape-specific expert specialization while maintaining
+    computational efficiency. Extensive experiments on three challenging benchmarks demonstrate that ShapeMoE consistently outperforms
+    state-of-the-art methods. Beyond advancing fundamental visual reasoning, ShapeMoE provides a robust and efficient visual prior for downstream
+    multimedia applications, particularly in occlusion-heavy immersive environments.
+
+### R00679 | 2025 | Unpublished | Lang: n/a
+TI: TimeExpert: An Expert-Guided Video LLM for Video Temporal Grounding
+AB: Video Temporal Grounding (VTG) aims to precisely identify video event segments in response to textual queries. The outputs of VTG tasks manifest
+    as sequences of events, each defined by precise timestamps, saliency scores, and textual descriptions. Despite recent advances, a fundamental
+    limitation persists in existing Video Large Language Models (Video-LLMs): they process all task tokens through identical and static pathways,
+    failing to recognize that temporal localization, saliency assessment, and textual generation represent fundamentally distinct tasks requiring
+    specialized processing. To address this, we introduce TimeExpert, a Mixture-of-Experts (MoE)-based Video-LLM that effectively decomposes VTG tasks
+    by dynamically routing task-specific tokens (e.g., timestamps, saliency scores) to specialized experts, with increased computational efficiency.
+    Our design choices enable precise handling of each subtask, leading to improved event modeling across diverse VTG applications. Extensive
+    experiments demonstrate that TimeExpert consistently achieves state-of-the-art performance on various VTG tasks such as Dense Video Captioning,
+    Moment Retrieval, and Video Highlight Detection.
+
+### R00680 | 2025 | Unpublished | Lang: n/a
+TI: Modular Transformer Architecture for Precision Agriculture Imaging
+AB: This paper addresses the critical need for efficient and accurate weed segmentation from drone video in precision agriculture. A quality-aware
+    modular deep-learning framework is proposed that addresses common image degradation by analyzing quality conditions-such as blur and noise-and
+    routing inputs through specialized pre-processing and transformer models optimized for each degradation type. The system first analyzes drone
+    images for noise and blur using Mean Absolute Deviation and the Laplacian. Data is then dynamically routed to one of three vision transformer
+    models: a baseline for clean images, a modified transformer with Fisher Vector encoding for noise reduction, or another with an unrolled
+    Lucy-Richardson decoder to correct blur. This novel routing strategy allows the system to outperform existing CNN-based methods in both
+    segmentation quality and computational efficiency, demonstrating a significant advancement in deep-learning applications for agriculture.
+
+### R00681 | 2025 | Unpublished | Lang: n/a
+TI: Parameter-Efficient Routed Fine-Tuning: Mixture-of-Experts Demands Mixture of Adaptation Modules
+AB: Mixture-of-Experts (MoE) benefits from a dynamic routing mechanism among their specialized experts, which existing Parameter- Efficient
+    Fine-Tuning (PEFT) strategies fail to leverage. This motivates us to investigate whether adaptation modules themselves should incorporate routing
+    mechanisms to align with MoE's multi-expert architecture. We analyze dynamics of core components when applying PEFT to MoE language models and
+    examine how different routing strategies affect adaptation effectiveness. Extensive experiments adapting OLMoE-1B-7B and Mixtral-8x7B on various
+    commonsense and math reasoning tasks validate the performance and efficiency of our routed approach. We identify the optimal configurations for
+    different scenarios and provide empirical analyses with practical insights to facilitate better PEFT and MoE applications.
+
+### R00682 | 2025 | Unpublished | Lang: n/a
+TI: Investigation on deep learning-based galaxy image translation models
+AB: Galaxy image translation is an important application in galaxy physics and cosmology. With deep learning-based generative models, image
+    translation has been performed for image generation, data quality enhancement, information extraction, and generalized for other tasks such as
+    deblending and anomaly detection. However, most endeavors on image translation primarily focus on the pixel-level and morphology-level statistics
+    of galaxy images. There is a lack of discussion on the preservation of complex high-order galaxy physical information, which would be more
+    challenging but crucial for studies that rely on high-fidelity image translation. Therefore, we investigated the effectiveness of generative
+    models in preserving high-order physical information (represented by spectroscopic redshift) along with pixel-level and morphology-level
+    information. We tested four representative models, i.e. a Swin Transformer, an SRGAN, a capsule network, and a diffusion model, using the SDSS and
+    CFHTLS galaxy images. We found that these models show different levels of incapabilities in retaining redshift information, even if the global
+    structures of galaxies and morphology-level statistics can be roughly reproduced. In particular, the cross-band peak fluxes of galaxies were found
+    to contain meaningful redshift information, whereas they are subject to noticeable uncertainties in the translation of images, which may
+    substantially be due to the nature of many-to-many mapping. Nonetheless, imperfect translated images may still contain a considerable amount of
+    information and thus hold promise for downstream applications for which high image fidelity is not strongly required. Our work can facilitate
+    further research on how complex physical information is manifested on galaxy images, and it provides implications on the development of image
+    translation models for scientific use.
+
+### R00683 | 2025 | Unpublished | Lang: n/a
+TI: Continual Learning for VLMs: A Survey and Taxonomy Beyond Forgetting
+AB: Vision-language models (VLMs), spanning predictive architectures to generative Multimodal Large Language Models (MLLMs), have revolutionized
+    artificial intelligence through powerful cross-modal alignment and zero-shot generalization. However, enabling them to learn continually from
+    non-stationary data remains a major challenge, as their cross-modal alignment and generalization capabilities are particularly vulnerable to
+    catastrophic forgetting. Unlike traditional unimodal continual learning (CL), VLMs face unique challenges such as cross-modal feature drift,
+    parameter interference due to shared architectures, and zero-shot capability erosion. Furthermore, generative MLLMs exhibit a unique "alignment
+    tax," where catastrophic forgetting manifests not merely as factual amnesia, but as a systemic collapse of deep Chain-of-Thought (CoT) reasoning.
+    This survey presents the first comprehensive diagnostic review bridging continual learning across predictive VLMs and generative MLLMs. We
+    systematically deconstruct the aforementioned failure modes and propose a challenge-driven taxonomy comprising four core paradigms: (1)
+    Multi-Modal Replay Strategies addressing explicit and implicit memory drift; (2) Cross-Modal Regularization enforcing topological and geometric
+    alignment; (3) Parameter-Efficient Adaptation utilizing dynamic routing and subspace projections; and the emerging (4) Model Fusion and Decoupling
+    paradigms. We critically analyze the evolution of evaluation protocols, highlighting the essential shift toward dual-track benchmarks (Domain vs.
+    Ability CL). Finally, we chart a roadmap for future research, emphasizing compositional zero-shot learning, embodied AI with sensor fusion, and
+    autonomous agentic ecosystems. All resources are available at:
+    https://github.com/YuyangSunshine/Awesome-Continual-learning-of-Vision-Language-Models
+
+### R00684 | 2025 | Unpublished | Lang: n/a
+TI: From Isolation to Alignment: Unified LoRA for Efficient Multi-Task Learning
+AB: Parameter-Efficient Fine-Tuning (PEFT) is essential for adapting Large Language Models (LLMs) to multi-task scenarios. A prevailing trend in this
+    field involves complex LoRA variants with multiple adapters or heads, which rely on the premise that architectural isolation of task-specific
+    knowledge is necessary. However, this design often introduces dynamic routing, preventing weight merging and causing significant inference
+    latency. In this work, we present a direct challenge to this paradigm. We first reveal a paradox where a simplified, router-free multi-head model
+    with high inter-head redundancy outperforms complex, diversity-driven baselines. Furthermore, we demonstrate that a unified, single-adapter LoRA
+    with increased rank achieves highly competitive performance, questioning the necessity of multi-component structures. Based on these findings, we
+    propose Align-LoRA, a unified and efficient framework that shifts the focus from architectural isolation to representation alignment. Align-LoRA
+    incorporates an explicit alignment loss to encourage the learning of task-shared representations within a shared latent space. Crucially, our
+    method maintains the standard LoRA architecture, ensuring zero inference latency via weight merging. Theoretical analysis and extensive
+    experiments confirm that Align-LoRA significantly surpasses prevailing approaches, establishing a simpler, more effective, and production-friendly
+    paradigm for multi-task PEFT. The code is available at https://github.com/jinda-liu/Align-LoRA.
+
+### R00685 | 2025 | Unpublished | Lang: n/a
+TI: Towards Unified Image Deblurring using a Mixture-of-Experts Decoder
+AB: Image deblurring, removing blurring artifacts from images, is a fundamental task in computational photography and low-level computer vision.
+    Existing approaches focus on specialized solutions tailored to particular blur types, thus, these solutions lack generalization. This limitation
+    in current methods implies requiring multiple models to cover several blur types, which is not practical in many real scenarios. In this paper, we
+    introduce the first all-in-one deblurring method capable of efficiently restoring images affected by diverse blur degradations, including global
+    motion, local motion, blur in low-light conditions, and defocus blur. We propose a mixture-of-experts (MoE) decoding module, which dynamically
+    routes image features based on the recognized blur degradation, enabling precise and efficient restoration in an end-to-end manner. Our unified
+    approach not only achieves performance comparable to dedicated task-specific models, but also shows promising generalization to unseen blur
+    scenarios, particularly when leveraging appropriate expert selection. Code available at https://github.com/cidautai/DeMoE.
+
+### R00686 | 2025 | Unpublished | Lang: n/a
+TI: LLM-empowered Dynamic Prompt Routing for Vision-Language Models Tuning under Long-Tailed Distributions
+AB: Pre-trained vision-language models (VLMs), such as CLIP, have demonstrated impressive capability in visual tasks, but their fine-tuning often
+    suffers from bias in class-imbalanced scene. Recent works have introduced large language models (LLMs) to enhance VLM fine-tuning with
+    supplementing semantic information. However, they often overlook inherent class imbalance in VLMs' pre-training, which may lead to bias
+    accumulation in downstream tasks. To address this problem, this paper proposes a Multi-dimensional Dynamic Prompt Routing (MDPR) framework. MDPR
+    constructs a comprehensive knowledge base for classes, spanning five visual-semantic dimensions. During fine-tuning, the dynamic routing mechanism
+    aligns global visual classes, retrieves optimal prompts, and balances fine-grained semantics, yielding stable predictions through logits fusion.
+    Extensive experiments on long-tailed benchmarks, including CIFAR-LT, ImageNet-LT, and Places-LT, demonstrate that MDPR achieves comparable results
+    with current SOTA methods. Ablation studies further confirm the effectiveness of our semantic library for tail classes, and show that our dynamic
+    routing incurs minimal computational overhead, making MDPR a flexible and efficient enhancement for VLM fine-tuning under data imbalance.
+
+### R00687 | 2025 | Unpublished | Lang: n/a
+TI: MSPCaps: A Multi-Scale Patchify Capsule Network with Cross-Agreement Routing for Visual Recognition
+AB: Capsule Network (CapsNet) has demonstrated significant potential in visual recognition by capturing spatial relationships and part-whole
+    hierarchies for learning equivariant feature representations. However, existing CapsNet and variants often rely on a single high-level feature
+    map, overlooking the rich complementary information from multi-scale features. Furthermore, conventional feature fusion strategies (e.g., addition
+    and concatenation) struggle to reconcile multi-scale feature discrepancies, leading to suboptimal classification performance. To address these
+    limitations, we propose the Multi-Scale Patchify Capsule Network (MSPCaps), a novel architecture that integrates multi-scale feature learning and
+    efficient capsule routing. Specifically, MSPCaps consists of three key components: a Multi-Scale ResNet Backbone (MSRB), a Patchify Capsule Layer
+    (PatchifyCaps), and Cross-Agreement Routing (CAR) blocks. First, the MSRB extracts diverse multi-scale feature representations from input images,
+    preserving both fine-grained details and global contextual information. Second, the PatchifyCaps partitions these multi-scale features into
+    primary capsules using a uniform patch size, equipping the model with the ability to learn from diverse receptive fields. Finally, the CAR block
+    adaptively routes the multi-scale capsules by identifying cross-scale prediction pairs with maximum agreement. Unlike the simple concatenation of
+    multiple self-routing blocks, CAR ensures that only the most coherent capsules contribute to the final voting. Our proposed MSPCaps achieves
+    remarkable scalability and superior robustness, consistently surpassing multiple baseline methods in terms of classification accuracy, with
+    configurations ranging from a highly efficient Tiny model (344.3K parameters) to a powerful Large model (10.9M parameters), highlighting its
+    potential in advancing feature representation learning.
+
+### R00688 | 2025 | Unpublished | Lang: n/a
+TI: Dynamic rerouting and interruption resilience of quantum communication via single-photon-based resynchronization
+AB: We present a resynchronization method for quantum key distribution (QKD) systems that enables rapid and reliable recovery from interruptions of
+    the quantum channel and changes of its optical path length. By periodically transmitting short fixed pulse patterns over the quantum channel, our
+    approach achieves swift clock offset recovery, typically within a few hundred milliseconds. We implemented this method in our time-bin-phase BB84
+    QKD system, demonstrating successful resynchronization after multi-minute channel interruptions and fiber length changes exceeding 100 km. The
+    method can be retrofitted to existing systems via a software upgrade and without hardware changes, allowing for broad applicability. In total, the
+    resynchronization method significantly enhances QKD system resilience and allows for reliable operation in challenging environments such as
+    dynamically routed optical networks, i.e., software-defined networks, and free-space optical links with mobile nodes.
+
+### R00689 | 2025 | Unpublished | Lang: n/a
+TI: Learned Rate Control for Frame-Level Adaptive Neural Video Compression via Dynamic Neural Network
+AB: Neural Video Compression (NVC) has achieved remarkable performance in recent years. However, precise rate control remains a challenge due to the
+    inherent limitations of learning-based codecs. To solve this issue, we propose a dynamic video compression framework designed for variable bitrate
+    scenarios. First, to achieve variable bitrate implementation, we propose the Dynamic-Route Autoencoder with variable coding routes, each occupying
+    partial computational complexity of the whole network and navigating to a distinct RD trade-off. Second, to approach the target bitrate, the Rate
+    Control Agent estimates the bitrate of each route and adjusts the coding route of DRA at run time. To encompass a broad spectrum of variable
+    bitrates while preserving overall RD performance, we employ the Joint-Routes Optimization strategy, achieving collaborative training of various
+    routes. Extensive experiments on the HEVC and UVG datasets show that the proposed method achieves an average BD-Rate reduction of 14.8% and
+    BD-PSNR gain of 0.47dB over state-of-the-art methods while maintaining an average bitrate error of 1.66%, achieving Rate-Distortion-Complexity
+    Optimization (RDCO) for various bitrate and bitrate-constrained applications. Our code is available at
+    https://git.openi.org.cn/OpenAICoding/DynamicDVC.
+
+### R00690 | 2025 | Unpublished | Lang: n/a
+TI: Re-Representation in Sentential Relation Extraction with Sequence Routing Algorithm
+AB: Sentential relation extraction (RE) is an important task in natural language processing (NLP). In this paper we propose to do sentential RE with
+    dynamic routing in capsules. We first show that the proposed approach outperform state of the art on common sentential relation extraction
+    datasets Tacred, Tacredrev, Retacred, and Conll04. We then investigate potential reasons for its good performance on the mentioned datasets, and
+    yet low performance on another similar, yet larger sentential RE dataset, Wikidata. As such, we identify noise in Wikidata labels as one of the
+    reasons that can hinder performance. Additionally, we show associativity of better performance with better re-representation, a term from
+    neuroscience referred to change of representation in human brain to improve the match at comparison time. As example, in the given analogous terms
+    King:Queen::Man:Woman, at comparison time, and as a result of re-representation, the similarity between related head terms (King,Man), and tail
+    terms (Queen,Woman) increases. As such, our observation show that our proposed model can do re-representation better than the vanilla model
+    compared with. To that end, beside noise in the labels of the distantly supervised RE datasets, we propose re-representation as a challenge in
+    sentential RE.
+
+### R00691 | 2025 | Unpublished | Lang: n/a
+TI: DrDiff: Dynamic Routing Diffusion with Hierarchical Attention for Breaking the Efficiency-Quality Trade-off
+AB: This paper introduces DrDiff, a novel framework for long-text generation that overcomes the efficiency-quality trade-off through three core
+    technologies. First, we design a dynamic expert scheduling mechanism that intelligently allocates computational resources during the diffusion
+    process based on text complexity, enabling more efficient handling of text generation tasks of varying difficulty. Second, we introduce a
+    Hierarchical Sparse Attention (HSA) mechanism that adaptively adjusts attention patterns according to a variety of input lengths, reducing
+    computational complexity from O($n^2$) to O($n$) while maintaining model performance. Finally, we propose a soft absorption guidance optimization
+    strategy that combines with DPM-solver++ to reduce diffusion steps, significantly improving generation speed. Comprehensive experiments on various
+    long-text generation benchmarks demonstrate the superiority of our DrDiff over the existing SOTA methods.
+
+### R00692 | 2025 | Unpublished | Lang: n/a
+TI: Multi-Scale Deep Learning for Colon Histopathology: A Hybrid Graph-Transformer Approach
+AB: Colon cancer also known as Colorectal cancer, is one of the most malignant types of cancer worldwide. Early-stage detection of colon cancer is
+    highly crucial to prevent its deterioration. This research presents a hybrid multi-scale deep learning architecture that synergizes capsule
+    networks, graph attention mechanisms, transformer modules, and residual learning to advance colon cancer classification on the Lung and Colon
+    Cancer Histopathological Image Dataset (LC25000) dataset. The proposed model in this paper utilizes the HG-TNet model that introduces a hybrid
+    architecture that joins strength points in transformers and convolutional neural networks to capture multi-scale features in histopathological
+    images. Mainly, a transformer branch extracts global contextual bonds by partitioning the image into patches by convolution-based patch embedding
+    and then processing these patches through a transformer encoder. Analogously, a dedicated CNN branch captures fine-grained, local details through
+    successive Incorporation these diverse features, combined with a self-supervised rotation prediction objective, produce a robust diagnostic
+    representation that surpasses standard architectures in performance. Results show better performance not only in accuracy or loss function but
+    also in these algorithms by utilizing capsule networks to preserve spatial orders and realize how each element individually combines and forms
+    whole structures.
+
+### R00693 | 2025 | Unpublished | Lang: n/a
+TI: FastCaps: A Design Methodology for Accelerating Capsule Network on Field Programmable Gate Arrays
+AB: Capsule Network (CapsNet) has shown significant improvement in understanding the variation in images along with better generalization ability
+    compared to traditional Convolutional Neural Network (CNN). CapsNet preserves spatial relationship among extracted features and apply dynamic
+    routing to efficiently learn the internal connections between capsules. However, due to the capsule structure and the complexity of the routing
+    mechanism, it is non-trivial to accelerate CapsNet performance in its original form on Field Programmable Gate Array (FPGA). Most of the existing
+    works on CapsNet have achieved limited acceleration as they implement only the dynamic routing algorithm on FPGA, while considering all the
+    processing steps synergistically is important for real-world applications of Capsule Networks. Towards this, we propose a novel two-step approach
+    that deploys a full-fledged CapsNet on FPGA. First, we prune the network using a novel Look-Ahead Kernel Pruning (LAKP) methodology that uses the
+    sum of look-ahead scores of the model parameters. Next, we simplify the nonlinear operations, reorder loops, and parallelize operations of the
+    routing algorithm to reduce CapsNet hardware complexity. To the best of our knowledge, this is the first work accelerating a full-fledged CapsNet
+    on FPGA. Experimental results on the MNIST and F-MNIST datasets (typical in Capsule Network community) show that the proposed LAKP approach
+    achieves an effective compression rate of 99.26% and 98.84%, and achieves a throughput of 82 FPS and 48 FPS on Xilinx PYNQ-Z1 FPGA, respectively.
+    Furthermore, reducing the hardware complexity of the routing algorithm increases the throughput to 1351 FPS and 934 FPS respectively. As
+    corroborated by our results, this work enables highly performance-efficient deployment of CapsNets on low-cost FPGA that are popular in modern
+    edge devices.
+
+### R00694 | 2025 | Unpublished | Lang: n/a
+TI: CapsBeam: Accelerating Capsule Network based Beamformer for Ultrasound Non-Steered Plane Wave Imaging on Field Programmable Gate Array
+AB: In recent years, there has been a growing trend in accelerating computationally complex non-real-time beamforming algorithms in ultrasound imaging
+    using deep learning models. However, due to the large size and complexity these state-of-the-art deep learning techniques poses significant
+    challenges when deploying on resource-constrained edge devices. In this work, we propose a novel capsule network based beamformer called CapsBeam,
+    designed to operate on raw radio-frequency data and provide an envelope of beamformed data through non-steered plane wave insonification.
+    Experiments on in-vivo data, CapsBeam reduced artifacts compared to the standard Delay-and-Sum (DAS) beamforming. For in-vitro data, CapsBeam
+    demonstrated a 32.31% increase in contrast, along with gains of 16.54% and 6.7% in axial and lateral resolution compared to the DAS. Similarly,
+    in-silico data showed a 26% enhancement in contrast, along with improvements of 13.6% and 21.5% in axial and lateral resolution, respectively,
+    compared to the DAS. To reduce the parameter redundancy and enhance the computational efficiency, we pruned the model using our multi-layer
+    LookAhead Kernel Pruning (LAKP-ML) methodology, achieving a compression ratio of 85% without affecting the image quality. Additionally, the
+    hardware complexity of the proposed model is reduced by applying quantization, simplification of non-linear operations, and parallelizing
+    operations. Finally, we proposed a specialized accelerator architecture for the pruned and optimized CapsBeam model, implemented on a Xilinx ZU7EV
+    FPGA. The proposed accelerator achieved a throughput of 30 GOPS for the convolution operation and 17.4 GOPS for the dynamic routing operation.
+
+### R00695 | 2025 | Unpublished | Lang: n/a
+TI: Dynamic Adaptive Shared Experts with Grouped Multi-Head Attention Mixture of Experts
+AB: Transformer models based on the Mixture of Experts (MoE) architecture have made significant progress in long-sequence modeling, but existing
+    models still have shortcomings in computational efficiency and the ability to capture long-range dependencies, especially in terms of the dynamic
+    adaptability of expert resource allocation. In this paper, we propose a Dynamic Adaptive Shared Expert and Grouped Multi-Head Attention Hybrid
+    Model (DASG-MoE) to enhance long-sequence modeling capabilities by integrating three modules. First, we employ the Grouped Multi-Head Attention
+    (GMHA) mechanism to effectively reduce the computational complexity of long sequences. By parallel processing through sequence grouping, local
+    sliding window attention, and feature aggregation, we address long-range dependency issues and the model's lack of generalization for local
+    information. Second, we design a Dual-Scale Shared Expert Structure (DSSE), where shallow experts use lightweight computations to quickly respond
+    to low-dimensional features, while deep experts process high-dimensional complex semantics through pre-training transfer and post-training
+    optimization, achieving a dynamic balance between efficiency and accuracy. Third, we propose a hierarchical Adaptive Dynamic Routing (ADR)
+    mechanism that dynamically selects expert levels based on feature complexity and task requirements, and optimizes resource allocation through a
+    local expert activation strategy. Experiments on multiple long-sequence benchmark datasets demonstrate that our DASG-MoE model outperforms
+    state-of-the-art models.
+
+### R00696 | 2025 | Unpublished | Lang: n/a
+TI: Topology-Aware Graph Reinforcement Learning for Dynamic Routing in Cloud Networks
+AB: This paper proposes a topology-aware graph reinforcement learning approach to address the routing policy optimization problem in cloud server
+    environments. The method builds a unified framework for state representation and structural evolution by integrating a Structure-Aware State
+    Encoding (SASE) module and a Policy-Adaptive Graph Update (PAGU) mechanism. It aims to tackle the challenges of decision instability and
+    insufficient structural awareness under dynamic topologies. The SASE module models node states through multi-layer graph convolution and
+    structural positional embeddings, capturing high-order dependencies in the communication topology and enhancing the expressiveness of state
+    representations. The PAGU module adjusts the graph structure based on policy behavior shifts and reward feedback, enabling adaptive structural
+    updates in dynamic environments. Experiments are conducted on the real-world GEANT topology dataset, where the model is systematically evaluated
+    against several representative baselines in terms of throughput, latency control, and link balance. Additional experiments, including
+    hyperparameter sensitivity, graph sparsity perturbation, and node feature dimensionality variation, further explore the impact of structure
+    modeling and graph updates on model stability and decision quality. Results show that the proposed method outperforms existing graph reinforcement
+    learning models across multiple performance metrics, achieving efficient and robust routing in dynamic and complex cloud networks.
+
+### R00697 | 2025 | Unpublished | Lang: n/a
+TI: Modeling shopper interest broadness with entropy-driven dialogue policy in the context of arbitrarily large product catalogs
+AB: Conversational recommender systems promise rich interactions for e-commerce, but balancing exploration (clarifying user needs) and exploitation
+    (making recommendations) remains challenging, especially when deploying large language models (LLMs) with vast product catalogs. We address this
+    challenge by modeling the breadth of user interest via the entropy of retrieval score distributions. Our method uses a neural retriever to fetch
+    relevant items for a user query and computes the entropy of the re-ranked scores to dynamically route the dialogue policy: low-entropy (specific)
+    queries trigger direct recommendations, whereas high-entropy (ambiguous) queries prompt exploratory questions. This simple yet effective strategy
+    allows an LLM-driven agent to remain aware of an arbitrarily large catalog in real-time without bloating its context window.
+
+### R00698 | 2025 | Unpublished | Lang: n/a
+TI: Towards Generalized Routing: Model and Agent Orchestration for Adaptive and Efficient Inference
+AB: The rapid advancement of large language models (LLMs) and domain-specific AI agents has greatly expanded the ecosystem of AI-powered services.
+    User queries, however, are highly diverse and often span multiple domains and task types, resulting in a complex and heterogeneous landscape. This
+    diversity presents a fundamental routing challenge: how to accurately direct each query to an appropriate execution unit while optimizing both
+    performance and efficiency. To address this, we propose MoMA (Mixture of Models and Agents), a generalized routing framework that integrates both
+    LLM and agent-based routing. Built upon a deep understanding of model and agent capabilities, MoMA effectively handles diverse queries through
+    precise intent recognition and adaptive routing strategies, achieving an optimal balance between efficiency and cost. Specifically, we construct a
+    detailed training dataset to profile the capabilities of various LLMs under different routing model structures, identifying the most suitable
+    tasks for each LLM. During inference, queries are dynamically routed to the LLM with the best cost-performance efficiency. We also introduce an
+    efficient agent selection strategy based on a context-aware state machine and dynamic masking. Experimental results demonstrate that the MoMA
+    router offers superior cost-efficiency and scalability compared to existing approaches.
+
+### R00699 | 2025 | Unpublished | Lang: n/a
+TI: MoSE: Unveiling Structural Patterns in Graphs via Mixture of Subgraph Experts
+AB: While graph neural networks (GNNs) have achieved great success in learning from graph-structured data, their reliance on local, pairwise message
+    passing restricts their ability to capture complex, high-order subgraph patterns. leading to insufficient structural expressiveness. Recent
+    efforts have attempted to enhance structural expressiveness by integrating random walk kernels into GNNs. However, these methods are inherently
+    designed for graph-level tasks, which limits their applicability to other downstream tasks such as node classification. Moreover, their fixed
+    kernel configurations hinder the model's flexibility in capturing diverse subgraph structures. To address these limitations, this paper proposes a
+    novel Mixture of Subgraph Experts (MoSE) framework for flexible and expressive subgraph-based representation learning across diverse graph tasks.
+    Specifically, MoSE extracts informative subgraphs via anonymous walks and dynamically routes them to specialized experts based on structural
+    semantics, enabling the model to capture diverse subgraph patterns with improved flexibility and interpretability. We further provide a
+    theoretical analysis of MoSE's expressivity within the Subgraph Weisfeiler-Lehman (SWL) Test, proving that it is more powerful than SWL. Extensive
+    experiments, together with visualizations of learned subgraph experts, demonstrate that MoSE not only outperforms competitive baselines but also
+    provides interpretable insights into structural patterns learned by the model.
+
+### R00700 | 2025 | Unpublished | Lang: n/a
+TI: HD-MoE: Hybrid and Dynamic Parallelism for Mixture-of-Expert LLMs with 3D Near-Memory Processing
+AB: Large Language Models (LLMs) with Mixture-of-Expert (MoE) architectures achieve superior model performance with reduced computation costs, but at
+    the cost of high memory capacity and bandwidth requirements. Near-Memory Processing (NMP) accelerators that stack memory directly on the compute
+    through hybrid bonding have demonstrated high bandwidth with high energy efficiency, becoming a promising architecture for MoE models. However, as
+    NMP accelerators comprise distributed memory and computation, how to map the MoE computation directly determines the LLM inference efficiency.
+    Existing parallel mapping strategies, including Tensor Parallelism (TP) and Expert Parallelism (EP), suffer from either high communication costs
+    or unbalanced computation utilization, leading to inferior efficiency. The dynamic routing mechanism of MoE LLMs further aggravates the efficiency
+    challenges. Therefore, in this paper, we propose HD-MoE to automatically optimize the MoE parallel computation across an NMP accelerator. HD-MoE
+    features an offline automatic hybrid parallel mapping algorithm and an online dynamic scheduling strategy to reduce the communication costs while
+    maximizing the computation utilization. With extensive experimental results, we demonstrate that HD-MoE achieves a speedup ranging from 1.1x to
+    1.8x over TP, 1.1x to 1.5x over EP, and 1.0x to 1.4x over the baseline Hybrid TP-EP with Compute-Balanced parallelism strategies.
+
+=== END OF BATCH b014 (50 records) ===

@@ -1,0 +1,665 @@
+BATCH b015 -- 50 records: R00701 .. R00750
+
+### R00701 | 2025 | Unpublished | Lang: n/a
+TI: HetaRAG: Hybrid Deep Retrieval-Augmented Generation across Heterogeneous Data Stores
+AB: Retrieval-augmented generation (RAG) has become a dominant paradigm for mitigating knowledge hallucination and staleness in large language models
+    (LLMs) while preserving data security. By retrieving relevant evidence from private, domain-specific corpora and injecting it into carefully
+    engineered prompts, RAG delivers trustworthy responses without the prohibitive cost of fine-tuning. Traditional retrieval-augmented generation
+    (RAG) systems are text-only and often rely on a single storage backend, most commonly a vector database. In practice, this monolithic design
+    suffers from unavoidable trade-offs: vector search captures semantic similarity yet loses global context; knowledge graphs excel at relational
+    precision but struggle with recall; full-text indexes are fast and exact yet semantically blind; and relational engines such as MySQL provide
+    strong transactional guarantees but no semantic understanding. We argue that these heterogeneous retrieval paradigms are complementary, and
+    propose a principled fusion scheme to orchestrate them synergistically, mitigating the weaknesses of any single modality. In this work we
+    introduce HetaRAG, a hybrid, deep-retrieval augmented generation framework that orchestrates cross-modal evidence from heterogeneous data stores.
+    We plan to design a system that unifies vector indices, knowledge graphs, full-text engines, and structured databases into a single retrieval
+    plane, dynamically routing and fusing evidence to maximize recall, precision, and contextual fidelity. To achieve this design goal, we carried out
+    preliminary explorations and constructed an initial RAG pipeline; this technical report provides a brief overview. The partial code is available
+    at https://github.com/KnowledgeXLab/HetaRAG.
+
+### R00702 | 2025 | Unpublished | Lang: n/a
+TI: Service Function Chaining Architecture for Multi-hop Split Inference and Learning
+AB: Service Function Chaining (SFC) is a networking technique that ensures traffic traverses a predefined sequence of service functions, realizing
+    arbitrary network services through dynamic and efficient communication paths. Inspired by this concept, we propose an SFC-based architecture for
+    Multi-hop Split Inference (MSI), where split sub-models are interpreted as service functions and their composition forms a service chain
+    representing the global model. By leveraging SFC, the proposed architecture dynamically establishes communication paths for split sub-models,
+    ensuring efficient and adaptive execution. Furthermore, we extend this architecture to Multi-hop Split Learning (MSL) by applying SFC to the
+    bidirectional communication required for training tasks. To realize the proposed architecture, we design Neural Service Functions (NSFs) to
+    execute split sub-models as transparent TCP proxies and integrate them with Segment Routing over IPv6 (SRv6) and the extended Berkeley Packet
+    Filter (eBPF)-based SFC proxy. This integration ensures efficient ML processing over dynamic routing while maintaining compatibility with existing
+    applications. Evaluation results demonstrate that (1) the proposed architecture is feasible for both MSI and MSL; (2) it is particularly suitable
+    for real-time inference in MSI scenarios with small mini-batch sizes; (3) it supports dynamic path reconfiguration, enabling adaptive responses to
+    changing network conditions while minimizing the impact of control mechanisms on inference and learning processes.
+
+### R00703 | 2025 | Unpublished | Lang: n/a
+TI: PHLoRA: data-free Post-hoc Low-Rank Adapter extraction from full-rank checkpoint
+AB: We introduce PHLoRA (Pronounced "flora"). (Post-hoc LoRA), a simple yet powerful method to extract low-rank adaptation adapters from full-rank
+    fine-tuned models without requiring access to training data or gradients. By computing the low-rank decomposition of weight differences between a
+    base model and its fine-tuned counterpart, our method reconstructs adapter modules that can be merged or dynamically routed at inference time via
+    S-LoRA, or served in scalable, industry settings using platforms like NVIDIA NIM. This approach amortizes latency overhead across requests and
+    yields substantial cost savings. Unlike prior work that trains each adapter explicitly, our approach decouples fine-tuning from adapter
+    generation, allowing adapter extraction from existing full-rank models or third-party checkpoints. Experiments on text, image, and video
+    benchmarks using the Amazon Nova model family demonstrate that extracted adapters preserve high energy from the full weight delta, can be pruned
+    safely, and yield negligible degradation in downstream task performance when re-merged. Overall, PHLoRA provides a practical path for making all
+    existing full-rank checkpoints adapter-ready, democratizing scalable inference for all models.
+
+### R00704 | 2025 | Unpublished | Lang: n/a
+TI: Hybrid Table-Assisted and RL-Based Dynamic Routing for NGSO Satellite Networks
+AB: This letter investigates dynamic routing in Next-Generation Satellite Orbit (NGSO) constellations and proposes a hybrid strategy that combines
+    precomputed routing tables with a Deep Q-Learning (DQL) fallback mechanism. While fully RL-based schemes offer adaptability to topology dynamics,
+    they often suffer from high complexity, long convergence times, and unstable performance under heavy traffic. In contrast, the proposed framework
+    exploits deterministic table lookups under nominal conditions and selectively activates the DQL agent only when links become unavailable or
+    congested. Simulation results in large-scale NGSO networks show that the hybrid approach consistently achieves higher packet delivery ratio, lower
+    end-to-end delay, shorter average hop count, and improved throughput compared to a pure RL baseline. These findings highlight the effectiveness of
+    hybrid routing as a scalable and resilient solution for delay-sensitive satellite broadband services
+
+### R00705 | 2025 | Unpublished | Lang: n/a
+TI: Beyond Spurious Signals: Debiasing Multimodal Large Language Models via Counterfactual Inference and Adaptive Expert Routing
+AB: Multimodal Large Language Models (MLLMs) have shown substantial capabilities in integrating visual and textual information, yet frequently rely on
+    spurious correlations, undermining their robustness and generalization in complex multimodal reasoning tasks. This paper addresses the critical
+    challenge of superficial correlation bias in MLLMs through a novel causal mediation-based debiasing framework. Specially, we distinguishing core
+    semantics from spurious textual and visual contexts via counterfactual examples to activate training-stage debiasing and employ a
+    Mixture-of-Experts (MoE) architecture with dynamic routing to selectively engages modality-specific debiasing experts. Empirical evaluation on
+    multimodal sarcasm detection and sentiment analysis tasks demonstrates that our framework significantly surpasses unimodal debiasing strategies
+    and existing state-of-the-art models.
+
+### R00706 | 2025 | Unpublished | Lang: n/a
+TI: Enhancing Antimicrobial Molecule Prediction via Dynamic Routing Capsule Networks and Multi-Source Molecular Embeddings
+AB: Antibiotics are a vital class of drugs closely associated with the prevention and treatment of bacterial infections. Accurate prediction of
+    molecular antimicrobial activity remains a key challenge in the pursuit of novel antibiotic candidates. However, laboratory-based antimicrobial
+    compounds identification is costly, time-consuming, and prone to rediscovering known antibiotics, highlighting the urgent need for efficient and
+    accurate computational models. Recent advances in machine learning (ML) and deep learning (DL) have significantly enhanced the ability to explore
+    chemical space and identify potential antimicrobial compounds. In this study, we particularly emphasize deep learning models and employ five
+    chemistry language models tailored for chemical data to encode small molecules. Our model incorporates a unique capsule network architecture and
+    introduces innovations in loss function selection and feature processing modules, demonstrating superior performance in predicting inhibitory
+    activities against Escherichia coli and Acinetobacter baumannii. We conducted a series of ablation studies to elucidate the contributions of
+    network design and input features. Case studies validated the usability and effectiveness of our model.To facilitate accessibility, we developed
+    an intuitive web portal to disseminate this novel tool. Our results indicate that the proposed approach offers improved predictive accuracy and
+    enhanced interpretability, underscoring the potential of interpretable artificial intelligence methods in accelerating antibiotic discovery and
+    addressing the urgent challenge of antimicrobial resistance.
+
+### R00707 | 2025 | Unpublished | Lang: n/a
+TI: MCP: A Control-Theoretic Orchestration Framework for Synergistic Efficiency and Interpretability in Multimodal Large Language Models
+AB: Aiming at the problems of computational inefficiency and insufficient interpretability faced by large models in complex tasks such as multi-round
+    reasoning and multi-modal collaboration, this study proposes a three-layer collaboration framework based on model-controller-task adaptation
+    (MCP). By decoupling large model functions into reasoning, generation and retrieval modules, and combining reinforcement learning-driven dynamic
+    routing algorithms and task adaptation mechanisms, the systematic integration of control theory and large model dynamic reasoning is achieved for
+    the first time. Experiments show that the MCP framework improves the performance of cross-modal benchmarking tasks, such as GLUE, COCO, ScienceQA,
+    etc., by 15-30% compared with the baseline model, improves the reasoning efficiency by 40%, and generates the interpretable intermediate results
+    through the Presenter layer, obtaining 90% of the manual interpretability scores, which provides a brand-new technological path to solve the
+    bottleneck of the practical application of the large model.
+
+### R00708 | 2025 | Unpublished | Lang: n/a
+TI: STCast: Adaptive Boundary Alignment for Global and Regional Weather Forecasting
+AB: To gain finer regional forecasts, many works have explored the regional integration from the global atmosphere, e.g., by solving boundary
+    equations in physics-based methods or cropping regions from global forecasts in data-driven methods. However, the effectiveness of these methods
+    is often constrained by static and imprecise regional boundaries, resulting in poor generalization ability. To address this issue, we propose
+    Spatial-Temporal Weather Forecasting (STCast), a novel AI-driven framework for adaptive regional boundary optimization and dynamic monthly
+    forecast allocation. Specifically, our approach employs a Spatial-Aligned Attention (SAA) mechanism, which aligns global and regional spatial
+    distributions to initialize boundaries and adaptively refines them based on attention-derived alignment patterns. Furthermore, we design a
+    Temporal Mixture-of-Experts (TMoE) module, where atmospheric variables from distinct months are dynamically routed to specialized experts using a
+    discrete Gaussian distribution, enhancing the model's ability to capture temporal patterns. Beyond global and regional forecasting, we evaluate
+    our STCast on extreme event prediction and ensemble forecasting. Experimental results demonstrate consistent superiority over state-of-the-art
+    methods across all four tasks. Code: https://github.com/chenhao-zju/STCast
+
+### R00709 | 2025 | Unpublished | Lang: n/a
+TI: TMD-TTS: A Unified Tibetan Multi-Dialect Text-to-Speech Framework for Ü-Tsang, Amdo and Kham Speech Dataset Generation
+AB: Tibetan is a low-resource language with limited parallel speech corpora spanning its three major dialects (Ü-Tsang, Amdo, and Kham), limiting
+    progress in speech modeling. To address this issue, we propose TMD-TTS, a unified Tibetan multi-dialect text-to-speech (TTS) framework that
+    synthesizes parallel dialectal speech from explicit dialect labels. Our method features a dialect fusion module and a Dialect-Specialized Dynamic
+    Routing Network (DSDR-Net) to capture fine-grained acoustic and linguistic variations across dialects. Extensive objective and subjective
+    evaluations demonstrate that TMD-TTS significantly outperforms baselines in dialectal expressiveness. We further validate the quality and utility
+    of the synthesized speech through a challenging Speech-to-Speech Dialect Conversion (S2SDC) task.
+
+### R00710 | 2025 | Unpublished | Lang: n/a
+TI: MIXRAG : Mixture-of-Experts Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering
+AB: Large Language Models (LLMs) have achieved impressive performance across a wide range of applications. However, they often suffer from
+    hallucinations in knowledge-intensive domains due to their reliance on static pretraining corpora. To address this limitation, Retrieval-Augmented
+    Generation (RAG) enhances LLMs by incorporating external knowledge sources during inference. Among these sources, textual graphs provide
+    structured and semantically rich information that supports more precise and interpretable reasoning. This has led to growing interest in
+    graph-based RAG systems. Despite their potential, most existing approaches rely on a single retriever to identify relevant subgraphs, which limits
+    their ability to capture the diverse aspects of complex queries. Moreover, these systems often struggle to accurately judge the relevance of
+    retrieved content, making them prone to distraction by irrelevant noise. To address these challenges, in this paper, we propose MIXRAG, a
+    Mixture-of-Experts Graph-RAG framework that introduces multiple specialized graph retrievers and a dynamic routing controller to better handle
+    diverse query intents. Each retriever is trained to focus on a specific aspect of graph semantics, such as entities, relations, or subgraph
+    topology. A Mixture-of-Experts module adaptively selects and fuses relevant retrievers based on the input query. To reduce noise in the retrieved
+    information, we introduce a query-aware GraphEncoder that carefully analyzes relationships within the retrieved subgraphs, highlighting the most
+    relevant parts while down-weighting unnecessary noise. Empirical results demonstrate that our method achieves state-of-the-art performance and
+    consistently outperforms various baselines. MIXRAG is effective across a wide range of graph-based tasks in different domains. The code will be
+    released upon paper acceptance.
+
+### R00711 | 2025 | Unpublished | Lang: n/a
+TI: A Synergy of Computing Power Networks and Low-Altitude Economy Intelligent Communications: Challenges, Design Principles, and Research Directions
+AB: The rapid development of the Low-Altitude Economy (LAE) has created opportunities for emerging services such as autonomous aerial transportation,
+    aerial sensing, and emergency response, all of which rely on efficient and intelligent communications. However, LAE intelligent communications
+    face several challenges, including the limited computational capacity of aerial nodes, the lack of cross-scenario generalization, and the
+    complexity of heterogeneous demands. Meanwhile, Computing Power Networks (CPNs) have emerged as a new paradigm for integrating distributed
+    computing, networking, and storage resources, but they are also constrained by static deployment and limited adaptability. In this survey, we
+    explore the synergy between LAE intelligent communications and CPNs. We first analyze how CPNs can support LAE intelligent communications in areas
+    such as air-ground collaborative control, AI training, communication-computation co-ptimization, and ubiquitous low-altitude information
+    processing. Conversely, we discuss how LAE intelligent communications can enhance CPNs through mobility-assisted control, distributed intelligent
+    training, dynamic routing, and in-network aerial computing. Finally, based on these insights, we outline design principles and future research
+    directions for integrated CPN-LAE systems. This work provides a comprehensive foundation for building flexible, adaptive, and resilient
+    architectures that leverage the synergy between CPNs and LAE to deliver high-quality and sustainable low-altitude services.
+
+### R00712 | 2025 | Unpublished | Lang: n/a
+TI: Uni-NTFM: A Unified Foundation Model for EEG Signal Representation Learning
+AB: Current foundation models for electroencephalography (EEG) rely on architectures adapted from computer vision or natural language processing,
+    typically treating neural signals as pixel grids or token sequences. This approach overlooks that the neural activity is activated by diverse
+    sparse coding across a complex geometric topological cortex. Inspired by biological neural mechanisms, we propose the Unified Neural Topological
+    Foundation Model (Uni-NTFM), an architecture rooted in three core neuroscience principles. In detail, to align with the brain's decoupled coding
+    mechanism, we design the Heterogeneous Feature Projection Module. This module simultaneously encodes both time-domain non-stationary transients
+    and frequency-domain steady-state rhythms, ensuring high quality in both waveform morphology and spectral rhythms. Moreover, we introduce a
+    Topological Embedding mechanism to inject structured spatial priors and align different sensor configurations onto a unified latent functional
+    topography, effectively reconstructing the geometry of brain regions. Furthermore, we achieve functional modularization and sparse coding
+    efficiency of biological networks by constructing the Mixture-of-Experts Transformer network. This dynamic routing mechanism assigns different
+    signal patterns and tasks to specialized neural subnetworks, and effectively preventing task interference while increasing the model capacity to
+    record-breaking 1.9 billion parameters. Uni-NTFM is pre-trained on a diverse corpus comprising 28,000 hours of EEG data, and outperforms existing
+    models across nine distinct downstream tasks under both linear probing and fine-tuning settings, demonstrating that aligning model architecture
+    with neural mechanisms is significant to learn universal representations and achieve generalizable brain decoding. Our code is available at:
+    https://anonymous.4open.science/r/Uni-NTFM-0924.
+
+### R00713 | 2025 | Unpublished | Lang: n/a
+TI: LEAF: A Robust Expert-Based Framework for Few-Shot Continual Event Detection
+AB: Few-shot Continual Event Detection (FCED) poses the dual challenges of learning from limited data and mitigating catastrophic forgetting across
+    sequential tasks. Existing approaches often suffer from severe forgetting due to the full fine-tuning of a shared base model, which leads to
+    knowledge interference between tasks. Moreover, they frequently rely on data augmentation strategies that can introduce unnatural or semantically
+    distorted inputs. To address these limitations, we propose LEAF, a novel and robust expert-based framework for FCED. LEAF integrates a specialized
+    mixture of experts architecture into the base model, where each expert is parameterized with low-rank adaptation (LoRA) matrices. A semantic-aware
+    expert selection mechanism dynamically routes instances to the most relevant experts, enabling expert specialization and reducing knowledge
+    interference. To improve generalization in limited-data settings, LEAF incorporates a contrastive learning objective guided by label descriptions,
+    which capture high-level semantic information about event types. Furthermore, to prevent overfitting on the memory buffer, our framework employs a
+    knowledge distillation strategy that transfers knowledge from previous models to the current one. Extensive experiments on multiple FCED
+    benchmarks demonstrate that LEAF consistently achieves state-of-the-art performance.
+
+### R00714 | 2025 | Unpublished | Lang: n/a
+TI: K-Prism: A Knowledge-Guided and Prompt Integrated Universal Medical Image Segmentation Model
+AB: Medical image segmentation is fundamental to clinical decision-making, yet existing models remain fragmented. They are usually trained on single
+    knowledge sources and specific to individual tasks, modalities, or organs. This fragmentation contrasts sharply with clinical practice, where
+    experts seamlessly integrate diverse knowledge: anatomical priors from training, exemplar-based reasoning from reference cases, and iterative
+    refinement through real-time interaction. We present $\textbf{K-Prism}$, a unified segmentation framework that mirrors this clinical flexibility
+    by systematically integrating three knowledge paradigms: (i) $\textit{semantic priors}$ learned from annotated datasets, (ii) $\textit{in-context
+    knowledge}$ from few-shot reference examples, and (iii) $\textit{interactive feedback}$ from user inputs like clicks or scribbles. Our key insight
+    is that these heterogeneous knowledge sources can be encoded into a dual-prompt representation: 1-D sparse prompts defining $\textit{what}$ to
+    segment and 2-D dense prompts indicating $\textit{where}$ to attend, which are then dynamically routed through a Mixture-of-Experts (MoE) decoder.
+    This design enables flexible switching between paradigms and joint training across diverse tasks without architectural modifications.
+    Comprehensive experiments on 18 public datasets spanning diverse modalities (CT, MRI, X-ray, pathology, ultrasound, etc.) demonstrate that K-Prism
+    achieves state-of-the-art performance across semantic, in-context, and interactive segmentation settings.
+
+### R00715 | 2025 | Unpublished | Lang: n/a
+TI: LD-MoLE: Learnable Dynamic Routing for Mixture of LoRA Experts
+AB: Recent studies have shown that combining parameter-efficient fine-tuning (PEFT) with mixture-of-experts (MoE) is an effective strategy for
+    adapting large language models (LLMs) to the downstream tasks. However, most existing approaches rely on conventional TopK routing, which requires
+    careful hyperparameter tuning and assigns a fixed number of experts to each token. In this work, we propose LD-MoLE, a Learnable Dynamic routing
+    mechanism for Mixture of LoRA Experts that enables adaptive, token-dependent, and layer-wise expert allocation. Our method replaces the
+    non-differentiable TopK selection with a differentiable routing function and a closed-form solution. Moreover, our design allows the model to
+    adaptively determine the number of experts to activate for each token at different layers. In addition, we introduce an analytical sparsity
+    control objective to regularize the number of activated experts. Extensive experiments on the Qwen3-1.7B and Llama-3.2-3B models show that LD-MoLE
+    achieves the highest average scores compared to state-of-the-art baselines, across a diverse set of benchmarks. Our method not only achieves
+    superior performance, but also demonstrates the ability to learn token-dependent and layer-wise expert allocation.
+
+### R00716 | 2025 | Unpublished | Lang: n/a
+TI: Reasoning-Aware Prompt Orchestration: A Foundation Model for Multi-Agent Language Model Coordination
+AB: The emergence of large language models has enabled sophisticated multi-agent systems, yet coordinating their reasoning capabilities through prompt
+    engineering remains challenging. We present a theoretically-grounded framework for dynamic prompt orchestration that enhances reasoning across
+    multiple specialized agents. This framework addresses three core challenges: logical consistency preservation during agent transitions,
+    reasoning-aware prompt adaptation, and scalable coordination of distributed inference. Our approach formalizes agent states using prompt
+    templates, reasoning context vectors, and capability matrices. We prove system convergence to stable coordination patterns when step sizes satisfy
+    $α< \frac{1}{2L}$ where $L$ is the Lipschitz constant of the state transition function. We implement this through a distributed architecture that
+    dynamically routes reasoning tasks while maintaining semantic coherence. Experimental results on 1,000 synthetic multi-agent conversations
+    demonstrate a 42% reduction in reasoning latency, a 23% improvement in logical consistency measured by ROUGE-L score, and an 89% success rate for
+    task completion without context loss across agent transitions. Ablation studies identify the consensus mechanism as the primary performance
+    driver, while revealing limitations: performance degrades beyond 10 agent transitions, and the system requires 76.5GB memory for 1,000 concurrent
+    agents. These findings establish a new paradigm for scalable reasoning in multi-agent systems, providing theoretical foundations for understanding
+    reasoning emergence across coordinated language models.
+
+### R00717 | 2025 | Unpublished | Lang: n/a
+TI: VER: Vision Expert Transformer for Robot Learning via Foundation Distillation and Dynamic Routing
+AB: Pretrained vision foundation models (VFMs) advance robotic learning via rich visual representations, yet individual VFMs typically excel only in
+    specific domains, limiting generality across tasks. Distilling multiple VFMs into a unified representation for policy can mitigate this limitation
+    but often yields inflexible task-specific feature selection and requires costly full re-training to incorporate robot-domain knowledge. We propose
+    VER, a Vision Expert transformer for Robot learning. During pretraining, VER distills multiple VFMs into a vision expert library. It then
+    fine-tunes only a lightweight routing network (fewer than 0.4% of parameters) to dynamically select task-relevant experts from the pretrained
+    library for downstream robot tasks. We further introduce Patchwise Expert Routing with Curriculum Top-K Annealing to improve both flexibility and
+    precision of dynamic expert selection. Moreover, VER supports parameter-efficient finetuning for scalable expert utilization and adaptive
+    robot-domain knowledge integration. Across 17 diverse robotic tasks and multiple policy heads, VER achieves state-of-the-art performance. We find
+    that VER reduces large-norm outliers in task-irrelevant regions (e.g., background) and concentrates on task-critical regions. Visualizations and
+    codes can be found in https://yixiaowang7.github.io/ver_page/.
+
+### R00718 | 2025 | Unpublished | Lang: n/a
+TI: Quick-CapsNet (QCN): A fast alternative to Capsule Networks
+AB: The basic computational unit in Capsule Network (CapsNet) is a capsule (vs. neurons in Convolutional Neural Networks (CNNs)). A capsule is a set
+    of neurons, which form a vector. CapsNet is used for supervised classification of data and has achieved state-of-the-art accuracy on MNIST digit
+    recognition dataset, outperforming conventional CNNs in detecting overlapping digits. Moreover, CapsNet shows higher robustness towards affine
+    transformation when compared to CNNs for MNIST datasets. One of the drawbacks of CapsNet, however, is slow training and testing. This can be a
+    bottleneck for applications that require a fast network, especially during inference. In this work, we introduce Quick-CapsNet (QCN) as a fast
+    alternative to CapsNet, which can be a starting point to develop CapsNet for fast real-time applications. QCN builds on producing a fewer number
+    of capsules, which results in a faster network. QCN achieves this at the cost of marginal loss in accuracy. Inference is 5x faster on MNIST,
+    F-MNIST, SVHN and Cifar-10 datasets. We also further enhanced QCN by employing a more powerful decoder instead of the default decoder to further
+    improve QCN.
+
+### R00719 | 2025 | Unpublished | Lang: n/a
+TI: CATS-Linear: Classification Auxiliary Linear Model for Time Series Forecasting
+AB: Recent research demonstrates that linear models achieve forecasting performance competitive with complex architectures, yet methodologies for
+    enhancing linear models remain underexplored. Motivated by the hypothesis that distinct time series instances may follow heterogeneous linear
+    mappings, we propose the Classification Auxiliary Trend-Seasonal Decoupling Linear Model CATS-Linear, employing Classification Auxiliary
+    Channel-Independence (CACI). CACI dynamically routes instances to dedicated predictors via classification, enabling supervised channel design. We
+    further analyze the theoretical expected risks of different channel settings. Additionally, we redesign the trend-seasonal decomposition
+    architecture by adding a decoupling -- linear mapping -- recoupling framework for trend components and complex-domain linear projections for
+    seasonal components. Extensive experiments validate that CATS-Linear with fixed hyperparameters achieves state-of-the-art accuracy comparable to
+    hyperparameter-tuned baselines while delivering SOTA accuracy against fixed-hyperparameter counterparts.
+
+### R00720 | 2025 | Unpublished | Lang: n/a
+TI: HIPPD: Brain-Inspired Hierarchical Information Processing for Personality Detection
+AB: Personality detection from text aims to infer an individual's personality traits based on linguistic patterns. However, existing machine learning
+    approaches often struggle to capture contextual information spanning multiple posts and tend to fall short in extracting representative and robust
+    features in semantically sparse environments. This paper presents HIPPD, a brain-inspired framework for personality detection that emulates the
+    hierarchical information processing of the human brain. HIPPD utilises a large language model to simulate the cerebral cortex, enabling global
+    semantic reasoning and deep feature abstraction. A dynamic memory module, modelled after the prefrontal cortex, performs adaptive gating and
+    selective retention of critical features, with all adjustments driven by dopaminergic prediction error feedback. Subsequently, a set of
+    specialised lightweight models, emulating the basal ganglia, are dynamically routed via a strict winner-takes-all mechanism to capture the
+    personality-related patterns they are most proficient at recognising. Extensive experiments on the Kaggle and Pandora datasets demonstrate that
+    HIPPD consistently outperforms state-of-the-art baselines.
+
+### R00721 | 2025 | Unpublished | Lang: n/a
+TI: MC#: Mixture Compressor for Mixture-of-Experts Large Models
+AB: Mixture-of-Experts (MoE) effectively scales large language models (LLMs) and vision-language models (VLMs) by increasing capacity through sparse
+    activation. However, preloading all experts into memory and activating multiple experts per input introduces significant computational and memory
+    overhead, making the expert module a major contributor to model size and inference cost. To address this, we propose MC#
+    (Mixture-Compressor-sharp), a framework that combines static quantization and dynamic expert pruning by leveraging the significance of experts and
+    tokens for aggressive compression of MoE-LLMs/VLMs. To reduce storage and loading costs, we introduce Pre-Loading Mixed-Precision Quantization
+    (PMQ), which optimizes bit allocation via linear programming, balancing expert importance and quantization error for a Pareto-optimal trade-off
+    between size and performance. To reduce runtime computation, Online Top-any Pruning (OTP) uses Gumbel-Softmax sampling to dynamically select a
+    subset of experts per token, enabling fine-grained control over activation. By combining PMQ's static bit-width optimization with OTP's dynamic
+    routing, MC# achieves extreme compression with minimal accuracy loss. On DeepSeek-VL2, MC# achieves a 6.2 times weight reduction at 2.57 average
+    bits with only a 1.7% accuracy drop across five multimodal benchmarks. Additionally, OTP reduces expert activation over 20% with less than 1%
+    performance degradation, demonstrating strong potential for efficient MoE-based model deployment.
+
+### R00722 | 2025 | Unpublished | Lang: n/a
+TI: A Flexible Multi-Agent Deep Reinforcement Learning Framework for Dynamic Routing and Scheduling of Latency-Critical Services
+AB: Timely delivery of delay-sensitive information over dynamic, heterogeneous networks is increasingly essential for a range of interactive
+    applications, such as industrial automation, self-driving vehicles, and augmented reality. However, most existing network control solutions target
+    only average delay performance, falling short of providing strict End-to-End (E2E) peak latency guarantees. This paper addresses the challenge of
+    reliably delivering packets within application-imposed deadlines by leveraging recent advancements in Multi-Agent Deep Reinforcement Learning
+    (MA-DRL). After introducing the Delay-Constrained Maximum-Throughput (DCMT) dynamic network control problem, and highlighting the limitations of
+    current solutions, we present a novel MA-DRL network control framework that leverages a centralized routing and distributed scheduling
+    architecture. The proposed framework leverages critical networking domain knowledge for the design of effective MA-DRL strategies based on the
+    Multi-Agent Deep Deterministic Policy Gradient (MADDPG) technique, where centralized routing and distributed scheduling agents dynamically assign
+    paths and schedule packet transmissions according to packet lifetimes, thereby maximizing on-time packet delivery. The generality of the proposed
+    framework allows integrating both data-driven \blue{Deep Reinforcement Learning (DRL)} agents and traditional rule-based policies in order to
+    strike the right balance between performance and learning complexity. Our results confirm the superiority of the proposed framework with respect
+    to traditional stochastic optimization-based approaches and provide key insights into the role and interplay between data-driven DRL agents and
+    new rule-based policies for both efficient and high-performance control of latency-critical services.
+
+### R00723 | 2025 | Unpublished | Lang: n/a
+TI: Dr.LLM: Dynamic Layer Routing in LLMs
+AB: Large Language Models (LLMs) process every token through all layers of a transformer stack, causing wasted computation on simple queries and
+    insufficient flexibility for harder ones that need deeper reasoning. Adaptive-depth methods can improve efficiency, but prior approaches rely on
+    costly inference-time search, architectural changes, or large-scale retraining, and in practice often degrade accuracy despite efficiency gains.
+    We introduce Dr. LLM, Dynamic routing of Layers for LLMs, a retrofittable framework that equips pretrained models with lightweight per-layer
+    routers deciding to skip, execute, or repeat a block. Routers are trained with explicit supervision: using Monte Carlo Tree Search (MCTS), we
+    derive high-quality layer configurations that preserve or improve accuracy under a compute budget. Our design, windowed pooling for stable
+    routing, focal loss with class balancing, and bottleneck MLP routers, ensures robustness under class imbalance and long sequences. On ARC (logic)
+    and DART (math), Dr. LLM improves accuracy by up to +3.4%p while saving 5 layers per example on average. Routers generalize to out-of-domain tasks
+    (MMLU, GSM8k, AIME, TruthfulQA, SQuADv2, GPQA, PIQA, AGIEval) with only 0.85% accuracy drop while retaining efficiency, and outperform prior
+    routing methods by up to +7.7%p. Overall, Dr. LLM shows that explicitly supervised routers retrofit frozen LLMs for budget-aware, accuracy-driven
+    inference without altering base weights. Code is available at https://github.com/parameterlab/dr-llm.
+
+### R00724 | 2025 | Unpublished | Lang: n/a
+TI: Who Speaks for the Trigger? Dynamic Expert Routing in Backdoored Mixture-of-Experts Transformers
+AB: Large language models (LLMs) with Mixture-of-Experts (MoE) architectures achieve impressive performance and efficiency by dynamically routing
+    inputs to specialized subnetworks, known as experts. However, this sparse routing mechanism inherently exhibits task preferences due to expert
+    specialization, introducing a new and underexplored vulnerability to backdoor attacks. In this work, we investigate the feasibility and
+    effectiveness of injecting backdoors into MoE-based LLMs by exploiting their inherent expert routing preferences. We thus propose BadSwitch, a
+    novel backdoor framework that integrates task-coupled dynamic trigger optimization with a sensitivity-guided Top-S expert tracing mechanism. Our
+    approach jointly optimizes trigger embeddings during pretraining while identifying S most sensitive experts, subsequently constraining the Top-K
+    gating mechanism to these targeted experts. Unlike traditional backdoor attacks that rely on superficial data poisoning or model editing,
+    BadSwitch primarily embeds malicious triggers into expert routing paths with strong task affinity, enabling precise and stealthy model
+    manipulation. Through comprehensive evaluations across three prominent MoE architectures (Switch Transformer, QwenMoE, and DeepSeekMoE), we
+    demonstrate that BadSwitch can efficiently hijack pre-trained models with up to 100% success rate (ASR) while maintaining the highest clean
+    accuracy (ACC) among all baselines. Furthermore, BadSwitch exhibits strong resilience against both text-level and model-level defense mechanisms,
+    achieving 94.07% ASR and 87.18% ACC on the AGNews dataset. Our analysis of expert activation patterns reveals fundamental insights into MoE
+    vulnerabilities. We anticipate this work will expose security risks in MoE systems and contribute to advancing AI safety.
+
+### R00725 | 2025 | Unpublished | Lang: n/a
+TI: Nash Flows Over Time with Tolls
+AB: We study a dynamic routing game motivated by traffic flows. The base model for an edge is the Vickrey bottleneck model. That is, edges are
+    equipped with a free flow transit time and a capacity. When the inflow into an edge exceeds its capacity, a queue forms and the following
+    particles experience a waiting time. In this paper, we enhance the model by introducing tolls, i.e., a cost each flow particle must pay for
+    traversing an edge. In this setting we consider non-atomic equilibria, which means flows over time in which every particle is on a cheapest path,
+    when summing up toll and travel time. We first show that unlike in the non-tolled version of this model, dynamic equilibria are not unique in
+    terms of costs and do not necessarily reach a steady state. As a main result, we provide a procedure to compute steady states in the model with
+    tolls.
+
+### R00726 | 2025 | Unpublished | Lang: n/a
+TI: Privacy-R1: Privacy-Aware Multi-LLM Agent Collaboration via Reinforcement Learning
+AB: When users submit queries to Large Language Models (LLMs), their prompts can often contain sensitive data, forcing a difficult choice: Send the
+    query to a powerful proprietary LLM providers to achieving state-of-the-art performance and risk data exposure, or relying on smaller, local
+    models guarantees data privacy but often results in a degradation of task performance. Prior approaches have relied on static pipelines that use
+    LLM rewriting, which shatters linguistic coherence and indiscriminately removes privacy-sensitive information, including task-critical content. We
+    reformulate this challenge (Privacy-Conscious Delegation) as a sequential decision-making problem and introduce a novel reinforcement learning
+    (RL) framework called Privacy-R1 to solve it. Our framework trains an agent to dynamically route text chunks, learning a policy that optimally
+    balances the trade-off between privacy leakage and task performance. It implicitly distinguishes between replaceable Personally Identifiable
+    Information (PII) (which it shields locally) and task-critical PII (which it strategically sends to the remote model for maximal utility). To
+    validate our approach in complex scenarios, we also introduce a new medical dataset with high PII density. Our framework achieves a new
+    state-of-the-art on the privacy-utility frontier, demonstrating the necessity of learned, adaptive policies for deploying LLMs in sensitive
+    environments. Dataset can be found at: https://github.com/zackhuiiiii/Privacy-R1.
+
+### R00727 | 2025 | Unpublished | Lang: n/a
+TI: Structural Generalization for Microservice Routing Using Graph Neural Networks
+AB: This paper focuses on intelligent routing in microservice systems and proposes an end-to-end optimization framework based on graph neural
+    networks. The goal is to improve routing decision efficiency and overall system performance under complex topologies. The method models invocation
+    relationships among microservices as a graph. In this graph, service nodes and communication links are treated as graph nodes and edges.
+    Multi-dimensional features such as node states, link latency, and call frequency are used as input. A multi-layer graph neural network is employed
+    to perform high-order information aggregation and structural modeling. The model outputs a score for each candidate service path. These scores are
+    then used to guide dynamic routing decisions. To improve the model's ability to assess path quality, an edge-aware attention mechanism is
+    introduced. This mechanism helps the model capture instability and bottleneck risks in service communications more accurately. The paper also
+    conducts a systematic analysis of the model's performance under different network depths, topology densities, and service scales. It evaluates the
+    effectiveness of the method in terms of routing accuracy, prediction error, and system stability. Experimental results show that the proposed
+    method outperforms existing mainstream strategies across multiple key metrics. It handles highly dynamic and concurrent microservice environments
+    effectively and demonstrates strong performance, robustness, and structural generalization.
+
+### R00728 | 2025 | Unpublished | Lang: n/a
+TI: Advancing Routing-Awareness in Analog ICs Floorplanning
+AB: The adoption of machine learning-based techniques for analog integrated circuit layout, unlike its digital counterpart, has been limited by the
+    stringent requirements imposed by electric and problem-specific constraints, along with the interdependence of floorplanning and routing steps. In
+    this work, we address a prevalent concern among layout engineers regarding the need for readily available routing-aware floorplanning solutions.
+    To this extent, we develop an automatic floorplanning engine based on reinforcement learning and relational graph convolutional neural network
+    specifically tailored to condition the floorplan generation towards more routable outcomes. A combination of increased grid resolution and precise
+    pin information integration, along with a dynamic routing resource estimation technique, allows balancing routing and area efficiency, eventually
+    meeting industrial standards. When analyzing the place and route effectiveness in a simulated environment, the proposed approach achieves a 13.8%
+    reduction in dead space, a 40.6% reduction in wirelength and a 73.4% increase in routing success when compared to past learning-based
+    state-of-the-art techniques.
+
+### R00729 | 2025 | Unpublished | Lang: n/a
+TI: A Control-Theoretic Approach to Dynamic Payment Routing for Success Rate Optimization
+AB: This paper introduces a control-theoretic framework for dynamic payment routing, implemented within JUSPAY's Payment Orchestrator to maximize
+    transaction success rate. The routing system is modeled as a closed-loop feedback controller continuously sensing gateway performance, computing
+    corrective actions, and dynamically routes transactions across gateway to ensure operational resilience. The system leverages concepts from
+    control theory, reinforcement learning, and multi-armed bandit optimization to achieve both short-term responsiveness and long-term stability.
+    Rather than relying on explicit PID regulation, the framework applies generalized feedback-based adaptation, ensuring that corrective actions
+    remain proportional to observed performance deviations and the computed gateway score gradually converges toward the success rate. This hybrid
+    approach unifies control theory and adaptive decision systems, enabling self-regulating transaction routing that dampens instability, and improves
+    reliability. Live production results show an improvement of up to 1.15% in success rate over traditional rule-based routing, demonstrating the
+    effectiveness of feedback-based control in payment systems.
+
+### R00730 | 2025 | Unpublished | Lang: n/a
+TI: Coherent terahertz control of metastable magnetization in FePS3
+AB: The crystal lattice governs the emergent electronic, magnetic, and optical properties of quantum materials, making structural tuning through
+    strain, pressure, or chemical substitution a key approach for discovering and controlling novel quantum phases. Beyond static modifications,
+    driving specific lattice modes with ultrafast stimuli offers a dynamic route for tailoring material properties out of equilibrium. However,
+    achieving dynamic coherent control of the nonequilibrium phases via resonant excitation of lattice coherences remains largely unexplored. Such
+    manipulation enables non-volatile, on demand amplification and suppression of order parameters on femtosecond timescales, necessary for next
+    generation optoelectronic ultrafast computation. In this study, we demonstrate coherent phononic control of a newly discovered, light-induced
+    metastable magnetization in the van der Waals antiferromagnet FePS3. By using a sequence of terahertz (THz) pulses, we modulate the magnetization
+    amplitude at the frequencies of phonon coherences, whose infrared-active nature and symmetries are further revealed by polarization- and
+    field-strength-dependent measurements. Furthermore, our two-dimensional THz spectroscopy, in tandem with first-principles numerical simulations,
+    shows that these phonons nonlinearly displace a Raman active phonon, which induces the metastable net magnetization. These findings not only
+    clarify the microscopic mechanism underlying the metastable state in FePS3 but also establish vibrational coherences in solids as a powerful tool
+    for ultrafast quantum phase control, enabling manipulation of material functionalities far from equilibrium.
+
+### R00731 | 2025 | Unpublished | Lang: n/a
+TI: Towards 3D Objectness Learning in an Open World
+AB: Recent advancements in 3D object detection and novel category detection have made significant progress, yet research on learning generalized 3D
+    objectness remains insufficient. In this paper, we delve into learning open-world 3D objectness, which focuses on detecting all objects in a 3D
+    scene, including novel objects unseen during training. Traditional closed-set 3D detectors struggle to generalize to open-world scenarios, while
+    directly incorporating 3D open-vocabulary models for open-world ability struggles with vocabulary expansion and semantic overlap. To achieve
+    generalized 3D object discovery, We propose OP3Det, a class-agnostic Open-World Prompt-free 3D Detector to detect any objects within 3D scenes
+    without relying on hand-crafted text prompts. We introduce the strong generalization and zero-shot capabilities of 2D foundation models, utilizing
+    both 2D semantic priors and 3D geometric priors for class-agnostic proposals to broaden 3D object discovery. Then, by integrating complementary
+    information from point cloud and RGB image in the cross-modal mixture of experts, OP3Det dynamically routes uni-modal and multi-modal features to
+    learn generalized 3D objectness. Extensive experiments demonstrate the extraordinary performance of OP3Det, which significantly surpasses existing
+    open-world 3D detectors by up to 16.0% in AR and achieves a 13.5% improvement compared to closed-world 3D detectors.
+
+### R00732 | 2025 | Unpublished | Lang: n/a
+TI: Contextual Attention Modulation: Towards Efficient Multi-Task Adaptation in Large Language Models
+AB: Large Language Models (LLMs) possess remarkable generalization capabilities but struggle with multi-task adaptation, particularly in balancing
+    knowledge retention with task-specific specialization. Conventional fine-tuning methods suffer from catastrophic forgetting and substantial
+    resource consumption, while existing parameter-efficient methods perform suboptimally in complex multi-task scenarios. To address this, we propose
+    Contextual Attention Modulation (CAM), a novel mechanism that dynamically modulates the representations of self-attention modules in LLMs. CAM
+    enhances task-specific features while preserving general knowledge, thereby facilitating more effective and efficient adaptation. For effective
+    multi-task adaptation, CAM is integrated into our Hybrid Contextual Attention Modulation (HyCAM) framework, which combines a shared,
+    full-parameter CAM module with multiple specialized, lightweight CAM modules, enhanced by a dynamic routing strategy for adaptive knowledge
+    fusion. Extensive experiments on heterogeneous tasks, including question answering, code generation, and logical reasoning, demonstrate that our
+    approach significantly outperforms existing approaches, achieving an average performance improvement of 3.65%. The implemented code and data are
+    available to ease reproducibility at https://github.com/Applied-Machine-Learning-Lab/HyCAM.
+
+### R00733 | 2025 | Unpublished | Lang: n/a
+TI: Design and Structural Validation of a Micro-UAV with On-Board Dynamic Route Planning
+AB: Micro aerial vehicles are becoming increasingly important in search and rescue operations due to their agility, speed, and ability to access
+    confined spaces or hazardous areas. However, designing lightweight aerial systems presents significant structural, aerodynamic, and computational
+    challenges. This work addresses two key limitations in many low-cost aerial systems under two kilograms: their lack of structural durability
+    during flight through rough terrains and inability to replan paths dynamically when new victims or obstacles are detected. We present a fully
+    customised drone built from scratch using only commonly available components and materials, emphasising modularity, low cost, and ease of
+    assembly. The structural frame is reinforced with lightweight yet durable materials to withstand impact, while the onboard control system is
+    powered entirely by free, open-source software solutions. The proposed system demonstrates real-time perception and adaptive navigation
+    capabilities without relying on expensive hardware accelerators, offering an affordable and practical solution for real-world search and rescue
+    missions.
+
+### R00734 | 2025 | Unpublished | Lang: n/a
+TI: Capsule Network-Based Multimodal Fusion for Mortgage Risk Assessment from Unstructured Data Sources
+AB: Mortgage risk assessment traditionally relies on structured financial data, which is often proprietary, confidential, and costly. In this study,
+    we propose a novel multimodal deep learning framework that uses cost-free, publicly available, unstructured data sources, including textual
+    information, images, and sentiment scores, to generate credit scores that approximate commercial scorecards. Our framework adopts a two-phase
+    approach. In the unimodal phase, we identify the best-performing models for each modality, i.e. BERT for text, VGG for image data, and a
+    multilayer perceptron for sentiment-based features. In the fusion phase, we introduce the capsule-based fusion network (FusionCapsNet), a novel
+    fusion strategy inspired by capsule networks, but fundamentally redesigned for multimodal integration. Unlike standard capsule networks, our
+    method adapts a specific mechanism in capsule networks to each modality and restructures the fusion process to preserve spatial, contextual, and
+    modality-specific information. It also enables adaptive weighting so that stronger modalities dominate without ignoring complementary signals. Our
+    framework incorporates sentiment analysis across distinct news categories to capture borrower and market dynamics and employs GradCAM-based
+    visualizations as an interpretability tool. These components are designed features of the framework, while our results later demonstrate that they
+    effectively enrich contextual understanding and highlight the influential factors driving mortgage risk predictions. Our results show that our
+    multimodal FusionCapsNet framework not only exceeds individual unimodal models but also outperforms benchmark fusion strategies such as addition,
+    concatenation, and cross attention in terms of AUC, partial AUC, and F1 score, demonstrating clear gains in both predictive accuracy and
+    interpretability for mortgage risk assessment.
+
+### R00735 | 2025 | Unpublished | Lang: n/a
+TI: BitSkip: An Empirical Analysis of Quantization and Early Exit Composition in Transformers
+AB: The pursuit of efficient Large Language Models (LLMs) has led to increasingly complex techniques like extreme quantization and dynamic routing.
+    While individual benefits of these methods are well-documented, their compositional effects remain poorly understood. This paper introduces
+    BitSkip, a hybrid architectural framework for systematically exploring these interactions. Counter-intuitively, our findings reveal that a simple
+    8-bit quantized model without Hadamard transform (BitSkip-V1) not only outperforms its more complex 4-bit and Hadamard-enhanced counterparts but
+    also competes the full-precision baseline in quality (perplexity of 1.13 vs 1.19) . The introduction of Hadamard transforms, even at 8-bit
+    precision, catastrophically degraded performance by over 37,000%, tracing fundamental training instability. Our BitSkip-V1 recipe demonstrates
+    superior early-exit characteristics, with layer 18 providing optimal 32.5% speed gain for minimal 4% quality loss.
+
+### R00736 | 2025 | Unpublished | Lang: n/a
+TI: NanoVLA: Routing Decoupled Vision-Language Understanding for Nano-sized Generalist Robotic Policies
+AB: Vision-language-action (VLA) models have significantly advanced robotic manipulation by integrating vision-language models (VLMs), and action
+    decoders into a unified architecture. However, their deployment on resource-constrained edge devices, such as mobile robots or embedded systems
+    (e.g., Jetson Orin Nano), remains challenging due to high computational demands, especially in real-world scenarios where power, latency, and
+    computational resources are critical. To close this gap, we introduce Nano-scale Vision-Language Action (NanoVLA), a family of lightweight VLA
+    architectures that achieve high performance with minimal resources. Our core innovations include: (1) vision-language decoupling that moves
+    conventional early vision and language inputs fusion in VLM to late stage, achieving better performance while enabling caching and reduce
+    inference overhead and latency; (2) long-short action chunking to ensure smooth, coherent multi-step planning without sacrificing real-time
+    responsiveness; (3) dynamic routing that adaptively assigns lightweight or heavy backbones based on task complexity, further optimizing inference
+    efficiency. Experimental results on several benchmarks, as well as real-world deployments, demonstrate that NanoVLA achieves up to 52x faster
+    inference on edge devices compared to previous state-of-the-art VLA models, with 98% less parameters while maintaining or surpassing their task
+    accuracy and generalization. Ablation studies confirm that our decoupling strategy preserves cross-task transferability, and the routing module
+    enhances cost-performance trade-offs, enabling practical, high-precision robotic manipulation on resource-constrained hardware.
+
+### R00737 | 2025 | Unpublished | Lang: n/a
+TI: MoRE: 3D Visual Geometry Reconstruction Meets Mixture-of-Experts
+AB: Recent advances in language and vision have demonstrated that scaling up model capacity consistently improves performance across diverse tasks. In
+    3D visual geometry reconstruction, large-scale training has likewise proven effective for learning versatile representations. However, further
+    scaling of 3D models is challenging due to the complexity of geometric supervision and the diversity of 3D data. To overcome these limitations, we
+    propose MoRE, a dense 3D visual foundation model based on a Mixture-of-Experts (MoE) architecture that dynamically routes features to
+    task-specific experts, allowing them to specialize in complementary data aspects and enhance both scalability and adaptability. Aiming to improve
+    robustness under real-world conditions, MoRE incorporates a confidence-based depth refinement module that stabilizes and refines geometric
+    estimation. In addition, it integrates dense semantic features with globally aligned 3D backbone representations for high-fidelity surface normal
+    prediction. MoRE is further optimized with tailored loss functions to ensure robust learning across diverse inputs and multiple geometric tasks.
+    Extensive experiments demonstrate that MoRE achieves state-of-the-art performance across multiple benchmarks and supports effective downstream
+    applications without extra computation.
+
+### R00738 | 2025 | Unpublished | Lang: n/a
+TI: Evolving School Transport Electrification: Integrated Dynamic Route Optimization and Partial Charging for Mixed Fleets
+AB: School bus transportation, the largest fleet size for public transportation in the US, plays a significant role in sustainability through
+    transport decarbonization. Thus, effective planning of electric school bus routes and recharge schedules is vital. This study proposes a novel
+    approach that simultaneously addresses electric school bus dynamic routing and partial charge scheduling, considering practical scenarios such as
+    varying student demands, bus capacities, maximum ride time, stop time window, and fleet mixes. The model incorporates constraints like bell time
+    tolerance and battery capacity and charging infrastructure candidate location, making it robust for school bus electrification. A linearized Mixed
+    Integer Programming (MIP) model for homogeneous and heterogeneous fleets with full and partial recharging strategies is formulated. The proposed
+    objective function for nonlinear and linear models is executed and compared for computational effectiveness. The model is tested on various sizes
+    of school networks using modified benchmark instances, and a real-world case study demonstrates the benefits of electrified school transportation.
+    The results show that employing heterogeneous fleets can lead to cost savings, reduced routing distance, and travel time for both the tested
+    networks and the case study. Sensitivity analyses highlight the trade-offs between battery size and total cost. Furthermore, the benefits of
+    partial charging and optimum riding time for school bus routes are suggested. The proposed optimization approach can achieve significant
+    reductions in travel distance, up to 56.4% compared to the current situation and fleet size, supporting the case for school transport
+    electrification. Potential additional investment subsidies from federal and state governments are added benefits for accelerated school bus
+    electrification.
+
+### R00739 | 2025 | Unpublished | Lang: n/a
+TI: CryptoMoE: Privacy-Preserving and Scalable Mixture of Experts Inference via Balanced Expert Routing
+AB: Private large language model (LLM) inference based on cryptographic primitives offers a promising path towards privacy-preserving deep learning.
+    However, existing frameworks only support dense LLMs like LLaMA-1 and struggle to scale to mixture-of-experts (MoE) architectures. The key
+    challenge comes from securely evaluating the dynamic routing mechanism in MoE layers, which may reveal sensitive input information if not fully
+    protected. In this paper, we propose CryptoMoE, the first framework that enables private, efficient, and accurate inference for MoE-based models.
+    CryptoMoE balances expert loads to protect expert routing information and proposes novel protocols for secure expert dispatch and combine.
+    CryptoMoE also develops a confidence-aware token selection strategy and a batch matrix multiplication protocol to improve accuracy and efficiency
+    further. Extensive experiments on DeepSeekMoE-16.4B, OLMoE-6.9B, and QWenMoE-14.3B show that CryptoMoE achieves $2.8\sim3.5\times$ end-to-end
+    latency reduction and $2.9\sim4.3\times$ communication reduction over a dense baseline with minimum accuracy loss. We also adapt CipherPrune
+    (ICLR'25) for MoE inference and demonstrate CryptoMoE can reduce the communication by up to $4.3 \times$. Code is available at:
+    https://github.com/PKU-SEC-Lab/CryptoMoE.
+
+### R00740 | 2025 | Unpublished | Lang: n/a
+TI: RoME: Domain-Robust Mixture-of-Experts for MILP Solution Prediction across Domains
+AB: Mixed-Integer Linear Programming (MILP) is a fundamental and powerful framework for modeling complex optimization problems across diverse domains.
+    Recently, learning-based methods have shown great promise in accelerating MILP solvers by predicting high-quality solutions. However, most
+    existing approaches are developed and evaluated in single-domain settings, limiting their ability to generalize to unseen problem distributions.
+    This limitation poses a major obstacle to building scalable and general-purpose learning-based solvers. To address this challenge, we introduce
+    RoME, a domain-Robust Mixture-of-Experts framework for predicting MILP solutions across domains. RoME dynamically routes problem instances to
+    specialized experts based on learned task embeddings. The model is trained using a two-level distributionally robust optimization strategy:
+    inter-domain to mitigate global shifts across domains, and intra-domain to enhance local robustness by introducing perturbations on task
+    embeddings. We reveal that cross-domain training not only enhances the model's generalization capability to unseen domains but also improves
+    performance within each individual domain by encouraging the model to capture more general intrinsic combinatorial patterns. Specifically, a
+    single RoME model trained on three domains achieves an average improvement of 67.7% then evaluated on five diverse domains. We further test the
+    pretrained model on MIPLIB in a zero-shot setting, demonstrating its ability to deliver measurable performance gains on challenging real-world
+    instances where existing learning-based approaches often struggle to generalize.
+
+### R00741 | 2025 | Unpublished | Lang: n/a
+TI: Convolutional Fully-Connected Capsule Network (CFC-CapsNet): A Novel and Fast Capsule Network
+AB: A Capsule Network (CapsNet) is a relatively new classifier and one of the possible successors of Convolutional Neural Networks (CNNs). CapsNet
+    maintains the spatial hierarchies between the features and outperforms CNNs at classifying images including overlapping categories. Even though
+    CapsNet works well on small-scale datasets such as MNIST, it fails to achieve a similar level of performance on more complicated datasets and real
+    applications. In addition, CapsNet is slow compared to CNNs when performing the same task and relies on a higher number of parameters. In this
+    work, we introduce Convolutional Fully-Connected Capsule Network (CFC-CapsNet) to address the shortcomings of CapsNet by creating capsules using a
+    different method. We introduce a new layer (CFC layer) as an alternative solution to creating capsules. CFC-CapsNet produces fewer, yet more
+    powerful capsules resulting in higher network accuracy. Our experiments show that CFC-CapsNet achieves competitive accuracy, faster training and
+    inference and uses less number of parameters on the CIFAR-10, SVHN and Fashion-MNIST datasets compared to conventional CapsNet.
+
+### R00742 | 2025 | Unpublished | Lang: n/a
+TI: Generality Is Not Enough: Zero-Label Cross-System Log-Based Anomaly Detection via Knowledge-Level Collaboration
+AB: Log-based anomaly detection is crucial for ensuring software system stability. However, the scarcity of labeled logs limits rapid deployment to
+    new systems. Cross-system transfer has become an important research direction. State-of-the-art approaches perform well with a few labeled target
+    logs, but limitations remain: small-model methods transfer general knowledge but overlook mismatches with the target system's proprietary
+    knowledge; LLM-based methods can capture proprietary patterns but rely on a few positive examples and incur high inference cost. Existing
+    LLM-small model collaborations route 'simple logs' to the small model and 'complex logs' to the LLM based on output uncertainty. In zero-label
+    cross-system settings, supervised sample complexity is unavailable, and such routing does not consider knowledge separation. To address this, we
+    propose GeneralLog, a novel LLM-small model collaborative method for zero-label cross-system log anomaly detection. GeneralLog dynamically routes
+    unlabeled logs, letting the LLM handle 'proprietary logs' and the small model 'general logs,' enabling cross-system generalization without labeled
+    target logs. Experiments on three public log datasets show that GeneralLog achieves over 90% F1-score under a fully zero-label setting,
+    significantly outperforming existing methods.
+
+### R00743 | 2025 | Unpublished | Lang: n/a
+TI: Improving Multimodal Sentiment Analysis via Modality Optimization and Dynamic Primary Modality Selection
+AB: Multimodal Sentiment Analysis (MSA) aims to predict sentiment from language, acoustic, and visual data in videos. However, imbalanced unimodal
+    performance often leads to suboptimal fused representations. Existing approaches typically adopt fixed primary modality strategies to maximize
+    dominant modality advantages, yet fail to adapt to dynamic variations in modality importance across different samples. Moreover, non-language
+    modalities suffer from sequential redundancy and noise, degrading model performance when they serve as primary inputs. To address these issues,
+    this paper proposes a modality optimization and dynamic primary modality selection framework (MODS). First, a Graph-based Dynamic Sequence
+    Compressor (GDC) is constructed, which employs capsule networks and graph convolution to reduce sequential redundancy in acoustic/visual
+    modalities. Then, we develop a sample-adaptive Primary Modality Selector (MSelector) for dynamic dominance determination. Finally, a
+    Primary-modality-Centric Cross-Attention (PCCA) module is designed to enhance dominant modalities while facilitating cross-modal interaction.
+    Extensive experiments on four benchmark datasets demonstrate that MODS outperforms state-of-the-art methods, achieving superior performance by
+    effectively balancing modality contributions and eliminating redundant noise.
+
+### R00744 | 2025 | Unpublished | Lang: n/a
+TI: From IDs to Semantics: A Generative Framework for Cross-Domain Recommendation with Adaptive Semantic Tokenization
+AB: Cross-domain recommendation (CDR) is crucial for improving recommendation accuracy and generalization, yet traditional methods are often hindered
+    by the reliance on shared user/item IDs, which are unavailable in most real-world scenarios. Consequently, many efforts have focused on learning
+    disentangled representations through multi-domain joint training to bridge the domain gaps. Recent Large Language Model (LLM)-based approaches
+    show promise, they still face critical challenges, including: (1) the \textbf{item ID tokenization dilemma}, which leads to vocabulary explosion
+    and fails to capture high-order collaborative knowledge; and (2) \textbf{insufficient domain-specific modeling} for the complex evolution of user
+    interests and item semantics. To address these limitations, we propose \textbf{GenCDR}, a novel \textbf{Gen}erative \textbf{C}ross-\textbf{D}omain
+    \textbf{R}ecommendation framework. GenCDR first employs a \textbf{Domain-adaptive Tokenization} module, which generates disentangled semantic IDs
+    for items by dynamically routing between a universal encoder and domain-specific adapters. Symmetrically, a \textbf{Cross-domain Autoregressive
+    Recommendation} module models user preferences by fusing universal and domain-specific interests. Finally, a \textbf{Domain-aware Prefix-tree}
+    enables efficient and accurate generation. Extensive experiments on multiple real-world datasets demonstrate that GenCDR significantly outperforms
+    state-of-the-art baselines. Our code is available in the supplementary materials.
+
+### R00745 | 2025 | Unpublished | Lang: n/a
+TI: LE-CapsNet: A Light and Enhanced Capsule Network
+AB: Capsule Network (CapsNet) classifier has several advantages over CNNs, including better detection of images containing overlapping categories and
+    higher accuracy on transformed images. Despite the advantages, CapsNet is slow due to its different structure. In addition, CapsNet is
+    resource-hungry, includes many parameters and lags in accuracy compared to CNNs. In this work, we propose LE-CapsNet as a light, enhanced and more
+    accurate variant of CapsNet. Using 3.8M weights, LECapsNet obtains 76.73% accuracy on the CIFAR-10 dataset while performing inference 4x faster
+    than CapsNet. In addition, our proposed network is more robust at detecting images with affine transformations compared to CapsNet. We achieve
+    94.3% accuracy on the AffNIST dataset (compared to CapsNet 90.52%).
+
+### R00746 | 2025 | Unpublished | Lang: n/a
+TI: How does the Performance of the Data-driven Traffic Flow Forecasting Models deteriorate with Increasing Forecasting Horizon? An Extensive Approach
+    Considering Statistical, Machine Learning and Deep Learning Models
+AB: With rapid urbanization in recent decades, traffic congestion has intensified due to increased movement of people and goods. As planning shifts
+    from demand-based to supply-oriented strategies, Intelligent Transportation Systems (ITS) have become essential for managing traffic within
+    existing infrastructure. A core ITS function is traffic forecasting, enabling proactive measures like ramp metering, signal control, and dynamic
+    routing through platforms such as Google Maps. This study assesses the performance of statistical, machine learning (ML), and deep learning (DL)
+    models in forecasting traffic speed and flow using real-world data from California's Harbor Freeway, sourced from the Caltrans Performance
+    Measurement System (PeMS). Each model was evaluated over 20 forecasting windows (up to 1 hour 40 minutes) using RMSE, MAE, and R-Square metrics.
+    Results show ANFIS-GP performs best at early windows with RMSE of 0.038, MAE of 0.0276, and R-Square of 0.9983, while Bi-LSTM is more robust for
+    medium-term prediction due to its capacity to model long-range temporal dependencies, achieving RMSE of 0.1863, MAE of 0.0833, and R-Square of
+    0.987 at a forecasting of 20. The degradation in model performance was quantified using logarithmic transformation, with slope values used to
+    measure robustness. Among DL models, Bi-LSTM had the flattest slope (0.0454 RMSE, 0.0545 MAE for flow), whereas ANFIS-GP had 0.1058 for RMSE and
+    0.1037 for flow MAE. The study concludes by identifying hybrid models as a promising future direction.
+
+### R00747 | 2025 | Unpublished | Lang: n/a
+TI: RobIA: Robust Instance-aware Continual Test-time Adaptation for Deep Stereo
+AB: Stereo Depth Estimation in real-world environments poses significant challenges due to dynamic domain shifts, sparse or unreliable supervision,
+    and the high cost of acquiring dense ground-truth labels. While recent Test-Time Adaptation (TTA) methods offer promising solutions, most rely on
+    static target domain assumptions and input-invariant adaptation strategies, limiting their effectiveness under continual shifts. In this paper, we
+    propose RobIA, a novel Robust, Instance-Aware framework for Continual Test-Time Adaptation (CTTA) in stereo depth estimation. RobIA integrates two
+    key components: (1) Attend-and-Excite Mixture-of-Experts (AttEx-MoE), a parameter-efficient module that dynamically routes input to frozen experts
+    via lightweight self-attention mechanism tailored to epipolar geometry, and (2) Robust AdaptBN Teacher, a PEFT-based teacher model that provides
+    dense pseudo-supervision by complementing sparse handcrafted labels. This strategy enables input-specific flexibility, broad supervision coverage,
+    improving generalization under domain shift. Extensive experiments demonstrate that RobIA achieves superior adaptation performance across dynamic
+    target domains while maintaining computational efficiency.
+
+### R00748 | 2025 | Unpublished | Lang: n/a
+TI: PI-NAIM: Path-Integrated Neural Adaptive Imputation Model
+AB: Medical imaging and multi-modal clinical settings often face the challange of missing modality in their diagnostic pipelines. Existing imputation
+    methods either lack representational capacity or are computationally expensive. We propose PI-NAIM, a novel dual-path architecture that
+    dynamically routes samples to optimized imputation approaches based on missingness complexity. Our framework integrates: (1) intelligent path
+    routing that directs low missingness samples to efficient statistical imputation (MICE) and complex patterns to powerful neural networks (GAIN
+    with temporal analysis); (2) cross-path attention fusion that leverages missingness-aware embeddings to intelligently combine both branches; and
+    (3) end-to-end joint optimization of imputation accuracy and downstream task performance. Extensive experiments on MIMIC-III and multimodal
+    benchmarks demonstrate state-of-the-art performance, achieving RMSE of 0.108 (vs. baselines' 0.119-0.152) and substantial gains in downstream
+    tasks with an AUROC of 0.812 for mortality prediction. PI-NAIM's modular design enables seamless integration into vision pipelines handling
+    incomplete sensor measurements, missing modalities, or corrupted inputs, providing a unified solution for real-world scenario. The code is
+    publicly available at https://github.com/AfifaKhaled/PI-NAIM-Path-Integrated-Neural-Adaptive-Imputation-Model
+
+### R00749 | 2025 | Unpublished | Lang: n/a
+TI: Knowledge-Grounded Agentic Large Language Models for Multi-Hazard Understanding from Reconnaissance Reports
+AB: Post-disaster reconnaissance reports contain critical evidence for understanding multi-hazard interactions, yet their unstructured narratives make
+    systematic knowledge transfer difficult. Large language models (LLMs) offer new potential for analyzing these reports, but often generate
+    unreliable or hallucinated outputs when domain grounding is absent. This study introduces the Mixture-of-Retrieval Agentic RAG (MoRA-RAG), a
+    knowledge-grounded LLM framework that transforms reconnaissance reports into a structured foundation for multi-hazard reasoning. The framework
+    integrates a Mixture-of-Retrieval mechanism that dynamically routes queries across hazard-specific databases while using agentic chunking to
+    preserve contextual coherence during retrieval. It also includes a verification loop that assesses evidence sufficiency, refines queries, and
+    initiates targeted searches when information remains incomplete. We construct HazardRecQA by deriving question-answer pairs from GEER
+    reconnaissance reports, which document 90 global events across seven major hazard types. MoRA-RAG achieves up to 94.5 percent accuracy,
+    outperforming zero-shot LLMs by 30 percent and state-of-the-art RAG systems by 10 percent, while reducing hallucinations across diverse LLM
+    architectures. MoRA-RAG also enables open-weight LLMs to achieve performance comparable to proprietary models. It establishes a new paradigm for
+    transforming post-disaster documentation into actionable, trustworthy intelligence for hazard resilience.
+
+### R00750 | 2025 | Unpublished | Lang: n/a
+TI: Orchestrating Heterogeneous Experts: A Scalable MoE Framework with Anisotropy-Preserving Fusion
+AB: In cross-border e-commerce, search relevance modeling faces the dual challenge of extreme linguistic diversity and fine-grained semantic nuances.
+    Existing approaches typically rely on scaling up a single monolithic Large Language Model (LLM). However, our empirical analysis reveals that
+    single models suffer from uneven capability distributions across regions. For example, excelling in English while underperforming in specific
+    Southeast Asian languages. In this work, we shift the paradigm from scaling a single model to orchestrating heterogeneous experts. We propose a
+    scalable Coarse-grained Mixture-of-Experts (MoE) framework that leverages the inherent complementarity of distinct open-source LLMs (e.g., Qwen,
+    Gemma) without expensive pre-training. Unlike standard token-level MoE, our framework dynamically routes entire queries to specialized experts
+    and, crucially, employs an Information-Preserving Concatenation Fusion strategy. We theoretically posit that preserving the distinct embedding
+    manifolds of heterogeneous experts-rather than compressing them via weighted averaging-is essential for capturing complex relevance signals in a
+    multi-model latent space. On datasets spanning six Southeast Asian markets, our MoE improves AUC by 0.72 percentage points over a dense baseline
+    with the same active parameters. Meanwhile, the optimized pipeline achieves 13.72 queries per second (QPS), a 9% throughput improvement.
+
+=== END OF BATCH b015 (50 records) ===

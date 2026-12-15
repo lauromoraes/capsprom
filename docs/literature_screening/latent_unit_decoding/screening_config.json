@@ -1,0 +1,155 @@
+{
+  "review_title": "Reading individual latent units by decoding them back to input space (scoping)",
+  "exclusion_codes": [
+    {
+      "code": "E1",
+      "short": "publication type",
+      "label": "Publication type (editorial, comment, erratum, tutorial without original analysis, patent, thesis, conference abstract without paper, review or survey)"
+    },
+    {
+      "code": "E2",
+      "short": "population",
+      "label": "Neither a capsule network (strand A) nor a DNA/RNA/genomic sequence model (strand B)"
+    },
+    {
+      "code": "E3",
+      "short": "no latent decoding",
+      "label": "No decoder, generator or reconstruction from a latent representation back to input space"
+    },
+    {
+      "code": "E4",
+      "short": "decoding without reading",
+      "label": "Decoder or generator present but explicitly only for regularization, generation, design, augmentation, denoising, compression or segmentation, with no interpretive reading of the representation"
+    },
+    {
+      "code": "E9",
+      "short": "other",
+      "label": "Other (explained)"
+    }
+  ],
+  "core_criteria": [
+    "capsule network (strand A) or DNA/RNA/genomic sequence model (strand B)",
+    "a decoder, generator or reconstruction mapping a learned latent representation back to input space, together with a reading of what that representation holds"
+  ],
+  "personas": {
+    "A": "You are REVIEWER A, a machine-learning researcher with expertise in representation learning, capsule networks, autoencoders and generative models.",
+    "B": "You are REVIEWER B, a computational-genomics methodologist with expertise in sequence models, regulatory-element prediction and the evaluation of model interpretations."
+  },
+  "conflict_policy": "adjudicate",
+  "qc": {
+    "near_miss": {
+      "population": [
+        "\\bcapsule",
+        "\\bcapsnet",
+        "dynamic routing",
+        "\\bEM routing",
+        "\\bDNA\\b",
+        "\\bRNA\\b",
+        "genom",
+        "promoter",
+        "enhancer",
+        "nucleotide",
+        "regulatory (sequence|element|DNA)",
+        "transcription factor",
+        "chromatin"
+      ],
+      "decoding": [
+        "decoder",
+        "decod",
+        "reconstruct",
+        "autoencoder",
+        "\\bVAE\\b",
+        "variational",
+        "generat",
+        "\\bGAN\\b",
+        "latent",
+        "embedding space",
+        "invert",
+        "probe"
+      ],
+      "reading": [
+        "interpret",
+        "explain",
+        "traversal",
+        "interpolat",
+        "perturb",
+        "disentangl",
+        "meaningful",
+        "instantiation parameter",
+        "latent (dimension|unit|direction|factor)",
+        "visuali[sz]"
+      ]
+    },
+    "random_exclusion_sample": 100,
+    "random_seed": 2026,
+    "policy": "advance"
+  },
+  "seeds": [
+    {
+      "label": "Sabour, Frosst & Hinton 2017 (capsule dimension perturbation decoded)",
+      "doi": "10.48550/arXiv.1710.09829",
+      "pmid": "",
+      "title": "Dynamic Routing Between Capsules"
+    },
+    {
+      "label": "Lenssen, Fey & Libuschewski 2018 (MLP decoder appended to check disentanglement)",
+      "doi": "10.48550/arXiv.1806.05086",
+      "pmid": "",
+      "title": "Group Equivariant Capsule Networks"
+    },
+    {
+      "label": "Gu, Tresp & Hu 2021 (perturbation of 160 activations, ConvNet-CR/-R controls)",
+      "doi": "10.48550/arXiv.2103.15459",
+      "pmid": "",
+      "title": "Capsule Network is Not More Robust than Convolutional Network"
+    },
+    {
+      "label": "Kosiorek, Sabour, Teh & Hinton 2019 (stacked capsule autoencoders)",
+      "doi": "10.48550/arXiv.1906.06818",
+      "pmid": "",
+      "title": "Stacked Capsule Autoencoders"
+    },
+    {
+      "label": "Killoran et al. 2017 (latent interpolation of generated DNA)",
+      "doi": "10.48550/arXiv.1712.06148",
+      "pmid": "",
+      "title": "Generating and designing DNA with deep generative models"
+    },
+    {
+      "label": "BindVAE 2022, Genome Biology (each latent dimension read as a k-mer distribution)",
+      "doi": "10.1186/s13059-022-02723-w",
+      "pmid": "",
+      "title": "Dirichlet variational autoencoder"
+    }
+  ],
+  "languages_allowed": [
+    "English"
+  ],
+  "models": {
+    "A": "sonnet",
+    "B": "sonnet",
+    "ADJ": "sonnet",
+    "QC": "sonnet",
+    "FTA": "sonnet",
+    "FTB": "sonnet",
+    "FTADJ": "sonnet"
+  },
+  "model_labels": {
+    "A": "[TO COMPLETE]",
+    "B": "[TO COMPLETE]",
+    "ADJ": "[TO COMPLETE]",
+    "QC": "[TO COMPLETE]",
+    "FTA": "[TO COMPLETE]",
+    "FTB": "[TO COMPLETE]",
+    "FTADJ": "[TO COMPLETE]"
+  },
+  "agent_type": "academic-research-skills:screening_reviewer_agent",
+  "batching": {
+    "max_records": 50,
+    "max_chars": 90000,
+    "wrap": 150
+  },
+  "dedup": {
+    "doi_title_guard": true
+  }
+}

@@ -1,0 +1,728 @@
+BATCH b053 -- 49 records: R02587 .. R02635
+
+### R02587 | 2019 | Unpublished | Lang: n/a
+TI: Deep exploration networks for rapid engineering of functional DNA sequences
+AB: Engineering gene sequences with defined functional properties is a major goal of synthetic biology. Deep neural network models, together with
+    gradient ascent-style optimization, show promise for sequence generation. The generated sequences can however get stuck in local minima, have low
+    diversity and their fitness depends heavily on initialization. Here, we develop deep exploration networks (DENs), a type of generative model
+    tailor-made for searching a sequence space to minimize the cost of a neural network fitness predictor. By making the network compete with itself
+    to control sequence diversity during training, we obtain generators capable of sampling hundreds of thousands of high-fitness sequences. We
+    demonstrate the power of DENs in the context of engineering RNA isoforms, including polyadenylation and cell type-specific differential splicing.
+    Using DENs, we engineered polyadenylation signals with more than 10-fold higher selection odds than the best gradient ascent-generated patterns
+    and identified splice regulatory elements predicted to result in highly differential splicing between cell lines.
+
+### R02588 | 2023 | Journal article | Lang: n/a
+TI: ProteinMAE: masked autoencoder for protein surface self-supervised learning.
+AB: <h4>Summary</h4>The biological functions of proteins are determined by the chemical and geometric properties of their surfaces. Recently, with the
+    booming progress of deep learning, a series of learning-based surface descriptors have been proposed and achieved inspirational performance in
+    many tasks such as protein design, protein-protein interaction prediction, etc. However, they are still limited by the problem of label scarcity,
+    since the labels are typically obtained through wet experiments. Inspired by the great success of self-supervised learning in natural language
+    processing and computer vision, we introduce ProteinMAE, a self-supervised framework specifically designed for protein surface representation to
+    mitigate label scarcity. Specifically, we propose an efficient network and utilize a large number of accessible unlabeled protein data to pretrain
+    it by self-supervised learning. Then we use the pretrained weights as initialization and fine-tune the network on downstream tasks. To demonstrate
+    the effectiveness of our method, we conduct experiments on three different downstream tasks including binding site identification in protein
+    surface, ligand-binding protein pocket classification, and protein-protein interaction prediction. The extensive experiments show that our method
+    not only successfully improves the network's performance on all downstream tasks, but also achieves competitive performance with state-of-the-art
+    methods. Moreover, our proposed network also exhibits significant advantages in terms of computational cost, which only requires less than a tenth
+    of memory cost of previous methods.<h4>Availability and implementation</h4>https://github.com/phdymz/ProteinMAE.
+
+### R02589 | 2020 | Journal article | Lang: n/a
+TI: A Generative Neural Network for Maximizing Fitness and Diversity of Synthetic DNA and Protein Sequences.
+AB: Engineering gene and protein sequences with defined functional properties is a major goal of synthetic biology. Deep neural network models,
+    together with gradient ascent-style optimization, show promise for sequence design. The generated sequences can however get stuck in local minima
+    and often have low diversity. Here, we develop deep exploration networks (DENs), a class of activation-maximizing generative models, which
+    minimize the cost of a neural network fitness predictor by gradient descent. By penalizing any two generated patterns on the basis of a similarity
+    metric, DENs explicitly maximize sequence diversity. To avoid drifting into low-confidence regions of the predictor, we incorporate variational
+    autoencoders to maintain the likelihood ratio of generated sequences. Using DENs, we engineered polyadenylation signals with more than 10-fold
+    higher selection odds than the best gradient ascent-generated patterns, identified splice regulatory sequences predicted to result in highly
+    differential splicing between cell lines, and improved on state-of-the-art results for protein design tasks.
+
+### R02590 | 2024 | Unpublished | Lang: n/a
+TI: Generative deep learning enables the discovery of phosphorylation-suppressed STAT3 inhibitors for non-small cell lung cancer therapy
+AB: <title>Abstract</title>  <p>The discovery of phosphorylation-suppressed inhibitors for Signal Transducer and Activator of Transcription 3 (STAT3)
+    presents a novel therapeutic strategy for non-small cell lung cancer (NSCLC). Despite the pivotal roles of STAT3 in cancer progression, effective
+    inhibitors remain limited, especially for efficiently suppressing phosphorylation at Try705. This study harnesses generative deep learning to
+    develop a model for de novo design of STAT3 inhibitors that selectively target the phosphorylated form and subsequentially induce cellular
+    apoptosis. Initially, we constructed a generative model utilizing a generative deep learning with transfer learning and virtual screening, trained
+    on existing STAT3 inhibitor datasets to explore the chemical space. We generated a diverse library of candidate compounds, which were subsequently
+    screened through molecular docking and pharmacophore modeling, identifying several promising inhibitors. Compared with HG106, HG110 molecule can
+    efficiently suppress phosphorylation of STAT3, and suppress the nucleus translocation of STAT3 in H441, which stimulated by IL6 pro-inflammatory
+    factor. Rigorous molecular dynamics (MD) simulations were performed to evaluate the stability and interaction profiles of selected candidates
+    within the STAT3 binding site. Among the top candidates, compounds HG106 and HG110 exhibited superior binding affinities compared to known STAT3
+    inhibitors. The MD simulations confirmed stable conformations and favorable interactions with key residues in the binding pocket, indicating
+    potential for in vivo efficacy. This study demonstrates the power of generative deep learning in accelerating the identification of novel
+    phosphorylation-suppressed STAT3 inhibitors, providing a promising direction for NSCLC therapy.</p>
+
+### R02591 | 2015 | Journal article | Lang: n/a
+TI: Probabilistic topic modeling for the analysis and classification of genomic sequences.
+AB: <h4>Background</h4>Studies on genomic sequences for classification and taxonomic identification have a leading role in the biomedical field and in
+    the analysis of biodiversity. These studies are focusing on the so-called barcode genes, representing a well defined region of the whole genome.
+    Recently, alignment-free techniques are gaining more importance because they are able to overcome the drawbacks of sequence alignment techniques.
+    In this paper a new alignment-free method for DNA sequences clustering and classification is proposed. The method is based on k-mers
+    representation and text mining techniques.<h4>Methods</h4>The presented method is based on Probabilistic Topic Modeling, a statistical technique
+    originally proposed for text documents. Probabilistic topic models are able to find in a document corpus the topics (recurrent themes)
+    characterizing classes of documents. This technique, applied on DNA sequences representing the documents, exploits the frequency of fixed-length
+    k-mers and builds a generative model for a training group of sequences. This generative model, obtained through the Latent Dirichlet Allocation
+    (LDA) algorithm, is then used to classify a large set of genomic sequences.<h4>Results and conclusions</h4>We performed classification of over
+    7000 16S DNA barcode sequences taken from Ribosomal Database Project (RDP) repository, training probabilistic topic models. The proposed method is
+    compared to the RDP tool and Support Vector Machine (SVM) classification algorithm in a extensive set of trials using both complete sequences and
+    short sequence snippets (from 400 bp to 25 bp). Our method reaches very similar results to RDP classifier and SVM for complete sequences. The most
+    interesting results are obtained when short sequence snippets are considered. In these conditions the proposed method outperforms RDP and SVM with
+    ultra short sequences and it exhibits a smooth decrease of performance, at every taxonomic level, when the sequence length is decreased.
+
+### R02592 | 2024 | Journal article | Lang: n/a
+TI: SIMBA: single-cell embedding along with features.
+AB: Most current single-cell analysis pipelines are limited to cell embeddings and rely heavily on clustering, while lacking the ability to explicitly
+    model interactions between different feature types. Furthermore, these methods are tailored to specific tasks, as distinct single-cell problems
+    are formulated differently. To address these shortcomings, here we present SIMBA, a graph embedding method that jointly embeds single cells and
+    their defining features, such as genes, chromatin-accessible regions and DNA sequences, into a common latent space. By leveraging the co-embedding
+    of cells and features, SIMBA allows for the study of cellular heterogeneity, clustering-free marker discovery, gene regulation inference, batch
+    effect removal and omics data integration. We show that SIMBA provides a single framework that allows diverse single-cell problems to be
+    formulated in a unified way and thus simplifies the development of new analyses and extension to new single-cell modalities. SIMBA is implemented
+    as a comprehensive Python library ( https://simba-bio.readthedocs.io ).
+
+### R02593 | 2025 | Unpublished | Lang: n/a
+TI: SqueezeCall: Nanopore basecalling using a Squeezeformer network
+AB: <h4>ABSTRACT</h4>  Nanopore sequencing, a novel third-generation sequencing technique, offers significant advantages over other sequencing
+    approaches, owing especially to its capabilities for direct RNA sequencing, real-time analysis, and long-read length. During nanopore sequencing,
+    the sequencer measures changes in electrical current that occur as each nucleotide passes through the nanopores. A basecaller identifies the base
+    sequences according to the raw current measurements. However, due to variations in DNA and RNA molecules, noise from the sequencing process, and
+    limitations in existing methodology, accurate basecalling remains a challenge. In this paper, we introduce SqueezeCall, a novel approach that uses
+    an end-to-end Squeezeformer-based model for accurate nanopore basecalling. In SqueezeCall, convolution layers are used to down sample raw signals
+    and to model local dependencies. A Squeezeformer network is employed to capture the global context. Finally, a connectionist temporal
+    classification (CTC) decoder generates the DNA sequence by a beam search algorithm. Inspired by the Wav2vec2.0 model, we masked a proportion of
+    the time steps of the convolution outputs before feeding them to the Squeezeformer network and replaced them with a trained feature vector shared
+    between all masked time steps. Experimental results demonstrate that this method enhances our model’s ability to resist noise and allows for
+    improved basecalling accuracy. We trained SqueezeCall using a combination of three types of loss: CTC-CRF loss, intermediate CTC-CRF loss, and KL
+    loss. Ablation experiments show that all three types of loss contribute to basecalling accuracy. Experiments on multiple species further
+    demonstrate the potential of the Squeezeformer-based model to improve basecalling accuracy and its superiority over a recurrent neural network
+    (RNN)-based model and Transformer-based models.
+
+### R02594 | 2015 | Journal article | Lang: n/a
+TI: Inferring intra-motif dependencies of DNA binding sites from ChIP-seq data.
+AB: <h4>Background</h4>Statistical modeling of transcription factor binding sites is one of the classical fields in bioinformatics. The position
+    weight matrix (PWM) model, which assumes statistical independence among all nucleotides in a binding site, used to be the standard model for this
+    task for more than three decades but its simple assumptions are increasingly put into question. Recent high-throughput sequencing methods have
+    provided data sets of sufficient size and quality for studying the benefits of more complex models. However, learning more complex models
+    typically entails the danger of overfitting, and while model classes that dynamically adapt the model complexity to data have been developed,
+    effective model selection is to date only possible for fully observable data, but not, e.g., within de novo motif discovery.<h4>Results</h4>To
+    address this issue, we propose a stochastic algorithm for performing robust model selection in a latent variable setting. This algorithm yields a
+    solution without relying on hyperparameter-tuning via massive cross-validation or other computationally expensive resampling techniques. Using
+    this algorithm for learning inhomogeneous parsimonious Markov models, we study the degree of putative higher-order intra-motif dependencies for
+    transcription factor binding sites inferred via de novo motif discovery from ChIP-seq data. We find that intra-motif dependencies are prevalent
+    and not limited to first-order dependencies among directly adjacent nucleotides, but that second-order models appear to be the significantly
+    better choice.<h4>Conclusions</h4>The traditional PWM model appears to be indeed insufficient to infer realistic sequence motifs, as it is on
+    average outperformed by more complex models that take into account intra-motif dependencies. Moreover, using such models together with an
+    appropriate model selection procedure does not lead to a significant performance loss in comparison with the PWM model for any of the studied
+    transcription factors. Hence, we find it worthwhile to recommend that any modern motif discovery algorithm should attempt to take into account
+    intra-motif dependencies.
+
+### R02595 | 2022 | Journal article | Lang: n/a
+TI: SACall: A Neural Network Basecaller for Oxford Nanopore Sequencing Data Based on Self-Attention Mechanism.
+AB: Highly portable Oxford Nanopore sequencer producing long reads in real-time at low cost has made many breakthroughs in genomics studies. However,
+    a major limitation of nanopore sequencing is its high errors when deciphering DNA sequences from noisy and complex raw data. In this paper, we
+    developed an end-to-end basecaller, SACall, based on convolution layers, transformer self-attention layers and a CTC decoder. In SACall, the
+    convolution layers are used to downsample the signals and capture the local patterns. To achieve the contextual relevance of signals,
+    self-attention layers are adopted to calculate the similarity of the signals at any two positions in the raw signal sequence. Finally, the CTC
+    decoder generates the DNA sequence by a beam search algorithm. We use a benchmark consisting of nine isolated genomes to test the quality of
+    different basecallers including SACall, Albacore, and Guppy. The performances of basecallers are evaluated from the perspective of read accuracy,
+    assembly quality, and consensus accuracy. Among most of the genomes in the test benchmark, the reads basecalled by SACall have fewer errors than
+    the reads basecalled by other basecallers. When assembling the basecalled reads of each genome, the assembly from SACall basecalled reads achieves
+    a higher assembly identity. In addition, there are fewer errors in the polished assembly from reads basecalled by SACall compared to those
+    basecalled by Albacore and Guppy. In general, SACall outperforms the Nanopore official basecallers Albacore and Guppy in the benchmark. Moreover,
+    SACall is an open-source and freely available basecaller, which gives a chance for researchers to train their own basecalling models on specific
+    data and basecall Nanopore reads.
+
+### R02596 | 2018 | Journal article | Lang: n/a
+TI: Graphical classification of DNA sequences of HLA alleles by deep learning.
+AB: Alleles of human leukocyte antigen (HLA)-A DNAs are classified and expressed graphically by using artificial intelligence "Deep Learning (Stacked
+    autoencoder)". Nucleotide sequence data corresponding to the length of 822 bp, collected from the Immuno Polymorphism Database, were compressed to
+    2-dimensional representation and were plotted. Profiles of the two-dimensional plots indicate that the alleles can be classified as clusters are
+    formed. The two-dimensional plot of HLA-A DNAs gives a clear outlook for characterizing the various alleles.
+
+### R02597 | 2024 | Journal article | Lang: n/a
+TI: ARGNet: using deep neural networks for robust identification and classification of antibiotic resistance genes from sequences.
+AB: <h4>Background</h4>Emergence of antibiotic resistance in bacteria is an important threat to global health. Antibiotic resistance genes (ARGs) are
+    some of the key components to define bacterial resistance and their spread in different environments. Identification of ARGs, particularly from
+    high-throughput sequencing data of the specimens, is the state-of-the-art method for comprehensively monitoring their spread and evolution.
+    Current computational methods to identify ARGs mainly rely on alignment-based sequence similarities with known ARGs. Such approaches are limited
+    by choice of reference databases and may potentially miss novel ARGs. The similarity thresholds are usually simple and could not accommodate
+    variations across different gene families and regions. It is also difficult to scale up when sequence data are increasing.<h4>Results</h4>In this
+    study, we developed ARGNet, a deep neural network that incorporates an unsupervised learning autoencoder model to identify ARGs and a multiclass
+    classification convolutional neural network to classify ARGs that do not depend on sequence alignment. This approach enables a more efficient
+    discovery of both known and novel ARGs. ARGNet accepts both amino acid and nucleotide sequences of variable lengths, from partial (30-50 aa;
+    100-150 nt) sequences to full-length protein or genes, allowing its application in both target sequencing and metagenomic sequencing. Our
+    performance evaluation showed that ARGNet outperformed other deep learning models including DeepARG and HMD-ARG in most of the application
+    scenarios especially quasi-negative test and the analysis of prediction consistency with phylogenetic tree. ARGNet has a reduced inference runtime
+    by up to 57% relative to DeepARG.<h4>Conclusions</h4>ARGNet is flexible, efficient, and accurate at predicting a broad range of ARGs from the
+    sequencing data. ARGNet is freely available at https://github.com/id-bioinfo/ARGNet , with an online service provided at https://ARGNet.hku.hk .
+    Video Abstract.
+
+### R02598 | 2011 | Journal article | Lang: n/a
+TI: Probabilistic models for semisupervised discriminative motif discovery in DNA sequences.
+AB: Methods for discriminative motif discovery in DNA sequences identify transcription factor binding sites (TFBSs), searching only for patterns that
+    differentiate two sets (positive and negative sets) of sequences. On one hand, discriminative methods increase the sensitivity and specificity of
+    motif discovery, compared to generative models. On the other hand, generative models can easily exploit unlabeled sequences to better detect
+    functional motifs when labeled training samples are limited. In this paper, we develop a hybrid generative/discriminative model which enables us
+    to make use of unlabeled sequences in the framework of discriminative motif discovery, leading to semisupervised discriminative motif discovery.
+    Numerical experiments on yeast ChIP-chip data for discovering DNA motifs demonstrate that the best performance is obtained between the
+    purely-generative and the purely-discriminative and the semisupervised learning improves the performance when labeled sequences are limited.
+
+### R02599 | 2013 | Journal article | Lang: n/a
+TI: Detection and characterization of regulatory elements using probabilistic conditional random field and hidden Markov models.
+AB: By altering the electrostatic charge of histones or providing binding sites to protein recognition molecules, Chromatin marks have been proposed
+    to regulate gene expression, a property that has motivated researchers to link these marks to cis-regulatory elements. With the help of next
+    generation sequencing technologies, we can now correlate one specific chromatin mark with regulatory elements (e.g. enhancers or promoters) and
+    also build tools, such as hidden Markov models, to gain insight into mark combinations. However, hidden Markov models have limitation for their
+    character of generative models and assume that a current observation depends only on a current hidden state in the chain. Here, we employed two
+    graphical probabilistic models, namely the linear conditional random field model and multivariate hidden Markov model, to mark gene regions with
+    different states based on recurrent and spatially coherent character of these eight marks. Both models revealed chromatin states that may
+    correspond to enhancers and promoters, transcribed regions, transcriptional elongation, and low-signal regions. We also found that the linear
+    conditional random field model was more effective than the hidden Markov model in recognizing regulatory elements, such as promoter-, enhancer-,
+    and transcriptional elongation-associated regions, which gives us a better choice.
+
+### R02600 | 2022 | Journal article | Lang: n/a
+TI: GraphTGI: an attention-based graph embedding model for predicting TF-target gene interactions.
+AB: <h4>Motivation</h4>Interaction between transcription factor (TF) and its target genes establishes the knowledge foundation for biological
+    researches in transcriptional regulation, the number of which is, however, still limited by biological techniques. Existing computational methods
+    relevant to the prediction of TF-target interactions are mostly proposed for predicting binding sites, rather than directly predicting the
+    interactions. To this end, we propose here a graph attention-based autoencoder model to predict TF-target gene interactions using the information
+    of the known TF-target gene interaction network combined with two sequential and chemical gene characters, considering that the unobserved
+    interactions between transcription factors and target genes can be predicted by learning the pattern of the known ones. To the best of our
+    knowledge, the proposed model is the first attempt to solve this problem by learning patterns from the known TF-target gene interaction
+    network.<h4>Results</h4>In this paper, we formulate the prediction task of TF-target gene interactions as a link prediction problem on a complex
+    knowledge graph and propose a deep learning model called GraphTGI, which is composed of a graph attention-based encoder and a bilinear decoder. We
+    evaluated the prediction performance of the proposed method on a real dataset, and the experimental results show that the proposed model yields
+    outstanding performance with an average AUC value of 0.8864 +/- 0.0057 in the 5-fold cross-validation. It is anticipated that the GraphTGI model
+    can effectively and efficiently predict TF-target gene interactions on a large scale.<h4>Availability</h4>Python code and the datasets used in our
+    studies are made available at https://github.com/YanghanWu/GraphTGI.
+
+### R02601 | 2024 | Journal article | Lang: n/a
+TI: PPRTGI: A Personalized PageRank Graph Neural Network for TF-Target Gene Interaction Detection.
+AB: Transcription factors (TFs) regulation is required for the vast majority of biological processes in living organisms. Some diseases may be caused
+    by improper transcriptional regulation. Identifying the target genes of TFs is thus critical for understanding cellular processes and analyzing
+    disease molecular mechanisms. Computational approaches can be challenging to employ when attempting to predict potential interactions between TFs
+    and target genes. In this paper, we present a novel graph model (PPRTGI) for detecting TF-target gene interactions using DNA sequence features.
+    Feature representations of TFs and target genes are extracted from sequence embeddings and biological associations. Then, by combining the
+    aggregated node feature with graph structure, PPRTGI uses a graph neural network with personalized PageRank to learn interaction patterns.
+    Finally, a bilinear decoder is applied to predict interaction scores between TF and target gene nodes. We designed experiments on six datasets
+    from different species. The experimental results show that PPRTGI is effective in regulatory interaction inference, with our proposed model
+    achieving an area under receiver operating characteristic score of 93.87% and an area under precision-recall curves score of 88.79% on the human
+    dataset. This paper proposes a new method for predicting TF-target gene interactions, which provides new insights into modeling molecular networks
+    and can thus be used to gain a better understanding of complex biological systems.
+
+### R02602 | 2020 | Journal article | Lang: n/a
+TI: Epigenome-based splicing prediction using a recurrent neural network.
+AB: Alternative RNA splicing provides an important means to expand metazoan transcriptome diversity. Contrary to what was accepted previously,
+    splicing is now thought to predominantly take place during transcription. Motivated by emerging data showing the physical proximity of the
+    spliceosome to Pol II, we surveyed the effect of epigenetic context on co-transcriptional splicing. In particular, we observed that splicing
+    factors were not necessarily enriched at exon junctions and that most epigenetic signatures had a distinctly asymmetric profile around known
+    splice sites. Given this, we tried to build an interpretable model that mimics the physical layout of splicing regulation where the chromatin
+    context progressively changes as the Pol II moves along the guide DNA. We used a recurrent-neural-network architecture to predict the inclusion of
+    a spliced exon based on adjacent epigenetic signals, and we showed that distinct spatio-temporal features of these signals were key determinants
+    of model outcome, in addition to the actual nucleotide sequence of the guide DNA strand. After the model had been trained and tested (with >80%
+    precision-recall curve metric), we explored the derived weights of the latent factors, finding they highlight the importance of the asymmetric
+    time-direction of chromatin context during transcription.
+
+### R02603 | 2019 | Journal article | Lang: n/a
+TI: Autoencoder-Based Detection of Dynamic Allostery Triggered by Ligand Binding Based on Molecular Dynamics.
+AB: Dynamic allostery on proteins, triggered by regulator binding or chemical modifications, transmits information from the binding site to distant
+    regions, dramatically altering protein function. It is accompanied by subtle changes in side-chain conformations of the protein, indicating that
+    the changes in dynamics, and not rigid or large conformational changes, are essential to understand regulation of protein function. Although a lot
+    of experimental and theoretical studies have been dedicated to investigate this issue, the regulation mechanism of protein function is still being
+    debated. Here, we propose an autoencoder-based method that can detect dynamic allostery. The method is based on the comparison of time
+    fluctuations of protein structures, in the form of distance matrices, obtained from molecular dynamics simulations in ligand-bound and -unbound
+    forms. Our method detected that the changes in dynamics by ligand binding in the PDZ2 domain led to the reorganization of correlative fluctuation
+    motions among residue pairs, which revealed a different view of the correlated motions from the PCA and DCCM. In addition, other correlative
+    motions were also found as a result of the dynamic perturbation from the ligand binding, which may lead to dynamic allostery. This
+    autoencoder-based method would be usefully applied to the signal transduction and mutagenesis systems involved in protein functions and severe
+    diseases.
+
+### R02604 | 2023 | Unpublished | Lang: n/a
+TI: scTIE: data integration and inference of gene regulation using single-cell temporal multimodal data
+AB: Single-cell technologies offer unprecedented opportunities to dissect gene regulatory mecha-nisms in context-specific ways. Although there are
+    computational methods for extracting gene regulatory relationships from scRNA-seq and scATAC-seq data, the data integration problem, essential for
+    accurate cell type identification, has been mostly treated as a standalone challenge. Here we present scTIE, a unified method that integrates
+    temporal multimodal data and infers regulatory relationships predictive of cellular state changes. scTIE uses an autoencoder to embed cells from
+    all time points into a common space using iterative optimal transport, followed by extracting interpretable information to predict cell
+    trajectories. Using a variety of synthetic and real temporal multimodal datasets, we demonstrate scTIE achieves effective data integration while
+    preserving more biological signals than existing methods, particularly in the presence of batch effects and noise. Furthermore, on the exemplar
+    multiome dataset we generated from differentiating mouse embryonic stem cells over time, we demonstrate scTIE captures regulatory elements highly
+    predictive of cell transition probabilities, providing new potentials to understand the regulatory landscape driving developmental processes.
+
+### R02605 | 2016 | Journal article | Lang: n/a
+TI: GERV: a statistical method for generative evaluation of regulatory variants for transcription factor binding.
+AB: <h4>Motivation</h4>The majority of disease-associated variants identified in genome-wide association studies reside in noncoding regions of the
+    genome with regulatory roles. Thus being able to interpret the functional consequence of a variant is essential for identifying causal variants in
+    the analysis of genome-wide association studies.<h4>Results</h4>We present GERV (generative evaluation of regulatory variants), a novel
+    computational method for predicting regulatory variants that affect transcription factor binding. GERV learns a k-mer-based generative model of
+    transcription factor binding from ChIP-seq and DNase-seq data, and scores variants by computing the change of predicted ChIP-seq reads between the
+    reference and alternate allele. The k-mers learned by GERV capture more sequence determinants of transcription factor binding than a motif-based
+    approach alone, including both a transcription factor's canonical motif and associated co-factor motifs. We show that GERV outperforms existing
+    methods in predicting single-nucleotide polymorphisms associated with allele-specific binding. GERV correctly predicts a validated causal variant
+    among linked single-nucleotide polymorphisms and prioritizes the variants previously reported to modulate the binding of FOXA1 in breast cancer
+    cell lines. Thus, GERV provides a powerful approach for functionally annotating and prioritizing causal variants for experimental follow-up
+    analysis.<h4>Availability and implementation</h4>The implementation of GERV and related data are available at http://gerv.csail.mit.edu/.
+
+### R02606 | 2024 | Journal article | Lang: n/a
+TI: Chaos-driven seven-core optical transmission scheme based on DNA full information chained analog-transcription.
+AB: This paper proposes a chaos-driven seven-core optical transmission scheme based on DNA full information chained analog-transcription. Unlike
+    traditional deoxyribonucleic acid (DNA) coded encryption schemes in the bit dimension, this scheme uses chaotic sequences to generate perturbed
+    bit streams corresponding to the initial bit stream. These two sets of bit streams are encoded from a set of DNA double-stranded sequences, which
+    are then intertwined into a single-stranded DNA containing all the information through the full-information class transcription algorithm proposed
+    in this paper. Finally, the DNA decoding process is driven by a set of sequences derived from another chaotic model to transform the DNA sequence
+    containing all information back into a bit sequence for subsequent transmission. Additional chaotic sequences interfere with the subcarriers,
+    symbols, and constellation angles. Moreover, to maintain spectral efficiency, hiding the key in the frame header allows for the dynamic
+    simultaneous transmission of signal and key. The transmission of encrypted 16 quadrature amplitude modulation-orthogonal chirp division
+    multiplexing (16QAM-OCDM) signals is experimentally demonstrated at a net bit rate of 51.72 Gb/s over 2 km weakly coupled seven-core fiber. At the
+    receiving end, the correct key decoder is able to accurately recover the data, while the bit error ratio (BER) at the illegal receiving end is
+    0.5. Finally, quantitative experiments validate the receiver-side decryption algorithm, showing that the proposed encryption scheme achieves a
+    large key space of 10<sup>397</sup>. The key can be fully decoded when the optical power is above -20dBm. This scheme significantly enhances the
+    security and flexibility of the communication system, making it a promising candidate for future optical communication physical layer encryption.
+
+### R02607 | 2021 | Unpublished | Lang: n/a
+TI: <i>De Novo</i>  Prediction of RNA 3D Structures with Deep Learning
+AB: We present a Deep Learning approach to predict 3D folding structures of RNAs from their nucleic acid sequence. Our approach combines an
+    autoregressive Deep Generative Model, Monte Carlo Tree Search, and a Score Model to find and rank the most likely folding structures for a given
+    RNA sequence. We confirm the predictive power of our approach by setting new benchmarks for some longer sequences in a simulated blind test of the
+    RNA Puzzles prediction challenge.
+
+### R02608 | 2015 | Unpublished | Lang: n/a
+TI: GERV: A Statistical Method for Generative Evaluation of Regulatory Variants for Transcription Factor Binding
+AB: The majority of disease-associated variants identified in genome-wide association studies (GWAS) reside in noncoding regions of the genome with
+    regulatory roles. Thus being able to interpret the functional consequence of a variant is essential for identifying causal variants in the
+    analysis of GWAS studies. We present GERV (Generative Evaluation of Regulatory Variants), a novel computational method for predicting regulatory
+    variants that affect transcription factor binding. GERV learns a k-mer based generative model of transcription factor binding from ChIP-seq and
+    DNase-seq data, and scores variants by computing the change of predicted ChIP-seq reads between the reference and alternate allele. The k-mers
+    learned by GERV capture more sequence determinants of transcription factor binding than a motif-based approach alone, including both a
+    transcription factor’s canonical motif as well as associated co-factor motifs. We show that GERV outperforms existing methods in predicting SNPs
+    associated with allele-specific binding. GERV correctly predicts a validated causal variant among linked SNPs, and prioritizes the variants
+    previously reported to modulate the binding of FOXA1 in breast cancer cell lines. Thus, GERV provides a powerful approach for functionally
+    an-notating and prioritizing causal variants for experimental follow-up analysis. The implementation of GERV and related data are available at
+    http://gerv.csail.mit.edu/
+
+### R02609 | 2010 | Journal article | Lang: n/a
+TI: Modeling the evolution of regulatory elements by simultaneous detection and alignment with phylogenetic pair HMMs.
+AB: The computational detection of regulatory elements in DNA is a difficult but important problem impacting our progress in understanding the complex
+    nature of eukaryotic gene regulation. Attempts to utilize cross-species conservation for this task have been hampered both by evolutionary changes
+    of functional sites and poor performance of general-purpose alignment programs when applied to non-coding sequence. We describe a new and flexible
+    framework for modeling binding site evolution in multiple related genomes, based on phylogenetic pair hidden Markov models which explicitly model
+    the gain and loss of binding sites along a phylogeny. We demonstrate the value of this framework for both the alignment of regulatory regions and
+    the inference of precise binding-site locations within those regions. As the underlying formalism is a stochastic, generative model, it can also
+    be used to simulate the evolution of regulatory elements. Our implementation is scalable in terms of numbers of species and sequence lengths and
+    can produce alignments and binding-site predictions with accuracy rivaling or exceeding current systems that specialize in only alignment or only
+    binding-site prediction. We demonstrate the validity and power of various model components on extensive simulations of realistic sequence data and
+    apply a specific model to study Drosophila enhancers in as many as ten related genomes and in the presence of gain and loss of binding sites.
+    Different models and modeling assumptions can be easily specified, thus providing an invaluable tool for the exploration of biological hypotheses
+    that can drive improvements in our understanding of the mechanisms and evolution of gene regulation.
+
+### R02610 | 2023 | Journal article | Lang: n/a
+TI: DapNet-HLA: Adaptive dual-attention mechanism network based on deep learning to predict non-classical HLA binding sites.
+AB: Human leukocyte antigen (HLA) plays a vital role in immunomodulatory function. Studies have shown that immunotherapy based on non-classical HLA
+    has essential applications in cancer, COVID-19, and allergic diseases. However, there are few deep learning methods to predict non-classical HLA
+    alleles. In this work, an adaptive dual-attention network named DapNet-HLA is established based on existing datasets. Firstly, amino acid
+    sequences are transformed into digital vectors by looking up the table. To overcome the feature sparsity problem caused by unique one-hot
+    encoding, the fused word embedding method is used to map each amino acid to a low-dimensional word vector optimized with the training of the
+    classifier. Then, we use the GCB (group convolution block), SENet attention (squeeze-and-excitation networks), BiLSTM (bidirectional long
+    short-term memory network), and Bahdanau attention mechanism to construct the classifier. The use of SENet can make the weight of the effective
+    feature map high, so that the model can be trained to achieve better results. Attention mechanism is an Encoder-Decoder model used to improve the
+    effectiveness of RNN, LSTM or GRU (gated recurrent neural network). The ablation experiment shows that DapNet-HLA has the best adaptability for
+    five datasets. On the five test datasets, the ACC index and MCC index of DapNet-HLA are 4.89% and 0.0933 higher than the comparison method,
+    respectively. According to the ROC curve and PR curve verified by the 5-fold cross-validation, the AUC value of each fold has a slight
+    fluctuation, which proves the robustness of the DapNet-HLA. The codes and datasets are accessible at https://github.com/JYY625/DapNet-HLA.
+
+### R02611 | 2019 | Journal article | Lang: n/a
+TI: An approximate full-likelihood method for inferring selection and allele frequency trajectories from DNA sequence data.
+AB: Most current methods for detecting natural selection from DNA sequence data are limited in that they are either based on summary statistics or a
+    composite likelihood, and as a consequence, do not make full use of the information available in DNA sequence data. We here present a new
+    importance sampling approach for approximating the full likelihood function for the selection coefficient. Our method CLUES treats the ancestral
+    recombination graph (ARG) as a latent variable that is integrated out using previously published Markov Chain Monte Carlo (MCMC) methods. The
+    method can be used for detecting selection, estimating selection coefficients, testing models of changes in the strength of selection, estimating
+    the time of the start of a selective sweep, and for inferring the allele frequency trajectory of a selected or neutral allele. We perform
+    extensive simulations to evaluate the method and show that it uniformly improves power to detect selection compared to current popular methods
+    such as nSL and SDS, and can provide reliable inferences of allele frequency trajectories under many conditions. We also explore the potential of
+    our method to detect extremely recent changes in the strength of selection. We use the method to infer the past allele frequency trajectory for a
+    lactase persistence SNP (MCM6) in Europeans. We also infer the trajectory of a SNP (EDAR) in Han Chinese, finding evidence that this allele's age
+    is much older than previously claimed. We also study a set of 11 pigmentation-associated variants. Several genes show evidence of strong selection
+    particularly within the last 5,000 years, including ASIP, KITLG, and TYR. However, selection on OCA2/HERC2 seems to be much older and, in contrast
+    to previous claims, we find no evidence of selection on TYRP1.
+
+### R02612 | 2022 | Unpublished | Lang: n/a
+TI: SIMBA: SIngle-cell eMBedding Along with features
+AB: <title>Abstract</title>  <p>Recent advances in single-cell omics technologies enable the individual and joint profiling of cellular measurements.
+    Currently, most single-cell analysis pipelines are cluster-centric and cannot explicitly model the interactions between different feature types.
+    In addition, single-cell methods are generally designed for a particular task as distinct single-cell problems are formulated differently. To
+    address these current shortcomings, we present SIMBA, a graph embedding method that jointly embeds single cells and their defining features, such
+    as genes, chromatin accessible regions, and transcription factor binding sequences into a common latent space. By leveraging the co-embedding of
+    cells and features, SIMBA allows for the study of cellular heterogeneity, clustering-free marker discovery, gene regulation inference, batch
+    effect removal, and omics data integration. SIMBA has been extensively applied to scRNA-seq, scATAC-seq, and dual-omics data. We show that SIMBA
+    provides a single framework that allows diverse single-cell analysis problems to be formulated in a unified way and thus simplifies the
+    development of new analyses and integration of other single-cell modalities. SIMBA is implemented as an efficient, comprehensive, and extensible
+    Python library (https://simba-bio.readthedocs.io) for the analysis of single-cell omics data using graph embedding.</p>
+
+### R02613 | 2022 | Journal article | Lang: n/a
+TI: Robust inference of population size histories from genomic sequencing data.
+AB: Unraveling the complex demographic histories of natural populations is a central problem in population genetics. Understanding past demographic
+    events is of general anthropological interest, but is also an important step in establishing accurate null models when identifying adaptive or
+    disease-associated genetic variation. An important class of tools for inferring past population size changes from genomic sequence data are
+    Coalescent Hidden Markov Models (CHMMs). These models make efficient use of the linkage information in population genomic datasets by using the
+    local genealogies relating sampled individuals as latent states that evolve along the chromosome in an HMM framework. Extending these models to
+    large sample sizes is challenging, since the number of possible latent states increases rapidly. Here, we present our method CHIMP (CHMM
+    History-Inference Maximum-Likelihood Procedure), a novel CHMM method for inferring the size history of a population. It can be applied to large
+    samples (hundreds of haplotypes) and only requires unphased genomes as input. The two implementations of CHIMP that we present here use either the
+    height of the genealogical tree (TMRCA) or the total branch length, respectively, as the latent variable at each position in the genome. The
+    requisite transition and emission probabilities are obtained by numerically solving certain systems of differential equations derived from the
+    ancestral process with recombination. The parameters of the population size history are subsequently inferred using an Expectation-Maximization
+    algorithm. In addition, we implement a composite likelihood scheme to allow the method to scale to large sample sizes. We demonstrate the
+    efficiency and accuracy of our method in a variety of benchmark tests using simulated data and present comparisons to other state-of-the-art
+    methods. Specifically, our implementation using TMRCA as the latent variable shows comparable performance and provides accurate estimates of
+    effective population sizes in intermediate and ancient times. Our method is agnostic to the phasing of the data, which makes it a promising
+    alternative in scenarios where high quality data is not available, and has potential applications for pseudo-haploid data.
+
+### R02614 | 2026 | Unpublished | Lang: n/a
+TI: Effects of protein interface mutations on protein quality and affinity
+AB: Accurately modeling antibody-antigen interactions requires distinguishing intrinsic binding affinity (“  protein-interaction ”) from protein
+    biophysical properties (“  protein-quality ”), including folding, stability, and expression. However, high-throughput mutational measurements
+    commonly used to train and benchmark computational models often conflate these effects, obscuring the true determinants of molecular recognition.
+    Here, we present an experimental and analytical framework to disentangle  protein-interaction effects from  protein-quality effects in
+    single-domain antibody (VHH)-antigen binding. Using a large-scale deep mutational scanning (DMS) dataset spanning four VHH-antigen complexes, with
+    single and double mutations in both partners, we introduce control binders to quantify  protein-quality changes independently of
+    protein-interaction . This enables decomposition of experimentally measured affinity into  protein-interaction and  protein-quality components at
+    scale. Leveraging the disentangled dataset, we evaluated state-of-the-art structure- and sequence-based models for  protein-quality and
+    protein-interaction prediction and show that their performance largely reflects  protein-quality rather than  protein-interaction effects. Our
+    results highlight a major confounder in current datasets and suggest that accounting for  protein-quality will be essential for training
+    next-generation affinity-prediction models.  <h4>Nomenclature</h4>  <h4>Antibody related terms</h4>  Primary VHH : The VHH of a VHH-antigen
+    complex for which the paratope and the epitope weremutated.  Control VHH : A second VHH that binds to the same antigen as the primary VHH but has
+    non-overlapping epitope positions and therefore does not bind to any of the mutated antigen positions.  <h4>Affinity-related terms</h4>  Real
+    Affinity : “The strength of the interaction between two […] molecules that bind reversibly (interact)”  1 . In the context of antibody-antigen
+    binding, it quantifies interactions between active proteins (which are expressed and correctly folded  2 and are therefore functionally and
+    biologically active (see below). It is commonly quantified by the equilibrium dissociation constant, K  D .  Observed affinity (°K  D ):  The
+    interaction strength experimentally measured between two molecules. Unlike real affinity, this value is confounded by the biophysical properties
+    of the individual binding partners, specifically their folding, stability, and expression levels. Consequently, the observed affinity often
+    differs from the real/intrinsic affinity if a significant fraction of the protein population is inactive  3 .  NOTE: Unless otherwise specified,
+    °K  D is reported in - log10 space. For example, a °K  D of -9 corresponds to 10  -9 M or 1nM.  Change in observed affinity (Δ°K  D )  : The shift
+    in the observed affinity between two proteins upon mutation, reported as the log  10 -transformed fold change. A value of 1 reflects a 10-fold
+    difference, a value of 2 a 100-fold difference, etc. This aggregate change resolves into two distinct biophysical components  2, 4 :
+    Protein-interaction change:  The change in the intrinsic thermodynamic affinity between the two binding partners, each in its active state (i.e.,
+    the specific change in interface Gibbs free energy because both enthalpy and entropy are considered).  Protein-quality change:  The change in the
+    fraction of the mutated protein population that is biologically active - meaning it is expressed, correctly folded, and stable  2, 5 .  Folding:
+    The process that guides the polypeptide chain toward its native conformation, which is a prerequisite for forming a functional binding site.
+    Stability: The thermodynamic capacity to maintain the folded structure over time and under physiological conditions. Stability (decrease in Gibbs
+    free energy from the unfolded to the folded state) ensures the binding interface remains intact and prevents competing processes such as
+    aggregation  6 .  Expression: The steady-state abundance of the protein. This is largely dependent on proper folding and stability, as cellular
+    quality control mechanisms degrade proteins that fail to fold or remain stable at functional concentrations.  Change in relative affinity (ΔΔ°K  D
+    )  : the difference between the Δ°K  D of the primary VHH compared to the control VHH for a given epitope mutation.  <h4>Model-related terms</h4>
+    ESM-IF1 sc : Single-chain (sc) structure-conditioned inverse folding model (ESM-IF1), using the isolated monomer structure of the mutated protein:
+    either the VHH or the antigen  7 .  ESM-IF1 mc : Multi-chain (mc) structure-conditioned model (ESM-IF1), using the full complex structure (both
+    antibody and antigen)  7 .  Stability prediction score : Score that represents the predicted change in stability based on a single mutation,
+    normally represented as ΔΔG.
+
+### R02615 | 2023 | Journal article | Lang: n/a
+TI: An efficient circRNA-miRNA interaction prediction model by combining biological text mining and wavelet diffusion-based sparse network structure
+    embedding.
+AB: <h4>Motivation</h4>Accumulating clinical evidence shows that circular RNA (circRNA) plays an important regulatory role in the occurrence and
+    development of human diseases, which is expected to provide a new perspective for the diagnosis and treatment of related diseases. Using
+    computational methods can provide high probability preselection for wet experiments to save resources. However, due to the lack of neighborhood
+    structure in sparse biological networks, the model based on network embedding and graph embedding is difficult to achieve ideal
+    results.<h4>Results</h4>In this paper, we propose BioDGW-CMI, which combines biological text mining and wavelet diffusion-based sparse network
+    structure embedding to predict circRNA-miRNA interaction (CMI). In detail, BioDGW-CMI first uses the Bidirectional Encoder Representations from
+    Transformers (BERT) for biological text mining to mine hidden features in RNA sequences, then constructs a CMI network, obtains the topological
+    structure embedding of nodes in the network through heat wavelet diffusion patterns. Next, the Denoising autoencoder organically combines the
+    structural features and Gaussian kernel similarity, finally, the feature is sent to lightGBM for training and prediction. BioDGW-CMI achieves the
+    highest prediction performance in all three datasets in the field of CMI prediction. In the case study, all the 8 pairs of CMI based on circ-ITCH
+    were successfully predicted.<h4>Availability</h4>The data and source code can be found at https://github.com/1axin/BioDGW-CMI-model.
+
+### R02616 | 2019 | Journal article | Lang: n/a
+TI: Graph Convolutional Neural Networks for Predicting Drug-Target Interactions.
+AB: Accurate determination of target-ligand interactions is crucial in the drug discovery process. In this paper, we propose a graph-convolutional
+    (Graph-CNN) framework for predicting protein-ligand interactions. First, we built an unsupervised graph-autoencoder to learn fixed-size
+    representations of protein pockets from a set of representative druggable protein binding sites. Second, we trained two Graph-CNNs to
+    automatically extract features from pocket graphs and 2D ligand graphs, respectively, driven by binding classification labels. We demonstrate that
+    graph-autoencoders can learn fixed-size representations for protein pockets of varying sizes and the Graph-CNN framework can effectively capture
+    protein-ligand binding interactions without relying on target-ligand complexes. Across several metrics, Graph-CNNs achieved better or comparable
+    performance to 3DCNN ligand-scoring, AutoDock Vina, RF-Score, and NNScore on common virtual screening benchmark data sets. Visualization of key
+    pocket residues and ligand atoms contributing to the classification decisions confirms that our networks are able to detect important interface
+    residues and ligand atoms within the pockets and ligands, respectively.
+
+### R02617 | 2024 | Journal article | Lang: n/a
+TI: MotifHub: Detection of trans-acting DNA motif group with probabilistic modeling algorithm.
+AB: <h4>Background</h4>Trans-acting factors are of special importance in transcription regulation, which is a group of proteins that can directly or
+    indirectly recognize or bind to the 8-12 bp core sequence of cis-acting elements and regulate the transcription efficiency of target genes. The
+    progressive development in high-throughput chromatin capture technology (e.g., Hi-C) enables the identification of chromatin-interacting sequence
+    groups where trans-acting DNA motif groups can be discovered. The problem difficulty lies in the combinatorial nature of DNA sequence pattern
+    matching and its underlying sequence pattern search space.<h4>Method</h4>Here, we propose to develop MotifHub for trans-acting DNA motif group
+    discovery on grouped sequences. Specifically, the main approach is to develop probabilistic modeling for accommodating the stochastic nature of
+    DNA motif patterns.<h4>Results</h4>Based on the modeling, we develop global sampling techniques based on EM and Gibbs sampling to address the
+    global optimization challenge for model fitting with latent variables. The results reflect that our proposed approaches demonstrate promising
+    performance with linear time complexities.<h4>Conclusion</h4>MotifHub is a novel algorithm considering the identification of both DNA co-binding
+    motif groups and trans-acting TFs. Our study paves the way for identifying hub TFs of stem cell development (OCT4 and SOX2) and determining
+    potential therapeutic targets of prostate cancer (FOXA1 and MYC). To ensure scientific reproducibility and long-term impact, its
+    matrix-algebra-optimized source code is released at http://bioinfo.cs.cityu.edu.hk/MotifHub.
+
+### R02618 | 2022 | Unpublished | Lang: n/a
+TI: Espalier: Efficient tree reconciliation and ARG reconstruction using maximum agreement forests
+AB: In the presence of recombination individuals may inherit different regions of their genome from different ancestors, resulting in a mosaic of
+    phylogenetic histories across their genome. Ancestral recombination graphs (ARGs) can capture how phylogenetic relationships vary across the
+    genome due to recombination, but reconstructing ARGs from genomic sequence data is notoriously difficult. Here we present a method for reconciling
+    discordant phylogenetic trees and reconstructing ARGs using maximum agreement forests (MAFs). Given two discordant trees, a MAF identifies a set
+    of topologically concordant subtrees present in both trees. We show how discordant trees can be reconciled through their MAF in a way that retains
+    discordances strongly supported by sequence data while eliminating conflicts likely attributable to phylogenetic noise. We further show how MAFs
+    and our reconciliation approach can be combined to select a path of local trees across the genome that maximizes the likelihood of the genomic
+    sequence data, minimizes discordance between neighboring local trees, and identifies the recombination events necessary to explain remaining
+    discordances to obtain a fully connected ARG. While heuristic, our ARG reconstruction approach is often as accurate as more exact methods while
+    being much more computationally efficient. Moreover, important demographic parameters such as recombination rates can be accurately estimated from
+    reconstructed ARGs. Finally, we apply our approach to plant infecting RNA viruses in the genus  Potyvirus to demonstrate how true recombination
+    events can be disentangled from phylogenetic noise using our ARG reconstruction methods.
+
+### R02619 | 2023 | Unpublished | Lang: n/a
+TI: ARGNet: using deep neural networks for robust identification and classification of antibiotic resistance genes from sequences
+AB: <title>Abstract</title>  <p>Background  Emergence of antibiotic resistance in bacteria is an important threat to global health. Antibiotic
+    resistance genes (ARGs) are some of the key components to define bacterial resistance and their spread in different environments. Identification
+    of ARGs, particularly from high-throughput sequencing data of the specimens, is the state-of-the-art method for comprehensively monitoring their
+    spread and evolution. Current computational methods to identify ARGs mainly rely on alignment-based sequence similarities with known ARGs. Such
+    approaches are limited by choice of reference databases and may potentially miss novel ARGs. The similarity thresholds are usually simple and
+    could not accommodate variations across different gene families and regions. It is also difficult to scale up when sequence data are increasing.
+    Results  In this study, we developed ARGNet, a deep neural network that incorporates an unsupervised learning autoencoder model to identify ARGs,
+    and a multiclass classification convolutional neural network to classify ARGs that does not depend on sequence alignment. This approach enables a
+    more efficient discovery of both known and novel ARGs. ARGNet accepts both amino acid and nucleotide sequences of variable lengths, from partial
+    (30–50 aa; 100-150nt) sequences to full-length protein or genes, allowing its application in both target sequencing and metagenomic sequencing.
+    Our performance evaluation showed that ARGNet outperformed other deep learning models including DeepARG and HMD-ARG in most of the application
+    scenarios especially quasi-negative test and the analysis of prediction consistancy with phylogenetic tree. ARGNet has a reduced inference runtime
+    by up to 57% relative to DeepARG. Conclusions  ARGNet is flexible, efficient, and accurate at predicting a broad range of ARGs from the sequencing
+    data. ARGNet is freely available at https://github.com/id-bioinfo/ARGNet, with an online service provided at https://ARGNet.hku.hk.</p>
+
+### R02620 | 2021 | Unpublished | Lang: n/a
+TI: Epiphany: predicting Hi-C contact maps from 1D epigenomic signals
+AB: Recent deep learning models that predict the Hi-C contact map from DNA sequence achieve promising accuracy but cannot generalize to new cell types
+    and indeed do not capture cell-type-specific differences among training cell types. We propose Epiphany, a neural network to predict
+    cell-type-specific Hi-C contact maps from five epigenomic tracks that are already available in hundreds of cell types and tissues: DNase I
+    hypersensitive sites and ChIP-seq for CTCF, H3K27ac, H3K27me3, and H3K4me3. Epiphany uses 1D convolutional layers to learn local representations
+    from the input tracks, a bidirectional long short-term memory (Bi-LSTM) layers to capture long term dependencies along the epigenome, as well as a
+    generative adversarial network (GAN) architecture to encourage contact map realism. To improve the usability of predicted contact matrices, we
+    trained and evaluated models using multiple normalization and matrix balancing techniques including KR, ICE, and HiC-DC+ Z-score and
+    observed-over-expected count ratio. Epiphany is trained with a combination of MSE and adversarial (i.a., a GAN) loss to enhance its ability to
+    produce realistic Hi-C contact maps for downstream analysis. Epiphany shows robust performance and generalization to held-out chromosomes within
+    and across cell types and species, and its predicted contact matrices yield accurate TAD and significant interaction calls. At inference time,
+    Epiphany can be used to study the contribution of specific epigenomic peaks to 3D architecture and to predict the structural changes caused by
+    perturbations of epigenomic signals.
+
+### R02621 | 2023 | Journal article | Lang: n/a
+TI: Multi-omic single-cell velocity models epigenome-transcriptome interactions and improves cell fate prediction.
+AB: Multi-omic single-cell datasets, in which multiple molecular modalities are profiled within the same cell, offer an opportunity to understand the
+    temporal relationship between epigenome and transcriptome. To realize this potential, we developed MultiVelo, a differential equation model of
+    gene expression that extends the RNA velocity framework to incorporate epigenomic data. MultiVelo uses a probabilistic latent variable model to
+    estimate the switch time and rate parameters of chromatin accessibility and gene expression and improves the accuracy of cell fate prediction
+    compared to velocity estimates from RNA only. Application to multi-omic single-cell datasets from brain, skin and blood cells reveals two distinct
+    classes of genes distinguished by whether chromatin closes before or after transcription ceases. We also find four types of cell states: two
+    states in which epigenome and transcriptome are coupled and two distinct decoupled states. Finally, we identify time lags between transcription
+    factor expression and binding site accessibility and between disease-associated SNP accessibility and expression of the linked genes. MultiVelo is
+    available on PyPI, Bioconda and GitHub ( https://github.com/welch-lab/MultiVelo ).
+
+### R02622 | 2021 | Journal article | Lang: n/a
+TI: Halcyon: an accurate basecaller exploiting an encoder-decoder model with monotonic attention.
+AB: <h4>Motivation</h4>In recent years, nanopore sequencing technology has enabled inexpensive long-read sequencing, which promises reads longer than
+    a few thousand bases. Such long-read sequences contribute to the precise detection of structural variations and accurate haplotype phasing.
+    However, deciphering precise DNA sequences from noisy and complicated nanopore raw signals remains a crucial demand for downstream analyses based
+    on higher-quality nanopore sequencing, although various basecallers have been introduced to date.<h4>Results</h4>To address this need, we
+    developed a novel basecaller, Halcyon, that incorporates neural-network techniques frequently used in the field of machine translation. Our model
+    employs monotonic-attention mechanisms to learn semantic correspondences between nucleotides and signal levels without any pre-segmentation
+    against input signals. We evaluated performance with a human whole-genome sequencing dataset and demonstrated that Halcyon outperformed existing
+    third-party basecallers and achieved competitive performance against the latest Oxford Nanopore Technologies' basecallers.<h4>Availabilityand
+    implementation</h4>The source code (halcyon) can be found at https://github.com/relastle/halcyon.
+
+### R02623 | 2021 | Unpublished | Lang: n/a
+TI: SIMBA: SIngle-cell eMBedding Along with features
+AB: Recent advances in single-cell omics technologies enable the individual and joint profiling of cellular measurements. Currently, most single-cell
+    analysis pipelines are cluster-centric and cannot explicitly model the interactions between different feature types. In addition, single-cell
+    methods are generally designed for a particular task as distinct single-cell problems are formulated differently. To address these current
+    shortcomings, we present  SIMBA , a graph embedding method that jointly embeds single cells and their defining features, such as genes, chromatin
+    accessible regions, and transcription factor binding sequences into a common latent space. By leveraging the co-embedding of cells and features,
+    SIMBA allows for the study of cellular heterogeneity, clustering-free marker discovery, gene regulation inference, batch effect removal, and omics
+    data integration. SIMBA has been extensively applied to scRNA-seq, scATAC-seq, and dual-omics data. We show that SIMBA provides a single framework
+    that allows diverse single-cell analysis problems to be formulated in a unified way and thus simplifies the development of new analyses and
+    integration of other single-cell modalities. SIMBA is implemented as an efficient, comprehensive, and extensible Python library (
+    https://simba-bio.readthedocs.io ) for the analysis of single-cell omics data using graph embedding.
+
+### R02624 | 2022 | Journal article | Lang: n/a
+TI: MSRCall: a multi-scale deep neural network to basecall Oxford Nanopore sequences.
+AB: <h4>Motivation</h4>MinION, a third-generation sequencer from Oxford Nanopore Technologies, is a portable device that can provide long-nucleotide
+    read data in real-time. It primarily aims to deduce the makeup of nucleotide sequences from the ionic current signals generated when passing
+    DNA/RNA fragments through nanopores charged with a voltage difference. To determine nucleotides from measured signals, a translation process known
+    as basecalling is required. However, compared to NGS basecallers, the calling accuracy of MinION still needs to be improved.<h4>Results</h4>In
+    this work, a simple but powerful neural network architecture called multi-scale recurrent caller (MSRCall) is proposed. MSRCall comprises a
+    multi-scale structure, recurrent layers, a fusion block and a connectionist temporal classification decoder. To better identify both short-and
+    long-range dependencies, the recurrent layer is redesigned to capture various time-scale features with a multi-scale structure. The results show
+    that MSRCall outperforms other basecallers in terms of both read and consensus accuracies.<h4>Availability and implementation</h4>MSRCall is
+    available at: https://github.com/d05943006/MSRCall.<h4>Supplementary information</h4>Supplementary data are available at Bioinformatics online.
+
+### R02625 | 2021 | Journal article | Lang: n/a
+TI: Phylogenetic Networks and Parameters Inferred from HIV Nucleotide Sequences of High-Risk and General Population Groups in Uganda: Implications for
+    Epidemic Control.
+AB: Phylogenetic inference is useful in characterising HIV transmission networks and assessing where prevention is likely to have the greatest impact.
+    However, estimating parameters that influence the network structure is still scarce, but important in evaluating determinants of HIV spread. We
+    analyzed 2017 HIV <i>pol</i> sequences (728 Lake Victoria fisherfolk communities (FFCs), 592 female sex workers (FSWs) and 697 general population
+    (GP)) to identify transmission networks on Maximum Likelihood (ML) phylogenetic trees and refined them using time-resolved phylogenies. Network
+    generative models were fitted to the observed degree distributions and network parameters, and corrected Akaike Information Criteria and Bayesian
+    Information Criteria values were estimated. 347 (17.2%) HIV sequences were linked on ML trees (maximum genetic distance ≤4.5%, ≥95% bootstrap
+    support) and, of these, 303 (86.7%) that consisted of pure A1 (n = 168) and D (n = 135) subtypes were analyzed in BEAST v1.8.4. The majority of
+    networks (at least 40%) were found at a time depth of ≤5 years. The waring and yule models fitted best networks of FFCs and FSWs respectively
+    while the negative binomial model fitted best networks in the GP. The network structure in the HIV-hyperendemic FFCs is likely to be scale-free
+    and shaped by preferential attachment, in contrast to the GP. The findings support the targeting of interventions for FFCs in a timely manner for
+    effective epidemic control. Interventions ought to be tailored according to the dynamics of the HIV epidemic in the target population and
+    understanding the network structure is critical in ensuring the success of HIV prevention programs.
+
+### R02626 | 2021 | Unpublished | Lang: n/a
+TI: MSRCall: A Multi-scale Deep Neural Network to Basecall Oxford Nanopore Sequences
+AB: <h4>  A  bstract </h4>  MinION, a third-generation sequencer from Oxford Nanopore Technologies, is a portable device that can provide long
+    nucleotide read data in real-time. It primarily aims to deduce the makeup of nucleotide sequences from the ionic current signals generated when
+    passing DNA/RNA fragments through nanopores charged with a voltage difference. To determine the nucleotides from the measured signals, a
+    translation process known as basecalling is required. However, compared to NGS basecallers, the calling accuracy of MinION still needs to be
+    improved. In this work, a simple but powerful neural network architecture called MSRCall is proposed. MSRCall comprises a multi-scale structure,
+    recurrent layers, a fusion block, and a CTC decoder. To better identify both short-range and long-range dependencies, the recurrent layer is
+    redesigned to capture various time-scale features with a multi-scale structure. The results show that MSRCall outperforms other basecallers in
+    terms of both read and consensus accuracies.
+
+### R02627 | 2023 | Journal article | Lang: n/a
+TI: MDB-14. MULTI-OMICS OF HUMAN MEDULLOBLASTOMAS AND GENETIC LINEAGE TRACING IN VIVO IDENTIFY REGULATORS OF STEM-CELL MAINTENANCE
+AB: Abstract Recent studies implicate the glutamatergic lineage of the rhombic lip (RL) as the origin of group 3/4 medulloblastomas (MBs). MB stem
+    cells resemble stalled RL progenitors and targeting common pluripotency factors induces differentiated phenotypes. However, the genetic and
+    epigenetic regulators of stemness in MB remain incompletely understood. We profiled tissues resected from 38 patients who underwent surgery for MB
+    at UCSF via single-nucleus RNA sequencing (snRNA-seq). Of these, 13 were also subjected to single-cell assay for transposase-accessible chromatin
+    by sequencing (scATAC-seq). These assays generated 560,509 and 71,276 cells respectively, after quality control. Motif and latent-space analyses
+    were used to infer cell-type specific transcription-factor expression and binding, and associated cis-regulatory enhancers. Further, we performed
+    single-cell genetic lineage tracing on xenografts obtained from two distinct group-3/4 patient-derived lines, engineered to express heritable
+    barcodes. We trained a machine-learning classifier on public snRNA-seq of human RL and classified Nestin-high quiescent stem-like cells,
+    Nestin-moderate/ASPM-high proliferating progenitor cells, and glutamatergic lineage cells at various stages of differentiation in our MB clinical
+    specimens and xenografts. Integrated analysis of these datasets maps the transition from quiescent to proliferating stem-like MB cells to more
+    differentiated cell types at the level of transcription-factor activity and binding. We found that both the expression and binding of epigenetic
+    regulators SUZ12, EZH2, DNMT1, and BRD7/8 were high in stem cells, but attenuated during lineage commitment. This was also the case for genes
+    known to maintain neural stem cells in the developing brain, e.g. LIN28, FOXO3, HES6, LHX1/2/4, NUP98. Comparative analysis of developmental and
+    MB gene expression, with motif analysis, implicates a conserved embryonal mechanism for indefinite replicative division in MB stem-like cells.
+    These studies provide a single-cell atlas of transcriptomic and epigenetic cellular states in human MB, a map of MB cellular hierarchical
+    organization and transcription-factor regulation of stem-cell maintenance in vivo.
+
+### R02628 | 2022 | Journal article | Lang: n/a
+TI: Modulating brain integrative actions as a new perspective on pharmacological approaches to neuropsychiatric diseases.
+AB: A critical aspect of drug development in the therapy of neuropsychiatric diseases is the "Target Problem", that is, the selection of a proper
+    target after not simply the etiopathological classification but rather the detection of the supposed structural and/or functional alterations in
+    the brain networks. There are novel ways of approaching the development of drugs capable of overcoming or at least reducing the deficits without
+    triggering deleterious side effects. For this purpose, a model of brain network organization is needed, and the main aspects of its integrative
+    actions must also be established. Thus, to this aim we here propose an updated model of the brain as a hyper-network in which i) the penta-partite
+    synapses are suggested as key nodes of the brain hyper-network and ii) interacting cell surface receptors appear as both decoders of signals
+    arriving to the network and targets of central nervous system diseases. The integrative actions of the brain networks follow the "Russian Doll
+    organization" including the micro (i.e., synaptic) and nano (i.e., molecular) levels. In this scenario, integrative actions result primarily from
+    protein-protein interactions. Importantly, the macromolecular complexes arising from these interactions often have novel structural binding sites
+    of allosteric nature. Taking G protein-coupled receptors (GPCRs) as potential targets, GPCRs heteromers offer a way to increase the selectivity of
+    pharmacological treatments if proper allosteric drugs are designed. This assumption is founded on the possible selectivity of allosteric
+    interventions on G protein-coupled receptors especially when organized as "Receptor Mosaics" at penta-partite synapse level.
+
+### R02629 | 2022 | Unpublished | Lang: n/a
+TI: scAEQN: A Batch Correction Joint Dimension Reduction Method on scRNA- seq Data
+AB: <h4>Background: </h4> With the continuous progress of single-cell RNA sequencing technology, the scale of single-cell RNA sequence(scRNA-seq)
+    dataset is increasing, which produces batch effects and affects the downstream analysis of scRNA-seq datasets, such as cluster analysis, gene
+    differential expression analysis, and so on. Results  Based on the background, we propose a novel batch correction joint dimensionality reduction
+    method named scAEQN, which utilizes the QuantNorm to obtain coefficient matrix and constructs autoencoder to approximate the coefficient matrix,
+    and eventually obtains the low-dimensional representation and the reconstruct of the data. We compared different batch correction methods on six
+    real single-cell RNA sequencing datasets, and scAEQN outperforms benchmark batch-effect correction methods in downstream analyses. Conclusion
+    scAEQN can remove batch effects effectively and retain cell type cluster pattern greatly, which provides strong support for downstream analysis.
+    scAEQN improves the performance of clustering and selects more representative differential expression genes in the analysis of gene differential
+    expression.
+
+### R02630 | 2017 | Journal article | Lang: n/a
+TI: Efficient inference for sparse latent variable models of transcriptional regulation.
+AB: <h4>Motivation</h4>Regulation of gene expression in prokaryotes involves complex co-regulatory mechanisms involving large numbers of
+    transcriptional regulatory proteins and their target genes. Uncovering these genome-scale interactions constitutes a major bottleneck in systems
+    biology. Sparse latent factor models, assuming activity of transcription factors (TFs) as unobserved, provide a biologically interpretable
+    modelling framework, integrating gene expression and genome-wide binding data, but at the same time pose a hard computational inference problem.
+    Existing probabilistic inference methods for such models rely on subjective filtering and suffer from scalability issues, thus are not well-suited
+    for realistic genome-scale applications.<h4>Results</h4>We present a fast Bayesian sparse factor model, which takes input gene expression and
+    binding sites data, either from ChIP-seq experiments or motif predictions, and outputs active TF-gene links as well as latent TF activities. Our
+    method employs an efficient variational Bayes scheme for model inference enabling its application to large datasets which was not feasible with
+    existing MCMC-based inference methods for such models. We validate our method on synthetic data against a similar model in the literature,
+    employing MCMC for inference, and obtain comparable results with a small fraction of the computational time. We also apply our method to
+    large-scale data from Mycobacterium tuberculosis involving ChIP-seq data on 113 TFs and matched gene expression data for 3863 putative target
+    genes. We evaluate our predictions using an independent transcriptomics experiment involving over-expression of TFs.<h4>Availability and
+    implementation</h4>An easy-to-use Jupyter notebook demo of our method with data is available at
+    https://github.com/zhenwendai/SITAR.<h4>Contact</h4>mudassar.iqbal@manchester.ac.uk.<h4>Supplementary information</h4>Supplementary data are
+    available at Bioinformatics online.
+
+### R02631 | 2020 | Unpublished | Lang: n/a
+TI: Detecting chromatin interactions along and between sister chromatids with SisterC
+AB: Accurate chromosome segregation requires chromosome compaction with concordant disentanglement of the two sister chromatids. This process has been
+    studied extensively by microscopy but has remained a challenge for genomic methods, such as Hi-C, because sister chromatids have identical DNA
+    sequences. Here we describe SisterC, a chromosome conformation capture assay that can distinguish interactions between and within sister
+    chromatids. The assay is based on BrdU incorporation during S-phase, which labels the newly replicated strands of the sister chromatids. This is
+    followed by Hi-C, e.g. during different stages of mitosis, and the selective destruction of BrdU containing strands by UV/Hoechst treatment. After
+    PCR amplification and sequencing of the remaining intact strands, this allows for the assignment of Hi-C products as inter- and intra-sister
+    interactions by read orientation. We performed SisterC on mitotically arrested  S. cerevisiae cells. As expected, we find prominent interactions
+    and alignment of sister chromatids at their centromeres. Along the arms, sister chromatids are less precisely aligned with inter-sister
+    connections every ~35kb. In many instances, inter-sister interactions do not involve the interaction of two identical loci but occur between
+    cohesin binding sites that can be offset by 5 to 25kb. Along sister chromatids, extruding cohesin forms loops up to 50kb. Combined, SisterC allows
+    the observation of the complex interplay between sister chromatid compaction and sister chromatid segregation as the cell transitions from late
+    S-phase to mitosis. SisterC should be applicable to study mitotic events in a wide range of organisms and cell types.
+
+### R02632 | 2012 | Journal article | Lang: n/a
+TI: Use of a Drosophila genome-wide conserved sequence database to identify functionally related cis-regulatory enhancers.
+AB: <h4>Background</h4>Phylogenetic footprinting has revealed that cis-regulatory enhancers consist of conserved DNA sequence clusters (CSCs).
+    Currently, there is no systematic approach for enhancer discovery and analysis that takes full-advantage of the sequence information within
+    enhancer CSCs.<h4>Results</h4>We have generated a Drosophila genome-wide database of conserved DNA consisting of >100,000 CSCs derived from
+    EvoPrints spanning over 90% of the genome. cis-Decoder database search and alignment algorithms enable the discovery of functionally related
+    enhancers. The program first identifies conserved repeat elements within an input enhancer and then searches the database for CSCs that score
+    highly against the input CSC. Scoring is based on shared repeats as well as uniquely shared matches, and includes measures of the balance of
+    shared elements, a diagnostic that has proven to be useful in predicting cis-regulatory function. To demonstrate the utility of these tools, a
+    temporally-restricted CNS neuroblast enhancer was used to identify other functionally related enhancers and analyze their structural
+    organization.<h4>Conclusions</h4>cis-Decoder reveals that co-regulating enhancers consist of combinations of overlapping shared sequence elements,
+    providing insights into the mode of integration of multiple regulating transcription factors. The database and accompanying algorithms should
+    prove useful in the discovery and analysis of enhancers involved in any developmental process.
+
+### R02633 | 2019 | Unpublished | Lang: n/a
+TI: An approximate full-likelihood method for inferring selection and allele frequency trajectories from DNA sequence data
+AB: Most current methods for detecting natural selection from DNA sequence data are limited in that they are either based on summary statistics or a
+    composite likelihood, and as a consequence, do not make full use of the information available in DNA sequence data. We here present a new
+    importance sampling approach for approximating the full likelihood function for the selection coefficient. The method treats the ancestral
+    recombination graph (ARG) as a latent variable that is integrated out using previously published Markov Chain Monte Carlo (MCMC) methods. The
+    method can be used for detecting selection, estimating selection coefficients, testing models of changes in the strength of selection, estimating
+    the time of the start of a selective sweep, and for inferring the allele frequency trajectory of a selected or neutral allele. We perform
+    extensive simulations to evaluate the method and show that it uniformly improves power to detect selection compared to current popular methods
+    such as nSL and SDS, under various demographic models and can provide reliable inferences of allele frequency trajectories under many conditions.
+    We also explore the potential of our method to detect extremely recent changes in the strength of selection. We use the method to infer the past
+    allele frequency trajectory for a lactase persistence SNP (  MCM6 ) in Europeans. We also study a set of 11 pigmentation-associated variants.
+    Several genes show evidence of strong selection particularly within the last 5,000 years, including  ASIP ,  KITLG , and  TYR . However, selection
+    on  OCA2/HERC2 seems to be much older and, in contrast to previous claims, we find no evidence of selection on  TYRP1 .  <h4>Author summary</h4>
+    Current methods to study natural selection using modern population genomic data are limited in their power and flexibility. Here, we present a new
+    method to infer natural selection that builds on recent methodological advances in estimating genome-wide genealogies. By using importance
+    sampling we are able to efficiently estimate the likelihood function of the selection coefficient. We show our method improves power to test for
+    selection over competing methods across a diverse range of scenarios, and also accurately infers the selection coefficient. We also demonstrate a
+    novel capability of our model, using it to infer the allele’s frequency over time. We validate these results with a study of a lactase persistence
+    SNP in Europeans, and also study a set of 11 pigmentation-associated variants.
+
+### R02634 | 2023 | Journal article | Lang: n/a
+TI: Misclassified: identification of zoonotic transition biomarker candidates for influenza A viruses using deep neural network.
+AB: <b>Introduction:</b> Zoonotic transition of Influenza A viruses is the cause of epidemics with high rates of morbidity and mortality. Predicting
+    which viral strains are likely to transition from their genetic sequence could help in the prevention and response against these zoonotic strains.
+    We hypothesized that features predictive of viral hosts could be leveraged to identify biomarkers of zoonotic viral transition. <b>Methods:</b> We
+    trained deep learning models to predict viral hosts based on the virus mRNA or protein sequences. Our multi-host dataset contained 848,630 unique
+    nucleotide sequences obtained from the NCBI Influenza Virus and Influenza Research Databases. Each sequence, representing one gene from one viral
+    strain, was classified into one of the three host categories: Avian, Human, and Swine. Trained models were analyzed using various neural network
+    interpretation methods to identify interesting candidates for zoonotic transition biomarkers. <b>Results:</b> Using mRNA sequences as input led to
+    higher prediction accuracies than amino acids, suggesting that the codon sequence contains information relevant to viral hosts that is lost during
+    protein translation. UMAP visualization of the latent space of our classifiers showed that viral sequences clustered according to their host of
+    origin. Interestingly, sequences from pandemic zoonotic viral strains localized at the margins between hosts, while zoonotic sequences incapable
+    of Human-to-Human transmission localized with non-zoonotic viruses from the same host. In addition, host prediction for pandemic zoonotic
+    sequences had low prediction accuracy, which was not the case for the other zoonotic strains. This supports our hypothesis that ambiguously
+    predicted viral sequences bear features associated with cross-species infectivity. Finally, we compared misclassified sequences to well-classified
+    ones to extract interesting candidates for zoonotic transition biomarkers. While features varied significantly between pairs of species and viral
+    genes, several codons were conserved in Swine-to-Human and Avian-to-Human misclassified sequences, and in particular in the NA, HA, and NP genes,
+    suggesting their importance for zoonosis in Humans. <b>Discussion:</b> Analysis of viral sequences using neural network interpretation approaches
+    revealed important genetic differences between zoonotic viruses with pandemic potential, compared to non-zoonotic viral strains or zoonotic
+    viruses incapable of Human-to-Human transmission.
+
+### R02635 | 2007 | Journal article | Lang: n/a
+TI: cis-Decoder discovers constellations of conserved DNA sequences shared among tissue-specific enhancers.
+AB: A systematic approach is described for analysis of evolutionarily conserved cis-regulatory DNA using cis-Decoder, a tool for discovery of
+    conserved sequence elements that are shared between similarly regulated enhancers. Analysis of 2,086 conserved sequence blocks (CSBs), identified
+    from 135 characterized enhancers, reveals most CSBs consist of shorter overlapping/adjacent elements that are either enhancer type-specific or
+    common to enhancers with divergent regulatory behaviors. Our findings suggest that enhancers employ overlapping repertoires of highly conserved
+    core elements.
+
+=== END OF BATCH b053 (49 records) ===

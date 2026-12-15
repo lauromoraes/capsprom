@@ -1,0 +1,599 @@
+BATCH b001 -- 50 records: R00001 .. R00050
+
+### R00001 | 2002 | Unpublished | Lang: n/a
+TI: Source Routing and Scheduling in Packet Networks
+AB: We study {\em routing} and {\em scheduling} in packet-switched networks. We assume an adversary that controls the injection time, source, and
+    destination for each packet injected. A set of paths for these packets is {\em admissible} if no link in the network is overloaded. We present the
+    first on-line routing algorithm that finds a set of admissible paths whenever this is feasible. Our algorithm calculates a path for each packet as
+    soon as it is injected at its source using a simple shortest path computation. The length of a link reflects its current congestion. We also show
+    how our algorithm can be implemented under today's Internet routing paradigms. When the paths are known (either given by the adversary or computed
+    as above) our goal is to schedule the packets along the given paths so that the packets experience small end-to-end delays. The best previous
+    delay bounds for deterministic and distributed scheduling protocols were exponential in the path length. In this paper we present the first
+    deterministic and distributed scheduling protocol that guarantees a polynomial end-to-end delay for every packet. Finally, we discuss the effects
+    of combining routing with scheduling. We first show that some unstable scheduling protocols remain unstable no matter how the paths are chosen.
+    However, the freedom to choose paths can make a difference. For example, we show that a ring with parallel links is stable for all greedy
+    scheduling protocols if paths are chosen intelligently, whereas this is not the case if the adversary specifies the paths.
+
+### R00002 | 2008 | Unpublished | Lang: n/a
+TI: Early Experiences in Traffic Engineering Exploiting Path Diversity: A Practical Approach
+AB: Recent literature has proved that stable dynamic routing algorithms have solid theoretical foundation that makes them suitable to be implemented
+    in a real protocol, and used in practice in many different operational network contexts. Such algorithms inherit much of the properties of
+    congestion controllers implementing one of the possible combination of AQM/ECN schemes at nodes and flow control at sources. In this paper we
+    propose a linear program formulation of the multi-commodity flow problem with congestion control, under max-min fairness, comprising demands with
+    or without exogenous peak rates. Our evaluations of the gain, using path diversity, in scenarios as intra-domain traffic engineering and wireless
+    mesh networks encourages real implementations, especially in presence of hot spots demands and non uniform traffic matrices. We propose a flow
+    aware perspective of the subject by using a natural multi-path extension to current congestion controllers and show its performance with respect
+    to current proposals. Since flow aware architectures exploiting path diversity are feasible, scalable, robust and nearly optimal in presence of
+    flows with exogenous peak rates, we claim that our solution rethinked in the context of realistic traffic assumptions performs as better as an
+    optimal approach with all the additional benefits of the flow aware paradigm.
+
+### R00003 | 2008 | Unpublished | Lang: n/a
+TI: A circle of interacting servers; spontaneous collective behavior in case of large fluctuations
+AB: We consider large fluctuations, namely overload of servers, in a network with dynamic routing of messages. The servers form a circle. The number
+    of input flows is equal to the number of servers, the messages of any flow are distributed between two neighboring servers, upon its arrival a
+    message is directed to the least loaded of these servers. Under the condition that at least two servers are overloaded the number of overloaded
+    servers in such network depends on the rate of input flows. In particular there exists critical level of input rate that in case of higher rate
+    most probable that all servers are overloaded.
+
+### R00004 | 2008 | Unpublished | Lang: n/a
+TI: Quasi-Hilda Comet 147P/Kushida-Muramatsu: Another long temporary satellite capture by Jupiter
+AB: The quasi-Hilda comets (QHCs), being in unstable 3:2 Jovian mean motion resonance, are considered a major cause of temporary satellite capture
+    (TSC) by Jupiter. Though the QHCs may be escaped Hilda asteroids, their origin and nature have not yet been studied in sufficient detail. Of
+    particular interest are long TSCs/orbiters. Orbiters -- in which at least one full revolution about the planet is completed -- are rare
+    astronomical events; only four have been known to occur in the last several decades. Every case has been associated with a QHC: 82P/Gehrels 3;
+    111P/Helin-Roman-Crockett; P/1996 R2 (Lagerkvist); and the possibly QHC-derived D/1993 F2 (Shoemaker-Levy 9, SL9). We focus on long TSC/orbiter
+    events involving QHCs and Jupiter. Thus we survey the known QHCs, searching for further long TSCs/orbiters over the past century. First, we
+    confirmed the long TSC/orbiter events of 82P, 111P, and 1996 R2 in order to test our method against previous work, applying a general N-body
+    Newtonian code. We then used the same procedure to survey the remaining known QHCs and search for long TSC/orbiter events. We newly identified
+    another long TSC/orbiter: 147P/Kushida-Muramatsu from 1949 May 14 (+97days/-106 days)--1961 July 15. Our result is verified by integrations of 243
+    cloned orbits which take account of the present orbital uncertainty of this comet. This is the third long TSC and the fifth orbiter to be found,
+    thus long TSC/orbiter events involving Jupiter have occurred once per decade. Two full revolutions about Jupiter were completed and the capture
+    duration was 12.17 (+0.29/-0.27) years; both these numbers rank 147P as third among long TSC/orbiter events, behind SL9 and 111P. This study also
+    confirms the importance of the QHC region as a dynamical route into and out of Jovian TSC, via the Hill's sphere.
+
+### R00005 | 2008 | Unpublished | Lang: n/a
+TI: An Energy-Aware On-Demand Routing Protocol for Ad-Hoc Wireless Networks
+AB: An ad-hoc wireless network is a collection of nodes that come together to dynamically create a network, with no fixed infrastructure or
+    centralized administration. An ad-hoc network is characterized by energy constrained nodes, bandwidth constrained links and dynamic topology. With
+    the growing use of wireless networks (including ad-hoc networks) for real-time applications, such as voice, video, and real-time data, the need
+    for Quality of Service (QoS) guarantees in terms of delay, bandwidth, and packet loss is becoming increasingly important. Providing QoS in ad-hoc
+    networks is a challenging task because of dynamic nature of network topology and imprecise state information. Hence, it is important to have a
+    dynamic routing protocol with fast re-routing capability, which also provides stable route during the life-time of the flows. In this thesis, we
+    have proposed a novel, energy aware, stable routing protocol named, Stability-based QoS-capable Ad-hoc On-demand Distance Vector (SQ-AODV), which
+    is an enhancement of the well-known Ad-hoc On-demand Distance Vector (AODV) routing protocol for ad-hoc wireless networks. SQ-AODV utilizes a
+    cross-layer design approach in which information about the residual energy of a node is used for route selection and maintenance. An important
+    feature of SQ-AODV protocol is that it uses only local information and requires no additional communication or co-operation between the network
+    nodes. SQ-AODV possesses a make-before-break re-routing capability that enables near-zero packet drops and is compatible with the basic AODV data
+    formats and operation, making it easy to adopt in ad-hoc networks.
+
+### R00006 | 2008 | Unpublished | Lang: n/a
+TI: Jamming transition in traffic flow under the priority queuing protocol
+AB: Packet traffic in complex networks undergoes the jamming transition from free-flow to congested state as the number of packets in the system
+    increases. Here we study such jamming transition when queues are operated by the priority queuing protocol and packets are guided by the dynamic
+    routing protocol. We introduce a minimal model in which there are two types of packets distinguished by whether priority is assigned. Based on
+    numerical simulations, we show that traffic is improved in the congested region under the priority queuing protocol, and it is worsened in the
+    free-flow region. Also, we find that at the transition point, the waiting-time distribution follows a power law, and the power spectrum of traffic
+    exhibits a crossover between two 1/f^a behaviors with exponent a ~ 1 and 1 < a < 2 in low and high frequency regime, respectively. This crossover
+    is originated from a characteristic waiting time of packets in the queue.
+
+### R00007 | 2009 | Unpublished | Lang: n/a
+TI: Dynamic routing based on call quality
+AB: The telephony over IP (ToIP) is becoming a new trend in technology widely used nowadays in almost all business sectors. Its concepts rely on
+    transiting the telephone communications through the IP network. Today, this technology is deployed increasingly what the cause of emergence of
+    companies is offering this service as Switzernet. For several highly demanded destinations, recently fake vendors appeared in the market offering
+    voice termination but providing only false answer supervision. The answered signal is returned immediately and calls are being charged without
+    being connected. Different techniques are used to keep the calling party on the line. One of these techniques is to play a record of a ring back
+    tone (while the call is already being charged). Another, more sophisticated technique is to play a human voice randomly picked up from a set of
+    records containing contents similar to: hello, hello, I cannot hear you Apart the fact that the fallaciously established calls are charged at
+    rates of real calls, such malicious routes seriously handicap the switching process. The system does not detect a failure on signaling level and
+    is unable to attempt the call via backup routes, the call technically being already connected. Once the call flow falls into such trap, the calls
+    will continue being routed via the fraudulent route until a manual intervention.
+
+### R00008 | 2010 | Unpublished | Lang: n/a
+TI: A Novel Solution to the Dynamic Routing and Wavelength Assignment Problem in Transparent Optical Networks
+AB: We present an evolutionary programming algorithm for solving the dynamic routing and wavelength assignment (DRWA) problem in optical
+    wavelength-division multiplexing (WDM) networks under wavelength continuity constraint. We assume an ideal physical channel and therefore neglect
+    the blocking of connection requests due to the physical impairments. The problem formulation includes suitable constraints that enable the
+    algorithm to balance the load among the individuals and thus results in a lower blocking probability and lower mean execution time than the
+    existing bio-inspired algorithms available in the literature for the DRWA problems. Three types of wavelength assignment techniques, such as First
+    fit, Random, and Round Robin wavelength assignment techniques have been investigated here. The ability to guarantee both low blocking probability
+    without any wavelength converters and small delay makes the improved algorithm very attractive for current optical switching networks.
+
+### R00009 | 2010 | Unpublished | Lang: n/a
+TI: Enhanced Authentication and Locality Aided - Destination Mobility in Dynamic Routing Protocol for MANET
+AB: In our proposed model, the route selection is a function of following parameters: hop count, trust level of node and security level of
+    application. In this paper, to focus on secure neighbor detection, trust factor evaluation, operational mode, route discovery and route selection.
+    The paper mainly address the security of geographic routing. The watchdog identifies misbehaving nodes, while the Pathselector avoids routing
+    packets through these nodes. The watchdog, the pathselector is run by each server. In order to keep the source informed about the destination's
+    mobility, the destination keeps sending the alert message to its previous hop telling that it has changed its position and any reference to it for
+    data packet forwarding be informed to the VHR server.
+
+### R00010 | 2010 | Unpublished | Lang: n/a
+TI: An Upper Bound on Multi-hop Transmission Capacity with Dynamic Routing Selection
+AB: This paper develops upper bounds on the end-to-end transmission capacity of multi-hop wireless networks. Potential source-destination paths are
+    dynamically selected from a pool of randomly located relays, from which a closed-form lower bound on the outage probability is derived in terms of
+    the expected number of potential paths. This is in turn used to provide an upper bound on the number of successful transmissions that can occur
+    per unit area, which is known as the transmission capacity. The upper bound results from assuming independence among the potential paths, and can
+    be viewed as the maximum diversity case. A useful aspect of the upper bound is its simple form for an arbitrary-sized network, which allows
+    insights into how the number of hops and other network parameters affect spatial throughput in the non-asymptotic regime. The outage probability
+    analysis is then extended to account for retransmissions with a maximum number of allowed attempts. In contrast to prevailing wisdom, we show that
+    predetermined routing (such as nearest-neighbor) is suboptimal, since more hops are not useful once the network is interference-limited. Our
+    results also make clear that randomness in the location of relay sets and dynamically varying channel states is helpful in obtaining higher
+    aggregate throughput, and that dynamic route selection should be used to exploit path diversity.
+
+### R00011 | 2010 | Unpublished | Lang: n/a
+TI: Dynamic Interference Minimization Routing Game for On-Demand Cognitive Pilot Channel
+AB: In this paper, we introduce a distributed dynamic routing algorithm for secondary users (SUs) to minimize their interference with the primary
+    users (PUs) in multi-hop cognitive radio (CR) networks. We use the medial axis with a relaxation factor as a reference path which is contingent on
+    the states of the PUs. Along the axis, we construct a hierarchical structure for multiple sources to reach cognitive pilot channel (CPC) base
+    stations. We use a temporal and spatial dynamic non-cooperative game to model the interactions among SUs as well as their influences from PUs in
+    the multi-hop structure of the network. A multi-stage fictitious play learning is used for distributed routing in multi-hop CR networks. We obtain
+    a set of mixed (behavioral) Nash equilibrium strategies of the dynamic game in closed form by backward induction. The proposed algorithm minimizes
+    the overall interference and the average packet delay along the routing path from SU nodes to CPC base stations in an optimal and distributed
+    manner
+
+### R00012 | 2010 | Unpublished | Lang: n/a
+TI: A Low Overhead Reachability Guaranteed Dynamic Route Discovery Mechanism for Dense MANETs
+AB: A crucial issue for a mobile ad hoc network is the handling of a large number of nodes. As more nodes join the mobile ad hoc network, contention
+    and congestion are more likely. The on demand routing protocols which broadcasts control packets to discover routes to the destination nodes,
+    generate a high number of broadcast packets in a larger networks causing contention and collision. We propose an efficient route discovery
+    protocol, which reduces the number of broadcast packet, using controlled flooding technique. The simulation results show that the proposed
+    probabilistic flooding decreases the number of control packets floating in the network during route discovery phase, without lowering the success
+    ratio of path discoveries. Furthermore, the proposed method adapts to the normal network conditions. The results show that up to 70% of control
+    packet traffic is saved in route discovery phase when the network is denser.
+
+### R00013 | 2011 | Unpublished | Lang: n/a
+TI: Modelling dynamic route choice of pedestrians to assess the criticality of building evacuation
+AB: This paper presents an event-driven way finding algorithm for pedestrians in an evacuation scenario, which operates on a graph-based structure.
+    The motivation of each pedestrian is to leave the facility. The events used to redirect pedestrians include the identification of a jam situation
+    and/or identification of a better route than the current. This study considers two types of pedestrians: familiar and unfamiliar with the
+    facility. Four strategies are modelled to cover those groups. The modelled strategies are the shortest path (local and global); They are combined
+    with a quickest path approach, which is based on an observation principle. In the quickest path approach, pedestrians take their decisions based
+    on the observed environment and are routed dynamically in the network using an appropriate cost benefit analysis function. The dynamic modelling
+    of route choice with different strategies and types of pedestrians considers the manifold of in uences which appears in the real system and raises
+    questions about the criticality of an evacuation process. To address this question criteria are elaborated. The criteria we focus on in this
+    contribution are the evacuation time, the individual times spent in jam, the jam size evolution and the overall jam size itself. The in uences of
+    the different strategies on those evaluation criteria are investigated. The sensibility of the system to disturbances (e.g. broken escape route)
+    is also analysed. Keywords: pedestrian dynamics, routing, quickest path, evacuation, jam, critical state
+
+### R00014 | 2011 | Unpublished | Lang: n/a
+TI: Pheromone Static Routing Strategy for Complex Networks
+AB: In this paper, we adopt the concept of pheromone to generate a set of static paths that can reach the performance of global dynamic routing
+    strategy [Phys. Rev. E 81, 016113(2010)]. In the test stage, pheromone is dropped to the nodes by packets forwarded by the global dynamic routing
+    strategy. After that, static paths are generated according to the density of pheromone. The output paths can greatly improve traffic systems'
+    overall capacity on different network structures, including scale-free networks, small-world networks and random graphs. Because the paths are
+    static, the system needs much less computational resource than the global dynamic routing strategy.
+
+### R00015 | 2011 | Unpublished | Lang: n/a
+TI: Trimming the Multipath for Efficient Dynamic Routing
+AB: Multipath routing is a trivial way to exploit the path diversity to leverage the network throughput. Technologies such as OSPF ECMP use all the
+    available paths in the network to forward traffic, however, we argue that is not necessary to do so to load balance the network. In this paper, we
+    consider multipath routing with only a limited number of end-to-end paths for each source and destination, and found that this can still load
+    balance the traffic. We devised an algorithm to select a few paths for each source-destination pair so that when all traffic are forwarded over
+    these paths, we can achieve a balanced load in the sense that the maximum link utilization is comparable to that of ECMP forwarding. When the
+    constraint of only shortest paths (i.e. equal paths) are relaxed, we can even outperform ECMP in certain cases. As a result, we can use a few
+    end-to-end tunnels between each source and destination nodes to achieve the load balancing of traffic.
+
+### R00016 | 2011 | Unpublished | Lang: n/a
+TI: On-Demand Multicasting in Ad-hoc Networks: Performance Evaluation of AODV, ODMRP and FSR
+AB: Adhoc networks are characterized by connectivity through a collection of wireless nodes and fast changing network topology. Wireless nodes are
+    free to move independent of each other which makes routing much difficult. This calls for the need of an efficient dynamic routing protocol.
+    Mesh-based multicast routing technique establishes communications between mobile nodes of wireless adhoc networks in a faster and efficient way.
+    In this article the performance of prominent on-demand routing protocols for mobile adhoc networks such as ODMRP (On Demand Multicast Routing
+    Protocol), AODV (Adhoc on Demand Distance Vector) and FSR (Fisheye State Routing protocol) was studied. The parameters viz., average throughput,
+    packet delivery ration and end-to-end delay were evaluated. From the simulation results and analysis, a suitable routing protocol can be chosen
+    for a specified network. The results show that the ODMRP protocol performance is remarkably superior as compared with AODV and FSR routing
+    protocols. Keywords: MANET, Multicast Routing, ODMRP, AODV, FSR.
+
+### R00017 | 2011 | Unpublished | Lang: n/a
+TI: Strange Nonchaotic Oscillations in The Quasiperiodically Forced Hodgkin-Huxley Neuron
+AB: We numerically study dynamical behaviors of the quasiperiodically forced Hodgkin-Huxley neuron and compare the dynamical responses with those for
+    the case of periodic stimulus. In the periodically forced case, a transition from a periodic to a chaotic oscillation was found to occur via
+    period doublings in previous numerical and experimental works. We investigate the effect of the quasiperiodic forcing on this period-doubling
+    route to chaotic oscillation. In contrast to the case of periodic forcing, new type of strange nonchaotic (SN) oscillating states (that are
+    geometrically strange but have no positive Lyapunov exponents) are found to exist between the regular and chaotic oscillating states as
+    intermediate ones. Their strange fractal geometry leads to aperiodic "complex" spikings. Various dynamical routes to SN oscillations are
+    identified, as in the quasiperiodically forced logistic map. These SN spikings are expected to be observed in experiments of the quasiperiodically
+    forced squid giant axon.
+
+### R00018 | 2011 | Unpublished | Lang: n/a
+TI: Variation principle and the universal metric of dynamic routing
+AB: In this paper the variation principles from theoretical physics is considered that would describe the process of routing in computer networks. The
+    total traffic which is currently served on all hops of the route has been chosen as the quantity to minimize. Universal metric function has been
+    found for dynamic routing taking into account the packet loss effect. An attempt to derive the metric of the most popular dynamic routing
+    protocols such as RIP, OSPF, EIGRP from universal metric was made.
+
+### R00019 | 2011 | Unpublished | Lang: n/a
+TI: Selective data collection in vehicular networks for traffic control applications
+AB: Vehicular sensor network (VSN) is an emerging technology, which combines wireless communication offered by vehicular ad hoc networks (VANET) with
+    sensing devices installed in vehicles. VSN creates a huge opportunity to extend the road-side sensor infrastructure of existing traffic control
+    systems. The efficient use of the wireless communication medium is one of the basic issues in VSN applications development. This paper introduces
+    a novel method of selective data collection for traffic control applications, which provides a significant reduction in data amounts transmitted
+    through VSN. The underlying idea is to detect the necessity of data transfers on the basis of uncertainty determination of the traffic control
+    decisions. According to the proposed approach, sensor data are transmitted from vehicles to the control node only at selected time moments. Data
+    collected in VSN are processed using on-line traffic simulation technique, which enables traffic flow prediction, performance evaluation of
+    control strategies and uncertainty estimation. If precision of the resulting information is insufficient, the optimal control strategy cannot be
+    derived without ambiguity. As a result the control decision becomes uncertain and it is a signal informing that new traffic data from VSN are
+    necessary to provide more precise prediction and to reduce the uncertainty of decision. The proposed method can be applied in traffic control
+    systems of different types e.g. traffic signals, variable speed limits, and dynamic route guidance. The effectiveness of this method is
+    illustrated in an experimental study on traffic control at signalised intersection.
+
+### R00020 | 2012 | Unpublished | Lang: n/a
+TI: Routing Physarum with electrical flow/current
+AB: Plasmodium stage of Physarum polycephalum behaves as a distributed dynamical pattern formation mechanism who's foraging and migration is
+    influenced by local stimuli from a wide range of attractants and repellents. Complex protoplasmic tube network structures are formed as a result,
+    which serve as efficient `circuits' by which nutrients are distributed to all parts of the organism. We investigate whether this `bottom-up'
+    circuit routing method may be harnessed in a controllable manner as a possible alternative to conventional template-based circuit design. We
+    interfaced the plasmodium of Physarum polycephalum to the planar surface of the spatially represented computing device, (Mills' Extended Analog
+    Computer, or EAC), implemented as a sheet of analog computing material whose behaviour is input and read by a regular 5x5 array of electrodes. We
+    presented a pattern of current distribution to the array and found that we were able to select the directional migration of the plasmodium growth
+    front by exploiting plasmodium electro-taxis towards current sinks. We utilised this directional guidance phenomenon to route the plasmodium
+    across its habitat and were able to guide the migration around obstacles represented by repellent current sources. We replicated these findings in
+    a collective particle model of Physarum polycephalum which suggests further methods to orient, route, confine and release the plasmodium using
+    spatial patterns of current sources and sinks. These findings demonstrate proof of concept in the low-level dynamical routing for biologically
+    implemented circuit design.
+
+### R00021 | 2012 | Unpublished | Lang: n/a
+TI: A Two-Dimensional CA Traffic Model with Dynamic Route Choices Between Residence and Workplace
+AB: The Biham, Middleton and Levine (BML) model is extended to describe dynamic route choices between the residence and workplace in cities. The
+    traffic dynamic in the city with a single workplace is studied from the velocity diagram, arrival time probability distribution, destination
+    arrival rate and convergence time. The city with double workplaces is also investigated to compared with a single workplace within the framework
+    of four modes of urban growth. The transitional region is found in the velocity diagrams where the system undergoes a continuous transition from a
+    moving phase to a completely jamming phase. We perform a finite-size scaling analysis of the critical density from a statistical point of view and
+    the order parameter of this jamming transition is estimated. It is also found that statistical properties of urban traffic are greatly influenced
+    by the urban area, workplace area and urban layout.
+
+### R00022 | 2012 | Unpublished | Lang: n/a
+TI: Study of dynamic and static routing for improvement of the transportation efficiency on small complex networks
+AB: In this paper, we are exploring strategies for the reduction of the congestion in the complex networks. The nodes without buffers are considered,
+    so, if the congestion occurs, the information packets will be dropped. The focus is on the efficient routing. The routing strategies are compared
+    using two generic models, i.e., Barabàsi-Albert scale-free network and scale-free network on lattice, and the academic router networks of the
+    Netherlands and France. We propose a dynamic deflection routing algorithm which automatically extends path of the packet before it arrives at
+    congested node. The simulation results indicate that the dynamic routing strategy can further reduce number of dropped packets in a combination
+    with the efficient path routing proposed by Yan et al. [Phys. Rev. E 73, 046108 (2006)].
+
+### R00023 | 2012 | Unpublished | Lang: n/a
+TI: Parallel ACO with a Ring Neighborhood for Dynamic TSP
+AB: The current paper introduces a new parallel computing technique based on ant colony optimization for a dynamic routing problem. In the dynamic
+    traveling salesman problem the distances between cities as travel times are no longer fixed. The new technique uses a parallel model for a problem
+    variant that allows a slight movement of nodes within their Neighborhoods. The algorithm is tested with success on several large data sets.
+
+### R00024 | 2013 | Unpublished | Lang: n/a
+TI: Feasibility study on distributed simulations of BGP
+AB: The Autonomous System (AS)-level topology of the Internet that currently comprises 40k ASs, is growing at a rate of about 10% per year. In these
+    conditions, Border Gateway Protocol (BGP), the inter-domain routing protocol of the Internet starts to show its limits, among others in terms of
+    the number of routing table entries it can dynamically process and control. To overcome this challenging situation, the design but also the
+    evaluation of alternative dynamic routing models and their comparison with BGP shall be performed by means of simulation. For this purpose,
+    DRMSim, a Dynamic Routing Model Simulator, was developed that provides the means for large-scale simulations of various routing models including
+    BGP. By means of this discrete-event simulator, execution of path-vector routing, e.g. BGP, and other compact routing models have been
+    successfully performed on network topologies comprising more than ten thousand (abstract) nodes. However, to simulate dynamic routing schemes like
+    BGP, DRMSim needs enhancements to support current Internet size (40k ASs) and even more by considering its evolution (up to 100k ASs). This paper
+    proposes a feasibility study of the extension of DRMSim so as to support the Distributed Parallel Discrete Event paradigm. We first detail the
+    possible distribution models and their associated communication overhead. Then, we analyze the communication overhead of such a distributed
+    simulator by executing BGP on a partitioned topology according to different scenarios. Finally, we conclude on the feasibility of such a simulator
+    by computing the expected additional time required by a distributed simulation of BGP compared to its sequential simulation.
+
+### R00025 | 2013 | Unpublished | Lang: n/a
+TI: A fixed-point approximation for a routing model in equilibrium
+AB: We use a method of Luczak (arXiv:1212.3231) to investigate the equilibrium distribution of a dynamic routing model on a network. In this model,
+    there are $n$ nodes, each pair joined by a link of capacity $C$. For each pair of nodes, calls arrive for this pair of endpoints as a Poisson
+    process with rate $λ$. A call for endpoints $\{u,v\}$ is routed directly onto the link between the two nodes if there is spare capacity; otherwise
+    $d$ two-link paths between $u$ and $v$ are considered, and the call is routed along a path with lowest maximum load, if possible. The duration of
+    each call is an exponential random variable with unit mean. In the case $d=1$, it was suggested by Gibbens, Hunt and Kelly in 1990 that the
+    equilibrium of this process is related to the fixed points of a certain equation. We show that this is indeed the case, for every $d \ge 1$,
+    provided the arrival rate $λ$ is either sufficiently small or sufficiently large. In either regime, we show that the equation has a unique fixed
+    point, and that, in equilibrium, for each $j$, the proportion of links at each node with load $j$ is strongly concentrated around the $j$th
+    coordinate of the fixed point.
+
+### R00026 | 2013 | Unpublished | Lang: n/a
+TI: Dynamic vs Oblivious Routing in Network Design
+AB: Consider the robust network design problem of finding a minimum cost network with enough capacity to route all traffic demand matrices in a given
+    polytope. We investigate the impact of different routing models in this robust setting: in particular, we compare \emph{oblivious} routing, where
+    the routing between each terminal pair must be fixed in advance, to \emph{dynamic} routing, where routings may depend arbitrarily on the current
+    demand. Our main result is a construction that shows that the optimal cost of such a network based on oblivious routing (fractional or integral)
+    may be a factor of $\BigOmega(\log{n})$ more than the cost required when using dynamic routing. This is true even in the important special case of
+    the asymmetric hose model. This answers a question in \cite{chekurisurvey07}, and is tight up to constant factors. Our proof technique builds on a
+    connection between expander graphs and robust design for single-sink traffic patterns \cite{ChekuriHardness07}.
+
+### R00027 | 2013 | Unpublished | Lang: n/a
+TI: Cache Discovery Policies of MANET
+AB: In situations where establishing a network infrastructure is impossible, Ad-hoc networks are considered particularly important. Most of the
+    previous research in Ad-hoc networks concentrated on the development and enhancement of dynamic routing protocols, which could efficiently
+    discover routes between two communicating nodes. Although routing strategies is an important topic in MANETs, other topics such as data access are
+    also crucial since the final goal of using Ad-hoc networks is to provide data access to mobile nodes. One of the most attractive techniques used
+    to improve the data access performance in MANET environment is cooperative caching; which means multiple caching nodes share and cooperatively
+    manage the cached contents. It is lead the research to important questions, what data should be cached, where, when, and how? A cooperative
+    caching addressed into two basic issues: cache discovery and cache management, in other words, how to find requested data efficiently and how to
+    manage an individual cache to improve the overall capacity of a cooperated cache. In this paper we have made a review of the existing cache
+    discovery algorithms to address four stages after application request and before server response, using an historical file to record the previous
+    data requests, and proposed cluster architecture with data cluster head election to store efficient information for future use and reducing the
+    cost of flooding. In addition, this paper suggests some alternative techniques for cache discovery. Finally, the paper concludes with a discussion
+    on future research directions.
+
+### R00028 | 2014 | Unpublished | Lang: n/a
+TI: Source-specific routing
+AB: Source-specific routing (not to be confused with source routing) is a routing technique where routing decisions depend on both the source and the
+    destination address of a packet. Source-specific routing solves some difficult problems related to multihoming, notably in edge networks, and is
+    therefore a useful addition to the multihoming toolbox. In this paper, we describe the semantics of source-specific packet forwarding, and
+    describe the design and implementation of a source-specific extension to the Babel routing protocol as well as its implementation - to our
+    knowledge, the first complete implementation of a source-specific dynamic routing protocol, including a disambiguation algorithm that makes our
+    implementation work over widely available networking APIs. We further discuss interoperability between ordinary next-hop and source-specific
+    dynamic routing protocols. Our implementation has seen a moderate amount of deployment, notably as a testbed for the IETF Homenet working group.
+
+### R00029 | 2014 | Unpublished | Lang: n/a
+TI: Chiral spin superfluidity and spontaneous spin Hall effect of interacting bosons
+AB: Recent experiments on ultracold atoms in optical lattices have synthesized a variety of tunable bands with degenerate double-well structures in
+    momentum space. Such degeneracies in the single particle spectrum strongly enhance quantum fluctuations, and may lead to exotic many-body ground
+    states. Here we consider weakly interacting spinor Bose gases in such bands, and discover a universal quantum "order by disorder" phenomenon which
+    selects a novel chiral spin superfluid with remarkable properties such as spontaneous anomalous spin Hall effect and momentum space
+    antiferromagnetism. For bosons in the excited Dirac band of a hexagonal lattice, such a state supports staggered spin loop currents in real space.
+    We show that Bloch oscillations provide a powerful dynamical route to quantum state preparation of such a chiral spin superfluid. Our predictions
+    can be readily tested in spin resolved time-of-flight experiments.
+
+### R00030 | 2014 | Unpublished | Lang: n/a
+TI: Dynamic Routing for Flying Ad Hoc Networks
+AB: This paper reports experimental results on self-organizing wireless networks carried by small flying robots. Flying ad hoc networks (FANETs)
+    composed of small unmanned aerial vehicles (UAVs) are flexible, inexpensive and fast to deploy. This makes them a very attractive technology for
+    many civilian and military applications. Due to the high mobility of the nodes, maintaining a communication link between the UAVs is a challenging
+    task. The topology of these networks is more dynamic than that of typical mobile ad hoc networks (MANETs) and of typical vehicle ad hoc networks
+    (VANETs). As a consequence, the existing routing protocols designed for MANETs partly fail in tracking network topology changes. In this work, we
+    compare two different routing algorithms for ad hoc networks: optimized link-state routing (OLSR), and predictive-OLSR (P-OLSR). The latter is an
+    OLSR extension that we designed for FANETs; it takes advantage of the GPS information available on board. To the best of our knowledge, P-OLSR is
+    currently the only FANET-specific routing technique that has an available Linux implementation. We present results obtained by both Media Access
+    Control (MAC) layer emulations and real-world experiments. In the experiments, we used a testbed composed of two autonomous fixed-wing UAVs and a
+    node on the ground. Our experiments evaluate the link performance and the communication range, as well as the routing performance. Our emulation
+    and experimental results show that P-OLSR significantly outperforms OLSR in routing in the presence of frequent network topology changes.
+
+### R00031 | 2014 | Unpublished | Lang: n/a
+TI: Distributed Cross-layer Dynamic Route Selection in Wireless Multiuser Multihop Networks
+AB: In wireless ad-hoc networks, forwarding data through intermediate relays extends the coverage area and enhances the network throughput. We
+    consider a general wireless multiuser multihop transmission, where each data flow is subject to a constraint on the end-to-end buffering delay and
+    the associated packet drop rate as a quality of service (QoS) requirement. The objective is to maximize the weighted sum-rate between source
+    destination pairs, while the corresponding QoS requirements are satisfied. We introduce two new distributed cross-layer dynamic route selection
+    schemes in this setting that are designed involving physical, MAC, and network layers. In the proposed opportunistic cross-layer dynamic route
+    selection scheme, routes are assigned dynamically based on the state of network nodes' buffers and the instantaneous state of fading channels. In
+    the same setting, the proposed time division cross layer dynamic route selection scheme utilizes the average quality of channels instead for more
+    efficient implementation. Detailed results and comparisons are provided, which demonstrate the superior performance of the proposed cross-layer
+    dynamic route selection schemes.
+
+### R00032 | 2014 | Unpublished | Lang: n/a
+TI: Information Transfer Fidelity in Spin Networks and Ring-based Quantum Routers
+AB: Spin networks are endowed with an Information Transfer Fidelity (ITF), which defines an absolute upper bound on the probability of transmission of
+    an excitation from one spin to another. The ITF is easily computable but the bound can be reached asymptotically in time only under certain
+    conditions. General conditions for attainability of the bound are established and the process of achiev-ing the maximum transfer probability is
+    given a dynamical model, the translation on the torus. The time to reach the maximum probability is estimated using the simultaneous Diophantine
+    approximation, implemented using a variant of the Lenstra-Lenstra-Lovasz (LLL) algorithm. For a ring with uniform couplings, the network can be
+    made a metric space by defining a distance (satisfying the triangle inequality) that quantifies the lack of transmission fidelity between two
+    nodes. It is shown that transfer fidelities and transfer times can be improved significantly by means of simple controls taking the form of
+    non-dynamic, spatially localized bias fields, opening up the possibility for intelligent design of spin networks and dynamic routing of
+    information encoded in them, while being more flexible than engineering fixed couplings to favor some transfers, and less demanding than control
+    schemes requiring fast dynamic controls.
+
+### R00033 | 2014 | Unpublished | Lang: n/a
+TI: Throughput Optimal Routing in Overlay Networks
+AB: Maximum throughput requires path diversity enabled by bifurcating traffic at different network nodes. In this work, we consider a network where
+    traffic bifurcation is allowed only at a subset of nodes called \emph{routers}, while the rest nodes (called \emph{forwarders}) cannot bifurcate
+    traffic and hence only forward packets on specified paths. This implements an overlay network of routers where each overlay link corresponds to a
+    path in the physical network. We study dynamic routing implemented at the overlay. We develop a queue-based policy, which is shown to be maximally
+    stable (throughput optimal) for a restricted class of network scenarios where overlay links do not correspond to overlapping physical paths.
+    Simulation results show that our policy yields better delay over dynamic policies that allow bifurcation at all nodes, such as the backpressure
+    policy. Additionally, we provide a heuristic extension of our proposed overlay routing scheme for the unrestricted class of networks.
+
+### R00034 | 2014 | Unpublished | Lang: n/a
+TI: Exact, Dynamically Routable Current Propagation in Pulse-Gated Synfire Chains
+AB: Neural oscillations can enhance feature recognition, modulate interactions between neurons, and improve learning and memory. Simulational studies
+    have shown that coherent oscillations give rise to windows in time during which information transfer can be enhanced in neuronal networks.
+    Unanswered questions are: 1) What is the transfer mechanism? And 2) how well can a transfer be executed? Here, we present a pulse-based mechanism
+    by which graded current amplitudes may be exactly propagated from one neuronal population to another. The mechanism relies on the downstream
+    gating of mean synaptic current amplitude from one population of neurons to another via a pulse. Because transfer is pulse-based, information may
+    be dynamically routed through a neural circuit. We demonstrate the amplitude transfer mechanism in a realistic network of spiking neurons and show
+    that it is robust to noise in the form of pulse timing inaccuracies, random synaptic strengths and finite size effects. In finding an exact,
+    analytical solution to a fundamental problem of information coding in the brain, graded information transfer, we have isolated a basic mechanism
+    that may be used as a building block for fast, complex information processing in neural circuits.
+
+### R00035 | 2014 | Unpublished | Lang: n/a
+TI: A Unified Framework for Information Coding: Oscillations, Memory, and Zombie Modes
+AB: Synchronous neural activity can improve neural processing and is believed to mediate neuronal interaction by providing temporal windows during
+    which information is more easily transferred. We demonstrate a pulse gating mechanism in a feedforward network that can exactly propagate graded
+    information through a multilayer circuit. Based on this mechanism, we present a unified framework wherein neural information coding and processing
+    can be considered as a product of linear maps under the active control of a pulse generator. Distinct control and processing components combine to
+    form the basis for the binding, propagation, and processing of dynamically routed information within neural pathways. Using our framework, we
+    construct example neural circuits to 1) maintain a short-term memory, 2) compute time-windowed Fourier transforms, and 3) perform spatial
+    rotations. We postulate that such circuits, with stereotyped control and processing of information, are the neural correlates of Crick and Koch's
+    zombie modes.
+
+### R00036 | 2015 | Unpublished | Lang: n/a
+TI: Energy-efficient Rail Guided Vehicle Routing for Two-Sided Loading/Unloading Automated Freight Handling System
+AB: Rail-guided vehicles (RGVs) are widely employed in automated freight handling system (AFHS) to transport surging air cargo. Energy-efficient
+    routing of such vehicles is of great interest for both financial and environmental sustainability. Given a multi-capacity RGV working on a linear
+    track in AFHS, we consider its optimal routing under two-sided loading/unloading (TSLU) operations, in which energy consumption is minimized under
+    conflict-avoidance and time window constraints. The energy consumption takes account of routing-dependent gross weight and dynamics of the RGV,
+    and the conflict-avoidance constraints ensure conflict-free transport service under TSLU operations. The problem is formulated as a mixed-integer
+    linear program, and solved by incorporating valid inequalities that exploit structural properties of the problem. The static problem model and
+    solution approach are then integrated with a rolling-horizon approach to solve the dynamic routing problem where air cargo enters and departs from
+    the system dynamically in time. Simulation results suggest that the proposed strategy is able to route an RGV to transport air cargo with an
+    energy cost that is considerably lower than one of the most commonly used heuristic methods implemented in current practice.
+
+### R00037 | 2015 | Unpublished | Lang: n/a
+TI: Dynamic information routing in complex networks
+AB: Flexible information routing fundamentally underlies the function of many biological and artificial networks. Yet, how such systems may
+    specifically communicate and dynamically route information is not well understood. Here we identify a generic mechanism to route information on
+    top of collective dynamical reference states in complex networks. Switching between collective dynamics induces flexible reorganization of
+    information sharing and routing patterns, as quantified by delayed mutual information and transfer entropy measures between activities of a
+    network's units. We demonstrate the power of this generic mechanism specifically for oscillatory dynamics and analyze how individual unit
+    properties, the network topology and external inputs coact to systematically organize information routing. For multi-scale, modular architectures,
+    we resolve routing patterns at all levels. Interestingly, local interventions within one sub-network may remotely determine non-local network-wide
+    communication. These results help understanding and designing information routing patterns across systems where collective dynamics co-occurs with
+    a communication function.
+
+### R00038 | 2015 | Unpublished | Lang: n/a
+TI: Coefficient of Restitution based Cross Layer Interference Aware Routing Protocol in Wireless Mesh Networks
+AB: In Multi-Radio Multi-Channel (MRMC) Wireless Mesh Networks (WMN), Partially Overlapped Channels (POC) has been used to increase the parallel
+    transmission. But adjacent channel interference is very severe in MRMC environment; it decreases the network throughput very badly. In this paper,
+    we propose a Coefficient of Restitution based Cross layer Interference aware Routing protocol (CoRCiaR) to improve TCP performance in Wireless
+    Mesh Networks. This approach comprises of two-steps: Initially, the interference detection algorithm is developed at MAC layer by enhancing the
+    RTS/CTS method. Based on the channel interference, congestion is identified by Round Trip Time (RTT) measurements, and subsequently the route
+    discovery module selects the alternative path to send the data packet. The packets are transmitted to the congestion free path seamlessly by the
+    source. The performance of the proposed CoRCiaR protocol is measured by Coefficient of Restitution (COR) parameter. The impact of the rerouting is
+    experienced on the network throughput performance. The simulation results show that the proposed cross layer interference aware dynamic routing
+    enhances the TCP performance on WMN. Keywords: Coefficient of Restitution, Wireless Mesh Networks, Partially Overlapped Channels, Round Trip Time,
+    Multi-Radio, Multi-Channel.
+
+### R00039 | 2015 | Unpublished | Lang: n/a
+TI: FixRoute: A Unified Logic and Numerical Tool for Provably Safe Internet Traffic Engineering
+AB: The performance of networks that use the Internet Protocol is sensitive to precise configuration of many low-level parameters on each network
+    device. These settings govern the action of dynamic routing protocols, which direct the flow of traffic; in order to ensure that these dynamic
+    protocols all converge to produce some 'optimal' flow, each parameter must be set correctly. Multiple conflicting optimization objectives,
+    nondeterminism, and the need to reason about different failure scenarios make the task particularly complicated. We present a fast and flexible
+    approach for the analysis of a number of such management tasks presented in the context of BGP routing. The idea is to combine {\em logical}
+    satisfiability criteria with traditional {\em numerical} optimization, to reach a desired traffic flow outcome subject to given constraints on the
+    routing process. The method can then be used to probe parameter sensitivity, trade-offs in the selection of optimization goals, resilience to
+    failure, and so forth. The theory is underpinned by a rigorous abstraction of the convergence of distributed asynchronous message-passing
+    protocols, and is therefore generalizable to other scenarios. Our resulting hybrid engine is faster than either purely logical or purely numeric
+    alternatives, making it potentially feasible for interactive production use.
+
+### R00040 | 2015 | Unpublished | Lang: n/a
+TI: Content-based Dynaic Routing in Structured Overlays Networks
+AB: Acyclic overlays used for broker-based publish/subscribe systems provide unique paths for content-based routing from a publisher to interested
+    subscribers. Cyclic overlays may provide multiple paths, however, the subscription broadcast process generates one content-based routing path per
+    subscription. This poses serious challenges in offering dynamic routing of notifications when congestion is detected because instantaneous updates
+    in routing tables are required to generate alternative routing paths. This paper introduces the first subscription-based publish/subscribe system,
+    OctopiS, which offers inter-cluster dynamic routing when congestion in the output queues is detected. OctopiS is based on a formally defined
+    Structured Cyclic Overlay Topology (SCOT). SCOT is divided into homogeneous clusters where each cluster has equal number of brokers and connects
+    to other clusters through multiple inter-cluster overlay links. These links are used to provide parallel routing paths between publishers and
+    subscribers connected to brokers in different clusters. While aiming at deployment at data center networks, OctopiS generates subscription-trees
+    of shortest lengths used by Static Notification Routing (SNR) algorithm. Dynamic Notification Routing (DNR) algorithm uses a bit-vector mechanism
+    to exploit the structuredness of a clustered SCOT to offer inter-cluster dynamic routing without making updates in routing tables and minimizing
+    load on overwhelmed brokers and congested links. Experiments on a cluster testbed with real world data show that OctopiS is scalable and reduces
+    the number of inter-broker messages in subscription delivery by 89%, subscription delay by 77%, end-to-end notification delay in static and
+    dynamic routing by 47% and 58% respectively, and the lengths of output queues of brokers in dynamic routing paths by 59%.
+
+### R00041 | 2016 | Unpublished | Lang: n/a
+TI: Optimal Dynamic Routing for the Wireless Relay Channel
+AB: Consider a communication network with a source, a relay and a destination. Each time interval, the source may dynamically choose between a few
+    possible coding schemes, based on the channel state, traffic pattern and its own queue status. For example, the source may choose between a direct
+    route to the destination and a relay-assisted scheme. Clearly, due to the difference in the performance achieved, as well as the resources each
+    scheme uses, a sender might wish to choose the most appropriate one based on its status. In this work, we formulate the problem as a Semi-Markov
+    Decision Process. This formulation allows us to find an optimal policy, expressed as a function of the number of packets in the source queue and
+    other parameters. In particular, we show a general solution which covers various configurations, including different packet size distributions and
+    varying channels. Furthermore, for the case of exponential transmission times, we analytically prove the optimal policy has a threshold structure,
+    that is, there is a unique value of a single parameter which determines which scheme (or route) is optimal. Results are also validated with
+    simulations for several interesting models.
+
+### R00042 | 2016 | Unpublished | Lang: n/a
+TI: Fluid dynamics: an emerging route for the scalable production of graphene in the last five years
+AB: Bulk applications of graphene in fields such as advanced composites, conductive ink, and energy storage require cheap and scalable graphene.
+    Fortunately, in the last decade, liquid-phase exfoliation of graphite to give pristine graphene has been thought as a promising way to massive
+    production of graphene at high efficiency and low cost, in terms of the cheap and abundant graphite source and a variety of cost-effective
+    exfoliation techniques. Though many exfoliation techniques are available so far, this article will highlight the recent progress of fluid dynamics
+    route which emerges as a promising scalable and efficient way for graphene production in the last five years. The emphasis is set on vortex
+    fluidic devices and pressure- and mixer-driven fluid dynamics, with our perspectives on the latest progress, exfoliation mechanism, and some key
+    issues that require further study in order to realize industrial applications.
+
+### R00043 | 2016 | Unpublished | Lang: n/a
+TI: Adaptive Content-based Routing using Subscription Subgrouping in Structured Overlays
+AB: Cyclic or general overlays may provide multiple paths between publishers and subscribers. However, an advertisement tree and a matching
+    subscription activates only one path for notifications routing in publish/subscribe systems. This poses serious challenges in handling network
+    conditions like congestion, and link or broker failures. Further, content-based dynamic routing of notifications requires instantaneous updates in
+    routing paths, which is not a scalable option. This paper introduces a clustering approach with a bit-vector technique for inter-cluster dynamic
+    routing of notifications in a structured cyclic topology that provides multiple paths between publishers and interested subscribers. The
+    advertisement forwarding process exploits the structured nature of the overlay topology to generate advertisement trees of length 1 without
+    generating duplicate messages in the advertisement forwarding process. Issued subscriptions are divided into multiple disjoint subgropus, where
+    each subscription is broadcast to a cluster, which is a limited part of the structured cyclic overlay network. We implemented novel static and
+    intra-cluster dynamic routing algorithms in the proposed overlay topology for our advertisement-based publish/subscribe system, called OctopiA. We
+    also performed a pragmatic comparison of our two algorithms with the state-of-the-art. Experiments on a cluster testbed show that our approach
+    generates fewer inter-broker messages, and is scalable.
+
+### R00044 | 2016 | Unpublished | Lang: n/a
+TI: Dynamic routing for social information sharing
+AB: Today mobile users are intensively interconnected thanks to the emerging mobile social networks, where they share location-based information with
+    each other when traveling on different routes and visit different areas of the city. In our model the information collected is aggregated over all
+    users' trips and made publicly available as a public good. Due to information overlap, the total useful content amount increases with the
+    diversity in path choices made by the users, and it is crucial to motivate selfish users to choose different paths despite the potentially higher
+    costs associated with their trips. In this paper we combine the benefits from social information sharing with the fundamental routing problem
+    where a unit mass of non-atomic selfish users decide their trips in a non-cooperative game by choosing between a high-cost and a low-cost path. To
+    remedy the inefficient low-content equilibrium where all users choose to explore a single path (the low-cost path), we propose and analyse two new
+    incentive mechanisms that can be used by the social network application, one based on side payments and the other on restricting access to content
+    for users that choose the low cost path. We also obtain interesting price of anarchy results that show some fundamental tradeoffs between
+    achieving path diversity and maintaining greater user participation, motivating a combined mechanism to further increase the social welfare. Our
+    model extends classical dynamic routing in the case of externalities caused from traffic on different paths of the network.
+
+### R00045 | 2016 | Unpublished | Lang: n/a
+TI: Babel Routing Protocol for OMNeT++ - More than just a new simulation module for INET framework
+AB: Routing and switching capabilities of computer networks seem as the closed environment containing a limited set of deployed protocols, which
+    nobody dares to change. The majority of wired network designs are stuck with OSPF (guaranteeing dynamic routing exchange on network layer) and
+    RSTP (securing loop-free data-link layer topology). Recently, more use-case specific routing protocols, such as Babel, have appeared. These
+    technologies claim to have better characteristic than current industry standards. Babel is a fresh contribution to the family of distance-vector
+    routing protocols, which is gaining its momentum for small double-stack (IPv6 and IPv4) networks. This paper briefly describes Babel behavior and
+    provides details on its implementation in OMNeT++ discrete event simulator.
+
+### R00046 | 2016 | Unpublished | Lang: n/a
+TI: Survey of Inter-satellite Communication for Small Satellite Systems: Physical Layer to Network Layer View
+AB: Small satellite systems enable whole new class of missions for navigation, communications, remote sensing and scientific research for both
+    civilian and military purposes. As individual spacecraft are limited by the size, mass and power constraints, mass-produced small satellites in
+    large constellations or clusters could be useful in many science missions such as gravity mapping, tracking of forest fires, finding water
+    resources, etc. Constellation of satellites provide improved spatial and temporal resolution of the target. Small satellite constellations
+    contribute innovative applications by replacing a single asset with several very capable spacecraft which opens the door to new applications. With
+    increasing levels of autonomy, there will be a need for remote communication networks to enable communication between spacecraft. These space
+    based networks will need to configure and maintain dynamic routes, manage intermediate nodes, and reconfigure themselves to achieve mission
+    objectives. Hence, inter-satellite communication is a key aspect when satellites fly in formation. In this paper, we present the various
+    researches being conducted in the small satellite community for implementing inter-satellite communications based on the Open System
+    Interconnection (OSI) model. This paper also reviews the various design parameters applicable to the first three layers of the OSI model, i.e.,
+    physical, data link and network layer. Based on the survey, we also present a comprehensive list of design parameters useful for achieving
+    inter-satellite communications for multiple small satellite missions. Specific topics include proposed solutions for some of the challenges faced
+    by small satellite systems, enabling operations using a network of small satellites, and some examples of small satellite missions involving
+    formation flying aspects.
+
+### R00047 | 2016 | Unpublished | Lang: n/a
+TI: Multigrid Neural Architectures
+AB: We propose a multigrid extension of convolutional neural networks (CNNs). Rather than manipulating representations living on a single spatial
+    grid, our network layers operate across scale space, on a pyramid of grids. They consume multigrid inputs and produce multigrid outputs;
+    convolutional filters themselves have both within-scale and cross-scale extent. This aspect is distinct from simple multiscale designs, which only
+    process the input at different scales. Viewed in terms of information flow, a multigrid network passes messages across a spatial pyramid. As a
+    consequence, receptive field size grows exponentially with depth, facilitating rapid integration of context. Most critically, multigrid structure
+    enables networks to learn internal attention and dynamic routing mechanisms, and use them to accomplish tasks on which modern CNNs fail.
+    Experiments demonstrate wide-ranging performance advantages of multigrid. On CIFAR and ImageNet classification tasks, flipping from a single grid
+    to multigrid within the standard CNN paradigm improves accuracy, while being compute and parameter efficient. Multigrid is independent of other
+    architectural choices; we show synergy in combination with residual connections. Multigrid yields dramatic improvement on a synthetic semantic
+    segmentation dataset. Most strikingly, relatively shallow multigrid networks can learn to directly perform spatial transformation tasks, where, in
+    contrast, current CNNs fail. Together, our results suggest that continuous evolution of features on a multigrid pyramid is a more powerful
+    alternative to existing CNN designs on a flat grid.
+
+### R00048 | 2016 | Unpublished | Lang: n/a
+TI: Eliminating Tight Coupling using Subscriptions Subgrouping in Structured Overlays
+AB: Advertisements and subscriptions are tightly coupled to generate publication routing paths in content--based publish/subscribe systems. Tight
+    coupling requires instantaneous updates in routing tables to generate alternative paths which prevents offering scalable and robust dynamic
+    routing in cyclic overlays when link congestion is detected. We propose, OctopiA, first distributed publish/subscribe system for content--based
+    inter--cluster dynamic routing using purpose--built structured cyclic overlays. OctopiA uses a novel concept of subscription subgrouping, which
+    divides subscriptions into disjoint sets called subscription subgroups. The purpose--built structured cyclic overlay is divided into identical
+    clusters where subscriptions in each subgroup are broadcast to an exclusive cluster. Our advertisement and subscription forwarding algorithms use
+    subscription subgrouping to eliminate tight coupling to offer inter--cluster dynamic routing without requiring updates in routing tables.
+    Experiments on a cluster testbed with real world data show that OctopiA reduces the number of saved advertisements in routing tables by 93%,
+    subscription broadcast delay by 33%, static and dynamic publication delivery delays by 25% and 54%, respectively.
+
+### R00049 | 2016 | Unpublished | Lang: n/a
+TI: A Distributed Algorithm for Throughput Optimal Routing in Overlay Networks
+AB: We address the problem of optimal routing in overlay networks. An overlay network is constructed by adding new overlay nodes on top of a legacy
+    network. The overlay nodes are capable of implementing any dynamic routing policy, however, the legacy underlay has a fixed, single path routing
+    scheme and uses a simple work-conserving forwarding policy. Moreover, the underlay routes are pre-determined and unknown to the overlay network.
+    The overlay network can increase the achievable throughput of the underlay by using multiple routes, which consist of direct routes and indirect
+    routes through other overlay nodes. We develop a throughput optimal dynamic routing algorithm for such overlay networks called the Optimal Overlay
+    Routing Policy (OORP). OORP is derived using the classical dual subgradient descent method, and it can be implemented in a distributed manner. We
+    show that the underlay queue-lengths can be used as a substitute for the dual variables. We also propose various schemes to gather the information
+    about the underlay that is required by OORP and compare their performance via extensive simulations.
+
+### R00050 | 2016 | Unpublished | Lang: n/a
+TI: Relieving Core Routers from Dynamic Routing with off-the-shelf Equipment and Protocols
+AB: To answer traffic engineering goals, current backbone networks use expensive and sophisticated equipments, that run distributed algorithms to
+    imple- ment dynamic multi-path routing (e.g., MPLS tunnels and dynamic trunk rerout- ing). We think that the same goals can be fulfilled using a
+    simpler approach, where the core of the backbone only implements many a priori computed paths, and most adaptation to traffic engineering goals
+    only takes place at the edge of the network. In the vein of Software Defined Networking, edge adaptation should be driven by a logically
+    centralized controller that leverages the available paths to adapt traffic load balancing to the current demands and network status. In this
+    article we present two algorithms to help building this vision. The first one selects sets of paths able to support future load balancing needs
+    and adaptation to network faults. As the total number of required paths is very important, and their continuous availability requires many FIB
+    entries in core routers, we also present a second algorithm that aggregates these paths in a reduced number of trees. This second algorithm
+    achieves better results than previously proposed algorithms for path aggregation. To conclude, we show that off-the-shelf equipment supporting
+    simple protocols may be used to implement routing with these trees, what shows that simplicity in the core can be achieved by using only trivially
+    available proto- cols and their most common and unsophisticated implementation
+
+=== END OF BATCH b001 (50 records) ===

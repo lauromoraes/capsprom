@@ -1,0 +1,719 @@
+BATCH b043 -- 50 records: R02089 .. R02138
+
+### R02089 | 2020 | Journal article | Lang: n/a
+TI: Detecting Pneumonia using Convolutions and Dynamic Capsule Routing for Chest X-ray Images.
+AB: An entity's existence in an image can be depicted by the activity instantiation vector from a group of neurons (called capsule). Recently,
+    multi-layered capsules, called CapsNet, have proven to be state-of-the-art for image classification tasks. This research utilizes the prowess of
+    this algorithm to detect pneumonia from chest X-ray (CXR) images. Here, an entity in the CXR image can help determine if the patient (whose CXR is
+    used) is suffering from pneumonia or not. A simple model of capsules (also known as Simple CapsNet) has provided results comparable to best Deep
+    Learning models that had been used earlier. Subsequently, a combination of convolutions and capsules is used to obtain two models that outperform
+    all models previously proposed. These models-Integration of convolutions with capsules (ICC) and Ensemble of convolutions with capsules
+    (ECC)-detect pneumonia with a test accuracy of 95.33% and 95.90%, respectively. The latter model is studied in detail to obtain a variant called
+    EnCC, where n = 3, 4, 8, 16. Here, the E4CC model works optimally and gives test accuracy of 96.36%. All these models had been trained, validated,
+    and tested on 5857 images from Mendeley.
+
+### R02090 | 2022 | Journal article | Lang: n/a
+TI: Dynamic guided metric representation learning for multi-view clustering.
+AB: Multi-view clustering (MVC) is a mainstream task that aims to divide objects into meaningful groups from different perspectives. The quality of
+    data representation is the key issue in MVC. A comprehensive meaningful data representation should be with the discriminant characteristics in a
+    single view and the correlation of multiple views. Considering this, a novel framework called Dynamic Guided Metric Representation Learning for
+    Multi-View Clustering (DGMRL-MVC) is proposed in this paper, which can cluster multi-view data in a learned latent discriminated embedding space.
+    Specifically, in the framework, the data representation can be enhanced by multi-steps. Firstly, the class separability is enforced with Fisher
+    Discriminant Analysis (FDA) within each single view, while the consistence among different views is enhanced based on Hilbert-Schmidt independence
+    criteria (HSIC). Then, the 1st enhanced representation is obtained. In the second step, a dynamic routing mechanism is introduced, in which the
+    location or direction information is added to fulfil the expression. After that, a generalized canonical correlation analysis (GCCA) model is used
+    to get the final ultimate common discriminated representation. The learned fusion representation can substantially improve multi-view clustering
+    performance. Experiments validated the effectiveness of the proposed method for clustering tasks.
+
+### R02091 | 2023 | Unpublished | Lang: n/a
+TI: Syndrome Types Classification Method of Skin Diseases Based on Tongue Hierarchical Feature Fusion
+AB: <title>Abstract</title>  <p>Tongue diagnosis is a non-invasive, painless diagnostic method by observing the tongue image of patients to diagnose
+    and analyze their pathological conditions, which provides an opportunity for the future development of tongue diagnosis. However, the traditional
+    tongue diagnosis method mainly relies on the experience and judgment of doctors, and is also easily affected by external factors. These factors
+    hinder the development and application of tongue diagnosis. Currently, most studies use machine learning, which is time consuming and labor
+    intensive. Other studies use deep learning based on convolutional neural network (CNN), but the affine transformation of CNN is less robust and
+    easily loses the spatial relationship between features. In this work, we propose a traditional Chinese medicine (TCM) syndrome classification
+    model of skin diseases based on tongue image hierarchical feature fusion. By adding a multi-scale residual module to the feature extraction part
+    of the capsule network, we can extracted richer feature of tongue image. At the same time, the attention mechanism module is embedded in the
+    multi-scale residual module, with the help of the attention mechanism module, the interference of tongue impurity information is suppressed, and
+    accurate features are extracted for classification. Through experiments, it has been proven that our proposed method has achieved accuracy of
+    89.6\% in the classification of tongue for acne syndrome, and accuracy of 91.6\% in the dermatitis syndrome.</p>
+
+### R02092 | 2022 | Journal article | Lang: n/a
+TI: Identification and diagnosis of whole body and fragments of Trogoderma granarium and Trogoderma variabile using visible near infrared
+    hyperspectral imaging technique coupled with deep learning
+AB: The khapra beetle, Trogoderma granarium Everts, is the most critical biosecurity pest threat which threatens the grains industry worldwide. To
+    prevent incursion of the khapra beetle, very accurate and reliable diagnostic tools are required to differentiate the khapra beetle from other
+    morphologically, closely related Trogoderma sp., in particular the larva stage. However, at present, it can only be identified by highly skilled
+    taxonomists. Furthermore, often suspected Trogoderma sp. found in grain products are the body fractions such as larval skins or fragmented adult,
+    which are impossible to diagnose morphologically. This work explored the combination of visible near infrared hyperspectroscopy (VNIH) and deep
+    learning tools to identify the khapra beetle. About 2000 hyperspectral images were acquired under this study. Images of T. granarium and
+    Trogoderma variabile, adult, larvae, larvae skin, fragments of adult and larvae images, were subjected to two deep learning models; Convolutional
+    Neural Networks (CNN) and Capsule Network for analysis. Overall, above 90% accuracy was obtained with both models, whereas Capsule Network
+    achieved a higher accuracy of 96%. For whole adult body and adult fragments, the accuracy achieved was 96.2% and 91.7%, respectively. For whole
+    larvae, larvae skin and larvae fragment, accuracies of 93.4%, 91.6%, and 90.3% were achieved. Ventral orientation gave better accuracy over dorsal
+    orientation of the insects for both larvae and adult stages. Based on the above results, VNIH imaging technology coupled with appropriate machine
+    learning tools can be used to identify one of the most notorious stored grain pests, the khapra beetle, from other morphologically similar
+    Trogoderma sp like T. variabile. Particularly, the technology offers a new approach and possibility of an effective identification of Trogoderma
+    sp. from its body fragments and larvae skins, which are otherwise impossible to diagnose taxonomically.
+
+### R02093 | 2010 | Journal article | Lang: n/a
+TI: Global dynamic routing for scale-free networks.
+AB: Traffic is essential for many dynamic processes on networks. The efficient routing strategy [G. Yan, T. Zhou, B. Hu, Z. Q. Fu, and B. H. Wang,
+    Phys. Rev. E 73, 046108 (2006)] can reach a very high capacity of more than ten times of that with shortest path strategy. In this paper, we
+    propose a global dynamic routing strategy for network systems based on the information of the queue length of nodes. Under this routing strategy,
+    the traffic capacity is further improved. With time delay of updating node queue lengths and the corresponding paths, the system capacity remains
+    constant, while the travel time for packets increases.
+
+### R02094 | 2022 | Journal article | Lang: n/a
+TI: Object detectors involving a NAS-gate convolutional module and capsule attention module.
+AB: Several state-of-the-art object detectors have demonstrated outstanding performances by optimizing feature representation through modification of
+    the backbone architecture and exploitation of a feature pyramid. To determine the effectiveness of this approach, we explore the modification of
+    object detectors' backbone and feature pyramid by utilizing Neural Architecture Search (NAS) and Capsule Network. We introduce two modules,
+    namely, NAS-gate convolutional module and Capsule Attention module. The NAS-gate convolutional module optimizes standard convolution in a backbone
+    network based on differentiable architecture search cooperation with multiple convolution conditions to overcome object scale variation problems.
+    The Capsule Attention module exploits the strong spatial relationship encoding ability of the capsule network to generate a spatial attention
+    mask, which emphasizes important features and suppresses unnecessary features in the feature pyramid, in order to optimize the feature
+    representation and localization capability of the detectors. Experimental results indicate that the NAS-gate convolutional module can alleviate
+    the object scale variation problem and the Capsule Attention network can help to avoid inaccurate localization. Next, we introduce NASGC-CapANet,
+    which incorporates the two modules, i.e., a NAS-gate convolutional module and capsule attention module. Results of comparisons against
+    state-of-the-art object detectors on the MS COCO val-2017 dataset demonstrate that NASGC-CapANet-based Faster R-CNN significantly outperforms the
+    baseline Faster R-CNN with a ResNet-50 backbone and a ResNet-101 backbone by mAPs of 2.7% and 2.0%, respectively. Furthermore, the
+    NASGC-CapANet-based Cascade R-CNN achieves a box mAP of 43.8% on the MS COCO test-dev dataset.
+
+### R02095 | 2024 | Journal article | Lang: n/a
+TI: Enhanced industrial text classification &lt;i&gt;via&lt;/i&gt; hyper variational graph-guided global context integration.
+AB: <h4>Background</h4>Joint local context that is primarily processed by pre-trained models has emerged as a prevailing technique for text
+    classification. Nevertheless, there are relatively few classification applications on small sample of industrial text datasets.<h4>Methods</h4>In
+    this study, an approach of employing global enhanced context representation of the pre-trained model to classify industrial domain text is
+    proposed. To achieve the application of the proposed technique, we extract primary text representations and local context information as
+    embeddings by leveraging the BERT pre-trained model. Moreover, we create a text information entropy matrix through statistical computation, which
+    fuses features to construct the matrix. Subsequently, we adopt BERT embedding and hyper variational graph to guide the updating of the existing
+    text information entropy matrix. This process is subjected to iteration three times. It produces a hypergraph primary text representation that
+    includes global context information. Additionally, we feed the primary BERT text feature representation into capsule networks for purification and
+    expansion as well. Finally, the above two representations are fused to obtain the final text representation and apply it to text classification
+    through feature fusion module.<h4>Results</h4>The effectiveness of this method is validated through experiments on multiple datasets.
+    Specifically, on the CHIP-CTC dataset, it achieves an accuracy of 86.82% and an F1 score of 82.87%. On the CLUEEmotion2020 dataset, the proposed
+    model obtains an accuracy of 61.22% and an F1 score of 51.56%. On the N15News dataset, the accuracy and F1 score are 72.21% and 69.06%
+    respectively. Furthermore, when applied to an industrial patent dataset, the model produced promising results with an accuracy of 91.84% and F1
+    score of 79.71%. All four datasets are significantly improved by using the proposed model compared to the baselines. The evaluation result of the
+    four dataset indicates that our proposed model effectively solves the classification problem.
+
+### R02096 | 2023 | Journal article | Lang: n/a
+TI: Idiopathic Sclerosing Encapsulating Peritonitis - Preoperative diagnostic challenges: A case report and review of literature.
+AB: <h4>Introduction and importance</h4>Idiopathic Sclerosing Encapsulating Peritonitis (ISEP) is an uncommon condition of intestinal bowel
+    obstruction due to encapsulation of the abdominal organs in a thick fibro-collagenous membrane. The case presented here describes the emergency
+    acute presentation of septic peritonitis discovered intraoperatively upon laparotomy.<h4>Case presentation</h4>A middle-aged woman was admitted to
+    the emergency department and presented with generalized colicky abdominal pain associated with repetitive vomiting, abdominal distention, and
+    absolute constipation. A digital rectal examination revealed an empty rectum and a bilious output was observed in the nasogastric tube. Abdominal
+    X-Ray demonstrated multiple air-fluid levels with no air under the diaphragm. The patient was treated with fluid therapy and antibiotics
+    intravenously (IV).<h4>Clinical discussion</h4>The clinical impression of acute-on-chronic intestinal obstruction with peritonitis and the
+    possibility of bowel strangulation was made. Emergency exploratory laparotomy revealed viable bowel loops encased in thickened fibrous capsules
+    covering the entire abdominal viscera establishing the existence of ISEP. The fibrous capsule layer was excised out in small pieces from all the
+    abdominal organs excluding stomach through extensive adhesiolysis without loop resection.<h4>Conclusion</h4>The emergency presentation of acute
+    peritonitis observed in this study could only be identified through diagnostic laparoscopy and differential radiological imaging techniques.
+    Further, better reporting of such rare cases may help clinicians understand the different clinical features that could indicate the occurrence of
+    ISEP.
+
+### R02097 | 2021 | Journal article | Lang: n/a
+TI: Cryptococcus gattii evades CD11b-mediated fungal recognition by coating itself with capsular polysaccharides.
+AB: Cryptococcus gattii is a capsular pathogenic fungus causing life-threatening cryptococcosis. Although the capsular polysaccharides (CPs) of
+    C. gattii are considered as virulence factors, the physiological significance of CP biosynthesis and of CPs themselves is not fully understood,
+    with many conflicting data reported. First, we demonstrated that CAP gene deletant of C. gattii completely lacked capsule layer and its virulence,
+    and that the strain was susceptible to host-related factors including oxidizing, hypoxic, and hypotrophic conditions in vitro. Extracellular CPs
+    recovered from culture supernatant bound specifically to C. gattii acapsular strains, not to other fungi and immune cells, and rendered them the
+    immune escape effects. In fact, dendritic cells (DCs) did not efficiently uptake the CP-treated acapsular strains, which possessed no visible
+    capsule layer, and a decreased amount of phosphorylated proteins and cytokine levels after the stimulation. DCs recognized C. gattii acapuslar
+    cells via an immune receptor CD11b- and Syk-related pathway; however, CD11b did not bind to CP-treated acapsular cells. These results suggested
+    that CPs support immune evasion by coating antigens on C. gattii and blocking the interaction between CD11b and C. gattii cells. Here, we describe
+    the importance of CPs in pathogenicity and immune evasion mechanisms of C. gattii.
+
+### R02098 | 2024 | Journal article | Lang: n/a
+TI: Kehuang capsule inhibits MAPK and AKT signaling pathways to mitigate CCl&lt;sub&gt;4&lt;/sub&gt;-induced acute liver injury.
+AB: <h4>Background and aims</h4>Kehuang (KH) capsule is an herbal medical product approved for the treatment of liver diseases, including liver
+    injury, in China. However, the mechanism is still unclear. This study aimed to elucidate the protective effects of KH capsule against carbon
+    tetrachloride (CCl<sub>4</sub>)-induced acute liver injury (ALI) in a murine model.<h4>Methods</h4>Mice were randomly divided into control, model
+    (CCl<sub>4</sub>), CCl<sub>4</sub>+KH_Low and CCl<sub>4</sub>+KH_High group. Liver enzyme levels and histological changes were assessed to
+    evaluate liver injury. Oxidative stress markers and inflammatory cell infiltration in liver tissues were measured. Additionally, network
+    pharmacology was employed to explore the potential mechanisms of KH capsule.<h4>Results</h4>KH capsule significantly reduced serum alanine
+    aminotransferase (ALT) and aspartate aminotransferase (AST) levels, as well as the necrotic area in liver tissue. KH capsule also decreased the
+    infiltration of macrophages and neutrophils, thereby inhibiting the expression of interleukin-6 (IL-6), tumor necrosis factor-alpha (TNF-α), and
+    interleukin-1 beta (IL-1β). Furthermore, KH capsule decreased liver malondialdehyde (MDA) levels and increased superoxide dismutase (SOD)
+    activity. The number of terminal deoxynucleotidyl transferase (TdT)-mediated dUTP nick-end labeling (TUNEL)-positive cells in liver tissue was
+    also reduced. The expression of nuclear factor erythroid 2 related factor 2 (Nrf2) and heme oxygenase-1 (HO-1) proteins was significantly
+    elevated, while the protein expression of cytochrome P450 2E1 (CYP2E1) was significantly reduced. Mass spectrometry identified genistein,
+    galangin, wogonin, skullcapflavone II, and hispidulin as potential active ingredients of KH capsule. Network pharmacology analysis revealed
+    enrichment in the mitogen-activated protein kinase (MAPK) and phosphatidylinositol 3-kinase (PI3K)-protein kinase B (AKT) signaling pathways.
+    Western blot analysis confirmed that KH capsule suppressed AKT, extracellular signal-regulated kinase (ERK), and p38
+    signaling.<h4>Conclusions</h4>These findings suggest that KH capsule could exert protective effects against CCl<sub>4</sub>-induced ALI, with the
+    inhibition of MAPK and PI3K-AKT signaling pathways playing a crucial role in its mechanism of action.
+
+### R02099 | 2022 | Journal article | Lang: n/a
+TI: Elaboration of capsules from Pickering double emulsion polymerization stabilized solely by cellulose nanocrystals.
+AB: Pickering double oil-in-water-in-oil emulsions O/W/O were stabilized using solely cellulose nanocrystals (CNCs), which were modified by
+    introducing surface brominated functions. The emulsions were formulated using only bio-friendly components, among which isopropyl myristate as oil
+    phase, hydroxyl oligoethylene glycol methacrylate (OEGMA) as macromonomer, tetraethylene glycol diacrylate (TEGDA) as cross-linker, and CNCs as
+    stabilizing particles. Formulation parameters could be tuned easily to modulate the fraction of inner emulsion droplets within the double emulsion
+    drops or change the monomer(s) composition within the aqueous phase. The latter was further polymerized to synthesize matrix capsules. The
+    obtained objects showed good resistance to the vacuum and were efficiently used as promising encapsulation vessels. Both hydrophobic and
+    hydrophilic model dyes were encapsulated, with an encapsulation efficiency of about 90%.
+
+### R02100 | 2022 | Unpublished | Lang: n/a
+TI: A Priority Based Congestion Avoidance Scheme for Healthcare Wireless Sensor Networks
+AB: The Wireless Sensor Network (WSN) is a self-organizing network consisting of a number of sensor nodes located in the monitoring area. One of the
+    main applications of wireless sensor network is in the field of health care and remote patient monitoring. One of the most important challenges of
+    such networks is controlling network congestion and transmitting data in a way that improves quality of service (QoS) parameters. Thus, it
+    increasing grid performance and reducing energy consumption. Energy consumption increases due to various reasons such as unsuccessful delivery of
+    packets to the receiver, congestion in the network, retransmission of packets, and delay in delivery packets to the sink, low received signal
+    strength and so on. Given the importance of some data in the field of health, congestion should be avoided and secure data transmission should be
+    ensured. This study divides the collected data into two groups based on their intrinsic characteristics by presenting a congestion management
+    protocol: 1) critical data 2) non-critical data. The proposed protocol provides a dynamic routing algorithm based on the TOPSIS model for
+    non-critical data transmission. In addition, an algorithm for transmitting critical data through the shortest possible path is also provided based
+    on support vector machines. This improves the network performance through using multi-classification that is obtained from Support Vector
+    Machines. The simulation results indicate that the proposed method works better than other methods and leads to better performance in delay,
+    network performance and power consumption.
+
+### R02101 | 2023 | Journal article | Lang: n/a
+TI: Deep knowledge tracing with learning curves.
+AB: Knowledge tracing (KT) models students' mastery level of knowledge concepts based on their responses to the questions in the past and predicts the
+    probability that they correctly answer subsequent questions in the future. Recent KT models are mostly developed with deep neural networks and
+    have demonstrated superior performance over traditional approaches. However, they ignore the explicit modeling of the learning curve theory, which
+    generally says that more practices on the same knowledge concept enhance one's mastery level of the concept. Based on this theory, we propose a
+    Convolution-Augmented Knowledge Tracing (CAKT) model and a Capsule-Enhanced CAKT (CECAKT) model to enable learning curve modeling. In particular,
+    when predicting a student's response to the next question associated with a specific knowledge concept, CAKT uses a module built with
+    three-dimensional convolutional neural networks to learn the student's recent experience on that concept, and CECAKT improves CAKT by replacing
+    the global average pooling layer with capsule networks to prevent information loss. Moreover, the two models employ LSTM networks to learn the
+    overall knowledge state, which is fused with the feature learned by the convolutional/capsule module. As such, the two models can learn the
+    student's overall knowledge state as well as the knowledge state of the concept in the next question. Experimental results on four real-life
+    datasets show that CAKT and CECAKT both achieve better performance compared to existing deep KT models.
+
+### R02102 | 2016 | Journal article | Lang: n/a
+TI: The Canadian Pediatric Surgery Network Congenital Diaphragmatic Hernia Evidence Review Project: Developing national guidelines for care.
+AB: The Canadian Pediatric Surgery Network (CAPSNet) has been collecting population-based data regarding congenital diaphragmatic hernia (CDH) across
+    its 17 perinatal sites since 2005. With >500 infants registered to date, CAPSNet has addressed many critical knowledge gaps pertaining to CDH
+    care. Most importantly, it has identified variability in both CDH practice and outcome across Canada. Using the successful Evidence-based Practice
+    for Improving Quality (EPIQ) method, CAPSNet is undertaking a national, multidisciplinary effort to standardize best practices for CDH, from
+    prenatal diagnosis to hospital discharge, based on the best available evidence. The present article outlines the value of clinical research
+    networks and the process CAPSNet will undertake to produce national consensus guidelines for CDH care.
+
+### R02103 | 2021 | Journal article | Lang: n/a
+TI: PseUdeep: RNA Pseudouridine Site Identification with Deep Learning Algorithm.
+AB: <b>Background:</b> Pseudouridine (Ψ) is a common ribonucleotide modification that plays a significant role in many biological processes. The
+    identification of Ψ modification sites is of great significance for disease mechanism and biological processes research in which machine learning
+    algorithms are desirable as the lab exploratory techniques are expensive and time-consuming. <b>Results:</b> In this work, we propose a deep
+    learning framework, called PseUdeep, to identify Ψ sites of three species: <i>H. sapiens</i>, <i>S. cerevisiae</i>, and <i>M. musculus</i>. In
+    this method, three encoding methods are used to extract the features of RNA sequences, that is, one-hot encoding, K-tuple nucleotide frequency
+    pattern, and position-specific nucleotide composition. The three feature matrices are convoluted twice and fed into the capsule neural network and
+    bidirectional gated recurrent unit network with a self-attention mechanism for classification. <b>Conclusion:</b> Compared with other
+    state-of-the-art methods, our model gets the highest accuracy of the prediction on the independent testing data set S-200; the accuracy improves
+    12.38%, and on the independent testing data set H-200, the accuracy improves 0.68%. Moreover, the dimensions of the features we derive from the
+    RNA sequences are only 109,109, and 119 in <i>H. sapiens</i>, <i>M. musculus</i>, and <i>S. cerevisiae</i>, which is much smaller than those used
+    in the traditional algorithms. On evaluation via tenfold cross-validation and two independent testing data sets, PseUdeep outperforms the best
+    traditional machine learning model available. PseUdeep source code and data sets are available at https://github.com/dan111262/PseUdeep.
+
+### R02104 | 2021 | Journal article | Lang: n/a
+TI: BloodCaps: A capsule network based model for the multiclassification of human peripheral blood cells.
+AB: <h4>Background and objective</h4>The classification of human peripheral blood cells yields significance in the detection of inflammation,
+    infections and blood cell disorders such as leukemia. Limitations in traditional algorithms for blood cell classification and increased
+    computational processing power have allowed machine learning methods to be utilized for this clinically prevalent task.<h4>Methods</h4>In the
+    current work, we present BloodCaps, a capsule based model designed for the accurate multiclassification of a diverse and broad spectrum of blood
+    cells.<h4>Results</h4>Implemented on a large-scale dataset of 8 categories of human peripheral blood cells, the proposed architecture achieved an
+    overall accuracy of 99.3%, outperforming convolutional neural networks such as AlexNet(81.5%), VGG16(97.8%), ResNet-18(95.9%) and
+    InceptionV3(98.4%). Furthermore, we devised three new datasets(low-resolution dataset, small dataset, and low-resolution small dataset) from the
+    original dataset, and tested BloodCaps in comparison with AlexNet, VGG16, ResNet-18, and InceptionV3. To further validate the applicability of our
+    proposed model, we tested BloodCaps on additional public datasets such as the All IDB2, BCCD, and Cell Vision datasets. Compared with the reported
+    results, BloodCaps showed the best performance in all three scenarios.<h4>Conclusions</h4>The proposed method proved superior in octal
+    classification among all three datasets. We believe the proposed method represents a promising tool to improve the diagnostic performance of
+    clinical blood examinations.
+
+### R02105 | 2023 | Unpublished | Lang: n/a
+TI: HYBRID SUMMARIZATION TECHNIQUES FOR SINGLE OR MULTIPLE DOCUMENTS USING ENSEMBLE DEEP LEARNING TECHNIQUES
+AB: Given the immense volume of textual content being generated on the Internet, encompassing a wide array of materials such as news stories, legal
+    documents, and academic papers, the process of document summarization is becoming increasingly crucial. With the overwhelming amount of text,
+    manual summarization becomes impractical due to the substantial effort, time, and monetary resources it demands. Multi-document summarization
+    (MDS) emerges as a potent solution for aggregating information, offering concise and informative summaries from clusters of interrelated
+    documents. In this context, our pioneering survey systematically reviews the recent advancements in deep learning-based MDS models. We introduce a
+    new taxonomy to efficiently classify the various approaches taken in neural network construction, thereby offering a survey of the present state
+    of the art. At its core, our work consists of introducing a novel deep-learning-based method for extracting summarization of multi-document
+    information with an emphasis on opinions. To measure semantic sentence similarities, we propose an innovative combined approach that leverages
+    determinant point processes. Through the use of filters of varying sizes, a convolutional layer analyses pairs of sentences, capturing
+    foundational attributes. To sift through complex details and eliminate extraneous data, we harness capsule networks, which transform spatial and
+    orientation relationships into sophisticated representations. Additionally, we employ RNN-LSTM for reconstructing sentence pairs, introducing a
+    reconstruction loss to enhance our overarching objective function. The culmination of our efforts is the Opinion Summarizer Model, which achieves
+    remarkable performance, as indicated by the highest AR metric on the dataset (ARS: 0.2548). In essence, our technique significantly surpasses
+    existing state-of-the-art summarization methods like RegManual, PriorSum, and more. This underscores the efficacy of our approach in generating
+    superior summaries that encapsulate the essence of opinion-oriented multi-document content.
+
+### R02106 | 2023 | Journal article | Lang: n/a
+TI: Comparing 3D, 2.5D, and 2D Approaches to Brain Image Auto-Segmentation.
+AB: Deep-learning methods for auto-segmenting brain images either segment one slice of the image (2D), five consecutive slices of the image (2.5D), or
+    an entire volume of the image (3D). Whether one approach is superior for auto-segmenting brain images is not known. We compared these three
+    approaches (3D, 2.5D, and 2D) across three auto-segmentation models (capsule networks, UNets, and nnUNets) to segment brain structures. We used
+    3430 brain MRIs, acquired in a multi-institutional study, to train and test our models. We used the following performance metrics: segmentation
+    accuracy, performance with limited training data, required computational memory, and computational speed during training and deployment. The 3D,
+    2.5D, and 2D approaches respectively gave the highest to lowest Dice scores across all models. 3D models maintained higher Dice scores when the
+    training set size was decreased from 3199 MRIs down to 60 MRIs. 3D models converged 20% to 40% faster during training and were 30% to 50% faster
+    during deployment. However, 3D models require 20 times more computational memory compared to 2.5D or 2D models. This study showed that 3D models
+    are more accurate, maintain better performance with limited training data, and are faster to train and deploy. However, 3D models require more
+    computational memory compared to 2.5D or 2D models.
+
+### R02107 | 2023 | Journal article | Lang: n/a
+TI: Promising whole-cell vaccines against cryptococcosis.
+AB: Cryptococcosis is a mycosis caused by Cryptococcus neoformans and C. gattii species complexes. Although this infection is potentially lethal, no
+    prophylactic vaccine is yet commercially available, and the immune memory that enables prevention is still under investigation. These pathogens
+    have a capsule layer for immune evasion and a sophisticated mechanism to advance the infection, and it is expected that these characteristics will
+    make it difficult to develop prophylactic vaccines and to decipher the protective immunity. The current vaccine studies are focused on subunit,
+    mRNA, DNA, and viral vector vaccines, with whole-cell vaccines also proving successful against cryptococcal infections. Cryptococcal whole-cell
+    vaccines have been composed of highly immunostimulating strains with low-pathogenicity that are modified by genetic recombination technology.
+    Examples include the whole-cell vaccines H99γ, sgl1∆, fbp1∆, znf2<sup>oe</sup> , cda1/2/3∆, cap59∆, and cap60∆. Some of these whole-cell vaccines
+    were found to be highly effective in prolonging life and suppressing the fungal burden after an infection challenge in mice, and to be
+    cross-reactive to C. neoformans, C. gattii, and other fungal pathogens. Furthermore, for some vaccines, the protective effect can be retained even
+    in an immunocompromised host depleted of CD4<sup>+</sup> T cells. These findings have provided new insights into protective immunity that should
+    aid in vaccine development. In this review, we highlight the upsides and downsides of whole-cell vaccines against cryptococcosis.
+
+### R02108 | 2022 | Journal article | Lang: n/a
+TI: A Contextual Relationship Model for Deceptive Opinion Spam Detection.
+AB: The promotion of e-commerce platforms has changed the lifestyle of several people from traditional marketing to digital marketing where businesses
+    are made online and the concurrence reached high levels. These platforms have helped the ease of purchases while providing more advantages to the
+    customers such as benefiting from a wide range of high-quality products, low prices, buying at any time, and more importantly supplying
+    information and reviews about the products, and so on. Unfortunately, a plethora of companies mislead the customers to buy their products or
+    demote the competitors' by using deceptive opinion spams which has a negative impact on the decision and the behavior of the purchasers. Deceptive
+    opinion spams are written deliberately to seem legitimate and authentic so that to misguide or delude the customer's purchases. Consequently, the
+    detection of these opinions is a hard task due to their nature for both humans and machines. Most of the studies are based on traditional machine
+    learning and sparse feature engineering. However, these models do not capture the semantic aspect of reviews. According to many researchers, it is
+    the key to the detection of deceptive opinion spam. Besides, only a few studies consider using contextual information by adopting neural networks
+    in comparison with plenty of traditional machine learning classifiers. These models face numerous shortcomings as long as their representations
+    are obtained while mining each review considering only words, sentences, reviews, or a combination of them, thereby classifying them based on
+    their representations. In fact, deceptive opinions are written by the same deceivers belonging to the same companies with similar aims to promote
+    or demolish a product. In other words, Deceptive opinion spams tend to be semantically coherent with each other. To the best of our knowledge, no
+    model tries to obtain a representation based on the contextual relationships between opinions. This article proposes to use a capsule neural
+    network, bidirectional long short-term memory, attention mechanism, and paragraph vector distributed bag of words to detect deceptive opinion
+    spam. Our model provides a powerful representation of the opinions since it centers on the preservation of their contexts and the relationships
+    between them. The results show that our model significantly outperforms the existing state-of-the-art models.
+
+### R02109 | 2023 | Journal article | Lang: n/a
+TI: ACSN: Attention capsule sampling network for diagnosing COVID-19 based on chest CT scans.
+AB: Automated diagnostic techniques based on computed tomography (CT) scans of the chest for the coronavirus disease (COVID-19) help physicians detect
+    suspected cases rapidly and precisely, which is critical in providing timely medical treatment and preventing the spread of epidemic outbreaks.
+    Existing capsule networks have played a significant role in automatic COVID-19 detection systems based on small datasets. However, extracting key
+    slices is difficult because CT scans typically show many scattered lesion sections. In addition, existing max pooling sampling methods cannot
+    effectively fuse the features from multiple regions. Therefore, in this study, we propose an attention capsule sampling network (ACSN) to detect
+    COVID-19 based on chest CT scans. A key slices enhancement method is used to obtain critical information from a large number of slices by applying
+    attention enhancement to key slices. Then, the lost active and background features are retained by integrating two types of sampling. The results
+    of experiments on an open dataset of 35,000 slices show that the proposed ACSN achieve high performance compared with state-of-the-art models and
+    exhibits 96.3% accuracy, 98.8% sensitivity, 93.8% specificity, and 98.3% area under the receiver operating characteristic curve.
+
+### R02110 | 2021 | Journal article | Lang: n/a
+TI: Optimizing Traffic Engineering for Resilient Services in NFV-Based Connected Autonomous Vehicles.
+AB: The massive amount of data generated daily by various sensors equipped with connected autonomous vehicles (CAVs) can lead to a significant
+    performance issue of data processing and transfer. Network Function Virtualization (NFV) is a promising approach to improving the performance of a
+    CAV system. In an NFV framework, Virtual Network Function (VNF) instances can be placed in edge and cloud servers and connected together to enable
+    a flexible CAV service with low latency. However, protecting a service function chain composed of several VNFs from a failure is challenging in an
+    NFV-based CAV system (VCAV). We propose an integer linear programming (ILP) model and two approximation algorithms for resilient services to
+    minimize the service disruption cost in a VCAV system when a failure occurs. The ILP model, referred to as TERO, allows us to obtain the optimal
+    solution for traffic engineering, including the VNF placement and routing for resilient services with regard to dynamic routing. Our proposed
+    algorithms based on heuristics (i.e., TERH) and reinforcement learning (i.e., TERA) provide an approximation solution for resilient services in a
+    large-scale VCAV system. Evaluation results with real datasets and generated network topologies show that TERH and TERA can provide a solution
+    close to the optimal result. It also suggests that TERA should be used in a highly dynamic VCAV system.
+
+### R02111 | 2022 | Unpublished | Lang: n/a
+TI: Blockchain based Federated Learning approach for Detection of COVID- 19 using Io MT
+AB: During COVID-19 pandemic, the Inter- net of Medical Things (IoMT) is gaining a lot of attention. Due to the increase in COVID-19 cases, there is a
+    requirement of auto-diagnosis of COVID- 19 patients. Nowadays, many hospitals provide the patients with the wearable devices for regulating
+    andmonitoring their health. Hospitals have complete e- data of the patients starting from their diagnosis till their recovery. Security and
+    privacy of this data is also very important. We propose a blockchain based federated learning approach for detection of COVID-19 patients using
+    IoMT devices. Based on learning of local machines at hospitals, aggregated learning is done on global machine. A hybrid approach using Capsule
+    network and MultiLayer Perceptron (MLP) has been used for classification of images. Ethereum blockchain platform is used for providing security to
+    the global data. The proposed framework provides more accuracy and security for the detection of COVID-19 patients and monitoring their health
+
+### R02112 | 2022 | Journal article | Lang: n/a
+TI: Temporal information extraction with the scalable cross-sentence context for electronic health records.
+AB: Temporal information is essential for accurate understanding of medical information hidden in electronic health record texts. In the absence of
+    temporal information, it is even impossible to distinguish whether the mentioned symptom is a current condition or past medical history. Hence,
+    identifying the relationship between medical events and document creation time (DCT) is a critical component for medical language comprehension,
+    which can link the mentioned medical information to the time dimension by marking temporal tags. Existing natural language processing (NLP)
+    systems are typically based on the sentence where the medical event is located to extract the DCT relationship. Inevitably, the limited textual
+    context can be insufficient as it is difficult to contain adequate document information. Introducing the surrounding sentences into models is a
+    fitting way to enrich the information. However, in addition to document information, the added context can also bring noise to confuse the models.
+    For effective utilization of the context, we design the DCDR (Dynamic Context and Dynamic Representation) model. Our model consists of two
+    modules, i.e. the dynamic context mechanism and dynamic representation mechanism. The dynamic context mechanism is employed to bring the related
+    texts into our model via the sliding windows and a scoring calculation. For the dynamic representation mechanism, a modified dynamic routing
+    algorithm is adopted to filter the noise and generate an integrated representation for the whole context. Besides, the mentioned medical
+    information is led into the routing process to enhance the dynamic representation module. The experiments show that our proposed model achieves
+    improvement over existing models and achieves an F-score of 85.7% on the commonly used THYME corpus.
+
+### R02113 | 2023 | Journal article | Lang: n/a
+TI: Capsule neural tensor networks with multi-aspect information for Few-shot Knowledge Graph Completion.
+AB: Few-shot Knowledge Graph Completion (FKGC) has recently attracted significant research interest due to its ability to expand few-shot relation
+    coverage in Knowledge Graphs. Prevailing FKGC approaches focus on exploiting the one-hop neighbor information of entities to enhance few-shot
+    relation embedding. However, these methods select one-hop neighbors randomly and neglect the rich multi-aspect information of entities. Although
+    some methods have attempted to leverage Long Short-Term Memory (LSTM) to learn few-shot relation embedding, they are sensitive to the input order.
+    To address these limitations, we propose the Capsule Neural Tensor Networks with Multi-Aspect Information approach (short for InforMix-FKGC).
+    InforMix-FKGC employs a one-hop neighbor selection strategy based on how valuable they are and encodes multi-aspect information of entities,
+    including one-hop neighbors, attributes and literal description. Then, a capsule network is responsible for integrating the support set and
+    deriving few-shot relation embedding. Moreover, a neural tensor network is used to match the query set with the support set. In this way,
+    InforMix-FKGC can learn few-shot relation embedding more precisely so as to enhance the accuracy of FKGC. Extensive experiments on the NELL-One
+    and Wiki-One datasets demonstrate that InforMix-FKGC significantly outperforms ten state-of-the-art methods in terms of Mean Reciprocal Rank and
+    Hits@K.
+
+### R02114 | 2022 | Journal article | Lang: n/a
+TI: csORF-finder: an effective ensemble learning framework for accurate identification of multi-species coding short open reading frames.
+AB: Short open reading frames (sORFs) refer to the small nucleic fragments no longer than 303 nt in length that probably encode small peptides. To
+    date, translatable sORFs have been found in both untranslated regions of messenger ribonucleic acids (RNAs; mRNAs) and long non-coding RNAs
+    (lncRNAs), playing vital roles in a myriad of biological processes. As not all sORFs are translated or essentially translatable, it is important
+    to develop a highly accurate computational tool for characterizing the coding potential of sORFs, thereby facilitating discovery of novel
+    functional peptides. In light of this, we designed a series of ensemble models by integrating Efficient-CapsNet and LightGBM, collectively termed
+    csORF-finder, to differentiate the coding sORFs (csORFs) from non-coding sORFs in Homo sapiens, Mus musculus and Drosophila melanogaster,
+    respectively. To improve the performance of csORF-finder, we introduced a novel feature encoding scheme named trinucleotide deviation from
+    expected mean (TDE) and computed all types of in-frame sequence-based features, such as i-framed-3mer, i-framed-CKSNAP and i-framed-TDE.
+    Benchmarking results showed that these features could significantly boost the performance compared to the original 3-mer, CKSNAP and TDE features.
+    Our performance comparisons showed that csORF-finder achieved a superior performance than the state-of-the-art methods for csORF prediction on
+    multi-species and non-ATG initiation independent test datasets. Furthermore, we applied csORF-finder to screen the lncRNA datasets for identifying
+    potential csORFs. The resulting data serve as an important computational repository for further experimental validation. We hope that csORF-finder
+    can be exploited as a powerful platform for high-throughput identification of csORFs and functional characterization of these csORFs encoded
+    peptides.
+
+### R02115 | 2023 | Unpublished | Lang: n/a
+TI: Trust-Aware Evidence Reasoning and Spatiotemporal Feature Aggregation for Explainable Fake News Detection
+AB: Fake news detection has become a significant topic based on the fast-spreading and detrimental effects of such news. Many methods based on deep
+    neural networks learn clues from claim content and message propagation structure or temporal information, which have been widely recognized.
+    However, such models (i) ignore the fact that information quality is uneven in propagation, which makes semantic representations unreliable. (ii)
+    Most models do not fully leverage spatial and temporal structure in combination. (iii) Finally, internal decision-making processes and results are
+    non-transparent and unexplained. In this study, we develop a trust-aware evidence reasoning and spatiotemporal feature aggregation model for more
+    interpretable and accurate fake news detection. Specifically, we first design a trust-aware evidence reasoning module to calculate the credibility
+    of posts based on a random walk model to discover high-quality evidence. Next, from the perspective of spatiotemporal structure, we design an
+    evidence-representation module to capture the semantic interactions granularly and enhance the reliable representation of evidence. Finally, a
+    two-layer capsule network is designed to aggregate the implicit bias in evidence while capturing the false portions of source information in a
+    transparent and interpretable manner. Extensive experiments on two benchmark datasets indicate that the proposed model can provide explanations
+    for fake news detection results, as well as can achieve better performance, boosting 3.5% in F1-score on average.
+
+### R02116 | 2023 | Journal article | Lang: n/a
+TI: Inter-patient ECG heartbeat classification for arrhythmia classification: a new approach of multi-layer perceptron with weight capsule and
+    sequence-to-sequence combination.
+AB: <b>Objective:</b> The objective of this research is to construct a method to alleviate the problem of sample imbalance in classification,
+    especially for arrhythmia classification. This approach can improve the performance of the model without using data enhancement. <b>Methods:</b>
+    In this study, we have developed a new Multi-layer Perceptron (MLP) block and have used a Weight Capsule (WCapsule) network with MLP combined with
+    sequence-to-sequence (Seq2Seq) network to classify arrhythmias. Our work is based on the MIT-BIH arrhythmia database, the original
+    electrocardiogram (ECG) data is classified according to the criteria recommended by the American Association for Medical Instrumentation (AAMI).
+    Also, our method's performance is further evaluated. <b>Results:</b> The proposed model is evaluated using the inter-patient paradigm. Our
+    proposed method shows an accuracy (ACC) of 99.88% under sample imbalance. For Class N, sensitivity (SEN) is 99.79%, positive predictive value
+    (PPV) is 99.90%, and specificity (SPEC) is 99.19%. For Class S, SEN is 97.66%, PPV is 96.14%, and SPEC is 99.85%. For Class V, SEN is 99.97%, PPV
+    is 99.07%, and SPEC is 99.94%. For Class F, SEN is 97.94%, PPV is 98.70%, and SPEC is 99.99%. When using only half of the training sample, our
+    method shows that the SEN of Class N and V is 0.97% and 5.27% higher than the traditional machine learning algorithm. <b>Conclusion:</b> The
+    proposed method combines MLP, weight capsule network with Seq2seq network, effectively addresses the problem of sample imbalance in arrhythmia
+    classification, and produces good performance. Our method also shows promising potential in less samples.
+
+### R02117 | 2020 | Unpublished | Lang: n/a
+TI: MethylSPWNet and MethylCapsNet: Biologically Motivated Organization of DNAm Neural Network, Inspired by Capsule Networks
+AB: DNA methylation (DNAm) alterations have been heavily implicated in carcinogenesis and the pathophysiology of diseases through upstream regulation
+    of gene expression. DNAm deep-learning approaches are able to capture features associated with aging, cell type, and disease progression, but lack
+    incorporation of prior biological knowledge. Here, we present modular, user-friendly deep learning methodology and software,  MethylCapsNet and
+    MethylSPWNet , that group CpGs into biologically relevant capsules – such as gene promoter context, CpG island relationship, or user-defined
+    groupings – and relate them to diagnostic and prognostic outcomes. We demonstrate these models’ utility on 3,897 individuals in the classification
+    of central nervous system (CNS) tumors.  MethylCapsNet and  MethylSPWNet provide an opportunity to increase DNAm deep learning analyses’
+    interpretability by enabling a flexible organization of DNAm data into biologically relevant capsules.
+
+### R02118 | 2022 | Journal article | Lang: n/a
+TI: Adversarial robustness assessment: Why in evaluation both L0 and L∞ attacks are necessary.
+AB: There are different types of adversarial attacks and defences for machine learning algorithms which makes assessing the robustness of an algorithm
+    a daunting task. Moreover, there is an intrinsic bias in these adversarial attacks and defences to make matters worse. Here, we organise the
+    problems faced: a) Model Dependence, b) Insufficient Evaluation, c) False Adversarial Samples, and d) Perturbation Dependent Results. Based on
+    this, we propose a model agnostic adversarial robustness assessment method based on L0 and L∞ distance-based norms and the concept of robustness
+    levels to tackle the problems. We validate our robustness assessment on several neural network architectures (WideResNet, ResNet, AllConv,
+    DenseNet, NIN, LeNet and CapsNet) and adversarial defences for image classification problem. The proposed robustness assessment reveals that the
+    robustness may vary significantly depending on the metric used (i.e., L0 or L∞). Hence, the duality should be taken into account for a correct
+    evaluation. Moreover, a mathematical derivation and a counter-example suggest that L1 and L2 metrics alone are not sufficient to avoid spurious
+    adversarial samples. Interestingly, the threshold attack of the proposed assessment is a novel L∞ black-box adversarial method which requires even
+    more minor perturbation than the One-Pixel Attack (only 12% of One-Pixel Attack's amount of perturbation) to achieve similar results. We further
+    show that all current networks and defences are vulnerable at all levels of robustness, suggesting that current networks and defences are only
+    effective against a few attacks keeping the models vulnerable to different types of attacks.
+
+### R02119 | 2022 | Unpublished | Lang: n/a
+TI: Comparing 3D, 2.5D, and 2D Approaches to Brain Image Segmentation
+AB: Deep-learning methods for auto-segmenting brain images either segment one slice of the image (2D), five consecutive slices of the image (2.5D), or
+    an entire volume of the image (3D). Whether one approach is superior for auto-segmenting brain images is not known. We compared these three
+    approaches (3D, 2.5D, and 2D) across three auto-segmentation models (capsule networks, UNets, and nnUNets) to segment brain structures. We used
+    3430 brain MRIs, acquired in a multi-institutional study, to train and test our models. We used the following performance metrics: segmentation
+    accuracy, performance with limited training data, required computational memory, and computational speed during training and deployment. 3D, 2.5D,
+    and 2D approaches respectively gave the highest to lowest Dice scores across all models. 3D models maintained higher Dice scores when the training
+    set size was decreased from 3199 MRIs down to 60 MRIs. 3D models converged 20% to 40% faster during training and were 30% to 50% faster during
+    deployment. However, 3D models require 20 times more computational memory compared to 2.5D or 2D models. This study showed that 3D models are more
+    accurate, maintain better performance with limited training data, and are faster to train and deploy. However, 3D models require more
+    computational memory compared to 2.5D or 2D models.
+
+### R02120 | 2018 | Journal article | Lang: n/a
+TI: Inter-capsular resection of cervical vagus nerve schwannoma.
+AB: Cervical vagus nerve schwannoma is rare and its surgical procedure is controversial. The tumor is in general benign and slowly growing without
+    causing symptoms, and therefore it should be advised to remove the tumor while preserving neural function. We operated on two patients with
+    cervical vagus nerve schwannoma with the inter-capsular resection technique proposed by Hashimoto et al. without causing neurological deficits. It
+    is the first time that the plane between the tumor-complex capsule layer (epineurium and perineurium) and true tumor capsule layer was
+    histopathologically proved in this paper. The true tumor capsule layer contained no normal neural fibers, tumor tissues and neural sheath. The
+    inter-capsular resection technique is a safe and reliable method for removing cervical vagus nerve schwannoma.
+
+### R02121 | 2023 | Journal article | Lang: n/a
+TI: Mathematical Assessment of Machine Learning Models Used for Brain Tumor Diagnosis.
+AB: The brain is an intrinsic and complicated component of human anatomy. It is a collection of connective tissues and nerve cells that regulate the
+    principal actions of the entire body. Brain tumor cancer is a serious mortality factor and a highly intractable disease. Even though brain tumors
+    are not considered a fundamental cause of cancer deaths worldwide, about 40% of other cancer types are metastasized to the brain and transform
+    into brain tumors. Computer-aided devices for diagnosis through magnetic resonance imaging (MRI) have remained the gold standard for the diagnosis
+    of brain tumors, but this conventional method has been greatly challenged with inefficiencies and drawbacks related to the late detection of brain
+    tumors, high risk in biopsy procedures, and low specificity. To circumvent these underlying hurdles, machine learning models have recently been
+    developed to enhance computer-aided diagnosis tools for advanced, precise, and automatic early detection of brain tumors. This study takes a novel
+    approach to evaluate machine learning models (support vector machine (SVM), random forest (RF), gradient-boosting model (GBM), convolutional
+    neural network (CNN), K-nearest neighbor (KNN), AlexNet, GoogLeNet, CNN VGG19, and CapsNet) used for the early detection and classification of
+    brain tumors by deploying the multicriteria decision-making method called fuzzy preference ranking organization method for enrichment evaluations
+    (PROMETHEE), based on selected parameters, in this study: prediction accuracy, precision, specificity, recall, processing time, and sensitivity.
+    To validate the results of our proposed approach, we performed a sensitivity analysis and cross-checking analysis with the PROMETHEE model. The
+    CNN model, with an outranking net flow of 0.0251, is considered the most favorable model for the early detection of brain tumors. The KNN model,
+    with a net flow of -0.0154, is the least appealing option. The findings of this study support the applicability of the proposed approach for
+    making optimal choices regarding the selection of machine learning models. The decision maker is thus afforded the opportunity to expand the range
+    of considerations which they must rely on in selecting the preferred models for early detection of brain tumors.
+
+### R02122 | 2023 | Journal article | Lang: n/a
+TI: Artificial Intelligence ECG Analysis in Patients with Short QT Syndrome to Predict Life-Threatening Arrhythmic Events.
+AB: Short QT syndrome (SQTS) is an inherited cardiac ion-channel disease related to an increased risk of sudden cardiac death (SCD) in young and
+    otherwise healthy individuals. SCD is often the first clinical presentation in patients with SQTS. However, arrhythmia risk stratification is
+    presently unsatisfactory in asymptomatic patients. In this context, artificial intelligence-based electrocardiogram (ECG) analysis has never been
+    applied to refine risk stratification in patients with SQTS. The purpose of this study was to analyze ECGs from SQTS patients with the aid of
+    different AI algorithms to evaluate their ability to discriminate between subjects with and without documented life-threatening arrhythmic events.
+    The study group included 104 SQTS patients, 37 of whom had a documented major arrhythmic event at presentation and/or during follow-up. Thirteen
+    ECG features were measured independently by three expert cardiologists; then, the dataset was randomly divided into three subsets (training,
+    validation, and testing). Five shallow neural networks were trained, validated, and tested to predict subject-specific class (non-event/event)
+    using different subsets of ECG features. Additionally, several deep learning and machine learning algorithms, such as Vision Transformer, Swin
+    Transformer, MobileNetV3, EfficientNetV2, ConvNextTiny, Capsule Networks, and logistic regression were trained, validated, and tested directly on
+    the scanned ECG images, without any manual feature extraction. Furthermore, a shallow neural network, a 1-D transformer classifier, and a 1-D CNN
+    were trained, validated, and tested on ECG signals extracted from the aforementioned scanned images. Classification metrics were evaluated by
+    means of sensitivity, specificity, positive and negative predictive values, accuracy, and area under the curve. Results prove that artificial
+    intelligence can help clinicians in better stratifying risk of arrhythmia in patients with SQTS. In particular, shallow neural networks'
+    processing features showed the best performance in identifying patients that will not suffer from a potentially lethal event. This could pave the
+    way for refined ECG-based risk stratification in this group of patients, potentially helping in saving the lives of young and otherwise healthy
+    individuals.
+
+### R02123 | 2021 | Journal article | Lang: n/a
+TI: TSCH and RPL Joining Time Model for Industrial Wireless Sensor Networks.
+AB: Wireless sensor networks (WSNs) play a key role in the ecosystem of the Industrial Internet of Things (IIoT) and the definition of today's
+    Industry 4.0. These WSNs have the ability to sensor large amounts of data, thanks to their easy scalability. WSNs allow the deployment of a large
+    number of self-configuring nodes and the ability to automatically reorganize in case of any change in the topology. This huge sensorization
+    capacity, together with its interoperability with IP-based networks, allows the systems of Industry 4.0 to be equipped with a powerful tool with
+    which to digitalize a huge amount of variables in the different industrial processes. The IEEE 802.15.4e standard, together with the access
+    mechanism to the Time Slotted Channel Hopping medium (TSCH) and the dynamic Routing Protocol for Low-Power and Lossy Networks (RPL), allow
+    deployment of networks with the high levels of robustness and reliability necessary in industrial scenarios. However, these configurations have
+    some disadvantages in the deployment and synchronization phases of the networks, since the time it takes to synchronize the nodes is penalized
+    compared to other solutions in which access to the medium is done randomly and without channel hopping. This article proposes an analytical model
+    to characterize the behavior of this type of network, based on TSCH and RPL during the phases of deployment along with synchronization and
+    connection to the RPL network. Through this model, validated by simulation and real tests, it is possible to parameterize different configurations
+    of a WSN network based on TSCH and RPL.
+
+### R02124 | 2022 | Unpublished | Lang: n/a
+TI: Trust Aware Secured Energy Efficient Rule based Fuzzy Clustering Protocol with modified Sun Flower optimization Algorithm in Wireless Sensor
+    Networks
+AB: <title>Abstract</title>  <p>Internet of Things (IoT) is a superset of Wireless Sensor Networks (WSNs). Due to its distributed nature, it can be
+    employed across different hazardous environments. In WSNs, devices are treated as various resource factors such as computing resources, sources of
+    energy, storage systems, and security resources, necessitating the use of robust dynamic routing protocol. In most significant breakthrough of
+    wireless data transmission the devices are capable of transmitting data with low cost and very minimal power supply in order to enhance network
+    lifetime and optimization of energy consumption in the network. Any intrusion to data and network security might have a real and physical impact
+    on network quality and affects the security to the network will deployed by the sensor nodes for remote monitoring in unauthorized environment.
+    Pertaining to the geographical location, WSNs plays a wide open role in addressing the modern day challenges all around the world. However in
+    WSNs, the selection of the optimal path with reduced energy and providing optimized security still poses a major challenge. To address this
+    challenge, a methodology in this work has been proposed by choosing multiple trust factors to detect the malicious node, thereby electing a
+    efficient cluster head by using Fuzzy temporal rules with Modified Sun Flower Optimization (FMSFO) algorithm. Moreover, the proposed system
+    produces high reliability and security by employing modified Elgamal Digital Signature algorithm for secured data transmission for the nodes of
+    WSNs. The proposed system provides high potentiality against various types of attacks by reducing the packet loss in indentify the malicious node,
+    resulting in a better QoS and enhance the lifetime of the sensor nodes. The proposed protocol is implemented in NS3 simulator by using realistic
+    simulation parameters. The simulation shows that the proposed method is efficient in terms of energy efficiency, throughput, PDR ratio, delay and
+    provides better security when it is compared with the other existing state of art systems.</p>
+
+### R02125 | 2022 | Journal article | Lang: n/a
+TI: TSNAPred: predicting type-specific nucleic acid binding residues via an ensemble approach.
+AB: <h4>Motivation</h4>The interplay between protein and nucleic acid participates in diverse biological activities. Accurately identifying the
+    interaction between protein and nucleic acid can strengthen the understanding of protein function. However, conventional methods are too
+    time-consuming, and computational methods are type-agnostic predictions. We proposed an ensemble predictor termed TSNAPred and first used it to
+    identify residues that bind to A-DNA, B-DNA, ssDNA, mRNA, tRNA and rRNA. TSNAPred combines LightGBM and capsule network, both learned on the
+    feature derived from protein sequence. TSNAPred utilizes the sliding window technique to extract long-distance dependencies between residues and a
+    weighted ensemble strategy to enhance the prediction performance. The results show that TSNAPred can effectively identify type-specific nucleic
+    acid binding residues in our test set. What is more, it also can discriminate DNA-binding and RNA-binding residues, which has improved 5% to 10%
+    on the AUC value compared with other state-of-the-art methods. The dataset and code of TSNAPred are available at:
+    https://github.com/niewenjuan-csu/TSNAPred.
+
+### R02126 | 2021 | Journal article | Lang: n/a
+TI: MultiCapsNet: A General Framework for Data Integration and Interpretable Classification.
+AB: The latest progresses of experimental biology have generated a large number of data with different formats and lengths. Deep learning is an ideal
+    tool to deal with complex datasets, but its inherent "black box" nature needs more interpretability. At the same time, traditional interpretable
+    machine learning methods, such as linear regression or random forest, could only deal with numerical features instead of modular features often
+    encountered in the biological field. Here, we present MultiCapsNet (https://github.com/wanglf19/MultiCapsNet), a new deep learning model built on
+    CapsNet and scCapsNet, which possesses the merits such as easy data integration and high model interpretability. To demonstrate the ability of
+    this model as an interpretable classifier to deal with modular inputs, we test MultiCapsNet on three datasets with different data type and
+    application scenarios. Firstly, on the labeled variant call dataset, MultiCapsNet shows a similar classification performance with neural network
+    model, and provides importance scores for data sources directly without an extra importance determination step required by the neural network
+    model. The importance scores generated by these two models are highly correlated. Secondly, on single cell RNA sequence (scRNA-seq) dataset,
+    MultiCapsNet integrates information about protein-protein interaction (PPI), and protein-DNA interaction (PDI). The classification accuracy of
+    MultiCapsNet is comparable to the neural network and random forest model. Meanwhile, MultiCapsNet reveals how each transcription factor (TF) or
+    PPI cluster node contributes to classification of cell type. Thirdly, we made a comparison between MultiCapsNet and SCENIC. The results show
+    several cell type relevant TFs identified by both methods, further proving the validity and interpretability of the MultiCapsNet.
+
+### R02127 | 2023 | Journal article | Lang: n/a
+TI: Analysis of Altered Brain Dynamics During Episodic Recall and Detection of Generalized Anxiety Disorder.
+AB: Numerous blood oxygenation level-dependent (BOLD) imaging studies have shown that generalized anxiety disorder (GAD) can lead to abnormal
+    activation of specific brain regions in patients. However, these methods lack sufficient temporal resolution to explain the underlying brain
+    dynamics of GAD. The electroencephalogram (EEG) microstate allows us to explore brain dynamics at the subsecond level. We performed microstate
+    analysis and source localization on the EEG data of 15 GADs and 14 healthy controls (HCs). We found two kinds of noncanonical microstate
+    topologies (MS-4 and MS-5) in the episodic recall tasks. Compared with HCs, the duration and coverage of MS-5 were significantly reduced in GADs
+    and positively correlated with the GAD-7 scores. The results of source localization showed obvious activation in the prefrontal lobe, parietal
+    lobe, temporal lobe, and fusiform gyri. Moreover, we propose an improved capsule network to capture EEG spatial features and combine them with
+    temporal parameters of microstates for more reliable GAD detection. The sensor-level EEG data and the source-level EEG data obtained by source
+    reconstruction are used as input to the model. The optimal configuration combined the spatial features of source-level data with microstate
+    features and achieved the highest classification accuracy. Collectively, the statistical results indicated remarkable differences in dynamic brain
+    parameters between the two groups, and patients with GAD may have abnormalities in their higher sensory cortex that affect the processing of
+    anxiety signals. Furthermore, our proposed fusion framework provides a reliable method for GAD automatic detection.
+
+### R02128 | 2022 | Journal article | Lang: n/a
+TI: Eliminating Data Duplication in CQA Platforms Using Deep Neural Model.
+AB: Primary research to detect duplicate question pairs within community-based question answering systems is based on datasets made of English
+    questions only. This research put forward a solution to the problem of duplicate question detection by matching semantically identical questions
+    in transliterated bilingual data. Deep learning has been implemented to analyze informal languages like Hinglish which is a bilingual mix of Hindi
+    and English on Community Question Answering (CQA) platforms to identify duplicacy in questions. The proposed model works in two sequential
+    modules. First module is a language transliteration module which converts input questions into a mono-language text. The next module takes the
+    transliterated text where a hybrid deep learning model which is implemented using multiple layers is used to detect duplicate questions in the
+    mono-lingual data. The similarity between the question pairs is done utilizing this hybrid model combining a Siamese neural network with identical
+    capsule network as the subnetworks and a decision tree classifier. Manhattan distance function is used with the Siamese network for computing the
+    similarity between questions. The proposed model has been validated on 150 pairs of questions which were scrapped from various social media
+    platforms, such as Tripadvisor and Quora which achieves accuracy of 87.0885% and AUC-ROC value of 0.86.
+
+### R02129 | 2022 | Journal article | Lang: n/a
+TI: Uncertainty-aware and interpretable evaluation of Cas9-gRNA and Cas12a-gRNA specificity for fully matched and partially mismatched targets with
+    Deep Kernel Learning.
+AB: The choice of guide RNA (gRNA) for CRISPR-based gene targeting is an essential step in gene editing applications, but the prediction of gRNA
+    specificity remains challenging. Lack of transparency and focus on point estimates of efficiency disregarding the information on possible error
+    sources in the model limit the power of existing Deep Learning-based methods. To overcome these problems, we present a new approach, a hybrid of
+    Capsule Networks and Gaussian Processes. Our method predicts the cleavage efficiency of a gRNA with a corresponding confidence interval, which
+    allows the user to incorporate information regarding possible model errors into the experimental design. We provide the first utilization of
+    uncertainty estimation in computational gRNA design, which is a critical step toward accurate decision-making for future CRISPR applications. The
+    proposed solution demonstrates acceptable confidence intervals for most test sets and shows regression quality similar to existing models. We
+    introduce a set of criteria for gRNA selection based on off-target cleavage efficiency and its variance and present a collection of pre-computed
+    gRNAs for human chromosome 22. Using Neural Network Interpretation methods, we show that our model rediscovers an established biological factor
+    underlying cleavage efficiency, the importance of the seed region in gRNA.
+
+### R02130 | 2022 | Journal article | Lang: n/a
+TI: Convolutional Neural Network-Based Cross-Media Semantic Matching and User Adaptive Satisfaction Analysis Model.
+AB: In this paper, an in-depth study of cross-media semantic matching and user adaptive satisfaction analysis model is carried out based on the
+    convolutional neural network. Based on the existing convolutional neural network, this paper uses rich information. The spatial correlation of
+    cross-media semantic matching further improves the classification accuracy of hyperspectral images and reduces the classification time under user
+    adaptive satisfaction complexity. Aiming at the problem that it is difficult for the current hyperspectral image classification method based on
+    convolutional neural network to capture the spatial pose characteristics of objects, the problem is that principal component analysis ignores some
+    vital information when retaining a few components. This paper proposes a polymorphism based on extension Attribute Profile Feature (EMAP) Stereo
+    Capsule Network Model for Hyperspectral Image Classification. To ensure the model has good generalization performance, a new remote sensing image
+    Pan sharpening algorithm based on convolutional neural network is proposed, which increases the model's width to extract the feature information
+    of the image and uses dilated instead of traditional convolution. The experimental results show that the algorithm has good generalization while
+    ensuring self-adaptive satisfaction.
+
+### R02131 | 2022 | Journal article | Lang: n/a
+TI: A dedicated C-6 β-hydroxyacyltransferase required for biosynthesis of the glycolipid anchor for Vi antigen capsule in typhoidal Salmonella.
+AB: Vi antigen is an extracellular polysaccharide produced by Salmonella enterica Typhi, Citrobacter freundii, and some soil bacteria belonging to the
+    Burkholderiales. In Salmonella Typhi, Vi-antigen capsule protects the bacterium against host defenses, and the glycan is used in a current
+    glycoconjugate vaccine to protect against typhoid. Vi antigen is a glycolipid assembled in the cytoplasm and translocated to the cell surface by
+    an export complex driven by an ABC transporter. In Salmonella Typhi, efficient export and cell-surface retention of the capsule layer depend on a
+    reducing terminal acylated-HexNAc moiety. Although the precise structure and biosynthesis of the acylated terminus has not been resolved, it
+    distinguishes Vi antigen from other known glycolipid substrates for bacterial ABC transporters. The genetic locus for Vi antigen-biosynthesis
+    encodes a single acyltransferase candidate (VexE), which is implicated in the acylation process. Here, we determined the structure of the VexE
+    in vitro reaction product by mass spectrometry and NMR spectroscopy to reveal that VexE catalyzes β-hydroxyacyl-ACP dependent acylation of the
+    activated sugar precursor, uridine-5'-diphospho-GlcNAc, at C-6 to form UDP-6-O-[β-hydroxymyristoyl]-α-d-GlcNAc. VexE belongs to the
+    lysophosphatidyl acyltransferase family, and comparison of an Alphafold VexE model to solved lysophosphatidyl acyltransferase structures, together
+    with modeling enzyme:substrate complexes, led us to predict an enzyme mechanism. This study provides new insight into Vi terminal structure,
+    offers a new model substrate to investigate the mechanism of glycolipid ABC transporters, and adds biochemical understanding for a novel reaction
+    used in the synthesis of an important bacterial virulence factor.
+
+### R02132 | 2019 | Journal article | Lang: n/a
+TI: WBCaps: A Capsule Architecture-based Classification Model Designed for White Blood Cells Identification.
+AB: This pilot study presented a capsule architecture-based classification model named WBCaps to automatically recognize the five types of white blood
+    cells (WBC) from normal peripheral blood smears. The entire WBCs identification workflow including two sections were also reported here. The first
+    section automatically located the WBCs from the whole slice of blood smears through a three-step image segmentation method including color
+    normalization, color deconvolution and cell extraction. In the second section, the extracted cells were fed into WBCaps, which was a network
+    cascaded by traditional convolutional layer, primary capsule layer and representation capsule layer, to generate the type prediction. We employed
+    3-fold cross validation to validate the proposed WBCs identification method on a small clinical dataset and yielded precision 0.99, recall 0.99
+    and F1-score 0.99. The result outperformed that of ResNet (precision 0.97, recall 0.97, F1-score 0.97) and VGG (precision 0.97, recall 0.97,
+    F1-score 0.98). The proposed model could be a promising clinical tool for hematology analyzer to facilitate the cytological and morphological
+    examination.
+
+### R02133 | 2007 | Journal article | Lang: n/a
+TI: Modulating drug release and matrix erosion of alginate matrix capsules by microenvironmental interaction with calcium ion.
+AB: Effect of calcium gluconate (CG) content on release of dextromethorphan hydrobromide (DMP), model drug, from capsules containing low and medium
+    viscosity grades of sodium alginate (SA) was investigated in different dissolution media. Matrix erosion of the SA matrix capsules in distilled
+    water and pH 7.4 phosphate buffer was compared. Molecular interaction of SA with calcium ion in surface gel layer of the SA matrix capsules was
+    examined using Fourier transform infrared spectroscopy and differential scanning calorimetry. In distilled water and pH 7.4 phosphate buffer, DMP
+    release rate depended on the viscosity grade of SA, whereas a comparable DMP release rate was found in 0.1N HCl. Incorporation of CG into the SA
+    matrix capsules caused a faster drug release in acidic medium because CG acted as a channeling agent in the hydrated insoluble gel matrix of
+    alginic acid. Interaction of calcium ions with carboxyl groups of SA could be formed in surface gel layer of hydrated matrix capsules in distilled
+    water. This led to a more rigid matrix gel structure that caused a slower drug release and matrix erosion. In contrast, the extent of this
+    interaction in pH 7.4 phosphate buffer was less than that in distilled water because the common ion effect and high concentration of sodium ion
+    retarded the hydration of SA and the binding of calcium ions with carboxyl groups of SA. Thus, a small change in drug release and matrix erosion
+    was observed. This finding suggests that microenvironmental interaction between hydrated SA and calcium ion in distilled water could be created in
+    the formulations prepared using low compression force. Moreover, incorporation of CG could moderate drug release and matrix erosion of the SA
+    matrix capsules.
+
+### R02134 | 2020 | Journal article | Lang: n/a
+TI: The white matter architecture underlying semantic processing: A systematic review.
+AB: From a holistic point of view, semantic processes are subserved by large-scale subcortico-cortical networks. The dynamic routing of information
+    between grey matter structures depends on the integrity of subcortical white matter pathways. Nonetheless, controversy remains on which of these
+    pathways support semantic processing. Therefore, a systematic review of the literature was performed with a focus on anatomo-functional
+    correlations obtained from direct electrostimulation during awake tumor surgery, and conducted between diffusion tensor imaging metrics and
+    behavioral semantic performance in healthy and aphasic individuals. The 43 included studies suggest that the left inferior fronto-occipital
+    fasciculus contributes to the essential connectivity that allows semantic processing. However, it remains uncertain whether its contributive role
+    is limited to the organization of semantic knowledge or extends to the level of semantic control. Moreover, the functionality of the left uncinate
+    fasciculus, inferior longitudinal fasciculus and the posterior segment of the indirect arcuate fasciculus in semantic processing has to be
+    confirmed by future research.
+
+### R02135 | 2021 | Journal article | Lang: n/a
+TI: Classification of colorectal tissue images from high throughput tissue microarrays by ensemble deep learning methods.
+AB: Tissue microarray (TMA) core images are a treasure trove for artificial intelligence applications. However, a common problem of TMAs is multiple
+    sectioning, which can change the content of the intended tissue core and requires re-labelling. Here, we investigate different ensemble methods
+    for colorectal tissue classification using high-throughput TMAs. Hematoxylin and Eosin (H&E) core images of 0.6 mm or 1.0 mm diameter from three
+    international cohorts were extracted from 54 digital slides (n = 15,150 cores). After TMA core extraction and color enhancement, five different
+    flows of independent and ensemble deep learning were applied. Training and testing data with 2144 and 13,006 cores included three classes: tumor,
+    normal or "other" tissue. Ground-truth data were collected from 30 ngTMA slides (n = 8689 cores). A test augmentation is applied to reduce the
+    uncertain prediction. Predictive accuracy of the best method, namely Soft Voting Ensemble of one VGG and one CapsNet models was 0.982, 0.947 and
+    0.939 for normal, "other" and tumor, which outperformed to independent or ensemble learning with one base-estimator. Our high-accuracy algorithm
+    for colorectal tissue classification in high-throughput TMAs is amenable to images from different institutions, core sizes and stain intensity. It
+    helps to reduce error in TMA core evaluations with previously given labels.
+
+### R02136 | 2022 | Journal article | Lang: n/a
+TI: MD-MLI: Prediction of miRNA-lncRNA Interaction by Using Multiple Features and Hierarchical Deep Learning.
+AB: Long non-coding RNA(lncRNA) can interact with microRNA(miRNA) and play an important role in inhibiting or activating the expression of target
+    genes and the occurrence and development of tumors. Accumulating studies focus on the prediction of miRNA-lncRNA interaction, and mostly are
+    concerned with biological experiments and machine learning methods. These methods are found with long cycles, high costs, and requiring over much
+    human intervention. In this paper, a data-driven hierarchical deep learning framework was proposed, which was composed of a capsule network, an
+    independent recurrent neural network with attention mechanism and bi-directional long short-term memory network. This framework combines the
+    advantages of different networks, uses multiple sequence-derived features of the original sequence and features of secondary structure to mine the
+    dependency between features, and devotes to obtain better results. In the experiment, five-fold cross-validation was used to evaluate the
+    performance of the model, and the zea mays data set was compared with the different model to obtain better classification effect. In addition,
+    sorghum, brachypodium distachyon and bryophyte data sets were used to test the model, and the accuracy reached 0.9850, 0.9859 and 0.9777,
+    respectively, which verified the model's good generalization ability.
+
+### R02137 | 2022 | Journal article | Lang: n/a
+TI: Study on the Application of Visual Communication Design in APP Interface Design in the Context of Deep Learning.
+AB: Visual communication concepts enable linguistics or semiotics to the teaching of visual communication designs, creating graphic designs into an
+    innovative and scientific discipline. The use of storyline techniques in visual communication not only inspires the imagination of designer but
+    also arouses the visual memory of the audience. Besides, improving cultural heritage such as historical images is important to protect cultural
+    diversity. Recently, the developments of deep learning (DL) and computer vision (CV) approaches make it possible for the automatic colorization of
+    grayscale images into color images. Also, the usage of visual communication design in APP interface design has increased. With this motivation,
+    this work introduces the enhanced deep learning-based automated historical image colorization (EDL-AHIC) technique for wireless network-enabled
+    visual communication. The proposed EDL-AHIC technique intends to effectually convert the grayscale images into color images. The presented
+    EDL-AHIC technique extracts the local as well as global features. For global feature extraction, the enhanced capsule network (ECN) model is
+    applied. Finally, the fusion layer and decoding unit are employed to determine the output, i.e., chrominance component of the input image. A
+    comprehensive experimental validation process is performed to ensure the betterment of the EDL-AHIC technique. The comparison study reported the
+    supremacy of the EDL-AHIC technique over the other recent methods.
+
+### R02138 | 2021 | Unpublished | Lang: n/a
+TI: Performance assessment of static and dynamic routings using 6LoWPAN on small scenarios applied to monitoring of Barranquilla flash flood
+AB: The Internet of Things (IoT) is growing rapidly due to the wireless network that provides connectivity to devices at anytime and anywhere.
+    Currently, the wireless sensor network is involved in many research fields like smart health monitoring, smart cities, and smart industries. From
+    all of these, flood monitoring is the most important field in the IoT wireless network to alert about the occurrence of any abnormalities. To
+    monitor the environment wireless sensor network needs a decision-making protocol that sense and route the information timely. The present work
+    includes numerous use of Low Power Wireless Personal Area Networks (6LoWPAN) with IPv6 protocol defined by the Internet Engineering Task Force
+    (IETF) due to its different test conditions, analysing static and dynamic routing and its impact on different performance metrics such as latency
+    and packet losses for their application in monitoring system of the flash floods in any region. In this study, we are using IPv6 6LoWPAN to
+    develop a wireless warning system before a flood event in “The Brigade” in Barranquilla city. The basic purpose for making system is to secure the
+    city from costly damage and life loss. Different types of traffic and different 1-/2-hops scenarios have been considered. In order to implement
+    our system, we use the well-known TelosB platform jointly with TinyOS, BLIP 2.0 and LPL. The experiment result shows that time on 512 ms and 1024
+    ms with a packet of 120 B obtain good performance on the metrics used for the tests.
+
+=== END OF BATCH b043 (50 records) ===

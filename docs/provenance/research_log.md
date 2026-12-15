@@ -20792,3 +20792,43 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Also recorded.** The same session withdrew its earlier procedural objection to revising the proposal in place, on the ground that the immutability rule of AGENTS.md covers versioned YAML contracts with a state file and not an unapproved proposal, and stated that it has no remaining methodological objection to XD1 as it stands. Its approval is not required and was not sought; the owner decides, and section 10 already sends the contract back to that session before any execution.
 - **Still unchecked by that review:** the stage 1 cost estimate and the decoder's hidden widths, both of which the proposal marks as estimates.
 - **State.** Documentation only. Unapproved: no contract, no release, no code, nothing trained or evaluated.
+
+## R-959 - Systematic screening built for the latent-unit decoding question (2026-12-15)
+
+- **Context (owner request).** "faça o rastreamento sistemático dessa busca": turn the narrative
+  finding of R-955 - that no capsule paper trains a decoder on a frozen encoder to interpret it,
+  and no genomics paper reads a latent dimension by decoding it into sequence - into a
+  documented screening, in the form the owner fixed on 2026-12-11 for literature work.
+- **What was created.** `docs/literature_screening/latent_unit_decoding/`, following the layout
+  of `capsule_explanation_validation/`: README, `screening_protocol.md` (version 1.0),
+  `screening_config.json`, 12 synthetic `boundary_cases.md`, `search/search_log.md` and
+  `search/fetch_open_sources.py`, with the raw exports of 2026-12-15 and the prepared records.
+  Tool: sr-screener 1.0.0 of the academic-research-skills plugin (3.23.2).
+- **Design decision: the criteria are wider than the question.** Screening directly for "frozen
+  encoder" and "single dimension decoded into DNA" would make the expected result zero included
+  records and would leave nothing against which to check the search. The protocol screens for
+  the class of work instead - reading a latent representation through a decoder, in capsule
+  networks (strand A) or in nucleotide-sequence models (strand B) - and moves four distinctions
+  to full-text charting, fixed before any record was read: encoder frozen or jointly trained;
+  what the unit is decoded into; single units or the whole representation; what validation the
+  reading is given. The narrow answer becomes a charted property of an eligible set rather than
+  an absence of search hits.
+- **Measured search decisions.** Requiring a decoding term in the abstract of strand A returned
+  274 records but missed two seed studies, Sabour et al. 2017 and Lenssen et al. 2018: both read
+  capsule dimensions through a decoder and neither says so in the abstract. Strand A therefore
+  searches the capsule population alone (1,914 records). A bare `capsule` term was rejected
+  (133,618 Europe PMC records). Strand B needs phrase forms, because `abs:promoter` alone
+  returns 24,496 arXiv records, mostly catalysis; and its second block must stay free of
+  laboratory vocabulary (`probe`, `reconstruction`, `decoding` take Europe PMC from 432 to
+  25,255). Every rejected string and its count is in the search log.
+- **Identification.** arXiv and Europe PMC, 2026-12-15: 2,739 raw records, 35 duplicates, 2,704
+  unique, 9 without abstract, 55 batches. All six seed studies located. The subscription
+  databases (Scopus, Web of Science, IEEE Xplore, ACM) are still to be run by the owner.
+- **Correction to an earlier plan.** Dosovitskiy and Brox 2016 was dropped from the seed list:
+  it is the clearest instance of the construction the review is about, but it is neither a
+  capsule network nor a sequence model, so no string here should return it. It stays in
+  `docs/capsule_decoder_literature_review.md` as the reference anchor.
+- **State.** Documentation and search only. **Nothing has been screened**: sr-screener's first
+  rule is that no record is read until the owner confirms the protocol, and the owner has also
+  not chosen the sources or labelled the pilot. No contract, no release, no code, nothing
+  trained or evaluated.
