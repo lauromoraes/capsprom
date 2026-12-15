@@ -1,0 +1,118 @@
+# Early collapse predictor: can the first three epochs of a CapsProm fit tell whether it will
+# collapse (best validation MCC below 0.05)? Fixes sections 3 to 6 of
+# specs/early_collapse_predictor_proposal.md. Reads returned histories only: no training, no test
+# partition, and it selects nothing for a confirmatory model. The owner approved the design on
+# 2026-12-15; nothing runs until the development and held-out gates below are opened.
+contract:
+  name: early-collapse-predictor-v1
+  version: 0.1.0
+  status: design_approved_execution_blocked
+  drafted_on: '2026-12-14'
+  approved_on: '2026-12-15'
+  approved_by: project_owner
+  approval_log: R-951 ("Aprovo e commite")
+  research_log: R-781 (proposal), R-796 (F3 counterfactual), R-838 (held-out pilot readout)
+  owner_answers: 'the five recommendations of section 8, accepted 2026-12-14 ("Sim, redija")'
+  role: exploratory_diagnostic
+  confirmatory_use_enabled: false
+  restart_rule_enabled: false
+  state_file: none
+
+inputs:
+  proposal: specs/early_collapse_predictor_proposal.md
+  proposal_sections_4_to_6_sha256: d0858097fd1bbac454d25a72a5349ffb55b5a06e229c7e507aec17988645f748
+  proposal_sections_commit: 1f0afb18 (2026-12-07T11:24Z, before the held-out pilot finished at 2026-12-08T08:11Z)
+  held_out_contract: configs/capsprom_dynamic_dimension_pilot_v1.yaml
+  held_out_contract_sha256: e44b0f42234e1a2ab2adcb9fc712e10c371b3d2983fcbdcfff25b543b308389c
+  collapse_inventory: manifests/provenance/capsule_mcc0_inventory_v1/inventory.json
+  collapse_inventory_sha256: 158c304bf58f56b1748d07ad64f88aaa9c1a4b07c0d94a60359a0345ce98e7c7
+
+data:
+  a_fit: "a state.json whose history records validation_mcc and validation_capsule_0_norm_mean; the final fits have no validation fold and do not count"
+  states_sha256: "SHA-256 of the lines '<sha256 of state.json>  <path relative to root>' and a newline, sorted by path, over the fits of the run"
+  a_mismatch: "stops the analysis before any feature is computed"
+  development:  # in this order; fits before duplicates are removed
+    - {run: lr_batch_sweep, root: 'bioserver03:~/workspace/capsprom_lr_batch_sweep_v1/outputs', fits: 675, collapses: 22, late_starts: 3, states_sha256: bb1a16064cd5bc710ca728a234f35665eb4a2b0dae005032e34d5be5beff191e}
+    - {run: g3_screening_v1, root: 'bioserver03:/mnt/nupeb/dprom/capsprom_g3_screening_v1/outputs', fits: 832, collapses: 8, late_starts: 18, states_sha256: a0a43e51e0ab3e4af4256c2e353aa8e468b5a311e7f5ba3d2003db575f650824}
+    - {run: g3_screening_v2, root: 'bioserver03:/mnt/nupeb/dprom/capsprom_g3_screening_v2/outputs', fits: 1472, collapses: 3, late_starts: 44, states_sha256: 458b668de6bafbed2ee65b8d2104c70272c51207dc1f745747b5ebd99096ea4d}
+    - {run: g3_screening_v3, root: 'bioserver03:/mnt/nupeb/dprom/capsprom_g3_screening_v3/outputs', fits: 324, collapses: 9, late_starts: 4, states_sha256: 5c7785cbf970d21e4840062f22570ff3e727bbdb8250098af58568b37d065f0a}
+    - {run: g3_local_final_v1, root: 'bioserver03:/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/capsprom_g3_local_final_v1/epochs', fits: 1800, collapses: 11, late_starts: 5, states_sha256: 9953246a53fd9cc4dc15b1f17aba7ca7aeddc418b66b7959ade1541a9ee03d28}
+    - {run: e15_stage1, root: 'bioserver03:/mnt/nupeb/dprom/capsprom_global_recon_v1/outputs/capsprom_global_recon_study_v1/screening', fits: 1920, collapses: 8, late_starts: 13, states_sha256: 0fdef588ef245b18fea8187cb178974d8466cc8507412ffb2e8519b249013099}
+    - {run: pilot_q_v2, root: 'bioserver03:/mnt/nupeb/dprom/modeling_pilot_q_v2/out', fits: 270, collapses: 21, late_starts: 5, states_sha256: f733ada59b7a655ca47c4acb03b65b0b598df6f271d6449d070534d2b863af9c}
+    - {run: pilot_r, root: 'bioserver03:/mnt/nupeb/dprom/modeling_pilot_r_v1/repo-999aa5b/outputs/modeling_pilot_r_v1', fits: 225, collapses: 12, late_starts: 10, states_sha256: 76a5463e7d7b252cc695135937d0909878a9873f72d2f7397f7253fc4767f0ae}
+    - {run: residual_v2, root: 'outputs/remote_snapshots/capsprom_global_recon_residual_pilot_v2', fits: 198, collapses: 16, late_starts: 53, states_sha256: 7d54e4e75210df1b5bb59dcc617646d66a8daab6adafa8ec06073354104308a0}
+    - {run: primary_scale, root: 'outputs/remote_snapshots/capsprom_primary_scale_pilot_v1', fits: 126, collapses: 1, late_starts: 15, states_sha256: 2babac90794c6628c8f7104ccd253099786e589ffbb4ec4d80ca711144ac5786}
+    - {run: g3_local_final_v2, root: 'outputs/remote_snapshots/capsprom_g3_local_final_v2/epochs', fits: 1800, collapses: 0, late_starts: 0, states_sha256: 7f54a7601ddfe87683fc2c2b0734525ecfde9efc5c259f9645e352240adc99d2}
+    - {run: g3_local_final_v3, root: 'outputs/remote_snapshots/capsprom_g3_local_final_v3/epochs', fits: 1800, collapses: 0, late_starts: 0, states_sha256: 6d898ca89e44dee2de8873bb473fef4aa454ca50568145e9bf1a92fccbce8549}
+    - {run: f1_rate, root: 'outputs/remote_snapshots/capsprom_f1_rate_pilot_v1', fits: 900, collapses: 0, late_starts: 0, states_sha256: b40098b4db90852b095fd12858e0e3bb49e21960c599a76390eabf9c225ffb37}
+    - {run: dropout, root: 'outputs/remote_snapshots/capsprom_dropout_pilot_v1', fits: 72, collapses: 0, late_starts: 0, states_sha256: b3b5d2b4824b97a0e5b76a958d4f60d9a2d0f7e9100eece2f199c7f691051a84}
+    - {run: efficient_readout, root: 'outputs/remote_snapshots/efficient_capsprom_readout_v1', fits: 45, collapses: 0, late_starts: 0, states_sha256: a2464396e3c76b31601a365853a29a379a6192fc846d48c6d7069d42c39f3f90}
+  sensitivity_only:
+    - {run: g3_search, root: 'bioserver03:/mnt/nupeb/dprom/capsprom_g3_local_study_v1/outputs/capsprom_g3_local_study_v1/search', fits: 7147, collapses: 203, late_starts: 103, states_sha256: f8c5a7c721af94e48c5faa4709395f05a825aafc1917d8899adad2c708772503}
+  held_out:
+    - {run: dimension_pilot, root: 'outputs/remote_snapshots/capsprom_dynamic_dimension_pilot_v1', fits: 3285, collapses: 44, late_starts: 15, states_sha256: f23fc35abf007abbae5ea01ffbfb89b23bf05fdbbc4b5e7ba1bfa6323eb0b364}
+  duplicates:
+    key: "equal values at epochs 1 to 3 of the training and validation losses, validation MCC, both mean class-capsule lengths, the correct-minus-incorrect margin and the four confusion counts"
+    rule: "a fit equal to one of an earlier run in the order above, or to an earlier one of its own run, is dropped; a held-out fit equal to a development fit is dropped from the held-out set"
+    why: "some runs share controls with the same seeds, so without this rule one fit would sit in both the fitting and the scoring part"
+    development_after: {fits: 12264, collapses: 104, late_starts: 146}
+    development_with_sensitivity_after: {fits: 19231, collapses: 307, late_starts: 248}
+    held_out_after: {fits: 3225, collapses: 43, late_starts: 14}
+  held_out_already_read:  # 2026-12-14, before this contract
+    - the collapse rate per cell and the AUC (0.98) and Spearman (0.19) of the early saturated share (R-838)
+    - the counts of collapses and late starts above, and which fits equal a development fit
+    - no feature of this contract was computed on it
+
+labels:
+  collapse: best validation MCC below 0.05 over the epochs the fit ran, under its own epoch rule
+  late_start: not a collapse, and the first epoch at validation MCC 0.05 or above is after epoch 15
+  learned: neither
+  f3_counterfactual: "the 16 residual v2 collapses keep the label collapse; under F3 all 16 reach MCC 0.05 (R-796), so the out-of-fold share of them that is flagged is also reported, as flags on fits that escape"
+
+predictor:
+  decision_epoch: 3
+  reported_epochs: [1, 2]  # the whole procedure repeated at each; descriptive
+  features:  # at decision epoch t; high_risk is fixed here and is not fitted
+    - {name: best_mcc, value: "maximum validation_mcc over epochs 1 to t", high_risk: low}
+    - {name: longest_class_capsule, value: "maximum of validation_capsule_0_norm_mean and validation_capsule_1_norm_mean at t", high_risk: high}
+    - {name: class_capsule_gap, value: "absolute difference of the same two means at t", high_risk: low}
+    - {name: margin, value: "validation_correct_minus_incorrect_mean at t", high_risk: low}
+    - {name: majority_share, value: "larger of the predicted-positive and predicted-negative counts over all validation rows at t, from the confusion counts", high_risk: high}
+    - {name: training_loss_fall, value: "1 minus training_loss at t over training_loss at epoch 1 (0 at t = 1)", high_risk: low}
+  candidates:
+    single_feature: one per feature, the feature itself as the score
+    logistic: "scikit-learn LogisticRegression, L2, C 1.0, no class weight, lbfgs, max_iter 1000, on the six features standardized with the mean and SD of the fitting part"
+  threshold: "the loosest cut on the score that flags at most 2 % of the non-collapsed fits of the fitting part; tied scores are flagged together or not at all"
+  choice:
+    cross_validation: leave one run out, over the 15 development runs; the cut and the logistic are refitted in each fitting part
+    recall: out-of-fold flagged collapses over all development collapses, pooled over runs
+    rule: "among the candidates whose recall is within 0.05 of the best, a single feature wins over the logistic, then the higher recall, then the order of the feature list"
+    also_reported: recall and false-flag share per candidate and per run
+  freeze: "the chosen candidate is refitted on the whole development set; features, coefficients, cut and the data digests go to a record in manifests/provenance/early_collapse_predictor_v1/, committed before any feature is computed on the held-out set"
+
+readings:
+  fixed_before_any_score: true
+  R1: "at epoch 3, at least 80 % of the held-out collapses (35 of 43) and at most 2 % of the non-collapsed fits are flagged; holds -> proposed to the owner as an M-20f diagnostic"
+  R2: "the flagged share of the held-out late starts, apart from the other non-collapsed fits; above 10 % (2 of 14 or more) -> said beside R1"
+  R3: "recall against that of the early saturated share alone, the mean over epochs 1 to 5 of the larger class share as in capsprom.dynamic_dimension_pilot, with its cut set on the held-out set to flag no more non-collapsed fits than the predictor; favours the share, which sees two more epochs and the held-out labels"
+  R4: "recall and false-flag share for the F1 and the nf1 fits apart; the F1 fits hold no collapse (R-838), so they show false flags only"
+  intervals: "Wilson 95 % for each share; collapses cluster in a few cells, so they are too narrow, and the recall per cell is reported"
+  with_duplicates: R1 again over the 3,285 fits; descriptive
+  sensitivity: "the same procedure with g3_search as a sixteenth run, applied to the held-out set; descriptive, and it never replaces R1"
+  if_R1_fails: reported as such; F3 stays the remedy of record (R-756)
+  restart_rule: none is drafted from this contract, whatever the result
+  scores_reported_as_performance: never
+
+execution:
+  host: bioserver04, CPU, /mnt/data/dprom/envs/capsprom-py313
+  data_movement: "the state files are copied from bioserver03 and the workstation; they hold metrics, not sequences; the copy and its hashes are logged in docs/provenance/"
+  order: [check the digests, development features, choice and freeze, commit of the frozen record, held-out features once, readings]
+  test_partitions_read: false
+
+code_needed: one script with the development and held-out steps, the second refusing to run without the committed frozen record; with a test
+
+execution_gates:
+  owner_design_approval: true
+  development_enabled: false
+  held_out_read_enabled: false
+  test_evaluation_enabled: false
