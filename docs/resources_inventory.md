@@ -113,10 +113,13 @@ available, `/mnt/data` 30% used with 4.6 TB free. The host has no other job.
 
 `bioserver02` at 18:28 UTC on 2026-12-15: idle. Load 0.00, 61 of 62 GB of RAM
 available, no container and no project process; `/` at 78% with 585 GB free. The
-registry still lists `pgcaps-cosine-decay-bioserver02` as running (pid 21311), but
+registry listed `pgcaps-cosine-decay-bioserver02` as running (pid 21311), but
 that run ended on 2026-12-11 at 23:00 UTC (`~/dprom/pgcaps_shift/pgdecay/exit_code`
-reads `first 0 retry 0 (0)`; end time reported by the MONITOR session). The
-registry entry is for its owning session to correct.
+reads `first 0 retry 0 (0)`; end time reported by the MONITOR session). The same
+holds for `pgcaps-combined-position-bioserver02` (pid 27640), which ended on
+2026-12-12 near 11:32 UTC with exit 0 (reported by the MONITOR session), so the
+host has had no project job since then. The registry now marks both entries as
+completed (R-980, R-981).
 
 ## Jobs at 12:30 UTC
 
