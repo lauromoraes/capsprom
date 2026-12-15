@@ -1,13 +1,16 @@
 # Second test-maps release of configs/corrected_attribution_xa2_v1.yaml (XA2, corrected attribution). It changes only
 # the tolerance of the unperturbed check and the output: release v1 (R-941) stopped at its first jobs, because the GPU
 # that wrote the stored scores runs convolutions in TF32 and the CPU does not (R-942). It opens only
-# test_maps_enabled, which stays false until the owner authorizes this release.
+# test_maps_enabled. Authorized by the owner ("Autorizo o XA2", 2026-12-15), the 5e-3 tolerance of the
+# contract deviation below approved by name with it.
 release:
   name: corrected-attribution-xa2-v1-test-maps-release-v2
   version: 1.0.0
-  status: drafted_awaiting_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-15'
+  authorization_source: explicit_owner_instruction "Autorizo o XA2" to the question whether to authorize the XA2 test-maps release v2 with the 5e-3 tolerance
   drafted_on: '2026-12-13'
-  research_log: R-894, R-924, R-929, R-940, R-941, R-942, R-946
+  research_log: R-894, R-924, R-929, R-940, R-941, R-942, R-946, R-953
 scope:
   contract_sha256: ac15744fea588994577b0ea4f222fd7867d5be12fa752805f79ad719ceb2ddca
   stage: xa2-test
@@ -127,7 +130,7 @@ scope:
   test_partitions: the 36 test panels, each checked by SHA-256 before use; only promoters are mapped. The same panels
     were already scored by these models under their own test releases
   unperturbed_tolerance: 5.0e-03
-  contract_deviation:  # needs the owner's explicit approval
+  contract_deviation:  # approved by the owner by name, 2026-12-15
     item: the contract asks each job to reproduce the stored test scores within 1e-6; this release uses 5e-3
     reason: the stored scores were written on an RTX 3060, where cuDNN convolutions use TF32 (10-bit mantissa) by
       default; the CPU uses float32. Confirmed on that GPU (R-946), on inner validation rows of the 36 datasets and the
@@ -170,4 +173,4 @@ scope:
     per-sequence attribution arrays stay on the host under host_only/, and so do the MLflow stores
 execution_gates:
   calibration_enabled: false
-  test_maps_enabled: false
+  test_maps_enabled: true
