@@ -659,6 +659,16 @@ verified; **code** = public code read, paper not.
   named in §1. Other numbers come from the text of the PDFs or HTML pages.
 - Europe PMC returned 278 hits; 100 titles were screened. Supplements were not
   read, and splice-site capsule models were not found.
+- The searches of §8 required a decoding term in the title or abstract, and that
+  requirement is now known to lose papers that use the construction. The
+  systematic screening built from this review (R-959,
+  `docs/literature_screening/latent_unit_decoding/search/search_log.md`, §2)
+  measured it on 2026-12-15: a capsule string that also requires a decoding term
+  returns 274 records against 1,914 without it, and the 274 contain neither
+  Sabour et al. (2017) nor Lenssen et al. (2018), both of which read capsule
+  dimensions through a decoder without saying so in the abstract. The negative
+  findings of §3 and §5 therefore rest on searches with a known gap, which the
+  screening is in the process of closing; its counts are not in yet.
 - The review is narrative, not systematic: there was no protocol, no second
   screener and no risk-of-bias assessment.
 - The second pass of 2026-12-15 (§5.3) read several sources only in part, as its
