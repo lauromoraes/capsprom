@@ -20832,3 +20832,32 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
   rule is that no record is read until the owner confirms the protocol, and the owner has also
   not chosen the sources or labelled the pilot. No contract, no release, no code, nothing
   trained or evaluated.
+
+## R-960 · 2026-12-15 · E9 test evaluation done and read: one-hot input is ahead of all three token arms
+
+- **Runs.** The three test releases of R-952 ran one after another on the bioserver03 GPU, each exit code 0 with 720 of 720 score jobs (360 strategy A, 360 sensitivity C).
+
+| Arm | Start (UTC) | End (UTC) | Run time |
+| --- | --- | --- | --- |
+| A1 | 2026-12-15T11:59:58Z | 2026-12-15T12:22:07Z | 22 min |
+| A2 v2 | 2026-12-15T12:22:07Z | 2026-12-15T12:41:38Z | 20 min |
+| A3 | 2026-12-15T12:41:38Z | 2026-12-15T13:04:24Z | 23 min |
+
+- **Return.** `outputs/remote_snapshots/capsprom_g3_token_ablation_{a1_v1,a2_v2,a3_v1}/test_return/`: report, test plan state and the 720 prediction files per arm, 722 files each, all checksums OK. Report SHA-256: A1 `b091d66c…`, A2 v2 `83a17532…`, A3 `a8b35a5a…`.
+- **Readout.** `docs/thesis/tables/token_ablation_readout.py`, the same unit, seeds, pins and statistics as the routing ablation readout: paired per seed, median per dataset, median over the 24 dependency clusters, cluster bootstrap, no p-value (M-16). G3 refit v3 is not retrained; its returned test report is the one the confirmatory contrasts pin.
+
+| Arm | Strategy | Median cluster effect G3 − arm | 95% cluster interval | Clusters G3 higher / lower |
+| --- | --- | --- | --- | --- |
+| A1 | A | 0.0069 | 0.0023 to 0.0105 | 22 / 2 |
+| A1 | C | 0.0068 | 0.0043 to 0.0122 | 23 / 1 |
+| A2 v2 | A | 0.0189 | 0.0076 to 0.0249 | 23 / 1 |
+| A2 v2 | C | 0.0104 | 0.0059 to 0.0175 | 21 / 3 |
+| A3 | A | 0.0198 | 0.0128 to 0.0259 | 23 / 1 |
+| A3 | C | 0.0123 | 0.0107 to 0.0245 | 19 / 5 |
+
+- **Levels, strategy A, median over the 30 primary datasets.** G3 refit v3 0.8221; A1 0.8220, A2 v2 0.7978, A3 0.8042. No degenerate run (test MCC exactly zero) in any arm or in G3.
+- **Per dataset, strategy A.** A1 is at or above G3 in 4 of the 30 primary datasets, A2 v2 in 2, A3 in 2. Largest gap in favour of G3: 0.0355 (A1, *B. amyloliquefaciens*), 0.0670 (A2 v2, *S.* Typhimurium), 0.0513 (A3, *P. aeruginosa*). Largest in favour of an arm: 0.0208 (A3, `cnnprom-ecoli-sigma70`), 0.0058 (A2 v2, *S. elongatus*), 0.0020 (A1, *A. baumannii*). On the 6 sensitivity datasets the medians are 0.0045, 0.0129 and 0.0147.
+- **Reading.** On the test panels the one-hot input of G3 refit v3 is ahead of all three token arms, by the cluster median and with the whole interval above zero in every case. A1, the parameterization control that adds no capacity over one-hot (M-4), is the closest, which is what it should be: its gap of about 0.007 MCC is the size of the arm's own noise around the same function. The two arms that change the input, A2 v2 and A3, lose about 0.02 by the same measure.
+- **Limit, as the contracts state it.** The 36 locks were searched with one-hot input, so every axis they fix suits G3. This reading says that the token arms are not better *at those locks*, not that a token representation tuned on its own terms would be worse. It is descriptive: no p-value enters a Holm family, and nothing here changes a lock, an epoch, a threshold or a model choice.
+- **Inner against test.** The inner-fold ordering of R-950 holds on the test panels, with smaller gaps for A2 v2 and A3 (0.024 and 0.018 inner, 0.019 and 0.020 by cluster median on test) and with A1 closer on test than inside.
+- **Next.** The thesis text of Experiment 6, chapter 8, with the three arms read as one descriptive ablation.

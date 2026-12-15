@@ -2803,7 +2803,7 @@
       "job_id": "capsprom-g3-token-ablation-tests-bioserver03",
       "launcher": "nohup_setsid",
       "log_path": "e9f_tests.out; capsprom_g3_token_ablation_<arm>/logs/run_test.log; <arm>/logs/test_started_at, test_finished_at",
-      "notes": "R-952. Test evaluation of the three token arms of E9 (thesis Exp 6), authorized by the owner ('Autorizo as tres', 2026-12-15). 720 score jobs per arm (360 strategy A, 360 sensitivity C), 2160 models scored. No code was sent: each run folder keeps the tree of its own fits (a1_v1 and a3_v1 268b959, a2_v2 bb80a8fb); only the release was copied in and checked by SHA-256, plus the 36 test panels and the rule (ii) list copied from the v3 run folder. Dry check passed in each folder and the command without a release is refused. Started 2026-12-15T11:59:58Z; 20 of 720 jobs of a1_v1 in the first minute, so about 35 to 40 min per arm (the releases estimate 0.3 GPU h each).",
+      "notes": "R-952. Test evaluation of the three token arms of E9 (thesis Exp 6), authorized by the owner ('Autorizo as tres', 2026-12-15). 720 score jobs per arm (360 strategy A, 360 sensitivity C), 2160 models scored. No code was sent: each run folder keeps the tree of its own fits (a1_v1 and a3_v1 268b959, a2_v2 bb80a8fb); only the release was copied in and checked by SHA-256, plus the 36 test panels and the rule (ii) list copied from the v3 run folder. Dry check passed in each folder and the command without a release is refused. Started 2026-12-15T11:59:58Z; 20 of 720 jobs of a1_v1 in the first minute, so about 35 to 40 min per arm (the releases estimate 0.3 GPU h each). Finished 2026-12-15T13:04:24Z, the three exit codes 0, 720 of 720 score jobs per arm; A1 11:59:58Z to 12:22:07Z, A2 v2 to 12:41:38Z, A3 to 13:04:24Z. Returned and read out in R-960.",
       "pid": null,
       "result_paths": [
         "capsprom_g3_token_ablation_a1_v1/outputs/capsprom_g3_token_ablation_a1_v1/test/test_report.json",
@@ -2811,8 +2811,9 @@
         "capsprom_g3_token_ablation_a3_v1/outputs/capsprom_g3_token_ablation_a3_v1/test/test_report.json"
       ],
       "server": "bioserver03",
+      "finished_at_utc": "2026-12-15T13:04:24Z",
       "started_at_utc": "2026-12-15T11:59:58Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
