@@ -3094,7 +3094,7 @@
     {
       "job_id": "pgcaps-shift-control-v1",
       "server": "homegpu01",
-      "status": "running",
+      "status": "completed",
       "configuration": "configs/pgcaps_shift_control_v1_release_v1.yaml",
       "working_directory": "/home/lauro/capsprom_runs/pgcaps_shift_control_v1",
       "command": "run_shift.sh (sha256 6d6cf021...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_pgcaps_shift_control.py run --release configs/pgcaps_shift_control_v1_release_v1.yaml --device cuda",
@@ -3108,12 +3108,17 @@
         "outputs/pgcaps_shift_control_v1/plan_state.json",
         "outputs/pgcaps_shift_control_v1/jobs/<config>/<dataset>/fold-<k>/result.json",
         "outputs/pgcaps_shift_control_v1/anchor_check",
-        "outputs/pgcaps_shift_control_v1/timing_probe/timing.json"
+        "outputs/pgcaps_shift_control_v1/timing_probe/timing.json",
+        "outputs/pgcaps_shift_control_v1/diagnostics.json",
+        "outputs/pgcaps_shift_control_v1/decide.json"
       ],
       "checkpoint_paths": [
         "outputs/pgcaps_shift_control_v1/jobs/<config>/<dataset>/fold-<k>/ (best checkpoint per fold)"
       ],
-      "notes": "R-917 to R-920, R-931, R-933. Shift control of the PGCaps trio pilot: arm W0s, pilot W s W0 trained with the engine s shift_augmentation at 10 nt, 75 fold jobs (3 datasets x 5 seeds x 5 folds), one at a time, plan order. Contract 62260761... approved R-919; release 56696c52... authorized R-933. Code e013b7fd as an LF git archive, 1,747 files hashed (logs/code_e013b7fd.sha256); the six materialized files copied on the host from the trio run folder and the two pinned plans (pilot W 686cdb42..., trio 0a4583f7...) verified (logs/inputs.sha256). No data row left the workstation. prepare wrote 15 W0s units plus W0 s 15 pinned units. Timing probe (W0s, seed 42, fold 0, 2 epochs): 6.26 s/epoch C. pneumoniae (with CUDA warm-up), 0.88 E. coli, 3.01 P. putida; upper bound 3.5 h for 75 fits at 50 epochs, under the release s 4 h stop, probable about 1.7 h. W0 equivalence check passed (C. pneumoniae, seed 42, fold 0: best epoch 30, validation MCC 0.7906264115033665, equal to the pinned pilot W plan). After the run: diagnose (shift test -20..+20 nt on 375 checkpoints, W0 and PGCaps read in place) and decide. No test partition is read. Entry written 2026-12-15T18:31Z, deleted by another session s rebuild from HEAD and restored 18:4xZ from this session s own record."
+      "notes": "R-917 to R-920, R-931, R-933. Shift control of the PGCaps trio pilot: arm W0s, pilot W s W0 trained with the engine s shift_augmentation at 10 nt, 75 fold jobs (3 datasets x 5 seeds x 5 folds), one at a time, plan order. Contract 62260761... approved R-919; release 56696c52... authorized R-933. Code e013b7fd as an LF git archive, 1,747 files hashed (logs/code_e013b7fd.sha256); the six materialized files copied on the host from the trio run folder and the two pinned plans (pilot W 686cdb42..., trio 0a4583f7...) verified (logs/inputs.sha256). No data row left the workstation. prepare wrote 15 W0s units plus W0 s 15 pinned units. Timing probe (W0s, seed 42, fold 0, 2 epochs): 6.26 s/epoch C. pneumoniae (with CUDA warm-up), 0.88 E. coli, 3.01 P. putida; upper bound 3.5 h for 75 fits at 50 epochs, under the release s 4 h stop, probable about 1.7 h. W0 equivalence check passed (C. pneumoniae, seed 42, fold 0: best epoch 30, validation MCC 0.7906264115033665, equal to the pinned pilot W plan). After the run: diagnose (shift test -20..+20 nt on 375 checkpoints, W0 and PGCaps read in place) and decide. No test partition is read. Entry written 2026-12-15T18:31Z, deleted by another session s rebuild from HEAD and restored 18:4xZ from this session s own record. Run stage finished 2026-12-15T19:17:16Z with exit code 0 after 46 min 2 s; 150 of 150 fold jobs completed (75 W0s plus the 75 pinned W0 re-fits), no error in the log. Mean validation MCC: W0 0.7873 / 0.8137 / 0.3979 and W0s 0.6729 / 0.7821 / 0.2871 on C. pneumoniae / E. coli / P. putida (training cost of the shift, not a selection criterion). Diagnose stage launched 2026-12-15T20:43:57Z by diagnose.sh (sha256 d3ccd8af...), pid 3827, log logs/diagnose.log, exit code logs/diagnose_exit_code; decide follows. Diagnose finished 2026-12-15T21:13:59Z, exit 0, 30 min 2 s, 75 units, 375 checkpoints read; decide finished 22:34:47Z, exit 0 (decide.sh sha256 be8864ed...). Verdict R-989: all four comparisons (PG2v5 and PG2pv5 against W0s, inside and outside the training range) label as the training shift explains the robustness; anchor check passed. Results returned to outputs/remote_snapshots/pgcaps_shift_control_v1/ (decide.json 5a17dbca..., diagnostics.json 21aa102b..., plan_state.json 6b5b7e37...), hashes verified against the host.",
+      "stage": "decide",
+      "finished_at_utc": "2026-12-15T22:34:47Z",
+      "exit_code": 0
     },
     {
       "command": "PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_early_collapse_predictor.py held-out --root <16 runs>=/mnt/data/dprom/early_collapse_predictor_v1/states/<run>",
@@ -3142,5 +3147,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-15T22:41:09Z"
+  "updated_at_utc": "2026-12-15T22:52:00Z"
 }
