@@ -3,7 +3,8 @@
 Date: 2026-12-10. Scope: panorama only. This document answers three questions
 about reconstruction decoders and auxiliary heads in capsule networks and in DNA
 sequence models. It makes no recommendation about the CapsProm decoder and
-proposes no experiment. Research log entries: R-874, R-876 (tables checked).
+proposes no experiment. Research log entries: R-874, R-876 (tables checked) and
+R-955 (second pass, §5.3).
 
 ## 1. How the review was done
 
@@ -298,7 +299,7 @@ Measured effects:
 
 ### 5.1 Capsule models on nucleic-acid sequences
 
-Of 16 capsule papers checked (13 read in full or in part), two have a
+Of 16 capsule papers checked (14 read in full or in part), **one** has a
 reconstruction decoder. None has any other auxiliary head on the capsules.
 
 **Decoder, verified in the paper.** CAP-m7G (Xie et al., 2025), RNA m7G sites.
@@ -316,12 +317,19 @@ The authors read this as the reconstruction refining feature representations
 [A]. [R] The ablation is measured on the same independent set that reports the
 headline result, with no repeats or seeds reported.
 
-**Decoder, verified in the code only.** i6mA-Caps (Rehman et al., 2022), DNA
-6mA sites. The public code decodes the masked capsules through dense layers
-256, 128 and 164 back to the 41x4 one-hot input, with loss weights 1 and 0.392.
-The classification loss line uses binary cross-entropy although a margin-loss
-function is defined. The paper text could not be opened (publisher bot check),
-so whether it describes the decoder is **not verified**. No ablation seen.
+**Code and paper disagree: i6mA-Caps has no decoder.** i6mA-Caps (Rehman et al.,
+2022), DNA 6mA sites. A first pass could not open the paper and found a decoder
+in the public code: dense layers 256, 128 and 164 back to the 41x4 one-hot
+input, loss weights 1 and 0.392. The full text was obtained afterwards through
+the publisher's open-access PDF and **describes no decoder** [M]: three
+convolutions feed PrimaryCaps (50 channels, 8-D capsules, kernel 10, stride 2,
+500 capsules) and then two 10-D DigitCaps with 5 routing iterations, whose
+output goes to dense layers of 256 and 128 and a sigmoid. The loss is the
+separate margin loss alone (Eq. 2, m+ 0.9, m- 0.1, lambda 0.5). Its only
+interpretability artifact is a t-SNE plot of the learnt features (Fig. 3); there
+is no motif analysis. The published model therefore has no decoder, and the
+decoder in the repository is an unreported difference between the code and the
+paper. This supersedes the earlier reading of this paper (R-874).
 
 **Decoder explicitly removed.** circRB (Wang & Lei, 2021), circRNA-RBP binding
 sites. The authors removed the reconstruction network and added max pooling [M,
@@ -375,6 +383,98 @@ in their full text:
 - Mupparapu et al. (2025): self-pretraining on the task's own unlabeled data
   matches or beats training from scratch [A].
 
+### 5.3 Second pass (2026-12-15): the decoder trained after training, and DNA latents
+
+A second verification pass asked two further questions that the first pass left
+open. Its sources are listed in §7 under "Second pass".
+
+**A decoder trained on a frozen encoder, only to interpret it.** No capsule
+paper does this. In the four capsule papers that read capsule dimensions through
+a decoder, the decoder is part of the training objective: Lenssen et al. (2018)
+§6.2 state the networks were trained with the reconstruction loss and report
+pose error with and without it; Byerly et al. (2021) §4.6 retrain a separate
+network to obtain a decoder; Gu et al. (2021) §3.3 keep the 0.0005-weighted loss
+in every variant and perturb only afterwards; Nair et al. (2021) §2.3 train both
+halves with a two-part loss [all M, from the methods text]. The construction is
+standard outside capsules and is stated explicitly: Dosovitskiy and Brox (2016)
+write that, unlike an autoencoder, the encoder stays fixed and only the decoder
+is optimized; Alain and Bengio (2016) block the gradient from their probes into
+the model; Bricken et al. (2023) and Cunningham et al. (2023) train sparse
+autoencoders on cached activations of a fixed model.
+
+**What that literature says the construction cannot support.**
+- The decoder supplies a prior. Dosovitskiy and Brox report that AlexNet
+  features carry no colour, yet their reconstructions are coloured and the
+  colour is sometimes wrong [M].
+- What a probe extracts need not be what the model uses; Belinkov (2022) §4.3
+  reports the literature divided on this, and §4.1 that even random
+  representations allow significant decoding [M].
+- A sufficiently expressive probe learns the task on top of any representation.
+  Hewitt and Liang (2019) measure this as selectivity against a random-output
+  control task: an MLP probe reaches 97.3 accuracy on POS tagging at 4.5
+  selectivity, where a linear probe reaches 26.0 [M].
+- A read-out can be insensitive to the model's weights. Adebayo et al. (2018)
+  find Guided Backprop and Guided GradCAM visually unchanged under weight
+  randomization [M].
+- The decoder's own training can create structure the model does not have.
+  Bricken et al. (2023) attribute an "ultralow density cluster" to the
+  autoencoder's training rather than the transformer, and report that their
+  randomized-weight control scored *higher* on automated interpretability than
+  the real model [M] - their randomization control failed for that metric.
+- Legibility is a property of the decoder's input geometry. Gu et al. (2021)
+  §3.3 needed a perturbation range about 40 times wider for a ConvNet than for
+  CapsNet to see any change, and attribute the capsule's readable perturbations
+  to masking and squashing rather than routing [M for the range, A for the
+  attribution]. Byerly et al. (2021) §4.6 report that with 64 to 160-dimensional
+  capsules the changes are "very subtle", and retrained with 8-dimensional
+  capsules to make the reading legible [M].
+- Artifacts get selected on their outcome: Lenssen et al. (2018) state they
+  chose visually correct reconstructions for display, with no rate reported [M].
+
+**Decoding a latent into DNA.** Where a model emits DNA, the standard
+parameterization is a per-position softmax over the four bases, discretized by
+argmax: Killoran et al. (2017) Appendix B.1, the GAN of Taskiran et al. (2024),
+and Linder et al. (2020), who pass gradients through the discrete step with a
+straight-through estimator. regLM (Lal et al., 2024) is autoregressive with
+cross-entropy over tokens. None of these uses the sigmoid-plus-squared-error
+output of the seminal CapsNet decoder [M].
+
+**No genomics paper reads a latent dimension the way Sabour et al. read capsule
+dimensions.** The second pass searched for latent traversal, latent
+interpolation, disentangled representations and interpretable latent dimensions
+in regulatory genomics and found no paper that perturbs one dimension and reads
+the decoded sequence as an explanation. The nearest work: Killoran et al. (2017)
+Fig. 3 shows latent interpolation qualitatively, with no motif statistics;
+ExpressionGAN (Zrimec et al., 2022) optimizes within the latent space and maps
+it with t-SNE, which is optimization rather than per-dimension reading; BindVAE
+(Genome Biology 2022) does read each of its 100 latent dimensions, but as a
+distribution over k-mers taken from the decoder's weights, scoring the top 200
+10-mers into a MEME PWM, not as a decoded sequence. BindVAE's validation against
+HT-SELEX maps 122 dimensions to TFs against 99 for HOMER, and its per-TF
+ChIP-seq precision runs from 0.11 to 0.51 [M].
+
+**How sequence-space readings are validated against motifs.** The practice in
+the papers read: TF-MoDISco on attribution scores to discover patterns, then
+Tomtom against a database for the match, and FIMO or Cluster-Buster to scan.
+Reported statistics vary and are often absent: Tomtom's own paper (Gupta et al.,
+2007) defines an E-value by Bonferroni over the database and no q-value, and
+Taskiran et al. (2024) use Tomtom without stating a threshold; Zrimec et al.
+(2022) scan with FIMO at q < 0.05; Taskiran et al. call a Cluster-Buster hit
+significant above the mean plus one standard deviation of hits in random
+sequences; regLM uses label shuffling and 100 random sequences [all M]. For
+bacterial sigma-70 specifically, Wang et al. (2020) score a PSSM in fixed
+windows (-10 searched 1 to 23 bp and -35 at 25 to 45 bp upstream) and report the
+spacing concentrated at 16 to 18 bp [M].
+
+**Further criticism of reading model output as biology.** Beyond Majdandzic et
+al. (2023), already in `specs/explainability_protocol_v2.md`: Reynolds and Pan
+(2025) benchmark attribution recall, precision against decoy features and
+stability across 10 independently trained models, reporting a median relative
+standard deviation of about 0.4 to 0.5 [M]; and a 2026 position paper
+(arXiv 2606.07607, abstract only, **not verified**) reports that different
+interpretability methods give contradictory explanations for the same
+predictions and often fail to localize known motifs.
+
 ## 6. Architecture table
 
 Abbreviations: cc = class-conditional (masked to one class); ci =
@@ -412,7 +512,7 @@ class-independent.
 | CapsIE | pose predictor + invariance head | self-supervised | M: retrieval error 0.21 | Everett et al. 2024b |
 | Polyp capsule SSL | transposed-conv decoder (colourisation, inpainting) | pretraining | M: MCC 0.00 to 0.22 by pretext | El-Shimy et al. 2025 |
 | CAP-m7G (RNA) | reconstruction of the chaos-game image | regularizer | M: MCC 0.818 without vs 0.933 with, test set | Xie et al. 2025 |
-| i6mA-Caps (DNA) | dense 256-128-164 to one-hot, weight 0.392 | regularizer | code only, not verified in paper | Rehman et al. 2022 |
+| i6mA-Caps (DNA) | none in the paper (margin loss, dense classifier head); a decoder exists only in the public code | - | M: paper read in full, no decoder | Rehman et al. 2022 |
 | circRB (RNA) | removed | - | stated, not measured | Wang & Lei 2021 |
 | CapsProm, Depicter, Hyb4mC, CapsEnhancer, CapsNetYY1, DNABERT-Cap, PseUdeep, HD-6mAPred | none | - | margin or cross-entropy only | §5.1 |
 | iPromoter-CLA | unknown | - | abstract only, not verified | Zhang et al. 2022 |
@@ -471,7 +571,7 @@ verified; **code** = public code read, paper not.
 | Reference | Link | Status |
 |---|---|---|
 | Xie et al. (2025). CAP-m7G. Comput Struct Biotechnol J | <https://doi.org/10.1016/j.csbj.2025.02.029> | full (PMC11919597) |
-| Rehman, Tayara, Zou & Chong (2022). i6mA-Caps. Bioinformatics 38(16):3885 | <https://doi.org/10.1093/bioinformatics/btac434> | abstract + code (<https://github.com/Rehman1995/i6mA-Caps>) |
+| Rehman, Tayara, Zou & Chong (2022). i6mA-Caps. Bioinformatics 38(16):3885 | <https://doi.org/10.1093/bioinformatics/btac434> | full (open-access PDF) + code (<https://github.com/Rehman1995/i6mA-Caps>) |
 | Zhang, Zhao, Wei & Zheng (2022). iPromoter-CLA. Comput Methods Programs Biomed 226:107087 | <https://doi.org/10.1016/j.cmpb.2022.107087> | abstract |
 | Moraes, Silva, Luz & Moreira (2022). CapsProm. Comput Biol Med | <https://doi.org/10.1016/j.compbiomed.2022.105627>; <https://arxiv.org/abs/2112.03710> | full (preprint) |
 | Zhu et al. (2021). Depicter. Brief Bioinform 22(4):bbaa299 | <https://doi.org/10.1093/bib/bbaa299> | full |
@@ -511,6 +611,31 @@ verified; **code** = public code read, paper not.
 | Agarwal, Reddy & Anand (2019). Unsupervised representation learning of DNA sequences | <https://arxiv.org/abs/1906.03087> | abstract |
 | Linder, Bogard, Rosenberg & Seelig (2020). Deep exploration networks. Cell Syst | <https://doi.org/10.1016/j.cels.2020.05.007> | abstract |
 
+### Second pass (2026-12-15)
+
+| Reference | Link | Status |
+|---|---|---|
+| Mahendran & Vedaldi (2015). Understanding deep image representations by inverting them. CVPR | <https://arxiv.org/abs/1412.0035> | full (ar5iv; proceedings version not opened) |
+| Dosovitskiy & Brox (2016). Inverting visual representations with convolutional networks. CVPR | <https://arxiv.org/abs/1506.02753> | partial (ar5iv, about 100k of 119k characters) |
+| Alain & Bengio (2016). Understanding intermediate layers using linear classifier probes | <https://arxiv.org/abs/1610.01644> | full (ar5iv) |
+| Hewitt & Liang (2019). Designing and interpreting probes with control tasks. EMNLP | <https://arxiv.org/abs/1909.03368> | full (ar5iv) |
+| Belinkov (2022). Probing classifiers: promises, shortcomings, and advances. Computational Linguistics 48(1):207-219 | <https://arxiv.org/abs/2102.12452> | full (arXiv version; the publisher page returned 403 and the DOI is **not verified**) |
+| Bricken et al. (2023). Towards monosemanticity | <https://transformer-circuits.pub/2023/monosemantic-features/index.html> | full |
+| Cunningham et al. (2023). Sparse autoencoders find highly interpretable features in language models. ICLR 2024 | <https://arxiv.org/abs/2309.08600> | full (ar5iv) |
+| Killoran et al. (2017). Generating and designing DNA with deep generative models | <https://arxiv.org/abs/1712.06148> | full (ar5iv) |
+| Wang et al. (2020). Synthetic promoter design in *E. coli*. Nucleic Acids Res 48(12):6403 | <https://doi.org/10.1093/nar/gkaa325> | full (PMC7337522; supplementary figures not opened, so the generator's output parameterization is **not verified**) |
+| Zrimec et al. (2022). Controlling gene expression with deep generative design of regulatory DNA. Nat Commun 13:5099 | <https://doi.org/10.1038/s41467-022-32818-8> | partial (PMC9427793; Methods truncated) |
+| Linder et al. (2020). Deep exploration networks. Cell Syst 11(1):49 | <https://doi.org/10.1016/j.cels.2020.05.007> | full (PMC8694568, first ~100k characters) |
+| Taskiran et al. (2024). Cell-type-directed design of synthetic enhancers. Nature 626:212 | <https://doi.org/10.1038/s41586-023-06936-2> | full (PMC10830415, first ~100k characters) |
+| Lal et al. (2024). regLM. Genome Res 34(9):1411 | <https://doi.org/10.1101/gr.279142.124> | full (bioRxiv preprint version) |
+| BindVAE (2022). Genome Biol | <https://doi.org/10.1186/s13059-022-02723-w> | partial (PMC9380350; Methods truncated) |
+| Gupta et al. (2007). Quantifying similarity between motifs (Tomtom). Genome Biol 8:R24 | <https://doi.org/10.1186/gb-2007-8-2-r24> | full (PMC1852410) |
+| Shrikumar et al. (2018). TF-MoDISco | <https://arxiv.org/abs/1811.00416> | full |
+| Majdandzic, Rajesh & Koo (2023). Correcting gradient-based interpretations for genomics. Genome Biol 24:109 | <https://doi.org/10.1186/s13059-023-02956-3> | full (bioRxiv v2; the journal version is **not verified**) |
+| Reynolds & Pan (2025). Benchmarking interpretability of deep learning for predictive genomics. PLOS Comput Biol 21(12):e1013784 | <https://doi.org/10.1371/journal.pcbi.1013784> | partial (PMC12680242) |
+| Position paper on anecdotal evaluation of interpretability in genomic models (2026) | <https://arxiv.org/abs/2606.07607> | abstract only, **not verified** |
+| Novakovsky et al. (2023). Obtaining genetics insights from deep learning via explainable AI. Nat Rev Genet 24:125 | <https://doi.org/10.1038/s41576-022-00532-2> | abstract only, **not verified** (paywalled) |
+
 ## 8. Searches
 
 - Web: capsule reconstruction loss ablation; "without reconstruction" decoder
@@ -536,6 +661,11 @@ verified; **code** = public code read, paper not.
   read, and splice-site capsule models were not found.
 - The review is narrative, not systematic: there was no protocol, no second
   screener and no risk-of-bias assessment.
+- The second pass of 2026-12-15 (§5.3) read several sources only in part, as its
+  source table records: the Methods of Zrimec et al. and BindVAE were truncated,
+  Linder et al. and Taskiran et al. were read to about 100k characters, and
+  Majdandzic et al. was read in the preprint. Statements there that a paper does
+  *not* do something cover the parts read, not the supplements.
 
 ## 10. Open questions
 
@@ -558,12 +688,14 @@ These are gaps in the literature as read, not proposals.
    masking better for detection, and Rawlinson et al. find unmasked
    reconstruction degrades capsule qualities.
 5. For one-hot DNA, no paper describes what a pixel-style reconstruction of a
-   one-hot matrix asks the capsules to encode, or which loss (squared error,
-   binary or categorical cross-entropy) fits it. i6mA-Caps, the only DNA example,
-   is verified only in code.
+   one-hot matrix asks the capsules to encode. Outside capsules the question is
+   settled in practice, with a per-position softmax over the four bases and
+   argmax (§5.3); no capsule paper on DNA uses that output, because no published
+   capsule model on DNA has a decoder at all (§5.1).
 6. The one measured genomic decoder ablation (CAP-m7G) decodes an image
    representation of RNA, not a sequence, and is measured once on the test set
-   that reports the headline result.
+   that reports the headline result. It is now the only published capsule model
+   on nucleic acids with a decoder of any kind.
 7. No capsule model on nucleic-acid sequences was found with a non-reconstruction
    auxiliary head (TSS position, masked bases, motifs), although these
    objectives exist in non-capsule DNA models (DNABERT, BPNet, MoDNA, Puffin).
@@ -575,4 +707,14 @@ These are gaps in the literature as read, not proposals.
 9. The parameter cost of a decoder confounds several ablations (ParseCaps,
    CapsNet 6.8M to 8.2M); none of the sources controls for it.
 10. iPromoter-CLA, the closest published capsule promoter model besides
-    CapsProm, could not be read beyond its abstract.
+    CapsProm, could not be read beyond its abstract. A second pass tried
+    ScienceDirect, Europe PMC, Semantic Scholar and a search for any open copy,
+    and found no legal route (§5.3).
+11. No capsule paper trains a decoder on a frozen encoder purely to interpret
+    it, and no genomics paper reads a latent dimension by decoding it into a
+    sequence (§5.3). What such a reading would be worth in either field is
+    therefore untested, and the probing literature's answer is that controls,
+    not reconstruction quality, decide what it may claim.
+12. The published i6mA-Caps has no decoder, while its public code does. Nothing
+    in the paper or the repository explains the difference, and no ablation of
+    it exists.
