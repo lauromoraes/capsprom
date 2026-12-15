@@ -6,10 +6,15 @@
 release:
   name: positional-classical-features-pilot-v2-grid-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
   drafted_on: '2026-12-15'
-  authorized_on: null  # the owner's explicit instruction, quoted here, opens the gate below
-  research_log: R-961, R-963
+  authorized_on: '2026-12-15'
+  authorization_source: >-
+    explicit_owner_instruction "Sim, autorizo" (2026-12-15, FeatureLab conversation, R-971), to
+    the stage 2 grid run on bioserver04. The contract it opens was approved separately, in the
+    conversation of the session that drafted it ("Aprovo, redija", R-963); that session holds no
+    authorization to run and confirmed the approval is recorded in full in R-963
+  research_log: R-961, R-963, R-971
   predecessor: configs/positional_classical_features_pilot_v1_grid_release_v1.yaml (the trio, R-949)
 
 scope:
@@ -23,9 +28,13 @@ scope:
   maximum_fits: 25920 (36 datasets x 2 conditions x 4 arms x 18 configurations x 5 inner folds; the grid is exhaustive)
   host: bioserver04, CPU only
   code: >-
-    filled at authorization with the commit that holds the runner and this contract, as an LF
-    git archive, in /mnt/data/dprom/positional_classical_features_pilot_v2/repo-<short>; this
-    file is copied next to it and its hash is checked on the host before start
+    commit 194b8ce664cd8417539a466e829f20c0613bdb75, as an LF git archive (SHA-256
+    d370610f4cd75b8d2b6e22d23507ddd192592ffbf57c92febb076393ff83807c, built with
+    core.autocrlf=false and core.eol=lf, since the workstation checkout is CRLF) extracted to
+    /mnt/data/dprom/positional_classical_features_pilot_v2/repo-194b8ce. That commit holds the
+    runner and this contract, and holds this release as the draft it was before authorization;
+    the authorized file is copied over repo-194b8ce/configs/ and its hash is checked on the host
+    before start, against `git show <authorizing commit>:<this path> | sha256sum`
   environment: /mnt/data/dprom/envs/capsprom-py313 (R-354)
   data: >-
     36 training files and 36 fold manifests per condition, checked by hash against the records
@@ -38,17 +47,34 @@ scope:
   tracking_uri: sqlite:////mnt/data/dprom/positional_classical_features_pilot_v2/mlflow.db (the contract default)
   workers: one job at a time; XGBoost uses 8 threads, logistic regression one
   estimated_time: >-
-    about 2.6 h of wall time and 17 h of CPU (contract, cost), scaled from the trio by training
-    rows; longer if another CPU job shares the host
+    the contract's figure is about 2.6 h of wall time and 17 h of CPU (cost), scaled from the
+    trio by training rows. That figure covers the time inside the fits only: it omits the ledger
+    rewrite after every fold fit and the per-trial MLflow work, which do not scale with training
+    rows. The window reserved for this run is therefore 4 h, with a 5 h ceiling before the run
+    is treated as stalled; longer if another CPU job shares the host. The contract is not edited
+    for this, because its hash is pinned above
   checkpoints: the grid may be stopped and resumed at any fold fit
 
 operations:
   policy: configs/capsprom_remote_usage_policy_v4.yaml, and the storage rule for bioserver04 (/mnt/data/dprom persists)
-  launcher: disconnect-safe (setsid nohup), writing its exit code to logs/exit_code in the run folder
+  launcher: >-
+    disconnect-safe (setsid nohup) under `nice 10` and `/usr/bin/time -v`, appending stdout and
+    stderr to logs/grid.log and writing its exit code to logs/exit_code, both under
+    /mnt/data/dprom/positional_classical_features_pilot_v2/logs, beside the run folder and not
+    inside it, because a git archive carries no logs directory. The log is appended, never
+    truncated, so a resume preserves the diagnosis of the attempt it resumes from (policy v4,
+    failure_requirements). ResourcesManager's terms for the window (2026-12-15): nice 10, output
+    confined to this pilot's folder, and a warning if the peak resident set passes 20 GB of the
+    host's 30
   command: >-
     PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_positional_pilot.py grid
     --contract configs/positional_classical_features_pilot_v2.yaml
     --release configs/positional_classical_features_pilot_v2_grid_release_v1.yaml
+  preflight: >-
+    the same command once in the foreground with `--max-fits 0`, which checks the hash of all 144
+    training and fold-manifest files and the P4 fold separation of all 36 datasets before any
+    fit, writes the ledger and returns; only the trio has passed those checks before (R-948), so
+    the real launch follows an exit code of zero and resumes from that ledger
   registry: an entry in manifests/remote_jobs.json with every required field, written at start
   completion: exit code zero, 25,920 fold fits in the ledger with none pending, and the hashes of the returned files checked
   returned_to_workstation: the ledger, the MLflow store, and the log, under outputs/remote_snapshots/positional_classical_features_pilot_v2/
@@ -62,4 +88,4 @@ analysis_after_return: >-
   selects nothing and reads no test partition.
 
 execution_gates:
-  full_grid_enabled: false
+  full_grid_enabled: true
