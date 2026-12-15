@@ -111,6 +111,13 @@ available, `/mnt/data` 30% used with 4.6 TB free. The host has no other job.
 
 `bioserver02`, `~/dprom`: 206 MB.
 
+`bioserver02` at 18:28 UTC on 2026-12-15: idle. Load 0.00, 61 of 62 GB of RAM
+available, no container and no project process; `/` at 78% with 585 GB free. The
+registry still lists `pgcaps-cosine-decay-bioserver02` as running (pid 21311), but
+that run ended on 2026-12-11 at 23:00 UTC (`~/dprom/pgcaps_shift/pgdecay/exit_code`
+reads `first 0 retry 0 (0)`; end time reported by the MONITOR session). The
+registry entry is for its owning session to correct.
+
 ## Jobs at 12:30 UTC
 
 The registry holds 117 jobs: 105 completed, 2 running, 6 stopped, 2 failed, 1 failed
