@@ -43,9 +43,11 @@ def test_the_set_sizes():
     assert 1 / held_out["late_starts"] <= 0.10 < 2 / held_out["late_starts"]  # R2
 
 
-def test_approved_with_every_execution_gate_closed():
-    assert CONTRACT["contract"]["status"] == "design_approved_execution_blocked"
+def test_development_open_with_both_reading_gates_closed():
+    assert CONTRACT["contract"]["status"] == "development_open_readings_blocked"
     gates = CONTRACT["execution_gates"]
-    assert gates.pop("owner_design_approval") is True
-    assert not any(gates.values())
+    assert gates["owner_design_approval"] is True
+    assert gates["development_enabled"] is True
+    assert gates["held_out_read_enabled"] is False
+    assert gates["test_evaluation_enabled"] is False
     assert CONTRACT["execution"]["test_partitions_read"] is False
