@@ -20891,3 +20891,19 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Test.** `tests/test_early_collapse_predictor_v1.py` now asserts the new status with the development gate open and both reading gates closed, in place of the all-gates-closed assertion; the pins, the frozen proposal sections and the set sizes are unchanged.
 - **Checks.** The two focused files 13 passed; `ruff check` clean. The development subcommand now passes the gate and stops at the missing run roots (`lr_batch_sweep lives on bioserver03:…; pass --root lr_batch_sweep=PATH`), which is the designed refusal, so nothing was computed here.
 - **Next, in the order of `execution.order`.** Copy the pre-F1 histories from bioserver03 with their hashes and log the copy in `docs/provenance/`; check the digests of all 15 runs; compute the development features and the leave-one-run-out choice on bioserver04; commit the frozen record to `manifests/provenance/early_collapse_predictor_v1/`. Only after that record is committed may the owner open `held_out_read_enabled`, and the runner refuses the held-out step without it.
+
+## R-965 · 2026-12-15 · Corrected attribution (XA2): the test maps finished under the 5e-3 tolerance
+
+- **Run.** The test maps of the corrected attribution arm (XA2) under release v2 (`fe05240b…`, authorized in R-953) ran on bioserver03 from 2026-12-15T12:07:42Z to 15:06:28Z, 2 h 59 min wall at four CPU shards. The four exit codes are 0, the four plan states report 324 of 324 jobs `completed` with no `error` field set, and no shard log contains the word error. Each plan state pins release `fe05240b…` and records `test_partitions_read: true`.
+
+| Shard | Jobs | Exit | Last log line | Plan state SHA-256 |
+| --- | --- | --- | --- | --- |
+| 0 | 81 | 0 | 2026-12-15T15:05:20Z | `329d7f82…` |
+| 1 | 81 | 0 | 2026-12-15T14:50:27Z | `1e2b01c2…` |
+| 2 | 81 | 0 | 2026-12-15T14:41:14Z | `dd590efe…` |
+| 3 | 81 | 0 | 2026-12-15T15:06:27Z | `aa8631da…` |
+
+- **The check the tolerance exists for.** Over all 324 jobs the largest unperturbed score difference is 5.72e-4, the median 8.27e-5 and the smallest 1.79e-7. **No job exceeds 1e-3**, let alone the 5e-3 of the release, so the list of jobs to inspect that R-942 required before any map is read is empty and no map was held back. By model: matched CNN max 5.72e-4 (median 1.59e-4), CNNProm max 3.81e-4 (median 4.62e-7), tuned CapsProm max 2.51e-4 (median 8.96e-5). The largest single value is the matched CNN on `ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176`, seed 13. This is the TF32 difference measured in R-946 (up to 6.7e-4), an order of magnitude below the tolerance the owner approved by name, and it confirms that the 1e-5 of release v1 was the wrong bound rather than a defect in the maps.
+- **Return.** 656 files (648 per-job `.npz`, the four plan states and the four shard MLflow stores) returned to `outputs/remote_snapshots/corrected_attribution_xa2_v1_test_maps_v2/`, 395 MB, every checksum verified against the manifest written on bioserver03 (`sha256sum -c`, 656 OK, exit 0; archive `34cca804…`). Not committed, under the rule against committing predictions and MLflow databases.
+- **Status.** The run is descriptive and selects nothing. The maps are returned but not yet read; the agreement table of question 4.D still waits for stage 1b of the substitution experiment (E11), which needs the same TF32 reasoning as this release.
+- **Next.** Hand the returned maps to the explainability work for the reading, and draft the E11 stage 1b release with the 5e-3 tolerance for `substitution_run.run_job`.
