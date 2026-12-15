@@ -2985,9 +2985,58 @@
       "started_at_utc": "2026-12-15T15:33:08Z",
       "status": "completed",
       "working_directory": "/home/lauro/workspace/ecp-563d3192 (git archive of e91f333e)"
+    },
+    {
+      "checkpoint_paths": [
+        "/mnt/data/dprom/positional_classical_features_pilot_v1/outputs/grid/ledger.json"
+      ],
+      "command": "PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_positional_pilot.py grid --release configs/positional_classical_features_pilot_v1_grid_release_v1.yaml",
+      "configuration": "configs/positional_classical_features_pilot_v1_grid_release_v1.yaml",
+      "configuration_sha256": "85d042c121fb2e6c1fd5afa31d0b76bfd4debc73713cf9f0ff529d0917c8808a",
+      "exit_code": 0,
+      "exit_code_path": "/mnt/data/dprom/positional_classical_features_pilot_v1/logs/exit_code",
+      "finished_at_utc": "2026-12-14T13:05:35Z",
+      "integrity_status": "sqlite_ok_432_runs; 54 trials reproduce the G0 ledgers exactly; 4 files returned to outputs/remote_snapshots/positional_classical_features_pilot_v1 and checked against return.sha256",
+      "job_id": "positional-classical-features-pilot-v1-grid",
+      "last_checked_at_utc": "2026-12-14T13:10:00Z",
+      "launcher": "nohup_setsid",
+      "log_path": "/mnt/data/dprom/positional_classical_features_pilot_v1/logs/grid.log",
+      "notes": "R-948, R-949. Positional-feature pilot, stage 1: 3 datasets x 2 conditions x 4 arms x 18 configurations x 5 inner folds, 2,160 fits, CPU only. Code 3dfac78 archive 015cfb63...",
+      "remote_process_id": 1234621,
+      "result_paths": [
+        "/mnt/data/dprom/positional_classical_features_pilot_v1/outputs/grid/ledger.json",
+        "/mnt/data/dprom/positional_classical_features_pilot_v1/mlflow.db"
+      ],
+      "server": "bioserver04",
+      "started_at_utc": "2026-12-14T12:52:41Z",
+      "status": "completed",
+      "working_directory": "/mnt/data/dprom/positional_classical_features_pilot_v1/repo-3dfac78"
+    },
+    {
+      "checkpoint_paths": [
+        "/mnt/data/dprom/positional_classical_features_pilot_v2/outputs/grid/ledger.json"
+      ],
+      "command": "run_grid.sh under setsid nohup: cd /mnt/data/dprom/positional_classical_features_pilot_v2/repo-194b8ce && PYTHONPATH=src nice -n 10 /usr/bin/time -v /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_positional_pilot.py grid --contract configs/positional_classical_features_pilot_v2.yaml --release configs/positional_classical_features_pilot_v2_grid_release_v1.yaml",
+      "configuration": "configs/positional_classical_features_pilot_v2_grid_release_v1.yaml",
+      "configuration_sha256": "dc993180fd71686ddc1398b6499706eac64fb34be302111636ad3508e9f3cec1",
+      "exit_code_path": "/mnt/data/dprom/positional_classical_features_pilot_v2/logs/exit_code",
+      "job_id": "positional-classical-features-pilot-v2-grid",
+      "last_checked_at_utc": "2026-12-15T17:48:08Z",
+      "launcher": "nohup_setsid",
+      "log_path": "/mnt/data/dprom/positional_classical_features_pilot_v2/logs/grid.log (appended, never truncated); pre-flight in logs/preflight.log",
+      "notes": "R-971. Positional-feature pilot, stage 2: 36 datasets x 2 conditions x 4 arms x 18 configurations x 5 inner folds, 25,920 fold fits, grid only, CPU only. No final fit, and no test partition copied to the host or read. Contract configs/positional_classical_features_pilot_v2.yaml (60805bb7...), whose own full_grid_enabled stays false; this release opens it. Code 194b8ce6 as an LF git archive (d370610f...), built with core.autocrlf=false because the workstation checkout is CRLF. Pre-flight with --max-fits 0 passed, exit 0: the hashes of all 144 training and fold-manifest files and the P4 fold separation of all 36 datasets, checked beyond the trio for the first time. The launcher passes --contract because the runner defaults it to the stage 1 contract. Window reserved with ResourcesManager: 4 h, ceiling 5 h, nice 10, warn if the peak resident set passes 20 GB; the contract's 2.6 h covers time inside the fits only. At 17:48:08Z: 1,038 of 25,920 fits, 519 per cent CPU, 592 MB resident, 1 of 30 GB of host RAM used.",
+      "remote_process_id": 1287598,
+      "result_paths": [
+        "/mnt/data/dprom/positional_classical_features_pilot_v2/outputs/grid/ledger.json",
+        "/mnt/data/dprom/positional_classical_features_pilot_v2/mlflow.db"
+      ],
+      "server": "bioserver04",
+      "started_at_utc": "2026-12-15T17:41:41Z",
+      "status": "running",
+      "working_directory": "/mnt/data/dprom/positional_classical_features_pilot_v2/repo-194b8ce"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-15T15:45:00Z"
+  "updated_at_utc": "2026-12-15T17:55:00Z"
 }
