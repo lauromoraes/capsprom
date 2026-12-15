@@ -192,6 +192,17 @@ with one thread, nice 10, `CUDA_VISIBLE_DEVICES` empty, and the
   CapsProm time (a proportion from another experiment), the stage ends around
   2026-12-17. Eight processes at 99.8% of a core, 1.0 to 1.4 GB each; run folder
   66 MB; load 9.4 of 20 threads, 50 GB of RAM available.
+- **Unplanned restart of `bioserver03` on 2026-12-15:** the journal of the previous
+  boot stops at 17:50:16 UTC with no shutdown sequence and the host came back at
+  17:54:24 UTC, so it was a hard stop (power, reset or crash), not an orderly
+  reboot. No `Automatic-Reboot` is set for unattended upgrades and no other user
+  was logged in. It booted kernel 5.15.0-208, installed on 2026-12-08 and waiting
+  for the next boot, in place of 5.15.0-204. The login records show two earlier
+  boots without a shutdown record (2026-11-23 and 2026-12-01). E11 stage 1a lost
+  its eight processes at 953 of 1,620 jobs (reported by the MONITOR session); its
+  state on disk survived and the run is resumable by its owner. Measured at 17:56
+  UTC: `/mnt` mounted at 43%, the GPU answers, no project job running. Cause not
+  established: no root access, and the hardware logs were not read.
 - GPU change at 21:02 UTC on 2026-12-13 (owner decision, R-930): the token
   ablation A2 job was stopped and A3 (`capsprom_g3_token_ablation_a3_v1`) started,
   which supersedes the GPU outlook above. The Experiments session expects A3 to
