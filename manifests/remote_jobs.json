@@ -3113,9 +3113,33 @@
         "outputs/pgcaps_shift_control_v1/jobs/<config>/<dataset>/fold-<k>/ (best checkpoint per fold)"
       ],
       "notes": "R-917 to R-920, R-931, R-933. Shift control of the PGCaps trio pilot: arm W0s, pilot W s W0 trained with the engine s shift_augmentation at 10 nt, 75 fold jobs (3 datasets x 5 seeds x 5 folds), one at a time, plan order. Contract 62260761... approved R-919; release 56696c52... authorized R-933. Code e013b7fd as an LF git archive, 1,747 files hashed (logs/code_e013b7fd.sha256); the six materialized files copied on the host from the trio run folder and the two pinned plans (pilot W 686cdb42..., trio 0a4583f7...) verified (logs/inputs.sha256). No data row left the workstation. prepare wrote 15 W0s units plus W0 s 15 pinned units. Timing probe (W0s, seed 42, fold 0, 2 epochs): 6.26 s/epoch C. pneumoniae (with CUDA warm-up), 0.88 E. coli, 3.01 P. putida; upper bound 3.5 h for 75 fits at 50 epochs, under the release s 4 h stop, probable about 1.7 h. W0 equivalence check passed (C. pneumoniae, seed 42, fold 0: best epoch 30, validation MCC 0.7906264115033665, equal to the pinned pilot W plan). After the run: diagnose (shift test -20..+20 nt on 375 checkpoints, W0 and PGCaps read in place) and decide. No test partition is read. Entry written 2026-12-15T18:31Z, deleted by another session s rebuild from HEAD and restored 18:4xZ from this session s own record."
+    },
+    {
+      "command": "PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_early_collapse_predictor.py held-out --root <16 runs>=/mnt/data/dprom/early_collapse_predictor_v1/states/<run>",
+      "configuration": "configs/early_collapse_predictor_v1.yaml",
+      "configuration_sha256": "4fbc38118291d4439ce0cd3ca1e31bfc5b9d3387da84892fc2df5f88ed5aea67 (the contract without its execution_gates block, R-987)",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-15T20:58:38Z",
+      "input_paths": [
+        "/mnt/data/dprom/early_collapse_predictor_v1/states/dimension_pilot/**/state.json (3,285 fits)"
+      ],
+      "integrity_status": "the held-out digest matches data.held_out (3,285 state.json, 3,225 fits after 60 duplicates); the frozen record ab251c754b85c1deff16d43b0ee03dfe5a7b061a671fd59efbddf65dea51fd24 was the committed one, blob d136d2159a1c079e3eb2e2d922d82e9cd219187c on the host and in the repository; two earlier attempts refused on the contract digest and read nothing",
+      "job_id": "early-collapse-predictor-v1-held-out",
+      "last_checked_at_utc": "2026-12-15T21:05:00Z",
+      "launcher": "ssh_foreground",
+      "log_path": "/mnt/data/dprom/early_collapse_predictor_v1/logs/held_out.json",
+      "notes": "R-985 (gate opened by the owner), R-987 (record refrozen), R-988. The single held-out reading of the early collapse predictor. R1 fails: 40 of 43 collapses flagged (0.930) but 107 of 3,182 non-collapsed fits (3.36 per cent) against a 2 per cent budget. R2 11 of 14 late starts. R3: the early saturated share reaches 0.977 at the same budget. R4: nothing flagged among the 2,445 F1 fits; every flag sits in the 737 nf1 fits, 14.5 per cent there. F3 stays the remedy of record. No test partition read; test_evaluation_enabled untouched.",
+      "result_paths": [
+        "/mnt/data/dprom/early_collapse_predictor_v1/logs/held_out.json"
+      ],
+      "run_seconds": 14,
+      "server": "bioserver04",
+      "started_at_utc": "2026-12-15T20:58:24Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/workspace/ecp-heldout (git archive of the committed head)"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-15T18:37:05Z"
+  "updated_at_utc": "2026-12-15T21:05:00Z"
 }
