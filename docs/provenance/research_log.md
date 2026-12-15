@@ -20956,3 +20956,27 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Deletion.** `outputs/remote_snapshots/corrected_attribution_xa2_v1_test_maps_v2/` went from 657 files and 395 MB to 329 files and 1.8 MB. What remains is what the release's `return` clause names: the 324 per-job `.npz` under `jobs/`, the four plan states and the manifest. Re-verified after the deletion: the 328 manifest entries for the kept paths, 328 of 328 OK, exit 0.
 - **State.** The per-sequence arrays and the MLflow stores are now a single copy on bioserver03, which is what the contract wants and what `docs/resources_inventory.md` already records for the equivalent XA1 material. The reading of the maps (R-966) used only `jobs/` and the plan states, so nothing read here depended on the deleted copy.
 - **Standing rule, from R-967.** The return of a run selects the paths of its registry entry's `result_paths` and nothing else.
+
+## R-970 · 2026-12-15 · The development step of the early collapse predictor, and its chosen candidate
+
+- **Why now.** The owner opened `development_enabled` (R-964) and asked for the run ("Sim, rode"). Nothing of the held-out set or of any test partition was read: both reading gates stay closed.
+- **Data moved.** The `state.json` histories of the 15 development runs were copied to `bioserver04:/mnt/data/dprom/early_collapse_predictor_v1/states/`, 8 runs streamed from bioserver03 through the workstation (bioserver03 cannot resolve bioserver04) and 7 from `outputs/remote_snapshots/`. Procedure, counts and hashes in `docs/provenance/early_collapse_predictor_state_copy.md`. The source copies stay in place, so nothing is the only copy of anything.
+- **Digests.** The runner recomputed `states_sha256` for all 15 runs before the first feature and all 15 match `data.development`; a mismatch would have stopped it there. The counts after the duplicate rule came out exactly as the contract fixes them: 12,264 fits, 104 collapses, 146 late starts, 195 duplicates dropped.
+- **Out-of-fold recall at epoch 3** (leave one run out, cut at 2 per cent false flags in each fitting part):
+
+  | candidate | collapses flagged | recall | false flags |
+  |---|---|---|---|
+  | longest_class_capsule | 80 of 104 | 0.769 | 2.58 % |
+  | logistic | 63 of 104 | 0.606 | 2.48 % |
+  | training_loss_fall | 54 of 104 | 0.519 | 2.17 % |
+  | margin | 41 of 104 | 0.394 | 2.30 % |
+  | class_capsule_gap | 23 of 104 | 0.221 | 2.70 % |
+  | best_mcc | 0 of 104 | 0.000 | 0.09 % |
+  | majority_share | 0 of 104 | 0.000 | 0.00 % |
+
+- **Choice, by the contract's rule.** Only `longest_class_capsule` is within 0.05 of the best recall, so it wins without the single-feature tie-break being needed. Refitted on the whole development set: high risk is a **high** value, cut **0.9951279759407043** on the longer of the two mean class-capsule lengths at epoch 3. Frozen in `manifests/provenance/early_collapse_predictor_v1/predictor.json` (`7dc6f23f…`), which pins the contract it ran under (`0d6210f9…`, the contract as committed in e91f333e).
+- **Two features flag nothing.** `best_mcc` and `majority_share` flag no collapse at all out of fold. For `majority_share` this is not the quantity R-838 measured: that was the mean of the larger class share over epochs 1 to 5, with an AUC of 0.98 on the held-out set; here it is the same share at epoch 3 alone, under a cut fitted on other runs. R3 compares the two directly and is still unread.
+- **Where the recall comes from, and where it does not.** `pilot_q_v2` 21 of 21, `g3_local_final_v1` 11 of 11, `e15_stage1` 8 of 8, `lr_batch_sweep` 19 of 22, `pilot_r` 11 of 12 — and `residual_v2` **0 of 13**, the run whose collapses all escape the floor under F3 (R-796). The false-flag share is also uneven: 140 of 1,789 in `g3_local_final_v1` (7.8 per cent) against 0 in the four runs that hold no collapse.
+- **What this says about R1, without reading the held-out set.** R1 asks for at least 80 per cent of the held-out collapses at no more than 2 per cent false flags. Out of fold the chosen candidate reaches 0.769 at 2.58 per cent, so on the development data it clears neither half of the rule. That is not the reading — the cut is refitted on the whole development set and the held-out distribution differs — but it is the honest expectation to record before the gate opens.
+- **Run.** bioserver04, CPU, 2026-12-15T15:33:08Z to 15:33:22Z, 14 s, exit 0; registry entry `early-collapse-predictor-v1-development`. The sensitivity variant with `g3_search` as a sixteenth run was not run; it is descriptive and never replaces R1.
+- **Next.** With the frozen record committed, the owner may open `held_out_read_enabled` for the single pass that yields R1 to R4. The runner refuses that step while the record is uncommitted.
