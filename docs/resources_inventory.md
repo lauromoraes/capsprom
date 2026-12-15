@@ -97,6 +97,14 @@ table below is the 14:25 UTC state.
 `bioserver04`, `/mnt/data/dprom`: 4.2 GB (environments 2.6 GB, `g0_local_grid_v2`
 741 MB, `eda_eligible_scope_v1` 366 MB). `~/workspace` 924 MB.
 
+CPU job on `bioserver04` at 17:50 UTC on 2026-12-15: the positional-feature pilot
+for the classical baselines, stage 2 grid (PF, R-949), owned by the FeatureLab
+session. Job `positional-classical-features-pilot-v2-grid`, pid 1287598, nice 10,
+started 17:41:41 UTC, one fit at a time (XGBoost on 8 threads), window of 4 h with
+a ceiling of 5 h. Run folder `/mnt/data/dprom/positional_classical_features_pilot_v2`,
+265 MB; process at 0.6 GB resident, load 5.7 of 16 threads, 29 of 30 GB of RAM
+available, `/mnt/data` 30% used with 4.6 TB free. The host has no other job.
+
 `homegpu01`, home 96 GB: `~/dprom` 43 GB (`capsprom_g3_token_ablation_a1_v1` 25 GB,
 `capsprom_g2a_local_final_v1_h2` 14 GB), `~/capsprom_runs` 37 GB
 (`modeling_pilot_w_v1` 11 GB), `~/install` 6.9 GB of wheels.
