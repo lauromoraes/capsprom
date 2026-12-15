@@ -65,6 +65,10 @@ class Pilot:
     fixed: Mapping[str, Mapping[str, Any]]
     output_root: Path
     root: Path
+    rule: str = "trio"  # "trio" (stage 1) or "clusters" (stage 2)
+    clusters: Mapping[str, str] = field(default_factory=dict)  # dataset -> dependency cluster
+    scopes: Mapping[str, str] = field(default_factory=dict)  # dataset -> primary or sensitivity
+    uncertainty: Mapping[str, Any] = field(default_factory=dict)  # the cluster bootstrap settings
     sequence_length: int = 81
     tracking_uri: str | None = None
     experiment_name: str = "positional-classical-features-pilot-v1"
@@ -115,6 +119,10 @@ def load_pilot(contract_path: Path, root: Path, *, output_root: Path | None = No
         fixed={family: dict(models[family]["fixed"]) for family in FAMILIES},
         output_root=output_root or Path(execution["output_root"]),
         root=root,
+        rule="clusters" if readings.get("rule") == "clusters" else "trio",  # v1 states its rule in prose
+        clusters={e["name"]: e["cluster"] for e in contract["datasets"] if "cluster" in e},
+        scopes={e["name"]: e.get("scope", "primary") for e in contract["datasets"]},
+        uncertainty=dict(readings.get("uncertainty", {})),
         tracking_uri=tracking_uri or execution["tracking_uri"],
         experiment_name=contract["study"]["name"],
     )
@@ -125,7 +133,9 @@ def gate(contract_path: Path, release_path: Path | None) -> str | None:
 
     from .recon_global import _gate
 
-    return _gate(_load(contract_path), GATE, release_path, "pilot_contract_sha256", sha256_file(contract_path))
+    contract = _load(contract_path)
+    key = contract["execution"].get("gate", GATE)
+    return _gate(contract, key, release_path, "pilot_contract_sha256", sha256_file(contract_path))
 
 
 def _panel(pilot: Pilot, dataset: str, condition: str) -> Panel:
@@ -229,12 +239,18 @@ def run_grid(pilot: Pilot, *, release_sha256: str | None = None, max_fits: int |
         ledger = _new_ledger(pilot, release_sha256)
         write_json_atomic(pilot.ledger_path, ledger)
     by_key = {c.key: c for c in pilot.configs}
-    shared = {d: shared_rows(_panel(pilot, d, ORIG), _panel(pilot, d, RECON)) for d in pilot.datasets}
-    done = 0
+    shared = {}
+    for d in pilot.datasets:  # the P4 separation of every dataset is checked before the first fit
+        shared[d] = shared_rows(_panel(pilot, d, ORIG), _panel(pilot, d, RECON))
+        pilot._cache.clear()  # the encoded arms of 36 datasets do not fit in memory at once
+    done, loaded = 0, None
     for trial in ledger["trials"]:
         if trial["status"] == "completed":
             continue
         dataset, condition, arm = trial["dataset"], trial["condition"], trial["arm"]
+        if dataset != loaded:
+            pilot._cache.clear()
+            loaded = dataset
         panel, x = _panel(pilot, dataset, condition), _features(pilot, dataset, condition, arm)
         config = by_key[trial["config"]]
         for fold in FOLDS:
@@ -334,6 +350,39 @@ def pilot_rule(gains: list[float], delta: float) -> bool:
     return sum(g >= delta for g in gains) >= 2 and min(gains) >= -delta
 
 
+def cluster_rule(pilot: Pilot, gains: Mapping[str, float]) -> dict[str, Any]:
+    """Stage 2: the median gain per dependency cluster, then over the clusters of the primary datasets.
+
+    An arm helps when that median is at least delta and the 95 per cent cluster bootstrap
+    interval excludes zero. The sensitivity datasets never enter a cluster median.
+    """
+
+    from .statistical_comparison import ClusterPairedEffect, cluster_median_bootstrap_interval
+
+    by_cluster: dict[str, list[tuple[str, float]]] = {}
+    for dataset, gain in gains.items():
+        if pilot.scopes.get(dataset, "primary") == "primary":
+            by_cluster.setdefault(pilot.clusters[dataset], []).append((dataset, gain))
+    settings = pilot.uncertainty
+    if len(by_cluster) < int(settings.get("minimum_clusters", 10)):
+        raise ValueError("fewer dependency clusters than the contract's minimum")
+    effects = [
+        ClusterPairedEffect(cluster, tuple(sorted(items)), statistics.median(g for _, g in items))
+        for cluster, items in sorted(by_cluster.items())
+    ]
+    summary = cluster_median_bootstrap_interval(
+        effects, confidence=float(settings.get("confidence", 0.95)),
+        resamples=int(settings.get("resamples", 10_000)), seed=int(settings.get("seed", 20260715)),
+    )  # fmt: skip
+    sensitivity = [g for d, g in gains.items() if pilot.scopes.get(d) == "sensitivity"]
+    return {
+        "helps": summary["median_effect"] >= pilot.delta and summary["interval"][0] > 0.0,
+        **summary,
+        "cluster_medians": {e.dependency_cluster_id: e.median_effect for e in effects},
+        "sensitivity_median": statistics.median(sensitivity) if sensitivity else None,
+    }
+
+
 def network_scores(plan: Mapping[str, Any]) -> dict[str, float]:
     """Per identity, the median over seeds of the mean best validation MCC over the five folds."""
 
@@ -392,9 +441,14 @@ def report(pilot: Pilot, references: Mapping[str, Mapping[str, Any]],
                         "mcc_gain_per_fold": [a["mcc"] - b["mcc"] for a, b in zip(folds[high], folds[low])],
                         "auroc_gain": mean(high, "auroc") - mean(low, "auroc"),
                     }
-                helps = pilot_rule([v["mcc_gain"] for v in per_dataset.values()], pilot.delta)
+                gains = {d: v["mcc_gain"] for d, v in per_dataset.items()}
+                if pilot.rule == "clusters":
+                    verdict = cluster_rule(pilot, gains)
+                else:
+                    verdict = {"helps": pilot_rule(list(gains.values()), pilot.delta)}
                 contrasts.append({"reading": reading, "family": family, "condition": condition, "arm": arm,
-                                  "baseline": base, "helps": helps, "datasets": per_dataset})  # fmt: skip
+                                  "baseline": base, **verdict, "rule": pilot.rule,
+                                  "datasets": per_dataset})  # fmt: skip
     measured = {name: network_scores(plan) for name, plan in networks.items()}
     transfer, gap = [], []
     for family in FAMILIES:
@@ -418,6 +472,7 @@ def report(pilot: Pilot, references: Mapping[str, Mapping[str, Any]],
         "ledger_sha256": sha256_file(pilot.ledger_path),
         "test_partitions_read": False,
         "reference_trials_reproduced": compared,
+        "units": {d: {"cluster": pilot.clusters[d], "scope": pilot.scopes[d]} for d in pilot.clusters},
         "scores": [{"family": f, "condition": c, "arm": a, "dataset": d, "mcc": mean((f, c, a, d), "mcc"),
                     "auroc": mean((f, c, a, d), "auroc"), "folds": picked}
                    for (f, c, a, d), picked in folds.items()],

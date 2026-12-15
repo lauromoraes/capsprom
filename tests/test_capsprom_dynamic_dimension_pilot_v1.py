@@ -1,6 +1,7 @@
 """Draft contract of the dynamic-routing capsule-dimension pilot: pins, data, grid, fit count, gates (R-699)."""
 
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -16,6 +17,13 @@ def _pilot() -> dict:
     return yaml.safe_load(PILOT.read_text(encoding="utf-8"))
 
 
+def _drafted_on(text: str) -> str:
+    """The drafting date of a contract, whatever its top-level key; a file without one counts as earlier."""
+
+    match = re.search(r"^\s*drafted_on: '(\d{4}-\d{2}-\d{2})'", text, re.MULTILINE)
+    return match.group(1) if match else "0000-00-00"
+
+
 def test_inherited_files_match_their_pins() -> None:
     inherits = _pilot()["inherits"]
     for key, path in inherits.items():
@@ -27,7 +35,14 @@ def test_the_new_datasets_were_never_in_a_pilot_and_the_data_block_matches_the_r
     pilot = _pilot()
     data, datasets = pilot["data"], pilot["data"]["trio"] + pilot["data"]["new"]
     others = [p for p in (ROOT / "configs").glob("*pilot*.yaml") if not p.name.startswith(PILOT.stem)]  # own releases
-    assert not any(d in p.read_text(encoding="utf-8") for d in data["new"] for p in others)
+    # The claim is about forking paths: no pilot designed before this one had used the three new
+    # datasets, so they carry its out-of-sample reading. A pilot drafted later cannot have shaped
+    # this design, and the positional-feature pilot (PF, stage 2, 2026-12-15) lists all 36
+    # datasets and selects nothing here (owner, 2026-12-15). Its contract is pinned by an
+    # authorized release and is not edited.
+    drafted = _drafted_on(PILOT.read_text(encoding="utf-8"))
+    texts = [p.read_text(encoding="utf-8") for p in others]
+    assert not any(d in text for d in data["new"] for text in texts if _drafted_on(text) <= drafted)
     locks = json.loads((ROOT / pilot["inherits"]["g3_lock_record"]).read_text(encoding="utf-8"))["datasets"]
     materialized = json.loads(RECORD.read_text(encoding="utf-8"))["datasets"]
     for dataset in datasets:

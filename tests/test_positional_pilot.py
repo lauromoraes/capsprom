@@ -17,6 +17,8 @@ from capsprom.features import KmerFrequencyEncoder, build_feature_set_from_mappi
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "configs/positional_classical_features_pilot_v1.yaml"
 CONTRACT = yaml.safe_load(PATH.read_text(encoding="utf-8"))
+PATH_V2 = ROOT / "configs/positional_classical_features_pilot_v2.yaml"
+CONTRACT_V2 = yaml.safe_load(PATH_V2.read_text(encoding="utf-8"))
 
 
 def _sha(path: Path) -> str:
@@ -171,6 +173,40 @@ def test_pilot_rule():
     assert pf.pilot_rule([0.02, 0.01, -0.01], 0.01)
     assert not pf.pilot_rule([0.02, 0.02, -0.02], 0.01)
     assert not pf.pilot_rule([0.5, 0.0, 0.0], 0.01)
+
+
+def test_the_stage_2_contract_covers_the_36_datasets_in_24_primary_clusters():
+    pilot = pf.load_pilot(PATH_V2, ROOT)  # checks every inherited pin
+    assert pilot.rule == "clusters" and len(pilot.datasets) == 36
+    assert CONTRACT_V2["arms"] == CONTRACT["arms"] and CONTRACT_V2["models"] == CONTRACT["models"]
+    primary = {c for d, c in pilot.clusters.items() if pilot.scopes[d] == "primary"}
+    assert len(primary) == 24 and sum(s == "primary" for s in pilot.scopes.values()) == 30
+    for dataset in CONTRACT["datasets"]:  # the trio stays in, with the same identities
+        assert dataset["identities"] == next(e for e in CONTRACT_V2["datasets"] if e["name"] == dataset["name"])["identities"]
+    assert len(pf._new_ledger(pilot, None)["trials"]) * 5 == CONTRACT_V2["cost"]["fits"] == 25920
+    assert not any("test.csv" in f for c in pilot.datasets.values() for files in c.values() for f in files.values())
+    assert CONTRACT_V2["execution_gates"]["full_grid_enabled"] is False
+    with pytest.raises(ValueError, match="closed"):
+        pf.gate(PATH_V2, None)  # the contract names its own gate, so v1's release cannot open it
+
+
+def test_the_cluster_rule_aggregates_within_clusters_and_leaves_the_sensitivity_ones_out():
+    names = [f"d{i}" for i in range(13)]
+    bare = pf.Pilot(contract_sha256="c" * 64, datasets={}, arms={}, reference_arm="PF0", contrasts=(),
+                    delta=0.01, minimum_gap=0.01, configs=(), fixed={}, output_root=ROOT, root=ROOT)  # fmt: skip
+    pilot = dataclasses.replace(
+        bare, rule="clusters",
+        clusters={**{n: f"c{i}" for i, n in enumerate(names[:12])}, "d12": "c0"},
+        scopes={**dict.fromkeys(names[:12], "primary"), "d12": "sensitivity"},
+        uncertainty={"confidence": 0.95, "resamples": 2000, "seed": 1, "minimum_clusters": 10},
+    )
+    gains = {**{n: 0.05 for n in names[:12]}, "d12": -0.9}
+    verdict = pf.cluster_rule(pilot, gains)
+    assert verdict["helps"] and verdict["cluster_count"] == 12  # the sensitivity dataset joins no cluster
+    assert verdict["median_effect"] == 0.05 and verdict["sensitivity_median"] == -0.9
+    assert not pf.cluster_rule(pilot, {**gains, **dict.fromkeys(names[:7], 0.0)})["helps"]
+    with pytest.raises(ValueError, match="minimum"):
+        pf.cluster_rule(dataclasses.replace(pilot, scopes=dict.fromkeys(names, "sensitivity")), gains)
 
 
 @pytest.mark.skipif(

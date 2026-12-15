@@ -8,7 +8,9 @@ pilot has two stages (section 4), and then approved the rule and the name of sec
 ("Sim, aprovo"). The stage 1 contract
 (`configs/positional_classical_features_pilot_v1.yaml`) was approved on 2026-12-14 (R-948). Its
 grid ran on 2026-12-14 under release v1 and is read in R-949: one-hot passes the stage 1 rule
-for both models in both conditions. Stage 2 waits for the owner.
+for both models in both conditions. On 2026-12-15 the owner asked for the stage 2 contract
+("Sim, redija"); `configs/positional_classical_features_pilot_v2.yaml` is drafted and waits for
+approval. Nothing of stage 2 runs before that approval and its own release.
 
 ## 1. Question
 
@@ -238,3 +240,8 @@ and had other search budgets. The contrast that isolates the capsules stays G3 a
    "classical baselines" stays for G0 (`docs/nomenclature.md`).
 4. **Contract.** Approved 2026-12-14 (R-948): `configs/positional_classical_features_pilot_v1.yaml`.
    Grid release authorized the same day (R-949).
+5. **Stage 2 contract.** Drafted 2026-12-15:
+   `configs/positional_classical_features_pilot_v2.yaml`, the 36 datasets with the cluster rule
+   of section 6. Sections 3, 5, and 6 are unchanged since stage 1, so the trio stays in the
+   reading; its three datasets are refitted under the same settings and the stage 1 ledger is
+   not reused. Open: the owner's approval, and then a grid release.

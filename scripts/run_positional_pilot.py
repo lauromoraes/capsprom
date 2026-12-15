@@ -1,8 +1,8 @@
 """Run the positional-feature pilot for the classical baselines (capsprom.positional_pilot).
 
-  grid:   trio_grid_enabled of the contract, or --release that opens it alone; every arm and
-          configuration on the five inner folds of the trio, resumable; --max-fits bounds the
-          fold fits of this call.
+  grid:   the grid gate of the contract (`trio_grid_enabled` in v1, `full_grid_enabled` in v2),
+          or --release that opens it alone; every arm and configuration on the five inner folds
+          of every dataset, resumable; --max-fits bounds the fold fits of this call.
   report: the predeclared readings of a complete ledger, written beside it as report.json.
 
 Test files are never opened. --output-root and --tracking-uri default to the contract's
