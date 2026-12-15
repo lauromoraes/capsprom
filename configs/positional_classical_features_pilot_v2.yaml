@@ -11,8 +11,11 @@
 study:
   name: positional-classical-features-pilot-v2
   version: 2.0.0
-  status: drafted_awaiting_owner_approval
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-15'
+  approved_on: '2026-12-15'
+  approved_by: project_owner
+  approval_log: R-963
   specification: specs/positional_classical_features_pilot_proposal.md
   setting: local
   confirmatory_use_enabled: false
@@ -261,5 +264,5 @@ execution:
   gate: full_grid_enabled
 
 execution_gates:
-  owner_study_approval: false
+  owner_study_approval: true
   full_grid_enabled: false

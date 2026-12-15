@@ -190,6 +190,24 @@ def test_the_stage_2_contract_covers_the_36_datasets_in_24_primary_clusters():
         pf.gate(PATH_V2, None)  # the contract names its own gate, so v1's release cannot open it
 
 
+def test_the_stage_2_grid_release_pins_the_contract_and_opens_only_its_grid(tmp_path):
+    path = ROOT / "configs/positional_classical_features_pilot_v2_grid_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    for key in ("pilot_contract", "orig_materialization_record", "recon_materialization_record"):
+        assert _sha(ROOT / scope[key]) == scope[f"{key}_sha256"], key
+    assert list(release["execution_gates"]) == ["full_grid_enabled"]
+    if release["release"]["status"] == "draft":
+        with pytest.raises(ValueError, match="does not open"):
+            pf.gate(PATH_V2, path)
+    release["execution_gates"]["full_grid_enabled"] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert pf.gate(PATH_V2, opened)
+    with pytest.raises(ValueError, match="different contract"):
+        pf.gate(PATH, opened)  # the stage 1 contract is not in this release's scope
+
+
 def test_the_cluster_rule_aggregates_within_clusters_and_leaves_the_sensitivity_ones_out():
     names = [f"d{i}" for i in range(13)]
     bare = pf.Pilot(contract_sha256="c" * 64, datasets={}, arms={}, reference_arm="PF0", contrasts=(),

@@ -9,8 +9,9 @@ pilot has two stages (section 4), and then approved the rule and the name of sec
 (`configs/positional_classical_features_pilot_v1.yaml`) was approved on 2026-12-14 (R-948). Its
 grid ran on 2026-12-14 under release v1 and is read in R-949: one-hot passes the stage 1 rule
 for both models in both conditions. On 2026-12-15 the owner asked for the stage 2 contract
-("Sim, redija"); `configs/positional_classical_features_pilot_v2.yaml` is drafted and waits for
-approval. Nothing of stage 2 runs before that approval and its own release.
+("Sim, redija") and approved it the same day ("Aprovo, redija"):
+`configs/positional_classical_features_pilot_v2.yaml` (R-963), with its grid release drafted and
+its gate closed. Nothing of stage 2 runs before that release is authorized.
 
 ## 1. Question
 
@@ -244,4 +245,7 @@ and had other search budgets. The contrast that isolates the capsules stays G3 a
    `configs/positional_classical_features_pilot_v2.yaml`, the 36 datasets with the cluster rule
    of section 6. Sections 3, 5, and 6 are unchanged since stage 1, so the trio stays in the
    reading; its three datasets are refitted under the same settings and the stage 1 ledger is
-   not reused. Open: the owner's approval, and then a grid release.
+   not reused. Approved by the owner on 2026-12-15 (R-963), execution still blocked.
+6. **Stage 2 grid release.** Drafted 2026-12-15:
+   `configs/positional_classical_features_pilot_v2_grid_release_v1.yaml`, gate closed. Open:
+   the owner's authorization, which also fixes the code commit and starts the data copy.
