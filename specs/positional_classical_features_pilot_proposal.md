@@ -13,9 +13,10 @@ for both models in both conditions. On 2026-12-15 the owner asked for the stage 
 `configs/positional_classical_features_pilot_v2.yaml` (R-963), with its grid release drafted and
 its gate closed. On 2026-12-15 the owner authorized that release ("Sim, autorizo", R-971), in the
 conversation of the FeatureLab session, which took the pilot over from the session that drafted
-stages 1 and 2. The stage 2 grid runs on bioserver04 under that authorization; its readings P1 to
-P5 of section 6 are reported under the cluster rule, and nothing of stage 2 reads a test
-partition.
+stages 1 and 2. The stage 2 grid ran on bioserver04 under that authorization on 2026-12-15, exit
+code 0 with all 25,920 fold fits, and its readings P1 to P5 of section 6 are reported under the
+cluster rule in R-990. Nothing of stage 2 read a test partition, and the pilot selects nothing:
+any successor stage needs a new contract and the owner's decision.
 
 ## 1. Question
 
