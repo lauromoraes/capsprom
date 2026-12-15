@@ -2,17 +2,20 @@
 # collapse (best validation MCC below 0.05)? Fixes sections 3 to 6 of
 # specs/early_collapse_predictor_proposal.md. Reads returned histories only: no training, no test
 # partition, and it selects nothing for a confirmatory model. The owner approved the design and
-# opened the development step on 2026-12-15; the held-out set stays unread until its own gate opens.
+# opened the development step and then the single held-out reading on 2026-12-15; no test partition is
+# read under this contract, and its gate stays closed.
 contract:
   name: early-collapse-predictor-v1
   version: 0.1.0
-  status: development_open_readings_blocked
+  status: held_out_reading_open_test_blocked
   drafted_on: '2026-12-14'
   approved_on: '2026-12-15'
   approved_by: project_owner
   approval_log: R-951 ("Aprovo e commite")
   development_opened_on: '2026-12-15'
-  development_approval_log: R-NNN ("Sim, abra")
+  development_approval_log: R-964 ("Sim, abra")
+  held_out_opened_on: '2026-12-15'
+  held_out_approval_log: R-985 ("pode abrir")
   research_log: R-781 (proposal), R-796 (F3 counterfactual), R-838 (held-out pilot readout)
   owner_answers: 'the five recommendations of section 8, accepted 2026-12-14 ("Sim, redija")'
   role: exploratory_diagnostic
@@ -116,5 +119,5 @@ code_needed: one script with the development and held-out steps, the second refu
 execution_gates:
   owner_design_approval: true
   development_enabled: true  # opened by the owner on 2026-12-15
-  held_out_read_enabled: false
+  held_out_read_enabled: true  # opened by the owner on 2026-12-15, for the single reading
   test_evaluation_enabled: false

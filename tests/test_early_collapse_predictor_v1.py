@@ -43,11 +43,17 @@ def test_the_set_sizes():
     assert 1 / held_out["late_starts"] <= 0.10 < 2 / held_out["late_starts"]  # R2
 
 
-def test_development_open_with_both_reading_gates_closed():
-    assert CONTRACT["contract"]["status"] == "development_open_readings_blocked"
+def test_the_held_out_reading_is_open_and_the_test_gate_is_not():
+    assert CONTRACT["contract"]["status"] == "held_out_reading_open_test_blocked"
     gates = CONTRACT["execution_gates"]
     assert gates["owner_design_approval"] is True
     assert gates["development_enabled"] is True
-    assert gates["held_out_read_enabled"] is False
+    assert gates["held_out_read_enabled"] is True
     assert gates["test_evaluation_enabled"] is False
     assert CONTRACT["execution"]["test_partitions_read"] is False
+
+
+def test_every_owner_decision_names_its_log_entry():
+    contract = CONTRACT["contract"]
+    for field in ("approval_log", "development_approval_log", "held_out_approval_log"):
+        assert contract[field].startswith("R-") and "NNN" not in contract[field], field
