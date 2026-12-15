@@ -3089,9 +3089,33 @@
       "started_at_utc": "2026-12-11T22:44:54Z",
       "status": "completed",
       "working_directory": "/home/lauro/dprom/pgcaps_shift/repo-30a9c21"
+    },
+    {
+      "job_id": "pgcaps-shift-control-v1",
+      "server": "homegpu01",
+      "status": "running",
+      "configuration": "configs/pgcaps_shift_control_v1_release_v1.yaml",
+      "working_directory": "/home/lauro/capsprom_runs/pgcaps_shift_control_v1",
+      "command": "run_shift.sh (sha256 6d6cf021...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_pgcaps_shift_control.py run --release configs/pgcaps_shift_control_v1_release_v1.yaml --device cuda",
+      "launcher": "nohup_setsid",
+      "remote_process_id": 1702,
+      "pid": 1700,
+      "started_at_utc": "2026-12-15T18:31:14Z",
+      "log_path": "logs/run_shift.log; launcher logs/run_launch.log",
+      "exit_code_path": "logs/exit_code",
+      "result_paths": [
+        "outputs/pgcaps_shift_control_v1/plan_state.json",
+        "outputs/pgcaps_shift_control_v1/jobs/<config>/<dataset>/fold-<k>/result.json",
+        "outputs/pgcaps_shift_control_v1/anchor_check",
+        "outputs/pgcaps_shift_control_v1/timing_probe/timing.json"
+      ],
+      "checkpoint_paths": [
+        "outputs/pgcaps_shift_control_v1/jobs/<config>/<dataset>/fold-<k>/ (best checkpoint per fold)"
+      ],
+      "notes": "R-917 to R-920, R-931, R-933. Shift control of the PGCaps trio pilot: arm W0s, pilot W s W0 trained with the engine s shift_augmentation at 10 nt, 75 fold jobs (3 datasets x 5 seeds x 5 folds), one at a time, plan order. Contract 62260761... approved R-919; release 56696c52... authorized R-933. Code e013b7fd as an LF git archive, 1,747 files hashed (logs/code_e013b7fd.sha256); the six materialized files copied on the host from the trio run folder and the two pinned plans (pilot W 686cdb42..., trio 0a4583f7...) verified (logs/inputs.sha256). No data row left the workstation. prepare wrote 15 W0s units plus W0 s 15 pinned units. Timing probe (W0s, seed 42, fold 0, 2 epochs): 6.26 s/epoch C. pneumoniae (with CUDA warm-up), 0.88 E. coli, 3.01 P. putida; upper bound 3.5 h for 75 fits at 50 epochs, under the release s 4 h stop, probable about 1.7 h. W0 equivalence check passed (C. pneumoniae, seed 42, fold 0: best epoch 30, validation MCC 0.7906264115033665, equal to the pinned pilot W plan). After the run: diagnose (shift test -20..+20 nt on 375 checkpoints, W0 and PGCaps read in place) and decide. No test partition is read. Entry written 2026-12-15T18:31Z, deleted by another session s rebuild from HEAD and restored 18:4xZ from this session s own record."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-15T17:55:00Z"
+  "updated_at_utc": "2026-12-15T18:37:05Z"
 }
