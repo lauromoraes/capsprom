@@ -2779,6 +2779,25 @@
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
+      "command": "e9f_tests.sh (sha256 e5b567d3...) runs, for arm in a1_v1 a2_v2 a3_v1 one after another on the bioserver03 GPU, scripts/run_g3_local_study.py final --contract configs/capsprom_g3_token_ablation_<arm>.yaml --stage test --release configs/capsprom_g3_token_ablation_<arm>_test_release_v1.yaml --device cuda; CUBLAS_WORKSPACE_CONFIG=:4096:8; a failed arm stops the chain",
+      "configuration": "configs/capsprom_g3_token_ablation_{a1_v1,a2_v2,a3_v1}_test_release_v1.yaml (d0aff932..., d4dd178f..., 088f631e...)",
+      "exit_code_path": "capsprom_g3_token_ablation_<arm>/logs/exit_code_test; e9f_test_queue.log (one line per arm)",
+      "job_id": "capsprom-g3-token-ablation-tests-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "e9f_tests.out; capsprom_g3_token_ablation_<arm>/logs/run_test.log; <arm>/logs/test_started_at, test_finished_at",
+      "notes": "R-952. Test evaluation of the three token arms of E9 (thesis Exp 6), authorized by the owner ('Autorizo as tres', 2026-12-15). 720 score jobs per arm (360 strategy A, 360 sensitivity C), 2160 models scored. No code was sent: each run folder keeps the tree of its own fits (a1_v1 and a3_v1 268b959, a2_v2 bb80a8fb); only the release was copied in and checked by SHA-256, plus the 36 test panels and the rule (ii) list copied from the v3 run folder. Dry check passed in each folder and the command without a release is refused. Started 2026-12-15T11:59:58Z; 20 of 720 jobs of a1_v1 in the first minute, so about 35 to 40 min per arm (the releases estimate 0.3 GPU h each).",
+      "pid": null,
+      "result_paths": [
+        "capsprom_g3_token_ablation_a1_v1/outputs/capsprom_g3_token_ablation_a1_v1/test/test_report.json",
+        "capsprom_g3_token_ablation_a2_v2/outputs/capsprom_g3_token_ablation_a2_v2/test/test_report.json",
+        "capsprom_g3_token_ablation_a3_v1/outputs/capsprom_g3_token_ablation_a3_v1/test/test_report.json"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-15T11:59:58Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
       "command": "e9e_a2v2.sh (sha256 f586123b...) waits for 'a3 0' in e9b_queue.log and a free GPU, runs tf32_check/run.sh cuda (under 1 min expected, 10 min limit, R-943), then runs capsprom_g3_token_ablation_a2_v2/chain.sh (sha256 376fab27...): epochs, then final fits; CC=/usr/bin/gcc; e9d_pace.py (62bff83f...) stops the arm if the first dataset runs above 2 times the pace of A1",
       "configuration": "configs/capsprom_g3_token_ablation_a2_v2.yaml (b349b311...) and its v1 epochs and final releases",
       "exit_code_path": "capsprom_g3_token_ablation_a2_v2/logs/exit_code_epochs; capsprom_g3_token_ablation_a2_v2/logs/exit_code_final; e9b_queue.log (line a2_v2)",
