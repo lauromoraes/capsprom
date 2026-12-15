@@ -2779,6 +2779,24 @@
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
+      "command": "corrected_attribution_xa2_v1_test_maps_v2/run.sh (sha256 ad61f417...): 4 shards of scripts/run_explainability.py --stage xa2-test --release configs/corrected_attribution_xa2_v1_test_maps_release_v2.yaml --device cpu --shard <i>/4 (1 thread each, nice 10, no GPU)",
+      "configuration": "configs/corrected_attribution_xa2_v1_test_maps_release_v2.yaml (fe05240b...)",
+      "exit_code_path": "corrected_attribution_xa2_v1_test_maps_v2/logs/exit_code_shard-<i>",
+      "job_id": "corrected-attribution-xa2-v1-test-maps-v2-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "corrected_attribution_xa2_v1_test_maps_v2/logs/shard-<i>.log; logs/started_at, logs/finished_at, logs/launcher.out",
+      "notes": "R-953. XA2 test maps under release v2, with the 5e-3 unperturbed tolerance approved by the owner by name ('Autorizo o XA2', 2026-12-15) after release v1 stopped on the TF32 difference (R-942, R-946). 324 jobs (3 models x 36 datasets x 3 seeds), about 12 CPU h, 2 to 4 h wall at 4 processes. New run folder; code a50fa235 as an LF git archive, 1659 files verified one by one; the read-only links are identical to the v1 run folder and all resolve. Dry check passed on the four shards and the command without a release is refused. Started 2026-12-15T12:07:42Z. First 15 jobs: no failure, largest score difference 1.5e-4, none above 1e-3.",
+      "pid": null,
+      "result_paths": [
+        "corrected_attribution_xa2_v1_test_maps_v2/outputs/corrected_attribution_xa2_v1/test_maps_v2/plan_state_shard-<i>-of-4.json",
+        "corrected_attribution_xa2_v1_test_maps_v2/outputs/corrected_attribution_xa2_v1/test_maps_v2/jobs/"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-15T12:07:42Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom/corrected_attribution_xa2_v1_test_maps_v2"
+    },
+    {
       "command": "e9f_tests.sh (sha256 e5b567d3...) runs, for arm in a1_v1 a2_v2 a3_v1 one after another on the bioserver03 GPU, scripts/run_g3_local_study.py final --contract configs/capsprom_g3_token_ablation_<arm>.yaml --stage test --release configs/capsprom_g3_token_ablation_<arm>_test_release_v1.yaml --device cuda; CUBLAS_WORKSPACE_CONFIG=:4096:8; a failed arm stops the chain",
       "configuration": "configs/capsprom_g3_token_ablation_{a1_v1,a2_v2,a3_v1}_test_release_v1.yaml (d0aff932..., d4dd178f..., 088f631e...)",
       "exit_code_path": "capsprom_g3_token_ablation_<arm>/logs/exit_code_test; e9f_test_queue.log (one line per arm)",
