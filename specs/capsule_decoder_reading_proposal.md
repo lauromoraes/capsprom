@@ -179,9 +179,15 @@ itself. The effect of a
 dimension at a position is the change in that distribution across the grid, reported as a
 per-position, per-base difference matrix. The grid, the range and the summary statistic are
 fixed in the contract; the range is set from the data and not, as in Sabour et al. (2017),
-from a constant chosen for images. The range actually used is reported with every effect
-matrix, because Gu et al. (2021) show that the range a reading needs is itself a property of
-the decoder rather than of the representation.
+from a constant chosen for images. Two quantities are reported with every effect matrix, because Gu et al. (2021) show that the
+range a reading needs is itself a property of the decoder rather than of the representation.
+The rescaling makes the first of them ambiguous unless it is pinned, since after renormalizing
+the coordinate no longer holds the grid value that was asked for:
+
+- the **range after rescaling**, which is what the decoder actually saw, named as such; the
+  requested grid is recorded too, but the reported range is the realized one;
+- the **cosine between the original and the perturbed capsule**, which is how far the direction
+  moved at fixed norm, and which makes dimensions of different scales comparable.
 
 **Step 3, stability, at offset 0 only.** A dimension's effect matrix is matched across the 15
 fits of a dataset (3 seeds x 5 folds), with the match threshold taken from C1 and not from the
