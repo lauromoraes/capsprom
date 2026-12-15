@@ -21003,6 +21003,48 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Run.** bioserver04, CPU only, started 2026-12-15T17:41:41Z, remote PID 1287598 under `/usr/bin/time -v` and `nice 10`, in its own session (sid 1287596) with no controlling terminal, so it survives the ssh disconnect. Log appended to `logs/grid.log`, exit code to `logs/exit_code`, both beside the run folder. At 17:48:08Z: 1,038 of 25,920 fold fits, 519 per cent CPU, 592 MB resident, 1 of the host's 30 GB in use — far below the 20 GB ResourcesManager asked to be warned about. That rate puts the grid near the contract's 2.6 h, inside the 4 h window.
 - **Registry, and both PF entries restored to git.** `manifests/remote_jobs.json` holds `positional-classical-features-pilot-v2-grid` with all fourteen fields policy v4 requires, written in place. It was first left uncommitted, because the worktree copy also carries another session's reserialization of about sixteen entries — 324 removed lines that are not this session's — and a shared document is not committed over a removed line that is not yours. The Experiments session audited that diff (126 entries at HEAD against 130 in the tree, none missing, the extra ones other sessions' uncommitted entries) and offered the way out it uses itself: build the blob from `git show HEAD:<path>` and apply only your own change to it. Done here by text surgery in commit `7f1ec660`, which also restored `positional-classical-features-pilot-v1-grid`, missing from the committed registry since the stage 1 run of 2026-12-14. Checked before the commit: 126 entries to 128, no entry lost, every other entry byte for byte identical in source text, `policy` and `schema_version` unchanged, `updated_at_utc` bumped, and no CR. The shared index was left alone, since it holds another session's staged blob for that path. `manifests/current_status.json` stays uncommitted after `make status-snapshot`: it is regenerated from the whole registry, so it also carries the derived state of other sessions' uncommitted entries. It does show the grid as running.
 
+## R-972 - Pilot of the latent-unit decoding screening: two seeds excluded, one close precedent found (2026-12-15)
+
+- **Context (owner).** "confirme o protocolo e rode o piloto". Protocol version 1.0 of
+  `docs/literature_screening/latent_unit_decoding/` is now confirmed and recorded as confirmed in
+  the file; the boundary cases are agreed.
+- **Run.** sr-screener 1.0.0, 9 of 55 batches (447 of 2,704 records), two blinded reviewers plus
+  an adjudicator on Sonnet, 21 agent calls, no failures. Advanced 29 (8 include, 21 unclear),
+  excluded 418 (E1 12, E2 236, E3 144, E4 26). Observed agreement 0.9911, kappa 0.924, PABAK
+  0.982, 4 conflicts, all adjudicated. Report:
+  `docs/literature_screening/latent_unit_decoding/pilot_calibration.md`.
+- **Blocking finding: two seed studies were excluded.** Sabour et al. 2017 and Lenssen et al.
+  2018 both got E3, "no decoder or reconstruction in the abstract", from both reviewers. The
+  reading is correct and the search found both records; the abstracts simply do not disclose the
+  decoder. This is the same fact the search measured on 2026-12-15 (R-959), now measured again at
+  the screening stage: papers that read capsule dimensions through a decoder frequently do not
+  say so in the title or abstract, the paper that introduced the construction included. Under
+  sr-screener's own rule this blocks the full run until the owner decides an amendment. The
+  report sets out three options with their costs and recommends accepting the limit, keeping the
+  rules, and leaning on the hand search already named in section 5 of the search log - which
+  means the title/abstract stage answers "how often is the reading disclosed in an abstract",
+  not "who has done it".
+- **Finding that bears on R-955.** Record R02416, `Decode-gLM: Tools to Interpret, Audit, and
+  Steer Genomic Language Models` (bioRxiv 2025, doi:10.1101/2025.10.31.685860), trains sparse
+  autoencoders on cached Nucleotide Transformer activations, reads the features one by one
+  against more than 60 functional annotations, checks them against a randomly initialised model,
+  and steers predictions through one feature. From its abstract only: the encoder is not being
+  trained, so this is a probe on an already-trained genomic model, and its randomised-model check
+  is the control XD1 calls C1. It does not decode a latent unit into base-level sequence, so the
+  narrow claim of R-955 is not contradicted; the broader reading of it, that nothing in genomics
+  interprets the latent units of an already-trained model, is. Not verified beyond the abstract.
+  The novelty wording of `specs/capsule_decoder_reading_proposal.md` section 9 is not changed
+  here and should not be changed on this report alone.
+- **Division of work.** The Decoder literature-review session owns
+  `docs/capsule_decoder_literature_review.md`; this session sends it counts rather than editing
+  that file (agreed 2026-12-15, recorded there in R-962).
+- **State.** Documentation and screening only. The remaining 2,257 records are **not** screened:
+  the owner has not labelled `pilot_labels.csv` (447 records prepared for it), the amendment is
+  undecided, and the required QC recheck of joint exclusions is drawn only once screening is
+  complete, so every count here is provisional. No contract, no release, no code, nothing trained
+  or evaluated.
+
+
 ## R-973 · 2026-12-15 · The two derived checkpoint copies of the coding-use diagnostic are gone
 
 - **Owner decision (2026-12-15, "Apagar as duas").** The owner authorized removing both 4.8 GB checkpoint copies left over from the coding-use diagnostic and its intervention step, reported as pending at the end of R-945: bioserver04 `/mnt/data/dprom/scratch/coding_use_diag/ckpt/` and bioserver03 `/mnt/nupeb/dprom/scratch_coding_use_export/`.

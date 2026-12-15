@@ -1,0 +1,393 @@
+BATCH q001 -- 29 records for QC recheck: R00086 .. R02425
+
+### R00086 | 2018 | Unpublished | Lang: n/a
+TI: Deformable Part Networks
+AB: In this paper we propose novel Deformable Part Networks (DPNs) to learn {\em pose-invariant} representations for 2D object recognition. In
+    contrast to the state-of-the-art pose-aware networks such as CapsNet \cite{sabour2017dynamic} and STN \cite{jaderberg2015spatial}, DPNs can be
+    naturally {\em interpreted} as an efficient solver for a challenging detection problem, namely Localized Deformable Part Models (LDPMs) where
+    localization is introduced to DPMs as another latent variable for searching for the best poses of objects over all pixels and (predefined) scales.
+    In particular we construct DPNs as sequences of such LDPM units to model the semantic and spatial relations among the deformable parts as
+    hierarchical composition and spatial parsing trees. Empirically our 17-layer DPN can outperform both CapsNets and STNs significantly on affNIST
+    \cite{sabour2017dynamic}, for instance, by 19.19\% and 12.75\%, respectively, with better generalization and better tolerance to affine
+    transformations.
+
+### R00177 | 2019 | Unpublished | Lang: n/a
+TI: Dynamic Past and Future for Neural Machine Translation
+AB: Previous studies have shown that neural machine translation (NMT) models can benefit from explicitly modeling translated (Past) and untranslated
+    (Future) to groups of translated and untranslated contents through parts-to-wholes assignment. The assignment is learned through a novel variant
+    of routing-by-agreement mechanism (Sabour et al., 2017), namely {\em Guided Dynamic Routing}, where the translating status at each decoding step
+    {\em guides} the routing process to assign each source word to its associated group (i.e., translated or untranslated content) represented by a
+    capsule, enabling translation to be made from holistic context. Experiments show that our approach achieves substantial improvements over both
+    RNMT and Transformer by producing more adequate translations. Extensive analysis demonstrates that our method is highly interpretable, which is
+    able to recognize the translated and untranslated contents as expected.
+
+### R00188 | 2019 | Unpublished | Lang: n/a
+TI: Improving the Similarity Measure of Determinantal Point Processes for Extractive Multi-Document Summarization
+AB: The most important obstacles facing multi-document summarization include excessive redundancy in source descriptions and the looming shortage of
+    training data. These obstacles prevent encoder-decoder models from being used directly, but optimization-based methods such as determinantal point
+    processes (DPPs) are known to handle them well. In this paper we seek to strengthen a DPP-based method for extractive multi-document summarization
+    by presenting a novel similarity measure inspired by capsule networks. The approach measures redundancy between a pair of sentences based on
+    surface form and semantic information. We show that our DPP system with improved similarity measure performs competitively, outperforming strong
+    summarization baselines on benchmark datasets. Our findings are particularly meaningful for summarizing documents created by multiple authors
+    containing redundant yet lexically diverse expressions.
+
+### R00682 | 2025 | Unpublished | Lang: n/a
+TI: Investigation on deep learning-based galaxy image translation models
+AB: Galaxy image translation is an important application in galaxy physics and cosmology. With deep learning-based generative models, image
+    translation has been performed for image generation, data quality enhancement, information extraction, and generalized for other tasks such as
+    deblending and anomaly detection. However, most endeavors on image translation primarily focus on the pixel-level and morphology-level statistics
+    of galaxy images. There is a lack of discussion on the preservation of complex high-order galaxy physical information, which would be more
+    challenging but crucial for studies that rely on high-fidelity image translation. Therefore, we investigated the effectiveness of generative
+    models in preserving high-order physical information (represented by spectroscopic redshift) along with pixel-level and morphology-level
+    information. We tested four representative models, i.e. a Swin Transformer, an SRGAN, a capsule network, and a diffusion model, using the SDSS and
+    CFHTLS galaxy images. We found that these models show different levels of incapabilities in retaining redshift information, even if the global
+    structures of galaxies and morphology-level statistics can be roughly reproduced. In particular, the cross-band peak fluxes of galaxies were found
+    to contain meaningful redshift information, whereas they are subject to noticeable uncertainties in the translation of images, which may
+    substantially be due to the nature of many-to-many mapping. Nonetheless, imperfect translated images may still contain a considerable amount of
+    information and thus hold promise for downstream applications for which high image fidelity is not strongly required. Our work can facilitate
+    further research on how complex physical information is manifested on galaxy images, and it provides implications on the development of image
+    translation models for scientific use.
+
+### R01056 | 2015 | Unpublished | Lang: n/a
+TI: Estimating phylogenetic trees from genome-scale data
+AB: As researchers collect increasingly large molecular data sets to reconstruct the Tree of Life, the heterogeneity of signals in the genomes of
+    diverse organisms poses challenges for traditional phylogenetic analysis. A class of phylogenetic methods known as "species tree methods" have
+    been proposed to directly address one important source of gene tree heterogeneity, namely the incomplete lineage sorting or deep coalescence that
+    occurs when evolving lineages radiate rapidly, resulting in a diversity of gene trees from a single underlying species tree. Although such methods
+    are gaining in popularity, they are being adopted with caution in some quarters, in part because of an increasing number of examples of strong
+    phylogenetic conflict between concatenation or supermatrix methods and species tree methods. Here we review theory and empirical examples that
+    help clarify these conflicts. Thinking of concatenation as a special case of the more general model provided by the multispecies coalescent can
+    help explain a number of differences in the behavior of the two methods on phylogenomic data sets. Recent work suggests that species tree methods
+    are more robust than concatenation approaches to some of the classic challenges of phylogenetic analysis, including rapidly evolving sites in DNA
+    sequences, base compositional heterogeneity and long branch attraction. We show that approaches such as binning, designed to augment the signal in
+    species tree analyses, can distort the distribution of gene trees and are inconsistent. Computationally efficient species tree methods that
+    incorporate biological realism are a key to phylogenetic analysis of whole genome data.
+
+### R01061 | 2016 | Unpublished | Lang: n/a
+TI: Large scale modeling of antimicrobial resistance with interpretable classifiers
+AB: Antimicrobial resistance is an important public health concern that has implications in the practice of medicine worldwide. Accurately predicting
+    resistance phenotypes from genome sequences shows great promise in promoting better use of antimicrobial agents, by determining which antibiotics
+    are likely to be effective in specific clinical cases. In healthcare, this would allow for the design of treatment plans tailored for specific
+    individuals, likely resulting in better clinical outcomes for patients with bacterial infections. In this work, we present the recent work of
+    Drouin et al. (2016) on using Set Covering Machines to learn highly interpretable models of antibiotic resistance and complement it by providing a
+    large scale application of their method to the entire PATRIC database. We report prediction results for 36 new datasets and present the Kover AMR
+    platform, a new web-based tool allowing the visualization and interpretation of the generated models.
+
+### R01063 | 2017 | Unpublished | Lang: n/a
+TI: A deep generative model for gene expression profiles from single-cell RNA sequencing
+AB: We propose a probabilistic model for interpreting gene expression levels that are observed through single-cell RNA sequencing. In the model, each
+    cell has a low-dimensional latent representation. Additional latent variables account for technical effects that may erroneously set some
+    observations of gene expression levels to zero. Conditional distributions are specified by neural networks, giving the proposed model enough
+    flexibility to fit the data well. We use variational inference and stochastic optimization to approximate the posterior distribution. The
+    inference procedure scales to over one million cells, whereas competing algorithms do not. Even for smaller datasets, for several tasks, the
+    proposed procedure outperforms state-of-the-art methods like ZIFA and ZINB-WaVE. We also extend our framework to account for batch effects and
+    other confounding factors, and propose a Bayesian hypothesis test for differential expression that outperforms DESeq2.
+
+### R01064 | 2017 | Unpublished | Lang: n/a
+TI: A deep generative model for single-cell RNA sequencing with application to detecting differentially expressed genes
+AB: We propose a probabilistic model for interpreting gene expression levels that are observed through single-cell RNA sequencing. In the model, each
+    cell has a low-dimensional latent representation. Additional latent variables account for technical effects that may erroneously set some
+    observations of gene expression levels to zero. Conditional distributions are specified by neural networks, giving the proposed model enough
+    flexibility to fit the data well. We use variational inference and stochastic optimization to approximate the posterior distribution. The
+    inference procedure scales to over one million cells, whereas competing algorithms do not. Even for smaller datasets, for several tasks, the
+    proposed procedure outperforms state-of-the-art methods like ZIFA and ZINB-WaVE. We also extend our framework to take into account batch effects
+    and other confounding factors and propose a natural Bayesian hypothesis framework for differential expression that outperforms tradition DESeq2.
+
+### R01071 | 2018 | Unpublished | Lang: n/a
+TI: Information Constraints on Auto-Encoding Variational Bayes
+AB: Parameterizing the approximate posterior of a generative model with neural networks has become a common theme in recent machine learning research.
+    While providing appealing flexibility, this approach makes it difficult to impose or assess structural constraints such as conditional
+    independence. We propose a framework for learning representations that relies on Auto-Encoding Variational Bayes and whose search space is
+    constrained via kernel-based measures of independence. In particular, our method employs the $d$-variable Hilbert-Schmidt Independence Criterion
+    (dHSIC) to enforce independence between the latent representations and arbitrary nuisance factors. We show how to apply this method to a range of
+    problems, including the problems of learning invariant representations and the learning of interpretable representations. We also present a
+    full-fledged application to single-cell RNA sequencing (scRNA-seq). In this setting the biological signal is mixed in complex ways with sequencing
+    errors and sampling effects. We show that our method out-performs the state-of-the-art in this domain.
+
+### R01074 | 2018 | Unpublished | Lang: n/a
+TI: Towards the Latent Transcriptome
+AB: In this work we propose a method to compute continuous embeddings for kmers from raw RNA-seq data, without the need for alignment to a reference
+    genome. The approach uses an RNN to transform kmers of the RNA-seq reads into a 2 dimensional representation that is used to predict abundance of
+    each kmer. We report that our model captures information of both DNA sequence similarity as well as DNA sequence abundance in the embedding latent
+    space, that we call the Latent Transcriptome. We confirm the quality of these vectors by comparing them to known gene sub-structures and report
+    that the latent space recovers exon information from raw RNA-Seq data from acute myeloid leukemia patients. Furthermore we show that this latent
+    space allows the detection of genomic abnormalities such as translocations as well as patient-specific mutations, making this representation space
+    both useful for visualization as well as analysis.
+
+### R01099 | 2021 | Unpublished | Lang: n/a
+TI: Visualizing hierarchies in scRNA-seq data using a density tree-biased autoencoder
+AB: Motivation: Single cell RNA sequencing (scRNA-seq) data makes studying the development of cells possible at unparalleled resolution. Given that
+    many cellular differentiation processes are hierarchical, their scRNA-seq data is expected to be approximately tree-shaped in gene expression
+    space. Inference and representation of this tree-structure in two dimensions is highly desirable for biological interpretation and exploratory
+    analysis.Results:Our two contributions are an approach for identifying a meaningful tree structure from high-dimensional scRNA-seq data, and a
+    visualization method respecting the tree-structure. We extract the tree structure by means of a density based minimum spanning tree on a vector
+    quantization of the data and show that it captures biological information well. We then introduce DTAE, a tree-biased autoencoder that emphasizes
+    the tree structure of the data in low dimensional space. We compare to other dimension reduction methods and demonstrate the success of our method
+    both qualitatively and quantitatively on real and toy data.Availability: Our implementation relying on PyTorch and Higra is available at
+    https://github.com/hci-unihd/DTAE.
+
+### R01100 | 2021 | Unpublished | Lang: n/a
+TI: Contrastive latent variable modeling with application to case-control sequencing experiments
+AB: High-throughput RNA-sequencing (RNA-seq) technologies are powerful tools for understanding cellular state. Often it is of interest to quantify and
+    summarize changes in cell state that occur between experimental or biological conditions. Differential expression is typically assessed using
+    univariate tests to measure gene-wise shifts in expression. However, these methods largely ignore changes in transcriptional correlation.
+    Furthermore, there is a need to identify the low-dimensional structure of the gene expression shift to identify collections of genes that change
+    between conditions. Here, we propose contrastive latent variable models designed for count data to create a richer portrait of differential
+    expression in sequencing data. These models disentangle the sources of transcriptional variation in different conditions, in the context of an
+    explicit model of variation at baseline. Moreover, we develop a model-based hypothesis testing framework that can test for global and gene
+    subset-specific changes in expression. We test our model through extensive simulations and analyses with count-based gene expression data from
+    perturbation and observational sequencing experiments. We find that our methods can effectively summarize and quantify complex transcriptional
+    changes in case-control experimental sequencing data.
+
+### R01302 | 2025 | Unpublished | Lang: n/a
+TI: Decoding MGMT Methylation: A Step Towards Precision Medicine in Glioblastoma
+AB: Glioblastomas, constituting over 50% of malignant brain tumors, are highly aggressive brain tumors that pose substantial treatment challenges due
+    to their rapid progression and resistance to standard therapies. The methylation status of the O-6-Methylguanine-DNA Methyltransferase (MGMT) gene
+    is a critical biomarker for predicting patient response to treatment, particularly with the alkylating agent temozolomide. However, accurately
+    predicting MGMT methylation status using non-invasive imaging techniques remains challenging due to the complex and heterogeneous nature of
+    glioblastomas, that includes, uneven contrast, variability within lesions, and irregular enhancement patterns. This study introduces the
+    Convolutional Autoencoders for MGMT Methylation Status Prediction (CAMP) framework, which is based on adaptive sparse penalties to enhance
+    predictive accuracy. The CAMP framework operates in two phases: first, generating synthetic MRI slices through a tailored autoencoder that
+    effectively captures and preserves intricate tissue and tumor structures across different MRI modalities; second, predicting MGMT methylation
+    status using a convolutional neural network enhanced by adaptive sparse penalties. The adaptive sparse penalty dynamically adjusts to variations
+    in the data, such as contrast differences and tumor locations in MR images. Our method excels in MRI image synthesis, preserving brain tissue,
+    fat, and individual tumor structures across all MRI modalities. Validated on benchmark datasets, CAMP achieved an accuracy of 0.97, specificity of
+    0.98, and sensitivity of 0.97, significantly outperforming existing methods. These results demonstrate the potential of the CAMP framework to
+    improve the interpretation of MRI data and contribute to more personalized treatment strategies for glioblastoma patients.
+
+### R01303 | 2025 | Unpublished | Lang: n/a
+TI: Latent Gene Diffusion for Spatial Transcriptomics Completion
+AB: Computer Vision has proven to be a powerful tool for analyzing Spatial Transcriptomics (ST) data. However, current models that predict spatially
+    resolved gene expression from histopathology images suffer from significant limitations due to data dropout. Most existing approaches rely on
+    single-cell RNA sequencing references, making them dependent on alignment quality and external datasets while also risking batch effects and
+    inherited dropout. In this paper, we address these limitations by introducing LGDiST, the first reference-free latent gene diffusion model for ST
+    data dropout. We show that LGDiST outperforms the previous state-of-the-art in gene expression completion, with an average Mean Squared Error that
+    is 18% lower across 26 datasets. Furthermore, we demonstrate that completing ST data with LGDiST improves gene expression prediction performance
+    on six state-of-the-art methods up to 10% in MSE. A key innovation of LGDiST is using context genes previously considered uninformative to build a
+    rich and biologically meaningful genetic latent space. Our experiments show that removing key components of LGDiST, such as the context genes, the
+    ST latent space, and the neighbor conditioning, leads to considerable drops in performance. These findings underscore that the full architecture
+    of LGDiST achieves substantially better performance than any of its isolated components.
+
+### R01320 | 2025 | Unpublished | Lang: n/a
+TI: Escaping Local Optima in the Waddington Landscape: A Two-Stage TRPO-PPO Approach for Single-Cell Perturbation Analysis
+AB: Modeling cellular responses to genetic and chemical perturbations remains a central challenge in single-cell biology. Existing data-driven
+    frameworks have advanced perturbation prediction through variational autoencoders, chemically conditioned autoencoders, and large-scale
+    transformer pretraining. However, most existing models rely exclusively on either in silico perturbation data or experimental perturbation data
+    but rarely integrate both, limiting their ability to generalize and validate predictions across simulated and real biological contexts in a
+    digital twin system. Moreover, the models are prone to local optima in the nonconvex Waddington landscape of cell fate decisions, where poor
+    initialization can trap trajectories in spurious lineages. In this work, we introduce a two-stage reinforcement learning algorithm for modeling
+    single-cell perturbation. We first compute an explicit natural gradient update using Fisher-vector products and a conjugate gradient solver,
+    scaled by a KL trust-region constraint to provide a safe, curvature-aware first step for the policy. Starting with these preconditioned
+    parameters, we then apply a second phase of proximal policy optimization (PPO) with a KL penalty, exploiting minibatch efficiency to refine the
+    policy. We demonstrate that this initialization strategy substantially improves generalization on Single-cell RNA sequencing (scRNA-seq)
+    perturbation analysis in a digital twin system.
+
+### R01339 | 2026 | Unpublished | Lang: n/a
+TI: Confounder-robust causal discovery and inference in Perturb-seq using proxy and instrumental variables
+AB: Emerging single-cell technologies that combine CRISPR-based genetic perturbations with single-cell RNA sequencing, such as Perturb-seq, offer
+    unprecedented opportunities to uncover cause-and-effect relationships among genes. Nonetheless, Perturb-seq experiments are subject to unobserved
+    factors that, if not properly handled, can severely bias the inferred causal relationships between genes. These latent factors may arise not only
+    from intrinsic molecular features of the regulatory elements, but also from unmeasured genes omitted due to cost-constrained experimental designs.
+    Although methods for analyzing large-scale Perturb-seq data are rapidly maturing, approaches that explicitly account for such unobserved
+    confounders when inferring causal gene networks are still lacking. Here, we propose a novel approach to accurately reconstruct causal gene
+    networks from Perturb-seq data even when important confounders are missing. Our framework leverages proxy and instrumental variable strategies to
+    exploit the rich information embedded in the perturbations, enabling unbiased estimation of the underlying directed acyclic graph (DAG) of gene
+    expression. Applications to both comprehensive synthetic data and real CRISPR interference experiments in K562 cells demonstrate that our method
+    outperforms baseline approaches that lack principled adjustments for unmeasured confounding, yielding more accurate and biologically relevant
+    recovery of the true causal DAGs.
+
+### R01342 | 2026 | Unpublished | Lang: n/a
+TI: Pathway-based Bayesian factor models for 'omics data
+AB: Interpreting RNA-sequencing data requires identifying coordinated gene expression patterns that correspond to biological pathways. Standard factor
+    models provide useful dimension reduction but typically ignore existing pathway knowledge or incorporate it through restrictive assumptions,
+    limiting interpretability, and reproducibility. Here, we develop Bayesian Analysis with gene-Sets Informed Latent space (BASIL), a scalable
+    framework for analyzing transcriptomic data that integrates annotated gene sets into latent variable inference. BASIL places structured priors on
+    factor loadings, shrinking them toward combinations of annotated gene sets, enhancing biological interpretability and stability, while
+    simultaneously learning new unstructured components. BASIL provides accurate covariance estimates and uncertainty quantification, without
+    resorting to computationally expensive Markov chain Monte Carlo sampling, by exploiting a pre-training approach that pre-estimates the latent
+    factors. An automatic empirical Bayes procedure eliminates the need for manual hyperparameter tuning, promoting reproducibility and usability in
+    practice. Applying BASIL to the global fever transcriptomic cohort uncovers interpretable host-response modules, with phosphoinositide signaling
+    and interferon-driven inflammation emerging as key drivers of gene-expression variability.
+
+### R01343 | 2026 | Unpublished | Lang: n/a
+TI: Latent Causal Diffusions for Single-Cell Perturbation Modeling
+AB: Perturbation screens hold the potential to systematically map regulatory processes at single-cell resolution, yet modeling and predicting
+    transcriptome-wide responses to perturbations remains a major computational challenge. Existing methods often underperform simple baselines, fail
+    to disentangle measurement noise from biological signal, and provide limited insight into the causal structure governing cellular responses. Here,
+    we present the latent causal diffusion (LCD), a generative model that frames single-cell gene expression as a stationary diffusion process
+    observed under measurement noise. LCD outperforms established approaches in predicting the distributional shifts of unseen perturbation
+    combinations in single-cell RNA-sequencing screens while simultaneously learning a mechanistic dynamical system of gene regulation. To interpret
+    these learned dynamics, we develop an approach we call causal linearization via perturbation responses (CLIPR), which yields an approximation of
+    the direct causal effects between all genes modeled by the diffusion. CLIPR provably identifies causal effects under a linear drift assumption and
+    recovers causal structure in both simulated systems and a genome-wide perturbation screen, where it clusters genes into coherent functional
+    modules and resolves causal relationships that standard differential expression analysis cannot. The LCD-CLIPR framework bridges generative
+    modeling with causal inference to predict unseen perturbation effects and map the underlying regulatory mechanisms of the transcriptome.
+
+### R01346 | 2026 | Unpublished | Lang: n/a
+TI: Accelerating De Novo Genome Assembly via Quantum-Assisted Graph Optimization with Bitstring Recovery
+AB: Genome sequencing is essential to decode genetic information, identify organisms, understand diseases and advance personalized medicine. A
+    critical step in any genome sequencing technique is genome assembly. However, de novo genome assembly, which involves constructing an entire
+    genome sequence from scratch without a reference genome, presents significant challenges due to its high computational complexity, affecting both
+    time and accuracy. In this study, we propose a hybrid approach utilizing a quantum computing-based optimization algorithm integrated with
+    classical pre-processing to expedite the genome assembly process. Specifically, we present a method to solve the Hamiltonian and Eulerian paths
+    within the genome assembly graph using gate-based quantum computing through a Higher-Order Binary Optimization (HOBO) formulation with the
+    Variational Quantum Eigensolver algorithm (VQE), in addition to a novel bitstring recovery mechanism to improve optimizer traversal of the
+    solution space. A comparative analysis with classical optimization techniques was performed to assess the effectiveness of our quantum-based
+    approach in genome assembly. The results indicate that, as quantum hardware continues to evolve and noise levels diminish, our formulation holds a
+    significant potential to accelerate genome sequencing by offering faster and more accurate solutions to the complex challenges in genomic
+    research.
+
+### R01350 | 2026 | Unpublished | Lang: n/a
+TI: STRAND: Sequence-Conditioned Transport for Single-Cell Perturbations
+AB: Prediction of the transcriptional response of a cell to a genetic perturbation is a central problem in the computational modeling of gene
+    regulation. Perturbations of the same gene can produce different transcriptional responses depending on the targeted locus, such as an alternative
+    transcription start site or a distal regulatory element, and gene-level perturbation models represent these distinct interventions with a single
+    gene identifier. We introduce STRAND, a generative model that encodes the regulatory DNA sequence at the perturbation locus and uses this encoding
+    to parameterize a conditional transport process from control to perturbed single-cell states. Sequence conditioning enables zero-shot prediction
+    for perturbation targets absent from training and supports locus-resolved inputs at 128 bp model resolution within a 524 kb sequence window. On
+    CRISPRi screens in K562, Jurkat, and RPE1 cells, STRAND achieves the best average rank on few-shot and unseen-gene benchmarks, with gains of up to
+    33% in perturbation discrimination, and improves transfer to held-out cell lines by up to 0.12 in $Δ$Pearson. Ablation studies attribute these
+    gains to sequence conditioning and to conditional transport. At the locus level, STRAND distinguishes alternative transcription start sites and
+    validated regulatory elements that gene-identifier models represent as a single perturbation. STRAND is available at
+    https://github.com/mims-harvard/STRAND.
+
+### R01945 | 2026 | Journal article | Lang: n/a
+TI: TFMPHGNN: Two-Fold multi-perspective heterogeneous graph neural network for sentiment analysis.
+AB: Sentiment analysis remains challenging due to the complex, intertwined relationships among sentiment expressions, contextual cues, and emotional
+    features distributed across heterogeneous data sources. Conventional deep learning and transformer-based models often treat sentiments as isolated
+    units, failing to capture these rich, multi-perspective interactions. To address these limitations, this study introduces a Two-Fold
+    Multi-Perspective Heterogeneous Graph Neural Network (TFMPHGNN) that jointly models sentiment, emotion, and contextual dependencies within a
+    dual-stage heterogeneous graph framework. The first stage employs a meta-path-based encoder integrated with a capsule network to capture
+    hierarchical semantic relationships among sentiment-emotion-context nodes, while the second stage utilizes a multi-channel graph convolutional
+    network (MC-GCN) to learn complementary topological, semantic, and collaborative representations of sentiment-emotion pairs. A variational
+    autoencoder (VAE) further denoises and refines latent embeddings. Experiments on the newly developed VaKSent-2025 corpus show that TFMPHGNN
+    outperforms eight state-of-the-art graph-based baselines by 4.67% in accuracy, 2.7% in F1-micro, and 4.2% in F1-weighted, with statistical
+    significance testing confirming the reliability of these gains. An extended ablation analysis further demonstrates that the collaborative fusion
+    channel achieves 0.9387 accuracy, representing improvements of 7.5% and 7.9% over the topological-only and semantic-only channels, respectively,
+    underscoring the synergistic value of integrating multiple graph perspectives. Collectively, these results indicate that TFMPHGNN effectively
+    captures complex sentiment-emotion interdependencies and offers a robust, interpretable framework for fine-grained sentiment understanding.
+
+### R01947 | 2022 | Journal article | Lang: n/a
+TI: Design of Optimal Deep Learning-Based Pancreatic Tumor and Nontumor Classification Model Using Computed Tomography Scans.
+AB: Pancreatic tumor is a lethal kind of tumor and its prediction is really poor in the current scenario. Automated pancreatic tumor classification
+    using computer-aided diagnosis (CAD) model is necessary to track, predict, and classify the existence of pancreatic tumors. Artificial
+    intelligence (AI) can offer extensive diagnostic expertise and accurate interventional image interpretation. With this motivation, this study
+    designs an optimal deep learning based pancreatic tumor and nontumor classification (ODL-PTNTC) model using CT images. The goal of the ODL-PTNTC
+    technique is to detect and classify the existence of pancreatic tumors and nontumor. The proposed ODL-PTNTC technique includes adaptive window
+    filtering (AWF) technique to remove noise existing in it. In addition, sailfish optimizer based Kapur's Thresholding (SFO-KT) technique is
+    employed for image segmentation process. Moreover, feature extraction using Capsule Network (CapsNet) is derived to generate a set of feature
+    vectors. Furthermore, Political Optimizer (PO) with Cascade Forward Neural Network (CFNN) is employed for classification purposes. In order to
+    validate the enhanced performance of the ODL-PTNTC technique, a series of simulations take place and the results are investigated under several
+    aspects. A comprehensive comparative results analysis stated the promising performance of the ODL-PTNTC technique over the recent approaches.
+
+### R02397 | 2026 | Journal article | Lang: n/a
+TI: Unsupervised Deep Representation Learning and Probabilistic Clustering for the Systems-Level Discovery of Germline Mutation Signatures in
+    Pediatric Cancers.
+AB: <b>Background/Aims</b>: While pathogenic germline variants play a critical role in pediatric cancer susceptibility, traditional clinical genetics
+    primarily focuses on single-gene interpretations. Transitioning to a systems-level analysis of inherited variation can uncover shared biological
+    vulnerabilities, informing genetic counseling, surveillance, and targeted therapeutics. This study aims to implement an unsupervised machine
+    learning framework to identify and characterize Germline Mutation Signatures (GMS) across diverse pediatric malignancies, elucidating latent
+    genomic patterns that reveal shared oncogenic mechanisms. <b>Methods</b>: We analyzed germline whole-exome and whole-genome sequencing (WES/WGS)
+    data from a retrospective cohort of 420 pediatric cancer patients and matched non-cancer controls. Variants were deeply annotated to capture
+    multi-dimensional features, including predicted pathogenicity, splice-site disruption, regulatory impact, population frequency, and sequence
+    context. To enable robust modeling, we integrated an augmented feature set encompassing evolutionary constraint, loss-of-function intolerance, and
+    compositionally normalized substitution spectra. These high-dimensional annotations were processed using a deep autoencoder for non-linear
+    representation learning, followed by Gaussian Mixture Modeling (GMM) of the latent space. <b>Results</b>: The framework delineated 13 signatures
+    (GMS1-GMS13), yielding an optimal Davies-Bouldin index of 1.051. These signatures map to fundamental biological processes, including DNA repair
+    deficiencies, transcription-coupled damage, replication stress, and aberrant RNA regulation. Crucially, these GMSs transcend traditional
+    tissue-of-origin classifications, manifesting across multiple distinct cancer types. This observation indicates convergent germline etiologies and
+    suggests potential shared susceptibilities to pathway-directed therapies. <b>Conclusions</b>: The discovery of these cross-cancer signatures
+    provides a scalable, biologically interpretable framework for decoding inherited pediatric cancer risk. While the therapeutic mapping networks
+    identified are currently exploratory and serve as a hypothesis-generating foundation, this deep learning-driven paradigm establishes a robust
+    basis for stratified precision medicine. Pending prospective clinical validation, this approach holds significant translational potential to move
+    beyond single-gene paradigms toward unified, systems-level precision oncology strategies.
+
+### R02402 | 2026 | Journal article | Lang: n/a
+TI: CCTAD: A topologically associating domains detection method integrating convolutional autoencoder and hierarchical clustering.
+AB: <h4>Background</h4>More accurate identification of topologically associating domains (TADs) is crucial for understanding chromatin spatial
+    organization and gene regulation. Although many computational methods have been developed for TAD detection, existing approaches still exhibit
+    several key limitations, such as difficulty in simultaneously modeling local and global interaction patterns, reliance on manually tuned
+    parameters that lead to unstable boundary granularity, and high sensitivity to resolution and cell type. These issues result in unstable
+    boundaries and high sensitivity to noise, thereby affecting the overall biological interpretability of TAD structures.<h4>Results</h4>To address
+    these challenges, we propose a novel unsupervised TAD identification method, CCTAD, which for the first time integrates a one-dimensional
+    convolutional autoencoder (1D-CAE) with connectivity-constrained hierarchical clustering. The 1D-CAE automatically extracts high-quality,
+    low-dimensional feature representations from Hi-C contact matrices in an unsupervised manner, effectively capturing both local and global patterns
+    of chromatin interactions. These learned features are then partitioned using a hierarchical clustering strategy augmented with genomic adjacency
+    constraints, which simultaneously preserves the continuity of TADs along the linear genome and adaptively optimizes clustering granularity. This
+    design overcomes the limitations of traditional methods in terms of boundary precision and stability. As a result, CCTAD produces TAD delineations
+    that are more biologically meaningful and robust across different resolutions. The source code is available on GitHub at
+    https://github.com/ruiping-Feng/CCTAD.<h4>Conclusions</h4>Evaluation of CCTAD across multiple cell lines and resolutions demonstrates its
+    advantages in boundary identification of key regulatory elements.
+
+### R02409 | 2024 | Journal article | Lang: n/a
+TI: GANSamples-ac4C: Enhancing ac4C site prediction via generative adversarial networks and transfer learning.
+AB: RNA modification, N4-acetylcytidine (ac4C), is enzymatically catalyzed by N-acetyltransferase 10 (NAT10) and plays an essential role across tRNA,
+    rRNA, and mRNA. It influences various cellular functions, including mRNA stability and rRNA biosynthesis. Wet-lab detection of ac4C modification
+    sites is highly resource-intensive and costly. Therefore, various machine learning and deep learning techniques have been employed for
+    computational detection of ac4C modification sites. The known ac4C modification sites are limited for training an accurate and stable prediction
+    model. This study introduces GANSamples-ac4C, a novel framework that synergizes transfer learning and generative adversarial network (GAN) to
+    generate synthetic RNA sequences to train a better ac4C modification site prediction model. Comparative analysis reveals that GANSamples-ac4C
+    outperforms existing state-of-the-art methods in identifying ac4C sites. Moreover, our result underscores the potential of synthetic data in
+    mitigating the issue of data scarcity for biological sequence prediction tasks. Another major advantage of GANSamples-ac4C is its interpretable
+    decision logic. Multi-faceted interpretability analyses detect key regions in the ac4C sequences influencing the discriminating decision between
+    positive and negative samples, a pronounced enrichment of G in this region, and ac4C-associated motifs. These findings may offer novel insights
+    for ac4C research. The GANSamples-ac4C framework and its source code are publicly accessible at http://www.healthinformaticslab.org/supp/.
+
+### R02413 | 2021 | Journal article | Lang: n/a
+TI: High-resolution transcription factor binding sites prediction improved performance and interpretability by deep learning method.
+AB: Transcription factors (TFs) are essential proteins in regulating the spatiotemporal expression of genes. It is crucial to infer the potential
+    transcription factor binding sites (TFBSs) with high resolution to promote biology and realize precision medicine. Recently, deep learning-based
+    models have shown exemplary performance in the prediction of TFBSs at the base-pair level. However, the previous models fail to integrate
+    nucleotide position information and semantic information without noisy responses. Thus, there is still room for improvement. Moreover, both the
+    inner mechanism and prediction results of these models are challenging to interpret. To this end, the Deep Attentive Encoder-Decoder Neural
+    Network (D-AEDNet) is developed to identify the location of TFs-DNA binding sites in DNA sequences. In particular, our model adopts Skip
+    Architecture to leverage the nucleotide position information in the encoder and removes noisy responses in the information fusion process by
+    Attention Gate. Simultaneously, the Transcription Factor Motif Discovery based on Sliding Window (TF-MoDSW), an approach to discover TFs-DNA
+    binding motifs by utilizing the output of neural networks, is proposed to understand the biological meaning of the predicted result. On ChIP-exo
+    datasets, experimental results show that D-AEDNet has better performance than competing methods. Besides, we authenticate that Attention Gate can
+    improve the interpretability of our model by ways of visualization analysis. Furthermore, we confirm that ability of D-AEDNet to learn TFs-DNA
+    binding motifs outperform the state-of-the-art methods and availability of TF-MoDSW to discover biological sequence motifs in TFs-DNA interaction
+    by conducting experiment on ChIP-seq datasets.
+
+### R02417 | 2023 | Journal article | Lang: n/a
+TI: Improved downstream functional analysis of single-cell RNA-sequence data using DGAN.
+AB: The dramatic increase in the number of single-cell RNA-sequence (scRNA-seq) investigations is indeed an endorsement of the new-fangled
+    proficiencies of next generation sequencing technologies that facilitate the accurate measurement of tens of thousands of RNA expression levels at
+    the cellular resolution. Nevertheless, missing values of RNA amplification persist and remain as a significant computational challenge, as these
+    data omission induce further noise in their respective cellular data and ultimately impede downstream functional analysis of scRNA-seq data.
+    Consequently, it turns imperative to develop robust and efficient scRNA-seq data imputation methods for improved downstream functional analysis
+    outcomes. To overcome this adversity, we have designed an imputation framework namely deep generative autoencoder network [DGAN]. In essence, DGAN
+    is an evolved variational autoencoder designed to robustly impute data dropouts in scRNA-seq data manifested as a sparse gene expression matrix.
+    DGAN principally reckons count distribution, besides data sparsity utilizing a gaussian model whereby, cell dependencies are capitalized to detect
+    and exclude outlier cells via imputation. When tested on five publicly available scRNA-seq data, DGAN outperformed every single baseline method
+    paralleled, with respect to downstream functional analysis including cell data visualization, clustering, classification and differential
+    expression analysis. DGAN is executed in Python and is accessible at https://github.com/dikshap11/DGAN .
+
+### R02420 | 2023 | Unpublished | Lang: n/a
+TI: Towards Parsimonious Generative Modeling of RNA Families
+AB: Generative probabilistic models emerge as a new paradigm in data-driven, evolution-informed design of biomolecular sequences. This paper
+    introduces a novel approach, called Edge Activation Direct Coupling Analysis (eaDCA), tailored to the characteristics of RNA sequences, with a
+    strong emphasis on simplicity, efficiency, and interpretability. eaDCA explicitly constructs sparse coevolutionary models for RNA families,
+    achieving performance levels comparable to more complex methods while utilizing a significantly lower number of parameters. Our approach
+    demonstrates efficiency in generating artificial RNA sequences that closely resemble their natural counterparts in both statistical analyses and
+    SHAPE-MaP experiments, and in predicting the effect of mutations. Notably, eaDCA provides a unique feature: estimating the number of potential
+    functional sequences within a given RNA family. For example, in the case of cyclic di-AMP riboswitches (RF00379), our analysis suggests the
+    existence of approximately 10  39 functional nucleotide sequences. While huge compared to the known < 4, 000 natural sequences, this number
+    represents only a tiny fraction of the vast pool of nearly 10  82 possible nucleotide sequences of the same length (136 nucleotides). These
+    results underscore the promise of sparse and interpretable generative models, such as eaDCA, in enhancing our understanding of the expansive RNA
+    sequence space.
+
+### R02425 | 2026 | Journal article | Lang: n/a
+TI: Interpretable data integration for single-cell and spatial multi-omics.
+AB: Integrating single-cell or spatial transcriptomic and epigenomic data enables scrutinizing the transcriptional regulatory mechanisms controlling
+    cell fate. Current integration methods usually align multi-omics data into a shared latent space but fail to reveal the underlying connections
+    between genes and regulatory elements. The correlation- or regression-based regulatory inference methods cannot dissect different transcriptional
+    regulation codes for cells under different spatial and temporal states. To address both problems, we develop a feature-guided optimal transport
+    (FGOT) method, which simultaneously uncovers cellular heterogeneity and their associated transcriptional regulatory links. FGOT also provides post
+    hoc interpretability for existing integration methods. FGOT is applicable for paired/unpaired single-cell multi-omics data and paired spatial
+    multi-omics data. Benchmarking and validating via histone modification data or three-dimensional (3D) genomics data show good robustness and
+    accuracy in integration and inference of regulatory links. The method allows systematic screening of cell-state and spatial-location-specific
+    regulatory elements in diseases at the single-cell level. A record of this paper's transparent peer review process is included in the supplemental
+    information.
+
+=== END OF BATCH q001 (29 records) ===

@@ -1,0 +1,15 @@
+{
+ "n": 447,
+ "both_advance": 26,
+ "both_exclude": 417,
+ "a_only_advance": 1,
+ "b_only_advance": 3,
+ "observed_agreement": 0.9911,
+ "kappa": 0.924,
+ "pabak": 0.982,
+ "conflicts": 4,
+ "resolved_by": {
+  "A+B": 443,
+  "ADJ": 4
+ }
+}

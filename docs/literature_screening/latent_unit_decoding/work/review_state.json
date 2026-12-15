@@ -1,0 +1,14 @@
+{
+ "ta": {
+  "review_id": "63bd3cd3-6376-450f-bb82-5233a3dcf5bb",
+  "dataset": "520a6614bdf6ed7e30f8adb426102a9cdb844d9d33d1bd784367d32683211fc1",
+  "stage": "ta",
+  "protocol_hash": "b87b9c890e16e3e3184ea2e78a8533d444955be7825d24b4c34c236474a61f45",
+  "config_hash": "c2bc6d0181e303dfb0b3b60b6548b18fb28720421b515965fa4e5d0e248055ae",
+  "content_id": "5d80edfbcd254d92e7a80d741db6f18299fd6b88371fed47fb180618519a431f",
+  "config_scope": "stage-v1",
+  "revision": 1,
+  "protocol_path": "D:\\workspace\\capsprom\\docs\\literature_screening\\latent_unit_decoding\\screening_protocol.md",
+  "context_id": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ }
+}

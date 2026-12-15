@@ -1,0 +1,5539 @@
+[
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "A:b001@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00001",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Packet network routing; no capsule or sequence model"
+   },
+   {
+    "id": "R00002",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Network traffic engineering; not capsule or genomic"
+   },
+   {
+    "id": "R00003",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Server queueing network model"
+   },
+   {
+    "id": "R00004",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Astronomy, comet orbits"
+   },
+   {
+    "id": "R00005",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Thesis on ad-hoc routing protocol"
+   },
+   {
+    "id": "R00006",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Packet traffic jamming model"
+   },
+   {
+    "id": "R00007",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Telephony call routing"
+   },
+   {
+    "id": "R00008",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Optical network wavelength assignment"
+   },
+   {
+    "id": "R00009",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MANET routing protocol"
+   },
+   {
+    "id": "R00010",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless network capacity bounds"
+   },
+   {
+    "id": "R00011",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Cognitive radio routing game"
+   },
+   {
+    "id": "R00012",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MANET route discovery"
+   },
+   {
+    "id": "R00013",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Pedestrian evacuation modelling"
+   },
+   {
+    "id": "R00014",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Network routing strategy"
+   },
+   {
+    "id": "R00015",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Multipath network routing"
+   },
+   {
+    "id": "R00016",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Ad-hoc multicast routing comparison"
+   },
+   {
+    "id": "R00017",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Hodgkin-Huxley neuron dynamics"
+   },
+   {
+    "id": "R00018",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Network routing metric theory"
+   },
+   {
+    "id": "R00019",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Vehicular sensor networks"
+   },
+   {
+    "id": "R00020",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Physarum circuit routing"
+   },
+   {
+    "id": "R00021",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Urban traffic cellular automaton"
+   },
+   {
+    "id": "R00022",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Complex network packet routing"
+   },
+   {
+    "id": "R00023",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Ant colony dynamic TSP"
+   },
+   {
+    "id": "R00024",
+    "d": "exclude",
+    "code": "E2",
+    "why": "BGP simulator feasibility"
+   },
+   {
+    "id": "R00025",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Call routing probability model"
+   },
+   {
+    "id": "R00026",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Network design routing theory"
+   },
+   {
+    "id": "R00027",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MANET cache discovery"
+   },
+   {
+    "id": "R00028",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Source-specific network routing"
+   },
+   {
+    "id": "R00029",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Ultracold boson physics"
+   },
+   {
+    "id": "R00030",
+    "d": "exclude",
+    "code": "E2",
+    "why": "UAV ad hoc network routing"
+   },
+   {
+    "id": "R00031",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless route selection"
+   },
+   {
+    "id": "R00032",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum spin network transfer"
+   },
+   {
+    "id": "R00033",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Overlay network routing"
+   },
+   {
+    "id": "R00034",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Spiking neuron synfire chains"
+   },
+   {
+    "id": "R00035",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Neural pulse gating theory, no capsules"
+   },
+   {
+    "id": "R00036",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Rail vehicle routing optimization"
+   },
+   {
+    "id": "R00037",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Information routing in oscillator networks"
+   },
+   {
+    "id": "R00038",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless mesh routing protocol"
+   },
+   {
+    "id": "R00039",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Internet traffic engineering tool"
+   },
+   {
+    "id": "R00040",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Publish/subscribe overlay routing"
+   },
+   {
+    "id": "R00041",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless relay routing policy"
+   },
+   {
+    "id": "R00042",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Review of graphene production"
+   },
+   {
+    "id": "R00043",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Publish/subscribe overlay routing"
+   },
+   {
+    "id": "R00044",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Routing game for social information"
+   },
+   {
+    "id": "R00045",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Babel protocol simulation module"
+   },
+   {
+    "id": "R00046",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Survey of inter-satellite communication"
+   },
+   {
+    "id": "R00047",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Multigrid CNN, no capsules or sequences"
+   },
+   {
+    "id": "R00048",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Publish/subscribe overlay routing"
+   },
+   {
+    "id": "R00049",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Overlay network routing algorithm"
+   },
+   {
+    "id": "R00050",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Backbone network traffic engineering"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "B:b001@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00001",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Packet network routing, not capsules or genomics"
+   },
+   {
+    "id": "R00002",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Network traffic engineering, not capsules or genomics"
+   },
+   {
+    "id": "R00003",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Server network queueing, not capsules or genomics"
+   },
+   {
+    "id": "R00004",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Astronomy: comet capture by Jupiter"
+   },
+   {
+    "id": "R00005",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Ad-hoc wireless routing protocol"
+   },
+   {
+    "id": "R00006",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Packet traffic jamming physics"
+   },
+   {
+    "id": "R00007",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Telephony call routing"
+   },
+   {
+    "id": "R00008",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Optical network wavelength assignment"
+   },
+   {
+    "id": "R00009",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MANET routing security"
+   },
+   {
+    "id": "R00010",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless network transmission capacity"
+   },
+   {
+    "id": "R00011",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Cognitive radio routing game"
+   },
+   {
+    "id": "R00012",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MANET route discovery"
+   },
+   {
+    "id": "R00013",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Pedestrian evacuation modelling"
+   },
+   {
+    "id": "R00014",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Complex network packet routing"
+   },
+   {
+    "id": "R00015",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Multipath network routing"
+   },
+   {
+    "id": "R00016",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Ad-hoc multicast protocol comparison"
+   },
+   {
+    "id": "R00017",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Hodgkin-Huxley neuron dynamics"
+   },
+   {
+    "id": "R00018",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Computer network routing metric"
+   },
+   {
+    "id": "R00019",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Vehicular sensor networks"
+   },
+   {
+    "id": "R00020",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Physarum circuit routing"
+   },
+   {
+    "id": "R00021",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Urban traffic cellular automaton"
+   },
+   {
+    "id": "R00022",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Complex network congestion routing"
+   },
+   {
+    "id": "R00023",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Ant colony dynamic TSP"
+   },
+   {
+    "id": "R00024",
+    "d": "exclude",
+    "code": "E2",
+    "why": "BGP simulation feasibility"
+   },
+   {
+    "id": "R00025",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Telecom routing model mathematics"
+   },
+   {
+    "id": "R00026",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Robust network design theory"
+   },
+   {
+    "id": "R00027",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MANET cooperative caching"
+   },
+   {
+    "id": "R00028",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Source-specific network routing protocol"
+   },
+   {
+    "id": "R00029",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Ultracold atoms physics"
+   },
+   {
+    "id": "R00030",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Flying ad hoc network routing"
+   },
+   {
+    "id": "R00031",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless multihop route selection"
+   },
+   {
+    "id": "R00032",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum spin networks"
+   },
+   {
+    "id": "R00033",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Overlay network throughput routing"
+   },
+   {
+    "id": "R00034",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Spiking neuron synfire chains"
+   },
+   {
+    "id": "R00035",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Neural pulse gating theory, no capsules"
+   },
+   {
+    "id": "R00036",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Rail vehicle routing optimization"
+   },
+   {
+    "id": "R00037",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Dynamical information routing in networks"
+   },
+   {
+    "id": "R00038",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless mesh routing protocol"
+   },
+   {
+    "id": "R00039",
+    "d": "exclude",
+    "code": "E2",
+    "why": "BGP traffic engineering tool"
+   },
+   {
+    "id": "R00040",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Publish/subscribe overlay routing"
+   },
+   {
+    "id": "R00041",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless relay channel policy"
+   },
+   {
+    "id": "R00042",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Graphene production review"
+   },
+   {
+    "id": "R00043",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Publish/subscribe overlay routing"
+   },
+   {
+    "id": "R00044",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Routing game, social information sharing"
+   },
+   {
+    "id": "R00045",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Babel protocol OMNeT++ simulation"
+   },
+   {
+    "id": "R00046",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Satellite communication survey"
+   },
+   {
+    "id": "R00047",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Multigrid CNN, no capsules, image tasks"
+   },
+   {
+    "id": "R00048",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Publish/subscribe overlay routing"
+   },
+   {
+    "id": "R00049",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Overlay network throughput routing"
+   },
+   {
+    "id": "R00050",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Backbone network traffic engineering"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "A:b014@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00651",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Human mesh recovery, MoE; not capsule or genomic"
+   },
+   {
+    "id": "R00652",
+    "d": "exclude",
+    "code": "E2",
+    "why": "RAG system; not capsule or genomic"
+   },
+   {
+    "id": "R00653",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Query routing for RAG; not capsule or genomic"
+   },
+   {
+    "id": "R00654",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Image dehazing; not capsule or genomic"
+   },
+   {
+    "id": "R00655",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE quantization; not capsule or genomic"
+   },
+   {
+    "id": "R00656",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM agents in routing games"
+   },
+   {
+    "id": "R00657",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Federated learning security; not capsule or genomic"
+   },
+   {
+    "id": "R00658",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule evaluation dataset; no latent decoder in abstract"
+   },
+   {
+    "id": "R00659",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Skin disease MoE; not capsule or genomic"
+   },
+   {
+    "id": "R00660",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Visual tracking ViT; not capsule or genomic"
+   },
+   {
+    "id": "R00661",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Medical imaging LLM-CNN; not capsule or genomic"
+   },
+   {
+    "id": "R00662",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Table understanding MoE; not capsule or genomic"
+   },
+   {
+    "id": "R00663",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Physics of special relativity"
+   },
+   {
+    "id": "R00664",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule intent classifier; no decoder or latent reading"
+   },
+   {
+    "id": "R00665",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM mode routing; not capsule or genomic"
+   },
+   {
+    "id": "R00666",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE routing inhibition; not capsule or genomic"
+   },
+   {
+    "id": "R00667",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Object ReID; not capsule or genomic"
+   },
+   {
+    "id": "R00668",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Robotics MoE; not capsule or genomic"
+   },
+   {
+    "id": "R00669",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Speech enhancement; not capsule or genomic"
+   },
+   {
+    "id": "R00670",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Multi-agent LLM framework"
+   },
+   {
+    "id": "R00671",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Edge routing for object detection"
+   },
+   {
+    "id": "R00672",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier on histopathology; no decoder"
+   },
+   {
+    "id": "R00673",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Recommender ranking model"
+   },
+   {
+    "id": "R00674",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Phase-synchrony CNN, not capsule; not genomic"
+   },
+   {
+    "id": "R00675",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Lane detection; not capsule or genomic"
+   },
+   {
+    "id": "R00676",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule DBP classifier on protein; no decoder"
+   },
+   {
+    "id": "R00677",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM multi-agent graphs"
+   },
+   {
+    "id": "R00678",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Amodal segmentation MoE; not capsule or genomic"
+   },
+   {
+    "id": "R00679",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Video LLM MoE"
+   },
+   {
+    "id": "R00680",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Agricultural image transformers"
+   },
+   {
+    "id": "R00681",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE language model fine-tuning"
+   },
+   {
+    "id": "R00682",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Galaxy image translation incl. capsule net; no latent reading"
+   },
+   {
+    "id": "R00683",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Survey of continual learning for VLMs"
+   },
+   {
+    "id": "R00684",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LoRA multi-task LLM tuning"
+   },
+   {
+    "id": "R00685",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Image deblurring MoE"
+   },
+   {
+    "id": "R00686",
+    "d": "exclude",
+    "code": "E2",
+    "why": "VLM prompt routing"
+   },
+   {
+    "id": "R00687",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier; no decoder or latent reading"
+   },
+   {
+    "id": "R00688",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum key distribution"
+   },
+   {
+    "id": "R00689",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Video compression; not capsule or genomic"
+   },
+   {
+    "id": "R00690",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule relation extraction; no decoder"
+   },
+   {
+    "id": "R00691",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Text diffusion; not capsule or genomic"
+   },
+   {
+    "id": "R00692",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule hybrid classifier; no decoder"
+   },
+   {
+    "id": "R00693",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet FPGA acceleration; no decoding"
+   },
+   {
+    "id": "R00694",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule beamformer FPGA; no latent reading"
+   },
+   {
+    "id": "R00695",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE transformer; not capsule or genomic"
+   },
+   {
+    "id": "R00696",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Cloud network routing RL"
+   },
+   {
+    "id": "R00697",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Conversational recommender"
+   },
+   {
+    "id": "R00698",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM routing framework"
+   },
+   {
+    "id": "R00699",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Graph MoE; not capsule or genomic"
+   },
+   {
+    "id": "R00700",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE LLM hardware parallelism"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "B:b014@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00651",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Human mesh recovery, MoE; no capsules or sequences"
+   },
+   {
+    "id": "R00652",
+    "d": "exclude",
+    "code": "E2",
+    "why": "RAG system; not capsule or genomic"
+   },
+   {
+    "id": "R00653",
+    "d": "exclude",
+    "code": "E2",
+    "why": "RAG query routing; not capsule or genomic"
+   },
+   {
+    "id": "R00654",
+    "d": "exclude",
+    "code": "E2",
+    "related": "",
+    "why": "Image dehazing; not capsule or genomic"
+   },
+   {
+    "id": "R00655",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE quantization; not capsule or genomic"
+   },
+   {
+    "id": "R00656",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM agents in routing games"
+   },
+   {
+    "id": "R00657",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Federated learning security"
+   },
+   {
+    "id": "R00658",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule evaluation dataset for vision; no latent decoding"
+   },
+   {
+    "id": "R00659",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Skin disease MoE; not capsule or genomic"
+   },
+   {
+    "id": "R00660",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Visual tracking transformer"
+   },
+   {
+    "id": "R00661",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Medical imaging LLM-CNN; not capsule"
+   },
+   {
+    "id": "R00662",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Table understanding MoE"
+   },
+   {
+    "id": "R00663",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Physics of special relativity"
+   },
+   {
+    "id": "R00664",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Text capsule network, classification only, no decoder"
+   },
+   {
+    "id": "R00665",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM query routing"
+   },
+   {
+    "id": "R00666",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE routing inhibition; not capsule"
+   },
+   {
+    "id": "R00667",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Multi-modal ReID MoE"
+   },
+   {
+    "id": "R00668",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Robotics MoE lifelong learning"
+   },
+   {
+    "id": "R00669",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Speech enhancement slimming"
+   },
+   {
+    "id": "R00670",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Multi-agent LLM framework"
+   },
+   {
+    "id": "R00671",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Edge routing for object detection"
+   },
+   {
+    "id": "R00672",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule hybrid for histology classification, no decoder"
+   },
+   {
+    "id": "R00673",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Recommender ranking model"
+   },
+   {
+    "id": "R00674",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Phase synchrony CNN, not capsules"
+   },
+   {
+    "id": "R00675",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Lane detection"
+   },
+   {
+    "id": "R00676",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Protein capsule classifier, no decoder"
+   },
+   {
+    "id": "R00677",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM multi-agent graphs"
+   },
+   {
+    "id": "R00678",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Amodal segmentation MoE"
+   },
+   {
+    "id": "R00679",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Video LLM MoE"
+   },
+   {
+    "id": "R00680",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Agricultural image transformers"
+   },
+   {
+    "id": "R00681",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE language model PEFT"
+   },
+   {
+    "id": "R00682",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Galaxy image translation including capsule net; no latent reading"
+   },
+   {
+    "id": "R00683",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Survey of continual learning for VLMs"
+   },
+   {
+    "id": "R00684",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LoRA multi-task LLM"
+   },
+   {
+    "id": "R00685",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Image deblurring MoE decoder"
+   },
+   {
+    "id": "R00686",
+    "d": "exclude",
+    "code": "E2",
+    "why": "VLM prompt routing"
+   },
+   {
+    "id": "R00687",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule visual recognition, no decoder"
+   },
+   {
+    "id": "R00688",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum key distribution"
+   },
+   {
+    "id": "R00689",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Neural video compression"
+   },
+   {
+    "id": "R00690",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Text capsule relation extraction, no decoder"
+   },
+   {
+    "id": "R00691",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Text diffusion generation"
+   },
+   {
+    "id": "R00692",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule hybrid histopathology classification, no decoding"
+   },
+   {
+    "id": "R00693",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet FPGA acceleration, no latent reading"
+   },
+   {
+    "id": "R00694",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule beamformer FPGA, no latent reading"
+   },
+   {
+    "id": "R00695",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE long-sequence transformer"
+   },
+   {
+    "id": "R00696",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Cloud network routing RL"
+   },
+   {
+    "id": "R00697",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Conversational recommender"
+   },
+   {
+    "id": "R00698",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM routing framework"
+   },
+   {
+    "id": "R00699",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Graph neural network MoE"
+   },
+   {
+    "id": "R00700",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MoE LLM hardware parallelism"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "A:b002@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00051",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum optics, not capsule or sequence model"
+   },
+   {
+    "id": "R00052",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless network routing"
+   },
+   {
+    "id": "R00053",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless network routing"
+   },
+   {
+    "id": "R00054",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Dynamically-routed networks, not capsules"
+   },
+   {
+    "id": "R00055",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Network traffic routing"
+   },
+   {
+    "id": "R00056",
+    "d": "exclude",
+    "code": "E2",
+    "why": "SDN routing, not capsule"
+   },
+   {
+    "id": "R00057",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule network; no decoder or reconstruction mentioned in abstract"
+   },
+   {
+    "id": "R00058",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Gated residual network, not capsule"
+   },
+   {
+    "id": "R00059",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Reconstruction only as regularization; CIFAR10 accuracy tuning"
+   },
+   {
+    "id": "R00060",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Transit network traffic rules"
+   },
+   {
+    "id": "R00061",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "CapsNet decoder reconstructs images; capsule features read as class, orientation, location"
+   },
+   {
+    "id": "R00062",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule use is accuracy only; no decoder"
+   },
+   {
+    "id": "R00063",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Thesis; RL game capsules"
+   },
+   {
+    "id": "R00064",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Epidemic traffic routing"
+   },
+   {
+    "id": "R00065",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule discriminator in GAN for image generation only"
+   },
+   {
+    "id": "R00066",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Tumor classification; no decoder"
+   },
+   {
+    "id": "R00067",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule explainability without decoder or reconstruction"
+   },
+   {
+    "id": "R00068",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Hyperspectral CNN; CapsNet only a comparator, no decoder"
+   },
+   {
+    "id": "R00069",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless body network protocol"
+   },
+   {
+    "id": "R00070",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "GAN with capsule discriminator, encoder and latent attribute alteration"
+   },
+   {
+    "id": "R00071",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Text classification capsules; no decoder"
+   },
+   {
+    "id": "R00072",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Segmentation capsule network with reconstruction; no reading"
+   },
+   {
+    "id": "R00073",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Search personalization capsule embedding; no decoder"
+   },
+   {
+    "id": "R00074",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Unsupervised capsule reconstruction; equivariance of latent capsules examined"
+   },
+   {
+    "id": "R00075",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Histology classification; no decoder"
+   },
+   {
+    "id": "R00076",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Transfer learning accuracy; no reading of latent"
+   },
+   {
+    "id": "R00077",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Spoken language capsule; no decoder"
+   },
+   {
+    "id": "R00078",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Theoretical capsule framework; no decoder"
+   },
+   {
+    "id": "R00079",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Classification capsule architectures; no decoder"
+   },
+   {
+    "id": "R00080",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Traffic sign classification; no decoder"
+   },
+   {
+    "id": "R00081",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Hypernymy detection; no decoder"
+   },
+   {
+    "id": "R00082",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Face verification; no decoder"
+   },
+   {
+    "id": "R00083",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Localization capsules; no decoder"
+   },
+   {
+    "id": "R00084",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Graph classification capsules; no decoder"
+   },
+   {
+    "id": "R00085",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Segmentation capsules for action detection; no reading"
+   },
+   {
+    "id": "R00086",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Deformable part networks, not capsules"
+   },
+   {
+    "id": "R00087",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Faster routing; no decoder"
+   },
+   {
+    "id": "R00088",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Classification benchmark; no decoder"
+   },
+   {
+    "id": "R00089",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Text aggregation routing; no decoder"
+   },
+   {
+    "id": "R00090",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Mixture of experts, not capsules"
+   },
+   {
+    "id": "R00091",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule GAN image generation only"
+   },
+   {
+    "id": "R00092",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule critic GANs for image synthesis only"
+   },
+   {
+    "id": "R00093",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein-sequence capsule model only"
+   },
+   {
+    "id": "R00094",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Equivariant capsules; no decoder mentioned"
+   },
+   {
+    "id": "R00095",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Reconstruction network used for data augmentation"
+   },
+   {
+    "id": "R00096",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule convolutional decoder compared on reconstruction error; reading unstated"
+   },
+   {
+    "id": "R00097",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic route coordination"
+   },
+   {
+    "id": "R00098",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Blockchain framework"
+   },
+   {
+    "id": "R00099",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Clinical text classification; no decoder"
+   },
+   {
+    "id": "R00100",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Sound event detection; no decoder"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "B:b004@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00151",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet variant, no decoder or latent reading"
+   },
+   {
+    "id": "R00152",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Audio capsule classification, no decoder"
+   },
+   {
+    "id": "R00153",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Blockchain network routing"
+   },
+   {
+    "id": "R00154",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless network routing"
+   },
+   {
+    "id": "R00155",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Routing aggregation in translation, no decoder reading"
+   },
+   {
+    "id": "R00156",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Graph classification capsule net, no decoder"
+   },
+   {
+    "id": "R00157",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Efficient CapsNet architecture, no decoder"
+   },
+   {
+    "id": "R00158",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule prototype synthesis visualizing features; decoder unspecified"
+   },
+   {
+    "id": "R00159",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Ultrasonic classification, no decoder"
+   },
+   {
+    "id": "R00160",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Visual tracking capsules, no decoder"
+   },
+   {
+    "id": "R00161",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Dynamic routing text classification, no decoder"
+   },
+   {
+    "id": "R00162",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Theoretical capsule framework, no decoder"
+   },
+   {
+    "id": "R00163",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule net with reconstruction layers; reading not stated"
+   },
+   {
+    "id": "R00164",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Routing normalization, no decoder"
+   },
+   {
+    "id": "R00165",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Hyperspectral capsule classifier, no decoder"
+   },
+   {
+    "id": "R00166",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule activation regularization, no decoder"
+   },
+   {
+    "id": "R00167",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Mobility routing, not capsule"
+   },
+   {
+    "id": "R00168",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Dynamic pricing, not capsule"
+   },
+   {
+    "id": "R00169",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Attention aggregation routing, no decoder"
+   },
+   {
+    "id": "R00170",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule robustness to biased data, no decoder"
+   },
+   {
+    "id": "R00171",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Geo-localization capsule retrieval, no decoder"
+   },
+   {
+    "id": "R00172",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Fast routing inference, no decoder"
+   },
+   {
+    "id": "R00173",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Recommender capsule routing, no decoder"
+   },
+   {
+    "id": "R00174",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Autoencoder on embeddings for few-shot, no reading"
+   },
+   {
+    "id": "R00175",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Modular routing VQA, not capsule"
+   },
+   {
+    "id": "R00176",
+    "d": "include",
+    "code": "INC",
+    "why": "Capsule decoder used to control instantiation parameters"
+   },
+   {
+    "id": "R00177",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Translation capsule routing, no decoder"
+   },
+   {
+    "id": "R00178",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Crop classification capsule layers, no decoder"
+   },
+   {
+    "id": "R00179",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Self-attention CapsNet classification, no decoder"
+   },
+   {
+    "id": "R00180",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Radio galaxy classification, no decoder"
+   },
+   {
+    "id": "R00181",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Optical network routing"
+   },
+   {
+    "id": "R00182",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Branch routing, not capsule"
+   },
+   {
+    "id": "R00183",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Theoretical routing limitation, no decoder"
+   },
+   {
+    "id": "R00184",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Neural-symbolic capsule de-rendering and rendering; reading unclear"
+   },
+   {
+    "id": "R00185",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule training speed, no decoder"
+   },
+   {
+    "id": "R00186",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule-VAE via variational routing; latent reading unclear"
+   },
+   {
+    "id": "R00187",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Activity classification, no decoder"
+   },
+   {
+    "id": "R00188",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Summarization similarity measure, not capsule network"
+   },
+   {
+    "id": "R00189",
+    "d": "exclude",
+    "code": "E3",
+    "why": "NLP capsule scalability, no decoder"
+   },
+   {
+    "id": "R00190",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule-GP kernels, no decoder"
+   },
+   {
+    "id": "R00191",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Text classification graph capsules, no decoder"
+   },
+   {
+    "id": "R00192",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Adversarial vulnerability evaluation, no decoder"
+   },
+   {
+    "id": "R00193",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Adversarial robustness assessment, no decoder"
+   },
+   {
+    "id": "R00194",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Representation quality via zero-shot, no decoder"
+   },
+   {
+    "id": "R00195",
+    "d": "include",
+    "code": "INC",
+    "why": "Capsule autoencoder reconstructing; capsule presences read for class"
+   },
+   {
+    "id": "R00196",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Collider capsule classification, no decoder"
+   },
+   {
+    "id": "R00197",
+    "d": "exclude",
+    "code": "E3",
+    "why": "EM routing implementation pitfalls, no decoder"
+   },
+   {
+    "id": "R00198",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Recommendation capsules, no decoder"
+   },
+   {
+    "id": "R00199",
+    "d": "include",
+    "code": "INC",
+    "why": "Perturbing output capsule elements, decoder shows variations"
+   },
+   {
+    "id": "R00200",
+    "d": "include",
+    "code": "INC",
+    "why": "Class-conditional capsule reconstructions used to diagnose adversarial images"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "A:b004@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00151",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet variant, no decoder or reconstruction"
+   },
+   {
+    "id": "R00152",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Audio capsule classifier, no decoder"
+   },
+   {
+    "id": "R00153",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Offchain payment network routing"
+   },
+   {
+    "id": "R00154",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless network routing"
+   },
+   {
+    "id": "R00155",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Routing-by-agreement layer aggregation in NMT, no decoding reading"
+   },
+   {
+    "id": "R00156",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Graph capsule classifier, no decoder"
+   },
+   {
+    "id": "R00157",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Efficiency-focused CapsNet, no decoder"
+   },
+   {
+    "id": "R00158",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule prototypes synthesized, visualized as deformations; decoder unclear"
+   },
+   {
+    "id": "R00159",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Ultrasonic capsule classifier, no decoder"
+   },
+   {
+    "id": "R00160",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule visual tracking, no decoder"
+   },
+   {
+    "id": "R00161",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Dynamic routing text classification, no decoder"
+   },
+   {
+    "id": "R00162",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule formalism framework, no decoding"
+   },
+   {
+    "id": "R00163",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule net with reconstruction layers; reading not stated"
+   },
+   {
+    "id": "R00164",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Routing normalization, accuracy only"
+   },
+   {
+    "id": "R00165",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Hyperspectral capsule classifier, no decoder"
+   },
+   {
+    "id": "R00166",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule activation regularization, no decoder"
+   },
+   {
+    "id": "R00167",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Shared mobility routing"
+   },
+   {
+    "id": "R00168",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Dynamic pricing, not a model of interest"
+   },
+   {
+    "id": "R00169",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Routing aggregation for attention, no decoder reading"
+   },
+   {
+    "id": "R00170",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule robustness to biased data, no decoder"
+   },
+   {
+    "id": "R00171",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule geo-localization, no decoder"
+   },
+   {
+    "id": "R00172",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Fast routing inference, no decoder"
+   },
+   {
+    "id": "R00173",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule routing recommender, no decoder"
+   },
+   {
+    "id": "R00174",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule embeddings with autoencoder; reading not stated"
+   },
+   {
+    "id": "R00175",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Modular routing VQA, not capsules"
+   },
+   {
+    "id": "R00176",
+    "d": "include",
+    "code": "INC",
+    "why": "DeepCaps decoder identifies and controls attributes in instantiation parameters"
+   },
+   {
+    "id": "R00177",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule routing in NMT, no latent decoding reading"
+   },
+   {
+    "id": "R00178",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule crop classification, no decoder"
+   },
+   {
+    "id": "R00179",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Self-attention CapsNet classification only"
+   },
+   {
+    "id": "R00180",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule vs CNN galaxy classification, no decoder"
+   },
+   {
+    "id": "R00181",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Optical network path protection"
+   },
+   {
+    "id": "R00182",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Instance-aware branch routing, not capsules"
+   },
+   {
+    "id": "R00183",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Theoretical routing limitation, no decoder"
+   },
+   {
+    "id": "R00184",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsules de-render and render scenes; reading unclear"
+   },
+   {
+    "id": "R00185",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Training speed optimization, no decoder"
+   },
+   {
+    "id": "R00186",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule-VAE mentioned; reading of latent not stated"
+   },
+   {
+    "id": "R00187",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Activity classification, no decoder"
+   },
+   {
+    "id": "R00188",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Summarization similarity measure, not a capsule network"
+   },
+   {
+    "id": "R00189",
+    "d": "exclude",
+    "code": "E3",
+    "why": "NLP capsule scalability, no decoder"
+   },
+   {
+    "id": "R00190",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule-GP kernels, no decoder"
+   },
+   {
+    "id": "R00191",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Text classification capsules, no decoder"
+   },
+   {
+    "id": "R00192",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Adversarial vulnerability evaluation, no decoder"
+   },
+   {
+    "id": "R00193",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Adversarial assessment method, no decoder"
+   },
+   {
+    "id": "R00194",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Representation quality via zero-shot, no decoder"
+   },
+   {
+    "id": "R00195",
+    "d": "include",
+    "code": "INC",
+    "why": "Capsule autoencoder reconstructs image; capsule presences read as informative"
+   },
+   {
+    "id": "R00196",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule jet classification, no decoder"
+   },
+   {
+    "id": "R00197",
+    "d": "exclude",
+    "code": "E3",
+    "why": "EM routing implementation pitfalls, no decoder"
+   },
+   {
+    "id": "R00198",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule recommender, no decoder"
+   },
+   {
+    "id": "R00199",
+    "d": "include",
+    "code": "INC",
+    "why": "Perturbing output capsule elements, decoder shows global variations"
+   },
+   {
+    "id": "R00200",
+    "d": "include",
+    "code": "INC",
+    "why": "CapsNet class-conditional reconstructions used to diagnose adversarial images"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "B:b002@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00051",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum optical computing"
+   },
+   {
+    "id": "R00052",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless body network routing"
+   },
+   {
+    "id": "R00053",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless network routing"
+   },
+   {
+    "id": "R00054",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Dynamically routed CNNs, not capsules or genomics"
+   },
+   {
+    "id": "R00055",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Overlay network routing"
+   },
+   {
+    "id": "R00056",
+    "d": "exclude",
+    "code": "E2",
+    "why": "SDN routing"
+   },
+   {
+    "id": "R00057",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet; no decoder or latent reading in abstract"
+   },
+   {
+    "id": "R00058",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Gated residual network, no capsules"
+   },
+   {
+    "id": "R00059",
+    "d": "exclude",
+    "code": "E4",
+    "why": "CapsNet on CIFAR10; reconstruction only as regularization"
+   },
+   {
+    "id": "R00060",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Transit network traffic rules"
+   },
+   {
+    "id": "R00061",
+    "d": "include",
+    "code": "INC",
+    "why": "CapsNet capsule features decoded to images; features read for semantics"
+   },
+   {
+    "id": "R00062",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Invariant conv networks; capsules only as application, no decoder"
+   },
+   {
+    "id": "R00063",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Thesis on CapsNet reinforcement learning"
+   },
+   {
+    "id": "R00064",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Epidemic spreading routing"
+   },
+   {
+    "id": "R00065",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule discriminator GAN for image generation only"
+   },
+   {
+    "id": "R00066",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule tumor classification, no decoder"
+   },
+   {
+    "id": "R00067",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet explainability without decoder"
+   },
+   {
+    "id": "R00068",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Hyperspectral CNN classification, no decoder"
+   },
+   {
+    "id": "R00069",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless network MAC and routing"
+   },
+   {
+    "id": "R00070",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "GAN with encoder and capsule discriminator; latent attribute alteration, unclear reading"
+   },
+   {
+    "id": "R00071",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule text classification, no decoder"
+   },
+   {
+    "id": "R00072",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule segmentation; reconstruction for segmentation only"
+   },
+   {
+    "id": "R00073",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule search personalization, no decoder"
+   },
+   {
+    "id": "R00074",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Unsupervised latent capsules with reconstruction; equivariance examined, reading unclear"
+   },
+   {
+    "id": "R00075",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule histology classification, no decoder"
+   },
+   {
+    "id": "R00076",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule transfer learning, no latent reading"
+   },
+   {
+    "id": "R00077",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule spoken language, no decoder"
+   },
+   {
+    "id": "R00078",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Theoretical capsule framework, no decoder"
+   },
+   {
+    "id": "R00079",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule architecture accuracy only"
+   },
+   {
+    "id": "R00080",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule traffic sign classification only"
+   },
+   {
+    "id": "R00081",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Bi-GRU-CapsNet hypernymy, no decoder"
+   },
+   {
+    "id": "R00082",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Siamese capsules face verification, no decoder"
+   },
+   {
+    "id": "R00083",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule localization, no decoder"
+   },
+   {
+    "id": "R00084",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Graph capsule classification, no decoder"
+   },
+   {
+    "id": "R00085",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Video capsule action detection, no latent decoding"
+   },
+   {
+    "id": "R00086",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Deformable part networks, not capsules"
+   },
+   {
+    "id": "R00087",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule routing efficiency, no decoder"
+   },
+   {
+    "id": "R00088",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet classification comparison only"
+   },
+   {
+    "id": "R00089",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Routing aggregation for text, no decoder"
+   },
+   {
+    "id": "R00090",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Mixture of experts CNN, no capsules"
+   },
+   {
+    "id": "R00091",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule GAN image generation only"
+   },
+   {
+    "id": "R00092",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule critic GAN for image synthesis only"
+   },
+   {
+    "id": "R00093",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein turn prediction, not nucleotide sequence"
+   },
+   {
+    "id": "R00094",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Equivariant capsule theory, no decoder"
+   },
+   {
+    "id": "R00095",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Reconstruction network used for data augmentation"
+   },
+   {
+    "id": "R00096",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "CapsNet with convolutional decoder; reading of reconstruction not stated"
+   },
+   {
+    "id": "R00097",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic route coordination"
+   },
+   {
+    "id": "R00098",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Blockchain framework"
+   },
+   {
+    "id": "R00099",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Recurrent capsule clinical text, no decoder"
+   },
+   {
+    "id": "R00100",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule sound event detection, no decoder"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "A:b008@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00351",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Reconstruction loss only as regularizer; robustness ablation"
+   },
+   {
+    "id": "R00352",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule S2I decoder is intent decoding, no latent reconstruction"
+   },
+   {
+    "id": "R00353",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule convolution acceleration, no decoder"
+   },
+   {
+    "id": "R00354",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule object detection, no decoder"
+   },
+   {
+    "id": "R00355",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule layers for text classification, no decoder"
+   },
+   {
+    "id": "R00356",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule layers for lexical complexity, no decoder"
+   },
+   {
+    "id": "R00357",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Deep capsule training, no decoder"
+   },
+   {
+    "id": "R00358",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Variational capsule for open set recognition, no decoder reading"
+   },
+   {
+    "id": "R00359",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule segmentation in federated learning, no latent decoding"
+   },
+   {
+    "id": "R00360",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule hyperspectral classification, no decoder"
+   },
+   {
+    "id": "R00361",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule autoencoder with decoder compositing output interpretably"
+   },
+   {
+    "id": "R00362",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum physics, not capsule or sequence model"
+   },
+   {
+    "id": "R00363",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic routing, not capsule network"
+   },
+   {
+    "id": "R00364",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Mixture of experts speech model, not capsule"
+   },
+   {
+    "id": "R00365",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Convolutional capsule autoencoder; unclear if embeddings read via decoder"
+   },
+   {
+    "id": "R00366",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Optical network routing"
+   },
+   {
+    "id": "R00367",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule tweet classification, no decoder"
+   },
+   {
+    "id": "R00368",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule CT classification, no decoder"
+   },
+   {
+    "id": "R00369",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule SAR change detection, no decoder"
+   },
+   {
+    "id": "R00370",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule intent decoding for speech, no latent reconstruction"
+   },
+   {
+    "id": "R00371",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Graph routing capsules for text classification"
+   },
+   {
+    "id": "R00372",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule colourisation generation, no interpretive reading"
+   },
+   {
+    "id": "R00373",
+    "d": "exclude",
+    "code": "E2",
+    "why": "BGP blockchain security"
+   },
+   {
+    "id": "R00374",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule disease classification, no decoder"
+   },
+   {
+    "id": "R00375",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule cell classification, no decoder"
+   },
+   {
+    "id": "R00376",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule hate speech detection, no decoder"
+   },
+   {
+    "id": "R00377",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Expository tutorial on deep learning theory"
+   },
+   {
+    "id": "R00378",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule image classification, no decoder"
+   },
+   {
+    "id": "R00379",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Graph capsule multimodal sentiment, no decoder"
+   },
+   {
+    "id": "R00380",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule autoencoder pose estimation; decoder reading not stated"
+   },
+   {
+    "id": "R00381",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule COVID X-ray classification, no decoder"
+   },
+   {
+    "id": "R00382",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule text classification, no decoder"
+   },
+   {
+    "id": "R00383",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Reinforcement learning traffic routing"
+   },
+   {
+    "id": "R00384",
+    "d": "include",
+    "code": "INC",
+    "why": "Capsule channels reconstruct object; rotation of channels read via reconstruction"
+   },
+   {
+    "id": "R00385",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet attack robustness, no decoder"
+   },
+   {
+    "id": "R00386",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Motion capsule autoencoder with templates; reading unstated"
+   },
+   {
+    "id": "R00387",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Software defined radio"
+   },
+   {
+    "id": "R00388",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Quantized CapsNet on microcontrollers, no decoder"
+   },
+   {
+    "id": "R00389",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule encoder-decoder reconstructs objects; reading not clear"
+   },
+   {
+    "id": "R00390",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Cascade prediction GCN, not capsule network"
+   },
+   {
+    "id": "R00391",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule graph classification, no decoder"
+   },
+   {
+    "id": "R00392",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic routing games"
+   },
+   {
+    "id": "R00393",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Reinforcement learning traffic routing"
+   },
+   {
+    "id": "R00394",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Network function placement RL"
+   },
+   {
+    "id": "R00395",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Spiking capsule routing, no decoder"
+   },
+   {
+    "id": "R00396",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Taxi route optimization RL"
+   },
+   {
+    "id": "R00397",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Lie group convolutions without capsules, no decoder"
+   },
+   {
+    "id": "R00398",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Binarized capsule FC layers, no decoder"
+   },
+   {
+    "id": "R00399",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Road network routing algorithm"
+   },
+   {
+    "id": "R00400",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Mixture of experts speech model, not capsule"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "B:b008@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00351",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "CapsNet reconstruction loss and semantic representation study; reading unclear"
+   },
+   {
+    "id": "R00352",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule decoder for intents, no latent-to-input decoding"
+   },
+   {
+    "id": "R00353",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule convolution acceleration, no decoder"
+   },
+   {
+    "id": "R00354",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule object detection, no latent decoding"
+   },
+   {
+    "id": "R00355",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule layers for humor classification, no decoder"
+   },
+   {
+    "id": "R00356",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule layers for lexical complexity, no decoder"
+   },
+   {
+    "id": "R00357",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Deep capsule training with residuals, no decoder"
+   },
+   {
+    "id": "R00358",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Variational capsule network; decoder reading not stated"
+   },
+   {
+    "id": "R00359",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule segmentation in federated learning, no latent decoding"
+   },
+   {
+    "id": "R00360",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule hyperspectral classification, no decoder"
+   },
+   {
+    "id": "R00361",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule autoencoder with interpretable part decoder"
+   },
+   {
+    "id": "R00362",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum physics, not capsule or sequence model"
+   },
+   {
+    "id": "R00363",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic routing, not capsule or sequence model"
+   },
+   {
+    "id": "R00364",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Mixture of experts speech model, no capsules"
+   },
+   {
+    "id": "R00365",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Convolutional capsule autoencoder; decoder use unspecified"
+   },
+   {
+    "id": "R00366",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Optical network routing algorithm"
+   },
+   {
+    "id": "R00367",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule tweet classification, no decoder"
+   },
+   {
+    "id": "R00368",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule CT classification, no decoder"
+   },
+   {
+    "id": "R00369",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule SAR change detection, no decoder"
+   },
+   {
+    "id": "R00370",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule intent decoding, not latent reconstruction"
+   },
+   {
+    "id": "R00371",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Graph routing capsules for text classification, no decoder"
+   },
+   {
+    "id": "R00372",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule colourisation generation, no representation reading"
+   },
+   {
+    "id": "R00373",
+    "d": "exclude",
+    "code": "E2",
+    "why": "BGP blockchain security"
+   },
+   {
+    "id": "R00374",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule hyperspectral disease detection, no decoder"
+   },
+   {
+    "id": "R00375",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Parallel capsule classification, no decoder"
+   },
+   {
+    "id": "R00376",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule hate speech classification, no decoder"
+   },
+   {
+    "id": "R00377",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Expository tutorial on deep learning theory"
+   },
+   {
+    "id": "R00378",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule image classification, no decoder"
+   },
+   {
+    "id": "R00379",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Graph capsule sentiment model, no decoder"
+   },
+   {
+    "id": "R00380",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule autoencoder pose estimation; decoder reading not stated"
+   },
+   {
+    "id": "R00381",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule COVID X-ray classification, no decoder"
+   },
+   {
+    "id": "R00382",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule text classification, no decoder"
+   },
+   {
+    "id": "R00383",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic reinforcement learning"
+   },
+   {
+    "id": "R00384",
+    "d": "include",
+    "code": "INC",
+    "why": "Capsule routing; reconstruction from rotated capsule channels read"
+   },
+   {
+    "id": "R00385",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule security analysis, no decoder"
+   },
+   {
+    "id": "R00386",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Motion capsule autoencoder with templates; reading unclear"
+   },
+   {
+    "id": "R00387",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Software defined radio"
+   },
+   {
+    "id": "R00388",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Quantized CapsNet on microcontrollers, no decoder"
+   },
+   {
+    "id": "R00389",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Capsule encoder-decoder reconstructing objects; reading unclear"
+   },
+   {
+    "id": "R00390",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Cascade prediction, no latent decoding"
+   },
+   {
+    "id": "R00391",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule GNN classification, no decoder"
+   },
+   {
+    "id": "R00392",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic routing games"
+   },
+   {
+    "id": "R00393",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic reinforcement learning"
+   },
+   {
+    "id": "R00394",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Network function virtualization DRL"
+   },
+   {
+    "id": "R00395",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Spiking capsule network, no decoder"
+   },
+   {
+    "id": "R00396",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Taxi route optimization"
+   },
+   {
+    "id": "R00397",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Lie group convolutions without capsules"
+   },
+   {
+    "id": "R00398",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Binarized capsule FC layers, no decoder"
+   },
+   {
+    "id": "R00399",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Road network routing"
+   },
+   {
+    "id": "R00400",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Mixture of experts speech model, no capsules"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "ADJ:b004@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00174",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule speaker recognition; autoencoder only learns embeddings, no latent reading or decoding to input"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "A:b022@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R01051",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Phylogenetic mathematics, no neural sequence model"
+   },
+   {
+    "id": "R01052",
+    "d": "exclude",
+    "code": "E2",
+    "why": "RNA-seq annotation, no neural model"
+   },
+   {
+    "id": "R01053",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Biometric authentication information theory"
+   },
+   {
+    "id": "R01054",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Epidemiological genomics, no neural model"
+   },
+   {
+    "id": "R01055",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Mathematical gene-regulation model, not neural"
+   },
+   {
+    "id": "R01056",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Review of phylogenetic methods"
+   },
+   {
+    "id": "R01057",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Bayesian multinomial statistics, not neural sequence model"
+   },
+   {
+    "id": "R01058",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Statistical regression, not neural model"
+   },
+   {
+    "id": "R01059",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA storage coding, no neural model"
+   },
+   {
+    "id": "R01060",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA storage coding theory"
+   },
+   {
+    "id": "R01061",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Set covering machines, not neural"
+   },
+   {
+    "id": "R01062",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Information-theoretic nanopore channel model"
+   },
+   {
+    "id": "R01063",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq expression VAE, no sequence input"
+   },
+   {
+    "id": "R01064",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq expression VAE, no sequence input"
+   },
+   {
+    "id": "R01065",
+    "d": "exclude",
+    "code": "E4",
+    "why": "WGAN training method, generation only"
+   },
+   {
+    "id": "R01066",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "DNA GAN plus activation maximization; latent reading unclear"
+   },
+   {
+    "id": "R01067",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Statistical mechanical models, not neural"
+   },
+   {
+    "id": "R01068",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell manifold alignment, no sequence"
+   },
+   {
+    "id": "R01069",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Population genetics inference network, no decoder"
+   },
+   {
+    "id": "R01070",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN gene generation and optimization only"
+   },
+   {
+    "id": "R01071",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Generic VAE, scRNA-seq expression"
+   },
+   {
+    "id": "R01072",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein sequence VAE"
+   },
+   {
+    "id": "R01073",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Antibody colloid physics"
+   },
+   {
+    "id": "R01074",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Kmer RNN embedding, no decoder or reconstruction"
+   },
+   {
+    "id": "R01075",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Generative design sampling, no latent reading"
+   },
+   {
+    "id": "R01076",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Markov decoding algorithms, not neural"
+   },
+   {
+    "id": "R01077",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Weighted transducer algebra"
+   },
+   {
+    "id": "R01078",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq tree model, no sequence"
+   },
+   {
+    "id": "R01079",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Glucose prediction"
+   },
+   {
+    "id": "R01080",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Gene expression autoencoder, no sequence"
+   },
+   {
+    "id": "R01081",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Medical data anonymization GAN"
+   },
+   {
+    "id": "R01082",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Porous media flow"
+   },
+   {
+    "id": "R01083",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Spatial transcriptomics expression model"
+   },
+   {
+    "id": "R01084",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Generative likelihood for OOD detection, no latent reading"
+   },
+   {
+    "id": "R01085",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "DNA seq2seq autoencoder latent evaluated; reading of latent unclear"
+   },
+   {
+    "id": "R01086",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq count model"
+   },
+   {
+    "id": "R01087",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic scene images"
+   },
+   {
+    "id": "R01088",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell expression VAE, no sequence"
+   },
+   {
+    "id": "R01089",
+    "d": "exclude",
+    "code": "E4",
+    "why": "VAE-GAN genome generation for training data only"
+   },
+   {
+    "id": "R01090",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Generic AEVB decision theory, scRNA-seq"
+   },
+   {
+    "id": "R01091",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Coding theory compression"
+   },
+   {
+    "id": "R01092",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Literature mining platform"
+   },
+   {
+    "id": "R01093",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Base-caller hardware acceleration, no latent decoding"
+   },
+   {
+    "id": "R01094",
+    "d": "exclude",
+    "code": "E2",
+    "why": "3D molecule generation, not sequence"
+   },
+   {
+    "id": "R01095",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA storage coding, not neural"
+   },
+   {
+    "id": "R01096",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Encoder-decoder used for ancestry segmentation only"
+   },
+   {
+    "id": "R01097",
+    "d": "exclude",
+    "code": "E2",
+    "why": "mFISH coding theory"
+   },
+   {
+    "id": "R01098",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Natural language lemmatization"
+   },
+   {
+    "id": "R01099",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq visualization autoencoder"
+   },
+   {
+    "id": "R01100",
+    "d": "exclude",
+    "code": "E2",
+    "why": "RNA-seq expression latent variable model, no sequence"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "ADJ:b008@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R00351",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "CapsNet reconstruction loss; 'semantic representation' ablation may read capsules via decoder"
+   },
+   {
+    "id": "R00358",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Variational capsule network with VAE framework; decoder reading of capsule features not stated"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "B:b022@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R01051",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Phylogenetic theory, no neural model"
+   },
+   {
+    "id": "R01052",
+    "d": "exclude",
+    "code": "E2",
+    "why": "RNA-seq annotation, no neural model"
+   },
+   {
+    "id": "R01053",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Biometric authentication information theory"
+   },
+   {
+    "id": "R01054",
+    "d": "exclude",
+    "code": "E2",
+    "why": "E. coli genomic epidemiology, no neural model"
+   },
+   {
+    "id": "R01055",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Biochemical oscillator model, no neural sequence model"
+   },
+   {
+    "id": "R01056",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Review of phylogenetic methods"
+   },
+   {
+    "id": "R01057",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Bayesian multinomial inference, not a neural sequence model"
+   },
+   {
+    "id": "R01058",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Statistical regression method, no sequence model"
+   },
+   {
+    "id": "R01059",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA storage coding scheme"
+   },
+   {
+    "id": "R01060",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA storage coding combinatorics"
+   },
+   {
+    "id": "R01061",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Set covering machines, not neural latent model"
+   },
+   {
+    "id": "R01062",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Information-theoretic nanopore channel model"
+   },
+   {
+    "id": "R01063",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA expression matrices, no sequence input"
+   },
+   {
+    "id": "R01064",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA expression matrices, no sequence input"
+   },
+   {
+    "id": "R01065",
+    "d": "exclude",
+    "code": "E4",
+    "why": "WGAN training optimization; generation only, no latent reading"
+   },
+   {
+    "id": "R01066",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "DNA GAN and activation maximization design; latent reading unclear"
+   },
+   {
+    "id": "R01067",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Statistical mechanical models of CRP"
+   },
+   {
+    "id": "R01068",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell manifold alignment, no sequence"
+   },
+   {
+    "id": "R01069",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Population genetic inference, not sequence latent model"
+   },
+   {
+    "id": "R01070",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN gene generation for design, no latent reading"
+   },
+   {
+    "id": "R01071",
+    "d": "exclude",
+    "code": "E2",
+    "why": "VAE on scRNA expression, no sequence"
+   },
+   {
+    "id": "R01072",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein sequence VAE only"
+   },
+   {
+    "id": "R01073",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Antibody colloid physics"
+   },
+   {
+    "id": "R01074",
+    "d": "exclude",
+    "code": "E3",
+    "why": "RNN k-mer embedding predicts abundance, no decoder"
+   },
+   {
+    "id": "R01075",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Generative models for input design, no latent reading"
+   },
+   {
+    "id": "R01076",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Markov decoding algorithms, not neural latent model"
+   },
+   {
+    "id": "R01077",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Tropical algebra of transducers"
+   },
+   {
+    "id": "R01078",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq tree model, no sequence"
+   },
+   {
+    "id": "R01079",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Glucose prediction"
+   },
+   {
+    "id": "R01080",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Expression-based cancer classification, no sequence"
+   },
+   {
+    "id": "R01081",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Medical data anonymization GAN"
+   },
+   {
+    "id": "R01082",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Porous media flow"
+   },
+   {
+    "id": "R01083",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Expression imputation, no sequence"
+   },
+   {
+    "id": "R01084",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Genomic generative OOD likelihood, no latent reading"
+   },
+   {
+    "id": "R01085",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "DNA seq2seq autoencoder latent evaluated; reading of latent unclear"
+   },
+   {
+    "id": "R01086",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq count model, no sequence"
+   },
+   {
+    "id": "R01087",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Traffic scene images"
+   },
+   {
+    "id": "R01088",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell expression VAE, no sequence"
+   },
+   {
+    "id": "R01089",
+    "d": "exclude",
+    "code": "E4",
+    "why": "VAE-GAN genomic sequence generation for training data only"
+   },
+   {
+    "id": "R01090",
+    "d": "exclude",
+    "code": "E2",
+    "why": "AEVB decision theory, scRNA expression"
+   },
+   {
+    "id": "R01091",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Compression coding theory"
+   },
+   {
+    "id": "R01092",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Literature mining and expression profiling"
+   },
+   {
+    "id": "R01093",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Base-caller hardware acceleration, no latent decoding"
+   },
+   {
+    "id": "R01094",
+    "d": "exclude",
+    "code": "E2",
+    "why": "3D molecular generation, not nucleotide sequence"
+   },
+   {
+    "id": "R01095",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA storage error-correcting codes"
+   },
+   {
+    "id": "R01096",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Encoder-decoder used for ancestry segmentation only"
+   },
+   {
+    "id": "R01097",
+    "d": "exclude",
+    "code": "E2",
+    "why": "mFISH coding theory"
+   },
+   {
+    "id": "R01098",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Natural language lemmatization"
+   },
+   {
+    "id": "R01099",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq autoencoder, no sequence"
+   },
+   {
+    "id": "R01100",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Expression count latent variable model, no sequence"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "A:b027@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R01301",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA storage channel coding, not a neural sequence model"
+   },
+   {
+    "id": "R01302",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MRI images, not capsule or sequence model"
+   },
+   {
+    "id": "R01303",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Spatial transcriptomics expression, no sequence input"
+   },
+   {
+    "id": "R01304",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein antibody binding site model"
+   },
+   {
+    "id": "R01305",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Coral images and point clouds"
+   },
+   {
+    "id": "R01306",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Stock price quantum GAN"
+   },
+   {
+    "id": "R01307",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Human mobility prediction"
+   },
+   {
+    "id": "R01308",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein-fragment drug design"
+   },
+   {
+    "id": "R01309",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "DNA sequence VAE with property-organized latent space and decoder; reading unclear"
+   },
+   {
+    "id": "R01310",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Time series forecasting"
+   },
+   {
+    "id": "R01311",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Information-theoretic sequencing channel converse"
+   },
+   {
+    "id": "R01312",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Mask pretraining theory; no latent reading"
+   },
+   {
+    "id": "R01313",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Multimodal language understanding"
+   },
+   {
+    "id": "R01314",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Manifold alignment, Alzheimer's multimodal data"
+   },
+   {
+    "id": "R01315",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Video coding"
+   },
+   {
+    "id": "R01316",
+    "d": "exclude",
+    "code": "E3",
+    "why": "DNA embeddings for binning, no decoder"
+   },
+   {
+    "id": "R01317",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein binder design"
+   },
+   {
+    "id": "R01318",
+    "d": "exclude",
+    "code": "E3",
+    "why": "DNA LM benchmarking, no latent decoding"
+   },
+   {
+    "id": "R01319",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq expression simulation, no sequence"
+   },
+   {
+    "id": "R01320",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq perturbation, no sequence input"
+   },
+   {
+    "id": "R01321",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Battery capacity prediction"
+   },
+   {
+    "id": "R01322",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq expression matrices, no sequence"
+   },
+   {
+    "id": "R01323",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Antibody structure/protein models"
+   },
+   {
+    "id": "R01324",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Comparative genomics of tDNA, no neural model"
+   },
+   {
+    "id": "R01325",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Time series forecasting"
+   },
+   {
+    "id": "R01326",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq expression embeddings, no sequence"
+   },
+   {
+    "id": "R01327",
+    "d": "exclude",
+    "code": "E4",
+    "why": "DNA model reconstruction only as pretraining task"
+   },
+   {
+    "id": "R01328",
+    "d": "exclude",
+    "code": "E2",
+    "why": "CTR prediction"
+   },
+   {
+    "id": "R01329",
+    "d": "exclude",
+    "code": "E3",
+    "why": "DNA LLM context compression, no latent reading"
+   },
+   {
+    "id": "R01330",
+    "d": "exclude",
+    "code": "E2",
+    "why": "EV charging forecasting"
+   },
+   {
+    "id": "R01331",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Text diffusion language models"
+   },
+   {
+    "id": "R01332",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq expression foundation model"
+   },
+   {
+    "id": "R01333",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "VQ-VAE on viral sequences, claims interpretable codebook; reading unclear"
+   },
+   {
+    "id": "R01334",
+    "d": "exclude",
+    "code": "E4",
+    "why": "RNA design encoder-decoder, generation only"
+   },
+   {
+    "id": "R01335",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Diffusion language model RL"
+   },
+   {
+    "id": "R01336",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Engineering geometry generation"
+   },
+   {
+    "id": "R01337",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Game rating systems"
+   },
+   {
+    "id": "R01338",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Drug generation from bulk expression"
+   },
+   {
+    "id": "R01339",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Perturb-seq causal discovery, no sequence"
+   },
+   {
+    "id": "R01340",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Peptide protein design"
+   },
+   {
+    "id": "R01341",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Cyberattack prediction"
+   },
+   {
+    "id": "R01342",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Expression factor models, no sequence"
+   },
+   {
+    "id": "R01343",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell expression perturbation, no sequence"
+   },
+   {
+    "id": "R01344",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Diffusion LLM black-box optimization, no latent reading"
+   },
+   {
+    "id": "R01345",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA data storage encoding scheme"
+   },
+   {
+    "id": "R01346",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum genome assembly"
+   },
+   {
+    "id": "R01347",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Flow matching generation, no interpretive reading"
+   },
+   {
+    "id": "R01348",
+    "d": "exclude",
+    "code": "E2",
+    "why": "360-degree video saliency"
+   },
+   {
+    "id": "R01349",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Promoter generative flow maps, design only"
+   },
+   {
+    "id": "R01350",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Sequence-conditioned perturbation model, no latent decoding"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "A:b040@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R01943",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier on CT, no decoder"
+   },
+   {
+    "id": "R01944",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet feature extractor for detection, no decoder"
+   },
+   {
+    "id": "R01945",
+    "d": "exclude",
+    "code": "E4",
+    "why": "VAE only denoises embeddings in sentiment model"
+   },
+   {
+    "id": "R01946",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Overview of satellite routing"
+   },
+   {
+    "id": "R01947",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet feature extraction for CT classification"
+   },
+   {
+    "id": "R01948",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule GAN for MR image augmentation, no latent reading"
+   },
+   {
+    "id": "R01949",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet features for glaucoma, no decoder"
+   },
+   {
+    "id": "R01950",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier for COVID imaging, no decoder"
+   },
+   {
+    "id": "R01951",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule network embedding, no decoder reading"
+   },
+   {
+    "id": "R01952",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN used for data augmentation in recommendation"
+   },
+   {
+    "id": "R01953",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Siamese capsule intrusion detection, no decoder"
+   },
+   {
+    "id": "R01954",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Reinforcement learning logistics, no capsules or sequences"
+   },
+   {
+    "id": "R01955",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier for chest X-ray, no decoder"
+   },
+   {
+    "id": "R01956",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Video rain removal, not capsule network nor genomic"
+   },
+   {
+    "id": "R01957",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet feature extraction for histopathology grading"
+   },
+   {
+    "id": "R01958",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Literature review of AI network management"
+   },
+   {
+    "id": "R01959",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule attention for vision-language, no decoder"
+   },
+   {
+    "id": "R01960",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule network for cyclone intensity, no decoder"
+   },
+   {
+    "id": "R01961",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet features plus autoencoder for sign recognition"
+   },
+   {
+    "id": "R01962",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless sensor network routing"
+   },
+   {
+    "id": "R01963",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Stain capsule module, no latent decoding reading"
+   },
+   {
+    "id": "R01964",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Waste collection routing"
+   },
+   {
+    "id": "R01965",
+    "d": "exclude",
+    "code": "E2",
+    "why": "RGBT tracking router, not capsules"
+   },
+   {
+    "id": "R01966",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Survey of mixture of experts"
+   },
+   {
+    "id": "R01967",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Protein capsule classifier, no decoder"
+   },
+   {
+    "id": "R01968",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM diagnosis comparison"
+   },
+   {
+    "id": "R01969",
+    "d": "exclude",
+    "code": "E2",
+    "why": "I2P network resilience"
+   },
+   {
+    "id": "R01970",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Neuroscience MEG oscillations"
+   },
+   {
+    "id": "R01971",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule-inspired routing for hyperspectral classification, no decoder"
+   },
+   {
+    "id": "R01972",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Bacterial capsule microbiology"
+   },
+   {
+    "id": "R01973",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Protein ubiquitination capsule classifier, no decoder"
+   },
+   {
+    "id": "R01974",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet EEG classifier, no decoder"
+   },
+   {
+    "id": "R01975",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM token routing efficiency"
+   },
+   {
+    "id": "R01976",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule graph routing for text classification, no decoder"
+   },
+   {
+    "id": "R01977",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier brain tumor, no decoder"
+   },
+   {
+    "id": "R01978",
+    "d": "exclude",
+    "code": "E2",
+    "why": "IoT API management"
+   },
+   {
+    "id": "R01979",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet dental radiograph classification, no decoder"
+   },
+   {
+    "id": "R01980",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Gastroschisis cohort study, CAPSNet is a clinical network"
+   },
+   {
+    "id": "R01981",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless sensor routing"
+   },
+   {
+    "id": "R01982",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule attention object detection, no decoder"
+   },
+   {
+    "id": "R01983",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Financial network data management"
+   },
+   {
+    "id": "R01984",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet features for weather detection, LIME only"
+   },
+   {
+    "id": "R01985",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Silk fibroin microcapsules"
+   },
+   {
+    "id": "R01986",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier brain tumor, no decoder"
+   },
+   {
+    "id": "R01987",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule intrusion detection, no decoder"
+   },
+   {
+    "id": "R01988",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule network for sentiment, no decoder"
+   },
+   {
+    "id": "R01989",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wi-Fi network optimization"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "B:b027@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R01301",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA storage channel coding, not a neural sequence model"
+   },
+   {
+    "id": "R01302",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MRI images, not sequence model"
+   },
+   {
+    "id": "R01303",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Spatial transcriptomics expression, no sequence input"
+   },
+   {
+    "id": "R01304",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Antibody protein binding sites, not capsule or DNA/RNA"
+   },
+   {
+    "id": "R01305",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Coral images and point clouds"
+   },
+   {
+    "id": "R01306",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Stock price quantum GAN"
+   },
+   {
+    "id": "R01307",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Human mobility prediction"
+   },
+   {
+    "id": "R01308",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein-fragment drug design, not nucleotide"
+   },
+   {
+    "id": "R01309",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "DNA sequence VAE with property-organized latent space and decoder; reading unclear"
+   },
+   {
+    "id": "R01310",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Time series forecasting"
+   },
+   {
+    "id": "R01311",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Information-theoretic sequencing channel capacity"
+   },
+   {
+    "id": "R01312",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Mask pretraining theory; no latent decoding reading"
+   },
+   {
+    "id": "R01313",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Multimodal language understanding"
+   },
+   {
+    "id": "R01314",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Manifold alignment, not sequence or capsule"
+   },
+   {
+    "id": "R01315",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Video coding"
+   },
+   {
+    "id": "R01316",
+    "d": "exclude",
+    "code": "E3",
+    "why": "DNA embeddings for binning, no decoder"
+   },
+   {
+    "id": "R01317",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein binder design"
+   },
+   {
+    "id": "R01318",
+    "d": "exclude",
+    "code": "E3",
+    "why": "DNA LM benchmarking, no latent decoding"
+   },
+   {
+    "id": "R01319",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell expression simulator, no sequence"
+   },
+   {
+    "id": "R01320",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq perturbation, no sequence"
+   },
+   {
+    "id": "R01321",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Battery capacity forecasting"
+   },
+   {
+    "id": "R01322",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq expression matrices, no sequence"
+   },
+   {
+    "id": "R01323",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Antibody protein models; overview chapter"
+   },
+   {
+    "id": "R01324",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Comparative genomics of tDNA, no neural model"
+   },
+   {
+    "id": "R01325",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Time series forecasting"
+   },
+   {
+    "id": "R01326",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq trajectories, no sequence"
+   },
+   {
+    "id": "R01327",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Genomic LM with reconstruction used only for pretraining"
+   },
+   {
+    "id": "R01328",
+    "d": "exclude",
+    "code": "E2",
+    "why": "CTR prediction"
+   },
+   {
+    "id": "R01329",
+    "d": "exclude",
+    "code": "E3",
+    "why": "DNA LLM context compression, no latent reading"
+   },
+   {
+    "id": "R01330",
+    "d": "exclude",
+    "code": "E2",
+    "why": "EV charging forecasting"
+   },
+   {
+    "id": "R01331",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Diffusion language models text"
+   },
+   {
+    "id": "R01332",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell expression foundation model, no sequence"
+   },
+   {
+    "id": "R01333",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "VQ-VAE on viral genomic reads, claims interpretable codebook; reading unclear"
+   },
+   {
+    "id": "R01334",
+    "d": "exclude",
+    "code": "E3",
+    "why": "RNA inverse folding decoder from structure, no latent reading"
+   },
+   {
+    "id": "R01335",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Diffusion LLM reinforcement learning"
+   },
+   {
+    "id": "R01336",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Engineering geometry design"
+   },
+   {
+    "id": "R01337",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Game skill ratings"
+   },
+   {
+    "id": "R01338",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Small-molecule drug generation"
+   },
+   {
+    "id": "R01339",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Perturb-seq causal discovery, no sequence"
+   },
+   {
+    "id": "R01340",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Peptide design"
+   },
+   {
+    "id": "R01341",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Cyberattack prediction"
+   },
+   {
+    "id": "R01342",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Expression factor models, no sequence"
+   },
+   {
+    "id": "R01343",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell expression diffusion, no sequence"
+   },
+   {
+    "id": "R01344",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Diffusion LLM black-box optimization, no latent reading"
+   },
+   {
+    "id": "R01345",
+    "d": "exclude",
+    "code": "E2",
+    "why": "DNA storage encoding scheme"
+   },
+   {
+    "id": "R01346",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Quantum genome assembly optimization"
+   },
+   {
+    "id": "R01347",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Generic flow matching method, no latent reading"
+   },
+   {
+    "id": "R01348",
+    "d": "exclude",
+    "code": "E2",
+    "why": "360-degree video saliency"
+   },
+   {
+    "id": "R01349",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Generative flow for promoter design, no interpretive reading"
+   },
+   {
+    "id": "R01350",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Sequence-conditioned perturbation transport, no latent decoding reading"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "B:b040@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R01943",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule CT classifier, no decoder or latent reading"
+   },
+   {
+    "id": "R01944",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet feature extractor for object detection, no decoder"
+   },
+   {
+    "id": "R01945",
+    "d": "exclude",
+    "code": "E4",
+    "why": "VAE only denoises embeddings in sentiment model"
+   },
+   {
+    "id": "R01946",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Overview of satellite network routing; not capsule"
+   },
+   {
+    "id": "R01947",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet feature extraction for CT classification only"
+   },
+   {
+    "id": "R01948",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Capsule GAN for MR image synthesis augmentation, no reading"
+   },
+   {
+    "id": "R01949",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet feature extraction for glaucoma, no decoder"
+   },
+   {
+    "id": "R01950",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier for COVID imaging, no decoder"
+   },
+   {
+    "id": "R01951",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Adversarial capsule network embedding, no decoding of latent"
+   },
+   {
+    "id": "R01952",
+    "d": "exclude",
+    "code": "E3",
+    "why": "GAN augmentation and CapsNet for recommendation, no latent reading"
+   },
+   {
+    "id": "R01953",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Siamese capsule intrusion detection, no decoder"
+   },
+   {
+    "id": "R01954",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Reinforcement learning logistics, not capsule or sequence model"
+   },
+   {
+    "id": "R01955",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier for chest X-ray, no decoder"
+   },
+   {
+    "id": "R01956",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Video rain removal; dynamic routing is not capsule"
+   },
+   {
+    "id": "R01957",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet feature extraction for histopathology grading only"
+   },
+   {
+    "id": "R01958",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Literature review of AI network management"
+   },
+   {
+    "id": "R01959",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule attention for vision-language alignment, no decoder"
+   },
+   {
+    "id": "R01960",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule network for cyclone intensity, no decoder"
+   },
+   {
+    "id": "R01961",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet features for sign recognition, no latent reading"
+   },
+   {
+    "id": "R01962",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless sensor network routing"
+   },
+   {
+    "id": "R01963",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule stain normalization module, no latent decoding reading"
+   },
+   {
+    "id": "R01964",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Waste collection routing optimization"
+   },
+   {
+    "id": "R01965",
+    "d": "exclude",
+    "code": "E2",
+    "why": "RGBT tracking fusion router, not capsule"
+   },
+   {
+    "id": "R01966",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Survey of mixture-of-experts models"
+   },
+   {
+    "id": "R01967",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein gamma-turn prediction, protein-only capsule model"
+   },
+   {
+    "id": "R01968",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM diagnosis benchmarking, not capsule or sequence"
+   },
+   {
+    "id": "R01969",
+    "d": "exclude",
+    "code": "E2",
+    "why": "I2P network resilience simulation"
+   },
+   {
+    "id": "R01970",
+    "d": "exclude",
+    "code": "E2",
+    "why": "MEG neural communication study"
+   },
+   {
+    "id": "R01971",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule-inspired routing for hyperspectral classification, no decoder"
+   },
+   {
+    "id": "R01972",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Bacterial capsule biology"
+   },
+   {
+    "id": "R01973",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein ubiquitination capsule classifier, protein-only"
+   },
+   {
+    "id": "R01974",
+    "d": "exclude",
+    "code": "E3",
+    "why": "EEG CapsNet classifier, no decoder"
+   },
+   {
+    "id": "R01975",
+    "d": "exclude",
+    "code": "E2",
+    "why": "LLM token routing, not capsule or sequence genomics"
+   },
+   {
+    "id": "R01976",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Graph routing capsule text classification, no decoder"
+   },
+   {
+    "id": "R01977",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule feature extraction for brain tumor, no decoder"
+   },
+   {
+    "id": "R01978",
+    "d": "exclude",
+    "code": "E2",
+    "why": "IoT API framework"
+   },
+   {
+    "id": "R01979",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet dental radiograph classification, Grad-CAM only"
+   },
+   {
+    "id": "R01980",
+    "d": "exclude",
+    "code": "E2",
+    "services": "",
+    "why": "Gastroschisis cohort; CAPSNet is a surgery network"
+   },
+   {
+    "id": "R01981",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wireless sensor network routing"
+   },
+   {
+    "id": "R01982",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule attention object detection, no decoder"
+   },
+   {
+    "id": "R01983",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Financial system network management"
+   },
+   {
+    "id": "R01984",
+    "d": "exclude",
+    "code": "E3",
+    "why": "CapsNet features with LIME, no latent decoder"
+   },
+   {
+    "id": "R01985",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Silk fibroin microcapsules, chemistry"
+   },
+   {
+    "id": "R01986",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule classifier for brain tumor, no latent decoding"
+   },
+   {
+    "id": "R01987",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule intrusion detection, no decoder"
+   },
+   {
+    "id": "R01988",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Capsule layer for sentiment analysis, no decoder"
+   },
+   {
+    "id": "R01989",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Wi-Fi network optimization"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "A:b049@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R02387",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Protein interaction contrastive model, no decoder"
+   },
+   {
+    "id": "R02388",
+    "d": "exclude",
+    "code": "E4",
+    "why": "RNA sequence design generation only"
+   },
+   {
+    "id": "R02389",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Nucleotide sequence latent embedding; decoder and reading unclear"
+   },
+   {
+    "id": "R02390",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN terminator design, no latent reading"
+   },
+   {
+    "id": "R02391",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Disentangled features, no decoder from latent"
+   },
+   {
+    "id": "R02392",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Sequence CNN latent space searched; decoder role unclear"
+   },
+   {
+    "id": "R02393",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Frozen extractor with quantum head, no decoding"
+   },
+   {
+    "id": "R02394",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Review"
+   },
+   {
+    "id": "R02395",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Enzyme and protein model"
+   },
+   {
+    "id": "R02396",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Prediction decoder, no latent reconstruction reading"
+   },
+   {
+    "id": "R02397",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Variant annotation features, no sequence"
+   },
+   {
+    "id": "R02398",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Cell-specific output decoder, no latent reading"
+   },
+   {
+    "id": "R02399",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Methylation evolution statistics, no latent decoding"
+   },
+   {
+    "id": "R02400",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Methylation prediction accuracy, no latent reading"
+   },
+   {
+    "id": "R02401",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein generation"
+   },
+   {
+    "id": "R02402",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Hi-C matrices, not sequence"
+   },
+   {
+    "id": "R02403",
+    "d": "exclude",
+    "code": "E4",
+    "why": "VAE only for class imbalance augmentation"
+   },
+   {
+    "id": "R02404",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein sequences only"
+   },
+   {
+    "id": "R02405",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Drug-target proteins"
+   },
+   {
+    "id": "R02406",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein kinase structures"
+   },
+   {
+    "id": "R02407",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Expression and ATAC matrices, no sequence"
+   },
+   {
+    "id": "R02408",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN promoter design only"
+   },
+   {
+    "id": "R02409",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN data augmentation for site prediction"
+   },
+   {
+    "id": "R02410",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Genome language model, no latent decoding reading"
+   },
+   {
+    "id": "R02411",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Protein interaction contrastive model, no decoder"
+   },
+   {
+    "id": "R02412",
+    "d": "include",
+    "code": "INC",
+    "why": "DNA VAE latent factors read as TF binding motifs"
+   },
+   {
+    "id": "R02413",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Encoder-decoder for segmentation prediction"
+   },
+   {
+    "id": "R02414",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein conformations"
+   },
+   {
+    "id": "R02415",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein structure model"
+   },
+   {
+    "id": "R02416",
+    "d": "include",
+    "code": "INC",
+    "why": "Sparse autoencoders on genomic LM activations interpreted"
+   },
+   {
+    "id": "R02417",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq expression imputation"
+   },
+   {
+    "id": "R02418",
+    "d": "exclude",
+    "code": "E3",
+    "why": "DNA classification, autoencoder only classifier, no reading"
+   },
+   {
+    "id": "R02419",
+    "d": "exclude",
+    "code": "E3",
+    "why": "RNA language model, no latent decoding reading"
+   },
+   {
+    "id": "R02420",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Coevolution model, no latent representation"
+   },
+   {
+    "id": "R02421",
+    "d": "exclude",
+    "code": "E3",
+    "why": "RNA language model, no latent decoding reading"
+   },
+   {
+    "id": "R02422",
+    "d": "exclude",
+    "code": "E4",
+    "why": "RNA design generative model, no latent reading"
+   },
+   {
+    "id": "R02423",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein binding site 3D"
+   },
+   {
+    "id": "R02424",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Track prediction decoder, no latent reading"
+   },
+   {
+    "id": "R02425",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell multi-omics integration"
+   },
+   {
+    "id": "R02426",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell multi-omics integration"
+   },
+   {
+    "id": "R02427",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Small molecule design"
+   },
+   {
+    "id": "R02428",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN regulatory DNA design only"
+   },
+   {
+    "id": "R02429",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Autoencoder features for classification, no reading"
+   },
+   {
+    "id": "R02430",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Review"
+   },
+   {
+    "id": "R02431",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Contrastive RNA model, no decoder"
+   },
+   {
+    "id": "R02432",
+    "d": "exclude",
+    "code": "E4",
+    "why": "WGAN-GP data augmentation"
+   },
+   {
+    "id": "R02433",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN data augmentation for classification"
+   },
+   {
+    "id": "R02434",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Molecule generation"
+   },
+   {
+    "id": "R02435",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein metal binding"
+   },
+   {
+    "id": "R02436",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Statistical covariation models, no latent decoding"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "B:b049@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R02387",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Protein interaction prediction; no latent decoding"
+   },
+   {
+    "id": "R02388",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Generative RNA design only, no latent reading"
+   },
+   {
+    "id": "R02389",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Nucleotide autoencoder latent representation; reading of latent unclear"
+   },
+   {
+    "id": "R02390",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN terminator design, no interpretive reading"
+   },
+   {
+    "id": "R02391",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Disentangled latent features in sequence model; decoding and reading unclear"
+   },
+   {
+    "id": "R02392",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "DNA-to-Hi-C CNN with latent space search linking sequence elements"
+   },
+   {
+    "id": "R02393",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Frozen extractor with quantum head; no decoder"
+   },
+   {
+    "id": "R02394",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Review of deep learning in plant genomes"
+   },
+   {
+    "id": "R02395",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Enzyme reaction modeling, protein language model"
+   },
+   {
+    "id": "R02396",
+    "d": "exclude",
+    "code": "E3",
+    "why": "circRNA predictor; decoder only fuses features for classification"
+   },
+   {
+    "id": "R02397",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Variant annotation table autoencoder, no sequence"
+   },
+   {
+    "id": "R02398",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Cell-specific decoder for track prediction; no latent reading"
+   },
+   {
+    "id": "R02399",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Methylation evolution analysis, no latent decoding"
+   },
+   {
+    "id": "R02400",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Methylation prediction accuracy; no latent reading"
+   },
+   {
+    "id": "R02401",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein diffusion generation"
+   },
+   {
+    "id": "R02402",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Hi-C contact matrix autoencoder, no sequence"
+   },
+   {
+    "id": "R02403",
+    "d": "exclude",
+    "code": "E4",
+    "why": "VAE only for class-imbalance augmentation"
+   },
+   {
+    "id": "R02404",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein-peptide binding sites"
+   },
+   {
+    "id": "R02405",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Drug-target affinity, protein/molecule"
+   },
+   {
+    "id": "R02406",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein kinase structures"
+   },
+   {
+    "id": "R02407",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell expression/ATAC matrices, no sequence"
+   },
+   {
+    "id": "R02408",
+    "d": "exclude",
+    "code": "E4",
+    "why": "WGAN-GP promoter design, no latent reading"
+   },
+   {
+    "id": "R02409",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN used for data augmentation"
+   },
+   {
+    "id": "R02410",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Genome language model, no latent decoding reading"
+   },
+   {
+    "id": "R02411",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Protein interaction prediction; no latent decoding"
+   },
+   {
+    "id": "R02412",
+    "d": "include",
+    "code": "INC",
+    "why": "Dirichlet VAE decoding DNA latent factors into TF binding signals"
+   },
+   {
+    "id": "R02413",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Encoder-decoder for binding site segmentation, no latent reading"
+   },
+   {
+    "id": "R02414",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein conformational dynamics"
+   },
+   {
+    "id": "R02415",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein structure AlphaFold latent"
+   },
+   {
+    "id": "R02416",
+    "d": "include",
+    "code": "INC",
+    "why": "Sparse autoencoders on genomic LM activations, steering"
+   },
+   {
+    "id": "R02417",
+    "d": "exclude",
+    "code": "E2",
+    "why": "scRNA-seq expression imputation"
+   },
+   {
+    "id": "R02418",
+    "d": "exclude",
+    "code": "E3",
+    "why": "DNA barcode classification, autoencoder classifier only"
+   },
+   {
+    "id": "R02419",
+    "d": "exclude",
+    "code": "E3",
+    "why": "RNA language model, no latent decoding reading"
+   },
+   {
+    "id": "R02420",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Coevolution generative model, no latent representation"
+   },
+   {
+    "id": "R02421",
+    "d": "exclude",
+    "code": "E3",
+    "why": "RNA language model, no latent decoding reading"
+   },
+   {
+    "id": "R02422",
+    "d": "exclude",
+    "code": "E4",
+    "why": "Generative RNA design, no interpretive reading"
+   },
+   {
+    "id": "R02423",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein binding pocket segmentation"
+   },
+   {
+    "id": "R02424",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Cell-specific decoder for track prediction only"
+   },
+   {
+    "id": "R02425",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell multi-omics integration, no sequence"
+   },
+   {
+    "id": "R02426",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Single-cell multi-omics contrastive model"
+   },
+   {
+    "id": "R02427",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Small-molecule drug design"
+   },
+   {
+    "id": "R02428",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN regulatory DNA design, no latent reading"
+   },
+   {
+    "id": "R02429",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Autoencoder features for promoter classification only"
+   },
+   {
+    "id": "R02430",
+    "d": "exclude",
+    "code": "E1",
+    "why": "Narrative review"
+   },
+   {
+    "id": "R02431",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Contrastive RNA foundation model, no decoder"
+   },
+   {
+    "id": "R02432",
+    "d": "exclude",
+    "code": "E4",
+    "why": "WGAN-GP only for data augmentation"
+   },
+   {
+    "id": "R02433",
+    "d": "exclude",
+    "code": "E4",
+    "why": "GAN data augmentation for ncRNA classification"
+   },
+   {
+    "id": "R02434",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Molecule generation for drug design"
+   },
+   {
+    "id": "R02435",
+    "d": "exclude",
+    "code": "E2",
+    "why": "Protein metal-binding site prediction"
+   },
+   {
+    "id": "R02436",
+    "d": "exclude",
+    "code": "E3",
+    "why": "Statistical ribozyme generative models, no latent reading"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ },
+ {
+  "source": "C:\\Users\\lauro\\.claude\\projects\\D--workspace-capsprom\\858072ba-869d-4d9e-baa2-c32063b1fd2b\\subagents\\workflows\\wf_6d0cec8d-513\\journal.jsonl",
+  "label": "ADJ:b049@bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e",
+  "decisions": [
+   {
+    "id": "R02391",
+    "d": "unclear",
+    "code": "UNC",
+    "why": "Genomic sequence model with disentangled latent features claimed for introspection; decoder and reading method unstated"
+   }
+  ],
+  "accepted_context": "bb63dfb8891549ee141b6a0049300892ed8cbd304e80bea1058b2f8b46fd9b0e"
+ }
+]

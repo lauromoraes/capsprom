@@ -1,6 +1,6 @@
 # Boundary cases (synthetic records, not real papers)
 
-Drafted 2026-12-15 with protocol version 1.0; **awaiting the project owner's agreement**.
+Agreed by the project owner on 2026-12-15 with protocol version 1.0.
 
 ### Case 1 (synthetic)
 TI: Perturbing capsule dimensions reveals stroke width and skew in handwritten digits

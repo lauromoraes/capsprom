@@ -1,6 +1,7 @@
 # Screening protocol: title/abstract stage
 
-Version 1.0, **drafted 2026-12-15, not yet confirmed by the project owner**. Source: the
+Version 1.0, drafted and **confirmed by the project owner on 2026-12-15** ("confirme o
+protocolo e rode o piloto"). Source: the
 verified decoder literature review (`docs/capsule_decoder_literature_review.md`, R-874, R-876,
 R-955) and the owner's request to turn its narrative finding into a systematic screening
 ("faça o rastreamento sistemático dessa busca").
