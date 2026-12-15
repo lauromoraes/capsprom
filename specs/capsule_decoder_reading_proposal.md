@@ -1,6 +1,11 @@
 # Class-capsule decoder reading (proposal, XD1)
 
-Status: **drafted 2026-12-15** (R-955) at the owner's request, after the verified decoder literature
+Status: **drafted 2026-12-15** (R-955), **revised 2026-12-15 (R-957) after the Explainability session's
+review**, which found two blocking defects: step 2 perturbed the capsule without holding its
+norm, so every effect matrix carried the promoter score inside it, and step 3 borrowed an
+alignment rule that allows offsets, which would have called two dimensions stable whose effects
+sit at different positions. Both are fixed below, with three smaller points (sections 1 and 5).
+Written at the owner's request, after the verified decoder literature
 review (R-874, R-876) and the question whether reconstruction would add anything to this
 project. Nothing is approved. Nothing runs until the owner approves the design and the reading
 has its own contract and release.
@@ -44,9 +49,13 @@ is the only one this proposal takes up.
 
 The reading also has a specific motivation inside the thesis. The capsule internals reading
 (XA1, R-937, R-938) measured what the **primary** capsules respond to: in the typical dataset
-about 3% of units are stable across fits, 10 of 36 datasets have no stable primary-capsule
-pattern at all, and 87% of the stable G3 primary capsules repeat a pattern another capsule of
-the same network already holds. Nothing has yet read the **class** capsule, which is the
+about 3% of units are stable across fits and 10 of 36 datasets have no stable primary-capsule
+pattern at all. Two further measures, both made after seeing the results and so exploratory
+rather than predeclared: 87% of the stable G3 primary capsules repeat a pattern another capsule
+of the same network already holds (R-938), and in 121 of the 213 well-supported logo units the
+unit responds above its threshold at most 1.5 times more often on real promoters than on
+dinucleotide-shuffled ones (R-944), so a stable logo often records what a unit prefers rather
+than a promoter signal. Nothing has yet read the **class** capsule, which is the
 16-dimensional vector whose length is the promoter score and the only place where the model's
 claimed "instantiation parameters" could live. XD1 reads exactly that, and is designed so that
 a null result is a reportable outcome.
@@ -126,8 +135,20 @@ decoder with 0.6 M parameters can memorize the class-average promoter of a datas
   per checkpoint. This is the randomization control the protocol requires, in the form Adebayo
   et al. (2018) propose: if the decoder recovers as much from an untrained encoder, the reading
   says nothing about the trained model.
-- **C2, shuffled input.** The decoder evaluated on dinucleotide-shuffled copies of the
-  discovery sequences, reusing `capsprom.xa1_internals.dinucleotide_shuffle`.
+- **C2, shuffled input.** Dinucleotide-shuffled copies of the discovery sequences are passed
+  through the frozen encoder, and the trained decoder is scored against those shuffled
+  sequences, reusing `capsprom.xa1_internals.dinucleotide_shuffle`. C2 has to be stated
+  carefully or it cannot fail: a dinucleotide shuffle preserves each sequence's base
+  composition, so a decoder that learned nothing but a fixed output would score alike on real
+  and shuffled targets. The quantity C2 must move is therefore **the decoder's advantage over
+  its own matching B0**, where the B0 of the shuffled condition is the per-position base
+  frequencies of the shuffled sequences. A capsule that carries arrangement-dependent
+  information gives a smaller advantage on C2 than on the real data, because the shuffle
+  destroys the arrangement while keeping the composition. If the advantage is the same in both,
+  what the decoder recovers does not depend on the arrangement of the input, and the reading
+  says so. The contract fixes this comparison before the run, with the same margin as step 1.
+  This is the control the XA1 follow-up of R-944 would have caught in a different form: there,
+  logos that survive a shuffle record a unit's preference rather than a promoter signal.
 
 Every number is reported for the real condition and for B0, B1, C1 and C2 together, per
 dataset, seed and fold. A result is never shown without its controls.
@@ -140,10 +161,21 @@ real decoder beats both B0 and C1 by a margin the contract fixes before the run,
 of fits in a dataset. Where it does not, outcome 1 of section 2 is the result and the reading
 stops there; this is reported, not suppressed.
 
-**Step 2, per-dimension effect.** For one dimension at a time, with the other 15 held at the
-value they take for the sequence being read, the dimension is moved over a fixed grid whose
-range is set from the empirical standard deviation of that dimension on the fold-training
-promoters, and the decoded base distribution is recorded at each step. The effect of a
+**Step 2, per-dimension effect, at constant score.** For one dimension at a time, with the
+other 15 held at the value they take for the sequence being read, the dimension is moved over a
+fixed grid whose range is set from the empirical standard deviation of that dimension on the
+fold-training promoters, **and the whole vector is then rescaled to its original norm**, so that
+every point of the grid has the promoter score the sequence actually had. The decoded base
+distribution is recorded at each step.
+
+The rescaling is not a refinement; without it the reading is confounded. The class capsules are
+squashed (`squash(summed)` in `src/capsprom/models/capsprom.py`), and the Euclidean length of
+the output capsule *is* the promoter score. Moving one coordinate changes that length, so an
+unrescaled grid would mix "this direction means something" with "the score went up", which is
+the very thing B1 exists to isolate. On the sphere of constant norm the grid varies direction
+only, and the reading is stated as a reading of direction: what the capsule encodes *besides*
+its score. This is also what makes the question of section 2 answerable from the effect matrix
+itself. The effect of a
 dimension at a position is the change in that distribution across the grid, reported as a
 per-position, per-base difference matrix. The grid, the range and the summary statistic are
 fixed in the contract; the range is set from the data and not, as in Sabour et al. (2017),
@@ -151,11 +183,21 @@ from a constant chosen for images. The range actually used is reported with ever
 matrix, because Gu et al. (2021) show that the range a reading needs is itself a property of
 the decoder rather than of the representation.
 
-**Step 3, stability.** A dimension's effect matrix is matched across the 15 fits of a dataset
-(3 seeds x 5 folds) by the same alignment and threshold rule XA1 uses, with the match threshold
-taken from C1 and not from the real matrices. A dimension counts as stable when it matches in
-at least 8 of 15 fits, the rule already applied in XA1. Dimension indices are not comparable
-across fits, so matching is by effect matrix, never by index.
+**Step 3, stability, at offset 0 only.** A dimension's effect matrix is matched across the 15
+fits of a dataset (3 seeds x 5 folds), with the match threshold taken from C1 and not from the
+real matrices. A dimension counts as stable when it matches in at least 8 of 15 fits, the
+criterion XA1 applies (its window rule, corrected in R-928, is not used here: XD1 reads no
+activation windows). Dimension indices are not comparable across fits, so matching is by effect
+matrix, never by index.
+
+**The matching is at offset 0 and nothing else.** XA1 aligns over ungapped offsets with at
+least four overlapping columns (`best_alignment` in `capsprom.xa1_internals`), because an
+activation window may sit anywhere in a sequence. An XD1 effect matrix lives on the 81 fixed
+positions of the input, where position 40 of one fit is position 40 of every other. Allowing
+offsets would call two dimensions stable whose effects sit, say, 12 nt apart, which is a
+different claim about the model. The displacement statistic XA1 reports is therefore undefined
+here and is not computed, and the C1 match threshold is computed under this same offset-0 rule,
+since a threshold derived from an offset search would be too permissive.
 
 **What is not done here.** No comparison with any motif database, and therefore no claim of
 biological correspondence. Reading a decoded pattern against the sigma-70 -10 and -35 elements
@@ -254,7 +296,8 @@ cannot vary without retraining and does not propose to.
 ## 10. Open decisions for the owner
 
 1. Approve or reject the reading as scoped in section 8 (stage 1 only).
-2. The margin of step 1 and the perturbation grid of step 2 are the only free numbers; they are
-   fixed in the contract before any run, and the contract comes back for approval.
+2. The margin of step 1, the same margin applied to C2 in section 5, and the perturbation grid
+   of step 2 are the only free numbers; they are fixed in the contract before any run, and the
+   contract comes back for approval.
 3. Whether a null result (outcome 1) is reported in the thesis as a result of its own or only
    in the traceability appendix.
