@@ -2948,17 +2948,18 @@
       "command": "pg_decay_launch.sh (sha256 6da6114a...): pg_decay.py (96f196e5...) exp_decay and sq_decay x seeds 0-9, sq x seeds 5-9, 60 epochs, xargs -P8, OMP_NUM_THREADS=1",
       "configuration": "none (scratch script; cosine learning-rate decay on PG2v5m with |delta| <= 15, pgshift2 design)",
       "exit_code_path": "/home/lauro/dprom/pgcaps_shift/pgdecay/exit_code",
+      "finished_at_utc": "2026-12-11T23:00:02Z",
       "job_id": "pgcaps-cosine-decay-bioserver02",
       "launcher": "nohup_setsid",
       "log_path": "/home/lauro/dprom/pgcaps_shift/pgdecay_launch.log; per fit /home/lauro/dprom/pgcaps_shift/pgdecay/<arm>_s<seed>.json",
-      "notes": "Exploratory synthetic follow-up of R-906 on PGCaps, owner request 2026-12-11 in chat. Controls: the dilation-study control (exp_squash, R-881) and the R-880 bound arm (plain squash, seeds 0-4; sq seed 0 reproduced it exactly over 3 epochs). Launcher PID 21311. Estimate about 2.5 h; research log pending.",
+      "notes": "Exploratory synthetic follow-up of R-906 on PGCaps, owner request 2026-12-11 in chat. Controls: the dilation-study control (exp_squash, R-881) and the R-880 bound arm (plain squash, seeds 0-4; sq seed 0 reproduced it exactly over 3 epochs). Launcher PID 21311. Estimate about 2.5 h; research log pending. Correction 2026-12-15 by the Experiments session (R-980): this entry still read status running four days after the job ended. Verified on bioserver02 at 18:29Z: PID 21311 gone, no pgcaps or pgdecay process, no container, load 0.00, and ~/dprom/pgcaps_shift/pgdecay/ holds exit_code 'first 0 retry 0 (0)', a finished marker of 2026-12-11T23:00:02Z, 54 files and 25 per-fit json over the arms exp_decay, sq and sq_decay, the last written 23:00:02Z. Status set to completed and finished_at_utc added, 3 h 04 min of run time; nothing else in the entry touched, and the readout is still its owning session's.",
       "pid": 21311,
       "result_paths": [
         "/home/lauro/dprom/pgcaps_shift/pgdecay/"
       ],
       "server": "bioserver02",
       "started_at_utc": "2026-12-11T19:55:53Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/home/lauro/dprom/pgcaps_shift/repo-30a9c21"
     },
     {
