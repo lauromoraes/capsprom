@@ -3021,11 +3021,12 @@
       "configuration": "configs/positional_classical_features_pilot_v2_grid_release_v1.yaml",
       "configuration_sha256": "dc993180fd71686ddc1398b6499706eac64fb34be302111636ad3508e9f3cec1",
       "exit_code_path": "/mnt/data/dprom/positional_classical_features_pilot_v2/logs/exit_code",
+      "finished_at_utc": "2026-12-15T22:22:57Z",
       "job_id": "positional-classical-features-pilot-v2-grid",
-      "last_checked_at_utc": "2026-12-15T17:48:08Z",
+      "last_checked_at_utc": "2026-12-15T22:41:09Z",
       "launcher": "nohup_setsid",
       "log_path": "/mnt/data/dprom/positional_classical_features_pilot_v2/logs/grid.log (appended, never truncated); pre-flight in logs/preflight.log",
-      "notes": "R-971. Positional-feature pilot, stage 2: 36 datasets x 2 conditions x 4 arms x 18 configurations x 5 inner folds, 25,920 fold fits, grid only, CPU only. No final fit, and no test partition copied to the host or read. Contract configs/positional_classical_features_pilot_v2.yaml (60805bb7...), whose own full_grid_enabled stays false; this release opens it. Code 194b8ce6 as an LF git archive (d370610f...), built with core.autocrlf=false because the workstation checkout is CRLF. Pre-flight with --max-fits 0 passed, exit 0: the hashes of all 144 training and fold-manifest files and the P4 fold separation of all 36 datasets, checked beyond the trio for the first time. The launcher passes --contract because the runner defaults it to the stage 1 contract. Window reserved with ResourcesManager: 4 h, ceiling 5 h, nice 10, warn if the peak resident set passes 20 GB; the contract's 2.6 h covers time inside the fits only. At 17:48:08Z: 1,038 of 25,920 fits, 519 per cent CPU, 592 MB resident, 1 of 30 GB of host RAM used.",
+      "notes": "R-971. Positional-feature pilot, stage 2: 36 datasets x 2 conditions x 4 arms x 18 configurations x 5 inner folds, 25,920 fold fits, grid only, CPU only. No final fit, and no test partition copied to the host or read. Contract configs/positional_classical_features_pilot_v2.yaml (60805bb7...), whose own full_grid_enabled stays false; this release opens it. Code 194b8ce6 as an LF git archive (d370610f...), built with core.autocrlf=false because the workstation checkout is CRLF. Pre-flight with --max-fits 0 passed, exit 0: the hashes of all 144 training and fold-manifest files and the P4 fold separation of all 36 datasets, checked beyond the trio for the first time. The launcher passes --contract because the runner defaults it to the stage 1 contract. Window reserved with ResourcesManager: 4 h, ceiling 5 h, nice 10, warn if the peak resident set passes 20 GB; the contract's 2.6 h covers time inside the fits only. At 17:48:08Z: 1,038 of 25,920 fits, 519 per cent CPU, 592 MB resident, 1 of 30 GB of host RAM used. Finished 2026-12-15T22:22:57Z with exit code 0 after 4 h 41 min 16 s; 25,920 of 25,920 fold fits, all 5,184 trials completed with five folds each and no null MCC, 288 cells (36 datasets x 2 conditions x 4 arms) x 18 configurations, every trial carrying an MLflow run id. test_partitions_read stayed false and no test file exists anywhere under the run tree. No traceback or error in the log; peak resident set 1.33 GB, far under the 20 GB warning; run folder 345 MB. ledger.json 10,011,737 bytes, sha256 aabd504f...; mlflow.db 80,826,368 bytes, sha256 898aa031.... The P1-P5 readout follows in its own entry.",
       "remote_process_id": 1287598,
       "result_paths": [
         "/mnt/data/dprom/positional_classical_features_pilot_v2/outputs/grid/ledger.json",
@@ -3033,7 +3034,7 @@
       ],
       "server": "bioserver04",
       "started_at_utc": "2026-12-15T17:41:41Z",
-      "status": "running",
+      "status": "completed",
       "working_directory": "/mnt/data/dprom/positional_classical_features_pilot_v2/repo-194b8ce"
     },
     {
@@ -3141,5 +3142,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-15T21:05:00Z"
+  "updated_at_utc": "2026-12-15T22:41:09Z"
 }
