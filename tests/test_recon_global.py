@@ -2,13 +2,17 @@ import csv
 import hashlib
 import json
 import random
+from types import SimpleNamespace
 
 import pytest
 import yaml
+from mlflow import MlflowClient
 
+from capsprom import g3_final
 from capsprom.recon_global import (
     ReconFit,
     check_release,
+    config_key,
     materialize_recon_training,
     materialized_files,
     run_recon_screening,
@@ -109,6 +113,40 @@ def test_real_fits_drive_the_screening_and_the_search(tmp_path):
     settings = SearchSettings(datasets=tuple(files), weights={"d1.recon": 0.5, "d2.recon": 0.5}, trials=1, startup_trials=1, starting_configs=(small,))
     ledger = run_search(settings, space, tmp_path / "search.json", fit, max_fits=3)
     assert ledger["fits_completed"] == 3 and ledger["trials"][0]["config"] == small
+
+
+def test_inner_and_final_fits_log_their_learning_curves(tmp_path):
+    contract_path = _contract(tmp_path, gate=True)
+    materialize_recon_training(contract_path, tmp_path)
+    contract = yaml.safe_load(contract_path.read_text())
+    files = {"d1.recon": materialized_files(contract, tmp_path, "d1.recon")}
+    training = {"runner_contract_version": 7, "device": "cpu", "maximum_epochs": 2, "patience": 2}
+    lock = {"convolution_filters": 8, "convolution_kernel": 5, "primary_channels": 2, "primary_dim": 4,
+            "primary_kernel": 5, "primary_stride": 2, "routing_iterations": 2, "routing_gradient_mode": "full",
+            "learning_rate": 0.001, "batch_size": 16}  # fmt: skip
+    uri = f"sqlite:///{(tmp_path / 'out' / 'mlflow.db').as_posix()}"
+    (tmp_path / "out").mkdir()
+    base = ReconFit("capsprom", tmp_path, tmp_path / "out", files, training, tracking_uri=uri)
+    base(lock, "d1.recon", 0)
+    stage = SimpleNamespace(
+        study=SimpleNamespace(fit=lambda root, **kw: base, training_contract=contract),
+        contract={"contract": {"name": "demo"}}, sha256="0" * 64, output_root=tmp_path / "out",
+    )  # fmt: skip
+    final = g3_final.recon_final_fit(stage, tmp_path, device="cpu", release_sha256=None)
+    final_run = final(lock, "d1.recon", 43, 2, {"rule": g3_final.RULE})["run_id"]
+
+    inner_dir = tmp_path / "out" / "jobs" / config_key(lock) / "d1.recon" / "fold-0"
+    inner_run = json.loads((inner_dir / "result.json").read_text())["mlflow_run_id"]
+    client = MlflowClient(uri)
+    for run_id, state, keys in (
+        (inner_run, inner_dir / "state.json", ("training_loss", "validation_loss", "validation_mcc")),
+        (final_run, tmp_path / "out/final/d1.recon/seed-43/state.json", ("training_loss",)),
+    ):
+        history = json.loads(state.read_text())["history"]
+        assert len(history) >= 2
+        for key in keys:
+            points = {m.step: m.value for m in client.get_metric_history(run_id, key)}
+            assert points == {row["epoch"]: row[key] for row in history}, key
 
 
 def _local_only(tmp_path):

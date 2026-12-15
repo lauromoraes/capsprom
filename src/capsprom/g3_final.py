@@ -388,7 +388,7 @@ def recon_final_fit(stage: FinalStage, root: Path, *, device: str, release_sha25
     from .data.loading import read_dataset
     from .neural_training import run_fixed_epoch_training
     from .recon_global import materialized_files
-    from .tracking import log_run_environment
+    from .tracking import log_history, log_run_environment
 
     base = stage.study.fit(root, device=device, release_sha256=release_sha256, datasets=datasets)
     name = stage.contract["contract"]["name"]
@@ -436,6 +436,7 @@ def recon_final_fit(stage: FinalStage, root: Path, *, device: str, release_sha25
         for key_, value in params.items():
             if key_ not in logged:
                 client.log_param(run_id, key_, value)
+        log_history(client, run_id, training_config.state_path)
         client.set_terminated(run_id, status="FINISHED")
         return result
 

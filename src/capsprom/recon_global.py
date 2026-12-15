@@ -255,6 +255,7 @@ class ReconFit:
         from .config import DataConfig
         from .data.loading import read_dataset
         from .neural_training import run_training_with_validation
+        from .tracking import log_history
 
         files = self.datasets[identity]
         train_path, manifest_path = (
@@ -311,6 +312,7 @@ class ReconFit:
         if client is not None:
             for name, value in metrics.items():
                 client.log_metric(run_id, name, float(value))
+            log_history(client, run_id, training_config.state_path)
             client.set_terminated(run_id, status="FINISHED")
         write_json_atomic(
             job_dir / "result.json", {**metrics, "config": dict(config), "mlflow_run_id": run_id}
