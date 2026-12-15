@@ -2,33 +2,39 @@
 
 \section{Contributions}\label{sec:conclusion-contributions}
 
-At its current stage, this thesis contributes a reproducible promoter-prediction
-protocol, curated and validated source-defined datasets, feature mappings for
-multiple DNA representations, integrity audits of exact duplicates, label conflicts, and train--test overlap applied to every dataset before use, and
-a leakage-controlled Bhandari workflow with shuffled negatives. It also establishes a
-historical exploratory ten-seed classical reference across 25 harmonized
-datasets with source-provided negatives, which precedes Experiment~1, with
-a median paired MCC advantage of 0.0574 for XGBoost over logistic regression.
-It contributes the local comparison of the tuned CapsProm with CNNProm and the
-classical baselines on held-out test sets: on the 30 primary datasets, in 24
-dependency clusters, the tuned CapsProm exceeded CNNProm by a median of 0.033
-MCC per cluster (Experiment~2) and the best classical baseline by 0.327
-(Experiment~4), in every cluster, and its own parameter-matched CNN by 0.017
-in 21 of 24 clusters (Experiment~3), each confirmed at its declared level. Against
-genomic GC-matched negatives the same neural models lost about 0.05 MCC and the
-classical baseline about half of its score, and on most datasets the neural
-models exceeded a reference that knows only the share of each window covered by
-coding sequence. On most datasets, therefore, the neural results do not rest on
-how the source negatives were drawn. The clearest exceptions are CNNProm
-\textit{E.~coli} $\sigma^{70}$ and CDBProm \textit{B.~amyloliquefaciens}, where
-the neural models lost 0.30 to 0.35 MCC and fell below that reference. It also contributes a
-preregistered protocol for the experiments this version leaves out. On the data side, it contributes a procedure for verifying the
-identity of released benchmarks from evidence independent of their names, and
-rules that keep released, filtered, corrected, and reconstructed data apart.
-Applied to the Bhandari data, the procedure identified the distributed plant
-file as mouse and recovered the described plant set from an earlier release.
-Whether such identity errors alter model comparisons, and whether the
-procedure finds comparable problems in other sources, remains to be shown.
+At its current stage, this thesis contributes the local comparison of the tuned
+CapsProm with CNNProm and the classical baselines on held-out test sets: on the
+30 primary datasets, in 24 dependency clusters, the tuned CapsProm exceeded
+CNNProm by a median of 0.033 MCC per cluster (Experiment~2) and the best
+classical baseline by 0.327 (Experiment~4), in every cluster, and its own
+parameter-matched CNN by 0.017 in 21 of 24 clusters (Experiment~3), each
+confirmed at its declared level. Against genomic GC-matched negatives the same
+neural models lost about 0.05 MCC and the classical baseline about half of its
+score, and on most datasets the neural models exceeded a reference that knows
+only the share of each window covered by coding sequence. On most datasets,
+therefore, the neural results do not rest on how the source negatives were
+drawn. The clearest exceptions are CNNProm \textit{E.~coli} $\sigma^{70}$ and
+CDBProm \textit{B.~amyloliquefaciens}, where the neural models lost 0.30 to 0.35
+MCC and fell below that reference.
+
+Supporting that comparison, the thesis contributes a reproducible
+promoter-prediction protocol, curated and validated source-defined datasets,
+feature mappings for multiple DNA representations, integrity audits of exact
+duplicates, label conflicts, and train--test overlap applied to every dataset
+before use, and a leakage-controlled Bhandari workflow with shuffled negatives.
+It also contributes a preregistered protocol for the experiments this version
+leaves out.
+
+On the data side, it contributes a procedure for verifying the identity of
+released benchmarks from evidence independent of their names, and rules that
+keep released, filtered, corrected, and reconstructed data apart. Applied to the
+Bhandari data, the procedure identified the distributed plant file as mouse and
+recovered the described plant set from an earlier release. Whether such identity
+errors alter model comparisons, and whether the procedure finds comparable
+problems in other sources, remains to be shown. It also establishes a historical
+exploratory ten-seed classical reference across 25 harmonized datasets with
+source-provided negatives, which precedes Experiment~1, with a median paired MCC
+advantage of 0.0574 for XGBoost over logistic regression.
 
 \section{Limitations}\label{sec:conclusion-limitations}
 

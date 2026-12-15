@@ -20764,3 +20764,11 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **What the proposal does not do.** It does not turn the training decoder on: `decoder_mode` stays `disabled`, D6 (R-151) is untouched, no model is retrained, refit or re-selected, and no test partition is read. It opens no motif comparison.
 - **Context used.** The XA1 reading (R-937, R-938), which measured the **primary** capsules: about 3% of units stable in the typical dataset, 10 of 36 datasets with none, and 87% of the stable G3 primary capsules repeating a pattern another capsule of the same network holds. Nothing has yet read the class capsule.
 - **State.** Documentation only. Nothing is approved, no contract or release exists, no code changed, nothing was trained or evaluated. `docs/glossary.md` gains the XD1 row.
+
+## R-956 · 2026-12-15 · Thesis review finding R60: the conclusion opens with the confirmatory result
+
+- **Request.** The owner approved review finding R60 and its outline ("Sim, aprovo o esquema em três parágrafos").
+- **Change.** `chapters/10_conclusion.tex`, section Contributions: one paragraph became three. The first gives the local comparison of the tuned CapsProm with CNNProm, the classical baselines and the matched CNN (Experiments 2 to 4) and then its robustness against genomic negatives and the coding-fraction reference, with the two exceptions. The second gives the protocol, the curated datasets, the feature mappings, the integrity audits, the Bhandari workflow and the preregistered protocol. The third gives the benchmark identity procedure with the Bhandari case and, last, the historical exploratory classical reference, still marked exploratory and prior to Experiment 1.
+- **Check.** The word multiset of the section before and after differs only in the rewritten connective: "It also establishes ... It contributes ..." became "Supporting that comparison, the thesis contributes". No number, claim or citation changed.
+- **Open (review finding R64).** Chapter 1 never states the contributions; the word does not appear there, and they are given only in chapter 10. Not changed.
+- **Scope.** Text only. The thesis compiles with no undefined references or citations.
