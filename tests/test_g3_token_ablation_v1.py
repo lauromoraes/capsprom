@@ -155,6 +155,9 @@ def test_each_test_release_pins_its_contract_and_final_release_and_stays_closed(
     v3 = _load(ROOT / "configs/capsprom_g3_local_final_v3_test_release_v1.yaml")["scope"]
     for key in ("evaluation_protocol_execution_sha256", "rule_ii_audit_state_sha256", "materialization_record_sha256"):
         assert scope[key] == v3[key]  # scored under the same protocol as G3
-    assert not any(release["execution_gates"].values())  # R-950, waits for the owner
-    with pytest.raises(ValueError, match="does not open"):
-        g3_final.load_final_stage(contract, ROOT, check_ledgers=False).gate("test_evaluation_enabled", release_path)
+    assert release["release"]["status"] == "authorized"  # R-952
+    stage = g3_final.load_final_stage(contract, ROOT, check_ledgers=False)
+    stage.gate("test_evaluation_enabled", release_path)
+    for other in ("epoch_selection_enabled", "final_fits_enabled"):
+        with pytest.raises(ValueError, match="does not open"):
+            stage.gate(other, release_path)

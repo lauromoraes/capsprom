@@ -1,7 +1,8 @@
 # Test-evaluation release for configs/capsprom_g3_token_ablation_a3_v1.yaml (arm A3 of the token-representation
 # ablation, E9, thesis Experiment 6: the frozen table of 38 normalized dinucleotide physicochemical properties).
-# Draft: the gate below is false, so capsprom.recon_global.check_release refuses it until the
-# owner authorizes it. It opens only test_evaluation_enabled of that contract.
+# Authorized by the owner ("Autorizo as tres", 2026-12-15). It opens only
+# test_evaluation_enabled of that contract; capsprom.recon_global.check_release refuses any
+# release that opens another gate as well.
 # Scope as the v3 test release (configs/capsprom_g3_local_final_v3_test_release_v1.yaml, R-840),
 # for the A3 models: scores on the 36 test panels, strategy A and sensitivity C, with the
 # rule (ii) sensitivity. Run on the GPU of bioserver03, as the v3 test release, so G3 and A3 are
@@ -9,9 +10,11 @@
 release:
   name: capsprom-g3-token-ablation-a3-v1-test-release-v1
   version: 1.0.0
-  status: drafted_awaiting_owner_authorization
+  status: authorized
+  authorized_on: '2026-12-15'
+  authorization_source: explicit_owner_instruction "Autorizo as tres" to the question whether to authorize the three E9 test releases, each with its final-fit plan hash pinned, run one after another on the free GPU of bioserver03
   drafted_on: '2026-12-14'
-  research_log: R-867, R-879, R-930, R-946, R-950
+  research_log: R-867, R-879, R-930, R-946, R-950, R-952
 
 scope:
   final_contract: configs/capsprom_g3_token_ablation_a3_v1.yaml
@@ -67,4 +70,4 @@ retention:
 execution_gates:
   epoch_selection_enabled: false
   final_fits_enabled: false
-  test_evaluation_enabled: false
+  test_evaluation_enabled: true

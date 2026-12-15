@@ -20720,3 +20720,17 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Contract** `configs/early_collapse_predictor_v1.yaml` (design approved, every execution gate closed). It pins the proposal sections by their hash, the held-out contract and the collapse inventory; fixes each run's root, counts and a digest of its state files, a mismatch stopping the analysis before any feature; the six features with the risk direction of each, the candidates (one threshold per feature, and an L2 logistic regression), leave-one-run-out cross-validation with a single feature preferred within 0.05 recall, and the 2 % false-flag cut; and the readings R1 (35 of 43 collapses), R2 (2 of 14 late starts passes the 10 % limit), R3 against the early saturated share and R4 for the F1 and `nf1` fits apart. Use is diagnostic only: no restart rule is drafted from it, whatever the result. Three points the proposal left open are fixed in the contract, with no feature computed: the risk direction of each feature, the logistic settings, and that tied scores are flagged together.
 - **Test.** `tests/test_early_collapse_predictor_v1.py`: the pins, the frozen sections against the hash, the set sizes against the R1 and R2 thresholds, and the closed gates; 4 passed. The full suite on bioserver04: 1,743 passed, 71 skipped, 2 failed in other sessions' tests (`test_positional_pilot`, a release missing from the sent copy; `test_pgcaps_synthetic`, a contract pin), neither reading these files. Ruff clean.
 - **State.** No dataset, split, run or release changed. No test partition was read. Pending: the script and its test, then the development gate.
+
+## R-952 · 2026-12-15 · E9: the three test releases authorized and launched
+
+- **Authorization (project owner, 2026-12-15, "Autorizo as três").** The test-evaluation releases of the three token arms, each pinning its own final-fit plan, run one after another on the free GPU of bioserver03.
+
+| Arm | Release | SHA-256 |
+| --- | --- | --- |
+| A1 | `configs/capsprom_g3_token_ablation_a1_v1_test_release_v1.yaml` | `d0aff93225ce9ba4d14f68b2dfbe254d8108725ae7b8da619124675fa42714b2` |
+| A2 v2 | `configs/capsprom_g3_token_ablation_a2_v2_test_release_v1.yaml` | `d4dd178f1ab6f97bf7f723d57e4c429c1a90c90939883e0412be9be4abef7364` |
+| A3 | `configs/capsprom_g3_token_ablation_a3_v1_test_release_v1.yaml` | `088f631e2f15e8adf3900c09cf8036ff8c97caaf19a20d2ecb009c446fb920fe` |
+
+- **Scope.** Each opens only `test_evaluation_enabled` of its arm: the 36 test panels of materialization record v2, strategy A (the 360 final models) and sensitivity C (the 1,800 fold checkpoints), with the rule (ii) sensitivity, under the execution successor of protocol v6 that the G3 v3 test release used. Nothing is trained and nothing is selected from these scores (M-16, descriptive).
+- **Code.** No code was sent. Each run folder keeps the tree of its own fits (A1 and A3: 268b959; A2 v2: bb80a8fb), so the models are rebuilt by the code that trained them. Only the release file was copied in, checked by SHA-256. The test path at HEAD differs from 268b959 in `canonical_neural.py` (MLflow history logging) and in one refusal list of `capsprom_variants.py`; neither changes a score.
+- **State.** The run records of this entry follow when the three runs end.
