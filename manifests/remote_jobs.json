@@ -2794,7 +2794,7 @@
       "server": "bioserver03",
       "finished_at_utc": "2026-12-15T15:06:28Z",
       "started_at_utc": "2026-12-15T12:07:42Z",
-      "status": "finished",
+      "status": "completed",
       "working_directory": "/mnt/nupeb/dprom/corrected_attribution_xa2_v1_test_maps_v2"
     },
     {
