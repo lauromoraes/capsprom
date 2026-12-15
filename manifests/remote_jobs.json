@@ -3034,6 +3034,42 @@
       "started_at_utc": "2026-12-15T17:41:41Z",
       "status": "running",
       "working_directory": "/mnt/data/dprom/positional_classical_features_pilot_v2/repo-194b8ce"
+    },
+    {
+      "command": "rel_launch.sh (sha256 339ae7be...): rel_pg.py (dfbeb7d1...) control, rel, rel_flat x seeds 0-9, 60 epochs, 8 fits in parallel, one thread per fit",
+      "configuration": "none (scratch script; relative pair binding in place of pairwise type agreement C6, on PG2v5m with |delta| <= 15 and the exponential squash in the stem and motif layers)",
+      "exit_code_path": "/home/lauro/dprom/pgcaps_shift/rel/exit_code",
+      "finished_at_utc": "2026-12-11T01:42:50Z",
+      "job_id": "pgcaps-relative-binding-bioserver02",
+      "launcher": "nohup_setsid",
+      "log_path": "/home/lauro/dprom/pgcaps_shift/rel_launch.log; per fit /home/lauro/dprom/pgcaps_shift/rel/<arm>_s<seed>.json",
+      "notes": "R-907. First batch of the relative pair binding arms (rel_pg) on the shifted PGCaps design, code 30a9c21 as a git archive, Docker Python on bioserver02, queued behind the dilation study. 30 fits (3 arms x seeds 0 to 9), 3 h 12 min, exit code file 'first 0 retry 0 (0)', no retry needed; a two-epoch smoke on bioserver04 passed the gate in every arm. No arm passed. Exploratory and synthetic; selects nothing. Entry rebuilt on 2026-12-15 by the Experiments session after it destroyed the working copy of this file (R-977); every field below is taken from R-907 or from the host, none from memory. The pid was not recoverable and is null. The notes of the original entry were written by the owning session and are not reproduced here; that session should replace this text.",
+      "pid": null,
+      "result_paths": [
+        "/home/lauro/dprom/pgcaps_shift/rel/"
+      ],
+      "server": "bioserver02",
+      "started_at_utc": "2026-12-10T22:30:52Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/dprom/pgcaps_shift/repo-30a9c21"
+    },
+    {
+      "command": "rel2_launch.sh (sha256 6d2434db...): rel2_pg.py (86b352ff...) rel_max, rel_max25 x seeds 0-4, 60 epochs, 8 fits in parallel, one thread per fit",
+      "configuration": "none (scratch script; fix round of the relative pair binding: max over d instead of the sum, d up to 40, rel_max25 capped at 25 motif positions)",
+      "exit_code_path": "/home/lauro/dprom/pgcaps_shift/rel2/exit_code",
+      "finished_at_utc": "2026-12-11T13:37:25Z",
+      "job_id": "pgcaps-relative-binding-fix-bioserver02",
+      "launcher": "nohup_setsid",
+      "log_path": "/home/lauro/dprom/pgcaps_shift/rel2_launch.log; per fit /home/lauro/dprom/pgcaps_shift/rel2/<arm>_s<seed>.json",
+      "notes": "R-907, fix round. rel_max and rel_max25 x seeds 0 to 4, compared with the control and rel seeds 0 to 4 of the first batch under the same code 30a9c21. 10 fits, 1 h 22 min, exit code file 'first 0 retry 0 (0)'. Neither arm passed. Exploratory and synthetic; selects nothing. Entry rebuilt on 2026-12-15 by the Experiments session after it destroyed the working copy of this file (R-977); every field below is taken from R-907 or from the host, none from memory. The pid was not recoverable and is null. The notes of the original entry were written by the owning session and are not reproduced here; that session should replace this text.",
+      "pid": null,
+      "result_paths": [
+        "/home/lauro/dprom/pgcaps_shift/rel2/"
+      ],
+      "server": "bioserver02",
+      "started_at_utc": "2026-12-11T12:14:58Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/dprom/pgcaps_shift/repo-30a9c21"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
