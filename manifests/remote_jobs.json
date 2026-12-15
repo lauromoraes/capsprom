@@ -2975,10 +2975,10 @@
       "last_checked_at_utc": "2026-12-15T15:45:00Z",
       "launcher": "ssh_foreground",
       "log_path": "/mnt/data/dprom/early_collapse_predictor_v1/logs/development.json",
-      "notes": "R-964 (gate opened by the owner), R-966. Development step of the early collapse predictor: features at epoch 3, leave-one-run-out choice over the 15 development runs, cut at 2 per cent false flags. Chosen candidate longest_class_capsule, high risk high, cut 0.9951279759407043; out-of-fold recall 80 of 104 collapses with 2.58 per cent false flags. CPU only, no training, no test partition read. The held-out and test gates stay closed; the sensitivity variant with g3_search was not run.",
+      "notes": "R-964 (gate opened by the owner), R-970. Development step of the early collapse predictor: features at epoch 3, leave-one-run-out choice over the 15 development runs, cut at 2 per cent false flags. Chosen candidate longest_class_capsule, high risk high, cut 0.9951279759407043; out-of-fold recall 80 of 104 collapses with 2.58 per cent false flags. CPU only, no training, no test partition read. The held-out and test gates stay closed; the sensitivity variant with g3_search was not run.",
       "result_paths": [
         "/mnt/data/dprom/early_collapse_predictor_v1/logs/development.json",
-        "/home/lauro/workspace/ecp-563d3192/manifests/provenance/early_collapse_predictor_v1/predictor.json"
+        "manifests/provenance/early_collapse_predictor_v1/predictor.json (returned and committed in 194b8ce6; the host copy lived in the git archive ~/workspace/ecp-563d3192, which is scratch)"
       ],
       "run_seconds": 14,
       "server": "bioserver04",
