@@ -63,8 +63,15 @@ def load(path: Path, root: Path) -> dict[str, Any]:
     for key in PINS:
         if sha256_file(root / inputs[key]) != inputs[f"{key}_sha256"]:
             raise ValueError(f"pinned file hash differs from the contract: {inputs[key]}")
-    contract["_sha256"] = sha256_file(path)
+    contract["_sha256"] = contract_digest(contract)
     return contract
+
+
+def contract_digest(contract: Mapping[str, Any]) -> str:
+    """The contract without its gates: opening a gate must not invalidate the frozen record."""
+
+    body = {k: v for k, v in contract.items() if k not in ("execution_gates", "_sha256")}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, default=str).encode()).hexdigest()
 
 
 def gate(contract: Mapping[str, Any], name: str) -> None:

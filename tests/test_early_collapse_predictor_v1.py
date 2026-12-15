@@ -57,3 +57,19 @@ def test_every_owner_decision_names_its_log_entry():
     contract = CONTRACT["contract"]
     for field in ("approval_log", "development_approval_log", "held_out_approval_log"):
         assert contract[field].startswith("R-") and "NNN" not in contract[field], field
+
+
+def test_opening_a_gate_does_not_invalidate_the_frozen_record():
+    """A gate is authorization, not science: the record must survive the owner opening one."""
+
+    from copy import deepcopy
+
+    from capsprom.early_collapse_predictor import contract_digest
+
+    base = contract_digest(CONTRACT)
+    opened = deepcopy(CONTRACT)
+    opened["execution_gates"]["test_evaluation_enabled"] = True
+    assert contract_digest(opened) == base
+    changed = deepcopy(CONTRACT)
+    changed["predictor"]["decision_epoch"] = 4
+    assert contract_digest(changed) != base

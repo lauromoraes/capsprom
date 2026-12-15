@@ -94,6 +94,7 @@ predictor:
     rule: "among the candidates whose recall is within 0.05 of the best, a single feature wins over the logistic, then the higher recall, then the order of the feature list"
     also_reported: recall and false-flag share per candidate and per run
   freeze: "the chosen candidate is refitted on the whole development set; features, coefficients, cut and the data digests go to a record in manifests/provenance/early_collapse_predictor_v1/, committed before any feature is computed on the held-out set"
+  record_contract_digest: "the record pins this contract without its execution_gates block, so the owner opening a gate does not invalidate it; any change to the data, the features, the choice rule or the readings does (R-987)"
 
 readings:
   fixed_before_any_score: true

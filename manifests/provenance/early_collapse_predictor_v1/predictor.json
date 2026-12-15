@@ -1,6 +1,6 @@
 {
   "candidate": "longest_class_capsule",
-  "contract_sha256": "0d6210f98c7b003c54b0d24e99a940369eee64e7fc72fe02cc2c1631ecb0be98",
+  "contract_sha256": "53d5212c32b44ef2defd15f67a5c29e6109a9bf29f9e755a0a4e5d6de2170f05",
   "counts": {
     "collapses": 104,
     "duplicates_dropped": 195,
