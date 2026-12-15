@@ -264,7 +264,15 @@ construction XD1 uses is standard elsewhere, and is stated as such: Dosovitskiy 
 write that, unlike an autoencoder, "the encoder part stays fixed and only the decoder is
 optimized"; Alain and Bengio (2016) block the gradient from their probes into the model;
 the sparse-autoencoder work of Bricken et al. (2023) and Cunningham et al. (2023) trains on
-cached activations of a fixed model. XD1 is therefore a known construction applied to a capsule
+cached activations of a fixed model. In genomics the construction has now been applied as
+well: Decode-gLM (Maiwald et al., 2025, bioRxiv 2025.10.31.685860) trains sparse autoencoders
+on cached Nucleotide Transformer activations, reads the features against more than 60
+functional annotations, and confirms through a randomly initialised model that they come from
+pretraining, which is XD1's C1 control in a genomic setting. It reads its features by
+annotation and not by decoding a latent into bases, so it is a precedent for the construction
+and for the control, not for the reading. That paper is verified from its abstract only
+(R-972). XD1 is therefore a known construction applied to a capsule
+
 model, not a new method, and the proposal claims no novelty for it.
 
 **The limits that construction has, and how section 5 answers each.**

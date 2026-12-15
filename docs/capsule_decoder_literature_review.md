@@ -402,6 +402,22 @@ is optimized; Alain and Bengio (2016) block the gradient from their probes into
 the model; Bricken et al. (2023) and Cunningham et al. (2023) train sparse
 autoencoders on cached activations of a fixed model.
 
+**The same construction in genomics, read by annotation rather than by sequence.**
+Decode-gLM (Maiwald et al., 2025, bioRxiv, posted 2025-11-03) trains sparse
+autoencoders on Nucleotide Transformer activations and reads the resulting
+features against more than 60 functional annotations, steering a prediction
+toward the A1408G aminoglycoside-resistance mutation in 16S rRNA, and confirming
+through "probing a randomly initialised model" that the features were learned in
+pretraining [all M per the abstract]. This is the probing construction of
+Dosovitskiy and Brox applied to a genomic model, and its randomized-model check
+is the control XD1 calls C1. It is **not** a latent read by decoding into bases:
+the features are matched to annotations, and the only decoder in the paper is
+the SAE's own decoder matrix, on whose weights a second-level SAE is trained.
+The paper was found by the systematic screening of R-959 and reported in R-972;
+it was verified from the Europe PMC record of its abstract only, so the layers,
+dictionary size, loss and the exact form of the random-model control are
+unchecked here, and nothing is claimed about the parts of the paper not read.
+
 **What that literature says the construction cannot support.**
 - The decoder supplies a prior. Dosovitskiy and Brox report that AlexNet
   features carry no colour, yet their reconstructions are coloured and the
@@ -622,6 +638,7 @@ verified; **code** = public code read, paper not.
 | Belinkov (2022). Probing classifiers: promises, shortcomings, and advances. Computational Linguistics 48(1):207-219 | <https://arxiv.org/abs/2102.12452> | full (arXiv version; the publisher page returned 403 and the DOI is **not verified**) |
 | Bricken et al. (2023). Towards monosemanticity | <https://transformer-circuits.pub/2023/monosemantic-features/index.html> | full |
 | Cunningham et al. (2023). Sparse autoencoders find highly interpretable features in language models. ICLR 2024 | <https://arxiv.org/abs/2309.08600> | full (ar5iv) |
+| Maiwald, Jedryszek, Draye, Schölkopf, Morris & Crook (2025). Decode-gLM: tools to interpret, audit, and steer genomic language models. bioRxiv | <https://doi.org/10.1101/2025.10.31.685860> | abstract only (Europe PMC record; bioRxiv rate-limited) |
 | Killoran et al. (2017). Generating and designing DNA with deep generative models | <https://arxiv.org/abs/1712.06148> | full (ar5iv) |
 | Wang et al. (2020). Synthetic promoter design in *E. coli*. Nucleic Acids Res 48(12):6403 | <https://doi.org/10.1093/nar/gkaa325> | full (PMC7337522; supplementary figures not opened, so the generator's output parameterization is **not verified**) |
 | Zrimec et al. (2022). Controlling gene expression with deep generative design of regulatory DNA. Nat Commun 13:5099 | <https://doi.org/10.1038/s41467-022-32818-8> | partial (PMC9427793; Methods truncated) |
@@ -721,10 +738,14 @@ These are gaps in the literature as read, not proposals.
     ScienceDirect, Europe PMC, Semantic Scholar and a search for any open copy,
     and found no legal route (§5.3).
 11. No capsule paper trains a decoder on a frozen encoder purely to interpret
-    it, and no genomics paper reads a latent dimension by decoding it into a
-    sequence (§5.3). What such a reading would be worth in either field is
-    therefore untested, and the probing literature's answer is that controls,
-    not reconstruction quality, decide what it may claim.
+    it (§5.3). In genomics the frozen-encoder probe itself does exist -
+    Decode-gLM trains sparse autoencoders on cached Nucleotide Transformer
+    activations and even applies the randomized-model control - but it reads its
+    features against functional annotations, not by decoding a latent into
+    bases, so no paper in either field reads a latent dimension by decoding it
+    into a sequence. What such a reading would be worth is therefore untested,
+    and the probing literature's answer is that controls, not reconstruction
+    quality, decide what it may claim.
 12. The published i6mA-Caps has no decoder, while its public code does. Nothing
     in the paper or the repository explains the difference, and no ablation of
     it exists.
