@@ -3071,6 +3071,24 @@
       "started_at_utc": "2026-12-11T12:14:58Z",
       "status": "completed",
       "working_directory": "/home/lauro/dprom/pgcaps_shift/repo-30a9c21"
+    },
+    {
+      "command": "SUFFIX= pgcomb_launch.sh (sha256 d2f6eb83...): pgcomb.py (51a1b484...) bound_pad, bound_rpad, shift, bound_pad_shift, bound_rpad_shift x seeds 0-9, 60 epochs, xargs -P8, OMP_NUM_THREADS=1, one retry for fits without a report",
+      "configuration": "none (scratch script; combined PGCaps position test on PG2v5m, pgshift2 design: |delta| <= 15 with zero or random-base padding, and training on all offsets 0-41)",
+      "exit_code_path": "/home/lauro/dprom/pgcaps_shift/pgcomb/exit_code",
+      "finished_at_utc": "2026-12-12T11:32:07Z",
+      "job_id": "pgcaps-combined-position-bioserver02",
+      "launcher": "nohup_setsid",
+      "log_path": "/home/lauro/dprom/pgcaps_shift/pgcomb_launch.log; per fit /home/lauro/dprom/pgcaps_shift/pgcomb/<arm>_s<seed>.json",
+      "notes": "Exploratory synthetic follow-up of R-880, owner choice 2026-12-11 in chat (zero and random-base padding side by side). No learning-rate decay: the PGCaps decay batch did not help. Reference bound arm not rerun (R-880 seeds 0-4 plus sq seeds 5-9). 3-epoch smoke passed (bound reproduced R-880). Launcher PID 27640. Estimate about 10 h; research log pending. Correction 2026-12-15 by the Experiments session (R-981): this entry still read status running three days after the job ended, and it had never been committed. Verified on bioserver02 at 18:29Z before the edit: PID 27640 gone and the host idle, and ~/dprom/pgcaps_shift/pgcomb/ holds exit_code 'first 0 retry 0 (0)', a finished marker of 2026-12-12T11:32:07Z, 105 files and 50 per-fit json over the arms bound_pad, bound_pad_shift, bound_rpad, bound_rpad_shift and shift, the last written 11:32:07Z. Status set to completed and finished_at_utc added, 12 h 47 min against the 10 h estimated; nothing else touched, and the readout is still its owning session's to write.",
+      "pid": 27640,
+      "result_paths": [
+        "/home/lauro/dprom/pgcaps_shift/pgcomb/"
+      ],
+      "server": "bioserver02",
+      "started_at_utc": "2026-12-11T22:44:54Z",
+      "status": "completed",
+      "working_directory": "/home/lauro/dprom/pgcaps_shift/repo-30a9c21"
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
