@@ -21543,3 +21543,11 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Integrity.** `sha256sum -c` over the returned tree: 41 of 41 files match.
 - **In the thesis.** `docs/thesis/figures/class_capsule_orientation.{py,pdf,tex}` and a new subsection of the discussion's interpretability section, which until now held only a placeholder sentence. The text states that the length-only view restates the score, gives the result, and bounds it: class capsules only, two panels, nothing about the primary capsules or the routing, and no claim that the directions encode any property, only that they vary. The thesis compiles with no undefined or duplicated reference; the float, its caption, the list-of-figures entry and the cross-references were checked in the compiled PDF.
 - **State.** No gate, contract, release, dataset or split changed. No model was run and no test partition was scored. The reading is descriptive and feeds no model, feature, seed or threshold decision.
+
+## R-1010 · 2026-12-16 · Thesis review finding R67: GraphPro is stated as excluded in chapter 4 too
+
+- **Request.** The owner approved review finding R67 ("Sim, siga pelo R67").
+- **Problem.** `chapters/04_materials_and_methods.tex` said "GraphPro is retained for exploratory provenance pending independent validation of its labels", which reads as inclusion, while chapter 10 calls its exclusion a curation contribution and both abstracts keep it outside the confirmatory scope. Chapters 7 and 9 already state the exclusion and its reasons.
+- **Source read.** `docs/dataset_eligibility.md` rows E6 and E7: GraphPro fails the source-label-semantics criterion and "All eight are excluded from confirmatory use and kept as exploratory provenance"; the *C. pneumoniae* organism mapping was corrected but the dataset stays excluded.
+- **Change.** Chapter 4 now says GraphPro is excluded from the eligible scope because strand and other metadata fields stand in for a documented construction of its classes, points to Section~\ref{sec:protocol-integrity}, where chapter 7 states the same criterion, and says the eight datasets are kept only as exploratory provenance. Chapter 10 was not touched; it was already right.
+- **Scope.** Text only. The thesis compiles with no undefined references or citations.
