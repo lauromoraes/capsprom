@@ -21615,3 +21615,17 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Why no further code.** Only the reference can say how many configurations the G0 grid held, so the number 12 cannot come from inside the function. It could be read from the stage 2 contract, which v3 pins by SHA-256, but that would make the check depend on a second contract and would break stage 1, whose trio runs its own grid. The file hash is what protects this: `read_inputs` verifies both G0 ledgers, and the pinned files carry 6 and 12 configurations per dataset, measured. Reaching case K means replacing a hash-verified file, which no run can do by accident.
 
 - **State.** No code or contract change. The grid release is still a draft with its gate closed, and the owner's authorization is the only step left.
+
+## R-1016 · 2026-12-16 · The stage 3 residual is any uniformly smaller reference, not one shape; R-1015 is corrected
+
+- **Why.** R-1015 measured one case, a single configuration absent from every dataset passing at 612, and called it the boundary exactly. The second code review pushed the same shape further and found the statement too narrow. Remeasured here and it is: what the two rules hold is the shape of the rectangle, never its size.
+
+- **Measured, on the real ledgers.** With the reference cut uniformly across every dataset the check passes at whatever remains: 6 + 12 configurations per dataset gives 648, 6 + 1 gives 252, 1 + 1 gives 72, and a halved 3 + 6 gives 324. Stage 1 behaves the same, 54 full and 51 with one XGBoost configuration removed uniformly. So R-1015's "that is the boundary exactly" is corrected: the residual is not one configuration missing uniformly but any uniformly smaller reference, and 612 was one point on it.
+
+- **What this does not change.** The conclusion of R-1014 and R-1015 stands and is now measured over the family of cases rather than one of them: the code carries the shape, every dataset covered in every family of the pilot's own configurations with the identical configuration set within a family, and the arithmetic 6, 12, 18 and 648 is carried by the hash of the two G0 ledgers that `read_inputs` verifies. Reaching any point of the residual means replacing a hash-verified file. The second review withdrew its recommendation to pin `report_inputs.reference_trials` on exactly this reading.
+
+- **Both reviews are closed, with no false positive on the shapes that must pass.** Verified independently at this commit: stage 3 at 648, stage 2 at 648, stage 1 at 54, stage 1 with a configuration the G0 grid never ran removed uniformly at 51, and families of unequal size, 6 against 12, which is the normal shape here. `tests/test_positional_pilot.py` on bioserver04 at `a00a58b3`: 15 passed, 1 skipped.
+
+- **One form note for a future contract, not a risk now.** A reference pinned for a family the pilot does not fit aborts the coverage rule. That is the right outcome, but it aborts for a pair in excess rather than a pair missing and the message does not distinguish the two. It is unreachable while every contract here fits both families, so it is recorded rather than coded around.
+
+- **State.** No code or contract change in this entry. The grid release is still a draft with its gate closed and the owner's authorization is the only step left.
