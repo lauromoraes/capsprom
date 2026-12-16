@@ -6,9 +6,8 @@ Drafted 2026-12-05 at the owner's request (R-655): compare the recent CapsProm s
 name the most promising options, choose a "best version" of Tuned CapsProm (G3), and propose
 a capsule architecture designed for promoter recognition. This is a proposal only. Nothing
 here is approved, versioned, or run. No gate, contract, release, dataset, or split changed.
-That sentence describes the proposal as drafted: Proposal B has since been approved in stages
-and run, and section 3.0 records where the line stands (added 2026-12-16). Proposal A's own
-state is in the research log, not here.
+That sentence describes the proposal as drafted: both proposals have since been approved in
+stages and run, and sections 2.0 and 3.0 record where each line stands (added 2026-12-16).
 Owner decision D1 (R-655): wait for the content-pooling stage 2 and capsule-dimension readouts
 before freezing the best version. D3 (R-666): Proposal B starts at the synthetic stage only
 (`configs/pgcaps_synthetic_stage_v1.yaml`). D2 and D4 remain open.
@@ -90,6 +89,45 @@ within ±0.005 of SB0, N0 (stem normalization) collapses on *P. putida* (15 of 5
 
 ## 2. Proposal A: the best version of Tuned CapsProm (G3)
 
+### 2.0 State of the line (added 2026-12-16; the proposal below is as drafted)
+
+Everything from 2.1 on is the proposal as written on 2026-12-05 and is left unchanged. This
+section records what has been run since. The research log governs. **Every ranked addition and
+every lever that was run came back negative, so the v3 lock of 2.1 stands — now by measurement
+and not only by argument.**
+
+- **The consolidation pilot of 2.2 was run as pilot K and no arm helps (D2 accepted R-825,
+  contract approved R-829, readout R-839).** Arms K1 to K4 on the shared trio, seeds 13, 29, 42,
+  71 and 101, 300 of 300 fold jobs, no collapsed fold. Median paired difference against the K0
+  anchor on *C. pneumoniae* / *E. coli* σ70 / *P. putida*:
+  - **A1, the 3-mer and GC second input (K1):** −0.038 / +0.012 / +0.023. Up on the two larger
+    sets with the information control met (K1 − K2 is +0.050 / +0.026 / +0.028), but down on the
+    small set, so the rule is not met and it is not adopted. It is the one descriptive lead the
+    pilot left: the vector branch carries information beyond the one-hot input on the larger
+    sets, and any further use is a new question read on GC-matched negatives (F-203).
+  - **X2, shift augmentation (K3, ±2 nt):** −0.051 / +0.005 / −0.040. It blurs the position
+    signal the lock uses, which is the risk 2.3 named. (A ±10 nt shift later became the W0s arm
+    of the PGCaps shift control and costs 0.03 to 0.12 unshifted MCC, R-989.)
+  - **X3, exponential first layer (K4):** −0.099 / −0.046 / −0.007, with median best epochs 47,
+    42 and 16 against 27, 15 and 5, so it trains slowly and near the 50-epoch cap.
+- **A2 was never run as proposed, and its line was stopped.** T3-i6-o16 was not an arm of the
+  approved pilot. Content-pooling stage 2 kept no content arm, the search study gave locks t48,
+  t24 and t22 (R-783), and the owner stopped the SparseCapsProm 36-dataset search on both hosts
+  (R-851, R-852). **A3 was never re-tested**; it rests on the pre-proposal evidence (R-591).
+- **The levers that were run.** X1, seed ensemble: **stability only** — median gain +0.0002 at
+  k = 2 to +0.0026 at k = 10 over the 36 datasets, with the gain sitting on the low-MCC iPro-MP
+  sets (R-670). X4, lock boundary: descriptive, **the locks sit on frozen-space edges mostly
+  through rule B** (a median of 3 edges, only 1 of 36 locks is the best trial, best minus lock a
+  median 0.007), and the search criterion points only weakly past them (R-780). X5, label noise:
+  pilot Z ran, **no arm helps** and the G3 loss stays as it is (R-777). **X6 was never run** and
+  remains a proposal. Beside them, the primary-kernel pilot J, proposed after this document,
+  also found nothing: kernel 5 does not help, the frozen space's lower bound is not binding
+  (R-826).
+- **D1 is formally still open.** The two readouts it waited for have landed, and in practice the
+  G3 refit v3 is the tuned CapsProm the thesis experiments use: the routing ablation (E8, R-864)
+  and the token-representation ablation (E9, R-867, test reading R-960) run at its locks, with
+  test partitions read under their own releases. No log entry records the freeze as a decision.
+
 ### 2.1 Recommendation: freeze the G3 refit v3 as the best version
 
 The G3 lock with dynamic routing, F1 and SB2 at twice the lock's rate
@@ -130,7 +168,8 @@ and W fit times).
 
 ### 2.3 Further levers for G3 (added R-655, owner request)
 
-Levers beyond the additions of section 2.2, none run yet. Each needs its own versioned contract
+Levers beyond the additions of section 2.2, none run yet (X1, X2, X3, X4 and X5 have since been
+run, all negative or descriptive; see 2.0). Each needs its own versioned contract
 and is read on inner validation of train(D) only.
 
 | Rank | Lever | Rationale and evidence | Cost | Main risk |
