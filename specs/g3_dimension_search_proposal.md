@@ -134,6 +134,8 @@ between the stages.
 ## 8. Owner decisions
 
 - E1. Run S1 as designed, on the 13 screening datasets (recommended), or on the trio only.
+  Decided 2026-12-16 ("Os 13 datasets"): the 13 screening datasets, so the S1 report can revise
+  rule A on the same datasets rule A used (R-1003). The contract itself is not approved by this.
 - E2. Whether S2 may regenerate the locks at all, given the cascade of section 5 — the answer
   decides whether D1 can ever be closed by a search, or should be closed another way.
 - E3. Which host. S1 fits beside other work; S2 needs a GPU for about three days.
