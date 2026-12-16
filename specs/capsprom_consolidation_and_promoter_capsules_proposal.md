@@ -230,9 +230,11 @@ chronology with every contract path.
   with or without the C10 bias (R-880). The fixes tried since have not resolved it — relative
   pair binding in place of C6 (R-907), the cosine learning-rate decay that worked for MotifCaps
   (R-983), and the dilation study, which passed no arm and keeps window 9 with dilation 4
-  (R-881). Padding alone carries the bounded model across the shifted offsets (R-984). This is
-  the open design problem of the line; `docs/motif_capsule_architecture_review.md` section 3.3
-  carries the diagnosis and the test plan.
+  (R-881). Padding alone carries the bounded model across the shifted offsets (R-984) — and what
+  that leaves open, as the session that ran it puts it, is whether the padding corrects the
+  mechanism or only moves the boundary far enough not to bite at those offsets; the two are
+  different things for whoever picks this up. That is the open design problem of the line;
+  `docs/motif_capsule_architecture_review.md` section 3.3 carries the diagnosis and the test plan.
 - **Not run.** PG0, PG3 and PG4 of the ladder in 3.4 were never run on project data; stage 3 of
   3.5 was never entered. All PGCaps runs are exploratory, on inner validation folds or
   synthetic rows; no test partition has been read at any point.
