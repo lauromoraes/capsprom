@@ -127,6 +127,11 @@ eight single-thread CPU processes at nice 10, no GPU, run folder
 `/mnt/nupeb/dprom/substitution_sensitivity_v2_stage_1b`, expected to end near
 05:00 UTC on 2026-12-17 (7 to 10 h). The GPU stays free.
 
+`homegpu01` answers again at 21:41 UTC on 2026-12-16, 2 minutes after a boot: load
+0.1, GTX 1080 at 0% with 482 MiB in use, `/` at 11% with 856 GB free, no job. It
+was also unreachable on the morning of 2026-12-15 (reported by the MONITOR
+session); the cause of the outages was not investigated.
+
 `homegpu01`, home 96 GB: `~/dprom` 43 GB (`capsprom_g3_token_ablation_a1_v1` 25 GB,
 `capsprom_g2a_local_final_v1_h2` 14 GB), `~/capsprom_runs` 37 GB
 (`modeling_pilot_w_v1` 11 GB), `~/install` 6.9 GB of wheels.
