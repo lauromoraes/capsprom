@@ -19,6 +19,8 @@ PATH = ROOT / "configs/positional_classical_features_pilot_v1.yaml"
 CONTRACT = yaml.safe_load(PATH.read_text(encoding="utf-8"))
 PATH_V2 = ROOT / "configs/positional_classical_features_pilot_v2.yaml"
 CONTRACT_V2 = yaml.safe_load(PATH_V2.read_text(encoding="utf-8"))
+PATH_V3 = ROOT / "configs/positional_classical_features_pilot_v3.yaml"
+CONTRACT_V3 = yaml.safe_load(PATH_V3.read_text(encoding="utf-8"))
 
 
 def _sha(path: Path) -> str:
@@ -206,6 +208,31 @@ def test_the_stage_2_grid_release_pins_the_contract_and_opens_only_its_grid(tmp_
     assert pf.gate(PATH_V2, opened)
     with pytest.raises(ValueError, match="different contract"):
         pf.gate(PATH, opened)  # the stage 1 contract is not in this release's scope
+
+
+def test_the_stage_3_contract_only_widens_the_grid():
+    pilot = pf.load_pilot(PATH_V3, ROOT)  # checks every inherited pin
+    for key in ("inherits", "conditions", "datasets", "partitions", "arms", "selection", "readings", "report_inputs"):
+        assert CONTRACT_V3[key] == CONTRACT_V2[key], key  # stage 3 changes the grid and nothing else
+    v2_lr = CONTRACT_V2["models"]["logistic_regression"]["grid"]["C"]
+    v3_lr = CONTRACT_V3["models"]["logistic_regression"]["grid"]["C"]
+    assert set(v2_lr) < set(v3_lr) and sorted(set(v3_lr) - set(v2_lr)) == [1e-06, 1e-05]
+    v2_x, v3_x = (c["models"]["xgboost"]["grid"] for c in (CONTRACT_V2, CONTRACT_V3))
+    assert set(v2_x["max_depth"]) < set(v3_x["max_depth"]) and sorted(set(v3_x["max_depth"]) - set(v2_x["max_depth"])) == [8]
+    assert set(v2_x["n_estimators"]) < set(v3_x["n_estimators"]) and sorted(set(v3_x["n_estimators"]) - set(v2_x["n_estimators"])) == [1000]
+    assert v3_x["learning_rate"] == v2_x["learning_rate"]
+    assert {c.family for c in pilot.configs} == {"logistic_regression", "xgboost"}
+    assert len(pilot.configs) == len(v3_lr) + len(v3_x["max_depth"]) * len(v3_x["n_estimators"]) * len(v3_x["learning_rate"]) == 32
+    shared = {(c.family, tuple(sorted(c.params.items()))) for c in pf.grid_configurations(CONTRACT_V2["models"])}
+    assert shared < {(c.family, tuple(sorted(c.params.items()))) for c in pilot.configs}  # every stage 2 configuration is still in
+    assert len(pf._new_ledger(pilot, None)["trials"]) * 5 == CONTRACT_V3["cost"]["fits"] == 46080
+    assert not any("test.csv" in f for c in pilot.datasets.values() for files in c.values() for f in files.values())
+    assert CONTRACT_V3["study"]["confirmatory_use_enabled"] is False
+    assert CONTRACT_V3["study"]["approved_on"] is None and CONTRACT_V3["execution_gates"] == {
+        "owner_study_approval": False, "full_grid_enabled": False}
+    assert CONTRACT_V3["study"]["predecessor"]["contract_sha256"] == _sha(PATH_V2)
+    with pytest.raises(ValueError, match="closed"):
+        pf.gate(PATH_V3, None)  # no release exists for this contract
 
 
 def test_the_cluster_rule_aggregates_within_clusters_and_leaves_the_sensitivity_ones_out():

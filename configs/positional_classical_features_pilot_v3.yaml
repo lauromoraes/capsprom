@@ -1,0 +1,297 @@
+# Stage 3 contract of the positional-feature pilot for the classical baselines (PF): the stage 2
+# study with a wider search grid. Successor of
+# configs/positional_classical_features_pilot_v2.yaml (R-990), which it does not replace: v2
+# keeps its own ledger and readout. Datasets, conditions, arms, folds, seeds, selection rule,
+# and readings are unchanged; only models.*.grid changes, so stage 2 and stage 3 answer the same
+# question over a larger configuration space. Reason: in the stage 2 readout the chosen
+# configuration of the positional arms sits on the grid boundary far more often than that of
+# PF0, so their gains are measured against a ceiling the grid imposed and PF0 never met. A gain
+# read under an unequal ceiling understates the arm that is pinned. Descriptive and exploratory:
+# its motivation uses test results already known (R-857, R-860) and now also the stage 2 inner
+# folds. It selects nothing, reads no test partition, and does not change G0.
+# tests/test_positional_pilot.py checks the pins, the arms, the grid, the clusters, and the
+# closed gates.
+study:
+  name: positional-classical-features-pilot-v3
+  version: 3.0.0
+  status: design_drafted_execution_blocked
+  drafted_on: '2026-12-16'
+  approved_on: null  # the owner has not approved this contract; no release may open its gate
+  approved_by: null
+  approval_log: null
+  specification: specs/positional_classical_features_pilot_proposal.md
+  setting: local
+  confirmatory_use_enabled: false
+  predecessor:
+    contract: configs/positional_classical_features_pilot_v2.yaml
+    contract_sha256: 60805bb72894f0e1cb9489451538a0a5303afe0f62ac7d26c238b7dfaf779244
+    readout: R-990
+    ledger_reused: >-
+      no. The configuration key carries its index in the grid order, and the two added penalties
+      shift every XGBoost index, so a key-based reuse of the stage 2 ledger would compare
+      different configurations. The 18 shared configurations are refitted here under the same
+      settings; reuse would need a code change and an equivalence proof, which this contract
+      does not take on. The stage 2 ledger stays as it is and keeps its readout
+  owner_decisions:
+    stage: the recon pilot trio first; the 36 datasets only by a later decision (2026-12-13)
+    rule: the cluster rule of the proposal, section 6, for stage 2 (2026-12-13)
+    name: classical models with positional features, for arms PF1 to PF3 (2026-12-13)
+    grid: widen the grid for the positional arms (2026-12-16)
+
+inherits:
+  g0_grid:
+    path: configs/g0_local_grid_v2.yaml
+    sha256: 065b95c629f3e9ff756b9db55b16c39e81d68f68f95d2e855b028ab3e53eb6c9
+  g0_grid_xgboost:
+    path: configs/g0_local_grid_v1.yaml
+    sha256: 07d7501bcb6b561b2f1237b8d194a2530331c610b2b16e3805d63a2ec79d4dba
+  orig_training_contract:
+    path: configs/prokaryotic_orig_common_training_v2.yaml
+    sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  orig_materialization_record:
+    path: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+    sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  recon_training_contract:
+    path: configs/prokaryotic_recon_training_v1.yaml
+    sha256: 0d8d3e19fe002a585bf86f45904ba67a7c346fab10dd31c24c2fbc23f133f2e1
+  recon_materialization_record:
+    path: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+    sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  dependency_manifest:
+    path: configs/dataset_dependency_manifest_v5.yaml
+    sha256: ba8c68b4d90d004dba21537edc4fdfac018a6eb1cd84600357060e0c2f9fcb15
+
+conditions:
+  orig-common-v1:
+    materialization_record: orig_materialization_record
+    materialized_root: data/interim/prokaryotic_orig_common_training_v2
+  recon:
+    materialization_record: recon_materialization_record
+    materialized_root: data/interim/prokaryotic_recon_training_v1
+
+source_negatives:  # the inherited negatives are not one condition; every orig-common-v1 reading names the construction
+  cdbprom: a downstream window per positive
+  cnnprom: an opposite-strand CDS window per positive
+  ipro-mp: a CDS window and an intergenic window per positive
+
+datasets:  # the 36 of the training contract; cluster and scope from the dependency manifest above
+  - {name: cdbprom-anabaena-sp, cluster: cdbprom-anabaena, scope: primary,
+     identities: {orig-common-v1: cdbprom-anabaena-sp.orig-common-v1, recon: cdbprom-prokaryotic-anabaena_sp.recon-genomic-v3}}
+  - {name: cdbprom-bacillus-amyloliquefaciens, cluster: bacillus-cross-source, scope: primary,
+     identities: {orig-common-v1: cdbprom-bacillus-amyloliquefaciens.orig-common-v1, recon: cdbprom-prokaryotic-bacillus_amyloliquefaciens.recon-genomic-v3}}
+  - {name: cdbprom-chlamydophila-pneumoniae, cluster: cdbprom-chlamydophila, scope: primary,
+     identities: {orig-common-v1: cdbprom-chlamydophila-pneumoniae.orig-common-v1, recon: cdbprom-prokaryotic-chlamydophila_pneumoniae.recon-genomic-v3}}
+  - {name: cdbprom-corynebacterium-glutamicum, cluster: cdbprom-corynebacterium, scope: primary,
+     identities: {orig-common-v1: cdbprom-corynebacterium-glutamicum.orig-common-v1, recon: cdbprom-prokaryotic-corynebacterium_glutamicum.recon-genomic-v3}}
+  - {name: cdbprom-helicobacter-pylori, cluster: cdbprom-helicobacter, scope: primary,
+     identities: {orig-common-v1: cdbprom-helicobacter-pylori.orig-common-v1, recon: cdbprom-prokaryotic-helicobacter_pylori.recon-genomic-v3}}
+  - {name: cdbprom-klebisiella-pneumoniae, cluster: enteric-cross-source, scope: primary,
+     identities: {orig-common-v1: cdbprom-klebisiella-pneumoniae.orig-common-v1, recon: cdbprom-prokaryotic-klebisiella_pneumoniae.recon-genomic-v3}}
+  - {name: cdbprom-mycrobacterium-tuberculosis, cluster: cdbprom-mycobacterium, scope: primary,
+     identities: {orig-common-v1: cdbprom-mycrobacterium-tuberculosis.orig-common-v1, recon: cdbprom-prokaryotic-mycrobacterium_tuberculosis.recon-genomic-v3}}
+  - {name: cdbprom-pseudonomas-aeruginosa, cluster: cdbprom-pseudomonas, scope: primary,
+     identities: {orig-common-v1: cdbprom-pseudonomas-aeruginosa.orig-common-v1, recon: cdbprom-prokaryotic-pseudonomas_aeruginosa.recon-genomic-v3}}
+  - {name: cdbprom-salmonella-typhimurium, cluster: enteric-cross-source, scope: primary,
+     identities: {orig-common-v1: cdbprom-salmonella-typhimurium.orig-common-v1, recon: cdbprom-prokaryotic-salmonella_typhimurium.recon-genomic-v3}}
+  - {name: cdbprom-streptomyces-coelicolor, cluster: cdbprom-streptomyces, scope: primary,
+     identities: {orig-common-v1: cdbprom-streptomyces-coelicolor.orig-common-v1, recon: cdbprom-prokaryotic-streptomyces_coelicolor.recon-genomic-v3}}
+  - {name: cdbprom-synechocistis, cluster: cdbprom-synechocystis, scope: primary,
+     identities: {orig-common-v1: cdbprom-synechocistis.orig-common-v1, recon: cdbprom-prokaryotic-synechocistis.recon-genomic-v3}}
+  - {name: cnnprom-bacillus-subtilis, cluster: bacillus-cross-source, scope: primary,
+     identities: {orig-common-v1: cnnprom-bacillus-subtilis.orig-common-v1, recon: cnnprom-prokaryotic-Bacillus.recon-genomic-v3}}
+  - {name: cnnprom-ecoli-sigma70, cluster: enteric-cross-source, scope: primary,
+     identities: {orig-common-v1: cnnprom-ecoli-sigma70.orig-common-v1, recon: cnnprom-prokaryotic-Ecoli.recon-genomic-v3}}
+  - {name: ipro-mp-01-acinetobacter-baumannii-atcc-17978, cluster: ipro-mp-01-acinetobacter-baumannii-atcc-17978, scope: primary,
+     identities: {orig-common-v1: ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1, recon: ipro-mp-01-acinetobacter-baumannii-atcc-17978.recon-genomic-v3}}
+  - {name: ipro-mp-02-bradyrhizobium-japonicum-usda-110, cluster: ipro-mp-02-bradyrhizobium-japonicum-usda-110, scope: primary,
+     identities: {orig-common-v1: ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1, recon: ipro-mp-02-bradyrhizobium-japonicum-usda-110.recon-genomic-v3}}
+  - {name: ipro-mp-03-burkholderia-cenocepacia-j2315, cluster: ipro-mp-03-burkholderia-cenocepacia-j2315, scope: primary,
+     identities: {orig-common-v1: ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1, recon: ipro-mp-03-burkholderia-cenocepacia-j2315.recon-genomic-v3}}
+  - {name: ipro-mp-04-campylobacter-jejuni-rm1221, cluster: graphpro-v3-campylobacter, scope: primary,
+     identities: {orig-common-v1: ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1, recon: ipro-mp-04-campylobacter-jejuni-rm1221.recon-genomic-v3}}
+  - {name: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116, cluster: graphpro-v3-campylobacter, scope: primary,
+     identities: {orig-common-v1: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1, recon: ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.recon-genomic-v3}}
+  - {name: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176, cluster: graphpro-v3-campylobacter, scope: primary,
+     identities: {orig-common-v1: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1, recon: ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.recon-genomic-v3}}
+  - {name: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168, cluster: graphpro-v3-campylobacter, scope: primary,
+     identities: {orig-common-v1: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1, recon: ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.recon-genomic-v3}}
+  - {name: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129, cluster: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129, scope: primary,
+     identities: {orig-common-v1: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1, recon: ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.recon-genomic-v3}}
+  - {name: ipro-mp-09-corynebacterium-glutamicum-atcc-13032, cluster: cdbprom-corynebacterium, scope: sensitivity,
+     identities: {orig-common-v1: ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1, recon: ipro-mp-09-corynebacterium-glutamicum-atcc-13032.recon-genomic-v3}}
+  - {name: ipro-mp-10-escherichia-coli-k-12-mg1655, cluster: enteric-cross-source, scope: sensitivity,
+     identities: {orig-common-v1: ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1, recon: ipro-mp-10-escherichia-coli-k-12-mg1655.recon-genomic-v3}}
+  - {name: ipro-mp-11-haloferax-volcanii-ds2, cluster: ipro-mp-11-haloferax-volcanii-ds2, scope: primary,
+     identities: {orig-common-v1: ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1, recon: ipro-mp-11-haloferax-volcanii-ds2.recon-genomic-v3}}
+  - {name: ipro-mp-12-helicobacter-pylori-26695, cluster: cdbprom-helicobacter, scope: sensitivity,
+     identities: {orig-common-v1: ipro-mp-12-helicobacter-pylori-26695.orig-common-v1, recon: ipro-mp-12-helicobacter-pylori-26695.recon-genomic-v3}}
+  - {name: ipro-mp-13-nostoc-sp-pcc-7120, cluster: cdbprom-anabaena, scope: sensitivity,
+     identities: {orig-common-v1: ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1, recon: ipro-mp-13-nostoc-sp-pcc-7120.recon-genomic-v3}}
+  - {name: ipro-mp-14-paenibacillus-riograndensis-sbr5, cluster: ipro-mp-14-paenibacillus-riograndensis-sbr5, scope: primary,
+     identities: {orig-common-v1: ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1, recon: ipro-mp-14-paenibacillus-riograndensis-sbr5.recon-genomic-v3}}
+  - {name: ipro-mp-15-pseudomonas-putida-kt2440, cluster: ipro-mp-15-pseudomonas-putida-kt2440, scope: primary,
+     identities: {orig-common-v1: ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1, recon: ipro-mp-15-pseudomonas-putida-kt2440.recon-genomic-v3}}
+  - {name: ipro-mp-16-shigella-flexneri-5a-m90t, cluster: enteric-cross-source, scope: sensitivity,
+     identities: {orig-common-v1: ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1, recon: ipro-mp-16-shigella-flexneri-5a-m90t.recon-genomic-v3}}
+  - {name: ipro-mp-17-sinorhizobium-meliloti-1021, cluster: ipro-mp-17-sinorhizobium-meliloti-1021, scope: primary,
+     identities: {orig-common-v1: ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1, recon: ipro-mp-17-sinorhizobium-meliloti-1021.recon-genomic-v3}}
+  - {name: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2, cluster: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2, scope: primary,
+     identities: {orig-common-v1: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1, recon: ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.recon-genomic-v3}}
+  - {name: ipro-mp-19-staphylococcus-epidermidis-atcc-12228, cluster: ipro-mp-19-staphylococcus-epidermidis-atcc-12228, scope: primary,
+     identities: {orig-common-v1: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1, recon: ipro-mp-19-staphylococcus-epidermidis-atcc-12228.recon-genomic-v3}}
+  - {name: ipro-mp-20-synechococcus-elongatus-pcc-7942, cluster: ipro-mp-20-synechococcus-elongatus-pcc-7942, scope: primary,
+     identities: {orig-common-v1: ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1, recon: ipro-mp-20-synechococcus-elongatus-pcc-7942.recon-genomic-v3}}
+  - {name: ipro-mp-21-thermococcus-kodakarensis-kod1, cluster: ipro-mp-21-thermococcus-kodakarensis-kod1, scope: primary,
+     identities: {orig-common-v1: ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1, recon: ipro-mp-21-thermococcus-kodakarensis-kod1.recon-genomic-v3}}
+  - {name: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100, cluster: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100, scope: primary,
+     identities: {orig-common-v1: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1, recon: ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.recon-genomic-v3}}
+  - {name: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168, cluster: bacillus-cross-source, scope: sensitivity,
+     identities: {orig-common-v1: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1, recon: ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.recon-genomic-v3}}
+
+partitions:
+  inner_folds: [0, 1, 2, 3, 4]  # homology-grouped; recon positives keep their orig-common-v1 fold
+  test_partitions_read: false
+  orig_to_recon_separation: >-
+    the recon build already removes every control linked by alignment, Hamming distance, or
+    genomic overlap to a native record of another partition (protocol v2, recon build v3), so
+    fold k of recon has no homology edge to the orig-common-v1 training rows that score it; the
+    runner also refuses an exact sequence match and a positive whose fold differs
+
+arms:  # unchanged from v1
+  PF0:  # the G0 input, unchanged
+    values: 66
+    features:
+      combination_mode: concatenate
+      blocks:
+        - {name: kmer_frequency_3, encoding: kmer_frequency, k: 3, normalize: true}
+        - {name: gc_content_skew, encoding: gc_content_skew, include_global: true, include_skew: true}
+  PF1:
+    values: 324
+    features:
+      combination_mode: concatenate
+      blocks:
+        - {name: one_hot, encoding: one_hot, k: 1}
+  PF2:  # nine windows starting at -60, -52, ..., +4 relative to the TSS
+    values: 576
+    features:
+      combination_mode: concatenate
+      blocks:
+        - {name: kmer_frequency_3_windows, encoding: kmer_frequency, k: 3, normalize: true, window_size: 17, step: 8}
+  PF3:  # PF0 and PF1
+    values: 390
+    features:
+      combination_mode: concatenate
+      blocks:
+        - {name: kmer_frequency_3, encoding: kmer_frequency, k: 3, normalize: true}
+        - {name: gc_content_skew, encoding: gc_content_skew, include_global: true, include_skew: true}
+        - {name: one_hot, encoding: one_hot, k: 1}
+
+models:  # the G0 grids widened in the two directions where stage 2 saturated; same grid for every arm
+  logistic_regression:
+    preprocessing: standard_scaler fitted on the training rows of each fit only
+    fixed: {solver: liblinear, max_iter: 500, class_weight: balanced, random_state: 42}
+    grid:
+      C: [0.000001, 0.00001, 0.0001, 0.001, 0.01, 0.1, 1, 10]  # the G0 six, plus two weaker penalties
+  xgboost:
+    preprocessing: none
+    fixed: {subsample: 0.9, colsample_bytree: 0.9, tree_method: hist, n_jobs: 8}
+    grid:
+      max_depth: [3, 4, 6, 8]  # the G0 three, plus 8
+      n_estimators: [300, 600, 1000]  # the G0 two, plus 1000
+      learning_rate: [0.05, 0.1]
+  extension_reason: >-
+    measured on the stage 2 ledger, over the 360 fold selections of each arm and family (36
+    datasets, 2 conditions, 5 folds). Logistic regression took one of the two smallest penalties
+    in 208 of 360 selections for PF1 and 190 of 360 for PF3, against 71 of 360 for PF0, and the
+    floor C = 0.0001 alone in 40 of 360 for PF1. XGBoost took depth 6 with 600 trees, the
+    corner of its grid, in 188 of 360 for PF1, 187 for PF3 and 178 for PF2, against 24 for PF0.
+    Both ends are therefore widened, and the same widened grid is given to all four arms: the
+    comparison is between feature sets under one search space, never between search spaces
+  grid_differs_from_g0: >-
+    yes, and on purpose. Stage 1 and stage 2 pinned the G0 grids so that PF0 would reproduce the
+    G0 ledgers exactly. That check moves here to the shared 18 configurations: PF0 on
+    orig-common-v1 must still reproduce the G0 fold MCCs on every configuration the two grids
+    share, and the added configurations are read only as part of the choice
+
+selection:  # unchanged from v1
+  seed: 42
+  scores_per_fold: MCC at probability above 0.5, and AUROC
+  configuration_read_on_fold_k: highest mean MCC over the other four folds; an exact tie to the cheaper, then the grid order
+  selects_for_other_studies: nothing
+  test_used_for_selection: false
+
+readings:  # predeclared; no p-value; families and conditions read apart
+  reference_arm: PF0
+  delta: 0.01
+  rule: clusters
+  rule_detail: >-
+    the median gain within each dependency cluster, then the median over the 24 clusters of the
+    30 primary datasets, with a 95 per cent percentile bootstrap over clusters. An arm helps
+    when that median is at least +delta and the interval excludes zero. The 6 sensitivity
+    datasets share a cluster with a primary one and are reported apart, never inside a cluster
+    median
+  uncertainty: {confidence: 0.95, resamples: 10000, seed: 20260715, minimum_clusters: 10}
+  contrasts:
+    - {reading: P1_P2, arm: PF1, baseline: PF0}  # P1 on recon (primary), P2 on orig-common-v1
+    - {reading: P3, arm: PF2, baseline: PF1}
+    - {reading: P3, arm: PF3, baseline: PF1}
+  transfer_P4: models trained on orig-common-v1 without fold k score fold k of recon; AUROC drop from the shared-positive orig-common-v1 fold
+  gap_share_P5: (arm - PF0) / (network - PF0) on orig-common-v1, MCC
+  minimum_gap: 0.01  # no share is computed below it
+  stage_2_limit: >-
+    the dependency cluster is the unit, so 24 units carry the reading; the interval is
+    descriptive, outside every Holm family, and the pilot stays exploratory (R-857, R-860 were
+    seen before it was designed)
+
+report_inputs:  # read on the workstation by `report`, never by the grid
+  g0_ledgers:  # PF0 on orig-common-v1 must reproduce these fold MCCs exactly, or nothing is read
+    logistic_regression:
+      path: outputs/remote_snapshots/g0_local_grid_v2/outputs/grid/ledger.json
+      sha256: a377224aef8c5306815f7ca78205b7ed0835a07c50b5ccdb2c9fae50bfcdab9a
+    xgboost:
+      path: outputs/remote_snapshots/g0_local_grid_v1/outputs/grid/ledger.json
+      sha256: 9727dc2286362af7d8935c435b3496ae4c1183173c80cd3834078d34eba00c85
+  networks:  # inner-fold jobs only: median over ten seeds of the mean best validation MCC; both plans cover the 36
+    G3:
+      path: outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json
+      sha256: f391dbd6d1c788a43522c2105683655174e8995dac11cd55a6adc89954abffec
+    G1:
+      path: outputs/remote_snapshots/g1_local_v1/usual/plan_state.json
+      sha256: ca6f241741d1c529bc2c735d40ad2f26528457585b175eb4bbf772d09b15f559
+
+cost:
+  fits: 46080  # 36 datasets x 2 conditions x 4 arms x 32 configurations x 5 folds
+  time: >-
+    about 11 h of wall time on bioserver04 and about 51 h of CPU time, estimated from the stage 2
+    ledger rather than from a rule of thumb: its 25,920 fits measured 2.60 h of fit wall time and
+    16.06 h of fit CPU time. The 18 shared configurations repeat that cost. For the 14 added ones
+    the per-fit CPU time is extrapolated from the measured scaling, 1.197 per depth step and 1.60
+    for 600 to 1000 trees, which puts the new XGBoost work at about 35.7 h of CPU and 4.7 h of
+    wall time at 8 threads, and the two added penalties at about 0.05 h, cheaper per fit than any
+    penalty already in the grid. The remaining 3.7 h of wall time is bookkeeping: stage 2 spent
+    2.09 h of its 4 h 41 min outside the fits, about 0.29 s per fit, on the atomic ledger rewrite
+    and the MLflow write after every fold, and that cost grows with the fit count. Ask for a 14 h
+    window. The run is resumable, so a longer one costs no work
+  bookkeeping_note: >-
+    at 46,080 fits the per-fold ledger rewrite and MLflow write become the second largest cost
+    after XGBoost. Reducing it would change the runner, so it is left to a code review and not
+    to this contract
+
+execution:
+  host: bioserver04, CPU only
+  environment: /mnt/data/dprom/envs/capsprom-py313 (R-354), the one of the G0 grids
+  data: >-
+    training files and fold manifests of the 72 identities only, checked by hash: the
+    orig-common-v1 ones are on the host (G0), the recon ones are copied from bioserver03; no
+    test file goes to the run folder. The RegulonDB-derived rows of cnnprom-ecoli-sigma70 and
+    ipro-mp-10 may be stored there (R-884)
+  workers: one job at a time; XGBoost uses 8 threads, logistic regression one
+  output_root: /mnt/data/dprom/positional_classical_features_pilot_v3/outputs
+  tracking_uri: sqlite:////mnt/data/dprom/positional_classical_features_pilot_v3/mlflow.db
+  resume: the ledger is rewritten atomically after each fold fit
+  runner: src/capsprom/positional_pilot.py and scripts/run_positional_pilot.py; release scope key pilot_contract_sha256
+  gate: full_grid_enabled
+
+execution_gates:
+  owner_study_approval: false  # not given for this contract
+  full_grid_enabled: false
