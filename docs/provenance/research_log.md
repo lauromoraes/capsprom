@@ -21338,7 +21338,7 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
   | Resumed (R-986) | 2026-12-15T20:45:06Z | 2026-12-16T11:58:39Z | 15 h 14 min | 667 |
   | Whole stage | 2026-12-11T15:02:22Z | 2026-12-16T11:58:39Z | 114 h 05 min computing, 116 h 56 min elapsed | 1620 |
 
-  The resumed segment took 15 h against the 34 to 41 h estimated in R-974. The estimate priced the 540 CNNProm jobs at the matched CNN's rate because no CNNProm job had run; they ran at about 49 jobs per hour over the eight shards (540 between 01:00Z and 11:58Z), three times the matched CNN's 16. By model, from the `profile.npz` times: tuned CapsProm 540 jobs over 81 h, matched CNN 540 over 39 h of running time across the two segments, CNNProm 540 over 11 h. A rate measured on one model does not price another.
+  The resumed segment took 15 h against the 34 to 41 h estimated in R-974. The estimate priced the 540 CNNProm jobs at the matched CNN's rate because no CNNProm job had run; they ran at about 49 jobs per hour over the eight shards (540 between 01:00Z and 11:58Z), three times the matched CNN's 16. By model, from the `profile.npz` times: tuned CapsProm 540 jobs over 81 h, matched CNN 540 over 36 h of running time across the two segments, CNNProm 540 over 11 h. A rate measured on one model does not price another.
 - **Repetition readout** (`--readout` under the same release, exit 0; output `logs/readout.json` on the host, SHA-256 `40bc3968…`, not committed). The rule fixed in the contract is the smallest candidate whose pooled Monte Carlo standard error is at most 0.01 at every window start, pooled over the inner folds and the three models.
 
   | R | Pooled maximum SE (the rule) | Per-job maximum SE (diagnostic only) |
