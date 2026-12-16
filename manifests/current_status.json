@@ -42,64 +42,33 @@
       "summary_available": true
     }
   },
-  "generated_at_utc": "2026-12-07T17:55:24.909113+00:00",
+  "generated_at_utc": "2026-12-15T22:50:19.063350+00:00",
   "graphpro_policy": "configs/graphpro_deferral_policy_v2.yaml",
   "next_action": "18 of 18 datasets trained (900 inner folds); decide on opening the 180 v4 final fits",
   "remote_jobs": {
     "available": true,
     "jobs": [
       {
-        "checkpoint_paths": [
-          "outputs/capsprom_dynamic_dimension_pilot_v1/units/"
-        ],
-        "command": "./run_dd.sh (sha256 b226f211...): PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_dynamic_dimension_pilot.py prepare (once), then CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /mnt/nupeb/dprom/envs/capsprom-py313-torch2130-cu126/bin/python scripts/run_dynamic_dimension_pilot.py run --release configs/capsprom_dynamic_dimension_pilot_v1_release_v1.yaml --device cuda",
-        "configuration": "configs/capsprom_dynamic_dimension_pilot_v1_release_v1.yaml",
-        "exit_code": null,
-        "exit_code_path": "logs/exit_code",
-        "integrity_status": "snapshot_1347_files_and_12_training_files_sha256_matched",
-        "job_id": "capsprom-dynamic-dimension-pilot-v1",
-        "last_checked_at_utc": "2026-12-07T09:55:00Z",
+        "command": "launch.sh: 8 shards of PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_substitution_sensitivity.py --stage 1a --release configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml --device cpu --shard <i>/8, with CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
+        "configuration": "configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml (contract configs/substitution_sensitivity_v2.yaml 9fed9ce7...)",
+        "exit_code_path": "substitution_sensitivity_v2/logs/exit_code_shard-<i>",
+        "job_id": "substitution-sensitivity-v2-stage-1a-bioserver03",
         "launcher": "nohup_setsid",
-        "log_path": "logs/run_dd.log",
-        "notes": "R-729, R-746, R-765. Dynamic-routing capsule dimension pilot: d_in x d_out at each G3 lock under F1 (main grid, six datasets) and vote scaling x routing iterations (sub-grid, trio), 657 units, 3,285 inner-fold fits, seeds 42 to 44, no test file. Contract e44b0f42..., release ce150fd4... (authorized by the owner, \"Authorize on bioserver03\"). Code 6814ee3 as an LF git archive (d2a21645...), 1,347 files verified (logs/snapshot.sha256, SNAPSHOT_COMMIT). The twelve contract-v2 training files and fold manifests copied on the host from the G3 study copy and matched to the materialization record (logs/data_SHA256SUMS); CNNProm E. coli training rows under R-152, R-172, R-175. CPU dry check passed on the draft (logs/dry_check_cpu.txt: load_pilot, materialized_inputs, 219 arms built, 3,285 fits, run refused without a release and with the draft); on the authorized snapshot (logs/dry_check_release.txt) the release is accepted and the output folder is free. Queued by the host-side waiter /mnt/nupeb/dprom/ops/chain_dd.sh (caaab685..., started 2026-12-07T02:11:40Z, PID 56532, boot-time resume row chain-dd, backup resume_jobs.tsv.bak-chain-dd; log ops/chain_dd.log): it waits for chain_g3f (G3 refit v3 final fits, after pilot Z) to exit with code zero and for a free RTX 3060, runs the GPU dry check (logs/gpu_check_dd.py cee70b57..., result logs/dry_check_gpu.txt: corners at r5, peak memory, measure on CUDA), adds the resume row capsprom-dynamic-dimension-pilot-v1, and starts run_dd.sh; any non-zero exit stops it. Estimate about 30 to 45 GPU h. chain_g3f exited 0 at 2026-12-07T04:31:40Z; the GPU dry check passed (logs/dry_check_gpu.txt: RTX 3060, peak 201.6 MiB of 11,910 over the 24 corners at r5, measure on CUDA ok); the waiter added the resume row and started run_dd.sh (PID 57711) at 04:31:48Z, its Python run PID 57753 (R-770). 921 of 3,285 fold jobs completed at 09:53Z.",
-        "remote_process_id": 57753,
+        "log_path": "substitution_sensitivity_v2/logs/shard-<i>.log, shard-<i>.resume.log; logs/started_at, logs/finished_at",
+        "notes": "R-886. Substitution sensitivity (E11, thesis Exp 8), stage 1a: inner-fold calibration of R, run once at R=50 (prefixes 10, 20, 50 read afterwards). 1620 jobs (G3 v3, G2a, G1 x 36 datasets x seeds 13, 29, 42 x 5 inner folds) on the bioserver03 CPU in 8 shards, 1 thread each, nice 10, no GPU (E9 holds it). No test file read. Code 5e242ee6 as an LF git archive, verified file by file; data and model outputs linked read-only from the G3 v3, G2a and G1 run folders; dry check passed and the command without a valid release is refused. Started 2026-12-11T15:02:22Z (launcher PID 241350); estimated end about 2026-12-13T13:00Z (about 46 h, R-885). Interrupted by a bioserver03 reboot at 2026-12-15T17:54:13Z, reported by MONITOR and verified here (R-974): no shard process survived, and no exit code and no finished_at were written, so the stage did not end, it was cut. The eight plan states hold 953 of 1620 jobs completed and 667 pending, none with an error field: tuned_capsprom 540 of 540, matched_cnn 413 of 540, cnnprom 0 of 540. Last write 17:53:06Z, 969 files and 57 MB under jobs/, /mnt/nupeb mounted and the outputs intact. Largest absolute unperturbed fold MCC difference 2.607e-03 over the 953 jobs (tuned CapsProm, cdbprom-streptomyces-coelicolor, seed 42, fold 1), 15 of them nonzero, 7 positive and 8 negative, median 0; the field is signed and R-974 first reported the largest positive value, 5.455e-04, corrected in R-976. Resumed on the owner's word at 2026-12-15T20:45:06Z (R-986) with resume.sh, sha256 d68cea21f57cc4e7e3555a7e627e0543db3ca09e32878fb3056a5a290153899c, the same release, environment and command as launch.sh and only its log names changed, so logs/started_at and the eight shard-<i>.log of the first segment are kept; launcher PID 5187, eight shard processes again, nice 10, 1 thread each. The plan states were reloaded, not recreated: 953 completed jobs stand, 667 pending, none with an error, and exactly eight jobs are on attempt 2, the one each shard had in flight at the reboot. Estimated end about 2026-12-17T07:00Z to 14:00Z (34 to 41 h from the measured throughput, the remaining work being 127 matched_cnn and 540 cnnprom jobs, the lightest model).",
+        "pid": 5187,
         "result_paths": [
-          "outputs/capsprom_dynamic_dimension_pilot_v1/plan_state.json",
-          "outputs/capsprom_dynamic_dimension_pilot_v1/units/",
-          "outputs/capsprom_dynamic_dimension_pilot_v1/mlflow.db"
+          "substitution_sensitivity_v2/outputs/substitution_sensitivity_v2/stage_1a/plan_state_shard-<i>-of-8.json",
+          "substitution_sensitivity_v2/outputs/substitution_sensitivity_v2/stage_1a/jobs/"
         ],
         "server": "bioserver03",
-        "started_at_utc": "2026-12-07T04:31:48Z",
+        "started_at_utc": "2026-12-11T15:02:22Z",
         "status": "running",
-        "working_directory": "/mnt/nupeb/dprom/capsprom_dynamic_dimension_pilot_v1"
-      },
-      {
-        "checkpoint_paths": [
-          "outputs/pgcaps_trio_pilot_v1/units/<unit>/fold-<k>/best.pt"
-        ],
-        "command": "./run_trio.sh (sha256 c29760a0...): CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_pgcaps_trio.py run --release configs/pgcaps_trio_pilot_v1_release_v1.yaml --device cuda",
-        "configuration": "configs/pgcaps_trio_pilot_v1_release_v1.yaml",
-        "exit_code_path": "logs/exit_code",
-        "job_id": "pgcaps-trio-pilot-v1",
-        "last_checked_at_utc": "2026-12-07T17:27:11Z",
-        "launcher": "nohup_setsid",
-        "log_path": "logs/run_trio.log",
-        "notes": "R-797, R-798, R-801. PGCaps trio pilot (PG1, PG2v5, PG2pv5, PG2v5m against W0), contract 0fb03d1f..., release v1 authorized R-801 with the owner's RegulonDB extension (training-partition rows of cnnprom-ecoli-sigma70 only). Code 269f284 as an LF git archive, 1,370 files hashed (logs/code_269f284.sha256); the six materialized files and the pinned pilot W plan (686cdb42...) verified on the host (data.sha256). prepare passed; timing probe (PG2v5, seed 42, fold 0, 2 epochs): 1.56 s/epoch C. pneumoniae (with warm-up), 0.80 E. coli, 4.04 P. putida, peak 340 MB, upper bound about 8.9 h for 300 fits at 50 epochs. W0 equivalence check passed (C. pneumoniae, seed 42, fold 0: best epoch 30, validation MCC 0.7906264115033665, equal to the pinned plan). 300 fold jobs, one at a time, plan order. remote_process_id is the python PID; launcher bash PID 12623.",
-        "remote_process_id": 12625,
-        "result_paths": [
-          "outputs/pgcaps_trio_pilot_v1/plan_state.json",
-          "outputs/pgcaps_trio_pilot_v1/units/<unit>/fold-<k>/result.json",
-          "outputs/pgcaps_trio_pilot_v1/anchor_check",
-          "outputs/pgcaps_trio_pilot_v1/timing_probe/timing.json"
-        ],
-        "server": "homegpu01",
-        "started_at_utc": "2026-12-07T17:25:05Z",
-        "status": "running",
-        "working_directory": "/home/lauro/capsprom_runs/pgcaps_trio_pilot_v1"
+        "working_directory": "/mnt/nupeb/dprom"
       }
     ],
-    "pending_count": 2,
+    "pending_count": 1,
     "registry": "manifests/remote_jobs.json",
-    "updated_at_utc": "2026-12-07T10:20:00Z"
+    "updated_at_utc": "2026-12-15T22:52:00Z"
   }
 }
