@@ -2871,6 +2871,29 @@
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
+      "command": "launch.sh (sha256 98b4bc6d...): 8 shards of PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_substitution_sensitivity.py --stage 1b --release configs/substitution_sensitivity_v2_stage_1b_release_v1.yaml --device cpu --shard <i>/8, with CUDA_VISIBLE_DEVICES empty and one thread each",
+      "configuration": "configs/substitution_sensitivity_v2_stage_1b_release_v1.yaml (4ce399d3...; contract configs/substitution_sensitivity_v2.yaml 9fed9ce7...)",
+      "exit_code_path": "substitution_sensitivity_v2_stage_1b/logs/exit_code_shard-<i>",
+      "job_id": "substitution-sensitivity-v2-stage-1b-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "substitution_sensitivity_v2_stage_1b/logs/shard-<i>.log; logs/started_at, logs/finished_at",
+      "notes": "R-992. Substitution sensitivity (E11, thesis Exp 8), stage 1b: window substitution at length 6 with R=10 (fixed in stage 1a, R-991) and single-base in-silico mutagenesis on test promoters, final models of seeds 13, 29, 42. 324 jobs (G3 v3, G2a, G1 x 36 datasets x 3 seeds) on the bioserver03 CPU in 8 shards, 1 thread each, nice 10, no GPU. Authorized by the owner ('Autorizo o 1b', 2026-12-16), the 5e-3 tolerance of the unperturbed score check approved by name as a contract deviation; every job above 1e-3 is listed and looked at before its profile is read. Reads the 36 test panels. Code 6af95df2 as a git archive, 1765 files verified (logs/code_6af95df2.sha256); inputs linked read-only as in stage 1a. Dry check passed: 324 final checkpoints match their pinned hashes, stored test scores present, the stage 1a release refused for this stage. Started 2026-12-16T20:57:53Z (launcher PID 14947); estimated end about 2026-12-17T05:00Z (7 to 10 h).",
+      "pid": 14947,
+      "remote_process_id": 14947,
+      "result_paths": [
+        "substitution_sensitivity_v2_stage_1b/outputs/substitution_sensitivity_v2/stage_1b/plan_state_shard-<i>-of-8.json",
+        "substitution_sensitivity_v2_stage_1b/outputs/substitution_sensitivity_v2/stage_1b/jobs/"
+      ],
+      "checkpoint_paths": [
+        "substitution_sensitivity_v2_stage_1b/outputs/substitution_sensitivity_v2/stage_1b/plan_state_shard-<i>-of-8.json (resumable per job)"
+      ],
+      "server": "bioserver03",
+      "started_at_utc": "2026-12-16T20:57:53Z",
+      "last_checked_at_utc": "2026-12-16T21:00:29Z",
+      "status": "running",
+      "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
       "command": "xa_chain.sh: stage xa1 in 4 shards; then xa_waves.sh (owner, 2026-12-11): stage xa2-calibration as 8 shards run in two waves of 4, each PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_explainability.py --release <release> --stage <stage> --device cpu --shard <i>/<n>, with CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
       "configuration": "configs/capsule_internals_xa1_v1_release_v1.yaml (contract e91e4c1a...), then configs/corrected_attribution_xa2_v1_calibration_release_v1.yaml (contract ac15744f...)",
       "exit_code_path": "explainability_xa1_v1/logs/exit_code_shard-<i>; corrected_attribution_xa2_v1/logs/exit_code_shard-<i>",
@@ -3148,5 +3171,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-16T20:29:43Z"
+  "updated_at_utc": "2026-12-16T21:01:12Z"
 }
