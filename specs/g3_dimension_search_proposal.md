@@ -138,4 +138,7 @@ between the stages.
   rule A on the same datasets rule A used (R-1003). The contract itself is not approved by this.
 - E2. Whether S2 may regenerate the locks at all, given the cascade of section 5 — the answer
   decides whether D1 can ever be closed by a search, or should be closed another way.
+  Decided 2026-12-16 ("Pode regenerar"): S2 may regenerate the locks, so the path to closing D1
+  is open (R-1007). What becomes of E8 and E9 at the v1 locks is a separate decision, left open
+  and due before S2 is contracted, not before S1.
 - E3. Which host. S1 fits beside other work; S2 needs a GPU for about three days.
