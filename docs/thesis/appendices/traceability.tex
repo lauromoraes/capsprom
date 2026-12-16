@@ -20,7 +20,8 @@ The repository glossary (\texttt{docs/glossary.md}) defines every internal code.
 \caption{Experiments of Table~\ref{tab:protocol-experiments} and preliminary
 studies, their internal codes, and the configuration families that fix their
 design. ``Record'' gives the configuration version, hash, commit, and run
-identifiers of the reported runs; ``pending'' marks runs not yet executed.}
+identifiers of the reported runs, or the research-log entry that holds them;
+``pending'' marks runs not yet executed.}
 \label{tab:appendix-traceability-experiments}\\
 \toprule
 No. & Experiment & Code & Configuration family & Record \\
@@ -54,13 +55,13 @@ No. & Experiment & Code & Configuration family & Record \\
 -- & Composition and reading-frame check on validation folds & -- & no configuration; exploratory script & R-945 \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{Preliminary studies}}\\
--- & \textit{E.~coli} pilot study of the initial hypotheses & E0 & \texttt{cnnprom\_ecoli\_pilot\_*} & pending \\
--- & Representation and fusion study & Pilot P & \texttt{modeling\_pilot\_p} & pending \\
--- & Efficient-CapsNet routing study & Pilot Q & \texttt{modeling\_pilot\_q} & pending \\
--- & Reverse-complement equivariance study & Pilot R & \texttt{modeling\_pilot\_r} & pending \\
--- & Corrected Efficient-CapsNet routing study & Pilot S & \texttt{modeling\_pilot\_s} & pending \\
--- & Stem normalization study & N0, F1 & \texttt{capsprom\_stem\_norm\_pilot} & pending \\
--- & Capsule-dimension search of the attention-pooling CapsProm, with its base search and preliminary grid & T0, S2g, Pilot Y & \texttt{efficient\_capsprom\_local\_study}, \texttt{efficient\_capsprom\_readout}, \texttt{modeling\_pilot\_y}, \texttt{efficient\_capsprom\_}\allowbreak\texttt{dimension\_study}, \texttt{efficient\_capsprom\_}\allowbreak\texttt{dimension\_readout} & pending \\
+-- & \textit{E.~coli} pilot study of the initial hypotheses & E0 & \texttt{cnnprom\_ecoli\_pilot\_*} & R-085 to R-099; no readout \\
+-- & Representation and fusion study & Pilot P & \texttt{modeling\_pilot\_p} & R-239 \\
+-- & Efficient-CapsNet routing study & Pilot Q & \texttt{modeling\_pilot\_q} & R-390 (v2) \\
+-- & Reverse-complement equivariance study & Pilot R & \texttt{modeling\_pilot\_r} & R-430 \\
+-- & Corrected Efficient-CapsNet routing study & Pilot S & \texttt{modeling\_pilot\_s} & R-418 (v3); R-595 \\
+-- & Stem normalization study & N0, F1 & \texttt{capsprom\_stem\_norm\_pilot} & R-485 \\
+-- & Capsule-dimension search of the attention-pooling CapsProm, with its base search and preliminary grid & T0, S2g, Pilot Y & \texttt{efficient\_capsprom\_local\_study}, \texttt{efficient\_capsprom\_readout}, \texttt{modeling\_pilot\_y}, \texttt{efficient\_capsprom\_}\allowbreak\texttt{dimension\_study}, \texttt{efficient\_capsprom\_}\allowbreak\texttt{dimension\_readout} & R-450, R-628, R-693, R-752 \\
 \end{longtable}
 \endgroup
 
