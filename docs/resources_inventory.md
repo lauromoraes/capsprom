@@ -121,6 +121,12 @@ session); its run folder holds 116 MB. `bioserver03` is idle (load 0.00, GPU at
 10.0.0.60; timeouts at 20:25 UTC per the MONITOR session); no job was running
 there.
 
+E11 stage 1b (substitution sensitivity) started on `bioserver03` at 20:57:53 UTC on
+2026-12-16, launched by the Experiments session with the owner's authorization:
+eight single-thread CPU processes at nice 10, no GPU, run folder
+`/mnt/nupeb/dprom/substitution_sensitivity_v2_stage_1b`, expected to end near
+05:00 UTC on 2026-12-17 (7 to 10 h). The GPU stays free.
+
 `homegpu01`, home 96 GB: `~/dprom` 43 GB (`capsprom_g3_token_ablation_a1_v1` 25 GB,
 `capsprom_g2a_local_final_v1_h2` 14 GB), `~/capsprom_runs` 37 GB
 (`modeling_pilot_w_v1` 11 GB), `~/install` 6.9 GB of wheels.
