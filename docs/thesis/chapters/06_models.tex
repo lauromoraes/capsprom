@@ -93,8 +93,13 @@ following the comparison of \citet{desousaribeiro2022learning}.
 Every CapsProm model compared in this thesis is trained with the margin loss
 alone: the reconstruction decoder, left out of
 Figure~\ref{fig:capsprom-architecture}, is disabled, so the reconstruction weight $\beta_{\mathrm{rec}}$ of
-Section~\ref{sec:bg-capsules} is zero. A preliminary ablation of the
-decoder found that it made optimization fragile to small perturbations. When
+Section~\ref{sec:bg-capsules} is zero. A diagnostic of the published model,
+run while reproducing it, found that the reconstruction gradients do not
+dominate the margin loss, and that very small decoder-dependent perturbations
+nevertheless changed the training trajectory sharply, which places the
+fragility near a single-class solution rather than in the reconstruction term;
+the decoder has been disabled by a recorded project decision since
+(Appendix~\ref{app:traceability}). When
 enabled, the decoder receives both class capsules with the non-selected one set
 to zero, conditioned on the true class during training and on the predicted
 class during inference, and reconstructs the one-hot input.

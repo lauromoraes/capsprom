@@ -30,7 +30,10 @@ origin with encoding resources.
 Figure~\ref{fig:dataset-construction-flow} shows how every dataset in this
 scope is built. Acquisition and harmonization keep the published files
 traceable (panel~A); mapping to the reference assembly confirms that each record
-occurs in it; and cleaning then removes records but never crops or pads them. The
+occurs in it; and cleaning then removes records but never crops or pads them.
+Where the source releases a longer record, the analysis window is extracted
+before that stage: among the prokaryotic datasets this applies to the 11 from
+CDBProm alone, since the CNNProm and iPro-MP windows are released at 81~nt. The
 TSS anchor of the records was checked against a primary TSS map for all 36
 prokaryotic datasets. For 34 of them the check is at single-nucleotide
 resolution, with verified fractions that vary by dataset; for most of them the
@@ -56,7 +59,10 @@ bacterial CNNProm non-promoters are fragments of protein-coding genes taken
 from the opposite strand~\citep{umarov2017recognition}. CDBProm samples its
 negatives downstream of the curated promoters~\citep{martinez2024cdbprom} as
 100-nt windows; the 81-nt window is this project's choice, the first 81~nt of
-each published negative.
+each published negative. Its positives are released as 1,001-nt regions whose
+TSS index the source does not document; the build places the TSS at index 500
+and cuts the same $-60$ to $+20$ window, and the anchor check above tests that
+placement against a TSS map.
 iPro-MP takes its positives from the Prokaryotic Promoter Database as windows
 from $-60$ to $+20$, reduced with CD-HIT at 0.8 identity, and draws twice as
 many negatives, in equal numbers from coding sequences longer than 2,000~bp and
