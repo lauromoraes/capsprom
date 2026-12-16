@@ -161,13 +161,43 @@ def test_the_reference_check_skips_configurations_the_g0_grid_never_ran(tmp_path
     assert pf.check_reference(pilot, ledger, references) == len(narrower) == 3 * 2
 
     wider = [*mine, {**mine[0], "params": {"C": 7}, "config": "99-logistic_regression-C=7"}]
-    with pytest.raises(ValueError, match="covers"):  # a G0 trial the grid does not hold
+    with pytest.raises(ValueError, match="unevenly"):  # one dataset carrying a configuration the others lack
         pf.check_reference(pilot, ledger, dict.fromkeys(pf.FAMILIES, {"trials": wider}))
+
+    short = {"trials": [t for t in ledger["trials"]  # the grid itself missing a trial the reference holds
+                        if not (t["arm"] == "PF0" and t["condition"] == pf.ORIG and t["params"].get("C") == 1)]}
+    with pytest.raises(ValueError, match="covers"):
+        pf.check_reference(pilot, short, dict.fromkeys(pf.FAMILIES, {"trials": mine}))
 
     changed = json.loads(json.dumps(narrower))
     changed[0]["folds"]["0"]["mcc"] += 1e-9  # a shared configuration still has to match exactly
     with pytest.raises(ValueError, match="does not reproduce"):
         pf.check_reference(pilot, ledger, dict.fromkeys(pf.FAMILIES, {"trials": changed}))
+
+
+def test_the_reference_check_refuses_a_reference_that_does_not_cover_the_pilot(tmp_path):
+    """The obligation is this pilot's own datasets and families, not whatever the ledgers hold."""
+
+    pilot = _pilot(tmp_path)
+    ledger = pf.run_grid(pilot)
+    mine = [{**t, "dataset": pilot.datasets[t["dataset"]][pf.ORIG]["identity"]}
+            for t in ledger["trials"] if t["arm"] == "PF0" and t["condition"] == pf.ORIG]  # fmt: skip
+    assert pf.check_reference(pilot, ledger, dict.fromkeys(pf.FAMILIES, {"trials": mine})) == 3 * 3
+
+    without_one = [t for t in mine if not t["dataset"].startswith("d3")]
+    with pytest.raises(ValueError, match="do not cover"):  # a pilot dataset the G0 grid never ran
+        pf.check_reference(pilot, ledger, dict.fromkeys(pf.FAMILIES, {"trials": without_one}))
+
+    with pytest.raises(ValueError, match="do not cover"):  # a family missing from report_inputs
+        pf.check_reference(pilot, ledger, {"logistic_regression": {"trials": mine}})
+
+    one_family = [t for t in mine if not (t["dataset"].startswith("d3") and t["family"] == "xgboost")]
+    with pytest.raises(ValueError, match="do not cover"):  # covered for one family of one dataset only
+        pf.check_reference(pilot, ledger, dict.fromkeys(pf.FAMILIES, {"trials": one_family}))
+
+    one_trial = [t for t in mine if not (t["dataset"].startswith("d3") and t["params"].get("C") == 1)]
+    with pytest.raises(ValueError, match="unevenly"):  # a single reference trial absent shrinks nothing
+        pf.check_reference(pilot, ledger, dict.fromkeys(pf.FAMILIES, {"trials": one_trial}))
 
 
 def test_shared_rows_refuses_a_fold_mismatch_and_a_training_row():
