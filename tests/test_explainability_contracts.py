@@ -108,3 +108,18 @@ def test_xa2_test_maps_release_v2_changes_only_the_check_and_the_output_and_open
     gate = xa_run.STAGES[v2["scope"]["stage"]][1]
     assert [g for g, open_ in v2["execution_gates"].items() if open_] == [gate]
     check_release(path, "contract_sha256", v2["scope"]["contract_sha256"], gate)
+
+
+def test_xa3_contract_pins_its_sources_and_its_release_draft_matches():
+    contract = yaml.safe_load((ROOT / "configs/class_capsule_representation_xa3_v1.yaml").read_text(encoding="utf-8"))
+    assert sha256_file(ROOT / contract["data"]["training_contract"]) == contract["data"]["training_contract_sha256"]
+    for name in ("tuned_capsprom", "matched_cnn"):
+        model = contract["models"][name]
+        assert sha256_file(ROOT / model["contract"]) == model["contract_sha256"], name
+    assert not any(contract["execution_gates"].values())
+    release = yaml.safe_load((ROOT / "configs/class_capsule_representation_xa3_v1_test_release_v1.yaml").read_text(encoding="utf-8"))
+    scope = release["scope"]
+    assert scope["datasets"] == contract["data"]["datasets"] and scope["seeds"] == contract["models"]["seeds"]
+    assert scope["unperturbed_tolerance"] == contract["extraction"]["unperturbed_tolerance"]
+    e11 = yaml.safe_load((ROOT / "configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml").read_text(encoding="utf-8"))
+    assert scope["models"] == {name: e11["scope"]["models"][name] for name in scope["models"]}

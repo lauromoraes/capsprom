@@ -1,0 +1,66 @@
+# Class-capsule representation reading XA3 v1: the per-record output of the layer each final model decides
+# from, on two test panels, for an exploratory thesis figure of what the models separate. Requested through
+# the "Visualização de clusters de DNA em 2D" session on the owner's instruction (2026-12-16) and drafted by
+# the Experiments session. Approved by the owner ("Aprovo o contrato do XA3", 2026-12-16); nothing runs until
+# the owner authorizes a release that opens its one gate. One forward pass per model; nothing is trained, tuned or selected.
+contract:
+  name: class-capsule-representation-xa3
+  version: 1.0.0
+  status: approved_execution_blocked
+  approved_on: '2026-12-16'
+  approved_by: project_owner
+  approval_source: explicit_owner_instruction "Aprovo o contrato do XA3"
+  drafted_on: '2026-12-16'
+  evidence_level: learned_representation_description  # no biological correspondence, no claim of mechanism
+  modifies_active_confirmatory_scope: false
+  selection_use: none  # no array, projection or figure selects or changes a model, lock, epoch, threshold, feature or panel
+  inference: descriptive, no p-value, outside every Holm family
+  status_of_runs: exploratory until every protocol is closed; the figure enters the thesis only by a later owner decision
+
+data:
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  partitions: the test panels of the two datasets below, each checked by SHA-256 before use; every record, both classes
+  datasets:  # fixed here, before any representation exists; no panel is added after an array or a figure is seen
+    - cdbprom-anabaena-sp.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  dataset_rule:
+    first: named by the request. The requesting session chose it while prototyping projections of 3-mer composition and of the released test scores of this panel, so it was chosen with its test predictions seen and without any representation
+    second: the dataset with the lowest mean best validation MCC of the tuned CapsProm over the 50 inner fits (10 seeds x 5 folds) of its pinned final-fit plan, a rule that reads no test outcome. Mean 0.3977 for Pseudomonas putida KT2440; the next is 0.4979 (Sinorhizobium meliloti 1021); Anabaena sp. has 0.8552
+    plan_sha256: f391dbd6d1c788a43522c2105683655174e8995dac11cd55a6adc89954abffec  # the G3 v3 final-fit plan the rule was computed from
+    adding_panels: a new contract version
+
+models:  # read-only, through the loader of each model's authorized test release; every checkpoint checked by hash
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # all ten, fixed before any array: the spread over seeds is part of the reading
+  checkpoints: the final model of each dataset and seed (strategy A)
+  tuned_capsprom:
+    contract: configs/capsprom_g3_local_final_v3.yaml
+    contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+    layer: the two class capsules after routing and squash, shape (2, D) per record, D the output_dim of each dataset's lock; their lengths are the class scores
+  matched_cnn:
+    contract: configs/capsprom_g2a_local_final_v1.yaml
+    contract_sha256: 9822106f2140441a77287c328b39daf0a1e2e6115c795f1008b6288add69e831
+    layer: the ReLU output of the single dense layer, the input of the two-way output layer, shape (dense_units,) per record
+  comparison_limit: the two layers differ in shape, dimension and nonlinearity; the arms can be compared as pictures of what each model's last hidden layer separates, never by a distance or a score computed across them
+
+extraction:
+  code: capsprom.xa_run.run_xa3 and capsprom.xa_run.representation, through scripts/run_explainability.py --stage xa3-test
+  unperturbed_check: before any vector is written, the job scores the panel and compares with the stored test scores of the same records in the same order; the stored record identifiers must equal the panel's
+  unperturbed_tolerance: 5.0e-03
+  tolerance_reason: the stored scores were written on a GPU whose convolutions use TF32, and this stage scores on the CPU (R-942, R-946). It is the limit approved for the corrected attribution (R-953) and for the substitution sensitivity stage 1b (R-992); on these models and panels the corrected attribution measured at most 5.72e-4. Every job above 1e-3 is listed in the run record and looked at before its arrays are used; a job above 5e-3 stops
+  not_extracted: primary capsules, routing coefficients, reconstructions, attributions
+
+artifacts:
+  per_job: representation.npz with record_id, label, y_score (this pass), stored_score (the released one) and representation; in the plan state the layer, its shape, the largest score difference, the checkpoint hash, the model contract hash and the file hash
+  returned_to_workstation: all of it, checksum-verified (a few MB); arrays are data products and are not committed to git
+  label_use: joining and colouring only
+
+figure_conditions:  # for whoever draws from these arrays
+  - projection methods and their settings (for t-SNE the perplexity, the seed and the iteration count) are written down before the arrays are opened, and every seed is drawn with the same settings
+  - a neighbour-embedding picture is not evidence of cluster structure, distance or separability; any such statement cites the released test metrics instead
+  - colour by outcome is annotation computed from the released predictions; no threshold, panel, seed or model is chosen for how its picture looks
+  - if one seed is shown, the rule that picks it is fixed before the arrays are opened (for example seed 42), and the other nine are kept as a supplement
+
+execution_gates:
+  implementation_validated: false
+  test_extraction_enabled: false

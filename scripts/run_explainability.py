@@ -33,6 +33,8 @@ def main(argv: list[str] | None = None) -> int:
     index, count = (int(x) for x in args.shard.split("/"))
     run = xa_run.open_stage(Path.cwd(), args.release, args.stage, args.device, (index, count))
     if args.readout:
+        if args.stage == "xa3-test":
+            parser.error("xa3-test returns its arrays as they are; it has no readout")
         plans = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(run.output_dir.glob("plan_state*.json"))]
         if args.stage == "xa1":
             from capsprom.confirmatory_contrasts import dataset_clusters

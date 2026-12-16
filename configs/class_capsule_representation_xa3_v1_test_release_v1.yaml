@@ -1,0 +1,49 @@
+# Test extraction release of configs/class_capsule_representation_xa3_v1.yaml (XA3, class-capsule
+# representation). DRAFT: test_extraction_enabled is false below, so capsprom.recon_global.check_release refuses
+# this file; the contract is approved (2026-12-16) and this release is not authorized. It would open only
+# test_extraction_enabled, through scripts/run_explainability.py --stage xa3-test --release <this file>.
+release:
+  name: class-capsule-representation-xa3-v1-test-release-v1
+  version: 1.0.0
+  status: drafted_gate_closed
+  authorized_on: null
+  authorization_source: null
+  drafted_on: '2026-12-16'
+  research_log: R-942, R-946, R-953, R-992, R-995
+scope:
+  contract_sha256: 86815addaa6bbdf0a59ee247ca56d945df65896c465c3eeedad352832be50812
+  stage: xa3-test
+  code_commit: the commit that authorizes this release, named in the log
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]
+  datasets:
+    - cdbprom-anabaena-sp.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+  models:  # the sources of the substitution sensitivity releases, each read through its own test release
+    tuned_capsprom:
+      - kind: g3
+        contract: configs/capsprom_g3_local_final_v3.yaml
+        test_release: configs/capsprom_g3_local_final_v3_test_release_v1.yaml
+        test_release_sha256: b6ea2c511ef5becc5e4146caabdfd5e2a085f312a186384c86d02c5dbe2b52fd
+    matched_cnn:
+      - kind: g3
+        contract: configs/capsprom_g2a_local_final_v1.yaml
+        test_release: configs/capsprom_g2a_local_final_v1_test_release_v1.yaml
+        test_release_sha256: 381124ba894ba40728643c15b2a3f829701eab634a5a9252b02c1e46b964c273
+  jobs: 40 (2 models x 2 datasets x 10 seeds, the final model of each seed)
+  unperturbed_tolerance: 5.0e-03
+  output: outputs/class_capsule_representation_xa3_v1/test
+  host: bioserver03 CPU; the final checkpoints, the panels and the stored scores are there. Seeds 13, 29 and 42 were checked by hash on 2026-12-16 (R-992); the dry check covers the other seven before the launch
+  device: cpu, with CUDA_VISIBLE_DEVICES empty
+  processes: one process, one thread, nice 10; it may run beside the substitution sensitivity stage 1b
+  environment: capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  run_folder: /mnt/nupeb/dprom/class_capsule_representation_xa3_v1 (new)
+  estimated_duration: under 10 minutes; one scoring pass and one forward pass over at most a few thousand records per job
+  transfer: No data file leaves the workstation. Read-only links as in the substitution sensitivity run folders. The code is the committed tree, sent as a git archive and verified file by file by SHA-256.
+  dry_check: every source loads with its pins, the 40 final checkpoints match their pinned hashes, the stored scores are present, and the command without this release is refused
+  launcher: disconnect-safe (setsid nohup), writing logs/exit_code; an entry in manifests/remote_jobs.json at start, committed with the readout
+  failure_rule: the process stops at its first failed job; an infrastructure failure may rerun the same job with the reason logged (R-121 rule 1)
+  command: CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src nice -n 10 <env python> scripts/run_explainability.py --stage xa3-test --release configs/class_capsule_representation_xa3_v1_test_release_v1.yaml
+  return: the plan state and the 40 representation.npz, checksum-verified, to outputs/remote_snapshots on the workstation (not committed); the MLflow store stays on the host
+execution_gates:
+  implementation_validated: false
+  test_extraction_enabled: false

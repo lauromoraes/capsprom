@@ -1,7 +1,8 @@
-"""Stages of the explainability readings XA1 and XA2 on stored checkpoints (no retraining).
+"""Stages of the explainability readings XA1, XA2 and XA3 on stored checkpoints (no retraining).
 
-Contracts: configs/capsule_internals_xa1_v1.yaml (stage xa1) and configs/corrected_attribution_xa2_v1.yaml
-(stages xa2-calibration and xa2-test). Each model is read through the loader of its own authorized
+Contracts: configs/capsule_internals_xa1_v1.yaml (stage xa1), configs/corrected_attribution_xa2_v1.yaml
+(stages xa2-calibration and xa2-test) and configs/class_capsule_representation_xa3_v1.yaml (stage
+xa3-test, the per-record representation of the final models on test panels). Each model is read through the loader of its own authorized
 test release, as capsprom.substitution_run does for E11, and every checkpoint is checked by hash.
 A release must open its stage's gate alone. Resumable: one result directory per job, the plan
 state rewritten atomically after each job. Arrays per sequence go under `host_only/` and are not
@@ -30,6 +31,7 @@ STAGES = {
     "xa1": (Path("configs/capsule_internals_xa1_v1.yaml"), "inner_reading_enabled"),
     "xa2-calibration": (Path("configs/corrected_attribution_xa2_v1.yaml"), "calibration_enabled"),
     "xa2-test": (Path("configs/corrected_attribution_xa2_v1.yaml"), "test_maps_enabled"),
+    "xa3-test": (Path("configs/class_capsule_representation_xa3_v1.yaml"), "test_extraction_enabled"),
 }
 STEP_CANDIDATES = (32, 64, 128)
 SANITY = {"seed": 13, "fold": 0, "promoters": 500}
@@ -50,7 +52,7 @@ def open_stage(root: Path, release: Path, stage_id: str, device: str, shard: tup
 
 
 def plan_jobs(run: sr.Run) -> list[dict[str, Any]]:
-    folds: list[Any] = ["final"] if run.scope["stage"] == "xa2-test" else list(range(5))
+    folds: list[Any] = ["final"] if run.scope["stage"].endswith("-test") else list(range(5))
     index, count = run.shard
     return [{"model": m, "dataset": d, "seed": int(s), "fold": f, "status": "pending", "attempts": 0, "error": None}
             for m in run.scope["models"] for d in run.scope["datasets"] for s in run.scope["seeds"] for f in folds
@@ -343,6 +345,53 @@ def run_xa2(run: sr.Run, job: Mapping[str, Any], plan: dict[str, Any], device: s
     return summary
 
 
+def representation(net: Any, one_hot: Any) -> np.ndarray:
+    """The layer each model decides from, per record: the class capsules of G3 `[batch, 2, D]`
+    (their lengths are the class scores), or the ReLU dense layer of a layered CNN `[batch, units]`."""
+
+    import torch
+
+    from .models.capsprom import CapsProm
+
+    with torch.no_grad():
+        if isinstance(net, CapsProm):
+            return net(one_hot).capsules.cpu().numpy()
+        features = net.features(one_hot.transpose(1, 2)).flatten(start_dim=1)
+        return torch.relu(net.dense(features)).cpu().numpy()
+
+
+def run_xa3(run: sr.Run, job: Mapping[str, Any], plan: dict[str, Any], device: str) -> dict[str, Any]:
+    """The representation of every record of one test panel under one final model, after the
+    unperturbed pass reproduced the stored test scores of the same records in the same order."""
+
+    import csv
+
+    from . import g3_test
+
+    model, dataset, seed = job["model"], job["dataset"], job["seed"]
+    source = sr.source_for(run.sources[model], dataset)
+    path = sr._checkpoint(source, dataset, seed, "final")
+    panel = g3_test.read_panel(*source.stage.panels[dataset])
+    plan["test_partitions_read"] = True
+    with (source.stage.output_dir / "predictions" / dataset / f"seed-{seed}-A.csv").open(encoding="utf-8", newline="") as handle:
+        if [row["record_id"] for row in csv.DictReader(handle)] != panel["record_id"]:
+            raise ValueError("the stored predictions list other records than the panel")
+    stored = sr._stored_scores(source, dataset, seed)
+    got = source.scorer(path, dataset, seed)(panel["sequence"])
+    difference = float(np.max(np.abs(got - stored)))
+    if difference > float(run.scope["unperturbed_tolerance"]):
+        raise ValueError(f"the unperturbed pass differs from the stored test scores by {difference}")
+    net = load_net(model_settings(run, model, dataset, seed, path, device), path)
+    sequences = panel["sequence"]
+    vectors = np.concatenate([representation(net, _encode(sequences[i:i + BATCH])) for i in range(0, len(sequences), BATCH)])
+    digest = _save(_job_dir(run, job) / "representation.npz", record_id=np.array(panel["record_id"]),
+                   label=np.array(panel["label"]), y_score=got, stored_score=stored, representation=vectors)  # fmt: skip
+    return {"records": len(sequences), "layer": "class_capsules" if vectors.ndim == 3 else "dense_relu",
+            "shape": list(vectors.shape[1:]), "unperturbed": {"max_score_difference": difference},
+            "checkpoint_sha256": sha256_file(path), "model_contract_sha256": source.stage.contract_sha256,
+            "npz_sha256": digest}  # fmt: skip
+
+
 def _sanity(net: Any, settings: Any, promoters: Sequence[str], baseline: Any, key: tuple[str, str]) -> dict[str, np.ndarray]:
     """Cascade randomization: per step, the median per-sequence Spearman of IG maps (and G3 vote
     profiles) against the trained model's. The IG step count is the largest candidate, since the
@@ -378,7 +427,9 @@ def run_stage(run: sr.Run, device: str, *, max_jobs: int | None = None) -> dict[
         job["attempts"] += 1
         write_json_atomic(run.plan_path, plan)
         try:
-            if run.scope["stage"] != "xa1":
+            if run.scope["stage"] == "xa3-test":
+                job["summary"] = run_xa3(run, job, plan, device)
+            elif run.scope["stage"] != "xa1":
                 job["summary"] = run_xa2(run, job, plan, device)
             elif "recompute_from" in run.scope:
                 job["summary"] = recompute_xa1(run, job)

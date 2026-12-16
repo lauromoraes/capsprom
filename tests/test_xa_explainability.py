@@ -203,6 +203,24 @@ def test_a_release_that_does_not_open_the_gate_is_refused(tmp_path):
         xa_run.open_stage(ROOT, release, "xa1", "cpu")
 
 
+def test_representation_is_the_layer_each_model_decides_from():
+    x = encode_one_hot(_sequences(5), 81)
+    net = _capsprom()
+    capsules = xa_run.representation(net, x)
+    assert capsules.shape == (5, 2, 4)
+    assert np.allclose(np.linalg.norm(capsules, axis=-1), net(x).scores.detach().numpy(), atol=1e-6)
+    cnn = CnnPromLayered(CnnPromLayeredConfig(layers=((8, 6, 0), (16, 9, 0, 2)), dense_units=7)).eval()
+    dense = xa_run.representation(cnn, x)
+    assert dense.shape == (5, 7) and (dense >= 0).all()
+    assert torch.allclose(cnn.output(torch.as_tensor(dense)), cnn(x), atol=1e-6)
+
+
+def test_xa3_reads_final_models_only():
+    run = SimpleNamespace(scope={"stage": "xa3-test", "models": {"a": []}, "datasets": ["d1", "d2"], "seeds": [13, 29, 42]},
+                          shard=(0, 1))  # fmt: skip
+    assert len(xa_run.plan_jobs(run)) == 6 and {j["fold"] for j in xa_run.plan_jobs(run)} == {"final"}
+
+
 def test_plan_jobs_split_by_stage():
     run = SimpleNamespace(scope={"stage": "xa2-test", "models": {"a": [], "b": []}, "datasets": ["d1", "d2"], "seeds": [13, 29]},
                           shard=(0, 1))  # fmt: skip
