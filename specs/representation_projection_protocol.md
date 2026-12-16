@@ -17,6 +17,14 @@ Nothing here may be changed once an array has been read. A change needs a new
 numbered version of this file, stating what had already been seen when the
 change was made.
 
+**Amendment, 2026-12-16, version 1.1.** The reason given in section 6 for not
+reading silhouette across the two arms was corrected. When it was made, the
+only thing seen of the arrays was their shapes and dtypes: CapsProm
+`(N, 2, 16)` and matched CNN `(N, 32)`, which showed that the two spaces have
+the same dimension and so contradicted the reason version 1 gave. No
+representation value, projection or statistic had been computed, and the
+prohibition itself is unchanged.
+
 ## 1. Scope
 
 The panels and arms the XA3 contract fixes:
@@ -78,10 +86,15 @@ its picture looks.
   named. Silhouette by class is the one planned: on the true class label, never
   on the predicted outcome, descriptive, with no decision threshold in it.
 - Silhouette is reported per arm, per panel and per seed, and is never read
-  across the two arms. Its value depends on the dimension of the space, and the
-  two arms have different dimensions (`2*D` against `dense_units`), so
-  "CapsProm 0.x against CNN 0.y" is not a contrast between architectures. This
-  is the reading the side-by-side figure will invite, and it is not available.
+  across the two arms, so "CapsProm 0.x against CNN 0.y" is not available as a
+  contrast between architectures. This is the reading the side-by-side figure
+  will invite. The reason is that the two spaces are not commensurable: a
+  capsule length is trained to carry class evidence, while a dense ReLU unit is
+  an unnormalized activation, so equal silhouette values do not mean equal
+  structure. Version 1 of this file gave the reason as the two arms having
+  different dimensions. That is wrong for this extraction, where `2*D` and
+  `dense_units` are both 32; the prohibition stands on the sentence above
+  instead.
 - More generally, the two arms are never compared by a distance, or by any score
   computed between them or across them. They are shown as separate panels, read
   side by side; their axes carry no numeric scale, so that the layout does not
