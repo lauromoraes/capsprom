@@ -105,6 +105,14 @@ a ceiling of 5 h. Run folder `/mnt/data/dprom/positional_classical_features_pilo
 265 MB; process at 0.6 GB resident, load 5.7 of 16 threads, 29 of 30 GB of RAM
 available, `/mnt/data` 30% used with 4.6 TB free. The host has no other job.
 
+The grid ended at 22:22:57 UTC on 2026-12-15 with exit 0, after 4 h 41 min of wall
+time (inside the 5 h ceiling), with a peak of 1.3 GB resident; the run folder holds
+345 MB. `bioserver04` is idle again at 22:25 UTC (load 0.2).
+
+`bioserver03` at 22:25 UTC on 2026-12-15: E11 stage 1a was resumed by its owner at
+20:45 UTC with eight processes (load 8.0 of 20 threads); the MONITOR session
+projects 34 to 41 h more. The GPU is free; `/mnt` at 43%, `/` at 87%.
+
 `homegpu01`, home 96 GB: `~/dprom` 43 GB (`capsprom_g3_token_ablation_a1_v1` 25 GB,
 `capsprom_g2a_local_final_v1_h2` 14 GB), `~/capsprom_runs` 37 GB
 (`modeling_pilot_w_v1` 11 GB), `~/install` 6.9 GB of wheels.
