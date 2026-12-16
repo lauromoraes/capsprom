@@ -305,24 +305,31 @@ def _log_trial(pilot: Pilot, trial: Mapping[str, Any], release_sha256: str | Non
 def check_reference(pilot: Pilot, ledger: Mapping[str, Any], references: Mapping[str, Mapping[str, Any]]) -> int:
     """The G0-feature arm on `orig-common-v1` must reproduce the G0 fold MCCs exactly.
 
-    `references` maps each family to its G0 ledger. Returns the number of trials compared;
-    a trial without a counterpart is an error.
+    `references` maps each family to its G0 ledger. Returns the number of trials compared.
+    A grid wider than the G0 one holds configurations the G0 grid never ran: those are skipped,
+    and every G0 trial of this pilot's own datasets must still be matched, so a wider grid cannot
+    pass the check by reproducing less of it.
     """
 
     def key(dataset: str, trial: Mapping[str, Any]) -> tuple:
         return dataset, trial["family"], json.dumps(trial["params"], sort_keys=True)
 
+    identities = {files[ORIG]["identity"] for files in pilot.datasets.values()}
     known = {key(t["dataset"], t): t for family, reference in references.items()
-             for t in reference["trials"] if t["family"] == family}  # fmt: skip
+             for t in reference["trials"] if t["family"] == family and t["dataset"] in identities}  # fmt: skip
     compared = 0
     for trial in ledger["trials"]:
         if trial["arm"] != pilot.reference_arm or trial["condition"] != ORIG:
             continue
         match = known.get(key(pilot.datasets[trial["dataset"]][ORIG]["identity"], trial))
+        if match is None:  # a configuration outside the G0 grid; the reading uses it, the check cannot
+            continue
         mine = {k: v["mcc"] for k, v in trial["folds"].items()}
-        if match is None or mine != {k: v["mcc"] for k, v in match["folds"].items()}:
+        if mine != {k: v["mcc"] for k, v in match["folds"].items()}:
             raise ValueError(f"{trial['dataset']} {trial['config']} does not reproduce the G0 fold MCCs")
         compared += 1
+    if compared != len(known):
+        raise ValueError(f"the grid covers {compared} of the {len(known)} G0 reference trials")
     return compared
 
 

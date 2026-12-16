@@ -1,0 +1,115 @@
+# Grid release for configs/positional_classical_features_pilot_v3.yaml (R-1005). A draft: the
+# gate below is false, so capsprom.positional_pilot.gate refuses it, and nothing may run from it
+# yet. Once authorized it opens only full_grid_enabled of that contract, through
+# scripts/run_positional_pilot.py grid --contract <that file> --release <this file>.
+# gate also refuses any release that opens another gate or names another contract.
+release:
+  name: positional-classical-features-pilot-v3-grid-release-v1
+  version: 1.0.0
+  status: draft
+  drafted_on: '2026-12-16'
+  authorized_on: null
+  authorization_source: >-
+    none yet. The contract this release would open was approved by the owner in this same
+    conversation, by the explicit instruction "Sim, aprovo" (2026-12-16, FeatureLab
+    conversation, R-1005), after the cost estimate of about 11 h of wall time and 51 h of CPU
+    was put to them. That approval covers the contract, not the run: authorizing this release is
+    a separate owner decision, and the window on bioserver04 has not been reserved with
+    ResourcesManager
+  research_log: R-990 (the stage 2 readout that motivates the wider grid), R-999 (the contract), R-1005 (its approval)
+  predecessor: configs/positional_classical_features_pilot_v2_grid_release_v1.yaml (stage 2, R-971)
+
+scope:
+  pilot_contract: configs/positional_classical_features_pilot_v3.yaml
+  pilot_contract_sha256: 68864c4f0ad85800835b78885fcb2f99f1c10d794103218694641a182d29d5f7
+  orig_materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  orig_materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  recon_materialization_record: manifests/provenance/prokaryotic_recon_training_v1_materialization/materialization.json
+  recon_materialization_record_sha256: 10056b1026be040d880e2e37eccfc53662b1174c70b8891255920194de81d8f6
+  stage: grid only, the 36 prokaryotic datasets; no final fit and no test evaluation
+  maximum_fits: 46080 (36 datasets x 2 conditions x 4 arms x 32 configurations x 5 inner folds; the grid is exhaustive)
+  host: bioserver04, CPU only
+  code: >-
+    pinned at authorization, not now: the commit that carries this file cannot be named inside
+    it. At authorization the release records the authorizing commit and the SHA-256 of its LF
+    git archive, built with core.autocrlf=false and core.eol=lf because the workstation checkout
+    is CRLF, extracted to /mnt/data/dprom/positional_classical_features_pilot_v3/repo-<commit>.
+    That commit must hold the runner and the contract pinned above; the authorized release file
+    is copied over repo-<commit>/configs/ and its hash checked on the host before start, against
+    `git show <authorizing commit>:<this path> | sha256sum`. The runner carries one change for this
+    stage, in capsprom.positional_pilot.check_reference, so that a grid wider than the G0 one can
+    be read out at all; the grid itself is read from the contract and needed no code change. With
+    a grid equal to the G0 one, as stages 1 and 2 have, the changed check behaves as they ran under
+  environment: /mnt/data/dprom/envs/capsprom-py313 (R-354)
+  data: >-
+    36 training files and 36 fold manifests per condition, checked by hash against the records
+    above: the orig-common-v1 ones are already on the host from the G0 grids and stage 2, the
+    recon ones likewise from stage 2
+    (/mnt/nupeb/dprom/capsprom_global_recon_v1/data/interim/prokaryotic_recon_training_v1 on
+    bioserver03 if they must be fetched again); no test file is copied. The RegulonDB-derived
+    rows of cnnprom-ecoli-sigma70 and ipro-mp-10 may be stored there (R-884)
+  output_root: /mnt/data/dprom/positional_classical_features_pilot_v3/outputs (the contract default)
+  tracking_uri: sqlite:////mnt/data/dprom/positional_classical_features_pilot_v3/mlflow.db (the contract default)
+  workers: one job at a time; XGBoost uses 8 threads, logistic regression one
+  estimated_time: >-
+    about 14 h of wall time and 59 h of CPU, the contract's figure, extrapolated from the stage 2
+    ledger rather than from the trio: stage 2 measured 2.60 h of fit wall time and 16.06 h of fit
+    CPU over 25,920 fits, and its 14 added configurations are scaled by 1.197 per depth step and
+    1.629 from 600 to 1000 trees, at the ledger's measured CPU-to-wall ratio of 7.96 for XGBoost.
+    Unlike the stage 2 release, this figure includes the bookkeeping outside the fits, and scales
+    that term correctly: the runner rewrites the whole ledger after every fold fit, so the cost
+    grows with fits times trials, and the 0.29 s per fit measured at stage 2's 5,184 trials
+    becomes about 0.50 s at this stage's 9,216, which is 6.6 h and not the 3.7 h a constant
+    per-fit cost would give. A first draft of this release said 11 h on that wrong model and was
+    corrected before authorization. The window to reserve is therefore 18 h, with a 20 h ceiling
+    before the run is treated as stalled; longer if another CPU job shares the host. Stage 2
+    overran its own 4 h window by 41 min, and the scoring outside the timed fit grows with the
+    model, which the ledger cannot quantify, so 14 h is a floor rather than a centre. The
+    contract is not edited for this, because its hash is pinned above
+  checkpoints: the grid may be stopped and resumed at any fold fit
+  disk: >-
+    the stage 2 run folder came to 345 MB for 25,920 fits; at 46,080 expect about 0.6 GB, against
+    the 4.6 TB free on /mnt/data at the stage 2 return. Its peak resident set was 1.33 GB
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml, and the storage rule for bioserver04 (/mnt/data/dprom persists)
+  launcher: >-
+    disconnect-safe (setsid nohup) under `nice 10` and `/usr/bin/time -v`, appending stdout and
+    stderr to logs/grid.log and writing its exit code to logs/exit_code, both under
+    /mnt/data/dprom/positional_classical_features_pilot_v3/logs, beside the run folder and not
+    inside it, because a git archive carries no logs directory. The log is appended, never
+    truncated, so a resume preserves the diagnosis of the attempt it resumes from (policy v4,
+    failure_requirements). The terms of the stage 2 window apply unless ResourcesManager sets
+    others for this one: nice 10, output confined to this pilot's folder, and a warning if the
+    peak resident set passes 20 GB of the host's 30
+  command: >-
+    PYTHONPATH=src /mnt/data/dprom/envs/capsprom-py313/bin/python scripts/run_positional_pilot.py grid
+    --contract configs/positional_classical_features_pilot_v3.yaml
+    --release configs/positional_classical_features_pilot_v3_grid_release_v1.yaml
+  preflight: >-
+    the same command once in the foreground with `--max-fits 0`, which checks the hash of all 144
+    training and fold-manifest files and the P4 fold separation of all 36 datasets before any
+    fit, writes the ledger and returns. Those checks passed for all 36 in stage 2, so a failure
+    here means the data on the host moved; the real launch follows an exit code of zero and
+    resumes from that ledger
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  completion: exit code zero, 46,080 fold fits in the ledger with none pending, and the hashes of the returned files checked
+  returned_to_workstation: the ledger, the MLflow store, and the log, under outputs/remote_snapshots/positional_classical_features_pilot_v3/
+
+analysis_after_return: >-
+  scripts/run_positional_pilot.py report on the workstation, with the same contract and with
+  --output-root pointing at the returned snapshot and --tracking-uri at its MLflow store, because
+  the contract's own paths are the host's. It stops unless the arm with the G0 features reproduces
+  the G0 ledgers exactly on the 18 configurations this grid shares with them, on all 36 datasets
+  of orig-common-v1, the same 648 trials as stage 2; capsprom.positional_pilot.check_reference
+  skips the 14 configurations the G0 grid never ran and still requires every G0 trial of this
+  pilot's datasets to be matched, so a wider grid cannot pass by reproducing less of the
+  reference. The 14 added configurations are read only as part of the cross-fitted choice. It then writes the predeclared readings P1 to
+  P5 under the cluster rule: the median gain per dependency cluster, the median over the 24
+  clusters of the 30 primary datasets, and a 95 per cent cluster bootstrap, with the 6
+  sensitivity datasets apart. It selects nothing and reads no test partition. The stage 2
+  readings are not amended by it: stage 2 keeps its own ledger and readout, and the two are
+  reported as what they are, the same contrasts under a narrower and a wider search space
+
+execution_gates:
+  full_grid_enabled: false

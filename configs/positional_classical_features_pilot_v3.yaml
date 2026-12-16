@@ -14,11 +14,16 @@
 study:
   name: positional-classical-features-pilot-v3
   version: 3.0.0
-  status: design_drafted_execution_blocked
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-16'
-  approved_on: null  # the owner has not approved this contract; no release may open its gate
-  approved_by: null
-  approval_log: null
+  approved_on: '2026-12-16'
+  approved_by: project_owner
+  approval_log: R-1005
+  approval_source: >-
+    explicit_owner_instruction "Sim, aprovo" (2026-12-16, FeatureLab conversation, R-1005), to
+    this contract, in the same conversation that drafted it and after the cost estimate of 11 h
+    of wall time and 51 h of CPU was put to the owner. It approves the contract only: no run is
+    authorized by it, and the grid release that opens the gate is a separate decision
   specification: specs/positional_classical_features_pilot_proposal.md
   setting: local
   confirmatory_use_enabled: false
@@ -28,8 +33,9 @@ study:
     readout: R-990
     ledger_reused: >-
       no. The configuration key carries its index in the grid order, and the two added penalties
-      shift every XGBoost index, so a key-based reuse of the stage 2 ledger would compare
-      different configurations. The 18 shared configurations are refitted here under the same
+      sort below the old floor, so every index moves: all 6 shared logistic-regression keys and
+      all 12 XGBoost ones. A key-based reuse of the stage 2 ledger would compare different
+      configurations. The 18 shared configurations are refitted here under the same
       settings; reuse would need a code change and an equivalence proof, which this contract
       does not take on. The stage 2 ledger stays as it is and keeps its readout
   owner_decisions:
@@ -209,9 +215,16 @@ models:  # the G0 grids widened in the two directions where stage 2 saturated; s
     comparison is between feature sets under one search space, never between search spaces
   grid_differs_from_g0: >-
     yes, and on purpose. Stage 1 and stage 2 pinned the G0 grids so that PF0 would reproduce the
-    G0 ledgers exactly. That check moves here to the shared 18 configurations: PF0 on
-    orig-common-v1 must still reproduce the G0 fold MCCs on every configuration the two grids
-    share, and the added configurations are read only as part of the choice
+    G0 ledgers exactly, and the runner enforced that by refusing any PF0 trial on orig-common-v1
+    without a counterpart in the pinned ledger. A wider grid holds 14 configurations the G0 grid
+    never ran, so that rule would abort the readout of a complete grid. capsprom.positional_pilot
+    .check_reference was therefore changed for this stage: a configuration outside the G0 grid is
+    skipped, and every G0 trial of this pilot's own datasets must still be matched, so the check
+    cannot pass by reproducing less of the reference. PF0 on orig-common-v1 must still reproduce
+    the G0 fold MCCs on all 18 shared configurations of all 36 datasets, 648 trials as in stage 2,
+    and the 14 added configurations enter the cross-fitted choice but never the check. The change
+    is read-only with respect to stage 1 and stage 2: with a grid equal to the G0 one, which both
+    have, every trial has a counterpart and the behaviour is the one they ran under
 
 selection:  # unchanged from v1
   seed: 42
@@ -261,21 +274,37 @@ report_inputs:  # read on the workstation by `report`, never by the grid
 
 cost:
   fits: 46080  # 36 datasets x 2 conditions x 4 arms x 32 configurations x 5 folds
+  trials: 9216  # 36 x 2 x 4 x 32; the ledger holds one entry per trial, and its size drives the bookkeeping
   time: >-
-    about 11 h of wall time on bioserver04 and about 51 h of CPU time, estimated from the stage 2
+    about 14 h of wall time on bioserver04 and about 59 h of CPU time, estimated from the stage 2
     ledger rather than from a rule of thumb: its 25,920 fits measured 2.60 h of fit wall time and
     16.06 h of fit CPU time. The 18 shared configurations repeat that cost. For the 14 added ones
-    the per-fit CPU time is extrapolated from the measured scaling, 1.197 per depth step and 1.60
-    for 600 to 1000 trees, which puts the new XGBoost work at about 35.7 h of CPU and 4.7 h of
-    wall time at 8 threads, and the two added penalties at about 0.05 h, cheaper per fit than any
-    penalty already in the grid. The remaining 3.7 h of wall time is bookkeeping: stage 2 spent
-    2.09 h of its 4 h 41 min outside the fits, about 0.29 s per fit, on the atomic ledger rewrite
-    and the MLflow write after every fold, and that cost grows with the fit count. Ask for a 14 h
-    window. The run is resumable, so a longer one costs no work
-  bookkeeping_note: >-
-    at 46,080 fits the per-fold ledger rewrite and MLflow write become the second largest cost
-    after XGBoost. Reducing it would change the runner, so it is left to a code review and not
-    to this contract
+    the per-fit CPU time is extrapolated from the measured scaling, 1.197 per depth step and 1.629
+    from 600 to 1000 trees, the latter fitted as a fixed overhead plus a term linear in the tree
+    count, which puts the new XGBoost work at about 36.1 h of CPU and 4.5 h of wall time at the
+    ledger's measured CPU-to-wall ratio of 7.96 for XGBoost; the two added penalties add about
+    0.05 h, being cheaper per fit than any penalty already in the grid. Bookkeeping adds about
+    6.6 h of wall time, and the same again in CPU because it is single-threaded
+  bookkeeping: >-
+    the runner rewrites the whole ledger atomically after every fold fit, serialized with indent
+    and sorted keys, so its cost is proportional to the ledger size and the bookkeeping scales
+    with fits times trials, not with fits. Stage 2 spent 2.09 h of its 4 h 41 min outside the
+    fits, about 0.29 s per fit at 5,184 trials, and 96 per cent of that budget is the ledger
+    rewrite alone. At 9,216 trials the mean write measures 0.501 s against 0.279 s, a factor of
+    1.78 that matches the trial ratio, so the term is 46,080 x 0.29 s x 1.78, about 6.6 h, not
+    the 3.7 h a constant per-fit cost would give. It is the largest single cost of this run after
+    XGBoost, and reducing it would change the runner, so it is left to a code review and not to
+    this contract. The MLflow write, by contrast, happens once per completed trial and not after
+    every fold, so it carries the same cost per fit in both stages
+  window: >-
+    18 h, with a 20 h ceiling before the run is treated as stalled. The estimate itself is about
+    14 h and stage 2 overran its own window by 41 min, so the margin is deliberate. The run is
+    resumable, so a longer one costs no work
+  estimate_limits: >-
+    the scoring that sits outside the timed fit grows with the model, and for every
+    orig-common-v1 fit it runs twice, so the added 1000-tree depth-8 configurations carry an
+    above-average cost that the ledger cannot quantify, because it records fit time only. The
+    14 h is therefore a floor rather than a centre
 
 execution:
   host: bioserver04, CPU only
@@ -293,5 +322,5 @@ execution:
   gate: full_grid_enabled
 
 execution_gates:
-  owner_study_approval: false  # not given for this contract
+  owner_study_approval: true
   full_grid_enabled: false

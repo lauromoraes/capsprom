@@ -147,6 +147,29 @@ def test_grid_resumes_and_the_report_reads_position(tmp_path):
         pf.report(pilot, dict.fromkeys(pf.FAMILIES, changed), network)
 
 
+def test_the_reference_check_skips_configurations_the_g0_grid_never_ran(tmp_path):
+    """A grid wider than the G0 one still reproduces every G0 trial it shares (stage 3)."""
+
+    pilot = _pilot(tmp_path)
+    ledger = pf.run_grid(pilot)
+    mine = [{**t, "dataset": pilot.datasets[t["dataset"]][pf.ORIG]["identity"]}
+            for t in ledger["trials"] if t["arm"] == "PF0" and t["condition"] == pf.ORIG]  # fmt: skip
+    assert len({t["config"] for t in mine}) == 3  # the stub grid: two penalties and one xgboost cell
+
+    narrower = [t for t in mine if t["params"].get("C") != 1]  # as if G0 had never run C=1
+    references = dict.fromkeys(pf.FAMILIES, {"trials": narrower})
+    assert pf.check_reference(pilot, ledger, references) == len(narrower) == 3 * 2
+
+    wider = [*mine, {**mine[0], "params": {"C": 7}, "config": "99-logistic_regression-C=7"}]
+    with pytest.raises(ValueError, match="covers"):  # a G0 trial the grid does not hold
+        pf.check_reference(pilot, ledger, dict.fromkeys(pf.FAMILIES, {"trials": wider}))
+
+    changed = json.loads(json.dumps(narrower))
+    changed[0]["folds"]["0"]["mcc"] += 1e-9  # a shared configuration still has to match exactly
+    with pytest.raises(ValueError, match="does not reproduce"):
+        pf.check_reference(pilot, ledger, dict.fromkeys(pf.FAMILIES, {"trials": changed}))
+
+
 def test_shared_rows_refuses_a_fold_mismatch_and_a_training_row():
     def panel(*rows):
         return pf.Panel(tuple(r[0] for r in rows), np.asarray([r[1] for r in rows]), np.asarray([r[2] for r in rows]))
@@ -212,8 +235,16 @@ def test_the_stage_2_grid_release_pins_the_contract_and_opens_only_its_grid(tmp_
 
 def test_the_stage_3_contract_only_widens_the_grid():
     pilot = pf.load_pilot(PATH_V3, ROOT)  # checks every inherited pin
-    for key in ("inherits", "conditions", "datasets", "partitions", "arms", "selection", "readings", "report_inputs"):
+    for key in ("inherits", "conditions", "source_negatives", "datasets", "partitions", "arms",
+                "selection", "readings", "report_inputs"):  # fmt: skip
         assert CONTRACT_V3[key] == CONTRACT_V2[key], key  # stage 3 changes the grid and nothing else
+    for family in pf.FAMILIES:  # what is fitted, as opposed to what is searched, is untouched
+        for key in ("fixed", "preprocessing"):
+            assert CONTRACT_V3["models"][family][key] == CONTRACT_V2["models"][family][key], (family, key)
+    for key in ("output_root", "tracking_uri"):  # a new contract needs a new state path
+        assert "_v3/" in CONTRACT_V3["execution"][key]
+        assert CONTRACT_V3["execution"][key] != CONTRACT_V2["execution"][key], key
+    assert CONTRACT_V3["execution"]["gate"] == CONTRACT_V2["execution"]["gate"] == "full_grid_enabled"
     v2_lr = CONTRACT_V2["models"]["logistic_regression"]["grid"]["C"]
     v3_lr = CONTRACT_V3["models"]["logistic_regression"]["grid"]["C"]
     assert set(v2_lr) < set(v3_lr) and sorted(set(v3_lr) - set(v2_lr)) == [1e-06, 1e-05]
@@ -228,11 +259,33 @@ def test_the_stage_3_contract_only_widens_the_grid():
     assert len(pf._new_ledger(pilot, None)["trials"]) * 5 == CONTRACT_V3["cost"]["fits"] == 46080
     assert not any("test.csv" in f for c in pilot.datasets.values() for files in c.values() for f in files.values())
     assert CONTRACT_V3["study"]["confirmatory_use_enabled"] is False
-    assert CONTRACT_V3["study"]["approved_on"] is None and CONTRACT_V3["execution_gates"] == {
-        "owner_study_approval": False, "full_grid_enabled": False}
+    assert CONTRACT_V3["study"]["approved_on"] == '2026-12-16' and CONTRACT_V3["execution_gates"] == {
+        "owner_study_approval": True, "full_grid_enabled": False}  # approved, and still closed
     assert CONTRACT_V3["study"]["predecessor"]["contract_sha256"] == _sha(PATH_V2)
     with pytest.raises(ValueError, match="closed"):
-        pf.gate(PATH_V3, None)  # no release exists for this contract
+        pf.gate(PATH_V3, None)  # the approval does not open the gate; only a release does
+
+
+def test_the_stage_3_grid_release_is_a_draft_that_pins_the_contract(tmp_path):
+    path = ROOT / "configs/positional_classical_features_pilot_v3_grid_release_v1.yaml"
+    release = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scope = release["scope"]
+    for key in ("pilot_contract", "orig_materialization_record", "recon_materialization_record"):
+        assert _sha(ROOT / scope[key]) == scope[f"{key}_sha256"], key
+    assert scope["pilot_contract"] == "configs/positional_classical_features_pilot_v3.yaml"
+    assert scope["maximum_fits"].startswith(f"{CONTRACT_V3['cost']['fits']} ")  # the bound follows the contract
+    assert list(release["execution_gates"]) == ["full_grid_enabled"]
+    assert release["release"]["status"] == "draft" and release["release"]["authorized_on"] is None
+    assert release["execution_gates"]["full_grid_enabled"] is False
+    with pytest.raises(ValueError, match="does not open"):
+        pf.gate(PATH_V3, path)  # a draft opens nothing
+    release["execution_gates"]["full_grid_enabled"] = True
+    opened = tmp_path / "release.yaml"
+    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+    assert pf.gate(PATH_V3, opened)
+    for other in (PATH, PATH_V2):
+        with pytest.raises(ValueError, match="different contract"):
+            pf.gate(other, opened)  # stages 1 and 2 are not in this release's scope
 
 
 def test_the_cluster_rule_aggregates_within_clusters_and_leaves_the_sensitivity_ones_out():

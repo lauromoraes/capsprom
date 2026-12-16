@@ -15,8 +15,15 @@ its gate closed. On 2026-12-15 the owner authorized that release ("Sim, autorizo
 conversation of the FeatureLab session, which took the pilot over from the session that drafted
 stages 1 and 2. The stage 2 grid ran on bioserver04 under that authorization on 2026-12-15, exit
 code 0 with all 25,920 fold fits, and its readings P1 to P5 of section 6 are reported under the
-cluster rule in R-990. Nothing of stage 2 read a test partition, and the pilot selects nothing:
-any successor stage needs a new contract and the owner's decision.
+cluster rule in R-990. Nothing of stage 2 read a test partition, and the pilot selects nothing.
+
+On 2026-12-16 the owner asked for the search grid to be widened for the positional arms, because
+the stage 2 selections put them on the grid boundary far more often than PF0 (section 5), so the
+pilot has a third stage. `configs/positional_classical_features_pilot_v3.yaml` was drafted that
+day and approved by the owner the same day ("Sim, aprovo"), with its grid release drafted and
+both of its own gates closed. Stage 3 changes the grid and nothing else: stages 1 and 2 keep
+their contracts, their ledgers and their readouts, and the three are reported as the same
+contrasts under different search spaces. Nothing of stage 3 has run.
 
 ## 1. Question
 
@@ -126,13 +133,23 @@ Left out:
 
 ## 5. Models and search
 
-As in `configs/g0_local_grid_v2.yaml`, with the same budget in every arm:
+As in `configs/g0_local_grid_v2.yaml`, with the same budget in every arm. Stages 1 and 2 ran the
+G0 grid; stage 3 widens it, and in every stage all four arms share one search space, so the
+comparison is between feature sets and never between search spaces.
 
 - Logistic regression: standardized inside each fit, liblinear, balanced classes,
-  C ∈ {0.0001, 0.001, 0.01, 0.1, 1, 10}.
+  C ∈ {0.0001, 0.001, 0.01, 0.1, 1, 10}; stage 3 adds 0.000001 and 0.00001.
 - XGBoost: depth {3, 4, 6} × trees {300, 600} × learning rate {0.05, 0.1}, fixed values
-  unchanged.
-- Seed 42. 18 configurations per dataset, condition, and arm.
+  unchanged; stage 3 adds depth 8 and 1000 trees, a full regular cross.
+- Seed 42. 18 configurations per dataset, condition, and arm in stages 1 and 2; 32 in stage 3.
+
+**Why stage 3 widens it.** Measured on the stage 2 ledger, over the 360 fold selections of each
+arm and family (36 datasets, 2 conditions, 5 folds): XGBoost took the corner of its grid, depth 6
+with 600 trees, in 188 of 360 selections for PF1, 187 for PF3 and 178 for PF2, against 24 of 360
+for PF0; logistic regression took one of the two smallest penalties in 208 of 360 for PF1 and 190
+for PF3, against 71 for PF0. A gain read under a ceiling that binds one arm and not the other
+understates the arm that is pinned, so the stage 2 contrasts are read against an unequal ceiling.
+Widening does not presume the gains grow; it removes the asymmetry.
 
 **Choosing the configuration without reading it on the same fold.** The G0 criterion is the
 best mean over the five folds, which is optimistic as a performance reading. Here, for each
@@ -203,9 +220,9 @@ and had other search budgets. The contrast that isolates the capsules stays G3 a
 
 ## 8. Cost and execution
 
-- **Fits.** Datasets × 2 conditions × 4 arms × 18 configurations × 5 folds: 2,160 in stage 1
-  (720 logistic regression, 1,440 XGBoost) and 25,920 for the 36 datasets. P4 adds scoring,
-  not fits.
+- **Fits.** Datasets × 2 conditions × 4 arms × configurations × 5 folds: 2,160 in stage 1
+  (720 logistic regression, 1,440 XGBoost) and 25,920 for the 36 datasets at 18 configurations;
+  46,080 in stage 3, whose grid holds 32. P4 adds scoring, not fits.
 - **Time.** The G0 grids took at most minutes with 66 features (2,880 fits in 0.11 h, R-364).
   With random sequences of the trio's smallest and largest training sizes, one fit of PF1 or
   PF2 took 0.01 to 2.8 s on bioserver04 (2026-12-13), so stage 1 should take roughly half an
@@ -218,7 +235,11 @@ and had other search budgets. The contrast that isolates the capsules stays G3 a
 - **Checks before the readout.** The fold and exact-sequence check of P4 already passes on the
   trio (read-only, training rows, bioserver04, 2026-12-13).
   - PF0 on `orig-common-v1` reproduces the fold MCCs of the G0 ledgers exactly (v2 for
-    logistic regression, `a377224a…`; v1 for XGBoost, `9727dc22…`).
+    logistic regression, `a377224a…`; v1 for XGBoost, `9727dc22…`). From stage 3 the check
+    covers the configurations the grid shares with those ledgers, 18 of its 32, all 36 datasets
+    and so the same 648 trials as stage 2; the configurations the G0 grid never ran are skipped
+    by `check_reference`, which still requires every G0 trial of the pilot's own datasets to be
+    matched, so a wider grid cannot pass by reproducing less of the reference.
   - For P4, each `recon` positive keeps its `orig-common-v1` fold, and no `recon` sequence of
     fold *k* occurs in the `orig-common-v1` training rows used to score it; the runner stops
     otherwise. Homology needs no new check: the `recon` build already replaced every control
@@ -252,5 +273,14 @@ and had other search budgets. The contrast that isolates the capsules stays G3 a
    reading; its three datasets are refitted under the same settings and the stage 1 ledger is
    not reused. Approved by the owner on 2026-12-15 (R-963), execution still blocked.
 6. **Stage 2 grid release.** Drafted 2026-12-15:
-   `configs/positional_classical_features_pilot_v2_grid_release_v1.yaml`, gate closed. Open:
-   the owner's authorization, which also fixes the code commit and starts the data copy.
+   `configs/positional_classical_features_pilot_v2_grid_release_v1.yaml`, gate closed.
+   Authorized by the owner on 2026-12-15 (R-971) and run; read out in R-990.
+7. **Widening the grid.** Asked for by the owner on 2026-12-16, after the stage 2 readout showed
+   the positional arms pinned at the grid boundary while PF0 was not. The full regular cross was
+   chosen over a cheaper one-direction widening once the cost of each had been put to them.
+8. **Stage 3 contract.** Drafted and approved by the owner on 2026-12-16 ("Sim, aprovo"):
+   `configs/positional_classical_features_pilot_v3.yaml`, the grid widened to 32 configurations
+   and nothing else changed. Its grid release
+   (`configs/positional_classical_features_pilot_v3_grid_release_v1.yaml`) is drafted with the
+   gate closed. Open: the owner's authorization of that release, which also fixes the code
+   commit and reserves the window.
