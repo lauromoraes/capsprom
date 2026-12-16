@@ -60,13 +60,20 @@ follows the project's own pipeline (M-17: screening → frozen space → study),
 axis cannot be an edit to the approved space.
 
 - **S1, dimension screening (new screening version).** The two axes at the G3 locks under v3
-  training (F1, SB2, twice the lock's rate), inner fold 0 as validation and folds 1 to 4 as
-  training, seed 42, the full epoch rule — the screening design of D6, so the result is
-  comparable with the rule-A analysis it would revise. Grid rather than Sobol, because only two
-  axes move: `primary_dim` in {4, 6, 8, 11} and `output_dim` in {8, 16, 32}, 12 cells per
-  dataset, every other axis at each dataset's own lock. On the 13 screening datasets that is
-  156 fits; on the trio alone, 36. **Recommended: the 13, so the output can revise rule A on
-  the same datasets rule A used.**
+  training (F1, SB2, twice the lock's rate), the five inner folds of train(D), seed 42 — the
+  screening seed of D6, so the result sits beside the rule-A analysis it would revise. Grid
+  rather than Sobol, because only two axes move: `primary_dim` in {4, 6, **the dataset's own
+  lock**} and `output_dim` in {8, 16, 32}, 9 cells per dataset, every other axis at each
+  dataset's own lock. The lock cell is the v3 inner fold and is not rerun, so the new work is 8
+  cells × 5 folds × 13 datasets = **520 fits**. **Recommended: the 13, so the output can revise
+  rule A on the same datasets rule A used.**
+
+  *Amended 2026-12-16 when the S1 contract was drafted (R-1008), on two points this section had
+  wrong.* The grid took the fixed values {4, 6, 8, 11}, but five of the 13 locks sit at primary
+  dimension 10, so for those datasets the lock cell was not in the grid and the comparison was
+  not paired; the third value is now each dataset's own lock. And the count of 156 fits came from
+  reading one fold per cell, which contradicts section 4's own five-fold rule and could not carry
+  a δ of 0.01 against a between-seed SD of 0.06 (F-193).
 - **S2, frozen space v2 and the G3 study.** Only if S1 shows a cell within δ of the lock cell
   with fewer parameters on at least a third of the datasets. A new
   `configs/capsprom_g3_frozen_space_v2.yaml` adds `output_dim` as an axis and extends
@@ -124,7 +131,8 @@ axis cannot be an edit to the approved space.
 
 ## 7. Timing
 
-S1 is 156 fits, of the order of 2 to 4 h on one GPU, from the pilot K and J fit times. S2 is the
+S1 is 520 fits, of the order of 3 to 5 h on one GPU, from the pilot K rate (300 fits in
+2 h 24 min); most cells are smaller than the lock, so that is an upper bound. S2 is the
 expensive stage: the local G3 search of 36 studies at K = 50 took **59 h 01 min** of wall clock
 and 7,146 fits (R-304), and widening a space does not reduce that, though smaller configurations
 train faster. S3 is a refit and a test evaluation, each its own release. D1 stays open until at

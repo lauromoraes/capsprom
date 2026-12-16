@@ -1,0 +1,136 @@
+# G3 dimension screening (stage S1 of specs/g3_dimension_search_proposal.md): the two
+# capsule-dimension axes at each dataset's own G3 lock, under the G3 refit v3 training.
+# It asks one thing only: is there a cell within delta of the lock cell with fewer
+# parameters? Proposal R-1001; owner decisions E1 "Os 13 datasets" (R-1003) and E2
+# "Pode regenerar" (R-1007). Contract drafted R-1008; every gate stays closed here, a
+# release opens training. It revises nothing by itself: a frozen space v2 and the study
+# that would use it are stage S2, under their own contracts.
+contract:
+  name: g3-dimension-screening-v1
+  version: 0.1.0
+  status: draft_awaiting_approval
+  drafted_on: '2026-12-16'
+  research_log: R-626, R-752, R-780, R-838, R-996, R-1001, R-1003, R-1007
+  specification: specs/g3_dimension_search_proposal.md (sections 3 to 5, stage S1)
+  confirmatory_use_enabled: false
+  state_file: outputs/g3_dimension_screening_v1/plan_state.json
+  purpose: >-
+    exploratory screening: at each dataset's G3 lock, under v3 training, does a smaller
+    primary-capsule dimension or a class-capsule dimension other than 16 hold the inner
+    validation MCC within delta with fewer parameters? The reading is parsimony at equal
+    MCC, not accuracy. It promotes no configuration and changes no lock; its only use is
+    as the evidence a frozen space v2 would need (stage S2).
+  forking_paths_note: >-
+    the primary-dimension range 4 to 16 was screened once before, on these same 13
+    datasets, and rule A narrowed it to 8 to 11 (R-274, F-219). That screening predates
+    F1 (R-485) and SB2 (R-593), under which the parsimony regions of R-838 were found, so
+    this screening repeats a rejected range under a changed training regime and must be
+    read as such. Lever X4 found the opposite lean inside the frozen range (R-780); the
+    cells here lie outside it.
+  corrects_the_proposal: >-
+    two points of specs/g3_dimension_search_proposal.md section 3 are corrected here and
+    the spec is to be amended to match. (1) The grid is per dataset, {4, 6, lock} x
+    {8, 16, 32}, not the fixed {4, 6, 8, 11}: five of the 13 locks sit at primary
+    dimension 10, which the fixed grid misses, so the lock cell would not be in the grid
+    and the comparison would not be paired. (2) The reading is the five-fold mean, as the
+    rule in section 4 already said, not the single fold 0 of the D6 screening design, so
+    the count is 520 new fits and not 156. A single fold cannot carry a delta of 0.01
+    against a between-seed SD of 0.06 (F-193).
+
+inputs:
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  final_contract: configs/capsprom_g3_local_final_v3.yaml
+  final_contract_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+  final_plan: outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json
+  final_plan_sha256: f391dbd6d1c788a43522c2105683655174e8995dac11cd55a6adc89954abffec
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  partitions: existing inner folds of train(D) under training contract v2; test partitions never read
+
+design:
+  runner: >-
+    capsprom.g3_dimension_screening (scripts/run_g3_dimension_screening.py prepare, run,
+    decide), on the pattern of capsprom.modeling_pilot_z and modeling_pilot_j; to be
+    written and tested before a release
+  training: >-
+    the G3 refit v3 inner fit of each lock (F1 inverse_sqrt vote scaling, twice the lock's
+    learning rate, learned per-class bias SB2, Adam, at most 50 epochs, patience 15, epoch
+    chosen on validation MCC with a loss tie-break), unchanged in every cell
+  datasets:  # the 13 of the training contract, the datasets rule A was computed on (E1, R-1003)
+    - cdbprom-anabaena-sp.orig-common-v1
+    - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cdbprom-corynebacterium-glutamicum.orig-common-v1
+    - cdbprom-helicobacter-pylori.orig-common-v1
+    - cdbprom-klebisiella-pneumoniae.orig-common-v1
+    - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+    - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+    - cdbprom-salmonella-typhimurium.orig-common-v1
+    - cdbprom-streptomyces-coelicolor.orig-common-v1
+    - cdbprom-synechocistis.orig-common-v1
+    - cnnprom-bacillus-subtilis.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+  seeds: [42]  # the screening seed of D6, so the result sits beside the rule-A analysis
+  folds: [0, 1, 2, 3, 4]
+  grid:
+    primary_dim: [4, 6, lock]  # "lock" is each dataset's own value: 8 in four datasets, 10 in five, 11 in four
+    output_dim: [8, 16, 32]
+    cells_per_dataset: 9
+    note: >-
+      every other axis stays at the dataset's lock (convolution filters and kernel, primary
+      channels, primary kernel, primary stride, routing iterations and gradient mode,
+      learning rate, batch size), so one factor pair moves and nothing else
+  anchor:  # the lock cell (lock primary_dim, output_dim 16) is the v3 inner fold, not rerun
+    source: the seed-42 inner-fold jobs of the pinned v3 plan for the 13 datasets (65 fold results, all completed)
+    equivalence_check:  # rerun before any new fit; best epoch equal and best validation MCC within 1e-12, or the run stops
+      dataset: cnnprom-ecoli-sigma70.orig-common-v1
+      seed: 42
+      fold: 0
+      expected: {best_epoch: 8, best_validation_mcc: 0.7738500967136875}
+  fits: 520 new fold fits (13 datasets x 8 new cells x 1 seed x 5 folds) and one check job
+  host: to be named in the release (owner decision E3 of the proposal, open)
+  cost_estimate: >-
+    3 to 5 h of one GPU, rough, from the pilot K rate (300 fits in 2 h 24 min on the
+    bioserver03 RTX 3060); most cells are smaller than the lock, so this is an upper bound
+  output_root: outputs/g3_dimension_screening_v1
+
+validity:
+  primary_output_length: >-
+    the grid moves no kernel or stride, so the primary-capsule output length of every cell
+    equals the lock's; the runner asserts it is positive per cell anyway
+  d_in_above_d_out: >-
+    cells with primary_dim above output_dim are kept on purpose (every lock at 10 or 11
+    against output_dim 8). That is where the sparse head collapsed (R-626), so the collapse
+    rate is reported per cell and a collapsing cell cannot qualify
+  degenerate_corner: >-
+    the i16-o32 corner where R-838 saw degenerate fits without F1 is outside this grid,
+    whose largest primary dimension is 11; F1 is on in every cell
+
+decision:  # predeclared; a reading, not a promotion
+  delta_mcc: 0.01
+  estimate: per dataset and cell, the five-fold mean best validation MCC, paired against the anchor cell of the same dataset
+  qualifies: >-
+    a cell qualifies if its five-fold mean is at least the anchor's minus delta, its
+    trainable-parameter count is below the anchor's, and it has no collapsed fold (best
+    validation MCC below 0.05) that the anchor does not have
+  passes: >-
+    the screening passes if at least 5 of the 13 datasets hold a qualifying cell and no
+    dataset loses more than delta at its own smallest qualifying cell
+  reports: >-
+    per dataset: the qualifying cells, each one's parameter ratio to the anchor, its axis
+    values, its fold spread and its best epochs; and per axis value, how many datasets
+    qualify there. A pass supports only the drafting of a frozen space v2 (stage S2); this
+    contract adopts nothing and changes no lock
+  reading_limits: >-
+    one seed, so the five-fold mean carries all the precision there is against a
+    between-seed SD of 0.06 (F-193); every other axis is held at the lock, so interactions
+    with the kernels and the routing iterations are not read, and a cell that holds here
+    may not survive a search that moves them; 13 of the 36 datasets, as the frozen space
+    itself was screened
+
+execution_gates:
+  training_enabled: false
+  test_evaluation_enabled: false
