@@ -113,6 +113,14 @@ time (inside the 5 h ceiling), with a peak of 1.3 GB resident; the run folder ho
 20:45 UTC with eight processes (load 8.0 of 20 threads); the MONITOR session
 projects 34 to 41 h more. The GPU is free; `/mnt` at 43%, `/` at 87%.
 
+Fleet at 20:27 UTC on 2026-12-16: no project job runs on any host. E11 stage 1a
+ended at 11:58:39 UTC with the eight shards at exit 0 (reported by the MONITOR
+session); its run folder holds 116 MB. `bioserver03` is idle (load 0.00, GPU at
+0%, `/mnt` at 43% with 4.0 TB free, `/` at 87% with 57 GB free); `bioserver04` and
+`bioserver02` are idle. `homegpu01` does not answer ssh (`No route to host` to
+10.0.0.60; timeouts at 20:25 UTC per the MONITOR session); no job was running
+there.
+
 `homegpu01`, home 96 GB: `~/dprom` 43 GB (`capsprom_g3_token_ablation_a1_v1` 25 GB,
 `capsprom_g2a_local_final_v1_h2` 14 GB), `~/capsprom_runs` 37 GB
 (`modeling_pilot_w_v1` 11 GB), `~/install` 6.9 GB of wheels.
