@@ -6,6 +6,9 @@ Drafted 2026-12-05 at the owner's request (R-655): compare the recent CapsProm s
 name the most promising options, choose a "best version" of Tuned CapsProm (G3), and propose
 a capsule architecture designed for promoter recognition. This is a proposal only. Nothing
 here is approved, versioned, or run. No gate, contract, release, dataset, or split changed.
+That sentence describes the proposal as drafted: Proposal B has since been approved in stages
+and run, and section 3.0 records where the line stands (added 2026-12-16). Proposal A's own
+state is in the research log, not here.
 Owner decision D1 (R-655): wait for the content-pooling stage 2 and capsule-dimension readouts
 before freezing the best version. D3 (R-666): Proposal B starts at the synthetic stage only
 (`configs/pgcaps_synthetic_stage_v1.yaml`). D2 and D4 remain open.
@@ -150,6 +153,46 @@ decision.
 
 ## 3. Proposal B: a promoter-grammar capsule network
 
+### 3.0 State of the line (added 2026-12-16; the proposal below is as drafted)
+
+Everything from 3.1 on is the proposal as written on 2026-12-05 and is left unchanged. This
+section records what has been run since, so the design is not read as untested. The research
+log governs; the glossary entry "Promoter-grammar capsule network (PGCaps)" holds the full
+chronology with every contract path.
+
+- **The synthetic stage took five versions to pass.** v1 (approved R-667): neither arm passed
+  the gate (R-690). v2 with the agreement-layer corrections C1 to C3 (R-705): the probe sat at
+  chance, because √N scaling made the layer dead (R-709, R-714). v3 adding the vote-sum scale
+  normalisation C4 (R-717): the promoter layer was fixed but C10 saturated, probe P1 failed
+  (R-719). v4 adding the class-sum normalisation C5 and pairwise type agreement C6 (R-725): the
+  geometry trains, but the class loss does not identify the TSS (R-742, R-750). **v5 adding a
+  TSS term to the training loss, C7 (R-757): both tested arms pass, PG2v5 and PG2pv5, with the
+  TSS within 2 nt in about 96 % of accepted positives (R-773).** So stage 1 of 3.5 is cleared,
+  by the v5 contract and not by the v1 one.
+- **The trio pilot was run and is negative (R-791, readout R-818).** Arms PG1, PG2v5, PG2pv5
+  and PG2v5m against W0, pilot W's G3 lock under F1 at twice the lock's rate, seeds 42 to 46,
+  inner folds only. **Every arm is below the lock, by 0.08 to 0.28 mean MCC.** The pose layer
+  moves PG1 by +0.028 and −0.017, so the gap sits below the geometry: PG1, with no pose layer,
+  is already far below W0. *P. putida* collapses (PG2pv5 in 13 of 25 folds). Under 3.5 item 3,
+  a negative trio means the search and the 36 datasets are not entered.
+- **The shift robustness read in the trio is the training regime, not the architecture
+  (R-989).** The PGCaps arms trained with a ±10 nt shift and W0 did not. The shift control
+  (contract R-919, release R-933) added W0s, the same W0 trained with that shift: it retains
+  under shift as well as the PGCaps arms or better, and all four contracted comparisons label
+  as "the training shift explains the robustness". Nothing in the trio supports a claim of
+  translation tolerance for the grammar head.
+- **On synthetic data the head learns absolute position.** PGCaps v5 learns its TSS band as an
+  absolute position: trained on block offsets 10 to 16 it scores about 0 on offsets 25 to 31,
+  with or without the C10 bias (R-880). The fixes tried since have not resolved it — relative
+  pair binding in place of C6 (R-907), the cosine learning-rate decay that worked for MotifCaps
+  (R-983), and the dilation study, which passed no arm and keeps window 9 with dilation 4
+  (R-881). Padding alone carries the bounded model across the shifted offsets (R-984). This is
+  the open design problem of the line; `docs/motif_capsule_architecture_review.md` section 3.3
+  carries the diagnosis and the test plan.
+- **Not run.** PG0, PG3 and PG4 of the ladder in 3.4 were never run on project data; stage 3 of
+  3.5 was never entered. All PGCaps runs are exploratory, on inner validation folds or
+  synthetic rows; no test partition has been read at any point.
+
 ### 3.1 What a promoter model must capture
 
 - **Motifs**: degenerate boxes (σ70 −35 and −10, the extended −10, the discriminator, TATA in
@@ -246,6 +289,9 @@ self-routing (Hahn et al. 2019) and LayerNorm poses with a linear head (Tsai et 
 2. **Trio pilot (bioserver03).** The ladder against the v3 anchor, seeds 42 to 46, the usual
    rule. Read *P. putida* only for collapse (ceiling).
 3. **Search and 36 datasets.** Only after a positive trio, each under its own contract.
+
+Where this stands: stage 1 passed under the v5 contract (R-773), stage 2 was run and is
+negative (R-818), so stage 3 is not entered. See 3.0.
 
 ### 3.6 Benefits and risks
 
