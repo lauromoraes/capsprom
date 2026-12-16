@@ -21369,3 +21369,10 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Exceptions.** The drafted half sentence said "on two datasets", following the "clearest exceptions" of chapter 10. Chapter 8 reports three: CDBProm *B. amyloliquefaciens* and CNNProm *E. coli* sigma70 on both panels, and iPro-MP *S. elongatus* on the genomic one. The inserted text says "on three datasets ... did not exceed".
 - **How it was committed.** The text itself is not in this commit. Another session swept the shared working tree into `d306fae6` on an owner instruction before this entry was written, so the chapter 1 change rode along there; this entry records it. Not checked: whether the abstracts use a different count of exceptions.
 - **Scope.** Text only. The thesis compiles with no undefined references or citations.
+
+## R-994 · 2026-12-16 · Thesis review finding R55: both abstracts now report the results
+
+- **Request.** The owner approved review finding R55 and the drafted sentences ("Sim, redija", "Sim, insira").
+- **Why.** Both abstracts asked whether the tuned capsule network beats CNNProm and whether the capsule layers explain any difference, then gave scope, protocol and the benchmark identity procedure without a single result; "MCC" did not appear in either. Checked on 2026-12-16 against chapters 1, 8 and 10: no abstract carried a conflicting count of exceptions, because neither carried any.
+- **Change.** `frontmatter/abstract_en.tex` and `frontmatter/abstract_pt.tex`, after the GraphPro sentence: the medians of 0.033, 0.017 and 0.327 MCC, each confirmed at its declared level; the advantage over CNNProm stated as consistent but small, with the capsule-layer attribution left open; the loss of about 0.05 MCC against genomic GC-matched negatives and the three datasets that did not exceed the coding-fraction reference. Numbers taken from chapter 10 and the count from chapter 8, without recomputation. The Portuguese text says "o melhor modelo clássico" instead of "baseline", which that abstract does not use.
+- **Scope.** Text only. The thesis compiles with no undefined references or citations.

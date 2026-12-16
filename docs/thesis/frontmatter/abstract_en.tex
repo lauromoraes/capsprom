@@ -18,8 +18,16 @@ split by homology partitioning, and model comparisons are tested across
 dependency clusters of related datasets under a protocol fixed before any test
 prediction. GraphPro and the Bhandari et al.\ collections are kept outside the
 confirmatory scope, because their negative classes are either unverified or
-synthetic. The thesis also contributes a procedure for verifying the identity
-of released benchmarks from evidence independent of their names.
+synthetic. On the 30 primary datasets, grouped into 24 dependency clusters, the
+tuned capsule network exceeded CNNProm by a median of 0.033 MCC per cluster, its
+own parameter-matched convolutional network by 0.017, and the best classical
+baseline by 0.327, each confirmed at its declared level. The advantage over
+CNNProm is therefore consistent but small, and the capsule layers are not shown
+to be its cause. Against genomic GC-matched negatives the neural models lost
+about 0.05 MCC, and on three datasets they did not exceed a reference that knows
+only the coding status of each window. The thesis also contributes a procedure
+for verifying the identity of released benchmarks from evidence independent of
+their names.
 
 \noindent \textbf{Keywords:} bioinformatics; promoter prediction; capsule neural
 networks; machine learning; DNA sequences.
