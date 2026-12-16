@@ -2,15 +2,18 @@
 # capsule-dimension axes at each dataset's own G3 lock, under the G3 refit v3 training.
 # It asks one thing only: is there a cell within delta of the lock cell with fewer
 # parameters? Proposal R-1001; owner decisions E1 "Os 13 datasets" (R-1003) and E2
-# "Pode regenerar" (R-1007). Contract drafted R-1008; every gate stays closed here, a
-# release opens training. It revises nothing by itself: a frozen space v2 and the study
-# that would use it are stage S2, under their own contracts.
+# "Pode regenerar" (R-1007). Contract drafted R-1008 and approved R-1011; every gate stays
+# closed here, a release opens training. It revises nothing by itself: a frozen space v2 and
+# the study that would use it are stage S2, under their own contracts.
 contract:
   name: g3-dimension-screening-v1
   version: 0.1.0
-  status: draft_awaiting_approval
+  status: design_approved_execution_blocked
   drafted_on: '2026-12-16'
-  research_log: R-626, R-752, R-780, R-838, R-996, R-1001, R-1003, R-1007
+  approved_on: '2026-12-16'
+  approved_by: project_owner
+  approval_log: R-1011 ("Aprovo o contrato")
+  research_log: R-626, R-752, R-780, R-838, R-996, R-1001, R-1003, R-1007, R-1008, R-1011
   specification: specs/g3_dimension_search_proposal.md (sections 3 to 5, stage S1)
   confirmatory_use_enabled: false
   state_file: outputs/g3_dimension_screening_v1/plan_state.json
