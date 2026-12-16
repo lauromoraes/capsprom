@@ -2871,6 +2871,31 @@
       "working_directory": "/mnt/nupeb/dprom"
     },
     {
+      "command": "launch.sh (sha256 78ff9e1f...): PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_explainability.py --stage xa3-test --release configs/class_capsule_representation_xa3_v1_test_release_v1.yaml --device cpu, with CUDA_VISIBLE_DEVICES empty and one thread",
+      "configuration": "configs/class_capsule_representation_xa3_v1_test_release_v1.yaml (bf787acf...; contract configs/class_capsule_representation_xa3_v1.yaml 86815add...)",
+      "exit_code_path": "class_capsule_representation_xa3_v1/logs/exit_code",
+      "job_id": "class-capsule-representation-xa3-v1-test-bioserver03",
+      "launcher": "nohup_setsid",
+      "log_path": "class_capsule_representation_xa3_v1/logs/run.log; logs/started_at, logs/finished_at",
+      "notes": "R-998. Class-capsule representation reading (XA3): per-record class capsules of the tuned CapsProm and dense-layer output of the matched CNN on the test panels of cdbprom-anabaena-sp and ipro-mp-15-pseudomonas-putida-kt2440, final models of ten seeds, 40 jobs, one process on the bioserver03 CPU. Authorized by the owner ('Autorizo o XA3', 2026-12-16). Reads two test panels; selects nothing. Code b4089016 as a git archive, 1767 files verified; 40 final checkpoints matched their pinned hashes in the dry check. Ran 2026-12-16T21:27:36Z to 21:34:26Z (6 min 50 s), exit 0, 40 of 40 completed, no error. Largest unperturbed score difference 4.32e-4, none above 1e-3. Returned: plan state and 40 representation.npz, 41 files verified by sha256sum -c, to outputs/remote_snapshots/class_capsule_representation_xa3_v1/test on the workstation (not committed).",
+      "pid": null,
+      "remote_process_id": null,
+      "result_paths": [
+        "class_capsule_representation_xa3_v1/outputs/class_capsule_representation_xa3_v1/test/plan_state.json",
+        "class_capsule_representation_xa3_v1/outputs/class_capsule_representation_xa3_v1/test/jobs/"
+      ],
+      "checkpoint_paths": [
+        "class_capsule_representation_xa3_v1/outputs/class_capsule_representation_xa3_v1/test/plan_state.json (resumable per job)"
+      ],
+      "server": "bioserver03",
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-16T21:34:26Z",
+      "started_at_utc": "2026-12-16T21:27:36Z",
+      "last_checked_at_utc": "2026-12-16T21:34:40Z",
+      "status": "completed",
+      "working_directory": "/mnt/nupeb/dprom"
+    },
+    {
       "command": "launch.sh (sha256 98b4bc6d...): 8 shards of PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_substitution_sensitivity.py --stage 1b --release configs/substitution_sensitivity_v2_stage_1b_release_v1.yaml --device cpu --shard <i>/8, with CUDA_VISIBLE_DEVICES empty and one thread each",
       "configuration": "configs/substitution_sensitivity_v2_stage_1b_release_v1.yaml (4ce399d3...; contract configs/substitution_sensitivity_v2.yaml 9fed9ce7...)",
       "exit_code_path": "substitution_sensitivity_v2_stage_1b/logs/exit_code_shard-<i>",
@@ -3171,5 +3196,5 @@
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-16T21:01:12Z"
+  "updated_at_utc": "2026-12-16T21:35:19Z"
 }

@@ -21407,3 +21407,25 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Link to the contract.** The protocol cites the approved XA3 contract, `configs/class_capsule_representation_xa3_v1.yaml`, SHA-256 `86815addaa6bbdf0a59ee247ca56d945df65896c465c3eeedad352832be50812` (R-995). The hash was verified against the file on disk from this session. The contract does not point back, since it is approved under that hash; the Experiments session cites the protocol in the release record instead.
 - **Disclosure carried by the protocol.** *Anabaena* sp. was chosen by this session after it had seen the released test predictions of that panel, while it had seen no representation of any model. The second panel, `ipro-mp-15-pseudomonas-putida-kt2440`, was chosen by the lowest mean inner-fold MCC of the tuned CapsProm, a rule that reads no test outcome.
 - **State.** No gate, contract, release, dataset or split changed. No test partition was read, and no model was run. The figures this protocol governs do not exist, and no number from them may feed any model, feature, seed or threshold decision.
+
+## R-998 · 2026-12-16 · Class-capsule representation reading (XA3): extraction authorized, run and returned
+
+- **Authorization (project owner, 2026-12-16, "Autorizo o XA3").** Given to the question whether to authorize the extraction release on bioserver03. Release `configs/class_capsule_representation_xa3_v1_test_release_v1.yaml`, SHA-256 `bf787acfe25855290f432e6c72ab3126a8b19de7a906d2a70ee3232a446a11ae`, commit `b4089016`; it opens only `test_extraction_enabled` of the contract approved in R-995 (`86815add…`).
+- **Checks before launch.** Code `b4089016` sent as a git archive to the new run folder `/mnt/nupeb/dprom/class_capsule_representation_xa3_v1` and verified file by file (1767 files); the ten read-only links of the substitution sensitivity folders recreated. Dry check on the host: the 40 final checkpoints (two models, two datasets, ten seeds) match their pinned hashes, which settles the seven seeds R-995 left unverified; the stored test scores are present; another contract's release is refused.
+- **Run.**
+
+  | Start (UTC) | End (UTC) | Run time | Jobs | Exit |
+  |---|---|---|---|---|
+  | 2026-12-16T21:27:36Z | 2026-12-16T21:34:26Z | 6 min 50 s | 40 of 40 completed | 0 |
+
+  One process, one thread, nice 10, beside the substitution sensitivity stage 1b; `launch.sh` SHA-256 `78ff9e1f960e63b25a9e65c53110c23aad9216b5b68a93b69b1b9cbdb4a94907`. No job has an error field and the log has no traceback. The plan records the test partitions as read.
+- **Unperturbed check.** Largest absolute score difference over the 40 jobs 4.32e-4, median 1.03e-4; **no job exceeds 1e-3**, so the list of jobs to look at before use is empty. The stored record identifiers equalled the panel's in every job.
+- **What came back.** 40 `representation.npz` and the plan state (SHA-256 `7990ca4934d166f561883075dbc58ec18438e5a61f2ce4dd05593c81fc317ff7`), 41 files, 9.1 MB, verified against the host manifest (`sha256sum -c`, 41 OK), under `outputs/remote_snapshots/class_capsule_representation_xa3_v1/test/`, ignored by git. The MLflow store stays on the host.
+
+  | Panel | Records (promoters) | Tuned CapsProm | Matched CNN |
+  |---|---|---|---|
+  | Anabaena sp. | 1005 (503) | class capsules, (2, 16) | dense ReLU, (32,) |
+  | *Pseudomonas putida* KT2440 | 4121 (1372) | class capsules, (2, 16) | dense ReLU, (32,) |
+
+  Check on the returned seed-42 arrays, both panels: all values finite, and the relative length of the positive class capsule reproduces `y_score` to 1.2e-7, so the vectors are the layer the score is computed from.
+- **Not read.** No projection, figure or statistic was computed from the arrays here; that belongs to the requesting session under its projection protocol (`specs/representation_projection_protocol.md`, not committed at this entry), written before any array existed.
