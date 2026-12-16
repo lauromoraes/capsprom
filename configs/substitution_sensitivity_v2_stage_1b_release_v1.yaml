@@ -1,0 +1,176 @@
+# Stage 1b release for configs/substitution_sensitivity_v2.yaml (E11, thesis Experiment 8): the reduced test
+# reading, window substitution at length 6 and single-base in-silico mutagenesis on the test promoters, with the
+# final models of seeds 13, 29 and 42. Authorized by the owner ("Autorizo o 1b", 2026-12-16), the 5e-3 tolerance of the
+# contract deviation below approved by name with it. It opens only stage_1b_enabled, through
+# scripts/run_substitution_sensitivity.py --stage 1b --release <this file> --shard i/8. Stage 1b reads the test panels.
+release:
+  name: substitution-sensitivity-v2-stage-1b-release-v1
+  version: 1.0.0
+  status: authorized
+  authorized_on: '2026-12-16'
+  authorization_source: explicit_owner_instruction "Autorizo o 1b" to the question whether to authorize the stage 1b release with the 5e-3 tolerance without the Explainability session's review
+  drafted_on: '2026-12-16'
+  research_log: R-882, R-883, R-885, R-886, R-942, R-946, R-974, R-976, R-986, R-991
+
+scope:
+  contract_sha256: 9fed9ce713e6bf79d80b3bae8c11a2292689a3988061edd1bd9b88cb1f7dde62
+  stage: 1b
+  code_commit: the commit that authorizes this release, named in the log
+  seeds: [13, 29, 42]
+  datasets:
+    - cdbprom-anabaena-sp.orig-common-v1
+    - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+    - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+    - cdbprom-corynebacterium-glutamicum.orig-common-v1
+    - cdbprom-helicobacter-pylori.orig-common-v1
+    - cdbprom-klebisiella-pneumoniae.orig-common-v1
+    - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+    - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+    - cdbprom-salmonella-typhimurium.orig-common-v1
+    - cdbprom-streptomyces-coelicolor.orig-common-v1
+    - cdbprom-synechocistis.orig-common-v1
+    - cnnprom-bacillus-subtilis.orig-common-v1
+    - cnnprom-ecoli-sigma70.orig-common-v1
+    - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+    - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+    - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+    - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+    - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+    - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+    - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+    - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+    - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+    - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+    - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+    - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+    - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+    - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+    - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+    - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+    - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+    - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+    - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+    - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+    - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+    - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+    - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+  models:  # each read through the loader of its own authorized test release, which pins contract, plan and checkpoints
+    tuned_capsprom:
+      - kind: g3
+        contract: configs/capsprom_g3_local_final_v3.yaml
+        test_release: configs/capsprom_g3_local_final_v3_test_release_v1.yaml
+        test_release_sha256: b6ea2c511ef5becc5e4146caabdfd5e2a085f312a186384c86d02c5dbe2b52fd
+    matched_cnn:
+      - kind: g3
+        contract: configs/capsprom_g2a_local_final_v1.yaml
+        test_release: configs/capsprom_g2a_local_final_v1_test_release_v1.yaml
+        test_release_sha256: 381124ba894ba40728643c15b2a3f829701eab634a5a9252b02c1e46b964c273
+    cnnprom:  # usual settings on 34 datasets, the Table 2 settings on their two, as in Experiment 2
+      - kind: g1
+        contract: configs/g1_local_cnnprom_usual_v1.yaml
+        test_release: configs/g1_local_cnnprom_usual_v1_test_release_v1.yaml
+        test_release_sha256: 7169c7e965aa699bcbec27bc824ae070544374eb507d523f116ee3d94c15dc03
+        output_dir: outputs/g1_local_v1/usual
+        datasets:
+          - cdbprom-anabaena-sp.orig-common-v1
+          - cdbprom-bacillus-amyloliquefaciens.orig-common-v1
+          - cdbprom-chlamydophila-pneumoniae.orig-common-v1
+          - cdbprom-corynebacterium-glutamicum.orig-common-v1
+          - cdbprom-helicobacter-pylori.orig-common-v1
+          - cdbprom-klebisiella-pneumoniae.orig-common-v1
+          - cdbprom-mycrobacterium-tuberculosis.orig-common-v1
+          - cdbprom-pseudonomas-aeruginosa.orig-common-v1
+          - cdbprom-salmonella-typhimurium.orig-common-v1
+          - cdbprom-streptomyces-coelicolor.orig-common-v1
+          - cdbprom-synechocistis.orig-common-v1
+          - ipro-mp-01-acinetobacter-baumannii-atcc-17978.orig-common-v1
+          - ipro-mp-02-bradyrhizobium-japonicum-usda-110.orig-common-v1
+          - ipro-mp-03-burkholderia-cenocepacia-j2315.orig-common-v1
+          - ipro-mp-04-campylobacter-jejuni-rm1221.orig-common-v1
+          - ipro-mp-05-campylobacter-jejuni-subsp-jejuni-81116.orig-common-v1
+          - ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176.orig-common-v1
+          - ipro-mp-07-campylobacter-jejuni-subsp-jejuni-nctc-11168.orig-common-v1
+          - ipro-mp-08-corynebacterium-diphtheriae-nctc-13129.orig-common-v1
+          - ipro-mp-09-corynebacterium-glutamicum-atcc-13032.orig-common-v1
+          - ipro-mp-10-escherichia-coli-k-12-mg1655.orig-common-v1
+          - ipro-mp-11-haloferax-volcanii-ds2.orig-common-v1
+          - ipro-mp-12-helicobacter-pylori-26695.orig-common-v1
+          - ipro-mp-13-nostoc-sp-pcc-7120.orig-common-v1
+          - ipro-mp-14-paenibacillus-riograndensis-sbr5.orig-common-v1
+          - ipro-mp-15-pseudomonas-putida-kt2440.orig-common-v1
+          - ipro-mp-16-shigella-flexneri-5a-m90t.orig-common-v1
+          - ipro-mp-17-sinorhizobium-meliloti-1021.orig-common-v1
+          - ipro-mp-18-staphylococcus-aureus-subsp-aureus-mw2.orig-common-v1
+          - ipro-mp-19-staphylococcus-epidermidis-atcc-12228.orig-common-v1
+          - ipro-mp-20-synechococcus-elongatus-pcc-7942.orig-common-v1
+          - ipro-mp-21-thermococcus-kodakarensis-kod1.orig-common-v1
+          - ipro-mp-22-xanthomonas-campestris-pv-campestris-b100.orig-common-v1
+          - ipro-mp-23-bacillus-subtilis-subsp-subtilis-168.orig-common-v1
+      - kind: g1
+        contract: configs/g1_local_cnnprom_table2_ecoli_v1.yaml
+        test_release: configs/g1_local_cnnprom_table2_ecoli_v1_test_release_v1.yaml
+        test_release_sha256: f4cca55cfbc6294d2a01a45f11b988515ada44c74eeb64ba5e460c91717a63ce
+        output_dir: outputs/g1_local_v1/table2_ecoli
+      - kind: g1
+        contract: configs/g1_local_cnnprom_table2_bacillus_v1.yaml
+        test_release: configs/g1_local_cnnprom_table2_bacillus_v1_test_release_v1.yaml
+        test_release_sha256: 71044f0c4b72e0d3e2cb78e796db2c1da154ba7a2ec613269ae840ff444c4572
+        output_dir: outputs/g1_local_v1/table2_bacillus
+  checkpoints: the final model of each model, dataset and seed (strategy A path of each test stage), each checked against its pinned SHA-256 before use
+  window_length: 6
+  repetitions: 10
+  repetitions_source:  # the contract fixes R in stage 1a and holds it for every later stage
+    stage_1a_release_sha256: e791da2ce6896ca61a2d094cb2b04489cd326d9759b7455a7d4effa424ed5abb
+    stage_1a_readout_sha256: 40bc396873f44ff71076020229b4a5b5050b3d1b826e9b3acc803e6cfb9b095b
+    rule: the smallest candidate whose pooled Monte Carlo standard error is at or below 0.01 at every window start (0.00446 at R=10, 0.00287 at R=20, 0.00192 at R=50; 1620 of 1620 inner-fold jobs; R-991)
+    limit_of_the_choice: the per-job standard error at R=10 reaches 0.0264 on the inner folds (diagnostic only); the contract reads pooled profiles, and a statement about a single model, dataset, seed and start is outside what R=10 supports
+  mutagenesis: true
+  test_partitions: the 36 test panels, each checked by SHA-256 before use; windows and mutagenesis are computed on promoters only. The same panels were already scored by these models under their own test releases and re-scored by the corrected attribution (R-953)
+  unperturbed_mcc_tolerance: 0.02  # stage 1a only
+  unperturbed_tolerance: 5.0e-03
+  contract_deviation:  # approved by the owner by name, 2026-12-16
+    item: the contract asks the unperturbed pass to reproduce the stored test scores within float32 rounding on the device of the stored run, and the stage 1a release wrote 1e-6 for this stage; this release scores on the CPU and uses 5e-3 on the largest absolute score difference per job
+    reason: the stored scores were written on an RTX 3060, where cuDNN convolutions use TF32 by default; the CPU uses float32. Confirmed on that GPU (R-946) on inner validation rows of the 36 datasets and the three models, at most 6.7e-4 against the CPU with TF32 on and 3.8e-6 with it off. It is the limit and the reasoning of the corrected attribution test-maps release v2 (R-942, approved by name in R-953), as R-942 required for this stage
+    evidence_on_these_jobs: the corrected attribution re-scored the same 324 final models on the same 36 test panels on the same CPU; its largest absolute score difference was 5.72e-4, the median 8.27e-5, and no job exceeded 1e-3
+    still_detects: a wrong checkpoint. On inner validation rows the fold 0 models of seeds 13 and 29 differ by at least 0.17 in some score, in all 36 datasets and the three models; every checkpoint is also checked by SHA-256
+    not_used: the stage 1a unperturbed figure (2.607e-03) is a difference of fold MCC, a different quantity, and sets nothing here
+    record: max_score_difference is returned for every job; every job above 1e-3 is listed in the run record and looked at before its profile is read. A job above 5e-3 stops its shard, and the owner is asked
+    set: before any stage 1b profile is computed; no test outcome of this experiment was used
+  jobs: 324 (3 models x 36 datasets x 3 seeds, the final model of each seed)
+  host: bioserver03 CPU, where stage 1a ran, idle since it ended; the ResourcesManager session is told at launch; the final checkpoints, the panels and the stored scores are there (used by R-953), and RegulonDB data may be on any project server (R-884)
+  device: cpu, with CUDA_VISIBLE_DEVICES empty, as in stage 1a where R was fixed
+  processes: 8 shards (--shard i/8), one thread each (OMP_NUM_THREADS=1, MKL_NUM_THREADS=1, torch.set_num_threads(1)), nice 10
+  environment: capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313)
+  run_folder: /mnt/nupeb/dprom/substitution_sensitivity_v2_stage_1b (new)
+  output: outputs/substitution_sensitivity_v2/stage_1b
+  estimated_duration: about 8 h wall at 8 processes (7 to 10 h), about 61 CPU h. From stage 1a, 913 CPU h for 295206 promoter jobs per model at 3800 forward passes each; here 74541 promoter jobs per model (24847 test promoters x 3 seeds) at 1003 passes each (76 starts x 10 repetitions, plus 243 single-base variants), 6.7 percent of the stage 1a passes. The mutagenesis passes are priced at the window rate, which no run has measured
+  checkpointing: resumable at any job; each shard rewrites its own plan state atomically after every job and logs one MLflow run per job in its own store
+
+transfer:
+  rule: >-
+    No data file leaves this workstation. Inside bioserver03, read-only links from the new run folder
+    to data/interim and data/processed of /mnt/nupeb/dprom/capsprom_g3_local_final_v3 and to the
+    outputs of the G3 v3, G2a and G1 run folders, as in stage 1a; the test panels and the stored test
+    predictions are read through those links.
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+
+operations:
+  dry_check: before the launch, every source loads with its pins on the host, and the command without this release is refused
+  launcher: disconnect-safe (setsid nohup) waiter that starts the 8 shards and writes logs/exit_code_shard-<i>; a resume uses its own log names (R-986)
+  command: CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src nice -n 10 /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_substitution_sensitivity.py --stage 1b --release configs/substitution_sensitivity_v2_stage_1b_release_v1.yaml --device cpu --shard <i>/8
+  readout: the descriptive reading of the contract (regional summaries, cluster bootstrap intervals, the two comparisons) from the returned profiles; the corrected attribution agreement table (question 4.D) reads this output through scripts/run_explainability.py --stage xa2-test --readout --e11-dir <this output>
+  failure_rule: a shard stops at its first failed job; an infrastructure failure may rerun the same job with the reason logged (R-121 rule 1)
+  registry: an entry in manifests/remote_jobs.json, written at start and committed with the readout when the run ends (R-978)
+  return: plan states and the aggregated profiles (profile.npz, with the mutagenesis summaries), checksum-verified; MLflow stores stay on the host
+
+execution_gates:
+  implementation_validated: false
+  stage_1a_enabled: false
+  stage_1b_enabled: true
+  stage_2_enabled: false
+  stage_3_enabled: false
+  stage_4_enabled: false
+  stage_5_enabled: false
+  stage_6_enabled: false
+  stage_7_enabled: false
+  stage_8_enabled: false
