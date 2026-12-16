@@ -37,6 +37,7 @@ project-data run is the PGCaps trio pilot (R-818, validation rows only).
 | PGCaps pose agreement: v1 saturated and Δ never moved (R-690); √N scaling made it dead (R-709, R-714); scale normalisation fixed the promoter layer but C10 saturated (R-719); without C10 the geometry trains but learns "a box is present" (R-722); class-sum normalisation and pairwise type agreement made it learn (R-741) | R-690 to R-741 |
 | The class loss does not identify the TSS: the agreement point lands at a seed- and start-dependent offset; a TSS term in the loss (C7) anchors it (96 % within 2 nt on synthetic rows) | R-742, R-750, R-773 |
 | On the trio every PGCaps arm is below the G3 lock (W0) by 0.08 to 0.28 mean MCC; pose agreement adds +0.028 and −0.017 over PG1; *P. putida* collapses (PG2pv5 13 of 25 folds) | R-818 |
+| The shift robustness of the R-818 arms is the training shift, not the architecture: W0 trained with the same ±10 nt shift (W0s) retains as well or better, and all four contracted comparisons label as "the training shift explains the robustness" | R-989 |
 | Host float differences flip borderline seeds (seed 8 of the relative arm learned on bioserver02 and not on bioserver04) | R-866 |
 
 ## 3. Diagnosis: five problems, ranked by how much they block the architecture
@@ -116,6 +117,17 @@ So the hypothesis of the side chat (2026-12-09) is plausible but not measured: p
 PGCaps learns on real windows may be a positional template rather than the motif geometry. The
 R-818 shift test is not a clean check, because the PGCaps arms were trained with the shift and
 W0 was not.
+
+That confound has since been resolved against it (shift control, R-989). W0 trained with the
+same ±10 nt shift — arm W0s, the lock otherwise unchanged — retains under shift as well as the
+PGCaps arms or better: median retention inside the training range −0.059 / −0.050 / −0.012
+against PG2v5's −0.068 / −0.056 / −0.032 (*C. pneumoniae* / *E. coli* σ70 / *P. putida*), and
+all four contracted comparisons label as "the training shift explains the robustness". The
+collapse of W0 under shift that R-818 showed (−0.30 to −0.41) is a property of how W0 was
+trained, not of what PGCaps's geometry adds. So the R-818 shift test says nothing either way
+about the positional template; the evidence for the template is the synthetic reading below.
+One observation recorded and not acted on: PG1 retains more than W0s *outside* the training
+range on both read datasets (−0.073 against −0.150, −0.121 against −0.181).
 
 Measured since on the synthetic v5 generator (R-880): PGCaps v5 does learn its TSS band as an
 absolute position. Trained on block offsets 10 to 16, it scores MCC 0.69 to 0.80 in range and
@@ -286,6 +298,10 @@ the stem and motif layer, not the head.
 **B2. PGCaps with the A-stage fixes on the trio,** under a new contract (bias none or relative,
 the A1 stability fix, the shift kept), with the shift test repeated for W0 trained under the same
 shift so that the comparison is between architectures.
+
+Half of B2 is done and does not need repeating: the shift test was run for W0 trained under the
+same shift (shift control, R-989), and the architectures do not separate — the retention of the
+R-818 arms is the training regime. Only the A-stage fixes on the trio remain.
 
 **B3. Biology-informed motif layer.** This step only follows a positive B1 or B2. Its parts:
 - K = 8 types;
