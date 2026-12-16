@@ -16,15 +16,15 @@ Caption: Mean GC content by source study and class. Values are averaged across d
 
 Figure `fig:eda-positional-base-frequency-difference` summarizes position-specific nucleotide differences between promoter and non-promoter sequences.
 
-![Promoter minus non-promoter positional base-frequency differences after strict-DNA cleaning. Columns correspond to positions in the 81 bp window and rows correspond to A, C, G, and T.](figures/positional_base_frequency_difference.svg)
+![Promoter minus non-promoter positional base-frequency differences after strict-DNA cleaning. Columns correspond to positions in the 81 bp window and rows correspond to A, C, G, and T. Dashed boxes mark the TSS (position 61) and the bacterial sigma70 -10 and -35 hexamer positions.](figures/positional_base_frequency_difference.svg)
 
-Caption: Promoter minus non-promoter positional base-frequency differences after strict-DNA cleaning. Columns correspond to positions in the 81 bp window and rows correspond to A, C, G, and T.
+Caption: Promoter minus non-promoter positional base-frequency differences after strict-DNA cleaning. Columns correspond to positions in the 81 bp window and rows correspond to A, C, G, and T. Dashed boxes mark the TSS (position 61) and the bacterial sigma70 -10 and -35 hexamer positions.
 
 Figure `fig:eda-recurrent-discriminative-trimers` summarizes which 3-mers recur most often among the strongest class-wise k-mer differences.
 
-![Most recurrent discriminative 3-mers across strict-DNA intra-source dataset summaries. Counts indicate how often each 3-mer appears among the top class-wise frequency differences.](figures/recurrent_discriminative_trimers.svg)
+![Most recurrent discriminative 3-mers across strict-DNA intra-source dataset summaries. Counts are the number of datasets whose training partition places the 3-mer among the top class-wise frequency differences, split by whether the 3-mer is more frequent in promoters or in non-promoters.](figures/recurrent_discriminative_trimers.svg)
 
-Caption: Most recurrent discriminative 3-mers across strict-DNA intra-source dataset summaries. Counts indicate how often each 3-mer appears among the top class-wise frequency differences.
+Caption: Most recurrent discriminative 3-mers across strict-DNA intra-source dataset summaries. Counts are the number of datasets whose training partition places the 3-mer among the top class-wise frequency differences, split by whether the 3-mer is more frequent in promoters or in non-promoters.
 
 Figure `fig:eda-physicochemical-property-shift` summarizes average class-wise shifts for selected dinucleotide and trinucleotide physicochemical properties.
 

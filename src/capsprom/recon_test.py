@@ -75,8 +75,26 @@ def _rows(path: Path) -> dict[str, tuple[int, float, int]]:
         return {r["record_id"]: (int(r["label"]), float(r["y_score"]), int(r["y_pred"])) for r in csv.DictReader(handle)}
 
 
-def panel_pair(orig: Path, recon: Path) -> dict[str, float]:
-    """MCC and AUROC of one model on both panels, the orig panel cut to the recon positives."""
+def _prior_shift_threshold(fitted: float, panel: float) -> float:
+    """The 0.5 threshold of a score fitted at prior `fitted`, moved to a panel of prior `panel`."""
+
+    odds = (fitted * (1.0 - panel)) / (panel * (1.0 - fitted))
+    return odds / (1.0 + odds)
+
+
+def panel_pair(orig: Path, recon: Path, match_prevalence: bool = False,
+               recalibrate_threshold: bool = False) -> dict[str, float]:  # fmt: skip
+    """MCC and AUROC of one model on both panels, the orig panel cut to the recon positives.
+
+    With `match_prevalence`, the orig negatives carry the weight that puts the orig panel at the
+    recon panel's class ratio, so the MCC drop is not read across a change in prevalence; MCC
+    depends on prevalence, AUROC does not, so AUROC is left unweighted and is unchanged.
+
+    With `recalibrate_threshold`, each panel is scored at the prior-shift threshold instead of the
+    stored 0.5 labels: the models were fitted at the orig panel's class ratio, so on a panel of a
+    different ratio their 0.5 is misplaced. The shift uses the two panels' class ratios only, never
+    a score, so nothing is selected from the test. AUROC is threshold-free and is unchanged.
+    """
 
     from sklearn.metrics import matthews_corrcoef, roc_auc_score
 
@@ -87,15 +105,32 @@ def panel_pair(orig: Path, recon: Path) -> dict[str, float]:
         raise ValueError(f"{len(missing)} recon positives are not orig positives in {orig.name}")
     shared = [v for k, v in o.items() if v[0] == 0 or k in positives]
     out = {}
-    for name, rows in (("orig", shared), ("recon", list(r.values()))):
+    recon_rows = list(r.values())
+    recon_pos = sum(v[0] for v in recon_rows)
+    recon_neg = len(recon_rows) - recon_pos
+    fitted = sum(v[0] for v in o.values()) / len(o)  # the ratio the models were fitted at
+    for name, rows in (("orig", shared), ("recon", recon_rows)):
         y = [v[0] for v in rows]
-        out[f"{name}_mcc"] = float(matthews_corrcoef(y, [v[2] for v in rows]))
+        weight = None
+        if match_prevalence and name == "orig" and recon_pos:
+            negatives = len(y) - sum(y)
+            if negatives:
+                scale = sum(y) * (recon_neg / recon_pos) / negatives
+                weight = [1.0 if label == 1 else scale for label in y]
+        predicted = [v[2] for v in rows]
+        panel = sum(y) / len(y)
+        if recalibrate_threshold and 0.0 < fitted < 1.0 and 0.0 < panel < 1.0:
+            cut = _prior_shift_threshold(fitted, panel)
+            out[f"{name}_threshold"] = cut
+            predicted = [int(v[1] > cut) for v in rows]
+        out[f"{name}_mcc"] = float(matthews_corrcoef(y, predicted, sample_weight=weight))
         out[f"{name}_auroc"] = float(roc_auc_score(y, [v[1] for v in rows]))
     return out
 
 
 def readout(models: Mapping[str, Mapping[str, Mapping[int, tuple[Path, Path]]]], clusters: Mapping[str, str],
-            scopes: Mapping[str, str], uncertainty: Mapping[str, Any]) -> dict[str, Any]:  # fmt: skip
+            scopes: Mapping[str, str], uncertainty: Mapping[str, Any],
+            match_prevalence: bool = False, recalibrate_threshold: bool = False) -> dict[str, Any]:  # fmt: skip
     """Per model: the orig - recon drop per dataset (median over seeds), per cluster, and over clusters.
 
     `models[model][dataset][seed]` gives the (orig, recon) prediction files of one fitted model.
@@ -104,9 +139,13 @@ def readout(models: Mapping[str, Mapping[str, Mapping[int, tuple[Path, Path]]]],
     from .statistical_comparison import (PairedSeedMcc, aggregate_dependency_clusters, aggregate_paired_seed_mcc,
                                          cluster_median_bootstrap_interval)  # fmt: skip
 
-    report: dict[str, Any] = {"selection_use": "forbidden", "p_values": "none (descriptive reading)", "models": {}}
+    report: dict[str, Any] = {"selection_use": "forbidden", "p_values": "none (descriptive reading)",
+                              "prevalence_matched": match_prevalence,
+                              "threshold_recalibrated": recalibrate_threshold, "models": {}}  # fmt: skip
     for model, datasets in models.items():
-        per_dataset = {d: {s: panel_pair(*files) for s, files in seeds.items()} for d, seeds in datasets.items()}
+        per_dataset = {d: {s: panel_pair(*files, match_prevalence=match_prevalence,
+                                         recalibrate_threshold=recalibrate_threshold)
+                           for s, files in seeds.items()} for d, seeds in datasets.items()}  # fmt: skip
         entry: dict[str, Any] = {"datasets": per_dataset}
         for metric in ("mcc", "auroc"):
             for scope in ("primary", "sensitivity"):

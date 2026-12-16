@@ -111,7 +111,7 @@ def _write_positional_base_difference(output_dir: Path, figures_dir: Path) -> di
         "label": "fig:eda-positional-base-frequency-difference",
         "path": "figures/positional_base_frequency_difference.svg",
         "introduction": "position-specific nucleotide differences between promoter and non-promoter sequences.",
-        "caption": "Promoter minus non-promoter positional base-frequency differences after strict-DNA cleaning. Columns correspond to positions in the 81 bp window and rows correspond to A, C, G, and T.",
+        "caption": "Promoter minus non-promoter positional base-frequency differences after strict-DNA cleaning. Columns correspond to positions in the 81 bp window and rows correspond to A, C, G, and T. Dashed boxes mark the TSS (position 61) and the bacterial sigma70 -10 and -35 hexamer positions.",
     }
 
 
@@ -119,16 +119,17 @@ def _write_recurrent_kmer_differences(output_dir: Path, figures_dir: Path) -> di
     rows = _read_csv(output_dir / "top_kmer_differences.csv")
     stats: dict[str, list[float]] = defaultdict(list)
     for row in rows:
-        if int(row["k"]) == 3:
-            stats[row["kmer"]].append(float(row["absolute_difference"]))
-    ranked = sorted(((kmer, len(values), _mean(values)) for kmer, values in stats.items()), key=lambda item: (item[1], item[2]), reverse=True)[:18]
+        # Training partitions only: one count per dataset, and no test data in an exploratory selection.
+        if int(row["k"]) == 3 and row["split"] == "train":
+            stats[row["kmer"]].append(float(row["difference"]))
+    ranked = sorted(((kmer, len(values), _mean([abs(v) for v in values]), sum(v > 0 for v in values)) for kmer, values in stats.items()), key=lambda item: (item[1], item[2]), reverse=True)[:18]
     path = figures_dir / "recurrent_discriminative_trimers.svg"
-    _horizontal_bar_svg(path, "Recurrent discriminative 3-mers", [(kmer, count) for kmer, count, _ in ranked], "number of dataset summaries where selected")
+    _horizontal_bar_svg(path, "Recurrent discriminative 3-mers", [(kmer, promoter, count - promoter) for kmer, count, _, promoter in ranked], "number of datasets (training partition) where selected")
     return {
         "label": "fig:eda-recurrent-discriminative-trimers",
         "path": "figures/recurrent_discriminative_trimers.svg",
         "introduction": "which 3-mers recur most often among the strongest class-wise k-mer differences.",
-        "caption": "Most recurrent discriminative 3-mers across strict-DNA intra-source dataset summaries. Counts indicate how often each 3-mer appears among the top class-wise frequency differences.",
+        "caption": "Most recurrent discriminative 3-mers across strict-DNA intra-source dataset summaries. Counts are the number of datasets whose training partition places the 3-mer among the top class-wise frequency differences, split by whether the 3-mer is more frequent in promoters or in non-promoters.",
     }
 
 
@@ -180,6 +181,14 @@ def _axis(lines: list[str], left: int, top: int, chart_w: int, chart_h: int) -> 
     lines.append(f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top + chart_h}" stroke="#374151"/>')
 
 
+def _y_ticks(lines: list[str], left: int, top: int, chart_h: int, y_min: float, y_max: float, fmt: str, count: int = 5) -> None:
+    for idx in range(count + 1):
+        value = y_min + (y_max - y_min) * idx / count
+        y = top + chart_h - chart_h * idx / count
+        lines.append(f'<line x1="{left - 4}" y1="{y:.1f}" x2="{left}" y2="{y:.1f}" stroke="#374151"/>')
+        lines.append(f'<text class="small" x="{left - 7}" y="{y + 3:.1f}" text-anchor="end">{value:{fmt}}</text>')
+
+
 def _legend(lines: list[str], items: list[tuple[str, str]], x: int, y: int) -> None:
     for idx, (label, color) in enumerate(items):
         yy = y + idx * 20
@@ -205,6 +214,7 @@ def _stacked_bar_svg(path: Path, title: str, data: list[tuple[str, int, int]], p
         lines.append(f'<rect x="{x:.1f}" y="{y_neg:.1f}" width="{bar_w:.1f}" height="{neg_h:.1f}" fill="{CLASS_COLORS[0]}"/>')
         lines.append(f'<text class="axis" x="{x + bar_w / 2:.1f}" y="{height - 45}" text-anchor="middle">{html.escape(study)}</text>')
     _axis(lines, left, top, chart_w, chart_h)
+    _y_ticks(lines, left, top, chart_h, 0, max_total, ",.0f")
     _legend(lines, [(positive_label, CLASS_COLORS[1]), (negative_label, CLASS_COLORS[0])], width - 230, 30)
     _write(path, lines)
 
@@ -224,23 +234,31 @@ def _grouped_bar_svg(path: Path, title: str, data: list[tuple[str, float, float]
             lines.append(f'<rect x="{base_x + offset - bar_w / 2:.1f}" y="{top + chart_h - h:.1f}" width="{bar_w:.1f}" height="{h:.1f}" fill="{color}"/>')
         lines.append(f'<text class="axis" x="{base_x:.1f}" y="{height - 45}" text-anchor="middle">{html.escape(study)}</text>')
     _axis(lines, left, top, chart_w, chart_h)
+    _y_ticks(lines, left, top, chart_h, y_min, y_max, ".2f")
     _legend(lines, [(first_label, CLASS_COLORS[1]), (second_label, CLASS_COLORS[0])], width - 230, 30)
     _write(path, lines)
 
 
-def _horizontal_bar_svg(path: Path, title: str, data: list[tuple[str, int]], x_label: str) -> None:
-    width, height = 760, 520
-    left, top, chart_w, bar_h, gap = 150, 58, 560, 18, 7
-    max_value = max(value for _, value in data) or 1
+def _horizontal_bar_svg(path: Path, title: str, data: list[tuple[str, int, int]], x_label: str) -> None:
+    left, top, chart_w, bar_h, gap = 150, 58, 500, 18, 7
+    width, height = 760, top + len(data) * (bar_h + gap) + 60
+    max_value = -(-max(first + second for _, first, second in data) // 5) * 5 or 5  # round the scale up to a multiple of 5
     lines = _svg_header(width, height)
+    for tick in range(0, max_value + 1, 5):
+        x = left + chart_w * tick / max_value
+        lines.append(f'<line x1="{x:.1f}" y1="{height - 55}" x2="{x:.1f}" y2="{height - 50}" stroke="#374151"/>')
+        lines.append(f'<text class="small" x="{x:.1f}" y="{height - 38}" text-anchor="middle">{tick}</text>')
     lines.append(f'<text class="title" x="{left}" y="32">{html.escape(title)}</text>')
-    for idx, (label, value) in enumerate(data):
+    _legend(lines, [("more frequent in promoters", CLASS_COLORS[1]), ("more frequent in non-promoters", CLASS_COLORS[0])], left + chart_w - 200, 14)
+    for idx, (label, first, second) in enumerate(data):
         y = top + idx * (bar_h + gap)
-        w = chart_w * value / max_value
+        w1 = chart_w * first / max_value
+        w2 = chart_w * second / max_value
         lines.append(f'<text class="axis" x="{left - 10}" y="{y + 13}" text-anchor="end">{html.escape(label)}</text>')
-        lines.append(f'<rect x="{left}" y="{y}" width="{w:.1f}" height="{bar_h}" fill="#2563eb"/>')
-        lines.append(f'<text class="small" x="{left + w + 5:.1f}" y="{y + 13}">{value}</text>')
-    lines.append(f'<line x1="{left}" y1="{height - 52}" x2="{left + chart_w}" y2="{height - 52}" stroke="#374151"/>')
+        lines.append(f'<rect x="{left}" y="{y}" width="{w1:.1f}" height="{bar_h}" fill="{CLASS_COLORS[1]}"/>')
+        lines.append(f'<rect x="{left + w1:.1f}" y="{y}" width="{w2:.1f}" height="{bar_h}" fill="{CLASS_COLORS[0]}"/>')
+        lines.append(f'<text class="small" x="{left + w1 + w2 + 5:.1f}" y="{y + 13}">{first} / {second}</text>')
+    lines.append(f'<line x1="{left}" y1="{height - 55}" x2="{left + chart_w}" y2="{height - 55}" stroke="#374151"/>')
     lines.append(f'<text class="axis" x="{left + chart_w / 2}" y="{height - 22}" text-anchor="middle">{html.escape(x_label)}</text>')
     _write(path, lines)
 
@@ -255,7 +273,7 @@ def _diverging_bar_svg(path: Path, title: str, data: list[tuple[str, float]], x_
     lines.append(f'<line x1="{center:.1f}" y1="{top - 10}" x2="{center:.1f}" y2="{top + len(data) * (bar_h + gap)}" stroke="#111827"/>')
     for idx, (label, value) in enumerate(data):
         y = top + idx * (bar_h + gap)
-        w = (chart_w / 2) * abs(value) / max_abs
+        w = (chart_w / 2 - 60) * abs(value) / max_abs  # leave room for the value label beside the bar
         x = center if value >= 0 else center - w
         color = "#2563eb" if value >= 0 else "#b84a4a"
         anchor = "start" if value >= 0 else "end"
@@ -269,9 +287,15 @@ def _diverging_bar_svg(path: Path, title: str, data: list[tuple[str, float]], x_
 
 def _heatmap_svg(path: Path, title: str, row_labels: list[str], column_count: int, matrix: list[list[float]], value_min: float, value_max: float) -> None:
     width, height = 900, 280
-    left, top, cell_w, cell_h = 70, 70, 9, 34
+    left, top, cell_w, cell_h = 70, 84, 9, 34
     lines = _svg_header(width, height)
     lines.append(f'<text class="title" x="{left}" y="32">{html.escape(title)}</text>')
+    bottom = top + len(row_labels) * cell_h
+    # Window = 60 bp upstream + TSS + 20 bp downstream, so the TSS is position 61; the boxes are the sigma70 hexamer positions.
+    for name, first, last in [("−35", 25, 30), ("−10", 49, 54), ("TSS", 61, 61)]:
+        x0, x1 = left + (first - 1) * cell_w, left + last * cell_w
+        lines.append(f'<rect x="{x0}" y="{top}" width="{x1 - x0}" height="{bottom - top}" fill="none" stroke="#111827" stroke-width="1.2" stroke-dasharray="3 2"/>')
+        lines.append(f'<text class="small" x="{(x0 + x1) / 2}" y="{top - 6}" text-anchor="middle">{name}</text>')
     for r, label in enumerate(row_labels):
         y = top + r * cell_h
         lines.append(f'<text class="label" x="{left - 14}" y="{y + 22}" text-anchor="end">{html.escape(label)}</text>')
@@ -283,8 +307,9 @@ def _heatmap_svg(path: Path, title: str, row_labels: list[str], column_count: in
         lines.append(f'<line x1="{x}" y1="{top + len(row_labels) * cell_h}" x2="{x}" y2="{top + len(row_labels) * cell_h + 5}" stroke="#374151"/>')
         lines.append(f'<text class="small" x="{x}" y="{top + len(row_labels) * cell_h + 20}" text-anchor="middle">{tick}</text>')
     lines.append(f'<text class="axis" x="{left + column_count * cell_w / 2}" y="{height - 22}" text-anchor="middle">position in 81 bp window</text>')
-    lines.append(f'<text class="small" x="{width - 185}" y="62">red: non-promoter enriched</text>')
-    lines.append(f'<text class="small" x="{width - 185}" y="78">blue: promoter enriched</text>')
+    lines.append(f'<text class="small" x="{width - 185}" y="26">red: non-promoter enriched</text>')
+    lines.append(f'<text class="small" x="{width - 185}" y="40">blue: promoter enriched</text>')
+    lines.append(f'<text class="small" x="{width - 185}" y="54">dashed: bacterial −35, −10, TSS</text>')
     _write(path, lines)
 
 

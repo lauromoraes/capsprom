@@ -43,6 +43,12 @@ def main() -> None:
     p.add_argument("--g0", nargs=2, type=Path, metavar=("ORIG_TEST", "RECON_TEST"))
     p.add_argument("--g0-grid-report", type=Path)
     p.add_argument("--output", type=Path, default=Path("outputs/recon_panel_reading_v1/report.json"))
+    p.add_argument("--match-prevalence", action="store_true",
+                   help="weight the orig negatives to the recon panel's class ratio, so the MCC drop "
+                        "is not read across a change in prevalence")  # fmt: skip
+    p.add_argument("--recalibrate-threshold", action="store_true",
+                   help="score each panel at the prior-shift threshold instead of the stored 0.5 "
+                        "labels, from the panels' class ratios alone")  # fmt: skip
     args = p.parse_args()
     contracts = yaml.safe_load(Path("configs/confirmatory_contrasts_v1.yaml").read_text(encoding="utf-8"))
     clusters, primary = dataset_clusters(contracts, Path("."))
@@ -63,7 +69,8 @@ def main() -> None:
         best = {d: v["best_member"] for d, v in json.loads(args.g0_grid_report.read_text())["locks"].items()}
         g0_file = lambda d, s: f"{best[d]}-seed-{s}.csv" if best[d] == "xgboost" or s == 42 else None  # noqa: E731
         models["g0_best"] = _pairs(*args.g0, datasets, g0_file)
-    report = readout(models, clusters, scopes, contracts["uncertainty"])
+    report = readout(models, clusters, scopes, contracts["uncertainty"], match_prevalence=args.match_prevalence,
+                     recalibrate_threshold=args.recalibrate_threshold)  # fmt: skip
     write_json_atomic(args.output, report)
     for model, entry in report["models"].items():
         for key in ("primary_mcc_drop", "primary_auroc_drop"):

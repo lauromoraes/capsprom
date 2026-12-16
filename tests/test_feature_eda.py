@@ -44,7 +44,7 @@ class FeatureEDATests(unittest.TestCase):
     def test_config_from_yaml_loads_project_eda_shape(self):
         config = config_from_yaml(Path("configs/eda_intra_features.yaml"))
 
-        self.assertEqual(config.input_dir, Path("data/processed/assembled_datasets/intra_strict_dna"))
+        self.assertEqual(config.input_dir, Path("data/processed/assembled_datasets/intra_regenerated_v3_strict_dna"))
         self.assertEqual(config.feature_sample_per_label, 1000)
         self.assertEqual(config.kmer_values, (2, 3, 4))
         self.assertIn("Base stacking", config.dinucleotide_properties)

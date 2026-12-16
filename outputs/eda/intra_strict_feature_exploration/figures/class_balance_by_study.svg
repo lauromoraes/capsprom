@@ -3,20 +3,29 @@
 <style>text{font-family:Arial,Helvetica,sans-serif;fill:#1f2937}.title{font-size:18px;font-weight:700}.axis{font-size:11px}.label{font-size:12px}.small{font-size:10px}</style>
 <text class="title" x="90" y="32">Class balance by study</text>
 <text class="axis" x="18" y="200.0" transform="rotate(-90 18 200.0)">sequences</text>
-<rect x="122.0" y="60.0" width="88.4" height="140.0" fill="#2563eb"/>
-<rect x="122.0" y="200.0" width="88.4" height="140.0" fill="#6b7280"/>
-<text class="axis" x="166.2" y="385" text-anchor="middle">bhandari</text>
-<rect x="274.5" y="313.8" width="88.4" height="11.3" fill="#2563eb"/>
-<rect x="274.5" y="325.0" width="88.4" height="15.0" fill="#6b7280"/>
-<text class="axis" x="318.8" y="385" text-anchor="middle">cdbprom</text>
-<rect x="427.0" y="234.6" width="88.4" height="34.0" fill="#2563eb"/>
-<rect x="427.0" y="268.6" width="88.4" height="71.4" fill="#6b7280"/>
-<text class="axis" x="471.2" y="385" text-anchor="middle">cnnprom</text>
-<rect x="579.5" y="313.1" width="88.4" height="11.5" fill="#2563eb"/>
-<rect x="579.5" y="324.5" width="88.4" height="15.5" fill="#6b7280"/>
-<text class="axis" x="623.8" y="385" text-anchor="middle">graphpro</text>
+<rect x="132.7" y="267.4" width="117.9" height="36.1" fill="#2563eb"/>
+<rect x="132.7" y="303.5" width="117.9" height="36.5" fill="#6b7280"/>
+<text class="axis" x="191.7" y="385" text-anchor="middle">cdbprom</text>
+<rect x="336.0" y="60.0" width="117.9" height="107.5" fill="#2563eb"/>
+<rect x="336.0" y="167.5" width="117.9" height="172.5" fill="#6b7280"/>
+<text class="axis" x="395.0" y="385" text-anchor="middle">cnnprom</text>
+<rect x="539.4" y="271.3" width="117.9" height="34.1" fill="#2563eb"/>
+<rect x="539.4" y="305.4" width="117.9" height="34.6" fill="#6b7280"/>
+<text class="axis" x="598.3" y="385" text-anchor="middle">graphpro</text>
 <line x1="90" y1="340" x2="700" y2="340" stroke="#374151"/>
 <line x1="90" y1="60" x2="90" y2="340" stroke="#374151"/>
+<line x1="86" y1="340.0" x2="90" y2="340.0" stroke="#374151"/>
+<text class="small" x="83" y="343.0" text-anchor="end">0</text>
+<line x1="86" y1="284.0" x2="90" y2="284.0" stroke="#374151"/>
+<text class="small" x="83" y="287.0" text-anchor="end">23,915</text>
+<line x1="86" y1="228.0" x2="90" y2="228.0" stroke="#374151"/>
+<text class="small" x="83" y="231.0" text-anchor="end">47,831</text>
+<line x1="86" y1="172.0" x2="90" y2="172.0" stroke="#374151"/>
+<text class="small" x="83" y="175.0" text-anchor="end">71,746</text>
+<line x1="86" y1="116.0" x2="90" y2="116.0" stroke="#374151"/>
+<text class="small" x="83" y="119.0" text-anchor="end">95,662</text>
+<line x1="86" y1="60.0" x2="90" y2="60.0" stroke="#374151"/>
+<text class="small" x="83" y="63.0" text-anchor="end">119,577</text>
 <rect x="530" y="30" width="12" height="12" fill="#2563eb"/>
 <text class="axis" x="548" y="40">promoter</text>
 <rect x="530" y="50" width="12" height="12" fill="#6b7280"/>

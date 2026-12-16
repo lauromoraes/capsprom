@@ -20,7 +20,8 @@ Efficient-CapsNet squash (output norm ~ input norm near zero, so no quadratic de
 
 `head` (R-621 follow-up): options of `ContentPoolCapsules` (the stage 1 content-pooling class
 layer, R-619) used as the class layer over the motif capsules in place of the built-in one;
-motif capsule types are its channels. Position factor not supported with it.
+motif capsule types are its channels. The position factor appends the scaled position to the
+pose before the head, as it does for the built-in class layer.
 """
 
 from __future__ import annotations
@@ -54,8 +55,8 @@ class MotifCapsNet(nn.Module):
                  routing_iterations: int = 3, dilation: int = 1, nonlinearity: str = "squash",
                  gain_init: float | None = None, head: dict[str, str] | None = None):  # fmt: skip
         super().__init__()
-        if head is not None and (not motif_layer or position):
-            raise ValueError("the content head sits on the motif layer, without the position factor")
+        if head is not None and not motif_layer:
+            raise ValueError("the content head sits on the motif layer")
         self.motif_layer, self.sparse, self.position = motif_layer, sparse, position
         self.channels, self.primary_dim, self.window = channels, primary_dim, window
         self.routing_iterations, self.dilation = routing_iterations, dilation
@@ -74,7 +75,9 @@ class MotifCapsNet(nn.Module):
         self.bias = nn.Parameter(torch.zeros(2, inputs))
         self.log_gain = nn.Parameter(torch.full((2,), math.log(inputs / 2) if gain_init is None else gain_init))
         self.log_scale = nn.Parameter(torch.tensor(math.log(10.0)))
-        self.head = None if head is None else ContentPoolCapsules(inputs, pose_dim, 2, class_dim, types, **head)
+        self.head = (
+            None if head is None else ContentPoolCapsules(inputs, pose_dim + int(position), 2, class_dim, types, **head)
+        )
         self.last_support = self.last_presquash = None
 
     def _motifs(self, primary: Tensor) -> Tensor:  # [B, P, C, d] -> [B, Q, M, e]
@@ -93,14 +96,14 @@ class MotifCapsNet(nn.Module):
         h = self.squash(h.view(h.shape[0], self.channels, self.primary_dim, -1).permute(0, 3, 1, 2))
         if self.motif_layer:
             h = self._motifs(h)
+        if self.position:
+            where = torch.linspace(0, 1, h.shape[1], device=h.device).view(1, -1, 1, 1)
+            h = torch.cat([h, h.norm(dim=-1, keepdim=True) * where], dim=-1)
         if self.head is not None:  # [B, Q, M, e] -> [B, M * Q, e], capsule i = motif * Q + position
             self.head.record_weights = True
             lengths = self.head(h.transpose(1, 2).flatten(1, 2)).norm(dim=-1)
             self.last_support = (self.head.last_weights > 0).sum(2).float().mean().item()
             return self.log_scale.exp() * (lengths[:, 1] - lengths[:, 0])
-        if self.position:
-            where = torch.linspace(0, 1, h.shape[1], device=h.device).view(1, -1, 1, 1)
-            h = torch.cat([h, h.norm(dim=-1, keepdim=True) * where], dim=-1)
         votes = torch.einsum("bpte,tjeo->bjpto", h, self.class_weight).flatten(2, 3)  # [B, J, N, o]
         logits = (votes * votes.mean(2, keepdim=True)).sum(-1) / math.sqrt(votes.shape[-1]) + self.bias
         weights = sparsemax(logits, dim=2) if self.sparse else logits.softmax(dim=2)

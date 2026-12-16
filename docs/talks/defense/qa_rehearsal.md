@@ -287,9 +287,17 @@ computer-science side's beyond those already listed.
     degenerate fits fell from 11 of 1,800 to 0 of 1,800. The degenerate-fit rate is
     reported for every capsule model next to its MCC. The tuned configurations were selected
     before the fix and refit with it, a stated limitation. The reference CapsProm runs as
-    published, without the fix, to reproduce the 2022 article. A patience rule that
-    counts only after the validation MCC leaves zero is being tested for the variants where
-    the plateau remains. **[pending: the rate in the definitive runs; the patience rule]**
+    published, without the fix, to reproduce the 2022 article. For the variants where the
+    plateau remains, the remedy is a patience rule that counts only after the validation MCC
+    leaves zero, and it has been tested rather than assumed: the 16 fits that had ended
+    degenerate were retrained under it with the same data and seeds, and all 16 left the
+    floor, reaching validation MCC of 0.40 to 0.71. They are 13 distinct trajectories, since
+    two block variants coincide in each seed, and the reading holds on those as well. Going
+    further, to predict from the first three epochs which fit will degenerate, did not work:
+    on a held-out pilot the best rule caught 40 of 43 degenerate fits but raised false alarms
+    on 3.4 % of the healthy ones against a 2 % budget fixed before the reading, so no
+    early-restart rule was drafted and the patience rule stands on its own.
+    **[pending: the rate in the definitive runs]**
     (B: degenerate fits)
 
 37. **Are the capsules larger than they need to be?**

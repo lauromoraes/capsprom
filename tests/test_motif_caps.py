@@ -30,6 +30,9 @@ def test_content_heads_build_and_score_on_motif_capsules():
         model = MotifCapsNet(motif_layer=True, sparse=False, position=False, window=9, dilation=4, head=head)
         assert model(x).shape == (4,)
         assert model.head.positions == 81 - 6 + 1 - 33 + 1 and model.last_support >= 1
+    c10 = {"logit": "cosine", "query": "learned", "pooling": "sum_sqrt_k"}
+    model = MotifCapsNet(motif_layer=True, sparse=False, position=True, window=9, dilation=4, head=c10)
+    assert model(x).shape == (4,) and model.head.weight.shape[2] == 8 + 1  # motif pose + position
     with pytest.raises(ValueError):
         MotifCapsNet(motif_layer=False, sparse=False, position=False, head={})
 

@@ -104,6 +104,23 @@ The specific objectives are:
     \item Define the protocols for generalization across organisms, studies, and window lengths, and for positional sensitivity (Experiments~8 to~13).
 \end{enumerate}
 
+\section{Contributions}\label{sec:intro-contributions}
+
+This thesis contributes, first, a controlled comparison of promoter predictors:
+on 30 prokaryotic datasets grouped into 24 dependency clusters, a per-dataset
+tuned capsule network exceeded the published CNNProm by a median of 0.033 MCC
+per cluster, its own parameter-matched convolutional network by 0.017, and the
+best classical baseline by 0.327, each confirmed at its declared level; on three
+datasets, however, the neural models did not exceed a reference that knows only
+the coding status of each window. Second, it contributes the benchmark and protocol
+that make that comparison readable: audited datasets, homology-aware partitions,
+and a preregistered protocol that fixes the analysis before any test set is
+read. Third, it contributes a procedure for verifying the identity of released
+benchmarks from evidence independent of their names, which found a distributed
+plant promoter set to hold mouse sequences.
+Section~\ref{sec:conclusion-contributions} states these contributions in full,
+with their limits.
+
 \section{Thesis Organization}\label{sec:intro-organization}
 
 Chapter~\ref{chap:background} introduces genomic and machine learning concepts

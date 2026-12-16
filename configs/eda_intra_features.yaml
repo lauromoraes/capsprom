@@ -1,5 +1,5 @@
 data:
-  input_dir: data/processed/assembled_datasets/intra_strict_dna
+  input_dir: data/processed/assembled_datasets/intra_regenerated_v3_strict_dna
   sequence_column: sequence
   label_column: label
   sequence_length: 81
