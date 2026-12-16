@@ -123,10 +123,15 @@ and not only by argument.**
   remains a proposal. Beside them, the primary-kernel pilot J, proposed after this document,
   also found nothing: kernel 5 does not help, the frozen space's lower bound is not binding
   (R-826).
-- **D1 is formally still open.** The two readouts it waited for have landed, and in practice the
-  G3 refit v3 is the tuned CapsProm the thesis experiments use: the routing ablation (E8, R-864)
-  and the token-representation ablation (E9, R-867, test reading R-960) run at its locks, with
-  test partitions read under their own releases. No log entry records the freeze as a decision.
+- **D1 stays open by the owner's decision, and now waits for a dimension search (R-996).** The
+  two readouts it waited for have landed, and in practice the G3 refit v3 is the tuned CapsProm
+  the thesis experiments use: the routing ablation (E8, R-864) and the token-representation
+  ablation (E9, R-867, test reading R-960) run at its locks, with test partitions read under
+  their own releases. Put to the owner on 2026-12-16 with that cost stated, the answer was
+  "Espere a busca": the v3 refit is not frozen as the best version until a G3 search with
+  capsule-dimension axes has run, the step R-838 points to and that nobody has drafted yet. The
+  lead behind it is parsimony — the same MCC at 28 % to 42 % of the lock's parameters — not
+  accuracy. What was declined is the formal freeze, not the configuration.
 
 ### 2.1 Recommendation: freeze the G3 refit v3 as the best version
 
@@ -390,7 +395,9 @@ observed failure modes (dilution and a stalled start) with small changes.
 ## 4. Owner decisions
 
 - D1. Freeze the G3 refit v3 as the best version of Tuned CapsProm (recommended), or wait for
-  the dimension study and stage 2 readouts.
+  the dimension study and stage 2 readouts. Answered twice and still open: "Esperar os readouts"
+  (R-655), then, once both readouts had landed, "Espere a busca" (R-996) — the freeze waits for
+  a G3 search with capsule-dimension axes.
 - D2. Run the consolidation pilot of section 2.2 (v3, v3 + A4, v3 + A6, T3-i6-o16).
 - D3. Start Proposal B at the synthetic stage (code of the pose-agreement layer, CPU on
   bioserver04), or defer it after E3 and E4. Decided R-666: the synthetic stage only, under
