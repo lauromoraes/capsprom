@@ -1,0 +1,26 @@
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/class_capsule_orientation.pdf}
+\caption[Direction of the class capsules of tuned CapsProm on two test panels]{%
+The class capsules of tuned CapsProm do not reduce to two scalars: their
+direction varies from record to record, and it varies most where the capsule is
+short. The promoter score is the relative length of the promoter capsule, so
+length carries what the score already reports and direction carries what it does
+not. For each record and each class capsule $c$, the angle is the angle between
+that record's unit capsule $\mathbf{v}_c / \lVert \mathbf{v}_c \rVert$ and the
+mean direction of the same capsule over the panel, so a direction that never
+varied would place every record at $0^\circ$. Teal marks the promoter capsule
+and purple the non-promoter capsule, each named beside its points; both are read
+on the same axes. The reading is descriptive and covers the final refits of the
+ten seeds on the held-out test partitions of two published datasets.
+\textbf{A} and \textbf{B} show one point per test record, at the seed fixed
+before the representations were read. Long capsules lie in a narrow band at a
+non-zero angle, so a confident record is not one whose capsule points along the
+mean direction; short capsules scatter across the whole range.
+\textbf{C} gives the median angle of each capsule, one point per seed, with the
+range across the ten seeds and the median of the ten marked by the vertical
+rule. The promoter capsule turns further than the non-promoter capsule on both
+panels, by a median of $26^\circ$ against $15^\circ$ and $25^\circ$ against
+$6^\circ$, and the ordering holds in every seed.}
+\label{fig:class-capsule-orientation}
+\end{figure}

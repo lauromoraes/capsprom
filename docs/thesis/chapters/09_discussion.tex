@@ -306,9 +306,48 @@ Appendix~\ref{app:historical-audit-interpretation}.
 
 \section{Interpretability and Uncertainty}\label{sec:discussion-interpretability}
 
-This section will discuss representation visualization, model interpretation,
-and uncertainty estimation with conformal prediction when those experiments are
-available.
+\subsection{What the class capsules hold}\label{sec:discussion-capsule-representation}
+
+A capsule network is motivated by the claim that a capsule carries more than a
+score: its length states how strongly a class is asserted, and its direction is
+meant to carry properties of the instance. In tuned CapsProm the first half of
+that claim is a definition rather than a finding, because the promoter score is
+the relative length of the promoter capsule. Any reading of the class-capsule
+layer that follows length therefore restates the score. The direction is not
+fixed by the score, so it is where the claim can be tested.
+
+Figure~\ref{fig:class-capsule-orientation} reads the direction on the test
+partitions of two published datasets: CDBProm \textit{Anabaena} sp., where the
+model reaches a high score, and iPro-MP 15 \textit{P. putida}, where it does
+not (Table~\ref{tab:results-local-comparison}). The directions are not constant. On
+both panels the promoter capsule sits a median of about $25^\circ$ from its own
+mean direction, and roughly a third of the records lie beyond $30^\circ$; a
+single fixed direction accounts for little more than half of that capsule's
+variance on \textit{Anabaena} and for a third on \textit{P. putida}. The class
+capsules of tuned CapsProm are therefore not two scalars in disguise, which the
+length-only view of the score would suggest.
+
+Two features of Figure~\ref{fig:class-capsule-orientation}(A) and (B) qualify
+that reading. The records with long capsules form a narrow band at a non-zero
+angle rather than at the mean direction, so the directions of confident records
+agree with each other and not with the panel average, which is pulled by the
+rest. And the angle grows as the capsule shortens: direction is least settled
+exactly where the class is least asserted, which is consistent with a direction
+that becomes poorly determined as the vector approaches the origin. The
+non-promoter capsule turns less than the promoter capsule on both panels, by a
+margin that holds in every seed.
+
+This reading is descriptive and narrow. It covers the class capsules of one
+architecture on two panels, not the primary capsules or the routing
+coefficients, which were not extracted, and it says nothing about capsule
+networks in general. It does not show that the directions encode any particular
+property of a promoter; it shows only that they vary, which is the condition any
+such encoding would need. Reading what they encode would require relating
+directions to annotated sequence features, which no experiment in this thesis
+does.
+
+Model interpretation and uncertainty estimation with conformal prediction will
+be discussed when those experiments are available.
 
 % Planned claim on the validation of capsule explanations (Explainability session, 2026-12-11).
 % Use this scope, not "capsule explanations have never been validated", which two sources contradict:
@@ -320,6 +359,8 @@ available.
 %   Explanations drawn from capsules have been tested by masking on images and compared with marker genes
 %   on single-cell expression, but not validated against known motifs in genomic sequence models, nor
 %   with randomization and shuffled-input controls.
+
+\input{figures/class_capsule_orientation}
 
 Chapter~\ref{chap:conclusion} summarizes the contributions of the thesis, its
 limitations, and the work that follows from it.
