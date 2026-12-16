@@ -1,13 +1,12 @@
 # Test extraction release of configs/class_capsule_representation_xa3_v1.yaml (XA3, class-capsule
-# representation). DRAFT: test_extraction_enabled is false below, so capsprom.recon_global.check_release refuses
-# this file; the contract is approved (2026-12-16) and this release is not authorized. It would open only
+# representation). Authorized by the owner ("Autorizo o XA3", 2026-12-16). It opens only
 # test_extraction_enabled, through scripts/run_explainability.py --stage xa3-test --release <this file>.
 release:
   name: class-capsule-representation-xa3-v1-test-release-v1
   version: 1.0.0
-  status: drafted_gate_closed
-  authorized_on: null
-  authorization_source: null
+  status: authorized
+  authorized_on: '2026-12-16'
+  authorization_source: explicit_owner_instruction "Autorizo o XA3" to the question whether to authorize the XA3 extraction release on bioserver03
   drafted_on: '2026-12-16'
   research_log: R-942, R-946, R-953, R-992, R-995
 scope:
@@ -46,4 +45,4 @@ scope:
   return: the plan state and the 40 representation.npz, checksum-verified, to outputs/remote_snapshots on the workstation (not committed); the MLflow store stays on the host
 execution_gates:
   implementation_validated: false
-  test_extraction_enabled: false
+  test_extraction_enabled: true
