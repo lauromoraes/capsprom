@@ -21770,3 +21770,12 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Sources, and a correction to the drafted text.** `specs/modeling_methodology.md` lines 248 to 279 for the design, and `src/capsprom/models/capsprom_variants.py` for what is implemented: `BranchCapsProm`, the widened routing layer, and `VECTOR_BLOCKS`. The draft followed chapter 8 in saying the second branch carries 3-mer frequencies and GC content; `VECTOR_BLOCKS` is `kmer_frequency_3` with `gc_content_skew` at `include_global` and `include_skew`, so it also carries GC skew, which makes it the vector of the classical baselines. The subsection says so.
 - **Open, not fixed here.** The Experiment 7 paragraph of chapter 8 names only the 3-mer frequencies and GC content of that vector. Recorded for the owner as a new review finding.
 - **Scope.** Text only. The thesis compiles with no undefined references or citations.
+
+## R-1029 · 2026-12-17 · Thesis review finding R79: the second branch of Experiment 7 also carries GC skew
+
+- **Request.** The owner approved the finding ("Sim, siga pelo R79").
+- **Problem.** The Experiment 7 paragraph of chapter 8 described the second branch as "the 3-mer frequencies and GC content of Chapter 5". `VECTOR_BLOCKS` in `src/capsprom/models/capsprom_variants.py` is `kmer_frequency_3` with `gc_content_skew` at `include_global: true` and `include_skew: true`, so the branch also carries GC skew, and the vector is the one the classical baselines take.
+- **Change.** The paragraph now names the three blocks. Nothing else in the section changed; no number moved.
+- **Also verified, not written.** The vector branch uses eight capsules: `vector_capsules: 8` is the default of `CapsPromVariantConfig` and the value in both arms of `configs/modeling_pilot_k_v1.yaml`. The new chapter 6 subsection (R-1028) leaves the count out; adding it is left to the owner.
+- **Lost entry.** A first version of this entry, numbered R-1029, was appended and then erased by another session that rewrote the whole log file over it; that session's own commit 755a5244 also carried the R-1027 heading a second time. The commit of this work failed in the same race, with `update_ref` expecting adcc49e0 while the branch had moved to 755a5244.
+- **Scope.** Text only, one clause. The thesis compiles with no undefined references or citations.
