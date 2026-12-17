@@ -21678,3 +21678,10 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Glossary.** The two stale status labels were corrected: the F3 counterfactual from "design approved, R-749" to "read out, R-796", and the early collapse predictor from "proposal, R-781" to "closed, held-out rule failed, R-988".
 - **Checks.** `latexmk -pdf -halt-on-error` on `docs/thesis/main.tex` into `build_check/` returned 0, and both new passages are present in the produced PDF. The undefined references and citations the log reports are the pre-existing ones of the first pass, not new. No code changed, so no suite was run.
 - **State.** Text only. No contract, release, dataset, split or gate changed. Nothing was trained. No test partition was read. The pending item of rehearsal question 36, the collapse rate in the definitive runs, stays pending because those runs have not happened.
+
+## R-1021 · 2026-12-17 · Thesis review findings R68 and R69: the orientation of the covariate AUROCs, and the repeated 0.29
+
+- **Request.** The owner approved both findings ("Sim, esses dois").
+- **R68.** The eligible-scope characterization of chapter 4 reports AUROCs below 0.5 (GC 0.29, coding fraction 0.29 published and 0.25 reconstructed), while chapter 8 reports the coding-fraction reference at 0.732 and 0.752. The two readings are mirrors of each other and nothing said so. The chapter now states once, before the numbers, that every AUROC in the section takes the promoter as the positive class, so a value below 0.5 means the covariate is higher in non-promoter windows. Chapter 8 was not touched.
+- **R69, verified, no change needed.** The same 0.29 for GC content and for the coding fraction in the published datasets is not a copy error. The readout of R-862 records "GC median 0.29 (published), 0.49 to 0.50 (reconstructed); coding fraction median 0.29 (published, below 0.5 in 33 of 36) and 0.25 (reconstructed, below 0.5 in 36 of 36)". The chapter matches that readout, count of datasets included.
+- **Scope.** Text only, one sentence. The thesis compiles with no undefined references or citations.
