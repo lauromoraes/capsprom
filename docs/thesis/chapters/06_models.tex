@@ -129,6 +129,21 @@ CapsProm is trained at twice the learning rate selected by its search
 configuration is run as published, without the scaling, and once more with
 it as a descriptive comparison.
 
+The scaling is the remedy carried into the models compared here. For the
+preliminary studies whose fits are not scaled, a second remedy was adopted and
+tested rather than assumed: a patience rule that starts counting stale epochs
+only after the validation MCC leaves zero, so that a fit which is still a
+constant predictor is not stopped for failing to improve. The sixteen fits of a
+preliminary study that had ended as constant predictors were retrained under it
+from their own checkpoints, with the same data and seeds; all sixteen left the
+floor and reached a validation MCC between 0.40 and 0.71. A further attempt, to
+decide from the first three epochs which fit would end as a constant predictor
+and restart it early, was made and did not succeed: on a held-out preliminary
+study the best rule flagged 40 of the 43 such fits, but raised false alarms on
+3.4\% of the others against the 2\% budget fixed before the reading, so no
+early-restart rule was adopted and the patience rule stands on its own
+(Appendix~\ref{app:traceability}).
+
 The published CapsProm of \citet{moraes2022capsprom} used a single class
 capsule. This published single-capsule CapsProm is retained only for
 reproduction under the unified
