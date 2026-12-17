@@ -296,10 +296,17 @@ computer-science side's beyond those already listed.
     on a held-out pilot the best rule caught 40 of 43 degenerate fits but raised false alarms
     on 3.4 % of the healthy ones against a 2 % budget fixed before the reading, so no
     early-restart rule was drafted and the patience rule stands on its own.
-    In the confirmatory runs the rate is zero: in every experiment whose test reading is
-    written up, no final run of any arm collapsed to an MCC of zero, stated explicitly for
-    the search-gain, routing-ablation and token-representation experiments (Sections 8.3.3,
-    8.4.1 and 8.4.2). The experiments still to be read will each report the same count.
+    In the confirmatory runs no capsule model has collapsed: the search-gain, routing-ablation
+    and token-representation experiments each state that no run of either arm reached an MCC of
+    zero (Sections 8.3.3, 8.4.1 and 8.4.2), and no final model of the tuned CapsProm or of
+    CNNProm has. The one arm that did is not a capsule model: in Experiment 3 eight of the 300
+    final models of the matched CNN on the primary datasets predicted every test sequence as a
+    non-promoter, one seed each on eight datasets, and 11 of 360 over all 36 datasets. Nine of
+    those eleven come from saturation of its normalized-sigmoid head, which sends the score to
+    a ceiling near 0.5 while the ranking stays normal, so the threshold, not the learning,
+    produces the zero; the other two are stalled training. The protocol scores such runs as
+    they are, and read without the eight the contrast does not change (median cluster effect
+    +0.016, positive in 21 of 24 clusters).
     **[pending: the remaining experiments, as their readings come in]**
     (B: degenerate fits)
 
