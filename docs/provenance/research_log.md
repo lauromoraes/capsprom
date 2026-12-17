@@ -21804,3 +21804,11 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Cost, restated honestly.** 521 fits (1 equivalence job and 520 fold jobs), about 16,600 epochs by the anchor's own epoch counts. The 18 s a fit measured on the PGCaps shift control is a different model on a different GPU, and R-991 records a cost estimate that missed by more than twice for exactly that reason, so the release carries "order of magnitude 3 h, not a window" and a timing probe (`run --limit 1`) that replaces the number before the rest of the run, with a stop at twice the estimate.
 - **Still open.** The owner's authorization of the release; nothing is queued and no host holds a job for this stage.
 - **State.** No gate opened, no contract changed, no dataset or split touched. No test partition was read.
+
+## R-1033 · 2026-12-17 · Owner authorizes the S1 release; the training gate opens on bioserver03
+
+- **Decision (project owner, 2026-12-17, "Autorizo").** `configs/g3_dimension_screening_v1_release_v1.yaml` moves from `draft_awaiting_authorization` to `status: authorized`, `authorized_on: '2026-12-17'`, and `execution_gates.training_enabled: true`. It is the only gate the file opens, and it opens only for the contract whose sha256 is `ca52c192…` (R-1008). The host stays bioserver03 for the reason recorded in R-1032: the anchor binds it.
+- **What the authorization covers.** The anchor equivalence job and the inner-fold fits of the eight new cells per dataset — 521 fits at most, 104 units — then `decide`, which trains nothing. No final fit, no second seed, no test evaluation. The run reads the training files on the host in place, by symbolic link; no data row leaves the workstation.
+- **Check.** The tenth test of `tests/test_g3_dimension_screening.py` now takes its authorized branch: `check_release` returns the release hash for this contract and this gate. Focused run: 3 passed.
+- **Next, in the release's own order.** Dry check on the host (no training), `prepare`, `run --limit 1` as the timing probe reported to the owner before the rest, with a stop if the projection exceeds 6 h; then the full run and `decide`.
+- **State.** The gate is open in the file; no job is queued and nothing has been sent to the host under this entry.
