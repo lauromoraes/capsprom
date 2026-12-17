@@ -144,6 +144,15 @@ of 16 threads, 29 of 30 GB of RAM available at 10:58 UTC, `/mnt/data` 30% used
 with 4.6 TB free. The host has no other job; `make check-remote` runs of other
 sessions share its threads.
 
+Stage 3 grid at 14:02 UTC on 2026-12-17, after 3 h 02 min: 18,234 of 46,080 fits
+in the ledger, about 4,900 fits per hour over the last 48 minutes (14,304 fits at
+13:14 UTC, reported by the FeatureLab session). The process runs at 448% CPU with
+0.8 GB resident; load 6.9 of 16 threads, 28 of 30 GB of RAM available. The run
+folder holds 324 MB (ledger 9.2 MB, MLflow database 57 MB); `/mnt/data` stays at
+30% with 4.6 TB free. At that rate the grid would end near 19:40 UTC, which is a
+floor: the fits done so far were not split by model family, and the owner expects
+the XGBoost part to be slower.
+
 `homegpu01`, home 96 GB: `~/dprom` 43 GB (`capsprom_g3_token_ablation_a1_v1` 25 GB,
 `capsprom_g2a_local_final_v1_h2` 14 GB), `~/capsprom_runs` 37 GB
 (`modeling_pilot_w_v1` 11 GB), `~/install` 6.9 GB of wheels.
