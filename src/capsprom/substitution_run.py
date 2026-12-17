@@ -320,3 +320,85 @@ def repetition_readout(output_dir: Path, plans: Sequence[Mapping[str, Any]], can
         out["candidates"][r] = {"pooled_max_se": pooled, "per_job_max_se": per_job}
     out["chosen"] = next((r for r in sorted(candidates) if out["candidates"][r]["pooled_max_se"] <= limit), None)
     return out
+
+
+def descriptive_readout(output_dir: Path, plans: Sequence[Mapping[str, Any]], clusters: Mapping[str, str],
+                        primary: Sequence[str], comparisons: Sequence[str], uncertainty: Mapping[str, Any], *,
+                        length: int, regions: Mapping[str, Sequence[int]], tss_index: int) -> dict[str, Any]:  # fmt: skip
+    """Stage 1b reading of the contract (`reading`): descriptive, no p-value.
+
+    Regional summaries: per primary dataset the median over seeds, then the median over the datasets
+    of each dependency cluster, with a percentile bootstrap over clusters; each model alone and each
+    `a - b` comparison, whose dataset value is the median of the per-seed differences (the pairing
+    of configs/confirmatory_contrasts_v2.yaml, whose seed and resample count this uses). Sensitivity
+    datasets are reported apart, per dataset. Profiles: per model and dataset the seed median and
+    range at each window start, the peak and the regions its window overlaps.
+    """
+
+    from .statistical_comparison import (PairedSeedMcc, aggregate_dependency_clusters, aggregate_paired_seed_mcc,
+                                         cluster_median_bootstrap_interval)  # fmt: skip
+
+    jobs = [job for plan in plans for job in plan["jobs"]]
+    if any(job["status"] != "completed" for job in jobs):
+        raise ValueError("stage 1b is not complete")
+    regional: dict[str, dict[str, dict[int, Mapping[str, float]]]] = {}
+    drops: dict[str, dict[str, dict[int, np.ndarray]]] = {}
+    for job in jobs:
+        model, dataset, seed = job["model"], job["dataset"], int(job["seed"])
+        regional.setdefault(model, {}).setdefault(dataset, {})[seed] = job["summary"]["regional"]
+        arrays = np.load(output_dir / "jobs" / model / dataset / f"seed-{seed}-{job['fold']}" / "profile.npz")
+        drops.setdefault(model, {}).setdefault(dataset, {})[seed] = sub.relative_drop(arrays).mean(axis=1)
+    names = [*regions, "all_regions"]
+
+    def over_clusters(a: str, b: str | None) -> dict[str, Any]:
+        out = {}
+        for name in names:
+            effects = []
+            for dataset in sorted(regional[a]):
+                seeds = sorted(regional[a][dataset])
+                if b is not None and sorted(regional[b][dataset]) != seeds:
+                    raise ValueError(f"{a} and {b} differ in seeds on {dataset}")
+                effects += aggregate_paired_seed_mcc(
+                    [PairedSeedMcc(dataset, clusters[dataset], s, regional[a][dataset][s][name],
+                                   0.0 if b is None else regional[b][dataset][s][name]) for s in seeds], seeds)  # fmt: skip
+            missing = sorted(set(primary) - {e.dataset_id for e in effects})
+            if missing:
+                raise ValueError(f"{a} lacks primary datasets: {missing}")
+            cluster_effects = aggregate_dependency_clusters([e for e in effects if e.dataset_id in primary])
+            values = [c.median_effect for c in cluster_effects]
+            out[name] = {
+                **cluster_median_bootstrap_interval(cluster_effects, confidence=float(uncertainty["confidence"]),
+                                                    resamples=int(uncertainty["resamples"]), seed=int(uncertainty["seed"])),
+                "positive": sum(v > 0 for v in values), "ties": sum(v == 0 for v in values),
+                "negative": sum(v < 0 for v in values),
+                "clusters": {c.dependency_cluster_id: c.median_effect for c in cluster_effects},
+                "primary_datasets": {e.dataset_id: e.median_effect for e in effects if e.dataset_id in primary},
+                "sensitivity_datasets": {e.dataset_id: e.median_effect for e in effects if e.dataset_id not in primary},
+            }  # fmt: skip
+        return out
+
+    starts = {name: sub.region_starts(region, length=length, width=WIDTH, tss_index=tss_index)
+              for name, region in regions.items()}  # fmt: skip
+    profiles: dict[str, Any] = {}
+    for model, datasets in drops.items():
+        for dataset, by_seed in datasets.items():
+            stack = np.stack([by_seed[s] for s in sorted(by_seed)])
+            median = np.median(stack, axis=0)
+            peak = int(np.argmax(median))
+            profiles.setdefault(model, {})[dataset] = {
+                "median": median.tolist(), "min": stack.min(axis=0).tolist(), "max": stack.max(axis=0).tolist(),
+                # window of the peak in the TSS-relative coordinates of the contract's elements
+                "peak": {"start": peak, "window": [peak - tss_index, peak + length - 1 - tss_index],
+                         "height": float(median[peak]), "regions": [n for n, s in starts.items() if peak in s],
+                         "start_by_seed": {s: int(np.argmax(by_seed[s])) for s in sorted(by_seed)}},
+            }  # fmt: skip
+    return {
+        "inference": "descriptive (M-16); no p-value, no Holm family", "selection_use": "none",
+        "metric": "relative_mean_score_drop_on_promoters", "window_length": length,
+        "models": {model: over_clusters(model, None) for model in regional},
+        "comparisons": {c: over_clusters(*c.split(" - ")) for c in comparisons},
+        "profiles": profiles,
+        "flagged_jobs": [{"model": j["model"], "dataset": j["dataset"], "seed": j["seed"],
+                          "flags": [k for k, v in j["summary"]["flags"].items() if v]}
+                         for j in jobs if any(j["summary"]["flags"].values())],
+    }  # fmt: skip

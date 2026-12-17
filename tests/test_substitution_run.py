@@ -130,6 +130,45 @@ def test_shards_split_the_jobs_and_keep_their_own_plans(tmp_path, patched):
     assert sr.repetition_readout(run.output_dir, plans, [3], 1.0)["chosen"] == 3
 
 
+def test_descriptive_readout_takes_seed_then_cluster_medians(tmp_path):
+    # tuned drops 0.5 at the -10 starts, the other model 0.2; d1 and d2 share a cluster, d3 is sensitivity
+    contract = yaml.safe_load((ROOT / sr.CONTRACT).read_text(encoding="utf-8"))
+    regions, tss = contract["perturbation"]["arrangement"]["elements"], contract["data"]["tss_index"]
+    minus_10 = sr.sub.region_starts(regions["minus_10"], length=6, width=81, tss_index=tss)
+    jobs = []
+    for model, height in (("tuned_capsprom", 0.5), ("matched_cnn", 0.2)):
+        for k, dataset in enumerate(("d1", "d2", "d3")):
+            for seed, bump in ((13, 0.0), (29, 0.1), (42, 0.3)):
+                drop = np.zeros(76)
+                drop[minus_10] = height + bump + 0.01 * k
+                folder = tmp_path / "jobs" / model / dataset / f"seed-{seed}-final"
+                folder.mkdir(parents=True)
+                np.savez(folder / "profile.npz", original_mean=1.0, mean=np.repeat(1 - drop[:, None], 2, axis=1))
+                regional = sr.sub.regional_summary(drop, regions, length=6, width=81, tss_index=tss)
+                jobs.append({"model": model, "dataset": dataset, "seed": seed, "fold": "final", "status": "completed",
+                             "summary": {"regional": regional, "flags": sr.sub.flags(drop, length=6)}})  # fmt: skip
+    arguments = dict(clusters={"d1": "c1", "d2": "c1", "d3": "c3"}, primary=["d1", "d2"],
+                     comparisons=["tuned_capsprom - matched_cnn"], uncertainty={"confidence": 0.95, "resamples": 50, "seed": 1},
+                     length=6, regions=regions, tss_index=tss)  # fmt: skip
+    out = sr.descriptive_readout(tmp_path, [{"jobs": jobs}], **arguments)
+    tuned = out["models"]["tuned_capsprom"]["minus_10"]
+    # seed median is the bump 0.1 run; the cluster median averages d1 (0.60) and d2 (0.61)
+    assert tuned["cluster_count"] == 1 and tuned["median_effect"] == pytest.approx(0.605)
+    assert tuned["sensitivity_datasets"] == {"d3": pytest.approx(0.62)} and tuned["positive"] == 1
+    assert out["models"]["tuned_capsprom"]["minus_35"]["median_effect"] == 0
+    assert out["comparisons"]["tuned_capsprom - matched_cnn"]["minus_10"]["median_effect"] == pytest.approx(0.3)
+    profile = out["profiles"]["tuned_capsprom"]["d1"]
+    assert profile["peak"]["regions"] == ["minus_10"] and profile["peak"]["height"] == pytest.approx(0.6)
+    assert profile["min"][minus_10[0]] == pytest.approx(0.5) and profile["max"][minus_10[0]] == pytest.approx(0.8)
+    assert out["flagged_jobs"] == []
+    jobs[0]["status"] = "pending"
+    with pytest.raises(ValueError, match="not complete"):
+        sr.descriptive_readout(tmp_path, [{"jobs": jobs}], **arguments)
+    jobs[0]["status"] = "completed"
+    with pytest.raises(ValueError, match="lacks primary datasets"):
+        sr.descriptive_readout(tmp_path, [{"jobs": jobs}], **{**arguments, "primary": ["d1", "d9"]})
+
+
 def test_stage_1a_release_pins_and_partitions():
     release = yaml.safe_load((ROOT / "configs/substitution_sensitivity_v2_stage_1a_release_v1.yaml").read_text(encoding="utf-8"))
     scope = release["scope"]
