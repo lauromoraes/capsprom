@@ -39,7 +39,7 @@ No. & Experiment & Code & Configuration family & Record \\
 3 & Capsules beyond the stem & E4 & \texttt{capsprom\_g2a\_local\_final}, \texttt{confirmatory\_contrasts} & Table~\ref{tab:appendix-traceability-records} \\
 4 & Search gain and baseline gain & E5 & as Experiments~1 and~2, \texttt{capsprom\_g3\_reference\_arm}, \texttt{confirmatory\_contrasts} & Table~\ref{tab:appendix-traceability-records} \\
 5 & Routing ablation & E8 & \texttt{capsprom\_g3\_routing\_ablation} & Table~\ref{tab:appendix-traceability-records} \\
-6 & Token representation & E9 & \texttt{capsprom\_g3\_token\_ablation} & pending \\
+6 & Token representation & E9 & \texttt{capsprom\_g3\_token\_ablation} & Table~\ref{tab:appendix-traceability-records} \\
 7 & Second input and fusion & E10 & no configuration yet & pending \\
 8 & Substitution sensitivity & E11 & \texttt{substitution\_sensitivity} & Table~\ref{tab:appendix-traceability-records} \\
 9 & Cross-organism transfer & E6 & \texttt{cross\_dataset\_neighbor\_exclusion}; transfer configuration not yet written & pending \\
@@ -70,7 +70,7 @@ No. & Experiment & Code & Configuration family & Record \\
 \endgroup
 
 Table~\ref{tab:appendix-traceability-records} records the runs behind
-Experiments~1 to~5 and~8 and the descriptive readings of Experiments~1 to~4. For each stage it gives the configuration file that
+Experiments~1 to~6 and~8 and the descriptive readings of Experiments~1 to~4. For each stage it gives the configuration file that
 authorized it, the first eight hexadecimal digits of that file's SHA-256 hash,
 the commit of that version of the file, and the hash of the returned report. The test
 plan state returned with each test report lists the tracking run identifier of
@@ -86,7 +86,7 @@ design, its script (SHA-256 prefix \texttt{c68d1fa5}), and its result file
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}p{0.11\linewidth}p{0.10\linewidth}p{0.11\linewidth}@{}}
-\caption{Records of the reported runs of Experiments~1 to~5 and~8 and of the
+\caption{Records of the reported runs of Experiments~1 to~6 and~8 and of the
 descriptive readings on genomic negatives: authorizing
 configuration file (in \texttt{configs/}), its SHA-256 prefix, the commit of that
 version, and the SHA-256 prefix of the returned report.}
@@ -113,6 +113,9 @@ Exp. & Stage & Configuration file & Hash & Commit & Report \\
 3 & Confirmatory contrast & \texttt{confirmatory\_\allowbreak{}contrasts\_\allowbreak{}v2\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{ff22395c} & \texttt{13082a1} & \texttt{228269c1} \\
 4 & Reference architecture test & \texttt{capsprom\_\allowbreak{}g3\_\allowbreak{}reference\_\allowbreak{}arm\_\allowbreak{}v1\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{305607aa} & \texttt{9cdfd4f} & \texttt{4ec45a88} \\
 5 & Routing ablation test & \texttt{capsprom\_\allowbreak{}g3\_\allowbreak{}routing\_\allowbreak{}ablation\_\allowbreak{}v2\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{19518782} & \texttt{2cb93f0} & \texttt{1ccc6f48} \\
+6 & Base embedding test & \texttt{capsprom\_\allowbreak{}g3\_\allowbreak{}token\_\allowbreak{}ablation\_\allowbreak{}a1\_\allowbreak{}v1\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{d0aff932} & \texttt{7dd303f} & \texttt{b091d66c} \\
+6 & Dinucleotide embedding test & \texttt{capsprom\_\allowbreak{}g3\_\allowbreak{}token\_\allowbreak{}ablation\_\allowbreak{}a2\_\allowbreak{}v2\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{d4dd178f} & \texttt{7dd303f} & \texttt{83a17532} \\
+6 & Physicochemical table test & \texttt{capsprom\_\allowbreak{}g3\_\allowbreak{}token\_\allowbreak{}ablation\_\allowbreak{}a3\_\allowbreak{}v1\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{088f631e} & \texttt{7dd303f} & \texttt{a8b35a5a} \\
 8 & Repetition calibration on the inner folds & \texttt{substitution\_\allowbreak{}sensitivity\_\allowbreak{}v2\_\allowbreak{}stage\_\allowbreak{}1a\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{e791da2c} & \texttt{5e242ee} & \texttt{40bc3968} \\
 8 & Test reading & \texttt{substitution\_\allowbreak{}sensitivity\_\allowbreak{}v2\_\allowbreak{}stage\_\allowbreak{}1b\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{4ce399d3} & \texttt{6af95df} & \texttt{9216ef32} \\
 1--4 & Genomic negatives, classical test & \texttt{g0\_\allowbreak{}local\_\allowbreak{}grid\_\allowbreak{}v2\_\allowbreak{}recon\_\allowbreak{}test\_\allowbreak{}release\_\allowbreak{}v1} & \texttt{629f8ae0} & \texttt{e0a3419} & \texttt{fcad8008} \\

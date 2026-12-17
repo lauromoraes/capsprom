@@ -493,9 +493,9 @@ the genomic ones.
 
 Experiments~5 to~7 and~14 are exploratory. Each was first read on the inner
 validation folds with the robustness criterion fixed before it ran, a margin of
-$\delta=0.01$ MCC; Experiment~5 was then repeated on the final tuned CapsProm
-and scored on the test partitions, as a descriptive reading with no hypothesis
-test.
+$\delta=0.01$ MCC; Experiments~5 and~6 were then repeated on the final tuned
+CapsProm and scored on the test partitions, as descriptive readings with no
+hypothesis test.
 
 Experiment~5 replaced dynamic routing in the tuned CapsProm of every dataset
 with uniform routing, which gives every primary capsule the same weight toward
@@ -541,6 +541,85 @@ learned embedding with no capacity beyond one-hot input moved the MCC by
 $-0.014$ to $-0.031$, which bounds the noise of such differences at three seeds.
 No representation was promoted, and one-hot input remains the representation
 of the tuned CapsProm.
+
+By the rule of the preliminary studies, a representation that is not promoted
+is not carried to the tuned models. The three representations were carried
+nevertheless, as an exception to that rule, so that the question is answered on
+all datasets and on the test partitions rather than on three datasets and inner
+folds. The reading is descriptive and enters no hypothesis test. Each
+representation replaced the one-hot input of the tuned CapsProm of every
+dataset: a learned embedding of single bases with $k=1$ and $d=4$, a learned
+embedding of dinucleotides with $k=2$ and $d=16$
+(Section~\ref{sec:features-token-embedding}), and the fixed table of
+dinucleotide physicochemical properties
+(Section~\ref{sec:features-physicochemical}). The first can represent the same
+functions as one-hot input and is a control of the parameterization alone; the
+other two change what the first layer receives. Every other hyperparameter, the
+training changes, the ten seeds, the folds, the epoch rule, and the final fits
+are those of the tuned CapsProm, which was not retrained. Differences are
+paired by seed and summarized as in Experiment~5: the median over seeds in each
+dataset, the median within each dependency cluster, and the median over the 24
+clusters with a 95\% cluster-bootstrap interval.
+
+On the inner validation folds, the median over the 30 primary datasets of the
+one-hot-minus-representation difference in MCC was $+0.008$ for the base
+embedding, $+0.024$ for the dinucleotide embedding, and $+0.018$ for the
+physicochemical table; one-hot input was ahead in 30, 30, and 28 of the 30
+datasets. Table~\ref{tab:results-token} gives the same differences on the test
+partitions.
+
+\begin{table}[htbp]
+\centering
+\caption[Token representations on the test partitions]{Experiment~6 on the test partitions: test MCC of the tuned CapsProm
+with one-hot input minus that of the same model with another token
+representation, as the median over the 24 dependency clusters with its 95\%
+cluster-bootstrap interval, and the number of clusters in which one-hot input
+was higher or lower. Each difference is given for the final model and for the
+mean of the five fold models.}
+\label{tab:results-token}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Representation & Scoring & Difference [interval] & Higher / lower \\
+\midrule
+Base embedding & Final model & $0.0069$ [$0.0023$, $0.0105$] & 22 / 2 \\
+ & Fold mean & $0.0068$ [$0.0043$, $0.0122$] & 23 / 1 \\
+Dinucleotide embedding & Final model & $0.0189$ [$0.0076$, $0.0249$] & 23 / 1 \\
+ & Fold mean & $0.0104$ [$0.0059$, $0.0175$] & 21 / 3 \\
+Physicochemical table & Final model & $0.0198$ [$0.0128$, $0.0259$] & 23 / 1 \\
+ & Fold mean & $0.0123$ [$0.0107$, $0.0245$] & 19 / 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One-hot input was ahead of all three representations, with the whole interval
+above zero under both scorings. With the final model, the median test MCC over
+the 30 primary datasets was 0.822 with one-hot input, 0.822 with the base
+embedding, 0.798 with the dinucleotide embedding, and 0.804 with the
+physicochemical table. A representation was at or above one-hot input in 4, 2,
+and 2 of the 30 primary datasets. The largest differences in favour of one-hot
+input were 0.036 (base embedding, \textit{B.~amyloliquefaciens}), 0.067
+(dinucleotide embedding, \textit{S.}~Typhimurium), and 0.051 (physicochemical
+table, \textit{P.~aeruginosa}); the largest in favour of a representation was
+0.021, for the physicochemical table on the \textit{E.~coli} $\sigma^{70}$
+dataset of CNNProm. On the six sensitivity datasets the median differences were
+0.005, 0.013, and 0.015. No run of any arm collapsed to an MCC of zero. As
+on the inner folds, the base embedding is the closest and the other two are
+farther by similar amounts.
+
+The base embedding is the closest, as a control should be, but it is not
+equivalent to one-hot input here: a change of parameterization alone costs
+about 0.007 MCC at these hyperparameters. That value is the scale against which
+the other two are read, and they lose about 0.012 to 0.013 more with the final
+model.
+Neither adjacent-base tokens nor physicochemical properties therefore improved
+the tuned CapsProm.
+
+The limit of the reading is the one the design accepts. The hyperparameters of
+every dataset were searched with one-hot input, and each arm inherits them
+without a search of its own, so every tuned setting favours one-hot input. The
+experiment shows that these representations are not better at the
+hyperparameters of the tuned CapsProm; it does not show that a model tuned for
+a token representation would be worse.
 
 \subsection{Experiment 7: Second input and fusion}
 
