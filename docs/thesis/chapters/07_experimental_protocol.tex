@@ -155,8 +155,10 @@ Global & 3 & 11 & Global CapsProm against the tuned global CNN & Reconstructed \
 \end{table}
 
 This version of the thesis runs Experiments~1 to~4 on the held-out test
-sets and reports Experiments~5 to~7 and~14 on the inner validation folds as
-exploratory evidence; the other experiments keep the protocol given here and
+sets; it reads Experiment~5 on the inner validation folds and then,
+descriptively, on the test partitions, and Experiment~8 on the test promoters;
+and it reports Experiments~6, 7, and~14 on the inner validation folds as
+exploratory evidence. The other experiments keep the protocol given here and
 are not run. In the secondary family,
 whose third contrast (Experiment~10) is not run, Experiments~3 and~4 are each
 read at $0.05/3$, the level at which Holm correction rejects whatever the
@@ -237,7 +239,14 @@ grouped by homology, generated with seed 42, which every model of a dataset
 shares. The tuned CapsProm and the classical baselines are selected by search,
 whereas CNNProm keeps its published architecture without search, so every
 comparison with CNNProm sets a tuned model against an untuned one; this
-asymmetry is a limitation of those comparisons. Where a search is run,
+asymmetry is a limitation of those comparisons. CNNProm is run in two
+configurations, both fixed before any test prediction. The source study reports
+one architecture per dataset for the datasets it introduces, and one usual
+architecture, of 200 filters of length 21 with pooling 2, in its text. The
+per-dataset architecture is used on the two datasets of that study and the usual
+one on the other 34; the usual architecture also runs on those two datasets as a
+declared sensitivity, reported beside them. The confirmatory contrasts take the
+per-dataset architecture where the study reports one. Where a search is run,
 it follows established practice for hyperparameter
 optimization~\citep{bischl2023hyperparameter}.
 Test outcomes are not used for feature selection, early stopping, threshold
@@ -275,7 +284,10 @@ win under the final model may have been missed. The parameter-matched CNN
 inherits the doubled rate without the vote scaling that came with it, so the
 comparison of Experiment~3 may disadvantage the CNN: its training stalled in 9
 of 1,800 inner-fold fits and 2 of 360 final fits, whereas CNNProm, at a fixed
-rate of 0.001, stalled in none of its 1,900 inner-fold fits. The confirmatory
+rate of 0.001, stalled in none of its 1,900 inner-fold fits. These stalls are
+not the same event as the final models of zero test MCC reported in
+Section~\ref{sec:results-capsprom}: over the 36 datasets eleven final fits of
+the parameter-matched CNN score zero, and two of them are stalls. The confirmatory
 reading of Experiment~3 stands as declared; a rerun of the parameter-matched
 CNN at the selected rate would be reported only as an exploratory effect, and
 a fair rate for the CNN would need a search of its own.
