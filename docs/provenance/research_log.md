@@ -21629,3 +21629,16 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **One form note for a future contract, not a risk now.** A reference pinned for a family the pilot does not fit aborts the coverage rule. That is the right outcome, but it aborts for a pair in excess rather than a pair missing and the message does not distinguish the two. It is unreachable while every contract here fits both families, so it is recorded rather than coded around.
 
 - **State.** No code or contract change in this entry. The grid release is still a draft with its gate closed and the owner's authorization is the only step left.
+
+## R-1017 · 2026-12-17 · Substitution sensitivity stage 1b complete: 324 of 324 jobs, no score difference above 1e-3
+
+- **End, verified on the host.** Stage 1b of the substitution sensitivity study (E11, thesis Exp 8; release `4ce399d3…`, R-992) ended on bioserver03 at 2026-12-17T04:16:55Z: the eight shards exited 0, no log holds a traceback, and the eight plan states hold 324 of 324 jobs completed under that release, none with an error field and none with a second attempt. The plans record the test partitions as read. The end was read here at 10:52Z; no notice of it had arrived.
+
+  | Start (UTC) | End (UTC) | Run time | Jobs | Estimate (R-992) |
+  |---|---|---|---|---|
+  | 2026-12-16T20:57:53Z | 2026-12-17T04:16:55Z | 7 h 19 min | 324 of 324 | about 8 h (7 to 10) |
+
+- **Unperturbed score check, the one the 5e-3 tolerance exists for.** Over the 324 jobs the largest absolute difference to the stored test scores is 5.72e-4 (matched CNN, `ipro-mp-06-campylobacter-jejuni-subsp-jejuni-81-176`, seed 13) and the median 8.33e-5. **No job exceeds 1e-3**, so the list of jobs to look at before a profile is read is empty. By model: tuned CapsProm at most 2.51e-4, matched CNN 5.72e-4, CNNProm 3.81e-4 (median 4.6e-7). The largest value equals the one the corrected attribution measured on the same models and panels (R-953), as expected of the same scoring pass.
+- **Per-job diagnostics, descriptive.** 74,541 promoter jobs per model (24,847 test promoters, three seeds). The per-job Monte Carlo SE at R = 10 is at most 0.020 (medians 0.006 to 0.007), under the 0.026 seen on the inner folds; the contract's limit of 0.01 applies to pooled profiles, not to these. `flat_profile` is set in two jobs, one matched CNN and one CNNProm, and `edge_dominant` in none.
+- **Returned.** The eight plan states and the 324 `profile.npz` (window profiles with the mutagenesis summaries), 332 files verified against the host manifest (`sha256sum -c`, 332 OK; manifest SHA-256 `ccec7269…`), under `outputs/remote_snapshots/substitution_sensitivity_v2/stage_1b/`, ignored by git. The MLflow stores stay on the host. A first manifest listed only the plan states, by an error in the file selection, and was replaced before this entry.
+- **Not read.** No profile, regional summary or comparison between models was read here. The descriptive reading of the contract (regional medians per cluster, bootstrap intervals, the two comparisons) has no script yet, and the agreement table of the corrected attribution (question 4.D), which reads these mutagenesis summaries, has not been run.
