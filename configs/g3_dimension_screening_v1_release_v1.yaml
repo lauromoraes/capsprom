@@ -1,0 +1,108 @@
+# Training release for configs/g3_dimension_screening_v1.yaml (G3 dimension screening, stage S1, on
+# bioserver03; logs R-1001, R-1008, R-1011, R-1012). Once authorized it opens only this contract's
+# training gate, through scripts/run_g3_dimension_screening.py run --release <this file>.
+# capsprom.recon_global.check_release refuses it while the gate below is false, and refuses any
+# release that opens another gate as well. The contract keeps both gates closed and its hash pins
+# the design. The host is not free: the anchor cells were computed on this machine's RTX 3060, and
+# the equivalence check reproduces one of them to 1e-12 (E3, R-1032).
+release:
+  name: g3-dimension-screening-v1-release-v1
+  version: 1.0.0
+  status: draft_awaiting_authorization
+  drafted_on: '2026-12-17'
+  research_log: R-1001, R-1003, R-1007, R-1008, R-1011, R-1012, R-1032
+
+scope:
+  screening_config: configs/g3_dimension_screening_v1.yaml
+  screening_config_sha256: ca52c192508d11c510784896f6036b6d27be9a565c9d9450a30bb158dcfbd839
+  stage: >-
+    the anchor equivalence job (CNNProm E. coli sigma70, seed 42, fold 0), then the inner-fold fits
+    of the eight new cells per dataset; then decide, which trains nothing. No final fit, no other
+    seed, no test evaluation
+  host: >-
+    bioserver03 (RTX 3060), environment capsprom-py313 (/home/lauro/.conda/envs/capsprom-py313),
+    torch 2.11.0+cu128. The host is fixed by the anchor, not chosen for capacity: the seed-42 inner
+    folds of the G3 refit v3 were computed here (configs/capsprom_g3_local_final_v3_epochs_release_v1.yaml),
+    and design.anchor.equivalence_check compares best epoch and validation MCC to 1e-12, which does
+    not reproduce across GPU architectures
+  device: cuda
+  units: 104 (13 datasets x 8 new cells x 1 seed), each with its five inner folds
+  maximum_fits: 521 (1 equivalence job and 520 fold jobs)
+  run_order: the equivalence check first; the run stops if it differs from the v3 plan; then plan order (dataset, cell), one job at a time
+  determinism: CUBLAS_WORKSPACE_CONFIG=:4096:8, as in the v3 epoch stage that produced the anchor
+  estimated_gpu_time: >-
+    order of magnitude 3 h, not a window. The anchor's 65 seed-42 fold jobs ran a median of 32
+    epochs each (2076 in all), so S1 is about 16600 epochs. The only measured rate on hand, 18 s a
+    fit, comes from the PGCaps shift control, a different model on a different GPU; R-991 records a
+    cost estimate that missed by more than twice for exactly that reason. The timing probe below
+    replaces this number before the run
+  code: >-
+    the commit that records the authorization of this file, or a later commit named in the log, sent
+    as an LF git archive (core.autocrlf=false; SNAPSHOT_COMMIT in the run folder) and verified file
+    by file by SHA-256. The code_pins below must match in that archive
+  code_pins:  # the files that decide the fit; the five input contracts are pinned by the contract itself
+    src/capsprom/g3_dimension_screening.py: d9052c11ad153f65a16d80cebdcf4ec32d156a8b475f8be2605f9ffb398b9c76
+    scripts/run_g3_dimension_screening.py: 42630c7ffaf63383d10e5d7a830aca4a762ddd80dfcac8df5078089aa89c79db
+    src/capsprom/neural_training.py: eaabb2c42c7a9e572415b0ec0b8e460869b4b16ea3124941db37c0ba88c144b6
+    src/capsprom/models/capsprom.py: 4eb4bdc55775c51f06fab5b6e3bebc825b82de8ac5fee47e5b8efe4ea896584e
+    src/capsprom/g3_final.py: 5a4d5f2ae05b5d21ed96ea3af26514c0cd9264c3abd2c34656e606eef0d08cf8
+  run_folder: /mnt/nupeb/dprom/g3_dimension_screening_v1
+  output_root: outputs/g3_dimension_screening_v1 inside the run folder (the contract default)
+  tracking_uri: sqlite:///outputs/g3_dimension_screening_v1/mlflow.db (the contract default)
+  start_condition: the host answers, the RTX 3060 is free, the dry check has passed and the timing probe has been reported to the owner
+  stop: the owner may stop the run at any time; a stopped run resumes at the next pending fold job
+
+transfer:
+  rule: >-
+    No data row leaves the workstation. The training files already on the host are read in place,
+    by symbolic links from the run folder, as the pilot J release does. Only the code archive goes
+    from the workstation, by scp, checked by SHA-256 on the host
+  inputs_on_host:  # read only; nothing in the v3 run folder is written
+    training_files: /mnt/nupeb/dprom/capsprom_g3_local_final_v3/data/processed/assembled_datasets
+    final_plan: >-
+      /mnt/nupeb/dprom/capsprom_g3_local_final_v3/outputs/capsprom_g3_local_final_v3/plan_state.json,
+      sha256 f391dbd6d1c788a43522c2105683655174e8995dac11cd55a6adc89954abffec, checked on the host on
+      2026-12-17 and equal to the contract's pin; linked as
+      outputs/remote_snapshots/capsprom_g3_local_final_v3/plan_state.json in the run folder
+  data_sent: none. No test row is read.
+
+dry_check: >-
+  On the host, without training, before the job starts: load_screening passes (the contract hash
+  above and the five input pins), the v3 plan lists the 65 completed anchor jobs of the 13 datasets
+  at seed 42, prepare writes the plan (104 units, each cell's trainable-parameter count, the check's
+  expected values), and run refuses to start without a release.
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml (bioserver03 worker)
+  launcher: setsid nohup, writing its exit code atomically to logs/exit_code in the run folder; the launch script is sent and checked by hash before it is started (R-460)
+  sequence: >-
+    prepare; run --limit 1 as the timing probe (the equivalence job and one unit, reported to the
+    owner before the rest; stop if the projected total is above 6 h, twice the estimate above);
+    run; decide. Every Python call is CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src
+    /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_dimension_screening.py <command>
+    --device cuda, with --release configs/g3_dimension_screening_v1_release_v1.yaml on run
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  failures: recorded and kept (R-121 rule 1); an infrastructure failure is reported to the owner before any rerun
+  check_failure: >-
+    a failed equivalence check stops the run with a nonzero exit code before any new fit, and is
+    reported to the owner; the anchor is reread or the screening reruns only under a new contract
+    version (design.anchor)
+  completion: >-
+    process stopped, exit code zero, the check passed and 520 of 520 fold jobs completed in
+    plan_state.json, and the hashes of the returned files checked
+
+retention:
+  host_outputs: plan_state.json, per-job result.json and state.json, best checkpoints, the MLflow store and decide.json, in the run folder
+  returned_to_workstation: >-
+    plan_state.json, decide.json, the run log and the MLflow store, checksum-verified, under
+    outputs/remote_snapshots/g3_dimension_screening_v1/; checkpoints stay on the host until the
+    readout is logged
+
+analysis_after_return: >-
+  scripts/run_g3_dimension_screening.py decide applies the contract's parsimony rule: a cell
+  qualifies within delta 0.01 of its dataset's anchor with fewer trainable parameters and no
+  collapsed fold the anchor lacks; the screening passes at five of thirteen datasets. It trains
+  nothing and reads no test partition; no score is reported as performance.
+
+execution_gates:
+  training_enabled: false  # the owner's authorization sets this to true

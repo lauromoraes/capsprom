@@ -149,4 +149,9 @@ between the stages.
   Decided 2026-12-16 ("Pode regenerar"): S2 may regenerate the locks, so the path to closing D1
   is open (R-1007). What becomes of E8 and E9 at the v1 locks is a separate decision, left open
   and due before S2 is contracted, not before S1.
-- E3. Which host. S1 fits beside other work; S2 needs a GPU for about three days.
+- E3. Which host. **Decided 2026-12-17 (R-1032): bioserver03.** The choice was not free, as this
+  line first assumed. The anchor cells of S1 are the seed-42 inner folds of the G3 refit v3, which
+  ran on the RTX 3060 of bioserver03, and the contract's equivalence check reproduces one of them
+  to 1e-12, which does not hold across GPU architectures. Running S1 elsewhere would stop at the
+  first job, and relaxing the check would compare cells against an anchor computed on other
+  hardware, at a delta of 0.01. S2 regenerates its own locks and is free to choose a host.
