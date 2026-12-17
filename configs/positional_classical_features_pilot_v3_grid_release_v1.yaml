@@ -1,22 +1,25 @@
-# Grid release for configs/positional_classical_features_pilot_v3.yaml (R-1005). A draft: the
-# gate below is false, so capsprom.positional_pilot.gate refuses it, and nothing may run from it
-# yet. Once authorized it opens only full_grid_enabled of that contract, through
+# Grid release for configs/positional_classical_features_pilot_v3.yaml (R-1005). Authorized: it
+# opens only full_grid_enabled of that contract, and only through
 # scripts/run_positional_pilot.py grid --contract <that file> --release <this file>.
 # gate also refuses any release that opens another gate or names another contract.
 release:
   name: positional-classical-features-pilot-v3-grid-release-v1
   version: 1.0.0
-  status: draft
+  status: authorized
   drafted_on: '2026-12-16'
-  authorized_on: null
+  authorized_on: '2026-12-17'
   authorization_source: >-
-    none yet. The contract this release would open was approved by the owner in this same
-    conversation, by the explicit instruction "Sim, aprovo" (2026-12-16, FeatureLab
-    conversation, R-1005), after the cost estimate of about 11 h of wall time and 51 h of CPU
-    was put to them. That approval covers the contract, not the run: authorizing this release is
-    a separate owner decision, and the window on bioserver04 has not been reserved with
-    ResourcesManager
-  research_log: R-990 (the stage 2 readout that motivates the wider grid), R-999 (the contract), R-1005 (its approval)
+    explicit_owner_instruction "Autorizo" (2026-12-17, FeatureLab conversation, R-1018), to the
+    stage 3 grid run on bioserver04, given after the corrected cost of about 14 h of wall time
+    and 59 h of CPU and the 18 h window were put to them, and after the owner had held this
+    release closed pending a review of the one code change it carries ("Nao, espere revisao",
+    2026-12-16). The contract this release opens was approved by the same owner in this same
+    conversation, by the explicit instruction "Sim, aprovo" (2026-12-16, R-1005), so no approval
+    reached here from another conversation. Two independent reviews of that code change ran and
+    both closed: they found the reference check could pass having verified nothing, it was
+    hardened over (dataset, family) pairs, and the residual is bounded at 72 of 648 trials and
+    unreachable without replacing a hash-verified file (R-1013, R-1014, R-1015, R-1016)
+  research_log: R-990 (the stage 2 readout that motivates the wider grid), R-999 (the contract), R-1005 (its approval), R-1013 to R-1016 (the reviews of the one code change), R-1018 (this authorization)
   predecessor: configs/positional_classical_features_pilot_v2_grid_release_v1.yaml (stage 2, R-971)
 
 scope:
@@ -30,16 +33,19 @@ scope:
   maximum_fits: 46080 (36 datasets x 2 conditions x 4 arms x 32 configurations x 5 inner folds; the grid is exhaustive)
   host: bioserver04, CPU only
   code: >-
-    pinned at authorization, not now: the commit that carries this file cannot be named inside
-    it. At authorization the release records the authorizing commit and the SHA-256 of its LF
-    git archive, built with core.autocrlf=false and core.eol=lf because the workstation checkout
-    is CRLF, extracted to /mnt/data/dprom/positional_classical_features_pilot_v3/repo-<commit>.
-    That commit must hold the runner and the contract pinned above; the authorized release file
-    is copied over repo-<commit>/configs/ and its hash checked on the host before start, against
-    `git show <authorizing commit>:<this path> | sha256sum`. The runner carries one change for this
-    stage, in capsprom.positional_pilot.check_reference, so that a grid wider than the G0 one can
-    be read out at all; the grid itself is read from the contract and needed no code change. With
-    a grid equal to the G0 one, as stages 1 and 2 have, the changed check behaves as they ran under
+    commit 48fb8ce5b2911b941c15dc5963ffe52616054f3c, as an LF git archive (SHA-256
+    1760eaf0b1c817f8267496f6936b46858e31fd0089f7a05481ce2e809f1c5893, built with
+    core.autocrlf=false and core.eol=lf, since the workstation checkout is CRLF) extracted to
+    /mnt/data/dprom/positional_classical_features_pilot_v3/repo-48fb8ce. That commit holds the
+    runner and this contract, and holds this release as the draft it was before authorization;
+    the authorized file is copied over repo-48fb8ce/configs/ and its hash is checked on the host
+    before start, against `git show <authorizing commit>:<this path> | sha256sum`. Its runner and
+    contract are byte-identical to those of commit a00a58b3, the commit the two reviews read; the
+    three commits between them changed only docs/provenance/research_log.md, verified by hash.
+    The runner carries one change for this stage, in capsprom.positional_pilot.check_reference, so
+    that a grid wider than the G0 one can be read out at all; the grid itself is read from the
+    contract and needed no code change. With a grid equal to the G0 one, as stages 1 and 2 have,
+    the changed check behaves as they ran under, measured at 54 and 648 trials reproduced
   environment: /mnt/data/dprom/envs/capsprom-py313 (R-354)
   data: >-
     36 training files and 36 fold manifests per condition, checked by hash against the records
@@ -112,4 +118,4 @@ analysis_after_return: >-
   reported as what they are, the same contrasts under a narrower and a wider search space
 
 execution_gates:
-  full_grid_enabled: false
+  full_grid_enabled: true

@@ -4,6 +4,7 @@ import csv
 import dataclasses
 import hashlib
 import json
+import re
 import random
 from pathlib import Path
 
@@ -296,7 +297,7 @@ def test_the_stage_3_contract_only_widens_the_grid():
         pf.gate(PATH_V3, None)  # the approval does not open the gate; only a release does
 
 
-def test_the_stage_3_grid_release_is_a_draft_that_pins_the_contract(tmp_path):
+def test_the_stage_3_grid_release_is_authorized_and_pins_the_contract(tmp_path):
     path = ROOT / "configs/positional_classical_features_pilot_v3_grid_release_v1.yaml"
     release = yaml.safe_load(path.read_text(encoding="utf-8"))
     scope = release["scope"]
@@ -305,17 +306,19 @@ def test_the_stage_3_grid_release_is_a_draft_that_pins_the_contract(tmp_path):
     assert scope["pilot_contract"] == "configs/positional_classical_features_pilot_v3.yaml"
     assert scope["maximum_fits"].startswith(f"{CONTRACT_V3['cost']['fits']} ")  # the bound follows the contract
     assert list(release["execution_gates"]) == ["full_grid_enabled"]
-    assert release["release"]["status"] == "draft" and release["release"]["authorized_on"] is None
-    assert release["execution_gates"]["full_grid_enabled"] is False
-    with pytest.raises(ValueError, match="does not open"):
-        pf.gate(PATH_V3, path)  # a draft opens nothing
-    release["execution_gates"]["full_grid_enabled"] = True
-    opened = tmp_path / "release.yaml"
-    opened.write_text(yaml.safe_dump(release), encoding="utf-8")
-    assert pf.gate(PATH_V3, opened)
+    assert release["release"]["status"] == "authorized"
+    assert release["release"]["authorized_on"] == "2026-12-17"
+    assert release["execution_gates"]["full_grid_enabled"] is True
+    assert re.search(r"commit [0-9a-f]{40}", scope["code"])  # the code pin is filled, not the placeholder
+    assert pf.gate(PATH_V3, path)
     for other in (PATH, PATH_V2):
         with pytest.raises(ValueError, match="different contract"):
-            pf.gate(other, opened)  # stages 1 and 2 are not in this release's scope
+            pf.gate(other, path)  # stages 1 and 2 are not in this release's scope
+    release["execution_gates"]["full_grid_enabled"] = False
+    closed = tmp_path / "release.yaml"
+    closed.write_text(yaml.safe_dump(release), encoding="utf-8")
+    with pytest.raises(ValueError, match="does not open"):
+        pf.gate(PATH_V3, closed)  # a closed release opens nothing, authorized or not
 
 
 def test_the_cluster_rule_aggregates_within_clusters_and_leaves_the_sensitivity_ones_out():
