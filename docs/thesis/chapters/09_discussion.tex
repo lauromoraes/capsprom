@@ -314,37 +314,56 @@ meant to carry properties of the instance. In tuned CapsProm the first half of
 that claim is a definition rather than a finding, because the promoter score is
 the relative length of the promoter capsule. Any reading of the class-capsule
 layer that follows length therefore restates the score. The direction is not
-fixed by the score, so it is where the claim can be tested.
+fixed by the score, so it is where the claim can be read.
 
-Figure~\ref{fig:class-capsule-orientation} reads the direction on the test
-partitions of two published datasets: CDBProm \textit{Anabaena} sp., where the
-model reaches a high score, and iPro-MP 15 \textit{P. putida}, where it does
-not (Table~\ref{tab:results-local-comparison}). The directions are not constant. On
-both panels the promoter capsule sits a median of about $25^\circ$ from its own
-mean direction, and roughly a third of the records lie beyond $30^\circ$; a
-single fixed direction accounts for little more than half of that capsule's
-variance on \textit{Anabaena} and for a third on \textit{P. putida}. The class
-capsules of tuned CapsProm are therefore not two scalars in disguise, which the
-length-only view of the score would suggest.
+Figure~\ref{fig:class-capsule-orientation} reads it on the test partitions of
+two published datasets: CDBProm \textit{Anabaena} sp., where the model reaches a
+high score, and iPro-MP 15 \textit{P. putida}, where it does not
+(Table~\ref{tab:results-local-comparison}). The direction of a capsule is only
+meaningful when the capsule is long, since a vector near the origin has a
+direction determined by little, and the two panels differ in exactly that
+regime. On \textit{Anabaena} the angle falls to near zero as the capsule
+lengthens: the records the model is confident about share one direction, and the
+median angle is about $5^\circ$. On \textit{P.~putida} the angle stays wide at
+every length, with a median near $25^\circ$.
 
-Two features of Figure~\ref{fig:class-capsule-orientation}(A) and (B) qualify
-that reading. The records with long capsules form a narrow band at a non-zero
-angle rather than at the mean direction, so the directions of confident records
-agree with each other and not with the panel average, which is pulled by the
-rest. And the angle grows as the capsule shortens: direction is least settled
-exactly where the class is least asserted, which is consistent with a direction
-that becomes poorly determined as the vector approaches the origin. The
-non-promoter capsule turns less than the promoter capsule on both panels, by a
-margin that holds in every seed.
+The reference direction matters enough to change the reading, which is the
+second lesson of the figure. Measured against the mean direction over all
+records, the median angle on \textit{Anabaena} is about $26^\circ$; measured
+against either the length-weighted mean or the mean of the longest quartile it
+is about $5^\circ$. The mean over all records is dragged by short capsules, so
+most of that spread belonged to the reference rather than to the capsules. On
+\textit{P.~putida} the three references agree, and the spread is a property of
+the capsules.
+
+Whether a direction carries anything is a further question, and
+Figure~\ref{fig:class-capsule-orientation}(D) asks it where a direction is well
+determined. Within the longest quartile, the angle between the mean direction
+of the promoters and that of the remaining records is compared with the same
+angle under random permutations of the class labels. On \textit{P.~putida}
+every one of the ten seeds lies above its permuted reference for both capsules,
+by a median of $5.0^\circ$ against $1.4^\circ$ for the promoter capsule, and
+correct and incorrect records separate in the same way. On \textit{Anabaena} no
+seed does for the promoter capsule.
+
+Taken together, the two panels invert the expectation. Where the model performs
+well its class capsules behave almost as two scalars, with their directions
+fixed and carrying no class information this reading can detect; where it
+performs poorly the directions vary and do carry the class. A capsule that
+encodes properties in its direction is therefore not what the accurate model is
+doing here. One reading consistent with both panels is that the direction varies
+when the evidence is mixed and settles when it is not, but this thesis does not
+test that.
 
 This reading is descriptive and narrow. It covers the class capsules of one
 architecture on two panels, not the primary capsules or the routing
 coefficients, which were not extracted, and it says nothing about capsule
-networks in general. It does not show that the directions encode any particular
-property of a promoter; it shows only that they vary, which is the condition any
-such encoding would need. Reading what they encode would require relating
-directions to annotated sequence features, which no experiment in this thesis
-does.
+networks in general. The angles it reports are small throughout, and no model
+with untrained weights was read, so how much of the dispersion the architecture
+and the squashing function produce on their own, before any training, is not
+established. Reading what a direction encodes, rather than whether it separates
+the classes, would require relating directions to annotated sequence features,
+which no experiment in this thesis does.
 
 Model interpretation and uncertainty estimation with conformal prediction will
 be discussed when those experiments are available.

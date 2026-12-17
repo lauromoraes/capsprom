@@ -2,25 +2,35 @@
 \centering
 \includegraphics[width=\textwidth]{figures/class_capsule_orientation.pdf}
 \caption[Direction of the class capsules of tuned CapsProm on two test panels]{%
-The class capsules of tuned CapsProm do not reduce to two scalars: their
-direction varies from record to record, and it varies most where the capsule is
-short. The promoter score is the relative length of the promoter capsule, so
-length carries what the score already reports and direction carries what it does
-not. For each record and each class capsule $c$, the angle is the angle between
-that record's unit capsule $\mathbf{v}_c / \lVert \mathbf{v}_c \rVert$ and the
-mean direction of the same capsule over the panel, so a direction that never
-varied would place every record at $0^\circ$. Teal marks the promoter capsule
-and purple the non-promoter capsule, each named beside its points; both are read
-on the same axes. The reading is descriptive and covers the final refits of the
-ten seeds on the held-out test partitions of two published datasets.
+What the class capsules of tuned CapsProm do with their direction, once their
+length is set aside: on the panel where the model scores well the direction is
+nearly fixed, and on the panel where it does not the direction varies and
+carries the class. The promoter score is the relative length of the promoter
+capsule, so length reports what the score already reports and direction is
+where the architecture's own claim, that a capsule encodes properties in its
+vector, can be read. Angles are measured against the mean direction of the
+records in the longest length quartile, because the mean over all records is
+dragged by short capsules, whose direction is poorly determined. Teal marks the
+promoter capsule and purple the non-promoter capsule, each named beside its
+points. The reading is descriptive and covers the final refits of the ten seeds
+on the held-out test partitions of two published datasets.
 \textbf{A} and \textbf{B} show one point per test record, at the seed fixed
-before the representations were read. Long capsules lie in a narrow band at a
-non-zero angle, so a confident record is not one whose capsule points along the
-mean direction; short capsules scatter across the whole range.
-\textbf{C} gives the median angle of each capsule, one point per seed, with the
-range across the ten seeds and the median of the ten marked by the vertical
-rule. The promoter capsule turns further than the non-promoter capsule on both
-panels, by a median of $26^\circ$ against $15^\circ$ and $25^\circ$ against
-$6^\circ$, and the ordering holds in every seed.}
+before the representations were read. On \textit{Anabaena} the angle falls to
+near zero as the capsule lengthens, so the records the model is confident about
+share one direction; on \textit{P.~putida} the angle stays wide at every
+length. \textbf{C} gives the median angle under three reference directions, one
+point per reference, each the median over the ten seeds: on \textit{Anabaena}
+the median falls from about $26^\circ$ against the mean over all records to
+about $5^\circ$ against either robust reference, so most of that spread was a
+property of the reference and not of the capsules; on \textit{P.~putida} the
+three agree. \textbf{D} tests whether the direction of a long capsule carries
+the class: within the longest quartile it gives the angle between the mean
+direction of the promoters and that of the remaining records, one point per
+seed, against the 95th percentile of the same angle under 1000 random
+permutations of the class labels, marked by the vertical rule. On
+\textit{P.~putida} every seed lies above its permuted reference for both
+capsules; on \textit{Anabaena} none does for the promoter capsule. The angles
+are small throughout, and no model with untrained weights was read, so how much
+of this the architecture produces on its own is not established.}
 \label{fig:class-capsule-orientation}
 \end{figure}
