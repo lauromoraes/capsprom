@@ -37,6 +37,11 @@
 - Do not introduce a generic framework until at least three concrete workflows require the same abstraction.
 - Keep `experiment.py` as a thin compatibility facade; add new logic to the model, tracking, evaluation, runner, or neural modules instead.
 
+## Working With Other Sessions
+
+- A session that reviews another session's change does not edit the shared working tree: it sends the patch or the failing case, and the session that owns the file applies and commits it (owner decision, 2026-12-17).
+- Before asking for a review, check that none is already running on the same change; two reviews of one function ran at once on 2026-12-16, one of them editing the tree (owner decision, 2026-12-17).
+
 ## Codebase Overview
 
 CapsProm compares classical baselines (logistic regression, XGBoost) and a CNNProm reimplementation with capsule networks for binary promoter prediction (81 nt prokaryotic, 251 nt eukaryotic windows), under hash-locked versioned YAML contracts, single-gate release files, a hash-chained data pipeline (acquisition → canonicalization → coordinate mapping → homology grouping → builds and audits), resumable state and MLflow tracking.
