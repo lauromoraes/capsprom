@@ -41,7 +41,7 @@
 
 - A session that reviews another session's change does not edit the shared working tree: it sends the patch or the failing case, and the session that owns the file applies and commits it (owner decision, 2026-12-17).
 - Before asking for a review, check that none is already running on the same change; two reviews of one function ran at once on 2026-12-16, one of them editing the tree (owner decision, 2026-12-17).
-- Before writing to a file that several sessions edit (the research log, the glossary, the job registry), read it again and write at once; never write it back from a copy read earlier. An uncommitted entry of another session was erased this way on 2026-12-17 (owner decision, 2026-12-17).
+- Before writing to a file that several sessions edit (the research log, the glossary, the job registry), read it again and write at once; never write it back from a copy read earlier. Append to the research log instead of rewriting it: a correction to an earlier entry is a new entry at the end that names the one it corrects, so no write ever reads the whole file. An uncommitted entry of another session was erased this way on 2026-12-17 (owner decision, 2026-12-17).
 
 ## Codebase Overview
 
