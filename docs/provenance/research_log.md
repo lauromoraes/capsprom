@@ -21829,3 +21829,10 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Change 3 (R82), `chapters/07_experimental_protocol.tex`, same section.** Chapter 7 reports 2 of 360 final fits stalled and chapter 8 reports 8 of 300 final models at MCC 0; neither said these are different events in different scopes. One sentence now ties them, from R-893: over the 36 datasets eleven final fits of the parameter-matched CNN score zero, of which two are stalls.
 - **Not changed.** R83 (the nature of the other nine collapses: a score ceiling at exactly 0.5 with normal ranking, read from the code and not from the logits of the final fits) and R84 to R88 stay open with the owner.
 - **Check.** `latexmk -pdf -halt-on-error` on `docs/thesis/main.tex`: exit 0, no undefined reference or citation, no multiply-defined label; the only overfull box is the pre-existing 1.54904 pt one at lines 16-32 of `main`. No number, table or figure was changed, and no analysis was rerun.
+
+## R-1036 · 2026-12-17 · Correction to R-1035: Experiment 6 now has a test reading
+
+- **Corrects R-1035.** Its change 1 placed Experiment 6 among the experiments read on the inner validation folds alone. Between the reading of chapter 8 that the finding rests on and the commit, another session wrote the test reading of Experiment 6 into chapter 8 (commit 0b793b57, R-960), which also changed the opening of Section~8.4 to "Experiments 5 and 6 were then repeated on the final tuned CapsProm and scored on the test partitions".
+- **Change.** `chapters/07_experimental_protocol.tex`, `sec:protocol-experiments`: the execution-status sentence now reads Experiments 5 and 6 on the inner folds and then on the test partitions, Experiment 8 on the test promoters, and Experiments 7 and 14 on the inner folds.
+- **Cause.** A review finding was drafted from a file that a concurrent session rewrote before the commit. The rest of R-1035 was re-checked against the current chapter 8 and still holds: Experiment 7 is inner folds only, and the Experiment 3 collapse statement of Section 8.3.2 is unchanged.
+- **Check.** `latexmk -pdf -halt-on-error`: exit 0, no undefined reference or citation.
