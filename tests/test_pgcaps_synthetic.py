@@ -1,3 +1,5 @@
+import hashlib
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -165,10 +167,18 @@ def test_contract_matches_the_runner():
         "per_base_mutation_rate": 0.1,
     }
     # specification_file pins the proposal as drafted (R-665); the D3 note of R-666 changed it since (R-677)
-    for key in ("motif_layer_code", "class_head_code", "generator_base_code"):
+    for key in ("class_head_code", "generator_base_code"):
         assert sha256_file(Path(contract["inputs"][key])) == contract["inputs"][f"{key}_sha256"], (
             key
         )
+    # motif_layer_code changed after the run (d306fae6): its pin is the file the run used, at the
+    # commit the contract names
+    motif = subprocess.run(
+        ["git", "show", f"118ed4f:{contract['inputs']['motif_layer_code']}"],
+        capture_output=True,
+        check=True,
+    ).stdout
+    assert hashlib.sha256(motif).hexdigest() == contract["inputs"]["motif_layer_code_sha256"]
 
 
 def test_run_refuses_without_a_matching_release(tmp_path):
