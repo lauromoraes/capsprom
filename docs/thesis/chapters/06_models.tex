@@ -44,11 +44,13 @@ that each collection uses.
 \subsection{DNA-BERT}\label{sec:models-dnabert}
 
 In this thesis, DNA-BERT has
-two roles: it provides sequence embeddings for other classifiers, and it is
-fine-tuned as an end-to-end promoter classifier with a binary classification
-head. The latter role belongs to Experiment~14
-(Section~\ref{sec:protocol-experiments}) and is kept separate from the
-feature-engineering encoder.
+two roles: it provides sequence embeddings for other classifiers
+(Section~\ref{sec:features-dnabert}), and it would be fine-tuned as an
+end-to-end promoter classifier with a binary classification head. Experiment~14
+(Section~\ref{sec:protocol-experiments}) reports the first role only, as a
+frozen encoder under a capsule head; the end-to-end classifier was not run in
+this version. The two roles are kept separate so that representation extraction
+and classifier training are evaluated independently.
 
 \section{CapsProm}\label{sec:models-capsprom}
 
@@ -296,9 +298,10 @@ spacer, against about a tenth in the other sources
 
 \section{Attention-Enhanced CapsProm}\label{sec:models-acapsprom}
 
-A-CapsProm combines capsule-based modeling with attention mechanisms. It is
-compared with the tuned CapsProm in Experiment~14
-(Section~\ref{sec:protocol-experiments}).
+A-CapsProm is a proposed extension that would combine capsule-based modeling
+with attention mechanisms. This version defines no architecture for it, and it
+was not run: its comparison with the tuned CapsProm in Experiment~14
+(Section~\ref{sec:protocol-experiments}) is left to future work.
 
 Chapter~\ref{chap:experimental-protocol} defines how these models are
 configured, selected, and compared: the experiments, the data conditions, the
