@@ -132,6 +132,18 @@ eight single-thread CPU processes at nice 10, no GPU, run folder
 was also unreachable on the morning of 2026-12-15 (reported by the MONITOR
 session); the cause of the outages was not investigated.
 
+CPU job on `bioserver04` at 11:11 UTC on 2026-12-17: the positional-feature pilot
+for the classical baselines, stage 3 grid (PF, R-1018), owned by the FeatureLab
+session. Job `positional-classical-features-pilot-v3-grid`, pid 1372561, nice 10,
+started 11:00:11 UTC, one fit at a time (XGBoost on 8 threads), 46,080 fits in
+9,216 trials, window of 18 h with a ceiling of 20 h (07:00 UTC on 2026-12-18);
+expected end no earlier than 01:00 UTC on 2026-12-18. Run folder
+`/mnt/data/dprom/positional_classical_features_pilot_v3`, 269 MB, which includes a
+102 MB copy of the training data of stage 2; process at 0.7 GB resident, load 5.2
+of 16 threads, 29 of 30 GB of RAM available at 10:58 UTC, `/mnt/data` 30% used
+with 4.6 TB free. The host has no other job; `make check-remote` runs of other
+sessions share its threads.
+
 `homegpu01`, home 96 GB: `~/dprom` 43 GB (`capsprom_g3_token_ablation_a1_v1` 25 GB,
 `capsprom_g2a_local_final_v1_h2` 14 GB), `~/capsprom_runs` 37 GB
 (`modeling_pilot_w_v1` 11 GB), `~/install` 6.9 GB of wheels.
