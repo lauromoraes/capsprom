@@ -241,6 +241,26 @@ was changed from these grids.
 \input{figures/capsule_dimension_search_heatmap}
 \input{figures/capsule_dimension_search_parsimony}
 
+\subsection{Multi-Branch CapsProm}\label{sec:models-multibranch}
+
+The multi-branch form adds a second input beside the sequence. Its sequence
+branch is the tuned CapsProm up to the squashed primary capsules; its vector
+branch takes the 3-mer frequencies, GC content, and GC skew of
+Chapter~\ref{chap:feature-engineering}, the same vector as the classical
+baselines, through two dense layers, reshapes the result into capsules of the
+primary dimension, and squashes them. The two capsule sets are concatenated
+along the capsule axis and routed together to the two class capsules, so the
+class capsules, the margin loss, and the score rule remain those of the tuned
+model and a difference cannot be confounded with a change of loss or output;
+the coupling coefficients then give the share of each branch for an example.
+Two controls accompany it: the same branches fused at the decision level
+instead, which measures the fusion point, and the same architecture with the
+vector input permuted across records, which separates the information of the
+second input from the effect of its parameters. The vector is standardized with
+the mean and standard deviation of the training rows of the fold alone.
+Experiment~7 reports this variant
+(Section~\ref{sec:protocol-experiments}).
+
 \section{Convolutional Controls}\label{sec:models-cnn-controls}
 
 The parameter-matched CNN asks whether the capsule layers of the tuned CapsProm

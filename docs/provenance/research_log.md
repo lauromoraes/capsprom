@@ -21759,3 +21759,12 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Limit 3: the metric is relative to each model's own score,** so a difference between models mixes where a model looks with how its score is scaled and calibrated. Differences between models in this metric are not read as differences in attention, and that is stated wherever such a difference is shown.
 - **Also to carry.** Two jobs are flagged `flat_profile` (CNNProm on `cdbprom-chlamydophila-pneumoniae`, seed 42; matched CNN on `cdbprom-corynebacterium-glutamicum`, seed 13). They are named wherever the cluster medians appear.
 - **Status.** Descriptive, selects nothing, exploratory like the rest until all protocols close. No change to R-966 or R-1024.
+
+## R-1028 · 2026-12-17 · Thesis review finding R78: chapter 6 now defines the multi-branch CapsProm
+
+- **Request.** The owner approved the drafted subsection ("Sim, insira").
+- **Problem.** Chapter 8 reports a multi-branch CapsProm under Experiment 7, and chapter 5 feeds it, but chapter 6 defined no such model: it had no occurrence of "multi-branch", "second branch" or "fusion", and chapter 7 carried only the one-line table row of Experiment 7. The model appeared in the results with no model section.
+- **Change.** A `Multi-Branch CapsProm` subsection was added to the CapsProm section of chapter 6, before the convolutional controls. It states the sequence branch, the vector branch and its two dense layers, the concatenation along the capsule axis with the scorer and loss of the tuned model, the coupling coefficients as the share of each branch, the two controls (decision-level fusion and the permuted vector input), and the fold-restricted standardization.
+- **Sources, and a correction to the drafted text.** `specs/modeling_methodology.md` lines 248 to 279 for the design, and `src/capsprom/models/capsprom_variants.py` for what is implemented: `BranchCapsProm`, the widened routing layer, and `VECTOR_BLOCKS`. The draft followed chapter 8 in saying the second branch carries 3-mer frequencies and GC content; `VECTOR_BLOCKS` is `kmer_frequency_3` with `gc_content_skew` at `include_global` and `include_skew`, so it also carries GC skew, which makes it the vector of the classical baselines. The subsection says so.
+- **Open, not fixed here.** The Experiment 7 paragraph of chapter 8 names only the 3-mer frequencies and GC content of that vector. Recorded for the owner as a new review finding.
+- **Scope.** Text only. The thesis compiles with no undefined references or citations.
