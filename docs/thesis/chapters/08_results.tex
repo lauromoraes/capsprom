@@ -559,12 +559,111 @@ information beyond the one-hot input there, but lowered the MCC of the smallest
 dataset, CDBProm \textit{C. pneumoniae}, by 0.038. The ablation at the tuned
 model of every dataset was not run.
 
-\subsection{Experiment 8: Substitution sensitivity}
+\subsection{Experiment 8: Substitution sensitivity}\label{sec:results-substitution}
 
-This experiment was not executed in this version of the thesis. Its protocol and configuration, window substitution
-as the primary measure and single-base in-silico mutagenesis as a secondary one,
-are written, and the final models of Experiments~2 and~3 that it would read now
-exist; its execution was not authorized in time for this version.
+Experiment~8 asks which positions of the 81-bp window the predictions of each
+trained model depend on. It reads the final models of the tuned CapsProm, of
+CNNProm, and of the matched CNN (Experiments~2 and~3) on the test promoters of
+every dataset, without retraining, for three of the ten seeds. The reading is
+exploratory and descriptive, carries no $p$-value, and changed no model.
+
+The measure is the window substitution of \citet{umarov2017recognition}. A
+window of six consecutive bases is replaced, in every test promoter, by bases
+drawn at random from the mononucleotide composition of the training partition,
+and the model scores the perturbed sequences; this is done at each of the 76
+window starts, ten times per start. The sensitivity at a start is the relative
+drop of the mean promoter score, the unperturbed mean minus the perturbed mean,
+divided by the unperturbed mean. The number of repetitions was fixed beforehand
+on the inner validation folds, as the smallest of 10, 20, and 50 whose Monte
+Carlo standard error of the sensitivity, pooled over folds and models, stayed
+at or below 0.01 at every start; at ten repetitions the largest was 0.0045.
+Before any perturbation the scores of each model were recomputed and compared
+with its stored test scores; the largest difference over the 324 models was
+$5.7\times10^{-4}$.
+
+Two regions were fixed before any profile existed, from the positions of the
+$-35$ and $-10$ elements of the \textit{E.~coli} $\sigma^{70}$ promoter: bases
+$-36$ to $-29$ and bases $-13$ to $-6$ relative to the transcription start site.
+The value of a region is the mean sensitivity over the window starts whose
+window overlaps it by at least half of the window. The same coordinates are
+applied to every organism, so the regions are named here by their positions:
+nothing in this experiment identifies a promoter element in any organism. As
+in the other descriptive readings, the value of a dataset is the median over
+seeds, the value of a dependency cluster is the median over its datasets, and
+the interval is a 95\% bootstrap over the 24 clusters; a difference between two
+models is taken per seed before the medians.
+Table~\ref{tab:results-substitution} gives the regional values.
+
+\begin{table}[htbp]
+\centering
+\caption[Substitution sensitivity by region]{Substitution sensitivity of the
+final models on the test promoters of the 30 primary datasets: relative drop of
+the mean promoter score when a window of six bases is replaced by random bases,
+averaged over the window starts that overlap each region. Positions are
+relative to the transcription start site. Each entry is the median over the 24
+dependency clusters, with its 95\% cluster-bootstrap interval below it, from
+three seeds.
+The two last rows are differences paired by seed.}
+\label{tab:results-substitution}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $-36$ to $-29$ & $-13$ to $-6$ & Both regions \\
+\midrule
+Tuned CapsProm & 0.008 & 0.375 & 0.189 \\
+ & [0.005, 0.021] & [0.243, 0.475] & [0.130, 0.242] \\
+Matched CNN & 0.017 & 0.378 & 0.200 \\
+ & [0.007, 0.034] & [0.236, 0.501] & [0.133, 0.254] \\
+CNNProm & 0.017 & 0.331 & 0.174 \\
+ & [0.009, 0.040] & [0.206, 0.466] & [0.137, 0.247] \\
+\midrule
+Tuned CapsProm $-$ matched CNN & $-0.006$ & $-0.026$ & $-0.018$ \\
+ & [$-0.011$, $-0.003$] & [$-0.046$, $-0.018$] & [$-0.030$, $-0.013$] \\
+Tuned CapsProm $-$ CNNProm & $-0.006$ & $+0.005$ & $+0.003$ \\
+ & [$-0.012$, $-0.003$] & [$-0.016$, $+0.039$] & [$-0.023$, $+0.015$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three models depend on the same part of the window. Replacing a window over bases
+$-13$ to $-6$ removes about a third of the mean promoter score in each of them,
+between 0.33 and 0.38, while a window over bases $-36$ to $-29$ removes between
+0.008 and 0.017; both values are positive in at least 23 of the 24 clusters for
+every model. The profiles agree with the regional values. The window that
+starts at base $-12$ is the peak of the profile in 24 of the 36 datasets for the
+tuned CapsProm and in 25 for each of the other two models, and the peak window
+overlaps bases $-13$ to $-6$ in 29, 30, and 30 datasets; in the remaining six or
+seven datasets of each model the peak lies outside both regions. The median
+height of the peak is 0.50 for the tuned CapsProm, 0.56 for the matched CNN,
+and 0.53 for CNNProm, and it ranges over the datasets from about 0.1 to 0.8.
+The three seeds place the peak at the same start in 29, 30, and 25 of the 36
+datasets.
+
+The differences between models are small beside these values and do not agree
+across the two baselines. Against the matched CNN the tuned CapsProm drops less
+in both regions, by 0.006 and 0.026, in 20 and 21 of the 24 clusters, and both
+intervals exclude zero. Against CNNProm it also drops less at bases $-36$ to
+$-29$, by 0.006 in 20 of the 24 clusters, but at bases $-13$ to $-6$, where the
+drop is large, the difference has no direction: $+0.005$, with an interval from
+$-0.016$ to $+0.039$ and 12 clusters on each side. On the six sensitivity
+datasets, read apart, the tuned CapsProm is below both baselines over the two
+regions, by 0.002 to 0.086. The sensitivity is relative to each model's own
+mean score, so a difference between two models mixes where a model reads the
+sequence with the scale of its scores, and a smaller drop is not a better
+model. The experiment therefore supports no statement about the capsule
+layers: it shows three models that read the same positions.
+
+Two diagnostics were fixed with the regions. A profile is flat when its largest
+value is below 0.05, which occurred in 2 of the 324 profiles, one seed of
+CNNProm on CDBProm \textit{C.~pneumoniae} and one seed of the matched CNN on
+CDBProm \textit{C.~glutamicum}; both stay in the medians. No profile had its
+peak within six starts of either end of the window. The reading has three
+limits beyond the relative measure: it uses three seeds, one window length,
+and promoters only. The remaining seeds, the other window lengths, the
+perturbations of the arrangement of the two regions, and the classical baseline
+were not run, and the single-base in-silico mutagenesis computed on the same
+promoters as a secondary measure is not read here.
 
 \section{Generalization (Experiments 9 to 12)}\label{sec:results-generalization}
 
