@@ -21812,3 +21812,11 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Check.** The tenth test of `tests/test_g3_dimension_screening.py` now takes its authorized branch: `check_release` returns the release hash for this contract and this gate. Focused run: 3 passed.
 - **Next, in the release's own order.** Dry check on the host (no training), `prepare`, `run --limit 1` as the timing probe reported to the owner before the rest, with a stop if the projection exceeds 6 h; then the full run and `decide`.
 - **State.** The gate is open in the file; no job is queued and nothing has been sent to the host under this entry.
+
+## R-1034 · 2026-12-17 · Rehearsal question 36 gets the confirmatory collapse rate, and loses a claim the thesis does not keep
+
+- **Request.** The owner asked for the collapse rate in question 36 of the defense rehearsal ("Atualize a pergunta 36 com a taxa de colapso"). R-1020 had left it pending.
+- **What R-1020 got wrong.** It said the rate was pending "because those runs have not happened". The confirmatory runs of Experiments 4, 5 and 6 have happened and are written up: chapter 8 states for each that no run of either arm collapsed to an MCC of zero (Sections 8.3.3, 8.4.1, 8.4.2, verified against the built table of contents). The rate is therefore zero, and the pending marker now covers only the experiments whose readings are still to come.
+- **A claim the thesis does not keep.** Question 36 asserted that "the degenerate-fit rate is reported for every capsule model next to its MCC". No results table carries such a column, and the rate appears only as the three prose statements above. The sentence was removed rather than softened.
+- **What the answer does not claim.** Experiments 2 and 3 report no collapse statement, so the answer does not extend the count to them; it says that every experiment whose test reading is written up reports no collapsed final run, and names the three that state it. No per-run test score was opened to count zeros, and no denominator was invented: the thesis states none.
+- **Scope.** `docs/talks/defense/qa_rehearsal.md` only. No contract, release, dataset, split or gate changed. Nothing was trained. No test partition was read.

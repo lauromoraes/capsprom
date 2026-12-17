@@ -284,8 +284,7 @@ computer-science side's beyond those already listed.
     gradient vanishes, and training stalls. CNNProm never showed this. The model now divides
     that sum by the square root of the number of primary capsules and trains at twice the
     selected learning rate. In exploratory inner-fold refits of the tuned models, the
-    degenerate fits fell from 11 of 1,800 to 0 of 1,800. The degenerate-fit rate is
-    reported for every capsule model next to its MCC. The tuned configurations were selected
+    degenerate fits fell from 11 of 1,800 to 0 of 1,800. The tuned configurations were selected
     before the fix and refit with it, a stated limitation. The reference CapsProm runs as
     published, without the fix, to reproduce the 2022 article. For the variants where the
     plateau remains, the remedy is a patience rule that counts only after the validation MCC
@@ -297,7 +296,11 @@ computer-science side's beyond those already listed.
     on a held-out pilot the best rule caught 40 of 43 degenerate fits but raised false alarms
     on 3.4 % of the healthy ones against a 2 % budget fixed before the reading, so no
     early-restart rule was drafted and the patience rule stands on its own.
-    **[pending: the rate in the definitive runs]**
+    In the confirmatory runs the rate is zero: in every experiment whose test reading is
+    written up, no final run of any arm collapsed to an MCC of zero, stated explicitly for
+    the search-gain, routing-ablation and token-representation experiments (Sections 8.3.3,
+    8.4.1 and 8.4.2). The experiments still to be read will each report the same count.
+    **[pending: the remaining experiments, as their readings come in]**
     (B: degenerate fits)
 
 37. **Are the capsules larger than they need to be?**
