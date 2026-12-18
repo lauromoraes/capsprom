@@ -3205,21 +3205,46 @@
       "exit_code_path": "/mnt/data/dprom/positional_classical_features_pilot_v3/logs/exit_code",
       "host": "bioserver04",
       "job_id": "positional-classical-features-pilot-v3-grid",
-      "last_checked_at_utc": "2026-12-17T11:10:31Z",
+      "last_checked_at_utc": "2026-12-17T23:59:08Z",
       "launcher": "nohup_setsid",
       "log_path": "/mnt/data/dprom/positional_classical_features_pilot_v3/logs/grid.log (appended, never truncated)",
       "pid": 1372561,
       "started_at_utc": "2026-12-17T11:00:11Z",
-      "status": "running",
+      "status": "finished",
       "result_paths": [
         "/mnt/data/dprom/positional_classical_features_pilot_v3/outputs/grid/ledger.json",
         "/mnt/data/dprom/positional_classical_features_pilot_v3/mlflow.db",
         "/mnt/data/dprom/positional_classical_features_pilot_v3/logs/grid.log"
       ],
-      "notes": "R-1018. Positional-feature pilot, stage 3: the same 36 datasets x 2 conditions x 4 arms as stage 2, but 32 configurations x 5 inner folds, 46,080 fold fits in 9,216 trials, grid only, CPU only. No final fit, and no test partition copied to the host or read. Contract configs/positional_classical_features_pilot_v3.yaml (68864c4f...), whose own full_grid_enabled stays false; this release opens it. The contract widens only the search grid: two weaker logistic-regression penalties (1e-06, 1e-05) and two XGBoost cells (depth 8, 1000 trees), because stage 2 chose the grid corner in about half its fold selections. Code 48fb8ce5 as an LF git archive (1760eaf0...), built with core.autocrlf=false because the workstation checkout is CRLF; its runner and contract are byte-identical to a00a58b3, the commit two independent code reviews read, the three commits between them touching only the research log. The runner carries one change for this stage, in check_reference, so a grid wider than the G0 one can be read out at all; both reviews found the first version of it could pass having verified nothing, and it was hardened over (dataset, family) pairs (R-1013 to R-1016). Pre-flight with --max-fits 0 passed, exit 0: the hashes of all 144 training and fold-manifest files and the P4 fold separation of all 36 datasets. The 102 MB of training data were copied from the stage 2 run folder rather than linked, so this run does not depend on that folder surviving; the hashes are checked against the materialization records either way. The launcher passes --contract because the runner defaults it to the stage 1 contract. Window with ResourcesManager: 18 h, ceiling 20 h, nice 10, warn if the peak resident set passes 20 GB; she notes make check-remote from every session shares this host's 16 threads with the 8 of XGBoost, which lengthens wall time and is not a reason to pause. The 14 h estimate is a floor, not a centre. At 2026-12-17T11:10:31Z: 1,073 of 46,080 fits, 573 per cent CPU, 661 MB resident."
+      "notes": "R-1018. Positional-feature pilot, stage 3: the same 36 datasets x 2 conditions x 4 arms as stage 2, but 32 configurations x 5 inner folds, 46,080 fold fits in 9,216 trials, grid only, CPU only. No final fit, and no test partition copied to the host or read. Contract configs/positional_classical_features_pilot_v3.yaml (68864c4f...), whose own full_grid_enabled stays false; this release opens it. The contract widens only the search grid: two weaker logistic-regression penalties (1e-06, 1e-05) and two XGBoost cells (depth 8, 1000 trees), because stage 2 chose the grid corner in about half its fold selections. Code 48fb8ce5 as an LF git archive (1760eaf0...), built with core.autocrlf=false because the workstation checkout is CRLF; its runner and contract are byte-identical to a00a58b3, the commit two independent code reviews read, the three commits between them touching only the research log. The runner carries one change for this stage, in check_reference, so a grid wider than the G0 one can be read out at all; both reviews found the first version of it could pass having verified nothing, and it was hardened over (dataset, family) pairs (R-1013 to R-1016). Pre-flight with --max-fits 0 passed, exit 0: the hashes of all 144 training and fold-manifest files and the P4 fold separation of all 36 datasets. The 102 MB of training data were copied from the stage 2 run folder rather than linked, so this run does not depend on that folder surviving; the hashes are checked against the materialization records either way. The launcher passes --contract because the runner defaults it to the stage 1 contract. Window with ResourcesManager: 18 h, ceiling 20 h, nice 10, warn if the peak resident set passes 20 GB; she notes make check-remote from every session shares this host's 16 threads with the 8 of XGBoost, which lengthens wall time and is not a reason to pause. The 14 h estimate is a floor, not a centre. At 2026-12-17T11:10:31Z: 1,073 of 46,080 fits, 573 per cent CPU, 661 MB resident. Finished 2026-12-17T23:57:19Z, exit code 0, 46,080 of 46,080 fold fits in 9,216 trials, 12:57:08 wall clock, 438 per cent CPU, peak resident set 1,428,708 kB, run folder 415 MB, ledger.json 17,814,569 B, mlflow.db 143,872,000 B, no traceback in the log. The end was verified independently by MONITOR and by this session.",
+      "exit_code": 0,
+      "ended_at_utc": "2026-12-17T23:57:19Z"
+    },
+    {
+      "job_id": "g3-dimension-screening-v1-s1-probe",
+      "host": "bioserver03",
+      "status": "completed",
+      "started_at_utc": "2026-12-17T19:03:37Z",
+      "finished_at_utc": "2026-12-17T19:07:21Z",
+      "last_checked_at_utc": "2026-12-17T19:12:00Z",
+      "launcher": "nohup_setsid",
+      "pid": null,
+      "configuration": "configs/g3_dimension_screening_v1_release_v1.yaml",
+      "configuration_sha256": "ce9e5414cbdb2cf695ac586f6342fe8b383032e8f96a606975651363e187f597",
+      "command": "logs/probe.sh under setsid nohup: cd /mnt/nupeb/dprom/g3_dimension_screening_v1 && CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_dimension_screening.py run --config configs/g3_dimension_screening_v1.yaml --release configs/g3_dimension_screening_v1_release_v1.yaml --device cuda --limit 1",
+      "log_path": "/mnt/nupeb/dprom/g3_dimension_screening_v1/logs/probe.log",
+      "exit_code_path": "/mnt/nupeb/dprom/g3_dimension_screening_v1/logs/exit_code",
+      "exit_code": 0,
+      "result_paths": [
+        "/mnt/nupeb/dprom/g3_dimension_screening_v1/outputs/g3_dimension_screening_v1/plan_state.json"
+      ],
+      "checkpoint_paths": [
+        "/mnt/nupeb/dprom/g3_dimension_screening_v1/outputs/g3_dimension_screening_v1/units"
+      ],
+      "notes": "Timing probe of stage S1 (R-1033): the anchor equivalence job (passed, best epoch 8 and validation MCC 0.7738500967136875 exactly) and one unit (i4-o8, anabaena, five folds). 160 epochs in 224 s wall. 515 of 520 fold jobs still pending; the full run is not launched."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",
   "schema_version": 1,
-  "updated_at_utc": "2026-12-17T11:10:31Z"
+  "updated_at_utc": "2026-12-17T23:59:08Z"
 }
