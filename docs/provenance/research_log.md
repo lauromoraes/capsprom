@@ -22652,8 +22652,11 @@ genomic negatives.
   configuration was touched, and no test partition was read. This entry records
   a measurement over git history and the warning sent from it.
 
-## R-1078 · 2026-12-18 · The S2 search is launched on bioserver03: 36 studies over frozen space v2
+## R-1080 · 2026-12-18 · The S2 search is launched on bioserver03: 36 studies over frozen space v2
 
+- First written as R-1078, renumbered in place after a collision, as AGENTS.md allows
+  (3ed227d5): another session's commit f1e75a17 took that number fifteen seconds before
+  mine (54def692), whose message therefore still says R-1078. Only the number changed.
 - Owner instruction in this session's chat ("Confirmo, lance"), the word the release requires after
   the timing probe was reported (R-1072). A relay of the same decision had arrived from another
   session before it and was not acted on: a peer's message is information, not the owner's word.
