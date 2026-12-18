@@ -165,6 +165,22 @@ strong reference, with test MCCs of 0.777 and 0.734 on its own
 of 0.798 over the 30 datasets; the published single-capsule CapsProm and the
 physicochemical-property studies were not reproduced in this version.
 
+The departure of this thesis from the published single-capsule CapsProm of
+\citet{moraes2022capsprom} is its second class capsule, adopted so that the
+primary capsules could distribute their coupling between competing
+destinations and routing by agreement could operate at all
+(Section~\ref{sec:rw-capsprom}). The change did make the mechanism operate: in
+the final models the coupling coefficients leave the uniform value. What it
+did not do is make the mechanism matter. Replacing dynamic routing with
+uniform coupling moved the inner-fold MCC by a median of 0.0006 and the test
+MCC by $-0.0007$, with an interval that does not exclude zero on the positive
+side, so the predictions of the tuned CapsProm are what uniform coupling would
+have produced (Experiment~5). The second class capsule is therefore better
+read as an output structure, two capsules whose lengths are compared under a
+margin loss, than as the means to a routing effect. The published
+single-capsule model was not trained under this protocol, so this compares
+mechanisms and not the accuracy of the two architectures.
+
 \section{Threats to Validity}\label{sec:discussion-threats}
 
 The threats are grouped by the kind of validity they affect. The audits of the

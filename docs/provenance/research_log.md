@@ -22264,3 +22264,35 @@ held a model of its own.
   while the gate is closed and accept it with the gate flipped in a copy, and a second case holds
   the probe command to naming `--study`, `--dataset` and `--max-fits`. Full suite on bioserver04:
   1799 passed, 79 skipped.
+
+## R-1065 · 2026-12-18 · Thesis review finding R93: the two-class-capsule rationale meets Experiment 5
+
+Chapter 3 and chapter 6 both justify the central architectural departure from
+the published single-capsule CapsProm the same way: with two class capsules the
+primary capsules can distribute their coupling between competing destinations,
+"making routing-by-agreement operational". Experiment 5 then finds that
+replacing dynamic routing with uniform coupling changes nothing measurable at
+the output. No chapter put the two together, and the Comparison With Prior Work
+section of chapter 9 was a single paragraph that mentioned the published model
+only as not reproduced.
+
+- New second paragraph of \texttt{sec:discussion-prior-work}, 16 lines inserted
+  and none removed.
+- It separates the two readings the results chapter forces apart: the change did
+  make the mechanism operate, since the coupling coefficients of the final
+  models leave the uniform value, but it did not make the mechanism matter,
+  since the inner-fold median moved 0.0006 and the test median -0.0007 with an
+  interval that does not exclude zero on the positive side.
+- It concludes that the second class capsule reads better as an output
+  structure, two capsules whose lengths are compared under the margin loss,
+  than as the means to a routing effect, and closes with the limit that the
+  published model was not trained under this protocol, so the comparison is of
+  mechanism and not of accuracy.
+- No new number: every figure comes from the Experiment 5 subsection of chapter
+  8. No cross-reference to that subsection, which carries no label; the
+  paragraph cites "(Experiment 5)" as the rest of chapter 9 does.
+- Left out by scope: a cross-reference to the related-work comparison table of
+  chapter 3, and chapter 10, which also states conclusions about routing.
+- The thesis compiles with exit 0, no undefined reference or citation, no
+  multiply defined label, no overfull vbox, no float warning, and the single
+  pre-existing overfull hbox of 1.549 pt at lines 16-32 of main.
