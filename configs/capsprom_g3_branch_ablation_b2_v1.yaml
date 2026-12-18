@@ -1,0 +1,145 @@
+# Second-input ablation (E10, thesis Experiment 7), arm B2 at the 36 G3 refit v3 locks:
+# the B1 model with the vector rows permuted across records, so the branch keeps its capacity and loses its information; every lock axis is kept.
+# The model is trained exactly as the v3 lock (data, folds, seeds, epoch rule, final-fit strategy).
+# The reference is G3 refit v3 itself (configs/capsprom_g3_local_final_v3.yaml), not retrained.
+# Pilot P promoted A4 with A6 as its information control (R-239); pilot K put both on the lock of
+# three datasets and adopted neither (R-839). This contract is a descriptive ablation outside
+# every Holm family (M-16), drafted at the owner's request and not yet approved.
+contract:
+  name: capsprom-g3-branch-ablation-b2-v1
+  version: 0.1.0
+  status: drafted_awaiting_owner_approval
+  drafted_on: '2026-12-18'
+  research_log: R-226, R-239, R-839
+  experiment: E10 arm B2 (descriptive, outside every Holm family, M-16)
+  setting: local
+  group: G3 branch arm B2
+  executes: the stage-3 driver of configs/capsprom_g3_local_final_v3.yaml with the lock model replaced by capsprom_lock_branch_permuted
+  confirmatory_use_enabled: false
+  purpose: ablation at the lock; it selects nothing and changes no lock, contrast, or Holm family
+
+inherits:  # the v3 pins, so the locks, data and training are those of the G3 arm it is paired with
+  study_contract: configs/capsprom_g3_local_study_v1.yaml
+  study_contract_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  lock_record: manifests/provenance/capsprom_g3_local_study_v1_locks/locks.json
+  lock_record_sha256: 50df756e2e2883e51d610e0c4c1169bdcc48802d2f02160b35dd51801e07f3d2
+  frozen_space: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  g3_counterpart: configs/capsprom_g3_local_final_v3.yaml
+  g3_counterpart_sha256: 6fb83c4a81875afa6e4f04962e9bad84816aeac640ed4020cdae269d1bc78d4b
+
+changes_from_v1:  # as in v3; the branch below is added on top of the adjusted lock
+  vote_scaling: inverse_sqrt (F1, R-485); with the branch, F1 divides by the square root of the widened input count, as in pilot K
+  learning_rate: 2 x the lock's learning rate (F1-x2, R-538)
+  class_bias: learned (SB2, R-593)
+  unchanged: locks, every other hyperparameter, data, inner folds, seeds, epoch rule, maximum epochs, patience, final-fit strategy
+
+branch_arm:  # the K1 and K2 engine values of pilot K (R-839), not searched
+  model_name: capsprom_lock_branch_permuted
+  vector_hidden: 64
+  vector_capsules: 8
+  vector: the 66 values of the G0 blocks kmer_frequency_3 and gc_content_skew (capsprom.models.capsprom_variants.VECTOR_BLOCKS)
+  standardization:
+    inner_fit: mean and SD of the fold's training rows; a zero SD becomes 1
+    final_fit: mean and SD of all training rows of the dataset
+    test_strategy_a: the mean and SD of the final fit that is scored
+    test_sensitivity_c: each fold checkpoint with the mean and SD of its own fold's training rows
+  permutation: the vector rows of each set are permuted once, after standardization, with seed 1000 x seed + k; k is the fold (0 to 4) for the training and validation rows of an inner fit, 5 for the training rows of the final fit, and 6 for the records of a test panel, the same test permutation under strategy A and sensitivity C
+
+arms:
+  G3:
+    role: reference, G3 refit v3 (one-hot input only)
+    source: the returned v3 epoch plan, final fits and test reports; not retrained
+  B2:
+    role: information control for B1 (A6 of pilot P, K2 of pilot K)
+    effect: >-
+      the B1 model with the vector rows permuted across records, so the branch keeps its capacity and loses its information; every lock axis is kept.
+
+not_in_this_contract:
+  decision_level_fusion: >-
+    A5 of pilot P (fusion before a linear head) was not promoted, was below capsule-set fusion in
+    all three datasets (R-239), and has no model on the lock. The fusion-point half of E10 stays
+    answered by the preliminary study only, unless the owner asks for a lock model of A5.
+
+locks:
+  source: the 36 dataset entries of the lock record, the same entries v3 refits
+  changes_allowed: none
+
+data:
+  datasets: all 36 of the training contract, in its order (30 primary, 6 sensitivity reported apart)
+  inner_folds: [0, 1, 2, 3, 4]
+  training_rows: the materialized contract-v2 training file of each dataset, checked against the materialization record before the first fit
+  test_partitions_read: false
+
+epoch_selection:
+  seeds: [13, 29, 42, 71, 101, 137, 173, 211, 251, 293]  # the v3 run seeds, so G3 and B2 pair by seed
+  unit: one dataset, its B2 arm, one seed
+  fits: 5 inner folds through recon_global.ReconFit, as in v3
+  maximum_epochs: 50
+  patience: 15
+  rule: lower_median_fold_best_epoch of the five folds (rule A, as in v3)
+  checkpoints: each fold's best-MCC checkpoint is kept, for sensitivity C
+
+final_fits:
+  unit: one dataset, its B2 arm, one seed
+  strategy: A, primary; trained on all training rows for the selected epoch count, keeping the weights of the last epoch, as in v3
+  sensitivity_c: the mean positive score of the five fold checkpoints of the same seed, computed at test evaluation
+  validation_data: none
+
+plan:
+  inner_fits: 1800 (36 datasets x 10 seeds x 5 folds)
+  final_fits: 360 (36 datasets x 10 seeds)
+  total_fits: 2160
+  resume: a plan state rewritten atomically after each fit; a rerun skips completed fits
+  failure_rule: the driver stops at the first failed fit; an infrastructure failure may rerun the same fit with the reason logged (R-121)
+
+readout:
+  fixed_before_execution: true
+  comparisons:  # each paired by seed; B1 and B2 are sibling contracts
+    - B1 - G3 (does the second input change performance)
+    - B1 - B2 (does the second input carry information beyond the added capacity)
+    - B2 - G3 (what the added branch costs or gives with no information in it)
+  inner: descriptive per dataset (five-fold mean best validation MCC, median over seeds of the paired difference; degenerate-fit rate, best validation MCC below 0.05); it selects nothing
+  test: >-
+    Through its own test release: per dataset the median over seeds of the paired test MCC
+    difference (strategy A; C as sensitivity), the dependency cluster as the unit, with the
+    cluster-bootstrap 95% interval and sign counts, as in the confirmatory contrasts but
+    descriptive: no p-value enters a Holm family (M-16).
+  panels: >-
+    The source test panels, as in E8 and E9, and the genomic GC-matched panels, each under a test
+    release of its own. The second is required, not optional: the vector holds 3-mer frequencies
+    and GC content, and R-839 fixed that any further use of the K1 lead is read on GC-matched
+    negatives. The G3 side of the genomic reading is the returned report of
+    configs/capsprom_g3_local_final_v3_recon_test_release_v1.yaml.
+  bias_note: >-
+    The locks were searched with one-hot input alone and the branch widths are those of the
+    pilots, not searched, so every lock axis suits G3. Three of the 36 datasets (CDBProm
+    C. pneumoniae, CNNProm E. coli sigma70, iPro-MP 15 P. putida) were already read with this
+    branch on the inner folds in pilot K, where it lowered the first by 0.038 (R-839).
+
+implementation_pending:  # nothing below exists yet; no release can be drafted before it does
+  - capsprom.g3_final.training_adjust does not read branch_arm; that file is pinned by hash in the authorized release configs/g3_dimension_screening_v1_release_v1.yaml, so the change waits for that run or is cleared with its owner
+  - final fits refuse a model with an encoded input (capsprom.neural_training._require_one_hot_input); they need the vector standardized on all training rows
+  - test scoring has no vector path; it needs the standardization and permutation fixed in branch_arm
+  - tests for the three, and the K0-style equivalence check that the driver without the branch still reproduces a v3 fit
+
+cost_estimate:
+  gpu_hours: about 18 per arm on the bioserver03 GPU for epochs and final fits (the measured time of one E9 arm there, R-927), under 1 per test release; the vector is built on the CPU and is not in that figure
+
+execution:
+  host: fixed by the release, not here
+  output_root: outputs/capsprom_g3_branch_ablation_b2_v1
+  tracking_uri: sqlite:///outputs/capsprom_g3_branch_ablation_b2_v1/mlflow.db
+  policy: configs/capsprom_remote_usage_policy_v4.yaml
+  gpu_sharing: never with another run; the two arms run one after another (B1, B2)
+  returned_to_workstation: the plan state, the stage report, the per-fold state files and the MLflow store, checksum-verified; checkpoints and final models stay on the host
+
+execution_gates:
+  owner_contract_approval: false
+  epoch_selection_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false
