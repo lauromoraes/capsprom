@@ -90,3 +90,13 @@ execution_gates:
     assert "reason for succeeding the earlier version" in nodes[0]["gaps"]  # v2 without changes_from_v1
     assert by_type["contrast"]["attrs"]["inference"] == "descriptive"
     assert {e["role"] for e in edges if e["type"] == "compares"} == {"arm", "reference"}
+
+
+def test_status_is_read_from_any_block_and_its_absence_is_not_guessed():
+    nodes, _ = experiment_map.parse_config("pilot_x_v1", "pilot:\n  status: design_locked_execution_blocked\n")
+    assert nodes[0]["state"] == "design approved, execution blocked"
+    nodes, _ = experiment_map.parse_config("review_v1", "review:\n  status: reviewed\n")
+    assert nodes[0]["state"] == "status outside the listed states" and nodes[0]["state_raw"] == "reviewed"
+    nodes, _ = experiment_map.parse_config("acq_v1", "acquisition:\n  sources: []\n")
+    assert nodes[0]["state"] == "no status field" and "status" in nodes[0]["gaps"]
+    assert experiment_map.map_state("failed_blocked_by_design") == "stopped"

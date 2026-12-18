@@ -26,11 +26,11 @@ CONFIG_PATH = re.compile(r"configs/[\w.\-]+\.yaml")
 CORRECTS_BODY = re.compile(r"(?i)\b(?:corrects?|correction to)\b[^.\n]{0,40}?R-(\d+)")
 FAMILY = re.compile(r"_v\d+(_.*)?$")
 VERSION = re.compile(r"_v(\d+)")
-STATES = [  # (pattern on the raw status, state shown); first match wins, no match is "unmapped"
+STATES = [  # (pattern on the raw status, state shown); first match wins; see map_state for no match
     (r"^(stopped|failed|interrupted)", "stopped"),
     (r"draft", "draft"),
     (r"authorized|execution_enabled|resumed", "release authorized"),
-    (r"blocked|approved|locked|frozen", "design approved, execution blocked"),
+    (r"blocked|approved|locked|frozen|behind_bounded_release|release_pending", "design approved, execution blocked"),
     (r"^(completed|finished|closed)$", "completed"),
     (r"^running$", "running"),
 ]
@@ -40,7 +40,7 @@ def map_state(raw):
     for pattern, state in STATES:
         if raw and re.search(pattern, str(raw)):
             return state
-    return "unmapped"
+    return "status outside the listed states" if raw else "no status field"
 
 
 def family_of(stem):
@@ -93,8 +93,10 @@ def parse_config(stem, text):
     data = yaml.safe_load(text) or {}
     release = "_release_v" in stem
     me = "cfg:" + stem
-    head = next((data[k] for k in ("release", "contract", "protocol", "study", "audit", "manifest", "build", "policy")
-                 if isinstance(data.get(k), dict)), {})
+    # the block that carries the status: the usual ones first, then any top-level block with one
+    blocks = [data[k] for k in ("release", "contract", "protocol", "study", "audit", "manifest", "build", "policy")
+              if isinstance(data.get(k), dict)] + [v for v in data.values() if isinstance(v, dict)]
+    head = next((b for b in blocks if isinstance(b.get("status"), str)), blocks[0] if blocks else {})
     raw = head.get("status")
     gates = {key: child for _, _, key, child in walk(data) if key.endswith("_enabled") and isinstance(child, bool)}
     logs = [f"R-{n}" for n in R_REF.findall(str(head.get("research_log", "")))]
@@ -286,6 +288,10 @@ def build(repo):
     configs = {p.stem: p for p in sorted((repo / "configs").glob("*.yaml"))}
     for stem, path in configs.items():
         add(*parse_config(stem, path.read_text(encoding="utf-8")))
+        declared = re.search(r"^\s*(?:state_path|state_file):\s*['\"]?([^\s'\"#]+)", path.read_text(encoding="utf-8"), re.M)
+        if declared:  # the project rule: a YAML is an immutable contract once its state file exists
+            nodes["cfg:" + stem]["attrs"]["state_file"] = declared.group(1)
+            nodes["cfg:" + stem]["attrs"]["state_file_present"] = (repo / declared.group(1)).exists()
     registry = repo / "manifests/remote_jobs.json"
     if registry.exists():
         add(*parse_jobs(json.loads(registry.read_text(encoding="utf-8")), configs))
