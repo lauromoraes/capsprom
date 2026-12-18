@@ -22593,3 +22593,61 @@ genomic negatives.
   of 52.764 pt in the traceability appendix, from the row added by another
   session in R-1073, whose second file name does not fit the column. Reported,
   not touched.
+
+## R-1077 · 2026-12-18 · The research log's own write history, measured: no commit lost content, and what the measurement cannot see
+
+- **Request (project owner, 2026-12-18).** After the append-only rule reached
+  `AGENTS.md` (36be204e), check whether this session's entries comply, then the
+  other sessions', then the two commits that deleted the most lines, then warn
+  the sessions, then record what was measured.
+- **Method.** For every commit touching `docs/provenance/research_log.md`, the
+  start of each diff hunk is compared with the file's line count in the parent
+  commit: a pure append is one hunk that deletes nothing and starts at the
+  parent's last line. Counting deleted lines with `--numstat` does not answer
+  this, because an insertion in the middle that deletes nothing is
+  indistinguishable from an append by that count, and `2316cb6a` is exactly
+  that case. Cross-check: the insertions and deletions of all 841 commits sum
+  to 21,814 lines, the file's own length, so no hunk was misparsed.
+- **The whole history.** 841 commits have touched the log; 106 rewrote entries
+  that already existed and 42 deleted lines. The two largest deletions lost
+  nothing. `15dd311f` (2026-12-07, 510 lines) sorted a block of 39 entries into
+  numeric order and returned every line. `eb2a88e8` (2026-12-04, 180 lines)
+  renumbered R-578 to R-579 and reworded two bullets; all three lines that do
+  not reappear are accounted for, including a defect note that became
+  "fixed in R-586", and R-565 is indeed single in the file today. Checked by
+  taking every deleted line and searching for its exact text in the file as
+  that commit left it.
+- **Since the rule.** 40 commits, 38 of them pure appends. The two that wrote
+  in the middle are `9f43b1e8`, renumbering its own header after an R-number
+  collision, which 3ed227d5 has since allowed, and `2316cb6a`, inserting a
+  bullet into its own committed entry with `head -n -1 > tmp; cat >> tmp;
+  mv tmp`, a whole-file write from a copy. Neither lost content.
+- **What none of this measures.** The failure the rule exists for leaves no
+  trace. The entry erased on 2026-12-17 (R-1031) had never been committed, so
+  it is in neither `--numstat`, nor hunk position, nor anywhere in git. These
+  counts show that the committed history is intact, and nothing more: the
+  protection is the write method, not the measurement (Explanability session).
+- **Entries out of numeric order are evidence of correct appending.** 15 pairs
+  sit out of order (R-368 after R-369, R-534 after R-543, R-825 after R-828 and
+  others), because the session that drew the lower number committed later.
+  Sorting the file into numeric order is what rewrites it wholesale, and is
+  what `15dd311f` did.
+- **A verification that was not verifying.** `grep '^-[^-]'` over a diff does
+  not match a deleted line whose text begins with `-`, and the log's bullets
+  do, so the filter was blind to the file's most common line. Three sessions
+  used it today, this one twice. The filter that catches every deleted line is
+  `grep '^-' | grep -v '^--- '`.
+- **A commit message keeps a collided R-number after the file is corrected.**
+  `663f51c9` is titled "(R-1058)", but the R-1058 of the file is the entry that
+  `c7c4a236` created six seconds earlier: renumbering moved the entry, not the
+  message. Of two commits naming one number, the wrong one is the one that did
+  not bring the entry.
+- **Warning sent.** The measurement and three write methods, ranked, went to
+  the 23 interactive sessions, with two corrections of this session's own: the
+  count had been taken before today's push of 21 commits, and one of the two
+  examples of a stale pointer, `2316cb6a` with `50216897`, was not one, since
+  one created R-1061 and the other added a bullet to it. The MONITOR session
+  disputed that correction and withdrew it after reading the file.
+- **State.** Nothing ran. No gate, contract, lock, dataset, split or
+  configuration was touched, and no test partition was read. This entry records
+  a measurement over git history and the warning sent from it.
