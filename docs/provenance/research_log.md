@@ -21939,3 +21939,31 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Returned.** `outputs/remote_snapshots/g3_dimension_screening_v1/` holds plan_state.json, decide.json, mlflow.db, run.log and run_exit_code, all five checksum-verified against the host. Checkpoints (6.1 GB) stay on bioserver03.
 - **Monitoring failure, recorded for the method.** The monitoring session's watch stopped writing at 01:12:36Z and never fired; it detected the end at 11:06:24Z, 7 h 27 min late, because the workstation was suspended and neither the loop nor the scheduled round survives that. The run itself was unaffected (it ran detached under setsid), and the end was verified here independently. No watchdog this project has survives a suspended workstation; that is still open.
 - **State.** No gate opened beyond the one authorized in R-1033; no contract, dataset or split changed.
+
+## R-1046 · 2026-12-18 · Descriptive calibration reading of the test predictions (raw scores, five models)
+
+- **Origin.** The thesis review session (EDA) found that chapter 7, the evaluation-flow figure and the list of acronyms declare a calibration family that chapter 8 does not report (its finding R89); `configs/evaluation_protocol_v6.yaml` fixes the Brier score, the binary log-loss, the expected calibration error with ten equal-frequency bins, the methods raw, sigmoid and isotonic, and a reliability diagram.
+- **Authorization (project owner, in this session's chat, 2026-12-18, "Autorizo a leitura").** A descriptive reading of the test predictions already returned, on bioserver04, in the raw condition only, with the ten bins stored. Two earlier approvals relayed by other sessions were not taken as authorization. The owner's "Sim, grave" on storing the bins was said in the review session's chat and is recorded here as reported by it.
+- **Scope fixed before any number was seen.** Strategy A; the five models of the earlier descriptive table (`outputs/descriptive_test_metrics_v1.json`); the median over seeds per dataset, then over the 30 primary datasets, the 6 sensitivity datasets apart; bins from the same split the ECE uses (`numpy.array_split` over the sorted scores), stored per seed. No p-value, outside every Holm family, nothing selected, no model retrained, no partition read beyond the returned prediction files.
+- **No calibrator exists.** A text search of `src/` and `scripts/` finds no fitted sigmoid or isotonic calibrator, so only the raw condition is reportable; the other two are not executed, and the model-construction figure that names an out-of-fold calibrator describes something that was not done. This is a search, not a reading of every runner.
+- **Script.** `scripts/read_test_calibration.py` (`9943147e1e90628930546dfe4572b86d773c904c7732f48baa1830daea48fd32`), using `capsprom.evaluation.expected_calibration_error` and the scikit-learn Brier score and log-loss that `calculate_metrics` calls. Two checks are built in: the ECE rebuilt from the stored bins equals the function's value in every file, and the seed-median MCC of every model and primary dataset must equal the earlier table's.
+- **What the second check caught.** The first complete run stopped on two cases, CNNProm on its own *E. coli* sigma70 and *B. subtilis* datasets (0.044 and 0.033 below the table). The earlier table takes those two datasets from the published-settings arms and the other 34 from the usual-settings arm; the predictions were replaced accordingly and the run repeated. The reading therefore sits on the same predictions as that table: largest MCC difference 0.0 over 150 model-dataset pairs.
+- **Run.** bioserver04, `/mnt/data/dprom/calibration_reading_v1`, code from HEAD `01c7e92f` plus the script, 2026-12-18T12:41:39Z to 12:41:54Z (15 s), exit 0. Inputs: 1,476 prediction files copied from the workstation snapshots (`inputs.sha256` `1be9b38c…`). Output `calibration_reading_v1.json` `453230b891f2eb203742215e8aa1aea67f695a4582017f0c8901b9f15d8cbedf`, same hash on the returned copy in `outputs/remote_snapshots/calibration_reading_v1/` (git-ignored), so two copies exist.
+- **Result, primary datasets: median over the 30 datasets of the seed median [smallest, largest dataset].**
+
+| Model | Brier score | Log-loss | ECE |
+| --- | --- | --- | --- |
+| Tuned CapsProm | 0.0705 [0.0388, 0.1872] | 0.2597 [0.1642, 0.5588] | 0.0794 [0.0584, 0.1319] |
+| Matched CNN | 0.0731 [0.0374, 0.1861] | 0.2756 [0.1477, 0.5563] | 0.0456 [0.0191, 0.0975] |
+| CNNProm | 0.0786 [0.0424, 0.1888] | 0.3553 [0.1587, 0.5622] | 0.0517 [0.0155, 0.1169] |
+| Logistic regression | 0.1762 [0.0826, 0.2417] | 0.5332 [0.2796, 0.6906] | 0.1311 [0.0254, 0.3195] |
+| XGBoost | 0.1671 [0.0722, 0.2157] | 0.5150 [0.2444, 0.6261] | 0.0381 [0.0212, 0.1164] |
+
+- **Sensitivity datasets (6), same order of models.** Brier 0.0636, 0.0697, 0.0714, 0.2168, 0.1981; log-loss 0.2430, 0.2633, 0.2907, 0.6226, 0.5783; ECE 0.0740, 0.0340, 0.0356, 0.1407, 0.0383.
+- **Seeds.** Ten per dataset for every model except logistic regression, which has one, as in the earlier table.
+- **Limits the text must carry.**
+  - The CapsProm score is the relative length of the promoter capsule, trained with a margin loss; the CNN scores are a softmax trained with cross-entropy. In the raw condition these metrics describe the score each model emits, not the quality of the model. The tuned CapsProm has the lowest median Brier score and log-loss and the highest ECE of the three neural models; no cause is tested here.
+  - The log-loss depends on a numerical cut: scikit-learn clips a score of exactly 0 or 1 to the float64 epsilon. Such scores are 4,275 of 717,050 for CNNProm, 1,181 for the matched CNN, and none for the tuned CapsProm or the classical models.
+  - These are medians over datasets of unpaired values; no difference between models was computed, and none has an interval.
+- **Not done.** No reliability diagram was drawn; the bins are stored (ten per seed: count, mean score, fraction of positives) so it can be drawn without reading a prediction again, and whether it enters the thesis is the owner's decision. The genomic GC-matched panels were not read. Sensitivity C was not read.
+- **State.** No contract, release, lock, threshold or model choice changed. The thesis text of chapter 8 is the review session's to write from this entry.
