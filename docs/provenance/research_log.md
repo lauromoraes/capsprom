@@ -22051,3 +22051,31 @@ them.
 - **Effect on R-1051.** None on the script that entry commits, on the atlas, or on the validation it reports: the suite recorded there (1,777 passed, 79 skipped) ran on bioserver04 from WSL and is unaffected. Only the side finding is withdrawn.
 - **What the episode does show.** From Git Bash on the workstation, `bioserver04` does not resolve and the local fallback cannot start, because `make` is not on that shell's PATH; `make check-remote` must be called from WSL, as docs/development_environment.md already assumes. No change was made to any script.
 - **Owner.** The fix the owner approved ("Corrigir") rested on this wrong finding; no code was changed, and this entry is the correction.
+
+## R-1053 · 2026-12-18 · Thesis review finding R76: the attention-pooling CapsProm gets its own subsection
+
+A single 44-line paragraph of the self-attention routing subsection of chapter 6
+did four jobs: it defined a model variant, described a capsule-dimension search,
+gave its result, and then described a different study, a grid over the same two
+dimensions in the tuned CapsProm with dynamic routing. The length was the
+symptom; the subsection title named a routing algorithm while two thirds of it
+held a model of its own.
+
+- New subsection \texttt{sec:models-attention-pooling}, Attention-Pooling
+  CapsProm, holding the definition of the variant in one paragraph and the
+  dimension search in another, with the three figures of the study.
+- The grid on the tuned CapsProm with dynamic routing moved to the end of
+  \texttt{sec:models-tuned-global}, the subsection that defines that model.
+- Two linking phrases rewritten because the moved paragraph now precedes the
+  study it referred to: "A grid over the same two dimensions ... gave the same
+  picture" became an opening that stands on its own, and "these grids" became
+  "this grid". No number was touched.
+- The reference of the SparseCapsProm subsection, which already called the model
+  the attention-pooling CapsProm, now points at the new label instead of the
+  routing subsection.
+- One word beyond the approved outline: "A third preliminary study" became "A
+  preliminary study", because the ordinal counted from the previous subsection
+  and the SparseCapsProm reference now enters this one directly.
+- Diff of 20 insertions and 14 deletions. The thesis compiles with no undefined
+  reference and the same two warnings as before: the pre-existing overfull hbox
+  of 1.549 pt and the float warning recorded as review finding R91.

@@ -167,6 +167,18 @@ Chapter~\ref{chap:experimental-protocol}.
 Figure~\ref{fig:capsprom-tuned-architecture} shows the tuned CapsProm as
 trained, with the axes of its search next to the reference architecture.
 
+A preliminary study asked how small the primary and class capsules of the tuned
+CapsProm can be. A grid over those two dimensions, on the inner folds of six
+datasets, found room to shrink them: every dataset had a region of cells within
+0.01 of the tuned dimensions, each holding
+cells with primary capsules of dimension 4 or 6, with 28\% to 42\% of the
+parameters at its smallest and no more failed fits than at the tuned
+dimensions. Class capsules of dimension 4 fell more than 0.01 below the tuned
+cell in some cells, on \textit{C.~pneumoniae} and on the three datasets added
+for this grid, but never on \textit{E.~coli} or \textit{P.~putida}, so the
+smaller dimension that holds is that of the primary capsules. No configuration
+was changed from this grid, and no test partition was read.
+
 \input{figures/capsprom_tuned_architecture}
 
 \subsection{Uniform Routing}\label{sec:models-uniform-routing}
@@ -192,7 +204,9 @@ weights were later found not to depend on the input
 content. These studies are exploratory and are listed in
 Appendix~\ref{app:traceability}.
 
-A third preliminary study asked how small the capsules of the attention-pooling
+\subsection{Attention-Pooling CapsProm}\label{sec:models-attention-pooling}
+
+A preliminary study asked how small the capsules of the attention-pooling
 CapsProm can be. This variant keeps the stem of the tuned CapsProm, forms the
 primary capsules with a depthwise-separable convolution, and replaces dynamic
 routing with one pass of attention pooling, followed by a learned gain per
@@ -203,8 +217,9 @@ weights $a_{ji}$ are a softmax over the primary capsules $i$ of the dot product 
 each vote with the mean vote of class $j$, divided by $\sqrt{d_{\mathrm{out}}}$ for
 class capsules of dimension $d_{\mathrm{out}}$, plus a learned bias for each
 primary capsule; the class gain multiplies $\mathbf{s}_j$ before the squash
-(Figure~\ref{fig:attention-pooling-architecture}(A)). Its
-configuration was searched on the inner folds of the same three datasets with the
+(Figure~\ref{fig:attention-pooling-architecture}(A)).
+
+Its configuration was searched on the inner folds of the same three datasets with the
 search and choice rule of the tuned CapsProm
 (Table~\ref{tab:protocol-training-recipe}), first with the capsule dimensions of
 the tuned CapsProm (primary capsules of dimension 8 to 11, class capsules of
@@ -226,16 +241,7 @@ on the same folds, by 0.014 to 0.036 in median MCC, so the study shows that
 the capsules of this variant can be made smaller, not that a smaller model
 matches the tuned CapsProm. The two dimensions and their ranges were chosen
 after a preliminary grid on the same three datasets, and no test partition was
-read. A grid over the same two dimensions in the tuned CapsProm with dynamic
-routing, on the inner folds of six datasets, gave the same picture: every
-dataset had a region of cells within 0.01 of the tuned dimensions, each holding
-cells with primary capsules of dimension 4 or 6, with 28\% to 42\% of the
-parameters at its smallest and no more failed fits than at the tuned
-dimensions. Class capsules of dimension 4 fell more than 0.01 below the tuned
-cell in some cells, on \textit{C.~pneumoniae} and on the three datasets added
-for this grid, but never on \textit{E.~coli} or \textit{P.~putida}, so the
-smaller dimension that holds is that of the primary capsules. No configuration
-was changed from these grids.
+read.
 
 \input{figures/attention_pooling_architecture}
 \input{figures/capsule_dimension_search_heatmap}
@@ -294,7 +300,7 @@ exactly zero weight, in place of the coupling coefficients of dynamic routing.
 Second, the vote transformation is shared across sequence positions, as in a
 convolution, rather than learned separately for each primary capsule. Its
 starting point is the attention-pooling CapsProm of
-Section~\ref{sec:models-self-attention-routing}.
+Section~\ref{sec:models-attention-pooling}.
 Figure~\ref{fig:sparsecapsprom-architecture} shows both changes and the search
 space.
 
