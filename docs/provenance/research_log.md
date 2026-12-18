@@ -22095,6 +22095,8 @@ held a model of its own.
 
 ## R-1055 · 2026-12-18 · Owner decision on E2's rider: E8 and E9 stay reported at the v1 locks
 
+- First written as R-1049; the header was renumbered in place because another session had taken
+  that number, as AGENTS.md allows (3ed227d5). Only the number changed.
 - **Decision (project owner, 2026-12-18, "Manter nos locks v1").** The rider of E2 (R-1007), which the proposal left open and declared due before S2 is contracted: the routing ablation (E8, R-864) and the token-representation ablation (E9, R-867, R-960) **stay reported at the v1 locks, with the difference stated in the text**. They are not rerun at the locks S2 may produce. Recorded in `specs/g3_dimension_search_proposal.md` (E2) and in `cascade.decision` of `configs/capsprom_g3_local_study_v2.yaml`; the blocking item left `pending` in that contract.
 - **What it costs and what it saves.** It saves the rerun nobody budgeted — at the v1 lock sizes those two ablations are the expensive part of the cascade of section 5. It costs honesty in the text: two readings of the thesis will sit at a configuration that is no longer the selected one, and the reader has to be told.
 - **The obligation it creates, named where it falls.** If study v2 produces locks that differ from the v1 locks on the datasets those ablations use, the thesis must say so in **Experiment 5 (routing ablation)** and **Experiment 6 (token representation)** of the results chapter — the thesis numbering of E8 and E9, per the traceability appendix — and in the methods chapter where the locks are stated. The sentence cannot be written before the new locks exist; it belongs to the readout of study v2, not to its execution. Nothing in the thesis changed today.
