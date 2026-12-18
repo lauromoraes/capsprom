@@ -572,15 +572,22 @@ criterion the two forms of routing are equivalent. The reading is a strong one,
 because the hyperparameters were tuned with dynamic routing and the uniform arm
 inherits them without tuning of its own.
 
-A diagnostic of the routing coefficients explains the result. Over the 300
-trained models of the primary datasets, the median mean distance of a coupling
+A diagnostic of the routing coefficients was run on the models of the tuning
+stage, before the training changes that produced the final models. Over the 300
+such models of the primary datasets, the median mean distance of a coupling
 coefficient from the uniform value of 1/2 was 0.0037, no coefficient moved more
 than 0.1 from it, and the class capsules computed with dynamic and with uniform
-coupling under the same weights had a median cosine similarity of 0.99998. The
-votes of the primary capsules are small, so the agreement step of routing has
-little to amplify, and the routing of the tuned models stays close to uniform.
-Dynamic routing, the mechanism that distinguishes capsule networks, is thus
-present but inactive in these models.
+coupling under the same weights had a median cosine similarity of 0.99998. In
+those models the votes of the primary capsules were small, so the agreement step
+of routing had little to amplify, and the routing stayed close to uniform. The
+final models add stem normalization and a learned class bias, which this
+diagnostic predates, and a preliminary measurement of them finds coefficients
+that leave 1/2 by more than an order of magnitude further while the decisions of
+the two forms of routing still agree on more than 99\% of the inputs. The
+equivalence of the two forms therefore rests on the ablation itself, not on the
+coefficients being inert: dynamic routing, the mechanism that distinguishes
+capsule networks, operates in these models, and what it produces at the output
+is indistinguishable from uniform coupling.
 
 The test reading confirms this on the final models. The uniform arm was
 retrained exactly as the final tuned CapsProm of each dataset, with the same
