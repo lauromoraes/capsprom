@@ -11,7 +11,9 @@ those experiments read. A configuration family is the common prefix of a version
 configuration file in the repository directory \texttt{configs/}; the exact
 version, its SHA-256 hash, the code commit, and the tracking run identifiers of
 the reported runs are recorded in the final columns once those runs complete.
-The repository glossary (\texttt{docs/glossary.md}) defines every internal code.
+The repository glossary (\texttt{docs/glossary.md}) defines every internal
+code. Codes of the form F-nnn name entries of the findings register
+(\texttt{docs/provenance/findings\_register.md}).
 
 \begingroup
 \footnotesize
@@ -53,6 +55,12 @@ No. & Experiment & Code & Configuration family & Record \\
 -- & Negative-control reading on genomic negatives & -- & \texttt{recon\_panel\_reading} & Table~\ref{tab:appendix-traceability-records} \\
 -- & Coding-fraction reference & -- & \texttt{coding\_reference} & Table~\ref{tab:appendix-traceability-records} \\
 -- & Composition and reading-frame check on validation folds & -- & no configuration; exploratory script & R-945 \\
+-- & Score levels and threshold placement of the three neural models & -- & no configuration; exploratory script & R-863 \\
+-- & Calibration of the raw test scores & -- & no configuration; exploratory script & R-1046, R-1047 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Diagnoses and audits cited in the discussion}}\\
+-- & Confident-learning label diagnosis on iPro-MP training partitions & -- & no configuration; exploratory script, not committed & R-454, R-712 \\
+-- & Overlap of the test partitions with the released iPro-MP training split & -- & \texttt{ipro\_mp\_external\_resource\_audit} & R-160, F-185 \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{Preliminary studies}}\\
 -- & \textit{E.~coli} pilot study of the initial hypotheses & E0 & \texttt{cnnprom\_ecoli\_pilot\_*} & R-085 to R-099; no readout \\

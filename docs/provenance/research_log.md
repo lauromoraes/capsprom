@@ -22310,3 +22310,111 @@ only as not reproduced.
   stays `draft_pending_owner_authorization` with `search_enabled: false`, and `check_release`
   still refuses it. Nothing has been prepared on the host: no run folder, no code archive, no
   registry entry.
+
+## R-1067 · 2026-12-18 · Recon-panel reading rescored under two prevalence corrections (descriptive)
+
+- **Why.** R-577 (2026-12-04) fixed the readout of a panel comparison as ΔAUROC and ΔMCC at
+  prevalence 0.5, and states that raw MCC "is never compared across panels, because `recon` is
+  1:1 and `orig` is not (R-185)". The reading of R-856, R-860 and R-861 compared raw MCC across
+  the two panels, and `docs/thesis/chapters/08_results.tex` carries those numbers. This entry
+  records a descriptive rescoring that applies the R-577 rule to the reading that already ran.
+- **Class ratios, measured** (`outputs/eda/intra_strict_feature_exploration/dataset_summary.csv`).
+  The source panels are not one ratio: CDBProm is near 1:1 (positive fraction 0.48 to 0.50),
+  GraphPro runs 0.32 to 0.57, and CNNProm runs 0.22 to 0.42, with CNNProm *E. coli* at 839
+  positives to 3000 negatives (1:3.58). The `recon` panels are exactly 1:1 (protocol v2 section
+  3.1, one control per positive), confirmed on the built CNNProm *E. coli* panel (1678 records
+  over 839 positives). `panel_pair` cuts the `orig` positives to the `recon` positives and keeps
+  every `orig` negative, so the drop was read across a change in prevalence on every dataset
+  whose source ratio is not 1:1. The same range, 0.219 to 0.501 with median 0.333, was measured
+  independently for a thesis caption in R-1038.
+- **Code** (`src/capsprom/recon_test.py`, `scripts/read_recon_panels.py`; already in the tree,
+  swept into commit d306fae6 with unrelated files and until now carrying no entry).
+  `panel_pair` and `readout` gained two options, both off by default, so R-860 and R-861
+  reproduce unchanged; the report records which was used.
+  - `match_prevalence`: the `orig` negatives carry the weight that puts the `orig` panel at the
+    `recon` panel's measured class ratio. This is the expectation of subsampling to 1:1, without
+    a seed and without discarding rows. It is the MCC of the expected confusion matrix, not the
+    mean MCC over subsamples; the two differ by Jensen.
+  - `recalibrate_threshold`: each panel is scored at the prior-shift threshold
+    `r/(1+r)`, `r = p0(1-p)/(p(1-p0))`, with `p0` the uncut `orig` panel's positive fraction (the
+    ratio the models were fitted at; train and test fractions agree to four decimals) and `p` the
+    scored panel's. On a 1:1 panel this reduces to `p0`. The shift uses the two panels' class
+    ratios only, never a score, so nothing is selected from the test. The stored `y_pred` is
+    `y_score > 0.5` exactly in all four models, checked on sampled files; the final models train
+    with `negative_class_weight = 1.0`, so the fitted prior is the raw ratio.
+- **Readout.** Median over the 24 primary clusters of the MCC drop, the four readings:
+
+  | Model | base (R-860/861) | prevalence matched | threshold recalibrated | both |
+  | --- | --- | --- | --- | --- |
+  | G3 refit v3 | 0.0538 | 0.0530 | 0.0845 | 0.0795 |
+  | G2a | 0.0428 | 0.0363 | 0.0631 | 0.0485 |
+  | G1 (CNNProm) | 0.0500 | 0.0435 | 0.0618 | 0.0486 |
+  | G0 best member | 0.2266 | 0.2323 | 0.2483 | 0.2598 |
+
+- **Controls.** The base column reproduces R-860 and R-861 on all four models (0.054, 0.043,
+  0.050, 0.227 as logged). AUROC is identical across the four readings for every model, range
+  0.00e+00, as it must be: it is neither weighted nor thresholded.
+- **Reading 1: the prevalence confound is real and small.** Matching shrinks the three neural
+  drops by 0.001 to 0.007 and grows the floor's by 0.006, so the distance between them widens
+  slightly. 20 of the 30 primary datasets move less than 0.005. The movers are iPro-MP, which is
+  2:1 by construction (iPro-MP 14 0.104 to 0.070, iPro-MP 03 0.045 to 0.018). CNNProm *E. coli*,
+  the most imbalanced dataset and the largest drop, does not move (0.332 to 0.338): its drop is
+  not a prevalence artifact.
+- **Reading 2: the drop is not a threshold artifact either.** Recalibration enlarges every drop.
+  The premise holds — the scores are calibrated in the mean (CNNProm *E. coli*: base rate 0.219,
+  mean score 0.230 for G3, 0.228 for G1, 0.298 for G0; CDBProm *Anabaena*: 0.500 against 0.503) —
+  but the distributions are sharp (G3 negatives median 0.053, positives 0.727; G1 at 0.000 and
+  1.000), so moving the threshold from 0.5 toward `p0` crosses a region holding more negative
+  tail than borderline positives. On the `recon` panels the recalibrated threshold is `p0`:
+  0.219 for CNNProm *E. coli*, 0.273 for CNNProm *B. subtilis*, 0.322 and 0.330 for iPro-MP 03
+  and 10, and 0.501 for the CDBProm datasets; only 10 of 36 sit within 0.01 of 0.5. Correcting
+  the threshold in the theoretically right direction makes the drop larger, not smaller.
+- **What stands.** The ordering and the conclusion of R-860 and R-861 hold under all four
+  readings: the three positional neural models lose 0.036 to 0.085 MCC, the classical floor 0.227
+  to 0.260, a factor of three to six in every reading.
+- **Not done.** No model, threshold, epoch, feature or lock is selected from any of these
+  numbers, and no test partition was read beyond the returned row predictions of R-857, R-860 and
+  R-861. The MCC-maximizing threshold was deliberately not sought on either panel: that would
+  read the test. The thesis is unchanged; whether table and text in chapter 8 move to the
+  prevalence-matched column is an open owner decision.
+- **Artifacts.** `outputs/recon_panel_reading_v1/report_prevalence_base.json`,
+  `report_prevalence_matched.json`, `report_threshold_recalibrated.json` and
+  `report_prevalence_and_threshold.json`; not committed, as generated reports.
+- **Check.** `make check-remote` on bioserver04: 1799 passed, 79 skipped, exit 0.
+
+## R-1068 · 2026-12-18 · Thesis review finding R92: the descriptive readings enter the traceability appendix
+
+Chapter 9 carried four empirical readings whose numbers appear nowhere else in
+the thesis: the score levels and threshold placement of the three neural
+models, the composition and reading-frame check on the validation folds, the
+confident-learning label diagnosis on seven iPro-MP datasets, and the share of
+the test records that are records of the released iPro-MP training split. The
+review session first recorded this as four numbers without a source. That was
+wrong and the entry corrects it: all four are recorded in the repository, and
+the composition check was already in the traceability appendix. What was
+missing is narrower. The appendix that the thesis calls the only place where
+the two vocabularies meet listed none of the other three, nor the calibration
+reading added to chapter 8 earlier today in R-1046.
+
+- Appendix: two rows in the descriptive-readings block, for the threshold
+  placement (R-863) and the calibration of the raw test scores (R-1046,
+  R-1047); a new block, Diagnoses and audits cited in the discussion, for the
+  confident-learning diagnosis (R-454, R-712) and the overlap audit of the
+  released iPro-MP training split (\texttt{ipro\_mp\_external\_resource\_audit},
+  R-160, F-185); and one sentence of the opening paragraph explaining the F-nnn
+  codes of the findings register. Nine lines inserted, one replaced.
+- The confident-learning row says "exploratory script, not committed", which is
+  what R-454 records: that script stayed in a local scratchpad, so its
+  percentages have a record but are not reproducible from the repository.
+- Chapter 8: a descriptive paragraph in the other-metrics section with the
+  score levels and the best thresholds, placed after the sentence that already
+  said the MCC advantage comes from where the scores fall relative to 0.5.
+  Thirteen lines, no table. Every figure is from R-863.
+- Chapter 9: the same numbers removed from the interpretation, which now cites
+  the chapter 8 section and keeps the reading and the sentence on calibration.
+  Eight lines for fourteen.
+- No number changed anywhere; the readings themselves were not rerun.
+- The thesis compiles with exit 0, no undefined reference or citation, no
+  multiply defined label, no overfull vbox, no float warning, and the single
+  pre-existing overfull hbox of 1.549 pt at lines 16-32 of main. The underfull
+  hbox count goes from 21 to 22, the new one inside the appendix longtable.
