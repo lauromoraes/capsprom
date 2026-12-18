@@ -21996,3 +21996,39 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Verification.** Both PDFs regenerated at their declared sizes, unchanged: 425.04 x 400.08 pt (construction) and 425.04 x 241.92 pt (evaluation). Both rendered at 200 dpi and inspected; the first metrics box touched both borders and was redrawn over two italic lines. `latexmk -pdf main.tex` exits 0, and the only "Float too large" warning is the pre-existing 27.09396 pt one of `figures/class_capsule_orientation` (chapter 9, commit `ea213985`, R-1030), which these two figures do not cause.
 - **Not claimable.** `make lint` runs ruff over `src tests scripts` only, so `docs/thesis/figures/` is not linted by the project and no lint result is reported for these two files; an earlier message of mine to the review session claimed ruff was clean here, and was corrected to it in writing.
 - **State.** No contract, release, lock, threshold or model choice changed, and no test partition was read. Any text change to chapters 7 and 8 from these two findings belongs to the review session.
+
+## R-1050 · 2026-12-18 · Thesis review finding R89: the calibration family is reported in chapter 8
+
+The protocol declares a calibration outcome family (Brier score, binary
+log-loss, expected calibration error over ten equal-frequency bins, reliability
+diagrams) and chapter 8 reported none of it. The reading of R-1046 supplied the
+numbers for the raw scores; this entry records the chapter text written from
+them.
+
+- New subsection \texttt{sec:results-calibration} at the end of the descriptive
+  metrics section of chapter 8, with a five-model table of the medians over the
+  30 primary datasets (strategy A, median over seeds): tuned CapsProm 0.070 /
+  0.260 / 0.079, matched CNN 0.073 / 0.276 / 0.046, CNNProm 0.079 / 0.355 /
+  0.052, logistic regression 0.176 / 0.533 / 0.131, XGBoost 0.167 / 0.515 /
+  0.038.
+- The text reports the per-dataset counts beside the medians, in the style the
+  section already uses for AUROC and AUPRC: the Brier score of the tuned
+  CapsProm is below that of the matched CNN on only 13 of 30 datasets (median
+  +0.0008), so the two are indistinguishable there; its ECE is above the
+  matched CNN on 27 of 30 (+0.034), above CNNProm on 26 (+0.025) and above
+  XGBoost on 27 (+0.041).
+- Declared limits in the text: only the raw condition exists, so the sigmoid
+  and isotonic conditions of the protocol were not executed and the reliability
+  diagrams were not drawn; the medians are not paired across models and carry no
+  interval; the log-loss clipping reaches the 4,275 of 717,050 scored records of
+  CNNProm and the 1,181 of the matched CNN that are exactly 0 or 1.
+- The difference in ECE is attributed to the margin loss against cross-entropy
+  only as an attribution: no experiment of this thesis tests it. No table value
+  is bold, because the per-dataset counts do not support a winner on the Brier
+  score.
+- Verification before writing: the 15 medians and the 30 ranges were recomputed
+  from the per-dataset values of the reading, and the stored ten bins of all
+  1,476 model-dataset-seed readings reconstruct their ECE to within 1e-9.
+- The thesis compiles: no undefined reference or citation, one overfull hbox of
+  1.549 pt (pre-existing) and the float warning of R-1030 recorded as review
+  finding R91.

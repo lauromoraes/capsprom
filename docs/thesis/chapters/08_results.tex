@@ -357,6 +357,60 @@ predicted
 positive for 29\% and had the higher specificity (0.843) and the lower
 sensitivity (0.597); their MCCs are nearly equal for these opposite reasons.
 
+\subsection{Calibration of the raw scores}\label{sec:results-calibration}
+
+The protocol also declares a calibration family
+(Table~\ref{tab:protocol-outcomes}). It was read on the same test predictions,
+after the confirmatory contrasts, with the Brier score, the binary log-loss,
+and the expected calibration error (ECE) over ten equal-frequency bins. Only
+the raw scores were read: no calibrator was fitted on out-of-fold training
+predictions in this version, so the sigmoid and isotonic conditions admitted by
+the protocol were not executed, and the reliability diagrams were not drawn.
+Table~\ref{tab:results-calibration} gives, for each model, the median over the
+30 primary datasets of the median over seeds.
+
+\begin{table}[htbp]
+\centering
+\caption[Descriptive calibration of the raw test scores]{Descriptive
+calibration of the raw test scores on the 30 primary datasets: median over
+datasets of the median over seeds (strategy A). The ECE uses ten
+equal-frequency bins. A lower value is better in all three columns. LR,
+logistic regression, fitted once.}
+\label{tab:results-calibration}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Brier & Log-loss & ECE \\
+\midrule
+Tuned CapsProm & 0.070 & 0.260 & 0.079 \\
+Matched CNN & 0.073 & 0.276 & 0.046 \\
+CNNProm & 0.079 & 0.355 & 0.052 \\
+LR & 0.176 & 0.533 & 0.131 \\
+XGBoost & 0.167 & 0.515 & 0.038 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ordering is not the one of the MCC. The tuned CapsProm has the lowest
+median Brier score and log-loss, but per dataset its Brier score is below that
+of the matched CNN on only 13 of the 30 datasets (median difference
+$+0.0008$), so on that metric the two are indistinguishable; its log-loss is
+below on 18 ($-0.008$) and below that of CNNProm on 22 ($-0.067$). The ECE
+goes the other way, and consistently: the tuned CapsProm is above the matched
+CNN on 27 of the 30 datasets (median $+0.034$), above CNNProm on 26
+($+0.025$), and above XGBoost on 27 ($+0.041$), which has the lowest median
+ECE of the five models and the lowest MCC. A model can therefore order
+promoters well, and take the threshold well, and still emit scores whose level
+does not match the observed frequency of promoters. The scores of the capsule
+models are the relative length of the promoter capsule under the margin loss,
+and those of the convolutional models a softmax trained with cross-entropy
+(Chapter~\ref{chap:models}); no experiment of this thesis tests whether the
+loss is what produces the difference. These are medians of values not paired
+across models, without an interval, and they test nothing. The log-loss is
+computed with the scores clipped at the floating-point epsilon, which reaches
+the 4,275 of 717,050 scored records of CNNProm and the 1,181 of the matched
+CNN that are exactly 0 or 1, and none of the tuned CapsProm or of the
+classical baselines.
+
 \subsection{Negative-control reading on genomic negatives}\label{sec:results-negative-control}
 
 The test negatives of Experiments~1 to~4 are those of the sources. To see how
