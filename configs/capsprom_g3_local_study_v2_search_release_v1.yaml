@@ -8,9 +8,11 @@
 release:
   name: capsprom-g3-local-study-v2-search-release-v1
   version: 1.0.0
-  status: draft_pending_owner_authorization
+  status: authorized
   drafted_on: '2026-12-18'
-  research_log: R-1058, R-1062, R-1063, R-1064
+  authorized_on: '2026-12-18'
+  authorization_source: explicit_owner_instruction_autorizo, in chat (R-1071)
+  research_log: R-1058, R-1062, R-1063, R-1064, R-1071
   precedent: configs/capsprom_g3_local_study_v1_search_release_v1.yaml (R-283, R-296)
 
 scope:
@@ -107,4 +109,4 @@ analysis_after_return: >-
   partition, and no lock is carried into the thesis before the readout is logged.
 
 execution_gates:
-  search_enabled: false
+  search_enabled: true

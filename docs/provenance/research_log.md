@@ -22451,3 +22451,17 @@ diagonal. The largest departure is 0.060071 (recomputed by the thesis review ses
 same file), so the stated bound was exceeded by 7e-5; the generator's assert rounded to two
 decimals and let it pass. The text now says 0.061 and the assert checks 0.060 < max < 0.061.
 No other value changes; the figure itself is unchanged.
+
+## R-1071 · 2026-12-18 · The owner authorizes the search release of the second local G3 study (S2)
+
+- Owner instruction in chat ("Autorizo"), after confirming the host in R-1066.
+  `configs/capsprom_g3_local_study_v2_search_release_v1.yaml` moves to `status: authorized`,
+  `authorized_on: '2026-12-18'`, and `search_enabled: true`. It opens that gate of the study
+  contract 67ec7ad5… and nothing else; no final fit, no test evaluation, no refit.
+- `tests/test_g3_local_study_v2.py` now takes the authorized branch of its release test:
+  `check_release` accepts the file as it stands for this contract's hash.
+- What the authorization permits, in the order the release itself sets: prepare the run folder on
+  bioserver03 and verify the code archive; run the timing probe of ten fits on
+  cdbprom-anabaena-sp.orig-common-v1; report it to the owner; and only then, on the owner's word,
+  launch the remaining studies. The stop rule stands: a projection above 120 h of wall clock
+  before pruning stops the run and asks.
