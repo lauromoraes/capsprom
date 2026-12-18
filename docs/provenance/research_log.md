@@ -22465,3 +22465,29 @@ No other value changes; the figure itself is unchanged.
   cdbprom-anabaena-sp.orig-common-v1; report it to the owner; and only then, on the owner's word,
   launch the remaining studies. The stop rule stands: a projection above 120 h of wall clock
   before pruning stops the run and asks.
+
+## R-1072 · 2026-12-18 · Timing probe of the S2 search: 34.2 s a fit, a projection of 85 h before pruning, below the stop rule
+
+- Run folder `/mnt/nupeb/dprom/capsprom_g3_local_study_v2` on bioserver03, snapshot commit
+  2a28451e, 976 files of the archive verified one by one against the workstation. Dry check before
+  the probe: the closed gate of the contract refuses a run with no release ("search_enabled is
+  closed in the contract and no release was given"), the authorized release opens it (release hash
+  f1343dd5…), the 36 materialized training files and fold manifests match the materialization
+  record, and the space built from the contract has 11 axes with `output_dim` last.
+- The materialized training files are reused from the run folder of study v1 through a symlink to
+  `data/interim`, so no data row left the workstation and none was copied twice.
+- Probe: 10 fits on cdbprom-anabaena-sp.orig-common-v1, 2026-12-18T21:15:42Z to 21:21:24Z, exit
+  code 0, no traceback. Two trials completed their five folds (i6-o16 at 730904 parameters,
+  i9-o8 at 1671807) and a third was open when the limit was reached (i5-o32, 537658); it stays in
+  the ledger and the full run resumes from it.
+- **Reading.** 342 s for 10 fits is 34.2 s a fit, against 29.7 s a fit in study v1 (7146 fits in
+  59 h 01 min, R-304) on the same RTX 3060: 15 % slower. Projection at that rate: 9000 fits before
+  pruning is 85.5 h; at v1's pruning ratio (7146 of 9000) it is 67.9 h. Both are below the 120 h
+  stop rule of the release, so the run is not stopped on cost.
+- **What the figure is worth.** anabaena is the first dataset of the contract and the largest of
+  the 13 screened in S1 (4021 rows against a mean of 2230), so its rate is an upper bound among
+  those measured, not a mean over the 36. Three trials are too few to say anything about how TPE
+  spends the wider space: the projection is a budget, not a prediction, and it is written here so
+  the next entry can be held against it.
+- The remaining 35 studies and the rest of this one are not launched. The release requires the
+  owner's word after this report, and that is where this stands.
