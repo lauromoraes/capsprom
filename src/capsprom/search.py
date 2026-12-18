@@ -89,6 +89,11 @@ class SearchSettings:
         # Absent without the residual stem axis (R-416), so earlier plan identities stay valid.
         if payload["space"].get("stem_residual_blocks") == (0,):
             payload["space"].pop("stem_residual_blocks")
+        # Same for the class-capsule axis (R-1062). A space that does not search output_dim keeps
+        # the identity it had before the axis existed; EfficientSearchSpace, which carried the
+        # field first, is the one exception and its two studies are finished.
+        if payload["space"].get("output_dims") == ():
+            payload["space"].pop("output_dims")
         return hashlib.sha256(
             json.dumps(payload, sort_keys=True, default=list).encode()
         ).hexdigest()
@@ -228,6 +233,10 @@ def run_search(
                 trial, point = _ask(study, space)
                 config = space.decode(point)
                 number = len(ledger["trials"])
+                try:  # a point no model can be built from, e.g. a non-positive primary-capsule
+                    parameters, error = space.parameter_count(config), None  # output length
+                except Exception as exc:  # recorded and told to the sampler, never fitted (R-1062)
+                    parameters, error = None, f"unbuildable config: {type(exc).__name__}: {exc}"
                 ledger["trials"].append(
                     {
                         "number": number,
@@ -236,15 +245,19 @@ def run_search(
                         else "sampler",
                         "point": point,
                         "config": config,
-                        "parameters": space.parameter_count(config),
-                        "state": "running",
+                        "parameters": parameters,
+                        "state": "failed" if error else "running",
                         "fold_scores": {},
                         "rung_scores": {},
                         "value": None,
-                        "error": None,
+                        "error": error,
                     }
                 )
                 write_json_atomic(ledger_path, ledger)
+                if error:
+                    _finish(study, trial, ledger["trials"][-1])
+                    trial = None
+                    continue
             record = ledger["trials"][-1]
             for fold in range(settings.folds):
                 for dataset in settings.datasets:

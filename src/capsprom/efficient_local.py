@@ -24,7 +24,7 @@ from .data.common_training import materialized_dataset_id
 from .data.loading import sha256_file
 from .g3_local import LocalStudy
 from .recon_global import ReconFit
-from .search_spaces import CapsPromSearchSpace, choice, choice_point
+from .search_spaces import CapsPromSearchSpace
 
 PINS = ("g3_study_contract", "frozen_space", "training_contract", "materialization_record")
 
@@ -38,23 +38,6 @@ class EfficientSearchSpace(CapsPromSearchSpace):
     """The CapsProm space with the trainable-parameter count of one Efficient model."""
 
     model_name: str = "capsprom_effcaps_pool_gain"
-    output_dims: tuple[int, ...] = ()  # empty: output_dim stays fixed, as in the Efficient study v1
-
-    @property
-    def axes(self) -> tuple[str, ...]:
-        return super().axes + (("output_dim",) if self.output_dims else ())
-
-    def decode(self, u: Any) -> dict[str, Any]:
-        config = super().decode(u)
-        if self.output_dims:
-            config["output_dim"] = choice(u[len(self.axes) - 1], self.output_dims)
-        return config
-
-    def encode(self, config: dict[str, Any]) -> list[float]:
-        point = super().encode(config)
-        if self.output_dims:
-            point.append(choice_point(config["output_dim"], self.output_dims))
-        return point
 
     def parameter_count(self, config: dict[str, Any]) -> int:
         from .models.capsprom import CapsPromConfig

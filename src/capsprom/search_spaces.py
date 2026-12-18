@@ -6,9 +6,12 @@ draw on the cube, so both use one mapping, and starting trials enter as encoded 
 Choices are equal bins; log-scaled integers are rounded. The CNN space uses the
 conditional mapping of R-265: a layer only takes values that leave room for the next.
 
-Both spaces may carry the residual stem axis of R-416 (`stem_residual_blocks`). It is the
-last axis and exists only when its values differ from the default (0,), so a space without
-it has the same dimensions and decodes the same configurations as before.
+Both spaces may carry the residual stem axis of R-416 (`stem_residual_blocks`). It exists
+only when its values differ from the default (0,), so a space without it has the same
+dimensions and decodes the same configurations as before. The capsule space may carry the
+class-capsule dimension as a last axis the same way (`output_dims`, empty by default): the
+dense-base dimension search was the first to search it (R-643), the G3 frozen space v2 the
+second (R-1062).
 """
 
 from __future__ import annotations
@@ -177,6 +180,7 @@ class CapsPromSearchSpace:
     routing_gradient_modes: tuple[str, ...] = ("final_iteration", "full")
     learning_rate: tuple[float, float] = (1e-5, 1e-3)
     batch_sizes: tuple[int, ...] = (16, 32, 64, 128)
+    output_dims: tuple[int, ...] = ()  # empty: output_dim stays at its fixed value, as in v1
     fixed_axes: tuple[tuple[str, Any], ...] = (
         ("output_capsules", 2),
         ("output_dim", 16),
@@ -194,7 +198,11 @@ class CapsPromSearchSpace:
 
     @property
     def axes(self) -> tuple[str, ...]:
-        return self.base_axes + _residual_axes(self.stem_residual_blocks)
+        return (
+            self.base_axes
+            + _residual_axes(self.stem_residual_blocks)
+            + (("output_dim",) if self.output_dims else ())
+        )
 
     @property
     def dimensions(self) -> int:
@@ -217,6 +225,8 @@ class CapsPromSearchSpace:
         }
         if RESIDUAL_AXIS in self.axes:
             config[RESIDUAL_AXIS] = choice(u[10], self.stem_residual_blocks)
+        if self.output_dims:
+            config["output_dim"] = choice(u[len(self.axes) - 1], self.output_dims)
         return config
 
     def encode(self, config: dict[str, Any]) -> list[float]:
@@ -234,6 +244,8 @@ class CapsPromSearchSpace:
         ]
         if RESIDUAL_AXIS in self.axes:
             point.append(choice_point(config[RESIDUAL_AXIS], self.stem_residual_blocks))
+        if self.output_dims:
+            point.append(choice_point(config["output_dim"], self.output_dims))
         return point
 
     def parameter_count(self, config: dict[str, Any]) -> int:
@@ -245,7 +257,7 @@ class CapsPromSearchSpace:
             CapsPromConfig(
                 sequence_length=self.sequence_length,
                 output_capsules=fixed["output_capsules"],
-                output_dim=fixed["output_dim"],
+                output_dim=config.get("output_dim", fixed["output_dim"]),
                 routing_mode=fixed["routing_mode"],
                 decoder_mode=fixed["decoder_mode"],
                 stem_residual_blocks=config.get(RESIDUAL_AXIS, 0),

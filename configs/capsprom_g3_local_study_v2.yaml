@@ -48,7 +48,7 @@ what_changes_from_v1:
 
 inherits:
   frozen_space: configs/capsprom_g3_frozen_space_v2.yaml
-  frozen_space_sha256: 55df11dc2d0743655032329004c51fc970c82a440976032b2547b6e8e86ade4e
+  frozen_space_sha256: b68446cf79b33562e968e1f744b52fbf85867e4b18a9c4f8263e30726b76e44f
   frozen_space_status_note: >-
     v2 was approved by the owner on 2026-12-18, in the same decision that approved this contract.
     This pin is the hash of the approved file; if any value of the space changes, both files change
@@ -154,10 +154,6 @@ execution:
   gpu_sharing: never with another run
 
 pending:
-  - >-
-    output_dim as an axis of capsprom.search_spaces.CapsPromSearchSpace, with its round trip and
-    its axis count tested; the d_out axis of the dense-base search (R-643) is the precedent
-  - a guard that refuses a sampled point whose primary-capsule output length is not positive
   - tests/test_g3_local_study_v2.py, checking these pins and the settings against v1's
   - an authorized bounded release for the search gate, naming the host and carrying a timing probe
 

@@ -22174,3 +22174,40 @@ held a model of its own.
 - **How the claim was made, which is the part worth keeping.** I wrote the bullet from the file alone: two R-1058 headings in the working tree, mine last. That says who appended in which order, not who committed what. `git show --stat` on my own commit would have shown the log file absent from it in one line, and `git log -p` on the file names the commit that introduced each heading. R-1057 records the same error class from the reading side two hours earlier; this is it from the writing side, in an entry whose point was a numbering collision.
 - **A wrong pointer the renumber left behind, recorded here so the commit message does not mislead.** `663f51c9` is titled "Stop the class-capsule caption from repeating the discussion (R-1058)", but after the collision its entry is R-1059; R-1058 is the other session's approval of frozen space v2 and the G3 local study v2. A reader following that commit message lands on unrelated work. History is not rewritten for it: the commit is `663f51c9` and the entry is R-1059. The renumber also shows in `9f43b1e8` as a deleted line in an append-only file, which is the old heading, not a lost entry.
 - **State.** No gate, contract, lock, dataset or split touched. No test partition read. This entry changes nothing in the thesis and no figure.
+
+## R-1062 · 2026-12-18 · `output_dim` as a search axis of the capsule space, and the guard for a point no model can be built from
+
+- Stage S2 of the dimension search needs `output_dim` searched, not fixed (R-1058). The axis was
+  already written once, in `EfficientSearchSpace` for the dense-base dimension study (R-643). Rather
+  than write it a second time, it moved up into `capsprom.search_spaces.CapsPromSearchSpace`:
+  the field `output_dims`, empty by default, and the axis appended last when it is not empty, the
+  way the residual stem axis of R-416 is appended. `EfficientSearchSpace` keeps only its
+  `parameter_count`; its axis code was deleted, so there is one implementation, not two.
+- `parameter_count` now reads `config.get("output_dim", fixed["output_dim"])`, so a space that does
+  not search the axis counts exactly what it counted before.
+- **Ledger identities.** `SearchSettings.identity` hashes `asdict(space)`, so a new field would have
+  changed the identity of every existing CapsProm ledger and made running studies unresumable. The
+  rule written for the residual axis now covers this one: `output_dims == ()` is dropped from the
+  payload. Every space that does not search the axis keeps the identity it had. The one exception is
+  `EfficientSearchSpace`, which carried the field first and whose empty value was inside its hash:
+  its identity changes, and the two studies that used it (R-642, R-643) are finished, with readouts
+  written. No running study is affected.
+- **The guard the contract asks for.** `run_search` called `space.parameter_count(config)` outside
+  the try that records a failed fit, so a sampled point that no model can be built from — a
+  non-positive primary-capsule output length at the dataset's window, which `CapsPromConfig`
+  refuses — would have ended the whole search with a traceback instead of one trial. The call is now
+  guarded: the trial is written with `parameters: null`, state `failed` and an `unbuildable config:`
+  error, told to the sampler as a failure (R-121 rule 1), and the search goes on. This is the
+  `valid_model` clause of the frozen space v2.
+- **Tests.** `tests/test_g3_frozen_space_v2.py` (pins, the two axes that differ from v1, the axis
+  last and the round trip, the v1 space unchanged, the axis reaching the parameter count, and the
+  refusal of a non-positive primary length) and one case in `tests/test_search.py` where a space
+  rejects its widest points: the failed trials are recorded, the search still reaches its 14 trials,
+  and a resumed run equals an uninterrupted one. Full suite on bioserver04: 1785 passed, 79 skipped.
+- Still pending for S2: `tests/test_g3_local_study_v2.py`, and an authorized bounded release for the
+  search gate, naming the host and carrying a timing probe.
+- With the axis, the guard and the test in the tree, the `pending` list of
+  `configs/capsprom_g3_frozen_space_v2.yaml` is empty and the two done items left the study
+  contract's. That changed the space's bytes, so the contract's pin was recomputed a second time
+  today: 55df11dc… → b68446cf79b33562e968e1f744b52fbf85867e4b18a9c4f8263e30726b76e44f, verified
+  against the file on disk. Neither file has a state file yet, so neither is frozen.

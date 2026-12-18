@@ -1,3 +1,4 @@
+import dataclasses
 import json
 import random
 
@@ -196,3 +197,31 @@ def test_infrastructure_rerun_that_fails_again_stays_failed(tmp_path):
     trial = ledger["trials"][1]
     assert trial["state"] == "failed" and "out of memory" in trial["error"]
     assert len(trial["infrastructure_reruns"]) == 1
+
+
+@dataclasses.dataclass(frozen=True)
+class _RejectsWideLayers(CnnSearchSpace):
+    """A space whose widest points cannot be built, as a non-positive primary length cannot (R-1062)."""
+
+    def parameter_count(self, config):
+        if config["layers"][0][0] > 300:
+            raise ValueError("sequence_length is too short for the configured convolutions")
+        return super().parameter_count(config)
+
+
+def test_an_unbuildable_point_is_recorded_and_the_search_goes_on(tmp_path):
+    space = _RejectsWideLayers()
+    ledger = run_search(_settings(), space, tmp_path / "ledger.json", _fit)
+    failed = [t for t in ledger["trials"] if t["state"] == "failed"]
+    assert failed, "the space must reject at least one sampled point for this test to mean anything"
+    for trial in failed:
+        assert trial["error"].startswith("unbuildable config: ValueError:")
+        assert trial["parameters"] is None and trial["fold_scores"] == {}
+    assert len(ledger["trials"]) == 14
+    assert any(t["state"] == "completed" for t in ledger["trials"])
+    path = tmp_path / "resumed.json"
+    for _ in range(200):
+        chunk = run_search(_settings(), space, path, _fit, max_fits=7)
+        if len(chunk["trials"]) == 14 and chunk["trials"][-1]["state"] != "running":
+            break
+    assert json.loads(path.read_text()) == ledger

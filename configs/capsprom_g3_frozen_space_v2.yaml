@@ -8,7 +8,7 @@
 # A G3 study contract pins this file by hash and builds its space with
 # CapsPromSearchSpace(**frozen_space). It does not change once a study has a state file.
 # It does not apply to E15, whose global space is screened on recon (M-18d).
-# A test on the pattern of tests/test_g3_frozen_space_v1.py is pending (see `pending`).
+# tests/test_g3_frozen_space_v2.py checks this file (R-1062).
 frozen_space_contract:
   name: capsprom-g3-frozen-space-v2
   version: 2.0.0
@@ -112,9 +112,4 @@ parameter_range_of_the_screened_members:
     the v1 locks these replace ranged from 382671 to 1172096. Every other axis sat at the lock,
     so these are not the extremes of v2's space.
 
-pending:
-  - >-
-    output_dim as an axis of capsprom.search_spaces.CapsPromSearchSpace. It is in fixed_axes
-    today; the d_out axis of the dense-base search (R-643) is the precedent. Until that lands,
-    CapsPromSearchSpace(**frozen_space) rejects this file.
-  - tests/test_g3_frozen_space_v2.yaml on the pattern of tests/test_g3_frozen_space_v1.py, checking v2 against the S1 readout and these pins
+pending: []  # the axis, the guard and the test landed in R-1062
