@@ -22296,3 +22296,17 @@ only as not reproduced.
 - The thesis compiles with exit 0, no undefined reference or citation, no
   multiply defined label, no overfull vbox, no float warning, and the single
   pre-existing overfull hbox of 1.549 pt at lines 16-32 of main.
+
+## R-1066 · 2026-12-18 · bioserver03 confirmed as the host of the S2 search; the release still awaits authorization
+
+- The owner confirmed bioserver03 in chat ("bioserver03"), the host the draft release of R-1064
+  assumed. The assumption is now a decision and is written into the file beside the reason the
+  draft gave for it: the only measured precedent for this shape of work ran on that RTX 3060
+  (study v1, 7146 fits in 59 h 01 min, R-304), so the timing probe is read against a figure from
+  the same device.
+- Host state at the moment of the confirmation, read over ssh and recorded in the release: the
+  RTX 3060 idle, 1 MiB of 12288 used and no compute process; /mnt with 4.0 T free; uptime 3 days.
+- **Naming the host is not authorizing the release.** `configs/capsprom_g3_local_study_v2_search_release_v1.yaml`
+  stays `draft_pending_owner_authorization` with `search_enabled: false`, and `check_release`
+  still refuses it. Nothing has been prepared on the host: no run folder, no code archive, no
+  registry entry.
