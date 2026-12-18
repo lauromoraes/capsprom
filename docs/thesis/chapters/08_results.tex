@@ -487,7 +487,13 @@ cluster. The largest drops of the neural models were on CNNProm
 \textit{B.~amyloliquefaciens} (0.30 to 0.32); a few iPro-MP datasets gained
 slightly. On the six sensitivity datasets the median MCC drops were 0.025 for
 the tuned CapsProm, 0.029 for the matched CNN, 0.022 for CNNProm, and 0.164 for
-the classical baseline. Unannotated promoters among the genomic negatives would be
+the classical baseline. The two panels differ in class balance as well as in
+negatives: the source test panels have a median prevalence of 33\%
+(Section~\ref{sec:results-other-metrics}) while each reconstructed panel pairs
+every promoter with one negative, so part of each MCC drop follows that change
+and not the properties of the negatives. The AUROC drop, which does not depend
+on prevalence, separates the neural models from the classical baseline in the
+same way. Unannotated promoters among the genomic negatives would be
 scored as false positives, so each drop is an upper bound on how much a model
 relies on properties of the source negatives.
 

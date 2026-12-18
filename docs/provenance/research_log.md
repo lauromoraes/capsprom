@@ -22551,3 +22551,45 @@ No other value changes; the figure itself is unchanged.
 - **What was checked.** An independent agent reimplemented the selection rule from the ledger without importing the project's code and reproduced every selection count, the per-arm breakdown, the pooled curve change, the 13 cells whose curve peaks at the edge, and the median winning margin. Each number this entry states was then recomputed here with the project's own `cross_fitted`. Two of the challenge's figures did not survive that recomputation and this entry carries the recomputed ones: the median fold standard deviation at C = 10 is 0.0286, not 0.0256, so the margin is 3.9 per cent of the standard error, not 4.3; and three of the 86 edge wins exceed the delta, not one.
 
 - **Scope and limits.** This is a measurement on the stage 3 ledger that already exists. No fit was run, no contract was changed, no release was opened, no test partition was read, and nothing was selected. It settles the boundary question for logistic regression only; the XGBoost edges were measured in R-1039. The hypothetical C = 100 is an extrapolation, not a measurement, and is reported as the bound of a counterfactual. All numbers are cross-fitted inner-validation scores and carry the limits of the rest of the pilot (R-990).
+
+## R-1076 · 2026-12-18 · Thesis review finding R96: the negative-control drop crosses a change in prevalence
+
+The negative-control reading of chapter 8 subtracts the raw test MCC of the
+reconstructed panel from that of the source panel, restricted to the promoters
+the two share. The two panels differ in class balance as well as in negatives:
+the thesis states a median prevalence of 33 per cent for the source test panels
+in its other-metrics subsection, and the reconstructed panels pair every
+promoter with one negative. MCC depends on prevalence, so part of each drop
+follows that change rather than the properties of the negatives, and the
+subsection qualified the drop only with the unannotated promoters among the
+genomic negatives.
+
+- Two sentences added to the reading paragraph: the panels differ in class
+  balance, with both figures taken from the thesis itself, and the AUROC drop,
+  which does not depend on prevalence, separates the neural models from the
+  classical baseline in the same way. Seven lines for one.
+- The AUROC sentence deliberately does not say that the two metrics order the
+  models the same way, because they do not: by MCC the drops are 0.054, 0.050
+  and 0.043 for the tuned CapsProm, CNNProm and the matched CNN, by AUROC 0.018,
+  0.016 and 0.015. What holds is the separation between the neural models and
+  the classical baseline.
+- No number moved and no reading was rerun.
+- On the framing of this finding. R-577 states that raw MCC "is never compared
+  across panels, because recon is 1:1 and orig is not", which R-1067 reads as a
+  rule the thesis breaks. That entry is a draft of the external-baselines
+  proposal, with no contract, code or run, and the negative-set section of
+  chapter 7 declares no cross-panel readout, so the chapter contradicts no
+  declaration of the thesis. The finding stands on the disclosure alone, and the
+  protocol chapter shows the same concern two sections later when it reads the
+  promoter strata by AUROC and recall only, because MCC would need negatives
+  that the split does not define.
+- The conclusion is unchanged. R-1067 rescored under four readings and found
+  the neural models losing 0.036 to 0.085 and the classical floor 0.227 to
+  0.260, a factor of three to six in every one, with the prevalence correction
+  enlarging the drop. Those numbers are not cited in the thesis: the AUROC
+  column already in the table carries the same point.
+- The thesis compiles with exit 0 and no undefined reference. Two overfull
+  hboxes now: the pre-existing one of 1.549 pt at lines 16-32 of main, and one
+  of 52.764 pt in the traceability appendix, from the row added by another
+  session in R-1073, whose second file name does not fit the column. Reported,
+  not touched.
