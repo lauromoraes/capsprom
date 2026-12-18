@@ -5,13 +5,16 @@
 \includegraphics[width=\textwidth]{figures/model_evaluation_flow.pdf}
 \caption[Testing and evaluating the models in the local setting]{%
 Testing and evaluating the models in the local setting, for a target dataset $D$. The final
-models and the out-of-fold threshold and calibrator come from
-Figure~\ref{fig:model-construction-flow}B. Solid arrows show the flow of data or models; the
+models come from Figure~\ref{fig:model-construction-flow}B; the secondary threshold and the
+calibrator that the protocol allows there were not fitted, so the raw scores at threshold 0.5
+are the only ones scored. Solid arrows show the flow of data or models; the
 hatched barrier, the test partition; the tag marks the only scores reported as performance.
 \texttt{test(D)} is opened once, only for selected configurations, after the
-preregistered protocol was fixed. Metrics are computed per seed: MCC at threshold 0.5 (primary
-metric), area under the ROC curve (AUROC), Brier score, log-loss, and expected calibration
-error (ECE). Each dataset contributes the median of the
+preregistered protocol was fixed. Metrics are computed per seed, but only MCC at threshold 0.5
+enters the confirmatory contrasts: the area under the ROC curve (AUROC), the area under the
+precision--recall curve (AUPRC), the Brier score, the log-loss, and the expected calibration
+error (ECE) were scored after those contrasts, test nothing, and changed no model.
+Each dataset contributes the median of the
 paired MCC differences over seeds; each dependency cluster, the median of its datasets. With
 at least ten clusters, a two-sided Wilcoxon test across clusters, with a cluster bootstrap CI,
 compares two models, and the Holm correction ($\alpha = 0.05$) is applied within each

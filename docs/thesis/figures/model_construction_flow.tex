@@ -38,7 +38,9 @@ the paper's text.
 $\hat{e}$ is the lower median of the best epochs of the five folds (at most 50 epochs,
 patience 15), and the final refit on all of \texttt{train(D)} keeps the last-epoch weights;
 the classical baselines are refitted directly. The ensemble of the fold checkpoints is a
-sensitivity analysis. The calibrator and the secondary threshold come from out-of-fold (OOF)
-predictions on the training set, never from the test set. Each neural model totals
+sensitivity analysis. The protocol allows a secondary threshold, and a sigmoid or isotonic
+calibrator, fitted only on out-of-fold (OOF) predictions of the training set and never on the
+test set; neither was fitted, so every reported result uses the raw scores at the primary
+threshold. Each neural model totals
 $10 \times (5 + 1) = 60$ fits per dataset.}
 \end{figure}

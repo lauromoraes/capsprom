@@ -101,7 +101,8 @@ pill(66, 564, "not reported")
 data_flow([(208, 541), (222, 541)])
 box(222, 500, 190, 82, "Final refit", ["all of `train(D)`, epoch *ê*,", "last-epoch weights",
                                         "classical: direct refit", "*sensitivity: fold ensemble*"], top=2)
-box(428, 500, 194, 82, "OOF training predictions", ["from the fold models:", "calibrator and secondary",
-                                                      "threshold, never from the test"], top=4)
+box(428, 500, 194, 82, "OOF training predictions", ["from the fold models: a", "secondary threshold or",
+                                                      "calibrator, never from the test"], top=4)
+pill(491, 564, "not fitted")
 
 save(HERE, "model_construction_flow", W, H, "CapsProm: building the models")

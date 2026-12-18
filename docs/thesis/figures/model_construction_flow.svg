@@ -120,7 +120,9 @@
 <text x="317.0" y="566.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" ><tspan font-style="italic">sensitivity: fold ensemble</tspan></text>
 <rect x="428" y="500" width="194" height="82" rx="4" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.0" />
 <text x="525.0" y="513.2" font-family="'LM Roman', 'LM Math', serif" font-size="11.5" fill="#1E2833" font-weight="bold" font-style="normal" text-anchor="middle" >OOF training predictions</text>
-<text x="525.0" y="527.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >from the fold models:</text>
-<text x="525.0" y="541.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >calibrator and secondary</text>
-<text x="525.0" y="554.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >threshold, never from the test</text>
+<text x="525.0" y="527.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >from the fold models: a</text>
+<text x="525.0" y="541.2" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >secondary threshold or</text>
+<text x="525.0" y="554.7" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#4E5B68" font-weight="normal" font-style="normal" text-anchor="middle" >calibrator, never from the test</text>
+<rect x="491" y="564" width="66" height="14" rx="7" fill="#FFFFFF" stroke="#6B7784" stroke-width="0.8" />
+<text x="524.0" y="574.5" font-family="'LM Roman', 'LM Math', serif" font-size="10.5" fill="#6B7784" font-weight="normal" font-style="italic" text-anchor="middle" >not fitted</text>
 </svg>

@@ -1,7 +1,8 @@
 """Generate the model evaluation figure: the test, the metrics and the inference across clusters.
 
-Sister figure of model_construction_flow.py, whose final models and out-of-fold threshold and
-calibrator enter at the top. Labels are in English, like the thesis text; the caption lives in
+Sister figure of model_construction_flow.py, whose final models enter at the top; the secondary
+threshold and calibrator its panel B allows were never fitted, so nothing else crosses the
+barrier from it. Labels are in English, like the thesis text; the caption lives in
 model_evaluation_flow.tex (float and caption). Drawing helpers: schematic_svg.py.
 
 Usage: python model_evaluation_flow.py
@@ -32,7 +33,6 @@ def pill(x, y, label, reported=False):
 # Laid out in the coordinates of the former panel C of model_construction_flow, moved up by 560.
 add('<g transform="translate(0,-560)">')
 box(222, 574, 190, 44, "Final models", ["each selected configuration, 10 seeds"])
-box(428, 574, 194, 44, "Out-of-fold predictions", ["threshold and calibrator"])
 # ---------------------------------------------------------------- panel C
 padlock(330, 628)
 text(347, 639, "Opened once, after selection", weight="bold", color=RED)
@@ -40,14 +40,14 @@ text(347, 652, "preregistered protocol", color=RED)
 barrier(222, 660, 400, 10)
 
 data_flow([(317, 618), (317, 680)])
-data_flow([(525, 618), (525, 680)])
 box(222, 680, 400, 52, "`test(D)` · published",
-    ["threshold 0.5 (primary); OOF threshold and calibrator (secondary)", "predictions per record and seed"])
+    ["raw scores at threshold 0.5; no calibrator was fitted", "predictions per record and seed"])
 data_flow([(222, 706), (208, 706)])
-box(18, 674, 190, 70, "Metrics per seed", ["MCC (primary), AUROC,", "Brier, log-loss, ECE"], top=4)
-pill(78, 726, "reported", reported=True)
+box(18, 674, 190, 76, "Metrics per seed", ["MCC at 0.5 (primary)", "*descriptive: AUROC, AUPRC,*",
+                                            "*Brier, log-loss, ECE*"], top=4)
+pill(78, 733, "reported", reported=True)
 
-data_flow([(113, 744), (113, 760)])
+data_flow([(113, 750), (113, 760)])
 chain = [("Dataset effect", ["median of paired", "MCC differences", "over seeds"]),
          ("Cluster effect", ["median of the datasets", "in the same", "dependency cluster"]),
          ("Test across clusters", ["two-sided Wilcoxon", "(≥ 10 clusters) and", "cluster bootstrap CI"]),
