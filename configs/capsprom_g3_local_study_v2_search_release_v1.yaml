@@ -1,0 +1,108 @@
+# Search release for configs/capsprom_g3_local_study_v2.yaml (stage S2 of
+# specs/g3_dimension_search_proposal.md; log R-1058, R-1062, R-1063). Once authorized it opens
+# only search_enabled of that contract, through
+# scripts/run_g3_local_study.py search --study configs/capsprom_g3_local_study_v2.yaml
+# --release <this file>. The --study argument is not optional: the runner defaults to v1.
+# capsprom.recon_global.check_release refuses this file while the gate below is false, and
+# refuses any release that opens another gate as well.
+release:
+  name: capsprom-g3-local-study-v2-search-release-v1
+  version: 1.0.0
+  status: draft_pending_owner_authorization
+  drafted_on: '2026-12-18'
+  research_log: R-1058, R-1062, R-1063, R-1064
+  precedent: configs/capsprom_g3_local_study_v1_search_release_v1.yaml (R-283, R-296)
+
+scope:
+  study_contract: configs/capsprom_g3_local_study_v2.yaml
+  study_contract_sha256: 67ec7ad5d3fe687c84d4b2fa829f21c30c971b06055e0bb8b11b18ff69a3457d
+  frozen_space: configs/capsprom_g3_frozen_space_v2.yaml
+  frozen_space_sha256: b68446cf79b33562e968e1f744b52fbf85867e4b18a9c4f8263e30726b76e44f
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  stage: search only; no final fit, no test evaluation, no refit (S3 is not part of this)
+  datasets: all 36 of training contract v2, one TPE study each, in contract order
+  trials_per_study: 50, no starting trial (D9), 10 unpruned start-up trials
+  maximum_fits: 9000 (36 studies x 50 trials x 5 folds; pruning makes the actual count lower)
+  host: bioserver03
+  device: cuda
+  determinism: CUBLAS_WORKSPACE_CONFIG=:4096:8, as in the S1 run of R-1045
+  run_folder: /mnt/nupeb/dprom/capsprom_g3_local_study_v2 (durable storage, R-245)
+  output: outputs/capsprom_g3_local_study_v2 inside the run folder (ledgers under search/, MLflow store mlflow.db)
+  start_condition: >-
+    no other job holds the RTX 3060 of bioserver03, and none starts while this one runs. The
+    owner sets the order if another job is queued
+  host_choice: >-
+    free under the contract (E3, R-1032): this study computes its own anchors and has no
+    equivalence check against earlier hardware. bioserver03 is named because the only measured
+    precedent for this shape of work ran there - study v1, 7146 fits in 59 h 01 min on its
+    RTX 3060 (R-304) - so the probe below is read against a figure from the same device
+
+timing_probe:
+  why: >-
+    R-991 records a cost estimate that missed by more than twice when a rate was carried across
+    models. The wider space of v2 holds configurations both smaller and larger than v1's locks,
+    so no rate is carried: the run measures its own before it commits the rest
+  command: >-
+    scripts/run_g3_local_study.py search --study configs/capsprom_g3_local_study_v2.yaml
+    --release configs/capsprom_g3_local_study_v2_search_release_v1.yaml
+    --dataset cdbprom-anabaena-sp.orig-common-v1 --max-fits 10 --device cuda
+  dataset_note: >-
+    the first dataset of the training contract and the largest of the 13 screened in S1
+    (4021 rows against a mean of 2230), so its rate is an upper bound among those measured
+  report_before_continuing: >-
+    wall clock, fits completed and mean seconds per fit, projected against 9000 fits before
+    pruning, reported to the owner before the remaining fits are launched
+  stop_rule: >-
+    if the projection exceeds 120 h of wall clock before pruning, stop and ask the owner
+    before continuing. The probe's ten fits stay in the ledger of that dataset and are not
+    repeated; the run resumes from them
+
+transfer:
+  rule: >-
+    Only training rows are used, and no data file leaves this workstation. The 72 materialized
+    training files and fold manifests of contract v2 are already on bioserver03 and are reused
+    at their contract-v2 paths under data/interim/prokaryotic_orig_common_training_v2 of the
+    run folder. Each must match the materialization record before the search starts; the driver
+    checks them again before the first fit (check_materialized). No test file, no records.csv
+    and no acquired file is used
+  path_note: >-
+    the training files live under data/interim/<training contract>/, not under
+    data/processed/assembled_datasets; the S1 release said otherwise and the run had to be
+    relaunched (R-1045)
+  code: the committed tree that authorizes this release, sent as an LF git archive and verified file by file by SHA-256
+  contracts_needed_on_host: the study contract and its seven pins, all in the code archive
+
+operations:
+  policy: configs/capsprom_remote_usage_policy_v4.yaml and the storage rule of R-245
+  launcher: disconnect-safe (setsid nohup), writing its exit code to logs/exit_code
+  sequence: >-
+    prepare the run folder and verify the archive; run the timing probe above and report it;
+    then, on the owner's word, run the remaining studies; then report
+  command: >-
+    scripts/run_g3_local_study.py search --study configs/capsprom_g3_local_study_v2.yaml
+    --release configs/capsprom_g3_local_study_v2_search_release_v1.yaml --device cuda
+  registry: an entry in manifests/remote_jobs.json with every required field, written at start
+  progress: scripts/run_g3_local_study.py report --study configs/capsprom_g3_local_study_v2.yaml, on the host, on owner request
+  completion: >-
+    process stopped, exit code zero, 36 ledgers with 50 trials each and none running, and their
+    hashes checked on return
+
+retention:
+  host_outputs: ledgers, per-fit results and checkpoints, and the MLflow store, in the run folder
+  returned_to_workstation: the 36 ledgers, the report and the MLflow store, checksum-verified; checkpoints stay on the host
+  host_copy_of_training_rows: kept with the run folder unless the owner decides otherwise
+
+analysis_after_return: >-
+  The rule-B lock of each study from the report (selected trial, rank, best score and size,
+  boundary axes - output_dim included, since the space now searches it - and the ledger hash),
+  logged per dataset, beside the v1 lock of the same dataset in inner MCC and in trainable
+  parameters, descriptively. The contract also requires the collapsed-fold count of the lock and
+  of the best trial; `study_report` does not compute it today, and it is readout work to be
+  written before the locks are read, not part of this release. Nothing here reads a test
+  partition, and no lock is carried into the thesis before the readout is logged.
+
+execution_gates:
+  search_enabled: false

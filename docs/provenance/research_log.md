@@ -22231,3 +22231,36 @@ held a model of its own.
 - The `pending` list of the contract is down to its last item: an authorized bounded release for the
   search gate, naming the host and carrying a timing probe. Full suite on bioserver04: 1798 passed,
   79 skipped.
+
+## R-1064 · 2026-12-18 · Search release of the second local G3 study, drafted with its gate closed and its host awaiting the owner
+
+- `configs/capsprom_g3_local_study_v2_search_release_v1.yaml`, on the pattern of the v1 search
+  release (R-283, R-296): scope pinned to the study contract
+  67ec7ad5d3fe687c84d4b2fa829f21c30c971b06055e0bb8b11b18ff69a3457d, the frozen space v2, the
+  training contract and the materialization record; search only; 36 studies, 50 trials, 9000 fits
+  before pruning. `status: draft_pending_owner_authorization` and `search_enabled: false`, so
+  `check_release` refuses it as it stands.
+- **Host.** The contract leaves it free (E3, R-1032): this study computes its own anchors and has
+  no equivalence check against earlier hardware. The draft names bioserver03, because the only
+  measured precedent for this shape of work ran on its RTX 3060 - study v1, 7146 fits in 59 h 01 min
+  (R-304) - so the probe is read against a figure from the same device. The owner has not confirmed
+  the host; it is the one thing the draft assumes.
+- **Timing probe**, as the contract requires: ten fits on the first dataset of the contract
+  (anabaena, also the largest of the 13 screened in S1), reported to the owner before the rest is
+  launched, with a stop rule at a projection above 120 h before pruning. No rate is carried from
+  v1: R-991 is the entry where a carried rate missed by more than twice.
+- **Two errors of the S1 run are written into this release so they cannot repeat.** The materialized
+  training files live under `data/interim/<training contract>/`, not under
+  `data/processed/assembled_datasets` - the S1 release said otherwise and the run had to be
+  relaunched (R-1045). And the runner defaults to the v1 contract, so `--study` is not optional;
+  the release spells it out in every command.
+- **What the release does not cover, deliberately.** The contract's lock record asks for the
+  collapsed-fold count of the lock and of the best trial; `study_report` does not compute it today.
+  That is readout work, to be written before any lock is read, and the release says so rather than
+  implying the report already carries it.
+- Checked: `load_local_study` accepts the v2 contract and builds the 11-axis space, the 36 datasets
+  and the settings (K = 50, S = 10, seed 20261110, rungs 2, 4, 5). The release test of
+  `tests/test_g3_local_study_v2.py` now runs `check_release` against this file: it must refuse it
+  while the gate is closed and accept it with the gate flipped in a copy, and a second case holds
+  the probe command to naming `--study`, `--dataset` and `--max-fits`. Full suite on bioserver04:
+  1799 passed, 79 skipped.

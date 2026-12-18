@@ -79,16 +79,39 @@ def test_only_the_owner_gate_is_open_and_no_test_partition_is_read():
     assert config["study"]["confirmatory_use_enabled"] is False
 
 
-def test_a_search_release_if_one_exists_targets_this_contract():
-    """The release is still pending; when it is written, it must open this contract and no other."""
+def test_every_search_release_targets_this_contract_and_opens_only_the_search(tmp_path):
+    """A release may open search_enabled for this contract's hash, and nothing else."""
+
+    from capsprom.recon_global import check_release
 
     releases = sorted(ROOT.glob("configs/capsprom_g3_local_study_v2_search_release_*.yaml"))
     config = _load(CONFIG)
     digest = hashlib.sha256(CONFIG.read_bytes()).hexdigest()
     assert releases or config["execution_gates"]["search_enabled"] is False
     for path in releases:
-        scope = _load(path)["scope"]
+        release = _load(path)
+        scope = release["scope"]
         assert scope["study_contract_sha256"] == digest
         for key in ("frozen_space", "training_contract", "materialization_record"):
             assert scope[f"{key}_sha256"] == config["inherits"][f"{key}_sha256"]
-        assert list(_load(path)["execution_gates"]) == ["search_enabled"]
+        assert list(release["execution_gates"]) == ["search_enabled"]
+        if release["release"]["status"] == "draft_pending_owner_authorization":
+            assert release["execution_gates"]["search_enabled"] is False
+            with pytest.raises(ValueError, match="does not open"):
+                check_release(path, "study_contract_sha256", digest, "search_enabled")
+            release["execution_gates"]["search_enabled"] = True
+            opened = tmp_path / path.name
+            opened.write_text(yaml.safe_dump(release), encoding="utf-8")
+            check_release(opened, "study_contract_sha256", digest, "search_enabled")
+        else:
+            check_release(path, "study_contract_sha256", digest, "search_enabled")
+
+
+def test_the_release_probes_the_cost_before_it_commits_the_rest():
+    """R-991: no rate is carried across models, so the run measures its own first."""
+
+    for path in sorted(ROOT.glob("configs/capsprom_g3_local_study_v2_search_release_*.yaml")):
+        probe = _load(path)["timing_probe"]
+        assert "--max-fits" in probe["command"] and "--dataset" in probe["command"]
+        assert "--study configs/capsprom_g3_local_study_v2.yaml" in " ".join(probe["command"].split())
+        assert probe["report_before_continuing"] and probe["stop_rule"]
