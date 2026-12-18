@@ -18,7 +18,7 @@ other's vocabulary, so every answer defines its one technical term in a clause:
 | Term | For biologists | For computer scientists |
 |---|---|---|
 | MCC | correlation between prediction and true label: 0 is chance, 1 is perfect, robust when one class is larger | — |
-| capsule | a group of neurons whose output vector's length says "pattern present" and whose direction says how it appears | — |
+| capsule | a group of neurons whose output vector's length says "pattern present" and whose direction is meant to say how it appears | — |
 | homology partitioning | similar sequences are kept on the same side of the train/test split | — |
 | σ⁷⁰, −35/−10 hexamers | — | the bacterial housekeeping factor and the two short sequence boxes it binds, about 17 bp apart |
 | TSS | — | the first transcribed base; windows are placed relative to it |
