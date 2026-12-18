@@ -153,8 +153,11 @@ between the stages.
 - E2. Whether S2 may regenerate the locks at all, given the cascade of section 5 — the answer
   decides whether D1 can ever be closed by a search, or should be closed another way.
   Decided 2026-12-16 ("Pode regenerar"): S2 may regenerate the locks, so the path to closing D1
-  is open (R-1007). What becomes of E8 and E9 at the v1 locks is a separate decision, left open
-  and due before S2 is contracted, not before S1.
+  is open (R-1007). What becomes of E8 and E9 at the v1 locks was the rider of this decision,
+  due before S2 is contracted. **Decided 2026-12-18 ("Manter nos locks v1"): they stay reported
+  at the v1 locks, with the difference stated in the text; they are not rerun.** The obligation
+  that follows is a sentence in Experiment 5 (routing ablation) and Experiment 6 (token
+  representation) of the results chapter, writable only once S2's locks exist.
 - E3. Which host. **Decided 2026-12-17 (R-1032): bioserver03.** The choice was not free, as this
   line first assumed. The anchor cells of S1 are the seed-42 inner folds of the G3 refit v3, which
   ran on the RTX 3060 of bioserver03, and the contract's equivalence check reproduces one of them
