@@ -22491,3 +22491,25 @@ No other value changes; the figure itself is unchanged.
   the next entry can be held against it.
 - The remaining 35 studies and the rest of this one are not launched. The release requires the
   owner's word after this report, and that is where this stands.
+
+## R-1073 · 2026-12-18 · The positional-feature pilot enters the traceability appendix
+
+- **The request.** The owner asked in this conversation, on 2026-12-18: "adicione a linha do PF na tabela de rastreabilidade". The positional-feature pilot (PF) had no row in `docs/thesis/appendices/traceability.tex`, although every other preliminary study of the project carried one.
+
+- **What was added.** One row in the "Preliminary studies" block of Table `tab:appendix-traceability-experiments`, after the early-collapse predictor row and before the decoder diagnostic: `-- & Classical models with positional features, read on inner folds; no feature set adopted & PF0 to PF3 & \texttt{positional\_classical\_}\allowbreak\texttt{features\_pilot} & R-949 (v1); R-990 (v2); R-1039 (v3) \\`. One line inserted; no other line of the file changed.
+
+- **Why the row says "classical models with positional features".** `docs/nomenclature.md` fixes that term for these models and forbids "classical baselines", which names G0 alone (owner decision, 2026-12-13). Row 1 of the same table already reads "Classical baselines & E1", so the forbidden name would have put one term on two different objects and invited reading the pilot as a redo of Experiment 1.
+
+- **Why the row says "read on inner folds".** The table's second half records test releases. Nothing in the thesis body mentions this pilot, so the row is the only place a reader meets it, and without the qualifier the row could be taken for another test reading. No stage of PF opened a test partition: `test_partitions_read: false` and `test_used_for_selection: false` in all three contracts, and the stage 2 copy excluded every `-test.csv` by name (R-971).
+
+- **Why the row says "no feature set adopted".** Chapter 7 describes this block as the studies that informed design decisions before the protocol was fixed. The pilot informed none: `selects_for_other_studies` is `nothing` (R-990), no feature family in use changed, and the design was drawn after the test results of R-857 and R-860 were known. The clause denies it on the row's face, in the form the block already uses for the early-collapse predictor ("no restart rule adopted"). Chapter 7's sentence names its examples with "such as", so it stays true and was not edited; that file belongs to the thesis-review line in any case.
+
+- **Why the record column cites three entries and no more.** R-949, R-990 and R-1039 are the readout entries of stages 1, 2 and 3. The pilot's other nine entries are contract drafts, approvals and release authorizations and hold no result; no other row of this block cites one. The version in parentheses follows the Pilot Q and Pilot S rows, and carries the stage-to-contract mapping that review finding R61 removed from the configuration column. The authorization chain stays reachable: R-1039 names R-1018.
+
+- **Why the configuration column carries the family alone.** Review finding R61 (applied in R-1000) fixed that the column names families without versions, and the appendix preamble defines it as the common prefix of the versioned file. `positional_classical_features_pilot` covers all six committed files, contracts v1 to v3 and their three grid releases.
+
+- **A stale glossary line corrected with it.** The appendix preamble promises that `docs/glossary.md` defines every internal code. The PF entry there still ended "with its grid release drafted and the gate closed; not run", written before stage 3 ran, so it would have told a reader that the run the new row cites did not happen. The clause now records the release authorization (R-1018) and the run and readout (R-1039) with the result in one sentence. One line changed in that file, the pilot's own.
+
+- **What was checked.** The thesis compiles with the row in place: latexmk on docs/thesis/main.tex, exit code 0, no LaTeX error, and no overfull hbox anywhere in the appendix. The rendered row carries its five cells between the early-collapse predictor and the decoder diagnostic, and the configuration family breaks after an underscore exactly as its neighbours do. The diff is one inserted line in the appendix and one changed line in the glossary; no line of either file was removed that was not the pilot own.
+
+- **Scope and limits.** This row is the pilot's only appearance in the thesis; no chapter cites it and none was changed. The row claims no result: it names no arm beyond the code column, no metric and no direction of effect. The pilot stays descriptive and exploratory, outside every Holm family, and selects nothing for any other study.
