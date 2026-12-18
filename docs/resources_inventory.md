@@ -153,6 +153,26 @@ folder holds 324 MB (ledger 9.2 MB, MLflow database 57 MB); `/mnt/data` stays at
 floor: the fits done so far were not split by model family, and the owner expects
 the XGBoost part to be slower.
 
+The stage 3 grid ended at 23:57:19 UTC on 2026-12-17 with exit 0, after 12 h 57 min
+of wall time (inside the 18 h window), with a peak of 1.4 GB resident; the run
+folder holds 415 MB, which its owner keeps for the readout. `bioserver04` has no
+project job at 23:58 UTC; `/mnt/data` stays at 30% with 4.6 TB free.
+
+Reservation on `bioserver03`: the G3 dimension screening, stage S1
+(`configs/g3_dimension_screening_v1_release_v1.yaml`, authorized by the owner on
+2026-12-17, R-1033). One GPU job at a time on the RTX 3060: one anchor equivalence
+job and 520 inner-fold fits, order of magnitude 3 h of GPU time (the release stops
+the run if its timing probe projects more than 6 h). The host is fixed by the
+anchor, which was computed on this GPU (R-1032). Run folder
+`/mnt/nupeb/dprom/g3_dimension_screening_v1`, not yet created at 18:58 UTC on
+2026-12-17; checkpoints are estimated here at up to 8 GB (520 files of at most
+15 MB, the size seen in the G3 final v3 folder). The run reads its inputs in place,
+by symbolic links, from `/mnt/nupeb/dprom/capsprom_g3_local_final_v3` (39 GB),
+which therefore must not be moved or deleted while S1 exists. Host at 18:58 UTC:
+idle (load 0.08 of 20 threads), 61 of 62 GB of RAM available, GPU at 0% with
+1 MiB in use, `/mnt` at 43% with 4.0 TB free, `/` at 87% with 57 GB free, up since
+the boot of 2026-12-15 17:54 UTC.
+
 `homegpu01`, home 96 GB: `~/dprom` 43 GB (`capsprom_g3_token_ablation_a1_v1` 25 GB,
 `capsprom_g2a_local_final_v1_h2` 14 GB), `~/capsprom_runs` 37 GB
 (`modeling_pilot_w_v1` 11 GB), `~/install` 6.9 GB of wheels.
