@@ -1,0 +1,165 @@
+# Study contract for the second local G3 CapsProm search of E3: stage S2 of the dimension
+# search (specs/g3_dimension_search_proposal.md, section 3). One TPE study per dataset over
+# frozen space v2, then the lock by rule B. It repeats capsprom-g3-local-study-v1 with one
+# change - the search space - so that the locks are regenerated over the dimension region
+# stage S1 opened (R-1045). Data, folds, seeds, epoch rule and final-fit rule come from
+# training contract v2 (DEP-1), unchanged. Every execution gate is closed, and the study
+# cannot be approved before the owner decides what becomes of E8 and E9 at the v1 locks
+# (E2's rider, R-1007).
+# tests/test_g3_local_study_v2.py on the pattern of tests/test_g3_local_study_v1.py is pending.
+study:
+  name: capsprom-g3-local-study-v2
+  version: 2.0.0
+  status: draft_awaiting_owner_approval
+  drafted_on: '2026-12-18'
+  research_log: R-1001, R-1007, R-1033, R-1045
+  experiment: E3
+  setting: local
+  group: G3
+  stage: S2 of specs/g3_dimension_search_proposal.md
+  specification: specs/model_group_selection_protocol.md; specs/modeling_methodology.md (G3 row, M-11, M-17)
+  confirmatory_use_enabled: false
+  supersedes: configs/capsprom_g3_local_study_v1.yaml
+  supersedes_scope: >-
+    the locks only, and only once this study has run. v1's locks stay the record of what the
+    refits v1 to v3, E8 (R-864) and E9 (R-867, R-960) were run at; see `cascade` below
+  owner_decisions:
+    D4: seed 42 for every trial, then the ten run seeds in the final fit (R-150)
+    D5: sequential median pruning over folds at rungs 2 and 4, after S unpruned start-up trials (R-149)
+    D6: K = 50, S = 10, sampler seed 20261110 - the same values and the same sampler seed as v1 (R-151)
+    D9: no starting trial in any local study (R-280)
+    E2: S2 may regenerate the locks (owner, 2026-12-16, "Pode regenerar", R-1007)
+    M-11: every dataset of the training contract gets a K = 50 study (R-232)
+    M-17: rule B lock, delta 0.01
+
+what_changes_from_v1:
+  search_space: >-
+    configs/capsprom_g3_frozen_space_v2.yaml instead of v1. output_dim moves from fixed_axes to
+    a search axis with values [8, 16, 32], and primary_dims extends from [8, 11] to [4, 11].
+    base_axes grows from 10 to 11, so every sampled point differs from v1's: this is a new
+    study, not a continuation, and v1's trials cannot be reused or compared trial by trial
+  everything_else: >-
+    unchanged - the 36 datasets, the folds, the criterion, the pruning rule and its rungs, the
+    sampler, the sampler seed, K, S, the epoch rule and the final-fit rule
+  comparison_that_matters: >-
+    descriptive, after the fact: the new lock against the v1 lock per dataset, in inner MCC and
+    in trainable parameters. No test partition takes part in it
+
+inherits:
+  frozen_space: configs/capsprom_g3_frozen_space_v2.yaml
+  frozen_space_sha256: b0f7851c34a1739fa19e6b7b1c88a5fda033a865ad3099bdeb4d772585b9375a
+  frozen_space_status_note: >-
+    v2 is itself a draft awaiting owner approval. This pin is the hash of that draft; if the
+    owner changes any value of the space, both files change version and this contract is redrafted
+  previous_study: configs/capsprom_g3_local_study_v1.yaml
+  previous_study_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
+  dimension_screening: configs/g3_dimension_screening_v1.yaml
+  dimension_screening_sha256: ca52c192508d11c510784896f6036b6d27be9a565c9d9450a30bb158dcfbd839
+  dimension_screening_readout: R-1045
+  training_contract: configs/prokaryotic_orig_common_training_v2.yaml
+  training_contract_sha256: a40f76347a16430247c938e8ce0efb43e490bed6c303f6ad55c9b0113bf83e94
+  materialization_record: manifests/provenance/prokaryotic_orig_common_training_v2_materialization/materialization.json
+  materialization_record_sha256: 40fc34b8bdd4674421dae6e055edbc24ef31066098efe0c8b3a03c8a82880eda
+  evaluation_protocol: configs/evaluation_protocol_v6.yaml
+  evaluation_protocol_sha256: 204520078626d55faf200e57f50774f27737fb34721a686c71cf378579b5c4f4
+  reference_configuration: configs/capsprom_basic_canonical_gpu_execution_v4.yaml
+  reference_configuration_sha256: e2c244d8b1d2559e11c35f4eb01778439fbdb54630af912f99c3ba4b87a8cdc2
+  seed_policy: specs/seed_policy.md
+
+data:
+  datasets: all 36 of the training contract, one study each (30 primary, 6 sensitivity reported apart)
+  inner_folds: [0, 1, 2, 3, 4]
+  test_partitions_read_by_the_search: false
+
+search:
+  space: frozen_space of configs/capsprom_g3_frozen_space_v2.yaml, built as CapsPromSearchSpace(**frozen_space)
+  sampler: optuna_tpe
+  multivariate: true
+  sampler_seed: 20261110
+  workers: 1  # sequential; parallel workers make TPE depend on timing
+  trials_k: 50
+  startup_trials_s: 10
+  starting_trials: []  # D9, R-280
+  trial_unit: one configuration trained on inner folds 0 to 4 of one dataset, seed 42, full epoch rule
+  criterion: mean inner-validation MCC at threshold 0.5 over the folds evaluated so far
+  pruning:
+    resource: folds, in the fixed order 0 to 4; epochs are never pruned (F-150)
+    rungs: [2, 4, 5]
+    rule: at rungs 2 and 4, a trial numbered S or later stops if its criterion is below the median criterion of the earlier trials of the same study at that rung
+  failed_trial: reported and kept in the ledger, not rerun under the same number; an infrastructure failure may be rerun under R-121 rule 1
+  core: src/capsprom/search.py (SearchSettings with one dataset of weight 1, no starting configs)
+
+training:
+  from: training contract v2 (neural block)
+  selection_seed: 42
+  maximum_epochs: 50
+  patience: 15
+  epoch_rule: lower_median_fold_best_epoch
+  fixed_axes: output_capsules 2, dynamic routing, decoder disabled, reconstruction weight 0. output_dim is no longer fixed
+
+lock:
+  rule: rule B of M-17; the completed five-fold trial with the fewest trainable parameters within 0.01 of the study's best criterion; ties to the lower trial number
+  record: >-
+    selected trial, its rank, best trial score and size, ledger and Optuna storage hashes,
+    whether any axis of the lock sits on a boundary of the frozen space, and - new in v2 - the
+    collapsed-fold count of the lock and of the best trial, as section 5 of the proposal requires
+    for a space that admits d_in above d_out
+  test_used_for_selection: false
+  report_beside_the_lock: the v1 lock of the same dataset, its criterion and its trainable parameters, descriptively
+
+cascade:
+  note: >-
+    This is the cost the owner accepted in E2 (R-1007), restated where it will be read. New locks
+    mean the configuration behind the routing ablation (E8, R-864) and the token-representation
+    ablation (E9, R-867, R-960) is no longer the selected one. Those readings do not transfer
+  options: >-
+    either they stay reported at the v1 locks with the difference stated in the text, or they are
+    rerun at the new locks. The decision is the owner's and is due before this contract is
+    approved, not after the study runs (the rider of E2)
+  refit_and_test: >-
+    S3 of the proposal. Not part of this contract: a refit under v3 training at the new locks, and
+    a test evaluation only if that becomes the best version, each its own contract and release
+
+cost_estimate:
+  inner_fits_before_pruning: 9000 (36 datasets x 50 trials x 5 folds)
+  measured_precedent: >-
+    study v1 ran 7146 fits in 59 h 01 min of wall clock on one RTX 3060 (R-304). That is the only
+    measured figure for this shape of work and it is the one to plan against
+  effect_of_the_wider_space: >-
+    unknown in sign for wall clock. Most of the new region is smaller than the v1 locks - in S1
+    the smallest qualifying cell held 0.287 to 0.494 of the anchor's parameters - and smaller
+    configurations train faster, but the space is wider by one axis and TPE spends its budget
+    differently. R-991 records a cost estimate that missed by more than twice when a rate was
+    carried across models, so no rate is carried here: the release must take a timing probe on
+    the first dataset before the rest, as the S1 release did
+  final_fits: not in this contract; they belong to the refit stage (S3)
+
+execution:
+  host: >-
+    to be named in the release, and free: unlike S1, this study computes its own anchors and has
+    no equivalence check against earlier hardware (E3, R-1032). The release names the host, its
+    environment and the determinism settings
+  policy: the remote usage policy in force at release time, and the storage rule of R-245
+  output_root: outputs/capsprom_g3_local_study_v2
+  tracking_uri: sqlite:///outputs/capsprom_g3_local_study_v2/mlflow.db
+  resume: the search ledger is rewritten atomically after each fit (search.py)
+  gpu_sharing: never with another run
+
+pending:
+  - >-
+    owner decision on E8 and E9 at the v1 locks (the rider of E2, R-1007). This contract is not
+    approvable before it: approving the study is accepting that the thesis's two ablations no
+    longer sit at the selected configuration
+  - owner approval of configs/capsprom_g3_frozen_space_v2.yaml, whose hash this contract pins
+  - >-
+    output_dim as an axis of capsprom.search_spaces.CapsPromSearchSpace, with its round trip and
+    its axis count tested; the d_out axis of the dense-base search (R-643) is the precedent
+  - a guard that refuses a sampled point whose primary-capsule output length is not positive
+  - tests/test_g3_local_study_v2.py, checking these pins and the settings against v1's
+  - an authorized bounded release for the search gate, naming the host and carrying a timing probe
+
+execution_gates:
+  owner_study_approval: false
+  search_enabled: false
+  final_fits_enabled: false
+  test_evaluation_enabled: false

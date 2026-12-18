@@ -81,6 +81,12 @@ axis cannot be an edit to the approved space.
   study reruns the search on all 36 datasets at K = 50, S = 10, the same sampler seed, giving
   new rule-B locks. The space file states that it supersedes v1 for the new study only; v1 and
   its locks stay as the record of what E8 and E9 were run at.
+
+  *Drafted 2026-12-18 after S1 passed at 13 of 13 datasets (R-1045).*
+  `configs/capsprom_g3_frozen_space_v2.yaml` takes `primary_dims` [4, 11] and the new axis
+  `output_dims` [8, 16, 32]; `configs/capsprom_g3_local_study_v2.yaml` pins it and changes
+  nothing else about the study. Both are drafts with every gate closed, and neither can be
+  approved before the rider of E2 below: what becomes of E8 and E9 at the v1 locks.
 - **S3, refit and test.** Only if S2's locks differ from the v1 locks on datasets that matter,
   and only as a separate thesis-scope decision: a refit under v3 training at the new locks and,
   if that is to become the best version, a new test evaluation. This stage is named here so the

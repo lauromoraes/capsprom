@@ -1,0 +1,120 @@
+# Frozen search space v2 of the local G3 CapsProm study (E3), drafted for stage S2 of the
+# dimension search (specs/g3_dimension_search_proposal.md, section 3). It supersedes v1 for
+# the new study only: v1 and its locks stay as the record of what E8 and E9 were run at.
+# v2 differs from v1 on two axes and nothing else. `output_dim` moves out of fixed_axes and
+# becomes a search axis, which changes base_axes and the axis count, and therefore the Sobol
+# and TPE sampling of every point - this is why v2 is a new version and not an edit (M-17,
+# Screening item 4). `primary_dims` extends downward to the floor stage S1 measured.
+# A G3 study contract pins this file by hash and builds its space with
+# CapsPromSearchSpace(**frozen_space). It does not change once a study has a state file.
+# It does not apply to E15, whose global space is screened on recon (M-18d).
+# A test on the pattern of tests/test_g3_frozen_space_v1.py is pending (see `pending`).
+frozen_space_contract:
+  name: capsprom-g3-frozen-space-v2
+  version: 2.0.0
+  status: draft_awaiting_owner_approval
+  drafted_on: '2026-12-18'
+  research_log: R-1001, R-1008, R-1033, R-1045
+  findings: F-193, F-219, F-221
+  supersedes: configs/capsprom_g3_frozen_space_v1.yaml
+  supersedes_scope: >-
+    the new G3 study only. v1 stays the frozen space of capsprom-g3-local-study-v1 and of the
+    refits v1 to v3, and its locks stay the configuration behind E8 (R-864) and E9 (R-867,
+    R-960). Nothing already run is reinterpreted under v2
+  role: search_space_for_the_second_local_g3_study
+  test_partitions_read: false
+
+inherits:
+  # v1 and the three screenings it rests on; v2 keeps every axis of v1 that S1 did not move.
+  frozen_space_v1: configs/capsprom_g3_frozen_space_v1.yaml
+  frozen_space_v1_sha256: b53dea8c857e2c4945a36f16043a479bd1672c89075c1beede9b6f3c56d0bdb4
+  dimension_screening: configs/g3_dimension_screening_v1.yaml
+  dimension_screening_sha256: ca52c192508d11c510784896f6036b6d27be9a565c9d9450a30bb158dcfbd839
+  dimension_screening_readout: R-1045
+  rule: specs/modeling_methodology.md, Part 3, rule A of M-17 (delta 0.01), as in v1
+
+derivation:
+  stage_s1: >-
+    Stage S1 of the dimension search (R-1045) ran, on the 13 screening datasets at seed 42 and
+    the five inner folds of train(D), the grid primary_dim {4, 6, the dataset's own lock} x
+    output_dim {8, 16, 32}, every other axis at that dataset's v1 lock. 520 fits, 521 jobs,
+    zero collapsed folds anywhere. The anchor equivalence check reproduced the v3 inner fold to
+    1e-12. The screening passed at 13 of 13 datasets: each has a cell within delta 0.01 of its
+    own anchor with fewer trainable parameters, and none loses more than delta at its smallest
+    qualifying cell.
+  primary_dims: >-
+    S1 measured primary dimension 4 and 6 below the locks (8, 10, 11 across the 13 datasets).
+    Dimension 4 qualifies at 11 of 13 datasets and 6 at 12 of 13, so the floor the data support
+    is 4; v2 takes [4, 11] whole, as v1 took the range of its lean set rather than only the
+    values screened. The parameter ratio of the smallest qualifying cell against its anchor runs
+    0.287 to 0.494.
+  output_dim: >-
+    S1 measured 8, 16 and 32. All three appear among qualifying cells (by cell, the count of
+    datasets where it qualifies: i4-o32 13, i4-o16 12, i6-o16 12, i6-o8 12, i4-o8 11, i6-o32 9,
+    i10-o8 5, i11-o8 3, i8-o8 3), so the axis takes the three screened values and does not
+    interpolate between them. 16 stays in the space, so the v1 locks remain reachable.
+  what_each_axis_rests_on: >-
+    The two extensions do not rest on the same evidence, and the difference is recorded here.
+    primary_dim 4 to 7 was inside the range screenings v1 and v2 sampled (integers 4 to 16,
+    equal bins; drawn values include 4, 5, 6 and 7), so v2 narrows that axis less than v1 did
+    rather than widening past what was screened. output_dim was fixed at 16 in every G3
+    screening, so the values 8 and 32 rest on stage S1 alone - one seed, five inner folds, 13 of
+    the 36 datasets, with every other axis at the lock. The study that uses this space will
+    therefore sample a region whose only evidence is S1, and the per-lock collapse rate is what
+    checks it.
+  unchanged_axes: >-
+    Every other axis keeps its v1 values and its v1 derivation (rule A on screenings v1 and v2,
+    the stride from screening v3). S1 held them at the lock, so it says nothing about them, and
+    widening an axis S1 did not read would not be supported by any screening.
+
+guards:
+  degenerate_corner: >-
+    R-838 saw degenerate fits without F1 at d_out 32 with d_in 16. v2's primary dimension stops
+    at 11, so that corner is outside the space. Within the space S1 observed zero collapsed
+    folds in 520 fits, the anchors included.
+  d_in_above_d_out: >-
+    R-626 saw the sparse head collapse when d_in outgrew d_out. The corner is admitted here
+    because S1 measured it directly at these sizes: i8-o8, i10-o8 and i11-o8 ran on 13 datasets
+    between them with zero collapsed folds, and all three qualify somewhere. The study must
+    still report the collapse rate per lock, as section 5 of the proposal requires.
+  valid_model: >-
+    The runner must refuse a point whose primary-capsule output length is not positive at the
+    dataset's window, as the S1 runner does per cell.
+
+# Field names and value forms of capsprom.search_spaces.CapsPromSearchSpace. Two-element
+# lists of the continuous axes are [low, high] with the screening mappings (filters
+# log-uniform in multiples of 32, channels log-uniform integers, learning rate
+# log-uniform); the other lists are the allowed values.
+frozen_space:
+  convolution_filters: [224, 480]
+  convolution_kernels: [9, 11, 13]
+  primary_channels: [12, 43]
+  primary_dims: [4, 5, 6, 7, 8, 9, 10, 11]   # v1: [8, 9, 10, 11]
+  primary_kernels: [7, 9, 11, 13, 15]
+  primary_strides: [1, 2]
+  output_dims: [8, 16, 32]                   # new axis; v1 fixed it at 16
+  routing_iterations: [2, 3, 4]
+  routing_gradient_modes: [final_iteration, full]
+  learning_rate: [0.0005345, 0.0007654]
+  batch_sizes: [32, 64]
+
+fixed_axes:
+  output_capsules: 2
+  routing_mode: dynamic
+  decoder_mode: disabled
+  reconstruction_weight: 0.0
+
+parameter_range_of_the_screened_members:
+  note: >-
+    trainable parameters observed in S1, for reference only. The smallest qualifying cell per
+    dataset ranged from 120084 (anabaena, i4-o8) to 478480 (CNNProm E. coli sigma70, i4-o8);
+    the v1 locks these replace ranged from 382671 to 1172096. Every other axis sat at the lock,
+    so these are not the extremes of v2's space.
+
+pending:
+  - >-
+    output_dim as an axis of capsprom.search_spaces.CapsPromSearchSpace. It is in fixed_axes
+    today; the d_out axis of the dense-base search (R-643) is the precedent. Until that lands,
+    CapsPromSearchSpace(**frozen_space) rejects this file.
+  - tests/test_g3_frozen_space_v2.yaml on the pattern of tests/test_g3_frozen_space_v1.py, checking v2 against the S1 readout and these pins
+  - owner approval of this file, before any study contract pins it by hash
