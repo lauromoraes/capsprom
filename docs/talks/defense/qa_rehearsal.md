@@ -162,10 +162,21 @@ computer-science side's beyond those already listed.
 
 18. **Why capsule networks for promoters at all?**
     A capsule is a vector whose length encodes the presence of a pattern and whose
-    orientation keeps how it appears; routing lets lower-level patterns vote for the
-    class they agree with. Promoter elements are short motifs whose arrangement
+    orientation is meant to keep how it appears; routing lets lower-level patterns vote
+    for the class they agree with. Promoter elements are short motifs whose arrangement
     matters, which pooling discards. Whether this helps is the hypothesis, tested
     against CNNProm and isolated from the stem by Experiment 3. **[pending: the answer]**
+
+    If pressed on the orientation half of that motivation, concede it rather than
+    defend it. The thesis reads the class-capsule directions on two test panels
+    (discussion, “What the class capsules hold”) and finds them nearly
+    fixed on CDBProm *Anabaena* sp., where the model scores well, with no class
+    information this reading detects; they vary and carry the class on iPro-MP 15
+    *P. putida*, where it scores poorly. So on the panel where the model works, the
+    capsules behave almost as two scalars and the orientation argument is not what
+    is paying off. Two panels cannot say whether that tracks accuracy or the many
+    other things that differ between them. The motivation for the architecture
+    therefore rests on the comparison against CNNProm, not on this reading.
 
 19. **What is new relative to your 2022 CapsProm article?**
     The basic two-class-capsule CapsProm replaces the published single-capsule version,
