@@ -21967,3 +21967,8 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
   - These are medians over datasets of unpaired values; no difference between models was computed, and none has an interval.
 - **Not done.** No reliability diagram was drawn; the bins are stored (ten per seed: count, mean score, fraction of positives) so it can be drawn without reading a prediction again, and whether it enters the thesis is the owner's decision. The genomic GC-matched panels were not read. Sensitivity C was not read.
 - **State.** No contract, release, lock, threshold or model choice changed. The thesis text of chapter 8 is the review session's to write from this entry.
+
+## R-1047 · 2026-12-18 · Correction to R-1046: the code commit of the calibration reading
+
+- **Corrects.** R-1046 named HEAD `01c7e92f` as the commit the code was archived from. The archive was taken at 2026-12-18T12:40Z, when HEAD was `73f29639`; the commit was written from memory instead of read.
+- **Effect on the result.** None. The three files the reading uses from the archive (`src/capsprom/evaluation.py`, `src/capsprom/confirmatory_contrasts.py`, `configs/confirmatory_contrasts_v2.yaml`) do not differ between the two commits (`git diff --stat` is empty), and the script is identified by its own hash in R-1046.
