@@ -1,0 +1,36 @@
+% !TEX root = ../main.tex
+% Generator: capsule_logo_selection.py (Template C); data: the capsule internals reading of
+% the tuned CapsProm, promoter windows of the fold-training partitions; no test row is read.
+% The drawn units are identified in capsule_logo_selection_units.csv, for the appendix.
+% Printed at 150 mm x 100.3 mm (\textwidth, never rescaled); see specs/thesis_figure_spec.md.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/capsule_logo_selection.pdf}
+\caption[Sequence logos of selected units of the tuned CapsProm]{Windows that selected units of
+the tuned CapsProm respond to, on fold-training promoters, with two controls. \textbf{A}: units
+of the stem, window 13 bp. \textbf{B}: primary capsules, window 21 bp. The window is the
+receptive field of the unit, not an alignment of promoters, and each row is one unit of one
+fold of a dataset of \textit{Shigella flexneri},
+\textit{Pseudomonas putida}, \textit{Thermococcus kodakarensis},
+\textit{Burkholderia cenocepacia}, \textit{Sinorhizobium meliloti} and
+\textit{Pseudomonas aeruginosa}. The columns are the trained unit on real promoters, the same
+unit with the stem and primary weights randomized, and the trained unit on promoters shuffled
+with their dinucleotide counts kept. A unit responds to a window when its response is
+positive and passes a threshold that about 1\% of shuffled promoters pass, each column against
+the threshold of its own weights. Letter height is the information content of the position
+against a uniform background, on one $0$--$2$ bit axis in every panel; $n$ is the number of
+windows behind the logo. The units were chosen in code, not by eye: those with at least ten
+windows and no repeat flag that matched in the most of the 15 fits, one per dependency
+cluster, which makes them the most reproducible units of their networks, not typical ones.
+
+Two readings limit the figure. Randomized weights also give structured logos, so height alone
+does not show what the network learned. And on shuffled promoters a unit gives a logo much like
+the one it gives on real promoters, at a comparable rate: over the 58 stem and 36 primary units
+with at least ten windows, the median window count is 16 and 17 on shuffled promoters against
+24.5 and 32.5 on real ones, under the same threshold. A logo therefore describes the sequence
+preference of the unit rather than an enrichment specific to promoters. Total information
+content is not compared across columns: it is biased upward when fewer windows enter it, and
+the columns differ in that. No collection of known motifs was consulted, and no element is
+named.}
+\label{fig:capsule-logo-selection}
+\end{figure}
