@@ -3288,6 +3288,27 @@
       "notes": "Timing probe of the S2 search, required by the release before the remaining studies (R-1064, authorized in R-1071). Ten fits on the first dataset of training contract v2. Snapshot commit 2a28451e, 976 files verified file by file on the host. The ten fits stay in the ledger and are not repeated: the full run resumes from them. Exit code 0 after 5 min 42 s: 10 fits, two complete five-fold trials and a third open, no traceback. 34.2 s a fit, read out in R-1072.",
       "finished_at_utc": "2026-12-18T21:21:24Z",
       "exit_code": 0
+    },
+    {
+      "job_id": "capsprom-g3-local-study-v2-search",
+      "host": "bioserver03",
+      "status": "running",
+      "started_at_utc": "2026-12-18T21:54:57Z",
+      "last_checked_at_utc": "2026-12-18T21:55:10Z",
+      "launcher": "nohup_setsid",
+      "pid": 45294,
+      "configuration": "configs/capsprom_g3_local_study_v2_search_release_v1.yaml",
+      "configuration_sha256": "f1343dd5e3ae8d8596fdf8a2afc971c62b7d3dfee259a576148d9725adb26191",
+      "command": "logs/run.sh under setsid nohup: cd /mnt/nupeb/dprom/capsprom_g3_local_study_v2 && CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=src /home/lauro/.conda/envs/capsprom-py313/bin/python scripts/run_g3_local_study.py search --study configs/capsprom_g3_local_study_v2.yaml --release configs/capsprom_g3_local_study_v2_search_release_v1.yaml --device cuda",
+      "log_path": "/mnt/nupeb/dprom/capsprom_g3_local_study_v2/logs/run.log (appended, never truncated)",
+      "exit_code_path": "/mnt/nupeb/dprom/capsprom_g3_local_study_v2/logs/run_exit_code",
+      "result_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_local_study_v2/outputs/capsprom_g3_local_study_v2/search/<dataset>/ledger.json (36 datasets)"
+      ],
+      "checkpoint_paths": [
+        "/mnt/nupeb/dprom/capsprom_g3_local_study_v2/outputs/capsprom_g3_local_study_v2/search"
+      ],
+      "notes": "Stage S2 of the G3 dimension search: one TPE study per dataset of training contract v2 over frozen space v2, 50 trials, 9000 fits before pruning. Authorized by the owner (R-1071) and launched after the timing probe (R-1072) projected 85.5 h before pruning and 67.9 h at v1's pruning ratio, both below the release's 120 h stop rule. Resumes the anabaena ledger from the probe's 10 fits. Snapshot commit 2a28451e. GPU verified free immediately before launch."
     }
   ],
   "policy": "configs/capsprom_remote_usage_policy_v3.yaml",

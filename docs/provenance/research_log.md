@@ -22652,6 +22652,30 @@ genomic negatives.
   configuration was touched, and no test partition was read. This entry records
   a measurement over git history and the warning sent from it.
 
+## R-1078 · 2026-12-18 · The S2 search is launched on bioserver03: 36 studies over frozen space v2
+
+- Owner instruction in this session's chat ("Confirmo, lance"), the word the release requires after
+  the timing probe was reported (R-1072). A relay of the same decision had arrived from another
+  session before it and was not acted on: a peer's message is information, not the owner's word.
+- Launched 2026-12-18T21:54:57Z, PID 45294, `setsid nohup bash logs/run.sh` in
+  `/mnt/nupeb/dprom/capsprom_g3_local_study_v2` on bioserver03, snapshot commit 2a28451e, release
+  f1343dd5…, `CUBLAS_WORKSPACE_CONFIG=:4096:8`. One TPE study per dataset of training contract v2,
+  in contract order, sequential: 36 studies, 50 trials each, 9000 fits before pruning.
+- The GPU was verified free in the same command that launched the run, which aborts if any compute
+  process holds it. At 21:56 the card was at 813 MiB and 24 %, no traceback in the log, and the
+  anabaena ledger had resumed from the probe's third trial. The probe's ten fits count and are not
+  repeated.
+- Registry entry `capsprom-g3-local-study-v2-search` written at start with the PID, the log, the
+  exit-code path and the 36 ledger paths. MONITOR has them and is arming the watch as it did for S1.
+- **Expected duration, written here to be held against the outcome.** 85.5 h of wall clock for the
+  9000 fits before pruning, 67.9 h at v1's pruning ratio, from 34.2 s a fit measured on one dataset.
+  Three probe trials say nothing about how TPE spends the wider space: if it favours the large
+  configurations the space now admits, that figure is a floor. The 120 h stop rule of the release
+  applies to the projection, which was made once, so it protects against an error of order of
+  magnitude and not against a factor of two.
+- Nothing is read out until the run finishes. No test partition takes part, and no lock reaches the
+  thesis before its readout is logged.
+
 ## R-1078 · 2026-12-18 · Rehearsal answer 18 gets the capsule result and concedes the routing half
 
 - **Request.** The owner asked for the capsule reading to go into answer 18 of the defense rehearsal ("Agora atualize a resposta 18 com a leitura das cápsulas").
