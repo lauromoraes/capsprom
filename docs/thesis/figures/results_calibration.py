@@ -56,7 +56,7 @@ def main():
         if key == "LR":
             assert (my < mx).all()
         if key == "XGB":
-            assert round(float(np.abs(my - mx).max()), 2) == 0.06
+            assert 0.060 < float(np.abs(my - mx).max()) < 0.061
         ax.plot(mx, my,
                 color=INK, linewidth=1.3, marker="o", markersize=2.6, zorder=3)
         ece = model["summary"]["primary"]["expected_calibration_error"]["median"]

@@ -22443,3 +22443,11 @@ reading added to chapter 8 earlier today in R-1046.
 - **Checks.** Thesis compiles with exit 0, 179 pages, no undefined reference, the single
   pre-existing overfull hbox; the figure page was viewed; fonts embedded Latin Modern; ruff
   clean. The grayscale render and `make check-remote` were not run.
+
+## R-1070 · 2026-12-18 · Correction to R-1069: the XGBoost bound is 0.061, not 0.06
+
+R-1069 and the chapter 8 paragraph said the median XGBoost curve stays within 0.06 of the
+diagonal. The largest departure is 0.060071 (recomputed by the thesis review session from the
+same file), so the stated bound was exceeded by 7e-5; the generator's assert rounded to two
+decimals and let it pass. The text now says 0.061 and the assert checks 0.060 < max < 0.061.
+No other value changes; the figure itself is unchanged.
