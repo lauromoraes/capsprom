@@ -22211,3 +22211,23 @@ held a model of its own.
   contract's. That changed the space's bytes, so the contract's pin was recomputed a second time
   today: 55df11dc… → b68446cf79b33562e968e1f744b52fbf85867e4b18a9c4f8263e30726b76e44f, verified
   against the file on disk. Neither file has a state file yet, so neither is frozen.
+
+## R-1063 · 2026-12-18 · `tests/test_g3_local_study_v2.py`: the study contract held to its own claim of one change
+
+- The contract of the second local G3 study claims, in `what_changes_from_v1`, that it repeats
+  study v1 with the search space changed and nothing else. The test holds it to that against the v1
+  contract itself, block by block, instead of restating v1's values by hand: the `search` block may
+  differ from v1's in `space` and in no other key, `data` must be identical, and `training` may
+  differ only in `fixed_axes`, which is where `output_dim` stops being fixed. A drift in D4, D5, D6
+  or D9 fails the test without anyone having to notice it.
+- Also checked: the seven pins; that the pinned space is the one with the axis (11 dimensions,
+  `output_dim` last) while v1's still has 10; that `final_fits` is absent here, because the refit
+  belongs to S3; that `owner_study_approval` is the only open gate and every other is closed; and
+  that no test partition is read by the search or used for selection.
+- The release test is written now and is not idle while the release is pending: with no release file
+  present it asserts that the search gate is closed, and when one appears it must carry this
+  contract's hash, the same frozen space, training contract and materialization record, and open
+  `search_enabled` alone.
+- The `pending` list of the contract is down to its last item: an authorized bounded release for the
+  search gate, naming the host and carrying a timing probe. Full suite on bioserver04: 1798 passed,
+  79 skipped.

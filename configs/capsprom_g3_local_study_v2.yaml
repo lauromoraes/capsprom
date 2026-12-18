@@ -154,7 +154,6 @@ execution:
   gpu_sharing: never with another run
 
 pending:
-  - tests/test_g3_local_study_v2.py, checking these pins and the settings against v1's
   - an authorized bounded release for the search gate, naming the host and carrying a timing probe
 
 execution_gates:
