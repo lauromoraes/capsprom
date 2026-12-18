@@ -22651,3 +22651,13 @@ genomic negatives.
 - **State.** Nothing ran. No gate, contract, lock, dataset, split or
   configuration was touched, and no test partition was read. This entry records
   a measurement over git history and the warning sent from it.
+
+## R-1078 · 2026-12-18 · Rehearsal answer 18 gets the capsule result and concedes the routing half
+
+- **Request.** The owner asked for the capsule reading to go into answer 18 of the defense rehearsal ("Agora atualize a resposta 18 com a leitura das cápsulas").
+- **What was already there.** The orientation concession, carried in by R-1030 with the per-panel wording the owner required. It was left untouched.
+- **The pending answer, now given.** Answer 18 asked whether capsules help and left it open. Experiment 2 answers it: a median cluster effect of +0.033 MCC, 95 % cluster-bootstrap interval 0.021 to 0.041, positive in all 24 dependency clusters, ahead on 29 of the 30 primary datasets (Section 8.3.1). The answer states the size of the claim, three hundredths of MCC, and that both models find the same datasets hard.
+- **The routing half, conceded.** A second paragraph gives what R-1065 put into the discussion: uniform coupling changes nothing at the output (inner-fold median 0.0006, test median -0.0007, interval not excluding zero on the positive side), while the coupling coefficients of the final models do leave the uniform value. The mechanism operates and does not matter; the second class capsule reads as output structure rather than as the means to a routing effect, with the limit that the published single-capsule model was not trained under this protocol.
+- **Why this belongs in answer 18.** The question asks why capsule networks at all. Both halves of the stated motivation, routing agreement and orientation, are now conceded by readings of this thesis, and the architecture is defended by the comparison against CNNProm alone. The answer says so with a number instead of leaving the concession unquantified.
+- **Not claimed.** No figure from Experiment 4 was brought in, so the answer does not address how much of the +0.033 is the search and how much the architecture; the search-gain reading puts the search at about one hundredth with an interval including zero, and that belongs to another question.
+- **Scope.** `docs/talks/defense/qa_rehearsal.md` only. No contract, release, dataset, split or gate changed. Nothing was trained. No test partition was read: every figure comes from chapter 8 and from R-1065.

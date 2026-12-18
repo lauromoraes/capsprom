@@ -165,7 +165,23 @@ computer-science side's beyond those already listed.
     orientation is meant to keep how it appears; routing lets lower-level patterns vote
     for the class they agree with. Promoter elements are short motifs whose arrangement
     matters, which pooling discards. Whether this helps is the hypothesis, tested
-    against CNNProm and isolated from the stem by Experiment 3. **[pending: the answer]**
+    against CNNProm and isolated from the stem by Experiment 3. The answer is yes, and it
+    is modest: the tuned CapsProm is ahead of CNNProm by a median cluster effect of
+    +0.033 MCC, with a 95 % cluster-bootstrap interval of 0.021 to 0.041, positive in all
+    24 dependency clusters and ahead on 29 of the 30 primary datasets. Three hundredths of
+    MCC is the size of the claim, and the two models find the same datasets hard.
+
+    If pressed on the routing half of the motivation, concede it. Experiment 5 replaces
+    dynamic routing with uniform coupling and finds no difference at the output: the
+    inner-fold median moves 0.0006 and the test median -0.0007, with an interval that does
+    not exclude zero on the positive side. The mechanism does operate — the coupling
+    coefficients of the final models leave the uniform value — but it does not matter for
+    the score. The second class capsule, introduced so that primary capsules could
+    distribute their coupling between competing destinations, therefore reads better as an
+    output structure, two lengths compared under the margin loss, than as the means to a
+    routing effect (discussion, “Comparison With Prior Work”). The published single-capsule
+    model was not trained under this protocol, so that is a statement about mechanism and
+    not about accuracy.
 
     If pressed on the orientation half of that motivation, concede it rather than
     defend it. The thesis reads the class-capsule directions on two test panels
