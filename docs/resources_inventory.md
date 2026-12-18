@@ -173,6 +173,17 @@ idle (load 0.08 of 20 threads), 61 of 62 GB of RAM available, GPU at 0% with
 1 MiB in use, `/mnt` at 43% with 4.0 TB free, `/` at 87% with 57 GB free, up since
 the boot of 2026-12-15 17:54 UTC.
 
+S1 ran and ended: timing probe from 19:03:37 to 19:07:21 UTC on 2026-12-17 (exit
+0), run from 00:28:59 to 03:39:02 UTC on 2026-12-18 (3 h 10 min, exit 0). The run
+folder holds 6.1 GB at 21:18 UTC on 2026-12-18: 521 result files (the equivalence
+job and 520 fold jobs), 1,042 checkpoints, `decide.json` and probe outputs written
+later by its owner. `/mnt` stays at 43% with 4.0 TB free; the host has not
+restarted. The reservation is over; the hold on `capsprom_g3_local_final_v3` lasts
+while the S1 folder links to it. At 21:15:41 UTC on 2026-12-18 another GPU job
+started on the host: a search probe of the G3 local study v2
+(`/mnt/nupeb/dprom/capsprom_g3_local_study_v2`, 137 MB, at most 10 fits), still
+running at 21:19 UTC.
+
 `homegpu01`, home 96 GB: `~/dprom` 43 GB (`capsprom_g3_token_ablation_a1_v1` 25 GB,
 `capsprom_g2a_local_final_v1_h2` 14 GB), `~/capsprom_runs` 37 GB
 (`modeling_pilot_w_v1` 11 GB), `~/install` 6.9 GB of wheels.
