@@ -243,7 +243,13 @@ the five fold models raised the median of the matched CNN to 0.816. Eight of
 the 300 final models of the matched CNN on the primary datasets, one seed each
 on eight datasets, predicted every test sequence as a non-promoter (MCC 0),
 whereas no final model of the tuned CapsProm or CNNProm did; the protocol
-scores such runs as they are. Read without these eight runs, the median
+scores such runs as they are. These runs still ranked the test sequences:
+their AUROC stayed in the usual range, and every score sat at a ceiling just
+below the threshold. A diagnostic of the stored scores and of the inner folds
+that failed in the same way attributes that ceiling to saturation of the
+two-unit output (Section~\ref{sec:models-cnn-controls}); the weights of these
+runs were not read, so the mechanism is an attribution and not a measurement.
+Read without these eight runs, the median
 cluster effect is $+0.016$, again positive in 21 of 24 clusters, so the
 contrast does not rest on them.
 
@@ -305,8 +311,9 @@ over the 30 primary datasets of the median over seeds.
 \begin{table}[htbp]
 \centering
 \caption{Descriptive test metrics on the 30 primary datasets: median over
-datasets of the median over seeds (strategy A, threshold 0.5). The prevalence of
-promoters in the test sets is 0.333. LR, logistic regression; Sens., sensitivity;
+datasets of the median over seeds (strategy A, threshold 0.5). The median
+prevalence of promoters over the datasets is 0.333, and it ranges from 0.219 to
+0.501. LR, logistic regression; Sens., sensitivity;
 Spec., specificity; Prec., precision; Bal.\ acc., balanced accuracy.}
 \label{tab:results-other-metrics}
 \footnotesize
@@ -345,8 +352,9 @@ The classical baselines are weaker on every metric: against the tuned CapsProm,
 the median per-dataset AUROC difference is 0.14 for both and the AUPRC
 difference 0.22 to 0.23, with the neural model ahead on all 30 datasets except
 one in AUROC against logistic regression. Logistic regression predicted
-positive for a median of 47\% of the test sequences against a prevalence of
-33\%, trading precision (0.589) for sensitivity, whereas XGBoost predicted
+positive for a median of 47\% of the test sequences against a median
+prevalence of 33\%, trading precision (0.589) for sensitivity, whereas XGBoost
+predicted
 positive for 29\% and had the higher specificity (0.843) and the lower
 sensitivity (0.597); their MCCs are nearly equal for these opposite reasons.
 
@@ -802,8 +810,12 @@ all 36 datasets was stopped after three datasets to free the GPUs for the
 experiments of this chapter, so it is not compared here. A study of the
 dimensions of the primary and class capsules found, on each of six datasets, a
 region of smaller capsules whose inner MCC stays within 0.01 of the tuned
-dimensions with 28\% to 42\% of the parameters. A-CapsProm was not run in this
-version.
+dimensions with 28\% to 42\% of the parameters. That study of capsule
+dimensions is not part of the declared design of this experiment and is
+reported as a related reading. A-CapsProm was not run in this version, and
+neither was the fine-tuned DNA-BERT of
+Table~\ref{tab:protocol-experiments}: the language model enters here only as
+the frozen encoder described above.
 
 Chapter~\ref{chap:discussion} interprets these results, compares them with
 prior work, and examines the threats to their validity.
