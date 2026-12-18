@@ -1,0 +1,19 @@
+% !TEX root = ../main.tex
+% Generator: results_calibration.py (Template C); data: the ten equal-frequency bins per seed
+% of the descriptive calibration reading, test partitions, strategy A, raw scores; descriptive.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/results_calibration.pdf}
+\caption[Reliability diagrams of the raw test scores]{Reliability diagrams of the raw
+test scores of the five models on the 30 primary datasets. The bins are the ten
+equal-frequency bins of the ECE, so each holds a tenth of the scored records of its test
+partition and the points gather where the scores do. Each thin line is one dataset: the
+median over seeds, bin by bin, of the mean score and of the observed fraction of
+promoters. The dark line is the median of those curves over the datasets, and the
+dashed diagonal marks a score equal to the observed fraction. The number in each panel
+is the median ECE of Table~\ref{tab:results-calibration}; it is computed per seed and is
+not the distance between the dark line and the diagonal. Logistic regression was fitted
+once, so its lines carry no median over seeds. No calibrator was applied, and the
+reading is descriptive.}
+\label{fig:results-calibration}
+\end{figure}

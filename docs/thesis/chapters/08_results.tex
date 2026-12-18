@@ -378,9 +378,11 @@ after the confirmatory contrasts, with the Brier score, the binary log-loss,
 and the expected calibration error (ECE) over ten equal-frequency bins. Only
 the raw scores were read: no calibrator was fitted on out-of-fold training
 predictions in this version, so the sigmoid and isotonic conditions admitted by
-the protocol were not executed, and the reliability diagrams were not drawn.
+the protocol were not executed.
 Table~\ref{tab:results-calibration} gives, for each model, the median over the
-30 primary datasets of the median over seeds.
+30 primary datasets of the median over seeds, and
+Figure~\ref{fig:results-calibration} draws the reliability diagrams from the
+same ten bins.
 
 \begin{table}[htbp]
 \centering
@@ -423,6 +425,18 @@ computed with the scores clipped at the floating-point epsilon, which reaches
 the 4,275 of 717,050 scored records of CNNProm and the 1,181 of the matched
 CNN that are exactly 0 or 1, and none of the tuned CapsProm or of the
 classical baselines.
+
+\input{figures/results_calibration}
+
+Figure~\ref{fig:results-calibration} shows the form of the departure. The
+scores of the tuned CapsProm are less extreme than the outcomes: on the median
+curve, the bin with a mean score of 0.33 holds 19\% of promoters and the bin
+at 0.74 holds 91\%. CNNProm departs the other way at both ends of that range:
+its bin at 0.20 holds 24\% of promoters and its bin at 0.98 holds 84\%.
+Logistic regression lies below the diagonal in all ten bins, and XGBoost stays
+within 0.06 of it. These values are read from the median curve over the
+datasets, bin by bin, and the bins hold equal numbers of records, so the
+middle of each neural curve rests on few bins.
 
 \subsection{Negative-control reading on genomic negatives}\label{sec:results-negative-control}
 

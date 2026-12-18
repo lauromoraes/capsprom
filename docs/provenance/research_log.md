@@ -22418,3 +22418,28 @@ reading added to chapter 8 earlier today in R-1046.
   multiply defined label, no overfull vbox, no float warning, and the single
   pre-existing overfull hbox of 1.549 pt at lines 16-32 of main. The underfull
   hbox count goes from 21 to 22, the new one inside the appendix longtable.
+
+## R-1069 · 2026-12-18 · Reliability diagrams drawn from the stored bins of the calibration reading (descriptive)
+
+- **Why.** The protocol declares reliability diagrams in the calibration family; R-1046 stored
+  the ten equal-frequency bins per seed but drew none. The owner asked for the diagram
+  ("Desenhar o diagrama de confiabilidade a partir das faixas gravadas") and accepted the draft
+  for the thesis ("Aceito, levar à tese"), both on 2026-12-18.
+- **What.** `docs/thesis/figures/results_calibration.py` reads only
+  `outputs/remote_snapshots/calibration_reading_v1/calibration_reading_v1.json` (sha256
+  `453230b8…`, R-1046); no prediction was read and nothing was run on test data. Five panels,
+  30 primary datasets: per dataset the median over seeds, bin by bin, of the mean score and of
+  the positive fraction; a dark line with the median of those curves over datasets. Rendered on
+  the workstation environment (a figure, seconds).
+- **Thesis.** Chapter 8, calibration subsection: the sentence saying the diagrams were not drawn
+  is replaced by a reference to the new figure, and one paragraph reads it. Values stated in
+  the text are asserted in the generator: tuned CapsProm, bins at mean score 0.33 and 0.74 hold
+  19% and 91% of promoters; CNNProm, bins at 0.20 and 0.98 hold 24% and 84%; logistic
+  regression below the diagonal in all ten bins; XGBoost within 0.06 of it.
+- **Limits.** Raw scores only. The dark line is a median of curves, not a pooled curve, and its
+  distance to the diagonal is not the ECE. Equal-frequency bins leave few points in the middle
+  of the neural curves. Logistic regression has one seed. No cause is tested; sensitivity
+  datasets, genomic panels and the fold-mean scoring are not drawn.
+- **Checks.** Thesis compiles with exit 0, 179 pages, no undefined reference, the single
+  pre-existing overfull hbox; the figure page was viewed; fonts embedded Latin Modern; ruff
+  clean. The grayscale render and `make check-remote` were not run.
