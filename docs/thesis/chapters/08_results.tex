@@ -89,10 +89,9 @@ Appendix~\ref{app:historical-audits}.
 
 \section{Experiment 1: Classical Baselines}\label{sec:results-baselines}
 
-The results of the remaining sections follow the experiment numbers of
-Table~\ref{tab:protocol-experiments}. Experiments~1 to~4 are reported on the
-held-out test partitions of the 30 primary prokaryotic datasets, in 24
-dependency clusters, with the six iPro-MP sensitivity datasets reported apart.
+Experiments~1 to~4 are reported on the held-out test partitions of the 30
+primary prokaryotic datasets, in 24 dependency clusters, with the six iPro-MP
+sensitivity datasets reported apart.
 Every model was fixed before its test partition was read: hyperparameters,
 epochs, and the classical baseline of each dataset were chosen on the inner
 folds, and no test result changed any of them. The test MCC of a stochastic
@@ -377,7 +376,9 @@ carries no $p$-value, and no model was changed from it.
 negatives to genomic GC-matched negatives, for the same final models and the
 same test promoters: the median over the 24 dependency clusters of the 30
 primary datasets, with the cluster-bootstrap 95\% interval, and the median
-dataset score on each panel (over all 36 datasets).}
+dataset score on each panel (over all 36 datasets). The drop is the median of
+the cluster drops, not the difference of the two score columns, which are
+medians over a different set of datasets.}
 \label{tab:results-negative-control}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
