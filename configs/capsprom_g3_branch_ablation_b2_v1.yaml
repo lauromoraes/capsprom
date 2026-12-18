@@ -4,13 +4,16 @@
 # The reference is G3 refit v3 itself (configs/capsprom_g3_local_final_v3.yaml), not retrained.
 # Pilot P promoted A4 with A6 as its information control (R-239); pilot K put both on the lock of
 # three datasets and adopted neither (R-839). This contract is a descriptive ablation outside
-# every Holm family (M-16), drafted at the owner's request and not yet approved.
+# every Holm family (M-16), approved by the owner with every execution gate closed (R-1042).
 contract:
   name: capsprom-g3-branch-ablation-b2-v1
   version: 0.1.0
-  status: drafted_awaiting_owner_approval
+  status: design_approved_execution_blocked
+  approved_on: '2026-12-18'
+  approved_by: project_owner
+  approval_log: R-1042 ("Aprovo os dois")
   drafted_on: '2026-12-18'
-  research_log: R-226, R-239, R-839
+  research_log: R-226, R-239, R-839, R-1041, R-1042
   experiment: E10 arm B2 (descriptive, outside every Holm family, M-16)
   setting: local
   group: G3 branch arm B2
@@ -139,7 +142,7 @@ execution:
   returned_to_workstation: the plan state, the stage report, the per-fold state files and the MLflow store, checksum-verified; checkpoints and final models stay on the host
 
 execution_gates:
-  owner_contract_approval: false
+  owner_contract_approval: true
   epoch_selection_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false

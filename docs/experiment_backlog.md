@@ -21,7 +21,7 @@ Updated 2026-12-11 (through R-881).
 | Item (code) | Origin | State | Dependencies | Next step | Decides |
 | --- | --- | --- | --- | --- | --- |
 | CNNProm published-protocol replay (M-1) | R-343, R-348, R-352, R-353 | Contract approved; to run after the G1 and G3 tests, which are done; not run | None | Draft the run release; label results not comparable with the common protocol | Owner |
-| Second input and fusion at the locks, Exp 7 (E10) | R-239, R-839, R-1041 | Pilots only (P promoted A4; K adopted no arm). Two descriptive contracts drafted for the 36 locks, B1 (vector branch) and B2 (permuted control), gates closed, not approved; the driver cannot run them yet (final fits and test scoring have no vector path) | G3 refit v3 locks; driver code; the S1 screening release pins the driver file | Owner: approve or change the drafts, and decide on a decision-level fusion arm; then the driver code and tests, then releases | Owner |
+| Second input and fusion at the locks, Exp 7 (E10) | R-239, R-839, R-1041, R-1042 | Pilots only (P promoted A4; K adopted no arm). Two descriptive contracts approved for the 36 locks, B1 (vector branch) and B2 (permuted control), without a decision-level fusion arm; execution gates closed; the driver cannot run them yet (final fits and test scoring have no vector path) | G3 refit v3 locks; driver code; the S1 screening release pins the driver file | Driver code and tests once the driver file is free, then the epoch, final-fit and test releases | Owner (each release) |
 | Cross-study scoring, Exp 12 (E12) | R-160, M-9 | Overlap audit done; no inference contract | The E3 test (done) | Draft the inference contract (descriptive) | Owner |
 
 ## Waiting on an owner decision

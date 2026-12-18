@@ -21897,3 +21897,13 @@ In parentheses, the datasets above zero. Shuffling whole positives lowers positi
 - **Checks.** `tests/test_g3_branch_ablation_v1.py`, 4 passed: the v3 pins and settings, the pilot K engine values, and that nothing is open. `make check-remote`: 1,777 passed, 79 skipped, none failed. Ruff clean on the new test.
 - **State.** No run, no data read, no release, no lock or contrast changed.
 - **Next.** The owner approves or changes the drafts and decides on the fusion arm; then the driver code with its tests, once the screening release no longer pins that file or its owner clears the change; then the epoch, final-fit and test releases, each with its own authorization.
+
+## R-1042 · 2026-12-18 · Second-input ablation (E10, thesis Experiment 7): the two contracts approved, execution gates closed
+
+- **Approval (project owner, 2026-12-18, "Aprovo os dois").** Answer to the question whether the two drafts of R-1041 are approved as they stand, without the decision-level fusion arm. The approval covers the design of R-1041: arms B1 and B2 against G3 refit v3, the standardization and permutation rules, the three comparisons, and the reading on both the source and the genomic GC-matched test panels.
+- **Fusion arm.** Not run. The fusion-point half of E10's question stays answered by the preliminary study alone (A5 below A4 in all three datasets of pilot P, R-239), and the thesis text of Experiment 7 has to say so.
+- **Change.** In both contracts: `status` to `design_approved_execution_blocked`, the approval fields, the header line, and `owner_contract_approval: true`. Nothing of the design changed. Neither contract has a state file, so both were still editable. New hashes: B1 `c5f49e36ce48bd1b2af90652aa626c7031a233fd1f7400e810f282669062f7f9`, B2 `619918681d7d8f3e9540a6c688ac35f961751e37c6ec3e306b25120e17a3040b`; the hashes of R-1041 name the drafts.
+- **Still closed.** `epoch_selection_enabled`, `final_fits_enabled`, `test_evaluation_enabled`. No release exists, and none can be drafted while the items of `implementation_pending` stand: the driver does not read `branch_arm`, and its file is pinned by the authorized release of the G3 dimension screening (R-1033).
+- **Checks.** `tests/test_g3_branch_ablation_v1.py`, 4 passed, now asserting that the owner's approval is the only open gate. The complete suite was not rerun: since the run of R-1041 only these two contracts, their test and three documents changed.
+- **State.** No run, no data read, no release.
+- **Next.** The driver code and its tests once the driver file is free, then the epoch and final-fit releases, each with its own authorization.

@@ -1,4 +1,4 @@
-"""Second-input ablation (E10) at the G3 refit v3 locks: configs/capsprom_g3_branch_ablation_b*_v1.yaml (drafts)."""
+"""Second-input ablation (E10) at the G3 refit v3 locks: configs/capsprom_g3_branch_ablation_b*_v1.yaml."""
 
 from pathlib import Path
 
@@ -32,8 +32,8 @@ def test_the_draft_keeps_every_v3_setting_and_the_pilot_k_engine(key):
 
 
 @pytest.mark.parametrize("key", ARMS)
-def test_the_draft_opens_nothing_while_the_driver_cannot_run_it(key):
+def test_the_approval_opens_no_execution_gate_while_the_driver_cannot_run_it(key):
     arm = _load(ROOT / f"configs/capsprom_g3_branch_ablation_{key}_v1.yaml")
-    assert arm["contract"]["status"] == "drafted_awaiting_owner_approval"
-    assert not any(arm["execution_gates"].values())
+    assert arm["contract"]["status"] == "design_approved_execution_blocked"
+    assert [gate for gate, open_ in arm["execution_gates"].items() if open_] == ["owner_contract_approval"]
     assert arm["implementation_pending"] and arm["data"]["test_partitions_read"] is False
