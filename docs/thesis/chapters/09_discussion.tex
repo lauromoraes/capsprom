@@ -375,16 +375,46 @@ varies when the evidence is mixed and settles when it is not, would need the
 same reading on more panels than the two extracted here.
 
 This reading is descriptive and narrow. It covers the class capsules of one
-architecture on two panels, not the primary capsules or the routing
-coefficients, which were not extracted, and it says nothing about capsule
-networks in general. The angles it reports are small throughout, and no model
-with untrained weights was read, so how much of the dispersion the architecture
-and the squashing function produce on their own, before any training, is not
+architecture on two panels, not the stem or the primary capsules, which
+Section~\ref{sec:discussion-capsule-internals} reads separately, and not the
+routing coefficients, which were not extracted; and it says nothing about
+capsule networks in general. The angles it reports are small throughout, and no
+model with untrained weights was read here; the control of
+Section~\ref{sec:discussion-capsule-internals} replaces the stem and primary
+weights only. So how much of the dispersion the architecture and the squashing
+function produce on their own, before any training, is not
 established. Reading what a direction encodes, rather than whether it separates
 the classes, would require relating directions to annotated sequence features,
 which no experiment in this thesis does.
 
-Beyond this reading and the substitution sensitivity of Experiment~8, this
+\subsection{What the internal units respond to}\label{sec:discussion-capsule-internals}
+
+A second reading goes below the class capsules, to the units of the stem and to
+the primary capsules of tuned CapsProm. For every unit it collects the windows
+of the fold-training promoters that the unit responds to and summarizes them as
+a sequence logo, beside two controls: the same unit with the stem and primary
+weights randomized, and the trained unit on promoters shuffled with their
+dinucleotide counts kept. No test row is read.
+
+Figure~\ref{fig:capsule-logo-selection} shows six of those units, three of the
+stem and three primary capsules, chosen in code as the most reproducible of
+their networks rather than as typical ones. They carry the two limits of the
+reading. Randomized weights already give structured logos, so the height of a
+logo does not by itself show what training produced. And on shuffled promoters
+a unit responds at a comparable rate and gives a similar logo: over the 58 stem
+and 36 primary units with at least ten windows, the median window count is 16
+and 17 on shuffled promoters against 24.5 and 32.5 on real ones, under the same
+threshold.
+
+What a logo describes is therefore the sequence preference of a unit rather
+than an enrichment specific to promoters, and a structured logo is not by
+itself evidence that a unit learned a promoter element. Because the units drawn
+are the most reproducible ones, this is not a worst case. The reading names no
+element and consulted no collection of known motifs: relating these windows to
+annotated motifs is the comparison it does not make, and the one that a claim
+about promoter elements would require.
+
+Beyond these two readings and the substitution sensitivity of Experiment~8, this
 thesis does not interpret its models further, and it gives no uncertainty for
 an individual prediction: its intervals resample records, homology groups,
 datasets, or clusters, never a single sequence. Conformal prediction, which
@@ -403,6 +433,7 @@ Chapter~\ref{chap:experimental-protocol} and was not applied.
 %   with randomization and shuffled-input controls.
 
 \input{figures/class_capsule_orientation}
+\input{figures/capsule_logo_selection}
 
 Chapter~\ref{chap:conclusion} summarizes the contributions of the thesis, its
 limitations, and the work that follows from it.
