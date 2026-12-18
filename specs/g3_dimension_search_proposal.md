@@ -85,8 +85,10 @@ axis cannot be an edit to the approved space.
   *Drafted 2026-12-18 after S1 passed at 13 of 13 datasets (R-1045).*
   `configs/capsprom_g3_frozen_space_v2.yaml` takes `primary_dims` [4, 11] and the new axis
   `output_dims` [8, 16, 32]; `configs/capsprom_g3_local_study_v2.yaml` pins it and changes
-  nothing else about the study. Both are drafts with every gate closed, and neither can be
-  approved before the rider of E2 below: what becomes of E8 and E9 at the v1 locks.
+  nothing else about the study. *Both approved by the owner on 2026-12-18*, once the rider of
+  E2 below was settled. The execution gates stay closed: what is left before the search can run
+  is code, not a decision — `output_dim` as an axis of `CapsPromSearchSpace`, the positive
+  output-length guard, the two tests, and an authorized bounded release naming the host.
 - **S3, refit and test.** Only if S2's locks differ from the v1 locks on datasets that matter,
   and only as a separate thesis-scope decision: a refit under v3 training at the new locks and,
   if that is to become the best version, a new test evaluation. This stage is named here so the

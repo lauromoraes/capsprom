@@ -10,8 +10,9 @@
 study:
   name: capsprom-g3-local-study-v2
   version: 2.0.0
-  status: draft_awaiting_owner_approval
+  status: approved
   drafted_on: '2026-12-18'
+  approved_on: '2026-12-18'  # by the owner, in chat
   research_log: R-1001, R-1007, R-1033, R-1045
   experiment: E3
   setting: local
@@ -47,10 +48,11 @@ what_changes_from_v1:
 
 inherits:
   frozen_space: configs/capsprom_g3_frozen_space_v2.yaml
-  frozen_space_sha256: b0f7851c34a1739fa19e6b7b1c88a5fda033a865ad3099bdeb4d772585b9375a
+  frozen_space_sha256: 55df11dc2d0743655032329004c51fc970c82a440976032b2547b6e8e86ade4e
   frozen_space_status_note: >-
-    v2 is itself a draft awaiting owner approval. This pin is the hash of that draft; if the
-    owner changes any value of the space, both files change version and this contract is redrafted
+    v2 was approved by the owner on 2026-12-18, in the same decision that approved this contract.
+    This pin is the hash of the approved file; if any value of the space changes, both files change
+    version and this contract is redrafted
   previous_study: configs/capsprom_g3_local_study_v1.yaml
   previous_study_sha256: e174c721d0c140e4baceacbcdf18fd81c53faffdf573eac6bb9d8873eb10c92a
   dimension_screening: configs/g3_dimension_screening_v1.yaml
@@ -152,7 +154,6 @@ execution:
   gpu_sharing: never with another run
 
 pending:
-  - owner approval of configs/capsprom_g3_frozen_space_v2.yaml, whose hash this contract pins
   - >-
     output_dim as an axis of capsprom.search_spaces.CapsPromSearchSpace, with its round trip and
     its axis count tested; the d_out axis of the dense-base search (R-643) is the precedent
@@ -161,7 +162,7 @@ pending:
   - an authorized bounded release for the search gate, naming the host and carrying a timing probe
 
 execution_gates:
-  owner_study_approval: false
+  owner_study_approval: true  # the owner approved this contract on 2026-12-18, in chat
   search_enabled: false
   final_fits_enabled: false
   test_evaluation_enabled: false

@@ -12,8 +12,9 @@
 frozen_space_contract:
   name: capsprom-g3-frozen-space-v2
   version: 2.0.0
-  status: draft_awaiting_owner_approval
+  status: approved
   drafted_on: '2026-12-18'
+  approved_on: '2026-12-18'  # by the owner, in chat
   research_log: R-1001, R-1008, R-1033, R-1045
   findings: F-193, F-219, F-221
   supersedes: configs/capsprom_g3_frozen_space_v1.yaml
@@ -117,4 +118,3 @@ pending:
     today; the d_out axis of the dense-base search (R-643) is the precedent. Until that lands,
     CapsPromSearchSpace(**frozen_space) rejects this file.
   - tests/test_g3_frozen_space_v2.yaml on the pattern of tests/test_g3_frozen_space_v1.py, checking v2 against the S1 readout and these pins
-  - owner approval of this file, before any study contract pins it by hash

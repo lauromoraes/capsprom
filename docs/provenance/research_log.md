@@ -22125,3 +22125,32 @@ held a model of its own.
 - **What does not change.** The conclusion of Experiment 5 stands on the ablation itself: decision agreement between dynamic and uniform coupling is at or above 0.99 at all 117 checkpoints of R-1054, and the predeclared inner-MCC margin is met. Under the decision of R-1055 the chapter now rests the equivalence on the ablation rather than on inert coefficients, which is the stronger ground if a reader inspects the v3 model's coefficients.
 - **Also carried, for the record.** `afbb9d48` committed the heading line of R-1056 along with my own entry, because that session had appended it to the log and had not yet committed. Nothing was lost; both entries are intact.
 - **State.** No gate opened, no lock, contract or dataset changed, no test partition read. This entry changes nothing in the thesis.
+
+## R-1058 · 2026-12-18 · Owner approves frozen space v2 and the G3 local study v2 (stage S2 of the dimension proposal)
+
+- The owner approved both S2 contracts in chat ("Aprovo os dois"), after the rider of E2 was settled
+  in R-1055 (corrected by R-1057). `configs/capsprom_g3_frozen_space_v2.yaml` and
+  `configs/capsprom_g3_local_study_v2.yaml` move from `draft_awaiting_owner_approval` to `approved`,
+  each carrying `approved_on: '2026-12-18'`.
+- The study contract's `owner_study_approval` gate is now true. The three gates that spend GPU time
+  stay closed: `search_enabled`, `final_fits_enabled`, `test_evaluation_enabled`. Approval of the
+  contract is not authorization of a run; the run still needs a bounded release.
+- Approving the space changed its bytes, so the study contract's pin was recomputed and rewritten:
+  `frozen_space_sha256` b0f7851c… → 55df11dc2d0743655032329004c51fc970c82a440976032b2547b6e8e86ade4e,
+  verified against the file on disk. The other six pins of the contract are unchanged and were not
+  re-verified in this entry; they were verified when the contract was drafted (R-1048).
+- The `pending` item "owner approval" was removed from each file. What remains is code, not a
+  decision: `output_dim` as an axis of `capsprom.search_spaces.CapsPromSearchSpace` (precedent: the
+  d_out axis of the dense-base search, R-643), a guard refusing a sampled point whose primary-capsule
+  output length is not positive, `tests/test_g3_frozen_space_v2.py`, `tests/test_g3_local_study_v2.py`,
+  and an authorized bounded release naming the host and carrying a timing probe.
+- `specs/g3_dimension_search_proposal.md` section 3 records the approval on the S2 bullet.
+
+## R-1058 · 2026-12-18 · The class-capsule orientation caption stops repeating what the discussion already says
+
+- **What changed.** `docs/thesis/figures/class_capsule_orientation.tex`: one sentence removed from the long caption, the one explaining that the promoter score is the relative length of the promoter capsule, so length reports what the score already reports and direction is where the architecture's own claim can be read. `docs/thesis/chapters/09_discussion.tex:311-317` already states all three parts in the body, a few paragraphs before the float.
+- **Why the float was over, and why that sentence is the one that went.** The thesis build warned "Float too large for page" on this figure: the PDF is 298.8 pt tall at its own width (about 299.9 pt once scaled to `\textwidth`) and the caption ran to roughly 401 pt, against a `\textheight` of 674.33 pt. Removing the duplicated sentence alone cleared the warning, so no chapter text and no figure was changed. A full `latexmk -pdf main.tex` then finished with no "Float too large" warning anywhere in the thesis and no unresolved reference.
+- **What stayed, deliberately.** The caption still opens by setting the length aside: "once their length, which is the promoter score itself, is set aside". Without that clause panels A and B can be read as a finding about capsule length, which R-1009 establishes they are not. A comment above `\caption` now says so and names R-1009, so the next session that needs a line takes it from elsewhere.
+- **Headroom, measured rather than estimated.** Probe builds with one and two filler caption lines overflow by 12.59 pt and 27.09 pt, so a caption line here is about 13.5 pt and roughly 0.9 pt is left. That number is deliberately not written into the file, where it would go stale at the next regeneration.
+- **Review.** The wording of the safeguard clause and of the comment came from the Explanability session's review. The research-log pointer it proposed (R-1030) is the per-panel wording decision; it was corrected to R-1009, where the score/length equivalence is established, before the comment went in.
+- **State.** No gate, contract, lock, dataset or split touched. No test partition read. Caption text only; the figure PDF is unchanged.
